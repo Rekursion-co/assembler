@@ -1,14 +1,15 @@
 """What the gauge cell does for one line, and what that saves. Writes data/parts_in_reach.csv, data/work.csv and data/saving.csv.
 
-python design/Gauge/src/work.py [--quick: only the work, not the plan]. Half a minute. The work: every job of the plan that is made
-here, fits and saves a person at least a minute, and the sizes of the inspection plan that the cell measures well enough. The saving comes from the plan of the line with faults, 60 times by hand and 60 times with the cell.
+python design/Gauge/src/work.py [--quick: only the work, not the plan] [--check]. Two minutes. The work is counted from data/jobs.csv, where every
+made part of today has been planned and proved. The cell takes a part if that saves a person at least a minute: edges, the short look and the sizes
+of the inspection plan together, less what people still do for it. Parts of the cells and of the linear unit do not count, they are made before this cell
+stands. The saving comes from the plan of the line with faults, 60 times by hand and 60 times with the cell.
 """
 
 import concurrent.futures as cf
 import csv
 import math
 import pathlib
-import re
 import sys
 from collections import Counter
 
@@ -17,7 +18,7 @@ HOME = pathlib.Path(__file__).resolve().parents[1]
 DESIGN = HOME.parent
 sys.path.insert(0, str(DESIGN / 'src'))
 RUNS = 60
-SOFT = ('EN AW', 'aluminium', 'POM', 'PETG', 'nylon', 'G10', 'poly', 'NBR', 'acetal', 'CW')
+PICTURES = 3  # of the tray for one part: findpart.py looks at the whole tray, then from above the part
 
 
 def rows(path):
@@ -26,30 +27,6 @@ def rows(path):
 
 
 P = {r['name']: float(r['value']) for r in rows('Gauge/inputs/process.csv')}
-
-
-def fits(size, kg):
-    a, b, c = sorted(size, reverse=True)
-    inside = lambda n: a <= P[f'long{n}_mm'] and b <= P[f'wide{n}_mm'] and c <= P[f'thick{n}_mm']  # noqa: E731
-    return (
-        (inside('') or inside('2'))
-        and a >= P['short_mm']
-        and b >= P['slim_mm']
-        and c >= P['thin_mm']
-        and kg <= P['heavy_kg']
-    )
-
-
-def seconds(size, steel, holes):
-    """One part: fetch, look, air, both sides, corners, turning over and ten touches."""
-    a, b, c = sorted(size, reverse=True)
-    face = 4 * P['side_s'] + 2 * (a + b) / P['feed_steel' if steel else 'feed_alu'] + holes * P['hole_s']
-    corner = P['brush_s'] * (P['brush_steel_x'] if steel else 1) + P['side_s']
-    thin = 4 * P['regrip_s'] if c < P['thin_below_mm'] else 0
-    far = P['half_s'] if a > P['long_mm'] else 0
-    return (
-        far + P['fetch_s'] + P['look_s'] + P['puff_s'] + P['flip_s'] + 2 * face + 4 * corner + thin + 10 * P['touch_s']
-    )
 
 
 def errors(size, short):
@@ -79,29 +56,76 @@ def kind(tool):
     return ''
 
 
-def plan_lines():
-    """Lines of the inspection plan that the cell measures: minutes and share that comes back, by machine."""
-    size = {}
-    for r in rows('Parts/cut_list.csv'):
-        a = float(r['thickness_or_diameter_mm'] or 0)
-        s = [a, float(r['width_mm'] or a), float(r['length_mm'] or a)]
-        for n in r['for'].split(';'):
-            size.setdefault(n.strip(), (s, float(r['kg']) / max(float(r['pieces']), 1)))
-    out, lines, back = Counter(), 0, 0.0
-    for r in rows('Parts/inspection.csv'):
-        k, n = kind(r['tool']), r['part']
-        got = size.get(n) or size.get(re.sub(r'^(own|units|feeds)_', '', n))
-        wide = (float(r['upper_mm'] or 0) - float(r['lower_mm'] or 0)) * 1000
-        dia = float(r['size'] or 0)
-        if not k or not got or not fits(*got) or wide <= 0 or (k == 'bore' and dia < P['ball_least_mm']):
+def added_jobs():
+    """The small added parts of the plan, which have numbers but no names, by station."""
+    import schedule
+
+    log = []
+    schedule.run(schedule.data(), schedule.alt(), 0, log)
+    out = {}
+    for j, station, *_ in log[:-1]:
+        if j.startswith('X'):
+            out.setdefault('N02' if station.startswith('N02') else station, {})[j] = 1
+    return {k: list(v) for k, v in out.items()}
+
+
+def counted():
+    """Every piece that the cell can take, with the job it is in the plan of the line."""
+    import jobs
+
+    hand, study, _ = jobs.by_hand()
+    free = added_jobs()
+    asked = {r['no']: r for r in rows('Parts/inspection.csv')}
+    reach, sizes, sums = [], [], Counter()
+    people = P['people_s'] + P['people_batch_s'] / P['batch']
+    for r in rows('Gauge/data/jobs.csv'):
+        if r['place'].startswith('cell'):
             continue
-        e = errors(dia, max(got[0]) <= 160) if k in ('bore', 'outside') else math.hypot(P['z_um' if k == 'depth' else 'flat_um'], P['rough_um'])  # fmt: skip
-        b = comes_back(wide, e)
-        if b <= P['taken_again']:
-            out[r['machine']] += float(r['minutes'])
-            lines += 1
-            back += b
-    return out, lines, back
+        ids, n = study.get(r['part'], []), int(r['line'])
+        if not ids:
+            more = free.get('Local-frames' if r['place'] == 'Frame' else r['place'].split('_')[0], [])
+            ids, more[:n] = more[:n], []
+        ids = ids[:n]
+        if r['takes'] == 'no':
+            reach += [
+                dict(kind='job', name=i, cell_s='', hand_s=round(hand[i], 1), takes='no', minutes='') for i in ids
+            ]
+            continue
+        lines = [asked[i] for i in r['inspected'].split()]
+        minutes = sum(float(q['minutes']) for q in lines)
+        again = sum(comes_back(*limits(q, r)) for q in lines) * P['people_again_s']
+        cell = float(r['cell_s']) + PICTURES * P['look_s'] + P['puff_s']
+        rest = float(r['rest_s'])
+        by_hand = sum(hand[i] for i in ids) / max(len(ids), 1)
+        gain = by_hand - rest - people + (60 * minutes - again) / n
+        takes = bool(ids) and gain >= P['least_s']
+        reach += [
+            dict(
+                kind='job',
+                name=i,
+                cell_s=round(cell, 1),
+                hand_s=round(hand[i], 1),
+                takes='yes' if takes else 'no',
+                minutes='',
+            )
+            for i in ids
+        ]
+        if takes:
+            sums += Counter(
+                pieces=len(ids), cell=cell * len(ids), people=(people + rest) * len(ids), hand=by_hand * len(ids)
+            )
+            sizes += [(q['machine'], float(q['minutes']), comes_back(*limits(q, r))) for q in lines]
+        else:
+            sums['small'] += len(ids)
+    return reach, sums, sizes
+
+
+def limits(q, r):
+    """Room between the limits of a size in um, and the error of the cell for it."""
+    k, wide = kind(q['tool']), (float(q['upper_mm'] or 0) - float(q['lower_mm'] or 0)) * 1000
+    if k in ('bore', 'outside'):
+        return wide, errors(float(q['size'] or 0), max(float(v) for v in r['size'].split('x')) <= 160)
+    return wide, math.hypot(P['z_um' if k == 'depth' else 'flat_um'], P['rough_um'])
 
 
 D = None
@@ -132,42 +156,31 @@ def write(name, out):
 
 
 def main():
-    made = [r for m in sorted((DESIGN / 'Machines').iterdir()) for r in rows(f'Machines/{m.name}/parts.csv') if r['make'] == 'MAKE']  # fmt: skip
-    holes = sum(int(r['holes']) for r in made if r['holes'].isdigit()) / len(made)
-    import schedule
-
-    hand = schedule.run(schedule.data(), schedule.alt(), log='by hand')
-    people = P['people_s'] + P['people_batch_s'] / P['batch']
-    reach, sizes, by_hand = [], [], 0.0
-    for r in rows('study/R51/parts/jobs.csv'):
-        s = [float(v) for v in r['cargo_mm'].split('x')] if r['cargo_mm'] else []
-        kg = float(r['piece_kg'] or 0)
-        if r['i'] in hand and len(s) == 3 and fits(s, kg):
-            steel = not any(m in r['material'] for m in SOFT)
-            q, h = seconds(s, steel, holes), hand[r['i']]
-            takes = h - people >= P['least_s']
-            reach.append(dict(kind='job', name=r['i'], cell_s=round(q, 1), hand_s=round(h, 1), takes='yes' if takes else 'no', minutes=''))  # fmt: skip
-            if takes:
-                sizes.append(q)
-                by_hand += h
-    lines, count, back = plan_lines()
-    touch = 2 * P['touch_s'] * P['touches']  # part, and its part of a visit to the rings
-    for m, v in sorted(lines.items()):
-        reach.append(dict(kind='plan', name=m, cell_s='', hand_s='', takes='yes', minutes=round(v, 1)))
-    write('parts_in_reach.csv', reach)
+    reach, sums, sizes = counted()
+    for m in sorted({q[0] for q in sizes}):
+        reach.append(dict(kind='plan', name=m, cell_s='', hand_s='', takes='yes', minutes=round(sum(q[1] for q in sizes if q[0] == m), 1)))  # fmt: skip
+    n, k = sums['pieces'], len(sizes)
+    ring = (
+        P['touch_s'] * P['touches']
+    )  # its part of a visit to the rings. The touches of the part itself are in its list
     out = [
-        dict(work='jobs of the plan', pieces=len(sizes), cell_s=round(sum(sizes) / len(sizes), 2), people_s=round(people, 1), by_hand_s=round(by_hand / len(sizes), 1)),  # fmt: skip
-        dict(work='sizes of the inspection plan', pieces=count, cell_s=round(touch, 1), people_s=round(back / count * P['people_again_s'], 1), by_hand_s=round(60 * sum(lines.values()) / count, 1)),  # fmt: skip
+        dict(work='jobs of the plan', pieces=n, cell_s=round(sums['cell'] / n, 2), people_s=round(sums['people'] / n, 1), by_hand_s=round(sums['hand'] / n, 1)),  # fmt: skip
+        dict(work='sizes of the inspection plan', pieces=k, cell_s=round(ring, 1), people_s=round(sum(q[2] for q in sizes) / k * P['people_again_s'], 1), by_hand_s=round(60 * sum(q[1] for q in sizes) / k, 1)),  # fmt: skip
     ]
+    old = '--check' in sys.argv and [f for f, v in (('parts_in_reach.csv', reach), ('work.csv', out)) if [{a: str(b) for a, b in r.items()} for r in v] != rows(f'Gauge/data/{f}')]  # fmt: skip
+    if '--check' in sys.argv:
+        print('counts that are old:', ', '.join(old) or 'none')
+        return bool(old)
+    write('parts_in_reach.csv', reach)
     write('work.csv', out)
-    cell, people = (sum(r['pieces'] * r[k] for r in out) for k in ('cell_s', 'people_s'))
+    cell, people, hand = (sum(r['pieces'] * r[k] for r in out) / 3600 for k in ('cell_s', 'people_s', 'by_hand_s'))
     for r in out:
         print(r)
-    print(f'{sum(r["kind"] == "job" for r in reach)} jobs fit. {cell / 3600:.0f} h of the cell, {people / 3600:.0f} h of people instead of {sum(r["pieces"] * r["by_hand_s"] for r in out) / 3600:.0f} h')  # fmt: skip
+    print(f'{n} jobs, and {sums["small"]} more that would save less than {P["least_s"]:g} s each. {cell:.0f} h of the cell, {people:.0f} h of people instead of {hand:.0f} h')  # fmt: skip
     if '--quick' in sys.argv:
         return
     cases = [('by hand, as planned', False), ('gauge cell', True)]
-    with cf.ProcessPoolExecutor(8, initializer=init, initargs=(people / cell,)) as ex:
+    with cf.ProcessPoolExecutor(3, initializer=init, initargs=(people / cell,)) as ex:
         got = list(ex.map(one, [(c, s) for _, c in cases for s in range(RUNS)], chunksize=5))
     save = []
     for i, (name, _) in enumerate(cases):
@@ -179,4 +192,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

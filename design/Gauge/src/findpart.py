@@ -46,7 +46,7 @@ X0, X1, Y0, Y1 = TRAY_IN - 74, TRAY_IN + 74, 2168.0, 2670.0
 FINE = 0.25  # mm: one point of the flat map of the tray
 REACH = YC + LAG - 324, YC + LAG + 4  # y that the camera comes to. The ends of the way of the arm, data/axes.csv
 LOOKS = (2300.0, 2500.0)  # y of the camera for the two pictures that show the whole tray
-REST, SEEN, LIFT, LEAST, CHIP, RUN = 0.15, 0.9, 1.0, 2.0, 60.0, 4  # mm between outline and edges, share of the outline that is found, mm that a corner may stand up, mm: smallest hole that is asked for, mm2: less is a chip, mm of the outline in a row that may be hidden. Assumptions, to be set with real pictures  # fmt: skip
+REST, SEEN, LIFT, LEAST, CHIP, RUN = 0.15, 0.9, 1.0, 2.0, 60.0, 4  # mm between outline and edges, share of the outline that is found, mm that a corner may stand up, more on small parts, where the picture shows it less, mm: smallest hole that is asked for, mm2: less is a chip, mm of the outline in a row that may be hidden. Assumptions, to be set with real pictures  # fmt: skip
 START = np.array(
     [LENS / PIXEL, UP, 0, 0, 0, 0, 0, 0, 0]
 )  # zoom in pixels, height, tilt about both sides, turn, place, lens error, pixels that bright things look too large
@@ -346,6 +346,8 @@ def find(shots, names, cam):
     if s.metal - s.mat < 40:
         return [dict(ok=False, why='no part, or too little light')]
     W_ = [w for n in dict.fromkeys(names) for w in ways(n)]
+    if not W_:
+        return [dict(ok=False, why='the cell has no list for a part of this name')]
     least = min(w.outer[-1][2].area for w in W_)
     things = {t: s.things(t) for t in {w.t for w in W_}}
     low = s.things(0.0)
@@ -379,7 +381,7 @@ def find(shots, names, cam):
                 ).buffer(1.0)
                 if any(g.area > 2 for g in shapely.get_parts(T.difference(S))):
                     seen = 0.0
-                why = f'{gone} holes are missing' * bool(gone > 0) or f'{odd} dark spots that the drawing does not have' * bool(odd > 0) or 'a corner stands up: a chip lies under it, or it is another part' * bool(abs(lift) > LIFT) or 'something touches it or lies on it' * bool(seen < SEEN or rest > REST)  # fmt: skip
+                why = f'{gone} holes are missing' * bool(gone > 0) or f'{odd} dark spots that the drawing does not have' * bool(odd > 0) or 'a corner stands up: a chip lies under it, or it is another part' * bool(abs(lift) > max(LIFT, 0.12 * cam[1] / min(w.body.w, w.body.l))) or 'something touches it or lies on it' * bool(seen < SEEN or rest > REST)  # fmt: skip
                 (bad if why else good).append((rest + 5 * (gone + odd) + (1 - seen), w, at, rest, lift, why))
         best = min((q[0] for q in good), default=0)
         good.sort(key=lambda q: (q[0] > 1.5 * best + 0.02, not q[1].wanted, q[0]))
@@ -388,7 +390,7 @@ def find(shots, names, cam):
             why = (
                 min(bad, key=lambda q: q[0])[5]
                 if bad
-                else 'not one of the parts that should be here, or two that touch'
+                else 'no part that should be here fits: it is another one, two that touch, or it lies crooked'
             )
             out.append(dict(ok=False, x=x, y=y, long=max(side(shapely.oriented_envelope(T))[1]), why=why))
             continue

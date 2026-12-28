@@ -2,7 +2,7 @@
 
 It shares no code with plan.py: own reading of data/part_shapes.csv, own search for sharp edges (it feels round each edge whether there is metal), own way
 of the cone. The bodies of the cell and their axes come from design/src/cellclash.py, but only pairs that have to touch are left out, by their full names.
-inputs/may_touch.csv leaves out more: its line `Cutter,part` also covers the cutter's motor, holder and stand.
+It does not read inputs/may_touch.csv: which body may touch what is written here again, in MUST.
 
 python design/Gauge/src/proof.py part [part ...] replays the lists of these parts, --test plants faults. jobs.py asks it for every part.
 

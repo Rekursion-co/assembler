@@ -329,6 +329,13 @@ def pieces(mask):
     return list(zip(e[::2], e[1::2]))
 
 
+def lies_on(M, Q):
+    """Is there enough of the face M over the ring to carry the part? Asked where only the ring sets the depth of the cut."""
+    t = np.arange(24) * math.pi / 12
+    P = np.concatenate([np.c_[r * np.cos(t), r * np.sin(t)] for r in (5.9, 7.3, 8.7)])
+    return shapely.contains_xy(M, Q[:, None, 0] + P[:, 0], Q[:, None, 1] + P[:, 1]).mean(1) > 0.12
+
+
 def around(s, g, order, left, level=True):
     """Runs of the cone along everything of the edges `left` that it can reach with this grip. Takes from `left` what is done.
     level: the ball has touched the lower side, so the part may stay over the ring."""
@@ -375,6 +382,8 @@ def around(s, g, order, left, level=True):
                         continue
                     can = np.zeros(len(Q), bool)
                     can[want] = cone_free(s, z, i, raise_, o, g, Q[want])
+                    if not level:
+                        can[can] = lies_on(M, Q[can])
                     for c in order:
                         if not can.any():
                             break
@@ -427,12 +436,12 @@ def bristles(s, g, order, corners):
             lows = ZB[0] - a, ZB[1] - end
             lo, hi = min(lows), max(lows)
             U = s.under(ZB[0] - hi, ZB[1] - lo)
+            path = s.under(-1.0, ZB[1] - lo)  # all that passes the bristles on the way down
             if lo + g.high - JAW < float(AXES['Z']['low']):
                 continue
             for n in ways(u, v):
                 at = np.array([[x + n[0] * (RB + e), y + n[1] * (RB + e)] for e in (-2.0, 6.0)])
-                far = shapely.distance(U, shapely.points(at))
-                if far[0] < RB - 2.4 or far[1] < RB + 0.5:
+                if U.distance(G.Point(at[0])) < RB - 2.4 or path.distance(G.Point(at[1])) < RB + 0.5:
                     continue
                 for c in order:
                     A = arms(at, g, c, (XB, YB))
@@ -474,10 +483,10 @@ def wall(s, x, y, way, deep):
     if not A:
         return False
     side = (-way[1], way[0])
-    for e in (-1.2, 0.0, 1.2):
+    for e in (-1.6, 0.0, 1.6):
         p, q = x + side[0] * e, y + side[1] * e
         for M in A:
-            if not shapely.contains_xy(M, p + way[0] * 0.05, q + way[1] * 0.05) or shapely.contains_xy(M, p - way[0] * 0.05, q - way[1] * 0.05):  # fmt: skip
+            if not shapely.contains_xy(M, p + way[0] * 0.03, q + way[1] * 0.03) or shapely.contains_xy(M, p - way[0] * 0.03, q - way[1] * 0.03):  # fmt: skip
                 return False
     k, c = ('x', y) if way[0] else ('y', x)
     at = x if way[0] else y

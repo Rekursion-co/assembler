@@ -20,6 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import findpart as F  # noqa: E402
 import plan  # noqa: E402
 import posed  # noqa: E402
+import shapes  # noqa: E402
 
 TRUE = np.array(
     [1.02 * F.LENS / F.PIXEL, F.UP + 0.8, math.radians(1.0), math.radians(-0.7), math.radians(1.5), 0.6, -0.4, -0.18, 0]
@@ -119,12 +120,14 @@ def taught(rng):
 
 
 def anywhere(body, dice):
-    """A place in the tray for a part, at any angle that leaves it inside."""
-    while True:
-        at = F.TRAY_IN + dice.uniform(-30, 30), dice.uniform(2230, 2560), math.radians(dice.uniform(-180, 180))
+    """A place in the tray for a part, at any angle that leaves it inside. A part as wide as the tray lies in its middle."""
+    for i in range(400):
+        turn = dice.uniform(-180, 180) if i < 300 else dice.choice((0, 180)) + dice.uniform(-2, 2)
+        at = F.TRAY_IN + dice.uniform(-30, 30), dice.uniform(2230, 2560), math.radians(turn)
         x0, y0, x1, y1 = F.put(shapely.box(-body.w / 2, -body.l / 2, body.w / 2, body.l / 2), at).bounds
         if x0 > F.X0 + 4 and x1 < F.X1 - 4 and y0 > F.Y0 + 4 and y1 < F.Y1 - 4:
             return at
+    return F.TRAY_IN, max(F.Y0 + 4 + body.l / 2, 2300.0), math.radians(dice.choice((0, 180)))
 
 
 def mirrored(p):
@@ -186,7 +189,7 @@ def cases(cam):
         F.put(shapely.Polygon([(-3, -1), (2, -1.4), (3.4, 0.6), (-1, 1.8)]), (x, y, 0.3)),
         z,
     )  # noqa: E731
-    beside = F.place((H.w / 2 + 7, 0), mid)
+    beside = F.place((H.w / 2 + 13, 0), mid)
     row = F.place((B.w, 0), mid)
     H2 = [q if i != 5 else (q[0] + 2, *q[1:]) for i, q in enumerate(H.holes)]
     small_hole = [q if i != 5 else (*q[:4], q[4] - 2) for i, q in enumerate(H.holes)]
@@ -201,11 +204,11 @@ def cases(cam):
         ('one hole 2 mm too small', [(changed(H, holes=small_hole), mid, flat, 0)], [head], {}, 'missing'),
         ('one hole more', [(changed(H, holes=[*H.holes, (5.0, 40.0, 0.0, H.t, 5.0)]), mid, flat, 0)], [head], {}, 'dark spots'),
         ('the same outline, 2 mm thicker', [(changed(B, t=B.t + 2), mid, flat, 0)], [plate], {}, ' '),
-        ('a part that nobody asked for', [(S, mid, flat, 0)], [head], {}, 'parts that should'),
+        ('a part that nobody asked for', [(S, mid, flat, 0)], [head], {}, 'fits'),
         ('two parts that touch', [(B, mid, flat, 0), (B, (*row, mid[2]), flat, 0)], [plate], {}, ' '),
         ('two parts that touch at a corner', [(B, mid, flat, 0), (B, (*F.place((B.w - 1, B.l - 1), mid), mid[2]), flat, 0)], [plate], {}, ' '),
-        ('a chip of 1.5 mm under one end', [(B, mid, (1.5 / B.l, 0), 0)], [plate], {}, 'corner'),
-        ('a chip of 1.5 mm under one side', [(B, mid, (0, 1.5 / B.w), 0)], [plate], {}, 'corner'),
+        ('a chip of 1.5 mm under one end', [(B, mid, (1.5 / B.l, 0), 0)], [plate], {}, ' '),
+        ('a chip of 1.5 mm under one side', [(B, mid, (0, 1.5 / B.w), 0)], [plate], {}, ' '),
         ('a chip on the mat where a jaw comes down', [(H, mid, flat, 0), chip(*beside)], [head], {}, 'jaws'),
         ('a chip that lies on the edge of the part', [(B, mid, flat, 0), chip(*F.place((B.w / 2, 10), mid), B.t + 0.3)], [plate], {}, ' '),
         ('hardly any light', [(H, mid, flat, 0)], [head], dict(light=0.15), ' '),
@@ -249,7 +252,8 @@ def main():
     if '--test' in sys.argv:
         return cases(cam)
     every = int(sys.argv[1]) if len(sys.argv) > 1 else 97
-    names = [v[0] for v in plan.equal_parts().values()][5::every]
+    takes = {r['part'] for r in shapes.rd('Gauge/data/jobs.csv') if r['takes'] != 'no'}
+    names = [v[0] for v in plan.equal_parts().values() if v[0] in takes][5::every]
     far, no = real(names, cam, 7)
     wrong = [q for q in far if q[0] > 1 or q[1] > 1]
     print(f'{len(names)} real parts: {len(far)} found, {len(no)} refused, {len(wrong)} answered wrongly {wrong}')

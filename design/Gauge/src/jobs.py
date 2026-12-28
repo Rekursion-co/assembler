@@ -82,7 +82,7 @@ def planned(key):
 
 def numbers(r):
     """What the proof has seen, as numbers that can be kept."""
-    return dict(places=r.places, edges=round(float(r.total), 1), cone=round(float(r.done), 1), brush=round(float(r.brushed), 1), narrow=round(float(r.narrow), 2), wide=round(float(r.wide), 2), friction=round(float(r.safe), 1), across=[[float(k), v] for k, v in r.wide_as.items()], down=[[float(k), v] for k, v in r.high_as.items()], bad=r.bad)  # fmt: skip
+    return dict(places=r.places, edges=round(float(r.total), 1), cone=round(float(r.done), 1), brush=round(float(r.brushed), 1), narrow=round(float(r.narrow), 2), wide=round(float(r.wide), 2), friction=round(float(getattr(r, 'safe', 0)), 1), across=[[float(k), v] for k, v in r.wide_as.items()], down=[[float(k), v] for k, v in r.high_as.items()], bad=r.bad)  # fmt: skip
 
 
 def proved(key, q):
@@ -169,7 +169,7 @@ def rows(found):
         hand = sum(h[i] for i in study[n]) / len(study[n]) if study.get(n) else added
         q = found.get(key)
         asked = plan.sizes_of(n)
-        row = dict(part=n, list='', lies='', place=r['place'], pieces=r['pieces'], line=r['line'], takes='no', why=r['why'], edges_mm='', left_mm='', sizes=len(asked), sizes_left=len(asked), cell_s='', hand_s=round(hand, 1), rest_s='')  # fmt: skip
+        row = dict(part=n, list='', lies='', place=r['place'], pieces=r['pieces'], line=r['line'], size=r['size'], takes='no', why=r['why'], edges_mm='', left_mm='', sizes=len(asked), sizes_left=len(asked), inspected='', cell_s='', hand_s=round(hand, 1), rest_s='')  # fmt: skip
         if not key:
             row['why'] = (
                 r['why']
@@ -191,7 +191,7 @@ def rows(found):
             why = [f'{q[k]:.0f} mm {t}' for k, t in (('rims', 'of rims of holes in its sides'), ('under', 'of edges in corners, slots and beside steps'), ('upright', 'of upright corners')) if q[k] > 1]  # fmt: skip
             why += [q['note']] * bool(q['note']) + [f'{v.what.split(":")[0]}' for v in open_]
             whole = left <= max(FEW, SHARE * q['edges']) and not open_
-            row |= dict(list=key, lies=q['lies'], takes='yes' if whole else 'partly', why='' if whole else ', '.join(why).replace(';', ','), edges_mm=round(q['edges']), left_mm=round(left), sizes_left=len(open_), cell_s=round(q['s']), rest_s=0 if whole else round(hand * left / max(q['edges'], 1), 1))  # fmt: skip
+            row |= dict(list=key, lies=q['lies'], takes='yes' if whole else 'partly', why='' if whole else ', '.join(why).replace(';', ','), edges_mm=round(q['edges']), left_mm=round(left), sizes_left=len(open_), inspected=' '.join(v.no for v in asked if v not in open_), cell_s=round(q['s']), rest_s=0 if whole else round(hand * left / max(q['edges'], 1), 1))  # fmt: skip
         out.append(row)
     return out
 
