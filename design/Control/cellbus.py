@@ -18,7 +18,7 @@ BEAM = cells.BEAM  # within half a second, because the head stands still by then
 
 OWN = {
     # our own input board of the gauge cell, function 4 from register 0: 4942h, version, state bits, probe x, y and z in 0.1 um, shaking in 0.1 mm/s2, angle of the wrist
-    # in 0.01 degree, counter of its readings. The board and its program do not exist yet, this list is what they have to answer
+    # in 0.01 degree, counter of its readings. It is the card C1 with the program c1gauge, see electronics/C1/gauge. Both are simulated, nobody has built them
     'IB': dict(fc=4, form='int16', places=list(range(9))),
 }
 IB_MARK, IB_VERSION = 0x4942, 1
@@ -219,6 +219,22 @@ class Wires(B.Bus):
         x, y, z = q.val[3:6]
         return ((x * x + y * y + z * z) ** 0.5 / 1e4, q.val[6] / 10, (w[7]) / 100)[a[2] - 1]
 
+    def still(s, a):
+        """The board says that the ball has come to rest and that its mean is whole. Before that the mean still holds readings of the way."""
+        q = s.mod[s._at(a)]
+        return q.kind != 'IB' or not q.lost and bool(q.val[2] & 8)
+
+    def silent(s, a):
+        """Seconds since the board has shown a new reading."""
+        q = s.mod[s._at(a)]
+        s._board(q, a)
+        return s.now - getattr(q, 'moved', -9.0)
+
+    def length(s, a):
+        """mm that a glass scale has counted since its counter got its power. None: no answer."""
+        q, c = s.mod[s._at(a)], a[2] - 1
+        return None if q.lost or q.map is None else (q.val[c] - q.map['zero'][c]) / q.map['one'][c] * q.map['unit']
+
     def level(s, a):
         """uA of a 4 to 20 mA signal, or mV. Modules that send numbers are shown the same way."""
         q = s.mod[s._at(a)]
@@ -279,7 +295,7 @@ class Wires(B.Bus):
 
 # --- what is missing ---
 def bench(cell):
-    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done or read off, each with a name and a date: give (how far a press bends until the switch of its springs comes), numbered, passed, signed, ib (version of the board of the probe), laser (answer of its maker)."""
+    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done or read off, each with a name and a date: give (how far a press bends until the switch of its springs comes), numbered, passed, signed, ib (version of the board of the probe), angle (what the sensor of the wrist shows at each of its places), laser (answer of its maker)."""
     f = H / f'bench_{cell}.json'  # belongs to one cell that somebody has built, never in the repository
     return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
 
@@ -297,7 +313,8 @@ def lacks(cell, has=None, known=None, wait=None):
         'the wire list does not have it yet, see cells/coming.csv',
     )
     if kind('ib') and 'ib' not in has:
-        say(kind('ib'), 'the input board of the probe exists only as an entry of the parts list. It has no circuit, no board and no program in electronics/. cellbus.py says what it has to answer')  # fmt: skip
+        say(kind('ib'), 'the input board is the card C1 with the program c1gauge, see electronics/C1/gauge. It is simulated, never built. The bench test has to read its version and to push the ball')  # fmt: skip
+    say([n for n in kind('ib') if 'axis' in q['signals'][n] and n not in has.get('angle', {})], 'the bench test has to find what it shows at each place of its axis')  # fmt: skip
     say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['module'] in asked and r['type'] not in (*B.KNOWN, *known, 'CAN', 'IB')}), 'nobody knows its registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py')  # fmt: skip
     push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
     say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
@@ -309,7 +326,7 @@ def lacks(cell, has=None, known=None, wait=None):
     if not has.get('numbered'):
         out.append(f'{len(F)} motors on EtherCAT drives: nobody has numbered the drives on their line')
     if not has.get('passed'):
-        out.append('no bench test: this program does not lead through it yet, so a person has to do it and write the results by hand. Direction and home switch of each axis, stretch of each small drive, each input and output once by hand')  # fmt: skip
+        out.append(f'no bench test, or a part of it is missing: python cellbench.py {cell} leads through it')
     if not has.get('signed'):
         out.append('nobody has signed the tests of its hatches, its emergency stop and its contactors')
     return out
@@ -457,12 +474,12 @@ def doors():
     for c in cells.CELLS:
         push = {s['at'][1] for s in cells.load(c)['signals'].values() if s['kind'] == 'current'} - set(can(c))
         bends = {r['name'] for r in cells.load(c)['rules'] if r['do'] == 'press'}
-        all_ = dict(load=dict.fromkeys(push, 1), can=dict.fromkeys(can(c), 1), ib=1, laser=1, numbered=1, passed=1, signed=1, give=dict.fromkeys(bends, 1))  # fmt: skip
-        known = maps_of(c)
+        all_ = dict(load=dict.fromkeys(push, 1), can=dict.fromkeys(can(c), 1), ib=1, laser=1, numbered=1, passed=1, signed=1, give=dict.fromkeys(bends, 1), angle={'Wrist angle sensor': []})  # fmt: skip
+        known = maps_of(c) | dict(ENC2={})  # a counter whose registers were found
         if lacks(c, all_, known, []):
             bad.append(f'{c}: does not start although nothing is missing: {lacks(c, all_, known, [])}')
         less = [dict(all_, load={k: 1 for k in push if k != x}) for x in push] + [dict(all_, can={k: 1 for k in can(c) if k != x}) for x in can(c)]  # fmt: skip
-        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *(['ib'] if c == 'Gauge' else ['laser'] if c == 'Motors' else []))]  # fmt: skip
+        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *(['ib', 'angle'] if c == 'Gauge' else ['laser'] if c == 'Motors' else []))]  # fmt: skip
         less += [dict(all_, give={k: 1 for k in bends if k != x}) for x in bends]
         n += len(less)
         bad += [f'{c}: starts, or names {lacks(c, q, known, [])}' for q in less if len(lacks(c, q, known, [])) != 1]

@@ -8,7 +8,7 @@ Data: cells/<Cell>.json, written by build_cells.py. Nothing about a cell stands 
 Never yet run on hardware. Tests: test_cells.py with the simulated hardware of simcell.py.
 """
 
-import ast, csv, functools, json, math, operator, pathlib, re, sys, collections as C
+import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -30,6 +30,11 @@ BEAM, STANDS = (
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
+QUICK = 0.04  # s to stop an axis that comes slowly to the ball of the probe
+SILENT = 0.1  # s without a new reading of the probe while a part comes to it: 16 rounds of its board
+LEAVES = 1.0  # mm after which the ball has to be free when the way begins at a face
+RESTS = 0.3  # s until the mean of the probe holds nothing of the last step, electronics/C1/gauge
+APART = 0.1  # mm between a glass scale and its motor: more than the errors of a screw
 WHOLE = ('person', 'ask', 'stay')  # orders that wait for somebody and have no time limit
 
 
@@ -435,7 +440,17 @@ class Maker:
         if d in ('touch', 'squeeze'):
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
-            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))]
+            out = dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))
+            if q['kind'] == 'ib' and s.par.get('metal') == 'alu' and not s.on_ring:  # the ball dents it more than steel
+                out['dent'] = s.val['dent_down' if n.endswith('/Z') else 'dent_side']
+            return [out]
+        if d == 'feel':  # held: the way begins where the ball still touches the face before
+            held = any(o['do'] == 'touch' for o in s.orders[len(s.moves)])
+            return [dict(do=d, what=X, low=lo, high=hi, rest=v, held=held, grace=0.0, most=1.0, say=s.say(r, q))]
+        if d == 'angle':
+            return [dict(do=d, what=X, value=v, most=most, say=s.say(r, q))]
+        if d == 'scales':
+            return [dict(do=d, what=X)]
         if d == 'press':
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
@@ -446,7 +461,7 @@ class Maker:
             return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
         if d == 'count':
             return [dict(do=d, what=X)]
-        if d in ('measure', 'verdict', 'same'):
+        if d in ('measure', 'verdict', 'same', 'ring'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
             return [dict(do=d, what=X, value=v)]
@@ -471,6 +486,7 @@ class Maker:
         """One played row: orders before it, the move, orders after it. row[8]: a way of several pieces. row[9]: names that hold only for this row."""
         s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in ((len(row) > 9 and row[9]) or {}).items()}  # fmt: skip
         fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
+        s.on_ring = row[2].endswith('the ring')
         for r in fit:
             if r.get('when') == 'before' and r['do'] not in CHANGE:
                 s.put(r, len(s.moves))
@@ -514,6 +530,8 @@ class Maker:
                 m['seconds'] = max(m['seconds'], m['time'])
             s.moves.append(m)
             s.at.update({n: 0.0 if s.A[n].get('feed') else v for n, v in to.items()})
+        if any(r['do'] == 'feel' for r in fit):  # only on the way: after it the ball may touch
+            s.orders[len(s.moves)] += [dict(do='free', what=fill(r['name'], s.par)) for r in fit if r['do'] == 'feel']
         for r in fit:
             if r.get('when') == 'after' and r['do'] not in CHANGE:
                 s.put(r, len(s.moves))
@@ -537,6 +555,20 @@ def make(q, unit, spec):
 
 
 # --- one unit of a cell ---
+def turned(seen, c):
+    """What the sensor of a wrist shows at the angle c. seen: pairs of angle and reading from the bench test, in the order of the angles."""
+    if not seen:
+        return c
+    L = [list(map(float, seen[0]))]
+    for a, v in seen[1:]:  # the reading begins again at 360
+        L.append([a, L[-1][1] + (v - L[-1][1] + 180.0) % 360.0 - 180.0 if abs(a - L[-1][0]) < 180 else v])
+    if len(L) == 1:
+        return L[0][1] + c - L[0][0]
+    i = min(max(sum(a <= c for a, _ in L) - 1, 0), len(L) - 2)
+    (a, v), (b, w) = L[i], L[i + 1]
+    return v + (w - v) * (c - a) / (b - a)
+
+
 class Notes:
     """The records of a unit: each line also keeps the order and the place on a way at which it stands."""
 
@@ -568,6 +600,7 @@ class Unit(R.Machine):
         s.swing = None  # the axis that was on its way over its home switch when the unit stopped
         s.lifted = None
         s.marks = []
+        s.base = {}  # axis -> what its glass scale showed at home, less the place of the motor
         s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
         s.began = 0.0
@@ -583,6 +616,7 @@ class Unit(R.Machine):
         elif (s.ended or {}).get('spec'):  # it may stand away from home: the last list knows the way
             s.fit('the last job', s.ended['spec'], cfg)
         super().__init__(name, cfg, bus, journal, learned)
+        s.ring = r.get('ring')  # how much too large the probe has shown a ring of known size, and when
         s.astray(r)
         s.j = Notes(journal, s)
         s.sure = all(not a.get('edge') for a in cfg['axes'].values())
@@ -590,7 +624,7 @@ class Unit(R.Machine):
             s.job, s.k, s.trail = r['job'], r['step'], None
             s.cooked = [s.k, r.get('order', 0), None]
             s.tau, s.swing = r.get('tau', 0.0), r.get('swing')
-            s.marks, s.results = r.get('marks', []), r.get('results', [])
+            s.marks, s.results, s.base = r.get('marks', []), r.get('results', []), r.get('base', {})
             s.acted = s.k
             s.hold = 'the program was started anew in the middle of this job'
             s.cut = True
@@ -671,7 +705,7 @@ class Unit(R.Machine):
 
     def keeps_(s):
         if not s.job or s.job == R.BY_HAND:
-            return dict(spec=None, ended=s.ended)
+            return dict(spec=None, ended=s.ended, **(dict(ring=s.ring) if s.ring else {}))
         return dict(
             spec=s.spec,
             ended=s.ended,
@@ -680,6 +714,8 @@ class Unit(R.Machine):
             marks=s.marks[-4:],
             results=s.results,
             swing=s.swing,
+            **(dict(base=s.base) if s.base else {}),
+            **(dict(ring=s.ring) if s.ring else {}),
         )
 
     def way(s, m):
@@ -756,6 +792,8 @@ class Unit(R.Machine):
             return s.bus.lag(at[1])
         if k == 'spindle':
             return s.bus.speed(at)
+        if k == 'scale':
+            return s.bus.length(at)
         if k == 'heat':
             v = s.bus.temp(at)
             return v if -20 < v < 1300 else None  # a broken wire shows the highest value
@@ -808,6 +846,10 @@ class Unit(R.Machine):
         else:
             s.beam = None
         for n, g in s.guards.items():
+            if g['do'] == 'feel':
+                if s.felt(n, g):
+                    return s.latch
+                continue
             v = s.sees(n)  # looks in any case: pulses are counted from the first moment on
             good = s.good(g, v) or v is None and s.sig[n]['kind'] == 'turns'
             if good or s.t < g['from']:
@@ -818,6 +860,28 @@ class Unit(R.Machine):
                 s.fail(g)
                 return s.latch
         return ''
+
+    def stands(s, n):
+        a = s.cfg['axes'][n]
+        return s.bus.position(a['drives'][0]) / a['per_mm']
+
+    def felt(s, n, g):
+        """The ball on the way to a part. The star of the probe breaks when it is pushed too far, so the axis stops at once when it would come to that before the end of its way."""
+        to = {a: z for a, z in s.moving.items() if s.cfg['axes'][a]['unit'] == 'mm'}
+        if not to:
+            return ''
+        v, at = s.sees(n), {a: s.stands(a) for a in to}
+        left = max(abs(z - at[a]) for a, z in to.items())
+        gone = max(abs(at[a] - g['at'].get(a, at[a])) for a in to)
+        if v is None or s.bus.silent(tuple(s.sig[n]['at'])) > SILENT:
+            s.hangs(g, v)
+        elif v < g['low']:
+            g['free'] = True
+        elif g['free'] and v + left > g['rest'] or not g['free'] and (gone > LEAVES or v > g['v0'] + g['low']):
+            s.fail(g)
+        if s.latch:
+            [s.bus.halt(d, QUICK) for a in s.moving for d in s.cfg['axes'][a]['drives']]
+        return s.latch
 
     # --- orders ---
     def order(s, r, new):
@@ -875,6 +939,65 @@ class Unit(R.Machine):
     def _free(s, r, new):
         s.guards.pop(r['what'], None)
         return True
+
+    def _feel(s, r, new):
+        """From now on the probe is watched until the axis has arrived. rest: so far may the ball be pushed at the end of the way."""
+        v = s.sees(r['what'])
+        if v is None or s.bus.silent(tuple(s.sig[r['what']]['at'])) > SILENT:
+            return s.hangs(r, v) if s._late(r) else False
+        at = {n: s.stands(n) for n in s.goal}
+        if v >= r['low']:
+            plan = s.planned(s.job, s.k)
+            if not r['held'] or v > r['high'] or any(abs(at[n] - plan[n]) > LEAVES for n in at):
+                return s.fail(r)  # after a stop: the ball still touches, and the way would push it further
+        s.guards[r['what']] = r | dict(bad=0.0, free=v < r['low'], v0=v, at=at)
+        return True
+
+    def hangs(s, r, v):
+        if v is None:
+            return s.fail(r)
+        s.latch = f"{r['what']} gives no new reading while the part comes to the ball: its board hangs. Take its plug out and in again, then drop this job"
+        return False
+
+    def _angle(s, r, new):
+        """The sensor on the wheel of the wrist against the motor that turns its worm."""
+        q, v = s.sig[r['what']], s.sees(r['what'])
+        if v is not None:
+            seen = getattr(s.bus, 'cal', {}).get('angle', {}).get(r['what'])
+            off = (v - turned(seen, s.stands(q['axis'])) + 180.0) % 360.0 - 180.0
+            if abs(off) <= r['value']:
+                return True
+        if not s._late(r):
+            return False
+        if v is None:
+            return s.fail(r)
+        s.latch = f"{r['say']} ({r['what']} shows {off:+.1f} degrees)"
+        return False
+
+    def _scales(s, r, new):
+        """At home, before the first way of a job: from here on each glass scale and its motor have to say the same."""
+        for n, q in s.sig.items():
+            if q['kind'] == 'scale' and q['axis'] in s.goal:
+                v = s.sees(n)
+                if v is None:
+                    return s.fail(dict(what=n, say=q['say'])) if s._late(r) else False
+                s.base[q['axis']] = round(v - s.stands(q['axis']), 5)
+        return True
+
+    def true(s, n):
+        """Where an axis really stands: its glass scale knows it better than the screw behind its motor. None: the two do not agree."""
+        name = next((k for k, q in s.sig.items() if q['kind'] == 'scale' and q['axis'] == n), None)
+        if name is None:
+            return s.goal[n]
+        v, base = s.sees(name), s.base.get(n)
+        if v is None:
+            s.fail(dict(what=name, say=''))
+            return None
+        off = 9.0 if base is None else v - base - s.stands(n)
+        if abs(off) > APART:
+            s.latch = f"{s.sig[name]['say']} ({name}{'' if base is None else f' shows {off:+.2f} mm'})"
+            return None
+        return v - base
 
     def _keep(s, r, new):
         s.regs[r['what']] = r
@@ -975,13 +1098,25 @@ class Unit(R.Machine):
             if hit and not isinstance(v, bool) and r.get('high') is not None and v > r['high']:
                 s.latch = f"The part stands closer than it may: look how it lies ({r['what']})"
                 return False
-            if hit:
+            if hit and s.sig[r['what']]['kind'] == 'ib':  # the mean of the board still holds readings of the last step
+                q.setdefault('rest', s.t)
+                if s.t - q['rest'] < RESTS or not s.bus.still(tuple(s.sig[r['what']]['at'])):
+                    if s.t - q['rest'] > 4.0:
+                        s.latch = f"The ball does not come to rest: wait until nothing shakes the cell and go on ({r['what']})"
+                    return False
+                at = s.true(r['axis'])
+                if at is None:
+                    return False
+                q['got'] = r['way'] * (at - z0) - v - r.get('dent', 0.0)
+                s.marks.append(round(q['got'], 5))
+            elif hit:
                 q['got'] = r['way'] * (z - z0) - (0.0 if isinstance(v, bool) or s.sig[r['what']]['kind'] == 'lag' else v)  # fmt: skip
                 s.marks.append(round(q['got'], 4))
             elif r['way'] * (z - z0) >= r['reach'] - 1e-6:
                 return s.fail(r)
             else:
                 step = max(r['reach'] / 8, 0.05)
+                q.pop('rest', None)
                 s._go({r['axis']: z + r['way'] * min(step, r['reach'] - r['way'] * (z - z0))}, 0.2)
                 s.seek = True
                 return False
@@ -1054,9 +1189,25 @@ class Unit(R.Machine):
     def _measure(s, r, new):
         """The last two touches of a bore. Both go the same amount too far when the bore is too large."""
         if len(s.marks) >= 2:
-            d = round(s.marks[-1] + s.marks[-2], 4)
-            s.results.append(dict(what=r['what'], off=d, ok=abs(d) <= r['value']))
-            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=d, ok=abs(d) <= r['value'])
+            d = s.marks[-1] + s.marks[-2]
+            more = {}
+            if s.ring:  # only the difference to the ring counts, so what changes slowly falls out
+                d -= s.ring['by']
+                more = dict(ring=s.ring['by'], minutes=round((time.time() - s.ring['at']) / 60))
+            d = round(d, 4)
+            s.results.append(dict(what=r['what'], off=d, ok=abs(d) <= r['value'], **more))
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=d, ok=abs(d) <= r['value'], **more)
+        return True
+
+    def _ring(s, r, new):
+        """The same with a ring of known size: what the probe shows too much. The mean of all rings of the plate, the first one begins anew."""
+        d = s.marks[-1] + s.marks[-2]
+        L = [q['off'] for q in s.results if q['what'] == r['what']] + [round(d, 4)]
+        ok = abs(d) <= r['value']
+        s.results.append(dict(what=r['what'], off=round(d, 4), ok=ok))
+        s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=round(d, 4), ok=ok)
+        if ok:
+            s.ring = dict(by=round(sum(L) / len(L), 5), at=round(time.time()))
         return True
 
     def _same(s, r, new):
@@ -1109,7 +1260,7 @@ class Unit(R.Machine):
                     on[r['what']] = r['v']
                 elif r['do'] == 'dial':
                     dial[r['what']] = r['value']
-                elif r['do'] == 'guard':
+                elif r['do'] in ('guard', 'feel'):
                     guard[r['what']] = r
                 elif r['do'] in ('squeeze', 'press'):
                     s.pressed[r['what']] = r

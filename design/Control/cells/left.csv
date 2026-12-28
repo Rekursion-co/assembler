@@ -1,7 +1,4 @@
 cell,channel,reason
-Gauge,X scale,the drive of the axis keeps to it. Not a signal of a step
-Gauge,Y scale,the drive of the axis keeps to it. Not a signal of a step
-Gauge,Wrist angle sensor,the drive of the axis keeps to it. Not a signal of a step
 Gauge,Camera,no picture program for the trays exists yet. The jaws prove that a part is there
 Lathe,Glass scale,the drive of the axis keeps to it. Not a signal of a step
 Lathe,Gauge,"its reading corrects the next pass. That needs the first ground screw, trial on the machine"

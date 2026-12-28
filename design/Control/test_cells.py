@@ -110,6 +110,7 @@ class Rig:
         s.name = cell if isinstance(cell, str) else cell[0]
         s.cell, s.w = s.K[s.name], s.B.w[s.name]
         s.w.tray = tray
+        s.dt = DT
         s.S = shop.shop(s.cell)
         s.seen, s.last, s.used, s.moves = [], {}, [], []
         s.watch()
@@ -121,7 +122,8 @@ class Rig:
     def add(s, name, spec):
         return s.S.add(name, spec)
 
-    def tick(s, dt=DT):
+    def tick(s, dt=None):
+        dt = dt or s.dt
         s.P.tick(dt)
         s.S.tick(dt)
         s.man.tick(s.cell)
@@ -660,6 +662,11 @@ BLIND = [
         'Leak test current(: wire broken| shows 0 all the time)',
         'NOTHING: a loose test wire lets a bad winding pass. A resistor in the test circuit is needed',
     ),
+    (
+        'Gauge',
+        'Shake sensor shows 0 all the time',
+        'its board says so when the sensor repeats its numbers. A calm shelf shows nearly 0 too',
+    ),
     ('Gauge', 'Air pressure stuck at 1', 'no second sensor: the pump never starts and nothing blows'),
     ('Gauge', 'Cutter air valve has no effect', 'no sensor: the cutter gets warm and wears out sooner'),
 ]
@@ -689,7 +696,7 @@ def plan(film):
 
     def first(n, wrong):
         """The first order that sees a value that does not fit. A guard counts from its beginning."""
-        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict') and wrong(do, r)), None)  # fmt: skip
+        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict', 'angle') and wrong(do, r)), None)  # fmt: skip
 
     def add(name, plant, t, *words):
         out.append((name, plant, t, words))
@@ -719,8 +726,8 @@ def plan(film):
                 if t is None and ' code ' in n:
                     continue  # shows only with the other tray: tray() plants it
                 add(f'{n} stuck at {v}', stick(n, ('pulses' if v else False) if k == 'turns' else bool(v)), t, n)
-        elif k in ('ai', 'current', 'lag', 'spindle'):
-            band = lambda v: lambda do, r: do in ('within', 'guard') and not r.get('low', -9e9) <= v <= r.get('high', 9e9) or do in ('squeeze', 'touch') and v < r['low'] or do == 'squeeze' and r.get('high') is not None and v > r['high'] or do == 'verdict' and v > r['value']  # fmt: skip
+        elif k in ('ai', 'ib', 'current', 'lag', 'spindle'):
+            band = lambda v: lambda do, r: do in ('within', 'guard') and not r.get('low', -9e9) <= v <= r.get('high', 9e9) or do in ('squeeze', 'touch') and v < r['low'] or do == 'squeeze' and r.get('high') is not None and v > r['high'] or do == 'verdict' and v > r['value'] or do == 'angle'  # fmt: skip
             for v in (0.0, s['full']):
                 t = first(n, band(v))
                 if t is None and not v and any(do == 'keep' and what == n for _, _, do, what, _ in film.used):
@@ -728,9 +735,14 @@ def plan(film):
                 if t is None and k in ('spindle', 'lag') and v:
                     continue  # nobody turns it on in this job
                 add(f'{n} shows {v:g} all the time', stick(n, v), t, n, *ALSO.get(n, ()))
-            if k == 'ai':
+            if k in ('ai', 'ib'):
                 t = first(n, lambda do, r: True)
                 add(f'{n}: wire broken', lambda rig, n=n: rig.w.wire.update({n: 0}), t, n)
+        elif k == 'scale':
+            t = next(t for t, _, do, what, r in film.used if do == 'touch' and r['axis'] == s['axis'])
+            add(f'{n} gives no answer', stick(n, None), t, n)
+            add(f'{n} stands still', stick(n, 41.7), t, n)
+            add(f'{n}: its axis has slipped by 0.2 mm', lambda rig, a=s['axis']: rig.w.slid.update({a: 0.2}), t, n)
         elif k == 'heat':
             add(
                 f'{n}: wire broken',
@@ -952,6 +964,59 @@ def tray(n):
     return both
 
 
+def more_gauge(film):
+    q, out = film.at[0][1].cell.q, tray('Cassette code')(film)
+    on = [(t, r) for t, _, do, _, r in film.used if do == 'feel']
+    down, side = (next(t for t, r in on if r['rest'] == v and t > 60) for v in (0.0, 0.4))
+    late = [t for t, r in on if r['held']][0]  # from one side of a hole to the other
+    turn = [t for t, _, do, *_ in film.used if do == 'angle']
+
+    def fine(
+        f,
+    ):  # the board, the line and the program need some hundredths of a second, so a round of the test has to be shorter
+        return lambda rig: (setattr(rig, 'dt', 0.01), f(rig))
+
+    set_ = lambda k, v: fine(lambda rig: setattr(rig.w, k, v))
+
+    def hangs(rig):
+        """The board stops just when the axis has begun to move."""
+        old, m = rig.w._probe, rig.cell.m['Gauge']
+
+        def probe():
+            old()
+            if rig.w.frozen is None and m.moving and any(g['do'] == 'feel' for g in m.guards.values()):
+                rig.w.freeze()
+
+        rig.w._probe = probe
+
+    closer = ['stands closer', 'comes down on the ball']
+    return out + [
+        ('a part stands 1 mm too close', set_('size', -1.0), side - 1, closer),
+        ('a part stands 2.5 mm too close', set_('size', -2.5), side - 1, closer),
+        ('a hole is 1 mm too small', set_('size', -1.0), late - 1, closer),
+        ('a part hangs 1 mm too low over the ball', set_('hang', 1.0), down - 1, closer),
+        ('a part comes down on the ball in the middle of the way', set_('hang', 10.0), down - 1, closer),
+        ('the board of the probe hangs before a part comes', fine(lambda rig: rig.w.freeze()), down - 1, ['no new reading']),
+        ('the board of the probe hangs while a part comes down', fine(hangs), down - 1, ['no new reading']),
+        ('the board of the probe hangs while a part comes from the side', fine(hangs), side - 0.2, ['no new reading']),
+        ('the wire of the probe breaks on the way', fine(lambda rig: rig.w.wire.update({'Probe body': 0})), side + 0.2, ['Probe body']),
+        ('the wrist has slipped by 5 degrees before the first grip', set_('wrist', 5.0), turn[0] - 2, ['The wrist']),
+        ('the wrist slips by 5 degrees before the pads', set_('wrist', -5.0), turn[-3], ['The wrist']),
+        ('the coupling of Y slips by 0.3 mm', fine(lambda rig: rig.w.slid.update({'Gauge/Y': 0.3})), late - 1, ['Y scale']),
+        ('the shelf shakes on and the ball does not come to rest', fine(shaken), side, ['come to rest']),
+    ]  # fmt: skip
+
+
+def shaken(rig):
+    old = rig.w._probe
+
+    def probe():
+        old()
+        rig.w.calm = rig.B.now
+
+    rig.w._probe = probe
+
+
 def more_lathe(film):
     out = tray('Tray code')(film)
     t = next((t for t, _, do, x, r in film.used if x == 'Coolant flow' and do == 'prove' and r['want']), None)
@@ -1000,7 +1065,7 @@ def more_lathe(film):
     ]
 
 
-MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=tray('Cassette code'))
+MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge)
 
 
 def plant(film, fault, wait=700.0):
@@ -1100,6 +1165,103 @@ def coils(long):
     return n, bad
 
 
+def ball():
+    """What the probe measures in the gauge cell against where the faces really are, with a screw that is 0.012 mm wrong. Then each thing that makes it exact is left out once, and the error has to show."""
+    bad, n = [], 0
+    touch, true = cells.Unit._touch, cells.Unit.true
+    worst = [0.0]
+
+    def looked(s, r, new):
+        had = len(s.marks)
+        out = touch(s, r, new)
+        w = s.bus.w['Gauge']
+        if len(s.marks) > had and s.sig[r['what']]['kind'] == 'ib':
+            worst[0] = max(worst[0], abs(s.marks[-1] - w.e * r['way'] - w.size))
+        return out
+
+    def run(name, metal='alu', size=0.0, rig=None):
+        rig = rig or Rig('Gauge', 1 if metal == 'alu' else 2)
+        rig.w.size, worst[0] = size, 0.0
+        rig.add('job', dict(list=name, par=dict(metal=metal)))
+        rig.S.going = True
+        return rig, rig.run(), worst[0]
+
+    part, plate = 'bearing block', 'plate with the master rings'
+    rest, still = cells.RESTS, simcell.CellBus.still
+    left_out = [
+        ('the program does not wait for the mean', lambda: (setattr(cells, 'RESTS', 0.0), setattr(simcell.CellBus, 'still', lambda s, a: True))),
+        ('the program believes the screw and not the glass scale', lambda: setattr(cells.Unit, 'true', lambda s, n: s.goal[n])),
+    ]  # fmt: skip
+    try:
+        cells.Unit._touch = looked
+        for metal in ('alu', 'steel'):
+            n += 1
+            _, why, off = run(part, metal)
+            if why or not 0 < off < 0.0003:
+                bad.append(f'Gauge, {part} of {metal}: {why}, a face {1000 * off:.2f} um beside its place')
+        for name, how in left_out:
+            n += 1
+            how()
+            _, why, off = run(part)
+            if why or off < 0.001:
+                bad.append(f'Gauge, planted: {name}: {why}, seen as {1000 * off:.2f} um')
+            cells.RESTS, simcell.CellBus.still, cells.Unit.true = rest, still, true
+        # the ball is 0.004 mm smaller than anybody thinks: without the ring the hole looks too large, with it nothing is left
+        n += 2
+        rig, why, _ = run(part, size=0.004)
+        seen = [q['off'] for q in rig.S.L[-1]['results']]
+        if why or not seen or any(abs(v - 0.008) > 0.0004 for v in seen):
+            bad.append(f'Gauge, without the ring: {why} {seen}')
+        rig, why, _ = run(plate, size=0.004)
+        rig, more, _ = run(part, size=0.004, rig=rig)
+        seen = [q['off'] for q in rig.S.L[-1]['results']]
+        if why or more or not seen or any(abs(v) > 0.0004 for v in seen) or 'ring' not in rig.S.L[-1]['results'][0]:
+            bad.append(f'Gauge, after the ring: {why or more} {seen}')
+        rig.w.mains = False
+        for _ in range(20):
+            rig.tick()
+        rig.anew()
+        if not rig.cell.m['Gauge'].ring:
+            bad.append('Gauge: after a new start of the program the ring is forgotten')
+    finally:
+        cells.Unit._touch, cells.Unit.true, cells.RESTS, simcell.CellBus.still = touch, true, rest, still
+    # straight down the ball dents more: no played list does it, the rule is there for the first one that does
+    q = cells.load('Gauge')
+    for metal, axis, want in (('alu', 'Z', 0.45), ('alu', 'X', 0.05), ('steel', 'Z', 0.0)):
+        n += 1
+        m = cells.Maker(q, 'Gauge', 'made up', jobs.params(q, dict(list=part, par=dict(metal=metal))))
+        m.row([1, 'probe', 'touches a side', {f'Gauge/{axis}': -20.0}, ''])
+        got = next(r for L in m.orders.values() for r in L if r['do'] == 'touch').get('dent', 0.0)
+        if abs(1000 * got - want) > 0.01:
+            bad.append(
+                f'Gauge, {metal}, touched along {axis}: the dent counts as {1000 * got:.3f} um and not as {want}'
+            )
+    # the part stands too close, the cell has stopped, and somebody presses Go on without having looked: no further push
+    for size, hang in ((-1.0, None), (0.0, 1.0)):
+        n += 1
+        rig = Rig('Gauge')
+        rig.dt, rig.w.size, rig.w.hang = 0.01, size, hang
+        rig.add('job', dict(list=part, par=dict(metal='alu')))
+        rig.S.going = True
+        first, m = rig.run(), rig.cell.m['Gauge']
+        k = m.k
+        for _ in range(3):
+            for _ in range(200):
+                rig.tick()
+            rig.go_on(20.0)
+            for _ in range(800):
+                rig.tick()
+        why = '' if 'ball' in first or 'closer' in first else 'nobody noticed'
+        why = why or rig.w.harm or ('' if m.k == k else 'the list went on')
+        # then the job is dropped, and the part goes home without another push
+        why = why or rig.S.drop()
+        rig.S.going, m.hold = False, ''
+        why = why or ('' if rig.go_on() else 'does not get ready') or rig.run(900.0) or rig.w.harm
+        if why or any(abs(z) > 0.1 for z in m.goal.values()):
+            bad.append(f'Gauge, part too close, Go on and Drop: {first} {why}')
+    return n, bad
+
+
 # --- the queue ---
 def queue(cell):
     """Counts, refuses what was never played, and keeps its list over a new start."""
@@ -1153,6 +1315,8 @@ def work(job):
         out['bad'] += bad
     elif what == 'coils':
         out['n'], out['bad'] = coils(long)
+    elif what == 'ball':
+        out['n'], out['bad'] = ball()
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1193,7 +1357,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names)
+    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Gauge', 'ball', long, bool(show))] * ('Gauge' in names)  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -1209,6 +1373,10 @@ def main():
                 print(f"Motors, three motors in the list: {r['n']} {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'coils':
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'ball':
+                print(
+                    f"Gauge: {r['n']} looks at how exactly the probe measures, {len(r['bad'])} wrong ({r['s']:.0f} s)"
+                )
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:

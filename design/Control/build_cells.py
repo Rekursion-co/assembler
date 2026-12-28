@@ -166,7 +166,17 @@ def signals(t):
         elif n in ch:
             c = ch[n]
             q['at'] = [t.cell, c['module'], int(c['channel'])]
-            fits = dict(di='di', turns='di', do='do rl', dial='ao', ai='ai br', ib='own', spindle='can', heat='tc')
+            fits = dict(
+                di='di',
+                turns='di',
+                do='do rl',
+                dial='ao',
+                ai='ai br',
+                ib='own enc',
+                spindle='can',
+                heat='tc',
+                scale='ttl',
+            )
             if c['kind'] not in fits[r['kind']].split() and not (r['kind'] == 'di' and c['kind'] == 'di'):
                 t.wrong(f"signal {n} is {r['kind']} in cells/signals.csv and {c['kind']} in channels.csv")
         elif r['kind'] == 'spindle' and n in dev:
@@ -183,6 +193,13 @@ def signals(t):
                 q[k] = r[k]
         if r['proof']:
             q['proof'] = r['proof'].split(';')
+        if r['axis']:
+            unit = next((h['unit'] for h in t.how if h['axis'] == r['axis']), None)
+            if unit is None:
+                t.wrong(f"signal {n}: no axis {r['axis']}")
+            q['axis'] = f"{unit}/{r['axis']}"
+        elif r['kind'] == 'scale':
+            t.wrong(f'signal {n}: cells/signals.csv does not say which axis it measures')
         if r['kind'] in ('ai', 'dial'):
             q['range'] = span(ch[n])
             top = re.search(r'\b0 to (\d+) V\b', ch[n]['signal'])
@@ -208,6 +225,7 @@ def signals(t):
         t.wrong(
             'process.csv wants a beam that stands still noticed sooner than cells.py does it (1 s, and the round of the module)'
         )
+    star(t, out)
     have = {(r['device'], r['type'], r['kind']) for r in t.listed}
     for r in t.coming:
         if (r['device'], r['type'], r['kind']) in have:
@@ -228,6 +246,35 @@ def signals(t):
             if p not in out:
                 t.wrong(f'signal {n} is proved by {p}, which does not exist')
     return out
+
+
+def star(t, sig):
+    """What the star of the probe can stand and how much more the ball dents aluminium, as electronics/C1/gauge has calculated it. The rules have to stay within it."""
+    P = [n for n, q in sig.items() if q['kind'] == 'ib' and q['full'] < 10]
+    if not P:
+        return
+    F = {r['what']: float(r['value']) for r in rd(H.parents[1] / 'electronics/C1/gauge/figures.csv')}
+    t.values['dent_side'] = F['push from the side, dent in aluminium less dent in the steel ring'] / 1000
+    t.values['dent_down'] = F['push straight down, dent in aluminium less dent in the steel ring'] / 1000
+    most, late = (
+        F['push straight down at which the steel reaches its limit'],
+        F['card, line and program together'] / 1000,
+    )
+    for r in t.steps:
+        if r['do'] in ('feel', 'touch') and r['name'] in P and float(r['high']) > most - 0.04:
+            t.wrong(f"rule {r['what']}: {r['high']} mm are too much for the star of the probe, it stands {most} mm")
+        if r['do'] == 'feel':
+            v = next((float(x['value']) for x in t.steps if x['do'] == 'feed' and x['station'] == r['station'] and re.fullmatch(x['what'], r['what'].split('|')[0].replace('.*', 'it'))), 99.0)  # fmt: skip
+            push = (
+                float(r['low']) + v * (late + 0.02) + v * cells.QUICK / 2
+            )  # one round of the line may have to be asked again
+            if push > most:
+                t.wrong(
+                    f"rule {r['what']}: at {v:g} mm/s the ball is pushed by {push:.2f} mm before the axis stands, and its star stands {most} mm"
+                )
+    for n in P:
+        if sig[n]['high'] > most - 0.04:
+            t.wrong(f"signal {n}: {sig[n]['high']} mm are too much for the star of the probe, it stands {most} mm")
 
 
 def heaters(t):
@@ -584,12 +631,16 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'verdict', 'watch', 'feel', 'angle') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
         if r['axis'] and r['axis'] not in A:
             t.wrong(f"rule {r['station']} | {r['what']}: no axis {r['axis']}")
+        if r['unit'] and r['unit'] not in units:
+            t.wrong(f"rule {r['station']} | {r['what']}: no unit {r['unit']}")
+        if r['job'] and not any(re.fullmatch(r['job'], n) for n in lists):
+            t.wrong(f"rule {r['station']} | {r['what']}: no list {r['job']}")
         if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again'):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
@@ -598,10 +649,12 @@ def rules(t, sig, units, lists):
             ):
                 t.wrong(f"rule {r['station']} | {r['what']} | {r['do']} {n} fits no played step")
         keep.append({k: v for k, v in r.items() if v and k != 'cell'})
+    if any(q['kind'] == 'scale' for q in sig.values()) and not any(r['do'] == 'scales' for r in t.steps):
+        t.wrong('the glass scales are read, and no rule takes their zero at home')
     used = ' '.join(r['name'] + ' ' + r['value'] for r in t.steps) + ' '.join(' '.join(q.get('proof', ())) + ' ' + q.get('enable', '') for q in sig.values())  # fmt: skip
     for n in sig:
         base = re.sub(r'\d$', '', n)
-        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] != 'heat':  # fmt: skip
+        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] not in ('heat', 'scale'):  # fmt: skip
             if not any(l['channel'] == n for l in t.left):
                 t.wrong(f'signal {n} is used by no rule')
     return keep
@@ -753,6 +806,14 @@ def test():
     F = [
         ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
         ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.coming.append(dict(t.listed[0]))),
+        ('the ball may be pushed farther than its star stands', 'Gauge', lambda t: row(t.steps, do='touch', name='Probe body').update(high='1.2')),
+        ('the signal of the probe allows too much', 'Gauge', lambda t: row(t.signals, signal='Probe body').update(high='1.2')),
+        ('a part comes to the ball faster than it can stop', 'Gauge', lambda t: next(r for r in t.steps if r['do'] == 'feed' and r['station'] == 'probe').update(value='20')),
+        ('nobody slows a part before the ball', 'Gauge', lambda t: t.steps.remove(next(r for r in t.steps if r['do'] == 'feed' and r['station'] == 'probe'))),
+        ('a glass scale without an axis', 'Gauge', lambda t: row(t.signals, signal='Y scale').update(axis='')),
+        ('nobody takes the zero of the glass scales', 'Gauge', lambda t: drop(t.steps, do='scales')),
+        ('a rule for a list that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(job='bowl with .*')),
+        ('a rule for a unit that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(unit='Gouge')),
         ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
         ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),

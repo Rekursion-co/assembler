@@ -17,13 +17,22 @@ import cells, jobs, runtime as R, track, turn
 
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
+DELAY = (
+    0.03  # s from a touch until the program can read it: 12 ms of the board, the rest is the line, electronics/C1/gauge
+)
+
+
+def wrist(c):
+    """What the sensor on the wheel of the wrist shows at the angle c. Its magnet sits anyhow, the sensor counts the other way round and is not quite even."""
+    return (211.3 - c + 0.5 * math.sin(math.radians(c + 30))) % 360
 
 
 class CellBus:
     def __init__(s, cfg, seed=1, dt=0.02):
         s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
         s.cal = dict(
-            give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()}
+            give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
+            angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
         )
         s.d, s.ref = {}, {}
         s.w = {}
@@ -151,12 +160,24 @@ class CellBus:
     def follow(s, k, way, i, per):
         s.d[k]['plan'] = 'track', way, i, per
 
-    def halt(s, k):
+    def halt(s, k, *sec):
         d = s.d[k]
         if d['plan'] and d['plan'][0] == 'track':
             d['plan'][1].stopping = True
         else:
             d['plan'] = None
+
+    # --- the board of the probe and the glass scales ---
+    def still(s, a):
+        w = s.w[s.at[a][0]]
+        return w.frozen is not None or s.now - DELAY - w.calm > 0.2
+
+    def silent(s, a):
+        w = s.w[s.at[a][0]]
+        return 0.02 if w.frozen is None else s.now - w.frozen[0]
+
+    def length(s, a):
+        return s.read(a)
 
     def correct(s, k, by):
         d = s.d[k]
@@ -275,6 +296,14 @@ class World:
         s.hangs = s.table = False
         s.e = 0.03
         s.size = 0.0
+        s.hang = None  # mm before its end at which a way down puts the part on the ball of the probe
+        s.felt = C.deque([(-9.0, 0.0)], 50)  # when the push at the ball has changed, and to what
+        s.calm = -9.0  # since when it is the same
+        s.pushed = 0.0  # the farthest of all
+        s.frozen = None  # since when the board of the probe says the same, and what
+        s.wrist = 0.0  # degrees that the wheel of the wrist has slipped
+        s.slid = C.defaultdict(float)  # mm that an axis has slipped behind its motor
+        s.faces = None, []
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
@@ -321,6 +350,8 @@ class World:
                 want *= s.slip.get(n, 1.0)
                 up = q['full'] * (1.0 if n == 'Laser source power' else dt / 4)  # light needs no time
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
+        if s.name == 'Gauge' and s.plant:
+            s._probe()
         if s.name == 'Gauge':
             s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
             s.bar = max(0.0, s.bar - (0.05 * dt if s.on('Puff valve') else 0.0) - s.leak * dt)
@@ -396,6 +427,68 @@ class World:
         cuts = [v for (job, _), v in sorted(s.cuts.items(), key=lambda q: q[0][1]) if job == m.job]
         err, by = cuts[r['cut']] if r['cut'] >= 0 else (0.0, 0.0)
         return round(r['value'] + 2 * (err - by) + dice.uniform(-0.002, 0.002), 3)
+
+    # the probe of the gauge cell
+    def true(s, n):
+        """Where the slide is. Its screw is not perfect, so that differs from what the motor knows."""
+        z = s.z(n)
+        return z + 0.012 * math.sin(z / 37.0) + s.slid[n]
+
+    def push(s):
+        """(mm, axis along which) the ball is pushed now."""
+        m = s.m('Gauge/X')
+        L = m.cfg['moves'].get(m.job) or ()
+        i = m.k
+        if not L or m.job == R.BY_HAND:
+            return 0.0, 'X'
+        if s.faces[0] != (id(L), i):
+            F = []
+            for j in (i, i - 1):
+                w = L[j]['what'] if 0 <= j < len(L) else ''
+                a, b = (m.planned(m.job, j), m.planned(m.job, j + 1)) if w.startswith('probe: ') else ({}, {})
+                if w.startswith('probe: touches'):
+                    n = max(L[j]['to'], key=lambda n: abs(b[n] - a[n]))
+                    F.append((n, b[n], 1 if b[n] > a[n] else -1, w.endswith('ring')))
+                elif w == 'probe: down':
+                    F.append(('Gauge/Z', b['Gauge/Z'], -1, False))
+            s.faces = (id(L), i), F
+        out = 0.0, 'X'
+        for n, z, way, ring in s.faces[1]:
+            if n == 'Gauge/Z':
+                v = 0.0 if s.hang is None else s.hang - abs(s.z(n) - z)
+            else:
+                v = way * (s.true(n) - z) - (s.e * way + s.size)
+            out = max(out, (v, n[-1]))
+        return out
+
+    def _probe(s):
+        v, n = s.push()
+        v = max(v, 0.0)
+        s.pushed = max(s.pushed, v)
+        if abs(v - s.felt[-1][1]) > 1e-5:
+            s.felt.append((s.bus.now, v))
+            s.calm = s.bus.now
+        if v > (0.953 if n == 'Z' else 1.25):  # electronics/C1/gauge: there its steel gives way
+            s.harm = s.harm or f'the star of the probe is broken: pushed {v:.2f} mm along {n}'
+        m = s.m('Gauge/X')
+        L = m.cfg['moves'].get(m.job) or ()
+        if abs(s.wrist) > 2 and m.moving and m.k < len(L) and L[m.k]['what'] == 'load: down':
+            s.harm = s.harm or 'the jaws hit the part, because the wrist stands askew'
+
+    def ball(s, late):
+        """What the board shows: a little late, and just after a step its mean still holds the step."""
+        if s.frozen is not None:
+            return s.frozen[1]
+        t = s.bus.now - late
+        v, old, since = next(((v, s.felt[i - 1][1] if i else v, t0) for i, (t0, v) in reversed([*enumerate(s.felt)]) if t0 <= t), (0.0, 0.0, 0.0))  # fmt: skip
+        m = s.m('Gauge/X')
+        alu = (m.spec or {}).get('par', {}).get('metal') != 'steel' and not any(ring for *_, ring in s.faces[1])
+        dent = 0.00045 if any(n == 'Gauge/Z' for n, *_ in s.faces[1]) else 0.0000493
+        v -= dent if alu and v > dent else 0.0
+        return max(v + max(-0.0035, min(0.0035, old - v)) * math.exp(-(t - since) / 0.055), 0.0)
+
+    def freeze(s):
+        s.frozen = s.bus.now, s.ball(DELAY)
 
     def _tool(s):
         """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
@@ -533,12 +626,11 @@ class World:
         if n.startswith('Cassette code'):
             return s.tray == int(n[-1])
         if n == 'Probe body':
-            for a in ('Gauge/X', 'Gauge/Y'):
-                w, z, way = s.last(a)
-                m = s.m(a)
-                if w.startswith('touches') and a in m.cfg['moves'][m.job][m.k - 1]['to']:
-                    return s.beyond(a, 'touches', s.e * way + s.size) + s.bus.rng.uniform(0, 0.001)
-            return 0.0
+            return s.ball(DELAY) + s.bus.rng.uniform(0, 0.0001)
+        if n == 'Wrist angle sensor':
+            return wrist(s.z('Gauge/C') + s.wrist)
+        if n.endswith(' scale'):
+            return 41.7 + s.true(f'Gauge/{n[0]}')
         if n == 'Shake sensor':
             return 1.5
         if n.endswith('thermometer'):

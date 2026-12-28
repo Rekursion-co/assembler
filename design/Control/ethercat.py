@@ -453,13 +453,13 @@ class Chain:
         i = next(i for i, u in enumerate(s.units) if k in u)
         return (d.torque if s.long[i] > LONG else d.target - d.raw) if d.ok else None
 
-    def halt(s, k):
+    def halt(s, k, sec=0.15):
         d = s.d[k]
         d.goal = 0.0
         if d.plan and d.plan[0] == 'track':
             d.plan[1].stopping = True  # the shared clock slows down: all axes stay on their way
         elif d.plan and d.plan[0] in ('go', 'even'):
-            d.plan = 'stop', d.target, d.v, s.now, 0.15  # even braking within 0.15 s
+            d.plan = 'stop', d.target, d.v, s.now, sec  # even braking within this time
 
     def moving(s, k):
         return bool(s.d[k].plan)

@@ -148,7 +148,7 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
 4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
-5. Input board of the gauge probe: does not exist yet. `cellbus.py` says at `OWN` what it has to answer.
+5. Input board of the gauge probe: the card C1 with the program c1gauge. `../../electronics/C1/gauge/README.md` says how to set it up. It is simulated, nobody has built it. The glass scales of the gauge cell hang on a counter whose maker has not published its registers: ask him, or find them with `python registers.py`.
 6. The bench test of the cell. It asks one question after the other, and writes what it finds into `bench_<Cell>.json`:
 
 ```sh
@@ -167,7 +167,8 @@ You need a multimeter, a calliper, a thermometer, force gauges for the forces in
 | `heaters` | Nothing. Stay there |
 | `force`, `give` | Put the gauge where the page of the program says and read it |
 | `odrives` | Pull the CAN plug of each while it turns slowly |
-| `board`, `laser` | Push the probe. Type who of the maker of the laser has confirmed its inputs |
+| `scales` | Nothing. The gauge cell turns its wrist through all its places: keep your hands out |
+| `board`, `laser` | Push the ball of the probe by 0.5 mm, never by more than 0.9: its star breaks. Type who of the maker of the laser has confirmed its inputs |
 
 The first four parts have to be right before the others start. The beam of the laser is never switched on: that belongs to the first cut, with the instructions of its maker.
 

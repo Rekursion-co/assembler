@@ -24,7 +24,7 @@ BEAM = cells.BEAM
 SLOW = 0.1  # share of the full speed at which wheels and fans turn here
 WARM, CREEP = 8.0, 3.0  # K that a heater has to bring, K that nothing else may gain
 FIRST = 'modules', 'supplies', 'safety', 'axes'  # a fault in one of these ends the test
-PARTS = (*FIRST, 'small', 'inputs', 'readings', 'outputs', 'spindles', 'heaters', 'force', 'give', 'odrives', 'board', 'laser')  # fmt: skip
+PARTS = (*FIRST, 'small', 'inputs', 'readings', 'outputs', 'spindles', 'heaters', 'force', 'give', 'odrives', 'scales', 'board', 'laser')  # fmt: skip
 STAMP = lambda: time.strftime('%Y-%m-%d')
 
 
@@ -577,6 +577,47 @@ class CellBench(bench.Bench):
             else:
                 s.fault(f"{r['device']} runs on without its cable: set the watchdog of {d}, see odrive.py")
 
+    def scales(s):
+        """Glass scales and the sensor of the wrist against their motors, which a person has checked in axes. What the wrist shows at each of its places is written down: its magnet sits anyhow."""
+        for n, q in s.each(s.sig):
+            if q['kind'] != 'scale':
+                continue
+            w, a = q['axis'].split('/')[1], s.A[q['axis']]
+            if not s.ready(q['axis'], a):
+                continue
+            side, most = s.free(q['axis'])
+            z, L = side * min(20.0, most), []
+            for to in (0.0, z):
+                s.slide(a['drives'], a, to)
+                s.wait(0.5)
+                L.append(s.see(n))
+            s.slide(a['drives'], a, 0.0)
+            s.on(a['drives'], False)
+            if None in L:
+                s.fault(f'{n} gives no answer')
+            elif abs(L[1] - L[0] - z) > 0.15:
+                way = ': it counts the wrong way, find its registers again' if abs(L[0] - L[1] - z) < 0.15 else ''
+                s.fault(f'{n}: {w} has gone {z:g} mm and the scale shows {L[1] - L[0]:.3f}{way}')
+        for n, q in s.each(s.sig):
+            if q['kind'] != 'ib' or 'axis' not in q or not s.ready(q['axis'], s.A[q['axis']]):
+                continue
+            a, seen = s.A[q['axis']], []
+            for c in sorted({r[3][q['axis']] for L in s.q['lists'].values() for r in L if q['axis'] in r[3]}):
+                s.slide(a['drives'], a, c, 10.0)
+                s.wait(1.0)
+                seen.append([c, s.see(n)])
+            s.slide(a['drives'], a, 0.0, 10.0)
+            s.on(a['drives'], False)
+            s.has.setdefault('angle', {}).pop(n, None)
+            if any(v is None for _, v in seen):
+                s.fault(f'{n} gives no value')
+                continue
+            by = [((w - v + 180) % 360 - 180) / (d - c) for (c, v), (d, w) in zip(seen, seen[1:])]
+            if any(abs(abs(x) - 1) > 0.03 for x in by) or min(by) * max(by) < 0:
+                s.fault(f'{n} does not follow the wrist: {seen}')
+            else:
+                s.has['angle'][n] = [[c, round(v, 2)] for c, v in seen]
+
     def board(s):
         """The input board of the probe: it says its version, and it feels the probe."""
         n = next((n for n, q in s.sig.items() if q['kind'] == 'ib'), None)
@@ -586,7 +627,9 @@ class CellBench(bench.Bench):
             return s.fault(f'{n} shows {s.see(n)} although nothing touches it')
         if s.wait(1.0, lambda: s.see(n) is None):
             return s.fault(f'{n}: its board repeats an old reading, or says that its probe is not sound')
-        s.person('make', f'{n}: push the ball about 0.5 mm to the side and hold it. Then Enter', n, 0.5)
+        s.person(
+            'make', f'{n}: push the ball about 0.5 mm to the side, never more than 0.9, and hold it. Then Enter', n, 0.5
+        )
         if not s.within(n, 3.0, lambda v: v is not None and 0.2 < v < 1.0):
             return s.fault(f'{n} does not feel that somebody pushes it: {s.see(n)}')
         s.person('make', f'{n}: let go of it. Then Enter', n, 0.0)
@@ -998,6 +1041,19 @@ def planted(cell):
         add(f'{n} never comes', 'give', lambda r, b, h, n=n: r.w.stuck.update({n: False}), n, 'does not come', only=[n])
         add(f'{n} is stuck', 'give', lambda r, b, h, n=n: r.w.stuck.update({n: True}), n, 'nothing presses', only=[n])
         add(f'the mark of {w} is 1.5 mm beside its place', 'give', lambda r, b, h, w=w: h.off.update({w: 1.5}), short(w), 'home mark', only=[n])  # fmt: skip
+    for n in kind('scale'):
+        c = sig[n]['at'][2] - 1
+
+        def turned(r, b, h, n=n, c=c, by=-1.0):
+            m = r.M[sig[n]['at'][1]]
+            old = m.ana
+            m.ana = lambda i: by * old(i) if i == c else old(i)
+
+        add(f'the {n} counts the wrong way', 'scales', turned, n, 'wrong way', only=[n])
+        add(f'the {n} loses a tenth of its lines', 'scales', lambda r, b, h, f=turned: f(r, b, h, by=0.9), n, 'the scale shows', only=[n])  # fmt: skip
+    for n in [n for n in kind('ib') if 'axis' in sig[n]]:
+        add('the magnet of the wrist is gone', 'scales', lambda r, b, h, n=n: setattr(r.M[sig[n]['at'][1]], 'sound', 3), n, 'no value', only=[n])  # fmt: skip
+        add('the magnet of the wrist turns on its shaft', 'scales', lambda r, b, h, n=n: r.w.stuck.update({n: 100.0}), n, 'does not follow', only=[n])  # fmt: skip
     for n in kind('ib')[:1]:
         own = sig[n]['at'][1]
         add(
@@ -1032,10 +1088,13 @@ def right(cell, has):
     for d in r.can:
         if tuple(has['can'].get(d, ())) != simwire.VERSION[d]:
             bad.append(f"version of {d}: {has['can'].get(d)}")
+    for n, L in has.get('angle', {}).items():
+        for c, v in L:
+            near(f'{n} at {c:g}', v, simcell.wrist(c), 0.2)
     for n in b.q['block']:
         k = simcell.SPRING[n.split()[0]]
         near(f'give of {n}', has['give'].get(n), (k['load'] + k['rate'] * k['switch']) / k['bends'], 0.08)
-    return bad + [f'still said to be missing: {t}' for t in cellbus.lacks(cell, has, wait=[])]
+    return bad + [f'still said to be missing: {t}' for t in cellbus.lacks(cell, has, r.maps, [])]
 
 
 def one(job):
