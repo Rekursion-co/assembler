@@ -725,14 +725,22 @@ def finish(a):
         for t in w['chans']:
             if t[3] == 'ai':
                 k = w.get('kind', '')
-                sets[t[1], t[2]] = '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
+                sets[t[1], t[2]] = (
+                    '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
+                )
     for name, rr in (
         ('wires', rows),
         ('cores', core),
         (
             'terminals',
             [
-                dict(slot=i, terminal=t['type'], channel=c, use=l, setting=sets.get((i, c), '') if t['type'] == 'AI8' else '')
+                dict(
+                    slot=i,
+                    terminal=t['type'],
+                    channel=c,
+                    use=l,
+                    setting=sets.get((i, c), '') if t['type'] == 'AI8' else '',
+                )
                 for i, t in enumerate(d['rail'].t)
                 for c, l in sorted(t['used'].items())
             ],
@@ -970,6 +978,22 @@ def main():
                 'any',
                 'fanless N100, 2 x i226-V',
                 'one runs the line, one all USB cameras, one is the spare for both',
+                'power cabinet',
+            ),
+            (
+                'Network port at USB',
+                2,
+                'TP-Link',
+                'UE306',
+                'both ports of the line controller belong to the drives, so the network of the house hangs on this one. One is the spare',
+                'power cabinet',
+            ),
+            (
+                '24 to 12 V converter for the computers',
+                1,
+                'Mean Well',
+                'DDR-60G-12',
+                'the line controller and the computer of the cameras take 12 V',
                 'power cabinet',
             ),
             (

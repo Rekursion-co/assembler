@@ -460,6 +460,7 @@ power,A2,DIO8 module,plate,410.5,661.8,71,91,60,250,in place
 power,A3,RS485 port 8 lines,plate,486.5,661.8,100,91,40,250,in place
 power,Q:N09 Oven heater,DC breaker 16 A,plate,591.5,664.8,18,85,70,250,in place
 power,Q:H-Polymer Heated chuck strips,DC breaker 16 A,plate,609.5,664.8,18,85,70,250,in place
+power,G12,DDR-60G-12,plate,627.5,662.3,52.5,90,54.5,250,in place
 power,F1,fuse block 12,plate,45,414.8,85,165,45,250,in place
 power,F2,fuse block 12,plate,135,414.8,85,165,45,250,in place
 power,F3,fuse block 12,plate,225,414.8,85,165,45,250,in place
@@ -573,11 +574,10 @@ power,X0V:14,terminal,plate,569.2,102.3,5.2,45,45,250,in place
 power,X0V:15,terminal,plate,574.4,102.3,5.2,45,45,250,in place
 power,X24C:1,terminal,plate,579.6,102.3,5.2,45,45,250,in place
 power,X24C:2,terminal,plate,584.8,102.3,5.2,45,45,250,in place
-power,X24C:3,terminal,plate,590.0,102.3,5.2,45,45,250,in place
-power,X24F:1,terminal,plate,595.2,102.3,5.2,45,45,250,in place
-power,X24F:2,terminal,plate,600.4,102.3,5.2,45,45,250,in place
-power,X24F:3,terminal,plate,605.6,102.3,5.2,45,45,250,in place
-power,X24F:4,terminal,plate,610.8,102.3,5.2,45,45,250,in place
+power,X24F:1,terminal,plate,590.0,102.3,5.2,45,45,250,in place
+power,X24F:2,terminal,plate,595.2,102.3,5.2,45,45,250,in place
+power,X24F:3,terminal,plate,600.4,102.3,5.2,45,45,250,in place
+power,X24F:4,terminal,plate,605.6,102.3,5.2,45,45,250,in place
 power,X0B,bar with 24 screws,plate,45,24.8,233,25,30,250,in place
 power,PE1,bar with 24 screws,plate,283,24.8,233,25,30,250,in place
 power,PC1,small computer,side wall,60,985,130,140,45,250,in place
@@ -585,6 +585,7 @@ power,PC2,small computer,side wall,60,830,130,140,45,250,in place
 power,PC3,small computer,side wall,60,675,130,140,45,250,in place
 power,SW1,network switch 16 ports,side wall,60,480,100,180,30,250,in place
 power,G:P-H1,RSP-1000-48,side wall,60,170,127,295,41,250,in place
+power,N1,USB network adapter,side wall,210,1015,25,70,16,250,in place
 power,Z1,mains filter,right wall,60,850,110,250,90,250,in place
 D1,XM:22,terminal,plate,572.1,326.3,5.2,45,45,250,in place
 D1,XM:23,terminal,plate,577.3,326.3,5.2,45,45,250,in place

@@ -51,6 +51,8 @@ Line switch 16 ports,1,any,16 port gigabit switch,computers and instruments,powe
 "USB cable 5 m, active",7,any,USB active extension 5 m,hub to the vision computer,cable trays
 USB cable 3 m,41,any,"USB cable 3 m, thin",camera to hub,machines
 "Line controller, fanless PC with two network ports",3,any,"fanless N100, 2 x i226-V","one runs the line, one all USB cameras, one is the spare for both",power cabinet
+Network port at USB,2,TP-Link,UE306,"both ports of the line controller belong to the drives, so the network of the house hangs on this one. One is the spare",power cabinet
+24 to 12 V converter for the computers,1,Mean Well,DDR-60G-12,the line controller and the computer of the cameras take 12 V,power cabinet
 Uninterruptible supply 24 V 10 A,1,any,DC UPS module with battery,controller keeps its records in a power cut,power cabinet
 Monitoring sensor,9,any,pressure switch 20-200 Pa,"on the rail of the machine, hose to the pipe behind its gate",machines
 Hose for a monitoring sensor,9,any,"hose 6 x 4 mm, 1 m, with hose end M5",from the switch on the rail to the tap in the pipe,machines
@@ -108,7 +110,10 @@ Relay with 4 contacts and socket,3,any,relay 4 changeover 24 V DC with socket an
 Earth bar with 24 screws,10,any,earth bar 24 screws,"two in each cabinet, 4 on the frame, see Electrical/Cabinets/earth.csv",cabinets and frame
 Ring lugs M6 for 6 mm2,348,any,ring lug M6 6 mm2,with toothed washers,machines
 "Bus cable, 2 x 2 x 0.25 mm2 shielded",140,any,bus cable 2 x 2 x 0.25 mm2,"metres, RS485 from rail to rail",machines
-Network lead 5 m,25,any,network lead Cat 6 5 m,,cabinets and machines
+Network lead 0.5 m,51,any,network lead Cat 6 0.5 m,"from drive to drive, in and between the cabinets: Cabinets/leads.csv",cabinets and machines
+Network lead 1.5 m,6,any,network lead Cat 6 1.5 m,"from drive to drive, in and between the cabinets: Cabinets/leads.csv",cabinets and machines
+Network lead 5 m,20,any,network lead Cat 6 5 m,"from drive to drive, in and between the cabinets: Cabinets/leads.csv, and from the switch to rails and devices",cabinets and machines
+Network lead 10 m,1,any,network lead Cat 6 10 m,"from drive to drive, in and between the cabinets: Cabinets/leads.csv",cabinets and machines
 Cable tray 100 mm,12,any,cable tray 100 mm,metres,over the line
 "Ferrules, 0.25 to 6 mm2",5500,any,ferrule,"4200 x 0.25 mm2, 1100 x 0.75 mm2, 100 x 1 mm2, 100 x 2.5 mm2, one on each wire end",everywhere
 "Oven fan, 230 V",1,Zhaoli or equal in size,YJ61-16,"shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf",N09

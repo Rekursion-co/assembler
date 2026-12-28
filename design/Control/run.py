@@ -34,7 +34,8 @@ SITE = dict(
     page=8080,
     installed=[],
     empty_rails=[],
-    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
+    empty_places=[],
+    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. empty_places: modules on their rails that are not there, as rail/slot, because no program reads them. ethercat_card and ethercat_back: the two network ports where the cable to the first drive and the cable from the last drive end. Without the second cable leave ethercat_back empty. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
 )
 CAM = ('name', 'machine', 'camera', 'computer', 'device', 'exposure')
 ALIVE = 0.3  # s without a sign of life from the program before the axes are braked
@@ -53,9 +54,15 @@ def empty_rails():
     return sorted({r['rail'] for r in B.rd(H / 'address.csv') if r['rail'] in waits and r['machine'] not in waits})
 
 
+def empty_places():
+    """Modules that the first line does without, because no program reads them."""
+    return [f"{r['rail']}/{r['slot']}" for r in B.rd(H.parent / 'FirstLine/Electrical/empty_modules.csv')]
+
+
 def on_the_rails(site):
-    """The modules that are there: rows of address.csv without those of the empty rails."""
-    return [r for r in modules.addresses() if r['rail'] not in site.get('empty_rails', ())]
+    """The modules that are there: rows of address.csv without those of the empty rails and places."""
+    gone, free = site.get('empty_rails', ()), site.get('empty_places', ())
+    return [r for r in modules.addresses() if r['rail'] not in gone and f"{r['rail']}/{r['slot']}" not in free]
 
 
 def on_the_cable(site):
@@ -92,7 +99,7 @@ def cell_sites():
 
 def first_site():
     """site.json as it is written for the first line, with a code for the page."""
-    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), cells=cell_sites())  # fmt: skip
+    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), empty_places=empty_places(), cells=cell_sites())  # fmt: skip
 
 
 def templates():
@@ -308,7 +315,7 @@ class Factory:
         if chain and getattr(chain.master, 'ring', None):
             import ring
 
-            s.gate = s.line.gate = s.page.gate = ring.Gate(chain, s.plant.j)
+            s.gate = s.line.gate = s.page.gate = ring.Gate(chain, s.plant.j, untested=ring.proof(chain.master.names))
         s.over = False
         s.ticks = s.slow = 0
 
@@ -399,7 +406,15 @@ def backup(to):
     n = 0
     for f in sorted(
         f
-        for g in ('site.json', 'cameras.csv', 'bench_*.json', 'learned/**/*', 'records/**/*', 'registers*.json')
+        for g in (
+            'site.json',
+            'cameras.csv',
+            'bench_*.json',
+            'learned/**/*',
+            'records/**/*',
+            'registers*.json',
+            'ring.json',
+        )
         for f in H.glob(g)
         if f.is_file() and f.name != 'bench_trials.json'
     ):

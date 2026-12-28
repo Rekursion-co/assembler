@@ -105,7 +105,7 @@ def wires(P, T, W):
         if use == 'EtherCAT from drive to drive':
             if a in own or b in own:
                 sends = TX.format('out') if a in own else f"{w['from_terminal']} 1 2 3 6"
-                w |= dict(from_terminal=sends, to_terminal=RX.format('in') if b in own else 'IN 3 6 1 2', changed=w['changed'] or OWN)  # fmt: skip
+                w |= dict(from_terminal=sends, to_terminal=RX.format('in') if b in own else f"{w['to_terminal']} 3 6 1 2", changed=w['changed'] or OWN)  # fmt: skip
             out.append(w)
             continue
         if use == 'in the motor cable' and (a in label or b in label) or use == 'the drive opens its brake itself' and a in own:  # fmt: skip

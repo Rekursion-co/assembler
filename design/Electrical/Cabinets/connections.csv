@@ -483,47 +483,47 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 482,power,F13,1,X24S,+,0.75,blue,"safety controller, its contactors and relays, one door lock of 12 W and the horns"
 483,power,F13,2,X24L,+,0.75,blue,"three lamp towers, smoke alarms, input module, receivers in the three door locks"
 484,power,F13,3,X24C,1.1,0.75,blue,"two computers, network switch, RS485 ports, input module"
-485,power,X24C,1.2,PC1,+,1,blue,supply
-486,power,PC1,-,X0V,1.1,1,white-blue,supply
-487,power,X24C,2.1,PC2,+,1,blue,supply
-488,power,PC2,-,X0V,1.2,1,white-blue,supply
-489,power,X24C,2.2,SW1,+,1,blue,supply
-490,power,SW1,-,X0V,2.1,1,white-blue,supply
-491,power,X24C,3.1,A3,+,1,blue,supply
-492,power,A3,-,X0V,2.2,1,white-blue,supply
+485,power,G12,+Vo,PC1,+,1,blue,"12 V, through the plug of its own supply"
+486,power,PC1,-,G12,-Vo,1,white-blue,"12 V, through the plug of its own supply"
+487,power,G12,+Vo,PC2,+,1,blue,"12 V, through the plug of its own supply"
+488,power,PC2,-,G12,-Vo,1,white-blue,"12 V, through the plug of its own supply"
+489,power,X24C,1.2,SW1,+,1,blue,supply
+490,power,SW1,-,X0V,1.1,1,white-blue,supply
+491,power,X24C,2.1,A3,+,1,blue,supply
+492,power,A3,-,X0V,1.2,1,white-blue,supply
 493,power,F13,4,X24F,1.1,0.75,blue,six fans
 494,power,X24F,1.2,power fan 1,+,1,blue,fan in the door
-495,power,power fan 1,-,X0V,3.1,1,white-blue,fan in the door
+495,power,power fan 1,-,X0V,2.1,1,white-blue,fan in the door
 496,power,X24F,2.1,power fan 2,+,1,blue,fan in the door
-497,power,power fan 2,-,X0V,3.2,1,white-blue,fan in the door
+497,power,power fan 2,-,X0V,2.2,1,white-blue,fan in the door
 498,power,X24F,2.2,D1 fan 1,+,1,blue,fan in the door
-499,power,D1 fan 1,-,X0V,4.1,1,white-blue,fan in the door
+499,power,D1 fan 1,-,X0V,3.1,1,white-blue,fan in the door
 500,power,X24F,3.1,D1 fan 2,+,1,blue,fan in the door
-501,power,D1 fan 2,-,X0V,4.2,1,white-blue,fan in the door
+501,power,D1 fan 2,-,X0V,3.2,1,white-blue,fan in the door
 502,power,X24F,3.2,D2 fan 1,+,1,blue,fan in the door
-503,power,D2 fan 1,-,X0V,5.1,1,white-blue,fan in the door
+503,power,D2 fan 1,-,X0V,4.1,1,white-blue,fan in the door
 504,power,X24F,4.1,D2 fan 2,+,1,blue,fan in the door
-505,power,D2 fan 2,-,X0V,5.2,1,white-blue,fan in the door
-506,power,safety circuit,X0 no. 1,X0V,6.1,1,white-blue,zero of the safety circuit
-507,power,safety circuit,X0 no. 2,X0V,6.2,1,white-blue,zero of the safety circuit
-508,power,safety circuit,X0 no. 3,X0V,7.1,1,white-blue,zero of the safety circuit
-509,power,safety circuit,X0 no. 4,X0V,7.2,1,white-blue,zero of the safety circuit
-510,power,safety circuit,X0 no. 5,X0V,8.1,1,white-blue,zero of the safety circuit
-511,power,safety circuit,X0 no. 6,X0V,8.2,1,white-blue,zero of the safety circuit
-512,power,safety circuit,X0 no. 7,X0V,9.1,1,white-blue,zero of the safety circuit
-513,power,safety circuit,X0 no. 8,X0V,9.2,1,white-blue,zero of the safety circuit
-514,power,safety circuit,X0 no. 9,X0V,10.1,1,white-blue,zero of the safety circuit
-515,power,safety circuit,X0 no. 10,X0V,10.2,1,white-blue,zero of the safety circuit
-516,power,safety circuit,X0 no. 11,X0V,11.1,1,white-blue,zero of the safety circuit
-517,power,safety circuit,X0 no. 12,X0V,11.2,1,white-blue,zero of the safety circuit
-518,power,safety circuit,X0 no. 13,X0V,12.1,1,white-blue,zero of the safety circuit
-519,power,safety circuit,X0 no. 14,X0V,12.2,1,white-blue,zero of the safety circuit
-520,power,safety circuit,X0 no. 15,X0V,13.1,1,white-blue,zero of the safety circuit
-521,power,safety circuit,X0 no. 16,X0V,13.2,1,white-blue,zero of the safety circuit
-522,power,safety circuit,X0 no. 17,X0V,14.1,1,white-blue,zero of the safety circuit
-523,power,safety circuit,X0 no. 18,X0V,14.2,1,white-blue,zero of the safety circuit
-524,power,X0B,23,X0V,15.1,2.5,white-blue,"bar to the comb, one link for eight terminals"
-525,power,X0B,24,X0V,15.2,2.5,white-blue,"bar to the comb, one link for eight terminals"
+505,power,D2 fan 2,-,X0V,4.2,1,white-blue,fan in the door
+506,power,safety circuit,X0 no. 1,X0V,5.1,1,white-blue,zero of the safety circuit
+507,power,safety circuit,X0 no. 2,X0V,5.2,1,white-blue,zero of the safety circuit
+508,power,safety circuit,X0 no. 3,X0V,6.1,1,white-blue,zero of the safety circuit
+509,power,safety circuit,X0 no. 4,X0V,6.2,1,white-blue,zero of the safety circuit
+510,power,safety circuit,X0 no. 5,X0V,7.1,1,white-blue,zero of the safety circuit
+511,power,safety circuit,X0 no. 6,X0V,7.2,1,white-blue,zero of the safety circuit
+512,power,safety circuit,X0 no. 7,X0V,8.1,1,white-blue,zero of the safety circuit
+513,power,safety circuit,X0 no. 8,X0V,8.2,1,white-blue,zero of the safety circuit
+514,power,safety circuit,X0 no. 9,X0V,9.1,1,white-blue,zero of the safety circuit
+515,power,safety circuit,X0 no. 10,X0V,9.2,1,white-blue,zero of the safety circuit
+516,power,safety circuit,X0 no. 11,X0V,10.1,1,white-blue,zero of the safety circuit
+517,power,safety circuit,X0 no. 12,X0V,10.2,1,white-blue,zero of the safety circuit
+518,power,safety circuit,X0 no. 13,X0V,11.1,1,white-blue,zero of the safety circuit
+519,power,safety circuit,X0 no. 14,X0V,11.2,1,white-blue,zero of the safety circuit
+520,power,safety circuit,X0 no. 15,X0V,12.1,1,white-blue,zero of the safety circuit
+521,power,safety circuit,X0 no. 16,X0V,12.2,1,white-blue,zero of the safety circuit
+522,power,safety circuit,X0 no. 17,X0V,13.1,1,white-blue,zero of the safety circuit
+523,power,safety circuit,X0 no. 18,X0V,13.2,1,white-blue,zero of the safety circuit
+524,power,X0B,23,X0V,14.1,2.5,white-blue,"bar to the comb, one link for eight terminals"
+525,power,X0B,24,X0V,14.2,2.5,white-blue,"bar to the comb, one link for eight terminals"
 526,power,G:P-H1,+V,Q:N09 Oven heater,1,4,black,48 V for the heaters
 527,power,Q:N09 Oven heater,2,rail N09,X48:+,2.5,black,N09 Oven heater
 528,power,rail N09,X48:0V,G:P-H1,-V,2.5,black,"N09 Oven heater, return"
@@ -587,7 +587,7 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 586,D2,D2-27,OUT,D2-28,IN,Cat 6,cable,EtherCAT from drive to drive
 587,D2,D2-28,OUT,D2-29,IN,Cat 6,cable,EtherCAT from drive to drive
 588,power,PC1,USB1,A3,USB,USB,cable,RS485 ports
-589,power,PC1,LAN1,SW1,1,Cat 6,cable,network
+589,power,N1,LAN,SW1,1,Cat 6,cable,network
 590,power,PC2,LAN1,SW1,2,Cat 6,cable,network
 591,power,PC3,LAN1,SW1,3,Cat 6,cable,network
 592,power,A3,8A,A2,A,0.25,white,the safety state has a line of its own
@@ -2022,3 +2022,7 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 2021,D2,V:D2-29,housing,PE2,17,2.5,green-yellow,earth
 2022,D2,D2-29,U V W PE,motor N01/Z6 braked servo,plug,cable,cable,motor cable 10.0 m
 2023,D2,D2-29,CN2,motor N01/Z6 braked servo,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+2024,D2,D2-29,OUT,power PC1,LAN1,Cat 6,cable,EtherCAT from drive to drive
+2025,power,PC1,USB2,N1,USB,USB,cable,network of the house
+2026,power,X24C,2.2,G12,+Vin,1,blue,supply of the 12 V converter
+2027,power,G12,-Vin,X0V,15.1,1,white-blue,supply of the 12 V converter

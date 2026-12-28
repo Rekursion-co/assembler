@@ -144,7 +144,9 @@ class Ring:
 class Gate:
     """What the program does with it: work that has begun goes on, new work waits until the ring is shut again or a person has said that the line may go on without it."""
 
-    def __init__(s, chain, journal, clock=time.time):
+    def __init__(s, chain, journal, clock=time.time, untested=''):
+        """untested: what proof() says."""
+        s.untested = untested
         s.chain, s.ring, s.j, s.clock = chain, chain.master.ring, journal, clock
         s.seen, s.t, s.place = '', -9.0, ''
         old = journal.mem.get('drives', {})
@@ -189,7 +191,7 @@ class Gate:
         if s.place:
             text = f'One of the two ways to the drives is open. {s.place}. What runs goes on. ' + (f'New work may begin for {left:.1f} h more' if left else 'New work waits')  # fmt: skip
         else:
-            text = s.ring.loose()
+            text = s.ring.loose() or s.untested
         return dict(text=text, ask=bool(s.place) and not left)
 
 

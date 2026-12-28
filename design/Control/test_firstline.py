@@ -16,9 +16,17 @@ CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
 
 
 def built():
-    """What stands in the first line by its own lists: rows of its drives, names of its rails."""
+    """What stands in the first line by its own lists: rows of its drives, its modules."""
     rd = lambda f: list(csv.DictReader(open(E / f, encoding='utf-8-sig', newline='')))
-    return rd('drives.csv'), {r['rail'] for r in rd('rails.csv')}
+    rails, free = {r['rail'] for r in rd('rails.csv')}, {(r['rail'], r['slot']) for r in rd('empty_modules.csv')}
+    return rd('drives.csv'), [
+        r for r in modules.addresses() if r['rail'] in rails and (r['rail'], r['slot']) not in free
+    ]
+
+
+LOAD = dict(
+    fc=3, form='int32 hi', places=[0, 2, 4, 6]
+)  # registers of the load cell module as registers.py would find them, made up
 
 
 class Line:
@@ -39,7 +47,7 @@ class Line:
         s.q, s.t, s.next = q, 0.0, 0.0
         names = only or q.site['installed']
         cfg = dict(machines={m: dict(CFG['machines'][m], serve={}) for m in names}, interlocks=[p for p in CFG['interlocks'] if all(k in names for k in p)])  # fmt: skip
-        there = [r for r in modules.addresses() if r['rail'] in rails and r['machine'] in names]
+        there = [r for r in rails if r['machine'] in names]
         s.old = standin.time, ethercat.time, ethercat.threading
         standin.time = ethercat.time = types.SimpleNamespace(monotonic=lambda: s.t, sleep=lambda dt: None)
         ethercat.threading = types.SimpleNamespace(Thread=lambda target, args=(), daemon=True: types.SimpleNamespace(start=lambda: target(*args), is_alive=lambda: False, join=lambda *a: None))  # fmt: skip
@@ -57,7 +65,7 @@ class Line:
         servo = [d for c in cfg['machines'].values() for a in c['axes'].values() if a['kind'] == 'servo' for d in a['drives']]  # fmt: skip
         s.chain, lines = run.real(q.site, tab, servo)
         lines = {i: modbus.Line(w.port[i]) for i in lines}  # the ports are open, now without waiting for each byte
-        s.bus = type('Counted', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(cfg, tab, s.chain, lines, w.cal(), maps=registers.known() | dict(TC1=simhw.TC))  # fmt: skip
+        s.bus = type('Counted', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(cfg, tab, s.chain, lines, w.cal(), maps=registers.known() | dict(TC1=simhw.TC, LC3=LOAD))  # fmt: skip
         run.safety_input(s.bus, q.site['safety'])
         s.plant = R.Plant(cfg, s.bus, None, {})
         s.gate = ring.Gate(s.chain, s.plant.j, lambda: s.t) if s.chain and s.chain.master.ring else None
@@ -143,8 +151,11 @@ def lists(bad):
     if want != have:
         bad.append(f'site.json expects other motors than the lists of the first line: {sorted(want ^ have)[:6]}')
     mine = {r['rail'] for r in run.on_the_rails(site) if r['machine'] in site['installed']}
-    if mine != {r['rail'] for r in modules.addresses() if r['rail'] in rails and r['machine'] in site['installed']}:
+    if mine != {r['rail'] for r in rails if r['machine'] in site['installed']}:
         bad.append('site.json expects other rails than the lists of the first line')
+    key = lambda L: {(r['rail'], r['slot'], r['module']) for r in L if r['machine'] in site['installed']}
+    if odd := key(run.on_the_rails(site)) ^ key(rails):
+        bad.append(f'site.json expects other modules than the lists of the first line: {sorted(odd)[:6]}')
     order = [n for _, n, *_ in run.cable_list(site)]
     wires = [r for r in csv.DictReader(open(E / 'connections.csv', encoding='utf-8-sig')) if r['use'] == 'EtherCAT from drive to drive' and re.match('IN|NET in', r['to_terminal'])]  # fmt: skip
     if order != [r['to_device'] for r in wires]:
@@ -221,6 +232,12 @@ WRONG = (
 QUIET = (
     ('the empty rail is expected', lambda q: q.site.update(empty_rails=[]), 'N02'),
     ('a module is dead', lambda q: q.silent.append(('N04', '', '2')), 'N04'),
+    (
+        'the load cell module of the test cell is not there',
+        lambda q: q.silent.append(('E-Harness', '', '4')),
+        'E-Harness',
+    ),
+    ('a load cell module is expected that nobody buys', lambda q: q.site.update(empty_places=[]), 'N17'),
 )
 
 
@@ -274,8 +291,12 @@ def main():
         else:
             bad.append(f'{what}: not said, {L[:3]}')
     site = run.first_site()
+    asks = set()
     for m, L in run.missing(CFG, site, [], site['installed']).items():
         bad += [f'{m}: {w}' for w in L if 'can fall' in w or 'installed' in w]
+        asks |= {m for w in L if 'registers of the LC3' in w}
+    if asks != {'E-Harness'}:
+        bad.append(f'registers of a load cell module are asked for at {sorted(asks)}, only E-Harness has one')
     total = len(WRONG) + len(QUIET) + 3
     print(f'program on the first line: {len(run.first_line())} machines, {n[1]} drives with {n[0]} motors, {n[2]} rails, {did} jobs begun together and {whole} of them done, {far:.0f} s of calculated time | {sum(bool(c) for _, c in PULLS)} network cables pulled one after the other meanwhile, two at once stop {hit} machines | built wrong in {total} ways, noticed {seen} | {time.time() - t:.0f} s | wrong {len(bad)}', *bad, sep='\n   ' if bad else ' ')  # fmt: skip
     return bad
