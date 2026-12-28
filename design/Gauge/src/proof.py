@@ -589,16 +589,23 @@ class Replay:
             near = np.flatnonzero((np.abs(cen - c2) < ext + e2).all(1))
             if g == holder:  # they do not move against each other
                 near = near[:1]
-            for i in range(0, len(near), 400):
-                w = near[i : i + 400]
-                X = np.einsum('nij,mj->nmi', Q[w], P) + u[w][:, None]
-                X = np.einsum('nmi,nij->nmj', X - t[w][:, None], R[w])
-                on = ((X > 0) & (X < s.solid.size)).all(2)
-                k = np.argwhere(on)
-                if len(k):
-                    hit = s.solid.has(X[on])
-                    for m in {words[w[j]] for j in k[hit, 0]}:
-                        s.no(f'4 the {n.lower()} is in the metal: {m}')
+            if not len(near):
+                continue
+            # the tool as the part sees it: few different turns, many places
+            M = np.einsum('nji,njk->nik', Q[near], R[near])
+            v = np.einsum('nj,nji->ni', (u - t)[near], R[near])
+            _, one, back = np.unique(M.reshape(-1, 9).round(9), axis=0, return_index=True, return_inverse=True)
+            for j, k in enumerate(one):
+                D, w = P @ M[k], np.flatnonzero(back.ravel() == j)
+                D = D[((D + v[w].max(0) > 0) & (D + v[w].min(0) < s.solid.size)).all(1)]
+                for i in range(0, len(w) if len(D) else 0, 400):
+                    X = D[None] + v[w[i : i + 400]][:, None]
+                    on = ((X > 0) & (X < s.solid.size)).all(2)
+                    k = np.argwhere(on)
+                    if len(k):
+                        hit = s.solid.has(X[on])
+                        for m in {words[near[w[i + q]]] for q in k[hit, 0]}:
+                            s.no(f'4 the {n.lower()} is in the metal: {m}')
 
     def meet(s, A, words, holder, own):
         c, st = s.g.c, s.g
