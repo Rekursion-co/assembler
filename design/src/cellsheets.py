@@ -25,8 +25,8 @@ import cellfix, cellorder as co, cellparts as cp, cellpoints as pt, cutlist as c
 H = cp.H
 N = cp.N
 WORKERS = int(os.environ.get('SHEET_WORKERS', '3'))
-GRADE = {'EN AW-6082': 'EN AW-6082-T6', 'EN AW-5754': 'EN AW-5754-H22', 'S275': 'S275JR', 'C45': 'C45 bright', 'brass': 'brass CW614N', 'PETG': 'PETG', 'mineral': 'mineral casting', 'GPO-3': 'GPO-3 glass laminate'}  # fmt: skip
-FAMILY = {'EN': 'aluminium', 'S2': 'steel', 'C4': 'steel', 'br': 'steel'}  # brass comes in the thicknesses of steel
+GRADE = {'EN AW-6082': 'EN AW-6082-T6', 'EN AW-5754': 'EN AW-5754-H22', 'S275': 'S275JR', 'C45': 'C45 bright', 'brass': 'brass CW614N', 'PETG': 'PETG', 'mineral': 'mineral casting', 'GPO-3': 'GPO-3 glass laminate', 'plywood': 'plywood, film faced'}  # fmt: skip
+FAMILY = {'EN': 'aluminium', 'S2': 'steel', 'C4': 'steel', 'br': 'steel', 'plyw': 'wood'}  # brass comes in the thicknesses of steel
 WAY = {(0, 1): '+x', (0, -1): '-x', (1, 1): '+y', (1, -1): '-y', (2, 1): '+z', (2, -1): '-z'}
 KIND = {'head': 'counterbore', 'clear': 'clearance', 'thread': 'thread', 'bore': 'bore'}
 
@@ -483,11 +483,12 @@ def cut_list(cell, G, page, kg):
             form, work = 'sheet', (
                 'flat size, the workshop corrects it for its bend radius' if min(p.size) > t + 0.1 else 'cut to size'
             )
-            if t * w * ln * dens < 1.02 * kg[p.name]:  # several ducts in one part have no single flat size
+            # several ducts in one part have no single flat size. A wall of wood is one flat piece
+            if fam != 'wood' and t * w * ln * dens < 1.02 * kg[p.name]:
                 ln = math.ceil(1.05 * kg[p.name] / (t * w * dens))
                 work = 'area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them'
             buy = t * w * ln * dens
-            first = 'workshop outside: laser cutting and folding'
+            first = 'timber dealer, sawn to size' if fam == 'wood' else 'workshop outside: laser cutting and folding'
             later = (
                 'H-Form-press folds it, cut outside'
                 if w <= min(LIMIT['folder']) and ln <= max(LIMIT['folder']) and t <= 1.01

@@ -33,7 +33,7 @@ LEAD = literal('fixings.py', 'LEAD')  # a blind hole is this much deeper than it
 LENGTHS = literal('fixings.py', 'LENGTHS')  # stocked lengths, ISO 4762
 STEEL_NM = literal('release.py', 'TORQUE')  # thread in steel
 CLEAR = {2: 2.4, 2.5: 2.9, 3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9.0, 10: 11.0}  # ISO 273, medium
-HEAD = {3: 5.5, 4: 7.0, 5: 8.5, 6: 10.0, 8: 13.0}  # ISO 4762
+HEAD = {3: 5.5, 4: 7.0, 5: 8.5, 6: 10.0, 8: 13.0, 10: 16.0}  # ISO 4762
 POCKET = {**literal('fixings.py', 'POCKET'), 8: 15.0}
 LENGTHS[8] = (12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
 LEAD[8] = 2.5
@@ -41,6 +41,7 @@ SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not
 DENSITY = {  # g/cm3
     'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'bronze': 8.8, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
     'plastic with PTFE': 1.6, 'felt': 0.3, 'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
+    'plywood': 0.65,
 }  # fmt: skip
 CUT = ('mill', 'bar', 'turn')  # made by taking metal away
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}
@@ -48,7 +49,7 @@ NAMED = re.compile(
     r'\bM\d+|\bscrews?\b|\brivets?\b|\banchors?\b|\bstraps?\b|\bbrackets?\b|\bangles?\b|\bhinge\b|\bpins?\b|\bpinned\b|\bkey\b|\bclips?\b|\bclipped\b|\bthread\b|\bband\b'
 )
 IN_WORDS = ' thread '
-PITCH = {'M3': 0.5, 'M4': 0.7, 'M5': 0.8, 'M6': 1.0, 'M8': 1.25, 'M10': 1.5}  # ISO 261, coarse
+PITCH = {'M3': 0.5, 'M4': 0.7, 'M5': 0.8, 'M6': 1.0, 'M8': 1.25, 'M10': 1.5, 'M12': 1.75, 'M16': 2.0}  # ISO 261, coarse
 
 
 def core(name):
