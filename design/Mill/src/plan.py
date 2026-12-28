@@ -1,6 +1,6 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, data/clamps.csv, data/parts_in_reach.csv and data/reach.csv.
 
-python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py and data/proof.csv of `verify mill proof`.
+python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py data/proof.csv of `verify mill proof` and data/drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix,
 and needs no more cutters than the disc holds.
 Places are counted from the left front corner of the pallet: u along its long side, v away from the aisle, in mm.
@@ -40,6 +40,7 @@ def write(name, rows):
 
 
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
+DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
 P = {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 B = {r['name']: float(r['value']) for r in table(HOME / 'inputs/pallet.csv')}
@@ -113,6 +114,8 @@ def why_not(r, out):
             return 'its program failed the test'
         if float(saw['left_mm3']) > max(20, 0.03 * float(saw['cut_mm3'])):
             return 'metal stays behind'
+    elif r['program'] not in DRILLED or DRILLED[r['program']]['faults']:
+        return 'its program failed the test'
     if not places(r):
         return 'no place for the clamps'
     return ''
