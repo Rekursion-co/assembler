@@ -7,6 +7,7 @@
 drawings.pdf    one sheet for each made part, equal parts share one. Drawn like the sheets of the brackets, with the same code (sheets.py)
 holes.csv       every hole, thread and bore          cut_list.csv    raw stock, who makes it, mass to buy
 sequence.csv    order of assembly                     inspection.csv  sizes that matter, limits and tool
+marked.csv      holes that are marked from a bought part, with the room for the drill          welds.csv       every seam
 open_points.csv what cannot be made or fastened as drawn, with a proposal
 README.md       what is there and in which order to use it
 
@@ -19,7 +20,7 @@ import collections as C, concurrent.futures as cf, csv, hashlib, io, json, math,
 sys.dont_write_bytecode = True
 import numpy as np
 
-import cellorder as co, cellparts as cp, cellpoints as pt, cutlist as cl, fits, inspection as ins, sheets
+import cellfix, cellorder as co, cellparts as cp, cellpoints as pt, cutlist as cl, fits, inspection as ins, sheets
 
 H = cp.H
 N = cp.N
@@ -77,7 +78,12 @@ def local(p):
     return dict(add=add, cut=cut)
 
 
-def family(cell):
+def said(fix, p):
+    """What the sheet says in words, without the numbers of the other parts: two equal parts may carry two equal pumps."""
+    return sorted(re.sub(r'(?<=[a-z]) \d+(?=[ :,)]|$)| line \d+', '', t) for t in fix.text(p))
+
+
+def family(cell, fix):
     """Made parts in groups of equal ones: same shape, same holes, same fits, standing the same way."""
     G = C.OrderedDict()
     for p in cell.parts:
@@ -88,7 +94,16 @@ def family(cell):
         fit += [(e['fit'], e['name']) for e in p.leans] + [(k, w, up) for q in p.pockets for k, w, up, *_ in q['play']]
         seat = sorted((str(m.material), k, round(float(x - p.lo[k]), 2), w) for m, k, x, w, _ in p.seats)
         key = json.dumps(
-            [p.make, p.material, p.note, sorted(map(str, p.solid['add'])), sorted(map(str, p.solid['cut'])), fit, seat]
+            [
+                p.make,
+                p.material,
+                p.note,
+                sorted(map(str, p.solid['add'])),
+                sorted(map(str, p.solid['cut'])),
+                fit,
+                seat,
+                said(fix, p),
+            ]
         )
         G.setdefault(key, []).append(p)
     return list(G.values())
@@ -150,6 +165,10 @@ def size(h):
     if h.kind == 'thread':
         return f'{h.screw.size}-6H, thread {N(h.thread)} long, drill {N(h.d)}'
     near = f', {h.near}' if h.near else ''
+    if h.fit.startswith(cp.IN_WORDS):  # a thread of its own: the round is drawn as wide as its name
+        name = h.fit[len(cp.IN_WORDS) :]
+        core = f', core hole {N(cp.core(name))}' if h.kind == 'bore' else ''
+        return f"Ø{N(h.d)} {cp.IN_WORDS.strip()} {name}-{'6H' if h.kind == 'bore' else '6g'}{core}{near}"
     if re.match(r'[A-Zh]\d', h.fit):
         return f'Ø{N(h.name)} {h.fit} ({fits.text(h.name, h.fit)}){near}'
     return f'Ø{N(h.d)}{h.fit}{near}'
@@ -281,7 +300,7 @@ def beside(what, q, p):
     return np.linalg.norm(np.cross(m, q.d)) < 0.05 and 0 < m @ q.d < q.long
 
 
-def describe(cell, Q, F):
+def describe(cell, Q, F, fix):
     p = Q[0]
     ties = C.OrderedDict()
     for by, how, down in cell.ties[p.name]:
@@ -297,6 +316,12 @@ def describe(cell, Q, F):
     text = [f"Mass {kg:.3g} kg.", p.note[:1].upper() + p.note[1:].rstrip('.') + '.' if p.note else '']
     if ties:
         text.append('Without screws: ' + '; '.join(ties) + '.')
+    own = fix.text(p)
+    text += [t[:1].upper() + t[1:].rstrip('.') + '.' for t in own]
+    for q in Q[1:]:
+        L = [m[0] for t in fix.text(q) if t not in own for m in [re.search(r'(marked|welds)\.csv, line \d+', t)] if m]
+        if L:
+            text.append(f"For {q.name}: {'; '.join(L)}.")
     if any(re.match(r'[A-Z]\d', h.fit) for h in p.bores) or p.seats:
         text.append('Bores with a fit and faces under rails in one clamping, 0.02 to each other.')
     word = {'print': ', printed', 'turn': ', turned', 'sheet': ', sheet', 'cast': ', cast'}.get(p.make, '')
@@ -337,12 +362,13 @@ def holes_table(cell, page):
             first = h.a if h.w > 0 else h.b
             c[h.k] = first - p.org[h.k]
             fit = h.fit if re.match(r'[A-Zh]\d', h.fit) else ''
+            own = h.fit[len(cp.IN_WORDS) :] if h.fit.startswith(cp.IN_WORDS) else ''
             out.append(
                 dict(
                     part_no=p.no, part=p.name, page=page.get(p.name, ''), who='bought, must have it' if p.bought else 'make',
                     x=N(c[0]), y=N(c[1]), z=N(c[2]), way=WAY[h.k, h.w], dia=N(h.name if fit else h.d), depth=N(h.b - h.a),
-                    through='yes' if h.through else 'no', kind=KIND[kind], thread=h.screw.size if kind == 'thread' else '',
-                    thread_mm=N(h.thread) if kind == 'thread' else '', fit=fit, screw_row=h.screw.i if h.screw else '', use=h.other or h.near,
+                    through='yes' if h.through else 'no', kind=KIND[kind], thread=h.screw.size if kind == 'thread' else own,
+                    thread_mm=N(h.thread) if kind == 'thread' else N(h.b - h.a) if own else '', fit=fit, screw_row=h.screw.i if h.screw else '', use=h.other or h.near,
                 )
             )  # fmt: skip
         for e in p.leans:
@@ -533,8 +559,11 @@ DO = (
 )
 
 
-def sequence(cell, R, steps, page):
+def sequence(cell, R, steps, page, fix):
     out = []
+    marks, seams = C.defaultdict(list), C.defaultdict(list)
+    for i, r in enumerate(fix.marked, 1):
+        marks[r['after']].append(i)
     for i, s in enumerate(steps, 1):
         p = R.P[s['head']]
         G = C.OrderedDict()
@@ -592,6 +621,23 @@ def sequence(cell, R, steps, page):
         if p.listed_kg >= 16 or sum(R.P[q].listed_kg for q in s['parts']) >= 16:
             note.append('heavy, two people or a hoist')
         others = [R.P[q].name for q in s['parts'] if q != s['head']]
+        for n in (R.P[q].name for q in s['parts']):
+            if marks[n]:
+                note.append(f"mark the holes of {n} from the part itself, take it off again, drill: marked.csv, line {' and '.join(map(str, marks[n]))}")  # fmt: skip
+        here = {R.P[q].name for q in s['parts']}
+        seams_ = [
+            i
+            for i, r in enumerate(fix.welds, 1)
+            if {r['part_a'], r['part_b']} & {p.name}
+            and any(
+                j.by
+                and 'weld' in j.how
+                and {r['part_a'], r['part_b']} <= {p.name, j.by, *(R.P[q].name for q in j.parts)}
+                for j in s['joints']
+            )
+        ]
+        if seams_:
+            note.append(f"welds.csv, line {' and '.join(map(str, seams_))}")
         out.append(
             dict(
                 step=i,
@@ -800,6 +846,7 @@ def readme(cell, G, T, pages):
     no = [r for r in T['sequence.csv'] if r['key_reaches'] not in ('', 'yes')]
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
+    asked = sum(r['kind'].startswith('question for a') for r in T['open_points.csv'])
     L = [
         '# Building '
         + ('our own linear unit' if cell.name in cp.UNITS else f'the {cell.name.lower().rstrip("s")} cell'),
@@ -817,6 +864,20 @@ def readme(cell, G, T, pages):
         f'| 2 | [cut_list.csv](cut_list.csv) | Raw stock for {made} made parts, {buy:,.0f} kg to buy, and who makes them |',
         f'| 3 | [drawings.pdf](drawings.pdf) | {len(G)} sheets for {made} parts, equal parts share one ({pages} pages) |',
         f'| 4 | [holes.csv](holes.csv) | The {sum(r["who"] == "make" for r in T["holes.csv"]):,} holes and bores to make, and {sum(r["who"] != "make" for r in T["holes.csv"]):,} that the bought parts must have |',
+        *(
+            [
+                f'| 4 | [marked.csv](marked.csv) | {len(T["marked.csv"])} lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |'
+            ]
+            if T['marked.csv']
+            else []
+        ),
+        *(
+            [
+                f'| 4 | [welds.csv](welds.csv) | {len(T["welds.csv"])} seams with size, length, filler, order, and what is milled afterwards |'
+            ]
+            if T['welds.csv']
+            else []
+        ),
         f'| 5 | [inspection.csv](inspection.csv) | {len(T["inspection.csv"])} sizes to measure, with limits and tool |',
         f'| 6 | [sequence.csv](sequence.csv) | {len(T["sequence.csv"])} steps to put {len(cell.parts)} parts together, with screws, torque and key |',
         '',
@@ -837,13 +898,22 @@ def readme(cell, G, T, pages):
         f'- **{W["1"]} points stop the making or the assembly** (weight 1)'
         + (': ' + ', '.join(f'{k} ({n})' for k, n in kinds.most_common()) if kinds else '')
         + '.',
-        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).',
+        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).'
+        + (
+            f' {asked} of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.'
+            if asked
+            else ''
+        ),
         (
             f'- In {len(no)} steps of the sequence a key does not reach all screws.'
             if no
             else '- A key reaches every screw in the order of the sequence.'
         ),
-        f'- {len(words)} fixings exist in words only, such as "two M4". Their holes are on no sheet.',
+        (
+            f'- {len(words)} fixings exist in words only, such as "two M4". Their holes are on no sheet.'
+            if words
+            else '- Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.'
+        ),
         '- Threads in bought parts are taken from the screws. Compare them with the maker\'s sheet before ordering.',
         '- Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.',
         '- A competent person has to check and sign the sheets, the fits and the torque values.',
@@ -863,11 +933,23 @@ def text_of(rows):
     return f.getvalue()
 
 
-FILES = ('open_points.csv', 'cut_list.csv', 'drawings.pdf', 'holes.csv', 'inspection.csv', 'sequence.csv', 'README.md')
+FILES = (
+    'open_points.csv',
+    'cut_list.csv',
+    'drawings.pdf',
+    'holes.csv',
+    'marked.csv',
+    'welds.csv',
+    'inspection.csv',
+    'sequence.csv',
+    'README.md',
+)
+OURS = ('cell_fixings', 'cell_sizes', 'cell_welds', 'cell_questions')  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (
     'cellsheets',
     'cellparts',
+    'cellfix',
     'cellorder',
     'cellpoints',
     'cellsolid',
@@ -891,7 +973,9 @@ def made_from(name):
     for r in out:
         p = H / r['file']
         r['sha256'] = sha(p.read_bytes()) if p.exists() else 'missing'
-    return out
+    return out + [
+        dict(what='table', file=f'inputs/{f}.csv', sha256=sha(json.dumps(cellfix.rows(f, name)).encode())) for f in OURS
+    ]
 
 
 def one(name):
@@ -902,7 +986,8 @@ def one(name):
     sheets.ISSUE = sheets.ISSUE.replace('Issue B', 'Issue A')  # the first issue of these sheets
     to.mkdir(exist_ok=True)
     cell = cp.Cell(name)
-    G = family(cell)
+    fix = cellfix.Fixings(cell)
+    G = family(cell, fix)
     made = {q.name: Q[0].name for Q in G for q in Q}
     F = solids({Q[0].name: Q[0].solid for Q in G})
     for Q in G:
@@ -914,11 +999,11 @@ def one(name):
     for n, m in made.items():
         drilled = sum(math.pi / 4 * h.d**2 * (h.b - h.a) for h in cell.by[n].holes)
         solid[n] = dict(pieces=F[m]['pieces'], volume=F[m]['volume'] + drilled)
-    points = pt.look(cell, R, free, why, solid)
+    points = pt.look(cell, R, free, why, solid, fix) + fix.reach(steps, R) + cellfix.questions(cell)
     doc, page, table, kg = fitz.open(), {}, {}, {}
     for Q in G:
         p, f = Q[0], F[Q[0].name]
-        d = describe(cell, Q, f)
+        d = describe(cell, Q, f, fix)
         rows = table[p.name] = lines(p, f)
         n = sheets.sheet(doc, d, f, rows, turning(p, f, rows, d))
         for q in Q:
@@ -944,10 +1029,15 @@ def one(name):
         'cut_list.csv': cut_list(cell, G, page, kg),
         'holes.csv': holes_table(cell, page),
         'inspection.csv': inspect(cell, G, page, table),
-        'sequence.csv': sequence(cell, R, steps, page),
+        'sequence.csv': sequence(cell, R, steps, page, fix),
+        'marked.csv': fix.table(steps, R),
+        'welds.csv': [dict(no=i, pages=' and '.join(str(page[r[k]]) for k in ('part_a', 'part_b')), **r) for i, r in enumerate(fix.welds, 1)],
     }  # fmt: skip
     for f, rows in T.items():
-        (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
+        if rows:
+            (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
+        elif (to / f).exists():  # this cell has no weld, or no hole to mark
+            (to / f).unlink()
     (to / 'README.md').write_text(readme(cell, G, T, pages), encoding='utf-8', newline='\n')
     (to / 'made_from.csv').write_text(text_of(made_from(name)), encoding='utf-8', newline='\n')
     W = C.Counter(q['weight'] for q in points)

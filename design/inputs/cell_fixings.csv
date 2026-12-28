@@ -1,0 +1,56 @@
+cell,part,by,way,hole,count,screw,holes_in,into,free,behind,measure
+Linear,Base,floor,holes,,6,M5,,,,,
+Linear,Stud*,Carriage,none,thread,,,,,,,
+Linear,Stud nut*,Eccentric stud*,none,thread,,,,,,,
+Gauge,Bed,Foot*,none,thread,,,,,,,
+Gauge,Tool plate,Foot*,none,thread,,,,,,,
+Gauge,Camera,Wrist,marked,thread,2,M3,,,,,"the lens stands square to the plate with the rings within 0.2 mm over 100 mm, then teach the camera"
+Gauge,* valve,Tool plate,marked,thread,2,M3,,,,,hold a finger on the port: no air when it is shut
+Gauge,Gripper plate,Wrist shaft,none,glue,,,,,,,
+Gauge,Wrist wheel,Wrist shaft,none,key,,,,,,,
+Gauge,Lock bar knob,Lock bar,none,thread,,,,,,,
+Gauge,Lock bar,Lock bar pin*,none,hook,,,,,,,
+Gauge,Probe,Probe body,none,thread,,,,,,,
+Gauge,Ring holder,Cutter holder,none,thread,,,,,,,
+Gauge,Tray in,Dock in,none,pin,,,,,,,
+Gauge,Tray out,Dock out,none,pin,,,,,,,
+Gauge,Dock leg *,shelf,holes,from below,2,M5,,,,,the dock is level within 0.3 mm from front to back
+Gauge,Housing left,shelf,holes,shelf,3,M4,,,,,no light passes under the wall
+Gauge,Housing right,shelf,holes,shelf,3,M4,,,,,no light passes under the wall
+Gauge,Housing back,shelf,holes,shelf,2,M4,,,,,no light passes under the wall
+Gauge,Housing front,shelf,holes,shelf,6,M4,,,,,all four hatches swing free and shut without a gap
+Gauge,Housing roof,Housing left,holes,rivet,5,,,,,,
+Gauge,Housing roof,Housing right,holes,rivet,5,,,,,,
+Gauge,Housing roof,Housing back,holes,rivet,7,,,,,,
+Gauge,Housing roof,Housing front,holes,rivet,7,,,,,,
+Gauge,Housing back,Housing left,holes,rivet,4,,,,,,
+Gauge,Housing back,Housing right,holes,rivet,4,,,,,,
+Gauge,Housing front,Housing left,holes,rivet,4,,,,,,
+Gauge,Housing front,Housing right,holes,rivet,4,,,,,,
+Gauge,Control box,shelf,none,magnet,,,,,,,
+Mill,Leg *,Bed,none,glue,,,,,,,
+Mill,Spindle nut,Spindle,none,thread,,,,,,,
+Mill,Cylinder lid,Spindle,none,thread,,,,,,,
+Mill,Spindle connections,Spindle,none,clip,,,,,,,
+Mill,Clamp cam*,Clamp shaft*,none,pin,,,,,,,
+Mill,Clamp bar*,Clamp pin*,none,pin,,,,,,,
+Mill,Clamp worm wheel*,Clamp shaft*,none,key,,,,,,,
+Mill,Arm worm wheel,Arm shaft,none,key,,,,,,,
+Mill,Arm,Arm shaft,none,key,,,,,,,
+Mill,Disc hub,Disc gearbox,none,fit,,,,,,,
+Mill,Hub set screw*,Disc hub,none,thread,,,,,,,
+Mill,Suction lid,Suction case,none,snap,,,,,,,
+Mill,Suction wheel,Suction motor,none,glue,,,,,,,
+Mill,Water pump,Water tank,marked,insert,2,M4,,,,,"no hum in the tank with the pump running, no drop under it after an hour"
+Mill,Oil mist unit,Supply tray,marked,thread,2,M4,,,,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",stands upright within 2 mm over its height
+Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws end 1 mm above it,the ball valve turns its full quarter without touching anything
+Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
+Mill,Suction drive,Suction motor plate,marked,thread,4,M3,,,,,a film of paste all over the plate of the drive when it is taken off once
+Mill,Post foot*,floor,holes,anchor,2,M8,,,,,"the rails stand upright within 0.1 over 600 mm, and parallel to each other"
+Mill,Chip rack,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
+Mill,Cabinet foot,floor,holes,anchor,4,M8,,,,,the cabinet rolls out and in without a push at its end
+Mill,Suction case,Suction inlet,holes,rivet,6,,,,,,
+Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,
+Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
+Mill,Cabinet door,Door tongue*,holes,rivet,2,,,,,,
+Mill,Clip screws*,Tool disc,none,thread,,,,,,,

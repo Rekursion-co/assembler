@@ -52,7 +52,7 @@ def together(L):
     return out
 
 
-def look(cell, R, free, why, solid):
+def look(cell, R, free, why, solid, fix):
     L = list(cell.points)
 
     def add(kind, parts, what, do, weight, place='', count=1):
@@ -148,7 +148,8 @@ def look(cell, R, free, why, solid):
                 3 if hollow else 2,
                 name,
             )
-        if not P[0].bought and q.under < max(1.5, 0.4 * q.M) - 0.01 < P[0].size[q.k]:
+        folded = P[0].make == 'sheet' and q.sink < 0.01  # the head lies on the sheet itself
+        if not P[0].bought and not folded and q.under < max(1.5, 0.4 * q.M) - 0.01 < P[0].size[q.k]:
             add(
                 'too little under the head',
                 q.names,
@@ -317,7 +318,10 @@ def look(cell, R, free, why, solid):
                 'head': f'pocket Ø{N(h.d)} for the head of {h.screw.size}',
             }[h.kind]
             wall = {'thread': max(0.8, 0.25 * h.M), 'clear': 0.8, 'head': 0.5}[h.kind]
-            share = [p.has(np.concatenate([ring(h.k, h.c, h.d / 2 + e, v) for v in t])).mean() for e in (0.03, wall)]
+            Q = [np.concatenate([ring(h.k, h.c, h.d / 2 + e, v) for v in t]) for e in (0.03, wall)]
+            # a pocket for a head may be a slot that is drawn open to one side
+            slot = lambda q: np.any([c.has(q) for c in p.cut if not c.rod] or [np.zeros(len(q), bool)], axis=0)
+            share = [(p.has(q) | slot(q)).mean() if h.kind == 'head' else p.has(q).mean() for q in Q]
             place = spot(p, h.screw.to(0))
             if share[0] < 0.985:
                 add(
@@ -460,7 +464,11 @@ def look(cell, R, free, why, solid):
                     3,
                 )
         for m in cp.OWN_THREAD.finditer(p.note + ' | ' + ' | '.join(h for _, h, _ in cell.ties[p.name])):
-            if float(m[2]) > 3:  # M6 x 50 is a screw and not a thread
+            if (
+                float(m[2]) > 3
+                or fix.said(p, m[0])
+                or any(h.fit == cp.IN_WORDS + f'M{m[1]} x {m[2]}' for h in p.bores + p.pins)
+            ):  # M6 x 50 is a screw and not a thread
                 continue
             add(
                 'thread only in words',
@@ -469,7 +477,7 @@ def look(cell, R, free, why, solid):
                 'Name length and place of the thread in the shape',
                 2,
             )
-        for said in (t for t in re.split(r'[,.;] ', p.note) if SHAPE.search(t)):
+        for said in (t for t in re.split(r'[,.;] ', p.note) if SHAPE.search(t) and not fix.said(p, t.strip())):
             add(
                 'shape only in words',
                 [p.name],
@@ -485,7 +493,11 @@ def look(cell, R, free, why, solid):
             a |= b
             for n in a:
                 welded[n] = a
+    drawn = {(r['part_a'], r['part_b']) for r in fix.welds}
+    seams = [(r['part'], r['by']) for r in cell.held if re.search('weld(?!ed nut)', r['how']) and r['by'] in by]
     for g in {id(g): g for g in welded.values()}.values():
+        if all(q in drawn for q in seams if q[0] in g):
+            continue
         names = sorted(g, key=lambda n: by[n].no)
         add(
             'weld without a drawing',
@@ -507,7 +519,7 @@ def look(cell, R, free, why, solid):
         a, b = by[r['part']], by.get(r['by'])
         if cp.NAMED.search(r['how']) and not (b and a.bought and b.bought) and 'cast in' not in r['how']:
             pair = {a.name, b.name if b else ''}
-            if any(pair <= set(q.names) for q in cell.screws):
+            if any(pair <= set(q.names) for q in cell.screws) or (r['part'], r['by']) in fix.of:
                 continue
             if b and any(t[3] == b.name for c in a.pockets for t in c['play']):
                 continue  # it runs in a slot that is drawn
@@ -578,7 +590,7 @@ def look(cell, R, free, why, solid):
                 'Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate',
                 1 if hard else 2,
             )
-    return together(L)
+    return together(L + fix.bad)
 
 
 def apart(a, b):

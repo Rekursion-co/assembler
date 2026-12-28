@@ -1,5 +1,5 @@
 no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
-LI001,1,Base,1,S275JR,flat,8,60,370,"sawn to size, 0/+0.5",1.338,1.394,workshop outside: milling,mill cell,
+LI001,1,Base,1,S275JR,flat,8,60,370,"sawn to size, 0/+0.5",1.337,1.394,workshop outside: milling,mill cell,
 LI002,2,Way left,1,S275JR,flat,8,10,284,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 284",0.1306,0.1784,workshop outside: milling,mill cell,
 LI003,3,Way right,1,S275JR,flat,8,10,284,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 284",0.1306,0.1784,workshop outside: milling,mill cell,
 LI004,4,Motor block,1,EN AW-6082-T6,plate,40,45,60,"sawn to size, 0/+0.5, finished size 36.5 x 45 x 60",0.2016,0.2916,workshop outside: milling,mill cell,
