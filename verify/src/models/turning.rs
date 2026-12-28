@@ -488,7 +488,17 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     hang(&mut g, "X", &[slide, house], [dz, dx, 0.0]);
     hang(&mut g, "B", &[slide], [dz, dx, 0.0]);
     hang(&mut g, "Turret", &[disc], [dz, dx, 0.0]);
-    hang(&mut g, "C", &[sf, sr], [0.0; 3]);
+    // what turns with the spindle rests on both bearings by the law of the lever. On the nearer one alone, 7 mm more of
+    // spindle would move 2.5 kg from one bearing to the other
+    for q in c.parts.iter().filter(|q| q.group == "C") {
+        let p: P3 = m(std::array::from_fn(|i| (q.lo[i] + q.hi[i]) / 2.0));
+        let share = ((p[0] - g.at[sr][0]) / (g.at[sf][0] - g.at[sr][0])).clamp(0.0, 1.0);
+        let size = std::array::from_fn(|i| (q.hi[i] - q.lo[i]) / 1000.0);
+        for (on, part) in [(sf, share), (sr, 1.0 - share)] {
+            let place = [g.at[on][0], p[1], p[2]];
+            g.mass(on, place, q.kg * part, size);
+        }
+    }
     let tail = g.at[beds[3]];
     g.mass(beds[3], [tail[0], tail[1], tail[2] + 0.15], c.load("Tail"), [0.3, 0.35, 0.15]);
     Lathe { grid: g, tool: tip, work }

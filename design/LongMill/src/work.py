@@ -184,15 +184,17 @@ def frame():
         k = 'xyz'.index(axis)
         block = (*(v for i, v in enumerate(size[no]) if i != k), size[no][k])
         tools = []
-        for h in hs:
+        for x, h in enumerate(hs):  # side by side, so that no hole counts as the start of the next one
             d, deep, thread = float(h['dia']), float(h['depth']), float(h['thread'] or 0)
-            tools.append((('spot', 10.0), 0, [], [(0, 0, 2.0, -1.0)]))
-            tools.append((('drill', d), 0, [], [(0, 0, 2.0, -deep)]))
+            tools.append((('spot', 10.0), 0, [], [(100 * x, 0, 2.0, -1.0)]))
+            tools.append((('drill', d), 0, [], [(100 * x, 0, 2.0, -deep)]))
             if h['kind'] == 'tapped':
-                tools.append((('tap', float(h['M'])), 0, [], [(0, 0, 5.0, -min(deep, thread or deep))]))
+                tools.append((('tap', float(h['M'])), 0, [], [(100 * x, 0, 5.0, -min(deep, thread or deep))]))
             if float(h['cbore'] or 0) > d:
                 wide = float(h['cbore'])
-                tools.append((('mill', 4.0), 0, [], [(0, 0, None, -float(h['cbore_depth'] or 1), (wide - 4.0) / 2)]))
+                tools.append(
+                    (('mill', 4.0), 0, [], [(100 * x, 0, None, -float(h['cbore_depth'] or 1), (wide - 4.0) / 2)])
+                )
         name = f'Programs/Frame/{no}_{axis}{"n" if float(into) < 0 else "p"}.holes'
         at = where('holes', block)
         if not at and block[2] > OWN['length_holes'] and max(block[:2]) <= OWN['bar_wide']:

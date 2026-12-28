@@ -48,7 +48,8 @@ def why_not(r):
     if r['stands'] == 'hand':
         return ''
     if float(r['seconds']) == 0:
-        return 'nothing to cut' if r['holes'] == '0' and not r['hand'] else 'no cutter reaches it'
+        # a side with holes by hand only never comes on the bed
+        return 'nothing to cut' if r['kind'] == 'holes' else 'no cutter reaches it'
     if r['kind'] == 'outline':  # what the second reader saw
         saw = PROOF[r['program']]
         if saw['faults'] or float(saw['over_mm3']) > 5:
@@ -164,6 +165,7 @@ def main():
         if not bad:
             good += sides_of(rows, n)
             jig[key] = sum(r['holes'] and int(r['holes']) for r in rows if r['stands'] == 'hand')
+            jig[key] += sum(int(r['hand'].split(' ')[0]) for r in rows if r['why'] and r['hand'][:1].isdigit())
     loads = pack(good)
     rows, each = [], collections.defaultdict(lambda: [0.0, 0.0, 0, 0])
     for i, q in enumerate(sorted(loads, key=lambda q: (q['stands'], q['metal'])), 1):
@@ -190,7 +192,10 @@ def main():
             e[1] += hand
             e[2] += 1
             e[3] += s['hand']
-    for k, v in jig.items():  # holes that a person drills in the ends of thick bars
+    for (
+        k,
+        v,
+    ) in jig.items():  # holes that a person drills in the ends of thick bars and on sides that never see the machine
         if v:
             each[k][1] += 60 * P['hand_min'] * v
             each[k][3] += v
