@@ -598,8 +598,13 @@ fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
-    let fits =
-        |n: &str, rule: &str| rule == "*" || n == rule || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '));
+    // a name stands for all names that begin with it, with = before it for this one body only
+    let fits = |n: &str, rule: &str| {
+        rule == "*"
+            || n == rule
+            || rule.strip_prefix('=') == Some(n)
+            || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '))
+    };
     list.iter().any(|(p, q)| (fits(a, p) && fits(b, q)) || (fits(b, p) && fits(a, q)))
 }
 

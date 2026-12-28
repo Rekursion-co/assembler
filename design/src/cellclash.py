@@ -3,7 +3,8 @@
 python design/src/cellclash.py [Cell ...] [--still] [--test]. Reads the tables of design/<Cell>/data and shares no code
 with the scripts that wrote them. It asks the same questions as the model motorcell in verify/, for computers that
 cannot run that program: two bodies collide if a point of a fine grid in the space that they share lies more than
-0.12 mm inside both. --still leaves the moves out. --test plants faults, each of them has to be noticed.
+0.12 mm inside both. In inputs/may_touch.csv a name also stands for all names that begin with it: Jaw pad for Jaw pad 2. With = before it, it
+stands for this one body: =Cutter is the cone, not the motor of the cutter. --still leaves the moves out. --test plants faults, each of them has to be noticed.
 """
 
 import csv
@@ -165,7 +166,7 @@ class Cell:
         return [(s.number[k], float(v)) for k, v in (q.split('=') for q in text.split(';') if '=' in q)]
 
     def allowed(s, a, b):
-        fits = lambda n, rule: rule == '*' or n == rule or n.startswith(rule + ' ')
+        fits = lambda n, rule: rule == '*' or n == rule or n.startswith(rule + ' ') or '=' + n == rule
         return any(fits(a, p) and fits(b, q) or fits(b, p) and fits(a, q) for p, q in s.may)
 
 
@@ -534,7 +535,14 @@ def test(name):
         ok = bool(set(looks[k](Cell(name, change))) - before[k])
         good += ok
         print(f'  {"yes" if ok else "NO "} {name}: {what}')
-    return good, len(faults)
+    exact = [(a, b) for a, b in Cell(name).may if a.startswith('=')]
+    if exact:  # the exception for one body must not hide its neighbours
+        c = Cell(name)
+        kin = [(b.name, q) for p, q in exact for b in c.parts if b.name.startswith(p[1:] + ' ')]
+        ok = bool(kin) and all(c.allowed(p[1:], q) for p, q in exact) and not any(c.allowed(a, q) for a, q in kin)
+        good += ok
+        print(f'  {"yes" if ok else "NO "} {name}: {len(kin)} neighbours of a body that may touch')
+    return good, len(faults) + bool(exact)
 
 
 if __name__ == '__main__':
