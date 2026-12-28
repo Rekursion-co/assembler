@@ -4,6 +4,8 @@ It shares no code with plan.py: own reading of data/part_shapes.csv, own search 
 of the cone. The bodies of the cell and their axes come from design/src/cellclash.py, but only pairs that have to touch are left out, by their full names.
 inputs/may_touch.csv leaves out more: its line `Cutter,part` also covers the cutter's motor, holder and stand.
 
+python design/Gauge/src/proof.py part [part ...] replays the lists of these parts, --test plants faults. jobs.py asks it for every part.
+
 Asked of every list of moves:
  1. the boxes in the tray are the part of the drawing, laid as the list says
  2. no axis leaves its limits, nor the ends of the cables that move with it
@@ -13,8 +15,8 @@ Asked of every list of moves:
  6. nothing else in the cell meets the part, the jaws or the arm
 """
 
+import collections as C
 import csv
-import itertools
 import math
 import sys
 
@@ -277,8 +279,13 @@ class Replay:
         s.g, s.rows, s.solid, s.metal = stage, rows, solid, metal
         s.bad, s.places, s.cuts = [], 0, []
         s.done = s.total = s.brushed = 0.0
+        s.form = {}  # bodies that this list has fitted, with their shape
         s.narrow, s.wide = 9.0, 0.0
-        s.touched = {}
+        s.touched, s.last = {}, None
+        s.wide_as, s.high_as = (
+            C.Counter(),
+            C.Counter(),
+        )  # touches for each diameter, and for each height over the lowest point
         s.weight = float(sizes[0]['kg'])
         s.bodies = list(stage.c.parts)
         s.boxes([cc.solid(t) for t in sizes[0]['bodies'].split('|')], lay(lies))
@@ -358,6 +365,7 @@ class Replay:
                 run = []
                 i = s.g.at[r['piece']]
                 s.bodies[i] = cc.Body(r['piece'], s.g.group[i], [cc.solid(t) for t in r['by'].split('|')], [])
+                s.form[i] = r['by']
                 s.tools = {}
             elif r['act'] == 'make':
                 own, holder = (s.M, s.t), 'base'
@@ -484,7 +492,8 @@ class Replay:
         if not (has(at_wall + 0.05 * w)[0] and not has(at_wall - 0.05 * w)[0]):
             s.no(f'5 {what}: no wall where the ball stops, step {r["step"]}')
             return
-        spots = [(e, f) for e in (-0.8, 0, 0.8) for f in (-0.4, 0, 0.4)] if what != 'touches the hole' else [(0, -0.4), (0, 0.4)]  # fmt: skip
+        wide = {'touches the hole': 0.0, 'touches the floor': 0.25}.get(what, 0.8)
+        spots = [(e, f) for e in (-wide, 0, wide) for f in (-min(wide, 0.4) or -0.4, 0, min(wide, 0.4) or 0.4)]
         Q = np.array([at_wall + e * side + f * up for e, f in spots])
         if not has(Q + 0.05 * w).all() or has(Q - 0.05 * w).any():
             s.no(f'5 {what}: the wall is not flat there, step {r["step"]}')
@@ -499,6 +508,14 @@ class Replay:
             elif what == 'touches an end':
                 s.felt.add('end')
         p = (at_wall - world[1]) @ world[0]
+        if what == 'touches the hole':  # two touches against each other give the diameter
+            if s.last and s.last[0] @ w < -0.99 and abs((s.last[1] - p) @ (world[0].T @ side)) < 0.01:
+                s.wide_as[round(float(np.linalg.norm(s.last[1] - p)), 1)] += 2
+                s.last = None
+            else:
+                s.last = w, p
+        if what in ('touches the floor', 'touches the lower side'):
+            s.high_as[round(float(ball[2] + 1 - cc.bounds(world, s.solid.lo, s.solid.hi)[0][2]), 1)] += 1
         s.touched.setdefault(what, set()).add((*np.round(n, 2), *np.round(p, 1)))
 
     # 4 for the metal, 6 for the bodies
@@ -620,7 +637,7 @@ class Replay:
             q, first, back = same[pair]
             w = first[np.unique(back[on[:, k]])]
             if b != n:
-                key = id(B[a]), id(B[b])
+                key = a, s.form.get(a, ''), b, s.form.get(b, '')
                 old = [st.known.get((*key, *q[i])) for i in w]
                 for i, v in zip(w, old):
                     if v:
@@ -730,6 +747,114 @@ class Replay:
         s.time = out
 
 
+def put(r, **to):
+    """A row with other places of some axes."""
+    v = dict(q.split('=') for q in r['to'].split(';') if q)
+    v |= {k: f'{float(v.get(k, 0)) + d:g}' for k, d in to.items() if k in v}
+    r['to'] = ';'.join(f'{k}={x}' for k, x in v.items())
+
+
+def test(names):
+    """Plants faults in sound lists. Each has to be named under the right number, and the sound lists must pass."""
+    import copy
+
+    import jobs
+    import plan
+
+    stage, forms = Stage(), {r['shape']: r for r in table('data/part_shapes.csv')}
+    good = 0
+
+    def look(p, rows, sizes=None, lies=None, st=None, q=None, clash=True):
+        r = Replay(st or stage, rows, sizes or p.sizes, Solid(forms[p.shape]), lies or p.lies, p.metal, clash)
+        return r.bad + jobs.claims(q or p.q, jobs.numbers(r))
+
+    lists = []
+    for n in names:
+        p = plan.job(n)
+        p.q = jobs.planned(p.name)
+        lists.append(p)
+        bad = look(p, p.rows)
+        print(f'  sound list {n}: {bad or "no fault"}')
+        good += not bad
+    p = lists[0]
+
+    near = [False]  # only the questions with number 6 need all bodies of the cell
+
+    def change(f, p=p, **more):
+        rows = copy.deepcopy(p.rows)
+        f(rows)
+        return look(p, rows, clash=near[0], **more)
+
+    def first(rows, what, nth=0):
+        return [i for i, r in enumerate(rows) if r['what'] == what][nth]
+
+    def shift(rows, what, nth=0, **to):
+        i = first(rows, what, nth)
+        put(rows[i], **to)
+
+    def run(rows, **to):  # a whole way along an edge, moved a little
+        i = first(rows, 'along the edge')
+        put(rows[i - 2], **{k: v for k, v in to.items() if k != 'Z'})
+        put(rows[i - 1], **{k: v for k, v in to.items() if k == 'Z'})
+        while rows[i]['what'] == 'along the edge':
+            put(rows[i], **{k: v for k, v in to.items() if k != 'Z'})
+            i += 1
+
+    def leave_out(rows, what):
+        i = first(rows, what)
+        j = i
+        while rows[j]['what'] == what:
+            j += 1
+        del rows[i:j]
+
+    def low_touch(rows):
+        rows[:] = [r for r in rows if r['what'] != 'touches a side' or r['step'] > len(rows) // 2]
+
+    tight = copy.copy(stage)
+    tight.ends = {k: list(v) for k, v in stage.ends.items()}
+    tight.ends['Z'][0] = -60.0
+    turned = ' '.join(p.lies.split()[i] for i in (1, 0, 2))
+    small = copy.deepcopy(p.sizes)
+    q = small[0]['bodies'].split('|')[0].split(' ')  # a corner of the first box is gone
+    small[0]['bodies'] += '|' + ' '.join([*q[:4], f'{(float(q[1]) + float(q[4])) / 2:g}', *q[5:]])
+    small[0]['bodies'] = small[0]['bodies'].replace(' '.join(q), ' '.join([*q[:2], f'{float(q[2]) + 12:g}', *q[3:]]), 1)
+    most = dict(p.q, cone=p.q['cone'] + 40)
+    more = dict(p.q, sizes=[*p.q['sizes'], ['bore', 'bore', '99', '0', '0', '']])
+    faults = {
+        'the part lies the other way round': ('1', lambda: change(lambda r: None, lies=turned)),
+        'a box of the piece is missing': ('1', lambda: change(lambda r: None, sizes=small)),
+        'an axis goes 9 mm too far': ('2', lambda: change(lambda r: shift(r, 'over the second tray', Y=400))),
+        'a cable of the Z axis is shorter': ('2', lambda: change(lambda r: None, st=tight)),
+        'the jaws close 1 mm too little': ('3', lambda: change(lambda r: shift(r, 'takes it from the first tray', Grip=-1, **{'Grip B': -1}))),
+        'the jaws open while they carry': ('3', lambda: change(lambda r: r.insert(first(r, 'beside the ball'), dict(r[first(r, 'lets go')], station='probe')))),
+        'the pads close 2 mm too little': ('3', lambda: change(lambda r: shift(r, 'pads close', Pad=-2))),
+        'the jaws hold the outermost end': ('3', lambda: change(lambda r: [shift(r, 'over the part', Y=-p.plan.A.l / 2 + 1), shift(r, 'down', Y=0)])),
+        'the way along an edge is 0.35 mm too far out': ('4', lambda: change(lambda r: run(r, X=0.35, Y=0.35))),
+        'the way along an edge is 0.35 mm too far in': ('4', lambda: change(lambda r: run(r, X=-0.35, Y=-0.35))),
+        'the part comes down 1 mm too low on the ring': ('4', lambda: change(lambda r: run(r, Z=-1.0))),
+        'the way along an edge is left out': ('4', lambda: change(lambda r: leave_out(r, 'along the edge'))),
+        'the brush stays 3 mm away': ('4', lambda: change(lambda r: [put(q, Y=-3.0, X=0) for q in r if q['what'] == 'into the bristles'])),
+        'the list counts 40 mm too much': ('4', lambda: change(lambda r: None, q=most)),
+        'the ball stops 0.3 mm before the wall': ('5', lambda: change(lambda r: shift(r, 'touches a side', X=0, Y=-0.3))),
+        'the ball touches 0.3 mm deep in the wall': ('5', lambda: change(lambda r: shift(r, 'touches a side', X=0, Y=0.3))),
+        'the ball passes under the part': ('5', lambda: change(lambda r: shift(r, 'down', 1, Z=6))),
+        'it cuts before it has touched the sides': ('5', lambda: change(low_touch)),
+        'a size is counted that nobody has touched': ('5', lambda: change(lambda r: None, q=more)),
+        'the stem goes 12 mm deeper than the ball needs': ('4', lambda: change(lambda r: shift(r, 'down', 1, Z=-12))),
+        'it goes over the cutter without going up': ('6', lambda: change(lambda r: [put(q, Z=-30) for q in r if q['what'] == 'up'])),
+        'the arm goes low over the pads': ('6', lambda: change(lambda r: shift(r, 'over the pads', X=30, Y=0))),
+    }  # fmt: skip
+    found = 0
+    for what, (no, f) in faults.items():
+        near[0] = no == '6'
+        bad = f()
+        ok = any(b.startswith(no) for b in bad)
+        found += ok
+        print(f'  {"yes" if ok else "NO "} {what}: {next((b for b in bad if b.startswith(no)), bad[:2])}', flush=True)
+    print(f'planted faults noticed: {found} of {len(faults)}, sound lists that pass: {good} of {len(lists)}')
+    return found < len(faults) or good < len(lists)
+
+
 def show(name):
     import time
 
@@ -748,5 +873,6 @@ def show(name):
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:]:
-        show(n)
+    if '--test' in sys.argv:
+        sys.exit(test(['N08_061', 'A-Datum-press_Y2_Linear_motor_fixed_block', 'feeds_N07_press_b_head']))
+    sys.exit(sum(bool(show(n).bad) for n in sys.argv[1:]))

@@ -1,4 +1,4 @@
-"""True shapes of the made parts of the first line and of the four cells, for the gauge cell. Writes data/part_shapes.csv and data/shape_of.csv.
+"""True shapes of the made parts of the line and of its own cells, for the gauge cell. Writes data/part_shapes.csv and data/shape_of.csv.
 
 python design/Gauge/src/shapes.py [--solids <folder>] [--check | --test]. A shape is a stack of flat layers along one axis with round holes in all
 three directions, measured in mm from its lowest corner as on its drawing. Equal shapes stand in the table once.
@@ -45,6 +45,9 @@ DENSE = {'steel': 7.85, 'aluminium': 2.7}
 def rd(path):
     with open(DESIGN / path, encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
+
+
+P = {r['name']: float(r['value']) for r in rd('Gauge/inputs/process.csv')}
 
 
 # --- a body: layers along the axis k, and holes. Everything from the lowest corner
@@ -505,6 +508,44 @@ def read_many(path):
         pathlib.Path(to).write_text(json.dumps(got))
 
 
+# --- does it fit
+
+
+def lays(size):
+    """The ways to lay a part in the tray that fit the cell by size, the flattest first: (axis upright, axis between the jaws)."""
+    out = []
+    for up in range(3):
+        for across in range(3):
+            if across == up:
+                continue
+            w, t, long = size[across], size[up], size[3 - up - across]
+            if w > P['wide_mm'] + 0.5 or t > P['thick_mm'] + 0.5 or long > P['long2_mm'] or long < P['short_mm'] - 0.1:
+                continue
+            if t < P['thin_mm'] - 0.01 or long > P['long_mm'] and (w > P['wide2_mm'] or t > P['thick2_mm']):
+                continue
+            if min(w, long) < P['slim_mm'] - 0.05 and w < 5:
+                continue
+            out.append((up, across))
+    return sorted(out, key=lambda q: (size[q[0]], size[q[1]]))
+
+
+def outside(size, kg):
+    """Why a part of this size and mass is not for the cell, or an empty text."""
+    c, b, a = sorted(size)
+    lim = lambda k: f'{P[k]:g} mm'  # noqa: E731
+    if c < P['thin_mm'] - 0.01:
+        return f'thinner than {lim("thin_mm")}'
+    if a > P['long2_mm']:
+        return f'longer than {lim("long2_mm")}'
+    if a < P['short_mm'] - 0.1:
+        return f'shorter than {lim("short_mm")}'
+    if b < P['slim_mm'] - 0.05:
+        return f'slimmer than {lim("slim_mm")}'
+    if not lays(size):
+        return f'too wide or too thick for the jaws: {lim("wide_mm")} by {lim("thick_mm")}, over {lim("long_mm")} long {lim("wide2_mm")} by {lim("thick2_mm")}'  # fmt: skip
+    return f'heavier than {P["heavy_kg"]:g} kg' if kg > P['heavy_kg'] else ''
+
+
 # --- all together
 
 
@@ -512,12 +553,42 @@ def sizes(text):
     return sorted(float(v) for v in re.findall(r'[\d.]+', text)[:3])
 
 
-def first_line():
-    """Every made part of the first line: name in Making/parts.csv, place, pieces, material, size as sawn, kg of one piece as sawn."""
+def whole_line():
+    """Every made part: name, place, pieces in the first line and in the whole line, material, size as sawn. The parts of the machines
+    that come after the first line follow at the end, with the material of their own lists."""
     cut = {r['no']: r for r in rd('FirstLine/Making/cut_list.csv')}
-    for r in rd('FirstLine/Making/parts.csv'):
-        c = cut.get(r['cut'])
-        yield r, c
+    times = C.Counter(r['module'] for r in rd('study/Continuity/graph.csv'))
+    first = rd('FirstLine/Making/parts.csv')
+    many = max(int(r['pieces']) for r in first if r['place'] == 'N02')  # winding cells in the first line
+    for r in first:
+        n = int(r['pieces'])
+        all_ = (
+            n if r['place'] == 'frame' else n * times['N02'] // many if r['place'] == 'N02' else n * times[r['place']]
+        )
+        yield dict(r, line=max(all_, n)), cut.get(r['cut'])
+    known, metal = {r['part'] for r in first}, {}
+    for r in rd('Parts/cut_list.csv'):
+        for n in r['for'].split(';'):
+            metal[re.sub(r'^(own|units|feeds)_', '', n.strip())] = r['material']
+    for f, name in (('Stages/adapters', 'no'), ('Slides/slides', 'name'), ('Slides/own', 'name'), ('Units/units', 'name'), ('Units/feeds', 'name'), ('Holders/holders', 'no')):  # fmt: skip
+        for r in rd(f'{f}.csv'):
+            if (
+                r[name]
+                and r[name] not in known
+                and (f != 'Holders/holders' or 'milled' in r['material'] or 'steel' in r['material'])
+            ):
+                known.add(r[name])
+                yield dict(
+                    part=r[name], place=r['machine'], pieces=0, line=times[r['machine']], material=r['material']
+                ), None
+    for r in rd('Stages/stageparts.csv'):
+        if r['name'] not in known:
+            m = next((m for m in times if r['name'].startswith(m + '_')), '')
+            yield dict(part=r['name'], place=m, pieces=0, line=times[m], material=metal.get(r['name'], '')), None
+    for m in sorted(p.name for p in (DESIGN / 'Machines').iterdir()):
+        for r in rd(f'Machines/{m}/parts.csv'):
+            if r['make'] == 'MAKE' and r['ids'] != 'B001' and f'{m}_{r["no"]}' not in known:
+                yield dict(part=f'{m}_{r["no"]}', place=m, pieces=0, line=times[m], material=r['grade']), None
 
 
 def old_solid(q, size, cm3, kg, material):
@@ -554,15 +625,19 @@ def collect(folder=None):
     saved = {r['part']: r for r in table(NAMES)}
     kept = {r['shape']: r for r in table(SHAPES)}
 
-    def put(b):
+    def put(b, material):
+        """The number of the shape. A part that the cell cannot hold gets none, only the reason."""
         t = text_of(b)
+        why = outside(b.size, body_of(t).volume() / 1e6 * DENSE.get(kind(material), 1.4))
+        if why:
+            return '', why
         no = 'S' + hashlib.sha256('|'.join(t.values()).encode()).hexdigest()[:7]
         shapes[no] = dict(shape=no, **t, cm3=round(body_of(t | dict(shape=no)).volume() / 1000, 2))
-        return no
+        return no, ''
 
     made = {n: (size, b, kg) for n, size, b, kg in machine_parts()}
     listed = {n: (size, cm3, kg) for n, _, size, cm3, kg in solid_list()}
-    line = list(first_line())
+    line = list(whole_line())
     wanted = {r['part'] for r, _ in line} & set(listed)
     got = solids(folder, wanted) if folder else {}
     for r, c in line:
@@ -572,7 +647,7 @@ def collect(folder=None):
             source = 'boxes and holes of its tables'
             why = b if isinstance(b, str) else ''
             if not why:
-                no = put(b)
+                no, why = put(b, r['material'])
                 far = max(abs(p - q) for p, q in zip(sizes(size), sorted(b.size)))
                 if far > 0.06 and not (
                     b.size[0] == b.size[1] < 30 and far < 10
@@ -589,7 +664,8 @@ def collect(folder=None):
                 if not why:
                     b = Body(q['size'], q['k'], [(u, w, shapely.from_wkt(A)) for u, w, A in q['layers']], q['holes'], q['sinks'])  # fmt: skip
                     why = lost(b, q['volume'])
-                    no = '' if why else put(b)
+                    if not why:
+                        no, why = put(b, r['material'])
                 if 'today' in why or 'lost' in why:
                     bad.append(f'{n}: {why}')
             elif n in saved and saved[n]['size'] == size and saved[n]['source'] == source:
@@ -601,11 +677,11 @@ def collect(folder=None):
                 bad.append(f'{n}: {why}. Run with --solids')
         else:
             why = 'no drawing with a shape'
-        names.append(dict(part=n, shape=no, pieces=r['pieces'], place=r['place'], material=r['material'], size=size or (c and c['cut']) or '', why=why, source=source))  # fmt: skip
+        names.append(dict(part=n, shape=no, pieces=r['pieces'], line=r['line'], place=r['place'], material=r['material'], size=size or (c and c['cut']) or '', why=why, source=source))  # fmt: skip
     for n, size, r, b, kg in cell_parts():
         why = b if isinstance(b, str) else ''
-        no = '' if why else put(b)
-        names.append(dict(part=n, shape=no, pieces=1, place='cell ' + n.split(':')[0], material=r['material'], size='x'.join(number(v) for v in b.size) if no else size, why=why, source='boxes, rods and holes of its cell'))  # fmt: skip
+        no, why = ('', why) if why else put(b, r['material'])
+        names.append(dict(part=n, shape=no, pieces=1, line=1, place='cell ' + n.split(':')[0], material=r['material'], size=size if isinstance(b, str) else 'x'.join(number(v) for v in b.size), why=why, source='boxes, rods and holes of its cell'))  # fmt: skip
     return [shapes[k] for k in sorted(shapes)], names, bad
 
 

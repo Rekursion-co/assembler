@@ -30,15 +30,12 @@ def circle(x, y, d):
 
 def lines(g):
     """All straight runs of a geometry that are long enough to matter."""
-    if g.is_empty:
-        return []
-    out = []
-    for q in g.geoms if hasattr(g, 'geoms') else [g]:
-        if isinstance(q, (G.LineString, G.LinearRing)) and q.length > 0.05:
-            out.append(G.LineString(q.coords))
-        elif hasattr(q, 'geoms'):
-            out += lines(q)
-    return out
+    q = shapely.get_parts(g)
+    while (shapely.get_type_id(q) > 3).any():
+        q = shapely.get_parts(q)
+    q = q[(shapely.get_dimensions(q) == 1) & (shapely.length(q) > 0.05)]
+    ring = shapely.get_type_id(q) == 2
+    return [G.LineString(shapely.get_coordinates(v)) if r else v for v, r in zip(q, ring)]
 
 
 def merged(L):

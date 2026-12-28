@@ -23,6 +23,7 @@ from shapely.ops import unary_union
 sys.dont_write_bytecode = True
 import posed  # noqa: E402
 import shapes  # noqa: E402
+import work  # noqa: E402
 from cell import BALL, FLOOR, HOME, JAW, JW, OPEN, PAD, RB, RING, TIP, TRAY_IN, TRAY_OUT, WAY, XB, XC, XE, XP, XT, YB, YC, YP, ZB, ZT  # noqa: E402, E501  # fmt: skip
 from posed import Grip, Posed, Room, back, turn  # noqa: E402
 
@@ -42,6 +43,7 @@ STEP = 1.0  # mm between two places that are looked at along an edge
 LIMIT = 1.2  # friction over load, as in verify/src/models/gauging.rs
 PRESS = 60.0  # N of the pads, from the axis Pad in cell.py
 STEM = 17.0  # mm, below the ball the stem is thin only over this length
+SAG = 0.05  # share of the sag by its own weight that is not known, when a slim part hangs in the jaws. Assumption
 SPACE = {'X': (float(AXES['X']['low']), float(AXES['X']['high'])), 'Y': (float(AXES['Y']['low']), float(AXES['Y']['high']))}  # fmt: skip
 ARM = (XC + SPACE['X'][0], XC + SPACE['X'][1], YC - SPACE['Y'][1], YC - SPACE['Y'][0])  # where the arm can stand
 TOOL = {'Cutter', 'Ring'}  # they touch the part on purpose, and are looked at apart
@@ -88,6 +90,29 @@ def contact(s, x0, y, w, low, high, way):
     return ys, zs, on
 
 
+def beads(edges):
+    """Edges as points a millimetre apart: x, y, height, and the mm that each stands for."""
+    out = [np.zeros((0, 4))]
+    for z, _, L in edges:
+        for q in L.geoms:
+            n = max(1, math.ceil(q.length))
+            at = shapely.line_interpolate_point(q, (np.arange(n) + 0.5) / n, normalized=True)
+            out.append(np.c_[shapely.get_coordinates(at), np.full(n, z), np.full(n, q.length / n)])
+    return np.concatenate(out)
+
+
+def away(j, x, y):
+    x0, y0, x1, y1 = j.bounds
+    return np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(y0 - y, y - y1), 0))
+
+
+def under_jaws(g, E):
+    """mm of edges that the cone cannot reach because the jaws of this grip are there."""
+    over = g.high - E[:, 2]
+    near = np.min([away(j, E[:, 0], E[:, 1]) for j in room().tips(g)], 0)
+    return E[(over < CONE + 0.2) & (near < np.where(over > 0, CONE + 1, 10.0)), 3].sum()
+
+
 @once
 def grips(s, slim=False):
     """Places for the jaws, the best ones first."""
@@ -99,7 +124,9 @@ def grips(s, slim=False):
         if s.t < P['thin_below_mm']
         else max(s.t - 1.8, CONE + 0.2) if s.t < 8 else min(max(0.4 * s.t, 4.0), 25.0)
     )
-    highs = {round(base, 2)} | {round(q + e, 2) for q in levels[1:-1] for e in (0.6, CONE + 0.6)}
+    highs = {round(base, 2), round(s.t / 2 + 0.6, 2)} | {
+        round(q + e, 2) for q in levels[1:-1] for e in (0.6, CONE + 0.6)
+    }
     highs = [h for h in sorted(highs) if (h >= CONE + 0.2 or s.t < P['thin_below_mm']) and h <= s.t - 1.4]
     reach = s.l / 2 - min(w, s.l / 2 - 1)
     places = sorted({round(v, 1) for v in (*np.arange(-reach, reach + 0.1, max(3.0, s.l / 40)), 0.0, min(max(mid[1], -reach), reach))}, key=lambda v: abs(v - mid[1]))  # fmt: skip
@@ -137,14 +164,16 @@ def grips(s, slim=False):
                 continue
             out.append(Grip((x0 + x1) / 2, y, half, high, slim, 1 / use, n))
     # what lies under a jaw is out of reach for the cone, so the best place hides the fewest edges
-    E = s.edges()
+    E = beads(s.edges())
+    K = np.array([[(x + n[0] * RB, y + n[1] * RB) for n in ways(u, v)] for x, y, _, _, u, v in s.corners()]).reshape(
+        -1, 3, 2
+    )
 
     def cost(g):
-        hidden = 0.0
-        for z, _, L in E:
-            if g.high < z + CONE + 0.2:
-                r = CONE + 1 if g.high > z else 10.0
-                hidden += sum(L.intersection(j.buffer(r)).length for j in room().tips(g))
+        hidden = under_jaws(g, E)
+        far = np.min([away(j, K[..., 0], K[..., 1]) for j in room().tips(g)], 0)
+        if g.high < s.t / 2 + 0.55:  # corners beside the jaws are brushed in two halves, each up to the tips
+            hidden += (far < RB + 0.5).all(1).sum() * (s.t / 2 + 0.55 - g.high)
         return hidden + 0.05 * abs(g.y - mid[1]) + 0.3 * abs(g.x) + 3 / g.safe
 
     return sorted(out, key=cost)
@@ -380,34 +409,43 @@ def around(s, g, order, left, level=True):
     return out
 
 
+def ways(u, v):
+    """Directions from a corner to the middle of the brush: square to its two walls, and between them."""
+    n = math.hypot(u[0] + v[0], u[1] + v[1])
+    return v, u, ((u[0] + v[0]) / n, (u[1] + v[1]) / n)
+
+
 def bristles(s, g, order, corners):
-    """Upright corners that the brush reaches: (arm places and heights for each), and the corners that stay."""
+    """Upright corners that the brush reaches: (arm places and heights for each), and what stays. Beside the jaws the brush comes up to
+    their tips only, the rest of the corner has its turn when the part is turned over."""
     out, stay = [], []
-    for q in corners:
-        x, y, a, b, u, v = q
-        lows = ZB[0] - a, ZB[1] - b
-        lo, hi = min(lows), max(lows)
-        U = s.under(ZB[0] - hi, ZB[1] - lo)
+    for x, y, a, b, u, v in corners:
         done = False
-        if lo + g.high - JAW < float(AXES['Z']['low']):
-            stay.append(q)
-            continue
-        for n in (v, u, None):
-            n = n or ((u[0] + v[0]) / math.sqrt(2), (u[1] + v[1]) / math.sqrt(2))
-            at = np.array([[x + n[0] * (RB + e), y + n[1] * (RB + e)] for e in (-2.0, 6.0)])
-            far = shapely.distance(U, shapely.points(at))
-            if far[0] < RB - 2.4 or far[1] < RB + 0.5:
+        for end in (b, g.high - 0.5):
+            if done or not a + 0.5 < end <= b:
                 continue
-            for c in order:
-                A = arms(at, g, c, (XB, YB))
-                if inside(A).all() and not room().blocked(s, g, A, c, lo, soft={'Brush'}).any():
-                    out.append((c, A, lows, b - a))
-                    done = True
+            lows = ZB[0] - a, ZB[1] - end
+            lo, hi = min(lows), max(lows)
+            U = s.under(ZB[0] - hi, ZB[1] - lo)
+            if lo + g.high - JAW < float(AXES['Z']['low']):
+                continue
+            for n in ways(u, v):
+                at = np.array([[x + n[0] * (RB + e), y + n[1] * (RB + e)] for e in (-2.0, 6.0)])
+                far = shapely.distance(U, shapely.points(at))
+                if far[0] < RB - 2.4 or far[1] < RB + 0.5:
+                    continue
+                for c in order:
+                    A = arms(at, g, c, (XB, YB))
+                    if inside(A).all() and not room().blocked(s, g, A, c, lo, soft={'Brush'}).any():
+                        out.append((c, A, lows, end - a))
+                        done = True
+                        break
+                if done:
                     break
-            if done:
-                break
+            if done and end < b - 0.05:
+                stay.append((x, y, end, b, u, v))
         if not done:
-            stay.append(q)
+            stay.append((x, y, a, b, u, v))
     return out, stay
 
 
@@ -586,6 +624,43 @@ def unders(s, g, order, many=1):
     return []
 
 
+def floors(s, g, order, line):
+    """Where the ball feels the floor of a pocket that opens downwards, and the face beside it: (c, [(place, height)])."""
+    for x, y, a, b, d in s.holes:
+        if (
+            a > 0.05
+            or abs(b - float(line.size)) > 0.3
+            or not 4.5 <= d
+            or f'Ø{d:g}' not in line.what.replace('Ø ', 'Ø')
+            or b > STEM - 1
+        ):
+            continue
+        i = next((i for i, q in enumerate(s.slabs) if abs(q[0] - b) < 0.03), None)
+        if i is None:
+            continue
+        M = s.slabs[i][2].intersection(G.Point(x, y).buffer(d / 2 - 1.15)).buffer(-0.35)
+        if M.is_empty:
+            continue
+        within = [q[4] / 2 for q in s.holes if q[4] < d - 0.01 and math.hypot(q[0] - x, q[1] - y) < 0.05]
+        r = (d / 2 - 1.15 + max(within)) / 2 if within else d / 4
+        t = np.arange(24) / 24 * 2 * math.pi
+        Q = np.stack([x + r * np.cos(t), y + r * np.sin(t)], 1)
+        Q = Q[shapely.contains_xy(M, Q[:, 0], Q[:, 1])]
+        Q = Q[stem_free(s, Q, b - 0.35, g)] if len(Q) else Q
+        for c in order:
+            if not len(Q):
+                break
+            A = arms(Q, g, c, (XP, YP))
+            ok = inside(A)
+            ok[ok] = ~room().blocked(s, g, A[ok], c, TIP - b, soft={'Probe'})
+            face = [q[1] for q in unders(s, g, (c,), 2)]
+            if ok.any() and face:
+                q = Q[ok]
+                far = q[np.argmax(np.hypot(*(q - q[0]).T))]
+                return c, [(q[0], b), (far, b), (face[0], 0.0), (face[-1], 0.0)]
+    return None, []
+
+
 # --- the program
 
 
@@ -666,37 +741,37 @@ def text_boxes(s, x, y, z):
     return '|'.join('box ' + ' '.join(f'{round(v, 2):g}' for v in q) for q in out)
 
 
-def boxes(A, fine=2.0):
-    """An area as rectangles that never leave it by more than a rounding."""
-    out = []
-    ys = {round(v, 3) for v in A.bounds[1::2]}
-    for p in A.geoms if hasattr(A, 'geoms') else [A]:
-        for r in (p.exterior, *p.interiors):
-            c = np.asarray(r.coords)
-            d = np.abs(np.diff(c, axis=0))
-            for (px, py), (qx, qy), (dx, dy) in zip(c[:-1], c[1:], d):
-                ys |= {round(py, 3)} if dx < 0.011 or dy < 0.011 else {round(py, 3), round(qy, 3)}
-                del px, qx
-    ys = sorted(ys)
-    ys = [v for i, v in enumerate(ys) if i == 0 or v - ys[i - 1] > 0.02]
-    run = {}
-    for a, b in zip(ys, ys[1:]):
-        n = 1 if b - a > 0 else 0
-        del n
-        L = [A.intersection(G.LineString([(-1e3, v), (1e3, v)])) for v in (a + 0.001, (a + b) / 2, b - 0.001)]
-        spans = None
-        for q in L:
-            now = [(min(p[0] for p in g.coords), max(p[0] for p in g.coords)) for g in posed.lines(q)]
-            spans = now if spans is None else [(max(u[0], v[0]), min(u[1], v[1])) for u in spans for v in now if min(u[1], v[1]) - max(u[0], v[0]) > 0.02]  # fmt: skip
+def boxes(A):
+    """An area as rectangles that lie inside it. A round wall becomes strips."""
+    ys = set(A.bounds[1::2])
+    for r in shapely.get_rings(shapely.get_parts(A)):
+        ys |= set(shapely.get_coordinates(r)[:, 1].round(3))
+    ys = np.array(sorted(ys))
+    ys = ys[np.r_[True, np.diff(ys) > 0.02]]
+    at = np.stack([ys[:-1] + 0.001, (ys[1:] + ys[:-1]) / 2, ys[1:] - 0.001], 1).ravel()
+    cut = shapely.intersection(A, shapely.linestrings([[(-1e3, v), (1e3, v)] for v in at]))
+    part, no = shapely.get_parts(cut, return_index=True)
+    ends, spans = shapely.bounds(part), [[] for _ in at]
+    for i, q in zip(no, ends):
+        if q[2] - q[0] > 0.02:
+            spans[i].append((q[0], q[2]))
+    out, run = [], {}
+    for i, a in enumerate(ys[:-1]):
+        now = spans[3 * i]
+        for more in spans[3 * i + 1 : 3 * i + 3]:
+            now = [
+                (max(u[0], v[0]), min(u[1], v[1]))
+                for u in now
+                for v in more
+                if min(u[1], v[1]) - max(u[0], v[0]) > 0.02
+            ]
         keep = {}
-        for u, v in spans or []:
+        for u, v in now:
             k = round(u, 2), round(v, 2)
             keep[k] = run.pop(k) if k in run else a
         out += [(k[0], y0, k[1], a) for k, y0 in run.items()]
         run = keep
-    out += [(k[0], y0, k[1], ys[-1]) for k, y0 in run.items()]
-    del fine
-    return out
+    return out + [(k[0], y0, k[1], ys[-1]) for k, y0 in run.items()]
 
 
 class Plan:
@@ -705,7 +780,7 @@ class Plan:
     def __init__(s, name, part, metal, sizes=(), turned=None, slim=None):
         s.name, s.metal = name, metal
         s.A, s.B = part, part.turned()
-        s.sizes = list(sizes)
+        s.sizes, s.felt, s.faces, s.regrips = list(sizes), set(), 0, 0
         s.order = (90, -90, 0, 180) if part.l > P['long_mm'] else (0, 180, 90, -90)
         s.p = Program(name, part, metal)
         s.why = []
@@ -752,9 +827,6 @@ class Plan:
         p.do('home', 'load', {'X': TRAY_IN - XC, 'Y': 160.0, 'Z': 0.0, 'C': 0.0, 'Pad': 0.0, 'Turn': 0.0})
         p.do('lies in the first tray', 'load', piece='part', act='make', by='0 0 0')
         p.do('lies in the first tray', 'load', piece='part', act='put', by='base')
-        p.sizes.append(
-            dict(motor=s.name, piece='part', shape='bodies', bodies=text_boxes(A, x, y, FLOOR), kg=round(A.kg(), 3))
-        )
         p.do('over the part', 'load', p.xy((x + s.ga.x, y + s.ga.y)) | p.jaws(5) | {'C': 0.0})
         p.do('down', 'load', p.z(FLOOR))
         p.do('takes it from the first tray', 'load', p.jaws(0))
@@ -767,6 +839,8 @@ class Plan:
         s.total += sum(q[3] - q[2] for q in s.corners) + A.rims()
         s.side(s.A, s.ga)
         if s.line:
+            own = [n for n, h in enumerate(s.B.holes) if h[4] >= P['ball_least_mm']]
+            s.measure(s.A, {own[q[0]] for q in bores(s.B, s.gb, s.order, [s.B.holes[n] for n in own])})
             s.over()
             s.corners = [
                 (-q[0], q[1], A.t - q[3], A.t - q[2], (-q[4][0], q[4][1]), (-q[5][0], q[5][1])) for q in s.corners
@@ -825,8 +899,9 @@ class Plan:
     def again(s, part, left):
         p = s.p
         have = sum(e.length for *_, e in left)
-        best = None
-        for g in [q for q in grips(part, p.g.slim) if abs(q.y - p.g.y) > 6 or abs(q.high - p.g.high) > 1][:40:4]:
+        best, E, tried = None, beads(left), 0
+        near = [g for g in grips(part, p.g.slim) if abs(g.y - p.g.y) > 6 or abs(g.high - p.g.high) > 1]
+        for g in sorted(near, key=lambda g: under_jaws(g, E)):
             q = pads_same(part, p.g, g)
             if not q:
                 continue
@@ -835,12 +910,14 @@ class Plan:
             got = have - sum(e.length for *_, e in rest)
             if best is None or got > best[0]:
                 best = got, g, q, runs, rest
-            if got > 0.95 * have:
+            tried += 1
+            if got > 0.95 * have or tried == 3:
                 break
         if best is None or best[0] < 5:
             return
         _, g, q, runs, rest = best
         s.shift(part, g, q)
+        s.regrips += 1
         s.find(part, g)
         left[:] = rest
         s.cut(part, g, runs)
@@ -901,7 +978,7 @@ class Plan:
         A = XT + p.g.x - x, PAD - front + p.g.y
         s.look(part, p.g, A, ZT - z, rear - front)
         # it comes down a little behind the front pad and goes forward to it, so that nothing rubs
-        p.do('over the pads', 'turner', p.xy((A[0], A[1] + CLEAR)))
+        p.do('over the pads', 'turner', p.xy((A[0], A[1] + CLEAR + front + part.l / 2)))
         p.do('between the pads', 'turner', p.z(ZT - z))
         p.do('between the pads', 'turner', p.xy(A))
         p.do('pads close', 'turner', {'Pad': OPEN - (rear - front)})
@@ -927,7 +1004,7 @@ class Plan:
         p.do('jaws close', 'turner', p.jaws(0))
         p.do('jaws hold it', 'turner', piece='part', act='put', by='C')
         p.do('pads open', 'turner', {'Pad': 0.0})
-        p.do('back', 'turner', p.xy((A[0], A[1] + CLEAR)))
+        p.do('back', 'turner', p.xy((A[0], A[1] + CLEAR + front + part.l / 2)))
         p.up('turner')
         if turned:
             p.do('pads turn back', 'turner', {'Turn': 0.0})
@@ -969,44 +1046,71 @@ class Plan:
                 if q[0] == c:
                     s.lower(q)
 
-    def lower(s, q):
+    def lower(s, q, what='touches the lower side', high=0.0):
         p = s.p
         c, at = q
         p.enter('probe', c)
         M = arms(np.array([at]), p.g, c, (XP, YP))[0]
         p.do('over the ball', 'probe', p.xy(M))
-        p.do('down', 'probe', p.z(TIP + NEAR))
-        p.do('touches the lower side', 'probe', p.z(TIP))
-        p.do('back', 'probe', p.z(TIP + NEAR))
+        p.do('down', 'probe', p.z(TIP + NEAR - high))
+        p.do(what, 'probe', p.z(TIP - high))
+        p.do('back', 'probe', p.z(TIP + NEAR - high))
         p.time += P['settle_s'] + P['read_s']
         p.touches += 1
         p.up('probe')
 
-    def measure(s, part):
-        """The sizes of the inspection plan, and every other hole once, on the side that looks down at the end."""
+    def measure(s, part, later=()):
+        """Fitted bores, depths and faces of the inspection plan with eight touches each, and every other hole once, as far as they open
+        downwards. later: numbers of the holes that will open downwards after the part is turned over."""
         p, g = s.p, s.p.g
-        want = [h for h in part.holes if h[4] >= P['ball_least_mm']]
-        found = bores(part, g, s.order, want)
-        s.measured = []
-        by = {}
-        for n, c, mid, e, deep in found:
-            by.setdefault(c, []).append((want[n], mid, e, deep))
+        todo = [
+            n for n, h in enumerate(part.holes) if h[4] >= P['ball_least_mm'] and n not in s.felt and n not in later
+        ]
+        found = bores(part, g, s.order, [part.holes[n] for n in todo])
+        lines = {}
+        for n in {todo[q[0]] for q in found}:
+            q = next((q for q in s.sizes if q.kind == 'bore' and q not in lines.values() and q.is_hole(part.holes[n], bare(part, part.holes[n]))), None)  # fmt: skip
+            if q:
+                lines[n] = q
+        deep = {q: floors(part, g, s.order, q) for q in s.sizes if q.kind == 'depth' and q not in s.done_sizes}
+        flat = [q for q in s.sizes if q.kind == 'flat' and q not in s.done_sizes]
+        rail = unders(part, g, s.order, 7) if flat and flat[0].good(part, g) else []
         for c in s.order:
-            for h, mid, e, deep in by.get(c, ()):
-                line = next((q for q in s.sizes if q['kind'] == 'bore' and abs(float(q['size']) - h[4]) < 0.06), None)
-                p.enter('probe', c)
-                w = back(c, 0.0, 1.0)
-                go = lambda f: p.xy(arms(np.array([[mid[0] - f * e * w[0], mid[1] - f * e * w[1]]]), g, c, (XP, YP))[0])  # noqa: E731, B023  # fmt: skip
-                p.do('over the ball', 'probe', go(0))
-                p.do('down', 'probe', p.z(TIP - deep))
-                for _ in range(int(P['touches'] / 2) if line else 1):
-                    for f in (-1, 1):
-                        p.do('touches the hole', 'probe', go(f))
-                        p.time += P['settle_s'] + P['read_s']
-                        p.touches += 1
-                p.do('to the middle', 'probe', go(0))
-                p.up('probe')
-                s.measured.append((h, line))
+            for i, at, mid, e, top in found:
+                if at == c:
+                    s.hole(c, mid, e, top, int(P['touches'] / 2) if todo[i] in lines else 1)
+                    s.felt.add(todo[i])
+            for q, (at, spots) in deep.items():
+                if at == c:
+                    for _ in range(int(P['touches'] / 4)):
+                        for Q, high in spots:
+                            s.lower((c, Q), 'touches the floor' if high else 'touches the lower side', high)
+                    s.done_sizes.append(q)
+            for q in rail:
+                if q[0] == c:
+                    s.lower(q)
+        s.done_sizes += lines.values()
+        if len(rail) >= 5:
+            s.faces += 1
+            if s.faces == 2:  # the plan does not say which of the two faces lies under the rail
+                s.done_sizes += flat
+
+    def hole(s, c, mid, e, deep, times):
+        p = s.p
+        p.enter('probe', c)
+        w = back(c, 0.0, 1.0)
+        go = lambda f: p.xy(
+            arms(np.array([[mid[0] - f * e * w[0], mid[1] - f * e * w[1]]]), p.g, c, (XP, YP))[0]
+        )  # noqa: E731
+        p.do('over the ball', 'probe', go(0))
+        p.do('down', 'probe', p.z(TIP - deep))
+        for _ in range(times):
+            for f in (-1, 1):
+                p.do('touches the hole', 'probe', go(f))
+                p.time += P['settle_s'] + P['read_s']
+                p.touches += 1
+        p.do('to the middle', 'probe', go(0))
+        p.up('probe')
 
 
 def pads_same(s, a, b):
@@ -1017,6 +1121,77 @@ def pads_same(s, a, b):
         if got:
             return x, z, *got
     return None
+
+
+class Size:
+    """A line of the inspection plan for a part."""
+
+    def __init__(s, r):
+        s.no, s.what, s.kind = r['no'], r['what'], work.kind(r['tool'])
+        s.size, s.minutes = r['size'], float(r['minutes'])
+        s.wide = (float(r['upper_mm'] or 0) - float(r['lower_mm'] or 0)) * 1000
+        s.place = [float(v) for v in re.findall(r'[\d.]+', r['place'])[:2]] if ' to ' in r['place'] else None
+        s.key = s.kind, s.what, s.size, r['upper_mm'], r['lower_mm'], r['place']
+
+    def is_hole(s, h, own):
+        return abs(float(s.size) - h[4]) < 0.06 and (
+            s.place is None or abs(s.place[1] - s.place[0] - own[1] + own[0]) < 1.1
+        )
+
+    def back(s, long, sag=0.0):
+        """Share of good sizes that come back to a person, or 1 if the cell cannot measure this at all."""
+        if (
+            s.wide <= 0
+            or s.kind not in ('bore', 'depth', 'flat')
+            or s.kind == 'bore'
+            and float(s.size) < P['ball_least_mm']
+        ):
+            return 1.0
+        if s.kind == 'bore':
+            e = work.errors(float(s.size), long <= 160)
+        else:
+            e = math.hypot(P['z_um' if s.kind == 'depth' else 'flat_um'], P['rough_um'], SAG * sag)
+        return work.comes_back(s.wide, e)
+
+    def good(s, part, g):
+        """Is it straight enough to be measured while the jaws hold it in the middle and its ends hang down?"""
+        a = part.l / 2 + abs(g.y)
+        stiff = (210e3 if part.metal == 'steel' else 70e3) * part.w * part.t**3 / 12
+        return s.back(part.l, 1000 * part.kg() * 9.81 / part.l * a**4 / 8 / stiff) <= P['taken_again']
+
+
+@functools.cache
+def inspection():
+    out = {}
+    for r in work.rows('Parts/inspection.csv'):
+        out.setdefault(re.sub(r'^(own|units|feeds)_', '', r['part']), []).append(Size(r))
+    return out
+
+
+def sizes_of(name):
+    return inspection().get(re.sub(r'^(own|units|feeds)_', '', name), [])
+
+
+@functools.cache
+def equal_parts():
+    """Names of the parts that share one list: the same shape and the same metal."""
+    out = {}
+    for n, r in tables()[0].items():
+        if r['shape'] and metal_of(r['material']):
+            out.setdefault(r['shape'] + metal_of(r['material'])[0], []).append(n)
+    return out
+
+
+def all_sizes(key):
+    """What the inspection plan asks of any part with this list. The cell takes a size only if few good ones come back to a person."""
+    out = {}
+    for n in equal_parts()[key]:
+        seen = {}
+        for q in sizes_of(n):
+            seen[q.key] = seen.get(q.key, 0) + 1
+            out.setdefault((*q.key, seen[q.key]), q)
+    long = max(float(v) for v in tables()[1][key[:-1]]['size'].split('x'))
+    return [q for q in out.values() if q.back(long) <= P['taken_again']]
 
 
 # --- parts by name
@@ -1031,32 +1206,15 @@ def metal_of(text):
     """The brush, the feed and the cassette: aluminium, steel, or neither."""
     if re.match(r'EN AW|aluminium', text):
         return 'aluminium'
-    if re.match(r'S2|S3|C45|steel|tool steel|EN 1\.|hardened', text):
+    if re.match(r'S2|S3|C45|steel|shim steel|tool steel|EN 1\.|hardened', text):
         return 'steel'
     return ''
-
-
-def poses(body, metal):
-    """The ways to lay the part in the tray that fit the cell by size, the flattest first."""
-    out = []
-    for up in range(3):
-        for across in range(3):
-            if across == up:
-                continue
-            w, t = body.size[across], body.size[up]
-            l = body.size[3 - up - across]  # noqa: E741
-            if w > P['wide_mm'] + 0.5 or t > P['thick_mm'] + 0.5 or l > P['long2_mm'] or l < P['short_mm'] - 0.1 or t < P['thin_mm'] - 0.01:  # fmt: skip
-                continue
-            if l > P['long_mm'] and (w > P['wide2_mm'] or t > P['thick2_mm']):
-                continue
-            out.append((up, across))
-    return sorted(out, key=lambda q: (body.size[q[0]], body.size[q[1]]))
 
 
 def best(name, body, metal, sizes=()):
     """The pose in which the cell does the most, with its plan."""
     got, why = None, []
-    for up, across in poses(body, metal):
+    for up, across in shapes.lays(body.size):
         part = posed.pose(body, up, across, metal)
         if part is None:
             why.append('it has a sloped or round outline in that direction')
@@ -1076,7 +1234,17 @@ def best(name, body, metal, sizes=()):
             break
     if got is None:
         raise No(max(set(why), key=why.count) if why else 'too large, too small or too thin')
-    return got[1]
+    q = got[1]
+    q.p.sizes = [
+        dict(
+            motor=name,
+            piece='part',
+            shape='bodies',
+            bodies=text_boxes(q.A, *q.tray(q.ga), FLOOR),
+            kg=round(q.A.kg(), 3),
+        )
+    ]
+    return q
 
 
 def job(name):
@@ -1093,7 +1261,7 @@ def job(name):
     if not metal:
         raise No(f'{r["material"]}: there is a filter cassette for aluminium and one for steel only')
     key = r['shape'] + metal[0]
-    q = best(key, shapes.body_of(forms[r['shape']]), metal)
+    q = best(key, shapes.body_of(forms[r['shape']]), metal, all_sizes(key))
     p = q.p
     p.plan, p.shape, p.lies = q, r['shape'], q.lies
     return p
