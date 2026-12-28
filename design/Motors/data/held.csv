@@ -1,9 +1,10 @@
 part,by,how
-Cut deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Cut deck,shelf,"5 M6 into the shelf panel, Frame/light.csv"
 Strip coil,Coil hub,"pushed on the hub, two discs beside it"
-Coil hub,Coil pin,turns on the pin
-Coil pin,Coil cheek,"lies in the bore, a clip at each end"
-Coil pin,Coil cheek 2,"lies in the bore, a clip at each end"
+Coil hub,Coil pin,"turns on the pin, its bore of 18 leaves 1 mm of play all round"
+Coil pin,Coil cheek,"lies in the bore, Ø16 H8/h9"
+Coil pin screw,Coil cheek,"thread M4, presses on a flat of the pin"
+Coil pin,Coil cheek 2,"lies in the bore, Ø16 H8/h9"
 Strip,Feed roll,pinched
 Light washer,Feed roll,pushed on the shaft
 Light washer 2,Feed roll,pushed on the shaft
@@ -11,8 +12,6 @@ Light disc,Feed roll,pushed on the shaft
 Feed roll,Feed wall,in two bearings
 Press roll,Feed wall,in two bearings in slots
 Feed belt,Feed motor,"two pulleys, clamped on the shafts"
-Cut funnel,Cut table wall,"folded edge, two M3"
-Scrap drawer,Drawer floor,"folded edge, eight rivets"
 Drawer floor,Cut deck,slides on it between the walls of the table
 Drawer front,Front wall,"two magnets hold it shut, a switch in the safety circuit knows it"
 Cut Y coupling,Cut Y motor,clamped on the shaft
@@ -33,26 +32,37 @@ Head mirror,Laser head,four M4 into the flange on top of the head
 Collimator,Collimator seat,clamped by its cap
 Laser fibre,Collimator,plug of the maker
 Stacker hub,Stacker motor,"glued on the shaft with retaining compound, 250 °C take it off"
-Stacker slide block,Stacker lift clamp,two M3 from the side
 Stacker slide rail,Stacker slide block,slides in the block
-West wall,Cut deck,folded edge with M3 every 80 mm
-East wall,Cut deck,folded edge with M3 every 80 mm
-Back wall,Cut deck,folded edge with M3 every 80 mm
-Front wall,Cut deck,folded edge with M3 every 80 mm
-Feed side wall,Cut deck,folded edge with M3 every 80 mm
-Corner wall,East wall,folded edge with M3 every 80 mm
-Press side wall,Corner wall,folded edge with M3 every 80 mm
-Door frame,Press side wall,folded edge with M3 every 80 mm
-Roof,East wall,folded edge with M3 every 80 mm
+Rivets,Back wall,closed in its holes
+Back wall,West wall,5 blind rivets 3.2 x 6
+Rivets 2,Back wall,closed in its holes
+Back wall,East wall,5 blind rivets 3.2 x 6
+Rivets 3,Front wall,closed in its holes
+Front wall,West wall,5 blind rivets 3.2 x 6
+Rivets 4,Feed side wall,closed in its holes
+Feed side wall,Front wall,4 blind rivets 3.2 x 6
+Rivets 5,East wall,closed in its holes
+East wall,Corner wall,5 blind rivets 3.2 x 6
+Rivets 6,Press side wall,closed in its holes
+Press side wall,Corner wall,5 blind rivets 3.2 x 6
+Roof nut,Front wall,squeezed into its hole of 6 mm
+Roof nut 2,Front wall,squeezed into its hole of 6 mm
+Roof nut 3,Door frame,squeezed into its hole of 6 mm
+Roof nut 4,Door frame,squeezed into its hole of 6 mm
+Roof nut 5,Door frame,squeezed into its hole of 6 mm
+Roof,West wall,lies on its upper edge
+Roof,East wall,lies on its upper edge
+Roof,Corner wall,lies on its upper edge
+Roof,Back wall,pushed under its folded edge
 Deck filler,shelf,two M5 into the shelf panel
-Light hood,East wall,"folded edge, eight M3"
-Door guide,Door frame,M3 every 60 mm
-Door guide 2,Door frame,M3 every 60 mm
+Rivets 7,East wall,closed in its holes
+East wall,Light hood,7 blind rivets 3.2 x 6
 Door leaf,Door guide 2,slides in the guide
-Door motor,Door frame,"clamp with two M3, a cord drum of 10 mm lifts the leaf"
-Camera,East wall,two M3
+Door drum,Door motor,"glued on the shaft with retaining compound, 250 °C take it off"
+Door motor,Door motor clamp,clamped in its bore of 19.9
+Camera,Camera foot,two M3
 Door magnet bar,Door leaf,"epoxy glue: behind the leaf 2 mm are free, no head of a screw has room"
-Press deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Press deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Press Z coupling,Press Z motor,clamped on the shaft
 Press Z bearing,Press Z bearing block,pressed in
 Press Z bearing ring,Press Z bearing block,snaps into its groove
@@ -64,29 +74,32 @@ Press Z block 2,Press Z rail,runs on it
 Press Z block 3,Press Z rail 2,runs on it
 Press Z block 4,Press Z rail 2,runs on it
 Press Z nut,Press Z ball screw,runs on it
-Heater,Upper hot plate,"pushed into its bore, a clip holds it"
-Heater 2,Upper hot plate,"pushed into its bore, a clip holds it"
-Heater 3,Lower hot plate,"pushed into its bore, a clip holds it"
-Heater 4,Lower hot plate,"pushed into its bore, a clip holds it"
-Press thermocouple,Lower hot plate,clip
-Coat deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
-Powder pot,Coat deck,three M4 from below
+Heater,Upper hot plate,"in its bore of 10 H7, a drop of heat paste"
+Heater screw,Upper hot plate,"thread M4, turned in by hand until it touches, the heater grows when it is hot"
+Heater 2,Upper hot plate,"in its bore of 10 H7, a drop of heat paste"
+Heater screw 2,Upper hot plate,"thread M4, turned in by hand until it touches, the heater grows when it is hot"
+Heater 3,Lower hot plate,"in its bore of 10 H7, a drop of heat paste"
+Heater screw 3,Lower hot plate,"thread M4, turned in by hand until it touches, the heater grows when it is hot"
+Heater 4,Lower hot plate,"in its bore of 10 H7, a drop of heat paste"
+Heater screw 4,Lower hot plate,"thread M4, turned in by hand until it touches, the heater grows when it is hot"
+Press thermocouple,Lower hot plate,"20 mm deep in its bore of 3.2, silicone for 250 °C"
+Coat deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Porous plate,Powder pot,"lies on a step, sealed"
 Powder,Porous plate,lies on it
 Powder rim,Powder pot,clamped
-Oven wall,Coat deck,three M4 from below
 Oven wool,Oven wall,pressed in
 Oven liner,Oven wool,stands in the wool
-Heater 5,Oven liner,clip
-Heater 6,Oven liner,clip
-Heater 7,Oven liner,clip
-Heater 8,Oven liner,clip
-Oven thermocouple,Oven liner,clip
-Carrier,Carrier rack,hangs in its hole on a pin
-Carrier 2,Carrier rack,hangs in its hole on a pin
-Carrier 3,Carrier rack,hangs in its hole on a pin
-Carrier 4,Carrier rack,hangs in its hole on a pin
-Grind deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Oven floor,Oven wool,"lies on it, inside the liner"
+Heater 5,Oven floor,"stands 5 mm deep in it, in a bore of 10.1"
+Heater 6,Oven floor,"stands 5 mm deep in it, in a bore of 10.1"
+Heater 7,Oven floor,"stands 5 mm deep in it, in a bore of 10.1"
+Heater 8,Oven floor,"stands 5 mm deep in it, in a bore of 10.1"
+Oven thermocouple,Oven floor,"stands 5 mm deep in it, in a bore of 3.2"
+Carrier,Carrier rack,its cross rod lies in two notches of 4.2 mm
+Carrier 2,Carrier rack,its cross rod lies in two notches of 4.2 mm
+Carrier 3,Carrier rack,its cross rod lies in two notches of 4.2 mm
+Carrier 4,Carrier rack,its cross rod lies in two notches of 4.2 mm
+Grind deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Grind Z coupling,Grind Z motor,clamped on the shaft
 Grind Z bearing,Grind Z bearing block,pressed in
 Grind Z bearing 2,Grind Z bearing block 2,pressed in
@@ -110,8 +123,7 @@ Spindle bearing 2,Spindle housing,pressed in
 Quill,Spindle bearing 2,shoulder and nut
 Grinding wheel,Quill,soldered
 Spindle belt,Spindle motor,pulley clamped on the shaft
-Grind hood,Grind hood leg,two M3 from above
-Wind deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Wind deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Wind Z coupling,Wind Z motor,clamped on the shaft
 Wind Z bearing,Wind Z bearing block,pressed in
 Wind Z bearing 2,Wind Z bearing block 2,pressed in
@@ -131,15 +143,17 @@ Wind X block,Wind X rail,runs on it
 Wind X block 2,Wind X rail 2,runs on it
 Wind X nut,Wind X ball screw,runs on it
 Needle,Needle bar,"soldered, wire runs through the bar"
-Wind riser,Wind disc,magnets and two pins
+Wind riser pin,Wind disc,"pressed in, 7 mm deep"
+Wind riser magnet,Wind riser,"epoxy, 0.1 mm below its face"
+Wind riser pin 2,Wind disc,"pressed in, 7 mm deep"
+Wind riser magnet 2,Wind riser,"epoxy, 0.1 mm below its face"
+Wind riser,Wind disc,"on two pins Ø4, held down by two magnets 12 x 5"
 Wire spool,Spool pin,stands on a felt disc
 Wire spool 2,Spool pin,stands on a felt disc
-Spool pin,Wind deck,one M5 from below
 Spool felt,Spool pin,clamp ring under it
 Spool felt 2,Spool pin,clamp ring under it
-Wire guide,Wire guide post,turns on a pin
-Cutter drive,Cutter post,clamp with two M3
-Join deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Wire guide,Wire guide post,"turns on the shank of its M3, which has thread lock"
+Join deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Join Z coupling,Join Z motor,clamped on the shaft
 Join Z bearing,Join Z bearing block,pressed in
 Join Z bearing 2,Join Z bearing block 2,pressed in
@@ -161,20 +175,22 @@ Join X nut,Join X ball screw,runs on it
 Driver motor,Driver gearbox,four M3 of the gearbox
 Driver bit,Driver gearbox,magnetic holder on the shaft
 Glue syringe,Joiner plate,clamped in its bore
-Test deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Test deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
+Torque ring,Load plate,lies on it
+Torque disc,Torque ring,"lies on it, the weight of the motor holds it down"
 Load coupling,Load motor,clamped on the shaft
-Load cell,Test upper wall 2,two M3
-Contact drive,Contact post,clamp with two M3
-Spring contacts,Contact drive,on the rod of the drive
-Contact tail,Spring contacts,"one M3 into the block from above, and glue"
-Runner beam,shelf,M6 every 200 mm into the shelf panels
+Load cell,Contact post,two M5 of its fixed end
+Load cell,Torque disc,two M4 of its free end
+Contact block,Contact drive,on the rod of the drive
+Spring contacts,Contact block,"pressed in, they stand 2 mm out of it"
+Runner beam,shelf,seven M6 into the shelf panels
 Runner block,Runner rail,runs on it
 Runner block 2,Runner rail,runs on it
 Runner block 3,Runner rail 2,runs on it
 Runner block 4,Runner rail 2,runs on it
 Runner belt,Runner motor,"on its pulley, clamped under the plate"
-Runner motor,Runner motor plate,four M3 on an angle
-Runner idler,Runner idler plate,turns on an M5
+Runner pulley,Runner motor,clamped on the shaft
+Runner idler,Runner idler plate,"turns on the shank of its M5, which has thread lock"
 Runner Z coupling,Runner Z motor,clamped on the shaft
 Runner Z bearing,Runner Z bearing block,pressed in
 Runner Z bearing 2,Runner Z bearing block 2,pressed in
@@ -184,23 +200,25 @@ Runner Z block 2,Runner Z rail,runs on it
 Runner Z block 3,Runner Z rail 2,runs on it
 Runner Z block 4,Runner Z rail 2,runs on it
 Runner Z nut,Runner Z ball screw,runs on it
-Shoulder bearing,Shoulder plate,clamp ring with four M3
 Shoulder motor,Shoulder gearbox,four M3 of the gearbox
-Arm,Shoulder bearing,shaft of the gearbox clamped in the hub
+Arm,Shoulder gearbox,"its shaft glued in the hub, 14 mm deep, with retaining compound, 250 °C take it off"
 Palm,Wrist motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Hand block,Hand rail,runs on it
 Hand block 2,Hand rail,runs on it
-Port tray,shelf,two pins
+Port tray,shelf,two M5 into the shelf panel
 Floor plate,floor,on six rubber feet
 Cell cabinet,Cabinet frame,four M6 from the side
 Cell cabinet,Cabinet frame 2,four M6 from the side
 Laser source,Floor plate,four M5 from below
-Filter box,Floor plate,four M6
+Filter box,Floor plate,four M5
 Filter fan,Filter box,four M4
 Air pump cradle,Floor plate,on four rubber feet
 Air pump head,Air pump cradle,four M5
 Air pump motor,Air pump head,flange with four M4
-Air tank,Floor plate,two straps
+Air tank,Tank saddle,lies in it
+Air tank,Tank strap,pressed into the saddle
+Air tank,Tank saddle 2,lies in it
+Air tank,Tank strap 2,pressed into the saddle
 Safety valve,Air tank,screwed into the tank
 Tank drain,Air tank,at its lowest place
 Air dryer and valves,Floor plate,on a small stand
@@ -209,5 +227,5 @@ Riser,shelf,three M4 into its rear bar
 Riser 2,shelf,three M4 into its rear bar
 Back channel,shelf,on the upright bands behind the stations
 Smoke duct,shelf,three M4 into its rear bar
-Smoke hose,Smoke duct,clip at both ends
-Smoke hose 2,Filter box,clip at both ends
+Smoke hose,Smoke duct,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the wall"
+Smoke hose 2,Filter box,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the duct"

@@ -20,7 +20,7 @@ bearing 7001 B,1.446,0.021,similar,JLCMC 7001AC-P5 US$1.4455. Contact angle AC (
 bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. JLCMC 6001DDU US$0.197. https://www.robotdigg.com/product/428 seen 28 December 2026
 retaining ring 28,0.1,0.002,guess,"DIN 472, 28 x 1.2, for the bore of a bearing 6001 or 7001"
 bearing 608,0.1489,0.012,exact,JLCMC 608ZZ US$0.149. https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover seen 28 December 2026
-crossed roller ring RU42,22.63,0.09,exact,JLCMC RU42UUCC0P5 US$22.63. https://jlcmc.com/product/b/C15/BR8493/crossed-roller-bearings seen 28 December 2026
+crossed roller ring RU42,22.63,0.29,exact,"JLCMC RU42UUCC0P5 US$22.63. https://jlcmc.com/product/b/C15/BR8493/crossed-roller-bearings seen 28 December 2026. Size, holes and mass from THK, RU42: 20 x 70 x 12, 0.29 kg. https://tech.thk.com/en/products/pdf/en_a18_022.pdf seen 28 December 2026"
 needle thrust ring AXK5070,7.563,0.03,exact,"AXK5070 cage GBP 3.54 + two washers AS5070 at GBP 1.19, ex VAT, budget brand. https://www.simplybearings.co.uk/products/axk5070-eu seen 28 December 2026"
 coupling,2.286,0.03,similar,"one price for this part in every cell. Seen as well: US$2.216, JLCMC CXGA disc coupling, clamping, D26 US$2.216 (D19 1.967, D29 2.286). Dearer choice: RobotDigg DFC34 US$6.40. https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing seen 28 December 2026"
 planetary gearbox 10:1,22.17,0.25,similar,"OYO TQMG17 10:1, NEMA 17, 30 arc-min, US$22.17. With 15 arc-min (TQEG17-G10) US$45.54. https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html seen 28 December 2026"
@@ -76,3 +76,10 @@ laser safety window,128,0.1,similar,"Edmund LS14 DBY 100 x 200 mm, OD over 6 at 
 door switch,132.9,0.1,similar,"Telemecanique XCSDMP coded magnetic switch with actuator, GBP 104.03 ex VAT, read in the search result. Simple type Bernstein NO/NC GBP 45.61. Quantity 0. https://uk.rs-online.com/web/p/non-contact-safety-switches/1799882 seen 28 December 2026"
 screws and small parts,18.35,1.0,similar,660 screws DIN 912 at the M6x35 price of US$0.0278 (JLCMC; M4 and M5 about 0.017). Dearer in small packs of a local shop. Quantity 0. https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw seen 28 December 2026
 motor board,5.396,0.01,similar,"Main chips only, LCSC price for one: CH32V203 0.89 + SN65HVD75 0.93 + TPS54331 0.28 + TMC2209 2.90 + board 0.40 (JLCPCB US$2 for five). Quantity 0. https://www.lcsc.com/product-image/C2150710.html seen 28 December 2026"
+needle thrust ring AXK3552,6,0.02,guess,"cage AXK3552 with two washers AS3552, between the AXK5070 of this list and cheaper ones. No price seen, assumption"
+blind rivet 3.2x6,0.03,0.0008,guess,"DIN 7337, aluminium with a steel pin, sold by the hundred. No price seen, assumption"
+rivet nut M4,0.1,0.002,guess,"steel, small head, hole 6 mm, for sheets up to 2 mm. No price seen, assumption"
+set screw M4x12,0.05,0.0008,guess,"ISO 4026, sold in bags. No price seen, assumption"
+dowel pin 4x12,0.1,0.0012,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+magnet 12x5,0.5,0.004,guess,"disc of N35, nickel. No price seen, assumption"
+lock nut M3,0.04,0.0004,guess,"ISO 7040, sold in bags. No price seen, assumption"

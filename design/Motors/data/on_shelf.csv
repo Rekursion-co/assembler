@@ -1,13 +1,14 @@
 name,x,y,kg
-Cut deck,4484.8,412.5,6.403
+Cut deck,4485.8,412.3,6.4365
 Strip coil,4400.0,690.0,17.4
 Coil hub,4400.0,690.0,0.35
 Coil pin,4400.0,690.0,0.1452
 Coil cheek,4359.0,690.0,0.6167
+Coil pin screw,4359.0,690.0,0.0008
 Coil cheek 2,4441.0,690.0,0.6167
 Strip,4400.0,400.0,0.1
-Feed wall,4357.0,550.0,0.4089
-Feed wall 2,4443.0,550.0,0.393
+Feed wall,4357.0,547.5,0.3882
+Feed wall 2,4443.0,547.5,0.3731
 Drawer earth spring,4440.2,510.5,0.0007
 Drawer spring plate,4441.9,516.5,0.0005
 Feed roll,4404.0,520.0,0.7
@@ -25,7 +26,7 @@ Cut table wall,4356.0,430.0,0.3642
 Cut table wall 2,4444.0,430.0,0.3642
 Cut funnel,4400.0,430.0,0.0685
 Drawer floor,4400.0,296.9,0.5783
-Scrap drawer,4400.0,294.0,0.4419
+Scrap drawer,4400.0,294.0,0.3223
 Drawer front,4400.0,499.7,0.1835
 Drawer switch foot,4400.0,63.0,0.0393
 Scrap drawer switch,4400.0,74.5,0.1
@@ -90,26 +91,40 @@ Stacker hub,4485.0,300.0,0.0257
 Stacker arm,4485.0,376.7,0.094
 Stacker lift,4485.0,415.8,0.06
 Stacker lift clamp,4485.0,427.3,0.0311
-Stacker slide rail,4485.0,434.6,0.04
-Stacker slide block,4476.6,436.3,0.016
-Stacker foot,4485.0,452.6,0.0153
+Stacker slide rail,4485.0,438.1,0.04
+Stacker slide block,4485.0,435.6,0.016
+Stacker foot,4485.0,454.3,0.0135
 Stacker rod,4485.0,455.3,0.066
 Stacker magnet,4485.0,455.3,0.35
 Rotor nest,4485.0,455.0,0.3202
 Stator nest,4570.0,430.0,1.0586
-West wall,4332.8,268.2,2.3287
-East wall,4638.8,284.0,2.3999
-Back wall,4485.8,43.8,1.574
-Front wall,4391.2,492.8,0.519
-Feed side wall,4449.8,547.2,0.5543
-Corner wall,4669.0,525.8,0.3117
-Press side wall,4700.8,563.8,0.3897
-Door frame,4575.0,603.2,0.8996
-Roof,4520.5,323.5,1.9423
+West wall,4338.8,268.2,2.4432
+East wall,4638.8,284.0,2.3654
+Back wall,4485.8,49.0,1.6228
+Front wall,4391.2,499.5,0.4819
+Feed side wall,4449.8,546.5,0.6144
+Corner wall,4669.0,532.0,0.3245
+Press side wall,4694.8,563.0,0.4604
+Door frame,4575.0,609.2,0.6257
+Roof,4516.8,325.1,1.6915
+Rivets,4339.5,45.5,0.004
+Rivets 2,4632.0,45.5,0.004
+Rivets 3,4339.5,491.0,0.004
+Rivets 4,4443.0,493.0,0.0032
+Rivets 5,4646.0,526.0,0.004
+Rivets 6,4694.0,526.0,0.004
+Roof nut,4385.0,488.5,0.002
+Roof nut 2,4430.0,488.5,0.002
+Roof nut 3,4470.0,599.0,0.002
+Roof nut 4,4550.0,599.0,0.002
+Roof nut 5,4625.0,599.0,0.002
+Corner bar,4445.0,599.0,0.1811
+Corner bar 2,4705.2,599.0,0.1698
 Slit block,4400.0,506.2,0.1248
 Slit cover,4400.0,506.8,0.0972
 Deck filler,4672.6,565.6,0.154
-Light hood,4613.0,110.0,0.7899
+Light hood,4613.0,116.0,0.8455
+Rivets 7,4637.0,119.0,0.0056
 Fibre ring,4645.5,100.0,0.0184
 Fibre ring 2,4645.5,100.0,0.0184
 Ring nut bar,4635.0,77.2,0.0205
@@ -119,15 +134,18 @@ Gland nut bar 2,4635.0,145.0,0.0237
 Cable gland,4645.5,133.5,0.0549
 Cable gland 2,4645.5,156.5,0.0571
 Door leaf,4575.0,606.0,0.1701
-Door guide,4444.0,608.0,0.024
-Door guide 2,4706.0,608.0,0.024
+Door guide,4446.0,608.0,0.0303
+Door guide 2,4704.0,608.0,0.0293
 Door sill,4575.0,607.5,0.0539
-Door motor,4654.5,618.0,0.03
+Door motor,4659.5,621.0,0.03
+Door drum,4674.5,621.0,0.0012
+Door motor clamp,4655.5,623.5,0.0358
 Camera,4615.0,315.0,0.05
+Camera foot,4634.0,315.0,0.0411
 Door switch foot,4679.0,621.0,0.0419
 Door leaf switch,4679.0,625.0,0.1
 Door magnet,4679.0,625.0,0.03
-Door magnet bar,4679.0,622.8,0.0332
+Door magnet bar,4679.0,622.8,0.033
 Cover switch foot,4348.5,78.0,0.0369
 Laser cover switch,4349.0,78.0,0.1
 Cover magnet,4349.0,78.0,0.03
@@ -166,24 +184,29 @@ Press pedestal,4772.0,430.0,0.8467
 Lower insulation,4772.0,430.0,0.0947
 Lower hot plate,4772.0,430.0,0.7052
 Heater,4772.0,410.0,0.03
+Heater screw,4772.0,399.0,0.0008
 Heater 2,4772.0,450.0,0.03
+Heater screw 2,4772.0,461.0,0.0008
 Heater 3,4772.0,410.0,0.03
+Heater screw 3,4772.0,399.0,0.0008
 Heater 4,4772.0,450.0,0.03
-Press thermocouple,4822.0,430.0,0.01
-Coat deck,4993.0,310.0,3.9204
-Powder pot,4930.0,430.0,0.2532
+Heater screw 4,4772.0,461.0,0.0008
+Press thermocouple,4812.0,430.0,0.01
+Coat deck,4993.0,322.5,4.1164
+Powder pot,4930.0,430.0,0.3733
 Porous plate,4930.0,430.0,0.05
 Powder,4930.0,430.0,0.3
 Powder rim,4930.0,430.0,0.0202
-Oven wall,5052.0,430.0,0.4077
+Oven wall,5052.0,430.0,0.2444
 Oven wool,5052.0,430.0,0.1
 Oven liner,5052.0,430.0,0.2224
+Oven floor,5052.0,430.0,0.2787
 Heater 5,5089.7,430.0,0.03
 Heater 6,5052.0,467.7,0.03
 Heater 7,5014.3,430.0,0.03
 Heater 8,5052.0,392.3,0.03
 Oven thermocouple,5090.3,445.9,0.01
-Carrier rack,4957.5,535.0,0.0517
+Carrier rack,4952.5,535.0,0.2675
 Strip nest,5080.0,529.0,1.8066
 Carrier,4898.0,535.0,0.0705
 Carrier 2,4938.0,535.0,0.0705
@@ -247,7 +270,7 @@ Grinding wheel,5212.0,430.0,0.02
 Spindle motor,5212.0,378.0,0.1
 Spindle belt,5212.0,399.0,0.05
 Grind hood,5268.0,430.0,0.0488
-Grind hood leg,5268.0,430.0,0.0631
+Grind hood leg,5271.0,430.0,0.0955
 Wind deck,5408.0,310.0,3.078
 Wind Z base plate,5408.0,246.0,1.2107
 Wind Z motor,5408.0,267.5,0.55
@@ -301,6 +324,10 @@ Needle arm,5408.0,399.0,0.0666
 Needle bar,5402.5,430.0,0.0339
 Needle,5410.5,430.0,0.01
 Wind riser,5408.0,430.0,0.171
+Wind riser pin,5373.0,430.0,0.0012
+Wind riser magnet,5408.0,395.0,0.004
+Wind riser pin 2,5443.0,430.0,0.0012
+Wind riser magnet 2,5408.0,465.0,0.004
 Wire spool,5408.0,172.0,0.8
 Wire spool 2,5408.0,172.0,0.8
 Spool pin,5408.0,172.0,0.352
@@ -309,7 +336,7 @@ Spool felt 2,5408.0,172.0,0.004
 Wire brake,5338.0,165.0,0.35
 Wire guide,5397.0,395.0,0.01
 Wire guide post,5403.0,395.0,0.0043
-Cutter post,5475.0,430.0,0.0726
+Cutter post,5477.5,448.0,0.1099
 Cutter drive,5473.5,480.0,0.06
 Wire cutter,5473.5,430.0,0.0377
 Join deck,5610.0,310.0,3.24
@@ -374,14 +401,22 @@ Test wall,5748.0,430.0,0.2245
 Test upper wall,5748.0,430.0,0.0875
 Test wall 2,5826.0,430.0,0.2245
 Test upper wall 2,5826.0,430.0,0.0875
+Torque ring,5787.0,430.0,0.02
+Torque disc,5787.0,410.0,0.088
+Torque sleeve,5763.4,406.4,0.0017
+Torque sleeve 2,5763.4,453.6,0.0017
+Torque sleeve 3,5810.6,406.4,0.0017
+Torque sleeve 4,5810.6,453.6,0.0017
 Load coupling,5787.0,430.0,0.05
 Test nest,5787.0,430.0,0.1492
-Load cell,5787.0,362.0,0.03
-Contact post,5787.0,285.0,0.2935
+Load cell,5787.0,344.0,0.03
+Contact post,5784.8,301.0,0.3605
 Leak test,5806.5,285.0,0.02
 Contact drive,5787.0,311.0,0.06
-Spring contacts,5787.0,360.0,0.01
+Contact block,5787.0,359.0,0.0037
+Spring contacts,5787.0,361.5,0.01
 Contact tail,5787.0,340.0,0.0035
+Contact nut,5787.0,359.0,0.0004
 Runner beam,5230.0,820.0,6.1236
 Runner rail,5230.0,802.0,0.8
 Runner rail 2,5230.0,838.0,0.8
@@ -391,8 +426,9 @@ Runner block 2,4758.8,802.0,0.054
 Runner block 3,4681.2,838.0,0.054
 Runner block 4,4758.8,838.0,0.054
 Runner belt,5230.0,818.5,0.09
-Runner motor plate,5865.0,815.0,0.1606
-Runner motor,5891.1,816.1,0.37
+Runner motor plate,5887.0,815.0,0.1421
+Runner motor,5892.0,816.0,0.37
+Runner pulley,5892.0,816.0,0.03
 Runner idler,4590.0,816.0,0.03
 Runner idler plate,4590.0,816.0,0.0532
 Runner Z base plate,4720.0,858.0,1.0708
@@ -417,12 +453,12 @@ Runner Z nut housing,4720.0,835.2,0.0597
 Runner Z nut,4720.0,836.5,0.13
 Runner gusset,4662.0,822.0,0.1669
 Runner gusset 2,4778.0,822.0,0.1669
-Shoulder back,4720.0,806.0,0.3155
-Shoulder plate,4720.0,772.5,0.0823
-Shoulder bearing,4720.0,770.0,0.09
+Shoulder back,4720.0,806.0,0.3116
+Shoulder plate,4720.0,767.0,0.1259
+Shoulder bearing,4720.0,770.0,0.29
 Shoulder gearbox,4720.0,770.0,0.25
 Shoulder motor,4720.0,770.0,0.37
-Arm,4891.0,770.0,0.4172
+Arm,4888.8,770.0,0.4741
 Arm end,5087.5,770.0,0.0591
 Wrist motor,5100.0,770.0,0.16
 Palm,5100.0,778.0,0.0894
