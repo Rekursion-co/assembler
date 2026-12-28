@@ -288,6 +288,10 @@ def test():
     i = next(i for i, v in enumerate(line) if 'along the edge' in v)
     edge = '\n'.join([*line[:i], line[i].replace('X=', 'X=1'), *line[i + 1 :]])
     fast = '\n'.join([*line[:i], line[i] + '0', *line[i + 1 :]])
+    csv.field_size_limit(10**7)
+    # the piece with the fewest boxes, and a twentieth of the positions, to be quick
+    hard = min(table(HOME / WORST['data/pieces.csv']), key=lambda r: (r['bodies'].count('|'), r['motor']))['motor']
+    low = lambda r: dict(r, to='Z=-108') if r['what'] == 'up' else r  # noqa: E731
     noticed = {
         'another place in a move': refused(row, edge, p),
         'a feed ten times as fast': refused(row, fast, p),
@@ -296,11 +300,12 @@ def test():
         'a list that nobody has proved': refused(None, m, p),
         'a proof that found a fault': refused(dict(row, faults='6 the arm hits the wall'), m, p),
         'proved with other tables of the cell': refused(dict(row, tables='0' * 12), m, p),
+        'the arm does not go up in a hard list': next(iter(played((hard, 0, 20), low)[2]), ''),
         **{f'another {n} in process.csv': other(n) != TABLES for n in ('grip_N', 'friction', 'beside_mm', 'probe_um', 'heavy_kg')},
     }  # fmt: skip
     for k, v in noticed.items():
         print(f'  {"yes" if v else "NO "} {k}: {v}')
-    sound = {'the list as it is': not refused(row, m, p)} | {f'another {n} changes no proof': other(n) == TABLES for n in ('settle_s', 'read_s', 'touch_s', 'feed_steel', 'brush_s', 'people_s', 'usd_h')}  # fmt: skip
+    sound = {'the list as it is': not refused(row, m, p), 'the hard list as it is': not played((hard, 0, 20))[2]} | {f'another {n} changes no proof': other(n) == TABLES for n in ('settle_s', 'read_s', 'touch_s', 'feed_steel', 'brush_s', 'people_s', 'usd_h')}  # fmt: skip
     for k, v in sound.items():
         print(f'  {"yes" if v else "NO "} {k}')
     good, fine = sum(map(bool, noticed.values())), sum(sound.values())
@@ -381,31 +386,50 @@ def worst(found, tests):
     return list(dict.fromkeys(min(good, key=lambda k: (f(k), k)) for f in hard.values()))
 
 
-def played(motor):
-    """One list of data/worst_moves.csv in design/src/cellclash.py."""
+def played(what, spoil=lambda r: r):
+    """Some of the positions of one list of data/worst_moves.csv in design/src/cellclash.py: every of-th fifty of them, from the mine-th on.
+    spoil: changes a move, for the planted fault."""
     import cellclash as cc
 
+    motor, mine, of = what
     csv.field_size_limit(10**7)  # a round part is hundreds of boxes in one field
+
+    class Some(cc.Play):
+        n = -1
+
+        def look(s, at, when):
+            s.n += 1
+            if s.n // 50 % of == mine:
+                super().look(at, when)
+
     read = cc.rows
-    cc.rows = lambda cell, name: read(cell, WORST.get(name, name))
+    cc.rows = lambda cell, name: [spoil(r) if 'moves' in name else r for r in read(cell, WORST.get(name, name))]
     try:
-        p = cc.Play(cc.Cell('Gauge'), motor, False)
+        p = Some(cc.Cell('Gauge'), motor, False)
     finally:
         cc.rows = read
-    return motor, p.poses, [f'{a} ({b})' for a, b in p.hits.items()] + sorted(p.beyond)
+    return p.poses, p.n + 1, p.hits, p.beyond
 
 
 def play(procs):
-    """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells."""
-    rows_ = table(HOME / WORST['data/moves.csv'])
-    long = C.Counter(r['motor'] for r in rows_)
+    """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells. One piece has thousands of boxes, so all
+    helpers share the positions of each list."""
+    lists_ = list(dict.fromkeys(r['motor'] for r in table(HOME / WORST['data/moves.csv'])))
     bad = 0
     with cf.ProcessPoolExecutor(procs, initializer=keep_in, initargs=(KEEP,)) as pool:
-        for motor, poses, said in pool.map(played, sorted(long, key=lambda m: -long[m])):
+        got = pool.map(played, [(m, i, procs) for m in lists_ for i in range(procs)])
+        for m in lists_:
+            some = [next(got) for _ in range(procs)]
+            seen, all_, hits = sum(q[0] for q in some), some[0][1], {}
+            for q in some:
+                hits = q[2] | hits  # the same two bodies may meet in the share of more than one helper
+            said = [f'{a} ({b})' for a, b in hits.items()] + sorted(set().union(*(q[3] for q in some)))
+            if seen != all_:
+                said.append(f'only {seen} of {all_} positions were looked at')
             bad += bool(said)
-            print(f'{motor}: {poses} positions, {said or "nothing meets"}', flush=True)
-    print(f'{len(long)} hard lists played, {bad} of them meet something')
-    return bool(bad or not long)
+            print(f'{m}: {seen} positions, {said or "nothing meets"}', flush=True)
+    print(f'{len(lists_)} hard lists played, {bad} of them meet something')
+    return bool(bad or not lists_)
 
 
 def told(old, found, good):
