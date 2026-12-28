@@ -9,5 +9,5 @@ register,name,value,unit
 0x060E,slope_z2,-16536,nm for 65536 steps
 0x0610,slope_z3,-16536,nm for 65536 steps
 0x0612,bend_x,-251416,nm3 / 2^64
-0x0614,bend_y,-250134,nm3 / 2^64
-0x0616,bend_z,-4947830,nm3 / 2^64
+0x0614,bend_y,-250119,nm3 / 2^64
+0x0616,bend_z,-4947817,nm3 / 2^64

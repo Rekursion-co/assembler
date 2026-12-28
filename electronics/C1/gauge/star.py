@@ -58,9 +58,11 @@ class Star:
         s.grid, s.weight = shapes((q['grid_at_mm'] + q['grid_mm'] / 2 * g) / s.long)[1], w / 2
 
     def _turn(s, r):
-        a = np.linalg.norm(r)
-        K = np.array([[0, -r[2], r[1]], [r[2], 0, -r[0]], [-r[1], r[0], 0]])
-        return np.eye(3) + np.sinc(a / np.pi) * K + 0.5 * np.sinc(a / 2 / np.pi) ** 2 * K @ K
+        """Matrix of a turn by the vector r. As a series, so that it also takes complex numbers and no turn at all."""
+        K, q = np.array([[0, -r[2], r[1]], [r[2], 0, -r[0]], [-r[1], r[0], 0]]), r @ r
+        a = 1 - q / 6 * (1 - q / 20 * (1 - q / 42 * (1 - q / 72)))
+        b = 1 - q / 12 * (1 - q / 30 * (1 - q / 56 * (1 - q / 90)))
+        return np.eye(3) + a * K + b / 2 * K @ K
 
     def _arm(s, x, k):
         """How far arm k is bent up and sideways, its twist and its stretch. x: way and turn of the hub, then two bends of each arm."""
@@ -107,15 +109,14 @@ class Star:
         return np.array(v), abs(math.sqrt(hard) * s._parts(x, way, a, hard)[-1]), peak
 
     def _rest(s, x, way, a, hard):
-        d, last = np.diag([1e-3] * 3 + [1e-4] * 3 + [1e-3] * 6), 1.0
-        for _ in range(80):
+        last = 1.0
+        for _ in range(200):
             r = s._parts(x, way, a, hard)
-            J = np.stack(
-                [(s._parts(x + h, way, a, hard) - s._parts(x - h, way, a, hard)) / (2 * h.sum()) for h in d], 1
-            )
-            step = np.linalg.lstsq(J, -r, rcond=1e-12)[0]
+            # slopes by a tiny imaginary step: exact to the last digits, so every computer finds the same place
+            J = np.stack([s._parts(x + 1e-30j * e, way, a, hard).imag / 1e-30 for e in np.eye(12)], 1)
+            step = np.linalg.lstsq(J, -r, rcond=1e-14)[0]
             x, now = x + step, float(np.max(np.abs(step)))
-            if now < 1e-7 and now >= last / 2:  # as close as the digits of the computer allow
+            if now < 1e-10 and now >= last / 2:  # as close as the digits of the computer allow
                 return x
             last = now
         raise RuntimeError('the star finds no rest')

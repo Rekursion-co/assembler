@@ -12,6 +12,7 @@ import json
 import math
 import pathlib
 import random
+import re
 import struct
 import sys
 import types
@@ -56,8 +57,9 @@ class Truth:
         s.curve, s.force = {}, {}
         for n, way in WAYS.items():
             v = [s.star.push(way, a) for a in at]
+            shown = digits([x[0] for x in v])
             # odd and even powers: a push the other way is not the mirror of this one
-            s.curve[n] = np.linalg.lstsq(np.stack([at**k for k in range(1, 7)], 1), np.array([x[0] for x in v]), rcond=None)[0]  # fmt: skip
+            s.curve[n] = np.linalg.lstsq(np.stack([at**k for k in range(1, 7)], 1), shown, rcond=None)[0]  # fmt: skip
             s.force[n] = dict(zip(at, [x[1] for x in v]))
             s.curve[n] = digits(s.curve[n])
         s.slope = digits(s.star.slope())
@@ -519,6 +521,14 @@ def wiring(W):
     return bad
 
 
+def built_in(values):
+    """The Rust program starts with the calculated constants when its flash is empty."""
+    text = (HERE / 'core/src/lib.rs').read_text(encoding='utf-8')
+    text = text[text.index('impl Default for Constants') :]
+    got = [int(v) for v in re.findall(r'-?\d+', text[text.index('slope:') : text.index('zero:')])]
+    return [] if got == values else [f'core/src/lib.rs has the constants {got}, they are {values}']
+
+
 def price(P_):
     """The price list against that of the card."""
     card = next(float(r['value']) for r in rows(HERE.parent / 'price.csv') if r['name'] == 'board.each_USD')
@@ -735,7 +745,7 @@ def work(t):
         figures += check(t, bad)
     files['figures.csv'] = table(['what', 'value', 'unit'], [(n, f'{v:.3g}', u) for n, v, u in figures])
     files['faults.csv'] = table(['fault', 'shown_as', 'most_ms', 'seen_after_ms'], check_faults(t, bad))
-    bad += wiring(rows(HERE / 'wiring.csv'))
+    bad += wiring(rows(HERE / 'wiring.csv')) + built_in(values)
     files['core/tests/same.txt'] = '\n'.join(','.join(map(str, r)) for r in vectors(t)) + '\n'
     files['star.svg'] = St.draw(t.q)
     wrong, sums = price(rows(HERE / 'price.csv'))
@@ -866,6 +876,7 @@ def test(t):
         ('glue that forgets nothing', numbers(check_budget, creep_part=0.002)),
         ('star with arms of 0.5 mm', lambda: thick(t.q)),
         ('arms closer to the stem', numbers(check_star, arm_beside_mm=5.0)),
+        ('old constants in the Rust program', lambda: built_in([v + 1 for r in good[0] for v in r] + good[1])),
         ('card dearer than in the list', lambda: price([r | dict(each_USD='35') for r in rows(HERE / 'price.csv')])[0]),
         ('cable without a screen beside a motor', numbers(few, hum_uV=100.0)),
     ]
