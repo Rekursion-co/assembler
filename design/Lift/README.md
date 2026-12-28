@@ -45,7 +45,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | Does a single fault in the circuit let it move with an open door? | No, in 1,320 played stories with 159 faults |
 | Does it fall over if somebody leans on it? | No, 6.7 times as much is needed |
 | How long does a trip take? | 2.5 minutes |
-| What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$730 more, and the cabinet that it shares with the axis cell US$1,340 ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
+| What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$740 more, and the cabinet that it shares with the axis cell US$1,660 with a computer of its own ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
 
 ## What is not known yet
 
