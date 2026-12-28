@@ -141,7 +141,7 @@ def grips(s, slim=False):
     }
     highs = [h for h in sorted(highs) if (h >= CONE + 0.2 or s.t < P['thin_below_mm']) and h <= s.t - 1.4]
     reach = s.l / 2 - min(w, s.l / 2 - 1)
-    places = sorted({round(v, 1) for v in (*np.arange(-reach, reach + 0.1, max(3.0, s.l / 40)), 0.0, min(max(mid[1], -reach), reach))}, key=lambda v: abs(v - mid[1]))  # fmt: skip
+    places = sorted({round(v, 1) for v in (*np.arange(-reach, reach + 0.1, max(3.0, s.l / 40)), 0.0, min(max(mid[1], -reach), reach))}, key=lambda v: (steady.level(abs(v - mid[1])), v))  # fmt: skip
     for high in highs:
         top = min(high + 60.0, s.t)
         U = s.under(high, s.t)
@@ -189,7 +189,7 @@ def grips(s, slim=False):
             hidden += (far < RB + 0.5).all(1).sum() * (s.t / 2 + 0.55 - g.high)
         return hidden + 0.05 * abs(g.y - mid[1]) + 0.3 * abs(g.x) + 3 / g.safe
 
-    return sorted(out, key=cost)
+    return sorted(out, key=lambda g: (steady.level(cost(g)), g.y, g.high))
 
 
 @once
@@ -231,7 +231,8 @@ def far_from(s, x, z, slabs=None):
 def heights(s):
     mid = s.middle()[2]
     return sorted(
-        {round(v, 2) for v in (mid, s.t / 2, *((p + q) / 2 for p, q, _ in s.slabs))}, key=lambda v: abs(v - mid)
+        {round(v, 2) for v in (mid, s.t / 2, *((p + q) / 2 for p, q, _ in s.slabs))},
+        key=lambda v: (steady.level(abs(v - mid)), v),
     )
 
 
@@ -258,7 +259,8 @@ def pads(s, over, a, bs):
         if lo > hi + 0.01:
             continue
         for x in sorted(
-            {round(min(max(v, lo), hi), 2) for v in (mid[0], lo, hi, (lo + hi) / 2)}, key=lambda v: abs(v - mid[0])
+            {round(min(max(v, lo), hi), 2) for v in (mid[0], lo, hi, (lo + hi) / 2)},
+            key=lambda v: (steady.level(abs(v - mid[0])), v),
         ):
             for z in heights(s):
                 got = held(s, x, z)
@@ -315,21 +317,21 @@ def cone_free(s, z, up, raise_, o, g, Q):
     if ring is not None and raise_ > 0:
         body = s.under(z - raise_, z - 0.03)  # beside the cone between the face and the ring
         if not body.is_empty:
-            ok &= shapely.distance(body, pts) > CONE + 0.2
+            ok &= steady.distance(body, pts) > CONE + 0.2
         ring = s.under(max(z - raise_ - 8, -1.0), z - raise_ - 0.03) if z - raise_ > 0.03 else None
     if ring is not None and not ring.is_empty:
-        ok &= shapely.distance(ring, pts) > 9.3
+        ok &= steady.distance(ring, pts) > 9.3
         if z - raise_ > 5.7:  # the foot of the ring is wider
             foot = s.under(max(z - raise_ - 8.4, -1.0), z - raise_ - 5.6)
             if not foot.is_empty:
-                ok &= shapely.distance(foot, pts) > 13.4
+                ok &= steady.distance(foot, pts) > 13.4
     for a, _, A in s.slabs:
         if z + 0.03 < a < z + tip + 0.15:
-            ok &= shapely.distance(A, pts) > max(tip - (a - z), 0.0) + 0.1
+            ok &= steady.distance(A, pts) > max(tip - (a - z), 0.0) + 0.1
     for j in room().tips(g):
         if g.high < z + tip + 0.2:
             r = CONE + 0.7 if g.high > z - raise_ + 0.2 else 9.7
-            ok &= shapely.distance(j, pts) > r
+            ok &= steady.distance(j, pts) > r
     return ok
 
 
@@ -340,6 +342,7 @@ def arms(Q, g, c, tool):
 
 
 def inside(A):
+    A = steady.level(A)
     return (A[:, 0] >= ARM[0]) & (A[:, 0] <= ARM[1]) & (A[:, 1] >= ARM[2]) & (A[:, 1] <= ARM[3])
 
 
@@ -411,7 +414,7 @@ def around(s, g, order, left, level=True):
                 for L in posed.lines(rim):
                     L = shapely.segmentize(L, STEP)
                     Q = np.asarray(L.coords)
-                    want = shapely.distance(E, shapely.points(Q)) < o + 0.05
+                    want = steady.distance(E, shapely.points(Q)) < o + 0.05
                     if not want.any():
                         continue
                     can = np.zeros(len(Q), bool)
@@ -475,7 +478,7 @@ def bristles(s, g, order, corners):
                 continue
             for n in ways(u, v):
                 at = np.array([[x + n[0] * (RB + e), y + n[1] * (RB + e)] for e in (-2.0, 6.0)])
-                if U.distance(G.Point(at[0])) < RB - 2.4 or path.distance(G.Point(at[1])) < RB + 0.5:
+                if steady.distance(U, G.Point(at[0])) < RB - 2.4 or steady.distance(path, G.Point(at[1])) < RB + 0.5:
                     continue
                 for c in order:
                     A = arms(at, g, c, (XB, YB))
@@ -505,9 +508,9 @@ def stem_free(s, Q, deep, g, touch=0.0):
             continue
         U = s.under(max(lo, -1), hi)
         if not U.is_empty:
-            ok &= shapely.distance(U, pts) > r
+            ok &= steady.distance(U, pts) > r
     if g.high < deep + 0.5:
-        ok &= ~np.any([shapely.distance(j, pts) < BALL + 1.5 for j in room().tips(g)], 0)
+        ok &= ~np.any([steady.distance(j, pts) < BALL + 1.5 for j in room().tips(g)], 0)
     return ok
 
 
@@ -571,7 +574,7 @@ def sides(s, g, way, order, many):
             own = np.flatnonzero(can)
             fine = lambda i: wall(s, x[i], y[i], way, deep)  # noqa: E731, B023
             if many == 1:
-                pick = [next((i for i in own[np.argsort(abs(v[own]))] if fine(i)), None)]
+                pick = [next((i for i in own[steady.order(abs(v[own]))] if fine(i)), None)]
             else:
                 pick = [next((i for i in own if fine(i)), None), next((i for i in own[::-1] if fine(i)), None)]
                 if pick[0] is not None and v[pick[1]] - v[pick[0]] < 4:
@@ -661,7 +664,8 @@ def unders(s, g, order, many=1):
     x0, y0, x1, y1 = M.bounds
     X, Y = np.meshgrid(np.linspace(x0, x1, 9), np.linspace(y0, y1, 41))
     Q = np.c_[X.ravel(), Y.ravel()]
-    Q = Q[shapely.contains_xy(M, Q[:, 0], Q[:, 1])]
+    # the outer places of the grid lie on the outline itself, and must be out on every computer
+    Q = Q[shapely.contains_xy(steady.buffer(M, -1e-4), Q[:, 0], Q[:, 1])]
     if not len(Q):
         p = M.representative_point()
         Q = np.array([[p.x, p.y]])
@@ -673,9 +677,9 @@ def unders(s, g, order, many=1):
         if not len(good):
             continue
         if many == 1:
-            near = good[np.argmin(steady.hypot(good[:, 0] - g.x, good[:, 1] - g.y))]
+            near = good[np.argmin(steady.level(steady.hypot(good[:, 0] - g.x, good[:, 1] - g.y)))]
             return [(c, near)]
-        good = good[np.argsort(good[:, 1])]
+        good = good[steady.order(good[:, 1], good[:, 0])]
         pick = np.unique(np.linspace(0, len(good) - 1, many).round().astype(int))
         return [(c, good[i]) for i in pick]
     return []
@@ -713,7 +717,7 @@ def floors(s, g, order, line):
             face = [q[1] for q in unders(s, g, (c,), 2)]
             if ok.any() and face:
                 q = Q[ok]
-                far = q[np.argmax(steady.hypot(*(q - q[0]).T))]
+                far = q[np.argmax(steady.level(steady.hypot(*(q - q[0]).T)))]
                 return c, [(q[0], b), (far, b), (face[0], 0.0), (face[-1], 0.0)]
     return None, []
 
@@ -986,13 +990,13 @@ class Plan:
         have = sum(e.length for *_, e in left)
         best, E, tried = None, beads(left), 0
         near = [g for g in grips(part, p.g.slim) if abs(g.y - p.g.y) > 6 or abs(g.high - p.g.high) > 1]
-        for g in sorted(near, key=lambda g: under_jaws(g, E)):
+        for g in sorted(near, key=lambda g: steady.level(under_jaws(g, E))):
             q = pads_same(part, p.g, g)
             if not q:
                 continue
             rest = [tuple(e) for e in left]
             runs = around(part, g, s.order, rest, bool(unders(part, g, s.order)))
-            got = have - sum(e.length for *_, e in rest)
+            got = steady.level(have - sum(e.length for *_, e in rest))
             if best is None or got > best[0]:
                 best = got, g, q, runs, rest
             tried += 1
@@ -1017,7 +1021,10 @@ class Plan:
             here = None
             while own:
                 r = min(
-                    own, key=lambda r: 0 if here is None else steady.hypot(*(arms(r.Q[:1], g, c, (XE, YP))[0] - here))
+                    own,
+                    key=lambda r: (
+                        0 if here is None else steady.level(steady.hypot(*(arms(r.Q[:1], g, c, (XE, YP))[0] - here)))
+                    ),
                 )
                 own.remove(r)
                 M = arms(r.Q, g, c, (XE, YP))

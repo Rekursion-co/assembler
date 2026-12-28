@@ -221,7 +221,7 @@ def pose(b, up, across, metal):
                     boxes.append(G.box(*(f(p[n][e]) for e in (0, 1) for f, n in ((X, i), (Y, j)))))
             if not boxes:
                 return None
-            raw.append((u, v, unary_union([shapely.normalize(q.buffer(0)) for q in boxes])))
+            raw.append((u, v, unary_union([shapely.normalize(steady.buffer(q, 0)) for q in boxes])))
     holes, cross, sinks, aside = [], [], [], []
     ab = lambda q: [n for n in range(3) if n != q]  # noqa: E731
     for q, x, y, u, v, d in b.holes:
@@ -328,6 +328,7 @@ class Room:
         stands at `bottom` or anywhere above it, up to `top`? held: the part is in the jaws. skip: bodies that are looked at elsewhere,
         soft: bodies that only the part may touch."""
         A = np.atleast_2d(np.asarray(A, float))
+        side += 3e-6  # so that nothing lies exactly at the limit, where a last digit would decide
         bad = np.zeros(len(A), bool)
         if not len(A):
             return bad
