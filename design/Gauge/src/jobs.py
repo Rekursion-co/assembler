@@ -1,9 +1,10 @@
 """What the gauge cell can do for every made part of the line. Writes data/jobs.csv and data/proved.csv.
 
-python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--no-proof] [--check]. Every different part gets its list of moves from plan.py, and
+python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--fresh] [--no-proof] [--check] [--play]. Every different part gets its list of moves from plan.py, and
 proof.py replays the list over the true shape. That is some hours of one processor for the whole line. What was found is kept outside the project
 under the content of the shape, the tables of the cell and the programs, so a second run only repeats what has changed. --every takes each n-th list
-by name, a sample that nobody has chosen. --check says whether the saved tables are those of today, without proving again.
+by name, a sample that nobody has chosen, --fresh forgets what was kept. --check says whether the saved tables are those of today, without proving
+again. The hardest lists are saved in data/worst_moves.csv and data/worst_pieces.csv, and --play sends them through design/src/cellclash.py too.
 
 takes: yes if the cell breaks all edges but a few millimetres and measures all sizes that the inspection plan asks for. partly if something stays for a person.
 """
@@ -23,6 +24,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME / 'src'))  # every cell has a file cell.py, and this one has to come first
 JOBS, PROVED = HOME / 'data/jobs.csv', HOME / 'data/proved.csv'
+WORST = {'data/moves.csv': 'data/worst_moves.csv', 'data/pieces.csv': 'data/worst_pieces.csv'}
 FEW, SHARE = 3.0, 0.01  # mm and share of the edges that may stay without calling the part partly done. Assumption
 KEEP = pathlib.Path(tempfile.gettempdir()) / 'assembler_gauge_jobs'
 OWN = (
@@ -38,6 +40,11 @@ OWN = (
 TESTS = 'src/proof.py', 'data/loops.csv'
 
 
+def keep_in(folder):
+    global KEEP
+    KEEP = folder
+
+
 def text(paths):
     return ''.join((HOME / p).read_text(encoding='utf-8-sig') for p in paths if (HOME / p).exists())
 
@@ -46,7 +53,10 @@ def digest(*parts):
     return hashlib.sha256('|'.join(parts).encode()).hexdigest()[:24]
 
 
-CODE, TEST = digest(text(OWN)), digest(text(TESTS), (HOME.parent / 'src/cellclash.py').read_text(encoding='utf8'))
+CODE = digest(text(OWN))
+# the planted faults at the end of proof.py do not change what a proof says
+TEST = digest(*(q.split('\ndef put(')[0] for q in (text(TESTS[:1]), text(TESTS[1:]), (HOME.parent / 'src/cellclash.py').read_text(encoding='utf8').split('\ndef test(')[0])))  # fmt: skip
+sys.path.insert(1, str(HOME.parent / 'src'))
 STAGE = None
 
 
@@ -203,10 +213,48 @@ def write(path, out):
         w.writerows(out)
 
 
+def worst(found, tests):
+    """The lists that ask most of the cell, one for each way to be hard."""
+    good = [k for k, q in found.items() if not q['why'] and not tests[k]['bad']]
+    size = lambda k: sorted(found[k]['size'])  # noqa: E731
+    hard = dict(
+        friction=lambda k: tests[k]['friction'],
+        long=lambda k: -found[k]['size'][1],
+        wide=lambda k: -found[k]['size'][0],
+        thick=lambda k: -found[k]['size'][2],
+        thin=lambda k: size(k)[0],
+        small=lambda k: size(k)[2],
+        heavy=lambda k: -found[k]['kg'],
+        moves=lambda k: -len(found[k]['rows']),
+        regrips=lambda k: -found[k]['regrips'],
+        narrow=lambda k: tests[k]['narrow'],
+    )
+    return list(dict.fromkeys(min(good, key=lambda k: (f(k), k)) for f in hard.values()))
+
+
+def play():
+    """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells."""
+    import cellclash as cc
+
+    read, cc.rows = cc.rows, lambda cell, name: read(cell, WORST.get(name, name))
+    bad = 0
+    for m in dict.fromkeys(r['motor'] for r in cc.rows('Gauge', 'data/moves.csv')):
+        p = cc.Play(cc.Cell('Gauge'), m, False)
+        said = [f'{a} ({b})' for a, b in p.hits.items()] + sorted(p.beyond)
+        bad += bool(said)
+        print(f'{m}: {p.poses} positions, {said or "nothing meets"}', flush=True)
+    return bad
+
+
 def main():
+    if '--play' in sys.argv:
+        return play()
     import plan
 
     arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d  # noqa: E731
+    global KEEP
+    if '--fresh' in sys.argv:
+        KEEP = pathlib.Path(tempfile.mkdtemp())
     KEEP.mkdir(exist_ok=True)
     keys = sorted(plan.equal_parts())
     every, proof = arg('--every', 1), '--no-proof' not in sys.argv
@@ -214,7 +262,7 @@ def main():
         proof = False
     keys = keys[::every]
     began, found, tests = time.time(), {}, {}
-    with cf.ProcessPoolExecutor(arg('--procs', 2)) as pool:
+    with cf.ProcessPoolExecutor(arg('--procs', 2), initializer=keep_in, initargs=(KEEP,)) as pool:
         for i, (key, q, r) in enumerate(pool.map(one, [(k, proof) for k in keys], chunksize=4)):
             found[key], tests[key] = q, r
             if q['why'].startswith('FAULT'):
@@ -253,6 +301,9 @@ def main():
     write(JOBS, out)
     if proof:
         write(PROVED, [dict(list=k, moves=len(found[k]['rows']), places=t['places'], edges_mm=t.get('edges', ''), cone_mm=t.get('cone', ''), brush_mm=t.get('brush', ''), narrow=t.get('narrow', ''), wide=t.get('wide', ''), friction=t.get('friction', ''), faults='; '.join(t['bad']), sum=t['sum']) for k in good for t in [tests[k]]])  # fmt: skip
+        hard = worst(found, tests)
+        write(HOME / WORST['data/moves.csv'], [r for k in hard for r in found[k]['rows']])
+        write(HOME / WORST['data/pieces.csv'], [r for k in hard for r in found[k]['pieces']])
         return bool(wrong)
 
 

@@ -74,10 +74,10 @@ def once(f):
 
 
 def contact(s, x0, y, w, low, high, way):
-    """Where a pad lies on the part: how far each strip of 1 mm height is touched, as a grid over y and z. The pad stops at the
+    """Where a pad lies on the part: how far each strip of 1 mm height, or 0.2 mm on a thin part, is touched, as a grid over y and z. The pad stops at the
     first metal, so x0 is the outermost point of the part within its window."""
     ys = np.arange(y - w + 0.5, y + w, 1.0)
-    zs = np.linspace(low, high, max(2, math.ceil(high - low)) + 1)
+    zs = np.linspace(low, high, max(2, math.ceil((high - low) * (1 if high - low > 8 else 5))) + 1)
     zs = (zs[1:] + zs[:-1]) / 2
     on = np.zeros((len(zs), len(ys)), bool)
     for i, z in enumerate(zs):
@@ -151,7 +151,7 @@ def grips(s, slim=False):
             _, _, b = contact(s, x0, y, w, high, top, -1)
             both = a & b
             n = both.sum()
-            if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 8 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
+            if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 9 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
                 continue
             Z, Y = np.meshgrid(zs, ys, indexing='ij')
             cy, cz = Y[both].mean(), Z[both].mean()
@@ -751,10 +751,15 @@ def text_boxes(s, x, y, z):
 
 
 def boxes(A):
-    """An area as rectangles that lie inside it. A round wall becomes strips."""
+    """An area as rectangles that lie inside it. A round or sloped wall becomes strips. Only the outermost points stay where they are, because
+    the size of the part has to be right."""
     ys = set(A.bounds[1::2])
     for r in shapely.get_rings(shapely.get_parts(A)):
-        ys |= set(shapely.get_coordinates(r)[:, 1].round(3))
+        c = shapely.get_coordinates(r)
+        ys |= set(c[:, 1].round(3))
+        for a, b in zip(c, c[1:]):
+            n = math.ceil(min(abs(b - a).max(), abs(b - a)[1] * 5)) if abs(b - a).min() > 0.5 else 1
+            ys |= set(np.linspace(a[1], b[1], n + 1)[1:-1].round(3))
     ys = np.array(sorted(ys))
     ys = ys[np.r_[True, np.diff(ys) > 0.02]]
     at = np.stack([ys[:-1] + 0.001, (ys[1:] + ys[:-1]) / 2, ys[1:] - 0.001], 1).ravel()
@@ -774,6 +779,16 @@ def boxes(A):
                 for v in more
                 if min(u[1], v[1]) - max(u[0], v[0]) > 0.02
             ]
+        if not now and (i == 0 or i == len(ys) - 2):  # a point
+            now = spans[3 * i + 1]
+        for w in [w for q in spans[3 * i : 3 * i + 3] for w in q]:
+            for n, u in enumerate(now):
+                if w[0] < u[1] and u[0] < w[1]:
+                    now[n] = (
+                        w[0] if w[0] < A.bounds[0] + 0.02 else u[0],
+                        w[1] if w[1] > A.bounds[2] - 0.02 else u[1],
+                    )
+                    u = now[n]
         keep = {}
         for u, v in now:
             k = round(u, 2), round(v, 2)
@@ -819,12 +834,12 @@ class Plan:
 
     def fits_tray(s, g):
         x, y = s.tray(g)
-        return ARM[0] - 0.01 <= x + g.x <= ARM[1] and ARM[2] <= y + g.y <= ARM[3]
+        return ARM[0] - 0.01 <= x + g.x <= ARM[1] and ARM[2] <= y + g.y <= ARM[3] and x - TRAY_IN + s.A.w / 2 < 80.01
 
     def tray(s, g):
-        """Middle of the part in the first tray."""
+        """Middle of the part in the first tray. The arm ends over the middle of the tray, so a grip to its left moves the part to the right."""
         y = max(2172.0 + s.A.l / 2, ARM[2] - g.y)
-        return TRAY_IN - min(g.x, 0.0) * 2 if g.x < 0 else TRAY_IN, min(y, ARM[3] - g.y)
+        return TRAY_IN - min(g.x, 0.0), min(y, ARM[3] - g.y)
 
     def run(s):
         p, A = s.p, s.A
@@ -864,8 +879,7 @@ class Plan:
             last = s.A
         s.measure(last)
         p.enter('load', 0)
-        u, v = s.tray(s.ga)
-        u, v = u + TRAY_OUT - TRAY_IN, v
+        u, v = TRAY_OUT, s.tray(s.ga)[1]
         g = p.g
         # turned over, the grip lies on the other side of the middle
         a = (min(max(u + g.x, ARM[0]), ARM[1]), min(max(v + g.y, ARM[2]), ARM[3]))
@@ -1037,14 +1051,17 @@ class Plan:
         """Where the part really is: two touches on each long side and one on an end, and the height of its lower side."""
         spots = []
         for way in ((1, 0), (-1, 0)):
-            spots += [(*q, 'touches a side') for q in sides(part, g, way, s.order, 2)]
+            got = sides(part, g, way, s.order, 2)
+            if not got:  # the width of a sawn part is not known well enough to go by one side
+                raise No('no flat wall for the ball on one of its long sides, so the cell cannot find its edges')
+            spots += [(*q, 'touches a side') for q in got]
         for way in ((0, 1), (0, -1)):
             q = sides(part, g, way, s.order, 1)
             if q:
                 spots.append((*q[0], 'touches an end'))
                 break
-        if len({q[3] for q in spots}) < 2:
-            raise No('no flat walls for the ball, so the cell cannot find its edges')
+        if spots[-1][3] != 'touches an end':
+            raise No('no flat wall for the ball on its ends, so the cell cannot find its edges')
         low = unders(part, g, s.order)
         s.level = bool(low)
         for c in s.order:

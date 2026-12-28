@@ -747,7 +747,8 @@ def main():
         text = lambda rows: [{k: str(v) for k, v in r.items()} for r in rows]  # noqa: E731
         old = [p.name for p, r in ((SHAPES, shapes), (NAMES, names)) if table(p) != text(r)]
         print('tables of the shapes that are old:', ', '.join(old) or 'none')
-        return bool(old or bad)
+        # a part that does not agree with its list stands in the table with its reason, so only new ones count here
+        return bool(old or any('Run with' in b for b in bad))
     write(SHAPES, shapes)
     write(NAMES, names)
     why = C.Counter(r['why'] for r in names if r['why'])

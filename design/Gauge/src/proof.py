@@ -151,13 +151,17 @@ class Solid:
             t = (np.arange(n) + 0.5) / n * 2 * math.pi
             r = np.zeros((n, 3))
             r[:, a], r[:, b] = np.cos(t), np.sin(t)
+            if k == s.k:  # a wide bore stands in the outline too, and there its edge has been counted
+                q = shapely.points(x + r[:, a] * dia / 2, y + r[:, b] * dia / 2)
+                near = [A.boundary for lo, hi, A in s.layers if lo < v and hi > u]
+                r = r[np.min([shapely.distance(A, q) for A in near], 0) > 0.05] if near else r
             same = [h for h in s.holes if h[0] == k and abs(h[1] - x) + abs(h[2] - y) < 0.05]
             for z, e in ((z, e) for z in {q for h in same for q in h[3:5] if u <= q <= v} for e in (-1, 1)):
                 p = r * dia / 2
                 p[:, a] += x
                 p[:, b] += y
                 p[:, k] = z
-                add(p, math.pi * dia / n, -r, np.repeat(axis[k][None] * e, n, 0))
+                add(p, math.pi * dia / n, -r, np.repeat(axis[k][None] * e, len(r), 0))
         return [np.concatenate(v) if v else np.zeros((0, 3)) for v in (P, W, N, M)]
 
 
@@ -404,10 +408,15 @@ class Replay:
         mid = world[0] @ s.centre() + world[1]
         load = s.weight * 9.81
         if by == 'base':
-            low = cc.bounds(world, s.solid.lo, s.solid.hi)[0][2]
+            lo, hi = cc.bounds(world, s.solid.lo, s.solid.hi)
+            over = np.array([6.05, 0.05])  # a wide part may stand 6 mm over the long sides of a tray
             for n in ('Tray in', 'Tray out'):
                 b = s.bodies[s.g.at[n]]
-                if (b.lo[:2] < mid[:2]).all() and (mid[:2] < b.hi[:2]).all() and abs(low - b.hi[2]) < 0.02:
+                if (
+                    (b.lo[:2] - over < lo[:2]).all()
+                    and (hi[:2] < b.hi[:2] + over).all()
+                    and abs(lo[2] - b.hi[2]) < 0.02
+                ):
                     return
             s.no('3 it is laid down where no tray is')
             return
@@ -813,6 +822,8 @@ def test(names):
     tight = copy.copy(stage)
     tight.ends = {k: list(v) for k, v in stage.ends.items()}
     tight.ends['Z'][0] = -60.0
+    oil = copy.copy(stage)
+    oil.P = dict(stage.P, friction=stage.P['friction'] / 10)
     turned = ' '.join(p.lies.split()[i] for i in (1, 0, 2))
     small = copy.deepcopy(p.sizes)
     q = small[0]['bodies'].split('|')[0].split(' ')  # a corner of the first box is gone
@@ -829,6 +840,8 @@ def test(names):
         'the jaws open while they carry': ('3', lambda: change(lambda r: r.insert(first(r, 'beside the ball'), dict(r[first(r, 'lets go')], station='probe')))),
         'the pads close 2 mm too little': ('3', lambda: change(lambda r: shift(r, 'pads close', Pad=-2))),
         'the jaws hold the outermost end': ('3', lambda: change(lambda r: [shift(r, 'over the part', Y=-p.plan.A.l / 2 + 1), shift(r, 'down', Y=0)])),
+        'it lays the part down half beside the tray': ('3', lambda: change(lambda r: shift(r, 'over the second tray', X=62))),
+        'oil on the jaws, a tenth of the friction': ('3', lambda: change(lambda r: None, st=oil)),
         'the way along an edge is 0.35 mm too far out': ('4', lambda: change(lambda r: run(r, X=0.35, Y=0.35))),
         'the way along an edge is 0.35 mm too far in': ('4', lambda: change(lambda r: run(r, X=-0.35, Y=-0.35))),
         'the part comes down 1 mm too low on the ring': ('4', lambda: change(lambda r: run(r, Z=-1.0))),
