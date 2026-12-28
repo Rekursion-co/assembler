@@ -145,8 +145,8 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 144,cell,press in,Coil disc 2,"drawings.pdf, page 7",,Brake felt 2,,,,,,,,Brake felt 2: the felt presses it against the hub and brakes it,the left,0.201,
 145,cell,mount,Straightener cap 2,"drawings.pdf, page 22",,Feed wall 2,2 x M4x16,16 17,2.4,hex key 3,yes,short arm in the screw,,,above,0.013,
 146,bench,lay down,Coil hub,"drawings.pdf, page 3",,,,,,,,,,,,0.35,
-147,bench,mount,Strip coil,strip coil,,Coil hub,,,,,,,,"Coil hub: pushed on the hub, between two discs",the right,17.4,"heavy, two people or a hoist"
-148,cell,mount the group,Coil hub,"drawings.pdf, page 3",Strip coil,Coil disc 2,,,,,,,,Coil hub: hangs on three pins Ø4 x 12,the back,17.8,"heavy, two people or a hoist"
+147,bench,mount,Strip coil,strip coil,,Coil hub,,,,,,,,"Coil hub: pushed on the hub, between two discs",the right,24,"heavy, two people or a hoist"
+148,cell,mount the group,Coil hub,"drawings.pdf, page 3",Strip coil,Coil disc 2,,,,,,,,Coil hub: hangs on three pins Ø4 x 12,the back,24.4,"heavy, two people or a hoist"
 149,cell,mount,Cut Y base plate,"drawings.pdf, page 37",,Cut head wall + Cut head wall 2,6 x M4x20,96 97 98 102 103 104,2.4,hex key 3,yes,"long arm in the screw, short arm in the screw",,,above,0.826,
 150,bench,lay down,Cut Y motor plate,"drawings.pdf, page 38",,,,,,,,,,,,0.0277,
 151,bench,mount,Cut Y motor,M42P,,Cut Y motor plate,2 x M3x12,64 65,1,hex key 2.5,yes,long arm in the screw,,,the front,0.16,

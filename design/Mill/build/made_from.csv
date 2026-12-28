@@ -5,10 +5,10 @@ table,Mill/data/screws.csv,de129b822e9d2bfbbef52fc927a62da0
 table,Mill/data/held.csv,e431462212d47e1edd64ee5c9984fe23
 table,Mill/data/around.csv,430ef31f44304ded791f0a2d5658c079
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
-script,src/cellsheets.py,91d51641155758f509e72c72efaa0c23
+script,src/cellsheets.py,e7fbcb932e20450ce3ed5a4069d14b29
 script,src/cellparts.py,62bf05ff4787fe387cce511c5d522248
 script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
-script,src/cellorder.py,5f0e0dce3f8bb2a50f4bb517dd27b9af
+script,src/cellorder.py,17984035f5818f5a1a135bd9689f39e9
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
@@ -31,3 +31,4 @@ table,inputs/cell_fixings.csv,592a8a022138e5f5631aa77462c123d8
 table,inputs/cell_sizes.csv,88893a85eaca2ac329a9af8555cbba57
 table,inputs/cell_welds.csv,b680995eabd6502ee427d4e570abf31c
 table,inputs/cell_questions.csv,58c330b1d37504a53462ca348ed9bf28
+table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
