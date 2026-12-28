@@ -150,10 +150,10 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 
 From then on the cutter follows the edges that the ball has found. A part that lies more than 0.6 mm or 0.3 degrees beside its place stops the job, and so does a ball that no longer stands where the first piece has found it. *Ways along edges that nobody has touched* in the results means that these chamfers went by the drawing: look at them.
 
-**What the gauge cell measures itself with:** a plate with three master rings and a slot, and a ground bar. The program has to know what these two are really like. Do this once, and again when a paper is new:
+**What the gauge cell measures itself with:** the master plate with its three bores (the job calls them master rings) and a slot, and a ground bar. The program has to know what these two are really like. Do this once, and again when a paper is new:
 
 1. Lay the plate and an outside micrometer side by side for an hour. Measure how thick the plate is on both sides of its slot and in the slot. The difference is the master for depths, drawn 13 mm.
-2. `python cellbench.py Gauge masters` asks for these three numbers, for the certificates of the three rings, and for the papers of the micrometer and of the bar. Without them every bore, depth and face is *measure by hand*.
+2. `python cellbench.py Gauge masters` asks for these three numbers, for the sizes of the three bores in the certificate of the plate, and for the papers of the micrometer and of the bar. Without them every bore, depth and face is *measure by hand*.
 3. Give the job *ground bar*. The arm goes along it twice in two directions, and what the ball finds is how far the arm runs from straight. Do it again every month. After five weeks the program no longer counts on it.
 
 **Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings and to the slot counts, and for a depth the slot must have been measured within a day. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan.
@@ -165,7 +165,7 @@ From then on the cutter follows the edges that the ball has found. A part that l
 
 A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables of the cell are still those of the proof. The page says how the part has to lie and which jaws have to be on the arm: a few small parts need the narrow ones, and no sensor sees which ones are on.
 
-**Sizes of the inspection plan:** a bore, a depth or a flat face passes, or is scrap, only when it is farther from its limit than the cell can be wrong. For all others the list says *measure by hand* and what the cell has found. A face under a rail is touched at both sides of the part, because the list does not say which of them carries the rail: it passes when both are flat, and is scrap when neither is. The bar is touched every 24 to 31 mm. A slide that waves in shorter steps than about 100 mm shows only in part, so measure the first ten faces by hand as well.
+**Sizes of the inspection plan:** the ball goes along a line, and beside the middle of a round bore that line is shorter: 0.013 mm at a bore of 16 mm and 0.3 mm. So the program takes from the touched sides how far beside it was, and adds that. A bore, a depth or a flat face passes, or is scrap, only when it is farther from its limit than the cell can be wrong. For all others the list says *measure by hand* and what the cell has found. A face under a rail is touched at both sides of the part, because the list does not say which of them carries the rail: it passes when both are flat, and is scrap when neither is. The bar is touched every 24 to 31 mm. A slide that waves in shorter steps than about 100 mm shows only in part, so measure the first ten faces by hand as well.
 
 **Once a month, at the motor cell:** lay a force gauge with a block of the height of a stack under the press, and then under the joining head. The press has to show about 2,600 N when its switch comes, the joining head about 510 N. Less than 2,400 N or 470 N: change the springs. The program cannot see this, because the switch comes at the same place when a spring has broken or grown tired. Write the numbers down with the date.
 

@@ -341,20 +341,20 @@ def sizes():
     first = next(int(r['step']) for r in made_up() if r['size'] == BORE)
     base = {}
 
-    def rig_at(metal, floor=-69.95):
+    def rig_at(metal, floor=-69.95, across=0.0):
         """The cell just before the first touch of the bore."""
-        if (metal, floor) not in base:
+        if (metal, floor, across) not in base:
             table(made_up(floor))
             rig, m = T.Rig('Gauge'), None
-            rig.w.lies.update(T.LIE)
+            rig.w.lies.update(T.LIE | dict(across=across))
             rig.w.tray = 2 if metal == 'steel' else 1
             rig.add('job', dict(list=NAME, par=dict(SPEC['par'], metal=metal)))
             rig.S.going, m = True, rig.cell.m['Gauge']
             bad.extend(filter(None, [rig.run(until=lambda: m.job and m.k < len(L := m.cfg['moves'][m.job]) and L[m.k]['step'] >= first - 1)]))  # fmt: skip
-            base[metal, floor] = rig
-        return copy.deepcopy(base[metal, floor])
+            base[metal, floor, across] = rig
+        return copy.deepcopy(base[metal, floor, across])
 
-    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore', deeper=0.0, deep=0.0, hours=0.0, masters=True, **more):  # fmt: skip
+    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore', deeper=0.0, deep=0.0, hours=0.0, masters=True, found=None, **more):  # fmt: skip
         nonlocal n
         n += 1
         rig = rig_at(metal, **more)
@@ -373,6 +373,8 @@ def sizes():
         got = why or ('nothing' if r is None else 'by hand' if 'hand' in r else 'good' if r['ok'] else 'bad')
         if got != word:
             bad.append(f'{what}: the cell says {got}, right is {word}. {r}')
+        if found is not None and (r is None or abs(r['off'] - found) > 0.0006):
+            bad.append(f'{what}: the cell finds {r}, right is {found} mm')
         if word == 'bad' and rig.S.L[-1]['state'] != 'scrap' or word == 'by hand' and 'measure by hand' not in rig.S.L[-1]['why']:  # fmt: skip
             bad.append(f"{what}: the list says {rig.S.L[-1]['state']} {rig.S.L[-1]['why']}")
 
@@ -402,6 +404,29 @@ def sizes():
     pocket('nobody has measured the step in the plate', 0.0, 'by hand', deep=None)
     pocket('the step was measured two days ago', 0.0, 'by hand', hours=48)
     pocket('a warm part looks deeper than it is', 0.0215, 'good', warm=(35.0, 20.0))
+    # the ball goes along a line and the bore is round: 0.25 mm beside the middle it finds 6 um less
+    lateral, chord = lie.lateral, lie.chord
+    beside = lambda what, across, word='good', **k: run(what, 0.0065, word, across=across, **k)
+    beside('a part 0.25 mm to the right', 0.25, found=0.0065)
+    beside('a part 0.25 mm to the left', -0.25, found=0.0065)
+    seen = len(bad)
+    for what, plant in (
+        ('nobody counts that a bore is round', lambda: setattr(lie, 'chord', lambda *a: 0.0)),
+        ('the place of the ball counts with the wrong sign', lambda: setattr(lie, 'lateral', lambda F, l, star: lateral(F, l, [-v for v in star]))),
+        ('nobody looks where the part lies', lambda: setattr(lie, 'lateral', lambda F, l, star: lateral([q for q in F if q['hole']] + [q | dict(got=0.0) for q in F if not q['hole']], l, star))),
+    ):  # fmt: skip
+        plant()
+        beside('planted', 0.25, found=0.0065)
+        lie.lateral, lie.chord = lateral, chord
+        if len(bad) > seen:
+            del bad[seen:]
+        else:
+            bad.append(f'planted: {what}, and nothing shows it')
+            seen += 1
+    lie.lateral = lambda *a: None
+    beside('no side was touched before the bore', 0.0, 'by hand')
+    lie.lateral = lateral
+
     # solid and list have 14.00, the inspection plan and the milling program 13.95: the plan counts, and the ball meets the floor 0.05 mm sooner
     pocket('a pocket as deep as the plan wants, less deep than the solid', -0.05, 'good', floor=-70)
     pocket('a pocket milled as deep as the solid', 0.0, 'bad', floor=-70)
@@ -528,12 +553,12 @@ def masters():
         if not what and any(has['masters'][k] != T_[k] for k in T_):
             bad.append(f'the masters were written down as {has}, right is {T_}')
 
-    def run(what, at, cal=None, change=None, when=None):
+    def run(what, at, cal=None, change=None, when=None, plate=(0.06, 0.15)):
         """One of the first two jobs of the list. change: something happens to the cell after this step."""
         nonlocal n
         n += 1
         rig = T.Rig('Gauge')
-        rig.B.cal['masters'] = T_ | (cal or {})
+        rig.B.cal['masters'], rig.w.plate = T_ | (cal or {}), plate
         rig.add(what, dict(list=q['work'][at][1], par=q['work'][at][2]))
         rig.S.going, m = True, rig.cell.m['Gauge']
         if change:
@@ -544,9 +569,22 @@ def masters():
     why, rig, m = run('sound', 0)
     if why or not m.ring or not m.deep or not all(r['ok'] for r in rig.S.L[0]['results']):
         bad.append(f'the master rings: {why} {rig.S.L[0]}')
+    chord = lie.chord
+    for plate in ((0.0, 0.0), (0.3, -0.3), (-0.2, 0.15)):
+        why, rig, m = run('the plate lies beside its place', 0, plate=plate)
+        if why or not m.ring or abs(m.ring['by']) > 0.0003:
+            bad.append(f'the plate of the masters lies {plate} mm beside its place: {why} {m.ring}')
+    for plate in ((0.06, 0.15), (0.3, -0.3)):
+        lie.chord = lambda *a: 0.0
+        why, rig, m = run('planted', 0, plate=plate)
+        lie.chord = chord
+        if m.ring and abs(m.ring['by']) < 0.0006:
+            bad.append(
+                f'planted: nobody counts that a bore is round, the plate lies {plate} mm beside its place: {m.ring}'
+            )
     for k, v in (('16', 16.0074), ('25', 24.9931), ('40', 40.0072)):  # 6 um: a digit that was read wrong
         why, rig, m = run('typed wrong', 0, dict(rings=T_['rings'] | {k: v}))
-        if m.ring or rig.S.L[0]['state'] != 'look' or 'certificates' not in rig.S.L[0]['why']:
+        if m.ring or rig.S.L[0]['state'] != 'look' or 'certificate' not in rig.S.L[0]['why']:
             bad.append(f'the certificate of ring {k} was typed 6 um wrong: {why or "nobody notices"}')
     why, rig, m = run('the slot is deeper than anybody has typed', 0, dict(step=T_['step'] - 0.03))
     if m.deep or rig.S.L[0]['state'] != 'look' or 'micrometer' not in rig.S.L[0]['why']:

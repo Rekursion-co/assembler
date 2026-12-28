@@ -38,6 +38,7 @@ RESTS = 0.3  # s until the mean of the probe holds nothing of the last step, ele
 DAY, MONTH = 86400.0, 35 * 86400.0
 CROSS = 30.0  # mm beside the two lines along which the ground bar has shown the arm. Farther aside nobody knows how straight it runs
 ALIKE = 0.004  # mm that the rings of the plate may differ in what they say about the ball. More means dirt, or a size that was typed wrong. Assumption
+HOLE_AT = 0.02  # mm, one sigma: how far a hole may lie beside its place, seen from the sides of its part. Assumption
 STAYS = 0.004  # mm between two touches of the same place of the ground bar. More means that it has moved. Assumption
 GROWS = dict(alu=23.0e-6, steel=11.5e-6)  # 1/K, as design/Gauge/src/work.py counts. The master rings are of steel
 APART = 0.1  # mm between a glass scale and its motor: more than the errors of a screw
@@ -419,11 +420,11 @@ class Maker:
     def touched(s, r, row):
         """Which face of the part comes to the ball."""
         n = r['axis'][-1]
-        if n not in 'XY' or s.on_ring:
+        if n not in 'XY':
             return None
         d = (r['way'], 0) if n == 'X' else (0, -r['way'])
         c = s.at['Gauge/C']
-        return dict(h=s.spot('ball', s.at), n=[round(v, 3) + 0.0 for v in lie.turn(*d, -c)], c=c, hole=s.mid if row[2].endswith('the hole') else None)  # fmt: skip
+        return dict(h=s.spot('ball', s.at), n=[round(v, 3) + 0.0 for v in lie.turn(*d, -c)], c=c, hole=s.mid if row[2].endswith(('the hole', 'the ring')) else None)  # fmt: skip
 
     def fit(s, r, row):
         return (
@@ -510,6 +511,11 @@ class Maker:
                 out['dent'] = s.val['dent_down' if n.endswith('/Z') else 'dent_side']
             if q['kind'] == 'ib' and s.place and (f := s.touched(out, s.now)):
                 out['face'] = f
+                if f['hole']:
+                    s.line = dict(n=f['n'], c=f['c'], mid=f['hole'], half=round(math.dist(f['h'], f['hole']), 4))
+                    if s.on_ring:
+                        d_ = min(s.q['stand']['rings'], key=lambda q: math.dist(q[:2], s.mid))[2]
+                        out |= dict(size=[f'ring {d_:g}', 'ring', d_], line=s.line)
             if q['kind'] == 'ib' and s.place and s.now[2] == 'touches the lower side':
                 out['below'] = s.spot('ball', s.at)
             if (
@@ -520,6 +526,8 @@ class Maker:
                 out['size'] = ['master', s.now[2].split()[-1], 0.0]
             if 'size' in s.own:
                 out['size'] = [s.own['size'], s.now[2].split()[-1], s.own['drawn']]
+                if 'hole' in s.now[2]:
+                    out['line'] = s.line
             return [out]
         if d == 'feel':  # held: the way begins where the ball still touches the face before
             held = any(o['do'] == 'touch' for o in s.orders[len(s.moves)])
@@ -545,6 +553,8 @@ class Maker:
         if d == 'ring':
             d_ = min(s.q['stand']['rings'], key=lambda q: math.dist(q[:2], s.mid))[2]
             return [dict(do=d, what=X, value=v, ring=f'{d_:g}', say=s.say(r, q))]
+        if d == 'measure' and s.place:
+            return [dict(do=d, what=X, value=v, line=s.line, say=s.say(r, q))]
         if d in ('measure', 'verdict', 'same', 'step', 'chart'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -1266,6 +1276,8 @@ class Unit(R.Machine):
                     no, what, drawn = r['size']
                     L = s.sized.setdefault(no, [])
                     L[:] = [t for t in L if t[0] != s.k] + [[s.k, what, round(q['got'], 5), drawn, r.get('below')]]
+                    if 'line' in r:  # the sides of this grip say how far beside its middle the ball goes through
+                        L[-1].append(r['line'] | dict(beside=lie.lateral(s.faces, r['line'], s.stand('ball'))))
             elif hit:
                 q['got'] = r['way'] * (z - z0) - (0.0 if isinstance(v, bool) or s.sig[r['what']]['kind'] == 'lag' else v)  # fmt: skip
                 s.marks.append(round(q['got'], 4))
@@ -1432,20 +1444,25 @@ class Unit(R.Machine):
             low, high = q['size'] + q['low'], q['size'] + q['high']
             err = by = None
             if q['kind'] == 'bore':
-                d = L[0][3] + 2 * sum(t[2] for t in L) / len(L)
-                by = 'nobody has measured the master rings'
-                if s.ring and not s.ring.get('typed'):
-                    by = 'nobody has typed what the certificates of the master rings say: python cellbench.py Gauge masters'
+                d, far, half = s.wide(L)
+                d += L[0][3]
+                by = 'nobody has measured the master plate'
+                if far is None:
+                    by = 'its list has not touched the sides of the part before, so nobody knows whether the ball went through the middle'
+                elif s.ring and not s.ring.get('typed'):
+                    by = 'nobody has typed what the certificate of the master plate says: python cellbench.py Gauge masters'
                 elif (
                     s.ring and None not in warm
                 ):  # what is known of the ring counts, so what changes slowly and what grows with the room falls out
                     d -= s.ring['by'] + q['size'] * (GROWS[s.metal] * (warm[0] - 20) - GROWS['steel'] * (warm[1] - 20))
                     by = 'it is too near to its limit for the cell'
-                    err = v['guard'] * math.hypot(q['sure'], v['drift_um'] / 1000 * (time.time() - s.ring['at']) / 60)
+                    err = v['guard'] * math.hypot(
+                        q['sure'], v['drift_um'] / 1000 * (time.time() - s.ring['at']) / 60, 2 * far * HOLE_AT / half
+                    )
             elif q['kind'] == 'depth':
                 at = {k: [t[2] for t in L if t[1] == k] for k in ('floor', 'side')}
                 d = L[0][3] + sum(at['floor']) / len(at['floor']) - sum(at['side']) / len(at['side'])
-                by = 'nobody has measured the step in the plate of the master rings today, or typed how deep it is: python cellbench.py Gauge masters'
+                by = 'nobody has measured the slot in the master plate today, or typed how deep it is: python cellbench.py Gauge masters'
                 if s.deep and time.time() - s.deep['at'] < DAY and None not in warm:
                     d -= s.deep['by'] + q['size'] * (GROWS[s.metal] * (warm[0] - 20) - GROWS['steel'] * (warm[1] - 20))
                     by = 'it is too near to its limit for the cell'
@@ -1473,6 +1490,14 @@ class Unit(R.Machine):
             out.append(r)
         return out
 
+    def wide(s, L):
+        """(how much wider than drawn a bore is, how far beside its middle the ball went through at most, half of its way) from all touches. The ball goes along a line: beside the middle it finds a chord."""
+        A = [t[5] for t in L]
+        if any(a['beside'] is None for a in A):
+            return 2 * sum(t[2] for t in L) / len(L), None, A[0]['half']
+        d = sum(2 * t[2] + lie.chord(a['half'] + t[2], a['beside']) for t, a in zip(L, A)) / len(L)
+        return d, max(abs(a['beside']) for a in A), A[0]['half']
+
     def flat(s, q, faces):
         """How far each of the touched faces lies from flat, without what the arm adds to it, and why a person has to look at it all the same."""
         by, D = '', []
@@ -1488,7 +1513,7 @@ class Unit(R.Machine):
             by = 'the job ground bar was done more than five weeks ago'
         for F in faces:
             P = []
-            for k, _, got, _, h in F:
+            for k, _, got, _, h, *_ in F:
                 off = lie.read(*s.along(k)) if s.chart else 0.0
                 if off is None:
                     by, off = by or 'the ground bar has not shown the arm where it was touched', 0.0
@@ -1515,8 +1540,9 @@ class Unit(R.Machine):
     def _measure(s, r, new):
         """The last two touches of a bore. Both go the same amount too far when the bore is too large."""
         if len(s.marks) >= 2:
-            d = s.marks[-1] + s.marks[-2]
-            more = {}
+            d, more = s.marks[-1] + s.marks[-2], {}
+            if 'line' in r:
+                d += lie.chord(r['line']['half'] + d / 2, lie.lateral(s.faces, r['line'], s.stand('ball')) or 0.0)
             if s.ring:  # only the difference to the ring counts, so what changes slowly falls out
                 d -= s.ring['by']
                 more = dict(ring=s.ring['by'], minutes=round((time.time() - s.ring['at']) / 60))
@@ -1527,15 +1553,20 @@ class Unit(R.Machine):
 
     def _ring(s, r, new):
         """The same with a ring of known size: what the probe shows too much. The mean of all rings of the plate, the first one begins anew."""
+        T = s.sized[f"ring {r['ring']}"]
+        if all(abs(lie.dot(t[5]['n'], T[0][5]['n'])) > 0.5 for t in T):
+            return True  # only the touches across to these say how far beside the middle they went
+        for t in T:
+            t[5]['beside'] = lie.lateral(s.faces, t[5], s.stand('ball'))
         true = s.masters.get('rings', {}).get(r['ring'])
-        d = s.marks[-1] + s.marks[-2] - (true - float(r['ring']) if true else 0.0)
+        d = s.wide(T)[0] - (true - float(r['ring']) if true else 0.0)
         L = [q['off'] for q in s.results if q['what'] == r['what']] + [round(d, 4)]
         ok, why = abs(d) <= r['value'], {}
         if not ok:
-            why = dict(why=f"the ring of {r['ring']} mm looks {d:+.3f} mm too large: is it the plate with the rings, and is the ball tight?")  # fmt: skip
+            why = dict(why=f"the bore of {r['ring']} mm in the master plate looks {d:+.3f} mm too large: is it this plate, and is the ball tight?")  # fmt: skip
         elif max(L) - min(L) > ALIKE:
             ok = False
-            why = dict(why=f'the rings do not agree, by {max(L) - min(L):.3f} mm: wipe them and the ball, and compare what was typed with their certificates')  # fmt: skip
+            why = dict(why=f'the bores of the master plate do not agree, by {max(L) - min(L):.3f} mm: wipe them and the ball, and compare what was typed with its certificate')  # fmt: skip
         s.results.append(dict(what=r['what'], off=round(d, 4), ok=ok, **why))
         s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=round(d, 4), ok=ok)
         if not ok:

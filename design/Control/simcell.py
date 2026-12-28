@@ -325,6 +325,7 @@ class World:
             {},
         )  # step -> how much less deep than it should the cone has cut, mm: (least, most). mm over the ring by step, as the list says
         s.temp = dict(Part=21.0, Master=21.0)
+        s.plate = 0.06, 0.15  # mm across and along that the plate of the masters lies beside its place in the hand
         s.arm, s.wave = (
             0.012,
             60.0,
@@ -482,11 +483,15 @@ class World:
                     if n == 'Gauge/Z':
                         F.append((n, b[n] - s.below(m, j, h, b, w.endswith('floor')), way, None))
                         continue
+                    e = s.behind(j, 'ball', b, d, w.endswith(('hole', 'ring')))
                     if w.endswith('ring'):
                         r = min(s.q['stand']['rings'], key=lambda q: math.dist(q[:2], h))[2]
-                        e = (MASTERS['rings'][f'{r:g}'] - r) / 2
-                    else:
-                        e = s.behind(j, 'ball', b, d, w.endswith('hole'))
+                        e += (MASTERS['rings'][f'{r:g}'] - r) / 2
+                    if w.endswith(('hole', 'ring')):  # it is round: beside its middle the ball meets the wall sooner
+                        k = next(k for k in range(j, len(L)) if L[k]['what'] == 'probe: to the middle')
+                        a, o = abs(b[n] - m.planned(m.job, k + 1)[n]), 'Y' if n[-1] == 'X' else 'X'
+                        aside = s.star[o] + s.behind(j, 'ball', b, (1, 0) if o == 'X' else (0, -1), True)
+                        e -= a - math.sqrt(a * a - aside * aside)
                     F.append((n, b[n] + way * e, way, w.endswith('ring')))
                 elif w == 'probe: down':
                     F.append(('Gauge/Z', b['Gauge/Z'], -1, False))
@@ -534,6 +539,8 @@ class World:
     def moved(s, j, v, u, hole):
         """How far this point of the part lies beside its drawn place at step j. The jaws keep the middle, the pads put the end to where they stand."""
         m, L = s.m('Gauge/X'), s.lies
+        if m.spec['list'] in s.q['stand']['masters']:
+            return s.plate
         again = [q['what'] for q in m.cfg['moves'][m.job][:j]]
         dv, du = L['across'], L['long'] / 2 + L['pad'] if 'turner: jaws close' in again else L['along']
         grow = (0.0, L['hole']) if hole else (L['wide'] / 2 * math.copysign(1, v), L['long'] / 2 * math.copysign(1, u))

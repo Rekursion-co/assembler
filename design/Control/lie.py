@@ -117,6 +117,29 @@ def ball(faces):
     return [sum(L) / len(L) if L else None for L in out]
 
 
+def lateral(faces, line, star):
+    """How far the middle of a hole lies beside the line along which the ball goes through it, mm. None: no touch says so.
+    line: n, direction in the hand, c, angle of the wrist, mid, drawn middle of the hole. star: how far the ball is known to stand beside its place.
+    """
+    P, n = seen(faces), line['n']
+    if not any(abs(dot(q['n'], (-n[1], n[0]))) > 0.7 for q in P):
+        return None
+    x, y = at(fit(P), line['mid'])
+    for mid, k, m, _ in holes(P):  # the hole itself knows better than the sides of the part
+        if like(mid, line['mid'], 1.0):
+            r = m - dot(k, (x, y))
+            x, y = x + r * k[0], y + r * k[1]
+    left = [v or 0.0 for v in ball(faces)]
+    x, y = turn(x, y, line['c'])
+    a, b = turn(*n, line['c'])
+    return a * (y + star[1] + left[1]) - b * (x - star[0] - left[0])
+
+
+def chord(half, beside):
+    """How much wider a round hole is than what the ball finds on a line beside its middle, mm."""
+    return 2 * (math.hypot(half, beside) - half)
+
+
 def check(faces, straight, sure):
     """straight: how far one face may be from a straight line, plus or minus. sure: the first piece has said where the ball stands."""
     P = seen(faces)
