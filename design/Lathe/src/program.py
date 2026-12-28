@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 import cell
-from cell import DRESS, DRILL, HOME, PX, PY, REACH, SMALL, STATIONS, TOOL_X, TOOL_Y, TT, WHEEL, XN, YC, ZC
+from cell import DRESS, DRILL, HOME, PX, PY, REACH, SHANK, SMALL, STATIONS, TOOL_X, TOOL_Y, TT, WHEEL, XN, YC, ZC
 from kit import write
 
 LINEAR = HOME.parent / 'Linear'
@@ -201,8 +201,8 @@ def short(name, d, long):
         i = STATIONS.index(name_)
         p.do('away to turn the turret', 'turn', p.z(end + 60 - TOOL_X) | p.x(YC - 140))
         p.do(f'{name_} to the work', 'turn', p.place(i))
-        # tips of the tools stand 23 mm left of the middle of the disc, the probe 12 mm, the drill 70 mm
-        tip = {'drill': -70.0, 'bore': -70.0, 'probe': -12.0}.get(name_, -23.0)
+        # tips of the tools stand 23 mm left of the middle of the disc, the probe 9 mm, the drill 70 mm
+        tip = {'drill': -70.0, 'bore': -70.0, 'probe': SHANK}.get(name_, -23.0)
         go = lambda x: p.z(x - TOOL_X - tip)  # noqa: B023, E731
         if name_ in ('drill', 'bore'):
             line = YC - TOOL_Y - DRILL

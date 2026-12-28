@@ -219,6 +219,44 @@ class Cell:
         """Held without a screw: pressed, clamped, glued, hung in."""
         self.held.append(dict(part=part, by=by, how=how))
 
+    def through(self, part, size, axis, pts, start, end, head=None):
+        """Holes of a part for screws into something that is no part of the cell: a panel of the shelf or the floor. pts: middle of each hole in the two
+        other directions. head: from and to of the pocket for the head."""
+        free, pocket = {'M4': (2.25, 4.0), 'M5': (2.75, 5.0), 'M6': (3.3, 5.5), 'M8': (4.5, 7.5)}[size]
+        for a, b in pts:
+            self.names[part]['cut'].append(rod(axis, a, b, free, start, end))
+            if head:
+                self.names[part]['cut'].append(rod(axis, a, b, pocket, *head))
+
+    def rivets(self, name, group, first, second, axis, pts, at, way, grip):
+        """A row of blind rivets 3.2 as one part, 6 long up to a grip of 3.5 mm, 8 long above. at: the outer face of the first sheet, where the heads lie. way: +1 or -1, from there through both sheets.
+        grip: thickness of the two together."""
+        shapes, long = [], 6 if grip <= 3.5 else 8
+        for a, b in pts:
+            to = lambda t: at + way * t  # noqa: E731
+            shapes += [
+                rod(axis, a, b, 3.2, to(-1), to(0)),
+                rod(axis, a, b, 1.6, to(0), to(grip)),
+                rod(axis, a, b, 2.4, to(grip), to(grip + 3)),
+            ]
+            for p in (first, second):
+                self.names[p]['cut'].append(rod(axis, a, b, 1.65, to(-0.5), to(grip + 0.5)))
+        r = self.prices[f'blind rivet 3.2x{long}']
+        n = self.add(
+            name,
+            group,
+            shapes,
+            'buy',
+            r['item'],
+            item=r['item'],
+            kg=float(r['kg']) * len(pts),
+            note=f'{len(pts)} pieces',
+        )
+        self.names[n]['pieces'] = len(pts)
+        self.hold(n, first, 'closed in its holes')
+        self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
+        return n
+
     def cover(self, name, group, axis, end, way, mid, half, block, at=(13.5, 15.0)):
         """Ring that presses the two bearings of a drive against the step in their block. axis: the ball screw. end: where the
         block ends on it, the bearings end 0.5 mm deeper. way: +1 or -1, from the block to the cover. mid: the ball screw in the two
@@ -449,6 +487,8 @@ class Cell:
         for i, p in enumerate(self.parts, 1):
             size = 'x'.join(f'{b - a:.1f}'.rstrip('0').rstrip('.') for a, b in zip(p['lo'], p['hi']))
             price = self.prices[p['item']]['usd'] if p['item'] else ''
+            if p.get('pieces'):  # a row of rivets is one part
+                price = round(float(price) * p['pieces'], 3)
             rows.append(
                 dict(
                     no=i,

@@ -187,6 +187,10 @@ M4,10,4884.0,371.0,1638.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,371.0,1678.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,419.0,1638.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,419.0,1678.0,1 0 0,2,Turret front plate + Turret housing
+M5,12,4879.5,405.96,1670.96,-1 0 0,5,Turret shaft + Turret disc
+M5,12,4879.5,384.04,1670.96,-1 0 0,5,Turret shaft + Turret disc
+M5,12,4879.5,384.04,1649.04,-1 0 0,5,Turret shaft + Turret disc
+M5,12,4879.5,405.96,1649.04,-1 0 0,5,Turret shaft + Turret disc
 M3,25,4957.0,419.0,1634.5,-1 0 0,0,Slip ring tab + Turret housing
 M3,25,4957.0,419.0,1685.5,-1 0 0,0,Slip ring tab + Turret housing
 M4,25,4902.0,363.5,1614.0,0 0 1,4,Cross slide + Turret motor plate
@@ -222,6 +226,8 @@ M3,8,5014.5,655.0,1571.5,0 -1 0,3,Rest motor plate + Rest motor
 M3,8,5014.5,655.0,1602.5,0 -1 0,3,Rest motor plate + Rest motor
 M3,8,5045.5,655.0,1571.5,0 -1 0,3,Rest motor plate + Rest motor
 M3,8,5045.5,655.0,1602.5,0 -1 0,3,Rest motor plate + Rest motor
+M4,20,5022.0,648.0,1640.0,-1 0 0,4,Gauge + Rest slide
+M4,20,5022.0,648.0,1657.0,-1 0 0,4,Gauge + Rest slide
 M5,20,5687.0,104.0,1586.0,0 0 -1,5.8,Tail plate + Tail block
 M5,20,5687.0,136.0,1586.0,0 0 -1,5.8,Tail plate + Tail block
 M5,20,5723.0,104.0,1586.0,0 0 -1,5.8,Tail plate + Tail block
@@ -230,6 +236,7 @@ M5,20,5687.0,354.0,1586.0,0 0 -1,5.8,Tail plate + Tail block 2
 M5,20,5687.0,386.0,1586.0,0 0 -1,5.8,Tail plate + Tail block 2
 M5,20,5723.0,354.0,1586.0,0 0 -1,5.8,Tail plate + Tail block 2
 M5,20,5723.0,386.0,1586.0,0 0 -1,5.8,Tail plate + Tail block 2
+M5,40,5490.0,560.0,1602.0,0 0 1,5,Dresser holder + Snout
 M5,16,5772.0,165.0,1498.0,-1 0 0,5,Belt bracket + End plate
 M5,16,5772.0,195.0,1498.0,-1 0 0,5,Belt bracket + End plate
 M3,12,5779.5,164.5,1516.0,0 0 -1,0.0,Belt bracket + Tail gearbox
@@ -240,20 +247,59 @@ M3,12,5693.0,189.0,1538.5,0 1 0,0.0,Belt clamp
 M3,12,5717.0,189.0,1538.5,0 1 0,0.0,Belt clamp
 M4,30,5693.0,200.0,1586.0,0 0 -1,8,Tail plate + Belt clamp
 M4,30,5717.0,200.0,1586.0,0 0 -1,8,Tail plate + Belt clamp
+M4,45,4760.0,442.0,1439.0,0 -1 0,8,Pan foot + Bed
+M4,10,4770.0,431.0,1450.0,0 0 -1,0.0,Pan + Pan foot
+M4,45,5660.0,442.0,1439.0,0 -1 0,8,Pan foot 2 + Bed
+M4,10,5670.0,431.0,1450.0,0 0 -1,0.0,Pan + Pan foot 2
 M6,20,5801.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
 M6,20,5851.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
+M4,10,4560.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut
+M4,10,4650.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 2
+M4,10,4805.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 3
+M4,10,5050.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 4
+M4,10,5295.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 5
+M4,10,5560.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 6
+M4,10,5830.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut 7
+M4,10,4560.0,861.0,1814.0,0 -1 0,0.0,Housing front + Front nut 8
+M4,10,4660.0,861.0,1814.0,0 -1 0,0.0,Housing front + Front nut 9
+M4,10,5560.0,861.0,1814.0,0 -1 0,0.0,Housing front + Front nut 10
+M4,10,5660.0,861.0,1814.0,0 -1 0,0.0,Housing front + Front nut 11
+M3,12,4815.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4815.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4847.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4847.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4883.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4883.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4915.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4915.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
 M5,45,4986.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
 M5,45,4986.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
 M5,45,4842.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
 M5,45,4842.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
 M4,20,4808.3,851.5,1471.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
 M4,20,4808.3,851.5,1501.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
+M3,12,5060.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5060.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5092.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5092.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5128.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5128.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5160.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5160.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
 M5,45,5231.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
 M5,45,5231.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
 M5,45,5087.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
 M5,45,5087.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
 M4,20,5053.3,851.5,1471.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
 M4,20,5053.3,851.5,1501.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
+M3,12,5305.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5305.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5337.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5337.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5373.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5373.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5405.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5405.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
 M5,45,5476.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
 M5,45,5476.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
 M5,45,5332.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3

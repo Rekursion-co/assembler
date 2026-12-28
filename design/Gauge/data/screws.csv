@@ -243,6 +243,14 @@ M5,45,5308.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5402.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5317.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5393.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
+M3,6,5409.0,2573.5,1687.5,1 0 0,0.0,Wrist motor plate + Wrist motor
+M3,6,5409.0,2573.5,1718.5,1 0 0,0.0,Wrist motor plate + Wrist motor
+M3,6,5409.0,2604.5,1687.5,1 0 0,0.0,Wrist motor plate + Wrist motor
+M3,6,5409.0,2604.5,1718.5,1 0 0,0.0,Wrist motor plate + Wrist motor
+M3,10,5410.5,2528.0,1690.0,-1 0 0,0.0,Wrist motor plate + Wrist
+M3,10,5410.5,2528.0,1714.0,-1 0 0,0.0,Wrist motor plate + Wrist
+M3,10,5410.5,2546.0,1690.0,-1 0 0,0.0,Wrist motor plate + Wrist
+M3,10,5410.5,2546.0,1714.0,-1 0 0,0.0,Wrist motor plate + Wrist
 M3,12,5242.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,12,5267.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,12,5292.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
@@ -251,6 +259,10 @@ M3,12,5392.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,12,5417.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,12,5442.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,12,5467.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,25,5237.0,2579.5,1649.0,0 0 1,0.0,Jaw screw bearing + Gripper plate
+M3,25,5237.0,2592.5,1649.0,0 0 1,0.0,Jaw screw bearing + Gripper plate
+M3,25,5473.0,2579.5,1649.0,0 0 1,0.0,Jaw screw bearing 2 + Gripper plate
+M3,25,5473.0,2592.5,1649.0,0 0 1,0.0,Jaw screw bearing 2 + Gripper plate
 M3,16,5480.0,2547.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
 M3,16,5480.0,2567.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
 M3,8,5480.0,2570.5,1715.5,-1 0 0,0,Grip motor plate + Grip motor
@@ -276,6 +288,9 @@ M5,25,5158.5,2180.0,1439.0,0 0 -1,5,Dock out + Dock leg out
 M5,25,5058.5,2652.0,1439.0,0 0 -1,5,Dock out + Dock leg out 2
 M5,25,5158.5,2652.0,1439.0,0 0 -1,5,Dock out + Dock leg out 2
 M6,25,5355.0,2400.0,1403.0,0 0 1,6,Tool plate + Probe stand
+M3,25,5355.0,2415.5,1462.0,0 0 -1,4,Probe body + Probe stand
+M3,25,5341.577,2392.25,1462.0,0 0 -1,4,Probe body + Probe stand
+M3,25,5368.423,2392.25,1462.0,0 0 -1,4,Probe body + Probe stand
 M5,25,5445.0,2410.0,1403.0,0 0 1,5,Tool plate + Master stand
 M5,25,5445.0,2510.0,1403.0,0 0 1,5,Tool plate + Master stand
 M5,20,5510.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand

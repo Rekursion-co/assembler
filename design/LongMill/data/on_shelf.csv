@@ -34,7 +34,7 @@ Z motor,0.0,1870.0,0.55
 Z pulley,0.0,1796.0,0.02
 Z pulley 2,0.0,1870.0,0.02
 Z belt,0.0,1833.0,0.01
-Spindle,0.0,1712.0,3.083
+Spindle,0.0,1712.0,3.0388
 Spindle nut,0.0,1712.0,0.078
 Spindle shaft,0.0,1712.0,0.6581
 Spindle bearing,0.0,1712.0,0.14
@@ -54,10 +54,11 @@ Disc springs,0.0,1712.0,0.13
 Drawbar,0.0,1712.0,0.0914
 Cylinder floor,0.0,1712.0,0.1298
 Cylinder wall,0.0,1712.0,0.1071
-Cylinder lid,0.0,1712.0,0.2199
+Cylinder lid,0.0,1712.0,0.2339
 Piston,0.0,1712.0,0.1314
 Piston 2,0.0,1712.0,0.1338
-Spindle connections,0.0,1668.7,0.0454
+Spindle connections,0.0,1668.7,0.0342
+Plug band,6.0,1712.0,0.03
 Spindle clamp,0.0,1706.0,0.8722
 Spindle clamp 2,0.0,1706.0,0.8722
 Chip nozzle,50.5,1712.0,0.1
@@ -65,23 +66,41 @@ Disc arm,-509.5,1806.0,1.0683
 Disc gearbox,-503.0,1642.0,0.25
 Disc motor,-503.0,1642.0,0.375
 Disc hub,-503.0,1642.0,0.2594
+Hub set screw,-513.0,1642.0,0.0012
+Hub set screw 2,-493.0,1642.0,0.0012
 Tool disc,-503.0,1642.0,1.5651
 Tool clip,-365.0,1642.0,0.02
+Clip screws,-388.8,1642.0,0.002
 Tool clip 2,-375.5,1694.8,0.02
+Clip screws 2,-397.5,1686.4,0.002
 Tool clip 3,-405.4,1739.6,0.02
+Clip screws 3,-420.8,1722.2,0.002
 Tool clip 4,-450.2,1769.5,0.02
+Clip screws 4,-458.6,1747.5,0.002
 Tool clip 5,-503.0,1780.0,0.02
+Clip screws 5,-503.0,1756.2,0.002
 Tool clip 6,-555.8,1769.5,0.02
+Clip screws 6,-549.8,1747.5,0.002
 Tool clip 7,-600.6,1739.6,0.02
+Clip screws 7,-589.4,1722.8,0.002
 Tool clip 8,-630.5,1694.8,0.02
+Clip screws 8,-615.8,1685.7,0.002
 Tool clip 9,-641.0,1642.0,0.02
+Clip screws 9,-625.1,1642.0,0.002
 Tool clip 10,-630.5,1589.2,0.02
+Clip screws 10,-615.8,1595.2,0.002
 Tool clip 11,-600.6,1544.4,0.02
+Clip screws 11,-589.4,1555.6,0.002
 Tool clip 12,-555.8,1514.5,0.02
+Clip screws 12,-549.8,1529.2,0.002
 Tool clip 13,-503.0,1504.0,0.02
+Clip screws 13,-503.0,1519.9,0.002
 Tool clip 14,-450.2,1514.5,0.02
+Clip screws 14,-459.3,1529.2,0.002
 Tool clip 15,-405.4,1544.4,0.02
+Clip screws 15,-422.2,1555.6,0.002
 Tool clip 16,-375.5,1589.2,0.02
+Clip screws 16,-397.5,1595.2,0.002
 Head stop,28.0,1757.5,0.2405
 House beam,-720.0,1720.0,11.9201
 House beam 2,580.0,1720.0,11.9201

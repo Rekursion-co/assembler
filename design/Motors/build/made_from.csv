@@ -5,11 +5,11 @@ table,Motors/data/screws.csv,ac94e4d5fa3c8fc486260e52cd337f98
 table,Motors/data/held.csv,2853ecddfc11f1c0701fd76da9dc8f84
 table,Motors/data/around.csv,71baf1b7e049744bd47c82e5a5277721
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
-script,src/cellsheets.py,3edbb68e8bab000497e10eea30f8ea9e
-script,src/cellparts.py,76212077a366328b3e54123a98dbd9fc
-script,src/cellfix.py,2d5be42b60796f5476100b98d2b88708
+script,src/cellsheets.py,f9136ada1b10e783bfbac3c7ca2bdd0d
+script,src/cellparts.py,1e3fe9aeadb9196225760f7d6a7f1964
+script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
 script,src/cellorder.py,1ca7389c5ad8485e1e825c29fafdd25c
-script,src/cellpoints.py,560248b443e68d9e079e3930cd81894d
+script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,d9a7c017bc7606203985df134bc5f127
@@ -30,3 +30,4 @@ made,Motors/build/README.md,f61a2d47e0a695582bfe3ae2fdfee0aa
 table,inputs/cell_fixings.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_sizes.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_welds.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
+table,inputs/cell_questions.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5

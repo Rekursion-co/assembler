@@ -11,9 +11,9 @@ Y rail seat,Bed,"cast in, two rows of anchors"
 Y rail seat 2,Bed,"cast in, two rows of anchors"
 Y drive seat,Bed,cast in
 Leg filling left,Leg left,cast in
-Leg left,Bed,"pressed on by two rods M16, a layer of epoxy between"
+Leg left,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Leg filling right,Leg right,cast in
-Leg right,Bed,"pressed on by two rods M16, a layer of epoxy between"
+Leg right,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Beam filling,Beam,cast in
 Tie rod,Bed,anchor plate cast in
 Beam,Tie rod,nut with 40 kN
@@ -48,7 +48,7 @@ Z nut,Z screw,runs on it
 Z pulley,Z screw,clamped
 Z pulley 2,Z motor,clamped
 Z belt,Z pulley 2,runs on it
-Spindle nut,Spindle,"thread, glued"
+Spindle nut,Spindle,"thread M72 x 1.5, glued with thread lock of middle strength"
 Spindle bearing,Spindle,pressed in
 Spindle shaft,Spindle bearing,shoulder and nut
 Spindle bearing 2,Spindle,pressed in
@@ -72,7 +72,8 @@ Cylinder wall,Cylinder floor,pressed on it by the lid
 Cylinder lid,Spindle,thread M75 x 1.5
 Piston,Cylinder floor,runs in it
 Piston 2,Cylinder wall,runs in it
-Spindle connections,Spindle,"two M4, O-ring"
+Spindle connections,Spindle,a band clip of 12 mm round the housing presses it on its O-ring
+Plug band,Spindle,pulled round it
 Spindle,Spindle clamp,clamped round
 Spindle,Spindle clamp 2,clamped round
 Chip nozzle,Spindle,clamped
@@ -89,43 +90,70 @@ Y block 4,Y rail,runs on it
 Y nut,Y screw,runs on it
 Clamp shaft,Clamp bearing block,runs in it
 Clamp shaft,Clamp bearing block 2,runs in it
-Clamp cam,Clamp shaft,pin
-Clamp cam 2,Clamp shaft,pin
-Clamp bar,Clamp shaft,"lies on the cams, two pins in the wall guide it"
-Clamp worm wheel,Clamp shaft,pin
+Clamp cam,Clamp shaft,one pin 3 x 20 through both
+Cam pin,Clamp shaft,pressed in
+Clamp cam 2,Clamp shaft,one pin 3 x 20 through both
+Cam pin 2,Clamp shaft,pressed in
+Clamp pin,Table wall,pressed in
+Clamp bar,Clamp pin,slides up and down on two pins 5 x 24 in its slots
+Clamp pin 2,Table wall,pressed in
+Clamp bar,Clamp pin 2,slides up and down on two pins 5 x 24 in its slots
+Clamp worm wheel,Clamp shaft,key 5 x 5 x 10 DIN 6885 and retaining compound
 Clamp worm,Clamp motor,pinned on the shaft
 Clamp shaft 2,Clamp bearing block 3,runs in it
 Clamp shaft 2,Clamp bearing block 4,runs in it
-Clamp cam 3,Clamp shaft 2,pin
-Clamp cam 4,Clamp shaft 2,pin
-Clamp bar 2,Clamp shaft 2,"lies on the cams, two pins in the wall guide it"
-Clamp worm wheel 2,Clamp shaft 2,pin
+Clamp cam 3,Clamp shaft 2,one pin 3 x 20 through both
+Cam pin 3,Clamp shaft 2,pressed in
+Clamp cam 4,Clamp shaft 2,one pin 3 x 20 through both
+Cam pin 4,Clamp shaft 2,pressed in
+Clamp pin 3,Table wall 2,pressed in
+Clamp bar 2,Clamp pin 3,slides up and down on two pins 5 x 24 in its slots
+Clamp pin 4,Table wall 2,pressed in
+Clamp bar 2,Clamp pin 4,slides up and down on two pins 5 x 24 in its slots
+Clamp worm wheel 2,Clamp shaft 2,key 5 x 5 x 10 DIN 6885 and retaining compound
 Clamp worm 2,Clamp motor 2,pinned on the shaft
 Arm lower bearing,Table plate,pressed in
 Arm shaft,Arm lower bearing,runs in it
-Arm worm wheel,Arm shaft,key
+Arm worm wheel,Arm shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
 Arm upper bearing,Arm bridge,pressed in
-Arm motor plate,Table plate,"two screws M4 from below, beside the motor"
 Arm worm,Arm motor,pinned on the shaft
-Arm,Arm shaft,key and screw
+Arm,Arm shaft,"key 5 x 5 x 10 DIN 6885, clamped across its slit"
 Disc motor,Disc gearbox,four M3 of the set
-Disc hub,Disc gearbox,"on its shaft, screw and key"
-Tool clip,Tool disc,two screws M3 on a flat of the disc
-Tool clip 2,Tool disc,two screws M3 on a flat of the disc
-Tool clip 3,Tool disc,two screws M3 on a flat of the disc
-Tool clip 4,Tool disc,two screws M3 on a flat of the disc
-Tool clip 5,Tool disc,two screws M3 on a flat of the disc
-Tool clip 6,Tool disc,two screws M3 on a flat of the disc
-Tool clip 7,Tool disc,two screws M3 on a flat of the disc
-Tool clip 8,Tool disc,two screws M3 on a flat of the disc
-Tool clip 9,Tool disc,two screws M3 on a flat of the disc
-Tool clip 10,Tool disc,two screws M3 on a flat of the disc
-Tool clip 11,Tool disc,two screws M3 on a flat of the disc
-Tool clip 12,Tool disc,two screws M3 on a flat of the disc
-Tool clip 13,Tool disc,two screws M3 on a flat of the disc
-Tool clip 14,Tool disc,two screws M3 on a flat of the disc
-Tool clip 15,Tool disc,two screws M3 on a flat of the disc
-Tool clip 16,Tool disc,two screws M3 on a flat of the disc
+Disc hub,Disc gearbox,"on its shaft of 8 mm, bore H7/h6, two set screws press on it"
+Hub set screw,Disc hub,"thread M5, a drop of thread lock of low strength"
+Hub set screw 2,Disc hub,"thread M5, a drop of thread lock of low strength"
+Clip screws,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip,Clip screws,clamped by its two heads
+Clip screws 2,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 2,Clip screws 2,clamped by its two heads
+Clip screws 3,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 3,Clip screws 3,clamped by its two heads
+Clip screws 4,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 4,Clip screws 4,clamped by its two heads
+Clip screws 5,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 5,Clip screws 5,clamped by its two heads
+Clip screws 6,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 6,Clip screws 6,clamped by its two heads
+Clip screws 7,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 7,Clip screws 7,clamped by its two heads
+Clip screws 8,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 8,Clip screws 8,clamped by its two heads
+Clip screws 9,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 9,Clip screws 9,clamped by its two heads
+Clip screws 10,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 10,Clip screws 10,clamped by its two heads
+Clip screws 11,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 11,Clip screws 11,clamped by its two heads
+Clip screws 12,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 12,Clip screws 12,clamped by its two heads
+Clip screws 13,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 13,Clip screws 13,clamped by its two heads
+Clip screws 14,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 14,Clip screws 14,clamped by its two heads
+Clip screws 15,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 15,Clip screws 15,clamped by its two heads
+Clip screws 16,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 16,Clip screws 16,clamped by its two heads
 Store post,Post foot,welded
 Post foot,floor,two anchors M8
 Store block,Store rail,runs on it
@@ -145,17 +173,20 @@ Lift screw 2,Lift bearing 2,shoulder and nut
 Lift nut 2,Lift screw 2,runs on it
 Lift coupling 2,Lift motor 2,clamped
 Supply tray,floor,on four rubber feet
-Air inlet foot,Supply tray,two M5 from below
-Air inlet,Air inlet foot,two M5
+Air inlet,Air inlet foot,two M5 into its foot
 Air hose,Air inlet,plugged in
-Air vent,Air vent foot,two M4 through its body
-Water tank,Supply tray,four M4
-Radiator,Water tank,two brackets
-Radiator shroud,Radiator,four M4
-Radiator fan,Radiator shroud,four M3 on the arm
-Water pump,Water tank,two M4 and rubber
+Air vent,Air vent foot,two M4 through its body into the foot
+Water tank,Supply tray,stands on it
+Tank insert,Water tank,melted into its hole of 5.6 mm
+Tank insert 2,Water tank,melted into its hole of 5.6 mm
+Tank insert 3,Water tank,melted into its hole of 5.6 mm
+Tank insert 4,Water tank,melted into its hole of 5.6 mm
+Tank insert 5,Water tank,melted into its hole of 5.6 mm
+Tank insert 6,Water tank,melted into its hole of 5.6 mm
+Radiator fan wheel,Radiator fan,pushed on the shaft with retaining compound
+Water pump,Water tank,two M4 with rubber washers
 Air valves,Bed,on the side of the bed
-Oil mist unit,Supply tray,two M4
+Oil mist unit,Supply tray,two M4 into the tray
 Chip rack,floor,two anchors M8
 Chip bin,Chip rack,slides on it
 Chip inlet,Chip rack,welded
@@ -163,15 +194,23 @@ Chip bin flap,Chip bin,"hangs on two wire rings at its upper edge, the air pushe
 Chip bin lid,Chip bin,lies in it with its edge
 Chip bin guide,Chip bin lid,spot welded
 Chip bin slide,Chip bin guide,"slides in it, under the felt"
-Chip bin strap,Chip bin slide,two rivets
-Suction case,Chip rack,four M5
+Rivets strap,Chip bin slide,closed in its holes
+Chip bin slide,Chip bin strap,2 blind rivets 3.2 x 6
+Suction nut,Suction case,squeezed into its hole of 7 mm
+Suction nut 2,Suction case,squeezed into its hole of 7 mm
+Suction nut 3,Suction case,squeezed into its hole of 7 mm
+Suction nut 4,Suction case,squeezed into its hole of 7 mm
+Suction lid,Suction case,"snaps into it with its two folded sides, felt between"
 Chip bin felt,Suction case,glued
 Suction filter,Suction case,slides in from the hatch
-Suction inlet,Suction case,"six rivets, sealed"
-Suction motor plate,Suction case,four angles
-Suction wheel,Suction motor,clamped with a screw M8 in the end of the shaft
-Suction drive,Suction motor plate,"four M3, heat paste"
-Suction outlet,Suction case,"eight rivets, sealed"
+Rivets inlet,Suction case,closed in its holes
+Suction case,Suction inlet,3 blind rivets 3.2 x 8
+Rivets inlet 2,Suction case,closed in its holes
+Suction case,Suction inlet,3 blind rivets 3.2 x 8
+Suction wheel,Suction motor,"glued with retaining compound on the shaft, bore 14 H7/h6"
+Suction drive,Suction motor plate,"four M3 into the plate, heat paste between"
+Rivets outlet,Suction outlet,closed in its holes
+Suction outlet,Suction case,8 blind rivets 3.2 x 6
 Cabinet,Cabinet foot,rolls out to the back on two rails
 Cabinet foot,floor,four anchors M8
 Housing front,floor,clamped on the frame of the line with rubber
@@ -183,12 +222,27 @@ Housing back left,floor,"on the frame of the line, behind an opening of the guar
 Housing back right,floor,"on the frame of the line, behind an opening of the guard"
 Housing back low,floor,"on the frame of the line, behind an opening of the guard"
 Housing back high,floor,"on the frame of the line, behind an opening of the guard"
-Pallet hatch,Housing back high,hinge above
+Hinge nut,Pallet hatch,pulled against it
+Hinge nut 2,Pallet hatch,pulled against it
+Hinge nut 3,Pallet hatch,pulled against it
+Hatch hinge leaf,Hatch hinge,turns on the wire of the hinge
+Hinge nut 4,Pallet hatch,pulled against it
+Hinge nut 5,Pallet hatch,pulled against it
+Hinge nut 6,Pallet hatch,pulled against it
+Hatch hinge leaf 2,Hatch hinge 2,turns on the wire of the hinge
 Pallet lock plate,Housing back low,welded
 Pallet lock key pin,Pallet key arm,pressed in
 Pallet lock key pin 2,Pallet key arm,pressed in
-Chip hatch,Housing back left,hinge at its left edge
+Pivot pin,Pivot block,pressed in
+Pivot ear,Pivot pin,turns on it
+Pivot pin 2,Pivot block 2,pressed in
+Pivot ear 2,Pivot pin 2,turns on it
 Chip lock plate,Housing back left,welded
 Chip lock key pin,Chip key bar,pressed in
 Chip lock key pin 2,Chip key bar,pressed in
-Cabinet door,Housing back left,four screws with a slot
+Rivets door,Cabinet door,closed in its holes
+Cabinet door,Door tongue,2 blind rivets 3.2 x 6
+Door nut,Housing back left,squeezed into its hole of 6 mm
+Rivets door 2,Cabinet door,closed in its holes
+Cabinet door,Door tongue 2,2 blind rivets 3.2 x 6
+Door nut 2,Housing back left,squeezed into its hole of 6 mm
