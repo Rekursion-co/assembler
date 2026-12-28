@@ -226,6 +226,11 @@ class Rig:
         """What the page asks for when nobody knows where an axis stands: drop the job, take the pieces out, bring the axes home in hand mode. '' or what went wrong."""
         lost = [m for m in s.cell.m.values() if m.stray]
         why = s.S.drop() if s.S.run() else ''
+        nr = s.S.home and s.S.home['nr']
+        # a unit in the work of another motor is not sent home. On hold it stands still until Go on. by_hand() finishes these motors afterwards.
+        # Only a unit at an unknown place is brought home in any case, whatever it was doing
+        other = [u for u, m in s.cell.m.items() if u != 'hall' and m not in lost and m.job and (m.spec or {}).get('nr') not in (None, nr)]  # fmt: skip
+        waits = {u: dict(s.cell.m[u].goal) for u in other if s.cell.m[u].hold}
         t = s.B.now
         while not why and s.S.home and not s.S.home['asked']:
             s.tick()
@@ -255,7 +260,10 @@ class Rig:
             s.tick()
             if s.bad() or s.B.now - t > 3000:
                 return s.bad() or 'does not get home: ' + s.S.said
-        far = [n for m in s.cell.m.values() if not s.S.stays(m) for n, a in m.cfg['axes'].items() if a.get('turns') != 'free' and not a.get('feed') and abs(s.off(m, n) + (0 if a.get('round') else m.goal[n])) > 0.5]  # fmt: skip
+        moved = [u for u, at in waits.items() if s.cell.m[u].goal != at or not s.cell.m[u].hold]
+        if moved:
+            return f'in the work of another motor and yet not left alone: {moved}'
+        far = [n for u, m in s.cell.m.items() if u not in other and not s.S.stays(m) for n, a in m.cfg['axes'].items() if a.get('turns') != 'free' and not a.get('feed') and abs(s.off(m, n) + (0 if a.get('round') else m.goal[n])) > 0.5]  # fmt: skip
         return f'not at home: {far}' if far else ''
 
 

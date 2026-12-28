@@ -113,7 +113,7 @@ The motor, mill, lathe and gauge cell run with the same program, from a list of 
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
 python simcell.py Mill --once    # the same without the page, prints what happens
-python test_cells.py             # about two minutes: jobs, stops, planted faults. --long takes about twenty
+python test_cells.py             # about two minutes: jobs, stops, planted faults. --long takes about 45
 python cellbus.py --test         # every wire of the lists through made-up modules
 ```
 
