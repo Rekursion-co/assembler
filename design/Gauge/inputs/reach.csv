@@ -1,0 +1,10 @@
+case,kind,what,box,why
+line runs,housing,line,-28 -56 0 6056 3056 2200,nobody is inside the guard while the line has power
+*,guard,guard and frame of the line,,
+*,wall,top of the guard,-200 -200 2200 6200 3200 2202,"nobody reaches over a guard of 2,200 mm: guard.py, after table 2 of the standard"
+line runs,danger,every axis,,
+person in the aisle,housing,its side of the aisle,-28 2150 0 6056 3200 3100,"cutter and brush run down in 4 s, long before a door of the line opens. The housing should do without the guard all the same"
+person in the aisle,danger,every axis,,
+*,closes,Key arm,,covers the slot of the key in the front with 1 mm of air
+*,closes,Lock,,stands behind the hole for the key of its release
+*,closes,Contact block*,,each fills its opening in the front with 0.5 mm of air

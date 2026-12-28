@@ -37,7 +37,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | Question | Answer |
 |---|---|
 | Does anything collide, with the guard, the frame, the shaft or the axis cell? | No, in 1,180 positions |
-| Does a finger, a hand or an arm reach what moves, with the door shut? | No, through no gap ([data/reach.csv](data/reach.csv), lengths of ISO 13857) |
+| Does a finger, a hand or an arm reach what moves, with the door shut? | No, through no gap ([data/hand_reach.csv](data/hand_reach.csv), lengths of ISO 13857) |
 | How level does a full tray arrive? | Within 0.33 mm. 0.5 mm are allowed |
 | Does the mast sway? | Its slowest swing is 10 Hz. The rod turns five times a second, so at least 7.5 Hz are wanted |
 | Is the motor strong enough? | 2.2 times, also if it is one of the weaker ones |
