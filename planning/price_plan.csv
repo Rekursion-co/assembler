@@ -16,13 +16,14 @@ planned,"Not needed in the first line: two motor supplies, one test bench and a 
 planned,The same safety controller and a smaller mains filter,-584,151560,planning/swaps.csv
 planned,Twelve load cells that no program reads,-634,150926,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
 planned,Six sensors that no program reads,-335,150591,"a program that uses the value, with a line in inputs/watches.csv"
-planned,Plates and sills on the floor on which nobody stands,-1751,148840,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
-proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,145857,findings F140 and F173: an axis can fall. Also F141 and F142
-proof first,Step drives D4 for the last 4 drives of the cells,-379,145478,findings F140 and F173
-option,Dry pattern bench (C-Dry-pattern-bench),884,146361,docs/options.md
-option,Receiver test adapter (C-Receiver-adapter),662,146140,docs/options.md
-option,Power module check (E-Conversion),859,146337,docs/options.md
-option,Distribution panel check (E-Distribution),956,146433,docs/options.md
-option,Battery module check (E-Storage),796,146274,docs/options.md
-option,Recovery bench (L-Recovery-bench),904,146382,docs/options.md
-open,Axis cell with its share of the tray lift,4549,150027,decided for the second line. Trials P29 and P30
+planned,Load cell electronics that no program reads,-273,150318,"finding F183: a seat, a cell and a line in inputs/watches.csv, before anything is weighed"
+planned,Plates and sills on the floor on which nobody stands,-1751,148567,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
+proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,145584,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,Step drives D4 for the last 4 drives of the cells,-379,145204,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),884,146088,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),662,145866,docs/options.md
+option,Power module check (E-Conversion),859,146063,docs/options.md
+option,Distribution panel check (E-Distribution),956,146160,docs/options.md
+option,Battery module check (E-Storage),796,146001,docs/options.md
+option,Recovery bench (L-Recovery-bench),904,146109,docs/options.md
+open,Axis cell with its share of the tray lift,4549,149753,decided for the second line. Trials P29 and P30

@@ -16,8 +16,9 @@ step of the plan,"Not needed in the first line: two motor supplies, one test ben
 step of the plan,The same safety controller and a smaller mains filter,-584,-584.25,-0.25,4,
 step of the plan,Twelve load cells that no program reads,-634,-634.30,-0.30,3,
 step of the plan,Six sensors that no program reads,-335,-334.83,0.17,4,
+step of the plan,Load cell electronics that no program reads,-273,-273.31,-0.31,2,
 step of the plan,Plates and sills on the floor on which nobody stands,-1751,-1750.67,0.33,2,
-sum,The plan: planning/price_plan.csv,148840,148840.84,0.84,,
+sum,The plan: planning/price_plan.csv,148567,148567.53,0.53,,
 correction,Short actuators taken away at the price of long ones,,26.52,26.52,1,line by line in changes.csv
 correction,"Bought motors, units and screws taken away with the freight share of a cell",,-536.55,-536.55,74,line by line in changes.csv
 correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
@@ -26,4 +27,4 @@ correction,"Whole bars, whole pieces",,294.82,294.82,74,line by line in changes.
 correction,Control parts counted again for the circuits of the first line,,-1081.29,-1081.29,39,line by line in changes.csv
 correction,Every line in cents: the price list has whole dollars,,11.81,11.81,793,line by line in changes.csv
 correction,What no list of the study has: plugs and whole reels for the motor cables of 10 m,,70.28,70.28,7,line by line in changes.csv
-sum,To order: order.csv,148840,144553.42,-4286.58,,"with freight, spares and reserve, in US$"
+sum,To order: order.csv,148567,144280.11,-4286.89,,"with freight, spares and reserve, in US$"
