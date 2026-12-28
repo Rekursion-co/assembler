@@ -6,7 +6,7 @@ import csv, itertools, json, pathlib, re, sys, collections as C, concurrent.futu
 
 sys.dont_write_bytecode = True
 import numpy as np
-import watches
+import aim, sight, watches
 from brackets import swept, box
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -199,6 +199,30 @@ def inside(S, dims, sc):
     return best
 
 
+def light_way(x, c, B, looks):
+    """The room that the light needs from the body B to the target, the seat of the mirror and how the mirror lies."""
+    k, f = 'xyz'.index(looks[1]), 1 if looks[0] == '+' else -1
+    mi = re.search(r'Mirror at ([-\d.]+) ([-\d.]+) ([-\d.]+)', x['note'])
+    if not mi:
+        L = (B[0] + B[1]) / 2 - 4.0, (B[0] + B[1]) / 2 + 4.0
+        L[0 if f > 0 else 1][k] = B[1 if f > 0 else 0][k]
+        L[1 if f > 0 else 0][k] = B[1 if f > 0 else 0][k] + f * 40
+        return [L], None, None
+    M, E, D = np.array([float(v) for v in mi.groups()]), np.zeros(3), np.zeros(3)
+    i = int(np.argmax(np.abs(c - M)))
+    E[i], D[k] = np.sign(c[i] - M[i]), f
+    out = []
+    for j, way, far in ((i, E[i], (B[0] if E[i] > 0 else B[1])[i]), (k, f, M[k] + f * 34)):
+        L = M - 4.6, M + 4.6  # as wide as the mirror
+        L[0][3 - i - k] -= 2.1
+        L[1][3 - i - k] += 2.1
+        L[0 if way > 0 else 1][j] = M[j] + way * 4.6
+        L[1 if way > 0 else 0][j] = far
+        if (L[1] - L[0])[j] > 0:
+            out.append(L)
+    return out, aim.seat(M, E, D), [[*map(float, v)] for v in (M, E, D)]
+
+
 def job(a):
     m, q, rows, holes, scr, had, LOAD = a
     out = []
@@ -222,7 +246,7 @@ def job(a):
             load_N='',
             material='',
         )
-        add, cut = [S], []
+        add, cut, slant = [S], [], None
         g = own[0]['group']
         light = float(LOAD.get((m, x['item']), 0) or 0) <= 35  # a glued foot is enough: at least 150 mm2
         own_ = next((v for (a_, b_), v in OWN.items() if a_ == m and x['item'].startswith(b_)), '')
@@ -331,19 +355,24 @@ def job(a):
         else:
             c, s = np.array([float(v) for v in x['centre'].split()]), np.array([float(v) for v in x['box'].split('x')])
             B = c - s / 2, c + s / 2
-            gone = ids
+            gone = set(ids)
+            if x['part_number'][:3] == 'IMX':  # what was drawn for its lens goes too, but not the other cameras
+                cams = {p['id'] for p in q['parts'] if any(nm(p['name']) == r_['camera'] for r_ in sight.table() if r_['machine'] == m)}
+                gone |= sight.own(q, m, x['item']) - cams
             ob = np.array(
                 [v for p in q['parts'] if p['id'] not in gone for v in swept(q, p, g)]
                 + [v for p in had if tuple(p['centre']) != tuple(c) for v in swept(q, p, g)],
                 float,
             )
             looks = x['looks'].split('|')[0] if x['looks'] else ''
+            way, seat, slant = light_way(x, c, B, looks) if x['looks'] else ([], None, None)
+            round_ = np.concatenate([ob, np.array(way, float).reshape(-1, 2, 3)])  # an arm keeps out of the light
             eye = WATCH.get((m, x['item']))
             a_ = (
                 None
                 if (m, x['item']) in HAND or eye
-                else arm(S, B, ob, looks, sc)
-                or (light and (arm(S, B, ob, looks, sc, True) or arm(S, B, ob, looks, sc, True, 2.0)))
+                else arm(S, B, round_, looks, sc)
+                or (light and (arm(S, B, round_, looks, sc, True) or arm(S, B, round_, looks, sc, True, 2.0)))
             )
             if eye:
                 # the eyes of the monitoring duties: foot with the screws of the plan, arm from inputs/watches.csv, checked like the others
@@ -379,54 +408,40 @@ def job(a):
             cut = [(B[0] - 0.2, B[1] + 0.2)]
             r['result'] = 'block with arm'
             if x['looks']:  # nothing of the holder may stand in the line of sight
-                k = 'xyz'.index(looks[1])
-                f = 1 if looks[0] == '+' else -1
-                mi = re.search(r'Mirror at ([-\d.]+) ([-\d.]+) ([-\d.]+)', x['note'])
-                w = np.array([4.0] * 3)
-                if mi:
-                    M = np.array([float(v) for v in mi.groups()])
-                    e = np.clip(M, *B)
-                    cut.append((np.minimum(M, e) - w, np.maximum(M, e) + w))
-                    L = M - w, M + w
-                    L[1 if f > 0 else 0][k] += f * 30
-                    cut.append(L)
-                    add.append((M - 6, M + 6))
-                if mi and not any(
-                    over(a, (M - 6, M + 6), 1.0) for a in add[:-1]
-                ):  # the mirror seat must hang on the holder
-                    links = []
-                    for a in add[:-1]:
-                        gap = np.maximum(a[0] - (M + 6), (M - 6) - a[1])
+                cut += way
+                if seat:
+                    hit = np.all((seat[0] + 0.5 < ob[:, 1]) & (seat[1] - 0.5 > ob[:, 0]), 1)
+                    joined, links = any(over(a, seat, 1.0) for a in add), []  # the seat must hang on the holder
+                    for a in () if joined else add:
+                        gap = np.maximum(a[0] - seat[1], seat[0] - a[1])
                         far = [i for i in range(3) if gap[i] > -1.0]
                         if len(far) != 1:
                             continue
                         i = far[0]
-                        n = np.maximum(M - 6, a[0]), np.minimum(M + 6, a[1])
-                        n[0][i], n[1][i] = M[i] - 6, M[i] + 6  # no wider than the block it hangs on
+                        n = np.maximum(seat[0], a[0]), np.minimum(seat[1], a[1])
+                        n[0][i], n[1][i] = seat[0][i], seat[1][i]  # no wider than the block it hangs on
                         if min(n[1] - n[0]) < 5:
                             continue
-                        if a[0][i] > M[i]:
+                        if a[0][i] > seat[1][i]:
                             n[1][i] = a[0][i] + 2
                         else:
                             n[0][i] = a[1][i] - 2
                         if not np.any(np.all((n[0] + 0.5 < ob[:, 1]) & (n[1] - 0.5 > ob[:, 0]), 1)):
                             links.append((gap[i], n))
+                    add.append(seat)
                     if links:
                         add.append(min(links, key=lambda v: v[0])[1])
-                    else:
+                    if np.any(hit) or not joined and not links:
                         r['result'] = 'NEEDS A HAND DESIGN'
-                        r['fixing'] = 'mirror seat not joined'
-                else:
-                    L = (B[0] + B[1]) / 2 - w, (B[0] + B[1]) / 2 + w
-                    L[0 if f > 0 else 1][k] = B[1 if f > 0 else 0][k]
-                    L[1 if f > 0 else 0][k] = B[1 if f > 0 else 0][k] + f * 40
-                    cut.append(L)
+                        r['fixing'] = f'the mirror hits {ob[hit][0].round(1).tolist()}' if np.any(hit) else 'mirror seat not joined'
                 if eye:
                     sc, got = (
                         sc + [('thread', np.array(p), a, d, 2.0, 4.5, 0.0) for p, a, d in eye[1]],
                         got + ['thread'] * 2,
                     )
-        r['fixing'] = ' '.join(f'{k} {v}' for k, v in C.Counter(got).items()) or 'bonded or clamped with its part'
+        r['fixing'] = (
+            r['fixing'] if r['result'][:5] == 'NEEDS' else ' '.join(f'{k} {v}' for k, v in C.Counter(got).items())
+        ) or 'bonded or clamped with its part'
         if '_on' in x:
             r['result'] = 'glued pad'
             r['fixing'] = f"glued to {x['_on']}"
@@ -444,6 +459,7 @@ def job(a):
             (
                 r,
                 dict(
+                    **(dict(slant=slant) if slant else {}),
                     add=[[*map(float, v[0]), *map(float, v[1])] for v in add],
                     cut=[[*map(float, v[0]), *map(float, v[1])] for v in cut],
                     holes=[
@@ -664,7 +680,8 @@ def arm1(S, B, ob, looks, sc, bond, ARM, S0):
     return (best[1], got) if best else None
 
 
-def main():
+def jobs():
+    """For every machine: its study, its items, its holes and screws and what stands round them."""
     g = json.loads((H / 'data/source.json').read_text())
     R = C.defaultdict(list)
     ms = rd(H / 'data/motor_space.csv')
@@ -672,7 +689,7 @@ def main():
     for x in allr:
         if int(x['made_pieces'] or 0) and x['how'] in ('in', 'beside') and not x['item'].startswith('Vision computer'):
             R[x['machine']].append(x)
-    jobs = []
+    todo = []
     import bodies
 
     BOD = bodies.load(motors=False)
@@ -701,7 +718,7 @@ def main():
                 if v['machine'] == m and v['centre']
             ]
         )
-        jobs.append(
+        todo.append(
             (
                 m,
                 g[m],
@@ -712,8 +729,13 @@ def main():
                 {(m, y['name']): y['mount_load_N'] for y in rd(H / 'Machines' / m / 'purchased.csv')},
             )
         )
+    return todo, R
+
+
+def main():
+    todo, R = jobs()
     with cf.ProcessPoolExecutor(8) as ex:
-        out = [v for r in ex.map(job, sorted(jobs, key=lambda j: -len(j[2]))) for v in r]
+        out = [v for r in ex.map(job, sorted(todo, key=lambda j: -len(j[2]))) for v in r]
     out = [(r, s) for r, s in out]
     load = {(m, y['name']): y for m in R for y in rd(H / 'Machines' / m / 'purchased.csv')}
     qty = {(x['machine'], x['item']): x for v in R.values() for x in v}

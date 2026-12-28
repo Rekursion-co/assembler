@@ -12,7 +12,7 @@ The line itself. Trays travel past these stations.
 |---|---|---:|---:|---|---|
 | [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132, F142, F184 |
 | [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 | F132 |
-| [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 | F179, F183 |
+| [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 | F179 |
 | [N04](../design/Machines/N04/README.md) Sheet aligner | Pushes a sheet against two edges, measures it and locks it on its carrier. | 31 | 5 | E1 |  |
 | [N05](../design/Machines/N05/README.md) Tool changer | Takes a used cutter out of the spindle and puts a new one in. | 49 | 3 | E1 |  |
 | [N06](../design/Machines/N06/README.md) Chip shaker | Grips a part, turns it over and sweeps the chips out of it. | 27 | 4 | E1 | F15 |
@@ -23,10 +23,10 @@ The line itself. Trays travel past these stations.
 | [N11](../design/Machines/N11/README.md) Screwdriver | Takes small screws from a feeder by vacuum, finds the thread and drives them. | 30 | 4 | E1 | F20, F42 |
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |
 | [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132 |
-| [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F179, F183 |
+| [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F179 |
 | [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 | F140 |
 | [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F179 |
-| [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 | F183 |
+| [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 |  |
 | [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 |  |
 | [N19](../design/Machines/N19/README.md) Tray sealer | Peels the old label, turns the lid locks and puts a new serial label on. | 46 | 7 | E1 |  |
 | [N20](../design/Machines/N20/README.md) Chip collector | Covers the machining table, sucks off the chips and dries them for recycling. | 33 | 3 | E1 |  |
@@ -37,11 +37,11 @@ Turn raw metal and plastic into parts.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 | F130, F179, F183 |
+| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 | F130, F179 |
 | [H-Datum-fixture](../design/Machines/H-Datum-fixture/README.md) Pallet datum fixture | Lifts a machining pallet by vacuum, finds its zero points and compares it with a reference. | 30 | 2 | E1 | F47, F130, F140 |
 | [H-Finger-jig](../design/Machines/H-Finger-jig/README.md) Gripper finger tester | Pushes and pulls new gripper fingers and proves that their pads hold. | 30 | 3 | E1 |  |
 | [H-Finishing](../design/Machines/H-Finishing/README.md) Edge finisher | Scrapes the burr off both edges of a plate and catches the chips in a sealed box. | 22 | 3 | E1 | F122 |
-| [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 | F130, F183 |
+| [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 | F130 |
 | [H-Mill-drill](../design/Machines/H-Mill-drill/README.md) Mill and drill | Drills and mills small pallets behind a closed sash. Travel is 84 x 70 x 35 mm. | 34 | 5 | E1 |  |
 | [H-Polymer](../design/Machines/H-Polymer/README.md) 3D printer | Loads a sheet, prints a plastic part on it, breaks it free and passes the sheet on. | 42 | 7 | E1 | F30, F54 |
 | [H-Stock-saw](../design/Machines/H-Stock-saw/README.md) Stock saw | Clamps a small aluminium bar and saws a blank off it, keeping both pieces. | 27 | 5 | E1 | F15, F40 |
@@ -71,7 +71,7 @@ Make and test wiring, coils, motors and power modules.
 | [E-Drive](../design/Machines/E-Drive/README.md) Motor drive check | Plugs a motor drive in, reads its serial number, runs its encoder and checks that it isolates. | 37 | 2 | E1 | F132 |
 | [E-Harness](../design/Machines/E-Harness/README.md) Cable harness check | Pulls a finished lead out of its slot, tests one path at 2 A and proves the grip of both terminals. | 35 | 3 | E1 | F45 |
 | [E-Linear](../design/Machines/E-Linear/README.md) Linear motor check | Puts a winding into a linear motor, moves it under load and compares position with a scale. | 25 | 3 | E1 |  |
-| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 | F130, F133 |
+| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 | F130 |
 | [E-Rotary](../design/Machines/E-Rotary/README.md) Rotary motor check | Seats a rotary motor, turns it and samples field, gap and brake at each pole. | 40 | 3 | E1 |  |
 | [E-Storage](../design/Machines/E-Storage/README.md) Battery module check | Lifts a sealed battery module, reads it by light and checks isolation, output and telemetry. | 34 | 3 | E1 |  |
 | [E-Winder](../design/Machines/E-Winder/README.md) Coil winder | Winds copper wire on a carrier, secures both ends and cuts the lead. | 31 | 6 | E1 |  |
@@ -82,7 +82,7 @@ Put things together and look after the tools.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [A-Datum-press](../design/Machines/A-Datum-press/README.md) Datum press | Pushes a hardened insert into a cassette, guided by two side stops, and records the force curve. | 27 | 3 | E1 | F183 |
+| [A-Datum-press](../design/Machines/A-Datum-press/README.md) Datum press | Pushes a hardened insert into a cassette, guided by two side stops, and records the force curve. | 27 | 3 | E1 |  |
 | [A-Lead-comb](../design/Machines/A-Lead-comb/README.md) Lead comb | Picks up a wire lead, turns it, lays it into the comb and puts both ends on their pads. | 45 | 3 | E1 |  |
 | [A-Regrip-cradle](../design/Machines/A-Regrip-cradle/README.md) Regrip cradle | Takes a square pallet from its tray, turns it by a quarter and puts it back. | 47 | 6 | E1 | F141 |
 | [A-Service-holder](../design/Machines/A-Service-holder/README.md) Service holder | Changes worn gripper fingers: unscrews the old ones, seats new ones and tightens them. | 39 | 4 | E1 |  |
@@ -94,7 +94,7 @@ Bring parts in and send finished work out.
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
 | [L-Dispatch-station](../design/Machines/L-Dispatch-station/README.md) Dispatch station | Scans a finished unit, seals its pack and prints one label with one serial number. | 26 | 1 | E1 |  |
-| [L-Issue-rack](../design/Machines/L-Issue-rack/README.md) Issue rack | Takes a sealed parts kit from a rack, weighs it and hands it to the shuttle. | 21 | 4 | E1 | F183 |
+| [L-Issue-rack](../design/Machines/L-Issue-rack/README.md) Issue rack | Takes a sealed parts kit from a rack, weighs it and hands it to the shuttle. | 21 | 4 | E1 |  |
 | [L-Lot-gate](../design/Machines/L-Lot-gate/README.md) Lot gate | Checks the code, weight and seal of every pack that comes in. | 21 | 1 | E1 |  |
 | [L-Recovery-bench](../design/Machines/L-Recovery-bench/README.md) Recovery bench | Weighs returned parts, reads their record and sorts them into use again or scrap. | 28 | 3 | E1 |  |
 
@@ -105,6 +105,6 @@ Keep everything comparable: gauges, dry air and service packs.
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
 | [S-Dry-exchange](../design/Machines/S-Dry-exchange/README.md) Dry air cassette | Swaps a sealed drying cassette without letting room air in. | 30 | 3 | E1 | F132 |
-| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 | F130, F133, F183 |
+| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 | F130 |
 | [S-Service-cassette](../design/Machines/S-Service-cassette/README.md) Service cassette | Swaps a machine's plug-in service pack and checks that serial number and version match. | 24 | 3 | E1 | F132 |
 | [S-Utility-witness](../design/Machines/S-Utility-witness/README.md) Supply gauge | Docks at a machine and checks its power, data, air and earth against a reference. | 37 | 1 | E1 |  |

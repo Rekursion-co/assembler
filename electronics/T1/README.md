@@ -100,7 +100,7 @@ From [verify/src/models/distance.rs](../../verify/src/models/distance.rs), which
 
 | Fails | What to do |
 |---|---|
-| `distance.size`: with its adapter T1 is 49 mm long, the ILD1220 46 mm | Look at the four places before the holders are made. The drawings show nothing in the way |
+| `distance.size`: with its adapter T1 is 49 mm long, the ILD1220 46 mm | In the first line it needs no adapter: its own heads are drawn in [holders](holders/holders.csv), made by `python design/src/distanceholder.py` |
 | `distance_light.spot`: one single spot can be 1.3 times (T30) to 1.6 times (T100) further off than the bought one promises. The mean of 16 spots is within 0.7 | Average over a few spots |
 | `distance_light.surface`: 5.6 times the error on white when the surface is milled metal | Set the zero with a part of the same kind |
 

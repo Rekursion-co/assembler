@@ -453,7 +453,7 @@ def main():
                 + (f". Mirror at {' '.join(f'{v:.1f}' for v in r['mirror'])}" if 'mirror' in r else '')
             )
             if 'mirror' in r:
-                x['also'] += (' + ' if x['also'] else '') + 'Edmund Optics 54015'
+                x['also'] += (' + ' if x['also'] else '') + 'Edmund Optics 43-790'
     for m, L in todo.items():
         had = list(placed[m]) + BOD.get(m, [])  # sensors, then rails, screws and brackets of the stages
         for v in ms:
@@ -613,7 +613,7 @@ def main():
                 for p, q_, *_ in pick(x['machine'], x['item'])['parts'][1:]
                 if not (lens and lens not in BOOK and re.match('M12-LENS|CIL', p))  # the camera comes with this lens
             ]
-            + ([('54015', 1)] if 'Mirror at' in x['note'] else [])
+            + ([('43-790', 1)] if 'Mirror at' in x['note'] else [])
             if x['how'] != 'added' and not x['item'].startswith('Vision computer')
             else []
         ):

@@ -9,14 +9,14 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-04,2027-02-25,,2027-01-21,52,Boards from a board maker,China,nothing: pieces of the trials P12 to P33,,1,1,10,7,"assumed, ask in the quote",board of the probe
 2027-01-04,2027-01-26,,2027-01-23,22,StepperOnline and OYO,China,nothing: pieces of the trials P12 to P33,,1,19,7,12,"assumed, ask in the quote",17HS19-2004-ME1K
 2027-01-11,2027-01-13,,2027-02-13,2,Used machines and tools,Australia,,,7,52473,28,5,"assumed, ask in the quote","First used mill, 1,050 mm table; Second used mill, smaller; Third used mill, smaller"
-2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,30,2539,21,10,"assumed, ask in the quote","ITS-LS2924B-D-24VDC; brake chopper 48 V, 100 W resistor; D1D40"
+2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,29,2514,21,10,"assumed, ask in the quote","ITS-LS2924B-D-24VDC; brake chopper 48 V, 100 W resistor; D1D40"
 2027-01-11,2027-01-11,2027-01-16,2027-02-08,0,"Rails, HIWIN or equal",China,,,15,903,14,14,"assumed, ask in the quote",HGR-25-R1260-C; HGH25CA; roller table VRU2080
 2027-01-11,2027-01-17,2027-01-18,2027-02-02,6,JLCMC,China,,,63,869,12,10,"assumed, ask in the quote",HGR15 rail 2100 mm; CXJH-C-D25-d5-e8; CBTH-AH1-S3M100-20-d5
 2027-01-11,2027-03-15,2027-01-25,2027-02-01,63,Shops in China,China,,,7,866,5,16,"assumed, ask in the quote","fanless N100, 2 x i226-V; DPS-301; pressure switch 20-200 Pa"
 2027-01-11,2027-01-18,2027-01-25,2027-02-01,7,RobotDigg,China,,,1,24,5,16,"assumed, ask in the quote",rail MGN12 300 mm with carriage MGN12H
 2027-01-11,2027-01-20,2027-01-23,2027-01-30,9,StepperOnline and OYO,China,,,3,228,7,12,"assumed, ask in the quote",NMRV040-15-B14; AB60-G5-D14; EG17-G5
 2027-01-11,2027-01-20,2027-01-23,2027-01-30,9,StepperOnline and OYO,China,,,1,37,7,12,"assumed, ask in the quote",17LS13-0404E-300G
-2027-01-11,2027-01-29,,2027-01-28,18,Dealers in the USA and Canada,USA,,,24,4649,7,10,"assumed, ask in the quote","Vices, 6 inch precision; RS 194-6347; Signal lamp red and green with horn, 24 "
+2027-01-11,2027-01-29,,2027-01-28,18,Dealers in the USA and Canada,USA,,,24,4717,7,10,"assumed, ask in the quote","Vices, 6 inch precision; RS 194-6347; 43-790"
 2027-01-11,2027-03-19,,2027-01-28,67,Shops in the USA,USA,,,2,349,7,10,"assumed, ask in the quote",Schaffner FN3280H-36-33; adapter FFC 1 mm to pins
 2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,640,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; Trial board for the paste printer, 5 pie"
 2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,11,2476,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
@@ -50,7 +50,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-23,2027-03-05,,2027-03-26,10,Makers in Europe,Europe,T18,2027-01-04,1,0,21,10,"assumed, ask in the quote",Door switches with guard lock: guard loc
 2027-02-23,2027-03-08,2027-01-16,2027-03-25,13,"Rails, HIWIN or equal",China,T10,2027-01-04,39,334,14,14,"assumed, ask in the quote",MGN9 rail 472 mm; MGN9 rail 387 mm; MGN9 rail 351 mm
 2027-02-23,2027-03-14,2027-01-18,2027-03-19,19,JLCMC,China,T10 T19,2027-01-04,9,1062,12,10,"assumed, ask in the quote",JKK60-5-C-400-A1-F5; BCUC-706-DF; JKK60-5-C-300-A1-F0
-2027-02-23,2027-03-15,2027-01-25,2027-03-18,20,Shops in China,China,T11 T14,2027-01-04,4,504,5,16,"assumed, ask in the quote","4-channel load cell transmitter, RS485; 2-channel pulse counter, RS485; KA800MC"
+2027-02-23,2027-03-15,2027-01-25,2027-03-18,20,Shops in China,China,T11 T14,2027-01-04,4,330,5,16,"assumed, ask in the quote","2-channel pulse counter, RS485; KA800MC; 4-channel load cell transmitter, RS485"
 2027-02-23,2027-03-16,2027-01-20,2027-03-17,21,Leadshine and Lichuan,China,T1,2027-01-04,3,3148,10,10,"assumed, ask in the quote",CL57E-4A; CS-5M; CS-3M
 2027-02-23,2027-03-17,2027-01-23,2027-03-16,22,StepperOnline and OYO,China,T5 T6 T20,2027-01-04,13,1208,7,12,"assumed, ask in the quote",EG23-G5-D8; MGL17-G5; EG17-G5
 2027-02-23,2027-03-19,,2027-03-12,24,Dealers in the USA and Canada,USA,T13,2027-01-04,3,285,7,10,"assumed, ask in the quote",CIL162-F2.0-M12A650; IMX708-M12; CIL083-F2.8-M12A650
@@ -99,8 +99,8 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-03-24,2027-05-02,,2027-04-19,39,No shop chosen,Australia,P24 P25,,15,42,21,5,"assumed: a week to find a shop, then its time","magnets under the control box; rubber mat 1.5 mm, 400 x 500; rivet nuts M4 and felt"
 2027-03-24,2027-03-29,,2027-04-10,5,Boards from a board maker,China,P24 P25,,2,8,10,7,"assumed, ask in the quote",bridge board; contact board
 2027-03-24,2027-03-30,,2027-04-09,6,Metal merchant,Australia,P24 P25,,9,555,14,2,"assumed, ask in the quote","EN AW-6082, stock; EN AW-5754, stock; second tray set"
-2027-03-24,2027-05-07,,2027-04-14,44,Shops in China,China,P24 P25,,3,235,5,16,"assumed, ask in the quote",controller; ENC2; small drive for a motor without brushes
 2027-03-24,2027-05-20,,2027-04-13,57,Leadshine and Lichuan,China,P24 P25,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
+2027-03-24,2027-05-19,,2027-04-14,56,Shops in China,China,P24 P25,,2,140,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
 2027-03-24,2027-05-09,,2027-04-24,46,Makers in Europe,Europe,P24 P25,,2,85,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
 2027-03-24,2027-05-23,,2027-04-10,60,Dealers in the USA and Canada,USA,P24 P25,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
 2027-03-29,2027-06-13,,2027-04-06,76,Shops in Australia,Australia,P32,,2,135,5,3,"assumed, ask in the quote",goBILDA 3501; goBILDA 3501
