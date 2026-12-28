@@ -5,6 +5,8 @@ and starts with the values from the factory. A wrong or missing order therefore 
 
 import struct, sys, threading, time, types
 
+import simring
+
 STEP = {
     0x2000,
     0x2001,
@@ -44,6 +46,10 @@ WATCHDOG = 0.1  # s without data, then a drive leaves operation
 
 
 class SdoError(Exception):
+    pass
+
+
+class WkcError(Exception):
     pass
 
 
@@ -113,9 +119,53 @@ class Slave:
         ]
 
 
-def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
+class Wired(Slave):
+    """A drive on a cable that can break. state: what the master believes. real: what the drive does."""
+
+    master, real, known = None, INIT, True  # known: it still has the address of the master. That goes with its supply
+
+    def heard(s):
+        return s.known and s in s.master.reached()
+
+    def write_state(s):
+        if s.heard():
+            s.real = s.state = SAFEOP if s.state == SAFEOP + ERROR else s.state
+            s.t = time.monotonic()
+
+    def reconfig(s, t=500):
+        s.rude = s.rude or not s.quiet()
+        if s.heard():
+            s.config_func(s.place)
+            s.real = s.state = SAFEOP
+        return s.state
+
+    def recover(s, t=500):
+        s.rude = s.rude or not s.quiet()
+        if s not in s.master.reached():
+            return False
+        s.known, s.real, s.state = True, PREOP, PREOP
+        return True
+
+    def _fprd(s, a, n, t=2000):
+        s.master.spent(s.master.wire.exchange([60], t / 1e6)[1])
+        if not s.heard():
+            raise WkcError
+        i = s.master.all.index(s)
+        a_, b_ = s.master.wire.ports(i)
+        return {
+            0x0110: ((0x0200 if a_ else 0x0100) | (0x0800 if b_ else 0x0400)).to_bytes(n, 'little'),
+            0x0310: bytes(s.master.wire.lost[i]),
+        }[a]
+
+    def _fpwr(s, a, data, t=2000):
+        if not s.heard():
+            raise WkcError
+
+
+def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None, wire=None, spent=lambda sec: None):
     """world: simhw.World. line: names of the motors of every drive in the order of the cable. boot: s that the drives need after power. swapped: two places exchanged.
-    number and make: name of a drive -> what stands in its memory, and what it is."""
+    number and make: name of a drive -> what stands in its memory, and what it is. wire: simring.Wire, the cable with its breaks. spent(s) is told how long each exchange takes.
+    """
     p = types.ModuleType('pysoem')
     p.NONE_STATE, p.INIT_STATE, p.PREOP_STATE, p.SAFEOP_STATE, p.OP_STATE, p.STATE_ERROR, p.STATE_ACK = (
         0,
@@ -126,7 +176,7 @@ def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
         ERROR,
         ERROR,
     )
-    p.SdoError = SdoError
+    p.SdoError, p.WkcError = SdoError, WkcError
     since = [time.monotonic() - 99, True]
 
     class Master:
@@ -135,7 +185,7 @@ def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
 
         def __init__(s):
             no = lambda i, u: (number or {}).get(next(filter(None, u)).partition('.')[0], 0 if number else i + 1)
-            s.slaves = [Slave(u, no(i, u), (make or {}).get(next(filter(None, u)).partition('.')[0])) for i, u in enumerate(line)]  # fmt: skip
+            s.slaves = [(Wired if wire else Slave)(u, no(i, u), (make or {}).get(next(filter(None, u)).partition('.')[0])) for i, u in enumerate(line)]  # fmt: skip
             for a, b in [swapped] if swapped else ():
                 s.slaves[a - 1], s.slaves[b - 1] = s.slaves[b - 1], s.slaves[a - 1]
             s.state = INIT
@@ -206,7 +256,100 @@ def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
                 x.input = drive(x)
             return w
 
+    class Cabled(Master):
+        """The same with a cable that can break, and with a second way back to the computer."""
+
+        def __init__(s):
+            super().__init__()
+            s.all, s.wire, s.spent, s.sum = list(s.slaves), wire, spent, 0
+            for x in s.all:
+                x.master = s
+
+        def open(s, card, back=None):
+            assert wire.back == bool(back), 'the program and the cable do not agree about the second way'
+
+        def reached(s):
+            """The drives that get the data and whose answer comes back, in the order in which the data go through them."""
+            return [s.all[i] for i in wire.exchange([60], 1.0)[0]] if s.up() else []
+
+        def let_go(s, x):
+            for n in x.names:
+                if n in world.dr:
+                    world.dr[n].st, world.dr[n].brake = 0x40, True
+
+        def _settle(s):
+            """What the cable has done to the drives since the last time."""
+            now, there = time.monotonic(), s.reached()
+            near = set(map(id, there))
+            for i, x in enumerate(s.all):
+                if i in wire.dead or not s.up():
+                    if x.known:
+                        s.let_go(x)
+                    x.known, x.real, x.par, x.t = False, INIT, {}, None
+                elif x.real == OP and now - x.t > WATCHDOG:
+                    s.told(x.names, now - x.t)
+                    x.real = SAFEOP + ERROR
+                    s.let_go(x)
+                if id(x) in near and x.known:
+                    x.t = now
+            return there
+
+        def write_state(s):
+            for x in s._settle():
+                if s.state == INIT:
+                    x.real = x.state = INIT
+                    x.known, x.par = True, {}
+                elif s.state == OP and x.real == SAFEOP:
+                    x.real, x.t = OP, time.monotonic()
+
+        def read_state(s):
+            there = s._settle()
+            spent(2 * wire.exchange([60], 0.002)[1])
+            for x in s.slaves:
+                x.state = x.real if x in there and x.known else 0
+            return min(x.state for x in s.slaves)
+
+        def config_init(s):
+            s.starts += 1
+            s.slaves = s._settle()
+            return len(s.slaves)
+
+        def config_map(s):
+            super().config_map()
+            for x in s.slaves:
+                x.real = SAFEOP
+
+        def state_check(s, want, t):
+            s.read_state()
+            return super().state_check(want, t)
+
+        def send_processdata(s):
+            s.there = s._settle()
+
+        def receive_processdata(s, t):
+            size = simring.frames(len(s.slaves))
+            done, sec = wire.exchange(size, t / 1e6)
+            spent(sec)
+            if not done or not s.up():
+                return -1
+            w = 0
+            for x in s.there:
+                if x.known and x.real == OP:
+                    x.input = drive(x)
+                    w += 3
+                else:
+                    w += x.known and x.real in (SAFEOP, SAFEOP + ERROR)
+            return w
+
     def drive(x):
+        if not any(n in world.dr for n in x.names):  # nobody simulates its motors: it answers and stands still
+            b = [0x800 * k for k in range(len(x.names))]
+            still = {0x6041 + k: 0x40 for k in b}
+            return (
+                b''.join(still.get(i, 0).to_bytes(n, 'little') for i, n in x.groups(0x1C13))
+                if x.input == b''
+                else x.input
+            )
         o, at = {}, 0
         for i, n in x.groups(0x1C12):
             o[i] = int.from_bytes(x.output[at : at + n].ljust(n, b'\0'), 'little', signed=True)
@@ -240,7 +383,7 @@ def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
 
     f = pathlib.Path(__file__).resolve().parents[1] / 'Electrical/drives.csv'
     Slave.brakes = {r['drive']: r['brake'] == 'yes' for r in csv.DictReader(open(f, encoding='utf-8-sig'))}
-    p.Master = Master
+    p.Master = Cabled if wire else Master
     p.last = None
     Slave.rude = False
     Slave.quiet = staticmethod(lambda: not any(d.st == 0x27 for d in world.dr.values()))

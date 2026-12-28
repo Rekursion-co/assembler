@@ -105,6 +105,10 @@ control,ferrule (\S+) mm2,standard,any,DIN 46228-4 ferrule,"insulated ferrule fo
 control,blade fuse ATO ([\d.]+) A,standard,"any, for example Littelfuse ATO","ISO 8820-3 type C, \1 A","blade fuse \1 A, 32 V, 19 mm wide",,,page,,
 control,cable gland M20,standard,any,EN 62444 cable gland M20 x 1.5,"plastic, IP68, clamps 6 to 12 mm, with nut M20 x 1.5",,,page,,
 control,network lead Cat 6 5 m,standard,any,ISO/IEC 11801 Cat 6 patch lead,"5 m, U/UTP, RJ45 on both ends",,,page,,
+control,network lead Cat 6 0.5 m,standard,any,ISO/IEC 11801 Cat 6 patch lead,"0.5 m, U/UTP, RJ45 on both ends. Between two of our drives D4 the plugs are cut off",,,page,,
+control,network lead Cat 6 1.5 m,standard,any,ISO/IEC 11801 Cat 6 patch lead,"1.5 m, U/UTP, RJ45 on both ends",,,page,,
+control,network lead Cat 6 10 m,standard,any,ISO/IEC 11801 Cat 6 patch lead,"10 m, U/UTP, RJ45 on both ends",,,page,,
+control,UE306,catalogue,TP-Link,UE306,"USB 3.0 to 1 Gbit/s network, chip AX88179",,https://www.pbtech.com/au/product/NETTPL3061/TP-Link-UE306-USB-A-to-RJ45-Gigabit-Ethernet-Netwo,search,,
 control,cable tray 100 mm,standard,any,IEC 61537 cable tray,"perforated steel, 100 wide, 50 to 60 mm high, galvanised, 3 m lengths with joiners",,,page,,
 control,brush entry with comb,catalogue,icotek,51515,KEL-BES 24 brush plate for a cut-out of 112 x 36 mm,,https://www.icotek.com/en/products/brush-cable-pass-through/kel-bes,page,,sold in packs of 10
 control,spiral wrap 12 mm,catalogue,Altronics,H3812A,"spiral wrap, polyethylene, 9 mm inside, 12 mm outside, roll of 10 m",,https://www.altronics.com.au/p/h3812a-clear-12mm-cable-spiral-binding-10m,search,https://au.rs-online.com/web/p/cable-spiral-wrapping/2044427,quantity in metres

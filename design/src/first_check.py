@@ -12,6 +12,7 @@ import first_frame
 import first_make
 import first_order
 import first_plugs
+import first_ring
 import first_wire
 from first_make import trace
 from first_places import CELLS, H, Places, f, owner, table
@@ -522,6 +523,8 @@ RULES = (
     wired,
     counted,
     first_plugs.plugs,
+    first_ring.ring,
+    first_ring.modules,
     loads,
     frame,
     days,
@@ -694,6 +697,7 @@ def plant(P, X, B, build):
         ('a milling program by its file', lambda Y: put(Y, 'Making/parts.csv', dict(programs='001_zn.nc'), programs='.')),  # fmt: skip
         ('an axis of our own is lost', lambda Y: Y['Making/own_units.csv'].pop()),
         *first_plugs.faults(put, drop),
+        *first_ring.faults(put, drop),
     ]
     blind = []
     for name, fault in F:

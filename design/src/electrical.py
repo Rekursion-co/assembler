@@ -981,6 +981,22 @@ def main():
                 'power cabinet',
             ),
             (
+                'Network port at USB',
+                2,
+                'TP-Link',
+                'UE306',
+                'both ports of the line controller belong to the drives, so the network of the house hangs on this one. One is the spare',
+                'power cabinet',
+            ),
+            (
+                '24 to 12 V converter for the computers',
+                1,
+                'Mean Well',
+                'DDR-60G-12',
+                'the line controller and the computer of the cameras take 12 V',
+                'power cabinet',
+            ),
+            (
                 'Uninterruptible supply 24 V 10 A',
                 1,
                 'any',

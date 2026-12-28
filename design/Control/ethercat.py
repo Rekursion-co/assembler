@@ -24,6 +24,8 @@ RX, TX = (
 BOOT = (
     4.0  # s from power to the first try to set the line up, assumed. Drives that need longer are asked again every 2 s
 )
+SHORT = 400  # microseconds that the library waits for data from one side when the other one is open. With 2000 a round would last longer than CYCLE
+HOP = 1000  # ns from one drive to the next, assumed. It only sets how even the clocks of the drives run
 AGAIN = 2.0
 MAP = {0x1600: (0x60400010, 0x607A0020), 0x1A00: (0x60410010, 0x60640020, 0x603F0010, 0x60FD0020)}
 SPEED, TORQUE = 0x60FF0020, 0x60770010  # instead of the place, and behind the other four
@@ -406,11 +408,21 @@ class Chain:
 
     def _silent(s, i, R):
         """Why drive i does not answer. A person should not look for a fault in a sound drive."""
+        ring = getattr(s.master, 'ring', None)
         first = next(k for k in range(len(R) + 1) if all(r is None for r in R[k:]))
         if first == 0 and s.now - s.gap_at < 0.5:
             return f'lost from the bus: nothing came to the drives for about {1000 * s.gap:.0f} ms, so all of them let go. The computer or its network card stood still, not this drive'
+        if first == 0 and ring:
+            return f'lost from the bus, like all others: {ring.cable(0)}, and {ring.cable(len(R))} are both open, or the computer has lost its network cards'
         if first == 0:
             return 'lost from the bus, like all others: look at the first cable and at the network card'
+        if ring:
+            a, b = i, i
+            while a and R[a - 1] is None:
+                a -= 1
+            while b + 1 < len(R) and R[b + 1] is None:
+                b += 1
+            return 'lost from the bus. ' + ring.silent(a, b)
         if first < i:
             return f'lost from the bus. All drives from {next(filter(None, s.all[first])).partition(".")[0]} on are silent (place {first + 1} of the line): look there, it cuts off those behind it'
         return 'lost from the bus. It comes back when all machines are stopped'
@@ -547,7 +559,8 @@ class Soem:
     number: name of a drive -> its number. Without it, its place on this line, 1 for the first. make: name -> the drive that has to stand there, as far as somebody knows it.
     """
 
-    def __init__(s, card, units, facts=None, numbered=True, read_back=False, number=None, make=None):
+    def __init__(s, card, units, facts=None, numbered=True, read_back=False, number=None, make=None, back=None):
+        """back: the network card where the cable from the last drive comes back, see ring.py."""
         import pysoem as p
 
         s.p = p
@@ -557,7 +570,11 @@ class Soem:
         except AttributeError:
             pass  # before pysoem 1.1.10
         s.quiet = lambda: True
-        s.m.open(card)
+        if back and not numbered:
+            raise RuntimeError(
+                'with a second way to the drives each of them needs its number: a drive that comes back is known by it'
+            )
+        s.m.open(card, back) if back else s.m.open(card)
         s.units, s.facts, s.numbered = units, facts if facts is not None else listed(), numbered
         s.names = [name_of(u) for u in units]
         s.number = [(number or {}).get(n, i + 1) for i, n in enumerate(s.names)]
@@ -567,7 +584,20 @@ class Soem:
         s.lost = set()
         s.busy = None
         s.t = 0.0
+        s.w, s.seen = 0, 0.0  # the last working counter, and when the drives were asked for their state
+        s.ring = None
+        if back:
+            import ring
+
+            s.ring = ring.Ring(s.names, s._read, lambda: (ring.sight(card), ring.sight(back)), ring.labels(s.names))
         s.restart()
+
+    def _read(s, i, a, n):
+        """A register of drive i, or None."""
+        try:
+            return bytes(s.m.slaves[i]._fprd(a, n, SHORT))
+        except s.p.WkcError:
+            return None
 
     def _setup(s, i):
         x = s.m.slaves[i]
@@ -603,6 +633,13 @@ class Soem:
         n = s.m.config_init()
         s.n = n
         there = [int.from_bytes(x.eeprom_read(4)[:2], 'little') for x in s.m.slaves] if s.numbered and n > 0 else []
+        if n <= 0 and s.ring and any(s.ring.plugs()):
+            raise RuntimeError(
+                'no drive answers. The two network cables may be interchanged at the computer: '
+                + s.ring.cable(0)
+                + ', and '
+                + s.ring.cable(len(s.names))
+            )
         if n != len(s.units):
             raise RuntimeError(f'{max(n, 0)} drives answer, {len(s.units)} belong on the line' + s._differ(there))
         wrong = [(i, a) for i, a in enumerate(there) if a != s.number[i]]
@@ -623,6 +660,11 @@ class Soem:
             x.config_func = lambda pos, i=i: s._setup(i)
         s.m.config_map()
         s.m.config_dc()
+        if (
+            s.ring
+        ):  # the library measures the way to each drive wrongly when the data come from both sides, so write what it is about
+            [x._fpwr(0x0928, int(i * HOP).to_bytes(4, 'little')) for i, x in enumerate(s.m.slaves)]
+            s.ring.new()
         [x.dc_sync(True, int(CYCLE * 1e9)) for x in s.m.slaves]
         s.m.state_check(p.SAFEOP_STATE, 50000 * max(1, n))
         s.m.state = p.OP_STATE
@@ -655,18 +697,25 @@ class Soem:
         for x, b in zip(s.m.slaves, B):
             x.output = b
         s.m.send_processdata()
-        w = s.m.receive_processdata(2000)
+        w = s.m.receive_processdata(SHORT if s.ring and s.ring.one_sided() else 2000)
+        now, new, s.w = time.monotonic(), w != s.w, w
         if w <= 0:
+            if s.ring:
+                s.ring.ends = s.ring.plugs()
             return [None] * len(B), 0
         if w == 3 * len(B):
             s.lost = set()
-        else:  # the bytes of a drive that did not take part are old ones: find out which
+        elif new or now - s.seen > 0.1:
+            # the bytes of a drive that did not take part are old ones: find out which. That takes some ms
+            s.seen = now
             s.m.read_state()
             s.lost = {i for i, x in enumerate(s.m.slaves) if x.state != s.p.OP_STATE}
             if s.lost and not (s.busy and s.busy.is_alive()) and time.monotonic() - s.t > 1.0:
                 s.t = time.monotonic()
                 s.busy = threading.Thread(target=s._fetch, args=(sorted(s.lost),), daemon=True)
                 s.busy.start()
+        if s.ring:
+            s.ring.look(new)
         return [None if i in s.lost else bytes(x.input) for i, x in enumerate(s.m.slaves)], w
 
     def _fetch(s, L):

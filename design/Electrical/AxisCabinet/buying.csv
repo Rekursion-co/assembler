@@ -17,6 +17,7 @@ Lift,cable 4 x 0.5 mm2,cable 4 x 0.5 mm2,7.8,m,1.0,7.81,guess,"0.30 a metre and 
 Lift,cable 5 x 0.5 mm2,cable 5 x 0.5 mm2,3.9,m,1.18,4.54,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Lift,cable 6 x 0.75 mm2,cable 6 x 0.75 mm2,3.9,m,1.87,7.2,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Lift,cable 1 x 6 mm2,cable 1 x 6 mm2,9.5,m,2.4,22.7,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Lift,network lead 1.5 m,network lead Cat 6 1.5 m,1,pieces,2.4311,2.43,similar,"AUD 3.75 without tax. https://www.accesscomms.com.au/patch-cables/slim-cat6-u-utp-patch-cable-1-5m-blue/ read in a search result, seen 29 December 2026",
 Lift,energy chain 10 mm high inside,nylon chain 10 x 20 with two ends,1,pieces of 1 m,16.47,16.47,similar,"AUD 27.95 with 10 % tax for 1 m. https://www.roadtechmarine.com.au/nylon-drag-chain-10x20x1000mm/p/HP1362, read in a search result, seen 28 December 2026","Axis lift: 10 x 10 mm inside, bend 38 mm, 942 mm long"
 Lift,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.1,m,1.5,0.11,guess,"cut from sheet by the mill cell, holes for M4","2 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Lift,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
@@ -41,3 +42,4 @@ all,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",
 all,cable 4 x 0.5 mm2,cable 4 x 0.5 mm2,3.9,m,1.0,3.85,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 all,cable 3 x 2.5 mm2,cable 3 x 2.5 mm2,2.8,m,2.92,8.03,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 all,cable 1 x 10 mm2,cable 1 x 10 mm2,8.8,m,3.8,33.44,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+all,network lead 10 m,network lead Cat 6 10 m,1,pieces,15.0859,15.09,exact,AUD 23.27 without tax. https://core-electronics.com.au/cat6-10m-patch-cable-rj45.html seen 29 December 2026,

@@ -607,6 +607,7 @@ def real(m, card, port, line=False, ask=asking, save=True, **k):
     if not line:  # one adapter on the bench: the module of the safety input hangs on it too
         site['safety'] = dict(site['safety'], line=min(n))
         site['numbered'] = False
+        site['ethercat_back'] = ''  # one cable from the computer to the first drive on the bench
     chain, lines = run.real(site, T, D, None if line else [d for d in run_units(D)])
     b = run.Alive(cfg, T, chain, lines)
     run.safety_input(b, site['safety'])

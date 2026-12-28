@@ -454,7 +454,9 @@ class World:
             for n, h in c.get('heaters', {}).items():
                 s.ovens[m, '', str(h['sensors'][0][0])] = sim.Oven(m, n, lambda a, m=m: s.coil(m, a), h, c)
         rows = [
-            r for r in table if r['machine'] in cfg['machines'] and (r['module'] in bus.KNOWN or r['module'] == 'TC1')
+            r
+            for r in table
+            if r['machine'] in cfg['machines'] and (r['module'] in bus.KNOWN or r['module'] in ('TC1', 'LC3'))
         ]
         P = {}
         for r in rows:
