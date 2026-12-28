@@ -4,6 +4,7 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-29 | A second cable leads from the last drive of the line back to the computer. With one open cable the job is finished, and after 12 hours no new one starts | One pulled plug stopped all drives behind it. It costs about US$219 | The cable test on the real line shows a gap that stops a machine |
 | 2026-12-29 | Long blanks lie on 20 strips with grooves on the bed of the long mill. Blocks with two jaws press them from the side, fingers hold thin plates from above. The plan names strip and groove for each clamp | The plan used to count clamps without a place for them. The jaws and grooves are those of the pallets of the mill cell, so there is one kind of spare part | Trial P16 pulls a blank loose |
 | 2026-12-29 | 57 pieces that no clamp holds on our mills are milled on the used mill or by a shop | They are small pads and slim thin plates. A clamp of their own would cost more than the work | A line has no used mill and needs them often |
 | 2026-12-29 | The long mill stands right of the line with its doors towards it, the axis cabinet right of the tray lift | The hall grows from 11.3 to 13.8 m and not in depth. Pallets of the mill cell have a short way. Left of the lift a hood of the guard is in the way | A real hall has another shape |
