@@ -1790,8 +1790,8 @@ fn lift() -> Vec<Fault> {
     plant("a screw with two starts", process, value("pitch_mm", 2.0), "lifting.climb");
     plant("a nut of tin", process, value("bronze_MPa", 0.1), "lifting.nut");
     plant("a lift that runs twice as fast", axes, every(times("speed", 2.0)), "lifting.whip");
-    plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -15.0), "lifting.catch");
-    plant("a door that reaches 700 mm higher", shapes, body("door", "add", "z1", 700.0), "lifting.reach_in");
+    plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -14.0), "lifting.catch");
+    plant("a door that reaches 800 mm higher", shapes, body("door", "add", "z1", 800.0), "lifting.reach_in");
     plant("a tray for two people", places, every(more("most_kg", 6.0)), "lifting.hand");
     plant("four people lean on it", process, value("lean_N", 4.0), "lifting.stand");
     plant(

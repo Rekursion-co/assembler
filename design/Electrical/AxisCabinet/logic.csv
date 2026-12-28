@@ -1,0 +1,2 @@
+name,block,inputs,value,unit,meaning
+ES,E-STOP,A10:17 A10:18,3,ms filter,no stop button of a cell pressed

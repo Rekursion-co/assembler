@@ -1,52 +1,133 @@
 part,by,how
+Axis lift foot,floor,four anchors M10
 Axis lift mast,Axis lift foot,welded all round
-Axis lift anchor,floor,set in the slab
-Axis lift anchor 2,floor,set in the slab
-Axis lift anchor 3,floor,set in the slab
-Axis lift anchor 4,floor,set in the slab
-Axis lift foot,Axis lift anchor 4,nuts of the anchors
-Axis lift shoe,Axis lift slide left,sunk pins and glue
-Axis lift shoe,Axis lift mast,slides on it
-Axis lift shoe 2,Axis lift slide left,sunk pins and glue
-Axis lift shoe 2,Axis lift mast,slides on it
-Axis lift shoe 3,Axis lift slide right,sunk pins and glue
-Axis lift shoe 3,Axis lift mast,slides on it
-Axis lift shoe 4,Axis lift slide right,sunk pins and glue
-Axis lift shoe 4,Axis lift mast,slides on it
-Axis lift shoe 5,Axis lift slide front,sunk pins and glue
-Axis lift shoe 6,Axis lift slide back,sunk pins and glue
-Axis lift shoe 7,Axis lift slide front,sunk pins and glue
-Axis lift shoe 8,Axis lift slide back,sunk pins and glue
-Axis lift beam,Axis lift slide front,"welded, then the strips are milled level"
-Axis lift arm,Axis lift beam,welded
-Axis lift strip,Axis lift arm,screws from below
-Axis lift strip 2,Axis lift arm,screws from below
-Axis lift arm 2,Axis lift beam,welded
-Axis lift arm 3,Axis lift beam,welded
-Axis lift arm 4,Axis lift beam,welded
-Axis lift side guide,Axis lift arm 4,welded to the ends of the arms
-Axis lift side guide 2,Axis lift arm 4,screwed on the arms
-Axis lift ball stop,Axis lift arm 4,two screws from below
-Axis lift head,Axis lift mast,welded
-Axis lift head bearing,Axis lift head block,pressed in
-Axis lift head bearing 2,Axis lift head block,pressed in
-Axis lift screw,Axis lift head bearing 2,nut on the turned end
+Axis lift head,Axis lift mast,welded all round
 Axis lift motor bracket,Axis lift mast,welded
-Axis lift motor,Axis lift motor bracket,four M5
-Axis lift coupling,Axis lift motor,"clamped on the shaft, turned end 12 mm of the screw in the other half"
-Axis lift nut,Axis lift nut housing,"rests on a shoulder ring, a pin keeps it from turning"
-Axis lift catch nut,Axis lift nut housing,pin in a slot
-Axis lift gap switch,Axis lift nut housing,two M3
-Axis lift low switch,Axis lift mast,bracket
-Axis lift post,floor,foot plate with one anchor
-Axis lift post 2,floor,foot plate with one anchor
-Axis lift post 3,floor,foot plate with one anchor
-Axis lift post 4,floor,foot plate with one anchor
-Axis lift wall out,Axis lift post 3,M6 rivet nuts every 250 mm
-Axis lift wall left,Axis lift post,M6 rivet nuts every 250 mm
-Axis lift wall right,Axis lift post,M6 rivet nuts every 250 mm
-Axis lift roof,Axis lift post,M6 rivet nuts every 250 mm
-Axis lift wall in,Axis lift post,rivets
-Axis lift door,Axis lift post 3,"hinge below, opens down to a table for the tray"
-Axis lift door lock,Axis lift post 4,two M5
-Axis lift control box,Axis lift post 4,two M5
+Axis lift home bracket,Axis lift mast,welded
+Axis lift home,Axis lift home bracket,"stands in a slot of 8.4 in the sheet, its own two nuts, 13 across flats, hold it there"
+Axis lift shoe,Axis lift slide left,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 2,Axis lift slide left,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 3,Axis lift slide right,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 4,Axis lift slide right,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 5,Axis lift slide front,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 6,Axis lift slide back,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 7,Axis lift slide front,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift shoe 8,Axis lift slide back,"lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast"
+Axis lift beam,Axis lift slide front,welded
+Axis lift arm,Axis lift beam,welded
+Axis lift strip nut,Axis lift arm,squeezed into its hole of 7 mm
+Axis lift shim,Axis lift strip,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift strip nut 2,Axis lift arm,squeezed into its hole of 7 mm
+Axis lift shim 2,Axis lift strip 2,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift arm 2,Axis lift beam,welded
+Axis lift strip nut 3,Axis lift arm 2,squeezed into its hole of 7 mm
+Axis lift shim 3,Axis lift strip,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift strip nut 4,Axis lift arm 2,squeezed into its hole of 7 mm
+Axis lift shim 4,Axis lift strip 2,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift arm 3,Axis lift beam,welded
+Axis lift strip nut 5,Axis lift arm 3,squeezed into its hole of 7 mm
+Axis lift shim 5,Axis lift strip,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift strip nut 6,Axis lift arm 3,squeezed into its hole of 7 mm
+Axis lift shim 6,Axis lift strip 2,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift arm 4,Axis lift beam,welded
+Axis lift strip nut 7,Axis lift arm 4,squeezed into its hole of 7 mm
+Axis lift shim 7,Axis lift strip,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift strip nut 8,Axis lift arm 4,squeezed into its hole of 7 mm
+Axis lift shim 8,Axis lift strip 2,one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell
+Axis lift side guide,Axis lift arm,welded
+Axis lift side guide,Axis lift arm 2,welded
+Axis lift side guide,Axis lift arm 3,welded
+Axis lift side guide,Axis lift arm 4,welded
+Axis lift side guide 2,Axis lift arm,welded
+Axis lift side guide 2,Axis lift arm 2,welded
+Axis lift side guide 2,Axis lift arm 3,welded
+Axis lift side guide 2,Axis lift arm 4,welded
+Axis lift ball stop,Axis lift arm 4,welded
+Axis lift ball,Axis lift ball stop,"turned into the thread M6 until the ball stands 1 mm above the strips, thread lock of low strength"
+Axis lift tray sensor,Axis lift ball stop,"turned into the thread M8 x 1, 1.5 mm under the tray, its nut holds it"
+Axis lift head bearing,Axis lift head block,"pressed in, the pair back to back"
+Axis lift head bearing 2,Axis lift head block,"pressed in, the pair back to back"
+Axis lift bearing ring,Axis lift head block,snaps into its groove
+Axis lift screw,Axis lift head bearing,the nut above pulls its shoulder against them
+Axis lift screw,Axis lift head bearing 2,the nut above pulls its shoulder against them
+Axis lift screw nut,Axis lift screw,"turned on its thread M12 x 1 until the pair has no play, its ring locks it"
+Axis lift coupling,Axis lift motor,clamped on the shaft
+Axis lift screw,Axis lift coupling,clamped on the shaft
+Axis lift nut,Axis lift nut housing,"stands in a slot 24.2 wide with 0.1 mm play, the step above it rests on the nut"
+Axis lift nut,Axis lift screw,runs on its thread M16
+Axis lift catch nut,Axis lift nut housing,stands in the same slot with 0.1 mm play and cannot turn
+Axis lift catch nut,Axis lift screw,runs on its thread M16
+Axis lift gap switch,Axis lift nut housing,"turned into the thread M8 x 1 until 1 mm is left to the catch nut, its nut holds it"
+Axis lift post,Axis lift post foot,welded all round
+Axis lift post foot,floor,one anchor M10
+Axis lift post 2,Axis lift post foot 2,welded all round
+Axis lift post foot 2,floor,one anchor M10
+Axis lift post 3,Axis lift post foot 3,welded all round
+Axis lift post foot 3,floor,one anchor M10
+Axis lift post 4,Axis lift post foot 4,welded all round
+Axis lift post foot 4,floor,one anchor M10
+Axis lift rail,Axis lift post,welded all round
+Axis lift rail,Axis lift post 3,welded all round
+Axis lift rail 2,Axis lift post 2,welded all round
+Axis lift rail 2,Axis lift post 4,welded all round
+Axis lift rail 3,Axis lift post 3,welded all round
+Axis lift rail 3,Axis lift post 4,welded all round
+Axis lift rail 4,Axis lift post 3,welded all round
+Axis lift rail 4,Axis lift post 4,welded all round
+Axis lift rail 5,Axis lift post 3,welded all round
+Axis lift rail 5,Axis lift post 4,welded all round
+Axis lift rail 6,Axis lift rail 4,welded all round
+Axis lift rail 6,Axis lift rail 5,welded all round
+Axis lift head nut,Axis lift rail 2,squeezed into its hole of 9 mm
+Axis lift head nut 2,Axis lift rail 2,squeezed into its hole of 9 mm
+Axis lift wall nut,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 2,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 3,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 4,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 5,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 6,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 7,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 8,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 9,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 10,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 11,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 12,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 13,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 14,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 15,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 16,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 17,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 18,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 19,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 20,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 21,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 22,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 23,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 24,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 25,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 26,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 27,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 28,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 29,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 30,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 31,Axis lift post,squeezed into its hole of 9 mm
+Axis lift wall nut 32,Axis lift post 2,squeezed into its hole of 9 mm
+Axis lift wall nut 33,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 34,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 35,Axis lift post 3,squeezed into its hole of 9 mm
+Axis lift wall nut 36,Axis lift post 4,squeezed into its hole of 9 mm
+Axis lift wall nut 37,Axis lift rail,squeezed into its hole of 9 mm
+Axis lift wall nut 38,Axis lift rail 2,squeezed into its hole of 9 mm
+Axis lift wall nut 39,Axis lift rail,squeezed into its hole of 9 mm
+Axis lift wall nut 40,Axis lift rail 2,squeezed into its hole of 9 mm
+Axis lift wall nut 41,Axis lift rail 3,squeezed into its hole of 9 mm
+Axis lift wall rivets,Axis lift wall in,closed in its holes
+Axis lift wall in,Axis lift post,4 blind rivets 3.2 x 8
+Axis lift wall rivets 2,Axis lift wall in,closed in its holes
+Axis lift wall in,Axis lift post 2,4 blind rivets 3.2 x 8
+Axis lift post,floor,"on the guard of the line: one screw M6 x 40 through the post into the thread M6 of a rivet nut in the top tube of the guard, washers in the gap"
+Axis lift post 2,floor,"on the guard of the line: one screw M6 x 40 through the post into the thread M6 of a rivet nut in the top tube of the guard, washers in the gap"
+Axis lift door hinge leaf,Axis lift door hinge,turns on the wire of the hinge
+Axis lift door lock plate,Axis lift rail 6,welded
+Axis lift door lock key pin,Axis lift door handle,pressed in
+Axis lift door lock key pin 2,Axis lift door handle,pressed in

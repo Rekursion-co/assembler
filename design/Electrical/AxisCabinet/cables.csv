@@ -1,0 +1,4 @@
+cable,from,to,cores,mm2,length_m,screen,use
+W feed,mains plug,Mains switch,3,2.5,4.9,,feed of the axis cabinet from a socket of its own
+WPE axis cabinet,power PE,PEC,1,10,9.6,,earth of the axis cabinet
+WS Lift,XA,Lift Stop button,4,0.5,3.3,,"stop buttons, chain A"

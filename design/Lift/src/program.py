@@ -29,8 +29,10 @@ def one(r):
     n, p, long, up = r['place'], place(r), float(r['tray_long_mm']), float(r['tray_up_mm'])
     rows, step = [], lambda what, to='', piece='', act='', by='', station='shaft': rows.append(dict(motor=n, step=len(rows) + 1, station=station, what=what, to=to, act=act, piece=piece, by=by))  # noqa: E731  # fmt: skip
     step('waits at the bottom', f'{n}=0')
-    step('a person puts the tray on the strips and shuts the door', piece='tray', act='make', by='0 0 0')
-    step('a person puts the tray on the strips and shuts the door', piece='tray', act='put', by=n)
+    step('a person opens the door', f'{n} door=-110')
+    step('a person puts the tray on the strips', piece='tray', act='make', by='0 0 0')
+    step('a person puts the tray on the strips', piece='tray', act='put', by=n)
+    step('a person shuts the door', f'{n} door=0')
     step('goes up', f'{n}={up - LOW:g}')
     step('the cell pulls the tray in', piece='tray', act='put', by='base')
     step('the cell pulls the tray in', piece='tray', act='gone')
@@ -38,6 +40,10 @@ def one(r):
     step('the cell pushes the tray out', piece='tray at the top', act='make', by='0 0 0')
     step('the cell pushes the tray out', piece='tray at the top', act='put', by=n)
     step('comes down', f'{n}=0')
+    step('a person opens the door', f'{n} door=-110')
+    step('a person takes the tray', piece='tray at the top', act='put', by='base')
+    step('a person takes the tray', piece='tray at the top', act='gone')
+    step('a person shuts the door', f'{n} door=0')
     size = [
         dict(
             motor=n, piece=q, shape='bodies', bodies=tray(p, long, float(r['tray_high_mm']), z), kg=float(r['most_kg'])

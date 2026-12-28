@@ -1,0 +1,68 @@
+cabinet,device,kind,x,y,width,height,depth
+axis cabinet,XP,breaker 1P+N,30,1060,18,85,70
+axis cabinet,FB00,breaker 1P+N,48,1060,18,85,70
+axis cabinet,R0,residual current breaker,66,1060,36,85,70
+axis cabinet,FB60,breaker 1P+N,102,1060,18,85,70
+axis cabinet,R6,residual current breaker,120,1060,36,85,70
+axis cabinet,FB61,breaker 1P+N,156,1060,18,85,70
+axis cabinet,FB62,breaker 1P+N,174,1060,18,85,70
+axis cabinet,FB63,breaker 1P+N,192,1060,18,85,70
+axis cabinet,K61,LC1D09BD,30,928,45,77,95
+axis cabinet,K62,LC1D09BD,80,928,45,77,95
+axis cabinet,A10,MOSAIC M1S,30,769,22.5,99,115
+axis cabinet,K63,relay 4 changeover,210,1060,27,80,80
+axis cabinet,K64,relay 4 changeover,242,1060,27,80,80
+axis cabinet,K65,relay 4 changeover,274,1060,27,80,80
+axis cabinet,G0,NDR-240,30,553.8,63,125.2,113.5
+axis cabinet,Lift U1,CL57E-4A,98,543.8,39,148,94
+axis cabinet,Lift G1,NDR-120,142,553.8,40,125.2,113.5
+axis cabinet,Lift G2,NDR-120,187,553.8,40,125.2,113.5
+axis cabinet,F0:1,fuse terminal,30,144,8.2,62,57
+axis cabinet,F0:2,fuse terminal,38.2,144,8.2,62,57
+axis cabinet,F0:3,fuse terminal,46.4,144,8.2,62,57
+axis cabinet,Lift F1:1,fuse terminal,54.6,144,8.2,62,57
+axis cabinet,Lift F1:2,fuse terminal,62.8,144,8.2,62,57
+axis cabinet,Lift F2:1,fuse terminal,71.0,144,8.2,62,57
+axis cabinet,Lift F3:1,fuse terminal,79.2,144,8.2,62,57
+axis cabinet,Lift F3:zero 1,terminal,87.4,144,5.2,45,45
+axis cabinet,Lift X1C:1,terminal,92.6,144,5.2,45,45
+axis cabinet,Lift X1C:2,terminal,97.8,144,5.2,45,45
+axis cabinet,Lift XbrakesC:1,terminal,103.0,144,5.2,45,45
+axis cabinet,Lift XbrakesC:2,terminal,108.2,144,5.2,45,45
+axis cabinet,Lift XmodulesC:1,terminal,113.4,144,5.2,45,45
+axis cabinet,Lift XsensorsC:1,terminal,118.6,144,5.2,45,45
+axis cabinet,Lift XsensorsC:2,terminal,123.8,144,5.2,45,45
+axis cabinet,Lift XsensorsC:3,terminal,129.0,144,5.2,45,45
+axis cabinet,X0C:1,terminal,134.2,144,5.2,45,45
+axis cabinet,X0C:2,terminal,139.4,144,5.2,45,45
+axis cabinet,X0C:3,terminal,144.6,144,5.2,45,45
+axis cabinet,X0C:4,terminal,149.8,144,5.2,45,45
+axis cabinet,X0C:5,terminal,155.0,144,5.2,45,45
+axis cabinet,X0C:6,terminal,160.2,144,5.2,45,45
+axis cabinet,X0C:7,terminal,165.4,144,5.2,45,45
+axis cabinet,X0C:8,terminal,170.6,144,5.2,45,45
+axis cabinet,X0C:9,terminal,175.8,144,5.2,45,45
+axis cabinet,X0C:10,terminal,181.0,144,5.2,45,45
+axis cabinet,XA:1,terminal,186.2,144,5.2,45,45
+axis cabinet,XA:2,terminal,191.4,144,5.2,45,45
+axis cabinet,XA:3,terminal,196.6,144,5.2,45,45
+axis cabinet,XA:4,terminal,201.8,144,5.2,45,45
+axis cabinet,XA:5,terminal,207.0,144,5.2,45,45
+axis cabinet,XA:6,terminal,212.2,144,5.2,45,45
+axis cabinet,XA:7,terminal,217.4,144,5.2,45,45
+axis cabinet,XA:8,terminal,222.6,144,5.2,45,45
+axis cabinet,XA:9,terminal,227.8,144,5.2,45,45
+axis cabinet,XA:10,terminal,233.0,144,5.2,45,45
+axis cabinet,XA:11,terminal,238.2,144,5.2,45,45
+axis cabinet,XA:12,terminal,243.4,144,5.2,45,45
+axis cabinet,XA:13,terminal,248.6,144,5.2,45,45
+axis cabinet,XA:14,terminal,253.8,144,5.2,45,45
+axis cabinet,XA:15,terminal,259.0,144,5.2,45,45
+axis cabinet,XA:16,terminal,264.2,144,5.2,45,45
+axis cabinet,XA:17,terminal,269.4,144,5.2,45,45
+axis cabinet,XA:18,terminal,274.6,144,5.2,45,45
+axis cabinet,XA:19,terminal,279.8,144,5.2,45,45
+axis cabinet,XA:20,terminal,285.0,144,5.2,45,45
+"axis cabinet, left wall",Lift G3,UHP-500-48,30,907,81,233,31
+"axis cabinet, left wall",Lift M1,module,116,902,71,91,60
+"axis cabinet, left wall",Lift KB,relay board 4,30,777,75,90,60

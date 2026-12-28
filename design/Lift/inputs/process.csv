@@ -14,4 +14,4 @@ trips_a_day,16,,"two trays an hour in one shift. Assumed,  more than the axis ce
 screw_mm,16,mm,threaded rod
 pitch_mm,2,mm,"threaded rod, one start"
 set_aside_usd,500,USD,what the price of the axis cell may count for its lift
-tie_N_per_m,200000,N/m,"two angles from the mast through the guard to the frame of the line at 1.9 m. Guess, taken low"
+tie_N_per_m,200000,N/m,"at the head of the mast: its plate on the frame of the shaft, and that on four anchors, on its plywood and on two screws in the guard. Guess, taken low"
