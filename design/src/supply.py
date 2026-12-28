@@ -21,6 +21,7 @@ FULL = 0.8  # a supply is planned for this share of its power
 GROUP_W = SUPPLY_W * FULL / TOGETHER  # motors on one supply
 LEAK_SUPPLY, LEAK_SERVO = 2.0, 3.5  # mA. Supply: data sheet NDR-480 at 240 V. Servo drive: assumption, to be measured
 RCD_MA, RCD_SHARE = 30.0, 0.35  # normal leakage stays below this share, or the device trips for nothing
+RCD_MOST = 5  # circuits behind one device, docs/decisions.md
 FUSES = (
     1.0,
     2.0,
@@ -250,11 +251,11 @@ def plan(motors, rails, area):
         while left:
             n += 1
             p = min(phase, key=phase.get)
-            leak = 0.0
+            leak, many = 0.0, 0
             for c in list(left):
-                if leak and leak + c['leakage_mA'] > RCD_MA * RCD_SHARE:
+                if leak and leak + c['leakage_mA'] > RCD_MA * RCD_SHARE or many == RCD_MOST:
                     continue
-                leak += c['leakage_mA']
+                leak, many = leak + c['leakage_mA'], many + 1
                 phase[p] += c['input_A']
                 c.update(phase=p, residual_device=f'R{n}')
                 left.remove(c)

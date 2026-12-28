@@ -104,8 +104,8 @@ N01:Belt back strand# | HTD5M-25 | same | | The other run of the same belt
 N01:Mast rail# | HGR15 rail 2100 mm | direct | |
 N01:Lift carriages# | HGH15CA x2 | direct | |
 N01:Floor rail # | HGR-25-R1260-C x1 @1210x23x5.5 | direct | | Cut to 1210 mm. The size given is the part that shows below the carriages
-N01:Travel rack | SRFD2-1000HJ | direct | |
-N01:Travel pinion | SSG2-25E20 @20x54x54 | direct | 2 | On a 20 mm stub shaft made here, clamped on the gearbox shaft and carried by a 6004 bearing in the truck
+N01:Travel rack | CALP-2.0-1000 | direct | | Teeth ground, 45 to 55 HRC. The maker names no class of exactness. Eight through holes 7 mm, counterbored
+N01:Travel pinion | CCLU-C2-E-2.0-25-B20-B-P20 @20x54x54 | direct | 2 | Keyway and set screw. On a 20 mm stub shaft made here, clamped on the gearbox shaft and carried by a 6004 bearing in a plate under the truck
 M10 | MGN-12-H-Z1-H-M | in | 1 |
 A-Regrip-cradle:Runner# | MGNR-12-R0570-H-M + MGN-12-H-Z1-H-M x2 | in | 1 |
 S-Service-cassette:LGuide | MGNR-12-R0570-H-M + MGN-12-H-Z1-H-M x2 | in | 1 | Rail with its two carriages

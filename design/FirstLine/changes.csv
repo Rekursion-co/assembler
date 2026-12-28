@@ -31,6 +31,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d5,-34,-64.94,-88.84,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d8,-14,-21.56,-29.49,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, N05, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CCLD-S1W-DF-1.0-20-B10-B10,-3,-6.72,-9.19,"only for N05, N06"
+"19 places wait whose job a cell does, or that nothing uses",order,CCLU-C2-C-1.0-20-B8-B-P8,-2,-11.35,-15.53,"only for H-Datum-fixture, N15"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-141,-5,-1.80,-2.46,"only for E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-144,-5,-1.80,-2.46,"only for C-Forge-verification, C-Offline-controls, N06"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-156,-7,-2.52,-3.45,"only for C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, S-Service-cassette"
@@ -52,7 +53,6 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F5,-4,-286.24,-391.58,"only for A-Regrip-cradle, E-Winder, H-Finishing"
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-500-A1-F0,-1,-81.52,-111.52,only for C-Offline-controls
 "19 places wait whose job a cell does, or that nothing uses",order,SR1-500,-0.78,-44.30,-60.60,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,SSG1-20,-2,-126.20,-172.64,"only for H-Datum-fixture, N15"
 "19 places wait whose job a cell does, or that nothing uses",order,1266240,-7,-122.53,-167.62,"only for C-Offline-controls, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,K0818.122,-1,-25.85,-35.36,only for H-Datum-fixture
 "19 places wait whose job a cell does, or that nothing uses",order,ILD1220-10,-3,-1506.71,-2061.18,only for E-Metrology
@@ -143,12 +143,12 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2B1-M17,-1,-134.42,-183.88,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",control,CS-3MB,-2,-27.62,-37.78,"only for A-Regrip-cradle, N15"
 "19 places wait whose job a cell does, or that nothing uses",control,A6-5M,-1,-16.24,-22.22,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",control,CS-5M,-14,-156.94,-214.69,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-5M,-15,-168.15,-230.03,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,CS-5MB,-12,-220.08,-301.08,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, H-Mill-drill, N15, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",control,CS-10M,-19,-217.46,-297.48,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N20, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-10M,-18,-206.01,-281.82,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,A6-10MB,-1,-27.62,-37.79,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-10,-145.41,-198.92,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-7,-795.13,-1087.74,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, H-Mill-drill, N05 N06, N06, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-7,-795.13,-1087.74,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,PR08-2DP,-1,-21.87,-29.92,only for E-Winder
 "19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-55,-119.73,-163.79,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,"USB cable 3 m, thin",-11,-33.61,-45.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
@@ -1060,8 +1060,8 @@ Rail boards R1,own boards,rail board R1-MV,9,279.81,382.78,
 Rail boards R1,own boards,rail board R1-N,9,170.10,232.70,
 Rail boards R1,own boards,crimped terminals and plugs for the boards R1,0.612,32.74,44.80,
 Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boards R1",1,89.00,121.75,
-"Step drives D4 where no axis can fall, 18 of 41",control,CL57E-4A,-18,-2044.62,-2797.04,"our own drive D4: D1-05, D1-09, D1-13, D1-15, D1-17, D1-18, D1-21, D2-07, D2-12, D2-13, D2-14, D2-16, D2-17, D2-21, D2-25, D2-26, D2-27, D2-28"
-"Step drives D4 where no axis can fall, 18 of 41",own boards,step drive D4,19,799.01,1093.04,
+"Step drives D4 where no axis can fall, 17 of 41",control,CL57E-4A,-17,-1931.03,-2641.65,"our own drive D4: D1-05, D1-06, D1-11, D1-14, D1-16, D1-18, D1-19, D1-22, D2-07, D2-15, D2-16, D2-17, D2-20, D2-24, D2-25, D2-26, D2-27"
+"Step drives D4 where no axis can fall, 17 of 41",own boards,step drive D4,18,756.96,1035.51,
 "Our own sensors, and N22 that calibrates them",order,HG-C1030-P,-3,-754.08,-1031.58,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
@@ -1109,8 +1109,8 @@ Bought lead screws with our own cast nuts take the place of nine long ball screw
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,goBILDA 3501,6,90.00,123.12,
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,10 x 10 ball screw to drawing,-3,-450.00,-615.60,"the same screw, with blocks for 8 mm in place of 10 mm. N04/Y3 keeps its ball screw, because its nut would wear out too soon"
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,goBILDA 3501,3,45.00,61.56,
-Wires of the motor brakes from the reel,control,CS-5MB,-37,-678.59,-928.32,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre
-Wires of the motor brakes from the reel,control,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,37,472.12,645.86,
+Wires of the motor brakes from the reel,control,CS-5MB,-38,-696.94,-953.41,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre
+Wires of the motor brakes from the reel,control,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,38,484.88,663.32,
 Wires of the motor brakes from the reel,control,CS-3MB,-2,-27.62,-37.78,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre
 Wires of the motor brakes from the reel,control,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,2,20.92,28.62,
 "Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",control,NDR-480-48,-3,-305.83,-418.38,left out until the second line
@@ -1120,10 +1120,6 @@ The same safety controller and a smaller mains filter,central,Safety controller 
 The same safety controller and a smaller mains filter,central,the same ReeR MOSAIC M1S for EUR 337.04 at TME,1,421.66,576.83,
 The same safety controller and a smaller mains filter,control,EMC filter 50 A,-1,-486.18,-665.09,"Schaffner FN3280H-36-33, 36 A"
 The same safety controller and a smaller mains filter,control,Schaffner FN3280H-36-33,1,305.44,417.84,
-The same gears and rack from a catalogue that costs less,order,SSG1-20,-8,-504.80,-690.57,"JLCMC CCLU-C2-C-1.0-20-B8-B-P8, module 1, 20 teeth, C45, teeth hardened to 50 to 60 HRC and ground, bore 8H7"
-The same gears and rack from a catalogue that costs less,order,JLCMC CCLU-C2-C-1.0-20-B8-B-P8,8,45.42,62.13,
-The same gears and rack from a catalogue that costs less,order,SRFD2-1000HJ,-1,-374.40,-512.18,"JLCMC CALP-2.0-1000, module 2, 160 teeth, 1,005.28 mm, ground, 45 to 55 HRC"
-The same gears and rack from a catalogue that costs less,order,JLCMC CALP-2.0-1000,1,22.02,30.12,
 Twelve load cells that no program reads,order,FX293X-100A-0050-L,-9,-184.05,-251.78,"left out, the drawn block stays without a cell"
 Twelve load cells that no program reads,order,FX293X-100A-0200-L,-1,-32.00,-43.78,"left out, the drawn block stays without a cell"
 Twelve load cells that no program reads,order,DYHW-108-H3.5-20kg,-2,-247.62,-338.74,"left out, the drawn block stays without a cell"
@@ -1221,12 +1217,13 @@ correction: terminals of the rails that wait taken away twice,central,"Rails, du
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,LED-BAR-28,-6,-35.01,-47.89,"only for C-Offline-controls, C-Receiver-adapter, E-Distribution, N05, S-Dry-exchange, S-Service-cassette"
 correction: control parts counted again for the circuits of the first line,control,"USB hub 7 ports, 12 V",-3,-95.48,-130.61,supply.py gives 4 for the places that work
 correction: control parts counted again for the circuits of the first line,control,USB active extension 5 m,-3,-30.17,-41.27,supply.py gives 4 for the places that work
+correction: control parts counted again for the circuits of the first line,control,NDR-480-48,1,101.94,139.46,"supply.py gives 7 for the places that work: one for each motor group, see circuits.csv"
 correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-1,-141.33,-193.34,"supply.py gives 2 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
-correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-3,-26.67,-36.48,supply.py gives 6 for the places that work: one for each motor group
-correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-3,-17.27,-23.63,supply.py gives 15 for the places that work: one before each supply and one for the oven fan
+correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-2,-17.78,-24.32,supply.py gives 7 for the places that work: one for each motor group
+correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,supply.py gives 16 for the places that work: one before each supply and one for the oven fan
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-55,-14.39,-19.69,supply.py gives 65 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-9,-3.08,-4.21,supply.py gives 15 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-5,-1.71,-2.34,supply.py gives 18 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-4,-1.37,-1.87,supply.py gives 20 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 5 A,-1,-0.34,-0.47,supply.py gives 11 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 7.5 A,-2,-0.74,-1.01,supply.py gives 6 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-19,-13.88,-18.98,"supply.py gives 73 for the places that work: metres, 10 % spare, 31 runs"
@@ -1244,7 +1241,7 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,signal cable 4 x 0.25 mm2,-4,-1.26,-1.73,"supply.py gives 10 for the places that work: metres, 10 % spare, 9 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 5 x 0.25 mm2,-15,-13.46,-18.41,"supply.py gives 46 for the places that work: metres, 10 % spare, 35 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 6 x 0.25 mm2,-4,-10.22,-13.98,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-17,-31.65,-43.30,"supply.py gives 52 for the places that work: metres, 10 % spare"
+correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-11,-20.48,-28.02,"supply.py gives 58 for the places that work: metres, 10 % spare"
 correction: control parts counted again for the circuits of the first line,control,control cable 4 x 0.22 mm2,-400,-79.08,-108.18,"supply.py gives 900 for the places that work: metres in rolls of 100 m, 123 runs beside the motor cables and 22 runs of the safety circuit"
 correction: control parts counted again for the circuits of the first line,control,earth wire 6 mm2,0.32,0.38,0.52,"supply.py gives 325 for the places that work: metres, every machine frame, rail and cabinet to the main earth bar"
 correction: control parts counted again for the circuits of the first line,control,earth bar 24 screws,-1,-11.63,-15.91,"supply.py gives 9 for the places that work: two in each cabinet, 3 on the frame, see Electrical/Cabinets/earth.csv"
@@ -1383,7 +1380,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-3,-0.01,-0.01,"only for E-Conversion, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,band clamp 12 mm,-3,-14.82,-20.27,"only for N06, N15"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.7,-160.95,-220.18,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-24.06,-32.92,58 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-21.99,-30.08,53 rail terminals fewer in the cabinets
 "correction: whole bars, whole pieces",order,MGNR-09-R1200-H-M,0.46,7.06,9.66,whole pieces
 "correction: whole bars, whole pieces",order,SR1-500,0.78,44.30,60.60,whole pieces
 "correction: whole bars, whole pieces",order,EX-19B-PN,0.5,12.97,17.74,whole pieces
@@ -1519,10 +1516,13 @@ correction: every line in cents: the price list has whole dollars,order,BSHD-C7-
 correction: every line in cents: the price list has whole dollars,order,BSHD-C7-8-2-L136,0,0.33,0.45,cents
 correction: every line in cents: the price list has whole dollars,order,CALB-C2-JQ-1.0-500-GA,0,-0.01,-0.01,cents
 correction: every line in cents: the price list has whole dollars,order,CALB-C2-JQ-1.0-1000-GA,0,-0.36,-0.49,cents
+correction: every line in cents: the price list has whole dollars,order,CALP-2.0-1000,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,order,CBTH-AH1-S3M100-20-d5,0,0.17,0.23,cents
 correction: every line in cents: the price list has whole dollars,order,CBTH-AH1-S3M100-20-d6,0,-0.36,-0.49,cents
 correction: every line in cents: the price list has whole dollars,order,CBTH-AH1-S3M100-20-d8,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,order,CCLD-S1W-DF-1.0-20-B10-B10,0,-0.12,-0.16,cents
+correction: every line in cents: the price list has whole dollars,order,CCLU-C2-C-1.0-20-B8-B-P8,0,-0.23,-0.31,cents
+correction: every line in cents: the price list has whole dollars,order,CCLU-C2-E-2.0-25-B20-B-P20,0,0.20,0.27,cents
 correction: every line in cents: the price list has whole dollars,order,CDTC-P1-S3M-100-141,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,order,CDTC-P1-S3M-100-144,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,order,CDTC-P1-S3M-100-150,0,-0.28,-0.38,cents
@@ -1557,8 +1557,6 @@ correction: every line in cents: the price list has whole dollars,order,JKK60-5-
 correction: every line in cents: the price list has whole dollars,order,JKK60-5-C-500-A1-F0,0,-0.48,-0.66,cents
 correction: every line in cents: the price list has whole dollars,order,JKK60-5-C-500-A1-F5,0,-0.48,-0.66,cents
 correction: every line in cents: the price list has whole dollars,order,SR1-500,0,-0.21,-0.29,cents
-correction: every line in cents: the price list has whole dollars,order,SRFD2-1000HJ,0,0.40,0.55,cents
-correction: every line in cents: the price list has whole dollars,order,SSG2-25E20,0,0.19,0.26,cents
 correction: every line in cents: the price list has whole dollars,order,A1 wire 0.81 mm,0,-0.48,-0.66,cents
 correction: every line in cents: the price list has whole dollars,order,1266205,0,-0.03,-0.04,cents
 correction: every line in cents: the price list has whole dollars,order,1266215,0,-0.20,-0.28,cents
@@ -1730,11 +1728,11 @@ correction: every line in cents: the price list has whole dollars,control,CS-3M,
 correction: every line in cents: the price list has whole dollars,control,CS-3MB,0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,control,A6-5M,0,0.48,0.66,cents
 correction: every line in cents: the price list has whole dollars,control,CS-5M,0,0.50,0.68,cents
-correction: every line in cents: the price list has whole dollars,control,CS-5MB,0,-0.28,-0.38,cents
+correction: every line in cents: the price list has whole dollars,control,CS-5MB,0,0.06,0.09,cents
 correction: every line in cents: the price list has whole dollars,control,A6-10M,0,0.42,0.58,cents
 correction: every line in cents: the price list has whole dollars,control,CS-10M,0,-0.31,-0.42,cents
 correction: every line in cents: the price list has whole dollars,control,A6-10MB,0,0.25,0.34,cents
-correction: every line in cents: the price list has whole dollars,control,CS-10MB,0,0.11,0.15,cents
+correction: every line in cents: the price list has whole dollars,control,CS-10MB,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,control,CL57E-4A,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,control,PR08-2DP,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,control,SS-01GL micro switch,0,0.14,0.19,cents
@@ -1766,8 +1764,8 @@ correction: every line in cents: the price list has whole dollars,control,LC1D25
 correction: every line in cents: the price list has whole dollars,control,SZ2032,0,0.10,0.14,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 1 A,0,0.40,0.55,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 2 A,0,0.21,0.28,cents
-correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 3 A,0,-0.13,-0.18,cents
-correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 4 A,0,0.33,0.45,cents
+correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 3 A,0,0.21,0.28,cents
+correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 4 A,0,-0.04,-0.05,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 5 A,0,0.10,0.14,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 7.5 A,0,-0.04,-0.05,cents
 correction: every line in cents: the price list has whole dollars,control,DC breaker 16 A,0,-0.22,-0.30,cents
@@ -1890,7 +1888,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x6,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x8,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x10,0,-0.05,-0.06,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x12,0,0.27,0.33,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x12,0,-0.19,-0.23,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x16,0,-0.09,-0.10,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x20,0,-0.06,-0.07,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x25,0,-0.06,-0.07,cents
@@ -1964,7 +1962,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.30,-0.36,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.10,0.12,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.49,0.59,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.41,-0.49,cents
 correction: every line in cents: the price list has whole dollars,material,plastic,0,0.02,0.02,cents
@@ -2106,7 +2104,7 @@ correction: every line in cents: the price list has whole dollars,slides,M2.5x8,
 correction: every line in cents: the price list has whole dollars,slides,M3x10 ,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12 with nut,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x14,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x16 countersunk,0,0.16,0.21,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x16 countersunk,0,0.39,0.53,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x20 with nut,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x25 countersunk,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x35,0,0.23,0.32,cents
@@ -2125,7 +2123,7 @@ correction: every line in cents: the price list has whole dollars,slides,"M4x35 
 correction: every line in cents: the price list has whole dollars,slides,M4x40,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x8, stainless",0,0.16,0.21,cents
-correction: every line in cents: the price list has whole dollars,slides,M5x12,0,-0.15,-0.21,cents
+correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x12 countersunk,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x20 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x30,0,0.16,0.21,cents
@@ -2133,9 +2131,8 @@ correction: every line in cents: the price list has whole dollars,slides,M5x30 c
 correction: every line in cents: the price list has whole dollars,slides,M5x35 countersunk,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x70 countersunk,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x16,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M6x20,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x20 with nut and rubber cap,0,0.16,0.21,cents
-correction: every line in cents: the price list has whole dollars,slides,M6x25,0,0.39,0.53,cents
+correction: every line in cents: the price list has whole dollars,slides,M6x25,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x30,0,0.11,0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x55,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x70,0,-0.38,-0.52,cents
@@ -2248,8 +2245,8 @@ correction: every line in cents: the price list has whole dollars,slides,strain 
 correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,slides,band clamp 12 mm,0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,toughened epoxy,0,0.50,0.68,cents
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-251.79,-344.45,made here from the reels below
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-407.16,-556.99,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-263.24,-360.11,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-392.62,-537.10,made here from the reels below
 correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,encoder cable Cat5e FTP stranded 305 m,2,450.83,616.73,whole reels
 correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",2,175.04,239.46,whole reels
 correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels

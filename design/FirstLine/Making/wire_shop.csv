@@ -1,36 +1,36 @@
 part,name,place,pieces,material,cut,block_mm,made_by,what,drawing
-H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0664,520x90x10,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/H-Assembly-jig/drawings.pdf
-N01_040,N01_040,N01,1,EN AW-6082-T6,C1251,800x800x54,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/N01/drawings.pdf
-J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1732,218x146.2x58,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Stages/brackets.pdf
-feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1437,174x11.13x15.3,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Units/feeds.pdf
-C-Passive-scanner_024,C-Passive-scanner_024,C-Passive-scanner,1,POM-C natural,C1405,320x110x18,mill cell and hand,"plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time",Machines/C-Passive-scanner/drawings.pdf
-J031,J031_C-Board-production_Brake_lift_stage-1,C-Board-production,1,EN AW-6082-T6,C1194,86x60.45x40.65,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
-C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
-C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
-C-Passive-scanner_Z5_Load_servo2_housing,C-Passive-scanner_Z5_Load_servo2_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
-C-Passive-scanner_Z6_Load_servo3_housing,C-Passive-scanner_Z6_Load_servo3_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
-H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig,1,EN AW-6082-T6,C0410,40x82x11,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
-H-Assembly-jig_Y4_servo_guide120_housing,H-Assembly-jig_Y4_servo_guide120_housing,H-Assembly-jig,1,EN AW-6082-T6,C0410,40x82x11,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
-J135,J135_H-Assembly-jig_linear_motor,H-Assembly-jig,1,EN AW-6082-T6,C0983,48x48x28.85,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
-H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig,1,EN AW-6082-T6,C0648,10x20x22,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
-H109,H109_L-Dispatch-station_Journal_controller,L-Dispatch-station,1,EN AW-6082-T6,C1158,90x134x44,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
-H114,H114_L-Lot-gate_Receipt_controller,L-Lot-gate,1,EN AW-6082-T6,C1234,64x140x65,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
-J259,J259_N01_jaw_drive-1,N01,1,S275JR,C1731,58x62x130.5,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
-feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0121,32x31.97x98,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
-N04_Y5_Y_cam_box_housing,N04_Y5_Y_cam_box_housing,N04,1,EN AW-6082-T6,C0535,41.1x28x94,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
-N04_Y5_Y_cam_box_slider_camY,N04_Y5_Y_cam_box_slider_camY,N04,1,S235 bright flat,C1465,14x16.5x18.5,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
-own_N07_Y3_link,own_N07_Y3_link,N07,1,S275JR,C1596,119x24.5x11.6,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Slides/drawings.pdf
-J358,J358_N09_Servo_wedge_liftL,N09,1,EN AW-6082-T6,C0527,38x28x77.5,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
-feeds_N09_F4_coil_frame,feeds_N09_F4_coil_frame,N09,1,S275JR,C1721,132x83x24.4,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
-J376,J376_N10_nest_lift,N10,1,EN AW-6082-T6,C0396,27x90x20,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
-N10_X1_force_gripper_housing,N10_X1_force_gripper_housing,N10,1,EN AW-6082-T6,C0919,138x62.2x20,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
-feeds_N12_jacks_tube_L,feeds_N12_jacks_tube_L,N12,1,EN AW-6082-T6,C0577,50x50x85,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Units/feeds.pdf
-feeds_N12_jacks_tube_R,feeds_N12_jacks_tube_R,N12,1,EN AW-6082-T6,C0577,50x50x85,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Units/feeds.pdf
-feeds_N13_toggle_0_body,feeds_N13_toggle_0_body,N13,1,S235 bright flat,C1476,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
-feeds_N13_toggle_1_body,feeds_N13_toggle_1_body,N13,1,S235 bright flat,C1476,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
-J402,J402_N14_brake_drive,N14,1,EN AW-6082-T6,C0982,21x46x59.73,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
-J426,J426_N16_Y_linear_motor_R,N16,1,EN AW-6082-T6,C0513,27x46x124,shop with a wire,"deep corner: wire, or a spark with an electrode where the floor is closed",Stages/brackets.pdf
-J436,J436_N16_Lift_stage_L,N16,1,EN AW-6082-T6,C1176,40x60x53.33,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
-J440,J440_N16_Lift_stage_R,N16,1,EN AW-6082-T6,C1085,32x60x53.33,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
-feeds_belt_clamp_toothed_plate,feeds_belt_clamp_toothed_plate,N17,14,EN AW-6082-T6,C0647,25x22x6,shop with a wire,narrow slot: wire,Units/feeds.pdf
-J497,J497_S-Utility-witness_Encoder_belt_axis,S-Utility-witness,1,EN AW-6082-T6,C0995,21x74x60,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
+H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0667,520x90x10,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/H-Assembly-jig/drawings.pdf
+N01_040,N01_040,N01,1,EN AW-6082-T6,C1254,800x800x54,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/N01/drawings.pdf
+J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1736,218x146.2x58,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Stages/brackets.pdf
+feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1440,174x11.13x15.3,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Units/feeds.pdf
+C-Passive-scanner_024,C-Passive-scanner_024,C-Passive-scanner,1,POM-C natural,C1408,320x110x18,mill cell and hand,"plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time",Machines/C-Passive-scanner/drawings.pdf
+J031,J031_C-Board-production_Brake_lift_stage-1,C-Board-production,1,EN AW-6082-T6,C1197,86x60.45x40.65,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
+C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner,1,EN AW-6082-T6,C0389,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
+C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner,1,EN AW-6082-T6,C0389,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
+C-Passive-scanner_Z5_Load_servo2_housing,C-Passive-scanner_Z5_Load_servo2_housing,C-Passive-scanner,1,EN AW-6082-T6,C0389,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
+C-Passive-scanner_Z6_Load_servo3_housing,C-Passive-scanner_Z6_Load_servo3_housing,C-Passive-scanner,1,EN AW-6082-T6,C0389,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
+H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig,1,EN AW-6082-T6,C0412,40x82x11,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
+H-Assembly-jig_Y4_servo_guide120_housing,H-Assembly-jig_Y4_servo_guide120_housing,H-Assembly-jig,1,EN AW-6082-T6,C0412,40x82x11,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
+J135,J135_H-Assembly-jig_linear_motor,H-Assembly-jig,1,EN AW-6082-T6,C0986,48x48x28.85,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
+H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig,1,EN AW-6082-T6,C0651,10x20x22,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
+H109,H109_L-Dispatch-station_Journal_controller,L-Dispatch-station,1,EN AW-6082-T6,C1161,90x134x44,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
+H114,H114_L-Lot-gate_Receipt_controller,L-Lot-gate,1,EN AW-6082-T6,C1237,64x140x65,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
+J259,J259_N01_jaw_drive-1,N01,1,S275JR,C1735,58x62x130.5,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
+feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,32x31.97x98,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
+N04_Y5_Y_cam_box_housing,N04_Y5_Y_cam_box_housing,N04,1,EN AW-6082-T6,C0538,41.1x28x94,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
+N04_Y5_Y_cam_box_slider_camY,N04_Y5_Y_cam_box_slider_camY,N04,1,S235 bright flat,C1469,14x16.5x18.5,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
+own_N07_Y3_link,own_N07_Y3_link,N07,1,S275JR,C1600,119x24.5x11.6,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Slides/drawings.pdf
+J358,J358_N09_Servo_wedge_liftL,N09,1,EN AW-6082-T6,C0530,38x28x77.5,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
+feeds_N09_F4_coil_frame,feeds_N09_F4_coil_frame,N09,1,S275JR,C1725,132x83x24.4,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
+J376,J376_N10_nest_lift,N10,1,EN AW-6082-T6,C0398,27x90x20,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
+N10_X1_force_gripper_housing,N10_X1_force_gripper_housing,N10,1,EN AW-6082-T6,C0922,138x62.2x20,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
+feeds_N12_jacks_tube_L,feeds_N12_jacks_tube_L,N12,1,EN AW-6082-T6,C0580,50x50x85,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Units/feeds.pdf
+feeds_N12_jacks_tube_R,feeds_N12_jacks_tube_R,N12,1,EN AW-6082-T6,C0580,50x50x85,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Units/feeds.pdf
+feeds_N13_toggle_0_body,feeds_N13_toggle_0_body,N13,1,S235 bright flat,C1480,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
+feeds_N13_toggle_1_body,feeds_N13_toggle_1_body,N13,1,S235 bright flat,C1480,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
+J402,J402_N14_brake_drive,N14,1,EN AW-6082-T6,C0985,21x46x59.73,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
+J426,J426_N16_Y_linear_motor_R,N16,1,EN AW-6082-T6,C0516,27x46x124,shop with a wire,"deep corner: wire, or a spark with an electrode where the floor is closed",Stages/brackets.pdf
+J436,J436_N16_Lift_stage_L,N16,1,EN AW-6082-T6,C1179,40x60x53.33,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
+J440,J440_N16_Lift_stage_R,N16,1,EN AW-6082-T6,C1088,32x60x53.33,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
+feeds_belt_clamp_toothed_plate,feeds_belt_clamp_toothed_plate,N17,14,EN AW-6082-T6,C0650,25x22x6,shop with a wire,narrow slot: wire,Units/feeds.pdf
+J497,J497_S-Utility-witness_Encoder_belt_axis,S-Utility-witness,1,EN AW-6082-T6,C0998,21x74x60,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf

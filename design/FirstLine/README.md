@@ -6,11 +6,11 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,356 lines, **US$142,885** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
-| Motors on drives | 132, on 6 supplies of 48 V. The numbers of the whole line stay, so 103 places in the cabinets are empty |
+| To order | 1,355 lines, **US$143,166** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 100 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-18: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 23.9 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
-| Cables and cabinets | 108 and 96 hours of work, assumed minutes in design/inputs/first_hours.csv |
+| Days on the clock | 24.6 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
+| Cables and cabinets | 109 and 97 hours of work, assumed minutes in design/inputs/first_hours.csv |
 
 ## From an empty hall to a running line
 
@@ -23,7 +23,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 | 5 | Build the motor cell first. It cannot make its own motors, so its first ones are bought | [Plan/before.csv](Plan/before.csv), [Motors](../Motors/README.md) | machinist, assembler, electrician | A motor from the cell passes trial P15 again, laser safety signed (F107) |
 | 6 | Build mill cell, lathe cell and gauge cell in this order, with motors from the motor cell | [Mill](../Mill/README.md), [Lathe](../Lathe/README.md), [Gauge](../Gauge/README.md) | the same | Trials P17 and P18, hatch lock and stop circuit signed (F113); a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144); a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148) |
 | 7 | Make motors, screws and linear units. Test the boards | [own_motors.csv](Making/own_motors.csv), [own_units.csv](Making/own_units.csv), [electronics](../../electronics/README.md) | assembler, technician | P15 for each kind of motor, P21 for the first unit, P23 and P32 for the nuts, the bench tests of each board |
-| 8 | Make 50 motor cables of 10 m, build and wire the three cabinets (96 hours) | [cable_hours.csv](Plan/cable_hours.csv), [cabinets.csv](Plan/cabinets.csv), [layout.csv](Electrical/layout.csv), [connections.csv](Electrical/connections.csv) | assembler, electrician | Every wire is checked against the list, earth and insulation are measured and signed |
+| 8 | Make 50 motor cables of 10 m, build and wire the three cabinets (97 hours) | [cable_hours.csv](Plan/cable_hours.csv), [cabinets.csv](Plan/cabinets.csv), [layout.csv](Electrical/layout.csv), [connections.csv](Electrical/connections.csv) | assembler, electrician | Every wire is checked against the list, earth and insulation are measured and signed |
 | 9 | Start the clock on 2027-06-21. Saw, mill and measure the parts, put up frame, floor and crane | [cut_list.csv](Making/cut_list.csv), [parts.csv](Making/parts.csv), [line.csv](Plan/line.csv) | crew of 5, machinist, helper | Frame level and anchored, P10 on the loaded frame |
 | 10 | Build 33 kinds of machines and put them in their places. The other places stay empty | [machines.csv](Making/machines.csv), [places.csv](Frame/places.csv) | assembler | Each machine has passed its test on the bench |
 | 11 | Build and close the guard: panels, doors, hoods, the mouth behind the mill cell, the steps to the aisle | [guard.csv](../Frame/guard.csv), [guard_extra.csv](../Frame/guard_extra.csv), [openings.csv](Frame/openings.csv) | assembler | Line V6 of the validation plan |
