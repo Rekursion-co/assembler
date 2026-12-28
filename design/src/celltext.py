@@ -20,18 +20,19 @@ OPEN = {  # what a person still has to do, by cell
     'Mill': (
         'Measure the run-down of the spindle from 24,000 rpm without its drive. The hatches stay locked for twice the calculated time.',
         'The spindle gives its energy back in a brake resistor. Its size is an assumption.',
-        'Each hatch has one lock and nothing else that sees it. If the key of the lock breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to each hatch (EN ISO 14119). Fix the key with screws that need a special tool.',
+        'Each hatch has one lock and nothing else that sees it. If the key of the lock breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to each hatch (EN ISO 14119).',
+        'The hatches swing, so their keys have to be the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more, and the pallet hatch turns at 200 mm. Ask the maker for a drawing of the ACR-1 before the keys are set: its body and its holes in our drawings are an assumption. Use screws that only turn one way, then drill the two holes for the pins.',
         'A stop empties the air of the mill behind its valve. The hose from the motor cell stays full: shut and lock the ball valve of the inlet set before any work on the air.',
     ),
     'Lathe': (
         'Measure the run-down of the wheel and of the work spindle without a drive. Only the wheel has sensors for standstill, the work spindle has the time alone.',
         'Ask ReeR whether the sensor PR08-2DP suits their speed module: they ask for two of the same kind with a mean time to failure above 70 years.',
-        'The disc on the wheel shaft with two teeth of 110 degrees, and two sensors 90 degrees apart, are not drawn yet. With them at least one sensor sees metal in every position.',
+        'Turn the wheel by hand through one turn and look at both speed sensors: at least one of them has to see metal in every position. Set each 1.2 mm from the teeth.',
         'Drive the wheel to 5 % above each limit on purpose, with the hatches locked, and see the power go.',
-        'The same key as at the mill: one lock at each hatch, no second switch.',
+        'The same as at the mill: one lock at each hatch, no second switch, and the radius actuator as its key.',
     ),
     'Gauge': (
-        'The boards in the hatches are not drawn yet. [cell_codes.csv](../../inputs/cell_codes.csv) says which pads each of them joins.',
+        'The boards in the hatches are drawn in [bridge/](../bridge). Bare copper turns dark: tin it, and measure each board with an ohmmeter before it is glued in. Then hold each hatch in front of the springs of the next one: the cell must not start.',
         'If the key of the bar breaks off inside the lock, the bar can move while the lock still says locked. The springs then cut the power as soon as a hatch opens, but cutter and brush run down in front of a hand. The person who signs has to accept this or ask for a second switch at the bar.',
         'Four hatches in one row can hide a fault of one of them, see above. Open each hatch alone once a month.',
         'The control box takes the input board and little more. Drives and supplies of this cell stand in the cells cabinet, so its motor cables are long.',
@@ -260,12 +261,12 @@ def gauge():
         '',
         'Neighbours never belong to the same channel: a chip between them joins channel 1 and 2, and the test pulses of the controller show it. Foil over all six does the same. No pair stands twice, so the board of one hatch closes no channel at another.',
         '',
-        'What the mechanics have and what they still need:',
+        'What the mechanics have:',
         '',
-        '- Drawn: the hooks let go after 27 mm of the 30 mm, long after the key has left the bolt of the lock. The pull of a person is calculated in `verify` (`gauging.pull`).',
-        '- Needed: the key and its arm on screws that need a special tool, and two pins once the key is set in its slots. No spare key near the cell.',
-        '- Needed: a small lip or brush above the springs. They sit at the lower edge, where chips fall.',
-        '- Needed: a hatch that is open by more than 2 mm must leave the springs. Set their stroke when the board is drawn.',
+        '- The hooks let go after 27 mm of the 30 mm, long after the key has left the bolt of the lock. The pull of a person is calculated in `verify` (`gauging.pull`).',
+        '- The key and its arm sit on six and two screws and on two pins each. The heads have to be of a kind that only turns one way, and the holes for the pins are drilled when the key is set in its slot. No spare key near the cell.',
+        '- A lip stands above the springs. Chips that fall past an open hatch land on it.',
+        '- The boards are in [bridge/](../bridge). Press the springs in so far that a free tip stands 2.5 to 3.5 mm out of the front. The board of a closed hatch pushes it back to 1.5 mm, so a hatch that is open by more than 2 mm leaves the springs. Try it with a feeler gauge.',
     ]
 
 
