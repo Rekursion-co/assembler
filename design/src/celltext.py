@@ -16,6 +16,7 @@ OPEN = {  # what a person still has to do, by cell
         'The air tank stays under pressure in a stop, because it feeds two cells. Empty it at its drain before any work on the air.',
         'The switch of the scrap drawer stands on a foot behind the drawer, its magnet 6 mm in front of it on the back of the drawer. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The switch does not see whether the front of the drawer is on it. Two screws hold the front and need a hex key: never run the laser without it.',
         'The black hose of 8 mm for the cutting air, and the cables of camera and switches: take the outside of the bought ones before the cable gland is printed.',
+        'The switches at leaf and roof stand still, each with its magnet 6 mm above it. Both magnets sit on aluminium, but steel sheet is near: lift leaf and roof slowly and see the switch open before light can come out.',
     ),
     'Mill': (
         'Measure the run-down of the spindle from 24,000 rpm without its drive. The hatches stay locked for twice the calculated time.',
@@ -30,6 +31,8 @@ OPEN = {  # what a person still has to do, by cell
         'Turn the wheel by hand through one turn and look at both speed sensors: at least one of them has to see metal in every position. Set each 1.2 mm from the teeth.',
         'Drive the wheel to 5 % above each limit on purpose, with the hatches locked, and see the power go.',
         'The same as at the mill: one lock at each hatch, no second switch, and the radius actuator as its key.',
+        'The switch at the spindle sees only the magnet, not the wheel behind it. The magnet belongs into the cover of the small wheel for good, and this cover must not fit over the large wheel. Only the back of this cover is drawn.',
+        'Bend the nozzle by hand until the coolant meets the wheel just above the work. Then keep it as drawn, left of the wheel and with its long part level: when the spindle stands up, it passes the nozzle by only a few millimetres.',
     ),
     'Gauge': (
         'The boards in the hatches are drawn in [bridge/](../bridge). Bare copper turns dark: tin it, and measure each board with an ohmmeter before it is glued in. Then hold each hatch in front of the springs of the next one: the cell must not start.',
