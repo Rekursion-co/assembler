@@ -51,6 +51,7 @@ Door guide 2,Door frame,M3 every 60 mm
 Door leaf,Door guide 2,slides in the guide
 Door motor,Door frame,"clamp with two M3, a cord drum of 10 mm lifts the leaf"
 Camera,East wall,two M3
+Door magnet bar,Door leaf,"epoxy glue: behind the leaf 2 mm are free, no head of a screw has room"
 Press deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
 Press Z coupling,Press Z motor,clamped on the shaft
 Press Z bearing,Press Z bearing block,pressed in

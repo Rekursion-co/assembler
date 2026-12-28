@@ -683,6 +683,59 @@ def cut(c):
     )
     cam = c.buy('Camera', 'base', box(4600, 4630, 300, 330, 1300, 1340), 'camera', note='sees both nests')
     c.hold(cam, w2, 'two M3')
+    # Two switches of the laser stand still, only their magnets go with leaf and roof. So no cable goes to anything a person or a motor moves
+    foot = c.add('Door switch foot', 'base', box(4660, 4698, 604, 638, 983, 995), 'mill', AL)
+    pair(c, 'Door leaf switch', 'Door magnet', (4679, 612, 995), 'x', foot, 'base', 'door')
+    bar = c.add(
+        'Door magnet bar',
+        'door',
+        [box(4660, 4698, 607.5, 638, 1027, 1036), box(4660, 4698, 607.5, 611, 1013, 1027)],
+        'mill',
+        AL,
+    )
+    c.hold(bar, leaf, 'epoxy glue: behind the leaf 2 mm are free, no head of a screw has room')
+    foot2 = c.add('Cover switch foot', 'base', box(4333.5, 4363.5, 59, 97, 1300, 1312), 'mill', AL)
+    pair(c, 'Laser cover switch', 'Cover magnet', (4336, 78, 1312), 'y', foot2, 'base', 'base')
+    bar2 = c.add('Cover magnet bar', 'base', box(4335, 4363, 59, 97, 1344, 1354), 'mill', AL)
+    for d in (-11, 11):
+        c.screw('M4', 16, (4679 + d, 602.5, 989), (0, 1, 0), [w9, foot])
+        c.screw('M4', 16, (4679 + d, 631, 1014), (0, 0, 1), ['Door magnet', bar], sink=6)
+        c.screw('M4', 16, (4332, 78 + d, 1306), (1, 0, 0), [w1, foot2])
+        c.screw('M4', 16, (4355, 78 + d, 1331), (0, 0, 1), ['Cover magnet', bar2], sink=6)
+        c.screw('M4', 10, (4341, 78 + d, 1355.5), (0, 0, -1), [w4, bar2])
+
+
+def pair(c, switch, magnet, at, along, foot, g, moves):
+    """Coded switch lying on its foot, and its magnet 6 mm above it. Sizes of the maker: 36 x 26 x 13, holes 22 mm apart, 19 mm from one edge."""
+    x, y, z = at
+    flat = (x - 18, x + 18, y, y + 26) if along == 'x' else (x, x + 26, y - 18, y + 18)
+    eye = c.add(
+        switch,
+        g,
+        box(*flat, z, z + 13),
+        'buy',
+        'coded magnetic switch',
+        kg=0.1,
+        note='MPC-114105, its price stands with the wiring',
+    )
+    c.add(
+        magnet,
+        moves,
+        box(*flat, z + 19, z + 32),
+        'buy',
+        'coded magnet',
+        kg=0.03,
+        note='comes with the switch, 6 mm above it',
+    )
+    for d in (-11, 11):
+        c.screw(
+            'M4',
+            16,
+            (x + d, y + 19, z + 13) if along == 'x' else (x + 19, y + d, z + 13),
+            (0, 0, -1),
+            [eye, foot],
+            sink=6,
+        )
 
 
 def traps(c, d, east, front):
@@ -1196,6 +1249,17 @@ def test(c):
     post = c.add('Contact post', 'base', box(x - 12, x + 12, 270, 300, DECK, 1078), 'mill', AL)
     c.screw('M5', 25, (x - 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     c.screw('M5', 25, (x + 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
+    t = c.add(
+        'Leak test',
+        'base',
+        box(x + 12, x + 27, 272, 298, 1000, 1040),
+        'buy',
+        'resistors of the leak test',
+        kg=0.02,
+        note='a small box with two resistors, its price stands with the wiring. Its size is an assumption',
+    )
+    for z in (1005, 1035):
+        c.screw('M3', 20, (x + 27, 285, z), (-1, 0, 0), [t, post], sink=3)
     a = c.buy('Contact drive', 'base', box(x - 7.5, x + 7.5, 270, 352, 1078, 1096), 'A15')
     c.hold(a, post, 'clamp with two M3')
     s = c.buy('Spring contacts', 'contacts', box(x - 8, x + 8, 354, 366, 1078, 1096), 'spring contacts')
