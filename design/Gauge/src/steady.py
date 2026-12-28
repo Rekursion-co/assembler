@@ -1,10 +1,13 @@
-"""The few functions whose last digit differs from one computer to the next. The planner uses them only from here.
+"""The functions whose result differs a little from one computer to the next. The planner uses them only from here.
 
 Adding, dividing and square roots come out the same everywhere. Sine, hypot and the outline round a shape do not, because each system has its own way to
 work them out. A last digit is enough to choose another one of two equal places, and then the list of moves is another one than the list that was proved.
 So these results are rounded far below anything that the cell can do, and all that follows is the same on each computer. Now and then a number still lies
 at the edge between two rounded ones. So wherever places are put in order, or a distance is held against a limit, the numbers are rounded once more and
 coarser, and equal ones keep their order. The sort of numpy without a name puts equal ones in another order on another processor.
+
+The library that joins and cuts outlines does not promise at which point a closed line begins, which way a line runs and which part comes first. On
+Linux 27 of 1,725 lists began to cut round a hole one point further on than on Windows. So each outline is brought into one form, see plain().
 """
 
 import math
@@ -55,7 +58,29 @@ def mean(v):
     return rounded(np.mean(v))
 
 
+def plain(shape):
+    """The same outline in one form: rounded, each closed line from its smallest point on and always the same way round, the parts in order."""
+    # adding zero takes the sign from a -0.0
+    return shapely.normalize(shapely.transform(shape, lambda c: np.round(c, DIGITS) + 0.0))
+
+
 def buffer(shape, far, *more, **how):
     """All that lies this near to a shape, or a shape made smaller."""
-    out = shape.buffer(far, *more, **how)
-    return out if out.is_empty else shapely.transform(out, lambda c: np.round(c, DIGITS))
+    return plain(shapely.buffer(plain(shape), far, *more, **how))
+
+
+def minus(a, b):
+    return plain(shapely.difference(a, b))
+
+
+def common(a, b):
+    return plain(shapely.intersection(a, b))
+
+
+def union(shapes):
+    return plain(shapely.union_all(shapes))
+
+
+def joined(lines):
+    """Lines that meet end to end become one line."""
+    return plain(shapely.line_merge(union(lines)))

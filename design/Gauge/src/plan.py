@@ -18,7 +18,6 @@ import sys
 import numpy as np
 import shapely
 import shapely.geometry as G
-from shapely.ops import unary_union
 
 sys.dont_write_bytecode = True
 import pace  # noqa: E402
@@ -146,7 +145,7 @@ def grips(s, slim=False):
         top = min(high + 60.0, s.t)
         U = s.under(high, s.t)
         for y in places:
-            v = U.intersection(G.box(-1e3, y - w, 1e3, y + w))
+            v = steady.common(U, G.box(-1e3, y - w, 1e3, y + w))
             if v.is_empty:
                 continue
             x0, _, x1, _ = v.bounds
@@ -154,9 +153,9 @@ def grips(s, slim=False):
             if not 2.0 <= half <= 81.0:
                 continue
             if slim and s.t > high + 33.5:  # over their narrow end these jaws are as wide as the others
-                x2, _, x3, _ = (
-                    s.under(high + 33.5, s.t).intersection(G.box(-1e3, y - JW - 0.5, 1e3, y + JW + 0.5)).bounds
-                )
+                x2, _, x3, _ = steady.common(
+                    s.under(high + 33.5, s.t), G.box(-1e3, y - JW - 0.5, 1e3, y + JW + 0.5)
+                ).bounds
                 if not (x2 > x0 - 0.05 and x3 < x1 + 0.05):
                     continue
             # the lowest 0.3 mm of the pads do not count: the arm does not stand that exactly over a step
@@ -214,7 +213,7 @@ def held(s, x, z):
         if more < 0.3:
             continue
         beyond = G.box(-1e3, end + 0.3, 1e3, 1e3) if out > 0 else G.box(-1e3, -1e3, 1e3, end - 0.3)
-        A = [(a, b, q) for a, b, A in s.slabs if not (q := A.intersection(beyond)).is_empty]
+        A = [(a, b, q) for a, b, A in s.slabs if not (q := steady.common(A, beyond)).is_empty]
         near = min(steady.hypot(max(q.bounds[0] - x, 0, x - q.bounds[2]) if q.geom_type == 'Polygon' else 0, max(a - z, 0, z - b)) for a, b, q in A)  # fmt: skip
         far = max(far_from(s, x, z, A), 0)
         if near < 9 or more > (deep if far < wide else 1.3):
@@ -286,7 +285,7 @@ def ends(s, x, z):
             if not len(rows):
                 continue
             for i in range(n):
-                L = A.intersection(G.LineString([(x + q[i], -1e3), (x + q[i], 1e3)]))
+                L = steady.common(A, G.LineString([(x + q[i], -1e3), (x + q[i], 1e3)]))
                 if not L.is_empty:
                     face[i, rows] = L.bounds[1] if way < 0 else L.bounds[3]
         face[~on] = np.nan
@@ -370,7 +369,7 @@ def beside(q, far):
     """All that lies this near to a way. In two halves, because the buffer of a line that closes on itself is sometimes filled."""
     n = len(q) // 2
     half = [G.LineString(v) if len(v) > 1 else G.Point(v[0]) for v in (q[: n + 1], q[n:]) if len(v)]
-    return unary_union([steady.buffer(v, far) for v in half])
+    return steady.union([steady.buffer(v, far) for v in half])
 
 
 def around(s, g, order, left, level=True):
@@ -397,7 +396,7 @@ def around(s, g, order, left, level=True):
                 ):
                     small.append((x, y, d, max(h, 0.0)))
             for x, y, d, h in small:
-                ring = E.intersection(steady.buffer(G.Point(x, y), d / 2 + 0.1))
+                ring = steady.common(E, steady.buffer(G.Point(x, y), d / 2 + 0.1))
                 if ring.length < 0.5:
                     continue
                 Q = np.array([[x, y]])
@@ -407,7 +406,7 @@ def around(s, g, order, left, level=True):
                     A = arms(Q, g, c, (XE, YP))
                     if inside(A)[0] and not room().blocked(s, g, A, c, RING + h - z, soft=TOOL)[0]:
                         out.append(Run(z, h, c, Q, 'small'))
-                        E = posed.merged(posed.lines(E.difference(steady.buffer(G.Point(x, y), d / 2 + 0.15))))
+                        E = posed.merged(posed.lines(steady.minus(E, steady.buffer(G.Point(x, y), d / 2 + 0.15))))
                         break
             if E.length >= 0.2:
                 rim = steady.buffer(M, o, quad_segs=7).boundary
@@ -442,14 +441,14 @@ def around(s, g, order, left, level=True):
                         for q in runs:
                             way = G.LineString(q) if len(q) > 1 else G.Point(q[0])
                             done = beside(q, o + 0.06)
-                            if E.intersection(done).length < 0.4:
+                            if steady.common(E, done).length < 0.4:
                                 continue
                             if len(q) > 1:
                                 q = np.asarray(shapely.simplify(way, 0.006).coords)
                             else:
                                 q = np.vstack([q, q])
                             out.append(Run(z, raise_, c, q, 'edge'))
-                            E = posed.merged(posed.lines(E.difference(done)))
+                            E = posed.merged(posed.lines(steady.minus(E, done)))
                         can &= ~now
             left[n] = (z, i, E)
     return out
@@ -559,7 +558,7 @@ def sides(s, g, way, order, many):
     out = []
     for deep in depths(s):
         A = s.under(deep - 1.8, deep - 0.2)
-        L = shapely.bounds(shapely.intersection(A, [G.LineString([(-1e3, v), (1e3, v)] if way[0] else [(v, -1e3), (v, 1e3)]) for v in spots]))  # fmt: skip
+        L = shapely.bounds(steady.common(A, [G.LineString([(-1e3, v), (1e3, v)] if way[0] else [(v, -1e3), (v, 1e3)]) for v in spots]))  # fmt: skip
         x = np.where(way[0] > 0, L[:, 0], L[:, 2]) if way[0] else spots
         y = spots if way[0] else np.where(way[1] > 0, L[:, 1], L[:, 3])
         q = ~np.isnan(x + y)
@@ -655,7 +654,7 @@ def unders(s, g, order, many=1):
             h = math.sqrt(max(d * d / 4 - (z - 1) ** 2, 0.0)) if z > 1 else d / 2
             sunk.append(G.box(c - h, a, c + h, b) if k == 'y' else G.box(a, c - h, b, c + h))
     if sunk:
-        A = A.difference(unary_union(sunk))
+        A = steady.minus(A, steady.union(sunk))
     M = steady.buffer(A, -2.5)
     if M.is_empty:
         M = steady.buffer(A, -1.3)
@@ -699,7 +698,7 @@ def floors(s, g, order, line):
         i = next((i for i, q in enumerate(s.slabs) if abs(q[0] - b) < 0.03), None)
         if i is None:
             continue
-        M = steady.buffer(s.slabs[i][2].intersection(steady.buffer(G.Point(x, y), d / 2 - 1.15)), -0.35)
+        M = steady.buffer(steady.common(s.slabs[i][2], steady.buffer(G.Point(x, y), d / 2 - 1.15)), -0.35)
         if M.is_empty:
             continue
         within = [q[4] / 2 for q in s.holes if q[4] < d - 0.01 and steady.hypot(q[0] - x, q[1] - y) < 0.05]
@@ -829,7 +828,7 @@ def boxes(A):
     ys = np.array(sorted(ys))
     ys = ys[np.r_[True, np.diff(ys) > 0.02]]
     at = np.stack([ys[:-1] + 0.001, (ys[1:] + ys[:-1]) / 2, ys[1:] - 0.001], 1).ravel()
-    cut = shapely.intersection(A, shapely.linestrings([[(-1e3, v), (1e3, v)] for v in at]))
+    cut = steady.common(A, shapely.linestrings([[(-1e3, v), (1e3, v)] for v in at]))
     part, no = shapely.get_parts(cut, return_index=True)
     ends, spans = shapely.bounds(part), [[] for _ in at]
     for i, q in zip(no, ends):

@@ -12,7 +12,6 @@ import numpy as np
 import shapely
 import shapely.geometry as G
 from shapely.affinity import affine_transform
-from shapely.ops import unary_union
 
 sys.dont_write_bytecode = True
 import steady  # noqa: E402
@@ -42,7 +41,7 @@ def lines(g):
 def merged(L):
     if not L:
         return G.MultiLineString()
-    m = shapely.line_merge(unary_union(L))
+    m = steady.joined(L)
     return m if isinstance(m, G.MultiLineString) else G.MultiLineString([m]) if m.length else G.MultiLineString()
 
 
@@ -74,9 +73,9 @@ class Posed:
             if A is None:
                 continue
             out = [circle(x, y, d) for x, y, u, v, d in holes if u < m < v]
-            P = A.difference(unary_union(out)) if out else A
+            P = steady.minus(A, steady.union(out)) if out else steady.plain(A)
             if hasattr(P, 'geoms'):  # the wall of a bore and the same arc in the outline leave crumbs between them
-                P = G.MultiPolygon([q for q in P.geoms if not q.buffer(-0.04).is_empty])
+                P = G.MultiPolygon([q for q in P.geoms if not steady.buffer(q, -0.04).is_empty])
             if s.slabs and s.slabs[-1][2].equals(P):
                 s.slabs[-1] = (s.slabs[-1][0], b, P)
             else:
@@ -111,13 +110,13 @@ class Posed:
         """Centre of mass. The holes across are left out."""
         v = [((b - a) * A.area, A.centroid.x, A.centroid.y, (a + b) / 2) for a, b, A in s.slabs]
         all_ = sum(q[0] for q in v)
-        return [sum(q[0] * q[i] for q in v) / all_ for i in (1, 2, 3)]
+        return [steady.rounded(sum(q[0] * q[i] for q in v) / all_) for i in (1, 2, 3)]
 
     def under(s, low, high):
         """Area of everything that stands somewhere between two heights."""
         key = tuple(i for i, (a, b, _) in enumerate(s.slabs) if a < high and b > low)
         if key not in s.known:
-            A = unary_union([s.slabs[i][2] for i in key]) if key else G.Polygon()
+            A = steady.union([s.slabs[i][2] for i in key]) if key else G.Polygon()
             shapely.prepare(A)
             s.known[key] = A
         return s.known[key]
@@ -128,10 +127,10 @@ class Posed:
         for i, (a, _, A) in enumerate(s.slabs):
             E = A.boundary
             if i and s.slabs[i - 1][1] > a - 0.03:
-                E = E.difference(steady.buffer(s.slabs[i - 1][2], EPS))
+                E = steady.minus(E, steady.buffer(s.slabs[i - 1][2], EPS))
             sunk = [steady.buffer(G.Point(x, y), big / 2 + 0.05) for x, y, z, way, big, _ in s.sinks if way > 0 and abs(z - a) < 0.05]  # fmt: skip
             if sunk:
-                E = E.difference(unary_union(sunk))
+                E = steady.minus(E, steady.union(sunk))
             E = merged(lines(E))
             if E.length > 0.1:
                 out.append((a, i, E))
@@ -215,13 +214,13 @@ def pose(b, up, across, metal):
             m, boxes = (u + v) / 2, []
             line = G.LineString([(-1, m), (1e4, m)] if first else [(m, -1), (m, 1e4)])
             for lo, hi, A in b.layers:
-                for q in lines(A.intersection(line)):
+                for q in lines(steady.common(A, line)):
                     c = [p[0 if first else 1] for p in q.coords]
                     p = {o: (min(c), max(c)), b.k: (lo, hi)}
                     boxes.append(G.box(*(f(p[n][e]) for e in (0, 1) for f, n in ((X, i), (Y, j)))))
             if not boxes:
                 return None
-            raw.append((u, v, unary_union([shapely.normalize(steady.buffer(q, 0)) for q in boxes])))
+            raw.append((u, v, steady.union([steady.plain(q) for q in boxes])))
     holes, cross, sinks, aside = [], [], [], []
     ab = lambda q: [n for n in range(3) if n != q]  # noqa: E731
     for q, x, y, u, v, d in b.holes:
