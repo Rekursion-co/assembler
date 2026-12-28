@@ -12,6 +12,20 @@ sys.path[:0] = [str(H), str(H.parent / 'src')]
 import loops
 
 FAR, STEP = 26.0, 2.0  # mm or degrees: more than this no bench test needs
+PUSH = {
+    'Press Z': 'Upper hot plate',
+    'Join Z': 'Press pin',
+}  # axes with springs and what they press with. They need their whole way on the bench
+
+
+def block(cell):
+    """Axis with springs -> how high a block would have to be that it touches at home. It stands where the work stands."""
+    import build_cells, cellclash
+
+    if cell != 'Motors':
+        return {}
+    c, floor = cellclash.Cell(cell), build_cells.own(cell, 'cell').NEST
+    return {n: round(float(c.by[p].lo[2]) - floor, 3) for n, p in PUSH.items()}
 
 
 def ranges(cell):
@@ -36,7 +50,7 @@ def ranges(cell):
         end, why = [], []
         base = set(meets(k, 0.0))  # nothing, or what stands in each other all the time and is told by another check
         for way in (-1, 1):
-            top = min(FAR, a.high - home[k] if way > 0 else home[k] - a.low)
+            top = min(9e9 if a.name in PUSH else FAR, a.high - home[k] if way > 0 else home[k] - a.low)
             z, stop = 0.0, ''
             while z < top - 1e-6:
                 new = min(z + STEP, top)

@@ -199,20 +199,16 @@ class Hard:
                 d = s.bus._motor(tuple(q['at']))
                 w.rpm[n] = 60 * (s.can[d].v if d in s.can else s.dr[d].v / ethercat.TURNS)
 
-
-class Rig(Hard, test_cells.Rig):
-    """The cell with its program, all in one thread and in simulated time."""
-
-    def __init__(s, cell, journal=None, **k):
-        Hard.__init__(s, cell, **k)
-        cfg = s.cfg
+    # --- the bus of the program ---
+    def connect(s, cal=None, table=cellbus.channels, cycle=ethercat.CYCLE):
+        """All in one thread and in simulated time. cal: what the bench test has found, or nothing yet. cycle: longer than real only where no motor turns, to save time."""
         s.bus = b = cellbus.Wires(
-            cfg,
+            s.cfg,
             s.chain,
             {i: modbus.Line(p) for i, p in s.port.items()},
-            s.cal,
+            s.cal if cal is None else cal,
             maps=s.maps,
-            table=k.get('table', cellbus.channels),
+            table=table,
         )
         s.free = dict.fromkeys(s.port, 0.0)  # when each line has finished its last question
         s.old = {}  # module -> longest time without an answer, output -> longest time without being renewed
@@ -221,8 +217,8 @@ class Rig(Hard, test_cells.Rig):
             s.world(dt)
             b.now += dt
             while b.t_ec < b.now - 1e-9:
-                b.t_ec += ethercat.CYCLE
-                s.line.step(ethercat.CYCLE)
+                b.t_ec += cycle
+                s.line.step(cycle)
                 b.chain.cycle(b.t_ec)
             for d in b.small:
                 b._small(d)
@@ -239,6 +235,16 @@ class Rig(Hard, test_cells.Rig):
                             s.old['beam'] = max(s.old.get('beam', 0.0), b.now - q.renewed[j])
 
         b.step = step
+        return b
+
+
+class Rig(Hard, test_cells.Rig):
+    """The cell with its program, all in one thread and in simulated time."""
+
+    def __init__(s, cell, journal=None, **k):
+        Hard.__init__(s, cell, **k)
+        s.connect(table=k.get('table', cellbus.channels))
+        cfg, b = s.cfg, s.bus
         s.P = P_ = simcell.R.Plant(cfg, b, journal)
         s.w.plant = P_
         s.cell = cells.Cell(cell, P_)

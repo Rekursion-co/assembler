@@ -427,5 +427,17 @@
 ["pallet 283","mill",{"metal":"soft","cutters":["B","C10","D2.5","D3.3","D4.2","D4.5","D5.5","D6.5","E10","E4","E6","T3","T4"],"programs":["Outlines/feeds_N18_F6_2b_side_free_o_xp.nc@16,10","Outlines/feeds_N18_F6_2b_side_motor_h_xn.nc@0,74","Outlines/feeds_N20_Y2_a_cradle_h_xp.nc@4,138","Outlines/feeds_N20_Y2_b_cradle_h_xn.nc@51,138","Programs/L-Dispatch-station/014_zn.nc@98,138","Outlines/H-Finishing_Z3_Braked_plunge_rail_h_yn.nc@447,138","Outlines/feeds_N18_F6_2b_side_free_h_xn.nc@0,174","Outlines/J390_N14_-408_linear_motor_h_zp.nc@259,174","Programs/H-Stock-saw/009_zn.nc@373,174,90","Outlines/J457_N18_Origin_wedge-1_o_yn.nc@425,174,90"]},14.9,24.0],
 ["pallet 284","mill",{"metal":"soft","cutters":["B","C10","D2.5","D4.5","D5","D8","E10","E3X","E4","E6","T3"],"programs":["Outlines/C-Passive-scanner_Y1_Linear_motor_trackR_motor_plate_h_yp.nc@0,10","Outlines/C-Passive-scanner_Y1_Linear_motor_trackR_motor_plate_o_yp.nc@118,10","Outlines/C-Receiver-adapter_Y1_linear_motor-1_motor_plate_h_yn.nc@236,10","Outlines/C-Receiver-adapter_Y1_linear_motor-1_motor_plate_h_yp.nc@354,10","Outlines/C-Receiver-adapter_Y1_linear_motor-1_motor_plate_o_yn.nc@16,70","Outlines/C-Receiver-adapter_Y1_linear_motor1_motor_plate_h_yn.nc@134,70","Outlines/C-Receiver-adapter_Y1_linear_motor1_motor_plate_h_yp.nc@252,70","Outlines/C-Receiver-adapter_Y1_linear_motor1_motor_plate_o_yp.nc@370,70","Outlines/E-Harness_Z3_mast_motor_plate_h_zn.nc@0,130","Outlines/E-Harness_Z3_mast_motor_plate_h_zp.nc@118,130","Outlines/E-Harness_Z3_mast_motor_plate_o_zn.nc@236,130","Outlines/E-Linear_Y2_Y_servo_guide_motor_plate_h_yn.nc@354,130","Outlines/own_N07_Y3_bar_front_h_yp.nc@0,190","Outlines/H-Polymer_X1_X_stage_rail_h_zn.nc@192,190","Outlines/J159_H-Finishing_Braked_plunge_h_zn.nc@398.8,190"]},33.4,34.0],
 ["pallet 285","mill",{"metal":"soft","cutters":["C10","D4.2","D4.5","D5.5","D8","E10","E10L","E10M","E10X","E6","E6X","H10L","H10X","T6"],"programs":["Outlines/J348_N09_Linear_motor_trackL_h_xn.nc@0,10","Outlines/J348_N09_Linear_motor_trackL_h_xp.nc@85,10","Outlines/J348_N09_Linear_motor_trackL_o_xn.nc@170,10","Outlines/J348_N09_Linear_motor_trackL_o_xp.nc@255,10","Outlines/J185_H-Polymer_X_stage_h_zn.nc@340,10","Outlines/J499_H-Finishing_Servo_way1_h_zp.nc@422,10","Outlines/feeds_N07_F13_spring_block_h_zn.nc@14,78","Outlines/J474_S-Dry-exchange_entry_slide_o_yp.nc@16,102","Outlines/J477_S-Dry-exchange_exit_slide_o_yp.nc@154,102","Outlines/J069_C-Passive-scanner_Servo_wedge_liftL_o_zn.nc@292,102","Outlines/J069_C-Passive-scanner_Servo_wedge_liftL_o_zp.nc@386,102","Outlines/J042_C-Dry-pattern-bench_linear_stage_h_zp.nc@0,170","Outlines/J042_C-Dry-pattern-bench_linear_stage_o_zn.nc@102,170","Outlines/J042_C-Dry-pattern-bench_linear_stage_o_zp.nc@204,170","Outlines/N07_X1_-1strip_slide_housing_h_zp.nc@306,170","Outlines/N07_X1_1strip_slide_housing_h_zp.nc@405,170"]},168.8,36.0]
-]
+],
+"alone":{
+"Mill/X":[-26.0,26.0],
+"Mill/Z":[-26.0,26.0],
+"Mill/Arm":[0.0,26.0],
+"Mill/Clamp":[0.0,3.0],
+"Mill/Y":[-26.0,26.0],
+"Mill/Disc":[0.0,26.0],
+"Mill/Lift":[0.0,26.0]
+},
+"block":{
+
+}
 }

@@ -44,7 +44,7 @@ class Tables:
         f = p / 'data/turned.json'  # parts from the bar: their moves are made when they are needed, see turn.py
         s.turned = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
         s.loops = cable.rows(cell)
-        s.said = []
+        s.said, s.top = [], set()  # top: how far the hot plate goes down plus how high the stack is, for each motor
 
     def wrong(s, t):
         s.said.append(f'{s.cell}: {t}')
@@ -523,6 +523,7 @@ def motors(t):
         len(set().union(*top.values())) > 1
     ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
         t.wrong(f'the press goes down to another height than the stack has: {top}')
+    t.top = set().union(*top.values())
     return out
 
 
@@ -709,6 +710,24 @@ def build(t):
     )
 
 
+def bench(t, q):
+    """What only cellbench.py needs: how far each axis may go alone, and the height at which the axes with springs touch."""
+    import alone
+
+    name = {n.split('/')[1]: n for u in q['units'].values() for n in u}
+    far, high = alone.ranges(t.cell), alone.block(t.cell)
+    presses = {r['name']: next(k for L in q['lists'].values() for m in L if m[2].split(': ')[-1] == r['what'] for k in m[3]) for r in q['rules'] if r['do'] == 'press'}  # fmt: skip
+    for n in presses.values():
+        if n.split('/')[1] not in high:
+            t.wrong(f'{n}: alone.py does not know what this axis presses with')
+    if t.top and {high.get('Press Z')} != t.top:
+        t.wrong(f"the drawing has {high['Press Z']} mm under the hot plate, the moves say {t.top}")
+    return dict(
+        alone={name[n]: v[:2] for n, v in far.items() if n in name},  # the coil of the strip turns by hand
+        block={k: [n, high.get(n.split('/')[1], 0.0)] for k, n in presses.items()},
+    )
+
+
 def text(q):
     """One line for each entry, so that a change shows as a small difference."""
     f = io.StringIO()
@@ -798,6 +817,7 @@ def main():
     for c in CELLS:
         t = Tables(c)
         q = build(t)
+        q |= bench(t, q)
         s = text(q)
         bad += t.said
         p = H / 'cells' / f'{c}.json'
