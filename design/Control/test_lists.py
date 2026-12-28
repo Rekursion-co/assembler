@@ -279,6 +279,13 @@ def raised():
     ):  # fmt: skip
         wrong('the part hangs wrong', lambda: None, lies, word)
 
+    n += (
+        1  # at the very end of an axis a cut may follow the real edge, and nothing else goes farther than it was played
+    )
+    m, a = T.Rig('Gauge').cell.m['Gauge'], dict(kind='servo', unit='mm')
+    got = [m.over(axis, a, move, ()) for axis, move in (('Gauge/Y', dict(cut={})), ('Gauge/Z', dict(cut={})), ('Gauge/Y', {}))]  # fmt: skip
+    if got != [lie.SHIFT, 0.0, 0.0]:
+        bad.append(f'past the end of the ways of cut, height and any other move: {got} mm')
     n += 3
     _, why, *_ = one(before=lambda rig: setattr(rig.B, 'cal', rig.B.cal | dict(place=dict(ball=simcell.STAR, cone=simcell.CONE))))  # fmt: skip
     if 'how high the ring stands' not in why:

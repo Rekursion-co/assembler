@@ -1296,7 +1296,8 @@ def ball():
         had = len(s.marks)
         out = touch(s, r, new)
         w = s.bus.w['Gauge']
-        if len(s.marks) > had and s.sig[r['what']]['kind'] == 'ib':
+        if len(s.marks) > had and s.sig[r['what']]['kind'] == 'ib' and r['axis'][-1] in w.star:
+            # how high the arm runs is no question of the probe, and the slot in the master plate is touched from below
             worst[0] = max(worst[0], abs(s.marks[-1] - w.star[r['axis'][-1]] * r['way'] - w.size))
         return out
 
