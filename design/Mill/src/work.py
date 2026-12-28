@@ -848,7 +848,7 @@ def jobs(write, every=map):
         metal = 'steel' if any([next(hard) for _ in texts]) else 'soft'
         out += [(f'Outlines/{n}', r['key'], many.get(r['key'], 1), metal, t, write) for n, t in texts]
     grade = {}
-    for f in [*DESIGN.glob('Machines/*/parts.csv'), DESIGN / 'Frame/parts.csv']:
+    for f in [*sorted(DESIGN.glob('Machines/*/parts.csv')), DESIGN / 'Frame/parts.csv']:
         for r in table(f):
             grade[f.parent.name, r['no']] = r['grade']
     for r in table(DESIGN / 'Programs/index.csv'):

@@ -26,7 +26,7 @@ The drawing of the gauge cell shows no sizes for the arms. These are assumptions
 - **The arms do not point at the stem.** They pass it at 7 mm. Arms that point at the stem can be 10 mm long and have to stretch when the ball is pushed down: 34 N at 0.4 mm instead of 3 N, and the steel reaches its limit at 0.46 mm. With arms beside the stem the hub turns a little instead.
 - The hub has to be stiff: two plates of steel, 1.5 mm thick, in the shape of the dark middle, one above and one below the star. The same at the outer ends.
 - Two more gauges sit on a strip of the same sheet that is held at one end only. Nothing bends it. It lies in the body, close to the star, so it is as warm as the star.
-- **A stop under the hub** has to end every push straight down at 0.95 mm. There the steel reaches 1000 N/mm2. The control program allows 1.2 mm today.
+- **A stop under the hub** has to end every push straight down at 0.95 mm. There the steel reaches 1000 N/mm2. The control program allows 0.9 mm.
 
 ## How it measures
 
@@ -91,7 +91,7 @@ The card is not the limit, the glue is. That line is an assumption of 0.02 % of 
 
 ### Is it fast enough?
 
-The last 3 mm before a touch are slow. When a part stands too close, the ball meets it at up to 12 mm/s, and the axis needs 0.25 mm to stop. The card shows the touch in time. **But today nobody looks at it on the way:** the control program reads the probe only after the move has ended. A part that hangs 1 mm too low would press the ball down by 1.4 mm and break the star.
+The last 3 mm before a touch are slow. When a part stands too close, the ball meets it at up to 12 mm/s, and the axis needs 0.25 mm to stop. The card shows the touch in time, and the control program watches it on every way to a part (`design/Control`): the axis stops at once. Simulated with real frames, a part that hangs too low pushes the ball by 0.67 mm at most. Without that watching 1 mm too low would press it down by 1.4 mm and break the star.
 
 ## Wiring
 

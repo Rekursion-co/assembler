@@ -68,6 +68,8 @@ flowchart TD
 | `ethercat.py`, `modbus.py`, `bus.py` | Motor drives and sensor modules |
 | `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
 | `bench.py` | Start-up test of one machine |
+| `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure: their moves, their wires and channels, and the tables made for them |
+| `cellbench.py` | First start of a cell. It leads a person through safety, axes, inputs, outputs, forces and drives, and writes down what it finds |
 | `screen.py` | Page for the operator |
 | `sim.py`, `simhw.py`, `eyes.py` | Simulated machines, drives and pictures |
 | `standin.py` | Stand-ins for the packages that talk to real drives and modules. They keep to the makers' manuals |

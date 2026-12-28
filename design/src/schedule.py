@@ -255,7 +255,7 @@ def data():
         x['blank'] = sorted((float(v) for v in re.findall(r'[\d.]+', raw[x['job']]['stock_mm'])[:3]), reverse=True)
     drill = C.defaultdict(lambda: [0, set()])
     item = {}  # number of the drawing for the number of the part in the study. Its programs drill all of its pieces
-    for m in (H / 'Machines').iterdir():
+    for m in sorted((H / 'Machines').iterdir(), key=lambda p: p.name):  # a disk of Linux gives them in any order
         for h in rd(m / 'holes.csv'):
             q = drill[m.name, h['part']]
             item[m.name, h['part']] = f'{m.name}_{h["item"]}'

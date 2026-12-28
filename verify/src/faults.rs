@@ -1844,7 +1844,7 @@ fn gauge() -> Vec<Fault> {
         "a hook of the hatch bar that stands 20 mm beside its place",
         shapes,
         every(|r| {
-            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5400.0 && r.f("x0") < 5440.0 {
+            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5390.0 && r.f("x0") < 5440.0 {
                 more("x0", 20.0)(r);
                 more("x1", 20.0)(r);
             }
