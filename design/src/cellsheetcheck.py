@@ -16,17 +16,18 @@ fixings     every fixing in words is a screw of the cell, a hole that is drawn, 
 import collections as C, concurrent.futures as cf, csv, fnmatch, io, json, math, pathlib, re, sys, types
 
 sys.dont_write_bytecode = True
+import cellsets
 import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge', 'Linear'
+CELLS = *cellsets.ALL, 'Linear'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
 SOME = 'marked.csv', 'welds.csv'  # a cell without a weld has no such file
-FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9}  # ISO 273, medium
-CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8}
-HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15}  # pocket for a cylinder head
-HEX = {3: (2.5, 58, 20), 4: (3, 66, 23), 5: (4, 74, 29), 6: (5, 85, 33), 8: (6, 96, 38)}
+FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
+CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8, 10: 8.5}
+HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15, 10: 18}  # pocket for a cylinder head
+HEX = {3: (2.5, 58, 20), 4: (3, 66, 23), 5: (4, 74, 29), 6: (5, 85, 33), 8: (6, 96, 38), 10: (8, 108, 44)}
 NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2}, steel={3: 1.2, 4: 2.8, 5: 5.5, 6: 9.5, 8: 23})
 WEIGHT = {
     'EN': 2.7,
@@ -41,6 +42,8 @@ WEIGHT = {
     'po': 1.2,
     'PU': 1.2,
     'pl': 1.6,
+    'plywood': 0.65,
+    'bronze': 8.8,
 }
 # ISO 286-2, limits in micrometres: up to this diameter, H6, H7, N7, G7. h6 is H6 the other way round
 ISO = [
@@ -55,6 +58,10 @@ PT = 72 / 25.4
 
 def table(p):
     return list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+
+
+def weight(material):
+    return WEIGHT.get(material) or WEIGHT[material[:2]]
 
 
 def iso(d, code):
@@ -385,7 +392,7 @@ def sheet(t, s):
     if any(abs(a - b) > 0.12 for a, b in zip(size, hi - lo)):
         say(f'size {size}, the shapes give {np.round(hi - lo, 2)}')
     cuts = [(h['bolt'].k, h['bolt'].at, *sorted((h['bolt'].at + h['bolt'].way * e)[h['bolt'].k] for e in (h['a'], min(h['z'], h.get('tip', 1e9) + 2))), {'thread': CORE, 'clearance': FREE, 'counterbore': HEADS}[h['kind']][h['bolt'].m]) for h in t.holes[p.name]]  # fmt: skip
-    kg = p.volume(cuts) * WEIGHT[p.material[:2]] * 1e-6
+    kg = p.volume(cuts) * weight(p.material) * 1e-6
     m = re.search(rf'Mass ({NUM}(?:e-\d+)?) kg', s.said)
     if not m or abs(float(m[1]) - kg) > 0.025 * kg + 0.0005:
         say(f'mass {m and m[1]}, the shapes give {kg:.3g} kg')
@@ -665,10 +672,10 @@ def cuts(t, F, S):
         if not r['material'].startswith(p.material):
             say(f"material {r['material']}")
         p.kept = p.kept or p.volume()
-        kg = p.kept * WEIGHT[p.material[:2]] * 1e-6
+        kg = p.kept * weight(p.material) * 1e-6
         done, buy = float(r['finished_kg']), float(r['buy_kg'])
         # the shapes know no holes for screws: in a sleeve they are half of it
-        lost = sum(math.pi / 4 * float(h['dia']) ** 2 * float(h['depth']) for h in F['holes.csv'] if h['part'] == p.name and h['kind'] != 'bore') * WEIGHT[p.material[:2]] * 1e-6  # fmt: skip
+        lost = sum(math.pi / 4 * float(h['dia']) ** 2 * float(h['depth']) for h in F['holes.csv'] if h['part'] == p.name and h['kind'] != 'bore') * weight(p.material) * 1e-6  # fmt: skip
         if done > kg * 1.04 + 0.001 or done < min(kg * 0.6, (kg - lost) * 0.95):
             say(f'finished mass {done}, the shapes give {kg:.3g} kg')
         if buy < done * len(P) * 0.999:
@@ -845,6 +852,8 @@ def sequence(t, F, S, world):
     }
     shut = {r['parts'] for r in F['open_points.csv'] if r['kind'] == 'no straight way in'}
     there = {}  # part: the step after which it stands in the cell
+    rules = [r for r in table(H / 'inputs/cell_order.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    tied, met = {}, {}  # part: the step that first joins it to something. Two parts of a rule: the step that joins them
     for n, r in enumerate(R, 1):
         say = lambda x: bad.append(f"sequence.csv step {r['step']} {r['part']}: {x}")
         if int(r['step']) != n:
@@ -884,6 +893,11 @@ def sequence(t, F, S, world):
                 group = other
         if 'the line' in group:
             there.update((x, n) for x in group if x not in there)
+        tied.update((x, n) for x in group if len(group) > 1 and x not in tied)
+        for q in rules:
+            k = q['part'], q['other']
+            if k not in met and k[0] in group and k[1] in group:
+                met[k] = n
         if (r['where'] == 'cell') != ('the line' in group):
             say(f"is at the {r['where']}, but it is not")
         if r['comes_from']:
@@ -931,11 +945,14 @@ def sequence(t, F, S, world):
         for x in filter(None, r['held_by'].split('; ')):
             hits = [q for q in t.held if f"{q['by']}: {q['how']}" == x and (q['part'] in names or q['by'] in names)]
             ties.update((q['part'], q['by'], q['how']) for q in hits)
-    for r in table(H / 'inputs/cell_order.csv'):
-        if fnmatch.fnmatchcase(t.name, r['cell']):
-            a, b = there.get(r['part'], 0), there.get(r['other'], 9**9)
-            if a <= b if r['rule'] == 'after' else a != b:
-                bad.append(f"sequence.csv: {r['part']} does not come {r['rule']} {r['other']}: {r['why']}")
+    for r in rules:
+        k = r['part'], r['other']
+        a, b = there.get(k[0], 0), there.get(k[1], 9**9)
+        late = (
+            a < b or a == b and tied[k[1]] >= met[k]
+        )  # both in one group from the bench: the other one was on it first
+        if late if r['rule'] == 'after' else a != b:
+            bad.append(f"sequence.csv: {r['part']} does not come {r['rule']} {r['other']}: {r['why']}")
     for p in t.items:
         if p.name not in team:
             bad.append(f'sequence.csv: {p.name} is never mounted')
@@ -1218,7 +1235,7 @@ def on_the_line(t, F, M, bad, world):
                 say(f'the part has nothing for a head to press on at x {x:g} {k} {v:g}')
                 continue
             into = num(r['long_mm']) - seat
-            most = {'thread': num(r['thread_mm']), 'rivet nut': 2 + {4: 11, 5: 13.5, 6: 15.5, 8: 18}[m]}.get(r['hole'], 99)  # fmt: skip
+            most = {'thread': num(r['thread_mm']), 'rivet nut': 2 + {4: 11, 5: 13.5, 6: 15.5, 8: 18}.get(m, 0)}.get(r['hole'], 99)  # fmt: skip
             if r['hole'] != 'anchor' and not (1.3 * m if r['hole'] == 'thread' else 2 + m) <= into <= most + 0.3:
                 say(f"a screw of {r['long_mm']} mm goes {into:g} mm into the shelf")
             spot = np.array([x, foot + w * seat, v]) if rear else np.array([x, v, foot + w * seat])
@@ -1575,23 +1592,28 @@ def list_faults(t, F):
 
     yield 'the parts come in from the wrong side', 'sequence', through
 
-    def hasty(F):
-        R = F['sequence.csv']
-        i, j = (next(n for n, r in enumerate(R) if r['part'] == x and r['where'] == 'cell') for x in after)
+    def moved(R, i, j):
         R.insert(j, R.pop(i))
         for n, r in enumerate(R, 1):
             r['step'] = str(n)
 
-    after = next(
-        (
-            (r['part'], r['other'])
-            for r in table(H / 'inputs/cell_order.csv')
-            if r['cell'] == t.name and r['rule'] == 'after'
-        ),
-        None,
-    )
-    if after:
-        yield 'a part goes in before the one that has to be there first', 'sequence', hasty
+    def steps(R, pair):
+        return [next(n for n, r in enumerate(R) if x in (r['part'], *r['with_parts'].split(' + ')) and r['where'] == 'cell') for x in pair]  # fmt: skip
+
+    after = [(r['part'], r['other']) for r in table(H / 'inputs/cell_order.csv') if r['cell'] == t.name and r['rule'] == 'after']  # fmt: skip
+    R = F['sequence.csv']
+    for pair in [p for p in after if len(set(steps(R, p))) == 2][:1]:
+        yield 'a part goes in before the one that has to be there first', 'sequence', lambda F: moved(F['sequence.csv'], *steps(F['sequence.csv'], pair))  # fmt: skip
+    for pair in [p for p in after if len(set(steps(R, p))) == 1][:1]:
+
+        def late(F):  # the group is put together without it, and it is added at the end
+            R = F['sequence.csv']
+            i = next(n for n, r in enumerate(R) if r['part'] == pair[1])
+            j = next(n for n, r in enumerate(R) if pair[1] in r['with_parts'].split(' + '))
+            R[j]['with_parts'] = ' + '.join(x for x in R[j]['with_parts'].split(' + ') if x != pair[1])
+            moved(R, i, j)
+
+        yield 'on the bench a part is added too late', 'sequence', late
     yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):

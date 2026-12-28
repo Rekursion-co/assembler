@@ -9,8 +9,8 @@ https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf https://cdn.au
 """
 
 import celldevices
+import cellsets
 
-MODULES = (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'), ('A15', 'MI8'))
 INPUT = {
     'MOSAIC M1S': (17, 19, 21, 23),
     'MI8O2': (17, 19, 21, 23),
@@ -21,7 +21,8 @@ OUTPUT = ('MOSAIC M1S', 'MI8O2')
 LAST = (
     'Scrap drawer switch',
 )  # came after the others and takes what is left, so the inputs of the other cells keep their terminals
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+# openings that nobody reaches into: power goes when they open and comes back by itself when they shut
+AUTO = ('leaf', 'Shutter')
 WARN_S = 5.0  # horn of the line: its two signals may differ for this long at each start
 PLUS = {'X24A': 'controller', 'X24B': 'contacts and locks'}  # two fuses behind the supply G0
 ZERO = ('X0C', '0')
@@ -30,18 +31,18 @@ ZERO = ('X0C', '0')
 class Controller:
     """Hands out inputs, outputs and status terminals. Two channels of a pair stand on one module and see different test outputs."""
 
-    def __init__(s):
-        s.kind = dict(MODULES)
-        s.pairs = [(m, a, a + 1) for m, k in MODULES for a in INPUT.get(k, ())]
+    def __init__(s, modules):
+        s.kind = dict(modules)
+        s.pairs = [(m, a, a + 1) for m, k in modules for a in INPUT.get(k, ())]
         s.single = None
-        s.outs = [(m, a, a + 1, f) for m, k in MODULES if k in OUTPUT for a, f in ((5, 7), (9, 11))]
-        s.state = [(m, t) for m, k in MODULES if k in OUTPUT for t in ((12,) if k == 'MOSAIC M1S' else (8, 12))]
+        s.outs = [(m, a, a + 1, f) for m, k in modules if k in OUTPUT for a, f in ((5, 7), (9, 11))]
+        s.state = [(m, t) for m, k in modules if k in OUTPUT for t in ((12,) if k == 'MOSAIC M1S' else (8, 12))]
         s.used = 0
 
     def take(s, what, name):
         if not what:
             raise SystemExit(
-                f'the safety controller of the cells has no terminal left for {name}. Add a module to MODULES in cellsafe.py: MI8 for inputs, MO2 for outputs, at most four of one kind'
+                f'the safety controller has no terminal left for {name}. Add a module to its set in cellsets.py: MI8 for inputs, MO2 for outputs, at most four of one kind'
             )
         return what.pop(0)
 
@@ -63,9 +64,9 @@ class Controller:
         return (m, str(k)), (m, str(k + 1))
 
 
-def design(cells, setting):
+def design(cells, setting, set_=cellsets.CELLS):
     """cells: {name: Cell with .devices}. Returns (common rows, {cell: rows}, contacts, logic, outputs). A row: (device, terminal, device, terminal, cable or '', mm2, use)."""
-    ctl = Controller()
+    ctl = Controller(set_.modules)
     W, K, L = {c: [] for c in ('', *cells)}, {c: [] for c in ('', *cells)}, {c: [] for c in ('', *cells)}
     strip = dict(n=0)
 
@@ -90,11 +91,11 @@ def design(cells, setting):
     kinds = {c: {d['name']: d for d in cells[c].devices if d['safety'] == 'yes'} for c in cells}
 
     # common: supply, stop buttons, signals of the line
-    for m, k in MODULES:
+    for m, k in set_.modules:
         w('', plus('X24A'), (m, '1'), f'supply of {m}')
         w('', (m, '4'), ZERO, f'supply of {m}')
     for n, m in enumerate(
-        m for m, k in MODULES if k == 'MI8O2'
+        m for m, k in set_.modules if k == 'MI8O2'
     ):  # node number among modules of one kind, manual page 39
         for bit, t in ((1, '2'), (2, '3')):
             if n & bit:
@@ -112,36 +113,23 @@ def design(cells, setting):
     for c in cells:
         for a, b in (('11', '12'), ('21', '22')):
             K[''].append((f'{c} Stop button', a, b, 1, f'{c} Stop button'))
-    line = ctl.pair('signals of the line')
-    w('', plus('X24B'), ('power K5', '41'), 'the line may run, contact 1', 'WK5')
-    w('', ('power K5', '44'), (line[0], str(line[1])), 'the line may run, contact 1', 'WK5')
-    w('', ('power K2', '14'), (line[0], str(line[2])), 'the line may run, contact 2', 'WK2')
-    w('', ('power X0', '0'), ZERO, 'one zero for both controllers, on earth in the power cabinet only', 'WK2', 1.5)
-    K[''] += [('power K5', '41', '44', 1, 'line'), ('power K2', '13', '14', 1, 'line')]
-    q = [f'{line[0]}:{line[i]}' for i in (1, 2)]
     e = [f'{stop[0]}:{stop[i]}' for i in (1, 2)]
-    L[''] += [
-        ('ES', 'E-STOP', ' '.join(e), 3, 'ms filter', 'no stop button of a cell pressed'),
-        ('DIFF', 'XOR', ' '.join(q), '', '', 'the two signals of the line differ'),
-        (
-            'LATE',
-            'DELAY rising edge',
-            'DIFF',
-            WARN_S + 3,
-            's',
-            'they differ for longer than the horn of the line sounds',
-        ),
-        ('LBAD', 'SR FLIP FLOP', 'LATE', '', '', 'one of them hangs. Only switching the supply off clears this'),
-        ('LGOOD', 'NOT', 'LBAD', '', '', ''),
-        (
-            'LINE',
-            'AND',
-            ' '.join(q) + ' LGOOD',
-            '',
-            '',
-            'doors of the line shut, no stop there, no smoke, horn is over',
-        ),
-    ]
+    L[''].append(('ES', 'E-STOP', ' '.join(e), 3, 'ms filter', 'no stop button of a cell pressed'))
+    if set_.line:
+        line = ctl.pair('signals of the line')
+        w('', plus('X24B'), ('power K5', '41'), 'the line may run, contact 1', 'WK5')
+        w('', ('power K5', '44'), (line[0], str(line[1])), 'the line may run, contact 1', 'WK5')
+        w('', ('power K2', '14'), (line[0], str(line[2])), 'the line may run, contact 2', 'WK2')
+        w('', ('power X0', '0'), ZERO, 'one zero for both controllers, on earth in the power cabinet only', 'WK2', 1.5)
+        K[''] += [('power K5', '41', '44', 1, 'line'), ('power K2', '13', '14', 1, 'line')]
+        q = [f'{line[0]}:{line[i]}' for i in (1, 2)]
+        L[''] += [
+            ('DIFF', 'XOR', ' '.join(q), '', '', 'the two signals of the line differ'),
+            ('LATE', 'DELAY rising edge', 'DIFF', WARN_S + 3, 's', 'they differ for longer than the horn of the line sounds'),  # fmt: skip
+            ('LBAD', 'SR FLIP FLOP', 'LATE', '', '', 'one of them hangs. Only switching the supply off clears this'),
+            ('LGOOD', 'NOT', 'LBAD', '', '', ''),
+            ('LINE', 'AND', ' '.join(q) + ' LGOOD', '', '', 'doors of the line shut, no stop there, no smoke, horn is over'),  # fmt: skip
+        ]
 
     codes = {}  # which springs belong to a channel at each hatch
     for r in celldevices.rd('inputs/cell_codes.csv'):
@@ -173,8 +161,8 @@ def design(cells, setting):
         I['pairs'] = [q or ctl.pair(f'{c} {g[0]}') for g, q in zip(I['groups'], I['pairs'])]
 
     out = {}
-    for n, c in enumerate(cells, 1):
-        I, have, p = inputs[c], kinds[c], 'MFLG'[n - 1] + '_'
+    for n, letter, c in zip(set_.numbers, set_.letters, cells):
+        I, have, p = inputs[c], kinds[c], letter + '_'
         k = [f'K{n}{i}' for i in range(1, 6)]
         out[c] = dict(power=k[:2], unlock=[], beam=[], may=k[4], locks=I['locks'], inputs=I)
         good, gates = ['ES'], {}
@@ -226,7 +214,9 @@ def design(cells, setting):
                 d = f'Wheel speed sensor {i}'
                 for a, b in zip(t, ('+', '-', 'out')):
                     w(c, ('A14', str(a)), (d, b), d, f'WB {d}', 0.34)
-        good += [v for d, v in gates.items() if d != 'Small wheel switch' and 'leaf' not in d]
+        good += [v for d, v in gates.items() if d != 'Small wheel switch' and not any(a in d for a in AUTO)]
+        auto = [v for d, v in gates.items() if 'Shutter' in d]
+        may = [p + 'RST', *(['LINE'] if set_.line else []), *auto]
         if o:
             chain(
                 c,
@@ -241,7 +231,7 @@ def design(cells, setting):
         L[c] += [
             (p + 'OK', 'AND', ' '.join(good), '', '', 'nothing speaks against a start'),
             (p + 'RST', 'USER RESTART MONITORED', f'{p}OK {r[0]}:{r[1]}', '', '', 'the blue button was pressed and let go after that'),  # fmt: skip
-            (p + 'RUN', 'AND', f'{p}RST LINE', '', '', 'the cell may run'),
+            (p + 'RUN', 'AND', ' '.join(may if len(may) > 1 else [*may, 'ES']), '', '', 'the cell may run'),
             (p + ('COAST' if zero else 'POWER'), 'DELAY falling edge', p + 'RUN', setting(c, 'coast_s'), 's', 'the drives brake under control before power goes'),  # fmt: skip
         ]
         if zero:
@@ -271,7 +261,7 @@ def design(cells, setting):
                 (p + 'STILL', 'DELAY rising edge', p + 'OFF', setting(c, 'wait_s'), 's', 'longer than anything runs down without a brake'),  # fmt: skip
                 (p + 'ASK', 'NOT', f'{o[0]}:{o[1]}', '', '', 'the open button is held'),
                 (p + 'GOOD', 'NOT', p + 'KF', '', '', 'both contactors have really opened'),
-                (p + 'FREE', 'AND', ' '.join([p + 'STILL', p + 'ASK', p + 'GOOD', *zero]), '', '', 'the locks may get current'),  # fmt: skip
+                (p + 'FREE', 'AND', ' '.join([p + 'STILL', p + 'ASK', p + 'GOOD', *zero, *auto]), '', '', 'the locks may get current'),  # fmt: skip
                 (p + 'UF', 'OSSD DOUBLE', f'{m}:{a} {m}:{b} {p}FREE {m}:{f}', 0.3, 's external K delay', f'outputs of {k[2]} and {k[3]}'),  # fmt: skip
             ]
             for q in k[2:4]:
@@ -329,8 +319,9 @@ def design(cells, setting):
 
 if __name__ == '__main__':
     S = {(r['cell'], r['key']): float(r['value']) for r in celldevices.rd('inputs/cell_electric.csv') if r['unit'] != 'part'}  # fmt: skip
-    R = design({c: celldevices.build(c) for c in celldevices.CELLS}, lambda c, k: S[c, k])
-    print(R['free'], R['strip'], {c: len(v) for c, v in R['wires'].items()})
-    for c in R['logic']:
-        for r in R['logic'][c]:
-            print(c, r[:5])
+    for s in cellsets.SETS:
+        R = design({c: celldevices.build(c) for c in s.cells}, lambda c, k: S[c, k], s)
+        print(R['free'], R['strip'], {c: len(v) for c, v in R['wires'].items()})
+        for c in R['logic']:
+            for r in R['logic'][c]:
+                print(c, r[:5])

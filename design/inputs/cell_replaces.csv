@@ -18,3 +18,4 @@ Gauge,Gauge/inputs/more.csv,input board,the same board
 Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
 Gauge,Gauge/inputs/more.csv,stop relay and locks,"stop relay and stop button"
 Gauge,Gauge/inputs/more.csv,cables,every cable stands in the new list
+Lift,Lift/inputs/more.csv,cable to the cell above,every cable stands in the new list

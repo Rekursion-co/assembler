@@ -13,10 +13,10 @@ import sys
 
 import celldevices
 import cellducts
+import cellsets
 from electrical_sizes import AMP, FUSES, RHO
 
 BK, BL, PE, DC, DZ = 'black', 'light blue', 'green-yellow', 'blue', 'white-blue'
-CF = 'cells cabinet'
 HOME = 2.5  # mm2 behind a breaker of 16 A or more. The table of the line allows 1.5 just so, the usual rule is 2.5
 SMALL = 0.34  # mm2 of a sensor cable
 PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}  # inputs and outputs of the CL57E-4A for motor 1 to 4
@@ -49,13 +49,19 @@ def fuse_for(amps):
 class Plan:
     """The wires of one cell. home: {device: place}, place is the cells cabinet, 'cabinet' of the cell, or a point (x, y, z)."""
 
-    def __init__(s, cell, no, home, setting):
+    def __init__(s, cell, no, home, setting, set_=cellsets.CELLS):
         s.cell, s.no, s.home, s.set = cell, no, home, setting
+        s.big = set_.cabinet  # name of the cabinet that the cells of a set share
+        s.feed_mm2 = 6 if set_.line else 2.5
+        s.port = 'A20'  # the RS485 port
+        if not set_.line:  # it stands beside the computer in the cabinet of the first set
+            s.port = f'{cellsets.CELLS.cabinet} A20'
+            home[s.port] = tuple(setting('*', f'cabinet_{k}') for k in 'xyz')
         s.W, s.fuses, s.circuits, s.comb, s.count = [], [], [], {}, C.Counter()
         s.dev = {d['name']: d for d in cell.devices}
         s.ducts = cellducts.read(cell) if hasattr(cell, 'box') else None
-        s.cab = next(cell.at[n] for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.at)
-        s.cf = tuple(setting('*', f'cabinet_{k}') for k in 'xyz')
+        s.cab = next((cell.at[n] for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.at), None)
+        s.cf = tuple(setting(set_.key, f'cabinet_{k}') for k in 'xyz')
         s.pc = tuple(setting('*', f'power_{k}') for k in 'xyz')
 
     # places and lengths
@@ -65,19 +71,19 @@ class Plan:
         if d.startswith('power '):
             return 'power cabinet'
         if re.match(r'(K\d\d|A1\d|XA|X0C|X24A|X24B|XP|R\d|FB|G0|PC4|A20|SW)', d):
-            return CF
+            return s.big
         raise KeyError(f'{s.cell.name}: where is {d}?')
 
     def point(s, p):
-        return {CF: s.cf, 'cabinet': s.cab, 'power cabinet': s.pc}.get(p, p)
+        return {s.big: s.cf, 'cabinet': s.cab, 'power cabinet': s.pc}.get(p, p)
 
     def length(s, a, b):
         a, b = s.place(a), s.place(b)
         if a == b and isinstance(a, str):
-            return 0.8 if a == CF else 0.5  # over the ducts of one cabinet, usual value
-        if a in (CF, 'power cabinet'):
+            return 0.8 if a == s.big else 0.5  # over the ducts of one cabinet, usual value
+        if a in (s.big, 'power cabinet'):
             a, b = b, a
-        far = b in (CF, 'power cabinet')
+        far = b in (s.big, 'power cabinet')
         p, q = s.point(a), s.point(b)
         way = (s.ducts.way(q, p, far) if s.ducts else cellducts.apart(p, q)) / 1000
         return round(way * 1.1 + (1.5 if far else 0.6), 1)
@@ -114,14 +120,14 @@ class Plan:
 
     def earth(s, d, t='PE', mm2=2.5):
         p = s.place(d)
-        bar = 'PEC' if p == CF else 'PE'
+        bar = 'PEC' if p == s.big else 'PE'
         s.count['bar ' + bar] += 1
         s.w((d, t), (bar, s.count['bar ' + bar]), PE, 'earth', mm2, 0, cable='WPE ' + d if isinstance(p, tuple) else '')
 
     # 24 V
     def tooth(s, name, where):
         """Next free clamping point of a comb of terminals. Each terminal takes two wires. A comb in the cells cabinet has a C behind its name."""
-        k = name + ('C' if where == CF else '')
+        k = name + ('C' if where == s.big else '')
         s.home.setdefault(k, where)
         s.count[k] += 1
         n = s.count[k]
@@ -152,7 +158,7 @@ class Plan:
             if group not in s.fused:
                 s.fused[group] = s.feed(f'{group} ({"stay on" if side == "on" else "off in a stop"})', side, loads)
             f, a = s.fused[group]
-            m = max(area(loads, s.length(f[0], 'PEC' if where == CF else 'PE'), 24, 0.03, a), 0.75)
+            m = max(area(loads, s.length(f[0], 'PEC' if where == s.big else 'PE'), 24, 0.03, a), 0.75)
             s.comb[k] = m
             s.w(f, s.tooth('X' + group, where), DC, f'24 V for {group}', m, 24, loads, cable=f'W X{group}')
             if where != s.place(f[0]):
@@ -165,7 +171,7 @@ class Plan:
         if s.place(dev) == where:
             return s.w((dev, term), end, DC, use, 0.5, 24, amps)
         s.count['X1' + where] += 1
-        t = ('X1' + ('C' if where == CF else ''), s.count['X1' + where])
+        t = ('X1' + ('C' if where == s.big else ''), s.count['X1' + where])
         s.home.setdefault(t[0], where)
         s.w((dev, term), t, '', use, SMALL, 24, amps, cable=cable)
         s.w(t, end, DC, use, 0.5, 24, amps)
@@ -190,8 +196,8 @@ def mains(p):
     total = sum(r['full'] for r in rows)
     main = next(f'C{a}' for a in (16, 20, 25) if a >= 1.15 * total)
     m = max(HOME, area(total, 1, 230, 0.03, float(main[1:])))
-    p.w(('XP', f'L of {c}'), (f'FB{n}0', '1'), BK, f'feed of the {c} cell', 6, 230, total)
-    p.w(('XP', 'N'), (f'FB{n}0', 'N'), BL, f'feed of the {c} cell', 6, 230, total)
+    p.w(('XP', f'L of {c}'), (f'FB{n}0', '1'), BK, f'feed of the {c} cell', p.feed_mm2, 230, total)
+    p.w(('XP', 'N'), (f'FB{n}0', 'N'), BL, f'feed of the {c} cell', p.feed_mm2, 230, total)
     p.w((f'FB{n}0', '2'), (f'R{n}', '1'), BK, 'to the residual current device', m, 230, total)
     p.w((f'FB{n}0', "N'"), (f'R{n}', 'N'), BL, 'to the residual current device', m, 230, total)
     stop = sum(r['full'] for r in rows if r['off'])
@@ -222,7 +228,7 @@ def mains(p):
                 a, b = (k, '2/T1'), (k, '4/T2')
         p.w(a, (r['to'], r['terms'][0]), BK, f'mains of {r["to"]}', q, 230, r['full'], cable=cable)
         p.w(b, (r['to'], r['terms'][1]), BL, f'mains of {r["to"]}', q, 230, r['full'], cable=cable)
-        if p.place(r['to']) == CF:
+        if p.place(r['to']) == p.big:
             p.earth(r['to'], 'PE', q)
         else:
             p.w(('PEC', f'{r["to"]}'), (r['to'], 'PE'), PE, f'mains of {r["to"]}', q, 0, cable=cable)
@@ -386,7 +392,7 @@ def signals(p):
             p.w((n, b), p.tooth('X0', where), DZ, f'supply of {n}', 0.75, 24, 0.1)
         for x in 'AB' if t != 'CAN' else ():
             colour, what = 'white' if x == 'A' else 'brown', f'RS485 line {p.no}, address {i}'
-            last = ('A20', f'{p.no}{x}') if i == p.first_bus else p.bus[x]
+            last = (p.port, f'{p.no}{x}') if i == p.first_bus else p.bus[x]
             last = p.tooth(*last) if last[0] == 'XB' else last
             to = p.bus[x] = (n, x)
             if own and x == 'A':
@@ -494,7 +500,7 @@ def wire_signal(p, d, m, typ, k, kind, text):
     if kind == 'ao':
         t = 'power in' if n == 'Laser source' else 'place in'
         p.sig(n, t, end, text + (', 20 mA through 187 ohm at the source are 3.74 V' if n == 'Laser source' else ''), cable='W laser signals' if n == 'Laser source' else '')  # fmt: skip
-        k = 'XAGND' + ('C' if where == CF else '')  # the module has one clamp for all signal zeros
+        k = 'XAGND' + ('C' if where == p.big else '')  # the module has one clamp for all signal zeros
         if not p.count[k]:
             p.w((m, 'AGND'), p.tooth('XAGND', where), DC, 'zero of the analog outputs', 0.5, 24, 0.02)
         return p.w(
@@ -616,12 +622,12 @@ def network(p, last):
                 cable=f'WN {d["name"]}',
             )
             last = (d['name'], 'OUT', p.place(d['name']))
-    return (f'{p.cell.name} {last[0]}', *last[1:2], p.point(last[2]) if last[2] != CF else CF)
+    return (f'{p.cell.name} {last[0]}', *last[1:2], p.point(last[2]) if last[2] != p.big else p.big)
 
 
-def build(cell, no, home, setting, safety, last):
+def build(cell, no, home, setting, safety, last, set_=cellsets.CELLS):
     """safety: (wires of cellsafe for this cell). Returns the plan and the end of the network chain."""
-    p = Plan(cell, no, home, setting)
+    p = Plan(cell, no, home, setting, set_)
     p.done, p.fused = set(), {}
     D = cell.devices
     G = {d['name']: d['signal'] for d in D if d['kind'] == 'supply'}

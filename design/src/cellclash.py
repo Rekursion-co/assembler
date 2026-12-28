@@ -13,10 +13,11 @@ import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+import cellsets
 import numpy as np
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
-CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge'
+CELLS = cellsets.ALL
 TIGHT, GRID, STEP = 0.12, 11, 5.0  # mm, points a side, mm between two looks
 I3 = np.eye(3)
 F = (np.arange(GRID) + 0.5) / GRID
@@ -506,9 +507,11 @@ def check(name, still, pool):
 def test(name):
     """Plants faults in the tables of a cell. Each has to add a line to the right list."""
 
-    def nudge(T):
-        r = next(r for r in T['shapes'] if r['shape'] == 'box' and float(r['x1']) - float(r['x0']) > 60)
-        r['z1'] = str(float(r['z1']) + 3)
+    def nudge(T):  # parts of a weld may stand in each other
+        weld = {r[k] for r in T['held'] if 'weld' in r['how'] for k in ('part', 'by')}
+        r = next(r for r in T['shapes'] if r['shape'] == 'box' and float(r['x1']) - float(r['x0']) > 60 and r['name'] not in weld)  # fmt: skip
+        for k in ('x1', 'z1'):
+            r[k] = str(float(r[k]) + 3)
 
     def short(T):
         T['screws'][5]['long'] = '6'

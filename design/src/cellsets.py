@@ -1,0 +1,59 @@
+"""Which cells hang together electrically. A set has one cabinet, one safety controller, one feed and one folder for the tables that its cells share.
+
+The four cells of the line are the first set. The machines of the second line have sets of their own, because the controller and the cabinet of the first one are full,
+and because nobody should have to open its checked program for a machine that comes later.
+A cell keeps its number for good: it stands in the names of its contactors, breakers and residual current device, and says which line of the RS485 port it has.
+"""
+
+import dataclasses
+
+
+@dataclasses.dataclass(frozen=True)
+class Set:
+    cabinet: str  # its name, also as a place in the tables
+    folder: str
+    cells: tuple
+    numbers: tuple
+    letters: str  # begin the names of the logic of each cell
+    modules: tuple  # of the safety controller, from left to right
+    fans: int = 2
+    supply: str = 'supply 24 V 240 W'  # for the safety circuit and the fans
+    line: bool = True  # hangs on the feed and on the stop of the line, and has the computer
+
+    def number(s, cell):
+        return s.numbers[s.cells.index(cell)]
+
+    @property
+    def together(s):
+        """The name of the whole set in the lists of what is shared."""
+        return 'all four' if s.line else 'all'
+
+    @property
+    def key(s):
+        """The name of the set in the column cell of inputs/cell_electric.csv."""
+        return '*' if s.line else s.cabinet
+
+
+CELLS = Set(
+    'cells cabinet',
+    'Electrical/Cells',
+    ('Motors', 'Mill', 'Lathe', 'Gauge'),
+    (1, 2, 3, 4),
+    'MFLG',
+    (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'), ('A15', 'MI8')),
+)
+SETS = (
+    CELLS,
+    Set(
+        'axis cabinet',
+        'Electrical/AxisCabinet',
+        ('Lift',),
+        (6,),
+        'T',
+        (('A10', 'MOSAIC M1S'),),
+        fans=1,
+        supply='supply 24 V 120 W',
+        line=False,
+    ),
+)
+ALL = tuple(c for s in SETS for c in s.cells)

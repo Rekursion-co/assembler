@@ -10,10 +10,11 @@ import ast, collections as C, csv, math, pathlib, re, sys
 sys.dont_write_bytecode = True
 import numpy as np
 
+import cellsets
 import fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+CELLS = cellsets.ALL
 UNITS = ('Linear',)  # our own linear unit, two cells of the first line stand on it
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'

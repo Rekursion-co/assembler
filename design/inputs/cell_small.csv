@@ -107,3 +107,12 @@ Lathe,two small ball bearings,bearing 688 pair of the tail idler,1,pieces,1,,
 Gauge,runs in a bush,plain bush of the wrist worm,1,pieces,1,,
 Gauge,shoulder and ring,retaining ring of the back pad,1,pieces,1,,
 Gauge,with a stud M5x16,set screw M5x16,1,pieces,1,,
+Lift,thread lock of low,"thread lock 222, low strength, 10 ml",0.05,ml,10,Motors,
+Lift,^Axis lift screw: M12,"grease, 400 g",10,g,400,Motors,"for the whole rod and the shoes, again twice a year"
+Lift,four anchors M10,stud anchor M10x90,4,pieces,1,,
+Lift,one anchor M10,stud anchor M10x90,1,pieces,1,,
+Lift,^Axis lift (wall (out|left|right)|roof): a wide washer,wide washer M6,10.75,pieces,1,,"one under each of the 43 heads"
+Lift,washers in the gap,washer M6,4,pieces,1,,
+Lift,rivet nut in the top tube of the guard,rivet nut M6 for the guard,1,pieces,1,,
+Lift,set both strips level,"shim rings 5 x 10, 0.1 to 1 mm, a set",0.125,sets,1,,
+Lift,Foil under it|thin sheet under the foot,"steel foil 0.1 mm, 100 x 300",0.1,sheets,1,,

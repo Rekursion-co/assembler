@@ -1,4 +1,4 @@
-"""Checks the electric design of the four cells from its tables alone, without the code that wrote them.
+"""Checks the electric design of the cells from its tables alone, without the code that wrote them. Cells that share a cabinet are checked together.
 
 python evals/cellwiring.py         one line for each mistake, exit code 1 if there is one
 python evals/cellwiring.py --test  plants mistakes and fails if one of them is not noticed
@@ -21,6 +21,8 @@ D = pathlib.Path(__file__).resolve().parents[1] / 'design'
 rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 SHARED = 'Electrical/Cells'
+SETS = {SHARED: CELLS, 'Electrical/AxisCabinet': ('Lift',)}  # folder of what a set of cells shares
+NUMBER = {'Motors': 1, 'Mill': 2, 'Lathe': 3, 'Gauge': 4, 'Lift': 6}  # it stands in the names of the contactors
 tree = ast.parse((D / 'src/electrical.py').read_text(encoding='utf-8'))
 AMP = {0.14: 1, 0.22: 1.5} | next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'AMP' for t in n.targets))  # fmt: skip
 RHO = 0.0195  # ohm mm2/m, copper at 50 C
@@ -38,12 +40,15 @@ STATES = {
 }  # contacts of other devices, no device of their own
 BAR = re.compile(r'^(X24[ABK]|X0C|XP|PE|PEC|power .*)$')
 INSIDE = re.compile(
-    r'^(K\d\d|A\d\d|FB\d\d|R\d|F\d|G0|XP|XA|X0C?|X1C?|X24[ABK]|X\w+|PEC?|PC4|A20|SW|Q\d|KB|cell frame.*|power .*|(Motors|Mill|Lathe|Gauge) U\d)$'
+    r'^(K\d\d|A\d\d|FB\d\d|R\d|F\d|G0|XP|XA|X0C?|X1C?|X24[ABK]|X\w+|PEC?|PC4|A20|SW|Q\d|KB|cell frame.*|power .*|mains plug|cells cabinet A20|('
+    + '|'.join(NUMBER)
+    + r') U\d)$'
 )  # the network goes on to the drive of the next cell
 
 
-def load():
-    T = {}
+def load(SHARED=SHARED):
+    CELLS = SETS[SHARED]
+    T = dict(cells=CELLS, shared=SHARED)
     for c in (*CELLS, SHARED):
         base = c if c == SHARED else f'{c}/electrical'
         T[c] = {k: rd(f'{base}/{k}.csv') for k in ('devices', 'wires', 'circuits', 'fuses', 'layout', 'contacts')}
@@ -53,14 +58,19 @@ def load():
     T['codes'] = rd('inputs/cell_codes.csv')
     T['guard'] = rd('Frame/guard.csv')
     T['line locks'] = rd('Electrical/Safety/contacts.csv')
-    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'(^|[a-z] )[Hh]atch( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
+    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'((^|[a-z] )[Hh]atch|lift door)( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
     T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
     T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
+    S = {r['key']: r['value'] for r in rd('inputs/cell_electric.csv')}
+    T['cabinet'] = T[SHARED]['devices'][0]['name']
+    T['plug'] = 0.0
+    if 'Motors' not in CELLS:  # a plug of its own, and no laser box
+        T['plug'] = float(S['plug_A'])
+        return T
     T['Motors']['cables'] = rd('Motors/electrical/cables.csv')
     T['gland'] = rd('Motors/electrical/gland.csv')
     T['shapes'] = rd('Motors/data/shapes.csv')
-    T['hose'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'gland_hose_mm')
-    T['building'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'building_A')
+    T['hose'], T['building'] = float(S['gland_hose_mm']), float(S['building_A'])
     return T
 
 
@@ -168,7 +178,7 @@ def ends(w):
 
 
 def check(T):
-    bad = []
+    bad, CELLS, SHARED = [], T['cells'], T['shared']
     say = lambda c, x: bad.append(f'{c}: {x}')
     shared = {d['name'] for d in T[SHARED]['devices']}
     allw = [(c, w) for c in (*CELLS, SHARED) for w in T[c]['wires']]
@@ -176,7 +186,7 @@ def check(T):
     for c in (*CELLS, SHARED):
         own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
         if c == SHARED:
-            own |= {f'{x} Stop button' for x in CELLS} | {'cells cabinet door', 'cells cabinet mounting plate', 'cells cabinet housing'}  # fmt: skip
+            own |= {f'{x} Stop button' for x in CELLS} | {f'{T["cabinet"]} {x}' for x in ('door', 'mounting plate', 'housing')}  # fmt: skip
         seen = set()
         for i, w in enumerate(T[c]['wires'], 1):
             n = w['wire']
@@ -287,15 +297,16 @@ def check(T):
 
     # phases
     ph = C.Counter()
-    for r in T['line']:
+    for r in T['line'] if not T['plug'] else ():
         ph[r['phase']] += num(r['input_A'])
     for r in C_:
-        if r['phase'] not in ('L1', 'L2', 'L3'):
+        if r['phase'] not in (('L',) if T['plug'] else ('L1', 'L2', 'L3')):
             say(r['cell'], f'{r["circuit"]} has no phase')
         ph[r['phase']] += num(r['full_A'])
     for k, v in ph.items():
-        if v > min(T['building'], FILTER_A):
-            say(SHARED, f'{k} carries {v:.1f} A, the building gives {T["building"]:g}')
+        most = T['plug'] or min(T['building'], FILTER_A)
+        if v > most:
+            say(SHARED, f'{k} carries {v:.1f} A, the building gives {most:g}')
 
     # ways of the mains: without one of the two contactors nothing that a stop switches off may have mains
     for c in CELLS:
@@ -304,7 +315,7 @@ def check(T):
         groups = [(['power'], off)]
         if any(d['name'] == 'Laser source' for d in T[c]['devices']):
             groups += [(['laser'], ['Laser source', 'Laser lamp']), (['heat'], [d['name'] for d in T[c]['devices'] if 'heaters, goes off' in d['signal']])]  # fmt: skip
-        no = CELLS.index(c) + 1
+        no = NUMBER[c]
         poles = {
             'power': [f'K{no}1', f'K{no}2'],
             'laser': [f'K{no}3', f'K{no}4'],
@@ -342,7 +353,7 @@ def check(T):
     # ways to the danger: every door of the guard has a lock, every hatch of a cell a lock or a board of springs, and all of them stand in the contacts
     locks = {r['device'] for r in T['line locks'] if re.fullmatch(r'B\d', r['device'])}
     doors = [r for r in T['guard'] if r['kind'] == 'door']
-    if len(locks) != len(doors):
+    if len(locks) != len(doors) and not T['plug']:
         say('line', f'the guard has {len(doors)} doors and the safety circuit {len(locks)} locks')
     for c in CELLS:
         watched = {r['device'] for r in T[c]['contacts']}
@@ -352,24 +363,28 @@ def check(T):
                 say(c, f'nothing watches {h}')
 
     # the laser box: whatever opens has a switch, and no cable goes through a wall without a hole
-    for way, name in (('Door leaf', 'Door leaf switch'), ('Roof', 'Laser cover switch'), ('Scrap drawer', 'Scrap drawer switch')):  # fmt: skip
-        if way in T['parts']['Motors'] and sum(r['device'] == name for r in T['Motors']['contacts']) < 2:
-            say('Motors', f'{way} opens the laser box and has no switch with two contacts')
-    gland(T, say)
+    if 'Motors' in CELLS:
+        for way, name in (('Door leaf', 'Door leaf switch'), ('Roof', 'Laser cover switch'), ('Scrap drawer', 'Scrap drawer switch')):  # fmt: skip
+            if way in T['parts']['Motors'] and sum(r['device'] == name for r in T['Motors']['contacts']) < 2:
+                say('Motors', f'{way} opens the laser box and has no switch with two contacts')
+        gland(T, say)
 
     # boards of the hatches
-    pairs = [tuple(sorted((int(r['spring_a']), int(r['spring_b'])))) for r in T['codes']]
+    codes = T['codes'] if 'Gauge' in CELLS else []
+    pairs = [tuple(sorted((int(r['spring_a']), int(r['spring_b'])))) for r in codes]
     if len(set(pairs)) < len(pairs):
         say('Gauge', 'two hatches have a pair of springs in common')
     by = C.defaultdict(list)
-    for r, p in zip(T['codes'], pairs):
+    for r, p in zip(codes, pairs):
         by[r['hatch']] += p
         if p[1] - p[0] < 2:
             say('Gauge', f'hatch {r["hatch"]}: springs {p} are neighbours, a chip could join them')
     for h, p in by.items():
         if len(set(p)) != 4 or not set(p) <= set(range(1, 7)):
             say('Gauge', f'hatch {h}: its two channels share a spring')
-    if len(by) != sum(bool(re.fullmatch(r'Contact board( \d+)?', d['name'])) for d in T['Gauge']['devices']):
+    if 'Gauge' in CELLS and len(by) != sum(
+        bool(re.fullmatch(r'Contact board( \d+)?', d['name'])) for d in T['Gauge']['devices']
+    ):
         say('Gauge', 'inputs/cell_codes.csv has another number of hatches than the drawings')
 
     # places
@@ -377,7 +392,7 @@ def check(T):
     for c in (*CELLS, SHARED):
         for i in T[c]['layout']:
             room[i['cabinet']][i['device']] = tuple(num(i[k]) for k in ('x', 'y', 'width', 'height'))
-    plates = {'cells cabinet': (750, 1150)}
+    plates = {T['cabinet']: (750, 1150)}
     for cab, items in room.items():
         L = sorted(items.items(), key=lambda t: t[1][0])
         for a, (n, (x, y, w, h)) in enumerate(L):
@@ -509,26 +524,67 @@ def plants():
     ]
 
 
+def strangers():
+    """Cells with an electric design that this check does not know."""
+    known = {c for s in SETS.values() for c in s}
+    return [f'{p.parent.name}: nobody checks its wires' for p in D.glob('*/electrical') if p.parent.name not in known and (p.parent / 'data/axes.csv').exists()]  # fmt: skip
+
+
+def plants_lift():
+    S = 'Electrical/AxisCabinet'
+
+    def put(c, find, **k):
+        return lambda T: next(w for w in T[c]['wires'] if all(re.fullmatch(v, w[x]) for x, v in find.items())).update(k)
+
+    def lose(c, name):
+        def f(T):
+            keep = [w for w in T[c]['wires'] if name not in (w['from_device'], w['to_device'])]
+            assert len(keep) < len(T[c]['wires'])
+            for i, w in enumerate(keep, 1):
+                w['wire'] = str(i)
+            T[c]['wires'] = keep
+
+        return f
+
+    def bypass(T):
+        w = next(w for w in T['Lift']['wires'] if w['to_device'] == 'K62' and w['to_terminal'] == '1/L1')
+        T['Lift']['wires'].append(dict(w, wire=str(len(T['Lift']['wires']) + 1), to_terminal='2/T1'))
+
+    return [
+        ('the lift hangs on our own drive', lambda T: T['Lift']['devices'][0].update(driven_by='U1.1 D4')),
+        ('the brake of the lift has no wires', lose('Lift', 'Axis lift motor brake')),
+        ('the sensor at the nut of the lift has no wires', lose('Lift', 'Axis lift gap switch')),
+        ('mains around a contactor of the lift', bypass),
+        ('nobody watches the door of the lift', lambda T: T['Lift'].update(contacts=[r for r in T['Lift']['contacts'] if 'door' not in r['device']])),  # fmt: skip
+        ('the solenoid of the door in the cable of its contacts', put('Lift', dict(to_terminal='E1'), cable='WB Axis lift door lock')),  # fmt: skip
+        ('more than the plug of the cabinet gives', lambda T: T['Lift']['circuits'][2].update(full_A='9.5')),
+        (
+            'the fan of the cabinet is not connected to zero',
+            put(S, dict(from_device='axis cabinet fan 1'), to_device='XA'),
+        ),
+    ]
+
+
 def main():
-    T = load()
-    bad = check(T)
+    TT = {s: load(s) for s in SETS}
+    BB = {s: check(T) for s, T in TT.items()}
     if '--test' in sys.argv:
-        found = 0
-        for name, change in plants():
-            X = copy.deepcopy(T)
+        found, P = 0, [(SHARED, *p) for p in plants()] + [('Electrical/AxisCabinet', *p) for p in plants_lift()]
+        for s, name, change in P:
+            X = copy.deepcopy(TT[s])
             change(X)
-            new = [b for b in check(X) if b not in bad]
+            new = [b for b in check(X) if b not in BB[s]]
             found += bool(new)
             print(f'{name}:', new[0] if new else 'NOT NOTICED')
-        print(f'{found} of {len(plants())} planted mistakes noticed')
-        return found < len(plants())
+        print(f'{found} of {len(P)} planted mistakes noticed')
+        return found < len(P)
+    bad = [*(b for B in BB.values() for b in B), *strangers()]
     for b in bad[:60]:
         print(b)
-    W = [w for c in (*CELLS, SHARED) for w in T[c]['wires']]
-    drop = max(num(w['drop_pct']) for w in W)
-    print(
-        f'{len(W)} wires, {sum(len(T[c]["devices"]) for c in (*CELLS, SHARED))} devices, largest drop {drop} %, mistakes {len(bad)}'
-    )
+    for s, T in TT.items():
+        W = [w for c in (*SETS[s], s) for w in T[c]['wires']]
+        drop = max(num(w['drop_pct']) for w in W)
+        print(f'{T["cabinet"]}: {len(W)} wires, {sum(len(T[c]["devices"]) for c in (*SETS[s], s))} devices, largest drop {drop} %, mistakes {len(BB[s])}')  # fmt: skip
     return bool(bad)
 
 

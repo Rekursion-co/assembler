@@ -26,7 +26,8 @@ H = cp.H
 N = cp.N
 WORKERS = int(os.environ.get('SHEET_WORKERS', '3'))
 GRADE = {'EN AW-6082': 'EN AW-6082-T6', 'EN AW-5754': 'EN AW-5754-H22', 'S275': 'S275JR', 'C45': 'C45 bright', 'brass': 'brass CW614N', 'PETG': 'PETG', 'mineral': 'mineral casting', 'GPO-3': 'GPO-3 glass laminate', 'plywood': 'plywood, film faced'}  # fmt: skip
-FAMILY = {'EN': 'aluminium', 'S2': 'steel', 'C4': 'steel', 'br': 'steel', 'plyw': 'wood'}  # brass comes in the thicknesses of steel
+# brass comes in the thicknesses of steel
+FAMILY = {'EN': 'aluminium', 'S2': 'steel', 'C4': 'steel', 'br': 'steel', 'plyw': 'wood'}
 WAY = {(0, 1): '+x', (0, -1): '-x', (1, 1): '+y', (1, -1): '-y', (2, 1): '+z', (2, -1): '-z'}
 KIND = {'head': 'counterbore', 'clear': 'clearance', 'thread': 'thread', 'bore': 'bore'}
 

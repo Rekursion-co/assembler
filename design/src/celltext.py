@@ -2,9 +2,7 @@
 
 import collections as C
 
-import cellcabinet
 import celldevices
-import cellsafe
 
 SIGN = 'Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.'
 OPEN = {  # what a person still has to do, by cell
@@ -95,7 +93,7 @@ def moving(cell, line):
 
 def buying(B):
     """Everything that the electric design adds to the lists of the cells. usd is the sum of the line."""
-    P, L = B['prices'], []
+    P, L, all_ = B['prices'], [], B['set'].together
 
     def line(cell, item, n, unit='pieces', price=None, note=''):
         p = P[item] if price is None else dict(part_number=item, usd=price, basis='guess', source='0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half')  # fmt: skip
@@ -120,15 +118,15 @@ def buying(B):
         line(c, 'single wires and ends', 1)
         line(c, 'earth bar 24 screws', 1)
     for item, k in sorted(C.Counter(d['item'] for d in B['shared']).items()):
-        line('all four', item, k)
-    line('all four', 'residual current breaker', 1, note='R0 of the supply G0')
-    line('all four', 'breaker 1P+N', len(balance(B)) + len(B['plans']), note='one for each circuit and one in front of each cell')  # fmt: skip
+        line(all_, item, k)
+    line(all_, 'residual current breaker', 1, note='R0 of the supply G0')
+    line(all_, 'breaker 1P+N', len(balance(B)) + len(B['plans']), note='one for each circuit and one in front of each cell')  # fmt: skip
     items = [i for s in B['shelves'].values() for i in s.items]
     for k in ('terminal', 'fuse terminal'):
-        line('all four', k, sum(i['kind'] == k for i in items))
-    line('all four', 'earth bar 24 screws', 2)
-    line('all four', 'single wires and ends', 1)
-    cables('all four', B['common'].numbered)
+        line(all_, k, sum(i['kind'] == k for i in items))
+    line(all_, 'earth bar 24 screws', 2)
+    line(all_, 'single wires and ends', 1)
+    cables(all_, B['common'].numbered)
     return L
 
 
@@ -136,9 +134,13 @@ def replaced(B):
     """Lump sums in the lists of the cells that the new list takes the place of. usd is the sum of the line, before freight and reserve."""
     out = []
     for r in celldevices.rd('inputs/cell_replaces.csv'):
+        if r['cell'] not in B['set'].cells:
+            continue
         row = next((q for q in celldevices.rd(r['table']) if q['item'] == r['item']), None)
         n, each = (float(row.get('pieces') or 1), float(row['usd'])) if row else (0, 0)
         out.append(dict(cell=r['cell'], table=r['table'], item=r['item'], pieces=n, usd_each=each, usd=round(n * each, 2), why=r['why'] if row else 'not in that table any more'))  # fmt: skip
+    if not B['set'].line:
+        return out
     # verify/src/models/motormaking.rs counts one bought drive for four step motors, and starters.csv a drive with each small motor
     p = next(p for p in B['plans'] if p.cell.name == 'Motors')
     steps = sum(d['material'] in celldevices.STEP for d in p.cell.parts if d['make'] == 'buy')
@@ -316,7 +318,16 @@ def gauge():
 
 
 def settings(B):
-    R, T = B['safe'], ['# Settings of the safety controller of the cells', '']
+    R, S = B['safe'], B['set']
+    T = [
+        (
+            '# Settings of the safety controller of the cells'
+            if S.line
+            else f'# Settings of the safety controller in the {S.cabinet}'
+        ),
+        '',
+    ]
+    kinds = [k for _, k in S.modules]
     T += [
         f'> {SIGN}',
         '',
@@ -324,20 +335,24 @@ def settings(B):
         '',
         '**Not loaded, not tested, not released.**',
         '',
-        f'- Units: {", ".join(f"{m} {k}" for m, k in cellsafe.MODULES)}. The three MI8O2 have the node numbers 0, 1 and 2, the MI8 is node 0 of its own kind.',
-        '- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on. On the MI8 they are 9 to 12.',
+        f'- Units: {", ".join(f"{m} {k}" for m, k in S.modules)}.'
+        + ' The three MI8O2 have the node numbers 0, 1 and 2, the MI8 is node 0 of its own kind.' * S.line,
+        '- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on.'
+        + ' On the MI8 they are 9 to 12.' * ('MI8' in kinds),
         '- OSSD DOUBLE: reset automatic, external K time monitoring on. Terminals 7 and 11 are their feedback.',
         '- Terminals 8 and 12 are status outputs. They are not safe and only tell the program that a cell may run.',
         f'- Free: {R["free"]["inputs"]} inputs, {R["free"]["pairs"]} pairs among them, {R["free"]["output_pairs"]} double outputs, {R["free"]["status"]} status outputs.',
         '',
     ]
     for c, rows in R['logic'].items():
+        if not rows:
+            continue
         T += [f'## {c or "For all cells"}', '', *table([(a, b, i, f'{v} {u}'.strip(), m) for a, b, i, v, u, m in rows], ('name', 'block', 'connected to', 'value', 'what it means')), '']  # fmt: skip
     T += [
         '## To ask the maker before ordering',
         '',
         '- The coil of the LC1D09BD on an output: the same question as for the contactors of the line, see [the settings of the line](../Safety/settings.md).',
-        '- The sensor PR08-2DP on the MV0.',
+        *(['- The sensor PR08-2DP on the MV0.'] if 'MV0' in kinds else []),
         '',
     ]
     return '\n'.join(T)
@@ -349,7 +364,7 @@ def shared(B):
     f = {k: v + (g['full_A'] if k == B['low'] else 0) for k, v in B['full'].items()}
     u = {k: v + (g['load_A'] if k == B['low'] else 0) for k, v in B['usual'].items()}
     top, limit = max(f.values()), S('*', 'building_A')
-    heat = next(h for h in B['heat'] if h['cabinet'] == cellcabinet.CF)
+    heat = next(h for h in B['heat'] if h['cabinet'] == B['set'].cabinet)
     buy = buying(B)
     by = C.Counter()
     for r in buy:
@@ -359,7 +374,7 @@ def shared(B):
         gone[r['cell']] += r['usd']
     rows = [(c['cell'] if c['circuit'] != 'FB50' else 'laser', c['phase']) for c in B['circuits']]
     laser = next(c for c in B['circuits'] if c['circuit'] == 'FB50')
-    own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MI8') + usd('MV0')
+    own, four = sum(usd(k) for _, k in B['set'].modules), 4 * usd('MI8O2') + usd('MI8') + usd('MV0')
     T = ['# Cells cabinet', '', f'> {SIGN}', '']
     T += [
         'A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.',
@@ -385,7 +400,7 @@ def shared(B):
         '',
         '## Safety controller',
         '',
-        f'The controller of the line has 0 free inputs and 0 free outputs. The four cells need {R["free"]["inputs_used"]} inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: {", ".join(k for _, k in cellsafe.MODULES)}, US${own:,.0f}. '
+        f'The controller of the line has 0 free inputs and 0 free outputs. The four cells need {R["free"]["inputs_used"]} inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: {", ".join(k for _, k in B["set"].modules)}, US${own:,.0f}. '
         f'Four expansion modules MI8O2, an MI8 and an MV0 on the controller of the line would cost US${four:,.0f} and would open its checked program again.',
         '',
         '- The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.',
