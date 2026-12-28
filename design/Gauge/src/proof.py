@@ -72,7 +72,9 @@ class Solid:
         part = lambda k: [('xyz'.index(q[0]), *map(float, q[1:].split())) for q in row[k].split('|') if q]  # noqa: E731
         s.holes, s.sinks = part('holes'), part('sinks')
 
-    def has(s, P, tight=0.0):
+    def has(s, P, wider=0.0):
+        """Is there metal at these places? wider: bores count so much wider. The tables draw arcs of an outline with short chords, and between
+        such an arc and the bore on the same line would stay crumbs of a hundredth."""
         P = np.asarray(P, float)
         on = np.zeros(len(P), bool)
         z = P[:, s.k]
@@ -87,7 +89,11 @@ class Solid:
             Q = P[w]
             a, b = (i for i in range(3) if i != k)
             on[
-                w[(Q[:, k] > u - 1e-6) & (Q[:, k] < v + 1e-6) & ((Q[:, a] - x) ** 2 + (Q[:, b] - y) ** 2 < d * d / 4)]
+                w[
+                    (Q[:, k] > u - 1e-6)
+                    & (Q[:, k] < v + 1e-6)
+                    & ((Q[:, a] - x) ** 2 + (Q[:, b] - y) ** 2 < (d / 2 + wider) ** 2)
+                ]
             ] = False
         for k, x, y, at, way, big, small in s.sinks:
             if not len(w):
@@ -610,7 +616,7 @@ class Replay:
                     on = ((X > 0) & (X < s.solid.size)).all(2)
                     k = np.argwhere(on)
                     if len(k):
-                        hit = s.solid.has(X[on])
+                        hit = s.solid.has(X[on], 0.02)
                         for m in {words[near[w[i + q]]] for q in k[hit, 0]}:
                             s.no(f'4 the {n.lower()} is in the metal: {m}')
 

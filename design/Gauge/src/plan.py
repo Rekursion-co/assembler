@@ -147,8 +147,9 @@ def grips(s, slim=False):
                 )
                 if not (x2 > x0 - 0.05 and x3 < x1 + 0.05):
                     continue
-            ys, zs, a = contact(s, x1, y, w, high, top, 1)
-            _, _, b = contact(s, x0, y, w, high, top, -1)
+            # the lowest 0.3 mm of the pads do not count: the arm does not stand that exactly over a step
+            ys, zs, a = contact(s, x1, y, w, high + 0.3, top, 1)
+            _, _, b = contact(s, x0, y, w, high + 0.3, top, -1)
             both = a & b
             n = both.sum()
             if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 10 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
