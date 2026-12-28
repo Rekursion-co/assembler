@@ -30,6 +30,7 @@ runout_mm,0.02,mm,cone in its collet
 teeth,2,pieces,edges of the cutter
 feed_alu,20,mm/s,along the edge
 feed_steel,8,mm/s,along the edge
+feed_hole,3.5,mm/s,"straight into a hole over the cone, about 2 s for the usual 7 mm. Assumption"
 rpm_alu,9000,1/min,"own motor M36, 160 m/min at the edge"
 rpm_steel,4500,1/min,"80 m/min for carbide in plain steel"
 press_alu,1500,N/mm2,"cutting pressure of 6082 for very thin chips, twice the usual value"
@@ -37,8 +38,8 @@ press_steel,4200,N/mm2,"the same for plain steel"
 brush_s,4,s,for one upright corner
 brush_steel_x,2,x,twice as slow for steel
 settle_s,1,s,the arm comes to rest before each touch
-read_s,0.2,s,time over which the probe is read
-touch_s,6.4,s,"one touch with its way there and back, from the played moves"
+read_s,0.3,s,"time over which the probe is read, from the simulated cell of the control program"
+touch_s,6.6,s,"one touch with its way there and back, without the rest and the reading. With settle_s and read_s 7.9 s, from the simulated cell of the control program with real waiting times"
 hole_s,5,s,"one hole over the cone, there and back"
 side_s,5,s,"one edge over the cone, there and back, without the way along it"
 half_s,60,s,"a part over 320 mm: two more turns and four more sides, from the played moves"

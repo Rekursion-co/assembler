@@ -21,6 +21,7 @@ import shapely.geometry as G
 from shapely.ops import unary_union
 
 sys.dont_write_bytecode = True
+import pace  # noqa: E402
 import posed  # noqa: E402
 import shapes  # noqa: E402
 import work  # noqa: E402
@@ -709,31 +710,24 @@ def floors(s, g, order, line):
 # --- the program
 
 
-def seconds(way, speed, accel):
-    return 2 * math.sqrt(way / accel) if way < speed * speed / accel else way / speed + speed / accel
-
-
 class Program:
-    """Writes the rows. It knows where every axis stands, and the time that the cell needs."""
+    """Writes the rows. It knows where every axis stands."""
 
     def __init__(s, name, part, metal):
         s.name, s.part, s.metal = name, part, metal
-        s.rows, s.sizes, s.at, s.station, s.c, s.time = [], [], {}, '', 0, 0.0
+        s.rows, s.sizes, s.at, s.station, s.c = [], [], {}, '', 0
         s.g = None
         s.high = 0.0  # Z
         s.touches = 0
+        s.meant = {}  # number of a step: the lines of the inspection plan for which it touches
+        s.raised = {}  # number of a step that comes down to the cone: mm that the part stays over the ring
 
-    def do(s, what, station, to=None, piece='', act='', by='', feed=0.0):
+    def do(s, what, station, to=None, piece='', act='', by=''):
         to = {k: round(float(v), 3) + 0.0 for k, v in (to or {}).items()}
-        long = 0.0
         for k, v in to.items():
             q = AXES[k]
             if not float(q['low']) - 0.001 <= v <= float(q['high']) + 0.001:
                 raise No(f'the axis {k} ends before {what}')
-            long = max(long, seconds(abs(v - s.at.get(k, v)), float(q['speed']), float(q['accel'])))
-        if feed:
-            long = math.hypot(*(to[k] - s.at[k] for k in ('X', 'Y') if k in to)) / feed
-        s.time += long
         s.at |= to
         text = ';'.join(f'{k}={v:g}' for k, v in to.items())
         s.rows.append(dict(motor=s.name, step=len(s.rows) + 1, station=station, what=what, to=text, act=act, piece=piece, by=by))  # fmt: skip
@@ -865,7 +859,7 @@ class Plan:
         s.order = (90, -90, 0, 180) if part.l > P['long_mm'] else (0, 180, 90, -90)
         s.p = Program(name, part, metal)
         s.why = []
-        s.done_sizes = []
+        s.done_sizes, s.on_faces = [], []
         slim = part.l < 3 * 16 if slim is None else slim
         got = s.hold(slim)
         if got is None and not slim:
@@ -961,11 +955,11 @@ class Plan:
         p = s.p
         p.part = part
         s.g_now = g
-        s.find(part, g)
         left = part.edges()
         s.total += sum(e.length for *_, e in left)
         before = sum(e.length for *_, e in left)
-        runs = around(part, g, s.order, left, s.level)
+        runs = around(part, g, s.order, left, bool(unders(part, g, s.order)))
+        s.find(part, g, runs)
         s.cut(part, g, runs)
         # what the jaws hide, or what is out of reach from here: hold it at another place
         hidden = sum(e.length for *_, e in left)
@@ -998,13 +992,12 @@ class Plan:
         _, g, q, runs, rest = best
         s.shift(part, g, q)
         s.regrips += 1
-        s.find(part, g)
+        s.find(part, g, runs)
         left[:] = rest
         s.cut(part, g, runs)
 
     def cut(s, part, g, runs):
         p = s.p
-        feed = P['feed_steel'] if s.metal == 'steel' else P['feed_alu']
         for c in s.order:
             own = [r for r in runs if r.c == c]
             if not own:
@@ -1019,15 +1012,14 @@ class Plan:
                 small = r.kind == 'small'
                 p.across('hole over the cone' if small else 'over the cone', 'cutter', M[0])
                 p.do('into the hole' if small else 'down on the ring' if not r.raise_ else 'down beside the edge', 'cutter', p.z(RING + r.raise_ - r.z))  # fmt: skip
-                if small:
-                    p.time += 2.0
+                if r.raise_:
+                    p.raised[len(p.rows)] = round(float(r.raise_), 3)
                 for q in () if small else M[1:]:
-                    p.do('along the edge', 'cutter', p.xy(q), feed=feed)
+                    p.do('along the edge', 'cutter', p.xy(q))
                 p.up('cutter')
 
     def brush(s, part, got):
         p = s.p
-        slow = P['brush_s'] * (P['brush_steel_x'] if s.metal == 'steel' else 1)
         for c in s.order:
             for _, A, lows, long in [q for q in got if q[0] == c]:
                 p.enter('brush', c)
@@ -1035,7 +1027,6 @@ class Plan:
                 p.do('down', 'brush', p.z(lows[0]))
                 p.do('into the bristles', 'brush', p.xy(A[0]))
                 p.do('down along the corner', 'brush', p.z(lows[1]))
-                p.time += slow
                 p.do('back', 'brush', p.xy(A[1]))
                 p.up('brush')
                 s.reached['corners'] += long
@@ -1104,12 +1095,13 @@ class Plan:
         for _ in range(times):
             p.do(what, 'probe', p.xy(M[0]))
             p.do('back', 'probe', p.xy(M[1]))
-            p.time += P['settle_s'] + P['read_s']
             p.touches += 1
         p.up('probe')
 
-    def find(s, part, g):
-        """Where the part really is: two touches on each long side and one on an end, and the height of its lower side."""
+    def find(s, part, g, runs):
+        """Where the part really is: two touches on each long side and one on an end, and the height of its lower side. That is touched at two places as
+        far apart as they can be if the cone cuts without the ring, because there a part that hangs askew would get a wide and a narrow end.
+        """
         spots = []
         for way in ((1, 0), (-1, 0)):
             got = sides(part, g, way, s.order, 2)
@@ -1123,8 +1115,7 @@ class Plan:
                 break
         if spots[-1][3] != 'touches an end':
             raise No('no flat wall for the ball on its ends, so the cell cannot find its edges')
-        low = unders(part, g, s.order)
-        s.level = bool(low)
+        low = unders(part, g, s.order, 2 if any(r.raise_ for r in runs) else 1)
         for c in s.order:
             for q in spots:
                 if q[0] == c:
@@ -1133,7 +1124,7 @@ class Plan:
                 if q[0] == c:
                     s.lower(q)
 
-    def lower(s, q, what='touches the lower side', high=0.0):
+    def lower(s, q, what='touches the lower side', high=0.0, size=None):
         p = s.p
         c, at = q
         p.enter('probe', c)
@@ -1141,10 +1132,13 @@ class Plan:
         p.across('over the ball', 'probe', M)
         p.do('down', 'probe', p.z(TIP + NEAR - high))
         p.do(what, 'probe', p.z(TIP - high))
+        step = len(p.rows)
+        if size:
+            p.meant[step] = [size]
         p.do('back', 'probe', p.z(TIP + NEAR - high))
-        p.time += P['settle_s'] + P['read_s']
         p.touches += 1
         p.up('probe')
+        return step
 
     def measure(s, part, later=()):
         """Fitted bores, depths and faces of the inspection plan with eight touches each, and every other hole once, as far as they open
@@ -1162,27 +1156,30 @@ class Plan:
         deep = {q: floors(part, g, s.order, q) for q in s.sizes if q.kind == 'depth' and q not in s.done_sizes}
         flat = [q for q in s.sizes if q.kind == 'flat' and q not in s.done_sizes]
         rail = unders(part, g, s.order, 7) if flat and flat[0].good(part, g) else []
+        on_rail = []
         for c in s.order:
             for i, at, mid, e, top in found:
                 if at == c:
-                    s.hole(c, mid, e, top, int(P['touches'] / 2) if todo[i] in lines else 1)
+                    s.hole(c, mid, e, top, int(P['touches'] / 2) if todo[i] in lines else 1, lines.get(todo[i]))
                     s.felt.add(todo[i])
             for q, (at, spots) in deep.items():
                 if at == c:
                     for _ in range(int(P['touches'] / 4)):
                         for Q, high in spots:
-                            s.lower((c, Q), 'touches the floor' if high else 'touches the lower side', high)
+                            s.lower((c, Q), 'touches the floor' if high else 'touches the lower side', high, q)
                     s.done_sizes.append(q)
             for q in rail:
                 if q[0] == c:
-                    s.lower(q)
+                    on_rail.append(s.lower(q))
         s.done_sizes += lines.values()
         if len(rail) >= 5:
             s.faces += 1
+            s.on_faces += on_rail
             if s.faces == 2:  # the plan does not say which of the two faces lies under the rail
                 s.done_sizes += flat
+                p.meant |= dict.fromkeys(s.on_faces, flat)
 
-    def hole(s, c, mid, e, deep, times):
+    def hole(s, c, mid, e, deep, times, size=None):
         p = s.p
         p.enter('probe', c)
         w = back(c, 0.0, 1.0)
@@ -1193,7 +1190,8 @@ class Plan:
         for _ in range(times):
             for f in (-1, 1):
                 p.do('touches the hole', 'probe', go(f))
-                p.time += P['settle_s'] + P['read_s']
+                if size:
+                    p.meant[len(p.rows)] = [size]
                 p.touches += 1
         p.do('to the middle', 'probe', go(0))
         p.up('probe')
@@ -1319,7 +1317,7 @@ def best(name, body, metal, sizes=()):
         if done > 0.985 * q.total:
             break
     if got is None:
-        raise No(max(set(why), key=why.count) if why else 'too large, too small or too thin')
+        raise No(max(dict.fromkeys(why), key=why.count) if why else 'too large, too small or too thin')
     q = got[1]
     q.p.sizes = [
         dict(
@@ -1357,5 +1355,5 @@ if __name__ == '__main__':
     p = job(sys.argv[1])
     q = p.plan
     print(p.name, p.lies, q.A.size, f'{q.A.kg():.3f} kg', q.ga, '|', q.gb, '|', q.line)
-    print(f'{q.total:.0f} mm of edges, {q.reached}, rims of holes across {q.A.rims():.0f}, corners left {sum(c[3] - c[2] for c in q.corners):.0f}, {len(p.rows)} rows, {p.time:.0f} s, {p.touches} touches')  # fmt: skip
+    print(f'{q.total:.0f} mm of edges, {q.reached}, rims of holes across {q.A.rims():.0f}, corners left {sum(c[3] - c[2] for c in q.corners):.0f}, {len(p.rows)} rows, {pace.lasts(p.rows, p.metal):.0f} s, {p.touches} touches')  # fmt: skip
     print([(round(z, 1), round(e.length, 1)) for z, e in q.left], q.why)

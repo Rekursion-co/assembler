@@ -200,7 +200,6 @@ class Stage:
             for r in table('data/loops.csv'):
                 e = s.ends[r['axis']]
                 e[0], e[1] = max(e[0], float(r['low'])), min(e[1], float(r['high']))
-        s.speed = {r['axis']: (float(r['speed']), float(r['accel'])) for r in table('data/axes.csv')}
         s.P = {r['name']: float(r['value']) for r in table('inputs/process.csv')}
         box = lambda n: next(b for b in s.c.parts if b.name == n)  # noqa: E731
         s.ring = max(q.hi[2] for q in box('Ring').add)
@@ -309,7 +308,6 @@ class Replay:
         s.tools = {}
         s.play(clash)
         s.edges()
-        s.seconds()
 
     def no(s, text):
         if text not in s.bad:
@@ -761,20 +759,6 @@ class Replay:
         if ok.any():
             s.narrow, s.wide = best[ok].min(), best[ok].max()
 
-    def seconds(s):
-        out, c = 0.0, s.g.c
-        for r, (a, b, *_) in zip(s.rows, s.after):
-            way = np.abs(b - a)
-            if r['what'].startswith('along'):
-                out += np.linalg.norm(way) / s.g.P['feed_steel' if s.metal == 'steel' else 'feed_alu']
-                continue
-            long = 0.0
-            for i, x in enumerate(c.axes):
-                v, k = s.g.speed[x.name]
-                long = max(long, 2 * math.sqrt(way[i] / k) if way[i] < v * v / k else way[i] / v + v / k)
-            out += long
-        s.time = out
-
 
 def put(r, **to):
     """A row with other places of some axes."""
@@ -898,7 +882,7 @@ def show(name):
     began = time.process_time()
     forms = {r['shape']: r for r in table('data/part_shapes.csv')}
     q = Replay(stage, p.rows, p.sizes, Solid(forms[p.shape]), p.lies, p.metal)
-    print(f'{name}: {q.places} places, {q.total:.0f} mm of edges, {q.done:.0f} by the cone ({q.narrow:.2f} to {q.wide:.2f} mm wide), {q.brushed:.0f} by the brush, {q.thin:.0f} too thin, friction {q.safe:.1f} times the load, {q.time:.0f} s. Looked at in {time.process_time() - began:.1f} s')  # fmt: skip
+    print(f'{name}: {q.places} places, {q.total:.0f} mm of edges, {q.done:.0f} by the cone ({q.narrow:.2f} to {q.wide:.2f} mm wide), {q.brushed:.0f} by the brush, {q.thin:.0f} too thin, friction {q.safe:.1f} times the load. Looked at in {time.process_time() - began:.1f} s')  # fmt: skip
     print('   touched:', {k: len(v) for k, v in q.touched.items()})
     for b in q.bad:
         print('  ', b)

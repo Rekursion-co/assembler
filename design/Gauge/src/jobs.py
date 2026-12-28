@@ -1,10 +1,16 @@
 """What the gauge cell can do for every made part of the line. Writes data/jobs.csv and data/proved.csv.
 
-python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--fresh] [--no-proof] [--check] [--play]. Every different part gets its list of moves from plan.py, and
-proof.py replays the list over the true shape. That is some hours of one processor for the whole line. What was found is kept outside the project
-under the content of the shape, the tables of the cell and the programs, so a second run only repeats what has changed. --every takes each n-th list
-by name, a sample that nobody has chosen, --fresh forgets what was kept. --check says whether the saved tables are those of today, without proving
-again. The hardest lists are saved in data/worst_moves.csv and data/worst_pieces.csv, and --play sends them through design/src/cellclash.py too.
+python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--fresh] [--no-proof] [--check] [--play] [--lists [folder [part ...]]] [--test]. Every different
+part gets its list of moves from plan.py, and proof.py replays the list over the true shape. That is some hours of one processor for the whole line.
+What was found is kept outside the project under the content of the shape, the tables of the cell and the programs, so a second run only repeats what has
+changed. Times in inputs/process.csv change no move, so they do not count there. --every takes each n-th list by name, a sample that nobody has
+chosen, --fresh forgets what was kept. --check says whether the saved tables are those of today, without proving again. The hardest lists are saved in
+data/worst_moves.csv and data/worst_pieces.csv, and --play sends them through design/src/cellclash.py too.
+
+--lists writes the lists for the control program into design/Gauge/lists or another folder, two files for each: <list>.csv has the columns of data/moves.csv,
+feed, the mm/s on a way that cuts, size, the line of design/Parts/inspection.csv for which a touch is made, and raised, the mm that the part stays over
+the ring from this row on, so that the height of the arm sets the chamfer. <list>.pieces.csv has the columns of data/pieces.csv. A list is only written if data/proved.csv has the sum of
+these two files, and was proved with the tables and programs of today. --test plants faults there.
 
 takes: yes if the cell breaks all edges but a few millimetres and measures all sizes that the inspection plan asks for. partly if something stays for a person.
 """
@@ -13,6 +19,7 @@ import collections as C
 import concurrent.futures as cf
 import csv
 import hashlib
+import io
 import json
 import pathlib
 import sys
@@ -27,11 +34,8 @@ JOBS, PROVED = HOME / 'data/jobs.csv', HOME / 'data/proved.csv'
 WORST = {'data/moves.csv': 'data/worst_moves.csv', 'data/pieces.csv': 'data/worst_pieces.csv'}
 FEW, SHARE = 3.0, 0.01  # mm and share of the edges that may stay without calling the part partly done. Assumption
 KEEP = pathlib.Path(tempfile.gettempdir()) / 'assembler_gauge_jobs'
-OWN = (
-    'src/plan.py',
-    'src/posed.py',
+PLANNER, CELL = ('src/plan.py', 'src/posed.py'), (
     'src/cell.py',
-    'inputs/process.csv',
     'data/shapes.csv',
     'data/parts.csv',
     'data/axes.csv',
@@ -53,11 +57,39 @@ def digest(*parts):
     return hashlib.sha256('|'.join(parts).encode()).hexdigest()[:24]
 
 
-CODE = digest(text(OWN))
-# the planted faults at the end of proof.py do not change what a proof says
-TEST = digest(*(q.split('\ndef put(')[0] for q in (text(TESTS[:1]), text(TESTS[1:]), (HOME.parent / 'src/cellclash.py').read_text(encoding='utf8').split('\ndef test(')[0])))  # fmt: skip
+def cut(path, begin, end):
+    """A piece of a program, for what only needs that piece."""
+    return text([path]).split(begin)[1].split(end)[0]
+
+
+ERRORS = cut('src/work.py', '\ndef errors(', '\ndef kind(')  # they decide which sizes the cell takes
+LAYS = cut('src/shapes.py', '\ndef lays(', '\ndef outside(')
+
+
+def numbers_read(process):
+    """The lines of inputs/process.csv that planner or proof read. Times and prices are read by pace.py and work.py only."""
+    code = text(PLANNER + CELL[:1] + TESTS[:1]) + ERRORS + LAYS
+    return ';'.join(
+        f'{q["name"]}={q["value"]}' for q in csv.DictReader(io.StringIO(process)) if f"'{q['name']}'" in code
+    )
+
+
+def sums(process):
+    """Of all that a plan hangs on, of all that a proof hangs on besides its list, and of both."""
+    read = numbers_read(process)
+    plan = digest(text(PLANNER), ERRORS, LAYS, read, text(CELL))
+    # the planted faults at the end of proof.py do not change what a proof says
+    proof = digest(read, text(CELL), *(q.split('\ndef put(')[0] for q in (text(TESTS[:1]), text(TESTS[1:]))), (HOME.parent / 'src/cellclash.py').read_text(encoding='utf8').split('\ndef test(')[0])  # fmt: skip
+    return plan, proof, digest(plan, proof)[:12]
+
+
+CODE, TEST, TABLES = sums(text(['inputs/process.csv']))
 sys.path.insert(1, str(HOME.parent / 'src'))
 STAGE = None
+
+
+def plan_name(key, form, sizes):
+    return f'{digest("plan 2", CODE, key, json.dumps(form), repr([(q.no, q.key) for q in sizes]))}.json'
 
 
 def planned(key):
@@ -67,7 +99,7 @@ def planned(key):
 
     form = plan.tables()[1][key[:-1]]
     sizes = plan.all_sizes(key)
-    p = KEEP / f'{digest("plan", CODE, key, json.dumps(form), repr([q.key for q in sizes]))}.json'
+    p = KEEP / plan_name(key, form, sizes)
     if p.exists():
         return json.loads(p.read_text(encoding='utf8'))
     metal = dict(a='aluminium', s='steel')[key[-1]]
@@ -85,7 +117,7 @@ def planned(key):
         out = dict(key=key, why='', lies=q.lies, metal=metal, size=[round(float(v), 2) for v in q.A.size], kg=round(q.A.kg(), 3), edges=round(float(q.total), 1),
                    cone=round(float(q.reached['edges']), 1), brush=round(float(q.reached['corners']), 1), rims=round(side, 1), upright=round(float(up), 1),
                    under=round(float(sum(e.length for _, e in q.left)), 1), note='; '.join(q.why), sizes=[list(v.key) for v in q.done_sizes],
-                   s=round(q.p.time, 1), touches=q.p.touches, holes=len(q.felt), regrips=q.regrips, rows=q.p.rows, pieces=q.p.sizes)  # fmt: skip
+                   touches=q.p.touches, holes=len(q.felt), regrips=q.regrips, rows=q.p.rows, pieces=q.p.sizes, meant={str(k): ' '.join(v.no for v in L) for k, L in q.p.meant.items()}, raised={str(k): v for k, v in q.p.raised.items()})  # fmt: skip
     out['cpu'] = round(time.process_time() - began, 1)
     p.write_text(json.dumps(out), encoding='utf8')
     return out
@@ -104,7 +136,7 @@ def proved(key, q):
 
     form = plan.tables()[1][key[:-1]]
     sum_ = digest(json.dumps(q['rows']), json.dumps(q['pieces']))
-    p = KEEP / f'{digest("proof 2", TEST, text(OWN[2:]), sum_, json.dumps(form))}.json'
+    p = KEEP / f'{digest("proof 3", TEST, sum_, json.dumps(form))}.json'
     if p.exists():
         return json.loads(p.read_text(encoding='utf8'))
     STAGE = STAGE or proof.Stage()
@@ -168,8 +200,104 @@ def by_hand():
     return h, jobs, next(v for k, v in h.items() if k.startswith('X'))
 
 
+def files(q):
+    """The two texts of a list for the control program."""
+    import pace
+
+    out = []
+    moves = [dict(r, feed=v, size=q['meant'].get(str(r['step']), ''), raised=q['raised'].get(str(r['step']), '')) for r, v in zip(q['rows'], pace.feeds(q['rows'], q['metal']))]  # fmt: skip
+    for L in (moves, q['pieces']):
+        f = io.StringIO()
+        w = csv.DictWriter(f, list(L[0]), lineterminator='\n')
+        w.writeheader()
+        w.writerows(L)
+        out.append(f.getvalue())
+    return out
+
+
+def sum_of(moves, pieces):
+    return hashlib.sha256(f'{moves}|{pieces}'.encode()).hexdigest()[:12]
+
+
+def table(path):
+    with open(path, encoding='utf8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def refused(row, moves, pieces, tables=TABLES):
+    """Why this list must not be given to the cell, or an empty text. row: its line in data/proved.csv."""
+    if row is None:
+        return 'it has not been proved'
+    if row['faults']:
+        return 'its proof found a fault'
+    if row['tables'] != tables:
+        return 'the cell or its programs have changed since it was proved'
+    return '' if row['sum'] == sum_of(moves, pieces) else 'it is not the list that was proved'
+
+
+def lists(folder, parts, procs):
+    """Writes the lists of these parts, or of all parts that the cell takes."""
+    want = sorted({r['list'] for r in table(JOBS) if r['list'] and (not parts or r['part'] in parts)})
+    know, big, no = {r['list']: r for r in table(PROVED)}, 0, 0
+    folder.mkdir(parents=True, exist_ok=True)
+    with cf.ProcessPoolExecutor(procs, initializer=keep_in, initargs=(KEEP,)) as pool:
+        for k, q in zip(want, pool.map(planned, want, chunksize=4)):
+            text_ = ['', ''] if q['why'] else files(q)
+            why = q['why'] or refused(know.get(k), *text_)
+            for name, t in zip((f'{k}.csv', f'{k}.pieces.csv'), text_):
+                if why:
+                    (folder / name).unlink(missing_ok=True)  # an old one must not stay
+                else:
+                    (folder / name).write_text(t, encoding='utf8', newline='\n')
+                    big += len(t)
+            if why:
+                no += 1
+                print(f'{k}: {why}')
+    print(f'{len(want) - no} lists in {folder}, {big / 1e6:.0f} MB, {no} refused')
+    return bool(no or not want)
+
+
+def test():
+    """Plants faults in one list and in the tables. Each has to be noticed, and a new time must not make a proved list worthless."""
+    process = text(['inputs/process.csv'])
+
+    def other(name):
+        L = process.split('\n')
+        i = next(i for i, v in enumerate(L) if v.startswith(name + ','))
+        v = L[i].split(',')
+        L[i] = ','.join([v[0], f'{float(v[1]) * 1.1:g}', *v[2:]])
+        return sums('\n'.join(L))[2]
+
+    q = planned(next(r['list'] for r in table(JOBS) if r['list']))
+    m, p = files(q)
+    row = dict(faults='', tables=TABLES, sum=sum_of(m, p))
+    line = m.split('\n')
+    i = next(i for i, v in enumerate(line) if 'along the edge' in v)
+    edge = '\n'.join([*line[:i], line[i].replace('X=', 'X=1'), *line[i + 1 :]])
+    fast = '\n'.join([*line[:i], line[i] + '0', *line[i + 1 :]])
+    noticed = {
+        'another place in a move': refused(row, edge, p),
+        'a feed ten times as fast': refused(row, fast, p),
+        'a move is missing': refused(row, '\n'.join(line[:i] + line[i + 1 :]), p),
+        'another body of the part': refused(row, m, p.replace('box ', 'box 1', 1)),
+        'a list that nobody has proved': refused(None, m, p),
+        'a proof that found a fault': refused(dict(row, faults='6 the arm hits the wall'), m, p),
+        'proved with other tables of the cell': refused(dict(row, tables='0' * 12), m, p),
+        **{f'another {n} in process.csv': other(n) != TABLES for n in ('grip_N', 'friction', 'beside_mm', 'probe_um', 'heavy_kg')},
+    }  # fmt: skip
+    for k, v in noticed.items():
+        print(f'  {"yes" if v else "NO "} {k}: {v}')
+    sound = {'the list as it is': not refused(row, m, p)} | {f'another {n} changes no proof': other(n) == TABLES for n in ('settle_s', 'read_s', 'touch_s', 'feed_steel', 'brush_s', 'people_s', 'usd_h')}  # fmt: skip
+    for k, v in sound.items():
+        print(f'  {"yes" if v else "NO "} {k}')
+    good, fine = sum(map(bool, noticed.values())), sum(sound.values())
+    print(f'planted faults noticed: {good} of {len(noticed)}, sound cases that pass: {fine} of {len(sound)}')
+    return good < len(noticed) or fine < len(sound)
+
+
 def rows(found):
     """data/jobs.csv from what was found."""
+    import pace
     import plan
 
     h, study, added = by_hand()
@@ -202,7 +330,7 @@ def rows(found):
             why = [f'{q[k]:.0f} mm {t}' for k, t in (('rims', 'of rims of holes in its sides'), ('under', 'of edges in corners, slots and beside steps'), ('upright', 'of upright corners')) if q[k] > 1]  # fmt: skip
             why += [q['note']] * bool(q['note']) + [f'{v.what.split(":")[0]}' for v in open_]
             whole = left <= max(FEW, SHARE * q['edges']) and not open_
-            row |= dict(list=key, lies=q['lies'], takes='yes' if whole else 'partly', why='' if whole else ', '.join(why).replace(';', ','), edges_mm=round(q['edges']), left_mm=round(left), sizes_left=len(open_), inspected=' '.join(v.no for v in asked if v not in open_), cell_s=round(q['s']), rest_s=0 if whole else round(hand * left / max(q['edges'], 1), 1))  # fmt: skip
+            row |= dict(list=key, lies=q['lies'], takes='yes' if whole else 'partly', why='' if whole else ', '.join(why).replace(';', ','), edges_mm=round(q['edges']), left_mm=round(left), sizes_left=len(open_), inspected=' '.join(v.no for v in asked if v not in open_), cell_s=round(pace.lasts(q['rows'], q['metal'])), rest_s=0 if whole else round(hand * left / max(q['edges'], 1), 1))  # fmt: skip
         out.append(row)
     return out
 
@@ -250,6 +378,8 @@ def play():
 def main():
     if '--play' in sys.argv:
         return play()
+    if '--test' in sys.argv:
+        return test()
     import plan
 
     arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d  # noqa: E731
@@ -257,6 +387,13 @@ def main():
     if '--fresh' in sys.argv:
         KEEP = pathlib.Path(tempfile.mkdtemp())
     KEEP.mkdir(exist_ok=True)
+    if '--lists' in sys.argv:
+        more = []
+        for v in sys.argv[sys.argv.index('--lists') + 1 :]:
+            if v.startswith('--'):
+                break
+            more.append(v)
+        return lists(pathlib.Path(more[0]) if more else HOME / 'lists', set(more[1:]), arg('--procs', 2))
     keys = sorted(plan.equal_parts())
     every, proof = arg('--every', 1), '--no-proof' not in sys.argv
     if '--check' in sys.argv:
@@ -290,18 +427,14 @@ def main():
         dict(C.Counter(r['takes'] for r in out if r['place'].startswith('cell'))),
     )
     if '--check' in sys.argv:
-        with open(JOBS, encoding='utf8', newline='') as f:
-            old = list(csv.DictReader(f)) != [{k: str(v) for k, v in r.items()} for r in out]
-        with open(PROVED, encoding='utf8', newline='') as f:
-            seen = {r['list']: r['sum'] for r in csv.DictReader(f) if not r['faults']}
-        gone = [
-            k for k in good if seen.get(k) != digest(json.dumps(found[k]['rows']), json.dumps(found[k]['pieces']))[:12]
-        ]
+        old = table(JOBS) != [{k: str(v) for k, v in r.items()} for r in out]
+        know = {r['list']: r for r in table(PROVED)}
+        gone = [k for k in good if refused(know.get(k), *files(found[k]))]
         print(f'data/jobs.csv is {"old" if old else "the one of today"}. Lists that are not proved: {len(gone)}')
         return bool(old or gone)
     write(JOBS, out)
     if proof:
-        write(PROVED, [dict(list=k, moves=len(found[k]['rows']), places=t['places'], edges_mm=t.get('edges', ''), cone_mm=t.get('cone', ''), brush_mm=t.get('brush', ''), narrow=t.get('narrow', ''), wide=t.get('wide', ''), friction=t.get('friction', ''), faults='; '.join(t['bad']), sum=t['sum']) for k in good for t in [tests[k]]])  # fmt: skip
+        write(PROVED, [dict(list=k, sum=sum_of(*files(found[k])), tables=TABLES, moves=len(found[k]['rows']), places=t['places'], edges_mm=t.get('edges', ''), cone_mm=t.get('cone', ''), brush_mm=t.get('brush', ''), narrow=t.get('narrow', ''), wide=t.get('wide', ''), friction=t.get('friction', ''), faults='; '.join(t['bad'])) for k in good for t in [tests[k]]])  # fmt: skip
         hard = worst(found, tests)
         write(HOME / WORST['data/moves.csv'], [r for k in hard for r in found[k]['rows']])
         write(HOME / WORST['data/pieces.csv'], [r for k in hard for r in found[k]['pieces']])
