@@ -74,16 +74,16 @@ def once(f):
 
 
 def contact(s, x0, y, w, low, high, way):
-    """Where a pad lies on the part: how far each strip of 1 mm height, or 0.2 mm on a thin part, is touched, as a grid over y and z. The pad stops at the
+    """Where a pad lies on the part: how far each strip of 0.2 mm height is touched, as a grid over y and z. The pad stops at the
     first metal, so x0 is the outermost point of the part within its window."""
     ys = np.arange(y - w + 0.5, y + w, 1.0)
-    zs = np.linspace(low, high, max(2, math.ceil((high - low) * (1 if high - low > 8 else 5))) + 1)
+    zs = np.linspace(low, high, max(2, math.ceil((high - low) * 5)) + 1)
     zs = (zs[1:] + zs[:-1]) / 2
     on = np.zeros((len(zs), len(ys)), bool)
-    for i, z in enumerate(zs):
-        A = next((A for a, b, A in s.slabs if a <= z <= b), None)
-        if A is not None:
-            on[i] = shapely.contains_xy(A, np.full(len(ys), x0 - way * 0.06), ys)
+    for a, b, A in s.slabs:
+        own = (a <= zs) & (zs < b)
+        if own.any():
+            on[own] = shapely.contains_xy(A, np.full(len(ys), x0 - way * 0.06), ys)
     for k, c, z, a, b, d in s.cross:
         if k == 'x' and a - 0.1 < x0 - way * 0.06 < b + 0.1:
             on &= np.hypot(ys[None, :] - c, zs[:, None] - z) > d / 2
@@ -151,7 +151,7 @@ def grips(s, slim=False):
             _, _, b = contact(s, x0, y, w, high, top, -1)
             both = a & b
             n = both.sum()
-            if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 9 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
+            if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 10 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
                 continue
             Z, Y = np.meshgrid(zs, ys, indexing='ij')
             cy, cz = Y[both].mean(), Z[both].mean()
@@ -222,8 +222,22 @@ def heights(s):
     )
 
 
-def pads(s, a, bs):
-    """A line along y on which the two pads can press while the part is turned over from grip a to one of bs: (x, z, front, back)."""
+@once
+def at_pads(s, g, x, z, front, rear):
+    """What the arm meets while it holds the part with grip g at the pads that press on the line (x, z), or opens and shuts its jaws there."""
+    A = np.array([[XT + g.x - x, PAD - front + g.y]])
+    if not inside(A)[0]:
+        return 'end of its way'
+    names = set()
+    room().blocked(s, g, A, 0, ZT - z, skip={'Turn', 'Pad'}, names=names)
+    for gap in (5, 0):
+        room().blocked(s, g, A, 0, ZT - z, gap=gap, pad=OPEN - (rear - front), held=False, names=names)
+    return sorted(names)[0].lower() if names else ''
+
+
+def pads(s, over, a, bs):
+    """A line along y on which the two pads can press while the part is turned over from grip a to one of bs: (x, z, front, back).
+    over: the part as it lies after that."""
     mid = s.middle()
     # the arm ends just over the pads, so a grip may only lie on the near side of their line
     for b in bs:
@@ -235,7 +249,7 @@ def pads(s, a, bs):
         ):
             for z in heights(s):
                 got = held(s, x, z)
-                if got:
+                if got and not at_pads(s, a, x, z, *got) and not at_pads(over, b, -x, s.t - z, *got):
                     return b, (x, z, *got)
     return None
 
@@ -491,7 +505,16 @@ def wall(s, x, y, way, deep):
                 return False
     k, c = ('x', y) if way[0] else ('y', x)
     at = x if way[0] else y
-    return not any(q == k and a - 0.1 < at < b + 0.1 and math.hypot(cc - c, z - deep + BALL) < d / 2 + 1.6 for q, cc, z, a, b, d in s.cross)  # fmt: skip
+    along = y if way[0] else x
+    for q, cc, z, a, b, d in s.cross:
+        up = abs(z - deep + BALL)
+        if q == k and a - 0.1 < at < b + 0.1 and math.hypot(cc - c, up) < d / 2 + 1.6:
+            return False
+        # a hole that runs along the wall leaves it thin
+        up = max(up - 1.0, 0.0)
+        if q != k and a - 1.6 < along < b + 1.6 and up < d / 2 and abs(cc - at) - math.sqrt(d * d / 4 - up * up) < 1:
+            return False
+    return True
 
 
 def depths(s):
@@ -604,6 +627,10 @@ def unders(s, g, order, many=1):
     """Places of the lower side for the ball, off all edges and holes."""
     A = s.slabs[0][2]
     sunk = [G.Point(q[0], q[1]).buffer(q[4] / 2) for q in s.sinks if q[2] < 0.05 and q[3] > 0]
+    for k, c, z, a, b, d in s.cross:  # a hole that runs close over the lower side
+        if z - d / 2 < 1:
+            h = math.sqrt(max(d * d / 4 - (z - 1) ** 2, 0.0)) if z > 1 else d / 2
+            sunk.append(G.box(c - h, a, c + h, b) if k == 'y' else G.box(a, c - h, b, c + h))
     if sunk:
         A = A.difference(unary_union(sunk))
     M = A.buffer(-2.5)
@@ -709,6 +736,27 @@ class Program:
 
     def xy(s, A):
         return {'X': A[0] - XC, 'Y': YC - A[1]}
+
+    def across(s, what, station, A):
+        """High over the tools to the place A, and round what stands higher than the lower side of the part, such as the motor that turns the pads."""
+        low = min(HOP, JAW - s.g.high)
+        a, b = np.array([XC + s.at['X'], YC - s.at['Y']]), np.array([float(A[0]), float(A[1])])
+
+        def free(p, q, side):
+            f = np.linspace(0, 1, math.ceil(math.dist(p, q) / 6) + 2)[:, None]
+            return not room().blocked(s.part, s.g, p + (q - p) * f, s.c, low, side=side).any()
+
+        if not free(a, b, 0.4):
+            for y in (2440.0, 2480.0, 2520.0, a[1], b[1]):
+                u, v = np.array([a[0], y]), np.array([b[0], y])
+                if free(a, u, 0.4) and free(u, v, 0.4) and free(v, b, 0.4):
+                    for q in (u, v):
+                        s.do('clear of walls and pads', station, s.xy(q))
+                    break
+            else:
+                if not free(a, b, 0.0):
+                    raise No('it does not pass the tools high up')
+        s.do(what, station, s.xy(b))
 
     def jaws(s, gap):
         q = min(max(81.0 - s.g.half - gap, 0.0), WAY)
@@ -827,7 +875,7 @@ class Plan:
         for g in a[:12]:
             if not s.fits_tray(g):
                 continue
-            q = pads(s.A, g, b[:12]) if b else None
+            q = pads(s.A, s.B, g, b[:12]) if b else None
             if q:
                 return g, q[0], q[1]
         g = next((g for g in a[:12] if s.fits_tray(g)), None)
@@ -961,7 +1009,7 @@ class Plan:
                 M = arms(r.Q, g, c, (XE, YP))
                 here = M[-1]
                 small = r.kind == 'small'
-                p.do('hole over the cone' if small else 'over the cone', 'cutter', p.xy(M[0]))
+                p.across('hole over the cone' if small else 'over the cone', 'cutter', M[0])
                 p.do('into the hole' if small else 'down on the ring' if not r.raise_ else 'down beside the edge', 'cutter', p.z(RING + r.raise_ - r.z))  # fmt: skip
                 if small:
                     p.time += 2.0
@@ -975,7 +1023,7 @@ class Plan:
         for c in s.order:
             for _, A, lows, long in [q for q in got if q[0] == c]:
                 p.enter('brush', c)
-                p.do('behind the brush', 'brush', p.xy(A[1]))
+                p.across('behind the brush', 'brush', A[1])
                 p.do('down', 'brush', p.z(lows[0]))
                 p.do('into the bristles', 'brush', p.xy(A[0]))
                 p.do('down along the corner', 'brush', p.z(lows[1]))
@@ -987,7 +1035,7 @@ class Plan:
     # the pads
     def over(s):
         s.pads_hold(s.A, s.line)
-        x, z, front, _ = s.line
+        x, z, front, rear = s.line
         wide = max(np.hypot(v - x, h - z) for a, b, A in s.A.slabs for v in A.bounds[::2] for h in (a, b))
         if ZT + wide > JAW - 3:  # a wide part would touch the open jaws while it turns, so the arm waits behind it
             y = PAD - front + s.A.l / 2 + JW + 8
@@ -995,18 +1043,18 @@ class Plan:
                 raise No('too wide and too long to turn it over under the arm')
             s.p.do('back', 'turner', s.p.xy((XC + s.p.at['X'], y)))
         s.p.do('turns it over', 'turner', {'Turn': 180.0})
-        s.jaws_take(s.B, s.gb, (-x, s.A.t - z, front), True)
+        s.jaws_take(s.B, s.gb, (-x, s.A.t - z, front, rear), True)
 
     def shift(s, part, g, line):
         s.pads_hold(part, line)
-        s.jaws_take(part, g, line[:3], False)
+        s.jaws_take(part, g, line, False)
 
     def pads_hold(s, part, line):
         p = s.p
         x, z, front, rear = line
         p.enter('turner', 0)
         A = XT + p.g.x - x, PAD - front + p.g.y
-        s.look(part, p.g, A, ZT - z, rear - front)
+        s.look(part, p.g, x, z, front, rear)
         # it comes down a little behind the front pad and goes forward to it, so that nothing rubs
         p.do('over the pads', 'turner', p.xy((A[0], A[1] + CLEAR + front + part.l / 2)))
         p.do('between the pads', 'turner', p.z(ZT - z))
@@ -1016,19 +1064,17 @@ class Plan:
         p.do('lets go', 'turner', p.jaws(5))
         p.up('turner')
 
-    def look(s, part, g, A, bottom, long):
-        names = set()
-        if not inside(np.array([A]))[0]:
-            raise No('the arm does not reach the pads with it')
-        if room().blocked(part, g, [A], 0, bottom, skip={'Turn', 'Pad'}, names=names)[0] or room().blocked(part, g, [A], 0, bottom, gap=5, pad=OPEN - long, held=False, names=names)[0]:  # fmt: skip
-            raise No(f'at the pads it meets the {sorted(names)[0].lower()}')
+    def look(s, part, g, *line):
+        met = at_pads(part, g, *line)
+        if met:
+            raise No(f'at the pads it meets the {met}')
 
     def jaws_take(s, part, g, line, turned):
         p = s.p
-        x, z, front = line
+        x, z, front, rear = line
         p.g, p.part, s.g_now = g, part, g
         A = XT + g.x - x, PAD - front + g.y
-        s.look(part, g, A, ZT - z, OPEN - p.at['Pad'])
+        s.look(part, g, x, z, front, rear)
         p.do('over the part', 'turner', p.xy(A) | p.jaws(5))
         p.do('down', 'turner', p.z(ZT - z))
         p.do('jaws close', 'turner', p.jaws(0))
@@ -1045,7 +1091,7 @@ class Plan:
         p.enter('probe', c)
         M = arms(np.asarray(Q), p.g, c, (XP, YP))
         end = what == 'touches an end'
-        p.do('before the ball' if end else 'beside the ball', 'probe', p.xy(M[1]))
+        p.across('before the ball' if end else 'beside the ball', 'probe', M[1])
         p.do('down', 'probe', p.z(TIP - deep))
         for _ in range(times):
             p.do(what, 'probe', p.xy(M[0]))
@@ -1084,7 +1130,7 @@ class Plan:
         c, at = q
         p.enter('probe', c)
         M = arms(np.array([at]), p.g, c, (XP, YP))[0]
-        p.do('over the ball', 'probe', p.xy(M))
+        p.across('over the ball', 'probe', M)
         p.do('down', 'probe', p.z(TIP + NEAR - high))
         p.do(what, 'probe', p.z(TIP - high))
         p.do('back', 'probe', p.z(TIP + NEAR - high))
@@ -1132,10 +1178,9 @@ class Plan:
         p = s.p
         p.enter('probe', c)
         w = back(c, 0.0, 1.0)
-        go = lambda f: p.xy(
-            arms(np.array([[mid[0] - f * e * w[0], mid[1] - f * e * w[1]]]), p.g, c, (XP, YP))[0]
-        )  # noqa: E731
-        p.do('over the ball', 'probe', go(0))
+        at = lambda f: arms(np.array([[mid[0] - f * e * w[0], mid[1] - f * e * w[1]]]), p.g, c, (XP, YP))[0]  # noqa: E731, E501  # fmt: skip
+        go = lambda f: p.xy(at(f))  # noqa: E731
+        p.across('over the ball', 'probe', at(0))
         p.do('down', 'probe', p.z(TIP - deep))
         for _ in range(times):
             for f in (-1, 1):
@@ -1151,7 +1196,7 @@ def pads_same(s, a, b):
     x = max(a.x, b.x)  # the arm ends just over the pads
     for z in heights(s):
         got = held(s, x, z)
-        if got:
+        if got and not at_pads(s, a, x, z, *got) and not at_pads(s, b, x, z, *got):
             return x, z, *got
     return None
 

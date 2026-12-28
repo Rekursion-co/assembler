@@ -131,7 +131,12 @@ class Solid:
                     for z, e in ((lo, -1), (hi, 1)):
                         p = np.zeros((len(i), 3))
                         p[:, s.a], p[:, s.b], p[:, s.k] = p2[:, 0], p2[:, 1], z
-                        add(p, long[i] / n[i], side, np.repeat(axis[s.k][None] * e, len(i), 0))
+                        # over a layer of a few hundredths the same edge comes again, there it counts
+                        w = np.ones(len(i), bool)
+                        for lo2, hi2, B in s.layers:
+                            if hi2 - lo2 < 2 * d and abs((lo2 if e > 0 else hi2) - z) < 1e-6:
+                                w &= shapely.distance(B.boundary, shapely.points(p2)) > 0.01
+                        add(p[w], (long[i] / n[i])[w], side[w], np.repeat(axis[s.k][None] * e, w.sum(), 0))
                     # corners between two walls. A round wall turns by less than 30 degrees from piece to piece
                     before = np.roll(way, 1, 0)
                     turn = np.degrees(

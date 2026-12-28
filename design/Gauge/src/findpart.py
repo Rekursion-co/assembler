@@ -115,6 +115,10 @@ def learn(shots, pitch=10.0):
     return np.r_[p[:4], 0, 0, 0, p[4], 0]
 
 
+def min_far(tops, P):
+    return np.min([shapely.distance(g, shapely.points(P)) for _, g in tops], 0)
+
+
 def place(P, at):
     c, s = math.cos(at[2]), math.sin(at[2])
     return np.asarray(P) @ np.array([[c, s], [-s, c]]) + at[:2]
@@ -136,6 +140,7 @@ class Way:
             if s.outer and s.outer[-1][2].symmetric_difference(E).area < 0.5:
                 a, _, E = s.outer.pop()
             s.outer.append((a, b, E))
+        whole = unary_union([E for *_, E in s.outer]).buffer(0.3)
         s.holes = []  # those that open upwards, with the width that is seen
         for x, y, _, z, d in sorted(body.holes, key=lambda q: -q[4]):
             d = max(
@@ -144,6 +149,7 @@ class Way:
             under = any(
                 a > z - 0.05 and A.intersects(shapely.Point(x, y).buffer(d / 2 - 0.1)) for a, _, A in body.slabs
             )
+            under |= not whole.contains(shapely.Point(x, y).buffer(d / 2))  # it stands in the outline
             if d >= LEAST and not under and not any(math.hypot(q[0] - x, q[1] - y) < q[3] / 2 for q in s.holes):
                 # a wide floor shines like the face, then only what is deeper in it is dark
                 own = sorted((q for q in body.holes if math.hypot(q[0] - x, q[1] - y) < 0.1), key=lambda q: -q[4])
@@ -276,11 +282,12 @@ class Tray:
             d = np.stack([d[:, 1], -d[:, 0]], 1)
             far = np.stack([shapely.distance(g, shapely.points(P)) for _, g in tops])
             z = np.array([b for b, _ in tops])[far.argmin(0)]
+            t = 0.8 * np.stack([-d[:, 1], d[:, 0]], 1)
+            along = np.all([min_far(tops, P + q) < 0.25 for q in (-t, t)], 0)
             way = np.linspace(-wide, wide, 41)
             px = project(s.cam, eye, P[:, None] + d[:, None] * way[:, None]).astype(np.float32)
-            inside = ((px > 3) & (px < (W - 4, H - 4))).all((1, 2)) & (
-                ((N - P) * d).sum(1) < 0
-            )  # a wall that the lens sees has no clear edge
+            # a wall that the lens sees has no clear edge, and neither have its ends that run up to the top
+            inside = ((px > 3) & (px < (W - 4, H - 4))).all((1, 2)) & (((N - P) * d).sum(1) < 0) & along
             if inside.sum() < 8:
                 continue
             P, d, z = P[inside], d[inside], z[inside]
@@ -347,7 +354,8 @@ class Tray:
             _, eye = min(s.shots, key=lambda q: math.dist(q[1][:2], place((x, y), at)))
             aside = math.dist(np.array(eye[:2]) + s.cam[5:7], place((x, y), at)) / (s.cam[1] - eye[2] - z)
             dark = [math.sqrt(q * q + 1.27 * d * deep * aside) for q, deep in dark]
-            gone += min(abs(wide - q) - max(0.7, 0.12 * q) for q in dark) > 0
+            more = 1.2 if len(w.outer) > 1 else 0.7  # beside a step its dark wall counts too
+            gone += min(max(wide - q - max(more, 0.12 * q), q - wide - max(0.7, 0.12 * q)) for q in dark) > 0
         g, _ = s.map(w.t)
         m = np.zeros(g.shape, np.uint8)
         for A in shapely.get_parts(put(w.flat, at)):
@@ -465,16 +473,17 @@ def side(box):
 
 
 def search(shoot, names, cam):
-    """The same with the arm: two pictures of the whole tray, then one from straight above each thing, two for a long one. shoot(at) gives a picture."""
+    """The same with the arm: two pictures of the whole tray, then one from straight above each thing, two for a long one. What is refused there
+    gets one more look from the side. shoot(at) gives a picture."""
     out, first = [], [(shoot(at), at) for at in ((TRAY_IN, y, 0.0) for y in LOOKS)]
     for r in find(first, names, cam):
-        if 'x' in r:
-            ys = {
-                min(max(r['y'] + d, REACH[0]), REACH[1])
-                for d in ((0,) if r['long'] < 180 else (-r['long'] / 4, r['long'] / 4))
-            }
-            near = find([(shoot(at), at) for at in ((r['x'], y, 0.0) for y in sorted(ys))], names, cam)
-            r = min(near, key=lambda q: math.dist((q.get('x', 0), q.get('y', 0)), (r['x'], r['y'])))
+        for aside in (0, 25) if 'x' in r else ():
+            ys = {min(max(r['y'] + d + aside, REACH[0]), REACH[1]) for d in ((0,) if r['long'] < 180 else (-r['long'] / 4, r['long'] / 4))}  # fmt: skip
+            near = find([(shoot(at), at) for at in ((r['x'] + aside, y, 0.0) for y in sorted(ys))], names, cam)
+            q = min(near, key=lambda q: math.dist((q.get('x', 0), q.get('y', 0)), (r['x'], r['y'])))
+            r = q if q['ok'] or not aside else r
+            if r['ok'] or 'x' not in r or 'answers' in r['why'] or 'face' in r['why']:
+                break
         out.append(r)
     # a step in the dark cuts the picture of a part in two, and each half has been asked for
     return [r for i, r in enumerate(out) if 'covers' in r and not any(same_place(r, q) for q in out[:i]) or 'covers' not in r and not any('covers' in q and q['covers'].contains(shapely.Point(r['x'], r['y'])) for q in out if 'x' in r)]  # fmt: skip
