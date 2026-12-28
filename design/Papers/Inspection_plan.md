@@ -6,14 +6,14 @@ Made by `src/inspection.py` from the sheets, the hole tables and the notes of th
 
 1. Bearing seats: 218 lines, 220 places. Tools: bore gauge set with a ring, ground rod through both bores, inner micrometer with three points, plug gauge, go and no-go.
 2. Rail faces: 144 lines, 144 places. Tools: dial indicator on the surface plate.
-3. Dowels and reamed holes: 175 lines, 205 places. Tools: inner micrometer with three points, plug gauge, go and no-go.
+3. Dowels and reamed holes: 176 lines, 206 places. Tools: inner micrometer with three points, plug gauge, go and no-go.
 4. Shafts and spigots: 174 lines, 176 places. Tools: outside micrometer.
 5. Bearing depths: 86 lines, 86 places. Tools: depth micrometer.
 6. Slide gaps: 42 lines, 42 places. Tools: feeler gauges.
 7. Welded parts: 205 lines, 205 places. Tools: dial indicator on the surface plate, height gauge on the surface plate.
 8. Ball screw ends: 47 lines, 58 places. Tools: outside micrometer.
 
-1091 lines, 1136 places, about 44 hours at the inspection bench.
+1092 lines, 1137 places, about 44 hours at the inspection bench.
 
 ## Rules
 

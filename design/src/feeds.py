@@ -3102,7 +3102,7 @@ def bolted():
         'N01_floor_rails',
         'N01',
         'Floor rail 1',
-        'HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack SRFD2 with its own six holes.',
+        'HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack CALP-2.0-1000 with its own eight holes for M6.',
     )
     for b, y in ((1, 2072.5), (2, 2672.5)):
         for x in [430.0 + 60 * n for n in range(20)]:
@@ -3122,10 +3122,10 @@ def bolted():
                 for c in (-17.5, 17.5)
             ]
     [
-        m.hole('Sole plate', 'z', (550.0 + 180 * n, 2570.0, 460.0), 5, 10, T(6, 'through', 'travel rack'))
-        for n in range(6)
+        m.hole('Sole plate', 'z', (560.19 + 125.66 * n, 2570.0, 460.0), 5, 10, T(6, 'through', 'travel rack'))
+        for n in range(8)
     ]
-    m.screws.update({'M6x30': 40, 'M6x55': 16, 'M6x20': 6})
+    m.screws.update({'M6x30': 40, 'M6x55': 16, 'M6x25': 8})
     m = new(
         'N01_mast_rails',
         'N01',
@@ -3809,7 +3809,7 @@ def small_items():
         'N01',
         'Travel pinion',
         'cart',
-        'Carries the travel pinion between gearbox and lower bearing.',
+        'Carries the travel pinion under the truck. The bearing sits in a plate below the truck, 32 mm over the middle of the teeth, so that the gearbox does not carry the push of the rack alone.',
         [],
     )
     f = F(2, 1210.0, 2609.1)
@@ -3818,17 +3818,45 @@ def small_items():
     m.add(
         'stub_shaft',
         cut(
-            fuse(f.cy(20, 0, 0, 462, 560), f.cy(32, 0, 0, 530, 560)),
+            fuse(f.cy(20, 0, 0, 461, 560), f.cy(26, 0, 0, 516, 560), f.cy(32, 0, 0, 530, 560)),
             f.cy(14, 0, 0, 524, 561),
             f.bx(-1, 1, 0, 20, 522, 561),
             hx(5, 2620, 545, 1190, 1210),
             hx(6.6, 2620, 545, 1210, 1230),
-            f.bx(-3, 3, 7.5, 12, 480, 500),
+            f.bx(-3, 3, 6.5, 12, 472, 490),
         ),
         'steel C45, turned, 20h6',
-        'Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6 mm for the pinion. The lower end sits in a bearing 6004.',
+        'Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6P9, 3.5 deep, for the pinion. The shoulder of 26 mm sits on the inner ring of the bearing. Order from below: pinion with its hub up and its set screw on the key, ring, bearing.',
     )
-    m.screws.update({'M6x25': 1, 'key 6x6x18': 1, 'bearing 6004': 1})
+    m.add(
+        'distance_ring',
+        cut(f.cy(26, 0, 0, 499, 504), f.cy(20.1, 0, 0, 498, 505)),
+        'steel, turned',
+        'Between the hub of the pinion and the inner ring of the bearing.',
+    )
+    P4 = [(1171.0, 2592.0), (1249.0, 2592.0), (1171.0, 2628.0), (1249.0, 2628.0)]
+    m.add(
+        'bearing_plate',
+        cut(
+            fuse(box(1164, 1256, 2584, 2636, 502, 510), f.cy(53, 0, 0, 510, 516)),
+            f.cy(42, 0, 0, 504, 517),
+            f.cy(35, 0, 0, 501, 505),
+            *(hz(5.5, *p, 501, 511) for p in P4),
+            *(hz(9.5, *p, 501, 507.2) for p in P4),
+        ),
+        AL + ', plate 16 mm',
+        'Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.',
+    )
+    for x, y in P4:
+        m.hole(
+            'truck body 1' if x < 1200 else 'truck body 2',
+            'z',
+            (x, y, 510.0),
+            4.2,
+            14,
+            'M5 thread, 12 deep, plate of the lower bearing',
+        )
+    m.screws.update({'M6x25': 1, 'key 6x6x18': 1, 'bearing 6004': 1, 'M5x12': 4})
     L.append(m)
     m = one(
         'A-Lead_finger',

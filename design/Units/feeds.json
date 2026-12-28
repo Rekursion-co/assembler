@@ -4551,7 +4551,7 @@
   "item": "Floor rail 1",
   "group": "fixed",
   "free": false,
-  "why": "HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack SRFD2 with its own six holes.",
+  "why": "HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack CALP-2.0-1000 with its own eight holes for M6.",
   "replaces": [],
   "holes": [
    "Rail bar 1",
@@ -4564,7 +4564,7 @@
   "small": {
    "M6x30": 40,
    "M6x55": 16,
-   "M6x20": 6
+   "M6x25": 8
   },
   "notes": []
  },
@@ -22988,6 +22988,166 @@
   "notes": []
  },
  {
+  "name": "A-Datum-press_cell_seat",
+  "machine": "A-Datum-press",
+  "axis": "",
+  "item": "Load cell",
+  "group": "ram",
+  "free": false,
+  "why": "The nose pushes on a plunger, the plunger on the button of the cell, and the cell on the slide. No other way for the force: 0.2 mm of air stay between nose and cover. The cell stands 890 N, the drive may push with 350 N.",
+  "replaces": [],
+  "holes": [
+   "Driven slide",
+   "Exchange nose"
+  ],
+  "boxes": [
+   {
+    "name": "housing",
+    "group": "ram",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, milled",
+    "n": 1,
+    "box": [
+     [
+      986.0,
+      2278.5,
+      638.4
+     ],
+     [
+      1014.0,
+      2306.5,
+      648.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       986.0,
+       2278.5,
+       638.4
+      ],
+      [
+       1014.0,
+       2306.5,
+       648.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "cell",
+    "group": "ram",
+    "turns": false,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      990.15,
+      2282.65,
+      640.45
+     ],
+     [
+      1009.85,
+      2302.35,
+      645.4
+     ]
+    ],
+    "round": "z",
+    "cells": [
+     [
+      [
+       990.15,
+       2282.65,
+       640.45
+      ],
+      [
+       1009.85,
+       2302.35,
+       645.4
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "plunger",
+    "group": "ram",
+    "turns": false,
+    "buy": false,
+    "mat": "steel C45, turned",
+    "n": 1,
+    "box": [
+     [
+      990.2,
+      2282.7,
+      635.0
+     ],
+     [
+      1009.8,
+      2302.3,
+      640.45
+     ]
+    ],
+    "round": "z",
+    "cells": [
+     [
+      [
+       990.2,
+       2282.7,
+       635.0
+      ],
+      [
+       1009.8,
+       2302.3,
+       640.45
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "cover",
+    "group": "ram",
+    "turns": false,
+    "buy": false,
+    "mat": "steel, bright flat 30x4",
+    "n": 1,
+    "box": [
+     [
+      986.0,
+      2278.5,
+      635.2
+     ],
+     [
+      1014.0,
+      2306.5,
+      638.4
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       986.0,
+       2278.5,
+       635.2
+      ],
+      [
+       1014.0,
+       2306.5,
+       638.4
+      ]
+     ]
+    ]
+   }
+  ],
+  "small": {
+   "M3x16 countersunk": 3
+  },
+  "notes": []
+ },
+ {
   "name": "N09_F4",
   "machine": "N09",
   "axis": "N09/F4",
@@ -32204,9 +32364,12 @@
   "item": "Travel pinion",
   "group": "cart",
   "free": true,
-  "why": "Carries the travel pinion between gearbox and lower bearing.",
+  "why": "Carries the travel pinion under the truck. The bearing sits in a plate below the truck, 32 mm over the middle of the teeth, so that the gearbox does not carry the push of the rack alone.",
   "replaces": [],
-  "holes": [],
+  "holes": [
+   "truck body 1",
+   "truck body 2"
+  ],
   "boxes": [
    {
     "name": "stub_shaft",
@@ -32219,7 +32382,7 @@
      [
       1194.0,
       2593.1,
-      462.0
+      461.0
      ],
      [
       1226.0,
@@ -32233,7 +32396,7 @@
       [
        1194.0,
        2593.1,
-       462.0
+       461.0
       ],
       [
        1226.0,
@@ -32242,12 +32405,227 @@
       ]
      ]
     ]
+   },
+   {
+    "name": "distance_ring",
+    "group": "cart",
+    "turns": false,
+    "buy": false,
+    "mat": "steel, turned",
+    "n": 1,
+    "box": [
+     [
+      1197.0,
+      2596.1,
+      499.0
+     ],
+     [
+      1223.0,
+      2622.1,
+      504.0
+     ]
+    ],
+    "round": "z",
+    "cells": [
+     [
+      [
+       1197.0,
+       2596.1,
+       499.0
+      ],
+      [
+       1223.0,
+       2622.1,
+       504.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "bearing_plate",
+    "group": "cart",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, plate 16 mm",
+    "n": 1,
+    "box": [
+     [
+      1164.0,
+      2582.6,
+      502.0
+     ],
+     [
+      1256.0,
+      2636.0,
+      516.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       1164.0,
+       2584.0,
+       502.0
+      ],
+      [
+       1175.5,
+       2636.0,
+       510.0
+      ]
+     ],
+     [
+      [
+       1175.5,
+       2584.0,
+       502.0
+      ],
+      [
+       1187.0,
+       2622.65,
+       516.0
+      ]
+     ],
+     [
+      [
+       1175.5,
+       2622.65,
+       502.0
+      ],
+      [
+       1187.0,
+       2636.0,
+       510.0
+      ]
+     ],
+     [
+      [
+       1187.0,
+       2584.0,
+       502.0
+      ],
+      [
+       1198.5,
+       2595.95,
+       516.0
+      ]
+     ],
+     [
+      [
+       1187.0,
+       2595.95,
+       502.0
+      ],
+      [
+       1198.45,
+       2609.3,
+       516.0
+      ]
+     ],
+     [
+      [
+       1187.0,
+       2609.3,
+       502.0
+      ],
+      [
+       1198.5,
+       2636.0,
+       516.0
+      ]
+     ],
+     [
+      [
+       1198.5,
+       2582.6,
+       502.0
+      ],
+      [
+       1221.5,
+       2595.91,
+       516.0
+      ]
+     ],
+     [
+      [
+       1198.5,
+       2622.65,
+       502.0
+      ],
+      [
+       1233.0,
+       2636.0,
+       516.0
+      ]
+     ],
+     [
+      [
+       1221.5,
+       2584.0,
+       502.0
+      ],
+      [
+       1244.5,
+       2595.95,
+       516.0
+      ]
+     ],
+     [
+      [
+       1221.55,
+       2595.95,
+       502.0
+      ],
+      [
+       1244.5,
+       2609.3,
+       516.0
+      ]
+     ],
+     [
+      [
+       1221.5,
+       2609.3,
+       502.0
+      ],
+      [
+       1244.5,
+       2622.65,
+       516.0
+      ]
+     ],
+     [
+      [
+       1233.0,
+       2622.65,
+       502.0
+      ],
+      [
+       1256.0,
+       2636.0,
+       510.0
+      ]
+     ],
+     [
+      [
+       1244.5,
+       2584.0,
+       502.0
+      ],
+      [
+       1256.0,
+       2622.65,
+       510.0
+      ]
+     ]
+    ]
    }
   ],
   "small": {
    "M6x25": 1,
    "key 6x6x18": 1,
-   "bearing 6004": 1
+   "bearing 6004": 1,
+   "M5x12": 4
   },
   "notes": []
  },

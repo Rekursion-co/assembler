@@ -14,7 +14,7 @@ item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
 016,jaw drive1,axis N01/X3,"CS-42, ball screw 5 mm lead, 8 mm screw",175x20x20,86.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
 043,Floor rail 1,loose tool or test piece,no wiring,1210x23x5.5,110.0,HGR-25-R1260-C,HIWIN,,inside the space,Cut to 1210 mm. The size given is the part that shows below the carriages
 044,Floor rail 2,loose tool or test piece,no wiring,1210x23x5.5,110.0,HGR-25-R1260-C,HIWIN,,inside the space,Cut to 1210 mm. The size given is the part that shows below the carriages
-047,Travel rack,loose tool or test piece,no wiring,1005x25x20,110.0,SRFD2-1000HJ,KHK,,inside the space,
+047,Travel rack,loose tool or test piece,no wiring,1005x24x24,110.0,SRFD2-1000HJ,KHK,,beside the item,
 051,Lift worm gearbox,mechanical,no wiring,78x123x121.5,110.0,NMRV040-15-B14,StepperOnline,,inside the space,Feet up under the gearbox pad
 053,Second lift brake,brake,"spring-applied brake on the safe 24 V group, with release switch",50x102x102,110.0,RS 194-6347,Matrix,,inside the space,Sits on the second end of the gearbox shaft and holds the load alone when power is off
 059,Mast rail-1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
