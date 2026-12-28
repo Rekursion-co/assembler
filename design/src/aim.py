@@ -10,14 +10,13 @@ import numpy as np, watches
 from brackets import swept, box
 
 nm = lambda s: re.sub(r' wall ?\d', '', s)
-HG = dict(body=(25, 44, 20), near=26, far=34)
+HG = dict(body=(31, 44, 20), near=26, far=34)  # HG-C1030-P and our own T1: 25 mm deep, and 6 mm behind them for the wires
 FINE = dict(body=(30, 46, 20), near=22, far=28)
 MIDL = dict(body=(25, 44, 20), near=40, far=60)
 LONG = dict(body=(25, 44, 20), near=70, far=130, best=85)
 STEP = dict(body=(30, 46, 20), near=37, far=43)
-LAN = dict(body=(31, 44, 18), near=26, far=34)  # Lanbao PDA-CR30: 30 mm +/-5, 2.5 micrometres
 TUBE = dict(
-    LAN, at=(990.0, 2240.0, 653.5), what='the tube in the chuck'
+    HG, at=(990.0, 2240.0, 653.5), what='the tube in the chuck'
 )  # between the cup that lifts it and the parting insert
 LAMP = dict(body=(13, 28, 6.4), near=4, far=60, best=20, fold=False)
 # machine, item: sensor, direction it looks in, what it looks at, brackets of its own that are replaced, how far the spot may move (x, y, z)
@@ -25,18 +24,31 @@ AIM = {
     ('E-Metrology', 'radial laser-80'): (FINE, '+x', 'upper pack', '', (0, 0, 7)),
     ('E-Metrology', 'radial laser60'): (FINE, '-x', 'upper pack', '', (0, 0, 7)),
     ('E-Metrology', 'face laser'): (FINE, '-z', 'upper pack', '', (4, 12, 0)),
-    ('H-Datum-fixture', 'Comparator0'): (LAN, '-z', 'Pallet', 'Stylus0', (12, 20, 0)),
-    ('H-Datum-fixture', 'Comparator1'): (LAN, '-z', 'Pallet', 'Stylus1', (12, 20, 0)),
-    ('H-Datum-fixture', 'Comparator2'): (LAN, '-z', 'Pallet', 'Stylus2', (30, 25, 0)),
-    ('H-Assembly-jig', 'gap sensor-120'): (LAN, '-y', 'coupon-120', '', (30, 0, 3)),
-    ('H-Assembly-jig', 'gap sensor120'): (LAN, '-y', 'coupon120', '', (30, 0, 3)),
-    ('H-Form-press', 'Thickness laser'): (LAN, '-z', 'Web', '', (10, 25, 0)),
-    ('C-Forge-verification', 'depth gauge'): (LAN, '-z', 'golden bridge', '', (10, 34, 0)),
+    ('H-Datum-fixture', 'Comparator0'): (HG, '-z', 'Pallet', 'Stylus0', (12, 20, 0)),
+    ('H-Datum-fixture', 'Comparator1'): (HG, '-z', 'Pallet', 'Stylus1', (12, 20, 0)),
+    ('H-Datum-fixture', 'Comparator2'): (HG, '-z', 'Pallet', 'Stylus2', (30, 25, 0)),
+    ('H-Assembly-jig', 'gap sensor-120'): (HG, '-y', 'coupon-120', '', (30, 0, 3)),
+    ('H-Assembly-jig', 'gap sensor120'): (HG, '-y', 'coupon120', '', (30, 0, 3)),
+    ('H-Form-press', 'Thickness laser'): (HG, '-z', 'Web', '', (10, 25, 0)),
+    ('C-Forge-verification', 'depth gauge'): (HG, '-z', 'golden bridge', '', (10, 34, 0)),
     ('E-Distribution', 'Seat laser'): (LONG, '-z', 'Die', '', (10, 10, 0)),
     ('S-Reference-witness', 'Optical comparator'): (STEP, '-z', 'Step40', 'Objective', (5, 5, 0)),
     ('H-Turning', 'Optical gauge'): (TUBE, '+x', '', '', (0, 0, 1)),
     ('N05', 'laser15'): (LAMP, '-y', '.*bit', '', (0, 0, 10)),
 }
+
+
+MIRROR = 12.5, 2.0  # mm: side and thickness, Edmund Optics 43-790
+
+
+def seat(M, E, D):
+    """Room of a mirror at 45 degrees with the wedge behind it. M: middle of its face, E: towards the sensor, D: towards the target."""
+    lo, hi = M - 6.5, M + 6.5
+    for i in range(3):
+        e = E[i] + D[i]
+        if e:
+            lo[i], hi[i] = M[i] - (7.5 if e > 0 else 4.6), M[i] + (4.6 if e > 0 else 7.5)
+    return lo, hi
 
 
 AIM.update(watches.aims())  # the eyes of the monitoring duties, inputs/watches.csv
@@ -191,15 +203,16 @@ def one(a):
                         continue
                     for r1 in range(10, int(r) - 9, 3):
                         M = T - D * r1
-                        mb = (M - 6, M + 6)
-                        if not free_(*mb, ob):
-                            continue
                         for ax in o:
                             for e in (-1, 1):
                                 E = np.zeros(3)
                                 E[ax] = e
+                                if not free_(*seat(M, E, D), ob):
+                                    continue
                                 F2 = M + E * (r - r1)
                                 for c, big, real in body(F2, E, ax):
+                                    if H_ > W_ and real[3 - k - ax] != H_:
+                                        continue  # light goes out and comes back side by side along the mirror
                                     B = np.minimum(M, F2) - 2 * (1 - abs(E)), np.maximum(M, F2) + 2 * (1 - abs(E))
                                     A = np.minimum(M, T - D) - 2 * (1 - abs(D)), np.maximum(M, T - D) + 2 * (1 - abs(D))
                                     if free_(c - big / 2, c + big / 2, ob) and free_(*B, NW) and free_(*A, NW):

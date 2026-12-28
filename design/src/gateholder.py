@@ -1,5 +1,6 @@
 """Heads for our own light gate G1 at the storage N02, in place of H125 and H126 with the bought gate. Writes electronics/G1/holders.
 
+A hood of 15 mm goes over the light end of the receiver, so that no lamp under the ceiling shines into the eye.
 The head stands on the same screw. Its pocket is open towards the beam: 32 x 10 x 4.8 mm with the wires, two side walls, light at the top.
 Two grooves take a cable tie each, and the board lies on tape. Checked against every pose of the machine. --check writes nothing.
 Then, for the solids: "$FREECAD_PYTHON" -B src/holdersolid.py 0 1 ../electronics/G1/holders
@@ -19,6 +20,7 @@ CLEAR, SIDE, TIE = (
     (3.0, 1.2),
 )  # mm: air round the board, side walls, width and depth of the groove for a cable tie
 WIRES = 2.5  # mm behind the board, as in light_gate.rs
+HOOD, BORE, WALL, FIT = 15.0, 5.0, 1.2, 0.15  # mm: length of the hood, its square opening, its walls, room round the head
 MACHINE, HEADS = 'N02', (('Beam sender', 'H126', 1, 'S'), ('Beam receiver', 'H125', -1, 'R'))
 
 
@@ -88,6 +90,34 @@ def main(check):
         (y0, z0), (y1, z1) = light.values()
         if abs(y0 - y1) > 0.05 or abs(z0 - z1) > 0.05:
             bad.append(f'the light of the sender passes the eye by {y0 - y1:.2f} and {z0 - z1:.2f} mm')
+    if 'G2' in shapes:  # the hood is a cap over the receiver's head, above the groove of the upper cable tie. It goes on last
+        a = shapes['G2']['add'][0]
+        lo, hi = np.array(a[:3]), np.array(a[3:])
+        y, z = light['R']
+        low = max(c[5] for c in shapes['G2']['cut'] if c[5] - c[2] == TIE[0]) + 0.4
+        cap = [lo[0] - FIT - WALL, lo[1] - FIT - WALL, low, hi[0] + FIT + WALL, hi[1] + FIT + WALL, hi[2] + FIT + WALL]
+        tube = [lo[0] - HOOD, y - BORE / 2 - WALL, z - BORE / 2 - WALL, cap[0] + 0.5, y + BORE / 2 + WALL, z + BORE / 2 + WALL]
+        inside = [lo[0] - FIT, lo[1] - FIT, low - 1, hi[0] + FIT, hi[1] + FIT, hi[2] + FIT]
+        eye = [lo[0] - HOOD - 1, y - BORE / 2, z - BORE / 2, lo[0], y + BORE / 2, z + BORE / 2]
+        for box in (cap, tube):
+            b0, b1 = np.array(box[:3]), np.array(box[3:])
+            for p in others:
+                for u, v in swept(q, p, 'fixed'):
+                    if np.all(b0 + 0.2 < v) and np.all(u < b1 - 0.2):
+                        bad.append(f"the hood meets {p['name']}")
+        flat = lambda b: [round(float(v), 3) for v in b]
+        shapes['G3'] = dict(add=[flat(cap), flat(tube)], cut=[flat(inside), flat(eye)], holes=[], body=shapes['G2']['add'][0])
+        rows.append(
+            dict(
+                rows[-1],
+                no='G3',
+                instead_of='',
+                result='hood over the light end of G2',
+                size='x'.join(f'{v:g}' for v in np.round(np.array(cap[3:]) - np.array([tube[0], cap[1], cap[2]]), 1)),
+                fixing='pushed over the head from above',
+                hold=f'{FIT:g} mm of room, one drop of glue',
+            )
+        )
     f = io.StringIO()
     w = csv.DictWriter(f, rows[0], lineterminator='\n')
     w.writeheader()
@@ -99,7 +129,7 @@ def main(check):
         else:
             (OUT / file).write_text(text, encoding='utf-8', newline='\n')
     print(
-        f"{len(rows)} heads for G1 at {MACHINE}, {sum(int(r['quantity']) for r in rows)} pieces | faults {len(bad)}",
+        f"{len(rows)} heads for G1 at {MACHINE}, {sum(int(r['quantity']) for r in rows)} pieces with the hoods | faults {len(bad)}",
         *bad,
         sep='\n' if bad else ' ',
     )

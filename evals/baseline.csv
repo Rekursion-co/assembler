@@ -133,6 +133,7 @@ distance_light.still,PASS,0.1701,lower,
 distance_light.surface,FAIL,5.5784,lower,F130
 distance_light.warm,PASS,0.2422,lower,
 distanceboard,PASS,,,
+distanceholder,PASS,,,
 drawings,PASS,,,
 drift,PASS,,,
 drilled,PASS,,,

@@ -1,7 +1,7 @@
 item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
 008,Datum probe,switch,"sensor or switch, 24 V PNP, three wires",14x30x3,10.0,D2MQ-1,Omron,,inside the space,Only 3 mm thick here. Pressed by the sheet edge
 011,Brake servo,axis H-Form-press/R4,"CS-57S, 20:1 gearbox",60x110x60,110.0,23HS30-5004-ME1K,Leadshine or StepperOnline,,,
-014,Thickness laser,analog,"transmitter, 4 to 20 mA",15x20x19,10.0,HG-C1030-P,Panasonic,Edmund Optics 54015,"beside the item, looks from 30 mm through a mirror",Resolves 2.5 micrometres. Repeatability to be tried on the first one. Looks at Web; slotted holes give 8 mm of adjustment. Mirror at 995.5 2345.0 591.0
+014,Thickness laser,analog,"transmitter, 4 to 20 mA",15x20x19,10.0,HG-C1030-P,Panasonic,Edmund Optics 43-790,"beside the item, looks from 30 mm through a mirror",Resolves 2.5 micrometres. Repeatability to be tried on the first one. Looks at Web; slotted holes give 8 mm of adjustment. Mirror at 995.5 2345.0 591.0
 015,Cup-80_-56,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
 016,Cup-80_32,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
 017,Cup-35_-56,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",

@@ -60,6 +60,12 @@ for no in list(S)[i::n]:
     b = b.removeSplitter()
     for c in s['cut']:
         b = b.cut(bx(c))
+    if 'slant' in s:  # the seat of a mirror at 45 degrees: 12.5 x 12.5 x 2 mm, its face goes through M
+        M, E, D = (V(*v) for v in s['slant'])
+        n, u = (E + D).normalize(), (E - D).normalize()
+        w = E.cross(D)
+        base = [M + u * i * 6.45 + w * j * 6.7 - n * 2.0 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+        b = b.cut(Part.Face(Part.makePolygon(base)).extrude(n * 10.5))
     top = max(max(a[3:]) - min(a[:3]) for a in s['add']) + 400
     for v, x, y, z, k, d, M, pen, hd, t in s['holes']:
         if v == 'bond':

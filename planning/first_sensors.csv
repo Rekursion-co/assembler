@@ -1,13 +1,13 @@
 place,item,kind,instead_of,first_line,why
-H-Assembly-jig,gap sensor-120,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
-H-Assembly-jig,gap sensor120,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
-H-Form-press,Thickness laser,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
-S-Reference-witness,Optical comparator,T1,ILD1220-50,ours,"base plate and adapter are drawn, electronics/T1/parts"
+H-Assembly-jig,gap sensor-120,T1,HG-C1030-P,ours,"its head is drawn, electronics/T1/holders"
+H-Assembly-jig,gap sensor120,T1,HG-C1030-P,ours,"its head is drawn, electronics/T1/holders"
+H-Form-press,Thickness laser,T1,HG-C1030-P,ours,"its head is drawn, electronics/T1/holders"
+S-Reference-witness,Optical comparator,T1,ILD1220-50,ours,"its head is drawn, electronics/T1/holders"
 E-Drive,Index head,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
 N01,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
 N09,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
 N10,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
-N02,Beam sender and receiver,G1,EX-19B-PN,ours,32 pairs. Their head is drawn: electronics/G1/holders
+N02,Beam sender and receiver,G1,EX-19B-PN,ours,32 pairs. Their heads and a hood against lamps are drawn: electronics/G1/holders
 N13,Gap eye0 and Gap eye1,G1,EX-19B-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
 A-Datum-press,Seat switch,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
 A-Service-holder,load stopnew-1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
