@@ -847,7 +847,7 @@ def test(names):
         'the jaws open while they carry': ('3', lambda: change(lambda r: r.insert(first(r, 'beside the ball'), dict(r[first(r, 'lets go')], station='probe')))),
         'the pads close 2 mm too little': ('3', lambda: change(lambda r: shift(r, 'pads close', Pad=-2))),
         'the jaws hold the outermost end': ('3', lambda: change(lambda r: [shift(r, 'over the part', Y=-p.plan.A.l / 2 + 1), shift(r, 'down', Y=0)])),
-        'it lays the part down half beside the tray': ('3', lambda: change(lambda r: shift(r, 'over the second tray', X=62))),
+        'it lays the part down half beside the tray': ('3', lambda: change(lambda r: shift(r, 'over the second tray', X=80))),
         'oil on the jaws, a tenth of the friction': ('3', lambda: change(lambda r: None, st=oil)),
         'the way along an edge is 0.35 mm too far out': ('4', lambda: change(lambda r: run(r, X=0.35, Y=0.35))),
         'the way along an edge is 0.35 mm too far in': ('4', lambda: change(lambda r: run(r, X=-0.35, Y=-0.35))),

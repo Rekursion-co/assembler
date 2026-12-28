@@ -478,7 +478,8 @@ def stem_free(s, Q, deep, g, touch=0.0):
 
 
 def wall(s, x, y, way, deep):
-    """Is there a flat upright wall where the ball touches, all round the point (x, y) and 2 mm high? way: from the ball into it."""
+    """Is there a flat upright wall, at least 1 mm thick, where the ball touches, all round the point (x, y) and 2 mm high? way: from the ball
+    into it."""
     A = [A for a, b, A in s.slabs if a < deep - 0.2 and b > deep - 2 * BALL + 0.2]
     if not A:
         return False
@@ -486,7 +487,7 @@ def wall(s, x, y, way, deep):
     for e in (-1.6, 0.0, 1.6):
         p, q = x + side[0] * e, y + side[1] * e
         for M in A:
-            if not shapely.contains_xy(M, p + way[0] * 0.03, q + way[1] * 0.03) or shapely.contains_xy(M, p - way[0] * 0.03, q - way[1] * 0.03):  # fmt: skip
+            if not shapely.contains_xy(M, [p + way[0] * f for f in (0.03, 1.0)], [q + way[1] * f for f in (0.03, 1.0)]).all() or shapely.contains_xy(M, p - way[0] * 0.03, q - way[1] * 0.03):  # fmt: skip
                 return False
     k, c = ('x', y) if way[0] else ('y', x)
     at = x if way[0] else y
@@ -987,6 +988,12 @@ class Plan:
     def over(s):
         s.pads_hold(s.A, s.line)
         x, z, front, _ = s.line
+        wide = max(np.hypot(v - x, h - z) for a, b, A in s.A.slabs for v in A.bounds[::2] for h in (a, b))
+        if ZT + wide > JAW - 3:  # a wide part would touch the open jaws while it turns, so the arm waits behind it
+            y = PAD - front + s.A.l / 2 + JW + 8
+            if y > ARM[3]:
+                raise No('too wide and too long to turn it over under the arm')
+            s.p.do('back', 'turner', s.p.xy((XC + s.p.at['X'], y)))
         s.p.do('turns it over', 'turner', {'Turn': 180.0})
         s.jaws_take(s.B, s.gb, (-x, s.A.t - z, front), True)
 

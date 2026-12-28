@@ -125,7 +125,7 @@ def anywhere(body, dice):
         turn = dice.uniform(-180, 180) if i < 300 else dice.choice((0, 180)) + dice.uniform(-2, 2)
         at = F.TRAY_IN + dice.uniform(-30, 30), dice.uniform(2230, 2560), math.radians(turn)
         x0, y0, x1, y1 = F.put(shapely.box(-body.w / 2, -body.l / 2, body.w / 2, body.l / 2), at).bounds
-        if x0 > F.X0 + 4 and x1 < F.X1 - 4 and y0 > F.Y0 + 4 and y1 < F.Y1 - 4:
+        if x0 > F.TRAY_IN - 70 and x1 < F.TRAY_IN + 70 and y0 > F.Y0 + 4 and y1 < F.Y1 - 4:
             return at
     return F.TRAY_IN, max(F.Y0 + 4 + body.l / 2, 2300.0), math.radians(dice.choice((0, 180)))
 

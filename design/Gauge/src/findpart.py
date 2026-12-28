@@ -42,7 +42,12 @@ EYE = next(
 )
 UP = float(EYE['z0']) + MAIN - FLOOR  # the lens over the mat while the arm is up
 LAG = float(EYE['y0']) - YC  # the camera stands so far from the middle of the jaws
-X0, X1, Y0, Y1 = TRAY_IN - 74, TRAY_IN + 74, 2168.0, 2670.0
+X0, X1, Y0, Y1 = (
+    TRAY_IN - 84,
+    TRAY_IN + 84,
+    2168.0,
+    2670.0,
+)  # the tray, and 10 mm on each side, because wide parts stand 6 mm over it
 FINE = 0.25  # mm: one point of the flat map of the tray
 REACH = YC + LAG - 324, YC + LAG + 4  # y that the camera comes to. The ends of the way of the arm, data/axes.csv
 LOOKS = (2300.0, 2500.0)  # y of the camera for the two pictures that show the whole tray
@@ -141,11 +146,16 @@ class Way:
             )
             if d >= LEAST and not under and not any(math.hypot(q[0] - x, q[1] - y) < q[3] / 2 for q in s.holes):
                 # a wide floor shines like the face, then only what is deeper in it is dark
-                inner = [
-                    q for q in body.holes if math.hypot(q[0] - x, q[1] - y) < 0.1 and q[4] < d - 0.1 and q[2] < z - 0.1
-                ]
-                deep = min(q[2] for q in body.holes if math.hypot(q[0] - x, q[1] - y) < 0.1)
-                s.holes.append((x, y, z, d, [d, *(q[4] for q in inner)] + [0.0] * (z - deep < d and deep > 0.05)))
+                own = sorted((q for q in body.holes if math.hypot(q[0] - x, q[1] - y) < 0.1), key=lambda q: -q[4])
+                dark = [(d, 0.0)]
+                for q in own:
+                    at = z
+                    for p in own:  # sorted by width: down the wider holes to the floor in which this one begins
+                        at = p[2] if p[4] > q[4] + 0.05 and p[3] > at - 0.05 else at
+                    if q[4] < d - 0.1 and 0.05 < at < q[3] + 0.05 and q[2] < at - 0.05:
+                        dark.append((q[4], z - at))
+                deep = min(q[2] for q in own)
+                s.holes.append((x, y, z, d, dark + [(0.0, z - deep)] * (z - deep < d and deep > 0.05)))
         s.flat = (
             unary_union([A for _, b, A in body.slabs if b > s.t - 0.05])
             .difference(unary_union([shapely.Point(x, y).buffer(d / 2) for x, y, _, d, _ in s.holes]))
@@ -237,14 +247,16 @@ class Tray:
                     (q[..., 0] < 3) | (q[..., 1] < 3) | (q[..., 0] > W - 4) | (q[..., 1] > H - 4)
                 )
                 g = cv2.remap(im, q, None, cv2.INTER_LINEAR)
-                ok = (d < near) & (d < 1e6)
+                ok = (d < near) & (
+                    d < 1.3 * (s.cam[1] - at[2] - z)
+                )  # farther out the lens error bends the picture back
                 out[ok], near[ok] = g[ok], d[ok]
             s.maps[z] = out, near < 1e6
         return s.maps[z]
 
     def things(s, z):
         """Bright things on the mat as outlines, the largest first."""
-        m = (s.map(z)[0] > s.mat + 0.2 * (s.metal - s.mat)).astype(np.uint8)  # walls that get little light too
+        m = (s.map(z)[0] > s.mat + 0.1 * (s.metal - s.mat)).astype(np.uint8)  # walls that get little light too
         c, _ = cv2.findContours(
             cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE
         )
@@ -287,8 +299,12 @@ class Tray:
         return np.concatenate(out) if out else np.zeros((0, 9))
 
     def fit(s, w, at):
-        """Pulls one way to lie onto the edges. Gives (place, rest in mm, share of the outline found, highest corner in mm) or None."""
-        for wide in (6.0, 3.0, 1.5, 1.5, 1.5):
+        """Pulls one way to lie onto the edges. Gives (place, rest in mm, share of the outline found, highest corner in mm) or None. On a narrow
+        leg there is no metal to compare with far from the edge, so the second try looks at the edge only."""
+        return s.pull(w, at, (6.0, 3.0, 1.5, 1.5, 1.5)) or s.pull(w, at, (1.5,) * 6)
+
+    def pull(s, w, at, steps):
+        for wide in steps:
             E = s.edges(w, at, wide)
             ok = ~np.isnan(E[:, 4])
             if ok.sum() < 12 or ok.mean() < 0.5:
@@ -316,16 +332,21 @@ class Tray:
 
     def holes(s, w, at):
         """Holes of the drawing that the picture does not show, and dark spots where the drawing has none."""
-        gone = 0
+        gone, whole = 0, put(unary_union([A for *_, A in w.outer]).buffer(-0.4), at)
         for x, y, z, d, dark in w.holes:
             g, _ = s.map(z)
             i = (place((x, y), at) - (X0, Y0)) / FINE
             n = int((d / 2 + 1.5) / 0.1)
             Q = np.stack(np.meshgrid(np.arange(-n, n + 1), np.arange(-n, n + 1)), -1) * 0.1
-            grey = cv2.remap(g, (i + Q / FINE).astype(np.float32), None, cv2.INTER_LINEAR)[
-                np.hypot(Q[..., 0], Q[..., 1]) < d / 2 + 1.5
-            ]
-            wide = math.sqrt((grey < s.cut).mean()) * (d + 3)
+            near = (np.hypot(Q[..., 0], Q[..., 1]) < d / 2 + 1.5) & shapely.contains_xy(
+                whole, *np.moveaxis(Q + (i * FINE + (X0, Y0)), 2, 0)
+            )
+            grey = cv2.remap(g, (i + Q / FINE).astype(np.float32), None, cv2.INTER_LINEAR)
+            wide = math.sqrt(((grey < s.cut) & near).sum() * 0.01 * 4 / math.pi)
+            # seen from the side, the dark wall over a shining floor shows as well
+            _, eye = min(s.shots, key=lambda q: math.dist(q[1][:2], place((x, y), at)))
+            aside = math.dist(np.array(eye[:2]) + s.cam[5:7], place((x, y), at)) / (s.cam[1] - eye[2] - z)
+            dark = [math.sqrt(q * q + 1.27 * d * deep * aside) for q, deep in dark]
             gone += min(abs(wide - q) - max(0.7, 0.12 * q) for q in dark) > 0
         g, _ = s.map(w.t)
         m = np.zeros(g.shape, np.uint8)
@@ -357,15 +378,11 @@ def find(shots, names, cam):
         good, bad = [], []
         for w in W_:
             G = max(things[w.t], key=lambda g: g.intersection(T).area)
-            mine, his = shapely.oriented_envelope(w.outer[-1][2].union(w.outer[0][2])), shapely.oriented_envelope(G)
-            for turn in (0, 90, 180, 270):
-                (a, la), (b, lb) = side(mine), side(his)
-                if turn % 180:
-                    b, lb = b + math.pi / 2, lb[::-1]
-                if max(abs(la[0] - lb[0]), abs(la[1] - lb[1])) > 4 + 0.35 * w.t:
+            for r in turns(G):
+                box = put(G, (0, 0, -r)).bounds
+                if max(abs(box[2] - box[0] - w.body.w), abs(box[3] - box[1] - w.body.l)) > 4 + 0.35 * w.t:
                     continue
-                r = b - a + math.pi * (turn >= 180)
-                at = np.r_[np.array(his.centroid.coords[0]) - place(mine.centroid.coords[0], (0, 0, r)), r]
+                at = np.r_[place(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), (0, 0, r)), r]
                 b = T.bounds
                 ends = [min((q for _, q in s.shots), key=lambda q: abs(q[1] - v)) for v in (b[1], b[3])]
                 for _ in range(2):  # the lens sees walls of a tall part beside its outline
@@ -408,6 +425,7 @@ def find(shots, names, cam):
             rest=rest,
             lift=lift,
             why='',
+            covers=w.shadow(at, np.array(shots[0][1][:2]) + cam[5:7], cam[1] - shots[0][1][2])[0],
         )
         if other is not None:
             r |= dict(
@@ -422,6 +440,21 @@ def find(shots, names, cam):
                 r |= dict(ok=False, why='something lies where the jaws come down')
         out.append(r)
     return out
+
+
+def turns(G):
+    """Directions that a part with this outline can have: its smallest box, and its longest sides, because the walls of a tall part make it crooked."""
+    c = shapely.get_coordinates(G.convex_hull.simplify(0.6))
+    d = np.diff(c, axis=0)
+    long = np.hypot(*d.T)
+    own = [side(shapely.oriented_envelope(G))[0]] + [
+        math.atan2(*d[i][::-1]) for i in np.argsort(-long)[:4] if long[i] > 6
+    ]
+    out = []
+    for a in own:
+        if all(abs((a - b + math.pi / 4) % (math.pi / 2) - math.pi / 4) > 0.05 for b in out):
+            out.append(a)
+    return [a + k * math.pi / 2 for a in out for k in range(4)]
 
 
 def side(box):
@@ -443,7 +476,12 @@ def search(shoot, names, cam):
             near = find([(shoot(at), at) for at in ((r['x'], y, 0.0) for y in sorted(ys))], names, cam)
             r = min(near, key=lambda q: math.dist((q.get('x', 0), q.get('y', 0)), (r['x'], r['y'])))
         out.append(r)
-    return out
+    # a step in the dark cuts the picture of a part in two, and each half has been asked for
+    return [r for i, r in enumerate(out) if 'covers' in r and not any(same_place(r, q) for q in out[:i]) or 'covers' not in r and not any('covers' in q and q['covers'].contains(shapely.Point(r['x'], r['y'])) for q in out if 'x' in r)]  # fmt: skip
+
+
+def same_place(r, q):
+    return 'covers' in q and math.dist((r['x'], r['y']), (q['x'], q['y'])) < 1.0
 
 
 def moved(rows, r, x, y):
