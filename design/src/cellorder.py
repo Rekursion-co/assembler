@@ -3,9 +3,12 @@
 For every screw it is calculated which parts are in the way of a hex key: with the long arm in the screw, with the short arm in it, or with a straight driver. The key needs
 60 degrees of room to turn. A part that is there does not get out of the way later, so a cell that can be taken apart piece by piece can be put together the other way round,
 and if there is any such order this search finds one. Parts that cannot be parted in the cell come off together and are put together on the bench.
-The straight ways in are looked at along the three axes only. A part that has none may still go in at an angle."""
+The straight ways in are looked at along the three axes only. A part that has none may still go in at an angle.
 
-import collections as C, math, re, sys
+inputs/cell_order.csv has what the search does not see: a part that must go in after another one, or that is put together with it on the bench.
+"""
+
+import collections as C, fnmatch, math, re, sys
 
 sys.dont_write_bytecode = True
 import numpy as np
@@ -410,6 +413,14 @@ def order(cell):
     J += [Joint([i, GROUND], how='', by='') for i in free_parts]
     deep = depth(len(R.P), J)
     kg = [0.0] + [p.listed_kg for p in cell.parts]
+    rules = [r for r in cp.rd('inputs/cell_order.csv') if fnmatch.fnmatchcase(cell.name, r['cell'])]
+    after, bench_too = (
+        [(R.no[r['part']], R.no[r['other']]) for r in rules if r['rule'] == k] for k in ('after', 'with')
+    )
+    if len(after) + len(bench_too) != len(rules):
+        sys.exit('inputs/cell_order.csv: a rule is neither after nor with')
+    for j in J:
+        j.firm = j.firm or any(a in j.parts and b in j.parts for a, b in bench_too)
     why = {}  # screw that no key reaches: the parts in its way, and what keeps those from coming later
 
     def way_out(g, rest):
@@ -469,7 +480,10 @@ def order(cell):
         G.sort(key=lambda g: base not in g)
         stay, met = needed(G, of, live)
         picks = []
-        for g in [g for g in G[1:] if id(g) in met and id(g) not in stay] + adrift(G, of, live, met):
+        off = [g for g in G[1:] if id(g) in met and id(g) not in stay] + adrift(G, of, live, met)
+        # what goes in later comes off earlier
+        early = [g for g in off if not any(b in g and a not in g and m >> a & 1 for a, b in after)]
+        for g in early or off:
             gm = sum(1 << i for i in g)
             rest = m & ~gm
             way = way_out(g, rest)

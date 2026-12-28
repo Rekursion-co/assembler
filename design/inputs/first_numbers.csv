@@ -36,6 +36,7 @@ Gauge,block HGH15CA,HGH15CA,,,
 Gauge,block MGN12C,MGN12C,,https://www.robotdigg.com/product/689,
 Gauge,bridge board,,,,"made here: own drawing, design/Gauge/bridge, cut from a piece of laminate by the mill cell"
 Gauge,camera with ring light,,IMX335-USB,,the ring of light diodes is made here
+Gauge,compression spring 0.457x4.57x38.1,LC 018B 14 S,,https://www.leespring.com/product/compression-spring-lc018b14s-stainless-steel,
 Gauge,cone cutter,208097-10,,,four edges and not two
 Gauge,contact board,,,,"made here: own drawing, design/Gauge/bridge, out of the same piece"
 Gauge,"contact glue, 30 ml",,,,any shop: any contact glue for rubber
@@ -59,6 +60,7 @@ Gauge,nut 1204,1204ABN,,,
 Gauge,nut 1210,product/984,,,in the price of the screw
 Gauge,nut M10 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
 Gauge,nut M3,ISO 10511 M3 thin self locking,,,with a washer ISO 7089 under each
+Gauge,nut M3 thin,ISO 4035 M3,,,
 Gauge,nut M6 thin,ISO 4035 M6,,,
 Gauge,nut M8,ISO 4032 M8,,,
 Gauge,nylon brush,p42759,,,grit not given
@@ -77,13 +79,14 @@ Gauge,retaining ring of the back pad,DIN 471,,,
 Gauge,rubber foot low,DVA.4-30-20-M8-20-70,,,
 Gauge,"rubber mat 1.5 mm, 400 x 500",,,,"any shop: NBR, light grey"
 Gauge,screw 8 x 2 left and right,LS0802-300Bi,,,
+Gauge,screw M3x35,ISO 4762 M3x35,,,
 Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
 Gauge,second tray set,,,,made here
 Gauge,set screw M5x16,ISO 4026 M5x16,,,
 Gauge,shaft collet,ER11,,,
+Gauge,shim ring 3x6x0.5,DIN 988 3x6x0.5,,,
 Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
-Gauge,spring of the cutter block,,,,any shop: 0.4 x 5 x 30
 Gauge,"tin solder, 50 g",,,,any shop: free of lead
 Gauge,washer M5,ISO 7089 M5,,,
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set

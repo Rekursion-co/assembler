@@ -27,6 +27,8 @@ TRAY_IN, TRAY_OUT, FLOOR = 4863.5, 5108.5, 1445.0  # middle of the trays, and wh
 XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter so that long parts pass over it
 XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
 XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
+# lift spring of the cutter: its middle, the end of its bore, and the way up to the stop
+YL, LID, STOP = 2422.0, 1449.0, 0.3
 BALL = 1.0  # radius of the ball
 XB, YB, ZB, RB = 5640.0, 2205.0, (1471.0, 1483.0), 30.0  # brush
 XT, ZT, PAD = 5802.0, 1505.0, 2228.0  # line round which a part is turned over, and the front pad
@@ -395,11 +397,12 @@ def tools(c, t):
         c.screw('M3', 12, (XE, y - 8, 1416 + u), (0, 1, 0), [rl, st], sink=4.5)
     zb = 1441.0  # middle of the block: all four screws lie under the shelf of the holder, behind the motor
     bl = c.buy('Cutter block', g, box(XE - 13.5, XE + 13.5, y - 13, y - 3, zb - 17.35, zb + 17.35), 'block MGN12C', cut=[box(XE - 6.3, XE + 6.3, y - 8.4, y - 2, 1420, 1460)])  # fmt: skip
-    c.hold(bl, rl, 'runs on it, a spring lifts it with 2 N up to a stop')
-    h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1452), box(XE - 22, XE + 22, YP - 22, y - 13, 1452, 1460)], 'mill', AL, cut=[rod('z', XE, YP, 8, 1451, 1461), rod('z', XE, YP, 13, 1455, 1461)])  # fmt: skip
+    c.hold(bl, rl, 'runs on it. The lift spring pushes it up to the head of the stop screw')
+    h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1452), box(XE - 22, XE + 22, YP - 22, y - 13, 1452, 1460)], 'mill', AL, cut=[rod('z', XE, YP, 8, 1451, 1461), rod('z', XE, YP, 13, 1455, 1461), rod('z', XE, YL, 2.5, 1423, LID), rod('z', XE, YL, 1.7, LID - 1, LID + 3), rod('z', XE, YL, 3, LID + 2.5, 1461)], note='Ø5 from below for the lift spring, 25 deep, its end flat. Ø6 from above for the head of the stop screw. No burr where Ø3.4 meets the two')  # fmt: skip
     for a in (-10, 10):
         for z in (zb - 7.5, zb + 7.5):
             c.screw('M3', 8, (XE + a, y - 21, z), (0, 1, 0), [h, bl], sink=3.4)
+    lift(c, t, h)
     m = c.buy('Cutter motor', g, [box(XE - 18, XE + 18, YP - 18, YP + 17.5, 1425, 1452), rod('z', XE, YP, 2.5, 1452, 1470)], 'M36')  # fmt: skip
     for a in (-12.5, 12.5):
         c.screw('M3', 10, (XE + a, YP - 12.5, 1460), (0, 0, -1), [h, m], sink=3)
@@ -426,6 +429,37 @@ def tools(c, t):
     c.hold(q, m, 'clamped on the shaft')
     b = c.buy('Brush', g, rod('z', XB, YB, RB, ZB[0], ZB[1], 0), 'nylon brush')
     c.hold(b, q, 'screw from above')
+
+
+def lift(c, t, h):
+    """Spring that lifts the slide of the cutter, and the screw that stops it.
+
+    The slide weighs 2.7 N and the ring shall press with 2 N, so the spring needs 4.7 N. It stands in a bore of the holder, closed all round.
+    The screw passes through the spring into a foot on the tool plate. Its head stands over a rim in the holder: there the slide stops.
+    So spring and stop pull at the same foot, and the weight of the slide alone keeps the foot down. The tool plate needs no hole.
+    As drawn the ring touches a part, and the head stands STOP above the rim: by so much the slide rises when the part leaves.
+    One turn of the screw is 0.5 mm. Sums: cutterspring.py.
+    """
+    g = 'base'
+    # the back edge stands 0.2 mm before the rail, so the foot cannot turn with the screw
+    f = c.add('Stop foot', g, box(XE - 12, XE + 12, 2414, 2430.8, PLATE, 1420), 'mill', ST, cut=rod('z', XE, YL, 1.5, PLATE - 1, 1421), note='thread M3 right through, square to the lower face')  # fmt: skip
+    c.hold(f, t, 'stands on it, the weight of the slide keeps it down. The rail behind it keeps it from turning')
+    n = c.buy('Stop nut', g, rod('z', XE, YL, 2.75, 1420, 1421.8, 1.5), 'nut M3 thin')
+    c.hold(n, f, 'thread M3, locks the stop screw on it. Flat spanner 5.5, at most 3.5 mm thick, from the front')
+    under = n
+    for z in (1421.8, 1422.3):
+        r = c.buy('Spring shim', g, rod('z', XE, YL, 3, z, z + 0.5, 1.5), 'shim ring 3x6x0.5', note='215 g laid on the ring must press it down, 120 g must not. If 215 g do not, take out one shim or both: 0.15 N each')  # fmt: skip
+        c.hold(r, under, 'lies on it, the lift spring keeps it down')
+        under = r
+    s = c.add('Spring seat', g, rod('z', XE, YL, 2.4, 1422.8, 1426.5, 1.6), 'turn', POM, note='closes the bore of the spring from below, so no chip comes in')  # fmt: skip
+    c.hold(s, under, 'lies on it, the lift spring keeps it down')
+    q = c.buy('Lift spring', g, rod('z', XE, YL, 2.285, 1426.5, LID, 1.83), 'compression spring 0.457x4.57x38.1')
+    c.hold(q, s, 'stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N')
+    up = LID + 2.5 + STOP
+    v = c.buy('Stop screw', g, [rod('z', XE, YL, 1.5, up - 35, up), rod('z', XE, YL, 2.75, up, up + 3)], 'screw M3x35', note='sets the ring 87.3 mm above the tool plate when no part is there, 87.1 to 87.5 allowed. Hex key 2.5 from above')  # fmt: skip
+    c.hold(v, f, 'thread M3, locked by the stop nut')
+    d = c.add('Stop cover', g, rod('z', XE, YL, 3, 1456.8, 1459.8), 'turn', POM, cut=rod('z', XE, YL, 0.8, 1458, 1460), note='keeps chips off the stop screw. A thin self-tapping screw in its hole pulls it out')  # fmt: skip
+    c.hold(d, h, 'pressed in by hand until it is flush')
 
 
 def turner(c, t):

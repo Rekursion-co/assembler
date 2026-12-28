@@ -61,3 +61,7 @@ nut M3,0.03,0.0004,guess,"ISO 7089 washer and self locking nut. No price seen, a
 slip ring 12 wires,24.95,0.012,exact,"Adafruit 1195, SRC012C-12: 12 mm across, 20 mm long, 12 wires, 2 A. https://www.adafruit.com/product/1195 read in a search result, seen 28 December 2026. One shop writes 17 mm long: measure the part before the bore is turned. Its weight is an assumption"
 blind rivet 3.2x6,0.03,0.0008,guess,"DIN 7337, aluminium with a steel pin, sold by the hundred. No price seen, assumption"
 dowel pin 5x16,0.15,0.0025,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+compression spring 0.457x4.57x38.1,8.04,0.0003,exact,"Lee Spring LC 018B 14 S, stainless steel: 0.298 N/mm, 9.5 mm long when it is flat, for a bore of 4.78 mm or more. US$8.04 each for 1 to 19 pieces. https://www.leespring.com/product/compression-spring-lc018b14s-stainless-steel, seen 28 December 2026"
+screw M3x35,0.06,0.0025,guess,"ISO 4762, sold in bags. No price seen, assumption"
+nut M3 thin,0.04,0.0003,guess,"ISO 4035, 1.8 mm high, sold in bags. No price seen, assumption"
+shim ring 3x6x0.5,0.1,0.0001,guess,"DIN 988, sold in bags. No price seen, assumption"
