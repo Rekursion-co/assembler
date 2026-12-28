@@ -1590,6 +1590,27 @@ pub fn list() -> Vec<Fault> {
     plant("the plan of the long mill counts half of the time", work, every(times("seconds", 0.5)), "long_milling.time");
     plant("one program cuts into a long part", work, first(any, set("over_mm3", "50")), "long_milling.too_much");
     plant("clamps on the bed with half of the force", own, value("clamp_N", 0.5), "long_milling.hold");
+    let (bed, clamps, near) =
+        ("LongMill/inputs/bed.csv", "LongMill/data/bed_clamps.csv", "LongMill/data/near_sides.csv");
+    let block = || is("held", "block");
+    for (name, table, change) in [
+        ("strips of the bed further apart than planned", bed, value("strip_each", 1.05)),
+        ("a jaw as wide as a hand", bed, value("jaw_wide", 6.0)),
+        ("one block more in the room between two blanks", bed, value("block_deep", 1.6)),
+        ("second strips for half of the bars", bed, value("riser_strips", 0.5)),
+        ("a blank on the bed with one clamp less than its row says", clamps, first(any, set("strips", "40"))),
+        ("a third vice that the workshop does not have", "LongMill/inputs/process.csv", value("vices", 0.5)),
+        ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
+        ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
+        ("a pallet that nobody puts on the bed", clamps, keep(|r| &r["what"] != "pallet 1")),
+        ("a pallet of the bed whose bar stands on no thread", "LongMill/data/clamps.csv", first(any, more("bar", 3.0))),
+        ("tools that pass low along every long side", near, every(set("below_left", "0:3000"))),
+    ] {
+        plant(name, table, change, "long_milling.clamp_places");
+    }
+    plant("plates on the bed a third thinner", clamps, every(times("high", 0.66)), "long_milling.clamp_bears");
+    plant("ribs of the blocks half as high", bed, value("rib_high", 0.5), "long_milling.clamp_strength");
+    plant("fingers half as high", bed, value("finger_high", 0.5), "long_milling.clamp_strength");
     let proof = "LongMill/data/proof.csv";
     let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
     plant(

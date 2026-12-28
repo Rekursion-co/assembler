@@ -36,6 +36,9 @@ clamp_mm,5,mm,height of the face of a clamp
 fill,0.60,share,of a pallet of the mill cell that small blanks can cover
 vice_N,15000,N,"clamping force of a 125 mm machine vice (assumption: half of what makers name)"
 vice_mm,8,mm,height of the step in its jaws on which a slim blank stands
+vice_long,200,mm,"longest piece for one vice: a third of it stands over the jaws of 125 mm"
+vice_least,2.5,mm,"least height on which the jaws hold a small piece that only gets holes"
+vice_floor,25,mm,"from the table to the floor between the jaws, on which a high piece stands (assumption: a vice of 125 mm is about 100 mm high)"
 vice_high,60,mm,from the table to that step
 pallet_s,75,s,"one finished pallet off the bed and the next one on, by a person, as swap_s of the mill cell"
 change_s,25,s,"one cutter back, the next one out and measured: the bridge must go to the front for that. From the played moves, see long_milling.handling"
@@ -43,6 +46,7 @@ vices,2,pieces,"on the bed at a time, taken from the list of the workshop"
 bed_min,5,min,"a person sweeps the bed, takes the finished blanks off and starts the next load"
 turn_min,2,min,"a person clamps or turns one blank, as FACE in design/src/schedule.py"
 heavy_min,6,min,"the same for a blank above 20 kg, with the hoist"
+clamp_min,0.5,min,"one block or a pair of fingers set on its strip and pulled tight, for each strip that holds a blank (assumption). Trial P16 times it"
 pit_min,20,min,"a person lifts the last plate and its tubes out and puts them back, once for all tall blanks of a week"
 lift_kg,25,kg,most that one person lifts without the hoist (assumption after common guidance)
 lock_s,60,s,"the doors stay locked for so long after the stop, by a safe timer that does not need the drive"

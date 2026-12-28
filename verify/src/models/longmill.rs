@@ -377,7 +377,9 @@ fn loads(c: &Cell, d: &Design) -> Vec<Finding> {
             // across the bed and along it. Bars whose ends are drilled leave room for two angle heads between their rows
             let end = stands == "end";
             let (wide, long) = if end { (v("width"), 2154.0) } else { (v("width_holes"), v("length_holes")) };
-            if at[0] + at[2] > wide + 0.6 || at[1] + at[3] > long + 0.6 {
+            // a longer bar begins at the front of the bed, and its tail stands in the hatch
+            let tail = at[3] > long && at[1] < 0.6 && at[3] <= v("bar_length");
+            if at[0] + at[2] > wide + 0.6 || (at[1] + at[3] > long + 0.6 && !tail) {
                 bad.push(format!("{load}: {names} stands over the edge"));
             }
             let mine = [at[0], at[1], at[0] + at[2], at[1] + at[3]];
@@ -612,6 +614,7 @@ pub fn work(d: &Design) -> Vec<Finding> {
     out.push(supply(d, PLAN));
     out.extend(programs(d, PLAN));
     out.push(hold(d, PLAN));
+    out.extend(super::longbed::run(d));
     out.extend(saving(d));
     out
 }

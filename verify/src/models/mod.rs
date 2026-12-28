@@ -28,6 +28,7 @@ pub mod lifting;
 pub mod light_gate;
 pub mod linear;
 pub mod load_cells;
+pub mod longbed;
 pub mod longmill;
 pub mod maker;
 pub mod making;

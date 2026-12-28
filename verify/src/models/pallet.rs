@@ -51,16 +51,22 @@ pub struct Loaded {
     empty_above: bool, // the place above it in the store stays empty
 }
 
-/// Every pallet of the plan with its blanks, bars and clamps.
+/// Every pallet of the plan of the mill cell with its blanks, bars and clamps.
 pub fn loaded(d: &Design) -> Vec<Loaded> {
-    let (work, flanks) = (d.rows("Mill/data/work.csv"), d.rows("Mill/data/flanks.csv"));
+    loaded_of(d, "Mill", "flanks")
+}
+
+/// The same for the pallets of another mill. `flanks`: its table of how low the tools come beside each blank.
+pub fn loaded_of(d: &Design, folder: &str, flanks: &str) -> Vec<Loaded> {
+    let t = |name: &str| d.rows(&format!("{folder}/data/{name}.csv"));
+    let (work, flanks) = (t("work"), t(flanks));
     let by = |t: &[Row]| -> HashMap<String, Row> { t.iter().map(|r| (r["program"].to_string(), r.clone())).collect() };
     let (work, flanks) = (by(&work), by(&flanks));
     let mut bars: HashMap<String, Vec<Row>> = HashMap::new();
-    for r in d.rows("Mill/data/clamps.csv").iter() {
+    for r in t("clamps").iter() {
         bars.entry(r["pallet"].to_string()).or_default().push(r.clone());
     }
-    (d.rows("Mill/data/pallets.csv").iter())
+    (t("pallets").iter())
         .map(|r| {
             let mut blanks: Vec<Blank> = (r["programs"].split('|'))
                 .map(|q| {
@@ -95,6 +101,16 @@ pub fn loaded(d: &Design) -> Vec<Loaded> {
 
 /// Is every clamp of every pallet where a bar can stand and a jaw can press on its blank, and on nothing else?
 fn places(d: &Design, all: &[Loaded]) -> Finding {
+    let (bad, count) = misplaced(d, all);
+    none("milling.clamp_places", "Bars and clamps of all pallets that find no place", "faults", &bad, 4).basis(format!(
+        "{count} clamps and {} bars of data/clamps.csv on {} pallets: groove, threads, way of the jaw, blank and neighbours",
+        all.iter().map(|l| l.bars.len()).sum::<usize>(),
+        all.len()
+    ))
+}
+
+/// Everything that is wrong with the places of bars and clamps, and the number of clamps.
+pub fn misplaced(d: &Design, all: &[Loaded]) -> (Vec<String>, usize) {
     let s = |n: &str| size(d, n);
     let (first, each) = (s("clamp_first"), s("clamp_each"));
     let half = s("jaw_wide") / 2.0;
@@ -167,11 +183,7 @@ fn places(d: &Design, all: &[Loaded]) -> Finding {
             }
         }
     }
-    none("milling.clamp_places", "Bars and clamps of all pallets that find no place", "faults", &bad, 4).basis(format!(
-        "{count} clamps and {} bars of data/clamps.csv on {} pallets: groove, threads, way of the jaw, blank and neighbours",
-        all.iter().map(|l| l.bars.len()).sum::<usize>(),
-        all.len()
-    ))
+    (bad, count)
 }
 
 /// Do the clamps hold every blank on its pallet, or does it tip or slide under the hardest cut?

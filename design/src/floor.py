@@ -68,7 +68,8 @@ def places(second=False):
         size = [float(r[k] or 0) for k in ('x', 'y', 'wide', 'deep', 'high')]
         if r['basis'].endswith('shapes.csv'):  # the machine says how large it is
             lo, hi = extent(r['basis'].split('/')[0], only='Hatch' if 'hatch' in r['name'] else '')
-            turn = -1 if 'mill' in r['name'] else 1  # the long mill stands turned half round, its doors look at the line
+            # the long mill stands turned half round, its doors look at the line
+            turn = -1 if 'mill' in r['name'] else 1
             size = [size[k] + turn * (lo[k] + hi[k]) / 2 for k in (0, 1)] + [hi[k] - lo[k] for k in (0, 1)] + [hi[2]]
         add(
             r['name'],

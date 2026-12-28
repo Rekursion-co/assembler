@@ -428,6 +428,126 @@ M5,25,-280.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
 M5,25,-95.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
 M5,25,95.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
 M5,25,280.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
+M8,30,-300.0,552.0,763.0,0 0 -1,8.5,Bed strip + Table plate
+M8,30,-180.0,552.0,763.0,0 0 -1,8.5,Bed strip + Table plate
+M8,30,-60.0,552.0,763.0,0 0 -1,8.5,Bed strip + Table plate
+M8,30,20.0,552.0,763.0,0 0 -1,8.5,Bed strip 2 + Table plate
+M8,30,140.0,552.0,763.0,0 0 -1,8.5,Bed strip 2 + Table plate
+M8,30,260.0,552.0,763.0,0 0 -1,8.5,Bed strip 2 + Table plate
+M8,30,-300.0,672.0,763.0,0 0 -1,8.5,Bed strip 3 + Table plate
+M8,30,-180.0,672.0,763.0,0 0 -1,8.5,Bed strip 3 + Table plate
+M8,30,-60.0,672.0,763.0,0 0 -1,8.5,Bed strip 3 + Table plate
+M8,30,20.0,672.0,763.0,0 0 -1,8.5,Bed strip 4 + Table plate
+M8,30,140.0,672.0,763.0,0 0 -1,8.5,Bed strip 4 + Table plate
+M8,30,260.0,672.0,763.0,0 0 -1,8.5,Bed strip 4 + Table plate
+M8,30,-300.0,792.0,763.0,0 0 -1,8.5,Bed strip 5 + Table plate
+M8,30,-180.0,792.0,763.0,0 0 -1,8.5,Bed strip 5 + Table plate
+M8,30,-60.0,792.0,763.0,0 0 -1,8.5,Bed strip 5 + Table plate
+M8,30,20.0,792.0,763.0,0 0 -1,8.5,Bed strip 6 + Table plate
+M8,30,140.0,792.0,763.0,0 0 -1,8.5,Bed strip 6 + Table plate
+M8,30,260.0,792.0,763.0,0 0 -1,8.5,Bed strip 6 + Table plate
+M8,30,-300.0,912.0,763.0,0 0 -1,8.5,Bed strip 7 + Table plate
+M8,30,-180.0,912.0,763.0,0 0 -1,8.5,Bed strip 7 + Table plate
+M8,30,-60.0,912.0,763.0,0 0 -1,8.5,Bed strip 7 + Table plate
+M8,30,20.0,912.0,763.0,0 0 -1,8.5,Bed strip 8 + Table plate
+M8,30,140.0,912.0,763.0,0 0 -1,8.5,Bed strip 8 + Table plate
+M8,30,260.0,912.0,763.0,0 0 -1,8.5,Bed strip 8 + Table plate
+M8,30,-300.0,1032.0,763.0,0 0 -1,8.5,Bed strip 9 + Table plate
+M8,30,-180.0,1032.0,763.0,0 0 -1,8.5,Bed strip 9 + Table plate
+M8,30,-60.0,1032.0,763.0,0 0 -1,8.5,Bed strip 9 + Table plate
+M8,30,20.0,1032.0,763.0,0 0 -1,8.5,Bed strip 10 + Table plate
+M8,30,140.0,1032.0,763.0,0 0 -1,8.5,Bed strip 10 + Table plate
+M8,30,260.0,1032.0,763.0,0 0 -1,8.5,Bed strip 10 + Table plate
+M8,30,-300.0,1152.0,763.0,0 0 -1,8.5,Bed strip 11 + Table plate 2
+M8,30,-180.0,1152.0,763.0,0 0 -1,8.5,Bed strip 11 + Table plate 2
+M8,30,-60.0,1152.0,763.0,0 0 -1,8.5,Bed strip 11 + Table plate 2
+M8,30,20.0,1152.0,763.0,0 0 -1,8.5,Bed strip 12 + Table plate 2
+M8,30,140.0,1152.0,763.0,0 0 -1,8.5,Bed strip 12 + Table plate 2
+M8,30,260.0,1152.0,763.0,0 0 -1,8.5,Bed strip 12 + Table plate 2
+M8,30,-300.0,1272.0,763.0,0 0 -1,8.5,Bed strip 13 + Table plate 2
+M8,30,-180.0,1272.0,763.0,0 0 -1,8.5,Bed strip 13 + Table plate 2
+M8,30,-60.0,1272.0,763.0,0 0 -1,8.5,Bed strip 13 + Table plate 2
+M8,30,20.0,1272.0,763.0,0 0 -1,8.5,Bed strip 14 + Table plate 2
+M8,30,140.0,1272.0,763.0,0 0 -1,8.5,Bed strip 14 + Table plate 2
+M8,30,260.0,1272.0,763.0,0 0 -1,8.5,Bed strip 14 + Table plate 2
+M8,30,-300.0,1392.0,763.0,0 0 -1,8.5,Bed strip 15 + Table plate 2
+M8,30,-180.0,1392.0,763.0,0 0 -1,8.5,Bed strip 15 + Table plate 2
+M8,30,-60.0,1392.0,763.0,0 0 -1,8.5,Bed strip 15 + Table plate 2
+M8,30,20.0,1392.0,763.0,0 0 -1,8.5,Bed strip 16 + Table plate 2
+M8,30,140.0,1392.0,763.0,0 0 -1,8.5,Bed strip 16 + Table plate 2
+M8,30,260.0,1392.0,763.0,0 0 -1,8.5,Bed strip 16 + Table plate 2
+M8,30,-300.0,1512.0,763.0,0 0 -1,8.5,Bed strip 17 + Table plate 2
+M8,30,-180.0,1512.0,763.0,0 0 -1,8.5,Bed strip 17 + Table plate 2
+M8,30,-60.0,1512.0,763.0,0 0 -1,8.5,Bed strip 17 + Table plate 2
+M8,30,20.0,1512.0,763.0,0 0 -1,8.5,Bed strip 18 + Table plate 2
+M8,30,140.0,1512.0,763.0,0 0 -1,8.5,Bed strip 18 + Table plate 2
+M8,30,260.0,1512.0,763.0,0 0 -1,8.5,Bed strip 18 + Table plate 2
+M8,30,-300.0,1632.0,763.0,0 0 -1,8.5,Bed strip 19 + Table plate 3
+M8,30,-180.0,1632.0,763.0,0 0 -1,8.5,Bed strip 19 + Table plate 3
+M8,30,-60.0,1632.0,763.0,0 0 -1,8.5,Bed strip 19 + Table plate 3
+M8,30,20.0,1632.0,763.0,0 0 -1,8.5,Bed strip 20 + Table plate 3
+M8,30,140.0,1632.0,763.0,0 0 -1,8.5,Bed strip 20 + Table plate 3
+M8,30,260.0,1632.0,763.0,0 0 -1,8.5,Bed strip 20 + Table plate 3
+M8,30,-300.0,1752.0,763.0,0 0 -1,8.5,Bed strip 21 + Table plate 3
+M8,30,-180.0,1752.0,763.0,0 0 -1,8.5,Bed strip 21 + Table plate 3
+M8,30,-60.0,1752.0,763.0,0 0 -1,8.5,Bed strip 21 + Table plate 3
+M8,30,20.0,1752.0,763.0,0 0 -1,8.5,Bed strip 22 + Table plate 3
+M8,30,140.0,1752.0,763.0,0 0 -1,8.5,Bed strip 22 + Table plate 3
+M8,30,260.0,1752.0,763.0,0 0 -1,8.5,Bed strip 22 + Table plate 3
+M8,30,-300.0,1872.0,763.0,0 0 -1,8.5,Bed strip 23 + Table plate 3
+M8,30,-180.0,1872.0,763.0,0 0 -1,8.5,Bed strip 23 + Table plate 3
+M8,30,-60.0,1872.0,763.0,0 0 -1,8.5,Bed strip 23 + Table plate 3
+M8,30,20.0,1872.0,763.0,0 0 -1,8.5,Bed strip 24 + Table plate 3
+M8,30,140.0,1872.0,763.0,0 0 -1,8.5,Bed strip 24 + Table plate 3
+M8,30,260.0,1872.0,763.0,0 0 -1,8.5,Bed strip 24 + Table plate 3
+M8,30,-300.0,1992.0,763.0,0 0 -1,8.5,Bed strip 25 + Table plate 3
+M8,30,-180.0,1992.0,763.0,0 0 -1,8.5,Bed strip 25 + Table plate 3
+M8,30,-60.0,1992.0,763.0,0 0 -1,8.5,Bed strip 25 + Table plate 3
+M8,30,20.0,1992.0,763.0,0 0 -1,8.5,Bed strip 26 + Table plate 3
+M8,30,140.0,1992.0,763.0,0 0 -1,8.5,Bed strip 26 + Table plate 3
+M8,30,260.0,1992.0,763.0,0 0 -1,8.5,Bed strip 26 + Table plate 3
+M8,30,-300.0,2112.0,763.0,0 0 -1,8.5,Bed strip 27 + Table plate 4
+M8,30,-180.0,2112.0,763.0,0 0 -1,8.5,Bed strip 27 + Table plate 4
+M8,30,-60.0,2112.0,763.0,0 0 -1,8.5,Bed strip 27 + Table plate 4
+M8,30,20.0,2112.0,763.0,0 0 -1,8.5,Bed strip 28 + Table plate 4
+M8,30,140.0,2112.0,763.0,0 0 -1,8.5,Bed strip 28 + Table plate 4
+M8,30,260.0,2112.0,763.0,0 0 -1,8.5,Bed strip 28 + Table plate 4
+M8,30,-300.0,2232.0,763.0,0 0 -1,8.5,Bed strip 29 + Table plate 4
+M8,30,-180.0,2232.0,763.0,0 0 -1,8.5,Bed strip 29 + Table plate 4
+M8,30,-60.0,2232.0,763.0,0 0 -1,8.5,Bed strip 29 + Table plate 4
+M8,30,20.0,2232.0,763.0,0 0 -1,8.5,Bed strip 30 + Table plate 4
+M8,30,140.0,2232.0,763.0,0 0 -1,8.5,Bed strip 30 + Table plate 4
+M8,30,260.0,2232.0,763.0,0 0 -1,8.5,Bed strip 30 + Table plate 4
+M8,30,-300.0,2352.0,763.0,0 0 -1,8.5,Bed strip 31 + Table plate 4
+M8,30,-180.0,2352.0,763.0,0 0 -1,8.5,Bed strip 31 + Table plate 4
+M8,30,-60.0,2352.0,763.0,0 0 -1,8.5,Bed strip 31 + Table plate 4
+M8,30,20.0,2352.0,763.0,0 0 -1,8.5,Bed strip 32 + Table plate 4
+M8,30,140.0,2352.0,763.0,0 0 -1,8.5,Bed strip 32 + Table plate 4
+M8,30,260.0,2352.0,763.0,0 0 -1,8.5,Bed strip 32 + Table plate 4
+M8,30,-300.0,2472.0,763.0,0 0 -1,8.5,Bed strip 33 + Table plate 4
+M8,30,-180.0,2472.0,763.0,0 0 -1,8.5,Bed strip 33 + Table plate 4
+M8,30,-60.0,2472.0,763.0,0 0 -1,8.5,Bed strip 33 + Table plate 4
+M8,30,20.0,2472.0,763.0,0 0 -1,8.5,Bed strip 34 + Table plate 4
+M8,30,140.0,2472.0,763.0,0 0 -1,8.5,Bed strip 34 + Table plate 4
+M8,30,260.0,2472.0,763.0,0 0 -1,8.5,Bed strip 34 + Table plate 4
+M8,30,-300.0,2592.0,763.0,0 0 -1,8.5,Bed strip 35 + Table plate 5
+M8,30,-180.0,2592.0,763.0,0 0 -1,8.5,Bed strip 35 + Table plate 5
+M8,30,-60.0,2592.0,763.0,0 0 -1,8.5,Bed strip 35 + Table plate 5
+M8,30,20.0,2592.0,763.0,0 0 -1,8.5,Bed strip 36 + Table plate 5
+M8,30,140.0,2592.0,763.0,0 0 -1,8.5,Bed strip 36 + Table plate 5
+M8,30,260.0,2592.0,763.0,0 0 -1,8.5,Bed strip 36 + Table plate 5
+M8,30,-300.0,2712.0,763.0,0 0 -1,8.5,Bed strip 37 + Table plate 5
+M8,30,-180.0,2712.0,763.0,0 0 -1,8.5,Bed strip 37 + Table plate 5
+M8,30,-60.0,2712.0,763.0,0 0 -1,8.5,Bed strip 37 + Table plate 5
+M8,30,20.0,2712.0,763.0,0 0 -1,8.5,Bed strip 38 + Table plate 5
+M8,30,140.0,2712.0,763.0,0 0 -1,8.5,Bed strip 38 + Table plate 5
+M8,30,260.0,2712.0,763.0,0 0 -1,8.5,Bed strip 38 + Table plate 5
+M8,30,-300.0,2832.0,763.0,0 0 -1,8.5,Bed strip 39 + Table plate 5
+M8,30,-180.0,2832.0,763.0,0 0 -1,8.5,Bed strip 39 + Table plate 5
+M8,30,-60.0,2832.0,763.0,0 0 -1,8.5,Bed strip 39 + Table plate 5
+M8,30,20.0,2832.0,763.0,0 0 -1,8.5,Bed strip 40 + Table plate 5
+M8,30,140.0,2832.0,763.0,0 0 -1,8.5,Bed strip 40 + Table plate 5
+M8,30,260.0,2832.0,763.0,0 0 -1,8.5,Bed strip 40 + Table plate 5
 M5,25,-248.0,235.0,892.0,0 0 -1,0,Rack comb + Rack upright
 M5,25,-248.0,298.0,892.0,0 0 -1,0,Rack comb + Rack upright
 M5,18,-229.0,326.0,728.0,0 0 -1,0,Rack upright + Front tube

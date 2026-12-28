@@ -1,13 +1,13 @@
 case,crew,runs,days_p95,pay_usd
-"by hand, three used mills",4,40,35.9,185752
-"by hand, three used mills",5,40,30.3,184367
-"by hand, three used mills",6,40,28.4,185699
-"mill cell and gauge cell, two used mills",4,40,37.3,182568
-"mill cell and gauge cell, two used mills",5,40,30.7,180323
-"mill cell and gauge cell, two used mills",6,40,28.3,181426
-"mill cell, gauge cell and axis cell, two used mills",4,40,35.8,178368
-"mill cell, gauge cell and axis cell, two used mills",5,40,29.9,177274
-"mill cell, gauge cell and axis cell, two used mills",6,40,27.5,177573
-"two mill cells, two long mills, gauge cell and axis cell, no used mill",4,40,36.7,181365
-"two mill cells, two long mills, gauge cell and axis cell, no used mill",5,40,32.3,180919
-"two mill cells, two long mills, gauge cell and axis cell, no used mill",6,40,27.8,180101
+"by hand, three used mills",4,40,36.5,187788
+"by hand, three used mills",5,40,30.6,186376
+"by hand, three used mills",6,40,28.7,187519
+"mill cell and gauge cell, two used mills",4,40,35.8,186063
+"mill cell and gauge cell, two used mills",5,40,30.7,184914
+"mill cell and gauge cell, two used mills",6,40,27.8,185606
+"mill cell, gauge cell and axis cell, two used mills",4,40,34.7,182293
+"mill cell, gauge cell and axis cell, two used mills",5,40,29.5,181289
+"mill cell, gauge cell and axis cell, two used mills",6,40,27.9,182134
+"two mill cells, two long mills, gauge cell and axis cell, no used mill",4,40,35.4,186699
+"two mill cells, two long mills, gauge cell and axis cell, no used mill",5,40,30.3,186144
+"two mill cells, two long mills, gauge cell and axis cell, no used mill",6,40,27.4,185738
