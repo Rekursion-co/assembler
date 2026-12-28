@@ -380,7 +380,7 @@ class World:
                 s.tool, s.filled[place] = place, False
             elif free and s.tool is not None:
                 s.tool, s.filled[place] = None, True
-        a, L = s.z('Mill/Arm'), s.z('Mill/Lift') % 130
+        a, L = s.z('Mill/Arm'), abs(math.remainder(s.z('Mill/Lift'), 130))
         if a > 179:
             s.hangs = L < 4 and 'pallet' not in s.gone
             s.table = False

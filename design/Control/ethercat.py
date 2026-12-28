@@ -4,6 +4,9 @@ The step drive follows its maker's manual (Xin Lichuan, OL57E-4A/CL57E-4A, https
 the home switch is input 1 and shows as bit 2 of 60FDh; pulses per turn, current and brake output have to be set, because their values from the factory do not fit.
 The manual contradicts itself about the pulses per turn from the factory (10000 or 4000) and names the brake as a use of the output only in the table of its PC program. So: to be confirmed on the first drive.
 The manual of the servo could not be read. To be confirmed on the first servo: that it takes the same process data and a 4 ms cycle, and works its brake output by itself.
+A servo that drives a pump gets a speed instead of a place: mode 9, object 60FFh, in counts a second. That this one takes it, and in this unit, is also open. The speed it really has
+is taken from its places, so a wrong unit stops the job and does no harm. Our own step drive D4 can also say its torque (6077h). The CL57E-4A has no such object:
+its manual lists only the position error, and how that follows the force has to be measured on the bench.
 
 Step motors have an encoder that only counts, and a stop takes the 48 V away from the drives too. So the program remembers where each axis stood, takes that as its place when the power returns,
 and before the next job drives slowly over the home switch of the axis to correct it (runtime.py, reference). Each later pass over the switch is a free check that no step was lost.
@@ -22,6 +25,8 @@ BOOT = (
 )
 AGAIN = 2.0
 MAP = {0x1600: (0x60400010, 0x607A0020), 0x1A00: (0x60410010, 0x60640020, 0x603F0010, 0x60FD0020)}
+SPEED, TORQUE = 0x60FF0020, 0x60770010  # instead of the place, and behind the other four
+TURNS = 131072  # counts of one turn of the servo
 ENTRIES = 12  # most entries in one group of process data
 HOME = 4  # bit 2 of 60FDh
 TURN = 4000  # counts of the encoder and pulses for one turn of a step motor
@@ -35,7 +40,7 @@ AMP = {
     '17LS13': 400,
     '17HS19E': 1000,
 }  # mA, src/drives.py. The last two are the sled and the press of N22, half of what its motor stands
-BLIND = {'CS-20H', '17LS13'}  # no encoder: runs in open loop
+BLIND = {'CS-20H', '17LS13', 'M20'}  # no encoder: runs in open loop
 STEP_DRIVE = (
     'CL57E-4A'  # what stands in the cabinets. 'EST60X2' (two motors) is the second source, see Papers/Step_drive.md
 )
@@ -71,7 +76,7 @@ def step_cl57e(must, may, o, r):
     """One motor of the first source, after the manual of Xin Lichuan."""
     must(0x2301 + o, 0, 1 if r['motor'] in BLIND else 2, 2)  # open or closed loop
     must(0x2302 + o, 0, TURN, 2)
-    must(0x2303 + o, 0, AMP[r['motor']], 2)
+    must(0x2303 + o, 0, r.get('mA') or AMP[r['motor']], 2)
     may(0x230D + o, 0, TURN // 2, 2)  # largest lag: half a turn
     [must(0x2510 + i + o, 0, 1 if i == 0 else 0, 2) for i in range(4)]  # input 1 is the home switch, no other
     must(0x2403 + o, 0, int(r['brake'] == 'yes'), 2)
@@ -84,7 +89,7 @@ def step_est60x2(must, may, o, r):
     must(0x2011 + o, 0, 0 if r['motor'] in BLIND else 1, 2)  # open or closed loop
     must(0x2057 + o, 0, 1, 2)  # take the pulses per turn from the next object, also in closed loop
     must(0x2001 + o, 0, TURN, 2)
-    must(0x2000 + o, 0, AMP[r['motor']], 2)
+    must(0x2000 + o, 0, r.get('mA') or AMP[r['motor']], 2)
     may(0x2022 + o, 0, TURN // 2, 2)  # largest lag: half a turn
     [must(0x2007 + o, i, 3 if i == 1 else 0, 2) for i in (1, 2, 3, 4)]  # input 1 is the home switch, no other
 
@@ -92,18 +97,34 @@ def step_est60x2(must, may, o, r):
 STEP = {'CL57E-4A': step_cl57e, 'EST60X2': step_est60x2}
 
 
+def runs(name, facts):
+    """True when this drive keeps a speed and no place."""
+    return bool(name and facts) and facts.get(name, {}).get('task') == 'speed'
+
+
+def says(unit, facts):
+    """True when the program needs the torque of a motor on this drive. Then all its motors send it, so that the list stays regular."""
+    return bool(facts) and any(facts.get(n, {}).get('torque') for n in unit if n)
+
+
 def setup(must, may, unit, facts, make=None):
     """Orders for one drive before it may run. must and may(index, sub, value, bytes): the second may be refused, it only makes things better.
     unit: names of its motors. facts: rows of the drive list."""
     n = len(unit)
+    spin = n == 1 and runs(unit[0], facts)
     for sm, pdo in ((0x1C12, 0x1600), (0x1C13, 0x1A00)):
         must(sm, 0, 0, 1)
-        E = [v + 0x8000000 * k for k in range(n) for v in MAP[pdo]]
-        size = ENTRIES // len(MAP[pdo]) * len(MAP[pdo])  # whole motors only
+        M = MAP[pdo]
+        if pdo == 0x1600 and spin:
+            M = M[0], SPEED
+        if pdo == 0x1A00 and says(unit, facts):
+            M = *M, TORQUE
+        E = [v + 0x8000000 * k for k in range(n) for v in M]
+        size = ENTRIES // len(M) * len(M)  # whole motors only
         if len(E) <= ENTRIES:
             G = [E]
         else:
-            half = -(-n // 2) * len(MAP[pdo])
+            half = -(-n // 2) * len(M)
             G = [E[:half], E[half:]]
         assert all(len(g) <= size for g in G)
         for i, g in enumerate(G):
@@ -114,7 +135,7 @@ def setup(must, may, unit, facts, make=None):
         must(sm, 0, len(G), 1)
     for k, name in enumerate(unit):
         o = 0x800 * k
-        must(0x6060 + o, 0, 8, 1)
+        must(0x6060 + o, 0, 9 if spin else 8, 1)
         may(0x60C2 + o, 1, 4, 1)
         may(0x60C2 + o, 2, -3, 1)  # cycle 4 ms, where the drive wants to be told
         r = facts.get(name)
@@ -140,6 +161,9 @@ def state(w):
         if w & mask == v:
             return n
     return 'starting'
+
+
+LONG = struct.calcsize(TX)
 
 
 class Drive:
@@ -173,6 +197,8 @@ class Drive:
         s.slip = 0.0
         s.free = ''  # feed: belts and reels count from zero after each move. free: a roller, only the record knows its angle. whole: a spindle whose encoder knows the angle, but not the number of turns
         s.turn = 1  # -1: the motor sits the other way round, set in site.json
+        s.task, s.goal, s.up = 'place', 0.0, TURNS * 25.0  # for a speed: counts/s, counts/s2
+        s.speed, s.seen, s.since = 0.0, None, 0.0
         s.cold = True  # edge: counts from home where its switch changes. at: last known place. sure: place confirmed since the power came back
 
     def out(s, now):
@@ -183,6 +209,13 @@ class Drive:
         if st == 'fault' and s.clear:
             c = 0x80 if s.quiet % 8 < 4 else 0
             s.quiet += 1  # the reset works on the rising edge
+        if s.task == 'speed':
+            by = s.up * CYCLE
+            s.v = s.v + min(max(s.goal - s.v, -by), by) if st == 'enabled' else 0.0
+            if s.goal or s.v:
+                s.since = now
+            s.want = s.want and now - s.since < 1.0  # it stands: no more power
+            return struct.pack(RX, c, s.turn * int(round(s.v)))
         if st != 'enabled':
             s.plan = None
             s.target = float(s.raw)
@@ -226,7 +259,14 @@ class Drive:
 
     def into(s, b, now):
         was, old = s.status, s.raw
-        s.status, raw, s.err, x = struct.unpack(TX, b)
+        s.status, raw, s.err, x = struct.unpack(TX, b[:LONG])
+        if len(b) > LONG:
+            s.torque = struct.unpack('<h', b[LONG:])[0] * s.turn
+        if s.task == 'speed':  # it turns for hours, so its counter runs over. Only the way of one round is looked at
+            if s.seen is not None and now > s.seen:
+                way = (raw * s.turn - old + 2**31) % 2**32 - 2**31
+                s.speed += (way / (now - s.seen) - s.speed) * min((now - s.seen) / 0.05, 1.0)
+            s.seen = now
         s.raw = raw * s.turn
         if not s.ok and s.edge is not None:
             if s.cold:
@@ -269,7 +309,8 @@ class Chain:
     names: the drives this program works with. line: every drive on the wire, when there are more; those that are not used get empty orders and stay off.
     """
 
-    def __init__(s, master, names, line=None, turn=()):
+    def __init__(s, master, names, line=None, turn=(), facts=None):
+        """facts: only for drives with a task of their own, see runs() and says()."""
         s.master = master
         master.quiet = lambda: not any(d.ok and state(d.status) == 'enabled' for d in s.d.values())
         s.d = {n: Drive(n) for n in names}
@@ -280,7 +321,10 @@ class Chain:
         s.power = True
         s.back = 0.0
         s.why = ''
-        s.blank = struct.pack(RX, 0, 0), struct.calcsize(TX)
+        s.blank = struct.pack(RX, 0, 0)
+        s.long = [LONG + 2 * says(u, facts) for u in s.units]
+        for n, d in s.d.items():
+            d.task = 'speed' if runs(n, facts) else 'place'
         s.now = 0.0
         s.rounds = 0
 
@@ -298,11 +342,10 @@ class Chain:
             s.back = 0.0
             s.why = ''
             return  # setting up took time: the next round starts with a fresh clock
-        R, wkc = s.master.exchange([b''.join(s.d[n].out(now) if n else s.blank[0] for n in u) for u in s.units])
+        R, wkc = s.master.exchange([b''.join(s.d[n].out(now) if n else s.blank for n in u) for u in s.units])
         s.rounds += 1
         s.bad = 0 if wkc == 3 * len(s.units) else s.bad + 1
-        k = s.blank[1]
-        for u, r in zip(s.units, R):
+        for u, r, k in zip(s.units, R, s.long):
             for i, n in enumerate(u):
                 if not n:
                     continue
@@ -311,6 +354,7 @@ class Chain:
                     d.into(r[i * k : i * k + k], now)
                 elif s.bad >= 3 and d.ok:
                     d.ok = False
+                    d.goal = 0.0
                     d.off_at = now + 0.2
                     d.plan = None  # its own watchdog (0.1 s) switches it off and shuts the brake
 
@@ -324,6 +368,8 @@ class Chain:
         if s.power and not on:
             for d in s.d.values():
                 d.cold = True
+                d.goal = 0.0
+                d.want = d.want and d.task == 'place'  # a pump does not start by itself when the power is back
         s.power = on
 
     def place(s, k, at, edge=None, per=1.0):
@@ -386,8 +432,27 @@ class Chain:
         d = s.d[k]
         d.plan = 'track', way, i, per, d.home
 
+    def spin(s, k, rps):
+        """An even speed, until somebody asks for another one."""
+        d = s.d[k]
+        d.goal = rps * TURNS if s.power else 0.0
+        d.since = s.now
+        d.want = d.want or d.goal != 0
+
+    def speed(s, k):
+        """turns/s as its places show it, None when the drive does not answer."""
+        d = s.d[k]
+        return d.speed / TURNS if d.ok and state(d.status) != 'fault' else None
+
+    def load(s, k):
+        """How hard the motor pushes: its torque in 0.1 %, or how many counts it hangs behind where the drive does not say a torque. The bench test finds what that is in N."""
+        d = s.d[k]
+        i = next(i for i, u in enumerate(s.units) if k in u)
+        return (d.torque if s.long[i] > LONG else d.target - d.raw) if d.ok else None
+
     def halt(s, k):
         d = s.d[k]
+        d.goal = 0.0
         if d.plan and d.plan[0] == 'track':
             d.plan[1].stopping = True  # the shared clock slows down: all axes stay on their way
         elif d.plan and d.plan[0] in ('go', 'even'):

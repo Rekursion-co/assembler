@@ -22,6 +22,7 @@ BESIDE = (
 )
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
+READS = 30  # and so many readings without a change: a fast pulse that is read now and then looks the same by chance, half of the times
 BEAM, STANDS = (
     'Laser source beam',
     1.0,
@@ -709,11 +710,17 @@ class Unit(R.Machine):
             return bool(s.bus.read(at))
         if k == 'turns':
             v, p = bool(s.bus.read(at)), s.pulse.get(n)
+            k = s.bus.reads(at) if hasattr(s.bus, 'reads') else None  # simulated signals are all fresh in every round
             if p is None or p[0] != v:
-                s.pulse[n] = [v, s.t if p else -9.0]
-            return s.t - s.pulse[n][1] < STILL
+                p = s.pulse[n] = [v, s.t if p else -9.0, k]
+            if s.t - p[1] < STILL:
+                return True
+            if k is not None and k - p[2] < READS:
+                return True if p[1] >= 0 else None  # too few readings to say that it stands
+            return False
         if k == 'current':
-            return s.bus.load(at[1]) * q['full']
+            v = s.bus.load(at[1])
+            return None if v is None else v * q['full']
         if k == 'lag':
             return s.bus.lag(at[1])
         if k == 'spindle':
@@ -764,7 +771,8 @@ class Unit(R.Machine):
         else:
             s.beam = None
         for n, g in s.guards.items():
-            good = s.good(g, s.sees(n))  # looks in any case: pulses are counted from the first moment on
+            v = s.sees(n)  # looks in any case: pulses are counted from the first moment on
+            good = s.good(g, v) or v is None and s.sig[n]['kind'] == 'turns'
             if good or s.t < g['from']:
                 g['bad'] = 0.0
                 continue
@@ -1226,8 +1234,11 @@ class Unit(R.Machine):
                 s.reg_t[n] = s.t
             for p in s.sig[n].get('proof') or ([n] if s.sig[n]['kind'] == 'spindle' else []):
                 q = s.sig[p]
+                v = s.sees(p)  # looks also before it counts, so that no old pulse is taken for a missing one
+                if v is None and q['kind'] == 'turns':
+                    continue
                 late = n in s.lit and s.t - s.reg_t.get(n, s.t) > q.get('most_s', 8.0)
-                if late and (s.sees(p) or 0) < (0.3 * q['full'] if q['kind'] == 'spindle' else 1):
+                if late and (v or 0) < (0.3 * q['full'] if q['kind'] == 'spindle' else 1):
                     s.latch = s.latch or f"{q['say']} ({p})"
 
     def words(s):

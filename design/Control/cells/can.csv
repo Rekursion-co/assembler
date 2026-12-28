@@ -1,0 +1,5 @@
+cell,device,node,task,top_rps,most_A,up_s,down_s,why
+Lathe,Work motor,1,place,220,40,,,"node: channel of M1 in channels.csv. top_rps: 10 % above the speed of axis C in axes.csv. most_A: fan_drive_A of design/Motors/inputs/fast.csv, to be set lower when the motor has been measured"
+Lathe,Spindle motor,2,speed,330,70,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the wheel brake resistor is chosen for 180 J in 2 s. up_s: assumption"
+Mill,Spindle motor,1,speed,460,70,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the spindle brake resistor is chosen for 505 J in 2 s. up_s: assumption"
+Mill,Suction motor,2,speed,220,40,5,8,"most_A: fan_drive_A of design/Motors/inputs/fast.csv. down_s: no brake resistor is on the list for it, so the air has to slow the wheel. Both times are assumptions"

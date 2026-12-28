@@ -19,6 +19,13 @@ FORM = {
     'int32 lo': (2, lambda a, b: struct.unpack('>i', struct.pack('>HH', b, a))[0]),
     'int16': (1, lambda a: struct.unpack('>h', struct.pack('>H', a))[0]),
 }
+TK4S = dict(
+    # Autonics TK series, communication manual of the maker, https://cdn.automationdirect.com/static/manuals/autonics/autonicstkcommunicationsmanual.pdf, read 28 December 2026.
+    # Function 4: 03E8h the temperature, 03E9h how many digits stand behind the point. 31000: the sensor is open, 30000 and -30000: outside its range.
+    # Its own settings, by hand at its keys: address, 38.4 kbit/s, no parity, one stop bit, sensor K with one digit behind the point. Address and speed come into force after switching on anew
+    map=dict(fc=4, form='int16', places=[0x3E8], zero=[0.0], one=[400.0], unit=40.0, digits=(0x3E9, 1)),
+    most_baud=38400,
+)
 UNIT = {'LC3': 1.0, 'TC1': 40.0, 'ENC2': 10.0}  # one step below: a test weight, 40 degrees, 10 mm
 STEPS = {
     'LC3': (
@@ -151,6 +158,12 @@ def learn(kind, line, addr, person, channels):
 
 def read(line, addr, m):
     """Values of all channels, as the module gives them."""
+    if 'digits' in m and not m.get('asked'):  # a setting of the module that changes the size of all its numbers
+        a, want = m['digits']
+        got = line.words(addr, m['fc'], a, 1)[0]
+        if got != want:
+            raise Refused(f'shows {got} digits behind the point and not {want}: set it at its keys')
+        m['asked'] = True
     n = FORM[m['form']][0]
     lo, hi = min(m['places']), max(m['places']) + n
     w = None

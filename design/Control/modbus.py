@@ -119,6 +119,8 @@ class Module:
         if s.kind in ('DIO8', 'RL8', 'RL16'):
             s.line.coils(s.addr, [False] * len(s.out))
             s.set = [False] * len(s.out)
+        if s.map:
+            s.map.pop('asked', None)  # somebody may have changed its settings meanwhile
         if s.kind == 'AI8' and s.range:
             s.line.regs(s.addr, 0x1000, s.range)
             if s.line.words(s.addr, 3, 0x1000, 8) != s.range:
