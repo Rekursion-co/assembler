@@ -1,6 +1,6 @@
 state,what,change_USD,line_USD,needs
 planned,"Everything bought, every place of the study, no cell",157958,157958,prices of data/cost_lines.csv confirmed
-planned,"19 places wait whose job a cell does, or that nothing uses",-27830,130127,planning/first_line.csv: the proof of whoever takes over
+planned,"19 places wait whose job a cell does, or that nothing uses",-27831,130127,planning/first_line.csv: the proof of whoever takes over
 planned,6 options that only other products need are left out,-7163,122964,docs/options.md: what each one adds and costs
 planned,"Motor cell, and the motors that it makes",4585,127549,trials P12 to P15
 planned,Mill cell,12061,139610,trials P16 to P18
