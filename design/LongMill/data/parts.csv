@@ -82,8 +82,8 @@ no,name,group,make,material,size,kg,usd,note
 81,Cylinder floor,Z,mill,EN AW-6082,72x72x34,0.1298,,
 82,Cylinder wall,Z,mill,EN AW-6082,72x72x30,0.1071,,
 83,Cylinder lid,Z,mill,EN AW-6082,75x75x20,0.2339,,connections for air
-84,Piston,Z,mill,EN AW-6082,67.8x67.8x29,0.1314,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
-85,Piston 2,Z,mill,EN AW-6082,67.8x67.8x31.8,0.1338,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
+84,Piston,Z,mill,EN AW-6082,67.8x67.8x29,0.1314,,"1 mm away from the drawbar while the spindle turns, a light wave spring below lifts it"
+85,Piston 2,Z,mill,EN AW-6082,67.8x67.8x31.8,0.1338,,"1 mm away from the drawbar while the spindle turns, a light wave spring below lifts it"
 86,Spindle connections,Z,mill,EN AW-6082,23x17.4x42,0.0342,,"water in and out, plug of the motor and of the sensor"
 87,Plug band,Z,buy,band clip 80 to 100,94x82x13,0.03,1.5,
 88,Spindle clamp,Z,mill,EN AW-6082,100x112x35,0.8722,,

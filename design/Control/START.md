@@ -156,7 +156,7 @@ From then on the cutter follows the edges that the ball has found. A part that l
 2. `python cellbench.py Gauge masters` asks for these three numbers, for the sizes of the three bores in the certificate of the plate, and for the papers of the micrometer and of the bar. Without them every bore, depth and face is *measure by hand*.
 3. Give the job *ground bar*. The arm goes along it twice in two directions, and what the ball finds is how far the arm runs from straight. Do it again every month. After five weeks the program no longer counts on it.
 
-**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings and to the slot counts, and for a depth the slot must have been measured within a day. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan.
+**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings and to the slot counts, and for a depth the slot must have been measured within a day. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan. How to lay, wipe and keep this plate, and when it goes back to the laboratory, says [its own page](../Gauge/masterplate/README.md).
 
 **Real parts in the gauge cell** need their own lists of moves. They are too many for the repository. Once on the control computer, and again after every change of the cell:
 

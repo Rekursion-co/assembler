@@ -66,10 +66,10 @@ Spindle sensor,Spindle back plate,glued in a pocket
 Disc springs,Spindle shaft,sit on the shaft
 Drawbar,Disc springs,nut on the springs
 Cylinder floor,Spindle,shoulder in the housing
-Cylinder wall,Cylinder floor,pressed on it by the lid
-Cylinder lid,Spindle,thread M75 x 1.5
-Piston,Cylinder floor,runs in it
-Piston 2,Cylinder wall,runs in it
+Cylinder wall,Cylinder floor,"pressed on it by the lid, a film of silicone between"
+Cylinder lid,Spindle,"thread M75 x 1.5, a film of silicone on the edge of the wall below"
+Piston,Cylinder floor,"runs in it, one O-ring 60 x 3.5 round it and one 20 x 2.5 round its rod"
+Piston 2,Cylinder wall,"runs in it, one O-ring 60 x 3.5 round it and one 20 x 2.5 round its rod"
 Spindle connections,Spindle,a band clip of 12 mm round the housing presses it on its O-ring
 Plug band,Spindle,pulled round it
 Spindle,Spindle clamp,clamped round

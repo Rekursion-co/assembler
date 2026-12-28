@@ -18,6 +18,7 @@ takes: yes if the cell breaks all edges but a few millimetres and measures all s
 
 import collections as C
 import concurrent.futures as cf
+import contextlib
 import csv
 import hashlib
 import io
@@ -32,10 +33,11 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME / 'src'))  # every cell has a file cell.py, and this one has to come first
 JOBS, PROVED = HOME / 'data/jobs.csv', HOME / 'data/proved.csv'
+OTHER = 'it is not the list that was proved'
 WORST = {'data/moves.csv': 'data/worst_moves.csv', 'data/pieces.csv': 'data/worst_pieces.csv'}
 FEW, SHARE = 3.0, 0.01  # mm and share of the edges that may stay without calling the part partly done. Assumption
 KEEP = pathlib.Path(tempfile.gettempdir()) / 'assembler_gauge_jobs'
-PLANNER, CELL = ('src/plan.py', 'src/posed.py'), (
+PLANNER, CELL = ('src/plan.py', 'src/posed.py', 'src/steady.py'), (
     'src/cell.py',
     'data/shapes.csv',
     'data/parts.csv',
@@ -245,7 +247,7 @@ def refused(row, moves, pieces, tables=TABLES):
         return 'its proof found a fault'
     if row['tables'] != tables:
         return 'the cell or its programs have changed since it was proved'
-    return '' if row['sum'] == sum_of(moves, pieces) else 'it is not the list that was proved'
+    return '' if row['sum'] == sum_of(moves, pieces) else OTHER
 
 
 def lists(folder, parts, procs):
@@ -281,7 +283,12 @@ def test():
         L[i] = ','.join([v[0], f'{float(v[1]) * 1.1:g}', *v[2:]])
         return sums('\n'.join(L))[2]
 
-    q = planned(next(r['list'] for r in table(JOBS) if r['list']))
+    # two short lists, to be quick
+    key, more = (
+        r['list']
+        for r in sorted(table(PROVED), key=lambda r: (float(r['cone_mm']) < 1, int(r['moves']), r['list']))[:2]
+    )
+    q = planned(key)
     m, p = files(q)
     row = dict(faults='', tables=TABLES, sum=sum_of(m, p))
     line = m.split('\n')
@@ -292,6 +299,23 @@ def test():
     # the piece with the fewest boxes, and a twentieth of the positions, to be quick
     hard = min(table(HOME / WORST['data/pieces.csv']), key=lambda r: (r['bodies'].count('|'), r['motor']))['motor']
     low = lambda r: dict(r, to='Z=-108') if r['what'] == 'up' else r  # noqa: E731
+
+    def checked(lists_, **column):
+        """What --check says when these lists come out here, and a column of data/jobs.csv does too."""
+        saved = [r for r in table(JOBS) if r['list'] in lists_]
+        now = [r | {k: f(r[k]) for k, f in column.items()} for r in saved]
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            bad = told(now, saved, lists_, list(lists_))
+        return said.getvalue().strip().split('\n')[-1] if bad else ''
+
+    def moved(q, what, **to):
+        """The same list with another place in its first move of this name."""
+        q = json.loads(json.dumps(q))
+        v = next(r for r in q['rows'] if r['what'] == what and all(f'{k}=' in r['to'] for k in to))
+        v['to'] = ';'.join(f'{k}={float(x) + to.get(k, 0):g}' for k, x in (t.split('=') for t in v['to'].split(';')))
+        return q
+
+    longer = lambda share: lambda v: str(float(v) * share)  # noqa: E731
     noticed = {
         'another place in a move': refused(row, edge, p),
         'a feed ten times as fast': refused(row, fast, p),
@@ -300,12 +324,16 @@ def test():
         'a list that nobody has proved': refused(None, m, p),
         'a proof that found a fault': refused(dict(row, faults='6 the arm hits the wall'), m, p),
         'proved with other tables of the cell': refused(dict(row, tables='0' * 12), m, p),
+        'another list that hits something': checked({key: moved(q, 'down', Z=-9)}),
+        'another list, and its time is 2 % longer': checked({key: moved(q, 'along the edge', X=0.001)}, cell_s=longer(1.02)),
+        'the same list, but more edges stay': checked({key: q}, left_mm=lambda v: str(int(v) + 1)),
+        'two of two lists are other ones': checked({k: moved(planned(k), 'along the edge', X=0.001) for k in (key, more)}),
         'the arm does not go up in a hard list': next(iter(played((hard, 0, 20), low)[2]), ''),
         **{f'another {n} in process.csv': other(n) != TABLES for n in ('grip_N', 'friction', 'beside_mm', 'probe_um', 'heavy_kg')},
     }  # fmt: skip
     for k, v in noticed.items():
         print(f'  {"yes" if v else "NO "} {k}: {v}')
-    sound = {'the list as it is': not refused(row, m, p), 'the hard list as it is': not played((hard, 0, 20))[2]} | {f'another {n} changes no proof': other(n) == TABLES for n in ('settle_s', 'read_s', 'touch_s', 'feed_steel', 'brush_s', 'people_s', 'usd_h')}  # fmt: skip
+    sound = {'the list as it is': not refused(row, m, p), 'the check of this list': not checked({key: q}), 'one other list without a fault, a little longer': not checked({key: moved(q, 'along the edge', X=0.001)}, cell_s=longer(1.001)), 'the hard list as it is': not played((hard, 0, 20))[2]} | {f'another {n} changes no proof': other(n) == TABLES for n in ('settle_s', 'read_s', 'touch_s', 'feed_steel', 'brush_s', 'people_s', 'usd_h')}  # fmt: skip
     for k, v in sound.items():
         print(f'  {"yes" if v else "NO "} {k}')
     good, fine = sum(map(bool, noticed.values())), sum(sound.values())
@@ -432,12 +460,44 @@ def play(procs):
     return bool(bad or not lists_)
 
 
-def told(old, found, good):
-    """The answer of --check."""
-    know = {r['list']: r for r in table(PROVED)}
-    gone = [k for k in good if refused(know.get(k), *files(found[k]))]
-    print(f'{len(found)} different parts planned again, {len(good)} have moves. data/jobs.csv is {"old" if old else "the one of today"}. Lists that are not proved: {len(gone)}')  # fmt: skip
-    return bool(old or gone)
+def told(out, saved, found, good):
+    """The answer of --check. out: the rows of data/jobs.csv as they are now, saved: those of the file.
+
+    A list hangs on thousands of comparisons, so a last digit that another computer works out in another way can give another list. steady.py stands
+    against that. If it still happens, the list is proved here, and it passes if nothing but its time differs, by less than 1 %. More than one in a
+    hundred are no chance any more. The control program takes only the list that was proved, on every computer."""
+    know, wrong = {r['list']: r for r in table(PROVED)}, 0
+    why = {k: refused(know.get(k), *files(found[k])) for k in good}
+    here = {}
+    for k in [k for k in good if why[k]]:
+        if why[k] != OTHER:
+            print(f'  {k}: {why[k]}')
+            wrong += 1
+            continue
+        here[k] = proved(k, found[k])['bad']
+        wrong += bool(here[k])
+        folder = HOME / 'lists/other'
+        folder.mkdir(parents=True, exist_ok=True)
+        for end, t in zip(('.csv', '.pieces.csv'), files(found[k])):
+            (folder / f'{k}{end}').write_text(t, encoding='utf8', newline='\n')
+        print(f'  {k}: another list than the saved one, with {len(found[k]["rows"])} moves instead of {know[k]["moves"]}. Proved here: {here[k] or "no fault"}. It lies in {folder.relative_to(HOME.parents[1]).as_posix()}')  # fmt: skip
+    old = 0
+    saved = {r['part']: r for r in saved}
+    now = {r['part']: {k: str(v) for k, v in r.items()} for r in out}
+    for n in dict.fromkeys([*saved, *now]):
+        p, q = saved.get(n, {}), now.get(n, {})
+        differs = {k: (p.get(k), q.get(k)) for k in {**p, **q} if p.get(k) != q.get(k)}
+        if set(differs) == {'cell_s'} and q['list'] in here:
+            a, b = map(float, differs['cell_s'])
+            if abs(a - b) < 0.01 * a:
+                continue
+        if differs:
+            old += 1
+            if old <= 20:
+                print(f'  {n}: ' + ', '.join(f'{k} was {a!r}, is {b!r}' for k, (a, b) in differs.items()))
+    many = len(here) > max(1, len(good) // 100)
+    print(f'{len(found)} different parts planned again, {len(good)} have moves. {old} rows of data/jobs.csv are old, {wrong} lists are not proved, {len(here)} came out differently here{", too many" if many else ""}')  # fmt: skip
+    return bool(old or wrong or many)
 
 
 def main():
@@ -487,10 +547,7 @@ def main():
     out = rows(found)
     if of > 1:  # parts whose list belongs to another share are looked at there
         mine = {n for n, r in plan.tables()[0].items() if (k := key_of(r)) in found or not k}
-        old = [r for r in table(JOBS) if r['part'] in mine] != [
-            {k: str(v) for k, v in r.items()} for r in out if r['part'] in mine
-        ]
-        return told(old, found, good)
+        return told(*([r for r in L if r['part'] in mine] for L in (out, table(JOBS))), found, good)
     for what, col in (('pieces of the first line', 'pieces'), ('pieces of the whole line', 'line')):
         n = C.Counter()
         for r in out:
@@ -502,7 +559,7 @@ def main():
         dict(C.Counter(r['takes'] for r in out if r['place'].startswith('cell'))),
     )
     if '--check' in sys.argv:
-        return told(table(JOBS) != [{k: str(v) for k, v in r.items()} for r in out], found, good)
+        return told(out, table(JOBS), found, good)
     write(JOBS, out)
     if proof:
         write(PROVED, [dict(list=k, sum=sum_of(*files(found[k])), tables=TABLES, moves=len(found[k]['rows']), places=t['places'], edges_mm=t.get('edges', ''), cone_mm=t.get('cone', ''), brush_mm=t.get('brush', ''), narrow=t.get('narrow', ''), wide=t.get('wide', ''), friction=t.get('friction', ''), faults='; '.join(t['bad'])) for k in good for t in [tests[k]]])  # fmt: skip

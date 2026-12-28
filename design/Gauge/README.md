@@ -27,7 +27,7 @@ The 19,100 are an upper bound: nine tenths of all edges and all measuring. What 
 2. **Measure the outside.** Two jaws hold the part over a probe that stands still. That also tells where the edges really are.
 3. **Break the edges.** The arm moves the part along a small cone. A plastic ring round the cone touches the part, so the chamfer is always as deep as the ring allows. A brush rounds the upright corners.
 4. **Turn over.** Two pads hold the part, the jaws let go, and the pads turn it.
-5. **Measure the sizes of the inspection plan.** The same probe touches a ring of known size before and after. Only the difference counts, so slow errors fall out.
+5. **Measure the sizes of the inspection plan.** The same probe touches a bore of known size in the [master plate](masterplate/README.md) before and after. Only the difference counts, so slow errors fall out.
 6. **Sort.** Good parts go to the second tray. A part with a doubtful or wrong size goes back to the first one, with a note for a person.
 
 ![The same cell while two pads hold a part and the arm waits above it](../../docs/media/gauge-turn.jpg)
@@ -73,13 +73,14 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 |---|---|
 | How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.3 days |
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
+| How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
 | Does anything collide? | No. 1,724 lists for real parts with 713,754 moves were checked. A second program played ten of the hardest again |
 | Does the camera find a part? | In 28 of 36 drawn trays, at most 0.04 mm and 0.07 degrees off. It gave the other 8 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
 | How many bad sizes does it pass? | At worst 109 in a million. The parts that come in are assumed to have 2,700 |
 | How many good ones does it hand back? | 3 of 100 |
-| What if it measures twice as badly? | Then it can judge a third of those sizes. The edges stay as they are |
+| What if it measures twice as badly? | Then it can judge 82 of the 226 sizes. The edges stay as they are |
 | Do the neighbours disturb it? | Hardly. It waits when the shelf shakes three times as hard as usual |
 | Does it make sparks or dust that can burn? | In the model there is 21 times less dust in the air than allowed. That does not cover the filter, see below |
 
@@ -114,7 +115,7 @@ The surface plate, the micrometers and the tumbler are still bought.
 
 ## What still comes from outside
 
-Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
+Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterplate/README.md) with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
 
 ## Before anybody builds it
 
@@ -148,6 +149,7 @@ Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate,
 | [data/parts_in_reach.csv](data/parts_in_reach.csv) | From each job of the plan to its part and its list |
 | [data/proved.csv](data/proved.csv) | Result and check sum of each proof. The control refuses a list that is not in it |
 | [data/](data) | Generated, do not change |
+| [masterplate/](masterplate/README.md) | Sheet, sizes to measure and care of the plate that every bore and depth is compared with |
 
 ```sh
 python design/Gauge/src/cell.py                # parts, screws, axes
@@ -155,6 +157,7 @@ python design/Gauge/src/program.py             # sample moves
 python design/Gauge/src/shapes.py              # shapes. After a change of a solid: --solids FOLDER
 python design/Gauge/src/jobs.py --procs 6      # plans and proves what is new
 python design/Gauge/src/jobs.py --lists        # writes the lists of moves to design/Gauge/lists
+python design/Gauge/src/jobs.py --play --procs 4  # the ten hardest lists in the second program
 python design/Gauge/src/work.py                # about ten minutes
 cd verify
 cargo run --release -- gauge                   # collisions, grip, chamfer, stiffness, errors, dust, time, price

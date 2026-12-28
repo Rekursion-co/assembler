@@ -949,6 +949,7 @@ OURS = (
     'cell_sizes',
     'cell_welds',
     'cell_questions',
+    'cell_order',
 )  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (

@@ -3,7 +3,7 @@
 python cellbench.py CELL               all parts, on the wires that site.json names. Never yet done on hardware
 python cellbench.py CELL safety force  only these parts again, for example after a repair. What the others have found is kept
 python cellbench.py Gauge first        after the first piece: a person has measured it, and the program learns where cutter and ball really stand
-python cellbench.py Gauge masters      types in what the papers of the master rings and of the ground bar say, and how deep the slot in the plate is
+python cellbench.py Gauge masters      types in what the certificate of the plate with the master rings and the paper of the ground bar say, and how deep the slot in the plate is
 python cellbench.py --test [Cell]      on simulated drives and modules: sound cells pass, planted faults are found. About a minute and a half with three processes
 
 The program asks, a person looks, measures and answers. It never believes itself: how far something moved, whether it turned and what a gauge shows comes from the person.
@@ -703,7 +703,7 @@ def first(has, ask, P):
 
 def masters(has, ask, P):
     """What the cell measures itself with: a person reads it off the papers, and measures the slot in the plate once. Nothing moves here. The faults, empty when has['masters'] is new."""
-    Q = {f'{d:g}': ask('paper', f'The certificate of the ring of {d:g} mm: which size in mm at 20 degrees, with all its digits?', f'{d:g}') for *_, d in P['rings']}  # fmt: skip
+    Q = {f'{d:g}': ask('paper', f'The certificate of the plate: which size does its bore of {d:g} mm have at 20 degrees, in mm with all its digits? The mean, if it names two', f'{d:g}') for *_, d in P['rings']}  # fmt: skip
     say = 'The plate and the micrometer have lain side by side for an hour. How thick is the plate {}, in mm to 0.001?'
     beside = [ask('paper', say.format(f'beside its slot, {w}'), w) for w in ('on the left', 'on the right')]
     inside = ask('paper', say.format('in the slot'), 'slot')
@@ -712,7 +712,7 @@ def masters(has, ask, P):
     if None in (*Q.values(), *beside, inside, micro, bar):
         return ['a number is missing: nothing was changed']
     step = round(sum(beside) / 2 - inside, 4)
-    bad = [f'the ring of {k} mm cannot have {v:g} mm: read its certificate again' for k, v in Q.items() if abs(v - float(k)) > 0.01]  # fmt: skip
+    bad = [f'the bore of {k} mm cannot have {v:g} mm: read the certificate of the plate again' for k, v in Q.items() if abs(v - float(k)) > 0.01]  # fmt: skip
     if abs(beside[0] - beside[1]) > 0.005:
         bad.append(f'the plate is {abs(beside[0] - beside[1]):.3f} mm thicker on one side of its slot: wipe it and measure again. If it stays so, the plate has to be ground')  # fmt: skip
     if abs(step - P['step']) > 0.1:

@@ -106,9 +106,10 @@ def compare(old, new):
     # the tools, like the roof of the housing: the arm works below that
     tools = max(solid(q).hi[2] for q in A['Ring'][1])
     roof = []
-    for n, (group, add, _) in A.items():
+    # Only the holes that a body had before let the sky in. A bore that is new was full, so what stands in it is no higher than what stood there
+    for n, (group, add, cut) in A.items():
         if group == 'base' and n not in proof.TOOLS:
-            open_ = unary_union([outline(q) for q in B.get(n, (0, 0, []))[2]])
+            open_ = unary_union([outline(q) for q in cut])
             roof += [(solid(q).hi[2], outline(q).difference(open_)) for q in add if solid(q).lo[2] < tools]
     for n, (group, add, _) in fresh.items():
         if group != 'base':
@@ -276,15 +277,21 @@ def test():
     stand = next(l for l in base['data/shapes.csv'].split('\n') if ',Cutter stand,add,' in l)
     arm = next(l for l in base['data/parts.csv'].split('\n') if l.split(',')[2] == 'Y')
     hole = lambda l: '\n'.join([l, ','.join([*l.split(',')[:2], 'cut', 'rod', f'{X}', f'{Y}', '1400', f'{X}', f'{Y}', '1700', '2', '0'])])  # noqa: E731, E501  # fmt: skip
+    bore = swap(
+        row(base, 'Planted plug', 'rod', X, Y, 1420, X, Y, z1 - 1, 1.5, 0), 'data/shapes.csv', stand, hole(stand)
+    )
     sound = {
         'nothing has changed': base,
         'a body inside of the foot of the cutter stand': plug(-1),
         'a hole in the cutter stand': swap(base, 'data/shapes.csv', stand, hole(stand)),
+        'a body in a new bore of the cutter stand': bore,
         'another waiting time': swap(base, 'inputs/process.csv', 'settle_s,1,', 'settle_s,2,'),
     }
     faults = {
         'the new body looks out by 1 mm': plug(1),
         'the new body is 1 mm higher than all above it': row(base, 'Planted plug', 'box', x0 + 10, y0 + 5, z0, x1 - 10, y1 - 1, z1 + 1, 0, 0),
+        'the new body stands in an old opening, between cutter block and rail': row(base, 'Planted plug', 'box', 5525, 2430.65, 1416, 5535, 2430.95, 1420, 0, 0),
+        'the new body stands out of a new bore': row({k: v for k, v in bore.items()}, 'Planted pin', 'rod', X, Y, 1420, X, Y, z1 + 1, 1.5, 0),
         'the new body stands only under the ring': row(base, 'Planted plug', 'rod', 5530, 2400, 1470, 5530, 2400, 1501, 8.5, 6),
         'the new body rides on the arm': {k: v.replace('Planted plug,base', 'Planted plug,Y') for k, v in plug(-1).items()},
         'an old body is 0.1 mm wider': swap(base, 'data/shapes.csv', stand, stand.replace('5500', '5499.9')),

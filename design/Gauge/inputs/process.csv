@@ -12,6 +12,18 @@ thin_mm,3,mm,"thinnest part. Thinner ones are tumbled by hand as before"
 grip_N,125,N,force of each jaw
 friction,0.35,x,"polyurethane on aluminium or steel with a trace of oil. Books name 0.5 to 0.7 dry. Trial P25"
 ring_N,2,N,"spring that lifts the cutter until its ring touches the part"
+ring_least_N,1.2,N,"the cutter pulls itself up with 0.45 N in steel, so the ring must press with more than twice as much"
+ring_most_N,2.2,N,"where the ring touches a part. With more the jaws hold a strip of 447 x 72 x 4 less than 1.2 times: 1.23 at 2 N, 1.20 at 2.2 N, 1.17 at 2.47 N"
+lift_rate,0.298,N/mm,"lift spring, Lee Spring LC 018B 14 S, its page of 28 December 2026"
+lift_free_mm,38.1,mm,"its length without a load, same page"
+lift_solid_mm,9.5,mm,"its length when it is flat, same page"
+lift_solid_N,8.51,N,"its force when it is flat, same page"
+lift_bore_mm,4.78,mm,"smallest bore for it, same page"
+lift_spread,0.1,x,"its rate is this much higher or lower than named. Assumption, so the ring is weighed and shims are taken out"
+ring_up_mm,0.3,mm,"the ring stands this much higher than drawn when no part lies on it"
+ring_up_least_mm,0.1,mm,"lowest place of the stop: less and a part that comes a little high is not touched"
+ring_up_most_mm,0.5,mm,"highest place of the stop"
+ring_way_mm,1,mm,"way down from the stop over which the ring has to press"
 accel_ms2,0.3,m/s2,hardest start of an axis
 touch_ms2,0.05,m/s2,"stop before the ball touches: the last 3 mm go slowly"
 thin_below_mm,5,mm,"thinner parts are gripped so low that the cone would meet the jaws. They are gripped at two places on each side"
@@ -51,7 +63,7 @@ flip_s,34,s,"pads take the part, turn it and give it back, from the played moves
 fetch_s,42,s,"out of the first tray and into the second, and the ways between the tools, from the played moves"
 puff_s,6,s,air before measuring
 look_s,3,s,picture from above that finds the part in the tray
-master_um,0.5,um,"one sigma of a master ring with a certificate. Rings of class 4H of ISO 286 are sold with 1 um at two sigma"
+master_um,0.5,um,"one sigma of a bore of the master plate with a certificate that says 1 um or less at two sigma, see ../masterplate. Laboratories offer that for setting rings. For this plate nobody has been asked"
 probe_um,0.25,um,"one sigma of one touch. Makers of strain gauge probes name 0.25 um at two sigma. Ours is not built yet. Trial P24"
 scale_um,0.4,um,"one sigma, error of the glass scale within its lines of 20 um"
 pitch_urad,2,urad,"one sigma, tilt of the carriage that is not the same as with the master. Guess, trial P24"
