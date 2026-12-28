@@ -1293,12 +1293,12 @@ def ball():
         out = touch(s, r, new)
         w = s.bus.w['Gauge']
         if len(s.marks) > had and s.sig[r['what']]['kind'] == 'ib':
-            w.lies.clear()  # here only the probe counts
             worst[0] = max(worst[0], abs(s.marks[-1] - w.star[r['axis'][-1]] * r['way'] - w.size))
         return out
 
     def run(name, metal='alu', size=0.0, rig=None):
         rig = rig or Rig('Gauge', 1 if metal == 'alu' else 2)
+        rig.w.lies.clear()  # here only the probe counts
         rig.w.size, worst[0] = size, 0.0
         rig.add('job', dict(list=name, par=dict(metal=metal)))
         rig.S.going = True
@@ -1327,7 +1327,7 @@ def ball():
         # the ball is 0.004 mm smaller than anybody thinks: without the ring the hole looks too large, with it nothing is left
         n += 2
         rig, why, _ = run(part, size=0.004)
-        seen = [q['off'] for q in rig.S.L[-1]['results']]
+        seen = [q['off'] for q in rig.S.L[-1]['results'] if q['what'] == 'bore']
         if why or not seen or any(abs(v - 0.008) > 0.0004 for v in seen):
             bad.append(f'Gauge, without the ring: {why} {seen}')
         rig, why, _ = run(plate, size=0.004)

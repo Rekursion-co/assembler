@@ -157,7 +157,7 @@
 {"station":"probe","what":"clear of walls and pads|away from the wall","when":"before","do":"wait","name":"the air cleans the part","value":"puff_s"},
 {"station":"probe","what":"clear of walls and pads|away from the wall","when":"before","do":"off","name":"Puff valve"},
 {"station":"probe","what":"beside the ball|before the ball|over the ball","when":"after","do":"within","name":"Probe body","low":"-0.02","high":"0.02","most_s":"4","say":"The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken"},
-{"station":"load|probe|cutter|brush|turner","what":"down|between the pads|down on the ring|into the hole","when":"before","do":"angle","name":"Wrist angle sensor","value":"0.5"},
+{"station":"load|probe|cutter|brush|turner","what":"down|between the pads|down on the ring|down beside the edge|into the hole","when":"before","do":"angle","name":"Wrist angle sensor","value":"0.5"},
 {"station":"probe","what":"down|touches .*","when":"before","do":"feed","value":"8"},
 {"station":"probe","what":"down","when":"before","do":"feel","name":"Probe body","value":"0","low":"0.05","high":"0.9","say":"The part comes down on the ball: it hangs wrong between the jaws or it is another part. Take it out and look at the ball"},
 {"station":"probe","what":"touches .*","when":"before","do":"within","name":"Shake sensor"},
