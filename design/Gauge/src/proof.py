@@ -86,7 +86,9 @@ class Solid:
                 break
             Q = P[w]
             a, b = (i for i in range(3) if i != k)
-            on[w[(Q[:, k] > u) & (Q[:, k] < v) & ((Q[:, a] - x) ** 2 + (Q[:, b] - y) ** 2 < d * d / 4)]] = False
+            on[
+                w[(Q[:, k] > u - 1e-6) & (Q[:, k] < v + 1e-6) & ((Q[:, a] - x) ** 2 + (Q[:, b] - y) ** 2 < d * d / 4)]
+            ] = False
         for k, x, y, at, way, big, small in s.sinks:
             if not len(w):
                 break

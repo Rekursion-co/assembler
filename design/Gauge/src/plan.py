@@ -40,7 +40,7 @@ CLEAR = 2.0  # mm between the part and the front pad while it goes up or down
 THIN = 0.5  # mm, the cone does not cut with less radius than this: its two edges meet there. Assumption
 RAISED = (0.0, 0.9, 1.7, 2.2)  # mm between the ring and the part, for narrow holes and slots
 STEP = 1.0  # mm between two places that are looked at along an edge
-LIMIT = 1.2  # friction over load, as in verify/src/models/gauging.rs
+LIMIT = 1.25  # friction over load. verify/src/models/gauging.rs and proof.py ask for 1.2, and count the metal a little differently
 PRESS = 60.0  # N of the pads, from the axis Pad in cell.py
 STEM = 17.0  # mm, below the ball the stem is thin only over this length
 SAG = 0.05  # share of the sag by its own weight that is not known, when a slim part hangs in the jaws. Assumption
@@ -350,6 +350,13 @@ def lies_on(M, Q):
     return shapely.contains_xy(M, Q[:, None, 0] + P[:, 0], Q[:, None, 1] + P[:, 1]).mean(1) > 0.12
 
 
+def beside(q, far):
+    """All that lies this near to a way. In two halves, because the buffer of a line that closes on itself is sometimes filled."""
+    n = len(q) // 2
+    half = [G.LineString(v) if len(v) > 1 else G.Point(v[0]) for v in (q[: n + 1], q[n:]) if len(v)]
+    return unary_union([v.buffer(far) for v in half])
+
+
 def around(s, g, order, left, level=True):
     """Runs of the cone along everything of the edges `left` that it can reach with this grip. Takes from `left` what is done.
     level: the ball has touched the lower side, so the part may stay over the ring."""
@@ -382,7 +389,7 @@ def around(s, g, order, left, level=True):
                     continue
                 for c in order:
                     A = arms(Q, g, c, (XE, YP))
-                    if inside(A)[0] and not room().blocked(s, g, A, c, RING + h - z, skip=TOOL)[0]:
+                    if inside(A)[0] and not room().blocked(s, g, A, c, RING + h - z, soft=TOOL)[0]:
                         out.append(Run(z, h, c, Q, 'small'))
                         E = posed.merged(posed.lines(E.difference(G.Point(x, y).buffer(d / 2 + 0.15))))
                         break
@@ -404,7 +411,7 @@ def around(s, g, order, left, level=True):
                         w = np.flatnonzero(can)
                         A = arms(Q[w], g, c, (XE, YP))
                         ok = inside(A)
-                        ok[ok] = ~room().blocked(s, g, A[ok], c, RING + raise_ - z, skip=TOOL)
+                        ok[ok] = ~room().blocked(s, g, A[ok], c, RING + raise_ - z, soft=TOOL)
                         now = np.zeros(len(Q), bool)
                         now[w[ok]] = True
                         closed = np.allclose(Q[0], Q[-1])
@@ -418,15 +425,15 @@ def around(s, g, order, left, level=True):
                             runs = [Q[order_[a:b]] for a, b in pieces(m)]
                         for q in runs:
                             way = G.LineString(q) if len(q) > 1 else G.Point(q[0])
-                            got = E.intersection(way.buffer(o + 0.06)).length
-                            if got < 0.4:
+                            done = beside(q, o + 0.06)
+                            if E.intersection(done).length < 0.4:
                                 continue
                             if len(q) > 1:
                                 q = np.asarray(shapely.simplify(way, 0.006).coords)
                             else:
                                 q = np.vstack([q, q])
                             out.append(Run(z, raise_, c, q, 'edge'))
-                            E = posed.merged(posed.lines(E.difference(way.buffer(o + 0.06))))
+                            E = posed.merged(posed.lines(E.difference(done)))
                         can &= ~now
             left[n] = (z, i, E)
     return out
