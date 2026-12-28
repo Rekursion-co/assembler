@@ -530,6 +530,26 @@ def edges(film, each=1):
     return n, bad
 
 
+def pressed(film):
+    """After a stop a force comes back only where the list still holds it. What has been released since is not pressed again: another tool may hang on that axis by now."""
+    bad, n = [], 0
+    for t, rig in film.at:
+        for m in rig.cell.m.values():
+            for r in (m.again_() or []) if m.job and m.cfg['moves'].get(m.job) else []:
+                if r['do'] != 'press':
+                    continue
+                n += 1
+                at = next(int(k) for k, L in m.cfg['recipe'][m.job].items() if any(q['do'] == 'press' and q['what'] == r['what'] for q in L))  # fmt: skip
+                a, b = (m.planned(m.job, k).get(r['axis'], 0.0) for k in (at, m.k))
+                if abs(a - b) > 0.01:
+                    bad.append(
+                        f'{film.cell} at {t:.0f} s: after a stop {m.name} would press on {r["what"]} at {b:.1f} mm, the list pressed at {a:.1f} mm'
+                    )
+    if film.cell == 'Motors' and not n:
+        bad.append('Motors: the hot plate does not get its force back after a stop')
+    return n, bad[:3]
+
+
 def over(film):
     """Somebody stops the cell and takes a unit over in hand mode. The step that it was doing must never count as done."""
     bad = []
@@ -1452,7 +1472,7 @@ def work(job):
         a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
         b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
         e, bad4 = edges(film, 1 if long or not slow else 9)
-        bad += bad4 + over(film)
+        bad += bad4 + over(film) + pressed(film)[1]
         n, bad3 = faults(film) if long or not slow else faults(film, 4)
         bad += [f'{cell}, {FILM[cell][i][0]}: {film.why}'] if film.why else []
         out.update(

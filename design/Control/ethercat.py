@@ -16,6 +16,7 @@ import csv, struct, math, pathlib, threading, time
 import track
 
 CYCLE = 0.004
+LET_GO = 0.1  # s without data after which a drive lets go by itself: how the chips of this bus are delivered. To be confirmed on the first drive
 RX, TX = (
     '<Hi',
     '<HiHI',
@@ -175,7 +176,7 @@ class Drive:
         s.err = 0
         s.torque = 0
         s.home = 0
-        s.target = 0.0
+        s.target = s.told = 0.0  # told: the target that went out in the same exchange in which raw came in
         s.plan = None
         s.ok = False
         s.end = 0.0
@@ -183,6 +184,7 @@ class Drive:
         s.clear = False
         s.quiet = 0
         s.off_at = 0.0
+        s.why = 'lost from the bus. It comes back when all machines are stopped'
         s.opened = False
         s.shut = False
         s.edge = None
@@ -202,6 +204,7 @@ class Drive:
         s.cold = True  # edge: counts from home where its switch changes. at: last known place. sure: place confirmed since the power came back
 
     def out(s, now):
+        """now: time of the moves, see track.Clock."""
         st = state(s.status)
         c = (
             {'off': 6, 'ready': 7, 'on': 15, 'enabled': 15}.get(st, 0) if s.want else 6 if st == 'enabled' else 0
@@ -327,10 +330,21 @@ class Chain:
         for n, d in s.d.items():
             d.task = 'speed' if runs(n, facts) else 'place'
         s.now = 0.0
+        s.clock, s.pace = track.Clock(), 0.0
+        s.all = layout(line or names)
+        s.gap, s.gap_at, s.worst = (
+            0.0,
+            -9.0,
+            0.0,
+        )  # s between two exchanges: the last long one, when it was, the longest since the start
         s.rounds = 0
 
     def cycle(s, now):
-        s.now = now
+        if s.power and not s.back and not s.young and s.rounds:
+            s.worst = max(s.worst, now - s.now)
+            if now - s.now > LET_GO / 2:  # two of them in a row are as long for the drives
+                s.gap, s.gap_at = now - s.now, now
+        s.now, s.pace = now, s.clock(now)
         if s.power and s.back:  # the drives have power again: wait until they answer, then set the line up anew
             if now < s.back + BOOT:
                 return
@@ -344,22 +358,35 @@ class Chain:
             s.young = 3
             s.why = ''
             return  # setting up took time: the next round starts with a fresh clock
-        R, wkc = s.master.exchange([b''.join(s.d[n].out(now) if n else s.blank for n in u) for u in s.units])
+        R, wkc = s.master.exchange([b''.join(s.d[n].out(s.pace) if n else s.blank for n in u) for u in s.units])
         s.rounds += 1
         s.young = max(s.young - 1, 0)
         s.bad = 0 if wkc == 3 * len(s.units) else s.bad + 1
-        for u, r, k in zip(s.units, R, s.long):
+        for j, (u, r, k) in enumerate(zip(s.units, R, s.long)):
             for i, n in enumerate(u):
                 if not n:
                     continue
                 d = s.d[n]
                 if r is not None:
                     d.into(r[i * k : i * k + k], now)
+                    d.told = d.target
                 elif s.bad >= 3 and d.ok:
                     d.ok = False
+                    d.why = s._silent(j, R)
                     d.goal = 0.0
                     d.off_at = now + 0.2
                     d.plan = None  # its own watchdog (0.1 s) switches it off and shuts the brake
+
+    def _silent(s, i, R):
+        """Why drive i does not answer. A person should not look for a fault in a sound drive."""
+        first = next(k for k in range(len(R) + 1) if all(r is None for r in R[k:]))
+        if first == 0 and s.now - s.gap_at < 0.5:
+            return f'lost from the bus: nothing came to the drives for about {1000 * s.gap:.0f} ms, so all of them let go. The computer or its network card stood still, not this drive'
+        if first == 0:
+            return 'lost from the bus, like all others: look at the first cable and at the network card'
+        if first < i:
+            return f'lost from the bus. All drives from {next(filter(None, s.all[first])).partition(".")[0]} on are silent (place {first + 1} of the line): look there, it cuts off those behind it'
+        return 'lost from the bus. It comes back when all machines are stopped'
 
     def supply(s, on):
         """Told by the safety input. The contactors take the power from all drives, the program does not count that as a fault of the drives."""
@@ -427,7 +454,7 @@ class Chain:
     def move(s, k, z, sec, dist, ramp=None):
         """ramp: share of the time in which it speeds up. Between them the speed is even, as a wheel or a cutter needs it."""
         d = s.d[k]
-        go = d.target, z + d.home, s.now, max(sec, 0.02)
+        go = d.target, z + d.home, s.pace, max(sec, 0.02)
         d.plan = ('go', *go) if ramp is None else ('even', *go, ramp)
 
     def follow(s, k, way, i, per):
@@ -439,7 +466,7 @@ class Chain:
         """An even speed, until somebody asks for another one."""
         d = s.d[k]
         d.goal = rps * TURNS if s.power else 0.0
-        d.since = s.now
+        d.since = s.pace
         d.want = d.want or d.goal != 0
 
     def speed(s, k):
@@ -451,7 +478,7 @@ class Chain:
         """How hard the motor pushes: its torque in 0.1 %, or how many counts it hangs behind where the drive does not say a torque. The bench test finds what that is in N."""
         d = s.d[k]
         i = next(i for i, u in enumerate(s.units) if k in u)
-        return (d.torque if s.long[i] > LONG else d.target - d.raw) if d.ok else None
+        return (d.torque if s.long[i] > LONG else d.told - d.raw) if d.ok else None
 
     def halt(s, k, sec=0.15):
         d = s.d[k]
@@ -459,7 +486,7 @@ class Chain:
         if d.plan and d.plan[0] == 'track':
             d.plan[1].stopping = True  # the shared clock slows down: all axes stay on their way
         elif d.plan and d.plan[0] in ('go', 'even'):
-            d.plan = 'stop', d.target, d.v, s.now, sec  # even braking within this time
+            d.plan = 'stop', d.target, d.v, s.pace, sec  # even braking within this time
 
     def moving(s, k):
         return bool(s.d[k].plan)
@@ -468,7 +495,7 @@ class Chain:
         return s.d[k].raw - s.d[k].home
 
     def demand(s, k):
-        return s.d[k].target - s.d[k].home
+        return s.d[k].told - s.d[k].home
 
     def error(s, k):
         d = s.d[k]
@@ -481,15 +508,7 @@ class Chain:
                 else (
                     f'lost its place by {d.slip:.1f}'
                     if d.slip
-                    else (
-                        ''
-                        if d.ok and state(d.status) != 'fault'
-                        else (
-                            f'fault {d.err:04X}h'
-                            if d.ok
-                            else 'lost from the bus. It comes back when all machines are stopped'
-                        )
-                    )
+                    else ('' if d.ok and state(d.status) != 'fault' else (f'fault {d.err:04X}h' if d.ok else d.why))
                 )
             )
         )
@@ -616,10 +635,12 @@ class Soem:
                 elif x.state == p.SAFEOP_STATE:
                     x.state = p.OP_STATE
                     x.write_state()
-                elif x.state == p.NONE_STATE:
-                    x.is_lost = not x.recover(500)
-                elif s.quiet():  # this holds up the whole program for a moment, so only while no motor is under power
-                    x.reconfig(500)
+                elif s.quiet():
+                    # both hold up the whole program: the first reads the memory of the drive, up to 20 ms each time. So only while no motor is under power
+                    if x.state == p.NONE_STATE:
+                        x.is_lost = not x.recover(500)
+                    else:
+                        x.reconfig(500)
             except Exception as e:
                 s.notes.append(f'drive {i + 1} does not come back: {e}')
                 del s.notes[:-50]

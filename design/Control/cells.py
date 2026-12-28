@@ -1671,10 +1671,14 @@ class Unit(R.Machine):
                     dial[r['what']] = r['value']
                 elif r['do'] in ('guard', 'feel'):
                     guard[r['what']] = r
+                    if r.get('want') == 0:
+                        # the pin is up again, and another tool may hang on the same axis now
+                        s.pressed.pop(r['what'], None)
                 elif r['do'] in ('squeeze', 'press'):
                     s.pressed[r['what']] = r
                 elif r['do'] == 'free':
                     guard.pop(r['what'], None)
+                    s.pressed.pop(r['what'], None)
                 elif r['do'] == 'keep':
                     regs[r['what']] = r
         return on, {n: v for n, v in dial.items() if v}, guard, regs
