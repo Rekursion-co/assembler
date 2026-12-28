@@ -453,6 +453,6 @@ no,name,group,make,material,size,kg,usd,note
 452,Riser,base,sheet,EN AW-5754,168x28x460,0.4765,,cables and air hoses of the stations
 453,Riser 2,base,sheet,EN AW-5754,88x28x460,0.28,,cables and air hoses of the stations
 454,Back channel,base,sheet,EN AW-5754,1225x16x195,1.1605,,cables run to the stations behind them and come out at the upper edge
-455,Smoke duct,base,sheet,EN AW-5754,100x99x807,0.6015,,"flat duct behind the shelf, 25 cm2"
+455,Smoke duct,base,sheet,EN AW-5754,100x99x808,0.6023,,"flat duct behind the shelf, 25 cm2"
 456,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
 457,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box
