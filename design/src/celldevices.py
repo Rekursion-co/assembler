@@ -23,7 +23,7 @@ DEAD = re.compile(
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
-    r'|retaining ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$)',
+    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$)',
     re.I,
 )
 STEP = {  # motor: current at 48 V in the winding, ohm of both windings, W of iron at 1,000 rpm, all from Motors/data/made.csv
@@ -162,6 +162,15 @@ def rows(cell):
     return out
 
 
+def lock_body(cell, r, name):
+    """The lock of a hatch stands on the housing, so its cable ends at the drawn body and not at the hatch that a person swings."""
+    if r['kind'] == 'lock':
+        for n in (name, name.replace(' hatch lock', ' lock'), re.sub(r'^Hatch( \d)? lock$', r'Hatch lock\1', name)):
+            if n in cell.box:
+                return n
+    return name
+
+
 def step_watts(axis, motor, moved):
     """Electric power of a step motor at work: both windings, iron at its speed, and the work at the load. An estimate."""
     m = next(r for r in rd('Motors/data/made.csv') if r['motor'] == STEP[motor] and 'usual' in r['source'])
@@ -237,7 +246,7 @@ def build(name):
             part_number=price['part_number'] if price and not part else '',
             usd=price['usd'] if price and not part else '',
             price_basis=price['basis'] if price and not part else '',
-            near=r.get('near', '') or name_,
+            near=r.get('near', '') or lock_body(cell, r, name_),
         )
         s = r['signals']
         if s == 'step':

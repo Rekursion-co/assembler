@@ -71,6 +71,7 @@ Gauge,screw 8 x 2 left and right,LS0802-300Bi,,,
 Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
 Gauge,second tray set,,,,made here
 Gauge,shaft collet,ER11,,,
+Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
@@ -124,7 +125,9 @@ Lathe,round parts of the cell from a workshop,,,,"ask: Please quote six turned p
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
+Lathe,segment hose,40413,,https://www.mscdirect.com/product/details/09777012,"its ends are NPT, the holder gets the same threads"
 Lathe,shaft nut M20,KM-4,,,
+Lathe,slip ring 6 wires,775,,https://www.adafruit.com/products/775,measure it before the bore of the turret shaft is turned
 Lathe,small wheels,,,,"ask: Please quote eight small grinding wheels, shape 1, 36 x 10 mm with a bore of 8 to 10 mm, sintered aluminium oxide, grit 120, hardness J, vitrified bond, for at least 16,000 turns a minute (30 m/s). Price, smallest order and time?"
 Lathe,tool holder,SCLCR-1010-06 + CCMT060204,,,
 Lathe,touch probe,CDN-8,,,"repeats to 10 um, 2 um are wanted"

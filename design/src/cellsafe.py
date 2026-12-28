@@ -164,7 +164,7 @@ def design(cells, setting):
         I['open'] = ctl.one(f'{c} open button') if I['buttons'] else None
         # the lock whose hatch stands nearest to the button
         names = [have[b]['near'] for b in I['buttons']]
-        I['locks'].sort(key=lambda d: names.index(have[d]['part']) if have[d]['part'] in names else 9)
+        I['locks'].sort(key=lambda d: names.index(have[d]['near']) if have[d]['near'] in names else 9)
         if len(I['buttons']) != len(I['locks']):
             raise SystemExit(f'{c}: {len(I["locks"])} locks need as many open buttons in inputs/cell_added.csv, there are {len(I["buttons"])}')  # fmt: skip
 
