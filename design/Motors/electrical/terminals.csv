@@ -31,18 +31,23 @@ PE,3,cabinet,earth bar in the cabinet of the cell,184,earth
 PE,4,cabinet,earth bar in the cabinet of the cell,238,earth
 PE,5,cabinet,earth bar in the cabinet of the cell,283,earth
 PE,6,cabinet,earth bar in the cabinet of the cell,339,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,647,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,648,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,649,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,650,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,651,earth of the cell
+PE,7,cabinet,earth bar in the cabinet of the cell,655,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,656,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,657,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,658,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,659,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,660,earth
+PE,13,cabinet,earth bar in the cabinet of the cell,661,earth
+PE,14,cabinet,earth bar in the cabinet of the cell,662,earth
+PE,15,cabinet,earth bar in the cabinet of the cell,663,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,664,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,4,cells cabinet,earth bar in the cells cabinet,32,earth
 PEC,U7,cells cabinet,earth bar in the cells cabinet,37,mains of U7
 PEC,laser,cells cabinet,earth bar in the cells cabinet,48,mains of the laser source
-PEC,main 1,cells cabinet,earth bar in the cells cabinet,651,earth of the cell
+PEC,main 1,cells cabinet,earth bar in the cells cabinet,664,earth of the cell
 X0,1,cabinet,zero of 24 V,59 60,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,72 75,zero of G2
 X0,3,cabinet,zero of 24 V,78 93,brake of Press Z motor
@@ -56,7 +61,7 @@ X0,10,cabinet,zero of 24 V,398 416,supply of M6
 X0,11,cabinet,zero of 24 V,428 438,zero for valves
 X0,12,cabinet,zero of 24 V,490 509,"24 V of Filter fan drive, zero"
 X0,13,cabinet,zero of 24 V,598,converter for 12 V
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,628 630 635 637 642,coil K11
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,636 638 643 645 650,coil K11
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,379 381,zero for modules
 X0C,2,cells cabinet,zero of 24 V in the cells cabinet,385 389,supply of M2
 X0C,3,cells cabinet,zero of 24 V in the cells cabinet,402 406,supply of M7
@@ -118,8 +123,12 @@ XA,15,cells cabinet,strip of the safety circuit,619 620,"Laser cover switch, cha
 XA,16,cells cabinet,strip of the safety circuit,621 622,"Laser cover switch, channel 1"
 XA,17,cells cabinet,strip of the safety circuit,623 624,"Laser cover switch, channel 2"
 XA,18,cells cabinet,strip of the safety circuit,625 626,"Laser cover switch, channel 2"
-XA,19,cells cabinet,strip of the safety circuit,643 644,reset
-XA,20,cells cabinet,strip of the safety circuit,645 646,reset
+XA,19,cells cabinet,strip of the safety circuit,627 628,"Scrap drawer switch, channel 1"
+XA,20,cells cabinet,strip of the safety circuit,629 630,"Scrap drawer switch, channel 1"
+XA,21,cells cabinet,strip of the safety circuit,631 632,"Scrap drawer switch, channel 2"
+XA,22,cells cabinet,strip of the safety circuit,633 634,"Scrap drawer switch, channel 2"
+XA,23,cells cabinet,strip of the safety circuit,651 652,reset
+XA,24,cells cabinet,strip of the safety circuit,653 654,reset
 XAGNDC,1,cells cabinet,zero of the analog outputs,425 426,zero of the analog outputs
 XAGNDC,2,cells cabinet,zero of the analog outputs,452 459,"pull, 0 to 20 mA"
 XAGNDC,3,cells cabinet,zero of the analog outputs,470 477,"place, 4 to 20 mA"

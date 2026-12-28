@@ -4,7 +4,7 @@ A small milling machine inside the Assembler that makes most of the Assembler's 
 
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
-It fills the free floor bay under the shelf in the north-east, 1.2 m wide and 0.8 m deep. It weighs about 490 kg.
+It fills the free floor bay under the shelf in the north-east, 1.2 m wide and 0.8 m deep. It weighs about 480 kg. Its air comes from the pump of the [motor cell](../Motors/README.md), so it has none of its own.
 
 ## Why a mill comes next
 
@@ -108,9 +108,11 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 
 ## Before anybody builds it
 
-- **It can hurt people.** Hatch lock, stop circuit and the strength of the housing against a broken cutter are not designed ([F113](../../planning/findings.csv)).
+- **It can hurt people.** Hatch lock and stop circuit are [designed](electrical/README.md) and played with every single fault. Nobody who may judge them has signed ([F113](../../planning/findings.csv)). The strength of the housing against a broken cutter is only calculated.
 - **It can burn.** Fine aluminium dust with sparks or rust from steel burns very hot (F112).
-- Drawings, wiring, a control program and the drilling programs are missing (F115). Some prices are guesses (F116).
+- Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Some prices are guesses (F116).
+- **One pump for two cells.** If the pump of the motor cell fails, both stand still (F180). Trial P33 measures how much air the oil mist really takes.
+- A person reaches the hatch from the bay of the lift N01, with the lift pushed aside.
 - Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
 - P19 and P20 test the own fan and the own spindle (F119, F121). Until then the bought ones stay.
 

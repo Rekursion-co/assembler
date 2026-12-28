@@ -125,6 +125,18 @@ impl Core {
     }
 }
 
+/// Steel in mm³ that one motor of each kind leaves in the scrap drawer: strip of 62 mm less its sheets, and the bad motors.
+pub fn waste(d: &Design) -> Vec<(String, f64)> {
+    let p = |n: &str| process(d, n);
+    (cores(d).iter())
+        .map(|c| {
+            let strip = 62.0 * (2.0 * c.half + 2.0);
+            let kept: f64 = c.area().iter().sum();
+            (c.name.clone(), (strip - kept) * p("sheet") * c.sheets(p("sheet")) * (1.0 + p("scrap")))
+        })
+        .collect()
+}
+
 /// Seconds until the middle of a stack between two hot plates is at the bonding temperature.
 fn through(d: &Design, stack: f64) -> f64 {
     let p = |n: &str| process(d, n);

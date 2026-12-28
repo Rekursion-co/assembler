@@ -235,52 +235,52 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 234,Seal air,-,M5,15,W Seal air,core 2,0.5,4.2,24,0.04,0.05,no,open
 235,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.3,24,0.42,0.59,no,light
 236,Work light,-,M5,16,W Work light,core 2,0.5,4.3,24,0.42,0.59,no,light
-237,A11,13,XA,40,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-238,XA,40,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
-239,Hatch lock,door 2,XA,41,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
-240,XA,41,A11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-241,A11,14,XA,42,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-242,XA,42,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
-243,Hatch lock,bolt 2,XA,43,WB Hatch lock,core 4,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
-244,XA,43,A11,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-245,A11,15,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
-246,XA,44,Hatch 2 lock,door 1,WB Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
-247,Hatch 2 lock,door 2,XA,45,WB Hatch 2 lock,core 2,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
-248,XA,45,A11,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
-249,A11,16,XA,46,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
-250,XA,46,Hatch 2 lock,bolt 1,WB Hatch 2 lock,core 3,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
-251,Hatch 2 lock,bolt 2,XA,47,WB Hatch 2 lock,core 4,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
-252,XA,47,A11,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
-253,A12,13,XA,48,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
-254,XA,48,Hatch 3 lock,door 1,WB Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
-255,Hatch 3 lock,door 2,XA,49,WB Hatch 3 lock,core 2,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
-256,XA,49,A12,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
-257,A12,14,XA,50,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
-258,XA,50,Hatch 3 lock,bolt 1,WB Hatch 3 lock,core 3,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
-259,Hatch 3 lock,bolt 2,XA,51,WB Hatch 3 lock,core 4,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
-260,XA,51,A12,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
-261,A12,15,XA,52,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
-262,XA,52,Small wheel switch,11,WB Small wheel switch,core 1,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 1"
-263,Small wheel switch,12,XA,53,WB Small wheel switch,core 2,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 1"
-264,XA,53,A12,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
-265,A12,16,XA,54,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
-266,XA,54,Small wheel switch,21,WB Small wheel switch,core 3,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 2"
-267,Small wheel switch,22,XA,55,WB Small wheel switch,core 4,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 2"
-268,XA,55,A12,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
+237,A11,13,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+238,XA,44,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
+239,Hatch lock,door 2,XA,45,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
+240,XA,45,A11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+241,A11,14,XA,46,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+242,XA,46,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
+243,Hatch lock,bolt 2,XA,47,WB Hatch lock,core 4,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
+244,XA,47,A11,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+245,A11,15,XA,48,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
+246,XA,48,Hatch 2 lock,door 1,WB Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
+247,Hatch 2 lock,door 2,XA,49,WB Hatch 2 lock,core 2,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
+248,XA,49,A11,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
+249,A11,16,XA,50,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
+250,XA,50,Hatch 2 lock,bolt 1,WB Hatch 2 lock,core 3,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
+251,Hatch 2 lock,bolt 2,XA,51,WB Hatch 2 lock,core 4,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
+252,XA,51,A11,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
+253,A12,13,XA,52,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
+254,XA,52,Hatch 3 lock,door 1,WB Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
+255,Hatch 3 lock,door 2,XA,53,WB Hatch 3 lock,core 2,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
+256,XA,53,A12,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
+257,A12,14,XA,54,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
+258,XA,54,Hatch 3 lock,bolt 1,WB Hatch 3 lock,core 3,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
+259,Hatch 3 lock,bolt 2,XA,55,WB Hatch 3 lock,core 4,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
+260,XA,55,A12,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
+261,A12,15,XA,56,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
+262,XA,56,Small wheel switch,11,WB Small wheel switch,core 1,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 1"
+263,Small wheel switch,12,XA,57,WB Small wheel switch,core 2,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 1"
+264,XA,57,A12,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
+265,A12,16,XA,58,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
+266,XA,58,Small wheel switch,21,WB Small wheel switch,core 3,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 2"
+267,Small wheel switch,22,XA,59,WB Small wheel switch,core 4,0.5,4.2,24,0.12,0.17,yes,"Small wheel switch, channel 2"
+268,XA,59,A12,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
 269,A14,5,Wheel speed sensor 1,+,WB Wheel speed sensor 1,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
 270,A14,6,Wheel speed sensor 1,-,WB Wheel speed sensor 1,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
 271,A14,7,Wheel speed sensor 1,out,WB Wheel speed sensor 1,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
 272,A14,9,Wheel speed sensor 2,+,WB Wheel speed sensor 2,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
 273,A14,10,Wheel speed sensor 2,-,WB Wheel speed sensor 2,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
 274,A14,11,Wheel speed sensor 2,out,WB Wheel speed sensor 2,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
-275,X24B,+,XA,56,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-276,XA,56,Open button,11,WO Open button,core 1,0.5,4.0,24,0.12,0.16,yes,open button not pressed
-277,Open button,12,XA,57,WO Open button,core 2,0.5,4.0,24,0.12,0.16,yes,open button not pressed
-278,XA,57,Open button 2,11,WO Open button 2,core 1,0.5,3.8,24,0.12,0.15,yes,open button not pressed
-279,Open button 2,12,XA,58,WO Open button 2,core 2,0.5,3.8,24,0.12,0.15,yes,open button not pressed
-280,XA,58,Open button 3,11,WO Open button 3,core 1,0.5,3.5,24,0.12,0.14,yes,open button not pressed
-281,Open button 3,12,XA,59,WO Open button 3,core 2,0.5,3.5,24,0.12,0.14,yes,open button not pressed
-282,XA,59,A13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+275,X24B,+,XA,60,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+276,XA,60,Open button,11,WO Open button,core 1,0.5,4.0,24,0.12,0.16,yes,open button not pressed
+277,Open button,12,XA,61,WO Open button,core 2,0.5,4.0,24,0.12,0.16,yes,open button not pressed
+278,XA,61,Open button 2,11,WO Open button 2,core 1,0.5,3.8,24,0.12,0.15,yes,open button not pressed
+279,Open button 2,12,XA,62,WO Open button 2,core 2,0.5,3.8,24,0.12,0.15,yes,open button not pressed
+280,XA,62,Open button 3,11,WO Open button 3,core 1,0.5,3.5,24,0.12,0.14,yes,open button not pressed
+281,Open button 3,12,XA,63,WO Open button 3,core 2,0.5,3.5,24,0.12,0.14,yes,open button not pressed
+282,XA,63,A13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
 283,A12,5,K31,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K31
 284,K31,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K31
 285,A12,6,K32,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K32
@@ -297,30 +297,30 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 296,K34,12,A12,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
 297,K32,22,K33,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 298,K33,24,K34,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-299,K34,24,XA,60,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-300,XA,60,Open button,13,WY Open button,core 1,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-301,Open button,14,XA,61,WY Open button,core 2,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-302,XA,61,Hatch lock,E1,WY Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
-303,Hatch lock,E2,XA,62,WB Hatch lock,core 5,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, zero"
-304,XA,62,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
-305,XA,60,XA,63,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-306,XA,63,Open button 2,13,WY Open button 2,core 1,0.5,3.8,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-307,Open button 2,14,XA,64,WY Open button 2,core 2,0.5,3.8,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-308,XA,64,Hatch 2 lock,E1,WY Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, alone in a cable with earthed screen"
-309,Hatch 2 lock,E2,XA,65,WB Hatch 2 lock,core 5,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, zero"
-310,XA,65,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 2 lock, zero"
-311,XA,63,XA,66,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-312,XA,66,Open button 3,13,WY Open button 3,core 1,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-313,Open button 3,14,XA,67,WY Open button 3,core 2,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-314,XA,67,Hatch 3 lock,E1,WY Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, alone in a cable with earthed screen"
-315,Hatch 3 lock,E2,XA,68,WB Hatch 3 lock,core 5,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, zero"
-316,XA,68,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 3 lock, zero"
+299,K34,24,XA,64,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+300,XA,64,Open button,13,WY Open button,core 1,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+301,Open button,14,XA,65,WY Open button,core 2,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+302,XA,65,Hatch lock,E1,WY Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
+303,Hatch lock,E2,XA,66,WB Hatch lock,core 5,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, zero"
+304,XA,66,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
+305,XA,64,XA,67,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+306,XA,67,Open button 2,13,WY Open button 2,core 1,0.5,3.8,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+307,Open button 2,14,XA,68,WY Open button 2,core 2,0.5,3.8,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+308,XA,68,Hatch 2 lock,E1,WY Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, alone in a cable with earthed screen"
+309,Hatch 2 lock,E2,XA,69,WB Hatch 2 lock,core 5,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, zero"
+310,XA,69,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 2 lock, zero"
+311,XA,67,XA,70,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+312,XA,70,Open button 3,13,WY Open button 3,core 1,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+313,Open button 3,14,XA,71,WY Open button 3,core 2,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+314,XA,71,Hatch 3 lock,E1,WY Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, alone in a cable with earthed screen"
+315,Hatch 3 lock,E2,XA,72,WB Hatch 3 lock,core 5,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, zero"
+316,XA,72,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 3 lock, zero"
 317,A11,12,K35,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
 318,K35,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-319,K34,12,XA,69,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-320,XA,69,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
-321,Reset button,14,XA,70,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
-322,XA,70,A13,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+319,K34,12,XA,73,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+320,XA,73,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
+321,Reset button,14,XA,74,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
+322,XA,74,A13,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 323,cell frame,M6,PE,3,WPE cell frame,green-yellow,6,1.3,0,0.0,,no,earth
 324,cell frame 2,M6,PE,4,WPE cell frame 2,green-yellow,6,3.0,0,0.0,,no,earth
 325,Housing back,lug,PE,5,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth

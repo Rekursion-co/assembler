@@ -1213,6 +1213,27 @@ pub fn list() -> Vec<Fault> {
         "motormaking.paid",
     );
 
+    // the box of its laser
+    let box_ = "Motors/data/shapes.csv";
+    plant(
+        "a wall of the laser box that ends 12 mm above the shelf",
+        box_,
+        first(is("name", "West wall"), set("z0", "927")),
+        "laserbox.light",
+    );
+    plant("a mirror 3 mm beside the beam", box_, first(is("name", "Bridge mirror"), more("z0", 6.0)), "laserbox.beam");
+    plant("a scrap drawer of thin sheet", box_, first(is("name", "Drawer floor"), more("z0", 6.5)), "laserbox.stop");
+    plant(
+        "a channel for the cables half as high",
+        box_,
+        first(is("name", "Back channel"), more("z1", -110.0)),
+        "laserbox.ducts",
+    );
+    plant("carriages that tilt twice as much", process, value("stage_tilt_mrad", 2.0), "laserbox.tilt");
+    plant("a fibre that needs a bend of 300 mm", process, value("fibre_bend_mm", 1.5), "laserbox.bend");
+    plant("a draught that needs twice the air at the door", process, value("door_air_m_s", 2.0), "laserbox.smoke");
+    plant("scrap that lies five times as loose", process, value("scrap_fill", 0.2), "laserbox.drawer");
+
     // the mill cell
     let (parts, shapes, screws) = ("Mill/data/parts.csv", "Mill/data/shapes.csv", "Mill/data/screws.csv");
     let (moves, axes) = ("Mill/data/moves.csv", "Mill/data/axes.csv");
@@ -2125,6 +2146,7 @@ pub struct Caught {
     pub notices: &'static str,
     pub before: Finding,
     pub after: Finding,
+    pub seconds: f64,
 }
 
 impl Caught {
@@ -2258,8 +2280,36 @@ fn part<'a>(v: &'a mut Value, machine: &str, fits: impl Fn(&Value) -> bool) -> &
 }
 
 /// Plants every fault by itself and asks the models of that area again.
+/// All of them, or the share that FAULT_SHARE names: 2/3 is the second of three. GitHub runs the shares side by side.
 pub fn run(d: &Design) -> Vec<Caught> {
-    run_some(d, &[])
+    let share = std::env::var("FAULT_SHARE").ok().map(|s| {
+        let (k, n) = s.split_once('/').expect("FAULT_SHARE is like 2/3");
+        (k.parse::<usize>().expect("a number"), n.parse::<usize>().expect("a number"))
+    });
+    let got = run_some(d, &areas(share));
+    let mut slow: Vec<&Caught> = got.iter().collect();
+    slow.sort_by(|a, b| b.seconds.total_cmp(&a.seconds));
+    slow.iter().take(12).for_each(|c| println!("  {:.0} s  {}: {}", c.seconds, c.notices, c.name));
+    got
+}
+
+/// The areas of one share, so that no model runs in two of them. Without a share: none, which means all.
+fn areas(share: Option<(usize, usize)>) -> Vec<String> {
+    let Some((k, n)) = share else { return vec![] };
+    let mut count: BTreeMap<String, usize> = BTreeMap::new();
+    for f in list().iter().chain(&shapes()) {
+        *count.entry(models::area_name(f.notices).into()).or_default() += 1;
+    }
+    let mut big: Vec<(String, usize)> = count.into_iter().collect();
+    big.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    // each area goes to the share that has the fewest faults so far
+    let mut parts: Vec<(usize, Vec<String>)> = vec![(0, vec![]); n];
+    for (area, faults) in big {
+        let i = (0..n).min_by_key(|i| parts[*i].0).expect("at least one share");
+        parts[i].0 += faults;
+        parts[i].1.push(area);
+    }
+    parts.swap_remove(k - 1).1
 }
 
 /// Only the faults that results of these areas have to notice. No area: all.
@@ -2269,9 +2319,10 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     sound.extend(shapes_too.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
     let mut all = list();
     all.extend(shapes());
-    all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
+    all.retain(|f| areas.is_empty() || areas.iter().any(|a| models::area_name(f.notices) == a));
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
+        let clock = std::time::Instant::now();
         let bad = d.with(f.table, f.change.clone()).only(f.notices);
         let after = match geometry::find(f.notices) {
             Some(c) => c.finding(&(c.run)(&bad)),
@@ -2280,7 +2331,12 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
                 .find(|r| r.id == f.notices)
                 .expect("a result with that name"),
         };
-        Caught { name: f.name, notices: f.notices, before: sound[f.notices].clone(), after }
+        let seconds = clock.elapsed().as_secs_f64();
+        if seconds > 60.0 {
+            println!("  {seconds:.0} s  {}: {}", f.notices, f.name);
+        }
+        let before = sound.get(f.notices).unwrap_or_else(|| panic!("no result {}", f.notices)).clone();
+        Caught { name: f.name, notices: f.notices, before, after, seconds }
     };
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
     let mut got: Vec<(usize, Caught)> = std::thread::scope(|s| {
@@ -2304,10 +2360,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn every_fault_is_in_one_share() {
+        let all: Vec<String> = (1..=4).flat_map(|k| areas(Some((k, 4)))).collect();
+        for f in list().iter().chain(&shapes()) {
+            let area = models::area_name(f.notices);
+            assert_eq!(all.iter().filter(|a| *a == area).count(), 1, "{area}");
+        }
+    }
+
+    #[test]
     fn a_fault_counts_only_if_its_result_gets_worse() {
         let see = |before: Option<f64>, after: Option<f64>| {
             let f = |v| crate::judge::most("a.b", "", v, "", 1.0);
-            Caught { name: "", notices: "a.b", before: f(before), after: f(after) }.yes()
+            Caught { name: "", notices: "a.b", before: f(before), after: f(after), seconds: 0.0 }.yes()
         };
         assert!(see(Some(0.5), Some(2.0)));
         assert!(see(Some(2.0), Some(3.0)));

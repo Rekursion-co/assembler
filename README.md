@@ -30987,9 +30987,9 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[184 findings](planning/findings.csv) from reviews: 58 open, 44 solved on paper and waiting for a test, 82 solved. 23 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[186 findings](planning/findings.csv) from reviews: 58 open, 45 solved on paper and waiting for a test, 83 solved. 23 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
-| Price of the parts | <!-- price -->About US$145,000 for the first line with the boards that our findings allow today, with freight and 20 % reserve. The limit is US$150,000. US$142,000 once our step drive may also move axes that can fall. [Every step](planning/price_plan.csv). With all machines and everything bought it would be US$159,214. 1% of the money for parts rests on guesses, the rest on prices from shops. Nobody has quoted<!-- /price --> |
+| Price of the parts | <!-- price -->About US$147,000 for the first line with the boards that our findings allow today, with freight and 20 % reserve. The limit is US$150,000. US$144,000 once our step drive may also move axes that can fall. [Every step](planning/price_plan.csv). With all machines and everything bought it would be US$159,214. 1% of the money for parts rests on guesses, the rest on prices from shops. Nobody has quoted<!-- /price --> |
 | Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line without our cells cost US$141,900, 11 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.5 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
 | Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->96 %<!-- /fit --> of the made parts would fit into its own machines |
@@ -31026,9 +31026,11 @@ Most made parts begin at a mill. Today that means used mills of several tonnes f
 - The **[mill cell](design/Mill/README.md)** stands inside the line and mills parts up to 468 x 236 x 100 mm.
 - The **[long mill](design/LongMill/README.md)** stands beside it. It has the same head on a bridge, for parts up to 2.4 m and bars up to 3 m.
 
-In the simulation the two make 98 % of the milled and drilled pieces. They do not save money: a line needs two of each, and those cost more than the used mills. Neither has been built, and [their safety circuits are not designed](SECURITY.md).
+In the simulation the two make 98 % of the milled and drilled pieces. They do not save money: a line needs two of each, and those cost more than the used mills. Neither has been built. Nobody who may judge it has signed the [safety circuit](SECURITY.md) of the mill cell, and the long mill has none yet.
 
 The first line does not need every machine. [17 of the 56 kinds wait](planning/first_line.csv) for the second line, because a cell or another machine does their job, or because nothing uses them yet. Six more are [options](docs/options.md): each does a job that only other products need, and you can add it to your line with one command.
+
+[design/FirstLine](design/FirstLine/README.md) has every list for that first line: what to order and when, what to make, how to wire it, and the way from an empty hall in 14 steps. Four cells inside it make motors, milled parts, shafts and measurements. They have drawings, wiring and a safety circuit of their own. All of it is calculated, and people still have to test and sign it.
 
 <br clear="right">
 

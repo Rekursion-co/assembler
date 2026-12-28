@@ -4,7 +4,7 @@ python evals/cellwiring.py         one line for each mistake, exit code 1 if the
 python evals/cellwiring.py --test  plants mistakes and fails if one of them is not noticed
 
 It asks: Has every wire two ends that exist? Is every device connected, with plus and zero? Has every channel its wire? Does each fuse protect its wire? Do voltage drop, leakage, phases and heat stay under their limits?
-Does everything sit in a cabinet, side by side and with a terminal for each wire? Is there a way for the mains around a contactor? Does a hanging axis have a drive that may carry it?
+Does everything sit in a cabinet, side by side and with a terminal for each wire? Is there a way for the mains around a contactor? Does a hanging axis have a drive that may carry it? Has every opening of the laser box a switch, and every cable that goes into the box a hole of its own?
 What it cannot see: a wrong name of a terminal at a part whose leaflet nobody has read, and a length that the real way of a cable does not have.
 """
 
@@ -12,6 +12,7 @@ import ast
 import collections as C
 import copy
 import csv
+import math
 import pathlib
 import re
 import sys
@@ -55,8 +56,68 @@ def load():
     T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'(^|[a-z] )[Hh]atch( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
     T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
     T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
+    T['Motors']['cables'] = rd('Motors/electrical/cables.csv')
+    T['gland'] = rd('Motors/electrical/gland.csv')
+    T['shapes'] = rd('Motors/data/shapes.csv')
+    T['hose'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'gland_hose_mm')
     T['building'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'building_A')
     return T
+
+
+def boxes(rows):
+    out = {}
+    for r in rows:
+        if r['what'] == 'add':
+            lo, hi = out.setdefault(r['name'], ([9e9] * 3, [-9e9] * 3))
+            for i, k in enumerate('xyz'):
+                lo[i], hi[i] = min(lo[i], num(r[k + '0'])), max(hi[i], num(r[k + '1']))
+    return out
+
+
+def round_cable(r):
+    """Outside in mm, as in verify/src/models/laserbox.rs. A cable with plugs counts as USB, 5 mm."""
+    if r['mm2'] == 'cable':
+        return 5.0
+    core = math.sqrt(4 * num(r['mm2']) / math.pi) * 1.13 + 0.9
+    n = num(r['cores'])
+    return core if n < 2 else core * 1.2 * math.sqrt(n) + 1.4 + 0.6 * bool(r['screen'])
+
+
+def gland(T, say):
+    """Which cables go into the laser box, taken from the places of their devices, and whether each has a hole."""
+    B = boxes(T['shapes'])
+    dev = {d['name']: d for d in T['Motors']['devices']}
+
+    def inside(name):
+        d = dev.get(name, {})
+        b = next((B[n] for n in (d.get('part'), d.get('near'), name) if n in B), None)
+        if not b:
+            return False
+        x, y, z = ((p + q) / 2 for p, q in zip(*b))
+        deep = B['Front wall'][0][1] if x < B['Feed side wall'][1][0] else B['Door frame'][0][1]
+        wide = B['East wall'][0][0] if y < B['Front wall'][0][1] else B['Press side wall'][0][0]
+        return B['West wall'][1][0] < x < wide and B['Back wall'][1][1] < y < deep and 900 < z < B['Roof'][0][2]
+
+    holes = {}
+    for r in T['shapes']:
+        if r['what'] == 'cut' and r['name'].startswith('Cable gland'):
+            holes[num(r['y0']), num(r['z0'])] = 2 * num(r['r'])
+    has = {r['cable']: r for r in T['gland']}
+    need = {r['cable']: round_cable(r) for r in T['Motors']['cables'] if inside(r['from']) or inside(r['to'])}
+    need |= {k: T['hose'] for k in has if 'hose' in k} or {'air hose': T['hose']}
+    taken = set()
+    for k, d in need.items():
+        h = (num(has[k]['y']), num(has[k]['z'])) if k in has and has[k]['y'] else None
+        if h not in holes:
+            say('Motors', f'{k} has no hole into the laser box')
+        elif holes[h] < d - 0.05:
+            say('Motors', f'{k} of {d:.1f} mm does not fit its hole of {holes[h]:.1f} mm')
+        elif h in taken:
+            say('Motors', f'{k} shares its hole into the laser box')
+        taken.add(h)
+    for h in holes:
+        if h not in taken:
+            say('Motors', f'the hole at z {h[1]:.0f} in the cable gland is empty and lets light out')
 
 
 class Joined:
@@ -278,6 +339,12 @@ def check(T):
             if not {f'{h} lock', f'Contact board{no}'} & watched:
                 say(c, f'nothing watches {h}')
 
+    # the laser box: whatever opens has a switch, and no cable goes through a wall without a hole
+    for way, name in (('Door leaf', 'Door leaf switch'), ('Roof', 'Laser cover switch'), ('Scrap drawer', 'Scrap drawer switch')):  # fmt: skip
+        if way in T['parts']['Motors'] and sum(r['device'] == name for r in T['Motors']['contacts']) < 2:
+            say('Motors', f'{way} opens the laser box and has no switch with two contacts')
+    gland(T, say)
+
     # boards of the hatches
     pairs = [tuple(sorted((int(r['spring_a']), int(r['spring_b'])))) for r in T['codes']]
     if len(set(pairs)) < len(pairs):
@@ -421,6 +488,10 @@ def plants():
         ('a solenoid in the cable of the contacts', put(wire('Mill', to_terminal='E1'), cable='WB Pallet hatch lock')),
         ('a fourth door in the guard', lambda T: T['guard'].append(dict(T['guard'][3], side='right end'))),
         ('a new hatch that nobody watches', lambda T: T['hatches']['Mill'].append('Side hatch')),
+        ('nobody watches the scrap drawer', lambda T: T['Motors'].update(contacts=[r for r in T['Motors']['contacts'] if 'drawer' not in r['device']])),  # fmt: skip
+        ('a cable that is thicker than its hole', lambda T: next(r for r in T['Motors']['cables'] if r['cable'] == 'WM Cut X motor').update(mm2='2.5')),  # fmt: skip
+        ('one more cable into the laser box', lambda T: T['Motors']['cables'].append(dict(next(r for r in T['Motors']['cables'] if r['cable'] == 'W Camera'), cable='W Camera 2'))),  # fmt: skip
+        ('a hole of the gland that is not there', lambda T: T.update(shapes=[r for r in T['shapes'] if not (r['what'] == 'cut' and r['name'].startswith('Cable gland') and r['z0'] == T['gland'][0]['z'].removesuffix('.0'))])),  # fmt: skip
         ('a cabinet that gets too hot', lambda T: T[SHARED]['heat'][2].update(loss_W='600')),
         ('a controller that is not connected', lose(SHARED, lambda w: 'A20' in (w['from_device'], w['to_device']))),
     ]

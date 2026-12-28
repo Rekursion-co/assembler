@@ -9,7 +9,7 @@ import numpy as np
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
 WIDE, HIGH, FINE = 1800, 1050, 2
-HIDE = ('wall', 'roof', 'door frame', 'cover')
+HIDE = ('wall', 'roof', 'door frame', 'cover', 'light hood')
 STATIONS = {
     'rotor': 'laser and stacks', 'press': 'press', 'coat': 'powder', 'oven': 'oven', 'grind': 'grind', 'wind': 'wind',
     'join': 'join', 'test': 'test',

@@ -17,10 +17,10 @@ no,name,group,make,material,size,kg,usd,note
 16,Foot rib right,Bridge,sheet,S275,12x160x139,1.6071,,"plate 12 mm, keeps the foot from bending in front of the leg"
 17,Beam,Bridge,bar,S275,950x150x250,46.9487,,"tube 250 x 150 x 8 with a welded plate of 12 mm at its left end, as in the mill cell but 128 mm longer"
 18,Beam filling,Bridge,cast,mineral,938x134x234,67.1472,,
-19,Tie rod,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-20,Tie rod 2,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-21,Tie rod 3,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-22,Tie rod 4,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
+19,Tie rod,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+20,Tie rod 2,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+21,Tie rod 3,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+22,Tie rod 4,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
 23,X rail,Bridge,buy,rail HGR20,922x17.5x20,1.9918,28,
 24,X rail 2,Bridge,buy,rail HGR20,922x17.5x20,1.9918,28,
 25,Chain arm,Bridge,mill,EN AW-6082,143x60x163,0.3862,,
@@ -243,7 +243,7 @@ no,name,group,make,material,size,kg,usd,note
 242,Supply tray,base,sheet,S275,248x410x4,3.1928,,
 243,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
 244,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
-245,Air hose,base,buy,air hose 10 m,140x8x8,0.4,10,"from the tank of the motor cell, with the cables over the frame"
+245,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
 246,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
 247,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
 248,Radiator shroud,base,print,PETG,120x30x120,0.0,,

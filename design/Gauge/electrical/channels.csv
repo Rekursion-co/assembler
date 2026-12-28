@@ -5,8 +5,8 @@ M2,USB,USB,2,1,in,usb,Camera,picture
 M3,IB,RS485 line 4,3,1,in,own,Probe body,"three directions, um"
 M3,IB,RS485 line 4,3,2,in,enc,Wrist angle sensor,"turn of the wrist, deg"
 M3,IB,RS485 line 4,3,3,in,own,Shake sensor,mm/s2
-M4,AO8,RS485 line 4,4,1,out,ao,Cutter motor,"speed, 0 to 10 V"
-M4,AO8,RS485 line 4,4,2,out,ao,Brush motor,"speed, 0 to 10 V"
+M4,AO8,RS485 line 4,4,1,out,ao,Cutter motor,"speed, 0 to 5 V"
+M4,AO8,RS485 line 4,4,2,out,ao,Brush motor,"speed, 0 to 5 V"
 M5,DIO8,RS485 line 4,5,1,in,di,Cutter motor,"pulses, 1 for each turn"
 M5,DIO8,RS485 line 4,5,2,in,di,Brush motor,"pulses, 1 for each turn"
 M5,DIO8,RS485 line 4,5,3,in,di,Fan,turns

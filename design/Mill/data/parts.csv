@@ -15,10 +15,10 @@ no,name,group,make,material,size,kg,usd,note
 14,Leg filling right,base,cast,mineral,64x104x280,3.9872,,
 15,Beam,base,bar,S275,822x150x250,40.7752,,tube 250 x 150 x 8 with a welded plate of 12 mm at its left end. The rails are set on epoxy with the jig N13
 16,Beam filling,base,cast,mineral,810x134x234,57.916,,
-17,Tie rod,base,buy,tie rod M16,26x26x646,1.2,2.846,
-18,Tie rod 2,base,buy,tie rod M16,26x26x646,1.2,2.846,
-19,Tie rod 3,base,buy,tie rod M16,26x26x646,1.2,2.846,
-20,Tie rod 4,base,buy,tie rod M16,26x26x646,1.2,2.846,
+17,Tie rod,base,buy,tie rod M16,26x26x646,1.2,27.71,
+18,Tie rod 2,base,buy,tie rod M16,26x26x646,1.2,27.71,
+19,Tie rod 3,base,buy,tie rod M16,26x26x646,1.2,27.71,
+20,Tie rod 4,base,buy,tie rod M16,26x26x646,1.2,27.71,
 21,X rail,base,buy,rail HGR20,794x17.5x20,1.72,28,
 22,X rail 2,base,buy,rail HGR20,794x17.5x20,1.72,28,
 23,X drive block,base,mill,EN AW-6082,45x110x74,0.3727,,
@@ -197,7 +197,7 @@ no,name,group,make,material,size,kg,usd,note
 196,Supply tray,base,sheet,S275,248x410x4,3.1928,,
 197,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
 198,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
-199,Air hose,base,buy,air hose 10 m,140x8x8,0.4,10,"from the tank of the motor cell, with the cables over the frame"
+199,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
 200,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
 201,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
 202,Radiator shroud,base,print,PETG,120x30x120,0.0,,

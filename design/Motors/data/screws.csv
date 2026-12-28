@@ -7,8 +7,8 @@ M5,25,4357.0,515.0,915.0,0 0 1,5,Cut deck + Feed wall
 M5,25,4357.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall
 M5,25,4443.0,515.0,915.0,0 0 1,5,Cut deck + Feed wall 2
 M5,25,4443.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall 2
-M4,16,4352.0,570.0,1022.0,1 0 0,0.0,Feed wall + Straightener
-M4,16,4448.0,570.0,1022.0,-1 0 0,0.0,Feed wall 2 + Straightener
+M4,16,4352.0,570.0,1022.0,1 0 0,4,Feed wall + Straightener
+M4,16,4448.0,570.0,1022.0,-1 0 0,4,Feed wall 2 + Straightener
 M4,20,4464.0,503.0,936.0,1 0 0,4,Feed motor plate + Feed motor foot
 M4,20,4464.0,554.0,936.0,1 0 0,4,Feed motor plate + Feed motor foot
 M5,20,4481.0,518.0,915.0,0 0 1,5,Cut deck + Feed motor foot
@@ -25,6 +25,10 @@ M5,25,4444.0,392.0,915.0,0 0 1,5,Cut deck + Cut table wall 2
 M5,25,4444.0,468.0,915.0,0 0 1,5,Cut deck + Cut table wall 2
 M3,16,4450.0,410.0,1034.0,-1 0 0,2,Cut table wall 2 + Cut grid
 M3,16,4450.0,450.0,1034.0,-1 0 0,2,Cut table wall 2 + Cut grid
+M4,20,4378.0,505.7,932.0,0 -1 0,4,Drawer front + Drawer floor
+M4,20,4422.0,505.7,932.0,0 -1 0,4,Drawer front + Drawer floor
+M4,16,4388.0,493.7,956.0,0 1 0,4,Drawer front + Drawer handle
+M4,16,4412.0,493.7,956.0,0 1 0,4,Drawer front + Drawer handle
 M5,25,4383.5,107.0,1152.0,0 0 1,5,Cut Y base plate + Cut Y bearing block
 M5,25,4416.5,107.0,1152.0,0 0 1,5,Cut Y base plate + Cut Y bearing block
 M5,25,4383.5,298.0,1152.0,0 0 1,5,Cut Y base plate + Cut Y bearing block 2
@@ -66,7 +70,9 @@ M4,16,4416.0,152.0,1205.0,0 0 -1,4,Cut Y carriage + Cut Y nut housing
 M4,20,4351.0,90.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall
 M4,20,4351.0,190.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall
 M4,20,4351.0,295.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall
-M5,25,4351.0,298.0,915.0,0 0 1,5,Cut deck + Cut head wall
+M5,25,4351.0,95.0,915.0,0 0 1,5,Cut deck + Cut head wall
+M5,25,4351.0,190.0,915.0,0 0 1,5,Cut deck + Cut head wall
+M5,25,4351.0,290.0,915.0,0 0 1,5,Cut deck + Cut head wall
 M4,20,4449.0,90.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall 2
 M4,20,4449.0,190.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall 2
 M4,20,4449.0,295.0,1164.0,0 0 -1,4,Cut Y base plate + Cut head wall 2
@@ -115,10 +121,24 @@ M4,16,4390.5,107.0,1274.0,0 0 -1,8,Head arm + Cut X carriage
 M4,16,4390.5,175.0,1274.0,0 0 -1,8,Head arm + Cut X carriage
 M4,16,4424.5,107.0,1274.0,0 0 -1,8,Head arm + Cut X carriage
 M4,16,4424.5,175.0,1274.0,0 0 -1,8,Head arm + Cut X carriage
-M4,20,4385.0,307.0,1258.0,0 0 1,4,Head arm + Head clamp
-M4,20,4394.0,300.0,1289.0,0 1 0,2,Head clamp + Laser head
-M4,20,4415.0,307.0,1258.0,0 0 1,4,Head arm + Head clamp
-M4,20,4406.0,300.0,1289.0,0 1 0,2,Head clamp + Laser head
+M4,20,4385.0,307.0,1274.0,0 0 -1,8,Head arm + Head clamp
+M4,20,4394.0,300.0,1244.0,0 1 0,2,Head clamp + Laser head
+M4,20,4415.0,307.0,1274.0,0 0 -1,8,Head arm + Head clamp
+M4,20,4406.0,300.0,1244.0,0 1 0,2,Head clamp + Laser head
+M5,25,4482.0,181.0,1205.0,0 0 1,0,Cut X base plate + Mirror arm
+M5,25,4503.0,181.0,1205.0,0 0 1,0,Cut X base plate + Mirror arm
+M4,20,4492.5,326.0,1261.0,0 0 1,6,Mirror arm + Bridge mirror
+M4,20,4492.5,354.0,1261.0,0 0 1,6,Mirror arm + Bridge mirror
+M5,25,4565.0,85.0,915.0,0 0 1,5,Cut deck + Optics post
+M5,25,4552.0,85.0,1277.0,0 0 -1,6,Optics plate + Optics post
+M5,25,4565.0,115.0,915.0,0 0 1,5,Cut deck + Optics post
+M5,25,4552.0,115.0,1277.0,0 0 -1,6,Optics plate + Optics post
+M4,16,4497.0,86.0,1265.0,0 0 1,4,Optics plate + Fixed mirror
+M4,16,4497.0,114.0,1265.0,0 0 1,4,Optics plate + Fixed mirror
+M4,40,4607.0,76.5,1323.0,0 0 -1,6,Collimator cap + Collimator seat
+M4,40,4607.0,123.5,1323.0,0 0 -1,6,Collimator cap + Collimator seat
+M4,16,4597.0,85.0,1265.0,0 0 1,4,Optics plate + Collimator seat
+M4,16,4617.0,115.0,1265.0,0 0 1,4,Optics plate + Collimator seat
 M5,25,4463.0,265.0,915.0,0 0 1,5,Cut deck + Stacker wall
 M4,20,4463.0,260.0,1059.4,0 1 0,3,Stacker wall + Stacker table
 M5,25,4511.0,265.0,915.0,0 0 1,5,Cut deck + Stacker wall
@@ -145,6 +165,21 @@ M5,25,4471.8,455.0,915.0,0 0 1,5,Cut deck + Rotor nest
 M5,25,4498.2,455.0,915.0,0 0 1,5,Cut deck + Rotor nest
 M5,25,4546.0,430.0,915.0,0 0 1,5,Cut deck + Stator nest
 M5,25,4594.0,430.0,915.0,0 0 1,5,Cut deck + Stator nest
+M3,12,4380.0,492.0,1022.0,0 1 0,0.0,Front wall + Slit block
+M3,12,4420.0,492.0,1022.0,0 1 0,0.0,Front wall + Slit block
+M3,12,4380.0,492.0,1058.0,0 1 0,0.0,Front wall + Slit cover
+M3,12,4420.0,492.0,1058.0,0 1 0,0.0,Front wall + Slit cover
+M3,16,4651.5,78.0,1281.5,-1 0 0,3,Fibre ring + East wall + Ring nut bar
+M3,16,4651.5,78.0,1318.5,-1 0 0,3,Fibre ring 2 + East wall + Ring nut bar
+M3,16,4651.5,122.0,1281.5,-1 0 0,3,Fibre ring + East wall + Ring nut bar 2
+M3,16,4651.5,122.0,1318.5,-1 0 0,3,Fibre ring 2 + East wall + Ring nut bar 2
+M3,16,4651.5,133.5,1057.0,-1 0 0,3,Cable gland + East wall + Gland nut bar
+M3,16,4651.5,133.5,1203.0,-1 0 0,3,Cable gland + East wall + Gland nut bar 2
+M3,16,4651.5,156.5,1057.0,-1 0 0,3,Cable gland 2 + East wall + Gland nut bar
+M3,16,4651.5,156.5,1203.0,-1 0 0,3,Cable gland 2 + East wall + Gland nut bar 2
+M3,6,4490.0,602.5,999.0,0 1 0,0.0,Door frame + Door sill
+M3,6,4575.0,602.5,999.0,0 1 0,0.0,Door frame + Door sill
+M3,6,4660.0,602.5,999.0,0 1 0,0.0,Door frame + Door sill
 M5,25,4755.5,290.0,1206.0,0 1 0,5,Press Z base plate + Press Z bearing block
 M5,25,4788.5,290.0,1206.0,0 1 0,5,Press Z base plate + Press Z bearing block
 M5,25,4755.5,290.0,937.0,0 1 0,5,Press Z base plate + Press Z bearing block 2

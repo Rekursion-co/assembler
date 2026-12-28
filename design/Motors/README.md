@@ -8,7 +8,7 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 
 ## How a motor is made
 
-1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. A magnet lifts each sheet onto its stack.
+1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. Its fibre stands still, and three mirrors guide the beam to the moving head. A magnet lifts each sheet onto its stack. Scrap falls into a drawer that a person pulls out at the front.
 2. **Press.** Two hot plates bond the stack with 2.6 kN at 225 °C. The sheet comes with a varnish that glues.
 3. **Coat.** The hot stator dips into epoxy powder, which becomes the insulation of the slots. The oven cures it for 30 minutes.
 4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even.
@@ -42,6 +42,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
 | Does anything in the cell collide? | No, in 8,516 moves for ten motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
+| Does light of the laser get out? | About 0.01 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | The cell costs about US$12,600 before freight and reserve, US$6,000 of it for the laser. In the first line its motors save US$6,400 of bought parts, so it pays for itself after about two lines |
 | Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
@@ -65,8 +66,9 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 
 ## Before anybody builds it
 
-- **The laser can blind.** Its safety circuit is not designed ([F107](../../planning/findings.csv)). It stays unplugged until a laser safety officer has signed.
-- Drawings, wiring and a control program are missing (F108), and the laser waits for a written answer (F109).
+- **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
+- **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
+- Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md).
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

@@ -13,11 +13,16 @@ U4,housing,PE,4,2.5,0.5,238,terminal of the device
 U5,housing,PE,5,2.5,0.5,283,terminal of the device
 U6,housing,PE,6,2.5,0.5,339,terminal of the device
 U7,PE,Air pump motor,PE,0.75,1.8,372,terminal of the device
-cell frame,M6,PE,7,6,2.1,647,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,8,6,2.6,648,"ring lug M6 and toothed washer, paint taken off"
-Air tank,lug,PE,9,6,2.0,649,"ring lug M6 and toothed washer, paint taken off"
-Roof,lug,PE,10,6,2.4,650,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 1,PE,main,10,5.1,651,terminal of the device
+cell frame,M6,PE,7,6,2.2,655,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,8,6,2.6,656,"ring lug M6 and toothed washer, paint taken off"
+Air tank,lug,PE,9,6,2.0,657,"ring lug M6 and toothed washer, paint taken off"
+Back channel,lug,PE,10,6,2.1,658,"ring lug M6 and toothed washer, paint taken off"
+Drawer front,spring,PE,11,6,3.5,659,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
+Riser,lug,PE,12,6,2.0,660,"ring lug M6 and toothed washer, paint taken off"
+Riser 2,lug,PE,13,6,2.3,661,"ring lug M6 and toothed washer, paint taken off"
+Roof,lug,PE,14,6,2.7,662,"ring lug M6 and toothed washer, paint taken off"
+Smoke duct,lug,PE,15,6,1.6,663,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 1,PE,main,10,5.1,664,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

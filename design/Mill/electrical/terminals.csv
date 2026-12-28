@@ -71,25 +71,25 @@ X1,8,cabinet,signals from the field,292 293,1 while the drawbar stands high and 
 X1,9,cabinet,signals from the field,296 297,1 while a pallet lies on the level in front of the arm
 X1,10,cabinet,signals from the field,299 300,1 when the pallet touches the end of the lips
 X1,11,cabinet,signals from the field,302 303,1 while water flows
-XA,21,cells cabinet,strip of the safety circuit,308 309,"Pallet hatch lock, channel 1"
-XA,22,cells cabinet,strip of the safety circuit,310 311,"Pallet hatch lock, channel 1"
-XA,23,cells cabinet,strip of the safety circuit,312 313,"Pallet hatch lock, channel 2"
-XA,24,cells cabinet,strip of the safety circuit,314 315,"Pallet hatch lock, channel 2"
-XA,25,cells cabinet,strip of the safety circuit,316 317,"Chip hatch lock, channel 1"
-XA,26,cells cabinet,strip of the safety circuit,318 319,"Chip hatch lock, channel 1"
-XA,27,cells cabinet,strip of the safety circuit,320 321,"Chip hatch lock, channel 2"
-XA,28,cells cabinet,strip of the safety circuit,322 323,"Chip hatch lock, channel 2"
-XA,29,cells cabinet,strip of the safety circuit,324 325,open button not pressed
-XA,30,cells cabinet,strip of the safety circuit,326 327,open button not pressed
-XA,31,cells cabinet,strip of the safety circuit,328 329,open button not pressed
-XA,32,cells cabinet,strip of the safety circuit,346 347 352,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,33,cells cabinet,strip of the safety circuit,348 349,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,34,cells cabinet,strip of the safety circuit,350 351,"solenoid of Pallet hatch lock, zero"
-XA,35,cells cabinet,strip of the safety circuit,352 353,jumper between two terminals
-XA,36,cells cabinet,strip of the safety circuit,354 355,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,37,cells cabinet,strip of the safety circuit,356 357,"solenoid of Chip hatch lock, zero"
-XA,38,cells cabinet,strip of the safety circuit,360 361,reset
-XA,39,cells cabinet,strip of the safety circuit,362 363,reset
+XA,25,cells cabinet,strip of the safety circuit,308 309,"Pallet hatch lock, channel 1"
+XA,26,cells cabinet,strip of the safety circuit,310 311,"Pallet hatch lock, channel 1"
+XA,27,cells cabinet,strip of the safety circuit,312 313,"Pallet hatch lock, channel 2"
+XA,28,cells cabinet,strip of the safety circuit,314 315,"Pallet hatch lock, channel 2"
+XA,29,cells cabinet,strip of the safety circuit,316 317,"Chip hatch lock, channel 1"
+XA,30,cells cabinet,strip of the safety circuit,318 319,"Chip hatch lock, channel 1"
+XA,31,cells cabinet,strip of the safety circuit,320 321,"Chip hatch lock, channel 2"
+XA,32,cells cabinet,strip of the safety circuit,322 323,"Chip hatch lock, channel 2"
+XA,33,cells cabinet,strip of the safety circuit,324 325,open button not pressed
+XA,34,cells cabinet,strip of the safety circuit,326 327,open button not pressed
+XA,35,cells cabinet,strip of the safety circuit,328 329,open button not pressed
+XA,36,cells cabinet,strip of the safety circuit,346 347 352,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,37,cells cabinet,strip of the safety circuit,348 349,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,38,cells cabinet,strip of the safety circuit,350 351,"solenoid of Pallet hatch lock, zero"
+XA,39,cells cabinet,strip of the safety circuit,352 353,jumper between two terminals
+XA,40,cells cabinet,strip of the safety circuit,354 355,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,41,cells cabinet,strip of the safety circuit,356 357,"solenoid of Chip hatch lock, zero"
+XA,42,cells cabinet,strip of the safety circuit,360 361,reset
+XA,43,cells cabinet,strip of the safety circuit,362 363,reset
 Xbrakes,1,cabinet,"24 V, group brakes",53 54,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",59 71,Z home
 Xbrakes,3,cabinet,"24 V, group brakes",87 102,Lift home 1

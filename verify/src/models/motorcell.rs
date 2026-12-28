@@ -13,7 +13,7 @@ use crate::table::{Design, Row, num};
 const TIGHT: f64 = 0.12; // mm
 const GRID: usize = 11;
 
-type P3 = [f64; 3];
+pub type P3 = [f64; 3];
 
 fn sub(a: P3, b: P3) -> P3 {
     [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -88,6 +88,80 @@ impl Shape {
         }
     }
 
+    /// Where a line o + t d is inside this shape, without its bore: from t, to t, and the normals there.
+    fn span(&self, o: P3, d: P3) -> Option<(f64, f64, P3, P3)> {
+        let (mut t0, mut t1, mut n0, mut n1) = (f64::NEG_INFINITY, f64::INFINITY, [0.0; 3], [0.0; 3]);
+        // between two planes with this normal
+        let mut slab = |n: P3, low: f64, high: f64| -> bool {
+            let (v, at) = (dot(n, d), dot(n, o));
+            if v.abs() < 1e-12 {
+                return at > low && at < high;
+            }
+            let (a, b) = ((low - at) / v, (high - at) / v);
+            if a.min(b) > t0 {
+                (t0, n0) = (a.min(b), n);
+            }
+            if a.max(b) < t1 {
+                (t1, n1) = (a.max(b), n);
+            }
+            true
+        };
+        match *self {
+            Shape::Box { lo, hi } => {
+                for i in 0..3 {
+                    let n = std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 });
+                    if !slab(n, lo[i], hi[i]) {
+                        return None;
+                    }
+                }
+            }
+            Shape::Rod { a, along, long, r, .. } => {
+                let at = dot(a, along);
+                if !slab(along, at, at + long) {
+                    return None;
+                }
+                let (v, u) = (sub(o, a), dot(d, along));
+                let side = |t: f64| -> P3 {
+                    let q: P3 = std::array::from_fn(|i| v[i] + d[i] * t);
+                    let l = dot(q, along);
+                    std::array::from_fn(|i| (q[i] - along[i] * l) / r)
+                };
+                let w = dot(v, along);
+                let (aa, bb, cc) = (1.0 - u * u, dot(v, d) - u * w, dot(v, v) - w * w - r * r);
+                if aa < 1e-12 {
+                    if cc > 0.0 {
+                        return None;
+                    }
+                } else {
+                    let root = bb * bb - aa * cc;
+                    if root <= 0.0 {
+                        return None;
+                    }
+                    let (x, y) = ((-bb - root.sqrt()) / aa, (-bb + root.sqrt()) / aa);
+                    if x > t0 {
+                        (t0, n0) = (x, side(x));
+                    }
+                    if y < t1 {
+                        (t1, n1) = (y, side(y));
+                    }
+                }
+            }
+            Shape::Lanes { .. } => return None, // lanes of a rail: too narrow to matter for light
+        }
+        (t0 < t1).then_some((t0, t1, n0, n1))
+    }
+
+    /// The bore of a tube as a shape of its own.
+    fn bore(&self) -> Option<Shape> {
+        match *self {
+            Shape::Rod { a, along, long, inner, .. } if inner > 0.0 => {
+                let from = std::array::from_fn(|i| a[i] - along[i]);
+                Some(Shape::Rod { a: from, along, long: long + 2.0, r: inner, inner: 0.0 })
+            }
+            _ => None,
+        }
+    }
+
     fn bounds(&self) -> (P3, P3) {
         match *self {
             Shape::Box { lo, hi } => (lo, hi),
@@ -120,8 +194,31 @@ impl Part {
         Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
     }
 
+    /// Room of a loop of cables and no body.
+    pub fn is_loop(&self) -> bool {
+        self.name.starts_with("Loop ")
+    }
+
     pub fn solid(&self, p: P3) -> bool {
         self.has(p, 0.0)
+    }
+
+    /// Where a ray from o along d first meets this part, nearer than `far`, and the normal there.
+    pub fn first(&self, o: P3, d: P3, far: f64) -> Option<(f64, P3)> {
+        let hull = Shape::Box { lo: self.lo, hi: self.hi };
+        if hull.span(o, d).is_none_or(|(a, b, ..)| b < 1e-6 || a > far) {
+            return None;
+        }
+        let add: Vec<_> = self.add.iter().filter_map(|s| s.span(o, d)).collect();
+        let bores = self.add.iter().filter_map(Shape::bore);
+        let cut: Vec<_> = self.cut.iter().cloned().chain(bores).filter_map(|s| s.span(o, d)).collect();
+        // it begins where a body begins or where a hole ends
+        let ends = add.iter().map(|s| (s.0, s.2)).chain(cut.iter().map(|s| (s.1, s.3)));
+        ends.filter(|(t, _)| {
+            let e = t + 1e-7;
+            *t > 1e-6 && *t < far && add.iter().any(|s| s.0 < e && e < s.1) && !cut.iter().any(|s| s.0 < e && e < s.1)
+        })
+        .min_by(|a, b| a.0.total_cmp(&b.0))
     }
 
     fn has(&self, p: P3, tight: f64) -> bool {
@@ -237,6 +334,8 @@ pub struct Cell {
 }
 
 pub type Places = Vec<f64>; // of each axis
+/// Place of one part, and whether that is where it was drawn.
+pub struct Still(Pose, bool);
 /// Parts that move as one, where they are, the number of their group, whether they moved, and the space they fill.
 type Together<'a> = (Vec<&'a Part>, Pose, usize, bool, (P3, P3));
 
@@ -259,12 +358,23 @@ impl Cell {
             let s = shapes.entry(r["no"].into()).or_default();
             if &r["what"] == "add" { s.0.push(Shape::read(r)) } else { s.1.push(Shape::read(r)) }
         }
-        let parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
+        let mut parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
             .map(|r| {
                 let (add, cut) = shapes.remove(&r["no"]).unwrap_or_else(|| panic!("{} has no shape", &r["name"]));
                 Part::new(&r["name"], &r["group"], add, cut, r.f("kg"))
             })
             .collect();
+        // the room of each loop of cables is a body of the group that carries it. Only what it leads to may enter
+        for r in d.rows_if(&format!("{folder}/data/loops.csv")).iter().flat_map(|t| t.iter()) {
+            let rooms = d.rows(&format!("{folder}/data/loop_rooms.csv"));
+            let add: Vec<Shape> = (rooms.iter())
+                .filter(|q| q["loop"] == r["loop"])
+                .map(|q| Shape::Box { lo: [q.f("x0"), q.f("y0"), q.f("z0")], hi: [q.f("x1"), q.f("y1"), q.f("z1")] })
+                .collect();
+            if !add.is_empty() {
+                parts.push(Part::new(&r["loop"], &r["carried_by"], add, vec![], 0.0));
+            }
+        }
         let axes: Vec<Axis> = (d.rows(&format!("{folder}/data/axes.csv")).iter())
             .map(|r| Axis {
                 name: r["axis"].into(),
@@ -328,6 +438,30 @@ impl Cell {
         (0..self.groups.len()).map(|g| self.pose(g, at)).collect()
     }
 
+    /// The first part that a ray from o along d meets while the axes stand at `at`: how far, which part, and the normal there.
+    pub fn first(&self, at: &[Still], o: P3, d: P3, some: &[usize]) -> Option<(f64, usize, P3)> {
+        let mut best: Option<(f64, usize, P3)> = None;
+        for i in some {
+            let q = &at[*i].0;
+            let far = best.map_or(1e9, |b| b.0);
+            let (o_, d_) = if at[*i].1 { (o, d) } else { (q.back(o), q.back(std::array::from_fn(|k| d[k] + q.t[k]))) };
+            if let Some((t, n)) = self.parts[*i].first(o_, d_, far) {
+                best = Some((t, *i, std::array::from_fn(|k| dot(q.m[k], n))));
+            }
+        }
+        best
+    }
+
+    /// Place of every part while the named axes stand somewhere else than at home.
+    pub fn stand(&self, named: &[(&str, f64)]) -> Vec<Still> {
+        let mut at = self.home();
+        for (name, v) in named {
+            at[self.axis(name)] = *v;
+        }
+        let poses = self.poses(&at);
+        self.parts.iter().map(|p| Still(poses[self.group(&p.group)], poses[self.group(&p.group)] == HOME)).collect()
+    }
+
     /// Speed and acceleration of an axis.
     pub fn pace(&self, name: &str) -> (f64, f64) {
         let a = &self.axes[self.axis(name)];
@@ -371,7 +505,13 @@ impl Cell {
 
 /// Bodies that are meant to share a place, with the reason.
 fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
-    d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect()
+    let mut list: Vec<(String, String)> =
+        d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect();
+    for r in d.rows_if(&c.table("data/loops.csv")).iter().flat_map(|t| t.iter()) {
+        let own = c.parts.iter().filter(|p| p.group == r["group"] && !p.is_loop());
+        list.extend(own.map(|p| (r["loop"].to_string(), p.name.clone())));
+    }
+    list
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
@@ -504,7 +644,8 @@ pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
         }
         i += 1;
     }
-    let mut bad: Vec<String> = c.parts.iter().filter(|p| !seen.contains(&p.name)).map(|p| p.name.clone()).collect();
+    let mut bad: Vec<String> =
+        c.parts.iter().filter(|p| !seen.contains(&p.name) && !p.is_loop()).map(|p| p.name.clone()).collect();
     bad.extend(
         seen.iter().skip(2).filter(|n| !c.parts.iter().any(|p| &p.name == *n)).map(|n| format!("{n} is no part")),
     );

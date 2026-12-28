@@ -29,11 +29,11 @@ no,name,group,make,material,size,kg,usd,note
 28,Work spindle bearing,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 29,Work spindle bearing 2,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 30,Work spindle bearing 3,base,buy,bearing 6010,16x80x80,0.26,4.28,
-31,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,19.08,
+31,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,28.59,
 32,Work pulley,C,buy,pulley GT3 80,20x76x76,0.2,28.81,sold with a bore of 8 mm. Turn it out to 49.9 H7 and glue it to the spindle
 33,Work motor,base,buy,M60F,115x59.6x59.6,0.96,50.5,
-34,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,2,
-35,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,6,"357 mm long, 119 teeth of 3 mm. Drawn as the space between the pulleys"
+34,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,27.25,
+35,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,14.43,"357 mm long, 119 teeth of 3 mm. Drawn as the space between the pulleys"
 36,Z drive block,base,mill,EN AW-6082,54x80x143,0.7343,,
 37,Z motor plate,base,mill,EN AW-6082,8x76x64,0.08,,
 38,Z motor,base,buy,M57,95x56.4x56.4,1.2,31.9,
@@ -50,7 +50,7 @@ no,name,group,make,material,size,kg,usd,note
 49,Z block 4,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
 50,Z nut housing,Z,mill,EN AW-6082,36x52x47,0.176,,
 51,Z nut,Z,buy,nut 1610,46x48x40,0.25,0,
-52,Glass scale,base,buy,glass scale,876x25x34.5,0.8,215,"KA300-770, measures 770 mm, the carriage moves 690"
+52,Glass scale,base,buy,glass scale,876x25x34.5,0.8,148,"KA300-770, measures 770 mm, the carriage moves 690"
 53,Reading head,Z,buy,reading head,82x21x25,0.05,0,
 54,Scale arm,Z,mill,EN AW-6082,82x8x74,0.1311,,
 55,Cross slide,X,mill,S275,199x166x16,4.1491,,
@@ -99,7 +99,7 @@ no,name,group,make,material,size,kg,usd,note
 98,Turret pads,X,buy,bronze pads,4x88x64,0.01,2.4,
 99,Turret disc,Turret,mill,S275,40x120x120,2.0,,84 mm of its middle is relieved behind. The ring outside runs on four pads
 100,Turret shaft,Turret,turn,C45,73.4x20x20,0.181,,
-101,Turret springs,Turret,buy,disc springs 20,7.4x40x40,0.02,26.26,"three of 40 x 20.4 x 1.5, one against the other. Each gives way by 0.2 mm under 800 N, calculated after DIN 2092"
+101,Turret springs,Turret,buy,disc springs 20,7.4x40x40,0.02,9.18,"three of 40 x 20.4 x 1.5, one against the other. Each gives way by 0.2 mm under 800 N, calculated after DIN 2092"
 102,Turret nut,Turret,buy,shaft nut M20,6x28x28,0.03,4.02,
 103,Turret bearing,X,buy,bearing 6004,12x42x42,0.07,1.99,
 104,Turret bearing 2,X,buy,bearing 6004,12x42x42,0.07,1.99,
@@ -123,7 +123,7 @@ no,name,group,make,material,size,kg,usd,note
 122,Rest motor plate,Z,mill,EN AW-6082,60x6x43.5,0.0368,,
 123,Rest motor,Z,buy,M42P,42.4x41x42.4,0.16,10.2,under a cover against coolant
 124,Rest coupling,Z,buy,coupling small,12x11.5x12,0.02,1.6,
-125,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,3,
+125,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,10,
 126,Gauge,Rest,buy,EN AW-6082,13.8x108x28,0.12,795.1,"own body with leaf springs, two small inductive probes. Shows the diameter while the wheel cuts"
 127,Tail plate,Tail,mill,S275,100x310x20,4.867,,
 128,Tail block,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
@@ -140,14 +140,14 @@ no,name,group,make,material,size,kg,usd,note
 139,Tail pulley,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
 140,Tail idler,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
 141,Idler pin,base,turn,C45,8x8x26,0.0103,,shoulder screw M6 in the bed
-142,Tail belt,base,buy,belt GT3 long,1143x1x9,0.06,6,
-143,Tail belt 2,base,buy,belt GT3 long,1143x1x9,0.06,6,
+142,Tail belt,base,buy,belt GT3 long,1143x1x9,0.06,9,
+143,Tail belt 2,base,buy,belt GT3 long,1143x1x9,0.06,9,
 144,Belt clamp,Tail,mill,EN AW-6082,40x17x47.5,0.07,,
 145,Pan,base,sheet,EN AW-5754,1070x222x2,1.2685,,slopes by 2 degrees to the tank
 146,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.3303,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
 147,Pump head,base,buy,pump head,80x70x60,0.6,162,
 148,Pump motor,base,buy,M36P,27x36x36,0.16,25.7,
-149,Coolant filter,base,buy,coolant filter,130x136x300,0.4,40.54,housing of 10 inch with a cartridge of 20 um
+149,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
 150,Filter bracket,base,mill,EN AW-6082,120x48x416,1.182,,"angle 40 x 120 x 8 with a long leg, bent or welded"
 151,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
 152,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,

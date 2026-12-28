@@ -5,11 +5,16 @@ Coil hub,Coil pin,turns on the pin
 Coil pin,Coil cheek,"lies in the bore, a clip at each end"
 Coil pin,Coil cheek 2,"lies in the bore, a clip at each end"
 Strip,Feed roll,pinched
+Light washer,Feed roll,pushed on the shaft
+Light washer 2,Feed roll,pushed on the shaft
+Light disc,Feed roll,pushed on the shaft
 Feed roll,Feed wall,in two bearings
 Press roll,Feed wall,in two bearings in slots
 Feed belt,Feed motor,"two pulleys, clamped on the shafts"
 Cut funnel,Cut table wall,"folded edge, two M3"
-Scrap box,Cut deck,"stands in two rails, pulled out to the west"
+Scrap drawer,Drawer floor,"folded edge, eight rivets"
+Drawer floor,Cut deck,slides on it between the walls of the table
+Drawer front,Front wall,"two magnets hold it shut, a switch in the safety circuit knows it"
 Cut Y coupling,Cut Y motor,clamped on the shaft
 Cut Y bearing,Cut Y bearing block,pressed in
 Cut Y bearing 2,Cut Y bearing block 2,pressed in
@@ -24,6 +29,9 @@ Cut X ball screw,Cut X bearing 2,shoulder and nut
 Cut X block,Cut X rail,runs on it
 Cut X block 2,Cut X rail 2,runs on it
 Cut X nut,Cut X ball screw,runs on it
+Head mirror,Laser head,four M4 into the flange on top of the head
+Collimator,Collimator seat,clamped by its cap
+Laser fibre,Collimator,plug of the maker
 Stacker hub,Stacker motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Stacker slide block,Stacker lift clamp,two M3 from the side
 Stacker slide rail,Stacker slide block,slides in the block
@@ -36,6 +44,8 @@ Corner wall,East wall,folded edge with M3 every 80 mm
 Press side wall,Corner wall,folded edge with M3 every 80 mm
 Door frame,Press side wall,folded edge with M3 every 80 mm
 Roof,East wall,folded edge with M3 every 80 mm
+Deck filler,shelf,two M5 into the shelf panel
+Light hood,East wall,"folded edge, eight M3"
 Door guide,Door frame,M3 every 60 mm
 Door guide 2,Door frame,M3 every 60 mm
 Door leaf,Door guide 2,slides in the guide
@@ -189,6 +199,13 @@ Air pump cradle,Floor plate,on four rubber feet
 Air pump head,Air pump cradle,four M5
 Air pump motor,Air pump head,flange with four M4
 Air tank,Floor plate,two straps
+Safety valve,Air tank,screwed into the tank
+Tank drain,Air tank,at its lowest place
 Air dryer and valves,Floor plate,on a small stand
 Air branch,Air dryer and valves,screwed into its last block
-Riser,shelf,clipped on the edge
+Riser,shelf,three M4 into its rear bar
+Riser 2,shelf,three M4 into its rear bar
+Back channel,shelf,on the upright bands behind the stations
+Smoke duct,shelf,three M4 into its rear bar
+Smoke hose,Smoke duct,clip at both ends
+Smoke hose 2,Filter box,clip at both ends
