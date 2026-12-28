@@ -7,7 +7,7 @@ E-Metrology,waits,replaced,"motor cell, gauge cell","run-out of a motor pack, 0.
 E-Rotary,waits,replaced,motor cell,"field, gap and brake of a motor pack at each pole","resistance, insulation, back voltage, current without load and torque at two speeds of each motor",A weak single pole shows only in the back voltage,P15
 E-Winder,waits,replaced,motor cell,one coil on a carrier,"coils straight into the slots of the stator, 373 motors in 14.3 days",No loose coils any more. No machine and no product of the plan uses one,P14
 H-Datum-fixture,waits,replaced,mill cell,"zero points of the pallet of H-Mill-drill, within 0.02 mm","own pallets against ground lips, and a probe that touches each blank three times",,P18
-H-Finishing,waits,replaced,gauge cell,two edges of a plate of 160 x 120 x 10 mm,"all edges of parts up to 320 x 160 x 60 mm, 0.14 to 0.49 mm wide",,P25
+H-Finishing,waits,replaced,gauge cell,two edges of a plate of 160 x 120 x 10 mm,"edges of parts up to 320 x 160 x 60 mm that a cone reaches from outside. Corners, slots and edges beside steps stay with people",,P25
 H-Mill-drill,waits,replaced,mill cell,travel 84 x 70 x 35 mm,"blanks up to 468 x 236 x 100 mm, 16 cutters","Aims at 0.05 mm. The mill cell is calculated at 0.09 mm on a size of 6 mm, so a person measures bearing seats and pin holes",P18
 N02-D,waits,no user,,"8 of 32 docks, one control rail","24 docks for the 17 machines that still lock a tray, and 7 spare","28 machines locked a tray in the recorded lists of the study, 11 of them wait. With more trays on the way docks come back first",
 N05,waits,replaced,mill cell,one cutter at a time for the spindle of H-Mill-drill,"own disc with 16 places, 17 s for a change",,P18

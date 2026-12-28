@@ -8,7 +8,7 @@ Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tr
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
 """
 
-import bisect, json, math, pathlib, random, sys, collections as C
+import bisect, json, math, pathlib, random, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -19,6 +19,7 @@ STAR, CONE = (0.03, -0.02), (
     -0.04,
     0.05,
 )  # mm along X and Y that ball and cone of the gauge cell stand beside their drawn places
+CLOSES = re.compile('takes (it from|the plate)|jaws close')  # moves of the jaws of the gauge cell onto a part
 HIGH = 0.3  # mm that the ring stands higher over the ball than drawn while nothing presses on it: its stop
 LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05, low=0.12, tilt=0.0004)
 LAG = 0.012  # s that a drive runs behind
@@ -537,8 +538,16 @@ class World:
             off = math.hypot(v - v0 - x, u - u0 - y)
         elif m.moving:
             v1, u1 = s.from_hand('cone', m.planned(m.job, m.k + 1))
+            if 'cuts' in L[m.k]:  # one way of many pieces: the one on which it is just now
+                if not m.run:
+                    return
+                P, i = L[m.k]['way'], min(bisect.bisect(m.run.t, m.run.now), len(m.run.t) - 1)
+                a = [a | dict(zip(P['names'], p)) for p in P['points'][i - 1 : i + 1]]
+                (v0, u0), (v1, u1), a = s.from_hand('cone', a[0]), s.from_hand('cone', a[1]), a[0]
             x, y = s.moved(m.k, v, u, False)
             n = u1 - u0, v0 - v1  # square to the way, away from the part
+            if math.hypot(*n) < 1e-6:
+                return  # a row that goes nowhere
             k = math.copysign(1 / math.hypot(*n), n[0] * (v0 + v1) + n[1] * (u0 + u1))
             off = k * ((v - v0 - x) * n[0] + (u - u0 - y) * n[1])
             s.sides[m.k] = tuple(round(k * q, 3) + 0.0 for q in n), a['Gauge/C']
@@ -733,9 +742,13 @@ class World:
         if n.endswith('thermometer'):
             return s.temp[n.split()[0]]
         if n == 'Grip motor current':
-            L = s.m('Gauge/Grip')
-            G = max((q['to'].get('Gauge/Grip', 0) for q in L.cfg['moves'].get(L.job, ()) if 'way home' not in q['what']), default=0)  # fmt: skip
-            return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Grip') - G - 0.3) * 80
+            m = s.m('Gauge/Grip')
+            L = [(j, q['to']['Gauge/Grip']) for j, q in enumerate(m.cfg['moves'].get(m.job, ())) if CLOSES.search(q['what']) and 'Gauge/Grip' in q['to']]  # fmt: skip
+            if 'part' in s.gone or not L:
+                return 0.0
+            # where the faces of the part are in this grip. Turned over it may be held at a narrower place
+            G = next((z for j, z in reversed(L) if j <= m.k), L[0][1])
+            return max(0.0, s.z('Gauge/Grip') - G - 0.3) * 80
         if n == 'Pad motor current':
             L = s.m('Gauge/Pad')
             G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)

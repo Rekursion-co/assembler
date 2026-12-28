@@ -442,12 +442,12 @@ def by_hand(film, rig):
     return ''
 
 
-def stops(film, n, seed):
-    """Stop, open hatch, power cut or a new start of the program at random moments, then the way back: the same places come afterwards in the same order."""
+def stops(film, n, seed, when=None):
+    """Stop, open hatch, power cut or a new start of the program at random moments, then the way back: the same places come afterwards in the same order. when: (from, to) in s, only there."""
     rng, bad = random.Random(seed), []
     kind = C.Counter()
     for i in range(n):
-        t = rng.uniform(1.0, film.end - 2.0)
+        t = rng.uniform(*rng.choice(when)) if when else rng.uniform(1.0, film.end - 2.0)
         rig = film.before(t)
         while rig.B.now < t:
             rig.tick()

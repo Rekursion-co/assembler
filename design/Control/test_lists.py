@@ -279,6 +279,46 @@ def raised():
     return n, bad
 
 
+def joined(long):
+    """The pieces along an edge go as one way: through every place of the list, beside the real edge in between too, and on again after a stop in the middle."""
+    L = made_up()
+    q = table(L)
+    bad, n, follow = [], 1, cells.Unit.follow
+    at, want, run = {}, [], []
+    for r in [*L, dict(what='', to='')]:
+        old, at = dict(at), at | {k: float(v) for k, v in (x.split('=') for x in r['to'].split(';') if x)}
+        if r['what'] == 'along the edge':
+            run = run or [old]
+            run.append(dict(at))
+        elif run:
+            want.append([[p[k] for k in 'XYZ'] for p in run])
+            run = []
+    M = cells.make(q, 'Gauge', SPEC)['moves']
+    got = [m['way']['points'] if 'way' in m else [m['to']] for m in M if m['what'] == 'cutter: along the edge']
+    if [len(w) if len(w) > 2 else 1 for w in want] != [len(g) for g in got] or max(map(len, got)) < 5:
+        bad.append(f'other ways than in the list: {[len(g) for g in got]}')
+    if any(g != w for g, w in zip(got, want) if len(w) > 2):
+        bad.append('a way does not go through the places of the list')
+    for name, plant in (
+        ('only the end of the way follows the real edge', lambda s, m, i=None: follow(s, m, i) if i is None or i == len(m['way']['points']) - 1 else dict(zip(m['way']['names'], m['way']['points'][i]))),
+        ('each point takes the correction of the first', lambda s, m, i=None: follow(s, m, i) if not i else {k: v + z - y for (k, v), z, y in zip(zip(m['way']['names'], m['way']['points'][i]), follow(s, m, 0).values(), m['way']['points'][0])}),
+    ):  # fmt: skip
+        for k in (1, -1):
+            n += 1
+            cells.Unit.follow = plant
+            try:
+                _, why, *_ = one(dict(wide=0.36 * k, long=0.4 * k))
+            finally:
+                cells.Unit.follow = follow
+            if 'chamfer' not in why:
+                bad.append(f'planted: {name}, {0.36 * k:+} mm wider: {why or "nobody notices"}')
+    film = T.Film('Gauge', SPEC, 1, 0.5)
+    here = lambda rig: 'cuts' in (rig.cell.m['Gauge'].cfg['moves'].get(rig.cell.m['Gauge'].job) or [{}] * 999)[rig.cell.m['Gauge'].k]  # fmt: skip
+    when = [(t, t + 0.5) for t, rig in film.at if rig.cell.m['Gauge'].run and here(rig)]
+    a, more = T.stops(film, 60 if long else 12, 3, when)
+    return n + a, bad + more
+
+
 def sizes():
     """What the cell says about the sizes of the inspection plan: good, bad, or for a person."""
     q, bad, n = table(made_up()), [], 0
@@ -406,7 +446,7 @@ def real(folder, name):
     except ValueError as e:
         return 1, [f'{name}: {e}'], ''
     r = rig.S.L[-1]
-    return 1, [f'{name}: {why}'] if why or r['state'] != 'done' else [], f"{len(rows)} steps, {r['seconds'] / 60:.1f} minutes, depth {deep:.3f}, beside {off:.3f} mm. {r['why']}"  # fmt: skip
+    return 1, [f'{name}: {why}'] if why or r['state'] != 'done' else [], f"{name}, {len(rows)} steps, {r['seconds'] / 60:.1f} minutes, depth {deep:.3f}, beside {off:.3f} mm. {r['why']}"  # fmt: skip
 
 
 def work(job):
@@ -422,7 +462,9 @@ def main():
         L = sorted(p.stem for p in pathlib.Path(args[0]).glob('*.csv') if not p.stem.endswith('.pieces'))
         J = [('real', args[0], n) for n in L[:: max(1, len(L) // 20)]]
     else:
-        J = [('raised',), ('sizes',), ('ways', long, 5), ('refused',), ('queue',)] + [('ways', True, 6)] * long
+        J = [('raised',), ('sizes',), ('joined', long), ('ways', long, 5), ('refused',), ('queue',)] + [
+            ('ways', True, 6)
+        ] * long
     bad, n = [], 0
     with multiprocessing.get_context('spawn').Pool(3) as pool:
         for what, k, b, said, s in pool.imap_unordered(work, J):

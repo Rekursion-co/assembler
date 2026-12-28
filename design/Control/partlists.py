@@ -189,7 +189,25 @@ class Lists(dict):
             raise ValueError('its list does not begin at home, or the arm does not end high up over a tray')
         for no, P in sized.items():
             s.drawn(no, T[no], P)
-        return out
+        return s.joined(out)
+
+    def joined(s, L):
+        """The pieces along an edge as one way. Round a corner there are hundreds of them, and the cone would stop and rub at the end of each."""
+        A, names, out, at = s.q['units']['Gauge'], ['Gauge/X', 'Gauge/Y', 'Gauge/Z'], [], {}
+        for r in L:
+            old, at = [at.get(n, 0.0) for n in names], at | r[3]
+            new = [at.get(n, 0.0) for n in names]
+            if r[2] != 'along the edge' or not r[3].keys() <= set(names):
+                out.append(r)
+                continue
+            if out[-1][2] != r[2] or not out[-1][8]:
+                way = dict(names=names, points=[old], feeds=[], accel=0.9 * min(A[n]['a'] for n in names[:2]), follow=True)  # fmt: skip
+                out.append([*r[:3], {}, *r[4:8], way, r[9]])
+            if math.dist(old, new) > 1e-4:
+                out[-1][8]['points'].append(new)
+                out[-1][8]['feeds'].append(r[9]['feed'])
+            out[-1][3] |= r[3]
+        return [[*r[:8], None, r[9]] if r[8] and len(r[8]['points']) < 3 else r for r in out]
 
     def drawn(s, no, q, P):
         """Do these touches measure this line of the inspection plan? Each keeps the size that they would find on the drawing."""
