@@ -27,8 +27,22 @@ jobs:
           key: rust-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
           restore-keys: rust-
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
-      # the jobs standard and faults run the checks at the same time
+      # the jobs rust-tests, standard and faults run the checks at the same time
       - run: python -B tools/preflight.py --no-checks
+  rust-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: tests-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
+          restore-keys: tests-
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked
   standard:
     runs-on: ubuntu-latest
     timeout-minutes: 20
