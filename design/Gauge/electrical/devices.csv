@@ -37,9 +37,9 @@ Fan drive,drive,,24,3,,,see its motor,no current,no,,inputs/more.csv of the gaug
 Control box,other,,,,,,,,no,Control box,holds the electric parts,,control box,,,,Control box
 Air pump motor,pump,,24,35,1.6,"Air pump motor drive, M5 DIO8 12, M5 DIO8 4","run, out (M5 DIO8 12); turns, in (M5 DIO8 4)",no current,no,Air pump motor,"as M36, with a pump head. Assumption",,M36P,,,,Air pump motor
 Air pump motor drive,drive,,24,3,,,see its motor,no current,no,,inputs/more.csv of the gauge cell counts two of them for cutter and brush,yes,small drive for a motor without brushes,BLD70B,16,similar,control
-Puff valve,valve,,24,1,0.04,M5 DIO8 13,"open, out (M5 DIO8 13)",shut,no,Puff valve,in inputs/more.csv: air bottle and valves,,valve 24 V 5 mm hose,,,,Puff valve
-Cutter air valve,valve,,24,1,0.04,M5 DIO8 14,"open, out (M5 DIO8 14)",shut,no,Cutter air valve,in inputs/more.csv: air bottle and valves,,valve 24 V 5 mm hose,,,,Cutter air valve
-Shake sensor,probe,,5,0.05,0.01,M3 IB 2,"mm/s2, in (M3 IB 2)",,no,Shake sensor,quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet,,acceleration sensor on a board,,,,Shake sensor
+Puff valve,valve,,24,1,0.04,M5 DIO8 13,"open, out (M5 DIO8 13)",shut,no,Puff valve,in inputs/more.csv: air bottle and valves,yes,valve 24 V 5 mm hose,V114-5G,31.29,exact,Puff valve
+Cutter air valve,valve,,24,1,0.04,M5 DIO8 14,"open, out (M5 DIO8 14)",shut,no,Cutter air valve,in inputs/more.csv: air bottle and valves,yes,valve 24 V 5 mm hose,V114-5G,31.29,exact,Cutter air valve
+Shake sensor,probe,,5,0.05,0.01,M3 IB 2,"mm/s2, in (M3 IB 2)",,no,Shake sensor,quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet,yes,acceleration sensor on a board,EVAL-ADXL355Z,46.74,exact,Shake sensor
 Contact board,lock,,24,0.2,0.01,safety controller,see logic.csv and wires.csv,open: no power,yes,Contact board,"six spring contacts. The board in the hatch joins two pairs of them, another two at each hatch: inputs/cell_codes.csv",,contact board,,,,Contact board
 Contact board 2,lock,,24,0.2,0.01,safety controller,see logic.csv and wires.csv,open: no power,yes,Contact board 2,"six spring contacts. The board in the hatch joins two pairs of them, another two at each hatch: inputs/cell_codes.csv",,contact board,,,,Contact board 2
 Contact board 3,lock,,24,0.2,0.01,safety controller,see logic.csv and wires.csv,open: no power,yes,Contact board 3,"six spring contacts. The board in the hatch joins two pairs of them, another two at each hatch: inputs/cell_codes.csv",,contact board,,,,Contact board 3

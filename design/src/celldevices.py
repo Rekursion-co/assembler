@@ -230,6 +230,8 @@ def build(name):
     used_motors = C.Counter(t[3] for t in todo if t[1]['kind'] == 'motor' and t[3])
     for name_, r, part, axis in todo:
         price = prices.get(r.get('item', ''))
+        # a drawn body of a device from cell_added.csv has no price in the parts list, so it still counts here
+        counted = part and 'near' not in r
         d = dict(
             name=name_,
             kind=r['kind'],
@@ -241,11 +243,11 @@ def build(name):
             safety=r['safety'],
             part=part['name'] if part else '',
             note=r.get('why') or r.get('basis', ''),
-            added='' if part else 'yes',
+            added='' if counted else 'yes',
             item=r.get('item') or (part['material'] if part else ''),
-            part_number=price['part_number'] if price and not part else '',
-            usd=price['usd'] if price and not part else '',
-            price_basis=price['basis'] if price and not part else '',
+            part_number=price['part_number'] if price and not counted else '',
+            usd=price['usd'] if price and not counted else '',
+            price_basis=price['basis'] if price and not counted else '',
             near=r.get('near', '') or lock_body(cell, r, name_),
         )
         s = r['signals']
