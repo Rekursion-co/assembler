@@ -16,7 +16,7 @@ Motors,converter 24 V to 12 V,DDR-60G-12,1,pieces,31.94,31.94,similar,design/dat
 Motors,converter 24 V to 5 V,DDR-15G-5,1,pieces,18.76,18.76,similar,design/data/cost_lines.csv,
 Motors,electronic relay 100 V 40 A,D1D40,2,pieces,83.05,166.1,exact,design/data/cost_lines.csv,
 Motors,filter fan 120 mm 24 V,FK5522.024,1,pieces,41.71,41.71,exact,design/data/cost_lines.csv. https://elit.ee/product@FK5522.024.html seen 24 December 2026,
-Motors,inductive sensor PR08-2DP,PR08-2DP,11,pieces,21.87,240.57,exact,design/data/cost_lines.csv,
+Motors,inductive sensor PR08-2DP,PR08-2DP,10,pieces,21.87,218.7,exact,design/data/cost_lines.csv,
 Motors,isolator 2 pole 20 A lockable,CPRSD220,1,pieces,17.00,17.0,exact,"2 poles, 20 A, IP65, red and yellow handle that takes a padlock. GBP 15.99 with 20 % tax. https://www.screwfix.com/p/british-general-cprsd220-20a-2-pole-rotary-isolator-no/866XF read in a search result, seen 28 December 2026",
 Motors,lamp yellow 230 V,763-7952,1,pieces,5.18,5.18,exact,"22 mm, LED, yellow, 230 V AC, IP65. EUR 4.85 without tax. Schneider XB5AVM5 is orange. https://ie.rs-online.com/web/p/products/7637952 read in a search result, seen 28 December 2026",
 Motors,micro switch SS-01GL,SS-01GL,12,pieces,2.18,26.16,exact,design/data/cost_lines.csv,
@@ -48,7 +48,7 @@ Motors,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,60.8,m,0.59,35.89,guess,"0.30 a met
 Motors,cable 1 x 1 mm2,cable 1 x 1 mm2,11.2,m,0.65,7.29,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 0.5 mm2,cable 2 x 0.5 mm2,22.6,m,0.65,14.66,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 4 x 0.25 mm2,cable 4 x 0.25 mm2,5.6,m,0.65,3.65,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,72.0,m,0.66,47.55,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,71.4,m,0.66,47.12,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 0.75 mm2,cable 2 x 0.75 mm2,50.3,m,0.82,41.22,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 0.5 mm2,cable 3 x 0.5 mm2,5.6,m,0.82,4.6,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 5 x 0.34 mm2,cable 5 x 0.34 mm2,6.2,m,0.9,5.54,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
@@ -265,7 +265,7 @@ all four,small computer,item 3256810373303840,1,pieces,254.77,254.77,similar,"""
 all four,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. https://www.masterelectronics.com/en/mean-well/ndr24024-48253671.html seen 28 December 2026,
 all four,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all four,breaker 1P+N,NXB-63 1P+N,22,pieces,5.76,126.72,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
-all four,terminal,"terminal 2.5 mm2, two wires",359,pieces,0.6,215.4,guess,not looked up,
+all four,terminal,"terminal 2.5 mm2, two wires",358,pieces,0.6,214.8,guess,not looked up,
 all four,fuse terminal,terminal for a blade fuse with its fuse,54,pieces,5,270.0,guess,not looked up,
 all four,fuse terminal 230 V,"3046032, UT 4-HESI (5X20)",1,pieces,7.87,7.87,similar,"for a glass fuse 5 x 20 mm, with a slow fuse of 1 A, US$0.50 guessed. The terminal: average of US$7.37 at https://thepartsdirect.com/part/ut4hesi5x20~phoenixcontact read in a search result, seen 29 December 2026",
 all four,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,

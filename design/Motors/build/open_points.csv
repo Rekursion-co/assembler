@@ -55,5 +55,6 @@ M053,3,no straight way in,Press spring switch,1,"cannot move in along x, y or z:
 M054,3,no straight way in,Smoke hose,1,"cannot move in along x, y or z: Smoke duct in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
 M055,3,no straight way in,Smoke hose 2,1,"cannot move in along x, y or z: the line in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
 M056,3,no straight way in,Strip sensor,1,"cannot move in along x, y or z: Strip sensor bar in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M057,3,no straight way in,Wind Z coupling,1,"cannot move in along x, y or z: Wind Z motor and Wind Z ball screw in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M058,3,no straight way in,Wire pull switch,1,"cannot move in along x, y or z: Wind cheek in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M057,3,no straight way in,Wheel ring,1,"cannot move in along x, y or z: Wire wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M058,3,no straight way in,Wheel ring 2,1,"cannot move in along x, y or z: Wire wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M059,3,no straight way in,Wind Z coupling,1,"cannot move in along x, y or z: Wind Z motor and Wind Z ball screw in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

@@ -8,7 +8,7 @@
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.44 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.43 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.83 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
@@ -75,7 +75,6 @@ These signals are not part of the safety circuit. The program reads them before 
 | Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
 | Laser has mains | no beam is asked | 1 while both laser contactors are closed |
 | Suction switch | no cut and no grinding | 1 while the filter fan draws air |
-| Wire pull switch | the winder stops | 1 while the wire behind its brake pulls with more than 1 N |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 

@@ -11,9 +11,9 @@ Grind Z,Grind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0
 Grind C,Grind table,base,turn,0 0 1,5212 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the work piece while it is ground,0.448
 Grind X,Grind tool,Grind head,slide,1 0 0,0 0 0,-0.0,40.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,feeds the wheel,1.058
 Grind spindle,Grind wheel,Grind tool,turn,0 0 1,5212 430 0,-1000000000.0,1000000000.0,0,M36,1080,144000,100000.0,1.0,no,0.9,belt 3 to 1 up,0.08
-Wind Z,Wind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the needle through the slots,2.638
+Wind Z,Wind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the needle through the slots,2.654
 Wind C,Wind table,base,turn,0 0 1,5408 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the stator from slot to slot,0.629
-Wind X,Wind tool,Wind head,slide,1 0 0,0 0 0,-0.0,40.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,moves the needle from the bore into the slot,0.699
+Wind X,Wind tool,Wind head,slide,1 0 0,0 0 0,-0.0,40.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,moves the needle from the bore into the slot,0.715
 Join Z,Join head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,2.0,50,300,1.0,yes,0.9,presses with 0.5 kN,3.818
 Join C,Join table,base,turn,0 0 1,5610 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the motor from screw to screw and sets the half tooth between the rotor halves,0.448
 Join X,Join tool,Join head,slide,1 0 0,0 0 0,-0.0,64.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,"brings pin, driver or glue over the middle",1.749

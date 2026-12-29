@@ -105,6 +105,11 @@ Motors,Coil pin screw,Coil cheek,none,thread,,,,,,,
 Motors,Coil disc*,Coil hub,none,pin,,,,,,,
 Motors,Straightener screw*,Straightener cap*,none,thread,,,,,,,
 Motors,Heater screw*,* hot plate,none,thread,,,,,,,
+Motors,Wheel screw,Wire wheel,none,thread,,,,,,,
+Motors,Wire wheel,Wire brake,none,fit,,,,,,,
+Motors,Arm screw,Wire arm,none,thread,,,,,,,
+Motors,Leaf stop,Wire arm,none,thread,,,,,,,
+Motors,Wire pulley,Wire pulley holder,none,fit,,,,,,,
 Motors,Wind riser,Wind disc,none,pin,,,,,,,
 Motors,Camera,Camera foot,marked,thread,2,M3,,,,,"both nests lie in the picture, then teach the camera"
 Motors,Cell cabinet,Cabinet frame*,marked,nut,4,M6,Cell cabinet,,,"the inside of the cabinet, beside its mounting plate. A sealing washer under each nut","the door of the cabinet opens and shuts by itself, no light through the holes"
