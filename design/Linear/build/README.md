@@ -25,6 +25,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 - Shafts are h6. Seats are H6 for bearings of a screw or spindle, N7 where a bearing is pressed in, G7 where it slides, and H7 for the rest.
 - Slots and holes with less than 0.6 mm of play get +0.1/0, and pins that run in them 0/-0.1. This is an assumption.
 - The torque is the one for steel or aluminium in the lists of the brackets.
+- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../inputs/cell_makers.csv).
 - A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.
 
 ## Still open
@@ -34,5 +35,5 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
-- Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.
+- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.
