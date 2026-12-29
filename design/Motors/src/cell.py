@@ -181,7 +181,7 @@ def cut(c):
         )
         c.screw('M5', 25, ((x0 + x1) / 2, 665, FLOOR), (0, 0, 1), [d, cheek], sink=5)
         c.screw('M5', 25, ((x0 + x1) / 2, 715, FLOOR), (0, 0, 1), [d, cheek], sink=5)
-        c.hold(pin, cheek, 'lies in the bore, Ø16 H8/h9')
+        c.hold(pin, cheek, 'lies in the bore, Ø16 H7/h9')
         if x0 < x:  # one screw to loosen when the coil is empty
             q = c.buy('Coil pin screw', 'base', rod('z', (x0 + x1) / 2, 690, 2, 1198, 1210), 'set screw M4x12')
             c.names[cheek]['cut'].append(rod('z', (x0 + x1) / 2, 690, 2, 1190, 1216))
@@ -1680,7 +1680,7 @@ def wire_way(c, x):
     q = c.buy('Wire pulley', 'base', item='wire pulley', **ring('y', r - 57, up, y))
     pin = c.buy('Wire pulley pin', 'base', rod('y', r - 57, up, 1.5, 185.5, 204.5), 'dowel pin 3x20')
     c.names[fork]['cut'].append(rod('y', r - 57, up, 1.5, 184, 206))
-    c.hold(pin, fork, 'pressed into both cheeks, Ø3 P7/m6')
+    c.hold(pin, fork, 'pressed into both cheeks, Ø3 N7/m6')
     c.hold(q, fork, 'its ball bearing turns on the pin with a little play, Ø3 G7/m6')
     lug = c.add(
         'Wire pulley post',

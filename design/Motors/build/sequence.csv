@@ -483,7 +483,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 482,cell,mount,Wire load cell,load cell FX293X-040B-0010-L,,Load cell seat,,,,,,,,"Load cell seat: lies in its recess, a drop of silicone beside it",above,0.003,
 483,bench,lay down,Wire pulley holder,"drawings.pdf, page 188",,,,,,,,,,,,0.0121,
 484,bench,mount,Wire pulley,wire pulley,,Wire pulley holder,,,,,,,,"Wire pulley holder: its ball bearing turns on the pin with a little play, Ø3 G7/m6",above,0.008,
-485,bench,press in,Wire pulley pin,dowel pin 3x20,,Wire pulley holder,,,,,,,,"Wire pulley holder: pressed into both cheeks, Ø3 P7/m6",the front,0.0011,
+485,bench,press in,Wire pulley pin,dowel pin 3x20,,Wire pulley holder,,,,,,,,"Wire pulley holder: pressed into both cheeks, Ø3 N7/m6",the front,0.0011,
 486,bench,lay down,Wire arm,"drawings.pdf, page 180",,,,,,,,,,,,0.0409,
 487,bench,mount,Wire leaf stiff,"drawings.pdf, page 184",,Wire arm,,,,,,,,,above,0.0058,"only put in place, M3x25 hold it as soon as Leaf clamp and Wire leaf and Leaf spacer is there"
 488,bench,mount,Leaf spacer,"drawings.pdf, page 185",,Wire leaf stiff + Wire arm,,,,,,,,,above,0.0044,"only put in place, M3x25 hold it as soon as Leaf clamp and Wire leaf is there"
@@ -626,7 +626,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 625,cell,mount,Wind tie,"drawings.pdf, page 144",,Wind cheek + Wind cheek 2,4 x M4x25,579 580 581 582,2.4,hex key 3,yes,long arm in the screw,,,the front,0.255,
 626,cell,mount,Grind tie,"drawings.pdf, page 144",,Grind cheek + Grind cheek 2,4 x M4x25,452 453 454 455,2.4,hex key 3,yes,long arm in the screw,,,the front,0.255,
 627,cell,mount,Press tie,"drawings.pdf, page 115",,Press cheek + Press cheek 2,4 x M4x25,350 351 352 353,2.4,hex key 3,yes,long arm in the screw,,,above,0.174,
-628,cell,mount,Coil pin,"drawings.pdf, page 4",,Coil hub + Coil cheek + Coil cheek 2,,,,,,,,"Coil pin: turns on the pin, its bore of 18 leaves 1 mm of play all round; Coil cheek: lies in the bore, Ø16 H8/h9; Coil cheek 2: lies in the bore, Ø16 H8/h9",the right,0.145,
+628,cell,mount,Coil pin,"drawings.pdf, page 4",,Coil hub + Coil cheek + Coil cheek 2,,,,,,,,"Coil pin: turns on the pin, its bore of 18 leaves 1 mm of play all round; Coil cheek: lies in the bore, Ø16 H7/h9; Coil cheek 2: lies in the bore, Ø16 H7/h9",the right,0.145,
 629,cell,mount,Gland nut bar 2,"drawings.pdf, page 90",,East wall + Cable gland + Cable gland 2,2 x M3x16,249 251,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.0237,
 630,cell,mount,Fibre ring,"drawings.pdf, page 86",,East wall,,,,,,,,,the right,0.0184,"only put in place, M3x16 hold it as soon as Ring nut bar is there"
 631,cell,mount,Ring nut bar 2,"drawings.pdf, page 89",,East wall + Fibre ring,1 x M3x16,246,1.2,hex key 2.5,yes,long arm in the screw,,,the left,0.0205,

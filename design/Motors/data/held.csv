@@ -2,9 +2,9 @@ part,by,how
 Cut deck,shelf,"5 M6 into the shelf panel, Frame/light.csv"
 Strip coil,Coil hub,"pushed on the hub, between two discs"
 Coil hub,Coil pin,"turns on the pin, its bore of 18 leaves 1 mm of play all round"
-Coil pin,Coil cheek,"lies in the bore, Ø16 H8/h9"
+Coil pin,Coil cheek,"lies in the bore, Ø16 H7/h9"
 Coil pin screw,Coil cheek,"thread M4, presses on a flat of the pin"
-Coil pin,Coil cheek 2,"lies in the bore, Ø16 H8/h9"
+Coil pin,Coil cheek 2,"lies in the bore, Ø16 H7/h9"
 Disc pin,Coil hub,pressed in
 Disc pin 2,Coil hub,pressed in
 Disc pin 3,Coil hub,pressed in
@@ -247,7 +247,7 @@ Felt spring,Felt disc,"stands on it, pressed from 12 to 8 mm under the cap, 0.12
 Wire load cell,Load cell seat,"lies in its recess, a drop of silicone beside it"
 Arm screw,Wire arm,"thread M4, which has thread lock, turned until the arm lies level on the load cell"
 Leaf stop,Wire arm,"thread M4, which has thread lock, 17 mm below the holder without a wire"
-Wire pulley pin,Wire pulley holder,"pressed into both cheeks, Ø3 P7/m6"
+Wire pulley pin,Wire pulley holder,"pressed into both cheeks, Ø3 N7/m6"
 Wire pulley,Wire pulley holder,"its ball bearing turns on the pin with a little play, Ø3 G7/m6"
 Wire pulley 2,Wire pulley post,"turns on the shank of its M3, which has thread lock"
 Wire eye 4,Wire pulley post,glued into its hole

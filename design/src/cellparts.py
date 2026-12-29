@@ -369,14 +369,16 @@ class Cell:
         best = None
         for m, ro, ri, u, v in s.mates(p, k, c, a, b):
             gap = r - ro if hollow else (ri - r if ri else math.inf)
-            if -0.06 < gap < 2.0 and (best is None or (round(gap, 2), -(v - u)) < best[0]):
-                best = (round(gap, 2), -(v - u)), m, ro if hollow else ri
+            # a bearing decides on its bore, even if a longer spacer sits beside it
+            rank = round(gap, 2), 'bearing' not in m.material, -(v - u)
+            if -0.06 < gap < 2.0 and (best is None or rank < best[0]):
+                best = rank, m, ro if hollow else ri
         if best is None:
             for m, *_ in s.mates(p, k, c, a, b):
                 if hollow and m.bought and any({p.name, m.name} <= set(q.names) for q in s.screws):
                     return 2 * r, ' +0.1/0', f'the collar of {m.name} goes in'
             return 2 * r, '', ''
-        (gap, _), m, ro = best
+        (gap, *_), m, ro = best
         if hollow and 'rivet' in m.material:  # it swells when it is set, the makers want 0.1 mm of air
             return 2 * r, ' +0.1/0', m.name
         how = s.how(p.name, m.name)
@@ -401,7 +403,7 @@ class Cell:
             code = 'G7'
         else:
             code = 'H7'
-        if re.search(r'cast|weld', how):
+        if re.search(r'cast|weld|\bits cone\b', how):  # a cone is drawn in steps, and nobody makes the steps
             code = ''
         return d, code if d <= 180 else '', m.name
 
