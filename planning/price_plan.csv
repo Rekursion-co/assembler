@@ -26,4 +26,4 @@ option,Power module check (E-Conversion),860,147339,docs/options.md
 option,Distribution panel check (E-Distribution),956,147434,docs/options.md
 option,Battery module check (E-Storage),796,147275,docs/options.md
 option,Recovery bench (L-Recovery-bench),904,147383,docs/options.md
-open,Axis cell with its share of the tray lift,5779,152258,decided for the second line. Trials P29 and P30
+open,Axis cell with its share of the tray lift,6249,152728,decided for the second line. Trials P29 and P30
