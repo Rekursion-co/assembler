@@ -131,9 +131,9 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 ## Before anybody builds it
 
 - **Its value rests on assumed minutes.** Time a person who fills ten trays and builds ten axes by hand before anybody orders a part (F160).
-- **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. No safety circuit knows the hatches or the way to the lift (F161). It stands 2 m high, and people reach it only from outside with a ladder.
+- **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. A [safety circuit](electrical/README.md) is drawn now: a stop button, an open hatch, and an open shutter while the door of the lift is not locked cut the power of every motor, the one under test too (F161). None of 201 single faults defeats it in the simulation. Nothing is wired, and a competent person has to sign it. The cell stands 2 m high, and people reach it only from outside with a ladder.
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
-- Drawings, wiring, nests and a control program are missing (F163). Many prices are guesses.
+- Drawings, nests and a control program are missing (F163). Many prices are guesses. The [wiring](electrical/README.md) is planned: 69 devices and 58 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
 
 ## Files
@@ -143,6 +143,7 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 | [inputs/process.csv](inputs/process.csv) | Every assumption about screws, forces, rails and the run-in, with its reason. Change these |
 | [inputs/steps.csv](inputs/steps.csv) and [people.csv](inputs/people.csv) | What the cell takes of each step, and what people need round it |
 | [inputs/](inputs) | Prices, and which parts may touch |
+| [`electrical/`](electrical/README.md) | Devices, wires, terminals, safety circuit, tests before the first start |
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | The moves with six trays |
 | `src/work.py` | The count of steps, the hours of the cell, and 60 plans of the line for each case |
@@ -154,6 +155,9 @@ python design/Axis/src/cell.py                 # parts, screws, axes
 python design/Axis/src/program.py              # moves
 python design/Axis/src/work.py --quick         # the count of steps
 python design/Axis/src/work.py                 # and the plans of the line, a quarter of an hour
+python design/src/cellwires.py                 # wires of this cell and all others
+python evals/cellwiring.py                     # checks them
+python evals/cellsafety.py                     # every single fault of the safety circuit
 cd verify
 cargo run --release -- axis                    # collisions, screws, straightness, run-in, time, price
 cargo run --release -- axis stiff              # how far the tools give, and how they swing

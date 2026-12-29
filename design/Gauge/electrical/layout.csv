@@ -1,27 +1,10 @@
 cabinet,device,kind,x,y,width,height,depth
 Gauge: Control box,KB,relay board 4,15.0,5.0,75,90,60
 Gauge: Control box,M3,input board,95.0,5.0,160,30,120
-Gauge: Control box,X home:1,terminal,95.0,50.0,5.2,45,45
-Gauge: Control box,X home:2,terminal,100.2,50.0,5.2,45,45
-Gauge: Control box,X motor:A+,terminal,105.4,50.0,5.2,45,45
-Gauge: Control box,X motor:A-,terminal,110.6,50.0,5.2,45,45
-Gauge: Control box,X motor:B+,terminal,115.8,50.0,5.2,45,45
-Gauge: Control box,X motor:B-,terminal,121.0,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:0 V,terminal,126.2,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:5 V,terminal,131.4,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:A+,terminal,136.6,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:A-,terminal,141.8,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:B+,terminal,147.0,50.0,5.2,45,45
-Gauge: Control box,X motor encoder:B-,terminal,152.2,50.0,5.2,45,45
-Gauge: Control box,X scale:0 V,terminal,157.4,50.0,5.2,45,45
-Gauge: Control box,X scale:5 V,terminal,162.6,50.0,5.2,45,45
-Gauge: Control box,X scale:A,terminal,167.8,50.0,5.2,45,45
-Gauge: Control box,X scale:B,terminal,173.0,50.0,5.2,45,45
-Gauge: Control box,X scale:Z,terminal,178.2,50.0,5.2,45,45
-Gauge: Control box,X0:1,terminal,183.4,50.0,5.2,45,45
-Gauge: Control box,XB:1,terminal,188.6,50.0,5.2,45,45
-Gauge: Control box,XB:2,terminal,193.8,50.0,5.2,45,45
-Gauge: Control box,Xmodules:1,terminal,199.0,50.0,5.2,45,45
+Gauge: Control box,X0:1,terminal,95.0,50.0,5.2,45,45
+Gauge: Control box,XB:1,terminal,100.2,50.0,5.2,45,45
+Gauge: Control box,XB:2,terminal,105.4,50.0,5.2,45,45
+Gauge: Control box,Xmodules:1,terminal,110.6,50.0,5.2,45,45
 cells cabinet,Gauge U2,D4,574,543.8,39,160,135
 cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
 cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31

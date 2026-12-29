@@ -932,7 +932,7 @@ def readme(cell, G, T, pages, page):
                 '- The torque is the one for steel or aluminium in the lists of the brackets.',
             ]
         ),
-        '- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../inputs/cell_makers.csv).',
+        f"- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv]({'../' * (cell.name.count('/') + 2)}inputs/cell_makers.csv).",
         '- A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.',
         '',
         '## Still open',

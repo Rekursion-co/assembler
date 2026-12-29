@@ -979,14 +979,14 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 978,200,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,277,Hatch lock spacer 2 and Hatch lock shelf
 979,200,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,274,Hatch lock spacer and Hatch lock shelf
 980,200,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,275,Hatch lock spacer and Hatch lock shelf
-981,202,Hatch lock shelf,74,make,5.6,6,8,-z,4.2,8,yes,thread,M5,8,,276,Hatch lock and Hatch lock spacer 2
-982,202,Hatch lock shelf,74,make,5.6,36,8,-z,4.2,8,yes,thread,M5,8,,277,Hatch lock and Hatch lock spacer 2
-983,202,Hatch lock shelf,74,make,149.6,6,8,-z,4.2,8,yes,thread,M5,8,,274,Hatch lock and Hatch lock spacer
-984,202,Hatch lock shelf,74,make,149.6,36,8,-z,4.2,8,yes,thread,M5,8,,275,Hatch lock and Hatch lock spacer
-985,203,Hatch lock spacer,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,274,Hatch lock and Hatch lock shelf
-986,203,Hatch lock spacer,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,275,Hatch lock and Hatch lock shelf
-987,204,Hatch lock spacer 2,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,276,Hatch lock and Hatch lock shelf
-988,204,Hatch lock spacer 2,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,277,Hatch lock and Hatch lock shelf
+981,202,Hatch lock shelf,74,make,5.6,6,10,-z,4.2,10,yes,thread,M5,10,,276,Hatch lock and Hatch lock spacer 2
+982,202,Hatch lock shelf,74,make,5.6,36,10,-z,4.2,10,yes,thread,M5,10,,277,Hatch lock and Hatch lock spacer 2
+983,202,Hatch lock shelf,74,make,149.6,6,10,-z,4.2,10,yes,thread,M5,10,,274,Hatch lock and Hatch lock spacer
+984,202,Hatch lock shelf,74,make,149.6,36,10,-z,4.2,10,yes,thread,M5,10,,275,Hatch lock and Hatch lock spacer
+985,203,Hatch lock spacer,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,274,Hatch lock and Hatch lock shelf
+986,203,Hatch lock spacer,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,275,Hatch lock and Hatch lock shelf
+987,204,Hatch lock spacer 2,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,276,Hatch lock and Hatch lock shelf
+988,204,Hatch lock spacer 2,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,277,Hatch lock and Hatch lock shelf
 989,205,Hatch key bar,76,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,278,Hatch lock key and Hatch
 990,205,Hatch key bar,76,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,279,Hatch lock key and Hatch
 991,205,Hatch key bar,76,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
@@ -1023,14 +1023,14 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1022,214,Hatch lock 2,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,291,Hatch lock spacer 4 and Hatch lock shelf 2
 1023,214,Hatch lock 2,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,288,Hatch lock spacer 3 and Hatch lock shelf 2
 1024,214,Hatch lock 2,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,289,Hatch lock spacer 3 and Hatch lock shelf 2
-1025,216,Hatch lock shelf 2,74,make,5.6,6,8,-z,4.2,8,yes,thread,M5,8,,290,Hatch lock 2 and Hatch lock spacer 4
-1026,216,Hatch lock shelf 2,74,make,5.6,36,8,-z,4.2,8,yes,thread,M5,8,,291,Hatch lock 2 and Hatch lock spacer 4
-1027,216,Hatch lock shelf 2,74,make,149.6,6,8,-z,4.2,8,yes,thread,M5,8,,288,Hatch lock 2 and Hatch lock spacer 3
-1028,216,Hatch lock shelf 2,74,make,149.6,36,8,-z,4.2,8,yes,thread,M5,8,,289,Hatch lock 2 and Hatch lock spacer 3
-1029,217,Hatch lock spacer 3,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,288,Hatch lock 2 and Hatch lock shelf 2
-1030,217,Hatch lock spacer 3,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,289,Hatch lock 2 and Hatch lock shelf 2
-1031,218,Hatch lock spacer 4,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,290,Hatch lock 2 and Hatch lock shelf 2
-1032,218,Hatch lock spacer 4,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,291,Hatch lock 2 and Hatch lock shelf 2
+1025,216,Hatch lock shelf 2,74,make,5.6,6,10,-z,4.2,10,yes,thread,M5,10,,290,Hatch lock 2 and Hatch lock spacer 4
+1026,216,Hatch lock shelf 2,74,make,5.6,36,10,-z,4.2,10,yes,thread,M5,10,,291,Hatch lock 2 and Hatch lock spacer 4
+1027,216,Hatch lock shelf 2,74,make,149.6,6,10,-z,4.2,10,yes,thread,M5,10,,288,Hatch lock 2 and Hatch lock spacer 3
+1028,216,Hatch lock shelf 2,74,make,149.6,36,10,-z,4.2,10,yes,thread,M5,10,,289,Hatch lock 2 and Hatch lock spacer 3
+1029,217,Hatch lock spacer 3,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,288,Hatch lock 2 and Hatch lock shelf 2
+1030,217,Hatch lock spacer 3,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,289,Hatch lock 2 and Hatch lock shelf 2
+1031,218,Hatch lock spacer 4,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,290,Hatch lock 2 and Hatch lock shelf 2
+1032,218,Hatch lock spacer 4,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,291,Hatch lock 2 and Hatch lock shelf 2
 1033,219,Hatch key bar 2,76,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,292,Hatch lock key 2 and Hatch 2
 1034,219,Hatch key bar 2,76,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,293,Hatch lock key 2 and Hatch 2
 1035,219,Hatch key bar 2,76,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 3
@@ -1067,14 +1067,14 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1066,228,Hatch lock 3,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,305,Hatch lock spacer 6 and Hatch lock shelf 3
 1067,228,Hatch lock 3,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,302,Hatch lock spacer 5 and Hatch lock shelf 3
 1068,228,Hatch lock 3,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,303,Hatch lock spacer 5 and Hatch lock shelf 3
-1069,230,Hatch lock shelf 3,74,make,5.6,6,8,-z,4.2,8,yes,thread,M5,8,,304,Hatch lock 3 and Hatch lock spacer 6
-1070,230,Hatch lock shelf 3,74,make,5.6,36,8,-z,4.2,8,yes,thread,M5,8,,305,Hatch lock 3 and Hatch lock spacer 6
-1071,230,Hatch lock shelf 3,74,make,149.6,6,8,-z,4.2,8,yes,thread,M5,8,,302,Hatch lock 3 and Hatch lock spacer 5
-1072,230,Hatch lock shelf 3,74,make,149.6,36,8,-z,4.2,8,yes,thread,M5,8,,303,Hatch lock 3 and Hatch lock spacer 5
-1073,231,Hatch lock spacer 5,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,302,Hatch lock 3 and Hatch lock shelf 3
-1074,231,Hatch lock spacer 5,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,303,Hatch lock 3 and Hatch lock shelf 3
-1075,232,Hatch lock spacer 6,75,make,5,6,9,-z,5.5,9,yes,clearance,,,,304,Hatch lock 3 and Hatch lock shelf 3
-1076,232,Hatch lock spacer 6,75,make,5,36,9,-z,5.5,9,yes,clearance,,,,305,Hatch lock 3 and Hatch lock shelf 3
+1069,230,Hatch lock shelf 3,74,make,5.6,6,10,-z,4.2,10,yes,thread,M5,10,,304,Hatch lock 3 and Hatch lock spacer 6
+1070,230,Hatch lock shelf 3,74,make,5.6,36,10,-z,4.2,10,yes,thread,M5,10,,305,Hatch lock 3 and Hatch lock spacer 6
+1071,230,Hatch lock shelf 3,74,make,149.6,6,10,-z,4.2,10,yes,thread,M5,10,,302,Hatch lock 3 and Hatch lock spacer 5
+1072,230,Hatch lock shelf 3,74,make,149.6,36,10,-z,4.2,10,yes,thread,M5,10,,303,Hatch lock 3 and Hatch lock spacer 5
+1073,231,Hatch lock spacer 5,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,302,Hatch lock 3 and Hatch lock shelf 3
+1074,231,Hatch lock spacer 5,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,303,Hatch lock 3 and Hatch lock shelf 3
+1075,232,Hatch lock spacer 6,75,make,5,6,9.5,-z,5.5,9.5,yes,clearance,,,,304,Hatch lock 3 and Hatch lock shelf 3
+1076,232,Hatch lock spacer 6,75,make,5,36,9.5,-z,5.5,9.5,yes,clearance,,,,305,Hatch lock 3 and Hatch lock shelf 3
 1077,233,Hatch key bar 3,76,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,306,Hatch lock key 3 and Hatch 3
 1078,233,Hatch key bar 3,76,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,307,Hatch lock key 3 and Hatch 3
 1079,233,Hatch key bar 3,76,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 5

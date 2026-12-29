@@ -21,15 +21,23 @@ D = pathlib.Path(__file__).resolve().parents[1] / 'design'
 rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 SHARED = 'Electrical/Cells'
-SETS = {SHARED: CELLS, 'Electrical/AxisCabinet': ('Lift',)}  # folder of what a set of cells shares
+SETS = {SHARED: CELLS, 'Electrical/AxisCabinet': ('Lift', 'Axis')}  # folder of what a set of cells shares
 PORT = {
     'Motors': ('PC4', 1),
     'Mill': ('PC4', 2),
     'Lathe': ('PC4', 3),
     'Gauge': ('PC4', 4),
     'Lift': ('PC5', 1),
+    'Axis': ('PC5', 2),
 }  # computer of a cell and its network port
-NUMBER = {'Motors': 1, 'Mill': 2, 'Lathe': 3, 'Gauge': 4, 'Lift': 6}  # it stands in the names of the contactors
+NUMBER = {
+    'Motors': 1,
+    'Mill': 2,
+    'Lathe': 3,
+    'Gauge': 4,
+    'Lift': 6,
+    'Axis': 7,
+}  # it stands in the names of the contactors
 tree = ast.parse((D / 'src/electrical.py').read_text(encoding='utf-8'))
 AMP = {0.14: 1, 0.22: 1.5} | next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'AMP' for t in n.targets))  # fmt: skip
 RHO = 0.0195  # ohm mm2/m, copper at 50 C
@@ -191,6 +199,11 @@ def check(T):
     shared = {d['name'] for d in T[SHARED]['devices']}
     allw = [(c, w) for c in (*CELLS, SHARED) for w in T[c]['wires']]
     placed = {i['device'] for c in (*CELLS, SHARED) for i in T[c]['layout']}
+    for c in CELLS:  # what stands at its machine is no terminal that somebody buys and mounts
+        far = {d['name'] for d in T[c]['devices']}
+        for k, L in (('terminals', [r['strip'] for r in T[c]['terminals']]), ('layout', [r['device'].rsplit(':', 1)[0].removeprefix(f'{c} ') for r in T[c]['layout'] if r['kind'] in ('terminal', 'fuse terminal')])):  # fmt: skip
+            for n in sorted(far & set(L)):
+                say(c, f'{n} stands in {k}.csv as a row of terminals, and it is no terminal')
     for c in (*CELLS, SHARED):
         own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
         if c == SHARED:
@@ -228,7 +241,7 @@ def check(T):
             for d, t in ((w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])):
                 at[d.removeprefix(c + ' ') if d == f'{c} Stop button' else d].add(t)
         net = Joined([ends(w) for w in T[c]['wires']])
-        back = {net.top((w[e + '_device'], w[e + '_terminal'])) for w in T[c]['wires'] for e in ('from', 'to') if re.fullmatch(r'M\d+', w[e + '_device'])}  # fmt: skip
+        back = {net.top((w[e + '_device'], w[e + '_terminal'])) for w in T[c]['wires'] for e in ('from', 'to') if re.fullmatch(r'M\d+', w[e + '_device']) or re.fullmatch(r'MOTOR \d brake -', w[e + '_terminal'])}  # fmt: skip
         zero = back | {
             net.top(e) for w in T[c]['wires'] for e in ends(w) if e[0] in ('X0', 'X0C') or e[1] in ('-V', 'zero')
         }
@@ -260,6 +273,34 @@ def check(T):
                     say(c, f'{d["name"]} can fall and hangs on our own drive')
                 if f'{d["name"]} brake' not in at:
                     say(c, f'the brake of {d["name"]} has no wire')
+
+        # F161: every motor of 48 V hangs behind the contactors, the one that is only plugged in as well
+        off = {d['name'] for d in T[c]['devices'] if d['kind'] == 'supply' and 'goes off in a stop' in d['signal']}
+        blocks = {w['to_device'] for w in T[c]['wires'] if w['from_device'] in off and w['from_terminal'] == '+V' and w['to_terminal'] == 'bar'}  # fmt: skip
+        for d in T[c]['devices']:
+            if d['kind'] == 'drive' and re.fullmatch(r'U\d+', d['name']) and d['volts'] == '48':
+                feed = {w['from_device'] for w in T[c]['wires'] if w['to_device'] == d['name'] and w['to_terminal'] in ('SUPPLY 3', 'SUPPLY 6', 'VDC', 'DC+')}  # fmt: skip
+                if not feed or not feed <= blocks | off:
+                    say(c, f'{d["name"]} has 48 V that no contactor cuts')
+        for d in T[c]['devices']:
+            if d['kind'] == 'motor' and d['volts'] == '48' and not re.match(r'U\d+[. ]', d['driven_by']):
+                say(c, f'{d["name"]} hangs on no drive of the cell')
+        # one plus for each net: a supply, a converter or a fuse. A second one would feed back, and a stop would not cut it
+        plus = C.defaultdict(set)
+        for w in T[c]['wires']:
+            for d, t in ends(w):
+                if t in ('+V', 'out +') or re.fullmatch(r'F\d', d) and t.isdigit():
+                    plus[net.top((d, t))].add(f'{d} {t}')
+        for v in plus.values():
+            if len(v) > 1:
+                say(c, f'{" and ".join(sorted(v))} feed the same wires')
+        volts = {d['name']: d['volts'] for d in T[c]['devices']}
+        for net_, v in plus.items():
+            a = min(v)
+            gives = {'F1': '24', 'F2': '24', 'F3': '48', '12': '12', '5 ': '5'}.get(a[:2])
+            for n in volts:
+                if gives and volts[n] in ('5', '12', '24') and net.top((n, '+')) == net_ and volts[n] != gives:
+                    say(c, f'{n} takes {volts[n]} V and hangs on {a} with {gives} V')
 
     # fuses and breakers against the wires behind them
     for c in (*CELLS, SHARED):
@@ -537,6 +578,7 @@ def plants():
         ('an end without a name', put(wire('Mill', to_device='XA'), to_terminal='')),
         ('a wire to a device that does not exist', put(wire('Lathe', to_device='X0C?'), to_device='B77')),
         ('a sensor without wires', lose('Motors', lambda w: 'Wire sensor' in (w['from_device'], w['to_device']))),
+        ('24 V on the 12 V of a small actuator', put(wire('Motors', to_device='Stacker lift', from_device='X12', to_terminal=r'\+'), from_device='F1', from_terminal='3')),  # fmt: skip
         ('a valve without zero', lose('Mill', lambda w: w['from_device'] == 'Air vent' and w['from_terminal'] == '-')),
         ('a channel without a wire', lose('Gauge', lambda w: re.fullmatch(r'M\d', w['to_device']) and w['to_terminal'] == '1')),  # fmt: skip
         ('a thin wire behind a large fuse', put(wire('Motors', use='48 V of U1', from_device='F3'), mm2='0.5')),
@@ -615,6 +657,15 @@ def plants_lift():
         ('nobody watches the door of the lift', lambda T: T['Lift'].update(contacts=[r for r in T['Lift']['contacts'] if 'door' not in r['device']])),  # fmt: skip
         ('the solenoid of the door in the cable of its contacts', put('Lift', dict(to_terminal='E1'), cable='WB Axis lift door lock')),  # fmt: skip
         ('more than the plug of the cabinet gives', lambda T: T['Lift']['circuits'][2].update(full_A='9.5')),
+        ('the motor under test has 48 V that a stop leaves on', put('Axis', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='G1', from_terminal='+V')),  # fmt: skip
+        ('the motor under test hangs on no drive', lambda T: next(d for d in T['Axis']['devices'] if d['name'] == 'Tray motor 1').update(driven_by='')),  # fmt: skip
+        ('a torque ring without its wires', lose('Axis', 'Side torque ring')),
+        ('a motor in the list of terminals', lambda T: T['Axis']['terminals'].append(dict(T['Axis']['terminals'][0], strip='X motor', terminal='A+'))),  # fmt: skip
+        ('a switch among the terminals of a box', lambda T: T['Axis']['layout'].append(dict(T['Axis']['layout'][1], device='X home:1', kind='terminal'))),  # fmt: skip
+        ('nobody watches the hatch of the axis cell', lambda T: T['Axis'].update(contacts=[r for r in T['Axis']['contacts'] if 'Hatch' not in r['device']])),  # fmt: skip
+        ('24 V on a small actuator', put('Axis', dict(to_device='Hook actuator', from_device='X12C?', to_terminal=r'\+'), from_device='F1', from_terminal='1')),  # fmt: skip
+        ('the camera at a socket that is taken', put('Axis', dict(to_device='Camera'), from_terminal='USB 1')),
+        ('the axis cell at the port of the lift', put('Axis', dict(from_device='PC5', from_terminal='LAN 2'), from_terminal='LAN 1')),  # fmt: skip
         (
             'the fan of the cabinet is not connected to zero',
             put(S, dict(from_device='axis cabinet fan 1'), to_device='XA'),

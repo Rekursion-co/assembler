@@ -39,3 +39,7 @@ Lift,front,Axis lift door,part,"side of a person who brings a tray"
 Lift,coast_s,0.5,s,"the slide moves with 10 mm/s and stops within 0.2 s at 50 mm/s2, data/axes.csv"
 Lift,run_down_s,1,s,"assumption: the brake shuts in 0.1 s, the supply needs up to 0.5 s until its 24 V are gone, and the thread holds itself. Measure it"
 Lift,wait_s,2,s,twice the run-down
+Axis,front,Hatch,part,"the hatch is 2.3 m above the floor. Who opens it stands on a ladder and has the three buttons beside it"
+Axis,coast_s,2,s,"data/axes.csv: the hook needs 1.5 s from 150 mm/s at 100 mm/s2, and a margin of a third"
+Axis,run_down_s,1,s,"assumption: the table with two full trays holds 0.15 J, its screw stops it within 0.2 s. The three slides stand on threads that hold themselves. The supply needs up to 0.5 s until its 48 V are gone. Measure it"
+Axis,wait_s,2,s,twice the run-down

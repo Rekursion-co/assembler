@@ -813,6 +813,9 @@ def plan(film):
                 T[0],
                 short,
             )
+            much = a.get('apart', R.SIDES) + 0.05
+            back = lambda rig, a=a, much=much: rig.B.d[a['drives'][1]].update(back=much * a['per_mm'])
+            add(f'one of two motors of {short} stays {much:.2f} mm behind', back, T[0], 'sides are')
     # what is missing, broken or open
     at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
     gone = lambda *g: lambda rig: rig.w.gone.update(g)

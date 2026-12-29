@@ -24,7 +24,7 @@ DEAD = re.compile(
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
     r'|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
-    r'|of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
+    r'|bevel gears|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
@@ -57,10 +57,21 @@ OWNER = {  # motors that have another name than their axis
     'Mill': {},
     'Lathe': {'Work motor': 'C', 'Tilt motor': 'B'},
     'Gauge': {'Wrist motor': 'C', 'Turner motor': 'Turn'},
+    'Axis': {
+        'Gripper lift motor': 'Gripper',
+        'Upright lift motor': 'Upright',
+        'Upright motor': 'Upright turn',
+        'Side lift motor': 'Side',
+        'Side motor': 'Side turn',
+        'Probe actuator': 'Probe',
+        'Hook actuator': 'Hook',
+    },
 }
 NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|Water pump', re.I)
 # axes that may run against nothing: they need no home place
-ENDLESS = {'Motors': {'Cut feed', 'Test load', 'Join driver', 'Grind spindle'}, 'Lathe': {'C'}}
+ENDLESS = {'Motors': {'Cut feed', 'Test load', 'Join driver', 'Grind spindle'}, 'Lathe': {'C'}, 'Axis': {'Upright turn', 'Side turn'}}  # fmt: skip
+# motors that a person plugs in, with their encoder, brake and home switch: the axis that is tested
+PLUGGED = re.compile(r'Tray motor \d')
 MODULE = {  # kind of signal: module, first channel, number of channels. The same modules as on the rails of the line, see electrical.py
     'di': (('DIO8', 1, 8), ('RL8', 9, 8)),
     'do': (('DIO8', 9, 8),),
@@ -282,7 +293,7 @@ def build(name):
         s = r['signals']
         if s == 'step':
             u, c, kind = unit[name_]
-            m = part['material'] if part else 'M42P'
+            m = part['material'] if part else r['item'] if r['item'] in STEP else 'M42P'
             made = next(x for x in rd('Motors/data/made.csv') if x['motor'] == STEP[m] and 'usual' in x['source'])
             ax = cell.axes.get(axis)
             d.update(
@@ -298,8 +309,13 @@ def build(name):
             add(**d)
             if name_ != 'Motor under test':  # it is only tried without its encoder
                 add(**{**d, 'name': name_ + ' encoder', 'kind': 'encoder', 'volts': 5, 'watts': 0.3, 'amps': 0.06, 'signal': 'A and B to the drive', 'safe_state': '', 'note': 'inside the motor, in its cable', 'item': 'in the motor', 'part_number': '', 'usd': '', 'price_basis': ''})  # fmt: skip
-            if ax and ax['brake'] == 'yes':
+            if ax and ax['brake'] == 'yes' or PLUGGED.fullmatch(name_):
                 add(**{**d, 'name': name_ + ' brake', 'kind': 'brake', 'volts': 24, 'watts': BRAKE_W, 'amps': BRAKE_W / 24, 'driven_by': f'{u}.{c} {kind} brake', 'signal': 'opens with the enable of the drive, out', 'safe_state': 'shut by a spring without current', 'safety': 'yes', 'note': 'its 24 V goes through both contactors of the cell', 'item': 'in the motor'})  # fmt: skip
+            if PLUGGED.fullmatch(
+                name_
+            ):  # with three wires, so that a sensor without contact works as well as a lever switch
+                add(name=name_.replace('motor', 'home'), kind='home switch', volts=24, watts=0.3, amps=0.013, driven_by=f'{u}.{c} {kind} home', signal='24 V at the home place, in, read by the drive', safety='no', added='yes', near=d['near'], note='belongs to the axis in the tray')  # fmt: skip
+                continue
             last = [t[0] for t in motors if t[3] == axis]
             if ax and axis not in ENDLESS.get(name, ()):
                 turn = ax['kind'] == 'turn' or drawn_home(cell, axis + ' home')

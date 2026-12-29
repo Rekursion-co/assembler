@@ -23,7 +23,7 @@ import cellsets
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'data/cell_small.csv'
-CELLS = cellsets.ALL
+CELLS = cellsets.DRAWN
 HEAD = ('cell', 'item', 'needed', 'unit', 'bought_by', 'bought', 'used_at')
 
 # kind of small thing: the words that ask for it, and what a line for it may be called

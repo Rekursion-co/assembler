@@ -51,7 +51,7 @@ W Blow air switch,Xsensors,Blow air switch,2,0.34,1.5,,1 while cone air or seal 
 W Oil mist unit,Xvalves,Oil mist unit,2,0.5,1.3,,open
 W Filter thermometer,Xsensors,Filter thermometer,2,0.34,1.5,,C
 W Stack light,Xoutputs,Stack light,4,0.5,2.0,,"red, stopped by a fault"
-W state,Xsensors,K25,4,0.5,5.2,,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+W state,Xsensors,K25,4,0.5,5.2,,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 W Air pressure,Xsensors,Air pressure,2,0.34,1.5,,1 above 6 bar on the side of the mill
 W Suction switch,Xsensors,Suction switch,2,0.34,1.4,,1 while air flows through the filter
 W Filter thermostat,Xsensors,Filter thermostat,2,0.34,1.4,,1 while the filter is cooler than 70 C
@@ -76,7 +76,7 @@ WR,XA,Reset button,2,0.5,4.9,,reset
 WPE cell frame,cell frame,PE,1,6,1.6,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.9,,earth
 WPE Cabinet door,Cabinet door,PE,1,6,1.1,,earth
-WPE Cabinet foot,Cabinet foot,PE,1,6,1.0,,earth
+WPE Cabinet foot,Cabinet foot,PE,1,6,1.1,,earth
 WPE Chip bin,Chip bin,PE,1,6,1.2,,earth
 WPE Housing front,Housing front,PE,1,6,1.7,,earth
 WPE Housing left,Housing left,PE,1,6,0.7,,earth

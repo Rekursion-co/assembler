@@ -1,0 +1,18 @@
+module,type,bus,address,channel,direction,kind,device,signal
+M1,LC3,RS485 line 7,1,1,in,br,Upright torque ring,Nm
+M1,LC3,RS485 line 7,1,2,in,br,Side torque ring,Nm
+M2,AO8,RS485 line 7,2,1,out,ao,Probe actuator,"place, 4 to 20 mA"
+M2,AO8,RS485 line 7,2,2,out,ao,Hook actuator,"place, 4 to 20 mA"
+M3,AI8,RS485 line 7,3,1,in,ai,Probe actuator,"place, 4 to 20 mA"
+M3,AI8,RS485 line 7,3,2,in,ai,Hook actuator,"place, 4 to 20 mA"
+M4,IB,RS485 line 7,4,1,in,own,Probe body,"three directions, um"
+M5,USB,USB,5,1,in,usb,Camera,picture
+M6,DIO8,RS485 line 7,6,1,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+M6,DIO8,RS485 line 7,6,2,in,di,Power is on,1 while both contactors of the cell are closed
+M6,DIO8,RS485 line 7,6,3,in,di,Tray sensor 1,1 while a tray lies against the stop of the first place
+M6,DIO8,RS485 line 7,6,4,in,di,Tray sensor 2,1 while a tray lies against the stop of the second place
+M6,DIO8,RS485 line 7,6,5,in,di,Shutter shut switch,1 while the shutter is shut
+M6,DIO8,RS485 line 7,6,6,in,di,Shutter open switch,1 while the shutter is wide open
+M6,DIO8,RS485 line 7,6,9,out,do,Stack light,"red, stopped by a fault"
+M6,DIO8,RS485 line 7,6,10,out,do,Stack light,"yellow, wants a person"
+M6,DIO8,RS485 line 7,6,11,out,do,Stack light,"green, works"

@@ -1,8 +1,8 @@
 wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
-1,mains plug,L,Mains switch,1,W feed,core 1,2.5,2.5,230,4.05,0.07,no,feed of the axis cabinet from a socket of its own
-2,Mains switch,2,XP,L,cabinet,black,2.5,0.8,230,4.05,0.02,no,feed of the axis cabinet from a socket of its own
-3,mains plug,N,Mains switch,3,W feed,core 2,2.5,2.5,230,4.05,0.07,no,feed of the axis cabinet from a socket of its own
-4,Mains switch,4,XP,N,cabinet,light blue,2.5,0.8,230,4.05,0.02,no,feed of the axis cabinet from a socket of its own
+1,mains plug,L,Mains switch,1,W feed,core 1,2.5,2.5,230,7.5,0.13,no,feed of the axis cabinet from a socket of its own
+2,Mains switch,2,XP,L,cabinet,black,2.5,0.8,230,7.5,0.04,no,feed of the axis cabinet from a socket of its own
+3,mains plug,N,Mains switch,3,W feed,core 2,2.5,2.5,230,7.5,0.13,no,feed of the axis cabinet from a socket of its own
+4,Mains switch,4,XP,N,cabinet,light blue,2.5,0.8,230,7.5,0.04,no,feed of the axis cabinet from a socket of its own
 5,mains plug,PE,PEC,main,W feed,green-yellow,2.5,2.5,0,0.0,,no,feed of the axis cabinet from a socket of its own
 6,power PE,bond,PEC,main bond,WPE axis cabinet,green-yellow,10,8.0,0,0.0,,no,earth of the axis cabinet
 7,XP,L,FB00,1,cabinet,black,2.5,0.8,230,0.6,0.0,no,supply G0
@@ -15,9 +15,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 14,axis cabinet door,bolt,PEC,2,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 15,axis cabinet mounting plate,bolt,PEC,3,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 16,axis cabinet housing,bolt,PEC,4,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
-17,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,2.44,0.13,no,24 V of G0
-18,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,2.44,0.13,no,zero of G0
-19,F0,1,X24A,+,cabinet,blue,1.0,0.8,24,0.71,0.09,no,"24 V for safety controller, coils of contactors and relays"
+17,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,3.15,0.16,no,24 V of G0
+18,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,3.15,0.16,no,zero of G0
+19,F0,1,X24A,+,cabinet,blue,1.0,0.8,24,1.42,0.18,no,"24 V for safety controller, coils of contactors and relays"
 20,F0,2,X24B,+,cabinet,blue,1.0,0.8,24,0.43,0.06,no,"24 V for contacts, feedback, solenoids of one cell"
 21,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,1.3,0.17,no,24 V for fans
 22,X24K,+,G12,in +,cabinet,blue,1.0,0.8,24,0.95,0.12,no,supply of G12
@@ -32,11 +32,17 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 31,power SW1,5,PC5,LAN 4,WN axis cabinet,core 1,cable,8.0,5,0.0,,no,network of the house
 32,X24A,+,A10,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
 33,A10,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
-34,A10,13,XA,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
-35,XA,1,Lift Stop button,11,WS Lift,core 1,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain A"
-36,Lift Stop button,12,XA,2,WS Lift,core 2,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain A"
-37,XA,2,A10,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
-38,A10,14,XA,3,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
-39,XA,3,Lift Stop button,21,WS Lift,core 3,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain B"
-40,Lift Stop button,22,XA,4,WS Lift,core 4,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain B"
-41,XA,4,A10,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+34,X24A,+,A11,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A11
+35,A11,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A11
+36,A10,13,XA,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+37,XA,1,Lift Stop button,11,WS Lift,core 1,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain A"
+38,Lift Stop button,12,XA,2,WS Lift,core 2,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain A"
+39,XA,2,Axis Stop button,11,WS Axis,core 1,0.5,3.4,24,0.12,0.14,yes,"stop buttons, chain A"
+40,Axis Stop button,12,XA,3,WS Axis,core 2,0.5,3.4,24,0.12,0.14,yes,"stop buttons, chain A"
+41,XA,3,A10,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+42,A10,14,XA,4,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+43,XA,4,Lift Stop button,21,WS Lift,core 3,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain B"
+44,Lift Stop button,22,XA,5,WS Lift,core 4,0.5,3.5,24,0.12,0.14,yes,"stop buttons, chain B"
+45,XA,5,Axis Stop button,21,WS Axis,core 3,0.5,3.4,24,0.12,0.14,yes,"stop buttons, chain B"
+46,Axis Stop button,22,XA,6,WS Axis,core 4,0.5,3.4,24,0.12,0.14,yes,"stop buttons, chain B"
+47,XA,6,A10,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"

@@ -1,5 +1,5 @@
 module,type,bus,address,channel,direction,kind,device,signal
-M1,DIO8,RS485 line 6,1,1,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M1,DIO8,RS485 line 6,1,1,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 M1,DIO8,RS485 line 6,1,2,in,di,Power is on,1 while both contactors of the cell are closed
 M1,DIO8,RS485 line 6,1,3,in,di,Axis lift tray sensor,1 while the steel pad in the floor of a tray lies above it
 M1,DIO8,RS485 line 6,1,4,in,di,Axis lift gap switch,1 while the catch nut stands far enough below the bronze nut
