@@ -259,8 +259,8 @@ M5,20,5354.0,2774.5,208.0,-1 0 0,5,Store side + Lift nut bracket
 M5,20,5354.0,2805.5,208.0,-1 0 0,5,Store side + Lift nut bracket
 M4,16,5320.0,2774.0,224.0,0 0 -1,0,Lift nut + Lift nut bracket
 M4,16,5320.0,2806.0,224.0,0 0 -1,0,Lift nut + Lift nut bracket
-M5,20,5289.0,2770.0,670.0,0 0 -1,0,Lift motor bracket + Lift bracket rib
-M5,20,5274.0,2782.0,670.0,0 0 -1,0,Lift motor bracket + Lift bracket rib
+M5,30,5289.0,2770.0,670.0,0 0 -1,0,Lift motor bracket + Lift bracket rib
+M5,30,5274.0,2782.0,670.0,0 0 -1,0,Lift motor bracket + Lift bracket rib
 M4,12,5332.0,2823.5,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
 M4,12,5308.0,2823.5,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
 M4,12,5293.0,2802.0,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
@@ -302,8 +302,8 @@ M5,20,5858.0,2774.5,208.0,1 0 0,5,Store side 2 + Lift nut bracket 2
 M5,20,5858.0,2805.5,208.0,1 0 0,5,Store side 2 + Lift nut bracket 2
 M4,16,5892.0,2774.0,224.0,0 0 -1,0,Lift nut 2 + Lift nut bracket 2
 M4,16,5892.0,2806.0,224.0,0 0 -1,0,Lift nut 2 + Lift nut bracket 2
-M5,20,5923.0,2770.0,670.0,0 0 -1,0,Lift motor bracket 2 + Lift bracket rib 2
-M5,20,5938.0,2782.0,670.0,0 0 -1,0,Lift motor bracket 2 + Lift bracket rib 2
+M5,30,5923.0,2770.0,670.0,0 0 -1,0,Lift motor bracket 2 + Lift bracket rib 2
+M5,30,5938.0,2782.0,670.0,0 0 -1,0,Lift motor bracket 2 + Lift bracket rib 2
 M4,12,5880.0,2823.5,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2
 M4,12,5904.0,2823.5,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2
 M4,12,5919.0,2802.0,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2

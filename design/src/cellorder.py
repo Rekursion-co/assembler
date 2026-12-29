@@ -5,7 +5,8 @@ For every screw it is calculated which parts are in the way of a hex key: with t
 and if there is any such order this search finds one. Parts that cannot be parted in the cell come off together and are put together on the bench.
 The straight ways in are looked at along the three axes only. A part that has none may still go in at an angle.
 
-inputs/cell_order.csv has what the search does not see: a part that must go in after another one, or that is put together with it on the bench.
+inputs/cell_order.csv has what the search does not see: a part that must go in after another one, or that is put together with it on the bench. With the rule
+bench the whole cell is put together on a stand beside the line, so nothing of the line is in the way.
 """
 
 import collections as C, fnmatch, math, re, sys
@@ -45,8 +46,8 @@ GROUND = 0
 class Ground:
     """Shelf, floor and frame of the line round the cell."""
 
-    def __init__(s, cell):
-        s.name, s.box = 'the line', [q for q in cell.around]
+    def __init__(s, cell, beside=False):
+        s.name, s.box = 'the line', [] if beside else [q for q in cell.around]
         on = [cell.by[r['part']] for r in cell.held if r['by'] not in cell.by]
         for low in {round(min(p.lo[2] for p in on if p.lo[2] < q.lo[2] + 1), 1) for q in on} if on else ():
             for p in on:
@@ -87,12 +88,17 @@ class Reach:
     """Bit masks: which parts are in the way of each screw, and of each part when it moves out along an axis."""
 
     def __init__(s, cell):
-        s.cell, s.ground = cell, Ground(cell)
+        s.rules = [r for r in cp.rd('inputs/cell_order.csv') if fnmatch.fnmatchcase(cell.name, r['cell'])]
+        s.bench = next((r for r in s.rules if r['rule'] == 'bench'), None)
+        s.cell, s.ground = cell, Ground(cell, bool(s.bench))
         s.P = [s.ground] + cell.parts
         s.no = {p.name: i for i, p in enumerate(s.P)}
         s.lo, s.hi = np.array([p.lo for p in s.P]), np.array([p.hi for p in s.P])
         s.keys()
         s.ways()
+        if s.bench:  # in the end it stands in its place, and no head of a screw may touch the line there
+            s.P[GROUND] = s.ground = Ground(cell)
+            s.lo[GROUND], s.hi[GROUND] = s.ground.lo, s.ground.hi
 
     def near(s, P, tight=0.05):
         a, b = P.min(0), P.max(0)
@@ -414,12 +420,12 @@ def order(cell):
     J += [Joint([i, GROUND], how='', by='') for i in free_parts]
     deep = depth(len(R.P), J)
     kg = [0.0] + [p.listed_kg for p in cell.parts]
-    rules = [r for r in cp.rd('inputs/cell_order.csv') if fnmatch.fnmatchcase(cell.name, r['cell'])]
+    rules = [r for r in R.rules if r['rule'] != 'bench']
     after, bench_too = (
         [(R.no[r['part']], R.no[r['other']]) for r in rules if r['rule'] == k] for k in ('after', 'with')
     )
     if len(after) + len(bench_too) != len(rules):
-        sys.exit('inputs/cell_order.csv: a rule is neither after nor with')
+        sys.exit('inputs/cell_order.csv: a rule is neither after nor with nor bench')
     for j in J:
         j.firm = j.firm or any(a in j.parts and b in j.parts for a, b in bench_too)
     why = {}  # screw that no key reaches: the parts in its way, and what keeps those from coming later

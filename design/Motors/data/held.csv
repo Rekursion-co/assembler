@@ -62,15 +62,17 @@ Drawer floor,Cut deck,slides on it between the walls of the table
 Drawer front,Front wall,"two magnets hold it shut, a switch in the safety circuit knows it"
 Cut Y coupling,Cut Y motor,clamped on the shaft
 Cut Y bearing,Cut Y bearing block,pressed in
+Cut Y ball screw,Cut Y bearing,its shoulder pushes the bearing against the step in the block
 Cut Y bearing 2,Cut Y bearing block 2,pressed in
-Cut Y ball screw,Cut Y bearing 2,shoulder and nut
+Cut Y ball screw,Cut Y bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Cut Y block,Cut Y rail,runs on it
 Cut Y block 2,Cut Y rail 2,runs on it
 Cut Y nut,Cut Y ball screw,runs on it
 Cut X coupling,Cut X motor,clamped on the shaft
 Cut X bearing,Cut X bearing block,pressed in
+Cut X ball screw,Cut X bearing,its shoulder pushes the bearing against the step in the block
 Cut X bearing 2,Cut X bearing block 2,pressed in
-Cut X ball screw,Cut X bearing 2,shoulder and nut
+Cut X ball screw,Cut X bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Cut X block,Cut X rail,runs on it
 Cut X block 2,Cut X rail 2,runs on it
 Cut X nut,Cut X ball screw,runs on it
@@ -113,10 +115,11 @@ Door magnet bar,Door leaf,"epoxy glue: behind the leaf 2 mm are free, no head of
 Press deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Press Z coupling,Press Z motor,clamped on the shaft
 Press Z bearing,Press Z bearing block,pressed in
+Press Z ball screw,Press Z bearing,its shoulder pushes the bearing against the step in the block
 Press Z bearing ring,Press Z bearing block,snaps into its groove
 Press Z bearing 2,Press Z bearing block 2,pressed in
+Press Z ball screw,Press Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Press Z bearing ring 2,Press Z bearing block 2,snaps into its groove
-Press Z ball screw,Press Z bearing 2,shoulder and nut
 Press Z block,Press Z rail,runs on it
 Press Z block 2,Press Z rail,runs on it
 Press Z block 3,Press Z rail 2,runs on it
@@ -171,8 +174,9 @@ Carrier 4,Carrier rack,its cross rod lies in two notches of 4.2 mm
 Grind deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Grind Z coupling,Grind Z motor,clamped on the shaft
 Grind Z bearing,Grind Z bearing block,pressed in
+Grind Z ball screw,Grind Z bearing,its shoulder pushes the bearing against the step in the block
 Grind Z bearing 2,Grind Z bearing block 2,pressed in
-Grind Z ball screw,Grind Z bearing 2,shoulder and nut
+Grind Z ball screw,Grind Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Grind Z block,Grind Z rail,runs on it
 Grind Z block 2,Grind Z rail,runs on it
 Grind Z block 3,Grind Z rail 2,runs on it
@@ -182,21 +186,25 @@ Grind thrust ring,Grind table,lies on the table
 Grind disc,Grind table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Grind X coupling,Grind X motor,clamped on the shaft
 Grind X bearing,Grind X bearing block,pressed in
+Grind X ball screw,Grind X bearing,its shoulder pushes the bearing against the step in the block
 Grind X bearing 2,Grind X bearing block 2,pressed in
-Grind X ball screw,Grind X bearing 2,shoulder and nut
+Grind X ball screw,Grind X bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Grind X block,Grind X rail,runs on it
 Grind X block 2,Grind X rail 2,runs on it
 Grind X nut,Grind X ball screw,runs on it
 Spindle bearing,Spindle housing,pressed in
 Spindle bearing 2,Spindle housing,pressed in
-Quill,Spindle bearing 2,shoulder and nut
+Quill,Spindle bearing,its collar presses on the inner ring from below
+Quill sleeve,Quill,"pushed on it, the nut on top presses it on the bearing"
+Quill nut,Quill,"its thread, turned until the bearings have no play, 0.3 Nm, with thread lock of low strength"
 Grinding wheel,Quill,soldered
 Spindle belt,Spindle motor,pulley clamped on the shaft
 Wind deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Wind Z coupling,Wind Z motor,clamped on the shaft
 Wind Z bearing,Wind Z bearing block,pressed in
+Wind Z ball screw,Wind Z bearing,its shoulder pushes the bearing against the step in the block
 Wind Z bearing 2,Wind Z bearing block 2,pressed in
-Wind Z ball screw,Wind Z bearing 2,shoulder and nut
+Wind Z ball screw,Wind Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Wind Z block,Wind Z rail,runs on it
 Wind Z block 2,Wind Z rail,runs on it
 Wind Z block 3,Wind Z rail 2,runs on it
@@ -206,8 +214,9 @@ Wind thrust ring,Wind table,lies on the table
 Wind disc,Wind table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Wind X coupling,Wind X motor,clamped on the shaft
 Wind X bearing,Wind X bearing block,pressed in
+Wind X ball screw,Wind X bearing,its shoulder pushes the bearing against the step in the block
 Wind X bearing 2,Wind X bearing block 2,pressed in
-Wind X ball screw,Wind X bearing 2,shoulder and nut
+Wind X ball screw,Wind X bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Wind X block,Wind X rail,runs on it
 Wind X block 2,Wind X rail 2,runs on it
 Wind X nut,Wind X ball screw,runs on it
@@ -227,8 +236,9 @@ Wire pull switch,Wind cheek,"stands in Ø8.4 in the cheek, its own two nuts, 13 
 Join deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Join Z coupling,Join Z motor,clamped on the shaft
 Join Z bearing,Join Z bearing block,pressed in
+Join Z ball screw,Join Z bearing,its shoulder pushes the bearing against the step in the block
 Join Z bearing 2,Join Z bearing block 2,pressed in
-Join Z ball screw,Join Z bearing 2,shoulder and nut
+Join Z ball screw,Join Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Join Z block,Join Z rail,runs on it
 Join Z block 2,Join Z rail,runs on it
 Join Z block 3,Join Z rail 2,runs on it
@@ -238,8 +248,9 @@ Join thrust ring,Join table,lies on the table
 Join disc,Join table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Join X coupling,Join X motor,clamped on the shaft
 Join X bearing,Join X bearing block,pressed in
+Join X ball screw,Join X bearing,its shoulder pushes the bearing against the step in the block
 Join X bearing 2,Join X bearing block 2,pressed in
-Join X ball screw,Join X bearing 2,shoulder and nut
+Join X ball screw,Join X bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Join X block,Join X rail,runs on it
 Join X block 2,Join X rail 2,runs on it
 Join X nut,Join X ball screw,runs on it
@@ -295,8 +306,9 @@ Runner pulley,Runner motor,clamped on the shaft
 Runner idler,Runner idler plate,"turns on the shank of its M5, which has thread lock"
 Runner Z coupling,Runner Z motor,clamped on the shaft
 Runner Z bearing,Runner Z bearing block,pressed in
+Runner Z ball screw,Runner Z bearing,its shoulder pushes the bearing against the step in the block
 Runner Z bearing 2,Runner Z bearing block 2,pressed in
-Runner Z ball screw,Runner Z bearing 2,shoulder and nut
+Runner Z ball screw,Runner Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Runner Z block,Runner Z rail,runs on it
 Runner Z block 2,Runner Z rail,runs on it
 Runner Z block 3,Runner Z rail 2,runs on it

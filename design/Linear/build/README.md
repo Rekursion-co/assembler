@@ -13,7 +13,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 3 | [drawings.pdf](drawings.pdf) | 15 sheets for 24 parts, equal parts share one (15 pages) |
 | 4 | [holes.csv](holes.csv) | The 146 holes and bores to make, and 0 that the bought parts must have |
 | 5 | [inspection.csv](inspection.csv) | 34 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 49 steps to put 40 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 49 steps to put 41 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 

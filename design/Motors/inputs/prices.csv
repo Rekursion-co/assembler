@@ -14,11 +14,8 @@ block MGN12H,11.95,0.054,exact,"robotdigg.com, design/inputs/prices.csv"
 block MGN12C,11,0.034,exact,RobotDigg MGN12C US$11 each. https://www.robotdigg.com/product/689 seen 28 December 2026
 block MGN9C,3.6,0.016,exact,"MGN9C US$10.80 each. 2 of the 3 come with the two rail sets, so 1 x 10.80 over 3. https://www.robotdigg.com/product/689 seen 28 December 2026"
 ball screw 1202,46.47,0.3,similar,"JLCMC BPGF-C7-12-2, C7, turned ends and nut, ""from"" price for the shortest length 150 mm; longer ones cost more. Check the static load: 5 kN is much for 2 mm lead. https://jlcmc.com/product/s/B04/BPGF-C7-12/rolled-ball-screw-with-12mm-shaft-diameter-c7-precision-standard-nut seen 28 December 2026"
-ball screw 1204,13,0.3,similar,"RobotDigg 1204 with machined ends and anti-backlash nut: L300 US$13, L400 US$14. Rolled; the turned ends are their standard ends, not our drawing. The nut is in the price. https://www.robotdigg.com/product/614 seen 28 December 2026"
+ball screw 1204,23,0.3,similar,"RobotDigg 1204 with machined ends and anti-backlash nut: L300 US$13, L400 US$14. Rolled; the turned ends are their standard ends, not our drawing. The nut is in the price. https://www.robotdigg.com/product/614 seen 28 December 2026. US$10 more for ends turned to our drawing are an assumption, because the standard ends are too long: ask with the order"
 nut 1204,12,0.13,similar,"one price for this part in every cell. Seen as well: US$2.4, The nut comes with the screw. 10 nuts for 8 screws: 2 extra 1204ABN at US$12 = US$24 over 10. https://www.robotdigg.com/product/219 seen 28 December 2026"
-bearing 7001 B,1.446,0.021,similar,JLCMC 7001AC-P5 US$1.4455. Contact angle AC (25 degree) and not B (40 degree): check the press force. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026
-bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. JLCMC 6001DDU US$0.197. https://www.robotdigg.com/product/428 seen 28 December 2026
-retaining ring 28,0.1,0.002,guess,"DIN 472, 28 x 1.2, for the bore of a bearing 6001 or 7001"
 bearing 608,0.1489,0.012,exact,JLCMC 608ZZ US$0.149. https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover seen 28 December 2026
 crossed roller ring RU42,22.63,0.29,exact,"JLCMC RU42UUCC0P5 US$22.63. https://jlcmc.com/product/b/C15/BR8493/crossed-roller-bearings seen 28 December 2026. Size, holes and mass from THK, RU42: 20 x 70 x 12, 0.29 kg. https://tech.thk.com/en/products/pdf/en_a18_022.pdf seen 28 December 2026"
 needle thrust ring AXK5070,7.563,0.03,exact,"AXK5070 cage GBP 3.54 + two washers AS5070 at GBP 1.19, ex VAT, budget brand. https://www.simplybearings.co.uk/products/axk5070-eu seen 28 December 2026"
@@ -98,3 +95,7 @@ set screw M6x25,0.06,0.004,guess,"ISO 4026, sold in bags. No price seen, assumpt
 nut M6,0.03,0.0025,guess,"ISO 4032, sold in bags. No price seen, assumption"
 felt 5x2x75,0.1,0.0002,guess,"wool felt, black, cut from a sheet 2 mm thick. No price seen, assumption"
 ceramic wire eye,1,0.001,guess,"eyelet of aluminium oxide, bore 2 mm, as in textile machines. No price seen, assumption"
+bearing 6000,1.12,0.019,exact,"FLT 6000 2RS, 4.62 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/80434-lozysko-kulkowe-zwykle-6000-2rs-flt-10x26x8.html seen 28 December 2026"
+bearing 7000 AC,1.09,0.019,similar,"half of the matched pair JLCMC 7000ACDB-P5, US$2.18. Contact angle 25 degrees, 2.4 kN at rest (NSK 7000 A5). https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026"
+retaining ring 26,0.1,0.002,guess,"DIN 472, 26 x 1.2, for the bore of a bearing 6000 or 7000. No price seen, assumption"
+nut M8 x 1 thin,0.15,0.003,guess,"ISO 8675, M8 x 1, 4 mm high, 13 mm across flats. No price seen, assumption"

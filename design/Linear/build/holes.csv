@@ -78,70 +78,70 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 77,11,End block,8,make,5,30,15,+x,16,13,no,bore,,,N7,,End bearing
 78,11,End block,8,make,9,8,0,+z,4.2,19.6,no,thread,M5,18,,20,Base
 79,11,End block,8,make,9,52,0,+z,4.2,19.6,no,thread,M5,18,,21,Base
-80,13,Carriage,9,make,0,11,22,+x,7,2.5,no,bore,,,,,
-81,13,Carriage,9,make,0,33,22,+x,7,2.5,no,bore,,,,,
-82,13,Carriage,9,make,0,22,12,+x,16,21,no,bore,,,,,Nut
-83,13,Carriage,9,make,21,22,12,+x,16,28,no,bore,,,,,Nut
-84,13,Carriage,9,make,49,22,12,+x,16,0.5,no,bore,,,,,Nut
-85,13,Carriage,9,make,49.5,22,12,+x,11.4,20.5,no,bore,,,,,"free for Screw, 1.4 play"
-86,13,Carriage,9,make,10,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud
-87,13,Carriage,9,make,10,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud
-88,13,Carriage,9,make,10,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut, 2 play"
-89,13,Carriage,9,make,20,7,23,+z,4.2,10.5,no,bore,,,,,
-90,13,Carriage,9,make,20,37,23,+z,4.2,10.5,no,bore,,,,,
-91,13,Carriage,9,make,50,7,23,+z,4.2,10.5,no,bore,,,,,
-92,13,Carriage,9,make,50,37,23,+z,4.2,10.5,no,bore,,,,,
-93,13,Carriage,9,make,60,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud 2
-94,13,Carriage,9,make,60,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud 2
-95,13,Carriage,9,make,60,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut 2, 2 play"
-96,14,Nut,10,make,0,8,8,+x,10,29,yes,bore,,,G7,,Screw
-97,16,Wheel,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing
-98,16,Wheel,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing
-99,16,Wheel,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing
-100,16,Wheel,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing
-101,16,Wheel,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing
-102,16,Wheel,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer, 2 play"
-103,16,Wheel,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
-104,16,Wheel,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
-105,16,Wheel,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
-106,16,Wheel,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
-107,16,Wheel,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 2
-108,19,Spacer,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Stud
-109,21,Wheel 2,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 3
-110,21,Wheel 2,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
-111,21,Wheel 2,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
-112,21,Wheel 2,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
-113,21,Wheel 2,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
-114,21,Wheel 2,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 2, 2 play"
-115,21,Wheel 2,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
-116,21,Wheel 2,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
-117,21,Wheel 2,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
-118,21,Wheel 2,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
-119,21,Wheel 2,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 4
-120,24,Spacer 2,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud
-121,25,Stud nut,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud
-122,27,Wheel 3,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 5
-123,27,Wheel 3,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
-124,27,Wheel 3,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
-125,27,Wheel 3,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
-126,27,Wheel 3,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
-127,27,Wheel 3,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 3, 2 play"
-128,27,Wheel 3,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
-129,27,Wheel 3,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
-130,27,Wheel 3,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
-131,27,Wheel 3,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
-132,27,Wheel 3,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 6
-133,30,Spacer 3,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Stud 2
-134,32,Wheel 4,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 7
-135,32,Wheel 4,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
-136,32,Wheel 4,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
-137,32,Wheel 4,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
-138,32,Wheel 4,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
-139,32,Wheel 4,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 4, 2 play"
-140,32,Wheel 4,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
-141,32,Wheel 4,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
-142,32,Wheel 4,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
-143,32,Wheel 4,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
-144,32,Wheel 4,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 8
-145,35,Spacer 4,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud 2
-146,36,Stud nut 2,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud 2
+80,14,Carriage,9,make,0,11,22,+x,7,2.5,no,bore,,,,,
+81,14,Carriage,9,make,0,33,22,+x,7,2.5,no,bore,,,,,
+82,14,Carriage,9,make,0,22,12,+x,16,21,no,bore,,,,,Nut
+83,14,Carriage,9,make,21,22,12,+x,16,28,no,bore,,,,,Nut
+84,14,Carriage,9,make,49,22,12,+x,16,0.5,no,bore,,,,,Nut
+85,14,Carriage,9,make,49.5,22,12,+x,11.4,20.5,no,bore,,,,,"free for Screw, 1.4 play"
+86,14,Carriage,9,make,10,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud
+87,14,Carriage,9,make,10,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud
+88,14,Carriage,9,make,10,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut, 2 play"
+89,14,Carriage,9,make,20,7,23,+z,4.2,10.5,no,bore,,,,,
+90,14,Carriage,9,make,20,37,23,+z,4.2,10.5,no,bore,,,,,
+91,14,Carriage,9,make,50,7,23,+z,4.2,10.5,no,bore,,,,,
+92,14,Carriage,9,make,50,37,23,+z,4.2,10.5,no,bore,,,,,
+93,14,Carriage,9,make,60,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud 2
+94,14,Carriage,9,make,60,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud 2
+95,14,Carriage,9,make,60,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut 2, 2 play"
+96,15,Nut,10,make,0,8,8,+x,10,29,yes,bore,,,G7,,Screw
+97,17,Wheel,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing
+98,17,Wheel,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing
+99,17,Wheel,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing
+100,17,Wheel,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing
+101,17,Wheel,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing
+102,17,Wheel,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer, 2 play"
+103,17,Wheel,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
+104,17,Wheel,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
+105,17,Wheel,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
+106,17,Wheel,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 2
+107,17,Wheel,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 2
+108,20,Spacer,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Stud
+109,22,Wheel 2,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 3
+110,22,Wheel 2,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
+111,22,Wheel 2,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
+112,22,Wheel 2,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
+113,22,Wheel 2,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 3
+114,22,Wheel 2,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 2, 2 play"
+115,22,Wheel 2,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
+116,22,Wheel 2,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
+117,22,Wheel 2,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
+118,22,Wheel 2,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
+119,22,Wheel 2,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 4
+120,25,Spacer 2,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud
+121,26,Stud nut,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud
+122,28,Wheel 3,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 5
+123,28,Wheel 3,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
+124,28,Wheel 3,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
+125,28,Wheel 3,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
+126,28,Wheel 3,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
+127,28,Wheel 3,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 3, 2 play"
+128,28,Wheel 3,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
+129,28,Wheel 3,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
+130,28,Wheel 3,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
+131,28,Wheel 3,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 6
+132,28,Wheel 3,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 6
+133,31,Spacer 3,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Stud 2
+134,33,Wheel 4,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 7
+135,33,Wheel 4,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
+136,33,Wheel 4,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
+137,33,Wheel 4,12,make,9.5,9.5,2.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
+138,33,Wheel 4,12,make,9.5,9.5,3.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 7
+139,33,Wheel 4,12,make,9.5,9.5,3.9,+z,10,2,no,bore,,,,,"free for Spacer 4, 2 play"
+140,33,Wheel 4,12,make,9.5,9.5,5.9,+z,10,0.5,no,bore,,,,,
+141,33,Wheel 4,12,make,9.5,9.5,6.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
+142,33,Wheel 4,12,make,9.5,9.5,6.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
+143,33,Wheel 4,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
+144,33,Wheel 4,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 8
+145,36,Spacer 4,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud 2
+146,37,Stud nut 2,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud 2

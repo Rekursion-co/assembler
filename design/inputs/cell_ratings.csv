@@ -1,0 +1,8 @@
+bearing,static_N,dynamic_N,at_rest,turning,source
+bearing 6000,1970,4550,0.5,1.4,"NSK 6000: https://uk.rs-online.com/web/p/ball-bearings/4090007 seen 29 December 2026. NSK itself gives 5,050 N today"
+bearing 6001,2370,5100,0.5,1.4,"NSK 6001, usual value of the catalogues. No page read, assumption"
+bearing 7000,2410,6500,0.38,0.87,"NSK 7000 A5, 25 degrees, table read on 29 December 2026"
+bearing 7001,2370,5050,0.38,0.87,"5,050 N: NTN 7001, 30 degrees, https://bearingfinder.ntnamericas.com read in a search result. At rest: as the 6001 of the same size, assumption on the safe side"
+bearing 685,281,790,0.5,1.4,"NSK 685: https://www.oss.nsk.com/685mc5-apn.html read in a search result, seen 29 December 2026"
+bearing 688,710,1610,0.5,1.4,"at rest: Schaeffler, as in Motors/inputs/prices.csv. In motion: usual value of the catalogues, assumption"
+bearing 696,670,1730,0.5,1.4,"NSK 696, https://www.oss.nsk.com/696mc5-apn.html and Misumi, read in a search result, seen 29 December 2026"

@@ -50,6 +50,7 @@ SETTER = -271.0  # tool setter, from the middle of the pallet
 END = 336.0  # block at the far end of the X screw, from the middle of the pallet
 FAR = 240.0  # last place of the spindle along the beam, the same
 BOLTS = 13  # screws in each X rail
+NUT = 'its thread, turned with a socket with four teeth, thread lock of low strength, '
 LONGER = 1.0  # beam of another machine that uses this head, over the beam of the cell
 X = [(-1, 0, 0), (1, 0, 0)]
 Y = [(0, -1, 0), (0, 1, 0)]
@@ -140,27 +141,38 @@ def x_axis(c, beam):
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (e - 24, y + a, z + d), (-1, 0, 0), [k, mo], sink=5)
-    q = c.buy('X coupling', g, rod('x', y, z, 12.5, e - 22, e + 2, 6.05), 'coupling')
+    q = c.buy('X coupling', g, rod('x', y, z, 12.5, e - 24.5, e - 0.5, 5.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
     f = XP + END  # end block, right of the last place of the carriage
     s = c.buy(
         'X screw',
         g,
-        [rod('x', y, z, 6, e - 12, e + 20.5), rod('x', y, z, 8, e + 20.5, f), rod('x', y, z, 6, f, f + 13)],
+        [
+            rod('x', y, z, 5, e - 12, e + 0.5),
+            rod('x', y, z, 6, e + 0.5, e + 20.5),
+            rod('x', y, z, 8, e + 20.5, f + 3),
+            rod('x', y, z, 6, f + 3, f + 13),
+        ],
         'ball screw 1610',
         kg=1.25 * LONGER,
+        note=kit.ENDS,
     )
     for x0 in (e + 4.5, e + 12.5):
         p = c.buy('X bearing', g, rod('x', y, z, 14, x0, x0 + 8, 6), 'bearing 7001 pair')
         c.hold(p, b, 'pressed in')
-        c.hold(s, p, 'shoulder and nut')
+        c.hold(s, p, 'between its shoulder and the nut')
+    n = c.buy('X nut ring', g, rod('x', y, z, 11, e + 0.5, e + 4.5, 6), 'shaft nut M12 x 1')
+    c.hold(n, s, NUT + '9 Nm')
     c.cover('X bearing cover', g, 'x', e + 21, 1, (y, z), (18, 20.5, 20, 20), b)
     e = c.add('X end block', g, [box(f, f + 14, y - 18, FACE, z - 22, z + 22), box(f, f + 14, FACE - 9, FACE, z - 48, z + 48)], 'mill', AL,
               cut=[rod('x', y, z, 14, f - 1, f + 12), rod('x', y, z, 12, f - 1, f + 15)])  # fmt: skip
     for k in (-1, 1):
         c.screw('M5', 16, (f + 7, FACE - 9, z + 42 * k), (0, 1, 0), [e, beam])
     p = c.buy('X end bearing', g, rod('x', y, z, 14, f + 3, f + 11, 6), 'bearing 6001')
-    c.hold(p, e, 'pressed in')
+    c.hold(p, e, 'slides in its bore when the screw gets warm')
+    c.hold(s, p, 'between its shoulder and a ring')
+    q = c.buy('X end ring', g, rod('x', y, z, 8, f + 11, f + 12, 6), 'retaining ring 12')
+    c.hold(q, s, 'snaps into its groove')
     # carriage: a thick steel plate that stands in front of the beam
     f0, f1 = FACE - 55, FACE - 30
     body = [box(XS - 94, XS + 94, f0, f1, 420, 770), box(XS - 50, XS + 50, f0, f1, 770, 806)]
@@ -245,20 +257,50 @@ def z_axis(c, car, top):
                     c.screw('M4', 20, (XS + a + i, back - 20, z + j), (0, 1, 0), [s, b], sink=4.5)
             c.hold(b, r, 'runs on it')
     y = f0 - 14
-    sc = c.buy('Z screw', m, [rod('z', XS, y, 6, 512, 755), rod('z', XS, y, 5, 755, 788)], 'ball screw 1204', kg=0.2)
+    sc = c.buy(
+        'Z screw',
+        m,
+        [rod('z', XS, y, 6, 512, 755), rod('z', XS, y, 5, 755, 793)],
+        'ball screw 1204',
+        kg=0.2,
+        note=kit.ENDS,
+    )
     h = c.add(
         'Z bearing housing',
         m,
-        box(XS - 16.5, XS + 16.5, back + 0.5, f0, 771, 806),
+        box(XS - 16.5, XS + 16.5, back + 0.5, f0, 768.5, 806),
         'mill',
         AL,
-        cut=[rod('z', XS, y, 13, 770, 789), rod('z', XS, y, 6.5, 788, 807)],
+        cut=[
+            rod('z', XS, y, 13, 768, 788),
+            rod('z', XS, y, 13.6, 770.7, 772),
+            rod('z', XS, y, 9.5, 787, 793.5),
+            rod('z', XS, y, 6.5, 793, 807),
+        ],
+        note='the screw is put together with its bearings and its nut first, and pushed in from below',
     )
     for a in (-11.5, 11.5):
         c.screw('M5', 40, (XS + a, f0 + 25, 797), (0, -1, 0), [car, h], sink=5)
     p = c.buy('Z bearing', m, rod('z', XS, y, 13, 772, 788, 5), 'bearing 7000 pair')
     c.hold(p, h, 'pressed in')
-    c.hold(sc, p, 'shoulder and nut')
+    c.hold(sc, p, 'between its shoulder and the nut')
+    q = c.buy('Z bearing ring', m, rod('z', XS, y, 13.5, 770.7, 771.9, 10.6), 'retaining ring 26')
+    c.hold(q, h, 'snaps into its groove, the slide hangs on it')
+    for a, e in ((755, 757), (768, 772)):  # below and above the pulley
+        c.sleeve(
+            'Z sleeve',
+            m,
+            'z',
+            (XS, y),
+            5.05,
+            7,
+            a,
+            e,
+            sc,
+            'pushed on it, the nut presses pulley and rings on the shoulder',
+        )
+    q = c.buy('Z nut ring', m, rod('z', XS, y, 9, 788, 792, 5), 'shaft nut M10 x 0.75')
+    c.hold(q, sc, NUT + '6 Nm')
     nz = NOSE + 165
     h = c.add(
         'Z nut bracket',
@@ -325,8 +367,8 @@ def spindle(c, g):
         return rod('z', XS, YS, outer, NOSE + z0, NOSE + z1, inner)
 
     body = c.add('Spindle', g, r(40, 0, 300), 'mill', 'C45',
-                 cut=[r(36, -1, 5.5), r(31, 5.4, 65), r(28.5, 64.9, 66), r(34.5, 65.9, 216), r(36, 215.9, 285), r(37.5, 284.9, 301), box(XS - 12, XS + 12, YS - 41, YS - 34, NOSE + 92, NOSE + 135)],
-                 note='housing, bearing seats ground in one clamping. A shoulder of 1 mm at z 65 holds the outer rings of the front bearings against the nut')  # fmt: skip
+                 cut=[r(36, -1, 5.5), r(31, 5.4, 59), r(28.5, 58.9, 66), r(34.5, 65.9, 216), r(36, 215.9, 285), r(37.5, 284.9, 301), box(XS - 12, XS + 12, YS - 41, YS - 34, NOSE + 92, NOSE + 135)],
+                 note='housing, bearing seats ground in one clamping. Its shoulder behind the front bearings presses their outer rings against the nut')  # fmt: skip
     nut = c.add(
         'Spindle nut',
         g,
@@ -338,15 +380,33 @@ def spindle(c, g):
     c.hold(nut, body, 'thread M72 x 1.5, glued with thread lock of middle strength')
     shaft = c.add('Spindle shaft', g, [r(float(q['outer']) / 2, float(q['from']), float(q['to']), 3.5) for q in table('inputs/spindle_shaft.csv')],
                   'buy', 'C45', item='spindle shaft', cut=[r(10.5, -1, 34), r(4.0, 33.9, 65)], note='turns. Hardened, ground to a drawing with its cone ISO 20')  # fmt: skip
-    for i, z in enumerate((5.5, 20, 51)):
+    for i, z in enumerate((5.5, 20, 45)):
         b = c.buy('Spindle bearing', g, r(31, z, z + 14, 17.5), 'bearing 7007 hybrid')
         c.hold(b, body, 'pressed in')
-        c.hold(shaft, b, 'shoulder and nut')
+        c.hold(shaft, b, 'between its nose and the nut behind the third one')
     for n, r0, r1 in (('inner', 17.6, 20), ('outer', 28.5, 31)):
-        q = c.add(f'Spindle spacer {n}', g, r(r1, 34, 51, r0), 'mill', 'C45', note='both ground to one length')
+        q = c.add(f'Spindle spacer {n}', g, r(r1, 34, 45, r0), 'mill', 'C45', note='both ground to one length')
         c.hold(q, b, 'between the bearings')
     ring = c.add('Spindle spacer front', g, r(31, 19.5, 20, 28.5), 'sheet', ST)
-    c.hold(ring, b, 'between the bearings')
+    c.hold(ring, 'Spindle bearing', 'between the first two bearings')
+    ring = c.add(
+        'Spindle spacer front inner',
+        g,
+        r(20, 19.5, 20, 17.6),
+        'sheet',
+        ST,
+        note='from the same sheet as the one outside, so both are equally thick',
+    )
+    c.hold(ring, 'Spindle bearing', 'between the first two bearings')
+    ring = c.add(
+        'Spindle shaft nut',
+        g,
+        r(24, 59, 65, 17.5),
+        'turn',
+        'C45',
+        note='thread M35 x 1.5 and the face in front cut in one clamping, face true within 0.005. Four holes of 4 mm behind for the key',
+    )
+    c.hold(ring, shaft, 'thread M35 x 1.5, 25 Nm, glued with thread lock of middle strength')
     sleeve = c.add(
         'Water sleeve',
         g,
@@ -367,6 +427,16 @@ def spindle(c, g):
     for z in (139, 149.2):
         b = c.buy('Spindle rear bearing', g, r(17.4, z, z + 10, 8.5), 'bearing 7003 hybrid')
         c.hold(b, back, 'slides in it, pushed by a wave spring')
+        c.hold(shaft, b, 'the disc springs press it on its shoulder')
+    ring = c.add(
+        'Spindle spring ring',
+        g,
+        r(10.5, 159.2, 160.2, 7.05),
+        'turn',
+        'C45',
+        note='hardened. It leads the force of the disc springs into the inner rings, the end of the seat stays 0.1 mm below it',
+    )
+    c.hold(ring, shaft, 'pushed on it')
     eye = c.add('Spindle sensor', g, box(XS - 6, XS + 6, YS - 16, YS - 11.5, NOSE + 132, NOSE + 138), 'buy', 'GPO-3', item='angle sensor', note='reads a magnet ring on the shaft')  # fmt: skip
     c.hold(eye, back, 'glued in a pocket')
     spring = c.buy('Disc springs', g, r(14, 160.2, 203.2, 7.1), 'disc springs')
@@ -423,26 +493,37 @@ def y_axis(c, bed):
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (XP + a, 2244, z + d), (0, -1, 0), [k, mo], sink=5)
-    q = c.buy('Y coupling', g, rod('y', XP, z, 12.5, 2246, 2270, 6.05), 'coupling')
+    q = c.buy('Y coupling', g, rod('y', XP, z, 12.5, 2243.5, 2267.5, 5.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
     s = c.buy(
         'Y screw',
         g,
-        [rod('y', XP, z, 6, 2256, 2288.5), rod('y', XP, z, 8, 2288.5, 2674), rod('y', XP, z, 6, 2674, 2686)],
+        [
+            rod('y', XP, z, 5, 2256, 2268.5),
+            rod('y', XP, z, 6, 2268.5, 2288.5),
+            rod('y', XP, z, 8, 2288.5, 2676),
+            rod('y', XP, z, 6, 2676, 2686),
+        ],
         'ball screw 1610',
         kg=0.62,
+        note=kit.ENDS,
     )
     for y0 in (2272.5, 2280.5):
         p = c.buy('Y bearing', g, rod('y', XP, z, 14, y0, y0 + 8, 6), 'bearing 7001 pair')
         c.hold(p, b, 'pressed in')
-        c.hold(s, p, 'shoulder and nut')
+        c.hold(s, p, 'between its shoulder and the nut')
+    n = c.buy('Y nut ring', g, rod('y', XP, z, 11, 2268.5, 2272.5, 6), 'shaft nut M12 x 1')
+    c.hold(n, s, NUT + '9 Nm')
     c.cover('Y bearing cover', g, 'y', 2289, 1, (XP, z), (20, 20, 20, 20), b)
     e = c.add('Y end block', g, [box(XP - 22, XP + 22, 2672, 2688, 118, 172), box(XP - 47, XP + 47, 2672, 2688, 118, 129)], 'mill', AL,
               cut=[rod('y', XP, z, 14, 2671, 2685), rod('y', XP, z, 12, 2671, 2689)])  # fmt: skip
     for a in (-40, 40):
         c.screw('M5', 16, (XP + a, 2680, 129), (0, 0, -1), [e, 'Y drive seat'], sink=3)
     p = c.buy('Y end bearing', g, rod('y', XP, z, 14, 2676, 2684, 6), 'bearing 6001')
-    c.hold(p, e, 'pressed in')
+    c.hold(p, e, 'slides in its bore when the screw gets warm')
+    c.hold(s, p, 'between its shoulder and a ring')
+    q = c.buy('Y end ring', g, rod('y', XP, z, 8, 2684, 2685, 6), 'retaining ring 12')
+    c.hold(q, s, 'snaps into its groove')
     # table
     t = c.add('Table plate', m, box(XP - 250, XP + 250, YT - 110, YT + 110, 180, 205), 'mill', AL)
     for i, x in enumerate((XP - RAIL, XP + RAIL)):
@@ -540,8 +621,8 @@ def y_axis(c, bed):
     wheel = c.buy('Arm worm wheel', m, rod('z', px, py, 22, 218, 230, 8), 'worm set 40:1')
     sh = c.add('Arm shaft', m, rod('z', px, py, 8, 186, 276), 'turn', 'C45')
     c.names[t]['cut'].append(rod('z', px, py, 11, 184, 206))
-    lb = c.buy('Arm lower bearing', m, rod('z', px, py, 11, 185, 199, 8), 'bearing 688 pair')
-    c.hold(lb, t, 'pressed in')
+    lb = c.buy('Arm lower bearing', m, rod('z', px, py, 11, 187, 199, 8), 'needle bearing HK1612')
+    c.hold(lb, t, 'pressed in with retaining compound')
     c.hold(sh, lb, 'runs in it')
     c.hold(wheel, sh, 'key 5 x 5 x 12 DIN 6885 and retaining compound')
     br = c.add('Arm bridge', m, [box(px - 34, px + 34, py - 62, py + 40, 246, 260), box(px - 34, px + 34, py + 26, py + 40, 205, 246), box(px - 34, px + 34, py - 62, py - 50, 205, 246)],
@@ -549,8 +630,25 @@ def y_axis(c, bed):
     for a in (-26, 26):
         for d in (33, -56):
             c.screw('M5', 40, (px + a, py + d, 180), (0, 0, 1), [t, br], sink=0)
-    ub = c.buy('Arm upper bearing', m, rod('z', px, py, 11, 247, 260, 8), 'bearing 688 pair')
-    c.hold(ub, br, 'pressed in')
+    ub = c.buy('Arm upper bearing', m, rod('z', px, py, 11, 248, 260, 8), 'needle bearing HK1612')
+    c.hold(ub, br, 'pressed in with retaining compound')
+    for a, e in (
+        (205, 218),
+        (230, 246),
+    ):  # the needles let the shaft slide, these two hold the worm wheel at its height
+        c.sleeve(
+            'Arm thrust ring',
+            m,
+            'z',
+            (px, py),
+            8.1,
+            13.5,
+            a,
+            e,
+            sh,
+            'pushed on it, 0.1 mm of play between table and bridge',
+            'POM-C',
+        )
     mo = c.buy(
         'Arm motor',
         m,
@@ -792,19 +890,22 @@ def store(c, bed, beam):
         mb = c.add(
             'Lift motor bracket',
             g,
-            [f(268, 342, 2757, 2829, 660, 670)],
+            [f(268, 342, 2757, 2829, 651, 670)],
             'mill',
             AL,
-            cut=[rod('z', XP + s * 286, yy, 14, 659, 671)],
+            cut=[rod('z', XP + s * 286, yy, 13, 654, 671), rod('z', XP + s * 286, yy, 11, 650, 655)],
+            note='the store hangs on the step below the bearing',
         )
-        po_ = c.add('Lift bracket rib', g, f(302, 338, 2757, 2790, 610, 660), 'mill', ST)
+        po_ = c.add('Lift bracket rib', g, f(302, 338, 2757, 2790, 610, 651), 'mill', ST)
         c.hold(po_, po, 'welded')
-        c.screw('M5', 20, (XP + s * 317, 2770, 670), (0, 0, -1), [mb, po_], sink=0)
-        c.screw('M5', 20, (XP + s * 332, 2782, 670), (0, 0, -1), [mb, po_], sink=0)
-        sw = c.buy('Lift screw', g, rod('z', XP + s * 286, yy, 6, 24, 686), 'ball screw 1204', kg=0.55)
-        p = c.buy('Lift bearing', g, rod('z', XP + s * 286, yy, 14, 660, 670, 6), 'bearing 7001 pair')
+        c.screw('M5', 30, (XP + s * 317, 2770, 670), (0, 0, -1), [mb, po_], sink=0)
+        c.screw('M5', 30, (XP + s * 332, 2782, 670), (0, 0, -1), [mb, po_], sink=0)
+        sw = c.buy('Lift screw', g, [rod('z', XP + s * 286, yy, 6, 24, 654), rod('z', XP + s * 286, yy, 5, 654, 674), rod('z', XP + s * 286, yy, 4, 674, 686)], 'ball screw 1204', kg=0.55, note=kit.ENDS)  # fmt: skip
+        p = c.buy('Lift bearing', g, rod('z', XP + s * 286, yy, 13, 654, 670, 5), 'bearing 7000 pair')
         c.hold(p, mb, 'pressed in')
-        c.hold(sw, p, 'shoulder and nut')
+        c.hold(sw, p, 'between its shoulder and the nut')
+        q = c.buy('Lift nut ring', g, rod('z', XP + s * 286, yy, 9, 670, 674, 5), 'shaft nut M10 x 0.75')
+        c.hold(q, sw, NUT + '6 Nm')
         c.hold(n, sw, 'runs on it')
         # feet outside of the walls, and holes through the floor in line with the screws of the motor: for the key
         holes = [rod('z', XP + s * 286 + a, yy + d, 2.25, 669, 675) for a in (-15.5, 15.5) for d in (-15.5, 15.5)]
@@ -824,7 +925,7 @@ def store(c, bed, beam):
         for a in (-15.5, 15.5):
             for d in (-15.5, 15.5):
                 c.screw('M3', 10, (XP + s * 286 + a, yy + d, 696), (0, 0, 1), [lan, mo], sink=0)
-        q = c.buy('Lift coupling', g, rod('z', XP + s * 286, yy, 8, 676, 694, 6), 'coupling small')
+        q = c.buy('Lift coupling', g, rod('z', XP + s * 286, yy, 8, 676, 694, 4.05), 'coupling small')
         c.hold(q, mo, 'clamped')
         sides.append(side)
     yoke = c.add(

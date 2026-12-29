@@ -29,10 +29,13 @@ Beam,Tie rod 4,nut with 40 kN
 Beam,Leg right,pressed on by the rods
 X coupling,X motor,clamped on the shaft
 X bearing,X drive block,pressed in
-X screw,X bearing,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
 X bearing 2,X drive block,pressed in
-X screw,X bearing 2,shoulder and nut
-X end bearing,X end block,pressed in
+X screw,X bearing 2,between its shoulder and the nut
+X nut ring,X screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 9 Nm"
+X end bearing,X end block,slides in its bore when the screw gets warm
+X screw,X end bearing,between its shoulder and a ring
+X end ring,X screw,snaps into its groove
 X block,X rail,runs on it
 X block 2,X rail,runs on it
 X block 3,X rail,runs on it
@@ -43,28 +46,37 @@ Z block 2,Z rail,runs on it
 Z block 3,Z rail 2,runs on it
 Z block 4,Z rail 2,runs on it
 Z bearing,Z bearing housing,pressed in
-Z screw,Z bearing,shoulder and nut
+Z screw,Z bearing,between its shoulder and the nut
+Z bearing ring,Z bearing housing,"snaps into its groove, the slide hangs on it"
+Z sleeve,Z screw,"pushed on it, the nut presses pulley and rings on the shoulder"
+Z sleeve 2,Z screw,"pushed on it, the nut presses pulley and rings on the shoulder"
+Z nut ring,Z screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 6 Nm"
 Z nut,Z screw,runs on it
 Z pulley,Z screw,clamped
 Z pulley 2,Z motor,clamped
 Z belt,Z pulley 2,runs on it
 Spindle nut,Spindle,"thread M72 x 1.5, glued with thread lock of middle strength"
 Spindle bearing,Spindle,pressed in
-Spindle shaft,Spindle bearing,shoulder and nut
+Spindle shaft,Spindle bearing,between its nose and the nut behind the third one
 Spindle bearing 2,Spindle,pressed in
-Spindle shaft,Spindle bearing 2,shoulder and nut
+Spindle shaft,Spindle bearing 2,between its nose and the nut behind the third one
 Spindle bearing 3,Spindle,pressed in
-Spindle shaft,Spindle bearing 3,shoulder and nut
+Spindle shaft,Spindle bearing 3,between its nose and the nut behind the third one
 Spindle spacer inner,Spindle bearing 3,between the bearings
 Spindle spacer outer,Spindle bearing 3,between the bearings
-Spindle spacer front,Spindle bearing 3,between the bearings
+Spindle spacer front,Spindle bearing,between the first two bearings
+Spindle spacer front inner,Spindle bearing,between the first two bearings
+Spindle shaft nut,Spindle shaft,"thread M35 x 1.5, 25 Nm, glued with thread lock of middle strength"
 Water sleeve,Spindle,"pushed in from behind, two O-rings"
 Spindle motor,Water sleeve,"glued in, as in the other own motors"
 Spindle magnets,Spindle shaft,glued and wound round
 Spindle back plate,Spindle,clamped by the tube behind it
 Spindle tube,Spindle back plate,pressed on it by the floor of the cylinder
 Spindle rear bearing,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle shaft,Spindle rear bearing,the disc springs press it on its shoulder
 Spindle rear bearing 2,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle shaft,Spindle rear bearing 2,the disc springs press it on its shoulder
+Spindle spring ring,Spindle shaft,pushed on it
 Spindle sensor,Spindle back plate,glued in a pocket
 Disc springs,Spindle shaft,sit on the shaft
 Drawbar,Disc springs,nut on the springs
@@ -80,10 +92,13 @@ Spindle,Spindle clamp 2,clamped round
 Chip nozzle,Spindle,clamped
 Y coupling,Y motor,clamped on the shaft
 Y bearing,Y drive block,pressed in
-Y screw,Y bearing,shoulder and nut
+Y screw,Y bearing,between its shoulder and the nut
 Y bearing 2,Y drive block,pressed in
-Y screw,Y bearing 2,shoulder and nut
-Y end bearing,Y end block,pressed in
+Y screw,Y bearing 2,between its shoulder and the nut
+Y nut ring,Y screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 9 Nm"
+Y end bearing,Y end block,slides in its bore when the screw gets warm
+Y screw,Y end bearing,between its shoulder and a ring
+Y end ring,Y screw,snaps into its groove
 Y block,Y rail,runs on it
 Y block 2,Y rail,runs on it
 Y block 3,Y rail,runs on it
@@ -113,10 +128,12 @@ Clamp pin 4,Table wall 2,pressed in
 Clamp bar 2,Clamp pin 4,slides up and down on two pins 5 x 24 in its slots
 Clamp worm wheel 2,Clamp shaft 2,key 5 x 5 x 10 DIN 6885 and retaining compound
 Clamp worm 2,Clamp motor 2,pinned on the shaft
-Arm lower bearing,Table plate,pressed in
+Arm lower bearing,Table plate,pressed in with retaining compound
 Arm shaft,Arm lower bearing,runs in it
 Arm worm wheel,Arm shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
-Arm upper bearing,Arm bridge,pressed in
+Arm upper bearing,Arm bridge,pressed in with retaining compound
+Arm thrust ring,Arm shaft,"pushed on it, 0.1 mm of play between table and bridge"
+Arm thrust ring 2,Arm shaft,"pushed on it, 0.1 mm of play between table and bridge"
 Arm worm,Arm motor,pinned on the shaft
 Arm,Arm shaft,"key 5 x 5 x 10 DIN 6885, clamped across its slit"
 Disc motor,Disc gearbox,four M3 of the set
@@ -161,7 +178,8 @@ Store block,Store rail,runs on it
 Store block 2,Store rail,runs on it
 Lift bracket rib,Store post,welded
 Lift bearing,Lift motor bracket,pressed in
-Lift screw,Lift bearing,shoulder and nut
+Lift screw,Lift bearing,between its shoulder and the nut
+Lift nut ring,Lift screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 6 Nm"
 Lift nut,Lift screw,runs on it
 Lift coupling,Lift motor,clamped
 Store post 2,Post foot 2,welded
@@ -170,7 +188,8 @@ Store block 3,Store rail 2,runs on it
 Store block 4,Store rail 2,runs on it
 Lift bracket rib 2,Store post 2,welded
 Lift bearing 2,Lift motor bracket 2,pressed in
-Lift screw 2,Lift bearing 2,shoulder and nut
+Lift screw 2,Lift bearing 2,between its shoulder and the nut
+Lift nut ring 2,Lift screw 2,"its thread, turned with a socket with four teeth, thread lock of low strength, 6 Nm"
 Lift nut 2,Lift screw 2,runs on it
 Lift coupling 2,Lift motor 2,clamped
 Supply tray,floor,on four rubber feet

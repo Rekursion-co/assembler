@@ -1341,8 +1341,24 @@ def grind(c):
     for z in (1246, 1278):
         b = c.buy('Spindle bearing', 'Grind tool', rod('z', x, Y, 10.95, z, z + 7, 4.05), 'bearing 608')
         c.hold(b, hou, 'pressed in')
-    q = c.add('Quill', 'Grind wheel', [rod('z', x, Y, 4, 1190, 1312)], 'bar', 'C45')
-    c.hold(q, b, 'shoulder and nut')
+    # its collar lifts the lower bearing and the nut on top presses the upper one down, both against the ring between them
+    q = c.add('Quill', 'Grind wheel', [rod('z', x, Y, 4, 1190, 1244.2), rod('z', x, Y, 5.5, 1244.2, 1246), rod('z', x, Y, 4, 1246, 1315)], 'turn', 'C45',
+              note='turned and ground, thread M8 x 1 on the upper 5 mm')  # fmt: skip
+    c.hold(q, 'Spindle bearing', 'its collar presses on the inner ring from below')
+    c.sleeve(
+        'Quill sleeve',
+        'Grind wheel',
+        'z',
+        (x, Y),
+        4.05,
+        5.6,
+        1285,
+        1303,
+        q,
+        'pushed on it, the nut on top presses it on the bearing',
+    )
+    n = c.buy('Quill nut', 'Grind wheel', rod('z', x, Y, 7, 1310, 1314, 4), 'nut M8 x 1 thin')
+    c.hold(n, q, 'its thread, turned until the bearings have no play, 0.3 Nm, with thread lock of low strength')
     w = c.buy('Grinding wheel', 'Grind wheel', rod('z', x, Y, 8, 1177, 1190), 'grinding wheels CBN')
     c.hold(w, q, 'soldered')
     m = c.buy(

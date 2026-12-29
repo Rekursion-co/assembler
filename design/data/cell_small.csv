@@ -1,5 +1,6 @@
 cell,item,needed,unit,bought_by,bought,used_at
 Motors,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Arm, Palm, Wrist hub"
+Motors,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Quill nut
 Motors,"thread lock 243, middle strength, 10 ml",0.1,ml,Motors,1,"Wire guide, Runner idler"
 Motors,"epoxy with steel, 283 g",24,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye, Load pad"
 Motors,felt disc 40x3,2,pieces,Motors,2,Wire spool (2)
@@ -23,12 +24,10 @@ Motors,"rubber sheet 0.5 mm, 100 x 500",0.8,sheets,Motors,1,Tank strap (2)
 Motors,rubber plug for a hole of 10 mm,9,pieces,Motors,9,"Riser (2), Smoke duct"
 Motors,"shim rings 10 x 16 and shim sheet, a set",0.55,sets,Motors,1,"Press spring sleeve (4), Cut deck, Press deck, Coat deck, Grind deck, Wind deck, Join deck, Test deck"
 Motors,sealing washer M6,4,pieces,Motors,4,Cell cabinet
-Motors,nut M10 x 1 with a locking ring,10,pieces,Motors,10,"Cut Y ball screw, Cut X ball screw, Press Z ball screw, Grind Z ball screw, Grind X ball screw, Wind Z ball screw, Wind X ball screw, Join Z ball screw, Join X ball screw, Runner Z ball screw"
-Motors,nut M8 x 1 with a locking ring,1,pieces,Motors,1,Quill
 Motors,dowel pin 4x12,10,pieces,Motors,10,"Wind riser, Force block foot, Coil disc (2)"
-Mill,"retaining compound 638, 10 ml",0.75,ml,Motors,1,"Clamp worm wheel (2), Arm worm wheel, Radiator fan wheel, Suction wheel"
-Mill,"thread lock 222, low strength, 10 ml",0.9,ml,Motors,1,"Hub set screw (2), Clip screws (16)"
-Mill,"thread lock 243, middle strength, 10 ml",0.5,ml,Motors,1,Spindle nut
+Mill,"retaining compound 638, 10 ml",1.05,ml,Motors,1,"Clamp worm wheel (2), Arm lower bearing, Arm worm wheel, Arm upper bearing, Radiator fan wheel, Suction wheel"
+Mill,"thread lock 222, low strength, 10 ml",1.15,ml,Motors,1,"X nut ring, Z nut ring, Y nut ring, Hub set screw (2), Clip screws (16), Lift nut ring (2)"
+Mill,"thread lock 243, middle strength, 10 ml",1,ml,Motors,1,"Spindle nut, Spindle shaft nut"
 Mill,"epoxy with steel, 283 g",430,g,Mill,2,"Leg left, Leg right, Beam, Spindle motor, Spindle magnets, Spindle sensor"
 Mill,"contact glue, 30 ml",3,ml,Mill,1,Chip bin felt
 Mill,"heat paste, 10 g",1.4,g,Motors,1,Suction drive
@@ -46,12 +45,9 @@ Mill,"rubber strip 20 x 3, 10 m",9,m,Mill,1,"Housing front, Housing left, Housin
 Mill,rubber foot 20 x 10 mm,4,pieces,Mill,4,"Supply tray, Oil mist unit"
 Mill,rubber washer M4,2,pieces,Mill,2,Water pump
 Mill,"glass fibre roving, 20 m",5,m,Mill,1,Spindle magnets
-Mill,nut M12 x 1 with a locking ring,2,pieces,Mill,2,"X screw, Y screw"
-Mill,nut M10 x 1 with a locking ring,3,pieces,Mill,3,"Z screw, Lift screw (2)"
-Mill,spindle nut M35 x 1.5,1,pieces,Mill,1,Spindle shaft
 Mill,nut M12,1,pieces,Mill,1,Drawbar
 Lathe,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Work pulley, Tilt wheel, Turret wheel"
-Lathe,"thread lock 222, low strength, 10 ml",0.5,ml,Motors,1,"Set screw (9), Diamond"
+Lathe,"thread lock 222, low strength, 10 ml",0.65,ml,Motors,1,"Z nut ring, X nut ring, Wheel shaft nut, Set screw (9), Diamond"
 Lathe,"thread lock 270, high strength, 10 ml",0.2,ml,Motors,1,Idler pin
 Lathe,"epoxy with steel, 283 g",240,g,Lathe,1,"Bed, Spindle motor, Spindle magnets, Turret pads, Snout"
 Lathe,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Turret slip ring
@@ -63,12 +59,8 @@ Lathe,nut M10,9,pieces,Lathe,9,"Bed, Console"
 Lathe,washer M6,2,pieces,Lathe,2,Filter nut (2)
 Lathe,"foam rubber 3 mm, 200 x 300",0.6,sheets,Lathe,1,"Pump head, Radiator"
 Lathe,"glass fibre roving, 20 m",2.5,m,Mill,1,Spindle magnets
-Lathe,spindle nut M50 x 1.5,1,pieces,Lathe,1,Work spindle
-Lathe,nut M20 x 1,1,pieces,Lathe,1,Wheel shaft
-Lathe,nut M12 x 1 with a locking ring,1,pieces,Lathe,1,Z screw
-Lathe,nut M10 x 1 with a locking ring,1,pieces,Lathe,1,X screw
-Gauge,"retaining compound 638, 10 ml",1,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2), Probe cap"
-Gauge,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Ring holder
+Gauge,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2), Probe cap, Pad bearing"
+Gauge,"thread lock 222, low strength, 10 ml",0.1,ml,Motors,1,"X nut ring, Ring holder"
 Gauge,"thread lock 270, high strength, 10 ml",0.1,ml,Motors,1,Lock bar knob
 Gauge,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Wrist slip ring
 Gauge,"epoxy with steel, 283 g",6,g,Motors,1,"Slip ring holder, Shake sensor, Bridge board (4)"
@@ -83,8 +75,6 @@ Gauge,nut M8,6,pieces,Gauge,6,"Bed, Tool plate"
 Gauge,washer M5,8,pieces,Gauge,8,"Dock leg in (2), Dock leg out (2)"
 Gauge,"foam rubber 3 mm, 200 x 300",0.3,sheets,Gauge,1,Air pump
 Gauge,"rubber mat 1.5 mm, 400 x 500",2,pieces,Gauge,2,"Tray in, Tray out"
-Gauge,nut M10 x 1 with a locking ring,2,pieces,Gauge,2,"X screw, Y ball screw"
-Gauge,nut M6 thin,8,pieces,Gauge,8,"Z screw, Pad screw"
 Mill,O-ring 60 x 3.5,2,pieces,Mill,2,Piston (2)
 Mill,O-ring 20 x 2.5,2,pieces,Mill,2,Piston (2)
 Mill,wave spring 30,2,pieces,Mill,2,Piston (2)
@@ -97,7 +87,6 @@ Lathe,"coolant concentrate, 1 l",0.32,l,Lathe,1,Coolant tank
 Lathe,spring of the tail centre,1,pieces,Lathe,1,Tail centre
 Lathe,bearing 688 pair of the tail idler,1,pieces,Lathe,1,Tail idler
 Gauge,plain bush of the wrist worm,1,pieces,Gauge,1,Wrist worm
-Gauge,retaining ring of the back pad,1,pieces,Gauge,1,Back pad
 Gauge,set screw M5x16,1,pieces,Gauge,1,Lock bar knob
 Lift,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Axis lift ball
 Lift,"grease, 400 g",10,g,Motors,1,Axis lift screw

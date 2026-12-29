@@ -42,6 +42,7 @@ HEAD = {3: 5.5, 4: 7.0, 5: 8.5, 6: 10.0, 8: 13.0, 10: 16.0}  # ISO 4762
 POCKET = {**literal('fixings.py', 'POCKET'), 8: 15.0}
 LENGTHS[8] = (12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
 LEAD[8] = 2.5
+GRIP[8] = 12400.0  # as many N/mm2 of the thread as M3 to M6
 SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not last
 DENSITY = {  # g/cm3
     'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'bronze': 8.8, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
@@ -146,6 +147,7 @@ class Part:
         s.add, s.cut, s.bought = [], [], r['make'] == 'buy'
         s.holes, s.bores, s.pins, s.pockets, s.seats, s.leans = [], [], [], [], [], []
         s.patterns, s.details, s.pieces = [], [], None  # pieces: how many the workshop makes, if not one of each
+        s.drawn = s.bought and 'to our drawing' in s.note  # the maker needs a sheet
         s.grade = s.stock = ''  # better words for what it is made from
 
     def close(s):
@@ -257,9 +259,11 @@ class Cell:
         for q in s.screws:
             P = [s.by[n] for n in q.names]
             tip = q.sink + q.long
-            q.spans = []
+            q.spans, whole, tubed = [], [], []
             for p in P:
                 L = [sorted(((a - q.at[q.k]) * q.w, (b - q.at[q.k]) * q.w)) for a, b in p.spans(q.at, q.k)]
+                whole.append((min(L)[0], max(L)[1]) if L else None)  # a plug lies inside the tube before it
+                tubed.append(next((j for j, v in enumerate(whole[:-1]) if L and v and P[j].make == 'bar' and v[0] < whole[-1][0] - 0.3 and whole[-1][1] < v[1] - 0.3), None))  # fmt: skip
                 q.spans.append([v for v in sorted(L) if v[1] > 0.05 and v[0] < tip - 0.05])
             if len(P) == 1:  # it closes a slit: the head on one side of it, the thread on the other
                 P, q.spans = P * 2, [q.spans[0][:1], q.spans[0][1:]]
@@ -269,15 +273,22 @@ class Cell:
                 continue
             first = q.spans[0][0]
             q.head = first[0]  # 0: the head stands on the part
-            q.under = first[1] - q.sink
+            under = first[1]
+            for a, b in sorted(v for j, L in enumerate(q.spans[:-1]) if j == 0 or tubed[j] == 0 for v in L):
+                under = max(under, b) if a < under + 0.3 else under
+            q.under = under - q.sink
             on = lambda t: q.at[q.k] + q.w * t
             for i, (p, L) in enumerate(zip(P, q.spans)):
                 last = i == len(P) - 1
                 if not last:
                     if i == 0 and q.sink > 0.01:
-                        s.hole('head', p, q, on(first[0]), on(q.sink), POCKET[q.M])
+                        s.hole(
+                            'head', p, q, on(first[0]), on(min(q.sink, first[1]) if 0 in tubed else q.sink), POCKET[q.M]
+                        )
+                    elif tubed[i] == 0 and L and L[0][0] < q.sink - 0.01:
+                        s.hole('head', p, q, on(L[0][0]), on(q.sink), POCKET[q.M])
                     for a, b in L:
-                        a = max(a, q.sink) if i == 0 else a
+                        a = max(a, q.sink) if i == 0 or tubed[i] == 0 else a
                         if b > a + 0.01:
                             s.hole('clear', p, q, on(a), on(b), CLEAR[q.M], through=True)
                 elif L:
@@ -293,6 +304,8 @@ class Cell:
                     else:
                         s.hole('thread', p, q, on(a), on(a + deep), DRILL[q.M], thread=need)
                     prev = q.spans[i - 1]
+                    if any(t is not None for t in tubed):
+                        prev = [max((v for M in q.spans[:i] for v in M if v[1] < a + 0.3), key=lambda v: v[1])]
                     q.gap = a - prev[-1][1] if prev and len(q.names) > 1 else None
 
     def hole(s, kind, p, q, a, b, d, **k):
