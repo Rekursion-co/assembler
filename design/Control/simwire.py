@@ -521,6 +521,28 @@ class OwnTime(simhw.SimCan):
         return super().recv()
 
 
+class OwnTimeDrives(simhw.SimMaster):
+    """The drives in real time: when nothing has come to them for 100 ms they let go by themselves, as real ones do, and are gone until the line has brought them back."""
+
+    last, back, nap = None, 0.0, 0.0  # nap: so long the computer stands still, once
+
+    def restart(s):
+        s.last = None  # setting up the line takes its time
+        super().restart()
+
+    def exchange(s, B):
+        z, s.nap = s.nap, 0.0
+        time.sleep(z)
+        now = time.monotonic()
+        gap, s.last = now - s.last if s.last else 0.0, now
+        if gap > ethercat.LET_GO:
+            for d in s.D.values():
+                d.st = 0x40
+            s.back = now + 0.5
+            s.told(gap)
+        return super().exchange(B) if now > s.back else ([None] * len(B), 0)
+
+
 GAP = 0.08  # s without a round of the made-up hardware: from 100 ms on real drives let go
 
 
@@ -531,7 +553,8 @@ def live(cell='Lathe', show=False):
     import run
 
     h, bad, gaps, busy = Hard(cell), [], [], []
-    h.line.__class__ = OwnTime
+    h.line.__class__, h.master.__class__ = OwnTime, OwnTimeDrives
+    h.master.told = lambda gap: gaps.append((time.monotonic(), gap))
     folder = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
     lines = {i: modbus.Line(p) for i, p in h.port.items()}
     go = [True]
@@ -585,12 +608,19 @@ def live(cell='Lathe', show=False):
     wheel = next((x for d, x in h.can.items() if cellbus.can(cell)[d]['task'] == 'speed'), None)
 
     def up():
-        h.w.ok = h.w.shut = True
-        until(lambda: f.bus.read((cell, *f.cell.q['signals']['Cell may run']['at'][1:])), 5.0, 'the relay is not seen')
-        ask('cell reset')
-        until(lambda: m.state in ('STANDBY', 'READY'), 9.0, 'no reset')
-        ask('cell start')
-        until(lambda: m.state == 'READY', 6.0, 'does not get ready')
+        n = len(bad)
+        for _ in range(5):
+            del bad[n:]
+            gaps.clear()
+            h.w.ok = h.w.shut = True
+            until(lambda: f.bus.read((cell, *f.cell.q['signals']['Cell may run']['at'][1:])), 5.0, 'the relay is not seen')  # fmt: skip
+            ask('cell reset')
+            until(lambda: m.state in ('STANDBY', 'READY'), 9.0, 'no reset')
+            ask('cell start')
+            until(lambda: m.state == 'READY', 6.0, 'does not get ready')
+            if len(bad) == n or not gaps:
+                return
+            busy.append(f'{bad[-1]} after a gap of {1000 * max(z for _, z in gaps):.0f} ms')
 
     up()
     name, spec, h.w.tray = SHORT[cell]
@@ -611,13 +641,19 @@ def live(cell='Lathe', show=False):
     up()
     ask('cell go on')
     until(lambda: m.state == 'RUN' and wheel.v > 50, 40.0, 'does not go on', True)
+    far = f.gap()  # before the planted one
+    h.master.nap = 0.15
+    until(lambda: m.latch or m.fault, 3.0, 'the computer stood still for 150 ms and nothing stopped')
+    if 'nothing came to the drives' not in (m.latch or m.fault):
+        bad.append(f'the sentence does not say that the computer stood still: {m.latch or m.fault}')
+    until(lambda: wheel.state == odrive.IDLE, 3.0, 'the wheel goes on although all drives have let go')
     f.over = True
     T.join(20.0)
     lit = [(k, i) for k, x in h.M.items() if x.kind in ('DIO8', 'RL8') for i, v in enumerate(x.coil) if v]
     if T.is_alive() or lit or wheel.state != odrive.IDLE or any(x.st == 0x27 for x in h.dr.values()):
         bad.append(f'after the end something is still on: {lit}')
     go[0] = False
-    print(f'{cell} as on real hardware: {time.monotonic() - t0:.0f} s, {f.ticks} rounds of the program, {f.slow} late, {f.bus.late} late rounds of the drives, {len(busy)} stops because this computer was busy, wrong {len(bad)}', *(f'busy: {x}' for x in busy), *bad, sep='\n  ')  # fmt: skip
+    print(f'{cell} as on real hardware: {time.monotonic() - t0:.0f} s, {f.ticks} rounds of the program, {f.slow} late, {f.bus.late} late rounds of the drives, longest gap {1000 * far:.0f} ms, {len(busy)} stops because this computer was busy, wrong {len(bad)}', *(f'busy: {x}' for x in busy), *bad, sep='\n  ')  # fmt: skip
     return 1 if bad else 0
 
 
