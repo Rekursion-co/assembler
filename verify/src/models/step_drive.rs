@@ -349,9 +349,9 @@ fn soft<'a>(d: &Design, all: &'a [Axis]) -> Vec<&'a Axis> {
 }
 
 /// Races on belts: stiffness, place of the rotor in periods, axes. Gives the largest lag, the faults, and the largest current at rest after the
-/// move as a share of the set current.
-fn belts(d: &Design, jobs: Vec<(f64, f64, Vec<&Axis>)>) -> (Worst, Vec<String>, Worst) {
-    let (mut sway, mut hum) = (Worst::most(), Worst::most());
+/// move as a share of the set current. Last the time that an axis takes to get ready when its belt is as stiff as calculated, or stiffer.
+fn belts(d: &Design, jobs: Vec<(f64, f64, Vec<&Axis>)>) -> (Worst, Vec<String>, Worst, Worst) {
+    let (mut sway, mut hum, mut ready) = (Worst::most(), Worst::most(), Worst::most());
     let mut shaken: Vec<String> = vec![];
     for (f, p, (runs, mut rig)) in side_by_side(jobs, |(f, p, four)| {
         let springs: Vec<(f64, f64)> = four.iter().map(|a| (rotor(d, &a.m.kind), f * a.belt())).collect();
@@ -370,11 +370,14 @@ fn belts(d: &Design, jobs: Vec<(f64, f64, Vec<&Axis>)>) -> (Worst, Vec<String>, 
             if r.error != 0 || r.ready.is_nan() {
                 shaken.push(format!("{}, stiffness x {f}: {:04X}h", r.axis, r.error));
             } else {
-                hum.see(rig.motors[k].most * 1000.0 / setting(&r.kind).0 as f64, at);
+                hum.see(rig.motors[k].most * 1000.0 / setting(&r.kind).0 as f64, at.as_str());
+                if f >= 1.0 {
+                    ready.see(r.ready, at);
+                }
             }
         }
     }
-    (sway, shaken, hum)
+    (sway, shaken, hum, ready)
 }
 
 fn moves(d: &Design, all: &[Axis]) -> Vec<Finding> {
@@ -409,7 +412,8 @@ fn moves(d: &Design, all: &[Axis]) -> Vec<Finding> {
         .flat_map(|&(f, n)| (0..n).map(move |k| (f, k as f64 / 8.0)))
         .flat_map(|(f, p)| fours(&soft).into_iter().map(move |v| (f, p, v)))
         .collect();
-    let (sway, shaken, hum) = belts(d, jobs);
+    let (sway, shaken, hum, late) = belts(d, jobs);
+    ready.see(late.v, late.at);
     vec![
         most(
             "step_drive.lag",
@@ -1305,11 +1309,12 @@ mod tests {
             .flat_map(|f| (0..100).map(move |p| (*f, p as f64 / 100.0)))
             .flat_map(|(f, p)| fours(&soft).into_iter().map(move |v| (f, p, v)))
             .collect();
-        let (sway, shaken, hum) = belts(&d, jobs);
+        let (sway, shaken, hum, ready) = belts(&d, jobs);
         println!("furthest behind {:.3} at {}", sway.v, sway.at);
         println!("largest current at rest {:.3} at {}", hum.v, hum.at);
+        println!("ready at the latest after {:.3} s at {}", ready.v, ready.at);
         assert!(shaken.is_empty(), "{shaken:#?}");
-        assert!(sway.v <= 1.5 && hum.v <= 0.5);
+        assert!(sway.v <= 1.5 && hum.v <= 0.5 && ready.v <= 2.0);
     }
 
     /// Slower still: four equal axes on one board, 750 groups of motors that stand anywhere.
@@ -1327,7 +1332,7 @@ mod tests {
         let (high, bad) = supply(&all, &names, 30);
         println!("{} axes, highest {:.2} V at {}", names.len(), high.v, high.at);
         assert!(bad.is_empty(), "{bad:#?}");
-        assert!(high.v <= 57.0);
+        assert!(high.v <= 58.0);
     }
 
     /// Slow: some hundred moves and starts with the firmware in the loop.

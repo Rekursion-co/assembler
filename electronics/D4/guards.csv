@@ -2,7 +2,7 @@ name,value,unit,what,without_it
 proof,2,counts,movement of the rotor inside the play of its shut brake that a push has to give before the brake may open,a hanging axis falls when the plug of the encoder is out
 astray,0.25,periods,way that the rotor may leave the field or run ahead of it while its brake opens,a motor with swapped encoder wires turns by more than one period
 stop,0.4,,shortest stop after a learning push as a share of the push,an axis on a soft belt is taken for a hundred times too light and follows badly
-hum,0.35,,ripple of the current as a share of the largest one before the control gets softer,the winder hums with nearly its full current while it stands
+hum,0.25,,ripple of the current as a share of the largest one before the control gets softer,the winder hums with nearly its full current while it stands
 soft,50,V,supply at which a motor that brakes gives 100 W back at most. Less above it and more below,four heavy axes that brake together reach the voltage at which the board switches off
 most,5.6,A,largest current of a motor across its rotor for one second,the press of N07 has 1.37 times the torque of its work instead of 1.5
 sure,6,pushes,pushes that have to move the rotor the right way one after the other before the brake may open,the encoder of another motor that is pushed at the same time passes for the own one in 1 of 1500 starts

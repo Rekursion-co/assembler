@@ -63,7 +63,7 @@ pub struct Guards {
     pub sure: f32,
 }
 
-pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.25, stop: 0.4, hum: 0.35, soft: 50.0, most: 5.6, sure: 6.0 };
+pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.25, stop: 0.4, hum: 0.25, soft: 50.0, most: 5.6, sure: 6.0 };
 
 /// Angles of the field at which the proof pushes. Every eight pushes use each angle once, in an order from the dice.
 const PUSHES: usize = 8;
@@ -96,8 +96,10 @@ const SLIPS: f32 = 0.75;
 /// The rotor has to go along when the field turns further than the place where it was first seen to move, periods.
 const FURTHER: f32 = 0.2;
 const FOLLOWS: f32 = 0.05;
+/// An axis that one ampere speeds up by less, counts/s2, is a heavy table.
+const HEAVY: f32 = 5e4;
 /// Softest control of an axis that hums, and the time in which it gets there, s.
-const SOFTEST: f32 = 0.3;
+const SOFTEST: f32 = 0.45;
 const SOFTER: f32 = 0.05;
 /// A hum lasts. One swing after a move does not count.
 const LOUD: u32 = ms(100);
@@ -738,7 +740,7 @@ impl Motor {
     /// twenty times as heavy. So a light rotor gets twice the damping that it needs, and the slow part has a tenth of the speed:
     /// then the axis stays calm with both. If it hums all the same, `ease` makes it softer.
     fn stiff(&self, set: &Setting) -> (f32, f32, f32) {
-        let share = if self.kick < 5e4 { 0.15 } else { 0.05 }; // a heavy table takes the hissing away by itself
+        let share = if self.kick < HEAVY { 0.15 } else { 0.05 }; // a heavy table takes the hissing away by itself
         let c = sqrt(share * set.peak * self.kick);
         let light = (c / (2.5 * STIFF)).min(1.0);
         let c = c.clamp(25.0, STIFF) * self.ease;
@@ -915,7 +917,8 @@ impl Motor {
             }
             Phase::Rest => {
                 self.calm(s.count, turns);
-                if t >= ms(30) && self.still >= ms(15) || t >= ms(150) {
+                // a push that starts while the axis still hums would see a weight that is not there
+                if t >= ms(30) && self.still >= ms(15) || t >= ms(150) && self.loud == 0 || t >= ms(400) {
                     if self.round < 3 {
                         self.push(s);
                     } else {
@@ -946,7 +949,8 @@ impl Motor {
                 let most = sqrt(full * full - self.weak * self.weak);
                 if abs(ask) < most || ask * e < 0.0 {
                     // half of it goes to the weight, half to the friction. Forth and back sort out which is which
-                    let more = T * SLOW * c * c * c * e / self.kick;
+                    // a control that was made softer (`ease`) still learns the load as fast as before
+                    let more = T * SLOW * c * c * c * e / (self.kick * self.ease * self.ease);
                     self.load = within(self.load + more * (1.0 - 0.5 * abs(way)), full);
                     self.rub = (self.rub + 0.5 * more * way).clamp(0.0, full);
                 }
@@ -989,8 +993,10 @@ impl Motor {
         self.mid += (self.iq - self.mid) * T * 300.0;
         let z = self.iq - self.mid;
         self.hum += (z * z - self.hum) * T * 100.0;
-        // once it has begun, it goes on until half of it is left. A heavy table that trembles a little stays as it is
-        let most = self.guards.hum * set.peak * if self.loud > LOUD { 0.5 } else { 1.0 };
+        // once it has begun, it goes on until half of it is left. A heavy table trembles a little between two steps of its encoder, and softer
+        // control would only make it fall behind
+        let heavy = if self.kick < HEAVY { 2.0 } else { 1.0 };
+        let most = self.guards.hum * set.peak * heavy * if self.loud > LOUD { 0.5 } else { 1.0 };
         // speeding up a heavy axis looks like a hum, so only an axis that should stand is heard
         let stands = self.phase == Phase::Rest || abs(self.rv) < 1.0;
         self.loud = if stands && self.hum > most * most { self.loud + 1 } else { 0 };
