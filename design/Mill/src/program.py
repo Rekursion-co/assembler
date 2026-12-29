@@ -116,10 +116,10 @@ class Program:
             self.do('spindle lets go', s, piece=f'tool {name}', act='put', by='Disc')
             self.do('up', s, self.z(ZUP))
 
-    def measure(self, i, long):
-        """The disc turns a little, so that the head stands between two clips."""
+    def measure(self, long):
+        """The disc stays as the tool has left it. So the head stands between two clips, and beside the thick probe if that is the next tool."""
         s = 'measure'
-        self.do('over the setter', s, self.x(XP + SETTER) | {'Disc': (PICK + 1.0 - 360.0 * i / POCKETS) % 360})
+        self.do('over the setter', s, self.x(XP + SETTER))
         self.do('touches it', s, self.z(310 + long))
         self.do('up', s, self.z(ZUP))
 
@@ -228,7 +228,7 @@ def main():
                 if (k == 2 and i % 4) or DECK - SPOIL + high + 2 + long > ZUP + 0.1:
                     continue  # the third pallet with every fourth cutter. A cutter that is too long for these blanks stays in the disc
                 p.tool(i, t)
-                p.measure(i, long)
+                p.measure(long)
                 p.mill(t, long, reach, r, side, high)
                 p.tool(i, t, back=True)
             p.store(k)
