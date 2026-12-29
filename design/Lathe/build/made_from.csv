@@ -24,7 +24,7 @@ script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,3ee34ee84bab670e2074f359b6b85a8f
 made,Lathe/build/open_points.csv,53d347f7cefd0895b7dbea91fa132bf0
 made,Lathe/build/cut_list.csv,e71eb629c87ec5c8def7798de6eaca66
-made,Lathe/build/drawings.pdf,08ab940e6e2c9c61c81225733b1415e5
+made,Lathe/build/drawings.pdf,209c2ec20e089975f9803fdc6affdfcb
 made,Lathe/build/holes.csv,5d90168a846bb200f4cee3509845e2e5
 made,Lathe/build/marked.csv,b45fa951b930fd741dd79fb27ff4b4bf
 made,Lathe/build/welds.csv,a55ca5321b60cfca783960d9b3c824bd
@@ -33,7 +33,7 @@ made,Lathe/build/inspection.csv,f327d6f6aa90b06eab4b6b14568a01b2
 made,Lathe/build/sequence.csv,2cfc800b2af8a9bc9eb7ad30c4fad624
 made,Lathe/build/README.md,d3afd8fc3b2fe8d99e1ce66736e5d0cc
 table,inputs/cell_fixings.csv,cbf6c49fd93bb4e032d9f885836e0ab8
-table,inputs/cell_sizes.csv,46459cc35b5638473327dac6849a070c
+table,inputs/cell_sizes.csv,efc1763c5656cf07babe0449be3cae1c
 table,inputs/cell_welds.csv,8948c5b4a9d707896e9741ef334886cf
 table,inputs/cell_questions.csv,14eceab756111f44b40b51ade9401412
 table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5

@@ -15,7 +15,7 @@ P25,Gauge,before the cells,W1,3,20,(cell Gauge|wiring Gauge): .*,"plates sawn an
 P17,Mill,with the finished cell,,,,,hits the cutters of the finished cell
 P18,Mill,with the finished cell,,,,,mills ten parts in the finished cell
 P19,Motors,with the finished cell,,,,,"the motor cell makes the motor M60F of this fan. Until it has passed, the bought extractors stay"
-P20,Mill,with the finished cell,,,,,"the motor cell makes the motor M60S, and the mill cell cuts the last ten parts of this trial. Until it has passed, a bought spindle has to stand in the cell"
+P20,Mill,with the finished cell,,,,,"the motor cell makes the motor M60S. The run in a steel box comes before the spindle goes into the cell (task Spindle in Plan/before.csv), the last ten parts are cut in the finished cell"
 P26,,later: long mill,,,,,no part of the first line
 P27,,later: long mill,,,,,no part of the first line
 P28,,later: long mill,,,,,no part of the first line

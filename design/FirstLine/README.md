@@ -6,7 +6,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,589 lines, **US$145,363** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,589 lines, **US$145,295** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Not in this price | The workshop, US$74,562, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-25: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
