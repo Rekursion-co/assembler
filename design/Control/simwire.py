@@ -296,6 +296,7 @@ class Rig(Hard, test_cells.Rig):
 FIRST = 560.0  # s of the motor cell until the first sheet is cut, lifted and taken over
 SHORT = dict(
     Gauge=('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1),
+    Lift=('both ways', dict(list='Axis lift', par=dict(trip='both')), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
     Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=13.24) | test_cells.SMALL), 1),  # fmt: skip
@@ -343,6 +344,15 @@ def working(r):
         m.moving for m in r.cell.m.values()
     )  # nobody at the hatch, and something moves
 
+    if r.name == 'Lift':
+        x, w = r.dr['Lift-U1.1'], r.w
+        high = lambda v: lambda: inside() and w.z('Lift/Axis lift') > v
+        return [
+            ('the tray falls off the strips on the way up', high(300.0), put(w, 'strips', False), put(w, 'strips', True), ['tray']),
+            ('the lift is jammed', high(700.0), put(x, 'drag', 0.75), put(x, 'drag', 0.0), ['Axis lift']),
+            ('the gap switch goes on the way', high(1100.0), lambda: w.gone.add('nut'), lambda: w.gone.discard('nut'), ['bronze nut']),
+            ('the shutter of the axis cell stays open', lambda: w.pull is not None, lambda: w.gone.add('shutter'), lambda: w.gone.discard('shutter'), ['axis cell']),
+        ]  # fmt: skip
     if r.name == 'Lathe':
         a, b = r.can['Lathe-U4'], r.can['Lathe-U3']
         return [
@@ -392,7 +402,9 @@ def stop(r, words, wait):
     """'' when the cell stands without power and has said one of these words."""
     t = r.B.now
     while (
-        not r.bad() and (r.w.power() or r.cell.visit) and r.B.now - t < wait
+        not r.bad()
+        and (r.w.power() or r.cell.visit or r.cell.handing and not r.cell.handing['late'])
+        and r.B.now - t < wait
     ):  # a person at the open hatch is no fault
         r.tick()
     said = r.bad()

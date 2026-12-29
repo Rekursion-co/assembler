@@ -9,6 +9,7 @@ import math, collections as C
 ORDER = (  # the first one that fits any unit is the state of the cell
     'fault',
     'waiting for a person',
+    'waiting for its neighbour',
     'stopped',
     'off',
     'stopping',

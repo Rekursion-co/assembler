@@ -37,14 +37,15 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | Question | Answer |
 |---|---|
 | Does anything collide, with the guard, the frame, the shaft or the axis cell? | No, in 1,180 positions |
-| Does a finger, a hand or an arm reach what moves, with the door shut? | No, through no gap ([data/reach.csv](data/reach.csv), lengths of ISO 13857) |
+| Does a finger, a hand or an arm reach what moves, with the door shut? | No, through no gap ([data/hand_reach.csv](data/hand_reach.csv), lengths of ISO 13857) |
 | How level does a full tray arrive? | Within 0.33 mm. 0.5 mm are allowed |
 | Does the mast sway? | Its slowest swing is 10 Hz. The rod turns five times a second, so at least 7.5 Hz are wanted |
 | Is the motor strong enough? | 2.2 times, also if it is one of the weaker ones |
 | Can an arm reach from the open door into the cell? | No. The way is 1.8 times as long as an arm |
 | Does a single fault in the circuit let it move with an open door? | No, in 1,320 played stories with 159 faults |
 | Does it fall over if somebody leans on it? | No, 6.7 times as much is needed |
-| How long does a trip take? | 2.5 minutes |
+| How long does a trip take? | 2.8 minutes with the control program |
+| Does the program stop when the tray, a sensor, the nut, the drive or the axis cell fails? | Yes, at 23 faults planted into the simulated lift |
 | What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$740 more, and the cabinet that it shares with the axis cell US$1,660 with a computer of its own ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
 
 ## What is not known yet
@@ -53,7 +54,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 - **The friction of the thread is from tables.** Grease and shaking change it. It has to be measured with the real rod (F170).
 - **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it. The rod is 2,201 mm long, cut from one of 2,440 mm.
 - The floor has to hold eight anchors M10. Nobody has looked at the concrete.
-- There is no control program yet.
+- The control program has only run with simulated drives, sensors and a simulated axis cell ([../Control/START.md](../Control/START.md), part 8). It waits for the axis cell to open its shutter, and the axis cell has no program yet.
 - A person still needs a working platform with a rail to repair the cell up there.
 
 ## The files

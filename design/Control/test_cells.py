@@ -301,6 +301,8 @@ def kinds(cell, long):
         return [(l, dict(list=l, par=dict(metal='alu')), 1) for l in L] + [
             ('steel', dict(list=L[0], par=dict(metal='steel')), 2)
         ]
+    if cell == 'Lift':
+        return [(w[2]['trip'], dict(list=w[1], par=w[2]), 1) for w in q['work']]
     if cell == 'Lathe':
         L = q['played'] if long else ['longest screw', 'short part, thick', 'ways of the shortest unit']
         real = {}
@@ -534,6 +536,37 @@ def edges(film, each=1):
     return n, bad
 
 
+def alone(film):
+    """While the axis cell takes a tray or brings one, the lift goes on by itself. It must not do so when something else has stopped it as well: not before a person has pressed Reset, Start and Go on."""
+    bad, n = [], 0
+    if film.cell != 'Lift':
+        return n, bad
+    for t0 in {round(t, 1) for t, _, do, *_ in film.used if do == 'pass'}:
+        for how in ('stop', 'door', 'mains', 'emergency stop'):
+            for after in (0.5, 2.0, 5.0, 9.0, 11.2, 12.0):
+                rig = film.before(t0)
+                while rig.B.now < t0 + after and rig.cell.handing or rig.B.now < t0:
+                    rig.tick()
+                if not rig.cell.handing:
+                    continue
+                n += 1
+                at, m = rig.w.z('Lift/Axis lift'), rig.cell.m['Lift']
+                rig.w.shut, rig.w.mains, m.stop = how not in ('door', 'emergency stop'), how != 'mains', how == 'stop'
+                k = 0
+                while k < 60 / DT and not (m.state == 'READY' and m.hold):
+                    k += 1
+                    rig.tick()
+                    if k == int(
+                        20 / DT
+                    ):  # power again, but nobody has touched the page. The axis cell has long finished
+                        rig.w.shut = rig.w.mains = rig.w.ok = True
+                if abs(rig.w.z('Lift/Axis lift') - at) > 0.2:
+                    bad.append(
+                        f'Lift, {how} {after} s after it came to the axis cell: it goes on although nobody has said so'
+                    )
+    return n, bad
+
+
 def pressed(film):
     """After a stop a force comes back only where the list still holds it. What has been released since is not pressed again: another tool may hang on that axis by now."""
     bad, n = [], 0
@@ -628,6 +661,11 @@ def drops(film, n, seed):
 # --- planted faults ---
 # Faults that no sensor of the cells shows, and what shows them instead. Everything else has to be noticed. (cell or *, words of the name, why)
 BLIND = [
+    (
+        'Lift',
+        'Axis lift gap switch stuck at 1',
+        'the steel nut still holds the slide, and once a year a person measures the gap, cells/care.csv',
+    ),
     ('*', 'Work light has no effect', 'a person sees that it is dark'),
     ('*', 'Stack light .* has no effect', 'a person sees it, the page says the same'),
     ('*', 'Cabinet fan has no effect', 'only when the cabinet gets too warm: its thermometer stops the cell'),
@@ -779,7 +817,7 @@ def plan(film):
     at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
     gone = lambda *g: lambda rig: rig.w.gone.update(g)
     for name, g, t, words in GONE[film.cell]:
-        add(name, gone(g), at(t) if t in sig else t, *words)
+        add(name, gone(g), at(t) if t in sig else film.end - 100.0 if t == 'last' else t, *words)
     for n, s in sig.items():
         if s['kind'] in ('spindle', 'dial') and any(
             what == n and do == 'dial' and r['value'] for _, _, do, what, r in film.used
@@ -804,6 +842,13 @@ def plan(film):
 
 
 GONE = dict(
+    Lift=[
+        ('no tray on the strips', 'tray', 0.0, ['tray']),
+        ('the tray lies crooked', 'crooked', 'Axis lift tray sensor', ['tray']),
+        ('a person leaves the tray on the strips', 'take', 'last', ['tray']),
+        ('the bronze nut is worn', 'nut', 'Axis lift gap switch', ['bronze nut']),
+        ('the axis cell shuts its shutter without the tray', 'pull', 0.0, ['why it was not taken']),
+    ],
     Gauge=[
         ('the part is missing', 'part', 'Grip motor current', ['Grip', 'part']),
         ('the hose of the suction is off', 'hose', 'Suction switch', ['Suction switch']),
@@ -1082,7 +1127,36 @@ def more_lathe(film):
     ]
 
 
-MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge)
+def more_lift(film):
+    turn = [
+        next(t for t, _, do, _, r in film.used if do == 'pass' and r['want'] == v) for v in (0, 1)
+    ]  # it stands at the cell and offers its tray
+
+    def early(rig):
+        old = rig.w._axis_cell
+
+        def step(dt):
+            if rig.w.pull is not None:  # it is still at the tray before this one
+                old(dt)
+            elif rig.cell.offers():
+                rig.w.strips = bool(rig.cell.offers()[1])
+
+        rig.w._axis_cell = step
+
+    def stays(rig):
+        rig.w.gone.add('shutter')
+
+    return [
+        ('the tray falls off the strips on the way up', lambda rig: setattr(rig.w, 'strips', False), turn[0] - 60, ['tray']),
+        ('the tray falls off the strips on the way down', lambda rig: setattr(rig.w, 'strips', False), film.end - 100, ['tray']),
+        ('the tray goes although the shutter is shut', early, turn[0] - 3, ['never open']),
+        ('a tray comes although the shutter is shut', early, turn[1] - 3, ['never open']),
+        ('the axis cell brings no tray', lambda rig: rig.w.gone.add('pull'), turn[1] - 5, ['no tray is seen']),
+        ('the shutter of the axis cell stays open', stays, turn[0] + 3.0, ['shutter of the axis cell is open']),
+    ]  # fmt: skip
+
+
+MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge, Lift=more_lift)
 
 
 def plant(film, fault, wait=700.0):
@@ -1092,7 +1166,9 @@ def plant(film, fault, wait=700.0):
     put(rig)
     while rig.B.now < t + wait:
         rig.tick()
-        opened = not rig.w.power() and not rig.cell.visit  # a visit was planned and tells nothing
+        h = rig.cell.handing
+        planned = rig.cell.visit or h and h['open'] is not None and not h['late'] and rig.w.mains and rig.w.shut
+        opened = not rig.w.power() and not planned  # what was planned tells nothing
         lost = next((r for r in rig.S.L if r['state'] == 'scrap'), None)
         if rig.bad() or opened or rig.S.said or lost:
             break
@@ -1101,7 +1177,7 @@ def plant(film, fault, wait=700.0):
     else:
         return f'nothing happened for {wait:.0f} s'
     said = rig.bad() or rig.S.said or lost and lost['why']
-    for _ in range(int(3.0 / DT)):
+    for _ in range(int((20.0 if rig.cell.handing else 3.0) / DT)):  # the neighbour finishes first
         rig.tick()
     said = said or '; '.join(' '.join(m.words()) for m in rig.cell.m.values())
     if not any(x in said for x in words):
@@ -1432,6 +1508,7 @@ def queue(cell):
 # --- all together ---
 LATHE = cells.load('Lathe')
 FILM = dict(
+    Lift=[('both ways', dict(list='Axis lift', par=dict(trip='both')), 1, 2.0)],
     Gauge=[
         ('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1, 2.0),
         ('master rings', dict(list='plate with the master rings', par=dict(metal='alu')), 1, 2.0),
@@ -1488,7 +1565,8 @@ def work(job):
         a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
         b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
         e, bad4 = edges(film, 1 if long or not slow else 9)
-        bad += bad4 + over(film) + pressed(film)[1]
+        w, bad5 = alone(film)
+        bad += bad4 + over(film) + pressed(film)[1] + bad5
         n, bad3 = faults(film) if long or not slow else faults(film, 4)
         bad += [f'{cell}, {FILM[cell][i][0]}: {film.why}'] if film.why else []
         out.update(
@@ -1499,6 +1577,7 @@ def work(job):
             stops=a,
             edges=e,
             drops=b,
+            waits=w,
             bad=bad + bad2 + bad3,
             name=FILM[cell][i][0],
         )
@@ -1548,7 +1627,7 @@ def main():
                 seen[r['cell']] |= set(r['plan'])
                 total += r['n']
                 blind |= {(r['cell'], b) for b in r['blind']}
-                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['edges']} new starts between two records, {r['drops']} dropped jobs, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['edges']} new starts between two records, {r['drops']} dropped jobs, {str(r['waits']) + ' stops beside the axis cell, ' if r['waits'] else ''}{len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
                 r['text'] and print(r['text'])
     blind -= {(c, n) for c, L in seen.items() for n in L}
     for c, L in none.items():  # a signal that one kind of job does not use must be used by another one

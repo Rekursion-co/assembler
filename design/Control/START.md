@@ -154,9 +154,9 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
-## 8. The four cells beside the line
+## 8. The four cells beside the line, and the tray lift
 
-The motor, mill, lathe and gauge cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors.
+The motor, mill, lathe and gauge cell and the tray lift of the axis cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors.
 
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
@@ -179,6 +179,8 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 | *Yes*, *No* | Under a question that comes at fixed intervals, see below |
 
 **When the page asks you to open a hatch:** press *Open* at the cell, wait until the lock may open, press it again, hold it and pull. At the gauge cell one bar holds all four hatches: push it 30 mm back. Afterwards shut everything, slide the bar home, press the blue button at the cell and *Done here* on the page.
+
+**The tray lift** (`python run.py Lift`) stands beside the axis cell and runs on the computer of that cabinet, not on the one of the four cells. It has three jobs: one tray up and a finished one down, a tray up, a finished tray down. A way takes about three minutes. The page says when to open the door and what to do there. While the lift stands at the axis cell the page says *waiting for its neighbour*: the axis cell opens its shutter, and that takes the power of the lift away. When the shutter is shut the power comes back, and the lift goes on by itself. After any other stop it waits for a person, also when that stop came while the shutter was open. If the shutter stays open for more than three minutes, or the tray is not where it should be afterwards, the page says so. The program of the axis cell does not exist yet, so for now nobody opens the shutter.
 
 **The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
 
@@ -228,10 +230,11 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 | Motors | once a year, and after every change of springs | `python cellbench.py Motors give`: a force gauge says the true numbers, about 2,600 N under the press and 510 N under the joining head |
 | Mill | every week | Did the oil in the glass of the mist unit go down, and is there enough? *Yes* or *No* |
 | Lathe | 30 days | Push the float in the coolant tank down for two seconds. The program sees it by itself |
+| Lift | once a year | Does a rod of 3 mm still go between the bronze nut and the steel nut? *Yes* or *No* |
 
 **Before the first power,** what `run.py` names:
 
-1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
+1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. The tray lift has the first port of its own computer. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
 4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
@@ -239,7 +242,7 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 6. The bench test of the cell. It asks one question after the other, and writes what it finds into `bench_<Cell>.json`:
 
 ```sh
-python cellbench.py Lathe               # everything: 110 to 170 questions, so plan a day for each cell
+python cellbench.py Lathe               # everything: 110 to 170 questions, so plan a day for each cell. The tray lift asks about 20
 python cellbench.py Lathe axes force    # only these parts again, for example after a repair
 ```
 
@@ -248,7 +251,7 @@ You need a multimeter, a calliper, a thermometer, force gauges for the forces in
 | Part | What you do |
 |---|---|
 | `modules`, `supplies` | Press the blue button, measure each supply |
-| `safety` | Press the stop button, then open one hatch after the other. After each one the power has to stay away until the blue button is pressed. Then type your name. This is the test of the program and does not replace the one that a safety specialist signs |
+| `safety` | Press the stop button, then open one hatch after the other. After each one the power has to stay away until the blue button is pressed. Only the shutter switch of the tray lift gives it back by itself. Then type your name. This is the test of the program and does not replace the one that a safety specialist signs |
 | `axes` | Bring each axis to its home mark by hand and say how far it stands from there. The program moves it 2 mm, then 20 mm, and asks where it stands. It only goes where the drawing has nothing in the way with all other axes at home |
 | `small`, `inputs`, `readings`, `outputs`, `spindles` | Look, measure, hold a target in front of a sensor, answer |
 | `heaters` | Nothing. Stay there |

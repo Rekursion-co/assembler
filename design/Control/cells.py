@@ -32,6 +32,11 @@ WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is b
 LIFT_S = 0.6
 QUICK = 0.04  # s to stop an axis that comes slowly to the ball of the probe
 SILENT = 0.1  # s without a new reading of the probe while a part comes to it: 16 rounds of its board
+UNDONE = (
+    'The axis cell has shut its shutter, but the tray still lies on the strips: look why it was not taken',
+    'The axis cell has shut its shutter, but no tray is seen on the strips: look where it is',
+)
+LATE = 'The shutter of the axis cell is open for more than 3 minutes: look at the axis cell first. When its shutter is shut, press Reset'
 ALREADY = 'The strips of the lift show already what the axis cell should do now. Look whether its shutter is shut and whether the tray is where it belongs'
 LEAVES = 1.0  # mm after which the ball has to be free when the way begins at a face
 RESTS = 0.3  # s until the mean of the probe holds nothing of the last step, electronics/C1/gauge
@@ -43,6 +48,8 @@ HOLE_AT = 0.02  # mm, one sigma: how far a hole may lie beside its place, seen f
 STAYS = 0.004  # mm between two touches of the same place of the ground bar. More means that it has moved. Assumption
 GROWS = dict(alu=23.0e-6, steel=11.5e-6)  # 1/K, as design/Gauge/src/work.py counts. The master rings are of steel
 PASS = 180.0  # s that a neighbour may need with its shutter open. After a longer time without power a person has to look. Assumption
+BACK = 5.0  # s after the shutter is shut until the power is back by itself. Later than that something else has taken it away
+SETTLE = 8.0  # s with power until the sensor has to show what the neighbour has done
 APART = 0.1  # mm between a glass scale and its motor: more than the errors of a screw
 WHOLE = ('person', 'ask', 'stay', 'pass')  # orders that wait for somebody and have no time limit
 
@@ -1967,6 +1974,8 @@ class Unit(R.Machine):
             return 'waiting for its neighbour', s.cell.handing['say']
         if s.at_wait:
             return 'waiting for a person', s.at_wait + ('. Type it, then press Done here' if s.number else '. Then press Done here')  # fmt: skip
+        if s.state == 'SAFE_OFF' and s.cell and s.cell.handing and s.cell.handing['late'] == 'long':
+            return 'off', LATE
         if s.state == 'SAFE_OFF':
             n = 'Cell may run' if not s.sees('Cell may run') else 'Power is on'
             return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
@@ -2138,33 +2147,54 @@ class Cell:
         return False
 
     # --- a neighbour takes a tray or brings one ---
-    def passed(s, m, r):
-        """While the shutter of the neighbour is open this cell has no power. The safety circuit gives it back by itself when the shutter is shut, because no person reaches in there.
-        So the neighbour says with three things that it is finished: the power went away, it came back, and the sensor shows the other picture.
+    def offers(s):
+        """What the neighbour may do now: (sentence, 1 for a tray that comes or 0 for one that goes), or None. Its program asks this before it opens its shutter."""
+        h = s.handing
+        ready = h and h['open'] is None and h['unit'].state == 'RUN' and not h['unit'].moving
+        return (h['say'], h['want']) if ready else None
+
+    def shutter(s, opens):
+        """The program of the neighbour calls this just before it opens its shutter and when it is shut again. False: it must stay shut.
+        While the shutter is open the safety circuit takes the power of this cell away, and gives it back by itself when it is shut, because no person reaches in there.
+        Only in between these two calls this program goes on by itself. After any other loss of power a person presses Reset, Start and Go on.
         """
+        h = s.handing
+        if opens and not s.offers() or not h:
+            return False
+        h['open' if opens else 'shut'] = h['unit'].t
+        return True
+
+    def passed(s, m, r):
+        """The neighbour is finished when the power went away, came back, and the sensor shows the other picture."""
         t, ok = m.t, m.sees(r['what']) == bool(r['want'])
         h = s.handing
         if h is None or h['unit'] is not m or h['say'] != r['say']:
-            if m.at_wait == ALREADY and not m.release:
-                return False
             if m.at_wait == ALREADY:
+                if not m.release:
+                    return False
                 m.at_wait, m.release = '', False
                 return ok or bool(m.fail(r | dict(say='The sensor of the tray does not show what it should')))
             if ok:  # the program was started anew while the neighbour worked, or the sensor lies
                 m.at_wait, m.release = ALREADY, False
                 return False
-            s.handing = dict(unit=m, say=r['say'], what=r['what'], want=r['want'], away=None, back=None, late=False, since=None)  # fmt: skip
+            s.handing = dict(unit=m, say=r['say'], what=r['what'], want=r['want'], open=None, shut=None, away=None, back=None, late=False, since=None)  # fmt: skip
             return False
         m.doing = r['say']
         h['since'] = (h['since'] if h['since'] is not None else t) if ok else None
-        if not ok or t - h['since'] < 1.0:
-            return False
-        if h['away'] is None:
-            s.handing = None
-            m.fail(r | dict(say='The sensor of the tray changes although the shutter of the axis cell was never open: look at the strips and at the sensor'))  # fmt: skip
+        why = ''
+        if ok:
+            if t - h['since'] < 1.0:
+                return False
+            if h['away'] is None:
+                why = 'The sensor of the tray changes although the shutter of the axis cell was never open: look at the strips and at the sensor'
+        elif h['late']:  # a person has looked and pressed Go on, so the neighbour may try again
+            h.update(open=None, shut=None, away=None, back=None, late=False)
+        elif h['back'] is not None and t - h['back'] > SETTLE:
+            why = UNDONE[r['want']]
+        if not ok and not why:
             return False
         s.handing = None
-        return True
+        return not why or bool(m.fail(r | dict(say=why)))
 
     def done(s, x=None):
         """The person has pressed Done on the page. x: the size that was asked for. '' or why it is not taken."""
@@ -2187,10 +2217,14 @@ class Cell:
     def before(s, m, safe):
         h = s.handing
         if h and h['unit'] is m:
-            if not safe:
-                h['away'], h['back'] = m.t if h['away'] is None or h['back'] is not None else h['away'], None
-                h['late'] = m.t - h['away'] > PASS
-            elif h['away'] is not None and not h['late']:
+            if m.stop:  # a person has stopped it, so a person starts it
+                h['late'] = True
+            if not safe and h['open'] is not None:
+                h['away'], h['back'] = m.t if h['away'] is None else h['away'], None
+                h['late'] = (
+                    h['late'] or m.t - h['away'] > PASS and 'long' or h['shut'] is not None and m.t - h['shut'] > BACK
+                )
+            elif safe and h['shut'] is not None and h['away'] is not None and not h['late']:
                 h['back'] = m.t if h['back'] is None else h['back']
                 if m.t - h['back'] > 1.0:
                     m.reset = m.state == 'SAFE_OFF' or m.state == 'FAULT' and not (m.latch or m.fault)

@@ -1,5 +1,5 @@
 cell,signal,kind,full,low,high,proof,enable,rests,stop,most_s,axis,say,say_off,bench
-*,Cell may run,di,,,,,,,,2,,The safety controller holds the cell: shut every hatch and press Reset at the cell,,
+*,Cell may run,di,,,,,,,,2,,The safety controller holds the cell: shut every hatch or door and press Reset at the cell,,
 *,Power is on,di,,,,,,,,3,,A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors,,
 *,Cabinet thermometer,ai,100,2,55,,,,,5,,The cabinet is too hot or its thermometer is broken: look at the cabinet fan,,
 *,Cabinet fan,do,,,,,,,off,,,,,

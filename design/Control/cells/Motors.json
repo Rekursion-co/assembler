@@ -12,7 +12,7 @@
 "coat":{}
 },
 "signals":{
-"Cell may run":{"kind":"di","at":["Motors","M3",15],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch and press Reset at the cell"},
+"Cell may run":{"kind":"di","at":["Motors","M3",15],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
 "Power is on":{"kind":"di","at":["Motors","M3",16],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
 "Cabinet thermometer":{"kind":"ai","at":["Motors","M1",7],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan","range":"4-20"},
 "Cabinet fan":{"kind":"do","at":["Motors","M10",10],"stop":"off"},

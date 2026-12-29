@@ -840,18 +840,21 @@ class World:
         return s.strips and 'crooked' not in s.gone
 
     def _axis_cell(s, dt):
-        """The neighbour of the lift: opens its shutter when the strips stand level, takes the tray or brings one, and shuts it again. The shutter cuts the power of the lift."""
-        h = s.plant and next((m.cell.handing for m in s.plant.m.values() if getattr(m, 'cell', None) and m.cell.name == 'Lift'), None)  # fmt: skip
-        A = next(iter(s.axis))
-        if s.pull is None:
-            if h and h['away'] is None and 'neighbour' not in s.gone and abs(s.z(A) - s.axis[A]['limits'][1]) < 0.5:
-                s.pull = s.bus.now
+        """The neighbour of the lift: when the lift offers it, it opens its shutter, takes the tray or brings one, and shuts it again. An open shutter cuts the power of the lift."""
+        c = s.plant and next((m.cell for m in s.plant.m.values() if getattr(m, 'cell', None) and m.cell.name == 'Lift'), None)  # fmt: skip
+        if c is None:
             return
-        t = s.bus.now - s.pull
-        s.open = 3.0 < t < 11.0
-        if t > 7.0 and h and s.strips != bool(h['want']) and 'pull' not in s.gone and s.open:
-            s.strips = bool(h['want'])
-        if t > 11.0 and 'shutter' not in s.gone:
+        if s.pull is None:
+            o = 'neighbour' not in s.gone and c.offers()
+            if o and c.shutter(True):
+                s.pull = [s.bus.now, o[1]]
+            return
+        t = s.bus.now - s.pull[0]
+        s.open = 1.0 < t < 11.0 or 'shutter' in s.gone
+        if 7.0 < t < 11.0 and 'pull' not in s.gone:
+            s.strips = bool(s.pull[1])
+        if t > 11.5 and not s.open:
+            c.shutter(False)
             s.pull = None
 
     def _Lathe(s, n):
@@ -1012,7 +1015,7 @@ class Person:
         if v and not v['opened']:
             s.said.append(v['say'])
             w.shut = False
-            if cell.name == 'Lift' and 'hand' not in w.gone:
+            if cell.name == 'Lift' and ('tray' not in w.gone if 'Lay the tray' in v['say'] else 'take' not in w.gone):
                 w.strips = 'Lay the tray' in v['say']
         elif v and not w.shut:
             w.shut = True

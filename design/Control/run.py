@@ -89,7 +89,8 @@ def cell_sites():
     out = {}
     for i, c in enumerate(cells.CELLS):
         on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
-        out[c] = dict(ethercat_card=f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
+        alone = c == 'Lift'  # it stands beside the axis cell and has the computer of that cabinet
+        out[c] = dict(ethercat_card='eth1' if alone else f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
         if cellbus.can(c):
             out[c]['can'] = f'can{i}'
         if c == 'Mill':
