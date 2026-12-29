@@ -32,6 +32,7 @@ GAIN, SETTLE, LEAD, PERIOD, NO_HEAT = (
     60.0,
 )  # share of power for each K, s, K the set value runs ahead, s, s
 FOLLOW, INPOS = 1.5, 0.05  # mm or degrees: largest lag while moving, window at the end of a move
+SIDES = 0.3  # mm that the encoders of two motors on one axis may differ. An axis may ask for less (apart)
 
 
 class Journal:
@@ -442,7 +443,9 @@ class Machine:
                     return f'{n}: drive {d} lags behind'
             p = [s.bus.position(d) / a['per_mm'] for d in a['drives']]
             if (
-                len(p) > 1 and not s.hand and max(p) - min(p) > (1.4 if s.refs else 0.3) + 3 * a.get('inpos', 0)
+                len(p) > 1
+                and not s.hand
+                and max(p) - min(p) > (1.4 if s.refs else a.get('apart', SIDES)) + 3 * a.get('inpos', 0)
             ):  # while the home switches are read, each side learns its own place
                 return f'{n}: the two sides are {max(p) - min(p):.2f} mm apart'
         if s.held and any(s.bus.level((s.name, *l)) < VACUUM for l in s.held):

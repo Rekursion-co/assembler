@@ -116,7 +116,7 @@ class CellBus:
                 continue
             if d['stuck'] or not d['on']:
                 continue
-            to = d['dem'] - d['e']
+            to = d['dem'] - d['e'] - d.get('back', 0.0)  # back: this motor of a pair stays behind the other one
             stop = w.stop(d['axis'])
             if stop is not None:
                 z = stop[0] * d['per']
