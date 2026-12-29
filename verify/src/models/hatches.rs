@@ -64,7 +64,19 @@ fn key_arm(d: &Design, arm: Option<&Part>, key: &Part, push: f64) -> [(&'static 
     let mid = |k: &str| mine.iter().map(|s| s.f(k)).sum::<f64>() / n;
     let (x0, z0) = (mid("x"), mid("z"));
     let turn = push * ((key.lo[2] + key.hi[2]) / 2.0 - z0);
-    let (thick, wide) = (arm.hi[1] - arm.lo[1], arm.hi[0] - arm.lo[0]);
+    // the arm has a wide cover at its upper end, so every height between the screws and the key has a section of its own
+    let (thick, ymid) = (arm.hi[1] - arm.lo[1], (arm.lo[1] + arm.hi[1]) / 2.0);
+    let zkey = (key.lo[2] + key.hi[2]) / 2.0;
+    let bent = steps(z0.min(zkey), z0.max(zkey), 1.0)
+        .map(|z| {
+            let full: Vec<f64> =
+                steps(arm.lo[0], arm.hi[0], 0.25).map(|x| x + 0.125).filter(|x| arm.solid([*x, ymid, z])).collect();
+            let xm = full.iter().sum::<f64>() / full.len() as f64;
+            let inertia: f64 = full.iter().map(|x| (x - xm).powi(2) * 0.25 * thick).sum();
+            let edge = full.iter().map(|x| (x - xm).abs()).fold(0.0, f64::max) + 0.125;
+            if full.is_empty() { f64::INFINITY } else { push * (zkey - z).abs() * edge / inertia }
+        })
+        .fold(0.0, f64::max);
     let polar: f64 = mine.iter().map(|s| (s.f("x") - x0).powi(2) + (s.f("z") - z0).powi(2)).sum();
     let hardest = (mine.iter())
         .map(|s| {
@@ -78,7 +90,7 @@ fn key_arm(d: &Design, arm: Option<&Part>, key: &Part, push: f64) -> [(&'static 
             along.hypot(turn * (s.f("x") - x0) / polar) / area
         })
         .fold(0.0, f64::max);
-    [(names[0], YIELD.0 / (turn / (thick * wide * wide / 6.0))), (names[1], SHEAR / hardest)]
+    [(names[0], YIELD.0 / bent), (names[1], SHEAR / hardest)]
 }
 
 const HOOKS: &str = "Hatches of the gauge cell that the bar does not hold or does not let go";

@@ -248,6 +248,16 @@ def arrival(G, R, group):
     return max(L) if L else (None, '')
 
 
+def pallet_hours(h):
+    """How many pallets and bars, and the hours for their grooves, threads and pockets on a used mill."""
+    n = {r['item']: int(r['pieces']) for r in table('Mill/inputs/more.csv') if r['item'] in ('pallets', 'bars with clamps')}
+    per = {'Pallet': n['pallets'], 'Front stop': n['pallets'], 'Bar': n['bars with clamps']}
+    long_ = lambda r: 'x2.1x' in r['what']  # a groove from one end of the pallet to the other
+    rows = table('Mill/pallet/build/patterns.csv')
+    minutes = sum(per[r['part']] * (h['groove_min'] if long_(r) else h['thread_min']) for r in rows)
+    return n, (minutes + sum(per.values()) * h['setting_min']) / 60
+
+
 def before(P, B, T, G, R, info, held=()):
     """The weeks before the clock, task by task. Every task waits for its goods, for the tasks before it and for its people.
 
@@ -279,14 +289,15 @@ def before(P, B, T, G, R, info, held=()):
     last_part = 'W1'
     for c in order:
         L = table(f'{c}/data/parts.csv')
-        made = [r for r in L if r['make'] in ('mill', 'bar', 'sheet')]
-        turned = [r['name'] for r in L if r['make'] == 'turn']
-        out_ = '' if not turned or c == 'Gauge' else f'. {len(turned)} turned parts come from a shop: ' + ', '.join(turned[:9])  # fmt: skip
-        if c == 'Gauge' and turned:
-            out_ = f'. {len(turned)} turned parts come from the lathe cell'
+        turned = [n for r in table(f'{c}/build/cut_list.csv') if re.search('turning|bench lathe', r['first_line']) for n in r['parts'].split(' + ')]  # fmt: skip
+        made = [r for r in L if r['make'] in ('mill', 'bar', 'sheet') and r['name'] not in turned]
+        out_ = '' if not turned else f'. {len(turned)} turned parts on the bench lathe'
         hrs = len(made) * mill / 60
-        put(c + ' parts', f'Make the parts of the cell {c}: {len(made)} pieces' + out_, 'machinist', 2, hrs * 2 / min(h['mills'], 3) + len(made) * 5 / 60, [last_part], lambda r, c=c: r['group'] == f'cell {c}' and r['how'] in ('list', 'made here'), book=f'{c}/data/parts.csv')  # fmt: skip
+        put(c + ' parts', f'Make the parts of the cell {c}: {len(made)} pieces' + out_, 'machinist', 2, hrs * 2 / min(h['mills'], 3) + len(made) * 5 / 60 + len(turned) * h['turn_min'] / 60, [last_part], lambda r, c=c: r['group'] == f'cell {c}' and r['how'] in ('list', 'made here'), book=f'{c}/data/parts.csv')  # fmt: skip
         last_part = c + ' parts'
+        if c == 'Mill':
+            n, hours_ = pallet_hours(h)
+            put('Pallets', f"Make the pallets of the mill cell: {n['pallets']} pallets and {n['bars with clamps']} bars", 'machinist', 1, hours_, [last_part], book='Mill/pallet/build/cut_list.csv Mill/pallet/build/patterns.csv')  # fmt: skip
         ax = len(table(f'{c}/data/axes.csv'))
         # motors that the motor cell makes for this cell
         need = [last_part] + ([] if c == 'Motors' else [c + ' motors'])
@@ -301,8 +312,10 @@ def before(P, B, T, G, R, info, held=()):
             need.append('Lathe proof')
         put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
-        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'], proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
+        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Pallets'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         prev['cell'] = c + ' build'
+    out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
+    put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
     m = sum(B.motors.values())
     put('Line motors', f'Motor cell makes {say(m)} motors, pumps, fans and small drives of the line', 'assembler', 1, m * 0.1, ['Motors proof', 'Gauge motors'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
