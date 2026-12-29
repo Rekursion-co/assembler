@@ -518,7 +518,7 @@ mod tests {
         }
         let mine: Vec<_> =
             faults::list().into_iter().filter(|f| ["cost.sourced", "cost.plan_table"].contains(&f.notices)).collect();
-        assert_eq!(mine.len(), 4);
+        assert_eq!(mine.len(), 6);
         for f in mine {
             let after = run(&d.with(f.table, f.change.clone()));
             let hit = after.iter().find(|r| r.id == f.notices).expect("a result with that name");

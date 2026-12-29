@@ -250,7 +250,11 @@ def arrival(G, R, group):
 
 def pallet_hours(h):
     """How many pallets and bars, and the hours for their grooves, threads and pockets on a used mill."""
-    n = {r['item']: int(r['pieces']) for r in table('Mill/inputs/more.csv') if r['item'] in ('pallets', 'bars with clamps')}
+    n = {
+        r['item']: int(r['pieces'])
+        for r in table('Mill/inputs/more.csv')
+        if r['item'] in ('pallets', 'bars with clamps')
+    }
     per = {'Pallet': n['pallets'], 'Front stop': n['pallets'], 'Bar': n['bars with clamps']}
     long_ = lambda r: 'x2.1x' in r['what']  # a groove from one end of the pallet to the other
     rows = table('Mill/pallet/build/patterns.csv')

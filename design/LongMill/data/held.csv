@@ -59,7 +59,8 @@ Spindle spacer front,Spindle bearing 3,between the bearings
 Water sleeve,Spindle,"pushed in from behind, two O-rings"
 Spindle motor,Water sleeve,"glued in, as in the other own motors"
 Spindle magnets,Spindle shaft,glued and wound round
-Spindle back plate,Spindle,clamped by the cylinder
+Spindle back plate,Spindle,clamped by the tube behind it
+Spindle tube,Spindle back plate,pressed on it by the floor of the cylinder
 Spindle rear bearing,Spindle back plate,"slides in it, pushed by a wave spring"
 Spindle rear bearing 2,Spindle back plate,"slides in it, pushed by a wave spring"
 Spindle sensor,Spindle back plate,glued in a pocket
@@ -239,8 +240,10 @@ Water pump,Water tank,two M4 with rubber washers
 Blow air shuttle,Air valves,two M3 through its body into a strip on the valves
 Blow air switch,Air valves,in a block G1/4 that is screwed to the strip on the valves
 Oil mist unit,Supply tray,two M4 into the tray
-Chip rack,floor,two anchors M8
-Chip bin,Chip rack,slides on it
+Chip rack foot,floor,two anchors M8
+Chip rack,Chip rack foot,welded
+Chip rack shelf,Chip rack,welded
+Chip bin,Chip rack shelf,slides on it
 Chip inlet,Chip rack,welded
 Chip bin flap,Chip bin,"hangs on two wire rings at its upper edge, the air pushes it open"
 Chip bin lid,Chip bin,lies in it with its edge
@@ -264,7 +267,12 @@ Suction wheel,Suction motor,"glued with retaining compound on the shaft, bore 14
 Suction drive,Suction motor plate,"four M3 into the plate, heat paste between"
 Rivets outlet,Suction outlet,closed in its holes
 Suction outlet,Suction case,8 blind rivets 3.2 x 6
-Cabinet,Cabinet foot,rolls out to the back on two rails
+Cabinet foot side,Cabinet foot,welded
+Cabinet,Cabinet foot side,rolls out to the back on two rails
+Cabinet foot side 2,Cabinet foot,welded
+Cabinet,Cabinet foot side 2,rolls out to the back on two rails
+Cabinet foot end,Cabinet foot side 2,welded
+Cabinet foot end 2,Cabinet foot side 2,welded
 Cabinet foot,floor,four anchors M8
 House post,floor,plate and anchor
 House post 2,floor,plate and anchor
