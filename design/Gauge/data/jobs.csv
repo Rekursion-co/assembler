@@ -3988,8 +3988,8 @@ Motors: Drawer magnet bar,Se3e5824a,+z +x +y,cell Motors,1,1,40x8x16,yes,,297,0,
 Motors: Drawer handle,,,cell Motors,1,1,40x19.3x12,no,"POM-C: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Motors: Cut Y base plate,S6354a7ca,+x +y +z,cell Motors,1,1,108x236x12,partly,"295 mm of edges in corners, slots and beside steps",2541,295,0,0,,934,90.0,10.4
 Motors: Cut Y motor plate,Sa288fb9a,+z +x +y,cell Motors,1,1,44.3x8x37.65,partly,21 mm of rims of holes in its sides,563,21,0,0,,398,90.0,3.3
-Motors: Cut Y bearing block,S3d76182a,+z +x +y,cell Motors,1,1,44x16x31,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,387,90.0,14.6
-Motors: Cut Y bearing block 2,S90b35d5a,+z +x +y,cell Motors,1,1,44x14x30,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,385,90.0,14.8
+Motors: Cut Y bearing block,S4a40152a,+z +x +y,cell Motors,1,1,44x16x31,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,385,90.0,14.1
+Motors: Cut Y bearing block 2,Sbc67fc4a,+z +x +y,cell Motors,1,1,44x14x30,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,384,90.0,14.4
 Motors: Cut Y carriage,S5400c1da,-y +x +z,cell Motors,1,1,108x48x10,partly,"142 mm of edges in corners, slots and beside steps",1316,142,0,0,,619,90.0,9.7
 Motors: Cut Y rail bar,Se917fffa,+x +y +z,cell Motors,1,1,16x189x18,yes,,965,0,0,0,,425,90.0,0
 Motors: Cut Y rail bar 2,Se917fffa,+x +y +z,cell Motors,1,1,16x189x18,yes,,965,0,0,0,,425,90.0,0
@@ -3998,8 +3998,8 @@ Motors: Cut head wall,,,cell Motors,1,1,10x225x225,no,"too wide or too thick for
 Motors: Cut head wall 2,,,cell Motors,1,1,10x225x225,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Motors: Cut X base plate,S882366da,-y +x +z,cell Motors,1,1,176x108x12,partly,"251 mm of edges in corners, slots and beside steps",2207,251,0,0,,803,90.0,10.2
 Motors: Cut X motor plate,S1096c92a,-z +y +x,cell Motors,1,1,8x44.3x37.65,partly,21 mm of rims of holes in its sides,563,21,0,0,,397,90.0,3.3
-Motors: Cut X bearing block,Sb7873c1a,-z +y +x,cell Motors,1,1,16x44x31,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Motors: Cut X bearing block 2,Sf4b6778a,-z +y +x,cell Motors,1,1,14x44x30,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
+Motors: Cut X bearing block,S510f083a,-z +y +x,cell Motors,1,1,16x44x31,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Motors: Cut X bearing block 2,S3622a46a,-z +y +x,cell Motors,1,1,14x44x30,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
 Motors: Cut X carriage,S5b5735da,+x +y +z,cell Motors,1,1,48x108x10,partly,"142 mm of edges in corners, slots and beside steps",1294,142,0,0,,592,90.0,9.9
 Motors: Cut X rail bar,S3188580a,-y +x +z,cell Motors,1,1,129x16x18,yes,,706,0,0,0,,397,90.0,0
 Motors: Cut X rail bar 2,S3188580a,-y +x +z,cell Motors,1,1,129x16x18,yes,,706,0,0,0,,397,90.0,0
@@ -4058,8 +4058,8 @@ Motors: Cover magnet bar,Sa5978a2a,+x +y +z,cell Motors,1,1,28x38x10,yes,,387,0,
 Motors: Press deck,,,cell Motors,1,1,190x500x12,no,longer than 492 mm,,,0,0,,,90.0,
 Motors: Press Z base plate,S96e5ba7a,-x +z +y,cell Motors,1,1,108x12x314,partly,"376 mm of edges in corners, slots and beside steps",3167,376,0,0,,1071,90.0,10.7
 Motors: Press Z motor plate,Sa2993bca,-y +x +z,cell Motors,1,1,58.4x44.7x8,partly,"21 mm of rims of holes in its sides, 16 mm of upright corners",698,37,0,0,,404,90.0,4.7
-Motors: Press Z bearing block,S7c6d2aca,-y +x +z,cell Motors,1,1,44x34x16,partly,"26 mm of rims of holes in its sides, 251 mm of edges in corners, slots and beside steps",817,278,0,0,,387,90.0,30.6
-Motors: Press Z bearing block 2,S4cbb6f6a,-y +x +z,cell Motors,1,1,44x34x14,partly,"26 mm of rims of holes in its sides, 251 mm of edges in corners, slots and beside steps",809,278,0,0,,355,90.0,30.9
+Motors: Press Z bearing block,Sc8bb681a,-y +x +z,cell Motors,1,1,44x34x16,partly,"26 mm of rims of holes in its sides, 232 mm of edges in corners, slots and beside steps",786,259,0,0,,386,90.0,29.7
+Motors: Press Z bearing block 2,S10e7725a,-y +x +z,cell Motors,1,1,44x34x14,partly,"26 mm of rims of holes in its sides, 232 mm of edges in corners, slots and beside steps",778,259,0,0,,353,90.0,30.0
 Motors: Press Z carriage,S3637811a,+z +x +y,cell Motors,1,1,108x10x92,partly,"227 mm of edges in corners, slots and beside steps",1826,227,0,0,,743,90.0,11.2
 Motors: Press Z rail bar,Sffb67a2a,-x +z +y,cell Motors,1,1,16x18x267,yes,,1295,0,0,0,,491,90.0,0
 Motors: Press Z rail bar 2,Sffb67a2a,-x +z +y,cell Motors,1,1,16x18x267,yes,,1295,0,0,0,,491,90.0,0
@@ -4102,12 +4102,12 @@ Motors: Join Z base plate,Sb209d75a,-x +z +y,cell Motors,1,1,108x12x346,partly,"
 Motors: Grind Z motor plate,S7258baea,-y +x +z,cell Motors,1,1,44.3x37.65x8,partly,21 mm of rims of holes in its sides,563,21,0,0,,397,90.0,3.3
 Motors: Wind Z motor plate,S7258baea,-y +x +z,cell Motors,1,1,44.3x37.65x8,partly,21 mm of rims of holes in its sides,563,21,0,0,,397,90.0,3.3
 Motors: Join Z motor plate,S7258baea,-y +x +z,cell Motors,1,1,44.3x37.65x8,partly,21 mm of rims of holes in its sides,563,21,0,0,,397,90.0,3.3
-Motors: Grind Z bearing block,S0af94d2a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Motors: Wind Z bearing block,S0af94d2a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Motors: Join Z bearing block,S0af94d2a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Motors: Grind Z bearing block 2,S7592d7da,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
-Motors: Wind Z bearing block 2,S7592d7da,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
-Motors: Join Z bearing block 2,S7592d7da,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
+Motors: Grind Z bearing block,Sc49f317a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Motors: Wind Z bearing block,Sc49f317a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Motors: Join Z bearing block,Sc49f317a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Motors: Grind Z bearing block 2,Sf14c0c5a,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
+Motors: Wind Z bearing block 2,Sf14c0c5a,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
+Motors: Join Z bearing block 2,Sf14c0c5a,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
 Motors: Grind Z carriage,S7dafab9a,+z +x +y,cell Motors,1,1,108x10x92,partly,"227 mm of edges in corners, slots and beside steps",1826,227,0,0,,743,90.0,11.2
 Motors: Wind Z carriage,S7dafab9a,+z +x +y,cell Motors,1,1,108x10x92,partly,"227 mm of edges in corners, slots and beside steps",1826,227,0,0,,743,90.0,11.2
 Motors: Grind Z rail bar,Sc22d0dba,-x +z +y,cell Motors,1,1,16x18x299,yes,,1423,0,0,0,,494,90.0,0
@@ -4140,12 +4140,12 @@ Motors: Wind X base plate,S81ad697a,+z +x +y,cell Motors,1,1,152x12x108,partly,"
 Motors: Grind X motor plate,S6425f7aa,+y +z +x,cell Motors,1,1,8x37.65x44.3,partly,21 mm of rims of holes in its sides,563,21,0,0,,398,90.0,3.3
 Motors: Wind X motor plate,S6425f7aa,+y +z +x,cell Motors,1,1,8x37.65x44.3,partly,21 mm of rims of holes in its sides,563,21,0,0,,398,90.0,3.3
 Motors: Join X motor plate,S6425f7aa,+y +z +x,cell Motors,1,1,8x37.65x44.3,partly,21 mm of rims of holes in its sides,563,21,0,0,,398,90.0,3.3
-Motors: Grind X bearing block,Sf362492a,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,387,90.0,14.6
-Motors: Wind X bearing block,Sf362492a,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,387,90.0,14.6
-Motors: Join X bearing block,Sf362492a,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,387,90.0,14.6
-Motors: Grind X bearing block 2,S3fcd8a3a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,385,90.0,14.8
-Motors: Wind X bearing block 2,S3fcd8a3a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,385,90.0,14.8
-Motors: Join X bearing block 2,S3fcd8a3a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,385,90.0,14.8
+Motors: Grind X bearing block,Sc32a40ea,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,385,90.0,14.1
+Motors: Wind X bearing block,Sc32a40ea,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,385,90.0,14.1
+Motors: Join X bearing block,Sc32a40ea,+y +z +x,cell Motors,1,1,16x31x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,385,90.0,14.1
+Motors: Grind X bearing block 2,Saf57274a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,384,90.0,14.4
+Motors: Wind X bearing block 2,Saf57274a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,384,90.0,14.4
+Motors: Join X bearing block 2,Saf57274a,+y +z +x,cell Motors,1,1,14x30x44,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,384,90.0,14.4
 Motors: Grind X carriage,Sa5cb7eca,-x +z +y,cell Motors,1,1,48x10x108,partly,"142 mm of edges in corners, slots and beside steps",1294,142,0,0,,590,90.0,9.9
 Motors: Wind X carriage,Sa5cb7eca,-x +z +y,cell Motors,1,1,48x10x108,partly,"142 mm of edges in corners, slots and beside steps",1294,142,0,0,,590,90.0,9.9
 Motors: Grind X rail bar,S77c6e71a,+z +x +y,cell Motors,1,1,105x18x16,yes,,592,0,0,0,,386,90.0,0
@@ -4158,7 +4158,8 @@ Motors: Join X nut housing,Sd485733a,+y +z +x,cell Motors,1,1,30x28.5x42,partly,
 Motors: Spindle back,S17f26f3a,-x +z +y,cell Motors,1,1,48x10x166,partly,"85 mm of edges in corners, slots and beside steps",1216,85,0,0,,521,90.0,6.3
 Motors: Spindle plate,Sb366f5aa,+x +y +z,cell Motors,1,1,48x96x12,partly,"21 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",1000,63,0,0,,443,90.0,5.7
 Motors: Spindle housing,,,cell Motors,1,1,34x34x44,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-Motors: Quill,,,cell Motors,1,1,8x8x122,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Motors: Quill,,,cell Motors,1,1,11x11x125,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Motors: Quill sleeve,,,cell Motors,1,1,11.2x11.2x18,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Motors: Grind hood,,,cell Motors,1,1,8x80x60,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Motors: Grind hood leg,S38e7b8ea,-z +y +x,cell Motors,1,1,14x40x98,partly,"10 mm of rims of holes in its sides, 62 mm of edges in corners, slots and beside steps",730,72,0,0,,473,90.0,8.9
 Motors: Wind deck,,,cell Motors,1,1,190x500x12,no,longer than 492 mm,,,0,0,,,90.0,
@@ -4217,8 +4218,8 @@ Motors: Runner motor plate,S5b13bf0a,-y +x +z,cell Motors,1,1,54x70x53,partly,"1
 Motors: Runner idler plate,S69da84ba,-z +y +x,cell Motors,1,1,20x32x30.8,partly,"13 mm of rims of holes in its sides, 17 mm of edges in corners, slots and beside steps",410,30,0,0,,390,90.0,6.7
 Motors: Runner Z base plate,S7398792a,-x +z +y,cell Motors,1,1,108x12x306,partly,"93 mm of rims of holes in its sides, 210 mm of edges in corners, slots and beside steps",2594,303,0,0,,819,90.0,10.5
 Motors: Runner Z motor plate,S404ce56a,-y +x +z,cell Motors,1,1,44.3x37.65x8,partly,21 mm of rims of holes in its sides,563,21,0,0,,398,90.0,3.3
-Motors: Runner Z bearing block,Sf42c473a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Motors: Runner Z bearing block 2,S01c72e3a,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
+Motors: Runner Z bearing block,S7082d25a,-y +x +z,cell Motors,1,1,44x31x16,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Motors: Runner Z bearing block 2,S864329da,-y +x +z,cell Motors,1,1,44x30x14,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
 Motors: Runner Z carriage,S242ce57a,+z +x +y,cell Motors,1,1,108x10x92,partly,"227 mm of edges in corners, slots and beside steps",1826,227,0,0,,756,90.0,11.2
 Motors: Runner Z rail bar,S1fe883aa,-x +z +y,cell Motors,1,1,16x18x259,yes,,1245,0,0,0,,484,90.0,0
 Motors: Runner Z rail bar 2,S1fe883aa,-x +z +y,cell Motors,1,1,16x18x259,yes,,1245,0,0,0,,484,90.0,0
@@ -4246,7 +4247,7 @@ Motors: Tank strap,,,cell Motors,1,1,20x203.2x203.2,no,"too wide or too thick fo
 Motors: Tank strap 2,,,cell Motors,1,1,20x203.2x203.2,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Motors: Riser,,,cell Motors,1,1,168x30x460,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Motors: Riser 2,,,cell Motors,1,1,88x30x460,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
-Motors: Back channel,,,cell Motors,1,1,1225x16x195,no,longer than 492 mm,,,0,0,,,90.0,
+Motors: Back channel,,,cell Motors,1,1,1220x16x195,no,longer than 492 mm,,,0,0,,,90.0,
 Motors: Smoke duct,,,cell Motors,1,1,100x99x808,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Bed,,,cell Mill,1,1,810x556x120,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Y rail seat,,,cell Mill,1,1,40x528x12,no,longer than 492 mm,,,0,0,,,90.0,
@@ -4268,15 +4269,21 @@ Mill: X gusset,S5bdcb53a,-x +z +y,cell Mill,1,1,12x57x16,yes,,353,0,0,0,,436,90.
 Mill: X gusset 2,S5bdcb53a,-x +z +y,cell Mill,1,1,12x57x16,yes,,353,0,0,0,,436,90.0,0
 Mill: X nut housing,Sc2dfe2aa,+y +z +x,cell Mill,1,1,48x41x60,partly,53 mm of rims of holes in its sides,854,53,0,0,,409,90.0,5.6
 Mill: Z slide,Sccb48a3a,-x +z +y,cell Mill,1,1,104x20x222,partly,"260 mm of edges in corners, slots and beside steps",2432,260,0,0,,924,90.0,9.6
-Mill: Z bearing housing,Sfb7d7faa,-y +x +z,cell Mill,1,1,33x27.5x35,partly,"26 mm of rims of holes in its sides, 41 mm of edges in corners, slots and beside steps",572,67,0,0,,396,90.0,10.6
+Mill: Z bearing housing,S891cc85a,-y +x +z,cell Mill,1,1,33x27.5x37.5,partly,"26 mm of rims of holes in its sides, 270 mm of edges in corners, slots and beside steps, 3 mm of upright corners",814,299,0,0,,386,90.0,33.1
+Mill: Z sleeve,,,cell Mill,1,1,14x14x2,no,thinner than 3 mm,,,0,0,,,90.0,
+Mill: Z sleeve 2,,,cell Mill,1,1,14x14x4,no,shorter than 16 mm,,,0,0,,,90.0,
 Mill: Z nut bracket,Se6debf0a,-y +x +z,cell Mill,1,1,40x27x20,partly,26 mm of rims of holes in its sides,536,26,0,0,,384,90.0,4.4
 Mill: Spindle,,,cell Mill,1,1,80x80x300,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Mill: Spindle nut,,,cell Mill,1,1,72x72x4.9,no,no two flat sides for the jaws,,,0,0,,,90.0,
-Mill: Spindle spacer inner,,,cell Mill,1,1,40x40x17,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-Mill: Spindle spacer outer,,,cell Mill,1,1,62x62x17,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Mill: Spindle spacer inner,,,cell Mill,1,1,40x40x11,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Mill: Spindle spacer outer,,,cell Mill,1,1,62x62x11,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Mill: Spindle spacer front,,,cell Mill,1,1,62x62x0.5,no,thinner than 3 mm,,,0,0,,,90.0,
+Mill: Spindle spacer front inner,,,cell Mill,1,1,40x40x0.5,no,thinner than 3 mm,,,0,0,,,90.0,
+Mill: Spindle shaft nut,,,cell Mill,1,1,48x48x6,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Mill: Water sleeve,,,cell Mill,1,1,68.9x68.9x65,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Mill: Spindle back plate,,,cell Mill,1,1,68.9x68.9x28.5,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Mill: Spindle tube,,,cell Mill,1,1,68.9x68.9x56.5,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Mill: Spindle spring ring,,,cell Mill,1,1,21x21x1,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Drawbar,,,cell Mill,1,1,28x28x180,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Mill: Cylinder floor,,,cell Mill,1,1,72x72x34,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Mill: Cylinder wall,,,cell Mill,1,1,72x72x30,no,no two flat sides for the jaws,,,0,0,,,90.0,
@@ -4310,6 +4317,8 @@ Mill: Clamp bar 2,Sb566cb1s,+x +y +z,cell Mill,1,1,19x168x18.3,partly,"40 mm of 
 Mill: Clamp motor plate 2,S56462caa,-z +y +x,cell Mill,1,1,8x62x47,partly,21 mm of rims of holes in its sides,715,21,0,0,,415,90.0,2.6
 Mill: Arm shaft,,,cell Mill,1,1,16x16x90,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Mill: Arm bridge,S9597c1da,-y +x +z,cell Mill,1,1,68x102x55,partly,"166 mm of edges in corners, slots and beside steps",1441,166,0,0,,647,90.0,10.4
+Mill: Arm thrust ring,,,cell Mill,1,1,27x27x13,no,"POM-C: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+Mill: Arm thrust ring 2,,,cell Mill,1,1,27x27x16,no,"POM-C: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Mill: Arm motor plate,Sddf9c81a,-z +y +x,cell Mill,1,1,14x67x44,partly,"42 mm of rims of holes in its sides, 60 mm of edges in corners, slots and beside steps, 42 mm of upright corners",834,144,0,0,,467,90.0,15.5
 Mill: Arm,,,cell Mill,1,1,26x152x24,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Mill: Setter post,Sc0c27a9a,-x +z +y,cell Mill,1,1,44x18x142,partly,50 mm of rims of holes in its sides,884,51,0,0,,425,90.0,5.2
@@ -4325,8 +4334,8 @@ Mill: Shelf ledge,S884a11es,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,50
 Mill: Shelf ledge 2,S884a11es,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,507,90.0,0
 Mill: Shelf ledge 3,S884a11es,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,507,90.0,0
 Mill: Lift nut bracket,S251fc9ba,+x +y +z,cell Mill,1,1,40x42x16,partly,26 mm of rims of holes in its sides,580,26,0,0,,388,90.0,4.1
-Mill: Lift motor bracket,S5273653a,-y +x +z,cell Mill,1,1,74x72x10,yes,,931,0,0,0,,451,90.0,0
-Mill: Lift bracket rib,S22a0d5fs,-y +x +z,cell Mill,1,1,36x33x50,yes,,502,0,0,0,,494,90.0,0
+Mill: Lift motor bracket,Sb53328aa,-y +x +z,cell Mill,1,1,74x72x19,partly,"69 mm of edges in corners, slots and beside steps",980,69,0,0,,445,90.0,6.3
+Mill: Lift bracket rib,S0b6b949s,-y +x +z,cell Mill,1,1,36x33x41,yes,,466,0,0,0,,480,90.0,0
 Mill: Lift motor stand,Sf34f345a,-z +y +x,cell Mill,1,1,54x67x32,partly,"368 mm of rims of holes in its sides, 56 mm of edges in corners, slots and beside steps, 28 mm of upright corners",1308,452,0,0,,446,90.0,31.1
 Mill: Store post 2,,,cell Mill,1,1,50x50x690,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Post foot 2,S5b401c3s,+x +y +z,cell Mill,1,1,66x90x10,yes,,777,0,0,0,,479,90.0,0
@@ -4335,8 +4344,8 @@ Mill: Shelf ledge 4,S703b686s,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,
 Mill: Shelf ledge 5,S703b686s,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,507,90.0,0
 Mill: Shelf ledge 6,S703b686s,-z +y +x,cell Mill,1,1,16x236x10,yes,,1079,0,0,0,,507,90.0,0
 Mill: Lift nut bracket 2,S44244c5a,+x +y +z,cell Mill,1,1,40x42x16,partly,26 mm of rims of holes in its sides,580,26,0,0,,388,90.0,4.1
-Mill: Lift motor bracket 2,Scfd3a16a,-y +x +z,cell Mill,1,1,74x72x10,yes,,931,0,0,0,,451,90.0,0
-Mill: Lift bracket rib 2,S8448c49s,-y +x +z,cell Mill,1,1,36x33x50,yes,,502,0,0,0,,494,90.0,0
+Mill: Lift motor bracket 2,S9941a76a,-y +x +z,cell Mill,1,1,74x72x19,partly,"69 mm of edges in corners, slots and beside steps",980,69,0,0,,445,90.0,6.3
+Mill: Lift bracket rib 2,Sebe6582s,-y +x +z,cell Mill,1,1,36x33x41,yes,,466,0,0,0,,481,90.0,0
 Mill: Lift motor stand 2,S17c1b16a,+x +y +z,cell Mill,1,1,54x67x32,partly,"538 mm of edges in corners, slots and beside steps, 120 mm of upright corners",1505,658,0,0,,533,90.0,39.4
 Mill: Store yoke,,,cell Mill,1,1,528x38x12,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Supply tray,,,cell Mill,1,1,248x410x4,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
@@ -4347,7 +4356,9 @@ Mill: Radiator bracket,,,cell Mill,1,1,15x2x65.5,no,thinner than 3 mm,,,0,0,,,90
 Mill: Radiator bracket 2,,,cell Mill,1,1,15x2x65.5,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Radiator shroud,,,cell Mill,1,1,120x30x120,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Mill: Chip bin,,,cell Mill,1,1,234x233x520,no,longer than 492 mm,,,0,0,,,90.0,
-Mill: Chip rack,,,cell Mill,1,1,242x294x750,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Chip rack,,,cell Mill,1,1,242x6x750,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Chip rack foot,Sb13a6d8s,-y +x +z,cell Mill,1,1,242x50x6,yes,,1305,0,0,0,,557,90.0,0
+Mill: Chip rack shelf,,,cell Mill,1,1,242x238x6,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Mill: Chip inlet,,,cell Mill,1,1,38x56.5x38,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Mill: Chip bin flap,,,cell Mill,1,1,48x1x48,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Chip bin lid,,,cell Mill,1,1,234x233x16.5,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
@@ -4360,7 +4371,11 @@ Mill: Suction motor plate,,,cell Mill,1,1,231x8x176,no,"too wide or too thick fo
 Mill: Suction wheel,,,cell Mill,1,1,118x39x118,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Mill: Suction washer,,,cell Mill,1,1,22x2x22,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Suction outlet,S851f9fbs,+x +y +z,cell Mill,1,1,150x155x42,partly,"1097 mm of edges in corners, slots and beside steps, 160 mm of upright corners, no flat ends for the pads, so only one side",2401,1257,0,0,,485,90.0,47.1
-Mill: Cabinet foot,,,cell Mill,1,1,108x708x80,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Cabinet foot,,,cell Mill,1,1,108x708x3,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Cabinet foot side,,,cell Mill,1,1,3x708x77,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Cabinet foot side 2,,,cell Mill,1,1,3x708x77,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Cabinet foot end,S950c582s,+z +x +y,cell Mill,1,1,102x3x77,yes,,728,4,0,0,,481,90.0,0
+Mill: Cabinet foot end 2,S950c582s,+z +x +y,cell Mill,1,1,102x3x77,yes,,728,4,0,0,,481,90.0,0
 Mill: Housing front,,,cell Mill,1,1,1192x1.5x780,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Housing left,,,cell Mill,1,1,1.5x777x780,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Housing right,,,cell Mill,1,1,1.5x779x780,no,thinner than 3 mm,,,0,0,,,90.0,
@@ -4393,14 +4408,16 @@ Lathe: Console filling,,,cell Lathe,1,1,168x255x88,no,"too wide or too thick for
 Lathe: Rail seat,,,cell Lathe,1,1,1120x40x20,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: Rail seat 2,,,cell Lathe,1,1,1120x40x20,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: End plate,S89ed92ds,-z +y +x,cell Lathe,1,1,12x300x100,yes,,1826,0,0,0,,733,90.0,0
-Lathe: Screw seat,S22c3db4s,-z +y +x,cell Lathe,1,1,36x52x49,partly,"56 mm of edges in corners, slots and beside steps",749,56,0,0,,457,90.0,6.8
+Lathe: Screw seat,Sb537adas,-z +y +x,cell Lathe,1,1,36x52x49,partly,"66 mm of edges in corners, slots and beside steps",768,66,0,0,,459,90.0,7.7
 Lathe: Head seat,Sa7ce183s,-y +x +z,cell Lathe,1,1,155x150x15,yes,,1343,0,0,0,,614,90.0,0
 Lathe: Head base,S6d84fbfa,-y +x +z,cell Lathe,1,1,145x140x15,partly,"249 mm of edges in corners, slots and beside steps",2112,248,0,0,,711,90.0,10.6
-Lathe: Head plate front,Sc9f4e9ba,+y +z +x,cell Lathe,1,1,36x140x176,partly,"63 mm of rims of holes in its sides, 292 mm of edges in corners, slots and beside steps",2457,355,0,0,,640,90.0,13.0
-Lathe: Head plate rear,S28449f3a,+y +z +x,cell Lathe,1,1,28x140x244,partly,"63 mm of rims of holes in its sides, 1665 mm of edges in corners, slots and beside steps, 92 mm of upright corners, no flat ends for the pads, so only one side",3157,1820,0,0,,444,90.0,51.9
+Lathe: Head plate front,S0aaf72ca,+y +z +x,cell Lathe,1,1,36x140x176,partly,"63 mm of rims of holes in its sides, 292 mm of edges in corners, slots and beside steps",2498,355,0,0,,682,90.0,12.8
+Lathe: Head plate rear,S150b5eea,+y +z +x,cell Lathe,1,1,28x140x244,partly,"63 mm of rims of holes in its sides, 1659 mm of edges in corners, slots and beside steps, 92 mm of upright corners, no flat ends for the pads, so only one side",3195,1814,0,0,,449,90.0,51.1
 Lathe: Head side,S84af6a5a,-x +z +y,cell Lathe,1,1,81x10x176,partly,62 mm of rims of holes in its sides,1130,62,0,0,,421,90.0,5.0
 Lathe: Head side 2,S84af6a5a,-x +z +y,cell Lathe,1,1,81x10x176,partly,62 mm of rims of holes in its sides,1130,62,0,0,,421,90.0,5.0
 Lathe: Work spindle,,,cell Lathe,1,1,224x64x64,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+Lathe: Head cover,,,cell Lathe,1,1,6x100x100,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Lathe: Work spindle tube,,,cell Lathe,1,1,86x58x58,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Lathe: Z drive block,S34bdd45a,+y +z +x,cell Lathe,1,1,54x80x143,partly,"218 mm of edges in corners, slots and beside steps, 108 mm of upright corners",1944,326,0,0,,700,90.0,15.1
 Lathe: Z motor plate,Scaf7dd9a,-z +y +x,cell Lathe,1,1,8x76x64,partly,"69 mm of edges in corners, slots and beside steps",1235,69,0,0,,529,90.0,5.0
 Lathe: Z bearing cover,S0e7253fa,+y +z +x,cell Lathe,1,1,5.5x40x40,partly,"232 mm of edges in corners, slots and beside steps",745,232,0,0,,422,90.0,28.0
@@ -4409,20 +4426,26 @@ Lathe: Z nut housing,S65d22bea,-z +y +x,cell Lathe,1,1,36x52x47,partly,53 mm of 
 Lathe: Scale arm,S4456981a,+z +x +y,cell Lathe,1,1,82x8x74,partly,"21 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps",783,49,0,0,,420,90.0,5.6
 Lathe: Cross slide,,,cell Lathe,1,1,199x166x16,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Lathe: X motor plate,Sb2a2c6da,+z +x +y,cell Lathe,1,1,44x8x49.5,partly,"21 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",734,63,0,0,,406,90.0,7.8
-Lathe: X bearing housing,S697a23aa,-x +z +y,cell Lathe,1,1,48x16x25,partly,"21 mm of rims of holes in its sides, 31 mm of edges in corners, slots and beside steps",490,52,0,0,,379,90.0,9.6
+Lathe: X bearing housing,Sc06f245a,-x +z +y,cell Lathe,1,1,48x12.5x25,partly,"21 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",531,64,0,0,,392,90.0,10.9
+Lathe: X bearing cover,S4cbac5fa,+z +x +y,cell Lathe,1,1,34x5.5x23.5,partly,"213 mm of edges in corners, slots and beside steps",552,213,0,0,,365,90.0,34.8
+Lathe: X sleeve,,,cell Lathe,1,1,12x2x12,no,thinner than 3 mm,,,0,0,,,90.0,
 Lathe: X nut housing,Se76ad31a,-y +x +z,cell Lathe,1,1,46x32x26,partly,"162 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",841,230,0,0,,446,90.0,24.7
 Lathe: Tilt housing,,,cell Lathe,1,1,90x94x72,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Lathe: Tilt shaft,,,cell Lathe,1,1,25x122x25,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Lathe: Tilt sleeve,,,cell Lathe,1,1,30x13x30,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Lathe: Tilt sleeve 2,,,cell Lathe,1,1,30x3x30,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Lathe: Tilt motor plate,Sdc64ecda,+y +z +x,cell Lathe,1,1,8x59x79.7,partly,"85 mm of edges in corners, slots and beside steps",1054,85,0,0,,461,90.0,7.3
 Lathe: Nozzle holder,S5ba99bfa,-x +z +y,cell Lathe,1,1,49x25x30,partly,"107 mm of rims of holes in its sides, 96 mm of edges in corners, slots and beside steps, 50 mm of upright corners",705,253,0,0,,424,90.0,32.3
 Lathe: Spindle arm,S55d3827s,+z +x +y,cell Lathe,1,1,173x13x67,partly,"21 mm of rims of holes in its sides, 615 mm of edges in corners, slots and beside steps, 13 mm of upright corners, no flat ends for the pads, so only one side",1241,648,0,0,,326,90.0,47.0
-Lathe: Grinding spindle,,,cell Lathe,1,1,75x132,no,a round face lies at an angle,,,0,0,,,90.0,
+Lathe: Grinding spindle,,,cell Lathe,1,1,75x127,no,a round face lies at an angle,,,0,0,,,90.0,
 Lathe: Spindle clamp,S042db10a,+y +z +x,cell Lathe,1,1,24x79x96,partly,"63 mm of rims of holes in its sides, 96 mm of upright corners",1012,159,0,0,,359,90.0,14.1
 Lathe: Spindle strap,S74a8f78a,+y +z +x,cell Lathe,1,1,24x40.8x96,partly,"152 mm of rims of holes in its sides, 24 mm of upright corners",927,176,0,0,,427,90.0,17.1
 Lathe: Spindle strap 2,S74a8f78a,+y +z +x,cell Lathe,1,1,24x40.8x96,partly,"152 mm of rims of holes in its sides, 24 mm of upright corners",927,176,0,0,,427,90.0,17.1
 Lathe: Spindle clamp 2,S19c1299a,+y +z +x,cell Lathe,1,1,24x79x96,partly,"63 mm of rims of holes in its sides, 96 mm of upright corners",991,159,0,0,,347,90.0,14.4
-Lathe: Wheel shaft,,,cell Lathe,1,1,137.5x25x25,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Lathe: Wheel shaft,,,cell Lathe,1,1,137.5x24x24,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Lathe: Spindle front lid,,,cell Lathe,1,1,5x60x60,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Lathe: Spindle rear plate,,,cell Lathe,1,1,65x23.5,no,a round face lies at an angle,,,0,0,,,90.0,
+Lathe: Speed disc sleeve,,,cell Lathe,1,1,2.5x18x18,no,thinner than 3 mm,,,0,0,,,90.0,
 Lathe: Speed disc,,,cell Lathe,1,1,8x44x44,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Lathe: Spindle cap,,,cell Lathe,1,1,6.5x64.8x64.8,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Lathe: Cable arm,S57dad59a,+x +y +z,cell Lathe,1,1,24x185x12,partly,"17 mm of edges in corners, slots and beside steps",964,17,0,0,,461,90.0,1.6
@@ -4432,6 +4455,7 @@ Lathe: Turret front plate,Saf4b2b5s,-z +y +x,cell Lathe,1,1,6x90x67.5,partly,"56
 Lathe: Turret disc,,,cell Lathe,1,1,120x42,no,a round face lies at an angle,,,0,0,,,90.0,
 Lathe: Turret shaft,,,cell Lathe,1,1,82.4x42x42,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Lathe: Slip ring tab,S9ad1897a,+y +z +x,cell Lathe,1,1,17x34x60,partly,"53 mm of edges in corners, slots and beside steps, 6 mm of upright corners",555,59,0,0,,441,90.0,9.6
+Lathe: Turret sleeve,,,cell Lathe,1,1,5.5x28x28,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Lathe: Turret motor plate,Sc7af281a,-x +z +y,cell Lathe,1,1,44x7x80.7,partly,"21 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",855,63,0,0,,410,90.0,6.7
 Lathe: Rest arm,S28bd0f1s,+x +y +z,cell Lathe,1,1,36x416x20,yes,,2052,0,0,0,,725,90.0,0
 Lathe: Rest base,S4e7de7fa,+x +y +z,cell Lathe,1,1,102x181x14,partly,"16 mm of rims of holes in its sides, 52 mm of edges in corners, slots and beside steps",1456,68,0,0,,529,90.0,4.2
@@ -4451,7 +4475,8 @@ Lathe: Pan,,,cell Lathe,1,1,1070x228x2,no,thinner than 3 mm,,,0,0,,,90.0,
 Lathe: Pan foot,Sc7d29cfa,+z +x +y,cell Lathe,1,1,24x47x18,partly,"10 mm of rims of holes in its sides, 14 mm of edges in corners, slots and beside steps",420,24,0,0,,372,90.0,5.3
 Lathe: Pan foot 2,Sc7d29cfa,+z +x +y,cell Lathe,1,1,24x47x18,partly,"10 mm of rims of holes in its sides, 14 mm of edges in corners, slots and beside steps",420,24,0,0,,372,90.0,5.3
 Lathe: Coolant tank,,,cell Lathe,1,1,680x210x62,no,longer than 492 mm,,,0,0,,,90.0,
-Lathe: Filter bracket,,,cell Lathe,1,1,120x48x420,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+Lathe: Filter bracket,Sb64109ea,-x +z +y,cell Lathe,1,1,120x8x420,yes,,2275,0,0,0,,528,90.0,0
+Lathe: Filter foot,S41f23c5a,-y +x +z,cell Lathe,1,1,120x40x8,yes,,755,0,0,0,,402,90.0,0
 Lathe: Housing left,,,cell Lathe,1,1,16x816x436,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: Housing right,,,cell Lathe,1,1,16x816x436,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: Housing back,,,cell Lathe,1,1,1496x15.5x436,no,longer than 492 mm,,,0,0,,,90.0,
@@ -4466,9 +4491,18 @@ Lathe: Hinge bar 3,Se33ae8ba,+z +x +y,cell Lathe,1,1,120x8x10,yes,,615,0,0,0,,40
 Lathe: Hinge plate,Sa7a139aa,+z +x +y,cell Lathe,1,1,120x6x9.5,yes,,605,0,0,0,,400,90.0,0
 Lathe: Hinge plate 2,Sa7a139aa,+z +x +y,cell Lathe,1,1,120x6x9.5,yes,,605,0,0,0,,400,90.0,0
 Lathe: Hinge plate 3,Sa7a139aa,+z +x +y,cell Lathe,1,1,120x6x9.5,yes,,605,0,0,0,,400,90.0,0
-Lathe: Hatch lock plate,S10fadb4a,+z +x +y,cell Lathe,1,1,155x60.5x69,partly,"53 mm of rims of holes in its sides, 119 mm of edges in corners, slots and beside steps, 126 mm of upright corners",1724,298,0,0,,544,90.0,15.6
-Lathe: Hatch lock plate 2,S10fadb4a,+z +x +y,cell Lathe,1,1,155x60.5x69,partly,"53 mm of rims of holes in its sides, 119 mm of edges in corners, slots and beside steps, 126 mm of upright corners",1724,298,0,0,,544,90.0,15.6
-Lathe: Hatch lock plate 3,S10fadb4a,+z +x +y,cell Lathe,1,1,155x60.5x69,partly,"53 mm of rims of holes in its sides, 119 mm of edges in corners, slots and beside steps, 126 mm of upright corners",1724,298,0,0,,544,90.0,15.6
+Lathe: Hatch lock plate,Se489b86a,+z +x +y,cell Lathe,1,1,155x8x49.5,yes,,850,0,0,0,,379,90.0,0
+Lathe: Hatch lock plate 2,Se489b86a,+z +x +y,cell Lathe,1,1,155x8x49.5,yes,,850,0,0,0,,379,90.0,0
+Lathe: Hatch lock plate 3,Se489b86a,+z +x +y,cell Lathe,1,1,155x8x49.5,yes,,850,0,0,0,,379,90.0,0
+Lathe: Hatch lock shelf,S4b61149a,-y +x +z,cell Lathe,1,1,155x57x10,yes,,993,0,0,0,,468,90.0,0
+Lathe: Hatch lock shelf 2,S4b61149a,-y +x +z,cell Lathe,1,1,155x57x10,yes,,993,0,0,0,,468,90.0,0
+Lathe: Hatch lock shelf 3,S4b61149a,-y +x +z,cell Lathe,1,1,155x57x10,yes,,993,0,0,0,,468,90.0,0
+Lathe: Hatch lock spacer,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
+Lathe: Hatch lock spacer 2,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
+Lathe: Hatch lock spacer 3,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
+Lathe: Hatch lock spacer 4,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
+Lathe: Hatch lock spacer 5,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
+Lathe: Hatch lock spacer 6,S111b5e7a,+x +y +z,cell Lathe,1,1,10x42x9.5,yes,,315,0,0,0,,376,90.0,0
 Lathe: Hatch key bar,Sf2b0687a,-x +z +y,cell Lathe,1,1,20x10x40,yes,,340,0,0,0,,370,90.0,0
 Lathe: Hatch key bar 2,Sf2b0687a,-x +z +y,cell Lathe,1,1,20x10x40,yes,,340,0,0,0,,370,90.0,0
 Lathe: Hatch key bar 3,Sf2b0687a,-x +z +y,cell Lathe,1,1,20x10x40,yes,,340,0,0,0,,370,90.0,0
@@ -4487,9 +4521,9 @@ Gauge: Tool plate rib 2,,,cell Gauge,1,1,10x535x32,no,longer than 492 mm,,,0,0,,
 Gauge: Rail seat,,,cell Gauge,1,1,1185x20x8,no,longer than 492 mm,,,0,0,,,90.0,
 Gauge: Rail seat 2,,,cell Gauge,1,1,1185x20x8,no,longer than 492 mm,,,0,0,,,90.0,
 Gauge: X motor plate,S97a8f65a,+y +z +x,cell Gauge,1,1,12x90x112,partly,"152 mm of edges in corners, slots and beside steps",1665,152,0,0,,594,90.0,8.2
-Gauge: X bearing block,Se48dab2a,-z +y +x,cell Gauge,1,1,20x62x34,partly,"56 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",791,132,0,0,,409,90.0,15.0
-Gauge: X bearing cover,Sc276900a,-z +y +x,cell Gauge,1,1,5.5x46x33,partly,"244 mm of edges in corners, slots and beside steps",741,244,0,0,,416,90.0,29.7
-Gauge: X bearing block 2,S1524bcea,-z +y +x,cell Gauge,1,1,20x62x34,partly,"56 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",759,132,0,0,,406,90.0,15.6
+Gauge: X bearing block,S9e80372a,-z +y +x,cell Gauge,1,1,20x62x34,partly,"56 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",772,126,0,0,,407,90.0,14.6
+Gauge: X bearing cover,S59d0864a,-z +y +x,cell Gauge,1,1,5.5x46x33,partly,"284 mm of edges in corners, slots and beside steps",732,284,0,0,,373,90.0,34.9
+Gauge: X bearing block 2,Sfc0fb3da,-z +y +x,cell Gauge,1,1,20x62x34,partly,"56 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",740,126,0,0,,403,90.0,15.3
 Gauge: Carriage,,,cell Gauge,1,1,190x192x14,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Gauge: X nut housing,S478eb3aa,-z +y +x,cell Gauge,1,1,42x44x32,partly,42 mm of rims of holes in its sides,674,42,0,0,,419,90.0,5.5
 Gauge: X scale arm,Sd8fb54da,-y +x +z,cell Gauge,1,1,82x19.5x13,yes,,514,0,0,0,,406,90.0,0
@@ -4497,14 +4531,14 @@ Gauge: Column,S5370a2ba,-x +z +y,cell Gauge,1,1,160x20x265,partly,"63 mm of rims
 Gauge: Column rib,S29691f1a,+y +z +x,cell Gauge,1,1,12x130x265,partly,"63 mm of rims of holes in its sides, 791 mm of edges in corners, slots and beside steps, 60 mm of upright corners, no flat ends for the pads, so only one side",1715,914,0,0,,247,90.0,48.0
 Gauge: Column rib 2,S29691f1a,+y +z +x,cell Gauge,1,1,12x130x265,partly,"63 mm of rims of holes in its sides, 791 mm of edges in corners, slots and beside steps, 60 mm of upright corners, no flat ends for the pads, so only one side",1715,914,0,0,,247,90.0,48.0
 Gauge: Z slide,Sfd2923aa,+z +x +y,cell Gauge,1,1,170x12x128,partly,"358 mm of edges in corners, slots and beside steps",2596,358,0,0,,946,90.0,12.4
-Gauge: Z bearing block low,S2f0c3d6a,-y +x +z,cell Gauge,1,1,44x24x12,partly,"21 mm of rims of holes in its sides, 44 mm of edges in corners, slots and beside steps",479,65,0,0,,372,90.0,12.2
-Gauge: Z bearing block high,S0d0490ea,-y +x +z,cell Gauge,1,1,44x24x12,partly,"21 mm of rims of holes in its sides, 44 mm of edges in corners, slots and beside steps",479,65,0,0,,383,90.0,12.2
+Gauge: Z bearing block low,S775d364a,-y +x +z,cell Gauge,1,1,44x24x12,partly,"21 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",463,58,0,0,,372,90.0,11.3
+Gauge: Z bearing block high,Sce12526a,-y +x +z,cell Gauge,1,1,44x24x12,partly,"21 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",463,58,0,0,,382,90.0,11.3
 Gauge: Z nut,S73da4b2a,-y +x +z,cell Gauge,1,1,40x24x24,partly,21 mm of rims of holes in its sides,426,21,0,0,,369,90.0,4.4
 Gauge: Z motor plate,Se964a5fa,+x +y +z,cell Gauge,1,1,54x46x6,partly,21 mm of rims of holes in its sides,671,21,0,0,,414,90.0,2.8
 Gauge: Y base plate,S623cd87a,+x +y +z,cell Gauge,1,1,108x484x12,partly,"42 mm of rims of holes in its sides, 464 mm of edges in corners, slots and beside steps",4215,506,0,0,,1263,90.0,10.8
 Gauge: Y motor plate,S3cebb1da,+z +x +y,cell Gauge,1,1,44.3x8x37.65,partly,21 mm of rims of holes in its sides,563,21,0,0,,397,90.0,3.3
-Gauge: Y bearing block,S6583d45a,+z +x +y,cell Gauge,1,1,44x16x31,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",629,102,0,0,,393,90.0,14.6
-Gauge: Y bearing block 2,Sae06b21a,+z +x +y,cell Gauge,1,1,44x14x30,partly,"26 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps",617,102,0,0,,378,90.0,14.8
+Gauge: Y bearing block,Sec3c70ba,+z +x +y,cell Gauge,1,1,44x16x31,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",610,96,0,0,,391,90.0,14.1
+Gauge: Y bearing block 2,S722a1cfa,+z +x +y,cell Gauge,1,1,44x14x30,partly,"26 mm of rims of holes in its sides, 69 mm of edges in corners, slots and beside steps",598,96,0,0,,377,90.0,14.4
 Gauge: Y carriage,S8ee445aa,-y +x +z,cell Gauge,1,1,108x92x10,partly,"21 mm of rims of holes in its sides, 235 mm of edges in corners, slots and beside steps, 20 mm of upright corners",1991,276,0,0,,766,90.0,12.5
 Gauge: Y rail bar,S55e3af8a,+x +y +z,cell Gauge,1,1,16x437x18,yes,,2011,0,0,0,,492,90.0,0
 Gauge: Y rail bar 2,S55e3af8a,+x +y +z,cell Gauge,1,1,16x437x18,yes,,2011,0,0,0,,492,90.0,0
@@ -4519,6 +4553,10 @@ Gauge: Y head block,Sf8bd2d9a,-z +y +x,cell Gauge,1,1,9x74x9.5,yes,,426,0,0,0,,3
 Gauge: Wrist,,,cell Gauge,1,1,108x92x42,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Gauge: Wrist shaft,,,cell Gauge,1,1,25x25x53,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 Gauge: Slip ring holder,,,cell Gauge,1,1,17.8x17.8x4.9,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+Gauge: Wrist ring,,,cell Gauge,1,1,30x30x4.5,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Gauge: Wrist ring 2,,,cell Gauge,1,1,30x30x1.1,no,thinner than 3 mm,,,0,0,,,90.0,
+Gauge: Wrist ring 3,,,cell Gauge,1,1,30x30x0.6,no,thinner than 3 mm,,,0,0,,,90.0,
+Gauge: Wrist shim,,,cell Gauge,1,1,46.8x46.8x1,no,thinner than 3 mm,,,0,0,,,90.0,
 Gauge: Wrist motor plate,,,cell Gauge,1,1,1.5x88.15x41.4,no,thinner than 3 mm,,,0,0,,,90.0,
 Gauge: Gripper plate,Sb11ab9aa,-y +x +z,cell Gauge,1,1,242x56x10,partly,"16 mm of rims of holes in its sides, 9 mm of edges in corners, slots and beside steps, 55 mm of upright corners",1834,79,0,0,,579,90.0,3.9
 Gauge: Jaw screw bearing,,,cell Gauge,1,1,6x18x20,no,"POM-C: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
@@ -4555,14 +4593,18 @@ Gauge: Brush stand,S27c2bd4a,+x +y +z,cell Gauge,1,1,50x50x37,partly,"154 mm of 
 Gauge: Turner block,Sa6f8fc0a,-x +z +y,cell Gauge,1,1,50x44x115,partly,"31 mm of rims of holes in its sides, 72 mm of edges in corners, slots and beside steps",1135,104,0,0,,431,90.0,8.2
 Gauge: Turner plate,Sfba82b9a,-x +z +y,cell Gauge,1,1,107x6x115,partly,"56 mm of edges in corners, slots and beside steps",1496,56,0,0,,559,90.0,3.4
 Gauge: Turner shaft,,,cell Gauge,1,1,16x70x16,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Gauge: Turner sleeve,,,cell Gauge,1,1,14x8x14,no,shorter than 16 mm,,,0,0,,,90.0,
+Gauge: Turner sleeve 2,,,cell Gauge,1,1,14x25x14,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Gauge: Turner sleeve 3,,,cell Gauge,1,1,14x7x14,no,shorter than 16 mm,,,0,0,,,90.0,
 Gauge: Front pad,,,cell Gauge,1,1,14x2x14,no,thinner than 3 mm,,,0,0,,,90.0,
 Gauge: Back pad face,,,cell Gauge,1,1,14x2x14,no,thinner than 3 mm,,,0,0,,,90.0,
 Gauge: Side wall,,,cell Gauge,1,1,12x561x130,no,longer than 492 mm,,,0,0,,,90.0,
 Gauge: Pad carriage,Sb1aca5fa,-z +y +x,cell Gauge,1,1,19x46x99,partly,"113 mm of edges in corners, slots and beside steps, 16 mm of upright corners",974,129,0,0,,552,90.0,11.9
-Gauge: Pad arm,S09600f7a,+z +x +y,cell Gauge,1,1,111x11.5x30,partly,21 mm of rims of holes in its sides,731,21,0,0,,388,90.0,2.5
-Gauge: Back pad,,,cell Gauge,1,1,15x16x15,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-Gauge: Pad screw block,S1fcf5d0a,+z +x +y,cell Gauge,1,1,34x11x28,partly,"21 mm of rims of holes in its sides, 44 mm of edges in corners, slots and beside steps",451,65,0,0,,371,90.0,12.9
-Gauge: Pad screw block 2,S8addffda,+z +x +y,cell Gauge,1,1,34x11x28,partly,"21 mm of rims of holes in its sides, 44 mm of edges in corners, slots and beside steps",451,65,0,0,,381,90.0,12.9
+Gauge: Pad arm,S774dffaa,+z +x +y,cell Gauge,1,1,111x11.5x30,partly,"21 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",768,64,0,0,,396,90.0,7.5
+Gauge: Back pad,,,cell Gauge,1,1,15x17.9x15,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Gauge: Pad sleeve,,,cell Gauge,1,1,11x1.2x11,no,thinner than 3 mm,,,0,0,,,90.0,
+Gauge: Pad screw block,Sfaf360da,+z +x +y,cell Gauge,1,1,34x11x28,partly,"21 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps",402,48,0,0,,370,90.0,10.8
+Gauge: Pad screw block 2,Scb72a5aa,+z +x +y,cell Gauge,1,1,34x11x28,partly,"21 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps",402,48,0,0,,378,90.0,10.8
 Gauge: Pad motor plate,S0f8a9c9a,-x +z +y,cell Gauge,1,1,44x6x44,partly,"43 mm of edges in corners, slots and beside steps",684,43,0,0,,400,90.0,5.6
 Gauge: Hose clip,,,cell Gauge,1,1,10x47x32,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Gauge: Hose clip 2,,,cell Gauge,1,1,10x47x32,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
