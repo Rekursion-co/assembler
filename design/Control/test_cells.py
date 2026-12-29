@@ -1,4 +1,4 @@
-"""The program of the four cells against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
+"""The program of the four cells, the axis cell and its lift against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
 
 python test_cells.py               the default, about two minutes with three processes
 python test_cells.py --long        every played list, every fault, 60 stops for each cell
@@ -78,7 +78,7 @@ def places(cell):
     home = {r['axis']: float(r['home']) for r in rd(p / 'axes.csv')}
     unit = {r['axis']: r['unit'] for r in rd(H / 'cells/axes.csv') if r['cell'] == cell and r['how'] == 'drive'}
     out, at = {}, {}
-    for r in rd(p / 'moves.csv'):
+    for r in rd(p / 'moves.csv') if cell != 'Axis' else [r | dict(motor=n) for n, _, _, L, _ in build_cells._trays() for r in L]:  # fmt: skip
         L = out.setdefault(r['motor'], [])
         if not L:
             at = dict.fromkeys((f'{u}/{n}' for n, u in unit.items()), 0.0)
@@ -86,13 +86,25 @@ def places(cell):
             if k in unit:
                 at[f'{unit[k]}/{k}'] = float(v) - home[k]
         L.append(dict(at))
+    if cell == 'Axis':  # the same tray in the other place: the table goes 310 mm further, but not when it fetches a bit
+        for n, _, _, L, _ in build_cells._trays():
+            if n.startswith('tray of'):
+                continue
+            x, two = 0.0, []
+            for r, at in zip(L, out[n]):
+                if 'X=' in r['to']:
+                    x = 0.0 if r['what'] in ('home', 'over the rack of bits', 'over the next bit') else 310.0
+                two.append(at | {'Axis/X': at['Axis/X'] - x})
+            out[f'{n}, place 2'] = two
     return out
 
 
 def same(m, a, b, wide=0.0, slots=1):
     """slots: the list shows one tooth, the job winds all of them, so the winder may stand at any slot."""
     for n, z in a.items():
-        q = m.cfg['axes'][n]
+        q = m.cfg['axes'].get(n)
+        if q is None:  # the motor of an axis that is not plugged in any more
+            continue
         if q.get('feed') or q.get('turns') == 'free':
             continue
         d = z - b[n]
@@ -113,6 +125,13 @@ class Rig:
         s.dt = DT
         s.S = shop.shop(s.cell)
         s.S.care.rest()  # looks at fixed intervals have a test of their own
+        if s.name == 'Axis':
+            m = s.S.unit()
+            m.homes = {
+                w[1]: s.w.own.mark for w in s.cell.q['work']
+            }  # a person has looked at the first axis of each kind
+            if tray == 2:  # a finished tray lies in the first place and goes out when the next one has come
+                m.lying, s.w.own.trays[1] = {'1': [99, 'a finished tray']}, True
         s.seen, s.last, s.used, s.moves = [], {}, [], []
         s.watch()
         simcell.up(s.P, s.B, DT)
@@ -151,6 +170,10 @@ class Rig:
                 return bad
             if s.S.said:
                 return s.S.said
+            if s.name == 'Axis':  # what is wrong with an axis stands at its job, and the cell goes on
+                r = next((r for r in s.S.L if r['state'] == 'look'), None)
+                if r:
+                    return r['why']
             if s.B.now - t > most:
                 return f'not finished after {most:.0f} s: ' + '; '.join(
                     f'{m.name} {m.words()}' for m in s.cell.m.values() if m.job
@@ -184,6 +207,7 @@ class Rig:
         coil, s.cell = s.cell.coil, cells.Cell(s.name, s.P)
         s.cell.coil = coil  # the list of jobs has written it down at once
         s.K = {s.name: s.cell}
+        simcell.beside(s.B, s.K)
         s.man.plant = s.P
         old, s.S = s.S, shop.shop(s.cell)
         s.S.L, s.S.going, s.S.care.last = L, old.going, old.care.last
@@ -303,6 +327,14 @@ def kinds(cell, long):
         ]
     if cell == 'Lift':
         return [(w[2]['trip'], dict(list=w[1], par=w[2]), 1) for w in q['work']]
+    if cell == 'Axis':  # one tray of each sort, or every kind of tray that the line needs, by turns in both places
+        out, seen = [], set()
+        for w in q['work']:
+            sort = w[1] if long else ' '.join(re.split(r' \d+ mm', w[1]))
+            if sort not in seen:
+                seen.add(sort)
+                out.append((w[1], dict(list=w[1], par=w[2]), 1 + len(out) % 2))
+        return out
     if cell == 'Lathe':
         L = q['played'] if long else ['longest screw', 'short part, thick', 'ways of the shortest unit']
         real = {}
@@ -330,6 +362,8 @@ def kinds(cell, long):
 def covered(rig, spec, P):
     """'' or the first played place that the drives did not reach in its order. In the motor cell each piece of the list keeps its order, the pieces of different units overlap."""
     q, name = rig.cell.q, spec['list']
+    if q['cell'] == 'Axis':
+        name = rig.S.unit().ended['spec']['list']  # it has chosen the place by itself
     if name in q.get('turned', ()):
         at = {n: 0.0 for u in q['units'].values() for n in u}
         P = {name: [at := at | r[3] for r in q['lists'][name]]}
@@ -416,6 +450,11 @@ class Film:
 
 
 # --- stops on the way ---
+def given(rig):
+    """The axis cell gives a screw or a measurement that a stop has cut off to a person, and says so. Then the tool does not go there a second time."""
+    return any('The cell was stopped' in r.get('why', '') for m in rig.cell.m.values() for r in getattr(m, 'results', ()))
+
+
 def strayed(film, rig):
     """'' when every unit went to the same places as without the stop. With several motors on the way a stop may change whose turn is next, so each step of each job is looked up by itself."""
     if film.n == 1:
@@ -493,13 +532,20 @@ def stops(film, n, seed, when=None):
             continue
         goal = n0 + 6
         why = rig.run(900.0, lambda: len(rig.seen) >= goal)
+        if given(rig) or 'The cell was stopped' in why:
+            kind['for a person'] += 1
+            rig.run(3000.0)
+            q = rig.S.L[0]
+            if q['state'] != 'look' or 'stopped' not in q['why'] or rig.bad():
+                bad.append(f"{film.cell}, {how} at {t:.1f} s: a piece of work was cut off, and the axis counts as {q['state']} {rig.bad()}")  # fmt: skip
+            continue
         if why:
             bad.append(f'{film.cell}, {how} at {t:.1f} s: {why}')
             continue
         far = strayed(film, rig)
         bad += [f'{film.cell}, {how} at {t:.1f} s: {far}'] if far else []
     film.kinds = kind
-    return sum(kind.values()) - kind['home by hand'], bad
+    return sum(kind.values()) - kind['home by hand'] - kind['for a person'], bad
 
 
 def edges(film, each=1):
@@ -691,8 +737,11 @@ BLIND = [
 ]
 
 
+TURNS = 'seat', 'screw', 'tighten', 'runin', 'play'  # orders of the axis cell that look at a signal all the time
 ALSO = {  # another signal shows it, or the axis itself is named
     'Turret lock': ['Turret pin sensor'],
+    'Tray motor 1 load': ['next to no torque', 'blocked'],
+    'Tray motor 2 load': ['next to no torque', 'blocked'],
     'Laser source power': ['Stacker lift'],
     'Laser source beam': ['Stacker lift'],
     'Air dryer and valves cutting air': ['Stacker lift'],
@@ -709,6 +758,7 @@ ALSO = {  # another signal shows it, or the axis itself is named
 }
 ONLY = {  # jobs that show only what no other job shows: the names of the faults that are planted there
     ('Motors', 'force block'): '.*force block.*|the springs under .*|(Press|Join) spring switch.*',
+    ('Axis', 'linear unit 200 mm'): '.*Tray motor 1.*',
     ('Gauge', 'plate with the master rings'): '(Puff|Cutter air) valve.*|Air pressure stuck at 1',
 }
 
@@ -723,7 +773,7 @@ def plan(film):
 
     def first(n, wrong):
         """The first order that sees a value that does not fit. A guard counts from its beginning."""
-        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict', 'angle', 'least') and wrong(do, r)), None)  # fmt: skip
+        return next((t for t, _, do, what, r in film.used if (what == n or r.get('hard') == n) and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict', 'angle', 'least', *TURNS) and wrong(do, r)), None)  # fmt: skip
 
     def add(name, plant, t, *words):
         out.append((name, plant, t, words))
@@ -754,7 +804,7 @@ def plan(film):
                     continue  # shows only with the other tray: tray() plants it
                 add(f'{n} stuck at {v}', stick(n, ('pulses' if v else False) if k == 'turns' else bool(v)), t, n)
         elif k in ('ai', 'ib', 'current', 'lag', 'spindle'):
-            band = lambda v: lambda do, r: do in ('within', 'guard') and not r.get('low', -9e9) <= v <= r.get('high', 9e9) or do in ('squeeze', 'touch') and v < r['low'] or do == 'squeeze' and r.get('high') is not None and v > r['high'] or do == 'verdict' and not r.get('low', -9e9) <= v <= r.get('high', r.get('value')) or do == 'least' and r['begin'] and v < r['low'] or do == 'angle'  # fmt: skip
+            band = lambda v: lambda do, r: do in ('within', 'guard') and not r.get('low', -9e9) <= v <= r.get('high', 9e9) or do in ('squeeze', 'touch') and v < r['low'] or do == 'squeeze' and r.get('high') is not None and v > r['high'] or do == 'verdict' and not r.get('low', -9e9) <= v <= r.get('high', r.get('value')) or do == 'least' and r['begin'] and v < r['low'] or do == 'angle' or do in TURNS  # fmt: skip
             for v in (0.0, s['full']):
                 t = first(n, band(v))
                 if t is None and not v and any(do == 'keep' and what == n for _, _, do, what, _ in film.used):
@@ -770,6 +820,9 @@ def plan(film):
             add(f'{n} gives no answer', stick(n, None), t, n)
             add(f'{n} stands still', stick(n, 41.7), t, n)
             add(f'{n}: its axis has slipped by 0.2 mm', lambda rig, a=s['axis']: rig.w.slid.update({a: 0.2}), t, n)
+        elif k == 'camera':
+            t = next((t for t, _, do, what, _ in film.used if what == n), None)
+            add(f'{n} gives no picture', lambda rig, n=n: rig.w.dead.add(n), t, 'No picture')
         elif k == 'heat':
             add(
                 f'{n}: wire broken',
@@ -819,8 +872,21 @@ def plan(film):
     # what is missing, broken or open
     at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
     gone = lambda *g: lambda rig: rig.w.gone.update(g)
+    mean = dict(  # moments of the axis cell that no signal names
+        probe=lambda do, r: do in ('trace', 'play'),
+        presses=lambda do, r: do == 'least' and 'without a force' in r['say'],
+        must=lambda do, r: do == 'seat' and r['must'],
+        straight=lambda do, r: do == 'trace',
+        runin=lambda do, r: do == 'runin',
+    )
+    soon = lambda k: next((t - 12.0 for t, _, do, _, r in film.used if mean[k](do, r)), None)
     for name, g, t, words in GONE[film.cell]:
-        add(name, gone(g), at(t) if t in sig else film.end - 100.0 if t == 'last' else t, *words)
+        add(
+            name,
+            gone(g),
+            soon(t) if t in mean else at(t) if t in sig else film.end - 100.0 if t == 'last' else t,
+            *words,
+        )
     for n, s in sig.items():
         if s['kind'] in ('spindle', 'dial') and any(
             what == n and do == 'dial' and r['value'] for _, _, do, what, r in film.used
@@ -831,7 +897,7 @@ def plan(film):
                 add(f'{n} runs too fast', lambda rig, n=n: rig.w.slip.update({n: 1.4}), t, n)
                 add(f'{n} falls back while it works', lambda rig, n=n: rig.w.slip.update({n: 0.5}), t + 30.0, n)
     for i, f in enumerate((0.2, 0.5, 0.8)):
-        add(f'a hatch opens, {i + 1}', lambda rig: setattr(rig.w, 'shut', False), film.end * f, 'hatch')
+        add(f'a hatch opens, {i + 1}', lambda rig: setattr(rig.w, 'shut', False), film.end * f, 'door' if film.cell == 'Lift' else 'hatch')
         add(
             f'the mains fail, {i + 1}',
             lambda rig: setattr(rig.w, 'mains', False),
@@ -845,6 +911,23 @@ def plan(film):
 
 
 GONE = dict(
+    Axis=[
+        ('no tray comes', 'tray', 0.0, ['did not catch the bar']),
+        ('the hook does not go under the bar', 'hook', 0.0, ['did not catch the bar']),
+        ('the tray stops before its place', 'crooked', 0.0, ['Tray sensor']),
+        ('the tray slides too hard', 'hard', 0.0, ['Pull load']),
+        ('the wheel of the shutter slips', 'shutter', 0.0, ['shutter is not wide open']),
+        ('a part is not in its nest', 'part', 'Grip load', ['Grip load']),
+        ('a part falls out of the jaws', 'lost', 'Grip load', ['Grip load']),
+        ('a part sticks on its way', 'stick', 'Grip load', ['Y load']),
+        ('the ball of the probe broke off', 'ball', 'probe', ['ball does not touch', 'does not come to the probe']),
+        ('the bearings are too large for their hole', 'tight fit', 'presses', ['go in too hard']),
+        ('the bearings are loose in their hole', 'loose fit', 'presses', ['without a force']),
+        ('no bit stands in the rack', 'bit', 'must', ['No bit stands in the rack', 'socket for the lock nut']),
+        ('the rail is not there', 'rail', 'straight', ['ball does not touch']),
+        ('the motor in the tray is not plugged in', 'plug', 'runin', ['whether it is plugged in']),
+        ('the home switch of the axis never comes', 'mark', 'runin', ['never came']),
+    ],
     Lift=[
         ('no tray on the strips', 'tray', 0.0, ['tray']),
         ('the tray lies crooked', 'crooked', 'Axis lift tray sensor', ['tray']),
@@ -1159,12 +1242,56 @@ def more_lift(film):
     ]  # fmt: skip
 
 
-MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge, Lift=more_lift)
+def more_axis(film):
+    at = lambda do, n=0: ([t for t, _, d, *_ in film.used if d == do] or [None])[n]
+    nr = lambda k: next((r['nr'] for t, _, d, _, r in film.used if d == 'screw' and r['nr'] >= k), None)
+    when = lambda k: next((t for t, _, d, _, r in film.used if d == 'screw' and r['nr'] == nr(k)), None)
+    own = lambda **k: lambda rig: [setattr(rig.w.own, n, v) for n, v in k.items()]
+    bad = lambda what, *k: lambda rig: rig.w.own.fault.update({n: what for n in map(nr, k)})
+    out = []
+    if at('screw') is not None:
+        out += [
+            ('one screw is missing in the plate', bad('missing', 2), at('seat') - 1, ['No screw stood in its place']),
+            ('one screw goes in crossed', bad('crossed', 2), when(2) - 20, ['crossed', 'thread']),
+            ('one thread is stripped', bad('stripped', 2), when(2) - 20, ['gives way']),
+            ('one screw is too long', bad('long', 2), when(2) - 20, ['too high']),
+            ('a hole lies 3 mm beside', bad('nowhere', 2), when(2) - 20, ['does not find its hole']),
+            ('three threads after each other are stripped', bad('stripped', 1, 2, 3), when(1) - 20, ['3 screws after each other']),
+        ]  # fmt: skip
+    if at('camera') is not None:
+        n = next(r for t, _, d, _, r in film.used if d == 'camera')['see'][0][0]
+        see = lambda **k: lambda rig: rig.w.own.camera.update(k)
+        out += [
+            ('a chip lies over a hole', see(full=(n,)), at('camera') - 1, [f'does not find hole {n}']),
+            ('a hole was not drilled', see(gone=(n,)), at('camera') - 1, [f'does not find hole {n}']),
+            ('the ring light is out', see(light=40), at('camera') - 1, ['does not find hole']),
+            ('the parts lie 1 mm beside', own(lies=(1.0, 0.2)), at('camera') - 1, ['beside its place']),
+        ]
+    if at('tighten') is not None:
+        out.append(('a clamp screw is stripped', lambda rig: rig.w.own.fault.update({r['nr']: 'stripped' for _, _, d, _, r in film.used if d == 'tighten'}), at('tighten') - 5, ['gives way']))  # fmt: skip
+    if at('straight') is not None:
+        out.append(('the rail is bent by 0.2 mm', own(bow=0.2), at('trace') - 5, ['beside a straight line']))
+    if at('runin') is not None:
+        t = at('runin') - 5
+        out += [
+            ('the axis runs too stiff', own(drag=0.12), t, ['are allowed: a bearing']),
+            ('the axis is blocked', own(drag=0.45), t, ['blocked']),
+            ('the coupling of the axis is loose', own(drag=0.0), t, ['next to no torque']),
+            ('the nut of the axis has play', own(play=0.06), t, ['of play']),
+            ('the home switch of the axis sits 1 mm beside', own(mark=21.4), t, ['home mark']),
+        ]
+    if at('neighbour') is not None:
+        out.append(('the program of the lift is not there', lambda rig: setattr(rig.cell, 'lift', None), at('neighbour') - 0.2, ['The program of the tray lift']))  # fmt: skip
+    return out
+
+
+MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge, Lift=more_lift, Axis=more_axis)
 
 
 def plant(film, fault, wait=700.0):
     """'' when the cell stopped safely and said something true, or what went wrong."""
     name, put, t, words = fault
+    wait = 2500.0 if film.cell == 'Axis' else wait  # a bad screw is written down, and the tray is finished first
     rig = film.before(t)
     put(rig)
     while rig.B.now < t + wait:
@@ -1172,7 +1299,7 @@ def plant(film, fault, wait=700.0):
         h = rig.cell.handing
         planned = rig.cell.visit or h and h['open'] is not None and not h['late'] and rig.w.mains and rig.w.shut
         opened = not rig.w.power() and not planned  # what was planned tells nothing
-        lost = next((r for r in rig.S.L if r['state'] == 'scrap'), None)
+        lost = next((r for r in rig.S.L if r['state'] in ('scrap', 'look')), None)
         if rig.bad() or opened or rig.S.said or lost:
             break
         if not (rig.S.run() or rig.S.next()):
@@ -1489,6 +1616,112 @@ def ball():
 
 
 # --- the queue ---
+class Both(Rig):
+    """The axis cell and its lift in one program, as they stand beside each other."""
+
+    def __init__(s, seed=1):
+        super().__init__(['Axis', 'Lift'], seed=seed)
+        s.other = shop.shop(s.K['Lift'])
+        s.other.care.rest()
+        shop.pair(dict(Axis=s.S, Lift=s.other))
+        s.S.going = s.other.going = True
+        s.harm, s.old = '', 0.0
+
+    def tick(s, dt=None):
+        super().tick(dt)
+        s.other.tick(dt or s.dt)
+        s.man.tick(s.K['Lift'])
+        z, own = s.B.w['Lift'].z('Lift/Axis lift'), s.B.w['Axis'].own
+        if abs(z - s.old) > 0.02 and own.z('Shutter') > 3.0:
+            s.harm = s.harm or 'the lift moved while the shutter was open'
+        if abs(z - s.old) > 0.02 and own.z('Pull') < -5:
+            s.harm = s.harm or 'the lift moved while the hook reached into it'
+        s.old = z
+
+    def bad(s):
+        m = next(iter(s.K['Lift'].m.values()))
+        return (
+            s.harm
+            or super().bad()
+            or (f'{m.name}: {m.words()[1]}' if m.latch or m.state in ('FAULT', 'NEED_PERSON') else '')
+        )
+
+    def every(s, cell):
+        """go_on() for one of the two."""
+        old, s.cell, s.w = (s.cell, s.w), s.K[cell], s.B.w[cell]
+        out = s.go_on()
+        s.cell, s.w = old
+        return out
+
+
+def both(n, seed=5):
+    """Four trays through both cells: first without a trouble, then a stop, an open door, a power cut or an open hatch in one of them at a random moment, and the way on."""
+    q = cells.load('Axis')
+    want = ['rack 84 mm', 'rail MGN9 54 mm', 'linear unit 200 mm', 'rail MGN9 60 mm']
+    rng, bad, end = random.Random(seed), [], None
+    for i in range(n + 1):
+        rig = Both(seed)
+        for name in want:
+            w = next(w for w in q['work'] if w[1] == name)
+            rig.add(w[0], dict(list=w[1], par=w[2]))
+        cell, how = rng.choice(('Axis', 'Lift')), ('stop', 'hatch', 'mains', 'hang', 'both')[i % 5]
+        t = rng.uniform(10.0, end - 20.0) if i else 9e9
+        up, m = rig.K['Lift'], next(iter(rig.K['Lift'].m.values()))
+        # a hang is the worst in the second in which the lift has its power back and still waits for its neighbour
+        ripe = lambda: (up.handing or {}).get('back') is not None and m.state in ('READY', 'RUN')  # noqa: B023
+        done = lambda: ripe() if i == 3 else rig.B.now >= t and (how != 'hang' or ripe())  # noqa: B023
+        why = rig.run(9000.0, done)
+        name = f'{how} in {cell} at {t:.0f} s' if i else 'without a trouble'
+        if i and not why:
+            went = True
+            for c in ('Axis', 'Lift') if how in ('both', 'hang') else (cell,):
+                w = rig.B.w[c]
+                if rig.K[c].visit and how != 'hang':
+                    continue
+                if how == 'stop':
+                    [setattr(m, 'stop', True) for m in rig.K[c].m.values()]
+                elif how == 'hatch':
+                    w.shut = False
+                elif how == 'hang':  # what run.py says to every machine that works after the program stood still
+                    [setattr(m, 'latch', 'the program stood still for a moment: axes were braked') for m in rig.K[c].m.values() if m.state == 'RUN' or rig.K[c].handing]  # fmt: skip
+                else:
+                    w.mains = False
+            for _ in range(int(rng.uniform(1.0, 6.0) / DT)):
+                rig.tick()
+            for _ in range(2):  # the first one may need the other one
+                went = [rig.every(c) for c in ('Lift', 'Axis')]
+            why = '' if all(went) else f'does not go on: {went}'
+            why = why or rig.run(9000.0)
+        t0 = rig.B.now
+        while not why and rig.B.now - t0 < 3000 and (rig.S.unit().lying or rig.S.run() or rig.other.run() or rig.other.next()):  # fmt: skip
+            rig.tick()
+            why = rig.bad()
+        end = end or rig.B.now
+        a, b = rig.S.count(), rig.other.count()
+        states = [r['state'] for r in rig.S.L], [r['state'] for r in rig.other.L]
+        if not why and (a['done'] != len(want) or a['left'] or rig.S.unit().lying or len(states[0]) != 5 or {*states[1]} != {'done'} or len(states[1]) != 5):  # fmt: skip
+            why = f'counted {a}, {b}, {states}'
+        why = why or rig.B.w['Axis'].harm
+        bad += [f'Axis and Lift, {name}: {why}'] if why else []
+    return n + 1, bad
+
+
+def finds(n=12):
+    """A hole that lies a little beside is found, on every side, and none of its screws counts as bad."""
+    bad = []
+    name, spec = 'rack 84 mm', next(w for w in cells.load('Axis')['work'] if w[1] == 'rack 84 mm')
+    for i in range(n):
+        c = 2 * math.pi * i / n
+        rig = Rig('Axis')
+        rig.w.own.aside = 0.55 * math.cos(c), 0.55 * math.sin(c)
+        rig.w.own.lies = 0.45 * math.sin(c), 0.45 * math.cos(c)
+        rig.add(name, dict(list=name, par=spec[2]))
+        rig.S.going = True
+        why = rig.run() or ('' if rig.S.count()['done'] == 1 else str(rig.S.L[0]['why']))
+        bad += [f'Axis, holes {rig.w.own.aside} beside: {why}'] if why else []
+    return n, bad
+
+
 def queue(cell):
     """Counts, refuses what was never played, and keeps its list over a new start."""
     out = []
@@ -1510,7 +1743,15 @@ def queue(cell):
 
 # --- all together ---
 LATHE = cells.load('Lathe')
+SCREW = next(w for w in cells.load('Axis')['work'] if w[1].startswith('screw drive 180'))
+UNIT = next(w for w in cells.load('Axis')['work'] if w[1] == 'linear unit 200 mm')
 FILM = dict(
+    Axis=[
+        ('short rail', dict(list='rail MGN9 60 mm', par={}), 1, 4.0),
+        ('screw drive, a finished tray goes out', dict(list=SCREW[1], par=SCREW[2]), 2, 4.0),
+        ('rack', dict(list='rack 84 mm', par={}), 1, 4.0),
+        ('linear unit', dict(list=UNIT[1], par=UNIT[2]), 1, 4.0),
+    ],
     Lift=[('both ways', dict(list='Axis lift', par=dict(trip='both')), 1, 2.0)],
     Gauge=[
         ('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1, 2.0),
@@ -1558,6 +1799,10 @@ def work(job):
         out['n'], out['bad'] = ball()
     elif what.startswith('lying'):
         out['n'], out['bad'] = lying(what[6:])
+    elif what == 'both':
+        out['n'], out['bad'] = both(60 if long else 10)
+    elif what == 'finds':
+        out['n'], out['bad'] = finds(24 if long else 8)
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1600,7 +1845,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -1616,6 +1861,12 @@ def main():
                 print(f"Motors, three motors in the list: {r['n']} {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'coils':
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'both':
+                print(f"Axis and Lift together: four trays {r['n']} times, {r['n'] - 1} times with a stop on the way, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'finds':
+                print(
+                    f"Axis: {r['n']} directions in which the holes lie beside, {len(r['bad'])} wrong ({r['s']:.0f} s)"
+                )
             elif r['what'] == 'ball':
                 print(
                     f"Gauge: {r['n']} looks at how exactly the probe measures, {len(r['bad'])} wrong ({r['s']:.0f} s)"

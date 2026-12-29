@@ -1,4 +1,4 @@
-"""The four cells without hardware: drives with following error, home switches, spindles, fans, air, heaters, parts, tools and people. For test_cells.py and a try at home:
+"""The four cells, the axis cell and its lift without hardware: drives with following error, home switches, spindles, fans, air, heaters, parts, tools and people. For test_cells.py and a try at home:
 
 python simcell.py Gauge              the page of the cell on this computer with simulated hardware, ten times faster than real. Press Go. The person at the hatch is played too
 python simcell.py Gauge --speed 1    in real time
@@ -13,7 +13,7 @@ import bisect, copy, json, math, pathlib, random, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, runtime as R, track, turn
+import cells, jobs, runtime as R, simaxis, track, trays, turn
 
 STAR, CONE = (0.03, -0.02), (
     -0.04,
@@ -45,6 +45,8 @@ class CellBus:
             place=dict(ball=list(STAR), cone=list(CONE), high=HIGH),
             masters=copy.deepcopy(MASTERS),
         )
+        if 'Axis' in {c['cell'] for c in cfg['machines'].values()}:
+            s.cal['camera'] = simaxis.CAL
         s.d, s.ref = {}, {}
         s.w = {}
         s.at = {}
@@ -267,6 +269,9 @@ class CellBus:
         n = next((n for n, q in w.q['signals'].items() if q['at'] == ['drive', k] and q['kind'] == 'current'), None)
         return w.shown(n) / w.q['signals'][n]['full'] if n else 0.0
 
+    def picture(s, a, key=None):
+        return s.w[s.at[a][0]].own.picture()
+
     def lag(s, k):
         d = s.d[k]
         n = next((n for n, q in s.w[d['cell']].q['signals'].items() if q['at'] == ['drive', k]), None)
@@ -368,6 +373,7 @@ class World:
         )  # lift: a tray lies on it, since when the axis cell is at it, and its shutter is open
         s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
         s.was = s.slow_s = s.dry_s = 0.0
+        s.own = simaxis.Bench(s) if name == 'Axis' else None
 
     # helpers
     def m(s, n):
@@ -423,8 +429,10 @@ class World:
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name == 'Mill':
             s._tool()
-        if s.name == 'Lift':
+        if s.name == 'Lift' and 'Axis' not in s.bus.w:
             s._axis_cell(dt)
+        if s.name == 'Axis':
+            s.own.step(dt)
         if s.name == 'Lathe':
             s._bar(dt)
 
@@ -834,6 +842,9 @@ class World:
             G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)
             return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Pad') - G - 0.5) * 35
 
+    def _Axis(s, n):
+        return s.own.shown(n)
+
     def _Lift(s, n):
         if n.endswith('gap switch'):
             return 'nut' not in s.gone
@@ -1035,7 +1046,15 @@ def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=
     plant = Plant(cfg, bus, journal)
     join(plant, bus)
     out = {c: cells.Cell(c, plant) for c in names}
+    beside(bus, out)
     return plant, bus, out, Person(plant, bus)
+
+
+def beside(bus, out):
+    """The axis cell needs its lift. Alone it gets one that is always ready."""
+    trays.meet(out)
+    if 'Axis' in out and 'Lift' not in out:
+        out['Axis'].lift = bus.w['Axis'].own.lift
 
 
 def join(plant, bus):
@@ -1073,6 +1092,14 @@ def demo(cell):
         return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
     if cell == 'Lift':
         return [(w[0], dict(list=w[1], par=w[2])) for w in q['work']]
+    if cell == 'Axis':  # one of each kind of tray
+        out, seen = [], set()
+        for w in q['work']:
+            kind = w[1].split(' ', 1)[0]
+            if kind not in seen:
+                seen.add(kind)
+                out.append((w[0], dict(list=w[1], par=w[2])))
+        return out
     out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
     turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
     return out + turned[:2]
@@ -1089,8 +1116,9 @@ def main():
     once, dt = '--once' in sys.argv, 0.05
     P, B, K, man = world(names)
     S = {c: shop.shop(K[c]) for c in names}
+    shop.pair(S)
     for c in names:
-        for name, spec in demo(c):
+        for name, spec in demo(c) if not (c == 'Lift' and 'Axis' in names) else ():  # the axis cell orders its trays itself
             S[c].add(name, spec)
         B.w[c].tray = 2 if S[c].L and S[c].L[0]['spec']['par'].get('metal') == ('alu' if c == 'Lathe' else 'steel') else 1  # fmt: skip
     old, page = {}, None
@@ -1098,6 +1126,7 @@ def main():
         up(P, B, dt)
         for s in S.values():
             s.going = True
+            s.care.rest()  # nobody is there to answer what no sensor shows
     else:
         page = screen.Screen(P, cells={c: panel.Panel(K[c], S[c]) for c in names})
         print(f'simulated hardware. Page only on this computer: http://127.0.0.1:{page.serve(8080)}')
@@ -1125,6 +1154,9 @@ def main():
             time.sleep(max(0.0, n - time.monotonic()))
     for c in names:
         print(f'{c}: {S[c].count()}, simulated')
+        for r in S[c].L:
+            if r['state'] not in ('done', 'waits'):
+                print(f"   {r['name']}: {r['state']}", *[q['why'] for q in r['results'] if not q['ok']], sep=' | ')
     return 0 if all(s.count()['left'] == 0 for s in S.values()) else 1
 
 

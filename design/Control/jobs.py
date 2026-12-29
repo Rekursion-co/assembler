@@ -40,6 +40,12 @@ def params(q, spec):
     if cell == 'Mill':
         p.update(code=1 if metal == 'alu' else 2, other=2 if metal == 'alu' else 1)
         p.setdefault('pallet', 'the next pallet')
+    if cell == 'Axis':
+        p.setdefault('place', 1)  # of the table, where this tray goes
+        p.setdefault('out', 0)  # where a finished one lies that has to go. 0: none
+        p.update(out=int(spec['list'][-1]) if spec['list'].startswith('tray of') else p['out'] or 0, kind=spec['list'].split(', place')[0])
+        p.setdefault('lead', 5.0)
+        p.setdefault('stroke', 100.0)
     if cell == 'Lift':
         p.setdefault('trip', 'both')
         p.update(loaded=p['trip'] != 'down', empty=p['trip'] == 'down')
@@ -58,7 +64,7 @@ def params(q, spec):
 def rows(q, unit, spec):
     if spec.get('home'):
         return [[0, 'home', 'way home', dict(p), '', '', '', unit] for p in spec['route']]
-    f = dict(Mill=mill, Lathe=lathe, Motors=motors, Lift=lift).get(q['cell'])
+    f = dict(Mill=mill, Lathe=lathe, Motors=motors, Lift=lift, Axis=axis).get(q['cell'])
     out = f(q, unit, spec) if f else None
     if out is not None:
         return out
@@ -87,6 +93,37 @@ def lift(q, unit, spec):
     elif trip != 'both':
         raise ValueError(f'the lift knows no trip {trip}')
     return L + home(q, unit, spec['list'])
+
+
+OUT = 'finished tray to the lift'  # here begins the way out in the lists of design/Axis/src/lists.py
+
+
+def of(q, name):
+    """The played lists that a job may use: its own, and in the axis cell those that fetch a tray and bring one back."""
+    return [name, *(n for n in q['lists'] if n.startswith('tray of') and n != name)] if q['cell'] == 'Axis' else [name]
+
+
+def axis(q, unit, spec):
+    """A tray comes in, a finished one goes out from the other place, then the cell works. par: place, out, fetch (False: the tray lies there already)."""
+    par, name = spec.get('par', {}), spec['list']
+    p, o = par.get('place', 1), par.get('out') or 0
+    if name.endswith(', place 2') != (p == 2) and not name.startswith('tray of'):
+        raise ValueError(f'{name} is not the list for place {p}')
+    if o == p and par.get('fetch', True) and not name.startswith('tray of'):
+        raise ValueError(f'place {p} is not empty')
+    L = []
+    if name.startswith('tray of'):  # only the finished tray goes out
+        o = int(name[-1])
+    elif par.get('fetch', True):
+        T = q['lists'][f'tray of place {p}']
+        L += T[: next(i for i, r in enumerate(T) if r[2] == 'carriage to the hook') + 1]
+    if o:
+        T = q['lists'][f'tray of place {o}']
+        L = L or [r for r in T if r[2] in ('home', 'table to the lift', 'carriage to the hook')]  # nothing came in
+        L += T[next(i for i, r in enumerate(T) if r[2] == OUT) :]
+    if not name.startswith('tray of'):
+        L += q['lists'][name]
+    return [[i + 1, *r[1:]] for i, r in enumerate(L)] + home(q, unit, name)
 
 
 def lathe(q, unit, spec):

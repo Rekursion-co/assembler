@@ -51,6 +51,7 @@ Lathe,Tail motor current,current,400,,,,,,,4,,The centre of the tail does not pr
 Lathe,Work motor current,current,20,-1,14,,,,,3,,The work motor needs far too much current: look for a jam and for a blunt tool,,
 Lift,Axis lift tray sensor,di,,,,,,,,3,,No tray is seen on the strips: it is missing or lies crooked,A tray lies on the strips although they should be empty,Lay a tray on the strips and push it to the stop
 Lift,Axis lift gap switch,di,,,,,,,,3,,"The bronze nut is worn, the slide has come down towards the steel nut under it: a new bronze nut has to go in before the lift moves again",,"The bronze nut is in and the slide hangs on it. To see it off, take the target away"
+Lift,Cell may run,di,,,,,,,,2,,"The safety controller holds the lift: shut its door, and see that the axis cell has shut its shutter: when that stands open, first press Reset and Start at the axis cell. Then press Reset at the lift",,
 Mill,Spindle motor,spindle,25000,,,,,,off,12,,The spindle does not come to its speed or runs away from it: look at spindle and cutter,The spindle still turns although it is off: keep the hatches shut and call somebody,
 Mill,Suction motor,spindle,12000,,,Suction switch,,,off,12,,The suction fan does not come to its speed: look at the fan,The suction fan still turns although it is off,
 Mill,Suction switch,di,,,,,,0,,10,,"No air through the filter: it is full, or the hose is off",The suction switch shows air although the fan stands: somebody has to check the switch,
@@ -118,3 +119,19 @@ Motors,Leak test puts,do,,,,,,,off,,,,,Measure 45 to 50 V between the contact A+
 Motors,Leak test volts,ai,50,-0.5,35,,,,,3,,The leak test gives no sound reading: look at its wires,,Join a battery of 1.5 V to the terminal of this input and to 0 V. The input counts ten times the volts that your meter shows
 Motors,Load cell,ai,44.5,,,,,,,5,,The motor gives no torque or far too much: look at its plug and at the coupling,The load cell shows a load with nothing on it: look at the coupling,
 Motors,Hand drive lag,lag,3,,,,,,,3,,The hand holds nothing: look whether the piece lies on its place and take out what is loose,The fingers hang behind although they are open: look for something that is stuck,
+Axis,Upright torque ring,ai,5,-1,4.8,,,,,,,The torque ring of the upright driver gives no signal: look at its wire and at the module of the load cells,,Hang the test weight on the lever at the bit
+Axis,Side torque ring,ai,5,-1,4.8,,,,,,,The torque ring of the lying driver gives no signal: look at its wire and at the module of the load cells,,Hang the test weight on the lever at the bit
+Axis,Upright load,current,200,,,,,,,4,,The upright driver feels nothing under its bit: look at the bit and at the plate of the screws,The upright driver presses although nothing is under it: look for something that is in its way,
+Axis,Y load,current,600,,,,,,,4,,A part sticks on its way: open the hatch and look how it stands. Do not push it by hand while the jaws hold it,The tools press although nothing is before them: look for something that is in their way,
+Axis,Upright turn load,current,3.7,,,,,,,4,,The drive of the upright bit does not say its current,,
+Axis,Side turn load,current,3.5,,,,,,,4,,The drive of the lying bit does not say its current,,
+Axis,Grip load,current,150,,,,,,,4,,No part between the jaws: look whether it lies in its nest,The jaws press although they are open: look for something that is stuck between them,
+Axis,Pull load,current,60,,,,,,,4,,"The tray slides too hard, or it is stuck: look at its strips and at the step to the lift",The hook pulls although nothing hangs on it,
+Axis,Tray motor 1 load,current,0.47,,,,,,,4,,The drive of the axis in the first place does not say its current,,
+Axis,Tray motor 2 load,current,0.47,,,,,,,4,,The drive of the axis in the second place does not say its current,,
+Axis,Probe body,ib,2,-0.02,0.9,,,,,3,,The ball does not touch: the part is missing or the probe is broken. Look at the ball,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken,Push the ball to each side with a finger
+Axis,Camera,camera,,,,,,,,10,,No picture comes: look at the cable of the camera and at its ring light,,
+Axis,Tray sensor 1,di,,,,,,,,3,,The tray does not lie against the stop of the first place: look how it lies,A tray lies in the first place although it should be empty: take it out,Lay a tray in the first place and push it to the stop
+Axis,Tray sensor 2,di,,,,,,,,3,,The tray does not lie against the stop of the second place: look how it lies,A tray lies in the second place although it should be empty: take it out,Lay a tray in the second place and push it to the stop
+Axis,Shutter shut switch,di,,,,,,,,3,,The shutter is not shut: look at its wheel and what lies in its way,"The shutter does not leave its shut place, or its switch is stuck: look at the wheel and at the switch",Shut the shutter by hand
+Axis,Shutter open switch,di,,,,,,,,3,,The shutter is not wide open: its wheel slips or something is in its way,The switch says that the shutter is open although it is shut: look at the switch,Open the shutter by hand until its stop

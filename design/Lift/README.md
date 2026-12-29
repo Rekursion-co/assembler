@@ -54,7 +54,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 - **The friction of the thread is from tables.** Grease and shaking change it. It has to be measured with the real rod (F170).
 - **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it. The rod is 2,201 mm long, cut from one of 2,440 mm.
 - The floor has to hold eight anchors M10. Nobody has looked at the concrete.
-- The control program has only run with simulated drives, sensors and a simulated axis cell ([../Control/START.md](../Control/START.md), part 8). It waits for the axis cell to open its shutter, and the axis cell has no program yet.
+- The control program has only run with simulated drives, sensors and a simulated axis cell ([../Control/START.md](../Control/START.md), part 8). It runs in one program with the axis cell on the same computer: the cell opens its shutter, the lift hands over the tray and waits until the shutter is shut again.
 - A person still needs a working platform with a rail to repair the cell up there.
 
 ## The files

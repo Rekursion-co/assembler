@@ -15,6 +15,7 @@ H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import cellbus, cells, ethercat, modbus, odrive, shop, simcell, simhw, test_cells
 
+RING = -3100.0, 81230.0  # counts of a load cell module: without a load, and for each Nm. Made up
 DROPS = 0.04  # s until the contactors have fallen
 SOFT = 20.0  # counts that a step motor gives way under all its torque: a quarter of a wave of its 50 teeth, 1.8 degrees. A drive that corrects its place may show less, or nothing
 VERSION = {
@@ -37,10 +38,11 @@ class Shadow(simcell.CellBus):
 class Hard:
     """Drives, modules and lines of one cell, and what happens in it."""
 
-    def __init__(s, cell, seed=1, short=0.02, drop=0.002, spoil=0.002, table=cellbus.channels):
+    def __init__(s, cell, seed=1, short=0.02, drop=0.002, spoil=0.002, table=cellbus.channels, B=None):
         s.name, s.rng, s.bus = cell, random.Random(seed), None
+        s.leads = B is None  # two cells that give each other parts stand in one picture, and one of them moves it on
         s.cfg = cfg = cells.config([cell], short)
-        s.B = Shadow(cfg, seed)
+        s.B = B or Shadow(cfg, seed)
         s.w = s.B.w[cell]
         s.q = s.w.q
         s.fact = cellbus.facts(cell, s.q)
@@ -70,6 +72,10 @@ class Hard:
         for d, a in s.per.items():
             if a['kind'] == 'small':
                 s.act[d] = 4000 + 16000 * cellbus.fitted(a)['zero'] / a['stroke']  # uA of its answer
+            if a.get('loose'):  # its motor and its home switch come with the tray
+                n = int(s.axis[d][-1])
+                s.dr[d].here = lambda n=n: s.w.own.trays[n] and 'plug' not in s.w.gone
+                s.dr[d].sw = lambda n=n, d=d, a=a: s.w.own.at_mark(n, s.dr[d].p / a['per_mm'])
         s.M = {}
         P = {}
         for r in table(cell):
@@ -95,7 +101,7 @@ class Hard:
             D = cellbus.can(cell)
             lines.append(odrive.Line(s.line, [cellbus.motor(d, r, VERSION[d]) for d, r in D.items()]))
         s.chain = cellbus.Drives(*lines)
-        s.maps = dict(ENC2=dict(fc=3, form='int32 hi', places=[0, 2], zero=[0.0, 0.0], one=[1e4, 1e4], unit=10.0)) | cellbus.maps_of(cell)  # fmt: skip
+        s.maps = dict(LC3=dict(fc=3, form='int32 hi', places=[0, 2, 4, 6], zero=[0.0] * 4, one=[1.0] * 4, unit=1.0), ENC2=dict(fc=3, form='int32 hi', places=[0, 2], zero=[0.0, 0.0], one=[1e4, 1e4], unit=10.0)) | cellbus.maps_of(cell)  # fmt: skip
         s.cal = dict(
             edge={d: a['edge'] + s.shift[d] for d, a in s.per.items() if 'edge' in a and d in s.dr},
             small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
@@ -103,6 +109,8 @@ class Hard:
             angle=s.B.cal['angle'],
             place=s.B.cal['place'],
             masters=s.B.cal['masters'],
+            camera=s.B.cal.get('camera'),
+            ring={n: dict(zero=RING[0] + 40.0 * i, one=1.0 / RING[1]) for i, n in enumerate(s.rings())},
             load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
         )  # fmt: skip
 
@@ -114,6 +122,12 @@ class Hard:
         if s.w.blind(s.axis[d]):
             return False
         return ((z - e) * (1 if e > 0 else -1)) % 360 >= 180 if a.get('round') else z * (1 if e > 0 else -1) < abs(e)
+
+    def rings(s):
+        """Torque rings: load cells at a module that only counts."""
+        return [
+            n for (k, _), (n, q) in sorted(s.sig.items()) if k in s.M and s.M[k].kind == 'LC3' and q['kind'] == 'ai'
+        ]
 
     def inp(s, k, i):
         if s.w.plant is None:
@@ -141,6 +155,8 @@ class Hard:
         if (k, c) not in s.sig:
             return 4000
         n, q = s.sig[k, c]
+        if kind == 'LC3':  # a broken wire drives the amplifier to its end
+            return 2**23 if n in w.wire else RING[0] + 40.0 * s.rings().index(n) + RING[1] * w.shown(n)
         if n in w.wire:
             return w.wire[n]
         v, full = w.shown(n), q['full']
@@ -155,6 +171,9 @@ class Hard:
         w = s.w
         if w.plant is None:
             return 0, 0, 0, 15, 0, 8 + 32
+        if w.own:  # the axis cell has the same board without a wrist
+            v = w.shown('Probe body')
+            return round(1e4 * v), 0, 0, 0, 0, 8 + 16 * (v >= 0.05) + 32
         v, n = w.ball(0.012) if 'Probe body' not in w.stuck else w.stuck['Probe body'], w.push()[1]
         x, y, z = (round(1e4 * v * (n == a) * (-1 if a == 'Z' else 1)) for a in 'XYZ')
         still = s.B.now - 0.012 - w.calm > 0.2
@@ -181,7 +200,7 @@ class Hard:
             a = s.per.get(d)
             if a:
                 y = s.B.d[d]
-                y['p'], y['plan'] = x.p, s.bus.chain.of[d].d[d].plan
+                y['p'], y['plan'], y['on'] = x.p, s.bus.chain.of[d].d[d].plan, x.st == 0x27
         for d in s.press:
             s.press[d] = 1000 * w.shown(s.force[d][0]) / s.force[d][1]
         for d, x in s.can.items():
@@ -215,7 +234,7 @@ class Hard:
             m = s.M[k]
             m.tick()
             w.put(f'{n} relay', m.coil[c - (9 if m.kind == 'DIO8' else 1)])
-        s.B.step(dt)
+        s.leads and s.B.step(dt)
         for n, q in s.q['signals'].items():  # the wheels turn as their drives turn them
             if q['kind'] == 'spindle':
                 d = s.bus._motor(tuple(q['at']))
@@ -256,7 +275,9 @@ class Hard:
                         if q.out[j] and j in q.renewed:
                             s.old['beam'] = max(s.old.get('beam', 0.0), b.now - q.renewed[j])
 
-        b.step = step
+        b.step, b.aside = step, False
+        for at in b.eyes if s.w.own else ():  # the cameras of the other cells have no program yet
+            b.eyes[at] = s.w.own.picture
         return b
 
 
@@ -271,9 +292,12 @@ class Rig(Hard, test_cells.Rig):
         s.w.plant = P_
         s.cell = cells.Cell(cell, P_)
         s.K = {cell: s.cell}
+        simcell.beside(s.B, s.K)
         s.man = simcell.Person(P_, s.B)
         s.S = shop.shop(s.cell)
         s.S.care.rest()
+        if cell == 'Axis':  # a person has looked at the first axis of each kind
+            s.S.unit().homes = {w[1]: s.w.own.mark for w in s.cell.q['work']}
         s.seen, s.last, s.used, s.moves = [], {}, [], []
         assert s.go_on() is True, s.bad()
 
@@ -297,6 +321,7 @@ FIRST = 560.0  # s of the motor cell until the first sheet is cut, lifted and ta
 SHORT = dict(
     Gauge=('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1),
     Lift=('both ways', dict(list='Axis lift', par=dict(trip='both')), 1),
+    Axis=(test_cells.UNIT[1], dict(list=test_cells.UNIT[1], par=test_cells.UNIT[2]), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
     Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=13.24) | test_cells.SMALL), 1),  # fmt: skip
@@ -313,6 +338,8 @@ def standing(r):
         out.append((f'{slot} {m.kind} does not answer', put(m, 'silent', True), put(m, 'silent', False), [f'{slot} {m.kind}']))  # fmt: skip
     kinds = {}  # one motor of each kind
     for d, f in r.fact.items():
+        if r.per.get(d, {}).get('loose'):
+            continue  # nobody asks it before a tray is there
         kinds.setdefault((f.get('task'), f.get('torque'), f['mA']), d)
     for d in kinds.values():
         x, n = r.dr[d], [d.split('.')[0], r.axis.get(d, d).split('/')[-1]]  # up to four motors hang on one drive
@@ -352,6 +379,17 @@ def working(r):
             ('the lift is jammed', high(700.0), put(x, 'drag', 0.75), put(x, 'drag', 0.0), ['Axis lift']),
             ('the gap switch goes on the way', high(1100.0), lambda: w.gone.add('nut'), lambda: w.gone.discard('nut'), ['bronze nut']),
             ('the shutter of the axis cell stays open', lambda: w.pull is not None, lambda: w.gone.add('shutter'), lambda: w.gone.discard('shutter'), ['axis cell']),
+        ]  # fmt: skip
+    if r.name == 'Axis':
+        w, own = r.w, r.w.own
+        does = lambda what: lambda: not r.cell.visit and own.order() and own.order()['do'] == what  # noqa: E731
+        gone = lambda n: (lambda: w.gone.add(n), lambda: w.gone.discard(n))  # noqa: E731
+        ring = 'Upright torque ring'
+        return [
+            ('the tray sticks on its way in', lambda: inside() and own.hooked and own.z('Pull') > -500, put(r.dr['Axis-U1.3'], 'drag', 0.75), put(r.dr['Axis-U1.3'], 'drag', 0.0), ['Pull']),
+            ('the camera gives no picture', does('camera'), lambda: w.dead.add('Camera'), lambda: w.dead.discard('Camera'), ['No picture']),
+            ('the wire of the torque ring breaks while a screw is turned', does('tighten'), lambda: w.wire.update({ring: 0}), lambda: w.wire.pop(ring), [ring]),
+            ('the axis in the tray is not plugged in', does('runin'), *gone('plug'), ['Tray motor', 'motor of the axis', 'motor in the tray']),
         ]  # fmt: skip
     if r.name == 'Lathe':
         a, b = r.can['Lathe-U4'], r.can['Lathe-U3']
@@ -570,9 +608,113 @@ def live(cell='Lathe', show=False):
     return 1 if bad else 0
 
 
+def together(show=False):
+    """The axis cell and its lift in one program, as run.cell starts them: a tray goes from the lift into the cell, and the program hangs on the way."""
+    import run, trays
+
+    names, bad = ('Axis', 'Lift'), []
+    B = Shadow(cells.config(names, 0.02), 1)
+    h = {c: Hard(c, B=B) for c in names}
+    h['Axis'].leads = True
+    folder = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
+    F = {c: run.works(c, {}, (x.chain, {i: modbus.Line(p) for i, p in x.port.items()}), x.cal, None, x.maps, folder / c, 0) for c, x in h.items()}  # fmt: skip
+    for c, x in h.items():
+        x.bus, x.w.plant = F[c].bus, F[c].plant
+        for at in x.bus.eyes:
+            x.bus.eyes[at] = x.w.own.picture
+    run.meet(F)
+    go, hang, hung = [True], [0.0], set()
+
+    def world():
+        t = time.monotonic()
+        while go[0]:
+            time.sleep(0.01)
+            n = time.monotonic()
+            for x in reversed(h.values()):
+                x.world(n - t)
+            t = n
+
+    threading.Thread(target=world, daemon=True).start()
+    a, b = (F[c] for c in names)
+    man = {c: simcell.Person(f.plant, B) for c, f in F.items()}
+    old = a.plant.tick
+
+    def tick(dt):
+        if hang[0]:
+            z, hang[0] = hang[0], 0.0
+            time.sleep(z)
+        old(dt)
+        hung.update(m.name for f in F.values() for m in f.plant.m.values() if 'stood still' in (m.latch or ''))
+        for c, f in F.items():
+            man[c].tick(f.cell)
+
+    a.plant.tick = tick
+    for f in F.values():
+        f.shop.care.rest()
+    T = threading.Thread(target=a.run, kwargs=dict(others=[b]), daemon=True)
+    T.start()
+    m = {c: next(iter(f.cell.m.values())) for c, f in F.items()}
+    t0 = time.monotonic()
+
+    said = {c: '' for c in names}
+    stops = []  # sentences of stops that nobody has planted: another program has kept this computer busy
+
+    def press():
+        """A person presses what each page asks for. The lift gets its power back only when the axis cell has shut its shutter."""
+        for c, x in m.items():
+            h[c].w.ok = h[c].w.shut = True
+            f = x.latch or x.fault
+            if f and f != said[c]:
+                stops.append(f'{c}: {f}')
+            said[c] = f
+            word = dict(SAFE_OFF='cell reset', FAULT='cell reset', STANDBY='cell start').get(x.state)
+            word = word or x.state == 'READY' and (x.check and 'cell seen' or x.hold and 'cell go on')
+            word and x.words()[0] in ('off', 'fault', 'stopped') and ask(c, word)  # while the shutter is open the page only says that it waits
+
+    def until(g, sec, text, person=True):
+        t = last = time.monotonic()
+        show and print(f'  {t - t0:5.1f} s  waits: {text}?', *(f'{c} {x.state} {x.latch or x.fault}' for c, x in m.items()), sep=' | ', flush=True)  # fmt: skip
+        while time.monotonic() - t < sec:
+            if g():
+                return True
+            time.sleep(0.05)
+            if person and time.monotonic() - last > 1.0:
+                last = time.monotonic()
+                press()
+        bad.append(f'{text}: ' + ', '.join(f'{c} {x.state} {x.words()} {F[c].bus.err}' for c, x in m.items()))
+
+    ask = lambda c, a_, x=None: F[c].page.q.put((c, a_, x))
+    fine = lambda: all(x.state in ('READY', 'RUN') and not x.hold and not x.check for x in m.values())  # noqa: E731
+    until(fine, 90.0, 'the cells do not get ready')
+    a.shop.add(SHORT['Axis'][0], SHORT['Axis'][1])
+    for c in names:
+        ask(c, 'list go')
+    until(lambda: m['Lift'].state == 'RUN' and m['Lift'].moving, 150.0, 'the axis cell orders no tray')
+    hang[0] = 0.6
+    until(lambda: m['Lift'].latch, 3.0, 'the program hung and the lift goes on', person=False)
+    if 'Lift' not in {c for c in names for n in hung if m[c].name == n}:
+        bad.append(f'the sentence does not say that the program hung: {m["Lift"].latch}')
+    said |= {c: x.latch or x.fault for c, x in m.items()}
+    until(fine, 90.0, 'what the page asks for does not help')
+    until(lambda: (F['Lift'].cell.handing or {}).get('want') is not None or B.w['Axis'].own.trays[1], 400.0, 'the lift does not come up')  # fmt: skip
+    until(lambda: B.w['Axis'].own.trays[1], 120.0, 'the axis cell does not take the tray')
+    until(lambda: not F['Lift'].cell.handing and m['Lift'].state != 'SAFE_OFF' and not m['Lift'].latch, 60.0, 'the lift does not go on after the shutter is shut')  # fmt: skip
+    until(lambda: m['Axis'].job and m['Axis'].state == 'RUN' and m['Axis'].moving, 60.0, 'the axis cell does not begin')
+    a.over = True
+    T.join(20.0)
+    on = [(c, k, i) for c, x in h.items() for k, q in x.M.items() if q.kind in ('DIO8', 'RL8') for i, v in enumerate(q.coil) if v]  # fmt: skip
+    on += [d for x in h.values() for d, q in x.dr.items() if q.st == 0x27]
+    if T.is_alive() or on:
+        bad.append(f'after the end something is still on: {on}')
+    go[0] = False
+    late = {c: f.bus.late for c, f in F.items()}
+    print(f'Axis and Lift in one program as on real hardware: {time.monotonic() - t0:.0f} s, {a.ticks} rounds, {a.slow} late, late rounds of the drives {late}, {len(stops)} stops because this computer was busy, wrong {len(bad)}', *bad, sep='\n   ' if bad else ' ')  # fmt: skip
+    return 1 if bad else 0
+
+
 def main():
     if '--live' in sys.argv:
-        return live(show='-v' in sys.argv)
+        return together('-v' in sys.argv) if 'Axis' in sys.argv else live(show='-v' in sys.argv)
     names = [c for c in cells.CELLS if c in sys.argv]
     if '--test' not in sys.argv and not names:
         print(__doc__)

@@ -154,9 +154,9 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
-## 8. The four cells beside the line, and the tray lift
+## 8. The four cells beside the line, the axis cell and its tray lift
 
-The motor, mill, lathe and gauge cell and the tray lift of the axis cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors.
+The motor, mill, lathe and gauge cell, the axis cell and its tray lift run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors. Only the axis cell and its lift run together, `python run.py Axis,Lift`, because they hand each other the trays.
 
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
@@ -165,6 +165,10 @@ python test_cells.py             # about two minutes: jobs, stops, planted fault
 python cellbus.py --test         # every wire of the lists through made-up modules
 python simwire.py --test         # a short job of each cell with the real frames of drives, CAN line and modules, and faults of all of them
 python simwire.py --live         # the lathe cell in real time, started as on real hardware
+python simwire.py --live Axis    # the axis cell and its lift in one program, in real time: four minutes
+python simcell.py Axis Lift      # both with simulated hardware and their pages
+python holes.py --test           # what finds the holes in the pictures of the axis cell
+python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
@@ -180,7 +184,18 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 
 **When the page asks you to open a hatch:** press *Open* at the cell, wait until the lock may open, press it again, hold it and pull. At the gauge cell one bar holds all four hatches: push it 30 mm back. Afterwards shut everything, slide the bar home, press the blue button at the cell and *Done here* on the page.
 
-**The tray lift** (`python run.py Lift`) stands beside the axis cell and runs on the computer of that cabinet, not on the one of the four cells. It has three jobs: one tray up and a finished one down, a tray up, a finished tray down. A way takes about three minutes. The page says when to open the door and what to do there. While the lift stands at the axis cell the page says *waiting for its neighbour*: the axis cell opens its shutter, and that takes the power of the lift away. When the shutter is shut the power comes back, and the lift goes on by itself. After any other stop it waits for a person, also when that stop came while the shutter was open. If the shutter stays open for more than three minutes, or the tray is not where it should be afterwards, the page says so. The program of the axis cell does not exist yet, so for now nobody opens the shutter.
+**The tray lift** (`python run.py Lift`) stands beside the axis cell and runs on the computer of that cabinet, not on the one of the four cells. It has three jobs: one tray up and a finished one down, a tray up, a finished tray down. A way takes about three minutes. The page says when to open the door and what to do there. While the lift stands at the axis cell the page says *waiting for its neighbour*: the axis cell opens its shutter, and that takes the power of the lift away. When the shutter is shut the power comes back, and the lift goes on by itself. After any other stop it waits for a person, also when that stop came while the shutter was open. If the shutter stays open for more than three minutes, or the tray is not where it should be afterwards, the page says so.
+
+**The axis cell** puts one axis on one tray together. Its list has a job for each tray that it can do in a line, and with each job it orders the trip of the lift by itself: a new tray comes, and the finished one from the other place goes out. What it does with a tray, step by step:
+
+- *Look.* The camera finds every hole before a driver goes there. A hole that is not there, is not round or lies more than 0.6 mm beside its place stops the job.
+- *Screws.* The bit looks for the head, turns slowly at first, then faster, and stops at the torque that a ring measures behind the bit. The current of its motor is a second look: when both do not agree the job stops. A screw that is crossed, stripped, missing or stands too high is written down, and a person puts it right. After three bad ones in a row the cell stops.
+- *Push on.* Carriages, bearings and plates go on with a force that the motor feels. Too much or none at all stops the job.
+- *Run-in.* The motor of the axis is plugged into the tray. The cell looks for the home mark of the axis, runs it to and fro twenty times, reads its friction, and measures its play and the bow of its rail with the probe. **Look at the first axis of each kind yourself:** the page says how far its home mark stands from the place at which the probe has met the carriage. *It is good* makes that the rule for all others of this kind.
+
+What a person has to do is written with each tray in `../Axis/data/trays.csv` and `axes_on_trays.csv`: which parts lie on it, and what the cell leaves over. After a stop while a screw turns, a rail is measured or an axis runs in, that axis is a case for a person: the rest of the tray goes on.
+
+If the power goes away while the hook holds a tray, the table does not look for its home mark until the hook is back, because it would pull at the tray. When the lift says that the safety controller holds it, look at the shutter first: *Reset* and *Start* at the axis cell shut it.
 
 **The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
 
@@ -230,11 +245,14 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 | Motors | once a year, and after every change of springs | `python cellbench.py Motors give`: a force gauge says the true numbers, about 2,600 N under the press and 510 N under the joining head |
 | Mill | every week | Did the oil in the glass of the mist unit go down, and is there enough? *Yes* or *No* |
 | Lathe | 30 days | Push the float in the coolant tank down for two seconds. The program sees it by itself |
+| Axis | 30 days, and before the first tray | `python cellbench.py Axis rings`: the levers with their weights, at both drivers. A ring that shows too little gives every screw too much |
+| Axis | every week | Look at both bits and at the socket. Wipe the glass of the camera without moving it |
+| Axis | 90 days | Are the pins under both places clean, and do they all spring back? |
 | Lift | once a year | Does a rod of 3 mm still go between the bronze nut and the steel nut? *Yes* or *No* |
 
 **Before the first power,** what `run.py` names:
 
-1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. The tray lift has the first port of its own computer. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
+1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. The tray lift has the first port of the computer in the cabinet of the axis cell, the axis cell the second one. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`, for the axis cell also the camera. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
 4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
@@ -242,11 +260,20 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 6. The bench test of the cell. It asks one question after the other, and writes what it finds into `bench_<Cell>.json`:
 
 ```sh
-python cellbench.py Lathe               # everything: 110 to 170 questions, so plan a day for each cell. The tray lift asks about 20
+python cellbench.py Lathe               # everything: 110 to 170 questions, so plan a day for each cell. The tray lift asks about 20, the axis cell about 280
 python cellbench.py Lathe axes force    # only these parts again, for example after a repair
 ```
 
 You need a multimeter, a calliper, a thermometer, force gauges for the forces in `cells/signals.csv` (a quarter of the value is enough, but all of it for the two springs of the motor cell), a torque gauge for 1 Nm, a small voltage source, a battery of 1.5 V, a weight of 100 g, a resistor of 470 kohm, and blocks to lay under the press. The cell has to be empty: no parts, no tools, no bar.
+
+The axis cell needs three things more, and nobody has made them yet: a lever for the bits with weights for about 1 and 2.5 Nm and a rest for it, with a roll for the upright driver; a small lever for 0.2 Nm at the shaft of a motor; and a felt pen of the size of a bit with a white card. The card has a step, `python design/Axis/src/lists.py --stl FOLDER` writes it for the printer.
+
+**When you reach into the cell.** Many questions need a hand inside: bring an axis to its mark, measure how far it went, lay a gauge under the press. An open hatch takes the power of every motor at once, and that is right. Then:
+
+1. *The axis that you measured.* An axis with a brake stays where it is: a spring shuts the brake as soon as the current is gone. The program tries each brake with the cell shut before it lets you reach in for the first time. An axis without a brake can be pushed by hand. Do that only when the program asks for it. Nothing that hangs may be held by you alone: if one sinks, stop the test, its brake is not right.
+2. *What a gauge shows* while a motor presses you read through the window, never with the hatch open.
+3. *Shut every hatch* with hands and tools outside, let go of the stop button and press the blue button at the cell. The program does not go on before that: it orders no motor, no valve and no heater while the power is away.
+4. *You do not have to bring the axes home again.* The program switches the same motors on and takes the place that it remembers, because a drive forgets its count without power. In the parts after `axes` the axis then goes slowly over its home switch, up to 3 mm or degrees. If the switch does not come where it came before, somebody has pushed the axis or its brake slips: the program says which axis it is, and asks for its home mark again.
 
 | Part | What you do |
 |---|---|
@@ -258,6 +285,9 @@ You need a multimeter, a calliper, a thermometer, force gauges for the forces in
 | `force`, `give` | Put the gauge where the page of the program says and read it |
 | `odrives` | Pull the CAN plug of each while it turns slowly |
 | `scales` | Nothing. The gauge cell turns its wrist through all its places: keep your hands out |
+| `rings` | Only the axis cell. Hang the weights on the lever at each bit. The motor lifts them off their rest, and the program compares the ring and the current of the motor with what you have typed |
+| `camera` | Only the axis cell. Put pen and card in. The driver makes eight dots at two heights, then the camera looks at them, and the program knows where it stands. It may stand up to about 1 mm and half a degree beside its place, and the program says when it is more |
+| `trays` | Only the axis cell. A finished axis in its tray at each place: which way it turns, its home switch, the torque of its motor |
 | `board`, `laser` | Push the ball of the probe by 0.5 mm, never by more than 0.9: its star breaks. Type who of the maker of the laser has confirmed its inputs |
 
 The first four parts have to be right before the others start. The beam of the laser is never switched on: that belongs to the first cut, with the instructions of its maker.

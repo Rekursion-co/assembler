@@ -4,7 +4,7 @@
 "Lift":{"Lift/Axis lift":{"drives":["Lift-U1.1"],"kind":"servo","unit":"mm","home":0.0,"per_mm":2000.0,"limits":[0.0,1525.0],"v":10.0,"a":50.0,"creep":0.0,"edge":1.5}}
 },
 "signals":{
-"Cell may run":{"kind":"di","at":["Lift","M1",1],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
+"Cell may run":{"kind":"di","at":["Lift","M1",1],"most_s":2.0,"say":"The safety controller holds the lift: shut its door, and see that the axis cell has shut its shutter: when that stands open, first press Reset and Start at the axis cell. Then press Reset at the lift"},
 "Power is on":{"kind":"di","at":["Lift","M1",2],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
 "Axis lift tray sensor":{"kind":"di","at":["Lift","M1",3],"most_s":3.0,"say":"No tray is seen on the strips: it is missing or lies crooked","say_off":"A tray lies on the strips although they should be empty","bench":"Lay a tray on the strips and push it to the stop"},
 "Axis lift gap switch":{"kind":"di","at":["Lift","M1",4],"most_s":3.0,"say":"The bronze nut is worn, the slide has come down towards the steel nut under it: a new bronze nut has to go in before the lift moves again","bench":"The bronze nut is in and the slide hangs on it. To see it off, take the target away"}

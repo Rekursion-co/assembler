@@ -15,6 +15,9 @@ TC = dict(
 )  # a temperature module that shows tenths of a degree
 
 
+NO_MOTOR = 0xFF01  # own code of the step drive D4, electronics/D4/core/src/axis.rs
+
+
 class SimDrive:
     """Status word, brake and shaft. travel: hard ends in counts. gravity: sinks when nothing holds it."""
 
@@ -40,6 +43,7 @@ class SimDrive:
         s.mode = 8  # 9: keeps a speed
         s.v, s.jam, s.push = 0.0, False, lambda: 0.0  # counts/s. push: load on the shaft in 0.1 % of its torque
         s.soft = 0.0  # counts that it gives way under its whole torque
+        s.here = lambda: True  # is there a motor at all: in the axis cell it comes with its tray
 
     def round(s, b):
         c, target = struct.unpack(RX, b)
@@ -61,6 +65,8 @@ class SimDrive:
         elif s.st == 0x23 and c & 0x8F == 15:
             s.t += 1
             s.st = 0x27 if s.t > 20 else 0x23
+            if not s.here():
+                s.err, s.st = NO_MOTOR, 8
         elif s.st == 0x27 and c & 0x8F != 15:
             s.st = 0x21 if c & 7 == 6 else 0x40
         s.old = c

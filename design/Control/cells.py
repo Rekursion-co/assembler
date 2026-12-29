@@ -1,4 +1,4 @@
-"""Runs the four cells Motors, Mill, Lathe and Gauge, and the tray lift, from a list of jobs, with the same program as all other machines (runtime.py).
+"""Runs the four cells Motors, Mill, Lathe and Gauge, the axis cell and its tray lift, from a list of jobs, with the same program as all other machines (runtime.py).
 
 What is the same: the state table, the drives, the records on the disk, hand mode, the way back step by step.
 What a cell adds: signals with a sentence for the person, proofs after each step, watched conditions while it works, ways of several axes, going on after a stop with the tool lifted off,
@@ -13,9 +13,9 @@ import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, jobs, lie, partlists, track, turn
+import runtime as R, jobs, lie, partlists, track, trays, turn
 
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift')
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
 BESIDE = (
     5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
@@ -51,6 +51,7 @@ PASS = 180.0  # s that a neighbour may need with its shutter open. After a longe
 BACK = 5.0  # s after the shutter is shut until the power is back by itself. Later than that something else has taken it away
 SETTLE = 8.0  # s with power until the sensor has to show what the neighbour has done
 APART = 0.1  # mm between a glass scale and its motor: more than the errors of a screw
+TRAY = ('neighbour', 'lies', 'camera', 'seat', 'screw', 'tighten', 'trace', 'straight', 'runin', 'play')  # trays.py
 WHOLE = ('person', 'ask', 'stay', 'pass')  # orders that wait for somebody and have no time limit
 
 
@@ -111,6 +112,10 @@ def _load(cell, folder):
         q['lists'] = Lists(q['lists'], q)
     if cell == 'Gauge':
         q['lists'] = partlists.Lists(q)
+    if cell == 'Axis':  # each tray also works in the second place of the table, and was played there
+        two = {f'{n}, place 2': trays.second(L, q['second']) for n, L in q['lists'].items() if not n.startswith('tray of')}  # fmt: skip
+        q['lists'] |= two
+        q['played'] = sorted([*q['played'], *two])
     return q
 
 
@@ -332,8 +337,9 @@ def pieces(q, unit, lists):
 
 
 def ways(q, unit, name=''):
-    """The played ways of a unit over all lists. The winder has another pitch for each core, so there every list stands alone."""
-    key = (unit, name) if unit == 'wind' else unit
+    """The played ways of a unit over all lists. The winder has another pitch for each core, so there every list stands alone. So does each tray of the axis cell, with the ways that fetch it."""
+    alone = unit in ('wind', 'Axis')
+    key = (unit, name) if alone else unit
     if key not in q['ways']:
         fold = None
         if q['cell'] == 'Mill':
@@ -342,7 +348,7 @@ def ways(q, unit, name=''):
         if unit == 'wind':
             c = max(r[3].get('wind/Wind C', 0.0) for r in q['lists'][name])
             fold = 'wind/Wind C', 0.0, 2 * c  # the needle stood half a slot to each side of a tooth
-        q['ways'][key] = Ways(*pieces(q, unit, [name] if unit == 'wind' else q['played']), fold=fold, apart=q['values'].get('apart'))  # fmt: skip
+        q['ways'][key] = Ways(*pieces(q, unit, jobs.of(q, name) if alone else q['played']), fold=fold, apart=q['values'].get('apart'))  # fmt: skip
     return q['ways'][key]
 
 
@@ -368,7 +374,7 @@ def between(q, name):
 
 
 # --- from played rows to moves and orders ---
-CHANGE = ('feed', 'pace', 'time', 'turns', 'lift', 'short')
+CHANGE = ('feed', 'pace', 'time', 'turns', 'lift', 'short', 'skip', 'kept')
 
 
 class Maker:
@@ -531,7 +537,8 @@ class Maker:
                 out['below'] = s.spot('ball', s.at)
             if (
                 q['kind'] == 'ib'
-                and s.name in s.q['stand'].get('masters', ())
+                and s.place
+                and s.name in s.place.get('masters', ())
                 and s.now[2].endswith((' side', ' floor'))
             ):
                 out['size'] = ['master', s.now[2].split()[-1], 0.0]
@@ -574,6 +581,8 @@ class Maker:
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
             return [dict(do=d, what=X, value=v)]
+        if d in TRAY:
+            return [s.tray(r, d, X, v, lo, hi, most, s.say(r, q))]
         if d == 'heat':
             return [dict(do=d, what=X, value=v, rate=1.5, most=1800.0)]
         if d in ('typed', 'judged'):
@@ -581,6 +590,34 @@ class Maker:
         if d in WHOLE:
             return [dict(do=d, what=X, say=s.say(r, q), most=9e9, **(dict(want=int(v)) if d == 'pass' else {}))]
         raise ValueError(f'unknown rule {d}')
+
+    def tray(s, r, d, X, v, lo, hi, most, say):
+        """Orders of the axis cell, see trays.py."""
+        out, own, p = dict(do=d, what=X, value=v or 0.0, most=9e9, say=say), s.own, s.par
+        place = p.get('place', 1)
+        run = dict(motor=f'Axis/Tray motor {place}', place=place, lead=p['lead'], stroke=p['stroke'], kind=p['kind'], speed=s.val['run_mm_s'], at=s.val['home_at_mm'])  # fmt: skip
+        if d == 'neighbour':
+            return dict(do=d, what='', want=int(v), most=9e9)
+        if d == 'lies':
+            return dict(do=d, what='', want=int(v), place=int(X), most=9e9)
+        if d == 'camera':
+            return out | dict(see=own['see'], first=own['first'], most=most)
+        if d == 'runin':
+            return out | run | dict(times=int(s.val['runin_times']))
+        if d == 'play':
+            return out | run | dict(low=lo, high=hi, home=s.val['home_mm'])
+        if d not in ('seat', 'screw', 'tighten'):
+            return out
+        side = next(n for n in s.now[3] if n in ('Axis/Upright', 'Axis/Y'))
+        a, b = s.at[side], s.now[3][side]
+        out |= dict(axis=side, way=1 if b > a else -1, turn='Axis/Upright turn' if side == 'Axis/Upright' else 'Axis/Side turn')  # fmt: skip
+        if d == 'seat':
+            return out | dict(load=X, low=lo, must='say' in r)
+        out |= dict(load='Upright load' if side == 'Axis/Upright' else 'Y load', press=s.val['set_down_N'], touch=s.val['set_down_N'] / 2, nr=own['nr'], turns=own['turns'], hard=out['turn'].split('/')[1] + ' load', idle=s.val['idle_Nm'])  # fmt: skip
+        if d == 'tighten':
+            return out
+        n = min(out['turns'], abs(b - a) / lo)
+        return out | {'from': a, 'to': b} | dict(low=lo, high=hi, turns=round(n, 3), free=round(abs(b - a) - n * lo, 3), retry=int(s.val['retry']), beside=s.val['beside_mm'], side=['Axis/X', 'Axis/Y' if side == 'Axis/Upright' else 'Axis/Side'])  # fmt: skip
 
     def put(s, r, k):
         s.orders[k] += s.expand(r)
@@ -622,6 +659,12 @@ class Maker:
         for r in fit:
             if r['do'] not in CHANGE:
                 continue
+            if r['do'] == 'skip':  # an order does this move, together with another one
+                to = {}
+                continue
+            if r['do'] == 'kept':
+                m['kept'] = True
+                continue
             v = calc(fill(r['value'], s.par), s.val)
             n = f"{s.unit}/{r['name']}" if 'name' in r else ''
             if r['do'] == 'turns':
@@ -633,6 +676,7 @@ class Maker:
             ):  # stops so far before the played place. The rest is for the order that feels its way
                 n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
                 s.held_back = v = v + s.par.get('tall', 0.0)  # a higher stack is met sooner
+                m['drawn'] = {n: to[n]}  # the ways that follow were played from there
                 to[n] -= math.copysign(v, to[n] - s.at[n])
             else:
                 m[r['do']] = v
@@ -645,6 +689,8 @@ class Maker:
         }  # after a corrected way either of them may stand beside its place
         if way is None:
             to = {n: v for n, v in to.items() if n in both or abs(v - s.at[n]) > 1e-6 or s.A[n].get('feed')}
+        if 'hole' in s.own:
+            m['hole'] = s.own['hole']
         if to:
             m |= dict(to=to, seconds=s.seconds(to)) | (dict(cut=cut) if cut else {})
             if s.raised:
@@ -729,7 +775,7 @@ class Notes:
         return s.j.put(**r, **s.unit.keeps_())
 
 
-class Unit(R.Machine):
+class Unit(trays.Orders, R.Machine):
     def __init__(s, name, cfg, bus, journal, learned=None):
         s.q, s.unit = load(cfg['cell'], cfg.get('folder')), cfg['unit']
         s.sig = s.q['signals']
@@ -762,6 +808,8 @@ class Unit(R.Machine):
             s.fit(r['job'], spec, cfg)
         elif (s.ended or {}).get('spec'):  # it may stand away from home: the last list knows the way
             s.fit('the last job', s.ended['spec'], cfg)
+        if cfg['cell'] == 'Axis':
+            cfg = s.trays_new(r, cfg)
         super().__init__(name, cfg, bus, journal, learned)
         s.ring = r.get('ring')  # how much too large the probe has shown a ring of known size, and when
         s.deep = r.get('deep')  # the same of a step of known depth
@@ -781,6 +829,7 @@ class Unit(R.Machine):
         s.astray(r)
         s.j = Notes(journal, s)
         s.sure = all(not a.get('edge') for a in cfg['axes'].values())
+        s.put_off = []  # axes that look for their home mark as soon as nothing holds them any more
         if spec and r.get('job'):
             s.job, s.k, s.trail = r['job'], r['step'], None
             s.cooked = [s.k, r.get('order', 0), None]
@@ -887,7 +936,8 @@ class Unit(R.Machine):
 
     def known(s):
         """What the gauge cell has learned and needs for the next part."""
-        return {k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad).items() if v}
+        own = s.trays_known() if s.cell and s.cell.name == 'Axis' else {}
+        return {k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad).items() if v} | own
 
     def way(s, m):
         """The way of a move. A milling program goes as much lower as the setter found the cutter shorter, a last cut as much deeper as the person measured too much."""
@@ -1007,6 +1057,7 @@ class Unit(R.Machine):
         f = super().fault_now()
         if f or s.state != 'RUN' or s.latch:
             return f
+        s.felt_stop()
         if BEAM in s.lit:
             at = [
                 s.bus.position(a['drives'][0]) / a['per_mm']
@@ -1402,7 +1453,9 @@ class Unit(R.Machine):
         return lie.SHIFT if 'cut' in m and n in ('Gauge/X', 'Gauge/Y') else super().over(n, a, m, pair)
 
     def found(s, to, m):
-        """The cutter follows the edge that the ball has found."""
+        """The cutter follows the edge that the ball has found, a driver goes to the hole that the camera has found."""
+        if s.job != R.BY_HAND and ('kept' in m or 'hole' in m):
+            return s.aimed(to, m)
         if s.job == R.BY_HAND or not ('cut' in m or 'low' in m):
             return to
         if 'cut' in m and not getattr(s.bus, 'cal', {}).get('place') and not s.first:
@@ -1798,13 +1851,23 @@ class Unit(R.Machine):
 
     def _reference(s):
         n = s.refs[0]
+        if not s.phase and s.hooked(n):
+            s.put_off.append(s.refs.pop(0))
+            return
         a = s.cfg['axes'][n]
         d = a['drives'][0]
         if s.phase and s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving.get(n, 0.0)) > 0.3:
             return  # the power went away on this piece: it stands, but not where it was sent. The stop follows in the next round
+        if n == 'Axis/Shutter' and not s.phase and s.cell.lift and not s.cell.lift.swings(s):
+            s.doing = 'waits until the lift stands: the shutter looks for its home mark'
+            return
         super()._reference()
 
     def _run(s, seq):
+        if s.refs is None:
+            s.put_off = []
+        elif s.put_off and not s.refs and not s.moving and not s.hooked(s.put_off[0]):
+            s.refs, s.put_off, s.phase = s.put_off, [], 0
         if s.swing and not s.refs and s.job != R.BY_HAND:
             A = s.cfg['axes']
             # it stands beside its home by the swing at most, and swings again now
@@ -1818,10 +1881,14 @@ class Unit(R.Machine):
             return ''
         L = s.cfg['moves'][s.job]
         plan = s.planned(s.job, s.k)
+        for q in L[: s.k]:
+            plan.update({n: q.get('drawn', {}).get(n, z) for n, z in q['to'].items()})
         A = s.cfg['axes']
         a = {n: plan[n] if abs(plan[n] - s.goal[n]) <= A[n]['creep'] + 0.05 else s.goal[n] for n in s.ways.names}
         m = L[s.k]
-        if 'cut' in m:  # its ways were looked at with room for what found() adds
+        if 'kept' in m:
+            return ''  # it stands and stays there
+        if 'cut' in m or 'hole' in m:  # its ways were looked at with room for what found() adds
             to = m['to']
         b = a | {n: z for n, z in to.items() if n in a}
         if s.k == 0 and (s.spec or {}).get('route'):
@@ -1913,6 +1980,12 @@ class Unit(R.Machine):
                 s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), **(dict(to=dict(s.moving)) if s.moving else {}), out=[])  # fmt: skip
         if s.state == 'RUN' and s.k != k:
             s.tau, s.run = 0.0, None
+        if s.curve is not None and s.state == 'RUN' and s.moving:  # the ball runs along a rail
+            s.curve.append((s.stands('Axis/Y'), s.sees('Probe body') or 0.0))
+        if s.state != 'RUN':
+            s.trap, s.curve = None, None
+            if not s.moving and getattr(s, 'spare', None):
+                s.unplug()  # without a job nobody drives the motor in a tray
         if s.run and not s.moving:
             s.tau = s.run.now if s.run.now < s.run.seconds else 0.0
         if was == 'RUN' and s.state != 'RUN':
@@ -2015,6 +2088,8 @@ def advice(f):
     ):  # every signal of the cell hangs on its modules, so all units stop, and the drive that is named has nothing to do with it
         does = 'does not answer: look at its plug, its 24 V and the wire of its line' if 'not answer' in m[2] else m[2]
         return f'The terminal module {m[1]} {does}'
+    if 'reports' in f and n.startswith('Tray motor'):
+        return f'The motor in the tray does not answer: look whether it is plugged in, whether the tray lies against its stop and whether the pins under it are clean ({f})'
     if 'reports' in f:
         return f'The drive of {n} has a fault: look at its cable and switch the cell off and on ({f})'
     if 'sides are' in f:
@@ -2071,6 +2146,7 @@ class Cell:
             m.cell = s
         s.visit = None
         s.handing = None
+        s.lift = None  # the axis cell: its tray lift, see trays.meet()
         s.coil = (
             None  # mm, what the micrometer showed on the sheet of the coil that is in now. None: nobody has typed it
         )
@@ -2164,6 +2240,17 @@ class Cell:
         h['open' if opens else 'shut'] = h['unit'].t
         return True
 
+    def swings(s, by):
+        """The neighbour looks for the home mark of its shutter: that opens it by 2 mm, and the safety circuit takes the power of this cell away. Nothing passes then. False: this cell moves, so the shutter has to wait. by: the unit that does it."""
+        m, h = next(iter(s.m.values())), s.handing
+        if m.state in ('SAFE_OFF', 'FAULT', 'STANDBY'):
+            return True  # a person will start it
+        if h and h['open'] is not None or m.moving or m.state != 'READY' and not h:
+            return False
+        old = h or dict(unit=m, say='The axis cell looks for the home mark of its shutter', what='', want=None, late=False, since=None)  # fmt: skip
+        s.handing = old | dict(open=m.t, shut=None, away=None, back=None, by=by)
+        return True
+
     def passed(s, m, r):
         """The neighbour is finished when the power went away, came back, and the sensor shows the other picture."""
         t, ok = m.t, m.sees(r['what']) == bool(r['want'])
@@ -2180,6 +2267,11 @@ class Cell:
             s.handing = dict(unit=m, say=r['say'], what=r['what'], want=r['want'], open=None, shut=None, away=None, back=None, late=False, since=None)  # fmt: skip
             return False
         m.doing = r['say']
+        if h.get('by'):  # it was no exchange: as soon as the power is back it waits as before
+            back = h['back'] if h['away'] is not None else h['shut']
+            if h['shut'] is not None and back is not None and t - back > 2.0:
+                h.update(open=None, shut=None, away=None, back=None, by=None)
+            return False
         h['since'] = (h['since'] if h['since'] is not None else t) if ok else None
         why = ''
         if ok:
@@ -2217,7 +2309,7 @@ class Cell:
     def before(s, m, safe):
         h = s.handing
         if h and h['unit'] is m:
-            if m.stop:  # a person has stopped it, so a person starts it
+            if m.stop or m.latch:  # a person or a fault has stopped it, so a person starts it
                 h['late'] = True
             if not safe and h['open'] is not None:
                 h['away'], h['back'] = m.t if h['away'] is None else h['away'], None
@@ -2230,6 +2322,11 @@ class Cell:
                     m.reset = m.state == 'SAFE_OFF' or m.state == 'FAULT' and not (m.latch or m.fault)
                     m.start = m.state == 'STANDBY'
                     m.looked_at = set(m.cfg['axes'])  # the thread holds the slide, and nobody reaches it up there
+            if h.get('by'):
+                if h['shut'] is None and (h['by'].state != 'RUN' or not h['by'].refs):
+                    h['shut'] = m.t
+                if not m.job and h['shut'] is not None and (m.state == 'READY' or h['late']) and m.t - h['shut'] > 1.5:
+                    s.handing = None
         v = s.visit
         if not v:
             return
