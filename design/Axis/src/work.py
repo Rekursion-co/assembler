@@ -3,7 +3,8 @@ people.csv (work round the cell), line_axes.csv (every axis), work.csv (every ma
 
 python design/Axis/src/work.py [--quick: only the count, not the plan]. The plan of the line takes about 15 minutes.
 Three counts: poor, expected and best. The shares and minutes are in inputs/steps.csv and inputs/people.csv, one line for each step.
-Nothing is taken as a whole: a step counts only if it is on the list, and what people do for the cell is taken off again.
+Nothing is taken as a whole: a step counts only if it is on the list and if the axis has a tray that does it (data/axes_on_trays.csv and inputs/tray_does.csv).
+What people do for the cell is taken off again.
 """
 
 import concurrent.futures as cf
@@ -36,6 +37,15 @@ num = lambda s: float(s or 0)  # noqa: E731
 STEP = {r['role']: r for r in rows('Axis/inputs/steps.csv')}
 MAN = {r['name']: r for r in rows('Axis/inputs/people.csv')}
 P = {r['name']: float(r['value']) for r in rows('Axis/inputs/process.csv')}
+DOES, RUNS_IN = defaultdict(set), ('screw_drive', 'bought_unit', 'inline_unit')  # steps of each kind of tray, and the kinds whose motor runs
+for _r in rows('Axis/inputs/tray_does.csv'):
+    DOES[_r['tray']].add(_r['step'])
+
+
+def trays():
+    """{axis: names of its trays}, {name: its kind}"""
+    kind = {r['name']: r['template'] for r in rows('Axis/data/trays.csv')}
+    return {(r['axis'], r['item']): [q for q in r['trays'].split('; ') if q] for r in rows('Axis/data/axes_on_trays.csv')}, kind  # fmt: skip
 
 
 def pieces():
@@ -56,15 +66,8 @@ def pieces():
 
 def count(case):
     man = {k: num(r[case]) for k, r in MAN.items()}
-    stages = {(r['axis'], r['item']): r for r in rows('Stages/servo_stages.csv')}
-    longest = defaultdict(float)
-    for (a, _), r in stages.items():
-        longest[a] = max(longest[a], num(r['rail_mm']))
-
-    def fits(key):
-        r = stages.get(key)
-        long = (num(r['rail_mm']) + 90 * r['unit'].startswith(('KK', 'MIS'))) if r else longest.get(key[0])
-        return long is not None and long <= man['long']  # a bought unit is 90 mm longer than its rail
+    on, kind = trays()
+    does = {k: set().union(*(DOES[kind[q]] for q in v)) for k, v in on.items() if v}
 
     by_role, taken, cell, people, sec = Counter(), Counter(), Counter(), defaultdict(Counter), Counter()
     laid, small, done = Counter(), Counter(), set()
@@ -72,7 +75,7 @@ def count(case):
         by_role[role] += minutes
         s = STEP.get(role)
         share = num(s[case]) if s else 0.0
-        if not share or not fits(key):
+        if not share or role not in does.get(key, ()):
             continue
         taken[role] += minutes * share
         cell[key] += minutes * share
@@ -90,20 +93,19 @@ def count(case):
         else:
             sec[key] += n * num(s['screws']) * P['screw_s']
         sec[key] += n * (num(s['pushes']) * P['push_s'] + num(s['clamps']) * P['clamp_s'])
-    kinds, per = {}, P['tray_s'] / man['on_tray'] + P['look_s'] + P['runin_s'] + P['bits'] * P['bit_s']
+    kinds, per = {}, P['tray_s'] + P['look_s'] + P['bits'] * P['bit_s']
     for key in sorted({*cell}):
         q = people[key]
         q['parts laid in their nests'] = laid[key] * man['lay']
         q['screws and shims stood in their plates'] = small[key] * man['screw']
         if key in done:
-            q['motor and switch plugged in'] = man['plug']
-            q['trays filled, carried and emptied'] = man['tray'] / man['on_tray']
-            q['axis taken out, record read'] = man['out']
+            n, runs = len(on[key]), sum(kind[q] in RUNS_IN for q in on[key])
+            q['motor and switch plugged in'] = runs * man['plug']
+            q['trays filled, carried and emptied'] = n * man['tray']
+            q['axis taken out, record read'] = n * man['out']
             q['done again by hand'] = man['again'] * man['again_min']
-            sec[key] += per
-            r = stages.get(key)
-            if r:
-                kinds[key] = (r['unit'], r['maker'], r['lead'], round(num(r['rail_mm'])), r['motor'], r['arrangement'][:14])  # fmt: skip
+            sec[key] += n * per + runs * P['runin_s']
+            kinds.update({(key, t): t for t in on[key]})
     return dict(by_role=by_role, taken=taken, cell=cell, people=people, sec=sec, kinds=kinds, done=done, first=len(set(kinds.values())) * man['first'])  # fmt: skip
 
 
