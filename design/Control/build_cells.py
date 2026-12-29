@@ -712,7 +712,7 @@ def loads(t):
             for a in (on[q[0].removeprefix('pallet ')] if q[0].startswith('pallet ') else [q[0]])
         ]
         name = next((f'bed at {h} mm' for h in H_ if up <= h), f'bed at {math.ceil(up)} mm')
-        cut, each = r['cutters'].split(), collections.Counter()
+        cut, each = r['cutters'].split(), C.Counter()
         for a in progs:
             if a.partition('@')[0] not in secs:
                 t.wrong(f'load {n}: nobody knows how long the cutters of {a} work')
