@@ -448,7 +448,7 @@ def test():
     """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end.
 
     It runs on any computer, also on a busy one. So it waits in the time of the program and its drives, which stand still in a gap, and it measures the longest gap against that of
-    another program that only sleeps. What a busy computer does to every program is no fault of ours, and no proof for the computer of the line either: that one is measured with --pace.
+    another program that only sleeps, up to three times. What a busy computer does to every program is no fault of ours, and no proof for the computer of the line either: that one is measured with --pace.
     """
     import random, urllib.request, tempfile, simhw, modbus
 
@@ -644,7 +644,7 @@ def test():
         *bad,
         sep='\n   ' if bad else ' ',
     )
-    return bad
+    return bad, busy
 
 
 def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
@@ -744,7 +744,17 @@ def main():
         templates()
         return 0
     if '--test' in sys.argv:
-        return 1 if test() else 0
+        # a computer that stands still itself proves nothing about the program, so then once more
+        for left in (2, 1, 0):
+            bad, busy = test()
+            if not bad or busy < pace.LIMIT:
+                break
+            print(
+                f'this computer was too busy for this test: a program that only sleeps stood still for {1000 * busy:.0f} ms. '
+                + ('Once more' if left else 'Nothing is proved: run it again when the computer has less to do'),
+                flush=True,
+            )
+        return 1 if bad else 0
     if '--drives' in sys.argv:
         s = H / 'site.json'
         site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else first_site()

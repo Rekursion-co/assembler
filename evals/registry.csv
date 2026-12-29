@@ -57,7 +57,7 @@ motorends,full,freecad,src/motorend.py --check,mechanical,"Can every motor end b
 cables,full,python,src/cables.py --seed,electrical,Is a body found that stands in the place of a cable loop?,Tests boxes round the parts. Says nothing about how a real bundle hangs
 drivers,full,python,Control/test_hardware.py,control,Does the program work through simulated bus drives?,The simulated drive accepts everything. The check realpath is stricter
 bench,full,python,Control/bench.py --test,control,Does the start-up test notice 151 planted machine faults?,Same author as the program
-realtime,full,python,Control/run.py --test,control,Does the program keep its time on this computer?,Not measured on the real controller
+realtime,full,python,Control/run.py --test,control,"Do three machines work in real time through the page, and does the program itself never let the drives wait longer than the computer does?","The longest gap is compared with that of a program that only sleeps. On a computer that is too busy it fails after three tries and says so. The computer of the line is measured with run.py --pace"
 pace,full,python,Control/pace.py --test,control,"Does the measurement of the control computer notice a gap that is too long, a motor under power, another computer and a gap at work, and does the program stay off without it?","Simulated drives in the same computer. The real one has to be measured for an hour, START.md section 2"
 vision,full,python,Control/test_vision.py,vision,Do the camera checks tell good from bad in 776 made-up pictures?,No real picture yet
 recovery,full,python,Control/test_recovery.py,control,"After a crash, a cut record or a pushed axis: does nothing move until a person has looked?",The simulated person always answers correctly
