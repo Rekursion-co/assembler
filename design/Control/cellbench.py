@@ -10,6 +10,8 @@ The program asks, a person looks, measures and answers. It never believes itself
 Before anybody knows that an axis goes where it should, it moves alone, slowly, and only as far as alone.py has found free with all others at home.
 The beam of the laser is never switched on here. A fault in one of the first parts ends the test, because what follows would run a cell that is wired wrongly.
 While a person answers, the buses go on: a drive that hears nothing for 0.1 s switches off.
+Whoever reaches into the cell opens a hatch, and that takes the power of every motor. Before anything moves again the program asks for the hatches and the blue button,
+switches the same motors on and drives them over their home switches: a drive forgets its count, and an axis without a brake may have been pushed.
 """
 
 import json, multiprocessing, pathlib, re, sys, time
@@ -28,6 +30,8 @@ WARM, CREEP = 8.0, 3.0  # K that a heater has to bring, K that nothing else may 
 FIRST = 'modules', 'supplies', 'safety', 'axes'  # a fault in one of these ends the test
 PARTS = (*FIRST, 'small', 'inputs', 'readings', 'outputs', 'spindles', 'heaters', 'force', 'give', 'odrives', 'scales', 'board', 'laser')  # fmt: skip
 STAMP = lambda: time.strftime('%Y-%m-%d')
+# questions for which a hand reaches into the cell, so a hatch is open and the power of every motor is away
+INSIDE = {'mark', 'moved', 'where', 'gap', 'block', 'make', 'load', 'unload'}
 
 
 class CellBench(bench.Bench):
@@ -47,6 +51,8 @@ class CellBench(bench.Bench):
         bus.cal = s.has  # the bus counts with it from now on
         s.F, s.can, s.dev = cellbus.facts(cell, s.q), cellbus.can(cell), cellbus.devices(cell)
         s.t, s.hands, s.pulse, s.bad, s.homed = 0.0, 0, {}, [], set()
+        s.hold = set()  # drives that the program has switched on. A stop switches them off without asking it
+        s.tried = set()  # axes whose brake has held
 
     # --- what the program sees and does ---
     see = cells.Unit.sees
@@ -58,10 +64,63 @@ class CellBench(bench.Bench):
         """Does the signal come true within so many seconds?"""
         return s.wait(sec, lambda: f(s.see(n)))
 
+    def on(s, D, v):
+        if v and not s.power():
+            return False
+        s.hold = s.hold | {*D} if v else s.hold - {*D}
+        return super().on(D, v)
+
+    def go(s, d, a, z, sec):
+        return s.power() and super().go(d, a, z, sec)
+
+    def power(s):
+        """Called before anything moves or is switched on. An open hatch has taken the power: a person shuts the cell, and the motors that were on come back where they stood."""
+        if s.bus.safety():
+            return True
+        was, s.hold = sorted(s.hold), set()
+        w = [k.split('/')[1] for k, a in s.A.items() if {*a['drives']} & {*was} and all(d in s.has['edge'] for d in a['drives'])]  # fmt: skip
+        if not s.shut(f". {' and '.join(w)} then goes slowly over its home switch, up to 3 mm or degrees: its drive has forgotten where it stands, and it may have been pushed" if w else ''):  # fmt: skip
+            return False
+        if was and not s.on(was, True):
+            s.fault('after the hatch was shut these drives do not switch on again:', ', '.join(was))
+            return False
+        return all([s.known(k) for k, a in s.A.items() if {*a['drives']} & {*was}])
+
+    def known(s, n):
+        """After the power was away: does the axis still stand where the program believes it to be? Its home switch says so."""
+        a, w = s.A[n], n.split('/')[1]
+        D = a['drives']
+        if 'edge' not in a or any(d not in s.has['edge'] for d in D):
+            return True  # in the part axes: a person measures its place at the next question anyway
+        x = s.bus.position(D[0]) / a['per_mm']
+        for d in D:
+            m = s.over(n, a, d)
+            off = None if m is None else m / a['per_mm'] - s.has['edge'][d]
+            if off is None or abs(off) > 0.25 * min(1.0, abs(a['edge']) / 1.5):
+                s.homed.discard(n)
+                by = 'its home switch does not change' if off is None else f"it is {off:+.2f} {a['unit']}s"
+                s.fault(f'{w} does not stand where it stood before the hatch was opened: {by}. Somebody has pushed it, or its brake slips. Do this part again')  # fmt: skip
+                return False
+        s.slide(D, a, x, 15.0)
+        return True
+
+    def over(s, n, a, d):
+        """A slow pass over the home switch, all drives of the axis together. Where it changes, in counts, or None."""
+        e = a['edge']
+        far = min(abs(e) + 0.9 * min(1.0, abs(e) / 1.5), s.free(n)[1]) * (1 if e > 0 else -1)
+        s.slide(a['drives'], a, far)
+        s.bus.met(d, True)
+        s.slide(a['drives'], a, 0.0, 1.0)
+        return s.bus.met(d)
+
     def put(s, n, on):
+        if on and not s.power():
+            return
         s.bus.write(tuple(s.sig[n]['at']), 'on' if on else 'off')
 
     def dial(s, n, v):
+        if v and not s.power():
+            return
         q = s.sig[n]
         if q['kind'] == 'spindle':
             return s.bus.spin(tuple(q['at']), v)
@@ -73,15 +132,17 @@ class CellBench(bench.Bench):
 
     def raw(s, d):
         """What the drive shows of its force, the middle of half a second."""
+        s.power()
         L = []
         s.wait(0.5, lambda: L.append(s.bus.chain.load(d)))
         L = [v for v in L if v is not None]
         return sum(L) / len(L) if L else None
 
-    def shut(s):
+    def shut(s, then=''):
         """The cell gets its power, the only way that there is: at its own buttons."""
         s.person(
-            'reset', 'Shut every hatch, let go of the stop button and press the blue button at the cell. Then Enter'
+            'reset',
+            f'Take your hands and tools out, shut every hatch, let go of the stop button and press the blue button at the cell{then}. Then Enter',
         )
         return s.awake()
 
@@ -131,6 +192,7 @@ class CellBench(bench.Bench):
         for d in s.bus.chain.d:
             s.bus.torque(d, False)
             s.bus.brake(d, False)
+        s.hold = set()
         s.wait(0.3)
 
     # --- parts ---
@@ -213,7 +275,7 @@ class CellBench(bench.Bench):
         """The program asks where the axis stands, because nothing else can tell it on the first day. A person has to bring it into the way that is free."""
         w, (lo, hi) = n.split('/')[1], s.q['alone'][n]
         hold = ' Its brake holds it: hold up what could sink and turn the screw while the brake gets 24 V from another supply.' if s.brake(a) else ''  # fmt: skip
-        x = s.person('mark', f"{w}: bring it to its home mark by hand while its motor is off.{hold} How far from the mark does it stand now, in {a['unit']}s with its sign (0: at the mark)", n)  # fmt: skip
+        x = s.person('mark', f"{w}: open the hatch and bring it to its home mark by hand while its motor is off.{hold} How far from the mark does it stand now, in {a['unit']}s with its sign (0: at the mark)", n)  # fmt: skip
         if x is None or not lo - 0.05 <= x <= hi + 0.05:
             return s.fault(f'{w}: {x} from its home mark, it may stand between {lo:g} and {hi:g}')
         for d in a['drives']:
@@ -238,6 +300,8 @@ class CellBench(bench.Bench):
 
     def slide(s, D, a, z, speed=5.0):
         """All these drives to z, slowly."""
+        if not s.power():
+            return False
         speed *= 4 if a['unit'] == 'degree' else 1
         sec = max(max(abs(z - s.bus.position(d) / a['per_mm']) for d in D) / speed, 0.3)
         [s.bus.move(d, z * a['per_mm'], sec, 0.0) for d in D]
@@ -264,11 +328,14 @@ class CellBench(bench.Bench):
             if a['kind'] != 'servo':
                 continue
             D, w, turn = a['drives'], n.split('/')[1], a['unit'] == 'degree'
+            [s.has['edge'].pop(d, None) for d in D]  # found anew below
             x = s.home(n, a)
             if x is None:
                 return
             if not s.on(D, True):
                 return s.fault(f'{w}: its drive does not switch on', *(f'{d} {s.bus.chain.error(d)}' for d in D))
+            if s.brake(a) and not s.holds(w, a):
+                return
             side, most = s.free(n)
             for d in D:  # each side of a pair alone, 0.25 mm: that much a gantry can take
                 by = 0.25 if len(D) > 1 else min(20.0 if turn else 2.0, most)
@@ -284,25 +351,28 @@ class CellBench(bench.Bench):
             for d in D if 'edge' in a else ():
                 s.switch(n, a, d)
             s.slide(D, a, 0.0)
-            p = [s.bus.position(d) for d in D]
             s.on(D, False)
-            if s.brake(a):
-                s.wait(1.5)
-                far = max(abs(s.bus.position(d) - q) for d, q in zip(D, p)) / a['per_mm']
-                if far > bench.SAG:
-                    s.fault(f'{w} sinks {far:.2f} mm on its brake')
+
+    def holds(s, w, a):
+        """The next questions put a hand under this axis, and then only its brake holds it. So the brake is tried first, while the cell is shut."""
+        D = a['drives']
+        p = [s.bus.position(d) for d in D]
+        s.on(D, False)
+        s.wait(1.5)
+        far = max(abs(s.bus.position(d) - q) for d, q in zip(D, p)) / a['per_mm']
+        if far > bench.SAG:
+            return s.fault(
+                f'{w} sinks {far:.2f} {a["unit"]}s on its brake. Nobody may reach under it: prop it up before a hatch is opened'
+            )
+        s.tried.add(w)
+        return s.on(D, True) or s.fault(f'{w}: its drive does not switch on a second time')
 
     def switch(s, n, a, d):
         """Where the home switch really changes: a slow pass over it, all drives of the axis together. The later program corrects itself by this place."""
-        D, w, e = a['drives'], n.split('/')[1], a['edge']
-        off = min(1.0, abs(e) / 1.5)
-        far = min(abs(e) + 0.9 * off, s.free(n)[1]) * (1 if e > 0 else -1)
-        s.slide(D, a, far)
-        s.bus.met(d, True)
-        s.slide(D, a, 0.0, 1.0)
-        m = s.bus.met(d)
+        w, e = n.split('/')[1], a['edge']
+        off, m = min(1.0, abs(e) / 1.5), s.over(n, a, d)
         if m is None:
-            s.fault(f'{w}, {d}: its home switch does not change between {far:g} and 0')
+            s.fault(f'{w}, {d}: its home switch does not change between {e:g} and 0')
         elif abs(m / a['per_mm'] - e) > 0.6 * off:
             s.fault(
                 f"{w}, {d}: its home switch changes at {m / a['per_mm']:.2f}, it should be near {e:g}: move its flag"
@@ -467,6 +537,7 @@ class CellBench(bench.Bench):
         K = s.q['heaters']
         T = lambda: {n: s.bus.temp((s.m, *h['sensors'][0])) for n, h in K.items()}
         for n, h in K.items():
+            s.power()
             a = T()
             if not -20 < a[n] < 100:
                 s.fault(f'{n}: its sensor shows {a[n]:.0f} degrees')
@@ -500,8 +571,8 @@ class CellBench(bench.Bench):
                 continue
             side, most = s.free(w)
             most = min(most, 26.0 if turn else 6.0)
-            z = s.person('gap', f"{axis}: put a {'torque' if turn else 'force'} gauge for {0.5 * full:g} {unit} where it presses, {0.3 * most:.1f} to {0.6 * most:.1f} {a['unit']}s before it touches. How far is that", n)  # fmt: skip
-            if z is None or not 0.2 * most <= z <= 0.7 * most:
+            z = s.person('gap', f"{axis}: put a {'torque' if turn else 'force'} gauge for {0.5 * full:g} {unit} where it presses, {0.5 * most:.1f} to {0.7 * most:.1f} {a['unit']}s before it touches: nearer it would stand in the way to the home switch. Turn its face to the window. An axis with a brake stays where it is while the hatch is open, do not push any other. How far is that", n)  # fmt: skip
+            if z is None or not 0.45 * most <= z <= 0.75 * most:
                 s.fault(f'{axis}: the gauge is {z} away, so it cannot be reached or stands in the way')
                 s.on(D, False)
                 continue
@@ -512,7 +583,8 @@ class CellBench(bench.Bench):
             while z < most and zero is not None and abs(v) < 500:  # half of what the motor can do is enough
                 z = min(z + step, most)
                 s.slide(D, a, side * z)
-                F, v = s.person('gauge', f'{axis}: what does the gauge show, in {unit}', n), s.raw(d) - zero
+                F = s.person('gauge', f'{axis}: what does the gauge show, read through the window, in {unit}', n)
+                v = s.raw(d) - zero
                 if F and F > 0.05 * full:
                     seen.append((F, v))
                 if F and F >= 0.25 * full:
@@ -562,7 +634,7 @@ class CellBench(bench.Bench):
                 s.slide(D, a, z + x)
                 s.wait(0.3)
             got = bool(s.see(n))
-            F = s.person('gauge', f'{axis}: what does the gauge show now, in N', n)
+            F = s.person('gauge', f'{axis}: what does the gauge show now, read through the window, in N', n)
             s.slide(D, a, 0.0, 15.0)
             s.on(D, False)
             if not got:
@@ -821,9 +893,20 @@ class Hand:
         s.backward, s.shown, s.wrong = set(), {}, set()  # turns the other way round. dial -> share of its value
         s.sticks = set()  # locks that do not give the power back
         s.asked = []
+        s.push = None  # (axis, mm): what somebody pushes while the hatch is open
+        s.blind = []  # orders that move or switch something on while nobody has shut the cell and pressed its button
 
     def __call__(s, kind, text, *more):
         s.asked.append(kind)
+        if kind in INSIDE:
+            s.w.shut = s.w.ok = False
+            s.b.wait(0.2)
+            if kind == 'moved' and s.b.brake(s.b.A[more[0]]) and more[0].split('/')[1] not in s.b.tried:
+                s.blind.append(f'a hand is under {more[0]} {UNTRIED}')
+            if s.push and kind == 'gap':
+                (n, by), s.push = s.push, None
+                for d in s.b.A[n]['drives']:
+                    s.r.dr[d].p += by * s.b.A[n]['per_mm']
         return s.where(text) if kind == 'where' else getattr(s, kind)(*more)  # bench.meet() only says which drive
 
     place = lambda s, n, d: s.r.truth(n, d) + s.off.get(n, 0.0)
@@ -894,8 +977,8 @@ class Hand:
         w = next(k for k, a in s.b.A.items() if s.b.sig[n]['at'][1] in a['drives'])
         side, most = s.b.free(w)
         most = min(most, 26.0 if s.b.A[w]['unit'] == 'degree' else 6.0)
-        s.w.gauges[n] = w, side, 0.45 * most, s.b.sig[n]['full'] / most
-        return s.near(0.45 * most)
+        s.w.gauges[n] = w, side, 0.55 * most, s.b.sig[n]['full'] / most
+        return s.near(0.55 * most)
 
     def block(s, n):
         s.w.block[n.split()[0]] = 80.0
@@ -969,9 +1052,27 @@ def table(cell, seed=1, cycle=ethercat.CYCLE):
     for d in r.press:  # friction, and a motor that is stronger than it has to be
         r.dr[d].push = lambda d=d: 30.0 + 0.8 * r.press[d]
     b.ask = s = Hand(r, b, dice)
+
+    def watch(name, does, what):
+        old = getattr(r.bus, name)
+
+        def order(*k, **q):
+            if does(*k) and not r.w.power():
+                s.blind.append(f'{what} {k[0]} is ordered while a hatch is open or the button was not pressed')
+            return old(*k, **q)
+
+        setattr(r.bus, name, order)
+
+    watch('move', lambda *k: True, 'a move of')
+    watch('torque', lambda d, v: v, 'the current of')
+    watch('write', lambda at, v: v == 'on', 'the output')
+    watch('dial', lambda at, v: v > 4.0, 'the output')
+    watch('spin', lambda at, v: v != 0, 'the wheel')
     return r, b, s
 
 
+BLIND = 'is ordered while a hatch is open'  # what the test sees when the program does not wait for a person
+UNTRIED = 'before its brake has held'  # and when a person has to trust a brake that nobody has tried
 SOUND = 3  # number from which the simulated cell gets its small differences
 
 
@@ -1038,6 +1139,7 @@ def planted(cell):
                 x.lo -= 5 * A[n]['per_mm']
 
         add(f'the brake of {n} slips', 'axes', slips, short(n), 'sinks', only=[n])
+        add(f'the bench test lets a person under {n} without trying its brake', 'axes', lambda r, b, h: setattr(b, 'holds', lambda w, a: True), UNTRIED, only=[n])  # fmt: skip
     for n in [n for n, a in A.items() if len(a['drives']) > 1][:1]:
         add(f'one motor of the pair {n} goes the wrong way', 'axes', lambda r, b, h, n=n: odd(r, A[n]['drives'][1], -1), short(n), A[n]['drives'][1], only=[n])  # fmt: skip
     for n in [n for n, a in A.items() if a['kind'] == 'servo' and a['drives'][0] in can]:
@@ -1059,6 +1161,33 @@ def planted(cell):
             'impossible',
         )
         add(f'{n} answers for a longer stroke', 'small', lambda r, b, h: answer(r, lambda v: 4000 + 0.6 * (v - 4000)), short(n))  # fmt: skip
+
+    # a person inside: each part in which somebody reaches into the cell
+    def lazy(r, b, h):
+        n = []
+
+        def reset():
+            n.append(1)
+            r.w.shut, r.w.ok = True, len(n) == 1
+
+        h.reset = reset
+
+    blind = lambda r, b, h: setattr(b, 'power', lambda: True)  # noqa: E731
+    loads = [n for n in kind('current') if sig[n]['at'][1] not in can and n not in q['block']]
+    add('nobody presses the blue button after the hatch was shut', 'axes', lazy, 'does not get its power', only=[n1])
+    add(f'the bench test moves {n1} on with an open hatch', 'axes', blind, BLIND, only=[n1])
+    for n in loads[:1]:
+        add('the bench test presses on a gauge with an open hatch', 'force', blind, BLIND, only=[n])
+    for n in [*q['block']][:1]:
+        add('the bench test presses on the block with an open hatch', 'give', blind, BLIND, only=[n])
+    free = lambda n: next((k for k, a in A.items() if sig[n]['at'][1] in a['drives'] and 'edge' in a and not any(F.get(d, {}).get('brake') == 'yes' for d in a['drives'])), None)  # fmt: skip
+    for n in [n for n in loads if free(n)][:1]:
+        for by in (0.8, -4.0):
+
+            def pushed(r, b, h, n=n, by=by):
+                b.has['edge'], h.push = dict(r.cal['edge']), (free(n), by)
+
+            add(f'somebody pushes {free(n)} by {by:g} while the hatch is open', 'force', pushed, short(free(n)), 'pushed it', only=[n])  # fmt: skip
 
     # inputs and outputs
     hand = [n for n in kind('di') if n not in {*GATES, OPEN, MAINS, *proofs, *q['block']}]
@@ -1225,7 +1354,8 @@ def one(job):
         if half is not None:
             b.A = {n: a for k, (n, a) in enumerate(all_.items()) if k % 2 == half}
         b.run(parts)
-        bad = list(b.bad) + [f'{p} was never done' for p in want if not b.has['parts'].get(p, {}).get('ok')]
+        never = [f'{p} was never done' for p in want if not b.has['parts'].get(p, {}).get('ok')]
+        bad = list(b.bad) + h.blind[:1] + never
         return (
             cell,
             'sound',
@@ -1241,8 +1371,13 @@ def one(job):
         b.only = only
     plant(r, b, h)
     b.run((part,))
-    said = ' | '.join(b.bad)
-    ok = b.bad and all(w in said for w in words) and not b.has.get('passed')
+    said = ' | '.join(b.bad + h.blind[:1])
+    ok = (
+        said
+        and (BLIND in words or UNTRIED in words) == bool(h.blind)
+        and all(w in said for w in words)
+        and not b.has.get('passed')
+    )
     return (
         cell,
         name,

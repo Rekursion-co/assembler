@@ -248,6 +248,13 @@ python cellbench.py Lathe axes force    # only these parts again, for example af
 
 You need a multimeter, a calliper, a thermometer, force gauges for the forces in `cells/signals.csv` (a quarter of the value is enough, but all of it for the two springs of the motor cell), a torque gauge for 1 Nm, a small voltage source, a battery of 1.5 V, a weight of 100 g, a resistor of 470 kohm, and blocks to lay under the press. The cell has to be empty: no parts, no tools, no bar.
 
+**When you reach into the cell.** Many questions need a hand inside: bring an axis to its mark, measure how far it went, lay a gauge under the press. An open hatch takes the power of every motor at once, and that is right. Then:
+
+1. *The axis that you measured.* An axis with a brake stays where it is: a spring shuts the brake as soon as the current is gone. The program tries each brake with the cell shut before it lets you reach in for the first time. An axis without a brake can be pushed by hand. Do that only when the program asks for it. Nothing that hangs may be held by you alone: if one sinks, stop the test, its brake is not right.
+2. *What a gauge shows* while a motor presses you read through the window, never with the hatch open.
+3. *Shut every hatch* with hands and tools outside, let go of the stop button and press the blue button at the cell. The program does not go on before that: it orders no motor, no valve and no heater while the power is away.
+4. *You do not have to bring the axes home again.* The program switches the same motors on and takes the place that it remembers, because a drive forgets its count without power. In the parts after `axes` the axis then goes slowly over its home switch, up to 3 mm or degrees. If the switch does not come where it came before, somebody has pushed the axis or its brake slips: the program says which axis it is, and asks for its home mark again.
+
 | Part | What you do |
 |---|---|
 | `modules`, `supplies` | Press the blue button, measure each supply |
