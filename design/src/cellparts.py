@@ -19,6 +19,8 @@ CELLS = cellsets.DRAWN
 UNITS = {  # no cells, but made and drawn the same way
     'Linear': 'our own linear unit',  # two cells of the first line stand on it
     'Mill/pallet': 'the pallets of the mill cell',
+    'LongMill/bed': 'the strips and clamps of the long mill',
+    'LongMill/head': 'the angle heads of the long mill',
 }
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'

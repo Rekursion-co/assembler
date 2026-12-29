@@ -236,7 +236,7 @@ def design(cells, setting, set_=cellsets.CELLS):
         if (
             far
         ):  # one opening lies out of sight of the reset button: who shuts it confirms there, and that holds until it opens again
-            shut = next(v for d, v in gates.items() if d == have['Seen button']['near'] + ' lock')
+            shut = next(v for d, v in gates.items() if have['Seen button']['near'] in (d, d.removesuffix(' lock')))
             chain(
                 c,
                 plus('X24B'),
