@@ -24,7 +24,7 @@ DEAD = re.compile(
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
     r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
-    r'|bevel gears|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
+    r'|bevel gears|O-ring|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
