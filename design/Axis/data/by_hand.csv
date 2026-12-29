@@ -1,0 +1,208 @@
+kind,station,step,times,why
+1,unit,motor plate with its sleeve,1,its glued sleeve goes into the unit
+1,unit,run-in and play,1,follows: screw of the cover
+1,unit,screw of the cover,1,"before the hole: Y would have to go to -320, its way ends at -316 and 298"
+2,unit,motor onto its flange,4,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+3,unit,cover of the belt,1,down: Jaw hits the cover
+3,unit,motor plate with its sleeve,1,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+3,unit,run-in and play,1,follows: cover of the belt
+3,unit,screw of the cover,1,follows: cover of the belt
+4,unit,cover of the belt,4,down: Jaw hits the cover
+4,unit,motor plate with its sleeve,4,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+4,unit,run-in and play,4,follows: cover of the belt
+4,unit,screw of the cover,4,follows: cover of the belt
+5,unit,motor onto its flange,36,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+6,unit,clamp screw of the coupling,2,"the unit lies on its side, the window for this screw does not look up"
+6,unit,cover of the belt,1,down: Jaw hits the cover
+6,unit,cover of the belt,1,over the pulleys: Jaw hits the pulleys with belt
+6,unit,motor plate with its sleeve,1,its glued sleeve goes into the unit
+6,unit,motor plate with its sleeve,1,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+6,unit,run-in and play,2,follows: cover of the belt
+6,unit,screw of the cover,2,follows: cover of the belt
+6,unit,screw of the motor,8,"before the hole: Y would have to go to -414, its way ends at -316 and 298"
+6,unit,screw of the motor plate,8,"before the hole: Y would have to go to -414, its way ends at -316 and 298"
+7,unit,motor onto its flange,4,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+8,unit,cover of the belt,1,down: Jaw hits the cover
+8,unit,motor plate with its sleeve,1,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+8,unit,run-in and play,1,follows: cover of the belt
+8,unit,screw of the cover,1,follows: cover of the belt
+8,unit,screw of the motor,4,"M5 needs 5.5 Nm, the driver turns up to 2.8 Nm"
+9,unit,clamp screw of the coupling,6,"the unit lies on its side, the window for this screw does not look up"
+9,unit,cover of the belt,3,over the pulleys: Jaw hits the pulleys with belt
+9,unit,motor plate with its sleeve,3,its glued sleeve goes into the unit
+9,unit,run-in and play,3,follows: cover of the belt
+9,unit,screw of the cover,3,follows: cover of the belt
+10,unit,motor onto its flange,20,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+11,unit,cover of the belt,6,down: Jaw hits the cover
+11,unit,motor plate with its sleeve,6,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+11,unit,run-in and play,6,follows: cover of the belt
+11,unit,screw of the cover,6,follows: cover of the belt
+12,unit,motor onto its flange,44,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+13,unit,cover of the belt,2,down: Jaw hits the cover
+13,unit,motor plate with its sleeve,2,"its glued sleeve goes into the unit, and it is wider than the jaws open"
+13,unit,run-in and play,2,follows: cover of the belt
+13,unit,screw of the cover,2,follows: cover of the belt
+14,unit,motor onto its flange,36,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+15,unit,clamp screw of the coupling,8,"the unit lies on its side, the window for this screw does not look up"
+15,unit,motor plate with its sleeve,4,its glued sleeve goes into the unit
+15,unit,run-in and play,4,follows: screw of the cover
+15,unit,screw of the cover,4,"before the hole: Y would have to go to -335, its way ends at -316 and 298"
+16,unit,motor onto its flange,4,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+17,unit,motor onto its flange,4,"its screws lie behind the motor, the driver cannot reach past it. A person does it before"
+20,carriage,bracket onto the block,2,it reaches below the top of the block
+20,carriage,screw of the bracket,4,follows: bracket onto the block
+21,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+21,carriage,screw of the bracket,2,follows: bracket onto the block
+23,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+23,carriage,screw of the bracket,4,follows: bracket onto the block
+25,carriage,bracket onto the block,1,it reaches below the top of the block
+25,carriage,bracket onto the block,1,its screws are not in the list of holes
+25,gear motor,screw of the gear motor,8,"M5 needs 5.5 Nm, the driver turns up to 2.8 Nm"
+26,carriage,bracket onto the block,1,it reaches below the top of the block
+26,carriage,screw of the bracket,2,follows: bracket onto the block
+27,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+27,carriage,bracket onto the block,1,its screws are not in the list of holes
+27,carriage,screw of the bracket,8,follows: bracket onto the block
+28,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+28,carriage,screw of the bracket,3,follows: bracket onto the block
+28,gear motor,screw of the gear motor,4,"M5 needs 5.5 Nm, the driver turns up to 2.8 Nm"
+31,carriage,bracket onto the block,1,it reaches below the top of the block
+31,carriage,screw of the bracket,4,follows: bracket onto the block
+32,carriage,bracket onto the block,1,"it is 40 mm high, 34 fit under the tools"
+32,carriage,screw of the bracket,4,follows: bracket onto the block
+33,carriage,bracket onto the block,1,"it is 42 mm high, 34 fit under the tools"
+33,carriage,screw of the bracket,4,follows: bracket onto the block
+34,carriage,bracket onto the block,1,its screws are not in the list of holes
+35,rail,screw of the rail,1,"over the hole: Y would have to go to 315, its way ends at -316 and 298"
+35,rail,screw of the rail,1,"over the hole: Y would have to go to 335, its way ends at -316 and 298"
+36,carriage,bracket onto the block,1,"it is 76 mm high, 34 fit under the tools"
+36,carriage,screw of the bracket,8,follows: bracket onto the block
+36,rail,screw of the rail,1,"over the hole: Y would have to go to 305, its way ends at -316 and 298"
+36,rail,screw of the rail,1,"over the hole: Y would have to go to 330, its way ends at -316 and 298"
+36,rail,screw of the rail,1,"over the hole: Y would have to go to 355, its way ends at -316 and 298"
+37,carriage,bracket onto the block,1,"it is 32 mm high, 28 fit under the tools"
+37,carriage,screw of the bracket,4,follows: bracket onto the block
+37,rail,screw of the rail,1,"over the hole: Y would have to go to 318, its way ends at -316 and 298"
+37,rail,screw of the rail,1,"over the hole: Y would have to go to 334, its way ends at -316 and 298"
+37,rail,screw of the rail,1,"over the hole: Y would have to go to 358, its way ends at -316 and 298"
+37,rail,screw of the rail,1,"over the hole: Y would have to go to 374, its way ends at -316 and 298"
+38,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+38,carriage,screw of the bracket,4,follows: bracket onto the block
+39,carriage,bracket onto the block,1,"it is 60 mm high, 34 fit under the tools"
+39,carriage,screw of the bracket,4,follows: bracket onto the block
+39,drive,coupling housing against the block,3,follows: coupling housing against the block
+39,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+39,drive,motor and coupling,5,follows: coupling housing against the block
+40,carriage,bracket onto the block,1,it reaches below the top of the block
+40,carriage,screw of the bracket,2,follows: bracket onto the block
+40,drive,coupling housing against the block,3,follows: coupling housing against the block
+40,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+40,drive,motor and coupling,5,follows: coupling housing against the block
+42,drive,coupling housing against the block,6,follows: coupling housing against the block
+42,drive,coupling housing against the block,2,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+42,drive,motor and coupling,10,follows: coupling housing against the block
+43,carriage,bracket onto the block,1,"it is 36 mm high, 34 fit under the tools"
+43,carriage,screw of the bracket,4,follows: bracket onto the block
+43,drive,coupling housing against the block,6,follows: coupling housing against the block
+43,drive,coupling housing against the block,2,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+43,drive,motor and coupling,10,follows: coupling housing against the block
+44,drive,coupling housing against the block,3,follows: coupling housing against the block
+44,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+44,drive,motor and coupling,5,follows: coupling housing against the block
+45,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+45,carriage,screw of the bracket,4,follows: bracket onto the block
+45,drive,coupling housing against the block,3,follows: coupling housing against the block
+45,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+45,drive,motor and coupling,5,follows: coupling housing against the block
+46,carriage,bracket onto the block,1,up: Side head hits the bracket in the jaws
+46,carriage,screw of the bracket,2,follows: bracket onto the block
+46,drive,coupling housing against the block,3,follows: coupling housing against the block
+46,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+46,drive,motor and coupling,5,follows: coupling housing against the block
+47,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+47,carriage,screw of the bracket,4,follows: bracket onto the block
+47,drive,coupling housing against the block,3,follows: coupling housing against the block
+47,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+47,drive,motor and coupling,5,follows: coupling housing against the block
+48,drive,coupling housing against the block,3,follows: coupling housing against the block
+48,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+48,drive,motor and coupling,5,follows: coupling housing against the block
+49,carriage,bracket onto the block,1,its screws are not in the list of holes
+50,carriage,bracket onto the block,1,its screws are not in the list of holes
+50,drive,coupling housing against the block,3,follows: coupling housing against the block
+50,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+50,drive,motor and coupling,5,follows: coupling housing against the block
+51,drive,coupling housing against the block,4,follows: lock nut
+51,drive,lock nut,1,down: Side head hits the screw plate
+51,drive,motor and coupling,5,follows: lock nut
+52,drive,clamp screw of a pulley,2,follows: lock nut
+52,drive,cover of the belt,1,follows: lock nut
+52,drive,lock nut,1,down: Side head hits the screw plate
+52,drive,motor plate against block and motor,1,follows: lock nut
+52,drive,pulleys with their belt,1,follows: lock nut
+52,drive,run-in and play,1,follows: lock nut
+52,drive,screw of the cover,1,follows: lock nut
+52,drive,screw of the motor,4,follows: lock nut
+52,drive,screw of the motor plate,4,follows: lock nut
+53,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+53,carriage,screw of the bracket,4,follows: bracket onto the block
+53,drive,coupling housing against the block,3,follows: coupling housing against the block
+53,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+53,drive,motor and coupling,5,follows: coupling housing against the block
+54,carriage,bracket onto the block,1,"it is 51 mm high, 34 fit under the tools"
+54,carriage,bracket onto the block,1,it reaches below the top of the block
+54,carriage,screw of the bracket,8,follows: bracket onto the block
+55,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+55,carriage,screw of the bracket,4,follows: bracket onto the block
+57,carriage,bracket onto the block,1,up: Probe hits the bracket in the jaws
+57,carriage,screw of the bracket,8,follows: bracket onto the block
+57,drive,coupling housing against the block,3,follows: coupling housing against the block
+57,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+57,drive,motor and coupling,5,follows: coupling housing against the block
+58,carriage,bracket onto the block,1,it reaches below the top of the block
+58,carriage,screw of the bracket,8,follows: bracket onto the block
+58,drive,screw of the motor,4,"M5 needs 5.5 Nm, the driver turns up to 2.8 Nm"
+59,carriage,block onto the rail,2,the jaws do not hold the block on both sides
+59,carriage,bracket onto the block,2,follows: block onto the rail
+59,drive,coupling housing against the block,6,follows: coupling housing against the block
+59,drive,coupling housing against the block,2,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+59,drive,motor and coupling,10,follows: coupling housing against the block
+60,carriage,bracket onto the block,2,it reaches below the top of the block
+60,carriage,screw of the bracket,6,follows: bracket onto the block
+60,drive,coupling housing against the block,6,follows: coupling housing against the block
+60,drive,coupling housing against the block,2,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+60,drive,motor and coupling,10,follows: coupling housing against the block
+62,carriage,bracket onto the block,1,it reaches below the top of the block
+62,carriage,screw of the bracket,2,follows: bracket onto the block
+64,carriage,bracket onto the block,1,it reaches below the top of the block
+64,carriage,screw of the bracket,4,follows: bracket onto the block
+66,drive,coupling housing against the block,3,follows: coupling housing against the block
+66,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+66,drive,motor and coupling,5,follows: coupling housing against the block
+67,drive,coupling housing against the block,3,follows: coupling housing against the block
+67,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+67,drive,motor and coupling,5,follows: coupling housing against the block
+69,drive,coupling housing against the block,6,follows: coupling housing against the block
+69,drive,coupling housing against the block,2,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+69,drive,motor and coupling,10,follows: coupling housing against the block
+70,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+70,carriage,screw of the bracket,4,follows: bracket onto the block
+71,carriage,bracket onto the block,1,the jaws find no two faces
+71,carriage,screw of the bracket,2,follows: bracket onto the block
+72,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+72,carriage,screw of the bracket,4,follows: bracket onto the block
+73,carriage,bracket onto the block,1,it reaches below the top of the block
+73,carriage,screw of the bracket,4,follows: bracket onto the block
+73,drive,coupling housing against the block,3,follows: coupling housing against the block
+73,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+73,drive,motor and coupling,5,follows: coupling housing against the block
+74,carriage,bracket onto the block,1,"it is 38 mm high, 34 fit under the tools"
+74,carriage,screw of the bracket,4,follows: bracket onto the block
+74,drive,coupling housing against the block,3,follows: coupling housing against the block
+74,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+74,drive,motor and coupling,5,follows: coupling housing against the block
+75,drive,coupling housing against the block,3,follows: coupling housing against the block
+75,drive,coupling housing against the block,1,"its screws lie inside the housing, 35 mm deep, the holder of the bit is too thick for it"
+75,drive,motor and coupling,5,follows: coupling housing against the block
+79,drive,run-in and play,1,the nut has less than 10 mm to run on this tray
+81,drive,screw of the motor,4,"M5 needs 5.5 Nm, the driver turns up to 2.8 Nm"

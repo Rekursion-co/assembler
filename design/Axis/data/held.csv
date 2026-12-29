@@ -1,63 +1,94 @@
 part,by,how
-Bed tube west south,Sill,"welded, then the seats of the rails are milled"
-Bed tube east south,Sill,"welded, then the seats of the rails are milled"
-Bed tube west north,Sill,"welded, then the seats of the rails are milled"
-Bed tube east north,Sill,"welded, then the seats of the rails are milled"
+Sill plug south,Sill,welded round the end of the tube
+Sill plug north,Sill,welded round the end of the tube
+Sill plate,Sill,"welded, then the seats of the rails are milled"
+Bed tube west south,Sill,welded all round its end
+Rail seat,Bed tube west south,"welded, then the seats of the rails are milled"
+Bed tube east south,Sill,welded all round its end
+Rail seat 2,Bed tube east south,"welded, then the seats of the rails are milled"
+Bed tube west north,Sill,welded all round its end
+Rail seat 3,Bed tube west north,"welded, then the seats of the rails are milled"
+Bed tube east north,Sill,welded all round its end
+Rail seat 4,Bed tube east north,"welded, then the seats of the rails are milled"
 End beam,Bed tube east south,welded
+End beam,Bed tube east north,welded
 Leg,Bed tube west south,welded
-Foot,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
-Leg,Foot,set by its screw until all four carry
+Leg plug,Leg,welded round the end of the tube
+Foot,shelf,its lower stud stands in a hole of 9 mm in the plate of the tunnel. Its weight holds the cell there
+Leg plug,Foot,"thread M8 on the upper stud, turned until all four carry, then its lock nut below"
 Leg gusset,Leg,welded
+Leg gusset,Bed tube west south,welded
 Leg 2,Bed tube east south,welded
-Foot 2,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
-Leg 2,Foot 2,set by its screw until all four carry
+Leg plug 2,Leg 2,welded round the end of the tube
+Foot 2,shelf,its lower stud stands in a hole of 9 mm in the plate of the tunnel. Its weight holds the cell there
+Leg plug 2,Foot 2,"thread M8 on the upper stud, turned until all four carry, then its lock nut below"
 Leg gusset 2,Leg 2,welded
+Leg gusset 2,Bed tube east south,welded
 Leg 3,Bed tube west north,welded
-Foot 3,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
-Leg 3,Foot 3,set by its screw until all four carry
+Leg plug 3,Leg 3,welded round the end of the tube
+Foot 3,shelf,its lower stud stands in a hole of 9 mm in the plate of the tunnel. Its weight holds the cell there
+Leg plug 3,Foot 3,"thread M8 on the upper stud, turned until all four carry, then its lock nut below"
 Leg gusset 3,Leg 3,welded
+Leg gusset 3,Bed tube west north,welded
 Leg 4,Bed tube east north,welded
-Foot 4,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
-Leg 4,Foot 4,set by its screw until all four carry
+Leg plug 4,Leg 4,welded round the end of the tube
+Foot 4,shelf,its lower stud stands in a hole of 9 mm in the plate of the tunnel. Its weight holds the cell there
+Leg plug 4,Foot 4,"thread M8 on the upper stud, turned until all four carry, then its lock nut below"
 Leg gusset 4,Leg 4,welded
+Leg gusset 4,Bed tube east north,welded
 Leg brace,Leg,welded
+Leg brace,Leg 3,welded
 Leg brace 2,Leg 2,welded
+Leg brace 2,Leg 4,welded
 Table block,Table rail,runs on it
 Table block 2,Table rail,runs on it
 Table block 3,Table rail,runs on it
 Table block 4,Table rail 2,runs on it
 Table block 5,Table rail 2,runs on it
 Table block 6,Table rail 2,runs on it
-Table strip,Table,glued and pinned
-Table strip 2,Table,glued and pinned
-Contact block,Stop,two M3
-Table strip 3,Table,glued and pinned
-Table strip 4,Table,glued and pinned
-Contact block 2,Stop,two M3
-Guide,Table,M3 from below
-Guide 2,Table,M3 from below
-Guide 3,Table,M3 from below
-Spare bit,Bit rack,stands in it
-Spare bit 2,Bit rack,stands in it
-Spare bit 3,Bit rack,stands in it
-Spare bit 4,Bit rack,stands in it
-Spare bit 5,Bit rack,stands in it
+Tray ball,Guide,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
+Tray ball 2,Guide,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
+Tray ball 3,Guide 3,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
+Tray ball 4,Guide 3,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
+Spare bit,Bit rack,stands in its hole
+Spare bit 2,Bit rack,stands in its hole
+Spare bit 3,Bit rack,stands in its hole
+Spare bit 4,Bit rack,stands in its hole
+Spare bit 5,Bit rack,stands in its hole
 X nut,X screw,runs on it
-X bearing left,X bearing block left,pressed in
-X screw,X bearing left,slides in it
-X bearing right,X bearing block right,"pressed in, held by a ring"
-X screw,X bearing right,shoulder and nut
+X bearing left,X bearing block left,slides in its bore when the screw gets warm
+X screw,X bearing left,between its shoulder and a ring
+X end ring,X screw,snaps into its groove
+X bearing right,X bearing block right,pressed in
+X screw,X bearing right,between its shoulder and the nut
+X nut ring,X screw,"its thread, 6 Nm with a socket with four teeth, thread lock of low strength"
 X coupling,X motor,clamped on the shaft
-Tray,Table,"lies on two strips, a spring and the stop hold it"
+Tray pad,Tray,"pressed in, flush below"
+Tray bar,Tray lug,pressed in
+Tray bar,Tray lug 2,pressed in
+Tray pad board,Tray plug block,"glued on, flush above"
+Tray,Table strip 3,"lies on two strips, two balls and the stop hold it"
+Portal foot north,Portal leg north,"welded all round, then both ends are milled"
+Portal head north,Portal leg north,"welded all round, then both ends are milled"
+Beam plug south,Beam,welded round the end of the tube
+Beam plug north,Beam,welded round the end of the tube
+Beam rail seat,Beam,"welded, then the seats of the rails are milled"
+Beam rail seat 2,Beam,"welded, then the seats of the rails are milled"
+Beam pad south,Beam,"welded, milled together with the seats"
+Beam pad north,Beam,"welded, milled together with the seats"
 Carriage block,Beam rail,runs on it
 Carriage block 2,Beam rail,runs on it
 Carriage block 3,Beam rail 2,runs on it
 Carriage block 4,Beam rail 2,runs on it
 Y nut,Y screw,runs on it
 Y bearing,Y bearing block south,pressed in
-Y screw,Y bearing,clamped between two nuts
-Y bearing 2,Y bearing block north,pressed in
-Y screw,Y bearing 2,clamped between two nuts
+Y screw,Y bearing,between its shoulder and the nut
+Y sleeve,Y screw,"pushed on it, the nut presses it on the bearing"
+Y nut ring,Y screw,"its thread, 4 Nm, thread lock of low strength"
+Y bearing ring,Y bearing block south,snaps into its groove
+Y bearing 2,Y bearing block north,slides in its bore when the screw gets warm
+Y screw,Y bearing 2,between its shoulder and a ring
+Y end ring,Y screw,snaps into its groove
 Y pulley,Y screw,clamped
 Y motor pulley,Y motor,clamped
 Y belt,Y pulley,runs on it
@@ -66,17 +97,17 @@ Gripper block,Gripper rail,runs on it
 Gripper block 2,Gripper rail,runs on it
 Gripper nut,Gripper screw,runs on it
 Gripper bearing,Gripper bearing block,pressed in
-Gripper screw,Gripper bearing,clamped between two nuts
+Gripper bearing ring,Gripper bearing block,snaps into its groove
+Gripper screw,Gripper bearing,between its shoulder and the sleeve
+Gripper sleeve,Gripper screw,pushed on it with 0.1 mm of play. Hold the pulley down on it while the pulley is tightened
 Gripper pulley,Gripper screw,clamped
 Gripper motor pulley,Gripper lift motor,clamped
 Gripper belt,Gripper pulley,runs on it
 Gripper belt 2,Gripper pulley,runs on it
-Jaw screw block,Gripper body,two M4 along x into the body
-Jaw screw bearing,Jaw screw block,"pressed in, held by a lid"
-Jaw screw,Jaw screw bearing,"clamped between a shoulder and a nut, without play"
-Jaw screw bush,Gripper body,two M3 in its end
-Grip motor plate,Jaw screw bush,two M4 along x into the body
-Grip motor,Grip motor plate,four M3
+Jaw screw bearing,Jaw screw block,pressed in
+Jaw screw ring,Jaw screw block,snaps into its groove
+Jaw screw,Jaw screw bearing,between its shoulder and a ring
+Jaw screw end ring,Jaw screw,"snaps into its groove, 0.02 to 0.05 mm of play with shim rings DIN 988"
 Grip coupling,Grip motor,clamped
 Jaw block,Jaw rail,runs on it
 Jaw,Jaw screw,runs on it
@@ -86,68 +117,137 @@ Upright block,Upright rail,runs on it
 Upright block 2,Upright rail,runs on it
 Upright nut,Upright screw,runs on it
 Upright bearing,Upright bearing block,pressed in
-Upright screw,Upright bearing,clamped between two nuts
+Upright bearing ring,Upright bearing block,snaps into its groove
+Upright screw,Upright bearing,between its shoulder and the sleeve
+Upright sleeve,Upright screw,pushed on it with 0.1 mm of play. Hold the pulley down on it while the pulley is tightened
 Upright pulley,Upright screw,clamped
 Upright motor pulley,Upright lift motor,clamped
 Upright belt,Upright pulley,runs on it
 Upright belt 2,Upright pulley,runs on it
+Upright torque ring,Upright ring body,"four foil gauges glued on the thin tube at 45 degrees, wired as a full bridge"
 Upright motor,Upright gear,four long M3
-Upright torque ring,Upright bracket,three M3
-Upright bit holder,Upright gear,clamped on the shaft of the gear
-Upright bit,Upright bit holder,magnet and ball
+Upright bit holder,Upright gear,"glued on the shaft with retaining compound, 250 °C take it off"
+Upright bit magnet,Upright bit holder,glued into the bottom of the hexagon
+Upright bit,Upright bit holder,the magnet holds it in the hexagon
 Side block,Side rail,runs on it
 Side block 2,Side rail,runs on it
 Side nut,Side screw,runs on it
 Side bearing,Side bearing block,pressed in
-Side screw,Side bearing,clamped between two nuts
+Side bearing ring,Side bearing block,snaps into its groove
+Side screw,Side bearing,between its shoulder and the sleeve
+Side sleeve,Side screw,pushed on it with 0.1 mm of play. Hold the pulley down on it while the pulley is tightened
 Side pulley,Side screw,clamped
 Side motor pulley,Side lift motor,clamped
 Side belt,Side pulley,runs on it
 Side belt 2,Side pulley,runs on it
+Side torque ring,Side ring body,"four foil gauges glued on the thin tube at 45 degrees, wired as a full bridge"
 Side motor,Side gear,four long M3
-Side torque ring,Side bracket,three M3
-Side head,Side torque ring,screwed to the ring
-Side bevel gears,Side head,on two small bearings each
-Side bit holder,Side bevel gears,on the shaft of the second wheel
-Side bit,Side bit holder,magnet and ball
-Probe actuator,Probe holder,two M3
-Probe rod,Probe holder,slides in a bush
-Probe body,Probe rod,thread M6
+Side shaft,Side gear,"glued on the shaft with retaining compound, 250 °C take it off"
+Side shaft bearing,Side head,pushed in together with the shaft
+Side shaft,Side shaft bearing,runs in it
+Side bevel wheel,Side shaft,"glued on the shaft with retaining compound, 250 °C take it off"
+Side shaft ring,Side head,snaps into its groove
+Side bit bearing,Side head cover,pressed in
+Side bit holder,Side bit bearing,"shoulder on one side, the bevel wheel on the other"
+Side bevel wheel 2,Side bit holder,"glued on the shaft with retaining compound, 250 °C take it off"
+Side bit magnet,Side bit holder,glued into the bottom of the hexagon
+Side bit,Side bit holder,the magnet holds it in the hexagon
+Probe bush,Probe holder,pressed in
+Probe stem,Probe bush,slides in it
+Probe body,Probe stem,"thread M6, it clamps the arm against the shoulder of the stem"
+Probe arm,Probe stem,clamped between the shoulder of the stem and the probe
+Probe push rod,Probe arm,"thread M4, thread lock of middle strength"
 Probe,Probe body,thread M3
 Camera,Camera arm,two M3
 Porch arm,Bed tube east south,welded
-Porch strip,Porch arm,glued and pinned
 Porch arm 2,Bed tube east south,welded
-Porch strip 2,Porch arm 2,glued and pinned
-Puller post south,Bed tube east south,welded
-Puller post north,Bed tube east north,welded
-Puller beam,Puller post south,two M5 into nuts in the tube
-Puller beam,Puller post north,two M5 into nuts in the tube
+Puller plug south,Puller beam,"pushed into the tube, the screws hold it"
+Puller plug middle,Puller beam,"pushed into the tube, the screws hold it"
+Puller plug north,Puller beam,"pushed into the tube, the screws hold it"
+Puller post south,Puller foot south,welded
+Puller foot south,Bed tube east south,welded
+Puller arm south,Puller post south,welded all round
+Puller post north,Puller foot north,welded
+Puller foot north,Bed tube east north,welded
 Puller block,Puller rail,runs on it
-Hook actuator,Puller car,two M3
 Hook,Puller car,slides in its slot
-Pull motor bracket,Puller beam,two M4 from the side
-Pull motor,Pull motor bracket,four M3 from below
+Hook rod,Hook,"thread M4, thread lock of middle strength"
 Pull pulley,Pull motor,clamped
-Pull idler,Puller beam,on a pin
 Pull belt,Pull pulley,"runs on it, clamped to the car"
 Pull belt 2,Pull pulley,"runs on it, clamped to the car"
-Housing floor,Bed tube west south,angles and rivets
-Housing front,Housing floor,rivets and a felt edge
-Housing back,Housing floor,rivets and a felt edge
-Housing left,Housing front,rivets
-Housing right,Housing front,rivets
-Housing roof left,Housing front,rivets
-Housing roof right,Housing front,rivets
-Housing hood,Housing front,rivets
-Housing hood left,Housing front,rivets
-Housing hood right,Housing front,rivets
-Hatch,Housing front,"hinge above, opened from outside with a ladder"
-Shutter,Housing front,runs in two plastic guides
-Shutter guide,Housing front,rivets
-Shutter guide 2,Housing front,rivets
-Shutter guide 3,Housing front,rivets
+Floor nut,Bed tube west south,squeezed into its hole of 7 mm
+Floor nut 2,Bed tube west south,squeezed into its hole of 7 mm
+Floor nut 3,Bed tube east south,squeezed into its hole of 7 mm
+Floor nut 4,Bed tube east south,squeezed into its hole of 7 mm
+Floor nut 5,Bed tube east south,squeezed into its hole of 7 mm
+Floor nut 6,Bed tube west north,squeezed into its hole of 7 mm
+Floor nut 7,Bed tube west north,squeezed into its hole of 7 mm
+Floor nut 8,Bed tube east north,squeezed into its hole of 7 mm
+Floor nut 9,Bed tube east north,squeezed into its hole of 7 mm
+Floor nut 10,Bed tube east north,squeezed into its hole of 7 mm
+Rivets floor,Housing left,closed in its holes
+Housing left,Housing floor,4 blind rivets 3.2 x 6
+Rivets floor 2,Housing right,closed in its holes
+Housing right,Housing floor,4 blind rivets 3.2 x 6
+Rivets roof,Housing roof left,closed in its holes
+Housing roof left,Housing left,4 blind rivets 3.2 x 6
+Rivets roof 2,Housing roof right,closed in its holes
+Housing roof right,Housing right,4 blind rivets 3.2 x 6
+Rivets hood,Housing hood left,closed in its holes
+Housing hood left,Housing roof left,4 blind rivets 3.2 x 6
+Rivets top,Housing hood,closed in its holes
+Housing hood,Housing hood left,4 blind rivets 3.2 x 6
+Rivets hood 2,Housing hood right,closed in its holes
+Housing hood right,Housing roof right,4 blind rivets 3.2 x 6
+Rivets top 2,Housing hood,closed in its holes
+Housing hood,Housing hood right,4 blind rivets 3.2 x 6
+Wall nut,Housing floor,squeezed into its hole of 6 mm
+Wall nut 2,Housing floor,squeezed into its hole of 6 mm
+Wall nut 3,Housing floor,squeezed into its hole of 6 mm
+Wall nut 4,Housing floor,squeezed into its hole of 6 mm
+Wall nut 5,Housing floor,squeezed into its hole of 6 mm
+Wall nut 6,Housing floor,squeezed into its hole of 6 mm
+Wall nut 7,Housing left,squeezed into its hole of 6 mm
+Wall nut 8,Housing left,squeezed into its hole of 6 mm
+Wall nut 9,Housing right,squeezed into its hole of 6 mm
+Wall nut 10,Housing right,squeezed into its hole of 6 mm
+Wall nut 11,Housing roof right,squeezed into its hole of 6 mm
+Wall nut 12,Housing hood left,squeezed into its hole of 6 mm
+Wall nut 13,Housing hood left,squeezed into its hole of 6 mm
+Wall nut 14,Housing hood right,squeezed into its hole of 6 mm
+Wall nut 15,Housing hood right,squeezed into its hole of 6 mm
+Wall nut 16,Housing hood,squeezed into its hole of 6 mm
+Wall nut 17,Housing hood,squeezed into its hole of 6 mm
+Wall nut 18,Housing hood,squeezed into its hole of 6 mm
+Wall nut 19,Housing floor,squeezed into its hole of 6 mm
+Wall nut 20,Housing floor,squeezed into its hole of 6 mm
+Wall nut 21,Housing floor,squeezed into its hole of 6 mm
+Wall nut 22,Housing floor,squeezed into its hole of 6 mm
+Wall nut 23,Housing floor,squeezed into its hole of 6 mm
+Wall nut 24,Housing floor,squeezed into its hole of 6 mm
+Wall nut 25,Housing left,squeezed into its hole of 6 mm
+Wall nut 26,Housing left,squeezed into its hole of 6 mm
+Wall nut 27,Housing right,squeezed into its hole of 6 mm
+Wall nut 28,Housing right,squeezed into its hole of 6 mm
+Wall nut 29,Housing roof left,squeezed into its hole of 6 mm
+Wall nut 30,Housing roof left,squeezed into its hole of 6 mm
+Wall nut 31,Housing roof left,squeezed into its hole of 6 mm
+Wall nut 32,Housing roof right,squeezed into its hole of 6 mm
+Wall nut 33,Housing roof right,squeezed into its hole of 6 mm
+Wall nut 34,Housing roof right,squeezed into its hole of 6 mm
+Wall nut 35,Housing hood left,squeezed into its hole of 6 mm
+Wall nut 36,Housing hood left,squeezed into its hole of 6 mm
+Wall nut 37,Housing hood right,squeezed into its hole of 6 mm
+Wall nut 38,Housing hood right,squeezed into its hole of 6 mm
+Wall nut 39,Housing hood,squeezed into its hole of 6 mm
+Wall nut 40,Housing hood,squeezed into its hole of 6 mm
+Wall nut 41,Housing hood,squeezed into its hole of 6 mm
+Shutter,Shutter ledge,hangs on it with its folded edge
 Shutter bracket,Puller post south,welded
-Shutter motor,Shutter bracket,four M3 from below
-Shutter wheel,Shutter motor,clamped on the shaft
-Control box,Bed tube east south,two straps
+Shutter wheel,Shutter motor,"glued on the shaft with retaining compound, 250 °C take it off"
+Shutter tyre,Shutter wheel,stretched into its groove
+Hatch lock key pin,Hatch key bar,pressed in
+Hatch lock key pin 2,Hatch key bar,pressed in
+Cable foam,Cable bar,clamped between the two bars
+Cable foam 2,Cable foam,clamped between the two bars
+Cable foam 3,Cable foam 2,clamped between the two bars

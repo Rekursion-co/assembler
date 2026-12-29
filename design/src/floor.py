@@ -262,7 +262,7 @@ def table(P, D, hose, Q):
         more = [(d[k] - c[k]) / 1000 for k in (0, 1)]
         md += ['', '## Room for the second line', '',
                f'The first line does not have these machines. Whoever looks for a hall now should know that they need **{more[0]:.1f} x {more[1]:.1f} m** together with the line.', '',
-               '![The same plan with tray lift, axis cabinet and long mill](../../docs/media/floor-second.jpg)', '',
+               '![The same plan with tray lift, axis cabinet, platform and long mill](../../docs/media/floor-second.jpg)', '',
                '| What | x | y | Height | Keep free |', '|---|---|---|---:|---|', *(line(p) for p in Q), '',
                'The axis cell takes no floor: it hangs over the crane of N18, and the tray lift passes the trays over the guard. The doors of the long mill look at the line, and the cells cabinet opens onto the same floor. Nobody works at that cabinet while the mill is being loaded.']  # fmt: skip
     md += ['', f'The hoses go up to {TRUNK / 1000:.2f} m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has {hose_listed():.0f} m. [Fumes.md](Fumes.md) says what each hood needs.', '',

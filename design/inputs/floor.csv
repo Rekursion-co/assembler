@@ -8,6 +8,7 @@ Water separator,-450,3920,400,400,650,-x,600,inputs/kits_to_buy.csv,"for fine al
 Solder bench,-900,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench. One damper gives the air either to this bench or to the glue bench",first line
 Glue bench,-2700,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench, nothing hot on it",first line
 Tray lift,,,,,,-y,1000,Lift/data/shapes.csv,"its door is in the front, a person puts a tray of 15 kg on the platform",second line
+Platform of the axis cell,540,-1117,889,1803,2184,-y,800,Axis/inputs/more.csv,"five steps, a deck of 610 x 914 mm at 1,270 mm and a rail at 2,184 mm on three sides, on wheels that lock. A person stands before the hatch of the axis cell, in front of the hood of the guard. It may stand elsewhere as long as the hatch is shut",second line
 Axis cabinet,2030,-235,800,300,1200,-y,1400,Electrical/AxisCabinet,"for tray lift, axis cell and the computer of the long mill. Its door is as wide as the cabinet. Left of the lift a hood of the guard is in the way",second line
 Long mill,8445,4958,,,,-x,1300,LongMill/data/shapes.csv,"two sliding doors, and room for a hoist. Turned half round, x and y are the place of its zero point",second line
 "Long mill, service side",8445,4958,,,,+x,800,LongMill/data/shapes.csv,"its cabinet and its chip bin",second line

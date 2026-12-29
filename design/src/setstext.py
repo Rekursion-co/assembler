@@ -15,7 +15,7 @@ OPEN = {  # what a person still has to do, by cell
         'Take the motor off once with a full tray in the middle of the way: the slide has to stay where it is, held by the thread alone. This is calculated with friction from tables and nobody has tried it.',
     ),
     'Axis': (
-        'Give each contact block 22 pins, not 12: two side by side for each of the four motor wires, because a pin carries 3 A and the largest motor takes 4 A, six for the encoder, three for the home switch, two for the brake, one for earth, and two spare. The price of the drawing counts 12.',
+        'Wire the 22 pins of each contact block, and the pads of every tray, in the same order: two side by side for each of the four motor wires, because a pin carries 3 A and the largest motor takes 4 A, six for the encoder, three for the home switch, two for the brake, one for earth, and two spare.',
         'The pins of a place without a tray are bare. The program takes the current of its motor away before a tray moves, but 24 V for the home switch and 5 V for the encoder stay there. Chips and loose screws on them blow a fuse of the drive. Put a flap over them or keep the table clean.',
         'Measure how far the hook with a full tray and the table still go after the contactors have opened. The hatch stays locked for twice the assumed time.',
         'The hatch has one lock and nothing else that sees it. If its key breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to the hatch (EN ISO 14119).',

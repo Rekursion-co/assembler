@@ -4,7 +4,7 @@ A small robot that puts the straight axes of the machines together: rail, carria
 
 ![Computer drawing of the axis cell without its housing: four legs, a table with two places for trays, a portal with gripper, two screwdrivers and a probe, and the hook that fetches a tray from the lift](../../docs/media/axis-cell.jpg)
 
-It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 2 m above the floor, where nothing stood before. A [lift](../Lift/README.md) outside the guard brings the trays up. It weighs 81 kg, and 107 kg with two full trays.
+It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 2 m above the floor, where nothing stood before. A [lift](../Lift/README.md) outside the guard brings the trays up. It weighs 84 kg, and at most 114 kg with two trays of 15 kg.
 
 ## Why this comes next
 
@@ -49,7 +49,7 @@ All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons
 
 ## How it works
 
-1. **Load.** A person lays the parts of one or two axes into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
+1. **Load.** A person lays the parts of one axis, sometimes of two, into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
 2. **Fetch.** A hook pulls the tray in. There are two places: one tray waits while the other is worked on.
 3. **Look.** A camera finds the holes.
 4. **Set the rail.** The jaws press it against a ground edge in the nest, right beside each screw. The driver turns the screw until a ring has measured the right torque.
@@ -59,7 +59,23 @@ All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons
 
 ![The same cell while it pushes a motor plate against the bearing block and the motor](../../docs/media/axis-drive.jpg)
 
-It works with the bought parts that the plan of a line has today and with our own [linear units](../Linear/README.md). Each kind of axis needs its own set of nests, 81 kinds in a line. They are printed.
+It works with the bought parts that the plan of a line has today and with our own [linear units](../Linear/README.md).
+
+## Nests
+
+Each kind of axis needs its own set of nests, 81 kinds in a line. Nobody draws them by hand. [`src/nests.py`](src/nests.py) takes the model of an axis, looks for a place on the tray for each part, plays every move of the cell on it, and makes the nests round the parts. It writes a [drawing of every tray](build/nests.pdf), the [list of the nests](data/nests.csv), and what stays with people for each axis ([by_hand.csv](data/by_hand.csv)).
+
+| | |
+|---|---:|
+| Kinds of axes, axes in a line | 81, 141 |
+| Different nests | 216, 9.0 kg of PETG |
+| Steps that the cell does, and people | 1,879, 737 |
+| Heaviest tray | 9.1 kg |
+| **Axes on one tray** | **0.89** |
+
+**The last number is worse than we thought.** The count of hours below expects two axes on a tray. Most trays hold one, and some axes need two trays, so a line needs 159 trays and not 71. That costs about 9 hours more of people's time (F160).
+
+It also makes nests for axes that it has never seen: ten axes drawn by chance, with other rails, motors and brackets, all got nests and moves without a collision.
 
 ## What fits
 
@@ -92,7 +108,8 @@ It works with the bought parts that the plan of a line has today and with our ow
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 3,930 |
+| The cell, with freight and 20 % reserve | 5,160 |
+| of this the platform with a rail | 1,170 |
 | The lift for its trays | 620 |
 | Bits, grease and wipes for one line | 70 |
 
@@ -131,11 +148,14 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 ## Before anybody builds it
 
 - **Its value rests on assumed minutes.** Time a person who fills ten trays and builds ten axes by hand before anybody orders a part (F160).
-- **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. A [safety circuit](electrical/README.md) is drawn now: a stop button, an open hatch, and an open shutter while the door of the lift is not locked cut the power of every motor, the one under test too (F161). None of 201 single faults defeats it in the simulation. Nothing is wired, and a competent person has to sign it. The cell stands 2 m high, and people reach it only from outside with a ladder.
+- **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. A [safety circuit](electrical/README.md) is drawn now: a stop button, an open hatch, and an open shutter while the door of the lift is not locked cut the power of every motor, the one under test too (F161). None of 201 single faults defeats it in the simulation. Nothing is wired, and a competent person has to sign it. The cell stands 2 m high. People reach it from a platform with a rail on three sides, which stands on wheels in the aisle before the hatch. Nobody works from a ladder, and no hand reaches what moves while hatch and shutter are shut ([data/hand_reach.csv](data/hand_reach.csv), 126 ways, lengths of ISO 13857).
+- **A full tray never goes through the hatch.** It weighs up to 15 kg. If it is stuck, the lift takes it down: hook and slides of the cell turn by hand, and the screw of the lift has a hexagon for a drill at its upper end ([how](../Lift/README.md)).
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
-- **Drawings are missing, and the lists of moves belong to the old shapes (F163).** The control program is there: `src/lists.py` makes nests, tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 81 as far as the plan above gives them to the cell, 44 in part and 16 not at all. Then the shapes of the cell changed. All lists have to be made and played again on the new ones before one of them runs.
+- **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
+- **The lists of moves are only simulated (F163).** The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 81 as far as the plan above gives them to the cell, 44 in part and 16 not at all.
 - **A tray takes longer than planned.** A rail tray takes about 21 minutes in the simulation and not 13, the rack with 84 mm of stroke 6. The other kinds are not played for their time yet, so the count of hours above is too friendly.
-- Many prices are guesses. The [wiring](electrical/README.md) is planned: 69 devices and 58 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
+- Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
+- It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.
 - It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
 
 ## Files
@@ -148,6 +168,8 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 | [`electrical/`](electrical/README.md) | Devices, wires, terminals, safety circuit, tests before the first start |
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | The moves with six trays |
+| `src/nests.py` | Nests, trays and moves for every kind of axis of the line |
+| [`build/`](build/README.md) | Sheets with tolerances, cut list, order of assembly, measuring list, nests |
 | `src/work.py` | The count of steps, the hours of the cell, and 60 plans of the line for each case |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |
@@ -155,6 +177,9 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 ```sh
 python design/Axis/src/cell.py                 # parts, screws, axes
 python design/Axis/src/program.py              # moves
+python design/Axis/src/nests.py                # nests of all kinds, ten minutes. --check: a quarter of a minute, --test: planted faults and ten strange axes
+python design/Axis/src/nests.py --stl 12 FOLDER # the nests of kind 12 for the printer
+python design/src/cellsheets.py Axis           # sheets and lists for the workshop
 python design/Axis/src/work.py --quick         # the count of steps
 python design/Axis/src/work.py                 # and the plans of the line, a quarter of an hour
 python design/src/cellwires.py                 # wires of this cell and all others
