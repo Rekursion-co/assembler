@@ -172,15 +172,15 @@ class Program:
         self.up('Side', station)
 
     def bit(self, tool, station, leave=0, take=2):
-        """Changes the bit at the rack on the left edge of the table. The collar of a bit goes sideways below the latch, so the magnet of the driver lets it go."""
+        """Changes the bit at the rack on the left edge of the table. The collar of a bit goes along the tray below the latch, so the magnet of the driver lets it go."""
         x, y = BITS[0] - XL, [BITS[1] + n * BITS[2] for n in (leave, take)]
-        self.go(AT_RACK[0], station, tool, x + BIT_OUT, y[0])
+        self.go(AT_RACK[0], station, tool, x, y[0] - BIT_OUT)
         self.down('bit down beside its latch', station, tool, BIT_LOW)
         self.go(AT_RACK[1], station, tool, x, y[0])
         self.up(tool, station)
         self.go(AT_RACK[2], station, tool, x, y[1])
         self.down('takes the bit', station, tool, BIT_LOW)
-        self.go(AT_RACK[3], station, tool, x + BIT_OUT, y[1])
+        self.go(AT_RACK[3], station, tool, x, y[1] - BIT_OUT)
         self.up(tool, station)
 
 

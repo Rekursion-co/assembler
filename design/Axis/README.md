@@ -81,7 +81,7 @@ Why an axis does not go on a tray, or not completely, stands beside it in [axes_
 
 ## Bits, camera and levers
 
-- **Bits.** Five places at the left edge of the table. Each bit carries a collar and stands on it. A fork over the collars, open to the right, holds the bit back when the driver goes up. So the driver leaves a bit from the side and takes the next one from above. The second place stays free for the change, the third one is for the clamp screws.
+- **Bits.** Five places at the left edge of the table. Each bit carries a collar and stands on it. The latch over them has a keyhole for each bit: the bit comes down through the wide end and goes 13 mm along the tray, and the narrow end holds its collar back when the driver goes up. The next bit is taken from above and leaves the same way. The table stands still for all of it, because beside a full tray there is no room to go sideways. `src/bits.py` plays this for each place and lets no bit touch the latch where it must not. The second place stays free for the change, the third one is for the clamp screws.
 - **Camera.** Two pins and two edges set it. A new camera looks at the same place again within about 0.3 mm (calculated).
 - **What a newton metre is.** A person shows it to both torque rings with a lever of 100 mm and a weight of 1.0 or 2.6 kg that hangs beside the table. The same lever fits both drivers, and one block on a tray carries its rest and a roll for the upright one. A small lever with its weight fixed on it does the same for the motor of an axis.
 - **Pen, socket, gauge.** The pen stands in the driver like a bit and marks the camera card. The socket takes the lock nut. The gauge sets the collars on the bits.
@@ -165,7 +165,7 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 - **A full tray never goes through the hatch.** It weighs up to 15 kg. If it is stuck, the lift takes it down: hook and slides of the cell turn by hand, and the screw of the lift has a hexagon for a drill at its upper end ([how](../Lift/README.md)).
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
 - **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
-- **The lists of moves are only simulated (F163).** The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 81 as far as the plan above gives them to the cell, 44 in part and 16 not at all.
+- **The lists of moves are only simulated (F163).** Each tray is played in both places of the table, beside a full tray in the other one. If the shapes of the cell change, all trays count as not played. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 81 as far as the plan above gives them to the cell, 44 in part and 16 not at all.
 - **A tray takes longer than planned.** A rail tray takes about 21 minutes in the simulation and not 13, the rack with 84 mm of stroke 6. The other kinds are not played for their time yet, so the count of hours above is too friendly.
 - Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.
@@ -186,16 +186,18 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 | [`build/`](build/README.md) | Sheets with tolerances, cut list, order of assembly, measuring list, nests |
 | `src/work.py` | The count of steps, the hours of the cell, and 60 plans of the line for each case |
 | `src/bench.py` | Levers, pen, socket and gauge, tables in `bench/` |
+| `src/bits.py` | Plays the change of a bit at the rack |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Axis/src/cell.py                 # parts, screws, axes
 python design/Axis/src/program.py              # moves
-python design/Axis/src/lists.py                # trays and moves of all kinds. --check, --test: planted faults and ten strange axes
+python design/Axis/src/lists.py                # trays and moves of all kinds. --play: all of them, about an hour. --check, --test: planted faults and ten strange axes
 python design/Axis/src/nests.py                # nests of the trays that changed. --again: all, more than an hour. --check: is a tray without its drawing? --test
 python design/Axis/src/nests.py --stl "rail 472 mm" FOLDER # the nests of one tray for the printer
 python design/Axis/src/bench.py                # levers, pen and socket. --check, --test
+python design/Axis/src/bits.py                 # the change of a bit in all five places. --test
 python design/src/cellsheets.py Axis           # sheets and lists for the workshop
 python design/Axis/src/work.py --quick         # the count of steps
 python design/Axis/src/work.py                 # and the plans of the line, a quarter of an hour

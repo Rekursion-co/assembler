@@ -53,8 +53,8 @@ no,name,group,make,material,size,kg,usd,note
 52,Stop,X,mill,EN AW-6082,608x12x20,0.394,,
 53,Contact block,X,buy,contact block,66x12x12,0.08,36.08,"22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray"
 54,Contact block 2,X,buy,contact block,66x12x12,0.08,36.08,"22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray"
-55,Bit rack,X,mill,EN AW-6082,75x155x58,1.0701,,
-56,Bit latch,X,mill,EN AW-6082,39x155x4,0.0498,,its fingers stand over the collars of the bits. Hard anodised
+55,Bit rack,X,mill,EN AW-6082,75x155x58,1.0693,,
+56,Bit latch,X,mill,EN AW-6082,39x155x4,0.0424,,"a bit comes in at the wide end of its keyhole, the narrow end stands over its collar. Hard anodised"
 57,Bit rack magnet,X,buy,magnet 5x3,5x5x3,0.0005,0.1,
 58,Bit rack magnet 2,X,buy,magnet 5x3,5x5x3,0.0005,0.1,
 59,Bit rack magnet 3,X,buy,magnet 5x3,5x5x3,0.0005,0.1,
