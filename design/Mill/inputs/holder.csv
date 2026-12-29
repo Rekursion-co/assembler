@@ -1,3 +1,3 @@
 body,radius_mm,from_mm,to_mm,why
-nut,14.8,5,30,"nut of the holder ISO 20 ER16, mm below the nose of the spindle. Its end is HOLDER in src/program.py"
-ring,17.5,1,5,the clip of the tool disc grips this ring
+nut,14.8,5,30,"mm below the nose of the spindle. This table is the room that the plan of the pallets and the moves keep free for a holder ISO 20 ER16, not the holder itself: that one stands in design/inputs/tool_holder.csv. Its end is HOLDER in src/program.py"
+ring,17.5,1,5,"wider than a sold flange of 15 on purpose, a margin for the plan. design/src/celltouch.py checks that the sold holder lies within this room"

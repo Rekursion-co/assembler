@@ -6,7 +6,8 @@ design/<Cell>/inputs/may_touch.csv says which bodies are meant to touch, and cel
 touch can hide a hit somewhere else. Here each line has ends: `deep`, the most mm that the two may stand in each other, and `steps`, words of
 station and step in which they may, with | between them ("as drawn" is the cell before it moves). This program plays the same moves as cellclash.py, with its bodies,
 and looks at all pairs: those without a line may not touch at all, those with a line only within its ends. A line without `deep` is a fault, and so is one that allows more than
-0.3 mm and does not say why. cellclash.py draws the holder of a cutter as two plain rounds that are too thick. Here it has its flange and its groove, see design/inputs/tool_holder.csv.
+0.3 mm and does not say why. cellclash.py draws the holder of a cutter as the room that the plan keeps free, two plain rounds (design/Mill/inputs/holder.csv). Here it has its flange and its groove as it is
+sold (design/inputs/tool_holder.csv). The sold one has to lie within that room, whatever cell is asked for.
 How deep: the longest unbroken way through two shapes of both bodies, along the axis on which it is the shortest.
 --table shows for each line how deep the two really stand in which step. --still leaves the moves out.
 """
@@ -24,6 +25,8 @@ import numpy as np
 NONE = 0.3
 DRAWN = 'as drawn'
 HOLDER = [(float(r['radius_mm']), float(r['from_mm']), float(r['to_mm'] or 0)) for r in csv.DictReader(open(cc.HOME / 'inputs/tool_holder.csv', encoding='utf-8'))]  # fmt: skip
+# mm: so far both lands of the sold flange stand out of the nut of the plan, 15.0 against 14.8. cellpallets.py plays both bodies together and finds no hit. The next plan takes 15.0
+LANDS = 0.2
 # the lists of the axis cell come from its src/lists.py, which plays all trays with these ends and says itself what no tray needs
 LISTS = {'Axis'}
 
@@ -42,6 +45,20 @@ def common(a, pa, b, pb):
         if best is None or min(ways) > best[1]:
             best = P[on][0], float(min(ways))
     return best
+
+
+def within(sold=HOLDER, plan=None):
+    """Where a holder as it is sold stands out of the room that the plan keeps free: words, or nothing."""
+    plan = plan or [tuple(float(r[k]) for k in ('radius_mm', 'from_mm', 'to_mm')) for r in cc.rows('Mill', 'inputs/holder.csv')]  # fmt: skip
+    end, out = max(low for _, _, low in plan), []
+    for r, up, low in sold:
+        low = low or end  # its nut ends where the program thinks
+        edges = sorted({up, low, *(z for _, a, b in plan for z in (a, b) if up < z < low)})
+        for a, b in zip(edges, edges[1:]):
+            free = max((R for R, p, q in plan if p <= a and b <= q), default=0.0)
+            if r > free + LANDS + 1e-6:
+                out.append(f'the holder as it is sold is {2 * r:g} mm thick from {a:g} to {b:g} mm below the nose, and the plan keeps {2 * free:g} free')  # fmt: skip
+    return out
 
 
 class Rules:
@@ -241,14 +258,16 @@ def test():
         ('a line that allows 9 mm where 4 are enough', 'is the most', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', deep='9'))[1].idle()),
         ('a line for a touch that never comes', 'they never do', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep='2'))[1].idle()),
         ('a line for a step that no program has', 'no step "knocks"', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', steps='door|knocks'))[1].idle()),
+        ('a sold flange of 36 mm', 'is 36 mm thick', lambda: within([(18.0, *HOLDER[0][1:]), *HOLDER[1:]])),
+        ('a sold holder 2 mm longer', 'from 30 to 32', lambda: within([*HOLDER[:-1], (*HOLDER[-1][:2], 32.0)])),
     ]  # fmt: skip
     seen = []
     for name, word, f in F:
         found = [t for t in f() if word in t]
         seen.append(bool(found))
         print('noticed' if found else 'MISSED ', name, found[:1], flush=True)
-    print(f'planted faults noticed: {sum(seen)} of {len(seen)}')
-    return not all(seen)
+    print(f'planted faults noticed: {sum(seen)} of {len(seen)}', *within())
+    return bool(within()) or not all(seen)
 
 
 if __name__ == '__main__':
@@ -256,5 +275,7 @@ if __name__ == '__main__':
         sys.exit(test())
     n = int(sys.argv[sys.argv.index('--procs') + 1]) if '--procs' in sys.argv else 2
     names = [a for a in sys.argv[1:] if not a.startswith('--') and not a.isdigit()] or cellsets.ALL
+    out = within()
+    print('\n'.join(out) or 'the holder as it is sold lies in the room that the plan keeps free')
     with ProcessPoolExecutor(n) as pool:
-        sys.exit(sum(check(q, pool, '--still' in sys.argv, '--table' in sys.argv) for q in names) > 0)
+        sys.exit(len(out) + sum(check(q, pool, '--still' in sys.argv, '--table' in sys.argv) for q in names) > 0)
