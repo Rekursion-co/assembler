@@ -349,6 +349,6 @@ Motors,"thread lock 222, low strength, 10 ml","222, 10 ml",,,
 Motors,"thread lock 243, middle strength, 10 ml","243, 10 ml",,,
 Motors,"thread lock 270, high strength, 10 ml","270, 10 ml",,,
 Motors,wide washer M6,ISO 7093 M6,,,18 x 6.4 x 1.6
-Motors,wire brake,MT-400,,,for wire of 0.08 to 0.25 mm: ask for the size up to 0.8 mm
+Motors,wire brake,,,,"ask: Please quote one micro powder brake 0.5 Nm, 24 V DC, with one shaft. Is the listed price for the 0.5 Nm size? Please send its data sheet: rated current, coil resistance, torque without current (at most 0.02 Nm), diameter and length of the shaft (we need at least 15 mm), size of the body and of its holes, and heat of the slip it may take for ever (at least 10 W)."
 Motors,wire guide pulley,,,,"ask: Please quote ten ceramic wire guide pulleys (99 % aluminium oxide), 16 mm outside, about 6 mm wide, for enamelled wire of 0.17 to 0.8 mm, with a ball bearing. Do you sell ten pieces?"
 Motors,wire spool,,,,with: the line of the wire

@@ -48,7 +48,7 @@ class CellBench(bench.Bench):
         s.m, s.bus, s.ask, s.cfg, s.dt, s.save = cell, bus, ask, cfg, dt, save or (lambda q: None)
         s.q = cells.load(cell)
         s.sig, s.A = s.q['signals'], {n: a for u in s.q['units'].values() for n, a in u.items()}
-        s.has = dict(edge={}, small={}, load={}, can={}, give={}, parts={}) | (has or {})
+        s.has = dict(edge={}, small={}, load={}, can={}, give={}, zero={}, parts={}) | (has or {})
         bus.cal = s.has  # the bus counts with it from now on
         s.F, s.can, s.dev = cellbus.facts(cell, s.q), cellbus.can(cell), cellbus.devices(cell)
         s.t, s.hands, s.pulse, s.bad, s.homed = 0.0, 0, {}, [], set()
@@ -125,8 +125,7 @@ class CellBench(bench.Bench):
         q = s.sig[n]
         if q['kind'] == 'spindle':
             return s.bus.spin(tuple(q['at']), v)
-        u = v / q['full']
-        s.bus.dial(tuple(q['at']), min(4 + 16 * u if q['range'] == '4-20' else 20 * u, 20.0))
+        s.bus.dial(tuple(q['at']), cells.output(q, v))
 
     def drives(s):
         return [d for d in s.bus.chain.d if d not in s.can]
@@ -431,6 +430,16 @@ class CellBench(bench.Bench):
         for n, q in s.each(s.sig):
             if q['kind'] != 'ai' or f'{n} out' in s.sig or n in s.rings_:
                 continue
+            if q.get('range') == 'button':  # each button has a zero of its own
+                s.person('unload', f'{n}: nothing may press on it or pull at it now, a wire neither. Then Enter', n)
+                s.wait(1.0)
+                u = s.bus.level(tuple(q['at']))
+                if not 290 <= u <= 710:
+                    s.fault(
+                        f'{n} shows {u / 1000:.2f} V without a load, and its maker allows 0.3 to 0.7 V: something presses on it, or its wire is broken'
+                    )
+                    continue
+                s.has['zero'][n] = round(u, 1)
             s.wait(0.3)
             v, full = s.see(n), q['full']
             text = f"{n}: the program sees {'nothing' if v is None else format(v, '.4g')}. "
@@ -522,13 +531,20 @@ class CellBench(bench.Bench):
         """An output that gives volts or a current. A person measures it at the device. The laser gets its largest value, with its beam off."""
         full, back = q['full'], n.removesuffix(' out')
         top = min(q.get('high', full), full) if n == 'Laser source power' else 0.5 * full
+        off = (
+            0.2 if 'line' in q else 0.03
+        )  # no two powder brakes are alike. The program corrects it while the wire runs
         s.dial(n, top)
         s.wait(s.sig[back].get('most_s', 1.5))
-        r = s.person('level', f'{n}: measure at the device, in its unit (0 to {full:g}). It should be {top:g}', n)
+        r = s.person(
+            'level',
+            f"{n}: {q['bench'] + '. ' if 'bench' in q else ''}Measure at the device, in its unit (0 to {full:g}). It should be {top:g}",
+            n,
+        )
         v = s.see(back) if back != n else top
         s.dial(n, 0.0)
         s.wait(1.5)
-        if r is None or abs(r - top) > 0.03 * full:
+        if r is None or abs(r - top) > off * top + 0.015 * full:
             s.fault(f'{n} gives {r} and not {top:g}')
         if v is None or abs(v - top) > 0.03 * full:
             s.fault(f'{back} shows {v} and not {top:g}')
@@ -1136,7 +1152,13 @@ class Hand:
         s.w.stuck[n] = 0.33 * s.b.sig[n]['full']
         return round(s.w.stuck[n], 3)
 
-    unload = lambda s, n: s.w.stuck.pop(n)
+    def unload(s, n):
+        """The first time the wire comes off its pulley: its brake pulls a little even without current. After the known load it goes on again."""
+        if n == 'Wire load cell' and n not in s.w.stuck:
+            s.w.stuck[n] = 0.0
+        else:
+            s.w.stuck.pop(n, None)
+
     level = lambda s, n: s.w.set[n] * s.shown.get(n, 1.0)
 
     def works(s, n, on):
@@ -1311,7 +1333,8 @@ def table(cell, seed=1, cycle=ethercat.CYCLE):
     watch('move', lambda *k: True, 'a move of')
     watch('torque', lambda d, v: v, 'the current of')
     watch('write', lambda at, v: v == 'on', 'the output')
-    watch('dial', lambda at, v: v > 4.0, 'the output')
+    rests = {tuple(q['at']) for q in b.sig.values() if 'line' in q}  # these pull with all they have at 0 mA
+    watch('dial', lambda at, v: v > 4.0 if at not in rests else v < 16.8, 'the output')
     watch('spin', lambda at, v: v != 0, 'the wheel')
     return r, b, s
 
@@ -1516,7 +1539,8 @@ def planted(cell):
         s = sig[n]
         see = lambda name, plant, what=n, n=n: add(name, 'spindles', plant, what, only=[n])
         if s['kind'] == 'dial' and 'enable' not in s:
-            see(f'{n} gives a fifth too little', lambda r, b, h, n=n: h.shown.update({n: 0.8}))
+            low = 0.66 if 'line' in s else 0.8  # a powder brake may be off by a fifth
+            see(f"{n} gives {low:.0%} of what it should", lambda r, b, h, n=n, low=low: h.shown.update({n: low}))
             back = n.removesuffix(' out')
             if back != n:
                 see(f'{back} does not follow', lambda r, b, h, n=back: r.w.wire.update({n: 4000}), back)
@@ -1604,6 +1628,8 @@ def right(cell, has):
     for n, L in has.get('angle', {}).items():
         for c, v in L:
             near(f'{n} at {c:g}', v, simcell.wrist(c), 0.2)
+    for n in has['zero']:
+        near(f'zero of {n}', has['zero'][n], simcell.ZERO[n], 5.0)
     for n, c in r.cal['ring'].items():
         near(f'one Nm of the {n}', has.get('ring', {}).get(n, {}).get('one'), c['one'], 0.03 * c['one'])
     if r.cal['camera']:

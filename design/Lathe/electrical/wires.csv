@@ -29,8 +29,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 28,F3,1,U1,SUPPLY 4,cabinet,black,0.5,0.5,48,2.0,0.16,no,48 V of U1
 29,F3,zero 1,U1,SUPPLY 7,cabinet,black,0.5,0.5,48,2.0,0.16,no,"48 V of U1, zero"
 30,U1,housing,PE,1,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
-31,G1,+V,F1,bar,W G1 out,core 1,2.5,5.0,24,6.12,1.99,no,24 V of G1
-32,G1,-V,X0,1.1,W G1 out,core 2,2.5,5.0,24,6.12,1.99,no,zero of G1
+31,G1,+V,F1,bar,W G1 out,core 1,2.5,5.0,24,6.29,2.04,no,24 V of G1
+32,G1,-V,X0,1.1,W G1 out,core 2,2.5,5.0,24,6.29,2.04,no,zero of G1
 33,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
 34,Xdrives,1.2,U1,SUPPLY 5,cabinet,blue,0.5,0.5,24,0.15,0.02,no,"electronics of the drive, stays on"
 35,G2,+V,F2,bar,W G2 out,core 1,2.5,5.0,24,1.54,0.5,no,24 V of G2
@@ -203,8 +203,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 202,XsensorsC,2.2,Seal air switch,1,W Seal air switch,core 1,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
 203,Seal air switch,2,X1C,3,W Seal air switch,core 2,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
 204,X1C,3,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the seal air is there in front of its throttle
-205,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,0.97,1.05,no,24 V for outputs
-206,X0,5.2,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,0.97,1.05,no,zero for outputs
+205,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,1.15,1.25,no,24 V for outputs
+206,X0,5.2,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,1.15,1.25,no,zero for outputs
 207,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 208,Stack light,red,M5,11,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 209,Stack light,yellow,M5,12,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
@@ -217,8 +217,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 216,XsensorsC,4.1,Cabinet thermometer,+,W XsensorsC,core 1,0.34,5.0,24,0.02,0.05,no,C
 217,Cabinet thermometer,out,X1C,4,W Cabinet thermometer,core 1,0.34,5.0,24,0.02,0.05,no,C
 218,X1C,4,M4,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-219,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.0,24,0.25,0.41,no,run
-220,Cabinet fan,-,M5,14,W Cabinet fan,core 1,0.5,5.0,24,0.25,0.41,no,run
+219,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.0,24,0.43,0.7,no,run
+220,Cabinet fan,-,M5,14,W Cabinet fan,core 1,0.5,5.0,24,0.43,0.7,no,run
 221,XsensorsC,4.2,Tray code 1,1,W Tray code 1,core 1,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
 222,Tray code 1,2,X1C,5,W Tray code 1,core 2,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
 223,X1C,5,M3,15,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the tray for grinding steel stands in

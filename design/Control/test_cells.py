@@ -753,7 +753,7 @@ ALSO = {  # another signal shows it, or the axis itself is named
     'Contact drive lag': ['Test contacts'],
     'Cutter drive place out': ['Cutter drive place'],
     'Leak test puts': ['Leak test volts'],
-    'Wire brake': ['Wire pull switch'],
+    'Wire brake': ['Wire load cell'],
     'Puff valve': ['Air pressure'],
     'Cutter air valve': ['Air pressure'],
     'Air valves cone air': ['Blow air switch'],
@@ -1034,6 +1034,30 @@ def more_motors(film):
         rig.B.move = move
 
     return [
+        (
+            'the brake of the wire pulls twice as hard',
+            lambda rig: rig.w.slip.update({'Wire brake': 2.0}),
+            used('Wire brake', ('dial',)),
+            ['Wire brake', 'Wire load cell'],
+        ),
+        (
+            'the control wire of the brake is broken, it pulls with all it has',
+            lambda rig: rig.w.slip.update({'Wire brake': 99.0}),
+            used('Wire brake', ('dial',)),
+            ['Wire brake', 'Wire load cell'],
+        ),
+        (
+            'the brake of the wire pulls half as hard',
+            lambda rig: rig.w.slip.update({'Wire brake': 0.5}),
+            used('Wire brake', ('dial',)),
+            ['Wire brake', 'Wire load cell'],
+        ),
+        (
+            'the arm of the load cell sticks and passes on half',
+            lambda rig: rig.w.gone.add('arm'),
+            used('Wire brake', ('dial',)),
+            ['Wire brake', 'Wire load cell'],
+        ),
         ('a winding touches the stack a little', set_('leaky', 700.0), leak, ['The winding touches the stack']),
         ('a winding lies on the stack', set_('leaky', 0.001), leak, ['Leak test volts']),
         ('a pin of the leak test does not touch', set_('loose', True), leak, ['Leak test volts']),
@@ -1399,6 +1423,53 @@ def coils(long):
             off = sum(jobs.sheets(q, p | dict(sheet=[[0, i / 1000]]))) - p['high']
             if abs(off) > 0.2:
                 bad.append(f'{key} with sheets of {i / 1000} mm: {off:+.2f} mm')
+    return n, bad
+
+
+def wire(long):
+    """The pull of the wire while a stator is wound, thick and thin wire: with a brake that has aged it has to come right by itself, and with one that is broken the winder has to stop."""
+    bad, n = [], 0
+    par = next(w[2] for w in cells.load('Motors')['work'] if w[1] == 'M42B') | SMALL | dict(turns=10)
+    least, most = 0.99, 11.57  # M20 and M60S, cells/pull.csv
+    old = [(v, least) for v in (0.8, 1.5, 2.0)] + [
+        (0.85, most),
+        (1.15, most),
+    ]  # twice too much is not much for the thin wire
+    off = [(v, p) for v in ('arm', 'wire', 0, 610) for p in (least, most)] + [('dead', most), (2.0, most)]
+    off += [('all', p) for p in (least, most)]  # its control wire is broken: it pulls with all that its resistor allows
+    off += [
+        ('dead', 2.98)
+    ]  # without current M20 gets 0.8 N in place of 1.0, which harms nothing. M42P is the thinnest where it matters
+    for what, pull_N in old + off if long else old[1:4] + off[:1] + off[-6:]:
+        n += 1
+        rig = Rig('Motors')
+        w, wind = rig.w, rig.cell.m['wind']
+        rig.add('job', dict(list='M42B', par=par | dict(pull_N=pull_N)))
+        rig.S.going = True
+        why = rig.run(until=lambda: 'Wire brake' in wind.lit)  # noqa: B023
+        sound, t, seen = (what, pull_N) in old, rig.B.now, []
+        if what in ('arm', 'wire'):
+            w.gone.add(what)
+        elif what == 'dead':
+            w.dead.add('Wire brake')
+        elif what == 'all':
+            w.slip['Wire brake'] = 99.0
+        elif what in (0, 610):  # the load cell shows always the same: its cable is broken, or it is dead
+            w.wire['Wire load cell'] = what
+        else:
+            w.slip['Wire brake'] = what
+
+        def over():
+            w.rpm['Wire brake'] and seen.append(w.shown('Wire load cell'))  # noqa: B023
+            return 'Wire brake' not in wind.lit and wind.state == 'RUN'  # noqa: B023
+
+        said, t = why or rig.run(until=over), rig.B.now - t
+        for _ in range(50):
+            rig.tick()
+        if sound and (said or abs(seen[-9] - pull_N) > 0.05 * pull_N + 0.4):
+            bad.append(f'a brake with {what} of its pull at {pull_N} N: {said or seen[-9]}')
+        if not sound and ('Wire' not in said or t > 30.0 or 'Wire brake' in wind.lit):
+            bad.append(f'{what}, wire of {pull_N} N: {said!r} after {t:.0f} s')
     return n, bad
 
 
@@ -1773,7 +1844,7 @@ FILM = dict(
     Motors=[
         (
             'M42B',
-            dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=13.24) | SMALL),
+            dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | SMALL),
             1,
             12.0,
         ),
@@ -1802,6 +1873,8 @@ def work(job):
         out['bad'] += bad
     elif what == 'coils':
         out['n'], out['bad'] = coils(long)
+    elif what == 'wire':
+        out['n'], out['bad'] = wire(long)
     elif what == 'ball':
         out['n'], out['bad'] = ball()
     elif what.startswith('lying'):
@@ -1852,7 +1925,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -1868,6 +1941,8 @@ def main():
                 print(f"Motors, three motors in the list: {r['n']} {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'coils':
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'wire':
+                print(f"Motors: {r['n']} brakes and load cells of the wire that are old or broken, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'both':
                 print(f"Axis and Lift together: four trays {r['n']} times, {r['n'] - 1} times with a stop on the way, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'finds':

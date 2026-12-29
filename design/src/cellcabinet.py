@@ -25,10 +25,28 @@ SIZES = SIZE | {
     'ODrive Pro': (70, 100, 45, 15, 15, None, 'assumption, with its heat sink'),
     'ODrive S1': (70, 80, 40, 15, 15, None, 'assumption, with its heat sink'),
     'small drive': (76, 118, 35, 5, 5, 3, 'assumption'),
+    'current source': (
+        25,
+        60,
+        40,
+        5,
+        5,
+        2,
+        'a module of 22 x 13 mm with wires, glued on a foot for the rail. Foot: assumption',
+    ),
     'LC1D09BD': (45, 77, 95, 10, 10, 5.4, 'Schneider data sheet'),
     'AF09': (45, 86, 77, 10, 10, 2, 'ABB data sheet'),
     'electronic relay': (45, 100, 90, 20, 20, 9, 'assumption, with its heat sink'),
     'module': (71, 91, 60, 5, 5, 2, 'assumption, as DIO8 module'),
+    'limit resistor': (
+        12,
+        30,
+        15,
+        10,
+        10,
+        2.3,
+        'cement resistor of 22 x 10 x 9 mm on a foot for the rail. Foot: assumption',
+    ),
     'input board': (
         160,
         30,
@@ -68,7 +86,7 @@ def kind_of(d):
     if d['kind'] == 'drive':
         if d['part']:
             return None  # the drawings have it beside its motor
-        return 'small drive' if n.endswith(' drive') else i
+        return 'current source' if i.startswith('current source') else 'small drive' if n.endswith(' drive') else i
     if d['kind'] == 'module':
         return {'IB': 'input board', 'TC1': 'temperature controller', 'BUS': 'bus terminal', 'USB': None}.get(i, 'module')  # fmt: skip
     if n == 'KB':
@@ -79,6 +97,8 @@ def kind_of(d):
         return 'electronic relay'
     if n.endswith('brake resistor'):
         return 'brake resistor'
+    if n == 'Wire limit resistor':
+        return 'limit resistor'
     return None
 
 

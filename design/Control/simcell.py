@@ -13,7 +13,7 @@ import bisect, copy, json, math, pathlib, random, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, runtime as R, simaxis, track, trays, turn
+import cells, jobs, pull, runtime as R, simaxis, track, trays, turn
 
 STAR, CONE = (0.03, -0.02), (
     -0.04,
@@ -40,6 +40,7 @@ class CellBus:
     def __init__(s, cfg, seed=1, dt=0.02):
         s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
         s.cal = dict(
+            zero=ZERO,
             give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
             angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
             place=dict(ball=list(STAR), cone=list(CONE), high=HIGH),
@@ -230,7 +231,7 @@ class CellBus:
     def dial(s, a, mA):
         c, n = s.at[a]
         q = s.w[c].q['signals'][n]
-        s.w[c].set[n] = (max(mA - 4, 0) / 16 if q['range'] == '4-20' else mA / 20) * q['full']
+        s.w[c].set[n] = cells.asked(q, mA)
 
     def spin(s, a, rpm):
         c, n = s.at[a]
@@ -253,7 +254,7 @@ class CellBus:
         v = w.shown(n)
         full = q['full']
         if q.get('range') == 'button':
-            return 500 + 4000 * v / full
+            return ZERO.get(n, 500.0) + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
@@ -284,6 +285,12 @@ SPRING = dict(
     Press=dict(axis='press/Press Z', what='hot plate down', up='hot plate up', load=2400.0, rate=720.0, switch=0.25, stop=0.9, bends=20000.0, need=2500.0, top=3100.0),
     Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0, beside='join/Join X'),
 )  # fmt: skip
+
+
+ZERO = {
+    'Load cell': 430.0,
+    'Wire load cell': 610.0,
+}  # mV that each force button shows without a load. Its maker allows 300 to 700
 
 
 # The force block: stacks of eight disc springs 20 x 10.2 x 0.8 beside each other, five under the press and one under the pin
@@ -407,8 +414,15 @@ class World:
         for n, q in s.q['signals'].items():
             if q['kind'] in ('dial', 'spindle'):
                 want = s.set[n] if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
-                want *= s.slip.get(n, 1.0)
-                up = q['full'] * (1.0 if n == 'Laser source power' else dt / 4)  # light needs no time
+                rest = (
+                    q['line'][0][0] if 'line' in q and want else 0.0
+                )  # what a brake drags without current stays as it is
+                want = rest + (want - rest) * s.slip.get(n, 1.0)
+                if 'line' in q:  # its resistor lets no more current through
+                    want = min(want, pull.highest())
+                up = q['full'] * (
+                    1.0 if n == 'Laser source power' else dt / 0.1 if 'line' in q else dt / 4
+                )  # light needs no time, a powder brake a tenth of a second
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
         if s.name == 'Gauge' and s.plant:
             s._probe()
@@ -967,9 +981,12 @@ class World:
             return s.rpm['Cutter drive place out']
         if n in ('Powder air switch', 'Glue air switch'):
             return s.on(f"Air dryer and valves {n.split()[0].lower()} air", 0.1) and s.bar > 2.0
-        if n == 'Wire pull switch':
-            wind = any(s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C') for d in s.axis[a]['drives'])
-            return s.rpm['Wire brake'] > 1.0 and wind and 'wire' not in s.gone
+        if n == 'Wire load cell':
+            if 'wire' in s.gone:
+                return 0.0
+            return max(s.rpm['Wire brake'], pull.full()[1]) * (
+                0.5 if 'arm' in s.gone else 1.0
+            )  # while the needle stands the leaf holds the wire with the same pull
         if n == 'Leak test volts':
             return s.leaks()
         if n == 'Load cell':

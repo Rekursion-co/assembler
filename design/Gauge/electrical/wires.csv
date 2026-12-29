@@ -92,8 +92,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 91,F3,2,U2,SUPPLY 4,cabinet,black,0.5,0.8,48,2.0,0.26,no,48 V of U2
 92,F3,zero 2,U2,SUPPLY 7,cabinet,black,0.5,0.8,48,2.0,0.26,no,"48 V of U2, zero"
 93,U2,housing,PEC,5,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
-94,G1,+V,F1,bar,cabinet,blue,2.5,0.8,24,6.08,0.32,no,24 V of G1
-95,G1,-V,X0C,4.2,cabinet,white-blue,2.5,0.8,24,6.08,0.32,no,zero of G1
+94,G1,+V,F1,bar,cabinet,blue,2.5,0.8,24,6.25,0.33,no,24 V of G1
+95,G1,-V,X0C,4.2,cabinet,white-blue,2.5,0.8,24,6.25,0.33,no,zero of G1
 96,F1,1,XdrivesC,1.1,cabinet,blue,0.75,0.8,24,0.15,0.03,no,24 V for drives
 97,XdrivesC,1.2,U2,SUPPLY 5,cabinet,blue,0.5,0.8,24,0.15,0.04,no,"electronics of the drive, stays on"
 98,XbrakesC,4.1,U2,SUPPLY 2,cabinet,blue,0.5,0.8,24,0.3,0.08,no,"brakes and home switches, off in a stop"
@@ -238,7 +238,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 237,M3,2 X11.2 E-,Shake sensor,0 V,W Shake sensor,core 2,0.14,1.5,3.3,0.01,0.13,no,mm/s2
 238,M3,2 X6.1 4,Shake sensor,SDA,W Shake sensor,core 3,0.14,1.5,3.3,0.01,0.13,no,mm/s2
 239,M3,2 X7.3 A,Shake sensor,SCL,W Shake sensor,core 4,0.14,1.5,3.3,0.01,0.13,no,mm/s2
-240,F1,5,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.97,0.17,no,24 V for outputs
+240,F1,5,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,1.15,0.2,no,24 V for outputs
 241,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 242,Stack light,red,M5,15,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 243,Stack light,yellow,M5,16,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
@@ -252,8 +252,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 251,XsensorsC,2.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,4.5,24,0.02,0.04,no,C
 252,Cabinet thermometer,out,X1C,1,W Cabinet thermometer,core 1,0.34,4.5,24,0.02,0.04,no,C
 253,X1C,1,M7,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-254,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,4.5,24,0.25,0.37,no,run
-255,Cabinet fan,-,M6,10,W Cabinet fan,core 1,0.5,4.5,24,0.25,0.37,no,run
+254,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,4.5,24,0.43,0.63,no,run
+255,Cabinet fan,-,M6,10,W Cabinet fan,core 1,0.5,4.5,24,0.43,0.63,no,run
 256,XsensorsC,3.1,Air pressure,1,W Air pressure,core 1,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
 257,Air pressure,2,X1C,2,W Air pressure,core 2,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
 258,X1C,2,M5,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 above 1.5 bar

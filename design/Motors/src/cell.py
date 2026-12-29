@@ -1415,10 +1415,11 @@ def wind(c):
     top = c.add(
         'Needle arm',
         'Wind tool',
-        box(x - 12, x + 12, front + 10, Y + 12, 1252, 1264),
+        [box(x - 12, x + 12, front + 10, Y + 12, 1252, 1264), box(x - 18, x - 12, Y - 13, Y + 10, 1252, 1264)],
         'mill',
         AL,
-        cut=[rod('z', x + 4, Y, 1.5, 1251, 1265)],
+        cut=[rod('z', x - 11.35, Y - 1.3, 2, 1251, 1265)],
+        note='the wire comes down through the hole of 4 without touching it, along the back of the bar and into the needle',
     )
     for dx in (-6, 6):
         c.screw('M4', 25, (x + dx, front, 1258), (0, 1, 0), [arm, top], sink=2)
@@ -1458,14 +1459,21 @@ def wind(c):
     for z in (972, 1059):
         f = c.buy('Spool felt', 'base', rod('z', x, 172, 20, z, z + 3, 8.05), 'felt disc 40x3')
         c.hold(f, pin, 'clamp ring under it')
-    br = c.buy('Wire brake', 'base', box(x - 86, x - 54, 130, 200, 1200, 1250), 'wire brake')
-    c.screw('M4', 20, (x - 42, 160, 1225), (-1, 0, 0), ['Wind cheek', br])
-    g = c.buy('Wire guide', 'Wind tool', rod('x', 395, 1280, 8, x - 14, x - 8), 'wire guide pulley')
-    stem = c.add('Wire guide post', 'Wind tool', box(x - 8, x - 2, 389, 401, 1264, 1286), 'mill', AL)
-    c.screw('M3', 20, (x - 5, 395, 1252), (0, 0, 1), [top, stem])
-    c.screw('M3', 12, (x - 14, 395, 1280), (1, 0, 0), [g, stem])
+    g = c.buy('Wire guide', 'Wind tool', rod('x', Y - 8, 1290, 8, x - 14, x - 8), 'wire guide pulley')
+    stem = c.add(
+        'Wire guide post',
+        'Wind tool',
+        [box(x - 8, x - 2, Y - 27, Y - 3.5, 1264, 1296), box(x - 17, x - 8, Y - 27, Y - 23, 1264, 1302)],
+        'mill',
+        AL,
+        cut=rod('y', x - 11, 1296.5, 2.55, Y - 28, Y - 22),
+    )
+    for y in (Y - 22.5, Y - 14):
+        c.screw('M3', 20, (x - 5, y, 1252), (0, 0, 1), [top, stem])
+    c.screw('M3', 12, (x - 14, Y - 8, 1290), (1, 0, 0), [g, stem])
     c.hold(g, stem, 'turns on the shank of its M3, which has thread lock')
-    wire_leaf(c, x, br)
+    c.hold(eye(c, 'Wind tool', 'y', x - 11, 1296.5, Y - 27, 1), stem, 'glued into its hole')
+    wire_way(c, x)
     # cutter for the end of the wire
     post = c.add('Cutter post', 'base', [box(x + 58, x + 76, Y - 9, Y + 9, DECK, 1010), box(x + 73, x + 81, Y - 9, 475, 996, 1028)], 'mill', AL)  # fmt: skip
     c.screw('M5', 25, (x + 67, Y, FLOOR), (0, 0, 1), [d, post], sink=5)
@@ -1483,49 +1491,212 @@ def wind(c):
     c.screw('M3', 25, (x + 62, Y, 1030), (0, 0, -1), [kn, post], sink=2)
 
 
-def wire_leaf(c, x, brake):
-    """A leaf spring with an eye for the wire just behind the brake, and the switch that sees that the wire pulls.
+def eye(c, group, axis, a, b, face, way):
+    """Ceramic ring for the wire, glued into a hole of 5.1. face: here lies its flange, way: from there into the hole."""
+    lie = lambda s, e: sorted((face + way * s, face + way * e))  # noqa: E731
+    return c.buy(
+        'Wire eye',
+        group,
+        [rod(axis, a, b, 3.5, *lie(-1.6, 0), 1), rod(axis, a, b, 2.5, *lie(-1.6, 2), 1)],
+        'ceramic wire eye',
+    )
 
-    From the brake to the pulley the wire goes round the eye by 25 to 45 degrees, so a third of its pull bends the leaf sideways. 55 mm long, 10 wide and
-    0.4 thick, it gives way by 1 mm for 0.2 N. The thinnest wire pulls with 1.4 N and moves the leaf by 2 mm in front of the switch.
+
+def wire_way(c, x):
+    """Brake, spring arm and load cell for the wire, in the gap between the towers of grinder and winder.
+
+    The spool stands still, the wire comes off over its upper end. Two felts keep it tight in front of the wheel. It lies three turns round the wheel on the shaft of the
+    brake, goes up to a pulley at the end of a leaf spring, down again to a second pulley and from there to the pulley on the head. The brake cannot take wire back when the
+    needle has passed a tooth, the leaf can: the pulley goes up by as much as 14 mm. The leaf is clamped on an arm that lies on a load cell. The pulley is 47 mm from the
+    hinge of the arm and the cell 67 mm, so the cell feels 1.4 N for each newton in the wire (design/Control/pull.py).
+    The soft strip gives way by 1 mm for 0.45 N at the pulley. After 7.5 mm, at 3.5 N, the holder lies on the stiff strip below it: 4.7 N for a millimetre. After 17 mm, at
+    48 N, a screw stops it. The thickest wire pulls with 12 N, 24 N at the pulley: 11.8 mm down, 590 MPa in the soft strip and 450 in the stiff one. At the stop 790 and 980.
+    All calculated, trial P14 has to show it.
     """
-    side, y, z = x - 54, 231.0, 1225.0  # outer face of the cheek, middle of the leaf, height of the eye
-    a = side - 12
-    block = c.add('Wire leaf block', 'base', box(a + 0.4, side, y - 7, y + 7, 1150, 1170), 'mill', AL)
+    r, y, low, up = (
+        x - 54,
+        195.0,
+        1160.0,
+        1264.0,
+    )  # outer face of the cheek, plane of the wire, shaft of the brake, upper pulley without pull
+    axle = r - 44
+    cheek = 'Wind cheek'
+    hollow = c.names[cheek]['cut']
+    plate = c.add(
+        'Wire plate',
+        'base',
+        box(r - 87, r, 175, 183, 1122, 1211),
+        'mill',
+        AL,
+        cut=rod('y', axle, low, 10, 174, 184),
+        note='takes the heat of the brake too, at most 9 W. Bore the four holes of the brake from the brake itself',
+    )
+    for z in (1152, 1201):
+        c.screw('M4', 20, (x - 42, 179, z), (-1, 0, 0), [cheek, plate], sink=4)
+    brake = c.buy(
+        'Wire brake',
+        'base',
+        [box(axle - 35, axle + 35, 130, 175, 1125, 1195), rod('y', axle, low, 3, 175, 195)],
+        'wire brake',
+        note='drawn from the ZKG-5YN. Assumed: shaft 6 mm thick and 20 long, four threads M4 in a square of 54. Its shaft has to lie level, or the powder runs to one side',
+    )
+    for dx in (-27, 27):
+        for dz in (-27, 27):
+            c.screw('M4', 12, (axle + dx, 183, low + dz), (0, -1, 0), [plate, brake], sink=4)
+    wheel = c.add(
+        'Wire wheel',
+        'base',
+        [
+            rod('y', axle, low, 28, 185, 186),
+            rod('y', axle, low, 22, 186, 198),
+            rod('y', axle, low, 28, 198, 199),
+            rod('y', axle, low, 8, 177, 197),
+        ],
+        'turn',
+        AL,
+        cut=[
+            rod('y', axle, low, 3.02, 176, 200),
+            rod('y', axle, low, 19, 193, 200, 8),
+            rod('y', axle, low, 19, 184, 191, 8),
+            rod('y', axle, low, 9, 197, 200),
+            rod('x', 188, low, 2, axle + 3.02, axle + 9),
+            rod('x', 188, low, 2.2, axle + 8, axle + 24),
+        ],
+        note='thin between hub and rim, so that the wire can start it quickly. The key for the set screw goes through a hole in the rim, below the rings',
+    )
+    c.hold(wheel, brake, 'slides on its shaft without play, one set screw M4')
+    q = c.buy('Wheel screw', 'base', rod('x', 188, low, 2, axle + 3, axle + 8), 'set screw M4x5')
+    c.hold(q, wheel, 'thread M4, presses on the shaft')
+    for k in range(4):
+        q = c.buy('Wheel ring', 'base', rod('y', axle, low, 25, 186 + 3 * k, 189 + 3 * k, 22), 'O-ring 44x3')
+        c.hold(q, wheel, 'stretched over the rim into the groove, the four fill it')
+    # from the spool through the cheek: 189 is the first valley between two rings, the wire leaves the wheel in the third, at 195
+    hollow += [rod('x', 189, 1195, 2.55, r - 1, r + 3), rod('x', 189, 1195, 6, r + 2.5, r + 13)]
+    c.hold(eye(c, 'base', 'x', 189, 1195, r, 1), cheek, 'glued into its hole')
+    arm = c.add(
+        'Spool eye arm',
+        'base',
+        [box(r + 12, r + 13.5, 162, 182, 1164, 1181.5), box(r + 12, r + 60, 162, 182, 1180, 1181.5)],
+        'sheet',
+        AL,
+        cut=rod('z', x, 172, 2.55, 1179, 1182),
+        note='take it off with its two screws when a new spool comes',
+    )
+    for y_ in (167, 177):
+        c.screw('M3', 10, (r + 13.5, y_, 1172), (-1, 0, 0), [arm, cheek])
+    c.hold(eye(c, 'base', 'z', x, 172, 1181.5, -1), arm, 'glued into its hole')
+    a, b = axle + 31, low + 20
+    post = c.add('Felt post', 'base', [rod('y', a, b, 3, 183, 200), rod('y', a, b, 7, 183, 187)], 'turn', AL)
+    under = post
+    for y0 in (187, 189):
+        q = c.buy('Wire felt', 'base', rod('y', a, b, 8, y0, y0 + 2, 3.1), 'felt disc 16x2')
+        c.hold(q, post, 'slides on it, the spring presses the wire between the two felts')
+    disc = c.add('Felt disc', 'base', rod('y', a, b, 7, 191, 192, 3.1), 'turn', AL)
+    c.hold(disc, post, 'slides on it, pressed by the spring')
+    q = c.buy('Felt spring', 'base', rod('y', a, b, 4.5, 192, 200, 4.1), 'compression spring 0.3x9x12')
+    c.hold(q, disc, 'stands on it, pressed from 12 to 8 mm under the cap, 0.12 N')
+    cap = c.add('Felt cap', 'base', rod('y', a, b, 6, 200, 201.5), 'turn', AL)
+    c.screw('M3', 25, (a, 201.5, b), (0, -1, 0), [cap, under, plate])
+    # load cell on the plate, arm above it
+    seat = c.add(
+        'Load cell seat',
+        'base',
+        box(r - 86.5, r - 49, 171, 191, 1211, 1219),
+        'mill',
+        AL,
+        cut=rod('z', r - 77, 181, 10.15, 1218, 1220),
+    )
+    for dx in (-61, -53):
+        c.screw('M3', 16, (r + dx, 179, 1219), (0, 0, -1), [seat, plate], sink=3)
+    cell = c.buy(
+        'Wire load cell',
+        'base',
+        [rod('z', r - 77, 181, 10, 1218, 1223), rod('z', r - 77, 181, 3, 1223, 1224)],
+        'load cell FX293X-040B-0010-L',
+        note='its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N',
+    )
+    c.hold(cell, seat, 'lies in its recess, a drop of silicone beside it')
+    foot = c.add('Wire hinge block', 'base', box(r - 9.7, r, 185, 205, 1205, 1220), 'mill', AL)
+    lever = c.add(
+        'Wire arm',
+        'base',
+        [
+            box(r - 86, r - 0.5, 174, 184.5, 1226, 1236),
+            box(r - 66, r - 52, 184, 190, 1226, 1236),
+            box(r - 9.7, r - 0.5, 174, 205, 1223, 1236),
+            box(r - 7, r - 0.5, 185, 205, 1236, 1250.7),
+        ],
+        'mill',
+        AL,
+        cut=[rod('z', r - 77, 181, 2, 1225, 1237), rod('z', r - 59, 187, 2, 1225, 1237)],
+    )
+    q = c.buy('Arm screw', 'base', rod('z', r - 77, 181, 2, 1224, 1236), 'set screw M4x12')
+    c.hold(q, lever, 'thread M4, which has thread lock, turned until the arm lies level on the load cell')
+    q = c.buy('Leaf stop', 'base', rod('z', r - 59, 187, 2, 1229, 1241), 'set screw M4x12')
+    c.hold(q, lever, 'thread M4, which has thread lock, 17 mm below the holder without a wire')
+    strip = c.add('Wire hinge', 'base', box(r - 10.1, r - 9.7, 185, 205, 1206, 1236), 'sheet', 'spring steel', note='3 mm of it bend, between block and arm')  # fmt: skip
+    for z0, z1, z, long, on in ((1206, 1220, 1213, 20, [foot, cheek]), (1223, 1236, 1230, 10, [lever])):
+        k = c.add('Hinge clamp', 'base', box(r - 13.1, r - 10.1, 185, 205, z0, z1), 'mill', AL)
+        for y_ in (189, 201):
+            c.screw('M3', long, (r - 13.1, y_, z), (1, 0, 0), [k, strip, *on])
+    # the leaf: a soft strip, 12.5 mm below it a stiff one with a slot for the wire that comes down
+    stiff = c.add(
+        'Wire leaf stiff',
+        'base',
+        box(r - 52, r - 0.5, 185, 205, 1250.7, 1251.5),
+        'sheet',
+        'spring steel',
+        cut=box(r - 53, r - 38, 191, 199, 1250, 1252),
+        note='polish the edges, a scratch across them breaks a spring',
+    )
+    space = c.add('Leaf spacer', 'base', box(r - 7, r - 0.5, 185, 205, 1251.5, up), 'mill', AL)
     leaf = c.add(
         'Wire leaf',
         'base',
-        [box(a, a + 0.4, y - 5, y + 5, 1150, 1244), box(a - 10, a + 0.4, y + 4.6, y + 5, 1217, 1233)],
+        box(r - 41, r - 0.5, 187.5, 202.5, up, up + 0.4),
         'sheet',
         'spring steel',
-        cut=rod('y', a - 5, z, 2.55, y + 4, y + 6),
-        note='bent once, only where the tab with the eye begins',
+        note='polish the edges, a scratch across them breaks a spring',
     )
-    for h in (1155, 1165):
-        c.screw('M3', 20, (a, y, h), (1, 0, 0), [leaf, block, 'Wind cheek'])
-    eye = c.buy(
-        'Wire eye',
+    k = c.add('Leaf clamp', 'base', box(r - 7, r - 0.5, 185, 205, up + 0.4, up + 3.4), 'mill', AL)
+    for y_ in (190.5, 199.5):
+        c.screw('M3', 25, (r - 3.75, y_, up + 3.4), (0, 0, -1), [k, leaf, space, stiff, lever])
+    fork = c.add(
+        'Wire pulley holder',
         'base',
-        [rod('y', a - 5, z, 2.5, y + 3, y + 6.6, 1), rod('y', a - 5, z, 3.5, y + 3, y + 4.6, 1)],
-        'ceramic wire eye',
+        [box(r - 41, r - 32, 185, 205, up - 6, up), box(r - 64, r - 41, 185, 205, up - 6, up + 6)],
+        'mill',
+        AL,
+        cut=box(r - 65, r - 42, 191, 199, up - 7, up + 7),
     )
-    c.hold(eye, leaf, 'glued into its hole')
-    face = a + 0.4 + 3.2
-    c.names['Wind cheek']['cut'].append(rod('x', y, 1236, 4.2, side - 1, side + 13))
-    s = c.add(
-        'Wire pull switch',
+    k = c.add('Leaf plate', 'base', box(r - 41, r - 32, 187.5, 202.5, up + 0.4, up + 2.4), 'mill', AL)
+    for y_ in (190.5, 199.5):
+        c.screw('M3', 8, (r - 36.5, y_, up + 2.4), (0, 0, -1), [k, leaf, fork])
+    ring = lambda axis, a, b, m: dict(shapes=[rod(axis, a, b, 14, m - 3.5, m + 3.5), rod(axis, a, b, 3, m - 4, m + 4)], cut=[rod(axis, a, b, 15, m - 1.5, m + 1.5, 12), *([rod(axis, a, b, 1.52, m - 5, m + 5)] if axis == 'y' else [])])  # noqa: E731  # fmt: skip
+    q = c.buy('Wire pulley', 'base', item='wire pulley', **ring('y', r - 57, up, y))
+    pin = c.buy('Wire pulley pin', 'base', rod('y', r - 57, up, 1.5, 185.5, 204.5), 'dowel pin 3x20')
+    c.names[fork]['cut'].append(rod('y', r - 57, up, 1.5, 184, 206))
+    c.hold(pin, fork, 'pressed into both cheeks, Ø3 P7/m6')
+    c.hold(q, fork, 'its ball bearing turns on the pin with a little play, Ø3 G7/m6')
+    lug = c.add(
+        'Wire pulley post',
         'base',
         [
-            rod('x', y, 1236, 4, face, face + 30),
-            rod('x', y, 1236, 7.5, side - 3.5, side),
-            rod('x', y, 1236, 7.5, side + 12, side + 15.5),
+            box(r - 41, r - 16.5, 183, 191, 1199, 1211),
+            box(r - 41, r - 33, 183, 227, 1199, 1211),
+            box(r - 41, r - 33, 199, 215, 1211, 1224),
+            box(r - 50, r - 41, 223, 227, 1199, 1211),
         ],
-        'buy',
-        'inductive sensor M8',
-        kg=0.02,
-        note='PR08-2DP, its price stands with the wiring. Hang 100 g on the wire behind the brake and turn the nuts until its lamp just lights. Without a weight it must be dark',
+        'mill',
+        AL,
+        cut=rod('y', r - 45, 1205, 2.55, 222, 228),
     )
-    c.hold(s, 'Wind cheek', 'stands in Ø8.4 in the cheek, its own two nuts, 13 across flats, hold it there')
+    for dx in (-29, -21):
+        c.screw('M4', 16, (r + dx, 191, 1205), (0, -1, 0), [lug, plate])
+    q = c.buy('Wire pulley', 'base', item='wire pulley', **ring('x', 207, 1217, r - 45))
+    c.screw('M3', 16, (r - 49, 207, 1217), (1, 0, 0), [q, lug])
+    c.hold(q, lug, 'turns on the shank of its M3, which has thread lock')
+    c.hold(eye(c, 'base', 'y', r - 45, 1205, 227, -1), lug, 'glued into its hole')
 
 
 def join(c):

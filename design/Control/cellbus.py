@@ -170,6 +170,8 @@ class Wires(B.Bus):
                     s.row[line].append(q)
                     s.by[cell].append(q)
                 q.uses[at[2]] = n
+                if g.get('line'):  # this output rests at 20 mA. At 0 it would pull with all it has
+                    q.mA[at[2] - 1] = 20.0
                 if r['type'] == 'AI8' and g.get('range', '4-20') != '4-20':
                     q.range[at[2] - 1] = 0
                 if r['direction'] == 'out' and r['type'] in ('DIO8', 'RL8') and re.search(DANGER, n, re.I):
@@ -376,6 +378,7 @@ def lacks(cell, has=None, known=None, wait=None):
         if any(r['type'] == 'LC3' and r['module'] == q['signals'][n]['at'][1] for r in channels(cell))
     ]
     say([n for n in rings if n not in has.get('ring', {})], 'the bench test has to find what it shows without a load and under a known torque')  # fmt: skip
+    say([n for n in kind('ai') if q['signals'][n].get('range') == 'button' and n not in has.get('zero', {})], 'the bench test has to find what it shows without a load')  # fmt: skip
     say(kind('camera') if 'camera' not in has else [], 'the bench test has to find where it stands: the upright driver makes its dots on a card')  # fmt: skip
     push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
     say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
@@ -470,8 +473,17 @@ def walk(cell, table=channels):
             u._dial(dict(what=k, value=v, say=''), True)
             turn(4)
             r = real[tuple(s['at'])]['signal']
-            mA = (4 + 16 * v / s['full'] if '4 to 20' in r else 20 * v / s['full']) * 1000
-            got = {i: x for i, x in enumerate(m.hold) if x not in (0, 4000) and i + 1 not in own.get(slot, ())}
+            mA = 1000 * (
+                cells.output(s, v) if 'line' in s else 4 + 16 * v / s['full'] if '4 to 20' in r else 20 * v / s['full']
+            )
+            rest = {
+                q['at'][2] - 1 for n_, q in S.items() if 'line' in q and q['at'][1] == slot and n_ != k
+            }  # they show 20 mA while nothing is asked for
+            got = {
+                i: x
+                for i, x in enumerate(m.hold)
+                if x not in (0, 4000) and i + 1 not in own.get(slot, ()) and not (i in rest and x == 20000)
+            }
             abs(got.pop(c - 1, 0) - mA) < 2 and not got or bad.append(f'{k}: {m.hold} uA')
             u._dial(dict(what=k, value=0.0, say=''), True)
             turn(4)
@@ -539,6 +551,8 @@ def doors():
         turns = [n for n, s in cells.load(c)['signals'].items() if n.endswith('torque ring')] if c == 'Axis' else []
         if c == 'Axis':
             all_ |= dict(ring=dict.fromkeys(turns, 1), camera=1)
+        buttons = [n for n, s in cells.load(c)['signals'].items() if s.get('range') == 'button']
+        all_ |= dict(zero=dict.fromkeys(buttons, 500.0))
         known = maps_of(c) | dict(ENC2={}, LC3={})  # a counter whose registers were found
         if lacks(c, all_, known, []):
             bad.append(f'{c}: does not start although nothing is missing: {lacks(c, all_, known, [])}')
@@ -546,6 +560,7 @@ def doors():
         less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *dict(Gauge=['ib', 'angle'], Motors=['laser'], Axis=['ib', 'camera']).get(c, ()))]  # fmt: skip
         less += [dict(all_, give={k: 1 for k in bends if k != x}) for x in bends]
         less += [dict(all_, ring={k: 1 for k in turns if k != x}) for x in turns]
+        less += [dict(all_, zero={k: 1 for k in buttons if k != x}) for x in buttons]
         n += len(less)
         bad += [f'{c}: starts, or names {lacks(c, q, known, [])}' for q in less if len(lacks(c, q, known, [])) != 1]
         n += 1

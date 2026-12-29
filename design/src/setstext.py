@@ -42,7 +42,7 @@ STOPS = {  # what stops a cell besides its stop button and its lock
 }
 LOCKED = {'Lift': 'The lock gets no current while the shutter of the axis cell is open.'}
 DOOR = {'Lift': 'door', 'LongMill': 'door'}
-PORTS = 'Port 3 waits for the long mill. '
+PORTS = 'Port 3 goes to the drives of the [long mill](../LongMillCabinet/README.md). '
 MORE = {  # one more test before the first start
     'LongMill': 'Open the hatch, shut it and press only the blue button at the doors: nothing may start. Press the one at the hatch, then the one at the doors: now it starts. Open a door and shut it: the one at the doors is enough. Stand at each door, at the hatch and at the end of the machine and look whether you can see the other openings.',
     'Lift': 'Open the shutter of the axis cell by hand while the lift moves: it has to stop. Hold the open button of the door with the shutter open: the lock must not open.',

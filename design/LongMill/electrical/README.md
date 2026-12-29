@@ -8,7 +8,7 @@
 
 | circuit | what | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|
-| FB81 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | 1.16 | 0.7 | C10 | R8 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB81 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | 1.16 | 0.72 | C10 | R8 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB82 | NDR-120-24: brakes, valves and small motors, goes off in a stop | 0.58 | 0.1 | C10 | R8 | 1.5 mm², 0.8 m | K81 and K82 in series |
 | FB83 | UHP-500-48: step motors, goes off in a stop | 2.29 | 0.64 | C10 | R8 | 1.5 mm², 5.8 m | K81 and K82 in series |
 | FB84 | UHP-1500-48: Spindle motor, goes off in a stop | 6.86 | 6.37 | C16 | R8 | 2.5 mm², 5.8 m | K81 and K82 in series |

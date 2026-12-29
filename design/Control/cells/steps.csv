@@ -250,18 +250,20 @@ Motors,grind,,grind,along the bore,,,,before,turns,Grind C,{grind_turns},,,,
 Motors,grind,,grind,along the bore,,,,before,time,,{grind_s},,,,
 Motors,grind,,grind,wheel home,,,,after,spin,Spindle motor speed,0,,,,
 Motors,wind,,start,,,,,,prove,Wire sensor,0,,,,
-Motors,wind,,start,,,,,,prove,Wire pull switch,0,,,,
+Motors,wind,,start,,,,,,within,Wire load cell,,-0.5,1.5,,"The load cell of the wire shows no pull that fits a brake without current: look at its cable, whether its arm is free, and whether the wheel of the brake turns by hand"
 Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,{pull_N},,,,
 Motors,wind,,wind,down through the slot,,,,before,guard,Wire sensor,1,,,,
-Motors,wind,,wind,needle over the slot,,,,before,guard,Wire pull switch,1,pull_s,,pull_s,
+Motors,wind,,wind,needle over the slot,,,,before,guard,Wire load cell,,pull_N*0.6,pull_N*1.6,2*pull_s,
+Motors,wind,,wind,needle over the slot,,,,before,trim,Wire brake,Wire load cell/Wire sensor,pull_N,,,"The brake of the wire and its load cell do not agree: hang 1 kg on the wire and look what the page shows, then look at the brake. This stator is scrap"
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire sensor,,,,,
-Motors,wind,,wind,needle back over the bore,,,,before,free,Wire pull switch,,,,,
+Motors,wind,,wind,needle back over the bore,,,,before,free,Wire load cell,,,,,
+Motors,wind,,wind,needle back over the bore,,,,before,free,Wire brake,,,,,
 Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,25,,,,
 Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,23,27,,
 Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,0,,,,
 Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
 Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
-Motors,wind,,wind,needle up,,,,after,prove,Wire pull switch,0,,,,
+Motors,wind,,wind,needle up,,,,after,within,Wire load cell,,-0.5,1.5,,"The wire is still pulled although the brake is off: the brake sticks, or the arm of the load cell is not free"
 Motors,join,,start,,,,,,prove,Join spring switch,0,,,,
 Motors,join,,start,,,,,,guard,Join spring switch,0,,,,
 Motors,join,,join,glue over the middle,,,,before,person,,,,,,"Put the rotor with its bearings and the second cap into the stator on the joining table, then shut the cell"

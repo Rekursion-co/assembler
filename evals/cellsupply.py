@@ -23,11 +23,19 @@ ROLES = ('takes', 'gives', 'passes', 'bears', 'none')
 SHARED = re.compile(r'(X24[ABK]|X0C|XP|XA|PEC|F0|FB\d\d|R\d|K\d\d|A\d\d|G0|G12|PC\d|H4|N4|A20|power .*|mains plug|Mains switch)$')  # fmt: skip
 OFF = ('motor', 'brake', 'valve', 'heater')  # kinds of loads that a stop has to take the power from
 ON = ('module', 'lamp', 'thermometer')  # and those that must go on, so that the program and people see what is going on
+LOADS = ('brake', 'valve', 'lamp', 'fan', 'heater')  # these are nothing but a load, whatever terminal it is
+RETURN = {
+    '-',
+    '0 V',
+    'N',
+}  # where the current of a part goes back, when it has such a terminal. Any other one is a signal
 MAINS = [('1', '2'), ('N', "N'"), ('1/L1', '2/T1'), ('3/L2', '4/T2'), ('3', '4')]  # ways through breakers, contactors and switches  # fmt: skip
 
 
 def load():
-    T = dict(sets={}, table=rd('inputs/cell_supply.csv'), can=rd('Control/cells/can.csv'))
+    T = dict(
+        sets={}, table=rd('inputs/cell_supply.csv'), outs=rd('inputs/cell_outputs.csv'), can=rd('Control/cells/can.csv')
+    )
     for s, cells in W.SETS.items():
         for c in (*cells, s):
             b = f'{c}/electrical' if c != s else s
@@ -56,6 +64,7 @@ class Set:
     def __init__(s, name, cells, table, shut=None):
         """shut: a contactor that does not close."""
         s.name, s.dev, s.net, s.at, s.rows = name, {}, W.Joined(), C.defaultdict(set), {}
+        s.wire = W.Joined()  # only wires and terminals, no contact in between
         for c, t in cells.items():
             for d in t['devices']:
                 s.dev[s.full(c, d['name'])] = dict(d, cell=c)
@@ -67,6 +76,7 @@ class Set:
                     continue
                 a, b = ((s.full(c, d), t_) for d, t_ in W.ends(w))
                 s.net.join(a, b)
+                s.wire.join(a, b)
                 for (d, _), e in ((a, 'from'), (b, 'to')):
                     s.at[d].add(w[e + '_terminal'])
         s.alive(shut)
@@ -137,6 +147,35 @@ class Set:
         return out
 
 
+def hung(S, outs):
+    """[(device, its line of cell_outputs.csv, {terminal: {load: A}})] of everything that switches or gives a current by itself.
+    A load takes its power through the output, with its plus or with its minus. An input with a supply of its own is no load.
+    """
+    nets, out = C.defaultdict(list), []
+    for d in S.at:
+        for t in S.at[d]:
+            nets[S.wire.top(S.end(d, t))].append((d, t))
+    for d, row in S.dev.items():
+        for o in outs:
+            if o['role'] != 'gives' or o['part'] != key(row):
+                continue
+            on = {}
+            for t in sorted(t for t in S.at[d] if fits(o['terminal'], t)):
+                L = {}
+                for e, q in nets[S.wire.top(S.end(d, t))]:
+                    x = S.dev.get(e)
+                    if e == d or not x:
+                        continue
+                    own = next((k for k in outs if k['role'] == 'takes' and fits(k['terminal'], q) and k['part'] in (key(x), '.*')), None)  # fmt: skip
+                    known = next((k for k in S.rows[e] if fits(k['terminal'], q)), None)
+                    back = S.at[e] & RETURN
+                    if own or x.get('kind') in LOADS or (known['role'] == 'takes' if known else q in back or not back):  # fmt: skip
+                        L[e] = num(own['amps']) if own and num(own['amps']) else num(x['amps'])
+                on[t] = L
+            out.append((d, o, on))
+    return out
+
+
 def say_v(v):
     return ' and '.join(f'{x:g} V {k}' for x, k in sorted(v)) or 'nothing'
 
@@ -189,6 +228,14 @@ def check(T, only=None):
                 bad.append(f'{d}: {t} feeds nothing')
             elif sum(L.values()) > most:
                 bad.append(f'{d}: {sum(L.values()):.0f} W hang on it and it gives {most:g} W')
+        # F206: what hangs directly on an output takes no more than that output gives
+        for d, o, on in hung(S, T['outs']):
+            for t, L in on.items():
+                if sum(L.values()) > num(o['amps']) + 1e-9:
+                    bad.append(f'{d}: output {t} gives {o["amps"]} A, and {" and ".join(e.split(": ")[-1] for e in L)} takes {sum(L.values()):g} A')  # fmt: skip
+            all_ = sum(sum(L.values()) for L in on.values())
+            if num(o['together']) and all_ > num(o['together']):
+                bad.append(f'{d}: its outputs give {o["together"]} A together, and {all_:.2f} A hang on them')
         # in a stop: every contactor of the pair alone has to do it
         for c in cells:
             if c == name:
@@ -270,6 +317,10 @@ def plants():
 
         return f
 
+    def straight(T):
+        lose('Motors', from_device='Wire brake drive|Wire brake')(T)
+        put('Motors', dict(from_device='M2', from_terminal='3 .*|3'), to_device='Wire brake', to_terminal='+')(T)
+
     out48 = dict(from_device='G3', from_terminal=r'\+V')
     return [
         ('F204: the motors of the lathe hang on the supply of 24 V', put('Lathe', out48, from_device='G2'), '24 V'),
@@ -303,6 +354,11 @@ def plants():
         ('one motor of the bridge of the long mill on 24 V', put('LongMill', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='F2', from_terminal='1'), '24 V'),  # fmt: skip
         ('the spindle of the long mill without its supply', lose('LongMill', to_device='U3', to_terminal=r'DC\+'), 'nothing feeds'),
         ('48 V on the lock of a door of the long mill', put('LongMill', dict(to_device='Door 1 lock', to_terminal='E1'), from_device='F3', from_terminal='1'), '48 V'),  # fmt: skip
+        ('a lamp of 0.8 A on an output of 0.5 A', dev('Mill', 'Work light', amps='0.8'), 'takes 0.8 A'),
+        ('F206: the wire brake on the analog output, as it was drawn', straight, 'output 3 gives 0.02 A'),  # fmt: skip
+        ('every output of a module has 0.4 A', lambda T: [d.update(amps='0.4') for d in T['sets'][L4]['Lathe']['devices'] if d['name'] in ('Stack light', 'Cabinet fan', 'Work light', 'Seal air')], 'together'),  # fmt: skip
+        ('the turret lock on a relay with a coil of 3 A', dev('Lathe', 'Turret lock', amps='3'), 'takes 3 A'),
+        ('a motor brake of 1 A on our own drive', dev('Axis', 'Tray motor 1 brake', amps='1'), 'takes 1 A'),
         ('the computer of the second cabinet on 24 V', put(AX, dict(to_device='PC5', to_terminal=r'.*12 V \+'), from_device='F0', from_terminal='2'), '24 V'),  # fmt: skip
     ]
 
@@ -326,7 +382,12 @@ def main():
         return test(T, bad)
     if '--list' in sys.argv:
         for name, cells in T['sets'].items():
-            for d, t, most, L in given(Set(name, cells, T['table'])):
+            S = Set(name, cells, T['table'])
+            for d, o, on in hung(S, T['outs']):
+                L = {t: q for t, q in on.items() if q}
+                if L:
+                    print(f'{d}: {sum(sum(q.values()) for q in L.values()):.2f} A,', ', '.join(f'{t} of {o["amps"]} A: {" and ".join(f"{e.split(": ")[-1]} {a:g}" for e, a in q.items())}' for t, q in L.items()))  # fmt: skip
+            for d, t, most, L in given(S):
                 big = sorted(L.items(), key=lambda x: -x[1])[:4]
                 print(f'{d} {t}: {sum(L.values()):.0f} of {most:g} W, {len(L)} loads:'.replace('\\', ''), ', '.join(f'{n.split(": ")[-1]} {w:.0f}' for n, w in big))  # fmt: skip
         return 0
@@ -335,8 +396,13 @@ def main():
     for r in T['table']:
         if r['state'] == 'ask':
             print(f'open question: {r["part"]}, {r["source"]}')
+    for r in T['outs']:
+        if r['state'] == 'ask':
+            print(f'open question: {r["part"]}, {r["source"]}')
     n = sum(len(t['devices']) for cells in T['sets'].values() for t in cells.values())
-    print(f'{n} devices, {len(T["table"])} lines of data sheets, mistakes {len(bad)}')
+    print(
+        f'{n} devices, {len(T["table"])} lines of data sheets, {len(T["outs"])} kinds of outputs and their loads, mistakes {len(bad)}'
+    )
     return bool(bad)
 
 
