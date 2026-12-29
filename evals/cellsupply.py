@@ -23,6 +23,7 @@ ROLES = ('takes', 'gives', 'passes', 'bears', 'none')
 SHARED = re.compile(r'(X24[ABK]|X0C|XP|XA|PEC|F0|FB\d\d|R\d|K\d\d|A\d\d|G0|G12|PC\d|H4|N4|A20|power .*|mains plug|Mains switch)$')  # fmt: skip
 OFF = ('motor', 'brake', 'valve', 'heater')  # kinds of loads that a stop has to take the power from
 ON = ('module', 'lamp', 'thermometer')  # and those that must go on, so that the program and people see what is going on
+COILS = ('brake', 'valve', 'lock')
 LOADS = ('brake', 'valve', 'lamp', 'fan', 'heater')  # these are nothing but a load, whatever terminal it is
 RETURN = {
     '-',
@@ -176,6 +177,31 @@ def hung(S, outs):
     return out
 
 
+def sparks(S, outs):
+    """[text] of every coil on a contact without a part across it that takes its spark (finding F210). An output of a module has such a part inside, a bare contact has none."""
+    bad = []
+    top = lambda d, t: S.wire.top(S.end(d, t))
+    item = lambda d: S.dev[d].get('item', '')
+    A = [d for d in S.dev if item(d).startswith(('coil diode', 'coil arrester')) and d in S.at]
+    for d, o, on in hung(S, outs):
+        for t, e in ((t, e) for t, L in on.items() if o['opens'] == 'contact' for e in L):
+            x, here = S.dev[e], top(d, t)
+            at = next((q for q in S.at[e] if top(e, q) == here), '')
+            known = any(k['role'] == 'quiet' and k['part'] in (key(x), '.*') and fits(k['terminal'], at) for k in outs)
+            if x.get('kind') not in COILS and not re.match(r'(.*: )?K\d\d$', e) or known:
+                continue
+            zero = {top(e, q) for q in S.at[e] & RETURN}
+            right = [q for q in A if top(q, 'band' if 'band' in S.at[q] else '1') == here and top(q, '-') in zero]  # fmt: skip
+            say = f'{d} {t}: a contact opens the coil of {e.split(": ")[-1]}'
+            if any(item(q).startswith('coil diode') and top(q, '-') == here for q in A):
+                bad.append(f'{say}, and its diode is a short circuit: turn it round')
+            elif not right:
+                bad.append(f'{say}, and nothing takes the spark')
+            elif x.get('kind') == 'brake' and all(item(q).startswith('coil diode') for q in right):
+                bad.append(f'{say}, and with a plain diode the brake shuts late: it needs an arrester')
+    return bad
+
+
 def say_v(v):
     return ' and '.join(f'{x:g} V {k}' for x, k in sorted(v)) or 'nothing'
 
@@ -236,6 +262,7 @@ def check(T, only=None):
             all_ = sum(sum(L.values()) for L in on.values())
             if num(o['together']) and all_ > num(o['together']):
                 bad.append(f'{d}: its outputs give {o["together"]} A together, and {all_:.2f} A hang on them')
+        bad += sparks(S, T['outs'])
         # in a stop: every contactor of the pair alone has to do it
         for c in cells:
             if c == name:
@@ -317,6 +344,18 @@ def plants():
 
         return f
 
+    def blower(T):
+        w = wires(T, 'Mill', from_device='Work light', from_terminal='-')[0]
+        put('Mill', dict(from_device='Cabinet fan', from_terminal='-'), to_device=w['to_device'], to_terminal=w['to_terminal'])(T)  # fmt: skip
+
+    def turned(T):
+        d = 'Turret lock diode'
+        for find, end in (
+            (dict(to_device=d), dict(to_terminal='-')),
+            (dict(from_device=d), dict(from_terminal='band')),
+        ):
+            put('Lathe', find, **end)(T)
+
     def straight(T):
         lose('Motors', from_device='Wire brake drive|Wire brake')(T)
         put('Motors', dict(from_device='M2', from_terminal='3 .*|3'), to_device='Wire brake', to_terminal='+')(T)
@@ -356,9 +395,14 @@ def plants():
         ('48 V on the lock of a door of the long mill', put('LongMill', dict(to_device='Door 1 lock', to_terminal='E1'), from_device='F3', from_terminal='1'), '48 V'),  # fmt: skip
         ('a lamp of 0.8 A on an output of 0.5 A', dev('Mill', 'Work light', amps='0.8'), 'takes 0.8 A'),
         ('F206: the wire brake on the analog output, as it was drawn', straight, 'output 3 gives 0.02 A'),  # fmt: skip
-        ('every output of a module has 0.4 A', lambda T: [d.update(amps='0.4') for d in T['sets'][L4]['Lathe']['devices'] if d['name'] in ('Stack light', 'Cabinet fan', 'Work light', 'Seal air')], 'together'),  # fmt: skip
+        ('every output of a module has 0.5 A', lambda T: [d.update(amps='0.5') for d in T['sets'][L4]['Lathe']['devices'] if d['name'] in ('Stack light', 'Work light', 'Seal air')], 'together'),  # fmt: skip
         ('the turret lock on a relay with a coil of 3 A', dev('Lathe', 'Turret lock', amps='3'), 'takes 3 A'),
         ('a motor brake of 1 A on our own drive', dev('Axis', 'Tray motor 1 brake', amps='1'), 'takes 1 A'),
+        ('F210: the magnet of the stacker without its diode', lose('Motors', to_device='Stacker magnet diode'), 'nothing takes the spark'),
+        ('the diode of the turret lock turned round', turned, 'short circuit'),
+        ('a brake of a motor without its arrester', lose('Mill', from_device='Z motor brake arrester'), 'nothing takes the spark'),
+        ('a plain diode at a brake', dev('Gauge', 'Z motor brake arrester', item='coil diode 3 A'), 'shuts late'),
+        ('a fan on the output of a module', blower, 'Cabinet fan takes'),
         ('the computer of the second cabinet on 24 V', put(AX, dict(to_device='PC5', to_terminal=r'.*12 V \+'), from_device='F0', from_terminal='2'), '24 V'),  # fmt: skip
     ]
 

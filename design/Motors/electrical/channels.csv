@@ -49,6 +49,5 @@ M8,AI8,RS485 line 1,8,2,in,ai,Load cell,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 M9,BUS,RS485 line 1,9,1,in,ser,Laser source,state
 M10,DIO8,RS485 line 1,10,1,in,di,Join spring switch,1 while the press pin pushes with 0.5 kN or more
 M10,DIO8,RS485 line 1,10,9,out,do,Stack light,"green, works"
-M10,DIO8,RS485 line 1,10,10,out,do,Cabinet fan,run
-M10,DIO8,RS485 line 1,10,11,out,do,Press heater relay,"heat, on and off every two seconds"
-M10,DIO8,RS485 line 1,10,12,out,do,Oven heater relay,"heat, on and off every two seconds"
+M10,DIO8,RS485 line 1,10,10,out,do,Press heater relay,"heat, on and off every two seconds"
+M10,DIO8,RS485 line 1,10,11,out,do,Oven heater relay,"heat, on and off every two seconds"

@@ -7,8 +7,7 @@
 "Cell may run":{"kind":"di","at":["Lathe","M3",13],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
 "Power is on":{"kind":"di","at":["Lathe","M3",14],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
 "Cabinet thermometer":{"kind":"ai","at":["Lathe","M4",2],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan","range":"4-20"},
-"Cabinet fan":{"kind":"do","at":["Lathe","M5",14],"stop":"off"},
-"Work light":{"kind":"do","at":["Lathe","M5",16],"stop":"keep"},
+"Work light":{"kind":"do","at":["Lathe","M5",15],"stop":"keep"},
 "Stack light red":{"kind":"do","at":["Lathe","M5",11],"stop":"keep"},
 "Stack light yellow":{"kind":"do","at":["Lathe","M5",12],"stop":"keep"},
 "Stack light green":{"kind":"do","at":["Lathe","M5",13],"stop":"keep"},
@@ -25,7 +24,7 @@
 "Radiator fan turns":{"kind":"turns","at":["Lathe","M3",11],"rests":0.0,"most_s":8.0,"say":"The fan of the radiator does not turn: look at the fan and its drive","say_off":"The fan of the radiator shows turns although it is off: somebody has to check its wire"},
 "Tray code 1":{"kind":"di","at":["Lathe","M3",15],"most_s":2.0,"say":"Put in the tray for grinding steel and take the other one out","say_off":"The tray for steel shows although aluminium is on the list: put in the one for aluminium. If it is in the switch is broken"},
 "Tray code 2":{"kind":"di","at":["Lathe","M3",16],"most_s":2.0,"say":"Put in the tray for turning aluminium and take the other one out","say_off":"The tray for aluminium shows although steel is on the list: put in the one for steel. If it is in the switch is broken"},
-"Seal air":{"kind":"do","at":["Lathe","M5",15],"stop":"keep","bench":"The switch has to come at 2 bar. Pull the hose off behind the throttle: air blows there","proof":["Seal air switch"]},
+"Seal air":{"kind":"do","at":["Lathe","M5",14],"stop":"keep","bench":"The switch has to come at 2 bar. Pull the hose off behind the throttle: air blows there","proof":["Seal air switch"]},
 "Seal air switch":{"kind":"di","at":["Lathe","M3",12],"rests":0.0,"most_s":3.0,"say":"The spindle gets no seal air: look at its valve, at its filter and at the hose from the motor cell. Coolant would run into the bearings","say_off":"The seal air does not stop although its valve is shut: the valve is stuck, or somebody has to check the switch"},
 "Tail motor current":{"kind":"current","at":["drive","Lathe-U1.2"],"full":400.0,"most_s":4.0,"say":"The centre of the tail does not press on the work: the work is missing or too short","say_off":"The tail presses although it stands back: look for something that is stuck"},
 "Work motor current":{"kind":"current","at":["drive","Lathe-U3"],"full":20.0,"low":-1.0,"high":14.0,"most_s":3.0,"say":"The work motor needs far too much current: look for a jam and for a blunt tool"}

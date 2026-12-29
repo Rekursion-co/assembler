@@ -15,7 +15,6 @@
 "Cell may run":{"kind":"di","at":["Motors","M3",15],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
 "Power is on":{"kind":"di","at":["Motors","M3",16],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
 "Cabinet thermometer":{"kind":"ai","at":["Motors","M1",7],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan","range":"4-20"},
-"Cabinet fan":{"kind":"do","at":["Motors","M10",10],"stop":"off"},
 "Stack light red":{"kind":"do","at":["Motors","M7",15],"stop":"keep"},
 "Stack light yellow":{"kind":"do","at":["Motors","M7",16],"stop":"keep"},
 "Stack light green":{"kind":"do","at":["Motors","M10",9],"stop":"keep"},
@@ -42,8 +41,8 @@
 "Press thermostat":{"kind":"di","at":["Motors","M7",4],"most_s":2.0,"say":"The press is hotter than 250 C: its heat is cut off. Let it cool and look for the cause"},
 "Oven thermostat":{"kind":"di","at":["Motors","M7",5],"most_s":2.0,"say":"The oven is hotter than 250 C: its heat is cut off. Let it cool and look for the cause"},
 "Heaters are cut":{"kind":"di","at":["Motors","M7",7],"most_s":3.0,"say":"The wire of this signal is broken, or nobody has looked at the heater contactors: somebody has to check them","say_off":"The contactors of the heaters are open: look at the temperature controllers and press the button on the thermostats when they are cold"},
-"Press heater relay":{"kind":"do","at":["Motors","M10",11],"stop":"off"},
-"Oven heater relay":{"kind":"do","at":["Motors","M10",12],"stop":"off"},
+"Press heater relay":{"kind":"do","at":["Motors","M10",10],"stop":"off"},
+"Oven heater relay":{"kind":"do","at":["Motors","M10",11],"stop":"off"},
 "Press thermocouple":{"kind":"heat","at":["Motors","M5",1],"full":400.0,"most_s":900.0,"say":"The plates of the press are too hot or too cold"},
 "Oven thermocouple":{"kind":"heat","at":["Motors","M6",1],"full":400.0,"most_s":900.0,"say":"The oven is too hot or too cold"},
 "Press spring switch":{"kind":"di","at":["Motors","M7",8],"full":2580.0,"most_s":2.0,"say":"The press does not reach its force: the stack is missing or too low","say_off":"The press shows a force before it may: look for something that lies on the stack or for a switch that is stuck"},
@@ -64,8 +63,8 @@
 "Hand drive lag":{"kind":"lag","at":["drive","Motors/Hand drive"],"full":3.0,"most_s":3.0,"say":"The hand holds nothing: look whether the piece lies on its place and take out what is loose","say_off":"The fingers hang behind although they are open: look for something that is stuck"}
 },
 "heaters":{
-"Press heater":{"main":["M10",11],"power":["M10",11],"sensors":[["M5",1],["M5",1]],"limit":250.0,"watts":400.0},
-"Oven heater":{"main":["M10",12],"power":["M10",12],"sensors":[["M6",1],["M6",1]],"limit":250.0,"watts":400.0}
+"Press heater":{"main":["M10",10],"power":["M10",10],"sensors":[["M5",1],["M5",1]],"limit":250.0,"watts":400.0},
+"Oven heater":{"main":["M10",11],"power":["M10",11],"sensors":[["M6",1],["M6",1]],"limit":250.0,"watts":400.0}
 },
 "values":{
 "laser_W":300.0,

@@ -115,22 +115,22 @@ Shutter switch contact 21-22 always open,no,Axis lift door lock alone stops the 
 "wire 322 broken, XA:33 to Reset button:13",no,,when this part is used next
 "wire 323 broken, Reset button:14 to XA:34",no,,when this part is used next
 "wire 324 broken, XA:34 to A11:19",no,,when this part is used next
-"wire 73 broken, A10:15 to XA:7",no,Shutter switch alone stops the cell,when this part is used next
-"wire 74 broken, XA:7 to Axis lift door lock:door 1",no,Shutter switch alone stops the cell,when this part is used next
-"wire 75 broken, Axis lift door lock:door 2 to XA:8",no,Shutter switch alone stops the cell,when this part is used next
-"wire 76 broken, XA:8 to A10:19",no,Shutter switch alone stops the cell,when this part is used next
-"wire 77 broken, A10:16 to XA:9",no,Shutter switch alone stops the cell,when this part is used next
-"wire 78 broken, XA:9 to Axis lift door lock:bolt 1",no,Shutter switch alone stops the cell,when this part is used next
-"wire 79 broken, Axis lift door lock:bolt 2 to XA:10",no,Shutter switch alone stops the cell,when this part is used next
-"wire 80 broken, XA:10 to A10:20",no,Shutter switch alone stops the cell,when this part is used next
-"wire 81 broken, A10:13 to XA:11",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 82 broken, XA:11 to Shutter switch:11",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 83 broken, Shutter switch:12 to XA:12",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 84 broken, XA:12 to A10:21",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 85 broken, A10:14 to XA:13",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 86 broken, XA:13 to Shutter switch:21",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 87 broken, Shutter switch:22 to XA:14",no,Axis lift door lock alone stops the cell,when this part is used next
-"wire 88 broken, XA:14 to A10:22",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 75 broken, A10:15 to XA:7",no,Shutter switch alone stops the cell,when this part is used next
+"wire 76 broken, XA:7 to Axis lift door lock:door 1",no,Shutter switch alone stops the cell,when this part is used next
+"wire 77 broken, Axis lift door lock:door 2 to XA:8",no,Shutter switch alone stops the cell,when this part is used next
+"wire 78 broken, XA:8 to A10:19",no,Shutter switch alone stops the cell,when this part is used next
+"wire 79 broken, A10:16 to XA:9",no,Shutter switch alone stops the cell,when this part is used next
+"wire 80 broken, XA:9 to Axis lift door lock:bolt 1",no,Shutter switch alone stops the cell,when this part is used next
+"wire 81 broken, Axis lift door lock:bolt 2 to XA:10",no,Shutter switch alone stops the cell,when this part is used next
+"wire 82 broken, XA:10 to A10:20",no,Shutter switch alone stops the cell,when this part is used next
+"wire 83 broken, A10:13 to XA:11",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 84 broken, XA:11 to Shutter switch:11",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 85 broken, Shutter switch:12 to XA:12",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 86 broken, XA:12 to A10:21",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 87 broken, A10:14 to XA:13",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 88 broken, XA:13 to Shutter switch:21",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 89 broken, Shutter switch:22 to XA:14",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 90 broken, XA:14 to A10:22",no,Axis lift door lock alone stops the cell,when this part is used next
 Lift Stop button:11 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
 Lift Stop button:12 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
 Axis Stop button:11 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start

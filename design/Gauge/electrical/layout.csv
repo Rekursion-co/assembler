@@ -1,10 +1,13 @@
 cabinet,device,kind,x,y,width,height,depth
 Gauge: Control box,KB,relay board 4,15.0,5.0,75,90,60
-Gauge: Control box,M3,input board,95.0,5.0,160,30,120
+Gauge: Control box,Z motor brake arrester,coil diode,95.0,5.0,12,30,15
+Gauge: Control box,M3,input board,112.0,5.0,160,30,120
 Gauge: Control box,X0:1,terminal,95.0,50.0,5.2,45,45
-Gauge: Control box,XB:1,terminal,100.2,50.0,5.2,45,45
-Gauge: Control box,XB:2,terminal,105.4,50.0,5.2,45,45
-Gauge: Control box,Xmodules:1,terminal,110.6,50.0,5.2,45,45
+Gauge: Control box,X0:2,terminal,100.2,50.0,5.2,45,45
+Gauge: Control box,XB:1,terminal,105.4,50.0,5.2,45,45
+Gauge: Control box,XB:2,terminal,110.6,50.0,5.2,45,45
+Gauge: Control box,Xmodules:1,terminal,115.8,50.0,5.2,45,45
+Gauge: Control box,Xoutputs:1,terminal,121.0,50.0,5.2,45,45
 cells cabinet,Gauge U2,D4,574,543.8,39,160,135
 cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
 cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31

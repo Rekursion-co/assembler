@@ -21,6 +21,5 @@ M5,DIO8,RS485 line 3,5,10,out,do,Radiator fan,run
 M5,DIO8,RS485 line 3,5,11,out,do,Stack light,"red, stopped by a fault"
 M5,DIO8,RS485 line 3,5,12,out,do,Stack light,"yellow, wants a person"
 M5,DIO8,RS485 line 3,5,13,out,do,Stack light,"green, works"
-M5,DIO8,RS485 line 3,5,14,out,do,Cabinet fan,run
-M5,DIO8,RS485 line 3,5,15,out,do,Seal air,open
-M5,DIO8,RS485 line 3,5,16,out,do,Work light,light
+M5,DIO8,RS485 line 3,5,14,out,do,Seal air,open
+M5,DIO8,RS485 line 3,5,15,out,do,Work light,light

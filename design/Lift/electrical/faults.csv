@@ -70,55 +70,55 @@ Reset button contact 13-14 always open,no,,when this part is used next
 "wire 45 broken, XA:5 to Axis Stop button:21",no,,at the next start
 "wire 46 broken, Axis Stop button:22 to XA:6",no,,at the next start
 "wire 47 broken, XA:6 to A10:18",no,,at the next start
-"wire 73 broken, A10:15 to XA:7",no,,at the next start
-"wire 74 broken, XA:7 to Axis lift door lock:door 1",no,,at the next start
-"wire 75 broken, Axis lift door lock:door 2 to XA:8",no,,at the next start
-"wire 76 broken, XA:8 to A10:19",no,,at the next start
-"wire 77 broken, A10:16 to XA:9",no,,at the next start
-"wire 78 broken, XA:9 to Axis lift door lock:bolt 1",no,,at the next start
-"wire 79 broken, Axis lift door lock:bolt 2 to XA:10",no,,at the next start
-"wire 80 broken, XA:10 to A10:20",no,,at the next start
-"wire 81 broken, A10:13 to XA:11",no,the hatch stays locked,at the next start
-"wire 82 broken, XA:11 to Shutter switch:11",no,the hatch stays locked,at the next start
-"wire 83 broken, Shutter switch:12 to XA:12",no,the hatch stays locked,at the next start
-"wire 84 broken, XA:12 to A10:21",no,the hatch stays locked,at the next start
-"wire 85 broken, A10:14 to XA:13",no,the hatch stays locked,at the next start
-"wire 86 broken, XA:13 to Shutter switch:21",no,the hatch stays locked,at the next start
-"wire 87 broken, Shutter switch:22 to XA:14",no,the hatch stays locked,at the next start
-"wire 88 broken, XA:14 to A10:22",no,the hatch stays locked,at the next start
-"wire 89 broken, X24B:+ to XA:15",no,,at the next start
-"wire 90 broken, XA:15 to Open button:11",no,,at the next start
-"wire 91 broken, Open button:12 to XA:16",no,,at the next start
-"wire 92 broken, XA:16 to A10:24",no,,at the next start
-"wire 93 broken, A10:5 to K61:A1",no,,at the next start
-"wire 94 broken, K61:A2 to X0C:0",no,,at the next start
-"wire 95 broken, A10:6 to K62:A1",no,,at the next start
-"wire 96 broken, K62:A2 to X0C:0",no,,at the next start
-"wire 97 broken, X24B:+ to K61:21",no,the hatch stays locked,at the next start
-"wire 98 broken, K61:22 to K62:21",no,the hatch stays locked,at the next start
-"wire 99 broken, K62:22 to A10:7",no,the hatch stays locked,at the next start
-"wire 100 broken, A10:9 to K63:A1",no,the hatch stays locked,when this part is used next
-"wire 101 broken, K63:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 102 broken, A10:10 to K64:A1",no,the hatch stays locked,when this part is used next
-"wire 103 broken, K64:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 104 broken, X24B:+ to K63:11",no,the hatch stays locked,when this part is used next
-"wire 105 broken, K63:12 to K64:11",no,the hatch stays locked,when this part is used next
-"wire 106 broken, K64:12 to A10:11",no,the hatch stays locked,when this part is used next
-"wire 107 broken, K62:22 to XA:17",no,the hatch stays locked,when this part is used next
-"wire 108 broken, XA:17 to Open button:13",no,the hatch stays locked,when this part is used next
-"wire 109 broken, Open button:14 to XA:18",no,the hatch stays locked,when this part is used next
-"wire 110 broken, XA:18 to K63:21",no,the hatch stays locked,when this part is used next
-"wire 111 broken, K63:24 to K64:21",no,the hatch stays locked,when this part is used next
-"wire 112 broken, K64:24 to XA:19",no,the hatch stays locked,when this part is used next
-"wire 113 broken, XA:19 to Axis lift door lock:E1",no,the hatch stays locked,when this part is used next
-"wire 114 broken, Axis lift door lock:E2 to XA:20",no,the hatch stays locked,when this part is used next
-"wire 115 broken, XA:20 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 116 broken, A10:12 to K65:A1",no,,only by the yearly test of every contact
-"wire 117 broken, K65:A2 to X0C:0",no,,only by the yearly test of every contact
-"wire 118 broken, K64:12 to XA:21",no,,when this part is used next
-"wire 119 broken, XA:21 to Reset button:13",no,,when this part is used next
-"wire 120 broken, Reset button:14 to XA:22",no,,when this part is used next
-"wire 121 broken, XA:22 to A10:23",no,,when this part is used next
+"wire 75 broken, A10:15 to XA:7",no,,at the next start
+"wire 76 broken, XA:7 to Axis lift door lock:door 1",no,,at the next start
+"wire 77 broken, Axis lift door lock:door 2 to XA:8",no,,at the next start
+"wire 78 broken, XA:8 to A10:19",no,,at the next start
+"wire 79 broken, A10:16 to XA:9",no,,at the next start
+"wire 80 broken, XA:9 to Axis lift door lock:bolt 1",no,,at the next start
+"wire 81 broken, Axis lift door lock:bolt 2 to XA:10",no,,at the next start
+"wire 82 broken, XA:10 to A10:20",no,,at the next start
+"wire 83 broken, A10:13 to XA:11",no,the hatch stays locked,at the next start
+"wire 84 broken, XA:11 to Shutter switch:11",no,the hatch stays locked,at the next start
+"wire 85 broken, Shutter switch:12 to XA:12",no,the hatch stays locked,at the next start
+"wire 86 broken, XA:12 to A10:21",no,the hatch stays locked,at the next start
+"wire 87 broken, A10:14 to XA:13",no,the hatch stays locked,at the next start
+"wire 88 broken, XA:13 to Shutter switch:21",no,the hatch stays locked,at the next start
+"wire 89 broken, Shutter switch:22 to XA:14",no,the hatch stays locked,at the next start
+"wire 90 broken, XA:14 to A10:22",no,the hatch stays locked,at the next start
+"wire 91 broken, X24B:+ to XA:15",no,,at the next start
+"wire 92 broken, XA:15 to Open button:11",no,,at the next start
+"wire 93 broken, Open button:12 to XA:16",no,,at the next start
+"wire 94 broken, XA:16 to A10:24",no,,at the next start
+"wire 95 broken, A10:5 to K61:A1",no,,at the next start
+"wire 96 broken, K61:A2 to X0C:0",no,,at the next start
+"wire 97 broken, A10:6 to K62:A1",no,,at the next start
+"wire 98 broken, K62:A2 to X0C:0",no,,at the next start
+"wire 99 broken, X24B:+ to K61:21",no,the hatch stays locked,at the next start
+"wire 100 broken, K61:22 to K62:21",no,the hatch stays locked,at the next start
+"wire 101 broken, K62:22 to A10:7",no,the hatch stays locked,at the next start
+"wire 102 broken, A10:9 to K63:A1",no,the hatch stays locked,when this part is used next
+"wire 103 broken, K63:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 104 broken, A10:10 to K64:A1",no,the hatch stays locked,when this part is used next
+"wire 105 broken, K64:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 106 broken, X24B:+ to K63:11",no,the hatch stays locked,when this part is used next
+"wire 107 broken, K63:12 to K64:11",no,the hatch stays locked,when this part is used next
+"wire 108 broken, K64:12 to A10:11",no,the hatch stays locked,when this part is used next
+"wire 109 broken, K62:22 to XA:17",no,the hatch stays locked,when this part is used next
+"wire 110 broken, XA:17 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 111 broken, Open button:14 to XA:18",no,the hatch stays locked,when this part is used next
+"wire 112 broken, XA:18 to K63:21",no,the hatch stays locked,when this part is used next
+"wire 113 broken, K63:24 to K64:21",no,the hatch stays locked,when this part is used next
+"wire 114 broken, K64:24 to XA:19",no,the hatch stays locked,when this part is used next
+"wire 115 broken, XA:19 to Axis lift door lock:E1",no,the hatch stays locked,when this part is used next
+"wire 116 broken, Axis lift door lock:E2 to XA:20",no,the hatch stays locked,when this part is used next
+"wire 117 broken, XA:20 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 118 broken, A10:12 to K65:A1",no,,only by the yearly test of every contact
+"wire 119 broken, K65:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 120 broken, K64:12 to XA:21",no,,when this part is used next
+"wire 121 broken, XA:21 to Reset button:13",no,,when this part is used next
+"wire 122 broken, Reset button:14 to XA:22",no,,when this part is used next
+"wire 123 broken, XA:22 to A10:23",no,,when this part is used next
 Lift Stop button:11 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
 Lift Stop button:12 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
 Axis Stop button:11 touches X24B:+ (24 V),no,the hatch stays locked,at the next start

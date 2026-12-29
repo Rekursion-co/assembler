@@ -7,6 +7,7 @@ WE Z motor,U1,Z motor encoder,6,0.14,4.2,"yes, on earth at the drive",encoder of
 W XbrakesC,XbrakesC,KB,1,1.0,4.5,,"relay board, off in a stop"
 W KB,KB,X0C,1,1.0,4.5,,relay board
 W U1,U1,KB,1,0.5,4.5,,the drive opens its brake itself
+W Z motor brake arrester,Z motor brake arrester,X0C,1,0.5,4.5,,takes the spark of the coil
 W Z home,XbrakesC,Z home,2,0.34,4.2,,Z home
 WM Wrist motor,U1,Wrist motor,4,0.75,4.0,"yes, on earth at the drive","motor cable of Wrist motor, screened"
 WE Wrist motor,U1,Wrist motor encoder,6,0.14,4.0,"yes, on earth at the drive",encoder of Wrist motor
@@ -43,8 +44,6 @@ W Shake sensor,M3,Shake sensor,4,0.14,1.5,,mm/s2
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,4.5,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,4.5,,C
-W XoutputsC,XoutputsC,Cabinet fan,1,0.5,4.5,,run
-W Cabinet fan,Cabinet fan,M6,1,0.5,4.5,,run
 W Air pressure,XsensorsC,Air pressure,2,0.34,3.9,,1 above 1.5 bar
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.1,,1 while the fan draws air through the cassette
 W Cassette code 1,XsensorsC,Cassette code 1,2,0.34,4.1,,1 when the cassette for aluminium is in
@@ -53,6 +52,7 @@ W Wrist angle sensor,M3,Wrist angle sensor,4,0.14,1.6,,"turn of the wrist, deg"
 W Part thermometer,XsensorsC,Part thermometer,2,0.34,4.1,,C
 W Master thermometer,XsensorsC,Master thermometer,2,0.34,3.6,,C
 W Work light,XoutputsC,Work light,2,0.5,4.2,,light
+W Xoutputs,F1,Xoutputs,2,0.75,4.5,,24 V for outputs
 WB Lock,XA,Lock,5,0.5,3.4,,"Lock, channel 1"
 WB Contact board,XA,Contact board,4,0.5,3.8,,"four hatches, channel 1"
 WB Contact board 2,XA,Contact board 2,4,0.5,3.5,,"four hatches, channel 1"

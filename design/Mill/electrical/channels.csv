@@ -28,5 +28,4 @@ M4,DIO8,RS485 line 2,4,6,in,di,Pallet sensor,1 while a pallet lies on the level 
 M4,DIO8,RS485 line 2,4,7,in,di,Pallet seated,1 when the pallet touches the end of the lips
 M4,DIO8,RS485 line 2,4,8,in,di,Spindle water,1 while water flows
 M4,DIO8,RS485 line 2,4,9,out,do,Stack light,"green, works"
-M4,DIO8,RS485 line 2,4,10,out,do,Cabinet fan,run
-M4,DIO8,RS485 line 2,4,11,out,do,Work light,light
+M4,DIO8,RS485 line 2,4,10,out,do,Work light,light

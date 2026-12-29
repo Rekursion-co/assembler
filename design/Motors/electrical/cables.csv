@@ -9,7 +9,7 @@ WM Press Z motor,U1,Press Z motor,6,0.75,6.4,"yes, on earth at the drive","motor
 WE Press Z motor,U1,Press Z motor encoder,6,0.14,2.4,"yes, on earth at the drive",encoder of Press Z motor
 W G2 out,G2,F2,2,2.5,5.1,,24 V of G2
 W Xbrakes,Xbrakes,KB,1,1.0,5.1,,"relay board, off in a stop"
-W KB,KB,X0,1,1.0,5.1,,relay board
+W KB,KB,X0,6,1.0,5.1,,relay board
 W U1,U1,KB,4,0.5,5.1,,the drive opens its brake itself
 W Press Z home,Xbrakes,Press Z home,2,0.34,2.4,,Press Z home
 WM Grind Z motor,U1,Grind Z motor,6,0.75,6.1,"yes, on earth at the drive","motor cable of Grind Z motor, screened"
@@ -82,6 +82,8 @@ W Laser head,XsensorsC,Laser head,3,0.34,7.2,,"distance to the sheet, 0 to 10 V"
 W Stacker lift,Stacker lift,X1C,5,0.5,7.1,,"place, 4 to 20 mA"
 W Xvalves,F2,XvalvesC,2,0.75,5.1,,24 V for valves
 W Stacker magnet,M3,Stacker magnet,2,0.75,7.1,,hold
+W M3,M3,Stacker magnet diode,1,0.5,5.1,,takes the spark of the coil
+W Stacker magnet diode,Stacker magnet diode,X0C,1,0.5,5.1,,takes the spark of the coil
 W Camera,H4,Camera,1,cable,7.1,,picture
 W Press thermocouple,Press thermocouple,M5,2,0.22,2.6,,"C, cable of the same metals as the thermocouple"
 W Oven thermocouple,Oven thermocouple,M6,2,0.22,2.3,,"C, cable of the same metals as the thermocouple"
@@ -111,8 +113,6 @@ W Xoutputs,F1,XoutputsC,2,0.75,5.1,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,7.3,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.1,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.1,,C
-W XoutputsC,XoutputsC,Cabinet fan,1,0.5,5.1,,run
-W Cabinet fan,Cabinet fan,M10,1,0.5,5.1,,run
 W Strip sensor,XsensorsC,Strip sensor,3,0.34,7.5,,1 while there is strip under the sensor
 W Wire sensor,XsensorsC,Wire sensor,3,0.34,5.9,,pulses while the wire runs over its pulley
 W Press thermostat,Press thermostat,M7,2,0.75,6.7,,1 while cooler than 250 C

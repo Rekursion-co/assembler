@@ -2520,9 +2520,8 @@ class Cell:
         W = [m.words()[0] for m in s.m.values()]
         want = dict(red='fault' in W, yellow=any(w in ('waiting for a person', 'stopped') for w in W), green='running' in W)  # fmt: skip
         want = {f'Stack light {k}': v for k, v in want.items()}
-        for n in ('Work light', 'Cabinet fan'):
-            if n in s.q['signals']:
-                want[n] = any(m.state not in ('SAFE_OFF', 'STANDBY') for m in s.m.values())
+        if 'Work light' in s.q['signals']:
+            want['Work light'] = any(m.state not in ('SAFE_OFF', 'STANDBY') for m in s.m.values())
         for n, v in want.items():
             if s.lamp.get(n) != v:
                 s.lamp[n] = v

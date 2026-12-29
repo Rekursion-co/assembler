@@ -1,105 +1,107 @@
 strip,terminal,stands_in,what,wires,use
-F1,1,cabinet,fuses of 24 V that stays on,111,24 V for drives
-F1,2,cabinet,fuses of 24 V that stays on,203,24 V for modules
-F1,3,cabinet,fuses of 24 V that stays on,219,24 V for sensors
-F1,4,cabinet,fuses of 24 V that stays on,223,24 V of Radiator fan drive
-F1,5,cabinet,fuses of 24 V that stays on,235,24 V of Water pump drive
-F1,6,cabinet,fuses of 24 V that stays on,265,24 V for outputs
-F1,bar,cabinet,fuses of 24 V that stays on,109,24 V of G1
+F1,1,cabinet,fuses of 24 V that stays on,117,24 V for drives
+F1,2,cabinet,fuses of 24 V that stays on,209,24 V for modules
+F1,3,cabinet,fuses of 24 V that stays on,225,24 V for sensors
+F1,4,cabinet,fuses of 24 V that stays on,229,24 V of Radiator fan drive
+F1,5,cabinet,fuses of 24 V that stays on,241,24 V of Water pump drive
+F1,6,cabinet,fuses of 24 V that stays on,271,24 V for outputs
+F1,bar,cabinet,fuses of 24 V that stays on,115,24 V of G1
 F2,1,cabinet,fuses of 24 V that a stop cuts,53,24 V for brakes
-F2,2,cabinet,fuses of 24 V that a stop cuts,247,24 V for valves
+F2,2,cabinet,fuses of 24 V that a stop cuts,253,24 V for valves
 F2,bar,cabinet,fuses of 24 V that a stop cuts,51,24 V of G2
 F3,1,cabinet,fuses of 48 V,36,48 V of U1
-F3,2,cabinet,fuses of 48 V,104 106,48 V of U2
-F3,3,cabinet,fuses of 48 V,164 166,48 V of U3
+F3,2,cabinet,fuses of 48 V,110 112,48 V of U2
+F3,3,cabinet,fuses of 48 V,170 172,48 V of U3
 F3,bar,cabinet,fuses of 48 V,34,48 V of G3
 F3,zero 1,cabinet,fuses of 48 V,37,"48 V of U1, zero"
-F3,zero 2,cabinet,fuses of 48 V,105 107,"48 V of U2, zero"
-F3,zero 3,cabinet,fuses of 48 V,165 167,"48 V of U3, zero"
+F3,zero 2,cabinet,fuses of 48 V,111 113,"48 V of U2, zero"
+F3,zero 3,cabinet,fuses of 48 V,171 173,"48 V of U3, zero"
 F3,zero bar,cabinet,fuses of 48 V,35,zero of G3
 PE,1,cabinet,earth bar in the cabinet of the cell,38,earth
-PE,2,cabinet,earth bar in the cabinet of the cell,108,earth
-PE,3,cabinet,earth bar in the cabinet of the cell,168,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,372,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,373,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,374,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,375,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,376,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,377,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,378,earth
-PE,11,cabinet,earth bar in the cabinet of the cell,379,earth
-PE,12,cabinet,earth bar in the cabinet of the cell,380,earth
-PE,13,cabinet,earth bar in the cabinet of the cell,381,earth
-PE,14,cabinet,earth bar in the cabinet of the cell,382,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,383,earth of the cell
+PE,2,cabinet,earth bar in the cabinet of the cell,114,earth
+PE,3,cabinet,earth bar in the cabinet of the cell,174,earth
+PE,4,cabinet,earth bar in the cabinet of the cell,378,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,379,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,380,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,381,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,382,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,383,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,384,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,385,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,386,earth
+PE,13,cabinet,earth bar in the cabinet of the cell,387,earth
+PE,14,cabinet,earth bar in the cabinet of the cell,388,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,389,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,G3,cells cabinet,earth bar in the cells cabinet,23,mains of G3
 PEC,G4,cells cabinet,earth bar in the cells cabinet,28,mains of G4
 PEC,G5,cells cabinet,earth bar in the cells cabinet,33,mains of G5
-PEC,main 2,cells cabinet,earth bar in the cells cabinet,383,earth of the cell
+PEC,main 2,cells cabinet,earth bar in the cells cabinet,389,earth of the cell
 X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,52 55,zero of G2
-X0,3,cabinet,zero of 24 V,58 73,brake of Z motor
-X0,4,cabinet,zero of 24 V,86 101,brake of Lift motor
-X0,5,cabinet,zero of 24 V,110 114,zero of G1
-X0,6,cabinet,zero of 24 V,171 205,zero of 24 V
-X0,7,cabinet,zero of 24 V,209 213,supply of M3
-X0,8,cabinet,zero of 24 V,224 236,"24 V of Radiator fan drive, zero"
-X0,9,cabinet,zero of 24 V,295 299,1 while the drawbar is pushed down
-X0,10,cabinet,zero of 24 V,303 315,1 while a pallet lies on the level in front of the arm
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,339 341 346 348 359 365 367,coil K21
-X1,1,cabinet,signals from the field,221 222,touched
-X1,2,cabinet,signals from the field,255 256,1 while cone air or seal air is there
-X1,3,cabinet,signals from the field,260 261,C
-X1,4,cabinet,signals from the field,280 281,1 above 6 bar on the side of the mill
-X1,5,cabinet,signals from the field,283 284,1 while air flows through the filter
-X1,6,cabinet,signals from the field,286 287,1 while the filter is cooler than 70 C
-X1,7,cabinet,signals from the field,289 290,1 when the bin for aluminium stands in
-X1,8,cabinet,signals from the field,292 293,1 when the bin for steel stands in
-X1,9,cabinet,signals from the field,296 297,1 while the drawbar is pushed down
-X1,10,cabinet,signals from the field,300 301,1 while the drawbar stands high and holds a tool
-X1,11,cabinet,signals from the field,304 305,1 while a pallet lies on the level in front of the arm
-X1,12,cabinet,signals from the field,307 308,1 when the pallet touches the end of the lips
-X1,13,cabinet,signals from the field,310 311,1 while water flows
-XA,25,cells cabinet,strip of the safety circuit,316 317,"Pallet hatch lock, channel 1"
-XA,26,cells cabinet,strip of the safety circuit,318 319,"Pallet hatch lock, channel 1"
-XA,27,cells cabinet,strip of the safety circuit,320 321,"Pallet hatch lock, channel 2"
-XA,28,cells cabinet,strip of the safety circuit,322 323,"Pallet hatch lock, channel 2"
-XA,29,cells cabinet,strip of the safety circuit,324 325,"Chip hatch lock, channel 1"
-XA,30,cells cabinet,strip of the safety circuit,326 327,"Chip hatch lock, channel 1"
-XA,31,cells cabinet,strip of the safety circuit,328 329,"Chip hatch lock, channel 2"
-XA,32,cells cabinet,strip of the safety circuit,330 331,"Chip hatch lock, channel 2"
-XA,33,cells cabinet,strip of the safety circuit,332 333,open button not pressed
-XA,34,cells cabinet,strip of the safety circuit,334 335,open button not pressed
-XA,35,cells cabinet,strip of the safety circuit,336 337,open button not pressed
-XA,36,cells cabinet,strip of the safety circuit,354 355 360,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,37,cells cabinet,strip of the safety circuit,356 357,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,38,cells cabinet,strip of the safety circuit,358 359,"solenoid of Pallet hatch lock, zero"
-XA,39,cells cabinet,strip of the safety circuit,360 361,jumper between two terminals
-XA,40,cells cabinet,strip of the safety circuit,362 363,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,41,cells cabinet,strip of the safety circuit,364 365,"solenoid of Chip hatch lock, zero"
-XA,42,cells cabinet,strip of the safety circuit,368 369,reset
-XA,43,cells cabinet,strip of the safety circuit,370 371,reset
+X0,3,cabinet,zero of 24 V,58 60,brake of Z motor
+X0,4,cabinet,zero of 24 V,75 88,Arm home
+X0,5,cabinet,zero of 24 V,90 105,takes the spark of the coil
+X0,6,cabinet,zero of 24 V,107 116,takes the spark of the coil
+X0,7,cabinet,zero of 24 V,120 177,zero of 24 V
+X0,8,cabinet,zero of 24 V,211 215,supply of M2
+X0,9,cabinet,zero of 24 V,219 230,supply of M4
+X0,10,cabinet,zero of 24 V,242 299,"24 V of Water pump drive, zero"
+X0,11,cabinet,zero of 24 V,303 307,1 while the drawbar stands high and holds a tool
+X0,12,cabinet,zero of 24 V,319 321,"open while both contactors are in, vents in a stop"
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,345 347 352 354 365 371 373,coil K21
+X1,1,cabinet,signals from the field,227 228,touched
+X1,2,cabinet,signals from the field,261 262,1 while cone air or seal air is there
+X1,3,cabinet,signals from the field,266 267,C
+X1,4,cabinet,signals from the field,284 285,1 above 6 bar on the side of the mill
+X1,5,cabinet,signals from the field,287 288,1 while air flows through the filter
+X1,6,cabinet,signals from the field,290 291,1 while the filter is cooler than 70 C
+X1,7,cabinet,signals from the field,293 294,1 when the bin for aluminium stands in
+X1,8,cabinet,signals from the field,296 297,1 when the bin for steel stands in
+X1,9,cabinet,signals from the field,300 301,1 while the drawbar is pushed down
+X1,10,cabinet,signals from the field,304 305,1 while the drawbar stands high and holds a tool
+X1,11,cabinet,signals from the field,308 309,1 while a pallet lies on the level in front of the arm
+X1,12,cabinet,signals from the field,311 312,1 when the pallet touches the end of the lips
+X1,13,cabinet,signals from the field,314 315,1 while water flows
+XA,25,cells cabinet,strip of the safety circuit,322 323,"Pallet hatch lock, channel 1"
+XA,26,cells cabinet,strip of the safety circuit,324 325,"Pallet hatch lock, channel 1"
+XA,27,cells cabinet,strip of the safety circuit,326 327,"Pallet hatch lock, channel 2"
+XA,28,cells cabinet,strip of the safety circuit,328 329,"Pallet hatch lock, channel 2"
+XA,29,cells cabinet,strip of the safety circuit,330 331,"Chip hatch lock, channel 1"
+XA,30,cells cabinet,strip of the safety circuit,332 333,"Chip hatch lock, channel 1"
+XA,31,cells cabinet,strip of the safety circuit,334 335,"Chip hatch lock, channel 2"
+XA,32,cells cabinet,strip of the safety circuit,336 337,"Chip hatch lock, channel 2"
+XA,33,cells cabinet,strip of the safety circuit,338 339,open button not pressed
+XA,34,cells cabinet,strip of the safety circuit,340 341,open button not pressed
+XA,35,cells cabinet,strip of the safety circuit,342 343,open button not pressed
+XA,36,cells cabinet,strip of the safety circuit,360 361 366,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,37,cells cabinet,strip of the safety circuit,362 363,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,38,cells cabinet,strip of the safety circuit,364 365,"solenoid of Pallet hatch lock, zero"
+XA,39,cells cabinet,strip of the safety circuit,366 367,jumper between two terminals
+XA,40,cells cabinet,strip of the safety circuit,368 369,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,41,cells cabinet,strip of the safety circuit,370 371,"solenoid of Chip hatch lock, zero"
+XA,42,cells cabinet,strip of the safety circuit,374 375,reset
+XA,43,cells cabinet,strip of the safety circuit,376 377,reset
 Xbrakes,1,cabinet,"24 V, group brakes",53 54,24 V for brakes
-Xbrakes,2,cabinet,"24 V, group brakes",59 71,Z home
-Xbrakes,3,cabinet,"24 V, group brakes",87 102,Lift home 1
-Xbrakes,4,cabinet,"24 V, group brakes",113 170,"brakes and home switches, off in a stop"
-Xdrives,1,cabinet,"24 V, group drives",111 112,24 V for drives
-Xdrives,2,cabinet,"24 V, group drives",169,"electronics of the drive, stays on"
-Xmodules,1,cabinet,"24 V, group modules",203 204,24 V for modules
-Xmodules,2,cabinet,"24 V, group modules",208 212,supply of M3
-Xoutputs,1,cabinet,"24 V, group outputs",265 266,24 V for outputs
-Xoutputs,2,cabinet,"24 V, group outputs",277 312,run
-Xsensors,1,cabinet,"24 V, group sensors",219 220,24 V for sensors
-Xsensors,2,cabinet,"24 V, group sensors",254 259,1 while cone air or seal air is there
-Xsensors,3,cabinet,"24 V, group sensors",270 272,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
-Xsensors,4,cabinet,"24 V, group sensors",275 279,C
-Xsensors,5,cabinet,"24 V, group sensors",282 285,1 while air flows through the filter
-Xsensors,6,cabinet,"24 V, group sensors",288 291,1 when the bin for aluminium stands in
-Xsensors,7,cabinet,"24 V, group sensors",294 298,1 while the drawbar is pushed down
-Xsensors,8,cabinet,"24 V, group sensors",302 306,1 while a pallet lies on the level in front of the arm
-Xsensors,9,cabinet,"24 V, group sensors",309,1 while water flows
-Xvalves,1,cabinet,"24 V, group valves",247 248,24 V for valves
-Xvalves,2,cabinet,"24 V, group valves",250 252,open
-Xvalves,3,cabinet,"24 V, group valves",257 314,open
+Xbrakes,2,cabinet,"24 V, group brakes",61 73,Z home
+Xbrakes,3,cabinet,"24 V, group brakes",91 108,Lift home 1
+Xbrakes,4,cabinet,"24 V, group brakes",119 176,"brakes and home switches, off in a stop"
+Xdrives,1,cabinet,"24 V, group drives",117 118,24 V for drives
+Xdrives,2,cabinet,"24 V, group drives",175,"electronics of the drive, stays on"
+Xmodules,1,cabinet,"24 V, group modules",209 210,24 V for modules
+Xmodules,2,cabinet,"24 V, group modules",214 218,supply of M3
+Xoutputs,1,cabinet,"24 V, group outputs",271 272,24 V for outputs
+Xoutputs,2,cabinet,"24 V, group outputs",316 320,light
+Xsensors,1,cabinet,"24 V, group sensors",225 226,24 V for sensors
+Xsensors,2,cabinet,"24 V, group sensors",260 265,1 while cone air or seal air is there
+Xsensors,3,cabinet,"24 V, group sensors",276 278,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+Xsensors,4,cabinet,"24 V, group sensors",281 283,C
+Xsensors,5,cabinet,"24 V, group sensors",286 289,1 while air flows through the filter
+Xsensors,6,cabinet,"24 V, group sensors",292 295,1 when the bin for aluminium stands in
+Xsensors,7,cabinet,"24 V, group sensors",298 302,1 while the drawbar is pushed down
+Xsensors,8,cabinet,"24 V, group sensors",306 310,1 while a pallet lies on the level in front of the arm
+Xsensors,9,cabinet,"24 V, group sensors",313,1 while water flows
+Xvalves,1,cabinet,"24 V, group valves",253 254,24 V for valves
+Xvalves,2,cabinet,"24 V, group valves",256 258,open
+Xvalves,3,cabinet,"24 V, group valves",263 318,open

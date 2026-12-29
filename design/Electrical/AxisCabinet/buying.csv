@@ -2,6 +2,7 @@ cell,item,part_number,quantity,unit,usd_each,usd,basis,source,note
 Lift,CL57E-4A,CL57E-4A,1,pieces,113.59,113.59,similar,design/data/cost_lines.csv. Four motors each,
 Lift,DIO8,26244,1,pieces,22.87,22.87,exact,design/data/cost_lines.csv. The board R1 can take its place,
 Lift,coded magnetic switch 2 NC,MPC-114105,1,pieces,114,114.0,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026",
+Lift,coil arrester 33 V,P6KE33CA,1,pieces,0.18,0.18,similar,"clamps at 45.7 V in both directions, 600 W for 1 ms. US$0.1759 for each of five. https://www.lcsc.com/product-detail/C223961.html read in a search result, seen 29 December 2026",
 Lift,inductive sensor PR08-2DP,PR08-2DP,3,pieces,21.87,65.61,exact,design/data/cost_lines.csv,
 Lift,open button 1 NC and 1 NO,216522,1,pieces,20.20,20.2,exact,"M22-D-G-X1/KC11/I, green, one contact of each kind, in its box. EUR 22.50 with 19 % tax. https://buerklin.com/en/p/eaton/control-devices-in-housings/216522/82P0124 read in a search result, seen 28 December 2026",
 Lift,"relay board for brakes, 4 relays",3272496008359,1,pieces,4.36,4.36,exact,"4 channel relay module, order the type for 24 V. EUR 4.90 with 20 % tax. https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html read in a search result, seen 28 December 2026",

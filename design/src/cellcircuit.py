@@ -433,6 +433,7 @@ def axis_wires(p, n, kind, k, m):
             p.w((n, f'{PIN[k][1]} {k}DO1'), ('KB', f'IN{i}'), DC, 'the drive opens its brake itself', 0.5)
             p.w(('KB', f'NO{i}'), (b, '+'), '', f'brake of {name}', 0.5, 24, 0.25, cable=f'WM {name}')
             p.w((b, '-'), p.tooth('X0', where), '', f'brake of {name}', 0.5, 24, 0.25, cable=f'WM {name}')
+            quiet(p, f'{b} arrester', ('KB', f'NO{i}'), where)
     for h in p.cell.devices:
         if h['kind'] == 'home switch' and h['driven_by'].startswith(f'{n}.{k} '):
             c = f'W {h["name"]}'
@@ -440,6 +441,13 @@ def axis_wires(p, n, kind, k, m):
             p.w((h['name'], 'out' if num(h['watts']) else '2'), (n, f'ENC {k} home' if D4 else f'{PIN[k][0]} {k}DI1'), '', h['name'], SMALL, 24, 0.02, cable=c)  # fmt: skip
             if num(h['watts']):
                 p.w((h['name'], '-'), (n, f'ENC {k} 0 V') if D4 else p.tooth('X0', where), '', h['name'], SMALL, 24, 0.02, cable=c)  # fmt: skip
+
+
+def quiet(p, n, contact, where):
+    """A coil on a contact needs something across it that takes its spark when the contact opens (F210). It sits in the cabinet, between the contact and zero."""
+    if n in p.dev:
+        p.w(contact, (n, 'band' if n.endswith('diode') else '1'), DC, 'takes the spark of the coil', 0.5, 24, 0.02)
+        p.w((n, '-'), p.tooth('X0', where), DZ, 'takes the spark of the coil', 0.5, 24, 0.02)
 
 
 def signals(p):
@@ -561,7 +569,10 @@ def wire_signal(p, d, m, typ, k, kind, text):
         f = p.plus('valves' if n != 'Leak test' else 'leak test', where) if n != 'Leak test' else p.test48()
         p.w(f, (m, f'{k} COM'), DC, text, 0.75, 48 if n == 'Leak test' else 24, a)
         p.w((m, f'{k} NO'), (n, '+'), DC, text, 0.75, 48 if n == 'Leak test' else 24, a)
-        return p.w((n, '-'), p.tooth('X0', where), DZ, text, 0.75, 24, a) if n != 'Leak test' else None
+        if n == 'Leak test':
+            return None
+        quiet(p, f'{n} diode', (m, f'{k} NO'), where)
+        return p.w((n, '-'), p.tooth('X0', where), DZ, text, 0.75, 24, a)
     if kind == 'ai':
         if d['kind'] == 'motor':  # small actuator
             return p.sig(n, 'place out', end, text)
@@ -694,6 +705,12 @@ def extras(p):
         p.w(p.plus('modules', p.place(c)), (c, 'in +'), DC, 'converter for 5 V', 0.75, 24, 0.02)
         for x in ('in -', 'out -'):  # one zero with the module that reads the signal
             p.w((c, x), p.tooth('X0', p.place(c)), DZ, 'converter for 5 V', 0.75, 24, 0.02)
+    if (
+        'Cabinet fan' in D
+    ):  # runs as long as the cell has its 24 V, like the fans of the big cabinet: an output of a module gives 0.5 A, and nobody knows what a fan takes at its start
+        n, where = 'Cabinet fan', p.place('Cabinet fan')
+        p.w(p.plus('outputs', where), (n, '+'), DC, 'fan of the cabinet, always on', 0.5, 24, num(D[n]['amps']))
+        p.w((n, '-'), p.tooth('X0', where), DZ, 'fan of the cabinet, always on', 0.5, 24, num(D[n]['amps']))
     if 'Laser limit resistor' in D:
         for x, t in (('1', 'power in'), ('2', 'signal zero')):
             p.w(('Laser limit resistor', x), ('Laser source', t), '', 'in the plug of the source: 20 mA give 3.74 V', 0.34, 5, 0.02, cable='plug')  # fmt: skip
@@ -725,7 +742,7 @@ def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
     p.g_on, p.g_off, p.g_48 = (celldevices.supply(D, v, k) for v, k in ((24, 'electronics'), (24, 'brakes and valves'), (48, 'motors')))  # fmt: skip
     load = lambda ok: sum(num(d['amps']) for d in D if ok(d))
     p.groups = {
-        'sensors': ('on', 0.02 * sum(d['kind'] in ('limit', 'pressure switch', 'probe', 'thermometer', 'other') for d in D) + 0.2),  # fmt: skip
+        'sensors': ('on', 0.02 * sum(d['kind'] in ('limit', 'pressure switch', 'probe', 'thermometer', 'other') and not d['name'].endswith((' diode', ' arrester')) for d in D) + 0.2),  # fmt: skip
         'modules': ('on', 0.1 * sum(m['type'] not in celldevices.POWER for m in cell.modules) + 0.05),
         'drives': ('on', 0.15 * sum(d['item'] == 'D4' for d in D)),
         'outputs': ('on', load(lambda d: d['kind'] in ('lamp', 'fan') and num(d['volts']) == 24 and d['item'] != 'M36F' and d['name'] + ' drive' not in p.dev) + 0.1),  # fmt: skip

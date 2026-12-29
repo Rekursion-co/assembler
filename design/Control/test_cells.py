@@ -716,7 +716,6 @@ BLIND = [
     ),
     ('*', 'Work light has no effect', 'a person sees that it is dark'),
     ('*', 'Stack light .* has no effect', 'a person sees it, the page says the same'),
-    ('*', 'Cabinet fan has no effect', 'only when the cabinet gets too warm: its thermometer stops the cell'),
     ('Gauge', '(Puff|Cutter air) valve has no effect', 'the job master rings proves both at its start, every day'),
     ('Lathe', 'Coolant level stuck at 1', 'the flow switch stops the wheel, and once a month a person pushes it down'),
     ('Mill', 'Oil mist unit has no effect', 'a person looks once a week, cells/care.csv'),
