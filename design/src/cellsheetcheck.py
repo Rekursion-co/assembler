@@ -1233,7 +1233,10 @@ def sequence(t, F, S, world):
                 say(f'the key reaches screw {i}, and the list says none does')
             if i not in blocked and not way & set(r['key_way'].split(', ')):
                 say(f"screw {i} is reached by {' or '.join(way)} and not by {r['key_way']}")
-        if text != C.Counter({m[1]: int(m[0]) for m in re.findall(r'(\d+) x (M\d+x[\d.]+)', r['screws'])}):
+        said = C.Counter()
+        for m in re.findall(r'(\d+) x (M\d+x[\d.]+)', r['screws']):  # one size may stand there twice, with two torques
+            said[m[1]] += int(m[0])
+        if text != said:
             say(f"screws {r['screws']}, the rows give {dict(text)}")
         if set(r['torque_Nm'].split(' / ')) - {''} != nm:
             say(f"torque {r['torque_Nm']}, it should be {sorted(nm)}")

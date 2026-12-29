@@ -1,5 +1,5 @@
 a,b,deep,steps,why
 Powder,stator,52.5,coat: ,"the stack is dipped into the powder, which is drawn as a full box"
-Powder,Carrier,8.5,coat: ,"the lower end of the plug that carries the stack is dipped with it"
+Powder,Carrier,16.5,coat: ,"the plug in the bore, 16 mm thick, is dipped with the stack. Its handle stays 21 mm over the powder"
 Carrier,stator,6.6,plug,"each bore has its own plug, the drawn one fits the M42"
 Force block pin,carrier block,4.1,,"the pin stands in its hole of the block, and the block is played as a full box"
