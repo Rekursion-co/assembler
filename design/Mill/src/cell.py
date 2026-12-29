@@ -1033,10 +1033,15 @@ def supply(c, bed):
     c.hold(o, tray, 'two M4 into the tray')
     xi, zi = 5037, 490  # the hose of the nozzle ends here
     b = c.add('Chip bin', g, box(4920, 5154, 2707, 2940, 40, 560), 'sheet', ST, cut=[box(4921, 5153, 2708, 2939, 41, 561), rod('y', xi, zi, 17.5, 2706, 2709)], note='28 litres, on two rails, comes out through its own hatch')  # fmt: skip
-    rk = c.add('Chip rack', g, [box(4916, 5158, 2700, 2706, 0, 750), box(4916, 5158, 2706, 2944, 30, 36), box(4916, 5158, 2650, 2700, 0, 6)], 'sheet', ST, cut=rod('y', xi, zi, 19, 2699, 2707))  # fmt: skip
-    c.through(rk, 'M8', 'z', [(4945, 2675), (5129, 2675)], -1, 7)
-    c.hold(rk, 'floor', 'two anchors M8')
-    c.hold(b, rk, 'slides on it')
+    # flat pieces and a weld: a fold in 6 mm is too much for the hand folder of the workshop
+    rk = c.add('Chip rack', g, box(4916, 5158, 2700, 2706, 0, 750), 'sheet', ST, cut=rod('y', xi, zi, 19, 2699, 2707))
+    ft = c.add('Chip rack foot', g, box(4916, 5158, 2650, 2700, 0, 6), 'sheet', ST)
+    c.through(ft, 'M8', 'z', [(4945, 2675), (5129, 2675)], -1, 7)
+    c.hold(ft, 'floor', 'two anchors M8')
+    c.hold(rk, ft, 'welded')
+    sh = c.add('Chip rack shelf', g, box(4916, 5158, 2706, 2944, 30, 36), 'sheet', ST)
+    c.hold(sh, rk, 'welded')
+    c.hold(b, sh, 'slides on it')
     i = c.add('Chip inlet', g, rod('y', xi, zi, 19, 2650, 2706.5, 17.5), 'turn', ST, note='tube 38 x 1.5 for the hose. The bin only touches it')  # fmt: skip
     c.hold(i, rk, 'welded')
     f = c.add('Chip bin flap', g, box(xi - 24, xi + 24, 2708, 2709, zi - 22, zi + 26), 'sheet', ST, note='falls shut when the air stops')  # fmt: skip
@@ -1044,17 +1049,15 @@ def supply(c, bed):
     bin_lid(c, g, b)
     suction(c, g, rk)
     cab = c.buy('Cabinet', g, box(4800, 4912, 2180, 2908, 80, 780), 'cabinet flat', note='cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out')  # fmt: skip
-    ft = c.add(
-        'Cabinet foot',
-        g,
-        box(4802, 4910, 2190, 2898, 0, 80),
-        'sheet',
-        ST,
-        cut=box(4805, 4907, 2193, 2895, 3, 81),
-        note='sheet 3 mm, folded up on four sides',
-    )
+    ft = c.add('Cabinet foot', g, box(4802, 4910, 2190, 2898, 0, 3), 'sheet', ST)
     c.through(ft, 'M8', 'z', [(x, y) for x in (4822, 4890) for y in (2215, 2873)], -1, 4)
-    c.hold(cab, ft, 'rolls out to the back on two rails')
+    for x in (4802, 4907):
+        q = c.add('Cabinet foot side', g, box(x, x + 3, 2190, 2898, 3, 80), 'sheet', ST)
+        c.hold(q, ft, 'welded')
+        c.hold(cab, q, 'rolls out to the back on two rails')
+    for y in (2190, 2895):
+        e = c.add('Cabinet foot end', g, box(4805, 4907, y, y + 3, 3, 80), 'sheet', ST)
+        c.hold(e, q, 'welded')
     c.hold(ft, 'floor', 'four anchors M8')
     # housing: closes the cell against the line. In the back it has a hatch for pallets, one for chips and one for the cabinet
     for n, s in (
@@ -1188,8 +1191,10 @@ def build():
     store(c, bed, beam)
     supply(c, bed)
     # into the foot of the cabinet. There the cables make a loop, so that the cabinet can roll out, and go on to the machine at its other side
-    cable_entry(c, 'Housing left', Place((4797, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot', -9, -4)])
-    c.names['Cabinet foot']['cut'].append(box(4906, 4911, 2565, 2635, 20, 81))
+    cable_entry(
+        c, 'Housing left', Place((4797, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot side', -9, -4)]
+    )
+    c.names['Cabinet foot side 2']['cut'].append(box(4906, 4911, 2565, 2635, 20, 81))
     return c
 
 

@@ -73,7 +73,7 @@ Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws 
 Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
 Mill,Suction drive,Suction motor plate,marked,thread,4,M3,,,,,a film of paste all over the plate of the drive when it is taken off once
 Mill,Post foot*,floor,holes,anchor,2,M8,,,,,"the rails stand upright within 0.1 over 600 mm, and parallel to each other"
-Mill,Chip rack,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
+Mill,Chip rack foot,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
 Mill,Cabinet foot,floor,holes,anchor,4,M8,,,,,the cabinet rolls out and in without a push at its end
 Mill,Suction case,Suction inlet,holes,rivet,6,,,,,,
 Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,

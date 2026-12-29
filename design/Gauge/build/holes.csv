@@ -1294,19 +1294,19 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1293,220,Housing front,88,make,1318,0,158.67,+y,3.3,2,no,bore,,,,,Rivets front 2
 1294,220,Housing front,88,make,1318,0,277.33,+y,3.3,2,no,bore,,,,,Rivets front 2
 1295,220,Housing front,88,make,1318,0,396,+y,3.3,2,no,bore,,,,,Rivets front 2
-1296,220,Housing front,88,make,44,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1297,220,Housing front,88,make,169,10,0,+z,4.5,1.5,no,bore,,,,,
-1298,220,Housing front,88,make,250.67,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1299,220,Housing front,88,make,374,10,0,+z,4.5,1.5,no,bore,,,,,
-1300,220,Housing front,88,make,457.33,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1301,220,Housing front,88,make,614,10,0,+z,4.5,1.5,no,bore,,,,,
-1302,220,Housing front,88,make,664,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1303,220,Housing front,88,make,860,10,0,+z,4.5,1.5,no,bore,,,,,
-1304,220,Housing front,88,make,870.67,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1305,220,Housing front,88,make,1077.33,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
-1306,220,Housing front,88,make,1108,10,0,+z,4.5,1.5,no,bore,,,,,
-1307,220,Housing front,88,make,1264,10,0,+z,4.5,1.5,no,bore,,,,,
-1308,220,Housing front,88,make,1284,10,434.5,+z,3.3,1.5,no,bore,,,,,Rivets roof 4
+1296,220,Housing front,88,make,44,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1297,220,Housing front,88,make,169,10,0,+z,4.5,2,no,bore,,,,,
+1298,220,Housing front,88,make,250.67,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1299,220,Housing front,88,make,374,10,0,+z,4.5,2,no,bore,,,,,
+1300,220,Housing front,88,make,457.33,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1301,220,Housing front,88,make,614,10,0,+z,4.5,2,no,bore,,,,,
+1302,220,Housing front,88,make,664,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1303,220,Housing front,88,make,860,10,0,+z,4.5,2,no,bore,,,,,
+1304,220,Housing front,88,make,870.67,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1305,220,Housing front,88,make,1077.33,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
+1306,220,Housing front,88,make,1108,10,0,+z,4.5,2,no,bore,,,,,
+1307,220,Housing front,88,make,1264,10,0,+z,4.5,2,no,bore,,,,,
+1308,220,Housing front,88,make,1284,10,434,+z,3.3,2,no,bore,,,,,Rivets roof 4
 1309,221,Lock bar,89,make,12,0,9.5,+y,5,6,yes,bore,M5,6,,,Lock bar knob
 1310,221,Lock bar,89,make,26,0,4.8,+y,6.5,3,no,counterbore,,,,421,Key arm
 1311,221,Lock bar,89,make,26,3,4.8,+y,3.4,3,yes,clearance,,,,421,Key arm

@@ -218,7 +218,7 @@ no,name,group,make,material,size,kg,usd,note
 217,Housing right,base,sheet,EN AW-5754,29.5x798x436,1.5235,,
 218,Housing back,base,sheet,EN AW-5754,1324.5x15.5x436,2.3885,,
 219,Housing roof,base,sheet,EN AW-5754,1327.5x799.5x1.5,4.2507,,
-220,Housing front,base,sheet,EN AW-5754,1327.5x16x436,1.2062,,
+220,Housing front,base,sheet,EN AW-5754,1327.5x16x436,1.254,,
 221,Lock bar,base,sheet,S275,1086.5x6x37.5,1.1528,,"cut from one sheet of 6 mm, then the back of its hooks is milled"
 222,Lock bar pin,base,turn,S275,14x13x14,0.012,,
 223,Lock bar pin 2,base,turn,S275,14x13x14,0.012,,
@@ -321,7 +321,7 @@ no,name,group,make,material,size,kg,usd,note
 320,Rivets back 2,base,buy,blind rivet 3.2x6,6.4x7x362.4,0.0032,0.12,4 pieces
 321,Rivets front 2,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
 322,Rivets roof 3,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
-323,Rivets roof 4,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
+323,Rivets roof 4,base,buy,blind rivet 3.2x6,1246.4x6.4x7.5,0.0056,0.21,7 pieces
 324,Cable bar,base,bar,EN AW-6082,68x20x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
 325,Cable bar 2,base,bar,EN AW-6082,68x20x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
 326,Cable foam,base,buy,foam strip 25x20,60x20x25,0.004,0.6,

@@ -1427,11 +1427,11 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 610,Riser 2,cut,rod,5376,5,904,5376,8,904,5,0
 610,Riser 2,cut,rod,5400,5,904,5400,8,904,5,0
 610,Riser 2,cut,rod,5424,5,904,5424,8,904,5,0
-611,Back channel,add,box,4660,42,1010,5885,58,1205,0,0
-611,Back channel,cut,box,4659,43,1011,5886,57,1204,0,0
+611,Back channel,add,box,4660,42,1010,5880,58,1205,0,0
+611,Back channel,cut,box,4659,43,1011,5881,57,1204,0,0
 611,Back channel,cut,box,5025,41,1020,5193,44,1100,0,0
 611,Back channel,cut,box,5350,41,1020,5438,44,1100,0,0
-611,Back channel,cut,box,4665,56,1190,5880,59,1206,0,0
+611,Back channel,cut,box,4665,56,1190,5875,59,1206,0,0
 612,Smoke duct,add,box,4800,6,454,4900,36,1262,0,0
 612,Smoke duct,add,box,4800,36,1208,4852,105,1262,0,0
 612,Smoke duct,add,box,4800,36,454,4900,92,508,0,0

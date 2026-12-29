@@ -131,11 +131,12 @@ Tail belt,Tail pulley,runs on it
 Tail belt 2,Tail pulley,runs on it
 Tail belt 2,Belt clamp,clamped in the slot
 Coolant tank,Tray,"stands on it, comes out to the aisle when the front is off"
+Filter bracket,Filter foot,welded
 Filter stud,Tray,"pressed in from below, its head flush and sealed"
 Filter nut,Filter stud,"thread M6, with a washer"
 Filter stud 2,Tray,"pressed in from below, its head flush and sealed"
 Filter nut 2,Filter stud 2,"thread M6, with a washer"
-Filter bracket,Tray,"stands on it, its two studs pull it down"
+Filter foot,Tray,"stands on it, its two studs pull it down"
 Pump head,Tray,on rubber
 Radiator,Tray,on rubber
 Pump motor,Pump head,four M3
@@ -163,12 +164,15 @@ Front nut 10,Housing roof,squeezed into its hole of 6 mm
 Front nut 11,Housing roof,squeezed into its hole of 6 mm
 Housing front,Tray,stands inside its rim
 Hatch lock plate,Housing front,welded
+Hatch lock shelf,Hatch lock plate,welded
 Hatch lock key pin,Hatch key bar,pressed in
 Hatch lock key pin 2,Hatch key bar,pressed in
 Hatch lock plate 2,Housing front,welded
+Hatch lock shelf 2,Hatch lock plate 2,welded
 Hatch lock key pin 3,Hatch key bar 2,pressed in
 Hatch lock key pin 4,Hatch key bar 2,pressed in
 Hatch lock plate 3,Housing front,welded
+Hatch lock shelf 3,Hatch lock plate 3,welded
 Hatch lock key pin 5,Hatch key bar 3,pressed in
 Hatch lock key pin 6,Hatch key bar 3,pressed in
 Rivets tray,Housing left,closed in its holes

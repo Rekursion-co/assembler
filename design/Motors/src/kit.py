@@ -137,23 +137,28 @@ class Place:
         return ('rod', *lo, *hi, r, inner)
 
 
-def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar):
+def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar, shelf=None):
     """Lock of a hatch that swings, with its key. The price of the lock stands with the hatch.
 
     place: u along the lock from its cable end to its head, v out of its mouth towards the key, w away from its plate. far: v of the face that carries
     the key. bar: (name, shapes, long) of the part that takes the threads of the key. hatch: the part between key and bar, or nothing.
+    shelf: shapes of a plate of its own, 0.5 mm under the lock, welded to the first one. Then loose spacers lie between lock and shelf: cheaper than an angle cut out of a block.
     A hatch turns, so it needs the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more. The maker's drawing of the ACR-1 has not been
     seen: its body here is the room that it may take."""
     b, r, key, high = place.box, place.rod, 183.7, 26.5
     body = [b(0, 161.6, -21, 21, 9, 44), b(14, 134, -21, 21, 0, 9), b(161.6, 192, -15, 15, 10.6, 44)]
     mouth = b(key - 3.4, key + 3.4, -14, 16, high - 5.2, high + 5.2)
     lock = c.add(name, group, body, 'buy', 'guard lock body', cut=[mouth], kg=0.484, note='SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it')  # fmt: skip
-    pads = [b(u - 5, u + 5, -21, 21, -0.1, 9) for u in (5.4, 149.4)]
-    q = c.add(f'{name} plate', group, [*pads, *plate], 'mill', material, note='one piece or welded from three')
+    pads = [b(u - 5, u + 5, -21, 21, -0.5 if shelf else -0.1, 9) for u in (5.4, 149.4)]
+    q = c.add(f'{name} plate', group, plate if shelf else [*pads, *plate], 'sheet' if shelf else 'mill', material, note='' if shelf else 'one piece or welded from three')  # fmt: skip
     c.hold(q, wall, 'welded')
-    for u in (5.4, 149.4):
+    if shelf:
+        s = c.add(f'{name} shelf', group, shelf, 'sheet', material)
+        c.hold(s, q, 'welded')
+    for u, pad in zip((5.4, 149.4), pads):
+        under = [c.add(f'{name} spacer', group, pad, 'mill', material), s] if shelf else [q]
         for v in (-15, 15):
-            c.screw('M5', 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, q])
+            c.screw('M5', 55 if shelf else 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, *under])
     title, shapes, long = bar
     pins = [high - 8.5, high + 8.5]
     holes = [r('v', key, w, 1.5, far - 7, far + (11.1 if hatch else 5.1)) for w in pins]

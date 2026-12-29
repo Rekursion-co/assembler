@@ -856,7 +856,7 @@ def seat(t, p):
     return ''
 
 
-def maker(t, p, r, a, flat):
+def maker(t, p, r, a, flat, page):
     """Is the first maker on the line one who can do it?"""
     first, bad = r['first_line'], []
     fits_ = lambda size, k: all(x <= y for x, y in zip(sorted(size), sorted(SHOP[k].values())))
@@ -868,11 +868,19 @@ def maker(t, p, r, a, flat):
     if 'lathe' in first or 'turning' in first:
         d = a[0] if r['form'] == 'round' else max(a)
         on = seat(t, p)
-        ground = bool(on) or d > s['over_bed'] or r['form'] == 'round' and a[1] > s['between'] and d > s['bore']
-        if ground and 'grinding' not in first:
-            bad.append(f'not for the bench lathe: {on or "it is too large"}')
-        if 'grinding' in first and not ground:
-            bad.append('the bench lathe can make it')
+        big = d > s['over_bed'] or r['form'] == 'round' and a[1] > s['between'] and d > s['bore']
+        if big == ('bench lathe' in first):
+            bad.append('it is too large for the bench lathe' if big else 'the bench lathe can turn it')
+        if bool(on) != ('grinding' in first):
+            bad.append(
+                f'{on} needs a ground seat'
+                if on
+                else 'no bearing of a fast spindle sits on it, nothing has to be ground'
+            )
+        if on and page and not re.search(r'Ground outside.*(bore|outside|face)', page.said):
+            bad.append('its drawing does not say what is ground')
+        if on and not re.search(r'round bar Ø[\d.]+ x [\d.]+', r['cut']):
+            bad.append('the list does not say what the dealer delivers')
     if r['form'] == 'sheet' and not r['first_line'].startswith('timber'):
         folds = re.search(r'folds? of ([\d, ]+)', r['cut'])
         if not flat and not folds and 'bent round' not in r['cut']:
@@ -930,14 +938,14 @@ def cuts(t, F, S):
                 say(f'sheet {a} is smaller than the part')
             rho = weight(p.material) * 1e-6
             most = 1.03 * math.prod(a) * rho if flat else 1.6 * (done + openings(p, thick) * rho)
-            if buy > most * n:
+            if buy > most * n and buy > 0.02:  # a few grams of strip are not worth a second piece
                 say(f'{buy} kg to buy for {done * n:.4g} kg of parts, {most * n:.4g} would do')
             page = next((s for s in S if s.number == int(r['page'])), None)
             if page and f'sheet {a[0]:g} mm' not in page.said:
                 say(f'its drawing does not say that the sheet has {a[0]:g} mm')
             if page and not flat and not re.search(r'Cut from sheet of .*(fold|bent round)', page.said):
                 say('its drawing does not name the folds')
-        for x in maker(t, p, r, a, flat):
+        for x in maker(t, p, r, a, flat, next((s for s in S if s.number == int(r['page'])), None)):
             say(x)
         if not r['first_line'] or re.search(r'cell|H-|N\d\d', r['first_line']):
             say('the first line cannot make its own parts')
@@ -2047,8 +2055,8 @@ def list_faults(t, F):
         'cut_list.csv', lambda r: float(r['buy_kg']) > 0.05, buy_kg=lambda r: f"{0.97 * float(r['finished_kg']):.4g}"
     )
     has = lambda f: any(f(r) for r in F['cut_list.csv'])
-    folded = lambda r: r['form'] == 'sheet' and 'fold' in r['cut'] and 'bent' not in r['cut']
-    sheet_ = folded if has(folded) else lambda r: r['form'] == 'sheet'
+    folded = lambda r: r['form'] == 'sheet' and 'fold' in r['cut'] and 'bent' not in r['cut'] and float(r['buy_kg']) > 0.05  # fmt: skip
+    sheet_ = folded if has(folded) else lambda r: r['form'] == 'sheet' and float(r['buy_kg']) > 0.05
     times = lambda k, x: lambda r: f'{x * float(r[k]):.4g}'
     yield 'a sheet as thick as a whole box', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm='30', buy_kg=times('buy_kg', 20))  # fmt: skip
     yield 'a sheet half a millimetre too thick', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm=more('thickness_or_diameter_mm', 0.5))  # fmt: skip
@@ -2060,10 +2068,13 @@ def list_faults(t, F):
         ('a fold sent away for nothing', 'hand folder', 'sheet metal shop: cut and folded'),
         ('a print larger than the printer', 'larger than the printer', 'printer of the workshop'),
         ('a small print sent away', 'printer of the workshop', 'workshop outside: 3D printing, larger than the printer of the workshop'),
-        ('the seat of a spindle bearing from the bench lathe', 'turning and grinding', 'bench lathe of the workshop'),
-        ('a simple round part sent to the grinder', 'bench lathe', 'workshop outside: turning and grinding'),
+        ('the seat of a spindle bearing left as it comes from the bench lathe', 'grinding', 'bench lathe of the workshop'),
+        ('a simple round part sent to the grinder', 'bench lathe', 'bench lathe of the workshop, workshop outside: grinding'),
+        ('a round part turned outside for nothing', 'bench lathe', 'workshop outside: turning, larger than the bench lathe'),
     ):  # fmt: skip
-        ok = lambda r, words=words: words in r['first_line'] and ('larger' in words or 'larger' not in r['first_line'])
+        ok = lambda r, words=words: words in r['first_line'] and all(
+            w in words or w not in r['first_line'] for w in ('larger', 'grinding')
+        )
         if has(ok):
             yield what, 'cuts', put('cut_list.csv', ok, first_line=wrong)
     yield 'a part missing in the cut list', 'cuts', drop('cut_list.csv', lambda r: True)

@@ -19,6 +19,7 @@ WASTE = (
     1.05,
 )  # walls stay on one sheet as long as it is no larger than this times all of them. The next one counts if too much is cut away
 MUCH = 1.5  # the sheets to cut may be this much larger than the walls with their openings
+SMALL = 4000  # mm2, a blank up to this size may waste as much as it likes: nobody welds two scraps
 LIP = 4  # mm, a fold may stand this far inside the edge of its wall in the shapes. The workshop folds it at the edge
 EDGE = 1.7  # mm, a hem: an edge folded back on its own sheet lies this near to it
 O = [(1, 2), (0, 2), (0, 1)]
@@ -291,7 +292,11 @@ def flat(plates, edges, t, X, waste):
         both = box(P + Q)[0]
         spot.update({i: old[i] for i in Q})
         # no folder closes a tube: after two folds the sheet hits its beam
-        if clash or max(round_) - min(round_) > 2 or both > max(alone + box(Q)[0], waste * sum(net[i] for i in P + Q)):
+        if (
+            clash
+            or max(round_) - min(round_) > 2
+            or both > max(alone + box(Q)[0], waste * sum(net[i] for i in P + Q), SMALL)
+        ):
             seams.append(long_)
             continue
         spot.update(spot_new)

@@ -682,7 +682,7 @@ def cut(c):
         lips = [
             box(*lip, 608.5, 612, u, v) for u, v in (((1012, 1106), (1160, 1342)) if x0 > 4700 else ((1012, 1342),))
         ]
-        g = c.add('Door guide', 'base', [box(x0, x1, 604, 612, 990, 1342), *lips], 'print', 'POM-C', note='black. Its lip reaches 4 mm over the leaf' + (', with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch' if len(lips) > 1 else ''))  # fmt: skip
+        g = c.add('Door guide', 'base', [box(x0, x1, 604, 612, 990, 1342), *lips], 'mill', 'POM-C', note='black. Its lip reaches 4 mm over the leaf' + (', with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch' if len(lips) > 1 else ''))  # fmt: skip
         for z in (1000, 1050, 1100, 1165, 1245, 1325):
             c.screw('M3', 16, (px_, 612, z), (0, -1, 0), [g, w9, q])
     c.hold(leaf, g, 'slides in the guide')
@@ -2273,14 +2273,14 @@ def floor(c):
     ch = c.add(
         'Back channel',
         'base',
-        box(4660, 5885, 42, 58, 1010, 1205),
+        box(4660, 5880, 42, 58, 1010, 1205),  # 1,220 mm: the longest fold of the workshop
         'sheet',
         sheet,
         cut=[
-            box(4659, 5886, 43, 57, 1011, 1204),
+            box(4659, 5881, 43, 57, 1011, 1204),
             box(5025, 5193, 41, 44, 1020, 1100),
             box(5350, 5438, 41, 44, 1020, 1100),
-            box(4665, 5880, 56, 59, 1190, 1206),
+            box(4665, 5875, 56, 59, 1190, 1206),
         ],
         note='cables run to the stations behind them and come out at the upper edge',
     )

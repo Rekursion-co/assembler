@@ -610,7 +610,9 @@ def supply(c, tray):
     # A person unscrews its bowl downwards and takes it out to the aisle with the cartridge in it
     xf, yf = 5826.5, 776  # in the middle between two webs of the shelf, which leave 139 mm
     f = c.buy('Coolant filter', g, [rod('z', xf, yf, 65, 1512, 1812), box(xf - 40, xf + 40, 705, 740, 1772, 1802)], 'coolant filter', note='housing of 10 inch with a cartridge of 20 um')  # fmt: skip
-    q = c.add('Filter bracket', g, [box(xf - 60, xf + 60, 697, 705, 1386, 1806), box(xf - 60, xf + 60, 705, 745, 1386, 1394)], 'mill', AL, note='angle 40 x 120 x 8 with a long leg, bent or welded')  # fmt: skip
+    back = c.add('Filter bracket', g, box(xf - 60, xf + 60, 697, 705, 1386, 1806), 'sheet', AL)
+    q = c.add('Filter foot', g, box(xf - 60, xf + 60, 705, 745, 1386, 1394), 'sheet', AL)
+    c.hold(back, q, 'welded')
     for x in (xf - 40, xf + 40):
         i = c.buy('Filter stud', g, rod('z', x, 725, 3, 1384, 1402), 'clinch stud M6x16')
         c.names[tray]['cut'].append(rod('z', x, 725, 3, 1383, 1387))
@@ -620,7 +622,7 @@ def supply(c, tray):
     c.through(q, 'M6', 'z', [(xf - 40, 725), (xf + 40, 725)], 1385, 1395)
     c.hold(q, tray, 'stands on it, its two studs pull it down')
     for x in (xf - 25, xf + 25):
-        c.screw('M6', 20, (x, 697, 1787), (0, 1, 0), [q, f], sink=0)
+        c.screw('M6', 20, (x, 697, 1787), (0, 1, 0), [back, f], sink=0)
     r = c.buy('Radiator', g, box(5600, 5720, 690, 718, 1390, 1510), 'radiator 120 mm')
     v = c.buy('Radiator fan', g, [rod('y', 5660, 1450, 54, 722, 734), rod('y', 5660, 1450, 18, 734, 761)], 'M36F')
     for q in (p, r):
@@ -681,7 +683,7 @@ def supply(c, tray):
                     c.screw('M3', 12, (u, 864.5, 1794.5), (0, -1, 0), [s, d, o])
                 # The rest passes above 1546 and leaves no room there. So the lock lies in the lower edge of the opening, over the tank
                 k = Place((x + 213, 820, 1460), '-x', '+y', '+z')
-                leg = [box(x + 58, x + 213, 799, 856, 1452, 1460.1), box(x + 58, x + 213, 852, 856, 1449, 1453), box(x + 58, x + 213, 852, 859.5, 1400, 1449.5)]  # fmt: skip
+                leg = box(x + 58, x + 213, 851.5, 859.5, 1400, 1449.5)
                 hatch_lock(
                     c,
                     'Hatch lock',
@@ -694,6 +696,7 @@ def supply(c, tray):
                     g,
                     37.5,
                     ('Hatch key bar', k.box(173.7, 193.7, 42.5, 52.5, 6.5, 46.5), 20),
+                    shelf=box(x + 58, x + 213, 799, 856, 1449.5, 1459.5),
                 )
             # The heads lie inside: outside stand the cabinet, the posts and the wall of the hall
             c.rivets('Rivets tray', g, 'Housing left', tray, 'x', [(y, 1436) for y in (52, 775, 830)], 4448, -1, 4)

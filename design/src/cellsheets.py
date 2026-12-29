@@ -338,6 +338,8 @@ def describe(cell, Q, F, fix):
         text.append('Without screws: ' + '; '.join(ties) + '.')
     if p.make == 'sheet' and not p.bought and (how := mk.folded(p, u := unfold(p))):
         text.append(f"Cut from sheet of {N(u.t)} mm, {how}. The flat sizes still have to be corrected for the bend radius. All other sizes here are outside sizes, inner radius {N(u.t)} to {N(2 * u.t)}. Holes nearer than {N(4 * u.t)} to a fold are drilled after folding.")  # fmt: skip
+    if how := mk.ground(cell, p):
+        text.append(f"Ground outside, all in one clamping where the shape allows it: {', '.join(how)}. The lathe leaves {mk.LEFT} mm there, on the diameter and on each face. Places as in the table of this sheet.")  # fmt: skip
     own = fix.text(p)
     text += [t[:1].upper() + t[1:].rstrip('.') + '.' for t in own]
     for q in Q[1:]:
@@ -478,7 +480,7 @@ def cut_list(cell, G, page, kg):
             form, work = 'sheet', 'cut to size' if u.flat else 'flat size, to be corrected for the bend radius. ' + mk.folded(p, u)  # fmt: skip
             buy = t * (u.area() + t * sum(u.seams) + mk.LAP * mk.closed(u, p.material)[2]) * dens
             tied = any(re.search('weld(?!ed nut)', how) for by, how, _ in cell.ties[p.name])
-            first = 'timber dealer, sawn to size' if fam == 'wood' else mk.sheet(p, u, bool(p.holes or p.bores or p.pockets or p.cut), tied)  # fmt: skip
+            first = 'timber dealer, sawn to size' if fam == 'wood' else mk.sheet(p, u, bool(p.holes or p.bores or p.pockets or p.cut or u.flat and len(p.add) > 1), tied)  # fmt: skip
             later = (
                 'H-Form-press folds it, cut outside'
                 if w <= min(LIMIT['folder']) and ln <= max(LIMIT['folder']) and t <= 1.01
@@ -525,6 +527,10 @@ def cut_list(cell, G, page, kg):
                 work += ', then milled round' if over else ', then turned'
                 first = later = mk.mill((t, w, ln)) if over else mk.lathe(cell, p, 2 * big, t)
         more = p.stock
+        if mk.GRIND in first:
+            work = (
+                f'the dealer delivers a round bar Ø{N(t)} x {N(ln)}. Turned, with {mk.LEFT} mm left on what is ground'
+            )
         if any(re.search('weld(?!ed nut)', how) for by, how, _ in cell.ties[p.name]):
             more = '; '.join(
                 dict.fromkeys(f'{by}: {how}' for by, how, down in cell.ties[p.name] if re.search('weld(?!ed nut)', how))

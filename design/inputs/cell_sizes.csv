@@ -41,3 +41,6 @@ Mill/pallet,Front stop,,"The same steel as the bars. Break the edges by 0.2, tho
 Mill/pallet,Jaw*,,"Flat bar 12 x 4, cut to 11.6 long. The hole has a flat floor: use an end mill that cuts over its middle. Break the edges by 0.3"
 Mill/pallet,Clamp screw*,,"Set screw with a long pin, ISO 4028 M6 x 12 - 45H, hexagon 3. Drawn are its thread and its pin, not the hexagon"
 Mill/pallet,Board,,The size is an example: cut each board 4 mm shorter and 5 mm narrower than its blank. All boards of one row from the same sheet
+Mill,Spindle,bearing seats ground in one clamping,"The bore of Ø69 from z 131 to 160, where the back plate sits, is ground in the same clamping as the bore of Ø62"
+Mill,Spindle back plate,,"The outside of Ø69 is ground in the same clamping as the bore of Ø35"
+Lathe,Grinding spindle,bearing seats ground on the cell itself later,"The bore of Ø62 from x 102 to 123, where the rear plate sits, is ground in the same clamping as the bore of Ø42. For the first line a shop does it"

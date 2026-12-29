@@ -182,8 +182,8 @@ no,name,group,make,material,size,kg,usd,note
 181,Cable gland,base,print,POM-C,12x23x156,0.0549,,"black, two halves with 12 holes in their seam, the first one with 6 more. One cable in each, foam rubber round it"
 182,Cable gland 2,base,print,POM-C,12x23x156,0.0571,,"black, two halves with 12 holes in their seam, the first one with 6 more. One cable in each, foam rubber round it"
 183,Door leaf,door,sheet,EN AW-5754,256x3.1x164,0.1701,,slides up in front of the frame. Its folded upper edge closes the gap for the light. Matt black paint
-184,Door guide,base,print,POM-C,10x8x352,0.0303,,black. Its lip reaches 4 mm over the leaf
-185,Door guide 2,base,print,POM-C,10x8x352,0.0293,,"black. Its lip reaches 4 mm over the leaf, with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch"
+184,Door guide,base,mill,POM-C,10x8x352,0.0303,,black. Its lip reaches 4 mm over the leaf
+185,Door guide 2,base,mill,POM-C,10x8x352,0.0293,,"black. Its lip reaches 4 mm over the leaf, with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch"
 186,Door sill,base,mill,EN AW-6082,256x7x15,0.0539,,"matt black paint. The leaf ends in its groove, so no light comes out below"
 187,Door motor,base,buy,M20,39x19.8x19.8,0.03,18.6,lifts the leaf with a cord on its drum
 188,Door drum,base,turn,EN AW-6082,9x12x12,0.0012,,"takes seven turns of a braided cord of 0.5 mm in one layer, so one turn lifts 25.1 mm. The cord is knotted through a hole of 0.8 mm in the rim"
@@ -609,7 +609,7 @@ no,name,group,make,material,size,kg,usd,note
 608,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
 609,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
 610,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-611,Back channel,base,sheet,EN AW-5754,1225x16x195,1.1605,,cables run to the stations behind them and come out at the upper edge
+611,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge
 612,Smoke duct,base,sheet,EN AW-5754,100x99x808,0.6092,,"flat duct behind the shelf, 27 cm2. Rubber plugs close the three holes of 10 mm for the key"
 613,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
 614,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box

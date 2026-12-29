@@ -8,7 +8,7 @@ G006,3,held but not touching,Fan + Filter box,1,"""printed shroud"", but 2 mm of
 G007,3,held but not touching,Hose + Filter box,1,"""plugged in"", but 140 mm of air lie between the two",Move them together or name the part that really holds it,
 G008,3,held but not touching,Turner belt + Turner pulley,1,"""runs on it"", but 7.9 mm of air lie between the two",Move them together or name the part that really holds it,
 G009,3,held but not touching,Turner belt 2 + Turner pulley,1,"""runs on it"", but 7.9 mm of air lie between the two",Move them together or name the part that really holds it,
-G010,3,mass on the list is wrong,Housing front,1,"parts.csv says 1.21 kg, the shape without its holes has 1.88 kg",Let the list take the mass from the shape,
+G010,3,mass on the list is wrong,Housing front,1,"parts.csv says 1.25 kg, the shape without its holes has 1.93 kg",Let the list take the mass from the shape,
 G011,3,mass on the list is wrong,Key arm,1,"parts.csv says 0.325 kg, the shape without its holes has 0.284 kg",Let the list take the mass from the shape,
 G012,3,mass on the list is wrong,X bearing block,1,"parts.csv says 0.062 kg, the shape without its holes has 0.0821 kg",Let the list take the mass from the shape,
 G013,3,no straight way in,Brush motor,1,"cannot move in along x, y or z: Brush stand in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

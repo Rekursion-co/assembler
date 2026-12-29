@@ -15,7 +15,9 @@ for r in cp.rd('inputs/cell_makers.csv'):
 MILL, LATHE, PRINTER, FOLDER = ('used mill of the workshop', 'bench lathe of the workshop', 'printer of the workshop', 'hand folder of the workshop')  # fmt: skip
 WELDER = 'welder of the workshop'
 SHEET_SHOP = 'sheet metal shop: cut and folded'
-GRIND = 'workshop outside: turning and grinding'
+TURN = 'workshop outside: turning, larger than the bench lathe'
+GRIND = 'workshop outside: grinding'
+LEFT = 0.3  # mm of metal that the lathe leaves on a surface that is ground
 PRINT = 'workshop outside: 3D printing, larger than the printer of the workshop'
 SEAM = 20  # mm, a shorter corner may stay open
 LAP = 10  # mm, one wall goes this far over the other where a corner is riveted
@@ -34,29 +36,65 @@ def printer(size):
     return PRINTER if inside(size, SHOP[PRINTER].values()) else PRINT
 
 
-def precise(cell, p):
-    """The bought bearings of a fast spindle that sit on this part or in it: hybrid ones, and those of a class such as P5."""
+def seats(cell, p):
+    """Surfaces of this part under the bought bearings that sit on it or in it: [(bearing, kind, axis, from, to, diameter)]. A face has one place."""
     out = []
     for b in cell.parts:
-        if not (b.bought and re.match(r'bearing \d+ (hybrid|P\d)', b.material)):
+        if not (b.bought and b.material.startswith('bearing ')):
             continue
         q = next(q for q in b.add if q.rod)
         o = [v for v in range(3) if v != q.k]
         at = lambda r, along: np.array([q.c + r * (np.cos(a) * np.eye(3)[o[0]] + np.sin(a) * np.eye(3)[o[1]]) + along * np.eye(3)[q.k] for a in np.arange(0.2, 6.4, 0.5)])  # fmt: skip
-        half, gap = q.long / 2, 0.15
-        rings = ((q.r + q.inner) / 2 + v * (q.r - q.inner) * 0.42 for v in (-1, 1))
-        spots = [at(q.r + gap, 0), at(max(q.inner - gap, 0.1), 0)] + [at(r, w * (half + gap)) for r in rings for w in (-1, 1)]  # fmt: skip
-        if any(p.has(P).mean() > 0.6 for P in spots):
-            out.append(b.name)
+        metal = lambda r, along: p.has(at(r, along)).mean() > 0.6
+        mid, half, gap = q.c[q.k] - p.org[q.k], q.long / 2, 0.15
+        if metal(q.r + gap, 0):  # its own radius: the bearing is drawn a little smaller
+            r = [c.r for c in p.cut if c.rod] + [c.inner for c in p.add if c.rod]
+            out.append((b, 'bore', q.k, mid - half, mid + half, 2 * min(r + [q.r], key=lambda v: (abs(v - q.r) or 1))))
+        if metal(max(q.inner - gap, 0.1), 0):
+            out.append((b, 'outside', q.k, mid - half, mid + half, 2 * q.inner))
+        for w in (-1, 1):
+            for far in np.arange(0, 1.2, 0.05):  # a shoulder may stand up to 1 mm away, a thin ring lies between
+                if any(metal((q.r + q.inner) / 2 + v * (q.r - q.inner) * 0.42, w * (half + far + 0.05)) for v in (-1, 1)):  # fmt: skip
+                    out.append((b, 'face', q.k, *[mid + w * (half + far)] * 2, 0))
+                    break
+    return out
+
+
+def ground(cell, p):
+    """Words for the surfaces that are ground. Where a bearing of a fast spindle sits, hybrid or of a class such as P5, all seats of the part are ground
+    in one clamping, or they do not run true to each other."""
+    rods = [q for q in p.add if q.rod]
+    if (
+        p.bought
+        or p.make == 'sheet'
+        or not p.material.startswith(('C45', 'S275'))
+        or len(rods) < len(p.add)
+        or len({q.k for q in rods}) > 1
+    ):
+        return []  # only steel that the lathe turns
+    L = seats(cell, p)
+    if not any(re.match(r'bearing \d+ (hybrid|P\d)', b.material) for b, *_ in L):
+        return []
+    rows = {}
+    for _, kind, k, a, b, d in L:
+        rows.setdefault((kind, k, round(d, 2)), []).append((a, b))
+    out = []
+    for (kind, k, d), R in sorted(rows.items()):
+        R = [min(R)[0], max(b for _, b in R)] if kind != 'face' else sorted({round(a, 1) for a, _ in R})
+        size = [cp.N(round(v, 1)) for v in R]
+        if kind == 'face':
+            out.append(f'the face{"s" * (len(size) > 1)} under a bearing at {"xyz"[k]} ' + ' and '.join(size))
+        else:
+            out.append(f'the {kind} Ø{cp.N(round(d, 1))} from {"xyz"[k]} {size[0]} to {size[1]}')
     return out
 
 
 def lathe(cell, p, dia, long_):
     s = SHOP[LATHE]
+    if dia > s['over_bed'] or long_ > s['between'] and dia > s['bore']:
+        return TURN
     fine = [h.fit for h in p.bores + p.pins if (m := re.match(r'[A-Za-z]+(\d+)$', h.fit or '')) and int(m[1]) < s['grade']]  # fmt: skip
-    if fine or dia > s['over_bed'] or long_ > s['between'] and dia > s['bore'] or precise(cell, p):
-        return GRIND
-    return LATHE
+    return f'{LATHE}, {GRIND}' if fine or ground(cell, p) else LATHE
 
 
 def heavy(sheet, material):

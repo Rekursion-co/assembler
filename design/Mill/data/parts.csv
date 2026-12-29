@@ -246,84 +246,90 @@ no,name,group,make,material,size,kg,usd,note
 245,Blow air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
 246,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
 247,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, on two rails, comes out through its own hatch"
-248,Chip rack,base,sheet,S275,242x294x750,11.7601,,
-249,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
-250,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,falls shut when the air stops
-251,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,
-252,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide
-253,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid
-254,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
-255,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
-256,Suction case,base,sheet,S275,234x234x180,2.5485,,
-257,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-258,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-259,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-260,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-261,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
-262,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
-263,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-264,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
-265,Suction inlet,base,print,PETG,231x24x176,0.1571,,
-266,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-267,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-268,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
-269,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
-270,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-271,Suction washer,base,turn,S275,22x2x22,0.006,,
-272,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-273,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
-274,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-275,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,"cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out"
-276,Cabinet foot,base,sheet,S275,108x708x80,4.7384,,"sheet 3 mm, folded up on four sides"
-277,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
-278,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
-279,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
-280,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
-281,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
-282,Housing back left,base,sheet,S275,552x3x787,4.1706,,"ends 3 mm over the floor, a rubber edge closes the rest"
-283,Housing back right,base,sheet,S275,36x3x787,0.6672,,"ends 3 mm over the floor, a rubber edge closes the rest"
-284,Housing back low,base,sheet,S275,512x3x267,3.2194,,"ends 3 mm over the floor, a rubber edge closes the rest"
-285,Housing back high,base,sheet,S275,512x3x360,4.3407,,
-286,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
-287,Hinge bar,base,bar,EN AW-6082,120x7x11.5,0.0261,,
-288,Hatch hinge,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
-289,Hatch hinge leaf,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
-290,Hinge nut,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-291,Hinge nut 2,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-292,Hinge nut 3,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-293,Hinge bar 2,base,bar,EN AW-6082,120x7x11.5,0.0261,,
-294,Hatch hinge 2,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
-295,Hatch hinge leaf 2,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
-296,Hinge nut 4,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-297,Hinge nut 5,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-298,Hinge nut 6,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-299,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-300,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
-301,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
-302,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-303,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-304,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-305,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
-306,Pivot block,base,mill,EN AW-6082,32x19x14,0.0222,,
-307,Pivot ear,base,mill,EN AW-6082,32x12x31,0.0304,,
-308,Pivot pin,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
-309,Pivot block 2,base,mill,EN AW-6082,32x19x14,0.0222,,
-310,Pivot ear 2,base,mill,EN AW-6082,32x12x31,0.0304,,
-311,Pivot pin 2,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
-312,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-313,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
-314,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
-315,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-316,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-317,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-318,Cabinet door,base,sheet,S275,114x2x735,1.3155,,
-319,Door tongue,base,sheet,S275,20x6x40,0.0105,,
-320,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
-321,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-322,Door tongue 2,base,sheet,S275,20x6x40,0.0105,,
-323,Rivets door 2,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
-324,Door nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-325,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-326,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-327,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-328,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+248,Chip rack,base,sheet,S275,242x6x750,8.4952,,
+249,Chip rack foot,base,sheet,S275,242x50x6,0.5699,,
+250,Chip rack shelf,base,sheet,S275,242x238x6,2.7128,,
+251,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
+252,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,falls shut when the air stops
+253,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,
+254,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide
+255,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid
+256,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
+257,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
+258,Suction case,base,sheet,S275,234x234x180,2.5485,,
+259,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+260,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+261,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+262,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+263,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
+264,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
+265,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+266,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
+267,Suction inlet,base,print,PETG,231x24x176,0.1571,,
+268,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+269,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+270,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
+271,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
+272,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+273,Suction washer,base,turn,S275,22x2x22,0.006,,
+274,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+275,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
+276,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
+277,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,"cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out"
+278,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
+279,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
+280,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
+281,Cabinet foot end,base,sheet,S275,102x3x77,0.185,,
+282,Cabinet foot end 2,base,sheet,S275,102x3x77,0.185,,
+283,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
+284,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
+285,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
+286,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
+287,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
+288,Housing back left,base,sheet,S275,552x3x787,4.1706,,"ends 3 mm over the floor, a rubber edge closes the rest"
+289,Housing back right,base,sheet,S275,36x3x787,0.6672,,"ends 3 mm over the floor, a rubber edge closes the rest"
+290,Housing back low,base,sheet,S275,512x3x267,3.2194,,"ends 3 mm over the floor, a rubber edge closes the rest"
+291,Housing back high,base,sheet,S275,512x3x360,4.3407,,
+292,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
+293,Hinge bar,base,bar,EN AW-6082,120x7x11.5,0.0261,,
+294,Hatch hinge,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
+295,Hatch hinge leaf,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
+296,Hinge nut,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+297,Hinge nut 2,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+298,Hinge nut 3,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+299,Hinge bar 2,base,bar,EN AW-6082,120x7x11.5,0.0261,,
+300,Hatch hinge 2,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
+301,Hatch hinge leaf 2,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
+302,Hinge nut 4,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+303,Hinge nut 5,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+304,Hinge nut 6,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+305,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+306,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
+307,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
+308,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+309,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+310,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+311,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
+312,Pivot block,base,mill,EN AW-6082,32x19x14,0.0222,,
+313,Pivot ear,base,mill,EN AW-6082,32x12x31,0.0304,,
+314,Pivot pin,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
+315,Pivot block 2,base,mill,EN AW-6082,32x19x14,0.0222,,
+316,Pivot ear 2,base,mill,EN AW-6082,32x12x31,0.0304,,
+317,Pivot pin 2,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
+318,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+319,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
+320,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
+321,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+322,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+323,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+324,Cabinet door,base,sheet,S275,114x2x735,1.3155,,
+325,Door tongue,base,sheet,S275,20x6x40,0.0105,,
+326,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
+327,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+328,Door tongue 2,base,sheet,S275,20x6x40,0.0105,,
+329,Rivets door 2,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
+330,Door nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+331,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+332,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+333,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+334,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
