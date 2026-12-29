@@ -23,7 +23,7 @@ M3,RL8,RS485 line 1,3,11,in,di,Laser source,fault
 M3,RL8,RS485 line 1,3,12,in,di,Filter fan,"pulses, 1 for each turn"
 M3,RL8,RS485 line 1,3,13,in,di,Powder air switch,1 while the powder pot has more than 2 bar in front of its throttle
 M3,RL8,RS485 line 1,3,14,in,di,Glue air switch,1 while the syringe of the glue has more than 2 bar
-M3,RL8,RS485 line 1,3,15,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M3,RL8,RS485 line 1,3,15,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 M3,RL8,RS485 line 1,3,16,in,di,Power is on,1 while both contactors of the cell are closed
 M4,USB,USB,4,1,in,usb,Camera,picture
 M5,TC1,RS485 line 1,5,1,in,tc,Press thermocouple,C

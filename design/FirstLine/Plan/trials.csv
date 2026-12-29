@@ -1,8 +1,8 @@
 trial,title,cell,when,after,lines_of_pieces,pieces_USD,pieces_here,start,end,lines_that_wait,waiting_USD,ordered_on,why
-P12,Cut motor sheet with a small laser,Motors,before the cells,,1,300.00,2027-01-30,2027-02-01,2027-02-02,302,19935,2027-02-22,"measure teeth, burr and kerf of 40 pieces. The time of the laser shop stands in its delivery. Assumption"
-P13,Bond and coat a stack,Motors,before the cells,P12,9,541.88,2027-02-04,2027-02-05,2027-02-09,302,19935,2027-02-22,"press, coat, cure and test five stacks. Assumption"
-P14,Wind a stator with a needle,Motors,before the cells,P13,3,225.90,2027-02-01,2027-02-10,2027-02-12,302,19935,2027-02-22,"three stators by hand, 22 turns on each pole. Assumption"
-P15,Compare the first own motor with the bought one,Motors,before the cells,P14,10,291.38,2027-01-26,2027-02-15,2027-02-19,302,19935,2027-02-22,"put two motors together, four speeds, two hours warm for each. Assumption"
+P12,Cut motor sheet with a small laser,Motors,before the cells,,1,300.00,2027-01-30,2027-02-01,2027-02-02,301,19926,2027-02-22,"measure teeth, burr and kerf of 40 pieces. The time of the laser shop stands in its delivery. Assumption"
+P13,Bond and coat a stack,Motors,before the cells,P12,9,541.88,2027-02-04,2027-02-05,2027-02-09,301,19926,2027-02-22,"press, coat, cure and test five stacks. Assumption"
+P14,Wind a stator with a needle,Motors,before the cells,P13,3,225.90,2027-02-01,2027-02-10,2027-02-12,301,19926,2027-02-22,"three stators by hand, 22 turns on each pole. Assumption"
+P15,Compare the first own motor with the bought one,Motors,before the cells,P14,10,291.38,2027-01-26,2027-02-15,2027-02-19,301,19926,2027-02-22,"put two motors together, four speeds, two hours warm for each. Assumption"
 P22,Look for burnt steel after grinding,Lathe,before the cells,,3,598.37,2027-01-30,2027-02-03,2027-02-22,164,7964,2027-03-10,"12 days more than the delivery of the work says, because the bars travel first. Then we read the results. Assumption"
 P33,Measure the air of the oil mist unit,Mill,before the cells,W1,3,179.25,2027-01-21,2027-02-25,2027-02-25,164,9682,2027-03-05,"ten times from 8 to 7 bar, one pocket on a used mill. Assumption"
 P16,Pull on clamped blanks,Mill,before the cells,W1,7,289.62,2027-01-21,2027-02-26,2027-03-02,164,9682,2027-03-05,"one of the used mills makes the first bars, the plate and the blanks. Assumption"

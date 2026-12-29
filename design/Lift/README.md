@@ -46,7 +46,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | Does it fall over if somebody leans on it? | No, 6.7 times as much is needed |
 | How long does a trip take? | 2.8 minutes with the control program |
 | Does the program stop when the tray, a sensor, the nut, the drive or the axis cell fails? | Yes, at 23 faults planted into the simulated lift |
-| What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$740 more, and the cabinet that it shares with the axis cell US$1,660 with a computer of its own ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
+| What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$740 more, and the cabinet that it shares with the axis cell US$2,360 with a computer of its own ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
 
 ## What is not known yet
 

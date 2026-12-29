@@ -105,7 +105,7 @@ Xoutputs,1,cabinet,"24 V, group outputs",267 268,24 V for outputs
 Xoutputs,2,cabinet,"24 V, group outputs",279 314,run
 Xsensors,1,cabinet,"24 V, group sensors",221 222,24 V for sensors
 Xsensors,2,cabinet,"24 V, group sensors",256 261,1 while cone air or seal air is there
-Xsensors,3,cabinet,"24 V, group sensors",272 274,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+Xsensors,3,cabinet,"24 V, group sensors",272 274,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 Xsensors,4,cabinet,"24 V, group sensors",277 281,C
 Xsensors,5,cabinet,"24 V, group sensors",284 287,1 while air flows through the filter
 Xsensors,6,cabinet,"24 V, group sensors",290 293,1 when the bin for aluminium stands in

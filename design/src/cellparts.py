@@ -15,7 +15,7 @@ import cellsets
 import fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = cellsets.ALL
+CELLS = cellsets.DRAWN
 UNITS = {  # no cells, but made and drawn the same way
     'Linear': 'our own linear unit',  # two cells of the first line stand on it
     'Mill/pallet': 'the pallets of the mill cell',

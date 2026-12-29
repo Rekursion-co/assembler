@@ -54,10 +54,10 @@ SETS = (
     Set(
         'axis cabinet',
         'Electrical/AxisCabinet',
-        ('Lift',),
-        (6,),
-        'T',
-        (('A10', 'MOSAIC M1S'),),
+        ('Lift', 'Axis'),
+        (6, 7),
+        'TA',
+        (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2')),
         fans=1,
         supply='supply 24 V 120 W',
         line=False,
@@ -66,3 +66,4 @@ SETS = (
     ),
 )
 ALL = tuple(c for s in SETS for c in s.cells)
+DRAWN = tuple(c for c in ALL if c not in ('Axis',))  # these have sheets, lists of holes and an order of assembly

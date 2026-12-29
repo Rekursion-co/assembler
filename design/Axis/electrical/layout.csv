@@ -1,0 +1,68 @@
+cabinet,device,kind,x,y,width,height,depth
+Axis: Control box,M4,input board,15.0,65.0,160,30,120
+Axis: Control box,X home:1,terminal,180.0,10,5.2,45,45
+Axis: Control box,X home:2,terminal,185.2,10,5.2,45,45
+Axis: Control box,X motor:A+,terminal,190.4,10,5.2,45,45
+Axis: Control box,X motor:A-,terminal,195.6,10,5.2,45,45
+Axis: Control box,X motor:B+,terminal,200.8,10,5.2,45,45
+Axis: Control box,X motor:B-,terminal,206.0,10,5.2,45,45
+Axis: Control box,X motor encoder:0 V,terminal,211.2,10,5.2,45,45
+Axis: Control box,X motor encoder:5 V,terminal,216.4,10,5.2,45,45
+Axis: Control box,X motor encoder:A+,terminal,221.6,10,5.2,45,45
+Axis: Control box,X motor encoder:A-,terminal,226.8,10,5.2,45,45
+Axis: Control box,X motor encoder:B+,terminal,232.0,10,5.2,45,45
+Axis: Control box,X motor encoder:B-,terminal,237.2,10,5.2,45,45
+Axis: Control box,X0:1,terminal,242.4,10,5.2,45,45
+Axis: Control box,XB:1,terminal,247.6,10,5.2,45,45
+Axis: Control box,XB:2,terminal,252.8,10,5.2,45,45
+Axis: Control box,Xmodules:1,terminal,258.0,10,5.2,45,45
+axis cabinet,Axis U1,D4,269,543.8,39,160,135
+axis cabinet,Axis U2,D4,313,543.8,39,160,135
+axis cabinet,Axis U3,D4,357,543.8,39,160,135
+axis cabinet,Axis G1,NDR-120,401,553.8,40,125.2,113.5
+axis cabinet,Axis G2,NDR-120,446,553.8,40,125.2,113.5
+axis cabinet,Axis 12 V converter,converter,491,553.8,32,125,102
+axis cabinet,Axis F1:1,fuse terminal,30,144,8.2,62,57
+axis cabinet,Axis F1:2,fuse terminal,38.2,144,8.2,62,57
+axis cabinet,Axis F1:3,fuse terminal,46.4,144,8.2,62,57
+axis cabinet,Axis F1:4,fuse terminal,54.6,144,8.2,62,57
+axis cabinet,Axis F2:1,fuse terminal,62.8,144,8.2,62,57
+axis cabinet,Axis F2:2,fuse terminal,71.0,144,8.2,62,57
+axis cabinet,Axis F3:1,fuse terminal,79.2,144,8.2,62,57
+axis cabinet,Axis F3:2,fuse terminal,87.4,144,8.2,62,57
+axis cabinet,Axis F3:3,fuse terminal,95.6,144,8.2,62,57
+axis cabinet,Axis F3:zero 1,terminal,103.8,144,5.2,45,45
+axis cabinet,Axis F3:zero 2,terminal,109.0,144,5.2,45,45
+axis cabinet,Axis F3:zero 3,terminal,114.2,144,5.2,45,45
+axis cabinet,Axis X12C:1,terminal,119.4,144,5.2,45,45
+axis cabinet,Axis X12C:2,terminal,124.6,144,5.2,45,45
+axis cabinet,Axis X12ZC:1,terminal,129.8,144,5.2,45,45
+axis cabinet,Axis X12ZC:2,terminal,135.0,144,5.2,45,45
+axis cabinet,Axis X1C:1,terminal,140.2,144,5.2,45,45
+axis cabinet,Axis X1C:2,terminal,145.4,144,5.2,45,45
+axis cabinet,Axis X1C:3,terminal,150.6,144,5.2,45,45
+axis cabinet,Axis X1C:4,terminal,155.8,144,5.2,45,45
+axis cabinet,Axis X1C:5,terminal,161.0,144,5.2,45,45
+axis cabinet,Axis X1C:6,terminal,166.2,144,5.2,45,45
+axis cabinet,Axis X1C:7,terminal,171.4,144,5.2,45,45
+axis cabinet,Axis X1C:8,terminal,176.6,144,5.2,45,45
+axis cabinet,Axis XAGNDC:1,terminal,181.8,144,5.2,45,45
+axis cabinet,Axis XAGNDC:2,terminal,187.0,144,5.2,45,45
+axis cabinet,Axis XbrakesC:1,terminal,192.2,144,5.2,45,45
+axis cabinet,Axis XbrakesC:2,terminal,197.4,144,5.2,45,45
+axis cabinet,Axis XdrivesC:1,terminal,202.6,144,5.2,45,45
+axis cabinet,Axis XdrivesC:2,terminal,207.8,144,5.2,45,45
+axis cabinet,Axis XmodulesC:1,terminal,213.0,144,5.2,45,45
+axis cabinet,Axis XmodulesC:2,terminal,218.2,144,5.2,45,45
+axis cabinet,Axis XmodulesC:3,terminal,223.4,144,5.2,45,45
+axis cabinet,Axis XoutputsC:1,terminal,228.6,144,5.2,45,45
+axis cabinet,Axis XsensorsC:1,terminal,233.8,144,5.2,45,45
+axis cabinet,Axis XsensorsC:2,terminal,239.0,144,5.2,45,45
+axis cabinet,Axis XsensorsC:3,terminal,244.2,144,5.2,45,45
+axis cabinet,Axis XsensorsC:4,terminal,249.4,144,5.2,45,45
+axis cabinet,Axis XvalvesC:1,terminal,254.6,144,5.2,45,45
+"axis cabinet, left wall",Axis G3,UHP-500-48,30,318,81,233,31
+"axis cabinet, left wall",Axis M1,module,116,313,71,91,60
+"axis cabinet, left wall",Axis M2,module,30,187,71,91,60
+"axis cabinet, left wall",Axis M3,module,106,187,71,91,60
+"axis cabinet, left wall",Axis M6,module,30,61,71,91,60

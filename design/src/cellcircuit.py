@@ -613,7 +613,7 @@ def extras(p):
         total = sum(num(d['amps']) for d in small)
         for d in small:
             for x, k in (('+', 'X12'), ('-', 'X12Z')):
-                if not p.count[k]:
+                if not p.count[k] + p.count[k + 'C']:
                     p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small actuators', 0.75, 12, total)
                 p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small actuators', 0.5, 12, num(d['amps']))  # fmt: skip
     if '5 V converter' in D:

@@ -11,7 +11,7 @@ M5,DIO8,RS485 line 4,5,1,in,di,Cutter motor,"pulses, 1 for each turn"
 M5,DIO8,RS485 line 4,5,2,in,di,Brush motor,"pulses, 1 for each turn"
 M5,DIO8,RS485 line 4,5,3,in,di,Fan,turns
 M5,DIO8,RS485 line 4,5,4,in,di,Air pump motor,turns
-M5,DIO8,RS485 line 4,5,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M5,DIO8,RS485 line 4,5,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 M5,DIO8,RS485 line 4,5,6,in,di,Power is on,1 while both contactors of the cell are closed
 M5,DIO8,RS485 line 4,5,7,in,di,Air pressure,1 above 1.5 bar
 M5,DIO8,RS485 line 4,5,8,in,di,Suction switch,1 while the fan draws air through the cassette

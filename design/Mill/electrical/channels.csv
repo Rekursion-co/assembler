@@ -5,7 +5,7 @@ M2,DIO8,RS485 line 2,2,1,in,di,Tool setter,touched
 M2,DIO8,RS485 line 2,2,2,in,di,Radiator fan,turns
 M2,DIO8,RS485 line 2,2,3,in,di,Water pump,turns
 M2,DIO8,RS485 line 2,2,4,in,di,Blow air switch,1 while cone air or seal air is there
-M2,DIO8,RS485 line 2,2,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M2,DIO8,RS485 line 2,2,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 M2,DIO8,RS485 line 2,2,6,in,di,Power is on,1 while both contactors of the cell are closed
 M2,DIO8,RS485 line 2,2,7,in,di,Air pressure,1 above 6 bar on the side of the mill
 M2,DIO8,RS485 line 2,2,8,in,di,Suction switch,1 while air flows through the filter

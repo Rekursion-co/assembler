@@ -106,7 +106,7 @@ XoutputsC,1,cells cabinet,"24 V, group outputs",208 210,24 V for outputs
 XoutputsC,2,cells cabinet,"24 V, group outputs",222 242,run
 XsensorsC,1,cells cabinet,"24 V, group sensors",172 174,24 V for sensors
 XsensorsC,2,cells cabinet,"24 V, group sensors",177 205,"diameter against the master, um"
-XsensorsC,3,cells cabinet,"24 V, group sensors",214 216,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+XsensorsC,3,cells cabinet,"24 V, group sensors",214 216,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 XsensorsC,4,cells cabinet,"24 V, group sensors",219 224,C
 XsensorsC,5,cells cabinet,"24 V, group sensors",227 230,1 when the tray for turning aluminium stands in
 XsensorsC,6,cells cabinet,"24 V, group sensors",233 236,1 while there is enough coolant

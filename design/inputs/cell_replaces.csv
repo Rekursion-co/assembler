@@ -19,3 +19,10 @@ Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
 Gauge,Gauge/inputs/more.csv,stop relay and locks,"stop relay and stop button"
 Gauge,Gauge/inputs/more.csv,cables,every cable stands in the new list
 Lift,Lift/inputs/more.csv,cable to the cell above,every cable stands in the new list
+Axis,Axis/inputs/more.csv,step drives,the same three drives. Two of their channels are free and turn the motor under test
+Axis,Axis/inputs/more.csv,drive for the motor under test,"it is made for motors with three windings. The axes of a line have step motors with two, all but one of 131 that have a motor"
+Axis,Axis/inputs/more.csv,controller,the computer of the axis cabinet runs lift and cell
+Axis,Axis/inputs/more.csv,input board,the modules stand in the new list one by one
+Axis,Axis/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
+Axis,Axis/inputs/more.csv,stop relay and locks,"stop relay and stop button"
+Axis,Axis/inputs/more.csv,cables,every cable stands in the new list

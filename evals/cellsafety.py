@@ -12,6 +12,7 @@ start and again while the cell runs. Then somebody presses a stop button, the li
 7. the heaters lose their mains when a zone gets too hot, whatever part hangs
 8. a contact that hangs at one switch of the laser box is not forgotten when somebody opens and shuts another one
 9. the tray lift has no power while the shutter of the axis cell is open, and the lock of its door gets no current then
+10. the axis cell has no power while its shutter and the door of the lift are open together. One of them alone does not stop it
 
 A key that breaks off inside its lock is not among the faults: one lock for one hatch cannot see that, a person has to accept it (EN ISO 14119).
 
@@ -34,9 +35,12 @@ D = pathlib.Path(__file__).resolve().parents[1] / 'design'
 rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
 SETS = {
     'Electrical/Cells': ('Motors', 'Mill', 'Lathe', 'Gauge'),
-    'Electrical/AxisCabinet': ('Lift',),
+    'Electrical/AxisCabinet': ('Lift', 'Axis'),
 }  # what shares a controller
 CELLS = tuple(c for s in SETS.values() for c in s)
+WAY = {
+    'Axis': ('Lift', 'Shutter switch', 'Axis lift door lock')
+}  # whose tables hold the two openings in a row that lead to this cell
 RELAY_S = 0.05  # pull in and drop out
 EXTRA_S = 0.6  # filter, bus of the controller (44 ms, manual) and contactors, rounded up
 BEAM_S = 0.3
@@ -102,6 +106,11 @@ class Circuit:
         a, b = f'{folder}/', f'{name}/electrical/'
         s.modules = [d['name'] for d in rd(a + 'devices.csv') if d['name'] in MODULES]
         W = [r for p in (a, b) for r in rd(p + 'wires.csv') if r['safety'] == 'yes']
+        other, *s.way = WAY.get(name, ('',))
+        other += '/electrical/'
+        channel = tuple(f'{d}, channel' for d in s.way)  # so begins the use of their wires
+        more = [r for r in rd(other + 'wires.csv') if r['use'].startswith(channel)] if s.way else []
+        W += more
         heat = [r for r in W if 'temperature controllers' in r['use'] or 'thermostats' in r['use'] or r['use'] == 'coil']  # fmt: skip
         vent = [r for r in W if 'vents in a stop' in r['use']]
         W = [r for r in W if r not in heat + vent]
@@ -112,10 +121,14 @@ class Circuit:
         s.numbers = [r['wire'] for r in W]
         s.contacts = [
             (r['device'], r['terminal_a'], r['terminal_b'], r['closed_at_rest'] == 'yes', 'line late' if r['device'] == 'power K2' else r['worked_by'])  # fmt: skip
-            for p in (a, b)
+            for p in (a, b, *([other] if s.way else []))
             for r in rd(p + 'contacts.csv')
+            if p != other or r['device'] in s.way and r['terminal_a'] in ('11', '21', 'door 1', 'bolt 1')
         ]
-        s.logic = [(r['name'], r['block'], r['inputs'], r['value']) for p in (a, b) for r in rd(p + 'logic.csv')]
+        L = {p: rd(p + 'logic.csv') for p in (a, b, *([other] if s.way else []))}
+        pins = {f"{r['to_device']}:{r['to_terminal']}" for r in more}
+        gates = [r for r in L.pop(other, []) if r['block'] == 'E-GATE' and set(r['inputs'].split()) <= pins]
+        s.logic = [(r['name'], r['block'], r['inputs'], r['value']) for r in [*L[a], *gates, *L[b]]]
         S = {(r['cell'], r['key']): r['value'] for r in rd('inputs/cell_electric.csv')}
         s.coast, s.down, s.wait = (float(S[name, k]) for k in ('coast_s', 'run_down_s', 'wait_s'))
         s.line_wait = float(S['*', 'line_wait_s'])
@@ -141,7 +154,7 @@ class Circuit:
         s.boards = sorted(b for b in by if b.startswith('Contact board'))
         s.leaf = sorted(b for b in by if 'leaf' in b)
         s.cover = sorted(b for b in by if 'cover' in b or 'drawer' in b)
-        s.shutter = sorted(b for b in by if 'Shutter' in b)
+        s.shutter = [] if s.way else sorted(b for b in by if 'Shutter' in b)
         s.line = any(r[0] == 'LINE' for r in s.logic)
         # what each input must see: taken from the healthy circuit at rest, this is what the program of the controller is told
         n = Net(s.wires)(frozenset(((d, a), (d, b)) for d, a, b, rest, w in s.contacts if rest))
@@ -266,6 +279,8 @@ class Plant:
                 s.v[name] = m['q']
             elif block == 'AND':
                 s.v[name] = all(map(val, I))
+            elif block == 'OR':
+                s.v[name] = any(map(val, I))
             elif block == 'NOT':
                 s.v[name] = not val(I[0])
             elif block == 'XOR':
@@ -335,7 +350,7 @@ class Plant:
                         s.pulled[k] = s.coil[k]
                         old = None
                 pull = [b for b in c.locks if s.has(n, (b, 'E1')) and '0' in n.get((b, 'E2'), ())]
-                slack = frozenset(f'{b} bolt' for b in c.locks if b in pull or s.hand.get(b))
+                slack = frozenset(f'{b} bolt' for b in (*c.locks, *c.way) if b in pull or s.hand.get(b))
                 if slack != s.slack:
                     s.slack, old = slack, None
                 power = all(map(s.real, c.power))
@@ -420,6 +435,8 @@ def play(c, p, fault, demand):
     most = c.coast + EXTRA_S
     if kind in ('stop', 'force', 'shutter', 'shutter hold'):
         p.hand[d] = True
+    elif kind == 'way':
+        p.hand |= dict.fromkeys(c.way, True)
     elif kind == 'line':  # its contactors open 1.5 s after K5
         p.hand['line'] = True
         p.settle(t0 + LINE_LATE_S)
@@ -435,6 +452,15 @@ def play(c, p, fault, demand):
     elif kind == 'hold':  # somebody holds the button from the first moment on and pulls
         p.hand[button] = True
     p.settle(t0 + most)
+    if kind == 'one of two':  # the other one is shut, so the cell goes on
+        p.hand[d] = True
+        p.settle(p.t + most + 1)
+        if not p.power:
+            out.append((8, f'{d} alone stops the cell'))
+        p.hand = {}
+        p.settle(p.t + 1)
+        start(p)
+        return finish(c, p, out, t0), p.power
     if kind in ('leaf',):
         p.hand[d] = True
     elif p.power:
@@ -478,7 +504,7 @@ def play(c, p, fault, demand):
     )  # so long the line keeps its doors locked
     if kind != 'line' and c.beam and p.since(2, t0 + BEAM_S):
         out.append((6, 'the laser keeps its mains'))
-    wrong_state = kind in ('stop', 'force', 'line') or kind in ('open', 'hold') and opened
+    wrong_state = kind in ('stop', 'force', 'line', 'way') or kind in ('open', 'hold') and opened
     t1 = p.t
     if wrong_state:  # somebody tries to start although a hatch is open or a stop button is in
         start(p)
@@ -537,6 +563,7 @@ def demands(c):
     D_ += [(k, x) for x in c.shutter for k in ('shutter', 'shutter hold')]
     D_ += [('force', x) for x in c.locks + c.boards + c.cover]
     D_ += [('leaf', x) for x in c.leaf]
+    D_ += [('way', ' and '.join(c.way))] + [('one of two', x) for x in c.way] if c.way else []
     if c.locks:
         D_ += [('open', x) for x in (c.boards or c.locks)] + [('hold', (c.boards or c.locks)[0])]
     if c.rpm:
@@ -596,10 +623,12 @@ def check(c, short=False, part=0, parts=1):
                 out, after = play(c, p, f, d)
                 runs += 1
                 again += bool(after)
-                if f[0] == 'stuck' and d[0] not in (('line', 'shutter') if f[1][0] in c.unlock else ('leaf',)):
+                if f[0] == 'stuck' and d[0] not in (
+                    ('line', 'shutter', 'one of two') if f[1][0] in c.unlock else ('leaf', 'one of two')
+                ):
                     blue += bool(
                         after
-                    )  # the leaf does not switch the contactors of the cell, and line and shutter start it without the button
+                    )  # the leaf and one of two doors do not switch the contactors of the cell, and line and shutter start it without the button
                 if d[0] == 'line' and after and f[0] == 'contact' and f[1][0][0].startswith('power') and f[1][1]:
                     broken[f'5: {f[1][0][0]} hangs and the cell starts again'] += 1
                 for no, text in set(out):
@@ -755,6 +784,12 @@ def wrong():
         ('the lift goes on with an open door', 'Lift', closed('Axis lift door lock')),
         ('no feedback of the contactors of the lift', 'Lift', logic('T_KF', value='999')),
         ('one contact of the shutter does not count', 'Lift', closed('Shutter switch')),
+        ('the axis cell does not ask the way to the lift', 'Axis', logic('A_OK', inputs='ES A_HATCH A11:20')),
+        ('the axis cell only asks the shutter', 'Axis', logic('A_WAY', inputs='T_SHUTTER')),
+        ('the axis cell believes that the door of the lift is always shut', 'Axis', closed('Axis lift door lock')),
+        ('the axis cell goes on with an open hatch', 'Axis', closed('Hatch lock')),
+        ('no feedback of the contactors of the axis cell', 'Axis', logic('A_KF', value='999')),
+        ('the hatch of the axis cell opens with power on', 'Axis', logic('A_FREE', inputs='A_ASK')),
         ('one speed sensor feeds both inputs', 'Lathe', lambda c: c.wires.__setitem__(slice(None), [w if w[:2] != ('A14', '11') else ('A14', '11', 'Wheel speed sensor 1', 'out') for w in c.wires])),  # fmt: skip
     ]
 

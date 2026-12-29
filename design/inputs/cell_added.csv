@@ -2,7 +2,7 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: all four cells stop,yes,"a person at the cell must be able to stop it. Its plate has to say that it stops the four cells and not the line. In inputs/more.csv it is part of the line for control and safety"
 *,Reset button,button,,front,reset button blue 1 NO,24,0.5,0.02,safety,open: no start,yes,no cell starts by itself after a stop or an open hatch
 *,Stack light,lamp,,front,stack light three colours 24 V,24,5,0.2,"do:red, stopped by a fault;do:yellow, wants a person;do:green, works",dark,no,a person has to see from the aisle what the cell wants
-*,Cell may run,other,,control,,24,0,0.01,"di:1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later",0: stop,no,status output of the safety module. The program needs it for a controlled stop
+*,Cell may run,other,,control,,24,0,0.01,"di:1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over",0: stop,no,status output of the safety module. The program needs it for a controlled stop
 *,Power is on,other,,control,,24,0,0.01,di:1 while both contactors of the cell are closed,0: no axis is enabled,no,"closed contacts of both contactors in series"
 *,Cabinet thermometer,thermometer,,control,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the cabinet is small and warm
 *,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,6,0.25,"do:run",off,no,takes the heat of drives and supplies away
