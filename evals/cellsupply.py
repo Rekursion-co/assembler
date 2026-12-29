@@ -300,6 +300,9 @@ def plants():
         ('a fast drive without its supply', lose('Mill', to_device='U4', to_terminal=r'DC\+'), 'nothing feeds'),
         ('a sensor of the lift without its supply', lose('Lift', to_device='Axis lift gap switch', to_terminal=r'\+'), 'nothing feeds'),  # fmt: skip
         ('the new motor of the axis cell on 24 V', put('Axis', dict(from_device='G3', from_terminal=r'\+V'), from_device='G2'), '24 V'),  # fmt: skip
+        ('one motor of the bridge of the long mill on 24 V', put('LongMill', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='F2', from_terminal='1'), '24 V'),  # fmt: skip
+        ('the spindle of the long mill without its supply', lose('LongMill', to_device='U3', to_terminal=r'DC\+'), 'nothing feeds'),
+        ('48 V on the lock of a door of the long mill', put('LongMill', dict(to_device='Door 1 lock', to_terminal='E1'), from_device='F3', from_terminal='1'), '48 V'),  # fmt: skip
         ('the computer of the second cabinet on 24 V', put(AX, dict(to_device='PC5', to_terminal=r'.*12 V \+'), from_device='F0', from_terminal='2'), '24 V'),  # fmt: skip
     ]
 

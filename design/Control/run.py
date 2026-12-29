@@ -87,14 +87,17 @@ def cell_sites():
     import cellbus, cells
 
     out = {}
+    own = dict(Lift='eth1', Axis='eth2')  # they share the computer of their cabinet
+    pages = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Axis')
     for i, c in enumerate(cells.CELLS):
         on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
-        alone = c == 'Lift'  # it stands beside the axis cell and has the computer of that cabinet
-        out[c] = dict(ethercat_card='eth1' if alone else f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
+        out[c] = dict(ethercat_card=own.get(c, f'eth{i + 2}'), lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + pages.index(c))  # fmt: skip
         if cellbus.can(c):
             out[c]['can'] = f'can{i}'
         if c == 'Mill':
             out[c]['nc'] = ''  # folder of the milling programs
+        if c == 'Axis':
+            out[c]['camera'] = dict(device='/dev/v4l/by-path/Axis-camera', exposure=100)
     return out
 
 
@@ -329,31 +332,43 @@ class Factory:
             f'longest gap between two rounds of the drives: {1000 * s.gap():.0f} ms. From 100 ms on all of them let go'
         )
 
-    def run(s, until=None):
-        """The program's own round. Whatever goes wrong here, the axes are braked and the outputs switched off."""
+    told = 0.0
+
+    def round(s, dt):
+        s.plant.tick(dt)
+        s.line.tick(dt)
+        s.gate and s.gate.tick()
+        s.page.tick()
+        s.ticks += 1
+        if s.gap() > max(0.02, 1.2 * s.told):
+            s.told = s.gap()
+            print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
+        if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
+            s.bus.stuck = False
+            for m in s.plant.m.values():
+                if m.state == 'RUN':
+                    m.latch = 'the program stood still for a moment: axes were braked'
+
+    def close(s):
+        print(s.gaps())
+        keep = s.plant.holding()
+        if keep:
+            print('still holding a piece, valve and pump stay on:', ', '.join(keep))
+        s.bus.end(keep)
+        s.page.web.shutdown()
+        s.page.web.server_close()
+
+    def run(s, until=None, others=()):
+        """The program's own round. Whatever goes wrong here, the axes are braked and the outputs switched off. others: cells that work hand in hand with this one, in the same round."""
         try:
             n = last = time.monotonic()
-            told = 0.0
             while not s.over and not (until and until()):
                 now = time.monotonic()
                 dt = min(now - last, 0.05)
                 last = now
                 dt = max(dt, 0.001)
-                s.plant.tick(dt)
-                s.line.tick(dt)
-                s.gate and s.gate.tick()
-                s.page.tick()
-                s.ticks += 1
-                if s.gap() > max(0.02, 1.2 * told):
-                    told = s.gap()
-                    print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
-                if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
-                    s.bus.stuck = False
-                    [
-                        setattr(m, 'latch', 'the program stood still for a moment: axes were braked')
-                        for m in s.plant.m.values()
-                        if m.state == 'RUN'
-                    ]
+                for f in (s, *others):
+                    f.round(dt)
                 n += R.TICK
                 w = n - time.monotonic()
                 if w > 0:
@@ -364,13 +379,11 @@ class Factory:
         except KeyboardInterrupt:
             pass
         finally:
-            print(s.gaps())
-            keep = s.plant.holding()
-            if keep:
-                print('still holding a piece, valve and pump stay on:', ', '.join(keep))
-            s.bus.end(keep)
-            s.page.web.shutdown()
-            s.page.web.server_close()
+            for f in (s, *others):
+                try:
+                    f.close()
+                except Exception as e:  # the outputs of the other cell have to go off too
+                    print('at the end:', type(e).__name__, e, flush=True)
 
 
 def safety_input(bus, q):
@@ -634,6 +647,11 @@ def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
         hardware = cellbus.Drives(chain, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
     more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
     bus = Live(cells.config([cell]), *hardware, cellbus.bench(cell) if cal is None else cal, **more)
+    for at in bus.eyes if site.get('camera') else ():
+        import camera
+
+        cam = camera.Cam(site['camera']['device'], site['camera'].get('exposure', 100))
+        bus.eyes[at] = lambda: camera.grey(cam.shot())  # noqa: B023
     bus.begin()
     t = time.monotonic()
     while time.monotonic() - t < 8.0 and any(q.seen < 0 for q in bus.mod.values()):
@@ -661,27 +679,41 @@ def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=No
 
 
 def cell(names):
-    """Starts one cell, or says what keeps it from starting."""
+    """Starts one cell, or says what keeps it from starting. The axis cell and its lift give each other trays, so one program runs both."""
     import cellbus, cells
 
-    if len(names) != 1 or names[0] not in cells.CELLS:
-        print('one cell for each program: ' + ', '.join(cells.CELLS))
+    if {*names} != {'Axis', 'Lift'} and (len(names) != 1 or names[0] not in cells.CELLS):
+        print('one cell for each program, only Axis,Lift together: ' + ', '.join(cells.CELLS))
         return 1
-    c = names[0]
-    left = cellbus.lacks(c)
+    left = {c: cellbus.lacks(c) for c in names}
     sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
-    if c not in sites.get('cells', {}):
-        left.append('site.json does not name its network card, CAN adapter and serial ports: python run.py --templates')
-    if left:
-        print(f'{c}: NOT READY, {len(left)} things are missing', *left, sep='\n   ')
+    for c in names:
+        if c not in sites.get('cells', {}):
+            left[c].append('site.json does not name its network card, CAN adapter and serial ports: python run.py --templates')  # fmt: skip
+        elif cells.load(c)['cell'] == 'Axis' and not sites['cells'][c].get('camera'):
+            left[c].append('site.json does not name the camera of the axis cell')
+        if left[c]:
+            print(f'{c}: NOT READY, {len(left[c])} things are missing', *left[c], sep='\n   ')
+    if any(left.values()):
         return 1
-    site = sites['cells'][c] | dict(page_code=sites.get('page_code', ''))
-    J = H / f'records/{c}.jsonl'
-    J.parent.mkdir(parents=True, exist_ok=True)
-    f = works(c, site, journal=J, nc=site.get('nc'))
-    print(f'{c} runs. Page: port {f.port}')
-    f.run()
+    (H / 'records').mkdir(parents=True, exist_ok=True)
+    F = {}
+    for c in names:
+        site = sites['cells'][c] | dict(page_code=sites.get('page_code', ''))
+        F[c] = works(c, site, journal=H / f'records/{c}.jsonl', nc=site.get('nc'))
+        print(f'{c} runs. Page: port {F[c].port}')
+    meet(F)
+    first, *others = F.values()
+    first.run(others=others)
     return 0
+
+
+def meet(F):
+    """The axis cell and its lift know each other from now on. F: name -> Factory."""
+    import shop, trays
+
+    trays.meet({c: f.cell for c, f in F.items()})
+    shop.pair({c: f.shop for c, f in F.items()})
 
 
 def main():

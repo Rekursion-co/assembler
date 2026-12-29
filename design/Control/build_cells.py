@@ -1,4 +1,4 @@
-"""Writes cells/<Cell>.json for the four cells Motors, Mill, Lathe and Gauge: axes with their drives, signals with their channels, the played moves and the work.
+"""Writes cells/<Cell>.json for the four cells Motors, Mill, Lathe and Gauge, the axis cell and its lift: axes with their drives, signals with their channels, the played moves and the work.
 
 python build_cells.py            writes the files
 python build_cells.py --check    says whether a saved file is old
@@ -10,7 +10,7 @@ Tables for people, in cells/: axes.csv (which program unit moves an axis), signa
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
 
-import csv, importlib, io, json, math, pathlib, re, sys, collections as C
+import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -21,6 +21,9 @@ D = H.parent
 CELLS = cells.CELLS
 STEPMOTOR, SPINDLE = 4000, 8192  # counts of one turn: step motor with 1000 lines, motor on an ODrive
 EDGE = 1.5  # mm or degrees from home, on the side to which the axis travels: there the home switch changes
+TRAY = dict(
+    kind='turn', per_turn='360', low='-1e9', high='1e9', home='0', speed='7200', accel='20000'
+)  # the motor of an axis in a tray, 1200 turns a minute at most
 OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
 z = lambda v: round(v, 4) + 0.0
@@ -30,10 +33,12 @@ class Tables:
     """Everything one cell is made from. The test changes these tables in memory."""
 
     def __init__(s, cell):
-        s.cell = cell
+        s.cell, s.said = cell, []
         p = D / cell
         s.axes = rd(p / 'data/axes.csv')
-        s.moves = rd(p / 'data/moves.csv')
+        s.more_rows = {}  # what the control program has to know of one row alone
+        s.guessed = []  # trays whose minutes nobody has simulated
+        s.moves = trays(s) if cell == 'Axis' else rd(p / 'data/moves.csv')
         s.values = {r['name']: float(r['value']) for r in rd(p / 'inputs/process.csv')}
         s.devices = rd(p / 'electrical/devices.csv')
         s.channels = cells.channels(cell)
@@ -44,10 +49,51 @@ class Tables:
         f = p / 'data/turned.json'  # parts from the bar: their moves are made when they are needed, see turn.py
         s.turned = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
         s.loops = cable.rows(cell)
-        s.said, s.top = [], set()  # top: how far the hot plate goes down plus how high the stack is, for each motor
+        s.top = set()  # top: how far the hot plate goes down plus how high the stack is, for each motor
 
     def wrong(s, t):
         s.said.append(f'{s.cell}: {t}')
+
+
+def trays(t, L=None):
+    """The lists of the axis cell, one for each kind of tray, made from the model of the axes. Only those that were played with a full tray beside them."""
+    out = []
+    for name, played, signed, rows, more in L or _trays():
+        if not played:
+            t.wrong(f'{name} was not played as it is now: run design/Axis/src/lists.py --play')
+        elif not signed:
+            t.wrong(f'{name} was changed after it was played: run design/Axis/src/lists.py')
+        out += [dict(r) for r in rows]
+        t.more_rows[name] = copy.deepcopy(more)  # the test changes it
+    return out
+
+
+def screws(t):
+    """Each screw of a tray needs its torque, its turns and its thread, and the driver goes only to a hole that a picture has shown before."""
+    for name, rows in t.more_rows.items():
+        seen = set()
+        for k in sorted(rows):
+            q = rows[k]
+            less = [n for n in ('nm', 'turns', 'pitch') if 'nr' in q and not q.get(n)]
+            if less or 'nm' in q and q['nm'] not in t.values:
+                t.wrong(
+                    f"{name} step {k}: screw {q['nr']} does not say its {' and '.join(less) or 'torque in process.csv'}"
+                )
+            seen |= {h[0] for h in q.get('see', ())}
+            if q.get('hole', 0) and q['hole'] not in seen:
+                t.wrong(f"{name} step {k}: the driver goes to hole {q['hole']}, which no picture has shown before")
+
+
+@functools.lru_cache(None)
+def _trays():
+    L = own('Axis', 'lists')
+    out = []
+    for r in rd(D / 'Axis/data/trays.csv'):
+        if r['template'] == 'card':  # only the bench test uses it
+            continue
+        p = L.fetch(int(r['name'][-1])) if r['template'] == 'tray' else L.make(r['name'], r['template'], json.loads(r['values']))  # fmt: skip
+        out.append((r['name'], r['places'] == '1 and 2', L.sign(p) == r['sign'], p.rows, {} if r['template'] == 'tray' else L.orders(p)))  # fmt: skip
+    return out
 
 
 def to(text):
@@ -80,7 +126,7 @@ def names(t):
 
 def axes(t):
     """Unit -> axis -> configuration, in the order in which the axes look for their home switches."""
-    A = {r['axis']: r for r in t.axes}
+    A = {r['axis']: r for r in t.axes} | {r['axis']: TRAY | dict(axis=r['axis']) for r in t.how if r['how'] == 'tray'}
     how = {r['axis']: r for r in t.how}
     reach = {}  # axis -> how far all its cables go
     for r in t.loops:
@@ -96,9 +142,9 @@ def axes(t):
     units = C.defaultdict(dict)
     for r in t.how:
         a = A.get(r['axis'])
-        if a is None or r['how'] != 'drive':
+        if a is None or r['how'] not in ('drive', 'tray'):
             continue
-        motors = [d for d in t.devices if d['axis'] == r['axis'] and d['kind'] == 'motor']
+        motors = [d for d in t.devices if (d['axis'] == r['axis'] or r['how'] == 'tray' and d['name'] == r['axis']) and d['kind'] == 'motor']  # fmt: skip
         if not motors:
             t.wrong(f"no motor in devices.csv for the axis {r['axis']}")
             continue
@@ -125,7 +171,9 @@ def axes(t):
         if r['round'] == 'yes':
             c['round'] = True
             c['turns'] = 'whole'  # after a job it forgets its whole turns
-            if not switch:
+            if r['how'] == 'tray':  # its home mark is in the axis, and only the order of the run-in looks for it
+                c.update(loose=True, turns='free', limits=[-1e9, 1e9], mark=EDGE)
+            elif not switch:
                 c.update(turns='free', limits=[-1e9, 1e9])
             elif any(q['do'] == 'turns' and q['name'] == r['axis'] for q in t.steps):
                 c['limits'] = [-1e9, 1e9]  # it goes on turning during the work, much further than it was played
@@ -136,7 +184,7 @@ def axes(t):
         if switch:
             e = EDGE if hi >= 2.5 or hi >= -lo else -EDGE
             c['edge'] = e if max(hi, -lo) >= 3.5 else math.copysign(1.0, e)
-        elif kind == 'servo' and r['round'] == 'no':
+        elif kind == 'servo' and r['round'] == 'no' and r['how'] == 'drive':
             t.wrong(f"axis {r['axis']} has no home switch and is not free to turn")
         units[r['unit']][f"{r['unit']}/{r['axis']}"] = c
     return dict(units)
@@ -180,6 +228,7 @@ def signals(t):
                 spindle='can',
                 heat='tc',
                 scale='ttl',
+                camera='usb',
             )
             if c['kind'] not in fits[r['kind']].split() and not (r['kind'] == 'di' and c['kind'] == 'di'):
                 t.wrong(f"signal {n} is {r['kind']} in cells/signals.csv and {c['kind']} in channels.csv")
@@ -338,7 +387,8 @@ def played(t, units, moves=None):
             or (next(iter(units)) if len(units) == 1 else 'hand')
         )
         last[job] = u
-        L.append([int(r['step']), r['station'], r['what'], move, r['act'], r['piece'], r['by'], u])
+        more = getattr(t, 'more_rows', {}).get(job, {}).get(int(r['step']))
+        L.append([int(r['step']), r['station'], r['what'], move, r['act'], r['piece'], r['by'], u, *([None, more] if more else [])])  # fmt: skip
     return out
 
 
@@ -558,6 +608,8 @@ def work(t, units):
         ]
     if t.cell == 'Motors':
         return motors(t)
+    if t.cell == 'Axis':
+        return axes_of_line(t)
     if t.cell == 'Lift':
         name = t.moves[0]['motor']
         a = next(a for a in t.axes if a['axis'] == name)
@@ -660,6 +712,26 @@ def turned(t):
 
 
 # --- all together ---
+def axes_of_line(t):
+    """One tray after the other for each axis of a line that the cell can do. A pair of rails is two trays.
+    The minutes of the cell come from simaxis.py --minutes, and until it has run for a new tray from process.csv.
+    8 minutes of a person for each: 23 hours at nests and trays in design/Axis/README.md, shared by all trays."""
+    v, out = t.values, []
+    f = H / 'cells/minutes.csv'
+    took = {(r['list'], r['sign']): float(r['minutes']) for r in (rd(f) if f.exists() else ())}
+    n = {r['name']: r for r in rd(D / 'Axis/data/trays.csv')}
+    for r in rd(D / 'Axis/data/axes_on_trays.csv'):
+        for i, k in enumerate(q for q in r['trays'].split('; ') if q):
+            turns = [q['turns'] for q in t.more_rows[k].values() if 'turns' in q]
+            sec = v['tray_s'] + v['look_s'] * int(n[k]['pictures']) / 10 + sum(v['clamp_s'] if q == 1 else v['rail_screw_s'] for q in turns)  # fmt: skip
+            ran = k.startswith(('screw drive', 'linear unit'))
+            sec += v['runin_s'] if ran else v['map_s'] if k.startswith('rail') else 0
+            sec = 60 * took.get((k, n[k]['sign']), sec / 60)
+            t.guessed += [k] if (k, n[k]['sign']) not in took else []
+            out.append([f"{r['axis']} {r['item']}: {k}", k, dict(axis=r['axis'], **(dict(lead=float(r['lead']), stroke=float(r['stroke'])) if ran else {})), round(sec / 60, 1), 8.0])  # fmt: skip
+    return out
+
+
 def rules(t, sig, units, lists):
     """Every rule has to know its signals and has to fit at least one played step, otherwise it is forgotten without anybody noticing."""
     A = {n.split('/')[1] for u in units.values() for n in u}
@@ -668,7 +740,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
@@ -689,9 +761,12 @@ def rules(t, sig, units, lists):
     if any(q['kind'] == 'scale' for q in sig.values()) and not any(r['do'] == 'scales' for r in t.steps):
         t.wrong('the glass scales are read, and no rule takes their zero at home')
     used = ' '.join(r['name'] + ' ' + r['value'] for r in t.steps) + ' '.join(' '.join(q.get('proof', ())) + ' ' + q.get('enable', '') for q in sig.values())  # fmt: skip
+    used += ''.join(
+        f' {k} turn load' for k in ('Upright', 'Side') for r in t.steps if r['do'] == 'screw'
+    )  # the second look at each screw
     for n in sig:
-        base = re.sub(r'\d$', '', n)
-        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] not in ('heat', 'scale'):  # fmt: skip
+        base, one = re.sub(r'\d$', '', n), re.sub(r'\d', '1', n)
+        if n not in used and base not in used and one not in re.sub(r'\{\w+\}', '1', used) and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] not in ('heat', 'scale'):  # fmt: skip
             if not any(l['channel'] == n for l in t.left):
                 t.wrong(f'signal {n} is used by no rule')
     return keep
@@ -702,7 +777,7 @@ def own(cell, name):
     src = str(D / cell / 'src')
     if sys.path[0] != src:
         sys.path.insert(0, src)
-        for n in ('program', 'work', 'cell', 'kit', 'plan', 'pallet'):
+        for n in ('program', 'work', 'cell', 'kit', 'plan', 'pallet', 'lists'):
             sys.modules.pop(n, None)
     return importlib.import_module(name)
 
@@ -812,6 +887,7 @@ def build(t):
         u = dict(hall={}, **u)
         u.setdefault('coat', {})
     sig = signals(t)
+    screws(t)
     lists = played(t, u)
     W = work(t, u)
     if getattr(t, 'more', None):
@@ -828,6 +904,7 @@ def build(t):
         coil=next((r['name'] for r in t.steps if r['do'] == 'coil'), ''),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
+        **(dict(second=own('Axis', 'lists').SECOND) if t.cell == 'Axis' else {}),
         played=sorted(first),
         lists=lists,
         work=W,
@@ -848,7 +925,24 @@ def bench(t, q):
             t.wrong(f'{n}: alone.py does not know what this axis presses with')
     if t.top and {high.get('Press Z')} != t.top:
         t.wrong(f"the drawing has {high['Press Z']} mm under the hot plate, the moves say {t.top}")
+    card = {}
+    if (
+        t.cell == 'Axis'
+    ):  # the card from which the camera learns where it stands: its moves were played like those of a tray
+        L = own('Axis', 'lists')
+        r = next(r for r in rd(D / 'Axis/data/trays.csv') if r['template'] == 'card')
+        if r['places'] != '1 and 2' or r['sign'] != L.sign(L.card_()):
+            t.wrong('the card of the camera was not played as it is now: run design/Axis/src/lists.py --play')
+        A = {a['axis']: float(a['home']) for a in t.axes}
+        card = dict(
+            card=[
+                [m['what'], {name[n]: z(v - A[n]) for n, v in to(m['to']).items() if n in name}]
+                for m in L.card_().rows
+                if m['to']
+            ]
+        )
     return dict(
+        **card,
         alone={name[n]: v[:2] for n, v in far.items() if n in name},  # the coil of the strip turns by hand
         block={k: [n, high.get(n.split('/')[1], 0.0)] for k, n in presses.items()},
     )
@@ -914,6 +1008,12 @@ def test():
         ('a cable on an axis that does not exist', 'Mill', lambda t: row(t.loops, axis='X').update(axis='XX')),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
         ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
+        ('a tray that nobody has played', 'Axis', lambda t: trays(t, [(n, n != 'rack 84 mm', *q) for n, _, *q in _trays()])),
+        ('a tray that was changed after it was played', 'Axis', lambda t: trays(t, [(n, p, n != 'rack 84 mm', *q) for n, p, _, *q in _trays()])),
+        ('a screw without its torque', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'nm' in q).pop('nm')),
+        ('a hole that no picture shows', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'see' in q)['see'].clear()),
+        ('a torque ring that no rule looks at', 'Axis', lambda t: [t.signals.append(dict(row(t.signals, signal='Upright torque ring'), signal='Third torque ring'))]),
+        ('the axis cell without the rule for its bearings', 'Axis', lambda t: [t.steps.remove(q) for q in [q for q in t.steps if q['name'] == 'Y load']]),
     ]  # fmt: skip
     miss = []
     for name, c, f in F:
@@ -961,6 +1061,10 @@ def main():
         if '--check' in sys.argv:
             if not p.exists() or p.read_text(encoding='utf-8') != s:
                 bad.append(f'cells/{c}.json is old: python build_cells.py')
+            if t.guessed:
+                print(
+                    f'note: the minutes of {len({*t.guessed})} trays are only counted, not simulated: python simaxis.py --minutes, then python build_cells.py'
+                )
         elif not t.said:
             p.write_text(s, encoding='utf-8', newline='\n')
             print(f'cells/{c}.json {len(s) / 1000:.0f} kB')

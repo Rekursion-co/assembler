@@ -191,7 +191,11 @@ def arrange(cells, front, set_=cellsets.CELLS):
             shelves[own.name] = own
         here = 'cabinet' if own else CF
         at = {}
-        things = [(d['name'], kind_of(d)) for d in cell.devices]
+        far = [d['name'] for d in cell.devices if d['item'] == 'CAN' and set_.host != set_.cabinet]
+        at |= dict.fromkeys(
+            far, 'host'
+        )  # 5 m is the most for USB, so the adapter lies beside the computer and the CAN cable goes to the drives
+        things = [(d['name'], kind_of(d)) for d in cell.devices if d['name'] not in far]
         if any(d['kind'] == 'heater' for d in cell.devices):
             things += [('Q1', 'DC breaker 16 A'), ('Q2', 'DC breaker 16 A')]
         mains = lambda k: k and (k.startswith('NDR') or k == 'AF09')

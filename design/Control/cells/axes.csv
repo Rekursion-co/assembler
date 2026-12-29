@@ -53,3 +53,18 @@ Motors,hand,Runner finger 1,drive,no,2,,closes until the actuator falls behind
 Motors,hand,Runner finger 2,Runner finger 1,no,2,,both fingers on one drive with a pinion
 Motors,cut,Coil,none,no,0,,pulled by the strip
 Motors,grind,Grind spindle,none,no,0,,a spindle: its speed counts and not its place
+Axis,Axis,Gripper,drive,no,0.5,,lifts first when the axes look for home
+Axis,Axis,Upright,drive,no,3,,the bit goes on until it feels the screw
+Axis,Axis,Side,drive,no,0.5,,
+Axis,Axis,Probe,drive,no,0,,
+Axis,Axis,Hook,drive,no,0,,its spring lifts the fork
+Axis,Axis,Y,drive,no,3,,"the lying bit goes on until it feels the screw, and each hole lies a little beside its place"
+Axis,Axis,X,drive,no,1,,each hole lies a little beside its place
+Axis,Axis,Pull,drive,no,0,,
+Axis,Axis,Shutter,drive,no,0,,
+Axis,Axis,Grip,drive,no,3,,closes until the motor needs its current
+Axis,Axis,Grip B,Grip,no,3,,one motor and one screw move both jaws
+Axis,Axis,Upright turn,drive,yes,0,,a bit sweeps nothing new when it turns
+Axis,Axis,Side turn,drive,yes,0,,
+Axis,Axis,Tray motor 1,tray,yes,0,,the motor of the axis in the first place. It is there only while a tray is plugged in
+Axis,Axis,Tray motor 2,tray,yes,0,,the same in the second place

@@ -307,3 +307,69 @@ Motors,hand,,port,lift,,,port_full,before,ask,,,,,,"Take the last motor out of t
 Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Lay a cap for {motor} into the port and take the last motor out"
 Motors,hand,,grind,rotor waits in the port,gone,,,before,person,,,,,,"Take the rotor out of the hand and lay it aside, then shut the cell"
 Motors,hand,,port,down,,,,before,prove,Cell may run,1,,,,
+Axis,,,start,,,,,,prove,Shutter shut switch,1,,,,
+Axis,,,start,,,,,,prove,Shutter open switch,0,,,,
+Axis,,,start,,,,,,guard,Shutter shut switch,1,,,,
+Axis,,,start,,,,,,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Axis,,,load,shutter opens,,,,before,prove,Tray sensor {place},0,,,,
+Axis,,,load,shutter opens,,,,before,neighbour,,0,,,,
+Axis,,,load,shutter opens.*,,,,before,free,Shutter shut switch,,,,,
+Axis,,,load,shutter opens.*,,,,after,prove,Shutter open switch,1,,,,
+Axis,,,load,shutter opens.*,,,,after,prove,Shutter shut switch,0,,,,
+Axis,,,load,shutter opens.*,,,,after,guard,Shutter open switch,1,,,,
+Axis,,,load,pulls it in|pushes it out,,,,,feed,,60,,,,
+Axis,,,load,pulls it in|pushes it out,,,,before,guard,Pull load,,-50,50,,
+Axis,,,load,pulls it in|pushes it out,,,,before,least,Pull load,,5,,,"The hook moves without a tray: it did not catch the bar, or the drive does not say its current. Look at the hook"
+Axis,,,load,pulls it in|pushes it out,,,,after,free,Pull load,,,,,
+Axis,,,load,pulls it in,,,,after,prove,Tray sensor {place},1,,,,
+Axis,,,load,pulls it in,,,,after,lies,{place},1,,,,
+Axis,,,load,shutter closes.*,,,,before,free,Shutter open switch,,,,,
+Axis,,,load,shutter closes.*,,,,after,prove,Shutter shut switch,1,,,,
+Axis,,,load,shutter closes.*,,,,after,prove,Shutter open switch,0,,,,
+Axis,,,load,shutter closes.*,,,,after,guard,Shutter shut switch,1,,,,
+Axis,,,load,shutter closes.*,,,,after,neighbour,,-1,,,,
+Axis,,,load,shutter opens for the finished tray,,,,before,prove,Tray sensor {out},1,,,,
+Axis,,,load,shutter opens for the finished tray,,,,before,neighbour,,1,,,,
+Axis,,,load,pushes it out,,,,after,prove,Tray sensor {out},0,,,,The finished tray did not go out: look at the hook
+Axis,,,load,pushes it out,,,,after,lies,{out},0,,,,
+Axis,,,(rail|drive|unit|rack|own unit),camera over the holes,,,,after,camera,Camera,,,,,
+Axis,,,.*,jaws close,,,,before,guard,Y load,,-60,60,,
+Axis,,,.*,jaws close,,,,after,squeeze,Grip load,3,grip_N,2*grip_N,,
+Axis,,,.*,jaws close,,,,after,guard,Grip load,,0.3*grip_N,3*grip_N,,The part slipped out of the jaws: look where it is
+Axis,,,.*,leaves the .*,put,,,before,free,Grip load,,,,,
+Axis,,,rail|rack,press the ra.* against its edge,,,,after,squeeze,Grip load,3,grip_N,2*grip_N,,The jaws find no rail beside the hole: look how it lies in its nest
+Axis,,,.*,pushes it onto the rail|onto the shaft|onto both shafts|against block and motor|over the pulleys|presses them into the block,,,,,feed,,8,,,,
+Axis,,,.*,pushes it onto the rail|onto the shaft|onto both shafts|against block and motor|over the pulleys,,,,before,guard,Y load,,-3*push_N-20,3*push_N+20,,The part sticks: open the hatch and look whether it stands straight. The cell does not push harder by itself
+Axis,,,.*,pushes it onto the rail|onto the shaft|onto both shafts,,,,before,least,Y load,,2,,,"Pushing the part needs no force at all: the drive does not say its current, so a part that sticks would not be noticed. Look at the settings of the drive"
+Axis,,,.*,pushes it onto the rail|onto the shaft|onto both shafts|against block and motor|over the pulleys,,,,after,guard,Y load,,-60,60,,
+Axis,,,drive,presses them into the block,,,,before,guard,Y load,,-60,press_N,,The bearings go in too hard: open the hatch and look whether they stand straight and whether the hole is clean
+Axis,,,drive,presses them into the block,,,,before,least,Y load,,15,,,"The bearings go into their block without a force: the hole is too wide, or they are not there. Look at them"
+Axis,,,drive,presses them into the block,,,,after,guard,Y load,,-60,60,,
+Axis,,,.*,bit into the screw|bit into the socket|bit into the clamp screw|bit through the window|takes the bit,,,,,short,,1.5,,,,
+Axis,,,.*,bit into the screw,,Upright,,after,seat,Upright load,1.5+bit_in_mm,set_down_N/2,,,
+Axis,,,.*,bit into the screw|bit into the socket,,Y,,before,free,Y load,,,,,
+Axis,,,.*,bit into the screw,,Y,,after,seat,Y load,1.5+bit_in_mm,set_down_N/2,,,
+Axis,,,drive,bit into the socket,,,,after,seat,Y load,1.5+bit_in_mm,set_down_N/2,,,The socket for the lock nut does not stand in its place: look at the tray
+Axis,,,drive,takes the bit,,,,after,seat,Upright load,1.5+bit_in_mm,set_down_N/2,,,"No bit stands in the rack: put the right one in. The first hole is for the bit of the screws, the third one for the clamp screws"
+Axis,,,.*,follows the screw|follows the nut,,Upright,,before,screw,Upright torque ring,{nm},{pitch},height_limit_mm,,
+Axis,,,.*,follows the screw|follows the nut,,Y,,before,screw,Side torque ring,{nm},{pitch},height_limit_mm,,
+Axis,,,.*,follows the screw|follows the nut,,,,,kept,,,,,,
+Axis,,,.*,turns the screw until its torque is right,,,,,skip,,,,,,
+Axis,,,.*,bit into the clamp screw|bit through the window,,,,after,tighten,Upright torque ring,{nm},,,,
+Axis,,,.*,probe before .*|probe beside the rail,,,,after,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Axis,,,.*,probe down,,,,,feed,,10,,,,
+Axis,,,.*,probe down,,,,before,feel,Probe body,0,0.05,0.9,,The ball comes down on something: look what stands there
+Axis,,,rail,touches the rail,,,,,feed,,5,,,,
+Axis,,,rail,touches the rail,,,,,short,,0.3,,,,
+Axis,,,rail,touches the rail,,,,before,feel,Probe body,0.4,0.05,0.9,,The rail stands closer than it may: look how it lies in its nest
+Axis,,,rail,touches the rail,,,,after,squeeze,Probe body,0.8,0.15,0.6,,
+Axis,,,rail,along the rail,,,,,pace,,12,,,,
+Axis,,,rail,along the rail,,,,before,guard,Probe body,,0.02,0.7,,"The ball lost the rail on its way: it is far from straight, or the probe is loose"
+Axis,,,rail,along the rail,,,,before,trace,Probe body,,,,,
+Axis,,,rail,along the rail,,,,after,straight,Probe body,straight_um,,,,
+Axis,,,rail,along the rail,,,,after,free,Probe body,,,,,
+Axis,,,.*,probe before the (nut|carriage),,,,before,runin,Tray motor {place} load,drag_Nm*drag_limit,,,,
+Axis,,,.*,touches the nut|touches the carriage,,,,,feed,,5,,,,
+Axis,,,.*,touches the nut|touches the carriage,,,,,short,,0.3,,,,
+Axis,,,.*,touches the nut|touches the carriage,,,,before,feel,Probe body,0.4,0.05,0.9,,The carriage of the axis stands closer than it may: look where it is
+Axis,,,.*,touches the nut|touches the carriage,,,,after,play,Probe body,,0.1,play_limit_um,,

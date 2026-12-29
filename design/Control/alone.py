@@ -9,7 +9,7 @@ import pathlib, sys
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(H), str(H.parent / 'src')]
-import loops
+import cells, loops
 
 FAR, STEP = 26.0, 2.0  # mm or degrees: more than this no bench test needs
 PUSH = {
@@ -74,6 +74,6 @@ def ranges(cell):
 
 
 if __name__ == '__main__':
-    for cell in sys.argv[1:] or ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift'):
+    for cell in sys.argv[1:] or cells.CELLS:
         for n, (lo, hi, a, b) in ranges(cell).items():
             print(f'{cell:7}{n:18}{lo:8g}{hi:8g}  {a}{" | " if a and b else ""}{b}')

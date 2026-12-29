@@ -29,13 +29,15 @@ PE,9,cabinet,earth bar in the cabinet of the cell,377,earth
 PE,10,cabinet,earth bar in the cabinet of the cell,378,earth
 PE,11,cabinet,earth bar in the cabinet of the cell,379,earth
 PE,12,cabinet,earth bar in the cabinet of the cell,380,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,381,earth of the cell
+PE,13,cabinet,earth bar in the cabinet of the cell,381,earth
+PE,14,cabinet,earth bar in the cabinet of the cell,382,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,383,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,G3,cells cabinet,earth bar in the cells cabinet,23,mains of G3
 PEC,G4,cells cabinet,earth bar in the cells cabinet,28,mains of G4
 PEC,G5,cells cabinet,earth bar in the cells cabinet,33,mains of G5
-PEC,main 2,cells cabinet,earth bar in the cells cabinet,381,earth of the cell
+PEC,main 2,cells cabinet,earth bar in the cells cabinet,383,earth of the cell
 X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,52 55,zero of G2
 X0,3,cabinet,zero of 24 V,58 73,brake of Z motor

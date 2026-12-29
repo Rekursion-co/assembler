@@ -13,3 +13,4 @@ Mill,.*,X=-262.071;Lift=0,out of the disc
 Mill,.*,Disc=0,
 Mill,.*,X=0;Y=0,
 Mill,.*,Z=0,
+Axis,.*,X=0;Y=0;Gripper=0;Upright=0;Side=0;Probe=0;Pull=0;Hook=0;Shutter=0;Grip=0;Grip B=0,"all tools are up at the end of a list, so the table and the carriage go home over the trays"

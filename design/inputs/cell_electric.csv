@@ -43,3 +43,14 @@ Axis,front,Hatch,part,"the hatch is 2.3 m above the floor. Who opens it stands o
 Axis,coast_s,2,s,"data/axes.csv: the hook needs 1.5 s from 150 mm/s at 100 mm/s2, and a margin of a third"
 Axis,run_down_s,1,s,"assumption: the table with two full trays holds 0.15 J, its screw stops it within 0.2 s. The three slides stand on threads that hold themselves. The supply needs up to 0.5 s until its 48 V are gone. Measure it"
 Axis,wait_s,2,s,twice the run-down
+long mill cabinet,cabinet_x,8545,mm,"middle of the cabinet of the long mill: behind the end of its housing that has no hatch, its back 20 mm off the sheet. Assumption: 1,400 mm of floor before its door stay free"
+long mill cabinet,cabinet_y,5128,mm,the same
+long mill cabinet,cabinet_z,1350,mm,the height of the other cabinets
+long mill cabinet,plug_x,8545,mm,"assumption: a socket for 230 V and 15 A that comes down from the ceiling over the cabinet"
+long mill cabinet,plug_y,5128,mm,the same
+long mill cabinet,plug_z,2300,mm,the same
+long mill cabinet,plug_A,15,A,"plug and socket of the building, AS/NZS 3112, 15 A. The sum of everything at its limit has to stay below it"
+LongMill,front,Housing sill,part,"side of the two doors. The buttons stand in the middle between them, where a person sees through both"
+LongMill,coast_s,3,s,"as the mill cell: 2 s to stop the spindle, and a margin of one half. The bridge stops within 0.2 s, data/axes.csv"
+LongMill,run_down_s,25,s,"calculated: rotor, shaft and holder 3.2 kg cm2 at 24000 rpm hold 1,010 J and stand after 20 s with 0.04 Nm of friction (spindle_kgcm2 and spindle_drag in design/LongMill/inputs/process.csv, assumptions), and a margin of a quarter. Measure it"
+LongMill,wait_s,60,s,"lock_s in design/LongMill/inputs/process.csv: more than twice the run-down. The drive may have failed, then nothing brakes the spindle"

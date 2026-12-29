@@ -5,7 +5,7 @@ The first line reads its own lists with it. Places come from Electrical/Cabinets
 import collections as C, csv, pathlib
 
 E = pathlib.Path(__file__).resolve().parents[1] / 'Electrical'
-SIZES = (0.5, 1.5, 5, 10)  # m, leads that shops sell and that we buy
+SIZES = (0.5, 1.5, 5, 10, 15)  # m, leads that shops sell and that we buy
 MIDDLE = {'D1': 1420, 'D2': 2900, 'power': 4300}  # mm along the aisle, the same places as in electrical.py
 PLATE = 750  # mm, width of the plate
 WIDE = 800  # mm, width of a cabinet

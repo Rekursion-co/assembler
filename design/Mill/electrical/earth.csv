@@ -16,7 +16,9 @@ Housing front,lug,PE,9,6,1.7,377,"ring lug M6 and toothed washer, paint taken of
 Housing left,lug,PE,10,6,0.7,378,"ring lug M6 and toothed washer, paint taken off"
 Housing right,lug,PE,11,6,1.9,379,"ring lug M6 and toothed washer, paint taken off"
 Housing roof,lug,PE,12,6,1.7,380,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 2,PE,main,10,5.2,381,terminal of the device
+Suction case,lug,PE,13,6,1.4,381,"ring lug M6 and toothed washer, paint taken off"
+Suction outlet,lug,PE,14,6,1.5,382,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 2,PE,main,10,5.2,383,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

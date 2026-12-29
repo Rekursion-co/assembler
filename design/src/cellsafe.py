@@ -107,18 +107,19 @@ def design(cells, setting, set_=cellsets.CELLS):
             if n & bit:
                 w('', (m, '1'), (m, t), f'node number {n} of {m}')
     stop = ctl.pair('stop buttons')
+    halts = [(c, d) for c in cells for d in kinds[c] if d.startswith('Stop button')]
     for k, t in enumerate(ctl.tests(stop)):
         a, b = ('11', '12') if not k else ('21', '22')
         chain(
             '',
             t,
-            [(f'{c} Stop button', a, b, f'WS {c}') for c in cells],
+            [(f'{c} {d}', a, b, f'WS {c}{d[11:]}') for c, d in halts],
             (stop[0], str(stop[1 + k])),
             f'stop buttons, chain {"AB"[k]}',
         )
-    for c in cells:
+    for c, d in halts:
         for a, b in (('11', '12'), ('21', '22')):
-            K[''].append((f'{c} Stop button', a, b, 1, f'{c} Stop button'))
+            K[''].append((f'{c} {d}', a, b, 1, f'{c} {d}'))
     e = [f'{stop[0]}:{stop[i]}' for i in (1, 2)]
     L[''].append(('ES', 'E-STOP', ' '.join(e), 3, 'ms filter', 'no stop button of a cell pressed'))
     if set_.line:
@@ -152,6 +153,7 @@ def design(cells, setting, set_=cellsets.CELLS):
         inputs[c]['pairs'] = [None if g[0] in LAST else ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
         if not set_.line:  # what comes later moves no terminal of the cells before it
             inputs[c]['reset'], inputs[c]['open'] = ctl.one(f'{c} reset'), ctl.one(f'{c} open button')
+            inputs[c]['seen'] = ctl.one(f'{c} seen button') if 'Seen button' in have else None
     for c in cells:
         have = kinds[c]
         I = inputs[c]
@@ -160,9 +162,9 @@ def design(cells, setting, set_=cellsets.CELLS):
         I['buttons'] = sorted(d for d in have if d.startswith('Open button'))
         if set_.line:
             I['open'] = ctl.one(f'{c} open button') if I['buttons'] else None
-        # the lock whose hatch stands nearest to the button
+        # the lock whose hatch stands nearest to the button. The button names the lock or the hatch itself
         names = [have[b]['near'] for b in I['buttons']]
-        I['locks'].sort(key=lambda d: names.index(have[d]['near']) if have[d]['near'] in names else 9)
+        I['locks'].sort(key=lambda d: min((names.index(n) for n in (have[d]['near'], d.removesuffix(' lock')) if n in names), default=9))  # fmt: skip
         if len(I['buttons']) != len(I['locks']):
             raise SystemExit(f'{c}: {len(I["locks"])} locks need as many open buttons in inputs/cell_added.csv, there are {len(I["buttons"])}')  # fmt: skip
 
@@ -230,6 +232,21 @@ def design(cells, setting, set_=cellsets.CELLS):
             L[c].append((p + 'WAY', 'OR', ' '.join(here), '', '', ' or '.join(WAY[c].values())))
             good.append(p + 'WAY')
         seen |= gates
+        far = I.get('seen')
+        if (
+            far
+        ):  # one opening lies out of sight of the reset button: who shuts it confirms there, and that holds until it opens again
+            shut = next(v for d, v in gates.items() if d == have['Seen button']['near'] + ' lock')
+            chain(
+                c,
+                plus('X24B'),
+                [('Seen button', '13', '14', 'WR 2')],
+                (far[0], str(far[1])),
+                'nobody reaches in at the hatch',
+            )
+            K[c].append(('Seen button', '13', '14', 0, 'Seen button'))
+            L[c].append((p + 'SEEN', 'USER RESTART MONITORED', f'{shut} {far[0]}:{far[1]}', '', '', 'the button at the hatch was pressed and let go after it was shut'))  # fmt: skip
+            good.append(p + 'SEEN')
         auto = [v for d, v in gates.items() if 'Shutter' in d]
         may = [p + 'RST', *(['LINE'] if set_.line else []), *auto]
         if o:

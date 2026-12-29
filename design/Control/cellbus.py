@@ -4,7 +4,7 @@ python cellbus.py            says for each cell what is still missing before the
 python cellbus.py --test     every signal goes through real frames to a made-up module and back. Planted mix-ups of wires and addresses have to be noticed
 """
 
-import csv, json, pathlib, random, re, sys, collections as C
+import csv, json, pathlib, random, re, sys, threading, time, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -133,9 +133,14 @@ class Wires(B.Bus):
         s.now = s.t_ec = 0.0
         s.mod, s.by, s.row = {}, C.defaultdict(list), C.defaultdict(list)
         s.next, s.turn, s.quick, s.hand, s.ref = C.Counter(), C.Counter(), set(), {}, {}
-        s.done_at, s.unknown, s.small, s.full, s.can, s.turns = C.defaultdict(float), [], {}, {}, {}, []
+        s.done_at, s.unknown, s.small, s.full, s.two, s.can, s.turns = C.defaultdict(float), [], {}, {}, {}, {}, []
         names = {}  # small drive -> its two channels
         s.gate = []
+        s.eyes, s.shots, s.aside = (
+            {},
+            {},
+            True,
+        )  # camera -> what takes a picture with it, and the picture that was asked for last
         for cell in dict.fromkeys(c['cell'] for c in cfg['machines'].values()):
             known = maps_of(cell) if maps is None else maps
             q_ = cells.load(cell)
@@ -144,6 +149,10 @@ class Wires(B.Bus):
                 at = cell, r['module'], int(r['channel'])
                 n, g = sig.get(at, (r['device'], {}))
                 s.full[at] = g.get('full', 1.0)
+                s.two[at] = 'low' in g and g['low'] <= -0.2 * g['full'] and g['kind'] == 'ai'
+                if r['type'] == 'USB':
+                    s.eyes[at] = None  # run.py puts the camera of site.json here
+                    continue
                 if r['type'] == 'CAN':
                     s.can[at] = next(k for k, w in can(cell).items() if w['device'] == r['device'])
                     continue
@@ -168,7 +177,7 @@ class Wires(B.Bus):
                     (q.fast if n == BEAM else q.short).add(i)
                 if r['signal'].startswith('place'):
                     names.setdefault(f"{cell}/{r['device']}", {})['setpoint' if r['direction'] == 'out' else 'position'] = (r['module'], at[2], r['type'])  # fmt: skip
-                if n in ('Cell may run', 'Power is on') or r['type'] == 'IB':
+                if n in ('Cell may run', 'Power is on') or r['type'] in ('IB', 'LC3'):
                     s.quick.add(q)  # asked every second time on its line
                 if n in ('Cell may run', 'Power is on'):
                     s.gate.append(at)
@@ -259,10 +268,39 @@ class Wires(B.Bus):
         if q.kind == 'IB':
             v = s._board(q, a)
         elif q.map:
-            v = (q.val[a[2] - 1] - q.map['zero'][a[2] - 1]) / q.map['one'][a[2] - 1] * q.map['unit']
+            c = s.cal.get('ring', {}).get(q.uses.get(a[2]))
+            v = (q.val[a[2] - 1] - q.map['zero'][a[2] - 1]) / q.map['one'][a[2] - 1] * q.map['unit'] if c is None else (q.val[a[2] - 1] - c['zero']) * c['one']  # fmt: skip
         else:
             return q.an[a[2] - 1]
-        return 0 if v is None else 4000 + 16000 * v / s.full[a[0].split()[0], str(a[1]), a[2]]
+        at = a[0].split()[0], str(a[1]), a[2]
+        if v is not None and s.two.get(at):  # shows to both sides of zero
+            return 12000 + 8000 * v / s.full[at]
+        return 0 if v is None else 4000 + 16000 * v / s.full[at]
+
+    def count(s, a):
+        """What a module that only counts shows, before anybody has said what it means."""
+        q = s.mod[s._at(a)]
+        return None if q.lost or not q.map else q.val[a[2] - 1]
+
+    def picture(s, a, key):
+        """A picture that was taken after somebody asked for it with this key, or None while there is none yet. The camera needs up to a second, so it works beside the lines."""
+        q = s.shots.get(a)
+        if q is None or q['key'] != key and q['done'] or q['done'] and q['img'] is None:
+            q = s.shots[a] = dict(key=key, done=False, img=None)
+            if s.aside:
+                threading.Thread(target=s._shoot, args=(a, q), daemon=True).start()
+            else:  # simulated time does not wait for a thread
+                s._shoot(a, q)
+        return q['img'] if q['done'] and q['key'] == key else None
+
+    def _shoot(s, a, q):
+        try:
+            q['img'] = s.eyes[a]() if s.eyes.get(a) else None
+        except Exception as e:  # noqa: BLE001  a camera may fail in many ways, the program says that no picture comes
+            q['why'] = str(e)
+        if q['img'] is None and s.aside:
+            time.sleep(0.5)  # not again at once
+        q['done'] = True
 
     def temp(s, a):
         """Degrees C. Far too hot stands for: nobody knows. The controller shows 30000 and more, or -30000, when its sensor is open or outside its range."""
@@ -331,7 +369,14 @@ def lacks(cell, has=None, known=None, wait=None):
     if kind('ib') and 'ib' not in has:
         say(kind('ib'), 'the input board is the card C1 with the program c1gauge, see electronics/C1/gauge. It is simulated, never built. The bench test has to read its version and to push the ball')  # fmt: skip
     say([n for n in kind('ib') if 'axis' in q['signals'][n] and n not in has.get('angle', {})], 'the bench test has to find what it shows at each place of its axis')  # fmt: skip
-    say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['module'] in asked and r['type'] not in (*B.KNOWN, *known, 'CAN', 'IB')}), 'nobody knows its registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py')  # fmt: skip
+    say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['module'] in asked and r['type'] not in (*B.KNOWN, *known, 'CAN', 'IB', 'USB')}), 'nobody knows its registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py')  # fmt: skip
+    rings = [
+        n
+        for n in kind('ai')
+        if any(r['type'] == 'LC3' and r['module'] == q['signals'][n]['at'][1] for r in channels(cell))
+    ]
+    say([n for n in rings if n not in has.get('ring', {})], 'the bench test has to find what it shows without a load and under a known torque')  # fmt: skip
+    say(kind('camera') if 'camera' not in has else [], 'the bench test has to find where it stands: the upright driver makes its dots on a card')  # fmt: skip
     push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
     say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
     say([n for n in push if not F[q['signals'][n]['at'][1]].get('torque')], 'this drive does not know its torque, only how far the motor hangs behind: 20 counts of 4000 at most, and perhaps nothing while it stands. Whether that follows the force has to be seen on the bench, with a force gauge. If not, the motor has to move to a D4, which sends its torque')  # fmt: skip
@@ -491,12 +536,16 @@ def doors():
         push = {s['at'][1] for s in cells.load(c)['signals'].values() if s['kind'] == 'current'} - set(can(c))
         bends = {r['name'] for r in cells.load(c)['rules'] if r['do'] == 'press'}
         all_ = dict(load=dict.fromkeys(push, 1), can=dict.fromkeys(can(c), 1), ib=1, laser=1, numbered=1, passed=1, signed=1, give=dict.fromkeys(bends, 1), angle={'Wrist angle sensor': []})  # fmt: skip
-        known = maps_of(c) | dict(ENC2={})  # a counter whose registers were found
+        turns = [n for n, s in cells.load(c)['signals'].items() if n.endswith('torque ring')] if c == 'Axis' else []
+        if c == 'Axis':
+            all_ |= dict(ring=dict.fromkeys(turns, 1), camera=1)
+        known = maps_of(c) | dict(ENC2={}, LC3={})  # a counter whose registers were found
         if lacks(c, all_, known, []):
             bad.append(f'{c}: does not start although nothing is missing: {lacks(c, all_, known, [])}')
         less = [dict(all_, load={k: 1 for k in push if k != x}) for x in push] + [dict(all_, can={k: 1 for k in can(c) if k != x}) for x in can(c)]  # fmt: skip
-        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *(['ib', 'angle'] if c == 'Gauge' else ['laser'] if c == 'Motors' else []))]  # fmt: skip
+        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *dict(Gauge=['ib', 'angle'], Motors=['laser'], Axis=['ib', 'camera']).get(c, ()))]  # fmt: skip
         less += [dict(all_, give={k: 1 for k in bends if k != x}) for x in bends]
+        less += [dict(all_, ring={k: 1 for k in turns if k != x}) for x in turns]
         n += len(less)
         bad += [f'{c}: starts, or names {lacks(c, q, known, [])}' for q in less if len(lacks(c, q, known, [])) != 1]
         n += 1
@@ -505,6 +554,9 @@ def doors():
     n += 1
     if not any('registers' in x for x in lacks('Motors', dict(load={}), {})):
         bad.append('Motors: starts without the registers of its temperature module')
+    n += 1
+    if not any('registers' in x for x in lacks('Axis', dict(load={}), {})):
+        bad.append('Axis: starts without the registers of its module for load cells')
     print(f'cells that lack something: {n - len(bad)} of {n} kept from starting')
     return bad
 

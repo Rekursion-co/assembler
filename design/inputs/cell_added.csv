@@ -96,3 +96,30 @@ Axis,Tray sensor 2,limit,,Contact block 2,micro switch SS-01GL,24,0,0.01,"di:1 w
 Axis,Shutter shut switch,limit,,at 1034 47 2470,micro switch SS-01GL,24,0,0.01,"di:1 while the shutter is shut",0: the table and the hook stay where they are,no,"a rubber wheel moves the shutter and may slip, so the encoder of its motor does not know the place"
 Axis,Shutter open switch,limit,,at 1728 47 2470,micro switch SS-01GL,24,0,0.01,"di:1 while the shutter is wide open",0: the hook does not go through,no,the same
 Axis,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.6,none,off,no,"for the two small actuators of hook and probe"
+LongMill,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: the long mill stops,yes,"for the person at the doors. Its plate has to say that it stops the long mill and nothing else"
+LongMill,Stop button 2,button,,Hatch,stop button 2 NC,24,0,0.01,safety,pressed: the long mill stops,yes,"finding F153: for the person at the hatch, who stands 3.5 m away from the one at the doors"
+LongMill,Seen button,button,,Hatch,reset button blue 1 NO,24,0.5,0.02,safety,open: no start after the hatch was open,yes,"finding F153: who has shut the hatch confirms there that nobody reaches in at this end. Only then the blue button at the doors does something"
+LongMill,Open button,button,,Door 1,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,"asks for a stop and then opens the lock of the door beside it while it is held. Each opening has its own: else all locks would open together, and every opening would have to be used once before the next start"
+LongMill,Open button 2,button,,Door 2,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for door 2
+LongMill,Open button 3,button,,Hatch,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for the hatch
+LongMill,Air pressure,pressure switch,,Air valves,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 above 6 bar on the side of the mill",0: no start and no tool change,no,the air comes through a hose from the motor cell. The tool comes out only above 6 bar. No buffer tank: only the hose holds air
+LongMill,Air vent,valve,,Air vent,valve 3/2 G1/4 24 V,24,3,0.13,"switched","shut and vented: the hose side stays full, the side of the mill is empty",yes,"a stop takes the air from the valves of the mill, but not from the motor cell"
+LongMill,Suction switch,pressure switch,,Suction filter,pressure switch 20-200 Pa,24,0,0.01,"di:1 while air flows through the filter",0: no cut,no,finding F154: the suction keeps the dust thin
+LongMill,Filter thermostat,thermometer,,Suction filter,thermostat 70 C,24,0,0.01,"di:1 while the filter is cooler than 70 C",open: stop of spindle and suction,no,a spark in the filter. The fan must not feed a fire
+LongMill,Filter thermometer,thermometer,,Filter thermometer,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",over 60 C or no signal: stop of spindle and suction,no,"the thermostat beside it cannot be tried without a fire. This one shows every day that it lives"
+LongMill,Bin code 1,limit,,Chip bin,micro switch SS-01GL,24,0,0.01,"di:1 when the bin for aluminium stands in",,no,"finding F154: a bin for each metal. A tab at the bin works one of two switches"
+LongMill,Bin code 2,limit,,Chip bin,micro switch SS-01GL,24,0,0.01,"di:1 when the bin for steel stands in",,no,"both 0: no bin. Both 1: a fault"
+LongMill,Tool released,limit,,Cylinder wall,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the drawbar is pushed down",,no,the disc and the rack must not pull a tool that is still held
+LongMill,Tool held,limit,,Cylinder wall,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the drawbar stands high and holds a tool",0: the spindle must not turn,no,a loose tool at 24000 rpm flies away
+LongMill,Spindle water,pressure switch,,Water pump,flow switch 1 l/min,24,0,0.01,"di:1 while water flows",0: the spindle stops,no,the winding would burn without water
+LongMill,Spindle brake resistor,other,,control,brake resistor of an ODrive,48,20,0.4,none,cold,no,"the spindle gives back 1,010 J in 2 s. The supply cannot take it"
+LongMill,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,windows in the doors
+LongMill,Blow air switch,pressure switch,,Blow air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while cone air or seal air is there",0: no tool change and no cut,no,"one switch behind a shuttle valve looks at both valves. At each start the program opens one after the other"
+LongMill,Tray 1 code 1,limit,,Chip tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for aluminium lies in place 1",0 and no other one: no cut,no,"finding F154: two sets of trays, one for each metal. A tab at the tray works one of two switches, as at the bin"
+LongMill,Tray 1 code 2,limit,,Chip tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for steel lies in place 1",0 and no other one: no cut,no,"both 0: no tray. Both 1: a fault"
+LongMill,Tray 2 code 1,limit,,Chip tray 2,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for aluminium lies in place 2",0 and no other one: no cut,no,the same
+LongMill,Tray 2 code 2,limit,,Chip tray 2,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for steel lies in place 2",0 and no other one: no cut,no,the same
+LongMill,Tray 3 code 1,limit,,Chip tray 3,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for aluminium lies in place 3",0 and no other one: no cut,no,the same
+LongMill,Tray 3 code 2,limit,,Chip tray 3,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for steel lies in place 3",0 and no other one: no cut,no,the same
+LongMill,Tray 4 code 1,limit,,Chip tray 4,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for aluminium lies in place 4",0 and no other one: no cut,no,the same
+LongMill,Tray 4 code 2,limit,,Chip tray 4,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for steel lies in place 4",0 and no other one: no cut,no,the same

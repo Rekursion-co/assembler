@@ -319,6 +319,10 @@ class Drive:
         s.ok = True
         on = bool(x & HOME)
         s.at = s.raw - s.home
+        if (
+            s.di is not None and on != s.di and s.edge is None and s.free == 'free'
+        ):  # an axis in a tray: nobody knows its mark yet
+            s.met = (s.raw + old) / 2 - s.home
         if s.di is not None and on != s.di and s.edge is not None:
             met = (s.raw + old) / 2 - s.home
             off = met - s.edge

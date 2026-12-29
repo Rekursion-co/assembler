@@ -69,7 +69,9 @@ flowchart TD
 | `ring.py` | The second way to the drives: where a cable is open, whether new work may begin, and the test with a person |
 | `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
 | `bench.py` | Start-up test of one machine |
-| `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure, and the tray lift: their moves, their wires and channels, and the tables made for them |
+| `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure, the axis cell and its tray lift: their moves, their wires and channels, and the tables made for them |
+| `trays.py` | Orders that only the axis cell has: a screw to its torque, a part pushed on, a hole looked for, the run-in of a finished axis |
+| `holes.py` | Finds the holes of an axis in a picture, and learns from dots on a card where the camera stands |
 | `lie.py` | How a part lies in the hand of the gauge cell, from the touches of the ball. The cutter follows the real edge |
 | `partlists.py` | Lists of moves for the real parts of the gauge cell, which are made on the control computer. Only a list runs that was proved with the tables of today |
 | `cellbench.py` | First start of a cell. It leads a person through safety, axes, inputs, outputs, forces and drives, and writes down what it finds. After the first piece of the gauge cell it learns where ball and cutter stand |

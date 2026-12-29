@@ -1,0 +1,81 @@
+cabinet,device,kind,x,y,width,height,depth
+LongMill: Cabinet,U2,D4 flat,30,500.0,120,160,30
+LongMill: Cabinet,U1,CL57E-4A,155,500.0,39,148,94
+LongMill: Cabinet,G4,UHP-1500-48,30,130.0,140,310,41
+LongMill: Cabinet,G3,UHP-500-48,175,130.0,81,233,31
+LongMill: Cabinet,G5,UHP-500-48,261,130.0,81,233,31
+LongMill: Cabinet,U3,ODrive Pro,199,505.0,70,100,45
+LongMill: Cabinet,Spindle brake resistor,brake resistor,274,505.0,50,100,30
+LongMill: Cabinet,Radiator fan drive,small drive,329,495.0,76,118,35
+LongMill: Cabinet,Water pump drive,small drive,410,495.0,76,118,35
+LongMill: Cabinet,M2,module,491,495.0,71,91,60
+LongMill: Cabinet,M3,module,567,495.0,71,91,60
+LongMill: Cabinet,M4,module,347,125.0,71,91,60
+LongMill: Cabinet,M5,module,423,125.0,71,91,60
+LongMill: Cabinet,KB,relay board 4,499,125.0,75,90,60
+LongMill: Cabinet,F1:1,fuse terminal,30,4,8.2,62,57
+LongMill: Cabinet,F1:2,fuse terminal,38.2,4,8.2,62,57
+LongMill: Cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57
+LongMill: Cabinet,F1:4,fuse terminal,54.6,4,8.2,62,57
+LongMill: Cabinet,F1:5,fuse terminal,62.8,4,8.2,62,57
+LongMill: Cabinet,F1:6,fuse terminal,71.0,4,8.2,62,57
+LongMill: Cabinet,F2:1,fuse terminal,79.2,4,8.2,62,57
+LongMill: Cabinet,F2:2,fuse terminal,87.4,4,8.2,62,57
+LongMill: Cabinet,F3:1,fuse terminal,95.6,4,8.2,62,57
+LongMill: Cabinet,F3:2,fuse terminal,103.8,4,8.2,62,57
+LongMill: Cabinet,F3:zero 1,terminal,112.0,4,5.2,45,45
+LongMill: Cabinet,F3:zero 2,terminal,117.2,4,5.2,45,45
+LongMill: Cabinet,X0:1,terminal,122.4,4,5.2,45,45
+LongMill: Cabinet,X0:2,terminal,127.6,4,5.2,45,45
+LongMill: Cabinet,X0:3,terminal,132.8,4,5.2,45,45
+LongMill: Cabinet,X0:4,terminal,138.0,4,5.2,45,45
+LongMill: Cabinet,X0:5,terminal,143.2,4,5.2,45,45
+LongMill: Cabinet,X0:6,terminal,148.4,4,5.2,45,45
+LongMill: Cabinet,X0:7,terminal,153.6,4,5.2,45,45
+LongMill: Cabinet,X0:8,terminal,158.8,4,5.2,45,45
+LongMill: Cabinet,X0:9,terminal,164.0,4,5.2,45,45
+LongMill: Cabinet,X1:1,terminal,169.2,4,5.2,45,45
+LongMill: Cabinet,X1:2,terminal,174.4,4,5.2,45,45
+LongMill: Cabinet,X1:3,terminal,179.6,4,5.2,45,45
+LongMill: Cabinet,X1:4,terminal,184.8,4,5.2,45,45
+LongMill: Cabinet,X1:5,terminal,190.0,4,5.2,45,45
+LongMill: Cabinet,X1:6,terminal,195.2,4,5.2,45,45
+LongMill: Cabinet,X1:7,terminal,200.4,4,5.2,45,45
+LongMill: Cabinet,X1:8,terminal,205.6,4,5.2,45,45
+LongMill: Cabinet,X1:9,terminal,210.8,4,5.2,45,45
+LongMill: Cabinet,X1:10,terminal,216.0,4,5.2,45,45
+LongMill: Cabinet,X1:11,terminal,221.2,4,5.2,45,45
+LongMill: Cabinet,X1:12,terminal,226.4,4,5.2,45,45
+LongMill: Cabinet,X1:13,terminal,231.6,4,5.2,45,45
+LongMill: Cabinet,X1:14,terminal,236.8,4,5.2,45,45
+LongMill: Cabinet,X1:15,terminal,242.0,4,5.2,45,45
+LongMill: Cabinet,X1:16,terminal,247.2,4,5.2,45,45
+LongMill: Cabinet,X1:17,terminal,252.4,4,5.2,45,45
+LongMill: Cabinet,X1:18,terminal,257.6,4,5.2,45,45
+LongMill: Cabinet,X1:19,terminal,262.8,4,5.2,45,45
+LongMill: Cabinet,Xbrakes:1,terminal,268.0,4,5.2,45,45
+LongMill: Cabinet,Xbrakes:2,terminal,273.2,4,5.2,45,45
+LongMill: Cabinet,Xbrakes:3,terminal,278.4,4,5.2,45,45
+LongMill: Cabinet,Xdrives:1,terminal,283.6,4,5.2,45,45
+LongMill: Cabinet,Xmodules:1,terminal,288.8,4,5.2,45,45
+LongMill: Cabinet,Xmodules:2,terminal,294.0,4,5.2,45,45
+LongMill: Cabinet,Xmodules:3,terminal,299.2,4,5.2,45,45
+LongMill: Cabinet,Xoutputs:1,terminal,304.4,4,5.2,45,45
+LongMill: Cabinet,Xoutputs:2,terminal,309.6,4,5.2,45,45
+LongMill: Cabinet,Xsensors:1,terminal,314.8,4,5.2,45,45
+LongMill: Cabinet,Xsensors:2,terminal,320.0,4,5.2,45,45
+LongMill: Cabinet,Xsensors:3,terminal,325.2,4,5.2,45,45
+LongMill: Cabinet,Xsensors:4,terminal,330.4,4,5.2,45,45
+LongMill: Cabinet,Xsensors:5,terminal,335.6,4,5.2,45,45
+LongMill: Cabinet,Xsensors:6,terminal,340.8,4,5.2,45,45
+LongMill: Cabinet,Xsensors:7,terminal,346.0,4,5.2,45,45
+LongMill: Cabinet,Xsensors:8,terminal,351.2,4,5.2,45,45
+LongMill: Cabinet,Xsensors:9,terminal,356.4,4,5.2,45,45
+LongMill: Cabinet,Xsensors:10,terminal,361.6,4,5.2,45,45
+LongMill: Cabinet,Xsensors:11,terminal,366.8,4,5.2,45,45
+LongMill: Cabinet,Xsensors:12,terminal,372.0,4,5.2,45,45
+LongMill: Cabinet,Xvalves:1,terminal,377.2,4,5.2,45,45
+LongMill: Cabinet,Xvalves:2,terminal,382.4,4,5.2,45,45
+LongMill: Cabinet,Xvalves:3,terminal,387.6,4,5.2,45,45
+long mill cabinet,LongMill G1,NDR-240,98,553.8,63,125.2,113.5
+long mill cabinet,LongMill G2,NDR-120,166,553.8,40,125.2,113.5

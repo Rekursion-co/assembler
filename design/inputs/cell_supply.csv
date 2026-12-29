@@ -105,6 +105,8 @@ polycarbonate,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, cont
 polycarbonate,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
 hatch with lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
 hatch with lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
+door with lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
+door with lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
 guard lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
 guard lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
 PR08-2DP,,\+,takes,10,30,DC,,,search,"Autonics PR08: 12 to 24 V DC, 10 to 30 V"

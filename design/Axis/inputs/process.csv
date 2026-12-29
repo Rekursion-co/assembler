@@ -29,7 +29,7 @@ wobble_deg,0.6,deg,"one sigma, a screw hangs a little askew on its bit"
 screw_mm,12,mm,length of the screw that hangs
 runout_mm,0.05,mm,"plus or minus, bit in its holder"
 catch_mm,0.5,mm,"a screw M3 finds its hole if its tip is nearer than this: 0.25 mm of play and 0.25 mm of chamfer"
-retry,2,pieces,"the cell looks for a hole this many times more, a little beside"
+retry,4,pieces,"the cell looks for a hole this many times more, a little beside: once to each side"
 beside_mm,0.25,mm,this far beside
 rest_s,1,s,"at each screw: the last turn goes slowly, and the torque is read"
 set_down_N,30,N,force of a bit on its screw
@@ -79,3 +79,15 @@ runin_s,300,s,"the finished axis runs over its way twenty times, then the probe 
 ready,0.8,share,of the time in which the cell works
 paid_lines,2,lines,the cell has to pay for itself within this many lines
 frame_kg,150,kg,"most that the frame carries for this place, agreed for all cells of the second round"
+soft_Nm,0.98,Nm,"M3 in aluminium, what the makers of rails name for it: see rail_Nm"
+clamp_Nm,0.9,Nm,"clamp screw M3 in the hub of a pulley, a pinion or a coupling. Assumption: ask the maker of the hubs"
+nut_Nm,2.5,Nm,"lock nut M8x1 at the bearings of a ball screw. Assumption, trial P29"
+cover_Nm,0.4,Nm,"screw M3 through a printed cover. More crushes the plastic. Assumption"
+M3_mm,0.5,mm,pitch of the thread
+M4_mm,0.7,mm,pitch of the thread
+M8_mm,1,mm,pitch of the fine thread of the lock nut
+bit_in_mm,2,mm,"so far does a bit go on until it stands in the head of its screw. Assumption"
+idle_Nm,0.3,Nm,"so much do the motor and the gear of a driver need for themselves, seen at the bit, at most. Assumption: the bench test measures it"
+run_mm_s,60,mm/s,"speed of the run-in: with twenty times to and fro the longest axis takes 5 minutes"
+runin_times,20,pieces,to and fro
+home_at_mm,20,mm,"from the home mark of an axis to the place at which the probe meets its carriage. Assumption: at the first axis of each kind the cell measures it and a person looks at it"

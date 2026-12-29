@@ -28,10 +28,11 @@ BEAM = cells.BEAM
 SLOW = 0.1  # share of the full speed at which wheels and fans turn here
 WARM, CREEP = 8.0, 3.0  # K that a heater has to bring, K that nothing else may gain
 FIRST = 'modules', 'supplies', 'safety', 'axes'  # a fault in one of these ends the test
-PARTS = (*FIRST, 'small', 'inputs', 'readings', 'outputs', 'spindles', 'heaters', 'force', 'give', 'odrives', 'scales', 'board', 'laser')  # fmt: skip
+PARTS = (*FIRST, 'small', 'inputs', 'readings', 'outputs', 'spindles', 'heaters', 'force', 'give', 'odrives', 'scales', 'board', 'laser', 'rings', 'camera', 'trays')  # fmt: skip
 STAMP = lambda: time.strftime('%Y-%m-%d')
 # questions for which a hand reaches into the cell, so a hatch is open and the power of every motor is away
-INSIDE = {'mark', 'moved', 'where', 'gap', 'block', 'make', 'load', 'unload'}
+INSIDE = {'mark', 'moved', 'where', 'gap', 'block', 'make', 'load', 'unload', 'lever', 'free', 'card', 'tray'}
+LIFT = 20.0  # degrees by which a motor lifts a weight that hangs on a lever from its rest
 
 
 class CellBench(bench.Bench):
@@ -325,7 +326,7 @@ class CellBench(bench.Bench):
 
     def axes(s):
         for n, a in s.A.items():
-            if a['kind'] != 'servo':
+            if a['kind'] != 'servo' or a.get('loose'):
                 continue
             D, w, turn = a['drives'], n.split('/')[1], a['unit'] == 'degree'
             [s.has['edge'].pop(d, None) for d in D]  # found anew below
@@ -428,7 +429,7 @@ class CellBench(bench.Bench):
     def readings(s):
         """Against an instrument of the person. What rests at zero says nothing there, so it gets a known load."""
         for n, q in s.each(s.sig):
-            if q['kind'] != 'ai' or f'{n} out' in s.sig:
+            if q['kind'] != 'ai' or f'{n} out' in s.sig or n in s.rings_:
                 continue
             s.wait(0.3)
             v, full = s.see(n), q['full']
@@ -561,7 +562,7 @@ class CellBench(bench.Bench):
     def force(s):
         """What a drive shows of its force, against a gauge: without a load, and at some known ones."""
         for n, q in s.each(s.sig):
-            if q['kind'] != 'current' or q['at'][1] in s.can:
+            if q['kind'] != 'current' or q['at'][1] in s.can or n in s.weighed:
                 continue
             d, full = q['at'][1], q['full']
             w, a = next((k, a) for k, a in s.A.items() if d in a['drives'])
@@ -745,6 +746,180 @@ class CellBench(bench.Bench):
         if who:
             s.has['laser'] = who
 
+    # --- what only the axis cell has ---
+    @property
+    def rings_(s):
+        """Torque ring -> (signal of the motor behind it, its axis). They hang on a module that only counts."""
+        counts = {r['module'] for r in cellbus.channels(s.m) if r['type'] == 'LC3'}
+        pair = lambda n: (f"{n.split()[0]} turn load", f"{s.m}/{n.split()[0]} turn")  # noqa: E731
+        return {n: pair(n) for n, q in s.sig.items() if q['kind'] == 'ai' and q['at'][1] in counts}
+
+    @property
+    def weighed(s):
+        """Signals of motors that a weight on a lever measures, and not a gauge."""
+        loose = {d for a in s.A.values() if a.get('loose') for d in a['drives']}
+        return {v for v, _ in s.rings_.values()} | {n for n, q in s.sig.items() if q['kind'] == 'current' and q['at'][1] in loose}  # fmt: skip
+
+    def mean(s, f):
+        L = []
+        s.wait(0.6, lambda: L.append(f()))
+        L = [v for v in L if v is not None]
+        return sum(L) / len(L) if L else None
+
+    def scale(s, n, seen, back):
+        """What one Nm is, from pairs of torque and reading. None when the reading does not follow."""
+        if any(F is None or F < 0.1 for F, _ in seen):
+            return s.fault(f'{n}: nobody knows how much hung on the lever')
+        F, v = seen[-1]
+        if abs(v) < 20:
+            return s.fault(f'{n} does not feel the weight')
+        off = max(abs(b / v * F - f) for f, b in seen)
+        if off > 0.5 * F:
+            return s.fault(f'{n} does not feel the weight')
+        if off > 0.04 * F:
+            return s.fault(f'{n} does not follow the weight: {off:.2f} Nm beside it')
+        if abs(back / v * F) > 0.03 * F:
+            return s.fault(f'{n} does not come back when the weight is gone: {back / v * F:.2f} Nm are left')
+        return F / v
+
+    def rings(s):
+        """Each torque ring and the motor behind it, with weights on a lever at the bit. The motor holds, so both feel the same. A screw gets what the ring says."""
+        for n, (load, w) in s.rings_.items():
+            if s.only and n not in s.only:
+                continue
+            a, at, d = s.A[w], tuple(s.sig[n]['at']), s.A[w]['drives'][0]
+            if not s.ready(w, a):
+                continue
+            ring, motor = lambda: s.mean(lambda: s.bus.count(at)), lambda: s.raw(d)  # noqa: B023
+            s.person('free', f'{n}: nothing may touch the bit. Then Enter', n)
+            if not s.power():  # the motor has to hold for that
+                continue
+            z, v = ring(), motor()
+            if z is None or v is None:
+                s.fault(f'{n}: its module or its drive does not answer')
+                continue
+            R, M = [], []
+            for about in (1.0, 2.5):
+                F = s.person('lever', f"{n}: clamp the lever on the bit and let it lie on its rest. Hang a weight on it, at the upright driver over the roll, that pulls against the way in which a screw is tightened, with about {about:g} Nm. How many Nm is it: newtons times metres", n, about)  # fmt: skip
+                s.slide(a['drives'], a, LIFT)  # the motor lifts it off its rest
+                s.wait(1.0)
+                R.append((F, ring() - z))
+                M.append((F, motor() - v))
+                s.slide(a['drives'], a, 0.0)
+            s.person('free', f'{n}: take weight and lever away. Then Enter', n)
+            if not s.power():
+                continue
+            s.wait(1.0)
+            one, two = s.scale(n, R, ring() - z), s.scale(load, M, motor() - v)
+            s.on(a['drives'], False)
+            if one and one * R[-1][1] > 0 and two:
+                s.has.setdefault('ring', {})[n] = dict(zero=round(z, 1), one=one)
+                s.has['load'][d] = dict(zero=round(v, 1), full=round(s.sig[load]['full'] / two, 1))
+
+    def camera(s):
+        """Where the camera stands beside the upright driver. The driver has a felt pen in place of its bit and makes its dots itself, then the camera looks at them. The moves were played like those of a tray."""
+        n = next((n for n, q in s.sig.items() if q['kind'] == 'camera'), None)
+        if n is None:
+            return
+        import holes
+
+        k = f'{s.m}/Upright'
+        W = f'{s.m}/X', f'{s.m}/Y', k
+        if not all([s.ready(w, s.A[w]) for w in W]):
+            return
+        s.person('card', 'Put the felt pen into the upright bit holder, its tip as deep as that of the bit. Lay the white card with the step into an empty tray in the first place, against its pins. No other tray, all other tools up. Shut the hatch. Then Enter', n)  # fmt: skip
+        if not s.power():
+            return
+        rest = s.see('Upright load') or 0.0
+        for what, to in s.q['card']:
+            to = {w: x for w, x in to.items() if w in W}
+            down = what.endswith('pen on the card')
+            for w, x in to.items():
+                s.go_to(w, x + (3.0 if down else 0.0))
+            s.stand(to)
+            at = 3.0
+            while down and abs((s.see('Upright load') or 0.0) - rest) < 5.0:
+                at -= 0.1
+                if at < -2.0:
+                    s.fault(f'{n}: the pen does not come to the card: look how deep it sits in its holder')
+                    s.go_to(k, 0.0)
+                    s.stand({k: 0.0})
+                    return s.on(s.A[k]['drives'], False)
+                s.go_to(k, to[k] + at, 0.1)
+                s.stand([k])
+            if 'camera' in what:
+                s.wait(0.5)
+                img, t = [None], s.t
+
+                def shot():
+                    img[0] = s.bus.picture(tuple(s.sig[n]['at']), t)  # noqa: B023
+                    return img[0] is not None
+
+                if not s.wait(10.0, shot):
+                    s.fault(f'{n} gives no picture: look at its cable, at its ring light and at site.json')
+                    continue
+                q = holes.learn(img[0])
+                if isinstance(q, str):
+                    s.fault(f'{n}: {q}')
+                else:
+                    s.has['camera'] = q[0]
+        for w in W:
+            s.on(s.A[w]['drives'], False)
+        s.person('free', 'Take the card and the pen out again and put the bit back. Then Enter', n)
+
+    def go_to(s, w, x, speed=30.0):
+        a = s.A[w]
+        for d in a['drives']:
+            far = abs(x - s.bus.position(d) / a['per_mm'])
+            s.bus.move(d, x * a['per_mm'], max(far / speed, 0.05), 0.0)
+
+    def stand(s, W):
+        return s.wait(60.0, lambda: all(s.bus.standstill(d) for w in W for d in s.A[w]['drives']))
+
+    def trays(s):
+        """The contacts under both places, with a finished axis in its tray: its motor turns, its home switch comes, and the drive shows its torque."""
+        for n, a in s.A.items():
+            if not a.get('loose'):
+                continue
+            load = next(k for k, q in s.sig.items() if q['kind'] == 'current' and q['at'][1] == a['drives'][0])
+            if s.only and load not in s.only:
+                continue
+            d, p = a['drives'][0], n[-1]
+            s.person('tray', f'Place {p}: take a finished axis with a screw of 5 mm for each turn or less, plug it into its tray, push its carriage by hand to about 30 mm from its home switch and lay the tray against the stop. Its motor shaft has to be free at its back. Then Enter', n)  # fmt: skip
+            s.bus.clear(d)
+            if not s.on([d], True):
+                s.fault(f'the motor in place {p} does not switch on ({s.bus.chain.error(d) or d}): look at the pins of the contact block and at its cable')  # fmt: skip
+                s.on([d], False)
+                continue
+            z = s.bus.position(d) / a['per_mm']
+            s.slide([d], a, z + 360.0, 45.0)
+            if not s.person('turned', f'Place {p}, through the window: did its motor make one turn, and the carriage go away from the home mark of the axis (y/n)', n):  # fmt: skip
+                s.fault(f'the motor in place {p} turns the wrong way or not at all: two wires of a winding are swapped, or it is the motor of the other place')  # fmt: skip
+            s.bus.met(d, True)
+            for k in range(60):  # back, a quarter of a turn at a time, until the switch comes
+                s.slide([d], a, z + 360.0 - 90.0 * (k + 1), 90.0)
+                if s.bus.met(d) is not None:
+                    break
+            else:
+                s.fault(
+                    f'the home switch of the axis in place {p} does not reach its drive, 14 turns back from where the carriage stood'
+                )
+            z = s.bus.position(d) / a['per_mm']
+            v = s.raw(d)
+            F = s.person('lever', f'Place {p}: clamp the small lever on the free end of the motor shaft and let it lie on its rest. Hang a weight on it, about 0.2 Nm, that pulls against the way in which the carriage goes away from the home switch. How many Nm is it', load, 0.2)  # fmt: skip
+            s.slide([d], a, z + LIFT)
+            s.wait(1.0)
+            seen = [(F, s.raw(d) - v)]
+            s.slide([d], a, z)
+            s.person('free', f'Place {p}: take weight and lever away. Then Enter', load)
+            if not s.power():
+                continue
+            s.wait(1.0)
+            one = s.scale(load, seen, s.raw(d) - v)
+            s.on([d], False)
+            if one:
+                s.has['load'][d] = dict(zero=round(v, 1), full=round(s.sig[load]['full'] / one, 1))
+
 
 # --- the first piece of the gauge cell ---
 FAR = 0.4  # mm that cutter or ball may stand beside their places. More is no tolerance but a mistake
@@ -824,8 +999,8 @@ def masters(has, ask, P):
 
 
 # --- a real person and real wires ---
-YES = 'dead', 'confirm', 'works', 'plug'
-NUMBER = 'piece', 'paper', 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block'
+YES = 'dead', 'confirm', 'works', 'plug', 'turned'
+NUMBER = 'piece', 'paper', 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block', 'lever'
 
 
 def asking(kind, text, *more):
@@ -892,6 +1067,8 @@ class Hand:
         )  # off: marks that are in the wrong place
         s.backward, s.shown, s.wrong = set(), {}, set()  # turns the other way round. dial -> share of its value
         s.sticks = set()  # locks that do not give the power back
+        # signals that show only a share of a small weight, something when it is gone, or nothing at all
+        s.light, s.stays, s.numb = {}, set(), set()
         s.asked = []
         s.push = None  # (axis, mm): what somebody pushes while the hatch is open
         s.blind = []  # orders that move or switch something on while nobody has shut the cell and pressed its button
@@ -988,6 +1165,40 @@ class Hand:
         F = s.w.springs(n.split()[0])[1] if n in s.b.q['block'] else s.w.shown(n)
         return round(F * s.dice.uniform(0.99, 1.01), 2)
 
+    # the axis cell: levers with weights, the card, a tray with an axis
+    def lever(s, n, about):
+        """The weight lies on its rest until the motor lifts it."""
+        F = round(about * s.dice.uniform(0.93, 1.07), 3)
+        w = (
+            s.b.rings_[n][1]
+            if n in s.b.rings_
+            else next(k for k, a in s.b.A.items() if s.b.sig[n]['at'][1] in a['drives'])
+        )
+        z = s.w.z(w)
+        for k in (n, *s.b.rings_.get(n, ())[:1]):
+            v = 0.0 if k in s.numb else F * s.light.get(k, 1.0) if about < 2 else F
+            s.w.hung[k] = lambda v=v: v if s.w.z(w) - z > 0.5 * LIFT else 0.0
+        return F
+
+    def free(s, n):
+        for k in (n, *s.b.rings_.get(n, ())[:1]):
+            s.w.hung.pop(k, None)
+            if k in s.stays:
+                s.w.stuck[k] = 0.3
+        s.w.card = None
+
+    def card(s, n):
+        s.w.card = {}
+
+    def tray(s, n):
+        place, z = int(n[-1]), s.w.z(n)
+        s.was = s.r.truth(n, None)
+        s.w.own.trays[place] = True
+        s.w.own.axis = dict(place=place, lead=5.0, zero=z - 360.0 * 30.0 / 5.0, c=30.0, stroke=120.0, v=0.0)
+
+    def turned(s, n):
+        return 300 < s.r.truth(n, None) - s.was < 420
+
     # plugs
     def plug(s, d):
         s.r.can[d].dark = True
@@ -1001,13 +1212,41 @@ class Hand:
 def table(cell, seed=1, cycle=ethercat.CYCLE):
     """The cell as it stands on the first day, with simulated drives and modules: empty, nothing was ever made in it, and a person can push and pull at everything."""
     import random
-    import simcell, simwire
+    import simaxis, simcell, simwire
 
     class Table(simcell.World):
         def shown(w, n):
+            if n in w.hung:
+                return w.hung[n]()
             return w.force(n) if w.q['signals'][n]['kind'] == 'current' and n not in w.stuck else super().shown(n)
 
+        def pen(w):
+            """How hard the pen presses on the card. Where it touches it leaves a dot."""
+            z = {k: w.z(f'Axis/{k}') for k in ('X', 'Y', 'Upright')}
+            for i, (x, y, top) in enumerate(w.dots):
+                if abs(z['X'] - x) < 3 and abs(z['Y'] - y) < 3:
+                    deep = top - 0.4 - z['Upright']  # this pen sits a little too high in its holder
+                    if deep > 0 and w.writes and i != w.dry:
+                        w.card[i] = z['X'] - x, z['Y'] - y
+                    return 30.0 * max(deep, 0.0) * (w.writes or 0)
+            return 0.0
+
+        def seen(w):
+            """What the camera shows of the card."""
+            if 'Camera' in w.dead or w.card is None:
+                return None
+            at = next(to for what, to in w.q['card'] if 'camera' in what)
+            by = w.z('Axis/X') - at['Axis/X'], w.z('Axis/Y') - at['Axis/Y']
+            see = [
+                [i, x + by[0] - w.card[i][0], y - by[1] + w.card[i][1], 3.0, up]
+                for i, x, y, _, up in simaxis.holes.card()
+                if i in w.card
+            ]
+            return simaxis.holes.draw(w.own.eye, see, noise=3.0, light=200)
+
         def force(w, n):
+            if n == 'Upright load' and w.card is not None:
+                return w.pen()
             if n not in w.gauges:
                 return 0.0
             axis, side, at, k = w.gauges[n]
@@ -1029,13 +1268,19 @@ def table(cell, seed=1, cycle=ethercat.CYCLE):
     r = simwire.Hard(cell, seed)
     dice = random.Random(seed)
     r.w.__class__ = Table  # the simulated bus has made its own world
-    r.w.gauges, r.w.block = {}, {}
+    r.w.hung = {}
+    r.w.gauges, r.w.block, r.w.card, r.w.writes, r.w.dry = {}, {}, None, 1.0, None
+    if 'card' in r.w.q:
+        C = [to for _, to in r.w.q['card']]
+        r.w.dots = [(C[i]['Axis/X'], C[i]['Axis/Y'], C[i + 1]['Axis/Upright']) for i in range(1, len(C) - 3, 3)]
     for d in r.can:
         r.chain.of[d].d[d].hw = None  # nobody has read the versions yet
     b = CellBench(cell, r.connect({}, cycle=cycle), None, r.cfg)
+    for at in r.bus.eyes:
+        r.bus.eyes[at] = r.w.seen
     r.w.plant = simcell.R.Plant(r.cfg, r.bus, None)  # for the picture of the cell only, it does not run
     for n, a in b.A.items():  # nobody has set the axes exactly to their marks
-        if a['kind'] == 'servo' and not a.get('feed'):
+        if a['kind'] == 'servo' and not a.get('feed') and not a.get('loose'):
             side, most = b.free(n)
             x = side * dice.uniform(0.0, min(3.0, most - 0.3))
             for d in a['drives']:
@@ -1202,7 +1447,7 @@ def planted(cell):
     for n in [n for n in kind('turns') if n not in proofs][:1]:
         add(f'{n} gives no pulses', 'inputs', lambda r, b, h, n=n: h.asleep.add(n), n, only=[n])
     for n in kind('ai'):
-        if f'{n} out' in sig:
+        if f'{n} out' in sig or n.endswith('torque ring'):
             continue
 
         def off(r, b, h, n=n, by=0.0):
@@ -1242,6 +1487,30 @@ def planted(cell):
             only=[n],
         )
 
+    # what only the axis cell has
+    for ring in [n for n in kind('ai') if n.endswith('torque ring')][:1]:
+        behind = f'{ring.split()[0]} turn load'
+        own_ = sig[behind]['at'][1]
+        see = lambda name, plant, *words, ring=ring: add(name, 'rings', plant, *words, only=[ring])  # noqa: E731
+        see(f'the {ring} feels nothing', lambda r, b, h: h.numb.add(ring), ring, 'does not feel')
+        see(f'the {ring} is bent', lambda r, b, h: h.light.update({ring: 0.6}), ring, 'does not follow')
+        see(f'something still hangs on the {ring}', lambda r, b, h: h.stays.add(ring), ring, 'weight')
+        see(f'the drive behind the {ring} says nothing', lambda r, b, h: setattr(r.dr[own_], 'push', lambda: 30.0), behind, 'does not feel')  # fmt: skip
+    if 'card' in q:
+        see = lambda name, plant, *words: add(name, 'camera', plant, *words)  # noqa: E731
+        see('the camera is not plugged in', lambda r, b, h: r.w.dead.add('Camera'), 'no picture')
+        see('the pen does not reach the card', lambda r, b, h: setattr(r.w, 'writes', 0), 'does not come to the card')
+        see('the camera stands 4 mm beside its place', lambda r, b, h: setattr(r.w.own, 'eye', r.w.own.eye | dict(x=4.0)), 'set the camera right')  # fmt: skip
+        see('a dot is missing on the card', lambda r, b, h: setattr(r.w, 'dry', 2), 'dots are found')
+    for tray in [n for n, a in A.items() if a.get('loose')][:1]:
+        its = A[tray]['drives'][0]
+        load_ = next(k for k in kind('current') if sig[k]['at'][1] == its)
+        see = lambda name, plant, *words, load_=load_: add(name, 'trays', plant, *words, only=[load_])  # noqa: E731
+        see('a pin under the first place makes no contact', lambda r, b, h: r.w.gone.add('plug'), 'place 1 does not switch on')  # fmt: skip
+        see('the motor in the first place turns the wrong way', lambda r, b, h: odd(r, its, -1), 'place 1 turns the wrong way')  # fmt: skip
+        see('the home switch of the axis does not come through', lambda r, b, h: r.w.gone.add('mark'), 'home switch of the axis in place 1')  # fmt: skip
+        see('the drive of the first place says no torque', lambda r, b, h: setattr(r.dr[its], 'push', lambda: 30.0), load_, 'does not feel')  # fmt: skip
+
     # what turns, and what gives volts
     for n in kind('spindle', 'dial'):
         s = sig[n]
@@ -1274,7 +1543,7 @@ def planted(cell):
         add(f'the thermocouple of {two} is broken', 'heaters', lambda r, b, h: r.w.wire.update({two: 31000}), two)
     for n in kind('current'):
         d = sig[n]['at'][1]
-        if d in can:
+        if d in can or 'turn load' in n or n.startswith('Tray motor'):
             continue
         axis = short(next(k for k, a in A.items() if d in a['drives']))
         add(f'the drive of {axis} says nothing about its force', 'force', lambda r, b, h, d=d: setattr(r.dr[d], 'push', lambda: 30.0), axis, 'does not show', only=[n])  # fmt: skip
@@ -1335,6 +1604,14 @@ def right(cell, has):
     for n, L in has.get('angle', {}).items():
         for c, v in L:
             near(f'{n} at {c:g}', v, simcell.wrist(c), 0.2)
+    for n, c in r.cal['ring'].items():
+        near(f'one Nm of the {n}', has.get('ring', {}).get(n, {}).get('one'), c['one'], 0.03 * c['one'])
+    if r.cal['camera']:
+        import holes
+
+        for up in (0.0, 23.0):
+            a, z = (holes.place(c, 15.0, 10.0, up)[0] for c in (has['camera'], r.w.own.eye))
+            near(f'camera at {up:g}, pixels', float(abs(a - z).max()), 0.0, 1.5)
     for n in b.q['block']:
         k = simcell.SPRING[n.split()[0]]
         near(f'give of {n}', has['give'].get(n), (k['load'] + k['rate'] * k['switch']) / k['bends'], 0.08)
@@ -1369,6 +1646,8 @@ def one(job):
         b.A = {n: b.A[n] for n in only}
     elif only:
         b.only = only
+    if part == 'camera':  # an earlier part has found what this drive shows
+        b.has['load'] = {d: dict(zero=30.0, full=800.0) for d in r.press}
     plant(r, b, h)
     b.run((part,))
     said = ' | '.join(b.bad + h.blind[:1])

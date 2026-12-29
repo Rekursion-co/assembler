@@ -81,7 +81,7 @@ def first_line(q, nc=None):
 
 
 def shop(cell, path=None):
-    return (Flow if cell.q['cell'] == 'Motors' else Shop)(cell, path)
+    return dict(Motors=Flow, Axis=Pair).get(cell.q['cell'], Shop)(cell, path)
 
 
 class Shop:
@@ -248,7 +248,7 @@ class Shop:
                 return s.off(r)
             if m.job is None and m.state == 'READY':
                 bad = [q for q in r['results'] if not q['ok']]
-                own = r['spec']['list'] in s.cell.q.get('stand', {}).get('masters', ())  # nobody throws a master away
+                own = s.keeps_bad(r)
                 s.set(
                     r,
                     'done' if not bad else 'look' if own else 'scrap',
@@ -262,6 +262,10 @@ class Shop:
                 s.set(r, 'refused', why)
             else:
                 s.set(r, 'runs')
+
+    def keeps_bad(s, r):
+        """A person looks at this one before anybody throws it away: a master of the gauge cell."""
+        return r['spec']['list'] in s.cell.q.get('stand', {}).get('masters', ())
 
     def drop(s, nr=None):
         """The job on the way becomes scrap. '' or why not now."""
@@ -352,6 +356,74 @@ class Shop:
             if not n
             else f"next: {n['name']}" + ('' if s.going else '. Press Go to start the list')
         )
+
+
+class Pair(Shop):
+    """The axis cell: its table has two places. A tray is worked in one of them, and when the next one comes the finished one goes out from the other, on the same trip of the lift. Its record says which tray lies where, and the sensors of the places have to agree."""
+
+    lift = None  # the list of the tray lift. With it each job orders the trip that it needs
+    trip = None  # a trip that waits: while the shutter looks for its home switch it opens by 2 mm, and that takes the power of the lift away
+
+    def unit(s):
+        return next(iter(s.cell.m.values()))
+
+    def keeps_bad(s, r):
+        return True  # an axis with a bad screw is no scrap: a person puts it right
+
+    def finished(s, nr, good=True):
+        """The person has also looked at the home mark, when it was the first axis of its kind. The next ones are compared with it."""
+        r = s.L[nr]
+        if r['state'] == 'look' and good:
+            m = s.unit()
+            new = {q['kind']: q['off'] for q in r['results'] if 'kind' in q}
+            if new:
+                m.homes |= new
+                m.j.put(machine=m.name, job=m.job, step=m.k, at=dict(m.goal))
+        super().finished(nr, good)
+
+    def places(s, r):
+        return 'both places of the table. Take both trays out, also a finished one'
+
+    def go_home(s):
+        asked = s.home['asked']
+        super().go_home()
+        if s.home and s.home['asked'] and not asked:
+            s.unit().lying = {}
+
+    def tick(s, dt):
+        m = s.unit()
+        if s.going and m.lying and not s.home and not s.run() and not s.next() and s.free(m):
+            n, name = next(iter(m.lying.items()))
+            s.add('the last tray goes out', dict(list=f'tray of place {n}', par={}, pieces=0), 1.0)
+        if s.trip and m.job and m.refs is not None and not m.refs:
+            s.lift.add(*s.trip, 5.6)
+            s.trip = None
+        super().tick(dt)
+
+    def begin(s, m, name, spec):
+        """Chooses the place, and orders the trip of the lift that this job needs."""
+        if m is not s.unit() or spec.get('home') or spec['list'] not in s.cell.q['lists']:
+            return super().begin(m, name, spec)
+        out = [int(n) for n in m.lying]
+        if spec['list'].startswith('tray of'):
+            trip = 'down'
+        else:
+            free = [p for p in (1, 2) if p not in out]
+            if not free:
+                return 'both places of the table are taken: take a tray out first'
+            p, trip = free[0], 'both' if out else 'up'
+            kind = spec['list']
+            spec = spec | dict(list=kind if p == 1 else f'{kind}, place 2', par=spec.get('par', {}) | dict(place=p, out=out[0] if out else 0))  # fmt: skip
+        why = super().begin(m, name, spec)
+        if not why and s.lift:
+            s.trip = f'{trip}: {name}', dict(list=s.lift.cell.q['work'][0][1], par=dict(trip=trip), pieces=0)
+        return why
+
+
+def pair(shops):
+    """The lists of the axis cell and of its lift, when both run in one program: names -> list."""
+    if 'Axis' in shops and 'Lift' in shops:
+        shops['Axis'].lift = shops['Lift']
 
 
 class Flow(Shop):

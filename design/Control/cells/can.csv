@@ -3,3 +3,5 @@ Lathe,Work motor,1,place,220,40,9,,,"node: channel of M1 in channels.csv. top_rp
 Lathe,Spindle motor,2,speed,330,70,5.5,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the wheel brake resistor is chosen for 180 J in 2 s. up_s: assumption. supply_A: grinding takes 60 J/mm3 of design/Lathe/inputs/process.csv, about 110 W with a dull wheel"
 Mill,Spindle motor,1,speed,460,70,29,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the spindle brake resistor is chosen for 505 J in 2 s. up_s: assumption. supply_A: 1400 W of the 1500 W of its own supply"
 Mill,Suction motor,2,speed,220,40,9.5,5,8,"most_A: fan_drive_A of design/Motors/inputs/fast.csv. down_s: no brake resistor is on the list for it, so the air has to slow the wheel. Both times are assumptions. supply_A: 456 W, and with the loss of the drive 480 W of the 500 W of its own supply"
+LongMill,Spindle motor,1,speed,460,70,29,4,2,"the spindle of the mill cell. down_s: its brake resistor is chosen for 1,010 J in 2 s, spindle_kgcm2 in design/LongMill/inputs/process.csv. supply_A: 1400 W of the 1500 W of its own supply"
+LongMill,Suction motor,2,speed,220,40,9.5,5,8,"as in the mill cell"

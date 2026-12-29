@@ -6,7 +6,20 @@ A cell keeps its number for good: it stands in the names of its contactors, brea
 Each cell has a network port of the computer for itself: its program runs alone, and a cell without power stops no other one. The four ports of PC4 are taken, so the second line has a computer of its own.
 """
 
+import csv
 import dataclasses
+import functools
+import pathlib
+
+FLOOR = pathlib.Path(__file__).resolve().parents[1] / 'inputs/floor.csv'
+
+
+@functools.cache
+def zero(name):
+    """Where the zero point of a machine stands on the floor."""
+    with open(FLOOR, encoding='utf-8-sig', newline='') as f:
+        r = next(r for r in csv.DictReader(f) if r['name'] == name)
+    return float(r['x']), float(r['y'])
 
 
 @dataclasses.dataclass(frozen=True)
@@ -23,6 +36,16 @@ class Set:
     computer: str = 'PC4'
     host: str = 'cells cabinet'  # the cabinet in which the computer and its RS485 port stand
     ports: int = 1  # network port of the first cell, the others follow
+    floor: str = (
+        ''  # a machine with a zero point of its own: its name in inputs/floor.csv. It stands there turned half round, see floor.py
+    )
+
+    def here(s, p):
+        """A point of the floor plan in the lengths that the drawings of these cells count."""
+        if not s.floor:
+            return tuple(p)
+        x, y = zero(s.floor)
+        return x - p[0], y - p[1], p[2]
 
     def number(s, cell):
         return s.numbers[s.cells.index(cell)]
@@ -64,6 +87,23 @@ SETS = (
         computer='PC5',
         host='axis cabinet',
     ),
+    Set(
+        'long mill cabinet',
+        'Electrical/LongMillCabinet',
+        ('LongMill',),
+        (8,),
+        'B',
+        (('A10', 'MOSAIC M1S'), ('A11', 'MI8')),
+        fans=1,
+        supply='supply 24 V 120 W',
+        line=False,
+        computer='PC5',
+        host='axis cabinet',
+        ports=3,
+        floor='Long mill',
+    ),
 )
 ALL = tuple(c for s in SETS for c in s.cells)
-DRAWN = tuple(c for c in ALL if c not in ('Axis',))  # these have sheets, lists of holes and an order of assembly
+DRAWN = tuple(
+    c for c in ALL if c not in ('Axis', 'LongMill')
+)  # these have sheets, lists of holes and an order of assembly
