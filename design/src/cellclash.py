@@ -250,11 +250,11 @@ def screws(c):
 
 
 def loose(c):
-    near = {}
-    ties = [q for r in c.T['screws'] for n in [r['parts'].split(' + ')] for q in zip(n, n[1:])]
-    for a, b in ties + [(r['part'], r['by']) for r in c.T['held']]:
+    near = {}  # who holds whom. A bearing holds the shaft by its shoulder, but the shaft holds no bearing and no block
+    ties = [(*q, True) for r in c.T['screws'] for n in [r['parts'].split(' + ')] for q in zip(n, n[1:])]
+    for a, b, both in ties + [(r['by'], r['part'], 'shoulder' not in r['how']) for r in c.T['held']]:
         near.setdefault(a, []).append(b)
-        near.setdefault(b, []).append(a)
+        near.setdefault(b, []).extend([a] if both else [])
     seen, todo = {'shelf', 'floor'}, ['shelf', 'floor']
     while todo:
         new = [n for n in near.get(todo.pop(), []) if n not in seen]

@@ -66,8 +66,8 @@ def quill(c, name, way, body):
         note='seat of the bearing and cone of the collet ground in one clamping',
     )
     b = c.buy('Drill bearing', 'base', y(13, 22, 27, 8.5), 'bearing 71803')
-    c.hold(b, body, 'Ø26 H7/h6, against the step of its bore')
-    c.hold(q, b, 'without play on its seat Ø17 h5, against its collar')
+    c.hold(b, body, 'Ø26 H6/h6, against the step of its bore')
+    c.hold(q, b, 'without play on its seat Ø17 h6, against its collar')
     k = c.buy(
         'Collet',
         'base',
@@ -75,7 +75,7 @@ def quill(c, name, way, body):
         'collet ER16',
         note='the size of its drill, inputs/heads.csv',
     )
-    c.hold(k, q, 'its cone, pressed in by the nut')
+    c.hold(k, q, 'its cone, drawn in by the nut')
     n = c.buy(
         'Collet nut', 'base', [y(11, 36.5, 49.6, 9.5), y(11, 49.6, 52, 8), y(11, 52, 54, 6)], 'collet nut ER16 mini'
     )
@@ -107,11 +107,11 @@ def build():
     ]
     inner = c.add('Inner spacer', g, rod('z', 0, 0, 10, seat + BEARING, top - BEARING, 8.5), 'turn', ST)
     outer = c.add('Outer spacer', g, rod('z', 0, 0, 13, seat + BEARING, top - BEARING, 11.5), 'turn', ST)
-    c.hold(b[1], body, 'Ø26 H7/h6, against the step of its bore')
-    c.hold(outer, b[1], 'pressed between the two bearings')
-    c.hold(b[0], body, 'Ø26 H7/h6, below its ring')
-    c.hold(inner, shaft, 'Ø17 H6/h5, pressed between the two bearings')
-    c.hold(shaft, b[0], 'without play on its seat Ø17 h5, against its shoulder')
+    c.hold(b[1], body, 'Ø26 H6/h6, against the step of its bore')
+    c.hold(outer, b[1], 'lies between the two bearings')
+    c.hold(b[0], body, 'Ø26 H6/h6, below its ring')
+    c.hold(inner, shaft, 'Ø17 H7/h6, slips on, between the two bearings')
+    c.hold(shaft, b[0], 'without play on its seat Ø17 h6, against its shoulder')
     q = c.buy('Bore ring', g, rod('z', 0, 0, 13.6, top, top + RING, 11), 'retaining ring 26 for a bore')
     c.hold(q, body, 'snaps into its groove')
     s = c.buy('Pull stud', g, [rod('z', 0, 0, 4.2, 12, 32), rod('z', 0, 0, 5.5, 32, 45)], 'pull stud ISO 20')
@@ -123,7 +123,7 @@ def build():
     w = wheel(c, 'Lower wheel', 'y', 0, AXIS, -1, BACK)
     c.hold(w, front, GLUE)
     p = c.buy('Stop pin', g, rod('z', *PIN, 4, -12, 16), 'dowel pin 8x28')
-    c.hold(p, body, 'pressed in, its Ø8 in a bore P7')
+    c.hold(p, body, 'pressed in, its Ø8 in a bore N7')
     c.hold(body, 'floor', 'hangs in the rack, and by its bearings on the cone in the spindle')
     return c
 
