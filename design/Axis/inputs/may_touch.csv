@@ -10,6 +10,9 @@ Upright bit,pinion,the same in the hub of the pinion
 Upright bit,Spare bit,one bit takes the place of the other
 Side bit,screw,the socket goes over the end of the shaft
 Side bit,lock nut,the socket holds the nut
+Side bit,socket,the bit stands in the hexagon hole of the socket
+socket,lock nut,the nut sits in it
+socket,screw,it goes over the end of the shaft
 Side bit,motor plate,the bit stands in the head of a screw
 Side bit,plate of the motor,the same
 Side bit,cover,the same

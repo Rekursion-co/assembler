@@ -314,7 +314,10 @@ def far_out(c, a):
 class Play:
     """Plays the moves of one program. busy: the tools of the other stations stand where they are most in the way."""
 
-    def __init__(s, c, motor, busy):
+    def __init__(s, c, motor, busy, moves=None, sizes=None):
+        """moves, sizes: rows that are not in the files of the cell, for programs that somebody has just made."""
+        s.moves = rows(c.name, 'data/moves.csv') if moves is None else moves
+        s.sizes = rows(c.name, 'data/pieces.csv') if sizes is None else sizes
         s.c, s.motor, s.bodies, s.pieces = c, motor, {b.name: b for b in c.parts}, {}
         around = [Body(f'{r["of"]} of the factory', '', [Shape('box', [float(r[k]) for k in ('x0', 'y0', 'z0')], [float(r[k]) for k in ('x1', 'y1', 'z1')])], []) for r in c.T['around']]  # fmt: skip
         s.around, s.known, s.last = around, {}, {}
@@ -330,11 +333,10 @@ class Play:
         s.last = {}
 
     def run(s, busy):
-        c, at = s.c, list(s.c.home)
-        sizes = rows(c.name, 'data/pieces.csv')
+        c, at, sizes = s.c, list(s.c.home), s.sizes
         work = [(r['station'], c.values(r['to'])) for r in rows(c.name, 'data/busy.csv') if r['motor'] == s.motor]
         reach = [math.radians(far_out(c, a)) if a.turns else 1.0 for a in c.axes]
-        for r in rows(c.name, 'data/moves.csv'):
+        for r in s.moves:
             if r['motor'] != s.motor:
                 continue
             when, to = f'{s.motor} {r["station"]}: {r["what"]}', c.values(r['to'])
