@@ -5,11 +5,13 @@ python design/src/celltouch.py [Cell ...] [--still] [--procs 2] [--table] [--tes
 design/<Cell>/inputs/may_touch.csv says which bodies are meant to touch, and cellclash.py leaves such a pair out for the whole way. So a line for a wanted
 touch can hide a hit somewhere else. Here each line has ends: `deep`, the most mm that the two may stand in each other, and `steps`, words of
 station and step in which they may, with | between them ("as drawn" is the cell before it moves). This program plays the same moves as cellclash.py, with its bodies,
-and looks at all pairs: those without a line may not touch at all, those with a line only within its ends. A line without `deep` is a fault.
-How deep: the longest unbroken way through both bodies, along the axis on which it is the shortest. So a tool between two arms of a clip counts each arm.
+and looks at all pairs: those without a line may not touch at all, those with a line only within its ends. A line without `deep` is a fault, and so is one that allows more than
+0.3 mm and does not say why. cellclash.py draws the holder of a cutter as two plain rounds that are too thick. Here it has its flange and its groove, see design/inputs/tool_holder.csv.
+How deep: the longest unbroken way through two shapes of both bodies, along the axis on which it is the shortest.
 --table shows for each line how deep the two really stand in which step. --still leaves the moves out.
 """
 
+import csv
 import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -21,30 +23,25 @@ import numpy as np
 # mm: faces that only lie on each other. More has to be seen in a step or as drawn, or the line allows too much
 NONE = 0.3
 DRAWN = 'as drawn'
+HOLDER = [(float(r['radius_mm']), float(r['from_mm']), float(r['to_mm'] or 0)) for r in csv.DictReader(open(cc.HOME / 'inputs/tool_holder.csv', encoding='utf-8'))]  # fmt: skip
 # the lists of the axis cell come from its src/lists.py, which plays all trays with these ends and says itself what no tray needs
 LISTS = {'Axis'}
 
 
 def common(a, pa, b, pb):
-    """A point that lies in both bodies and how deep they stand in each other there, or None."""
-    (alo, ahi), (blo, bhi) = cc.bounds(pa, a.lo, a.hi), cc.bounds(pb, b.lo, b.hi)
-    lo, hi = np.maximum(alo, blo), np.minimum(ahi, bhi)
-    if (hi - lo < 2 * cc.TIGHT).any():
-        return None
-    P = lo + (hi - lo) * cc.UNIT
-    on = a.has((P - pa[1]) @ pa[0], cc.TIGHT)
-    if on.any():
-        on &= b.has((P - pb[1]) @ pb[0], cc.TIGHT)
-    if not on.any():
-        return None
-    ways = []
-    for k in range(3):
-        run, most = np.zeros((cc.GRID, cc.GRID), int), 0
-        for q in np.moveaxis(on.reshape(cc.GRID, cc.GRID, cc.GRID), k, 0):
-            run = (run + 1) * q
-            most = max(most, run.max())
-        ways.append(most * (hi - lo)[k] / cc.GRID)
-    return P[on][0], float(min(ways))
+    """A point that lies in both bodies and how deep they stand in each other there, or None. The points come from the look of cellclash.py."""
+    best = None
+    for P, on, wide in cc.common(a, pa, b, pb):
+        ways = []
+        for k in range(3):
+            run, most = np.zeros((cc.GRID, cc.GRID), int), 0
+            for q in np.moveaxis(on.reshape(cc.GRID, cc.GRID, cc.GRID), k, 0):
+                run = (run + 1) * q
+                most = max(most, run.max())
+            ways.append(most * wide[k] / cc.GRID)
+        if best is None or min(ways) > best[1]:
+            best = P[on][0], float(min(ways))
+    return best
 
 
 class Rules:
@@ -84,6 +81,8 @@ class Rules:
             L = {step: mm for (j, step), (mm, _) in s.seen.items() if j == i}
             if math.isnan(deep):
                 out.append(f'{a} and {b}: this line has no end')
+            elif deep > NONE and len(s.rows[i].get('why') or '') < 8:
+                out.append(f'{a} and {b}: may stand {deep:g} mm in each other, and nobody says why')
             elif deep > NONE and not L:
                 out.append(f'{a} and {b}: may stand {deep:g} mm in each other, but they never do')
             elif deep > 1.5 * max(L.values(), default=0.0) + 1.0:
@@ -109,6 +108,13 @@ class Play(cc.Play):
     def fine(s, a, b):
         return False
 
+    def event(s, r, sizes, at, when):
+        super().event(r, sizes, at, when)
+        if r['act'] == 'make':
+            q = next(q for q in sizes if q['motor'] == r['motor'] and q['piece'] == r['piece'])
+            if q['shape'] == 'tool':
+                s.pieces[r['piece']][0] = grooved(r['piece'], q, cc.three(r['by']) if r['by'] else np.zeros(3))
+
     def meet(s, a, pa, b, pb, turn):
         if a.name in s.pieces or b.name in s.pieces:
             return common(a, pa, b, pb)
@@ -127,6 +133,17 @@ class Play(cc.Play):
         if not s.rules.let(a, b, mm, step):
             more = f', {mm:.1f} mm deep' if s.rules.find(a, b) else ''
             s.hits.setdefault(f'{a} hits {b}', f'{when} at {p[0]:.0f} {p[1]:.0f} {p[2]:.0f}{more}')
+
+
+def grooved(name, q, p):
+    """A cutter in its holder as it is bought. p lies in the nose of the spindle, the cone stands above it."""
+    cone, end, long, neck = (float(q.get(k) or 0) for k in ('cone', 'holder', 'long', 'reach'))
+    rod = lambda r, z0, z1: cc.Shape('rod', p - (0, 0, z1), p - (0, 0, z0), r)  # noqa: E731
+    neck = long - neck  # from here on the cutter is as thick as its edges
+    add = [rod(r, a, b or end) for r, a, b in HOLDER] + [rod(float(q['r']), neck, long)]
+    if neck > end:
+        add.append(rod(float(q['shank']), end, neck))
+    return cc.Body(name, '', add + ([rod(10, -cone, 2.2)] if cone else []), [])
 
 
 def standing(c, rules):
@@ -215,7 +232,8 @@ def test():
         ('the wheel cuts in a step in which it should not', 'large wheel hits bar', lambda: play('Lathe', lathe, lambda M: [r | dict(what=r['what'].replace('thread', 'way back')) for r in M])[0]),
         ('a tool goes 6 mm too far into its clip', 'Tool clip', lambda: play('Mill', 'tools 1', lambda M: shifted(M, 'into the clip', 'X', -6.0, clip))[0]),
         ('a line without an end', 'has no end', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep=''))[1].idle()),
-        ('a line that allows 9 mm where 4 are enough', '3.6 is the most', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', deep='9'))[1].idle()),
+        ('a line that allows more than 0.3 mm and gives no reason', 'nobody says why', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', why=''))[1].idle()),
+        ('a line that allows 9 mm where 4 are enough', 'is the most', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', deep='9'))[1].idle()),
         ('a line for a touch that never comes', 'they never do', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep='2'))[1].idle()),
         ('a line for a step that no program has', 'no step "knocks"', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', steps='door|knocks'))[1].idle()),
     ]  # fmt: skip
