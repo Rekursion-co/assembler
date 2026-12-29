@@ -62,10 +62,10 @@ The cells cabinet has 2 fans of 55 m³/h.
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
 | Motors | 3,419 | 1,528 | 1,891 |
-| Mill | 2,313 | 1,554 | 759 |
+| Mill | 2,320 | 1,554 | 766 |
 | Lathe | 2,132 | 1,438 | 694 |
 | Gauge | 1,573 | 631 | 942 |
 | all four | 4,503 | 0 | 4,503 |
-| **sum** | **13,940** | 5,151 | **8,789** |
+| **sum** | **13,947** | 5,151 | **8,796** |
 
 [buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

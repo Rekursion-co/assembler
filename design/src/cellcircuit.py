@@ -23,7 +23,7 @@ PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}  # inputs and outputs of 
 BREAKER = {'supply 24 V 120 W': 'C10', 'supply 24 V 240 W': 'C10', 'supply 24 V 480 W': 'C10', 'supply 48 V 500 W': 'C10', 'supply 48 V 1000 W': 'C16', 'supply 48 V 1500 W': 'C16'}  # fmt: skip
 EFF = {24: 0.90, 48: 0.95}  # NDR and UHP, Mean Well data sheets, rounded down
 METAL = re.compile(
-    r'Housing (front|roof|left|right|back)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
+    r'Housing (front|roof|left|right|back)|Suction (case|outlet)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
 )  # sheets that come off, and loose metal
 num = lambda x: float(x) if x not in ('', None) else 0.0
 # the input board is our own card, and its folder says which wire goes into which of its terminals

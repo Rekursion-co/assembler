@@ -82,5 +82,7 @@ WPE Housing front,Housing front,PE,1,6,1.7,,earth
 WPE Housing left,Housing left,PE,1,6,0.7,,earth
 WPE Housing right,Housing right,PE,1,6,1.9,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
+WPE Suction case,Suction case,PE,1,6,1.4,,earth
+WPE Suction outlet,Suction outlet,PE,1,6,1.5,,earth
 WPE cell,PE,PEC,1,10,5.2,,earth of the cell
 WN U1,PC4,U1,1,cable,5.2,"yes, on earth at the drive",EtherCAT from drive to drive

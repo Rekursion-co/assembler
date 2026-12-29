@@ -379,7 +379,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 378,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
 379,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
 380,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
-381,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
-382,PC4,LAN 2,U1,IN,WN U1,core 1,cable,5.2,5,0.0,,no,EtherCAT from drive to drive
-383,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-384,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+381,Suction case,lug,PE,13,WPE Suction case,green-yellow,6,1.4,0,0.0,,no,earth
+382,Suction outlet,lug,PE,14,WPE Suction outlet,green-yellow,6,1.5,0,0.0,,no,earth
+383,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
+384,PC4,LAN 2,U1,IN,WN U1,core 1,cable,5.2,5,0.0,,no,EtherCAT from drive to drive
+385,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+386,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
