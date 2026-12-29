@@ -607,6 +607,10 @@ def sheet(t, s):
                     say(f'no line for a leaning bore Ø{2 * r:g}')
                 continue
             fit = [x for x in s.rows if x['k'] == c.axis and all(near(x['at'][k], c.a[k] - lo[k], 0.09) for k in x['at']) and (m := re.search(rf'[ØR]({NUM})', x['what'])) and (near(float(m[1]), 2 * abs(r), 0.12) or near(float(m[1]), abs(r), 0.06) and 'round R' in x['what'])]  # fmt: skip
+            for x in s.rows:  # the end of a slot: its line names both middles
+                if x['k'] == c.axis and x['what'].startswith(f'slot {2 * r:g} wide, round ends'):
+                    ends = [{'xyz'.index(k): float(v) for k, v in re.findall(rf'([xyz]) ({NUM})', e)} for e in x['what'].partition(' at ')[2].split(' and ')]  # fmt: skip
+                    fit += [x for e in ends if all(near(v, c.a[k] - lo[k], 0.09) for k, v in e.items())]
             used |= {x['n'] for x in fit}
             g = np.linspace(0, 2 * math.pi, 48, endpoint=False) + 0.03
             i, j = [k for k in range(3) if k != c.axis]
@@ -2015,6 +2019,12 @@ def one_more(s):
     return a[0], f'{int(a[1]) + 1} off'
 
 
+def straight(block):
+    """How long the first line of a drawn block is, in points."""
+    m = re.match(rb'([-.\d]+) ([-.\d]+) m\n([-.\d]+) ([-.\d]+) l\n', block)
+    return math.dist(*[[float(v) for v in m.groups()[i : i + 2]] for i in (0, 2)]) if m else 0.0
+
+
 def pattern_faults(S, O):
     """The same for a set that has rows of equal pieces and limits with a reason."""
     s, r = first(S, r'^P1: \d+ grooves', 'other')
@@ -2041,7 +2051,8 @@ def pattern_faults(S, O):
 
     def edge(d):
         x = d[n].read_contents()
-        k = min((len(re.findall(rb' l\n', b)), b) for b in x.split(b'\nq\n') if b'.7 w\nh' in b)[1]
+        L = [b for b in x.split(b'\nq\n') if b'.7 w\nh' in b]
+        k = min(L, key=lambda b: (straight(b) < 50, b.count(b' l\n')))  # not the piece of a circle at the rim of a view
         open_ = re.sub(rb' m\n([^\n]*) l\n', rb' m\n\1 m\n', k, count=1).replace(b'\nh\n', b'\n', 1)
         return open_ != k and rewrite(d, n, x.replace(k, open_, 1))
 
