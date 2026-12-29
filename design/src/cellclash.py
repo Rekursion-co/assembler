@@ -210,7 +210,17 @@ def screws(c):
             continue
         if abs(spans[0][0]) > 0.3:
             bad.append(f'{who}: its head stands {spans[0][0]:.1f} mm off')
-        gaps = [q[0] - p[1] for p, q in zip(spans, spans[1:])]
+        outer = spans[:1]
+        for q in spans[1:]:
+            if q[0] < outer[-1][0] - 0.3 or q[1] > outer[-1][1] + 0.3:
+                outer.append(q)
+        gaps = [q[0] - p[1] for p, q in zip(outer, outer[1:])]
+        if len(outer) < len(
+            spans
+        ):  # a plug in a tube: the screw has to stand in metal all the way, or it would squeeze the tube
+            t = T[(T > spans[0][0]) & (T < min(sink + long, spans[-1][1]))]
+            empty = ~np.any([c.by[n].has(at + t[:, None] * way) for n in names], 0)
+            gaps.append(empty.sum() * 0.1)
         if any(abs(g) > 0.3 for g in gaps):
             bad.append(f'{who}: gap of {", ".join(f"{g:.1f}" for g in gaps)} mm between the parts')
             continue

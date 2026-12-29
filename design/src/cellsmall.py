@@ -91,7 +91,7 @@ def read():
             (r['part'], v)
             for r in table(f'{c}/build/sequence.csv')
             for k in ('held_by', 'note')
-            for v in re.split(r' \+ ', r[k])
+            for v in re.split(r' \+ |; ', r[k])
             if v
         ]
         X[c, 'steps'] = [f'{p}: {v}' for p, v in S if v.split(': ', 1)[-1] not in known]

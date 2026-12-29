@@ -18,224 +18,248 @@ no,name,group,make,material,size,kg,usd,note
 17,Rail seat 2,base,bar,S275,1120x40x20,7.0336,,flat bar 40 x 20
 18,Bed rail 2,base,buy,rail HGR20,1120x20x17.5,2.5,28,
 19,End plate,base,mill,S275,12x300x100,2.826,,"plate 12 mm, welded on"
-20,Screw seat,base,mill,S275,36x52x49,0.5696,,
+20,Screw seat,base,mill,S275,36x52x49,0.5624,,
 21,Head seat,base,mill,S275,155x150x15,2.7377,,"plate 15 mm, welded to the console and milled"
 22,Head base,base,mill,EN AW-6082,145x140x15,0.8221,,
-23,Head plate front,base,mill,EN AW-6082,36x140x176,1.9059,,
-24,Head plate rear,base,mill,EN AW-6082,28x140x244,1.6104,,
+23,Head plate front,base,mill,EN AW-6082,36x140x176,1.9102,,
+24,Head plate rear,base,mill,EN AW-6082,28x140x244,1.5809,,
 25,Head side,base,mill,EN AW-6082,81x10x176,0.3849,,
 26,Head side 2,base,mill,EN AW-6082,81x10x176,0.3849,,
-27,Work spindle,C,turn,C45,224x64x64,2.484,,"bore of 27 mm for bars. Turned on the used lathe, the cone for collets ground on the cell itself"
+27,Work spindle,C,turn,C45,224x64x64,2.4871,,"bore of 27 mm for bars. Turned on the used lathe, the cone for collets ground on the cell itself"
 28,Work spindle bearing,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 29,Work spindle bearing 2,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 30,Work spindle bearing 3,base,buy,bearing 6010,16x80x80,0.26,4.28,
-31,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,28.59,
-32,Work pulley,C,buy,pulley GT3 80,20x76x76,0.2,28.81,sold with a bore of 8 mm. Turn it out to 49.9 H7 and glue it to the spindle
-33,Work motor,base,buy,M60F,115x59.6x59.6,0.96,50.5,
-34,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,27.25,
-35,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,14.43,"357 mm long, 119 teeth of 3 mm. Drawn as the space between the pulleys"
-36,Z drive block,base,mill,EN AW-6082,54x80x143,0.7343,,
-37,Z motor plate,base,mill,EN AW-6082,8x76x64,0.08,,
-38,Z motor,base,buy,M57,95x56.4x56.4,1.2,31.9,
-39,Z coupling,base,buy,coupling,24x25x25,0.05,2.286,
-40,Z screw,base,buy,ball screw 1610,1184x16x16,1.7,36,
-41,Z bearing,base,buy,bearing 7001 pair,8x28x28,0.021,9,
-42,Z bearing 2,base,buy,bearing 7001 pair,8x28x28,0.021,9,
-43,Z bearing cover,base,mill,EN AW-6082,5.5x40x40,0.0157,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it
-44,Z end bearing,base,buy,bearing 6001,8x28x28,0.02,0.45,
-45,Carriage,Z,mill,S275,227x475x20,16.3946,,plate 20 mm. The groove in front lets the wheel pass
-46,Z block,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-47,Z block 2,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-48,Z block 3,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-49,Z block 4,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-50,Z nut housing,Z,mill,EN AW-6082,36x52x47,0.176,,
-51,Z nut,Z,buy,nut 1610,46x48x40,0.25,0,
-52,Glass scale,base,buy,glass scale,876x25x34.5,0.8,148,"KA300-770, measures 770 mm, the carriage moves 690"
-53,Reading head,Z,buy,reading head,82x21x25,0.05,0,
-54,Scale arm,Z,mill,EN AW-6082,82x8x74,0.1311,,
-55,Cross slide,X,mill,S275,199x166x16,4.1491,,
-56,Cross rail,Z,buy,rail HGR15,15x392x15,0.56,12,
-57,Cross block,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
-58,Cross block 2,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
-59,Cross rail 2,Z,buy,rail HGR15,15x392x15,0.56,12,
-60,Cross block 3,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
-61,Cross block 4,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
-62,X motor,Z,buy,M42,42.4x73x42.4,0.375,15,
-63,X motor plate,Z,mill,EN AW-6082,44x8x49.5,0.0385,,
-64,X bearing housing,Z,mill,EN AW-6082,48x16x25,0.0436,,
-65,X screw,Z,buy,ball screw 1204,12x386x12,0.3,14,
-66,X bearing,Z,buy,bearing 688 pair,16x14x16,0.01,0.6,
-67,X coupling,Z,buy,coupling small,18x24x18,0.02,1.6,
-68,X nut housing,X,mill,EN AW-6082,46x32x26,0.0693,,
-69,X nut,X,buy,nut 1204,40x45x24,0.13,12,
-70,Tilt housing,X,mill,EN AW-6082,90x94x72,1.3434,,
-71,Tilt shaft,B,turn,C45,25x122x25,0.4701,,"turned and ground on the cell itself, end with thread M12"
-72,Tilt bearing,X,buy,bearing 6005,47x12x47,0.08,2.09,
-73,Tilt bearing 2,X,buy,bearing 6005,47x12x47,0.08,2.09,
-74,Tilt wheel,B,buy,worm set 40:1,44x12x44,0.07,23.88,
-75,Tilt motor plate,X,mill,EN AW-6082,8x59x79.7,0.0931,,
-76,Tilt motor,X,buy,M42,72x42.4x42.4,0.375,15,
-77,Tilt worm,X,buy,worm of the set,62x13x13,0.02,0,
-78,Nozzle holder,X,mill,EN AW-6082,49x25x30,0.0375,,"a thread NPT 1/4 for the nozzle in front, one G1/4 for the hose behind"
-79,Coolant nozzle,X,buy,segment hose,54.5x182x29.5,0.05,10.55,plastic segments that stay as a person bends them. Drawn as it must stand: above the work and left of the wheel
-80,Spindle arm,B,mill,S275,173x13x67,1.2171,,plate 13 mm
-81,Grinding spindle,B,mill,C45,130x74x74,1.7824,,"housing, bored from behind in one clamping, turned on the used lathe, bearing seats ground on the cell itself later. Two threads M8 x 1 for the sensors, cut with the rear plate in place"
-82,Spindle clamp,B,mill,EN AW-6082,24x79x96,0.3517,,
-83,Spindle strap,B,mill,EN AW-6082,24x40.8x96,0.115,,0.2 mm of air to the clamp
-84,Spindle clamp 2,B,mill,EN AW-6082,24x79x96,0.3517,,
-85,Spindle strap 2,B,mill,EN AW-6082,24x40.8x96,0.115,,0.2 mm of air to the clamp
-86,Wheel shaft,B,turn,C45,137.5x25x25,0.3077,,"turned and ground on the cell itself, end with a cone 1:10 and thread M10 inside"
-87,Wheel bearing,B,buy,bearing 7004 P5,12x42x42,0.11,37.09,
-88,Wheel bearing 2,B,buy,bearing 7004 P5,12x42x42,0.11,37.09,
-89,Spindle motor,B,buy,M60S,65x59.6x59.6,0.96,46.8,"stack and winding, cast in filled epoxy"
-90,Spindle magnets,B,buy,magnet,45x26.7x26.7,0.077,,part of the M60S
-91,Spindle rear plate,B,turn,C45,21.5x62x62,0.2282,,seat of the rear bearing. The two holes for the sensors are cut through housing and plate in one go
-92,Spindle rear bearing,B,buy,bearing 6002,9x32x32,0.03,1.44,
-93,Speed disc,B,mill,C45,8x44x44,0.0599,,two teeth of 110 degrees with gaps of 70. In every position at least one of two sensors 90 degrees apart sees metal
-94,Wheel speed sensor 1,B,buy,inductive sensor M8,0x-13.2x-13.2,0.05,0,"1.2 mm from the teeth, read by the safe speed module"
-95,Wheel speed sensor 2,B,buy,inductive sensor M8,8x-13.2x21.2,0.05,0,"1.2 mm from the teeth, read by the safe speed module"
-96,Spindle cap,B,mill,EN AW-6082,6.5x64.8x64.8,0.0579,,"angle sensor, cable, 0.1 bar of air against coolant"
-97,Cable arm,B,mill,EN AW-6082,24x185x12,0.0993,,the cables of the spindle are tied to it
-98,Small wheel switch,B,buy,coded magnetic switch,13x26x36,0.1,,"MPC-114105, its price stands with the wiring. Its magnet sits in the cover of the small wheel, 6 mm in front of it"
-99,Turret housing,X,mill,EN AW-6082,63x70x67.5,0.174,,
-100,Turret bearing seat,X,turn,EN AW-6082,15x48x48,0.021,,
-101,Turret front plate,X,mill,S275,6x90x67.5,0.2209,,
-102,Turret pads,X,buy,bronze pads,4x88x64,0.01,2.4,
-103,Turret disc,Turret,mill,S275,40x120x120,1.92,,84 mm of its middle is relieved behind. The ring outside runs on four pads
-104,Turret shaft,Turret,turn,C45,82.4x42x42,0.2404,,the wires of the touch probe run through it. Measure the slip ring before its bore is turned
-105,Turret slip ring,Turret,buy,slip ring 6 wires,17x12x12,0.008,17.5,the disc turns by 300 degrees and no loop of cable has room
-106,Slip ring tab,X,mill,EN AW-6082,17x34x60,0.023,,"holds the still half of the slip ring. Its wires leave downwards, because the spindle arm passes 3 mm away above the middle when the spindle stands upright"
-107,Turret springs,Turret,buy,disc springs 20,7.4x40x40,0.02,9.18,"three of 40 x 20.4 x 1.5, one against the other. Each gives way by 0.2 mm under 800 N, calculated after DIN 2092"
-108,Turret nut,Turret,buy,shaft nut M20,6x28x28,0.03,4.02,
-109,Turret bearing,X,buy,bearing 6004,12x42x42,0.07,1.99,
-110,Turret bearing 2,X,buy,bearing 6004,12x42x42,0.07,1.99,
-111,Turret wheel,Turret,buy,worm set 40:1,12x44x44,0.07,23.88,
-112,Turret motor plate,X,mill,EN AW-6082,44x7x80.7,0.0597,,
-113,Turret motor,X,buy,M42,42.4x72x42.4,0.375,15,
-114,Turret worm,X,buy,worm of the set,13x44x13,0.02,0,
-115,Turret lock,X,buy,lock solenoid,35.5x28x27.5,0.1,11.9,its pin goes into a hole of the disc
-116,Tool turn,Turret,buy,C45,20x32x34.6,0.05,9.58,
-117,Set screw,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-118,Set screw 2,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-119,Tool bore,Turret,buy,boring bar,90x11x11,0.09,122.8,
-120,Set screw 3,Turret,buy,set screw M4x5,4x2.2x0.2,0.0004,0.05,
-121,Set screw 4,Turret,buy,set screw M4x5,4x2.2x0.2,0.0004,0.05,
-122,Tool drill,Turret,buy,drill sleeve,90x11x11,0.06,15.99,
-123,Set screw 5,Turret,buy,set screw M4x5,4x4.4x4,0.0004,0.05,
-124,Set screw 6,Turret,buy,set screw M4x5,4x4.4x4,0.0004,0.05,
-125,Tool thread,Turret,buy,C45,11.5x5.5x3.3,0.05,9.58,
-126,Set screw 7,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-127,Set screw 8,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-128,Touch probe,Turret,buy,EN AW-6082,12x19x7.5,0.05,57.02,for turned parts
-129,Set screw 9,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-130,Rest arm,Z,bar,S275,36x416x20,2.3512,,flat bar 36 x 20 under the right prong
-131,Rest base,Z,mill,EN AW-6082,102x181x14,0.6979,,
-132,Rest rail,Z,buy,rail MGN12,12x178x8,0.07,8,
-133,Rest block,Rest,buy,block MGN12H,27x45.4x10,0.054,12,
-134,Rest slide,Rest,mill,EN AW-6082,68.5x66x81,0.1905,,
-135,Rest fork,Rest,mill,brass,16x83x30,0.3192,,"bronze pads, set for 8 or 10 mm with two screws, or an exchange fork"
-136,Rest nut,Rest,cast,EN AW-6082,18x28x12,0.0123,,"own nut, cast round its screw"
-137,Rest motor plate,Z,mill,EN AW-6082,60x6x43.5,0.0368,,
-138,Rest motor,Z,buy,M42P,42.4x41x42.4,0.16,10.2,under a cover against coolant
-139,Rest coupling,Z,buy,coupling small,12x11.5x12,0.02,1.6,
-140,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,10,
-141,Gauge,Rest,buy,EN AW-6082,14.5x108x40,0.12,795.1,"own body with leaf springs, two small inductive probes. Shows the diameter while the wheel cuts"
-142,Tail plate,Tail,mill,S275,100x310x20,4.867,,
-143,Tail block,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-144,Tail block 2,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
-145,Tail body,Tail,bar,S275,100x350x120,6.8578,,tube 120 x 100 x 6
-146,Tail filling,Tail,cast,mineral,88x350x108,7.6507,,
-147,Snout,Tail,turn,C45,289x40x40,2.2736,,bored in line with the work spindle by the cell itself
-148,Tail centre,Tail,buy,fixed centre,130x17.9x17.9,0.06,20.95,slides 6 mm against a spring with 60 N
-149,Dresser holder,Tail,mill,S275,14x53x40,0.1249,,
-150,Diamond,Tail,buy,diamond dresser,6x21x6,0.02,32.89,
-151,Belt bracket,base,mill,EN AW-6082,56x48x46,0.0977,,
-152,Tail gearbox,base,buy,planetary gearbox 10:1,42.4x42.4x78,0.25,22.17,
-153,Tail motor,base,buy,M42,42.4x42.4x51,0.375,15,
-154,Tail pulley,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
-155,Tail idler,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
-156,Idler pin,base,turn,C45,8x8x32,0.0116,,two flats of 7 mm at its upper end for a key
-157,Tail belt,base,buy,belt GT3 long,1143x1x9,0.06,9,
-158,Tail belt 2,base,buy,belt GT3 long,1143x1x9,0.06,9,
-159,Belt clamp,Tail,mill,EN AW-6082,40x17x47.5,0.07,,
-160,Pan,base,sheet,EN AW-5754,1070x228x2,1.2815,,"drawn flat. Bent, it slopes by 2 degrees to the tank"
-161,Pan foot,base,bar,EN AW-6082,24x47x18,0.0548,,
-162,Pan foot 2,base,bar,EN AW-6082,24x47x18,0.0548,,
-163,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.2789,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
-164,Pump head,base,buy,pump head,80x70x60,0.6,162,
-165,Pump motor,base,buy,M36P,27x36x36,0.16,25.7,
-166,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
-167,Filter bracket,base,mill,EN AW-6082,120x48x420,1.1923,,"angle 40 x 120 x 8 with a long leg, bent or welded"
-168,Filter stud,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
-169,Filter nut,base,buy,nut M6,12x12x6,0.0025,0.05,
-170,Filter stud 2,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
-171,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
-172,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
-173,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
-174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
-175,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
-176,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
-177,Seal air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee between valve and throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-178,Housing left,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
-179,Housing right,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
-180,Housing back,base,sheet,EN AW-5754,1496x15.5x436,2.7327,,sheet
-181,Housing roof,base,sheet,EN AW-5754,1496x819x15.5,4.955,,sheet
-182,Housing front,base,sheet,EN AW-5754,1496x1.5x436,1.7372,,"sheet, holds the pieces of a burst wheel"
-183,Front nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-184,Front nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-185,Front nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-186,Front nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-187,Front nut 5,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-188,Front nut 6,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-189,Front nut 7,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-190,Front nut 8,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-191,Front nut 9,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-192,Front nut 10,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-193,Front nut 11,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-194,Hatch,base,buy,hatch with lock,166x5x349,0.6,163.3,
-195,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
-196,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-197,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
-198,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-199,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-200,Hatch lock plate,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-201,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
-202,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-203,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-204,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-205,Hatch 2,base,buy,hatch with lock,166x5x349,0.6,163.3,
-206,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
-207,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-208,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
-209,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-210,Hatch lock 2,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-211,Hatch lock plate 2,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-212,Hatch key bar 2,base,mill,EN AW-6082,20x10x40,0.0214,,
-213,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-214,Hatch lock key pin 3,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-215,Hatch lock key pin 4,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-216,Hatch 3,base,buy,hatch with lock,166x5x349,0.6,163.3,
-217,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
-218,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-219,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
-220,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-221,Hatch lock 3,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-222,Hatch lock plate 3,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-223,Hatch key bar 3,base,mill,EN AW-6082,20x10x40,0.0214,,
-224,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-225,Hatch lock key pin 5,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-226,Hatch lock key pin 6,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-227,Rivets tray,base,buy,blind rivet 3.2x8,8x784.4x6.4,0.0027,0.09,3 pieces
-228,Rivets tray 2,base,buy,blind rivet 3.2x8,8x726.4x6.4,0.0045,0.15,5 pieces
-229,Rivets tray 3,base,buy,blind rivet 3.2x6,1236.4x7.5x6.4,0.0048,0.18,6 pieces
-230,Rivets back,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
-231,Rivets back 2,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
-232,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
-233,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
-234,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
-235,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-236,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-237,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-238,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-239,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-240,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+31,Head cover,base,turn,EN AW-6082,6x100x100,0.0641,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it. Screwed on before the head is put together
+32,Work spindle tube,C,turn,C45,86x58x58,0.4528,,both faces ground in one clamping
+33,Work spindle nut,C,buy,spindle nut M50 x 1.5,11x70x70,0.15,20,
+34,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,28.59,
+35,Work pulley,C,buy,pulley GT3 80,20x76x76,0.2,28.81,sold with a bore of 8 mm. Turn it out to 48 H7 and glue it to the spindle
+36,Work motor,base,buy,M60F,115x59.6x59.6,0.96,50.5,
+37,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,27.25,
+38,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,14.43,"357 mm long, 119 teeth of 3 mm. Drawn as the space between the pulleys"
+39,Z drive block,base,mill,EN AW-6082,54x80x143,0.7343,,
+40,Z motor plate,base,mill,EN AW-6082,8x76x64,0.08,,
+41,Z motor,base,buy,M57,95x56.4x56.4,1.2,31.9,
+42,Z coupling,base,buy,coupling,24x25x25,0.05,2.286,
+43,Z screw,base,buy,ball screw 1610,1186x16x16,1.7,46,both ends turned to our drawing
+44,Z bearing,base,buy,bearing 7001 pair,8x28x28,0.021,9,
+45,Z bearing 2,base,buy,bearing 7001 pair,8x28x28,0.021,9,
+46,Z nut ring,base,buy,shaft nut M12 x 1,4x22x22,0.006,3.09,
+47,Z bearing cover,base,mill,EN AW-6082,5.5x40x40,0.0157,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it
+48,Z end bearing,base,buy,bearing 6001,8x28x28,0.02,0.45,
+49,Z end ring,base,buy,retaining ring 12,1x16x16,0.0005,0.05,
+50,Carriage,Z,mill,S275,227x475x20,16.3946,,plate 20 mm. The groove in front lets the wheel pass
+51,Z block,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+52,Z block 2,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+53,Z block 3,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+54,Z block 4,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+55,Z nut housing,Z,mill,EN AW-6082,36x52x47,0.176,,
+56,Z nut,Z,buy,nut 1610,46x48x40,0.25,0,
+57,Glass scale,base,buy,glass scale,876x25x34.5,0.8,148,"KA300-770, measures 770 mm, the carriage moves 690"
+58,Reading head,Z,buy,reading head,82x21x25,0.05,0,
+59,Scale arm,Z,mill,EN AW-6082,82x8x74,0.1311,,
+60,Cross slide,X,mill,S275,199x166x16,4.1491,,
+61,Cross rail,Z,buy,rail HGR15,15x392x15,0.56,12,
+62,Cross block,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
+63,Cross block 2,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
+64,Cross rail 2,Z,buy,rail HGR15,15x392x15,0.56,12,
+65,Cross block 3,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
+66,Cross block 4,X,buy,block HGH15CA,34x61.4x23.7,0.18,11.8,
+67,X motor,Z,buy,M42,42.4x73x42.4,0.375,15,
+68,X motor plate,Z,mill,EN AW-6082,44x8x49.5,0.0385,,
+69,X bearing housing,Z,mill,EN AW-6082,48x12.5x25,0.0336,,
+70,X screw,Z,buy,ball screw 1204,12x386x12,0.3,24,both ends turned to our drawing
+71,X bearing,Z,buy,bearing 688 pair,16x10x16,0.01,0.6,
+72,X bearing cover,Z,mill,EN AW-6082,34x5.5x23.5,0.0089,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it
+73,X sleeve,Z,turn,C45,12x2x12,0.001,,
+74,X nut ring,Z,buy,nut M8 x 1 thin,14x4x14,0.003,0.15,
+75,X coupling,Z,buy,coupling small,18x24x18,0.02,1.6,
+76,X nut housing,X,mill,EN AW-6082,46x32x26,0.0693,,
+77,X nut,X,buy,nut 1204,40x45x24,0.13,12,
+78,Tilt housing,X,mill,EN AW-6082,90x94x72,1.2196,,
+79,Tilt shaft,B,turn,C45,25x122x25,0.4701,,"turned and ground on the cell itself, end with thread M12"
+80,Tilt bearing,X,buy,bearing 6005,47x12x47,0.08,2.09,
+81,Tilt bearing 2,X,buy,bearing 6005,47x12x47,0.08,2.09,
+82,Tilt wheel,B,buy,worm set 40:1,44x12x44,0.07,23.88,
+83,Tilt sleeve,B,turn,C45,30x13x30,0.0216,,
+84,Tilt sleeve 2,B,turn,C45,30x3x30,0.005,,"ground to the length that is left, so that the tilt has no play"
+85,Tilt motor plate,X,mill,EN AW-6082,8x59x79.7,0.0931,,
+86,Tilt motor,X,buy,M42,72x42.4x42.4,0.375,15,
+87,Tilt worm,X,buy,worm of the set,62x13x13,0.02,0,
+88,Nozzle holder,X,mill,EN AW-6082,49x25x30,0.0375,,"a thread NPT 1/4 for the nozzle in front, one G1/4 for the hose behind"
+89,Coolant nozzle,X,buy,segment hose,54.5x182x29.5,0.05,10.55,plastic segments that stay as a person bends them. Drawn as it must stand: above the work and left of the wheel
+90,Spindle arm,B,mill,S275,173x13x67,1.2171,,plate 13 mm
+91,Grinding spindle,B,mill,C45,125x74x74,1.6485,,"housing, bored from behind in one clamping, turned on the used lathe, bearing seats ground on the cell itself later. Two threads M8 x 1 for the sensors, cut with the rear plate in place"
+92,Spindle clamp,B,mill,EN AW-6082,24x79x96,0.3517,,
+93,Spindle strap,B,mill,EN AW-6082,24x40.8x96,0.115,,0.2 mm of air to the clamp
+94,Spindle clamp 2,B,mill,EN AW-6082,24x79x96,0.3517,,
+95,Spindle strap 2,B,mill,EN AW-6082,24x40.8x96,0.115,,0.2 mm of air to the clamp
+96,Wheel shaft,B,turn,C45,137.5x24x24,0.3147,,"turned and ground on the cell itself, end with a cone 1:10 and thread M10 inside"
+97,Wheel bearing,B,buy,bearing 7004 P5,12x42x42,0.11,37.09,
+98,Wheel bearing 2,B,buy,bearing 7004 P5,12x42x42,0.11,37.09,
+99,Wheel shaft nut,B,buy,own nut M20 x 1,6x25x25,0.008,0.3,
+100,Spindle front lid,B,turn,C45,5x60x60,0.074,,the floor of its recess presses on the outer ring. Grind the rim until 0.02 to 0.05 mm of air stay under it. 0.5 mm of air round the nut
+101,Spindle motor,B,buy,M60S,65x59.6x59.6,0.96,46.8,"stack and winding, cast in filled epoxy"
+102,Spindle magnets,B,buy,magnet,45x26.7x26.7,0.077,,part of the M60S
+103,Spindle rear plate,B,turn,C45,21.5x62x62,0.2282,,seat of the rear bearing. The two holes for the sensors are cut through housing and plate in one go
+104,Spindle rear bearing,B,buy,bearing 6002,9x32x32,0.03,1.44,
+105,Speed disc sleeve,B,turn,C45,2.5x18x18,0.0027,,
+106,Speed disc,B,mill,C45,8x44x44,0.0599,,two teeth of 110 degrees with gaps of 70. In every position at least one of two sensors 90 degrees apart sees metal
+107,Wheel speed sensor 1,B,buy,inductive sensor M8,0x-13.2x-13.2,0.05,0,"1.2 mm from the teeth, read by the safe speed module"
+108,Wheel speed sensor 2,B,buy,inductive sensor M8,8x-13.2x21.2,0.05,0,"1.2 mm from the teeth, read by the safe speed module"
+109,Spindle cap,B,mill,EN AW-6082,6.5x64.8x64.8,0.0579,,"angle sensor, cable, 0.1 bar of air against coolant"
+110,Cable arm,B,mill,EN AW-6082,24x185x12,0.0993,,the cables of the spindle are tied to it
+111,Small wheel switch,B,buy,coded magnetic switch,13x26x36,0.1,,"MPC-114105, its price stands with the wiring. Its magnet sits in the cover of the small wheel, 6 mm in front of it"
+112,Turret housing,X,mill,EN AW-6082,63x70x67.5,0.174,,
+113,Turret bearing seat,X,turn,EN AW-6082,15x48x48,0.021,,
+114,Turret front plate,X,mill,S275,6x90x67.5,0.2209,,
+115,Turret pads,X,buy,bronze pads,4x88x64,0.01,2.4,
+116,Turret disc,Turret,mill,S275,40x120x120,1.92,,84 mm of its middle is relieved behind. The ring outside runs on four pads
+117,Turret shaft,Turret,turn,C45,82.4x42x42,0.2404,,the wires of the touch probe run through it. Measure the slip ring before its bore is turned
+118,Turret slip ring,Turret,buy,slip ring 6 wires,17x12x12,0.008,17.5,the disc turns by 300 degrees and no loop of cable has room
+119,Slip ring tab,X,mill,EN AW-6082,17x34x60,0.023,,"holds the still half of the slip ring. Its wires leave downwards, because the spindle arm passes 3 mm away above the middle when the spindle stands upright"
+120,Turret springs,Turret,buy,disc springs 20,7.4x40x40,0.02,9.18,"three of 40 x 20.4 x 1.5, one against the other, the first with its small end on the bearing, so that it does not rub on the outer ring. Each gives way by 0.2 mm under 800 N, calculated after DIN 2092"
+121,Turret nut,Turret,buy,shaft nut M20,6x28x28,0.03,4.02,
+122,Turret bearing,X,buy,bearing 6004,12x42x42,0.07,1.99,
+123,Turret bearing 2,X,buy,bearing 6004,12x42x42,0.07,1.99,
+124,Turret sleeve,Turret,turn,C45,5.5x28x28,0.0129,,
+125,Turret wheel,Turret,buy,worm set 40:1,12x44x44,0.07,23.88,
+126,Turret motor plate,X,mill,EN AW-6082,44x7x80.7,0.0597,,
+127,Turret motor,X,buy,M42,42.4x72x42.4,0.375,15,
+128,Turret worm,X,buy,worm of the set,13x44x13,0.02,0,
+129,Turret lock,X,buy,lock solenoid,35.5x28x27.5,0.1,11.9,its pin goes into a hole of the disc
+130,Tool turn,Turret,buy,C45,20x32x34.6,0.05,9.58,
+131,Set screw,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
+132,Set screw 2,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
+133,Tool bore,Turret,buy,boring bar,90x11x11,0.09,122.8,
+134,Set screw 3,Turret,buy,set screw M4x5,4x2.2x0.2,0.0004,0.05,
+135,Set screw 4,Turret,buy,set screw M4x5,4x2.2x0.2,0.0004,0.05,
+136,Tool drill,Turret,buy,drill sleeve,90x11x11,0.06,15.99,
+137,Set screw 5,Turret,buy,set screw M4x5,4x4.4x4,0.0004,0.05,
+138,Set screw 6,Turret,buy,set screw M4x5,4x4.4x4,0.0004,0.05,
+139,Tool thread,Turret,buy,C45,11.5x5.5x3.3,0.05,9.58,
+140,Set screw 7,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
+141,Set screw 8,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
+142,Touch probe,Turret,buy,EN AW-6082,12x19x7.5,0.05,57.02,for turned parts
+143,Set screw 9,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
+144,Rest arm,Z,bar,S275,36x416x20,2.3512,,flat bar 36 x 20 under the right prong
+145,Rest base,Z,mill,EN AW-6082,102x181x14,0.6979,,
+146,Rest rail,Z,buy,rail MGN12,12x178x8,0.07,8,
+147,Rest block,Rest,buy,block MGN12H,27x45.4x10,0.054,12,
+148,Rest slide,Rest,mill,EN AW-6082,68.5x66x81,0.1905,,
+149,Rest fork,Rest,mill,brass,16x83x30,0.3192,,"bronze pads, set for 8 or 10 mm with two screws, or an exchange fork"
+150,Rest nut,Rest,cast,EN AW-6082,18x28x12,0.0123,,"own nut, cast round its screw"
+151,Rest motor plate,Z,mill,EN AW-6082,60x6x43.5,0.0368,,
+152,Rest motor,Z,buy,M42P,42.4x41x42.4,0.16,10.2,under a cover against coolant
+153,Rest coupling,Z,buy,coupling small,12x11.5x12,0.02,1.6,
+154,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,10,
+155,Gauge,Rest,buy,EN AW-6082,14.5x108x40,0.12,795.1,"own body with leaf springs, two small inductive probes. Shows the diameter while the wheel cuts"
+156,Tail plate,Tail,mill,S275,100x310x20,4.867,,
+157,Tail block,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+158,Tail block 2,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
+159,Tail body,Tail,bar,S275,100x350x120,6.8578,,tube 120 x 100 x 6
+160,Tail filling,Tail,cast,mineral,88x350x108,7.6507,,
+161,Snout,Tail,turn,C45,289x40x40,2.2736,,bored in line with the work spindle by the cell itself
+162,Tail centre,Tail,buy,fixed centre,130x17.9x17.9,0.06,20.95,slides 6 mm against a spring with 60 N
+163,Dresser holder,Tail,mill,S275,14x53x40,0.1249,,
+164,Diamond,Tail,buy,diamond dresser,6x21x6,0.02,32.89,
+165,Belt bracket,base,mill,EN AW-6082,56x48x46,0.0977,,
+166,Tail gearbox,base,buy,planetary gearbox 10:1,42.4x42.4x78,0.25,22.17,
+167,Tail motor,base,buy,M42,42.4x42.4x51,0.375,15,
+168,Tail pulley,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
+169,Tail idler,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
+170,Idler pin,base,turn,C45,8x8x32,0.0116,,two flats of 7 mm at its upper end for a key
+171,Tail belt,base,buy,belt GT3 long,1143x1x9,0.06,9,
+172,Tail belt 2,base,buy,belt GT3 long,1143x1x9,0.06,9,
+173,Belt clamp,Tail,mill,EN AW-6082,40x17x47.5,0.07,,
+174,Pan,base,sheet,EN AW-5754,1070x228x2,1.2815,,"drawn flat. Bent, it slopes by 2 degrees to the tank"
+175,Pan foot,base,bar,EN AW-6082,24x47x18,0.0548,,
+176,Pan foot 2,base,bar,EN AW-6082,24x47x18,0.0548,,
+177,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.2789,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
+178,Pump head,base,buy,pump head,80x70x60,0.6,162,
+179,Pump motor,base,buy,M36P,27x36x36,0.16,25.7,
+180,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
+181,Filter bracket,base,sheet,EN AW-6082,120x8x420,1.0886,,
+182,Filter foot,base,sheet,EN AW-6082,120x40x8,0.1037,,
+183,Filter stud,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
+184,Filter nut,base,buy,nut M6,12x12x6,0.0025,0.05,
+185,Filter stud 2,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
+186,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
+187,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
+188,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
+189,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
+190,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
+191,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
+192,Seal air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee between valve and throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+193,Housing left,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
+194,Housing right,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
+195,Housing back,base,sheet,EN AW-5754,1496x15.5x436,2.7327,,sheet
+196,Housing roof,base,sheet,EN AW-5754,1496x819x15.5,4.955,,sheet
+197,Housing front,base,sheet,EN AW-5754,1496x1.5x436,1.7372,,"sheet, holds the pieces of a burst wheel"
+198,Front nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+199,Front nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+200,Front nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+201,Front nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+202,Front nut 5,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+203,Front nut 6,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+204,Front nut 7,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+205,Front nut 8,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+206,Front nut 9,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+207,Front nut 10,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+208,Front nut 11,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+209,Hatch,base,buy,hatch with lock,166x5x349,0.6,163.3,
+210,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
+211,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+212,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
+213,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+214,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+215,Hatch lock plate,base,sheet,EN AW-5754,155x8x49.5,0.1639,,
+216,Hatch lock shelf,base,sheet,EN AW-5754,155x57x10,0.2359,,
+217,Hatch lock spacer,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+218,Hatch lock spacer 2,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+219,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
+220,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+221,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+222,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+223,Hatch 2,base,buy,hatch with lock,166x5x349,0.6,163.3,
+224,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
+225,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+226,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
+227,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+228,Hatch lock 2,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+229,Hatch lock plate 2,base,sheet,EN AW-5754,155x8x49.5,0.1639,,
+230,Hatch lock shelf 2,base,sheet,EN AW-5754,155x57x10,0.2359,,
+231,Hatch lock spacer 3,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+232,Hatch lock spacer 4,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+233,Hatch key bar 2,base,mill,EN AW-6082,20x10x40,0.0214,,
+234,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+235,Hatch lock key pin 3,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+236,Hatch lock key pin 4,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+237,Hatch 3,base,buy,hatch with lock,166x5x349,0.6,163.3,
+238,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
+239,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+240,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
+241,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+242,Hatch lock 3,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+243,Hatch lock plate 3,base,sheet,EN AW-5754,155x8x49.5,0.1639,,
+244,Hatch lock shelf 3,base,sheet,EN AW-5754,155x57x10,0.2359,,
+245,Hatch lock spacer 5,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+246,Hatch lock spacer 6,base,mill,EN AW-5754,10x42x9.5,0.0107,,
+247,Hatch key bar 3,base,mill,EN AW-6082,20x10x40,0.0214,,
+248,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+249,Hatch lock key pin 5,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+250,Hatch lock key pin 6,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+251,Rivets tray,base,buy,blind rivet 3.2x8,8x784.4x6.4,0.0027,0.09,3 pieces
+252,Rivets tray 2,base,buy,blind rivet 3.2x8,8x726.4x6.4,0.0045,0.15,5 pieces
+253,Rivets tray 3,base,buy,blind rivet 3.2x6,1236.4x7.5x6.4,0.0048,0.18,6 pieces
+254,Rivets back,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
+255,Rivets back 2,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
+256,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
+257,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
+258,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
+259,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+260,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+261,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+262,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+263,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+264,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,

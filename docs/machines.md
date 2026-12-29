@@ -10,7 +10,7 @@ The line itself. Trays travel past these stations.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132, F142, F184 |
+| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132, F184 |
 | [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 | F132 |
 | [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 | F179 |
 | [N04](../design/Machines/N04/README.md) Sheet aligner | Pushes a sheet against two edges, measures it and locks it on its carrier. | 31 | 5 | E1 |  |

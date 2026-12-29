@@ -83,10 +83,10 @@ Cut Y motor,4400.0,67.0,0.16
 Cut Y motor plate,4400.0,73.0,0.0277
 Cut Y coupling,4400.0,88.0,0.03
 Cut Y ball screw,4400.0,197.0,0.21
-Cut Y bearing block,4400.0,107.0,0.0178
-Cut Y bearing,4400.0,106.0,0.02
-Cut Y bearing block 2,4400.0,298.0,0.0128
-Cut Y bearing 2,4400.0,299.0,0.02
+Cut Y bearing block,4400.0,107.0,0.0239
+Cut Y bearing,4400.0,106.0,0.019
+Cut Y bearing block 2,4400.0,298.0,0.0183
+Cut Y bearing 2,4400.0,299.0,0.019
 Cut Y carriage,4400.0,141.0,0.14
 Cut Y rail bar,4362.0,210.5,0.147
 Cut Y rail,4362.0,210.5,0.1229
@@ -103,10 +103,10 @@ Cut X motor,4513.5,141.0,0.16
 Cut X motor plate,4507.5,141.0,0.0277
 Cut X coupling,4492.5,141.0,0.03
 Cut X ball screw,4413.5,141.0,0.1566
-Cut X bearing block,4473.5,141.0,0.0178
-Cut X bearing,4474.5,141.0,0.02
-Cut X bearing block 2,4342.5,141.0,0.0128
-Cut X bearing 2,4341.5,141.0,0.02
+Cut X bearing block,4473.5,141.0,0.0239
+Cut X bearing,4474.5,141.0,0.019
+Cut X bearing block 2,4342.5,141.0,0.0183
+Cut X bearing 2,4341.5,141.0,0.019
 Cut X carriage,4407.5,141.0,0.14
 Cut X rail bar,4400.0,103.0,0.1003
 Cut X rail,4400.0,103.0,0.0838
@@ -203,11 +203,11 @@ Press Z motor,4772.0,317.5,1.55
 Press Z motor plate,4772.0,324.4,0.0326
 Press Z coupling,4772.0,317.5,0.03
 Press Z ball screw,4772.0,317.5,0.2795
-Press Z bearing block,4772.0,319.0,0.0211
-Press Z bearing,4772.0,317.5,0.021
+Press Z bearing block,4772.0,319.0,0.0275
+Press Z bearing,4772.0,317.5,0.019
 Press Z bearing ring,4772.0,317.5,0.002
-Press Z bearing block 2,4772.0,319.0,0.0171
-Press Z bearing 2,4772.0,317.5,0.021
+Press Z bearing block 2,4772.0,319.0,0.0229
+Press Z bearing 2,4772.0,317.5,0.019
 Press Z bearing ring 2,4772.0,317.5,0.002
 Press Z carriage,4772.0,338.0,0.2683
 Press Z rail bar,4734.0,311.0,0.2076
@@ -288,10 +288,10 @@ Grind Z motor,5212.0,267.5,0.55
 Grind Z motor plate,5212.0,270.8,0.0277
 Grind Z coupling,5212.0,267.5,0.03
 Grind Z ball screw,5212.0,267.5,0.3079
-Grind Z bearing block,5212.0,267.5,0.0178
-Grind Z bearing,5212.0,267.5,0.02
-Grind Z bearing block 2,5212.0,267.0,0.0128
-Grind Z bearing 2,5212.0,267.5,0.02
+Grind Z bearing block,5212.0,267.5,0.0239
+Grind Z bearing,5212.0,267.5,0.019
+Grind Z bearing block 2,5212.0,267.0,0.0183
+Grind Z bearing 2,5212.0,267.5,0.019
 Grind Z carriage,5212.0,288.0,0.2683
 Grind Z rail bar,5174.0,261.0,0.2325
 Grind Z rail,5174.0,274.0,0.1943
@@ -317,10 +317,10 @@ Grind X motor,5138.0,320.5,0.16
 Grind X motor plate,5144.0,323.8,0.0277
 Grind X coupling,5159.0,320.5,0.03
 Grind X ball screw,5226.0,320.5,0.1353
-Grind X bearing block,5178.0,320.5,0.0178
-Grind X bearing,5177.0,320.5,0.02
-Grind X bearing block 2,5285.0,320.0,0.0128
-Grind X bearing 2,5286.0,320.5,0.02
+Grind X bearing block,5178.0,320.5,0.0239
+Grind X bearing,5177.0,320.5,0.019
+Grind X bearing block 2,5285.0,320.0,0.0183
+Grind X bearing 2,5286.0,320.5,0.019
 Grind X carriage,5212.0,341.0,0.14
 Grind X rail bar,5239.5,314.0,0.0816
 Grind X rail,5239.5,327.0,0.0682
@@ -335,7 +335,9 @@ Spindle plate,5212.0,404.0,0.1374
 Spindle housing,5212.0,430.0,0.0547
 Spindle bearing,5212.0,430.0,0.012
 Spindle bearing 2,5212.0,430.0,0.012
-Quill,5212.0,430.0,0.0481
+Quill,5212.0,430.0,0.05
+Quill sleeve,5212.0,430.0,0.0066
+Quill nut,5212.0,430.0,0.003
 Grinding wheel,5212.0,430.0,0.02
 Spindle motor,5212.0,378.0,0.1
 Spindle belt,5212.0,399.0,0.05
@@ -347,10 +349,10 @@ Wind Z motor,5408.0,267.5,0.55
 Wind Z motor plate,5408.0,270.8,0.0277
 Wind Z coupling,5408.0,267.5,0.03
 Wind Z ball screw,5408.0,267.5,0.3079
-Wind Z bearing block,5408.0,267.5,0.0178
-Wind Z bearing,5408.0,267.5,0.02
-Wind Z bearing block 2,5408.0,267.0,0.0128
-Wind Z bearing 2,5408.0,267.5,0.02
+Wind Z bearing block,5408.0,267.5,0.0239
+Wind Z bearing,5408.0,267.5,0.019
+Wind Z bearing block 2,5408.0,267.0,0.0183
+Wind Z bearing 2,5408.0,267.5,0.019
 Wind Z carriage,5408.0,288.0,0.2683
 Wind Z rail bar,5370.0,261.0,0.2325
 Wind Z rail,5370.0,274.0,0.1943
@@ -376,10 +378,10 @@ Wind X motor,5334.0,320.5,0.16
 Wind X motor plate,5340.0,323.8,0.0277
 Wind X coupling,5355.0,320.5,0.03
 Wind X ball screw,5422.0,320.5,0.1353
-Wind X bearing block,5374.0,320.5,0.0178
-Wind X bearing,5373.0,320.5,0.02
-Wind X bearing block 2,5481.0,320.0,0.0128
-Wind X bearing 2,5482.0,320.5,0.02
+Wind X bearing block,5374.0,320.5,0.0239
+Wind X bearing,5373.0,320.5,0.019
+Wind X bearing block 2,5481.0,320.0,0.0183
+Wind X bearing 2,5482.0,320.5,0.019
 Wind X carriage,5408.0,341.0,0.14
 Wind X rail bar,5435.5,314.0,0.0816
 Wind X rail,5435.5,327.0,0.0682
@@ -419,10 +421,10 @@ Join Z motor,5610.0,267.5,0.55
 Join Z motor plate,5610.0,270.8,0.0277
 Join Z coupling,5610.0,267.5,0.03
 Join Z ball screw,5610.0,267.5,0.3079
-Join Z bearing block,5610.0,267.5,0.0178
-Join Z bearing,5610.0,267.5,0.02
-Join Z bearing block 2,5610.0,267.0,0.0128
-Join Z bearing 2,5610.0,267.5,0.02
+Join Z bearing block,5610.0,267.5,0.0239
+Join Z bearing,5610.0,267.5,0.019
+Join Z bearing block 2,5610.0,267.0,0.0183
+Join Z bearing 2,5610.0,267.5,0.019
 Join Z carriage,5610.0,288.0,0.2683
 Join Z rail bar,5572.0,261.0,0.2325
 Join Z rail,5572.0,274.0,0.1943
@@ -448,10 +450,10 @@ Join X motor,5520.0,320.5,0.16
 Join X motor plate,5526.0,323.8,0.0277
 Join X coupling,5541.0,320.5,0.03
 Join X ball screw,5617.0,320.5,0.1513
-Join X bearing block,5560.0,320.5,0.0178
-Join X bearing,5559.0,320.5,0.02
-Join X bearing block 2,5685.0,320.0,0.0128
-Join X bearing 2,5686.0,320.5,0.02
+Join X bearing block,5560.0,320.5,0.0239
+Join X bearing,5559.0,320.5,0.019
+Join X bearing block 2,5685.0,320.0,0.0183
+Join X bearing 2,5686.0,320.5,0.019
 Join X carriage,5590.0,341.0,0.1166
 Join X rail bar,5630.5,314.0,0.0956
 Join X rail,5630.5,327.0,0.0799
@@ -549,10 +551,10 @@ Runner Z motor,4720.0,836.5,0.55
 Runner Z motor plate,4720.0,833.2,0.0277
 Runner Z coupling,4720.0,836.5,0.03
 Runner Z ball screw,4720.0,836.5,0.2723
-Runner Z bearing block,4720.0,836.5,0.0178
-Runner Z bearing,4720.0,836.5,0.02
-Runner Z bearing block 2,4720.0,837.0,0.0128
-Runner Z bearing 2,4720.0,836.5,0.02
+Runner Z bearing block,4720.0,836.5,0.0239
+Runner Z bearing,4720.0,836.5,0.019
+Runner Z bearing block 2,4720.0,837.0,0.0183
+Runner Z bearing 2,4720.0,836.5,0.019
 Runner Z carriage,4720.0,816.0,0.2683
 Runner Z rail bar,4682.0,843.0,0.2014
 Runner Z rail,4682.0,830.0,0.1683
@@ -585,5 +587,5 @@ Hand block 2,5136.4,770.0,0.016
 Finger foot 2,5136.4,770.0,0.0131
 Finger 2,5128.0,770.0,0.0264
 Port tray,4523.0,748.0,0.55
-Back channel,5272.5,50.0,1.1605
+Back channel,5270.0,50.0,1.1553
 Smoke hose,4719.5,78.0,0.2

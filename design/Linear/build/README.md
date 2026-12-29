@@ -13,7 +13,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 3 | [drawings.pdf](drawings.pdf) | 15 sheets for 24 parts, equal parts share one (15 pages) |
 | 4 | [holes.csv](holes.csv) | The 146 holes and bores to make, and 0 that the bought parts must have |
 | 5 | [inspection.csv](inspection.csv) | 34 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 49 steps to put 40 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 49 steps to put 41 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -25,6 +25,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 - Shafts are h6. Seats are H6 for bearings of a screw or spindle, N7 where a bearing is pressed in, G7 where it slides, and H7 for the rest.
 - Slots and holes with less than 0.6 mm of play get +0.1/0, and pins that run in them 0/-0.1. This is an assumption.
 - The torque is the one for steel or aluminium in the lists of the brackets.
+- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../inputs/cell_makers.csv).
 - A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.
 
 ## Still open
@@ -34,5 +35,5 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
-- Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.
+- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.

@@ -853,17 +853,12 @@ fn work(d: &Design) -> Vec<Finding> {
 /// freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line.
 pub fn cost(d: &Design) -> [f64; 3] {
     let more = d.rows("Lathe/inputs/more.csv");
-    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
     let lines = d.rows("data/cost_lines.csv");
     let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
-    let (mut parts, mut steps) = (0.0, 0.0);
-    for r in d.rows("Lathe/data/parts.csv").iter() {
-        parts += match &r["make"] {
-            "buy" => r.f("usd").max(0.0),
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
-            _ if &r["material"] == "mineral" => r.f("kg") * kg("mineral"),
-            _ => r.f("kg") * kg("steel") * 1.4,
-        };
+    let (metal, shops) = super::cost::blanks(d, "Lathe");
+    let (mut parts, mut steps) = (metal + shops, 0.0);
+    for r in d.rows("Lathe/data/parts.csv").iter().filter(|r| &r["make"] == "buy") {
+        parts += r.f("usd").max(0.0);
     }
     for a in d.rows("Lathe/data/axes.csv").iter() {
         steps += (!a["motor"].starts_with("M60")) as u8 as f64;

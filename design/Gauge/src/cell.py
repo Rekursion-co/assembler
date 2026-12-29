@@ -48,9 +48,9 @@ PLATE = 1415.0  # upper side of the tool plate
 DECK = 1539.0  # lower side of the carriage
 
 
-def bearing(c, name, group, shape, item, by):
+def bearing(c, name, group, shape, item, by, how='pressed in'):
     p = c.buy(name, group, shape, item)
-    c.hold(p, by, 'pressed in')
+    c.hold(p, by, how)
     return p
 
 
@@ -102,20 +102,27 @@ def travel(c, b):
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 16, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=5)
-    q = c.buy('X coupling', g, rod('x', y, z, 12.5, 4718, 4740, 6.05), 'coupling')
+    q = c.buy('X coupling', g, rod('x', y, z, 12.5, 4718, 4740, 4.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
-    s = c.buy('X screw', g, rod('x', y, z, 6, 4731, 5930), 'ball screw 1210', kg=1.0)
-    # The pair on the left takes the push both ways, between a step and a cover. The one on the right slides in its bore
+    s = c.buy('X screw', g, [rod('x', y, z, 4, 4731, 4741), rod('x', y, z, 5, 4741, 4761.5), rod('x', y, z, 6, 4761.5, 5915), rod('x', y, z, 5, 5915, 5930)], 'ball screw 1210', kg=1.0,
+              note=kit.ENDS)  # fmt: skip
+    # The pair on the left takes the push both ways, between a step and a cover, and a nut holds it on the shoulder of the screw. The
+    # one on the right sits between shoulder and ring and slides in its bore, because the screw gets longer when it is warm
     for n, x in enumerate((4742, 5912)):
-        cut = [rod('x', y, z, 14, x + 3.5, x + 21) if n == 0 else rod('x', y, z, 14, x - 1, x + 11), rod('x', y, z, 12, x - 1, x + 21)]  # fmt: skip
+        cut = [rod('x', y, z, 13, x + 3.5, x + 21) if n == 0 else rod('x', y, z, 13, x - 1, x + 12.5), rod('x', y, z, 11, x - 1, x + 21)]  # fmt: skip
         h = c.add('X bearing block', g, box(x, x + 20, y - 31, y + 31, 1503, 1537), 'mill', AL, cut=cut)
         for a in (-26, 26):
             c.screw('M4', 40, (x + 10, y + a, 1537), (0, 0, -1), [h, b], sink=0)
         where = (x + 3.5, x + 19.5) if n == 0 else (x + 3, x + 11)
-        r = bearing(c, 'X bearing', g, rod('x', y, z, 14, *where, 6), 'bearing 7001 pair' if n == 0 else 'bearing 6001', h)  # fmt: skip
-        c.hold(s, r, 'shoulder and nut')
+        r = bearing(c, 'X bearing', g, rod('x', y, z, 13, *where, 5), 'bearing 7000 pair' if n == 0 else 'bearing 6000', h, 'pressed in' if n == 0 else 'slides in its bore when the screw gets warm')  # fmt: skip
+        c.hold(s, r, 'between its shoulder and the nut' if n == 0 else 'between its shoulder and a ring')
         if n == 0:
-            c.cover('X bearing cover', g, 'x', x + 20, 1, (y, z), (23, 23, 17, 16), h, at=(18.5, 6))
+            c.cover('X bearing cover', g, 'x', x + 20, 1, (y, z), (23, 23, 17, 16), h, at=(18.5, 6), ring=13.0)
+            v = c.buy('X nut ring', g, rod('x', y, z, 9, x - 0.5, x + 3.5, 5), 'shaft nut M10 x 0.75')
+            c.hold(v, s, 'its thread, 6 Nm with a socket with four teeth, thread lock of low strength')
+        else:
+            v = c.buy('X end ring', g, rod('x', y, z, 7.5, x + 11, x + 12, 4.8), 'retaining ring 10')
+            c.hold(v, s, 'snaps into its groove')
     k = c.add('Carriage', m, box(XC - 95, XC + 95, 2750, 2942, DECK, DECK + 14), 'mill', AL)
     for r, y1 in enumerate(RAILS):
         rail = 'Bed rail' + (' 2' if r else '')
@@ -174,13 +181,13 @@ def column(c, k):
                     c.screw('M4', 12, (XC + s * 55 + a, f - 12, z + e), (0, 1, 0), [q, b], sink=5)
     # own screw 8 x 2 with its cast nut, in the 28 mm between slide and column
     y = 2771.0
-    s = c.buy('Z screw', m, rod('z', XC, y, 4, 1557, 1812), 'own screw 8 x 2')
+    s = c.buy('Z screw', m, [rod('z', XC, y, 2.5, 1557, 1572), rod('z', XC, y, 3, 1572, 1587), rod('z', XC, y, 4, 1587, 1805), rod('z', XC, y, 3, 1805, 1815)], 'own screw 8 x 2', note='both ends turned to our drawing. Its shoulders push the bearings against the steps in the blocks')  # fmt: skip
     for z, n in ((1576, 'low'), (1804, 'high')):
-        h = c.add(f'Z bearing block {n}', m, box(XC - 22, XC + 22, yb - 24, yb, z, z + 12), 'mill', AL, cut=[rod('z', XC, y, 8, z + 1, z + 13) if n == 'low' else rod('z', XC, y, 8, z - 1, z + 11), rod('z', XC, y, 7, z - 1, z + 13)])  # fmt: skip
+        h = c.add(f'Z bearing block {n}', m, box(XC - 22, XC + 22, yb - 24, yb, z, z + 12), 'mill', AL, cut=[rod('z', XC, y, 7.5, z + 1, z + 13) if n == 'low' else rod('z', XC, y, 7.5, z - 1, z + 11), rod('z', XC, y, 6, z - 1, z + 13)])  # fmt: skip
         for a in (-15, 15):
             c.screw('M4', 30, (XC + a, yb + 20, z + 6), (0, -1, 0), [p, h], sink=4)
-        b = bearing(c, 'Z bearing', m, rod('z', XC, y, 8, z + 1, z + 11, 4), 'bearing 688 pair', h)
-        c.hold(s, b, 'clamped between two nuts')
+        b = bearing(c, 'Z bearing', m, rod('z', XC, y, 7.5, z + 1, z + 11, 3), 'bearing 696 pair', h)
+        c.hold(s, b, kit.PLAY if n == 'high' else kit.SEAT)
     n = c.add('Z nut', g, box(XC - 20, XC + 20, f, f + 24, 1736, 1760), 'mill', AL, cut=[rod('z', XC, y, 4.2, 1735, 1761)], note='cast thread of design/Linear')  # fmt: skip
     for a in (-13, 13):
         c.screw('M4', 25, (XC + a, f - 12, 1748), (0, 1, 0), [q, n], sink=4)
@@ -193,7 +200,7 @@ def column(c, k):
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 10, (XC + a, ym + d, 1573), (0, 0, 1), [mp, mo], sink=0)
-    a = c.buy('Z pulley', m, rod('z', XC, y, 7, 1558, 1570, 4), 'pulley GT3 20')
+    a = c.buy('Z pulley', m, rod('z', XC, y, 7, 1558, 1570, 2.5), 'pulley GT3 20')
     c.hold(a, s, 'clamped')
     e = c.buy('Z motor pulley', m, rod('z', XC, ym, 7, 1558, 1570, 2.5), 'pulley GT3 20')
     c.hold(e, mo, 'clamped')
@@ -272,6 +279,30 @@ def wrist(c, car):
         s,
         'key 5 x 5 x 12 DIN 6885 and retaining compound. The bore of the slip ring leaves no metal for a deeper groove',
     )
+    # Plate, rings, wheel and bearings stand in one stack on the shaft. The ring on top holds the outer ring below the carriage
+    p = c.sleeve('Wrist ring', m, 'z', (XC, YC), 12.55, 15.0, 1679, lo + 2.5, s)
+    c.sleeve('Wrist ring', m, 'z', (XC, YC), 12.55, 15.0, lo + 14.5, zw - 6.4, s)
+    c.sleeve(
+        'Wrist ring',
+        m,
+        'z',
+        (XC, YC),
+        12.55,
+        15.0,
+        zw + 6.4,
+        hi - 13,
+        s,
+        note='ground to the length that is left, so that the stack has no play',
+    )
+    q = c.add(
+        'Wrist shim',
+        g,
+        rod('z', XC, YC, 23.4, hi - 1, hi, 20.5),
+        'turn',
+        'C45',
+        note='ground until the wrist turns without play and without force',
+    )
+    c.hold(q, car, 'the carriage presses it on the upper bearing')
     yw, xm = (
         YC + 29,
         XC + 55.5,
@@ -522,7 +553,20 @@ def turner(c, t):
     s = c.add('Turner shaft', m, [rod('y', XT, ZT, 5, 2156, 2223), rod('y', XT, ZT, 8, 2223, PAD - 2)], 'turn', HARD)
     for y in (2175, 2208):
         b = bearing(c, 'Turner bearing', g, rod('y', XT, ZT, 13, y, y + 8, 5), 'bearing 6000', f)
-        c.hold(s, b, 'runs in it')
+        c.hold(s, b, 'between the sleeves')
+    for a, e in ((2167, 2175), (2183, 2208), (2216, 2223)):  # from the wheel to the collar of the shaft, one stack
+        c.sleeve(
+            'Turner sleeve',
+            m,
+            'y',
+            (XT, ZT),
+            5.05,
+            7.0,
+            a,
+            e,
+            s,
+            'pushed on it, the wheel presses the stack against the collar',
+        )
     q = c.add('Front pad', m, rod('y', XT, ZT, 7, PAD - 2, PAD), 'mill', 'polyurethane')
     c.hold(q, s, 'glued')
     mo = c.buy('Turner motor', g, [box(xm - 21.15, xm + 21.15, 2175, 2226.2, ZT - 21.15, ZT + 21.15), rod('y', xm, ZT, 2.5, 2156, 2175)], 'M42')  # fmt: skip
@@ -553,29 +597,33 @@ def turner(c, t):
     for d in (-10, 10):
         for z in (-10, 10):
             c.screw('M3', 10, (x - 24, F - 5.3 + d, 1525 + z), (1, 0, 0), [s, b], sink=4)
-    h = c.add('Pad arm', k, box(XT - 13, x - 24, F + 6.5, F + 18, 1490, 1520), 'mill', AL, cut=[rod('y', XT, ZT, 8, F + 6, F + 19)])  # fmt: skip
+    h = c.add('Pad arm', k, box(XT - 13, x - 24, F + 6.5, F + 18, 1490, 1520), 'mill', AL, cut=[rod('y', XT, ZT, 8, F + 6, F + 17), rod('y', XT, ZT, 6.9, F + 16, F + 19)])  # fmt: skip
     for z in (1494, 1504):
         c.screw('M4', 25, (x - 13, F + 12.2, z), (-1, 0, 0), [s, h], sink=2)
-    j = bearing(c, 'Pad bearing', k, rod('y', XT, ZT, 8, F + 7, F + 17, 4), 'bearing 688 pair', h)
-    q = c.add('Back pad', k, [rod('y', XT, ZT, 4, F + 2, F + 18), rod('y', XT, ZT, 7.5, F + 2, F + 6)], 'turn', HARD, note='turns freely')  # fmt: skip
-    c.hold(q, j, 'shoulder and ring')
+    j = c.buy('Pad bearing', k, rod('y', XT, ZT, 8, F + 7, F + 17, 4), 'bearing 688 pair')
+    c.hold(j, h, 'pushed against the step with retaining compound, which holds it when the pad goes back')
+    q = c.add('Back pad', k, [rod('y', XT, ZT, 7.5, F + 2, F + 6), rod('y', XT, ZT, 5.5, F + 6, F + 7), rod('y', XT, ZT, 4, F + 7, F + 19.9)], 'turn', HARD, note='turns freely')  # fmt: skip
+    c.hold(q, j, 'between its shoulder and a ring')
+    c.sleeve('Pad sleeve', k, 'y', (XT, ZT), 4.05, 5.5, F + 17, F + 18.2, q, 'pushed on it')
+    v = c.buy('Pad ring', k, rod('y', XT, ZT, 5.8, F + 18.2, F + 19, 3.8), 'retaining ring 8')
+    c.hold(v, q, 'snaps into its groove')
     v = c.add('Back pad face', k, rod('y', XT, ZT, 7, F, F + 2), 'mill', 'polyurethane')
     c.hold(v, q, 'glued')
     xs, zs = x - 22, 1450.0
-    s2 = c.buy('Pad screw', g, rod('y', xs, zs, 4, 2206, 2741), 'own screw 8 x 2')
+    s2 = c.buy('Pad screw', g, [rod('y', xs, zs, 2.5, 2206, 2224), rod('y', xs, zs, 4, 2224, 2731), rod('y', xs, zs, 2.5, 2731, 2741)], 'own screw 8 x 2', note='both ends turned to our drawing. Its shoulders push the bearings against the steps in the blocks')  # fmt: skip
     for n, y in enumerate((2213, 2731)):
-        e = c.add('Pad screw block', g, box(xs - 12, x, y, y + 11, zs - 14, zs + 14), 'mill', AL, cut=[rod('y', xs, zs, 8, y + 1 - 2 * n, y + 12 - 2 * n), rod('y', xs, zs, 7, y - 1, y + 12)])  # fmt: skip
+        e = c.add('Pad screw block', g, box(xs - 12, x, y, y + 11, zs - 14, zs + 14), 'mill', AL, cut=[rod('y', xs, zs, 5.5, y + 1 - 2 * n, y + 12 - 2 * n), rod('y', xs, zs, 4.4, y - 1, y + 12)])  # fmt: skip
         for d in (-9, 9):
             c.screw('M4', 20, (x + 12, y + 5.5, zs + d), (-1, 0, 0), [a, e], sink=3)
-        i = bearing(c, 'Pad screw bearing', g, rod('y', xs, zs, 8, y + 1 - n, y + 11 - n, 4), 'bearing 688 pair', e)
-        c.hold(s2, i, 'clamped between two nuts')
+        i = bearing(c, 'Pad screw bearing', g, rod('y', xs, zs, 5.5, y + 1 - n, y + 11 - n, 2.5), 'bearing 685 pair', e)
+        c.hold(s2, i, kit.PLAY if n else kit.SEAT)
     n = c.add('Pad motor plate', g, box(xs - 22, x, 2184, 2190, zs - 22, zs + 22), 'mill', AL, cut=[rod('y', xs, zs, 11.2, 2183, 2191)])  # fmt: skip
     c.hold(n, a, 'welded')
     mo = c.buy('Pad motor', g, [box(xs - 21.15, xs + 21.15, 2160, 2184, zs - 21.15, zs + 21.15), rod('y', xs, zs, 2.5, 2184, 2200)], 'M42P')  # fmt: skip
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 8, (xs + a, 2190, zs + d), (0, -1, 0), [n, mo], sink=3)
-    u = c.buy('Pad coupling', g, rod('y', xs, zs, 7, 2192, 2212, 4), 'coupling small')
+    u = c.buy('Pad coupling', g, rod('y', xs, zs, 7, 2192, 2212, 2.5), 'coupling small')
     c.hold(u, mo, 'clamped')
     c.axis('Pad', k, g, 'slide', (0, -1, 0), (0, 0, 0), 0, OPEN - 15, 0, 'M42P', 2, 'presses with 60 N, seen in the current of its motor', speed=50, accel=300, eff=0.35)  # fmt: skip
 
@@ -630,7 +678,7 @@ def supply(c, t):
                    box(5942 - e, 5942, 2152, 2152 + t, lo + 20, hi - 20), box(5942 - e, 5942, 2950 - t, 2950, lo + 20, hi - 20)], [(5951.5, y) for y in (2200, 2560, 2900)]),
         'back': ([box(4617.5, 5942, 2950, 2951.5, lo, hi), box(4640, 4710, 2950 - e, 2950, lo, lo + t), box(4640, 5920, 2950 - e, 2950, hi - t, hi)], [(4655, 2942), (4695, 2942)]),
         'roof': ([box(4616, 5943.5, 2152, 2951.5, hi, hi + t)], []),
-        'front': ([box(4616, 5943.5, 2150, 2152, lo, hi), box(4640, 5920, 2152, 2152 + e, lo, lo + t), box(4640, 5920, 2152, 2152 + e, hi - t, hi)], [(x, 2160) for x in (4785, 4990, 5230, 5476, 5724, 5880)]),
+        'front': ([box(4616, 5943.5, 2150, 2152, lo, hi), box(4640, 5920, 2152, 2152 + e, lo, lo + 2), box(4640, 5920, 2152, 2152 + e, hi - 2, hi)], [(x, 2160) for x in (4785, 4990, 5230, 5476, 5724, 5880)]),
     }  # fmt: skip
     for n, (s, feet) in walls.items():
         q = c.add(f'Housing {n}', g, s, 'sheet', SHEET, cut=openings(doors) if n == 'front' else [])
@@ -694,7 +742,7 @@ def supply(c, t):
         [(x, 2160) for x in row(4660, 5900, 7)],
         hi + t,
         -1,
-        2 * t,
+        2 + t,
     )
 
 

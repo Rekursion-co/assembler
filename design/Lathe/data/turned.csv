@@ -400,22 +400,30 @@ Motors Powder pot,cell,1,0,aluminium,110 x 93,,,,,,,,thicker than 30 mm,too thic
 Motors Oven floor,cell,1,0,steel,86.8 x 6,,,,,,,,thicker than 30 mm,too thick
 Motors Grind disc,cell,2,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
 Motors Spindle housing,cell,1,0,aluminium,34 x 44,,,,,,,,thicker than 30 mm,too thick
-Motors Quill,cell,1,0,steel,8 x 122,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Motors Quill,cell,1,0,steel,11 x 125,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
+Motors Quill sleeve,cell,1,0,steel,11.2 x 18,turned 11.2 x 18 562e77,12.0,"turning tool, drill 7.5, boring bar 6",,,2.37,5.0,,
 Motors Wind disc,cell,1,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
 Motors Wind riser,cell,1,0,aluminium,88 x 16,,,,,,,,thicker than 30 mm,too thick
 Motors Spool pin,cell,1,0,steel,16 x 223,,,,,,,,"too thin for its length: it gives way by 86 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
 Motors Press pin,cell,1,0,steel,25 x 57,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Motors Pin stop ring,cell,1,0,steel,25 x 9.68,turned 25 x 9.68 aad07a,25.0,"turning tool, drill 8, boring bar 6",,,7.2,5.0,,
 Motors Pin cap,cell,1,0,steel,28 x 9,turned 28 x 9 3eb750,28.0,"turning tool, drill 6.6, boring bar 4",,,3.69,5.0,,
+Motors Force block sleeve,cell,4,0,steel,10 x 16.9,turned 10 x 16.9 f5bbbd,10.0,"turning tool, drill 5.5",,,1.76,3.5,,
+Motors Force block plunger,cell,1,0,steel,20 x 23.95,turned 20 x 23.95 fab7b9,20.0,turning tool,,,3.96,3.0,,
 Motors Torque sleeve,cell,4,0,aluminium,8 x 12.3,turned 8 x 12.3 c32c52,8.0,"turning tool, drill 5.5",,,1.28,3.5,,
 Motors Load pad,cell,1,0,steel,8 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Motors Wrist hub,cell,1,0,aluminium,12 x 7.2,turned 12 x 7.2 fded8a,12.0,"turning tool, drill 5.1",,,1.31,4.5,,
+Mill Z sleeve,cell,1,0,steel,14 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Mill Z sleeve 2,cell,1,0,steel,14 x 4,turned 14 x 4 92ace0,14.0,"turning tool, drill 8, boring bar 6",,,2.14,5.0,,
 Mill Spindle,cell,1,0,steel,80 x 300,,,,,,,,thicker than 30 mm,too thick
 Mill Spindle nut,cell,1,0,steel,72 x 4.9,,,,,,,,thicker than 30 mm,too thick
-Mill Spindle spacer inner,cell,1,0,steel,40 x 17,,,,,,,,thicker than 30 mm,too thick
-Mill Spindle spacer outer,cell,1,0,steel,62 x 17,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle spacer inner,cell,1,0,steel,40 x 11,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle spacer outer,cell,1,0,steel,62 x 11,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle shaft nut,cell,1,0,steel,48 x 6,,,,,,,,thicker than 30 mm,too thick
 Mill Water sleeve,cell,1,0,aluminium,68.9 x 65,,,,,,,,thicker than 30 mm,too thick
 Mill Spindle back plate,cell,1,0,steel,68.9 x 28.5,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle tube,cell,1,0,aluminium,68.9 x 56.5,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle spring ring,cell,1,0,steel,21 x 1,,,,,,,,"only 0.2 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Mill Drawbar,cell,1,0,steel,28 x 180,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
 Mill Cylinder floor,cell,1,0,aluminium,72 x 34,,,,,,,,thicker than 30 mm,too thick
 Mill Cylinder wall,cell,1,0,aluminium,72 x 30,,,,,,,,thicker than 30 mm,too thick
@@ -425,22 +433,36 @@ Mill Piston 2,cell,1,0,aluminium,67.8 x 31.8,,,,,,,,thicker than 30 mm,too thick
 Mill Clamp shaft,cell,2,0,steel,20 x 209,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
 Mill Clamp cam,cell,4,0,steel,21.6 x 10,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole; it turns round two lines","holes, slots or flats beside the middle"
 Mill Arm shaft,cell,1,0,steel,16 x 90,turned 16 x 90 63908c,18.0,turning tool,Ø16,,8.08,5.5,,
+Mill Arm thrust ring,cell,1,0,POM,27 x 13,turned 27 x 13 7afceb,28.0,"turning tool, drill 10, boring bar 8",,,2.7,5.0,,
+Mill Arm thrust ring 2,cell,1,0,POM,27 x 16,turned 27 x 16 7189c1,28.0,"turning tool, drill 10, boring bar 8",,,2.87,5.0,,
 Mill Disc hub,cell,1,0,aluminium,34 x 112,,,,,,,,thicker than 30 mm,too thick
 Mill Chip inlet,cell,1,0,steel,38 x 56.5,,,,,,,,thicker than 30 mm,too thick
 Mill Suction washer,cell,1,0,steel,22 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Lathe Work spindle,cell,1,0,steel,64 x 224,,,,,,,,thicker than 30 mm,too thick
+Lathe Head cover,cell,1,0,aluminium,100 x 6,,,,,,,,thicker than 30 mm,too thick
+Lathe Work spindle tube,cell,1,0,steel,58 x 86,,,,,,,,thicker than 30 mm,too thick
+Lathe X sleeve,cell,1,0,steel,12 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Lathe Tilt shaft,cell,1,0,steel,25 x 122,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
-Lathe Grinding spindle,cell,1,0,steel,74 x 130,,,,,,,,thicker than 30 mm,too thick
-Lathe Wheel shaft,cell,1,0,steel,25 x 137.5,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
+Lathe Tilt sleeve,cell,1,0,steel,30 x 13,turned 30 x 13 118664,30.0,"turning tool, drill 8, boring bar 6",,,11.9,4.0,,
+Lathe Tilt sleeve 2,cell,1,0,steel,30 x 3,turned 30 x 3 683f10,30.0,"turning tool, drill 8, boring bar 6",,,6.83,5.0,,
+Lathe Grinding spindle,cell,1,0,steel,74 x 125,,,,,,,,thicker than 30 mm,too thick
+Lathe Wheel shaft,cell,1,0,steel,24 x 137.5,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
+Lathe Spindle front lid,cell,1,0,steel,60 x 5,,,,,,,,thicker than 30 mm,too thick
 Lathe Spindle rear plate,cell,1,0,steel,62 x 21.5,,,,,,,,thicker than 30 mm,too thick
+Lathe Speed disc sleeve,cell,1,0,steel,18 x 2.5,,,,,,,,"only 1.5 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Lathe Speed disc,cell,1,0,steel,44 x 8,,,,,,,,thicker than 30 mm,too thick
 Lathe Spindle cap,cell,1,0,aluminium,64.8 x 6.5,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret bearing seat,cell,1,0,aluminium,48 x 15,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret disc,cell,1,0,steel,120 x 40,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret shaft,cell,1,0,steel,42 x 82.4,,,,,,,,thicker than 30 mm,too thick
+Lathe Turret sleeve,cell,1,0,steel,28 x 5.5,turned 28 x 5.5 516df1,28.0,"turning tool, drill 8, boring bar 6",,,5.75,5.0,,
 Lathe Snout,cell,1,0,steel,40 x 289,,,,,,,,thicker than 30 mm,too thick
 Lathe Idler pin,cell,1,0,steel,8 x 32,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Gauge Wrist ring,cell,1,0,steel,30 x 4.5,turned 30 x 4.5 cef146,30.0,"turning tool, drill 8, boring bar 6",,,7.6,5.0,,
+Gauge Wrist ring 2,cell,1,0,steel,30 x 1.1,,,,,,,,"only 0.3 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Gauge Wrist ring 3,cell,1,0,steel,30 x 0.6,,,,,,,,"only -0.1 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Gauge Wrist shim,cell,1,0,steel,46.8 x 1,,,,,,,,thicker than 30 mm,too thick
 Gauge Probe stand,cell,1,0,aluminium,40 x 25,,,,,,,,thicker than 30 mm,too thick
 Gauge Probe body,cell,1,0,aluminium,38 x 14.3,,,,,,,,thicker than 30 mm,too thick
 Gauge Probe cover,cell,1,0,aluminium,38 x 4.5,,,,,,,,thicker than 30 mm,too thick
@@ -451,6 +473,10 @@ Gauge Stop cover,cell,1,0,POM,6 x 3,,,,,,,,"Ø6 h6 allows 4.0 um either way, the
 Gauge Ring holder,cell,1,0,aluminium,26 x 38.5,,,,,,,,"a bore of 18 mm, 40.5 mm deep: the boring bar would chatter",too long or deep for its thickness
 Gauge Ring,cell,1,0,POM,26 x 8,turned 26 x 8 bb2984,28.0,"turning tool, drill 10, boring bar 8",,,2.31,5.0,,
 Gauge Turner shaft,cell,1,0,steel,16 x 70,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Gauge Turner sleeve,cell,1,0,steel,14 x 8,turned 14 x 8 aef8ec,14.0,"turning tool, drill 8, boring bar 6",,,2.33,5.0,,
+Gauge Turner sleeve 2,cell,1,0,steel,14 x 25,,,,,,,,"a bore of 10.1 mm, 27 mm deep: no boring bar goes into the drilled hole and stays calm",too long or deep for its thickness
+Gauge Turner sleeve 3,cell,1,0,steel,14 x 7,turned 14 x 7 d41c42,14.0,"turning tool, drill 8, boring bar 6",,,2.27,5.0,,
 Gauge Front pad,cell,2,0,rubber,14 x 2,,,,,,,,rubber is not turned in the cell,rubber or laminate
-Gauge Back pad,cell,1,0,steel,15 x 16,,,,,,,,"only 3.3 mm to hold it for the other side, 5 are needed",too short or thin to hold
+Gauge Back pad,cell,1,0,steel,15 x 17.9,,,,,,,,"only 3.3 mm to hold it for the other side, 5 are needed",too short or thin to hold
+Gauge Pad sleeve,cell,1,0,steel,11 x 1.2,,,,,,,,"only 0.4 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Gauge Lock bar pin,cell,5,0,steel,14 x 13,turned 14 x 13 aaf4bb,14.0,"turning tool, drill 4.2",,1 x M5,2.24,4.5,,

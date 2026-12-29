@@ -613,13 +613,10 @@ fn money(d: &Design, all: &[Core]) -> Money {
             steps += q.f("drive");
             continue;
         }
-        cell += match &r["make"] {
-            "buy" => r.f("usd"),
-            "print" => r.f("kg") * of("print") * 1.15,
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * of("aluminium") * 1.25,
-            _ => r.f("kg") * of("steel") * 1.25,
-        };
+        cell += if &r["make"] == "buy" { r.f("usd") } else { 0.0 };
     }
+    let (blanks, shops) = super::cost::blanks(d, "Motors");
+    cell += blanks + shops;
     let more: f64 = metal.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("usd")).sum();
     let drives = (steps / 4.0_f64).ceil() * listed("CL57E-4A");
     Money { cell: cell + more + first + drives, first, drives, material, bought, steel, copper }

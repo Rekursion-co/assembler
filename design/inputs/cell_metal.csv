@@ -1,0 +1,13 @@
+material,usd_per_kg,price_is,source
+EN AW,5.2,similar,"cut to size, AUD 8.1 a kg, see aluminium in design/inputs/prices.csv"
+S275,2.6,similar,"plate, tube and bar in small cut pieces. By the tonne plate costs US$1.07 to 1.36 a kg, https://camasteel.com/?p=8077 seen 28 December 2026"
+C45,2.6,similar,"bright bar in short pieces, taken as S275"
+spring steel,20,guess,"a few grams of thin strip, no price seen"
+mineral casting,1.12,similar,"8 % resin at EUR 12.50 per kg with tax (20 kg, a floor resin), 92 % quartz sand 0.7 to 1.2 mm, EUR 6.59 with tax for 25 kg from 48 bags. Both read in a search result, see design/LongMill/inputs/more.csv"
+PETG,14,similar,"PETG at AUD 21 a kg, design/inputs/prices.csv"
+POM-C,21.55,exact,"AUD 33.24 a kg for rod, POM-C natural in design/inputs/prices.csv"
+PTFE,25,guess,"plate of 30 mm in a small piece, no price seen"
+polyurethane,25,guess,"a few grams, no price seen"
+brass,12,guess,"short piece of bar, no price seen"
+bronze,20,guess,"a few grams, no price seen"
+GPO-3,15,guess,"glass laminate, a small piece, no price seen"

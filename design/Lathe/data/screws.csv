@@ -61,6 +61,10 @@ M4,45,4645.0,625.0,1630.0,-1 0 0,5,Head plate front + Head side 2
 M4,40,4500.0,625.0,1630.0,1 0 0,2,Head plate rear + Head side 2
 M4,45,4645.0,625.0,1700.0,-1 0 0,5,Head plate front + Head side 2
 M4,40,4500.0,625.0,1700.0,1 0 0,2,Head plate rear + Head side 2
+M4,12,4604.0,591.82,1691.82,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,528.18,1691.82,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,528.18,1628.18,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,591.82,1628.18,1 0 0,3,Head cover + Head plate front
 M4,12,4500.0,544.4,1743.8,1 0 0,1,Head plate rear + Work motor
 M4,12,4500.0,544.4,1775.0,1 0 0,1,Head plate rear + Work motor
 M4,12,4500.0,575.6,1743.8,1 0 0,1,Head plate rear + Work motor
@@ -145,8 +149,12 @@ M3,10,4985.5,117.0,1584.5,0 -1 0,2.2,X motor plate + X motor
 M3,10,4985.5,117.0,1615.5,0 -1 0,2.2,X motor plate + X motor
 M4,12,4952.0,112.2,1566.0,0 0 1,1,Carriage + X motor plate
 M4,12,4988.0,112.2,1566.0,0 0 1,1,Carriage + X motor plate
-M4,25,4953.0,154.0,1566.0,0 0 1,2,Carriage + X bearing housing
-M4,25,4987.0,154.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M4,25,4953.0,152.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M4,25,4987.0,152.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M3,10,4958.5,163.5,1592.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4958.5,163.5,1607.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4981.5,163.5,1592.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4981.5,163.5,1607.5,0 -1 0,3,X bearing cover + X bearing housing
 M5,35,4954.0,294.0,1588.0,0 0 1,5,X nut housing + Cross slide
 M5,35,4954.0,304.5,1588.0,0 0 1,5,X nut housing + Cross slide
 M5,35,4986.0,294.0,1588.0,0 0 1,5,X nut housing + Cross slide
@@ -175,6 +183,12 @@ M6,30,5124.0,388.0,1641.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,30,5124.0,388.0,1690.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,50,5124.0,521.0,1618.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
 M6,50,5124.0,521.0,1701.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
+M3,12,5024.0,502.517,1673.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,480.0,1686.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,457.483,1673.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,457.483,1647.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,480.0,1634.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,502.517,1647.0,1 0 0,3,Spindle front lid + Grinding spindle
 M4,20,5116.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
 M4,20,5131.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
 M4,16,5045.0,422.0,1650.0,1 0 0,6,Small wheel switch + Spindle clamp
@@ -272,10 +286,10 @@ M3,12,4883.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front +
 M3,12,4883.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
 M3,12,4915.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
 M3,12,4915.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge + Hatch + Hinge plate
-M5,45,4986.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
-M5,45,4986.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
-M5,45,4842.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
-M5,45,4842.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
+M5,55,4986.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock spacer + Hatch lock shelf
+M5,55,4986.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock spacer + Hatch lock shelf
+M5,55,4842.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock spacer 2 + Hatch lock shelf
+M5,55,4842.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock spacer 2 + Hatch lock shelf
 M4,20,4808.3,851.5,1471.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
 M4,20,4808.3,851.5,1501.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
 M3,12,5060.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
@@ -286,10 +300,10 @@ M3,12,5128.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing fro
 M3,12,5128.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
 M3,12,5160.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
 M3,12,5160.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
-M5,45,5231.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
-M5,45,5231.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
-M5,45,5087.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
-M5,45,5087.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
+M5,55,5231.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock spacer 3 + Hatch lock shelf 2
+M5,55,5231.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock spacer 3 + Hatch lock shelf 2
+M5,55,5087.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock spacer 4 + Hatch lock shelf 2
+M5,55,5087.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock spacer 4 + Hatch lock shelf 2
 M4,20,5053.3,851.5,1471.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
 M4,20,5053.3,851.5,1501.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
 M3,12,5305.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
@@ -300,10 +314,10 @@ M3,12,5373.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing fro
 M3,12,5373.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
 M3,12,5405.5,864.5,1807.0,0 -1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
 M3,12,5405.5,864.5,1794.5,0 -1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
-M5,45,5476.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
-M5,45,5476.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
-M5,45,5332.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
-M5,45,5332.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
+M5,55,5476.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock spacer 5 + Hatch lock shelf 3
+M5,55,5476.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock spacer 5 + Hatch lock shelf 3
+M5,55,5332.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock spacer 6 + Hatch lock shelf 3
+M5,55,5332.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock spacer 6 + Hatch lock shelf 3
 M4,20,5298.3,851.5,1471.5,0 1 0,0.0,Hatch lock key 3 + Hatch 3 + Hatch key bar 3
 M4,20,5298.3,851.5,1501.5,0 1 0,0.0,Hatch lock key 3 + Hatch 3 + Hatch key bar 3
 M4,10,5776.5,863.0,1468.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar

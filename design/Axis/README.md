@@ -100,18 +100,18 @@ What a line pays for work, with the cheapest crew that is ready in 30 days in 19
 
 | | Without the gauge cell | With the [gauge cell](../Gauge/README.md) |
 |---|---:|---:|
-| By hand | 185,431, crew of 6, 28.4 days | 180,264, crew of 6, 28.8 days |
-| With the axis cell, first line | 181,796, crew of 5, 29.7 days | 178,641, crew of 6, 28.3 days |
-| With the axis cell, later lines | 180,902, crew of 5, 29.8 days | 175,912, crew of 5, 29.9 days |
-| With the axis cell, poor count, later lines | 185,340, crew of 6, 28.4 days | 179,866, crew of 6, 28.7 days |
-| **Saved at the first line, after bits and grease** | **3,580** | **1,568** |
-| **Saved at each later line** | **4,474** | **4,297** |
+| By hand | 187,222, crew of 6, 28.6 days | 185,680, crew of 6, 28.7 days |
+| With the axis cell, first line | 183,875, crew of 5, 29.8 days | 181,803, crew of 5, 29.7 days |
+| With the axis cell, later lines | 182,585, crew of 5, 29.6 days | 180,819, crew of 5, 29.6 days |
+| With the axis cell, poor count, later lines | 187,113, crew of 6, 28.6 days | 185,363, crew of 6, 28.6 days |
+| **Saved at the first line, after bits and grease** | **3,292** | **3,822** |
+| **Saved at each later line** | **4,582** | **4,806** |
 
 **So it pays for itself in one to two lines, if the expected count is right.** If the poor count is right, it never does.
 
-**The saving is not certain.** Much of it comes from needing five people at the benches instead of six. With five and no axis cell a line takes 30.5 to 30.7 days, with the cell 29.8 to 29.9, and we ask for 30. 60 plans cannot tell half a day for certain. If the crew stays the same on both sides, a later line saves only about US$1,600 to 3,500, and it can take three lines until the cell is paid.
+**The saving is not certain.** Much of it comes from needing five people at the benches instead of six. With five and no axis cell a line takes 30.5 to 30.6 days, with the cell 29.6 to 29.8, and we ask for 30. 60 plans cannot tell half a day for certain. If the crew stays the same on both sides, a later line saves only about US$1,500 to 3,600, and it can take three lines until the cell is paid.
 
-**With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans six people are ready after 27.5 days, and the line costs US$177,200 of pay. Five people need 29.7 days for the same money. By hand it takes six people, 28.5 days and US$185,400, and without the axis cell six people, 28.3 days and US$181,400. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, it is 27.5 days and US$175,400. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
+**With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans six people are ready after 27.9 days, and the line costs US$182,100 of pay. Five people need 29.5 days and cost US$181,300. By hand it takes six people, 28.7 days and US$187,500, and without the axis cell six people, 27.8 days and US$185,600. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, it is 27.4 days and US$185,700, without the pieces that a milling shop makes. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
 
 **It replaces no bought part.** Its price would come on top of the parts of a line. So it waits for the second line ([decision](../../docs/decisions.md)).
 

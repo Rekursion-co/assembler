@@ -30,7 +30,7 @@ FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
 CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8, 10: 8.5}
 HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15, 10: 18}  # pocket for a cylinder head
 HEX = {3: (2.5, 58, 20), 4: (3, 66, 23), 5: (4, 74, 29), 6: (5, 85, 33), 8: (6, 96, 38), 10: (8, 108, 44)}
-NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2}, steel={3: 1.2, 4: 2.8, 5: 5.5, 6: 9.5, 8: 23})
+NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2, 8: 19.8}, steel={3: 1.2, 4: 2.8, 5: 5.5, 6: 9.5, 8: 23})
 WEIGHT = {
     'EN': 2.7,
     'S2': 7.85,
@@ -284,6 +284,9 @@ class Tables:
         s.walls = [[float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')] for r in T['around']]
         s.facts = table(H / 'inputs/cell_bought.csv')
         s.made = [p for p in s.items if p.make != 'buy']
+        s.drawn = [
+            p for p in s.items if p.make == 'buy' and 'to our drawing' in p.note
+        ]  # the maker works to a sheet of ours
         s.holes = C.defaultdict(list)
         [s.follow(b) for b in s.bolts]
         for p in s.items:
@@ -334,7 +337,7 @@ class Tables:
         )  # never just on the face where two bodies of one part touch
         P = b.at + np.outer(T, b.way)
         b.span = {}
-        reach = -1.0
+        reach, hull = -1.0, None
         slit = len(b.names) == 1  # head and thread in one part, with a slit between them
         walk = b.names * 2 if slit else b.names
         for n, name in enumerate(walk):
@@ -342,18 +345,24 @@ class Tables:
             on = s.by[name].metal(P)
             e = np.diff(np.concatenate([[0], on.astype(int), [0]]))
             R = [(T[a], T[z - 1]) for a, z in zip(np.nonzero(e > 0)[0], np.nonzero(e < 0)[0])]
-            R = [q for q in R if q[1] - q[0] > 0.1 and q[0] < b.sink + b.long and q[1] > reach]
+            R = [q for q in R if q[1] - q[0] > 0.1]
+            # a plug in a tube: the screw meets it between the two walls of the part before
+            plug = bool(R and hull and hull[0] + 0.3 < R[0][0] and R[-1][1] < hull[1] - 0.3)
+            first_ = plug and n == 1
+            if R and not plug:
+                hull = (R[0][0], R[-1][1]) if s.by[name].make == 'bar' else None
+            R = [q for q in R if q[0] < b.sink + b.long and (plug or q[1] > reach)]
             if not R:
                 continue
             if last or slit:
                 R = R[:1]
             b.span[name] = R
-            reach = R[-1][1] + (0.05 if slit else -0.05)
+            reach = max(reach if plug else -1.0, R[-1][1] + (0.05 if slit else -0.05))
             for a, z in R:
                 if last:
                     s.holes[name].append(dict(kind='thread', bolt=b, a=a, z=z, tip=b.sink + b.long))
                     continue
-                if n == 0 and b.sink > 0.05 and a < b.sink - 0.05:
+                if (n == 0 or first_) and b.sink > 0.05 and a < b.sink - 0.05:
                     s.holes[name].append(dict(kind='counterbore', bolt=b, a=a, z=min(z, b.sink)))
                     a = b.sink
                 if z - a > 0.05:
@@ -707,8 +716,8 @@ def all_sheets(t, S):
 
 def whole(t, S):
     n = C.Counter(q.name for s in S for q in getattr(s, 'group', ()) if q)
-    return [f'{p.name}: on {n[p.name]} sheets' for p in t.made if n[p.name] != 1] + [
-        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy' and not t.order
+    return [f'{p.name}: on {n[p.name]} sheets' for p in t.made + t.drawn if n[p.name] != 1] + [
+        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy' and not t.order and t.by[q] not in t.drawn
     ]
 
 
@@ -783,6 +792,120 @@ def holes(t, F, S):
     return bad
 
 
+def wall(p):
+    """Thickness of most of the walls of a sheet: how far the metal goes on in the shortest direction, from many points inside. And is it one flat sheet?"""
+    if not hasattr(p, 'wall'):
+        rolled = [q.r - q.inner for q in p.plus if q.round and q.inner and q.len > 3 * (q.r - q.inner)]
+        lo, hi = p.edge()
+        if rolled:
+            p.wall = min(rolled), False
+        elif min(hi - lo) < 0.7:
+            p.wall = float(min(hi - lo)), True
+        else:
+            g, P, W = np.random.default_rng(3), [], []
+            while sum(map(len, P)) < 400:
+                for q in p.plus:
+                    Q = g.uniform(q.lo, q.hi, (4000, 3))
+                    Q = Q[p.metal(Q)]
+                    P.append(Q[:100])
+                    W += [len(Q) * float(np.prod(q.hi - q.lo)) / max(len(P[-1]), 1)] * len(P[-1])
+            P, W = np.concatenate(P), np.array(W)
+            best = np.full(len(P), 1e9)
+            for k in range(3):
+                far = np.zeros(len(P))
+                for w in (-1, 1):
+                    on = np.arange(len(P))
+                    for n in range(1, 320):  # 16 mm in steps of 0.05
+                        Q = P[on]
+                        Q[:, k] += w * 0.05 * n
+                        on = on[p.metal(Q)]
+                        far[on] += 0.05
+                best = np.minimum(best, far)
+            by = np.argsort(best)  # the thickness that half of the metal does not reach
+            half = np.searchsorted(np.cumsum(W[by]), W.sum() / 2)
+            t = float(best[by][half]) + 0.05  # half a step is missing at each end
+            p.wall = t, min(hi - lo) < t + 0.15
+    return p.wall
+
+
+def openings(p, t):
+    """mm3 that were cut out of the walls and have to be bought with them. The hollow between the walls is thicker than they are and does not count."""
+    out = sum(math.pi * q.inner**2 * q.len for q in p.plus if q.round and q.len < q.inner)
+    g = np.random.default_rng(5)
+    for c in p.minus:
+        lo, hi = np.maximum(c.lo, p.lo), np.minimum(c.hi, p.hi)
+        if (hi - lo).min() <= 0:
+            continue
+        P = g.uniform(lo, hi, (6000, 3))
+        P = P[c.within(P) & p.metal(P, minus=[q for q in p.minus if q is not c])]
+        if len(P) > 5 and np.ptp(P, axis=0).min() < 1.3 * t + 0.2:
+            out += len(P) / 6000 * float(np.prod(hi - lo))
+    return out
+
+
+SHOP = C.defaultdict(dict)
+for _r in table(H / 'inputs/cell_makers.csv'):
+    SHOP[_r['machine']][_r['key']] = float(_r['value'])
+
+
+def seat(t, p):
+    """Bought bearing of a fast spindle, hybrid or of a class such as P5, that has metal of this part all round, inside or at one end.
+    Only steel is ground. Soft metal would load the wheel, it is turned in one clamping."""
+    if not re.match('C45|S275', p.material):
+        return ''
+    for b in t.items:
+        if b.make != 'buy' or not re.match(r'bearing \d+ (hybrid|P\d)', b.material):
+            continue
+        q = next(q for q in b.plus if q.round)
+        u = np.cross(q.v, [0.6, 0.48, 0.64])
+        u /= np.linalg.norm(u)
+        v, g = np.cross(q.v, u), np.linspace(0, 2 * math.pi, 24, endpoint=False)
+        ring = lambda r, along: q.a + along * q.v + r * (np.outer(np.cos(g), u) + np.outer(np.sin(g), v))
+        r = [q.inner + s * (q.r - q.inner) for s in (0.1, 0.9)]
+        for P in (ring(q.r + 0.1, q.len / 2), ring(q.inner - 0.1, q.len / 2), *(ring(x, z) for x in r for z in (-0.2, q.len + 0.2))):  # fmt: skip
+            if p.metal(P).mean() > 0.6:
+                return b.name
+    return ''
+
+
+def maker(t, p, r, a, flat, page):
+    """Is the first maker on the line one who can do it?"""
+    first, bad = r['first_line'], []
+    fits_ = lambda size, k: all(x <= y for x, y in zip(sorted(size), sorted(SHOP[k].values())))
+    if r['form'] == 'filament':
+        small = fits_(p.edge()[1] - p.edge()[0], 'printer of the workshop')
+        if small != ('printer of the workshop' in first and 'larger' not in first):
+            bad.append('the printer of the workshop is ' + ('large enough' if small else 'too small'))
+    s = SHOP['bench lathe of the workshop']
+    if 'lathe' in first or 'turning' in first:
+        d = a[0] if r['form'] == 'round' else max(a)
+        on = seat(t, p)
+        big = d > s['over_bed'] or r['form'] == 'round' and a[1] > s['between'] and d > s['bore']
+        if big == first.startswith('bench lathe'):  # the other maker is called larger than the bench lathe
+            bad.append('it is too large for the bench lathe' if big else 'the bench lathe can turn it')
+        if bool(on) != ('grinding' in first):
+            bad.append(
+                f'{on} needs a ground seat'
+                if on
+                else 'no bearing of a fast spindle sits on it, nothing has to be ground'
+            )
+        if on and page and not re.search(r'Ground outside.*(bore|outside|face)', page.said):
+            bad.append('its drawing does not say what is ground')
+        if on and not re.search(r'round bar Ø[\d.]+ x [\d.]+', r['cut']):
+            bad.append('the list does not say what the dealer delivers')
+    if r['form'] == 'sheet' and not r['first_line'].startswith('timber'):
+        folds = re.search(r'folds? of ([\d, ]+)', r['cut'])
+        if not flat and not folds and 'bent round' not in r['cut']:
+            bad.append('it is folded, and the list names no fold')
+        if folds and 'bent round' not in r['cut']:
+            s, f = SHOP['hand folder of the workshop'], next(v for k, v in SHOP['yield strength'].items() if r['material'].startswith(k))  # fmt: skip
+            long_ = max(float(v) for v in folds[1].replace(' ', '').split(',') if v)
+            much = long_ > s['wide'] or a[0] ** 2 * long_ * f > s['sheet'] ** 2 * s['wide'] * s['steel']
+            if much == ('hand folder' in first) or much != ('sheet metal shop' in first):
+                bad.append(f'a fold of {long_:g} mm in {a[0]:g} mm is ' + ('too much' if much else 'a job') + ' for the hand folder')  # fmt: skip
+    return bad
+
+
 def cuts(t, F, S):
     bad = []
     R = F['cut_list.csv']
@@ -818,10 +941,24 @@ def cuts(t, F, S):
             len(a) != 2 or a[1] < L[2] - 0.12 and a[1] < L[0] or a[0] < sorted(L)[1] - 0.12 and a[0] < L[2] - 0.12
         ):
             say(f'bar {a} is smaller than the part {np.round(L, 2)}')
-        if r['form'] == 'sheet' and (
-            a[0] < L[0] - 0.12 and len(p.plus) == 1 and not p.minus or a[1] * a[2] < 0.98 * L[1] * L[2]
-        ):
-            say(f'sheet {a} is smaller than the part')
+        flat = True
+        if r['form'] == 'sheet':
+            thick, flat = wall(p)
+            if a[0] > thick + 0.2 or a[0] < thick - 0.07:
+                say(f'sheet of {a[0]:g} mm, its walls are {thick:.2f}')
+            if flat and any(x < y - 0.12 for x, y in zip(sorted(a), L)):
+                say(f'sheet {a} is smaller than the part')
+            rho = weight(p.material) * 1e-6
+            most = 1.03 * math.prod(a) * rho if flat else 1.6 * (done + openings(p, thick) * rho)
+            if buy > most * n and buy > 0.02:  # a few grams of strip are not worth a second piece
+                say(f'{buy} kg to buy for {done * n:.4g} kg of parts, {most * n:.4g} would do')
+            page = next((s for s in S if s.number == int(r['page'])), None)
+            if page and f'sheet {a[0]:g} mm' not in page.said:
+                say(f'its drawing does not say that the sheet has {a[0]:g} mm')
+            if page and not flat and not re.search(r'Cut from sheet of .*(fold|bent round)', page.said):
+                say('its drawing does not name the folds')
+        for x in maker(t, p, r, a, flat, next((s for s in S if s.number == int(r['page'])), None)):
+            say(x)
         if not r['first_line'] or re.search(r'cell|H-|N\d\d', r['first_line']):
             say('the first line cannot make its own parts')
         if not r['later_lines']:
@@ -851,13 +988,19 @@ def thin(a, b, r, n=6, step=0.9):
     )
 
 
+def on_bench(t):
+    """Is the whole cell put together beside the line? And all rules for its order."""
+    R = [r for r in table(H / 'inputs/cell_order.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    return any(r['rule'] == 'bench' for r in R), R
+
+
 class World:
     """Tries the key on a screw while certain parts are there."""
 
     def __init__(s, t):
         s.t, s.memo, s.roads, s.dots = t, {}, {}, {}
         s.lo, s.hi = np.array([p.lo for p in t.items]), np.array([p.hi for p in t.items])
-        s.walls = np.array(t.walls) if t.walls else np.zeros((0, 6))
+        s.walls = np.array(t.walls) if t.walls and not on_bench(t)[0] else np.zeros((0, 6))
 
     def hit(s, P):
         a, b = P.min(0), P.max(0)
@@ -982,7 +1125,7 @@ def sequence(t, F, S, world):
     }
     shut = {r['parts'] for r in F['open_points.csv'] if r['kind'] == 'no straight way in'}
     there = {}  # part: the step after which it stands in the cell
-    rules = [r for r in table(H / 'inputs/cell_order.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    rules = [r for r in on_bench(t)[1] if r['rule'] != 'bench']
     tied, met = {}, {}  # part: the step that first joins it to something. Two parts of a rule: the step that joins them
     for n, r in enumerate(R, 1):
         say = lambda x: bad.append(f"sequence.csv step {r['step']} {r['part']}: {x}")
@@ -1519,7 +1662,7 @@ def fixings(t, F, S, world):
                 say(f'the sheet of {p.name} does not name it')
     for r in table(H / 'inputs/cell_sizes.csv'):
         if r['cell'] == t.name:
-            P = [p for p in (t.items if t.order else t.made) if fnmatch.fnmatchcase(p.name, r['part'])]
+            P = [p for p in (t.items if t.order else t.made + t.drawn) if fnmatch.fnmatchcase(p.name, r['part'])]
             if (
                 not P
                 or r['words']
@@ -1537,7 +1680,7 @@ def readme(t, F, S):
     bad = []
     x = F['README.md']
     W = C.Counter(r['weight'] for r in F['open_points.csv'])
-    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.items if t.order else t.made)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
+    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.items if t.order else t.made + t.drawn)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
     bad += [f'README.md does not say "{w}"' for w in want if w not in x]
     bad += [
         f'README.md: {f} is not linked'
@@ -1601,14 +1744,14 @@ def patterns(t, F, S):
                 continue
             if not here or not alike(np.array([[float(r[k]) for k in 'xyz'] for r in here]), q.at - lo, o):
                 say(f'{len(here)} places in patterns.csv, the cell has {len(q.at)} or has them somewhere else')
-            size = f"{q.r['screw']}-6H, thread {q.r['thread_mm']} long, drill {q.r['dia']} x {q.r['deep']}" if q.r['thread_mm'] else f"Ø{q.r['dia']} " if q.hole else 'x'.join(f'{v:g}' for v in q.size)  # fmt: skip
+            size = f"{q.r['screw']}-6H, thread {q.r['thread_mm']} long, drill {q.r['dia']} x {q.r['deep']}" if q.r['thread_mm'] else f"Ø{q.r['dia']}{' ' if q.r['head_dia'] else ', '}" if q.hole else 'x'.join(f'{v:g}' for v in q.size)  # fmt: skip
             if any(int(r['page']) != s.number or not r['what'].startswith(size) or r['way'].split() != q.r['way'].split() for r in here):  # fmt: skip
                 say('wrong page, size or way in patterns.csv')
             x = next((x['what'] for x in s.other if x['what'].startswith(f'{q.id}: ')), '')
             count, A = said(x)
             if count != len(q.at) or not alike(A, q.at - lo, [k for k in range(3) if k != q.k]):
                 say(f'the words on the sheet name {count} places, the cell has {len(q.at)} or has them somewhere else')
-            words = [f"{q.r['screw']}-6H", f"{q.r['dia']}"] if q.r['thread_mm'] else [f"Ø{q.r['dia']}", f"Ø{q.r['head_dia']}", f"{q.r['head_deep']} deep"] if q.hole else [f"{v:g} along {'xyz'[k]}" for k, v in enumerate(q.size)]  # fmt: skip
+            words = [f"{q.r['screw']}-6H", f"{q.r['dia']}"] if q.r['thread_mm'] else [f"Ø{q.r['dia']}", *([f"Ø{q.r['head_dia']}", f"{q.r['head_deep']} deep"] if q.r['head_dia'] else [f"{q.r['deep']} deep"])] if q.hole else [f"{v:g} along {'xyz'[k]}" for k, v in enumerate(q.size)]  # fmt: skip
             bad += [f'{p.name} {q.id}: "{w}" is not on the sheet' for w in words if w not in x]
             miss = drawn(p, lo, q, s)
             if miss:
@@ -1914,7 +2057,7 @@ def list_faults(t, F):
             'holes.csv', lambda r: r['kind'] == 'thread', thread_mm='1'
         )
         yield 'the first cell makes itself', 'cuts', put(
-            'cut_list.csv', lambda r: 'milling' in r['first_line'], first_line='mill cell'
+            'cut_list.csv', lambda r: 'used mill' in r['first_line'], first_line='mill cell'
         )
     if any(r['fit'] in ('H6', 'N7') and r['who'] == 'make' and 'bearing' in r['use'] for r in F['holes.csv']):
         yield 'a bearing seat without a fit', 'holes', put(
@@ -1929,6 +2072,29 @@ def list_faults(t, F):
     yield 'too little material', 'cuts', put(
         'cut_list.csv', lambda r: float(r['buy_kg']) > 0.05, buy_kg=lambda r: f"{0.97 * float(r['finished_kg']):.4g}"
     )
+    has = lambda f: any(f(r) for r in F['cut_list.csv'])
+    folded = lambda r: r['form'] == 'sheet' and 'fold' in r['cut'] and 'bent' not in r['cut'] and float(r['buy_kg']) > 0.05  # fmt: skip
+    sheet_ = folded if has(folded) else lambda r: r['form'] == 'sheet' and float(r['buy_kg']) > 0.05
+    times = lambda k, x: lambda r: f'{x * float(r[k]):.4g}'
+    yield 'a sheet as thick as a whole box', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm='30', buy_kg=times('buy_kg', 20))  # fmt: skip
+    yield 'a sheet half a millimetre too thick', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm=more('thickness_or_diameter_mm', 0.5))  # fmt: skip
+    yield 'twice the sheet that it takes', 'cuts', put('cut_list.csv', sheet_, buy_kg=times('buy_kg', 2.2))
+    if has(folded):
+        yield 'a folded sheet without a fold', 'cuts', put('cut_list.csv', folded, cut='cut to size')
+    for what, words, wrong in (
+        ('a fold too strong for the hand folder', 'sheet metal shop', 'dealer cuts it to size, hand folder of the workshop'),
+        ('a fold sent away for nothing', 'hand folder', 'sheet metal shop: cut and folded'),
+        ('a print larger than the printer', 'larger than the printer', 'printer of the workshop'),
+        ('a small print sent away', 'printer of the workshop', 'workshop outside: 3D printing, larger than the printer of the workshop'),
+        ('the seat of a spindle bearing left as it comes from the bench lathe', 'grinding', 'bench lathe of the workshop'),
+        ('a simple round part sent to the grinder', 'bench lathe', 'bench lathe of the workshop, workshop outside: grinding'),
+        ('a round part turned outside for nothing', 'bench lathe', 'workshop outside: turning, larger than the bench lathe'),
+    ):  # fmt: skip
+        ok = lambda r, words=words: words in r['first_line'] and all(
+            w in words or w not in r['first_line'] for w in ('larger', 'grinding')
+        )
+        if has(ok):
+            yield what, 'cuts', put('cut_list.csv', ok, first_line=wrong)
     yield 'a part missing in the cut list', 'cuts', drop('cut_list.csv', lambda r: True)
 
     def early(F):
@@ -2229,9 +2395,9 @@ def main():
         good = total = 0
         with cf.ProcessPoolExecutor(min(2, len(todo))) as ex:
             for name, L in zip(todo, ex.map(test, todo)):
-                print(f'{name}: {sum(bool(b) for _, b in L)} of {len(L)} planted faults noticed')
+                print(f'{name}: {sum(bool(b) for _, b in L)} of {len(L)} planted faults noticed', flush=True)
                 for what, b in L:
-                    print(f"    {'yes' if b else 'NO '} {what}" + (f'  ->  {b[0][:150]}' if b else ''))
+                    print(f"    {'yes' if b else 'NO '} {what}" + (f'  ->  {b[0][:150]}' if b else ''), flush=True)
                 good, total = good + sum(bool(b) for _, b in L), total + len(L)
         print(f'planted faults noticed: {good} of {total}')
         return good != total

@@ -27,21 +27,26 @@ End plate,Bed,welded
 Screw seat,Bed,welded
 Head seat,Console,welded
 Work spindle bearing,Head plate front,pressed in
-Work spindle,Work spindle bearing,shoulder and nut
+Work spindle,Work spindle bearing,between its collar and the nut at the rear
 Work spindle bearing 2,Head plate front,pressed in
-Work spindle,Work spindle bearing 2,shoulder and nut
-Work spindle bearing 3,Head plate rear,pressed in
-Work spindle,Work spindle bearing 3,shoulder and nut
+Work spindle,Work spindle bearing 2,between its collar and the nut at the rear
+Work spindle bearing 3,Head plate rear,slides in its bore when the spindle gets warm
+Work spindle,Work spindle bearing 3,between its collar and the nut at the rear
+Work spindle tube,Work spindle,"pushed on it from the rear, the nut presses it on the front bearings"
+Work spindle nut,Work spindle,"thread M50 x 1.5, 60 Nm with a hook, locked by its washer"
 Collet nut,Work spindle,"thread M50 x 1.5, pulled with 170 Nm on the collet"
 Work pulley,Work spindle,glued with retaining compound
 Motor pulley,Work motor,clamped
 Work belt,Motor pulley,runs on it
 Z coupling,Z motor,clamped on the shaft
 Z bearing,Z drive block,pressed in
-Z screw,Z bearing,shoulder and nut
+Z screw,Z bearing,between its shoulder and the nut
 Z bearing 2,Z drive block,pressed in
-Z screw,Z bearing 2,shoulder and nut
-Z end bearing,Screw seat,pressed in
+Z screw,Z bearing 2,between its shoulder and the nut
+Z nut ring,Z screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 9 Nm"
+Z end bearing,Screw seat,slides in its bore when the screw gets warm
+Z screw,Z end bearing,between its shoulder and a ring
+Z end ring,Z screw,snaps into its groove
 Z block,Bed rail,runs on it
 Z block 2,Bed rail,runs on it
 Z block 3,Bed rail,runs on it
@@ -52,7 +57,9 @@ Cross block 2,Cross rail,runs on it
 Cross block 3,Cross rail 2,runs on it
 Cross block 4,Cross rail 2,runs on it
 X bearing,X bearing housing,pressed in
-X screw,X bearing,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
+X sleeve,X screw,"pushed on it, the nut presses it on the bearing"
+X nut ring,X screw,"its thread, 4 Nm, thread lock of low strength"
 X coupling,X motor,clamped
 X nut,X screw,runs on it
 Tilt bearing,Tilt housing,pressed in
@@ -60,19 +67,24 @@ Tilt shaft,Tilt bearing,runs in it
 Tilt bearing 2,Tilt housing,pressed in
 Tilt shaft,Tilt bearing 2,runs in it
 Tilt wheel,Tilt shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
+Tilt sleeve,Tilt shaft,pushed on the shaft
+Tilt sleeve 2,Tilt shaft,pushed on the shaft
 Tilt worm,Tilt motor,pinned on the shaft
 Coolant nozzle,Nozzle holder,thread NPT 1/4
 Spindle arm,Tilt shaft,cone and screw M8
 Grinding spindle,Spindle clamp,clamped round
 Grinding spindle,Spindle clamp 2,clamped round
 Wheel bearing,Grinding spindle,pressed in
-Wheel shaft,Wheel bearing,shoulder and nut
+Wheel shaft,Wheel bearing,between its shoulder and the nut
 Wheel bearing 2,Grinding spindle,pressed in
-Wheel shaft,Wheel bearing 2,shoulder and nut
+Wheel shaft,Wheel bearing 2,between its shoulder and the nut
+Wheel shaft nut,Wheel shaft,"thread M20 x 1, 20 Nm with a key with two pins, thread lock of low strength"
 Spindle motor,Grinding spindle,glued in
 Spindle magnets,Wheel shaft,glued on flats and wound round
 Spindle rear plate,Grinding spindle,"lies against its shoulder, the cap presses on it"
 Spindle rear bearing,Spindle rear plate,"slides, pushed by a wave spring"
+Wheel shaft,Spindle rear bearing,between its shoulder and the speed disc
+Speed disc sleeve,Wheel shaft,pushed on it before the disc
 Speed disc,Wheel shaft,pressed on the shaft
 Wheel speed sensor 1,Grinding spindle,thread M8 x 1 and a nut
 Wheel speed sensor 2,Grinding spindle,thread M8 x 1 and a nut
@@ -83,9 +95,10 @@ Turret slip ring,Turret shaft,"a drop of soft glue, so that it can be pulled out
 Turret springs,Turret shaft,"pushed on, 800 N"
 Turret nut,Turret shaft,thread M20 x 1
 Turret bearing,Turret housing,pressed in
-Turret shaft,Turret bearing,runs in it
+Turret shaft,Turret bearing,the springs pull it against the step
 Turret bearing 2,Turret bearing seat,pressed in
-Turret shaft,Turret bearing 2,runs in it
+Turret shaft,Turret bearing 2,the springs press on it
+Turret sleeve,Turret shaft,"pushed on it, between the flange and the bearing"
 Turret wheel,Turret shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
 Turret worm,Turret motor,pinned on the shaft
 Turret lock,Turret housing,two M4 into the block on the housing
@@ -131,11 +144,12 @@ Tail belt,Tail pulley,runs on it
 Tail belt 2,Tail pulley,runs on it
 Tail belt 2,Belt clamp,clamped in the slot
 Coolant tank,Tray,"stands on it, comes out to the aisle when the front is off"
+Filter bracket,Filter foot,welded
 Filter stud,Tray,"pressed in from below, its head flush and sealed"
 Filter nut,Filter stud,"thread M6, with a washer"
 Filter stud 2,Tray,"pressed in from below, its head flush and sealed"
 Filter nut 2,Filter stud 2,"thread M6, with a washer"
-Filter bracket,Tray,"stands on it, its two studs pull it down"
+Filter foot,Tray,"stands on it, its two studs pull it down"
 Pump head,Tray,on rubber
 Radiator,Tray,on rubber
 Pump motor,Pump head,four M3
@@ -163,12 +177,15 @@ Front nut 10,Housing roof,squeezed into its hole of 6 mm
 Front nut 11,Housing roof,squeezed into its hole of 6 mm
 Housing front,Tray,stands inside its rim
 Hatch lock plate,Housing front,welded
+Hatch lock shelf,Hatch lock plate,welded
 Hatch lock key pin,Hatch key bar,pressed in
 Hatch lock key pin 2,Hatch key bar,pressed in
 Hatch lock plate 2,Housing front,welded
+Hatch lock shelf 2,Hatch lock plate 2,welded
 Hatch lock key pin 3,Hatch key bar 2,pressed in
 Hatch lock key pin 4,Hatch key bar 2,pressed in
 Hatch lock plate 3,Housing front,welded
+Hatch lock shelf 3,Hatch lock plate 3,welded
 Hatch lock key pin 5,Hatch key bar 3,pressed in
 Hatch lock key pin 6,Hatch key bar 3,pressed in
 Rivets tray,Housing left,closed in its holes

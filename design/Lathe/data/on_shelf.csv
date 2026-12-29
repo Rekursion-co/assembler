@@ -1,13 +1,13 @@
 name,x,y,kg
-Foot,4520.0,130.0,13.313
-Foot 2,4520.0,360.0,13.313
-Foot 3,4850.0,130.0,19.26
-Foot 4,4850.0,360.0,19.26
-Foot 5,5157.0,130.0,24.793
-Foot 6,5157.0,360.0,24.793
-Foot 7,5567.0,130.0,32.183
-Foot 8,5567.0,360.0,32.183
-Foot 9,4580.0,620.0,14.394
+Foot,4520.0,130.0,13.461
+Foot 2,4520.0,360.0,13.461
+Foot 3,4850.0,130.0,19.343
+Foot 4,4850.0,360.0,19.343
+Foot 5,5157.0,130.0,24.815
+Foot 6,5157.0,360.0,24.815
+Foot 7,5567.0,130.0,32.122
+Foot 8,5567.0,360.0,32.122
+Foot 9,4580.0,620.0,14.531
 Tray,4537.8,451.5,1.0098
 Tray,4725.2,451.5,1.0098
 Tray,4912.8,451.5,1.0098
@@ -29,7 +29,8 @@ Coolant tank,5286.7,745.0,0.4263
 Pump head,5460.0,735.0,0.6
 Pump motor,5513.5,735.0,0.16
 Coolant filter,5826.5,773.0,0.4
-Filter bracket,5826.5,721.0,1.1923
+Filter bracket,5826.5,701.0,1.0886
+Filter foot,5826.5,725.0,0.1037
 Filter stud,5786.5,725.0,0.005
 Filter nut,5786.5,725.0,0.0025
 Filter stud 2,5866.5,725.0,0.005
@@ -77,7 +78,10 @@ Hinge strip,4865.5,861.8,0.0048
 Hinge bar,4865.5,855.5,0.0259
 Hinge plate,4865.5,854.5,0.0185
 Hatch lock,4896.0,820.0,0.484
-Hatch lock plate,4914.5,829.2,0.3717
+Hatch lock plate,4914.5,855.5,0.1639
+Hatch lock shelf,4914.5,827.5,0.2359
+Hatch lock spacer,4986.6,820.0,0.0107
+Hatch lock spacer 2,4842.6,820.0,0.0107
 Hatch key bar,4808.3,867.5,0.0214
 Hatch lock key,4808.3,833.0,0.04
 Hatch lock key pin,4808.3,860.5,0.0009
@@ -88,7 +92,10 @@ Hinge strip 2,5110.5,861.8,0.0048
 Hinge bar 2,5110.5,855.5,0.0259
 Hinge plate 2,5110.5,854.5,0.0185
 Hatch lock 2,5141.0,820.0,0.484
-Hatch lock plate 2,5159.5,829.2,0.3717
+Hatch lock plate 2,5159.5,855.5,0.1639
+Hatch lock shelf 2,5159.5,827.5,0.2359
+Hatch lock spacer 3,5231.6,820.0,0.0107
+Hatch lock spacer 4,5087.6,820.0,0.0107
 Hatch key bar 2,5053.3,867.5,0.0214
 Hatch lock key 2,5053.3,833.0,0.04
 Hatch lock key pin 3,5053.3,860.5,0.0009
@@ -99,7 +106,10 @@ Hinge strip 3,5355.5,861.8,0.0048
 Hinge bar 3,5355.5,855.5,0.0259
 Hinge plate 3,5355.5,854.5,0.0185
 Hatch lock 3,5386.0,820.0,0.484
-Hatch lock plate 3,5404.5,829.2,0.3717
+Hatch lock plate 3,5404.5,855.5,0.1639
+Hatch lock shelf 3,5404.5,827.5,0.2359
+Hatch lock spacer 5,5476.6,820.0,0.0107
+Hatch lock spacer 6,5332.6,820.0,0.0107
 Hatch key bar 3,5298.3,867.5,0.0214
 Hatch lock key 3,5298.3,833.0,0.04
 Hatch lock key pin 5,5298.3,860.5,0.0009

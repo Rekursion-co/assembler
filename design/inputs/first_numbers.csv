@@ -1,4 +1,8 @@
 cell,item,part_number,like,link,open
+,CL57E-4A,,CL57E-4A,,
+,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,CS-3M,,,the same reel of 305 m
+,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,CS-5M,,,"the cable CS-5M stands beside the one with brake wires in the list of the study, the reel has 305 m for all of them"
+,Schaffner FN3280H-36-33,FN3280H-36-33,,,needs a breaker of 32 A for the line in the building
 ,air bottle and valves,91005 + 4V110-M5,,,how many valves: two are assumed
 ,bearing 6000,6000 2RS,,,
 ,bearing 6002,6002 2RS,,,
@@ -7,28 +11,30 @@ cell,item,part_number,like,link,open
 ,bearing 6010,6010 2RS,,,
 ,bearing 608,608ZZ,,,
 ,bearing 688,,688ZZ,,
+,bearing 696 pair,696-2RS,,,two bearings
 ,bearing MR106,,bearing MR106,,
 ,block MGN12H,,carriage MGN12H,,
-,CL57E-4A,,CL57E-4A,,
-,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,CS-3M,,,the same reel of 305 m
-,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,CS-5M,,,"the cable CS-5M stands beside the one with brake wires in the list of the study, the reel has 305 m for all of them"
 ,dowel pin 3x10,ISO 8734 3x10 m6 hardened,,,
 ,dowel pin 3x16,ISO 8734 3x16 m6 hardened,,,
 ,dowel pin 4x10,ISO 8734 4x10 m6 hardened,,,
 ,goBILDA 3501,3501,,,"quantity in screws: two screws from each bar of 950 mm, so 5 bars for all 9. The nuts are cast here (trials P23 and P32)"
+,nut M8 x 1 thin,ISO 8675 M8x1,,,
 ,rail MGN12,,"rail MGN12, 300 mm",,length from the drawing
 ,rail MGN12 long,,"rail MGN12, 1500 mm",,length from the drawing
-,retaining ring 28,DIN 472 28x1.2,,,
+,retaining ring 10,DIN 471 10x1,,,
+,retaining ring 12,DIN 471 12x1,,,
+,retaining ring 26,DIN 472 26x1.2,,,
 ,retaining ring 8,DIN 471,,,
-,Schaffner FN3280H-36-33,FN3280H-36-33,,,needs a breaker of 32 A for the line in the building
+,shaft nut M10 x 0.75,KM 0,,,
+,shaft nut M12 x 1,KM 1,,,
 ,the same ReeR MOSAIC M1S for EUR 337.04 at TME,MOSAIC M1S + MCM + CSU,,,
 Gauge,air pump head,product/778,,,pressure not checked against 1.5 bar
 Gauge,ball knob 20,DIN 319,,,
-Gauge,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
-Gauge,ball screw 1210,product/984,,,1610 and not 1210: 16 mm round
-Gauge,bearing 6001,6001 2RS,,,
+Gauge,ball screw 1204,BS1204-L400,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
+Gauge,ball screw 1210,product/984,,,"1610 and not 1210: 16 mm round. Ask for 12 x 10, ends turned to our sheet, send its page with the order"
+Gauge,bearing 685 pair,685 2RS,,,
 Gauge,bearing 688 pair,688 2RS,,,
-Gauge,bearing 7001 pair,7001ACDB-P5,,,"a matched pair, back to back. The page has a filter: choose 12 mm bore"
+Gauge,bearing 7000 pair,7000ACDB-P5,,,"a matched pair, back to back. The page has a filter: choose 10 mm bore"
 Gauge,belt GT3 6 mm,product/10,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
 Gauge,belt GT3 9 mm,product/359,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
 Gauge,blind rivet 3.2x6,DIN 7337 3.2x6,,,
@@ -58,18 +64,16 @@ Gauge,hose 28 mm,106988,,,32 and not 28 mm
 Gauge,hub plate of the probe,,,,"cut from electronics/C1/gauge/parts/hub.dxf, sheet S235 of 1.5 mm"
 Gauge,key 5 x 5 x 12,DIN 6885 A 5x5x12,,,
 Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,
+Gauge,master plate,,,,"ask: Please quote one plate as on the drawing (drawing.pdf, one page): 1.2842 hardened to 60 HRC, 140 x 60 x 20 mm, ground and lapped, three honed bores 40, 25 and 16 mm within 0.005 mm, round within 0.001 mm, and one slot. With a certificate of a calibration laboratory for the size of each bore along two directions at 20 degrees, uncertainty 1 µm or less at k = 2. Can you hold flat within 0.002 mm on the lower side and on the floor of the slot? Price for one and for five, price with the thickness at three places on the certificate too, price of a new certificate each year, and time?"
 Gauge,narrow jaws,,,,made here
 Gauge,nut 1204,1204ABN,,,
 Gauge,nut 1210,product/984,,,in the price of the screw
-Gauge,nut M10 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
 Gauge,nut M3,ISO 10511 M3 thin self locking,,,with a washer ISO 7089 under each
 Gauge,nut M3 thin,ISO 4035 M3,,,
-Gauge,nut M6 thin,ISO 4035 M6,,,
 Gauge,nut M8,ISO 4032 M8,,,
 Gauge,nylon brush,p42759,,,grit not given
 Gauge,own screw 8 x 2,Zyltech T8x2,,,"the next length over 255 and 535 mm, cut here. Not the kind with four starts and 8 mm lead"
 Gauge,plain bush of the wrist worm,,,,any shop: sintered bronze
-Gauge,master plate,,,,"ask: Please quote one plate as on the drawing (drawing.pdf, one page): 1.2842 hardened to 60 HRC, 140 x 60 x 20 mm, ground and lapped, three honed bores 40, 25 and 16 mm within 0.005 mm, round within 0.001 mm, and one slot. With a certificate of a calibration laboratory for the size of each bore along two directions at 20 degrees, uncertainty 1 µm or less at k = 2. Can you hold flat within 0.002 mm on the lower side and on the floor of the slot? Price for one and for five, price with the thickness at three places on the certificate too, price of a new certificate each year, and time?"
 Gauge,press-in stud M3x15,,,,ask: Please quote 20 studs M3 x 15 with a flush head that are pressed into aluminium sheet of 2 mm. Please send the size of the hole and the smallest distance to an edge: we have 5.6 mm
 Gauge,pulley GT3 20,product/1865,,,2 mm pitch
 Gauge,pulley GT3 50,product/1626,,,2 mm pitch
@@ -77,7 +81,6 @@ Gauge,pulley GT3 80,product/1865,,,2 mm pitch
 Gauge,rail HGR15,HGR15,,,length from the drawing
 Gauge,rail HGR15 long,TGR15R,,,block and rail of one maker
 Gauge,reading head,,,,in the price of the glass scale 370
-Gauge,retaining ring of the back pad,DIN 471,,,
 Gauge,ring of the probe,,,,"cut from electronics/C1/gauge/parts/ring.dxf, sheet S235 of 1.5 mm"
 Gauge,rubber foot low,DVA.4-30-20-M8-20-70,,,
 Gauge,"rubber mat 1.5 mm, 400 x 500",,,,"any shop: NBR, light grey"
@@ -98,8 +101,8 @@ Gauge,"tin solder, 50 g",,,,any shop: free of lead
 Gauge,washer M5,ISO 7089 M5,,,
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
-Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
-Lathe,ball screw 1610,product/984,,,"standard ends, not our drawing"
+Lathe,ball screw 1204,BS1204-L400,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
+Lathe,ball screw 1610,product/984,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Lathe,bearing 6001,6001 2RS,,,
 Lathe,bearing 688 pair,688 2RS,,,
 Lathe,bearing 688 pair of the tail idler,,,,any shop: two 688 2RS
@@ -143,9 +146,6 @@ Lathe,master pins 6 to 10 mm,483940,,,"one pin each of 6, 7, 8, 9 and 10 mm. The
 Lathe,nut 1204,1204ABN,,,
 Lathe,nut 1610,1610ABN,,,in the price of the screw
 Lathe,nut M10,ISO 4032 M10,,,
-Lathe,nut M10 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
-Lathe,nut M12 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
-Lathe,nut M20 x 1,,,,any shop
 Lathe,nut M6,ISO 4032 M6,,,with washer
 Lathe,own screw 8 x 2,Zyltech T8x2,,,"the next length over 163 mm, cut here. Not the kind with four starts and 8 mm lead"
 Lathe,planetary gearbox 10:1,MG17-G10,,,
@@ -159,7 +159,6 @@ Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Lathe,reading head,,,,in the price of the glass scale
 Lathe,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2 mm"
-Lathe,round parts of the cell from a workshop,,,,"ask: Please quote six turned parts of C45 to our drawings, one of each: work spindle 64 x 210 mm with a bore of 27 mm, snout 40 x 284 mm with a bore of 18 mm, two shafts of 25 mm, 122 and 130 mm long, shaft 20 x 73 mm, pin 8 x 26 mm. We grind the bearing seats ourselves: please leave 0.3 mm there. Price for each and time?"
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
@@ -178,14 +177,17 @@ Lathe,washer M6,ISO 7089 M6,,,
 Lathe,wave spring 32,,,,any shop: for a bearing 6002
 Lathe,worm of the set,SW1-R1,,,in the price of the worm set
 Lathe,worm set 40:1,BG1-40R1 + SW1-R1,,,
+Mill,O-ring 20 x 2.5,ISO 3601 20x2.5 NBR 70,,,
+Mill,O-ring 60 x 3.5,ISO 3601 60x3.5 NBR 70,,,
+Mill,O-ring 64 x 2.5,ISO 3601 64x2.5 NBR 70,,,
+Mill,O-ring 8 x 2,ISO 3601 8x2 NBR 70,,,
 Mill,air hose 10 m,"PUN-H-8X1,25-TBL-25",,,"a roll of 25 m, about 10 m are used here"
 Mill,air inlet set,GCYE-BFR-2000,,https://jlcmc.com/product/s/G03/GKCG/blch-solenoid-valve-pilot-2-bit-3-bit-5-way-4v200,"ball valve and check valve G1/4 for 8 bar, any shop"
 Mill,angle sensor,AS5047P + C962063,,,board and magnet of the sensor are not in this price
-Mill,ball screw 1204,product/614,,,"standard ends, not our drawing"
-Mill,ball screw 1610,1610_800KF,,,"standard ends, not our drawing"
+Mill,ball screw 1204,product/614,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
+Mill,ball screw 1610,1610_800KF,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Mill,bars with clamps,,,,made here: sizes in design/Mill/inputs/pallet.csv
 Mill,bearing 6001,6001-2RS,,,
-Mill,bearing 688 pair,688-2RS,,,
 Mill,bearing 7000 pair,7000ACDB-P5,,,
 Mill,bearing 7001 pair,7001AC-P5,,,the line counts single bearings
 Mill,bearing 7003 hybrid,7003 ACE/HCP4A,,,trader: ask for a proof of the maker
@@ -221,15 +223,10 @@ Mill,levelling foot M16,DABC,,,
 Mill,lifting table at the hatch,DJYYSJPTCCS4IXENHV0,,,the rollers on it are not chosen
 Mill,lock nut M3,ISO 7040 M3,,,
 Mill,magnet,,,,part of our own motor M60: in the price of its material
+Mill,needle bearing HK1612,HK1612,,,
 Mill,nut 1204,product/614,,,in the price of the screw
 Mill,nut 1610,product/984,,,in the price of the screw
-Mill,nut M10 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
 Mill,nut M12,ISO 7042 M12,,,
-Mill,nut M12 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
-Mill,O-ring 20 x 2.5,ISO 3601 20x2.5 NBR 70,,,
-Mill,O-ring 60 x 3.5,ISO 3601 60x3.5 NBR 70,,,
-Mill,O-ring 64 x 2.5,ISO 3601 64x2.5 NBR 70,,,
-Mill,O-ring 8 x 2,ISO 3601 8x2 NBR 70,,,
 Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
 Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
 Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
@@ -249,7 +246,6 @@ Mill,screw M3x16,ISO 7380 M3x16,,,
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
 Mill,screws of the bars,ISO 4762 M5x20 12.9,,,a box of 200
 Mill,set screw M5x12,ISO 4026 M5x12,,,
-Mill,spindle nut M35 x 1.5,,,,"ask: Please quote a precision lock nut M35 x 1.5 for a spindle with 24,000 turns a minute, face true within 0.005 mm to the thread, locked by screws, not by a washer, at most 54 mm outside. Price, balance and time?"
 Mill,spindle shaft,,,,"ask: Please quote one spindle shaft of C45 to our drawing: 50 mm at the nose, 202 mm long, hardened and ground, inner cone ISO 20, two bearing seats of 35 mm and one of 17 mm, for 21,000 turns a minute, balanced, with a gripper for the pull stud (1,800 N). Which hardness and which runout of the cone against the seats do you promise? Price for one and for two, and time?"
 Mill,strap loop,,,,"any shop: webbing 30 mm wide, 0.2 m, and two rivets"
 Mill,suction nozzle,KBE2807720K,,,
@@ -272,13 +268,12 @@ Motors,air tank 11 l,,,,"ask: Please send a drawing of your auxiliary air receiv
 Motors,"aluminium pipe 50 mm, flexible",,,,"any shop: ribbed aluminium hose 50 mm, 1 m"
 Motors,"aluminium tape 50 mm, 10 m",,,,any shop: any with acrylic glue
 Motors,ball screw 1202,BPGF-C7-12-2,,,length and turned ends to the drawing
-Motors,ball screw 1204,product/614,,,"standard ends, not our drawing"
+Motors,ball screw 1204,product/614,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Motors,beam bender with mirror 25 mm,,,,"ask: Please quote three mounts for a mirror of 25 mm at 45 degrees with two screws to tilt it, and three mirrors for 1080 nm on fused silica for a steady beam of 800 W and 7 mm. Outside of the mount not larger than 40 x 40 x 40 mm. Price and time?"
 Motors,beam delivery,,,,with: fibre laser 800 W
-Motors,bearing 6001,6001-2RS,,,
-Motors,bearing 7001 B,7001AC-P5,,,contact angle 25 and not 40 degrees: check the press force
-Motors,belt drive set GT2,product/261 + product/285,,,"belt 6 mm and pulleys 9 mm wide: take both alike, length from the drawing"
+Motors,bearing 7000 AC,7000ACDB-P5,,,"contact angle 25 degrees, sold as a matched pair: one pair is two bearings. The page has a filter: choose 10 mm bore"
 Motors,belt GT3 9 mm,product/60,,,HTD 3M: pulleys of the same profile
+Motors,belt drive set GT2,product/261 + product/285,,,"belt 6 mm and pulleys 9 mm wide: take both alike, length from the drawing"
 Motors,bit,product/128,,,size from the drawing
 Motors,"black silicone for 260 °C, 95 ml",82180,,,
 Motors,blind rivet 3.2x6,DIN 7337 3.2x6,,,
@@ -324,9 +319,7 @@ Motors,"matt black paint, 400 ml",,,,"any shop: its black is soot, stands 200 °
 Motors,needle set,,,,"ask: Please quote straight winding needles of tungsten carbide, polished inside, with round edges, about 12 mm long, two of each, outside / inside in mm: 1.58 / 1.05, 1.5 / 1.0, 1.5 / 0.85, 1.3 / 0.85, 1.2 / 0.8, 1.0 / 0.6, 0.55 / 0.38 and 0.5 / 0.32. Which sizes do you have and which can you make? Smallest order?"
 Motors,needle thrust ring AXK5070,AXK5070 + AS5070,,,
 Motors,nut 1204,1204ABN,,,
-Motors,nut M10 x 1 with a locking ring,,,,"any shop: fine thread, thin, with a ring of plastic"
 Motors,nut M6,ISO 4032 M6,,,
-Motors,nut M8 x 1 with a locking ring,,,,any shop
 Motors,plain bush 10x12x12,,,,"any shop: steel backed bush without oil, 10 x 12 x 12"
 Motors,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
 Motors,porous plate,46-100,,,pore size not stated

@@ -18,9 +18,11 @@ Rail seat,Bed,"welded, then milled"
 Rail seat 2,Bed,"welded, then milled"
 X coupling,X motor,clamped on the shaft
 X bearing,X bearing block,pressed in
-X screw,X bearing,shoulder and nut
-X bearing 2,X bearing block 2,pressed in
-X screw,X bearing 2,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
+X nut ring,X screw,"its thread, 6 Nm with a socket with four teeth, thread lock of low strength"
+X bearing 2,X bearing block 2,slides in its bore when the screw gets warm
+X screw,X bearing 2,between its shoulder and a ring
+X end ring,X screw,snaps into its groove
 Carriage block,Bed rail,runs on it
 Carriage block 2,Bed rail,runs on it
 Carriage block 3,Bed rail 2,runs on it
@@ -31,9 +33,9 @@ Z block 2,Column rail,runs on it
 Z block 3,Column rail 2,runs on it
 Z block 4,Column rail 2,runs on it
 Z bearing,Z bearing block low,pressed in
-Z screw,Z bearing,clamped between two nuts
+Z screw,Z bearing,its shoulder pushes the bearing against the step in the block
 Z bearing 2,Z bearing block high,pressed in
-Z screw,Z bearing 2,clamped between two nuts
+Z screw,Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Z nut,Z screw,runs on it
 Z pulley,Z screw,clamped
 Z motor pulley,Z motor,clamped
@@ -41,8 +43,9 @@ Z belt,Z pulley,runs on it
 Z belt 2,Z pulley,runs on it
 Y coupling,Y motor,clamped on the shaft
 Y bearing,Y bearing block,pressed in
+Y ball screw,Y bearing,its shoulder pushes the bearing against the step in the block
 Y bearing 2,Y bearing block 2,pressed in
-Y ball screw,Y bearing 2,shoulder and nut
+Y ball screw,Y bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Y block,Y rail,runs on it
 Y block 2,Y rail,runs on it
 Y block 3,Y rail 2,runs on it
@@ -55,6 +58,10 @@ Wrist shaft,Wrist bearing,runs in it
 Wrist bearing 2,Wrist,pressed in
 Wrist shaft,Wrist bearing 2,runs in it
 Wrist wheel,Wrist shaft,key 5 x 5 x 12 DIN 6885 and retaining compound. The bore of the slip ring leaves no metal for a deeper groove
+Wrist ring,Wrist shaft,pushed on the shaft
+Wrist ring 2,Wrist shaft,pushed on the shaft
+Wrist ring 3,Wrist shaft,pushed on the shaft
+Wrist shim,Y carriage,the carriage presses it on the upper bearing
 Wrist worm,Wrist motor,"clamped on the shaft, the far end runs in a bush"
 Camera,Wrist,two M3 into the wrist
 Gripper plate,Wrist shaft,"glued with retaining compound, bore 25 H7/h6, and two pins 3 x 10 in the joint"
@@ -106,22 +113,27 @@ Ring,Ring holder,pressed in
 Brush collet,Brush motor,clamped on the shaft
 Brush,Brush collet,screw from above
 Turner bearing,Turner block,pressed in
-Turner shaft,Turner bearing,runs in it
+Turner shaft,Turner bearing,between the sleeves
 Turner bearing 2,Turner block,pressed in
-Turner shaft,Turner bearing 2,runs in it
+Turner shaft,Turner bearing 2,between the sleeves
+Turner sleeve,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
+Turner sleeve 2,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
+Turner sleeve 3,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
 Front pad,Turner shaft,glued
 Turner wheel,Turner shaft,clamped
 Turner pulley,Turner motor,clamped
 Turner belt,Turner pulley,runs on it
 Turner belt 2,Turner pulley,runs on it
 Pad block,Pad rail,runs on it
-Pad bearing,Pad arm,pressed in
-Back pad,Pad bearing,shoulder and ring
+Pad bearing,Pad arm,"pushed against the step with retaining compound, which holds it when the pad goes back"
+Back pad,Pad bearing,between its shoulder and a ring
+Pad sleeve,Back pad,pushed on it
+Pad ring,Back pad,snaps into its groove
 Back pad face,Back pad,glued
 Pad screw bearing,Pad screw block,pressed in
-Pad screw,Pad screw bearing,clamped between two nuts
+Pad screw,Pad screw bearing,its shoulder pushes the bearing against the step in the block
 Pad screw bearing 2,Pad screw block 2,pressed in
-Pad screw,Pad screw bearing 2,clamped between two nuts
+Pad screw,Pad screw bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Pad motor plate,Side wall,welded
 Pad coupling,Pad motor,clamped
 Filter box,shelf,"stands on it, slides out"

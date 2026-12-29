@@ -137,23 +137,28 @@ class Place:
         return ('rod', *lo, *hi, r, inner)
 
 
-def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar):
+def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar, shelf=None):
     """Lock of a hatch that swings, with its key. The price of the lock stands with the hatch.
 
     place: u along the lock from its cable end to its head, v out of its mouth towards the key, w away from its plate. far: v of the face that carries
     the key. bar: (name, shapes, long) of the part that takes the threads of the key. hatch: the part between key and bar, or nothing.
+    shelf: shapes of a plate of its own, 0.5 mm under the lock, welded to the first one. Then loose spacers lie between lock and shelf: cheaper than an angle cut out of a block.
     A hatch turns, so it needs the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more. The maker's drawing of the ACR-1 has not been
     seen: its body here is the room that it may take."""
     b, r, key, high = place.box, place.rod, 183.7, 26.5
     body = [b(0, 161.6, -21, 21, 9, 44), b(14, 134, -21, 21, 0, 9), b(161.6, 192, -15, 15, 10.6, 44)]
     mouth = b(key - 3.4, key + 3.4, -14, 16, high - 5.2, high + 5.2)
     lock = c.add(name, group, body, 'buy', 'guard lock body', cut=[mouth], kg=0.484, note='SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it')  # fmt: skip
-    pads = [b(u - 5, u + 5, -21, 21, -0.1, 9) for u in (5.4, 149.4)]
-    q = c.add(f'{name} plate', group, [*pads, *plate], 'mill', material, note='one piece or welded from three')
+    pads = [b(u - 5, u + 5, -21, 21, -0.5 if shelf else -0.1, 9) for u in (5.4, 149.4)]
+    q = c.add(f'{name} plate', group, plate if shelf else [*pads, *plate], 'sheet' if shelf else 'mill', material, note='' if shelf else 'one piece or welded from three')  # fmt: skip
     c.hold(q, wall, 'welded')
-    for u in (5.4, 149.4):
+    if shelf:
+        s = c.add(f'{name} shelf', group, shelf, 'sheet', material)
+        c.hold(s, q, 'welded')
+    for u, pad in zip((5.4, 149.4), pads):
+        under = [c.add(f'{name} spacer', group, pad, 'mill', material), s] if shelf else [q]
         for v in (-15, 15):
-            c.screw('M5', 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, q])
+            c.screw('M5', 55 if shelf else 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, *under])
     title, shapes, long = bar
     pins = [high - 8.5, high + 8.5]
     holes = [r('v', key, w, 1.5, far - 7, far + (11.1 if hatch else 5.1)) for w in pins]
@@ -171,6 +176,11 @@ def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far,
     return lock, k
 
 
+SEAT = 'its shoulder pushes the bearing against the step in the block'
+PLAY = SEAT + '. Push this block outwards with about 50 N while its screws are tightened, then no play is left'
+ENDS = (
+    'both ends turned to our drawing'  # the standard ends of the makers are 54 mm long, and there is room for 11 to 33
+)
 FOAM = 25.0  # a strip of foam is 25 mm high and 20 mm deep
 
 
@@ -206,6 +216,7 @@ class Cell:
 
     def add(self, name, group, shapes, make, material, cut=(), item='', kg=None, note=''):
         """make: mill, bar, sheet, print, laser (cut by the cell itself) or buy. item: line of inputs/prices.csv."""
+        assert isinstance(group, str), f'{name}: group {group}'  # a loop variable took the name of the group once
         n = sum(1 for p in self.parts if p['base'] == name) + 1
         full = name if n == 1 else f'{name} {n}'
         shapes = [shapes] if isinstance(shapes[0], str) else list(shapes)
@@ -286,9 +297,17 @@ class Cell:
         self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
         return n
 
-    def cover(self, name, group, axis, end, way, mid, half, block, at=(13.5, 15.0)):
+    def sleeve(
+        self, name, group, axis, mid, inner, outer, a, b, shaft, how='pushed on the shaft', material='C45', note=''
+    ):
+        """Turned ring on a shaft that passes a push on from one part to the next. a, b: its two faces, along the axis."""
+        s = self.add(name, group, rod(axis, *mid, outer, a, b, inner), 'turn', material, note=note)
+        self.hold(s, shaft, how)
+        return s
+
+    def cover(self, name, group, axis, end, way, mid, half, block, at=(13.5, 15.0), ring=14.0, deep=0.5):
         """Ring that presses the two bearings of a drive against the step in their block. axis: the ball screw. end: where the
-        block ends on it, the bearings end 0.5 mm deeper. way: +1 or -1, from the block to the cover. mid: the ball screw in the two
+        block ends on it, the bearings end "deep" below that. ring: radius of the bearings. way: +1 or -1, from the block to the cover. mid: the ball screw in the two
         other directions. half: from there to the four sides of the cover. at: from there to its screws."""
         k = 'xyz'.index(axis)
         i, j = (q for q in range(3) if q != k)
@@ -301,8 +320,8 @@ class Cell:
         near = to(end, mid[0] - half[0], mid[1] - half[2])
         far = to(end + 5 * way, mid[0] + half[1], mid[1] + half[3])
         sides = [v for q in zip(near, far) for v in sorted(q)]
-        part = self.add(name, group, [box(*sides), rod(axis, *mid, 13.9, *sorted((end, end - 0.5 * way)))], 'mill', 'EN AW-6082',
-                        cut=rod(axis, *mid, 12, end - 6, end + 6), note='its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it')  # fmt: skip
+        part = self.add(name, group, [box(*sides), rod(axis, *mid, ring - 0.1, *sorted((end, end - deep * way)))], 'mill', 'EN AW-6082',
+                        cut=rod(axis, *mid, ring - (2.0 if ring > 13 else 1.2), end - 6, end + 6), note='its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it')  # fmt: skip
         for u in (-at[0], at[0]):
             for v in (-at[1], at[1]):
                 self.screw(
@@ -393,38 +412,44 @@ class Cell:
             'EN AW-6082',
             cut=p.rod('u', 0, mid, hole, um - 1, um + 9),
         )
-        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 6.05), 'coupling')
+        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 5.05), 'coupling')
         self.hold(self.parts[-1]['name'], m, 'clamped on the shaft')
         spindle = self.buy(
             T('ball screw'),
             fixed,
-            p.rod('u', 0, mid, 6, um + 22, end - 2),
+            # both ends turned down for their bearings. The two shoulders between them face outwards
+            [
+                p.rod('u', 0, mid, 5, um + 22, um + 41),
+                p.rod('u', 0, mid, 6, um + 41, end - 10),
+                p.rod('u', 0, mid, 5, end - 10, end - 2),
+            ],
             f'ball screw 120{lead:g}',
             kg=(end - um) * 0.00089,
+            note=ENDS,
         )
         for i, (a, b) in enumerate(((um + 30, um + 46), (end - 14, end))):
             # The bore ends in a step on the outer side of each block. The shoulders of the screw push both bearings against them.
             step, seat = (a + 3, a + 3) if i == 0 else (b - 2, b - 10)
             free = (step, b + 1) if i == 0 else (a - 1, step)
-            cut = [p.rod('u', 0, mid, 14, *free), p.rod('u', 0, mid, 12, a - 1, b + 1)]
+            cut = [p.rod('u', 0, mid, 13, *free), p.rod('u', 0, mid, 11, a - 1, b + 1)]
             groove = (seat + 8, seat + 9.3) if i == 0 else (seat - 1.3, seat)
             if big:
-                cut.append(p.rod('u', 0, mid, 14.7, *groove))
+                cut.append(p.rod('u', 0, mid, 13.6, *groove))
             top = 46 if big else 43 if i == 0 else 42
             block = self.add(T('bearing block'), fixed, p.box(a, b, -22, 22, 12, top), 'mill', 'EN AW-6082', cut=cut)
             bearing = self.buy(
                 T('bearing'),
                 fixed,
-                p.rod('u', 0, mid, 14, seat, seat + 8, 6.0),
-                'bearing 6001' if not big else 'bearing 7001 B',
+                p.rod('u', 0, mid, 13, seat, seat + 8, 5.0),
+                'bearing 6000' if not big else 'bearing 7000 AC',
             )
             self.hold(bearing, block, 'pressed in')
+            self.hold(spindle, bearing, PLAY if i else SEAT)
             if big:  # a ring keeps the bearing on its step when the load turns round
-                ring = self.buy(T('bearing ring'), fixed, p.rod('u', 0, mid, 14.6, groove[0], groove[0] + 1.2, 11.5), 'retaining ring 28')  # fmt: skip
+                ring = self.buy(T('bearing ring'), fixed, p.rod('u', 0, mid, 13.5, groove[0], groove[0] + 1.2, 10.6), 'retaining ring 26')  # fmt: skip
                 self.hold(ring, block, 'snaps into its groove')
             for v in (-16.5, 16.5):
                 self.screw('M5', 25, p.point((a + b) / 2, v, 0), p.way('w'), [base, block], sink=5)
-        self.hold(spindle, bearing, 'shoulder and nut')
         for v in (-size + 5, size - 5):
             self.screw('M4', 20, p.point(um + 4.6, v, 0), p.way('w'), [base, plate], sink=4)
         d = 23.57 if big else 15.5

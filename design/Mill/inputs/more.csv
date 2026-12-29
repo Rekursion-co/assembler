@@ -1,7 +1,4 @@
 item,pieces,usd,how,source
-aluminium,0,5.2,kg,"cut to size, as in design/Motors/inputs/material.csv"
-steel,0,2.6,kg,"plate and bar, the same"
-mineral,0,1.482,kg,"similar: 8 % epoxy at US$14.93 per kg (GlassCast 50, 32 kg, GBP 373.99 ex VAT) + 92 % kiln dried sand, 20 kg for AUD 10.60 (search result). US$7 a kg for resin not seen in this lot size. Quantity 0. https://its.co.uk/pd/Glass-Cast-50-Clear-Epoxy-Casting-Resin--Hardener-Kit---32kg_GLAEPG5032KIT.htm seen 28 December 2026"
 tool holder ISO 20 ER16,20,42.77,cell,"similar: EUR 39.99, balanced G2.5 at 30,000 rpm, read in the copy of a search engine. Tormach asks US$75. https://namicam.com/en/tool-holderschucks/1496-iso20-tool-holdercollet-chuck-er16-g25-30000rpm.html seen 28 December 2026"
 first set of cutters,1.5,0,cutters,"all of inputs/cutters.csv, half of them twice"
 pallets,6,46,cell,"8.1 kg of aluminium plate for US$42, front stop of steel, 11 screws. The cell can cut grooves and threads itself. Three stand in the cell, three outside. Sizes in pallet.csv"
@@ -30,9 +27,6 @@ rubber foot 20 x 10 mm,4,0.4,cell,"guess: with a hole for M4. No price seen, ass
 rubber washer M4,2,0.1,cell,"guess: No price seen, assumption"
 "glass fibre roving, 20 m",1,5,cell,"guess: 0.3 mm, wound round the magnets of the spindles of mill and lathe. No price seen, assumption"
 "contact glue, 30 ml",1,5,cell,"guess: any contact glue for felt and rubber on metal. No price seen, assumption"
-nut M12 x 1 with a locking ring,2,1.2,cell,"guess: ends of the ball screws 1610. Look at the thread of the screws that come. No price seen, assumption"
-nut M10 x 1 with a locking ring,3,1,cell,"guess: ends of the ball screws 1204. Look at the thread of the screws that come. No price seen, assumption"
-spindle nut M35 x 1.5,1,18,cell,"guess: face true within 0.005, with a locking screw, as KMTA 7. No price seen, assumption"
 nut M12,1,0.1,cell,"guess: ISO 7042, class 10, on the disc springs. No price seen, assumption"
 O-ring 60 x 3.5,2,0.8,cell,"guess: NBR 70, round the two pistons of 68 mm. No price seen, assumption"
 O-ring 20 x 2.5,2,0.3,cell,"guess: NBR 70, round the rods of the two pistons. No price seen, assumption"

@@ -76,7 +76,7 @@ WR,XA,Reset button,2,0.5,4.9,,reset
 WPE cell frame,cell frame,PE,1,6,1.6,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.9,,earth
 WPE Cabinet door,Cabinet door,PE,1,6,1.1,,earth
-WPE Cabinet foot,Cabinet foot,PE,1,6,1.0,,earth
+WPE Cabinet foot,Cabinet foot,PE,1,6,1.1,,earth
 WPE Chip bin,Chip bin,PE,1,6,1.2,,earth
 WPE Housing front,Housing front,PE,1,6,1.7,,earth
 WPE Housing left,Housing left,PE,1,6,0.7,,earth

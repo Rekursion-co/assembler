@@ -682,7 +682,7 @@ def cut(c):
         lips = [
             box(*lip, 608.5, 612, u, v) for u, v in (((1012, 1106), (1160, 1342)) if x0 > 4700 else ((1012, 1342),))
         ]
-        g = c.add('Door guide', 'base', [box(x0, x1, 604, 612, 990, 1342), *lips], 'print', 'POM-C', note='black. Its lip reaches 4 mm over the leaf' + (', with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch' if len(lips) > 1 else ''))  # fmt: skip
+        g = c.add('Door guide', 'base', [box(x0, x1, 604, 612, 990, 1342), *lips], 'mill', 'POM-C', note='black. Its lip reaches 4 mm over the leaf' + (', with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch' if len(lips) > 1 else ''))  # fmt: skip
         for z in (1000, 1050, 1100, 1165, 1245, 1325):
             c.screw('M3', 16, (px_, 612, z), (0, -1, 0), [g, w9, q])
     c.hold(leaf, g, 'slides in the guide')
@@ -1341,8 +1341,24 @@ def grind(c):
     for z in (1246, 1278):
         b = c.buy('Spindle bearing', 'Grind tool', rod('z', x, Y, 10.95, z, z + 7, 4.05), 'bearing 608')
         c.hold(b, hou, 'pressed in')
-    q = c.add('Quill', 'Grind wheel', [rod('z', x, Y, 4, 1190, 1312)], 'bar', 'C45')
-    c.hold(q, b, 'shoulder and nut')
+    # its collar lifts the lower bearing and the nut on top presses the upper one down, both against the ring between them
+    q = c.add('Quill', 'Grind wheel', [rod('z', x, Y, 4, 1190, 1244.2), rod('z', x, Y, 5.5, 1244.2, 1246), rod('z', x, Y, 4, 1246, 1315)], 'turn', 'C45',
+              note='turned and ground, thread M8 x 1 on the upper 5 mm')  # fmt: skip
+    c.hold(q, 'Spindle bearing', 'its collar presses on the inner ring from below')
+    c.sleeve(
+        'Quill sleeve',
+        'Grind wheel',
+        'z',
+        (x, Y),
+        4.05,
+        5.6,
+        1285,
+        1303,
+        q,
+        'pushed on it, the nut on top presses it on the bearing',
+    )
+    n = c.buy('Quill nut', 'Grind wheel', rod('z', x, Y, 7, 1310, 1314, 4), 'nut M8 x 1 thin')
+    c.hold(n, q, 'its thread, turned until the bearings have no play, 0.3 Nm, with thread lock of low strength')
     w = c.buy('Grinding wheel', 'Grind wheel', rod('z', x, Y, 8, 1177, 1190), 'grinding wheels CBN')
     c.hold(w, q, 'soldered')
     m = c.buy(
@@ -2273,14 +2289,14 @@ def floor(c):
     ch = c.add(
         'Back channel',
         'base',
-        box(4660, 5885, 42, 58, 1010, 1205),
+        box(4660, 5880, 42, 58, 1010, 1205),  # 1,220 mm: the longest fold of the workshop
         'sheet',
         sheet,
         cut=[
-            box(4659, 5886, 43, 57, 1011, 1204),
+            box(4659, 5881, 43, 57, 1011, 1204),
             box(5025, 5193, 41, 44, 1020, 1100),
             box(5350, 5438, 41, 44, 1020, 1100),
-            box(4665, 5880, 56, 59, 1190, 1206),
+            box(4665, 5875, 56, 59, 1190, 1206),
         ],
         note='cables run to the stations behind them and come out at the upper edge',
     )

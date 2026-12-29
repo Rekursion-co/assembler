@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169, F173 and F182 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F161, F169 and F173, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169, F173, F182, F196 and F199 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F161, which is still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -38,7 +38,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F199 The leak test of our own motors passed a motor that was never tested | Both windings are tested now, and a test without voltage refuses the motor. Nobody has tried it with real motors: use only motors that a person has tested by hand until trial P15 has passed |
 | F182 The door to the aisle opened against its own steps | Door, steps and the higher guard are drawn and calculated. A competent person has to sign steps and railing |
 | F140 A hanging axis on our step drive D4 can fall when it is switched on | The program now catches the rotor from every place, in the simulation only. 100 starts on a bench. Until then no axis that hangs runs on a D4 |
-| F173 Without its encoder plug a hanging axis falls when our step drive switches it on | D4 has to see that the encoder is there before it opens the brake, tried in the simulation and 20 times on a bench. Until then no axis that hangs runs on a D4 |
+| F173 Nobody has tried on a bench that the brake of a hanging axis stays shut without its encoder | The brake now opens only after the encoder has followed a push of the motor, in the simulation only. Pull the plug 20 times on a bench, and try every plug once before a load hangs on its motor. Until then no axis that hangs runs on a D4 |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
 

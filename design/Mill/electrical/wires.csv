@@ -375,7 +375,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 374,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
 375,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.9,0,0.0,,no,earth
 376,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
-377,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.0,0,0.0,,no,earth
+377,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.1,0,0.0,,no,earth
 378,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth
 379,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
 380,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth

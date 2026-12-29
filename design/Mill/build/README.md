@@ -8,14 +8,14 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 47 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 137 made parts, 1,193 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 115 sheets for 137 parts, equal parts share one (117 pages) |
-| 4 | [holes.csv](holes.csv) | The 1,020 holes and bores to make, and 345 that the bought parts must have |
+| 1 | [open_points.csv](open_points.csv) | 58 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 151 made parts, 450 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 132 sheets for 156 parts, equal parts share one (134 pages). 5 of them are bought screws with ends of our own: send the page with the order |
+| 4 | [holes.csv](holes.csv) | The 1,034 holes and bores to make, and 345 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 9 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
-| 4 | [welds.csv](welds.csv) | 8 seams with size, length, filler, order, and what is milled afterwards |
-| 5 | [inspection.csv](inspection.csv) | 131 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 372 steps to put 328 parts together, with screws, torque and key |
+| 4 | [welds.csv](welds.csv) | 14 seams with size, length, filler, order, and what is milled afterwards |
+| 5 | [inspection.csv](inspection.csv) | 135 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 398 steps to put 350 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -27,14 +27,15 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 - Shafts are h6. Seats are H6 for bearings of a screw or spindle, N7 where a bearing is pressed in, G7 where it slides, and H7 for the rest.
 - Slots and holes with less than 0.6 mm of play get +0.1/0, and pins that run in them 0/-0.1. This is an assumption.
 - The torque is the one for steel or aluminium in the lists of the brackets.
+- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../inputs/cell_makers.csv).
 - A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.
 
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 5 points have to be settled before parts are ordered (weight 2), 42 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 10 points have to be settled before parts are ordered (weight 2), 48 are worth a look (weight 3). 6 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
-- Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
+- 2 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
-- Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.
+- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.

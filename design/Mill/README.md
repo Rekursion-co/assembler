@@ -44,8 +44,8 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,679 clamps has its place |
 | What does it cost? | About US$12,500 with freight and 20 % reserve |
-| What does it save? | About US$16,000 for the first line: one used mill (US$10,400) and pay (US$5,700) |
-| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 27.3 days at the latest, with three used mills after 27.8 |
+| What does it save? | About US$17,600 for the first line: one used mill (US$10,400) and pay (US$7,200) |
+| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.5 |
 
 **It does not replace the people.** They still clamp and turn 4,217 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
@@ -116,7 +116,7 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 - **One pump for two cells.** If the pump of the motor cell fails, both stand still (F180). Trial P33 measures how much air the oil mist really takes.
 - A person reaches the hatch from the bay of the lift N01, with the lift pushed aside.
 - Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
-- P19 and P20 test the own fan and the own spindle (F119, F121). Until then the bought ones stay.
+- P19 tests the own fan (F119). Until then the bought one stays. P20 tests the own spindle in a closed steel box **before** it goes into the cell (F121). If it fails, a bought one for about US$1,600 fits into the same clamps. Its converter takes about 14 A, more than the breaker of the building has left, so it needs a feed of its own.
 
 ## Files
 
