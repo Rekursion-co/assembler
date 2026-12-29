@@ -31,9 +31,12 @@ def init():
     with open(HOME / 'data/parts_in_reach.csv', encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
     # people clamp and turn the blanks: their share of the time that the cell works
-    schedule.HAND['CELL'] = sum(float(r['people_s']) * int(r['pieces']) for r in rows) / sum(
-        float(r['cell_s']) * int(r['pieces']) for r in rows
-    )
+    # and they change cutters, while the cell waits
+    with open(HOME / 'data/changes.csv', encoding='utf8', newline='') as f:
+        visits = list(csv.DictReader(f))
+    people = sum(float(r['people_s']) * int(r['pieces']) for r in rows) + 60 * sum(float(r['person_min']) for r in visits)
+    cell = sum(float(r['cell_s']) * int(r['pieces']) for r in rows) + 60 * sum(float(r['cell_min']) for r in visits)
+    schedule.HAND['CELL'] = people / cell
 
 
 def one(a):

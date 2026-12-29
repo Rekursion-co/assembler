@@ -4163,16 +4163,33 @@ Motors: Quill sleeve,,,cell Motors,1,1,11.2x11.2x18,no,it has a sloped or round 
 Motors: Grind hood,,,cell Motors,1,1,8x80x60,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 Motors: Grind hood leg,S38e7b8ea,-z +y +x,cell Motors,1,1,14x40x98,partly,"10 mm of rims of holes in its sides, 62 mm of edges in corners, slots and beside steps",730,72,0,0,,473,90.0,8.9
 Motors: Wind deck,,,cell Motors,1,1,190x500x12,no,longer than 492 mm,,,0,0,,,90.0,
-Motors: Wind cheek,Sf9f8898a,+y +z +x,cell Motors,1,1,12x130x346.8,partly,"92 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps",2251,121,0,0,,577,90.0,4.8
+Motors: Wind cheek,S9e7ada8a,+y +z +x,cell Motors,1,1,12x130x346.8,partly,"92 mm of rims of holes in its sides, 72 mm of edges in corners, slots and beside steps",2361,164,0,0,,612,90.0,6.3
 Motors: Wind disc,,,cell Motors,1,1,90x90x9,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Motors: Needle back,Se1db6eca,-x +z +y,cell Motors,1,1,48x10x136,partly,"85 mm of edges in corners, slots and beside steps",1096,85,0,0,,506,90.0,6.9
-Motors: Needle arm,Sb0b3399a,+x +y +z,cell Motors,1,1,24x86x12,partly,"21 mm of rims of holes in its sides, 11 mm of edges in corners, slots and beside steps",591,31,0,0,,388,90.0,4.8
+Motors: Needle arm,S89b1a7da,+x +y +z,cell Motors,1,1,30x86x12,partly,"21 mm of rims of holes in its sides, 13 mm of edges in corners, slots and beside steps, 12 mm of upright corners",666,45,0,0,,458,90.0,6.1
 Motors: Needle bar,S2979ee8s,+y +z +x,cell Motors,1,1,5x12x72,partly,8 mm of rims of holes in its sides,364,8,0,0,,414,90.0,2.0
 Motors: Wind riser,,,cell Motors,1,1,88x88x16,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Motors: Spool pin,,,cell Motors,1,1,16x16x223,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-Motors: Wire guide post,Sc3c87fca,+y +z +x,cell Motors,1,1,6x12x22,partly,8 mm of rims of holes in its sides,184,8,0,0,,352,90.0,3.8
-Motors: Wire leaf block,Sec34fe2a,+y +z +x,cell Motors,1,1,11.6x14x20,yes,,225,0,0,0,,363,90.0,0
-Motors: Wire leaf,,,cell Motors,1,1,10.4x10x94,no,"spring steel: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+Motors: Wire guide post,Sa8cca2ba,+x +y +z,cell Motors,1,1,15x23.5x38,partly,"31 mm of rims of holes in its sides, 25 mm of edges in corners, slots and beside steps, 44 mm of upright corners",389,100,0,0,,392,90.0,23.2
+Motors: Wire plate,S4fd893ea,-x +z +y,cell Motors,1,1,87x8x89,partly,"36 mm of rims of holes in its sides, 56 mm of edges in corners, slots and beside steps",1168,93,0,0,,502,90.0,7.2
+Motors: Wire wheel,,,cell Motors,1,1,60x24,no,round in more than one direction,,,0,0,,,90.0,
+Motors: Spool eye arm,,,cell Motors,1,1,48x20x17.5,no,no two flat sides for the jaws,,,0,0,,,90.0,
+Motors: Felt post,,,cell Motors,1,1,14x17x14,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
+Motors: Felt disc,,,cell Motors,1,1,14x1x14,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Felt cap,,,cell Motors,1,1,12x1.5x12,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Load cell seat,S3045691a,-y +x +z,cell Motors,1,1,37.5x20x8,partly,"34 mm of edges in corners, slots and beside steps, 4 mm of upright corners",401,38,0,0,,394,90.0,8.6
+Motors: Wire hinge block,S9b05e3aa,-z +y +x,cell Motors,1,1,9.7x20x15,yes,,221,0,0,0,,362,90.0,0
+Motors: Wire arm,Sa94524ba,+x +y +z,cell Motors,1,1,85.5x31x27.7,partly,"31 mm of rims of holes in its sides, 65 mm of edges in corners, slots and beside steps, 29 mm of upright corners",763,125,0,0,,512,90.0,14.8
+Motors: Wire hinge,,,cell Motors,1,1,0.4x20x30,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Hinge clamp,S9e784dea,-z +y +x,cell Motors,1,1,3x20x14,partly,"4 mm of edges in corners, slots and beside steps",191,4,0,0,,379,90.0,1.9
+Motors: Hinge clamp 2,S3ef0730a,-z +y +x,cell Motors,1,1,3x20x13,partly,"4 mm of edges in corners, slots and beside steps",187,4,0,0,,378,90.0,2.0
+Motors: Wire leaf stiff,,,cell Motors,1,1,51.5x20x0.8,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Leaf spacer,S7e8cd3ba,+x +y +z,cell Motors,1,1,6.5x20x12.5,yes,,199,0,0,0,,361,90.0,0
+Motors: Wire leaf,,,cell Motors,1,1,40.5x15x0.4,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Leaf clamp,,,cell Motors,1,1,6.5x20x3,no,slimmer than 8 mm,,,0,0,,,90.0,
+Motors: Wire pulley holder,S77aa9e2a,-y +x +z,cell Motors,1,1,32x20x12,partly,"19 mm of rims of holes in its sides, 35 mm of edges in corners, slots and beside steps, 12 mm of upright corners",438,66,0,0,,391,90.0,13.6
+Motors: Leaf plate,,,cell Motors,1,1,9x15x2,no,thinner than 3 mm,,,0,0,,,90.0,
+Motors: Wire pulley post,S51600e9a,+x +y +z,cell Motors,1,1,33.5x44x25,partly,"88 mm of rims of holes in its sides, 62 mm of edges in corners, slots and beside steps, 24 mm of upright corners",538,174,0,0,,458,90.0,29.2
 Motors: Cutter post,S4d7ef5aa,+y +z +x,cell Motors,1,1,23x54x101,partly,"21 mm of rims of holes in its sides, 416 mm of edges in corners, slots and beside steps, 28 mm of upright corners, no flat ends for the pads, so only one side",869,465,0,0,,273,90.0,48.2
 Motors: Wire cutter,Sf4d28fas,+y +z +x,cell Motors,1,1,15x16x20,partly,42 mm of rims of holes in its sides,246,42,0,0,,375,90.0,15.3
 Motors: Join deck,,,cell Motors,1,1,200x500x12,no,longer than 492 mm,,,0,0,,,90.0,

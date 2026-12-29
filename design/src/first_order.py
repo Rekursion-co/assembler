@@ -514,9 +514,11 @@ def cell(B, name, cut):
         if r['how'] == 'cell':
             B.add(step, f(r['pieces']), f(r['usd']), CELL, who=f'{name} cell', group=f'cell {name}', item=r['item'], how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
     if cut:
-        T = table(f'{name}/inputs/cutters.csv')
-        q = next((r for r in M if r['how'] == 'cutters'), None)
-        B.add(step, f(q['pieces']) if q else 1, sum(f(r['usd']) for r in T), CELL, who=f'{name} cell', group=f'cell {name}', item='first set of cutters', unit='sets', how='list', file=f'{name}/inputs/cutters.csv', specification=f"{len(T)} kinds, diameter, reach and flutes in the list. {q['source'] if q else ''}", price_is='similar')  # fmt: skip
+        T = {r['id']: r for r in table(f'{name}/inputs/cutters.csv')}
+        for r in table(f'{name}/data/cutters_used.csv'):  # as many of each as the work of one line wears out or needs
+            t = T[r['cutter']]
+            said = f"{t['kind']}, {t['dia']} mm, shank {t['shank']} mm, reach {t['reach']} mm, {t['flutes']} flutes, {t['out']} mm out of the holder. {t['what']}"
+            B.add(step, f(r['pieces']), f(t['usd']), CELL, who=f'{name} cell', group=f'cell {name}', item=f"cutter {r['cutter']}", how='shop', specification=said, file=f'{name}/inputs/cutters.csv', price_is='similar')  # fmt: skip
         drive(B, step, name, math.ceil(steps / 4), f'{steps} step motors')
 
 

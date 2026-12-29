@@ -97,7 +97,7 @@ def load():
         L.append(dict(name=r['pallet'], metal=r['metal'], disc=r['disc'], cutters=r['cutters'].split(), filling=full[r['disc']], tall=int(r['empty_above']), secs=t))  # fmt: skip
     V = {r['name']: float(r['value']) for r in table(D / 'inputs/process.csv')}
     more = {r['item']: float(r['pieces']) for r in table(D / 'inputs/more.csv')}
-    return L, V, dict(holders=int(more['tool holder ISO 20 ER16']), usd={r['id']: float(r['usd']) for r in table(D / 'inputs/cutters.csv')}, sets=more['first set of cutters'])  # fmt: skip
+    return L, V, dict(holders=int(more['tool holder ISO 20 ER16']), usd={r['id']: float(r['usd']) for r in table(D / 'inputs/cutters.csv')})  # fmt: skip
 
 
 def in_jobs(L):
@@ -275,7 +275,7 @@ def main():
         for h in range(FULL, 34, 2):
             v = count(L, V, h)
             print(f"{h} holders: {total(v, 'person_min') / 60:.1f} h of a person, the cell waits {total(v, 'cell_min') / 60:.1f} h, {total(v, 'clamped_before') + total(v, 'clamped_then')} cutters clamped")  # fmt: skip
-        print(f"cutters: {total(kinds, 'pieces')} pieces, US${total(kinds, 'sum_usd'):.0f}. Bought: {more['sets']:g} sets, US${more['sets'] * sum(more['usd'].values()):.0f}")  # fmt: skip
+        print(f"cutters: {total(kinds, 'pieces')} pieces, US${total(kinds, 'sum_usd'):.0f}. The order list takes them from data/cutters_used.csv")  # fmt: skip
     return 1 if bad else 0
 
 

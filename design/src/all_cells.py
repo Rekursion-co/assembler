@@ -42,7 +42,9 @@ def init():
     ):
         rows = list(schedule.rd(H / path))
         total = lambda k: sum(float(r[k]) * int(r['pieces']) for r in rows)  # noqa: B023, E731
-        schedule.HAND[place] = total('people_s') / total('cell_s')
+        more = list(schedule.rd(H / 'Mill/data/changes.csv')) if place == 'CELL' else []  # people change its cutters
+        minutes = lambda k: 60 * sum(float(r[k]) for r in more)  # noqa: B023, E731
+        schedule.HAND[place] = (total('people_s') + minutes('person_min')) / (total('cell_s') + minutes('cell_min'))
 
 
 def one(a):
