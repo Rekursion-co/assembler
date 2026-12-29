@@ -328,25 +328,26 @@ no,name,group,make,material,size,kg,usd,note
 327,Wall nut 40,base,buy,rivet nut M4,6x10x6,0.002,0.1,
 328,Wall nut 41,base,buy,rivet nut M4,6x10x6,0.002,0.1,
 329,Shutter rail,base,mill,EN AW-6082,472x15.5x9.7,0.1727,,
-330,Shutter ledge,base,mill,POM-C,472x8.2x3,0.0164,,the end at the opening chamfered 1 mm: the shutter comes back onto it
-331,Shutter,Shutter,sheet,EN AW-5754,368x4.5x88.5,0.1344,,
-332,Shutter foot,base,mill,EN AW-6082,30x11.5x20,0.0179,,
-333,Shutter bracket,base,mill,EN AW-6082,51x46x5.5,0.029,,
-334,Shutter motor,base,buy,M42,42.2x42.3x71.2,0.375,15,
-335,Shutter wheel,base,turn,EN AW-6082,44.8x44.8x13.6,0.0366,,
-336,Shutter tyre,base,buy,O-ring 42x3,47.8x47.8x3,0.001,0.2,
-337,Hatch,base,buy,hatch with lock,358x5x173,0.9,171.3,
-338,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
-339,Hinge strip,base,bar,EN AW-6082,120x5x9.5,0.0154,,
-340,Hinge plate,base,bar,EN AW-6082,120x5x9,0.0146,,
-341,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-342,Hatch lock plate,base,mill,EN AW-6082,155x42x22.5,0.2579,,one piece or welded from three
-343,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
-344,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-345,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-346,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-347,Cable bar,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-348,Cable bar 2,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-349,Cable foam,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
-350,Cable foam 2,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
-351,Cable foam 3,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+330,Shutter ledge,base,mill,POM-C,134.5x8.2x3,0.0044,,both ends chamfered 1 mm above: the shutter comes back onto it
+331,Shutter ledge 2,base,mill,POM-C,320.5x8.2x3,0.0109,,both ends chamfered 1 mm above: the shutter comes back onto it
+332,Shutter,Shutter,sheet,EN AW-5754,368x4.5x88.5,0.1344,,
+333,Shutter foot,base,mill,EN AW-6082,30x11.5x20,0.0179,,
+334,Shutter bracket,base,mill,EN AW-6082,51x46x5.5,0.029,,
+335,Shutter motor,base,buy,M42,42.2x42.3x71.2,0.375,15,
+336,Shutter wheel,base,turn,EN AW-6082,44.8x44.8x13.6,0.0366,,
+337,Shutter tyre,base,buy,O-ring 42x3,47.8x47.8x3,0.001,0.2,
+338,Hatch,base,buy,hatch with lock,358x5x173,0.9,171.3,
+339,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
+340,Hinge strip,base,bar,EN AW-6082,120x5x9.5,0.0154,,
+341,Hinge plate,base,bar,EN AW-6082,120x5x9,0.0146,,
+342,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+343,Hatch lock plate,base,mill,EN AW-6082,155x42x22.5,0.2579,,one piece or welded from three
+344,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
+345,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+346,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+347,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+348,Cable bar,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+349,Cable bar 2,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+350,Cable foam,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+351,Cable foam 2,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+352,Cable foam 3,base,buy,foam strip 25x20,20x120x25,0.004,0.6,

@@ -399,10 +399,10 @@ M3,10,1500.0,40.0,2520.0,0 1 0,0.0,Housing front + Shutter rail
 M3,10,1715.0,40.0,2520.0,0 1 0,0.0,Housing front + Shutter rail
 M3,8,1270.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
 M3,8,1350.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
-M3,8,1440.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
-M3,8,1530.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
-M3,8,1620.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
-M3,8,1715.0,54.5,2510.8,0 0 1,0.0,Shutter ledge + Shutter rail
+M3,8,1440.0,54.5,2510.8,0 0 1,0.0,Shutter ledge 2 + Shutter rail
+M3,8,1530.0,54.5,2510.8,0 0 1,0.0,Shutter ledge 2 + Shutter rail
+M3,8,1620.0,54.5,2510.8,0 0 1,0.0,Shutter ledge 2 + Shutter rail
+M3,8,1715.0,54.5,2510.8,0 0 1,0.0,Shutter ledge 2 + Shutter rail
 M3,10,1019.0,40.0,2417.5,0 1 0,0.0,Housing front + Shutter foot
 M3,10,1035.0,40.0,2417.5,0 1 0,0.0,Housing front + Shutter foot
 M3,6,1383.5,56.7,2524.5,0 0 1,2.9,Shutter bracket + Shutter motor

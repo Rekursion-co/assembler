@@ -2483,7 +2483,11 @@ def floor(c):
     s = c.add(
         'Smoke duct',
         'base',
-        [box(4800, 4900, 6, 36, 454, SMOKE + 26), box(4800, 4836, 36, 105, SMOKE - 26, SMOKE + 26), box(4800, 4900, 36, 92, 454, 508)],
+        [
+            box(4800, 4900, 6, 36, 454, SMOKE + 26),
+            box(4800, 4836, 36, 105, SMOKE - 26, SMOKE + 26),
+            box(4800, 4900, 36, 92, 454, 508),
+        ],
         'sheet',
         sheet,
         cut=[
