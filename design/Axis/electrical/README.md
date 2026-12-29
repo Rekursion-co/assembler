@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-69 devices, 334 wires, 9 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+68 devices, 332 wires, 9 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -16,9 +16,7 @@ In front of them stands FB70, C16. Everything is 230 V, 50 Hz, in the [axis cabi
 
 ## Cabinet
 
-Control box: 1 W of heat, 31.2 °C inside at 30 °C in the room with 0 fan(s). Limit 45 °C.
-
-These found no room there and stand in the axis cabinet: 12 V converter, G1, G2, G3, M1, M2, M3, M6, U1, U2, U3.
+It has none of its own. Drives, supplies, module and fuses stand in the [axis cabinet](../../Electrical/AxisCabinet), and their names there begin with "Axis".
 
 ## Safety circuit
 
@@ -45,17 +43,18 @@ These signals are not part of the safety circuit. The program reads them before 
 
 ## Cables that move
 
-7 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+8 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
 
 | to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
 |---|---|---|---|---|---|---|---|
-| Gripper | Y | 3 | loop in spiral wrap | 47.4 | 258 | 88 mm of strap, side -x at 1120 390 2636 | 153 mm of strap, side -x at 1097 435 2626 |
-| Probe | Y | 1 | loop in spiral wrap | 45.4 | 237 | 44 mm of strap, side -x at 1060 384 2691 | 5 mm of strap, side +y at 1084 488 2654 |
-| Pull | base | 1 | chain 15 x 20, bend 50 | 50.0 | 864 | 82 mm of strap, side +z at 1228 703 2562 | 19 mm of strap, side +x at 1348 25 2543 |
-| Side | Y | 3 | loop in spiral wrap | 47.4 | 279 | 84 mm of strap, side +y at 1064 480 2691 | 15 mm of strap, side -x at 1086 371 2622 |
-| Upright | Y | 3 | loop in spiral wrap | 47.4 | 239 | 104 mm of strap, side -y at 1032 493 2778 | 140 mm of strap, side -y at 1075 526 2752 |
-| X | base | 8 | loop in spiral wrap | 54.7 | 545 | 4 mm of strap, side +z at 1651 496 2407 | 54 mm of strap, side -z at 1365 605 2354 |
-| Y | base | 21 | chain 25 x 57, bend 55 | 55.0 | 540 | 154 mm of strap, side -x at 1141 394 2628 | 68 mm of strap, side +x at 1390 391 2659 |
+| Upright | Y | 1 | loop in spiral wrap | 45.4 | 232 | 9 mm of strap, side -x at 1072 441 2650 | 16 mm of strap, side -y at 1084 521 2623 |
+| Gripper | Y | 3 | loop in spiral wrap | 47.4 | 246 | 122 mm of strap, side -y at 1137 403 2653 | 32 mm of strap, side -x at 1116 513 2668 |
+| Probe | Y | 1 | loop in spiral wrap | 45.4 | 237 | 44 mm of strap, side -x at 1060 384 2691 | 7 mm of strap, side +y at 1084 489 2654 |
+| Pull | base | 1 | chain 15 x 20, bend 50 | 50.0 | 864 | 84 mm of strap, side -z at 1228 702 2530 | 20 mm of strap, side +x at 1346 24 2549 |
+| Side | Y | 3 | loop in spiral wrap | 47.4 | 279 | 84 mm of strap, side +y at 1064 480 2690 | 14 mm of strap, side -x at 1086 371 2622 |
+| Upright | Y | 2 | loop in spiral wrap | 47.4 | 254 | 96 mm of strap, side -y at 1026 493 2778 | 132 mm of strap, side -y at 1070 526 2764 |
+| X | base | 8 | loop in spiral wrap | 54.7 | 545 | 4 mm of strap, side +z at 1651 510 2407 | 54 mm of strap, side -z at 1365 620 2354 |
+| Y | base | 21 | chain 25 x 57, bend 55 | 55.0 | 540 | 100 mm of strap, side -x at 1115 394 2628 | 29 mm of strap, side +z at 1195 391 2782 |
 
 A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
 
@@ -78,7 +77,7 @@ A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two
 
 ## Still open
 
-- Give each contact block 22 pins, not 12: two side by side for each of the four motor wires, because a pin carries 3 A and the largest motor takes 4 A, six for the encoder, three for the home switch, two for the brake, one for earth, and two spare. The price of the drawing counts 12.
+- Wire the 22 pins of each contact block, and the pads of every tray, in the same order: two side by side for each of the four motor wires, because a pin carries 3 A and the largest motor takes 4 A, six for the encoder, three for the home switch, two for the brake, one for earth, and two spare.
 - The pins of a place without a tray are bare. The program takes the current of its motor away before a tray moves, but 24 V for the home switch and 5 V for the encoder stay there. Chips and loose screws on them blow a fuse of the drive. Put a flap over them or keep the table clean.
 - Measure how far the hook with a full tray and the table still go after the contactors have opened. The hatch stays locked for twice the assumed time.
 - The hatch has one lock and nothing else that sees it. If its key breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to the hatch (EN ISO 14119).

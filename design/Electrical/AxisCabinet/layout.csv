@@ -35,6 +35,7 @@ axis cabinet,Axis U3,D4,357,543.8,39,160,135
 axis cabinet,Axis G1,NDR-120,401,553.8,40,125.2,113.5
 axis cabinet,Axis G2,NDR-120,446,553.8,40,125.2,113.5
 axis cabinet,Axis 12 V converter,converter,491,553.8,32,125,102
+axis cabinet,Axis M4,input board,510,1060,160,30,120
 axis cabinet,Axis F1:1,fuse terminal,30,144,8.2,62,57
 axis cabinet,Axis F1:2,fuse terminal,38.2,144,8.2,62,57
 axis cabinet,Axis F1:3,fuse terminal,46.4,144,8.2,62,57
@@ -61,89 +62,91 @@ axis cabinet,Axis X1C:7,terminal,171.4,144,5.2,45,45
 axis cabinet,Axis X1C:8,terminal,176.6,144,5.2,45,45
 axis cabinet,Axis XAGNDC:1,terminal,181.8,144,5.2,45,45
 axis cabinet,Axis XAGNDC:2,terminal,187.0,144,5.2,45,45
-axis cabinet,Axis XbrakesC:1,terminal,192.2,144,5.2,45,45
-axis cabinet,Axis XbrakesC:2,terminal,197.4,144,5.2,45,45
-axis cabinet,Axis XdrivesC:1,terminal,202.6,144,5.2,45,45
-axis cabinet,Axis XdrivesC:2,terminal,207.8,144,5.2,45,45
-axis cabinet,Axis XmodulesC:1,terminal,213.0,144,5.2,45,45
-axis cabinet,Axis XmodulesC:2,terminal,218.2,144,5.2,45,45
-axis cabinet,Axis XmodulesC:3,terminal,223.4,144,5.2,45,45
-axis cabinet,Axis XoutputsC:1,terminal,228.6,144,5.2,45,45
-axis cabinet,Axis XsensorsC:1,terminal,233.8,144,5.2,45,45
-axis cabinet,Axis XsensorsC:2,terminal,239.0,144,5.2,45,45
-axis cabinet,Axis XsensorsC:3,terminal,244.2,144,5.2,45,45
-axis cabinet,Axis XsensorsC:4,terminal,249.4,144,5.2,45,45
-axis cabinet,Axis XvalvesC:1,terminal,254.6,144,5.2,45,45
-axis cabinet,F0:1,fuse terminal,259.8,144,8.2,62,57
-axis cabinet,F0:2,fuse terminal,268.0,144,8.2,62,57
-axis cabinet,F0:3,fuse terminal,276.2,144,8.2,62,57
-axis cabinet,Lift F1:1,fuse terminal,284.4,144,8.2,62,57
-axis cabinet,Lift F1:2,fuse terminal,292.6,144,8.2,62,57
-axis cabinet,Lift F2:1,fuse terminal,300.8,144,8.2,62,57
-axis cabinet,Lift F3:1,fuse terminal,309.0,144,8.2,62,57
-axis cabinet,Lift F3:zero 1,terminal,317.2,144,5.2,45,45
-axis cabinet,Lift X1C:1,terminal,322.4,144,5.2,45,45
-axis cabinet,Lift X1C:2,terminal,327.6,144,5.2,45,45
-axis cabinet,Lift XbrakesC:1,terminal,332.8,144,5.2,45,45
-axis cabinet,Lift XbrakesC:2,terminal,338.0,144,5.2,45,45
-axis cabinet,Lift XmodulesC:1,terminal,343.2,144,5.2,45,45
-axis cabinet,Lift XsensorsC:1,terminal,348.4,144,5.2,45,45
-axis cabinet,Lift XsensorsC:2,terminal,353.6,144,5.2,45,45
-axis cabinet,Lift XsensorsC:3,terminal,358.8,144,5.2,45,45
-axis cabinet,X0C:1,terminal,364.0,144,5.2,45,45
-axis cabinet,X0C:2,terminal,369.2,144,5.2,45,45
-axis cabinet,X0C:3,terminal,374.4,144,5.2,45,45
-axis cabinet,X0C:4,terminal,379.6,144,5.2,45,45
-axis cabinet,X0C:5,terminal,384.8,144,5.2,45,45
-axis cabinet,X0C:6,terminal,390.0,144,5.2,45,45
-axis cabinet,X0C:7,terminal,395.2,144,5.2,45,45
-axis cabinet,X0C:8,terminal,400.4,144,5.2,45,45
-axis cabinet,X0C:9,terminal,405.6,144,5.2,45,45
-axis cabinet,X0C:10,terminal,410.8,144,5.2,45,45
-axis cabinet,X0C:11,terminal,416.0,144,5.2,45,45
-axis cabinet,X0C:12,terminal,421.2,144,5.2,45,45
-axis cabinet,X0C:13,terminal,426.4,144,5.2,45,45
-axis cabinet,X0C:14,terminal,431.6,144,5.2,45,45
-axis cabinet,X0C:15,terminal,436.8,144,5.2,45,45
-axis cabinet,X0C:16,terminal,442.0,144,5.2,45,45
-axis cabinet,X0C:17,terminal,447.2,144,5.2,45,45
-axis cabinet,X0C:18,terminal,452.4,144,5.2,45,45
-axis cabinet,X0C:19,terminal,457.6,144,5.2,45,45
-axis cabinet,X0C:20,terminal,462.8,144,5.2,45,45
-axis cabinet,XA:1,terminal,468.0,144,5.2,45,45
-axis cabinet,XA:2,terminal,473.2,144,5.2,45,45
-axis cabinet,XA:3,terminal,478.4,144,5.2,45,45
-axis cabinet,XA:4,terminal,483.6,144,5.2,45,45
-axis cabinet,XA:5,terminal,488.8,144,5.2,45,45
-axis cabinet,XA:6,terminal,494.0,144,5.2,45,45
-axis cabinet,XA:7,terminal,499.2,144,5.2,45,45
-axis cabinet,XA:8,terminal,504.4,144,5.2,45,45
-axis cabinet,XA:9,terminal,509.6,144,5.2,45,45
-axis cabinet,XA:10,terminal,514.8,144,5.2,45,45
-axis cabinet,XA:11,terminal,520.0,144,5.2,45,45
-axis cabinet,XA:12,terminal,525.2,144,5.2,45,45
-axis cabinet,XA:13,terminal,530.4,144,5.2,45,45
-axis cabinet,XA:14,terminal,535.6,144,5.2,45,45
-axis cabinet,XA:15,terminal,540.8,144,5.2,45,45
-axis cabinet,XA:16,terminal,546.0,144,5.2,45,45
-axis cabinet,XA:17,terminal,551.2,144,5.2,45,45
-axis cabinet,XA:18,terminal,556.4,144,5.2,45,45
-axis cabinet,XA:19,terminal,561.6,144,5.2,45,45
-axis cabinet,XA:20,terminal,566.8,144,5.2,45,45
-axis cabinet,XA:21,terminal,572.0,144,5.2,45,45
-axis cabinet,XA:22,terminal,577.2,144,5.2,45,45
-axis cabinet,XA:23,terminal,582.4,144,5.2,45,45
-axis cabinet,XA:24,terminal,587.6,144,5.2,45,45
-axis cabinet,XA:25,terminal,592.8,144,5.2,45,45
-axis cabinet,XA:26,terminal,598.0,144,5.2,45,45
-axis cabinet,XA:27,terminal,603.2,144,5.2,45,45
-axis cabinet,XA:28,terminal,608.4,144,5.2,45,45
-axis cabinet,XA:29,terminal,613.6,144,5.2,45,45
-axis cabinet,XA:30,terminal,618.8,144,5.2,45,45
-axis cabinet,XA:31,terminal,624.0,144,5.2,45,45
-axis cabinet,XA:32,terminal,629.2,144,5.2,45,45
-axis cabinet,XA:33,terminal,634.4,144,5.2,45,45
-axis cabinet,XA:34,terminal,639.6,144,5.2,45,45
+axis cabinet,Axis XBC:1,terminal,192.2,144,5.2,45,45
+axis cabinet,Axis XBC:2,terminal,197.4,144,5.2,45,45
+axis cabinet,Axis XbrakesC:1,terminal,202.6,144,5.2,45,45
+axis cabinet,Axis XbrakesC:2,terminal,207.8,144,5.2,45,45
+axis cabinet,Axis XdrivesC:1,terminal,213.0,144,5.2,45,45
+axis cabinet,Axis XdrivesC:2,terminal,218.2,144,5.2,45,45
+axis cabinet,Axis XmodulesC:1,terminal,223.4,144,5.2,45,45
+axis cabinet,Axis XmodulesC:2,terminal,228.6,144,5.2,45,45
+axis cabinet,Axis XmodulesC:3,terminal,233.8,144,5.2,45,45
+axis cabinet,Axis XoutputsC:1,terminal,239.0,144,5.2,45,45
+axis cabinet,Axis XsensorsC:1,terminal,244.2,144,5.2,45,45
+axis cabinet,Axis XsensorsC:2,terminal,249.4,144,5.2,45,45
+axis cabinet,Axis XsensorsC:3,terminal,254.6,144,5.2,45,45
+axis cabinet,Axis XsensorsC:4,terminal,259.8,144,5.2,45,45
+axis cabinet,Axis XvalvesC:1,terminal,265.0,144,5.2,45,45
+axis cabinet,F0:1,fuse terminal,270.2,144,8.2,62,57
+axis cabinet,F0:2,fuse terminal,278.4,144,8.2,62,57
+axis cabinet,F0:3,fuse terminal,286.6,144,8.2,62,57
+axis cabinet,Lift F1:1,fuse terminal,294.8,144,8.2,62,57
+axis cabinet,Lift F1:2,fuse terminal,303.0,144,8.2,62,57
+axis cabinet,Lift F2:1,fuse terminal,311.2,144,8.2,62,57
+axis cabinet,Lift F3:1,fuse terminal,319.4,144,8.2,62,57
+axis cabinet,Lift F3:zero 1,terminal,327.6,144,5.2,45,45
+axis cabinet,Lift X1C:1,terminal,332.8,144,5.2,45,45
+axis cabinet,Lift X1C:2,terminal,338.0,144,5.2,45,45
+axis cabinet,Lift XbrakesC:1,terminal,343.2,144,5.2,45,45
+axis cabinet,Lift XbrakesC:2,terminal,348.4,144,5.2,45,45
+axis cabinet,Lift XmodulesC:1,terminal,353.6,144,5.2,45,45
+axis cabinet,Lift XsensorsC:1,terminal,358.8,144,5.2,45,45
+axis cabinet,Lift XsensorsC:2,terminal,364.0,144,5.2,45,45
+axis cabinet,Lift XsensorsC:3,terminal,369.2,144,5.2,45,45
+axis cabinet,X0C:1,terminal,374.4,144,5.2,45,45
+axis cabinet,X0C:2,terminal,379.6,144,5.2,45,45
+axis cabinet,X0C:3,terminal,384.8,144,5.2,45,45
+axis cabinet,X0C:4,terminal,390.0,144,5.2,45,45
+axis cabinet,X0C:5,terminal,395.2,144,5.2,45,45
+axis cabinet,X0C:6,terminal,400.4,144,5.2,45,45
+axis cabinet,X0C:7,terminal,405.6,144,5.2,45,45
+axis cabinet,X0C:8,terminal,410.8,144,5.2,45,45
+axis cabinet,X0C:9,terminal,416.0,144,5.2,45,45
+axis cabinet,X0C:10,terminal,421.2,144,5.2,45,45
+axis cabinet,X0C:11,terminal,426.4,144,5.2,45,45
+axis cabinet,X0C:12,terminal,431.6,144,5.2,45,45
+axis cabinet,X0C:13,terminal,436.8,144,5.2,45,45
+axis cabinet,X0C:14,terminal,442.0,144,5.2,45,45
+axis cabinet,X0C:15,terminal,447.2,144,5.2,45,45
+axis cabinet,X0C:16,terminal,452.4,144,5.2,45,45
+axis cabinet,X0C:17,terminal,457.6,144,5.2,45,45
+axis cabinet,X0C:18,terminal,462.8,144,5.2,45,45
+axis cabinet,X0C:19,terminal,468.0,144,5.2,45,45
+axis cabinet,X0C:20,terminal,473.2,144,5.2,45,45
+axis cabinet,XA:1,terminal,478.4,144,5.2,45,45
+axis cabinet,XA:2,terminal,483.6,144,5.2,45,45
+axis cabinet,XA:3,terminal,488.8,144,5.2,45,45
+axis cabinet,XA:4,terminal,494.0,144,5.2,45,45
+axis cabinet,XA:5,terminal,499.2,144,5.2,45,45
+axis cabinet,XA:6,terminal,504.4,144,5.2,45,45
+axis cabinet,XA:7,terminal,509.6,144,5.2,45,45
+axis cabinet,XA:8,terminal,514.8,144,5.2,45,45
+axis cabinet,XA:9,terminal,520.0,144,5.2,45,45
+axis cabinet,XA:10,terminal,525.2,144,5.2,45,45
+axis cabinet,XA:11,terminal,530.4,144,5.2,45,45
+axis cabinet,XA:12,terminal,535.6,144,5.2,45,45
+axis cabinet,XA:13,terminal,540.8,144,5.2,45,45
+axis cabinet,XA:14,terminal,546.0,144,5.2,45,45
+axis cabinet,XA:15,terminal,551.2,144,5.2,45,45
+axis cabinet,XA:16,terminal,556.4,144,5.2,45,45
+axis cabinet,XA:17,terminal,561.6,144,5.2,45,45
+axis cabinet,XA:18,terminal,566.8,144,5.2,45,45
+axis cabinet,XA:19,terminal,572.0,144,5.2,45,45
+axis cabinet,XA:20,terminal,577.2,144,5.2,45,45
+axis cabinet,XA:21,terminal,582.4,144,5.2,45,45
+axis cabinet,XA:22,terminal,587.6,144,5.2,45,45
+axis cabinet,XA:23,terminal,592.8,144,5.2,45,45
+axis cabinet,XA:24,terminal,598.0,144,5.2,45,45
+axis cabinet,XA:25,terminal,603.2,144,5.2,45,45
+axis cabinet,XA:26,terminal,608.4,144,5.2,45,45
+axis cabinet,XA:27,terminal,613.6,144,5.2,45,45
+axis cabinet,XA:28,terminal,618.8,144,5.2,45,45
+axis cabinet,XA:29,terminal,624.0,144,5.2,45,45
+axis cabinet,XA:30,terminal,629.2,144,5.2,45,45
+axis cabinet,XA:31,terminal,634.4,144,5.2,45,45
+axis cabinet,XA:32,terminal,639.6,144,5.2,45,45
+axis cabinet,XA:33,terminal,644.8,144,5.2,45,45
+axis cabinet,XA:34,terminal,650.0,144,5.2,45,45
 "axis cabinet, left wall",PC5,small computer,30,1000,130,140,45
 "axis cabinet, left wall",A20,RS485 port 8 lines,30,869,100,91,40
 "axis cabinet, left wall",Lift G3,UHP-500-48,30,596,81,233,31

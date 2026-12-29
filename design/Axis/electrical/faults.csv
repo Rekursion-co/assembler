@@ -74,47 +74,47 @@ Shutter switch contact 21-22 always open,no,Axis lift door lock alone stops the 
 "wire 45 broken, XA:5 to Axis Stop button:21",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
 "wire 46 broken, Axis Stop button:22 to XA:6",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
 "wire 47 broken, XA:6 to A10:18",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 284 broken, A11:13 to XA:23",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 285 broken, XA:23 to Hatch lock:door 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 286 broken, Hatch lock:door 2 to XA:24",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 287 broken, XA:24 to A11:17",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 288 broken, A11:14 to XA:25",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 289 broken, XA:25 to Hatch lock:bolt 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 290 broken, Hatch lock:bolt 2 to XA:26",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 291 broken, XA:26 to A11:18",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 292 broken, X24B:+ to XA:27",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 293 broken, XA:27 to Open button:11",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 294 broken, Open button:12 to XA:28",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 295 broken, XA:28 to A11:20",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 296 broken, A11:5 to K71:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 297 broken, K71:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 298 broken, A11:6 to K72:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 299 broken, K72:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
-"wire 300 broken, X24B:+ to K71:21",no,the hatch stays locked,when this part is used next
-"wire 301 broken, K71:22 to K72:21",no,the hatch stays locked,when this part is used next
-"wire 302 broken, K72:22 to A11:7",no,the hatch stays locked,when this part is used next
-"wire 303 broken, A11:9 to K73:A1",no,the hatch stays locked,when this part is used next
-"wire 304 broken, K73:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 305 broken, A11:10 to K74:A1",no,the hatch stays locked,when this part is used next
-"wire 306 broken, K74:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 307 broken, X24B:+ to K73:11",no,the hatch stays locked,when this part is used next
-"wire 308 broken, K73:12 to K74:11",no,the hatch stays locked,when this part is used next
-"wire 309 broken, K74:12 to A11:11",no,the hatch stays locked,when this part is used next
-"wire 310 broken, K72:22 to XA:29",no,the hatch stays locked,when this part is used next
-"wire 311 broken, XA:29 to Open button:13",no,the hatch stays locked,when this part is used next
-"wire 312 broken, Open button:14 to XA:30",no,the hatch stays locked,when this part is used next
-"wire 313 broken, XA:30 to K73:21",no,the hatch stays locked,when this part is used next
-"wire 314 broken, K73:24 to K74:21",no,the hatch stays locked,when this part is used next
-"wire 315 broken, K74:24 to XA:31",no,the hatch stays locked,when this part is used next
-"wire 316 broken, XA:31 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
-"wire 317 broken, Hatch lock:E2 to XA:32",no,the hatch stays locked,when this part is used next
-"wire 318 broken, XA:32 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 319 broken, A11:8 to K75:A1",no,,only by the yearly test of every contact
-"wire 320 broken, K75:A2 to X0C:0",no,,only by the yearly test of every contact
-"wire 321 broken, K74:12 to XA:33",no,,when this part is used next
-"wire 322 broken, XA:33 to Reset button:13",no,,when this part is used next
-"wire 323 broken, Reset button:14 to XA:34",no,,when this part is used next
-"wire 324 broken, XA:34 to A11:19",no,,when this part is used next
+"wire 282 broken, A11:13 to XA:23",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 283 broken, XA:23 to Hatch lock:door 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 284 broken, Hatch lock:door 2 to XA:24",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 285 broken, XA:24 to A11:17",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 286 broken, A11:14 to XA:25",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 287 broken, XA:25 to Hatch lock:bolt 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 288 broken, Hatch lock:bolt 2 to XA:26",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 289 broken, XA:26 to A11:18",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 290 broken, X24B:+ to XA:27",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 291 broken, XA:27 to Open button:11",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 292 broken, Open button:12 to XA:28",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 293 broken, XA:28 to A11:20",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 294 broken, A11:5 to K71:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 295 broken, K71:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 296 broken, A11:6 to K72:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 297 broken, K72:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 298 broken, X24B:+ to K71:21",no,the hatch stays locked,when this part is used next
+"wire 299 broken, K71:22 to K72:21",no,the hatch stays locked,when this part is used next
+"wire 300 broken, K72:22 to A11:7",no,the hatch stays locked,when this part is used next
+"wire 301 broken, A11:9 to K73:A1",no,the hatch stays locked,when this part is used next
+"wire 302 broken, K73:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 303 broken, A11:10 to K74:A1",no,the hatch stays locked,when this part is used next
+"wire 304 broken, K74:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 305 broken, X24B:+ to K73:11",no,the hatch stays locked,when this part is used next
+"wire 306 broken, K73:12 to K74:11",no,the hatch stays locked,when this part is used next
+"wire 307 broken, K74:12 to A11:11",no,the hatch stays locked,when this part is used next
+"wire 308 broken, K72:22 to XA:29",no,the hatch stays locked,when this part is used next
+"wire 309 broken, XA:29 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 310 broken, Open button:14 to XA:30",no,the hatch stays locked,when this part is used next
+"wire 311 broken, XA:30 to K73:21",no,the hatch stays locked,when this part is used next
+"wire 312 broken, K73:24 to K74:21",no,the hatch stays locked,when this part is used next
+"wire 313 broken, K74:24 to XA:31",no,the hatch stays locked,when this part is used next
+"wire 314 broken, XA:31 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 315 broken, Hatch lock:E2 to XA:32",no,the hatch stays locked,when this part is used next
+"wire 316 broken, XA:32 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 317 broken, A11:8 to K75:A1",no,,only by the yearly test of every contact
+"wire 318 broken, K75:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 319 broken, K74:12 to XA:33",no,,when this part is used next
+"wire 320 broken, XA:33 to Reset button:13",no,,when this part is used next
+"wire 321 broken, Reset button:14 to XA:34",no,,when this part is used next
+"wire 322 broken, XA:34 to A11:19",no,,when this part is used next
 "wire 75 broken, A10:15 to XA:7",no,Shutter switch alone stops the cell,when this part is used next
 "wire 76 broken, XA:7 to Axis lift door lock:door 1",no,Shutter switch alone stops the cell,when this part is used next
 "wire 77 broken, Axis lift door lock:door 2 to XA:8",no,Shutter switch alone stops the cell,when this part is used next

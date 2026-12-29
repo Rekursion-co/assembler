@@ -9,13 +9,13 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | | File | What it is for |
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 5 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 59 made parts, 103 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 48 sheets for 59 parts, equal parts share one (48 pages) |
-| 4 | [holes.csv](holes.csv) | The 282 holes and bores to make, and 77 that the bought parts must have |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 61 made parts, 104 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 50 sheets for 61 parts, equal parts share one (50 pages) |
+| 4 | [holes.csv](holes.csv) | The 296 holes and bores to make, and 77 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 5 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 35 seams with size, length, filler, order, and what is milled afterwards |
 | 5 | [inspection.csv](inspection.csv) | 26 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 154 steps to put 143 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 156 steps to put 145 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 

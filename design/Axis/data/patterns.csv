@@ -1,0 +1,4 @@
+part,id,kind,what,x,y,z,size,screw,dia,deep,thread_mm,head_dia,head_deep,nm,way,n,step,m,step2,families,shift,until
+Tray,P1,hole,"holes Ø6 H7, 5 deep, reamed, for the dowels of the nests. Each within 0.03 of its place",1393.5,115.0,2433.0,,,6,5,,,,,0 0 -1,15,0 45 0,3,90 0 0,2,45 0 0,
+Tray,P2,thread,"threads M4-6H right through, drill 3.3, for the screws of the nests",1438.5,115.0,2433.0,,M4,3.3,8,8,,,,0 0 -1,8,0 90 0,3,90 0 0,1,,
+Tray,P3,thread,"threads M4-6H right through, drill 3.3, for the screws of the nests",1393.5,160.0,2433.0,,M4,3.3,8,8,,,,0 0 -1,7,0 90 0,3,90 0 0,1,,

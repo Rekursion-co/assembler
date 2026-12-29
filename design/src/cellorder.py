@@ -17,6 +17,7 @@ import numpy as np
 import cellparts as cp
 
 KEY = {
+    2: (1.5, 50, 16),
     3: (2.5, 58, 20),
     4: (3, 66, 23),
     5: (4, 74, 29),
@@ -396,15 +397,18 @@ def adrift(G, of, J, met):
     """Groups that nothing holds any more once a part of their screws is off. Those that are screwed to each other stay together: a bench is their place."""
     out = []
     left = {id(g): g for g in G if id(g) not in met}
+    tie = C.defaultdict(list)
+    for j in J if left else ():
+        k = [id(of[i]) for i in j.parts]
+        for a in {*k}:
+            tie[a] += k
     while left:
         todo = [left.pop(next(iter(left)))]
         g = []
         while todo:
             a = todo.pop()
             g += a
-            for j in J:
-                if any(of[i] is a for i in j.parts):
-                    todo += [left.pop(id(of[i])) for i in j.parts if id(of[i]) in left]
+            todo += [left.pop(b) for b in tie[id(a)] if b in left]
         out.append(sorted(g))
     return out
 
@@ -490,19 +494,21 @@ def order(cell):
         off = [g for g in G[1:] if id(g) in met and id(g) not in stay] + adrift(G, of, live, met)
         # what goes in later comes off earlier
         early = [g for g in off if not any(b in g and a not in g and m >> a & 1 for a, b in after)]
+        bears = C.defaultdict(list)  # what heavy parts stand on a part without a screw
+        for j in live:
+            for i in j.parts if j.screw is None else ():
+                if i != GROUND:
+                    bears[i] += [
+                        q
+                        for q in j.parts
+                        if q not in (i, GROUND) and kg[q] >= 5 and abs(R.P[q].lo[2] - R.P[i].hi[2]) < 1.0
+                    ]
         for g in early or off:
             gm = sum(1 << i for i in g)
             rest = m & ~gm
             way = way_out(g, rest)
             # what carries another part comes off after it: nobody balances a bed on one foot out of nine
-            under = any(
-                abs(R.P[q].lo[2] - R.P[i].hi[2]) < 1.0
-                for j in live
-                for i in j.parts
-                if j.screw is None and i in g and i != GROUND
-                for q in j.parts
-                if q not in g and q != GROUND and kg[q] >= 5
-            )
+            under = any(q not in g for i in g for q in bears[i])
             score = (
                 under,
                 way is None and id(of[g[0]]) in met,

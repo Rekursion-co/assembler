@@ -166,18 +166,18 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 165,U3,ENC 3 B-,X motor encoder,B-,WE X motor,core 6,0.14,3.7,5,0.06,1.24,no,encoder of X motor
 166,U3,ENC 3 24 V,X home,1,W X home,core 1,0.34,3.7,24,0.02,0.04,no,X home
 167,X home,2,U3,ENC 3 home,W X home,core 2,0.34,3.7,24,0.02,0.04,no,X home
-168,U3,MOTOR 4 A+,Y motor,A+,WM Y motor,core 1,0.5,4.5,48,3.0,2.19,no,"motor cable of Y motor, screened"
-169,U3,MOTOR 4 A-,Y motor,A-,WM Y motor,core 2,0.5,4.5,48,3.0,2.19,no,"motor cable of Y motor, screened"
-170,U3,MOTOR 4 B+,Y motor,B+,WM Y motor,core 3,0.5,4.5,48,3.0,2.19,no,"motor cable of Y motor, screened"
-171,U3,MOTOR 4 B-,Y motor,B-,WM Y motor,core 4,0.5,4.5,48,3.0,2.19,no,"motor cable of Y motor, screened"
-172,U3,ENC 4 5 V,Y motor encoder,5 V,WE Y motor,core 1,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-173,U3,ENC 4 0 V,Y motor encoder,0 V,WE Y motor,core 2,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-174,U3,ENC 4 A+,Y motor encoder,A+,WE Y motor,core 3,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-175,U3,ENC 4 A-,Y motor encoder,A-,WE Y motor,core 4,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-176,U3,ENC 4 B+,Y motor encoder,B+,WE Y motor,core 5,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-177,U3,ENC 4 B-,Y motor encoder,B-,WE Y motor,core 6,0.14,4.5,5,0.06,1.5,no,encoder of Y motor
-178,U3,ENC 4 24 V,Y home,1,W Y home,core 1,0.34,4.5,24,0.02,0.04,no,Y home
-179,Y home,2,U3,ENC 4 home,W Y home,core 2,0.34,4.5,24,0.02,0.04,no,Y home
+168,U3,MOTOR 4 A+,Y motor,A+,WM Y motor,core 1,0.5,4.6,48,3.0,2.24,no,"motor cable of Y motor, screened"
+169,U3,MOTOR 4 A-,Y motor,A-,WM Y motor,core 2,0.5,4.6,48,3.0,2.24,no,"motor cable of Y motor, screened"
+170,U3,MOTOR 4 B+,Y motor,B+,WM Y motor,core 3,0.5,4.6,48,3.0,2.24,no,"motor cable of Y motor, screened"
+171,U3,MOTOR 4 B-,Y motor,B-,WM Y motor,core 4,0.5,4.6,48,3.0,2.24,no,"motor cable of Y motor, screened"
+172,U3,ENC 4 5 V,Y motor encoder,5 V,WE Y motor,core 1,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+173,U3,ENC 4 0 V,Y motor encoder,0 V,WE Y motor,core 2,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+174,U3,ENC 4 A+,Y motor encoder,A+,WE Y motor,core 3,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+175,U3,ENC 4 A-,Y motor encoder,A-,WE Y motor,core 4,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+176,U3,ENC 4 B+,Y motor encoder,B+,WE Y motor,core 5,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+177,U3,ENC 4 B-,Y motor encoder,B-,WE Y motor,core 6,0.14,4.6,5,0.06,1.54,no,encoder of Y motor
+178,U3,ENC 4 24 V,Y home,1,W Y home,core 1,0.34,4.6,24,0.02,0.04,no,Y home
+179,Y home,2,U3,ENC 4 home,W Y home,core 2,0.34,4.6,24,0.02,0.04,no,Y home
 180,U3,MOTOR 1 A+,Upright lift motor,A+,WM Upright lift motor,core 1,0.5,5.0,48,1.4,1.14,no,"motor cable of Upright lift motor, screened"
 181,U3,MOTOR 1 A-,Upright lift motor,A-,WM Upright lift motor,core 2,0.5,5.0,48,1.4,1.14,no,"motor cable of Upright lift motor, screened"
 182,U3,MOTOR 1 B+,Upright lift motor,B+,WM Upright lift motor,core 3,0.5,5.0,48,1.4,1.14,no,"motor cable of Upright lift motor, screened"
@@ -213,123 +213,121 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 212,M3,-,X0C,4.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M3
 213,M2,A,M3,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 7, address 3"
 214,M2,B,M3,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 7, address 3"
-215,F1,2,Xmodules,1.1,W Xmodules,core 1,0.75,4.2,24,0.65,0.59,no,24 V for modules
-216,X0C,5.1,X0,1.1,W Xmodules,core 2,0.75,4.2,24,0.65,0.59,no,zero for modules
-217,Xmodules,1.2,M4,X1.1 +24V,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M4
-218,M4,X1.2 0,X0,1.2,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M4
-219,M3,A,M4,X2.1 A,W bus,core 1,0.25,4.2,5,0.0,,no,"RS485 line 7, address 4"
-220,XB,1.2,M4,X2.2 B,cabinet,brown,0.25,0.5,5,0.0,,no,"RS485 line 7, address 4"
-221,M3,B,XB,1.1,W bus,core 2,0.25,4.2,5,0.0,,no,"RS485 line 7, address 4"
-222,XmodulesC,3.1,M6,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M6
-223,M6,-,X0C,5.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M6
-224,M4,X3.1 A,M6,A,W bus,core 3,0.25,4.2,5,0.0,,no,"RS485 line 7, address 6"
-225,XB,2.1,M6,B,W bus,core 4,0.25,4.2,5,0.0,,no,"RS485 line 7, address 6"
-226,M1,1E+,Upright torque ring,E+,W Upright torque ring,core 1,0.25,4.7,5,0.02,0.29,no,Nm
-227,M1,1E-,Upright torque ring,E-,W Upright torque ring,core 2,0.25,4.7,5,0.02,0.29,no,Nm
-228,M1,1S+,Upright torque ring,S+,W Upright torque ring,core 3,0.25,4.7,5,0.02,0.29,no,Nm
-229,M1,1S-,Upright torque ring,S-,W Upright torque ring,core 4,0.25,4.7,5,0.02,0.29,no,Nm
-230,M1,2E+,Side torque ring,E+,W Side torque ring,core 1,0.25,4.7,5,0.02,0.29,no,Nm
-231,M1,2E-,Side torque ring,E-,W Side torque ring,core 2,0.25,4.7,5,0.02,0.29,no,Nm
-232,M1,2S+,Side torque ring,S+,W Side torque ring,core 3,0.25,4.7,5,0.02,0.29,no,Nm
-233,M1,2S-,Side torque ring,S-,W Side torque ring,core 4,0.25,4.7,5,0.02,0.29,no,Nm
-234,Probe actuator,place in,X1C,1,W Probe actuator,core 1,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-235,X1C,1,M2,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-236,M2,AGND,XAGNDC,1.1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,zero of the analog outputs
-237,Probe actuator,signal zero,XAGNDC,1.2,W Probe actuator,core 2,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-238,Probe actuator,place out,X1C,2,W Probe actuator,core 3,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-239,X1C,2,M3,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-240,M4,1 X9.1 E+,Probe body,supply,W Probe body,core 1,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-241,M4,1 X9.2 E-,Probe body,return,W Probe body,core 2,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-242,M4,1 X9.3 S+,Probe body,arm 1,W Probe body,core 3,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-243,M4,1 X10.1 S-,Probe body,arm 2,W Probe body,core 4,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-244,M4,1 X11.3 S+,Probe body,arm 3,W Probe body,core 5,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-245,M4,1 X12.1 S-,Probe body,pair at rest,W Probe body,core 6,0.14,1.1,3.3,0.02,0.19,no,"three directions, um"
-246,PC5,USB 2,Camera,USB,W Camera,core 1,cable,4.8,5,0.0,,no,picture
-247,Hook actuator,place in,X1C,3,W Hook actuator,core 1,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
-248,X1C,3,M2,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-249,Hook actuator,signal zero,XAGNDC,2.1,W Hook actuator,core 2,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
-250,Hook actuator,place out,X1C,4,W Hook actuator,core 3,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
-251,X1C,4,M3,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-252,F1,3,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.3,0.05,no,24 V for outputs
-253,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,3.4,24,0.2,0.22,no,"red, stopped by a fault"
-254,Stack light,red,M6,9,W Stack light,core 2,0.5,3.4,24,0.2,0.22,no,"red, stopped by a fault"
-255,Stack light,yellow,M6,10,W Stack light,core 3,0.5,3.4,24,0.2,0.22,no,"yellow, wants a person"
-256,Stack light,green,M6,11,W Stack light,core 4,0.5,3.4,24,0.2,0.22,no,"green, works"
-257,F1,4,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.44,0.08,no,24 V for sensors
-258,XsensorsC,1.2,K75,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
-259,K75,14,M6,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
-260,XsensorsC,2.1,K71,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-261,K71,14,K72,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-262,K72,14,M6,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-263,XsensorsC,2.2,Tray sensor 1,1,W Tray sensor 1,core 1,0.34,4.6,24,0.02,0.04,no,1 while a tray lies against the stop of the first place
-264,Tray sensor 1,2,X1C,5,W Tray sensor 1,core 2,0.34,4.6,24,0.02,0.04,no,1 while a tray lies against the stop of the first place
-265,X1C,5,M6,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while a tray lies against the stop of the first place
-266,XsensorsC,3.1,Tray sensor 2,1,W Tray sensor 2,core 1,0.34,4.3,24,0.02,0.04,no,1 while a tray lies against the stop of the second place
-267,Tray sensor 2,2,X1C,6,W Tray sensor 2,core 2,0.34,4.3,24,0.02,0.04,no,1 while a tray lies against the stop of the second place
-268,X1C,6,M6,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while a tray lies against the stop of the second place
-269,XsensorsC,3.2,Shutter shut switch,1,W Shutter shut switch,core 1,0.34,4.1,24,0.02,0.04,no,1 while the shutter is shut
-270,Shutter shut switch,2,X1C,7,W Shutter shut switch,core 2,0.34,4.1,24,0.02,0.04,no,1 while the shutter is shut
-271,X1C,7,M6,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the shutter is shut
-272,XsensorsC,4.1,Shutter open switch,1,W Shutter open switch,core 1,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
-273,Shutter open switch,2,X1C,8,W Shutter open switch,core 2,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
-274,X1C,8,M6,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the shutter is wide open
-275,F2,2,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.65,0.11,no,24 V for valves
-276,XvalvesC,1.2,12 V converter,in +,cabinet,blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
-277,12 V converter,in -,X0C,6.1,cabinet,white-blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
-278,12 V converter,out +,X12C,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
-279,X12C,1.2,Probe actuator,+,W Probe actuator,core 4,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
-280,12 V converter,out -,X12ZC,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
-281,X12ZC,1.2,Probe actuator,-,W Probe actuator,core 5,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
-282,X12C,2.1,Hook actuator,+,W Hook actuator,core 4,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
-283,X12ZC,2.1,Hook actuator,-,W Hook actuator,core 5,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
-284,A11,13,XA,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-285,XA,23,Hatch lock,door 1,WB Hatch lock,core 1,0.5,3.4,24,0.12,0.14,yes,"Hatch lock, channel 1"
-286,Hatch lock,door 2,XA,24,WB Hatch lock,core 2,0.5,3.4,24,0.12,0.14,yes,"Hatch lock, channel 1"
-287,XA,24,A11,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-288,A11,14,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-289,XA,25,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,3.4,24,0.12,0.14,yes,"Hatch lock, channel 2"
-290,Hatch lock,bolt 2,XA,26,WB Hatch lock,core 4,0.5,3.4,24,0.12,0.14,yes,"Hatch lock, channel 2"
-291,XA,26,A11,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-292,X24B,+,XA,27,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-293,XA,27,Open button,11,WO Open button,core 1,0.5,3.4,24,0.12,0.14,yes,open button not pressed
-294,Open button,12,XA,28,WO Open button,core 2,0.5,3.4,24,0.12,0.14,yes,open button not pressed
-295,XA,28,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-296,A11,5,K71,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K71
-297,K71,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K71
-298,A11,6,K72,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K72
-299,K72,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K72
-300,X24B,+,K71,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-301,K71,22,K72,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-302,K72,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-303,A11,9,K73,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K73
-304,K73,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K73
-305,A11,10,K74,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K74
-306,K74,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K74
-307,X24B,+,K73,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-308,K73,12,K74,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-309,K74,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-310,K72,22,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-311,XA,29,Open button,13,WO Open button,core 3,0.5,3.4,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-312,Open button,14,XA,30,WO Open button,core 4,0.5,3.4,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-313,XA,30,K73,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-314,K73,24,K74,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-315,K74,24,XA,31,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-316,XA,31,Hatch lock,E1,WY Hatch lock,core 1,0.5,3.4,24,0.12,0.14,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
-317,Hatch lock,E2,XA,32,WB Hatch lock,core 5,0.5,3.4,24,0.12,0.14,yes,"solenoid of Hatch lock, zero"
-318,XA,32,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
-319,A11,8,K75,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-320,K75,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-321,K74,12,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-322,XA,33,Reset button,13,WR,core 1,0.5,3.4,24,0.12,0.14,yes,reset
-323,Reset button,14,XA,34,WR,core 2,0.5,3.4,24,0.12,0.14,yes,reset
-324,XA,34,A11,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-325,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,2.3,0,0.0,,no,earth
-326,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.1,0,0.0,,no,earth
-327,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.4,0,0.0,,no,earth
-328,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.4,0,0.0,,no,earth
-329,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,1.6,0,0.0,,no,earth
-330,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,1.6,0,0.0,,no,earth
-331,PE,main,PEC,main 7,WPE cell,green-yellow,10,4.2,0,0.0,,no,earth of the cell
-332,PC5,LAN 2,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
-333,U1,OUT,U2,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
-334,U2,OUT,U3,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
+215,XmodulesC,3.1,M4,X1.1 +24V,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M4
+216,M4,X1.2 0,X0C,5.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M4
+217,M3,A,M4,X2.1 A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 7, address 4"
+218,XBC,1.2,M4,X2.2 B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 7, address 4"
+219,M3,B,XBC,1.1,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 7, address 4"
+220,XmodulesC,3.2,M6,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M6
+221,M6,-,X0C,5.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M6
+222,M4,X3.1 A,M6,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 7, address 6"
+223,XBC,2.1,M6,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 7, address 6"
+224,M1,1E+,Upright torque ring,E+,W Upright torque ring,core 1,0.25,4.7,5,0.02,0.29,no,Nm
+225,M1,1E-,Upright torque ring,E-,W Upright torque ring,core 2,0.25,4.7,5,0.02,0.29,no,Nm
+226,M1,1S+,Upright torque ring,S+,W Upright torque ring,core 3,0.25,4.7,5,0.02,0.29,no,Nm
+227,M1,1S-,Upright torque ring,S-,W Upright torque ring,core 4,0.25,4.7,5,0.02,0.29,no,Nm
+228,M1,2E+,Side torque ring,E+,W Side torque ring,core 1,0.25,4.7,5,0.02,0.29,no,Nm
+229,M1,2E-,Side torque ring,E-,W Side torque ring,core 2,0.25,4.7,5,0.02,0.29,no,Nm
+230,M1,2S+,Side torque ring,S+,W Side torque ring,core 3,0.25,4.7,5,0.02,0.29,no,Nm
+231,M1,2S-,Side torque ring,S-,W Side torque ring,core 4,0.25,4.7,5,0.02,0.29,no,Nm
+232,Probe actuator,place in,X1C,1,W Probe actuator,core 1,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+233,X1C,1,M2,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+234,M2,AGND,XAGNDC,1.1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,zero of the analog outputs
+235,Probe actuator,signal zero,XAGNDC,1.2,W Probe actuator,core 2,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+236,Probe actuator,place out,X1C,2,W Probe actuator,core 3,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+237,X1C,2,M3,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+238,M4,1 X9.1 E+,Probe body,supply,W Probe body,core 1,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+239,M4,1 X9.2 E-,Probe body,return,W Probe body,core 2,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+240,M4,1 X9.3 S+,Probe body,arm 1,W Probe body,core 3,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+241,M4,1 X10.1 S-,Probe body,arm 2,W Probe body,core 4,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+242,M4,1 X11.3 S+,Probe body,arm 3,W Probe body,core 5,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+243,M4,1 X12.1 S-,Probe body,pair at rest,W Probe body,core 6,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
+244,PC5,USB 2,Camera,USB,W Camera,core 1,cable,4.9,5,0.0,,no,picture
+245,Hook actuator,place in,X1C,3,W Hook actuator,core 1,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
+246,X1C,3,M2,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+247,Hook actuator,signal zero,XAGNDC,2.1,W Hook actuator,core 2,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
+248,Hook actuator,place out,X1C,4,W Hook actuator,core 3,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
+249,X1C,4,M3,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+250,F1,3,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.3,0.05,no,24 V for outputs
+251,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.5,24,0.2,0.29,no,"red, stopped by a fault"
+252,Stack light,red,M6,9,W Stack light,core 2,0.5,4.5,24,0.2,0.29,no,"red, stopped by a fault"
+253,Stack light,yellow,M6,10,W Stack light,core 3,0.5,4.5,24,0.2,0.29,no,"yellow, wants a person"
+254,Stack light,green,M6,11,W Stack light,core 4,0.5,4.5,24,0.2,0.29,no,"green, works"
+255,F1,4,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.42,0.07,no,24 V for sensors
+256,XsensorsC,1.2,K75,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+257,K75,14,M6,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+258,XsensorsC,2.1,K71,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+259,K71,14,K72,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+260,K72,14,M6,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+261,XsensorsC,2.2,Tray sensor 1,1,W Tray sensor 1,core 1,0.34,4.6,24,0.02,0.04,no,1 while a tray lies against the stop of the first place
+262,Tray sensor 1,2,X1C,5,W Tray sensor 1,core 2,0.34,4.6,24,0.02,0.04,no,1 while a tray lies against the stop of the first place
+263,X1C,5,M6,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while a tray lies against the stop of the first place
+264,XsensorsC,3.1,Tray sensor 2,1,W Tray sensor 2,core 1,0.34,4.3,24,0.02,0.04,no,1 while a tray lies against the stop of the second place
+265,Tray sensor 2,2,X1C,6,W Tray sensor 2,core 2,0.34,4.3,24,0.02,0.04,no,1 while a tray lies against the stop of the second place
+266,X1C,6,M6,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while a tray lies against the stop of the second place
+267,XsensorsC,3.2,Shutter shut switch,1,W Shutter shut switch,core 1,0.34,4.1,24,0.02,0.04,no,1 while the shutter is shut
+268,Shutter shut switch,2,X1C,7,W Shutter shut switch,core 2,0.34,4.1,24,0.02,0.04,no,1 while the shutter is shut
+269,X1C,7,M6,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the shutter is shut
+270,XsensorsC,4.1,Shutter open switch,1,W Shutter open switch,core 1,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
+271,Shutter open switch,2,X1C,8,W Shutter open switch,core 2,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
+272,X1C,8,M6,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the shutter is wide open
+273,F2,2,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.65,0.11,no,24 V for valves
+274,XvalvesC,1.2,12 V converter,in +,cabinet,blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
+275,12 V converter,in -,X0C,6.1,cabinet,white-blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
+276,12 V converter,out +,X12C,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
+277,X12C,1.2,Probe actuator,+,W Probe actuator,core 4,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
+278,12 V converter,out -,X12ZC,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
+279,X12ZC,1.2,Probe actuator,-,W Probe actuator,core 5,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
+280,X12C,2.1,Hook actuator,+,W Hook actuator,core 4,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
+281,X12ZC,2.1,Hook actuator,-,W Hook actuator,core 5,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
+282,A11,13,XA,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+283,XA,23,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 1"
+284,Hatch lock,door 2,XA,24,WB Hatch lock,core 2,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 1"
+285,XA,24,A11,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+286,A11,14,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+287,XA,25,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 2"
+288,Hatch lock,bolt 2,XA,26,WB Hatch lock,core 4,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 2"
+289,XA,26,A11,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+290,X24B,+,XA,27,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+291,XA,27,Open button,11,WO Open button,core 1,0.5,4.5,24,0.12,0.18,yes,open button not pressed
+292,Open button,12,XA,28,WO Open button,core 2,0.5,4.5,24,0.12,0.18,yes,open button not pressed
+293,XA,28,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+294,A11,5,K71,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K71
+295,K71,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K71
+296,A11,6,K72,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K72
+297,K72,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K72
+298,X24B,+,K71,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+299,K71,22,K72,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+300,K72,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+301,A11,9,K73,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K73
+302,K73,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K73
+303,A11,10,K74,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K74
+304,K74,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K74
+305,X24B,+,K73,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+306,K73,12,K74,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+307,K74,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+308,K72,22,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+309,XA,29,Open button,13,WO Open button,core 3,0.5,4.5,24,0.12,0.18,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+310,Open button,14,XA,30,WO Open button,core 4,0.5,4.5,24,0.12,0.18,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+311,XA,30,K73,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+312,K73,24,K74,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+313,K74,24,XA,31,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+314,XA,31,Hatch lock,E1,WY Hatch lock,core 1,0.5,4.5,24,0.12,0.18,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
+315,Hatch lock,E2,XA,32,WB Hatch lock,core 5,0.5,4.5,24,0.12,0.18,yes,"solenoid of Hatch lock, zero"
+316,XA,32,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
+317,A11,8,K75,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+318,K75,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+319,K74,12,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+320,XA,33,Reset button,13,WR,core 1,0.5,4.5,24,0.12,0.18,yes,reset
+321,Reset button,14,XA,34,WR,core 2,0.5,4.5,24,0.12,0.18,yes,reset
+322,XA,34,A11,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+323,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,4.2,0,0.0,,no,earth
+324,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,3.6,0,0.0,,no,earth
+325,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,5.0,0,0.0,,no,earth
+326,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,4.1,0,0.0,,no,earth
+327,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,5.2,0,0.0,,no,earth
+328,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,3.6,0,0.0,,no,earth
+329,PE,main,PEC,main 7,cabinet,green-yellow,10,0.8,0,0.0,,no,earth of the cell
+330,PC5,LAN 2,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
+331,U1,OUT,U2,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
+332,U2,OUT,U3,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive

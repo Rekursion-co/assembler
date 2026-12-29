@@ -297,7 +297,7 @@ mod spring {
     pub const DRIVE_JAW: f64 = 5e6;
     pub const TRAY: f64 = 3e6; // tray between the guide and its leaf spring
     pub const NEST: f64 = 3e6; // plastic nest screwed to the tray
-    pub const FOOT: f64 = 1.5e6;
+    pub const FOOT: f64 = 0.14e6; // rubber buffer 30 x 20 mm of 55 Shore: 3 MPa, a little stiffer because it is flat. Sideways a quarter
 }
 
 /// Stand, portal, carriage and gripper on one side, table, tray and nest on the other. Both ends stand at the same point of a rail.
@@ -353,7 +353,7 @@ fn frame(c: &Cell, soft: f64) -> Frame {
     for i in 0..4 {
         let (side, end) = (i / 2, if i % 2 == 0 { 1 } else { 4 });
         g.tag = "feet";
-        g.spring(None, foot[i], g.at[foot[i]], k(spring::FOOT * 0.3, spring::FOOT * 0.3, spring::FOOT));
+        g.spring(None, foot[i], g.at[foot[i]], k(spring::FOOT * 0.25, spring::FOOT * 0.25, spring::FOOT));
         g.tag = "legs";
         g.beam(foot[i], knee[i], &leg, ux);
         g.beam(knee[i], bed[side][end], &leg, ux);

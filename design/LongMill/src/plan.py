@@ -71,7 +71,8 @@ def why_not(r):
 def pallets(small):
     """Small blanks on pallets of the mill cell, by its own planner. Each pallet comes on the bed like one blank."""
     out = []
-    for i, p in enumerate(cell.pack(small), 1):
+    discs = {m: cell.fillings([s['cut'] for s in small if s['metal'] == m]) for m in {s['metal'] for s in small}}
+    for i, p in enumerate(cell.pack(small, discs), 1):
         sides = []
         for row in p['rows']:
             for q in row['sides']:

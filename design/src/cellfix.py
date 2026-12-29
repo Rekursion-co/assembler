@@ -41,11 +41,11 @@ HOLE = {
 
 
 HOLDS = {  # what has to stand in the words of a fixing without a screw
-    'thread': r'thread (M\d|G\d|NPT)',
+    'thread': r'thread (M\d|G\d|NPT)|its thread',  # inputs/cell_sizes.csv has the size of a turned end
     'glue': r'glue|epoxy|retaining compound|silicone',
     'pin': r'pins? Ø?\d|Ø\d.*pin',
     'key': r'key \d+ x \d',
-    'fit': r'[HNG]\d/h\d|Ø\d[\d.]* in|play',
+    'fit': r'[HNG]\d/h\d|Ø\d[\d.]* in|play|slides in its bore',  # the sheet of the bore has its limits
     'clip': r'(clip|ring|wire|washer).*\d|\d.*(clip|ring|wire|washer)',
     'weight': r'weight|\bN\b',
     'magnet': r'magnets? .*\d|\d.*magnet',

@@ -50,7 +50,7 @@ no,name,group,make,material,size,kg,usd,note
 49,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,9,
 50,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,9,
 51,Axis lift bearing ring,base,buy,retaining ring 28,29.2x29.2x1.2,0.002,0.1,
-52,Axis lift screw,base,turn,S275,16x16x2201,3.4428,10.02,M12 x 1 at its upper end
+52,Axis lift screw,base,turn,S275,16x16x2211,3.4468,10.02,"M12 x 1 at its upper end, above it a hexagon for a socket: with it a person brings a stuck tray down"
 53,Axis lift screw nut,base,buy,nut M12 x 1,21x21x7,0.012,1.2,
 54,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,42.4,
 55,Axis lift coupling,base,buy,coupling,25x25x26,0.05,2.286,
@@ -77,68 +77,70 @@ no,name,group,make,material,size,kg,usd,note
 76,Axis lift wall out,base,sheet,plywood,599x9x2517,8.3679,,a wide washer M6 under every head
 77,Axis lift wall left,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
 78,Axis lift wall right,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
-79,Axis lift roof,base,sheet,plywood,599x750x9,2.6085,,a wide washer M6 under every head
-80,Axis lift wall nut,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-81,Axis lift wall nut 2,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-82,Axis lift wall nut 3,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-83,Axis lift wall nut 4,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-84,Axis lift wall nut 5,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-85,Axis lift wall nut 6,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-86,Axis lift wall nut 7,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-87,Axis lift wall nut 8,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-88,Axis lift wall nut 9,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-89,Axis lift wall nut 10,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-90,Axis lift wall nut 11,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-91,Axis lift wall nut 12,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-92,Axis lift wall nut 13,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-93,Axis lift wall nut 14,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-94,Axis lift wall nut 15,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-95,Axis lift wall nut 16,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-96,Axis lift wall nut 17,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-97,Axis lift wall nut 18,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-98,Axis lift wall nut 19,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-99,Axis lift wall nut 20,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-100,Axis lift wall nut 21,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-101,Axis lift wall nut 22,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-102,Axis lift wall nut 23,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-103,Axis lift wall nut 24,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-104,Axis lift wall nut 25,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-105,Axis lift wall nut 26,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-106,Axis lift wall nut 27,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-107,Axis lift wall nut 28,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-108,Axis lift wall nut 29,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-109,Axis lift wall nut 30,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-110,Axis lift wall nut 31,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-111,Axis lift wall nut 32,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-112,Axis lift wall nut 33,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-113,Axis lift wall nut 34,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
-114,Axis lift wall nut 35,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-115,Axis lift wall nut 36,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
-116,Axis lift wall nut 37,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-117,Axis lift wall nut 38,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-118,Axis lift wall nut 39,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-119,Axis lift wall nut 40,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-120,Axis lift wall nut 41,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-121,Axis lift wall foot,base,sheet,S275,581x1.5x60,0.4105,,
-122,Axis lift foot rivets,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
-123,Axis lift foot rivets 2,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
-124,Axis lift wall in,base,sheet,S275,581x1.5x355,1.9416,,
-125,Axis lift wall rivets,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
-126,Axis lift wall rivets 2,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
-127,Axis lift mouth,base,sheet,S275,350x120x228,0.7748,,
-128,Axis lift mouth rivets,base,buy,blind rivet 3.2x6,276.4x6.5x6.4,0.0032,0.12,4 pieces
-129,Axis lift mouth rivets 2,base,buy,blind rivet 3.2x6,6.4x6.5x106.4,0.0024,0.09,3 pieces
-130,Axis lift mouth lid,base,sheet,S275,334x168x59,0.673,,
-131,Axis lift lid rivets,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
-132,Axis lift lid rivets 2,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
-133,Axis lift door,Axis lift door,sheet,polycarbonate,366x6x208,0.5481,,
-134,Axis lift hinge bar,base,bar,EN AW-6082,10x8x120,0.0259,,
-135,Axis lift hinge plate,Axis lift door,bar,EN AW-6082,10x8x120,0.0259,,
-136,Axis lift door hinge,base,buy,hatch hinge,10.3x2x120,0.05,16.95,
-137,Axis lift door hinge leaf,Axis lift door,buy,S275,9.8x2x120,0.02,,the other leaf of the same hinge
-138,Axis lift door lock,base,buy,guard lock body,44x42x192,0.484,161.09,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-139,Axis lift door lock plate,base,mill,S275,17x42x160,0.482,,one piece or welded from three
-140,Axis lift door handle,Axis lift door,mill,EN AW-6082,40x30x20,0.0646,,
-141,Axis lift door lock key,Axis lift door,buy,radius actuator,40x49.4x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-142,Axis lift door lock key pin,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-143,Axis lift door lock key pin 2,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+79,Axis lift roof,base,sheet,plywood,599x750x9,2.6043,,a wide washer M6 under every head
+80,Axis lift plug plate,base,bar,EN AW-6082,50x84x10,0.0943,,
+81,Axis lift roof plug,base,print,PETG,40x60x11,0.0141,,comes out when the screw has to be turned by hand
+82,Axis lift wall nut,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+83,Axis lift wall nut 2,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+84,Axis lift wall nut 3,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+85,Axis lift wall nut 4,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+86,Axis lift wall nut 5,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+87,Axis lift wall nut 6,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+88,Axis lift wall nut 7,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+89,Axis lift wall nut 8,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+90,Axis lift wall nut 9,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+91,Axis lift wall nut 10,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+92,Axis lift wall nut 11,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+93,Axis lift wall nut 12,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+94,Axis lift wall nut 13,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+95,Axis lift wall nut 14,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+96,Axis lift wall nut 15,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+97,Axis lift wall nut 16,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+98,Axis lift wall nut 17,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+99,Axis lift wall nut 18,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+100,Axis lift wall nut 19,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+101,Axis lift wall nut 20,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+102,Axis lift wall nut 21,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+103,Axis lift wall nut 22,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+104,Axis lift wall nut 23,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+105,Axis lift wall nut 24,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+106,Axis lift wall nut 25,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+107,Axis lift wall nut 26,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+108,Axis lift wall nut 27,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+109,Axis lift wall nut 28,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+110,Axis lift wall nut 29,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+111,Axis lift wall nut 30,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+112,Axis lift wall nut 31,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+113,Axis lift wall nut 32,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+114,Axis lift wall nut 33,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+115,Axis lift wall nut 34,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+116,Axis lift wall nut 35,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+117,Axis lift wall nut 36,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+118,Axis lift wall nut 37,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+119,Axis lift wall nut 38,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+120,Axis lift wall nut 39,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+121,Axis lift wall nut 40,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+122,Axis lift wall nut 41,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+123,Axis lift wall foot,base,sheet,S275,581x1.5x60,0.4105,,
+124,Axis lift foot rivets,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+125,Axis lift foot rivets 2,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+126,Axis lift wall in,base,sheet,S275,581x1.5x355,1.9416,,
+127,Axis lift wall rivets,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+128,Axis lift wall rivets 2,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+129,Axis lift mouth,base,sheet,S275,350x120x228,0.7748,,
+130,Axis lift mouth rivets,base,buy,blind rivet 3.2x6,276.4x6.5x6.4,0.0032,0.12,4 pieces
+131,Axis lift mouth rivets 2,base,buy,blind rivet 3.2x6,6.4x6.5x106.4,0.0024,0.09,3 pieces
+132,Axis lift mouth lid,base,sheet,S275,334x168x59,0.673,,
+133,Axis lift lid rivets,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+134,Axis lift lid rivets 2,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+135,Axis lift door,Axis lift door,sheet,polycarbonate,366x6x208,0.5481,,
+136,Axis lift hinge bar,base,bar,EN AW-6082,10x8x120,0.0259,,
+137,Axis lift hinge plate,Axis lift door,bar,EN AW-6082,10x8x120,0.0259,,
+138,Axis lift door hinge,base,buy,hatch hinge,10.3x2x120,0.05,16.95,
+139,Axis lift door hinge leaf,Axis lift door,buy,S275,9.8x2x120,0.02,,the other leaf of the same hinge
+140,Axis lift door lock,base,buy,guard lock body,44x42x192,0.484,161.09,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+141,Axis lift door lock plate,base,mill,S275,17x42x160,0.482,,one piece or welded from three
+142,Axis lift door handle,Axis lift door,mill,EN AW-6082,40x30x20,0.0646,,
+143,Axis lift door lock key,Axis lift door,buy,radius actuator,40x49.4x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+144,Axis lift door lock key pin,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+145,Axis lift door lock key pin 2,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,

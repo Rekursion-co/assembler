@@ -11,10 +11,10 @@ table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
 script,src/cellsheets.py,c132dbd92d81fdaa6de9780eb148caa5
 script,src/cellparts.py,2f9e742336934316d182c0a52c6c6f0e
-script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
+script,src/cellfix.py,6ad39faa66447c8dc5e12aaad795fed0
 script,src/cellfold.py,0fadbec997fc06a090fa6f81b153a415
 script,src/cellmakers.py,ed72fff40864405f8137f459bc554f7b
-script,src/cellorder.py,7b606c191982cb4f6e142609e39cf32b
+script,src/cellorder.py,fd0c9a9ff7f9e633fe007463aba71dd2
 script,src/cellpattern.py,b961da9a887c24a6cf42cf17088cf9b3
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216

@@ -25,35 +25,32 @@ W Tray home 2,U2,Tray home 2,3,0.34,4.3,,Tray home 2
 WM X motor,U3,X motor,4,0.5,3.7,"yes, on earth at the drive","motor cable of X motor, screened"
 WE X motor,U3,X motor encoder,6,0.14,3.7,"yes, on earth at the drive",encoder of X motor
 W X home,U3,X home,2,0.34,3.7,,X home
-WM Y motor,U3,Y motor,4,0.5,4.5,"yes, on earth at the drive","motor cable of Y motor, screened"
-WE Y motor,U3,Y motor encoder,6,0.14,4.5,"yes, on earth at the drive",encoder of Y motor
-W Y home,U3,Y home,2,0.34,4.5,,Y home
+WM Y motor,U3,Y motor,4,0.5,4.6,"yes, on earth at the drive","motor cable of Y motor, screened"
+WE Y motor,U3,Y motor encoder,6,0.14,4.6,"yes, on earth at the drive",encoder of Y motor
+W Y home,U3,Y home,2,0.34,4.6,,Y home
 WM Upright lift motor,U3,Upright lift motor,4,0.5,5.0,"yes, on earth at the drive","motor cable of Upright lift motor, screened"
 WE Upright lift motor,U3,Upright lift motor encoder,6,0.14,5.0,"yes, on earth at the drive",encoder of Upright lift motor
 W Upright home,U3,Upright home,2,0.34,5.0,,Upright home
 WM Upright motor,U3,Upright motor,4,0.5,5.0,"yes, on earth at the drive","motor cable of Upright motor, screened"
 WE Upright motor,U3,Upright motor encoder,6,0.14,5.0,"yes, on earth at the drive",encoder of Upright motor
-W Xmodules,F1,Xmodules,2,0.75,4.2,,24 V for modules
-W bus,M3,M4,4,0.25,4.2,"yes, on earth at the drive","RS485 line 7, address 4"
 W Upright torque ring,M1,Upright torque ring,4,0.25,4.7,"yes, on earth at the module only: a bridge gives some millivolts",Nm
 W Side torque ring,M1,Side torque ring,4,0.25,4.7,"yes, on earth at the module only: a bridge gives some millivolts",Nm
 W Probe actuator,Probe actuator,X1C,5,0.5,4.7,,"place, 4 to 20 mA"
-W Probe body,M4,Probe body,6,0.14,1.1,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
-W Camera,PC5,Camera,1,cable,4.8,,picture
+W Probe body,M4,Probe body,6,0.14,4.5,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
+W Camera,PC5,Camera,1,cable,4.9,,picture
 W Hook actuator,Hook actuator,X1C,5,0.5,4.8,,"place, 4 to 20 mA"
-W Stack light,XoutputsC,Stack light,4,0.5,3.4,,"red, stopped by a fault"
+W Stack light,XoutputsC,Stack light,4,0.5,4.5,,"red, stopped by a fault"
 W Tray sensor 1,XsensorsC,Tray sensor 1,2,0.34,4.6,,1 while a tray lies against the stop of the first place
 W Tray sensor 2,XsensorsC,Tray sensor 2,2,0.34,4.3,,1 while a tray lies against the stop of the second place
 W Shutter shut switch,XsensorsC,Shutter shut switch,2,0.34,4.1,,1 while the shutter is shut
 W Shutter open switch,XsensorsC,Shutter open switch,2,0.34,3.4,,1 while the shutter is wide open
-WB Hatch lock,XA,Hatch lock,5,0.5,3.4,,"Hatch lock, channel 1"
-WO Open button,XA,Open button,4,0.5,3.4,,open button not pressed
-WY Hatch lock,XA,Hatch lock,1,0.5,3.4,"yes, and it is on earth in the axis cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch lock, alone in a cable with earthed screen"
-WR,XA,Reset button,2,0.5,3.4,,reset
-WPE cell frame,cell frame,PE,1,6,2.3,,earth
-WPE cell frame 2,cell frame 2,PE,1,6,2.1,,earth
-WPE Housing back,Housing back,PE,1,6,1.4,,earth
-WPE Housing front,Housing front,PE,1,6,1.4,,earth
-WPE Housing left,Housing left,PE,1,6,1.6,,earth
-WPE Housing right,Housing right,PE,1,6,1.6,,earth
-WPE cell,PE,PEC,1,10,4.2,,earth of the cell
+WB Hatch lock,XA,Hatch lock,5,0.5,4.5,,"Hatch lock, channel 1"
+WO Open button,XA,Open button,4,0.5,4.5,,open button not pressed
+WY Hatch lock,XA,Hatch lock,1,0.5,4.5,"yes, and it is on earth in the axis cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch lock, alone in a cable with earthed screen"
+WR,XA,Reset button,2,0.5,4.5,,reset
+WPE cell frame,cell frame,PE,1,6,4.2,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,3.6,,earth
+WPE Housing back,Housing back,PE,1,6,5.0,,earth
+WPE Housing front,Housing front,PE,1,6,4.1,,earth
+WPE Housing left,Housing left,PE,1,6,5.2,,earth
+WPE Housing right,Housing right,PE,1,6,3.6,,earth

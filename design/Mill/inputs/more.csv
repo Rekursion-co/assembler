@@ -1,6 +1,5 @@
 item,pieces,usd,how,source
 tool holder ISO 20 ER16,20,42.77,cell,"similar: EUR 39.99, balanced G2.5 at 30,000 rpm, read in the copy of a search engine. Tormach asks US$75. https://namicam.com/en/tool-holderschucks/1496-iso20-tool-holdercollet-chuck-er16-g25-30000rpm.html seen 28 December 2026"
-first set of cutters,1.5,0,cutters,"all of inputs/cutters.csv, half of them twice"
 pallets,6,46,cell,"8.1 kg of aluminium plate for US$42, front stop of steel, 11 screws. The cell can cut grooves and threads itself. Three stand in the cell, three outside. Sizes in pallet.csv"
 bars with clamps,32,2.816,cell,"similar: material only: 0.6 kg of steel at US$1.36 (plate price, not C45) and US$2 for tempering kept from the list, no price found. Sizes in inputs/pallet.csv. https://camasteel.com/?p=8077 seen 28 December 2026"
 pin screws of the bars,736,0.089,cell,"similar: M6x12 with a pin of 4 x 3 mm, ISO 4028, 45H, 23 in each bar. JLCMC"

@@ -47,7 +47,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | What does it save? | About US$17,600 for the first line: one used mill (US$10,400) and pay (US$7,200) |
 | Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.5 |
 
-**It does not replace the people.** They still clamp and turn 4,217 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
+**It does not replace the people.** They still clamp and turn 4,216 blanks, about 161 hours for one line, and change cutters, about 5 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **It makes the parts of a line dearer, not cheaper.** The limit of US$150,000 leaves out workshop and pay, and those are the two places where this cell saves. In the first line it also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
@@ -70,7 +70,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 4,216 blanks on 285 pallets, with 1,018 rows. The old plan had 329 pallets and left no room for clamps between the rows |
+| Does every blank find a place? | Yes, 4,216 blanks on 306 pallets, with 1,066 rows. They are sorted into nine fillings of the disc, so people change cutters 24 times and not about 212 times. The old plan had 329 pallets and left no room for clamps between the rows |
 | What did not fit? | 106 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |
@@ -80,7 +80,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save 53 hours, about US$2,400 for a line, but we do not count it before trial P31 has measured it.
 
-Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. Eleven pallets with high blanks need an empty place above them in the store.
+Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. Thirteen pallets with high blanks need an empty place above them in the store.
 
 ## What still comes from outside
 
