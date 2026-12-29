@@ -1975,7 +1975,7 @@ def cutters(cell):
         m = rig.cell.m[cell]
         L = m.cfg['moves'].get(m.job or '', ())[: m.k + 1]
         if cell == 'LongMill':  # measures a new cutter at its first use, so those before it have worked
-            L = L[max((i for i, q in enumerate(L) if q['what'].endswith('spindle clamps')), default=0) :]
+            L = L[max((i for i, q in enumerate(L) if 'spindle clamps' in q['what']), default=0) :]
         return '' if L and not any(q['what'].startswith('mill') for q in L) else 'it stopped after the cutter was over the part'  # fmt: skip
 
     def sharp(rig):
