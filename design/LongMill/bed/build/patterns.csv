@@ -1,0 +1,412 @@
+no,part,page,pattern,piece,x,y,z,way,what
+1,Strip left,1,P1,1,6.85,0,18.8,0 0 -1,2.1x54x1.2
+2,Strip left,1,P1,2,14.85,0,18.8,0 0 -1,2.1x54x1.2
+3,Strip left,1,P1,3,22.85,0,18.8,0 0 -1,2.1x54x1.2
+4,Strip left,1,P1,4,30.85,0,18.8,0 0 -1,2.1x54x1.2
+5,Strip left,1,P1,5,38.85,0,18.8,0 0 -1,2.1x54x1.2
+6,Strip left,1,P1,6,46.85,0,18.8,0 0 -1,2.1x54x1.2
+7,Strip left,1,P1,7,54.85,0,18.8,0 0 -1,2.1x54x1.2
+8,Strip left,1,P1,8,62.85,0,18.8,0 0 -1,2.1x54x1.2
+9,Strip left,1,P1,9,70.85,0,18.8,0 0 -1,2.1x54x1.2
+10,Strip left,1,P1,10,78.85,0,18.8,0 0 -1,2.1x54x1.2
+11,Strip left,1,P1,11,86.85,0,18.8,0 0 -1,2.1x54x1.2
+12,Strip left,1,P1,12,94.85,0,18.8,0 0 -1,2.1x54x1.2
+13,Strip left,1,P1,13,102.85,0,18.8,0 0 -1,2.1x54x1.2
+14,Strip left,1,P1,14,110.85,0,18.8,0 0 -1,2.1x54x1.2
+15,Strip left,1,P1,15,118.85,0,18.8,0 0 -1,2.1x54x1.2
+16,Strip left,1,P1,16,126.85,0,18.8,0 0 -1,2.1x54x1.2
+17,Strip left,1,P1,17,134.85,0,18.8,0 0 -1,2.1x54x1.2
+18,Strip left,1,P1,18,142.85,0,18.8,0 0 -1,2.1x54x1.2
+19,Strip left,1,P1,19,150.85,0,18.8,0 0 -1,2.1x54x1.2
+20,Strip left,1,P1,20,158.85,0,18.8,0 0 -1,2.1x54x1.2
+21,Strip left,1,P1,21,166.85,0,18.8,0 0 -1,2.1x54x1.2
+22,Strip left,1,P1,22,174.85,0,18.8,0 0 -1,2.1x54x1.2
+23,Strip left,1,P1,23,182.85,0,18.8,0 0 -1,2.1x54x1.2
+24,Strip left,1,P1,24,190.85,0,18.8,0 0 -1,2.1x54x1.2
+25,Strip left,1,P1,25,198.85,0,18.8,0 0 -1,2.1x54x1.2
+26,Strip left,1,P1,26,206.85,0,18.8,0 0 -1,2.1x54x1.2
+27,Strip left,1,P1,27,214.85,0,18.8,0 0 -1,2.1x54x1.2
+28,Strip left,1,P1,28,222.85,0,18.8,0 0 -1,2.1x54x1.2
+29,Strip left,1,P1,29,230.85,0,18.8,0 0 -1,2.1x54x1.2
+30,Strip left,1,P1,30,238.85,0,18.8,0 0 -1,2.1x54x1.2
+31,Strip left,1,P1,31,246.85,0,18.8,0 0 -1,2.1x54x1.2
+32,Strip left,1,P1,32,254.85,0,18.8,0 0 -1,2.1x54x1.2
+33,Strip left,1,P1,33,262.85,0,18.8,0 0 -1,2.1x54x1.2
+34,Strip left,1,P1,34,270.85,0,18.8,0 0 -1,2.1x54x1.2
+35,Strip left,1,P1,35,278.85,0,18.8,0 0 -1,2.1x54x1.2
+36,Strip left,1,P1,36,286.85,0,18.8,0 0 -1,2.1x54x1.2
+37,Strip left,1,P1,37,294.85,0,18.8,0 0 -1,2.1x54x1.2
+38,Strip left,1,P1,38,302.85,0,18.8,0 0 -1,2.1x54x1.2
+39,Strip left,1,P1,39,310.85,0,18.8,0 0 -1,2.1x54x1.2
+40,Strip left,1,P1,40,318.85,0,18.8,0 0 -1,2.1x54x1.2
+41,Strip left,1,P1,41,326.85,0,18.8,0 0 -1,2.1x54x1.2
+42,Strip left,1,P1,42,334.85,0,18.8,0 0 -1,2.1x54x1.2
+43,Strip left,1,P1,43,342.85,0,18.8,0 0 -1,2.1x54x1.2
+44,Strip left,1,P1,44,350.85,0,18.8,0 0 -1,2.1x54x1.2
+45,Strip left,1,P2,1,3.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+46,Strip left,1,P2,2,3.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+47,Strip left,1,P2,3,11.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+48,Strip left,1,P2,4,11.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+49,Strip left,1,P2,5,19.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+50,Strip left,1,P2,6,19.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+51,Strip left,1,P2,7,27.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+52,Strip left,1,P2,8,27.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+53,Strip left,1,P2,9,35.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+54,Strip left,1,P2,10,35.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+55,Strip left,1,P2,11,43.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+56,Strip left,1,P2,12,43.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+57,Strip left,1,P2,13,51.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+58,Strip left,1,P2,14,51.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+59,Strip left,1,P2,15,59.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+60,Strip left,1,P2,16,59.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+61,Strip left,1,P2,17,67.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+62,Strip left,1,P2,18,67.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+63,Strip left,1,P2,19,75.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+64,Strip left,1,P2,20,75.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+65,Strip left,1,P2,21,83.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+66,Strip left,1,P2,22,83.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+67,Strip left,1,P2,23,91.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+68,Strip left,1,P2,24,91.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+69,Strip left,1,P2,25,99.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+70,Strip left,1,P2,26,99.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+71,Strip left,1,P2,27,107.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+72,Strip left,1,P2,28,107.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+73,Strip left,1,P2,29,115.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+74,Strip left,1,P2,30,115.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+75,Strip left,1,P2,31,123.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+76,Strip left,1,P2,32,123.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+77,Strip left,1,P2,33,131.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+78,Strip left,1,P2,34,131.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+79,Strip left,1,P2,35,139.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+80,Strip left,1,P2,36,139.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+81,Strip left,1,P2,37,147.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+82,Strip left,1,P2,38,147.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+83,Strip left,1,P2,39,155.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+84,Strip left,1,P2,40,155.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+85,Strip left,1,P2,41,163.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+86,Strip left,1,P2,42,163.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+87,Strip left,1,P2,43,171.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+88,Strip left,1,P2,44,171.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+89,Strip left,1,P2,45,179.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+90,Strip left,1,P2,46,179.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+91,Strip left,1,P2,47,187.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+92,Strip left,1,P2,48,187.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+93,Strip left,1,P2,49,195.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+94,Strip left,1,P2,50,195.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+95,Strip left,1,P2,51,203.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+96,Strip left,1,P2,52,203.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+97,Strip left,1,P2,53,211.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+98,Strip left,1,P2,54,211.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+99,Strip left,1,P2,55,219.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+100,Strip left,1,P2,56,219.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+101,Strip left,1,P2,57,227.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+102,Strip left,1,P2,58,227.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+103,Strip left,1,P2,59,235.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+104,Strip left,1,P2,60,235.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+105,Strip left,1,P2,61,243.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+106,Strip left,1,P2,62,243.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+107,Strip left,1,P2,63,251.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+108,Strip left,1,P2,64,251.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+109,Strip left,1,P2,65,259.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+110,Strip left,1,P2,66,259.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+111,Strip left,1,P2,67,267.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+112,Strip left,1,P2,68,267.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+113,Strip left,1,P2,69,275.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+114,Strip left,1,P2,70,275.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+115,Strip left,1,P2,71,283.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+116,Strip left,1,P2,72,283.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+117,Strip left,1,P2,73,291.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+118,Strip left,1,P2,74,291.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+119,Strip left,1,P2,75,299.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+120,Strip left,1,P2,76,299.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+121,Strip left,1,P2,77,307.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+122,Strip left,1,P2,78,307.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+123,Strip left,1,P2,79,315.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+124,Strip left,1,P2,80,315.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+125,Strip left,1,P2,81,323.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+126,Strip left,1,P2,82,323.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+127,Strip left,1,P2,83,331.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+128,Strip left,1,P2,84,331.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+129,Strip left,1,P2,85,339.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+130,Strip left,1,P2,86,339.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+131,Strip left,1,P2,87,347.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+132,Strip left,1,P2,88,347.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+133,Strip left,1,P2,89,355.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+134,Strip left,1,P2,90,355.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+135,Strip left,1,P3,1,79.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+136,Strip left,1,P3,2,199.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+137,Strip left,1,P3,3,319.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+138,Strip right,2,P1,1,6.85,0,18.8,0 0 -1,2.1x54x1.2
+139,Strip right,2,P1,2,14.85,0,18.8,0 0 -1,2.1x54x1.2
+140,Strip right,2,P1,3,22.85,0,18.8,0 0 -1,2.1x54x1.2
+141,Strip right,2,P1,4,30.85,0,18.8,0 0 -1,2.1x54x1.2
+142,Strip right,2,P1,5,38.85,0,18.8,0 0 -1,2.1x54x1.2
+143,Strip right,2,P1,6,46.85,0,18.8,0 0 -1,2.1x54x1.2
+144,Strip right,2,P1,7,54.85,0,18.8,0 0 -1,2.1x54x1.2
+145,Strip right,2,P1,8,62.85,0,18.8,0 0 -1,2.1x54x1.2
+146,Strip right,2,P1,9,70.85,0,18.8,0 0 -1,2.1x54x1.2
+147,Strip right,2,P1,10,78.85,0,18.8,0 0 -1,2.1x54x1.2
+148,Strip right,2,P1,11,86.85,0,18.8,0 0 -1,2.1x54x1.2
+149,Strip right,2,P1,12,94.85,0,18.8,0 0 -1,2.1x54x1.2
+150,Strip right,2,P1,13,102.85,0,18.8,0 0 -1,2.1x54x1.2
+151,Strip right,2,P1,14,110.85,0,18.8,0 0 -1,2.1x54x1.2
+152,Strip right,2,P1,15,118.85,0,18.8,0 0 -1,2.1x54x1.2
+153,Strip right,2,P1,16,126.85,0,18.8,0 0 -1,2.1x54x1.2
+154,Strip right,2,P1,17,134.85,0,18.8,0 0 -1,2.1x54x1.2
+155,Strip right,2,P1,18,142.85,0,18.8,0 0 -1,2.1x54x1.2
+156,Strip right,2,P1,19,150.85,0,18.8,0 0 -1,2.1x54x1.2
+157,Strip right,2,P1,20,158.85,0,18.8,0 0 -1,2.1x54x1.2
+158,Strip right,2,P1,21,166.85,0,18.8,0 0 -1,2.1x54x1.2
+159,Strip right,2,P1,22,174.85,0,18.8,0 0 -1,2.1x54x1.2
+160,Strip right,2,P1,23,182.85,0,18.8,0 0 -1,2.1x54x1.2
+161,Strip right,2,P1,24,190.85,0,18.8,0 0 -1,2.1x54x1.2
+162,Strip right,2,P1,25,198.85,0,18.8,0 0 -1,2.1x54x1.2
+163,Strip right,2,P1,26,206.85,0,18.8,0 0 -1,2.1x54x1.2
+164,Strip right,2,P1,27,214.85,0,18.8,0 0 -1,2.1x54x1.2
+165,Strip right,2,P1,28,222.85,0,18.8,0 0 -1,2.1x54x1.2
+166,Strip right,2,P1,29,230.85,0,18.8,0 0 -1,2.1x54x1.2
+167,Strip right,2,P1,30,238.85,0,18.8,0 0 -1,2.1x54x1.2
+168,Strip right,2,P1,31,246.85,0,18.8,0 0 -1,2.1x54x1.2
+169,Strip right,2,P1,32,254.85,0,18.8,0 0 -1,2.1x54x1.2
+170,Strip right,2,P1,33,262.85,0,18.8,0 0 -1,2.1x54x1.2
+171,Strip right,2,P1,34,270.85,0,18.8,0 0 -1,2.1x54x1.2
+172,Strip right,2,P1,35,278.85,0,18.8,0 0 -1,2.1x54x1.2
+173,Strip right,2,P1,36,286.85,0,18.8,0 0 -1,2.1x54x1.2
+174,Strip right,2,P1,37,294.85,0,18.8,0 0 -1,2.1x54x1.2
+175,Strip right,2,P1,38,302.85,0,18.8,0 0 -1,2.1x54x1.2
+176,Strip right,2,P1,39,310.85,0,18.8,0 0 -1,2.1x54x1.2
+177,Strip right,2,P1,40,318.85,0,18.8,0 0 -1,2.1x54x1.2
+178,Strip right,2,P1,41,326.85,0,18.8,0 0 -1,2.1x54x1.2
+179,Strip right,2,P1,42,334.85,0,18.8,0 0 -1,2.1x54x1.2
+180,Strip right,2,P1,43,342.85,0,18.8,0 0 -1,2.1x54x1.2
+181,Strip right,2,P1,44,350.85,0,18.8,0 0 -1,2.1x54x1.2
+182,Strip right,2,P2,1,3.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+183,Strip right,2,P2,2,3.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+184,Strip right,2,P2,3,11.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+185,Strip right,2,P2,4,11.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+186,Strip right,2,P2,5,19.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+187,Strip right,2,P2,6,19.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+188,Strip right,2,P2,7,27.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+189,Strip right,2,P2,8,27.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+190,Strip right,2,P2,9,35.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+191,Strip right,2,P2,10,35.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+192,Strip right,2,P2,11,43.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+193,Strip right,2,P2,12,43.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+194,Strip right,2,P2,13,51.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+195,Strip right,2,P2,14,51.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+196,Strip right,2,P2,15,59.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+197,Strip right,2,P2,16,59.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+198,Strip right,2,P2,17,67.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+199,Strip right,2,P2,18,67.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+200,Strip right,2,P2,19,75.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+201,Strip right,2,P2,20,75.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+202,Strip right,2,P2,21,83.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+203,Strip right,2,P2,22,83.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+204,Strip right,2,P2,23,91.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+205,Strip right,2,P2,24,91.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+206,Strip right,2,P2,25,99.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+207,Strip right,2,P2,26,99.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+208,Strip right,2,P2,27,107.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+209,Strip right,2,P2,28,107.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+210,Strip right,2,P2,29,115.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+211,Strip right,2,P2,30,115.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+212,Strip right,2,P2,31,123.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+213,Strip right,2,P2,32,123.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+214,Strip right,2,P2,33,131.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+215,Strip right,2,P2,34,131.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+216,Strip right,2,P2,35,139.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+217,Strip right,2,P2,36,139.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+218,Strip right,2,P2,37,147.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+219,Strip right,2,P2,38,147.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+220,Strip right,2,P2,39,155.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+221,Strip right,2,P2,40,155.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+222,Strip right,2,P2,41,163.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+223,Strip right,2,P2,42,163.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+224,Strip right,2,P2,43,171.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+225,Strip right,2,P2,44,171.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+226,Strip right,2,P2,45,179.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+227,Strip right,2,P2,46,179.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+228,Strip right,2,P2,47,187.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+229,Strip right,2,P2,48,187.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+230,Strip right,2,P2,49,195.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+231,Strip right,2,P2,50,195.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+232,Strip right,2,P2,51,203.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+233,Strip right,2,P2,52,203.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+234,Strip right,2,P2,53,211.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+235,Strip right,2,P2,54,211.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+236,Strip right,2,P2,55,219.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+237,Strip right,2,P2,56,219.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+238,Strip right,2,P2,57,227.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+239,Strip right,2,P2,58,227.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+240,Strip right,2,P2,59,235.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+241,Strip right,2,P2,60,235.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+242,Strip right,2,P2,61,243.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+243,Strip right,2,P2,62,243.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+244,Strip right,2,P2,63,251.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+245,Strip right,2,P2,64,251.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+246,Strip right,2,P2,65,259.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+247,Strip right,2,P2,66,259.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+248,Strip right,2,P2,67,267.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+249,Strip right,2,P2,68,267.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+250,Strip right,2,P2,69,275.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+251,Strip right,2,P2,70,275.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+252,Strip right,2,P2,71,283.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+253,Strip right,2,P2,72,283.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+254,Strip right,2,P2,73,291.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+255,Strip right,2,P2,74,291.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+256,Strip right,2,P2,75,299.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+257,Strip right,2,P2,76,299.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+258,Strip right,2,P2,77,307.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+259,Strip right,2,P2,78,307.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+260,Strip right,2,P2,79,315.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+261,Strip right,2,P2,80,315.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+262,Strip right,2,P2,81,323.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+263,Strip right,2,P2,82,323.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+264,Strip right,2,P2,83,331.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+265,Strip right,2,P2,84,331.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+266,Strip right,2,P2,85,339.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+267,Strip right,2,P2,86,339.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+268,Strip right,2,P2,87,347.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+269,Strip right,2,P2,88,347.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+270,Strip right,2,P2,89,355.9,6.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+271,Strip right,2,P2,90,355.9,47.5,20,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+272,Strip right,2,P3,1,39.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+273,Strip right,2,P3,2,159.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+274,Strip right,2,P3,3,279.9,27,20,0 0 -1,"Ø9 and Ø15 x 8.5 for the head, 20 deep"
+275,Block,3,P1,1,6,5.5,13,0 0 -1,"Ø5.5 and Ø9 x 5.3 for the head, 13 deep"
+276,Block,3,P1,2,6,46.5,13,0 0 -1,"Ø5.5 and Ø9 x 5.3 for the head, 13 deep"
+277,Block,3,P2,1,0,12.3,0,1 0 0,4x12.4x13
+278,Block,3,P2,2,0,27.3,0,1 0 0,4x12.4x13
+279,Block,3,P3,1,4,18.5,7.6,1 0 0,"M6-6H, thread 14 long, drill 5 x 14"
+280,Block,3,P3,2,4,33.5,7.6,1 0 0,"M6-6H, thread 14 long, drill 5 x 14"
+281,Finger,7,P1,1,5,27,10,0 0 -1,"M8-6H, thread 10 long, drill 6.8 x 10"
+282,Second strip,9,P1,1,6.85,0,29.8,0 0 -1,2.1x54x1.2
+283,Second strip,9,P1,2,14.85,0,29.8,0 0 -1,2.1x54x1.2
+284,Second strip,9,P1,3,22.85,0,29.8,0 0 -1,2.1x54x1.2
+285,Second strip,9,P1,4,30.85,0,29.8,0 0 -1,2.1x54x1.2
+286,Second strip,9,P1,5,38.85,0,29.8,0 0 -1,2.1x54x1.2
+287,Second strip,9,P1,6,46.85,0,29.8,0 0 -1,2.1x54x1.2
+288,Second strip,9,P1,7,54.85,0,29.8,0 0 -1,2.1x54x1.2
+289,Second strip,9,P1,8,62.85,0,29.8,0 0 -1,2.1x54x1.2
+290,Second strip,9,P1,9,70.85,0,29.8,0 0 -1,2.1x54x1.2
+291,Second strip,9,P1,10,78.85,0,29.8,0 0 -1,2.1x54x1.2
+292,Second strip,9,P1,11,86.85,0,29.8,0 0 -1,2.1x54x1.2
+293,Second strip,9,P1,12,94.85,0,29.8,0 0 -1,2.1x54x1.2
+294,Second strip,9,P1,13,102.85,0,29.8,0 0 -1,2.1x54x1.2
+295,Second strip,9,P1,14,110.85,0,29.8,0 0 -1,2.1x54x1.2
+296,Second strip,9,P1,15,118.85,0,29.8,0 0 -1,2.1x54x1.2
+297,Second strip,9,P1,16,126.85,0,29.8,0 0 -1,2.1x54x1.2
+298,Second strip,9,P1,17,134.85,0,29.8,0 0 -1,2.1x54x1.2
+299,Second strip,9,P1,18,142.85,0,29.8,0 0 -1,2.1x54x1.2
+300,Second strip,9,P1,19,150.85,0,29.8,0 0 -1,2.1x54x1.2
+301,Second strip,9,P1,20,158.85,0,29.8,0 0 -1,2.1x54x1.2
+302,Second strip,9,P1,21,166.85,0,29.8,0 0 -1,2.1x54x1.2
+303,Second strip,9,P1,22,174.85,0,29.8,0 0 -1,2.1x54x1.2
+304,Second strip,9,P1,23,182.85,0,29.8,0 0 -1,2.1x54x1.2
+305,Second strip,9,P1,24,190.85,0,29.8,0 0 -1,2.1x54x1.2
+306,Second strip,9,P1,25,198.85,0,29.8,0 0 -1,2.1x54x1.2
+307,Second strip,9,P1,26,206.85,0,29.8,0 0 -1,2.1x54x1.2
+308,Second strip,9,P1,27,214.85,0,29.8,0 0 -1,2.1x54x1.2
+309,Second strip,9,P1,28,222.85,0,29.8,0 0 -1,2.1x54x1.2
+310,Second strip,9,P1,29,230.85,0,29.8,0 0 -1,2.1x54x1.2
+311,Second strip,9,P1,30,238.85,0,29.8,0 0 -1,2.1x54x1.2
+312,Second strip,9,P1,31,246.85,0,29.8,0 0 -1,2.1x54x1.2
+313,Second strip,9,P1,32,254.85,0,29.8,0 0 -1,2.1x54x1.2
+314,Second strip,9,P1,33,262.85,0,29.8,0 0 -1,2.1x54x1.2
+315,Second strip,9,P1,34,270.85,0,29.8,0 0 -1,2.1x54x1.2
+316,Second strip,9,P1,35,278.85,0,29.8,0 0 -1,2.1x54x1.2
+317,Second strip,9,P1,36,286.85,0,29.8,0 0 -1,2.1x54x1.2
+318,Second strip,9,P1,37,294.85,0,29.8,0 0 -1,2.1x54x1.2
+319,Second strip,9,P1,38,302.85,0,29.8,0 0 -1,2.1x54x1.2
+320,Second strip,9,P1,39,310.85,0,29.8,0 0 -1,2.1x54x1.2
+321,Second strip,9,P1,40,318.85,0,29.8,0 0 -1,2.1x54x1.2
+322,Second strip,9,P1,41,326.85,0,29.8,0 0 -1,2.1x54x1.2
+323,Second strip,9,P1,42,334.85,0,29.8,0 0 -1,2.1x54x1.2
+324,Second strip,9,P1,43,342.85,0,29.8,0 0 -1,2.1x54x1.2
+325,Second strip,9,P1,44,350.85,0,29.8,0 0 -1,2.1x54x1.2
+326,Second strip,9,P2,1,19.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+327,Second strip,9,P2,2,19.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+328,Second strip,9,P2,3,27.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+329,Second strip,9,P2,4,27.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+330,Second strip,9,P2,5,35.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+331,Second strip,9,P2,6,35.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+332,Second strip,9,P2,7,43.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+333,Second strip,9,P2,8,43.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+334,Second strip,9,P2,9,51.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+335,Second strip,9,P2,10,51.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+336,Second strip,9,P2,11,59.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+337,Second strip,9,P2,12,59.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+338,Second strip,9,P2,13,67.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+339,Second strip,9,P2,14,67.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+340,Second strip,9,P2,15,75.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+341,Second strip,9,P2,16,75.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+342,Second strip,9,P2,17,83.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+343,Second strip,9,P2,18,83.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+344,Second strip,9,P2,19,91.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+345,Second strip,9,P2,20,91.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+346,Second strip,9,P2,21,99.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+347,Second strip,9,P2,22,99.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+348,Second strip,9,P2,23,107.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+349,Second strip,9,P2,24,107.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+350,Second strip,9,P2,25,115.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+351,Second strip,9,P2,26,115.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+352,Second strip,9,P2,27,123.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+353,Second strip,9,P2,28,123.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+354,Second strip,9,P2,29,131.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+355,Second strip,9,P2,30,131.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+356,Second strip,9,P2,31,139.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+357,Second strip,9,P2,32,139.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+358,Second strip,9,P2,33,147.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+359,Second strip,9,P2,34,147.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+360,Second strip,9,P2,35,155.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+361,Second strip,9,P2,36,155.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+362,Second strip,9,P2,37,163.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+363,Second strip,9,P2,38,163.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+364,Second strip,9,P2,39,171.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+365,Second strip,9,P2,40,171.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+366,Second strip,9,P2,41,179.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+367,Second strip,9,P2,42,179.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+368,Second strip,9,P2,43,187.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+369,Second strip,9,P2,44,187.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+370,Second strip,9,P2,45,195.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+371,Second strip,9,P2,46,195.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+372,Second strip,9,P2,47,203.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+373,Second strip,9,P2,48,203.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+374,Second strip,9,P2,49,211.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+375,Second strip,9,P2,50,211.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+376,Second strip,9,P2,51,219.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+377,Second strip,9,P2,52,219.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+378,Second strip,9,P2,53,227.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+379,Second strip,9,P2,54,227.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+380,Second strip,9,P2,55,235.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+381,Second strip,9,P2,56,235.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+382,Second strip,9,P2,57,243.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+383,Second strip,9,P2,58,243.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+384,Second strip,9,P2,59,251.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+385,Second strip,9,P2,60,251.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+386,Second strip,9,P2,61,259.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+387,Second strip,9,P2,62,259.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+388,Second strip,9,P2,63,267.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+389,Second strip,9,P2,64,267.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+390,Second strip,9,P2,65,275.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+391,Second strip,9,P2,66,275.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+392,Second strip,9,P2,67,283.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+393,Second strip,9,P2,68,283.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+394,Second strip,9,P2,69,291.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+395,Second strip,9,P2,70,291.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+396,Second strip,9,P2,71,299.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+397,Second strip,9,P2,72,299.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+398,Second strip,9,P2,73,307.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+399,Second strip,9,P2,74,307.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+400,Second strip,9,P2,75,315.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+401,Second strip,9,P2,76,315.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+402,Second strip,9,P2,77,323.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+403,Second strip,9,P2,78,323.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+404,Second strip,9,P2,79,331.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+405,Second strip,9,P2,80,331.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+406,Second strip,9,P3,1,347.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+407,Second strip,9,P3,2,347.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+408,Second strip,9,P3,3,355.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+409,Second strip,9,P3,4,355.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+410,Second strip,9,P4,1,3.9,6.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"
+411,Second strip,9,P4,2,3.9,47.5,31,0 0 -1,"M5-6H, thread 14.5 long, drill 4.2 x 17"

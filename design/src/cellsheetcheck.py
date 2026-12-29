@@ -23,11 +23,11 @@ import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet'
+CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet', 'LongMill/bed', 'LongMill/head'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
 SOME = 'marked.csv', 'welds.csv', 'patterns.csv'  # a cell without a weld has no such file
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
-CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8, 10: 8.5}
+CORE = {2: 1.6, 3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8, 10: 8.5}
 HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15, 10: 18}  # pocket for a cylinder head
 HEX = {3: (2.5, 58, 20), 4: (3, 66, 23), 5: (4, 74, 29), 6: (5, 85, 33), 8: (6, 96, 38), 10: (8, 108, 44)}
 NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2, 8: 19.8}, steel={3: 1.2, 4: 2.8, 5: 5.5, 6: 9.5, 8: 23})
@@ -862,7 +862,7 @@ def seat(t, p):
         v, g = np.cross(q.v, u), np.linspace(0, 2 * math.pi, 24, endpoint=False)
         ring = lambda r, along: q.a + along * q.v + r * (np.outer(np.cos(g), u) + np.outer(np.sin(g), v))
         r = [q.inner + s * (q.r - q.inner) for s in (0.1, 0.9)]
-        for P in (ring(q.r + 0.1, q.len / 2), ring(q.inner - 0.1, q.len / 2), *(ring(x, z) for x in r for z in (-0.2, q.len + 0.2))):  # fmt: skip
+        for P in (ring(q.r + 0.15, q.len / 2), ring(q.inner - 0.15, q.len / 2), *(ring(x, z) for x in r for z in (-0.2, q.len + 0.2))):  # fmt: skip
             if p.metal(P).mean() > 0.6:
                 return b.name
     return ''
@@ -1383,7 +1383,7 @@ def points(t, F):
 NAMED = re.compile(
     r'\bM\d+|\b(screws?|rivets?|anchors?|straps?|brackets?|angles?|hinge|pins?|pinned|key|clips?|clipped|thread|band)\b'
 )
-BLIND = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25}  # pitch: the drill needs more depth than the thread
+BLIND = {2: 0.4, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25}  # pitch: the drill needs more depth than the thread
 SHEAR = {'EN': 88 / 1.732, 'S2': 233 / 1.732, 'C4': 233 / 1.732}  # MPa in a seam, src/welds.py
 
 
@@ -1576,9 +1576,9 @@ def fixings(t, F, S, world):
             say(f"step {r['step']} does not send anybody to this line")
         if o is None:  # a panel of the line or the floor, see on_the_line
             continue
-        if o.make != 'buy' and bare(f"{r['how_many']} holes {r['screw']} marked from {a.name}") not in text.get(
-            o.name, ''
-        ):
+        # equal parts share a sheet, and that names the bought part of the first one: Tray 1 code 2 for Tray 3 code 2
+        named = re.escape(bare(f"{r['how_many']} holes {r['screw']} marked from ")) + re.sub(r'\d+', r'\\d+', re.escape(bare(a.name)))  # fmt: skip
+        if o.make != 'buy' and not re.search(named, text.get(o.name, '')):
             say(f'the sheet of {o.name} does not name these holes')
         lo = o.edge()[0] if o.make != 'buy' else o.lo
         f, g = re.match(rf'across ([xyz]) at ({NUM})', r['face']), re.findall(rf'([xyz]) ({NUM}) to ({NUM})', r['area'])
@@ -1775,6 +1775,8 @@ def patterns(t, F, S):
         bad += section(p, p.edge()[0], r, page[p.name]) if p.name in page else []
     if t.name == 'Mill/pallet':
         bad += planned(t, R)
+    if t.name == 'LongMill/bed':
+        bad += planned_bed(t, R)
     return bad
 
 
@@ -1840,6 +1842,45 @@ def section(p, lo, r, s):
     for side in (0, 1):  # an edge that many lines cross at the same place is a straight one, and needs its number
         out += [f"no number {e:g} beside it" for e, n in edges[side].items() if n > 9 and not any(abs(e - x) < 0.13 for x in numbers[side])]  # fmt: skip
     return say(out[0]) if out else []
+
+
+ORDERS = {  # units that are ordered by the piece: the part with the grooves, the one that stands on it, and what the planted faults change
+    'Mill/pallet': dict(base='Pallet', top='Bar', along='y', step='0 4.02 0', more='23', x='20', groove=('y', '5.95', '6.05', '8.15'), pieces='33',
+                        section=('D2 edge for the lips, between two grooves', 'x140')),
+    'LongMill/bed': dict(base='Strip left', top='Block', along='x', step='8.02 0 0', more='46', x='12', groove=('x', '6.95', '7.05', '9.15'), pieces='76',
+                         section=('D1 grooves and threads, cut through a row of threads', 'y-10')),
+}  # fmt: skip
+
+
+def planned_bed(t, R):
+    """Each block and finger in the plan of the long mill has to find its threads and grooves in these lists."""
+    size = {r['name']: float(r['value']) for r in table(H / 'LongMill/inputs/bed.csv')}
+    P = lambda part, n: [float(r['x']) for r in R if r['part'] == part and r['pattern'] in n]
+    long = size['strip_long']
+    # bars whose ends are drilled lie on second strips, one on each half, and these have no thread beside their own screws
+    rows = {'bed': ('Strip left', 'Strip right'), 'end': ('Second strip', 'Second strip')}
+    holes = {s: {round(x + 0.1 + k * long, 2) for k, n in enumerate(N) for x in P(n, ('P2',) if s == 'bed' else ('P2', 'P3', 'P4'))} for s, N in rows.items()}  # fmt: skip
+    grooves = {s: {round(x + 0.1 + size['groove_wide'] / 2 + k * long, 2) for k, n in enumerate(N) for x in P(n, ('P1',))} | {0.0, long, 2 * long} for s, N in rows.items()}  # fmt: skip
+    b, f = t.by['Block'], t.by['Finger']
+    screw = b.hi[0] - b.lo[0] - P('Block', ('P1',))[0]
+    ribs = [b.hi[0] - (q.lo[0] + q.hi[0]) / 2 for q in b.plus if near(q.hi[0] - q.lo[0], size['rib_wide'])]
+    slots = [f.hi[0] - size['finger_lip'] - (q.lo[0] + q.hi[0]) / 2 for q in f.minus if near(q.hi[1] - q.lo[1], 5.5)]
+    bad = [] if len(ribs) == 2 and len(slots) == 2 else ['a block has two ribs, and a finger two slots']
+    stands = {r['load']: r['stands'] for r in table(H / 'LongMill/data/loads_of_the_bed.csv')}
+    for r in table(H / 'LongMill/data/bed_clamps.csv'):
+        left, wide, on = 40 + float(r['x']), float(r['wide']), stands[r['load']]
+        if r['held'] == 'vice':  # it stands on the table
+            continue
+        if r['held'] == 'finger':
+            for edge, w in ((left, -1), (left + wide, 1)):
+                if not any(abs(h - (edge + w * slots[0])) < 4.01 for h in holes[on]):
+                    bad.append(f"load {r['load']}: a finger at {edge:g} finds no thread")
+            continue
+        first = left + math.ceil((wide + size['play'] + size['block_deep']) / size['raster'] - 1e-9) * size['raster']
+        for face in (left, first):
+            if round(face - screw, 2) not in holes[on] or any(round(face - v, 2) not in grooves[on] for v in ribs):
+                bad.append(f"load {r['load']}: no thread or no groove for the block at {face:g}")
+    return bad[:5]
 
 
 def planned(t, R):
@@ -2039,15 +2080,16 @@ def list_faults(t, F):
 
     more = lambda k, by: lambda r: f'{float(r[k]) + by:g}'
     if t.order:
+        O = ORDERS[t.name]
         yield 'a hole missing in the list', 'holes', drop('holes.csv', lambda r: True)
         yield 'a thread missing in the list of places', 'patterns', drop('patterns.csv', lambda r: r['pattern'] == 'P2')
-        yield 'a groove 0.05 mm beside its place in the list', 'patterns', put('patterns.csv', lambda r: r['part'] == 'Pallet' and r['pattern'] == 'P1', y=more('y', 0.05))  # fmt: skip
+        yield 'a groove 0.05 mm beside its place in the list', 'patterns', put('patterns.csv', lambda r: r['part'] == O['base'] and r['pattern'] == 'P1', **{O['along']: more(O['along'], 0.05)})  # fmt: skip
         yield 'a thread that is too short in the list of places', 'patterns', put('patterns.csv', lambda r: 'thread' in r['what'], what=lambda r: r['what'].replace('14.5 long', '12 long'))  # fmt: skip
         yield 'a place on the wrong side of the part', 'patterns', put('patterns.csv', lambda r: True, way='0 0 1')
         yield 'a place of a pattern that nobody knows', 'patterns', lambda F: F['patterns.csv'].append({**F['patterns.csv'][0], 'pattern': 'P9'})  # fmt: skip
         yield 'a limit that nobody measures', 'patterns', drop('inspection.csv', lambda r: 'width of the ribs' in r['what'])  # fmt: skip
         yield 'a wrong limit in the measuring list', 'patterns', put('inspection.csv', lambda r: r['lower_mm'] == '-0.05', lower_mm='-0.5')  # fmt: skip
-        yield 'nobody tries a bar in its pallet', 'patterns', drop('inspection.csv', lambda r: r['part'] == 'Bar + Pallet')  # fmt: skip
+        yield 'nobody tries a bar in its pallet', 'patterns', drop('inspection.csv', lambda r: r['part'] == f"{O['top']} + {O['base']}")  # fmt: skip
     else:
         yield 'a hole missing in the list', 'holes', drop('holes.csv', lambda r: r['kind'] == 'thread')
         yield 'a hole 0.5 mm beside its place in the list', 'holes', put(
@@ -2283,30 +2325,33 @@ def cell_faults(t):
         return [high.of]
 
     if t.order:
+        O = ORDERS[t.name]
+        base, top = O['base'], O['top']
         row = lambda T, f, **k: next(r for r in T[f] if all(r[a] == b for a, b in k.items()))
 
         def turn(f, key, new, out, **k):
             return lambda T: row(T, f, **k).update({key: new}) or [out]
 
         def beside(T):
-            r = row(T, 'shapes', name='Pallet', what='cut', y0='5.95')
-            r['y0'], r['y1'] = '6.05', '8.15'
-            return ['Pallet']
+            k, was, r0, r1 = O['groove']
+            r = row(T, 'shapes', name=base, what='cut', **{f'{k}0': was})
+            r[f'{k}0'], r[f'{k}1'] = r0, r1
+            return [base]
 
         def screwed(T):
-            r = next(r for r in T['screws'] if r['parts'] == 'Bar + Pallet')
+            r = next(r for r in T['screws'] if r['parts'] == f'{top} + {base}')
             r['x'] = str(float(r['x']) + 0.5)
-            return ['Bar', 'Pallet']
+            return [top, base]
 
-        yield 'the grooves have another pitch', turn('patterns', 'step', '0 4.02 0', 'Pallet', part='Pallet', id='P1'), ('sheets', 'patterns')  # fmt: skip
-        yield 'one column of threads more', turn('patterns', 'n', '23', 'Pallet', part='Pallet', id='P2'), ('patterns',)
-        yield 'the columns of threads begin 20 mm further left', turn('patterns', 'x', '20', 'Pallet', part='Pallet', id='P2'), ('patterns',)  # fmt: skip
-        yield 'threads as short as they were before', turn('patterns', 'thread_mm', '13', 'Pallet', part='Pallet', id='P2'), ('patterns',)  # fmt: skip
+        yield 'the grooves have another pitch', turn('patterns', 'step', O['step'], base, part=base, id='P1'), ('sheets', 'patterns')  # fmt: skip
+        yield 'one column of threads more', turn('patterns', 'n', O['more'], base, part=base, id='P2'), ('patterns',)
+        yield 'the columns of threads begin at another place', turn('patterns', 'x', O['x'], base, part=base, id='P2'), ('patterns',)  # fmt: skip
+        yield 'threads as short as they were before', turn('patterns', 'thread_mm', '13', base, part=base, id='P2'), ('patterns',)  # fmt: skip
         yield 'a groove of the shapes beside its row', beside, ('patterns',)
         yield 'a screw of a bar beside its thread', screwed, ('holes',)
-        yield 'the workshop makes more bars', turn('make', 'pieces', '33', 'Bar', part='Bar'), ('sheets', 'cuts')
-        yield 'another steel for the bars', turn('make', 'grade', 'C60+QT', 'Bar', part='Bar'), ('sheets',)
-        yield 'a section at another place', turn('details', 'cut', 'x140', 'Pallet', title='D2 edge for the lips, between two grooves'), ('patterns',)  # fmt: skip
+        yield 'the workshop makes more bars', turn('make', 'pieces', O['pieces'], top, part=top), ('sheets', 'cuts')
+        yield 'another steel for the bars', turn('make', 'grade', 'C60+QT', top, part=top), ('sheets',)
+        yield 'a section at another place', turn('details', 'cut', O['section'][1], base, title=O['section'][0]), ('patterns',)  # fmt: skip
         yield 'a part has become 1.5 mm longer', longer, ('sheets',)
         return
     yield 'a new fixing in words only', loose, ('fixings',)

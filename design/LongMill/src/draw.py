@@ -36,7 +36,10 @@ def main():
         for k in range(4):
             v = y + 18 + 118 * k
             more += [(box(x + 30, x + 190, v, v + 100, low + 30, low + 52 + 16 * (k % 3)), BLANK), (box(x + 194, x + 212, v, v + 100, low + 25, low + 37), TOOL)]  # fmt: skip
-    block = lambda x, i, z: (box(x, x + size['block_deep'], strip(i) - 26, strip(i) + 26, z, z + size['block_high']), TOOL)
+    block = lambda x, i, z: (
+        box(x, x + size['block_deep'], strip(i) - 26, strip(i) + 26, z, z + size['block_high']),
+        TOOL,
+    )
     top = low + size['riser_high']
     for i in (10, 12):
         more.append((box(size['left'], size['left'] + 440, strip(i) - 27, strip(i) + 27, low, top), ALU))

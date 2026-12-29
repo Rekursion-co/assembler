@@ -1,0 +1,81 @@
+no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
+1,Head body,add,box,-25,-32,-64,25,32,-36.5,0,0
+1,Head body,add,box,-22,-32,-36.5,22,32,-27.5,0,0
+1,Head body,add,box,-25,-32,-27.5,25,32,-4,0,0
+1,Head body,add,box,12,25,-12,38,58,-4,0,0
+1,Head body,cut,rod,0,-33,-48,0,33,-48,12,0
+1,Head body,cut,rod,0,-33,-48,0,-22,-48,13,0
+1,Head body,cut,rod,0,22,-48,0,33,-48,13,0
+1,Head body,cut,rod,0,0,-48,0,0,-20,12,0
+1,Head body,cut,rod,0,0,-32,0,0,-3,13,0
+1,Head body,cut,rod,0,0,-6.5,0,0,-5.2,13.6,0
+1,Head body,cut,rod,25,49,-13,25,49,-3,4,0
+2,Head shaft,add,rod,0,0,-1,0,0,32,10,0
+2,Head shaft,add,rod,0,0,-4,0,0,-1,17.5,0
+2,Head shaft,add,rod,0,0,-6.5,0,0,-4,9.3,0
+2,Head shaft,add,rod,0,0,-32,0,0,-6.5,8.5,0
+2,Head shaft,add,rod,0,0,-42,0,0,-32,4,0
+2,Head shaft,cut,rod,0,0,8,0,0,33,4.25,0
+3,Shaft bearing,add,rod,0,0,-11.5,0,0,-6.5,13,8.5
+4,Shaft bearing 2,add,rod,0,0,-32,0,0,-27,13,8.5
+5,Inner spacer,add,rod,0,0,-27,0,0,-11.5,10,8.5
+6,Outer spacer,add,rod,0,0,-27,0,0,-11.5,13,11.5
+7,Bore ring,add,rod,0,0,-6.5,0,0,-5.3,13.6,11
+8,Pull stud,add,rod,0,0,12,0,0,32,4.2,0
+8,Pull stud,add,rod,0,0,32,0,0,45,5.5,0
+9,Front quill,add,rod,0,-27,-48,0,-19.5,-48,8.5,0
+9,Front quill,add,rod,0,-31,-48,0,-27,-48,12.5,0
+9,Front quill,add,rod,0,-36,-48,0,-31,-48,9,0
+9,Front quill,add,rod,0,-49.5,-48,0,-36,-48,9.5,0
+9,Front quill,add,rod,0,-19.5,-48,0,23.5,-48,4,0
+9,Front quill,cut,rod,0,-49.7,-48,0,-46.1,-48,8,0
+9,Front quill,cut,rod,0,-46.2,-48,0,-42.6,-48,7.51,0
+9,Front quill,cut,rod,0,-42.7,-48,0,-39.1,-48,7.02,0
+9,Front quill,cut,rod,0,-39.2,-48,0,-35.6,-48,6.53,0
+9,Front quill,cut,rod,0,-35.7,-48,0,-32.1,-48,6.04,0
+9,Front quill,cut,rod,0,-32.2,-48,0,-28.6,-48,5.55,0
+9,Front quill,cut,rod,0,-28.7,-48,0,-25.1,-48,5.06,0
+10,Drill bearing,add,rod,0,-27,-48,0,-22,-48,13,8.5
+11,Collet,add,rod,0,-49.6,-48,0,-46.1,-48,7.97,2.5
+11,Collet,add,rod,0,-46.1,-48,0,-42.6,-48,7.48,2.5
+11,Collet,add,rod,0,-42.6,-48,0,-39.1,-48,6.99,2.5
+11,Collet,add,rod,0,-39.1,-48,0,-35.6,-48,6.5,2.5
+11,Collet,add,rod,0,-35.6,-48,0,-32.1,-48,6.01,2.5
+11,Collet,add,rod,0,-32.1,-48,0,-28.6,-48,5.52,2.5
+11,Collet,add,rod,0,-28.6,-48,0,-25.1,-48,5.03,2.5
+11,Collet,add,rod,0,-52,-48,0,-49.6,-48,7.9,2.5
+12,Collet nut,add,rod,0,-49.6,-48,0,-36.5,-48,11,9.5
+12,Collet nut,add,rod,0,-52,-48,0,-49.6,-48,11,8
+12,Collet nut,add,rod,0,-54,-48,0,-52,-48,11,6
+13,Back quill,add,rod,0,19.5,-48,0,27,-48,8.5,0
+13,Back quill,add,rod,0,27,-48,0,31,-48,12.5,0
+13,Back quill,add,rod,0,31,-48,0,36,-48,9,0
+13,Back quill,add,rod,0,36,-48,0,49.5,-48,9.5,0
+13,Back quill,add,rod,0,11.5,-48,0,19.5,-48,6.5,0
+13,Back quill,cut,rod,0,46.1,-48,0,49.7,-48,8,0
+13,Back quill,cut,rod,0,42.6,-48,0,46.2,-48,7.51,0
+13,Back quill,cut,rod,0,39.1,-48,0,42.7,-48,7.02,0
+13,Back quill,cut,rod,0,35.6,-48,0,39.2,-48,6.53,0
+13,Back quill,cut,rod,0,32.1,-48,0,35.7,-48,6.04,0
+13,Back quill,cut,rod,0,28.6,-48,0,32.2,-48,5.55,0
+13,Back quill,cut,rod,0,25.1,-48,0,28.7,-48,5.06,0
+13,Back quill,cut,rod,0,11,-48,0,25.2,-48,4,0
+14,Drill bearing 2,add,rod,0,22,-48,0,27,-48,13,8.5
+15,Collet 2,add,rod,0,46.1,-48,0,49.6,-48,7.97,2.5
+15,Collet 2,add,rod,0,42.6,-48,0,46.1,-48,7.48,2.5
+15,Collet 2,add,rod,0,39.1,-48,0,42.6,-48,6.99,2.5
+15,Collet 2,add,rod,0,35.6,-48,0,39.1,-48,6.5,2.5
+15,Collet 2,add,rod,0,32.1,-48,0,35.6,-48,6.01,2.5
+15,Collet 2,add,rod,0,28.6,-48,0,32.1,-48,5.52,2.5
+15,Collet 2,add,rod,0,25.1,-48,0,28.6,-48,5.03,2.5
+15,Collet 2,add,rod,0,49.6,-48,0,52,-48,7.9,2.5
+16,Collet nut 2,add,rod,0,36.5,-48,0,49.6,-48,11,9.5
+16,Collet nut 2,add,rod,0,49.6,-48,0,52,-48,11,8
+16,Collet nut 2,add,rod,0,52,-48,0,54,-48,11,6
+17,Upper wheel,add,rod,0,0,-42.2,0,0,-40,7.5,4
+17,Upper wheel,add,rod,0,0,-40,0,0,-37,10,4
+17,Upper wheel,add,rod,0,0,-37,0,0,-32,6.5,4
+18,Lower wheel,add,rod,0,-8,-48,0,-5.8,-48,7.5,4
+18,Lower wheel,add,rod,0,-11,-48,0,-8,-48,10,4
+18,Lower wheel,add,rod,0,-19.5,-48,0,-11,-48,6.5,4
+19,Stop pin,add,rod,25,49,-12,25,49,16,4,0

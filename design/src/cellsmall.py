@@ -100,7 +100,7 @@ def read():
         many = lambda r: (
             float(re.match(r'(?:(\d+) pieces\. )?', r['source'])[1] or 1) if c == 'Motors' else float(r['pieces'])
         )
-        X[c, 'bought'] = {r['item']: (many(r), 'order') for r in L if r['how'] == 'cell'}
+        X[c, 'bought'] = {r['item']: (many(r), 'order') for r in L if r['how'] in ('cell', 'own')}
         for m, n in C.Counter(r['material'] for r in table(f'{c}/data/parts.csv') if r['make'] == 'buy').items():
             X[c, 'bought'].setdefault(m, (n, 'part'))
     return X

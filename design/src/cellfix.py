@@ -194,7 +194,7 @@ class Fixings:
                     s.bad.append(dict(kind='fixing only in words', parts=[h['part'], h['by']], what=f'"{h["how"]}" does not say with which {r["hole"]} it holds', do='Name the size, the fit or the glue in the cell', weight=2, count=1, place=''))  # fmt: skip
             else:
                 sys.exit(f"inputs/cell_fixings.csv: way {r['way']} is unknown")
-        lost = [f"{r['part']} + {r['by']}" for r in L if id(r) not in used and r['cell'] == cell.name]
+        lost = [f"{r['part']} + {r['by']}" for r in L if id(r) not in used and r['cell'].lstrip('*') == cell.name]
         if lost:
             sys.exit('inputs/cell_fixings.csv, rows that fit no fixing any more: ' + ', '.join(lost))
         s.welds = welds(cell)

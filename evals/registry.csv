@@ -185,3 +185,10 @@ firstline_bad,standard,python,src/firstline.py --test,plan,Does the check of the
 options,quick,python,../tools/options.py --check,plan,Does the page of the options have the prices and the reasons of the tables?,Only that it is the newest
 fastmoves_bad,quick,python,src/fastmoves.py --test,making,Does the exact reader notice a milling program that moves fast into metal?,"Small planted programs. The real ones are held back, outlines.py plays each one when it writes it"
 sensorwires,quick,python,src/sensorwires.py --test,control,"Does every analog sensor hang on the voltage that it bears, and are the jumper of its input and the range in the control program right for its signal?",The data sheets were copied by hand. Whether the sensor in the box is the type on the order
+longmillguard,quick,python,LongMill/src/guard.py --check,safety,"Do housing, doors and hatch of the long mill stop a broken cutter?",A calculation with two published formulas. A competent person has to judge the housing
+longmillguard_bad,quick,python,LongMill/src/guard.py --test,safety,Does this check notice 5 planted faults?,Only the mistakes that we thought of
+longmillclamps,quick,python,LongMill/src/clamps.py --check,making,Do both screws of every clamp on the bed of the long mill find a thread?,Whether the clamps hold is calculated elsewhere and tried by nobody (F172)
+longmillclamps_bad,quick,python,LongMill/src/clamps.py --test,making,Does this check notice 5 planted faults?,Only the mistakes that we thought of
+longmillangle,quick,python,LongMill/src/angle.py --check,making,Do the files of the angle heads belong to their newest sizes?,Only that they are the newest
+axisnests,quick,python,Axis/src/nests.py --check,making,Do the drawings of the trays with nests belong to the newest shapes of the axis cell?,Only that they are the newest
+axisnests_bad,full,python,Axis/src/nests.py --test,making,"Does the maker of the nests notice 13 planted faults, and does it find places for ten strange axes?",Only the mistakes that we thought of

@@ -22,11 +22,11 @@ For the program MOSAIC Safety Designer (free from the maker). Type it in once, c
 
 | name | block | connected to | value | what it means |
 |---|---|---|---|---|
-| B_HATCH | E-GATE | A10:19 A10:20 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
-| B_DOOR1 | E-GATE | A10:21 A10:22 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
-| B_DOOR2 | E-GATE | A10:23 A10:24 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
+| B_DOOR1 | E-GATE | A10:19 A10:20 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
+| B_DOOR2 | E-GATE | A10:21 A10:22 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
+| B_HATCH | E-GATE | A10:23 A10:24 | 3 ms filter | hatch shut (door contact) and bolt in (lock contact) |
 | B_SEEN | USER RESTART MONITORED | B_HATCH A11:7 |  | the button at the hatch was pressed and let go after it was shut |
-| B_OK | AND | ES B_HATCH B_DOOR1 B_DOOR2 B_SEEN A11:6 |  | nothing speaks against a start |
+| B_OK | AND | ES B_DOOR1 B_DOOR2 B_HATCH B_SEEN A11:6 |  | nothing speaks against a start |
 | B_RST | USER RESTART MONITORED | B_OK A11:5 |  | the blue button was pressed and let go after that |
 | B_RUN | AND | B_RST ES |  | the cell may run |
 | B_POWER | DELAY falling edge | B_RUN | 3.0 s | the drives brake under control before power goes |

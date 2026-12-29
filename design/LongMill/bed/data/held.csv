@@ -1,0 +1,25 @@
+part,by,how
+Strip left,floor,"lies on the table of the long mill, its screws and pins stand on the list of the mill"
+Strip right,floor,"lies on the table of the long mill, its screws and pins stand on the list of the mill"
+Clamp screw,Block,thread M6
+Jaw,Clamp screw,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Clamp screw 2,Block,thread M6
+Jaw 2,Clamp screw 2,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Board,Strip left,lies on it
+Blank,Board,pressed by the jaws against the block beside it
+Clamp screw 3,Block 2,thread M6
+Jaw 3,Clamp screw 3,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Clamp screw 4,Block 2,thread M6
+Jaw 4,Clamp screw 4,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Board 2,Strip left,lies on it
+Blank 2,Board 2,pressed by the jaws against the block beside it
+Clamp screw 5,Block 3,thread M6
+Jaw 5,Clamp screw 5,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Clamp screw 6,Block 3,thread M6
+Jaw 6,Clamp screw 6,"its pin turns in the jaw, a drop of silicone keeps it from falling off"
+Board 3,Strip left,lies on it
+Blank 3,Board 3,pressed on it by the fingers
+Heel screw,Finger,thread M8. Turn it until the finger lies level on the plate
+Finger,Strip left,"two screws M5 x 25 of 12.9 through its slots, thread M5 of the strip, 4 Nm. M5 x 30 for plates of more than 5 mm"
+Heel screw 2,Finger 2,thread M8. Turn it until the finger lies level on the plate
+Finger 2,Strip left,"two screws M5 x 25 of 12.9 through its slots, thread M5 of the strip, 4 Nm. M5 x 30 for plates of more than 5 mm"

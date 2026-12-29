@@ -1,0 +1,7 @@
+no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
+LO001,1,Head body,1,EN AW-6082-T6,plate,60,63,90,"sawn to size, 0/+0.5",0.3947,0.9185,used mill of the workshop,mill cell,
+LO002,2,Head shaft,1,C45 bright,round,35,,76,"sawn, 2 mm longer to turn",0.1481,0.574,bench lathe of the workshop,bench lathe of the workshop,
+LO003,3,Inner spacer,1,C45 bright,round,20,,17.5,"sawn, 2 mm longer to turn",0.01061,0.04316,bench lathe of the workshop,lathe cell,
+LO004,4,Outer spacer,1,C45 bright,round,28,,17.5,"sawn, 2 mm longer to turn",0.01405,0.08459,bench lathe of the workshop,lathe cell,
+LO005,5,Front quill,1,C45 bright,round,25,,75,"sawn, 2 mm longer to turn",0.05963,0.289,bench lathe of the workshop,lathe cell,
+LO006,6,Back quill,1,C45 bright,round,25,,40,"sawn, 2 mm longer to turn",0.04563,0.1541,bench lathe of the workshop,lathe cell,
