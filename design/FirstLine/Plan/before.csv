@@ -40,6 +40,6 @@ Mill proof,"First moves of the cell Mill, then its trials",1 x assembler,24,2027
 Lathe wiring,Wire the cell Lathe and test its safety circuit,1 x electrician,27.3,2027-05-27,2027-06-01,"Lathe build, Cabinet cells",2027-04-10,Makers in Europe,,./Electrical/cells.csv
 Lathe proof,"First moves of the cell Lathe, then its trials",1 x assembler,24,2027-06-02,2027-06-04,Lathe wiring,,,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)",../planning/trials.csv
 Gauge build,"Put the cell Gauge together: 329 parts, 8 axes",2 x assembler,114.6,2027-06-07,2027-06-16,"Gauge parts, Gauge motors, Lathe build, Lathe proof",2027-04-21,"Rails, HIWIN or equal",,Gauge/data/parts.csv Gauge/data/screws.csv Gauge/data/held.csv
-Units,Lathe cell makes 32 linear units and 22 ground screws,1 x assembler,60,2027-06-07,2027-06-21,Lathe proof,2027-04-01,JLCMC,trial P21 on the first unit,./Making/own_units.csv
+Units,Lathe cell makes 32 linear units and 22 ground screws,1 x assembler,59.9,2027-06-07,2027-06-21,Lathe proof,2027-04-01,JLCMC,trial P21 on the first unit,./Making/own_units.csv
 Gauge wiring,Wire the cell Gauge and test its safety circuit,1 x electrician,27.7,2027-06-17,2027-06-22,"Gauge build, Cabinet cells",2027-04-24,Makers in Europe,,./Electrical/cells.csv
 Gauge proof,"First moves of the cell Gauge, then its trials",1 x assembler,24,2027-06-23,2027-06-25,Gauge wiring,,,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)",../planning/trials.csv

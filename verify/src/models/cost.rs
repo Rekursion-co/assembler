@@ -379,7 +379,7 @@ fn steps(full: &Design, d: &Design) -> Vec<Step> {
             "proof first",
             &format!("Step drives D4 for the other {falls}, and no more brake relays and choppers"),
             safe - saves("D4"),
-            "findings F140 and F173: an axis can fall. Also F141 and F142",
+            "findings F140 and F173: an axis can fall. Also F141",
         ),
         step(
             "proof first",

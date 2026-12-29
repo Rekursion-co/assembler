@@ -18,7 +18,7 @@ planned,Twelve load cells that no program reads,-634,151535,"finding F183: seats
 planned,Six sensors that no program reads,-335,151200,"a program that uses the value, with a line in inputs/watches.csv"
 planned,Load cell electronics that no program reads,-273,150927,"finding F183: a seat, a cell and a line in inputs/watches.csv, before anything is weighed"
 planned,Plates and sills on the floor on which nobody stands,-1751,149177,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
-proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,146193,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,146193,findings F140 and F173: an axis can fall. Also F141
 proof first,Step drives D4 for the last 4 drives of the cells,-379,145814,findings F140 and F173
 option,Dry pattern bench (C-Dry-pattern-bench),884,146697,docs/options.md
 option,Receiver test adapter (C-Receiver-adapter),662,146476,docs/options.md
