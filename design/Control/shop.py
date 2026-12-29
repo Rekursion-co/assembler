@@ -7,7 +7,7 @@ Before a motor takes a station the list looks whether all motors on the way can 
 
 import json, pathlib, collections as C
 
-import care, cells, jobs
+import care, cells, disc, jobs
 
 DONE = ('done', 'scrap', 'refused', 'skipped')
 
@@ -47,17 +47,14 @@ def first_line(q, nc=None):
     One metal after the other, because each has its own tray for dust or chips, and the same size again and again, because then no tool changes.
     nc: folder of the milling programs. They are not in the repository, finding F04."""
     W = q['work']
-    if q['cell'] == 'Mill':  # one filling of the store has three pallets of one metal
-        out, new = [], None
-        for name, _, par, minutes, _ in W:
-            if new is None or new['metal'] != par['metal'] or len(new['pallets']) == 3:
-                new = dict(metal=par['metal'], pallets=[], nc=str(nc) if nc else '')
-                out.append([[], dict(list='mill', pieces=0, par=new), 0.0])
-            new['pallets'].append(dict(name=name, cutters=par['cutters'], programs=par['programs']))
-            out[-1][0].append(name)
-            out[-1][1]['pieces'] += 1
-            out[-1][2] += minutes
-        return [(', '.join(n), spec, round(m, 1)) for n, spec, m in out]
+    if q['cell'] == 'Mill':
+        out = []
+        for job in disc.in_jobs([w[2] | dict(name=w[0], minutes=w[3]) for w in W]):
+            own = [{k: v for k, v in one.items() if k not in ('metal', 'minutes')} for one in job]
+            par = dict(metal=job[0]['metal'], pallets=own, nc=str(nc) if nc else '')
+            minutes = round(sum(one['minutes'] for one in job), 1)
+            out.append((', '.join(one['name'] for one in job), dict(list='mill', pieces=len(job), par=par), minutes))
+        return out
     first = {}
     key = lambda w: (w[2].get('metal', ''), w[2].get('wheel', ''), w[2].get('d', w[1]), w[2].get('lead', 0))
     for w in W:

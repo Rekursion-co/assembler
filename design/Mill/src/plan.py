@@ -1,17 +1,20 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, data/clamps.csv, data/parts_in_reach.csv and data/reach.csv.
 
 python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py data/proof.csv of `verify mill proof` and data/drilled.csv of drillproof.py.
-A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix,
-and needs no more cutters than the disc holds.
+A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix.
+The work needs more kinds of cutters than the disc holds, and a person changes them. So the kinds are sorted into a few fillings of the disc, as few as possible,
+and each pallet needs only the cutters of one of them. Pallets with the same filling follow each other. design/Control/disc.py counts what a person changes.
 Places are counted from the left front corner of the pallet: u along its long side, v away from the aisle, in mm.
 Blanks stand in rows. Each row leans on a bar in front of it. The bar behind it carries the clamps, one or more for each blank.
 """
 
 import collections
 import csv
+import itertools
 import json
 import math
 import pathlib
+import random
 
 from work import need
 
@@ -19,7 +22,11 @@ HOME = pathlib.Path(__file__).resolve().parents[1]
 ROOM = {'outline': (468.0, 236.0), 'holes': (500.0, 240.0)}
 SIDE = 16.0  # beside blanks that are milled all round, for the cutter. Blanks that only get holes may reach the ends
 TALL = 192.0  # height of the blank and length of the cutter below its holder: the spindle has no more travel
+METALS = 'steel', 'soft'  # in this order
+SHELVES = 3  # in the store
 POCKETS = 15  # and one for the probe
+SHORT = 20_000  # moves with which fillings() looks whether so many fillings could be enough
+LONG = 200_000  # and with which it looks again when that came near
 TALL_ROOM = 95.0  # a higher blank fills the shelf up to the next pallet: the place above it stays empty
 STRIP, LOW = (
     32.0,
@@ -122,14 +129,73 @@ def why_not(r, out):
     return ''
 
 
-def pack(sides):
-    """Rows of blanks on pallets, the deepest first."""
+def fillings(sets):
+    """As few sets of cutters as possible, none larger than the disc, so that each of the given sets lies in one of them. Tries random moves that get rarer, always the same ones."""
+    kinds = sorted({c for s in sets for c in s})
+    sets = sorted({tuple(sorted(s)) for s in sets}, key=lambda s: (-len(s), s))
+    sets = [s for i, s in enumerate(sets) if not any(set(s) < set(b) for b in sets[:i])]
+    for many in range(math.ceil(len(kinds) / POCKETS), len(sets) + 1):
+        near = 9
+        for seed in range(16):
+            moves = SHORT if seed < 4 else LONG
+            if seed >= 4 and near > 3:
+                break
+            rng = random.Random(seed)
+            on = [rng.randrange(many) for _ in sets]
+            count = [collections.Counter() for _ in range(many)]
+            for s, k in zip(sets, on):
+                count[k].update(s)
+            size = [len(c) for c in count]
+            over = lambda n: max(0, n - POCKETS)
+            left = sum(map(over, size))
+            for i in range(moves):
+                if not left:
+                    return [set(c) for c in count if c]
+                j, k = rng.randrange(len(sets)), rng.randrange(many)
+                o = on[j]
+                if k == o:
+                    continue
+                less = sum(count[o][c] == 1 for c in sets[j])
+                more = sum(c not in count[k] for c in sets[j])
+                gain = over(size[o] - less) - over(size[o]) + over(size[k] + more) - over(size[k])
+                bad = gain + 0.05 * (more - less)
+                if bad <= 0 or rng.random() < math.exp(-bad / (1.02 - i / moves)):
+                    for c in sets[j]:
+                        count[o][c] -= 1
+                        if not count[o][c]:
+                            del count[o][c]
+                    count[k].update(sets[j])
+                    size[o], size[k], on[j], left = size[o] - less, size[k] + more, k, left + gain
+                    near = min(near, left)
+    raise ValueError('a blank needs more cutters than the disc holds')
+
+
+def in_line(discs):
+    """The fillings of each metal in the order in which a person changes the fewest cutters, also between steel and aluminium."""
+    change = lambda L: sum(len(b - a) for a, b in zip(L, L[1:]))
+    ways = {m: list(itertools.permutations(L)) if len(L) < 7 else [tuple(L)] for m, L in discs.items()}
+    best = min(itertools.product(*(ways[m] for m in METALS if m in ways)), key=lambda q: change(sum(q, ())))
+    return dict(zip((m for m in METALS if m in ways), best))
+
+
+def pack(sides, discs):
+    """Rows of blanks on pallets, the deepest first. discs: metal -> fillings of the disc. A pallet belongs to one of them."""
     pallets = []
+    fits = {}  # which fillings hold these cutters
+    for s in sides:
+        key = s['metal'], tuple(sorted(s['cut']))
+        if key not in fits:
+            fits[key] = [k for k, d in enumerate(discs[s['metal']]) if s['cut'] <= d]
+        s['discs'] = fits[key]
+    need = collections.Counter()  # blanks that have no other choice
+    for s in sides:
+        if len(s['discs']) == 1:
+            need[s['metal'], s['discs'][0]] += s['ways'][0][0] * s['ways'][0][1]
     for s in sorted(sides, key=lambda s: (s['high'] <= TALL_ROOM, -s['ways'][0][1], -s['ways'][0][0], s['program'])):
         best, tall = None, s['high'] > TALL_ROOM
         for p in pallets:
             new = len(s['cut'] - p['cutters'])
-            if p['metal'] != s['metal'] or len(p['cutters']) + new > POCKETS or tall and not p['tall']:
+            if p['metal'] != s['metal'] or p['disc'] not in s['discs'] or tall and not p['tall']:
                 continue
             if p['kg'] + s['kg'] > B['full_kg']:
                 continue
@@ -148,7 +214,16 @@ def pack(sides):
                 break
         if best is None:
             a, b, n, marks = s['ways'][0]
-            p = dict(metal=s['metal'], cutters=set(), rows=[], next=B['stop_deep'], kg=OWN['pallet'], tall=tall)
+            disc = max(s['discs'], key=lambda k: need[s['metal'], k])
+            p = dict(
+                metal=s['metal'],
+                disc=disc,
+                cutters=set(),
+                rows=[],
+                next=B['stop_deep'],
+                kg=OWN['pallet'],
+                tall=tall,
+            )
             pallets.append(p)
             best = (0, p, None, seat(s['kind'], 0.0, a, n), a, b, n, marks)
         _, p, row, (u, clamps), a, b, n, marks = best
@@ -173,15 +248,24 @@ def pack(sides):
 
 
 def in_turn(pallets):
-    """Steel first, then aluminium. Pallets with many bars take turns with those that need few, so six pallets share a few bars."""
+    """Steel first, then aluminium, and one filling of the disc after the other. Pallets with many bars take turns with those that need few, so six pallets share a few bars.
+    A person brings three pallets at once. One with high blanks comes first of them: it lies on the top shelf, and no other one above it.
+    """
     out = []
-    for metal in ('steel', 'soft'):
+    for metal, disc in sorted({(p['metal'], p['disc']) for p in pallets}, key=lambda k: (METALS.index(k[0]), k[1])):
         rest = sorted(
-            (p for p in pallets if p['metal'] == metal),
+            (p for p in pallets if (p['metal'], p['disc']) == (metal, disc)),
             key=lambda p: (len(p['rows']), sum(r['clamps'] for r in p['rows'])),
         )
+        line = []
         while rest:
-            out.append(rest.pop(0 if len(out) % 2 else -1))
+            line.append(rest.pop(0 if len(line) % 2 else -1))
+        first = [i for i in range(0, len(line), SHELVES) if not line[i]['empty_above']]
+        for i in [i for i, p in enumerate(line) if p['empty_above'] and i % SHELVES]:
+            j = min(first, key=lambda j: (abs(len(line[j]['rows']) - len(line[i]['rows'])), abs(j - i)))
+            line[i], line[j] = line[j], line[i]
+            first.remove(j)
+        out += line
     return out
 
 
@@ -219,14 +303,16 @@ def main():
             cut = {q.split(':')[0]: float(q.split(':')[1]) for q in r['cutters'].split()}
             good += [dict(program=r['program'], part=r['part'], kind=r['kind'], metal=r['metal'], ways=places(r), high=high, kg=kg, seconds=float(r['seconds']), cut=set(cut), times=cut, hand=r['hand'].split(' ')[0] or '0') for _ in range(n)]  # fmt: skip
             hours[r['metal']] += float(r['seconds']) * n / 3600
-    pallets = in_turn(pack(good))
+    discs = in_line({m: fillings([s['cut'] for s in good if s['metal'] == m]) for m in {s['metal'] for s in good}})
+    pallets = in_turn(pack(good, discs))
+    first = {k: i for i, k in enumerate(dict.fromkeys((p['metal'], p['disc']) for p in pallets), 1)}
     rows, bars, each = [], [], collections.defaultdict(lambda: [0.0, 0.0, 0, 0])
     for i, p in enumerate(pallets, 1):
         sides = [s for row in p['rows'] for s in row['sides']]
         cut = sum(s['seconds'] for s in sides)
         fixed = P['swap_s'] + (len(p['cutters']) + 1) * P['change_s'] + len(sides) * P['probe_s']
         area = sum(s['ways'][0][0] * s['ways'][0][1] for s in sides) / (B['long'] * B['wide'])
-        rows.append(dict(pallet=i, metal=p['metal'], blanks=len(sides), bars=len(p['rows']), clamps=sum(r['clamps'] for r in p['rows']), cutters=' '.join(sorted(p['cutters'])),
+        rows.append(dict(pallet=i, metal=p['metal'], blanks=len(sides), bars=len(p['rows']), clamps=sum(r['clamps'] for r in p['rows']), disc=first[p['metal'], p['disc']], cutters=' '.join(sorted(p['cutters'])),
                          high=max(s['high'] for s in sides), kg=round(p['kg'], 1), empty_above=int(p['empty_above']), covered=round(area, 3), cut_s=round(cut), other_s=round(fixed),
                          people_s=round(60 * (P['load_min'] + P['people_min'] * len(sides))),
                          programs='|'.join(f'{s["program"]}@{s["u"]:g},{row["v"]:g}{s["marks"]}' for row in p['rows'] for s in row['sides'])))  # fmt: skip
@@ -247,6 +333,7 @@ def main():
     write('clamps.csv', bars)
     write('pallets.csv', rows)
     write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3] + alone[k] * int(of[k][0]['pieces'])) for k, v in sorted(each.items())])  # fmt: skip
+    write('fillings.csv', [dict(disc=first[k], metal=k[0], pallets=sum((p['metal'], p['disc']) == k for p in pallets), cutters=' '.join(sorted(set().union(*(p['cutters'] for p in pallets if (p['metal'], p['disc']) == k))))) for k in first])  # fmt: skip
     write('reach.csv', [dict(source=k[0], result=k[1], pieces=v) for k, v in sorted(count.items())])
     total = sum(r['cut_s'] + r['other_s'] for r in rows) / 3600
     print(len(good), 'blanks on', len(rows), 'pallets |', {k: round(v) for k, v in hours.items()}, 'h of cutting,', round(total), 'h with everything |',

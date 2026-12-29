@@ -170,6 +170,7 @@ python simcell.py Axis Lift      # both with simulated hardware and their pages
 python holes.py --test           # what finds the holes in the pictures of the axis cell
 python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
+python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
@@ -197,6 +198,15 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 What a person has to do is written with each tray in `../Axis/data/trays.csv` and `axes_on_trays.csv`: which parts lie on it, and what the cell leaves over. After a stop while a screw turns, a rail is measured or an axis runs in, that axis is a case for a person: the rest of the tray goes on.
 
 If the power goes away while the hook holds a tray, the table does not look for its home mark until the hook is back, because it would pull at the tray. When the lift says that the safety controller holds it, look at the shutter first: *Reset* and *Start* at the axis cell shut it.
+
+**The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 32 kinds. The pallets are sorted into nine fillings of the disc, so somebody changes cutters 24 times in one line and not 212 times. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
+
+- Before a pallet the page says which cutter goes into which place, which one comes out, and which one has to be a new one. Press *Open*, open the chip hatch, turn the disc by hand and change only what the page names. Read the number on each holder twice.
+- The program counts how long each cutter has worked: 20 hours in aluminium or 3 hours in steel are its whole life. These two numbers are assumptions, `wear_h_soft` and `wear_h_steel` in `../Mill/inputs/process.csv`. Correct them when you know your cutters.
+- Then it measures each new cutter, before the table goes under the spindle. Stay until that is done. A cutter that sits more than 1 mm too long or 1.5 mm too short stops the mill, and the page names it.
+- It measures again before each use. When the length is another one than the last time, the page asks whether it is the right cutter. When a new cutter is exactly as long as the old one, it asks whether it is really new.
+- **What nothing can see:** two new cutters of the same length in each other's place, at their first use.
+- A pallet with a blank higher than 95 mm, or higher than 72 mm in the front row, goes onto the top shelf. The list of work puts it first in its job, and the program refuses another order.
 
 **The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
 
