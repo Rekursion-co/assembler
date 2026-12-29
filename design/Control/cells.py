@@ -1110,7 +1110,7 @@ class Unit(R.Machine):
             s.peak[r['what']] = 0.0
             return True
         top = s.peak.pop(r['what'], None)
-        return top is None or top >= r['low'] or s.fail(r)  # None: the program was started anew on the way
+        return top is None or top >= r['low'] or s.fail(r)  # None: there was a stop on the way
 
     def _feel(s, r, new):
         """From now on the probe is watched until the axis has arrived. rest: so far may the ball be pushed at the end of the way."""
@@ -1902,6 +1902,7 @@ class Unit(R.Machine):
         if was == 'RUN' and s.state != 'RUN':
             s._quiet()
             s.stopped = True
+            s.peak = {}  # what is left of the way may be too short to feel anything
         if s.state not in ('RUN', 'READY') and s.job and s.job != R.BY_HAND and not s.moving:
             if s.run:
                 s.tau, s.run = s.run.now, None

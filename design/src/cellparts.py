@@ -42,7 +42,7 @@ SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not
 DENSITY = {  # g/cm3
     'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'bronze': 8.8, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
     'plastic with PTFE': 1.6, 'felt': 0.3, 'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
-    'plywood': 0.65,
+    'plywood': 0.65, 'spring steel': 7.9,
 }  # fmt: skip
 CUT = ('mill', 'bar', 'turn')  # made by taking metal away
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}

@@ -549,7 +549,9 @@ def pressed(film):
                     bad.append(
                         f'{film.cell} at {t:.0f} s: after a stop {m.name} would press on {r["what"]} at {b:.1f} mm, the list pressed at {a:.1f} mm'
                     )
-    if film.cell == 'Motors' and not n:
+    if (
+        film.cell == 'Motors' and not n and film.spec['list'] != 'force block'
+    ):  # there the press only touches and goes up again
         bad.append('Motors: the hot plate does not get its force back after a stop')
     return n, bad[:3]
 
@@ -629,6 +631,7 @@ BLIND = [
     ('*', 'Work light has no effect', 'a person sees that it is dark'),
     ('*', 'Stack light .* has no effect', 'a person sees it, the page says the same'),
     ('*', 'Cabinet fan has no effect', 'only when the cabinet gets too warm: its thermometer stops the cell'),
+    ('Gauge', '(Puff|Cutter air) valve has no effect', 'the job master rings proves both at its start, every day'),
     ('Lathe', 'Coolant level stuck at 1', 'the flow switch stops the wheel, and once a month a person pushes it down'),
     ('Mill', 'Oil mist unit has no effect', 'a person looks once a week, cells/care.csv'),
     ('Mill', 'Filter thermostat stuck at 1', 'the thermometer beside it sees the same fire'),
@@ -1545,8 +1548,7 @@ def main():
                 seen[r['cell']] |= set(r['plan'])
                 total += r['n']
                 blind |= {(r['cell'], b) for b in r['blind']}
-                miss = sum(1 for b in r['bad'] if b.split(', ', 1)[1].split(':')[0])
-                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['edges']} new starts between two records, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
+                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['edges']} new starts between two records, {r['drops']} dropped jobs, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
                 r['text'] and print(r['text'])
     blind -= {(c, n) for c, L in seen.items() for n in L}
     for c, L in none.items():  # a signal that one kind of job does not use must be used by another one

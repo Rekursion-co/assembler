@@ -103,13 +103,13 @@ A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two
 Some ends are softer than the rest of their cable, or go through a slip ring:
 
 - W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A.
-- W Spring contacts: eight soft silicone wires of 0.08 mm2, they carry signals of a test.
+- W Spring contacts: six soft silicone wires of 0.08 mm2: the four of the motor, and two of the leak test. They carry signals of a test.
 - W Hand drive: seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv.
 - W Runner wrist home: three soft silicone wires of 0.08 mm2 in one jacket.
 - WE Wrist motor: six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted.
 - WM Wrist motor: four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A.
 - W Wire sensor: soft silicone, signals only.
-- W Leak test: three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable.
+- W Leak test: two soft silicone wires of 0.14 mm2 for 600 V, from the contact B- and from the stack. The test drives less than 1 mA, the rest of its way is the usual cable.
 
 ## Order of work
 

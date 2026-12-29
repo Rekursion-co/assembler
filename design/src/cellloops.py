@@ -1,5 +1,6 @@
 """Room for the cables and hoses that run to moving parts of the cells. python cellloops.py [Cell ...] [--say | --check | --test]
 python cellloops.py Cell --only=GROUP,GROUP --say looks for new loops of these groups and leaves all others where they are
+python cellloops.py Cell --less takes out what no loop has to lead any more. A loop that gets thinner keeps its room, so its place and its size stay
 
 Every group that moves and carries a device gets a loop from a clamp on it to a clamp on the group that carries it. The
 shape is a U loop that rolls for a straight way and a bow or a coil round the axis for a turn. In small steps over the whole
@@ -905,6 +906,10 @@ def main():
         print('\n'.join(bad))
         print(f'cellloops: {"planted faults not found" if "--test" in sys.argv else "faults"} {len(bad)}')
         return len(bad)
+    if '--less' in sys.argv:
+        for cell in names:
+            write(cell, less(riders(cell, cc.Cell(cell)), cc.rows(cell, 'data/loops.csv')))
+        return 0
     bad = 0
     with ProcessPoolExecutor(3) as pool:
         for cell in names:
@@ -916,6 +921,16 @@ def main():
             bad += len(shut)
             write(cell, R)
     return bad
+
+
+def less(need, R):
+    out = []
+    for r in R:
+        names = r['what'].split(', ')
+        left = [n for n in names if n in {q[0] for q in need.get(r['group'], ())}]
+        if left:  # a loop that leads nothing goes as a whole
+            out.append(r | dict(what=', '.join(left), cables=len(left)))
+    return out
 
 
 def write(cell, R):

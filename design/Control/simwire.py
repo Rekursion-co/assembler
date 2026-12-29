@@ -533,6 +533,13 @@ def live(cell='Lathe', show=False):
     name, spec, h.w.tray = SHORT[cell]
     f.shop.add(name, spec)
     ask('list go')
+    until(lambda: f.shop.care.open(), 5.0, 'nobody asks for the float of the coolant')
+    time.sleep(0.5)
+    if m.job:
+        bad.append('a job begins before somebody has pushed the float down')
+    h.w.gone.add('coolant')  # the person pushes the float down and lets it go
+    time.sleep(2.0)
+    h.w.gone.discard('coolant')
     until(lambda: wheel.v > 50 and m.job, 90.0, 'the wheel does not turn')
     hang[0] = 0.6
     until(lambda: m.latch and wheel.state == odrive.IDLE, 3.0, 'the program hung and nothing stopped')

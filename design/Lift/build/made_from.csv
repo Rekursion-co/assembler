@@ -6,7 +6,7 @@ table,Lift/data/held.csv,67407b6f36c024f2b01351737facd052
 table,Lift/data/around.csv,94c34a20309b2a6096a713a6b6d792bc
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 script,src/cellsheets.py,cc0dd9195b81577dd5256cf852e73443
-script,src/cellparts.py,1511579922b1e9022ae8bc6d540863a5
+script,src/cellparts.py,fa92411c6bbf785b8a0c7c438cc2b1fd
 script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
 script,src/cellorder.py,e9033d82d264895823e1f8f046fab0e2
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801

@@ -15,7 +15,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 4 | [marked.csv](marked.csv) | 1 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 10 seams with size, length, filler, order, and what is milled afterwards |
 | 5 | [inspection.csv](inspection.csv) | 142 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 254 steps to put 231 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 257 steps to put 234 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 

@@ -515,6 +515,7 @@ def test_size():
 
     P, B, K, man = simcell.world(['Lathe'])
     S = shop.shop(K['Lathe'])
+    S.care.rest()  # the float of the coolant is asked for before the first job
     p = panel.Panel(K['Lathe'], S)
     q, w, m, bad = K['Lathe'].q, B.w['Lathe'], P.m['Lathe'], []
     name, plan = next((n, t) for n, t in q['turned'].items() if any(o.get('fit') for o in t['sides'][0]['ops']))
