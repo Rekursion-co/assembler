@@ -190,8 +190,8 @@ def screw(d, mid, top, vs, head, shelf, back, zn):
         pair.append(b)
     k = d.buy('bearing ring', g, p.rod('w', mid, vs, 14.6, top - 8, top - 6.8, 11.5), 'retaining ring 28')
     c.hold(k, block, 'snaps into its groove')
-    rod = d.add('screw', g, [p.rod('w', mid, vs, 6, 293, 308), p.rod('w', mid, vs, 8, 308, t), p.rod('w', mid, vs, 6, t, top - 8), p.rod('w', mid, vs, 6, top - 8, top + 6)],
-                'turn', ST, item='threaded rod M16', note='M12 x 1 at its upper end')  # fmt: skip
+    rod = d.add('screw', g, [p.rod('w', mid, vs, 6, 293, 308), p.rod('w', mid, vs, 8, 308, t), p.rod('w', mid, vs, 6, t, top - 8), p.rod('w', mid, vs, 6, top - 8, top + 6), p.rod('w', mid, vs, 4, top + 6, top + 16)],
+                'turn', ST, item='threaded rod M16', note='M12 x 1 at its upper end, above it a hexagon for a socket: with it a person brings a stuck tray down')  # fmt: skip
     for b in pair:
         c.hold(rod, b, 'the nut above pulls its shoulder against them')
     k = d.buy('screw nut', g, p.rod('w', mid, vs, 10.5, top - 8, top - 1, 6.05), 'nut M12 x 1')
@@ -224,7 +224,7 @@ def screw(d, mid, top, vs, head, shelf, back, zn):
     c.hold(e, house, 'turned into the thread M8 x 1 until 1 mm is left to the catch nut, its nut holds it')
 
 
-def shaft(d, long, up, high, head, top):
+def shaft(d, long, up, high, head, top, screw):
     """Frame of square tube in one piece, plywood all round, and a door for the tray at the outer end. The guard is the inner wall, above it a sheet closes the shaft."""
     c, p, g, n = d.c, d.p, 'base', d.n
     a0, a1, b0, b1, zt = -10.0, long + 50.0, -200.0, 399.0, top + 37.0
@@ -271,12 +271,22 @@ def shaft(d, long, up, high, head, top):
         'wall right': (p.box(a0, a1 - WALL, b1 - WALL, b1, GAP, zt), []),
         'roof': (
             p.box(a0, a1, b0, b1, zt, zt + WALL),
-            [p.box(a0 - 1, a0 + 40, *CAR, zt - 1, zt + 10)] if zt > 2200 else [],
+            [
+                p.rod('w', mid, screw, 15, zt - 1, zt + 10),
+                *([p.box(a0 - 1, a0 + 40, *CAR, zt - 1, zt + 10)] if zt > 2200 else []),
+            ],
         ),
     }
     walls = {
         k: d.add(k, g, b, 'sheet', PLY, cut=q, note='a wide washer M6 under every head') for k, (b, q) in walls.items()
     }
+
+    # below this hole the screw turns, so its plug comes out with a tool only
+    k = d.add('plug plate', g, p.box(mid - 42, mid + 42, screw - 25, screw + 25, zt - 10, zt), 'bar', AL, cut=[p.rod('w', mid, screw, 15, zt - 11, zt + 1)])  # fmt: skip
+    q = d.add('roof plug', g, [p.rod('w', mid, screw, 14.9, zt, zt + WALL), p.box(mid - 30, mid + 30, screw - 20, screw + 20, zt + WALL, zt + WALL + 2)], 'print', 'PETG', note='comes out when the screw has to be turned by hand')  # fmt: skip
+    for s in (-1, 1):
+        d.screw('M4', 12, (mid + 36 * s, screw, zt + WALL), '-w', [walls['roof'], k], sink=4)
+        d.screw('M4', 20, (mid + 22 * s, screw, zt + WALL + 2), '-w', [q, walls['roof'], k])
 
     def fix(wall, on, at, way):
         t = d.nut('wall nut', on, at, way, 'rivet nut M6', RIVET_NUT, 4.5)
@@ -368,7 +378,7 @@ def lift(c, r):
     front, back, zn = slide(d, mid, m)
     platform(d, long, front)
     screw(d, mid, top, vs, head, shelf, back, zn)
-    _, rails, walls, b, a1 = shaft(d, long, up, float(r['tray_high_mm']), head, top)
+    _, rails, walls, b, a1 = shaft(d, long, up, float(r['tray_high_mm']), head, top, vs)
     door(d, rails, walls['wall out'], b, a1)
     c.axis(n, n, 'base', 'slide', (0, 0, 1), (0, 0, 0), 0, up - LOW, 0, 'M57B', 2, 'brings the tray up, catch nut under the nut', speed=10, accel=50, brake=True, eff=0.19)  # fmt: skip
     return p

@@ -1,11 +1,11 @@
 strip,terminal,stands_in,what,wires,use
 F1,1,axis cabinet,fuses of 24 V that stays on,33,24 V for drives
-F1,2,axis cabinet,fuses of 24 V that stays on,202 215,24 V for modules
-F1,3,axis cabinet,fuses of 24 V that stays on,252,24 V for outputs
-F1,4,axis cabinet,fuses of 24 V that stays on,257,24 V for sensors
+F1,2,axis cabinet,fuses of 24 V that stays on,202,24 V for modules
+F1,3,axis cabinet,fuses of 24 V that stays on,250,24 V for outputs
+F1,4,axis cabinet,fuses of 24 V that stays on,255,24 V for sensors
 F1,bar,axis cabinet,fuses of 24 V that stays on,31,24 V of G1
 F2,1,axis cabinet,fuses of 24 V that a stop cuts,37,24 V for brakes
-F2,2,axis cabinet,fuses of 24 V that a stop cuts,275,24 V for valves
+F2,2,axis cabinet,fuses of 24 V that a stop cuts,273,24 V for valves
 F2,bar,axis cabinet,fuses of 24 V that a stop cuts,35,24 V of G2
 F3,1,axis cabinet,fuses of 48 V,26 28,48 V of U1
 F3,2,axis cabinet,fuses of 48 V,88 90,48 V of U2
@@ -15,67 +15,65 @@ F3,zero 1,axis cabinet,fuses of 48 V,27 29,"48 V of U1, zero"
 F3,zero 2,axis cabinet,fuses of 48 V,89 91,"48 V of U2, zero"
 F3,zero 3,axis cabinet,fuses of 48 V,149 151,"48 V of U3, zero"
 F3,zero bar,axis cabinet,fuses of 48 V,25,zero of G3
-PE,1,cabinet,earth bar in the cabinet of the cell,325,earth
-PE,2,cabinet,earth bar in the cabinet of the cell,326,earth
-PE,3,cabinet,earth bar in the cabinet of the cell,327,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,328,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,329,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,330,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,331,earth of the cell
+PE,1,axis cabinet,earth bar in the cabinet of the cell,323,earth
+PE,2,axis cabinet,earth bar in the cabinet of the cell,324,earth
+PE,3,axis cabinet,earth bar in the cabinet of the cell,325,earth
+PE,4,axis cabinet,earth bar in the cabinet of the cell,326,earth
+PE,5,axis cabinet,earth bar in the cabinet of the cell,327,earth
+PE,6,axis cabinet,earth bar in the cabinet of the cell,328,earth
+PE,main,axis cabinet,earth bar in the cabinet of the cell,329,earth of the cell
 PEC,1,axis cabinet,earth bar in the axis cabinet,13,earth
 PEC,2,axis cabinet,earth bar in the axis cabinet,18,earth
 PEC,3,axis cabinet,earth bar in the axis cabinet,23,earth
 PEC,4,axis cabinet,earth bar in the axis cabinet,30,earth
 PEC,5,axis cabinet,earth bar in the axis cabinet,92,earth
 PEC,6,axis cabinet,earth bar in the axis cabinet,152,earth
-PEC,main 7,axis cabinet,earth bar in the axis cabinet,331,earth of the cell
-X0,1,cabinet,zero of 24 V,216 218,zero for modules
-X0C,0,axis cabinet,zero of 24 V in the axis cabinet,297 299 304 306 318 320,coil K71
+PEC,main 7,axis cabinet,earth bar in the axis cabinet,329,earth of the cell
+X0C,0,axis cabinet,zero of 24 V in the axis cabinet,295 297 302 304 316 318,coil K71
 X0C,1,axis cabinet,zero of 24 V in the axis cabinet,32 36,zero of G1
 X0C,2,axis cabinet,zero of 24 V in the axis cabinet,39 95,zero of 24 V
 X0C,3,axis cabinet,zero of 24 V in the axis cabinet,155 204,zero of 24 V
 X0C,4,axis cabinet,zero of 24 V in the axis cabinet,208 212,supply of M2
-X0C,5,axis cabinet,zero of 24 V in the axis cabinet,216 223,zero for modules
-X0C,6,axis cabinet,zero of 24 V in the axis cabinet,277,converter for 12 V
-X12C,1,axis cabinet,12 V,278 279,12 V of the small actuators
-X12C,2,axis cabinet,12 V,282,12 V of the small actuators
-X12ZC,1,axis cabinet,zero of 12 V,280 281,12 V of the small actuators
-X12ZC,2,axis cabinet,zero of 12 V,283,12 V of the small actuators
-X1C,1,axis cabinet,signals from the field,234 235,"place, 4 to 20 mA"
-X1C,2,axis cabinet,signals from the field,238 239,"place, 4 to 20 mA"
-X1C,3,axis cabinet,signals from the field,247 248,"place, 4 to 20 mA"
-X1C,4,axis cabinet,signals from the field,250 251,"place, 4 to 20 mA"
-X1C,5,axis cabinet,signals from the field,264 265,1 while a tray lies against the stop of the first place
-X1C,6,axis cabinet,signals from the field,267 268,1 while a tray lies against the stop of the second place
-X1C,7,axis cabinet,signals from the field,270 271,1 while the shutter is shut
-X1C,8,axis cabinet,signals from the field,273 274,1 while the shutter is wide open
-XA,23,axis cabinet,strip of the safety circuit,284 285,"Hatch lock, channel 1"
-XA,24,axis cabinet,strip of the safety circuit,286 287,"Hatch lock, channel 1"
-XA,25,axis cabinet,strip of the safety circuit,288 289,"Hatch lock, channel 2"
-XA,26,axis cabinet,strip of the safety circuit,290 291,"Hatch lock, channel 2"
-XA,27,axis cabinet,strip of the safety circuit,292 293,open button not pressed
-XA,28,axis cabinet,strip of the safety circuit,294 295,open button not pressed
-XA,29,axis cabinet,strip of the safety circuit,310 311,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,30,axis cabinet,strip of the safety circuit,312 313,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,31,axis cabinet,strip of the safety circuit,315 316,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,32,axis cabinet,strip of the safety circuit,317 318,"solenoid of Hatch lock, zero"
-XA,33,axis cabinet,strip of the safety circuit,321 322,reset
-XA,34,axis cabinet,strip of the safety circuit,323 324,reset
-XAGNDC,1,axis cabinet,zero of the analog outputs,236 237,zero of the analog outputs
-XAGNDC,2,axis cabinet,zero of the analog outputs,249,"place, 4 to 20 mA"
-XB,1,cabinet,"wire B of the bus, because the input board has one terminal for it",220 221,"RS485 line 7, address 4"
-XB,2,cabinet,"wire B of the bus, because the input board has one terminal for it",225,"RS485 line 7, address 6"
+X0C,5,axis cabinet,zero of 24 V in the axis cabinet,216 221,supply of M4
+X0C,6,axis cabinet,zero of 24 V in the axis cabinet,275,converter for 12 V
+X12C,1,axis cabinet,12 V,276 277,12 V of the small actuators
+X12C,2,axis cabinet,12 V,280,12 V of the small actuators
+X12ZC,1,axis cabinet,zero of 12 V,278 279,12 V of the small actuators
+X12ZC,2,axis cabinet,zero of 12 V,281,12 V of the small actuators
+X1C,1,axis cabinet,signals from the field,232 233,"place, 4 to 20 mA"
+X1C,2,axis cabinet,signals from the field,236 237,"place, 4 to 20 mA"
+X1C,3,axis cabinet,signals from the field,245 246,"place, 4 to 20 mA"
+X1C,4,axis cabinet,signals from the field,248 249,"place, 4 to 20 mA"
+X1C,5,axis cabinet,signals from the field,262 263,1 while a tray lies against the stop of the first place
+X1C,6,axis cabinet,signals from the field,265 266,1 while a tray lies against the stop of the second place
+X1C,7,axis cabinet,signals from the field,268 269,1 while the shutter is shut
+X1C,8,axis cabinet,signals from the field,271 272,1 while the shutter is wide open
+XA,23,axis cabinet,strip of the safety circuit,282 283,"Hatch lock, channel 1"
+XA,24,axis cabinet,strip of the safety circuit,284 285,"Hatch lock, channel 1"
+XA,25,axis cabinet,strip of the safety circuit,286 287,"Hatch lock, channel 2"
+XA,26,axis cabinet,strip of the safety circuit,288 289,"Hatch lock, channel 2"
+XA,27,axis cabinet,strip of the safety circuit,290 291,open button not pressed
+XA,28,axis cabinet,strip of the safety circuit,292 293,open button not pressed
+XA,29,axis cabinet,strip of the safety circuit,308 309,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,30,axis cabinet,strip of the safety circuit,310 311,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,31,axis cabinet,strip of the safety circuit,313 314,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,32,axis cabinet,strip of the safety circuit,315 316,"solenoid of Hatch lock, zero"
+XA,33,axis cabinet,strip of the safety circuit,319 320,reset
+XA,34,axis cabinet,strip of the safety circuit,321 322,reset
+XAGNDC,1,axis cabinet,zero of the analog outputs,234 235,zero of the analog outputs
+XAGNDC,2,axis cabinet,zero of the analog outputs,247,"place, 4 to 20 mA"
+XBC,1,axis cabinet,"wire B of the bus, because the input board has one terminal for it",218 219,"RS485 line 7, address 4"
+XBC,2,axis cabinet,"wire B of the bus, because the input board has one terminal for it",223,"RS485 line 7, address 6"
 XbrakesC,1,axis cabinet,"24 V, group brakes",37 38,24 V for brakes
 XbrakesC,2,axis cabinet,"24 V, group brakes",94 154,"brakes and home switches, off in a stop"
 XdrivesC,1,axis cabinet,"24 V, group drives",33 34,24 V for drives
 XdrivesC,2,axis cabinet,"24 V, group drives",93 153,"electronics of the drive, stays on"
-Xmodules,1,cabinet,"24 V, group modules",215 217,24 V for modules
 XmodulesC,1,axis cabinet,"24 V, group modules",202 203,24 V for modules
 XmodulesC,2,axis cabinet,"24 V, group modules",207 211,supply of M2
-XmodulesC,3,axis cabinet,"24 V, group modules",222,supply of M6
-XoutputsC,1,axis cabinet,"24 V, group outputs",252 253,24 V for outputs
-XsensorsC,1,axis cabinet,"24 V, group sensors",257 258,24 V for sensors
-XsensorsC,2,axis cabinet,"24 V, group sensors",260 263,1 while both contactors of the cell are closed
-XsensorsC,3,axis cabinet,"24 V, group sensors",266 269,1 while a tray lies against the stop of the second place
-XsensorsC,4,axis cabinet,"24 V, group sensors",272,1 while the shutter is wide open
-XvalvesC,1,axis cabinet,"24 V, group valves",275 276,24 V for valves
+XmodulesC,3,axis cabinet,"24 V, group modules",215 220,supply of M4
+XoutputsC,1,axis cabinet,"24 V, group outputs",250 251,24 V for outputs
+XsensorsC,1,axis cabinet,"24 V, group sensors",255 256,24 V for sensors
+XsensorsC,2,axis cabinet,"24 V, group sensors",258 261,1 while both contactors of the cell are closed
+XsensorsC,3,axis cabinet,"24 V, group sensors",264 267,1 while a tray lies against the stop of the second place
+XsensorsC,4,axis cabinet,"24 V, group sensors",270,1 while the shutter is wide open
+XvalvesC,1,axis cabinet,"24 V, group valves",273 274,24 V for valves

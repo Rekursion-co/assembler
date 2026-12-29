@@ -10,3 +10,4 @@ shut and moving,danger,car of the axis cell,1184 -112 2440 1250 40 2571,fetches 
 door open without power,open,Axis lift door*,,the lock lets it open only when the contactors have dropped
 door open without power,danger,way into the axis cell,1036 -84 2393 1356 -82 2517,the hook of the cell may still move behind its shutter
 *,still,Axis lift door,,a person opens it while its lock lets go
+*,closes,Axis lift roof plug,,"two screws M4 hold it over the hole above the screw, so it comes out with a tool only"

@@ -32,6 +32,17 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 - **The lift moves only while its door is locked.** The lock and the bolt in it each open a contact of their own, and two contactors in series cut motor and brake. Two seconds after that the lock lets the door go.
 - **It also stands while the shutter of the axis cell is open.** Then the cell pulls or pushes a tray. The lock of the door gets no current in that time.
 
+## If a tray is stuck
+
+Two people, and the main switch of the [axis cabinet](../Electrical/AxisCabinet/README.md) is off and has a padlock.
+
+1. Take off the front wall: twelve screws M6 and 9 kg with its door. Lean it beside the lift with its cables on. So the cables of lock and buttons need a loop of 1 m when somebody wires the lift.
+2. Loosen the upper clamp screw of the coupling. Now the rod turns without the motor and its brake. Its thread still holds the tray.
+3. One person stands on the platform of the axis cell and takes the plug out of the roof of the lift: two screws M4.
+4. A hand drill with a socket of 8 mm turns the hexagon at the upper end of the rod, slowly. 760 turns bring the slide from the top to the door.
+5. The other person stands in front, keeps their hands outside, watches the slide and says stop.
+6. Plug in with its two screws, because nothing else keeps a hand from the turning rod. Coupling tight, wall on, one trip without a tray before anybody uses the lift again.
+
 ## What the simulation shows
 
 | Question | Answer |
@@ -55,7 +66,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 - **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it. The rod is 2,201 mm long, cut from one of 2,440 mm.
 - The floor has to hold eight anchors M10. Nobody has looked at the concrete.
 - The control program has only run with simulated drives, sensors and a simulated axis cell ([../Control/START.md](../Control/START.md), part 8). It runs in one program with the axis cell on the same computer: the cell opens its shutter, the lift hands over the tray and waits until the shutter is shut again.
-- A person still needs a working platform with a rail to repair the cell up there.
+- Nobody has tried how a stuck tray comes down by hand.
 
 ## The files
 

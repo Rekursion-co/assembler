@@ -1,0 +1,1969 @@
+{
+"KK40 lead 2 JLCMC 2.0 100 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK40 lead 2 JLCMC 2.0 100 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 10 JLCMC 10.0 150 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 10 JLCMC 10.0 400 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 10 JLCMC 10.0 400 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 10 JLCMC 10.0 500 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 10 JLCMC 10.0 500 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 150 A6-400W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 200 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 200 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 300 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 300 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 400 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"KK60 lead 5 JLCMC 5.0 400 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"MISUMI LX26 lead 10 MISUMI 10.0 400 A6-100W motor folded b": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"MISUMI LX26 lead 10 MISUMI 10.0 400 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"MISUMI LX26 lead 2 MISUMI 2.0 150 A6-100W motor on the e": [
+[
+[
+"unit",
+{
+"xs": 55,
+"side": 1,
+"cx": -125
+}
+]
+]
+],
+"rack made here 12.57 90 A6-100W 5:1 geared mot": [
+[
+[
+"rack",
+{
+"x": -90,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"gear",
+{
+"x": 20,
+"cx": 68
+}
+]
+]
+],
+"rack made here 12.57 124 A6-100W 5:1 geared mot": [
+[
+[
+"rack",
+{
+"x": -90,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"gear",
+{
+"x": 20,
+"cx": 68
+}
+]
+]
+],
+"rail and belt loop made here 10.0 332  belt loop 3 mm": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+]
+],
+"rail and belt loop made here 10.0 354  belt loop 3 mm": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+]
+],
+"rail and belt loop made here 12.57 103  belt loop 3 mm": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+]
+],
+"rail and rack made here 12.57 54 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 55 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 75 A6-400W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 97 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 104 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 108 A6-400W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 121 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 137 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 193 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 271 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 472 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 502 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 597 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 633 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": -20,
+"mag": [
+90,
+150
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and rack made here 12.57 637 A6-100W 5:1 geared mot": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"rack",
+{
+"x": 20,
+"mag": [
+90,
+350
+]
+}
+]
+],
+[
+[
+"gear",
+{
+"x": 100,
+"cx": -10
+}
+]
+]
+],
+"rail and screw made here 10 54 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 10 54 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 69 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 10 92 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -100,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": 76,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 10 130 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 10 151 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 159 A6-400W motor on the e": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 10 342 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 353 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 357 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 373 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 10 387 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 10 387 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 10 447 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+60,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": 100,
+"side": 1,
+"cx": -60,
+"nut": 30
+}
+]
+]
+],
+"rail and screw made here 10 472 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+60,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": 100,
+"side": 1,
+"cx": -60,
+"nut": 30
+}
+]
+]
+],
+"rail and screw made here 2 56 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 2 60 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 2 63 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 2 71 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -100,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": 76,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 2 122 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 2 147 A6-400W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": -125,
+"nut": -40
+}
+]
+]
+],
+"rail and screw made here 5 48 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 5 57 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 5 61 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -100,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": 76,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 72 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 94 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 97 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 99 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 107 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 5 107 A6-400W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 5 109 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 121 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 5 137 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 166 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 170 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail and screw made here 5 170 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 5 182 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+],
+[
+"drive",
+{
+"xs": -20,
+"side": -1,
+"cx": 66,
+"nut": -60
+}
+]
+]
+],
+"rail and screw made here 5 197 A6-100W motor on the e": [
+[
+[
+"rail",
+{
+"x": -70,
+"mag": [
+90,
+150
+]
+}
+],
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": 78,
+"nut": -20
+}
+]
+]
+],
+"rail and screw made here 5 214 A6-100W motor folded b": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+],
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"rail only made here  107  runs with the ": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+]
+}
+]
+]
+],
+"rail only made here  472  runs with the ": [
+[
+[
+"rail",
+{
+"x": -112,
+"mag": [
+20,
+150
+],
+"at": [
+100,
+430
+]
+}
+]
+]
+],
+"screw made here 2 35 A6-100W motor folded b": [
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"screw made here 2 38 A6-100W motor folded b": [
+[
+[
+"drive",
+{
+"xs": 35,
+"side": 1,
+"cx": -125,
+"nut": -52
+}
+]
+]
+],
+"screw made here 2 54 A6-400W motor folded b": [
+[
+[
+"drive",
+{
+"xs": 60,
+"side": 1,
+"cx": -125,
+"nut": -40
+}
+]
+]
+]
+}

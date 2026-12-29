@@ -104,6 +104,4 @@ SETS = (
     ),
 )
 ALL = tuple(c for s in SETS for c in s.cells)
-DRAWN = tuple(
-    c for c in ALL if c not in ('Axis', 'LongMill')
-)  # these have sheets, lists of holes and an order of assembly
+DRAWN = tuple(c for c in ALL if c not in ('LongMill',))  # these have sheets, lists of holes and an order of assembly

@@ -1,191 +1,342 @@
 no,name,group,make,material,size,kg,usd,note
-1,Bed tube west south,base,bar,EN AW-6082,470x60x40,1.1979,,"tube 60 x 40 x 4, the wall under the rail 8 mm"
-2,Bed tube east south,base,bar,EN AW-6082,766x60x40,1.9524,,"tube 60 x 40 x 4, the wall under the rail 8 mm"
-3,Bed tube west north,base,bar,EN AW-6082,470x60x40,1.1979,,"tube 60 x 40 x 4, the wall under the rail 8 mm"
-4,Bed tube east north,base,bar,EN AW-6082,766x60x40,1.9524,,"tube 60 x 40 x 4, the wall under the rail 8 mm"
-5,Sill,base,bar,EN AW-6082,120x816x40,5.2076,,tube with plugs welded in at both ends
-6,End beam,base,bar,EN AW-6082,52x420x34,1.2351,,
-7,Table rail,base,buy,rail HGR15 long,1250x15x15,1.81,42.18,
-8,Leg,base,bar,EN AW-6082,40x40x342,0.5319,,tube 40 x 40 x 4
-9,Foot,base,buy,rubber foot low,32x32x19,0.06,1.26,
-10,Leg gusset,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
-11,Leg 2,base,bar,EN AW-6082,40x40x342,0.5319,,tube 40 x 40 x 4
-12,Foot 2,base,buy,rubber foot low,32x32x19,0.06,1.26,
-13,Leg gusset 2,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
-14,Table rail 2,base,buy,rail HGR15 long,1250x15x15,1.81,42.18,
-15,Leg 3,base,bar,EN AW-6082,40x40x342,0.5319,,tube 40 x 40 x 4
-16,Foot 3,base,buy,rubber foot low,32x32x19,0.06,1.26,
-17,Leg gusset 3,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
-18,Leg 4,base,bar,EN AW-6082,40x40x342,0.5319,,tube 40 x 40 x 4
-19,Foot 4,base,buy,rubber foot low,32x32x19,0.06,1.26,
-20,Leg gusset 4,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
-21,Leg brace,base,mill,EN AW-6082,6x440x100,0.7128,,
-22,Leg brace 2,base,mill,EN AW-6082,6x440x100,0.7128,,
-23,Table,X,mill,EN AW-6082,620x704x10,7.897,,
-24,Table block,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-25,Table block 2,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-26,Table block 3,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-27,Table block 4,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-28,Table block 5,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-29,Table block 6,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
-30,Table strip,X,mill,POM-C,10x692x6,0.0585,,
-31,Table strip 2,X,mill,POM-C,10x692x6,0.0585,,
-32,Contact block,X,buy,contact block,40x12x12,0.05,19.68,motor and home switch of the axis are plugged into the tray
-33,Table strip 3,X,mill,POM-C,10x692x6,0.0585,,
-34,Table strip 4,X,mill,POM-C,10x692x6,0.0585,,
-35,Contact block 2,X,buy,contact block,40x12x12,0.05,19.68,motor and home switch of the axis are plugged into the tray
-36,Guide,X,mill,POM-C,4x692x13,0.0507,,a leaf spring in it presses the tray to the other side
-37,Guide 2,X,mill,POM-C,8.4x692x13,0.1065,,a leaf spring in it presses the tray to the other side
-38,Guide 3,X,mill,POM-C,4x692x13,0.0507,,a leaf spring in it presses the tray to the other side
-39,Stop,X,mill,EN AW-6082,610x12x20,0.3953,,
-40,Bit rack,X,mill,POM-C,75x155x47,0.5156,,
-41,Spare bit,X,buy,bit,6.4x6.4x25,0.007,1.85,
-42,Spare bit 2,X,buy,bit,6.4x6.4x25,0.007,1.85,
-43,Spare bit 3,X,buy,bit,6.4x6.4x25,0.007,1.85,
-44,Spare bit 4,X,buy,bit,6.4x6.4x25,0.007,1.85,
-45,Spare bit 5,X,buy,bit,6.4x6.4x25,0.007,1.85,
-46,X nut housing,X,mill,EN AW-6082,30x50x31,0.0942,,
-47,X nut,X,buy,nut 1210,40x40x29.6,0.16,0,
-48,X screw,base,buy,ball screw 1210,777x12x12,0.7,29,
-49,X bearing block left,base,mill,EN AW-6082,18x40x26,0.0408,,
-50,X bearing left,base,buy,bearing 688 pair,10x16x16,0.01,0.6,
-51,X bearing block right,base,mill,EN AW-6082,20x52x33,0.0594,,
-52,X bearing right,base,buy,bearing 7001 pair,18x28x28,0.042,9,
-53,X motor plate,base,mill,EN AW-6082,8x66x83,0.0933,,
-54,X motor,base,buy,M57,96x56.4x56.4,1.2,31.9,
-55,X coupling,base,buy,coupling,25x25x25,0.05,2.286,
-56,Tray,X,mill,EN AW-6082,300x690x25,4.4847,,nests of a set are screwed to it
-57,Portal leg south,base,mill,EN AW-6082,90x30x269,1.961,,
-58,Portal leg north,base,bar,EN AW-6082,90x70x269,1.9373,,tube with plugs
-59,Beam,base,bar,EN AW-6082,60x796x100,4.9919,,"tube 100 x 60 x 5 with plugs, the wall under the rails 8 mm"
-60,Beam rail,base,buy,rail HGR15 beam,15x792x15,1.14,24,
-61,Beam rail 2,base,buy,rail HGR15 beam,15x792x15,1.14,24,
-62,Carriage,Y,mill,EN AW-6082,12x164x166,0.8781,,
-63,Carriage block,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
-64,Carriage block 2,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
-65,Carriage block 3,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
-66,Carriage block 4,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
-67,Y nut,Y,buy,nut 1204,29.6x40x40,0.13,0,
-68,Y nut plate,Y,mill,EN AW-6082,26x14x46,0.0278,,
-69,Y screw,base,buy,ball screw 1204,12x808x12,0.7,43.43,
-70,Y bearing block south,base,mill,EN AW-6082,27x16x28,0.024,,
-71,Y bearing,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
-72,Y bearing block north,base,mill,EN AW-6082,27x16x28,0.024,,
-73,Y bearing 2,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
-74,Y motor plate,base,mill,EN AW-6082,100x6x56,0.0843,,
-75,Y motor,base,buy,M42,42.3x67.2x42.3,0.375,15,
-76,Y pulley,base,buy,pulley GT3 20,14x8x14,0.02,1.4,
-77,Y motor pulley,base,buy,pulley GT3 20,14x8x14,0.02,1.4,
-78,Y belt,base,buy,belt GT3 6 mm,97.5x6x1.2,0.005,1.2,
-79,Y belt 2,base,buy,belt GT3 6 mm,97.5x6x1.2,0.005,1.2,
-80,Motor shelf,Y,mill,EN AW-6082,58x176x6,0.1462,,
-81,Gripper rail,Y,buy,rail MGN12,8x12x174,0.11,8,
-82,Gripper slide,Gripper,mill,EN AW-6082,8x46x200,0.2119,,
-83,Gripper block,Gripper,buy,block MGN12C,10x27x34.7,0.034,12,
-84,Gripper block 2,Gripper,buy,block MGN12C,10x27x34.7,0.034,12,
-85,Gripper nut,Gripper,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
-86,Gripper screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,
-87,Gripper bearing block,Y,mill,EN AW-6082,14x18x26,0.0119,,
-88,Gripper bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
-89,Gripper lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
-90,Gripper pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-91,Gripper motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-92,Gripper belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-93,Gripper belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-94,Gripper body,Gripper,mill,EN AW-6082,156x44x62,0.1937,,
-95,Jaw rail,Gripper,buy,rail MGN12,154x12x8,0.11,8,
-96,Jaw screw,Gripper,buy,screw 8 x 2 left and right,177x8x8,0.07,25,
-97,Jaw screw block,Gripper,mill,EN AW-6082,10x28x42,0.0263,,
-98,Jaw screw bearing,Gripper,buy,bearing 688 pair,10x16x16,0.01,0.6,
-99,Jaw screw bush,Gripper,mill,POM-C,4x20x42,0.0044,,plain bearing
-100,Grip motor plate,Gripper,mill,EN AW-6082,22x44x52,0.0365,,
-101,Grip motor,Gripper,buy,M42P,38x42.3x42.2,0.16,10.2,
-102,Grip coupling,Gripper,buy,coupling small,16x14x14,0.02,1.6,
-103,Jaw block,Jaw A,buy,block MGN12C,34.7x27x10,0.034,12,
-104,Jaw,Jaw A,mill,EN AW-6082,34.7x32x60,0.0633,,"with a cast thread, tips anodised hard. The middle between the tips stands 0.2 mm beside the line of the driver"
-105,Jaw block 2,Jaw B,buy,block MGN12C,34.7x27x10,0.034,12,
-106,Jaw 2,Jaw B,mill,EN AW-6082,34.7x32x60,0.0633,,"with a cast thread, tips anodised hard. The middle between the tips stands 0.2 mm beside the line of the driver"
-107,Upright rail,Y,buy,rail MGN12,8x12x174,0.11,8,
-108,Upright slide,Upright,mill,EN AW-6082,8x46x200,0.2119,,
-109,Upright block,Upright,buy,block MGN12C,10x27x34.7,0.034,12,
-110,Upright block 2,Upright,buy,block MGN12C,10x27x34.7,0.034,12,
-111,Upright nut,Upright,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
-112,Upright screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,
-113,Upright bearing block,Y,mill,EN AW-6082,14x18x26,0.0119,,
-114,Upright bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
-115,Upright lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
-116,Upright pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-117,Upright motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-118,Upright belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-119,Upright belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-120,Upright bracket,Upright,mill,EN AW-6082,52x44x63,0.0998,,
-121,Upright gear,Upright,buy,planetary gear 10:1,42x42x83,0.24,24,
-122,Upright motor,Upright,buy,M42,42x42x51.2,0.375,15,
-123,Upright torque ring,Upright,buy,torque ring,24x24x12,0.05,17.91,
-124,Upright bit holder,Bit U,buy,bit holder,13x13x38,0.03,14.91,
-125,Upright bit,Bit U,buy,bit,4x4x28,0.007,1.85,
-126,Side rail,Y,buy,rail MGN12,8x12x174,0.11,8,
-127,Side slide,Side,mill,EN AW-6082,8x46x200,0.2119,,
-128,Side block,Side,buy,block MGN12C,10x27x34.7,0.034,12,
-129,Side block 2,Side,buy,block MGN12C,10x27x34.7,0.034,12,
-130,Side nut,Side,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
-131,Side screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,
-132,Side bearing block,Y,mill,EN AW-6082,14x18x26,0.0119,,
-133,Side bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
-134,Side lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
-135,Side pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-136,Side motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
-137,Side belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-138,Side belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
-139,Side bracket,Side,mill,EN AW-6082,52x44x63,0.0998,,
-140,Side gear,Side,buy,planetary gear 10:1,42x42x83,0.24,24,
-141,Side motor,Side,buy,M42,42x42x51.2,0.375,15,
-142,Side torque ring,Side,buy,torque ring,24x24x12,0.05,17.91,
-143,Side head,Side,mill,EN AW-6082,28x28x60,0.0519,,
-144,Side bevel gears,Side,buy,bevel gears 1:1,20x20x22,0.05,2.4,
-145,Side bit holder,Bit S,buy,bit holder,13x22x13,0.03,14.91,
-146,Side bit,Bit S,buy,bit,4x36x4,0.007,1.85,
-147,Probe holder,Y,mill,EN AW-6082,82x18x20,0.076,,
-148,Probe actuator,Y,buy,A15,18x15x100,0.06,15.8,
-149,Probe rod,Probe,turn,C45,28x10x167,0.09,,
-150,Probe body,Probe,buy,own strain gauge probe,20x20x22,0.08,48.91,
-151,Probe,Probe,turn,C45,2x2x18,0.0003,,ruby ball of 2 mm
-152,Camera arm,Y,mill,EN AW-6082,127x6x26,0.0535,,
-153,Camera,Y,buy,camera with ring light,32x32x34,0.06,59,
-154,Porch arm,base,mill,EN AW-6082,20x240x68,0.3797,,carries the strip over the guard up to the lift
-155,Porch strip,base,mill,POM-C,10x159x6,0.0135,,
-156,Porch arm 2,base,mill,EN AW-6082,20x240x68,0.3797,,carries the strip over the guard up to the lift
-157,Porch strip 2,base,mill,POM-C,10x159x6,0.0135,,
-158,Puller beam,base,bar,EN AW-6082,30x924x30,0.9281,,"tube 30 x 30 x 3, the wall under the rail 5 mm"
-159,Puller post south,base,mill,EN AW-6082,199x107x239,0.4966,,
-160,Puller post north,base,mill,EN AW-6082,159x161x204,0.5313,,
-161,Puller rail,base,buy,rail MGN12 long,8x902x12,0.57,26,
-162,Puller block,Pull,buy,block MGN12C,10x34.7x27,0.034,12,
-163,Puller car,Pull,mill,EN AW-6082,48x88x84,0.2084,,
-164,Hook actuator,Pull,buy,A15,18x82x18,0.06,15.8,
-165,Hook,Hook,mill,C45,56x15x72,0.1354,,a fork that comes down over the bar of the tray. The actuator pushes a pin in a slot at 45 degrees
-166,Pull motor bracket,base,mill,EN AW-6082,44x44x50,0.0605,,
-167,Pull motor,base,buy,M42,42.3x42.3x69.2,0.375,15,
-168,Pull pulley,base,buy,pulley GT3 20,13x13x9,0.02,1.4,
-169,Pull idler,base,buy,idler GT3 20,13x13x9,0.02,1.6,
-170,Pull belt,base,buy,belt GT3 long,1.2x892x6,0.01,2.4,
-171,Pull belt 2,base,buy,belt GT3 long,1.2x892x6,0.01,2.4,
-172,Housing floor,base,sheet,EN AW-5754,1452x816.5x1.5,4.6896,,
-173,Housing front,base,sheet,EN AW-5754,1452x1.5x472.5,1.3635,,a brush closes the slot round the beam of the hook
-174,Housing back,base,sheet,EN AW-5754,1452x1.5x472.5,1.7937,,
-175,Housing left,base,sheet,EN AW-5754,1.5x819.5x199.5,0.6548,,
-176,Housing right,base,sheet,EN AW-5754,1.5x819.5x199.5,0.6548,,
-177,Housing roof left,base,sheet,EN AW-5754,456x816.5x1.5,1.4912,,
-178,Housing roof right,base,sheet,EN AW-5754,416.5x816.5x1.5,1.362,,
-179,Housing hood,base,sheet,EN AW-5754,576.5x816.5x1.5,1.8852,,
-180,Housing hood left,base,sheet,EN AW-5754,1.5x816.5x274.5,0.8976,,
-181,Housing hood right,base,sheet,EN AW-5754,1.5x816.5x274.5,0.8976,,
-182,Hatch,base,buy,hatch with lock,378x1.4x168,0.9,171.3,
-183,Shutter,Shutter,sheet,EN AW-5754,368x2x89,0.1749,,
-184,Shutter guide,base,mill,POM-C,130x5.5x6,0.006,,
-185,Shutter guide 2,base,mill,POM-C,472x5.5x6,0.022,,
-186,Shutter guide 3,base,mill,POM-C,322x5.5x6,0.015,,
-187,Shutter bracket,base,mill,EN AW-6082,51x44x3.5,0.0205,,
-188,Shutter motor,base,buy,M42,42.2x42.2x67.2,0.375,15,
-189,Shutter wheel,base,turn,polyurethane,47.8x47.8x7.8,0.0166,,
-190,Control box,base,buy,control box,138x353x110,2.4,55.86,"bus, drives for nine step motors and three small ones, drive for the motor of the axis, supply 48 V, stop relay"
+1,Sill,base,bar,EN AW-6082,120x812x40,2.666,,tube 120 x 40 x 4
+2,Sill plug south,base,mill,EN AW-6082,112x32x32,0.3097,,
+3,Sill plug north,base,mill,EN AW-6082,112x72x32,0.6967,,
+4,Sill plate,base,mill,EN AW-6082,120x812x8,2.1047,,
+5,Bed tube west south,base,bar,EN AW-6082,470x60x40,0.934,,tube 60 x 40 x 4
+6,Rail seat,base,bar,EN AW-6082,470x20x8,0.203,,
+7,Bed tube east south,base,bar,EN AW-6082,766x60x40,1.5222,,tube 60 x 40 x 4
+8,Rail seat 2,base,bar,EN AW-6082,766x20x8,0.3309,,
+9,Bed tube west north,base,bar,EN AW-6082,470x60x40,0.934,,tube 60 x 40 x 4
+10,Rail seat 3,base,bar,EN AW-6082,470x20x8,0.203,,
+11,Bed tube east north,base,bar,EN AW-6082,766x60x40,1.5222,,tube 60 x 40 x 4
+12,Rail seat 4,base,bar,EN AW-6082,766x20x8,0.3309,,
+13,End beam,base,bar,EN AW-6082,52x420x34,1.0959,,
+14,Table rail,base,buy,rail HGR15 long,1250x15x15,1.81,42.18,
+15,Leg,base,bar,EN AW-6082,40x40x329,0.5117,,tube 40 x 40 x 4
+16,Leg plug,base,mill,EN AW-6082,32x32x18,0.0473,,thread M8 for the foot
+17,Foot,base,buy,rubber buffer 30x20 M8,30x30x40,0.06,1.59,its lower stud is cut to 9 mm
+18,Leg gusset,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
+19,Leg 2,base,bar,EN AW-6082,40x40x329,0.5117,,tube 40 x 40 x 4
+20,Leg plug 2,base,mill,EN AW-6082,32x32x18,0.0473,,thread M8 for the foot
+21,Foot 2,base,buy,rubber buffer 30x20 M8,30x30x40,0.06,1.59,its lower stud is cut to 9 mm
+22,Leg gusset 2,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
+23,Table rail 2,base,buy,rail HGR15 long,1250x15x15,1.81,42.18,
+24,Leg 3,base,bar,EN AW-6082,40x40x329,0.5117,,tube 40 x 40 x 4
+25,Leg plug 3,base,mill,EN AW-6082,32x32x18,0.0473,,thread M8 for the foot
+26,Foot 3,base,buy,rubber buffer 30x20 M8,30x30x40,0.06,1.59,its lower stud is cut to 9 mm
+27,Leg gusset 3,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
+28,Leg 4,base,bar,EN AW-6082,40x40x329,0.5117,,tube 40 x 40 x 4
+29,Leg plug 4,base,mill,EN AW-6082,32x32x18,0.0473,,thread M8 for the foot
+30,Foot 4,base,buy,rubber buffer 30x20 M8,30x30x40,0.06,1.59,its lower stud is cut to 9 mm
+31,Leg gusset 4,base,mill,EN AW-6082,70x6x100,0.1134,,cut off at 45 degrees
+32,Leg brace,base,mill,EN AW-6082,6x440x100,0.7128,,
+33,Leg brace 2,base,mill,EN AW-6082,6x440x100,0.7128,,
+34,Table,X,mill,EN AW-6082,630x702x10,8.053,,
+35,Table block,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+36,Table block 2,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+37,Table block 3,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+38,Table block 4,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+39,Table block 5,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+40,Table block 6,X,buy,block HGH15CA,61.4x34x23.7,0.18,11.8,
+41,Table strip,X,mill,POM-C,10x690x6,0.0584,,
+42,Table strip 2,X,mill,POM-C,10x690x6,0.0584,,
+43,Table strip 3,X,mill,POM-C,10x690x6,0.0584,,
+44,Table strip 4,X,mill,POM-C,10x690x6,0.0584,,
+45,Guide,X,bar,EN AW-6082,8.4x690x13,0.2034,,
+46,Tray ball,X,buy,spring plunger M6,15.3x6x6,0.004,0.6804,15 N
+47,Tray ball 2,X,buy,spring plunger M6,15.3x6x6,0.004,0.6804,15 N
+48,Guide 2,X,bar,EN AW-6082,8.4x690x13,0.2034,,
+49,Guide 3,X,bar,EN AW-6082,8.4x690x13,0.2034,,
+50,Tray ball 3,X,buy,spring plunger M6,15.3x6x6,0.004,0.6804,15 N
+51,Tray ball 4,X,buy,spring plunger M6,15.3x6x6,0.004,0.6804,15 N
+52,Stop,X,mill,EN AW-6082,608x12x20,0.394,,
+53,Contact block,X,buy,contact block,66x12x12,0.08,36.08,"22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray"
+54,Contact block 2,X,buy,contact block,66x12x12,0.08,36.08,"22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray"
+55,Bit rack,X,mill,EN AW-6082,75x155x47,0.9099,,
+56,Spare bit,X,buy,bit,6.4x6.4x25,0.007,1.85,
+57,Spare bit 2,X,buy,bit,6.4x6.4x25,0.007,1.85,
+58,Spare bit 3,X,buy,bit,6.4x6.4x25,0.007,1.85,
+59,Spare bit 4,X,buy,bit,6.4x6.4x25,0.007,1.85,
+60,Spare bit 5,X,buy,bit,6.4x6.4x25,0.007,1.85,
+61,X nut housing,X,mill,EN AW-6082,30x50x31,0.0942,,
+62,X nut,X,buy,nut 1210,40x40x29.6,0.16,0,
+63,X screw,base,buy,ball screw 1210,772x12x12,0.7,39,both ends turned to our drawing
+64,X bearing block left,base,mill,EN AW-6082,18x40x26,0.0407,,
+65,X bearing left,base,buy,bearing 688 pair,10x16x16,0.01,0.6,
+66,X end ring,base,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
+67,X bearing block right,base,mill,EN AW-6082,20x62x36,0.0917,,
+68,X bearing right,base,buy,bearing 7000 pair,16x26x26,0.038,2.182,
+69,X bearing cover,base,mill,EN AW-6082,5.5x46x32,0.0141,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it
+70,X nut ring,base,buy,shaft nut M10 x 0.75,4x18x18,0.004,3.09,
+71,X motor plate,base,mill,EN AW-6082,8x66x83,0.0933,,
+72,X motor,base,buy,M57,96x56.4x56.4,1.2,31.9,
+73,X coupling,base,buy,coupling,25x25x25,0.05,2.286,
+74,Tray,X,mill,EN AW-6082,300x690x8,4.4698,,"both ends chamfered 2 mm below, as in inputs/process.csv. The balls of the guides snap into the four dents at the sides and press the pads against the pins"
+75,Tray pad,X,turn,S275,10x10x4,0.0025,,
+76,Tray lug,X,bar,EN AW-6082,6x14x18,0.0036,,
+77,Tray lug 2,X,bar,EN AW-6082,6x14x18,0.0036,,
+78,Tray bar,X,turn,C45,76x6x6,0.0169,,
+79,Tray plug block,X,mill,EN AW-6082,66x10.4x18,0.0144,,
+80,Tray pad board,X,buy,pad board,66x1.6x17,0.003,1,"two rows of eleven pads of 4 mm, 5 mm apart. The wires of the two plugs are soldered to its back"
+81,Portal leg south,base,mill,EN AW-6082,90x30x269,1.961,,
+82,Portal leg north,base,bar,EN AW-6082,80x60x245,0.8599,,tube 80 x 60 x 5
+83,Portal foot north,base,mill,EN AW-6082,90x70x12,0.2041,,
+84,Portal head north,base,mill,EN AW-6082,90x70x12,0.2041,,
+85,Beam,base,bar,EN AW-6082,50x796x100,3.0089,,tube 100 x 50 x 5
+86,Beam plug south,base,mill,EN AW-6082,40x32x90,0.311,,
+87,Beam plug north,base,mill,EN AW-6082,40x80x90,0.7776,,
+88,Beam rail seat,base,bar,EN AW-6082,8x796x20,0.3439,,
+89,Beam rail,base,buy,rail HGR15 beam,15x792x15,1.14,24,
+90,Beam rail seat 2,base,bar,EN AW-6082,8x796x20,0.3439,,
+91,Beam rail 2,base,buy,rail HGR15 beam,15x792x15,1.14,24,
+92,Beam pad south,base,mill,EN AW-6082,8x28x40,0.0242,,
+93,Beam pad north,base,mill,EN AW-6082,8x28x40,0.0242,,
+94,Carriage,Y,mill,EN AW-6082,12x166x166,0.886,,
+95,Carriage block,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
+96,Carriage block 2,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
+97,Carriage block 3,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
+98,Carriage block 4,Y,buy,block HGH15CA,23.7x61.4x34,0.18,11.8,
+99,Y nut,Y,buy,nut 1204,29.6x40x40,0.13,0,
+100,Y nut plate,Y,mill,EN AW-6082,26x12x56,0.0455,,
+101,Y screw,base,buy,ball screw 1204,12x805x12,0.7,53.43,both ends turned to our drawing
+102,Y bearing block south,base,mill,EN AW-6082,27x28x30,0.0479,,
+103,Y bearing,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
+104,Y sleeve,base,turn,C45,12x4x12,0.0019,,
+105,Y nut ring,base,buy,nut M8 x 1 thin,14x4x14,0.003,0.15,
+106,Y bearing ring,base,buy,retaining ring 16,16.6x1x16.6,0.0007,0.05,
+107,Y bearing block north,base,mill,EN AW-6082,27x28x30,0.0479,,
+108,Y bearing 2,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
+109,Y end ring,base,buy,retaining ring 8,11.6x0.8x11.6,0.0002,0.05,
+110,Y motor plate,base,mill,EN AW-6082,93x6x56,0.078,,
+111,Y motor,base,buy,M42,42.3x67.2x42.3,0.375,15,
+112,Y pulley,base,buy,pulley GT3 20,14x8x14,0.02,1.4,
+113,Y motor pulley,base,buy,pulley GT3 20,14x8x14,0.02,1.4,
+114,Y belt,base,buy,belt GT3 6 mm,97.5x6x1.2,0.005,1.2,
+115,Y belt 2,base,buy,belt GT3 6 mm,97.5x6x1.2,0.005,1.2,
+116,Motor shelf,Y,mill,EN AW-6082,58x176x6,0.1462,,
+117,Gripper rail,Y,buy,rail MGN12,8x12x174,0.11,8,
+118,Gripper slide,Gripper,mill,EN AW-6082,8x47x200,0.1677,,
+119,Gripper block,Gripper,buy,block MGN12C,10x27x34.7,0.034,12,
+120,Gripper block 2,Gripper,buy,block MGN12C,10x27x34.7,0.034,12,
+121,Gripper nut,Gripper,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
+122,Gripper screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,upper end turned to our drawing
+123,Gripper bearing block,Y,mill,EN AW-6082,14x17.5x22,0.0094,,
+124,Gripper bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
+125,Gripper bearing ring,Y,buy,retaining ring 11,11.4x11.4x1,0.0003,0.05,
+126,Gripper sleeve,Y,turn,C45,8x8x19,0.0045,,
+127,Gripper lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
+128,Gripper pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+129,Gripper motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+130,Gripper belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+131,Gripper belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+132,Gripper body,Gripper,mill,EN AW-6082,156x44x62,0.1937,,
+133,Jaw rail,Gripper,buy,rail MGN12,154x12x8,0.11,8,
+134,Jaw screw,Gripper,buy,screw 8 x 2 left and right,181x8x8,0.07,25,left end turned to our drawing
+135,Jaw screw block,Gripper,mill,EN AW-6082,15x23x42,0.0319,,
+136,Jaw screw bearing,Gripper,buy,bearing 696 pair,10x15x15,0.008,6.77,
+137,Jaw screw ring,Gripper,buy,retaining ring 15,1x15.6x15.6,0.0006,0.05,
+138,Jaw screw end ring,Gripper,buy,retaining ring 6,0.7x9x9,0.0001,0.05,
+139,Jaw screw bush,Gripper,mill,POM-C,4x40x42,0.0092,,plain bearing
+140,Grip motor plate,Gripper,mill,EN AW-6082,22x44x52,0.0365,,
+141,Grip motor,Gripper,buy,M42P,38x42.3x42.2,0.16,10.2,
+142,Grip coupling,Gripper,buy,coupling small,16x14x14,0.02,1.6,
+143,Jaw block,Jaw A,buy,block MGN12C,34.7x27x10,0.034,12,
+144,Jaw,Jaw A,mill,EN AW-6082,34.7x32x60,0.0606,,"with a cast thread, tips anodised hard. The middle between the tips stands 0.2 mm beside the line of the driver"
+145,Jaw block 2,Jaw B,buy,block MGN12C,34.7x27x10,0.034,12,
+146,Jaw 2,Jaw B,mill,EN AW-6082,34.7x32x60,0.0606,,"with a cast thread, tips anodised hard. The middle between the tips stands 0.2 mm beside the line of the driver"
+147,Upright rail,Y,buy,rail MGN12,8x12x174,0.11,8,
+148,Upright slide,Upright,mill,EN AW-6082,8x47x200,0.1677,,
+149,Upright block,Upright,buy,block MGN12C,10x27x34.7,0.034,12,
+150,Upright block 2,Upright,buy,block MGN12C,10x27x34.7,0.034,12,
+151,Upright nut,Upright,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
+152,Upright screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,upper end turned to our drawing
+153,Upright bearing block,Y,mill,EN AW-6082,14x17.5x22,0.0094,,
+154,Upright bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
+155,Upright bearing ring,Y,buy,retaining ring 11,11.4x11.4x1,0.0003,0.05,
+156,Upright sleeve,Y,turn,C45,8x8x19,0.0045,,
+157,Upright lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
+158,Upright pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+159,Upright motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+160,Upright belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+161,Upright belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+162,Upright bracket,Upright,mill,EN AW-6082,52x44x79,0.1073,,
+163,Upright gear,Upright,buy,planetary gear 10:1,42x42x65,0.24,24,
+164,Upright ring body,Upright,turn,EN AW-6082,42x42x16,0.0309,,
+165,Upright torque ring,Upright,buy,torque ring,26.8x26.8x5,0.003,17.91,
+166,Upright motor,Upright,buy,M42,42x42x51.2,0.375,15,
+167,Upright bit holder,Bit U,turn,C45,13x13x63,0.0531,,its hexagon is 6.35 across flats
+168,Upright bit magnet,Bit U,buy,magnet 5x3,5x5x3,0.0005,0.1,
+169,Upright bit,Bit U,buy,bit,6.3x6.3x25,0.007,1.85,
+170,Side rail,Y,buy,rail MGN12,8x12x174,0.11,8,
+171,Side slide,Side,mill,EN AW-6082,8x47x200,0.1677,,
+172,Side block,Side,buy,block MGN12C,10x27x34.7,0.034,12,
+173,Side block 2,Side,buy,block MGN12C,10x27x34.7,0.034,12,
+174,Side nut,Side,mill,EN AW-6082,12x18x26,0.0113,,cast thread of design/Linear
+175,Side screw,Y,buy,own screw 8 x 2,8x8x197,0.07,3,upper end turned to our drawing
+176,Side bearing block,Y,mill,EN AW-6082,14x17.5x22,0.0094,,
+177,Side bearing,Y,buy,bearing 685 pair,11x11x10,0.004,1.01,
+178,Side bearing ring,Y,buy,retaining ring 11,11.4x11.4x1,0.0003,0.05,
+179,Side sleeve,Y,turn,C45,8x8x19,0.0045,,
+180,Side lift motor,Y,buy,M42P,42.2x42.3x40,0.16,10.2,
+181,Side pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+182,Side motor pulley,Y,buy,pulley GT3 20,13.6x13.6x8,0.02,1.4,
+183,Side belt,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+184,Side belt 2,Y,buy,belt GT3 6 mm,43x1.2x6,0.005,1.2,
+185,Side bracket,Side,mill,EN AW-6082,52x44x79,0.1073,,
+186,Side gear,Side,buy,planetary gear 10:1,42x42x65,0.24,24,
+187,Side ring body,Side,turn,EN AW-6082,42x42x16,0.0309,,
+188,Side torque ring,Side,buy,torque ring,26.8x26.8x5,0.003,17.91,
+189,Side motor,Side,buy,M42,42x42x51.2,0.375,15,
+190,Side head,Side,mill,EN AW-6082,28x31x56,0.0522,,
+191,Side shaft,Side,turn,C45,13x13x55,0.0385,,
+192,Side shaft bearing,Side,buy,bearing 608,22x22x7,0.012,0.1489,
+193,Side bevel wheel,Side,buy,bevel wheel 1:1,21.4x21.4x8,0.025,1.2,
+194,Side shaft ring,Side,buy,retaining ring 22,22.8x22.8x1.1,0.001,0.06,
+195,Side head cover,Side,mill,EN AW-6082,28x14.5x28,0.0188,,
+196,Side bit bearing,Side,buy,bearing 688 pair,16x10x16,0.01,0.6,
+197,Side bit holder,Bit S,turn,C45,13x38x13,0.0243,,its hexagon is 6.35 across flats
+198,Side bevel wheel 2,Bit S,buy,bevel wheel 1:1,21.4x8x21.4,0.025,1.2,
+199,Side bit magnet,Bit S,buy,magnet 5x3,5x3x5,0.0005,0.1,
+200,Side bit,Bit S,buy,bit,6.3x24x6.3,0.007,1.85,
+201,Probe holder,Y,mill,EN AW-6082,83x18x20,0.0715,,
+202,Probe bush,Y,turn,POM-C,14x14x20,0.0029,,
+203,Probe actuator,Y,buy,A15,18x15x82,0.06,15.8,
+204,Probe stem,Probe,turn,C45,8x8x175,0.0663,,
+205,Probe arm,Probe,mill,EN AW-6082,34x14x8,0.0094,,
+206,Probe body,Probe,buy,own strain gauge probe,20x20x22,0.08,48.91,
+207,Probe push rod,Probe,turn,C45,4x4x95,0.0094,,M4 at both ends. It takes the place of the rod of the actuator
+208,Probe,Probe,buy,"stylus with a ball of ruby, 2 mm",2x2x18,0.001,,in the price of the probe
+209,Camera arm,Y,mill,EN AW-6082,127x6x37,0.0761,,
+210,Camera,Y,buy,camera with ring light,32x32x34,0.06,59,
+211,Porch arm,base,mill,EN AW-6082,20x240x68,0.3447,,carries the strip over the guard up to the lift
+212,Porch strip,base,mill,POM-C,10x159x6,0.0135,,
+213,Porch arm 2,base,mill,EN AW-6082,20x240x68,0.3447,,carries the strip over the guard up to the lift
+214,Porch strip 2,base,mill,POM-C,10x159x6,0.0135,,
+215,Puller beam,base,bar,S275,30x924x30,3.0174,,tube 30 x 30 x 4
+216,Puller plug south,base,mill,EN AW-6082,22x30x22,0.0387,,
+217,Puller plug north,base,mill,EN AW-6082,22x50x22,0.0645,,
+218,Puller plug middle,base,mill,EN AW-6082,22x30x22,0.0387,,
+219,Puller post south,base,bar,EN AW-6082,20x16x223,0.1927,,
+220,Puller foot south,base,bar,EN AW-6082,20x79x22,0.0939,,
+221,Puller arm south,base,mill,EN AW-6082,199x28x60,0.1773,,
+222,Puller post north,base,mill,EN AW-6082,159x16x219,0.2734,,
+223,Puller foot north,base,bar,EN AW-6082,20x145x22,0.1723,,
+224,Puller rail,base,buy,rail MGN12 long,8x902x12,0.57,26,
+225,Puller block,Pull,buy,block MGN12C,10x34.7x27,0.034,12,
+226,Puller car,Pull,mill,EN AW-6082,48x88x84,0.2067,,
+227,Hook actuator,Pull,buy,A15,18x15x82,0.06,15.8,
+228,Hook,Hook,mill,C45,56x15x72,0.0908,,a fork that comes down over the bar of the tray
+229,Hook rod,Hook,turn,C45,4x4x26,0.0026,,M4 at both ends. It takes the place of the rod of the actuator
+230,Pull motor bracket,base,mill,EN AW-6082,21x44x44,0.1034,,
+231,Pull motor plate,base,mill,EN AW-6082,58x44x6,0.035,,
+232,Pull motor,base,buy,M42,42.3x42.3x69.2,0.375,15,
+233,Pull pulley,base,buy,pulley GT3 20,13x13x9,0.02,1.4,
+234,Pull idler,base,buy,idler GT3 20,13x13x9,0.02,1.6,
+235,Pull idler shim,base,buy,shim ring 5x10x1,10x10x2,0.0005,0.1,two of them
+236,Pull belt,base,buy,belt GT3 long,1.2x892x6,0.01,2.4,
+237,Pull belt 2,base,buy,belt GT3 long,1.2x892x6,0.01,2.4,
+238,Pull belt clamp,Pull,mill,S275,4.1x15.5x8.5,0.0042,,"toothed on the side of the belt: 1 mm deep, 1 mm wide, every 2 mm. The two ends of the belt lie on both sides of its screw"
+239,Housing floor,base,sheet,EN AW-5754,1452x816.5x13.5,4.8808,,
+240,Floor spacer,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+241,Floor nut,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+242,Floor spacer 2,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+243,Floor nut 2,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+244,Floor spacer 3,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+245,Floor nut 3,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+246,Floor spacer 4,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+247,Floor nut 4,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+248,Floor spacer 5,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+249,Floor nut 5,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+250,Floor spacer 6,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+251,Floor nut 6,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+252,Floor spacer 7,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+253,Floor nut 7,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+254,Floor spacer 8,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+255,Floor nut 8,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+256,Floor spacer 9,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+257,Floor nut 9,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+258,Floor spacer 10,base,turn,EN AW-6082,12x12x5.5,0.0017,,
+259,Floor nut 10,base,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+260,Housing left,base,sheet,EN AW-5754,15.5x816.5x198,0.7097,,
+261,Rivets floor,base,buy,blind rivet 3.2x6,7x716.4x6.4,0.0032,0.12,4 pieces
+262,Housing right,base,sheet,EN AW-5754,15.5x816.5x198,0.7097,,
+263,Rivets floor 2,base,buy,blind rivet 3.2x6,7x716.4x6.4,0.0032,0.12,4 pieces
+264,Housing roof left,base,sheet,EN AW-5754,457.5x816.5x15.5,1.5196,,
+265,Rivets roof,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+266,Housing roof right,base,sheet,EN AW-5754,418x816.5x15.5,1.3929,,
+267,Rivets roof 2,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+268,Hinge bar,base,bar,EN AW-6082,424x11.5x12,0.158,,
+269,Housing hood,base,sheet,EN AW-5754,579.5x816.5x13,1.942,,
+270,Housing hood left,base,sheet,EN AW-5754,29.5x816.5x273,1.0071,,
+271,Rivets hood,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+272,Rivets top,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+273,Housing hood right,base,sheet,EN AW-5754,29.5x816.5x273,1.0071,,
+274,Rivets hood 2,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+275,Rivets top 2,base,buy,blind rivet 3.2x6,6.4x716.4x7,0.0032,0.12,4 pieces
+276,Housing front,base,sheet,EN AW-5754,1455x1.5x472.5,1.4257,,The upper opening is for the beam and the car of the hook. From the door of the lift it is 1.5 m away
+277,Housing back,base,sheet,EN AW-5754,1455x1.5x472.5,1.7961,,"comes off from the aisle, where the floor lies 1.4 m under the cell"
+278,Wall nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+279,Wall nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+280,Wall nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+281,Wall nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+282,Wall nut 5,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+283,Wall nut 6,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+284,Wall nut 7,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+285,Wall nut 8,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+286,Wall nut 9,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+287,Wall nut 10,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+288,Wall nut 11,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+289,Wall nut 12,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+290,Wall nut 13,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+291,Wall nut 14,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+292,Wall nut 15,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+293,Wall nut 16,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+294,Wall nut 17,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+295,Wall nut 18,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+296,Wall nut 19,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+297,Wall nut 20,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+298,Wall nut 21,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+299,Wall nut 22,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+300,Wall nut 23,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+301,Wall nut 24,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+302,Wall nut 25,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+303,Wall nut 26,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+304,Wall nut 27,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+305,Wall nut 28,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+306,Wall nut 29,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+307,Wall nut 30,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+308,Wall nut 31,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+309,Wall nut 32,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+310,Wall nut 33,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+311,Wall nut 34,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+312,Wall nut 35,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+313,Wall nut 36,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+314,Wall nut 37,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+315,Wall nut 38,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+316,Wall nut 39,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+317,Wall nut 40,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+318,Wall nut 41,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+319,Shutter rail,base,mill,EN AW-6082,472x15.5x9.7,0.1727,,
+320,Shutter ledge,base,mill,POM-C,472x8.2x3,0.0164,,the end at the opening chamfered 1 mm: the shutter comes back onto it
+321,Shutter,Shutter,sheet,EN AW-5754,368x4.5x88.5,0.1344,,
+322,Shutter foot,base,mill,EN AW-6082,30x11.5x20,0.0179,,
+323,Shutter bracket,base,mill,EN AW-6082,51x46x5.5,0.029,,
+324,Shutter motor,base,buy,M42,42.2x42.3x71.2,0.375,15,
+325,Shutter wheel,base,turn,EN AW-6082,44.8x44.8x21,0.0406,,
+326,Shutter tyre,base,buy,O-ring 42x3,47.8x47.8x3,0.001,0.2,
+327,Hatch,base,buy,hatch with lock,358x5x173,0.9,171.3,
+328,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
+329,Hinge strip,base,bar,EN AW-6082,120x5x9.5,0.0154,,
+330,Hinge plate,base,bar,EN AW-6082,120x5x9,0.0146,,
+331,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+332,Hatch lock plate,base,mill,EN AW-6082,155x42x22.5,0.2579,,one piece or welded from three
+333,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
+334,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+335,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+336,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+337,Cable bar,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+338,Cable bar 2,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+339,Cable foam,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+340,Cable foam 2,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+341,Cable foam 3,base,buy,foam strip 25x20,20x120x25,0.004,0.6,

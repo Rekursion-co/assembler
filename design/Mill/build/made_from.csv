@@ -8,10 +8,10 @@ table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
 script,src/cellsheets.py,c132dbd92d81fdaa6de9780eb148caa5
 script,src/cellparts.py,2f9e742336934316d182c0a52c6c6f0e
-script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
+script,src/cellfix.py,6ad39faa66447c8dc5e12aaad795fed0
 script,src/cellfold.py,0fadbec997fc06a090fa6f81b153a415
 script,src/cellmakers.py,ed72fff40864405f8137f459bc554f7b
-script,src/cellorder.py,7b606c191982cb4f6e142609e39cf32b
+script,src/cellorder.py,fd0c9a9ff7f9e633fe007463aba71dd2
 script,src/cellpattern.py,b961da9a887c24a6cf42cf17088cf9b3
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
@@ -22,7 +22,7 @@ script,src/cutlist.py,c6fdfd9ab98d5af859cf16b138f08a03
 script,src/inspection.py,f7bb6e9aef8bdee7fc4ba3c31ef689f3
 script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,3ee34ee84bab670e2074f359b6b85a8f
-made,Mill/build/open_points.csv,114459e53f22f88ec4172aa9ebb5574c
+made,Mill/build/open_points.csv,3f34f194c0a2a28d81a6f3559e173cb2
 made,Mill/build/cut_list.csv,795650657416bb1345da53e0d04ea865
 made,Mill/build/drawings.pdf,7df477014b6946157dde7edbeead845b
 made,Mill/build/holes.csv,c57e09ab33211d93b0eec6d000619d03
@@ -31,7 +31,7 @@ made,Mill/build/welds.csv,64f2298d471af7f0b9dfca8a2e7cc589
 made,Mill/build/patterns.csv,missing
 made,Mill/build/inspection.csv,f1636f246c85bb9072f62ed29f362263
 made,Mill/build/sequence.csv,4828c048bce2b0e5a0f37419b1c1885e
-made,Mill/build/README.md,e3876fad0469ae8d50f1cbae62e540bc
+made,Mill/build/README.md,76f3bc2485194a71669fdab4c9332636
 table,inputs/cell_fixings.csv,09ec2a51ce9bf4ce168839f3a7a6c6b0
 table,inputs/cell_sizes.csv,beead2269d8cdabac80c7bfc21806310
 table,inputs/cell_welds.csv,fa54fda140f3f71ac9cd377ca4e75b56

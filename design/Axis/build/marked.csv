@@ -1,0 +1,2 @@
+no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_deep_mm,thread_mm,free_behind_mm,behind,torque_Nm,face,area,holes_already_there,measure_after
+1,342,Camera,yes,Camera arm,2,M3,,clear,3.4,through,,6,"the heads lie on the free side of the arm, 10 mm of air are there",1.0,across y at 0,x 95 to 127; z 0 to 26,0,"the lens looks straight down within 0.2 mm over 100 mm, then teach the camera"

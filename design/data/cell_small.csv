@@ -96,3 +96,11 @@ Lift,washer M6,8,pieces,Lift,8,Axis lift post (2)
 Lift,rivet nut M6 for the guard,2,pieces,Lift,2,Axis lift post (2)
 Lift,"shim rings 5 x 10, 0.1 to 1 mm, a set",1,sets,Lift,1,Axis lift shim (8)
 Lift,"steel foil 0.1 mm, 100 x 300",0.9,sheets,Lift,1,"Axis lift shoe (8), Axis lift foot"
+Axis,"thread lock 222, low strength, 10 ml",0.3,ml,Motors,1,"Tray ball (4), X nut ring, Y nut ring"
+Axis,"thread lock 243, middle strength, 10 ml",0.1,ml,Motors,1,"Probe push rod, Hook rod"
+Axis,"retaining compound 638, 10 ml",0.75,ml,Motors,1,"Upright bit holder, Side shaft, Side bevel wheel (2), Shutter wheel"
+Axis,"epoxy with steel, 283 g",2.6,g,Motors,1,"Upright bit magnet, Side bit magnet, Tray pad board"
+Axis,"tin solder, 50 g",0.5,g,Gauge,1,Tray pad board
+Axis,glue and steel sheet for the probe,0.2,sets,Gauge,1,"Upright torque ring, Side torque ring"
+Axis,nut M8,4,pieces,Axis,5,Leg plug (4)
+Axis,"shim rings 6 x 12, 0.1 to 1 mm, a set",1,sets,Axis,1,Jaw screw end ring

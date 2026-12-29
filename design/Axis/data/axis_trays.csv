@@ -1,0 +1,142 @@
+axis,item,kind,bracket,bracket_by,steps_cell,steps_people,seconds
+A-Datum-press/Y2,Linear motor,52,J001,cell,31,16,817
+A-Datum-press/Z3,Brake servo press,79,,none,16,1,464
+A-Lead-comb/Y1,-1 Y drive,15,,none,12,5,350
+A-Lead-comb/Y1,1 Y drive,15,,none,12,5,350
+A-Lead-comb/Z3,braked Z servo,11,,none,13,4,346
+A-Regrip-cradle/Y4,Y belt servo,5,,none,3,4,438
+A-Regrip-cradle/Z6,Z braked screw,44,,none,11,9,407
+A-Service-holder/Y2,braked Y feed,14,,none,3,4,438
+A-Service-holder/Z5,Z electric slide,41,,none,23,0,914
+C-Board-production/X1,X guide motor,12,,none,3,4,438
+C-Board-production/Z3,Brake lift stage-1,39,J031,people,6,14,297
+C-Board-production/Z3,Brake lift stage1,38,J035,people,21,5,990
+C-Dry-pattern-bench/X1,linear stage,70,,none,26,0,1100
+C-Forge-verification/X1,X linear motor,11,,none,13,4,346
+C-Forge-verification/Y2,Y servo -145,43,J046,cell,15,9,493
+C-Forge-verification/Y2,Y servo 115,43,J050,people,12,14,429
+C-Offline-controls/Y1,Brake belt axis0,6,,none,3,14,160
+C-Offline-controls/Y1,Brake belt axis1,47,J056,people,22,14,649
+C-Offline-controls/Z2,Braked vertical guide,70,J062,people,26,5,1100
+C-Passive-scanner/Z2,Servo wedge liftL,54,J069,people,22,5,1012
+C-Passive-scanner/Z2,Servo wedge liftR,54,J072,people,22,5,1012
+C-Receiver-adapter/Y1,linear motor-1,4,,none,13,4,346
+C-Receiver-adapter/Y1,linear motor1,4,,none,13,4,346
+C-Receiver-adapter/Z2,linear forcer,55,J082,people,22,5,1012
+E-Distribution/Y1,Servo guide -135,14,,none,3,4,438
+E-Distribution/Y1,Servo guide 105,14,,none,3,4,438
+E-Distribution/Z2,Braked guided ram,26,J091,people,15,3,571
+E-Drive/Y1,Brake screw stage,75,,none,14,9,473
+E-Harness/Y1,-1telescopic servo,15,,none,12,5,350
+E-Harness/Y1,1telescopic servo,15,,none,12,5,350
+E-Harness/Z3,mast,11,,none,13,4,346
+E-Linear/X1,F240 X motor rail,9,,none,11,6,328
+E-Linear/Y2,Y servo guide,13,,none,13,4,346
+E-Linear/Z3,braked Z slide,65,J110,cell,27,0,1120
+E-Metrology/Y1,Y servo rail,12,,none,3,4,438
+E-Metrology/Z2,guided Z drive-46,24,,none,13,0,527
+E-Metrology/Z2,guided Z drive18,24,,none,13,0,527
+E-Rotary/Y1,feed motor,12,,none,3,4,438
+E-Rotary/Z2,braked Z guide-40,56,,none,22,0,892
+E-Rotary/Z2,braked Z guide16,56,,none,22,0,892
+E-Storage/Y2,Servo Y,5,,none,3,4,438
+E-Storage/Z3,Braked screw Z,66,J128,cell,14,9,469
+E-Winder/Y2,Linear motor,5,,none,3,4,438
+H-Assembly-jig/Y2,linear motor,30,J133,cell,22,0,721
+H-Assembly-jig/Z5,Z servo,23,J137,people,13,5,527
+H-Datum-fixture/Z2,Brake ram,28,J143,people,11,8,487
+H-Finishing/X1,X screw stage,76,J146,cell,35,0,1294
+H-Finishing/Y2,Servo way-1,14,,none,3,4,438
+H-Finishing/Y2,Servo way1,14,,none,3,4,438
+H-Form-press/Z2,Brake cylinder,81,,none,13,4,680
+H-Mill-drill/X1,X servo way-1,69,,none,10,9,385
+H-Mill-drill/X1,X servo way1,69,,none,10,9,385
+H-Mill-drill/X2,Clamp drive,53,J172,people,7,14,319
+H-Mill-drill/Y3,Y servo way-1,67,,none,9,9,363
+H-Mill-drill/Y3,Y servo way1,77,,none,7,0,292
+H-Mill-drill/Z4,Braked servo Z,57,J180,people,10,18,385
+H-Polymer/X1,X stage,31,J183,people,15,5,571
+H-Polymer/Y2,transfer drive-1,4,,none,13,4,346
+H-Polymer/Y2,transfer drive-1 second stage,20,J190,people,19,3,556
+H-Polymer/Y2,transfer drive1,4,,none,13,4,346
+H-Polymer/Y2,transfer drive1 second stage,20,J196,people,19,3,556
+H-Polymer/Y3,Y linear motor-1,10,,none,3,4,438
+H-Polymer/Y3,Y linear motor1,10,,none,3,4,438
+H-Polymer/Z5,Z screw module,68,J206,cell,29,0,1162
+H-Stock-saw/Y2,Lock screw-177,60,J210,people,6,13,297
+H-Stock-saw/Y2,Lock screw-234,60,J214,people,6,13,297
+H-Stock-saw/Y3,Linear motor guide,5,,none,3,4,438
+H-Stock-saw/Z5,Z screw column,8,,none,9,8,262
+H-Turning/X1,Feed motor,80,,none,17,0,764
+H-Turning/Z4,Guided electric lift,58,J223,people,21,13,994
+L-Dispatch-station/Y1,Belt servo axis,12,,none,3,4,438
+L-Issue-rack/X1,X motor guide-105,12,,none,3,4,438
+L-Issue-rack/X1,X motor guide-185,12,,none,3,4,438
+L-Issue-rack/Y2,Y linear motor guide-350,5,,none,3,4,438
+L-Issue-rack/Y2,Y linear motor guide310,5,,none,3,4,438
+L-Issue-rack/Z3,braked Z track,64,J243,people,24,5,1056
+L-Lot-gate/Y1,Servo linear guide,12,,none,3,4,438
+L-Recovery-bench/X1,X belt axis,12,,none,3,4,438
+L-Recovery-bench/Z3,Braked rack drive,9,,none,11,6,328
+N01/X2,jaw drive-1,72,J255,people,27,5,1122
+N01/X3,jaw drive1,73,J261,people,12,14,429
+N01/Y5,linear motor-1,46,J267,people,22,12,649
+N01/Y5,linear motor1,45,J273,people,21,14,627
+N03/Y1,beltGuide-1,5,,none,3,4,438
+N03/Y1,beltGuide1,5,,none,3,4,438
+N03/Z2,brakedZ,18,,none,8,0,279
+N03/Z2,brakedZ second stage,22,J286,cell,12,0,398
+N04/X1,cross guide,12,,none,3,4,438
+N04/Y3,encoded belt brake,51,J293,cell,30,10,794
+N05/X2,linear drive,10,,none,3,4,438
+N05/Y3,Y servo way,3,,none,13,4,346
+N06/Y2,Y belt way-1,37,J306,cell,29,2,875
+N06/Y2,Y belt way1,37,J312,people,24,7,769
+N06/Z3,Lift screw-1,71,J318,people,27,3,1122
+N06/Z3,Lift screw1,71,J323,cell,32,0,1228
+N07/Y2,Y servo rail,7,,none,3,4,438
+N07/Y2,Y servo rail second stage,21,J329,people,19,3,556
+N07/Z5,-1servo,42,,none,10,9,385
+N07/Z6,1servo,42,,none,10,9,385
+N07/Z8,shear drive,17,,none,3,4,438
+N08/X1,X linear motor,5,,none,3,4,438
+N08/Y3,Y linear motor-1,12,,none,3,4,438
+N08/Y3,Y linear motor1,12,,none,3,4,438
+N09/Y1,Linear motor trackL,33,J346,people,34,5,989
+N09/Y1,Linear motor trackR,33,,none,34,0,989
+N09/Z2,Gate servo,19,,none,8,0,279
+N09/Z3,Servo wedge liftL,27,J358,people,15,9,571
+N09/Z3,Servo wedge liftR,27,J362,people,12,1,505
+N10/Z5,nest lift,29,J374,cell,19,0,657
+N10/Z6,guided lift-1,10,,none,3,4,438
+N10/Z6,guided lift1,9,,none,11,6,328
+N11/X1,X servo rail,11,,none,13,4,346
+N11/Z3,Z servo guide,63,J382,cell,29,0,1162
+N14/X1,X motor,13,,none,13,4,346
+N14/Y2,-408 linear motor,36,J390,people,32,12,945
+N14/Y2,408 linear motor,35,J392,cell,47,2,1267
+N14/Z3,brake drive,32,J396,people,24,5,769
+N15/Y2,belt axis,48,,none,19,9,583
+N15/Y3,guided cam drive,2,,none,3,4,438
+N16/X1,X drive L,50,J414,people,23,10,671
+N16/X1,X drive R,49,J417,people,38,1,1364
+N16/X2,Wipe drive,16,,none,3,4,438
+N16/Y3,Y linear motor L,78,J423,cell,29,0,774
+N16/Y3,Y linear motor R,34,J503,people,23,1,747
+N16/Y4,Print rail,74,J431,people,13,14,451
+N16/Z6,Lift stage L,25,J504,people,10,5,465
+N16/Z6,Lift stage R,25,J438,people,10,5,465
+N18/Z2,Lift drive inner,14,,none,3,4,438
+N18/Z3,Lift drive outer,14,,none,3,4,438
+N18/Z4,Cross wedge-1,59,J448,people,6,11,297
+N18/Z4,Cross wedge1,59,J452,people,6,11,297
+N18/Z5,Origin wedge-1,62,J456,people,23,3,1034
+N18/Z5,Origin wedge1,61,,none,22,0,892
+N19/Y2,Servo rail-355,14,,none,3,4,438
+N19/Y2,Servo rail315,14,,none,3,4,438
+S-Dry-exchange/X1,entry slide,11,,none,13,4,346
+S-Dry-exchange/X2,exit slide,11,,none,13,4,346
+S-Dry-exchange/Y3,Brake linear motor Y,6,,none,5,12,178
+S-Service-cassette/Y2,PlugDrive,1,,none,14,3,368
+S-Service-cassette/Z3,BrakeLift,40,J491,people,7,12,319
+S-Utility-witness/Y1,Encoder belt axis,10,,none,3,4,438
