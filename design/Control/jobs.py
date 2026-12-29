@@ -303,9 +303,10 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
     P, F, S = [], [], set()
     for t in one['programs']:
         f, _, at = t.partition('@')
-        block, tools = gcode(pathlib.Path(one['nc']) / f, v['reach'])
+        block, tools = gcode(found(one['nc'], f), v['reach'])
         if unit == 'LongMill':
-            to, up = longbed.lies(one['name'], f, at, block)
+            to, up = longbed.lies(one['name'], f, at, block, v['pallet_high'])
+            up += one.get('up', 0)
         else:
             to, up = on_pallet(at, block), 0.0
         deck = v['deck'] + up
@@ -374,6 +375,37 @@ def room(played):
 _READ = {}
 
 
+CYCLES = (81, 82, 83, 85)  # drill, drill and stay, drill in steps, ream
+NEAR = 0.5  # mm over the bottom of the last step, where a drill feeds again
+
+
+def drilled(kind, x, y, high, hole, feed):
+    """The way of one hole: fast down to its start, with feed to its depth, and back up. A step brings the chips out."""
+    up, low = hole['R'], hole['Z']
+    way, z = [(x, y, high, 0.0), (x, y, up, 0.0)], up
+    if kind == 83:
+        while z > low + 1e-6:
+            if z < up:
+                way += [(x, y, up, 0.0), (x, y, min(z + NEAR, up), 0.0)]
+            z = max(z - hole['Q'], low)
+            way.append((x, y, z, feed))
+    else:
+        way.append((x, y, low, feed))
+        if kind == 82 and hole.get('P'):  # stays for P ms: written as a hundredth of a millimetre that takes so long
+            way.append((x, y, low + 0.01, 10.0 / hole['P']))
+    way.append((x, y, up, feed if kind == 85 else 0.0))
+    return [*way, (x, y, high, 0.0)]
+
+
+def found(folder, name):
+    """The file of a program. The mill cell writes them flat into two folders, by the names of design/Mill/src/work.py."""
+    folder, flat = pathlib.Path(folder), name.split('/', 1)[-1].replace('/', '_')
+    for f in (folder / name, folder / flat, folder / 'proof' / flat, folder / 'drilling' / flat):
+        if f.exists():
+            return f
+    raise ValueError(f'{name} is not in the folder of the milling programs, {folder}')
+
+
 def gcode(path, ids):
     """(size of the blank, blocks of one cutter each): only what the programs of this cell use, anything else is refused."""
     path = pathlib.Path(path)
@@ -390,7 +422,7 @@ def _gcode(path, ids):
         raise ValueError(f'{path.name}: no line says how large the blank is')
     block = tuple(float(v) for v in m.groups())
     names = {t: rest.split()[-1] for t, rest in re.findall(r'\((T\d+) ([^)]+)\)', text)}
-    out, at, mode, feed = [], dict(X=-20.0, Y=-20.0, Z=50.0), 0, 0.0
+    out, at, mode, feed, hole = [], dict(X=-20.0, Y=-20.0, Z=50.0), 0, 0.0, {}
     for n, line in enumerate(text.splitlines(), 1):
         line = re.sub(r'\(.*?\)|;.*', '', line).strip().upper()
         W = re.findall(r'([A-Z])\s*(-?\d*\.?\d+)', line)
@@ -407,9 +439,11 @@ def _gcode(path, ids):
         if 91 in G or 28 in G:
             break
         for g in G:
-            if g in (0, 1, 2, 3):
+            if g in (0, 1, 2, 3) or g in CYCLES:
                 mode = int(g)
-            elif g not in (17, 21, 40, 43, 49, 54, 80, 90, 94):
+            elif g == 80:
+                mode = 0
+            elif g not in (17, 21, 40, 43, 49, 54, 90, 94, 98):
                 raise ValueError(f'{path.name}, line {n}: G{g:g} is not known here')
         if 'S' in D and out:
             out[-1]['speed'] = D['S']
@@ -418,6 +452,14 @@ def _gcode(path, ids):
             continue
         new = at | {k: D[k] for k in 'XYZ' if k in D}
         way = out[-1]['way']
+        if mode in CYCLES:
+            hole |= {k: D[k] for k in 'ZRPQ' if k in D}
+            if 'Z' not in hole or 'R' not in hole or feed <= 0 or mode == 83 and hole.get('Q', 0) <= 0:
+                raise ValueError(f'{path.name}, line {n}: a hole without depth, start, step or feed')
+            way += drilled(mode, new['X'], new['Y'], at['Z'], hole, feed / 60)
+            at = new | dict(Z=at['Z'])  # G98: back to the height from which it came
+            continue
+        hole = {}
         if mode in (0, 1):
             way.append((new['X'], new['Y'], new['Z'], feed / 60 if mode else 0.0))
         else:
