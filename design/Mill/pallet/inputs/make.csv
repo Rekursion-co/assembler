@@ -1,0 +1,7 @@
+part,group,pieces,grade,stock,note
+Pallet,base,6,EN AW-6082-T651,"plate 25 mm, milled on both sides if it is thicker","three stand in the cell, three are loaded outside"
+Front stop,base,6,C45+QT,"bar 16 x 16 or next to it",one stays on each pallet
+Bar,base,32,C45+QT,"bar 16 x 16 or next to it","a load needs one to nine bars, 3.6 in the mean, so they are enough for six pallets with some to spare"
+Jaw*,Jaws at 86,736,C45 bright,"flat bar 12 x 4, 11 m with the saw cuts","23 in each bar. Make 760, they are small and get lost"
+Clamp screw*,Jaws at 86,736,"screw ISO 4028 M6 x 12, 45H",,"bought, 23 in each bar"
+Board,base,1,POM-C,"one sheet 5 x 1000 x 1000 is enough for six full pallets","an example and not part of this order: boards are cut when the blanks are known"

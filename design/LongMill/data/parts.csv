@@ -348,7 +348,7 @@ no,name,group,make,material,size,kg,usd,note
 347,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
 348,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
 349,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-350,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+350,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,"cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out"
 351,Cabinet foot,base,sheet,S275,108x708x80,4.7384,,"sheet 3 mm, folded up on four sides"
 352,House post,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
 353,House post 2,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3

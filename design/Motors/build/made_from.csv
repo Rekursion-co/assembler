@@ -5,10 +5,11 @@ table,Motors/data/screws.csv,28006de49fab9b46eb954abf58615296
 table,Motors/data/held.csv,98596675c11de003f91e4fd3581f1875
 table,Motors/data/around.csv,71baf1b7e049744bd47c82e5a5277721
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
-script,src/cellsheets.py,cc0dd9195b81577dd5256cf852e73443
-script,src/cellparts.py,3f6e1618e2262eb6b93ef4ce98ebbe41
+script,src/cellsheets.py,c6401b704635ff880e770fe3186d936e
+script,src/cellparts.py,abc61de8f784d9d6a625e31f0bb541c6
 script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
 script,src/cellorder.py,e9033d82d264895823e1f8f046fab0e2
+script,src/cellpattern.py,b961da9a887c24a6cf42cf17088cf9b3
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
@@ -24,6 +25,7 @@ made,Motors/build/drawings.pdf,e450a7c2cbca5985341d8a14a689f7be
 made,Motors/build/holes.csv,abdc5238baa507c4dc9b7f297403da6a
 made,Motors/build/marked.csv,0fe3d761c0babe745de0236ce5548bc7
 made,Motors/build/welds.csv,missing
+made,Motors/build/patterns.csv,missing
 made,Motors/build/inspection.csv,55c2df2cc107559e485079a669838407
 made,Motors/build/sequence.csv,b702e8f0f81135b16a1a445fae4f23d2
 made,Motors/build/README.md,5c414137907880aa053c561dd4718833
@@ -32,3 +34,4 @@ table,inputs/cell_sizes.csv,4e14dbfb100adfe4a16fff6c097f90bd
 table,inputs/cell_welds.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_questions.csv,529f68b2914d36d5ef5a590f47799ff3
 table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
+table,inputs/cell_limits.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5

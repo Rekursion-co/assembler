@@ -1,6 +1,6 @@
 """Reads the finished files in design/<cell>/build back and compares them with the tables of the cell. Shares no code with cellsheets.py and its helpers.
 
-    python cellsheetcheck.py             all four cells
+    python cellsheetcheck.py             all cells, our own linear unit and the pallets of the mill
     python cellsheetcheck.py Gauge       one cell
     python cellsheetcheck.py --test      plants faults, each has to be noticed
 
@@ -11,6 +11,8 @@ sequence    each part, screw and fixing once, nothing that comes later is needed
 inspection  each fit has a line with the limits of ISO 286                       points    problems found again in another way have to be on the list
 fixings     every fixing in words is a screw of the cell, a hole that is drawn, a line in marked.csv or a text on the sheet. The room behind each marked hole is measured again, and
             each seam in welds.csv
+patterns    rows of equal pieces that share one line: the places are worked out again from the words on the sheet, from the table of the cell and from the list, and all three have to
+            agree. Each piece is on the drawing, each section shows its edges, and each limit of cell_limits.csv is on a sheet and in the measuring list
 """
 
 import collections as C, concurrent.futures as cf, csv, fnmatch, io, json, math, pathlib, re, sys, types
@@ -21,9 +23,9 @@ import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = *cellsets.ALL, 'Linear'
+CELLS = *cellsets.ALL, 'Linear', 'Mill/pallet'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
-SOME = 'marked.csv', 'welds.csv'  # a cell without a weld has no such file
+SOME = 'marked.csv', 'welds.csv', 'patterns.csv'  # a cell without a weld has no such file
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
 CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8, 10: 8.5}
 HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15, 10: 18}  # pocket for a cylinder head
@@ -102,12 +104,13 @@ class Item:
     def __init__(s, r):
         s.__dict__.update(no=int(r['no']), name=r['name'], make=r['make'], material=r['material'], note=r['note'])
         s.plus, s.minus, s.ends, s.kept = [], [], None, None
+        s.lone, s.sets = s.minus, []  # cuts that belong to no pattern, and the patterns
 
     def done(s):
         s.lo, s.hi = np.min([q.lo for q in s.plus], 0), np.max([q.hi for q in s.plus], 0)
         s.corner = s.lo
 
-    def metal(s, P, e=0.0):
+    def metal(s, P, e=0.0, minus=None):
         out = np.zeros(len(P), bool)
         near = ((P > s.lo - 1e-9) & (P < s.hi + 1e-9)).all(1)
         Q = P[near]
@@ -115,7 +118,7 @@ class Item:
             m = np.zeros(len(Q), bool)
             for q in s.plus:
                 m |= q.within(Q, e)
-            for q in s.minus:
+            for q in s.minus if minus is None else minus:
                 m &= ~q.within(Q, -e)
             out[near] = m
         return out
@@ -156,15 +159,16 @@ class Item:
             lo[k], hi[k] = P[on, k].min(), P[on, k].max()
         return lo, hi
 
-    def volume(s, holes=(), n=150000):
+    def volume(s, holes=(), n=150000, minus=None):
         """Boxes exactly, cell by cell between all their faces. With rounds by random points inside each shape, each counted once where shapes overlap."""
-        if not any(q.round for q in s.plus + s.minus):
+        minus = s.minus if minus is None else minus
+        if not any(q.round for q in s.plus + minus):
             Z = [
-                sorted({float(v) for q in s.plus + s.minus for v in (q.a[k], q.b[k]) if s.lo[k] <= v <= s.hi[k]})
+                sorted({float(v) for q in s.plus + minus for v in (q.a[k], q.b[k]) if s.lo[k] <= v <= s.hi[k]})
                 for k in range(3)
             ]
             M = [(np.array(z[1:]) + np.array(z[:-1])) / 2 for z in Z]
-            on = s.metal(np.array(np.meshgrid(*M, indexing='ij')).reshape(3, -1).T)
+            on = s.metal(np.array(np.meshgrid(*M, indexing='ij')).reshape(3, -1).T, 0, minus)
             big = np.multiply.outer(np.multiply.outer(np.diff(Z[0]), np.diff(Z[1])), np.diff(Z[2])).ravel()
             return float(big[on].sum()) - sum(math.pi / 4 * d * d * (b - a) for *_, a, b, d in holes)
         g = np.random.default_rng(7)
@@ -186,14 +190,14 @@ class Item:
                 v = float(np.prod(q.b - q.a))
             times = sum(o.within(P).astype(int) for o in s.plus)
             out = np.zeros(n, bool)
-            for c in s.minus:
+            for c in minus:
                 out |= c.within(P)
             for k, c, a, b, d in holes:
                 o = [i for i in range(3) if i != k]
                 out |= (P[:, k] > a) & (P[:, k] < b) & (np.hypot(P[:, o[0]] - c[o[0]], P[:, o[1]] - c[o[1]]) < d / 2)
             part = float(np.mean((~out) / np.maximum(times, 1)))
             if n < 1e6 and 0 < part < 0.1:  # thin walls: few of the points hit metal
-                return s.volume(holes, 20 * n)
+                return s.volume(holes, 20 * n, minus)
             whole += v * part
         return whole
 
@@ -206,21 +210,74 @@ class Bolt:
         s.k = int(np.argmax(abs(s.way)))
         s.names = r['parts'].split(' + ')
         s.text = f"{r['size']}x{float(r['long']):g}"
+        s.nm = None  # a torque that a pattern asks for
+
+
+class Many:
+    """A row of patterns.csv: many equal pieces and where they stand."""
+
+    def __init__(s, r):
+        s.r, s.id, s.part = r, r['id'], r['part']
+        v = lambda k: np.array([float(x) for x in r[k].split()] or [0.0] * 3)
+        s.size, s.way, s.k = v('size'), v('way'), int(np.argmax(abs(v('way'))))
+        s.hole = not s.size.any()
+        s.at = field(np.array([float(r[k]) for k in 'xyz']), int(r['n']), v('step'), int(r['m'] or 1), v('step2'), int(r['families'] or 1), v('shift'), r['until'])  # fmt: skip
+
+    def bodies(s):
+        """What each piece takes away."""
+        f = lambda k: float(s.r[k] or 0)
+        out = []
+        for p in s.at:
+            if s.hole:
+                for d, t in ((f('dia'), f('deep')), (f('head_dia'), f('head_deep'))):
+                    if d:
+                        a, b = p - 0.5 * s.way, p + t * s.way
+                        out.append(Body(dict(zip(('x0', 'y0', 'z0', 'x1', 'y1', 'z1'), (*a, *b)), shape='rod', r=d / 2, inner=0)))  # fmt: skip
+            else:
+                a, b = p.copy(), p + s.size
+                (a if s.way[s.k] > 0 else b)[s.k] += -0.5 if s.way[s.k] > 0 else 0.5
+                out.append(Body(dict(zip(('x0', 'y0', 'z0', 'x1', 'y1', 'z1'), (*a, *b)), shape='box', r=0, inner=0)))
+        return out
+
+
+def field(first, n, step, m, step2, fam, shift, until):
+    out = []
+    for i in range(n):
+        for j in range(m):
+            p = first + i * step + j * step2 + i % fam * shift
+            if not until or p['xyz'.index(until[0])] <= float(until[1:]) + 1e-6:
+                out.append(p)
+    return np.array(out)
 
 
 class Tables:
     def __init__(s, name, change=None):
         s.name = name
-        T = {f: table(H / name / 'data' / f'{f}.csv') for f in ('parts', 'shapes', 'screws', 'held', 'around')}
+        T = {f: table(H / name / 'data' / f'{f}.csv') for f in ('parts', 'shapes', 'screws', 'held')}
+        for f, p in (('around', 'data'), ('patterns', 'data'), ('details', 'data'), ('make', 'inputs')):
+            f_ = H / name / p / f'{f}.csv'
+            T[f] = table(f_) if f_.exists() else []
         if change:
             change(T)
-        s.items = [Item(r) for r in T['parts']]
+        s.order = {}  # part: the row that says how many of it a workshop makes
+        for r in T['parts']:
+            for q in T['make']:
+                if fnmatch.fnmatchcase(r['name'], q['part']) and r['group'] == q['group']:
+                    s.order[r['name']] = q
+        s.items = [Item(r) for r in T['parts'] if not T['make'] or r['name'] in s.order]
         s.by = {p.name: p for p in s.items}
         for r in T['shapes']:
-            (s.by[r['name']].plus if r['what'] == 'add' else s.by[r['name']].minus).append(Body(r))
+            if r['name'] in s.by:
+                (s.by[r['name']].plus if r['what'] == 'add' else s.by[r['name']].minus).append(Body(r))
         [p.done() for p in s.items]
-        s.bolts = [Bolt(i, r) for i, r in enumerate(T['screws'], 1)]
-        s.held = T['held']
+        s.bolt = {i: Bolt(i, r) for i, r in enumerate(T['screws'], 1)}
+        s.bolts = [b for b in s.bolt.values() if all(n in s.by for n in b.names)]
+        s.held = [r for r in T['held'] if r['part'] in s.by]
+        s.details, s.lost = T['details'], []
+        for r in T['patterns']:
+            q, p = Many(r), s.by[r['part']]
+            p.sets.append(q)
+            p.lone = [c for c in p.lone if not s.stands(p, q, c)]
         for b in s.bolts:
             b.grips = {r['part'] for r in s.held if len(b.names) == 1 and r['by'] == b.names[0]}
             b.grips |= {r['by'] for r in s.held if len(b.names) == 1 and r['part'] == b.names[0]}
@@ -229,6 +286,46 @@ class Tables:
         s.made = [p for p in s.items if p.make != 'buy']
         s.holes = C.defaultdict(list)
         [s.follow(b) for b in s.bolts]
+        for p in s.items:
+            for q in p.sets:
+                s.holes[p.name] = [h for h in s.holes[p.name] if not s.serves(p, q, h)]
+
+    def stands(s, p, q, c):
+        """Is this cut of the shapes a piece of the pattern? If it nearly is, somebody has moved one of the two."""
+        o = [k for k in range(3) if k != q.k]
+        if q.hole:
+            if not c.round or c.axis != q.k:
+                return False
+            d = np.abs(q.at[:, o] - c.a[o]).max(1).min()
+        else:
+            if c.round:
+                return False
+            a, b = np.maximum(c.a, p.lo), np.minimum(c.b, p.hi)
+            if np.abs(b - a - q.size).max() > 0.02:
+                return False
+            d = np.abs(q.at - a).max(1).min()
+        if 0.02 < d < 2:
+            s.lost.append(f'{p.name} {q.id}: the shapes have a piece {d:.2f} mm beside its place')
+        return d < 2
+
+    def serves(s, p, q, h):
+        """Does a hole of the pattern take this screw?"""
+        b, r = h['bolt'], q.r
+        if not q.hole or b.k != q.k:
+            return False
+        o = [k for k in range(3) if k != q.k]
+        if np.abs(q.at[:, o] - b.at[o]).max(1).min() > 0.02:
+            return False
+        if h['kind'] == 'thread':
+            long = min(h['z'], h['tip']) - h['a']
+            if r['screw'] != f'M{b.m}' or float(r['thread_mm']) < long + 0.5 or float(r['deep']) < float(r['thread_mm']) + 2 or not near(float(r['dia']), CORE[b.m]):  # fmt: skip
+                s.lost.append(f'{p.name} {q.id}: screw {b.i} needs {long:.1f} mm of M{b.m}')
+        elif h['kind'] == 'clearance' and not near(float(r['dia']), FREE[b.m]):
+            s.lost.append(f'{p.name} {q.id}: wrong hole for screw {b.i}')
+        elif h['kind'] == 'counterbore' and not (float(r['head_dia']) >= 1.7 * b.m + 0.4 and near(float(r['head_deep']), b.sink)):  # fmt: skip
+            s.lost.append(f'{p.name} {q.id}: no room for the head of screw {b.i}')
+        b.nm = float(r['nm']) if r['nm'] else b.nm
+        return True
 
     def follow(s, b):
         """Where the middle line of a screw runs in the metal of its parts: holes it needs, in the world."""
@@ -321,9 +418,26 @@ class Page:
             s.text.append(t)
         s.said = ' '.join(s.text)
         s.names = {t: o for t, z, f, o, _ in spans if t in ('from above', 'from the front', 'from the right')}
-        s.black, s.red = [], []
+        s.black, s.red, s.blue, s.dark = [], [], [], []
+        s.spans = [(t.strip(), o) for t, z, f, o, _ in spans]
         for d in page.get_drawings():
             c, wide = d['color'], d['width'] or 0
+            blue = c and c[2] > 0.4 and c[0] < 0.1
+            if blue:  # pieces of a pattern are thin, the edges of a section are thick
+                ring = [v for q in d['items'] if q[0] == 'c' for v in q[1:]]
+                for n in range(0, len(ring), 16):  # a circle is four curves of four points
+                    x, y = [v.x for v in ring[n : n + 16]], [v.y for v in ring[n : n + 16]]
+                    e = (min(x) + max(x)) / 2, (min(y) + max(y)) / 2, (max(x) - min(x)) / 2
+                    s.blue.append(e[:2]) if wide < 0.5 else None
+                    if wide > 0.5:
+                        g = np.linspace(0, 2 * math.pi, 61)
+                        X, Y = e[0] + e[2] * np.cos(g), e[1] + e[2] * np.sin(g)
+                        s.dark += list(zip(X, Y, X[1:], Y[1:]))
+                for q in d['items']:
+                    if q[0] == 're' and wide < 0.5:
+                        s.blue.append(((q[1].x0 + q[1].x1) / 2, (q[1].y0 + q[1].y1) / 2))
+                    if q[0] == 'l' and wide > 0.5:
+                        s.dark.append((q[1].x, q[1].y, q[2].x, q[2].y))
             for q in d['items']:
                 if q[0] != 'l':
                     continue
@@ -333,6 +447,7 @@ class Page:
                 elif c and c[0] > 0.6 and c[1] < 0.1:
                     s.red.append(e)
         s.black, s.red = np.array(s.black).reshape(-1, 4), np.array(s.red).reshape(-1, 4)
+        s.blue, s.dark = np.array(s.blue).reshape(-1, 2), np.array(s.dark).reshape(-1, 4)
 
 
 def o_top(rest):
@@ -371,17 +486,23 @@ def sheet(t, s):
         say(f'text beside the page: {x}')
     m = re.search(r'(\d+) off\. Parts: (.*?)\. (?:Mass|\d)', s.said)
     group = [x.split(' ', 1) for x in m[2].split(', ')] if m else []
-    if not m or int(m[1]) != len(group):
+    n = int(t.order[p.name]['pieces']) if t.order else len(group)
+    if (
+        not m
+        or int(m[1]) != n
+        or t.order
+        and {x for _, x in group} != {q for q, r in t.order.items() if r is t.order[p.name]}
+    ):
         say('the quantity does not fit the parts')
     s.group = [t.by.get(n) for _, n in group]
     if any(q is None or q.no != int(no) for q, (no, _) in zip(s.group, group)):
         return bad + [f'sheet {s.number}: a part that the cell does not have']
-    if not s.said.startswith(f'{s.title} {p.material}'):
+    if not s.said.startswith(f"{s.title} {t.order[p.name]['grade'] if t.order else p.material}"):
         say(f'material {p.material} is not on it')
     # equal parts have equal shapes
     form = lambda q: sorted(
         (b.round, *np.round(np.concatenate([b.a - q.lo, b.b - q.lo]), 2) + 0.0, b.r, b.inner, w)
-        for w, L in ((1, q.plus), (0, q.minus))
+        for w, L in ((1, q.plus), (0, q.lone))
         for b in L
     )
     for q in s.group[1:]:
@@ -393,9 +514,16 @@ def sheet(t, s):
     if any(abs(a - b) > 0.12 for a, b in zip(size, hi - lo)):
         say(f'size {size}, the shapes give {np.round(hi - lo, 2)}')
     cuts = [(h['bolt'].k, h['bolt'].at, *sorted((h['bolt'].at + h['bolt'].way * e)[h['bolt'].k] for e in (h['a'], min(h['z'], h.get('tip', 1e9) + 2))), {'thread': CORE, 'clearance': FREE, 'counterbore': HEADS}[h['kind']][h['bolt'].m]) for h in t.holes[p.name]]  # fmt: skip
-    kg = p.volume(cuts) * weight(p.material) * 1e-6
+    for q in (q for q in p.sets if q.hole):  # head and hole one after the other, or their common part counts twice
+        sunk, deep = float(q.r['head_deep'] or 0), float(q.r['deep'])
+        for a in q.at:
+            for d, t0, t1 in ((q.r['head_dia'], 0, sunk), (q.r['dia'], sunk, deep)):
+                if d:
+                    cuts.append((q.k, a, *sorted(((a + t0 * q.way)[q.k], (a + t1 * q.way)[q.k])), float(d)))
+    solid = p.lone + [c for c in p.minus if c not in p.lone and not c.round]
+    kg = 0 if p.make == 'buy' else p.volume(cuts, minus=solid) * weight(p.material) * 1e-6
     m = re.search(rf'Mass ({NUM}(?:e-\d+)?) kg', s.said)
-    if not m or abs(float(m[1]) - kg) > 0.025 * kg + 0.0005:
+    if p.make != 'buy' and (not m or abs(float(m[1]) - kg) > 0.025 * kg + 0.0005):
         say(f'mass {m and m[1]}, the shapes give {kg:.3g} kg')
     # ---- the table against the screws, bores and slots
     used = set()
@@ -434,7 +562,7 @@ def sheet(t, s):
                 ):
                     say(f"thread of screw {b.i} is too short or has the wrong drill: {over[0]['what']}")
         rounds = (
-            [(c, c.r) for c in q.minus if c.round]
+            [(c, c.r) for c in q.lone if c.round]
             + [(c, c.inner) for c in q.plus if c.round and c.inner]
             + [(c, -c.r) for c in q.plus if c.round]
         )
@@ -471,7 +599,7 @@ def sheet(t, s):
                 seen |= on.mean() > 0.55
             if seen and not fit:
                 say(f"no line for the {'bore' if r > 0 else 'round'} Ø{2 * abs(r):g} along {'xyz'[c.axis]}")
-        for c in q.minus:
+        for c in q.lone:
             if c.round:
                 continue
             a, z = np.maximum(c.a, q.lo) - lo, np.minimum(c.b, q.hi) - lo
@@ -539,16 +667,16 @@ def outline(p, lo, L, i, j, B):
     k = 3 - i - j
     g = np.random.default_rng(3)
     z = sorted(
-        {round(float(v), 3) for q in p.plus + p.minus for v in (q.lo[k], q.hi[k])} | {float(lo[k]), float(lo[k] + L[k])}
+        {round(float(v), 3) for q in p.plus + p.lone for v in (q.lo[k], q.hi[k])} | {float(lo[k]), float(lo[k] + L[k])}
     )
     z = [v for v in z if lo[k] <= v <= lo[k] + L[k]]
     deep = {(a + b) / 2 for a, b in zip(z, z[1:])}
-    if any(q.round for q in p.plus + p.minus):  # a round has its widest place anywhere between two faces
+    if any(q.round for q in p.plus + p.lone):  # a round has its widest place anywhere between two faces
         deep |= {v + e for v in z for e in (-0.03, 0.03)} | {
             float(v)
             for q in p.plus
             if q.round
-            for v in np.linspace(q.lo[k] + 0.05, q.hi[k] - 0.05, 241 if q.inner or len(p.minus) else 41)
+            for v in np.linspace(q.lo[k] + 0.05, q.hi[k] - 0.05, 241 if q.inner or len(p.lone) else 41)
         }
     deep = sorted(deep)
     out = []
@@ -561,7 +689,7 @@ def outline(p, lo, L, i, j, B):
                 lo[across] + c,
                 np.repeat(deep, len(T)),
             )
-            on = p.metal(P).reshape(len(deep), -1).any(0)
+            on = p.metal(P, 0, p.lone).reshape(len(deep), -1).any(0)
             for n in np.nonzero(np.diff(on.astype(int)))[0]:
                 q = np.array([(T[n] + T[n + 1]) / 2, c] if along == i else [c, (T[n] + T[n + 1]) / 2])
                 a, b = B[:, :2], B[:, 2:]
@@ -580,7 +708,7 @@ def all_sheets(t, S):
 def whole(t, S):
     n = C.Counter(q.name for s in S for q in getattr(s, 'group', ()) if q)
     return [f'{p.name}: on {n[p.name]} sheets' for p in t.made if n[p.name] != 1] + [
-        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy'
+        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy' and not t.order
     ]
 
 
@@ -633,7 +761,7 @@ def holes(t, F, S):
         bad.append(f"holes.csv: {sum(r['kind'] != 'bore' for r in R)} holes for screws, the cell needs {n}")
     for p in t.made:  # bores that are cut into a part, by the middle and the size
         lo = lows.setdefault(p.name, p.edge()[0])
-        for c in p.minus:
+        for c in p.lone:
             if not c.round or c.axis is None:
                 continue
             o = [k for k in range(3) if k != c.axis]
@@ -664,7 +792,8 @@ def cuts(t, F, S):
         seen.update(names)
         P = [t.by.get(n) for n in names]
         say = lambda x: bad.append(f"cut_list.csv {r['no']} {names[0]}: {x}")
-        if None in P or len(P) != int(r['pieces']):
+        n = int(t.order[names[0]]['pieces']) if t.order and None not in P else len(P)
+        if None in P or n != int(r['pieces']):
             say('wrong parts or pieces')
             continue
         p = P[0]
@@ -679,7 +808,7 @@ def cuts(t, F, S):
         lost = sum(math.pi / 4 * float(h['dia']) ** 2 * float(h['depth']) for h in F['holes.csv'] if h['part'] == p.name and h['kind'] != 'bore') * weight(p.material) * 1e-6  # fmt: skip
         if done > kg * 1.04 + 0.001 or done < min(kg * 0.6, (kg - lost) * 0.95):
             say(f'finished mass {done}, the shapes give {kg:.3g} kg')
-        if buy < done * len(P) * 0.999:
+        if buy < done * n * 0.999:
             say(f'{buy} kg to buy is less than the finished parts')
         a = [float(r[k]) for k in ('thickness_or_diameter_mm', 'width_mm', 'length_mm') if r[k]]
         L = sorted(p.edge()[1] - p.edge()[0])
@@ -911,10 +1040,10 @@ def sequence(t, F, S, world):
         screws.update(rows)
         nm, tools, free, text = set(), set(), 0, C.Counter()
         for i in rows:
-            if not 1 <= i <= len(t.bolts):
+            if t.bolt.get(i) not in t.bolts:
                 say(f'no screw {i}')
                 continue
-            b = t.bolts[i - 1]
+            b = t.bolt[i]
             text[b.text] += 1
             if any(x not in group for x in b.names):
                 say(f'screw {i} needs {[x for x in b.names if x not in group]}, which comes later')
@@ -923,7 +1052,7 @@ def sequence(t, F, S, world):
             q = t.by[b.names[-1]].material
             own = t.by[b.names[-1]].make != 'buy'
             hard = own and re.match(r'S\d|C\d', q) or not own and re.match(r'rail|block|S\d|C\d', q)
-            nm.add(f"{NM['steel' if hard else 'alu'][b.m]:g}")
+            nm.add(f"{b.nm or NM['steel' if hard else 'alu'][b.m]:g}")
             tools.add(f'hex key {HEX[b.m][0]:g}')
             way = {k for k, L in world.tries(b).items() if any(not (x & group) for x in L)}
             free += i not in blocked
@@ -1390,7 +1519,7 @@ def fixings(t, F, S, world):
                 say(f'the sheet of {p.name} does not name it')
     for r in table(H / 'inputs/cell_sizes.csv'):
         if r['cell'] == t.name:
-            P = [p for p in t.made if fnmatch.fnmatchcase(p.name, r['part'])]
+            P = [p for p in (t.items if t.order else t.made) if fnmatch.fnmatchcase(p.name, r['part'])]
             if (
                 not P
                 or r['words']
@@ -1408,7 +1537,7 @@ def readme(t, F, S):
     bad = []
     x = F['README.md']
     W = C.Counter(r['weight'] for r in F['open_points.csv'])
-    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.made)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
+    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.items if t.order else t.made)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
     bad += [f'README.md does not say "{w}"' for w in want if w not in x]
     bad += [
         f'README.md: {f} is not linked'
@@ -1418,6 +1547,179 @@ def readme(t, F, S):
     if re.search('[\u2013\u2014]', x + ''.join(v for f in (*FILES, *SOME) for r in F[f] for v in r.values())):
         bad.append('a long dash in a file')
     return bad
+
+
+def said(x):
+    """The places that a line P1, P2 ... on a sheet names, worked out from its words alone."""
+    m = re.match(r'P\d+: (\d+) ', x)
+    first = re.search(r'First (?:at )?(.*?), then one every (.*?)(?:\. |$)', x)
+    last = re.search(r'Last (.*?)\. Every', x)
+    if not (m and first and last):
+        return 0, None
+    p, end = np.zeros(3), {}
+    for k, v in re.findall(rf'([xyz]) ({NUM})', first[1]):
+        p['xyz'.index(k)] = float(v)
+    for k, v in re.findall(rf'([xyz]) ({NUM})', last[1]):
+        end['xyz'.index(k)] = float(v)
+
+    def go(t):
+        v = np.zeros(3)
+        for a, k in re.findall(rf'({NUM}) along ([xyz])', t or ''):
+            v['xyz'.index(k)] = float(a)
+        return v
+
+    find = lambda pat: (re.search(pat, x) or [None, ''])[1]
+    step, step2, shift = go(first[2]), go(find(r'Rows of these every (.*?)\. ')), go(find(r'Each of these stands (.*?) further'))  # fmt: skip
+    fam = int(find(r'after (\d+) the shift') or 1)
+    many = lambda v: 1 if not v.any() else int(max((end[k] - p[k]) / v[k] for k in range(3) if v[k]) + 1.001)
+    until = find(rf'as long as ([xyz] is not over {NUM})').replace(' is not over ', '')
+    A = field(p, many(step), step, many(step2), step2, fam, shift, until)
+    return int(m[1]), A[[all(q[k] <= v + 0.01 for k, v in end.items()) for q in A]]
+
+
+def alike(A, B, o, e=0.011):
+    """Two lists of places, whatever their order."""
+    if A is None or len(A) != len(B):
+        return False
+    key = lambda P: P[np.lexsort(np.round(P[:, o], 1).T)][:, o]
+    return np.abs(key(A) - key(B)).max() < e
+
+
+def patterns(t, F, S):
+    bad = list(t.lost)
+    R, L = F['patterns.csv'], [r for r in table(H / 'inputs/cell_limits.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    page = {q.name: s for s in S for q in s.group if q}
+    n = 0
+    for p in t.items:
+        lo, s = p.edge()[0] if p.sets else None, page.get(p.name)
+        for q in p.sets:
+            here = [r for r in R if r['part'] == p.name and r['pattern'] == q.id]
+            n += len(here)
+            o = [k for k in range(3) if q.hole is False or k != q.k]
+            say = lambda x: bad.append(f'{p.name} {q.id}: {x}')
+            if not s:
+                continue
+            if not here or not alike(np.array([[float(r[k]) for k in 'xyz'] for r in here]), q.at - lo, o):
+                say(f'{len(here)} places in patterns.csv, the cell has {len(q.at)} or has them somewhere else')
+            size = f"{q.r['screw']}-6H, thread {q.r['thread_mm']} long, drill {q.r['dia']} x {q.r['deep']}" if q.r['thread_mm'] else f"Ø{q.r['dia']} " if q.hole else 'x'.join(f'{v:g}' for v in q.size)  # fmt: skip
+            if any(int(r['page']) != s.number or not r['what'].startswith(size) or r['way'].split() != q.r['way'].split() for r in here):  # fmt: skip
+                say('wrong page, size or way in patterns.csv')
+            x = next((x['what'] for x in s.other if x['what'].startswith(f'{q.id}: ')), '')
+            count, A = said(x)
+            if count != len(q.at) or not alike(A, q.at - lo, [k for k in range(3) if k != q.k]):
+                say(f'the words on the sheet name {count} places, the cell has {len(q.at)} or has them somewhere else')
+            words = [f"{q.r['screw']}-6H", f"{q.r['dia']}"] if q.r['thread_mm'] else [f"Ø{q.r['dia']}", f"Ø{q.r['head_dia']}", f"{q.r['head_deep']} deep"] if q.hole else [f"{v:g} along {'xyz'[k]}" for k, v in enumerate(q.size)]  # fmt: skip
+            bad += [f'{p.name} {q.id}: "{w}" is not on the sheet' for w in words if w not in x]
+            miss = drawn(p, lo, q, s)
+            if miss:
+                say(f'{miss} pieces are not on the drawing')
+        if s and t.order:
+            mine = [r for r in L if r['part'] == p.name]
+            for r in mine:
+                if r['part'] != s.group[0].name:
+                    continue
+                line = next((x for x in s.other if re.match(r'T\d+ ', x['what']) and r['what'] in x['what']), None)
+                size = f"{r['size']} {r['upper']}/{r['lower']}" if r['size'] else f"within {r['upper']}" if r['lower'] == '0' else f"{r['upper']}/{r['lower']}"  # fmt: skip
+                if not line or not re.search(rf"{re.escape(r['what'])}: {re.escape(size)}\. ", line['what']) or r['why'] not in line['what']:  # fmt: skip
+                    bad.append(f"{p.name}: the limit of \"{r['what']}\" is not on its sheet, with its reason")
+                elif not any(measured(r, q) and q['sheet'] == f"drawings.pdf, page {s.number}, line {line['n']}" for q in F['inspection.csv']):  # fmt: skip
+                    bad.append(f"{p.name}: nobody measures \"{r['what']}\", or with other limits")
+    bad += [f"nobody tries \"{r['what'][:60]}\"" for r in L if ' + ' in r['part'] and not any(measured(r, q) and q['sheet'] == 'after assembly' for q in F['inspection.csv'])]  # fmt: skip
+    if n != len(R):
+        bad.append(f'patterns.csv: {len(R) - n} places of no pattern')
+    for r in t.details:
+        p = t.by[r['part']]
+        bad += section(p, p.edge()[0], r, page[p.name]) if p.name in page else []
+    if t.name == 'Mill/pallet':
+        bad += planned(t, R)
+    return bad
+
+
+def measured(r, q):
+    same = lambda a, b: a.strip('+') == b.strip('+')
+    return all(same(r[a], q[b]) for a, b in (('part', 'part'), ('what', 'what'), ('size', 'size'), ('upper', 'upper_mm'), ('lower', 'lower_mm'), ('tool', 'tool'), ('if_wrong', 'if_wrong')))  # fmt: skip
+
+
+def drawn(p, lo, q, s):
+    """How many pieces of a pattern have no mark in the view along the tool."""
+    m = re.search(rf'Scale ({NUM}):({NUM}),', s.said)
+    scale = float(m[1]) / float(m[2]) * PT
+    i, j = [k for k in range(3) if k != q.k]
+    x0 = s.names['from the right' if (i, j) == (1, 2) else 'from the front'][0]
+    B = s.black
+    front = s.names['from the front'][1]
+    side = s.names['from the right'][0] - 3
+    X, Y = (B[:, 0] + B[:, 2]) / 2, np.maximum(B[:, 1], B[:, 3])
+    in_ = {(0, 1): (X < side) & (Y < front), (0, 2): (X < side) & (Y > front), (1, 2): (X > side) & (Y > front)}[i, j]
+    x0, y0 = B[in_][:, [0, 2]].min(), B[in_][:, [1, 3]].max()
+    half = np.zeros(3) if q.hole else q.size / 2
+    out = 0
+    for a in q.at - lo + half:
+        x, y = x0 + a[i] * scale, y0 - a[j] * scale
+        out += not len(s.blue) or np.hypot(s.blue[:, 0] - x, s.blue[:, 1] - y).min() > 0.35
+    return out
+
+
+def section(p, lo, r, s):
+    """A section at a larger scale, read back: a line where metal ends, and the number of each edge beside it."""
+    say = lambda x: [f"{p.name}, {r['title']}: {x}"]
+    k, at = 'xyz'.index(r['cut'][0]), float(r['cut'][1:])
+    head = f"{r['title']}, section at {r['cut'][0]} {f'{at - lo[k]:.2f}'.rstrip('0').rstrip('.')}, scale {r['scale']}:1"
+    o = next((o for t, o in s.spans if t == head), None)
+    if o is None:
+        return say(f'"{head}" is not on the sheet')
+    i, j = [v for v in range(3) if v != k]
+    a, b, c, d = (float(v) for v in r['window'].split())
+    m = float(r['scale']) * PT
+    zero = o[0], o[1] + 10 + (d - c) * m  # the title stands 4 over the box, the box begins 6 lower
+    B = s.dark
+    M = p.lone + [x for q in p.sets for x in q.bodies()]
+    out = []
+    edges = ({}, {})
+    for side, (u0, u1, v0, v1) in enumerate(((a, b, c, d), (c, d, a, b))):
+        for v in np.linspace(v0 + 0.13, v1 - 0.17, 37):
+            U = np.linspace(u0 + 0.03, u1 - 0.03, int((u1 - u0) / 0.05))
+            P = np.zeros((len(U), 3))
+            P[:, k], P[:, (i, j)[side]], P[:, (j, i)[side]] = at, U, v
+            on = p.metal(P, 0, M)
+            for n in np.nonzero(np.diff(on.astype(int)))[0]:
+                u = (U[n] + U[n + 1]) / 2
+                x, y = (u, v) if side == 0 else (v, u)
+                x, y = zero[0] + (x - a) * m, zero[1] - (y - c) * m
+                w = B[:, 2:] - B[:, :2]
+                t = np.clip(((np.array([x, y]) - B[:, :2]) * w).sum(1) / np.maximum((w * w).sum(1), 1e-9), 0, 1)
+                if not len(B) or np.hypot(*(B[:, :2] + t[:, None] * w - [x, y]).T).min() > 0.12 * m:
+                    out.append(f'no edge drawn at {u - lo[(i, j)[side]]:.1f}')
+                e = edges[side].setdefault(round(float(u - lo[(i, j)[side]]), 1), 0)
+                edges[side][round(float(u - lo[(i, j)[side]]), 1)] = e + 1
+    w, h = (b - a) * m, (d - c) * m
+    numbers = [[float(t) for t, (x, y) in s.spans if re.fullmatch(NUM, t) and (zero[0] - 20 < x < zero[0] + w + 20 and zero[1] + 8 < y < zero[1] + 45 if side == 0 else zero[0] - 45 < x < zero[0] - 10 and zero[1] - h - 12 < y < zero[1] + 24)] for side in (0, 1)]  # fmt: skip
+    for side in (0, 1):  # an edge that many lines cross at the same place is a straight one, and needs its number
+        out += [f"no number {e:g} beside it" for e, n in edges[side].items() if n > 9 and not any(abs(e - x) < 0.13 for x in numbers[side])]  # fmt: skip
+    return say(out[0]) if out else []
+
+
+def planned(t, R):
+    """Each bar and clamp in the plan of the mill has to find its thread and its place in these lists."""
+    size = {r['name']: float(r['value']) for r in table(H / 'Mill/inputs/pallet.csv')}
+    P = lambda part, n: {(float(r['x']), float(r['y'])) for r in R if r['part'] == part and r['pattern'] == n}
+    holes, free, clamps = P('Pallet', 'P2'), {x for x, _ in P('Bar', 'P1')}, {x for x, _ in P('Bar', 'P3')}
+    grooves = {y for _, y in P('Pallet', 'P1')}
+    left = (size['long'] - size['bar_long']) / 2
+    ribs = [b.lo[1] - t.by['Bar'].hi[1] + 0.95 for b in t.by['Bar'].plus if near(b.hi[1] - b.lo[1], size['rib_wide'])]
+    bad = []
+    for r in table(H / 'Mill/data/clamps.csv'):
+        front = float(r['bar'])
+        for u in r['screws'].split():
+            if (float(u), front - size['bar_deep'] / 2) not in holes or float(u) - left not in free:
+                bad.append(f"the bar at {front:g} on pallet {r['pallet']} finds no thread at {u}")
+        for q in r['clamps'].split():
+            if float(q.split(':')[1]) - left not in clamps:
+                bad.append(f"no clamp at {q.split(':')[1]} for pallet {r['pallet']}")
+        for v in ribs:
+            if not any(abs(front + v - size['groove_wide'] / 2 - g) < 0.06 for g in grooves):
+                bad.append(f"no groove for a rib of the bar at {front:g} on pallet {r['pallet']}")
+    return bad[:5]
 
 
 def read(name):
@@ -1441,6 +1743,7 @@ def check(name):
         points=points(t, F),
         fixings=fixings(t, F, S, world),
         readme=readme(t, F, S),
+        patterns=patterns(t, F, S),
     )
     return G
 
@@ -1450,13 +1753,17 @@ def check(name):
 
 def swap(doc, n, old, new):
     """Changes a text on page n of the drawing file itself."""
-    page = doc[n]
-    x = page.get_contents()[0]
     a = old.encode('latin-1').hex().encode()
-    raw = page.read_contents()
-    if a not in raw:
-        return False
-    doc.update_stream(x, raw.replace(a, new.encode('latin-1').hex().encode(), 1))
+    raw = doc[n].read_contents()
+    return a in raw and rewrite(doc, n, raw.replace(a, new.encode('latin-1').hex().encode(), 1))
+
+
+def rewrite(doc, n, raw):
+    """The drawing of page n anew. A page can have two streams, and read_contents() gives both as one."""
+    first_, *rest = doc[n].get_contents()
+    doc.update_stream(first_, raw)
+    for x in rest:
+        doc.update_stream(x, b' ')
     return True
 
 
@@ -1469,8 +1776,7 @@ def stroke(doc, n, end, change):
         return False
     i = raw.rfind(b'\nq\n', 0, j)
     new = change(raw[i : j + len(end)])
-    doc.update_stream(page.get_contents()[0], raw[:i] + new + raw[j + len(end) :])
-    return True
+    return rewrite(doc, n, raw[:i] + new + raw[j + len(end) :])
 
 
 def no_line(block):
@@ -1488,8 +1794,50 @@ def first(S, pattern, where='rows'):
     return next(((s, r) for s in S for r in getattr(s, where) if re.search(pattern, r['what'])), (None, None))
 
 
+def pattern_faults(S):
+    """The same for a set that has rows of equal pieces and limits with a reason."""
+    s, r = first(S, r'^P1: \d+ grooves', 'other')
+    n = s.number - 1
+    say = lambda old, new: (s, lambda d: swap(d, n, old, new))
+    yield 'one groove too few in the words', *say('P1: 59 ', 'P1: 58 ')
+    yield 'the first groove 0.05 mm beside its place', *say('y 1.95 to 4.05', 'y 2 to 4.1')
+    yield 'a wrong pitch of the grooves', *say('one every 4 along y', 'one every 4.01 along y')
+    yield 'a groove 0.1 mm too deep', *say('1.2 along z', '1.3 along z')
+    yield 'the shift of the columns is wrong', *say('stands 4 along y', 'stands 8 along y')
+    yield 'the wrong thread in a row', *say('292 threads M5-6H', '292 threads M6-6H')
+    yield 'a wider limit on a sheet', *say('17.2 0/-0.1', '17.2 0/-0.2')
+    yield 'a limit without its reason', *say('They slide into a slot of 17.3 mm', 'They slide')
+    yield 'the wrong quantity', *say('6 off', '7 off')
+    yield 'the wrong material', *say('EN AW-6082-T651. 6', 'EN AW-5754-H111. 6')
+    m = re.search(r'Mass [\d.]+ kg', s.said)[0]
+    yield 'the wrong mass', *say(m, 'Mass 7.99 kg')
+    yield 'the wrong scale', *say('Scale 1:4', 'Scale 1:5')
+    circle = rb'[-.\d]+ [-.\d]+ m\n(?:(?:[-.\d]+ ){6}c\n){4}'
+    cut = lambda pat, new=b'': lambda d: rewrite(d, n, re.sub(pat, new, d[n].read_contents(), count=1))  # fmt: skip
+    yield 'a thread that is not on the drawing', s, cut(circle)
+    yield 'a groove that is not on the drawing', s, cut(rb'(?:[-.\d]+ ){4}re\n(?=[-.\d]+ [-.\d]+ [-.\d]+ [-.\d]+ re\n)')
+
+    def edge(d):
+        x = d[n].read_contents()
+        k = min((len(re.findall(rb' l\n', b)), b) for b in x.split(b'\nq\n') if b'.7 w\nh' in b)[1]
+        open_ = re.sub(rb' m\n([^\n]*) l\n', rb' m\n\1 m\n', k, count=1).replace(b'\nh\n', b'\n', 1)
+        return open_ != k and rewrite(d, n, x.replace(k, open_, 1))
+
+    yield 'an edge missing in a section', s, edge
+    yield 'a section with the wrong scale', *say('scale 2:1', 'scale 3:1')
+    b, _ = first(S, r'^P2: \d+ pockets', 'other')
+    yield 'a pocket of the bar at the wrong place', b, lambda d: swap(d, b.number - 1, 'then one every 20 along x', 'then one every 19 along x')  # fmt: skip
+    j = next(q for q in S if q.group[0].name == 'Jaw')
+    yield 'a jaw too few', j, lambda d: swap(d, j.number - 1, '736 off', '735 off')
+    h = j.rows[0]
+    yield 'a hole of the jaw that is not where the table says', j, lambda d: swap(d, j.number - 1, 'z 6.3 ', 'z 6.8 ')
+
+
 def drawn_faults(S):
     """(what is wrong, page, change of the file)"""
+    if first(S, r'^P\d+: ', 'other')[0]:
+        yield from pattern_faults(S)
+        return
     s, r = first(S, r'^M\d-6H')
     big = {'3': '4', '4': '5', '5': '6', '6': '8', '8': '6'}
     yield 'a thread one size too big on a sheet', s, lambda d: swap(
@@ -1504,10 +1852,9 @@ def drawn_faults(S):
     yield 'a clearance hole of the wrong size', s2, lambda d: swap(
         d, s2.number - 1, r2['what'], r2['what'].replace('Ø', 'Ø1')
     )
-    yield 'a hole without a cross on the drawing', s2, lambda d: d.update_stream(
-        d[s2.number - 1].get_contents()[0],
-        d[s2.number - 1].read_contents().replace(b'.72 0 0 RG S', b'.45 .45 .45 RG S'),
-    ) is None
+    yield 'a hole without a cross on the drawing', s2, lambda d: rewrite(
+        d, s2.number - 1, d[s2.number - 1].read_contents().replace(b'.72 0 0 RG S', b'.45 .45 .45 RG S')
+    )
     s3 = next(s for s in S if len(s.group) > 1)
     yield 'the wrong quantity', s3, lambda d: swap(d, s3.number - 1, f'{len(s3.group)} off', f'{len(s3.group) + 1} off')
     s4 = next(s for s in S if 'EN AW-6082' in s.said)
@@ -1548,13 +1895,27 @@ def list_faults(t, F):
         return lambda F: F[f].pop(next(i for i, r in enumerate(F[f]) if find(r)))
 
     more = lambda k, by: lambda r: f'{float(r[k]) + by:g}'
-    yield 'a hole missing in the list', 'holes', drop('holes.csv', lambda r: r['kind'] == 'thread')
-    yield 'a hole 0.5 mm beside its place in the list', 'holes', put(
-        'holes.csv', lambda r: r['kind'] == 'clearance' and r['way'][1] != 'x', x=more('x', 0.5)
-    )
-    yield 'a thread that is too short in the list', 'holes', put(
-        'holes.csv', lambda r: r['kind'] == 'thread', thread_mm='1'
-    )
+    if t.order:
+        yield 'a hole missing in the list', 'holes', drop('holes.csv', lambda r: True)
+        yield 'a thread missing in the list of places', 'patterns', drop('patterns.csv', lambda r: r['pattern'] == 'P2')
+        yield 'a groove 0.05 mm beside its place in the list', 'patterns', put('patterns.csv', lambda r: r['part'] == 'Pallet' and r['pattern'] == 'P1', y=more('y', 0.05))  # fmt: skip
+        yield 'a thread that is too short in the list of places', 'patterns', put('patterns.csv', lambda r: 'thread' in r['what'], what=lambda r: r['what'].replace('14.5 long', '12 long'))  # fmt: skip
+        yield 'a place on the wrong side of the part', 'patterns', put('patterns.csv', lambda r: True, way='0 0 1')
+        yield 'a place of a pattern that nobody knows', 'patterns', lambda F: F['patterns.csv'].append({**F['patterns.csv'][0], 'pattern': 'P9'})  # fmt: skip
+        yield 'a limit that nobody measures', 'patterns', drop('inspection.csv', lambda r: 'width of the ribs' in r['what'])  # fmt: skip
+        yield 'a wrong limit in the measuring list', 'patterns', put('inspection.csv', lambda r: r['lower_mm'] == '-0.05', lower_mm='-0.5')  # fmt: skip
+        yield 'nobody tries a bar in its pallet', 'patterns', drop('inspection.csv', lambda r: r['part'] == 'Bar + Pallet')  # fmt: skip
+    else:
+        yield 'a hole missing in the list', 'holes', drop('holes.csv', lambda r: r['kind'] == 'thread')
+        yield 'a hole 0.5 mm beside its place in the list', 'holes', put(
+            'holes.csv', lambda r: r['kind'] == 'clearance' and r['way'][1] != 'x', x=more('x', 0.5)
+        )
+        yield 'a thread that is too short in the list', 'holes', put(
+            'holes.csv', lambda r: r['kind'] == 'thread', thread_mm='1'
+        )
+        yield 'the first cell makes itself', 'cuts', put(
+            'cut_list.csv', lambda r: 'milling' in r['first_line'], first_line='mill cell'
+        )
     if any(r['fit'] in ('H6', 'N7') and r['who'] == 'make' and 'bearing' in r['use'] for r in F['holes.csv']):
         yield 'a bearing seat without a fit', 'holes', put(
             'holes.csv', lambda r: r['fit'] in ('H6', 'N7') and 'bearing' in r['use'], fit=''
@@ -1565,9 +1926,6 @@ def list_faults(t, F):
         thickness_or_diameter_mm=more('thickness_or_diameter_mm', -1),
     )
     yield 'one piece too few', 'cuts', put('cut_list.csv', lambda r: int(r['pieces']) > 1, pieces=more('pieces', -1))
-    yield 'the first cell makes itself', 'cuts', put(
-        'cut_list.csv', lambda r: 'milling' in r['first_line'], first_line='mill cell'
-    )
     yield 'too little material', 'cuts', put(
         'cut_list.csv', lambda r: float(r['buy_kg']) > 0.05, buy_kg=lambda r: f"{0.97 * float(r['finished_kg']):.4g}"
     )
@@ -1575,7 +1933,11 @@ def list_faults(t, F):
 
     def early(F):
         R = F['sequence.csv']
-        near = [i for i, r in enumerate(R) if i > 3 and R[i - 1]['part'] in r['fastened_to'].split(' + ')]
+        near = [
+            i
+            for i, r in enumerate(R)
+            if i > (0 if t.order else 3) and R[i - 1]['part'] in r['fastened_to'].split(' + ')
+        ]
         i = next((i for i in near if R[i]['screw_rows']), near[0])
         R[i - 1], R[i] = {**R[i], 'step': R[i - 1]['step']}, {**R[i - 1], 'step': R[i]['step']}
 
@@ -1628,10 +1990,11 @@ def list_faults(t, F):
     if any(r['kind'] == 'no key reaches' for r in F['open_points.csv']):
         yield 'a screw that no key reaches is called good', 'sequence', blind
     fit = lambda r: re.search(r' [HNG]\d, ', r['what'])
-    yield 'a wrong limit in the measuring list', 'inspection', put(
-        'inspection.csv', fit, upper_mm=more('upper_mm', 0.01)
-    )
-    yield 'a fit that nobody measures', 'inspection', drop('inspection.csv', fit)
+    if not t.order:
+        yield 'a wrong limit in the measuring list', 'inspection', put(
+            'inspection.csv', fit, upper_mm=more('upper_mm', 0.01)
+        )
+        yield 'a fit that nobody measures', 'inspection', drop('inspection.csv', fit)
     if any('face under' in r['what'] for r in F['inspection.csv']):
         yield 'a rail seat that nobody measures', 'inspection', drop(
             'inspection.csv', lambda r: 'face under' in r['what']
@@ -1749,6 +2112,33 @@ def cell_faults(t):
                 r['z0'], r['z1'] = (str(float(r[k]) + 12) for k in ('z0', 'z1'))
         return [high.of]
 
+    if t.order:
+        row = lambda T, f, **k: next(r for r in T[f] if all(r[a] == b for a, b in k.items()))
+
+        def turn(f, key, new, out, **k):
+            return lambda T: row(T, f, **k).update({key: new}) or [out]
+
+        def beside(T):
+            r = row(T, 'shapes', name='Pallet', what='cut', y0='5.95')
+            r['y0'], r['y1'] = '6.05', '8.15'
+            return ['Pallet']
+
+        def screwed(T):
+            r = next(r for r in T['screws'] if r['parts'] == 'Bar + Pallet')
+            r['x'] = str(float(r['x']) + 0.5)
+            return ['Bar', 'Pallet']
+
+        yield 'the grooves have another pitch', turn('patterns', 'step', '0 4.02 0', 'Pallet', part='Pallet', id='P1'), ('sheets', 'patterns')  # fmt: skip
+        yield 'one column of threads more', turn('patterns', 'n', '23', 'Pallet', part='Pallet', id='P2'), ('patterns',)
+        yield 'the columns of threads begin 20 mm further left', turn('patterns', 'x', '20', 'Pallet', part='Pallet', id='P2'), ('patterns',)  # fmt: skip
+        yield 'threads as short as they were before', turn('patterns', 'thread_mm', '13', 'Pallet', part='Pallet', id='P2'), ('patterns',)  # fmt: skip
+        yield 'a groove of the shapes beside its row', beside, ('patterns',)
+        yield 'a screw of a bar beside its thread', screwed, ('holes',)
+        yield 'the workshop makes more bars', turn('make', 'pieces', '33', 'Bar', part='Bar'), ('sheets', 'cuts')
+        yield 'another steel for the bars', turn('make', 'grade', 'C60+QT', 'Bar', part='Bar'), ('sheets',)
+        yield 'a section at another place', turn('details', 'cut', 'x140', 'Pallet', title='D2 edge for the lips, between two grooves'), ('patterns',)  # fmt: skip
+        yield 'a part has become 1.5 mm longer', longer, ('sheets',)
+        return
     yield 'a new fixing in words only', loose, ('fixings',)
     R = [r for r in table(H / 'inputs/cell_fixings.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
     pair = lambda kinds: next(((h['part'], h['by']) for r in R if r['way'] == 'holes' and r['hole'] in kinds for h in t.held if fnmatch.fnmatchcase(h['part'], r['part']) and fnmatch.fnmatchcase(h['by'], r['by'])), None)  # fmt: skip
@@ -1774,6 +2164,7 @@ def test(name):
     group = dict(
         holes=lambda t, F: holes(t, F, S), cuts=lambda t, F: cuts(t, F, S), sequence=lambda t, F: sequence(t, F, S, W),
         inspection=lambda t, F: inspection(t, F, S), points=points, fixings=lambda t, F: fixings(t, F, S, W), readme=lambda t, F: readme(t, F, S),
+        patterns=lambda t, F: patterns(t, F, S),
     )  # fmt: skip
     before = {}
 
@@ -1794,10 +2185,15 @@ def test(name):
         some = [new[s.number - 1]]
         while some[-1].number + 1 < len(new) and ', continued' in new[some[-1].number + 1].get_text():
             some.append(new[some[-1].number + 1])
-        out.append((what, sorted(set(sheet(t, pages(some)[0])) - was(s))))
+        q = pages(some)[0]
+        bad = set(sheet(t, q)) - was(s)
+        if t.order:
+            q.group, q.number = s.group, s.number
+            bad |= set(patterns(t, F, [q if x is s else x for x in S])) - base['patterns']
+        out.append((what, sorted(bad)))
     doc = fitz.open(stream=pdf, filetype='pdf')
     more = [', continued' in q.get_text() for q in doc] + [False]
-    alone = [i for i in range(3, len(doc)) if not more[i] and not more[i + 1]]
+    alone = [i for i in range(min(3, len(doc) - 1), len(doc)) if not more[i] and not more[i + 1]]
     doc.delete_page(alone[0])
     again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
     for q in again:

@@ -5,10 +5,11 @@ table,Linear/data/screws.csv,1cde8937fb6a5a58c466d471ca1ab54b
 table,Linear/data/held.csv,12f2569d4b74c7063170d3db869801e1
 table,Linear/data/around.csv,b16630216125bcc2b72529439a699322
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
-script,src/cellsheets.py,cc0dd9195b81577dd5256cf852e73443
-script,src/cellparts.py,3f6e1618e2262eb6b93ef4ce98ebbe41
+script,src/cellsheets.py,c6401b704635ff880e770fe3186d936e
+script,src/cellparts.py,abc61de8f784d9d6a625e31f0bb541c6
 script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
 script,src/cellorder.py,e9033d82d264895823e1f8f046fab0e2
+script,src/cellpattern.py,b961da9a887c24a6cf42cf17088cf9b3
 script,src/cellpoints.py,fa30a7f893d292dd8f46543b1433e801
 script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
@@ -20,10 +21,11 @@ script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,3ee34ee84bab670e2074f359b6b85a8f
 made,Linear/build/open_points.csv,6791d002c4bef3ad63c71781bf9da386
 made,Linear/build/cut_list.csv,c1970902fdec864d38260c835502f479
-made,Linear/build/drawings.pdf,18477d87d64019845192928a4e5e2691
+made,Linear/build/drawings.pdf,673fe1d7516ab6cb9313a0f649771126
 made,Linear/build/holes.csv,93cc86f5fb6324993cdd269c6b865cd2
 made,Linear/build/marked.csv,missing
 made,Linear/build/welds.csv,missing
+made,Linear/build/patterns.csv,missing
 made,Linear/build/inspection.csv,5dbb5c052b7d00636dffe496127affe4
 made,Linear/build/sequence.csv,9166ef7c3ff2b4c3d8e6503b84764854
 made,Linear/build/README.md,ec8e07c0a65426a6bb20fa1ce1b5b642
@@ -32,3 +34,4 @@ table,inputs/cell_sizes.csv,ff6a87b0a1724dfefa75f09b80a99c36
 table,inputs/cell_welds.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_questions.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
+table,inputs/cell_limits.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
