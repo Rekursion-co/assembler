@@ -784,7 +784,7 @@ pub fn list() -> Vec<Fault> {
         ("brake of a hanging axis opens without a proof of the encoder", "proof", "0", "step_drive.blind_start"),
         ("proof of the encoder without its last six pushes", "sure", "0", "step_drive.chance"),
         ("rotor may run away from the field while its brake opens", "astray", "9", "step_drive.backwards"),
-        ("learning push of the step drive without its stop", "stop", "0", "step_drive.belt_lag"),
+        ("step drive that learns its load while a belt still hums", "calm", "0", "step_drive.belt_lag"),
         ("step drive that hums and does not get softer", "hum", "9", "step_drive.belt_hum"),
         ("step drive that brakes with all its might at any supply voltage", "soft", "999", "step_drive.bus_four"),
         ("step drive with 5 A for the press", "most", "5", "step_drive.press"),

@@ -60,7 +60,7 @@ pub(super) fn guards(d: &Design) -> Guards {
     Guards {
         proof: get("proof"),
         astray: get("astray"),
-        stop: get("stop"),
+        calm: get("calm"),
         hum: get("hum"),
         soft: get("soft"),
         most: get("most"),
@@ -681,7 +681,7 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
 /// The other rotor goes at least 2 counts every 12 to 28 ms, forth or back. In most cases a weight brings it back. That is what the pushes of the
 /// other motor do. Only the program of the drive runs here, and it sees nothing but these counts.
 fn chance(d: &Design) -> Finding {
-    const PROOFS: usize = 40_000;
+    const PROOFS: usize = 120_000;
     let set = Setting { peak: 5.0, open: false, counts: 4000, brake: true };
     let guards = guards(d);
     let passed: usize = side_by_side((0..40).collect(), |part: u64| {
@@ -725,12 +725,12 @@ fn chance(d: &Design) -> Finding {
     .sum();
     most(
         "step_drive.chance",
-        "Proofs in 40,000 that take the encoder of another motor for the own one while both motors are pushed",
+        "Proofs in 120,000 that take the encoder of another motor for the own one while both motors are pushed",
         passed as f64,
         "proofs",
-        6.0,
+        5.0,
     )
-    .basis("the program of the drive with random movements of the other rotor (Monte Carlo). Limit: 1 of 6,667, then a heavy axis may fall")
+    .basis("the program of the drive with random movements of the other rotor (Monte Carlo). Limit: 1 of 24,000, because a heavy axis falls then")
     .note("needs encoders in the wrong plugs. Motors 1 and 3 of a board, 2 and 4, and motors of different boards can be pushed at the same time")
 }
 
@@ -1211,7 +1211,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
     let differ: Vec<String> = [
         ("proof", table.proof, firm.proof),
         ("astray", table.astray, firm.astray),
-        ("stop", table.stop, firm.stop),
+        ("calm", table.calm, firm.calm),
         ("hum", table.hum, firm.hum),
         ("soft", table.soft, firm.soft),
         ("most", table.most, firm.most),

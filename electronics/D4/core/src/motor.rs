@@ -51,11 +51,11 @@ pub struct Guards {
     pub proof: f32,
     /// Periods that the rotor may go away from the field, or ahead of it, before the encoder is taken for one that counts backwards.
     pub astray: f32,
-    /// Shortest stop after a push that serves for learning, as a share of the push.
-    pub stop: f32,
+    /// Above 0: an axis that hums while it learns first gets softer, and the current that holds it then corrects the weight that it has learned.
+    pub calm: f32,
     /// Ripple of the current, as a share of the largest current, above which the control gets softer.
     pub hum: f32,
-    /// Supply at which a motor gives back 100 W at most, V. Above that it is less.
+    /// Supply at which a motor gives back 80 W at most, V. Above that it is less.
     pub soft: f32,
     /// Largest current across the rotor, A. The channel carries it for one second.
     pub most: f32,
@@ -63,7 +63,7 @@ pub struct Guards {
     pub sure: f32,
 }
 
-pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.25, stop: 0.4, hum: 0.25, soft: 50.0, most: 5.6, sure: 6.0 };
+pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.25, calm: 1.0, hum: 0.25, soft: 50.0, most: 5.6, sure: 6.0 };
 
 /// Angles of the field at which the proof pushes. Every eight pushes use each angle once, in an order from the dice.
 const PUSHES: usize = 8;
@@ -71,22 +71,24 @@ const PUSHES: usize = 8;
 /// `CALM`, at most until `LAST`.
 const GROWS: u32 = ms(8);
 const STAYS: u32 = ms(6);
-const FALLS: u32 = ms(5);
-const CALM: u32 = ms(3);
-const LAST: u32 = ms(14);
+const FALLS: u32 = ms(6);
+const CALM: u32 = ms(4);
+const LAST: u32 = ms(30);
 /// These pushes are short, so they may take more than the set current: a sheet gives the torque of a motor with its rated current in both
 /// windings, which is 1.41 times the rated current across the rotor. That moves an axis with much friction too.
 const HARDER: f32 = 1.4;
 /// Every push that moves the rotor is an arrow in the direction of the field, turned round if the rotor went back. The arrows of the own motor
 /// point to one side, those of a foreign one anywhere. The square of their sum over the sum of their squares stays below 9 by chance, but
-/// for about 1 of 1,500 proofs in which another motor moves this encoder at the same moment. `Guards::sure` takes care of these.
+/// for 1 of some thousand proofs in which another motor moves this encoder at the same moment. `Guards::sure` takes care of these.
 const CLEAR: f32 = 9.0;
 /// Not before so many arrows, and no more pushes than this.
 const ARROWS: u8 = 8;
 const TRIES: u8 = 56;
 /// Without a single arrow it ends here: no encoder counts, and a brake that slips shall not let the load down push by push.
 const NOTHING: u8 = 16;
-/// A stop after a learning push lasts until the axis rests, at most so many times as long as the push. A weight of more than half the torque of
+/// A stop after a learning push lasts at least this share of the time of the push, or a springy belt looks like a light load.
+const STOP: f32 = 0.4;
+/// It lasts until the axis rests, at most so many times as long as the push. A weight of more than half the torque of
 /// the motor speeds up a push downwards and slows down its stop, so the stop takes three times as long.
 const STOPS: f32 = 4.0;
 /// With a weight above this share of the current, the stop ends as soon as the rotor turns round.
@@ -99,7 +101,7 @@ const FOLLOWS: f32 = 0.05;
 /// An axis that one ampere speeds up by less, counts/s2, is a heavy table.
 const HEAVY: f32 = 5e4;
 /// Softest control of an axis that hums, and the time in which it gets there, s.
-const SOFTEST: f32 = 0.45;
+const SOFTEST: f32 = 0.38;
 const SOFTER: f32 = 0.05;
 /// A hum lasts. One swing after a move does not count.
 const LOUD: u32 = ms(100);
@@ -107,8 +109,8 @@ const LOUD: u32 = ms(100);
 const CALMS: u32 = ms(12);
 /// What one motor may give back to the supply at `soft`, and `RISES` V higher, W. Four times the smaller figure is less than the braking
 /// resistor takes. Below `soft` it is more, in the same measure.
-const GIVES: f32 = 100.0;
-const GIVES_LEAST: f32 = 20.0;
+const GIVES: f32 = 80.0;
+const GIVES_LEAST: f32 = 15.0;
 const RISES: f32 = 5.0;
 
 const fn ms(t: u32) -> u32 {
@@ -920,14 +922,17 @@ impl Motor {
             Phase::Rest => {
                 self.calm(s.count, turns);
                 // a push that starts while the axis still hums would see a weight that is not there
-                if t >= ms(30) && self.still >= ms(15) || t >= ms(150) && self.loud == 0 || t >= ms(400) {
+                let calm = self.loud == 0 || self.guards.calm <= 0.0;
+                if t >= ms(30) && self.still >= ms(15) || t >= ms(150) && calm || t >= ms(400) {
                     if self.round < 3 {
                         self.push(s);
                     } else {
                         // the axis stands, so the current that holds it now is the weight, but for the friction. A push on a springy belt can tell
                         // something else
-                        let holds = if self.still >= ms(15) { self.mid } else { self.slow };
-                        self.load = holds + within(self.load - holds, self.rub);
+                        if self.guards.calm > 0.0 {
+                            let holds = if self.still >= ms(15) { self.mid } else { self.slow };
+                            self.load = holds + within(self.load - holds, self.rub);
+                        }
                         self.here(s.count);
                         self.d = -self.load * self.kick;
                         self.go(Phase::Run);
@@ -1156,7 +1161,7 @@ impl Motor {
         }
         let stop = self.tick as f32 * T;
         // a weight that hangs turns the rotor by itself, and more current that way would only speed it up
-        let long = stop >= self.guards.stop * self.swing || abs(self.load) > HANGS * set.peak;
+        let long = stop >= STOP * self.swing || abs(self.load) > HANGS * set.peak;
         if way * self.v <= 0.0 && long || stop >= STOPS * self.swing || self.tick >= ms(100) {
             let [b, w] = fit(&self.sums, &self.side);
             let b = if b > 0.0 { (b * 1e6).clamp(3e3, 3e7) } else { 1e5 };
