@@ -236,6 +236,8 @@ Tank insert 5,Water tank,melted into its hole of 5.6 mm
 Tank insert 6,Water tank,melted into its hole of 5.6 mm
 Radiator fan wheel,Radiator fan,pushed on the shaft with retaining compound
 Water pump,Water tank,two M4 with rubber washers
+Blow air shuttle,Air valves,two M3 through its body into a strip on the valves
+Blow air switch,Air valves,in a block G1/4 that is screwed to the strip on the valves
 Oil mist unit,Supply tray,two M4 into the tray
 Chip rack,floor,two anchors M8
 Chip bin,Chip rack,slides on it
@@ -253,6 +255,7 @@ Suction nut 4,Suction case,squeezed into its hole of 7 mm
 Suction lid,Suction case,"snaps into it with its two folded sides, felt between"
 Chip bin felt,Suction case,glued
 Suction filter,Suction case,slides in from the hatch
+Filter thermometer,Suction filter,two wire clips on the mesh
 Rivets inlet,Suction case,closed in its holes
 Suction case,Suction inlet,3 blind rivets 3.2 x 8
 Rivets inlet 2,Suction case,closed in its holes
