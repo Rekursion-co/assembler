@@ -40,8 +40,12 @@ def table(path):
 
 @functools.cache
 def holder():
-    """[(name, radius, mm of its lower end below the nose)] of the bodies of a tool holder."""
-    return tuple((r['body'], float(r['radius_mm']), float(r['to_mm'])) for r in table(MILL / 'inputs/holder.csv'))
+    """[(name, radius, mm of its lower end below the nose)] of the bodies of a tool holder. The table may also have what its maker draws, and only the rows for the plan count here."""
+    return tuple(
+        (r['body'], float(r['radius_mm']), float(r['to_mm']))
+        for r in table(MILL / 'inputs/holder.csv')
+        if r.get('what_for', 'plan') == 'plan'
+    )
 
 
 @functools.cache
