@@ -1118,7 +1118,9 @@ def main():
     S = {c: shop.shop(K[c]) for c in names}
     shop.pair(S)
     for c in names:
-        for name, spec in demo(c) if not (c == 'Lift' and 'Axis' in names) else ():  # the axis cell orders its trays itself
+        for name, spec in (
+            demo(c) if not (c == 'Lift' and 'Axis' in names) else ()
+        ):  # the axis cell orders its trays itself
             S[c].add(name, spec)
         B.w[c].tray = 2 if S[c].L and S[c].L[0]['spec']['par'].get('metal') == ('alu' if c == 'Lathe' else 'steel') else 1  # fmt: skip
     old, page = {}, None

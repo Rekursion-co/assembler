@@ -1062,7 +1062,9 @@ def main():
             if not p.exists() or p.read_text(encoding='utf-8') != s:
                 bad.append(f'cells/{c}.json is old: python build_cells.py')
             if t.guessed:
-                print(f'note: the minutes of {len({*t.guessed})} trays are only counted, not simulated: python simaxis.py --minutes, then python build_cells.py')
+                print(
+                    f'note: the minutes of {len({*t.guessed})} trays are only counted, not simulated: python simaxis.py --minutes, then python build_cells.py'
+                )
         elif not t.said:
             p.write_text(s, encoding='utf-8', newline='\n')
             print(f'cells/{c}.json {len(s) / 1000:.0f} kB')

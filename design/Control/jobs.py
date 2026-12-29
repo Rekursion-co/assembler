@@ -43,7 +43,10 @@ def params(q, spec):
     if cell == 'Axis':
         p.setdefault('place', 1)  # of the table, where this tray goes
         p.setdefault('out', 0)  # where a finished one lies that has to go. 0: none
-        p.update(out=int(spec['list'][-1]) if spec['list'].startswith('tray of') else p['out'] or 0, kind=spec['list'].split(', place')[0])
+        p.update(
+            out=int(spec['list'][-1]) if spec['list'].startswith('tray of') else p['out'] or 0,
+            kind=spec['list'].split(', place')[0],
+        )
         p.setdefault('lead', 5.0)
         p.setdefault('stroke', 100.0)
     if cell == 'Lift':

@@ -452,7 +452,9 @@ class Film:
 # --- stops on the way ---
 def given(rig):
     """The axis cell gives a screw or a measurement that a stop has cut off to a person, and says so. Then the tool does not go there a second time."""
-    return any('The cell was stopped' in r.get('why', '') for m in rig.cell.m.values() for r in getattr(m, 'results', ()))
+    return any(
+        'The cell was stopped' in r.get('why', '') for m in rig.cell.m.values() for r in getattr(m, 'results', ())
+    )
 
 
 def strayed(film, rig):
@@ -897,7 +899,12 @@ def plan(film):
                 add(f'{n} runs too fast', lambda rig, n=n: rig.w.slip.update({n: 1.4}), t, n)
                 add(f'{n} falls back while it works', lambda rig, n=n: rig.w.slip.update({n: 0.5}), t + 30.0, n)
     for i, f in enumerate((0.2, 0.5, 0.8)):
-        add(f'a hatch opens, {i + 1}', lambda rig: setattr(rig.w, 'shut', False), film.end * f, 'door' if film.cell == 'Lift' else 'hatch')
+        add(
+            f'a hatch opens, {i + 1}',
+            lambda rig: setattr(rig.w, 'shut', False),
+            film.end * f,
+            'door' if film.cell == 'Lift' else 'hatch',
+        )
         add(
             f'the mains fail, {i + 1}',
             lambda rig: setattr(rig.w, 'mains', False),

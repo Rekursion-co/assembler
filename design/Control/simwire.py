@@ -669,7 +669,9 @@ def together(show=False):
             said[c] = f
             word = dict(SAFE_OFF='cell reset', FAULT='cell reset', STANDBY='cell start').get(x.state)
             word = word or x.state == 'READY' and (x.check and 'cell seen' or x.hold and 'cell go on')
-            word and x.words()[0] in ('off', 'fault', 'stopped') and ask(c, word)  # while the shutter is open the page only says that it waits
+            word and x.words()[0] in ('off', 'fault', 'stopped') and ask(
+                c, word
+            )  # while the shutter is open the page only says that it waits
 
     def until(g, sec, text, person=True):
         t = last = time.monotonic()
