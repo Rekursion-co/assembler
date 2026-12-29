@@ -28,13 +28,16 @@ finger_N,4000,N,"half of its screw M5, the other half goes into its heel"
 finger_high,10,mm,over the plate
 finger_free,2,mm,between a finger and any tool
 span,600,mm,one more strip with clamps for each full 600 mm of a blank
-riser_high,30,mm,"a second strip on the first one under bars whose ends are drilled, so that the body of an angle head, 32 mm deep below its axis, passes over the strips between two rows. It has the same grooves and threads"
-left,-380,mm,"left end of the strips in the drawing. The left side of the first blank lies 40 mm from it, behind its stop"
+riser_high,30,mm,"a second strip on the first one. Under bars whose ends are drilled it lets the body of an angle head, 32 mm deep below its axis, pass over the strips between two rows. Under thin blanks it lifts the work to the short cutters: the nose stops 73 mm above the low strips. It has the same grooves and threads"
+left,-380,mm,left end of the strips in the drawing
+start,80,mm,"from there to the left side of the first blank, that is x -300, behind its stop. The spindle reaches from x -305.6 to 310. Further left the disc with the cutters is in the way"
 sag,0.2,mm,"most that a drill may bend a plate that stands over the last strip. Beyond that a loose block goes under it"
 drill_N,450,N,"push of a drill at a free end, as head_N"
 pallets,3,pieces,"of the mill cell at a time, clamped like any other blank. Three more stand outside and are loaded. More at a time save nothing"
-riser_strips,8,pieces,strips of one load that carry a second strip
-riser_in,12,mm,"from the left end of a second strip to the first two screws that hold it. No block can use these four places, so the plan moves a load by 8 mm if it has to"
-riser_out,340,mm,the same to the other two
+riser_strips,20,pieces,strips of one load that carry a second strip
+riser_in,60,mm,"from both ends of a second strip to its outer screws. All four stand on its middle line, halfway between two grooves, so they take no thread from a block"
+riser_next,124,mm,the same to its inner screws
 screw_N,8000,N,"of a screw M5 of 12.9, as bar_N of the pallets"
 flat_screw,16,mm,"length of the flat screw M6 behind a jaw, with its pin"
+blocks,70,pieces,"of them a load may need. The workshop has 75"
+fingers,32,pieces,"the same, it has 34"

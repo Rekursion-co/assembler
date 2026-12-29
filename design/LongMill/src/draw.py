@@ -8,7 +8,7 @@ import math
 import machine as m
 from machine import DOWN, FRONT, HOME, RACK_Y, RACK_Z
 
-HIDE = ('housing', 'house', 'door', 'cabinet', 'chain arm', 'cable chain', 'hatch')
+HIDE = ('housing', 'house', 'door', 'guide cover', 'guide bracket', 'button', 'wall nut', 'cross plug', 'cabinet', 'chain arm', 'cable chain', 'hatch')
 ALU, BLANK, TOOL = (0.70, 0.76, 0.86), (0.95, 0.72, 0.30), (0.35, 0.37, 0.42)
 
 
@@ -29,7 +29,7 @@ def main():
     more = []
     # what lies on the strips of the bed: pallets of the mill cell, bars on second strips, and a long plate between blocks
     size = {r['name']: float(r['value']) for r in m.kit.table(HOME / 'inputs/bed.csv')}
-    low, left = m.TABLE + size['strip_high'], size['left'] + 40
+    low, left = m.TABLE + size['strip_high'], size['left'] + size['start']
     strip = lambda i: m.WORK[2] + size['first'] + size['strip_each'] * i
     for x, y in ((left, 1200), (left + 264, 1200), (left, 1720)):
         more.append((box(x, x + 240, y, y + 500, low, low + 25), ALU))

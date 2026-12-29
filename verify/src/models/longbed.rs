@@ -50,6 +50,17 @@ fn in_the_way(d: &Design, r: &Row, near: &Row, middles: &[f64], turned: bool) ->
     })
 }
 
+/// How far below its nose the spindle has to come for one side of a blank, over what it can: more than 0 means that a cutter hangs in the air.
+/// `under`: the underside of the blank over the low strips.
+fn hangs(d: &Design, tools: &HashMap<String, (f64, f64)>, work: &Row, high: f64, under: f64) -> f64 {
+    let low = |id: &str| {
+        let (out, reach) = tools[id];
+        process(d, "nose_low") - under - 30.0 - out - (high - reach).max(-process(d, "through"))
+    };
+    let all = work["cutters"].split_whitespace().map(|q| q.split(':').next().unwrap());
+    all.filter(|q| tools.contains_key(*q)).map(low).fold(0.0, f64::max)
+}
+
 fn places(d: &Design) -> Finding {
     let s = |n: &str| size(d, n);
     let whole = |v: f64| (v - v.round()).abs() < 1e-6;
@@ -64,6 +75,11 @@ fn places(d: &Design) -> Finding {
     }
     let work = d.rows("LongMill/data/work.csv");
     let work: HashMap<&str, &Row> = work.iter().map(|r| (&r["program"], r)).collect();
+    let tools: HashMap<String, (f64, f64)> = ["Mill", FOLDER]
+        .iter()
+        .flat_map(|f| d.rows(&format!("{f}/inputs/cutters.csv")).iter().cloned().collect::<Vec<Row>>())
+        .map(|r| (r["id"].to_string(), (r.f("out"), r.f("reach"))))
+        .collect();
     let mut seen: HashMap<String, usize> = HashMap::new();
     for load in d.rows("LongMill/data/loads_of_the_bed.csv").iter() {
         let (name, stands) = (format!("load {}", &load["load"]), &load["stands"]);
@@ -97,6 +113,10 @@ fn places(d: &Design) -> Finding {
             if !whole(x / s("raster")) || x < 0.0 || x + wide > process(d, "width_holes") + 0.1 {
                 say("begins behind no groove");
             }
+            let up = r.f("up");
+            if (up != 0.0 && up != s("riser_high")) || up != load.f("up") || (stands == "end" && up == 0.0) {
+                say("stands on other strips than its load");
+            }
             if &r["held"] == "vice" {
                 let q = work[what];
                 let (a, b) = (q.f("x").max(q.f("y")), q.f("x").min(q.f("y")));
@@ -104,6 +124,27 @@ fn places(d: &Design) -> Finding {
                     say("does not fit into a vice");
                 }
                 continue;
+            }
+            if stands == "bed" {
+                // does the spindle come down to it with every cutter, and past its right side?
+                let one = [(what.to_string(), r.f("high"), up)];
+                let on_pallet = pallets.iter().find(|p| p.name == what);
+                let all = on_pallet.map(|p| p.blanks.iter().map(|q| (q.name.clone(), q.high, up + 25.0)).collect());
+                for (name, high, under) in all.unwrap_or(one.to_vec()) {
+                    if work.get(name.as_str()).is_some_and(|w| hangs(d, &tools, w, high, under) > 0.01) {
+                        say("is too low for a short cutter");
+                    }
+                }
+                let outline = work.get(what as &str).is_some_and(|w| &w["kind"] == "outline");
+                if on_pallet.is_some() || outline {
+                    if x + wide > process(d, "width") + 4.0 {
+                        say("is too wide for a cutter beside it");
+                    }
+                } else if x + wide > process(d, "spindle_right")
+                    && near.get(what as &str).is_some_and(|n| !n["top_right"].is_empty())
+                {
+                    say("has a hole further right than the spindle");
+                }
             }
             let on = numbers(&r["strips"], &[' ']);
             let (press, _) = half(d, &r["held"]);
@@ -159,8 +200,26 @@ fn places(d: &Design) -> Finding {
         }
         under.sort_unstable();
         under.dedup();
-        if stands == "end" && under.len() as f64 > s("riser_strips") {
-            bad.push(format!("{name}: {} strips need a second one", under.len()));
+        // a load of thin blanks has them on the whole bed, so that nobody counts strips
+        let raised = if load.f("up") == 0.0 {
+            0.0
+        } else if stands == "end" {
+            under.len() as f64
+        } else {
+            s("strips")
+        };
+        if raised > s("riser_strips") {
+            bad.push(format!("{name}: {raised} strips need a second one"));
+        }
+        for held in ["block", "finger"] {
+            // between two blanks one block is enough, a finger presses on both sides of each blank
+            let need = |r: &&&Row| {
+                numbers(&r["strips"], &[' ']).len() as f64 * if held == "block" && r.f("x") > 0.0 { 1.0 } else { 2.0 }
+            };
+            let need: f64 = mine.iter().filter(|r| &r["held"] == held).map(|r| need(&r)).sum();
+            if need > s(&format!("{held}s")) {
+                bad.push(format!("{name}: {need} {held}s, more than the workshop has"));
+            }
         }
         bad.extend(open.iter().map(|(n, _)| format!("{name}: no clamp for {n}")));
     }
@@ -221,7 +280,8 @@ fn strength(d: &Design) -> Finding {
     let ribs = (s("block_deep") / s("raster")).floor();
     let mut low = Worst::least();
     // all of the push through the ribs, friction does not count. The holes of both screws take a piece out of each rib
-    let line = push / (ribs * (s("block_wide") - 2.0 * 5.4));
+    // and so does the head of a screw of a second strip, if a block stands over it
+    let line = push / (ribs * (s("block_wide") - 2.0 * 5.4 - 9.2));
     let (land, touch) = (s("raster") - s("groove_wide"), s("rib_high") - 0.2);
     let bend = line * (s("groove_deep") - touch / 2.0) / (land * land / 6.0);
     let shear = line / land;
