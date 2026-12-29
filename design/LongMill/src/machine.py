@@ -405,7 +405,7 @@ def door(c, k, s):
         c.hold(r, e, 'pressed in')
         d = c.add('Door axle', g, [rod('x', Y(y), WHEEL, 6, off + 60.5, off + 67), rod('x', Y(y), WHEEL, 4, off + 51.5, off + 60.5)], 'turn', ST)  # fmt: skip
         c.screw('M5', 16, (off + 73, Y(y), WHEEL), (-1, 0, 0), [p, d])
-        c.hold(d, r, 'between its shoulder and a ring')
+        c.hold(r, d, 'between the shoulder of the axle and a ring')
         n = c.buy('Door axle ring', g, rod('x', Y(y), WHEEL, 5.8, off + 52.7, off + 53.5, 3.8), 'retaining ring 8')
         c.hold(n, d, 'snaps into its groove')
         t = c.add('Door peg', g, rod('z', off + 57, Y(y), 9, 900, 918), 'turn', POM)

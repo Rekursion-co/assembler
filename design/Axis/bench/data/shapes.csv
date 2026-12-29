@@ -1,0 +1,60 @@
+no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
+1,Tray,add,box,-150,0,-8,150,690,0,0,0
+1,Tray,cut,rod,-67.5,440,-5,-67.5,440,9.5,3,0
+1,Tray,cut,rod,-112.5,485,-5,-112.5,485,9.5,3,0
+2,Bit lever,add,rod,-100,562,57.1,-100,562,61.35,101.5,0
+2,Bit lever,add,rod,-100,562,61.35,-100,562,62.85,99.5,0
+2,Bit lever,add,rod,-100,562,62.85,-100,562,67.1,101.5,0
+2,Bit lever,cut,box,-300,362,56.1,100,516,68.1,0,0
+2,Bit lever,cut,box,-300,608,56.1,100,762,68.1,0,0
+2,Bit lever,cut,rod,-100,562,56.1,-100,562,68.1,6.5,0
+2,Bit lever,cut,box,-117,562,56.1,-83,609,68.1,0,0
+2,Bit lever,cut,rod,-158,562,56.1,-158,562,68.1,25,0
+2,Bit lever,cut,rod,-42,562,56.1,-42,562,68.1,25,0
+2,Bit lever,cut,rod,-184.046,599.42,56.1,-184.046,599.42,68.1,1,0
+3,Bit lever cap,add,box,-116,562.3,57.1,-84,575,67.1,0,0
+3,Bit lever cap,cut,rod,-100,562,56.1,-100,562,68.1,6.5,0
+4,Bit lever rest,add,box,-150,476,0,-136,516,65.1,0,0
+4,Bit lever rest,add,box,-150,452,0,-136,476,41,0,0
+4,Bit lever rest,add,box,-150,428,0,-60,542,8,0,0
+4,Bit lever rest,cut,rod,-151,490,50.1,-135,490,50.1,4,0
+4,Bit lever rest,cut,rod,-112.5,440,-1,-112.5,440,9,2.25,0
+4,Bit lever rest,cut,rod,-112.5,530,-1,-112.5,530,9,2.25,0
+4,Bit lever rest,cut,rod,-67.5,485,-1,-67.5,485,9,2.25,0
+4,Bit lever rest,cut,rod,-67.5,440,-5,-67.5,440,9.5,3,0
+4,Bit lever rest,cut,rod,-112.5,485,-5,-112.5,485,9.5,3,0
+5,Bit lever pin,add,rod,-67.5,440,-5,-67.5,440,9,3,0
+6,Bit lever pin 2,add,rod,-112.5,485,-5,-112.5,485,9,3,0
+7,Bit lever axle,add,rod,-207,490,50.1,-136,490,50.1,4,0
+8,Bit lever bearing,add,rod,-202.5,490,50.1,-197.5,490,50.1,8,4
+9,Bit lever roll,add,rod,-203.5,490,50.1,-202.5,490,50.1,13.5,7
+9,Bit lever roll,add,rod,-202.5,490,50.1,-200.75,490,50.1,13.5,8
+9,Bit lever roll,add,rod,-200.75,490,50.1,-199.25,490,50.1,11.5,8
+9,Bit lever roll,add,rod,-199.25,490,50.1,-197.5,490,50.1,13.5,8
+10,Bit lever weight 1,add,box,-282.5,442.5,-50,-237.5,513.5,-10,0,0
+10,Bit lever weight 1,cut,rod,-260,478,-51,-260,478,-9,2,0
+10,Bit lever weight 1,cut,rod,-260,478,-51,-260,478,-42,4,0
+11,Bit lever weight 2,add,box,-222.5,386,-50,-177.5,570,-10,0,0
+11,Bit lever weight 2,cut,rod,-200,478,-51,-200,478,-9,2,0
+11,Bit lever weight 2,cut,rod,-200,478,-51,-200,478,-42,4,0
+12,Motor lever,add,rod,60,196,33,60,204,33,12,0
+12,Motor lever,add,box,-30,196,25,60,204,41,0,0
+12,Motor lever,add,box,60,196,25,80,204,41,0,0
+12,Motor lever,cut,rod,60,195,33,60,205,33,4,0
+12,Motor lever,cut,box,60,195,32.5,81,205,33.5,0,0
+13,Motor lever weight,add,box,-30,180,19,10,196,47,0,0
+14,Motor lever weight 2,add,box,-30,204,19,10,220,47,0,0
+15,Motor lever sleeve,add,rod,60,196,33,60,204,33,4,2.5
+15,Motor lever sleeve,cut,box,60,195,32.5,65,205,33.5,0,0
+16,Motor lever rest,add,box,-45,175,0,25,225,5,0,0
+17,Card pen,add,rod,60,60,1.5,60,60,11,4,0
+17,Card pen,add,rod,60,60,11,60,60,25,3.17,0
+17,Card pen,cut,rod,60,60,1,60,60,20,1.65,0
+18,Card pen tip,add,rod,60,60,0,60,60,1.5,0.75,0
+18,Card pen tip,add,rod,60,60,1.5,60,60,16.5,1.65,0
+19,Lock nut socket,add,rod,-40,60,0,-40,60,28,10,0
+19,Lock nut socket,cut,rod,-40,60,-1,-40,60,6,7.55,0
+19,Lock nut socket,cut,rod,-40,60,13,-40,60,29,2.1,0
+20,Lock nut socket key,add,rod,-40,60,14,-40,60,24,2.1,0
+20,Lock nut socket key,cut,rod,-40,60,21,-40,60,25,1.25,0
+21,Collar gauge,add,rod,-40,100,0,-40,100,11,10,3.6

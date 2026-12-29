@@ -1,0 +1,13 @@
+name,value,unit,basis
+lever_mm,100,mm,"from the axis of the bit to the middle of the string. An error of 0.1 mm is one thousandth of the torque"
+weight_wide,45,mm,bright flat bar
+weight_high,40,mm,bright flat bar
+weight_1_mm,71,mm,"about 1.0 kg and 1.0 Nm, near a screw M3. The number that counts is what a scale shows"
+weight_2_mm,184,mm,"about 2.6 kg and 2.5 Nm, near the lock nut"
+hang_mm,-50,mm,"lower face of a weight while its lever lies on its rest, over the top of the tray. It hangs beside the table, 2 mm over the frame"
+lift_deg,20,deg,the program lifts a weight so far (cellbench.py)
+free_deg,25,deg,so far nothing may be in the way
+motor_arm_mm,70,mm,from the shaft of the motor to the middle of the small weight
+motor_weight_mm,40,mm,length of the small weight along its arm
+motor_deep_mm,16,mm,thickness of each half of the small weight
+motor_rest_mm,5,mm,"the small lever lies on it about 9 degrees below level, so it stands about 11 degrees above when it is lifted"

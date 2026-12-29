@@ -11,6 +11,8 @@ rear_N_m,50000000,N/m,"rear pair across, the same"
 bearing_ndm,1237000,mm/min,"34,000 rpm with grease for a hybrid bearing HCB7007-C-T-P4S (kugellager-express.de) times 48.5 mm, less a quarter for three in a row (assumption)"
 bearing_W,30,W,"friction of all bearings at 24,000 rpm, assumption"
 pull_N,1800,N,"force on the pull stud of the tool holder, assumption for a cone ISO 20"
+cone_mm,22,mm,"large end of the cone ISO 20, measured in the drawing of a holder that is sold (Damen 3066, damencnc.com). About 22.1 at the gauge line"
+cone_long,32,mm,"length of that cone, the same drawing"
 spring_out,28,mm,"disc spring DIN 2093, 28 x 14.2 x 1.5, free height 2.15 mm"
 spring_in,14.2,mm,same
 spring_thick,1.5,mm,same

@@ -5,7 +5,7 @@ data/leaves.csv of plan.py says which parts the cell leaves and why. Every outli
 The hours at a used mill are the minutes of the programs of the line and FACE seconds for each clamping, the same rule as in design/src/schedule.py. PEOPLE is its share for a person.
 """
 
-import csv, io, pathlib, re, sys
+import csv, io, math, pathlib, re, sys
 
 D = pathlib.Path(__file__).resolve().parents[2]
 F, G = 'Mill/data/shop.csv', 'Mill/data/elsewhere.csv'
@@ -17,7 +17,10 @@ FIRST, SECOND = (1000.0, 500.0, 500.0), (
     400.0,
     450.0,
 )  # mm of travel of the first and of the other used mills, design/inputs/buy_as.csv
-LARGEST = 20.0  # mm of travel that a cutter needs beside a blank
+BESIDE = 20.0  # mm of travel that a cutter needs beside a blank
+MOST = 4  # clampings of one side: a long blank is moved along the table, a wide one turned by half a turn
+MOVE = 10.0  # min to find the zero again after a move, with a dial in two holes. Assumption, and not in the plan of the line
+OUTSIDE = 'a shop with a mill of more travel'
 SHAPE = 'no cutter reaches it', 'metal stays behind'  # only a wire or a spark makes these corners
 HELD = (  # words of plan.py, how a used mill holds such a part
     ('too thin', 'on a flat plate with double sided tape or under fingers'),
@@ -51,17 +54,13 @@ def tables():
     return {n: rd(n) for n in names}
 
 
-def fits(blank, travel):
-    return all(a + LARGEST <= b for a, b in zip(sorted(blank[:2], reverse=True), travel)) and blank[2] <= travel[2]
-
-
 def used_mill(blank):
-    """The used mill that is large enough, by name. blank: mm, the longest first. The thinnest side stands upright, so a smaller mill is asked last only if it has the travel."""
-    return (
-        'second used mill'
-        if fits(blank, SECOND)
-        else 'first used mill' if fits(blank, FIRST) else 'a shop with a mill of more travel'
-    )
+    """The used mill that is large enough, by name, and how often it clamps each side. blank: mm, the longest first. Its thinnest side stands upright."""
+    a, b, c = blank
+    if a + BESIDE <= SECOND[0] and b + BESIDE <= SECOND[1] and c <= SECOND[2]:
+        return 'second used mill', 1
+    n = math.ceil((a + BESIDE) / FIRST[0]) * math.ceil((b + BESIDE) / FIRST[1])
+    return ('first used mill', n) if n <= MOST and c <= FIRST[2] and b + BESIDE <= 2 * FIRST[1] else (OUTSIDE, 1)
 
 
 def minutes(X):
@@ -97,7 +96,7 @@ def made(X):
     time, out, shop, seen = minutes(X), [], [], set()
     for r in X['Mill/data/leaves.csv']:
         k, blank = (r['source'], r['part']), [float(v) for v in r['blank'].split(' x ')]
-        first = 'no' if place(k[1]) in waits else 'yes'
+        first, times = 'no' if place(k[1]) in waits else 'yes', 1
         seen.add(k)
         if k in cell:
             bad.append(f'{k[1]}: the cell makes it, and it leaves the cell too')
@@ -110,17 +109,19 @@ def made(X):
             who, later, held = 'a shop with a wire', 'a shop with a wire', how
             shop.append(dict(part=k[1], place=place(k[1]), first_line=first, pieces=r['pieces'], metal={'soft': 'aluminium or plastic: see the cut list'}.get(of[k[1]]['metal'], of[k[1]]['metal']), block_mm=line[k[1]]['block'] if k[1] in line else r['blank'].replace(' ', ''), solid=f'outline and solid {k[1]}', what_for_the_shop=how, left_mm3=round(float(line.get(k[1], {}).get('left') or 0))))  # fmt: skip
         else:
-            who = used_mill(blank)
+            who, times = used_mill(blank)
             later = 'long mill' if k in long else who
             held = next((h for w, h in HELD if w in r['why']), '')
             if not held:
                 bad.append(f'{k[1]}: nobody says how a used mill holds it ({r["why"]})')
-            if who.startswith('a shop'):
-                held = 'its own tables hold it'
+            if who == OUTSIDE:
+                held = 'its own table holds it'
+            elif times > 1:
+                held += f', each side in {times} clampings'
         hours = 0.0 if who.startswith('a shop') else each * int(r['pieces']) / 60
-        out.append(dict(source=k[0], part=k[1], first_line=first, pieces=r['pieces'], blank=r['blank'], why=r['why'], who=who, second_line=later, held=held, clampings=sides * int(r['pieces']), mill_h=f'{hours:.2f}', people_h=f'{hours * PEOPLE:.2f}'))  # fmt: skip
+        out.append(dict(source=k[0], part=k[1], first_line=first, pieces=r['pieces'], blank=r['blank'], why=r['why'], who=who, second_line=later, held=held, clampings=sides * times * int(r['pieces']), moves_h=f"{sides * (times - 1) * int(r['pieces']) * MOVE / 60:.2f}", mill_h=f'{hours:.2f}', people_h=f'{hours * PEOPLE:.2f}'))  # fmt: skip
     for k, r in line.items():
-        if r['programs'] and not {('Outlines', k), ('Programs', k)} & (cell | seen):
+        if r['programs'] and ('Outlines', k) not in cell | seen:
             bad.append(f'{k}: nobody makes it')
     return out, shop, bad
 
@@ -146,7 +147,7 @@ def main(check):
         L = [r for r in out if r['who'] == who]
         one = [r for r in L if r['first_line'] == 'yes']
         total = lambda k, L=one: sum(float(r[k]) for r in L)  # noqa: E731
-        print(f"{who}: {len(L)} parts, in the first line {len(one)}, {total('pieces'):.0f} pieces, {total('mill_h'):.0f} h at the machine and {total('people_h'):.0f} h of people")  # fmt: skip
+        print(f"{who}: {len(L)} parts, in the first line {len(one)}, {total('pieces'):.0f} pieces, {total('mill_h'):.0f} h at the machine and {total('people_h'):.0f} h of people, {total('moves_h'):.0f} h more to move long blanks along")  # fmt: skip
     print('faults', len(bad), *bad[:12], sep='\n' if bad else ' ')
     return bad
 
@@ -159,11 +160,7 @@ def test():
         return ['faults']
     right = 0
     gone = next(i for i, r in enumerate(X['Mill/data/leaves.csv']) if r['source'] == 'Outlines')
-    big = next(
-        i
-        for i, r in enumerate(X['Mill/data/leaves.csv'])
-        if r['why'] == 'too big' and fits([float(v) for v in r['blank'].split(' x ')], FIRST)
-    )
+    big = next(i for i, r in enumerate(X['Mill/data/leaves.csv']) if r['why'] == 'too big')
     plants = {
         'a part that the cell leaves is forgotten': lambda Y: Y['Mill/data/leaves.csv'].pop(gone),
         'the cell loses a part and says nothing': lambda Y: Y['Mill/data/parts_in_reach.csv'].pop(3),
@@ -181,15 +178,17 @@ def test():
         print('noticed' if got else 'NOT NOTICED', name, '|', got[0] if got else '')
     who = made(X)[0]
     for name, ok in {
-        'a blank of 1200 mm goes to no used mill': used_mill([1200.0, 100.0, 20.0]).startswith('a shop'),
-        'a blank of 900 x 450 mm goes to the first used mill': used_mill([900.0, 450.0, 20.0]) == 'first used mill',
-        'a small one goes to the second': used_mill([80.0, 45.0, 2.0]) == 'second used mill',
+        'a blank of 1200 x 1100 mm goes to no used mill': used_mill([1200.0, 1100.0, 20.0])[0] == OUTSIDE,
+        'a blank of 900 x 450 mm goes to the first used mill': used_mill([900.0, 450.0, 20.0])
+        == ('first used mill', 1),
+        'a beam of 1630 mm is moved along once': used_mill([1630.0, 100.0, 36.0]) == ('first used mill', 2),
+        'a small one goes to the second': used_mill([80.0, 45.0, 2.0])[0] == 'second used mill',
         'no part leaves without a machine': all(r['who'] and r['held'] for r in who),
     }.items():
         right += ok
         print('right' if ok else 'WRONG', name)
-    print(f'{right} of {len(plants) + 4} right')
-    return [] if right == len(plants) + 4 else ['not all']
+    print(f'{right} of {len(plants) + 5} right')
+    return [] if right == len(plants) + 5 else ['not all']
 
 
 if __name__ == '__main__':

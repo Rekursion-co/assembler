@@ -197,7 +197,7 @@ def build(P, out=HOME, days=True):
     X['Plan/crews.csv'] = crews
     X['Plan/cabinets.csv'] = first_days.cabinet_work(T)
     X['Plan/cable_hours.csv'] = first_days.cable_work(T)
-    for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop')):  # fmt: skip
+    for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('used_mill', 'used_mill')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
     facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info))  # fmt: skip
@@ -248,7 +248,10 @@ def readme(P, X, fact, out):
     ]
     slow = [r for r in O if first_order.LATE in r['open']]
     late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127)."] if slow else []  # fmt: skip
-    wire = X['Making/wire_shop.csv']
+    wire, vice = X['Making/wire_shop.csv'], X['Making/used_mill.csv']
+    far = sum(r['made_by'].startswith('a shop') for r in vice)
+    far = f' {far} of them are larger than the used mills reach, so a shop with a larger mill makes them.' if far else ''
+    most = ', '.join(f'{n} x {w}' for w, n in C.Counter(r['why'] for r in vice).most_common(4))
     n = sum(r['made_by'] == 'mill cell and hand' for r in wire)
     plastic = (
         f' {n} of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners.'
@@ -312,7 +315,8 @@ def readme(P, X, fact, out):
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         *late,
         way,
-        f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
+        f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire.{plastic} Nobody has quoted yet.",  # fmt: skip
+        f"- **Parts for the used mills.** The mill cell leaves {len(vice)} parts that a person clamps on a used mill: {sum(f(r['mill_h']) for r in vice):.0f} h at the machine by calculation, and they are in the days above.{far} The reasons met most often: {most}. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.",  # fmt: skip
         f"- **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: {sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')} parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, " + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         f"- **Our own boards have other plugs than the bought ones.** {sum(r['kind'] == 'D4' for r in X['Electrical/layout.csv'])} drives are our D4: [connections.csv]({'Electrical/connections.csv'}) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.",  # fmt: skip
         f"- **The drives are on a ring.** The network goes from the computer over all {len({r['drive'].partition('.')[0] for r in drives})} drives and back to its second port, so one open cable stops nothing. [leads.csv](Electrical/leads.csv) has every lead with its length, its way and the number for both ends, [dark.csv](Electrical/dark.csv) says what one breaker or one drive takes away. `python ring.py` in `design/Control` is the test with a person.",  # fmt: skip

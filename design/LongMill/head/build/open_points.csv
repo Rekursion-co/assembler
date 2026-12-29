@@ -4,4 +4,6 @@ L002,2,question for a maker,Upper wheel + Lower wheel,1,"Drawing of the bevel wh
 L003,2,question for a trial,Front quill + Back quill,1,"Does one head drill twenty bars at the front and at the back without play, and does its body stay below 40 °C after ten minutes at 6,000 1/min?","Ask: trial P26, with one head, before the other seven are made. Until then: make one",
 L004,3,mass on the list is wrong,Head body,1,"parts.csv says 0.341 kg, the shape without its holes has 0.395 kg",Let the list take the mass from the shape,
 L005,3,no straight way in,Bore ring,1,"cannot move in along x, y or z: Head body and Head shaft in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L006,3,no straight way in,Front quill,1,"cannot move in along x, y or z: Drill bearing and Upper wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L006,3,no straight way in,Head shaft,1,"cannot move in along x, y or z: Lower wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L007,3,no straight way in,Inner spacer,1,"cannot move in along x, y or z: Head shaft and Shaft bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L008,3,no straight way in,Outer spacer,1,"cannot move in along x, y or z: Head body and Head shaft in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

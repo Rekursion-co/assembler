@@ -2,6 +2,8 @@
 
 A small milling machine inside the Assembler that makes most of the Assembler's own milled parts. **It has only been simulated. Nothing has been built, and it has not cut anything yet.** Do not order parts from these files.
 
+**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The new plan has 407 pallets, and the control program runs all of them in the simulation. Three things are still open: the probe that finds the blanks, which machine takes the parts that leave the cell, and the saving. The hours and savings below count the old plan.
+
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
 It fills the free floor bay under the shelf in the north-east, 1.2 m wide and 0.8 m deep. It weighs about 480 kg. Its air comes from the pump of the [motor cell](../Motors/README.md), so it has none of its own.
@@ -47,7 +49,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | What does it save? | About US$17,600 for the first line: one used mill (US$10,400) and pay (US$7,200) |
 | Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.5 |
 
-**It does not replace the people.** They still clamp and turn 4,216 blanks, about 161 hours for one line, and change cutters, about 5 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
+**It does not replace the people.** They still clamp and turn 3,936 sides of 1,775 blanks, about 158 hours for one line, and change cutters, about 13 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **It makes the parts of a line dearer, not cheaper.** The limit of US$150,000 leaves out workshop and pay, and those are the two places where this cell saves. In the first line it also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
@@ -70,8 +72,9 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 4,216 blanks on 306 pallets, with 1,066 rows. They are sorted into nine fillings of the disc, so people change cutters 24 times and not about 212 times. The old plan had 329 pallets and left no room for clamps between the rows |
-| What did not fit? | 106 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
+| Does every blank find a place? | Yes, 3,936 sides of 1,775 pieces on 407 pallets, with 1,249 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into nine fillings of the disc, and people come 73 times to change cutters |
+| Does the spindle pass every neighbour? | Yes. Its nose is 80 mm wide and hangs low over a thin blank, so a higher one beside it needs room. One table says how low nose, nut and nozzle come in each program, and the plan, the control program and a check read it |
+| What did not fit? | 303 pieces, beside the 613 that are too big. For 98 no clamp finds a place, 69 would need more metal along two axes, 45 are too thin to be turned over, 23 are too high for their cutter, and in 23 metal stays behind. They go to a used mill |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |
 | What does a full pallet weigh? | 8 kg empty, 14 kg for half of them, 20 kg at most. The plan stops there |
@@ -80,12 +83,11 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save 53 hours, about US$2,400 for a line, but we do not count it before trial P31 has measured it.
 
-Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. Thirteen pallets with high blanks need an empty place above them in the store.
+Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. 24 pallets with high blanks need an empty place above them in the store.
 
 ## What still comes from outside
 
 - **Bought parts:** tool holders, cutters, rails, ball screws, bearings, the ground shaft of the spindle, drives.
-- **The first spindle.** The cell starts with a bought one, see below.
 - **Material:** aluminium, steel, sand and epoxy resin for the bed.
 - **The first cell.** Its own 45 milled parts are made on the first used mill. After that it can make most of the parts for the next cell.
 - **Motors** come from the [motor cell](../Motors/README.md), or from the shop until that one works.
@@ -151,4 +153,4 @@ After `mill stiff`, or when the programs of the line change, run `work.py`, `ver
 - Damping by the flank of the cutter and cutting pressure: Tyler, Troutman, Schmitz, [Precision Engineering 46 (2016) 73–80](https://doi.org/10.1016/j.precisioneng.2016.03.018)
 - Stiffness of the rails: [HIWIN, EG series](https://www.hiwin.com). Damping of the filled beam: [a study of epoxy granite](https://zenodo.org/records/5573655)
 - Lifting by hand: [HSE leaflet INDG143](https://www.hse.gov.uk/pubns/indg143.pdf), figure 1
-- Tool holder: [Tormach, ISO 20 with ER16](https://tormach.com/iso20-tool-holder-er16a-30mm-32678.html)
+- Tool holder: [Tormach, ISO 20 with ER16, 30 mm](https://tormach.com/iso20-tool-holder-er16a-30mm-32678.html). Its cone: [drawing of a holder of Damen CNC](https://damencnc.com/en/iso20-er16-toolholder-pullstud/a3865)

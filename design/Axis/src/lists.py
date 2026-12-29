@@ -2,7 +2,7 @@
 
 python design/Axis/src/lists.py            writes data/trays.csv (every tray of a line and for which axes it is) and data/axes_on_trays.csv (what the cell does for each axis, and why not)
 python design/Axis/src/lists.py --play     plays every tray in both places of the table beside a full tray, looks for bodies that meet, and signs the trays that are free of it
-python design/Axis/src/lists.py --check    says whether the files are old and whether a tray was changed after it was played
+python design/Axis/src/lists.py --check    says whether the files are old and whether a tray or the shapes of the cell were changed after it was played
 python design/Axis/src/lists.py --test     plants faults, and makes and plays trays for ten axes that nobody chose
 python design/Axis/src/lists.py --stl DIR  writes the nests of all trays as STL for the printer, never into the repository
 
@@ -39,7 +39,7 @@ seen = lambda h: 1.0 - (h - LEVEL) / HIGH  # the picture shows less of what lies
 NEAR = 190.0  # least y of the lens: there its carriage ends
 SECOND = 2 * PLACE  # mm from the first place of the table to the second one
 SIDE = 146.0  # mm on each side of the middle of a tray that its load may take
-RACK = -72.0  # mm from the middle of the tray: nearer to its edge the gripper would stand over the tray beside
+RACK = -68.0  # mm from the middle of the tray: nearer to its edge the gripper would stand over the tray beside
 END = 742.0  # the bar for the hook begins behind it
 # rail: half of its width is wide / 2. holes every step mm. half: of its block, roof: over the bar, four: holes of the block
 RAILS = {
@@ -47,7 +47,7 @@ RAILS = {
     'MGN12': dict(wide=12.0, high=8.0, step=25.0),
     'MGN15': dict(wide=15.0, high=10.0, step=40.0),
 }
-COLUMNS = ['name', 'template', 'values', 'moves', 'pictures', 'holes', 'nests', 'for', 'places', 'sign']
+COLUMNS = ['name', 'template', 'values', 'moves', 'pictures', 'holes', 'nests', 'for', 'places', 'sign', 'cell']
 
 
 def rows(path):
@@ -88,17 +88,11 @@ class Listed(pr.Program):
         s.turns[len(s.rows)] = turns
 
     def bit_back(s, tool, station):
-        n = len(s.rows)
-        s.bit(tool, station)
-        there, here = (next(r['to'].split('Y=')[1].split(';')[0] for r in s.rows[n:] if r['what'] == w) for w in ('over the rack of bits', 'over the next bit'))  # fmt: skip
-        for r in s.rows[n:]:  # the second bit goes home first, then the first one comes back
-            if r['what'] in ('over the rack of bits', 'over the next bit'):
-                old, new = (there, here) if 'rack' in r['what'] else (here, there)
-                r['to'] = r['to'].replace(f'Y={old}', f'Y={new}')
+        s.bit(tool, station, leave=2, take=0)
 
     def go(s, what, station, tool, x, y, **more):
         super().go(what, station, tool, x, y, **more)
-        if tool == 'Upright' and what.startswith('over the ') and what not in ('over the next screw', 'over the rack of bits', 'over the next bit'):  # fmt: skip
+        if tool == 'Upright' and what.startswith('over the ') and what not in ('over the next screw', *pr.AT_RACK):  # fmt: skip
             hit = [h for h in s.holes if math.hypot(h['x'] - x, h['y'] - y) < 0.05]
             assert hit, f'{s.name}: no picture shows the hole at {x:g} {y:g}'
             s.at_hole[len(s.rows)] = hit[-1]['hole']
@@ -116,7 +110,7 @@ def second(p):
     q.holes, q.at_hole, q.turns = p.holes, p.at_hole, p.turns
     for r in p.rows:
         to = dict(t.split('=') for t in r['to'].split(';') if t)
-        if 'X' in to and 'of bits' not in r['what'] and r['what'] not in ('home', 'over the next bit'):
+        if 'X' in to and r['what'] not in ('home', *pr.AT_RACK):
             to['X'] = f'{float(to["X"]) - SECOND:g}'
         q.rows.append(r | dict(to=';'.join(f'{k}={v}' for k, v in to.items())))
     move = lambda t: ' '.join(
@@ -358,6 +352,12 @@ def sign(p):
     return hashlib.sha256(t.encode()).hexdigest()[:12]
 
 
+def shapes():
+    """Changes with every body and axis of the cell. A tray that was played on older shapes counts as not played."""
+    t = b''.join((HOME / 'data' / n).read_bytes().replace(b'\r', b'') for n in ('shapes.csv', 'axes.csv'))
+    return hashlib.sha256(t).hexdigest()[:12]
+
+
 def width(p):
     """Mistakes in a layout that no played move would show: load over the edge of its tray, or higher than a tray may be."""
     bad = []
@@ -385,7 +385,9 @@ def bare():
     import cellclash
 
     c = cellclash.Cell('Axis')
-    c.parts = [b for b in c.parts if b.name != 'Tray']
+    c.parts = [
+        b for b in c.parts if not b.name.startswith('Tray') or b.name.startswith('Tray ball')
+    ]  # the balls belong to the table
     return c
 
 
@@ -410,6 +412,7 @@ def all_trays():
 
 def table(signs):
     A, out = all_trays()
+    now = shapes()
     L = [dict(zip(COLUMNS, (f'tray of place {i}', 'tray', '{}', len(fetch(i).rows), 0, 0, 0, '', '', sign(fetch(i))))) for i in (1, 2)]  # fmt: skip
     for n, (t, v, axes) in A.items():
         p = make(n, t, v)
@@ -418,7 +421,7 @@ def table(signs):
         nests = sum('nest' in r['piece'] or r['piece'] in HOLDS for r in p.sizes)
         L.append(dict(name=n, template=t, values=json.dumps(v), moves=len(p.rows), pictures=sum(r['what'] == 'camera over the holes' for r in p.rows), holes=len(p.holes), nests=nests, sign=sign(p)) | {'for': '; '.join(axes)})  # fmt: skip
     for r in L:
-        r['places'] = signs.get((r['name'], r['sign']), '')
+        r['places'], r['cell'] = signs.get((r['name'], r['sign']), ''), now
     return L, out
 
 
@@ -437,7 +440,8 @@ def text(R, columns):
 
 def known():
     f = HOME / 'data/trays.csv'
-    return {(r['name'], r['sign']): r['places'] for r in rows(f)} if f.exists() else {}
+    now = shapes()
+    return {(r['name'], r['sign']): r['places'] for r in rows(f) if r.get('cell') == now} if f.exists() else {}
 
 
 def files(signs):

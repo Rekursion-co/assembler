@@ -9,10 +9,10 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | | File | What it is for |
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 4 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 316 made parts, 86 kg to buy, and who makes them |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 340 made parts, 130 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 9 sheets for 19 parts, equal parts share one (9 pages) |
 | 4 | [holes.csv](holes.csv) | The 18 holes and bores to make, and 0 that the bought parts must have |
-| 4 | [patterns.csv](patterns.csv) | 411 places of holes, pockets and grooves that stand in rows. A sheet has one line for a whole row, a program for a machine can read the places from here |
+| 4 | [patterns.csv](patterns.csv) | 423 places of holes, pockets and grooves that stand in rows. A sheet has one line for a whole row, a program for a machine can read the places from here |
 | 5 | [inspection.csv](inspection.csv) | 34 sizes to measure, with limits and tool |
 | 6 | [sequence.csv](sequence.csv) | 19 steps to put 19 parts together, with screws, torque and key |
 
@@ -22,8 +22,8 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 |---|---:|---:|---|---|
 | Strip left | 20 | 1 | EN AW-6082-T651 | twenty stand on the table, one every 120 mm |
 | Strip right | 20 | 2 | EN AW-6082-T651 | the other half. Its three holes for the screws M8 stand at other places |
-| Second strip | 16 | 9 | EN AW-6082-T651 | for bars whose ends are drilled. A load needs up to eight pairs |
-| Block | 75 | 3 | C45+QT | a load needs up to 65 |
+| Second strip | 40 | 9 | EN AW-6082-T651 | for bars whose ends are drilled, and for thin blanks: one pair on each of the 20 strips |
+| Block | 75 | 3 | C45+QT | a load needs up to 70 |
 | Jaw | 150 | 4 | C45 bright | two in each block, the same as in the bars of the pallets. Make 160 |
 | Clamp screw | 150 | 5 | screw ISO 4028 M6 x 16, 45H | bought, two in each block |
 | Finger | 34 | 7 | C45+QT | a load needs up to 32 |

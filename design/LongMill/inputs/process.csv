@@ -5,7 +5,7 @@ accel,800,mm/s2,"of the bridge, taken for X too"
 length,2400,mm,"largest blank that is milled all round, along the bed"
 width,600,mm,across the bed
 length_holes,2440,mm,largest blank that only gets holes from above
-width_holes,655,mm,"across the bed, the edges hang over the table"
+width_holes,620,mm,"across the bed. The spindle ends 10 mm inside its right edge. So plan.py takes no wide blank with a hole nearer to that edge"
 usual_high,120,mm,"a higher blank stands further back, or the carriage would touch it while a short cutter is measured"
 behind,60,mm,so far
 bar_length,3000,mm,"longest bar that gets holes from above. Above 2,440 mm it is turned end for end and clamped a second time, against a pin in a hole that is there already. Its tail stands in the hatch"
@@ -20,6 +20,11 @@ chips_steel,6,x,the same for steel (assumption)
 high,135,mm,"highest blank that is milled all round on the bed, on the low strips. The carriage passes 2 mm above it. Only short cutters fit over so high a one: see tall"
 tall,217,mm,"height of the blank and length of the cutter below its holder: 537 - 288 - 30 - 2 mm, from design/LongMill/src/program.py"
 low_strip,5,mm,"more height for blanks that only get holes: they stand on strips of 20 mm instead of 25 mm"
+nose_low,73,mm,"lowest place of the nose over the underside of a blank on the low strips: 361 - 288 mm, from design/LongMill/src/program.py"
+through,2,mm,so far a tip goes below the underside of a blank
+spindle_right,610,mm,"from the left side of the first blank to the place where the spindle ends, x 310, played by program.py"
+riser_blank,90,mm,"highest blank on second strips: with their 30 mm it is as high as the 120 mm above which a blank stands further back"
+riser_min,1.25,min,"a second strip for both halves put on or taken off: eight screws M5 with a driver (assumption)"
 pit_length,845,mm,"tall blank in the pit, along the bed"
 pit_width,640,mm,across
 pit_high,400,mm,its height
@@ -40,7 +45,7 @@ vice_long,200,mm,"longest piece for one vice: a third of it stands over the jaws
 vice_least,2.5,mm,"least height on which the jaws hold a small piece that only gets holes"
 vice_floor,25,mm,"from the table to the floor between the jaws, on which a high piece stands (assumption: a vice of 125 mm is about 100 mm high)"
 vice_high,60,mm,from the table to that step
-vice_in,50,mm,"from the place where blanks begin to the first vice, so that a step clamp still finds table beside it"
+vice_in,8,mm,"from the place where blanks begin to the first vice, so that a step clamp still finds table beside it"
 pallet_s,75,s,"one finished pallet off the bed and the next one on, by a person, as swap_s of the mill cell"
 change_s,25,s,"one cutter back, the next one out and measured: the bridge must go to the front for that. From the played moves, see long_milling.handling"
 vices,2,pieces,"on the bed at a time, taken from the list of the workshop"

@@ -36,7 +36,10 @@ THREAD, ROW = B['thread_mm'], S['screw_at']
 HALF = S['groove_wide'] / 2
 BOLTS = {'left': (80.0, 200.0, 320.0), 'right': (40.0, 160.0, 280.0)}  # screws M8 of the strips, src/machine.py
 PINS = (20.0, 340.0)
-THROUGH = (S['riser_in'], S['riser_out'])  # screws that hold a second strip on the first
+THROUGH = tuple(
+    v for a in (S['riser_in'], S['riser_next']) for v in (a, LONG - a)
+)  # screws that hold a second strip on the first, on its middle line
+START = S['start']  # the left side of the first blank
 SCREW = EACH * 1.5  # from the stop face of a block back to its two screws
 RIBS = (EACH, 2 * EACH)  # and to its two ribs
 NEAR, OUT = 4.0, 12.0  # from the edge of a plate to the screws of a finger, wherever the threads stand
@@ -62,8 +65,7 @@ def strip(c, name, x0, y, z, bolts, riser=False):
     q = c.add(name, 'base', body, 'mill', AL, cut, kg=round(kg, 3), note=note + '. The threads M5 stand in patterns.csv, not in the shapes')  # fmt: skip
     if riser:
         for x in THROUGH:
-            for r in (-ROW, ROW):
-                c.screw('M5', 25, (x0 + x, y + r, z), (0, 0, -1), [q, riser], sink=high - 11.7)
+            c.screw('M5', 25, (x0 + x, y, z), (0, 0, -1), [q, riser], sink=high - 11.7)
     else:
         c.hold(q, 'floor', 'lies on the table of the long mill, its screws and pins stand on the list of the mill')
     return q
@@ -126,14 +128,15 @@ def patterns(block_at, finger_at):
             dict(part=name, id='P2', what=tap, x=x0 + each / 2, y=-ROW, **m5, n=n, step=f'{each:g} 0 0', m=2, step2=f'0 {2 * ROW:g} 0'),
             dict(part=name, id='P3', kind='hole', what='holes Ø9 for screws M8, right through from the top, with a flat pocket Ø15 for the head, 8.5 deep', x=x0 + BOLTS[name[6:]][0], y=0, z=0,
                  screw='M8', dia=9, deep=HIGH, head_dia=15, head_deep=8.5, way=down, n=3, step='120 0 0'),
+            dict(part=name, id='P4', what=tap.replace('M5x20', 'M5x25') + '. They hold a second strip', x=x0 + THROUGH[0], y=0, **m5, n=2, step=f'{THROUGH[2] - THROUGH[0]:g} 0 0'),
+            dict(part=name, id='P5', what=tap.replace('M5x20', 'M5x25') + '. The same two from the other end', x=x0 + THROUGH[3], y=0, **m5, n=2, step=f'{THROUGH[1] - THROUGH[3]:g} 0 0'),
         ]  # fmt: skip
     z = S['riser_high']
     m5['z'] = z
     rows += [
         dict(part='Second strip', id='P1', kind='groove', what='grooves across the strip, as in the first strips. Both ends have half a groove', x=LONG + each - HALF, y=-WIDE / 2, z=z - S['groove_deep'],
              size=f"{S['groove_wide']:g} {WIDE:g} {S['groove_deep']:g}", way=down, n=n - 1, step=f'{each:g} 0 0'),
-        *(dict(part='Second strip', id=f'P{k}', what=tap + ('. No thread where the four holes for its own screws stand' if k == 2 else ''), x=LONG + a, y=-ROW, **m5, n=int((b - a) / each), step=f'{each:g} 0 0', m=2, step2=f'0 {2 * ROW:g} 0')
-          for k, a, b in ((2, THROUGH[0] + each, THROUGH[1]), (3, THROUGH[1] + each, LONG + each / 2), (4, each / 2, THROUGH[0]))),
+        dict(part='Second strip', id='P2', what=tap, x=LONG + each / 2, y=-ROW, **m5, n=n, step=f'{each:g} 0 0', m=2, step2=f'0 {2 * ROW:g} 0'),
         dict(part='Block', id='P1', kind='hole', what=f'holes Ø{FREE:g} for screws M5, right through from the top, with a flat pocket Ø{HEAD:g} +0.2/0 for the head, {SINK:g} deep', x=block_at - SCREW, y=-ROW, z=S['block_high'],
              screw='M5', dia=FREE, deep=S['block_high'] + S['rib_high'], head_dia=HEAD, head_deep=SINK, way=down, n=2, step=f'0 {2 * ROW:g} 0'),
         dict(part='Block', id='P2', kind='pocket', what='pockets for the jaws, from the back face, open above and below', x=block_at - S['block_deep'], y=-S['jaw_at'] - B['pocket_wide'] / 2, z=-S['rib_high'],
@@ -165,7 +168,7 @@ def build():
     """The strips with an example on them: two blanks between three blocks, a thin plate below two fingers, and a second strip."""
     c = Cell()
     pair = [(0.0, strip(c, 'Strip left', 0.0, 0.0, 0.0, BOLTS['left'])), (LONG, strip(c, 'Strip right', LONG, 0.0, 0.0, BOLTS['right']))]  # fmt: skip
-    face = 40.0
+    face = 40.0  # further left than on the bed, so that one strip shows it all
     first = block(c, 'Block', face, 0.0, 0.0, pair, 0.0, False)
     for wide, high in ((100.0, 25.0), (80.0, 12.0)):
         after = face + math.ceil((wide + S['play'] + S['block_deep']) / EACH - 1e-9) * EACH
@@ -188,31 +191,33 @@ def build():
 
 
 def read():
-    """The clamps of the plan, what stands on second strips, the threads along x and those that the screws of a second strip take away."""
+    """The clamps of the plan, which loads stand on second strips, and the threads along x, the same on both."""
     with open(HOME / 'data/bed_clamps.csv', encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     with open(HOME / 'data/loads_of_the_bed.csv', encoding='utf-8-sig', newline='') as f:
-        stands = {r['load']: r['stands'] for r in csv.DictReader(f)}
+        stands = {r['load']: 'second' if float(r['up']) else 'first' for r in csv.DictReader(f)}
     have = {round(k * LONG + EACH / 2 + EACH * i, 3) for k in (0, 1) for i in range(int(LONG / EACH))}
-    lost = {round(k * LONG + x, 3) for k in (0, 1) for x in THROUGH}
-    return rows, stands, have, lost
+    return rows, stands, have
 
 
-def clamps_without_thread(rows, stands, have, lost):
+def clamps_without_thread(rows, stands, have):
     """Every clamp of the plan asks for its threads: 12 mm behind the stop face of a block, or 4 to 12 mm beside a plate."""
     bad, seen = [], 0
-    for r in (r for r in rows if r['held'] != 'vice'):  # a vice stands on the table, its threads are VICES in machine.py
-        left = 40.0 + float(r['x'])
+    for r in (
+        r for r in rows if r['held'] != 'vice'
+    ):  # a vice stands on the table, its threads are VICES in machine.py
+        left = START + float(r['x'])
         wide = float(r['wide'])
         if r['held'] == 'finger':
             sides = ((left - OUT, left - NEAR), (left + wide + NEAR, left + wide + OUT))
+            if left + wide + HEEL + 4 > 2 * LONG:
+                bad.append(f'load {r["load"]}: {r["what"]}: the heel of a finger stands beside the strip')
         else:
             after = left + math.ceil((wide + S['play'] + S['block_deep']) / EACH - 1e-9) * EACH
             sides = ((left - SCREW, left - SCREW), (after - SCREW, after - SCREW))
-        good = have - lost if stands[r['load']] == 'end' else have  # those lie on second strips
         for a, b in sides:
             seen += 1
-            if not any(a - 1e-6 <= v <= b + 1e-6 for v in good):
+            if not any(a - 1e-6 <= v <= b + 1e-6 for v in have):
                 bad.append(f'load {r["load"]}: {r["what"]}, {r["held"]} at {a:g}: no thread')
     return seen, bad
 
@@ -227,16 +232,15 @@ def test():
         r = first(X, held, stands)
         r['x'] = float(r['x']) + by
 
-    def onto_screw(X):  # its block would need the thread that a screw of the second strip has taken
-        r = first(X, 'block', 'end')
-        r['x'] = min(X[3]) + SCREW - 40.0
-
     plant = (
-        ('a blank 4 mm beside its groove', lambda X: move(X, 'block', 'bed', 4)),
-        ('the same on a second strip', lambda X: move(X, 'block', 'end', 4)),
-        ('a block where a second strip has its own screw', onto_screw),
+        ('a blank 4 mm beside its groove', lambda X: move(X, 'block', 'first', 4)),
+        ('the same on a second strip', lambda X: move(X, 'block', 'second', 4)),
+        (
+            'a plate whose fingers stand half beside the strips',
+            lambda X: first(X, 'finger', 'second').update(x=0, wide=616),
+        ),
         ('strips with a thread every 16 mm', lambda X: [X[2].discard(v) for v in sorted(X[2])[::2]]),
-        ('a plate at the end of the bed', lambda X: first(X, 'finger', 'bed').update(x=2 * LONG)),
+        ('a plate at the end of the bed', lambda X: first(X, 'finger', 'second').update(x=2 * LONG)),
     )
     seen = 0
     for name, do in plant:

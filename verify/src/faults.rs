@@ -30,6 +30,15 @@ pub(crate) fn first(
     Arc::new(move |t| change(t.iter_mut().find(|r| fits(r)).expect("no row fits, the fault cannot be planted")))
 }
 
+/// A change that touches only the rows that fit.
+pub(crate) fn on(fits: impl Fn(&Row) -> bool, change: impl Fn(&mut Row)) -> impl Fn(&mut Row) {
+    move |r| {
+        if fits(r) {
+            change(r);
+        }
+    }
+}
+
 /// Keeps only the rows that fit.
 pub(crate) fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
     Arc::new(move |t| {
@@ -1411,6 +1420,7 @@ pub fn list() -> Vec<Fault> {
     let process = "Mill/inputs/process.csv";
     let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     plant("a spindle with half of the torque", process, value("spindle_Nm", 0.5), "milling.torque");
+    plant("disc springs that hardly pull at the tool holder", spindle, value("pull_N", 0.25), "milling.cone_seat");
     plant("a spindle with half of the power", process, value("spindle_W", 0.5), "milling.spindle_W");
     plant("a worm that rubs twice as much", process, value("worm_eff", 0.5), "milling.clamp");
     plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
@@ -1424,7 +1434,7 @@ pub fn list() -> Vec<Fault> {
     );
     plant("walls that may give way twice as far", process, value("off_mm", 2.0), "milling.accuracy");
     plant("a pallet is forgotten", "Mill/data/pallets.csv", keep(|r| &r["pallet"] != "1"), "milling.pallets");
-    plant("every blank is probed for five minutes", process, value("probe_s", 22.0), "milling.days");
+    plant("every blank is probed for six minutes", process, value("probe_s", 26.0), "milling.days");
     plant(
         "only a third of the parts fit into the cell",
         "Mill/data/reach.csv",
@@ -1455,19 +1465,25 @@ pub fn list() -> Vec<Fault> {
         "milling.build_days",
     );
     let proof = "Mill/data/proof.csv";
-    let one = || is("program", "Outlines/J458_N18_Origin_wedge-1_o_zn.nc"); // any program that stands on a pallet
+    // many programs, so that some of them stand on a pallet in every plan
+    let one = || |r: &Row| r["program"].ends_with("_o_zp.nc");
     plant(
         "a cutter digs in too deep",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "milling.programs",
     );
     plant("a program of the plan was never played", proof, keep(move |r| !one()(r)), "milling.programs");
-    plant("a program goes too deep into one part", proof, first(one(), set("over_mm3", "50")), "milling.same_shape");
+    plant(
+        "a program goes too deep into one part",
+        proof,
+        every(on(one(), set("over_mm3", "50"))),
+        "milling.same_shape",
+    );
     plant(
         "a program leaves a corner",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "milling.left",
     );
     plant(
@@ -1482,7 +1498,13 @@ pub fn list() -> Vec<Fault> {
     let size = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     let clamps = "Mill/data/clamps.csv";
     plant("a bar stands between two grooves", clamps, first(any, more("bar", 2.0)), "milling.clamp_places");
-    plant("a row has one clamp for all its blanks", clamps, first(any, set("clamps", "1:50")), "milling.clamp_places");
+    let three = |r: &Row| r["clamps"].split_whitespace().any(|c| c.starts_with("3:")); // a row with three blanks
+    plant(
+        "a row has one clamp for all its blanks",
+        clamps,
+        first(three, set("clamps", "1:50")),
+        "milling.clamp_places",
+    );
     plant(
         "the screws of a bar miss their threads",
         clamps,
@@ -1570,6 +1592,7 @@ pub fn list() -> Vec<Fault> {
     );
     let head = "LongMill/inputs/angle_head.csv";
     plant("gears that get three times the shock", head, value("shock", 3.0), "long_milling.gears");
+    plant("disc springs that hardly pull at an angle head", head, value("pull_N", 0.25), "long_milling.head_seat");
     plant("the pin of an angle head as thin as a needle", head, value("pin_mm", 0.08), "long_milling.head_pin");
     plant(
         "bearings of an angle head half as strong",
@@ -1579,10 +1602,15 @@ pub fn list() -> Vec<Fault> {
     );
     let own = "LongMill/inputs/process.csv";
     plant("angle heads that turn a third faster", own, value("head_rpm", 1.33), "long_milling.gear_pace");
-    plant("drills that push an angle head out", own, value("head_N", 1.3), "long_milling.head_seat");
     plant("drills in an angle head that only rub", own, value("head_N", 0.6), "long_milling.end_feed");
     plant("walls of long parts that may give way twice as far", process, value("off_mm", 2.0), "long_milling.accuracy");
     plant("a spindle with half of the torque for long parts", process, value("spindle_Nm", 0.5), "long_milling.torque");
+    plant(
+        "disc springs that hardly pull at the holders of the long mill",
+        "Mill/inputs/spindle.csv",
+        value("pull_N", 0.25),
+        "long_milling.cone_seat",
+    );
     plant(
         "a spindle with half of the power for long parts",
         process,
@@ -1622,7 +1650,12 @@ pub fn list() -> Vec<Fault> {
         ("a jaw as wide as a hand", bed, value("jaw_wide", 6.0)),
         ("one block more in the room between two blanks", bed, value("block_deep", 1.6)),
         ("second strips for half of the bars", bed, value("riser_strips", 0.5)),
+        ("a fifth of the blocks lost", bed, value("blocks", 0.8)),
         ("a blank on the bed with one clamp less than its row says", clamps, first(any, set("strips", "40"))),
+        ("thin blanks on the low strips, where short cutters hang in the air", clamps, every(set("up", "0"))),
+        ("a nose that stops 7 mm higher", "LongMill/inputs/process.csv", value("nose_low", 1.1)),
+        ("a spindle that ends 18 mm further left", "LongMill/inputs/process.csv", value("spindle_right", 0.97)),
+        ("outlines wider than the way of the cutter", "LongMill/inputs/process.csv", value("width", 0.95)),
         ("a third vice that the workshop does not have", "LongMill/inputs/process.csv", value("vices", 0.5)),
         ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
         ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
@@ -1636,24 +1669,24 @@ pub fn list() -> Vec<Fault> {
     plant("ribs of the blocks half as high", bed, value("rib_high", 0.5), "long_milling.clamp_strength");
     plant("fingers of thin sheet", bed, value("finger_high", 0.4), "long_milling.clamp_strength");
     let proof = "LongMill/data/proof.csv";
-    let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
+    let one = || |r: &Row| r["program"].ends_with("p.nc"); // many, so that some of them stand on the bed in every plan
     plant(
         "a cutter digs into a long blank",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "long_milling.programs",
     );
     plant("a program of the bed was never played", proof, keep(move |r| !one()(r)), "long_milling.programs");
     plant(
         "a program goes too deep into a long part",
         proof,
-        first(one(), set("over_mm3", "50")),
+        every(on(one(), set("over_mm3", "50"))),
         "long_milling.same_shape",
     );
     plant(
         "a program leaves a corner of a long part",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "long_milling.left",
     );
     // long_milling.price fails today (finding F159), so no fault can turn it red

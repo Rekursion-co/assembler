@@ -256,11 +256,11 @@ def screws(c):
 
 
 def loose(c):
-    near = {}
-    ties = [q for r in c.T['screws'] for n in [r['parts'].split(' + ')] for q in zip(n, n[1:])]
-    for a, b in ties + [(r['part'], r['by']) for r in c.T['held']]:
+    near = {}  # who holds whom. A bearing holds the shaft by its shoulder, but the shaft holds no bearing and no block
+    ties = [(*q, True) for r in c.T['screws'] for n in [r['parts'].split(' + ')] for q in zip(n, n[1:])]
+    for a, b, both in ties + [(r['by'], r['part'], 'shoulder' not in r['how']) for r in c.T['held']]:
         near.setdefault(a, []).append(b)
-        near.setdefault(b, []).append(a)
+        near.setdefault(b, []).extend([a] if both else [])
     seen, todo = {'shelf', 'floor'}, ['shelf', 'floor']
     while todo:
         new = [n for n in near.get(todo.pop(), []) if n not in seen]
@@ -559,7 +559,13 @@ def test(name):
     exact = [(a, b) for a, b in Cell(name).may if a.startswith('=')]
     if exact:  # the exception for one body must not hide its neighbours
         c = Cell(name)
-        kin = [(b.name, q) for p, q in exact for b in c.parts if b.name.startswith(p[1:] + ' ')]
+        # a neighbour that has a line of its own for the same body is no proof
+        kin = [
+            (b.name, q)
+            for p, q in exact
+            for b in c.parts
+            if b.name.startswith(p[1:] + ' ') and ('=' + b.name, q) not in exact
+        ]
         ok = bool(kin) and all(c.allowed(p[1:], q) for p, q in exact) and not any(c.allowed(a, q) for a, q in kin)
         good += ok
         print(f'  {"yes" if ok else "NO "} {name}: {len(kin)} neighbours of a body that may touch')

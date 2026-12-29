@@ -860,7 +860,8 @@ def order_text(cell, page):
     P = [next(p for p in cell.parts if fnmatch.fnmatchcase(p.name, r['part'])) for r in cell.order]
     T = ['## What to make', '', '| Part | Pieces | Sheet | Made from | |', '|---|---:|---:|---|---|']
     T += [f"| {p.name} | {p.pieces} | {page[p.name]} | {grade(p)} | {r['note']} |" for p, r in zip(P, cell.order)]  # fmt: skip
-    return [*T, '', f'The steps in sequence.csv put one of each together, with the {sum(p.group != "base" for p in cell.parts) // 2} jaws of one bar.', '']  # fmt: skip
+    jaws = sum(p.group != 'base' for p in cell.parts) // 2
+    return [*T, '', 'The steps in sequence.csv put one of each together' + f', with the {jaws} jaws of one bar' * bool(jaws) + '.', '']  # fmt: skip
 
 
 def readme(cell, G, T, pages, page):
