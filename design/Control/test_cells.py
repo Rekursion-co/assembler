@@ -1973,8 +1973,10 @@ def cutters(cell):
 
     def over(rig):
         m = rig.cell.m[cell]
-        L = m.cfg['moves'].get(m.job or '', ())
-        return '' if L and not any(q['what'].startswith('mill') for q in L[: m.k + 1]) else 'it stopped after the cutter was over the part'  # fmt: skip
+        L = m.cfg['moves'].get(m.job or '', ())[: m.k + 1]
+        if cell == 'LongMill':  # measures a new cutter at its first use, so those before it have worked
+            L = L[max((i for i, q in enumerate(L) if q['what'].endswith('spindle clamps')), default=0) :]
+        return '' if L and not any(q['what'].startswith('mill') for q in L) else 'it stopped after the cutter was over the part'  # fmt: skip
 
     def sharp(rig):
         w = rig.cell.m[cell].worn.get('E10')
@@ -2029,7 +2031,8 @@ def cutters(cell):
     case("two cutters in each other's place", [two], other, [names('D8', 'E10')], 'setter')
     case('a cutter that would wear out on this pallet', [two], gone(0.97), [names('E10', **hour(1))], '', (0, 1), sharp)
     case('one that lasts', [two], gone(0.9), [names('E10', **hour(1))], '', (0, 0))
-    case('one that would wear out on the last pallet of three', [two], gone(0.9), [names('E10', **hour(1))] * 3, '', (0, 1), sharp)  # fmt: skip
+    if cell == 'Mill':  # a load of the long mill is a job of its own
+        case('one that would wear out on the last pallet of three', [two], gone(0.9), [names('E10', **hour(1))] * 3, '', (0, 1), sharp)  # fmt: skip
     case('the person leaves the worn one in', [two], keeps, [names('E10', **hour(1))], '', None, lambda rig: '' if any('as long as the old one' in t for t in rig.man.said) else 'nobody noticed it')  # fmt: skip
     case('the program counts how long a cutter works', [], none, [real], '', (0, 1), works)
     return n, bad
