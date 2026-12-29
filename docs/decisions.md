@@ -4,6 +4,7 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-29 | Open, for the owner: N16, N08 and N09 can be loaded from the aisle by a carrier with a handle, by a person or a robot. The list with N18 stays the default until then | N18 cannot reach any of the three (F179). The three machines already stand still at the aisle with free room above and in front of the carrier | design/src/handover.py, design/data/aisle.csv |
 | 2026-12-28 | The limit for the parts of one line is US$150,000, freight, spare parts and 20 % reserve included | Set by the owner. The plan stands at about US$143,000 with what is allowed today and at US$139,000 once our step drive may move axes that can fall | cost.plan_line changes. The steps are in planning/price_plan.csv |
 | 2026-12-28 | 16 of the 56 kinds of machines, 8 docks and a hand station wait for the second line. Their drawings stay | A cell or another machine does their job, or nothing in the plan uses them. That takes about US$26,500 off. The first product needs none of them, the test of the line checks it | The proof in planning/first_line.csv fails, or a product needs one |
 | 2026-12-28 | The axis cell waits for the second line | It saves the least of the four cells, and in the first line hardly more than it costs | F160, and trials P29 and P30 |

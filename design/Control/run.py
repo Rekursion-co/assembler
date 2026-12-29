@@ -241,7 +241,8 @@ class Factory:
         )
         import screen, line
 
-        s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None)
+        rows = line.table('line_aisle') if '--aisle' in sys.argv else None  # without N18, see inputs/line_aisle.csv
+        s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None, rows)
         s.page = screen.Screen(s.plant, s.line)
         s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
         s.over = False

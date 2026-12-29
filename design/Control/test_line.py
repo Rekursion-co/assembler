@@ -1,8 +1,8 @@
-"""One product runs through the whole line on simulated machines: 18 steps, 16 machines, a simulated person who carries and confirms. Then the ways it can go wrong, and faulty copies of the list and of the sender that this test has to notice.
+"""One product runs through the whole line on simulated machines: 18 steps, 16 machines, a simulated person who carries and confirms. The same product also runs without N18, with the board handed over from the aisle (inputs/line_aisle.csv). Then the ways it can go wrong, and faulty copies of the list and of the sender that this test has to notice.
 The route of the board and the rule "N18 stands still at the place of its neighbour" are written here once more, by themselves, and not read from the list.
 
 python test_line.py            all cases
-python test_line.py good       only one of them, or "faulty" for the seven faulty copies. "good" runs with the real times and heating curves, the others ten times faster and without heating
+python test_line.py good       only one of them, or "faulty" for the ten faulty copies. "good" and "aisle" run with the real times and heating curves, the others ten times faster and without heating
 H-Polymer prints only the first and last lines of its list here. products.py checks every target of the whole list.
 """
 
@@ -30,6 +30,11 @@ GUEST = {
     'N09': (0.0, -24.0),
 }  # who works while N18 stands. Carriage and lift of N18 then, read by hand from the study: N16 at the far end, N09 at the near end, N08 at the seat
 LEADS, SCREWS, PARTS = 5, 4, 18
+HAND = {
+    'N16': {'N16/X1': 175.0, 'N16/Z6': 17.0},
+    'N08': {'N08/Y2': 255.0, 'N08/Z4': 0.0, 'N08/X1': -112.0, 'N08/Y3': -100.0},
+    'N09': {'N09/Y1': -435.0, 'N09/Z3': 17.0},
+}  # where a machine has to stand still while the carrier is set down or taken out by hand, read by hand from the study
 
 
 class Eyes:
@@ -55,6 +60,7 @@ class Eyes:
 def config(quick):
     P = products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8')))
     names = {r['machine'] for r in line.table()} - {''} | {'N01', 'N04'}
+    assert {r['machine'] for r in line.table('line_aisle')} <= names | {''}
     c = dict(machines={n: P['machines'][n] for n in sorted(names)}, interlocks=P['interlocks'])
     q = c['machines']['H-Polymer']
     n = len(q['moves']['SB8'])
@@ -86,6 +92,8 @@ class Run:
         s.now = {}
         s.bad = []
         s.asleep = set(asleep)
+        s.aisle = not any(r['machine'] == 'N18' for r in s.L.T)
+        s.board = []  # by hand from the aisle: machine, 'in' or 'out', time
         for n, m in s.P.m.items():
             if n not in s.asleep:
                 m.reset = True
@@ -106,6 +114,8 @@ class Run:
                 [s.L.ok(n) for n, q in s.L.st.items() if q['state'] in ('before', 'after')]
                 for n, h in s.hands():
                     s.bus.turned(h)
+                for n in HAND if s.aisle else ():
+                    s.hand_over(n)
             if f():
                 return True
         return False
@@ -122,6 +132,21 @@ class Run:
         h = getattr(s.bus, 'hand', {})
         return [(d, d) for d, q in h.items() if q.get('ask') is not None]
 
+    def hand_over(s, n):
+        """The person sets the carrier down or takes it out, and only then presses the button. Half a second in between, in which nothing may move."""
+        m = s.P.m[n]
+        if not m.at_wait:
+            return s.asked.pop(n, None) if hasattr(s, 'asked') else None
+        s.asked = getattr(s, 'asked', {})
+        t = s.asked.setdefault(n, s.t)
+        if m.moving or any(abs(m.goal[a] - z) > 0.1 for a, z in HAND[n].items()):
+            s.bad.append(f'{n} asks for the carrier but does not stand still at the aisle')
+        if s.t - t > 0.5 and not m.release:
+            here = [b for b in s.board if b[0] == n]
+            s.board.append((n, 'out' if len(here) % 2 else 'in', s.t))
+            m.release = True
+            s.asked.pop(n)
+
     def watch(s):
         for n, m in s.P.m.items():
             if m.job and n not in s.now:
@@ -129,7 +154,10 @@ class Run:
             elif not m.job and n in s.now:
                 s.jobs.append((n, *s.now.pop(n), s.t))
         for n, (x, z) in GUEST.items():
-            if s.P.m[n].job:
+            if s.aisle:
+                if s.P.m[n].job and s.P.m['N18'].job:
+                    s.bad.append(f'N18 works although {n} is loaded from the aisle')
+            elif s.P.m[n].job:
                 h = s.P.m['N18']
                 if (
                     h.moving
@@ -145,7 +173,8 @@ class Run:
         """What has to be true of a finished product, by the rules of this file."""
         E = {}
         [E.setdefault(n, []).append((a, b)) for n, j, a, b in s.jobs]
-        for a, b in zip(ROUTE, ROUTE[1:]):
+        way = [q for m in ROUTE for q in (('N16', 'N08', 'N09') if m == 'N18' and s.aisle else (m,))]
+        for a, b in zip(way, way[1:]):
             if a not in E or b not in E:
                 s.bad.append(f'{a} or {b} has not worked')
             elif E[b][0][0] < E[a][-1][1]:
@@ -163,7 +192,11 @@ class Run:
         n = lambda m, w: sum(q == m and not j.endswith('back)') for q, j, *_ in s.jobs) == w or s.bad.append(
             f'{m} does not work {w} times'
         )
-        n('N07', LEADS), n('E-Harness', LEADS), n('N11', SCREWS), n('N18', 1), n('N16', 1), n('N08', 1), n('N09', 1)
+        n('N07', LEADS), n('E-Harness', LEADS), n('N11', SCREWS), n('N18', int(not s.aisle)), n('N16', 1), n(
+            'N08', 1
+        ), n('N09', 1)
+        if s.aisle and [b[:2] for b in s.board] != [(m, w) for m in ('N16', 'N08', 'N09') for w in ('in', 'out')]:
+            s.bad.append(f'the board goes a wrong way: {[" ".join(b[:2]) for b in s.board]}')
         if s.eyes.asked.count(('N08', 'part turn')) != PARTS:
             s.bad.append('N08 has not placed every part')
         away = [
@@ -194,6 +227,12 @@ def good():
         r.bad,
         f'{len(r.jobs)} jobs in {len({j[0] for j in r.jobs})} machines, {r.t / 60:.0f} min of machine time with one lead after the other',
     )
+
+
+def aisle():
+    """Without N18: three times the board is set down and taken out by hand, and in between it is in no machine."""
+    r = product(line.table('line_aisle'), quick=False)
+    return r.bad, ', '.join(f'{m} {w} {t / 60:.1f} min' for m, w, t in r.board)
 
 
 def verdict():
@@ -338,6 +377,12 @@ def edit(step, **w):
     return dict(rows=L)
 
 
+def edit_aisle(step, **w):
+    L = line.table('line_aisle')
+    next(r for r in L if r['step'] == step).update(w)
+    return dict(rows=L)
+
+
 class Hasty(line.Line):
     """Does not wait until N18 has come to the place."""
 
@@ -369,8 +414,13 @@ FAULTY = {
     'study list instead of the product': edit('place', job='nominal'),
     'does not wait for N18': dict(sender=Hasty),
     'does not wait for the end': dict(sender=Loose),
+    'aisle: parts before paste': edit_aisle('place', needs='port'),
+    'aisle: a list for N18': edit_aisle('solder', job='nominal'),
+    'aisle: oven before parts': edit_aisle('solder', needs='print'),
 }
-CASES = dict(good=good, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first)
+CASES = dict(
+    good=good, aisle=aisle, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first
+)
 
 
 def case(n):

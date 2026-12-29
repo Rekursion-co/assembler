@@ -18,6 +18,8 @@ LANE, SIDE = (
 PICK, HOLE = -98.0, -96.0  # mm: Y of the pocket after the pull, Y of the round hole before it
 GAP = 0.5  # mm: one turn of M3, left for the person with the torque screwdriver
 MID = 25.0  # mm: the tip stands over y 25 of the board when Y3 is at home
+AISLE = NAME + ' aisle'  # the board on its carrier comes from the aisle and goes back there
+DEEP = 4.3  # mm that the draw of N08 comes back to meet the carrier. Without it the carrier would have to be set down against the magnets
 LINE_, LAYER, WALLS, SKIN, FILL, SPEED = 0.45, 0.2, 2, 3, 0.15, 60.0  # mm, mm, lines, layers, share, mm/s
 
 
@@ -44,7 +46,20 @@ def make(c, name, L):
             if i is not None and str(i + by) in T:
                 new[str(j + by)] = T[str(i + by)]
         c[part][name] = new
+    corrected(c, name, src)
     return len(L)
+
+
+def corrected(c, name, src):
+    """The camera corrects moves by their number. In the new list the same moves have other numbers, and there are more of them: every part has its own look and its own moves."""
+    T = c.get('looks', {}).get(name, {})
+    T.update({k: [dict(o) for o in v] for k, v in T.items()})
+    for k, v in T.items():
+        for o in v:
+            if 'use' in o:
+                later = [int(q) for q, w in T.items() if int(q) > int(k) and any(x['check'] == o['check'] for x in w)]
+                end = len(src) - 1 if o['aim']['how'] in ('fit', 'both') else min([*later, len(src) - 1])
+                o['use'] = [n for n in range(int(k), end) if src[n] in o['use']]
 
 
 def strokes():
@@ -57,9 +72,16 @@ def strokes():
     }
 
 
-def place(c):
+def place(c, aisle=False):
     """N08: every part of place.csv in the order of the file. The tip pulls the tape on, takes the part, shows it to the camera and puts it down."""
     M = c['moves']['nominal']
+    y = 'N08/Y2'
+    out = M[1]['to'][y]
+    back = (dict(to={y: out - DEEP}, seconds=0.5), None)  # to the carrier, the magnets change there
+    corner = (
+        dict(to={'N08/X1': M[2]['to']['N08/X1'], 'N08/Y3': M[5]['to']['N08/Y3']}, seconds=M[2]['seconds'] + 0.2),
+        None,
+    )  # nothing hangs over the carrier while it is lifted, see src/handover.py
     z = 'N08/Z4'
     up = lambda i=None: (dict(to={z: 0.0}, seconds=M[11]['seconds']), i)
     down = lambda to, i=None: (dict(to={z: to}, seconds=M[10]['seconds']), i)
@@ -68,7 +90,8 @@ def place(c):
         dict(to={'N08/X1': round(x, 3), 'N08/Y3': round(y, 3), 'N08/R5': r}, seconds=s),
         i,
     )
-    L = [(M[i], i) for i in range(5)]
+    L = [(M[1], 0), corner, back, (dict(to={y: out}, seconds=0.5), 1)] if aisle else [(M[i], i) for i in range(2)]
+    L += [(M[i], i) for i in range(2, 5)]
     parts = rd(B / f'Product/{NAME}/place.csv')
     for p in parts:
         x = P0 + LANE * (int(p['feeder']) - 1)
@@ -76,8 +99,41 @@ def place(c):
         L += [go(x + SIDE, HOLE), down(pull), (dict(to={'N08/Y3': HOLE - PULL}, seconds=0.8), None), up()]
         L += [go(x, PICK, 9, s=0.7), down(pick, 10), up(11), (M[12], 12)]
         L += [go(float(p['x_mm']), float(p['y_mm']) - MID, 13, float(p['turn_deg'])), down(put, 14), up(15)]
-    L += [(M[i], i) for i in range(17, len(M))]
-    return make(c, NAME, L), len(parts)
+    if not aisle:
+        L += [(M[i], i) for i in range(17, len(M))]
+        return make(c, NAME, L), len(parts)
+    L += [corner, back, (dict(to={y: out}, seconds=0.5), 19)]
+    asks(c, {2: LAY['N08'], len(L): TAKE})
+    L += [(M[17], None), (dict(to={y: 0.0}, seconds=M[1]['seconds']), None)]
+    return make(c, AISLE, L), len(parts)
+
+
+LAY = {
+    'N16': 'Take the carrier with the bare board by its handle and set it from above onto the two arms of the fork. The handle points to the aisle',
+    'N08': f'Set the carrier with the pasted board from above onto the draw, with a gap of about {DEEP:.0f} mm between its steel plate and the magnets: the draw closes it. The handle points to the aisle',
+    'N09': 'Set the carrier with the placed parts from above onto the two arms of the fork. Keep it level. The handle points to the aisle',
+}
+TAKE = 'Lift the carrier straight up by its handle and take it out to the aisle'
+
+
+def asks(c, texts):
+    c['asks'] = {**c.get('asks', {}), AISLE: {str(k): v for k, v in texts.items()}}
+
+
+def fork(c, m):
+    """N16 and N09: the fork waits where it also takes boards from the board loader, stands still until the carrier lies on it, works as in the study, and waits again until the carrier is gone."""
+    M = c['moves']['nominal']
+    if m == 'N16':
+        x, z = 'N16/X1', 'N16/Z6'
+        L = [(dict(to={z: 17.0}, seconds=0.6), 0), (dict(to={x: 175.0}, seconds=M[5]['seconds']), None)]
+        L += [(dict(M[5], seconds=2 * M[5]['seconds']), 5), *((M[i], i) for i in range(6, 16))]
+        first, end = 2, [(M[16], 16), (dict(to={z: 0.0}, seconds=0.6), None)]
+    else:
+        z = 'N09/Z3'
+        L = [(M[0], 0), (dict(to={z: 17.0}, seconds=0.6), None), *((M[i], i) for i in range(3, 8))]
+        first, end = 2, [(dict(to={z: 0.0}, seconds=0.6), None), (M[10], 10)]
+    asks(c, {first: LAY[m], len(L): TAKE})
+    return make(c, AISLE, L + end)
 
 
 def path(shapes):
@@ -175,8 +231,13 @@ def polymer(c):
 
 
 def check(c, name):
-    """Every target inside the limits, all belts and reels forward only."""
+    """Every target inside the limits, all belts and reels forward only, and every look of a camera corrects moves that come after it. Where a part is put onto a board, the marks of the board count too."""
     bad = []
+    T = [(int(k), o) for k, v in c.get('looks', {}).get(name, {}).items() for o in v if 'use' in o]
+    parts = {n for _, o in T if o['aim']['how'] == 'part' for n in o['use']}
+    for k, o in T:
+        if not o['use'] or min(o['use']) < k or o['aim']['how'] == 'fit' and not parts <= set(o['use']):
+            bad.append((name, k, o['check'], 'corrects the wrong moves'))
     for i, m in enumerate(c['moves'][name]):
         for a, v in m['to'].items():
             lo, hi = c['axes'][a]['limits']
@@ -217,7 +278,7 @@ def rail(c):
     acts[str(len(L))].append(dict(out=pump, do='off'))
     n = make(c, 'rail', L)
     c['acts']['rail'] = acts
-    c['asks'] = {'rail': asks}
+    c['asks'] = {**c.get('asks', {}), 'rail': asks}
     return n
 
 
@@ -255,12 +316,26 @@ def main():
     C = json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines']
     n, parts = place(C['N08'])
     k, m = polymer(C['H-Polymer'])
+    place(C['N08'], aisle=True)
+    fork(C['N16'], 'N16')
+    fork(C['N09'], 'N09')
     rail(C['N13'])
     screw(C['N11'])
     bad = [
-        b for q, name in (('N08', NAME), ('H-Polymer', NAME), ('N11', NAME), ('N13', 'rail')) for b in check(C[q], name)
+        b
+        for q, name in (
+            ('N08', NAME),
+            ('H-Polymer', NAME),
+            ('N11', NAME),
+            ('N13', 'rail'),
+            ('N16', AISLE),
+            ('N08', AISLE),
+            ('N09', AISLE),
+        )
+        for b in check(C[q], name)
     ]
     waits, wrong = line.waits(C)
+    wrong += line.waits(C, line.table('line_aisle'))[1]
     out = {}
     for q, c in C.items():
         J = [j for j in c['moves'] if j.removesuffix(' (way back)') in c.get('products', ())]
