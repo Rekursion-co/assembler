@@ -52,3 +52,5 @@ P32,control,CL57E-4A|CS-3M|NDR-480-48,1
 P32,order,BCUC-706-DF,2
 P32,order,606ZZ|CXJH-C-D19-d5-e5|MGN9 rail 353 mm|MGN9C carriage,1
 P33,cell Mill,oil mist unit,1
+P34,cell Mill,tool holder ISO 20 ER16,1
+P34,cell Mill,pull stud ISO 20 M8,1

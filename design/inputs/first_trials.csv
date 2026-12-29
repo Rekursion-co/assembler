@@ -7,6 +7,7 @@ P22,Lathe,before the cells,,14,8,(cell Lathe|own units|wiring Lathe): .*,"12 day
 P33,Mill,before the cells,W1,1,6,(cell Mill|wiring Mill): .*,"ten times from 8 to 7 bar, one pocket on a used mill. Assumption"
 P16,Mill,before the cells,W1,3,20,(cell Mill|wiring Mill): .*,"one of the used mills makes the first bars, the plate and the blanks. Assumption"
 P31,Mill,before the cells,P16,2,16,(cell Mill|wiring Mill): .*,"one pallet and four bars from a used mill, 20 blanks three times. Assumption"
+P34,Mill,before the cells,W1,1,8,,"a used mill makes one clip, 2,000 times by hand with three measurements. No order waits for it: the plastic is there, and the other 17 clips are made after it. Assumption"
 P21,Lathe,before the cells,W1,3,20,(cell Lathe|own units|wiring Lathe): .*,"a grinding shop makes ways, screw and wheels, as the trial allows while the lathe cell does not exist. A used mill makes the carriage. Assumption"
 P23,Lathe,before the cells,P21,11,8,,"336 hours day and night with a look each day. It decides the plastic of the nuts and not the cell, so no order waits for it, but the clock does"
 P32,,before the cells,W1,12,12,order: goBILDA 3501,"a used mill makes the blocks. Lead, whipping, then 336 hours day and night. The other bought screws wait for it"

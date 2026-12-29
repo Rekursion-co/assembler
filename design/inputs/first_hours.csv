@@ -29,6 +29,6 @@ unit_h,1,h,"trial P21 measures it: one person puts one linear unit together, des
 board_min,10,min,assumption: look at one board and test it on the bench before it goes in
 bench_n22_h,24,h,assumption: build the calibrating bench N22 and compare it with its references
 runs,40,runs,as many as in design/src/all_cells.py
-trial_people,1,people,"assumption: one of the assemblers makes the trials P12 to P33. The two others are busy with T1 to T20"
+trial_people,1,people,"assumption: one of the assemblers makes the trials P12 to P34. The two others are busy with T1 to T20"
 trial_goods_in_days,1,days,"as in design/src/buying.py: a trial starts the day after its last piece is here"
 cells_before_trials,no,yes or no,"no: the parts of a cell are ordered after its trials have passed. yes: they are ordered with everything else, which is faster, and a trial that fails costs parts that nobody needs. The owner decides"
