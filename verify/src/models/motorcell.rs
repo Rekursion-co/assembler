@@ -181,6 +181,7 @@ pub struct Part {
     pub group: String,
     add: Vec<Shape>,
     cut: Vec<Shape>,
+    each: Vec<(P3, P3)>, // the box round each shape of `add`
     pub lo: P3,
     pub hi: P3,
     pub kg: f64,
@@ -191,7 +192,7 @@ impl Part {
         let all: Vec<(P3, P3)> = add.iter().map(Shape::bounds).collect();
         let lo = std::array::from_fn(|i| all.iter().map(|b| b.0[i]).fold(f64::INFINITY, f64::min));
         let hi = std::array::from_fn(|i| all.iter().map(|b| b.1[i]).fold(f64::NEG_INFINITY, f64::max));
-        Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
+        Part { name: name.into(), group: group.into(), add, cut, each: all, lo, hi, kg }
     }
 
     pub fn solid(&self, p: P3) -> bool {
@@ -274,20 +275,33 @@ impl Pose {
     }
 }
 
-/// The deepest shared box if two bodies are inside each other.
+/// A point that lies in both bodies. It looks shape by shape: one grid over the common room of two whole bodies has its points
+/// up to some centimetres apart, and a thin overlap slips through between them.
 fn clash(a: &Part, pa: &Pose, b: &Part, pb: &Pose) -> Option<P3> {
-    let ((alo, ahi), (blo, bhi)) = (pa.bounds(a.lo, a.hi), pb.bounds(b.lo, b.hi));
-    let lo: P3 = std::array::from_fn(|i| alo[i].max(blo[i]));
-    let hi: P3 = std::array::from_fn(|i| ahi[i].min(bhi[i]));
-    if (0..3).any(|i| hi[i] - lo[i] < 2.0 * TIGHT) {
-        return None;
-    }
-    for i in 0..GRID {
-        for j in 0..GRID {
-            for k in 0..GRID {
-                let f = |n: usize, q: usize| lo[n] + (hi[n] - lo[n]) * (q as f64 + 0.5) / GRID as f64;
-                let p = [f(0, i), f(1, j), f(2, k)];
-                if a.has(pa.back(p), TIGHT) && b.has(pb.back(p), TIGHT) {
+    let shared = |(alo, ahi): (P3, P3), (blo, bhi): (P3, P3)| {
+        let lo: P3 = std::array::from_fn(|i| f64::max(alo[i], blo[i]));
+        let hi: P3 = std::array::from_fn(|i| f64::min(ahi[i], bhi[i]));
+        (0..3).all(|i| hi[i] - lo[i] >= 2.0 * TIGHT).then_some((lo, hi))
+    };
+    let whole = pb.bounds(b.lo, b.hi);
+    shared(pa.bounds(a.lo, a.hi), whole)?;
+    let others: Vec<(P3, P3)> = b.each.iter().map(|q| pb.bounds(q.0, q.1)).collect();
+    for (one, room) in a.add.iter().zip(&a.each) {
+        let room = pa.bounds(room.0, room.1);
+        if shared(room, whole).is_none() {
+            continue;
+        }
+        for (other, near) in b.add.iter().zip(&others) {
+            let Some((lo, hi)) = shared(room, *near) else { continue };
+            let f = |n: usize, q: usize| lo[n] + (hi[n] - lo[n]) * (q as f64 + 0.5) / GRID as f64;
+            for n in 0..GRID.pow(3) {
+                let p = [f(0, n / GRID / GRID), f(1, n / GRID % GRID), f(2, n % GRID)];
+                let (q, r) = (pa.back(p), pb.back(p));
+                if one.has(q, TIGHT)
+                    && other.has(r, TIGHT)
+                    && !a.cut.iter().any(|s| s.has(q, -TIGHT))
+                    && !b.cut.iter().any(|s| s.has(r, -TIGHT))
+                {
                     return Some(p);
                 }
             }
@@ -1478,5 +1492,15 @@ mod tests {
         let bar = |x| Part::new("bar", "", vec![rod(x, 2.9)], vec![], 1.0);
         assert!(clash(&block, &HOME, &bar(0.0), &HOME).is_none());
         assert!(clash(&block, &HOME, &bar(1.0), &HOME).is_some());
+    }
+
+    #[test]
+    fn a_block_one_millimetre_deep_in_a_large_angle_is_seen() {
+        let plate = |lo: P3, hi: P3| Shape::Box { lo, hi };
+        let legs = vec![plate([0.0; 3], [300.0, 300.0, 10.0]), plate([0.0; 3], [10.0, 300.0, 300.0])];
+        let angle = Part::new("angle", "", legs, vec![], 1.0);
+        let block = |x: f64| Part::new("block", "", vec![plate([x, 100.0, 100.0], [200.0; 3])], vec![], 1.0);
+        assert!(clash(&angle, &HOME, &block(9.0), &HOME).is_some());
+        assert!(clash(&angle, &HOME, &block(10.0), &HOME).is_none());
     }
 }
