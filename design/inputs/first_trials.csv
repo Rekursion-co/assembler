@@ -14,6 +14,7 @@ P32,,before the cells,W1,12,12,order: goBILDA 3501,"a used mill makes the blocks
 P24,Gauge,before the cells,W1,4,28,(cell Gauge|wiring Gauge): .*,"the probe is clamped to a used mill. 25 readings, a pause, 25 readings. Assumption"
 P25,Gauge,before the cells,W1,3,20,(cell Gauge|wiring Gauge): .*,"plates sawn and milled in the workshop, then moved by hand along the cone. Assumption"
 P17,Mill,with the finished cell,,,,,hits the cutters of the finished cell
+P35,Mill,with the finished cell,,,,,the first program with a cutter runs only after the probe has found a blank in its place. Assumption
 P18,Mill,with the finished cell,,,,,mills ten parts in the finished cell
 P19,Motors,with the finished cell,,,,,"the motor cell makes the motor M60F of this fan. Until it has passed, the bought extractors stay"
 P20,Mill,with the finished cell,,,,,"the motor cell makes the motor M60S. The run in a steel box comes before the spindle goes into the cell (task Spindle in Plan/before.csv), the last ten parts are cut in the finished cell"

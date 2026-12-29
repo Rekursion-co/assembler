@@ -158,7 +158,7 @@ def build(P, out=HOME, days=True):
         if r['what'].startswith('Earliest start'):
             r.update(date=goods, what='Earliest start of the clock if only the goods counted', needs='all deliveries counted and measured')  # fmt: skip
         elif r['what'].startswith('Order the trial pieces'):
-            r['needs'] = r['needs'].split(';')[0] + '. trial_order.csv has every piece, those of P12 to P34 as well'
+            r['needs'] = r['needs'].split(';')[0] + '. trial_order.csv has every piece, those of P12 to P35 as well'
         elif r['what'].startswith('Workshop machines tested'):
             r['date'] = task['W1']['end']
         elif r['what'].startswith(
@@ -271,7 +271,7 @@ def readme(P, X, fact, out):
     if fast:
         way = f"- **The cells are ordered before their trials have passed**, because {risk} says yes. A trial that fails then costs parts that nobody needs. With no, the clock would start on {fact['other']}. The owner decides."  # fmt: skip
     else:
-        way = f"- **The trials come before the cells.** {len(trial)} lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P34, for about US${sum(f(r['about_USD']) for r in trial):,.0f}. US${more:,.0f} of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: {', '.join(f'{k} {v}' for k, v in sorted(rest.items(), key=lambda x: str(x[1])))}. Who sets {risk} to yes orders the cells on {day('Order everything')}: the clock then starts on {fact['other']} and not on {fact['first']}, but a trial that fails costs parts that nobody needs. The owner decides."  # fmt: skip
+        way = f"- **The trials come before the cells.** {len(trial)} lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P35, for about US${sum(f(r['about_USD']) for r in trial):,.0f}. US${more:,.0f} of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: {', '.join(f'{k} {v}' for k, v in sorted(rest.items(), key=lambda x: str(x[1])))}. Who sets {risk} to yes orders the cells on {day('Order everything')}: the clock then starts on {fact['other']} and not on {fact['first']}, but a trial that fails costs parts that nobody needs. The owner decides."  # fmt: skip
     S = [
         ('Prepare the hall: floor, mains supply, way out for the fumes', up('Floor plan', 'design/Papers/Floor_plan.md') + ', ' + up('Papers/Electrician', 'design/Papers/Electrician/README.md') + ', ' + up('Fumes', 'design/Papers/Fumes.md'), 'manager, licensed electrician', 'The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards'),  # fmt: skip
         (f"Send the quotes, order the trial pieces and the long lines on {day('Order the trial')}", here('trial_order.csv', 'trial_order.csv') + ', ' + here('order.csv', 'order.csv') + ', ' + here('order_plan.csv', 'order_plan.csv'), 'manager', f'Every shop has answered. {ask} lines say "ask": the question to send stands in the column open'),  # fmt: skip

@@ -2,7 +2,7 @@
 
 A small milling machine inside the Assembler that makes most of the Assembler's own milled parts. **It has only been simulated. Nothing has been built, and it has not cut anything yet.** Do not order parts from these files.
 
-**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The new plan has 407 pallets, and the control program runs all of them in the simulation. Three things are still open: the probe that finds the blanks, which machine takes the parts that leave the cell, and the saving. The hours and savings below count the old plan.
+**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The final plan has 424 pallets. The control program runs all of them in the simulation, and a second program, which shares no function with the planner, plays them without a hit. The honest price of that: the cell needs 11.6 days for one line and saves about US$11,200, where the old plan promised US$17,600.
 
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
@@ -27,7 +27,7 @@ Milling is also the step that every other step needs: brackets, housings, motor 
 
 1. **Load.** A person clamps blanks on a pallet beside the machine, about 15 at a time ([how](#pallets-bars-and-clamps)), and pushes the pallet in through the hatch. Three pallets wait in the store.
 2. **Pull in.** An arm pulls a pallet onto the table. Two shafts with cams press it up against hard steel lips.
-3. **Mill.** A spindle with up to 1.4 kW at the cutter takes its cutters from a disc with 16 places. A switch measures the length of each cutter.
+3. **Mill.** A spindle with up to 1.4 kW at the cutter takes its cutters from a disc with 16 places. A switch measures the length of each cutter. A touch probe finds each blank before anything cuts.
 4. **Turn over.** A person turns the blanks for the next side.
 
 Each pallet holds only one metal, because chips of steel and aluminium must not mix.
@@ -38,18 +38,18 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 1,890 of 2,712 milled or drilled pieces, 70 %. 614 are too big for it, 106 find no safe place for a clamp, 102 fail for another reason |
-| How long does it take for one line? | 11.9 days, day and night. 220 hours of that are cutting |
-| Does anything collide? | No, in 2,648 moves with every cutter and the largest blanks |
-| Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,693 drilling programs with 32,196 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,544 holes stay for a person, and each program names them |
+| How many parts can it make? | 1,706 of 2,661 milled or drilled pieces, 64 %. 603 are too big for it, and 352 leave it for another reason ([list](data/elsewhere.csv) with a machine for each) |
+| How long does it take for one line? | 11.6 days, day and night. 188 hours of that are cutting |
+| Does anything collide? | No, in 2,968 moves with every cutter and the largest blanks, and in none of the 424 pallets with their real blanks: 750,588 positions, also with each blank 0.9 mm beside its place |
+| Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,696 drilling programs with 32,222 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,545 holes stay for a person, and each program names them |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
-| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,679 clamps has its place |
-| What does it cost? | About US$12,500 with freight and 20 % reserve |
-| What does it save? | About US$17,600 for the first line: one used mill (US$10,400) and pay (US$7,200) |
-| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.5 |
+| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,248 clamps has its place |
+| What does it cost? | About US$12,900 with freight and 20 % reserve |
+| What does it save? | About US$11,200 for the first line: one used mill (US$10,400) and pay (US$800) |
+| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 28.3 days at the latest, with three used mills after 28.5 |
 
-**It does not replace the people.** They still clamp and turn 3,936 sides of 1,775 blanks, about 158 hours for one line, and change cutters, about 13 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
+**It does not replace the people.** They still clamp and turn 4,021 sides of 1,706 blanks, about 162 hours for one line, and change cutters, about 14 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **It makes the parts of a line dearer, not cheaper.** The limit of US$150,000 leaves out workshop and pay, and those are the two places where this cell saves. In the first line it also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
@@ -72,19 +72,20 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 3,936 sides of 1,775 pieces on 407 pallets, with 1,249 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into nine fillings of the disc, and people come 73 times to change cutters |
+| Does every blank find a place? | Yes, 4,021 sides of 1,706 pieces on 424 pallets, with 1,327 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into ten fillings of the disc, and people come 70 times to change cutters |
 | Does a tool leave its clip straight? | Yes. The disc turns with the spindle for the first 24 mm, and clip and holder stand 0.7 mm in each other at most: so far each lip gives way. If the disc or the axis hangs, the unit stops with the holder 0.65 mm beside its clip, and a person looks at the clip. We make the clips ourselves, and trial P34 bends one 2,000 times |
+| What if a blank lies askew? | The probe touches it from three sides and from above, and the program moves with it. Up to 0.9 mm beside its place is allowed. More, or a silent probe, stops the mill and a person looks. Trial P35 measures how exact that is |
 | Does the spindle pass every neighbour? | Yes. Its nose is 80 mm wide and hangs low over a thin blank, so a higher one beside it needs room. One table says how low nose, nut and nozzle come in each program, and the plan, the control program and a check read it |
-| What did not fit? | 303 pieces, beside the 613 that are too big. For 98 no clamp finds a place, 69 would need more metal along two axes, 45 are too thin to be turned over, 23 are too high for their cutter, and in 23 metal stays behind. They go to a used mill |
+| What did not fit? | 352 pieces, beside the 603 that are too big. For 127 no clamp finds a place, 66 would need more metal along two axes, 47 are too thin to be turned over, in 24 metal stays behind, 23 are too high for their cutter, no cutter reaches 19, and 46 have a rarer reason. They go to another machine by name |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |
 | What does a full pallet weigh? | 8 kg empty, 14 kg for half of them, 20 kg at most. The plan stops there |
 | Who lifts that? | Nobody. The hatch is only 0.3 m above the floor, where 7 to 10 kg at arm's length is the guide. A small lifting table stands at the hatch and the pallet slides onto it. The heaviest blank weighs 8.8 kg |
 | What do six pallets cost? | About US$880 before freight and reserve: pallets US$276, 32 bars with all clamps US$256, boards and keys US$75, lifting table US$280. The old guess was US$647 without a table |
 
-The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save 53 hours, about US$2,400 for a line, but we do not count it before trial P31 has measured it.
+The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save about 50 hours for a line, but we do not count it before trial P31 has measured it.
 
-Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. 24 pallets with high blanks need an empty place above them in the store.
+Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. 42 pallets with high blanks need an empty place above them in the store.
 
 ## What still comes from outside
 
