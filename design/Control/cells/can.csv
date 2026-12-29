@@ -1,5 +1,5 @@
-cell,device,node,task,top_rps,most_A,up_s,down_s,why
-Lathe,Work motor,1,place,220,40,,,"node: channel of M1 in channels.csv. top_rps: 10 % above the speed of axis C in axes.csv. most_A: fan_drive_A of design/Motors/inputs/fast.csv, to be set lower when the motor has been measured"
-Lathe,Spindle motor,2,speed,330,70,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the wheel brake resistor is chosen for 180 J in 2 s. up_s: assumption"
-Mill,Spindle motor,1,speed,460,70,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the spindle brake resistor is chosen for 505 J in 2 s. up_s: assumption"
-Mill,Suction motor,2,speed,220,40,5,8,"most_A: fan_drive_A of design/Motors/inputs/fast.csv. down_s: no brake resistor is on the list for it, so the air has to slow the wheel. Both times are assumptions"
+cell,device,node,task,top_rps,most_A,supply_A,up_s,down_s,why
+Lathe,Work motor,1,place,220,40,9,,,"node: channel of M1 in channels.csv. top_rps: 10 % above the speed of axis C in axes.csv. most_A: fan_drive_A of design/Motors/inputs/fast.csv, to be set lower when the motor has been measured. supply_A: it shares 1000 W with the axes and the wheel. Turning aluminium takes 72 N at 250 m/min, 300 W, and 370 W with belt and motor"
+Lathe,Spindle motor,2,speed,330,70,5.5,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the wheel brake resistor is chosen for 180 J in 2 s. up_s: assumption. supply_A: grinding takes 60 J/mm3 of design/Lathe/inputs/process.csv, about 110 W with a dull wheel"
+Mill,Spindle motor,1,speed,460,70,29,4,2,"most_A: drive_A of design/Motors/inputs/fast.csv. down_s: the spindle brake resistor is chosen for 505 J in 2 s. up_s: assumption. supply_A: 1400 W of the 1500 W of its own supply"
+Mill,Suction motor,2,speed,220,40,9.5,5,8,"most_A: fan_drive_A of design/Motors/inputs/fast.csv. down_s: no brake resistor is on the list for it, so the air has to slow the wheel. Both times are assumptions. supply_A: 456 W, and with the loss of the drive 480 W of the 500 W of its own supply"

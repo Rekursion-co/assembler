@@ -204,7 +204,7 @@ def is_strip(d):
     """A block of terminals in a cabinet. An axis has the same letter, but the motor and the switch of X have a space in their names."""
     if ' ' in d:
         return False
-    return d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '0123' and not d.startswith('FB')  # fmt: skip
+    return d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '01234' and not d.startswith('FB')  # fmt: skip
 
 
 def terminals(plan, wires):
@@ -227,7 +227,7 @@ number = lambda t: int(t) if t.isdigit() else 999
 
 def strip_name(d):
     if d.startswith('F'):
-        return {'F1': 'fuses of 24 V that stays on', 'F2': 'fuses of 24 V that a stop cuts', 'F3': 'fuses of 48 V', 'F0': 'fuses of G0'}[d]  # fmt: skip
+        return {'F1': 'fuses of 24 V that stays on', 'F2': 'fuses of 24 V that a stop cuts', 'F3': 'fuses of 48 V', 'F0': 'fuses of G0', 'F4': 'fuse of 230 V, live with the stop pressed'}[d]  # fmt: skip
     base = d[:-1] if d.endswith('C') else d
     return {'X0': 'zero of 24 V', 'X1': 'signals from the field', 'X12': '12 V', 'X12Z': 'zero of 12 V', 'XAGND': 'zero of the analog outputs', 'XB': 'wire B of the bus, because the input board has one terminal for it'}.get(base) or '24 V, group ' + base[1:] if not base.startswith('X48') else '48 V behind the heater relay'  # fmt: skip
 
@@ -329,7 +329,7 @@ def layout(B):
             place = big if t['stands_in'] == big else next(n for n in B['shelves'] if n.startswith(c + ':'))
             name = f"{c} {t['strip']}:{t['terminal']}" if place == big else f"{t['strip']}:{t['terminal']}"
             seen[place].append(
-                (name, 'fuse terminal' if t['strip'].startswith('F') and t['terminal'].isdigit() else 'terminal')
+                (name, 'terminal' if not (t['strip'].startswith('F') and t['terminal'].isdigit()) else 'fuse terminal 230 V' if t['strip'] == 'F4' else 'fuse terminal')  # fmt: skip
             )
     for t in range(B['safe']['strip']):
         seen[big].append((f'XA:{t + 1}', 'terminal'))

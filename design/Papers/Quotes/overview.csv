@@ -2,7 +2,7 @@ pack,lines,expected_USD,of_it_guessed_USD,first_ten
 Workshop machines,21,80825,0,"First used mill, 1,050 mm ta; Second used mill, smaller; Third used mill, smaller; Used lathe; Moving and setting up the ma; Connecting them, coolant, ai; Tool holders BT40 with colle; Vices, 6 inch precision; Surface plate, height gauge,; Used band saw"
 Drives and motion,290,32788,0,42CME08-BZ; Closed guard round the line; Actuonix L12-30-50-12-I; 42CME06; Actuonix L12-30-210-12-I; JKK60-5-C-400-A1-F5; 8 x 10 ball screw to drawing; Actuonix L12-30-100-12-I; DDR-60G-12; JKK60-5-C-300-A1-F5
 Metal and stock,119,29523,3,aluminium cut to size; aluminium bar; S275JR; frame: SHS 100x100x9; aluminium bar; frame: flat 40x20; frame: RHS 100x50x6; frame: sheet 2; POM-C natural; frame: sheet 5
-Other bought parts,295,18943,141,CL57E-4A; 775-5381; 24 V vacuum pump 3-6 L/min; NDR-480-48; NDR-480-24; D2MQ-1; RS 194-6347; toughened epoxy; ITS-LS2924B-D-24VDC; 43-790
-Sensors and cameras,54,14907,0,"HG-C1030-P; IMX335-USB; ILD1220-10; CS-5MB; PSE541-M5; fanless N100, 2 x i226-V; CS-5M; E2S-W15 1M; ILD1220-50; FX293X-100A-0050-L"
-Control and power,87,12700,0,"26244; 25821; EX-19B-PN; Modbus RTU Relay (D); EMC filter 50 A; 26211; brake chopper 48 V, 100 W re; SC1176; power cable 4 x 0.75 mm2; SZ2032"
+Other bought parts,296,18949,141,CL57E-4A; 775-5381; 24 V vacuum pump 3-6 L/min; NDR-480-48; NDR-480-24; D2MQ-1; RS 194-6347; toughened epoxy; ITS-LS2924B-D-24VDC; 43-790
+Sensors and cameras,55,15079,0,"HG-C1030-P; IMX335-USB; ILD1220-10; CS-5MB; PSE541-M5; fanless N100, 2 x i226-V; CS-5M; E2S-W15 1M; ILD1220-50; FX293X-100A-0050-L"
+Control and power,88,12724,0,"26244; 25821; EX-19B-PN; Modbus RTU Relay (D); EMC filter 50 A; 26211; brake chopper 48 V, 100 W re; SC1176; power cable 4 x 0.75 mm2; SZ2032"
 Contract work,5,3554,1102,"Wire cutting of the parts th; Clear anodising; Paint and oil for the steel; Circuit boards; Bench and Winding stations, "

@@ -7,16 +7,16 @@ G5,PE,PEC,G5,1.5,5.2,33,terminal of the device
 U1,housing,PE,1,2.5,0.5,38,terminal of the device
 U2,housing,PE,2,2.5,0.5,108,terminal of the device
 U3,housing,PE,3,2.5,0.5,168,terminal of the device
-cell frame,M6,PE,4,6,1.6,374,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,5,6,2.9,375,"ring lug M6 and toothed washer, paint taken off"
-Cabinet door,lug,PE,6,6,1.1,376,"ring lug M6 and toothed washer, paint taken off"
-Cabinet foot,lug,PE,7,6,1.1,377,"ring lug M6 and toothed washer, paint taken off"
-Chip bin,lug,PE,8,6,1.2,378,"ring lug M6 and toothed washer, paint taken off"
-Housing front,lug,PE,9,6,1.7,379,"ring lug M6 and toothed washer, paint taken off"
-Housing left,lug,PE,10,6,0.7,380,"ring lug M6 and toothed washer, paint taken off"
-Housing right,lug,PE,11,6,1.9,381,"ring lug M6 and toothed washer, paint taken off"
-Housing roof,lug,PE,12,6,1.7,382,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 2,PE,main,10,5.2,383,terminal of the device
+cell frame,M6,PE,4,6,1.6,372,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,5,6,2.9,373,"ring lug M6 and toothed washer, paint taken off"
+Cabinet door,lug,PE,6,6,1.1,374,"ring lug M6 and toothed washer, paint taken off"
+Cabinet foot,lug,PE,7,6,1.1,375,"ring lug M6 and toothed washer, paint taken off"
+Chip bin,lug,PE,8,6,1.2,376,"ring lug M6 and toothed washer, paint taken off"
+Housing front,lug,PE,9,6,1.7,377,"ring lug M6 and toothed washer, paint taken off"
+Housing left,lug,PE,10,6,0.7,378,"ring lug M6 and toothed washer, paint taken off"
+Housing right,lug,PE,11,6,1.9,379,"ring lug M6 and toothed washer, paint taken off"
+Housing roof,lug,PE,12,6,1.7,380,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 2,PE,main,10,5.2,381,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

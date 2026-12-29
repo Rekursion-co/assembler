@@ -8,9 +8,10 @@ D2-F3,48 V 480 W,D2,"13 step motors, 384 W",522,2.27,2,C10,behind both,L1,R3,L3
 D2-F4,48 V 480 W,D2,"22 step motors, 381 W",522,2.27,2,C10,behind both,L1,R3,L3
 D1-S1,230 V servo drives,D1,"2 servo motors, 207 W",259,1.13,7,C16,behind both,L3,R5,
 D2-S1,230 V servo drives,D2,"1 servo motors, 267 W",334,1.45,3.5,C16,behind both,L3,R6,
-P-L1,24 V 480 W,power,"electronics of 9 rails and the battery unit, 17.1 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
-P-L2,24 V 480 W,power,"electronics of 15 rails, 20.8 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
-P-L3,24 V 480 W,power,"electronics of 11 rails and the own drives in 2 cabinets, 13.7 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
+P-L1,24 V 480 W,power,"electronics of 11 rails and the battery unit, 17.4 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
+P-L2,24 V 480 W,power,"electronics of 15 rails, 20.9 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
+P-L3,24 V 480 W,power,"electronics of 9 rails and the own drives in 2 cabinets, 13.6 A",522,2.27,2,C10,"none, stays on in a stop",L1,R1,
+P-C1,230 V controller,power,temperature controller of the oven N09,6,0.03,0.25,C2,"none, stays on in a stop",L1,R1,
 P-S1,24 V 480 W,power,"switched loads of 6 rails and 2 brake boards, 15.8 A",522,2.27,2,C10,behind both,L3,R4,L1
 P-S2,24 V 480 W,power,"switched loads of 17 rails and 1 brake boards, 16.6 A",522,2.27,2,C10,behind both,L3,R4,L1
 P-S3,24 V 480 W,power,"switched loads of 8 rails and 2 brake boards, 15.9 A",522,2.27,2,C10,behind both,L3,R4,L1

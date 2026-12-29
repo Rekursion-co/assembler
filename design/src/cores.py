@@ -19,6 +19,7 @@ FIXED = {
     '5V': 'brown',
     ZERO: 'blue',
     'X:N': 'blue',
+    'P-C1:N': 'blue',
     'X:PE': 'green-yellow',
 }  # IEC 60947-5-2: brown plus, blue zero, black signal
 NAME = dict(
@@ -175,8 +176,8 @@ def tint(a, b):
     """Colour of a single wire on the rail, IEC 60204-1: blue for 24 V, white-blue for its zero, black for 48 V and 230 V."""
     if 'PE' in a + b:
         return 'green-yellow'
-    if any(k in a + b for k in ('X48', 'P-O1', 'HR:', ':1', ':2', ':3', ':4', ':5', ':6')) and re.search(
-        r'X48|P-O1|load|HK\d:[1-6]$', a + '|' + b
+    if any(k in a + b for k in ('X48', 'P-O1', 'P-C1:L', 'HR:', ':1', ':2', ':3', ':4', ':5', ':6')) and re.search(
+        r'X48|P-O1|P-C1:L|load|HK\d:[1-6]$', a + '|' + b
     ):
         return 'black'
     return 'white-blue' if ZERO in (a, b) else 'white' if a.endswith(':A') else 'brown' if a.endswith(':B') else 'blue'
@@ -202,7 +203,13 @@ def rail(types, wires, off, extra):
     for i, t in enumerate(types):
         if t in ('FEED2', 'BUS'):
             continue
-        L += [(PLUS, f'M{i}:+', 'supply of the module'), (ZERO, f'M{i}:-', 'supply of the module')]
+        if (
+            t == 'TC1 230 V'
+        ):  # from both of its terminals an own wire to an own circuit: its zero belongs to another residual device than that of the fan
+            use = 'supply of the controller, 230 V, live with the stop pressed'
+            L += [('P-C1:L', f'M{i}:L', use), ('P-C1:N', f'M{i}:N', use)]
+        else:
+            L += [(PLUS, f'M{i}:+', 'supply of the module'), (ZERO, f'M{i}:-', 'supply of the module')]
         if t != 'NET8':
             L += [(f'{last}:{k}', f'M{i}:{k}', 'RS485, twisted pair from module to module') for k in 'AB']
             last = f'M{i}'

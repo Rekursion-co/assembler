@@ -2,13 +2,13 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-152 devices, 697 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+152 devices, 700 wires, 19 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 0.58 | 0.41 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.44 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.83 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
@@ -16,6 +16,10 @@
 | FB50 | fibre laser. The program and a resistor hold it at 300 W of light | L3 | 12.2 | 4.57 | C16 | R5 | 2.5 mm², 6.2 m | K13 and K14 in series, then a lockable isolator |
 
 In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
+
+`python evals/cellsupply.py --list` shows what hangs on each supply, and the check without `--list` whether each part gets the voltage that it takes.
+
+**230 V that a stop leaves on.** The temperature controllers M5 and M6 take 100 to 240 V AC and not 24 V. They go on showing the temperature while a stop holds the heaters off. Their 230 V comes from FB11, over a glass fuse of 1 A in the cells cabinet (F4) and a cable of its own, apart from the wires of 24 V. Three places need the label "live with the stop pressed": F4 and both controllers. Each controller has a cover over its terminals. All of it goes dark with the main switch and with FB10.
 
 ## Cabinet
 

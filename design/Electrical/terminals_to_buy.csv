@@ -13,7 +13,8 @@ LC3,5,any,"4-channel load cell transmitter, RS485","RS485 load cell transmitter,
 NET8,6,any,"unmanaged 8 port switch, 24 V",Ethernet,machine rails
 RL16,3,Waveshare,Modbus RTU Relay 16CH,"RS485 module, 16 relay contacts",machine rails
 RL8,28,Waveshare,Modbus RTU Relay (D),"RS485 module, 8 relay contacts of 10 A and 8 inputs",machine rails
-TC1,3,any,"temperature controller 48x48, RS485","temperature controller with its own limit, two sensors",machine rails
+TC1,2,any,"temperature controller 48x48, 24 V, RS485","temperature controller with its own limit, two sensors, for 24 V DC",machine rails
+TC1 230 V,1,any,"temperature controller 48x48, RS485","temperature controller with its own limit, two sensors, for 230 V AC",machine rails
 Vacuum check valve,11,SMC,AKH06-00,"Check valve, 6 mm tube, usable to -100 kPa",machine rails
 Vacuum level sensor,11,SMC,PSE541-M5,Compact vacuum sensor head,machine rails
 Vacuum pump,16,Boden,24 V vacuum pump 3-6 L/min,"Diaphragm pump, 24 V, 3 to 6 L/min",machine rails
@@ -63,6 +64,8 @@ Drive fuse 48 V 16 A,9,any,DC breaker 16 A,one for each motor group,cabinets D1 
 24 V supply 480 W,7,Mean Well,NDR-480-24,"electronics and switched loads apart, see circuits.csv",power cabinet
 48 V supply 1000 W,1,Mean Well,RSP-1000-48,heaters,power cabinet
 "Supply breaker C10, 1 pole + N",18,any,MCB C10 1P+N,one before each supply and one for the oven fan,power cabinet
+"Breaker C2, 1 pole + N",1,any,MCB C2 1P+N,"the temperature controller of the oven, 230 V that a stop leaves on",power cabinet
+Cover for the terminals of a controller,1,RS PRO,124-1083,"over the terminals of each controller that takes 230 V, with a label: live with the stop pressed",machine rails
 "Servo breaker C16, 1 pole + N",2,any,MCB C16 1P+N,the few 230 V servos,power cabinet
 "Main breaker C50, 3 pole + N",1,any,MCB C50 3P+N,"main breaker, behind the main switch",power cabinet
 "Main switch, lockable, 63 A 3 pole + N",1,any,isolator 63 A,one place to lock everything off,power cabinet
@@ -70,7 +73,7 @@ Mains filter 3 phase 50 A,1,any,EMC filter 50 A,,power cabinet
 "Residual current breaker, type A, 30 mA",6,Chint or equal,RCD 40 A 2P type A 30 mA,"for at most five supplies each, behind the contactors",power cabinet
 Main contactor,2,Schneider,LC1D25BD,"in series before everything that a stop switches off: 48 V, heaters, servos and the switched 24 V supplies. Mirror contacts are read back",power cabinet
 "Fuse block for 12 blade fuses, with lamps and zero bar",13,Jaycar,SZ2032,"130 cables start here, see Electrical/Cabinets/terminals.csv. Each supply has blocks of its own",power cabinet
-Blade fuses ATO,196,any,blade fuse ATO,"120 x 1 A, 24 x 2 A, 24 x 3 A, 8 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
+Blade fuses ATO,197,any,blade fuse ATO,"119 x 1 A, 26 x 2 A, 24 x 3 A, 8 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
 "Heater breaker, DC",2,any,DC breaker 16 A,"where the 48 V heater cables start, 16 A and 6 A",power cabinet
 "Temperature limit relay, third one",1,Omron,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,machine rails
 Thermocouple type K with ring,9,any,"thermocouple K, ring M4, 2 m",two for the controller of each heater and one for its limit relay. Their leads reach the rail uncut,at the heaters
@@ -95,7 +98,7 @@ signal cable 5 x 0.25 mm2,61,any,signal cable 5 x 0.25 mm2,"metres, 10 % spare, 
 signal cable 6 x 0.25 mm2,5,any,signal cable 6 x 0.25 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
 signal cable 8 x 0.25 mm2,8,any,signal cable 8 x 0.25 mm2,"metres, 10 % spare, 6 runs",machines and cable trays
 Feed cable 5 x 10 mm2 from the building,15,any,mains cable 5 x 10 mm2,metres. The electrician decides by the way to the board,to the power cabinet
-Mains cable 3 x 1.5 mm2,69,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","power cabinet to D1 and D2, and to the oven fan"
+Mains cable 3 x 1.5 mm2,77,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","power cabinet to D1 and D2, to the oven fan and to the controller of the oven"
 Wire 6 mm2 for the cabinets,50,any,single wire 6 mm2,"metres, for 4 and 6 mm2, colours in Electrical/Cabinets",cabinets
 Wire 2.5 mm2 for the cabinets,200,any,single wire 2.5 mm2,"metres, colours in Electrical/Cabinets",cabinets
 Wire 1 mm2 for the cabinets,200,any,single wire 1 mm2,"metres, colours in Electrical/Cabinets",cabinets

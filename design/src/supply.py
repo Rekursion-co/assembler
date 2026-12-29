@@ -41,6 +41,8 @@ HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where bo
     ('H-Polymer', 'Heated chuck strips', 147.0, 48, 100, 130),
     ('H-Polymer', 'heater', 50.0, 24, 260, 290),
 )
+MAINS = ('N09',)  # rails whose temperature controllers take 230 V. All others take 24 V: their rails have no 230 V
+OVEN_W, OVEN_LEAK = 6, 0.25  # W and mA of such a controller: 6 VA by its data sheet, the leakage is an assumption
 CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut
     ('Battery unit', 'the four feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
@@ -67,6 +69,11 @@ def groups(drives):
         out[name] = n
         load += w
     return out
+
+
+def module(rail, kind):
+    """Which type of a module this rail takes: (name of the table T in electrical.py)."""
+    return kind + ' 230 V' if kind == 'TC1' and rail in MAINS else kind
 
 
 def share(loads, most):
@@ -186,6 +193,10 @@ def plan(motors, rails, area):
             'C10',
             False,
         )
+    # the controller of the oven shows the temperature also while a stop holds the heater off
+    circuit(
+        'P-C1', '230 V controller', 'power', 'temperature controller of the oven N09', OVEN_W, OVEN_LEAK, 'C2', False
+    )
     for i in range(max(switched)):
         n = sum(k == i + 1 for k in switched)
         circuit(
@@ -323,6 +334,22 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             power,
         ),
         (
+            'Breaker C2, 1 pole + N',
+            sum(c['breaker'] == 'C2' for c in circuits),
+            'any',
+            'MCB C2 1P+N',
+            'the temperature controller of the oven, 230 V that a stop leaves on',
+            power,
+        ),
+        (
+            'Cover for the terminals of a controller',
+            len(MAINS),
+            'RS PRO',
+            '124-1083',
+            'over the terminals of each controller that takes 230 V, with a label: live with the stop pressed',
+            'machine rails',
+        ),
+        (
             'Servo breaker C16, 1 pole + N',
             sum(c['breaker'] == 'C16' for c in circuits),
             'any',
@@ -449,14 +476,14 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             math.ceil(
                 (
                     sum(c['cabinet'] != 'power' for c in circuits) * 5
-                    + next(float(r['supply_m']) for r in rails if r['rail'] == 'N09')
+                    + 2 * next(float(r['supply_m']) for r in rails if r['rail'] == 'N09')
                 )
                 * SPARE
             ),
             'any',
             'mains cable 3 x 1.5 mm2',
             metre,
-            'power cabinet to D1 and D2, and to the oven fan',
+            'power cabinet to D1 and D2, to the oven fan and to the controller of the oven',
         ),
         (
             'Wire 6 mm2 for the cabinets',

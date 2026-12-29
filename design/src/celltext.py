@@ -98,6 +98,11 @@ def moving(cell, line):
                 line(cell, 'plug and socket, 3 wires 40 A', 1, note=r['cable'])
 
 
+def hot_feed(p):
+    """Breaker in front of the fuse of the temperature controllers."""
+    return next(w['from_device'] for w in p.numbered if w['to_device'] == 'F4')
+
+
 def buying(B):
     """Everything that the electric design adds to the lists of the cells. usd is the sum of the line."""
     P, L, all_ = B['prices'], [], B['set'].together
@@ -122,6 +127,8 @@ def buying(B):
         c = p.cell.name
         for item, k in sorted(C.Counter(d['item'] for d in p.cell.devices if d['added'] == 'yes' and d['usd'] != '').items()):  # fmt: skip
             line(c, item, k)
+        if hot := sum(d['item'] == 'TC1' for d in p.cell.devices):
+            line(c, 'terminal cover 48 x 48', hot, note='over the terminals of 230 V of the temperature controllers')
         k = sum('speed, 0 to 5 V' in d['signal'] for d in p.cell.devices)
         if k:
             line(c, 'small drive resistor 249 ohm', k, note='turns the 0 to 20 mA of the module into 0 to 5 V')
@@ -135,8 +142,9 @@ def buying(B):
     line(all_, 'residual current breaker', 1, note='R0 of the supply G0')
     line(all_, 'breaker 1P+N', len(balance(B)) + len(B['plans']), note='one for each circuit and one in front of each cell')  # fmt: skip
     items = [i for s in B['shelves'].values() for i in s.items]
-    for k in ('terminal', 'fuse terminal'):
-        line(all_, k, sum(i['kind'] == k for i in items))
+    for k in ('terminal', 'fuse terminal', 'fuse terminal 230 V'):
+        if n := sum(i['kind'] == k for i in items):
+            line(all_, k, n)
     line(all_, 'earth bar 24 screws', 2)
     line(all_, 'single wires and ends', 1)
     cables(all_, B['common'].numbered)
@@ -219,6 +227,9 @@ def cell(B, p, n):
     T += ['## Feed', '']
     T += table([(r['circuit'], r['what'], r['phase'], r['full_A'], r['load_A'], r['breaker'], r['residual_device'], f"{r['cable_mm2']} mm², {r['length_m']} m", r['contactors']) for r in p.circuits], ('circuit', 'what', 'phase', 'A at its limit', 'A at usual work', 'breaker', 'residual device', 'cable', 'contactors'))  # fmt: skip
     T += ['', f'In front of them stands {p.main[0]}, {p.main[1]}. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.', '']  # fmt: skip
+    T += ['`python evals/cellsupply.py --list` shows what hangs on each supply, and the check without `--list` whether each part gets the voltage that it takes.', '']  # fmt: skip
+    if hot := [d['name'] for d in p.cell.devices if d['item'] == 'TC1']:
+        T += [f'**230 V that a stop leaves on.** The temperature controllers {" and ".join(hot)} take 100 to 240 V AC and not 24 V. They go on showing the temperature while a stop holds the heaters off. Their 230 V comes from {hot_feed(p)}, over a glass fuse of 1 A in the cells cabinet (F4) and a cable of its own, apart from the wires of 24 V. Three places need the label "live with the stop pressed": F4 and both controllers. Each controller has a cover over its terminals. All of it goes dark with the main switch and with {p.main[0]}.', '']  # fmt: skip
     T += ['## Cabinet', '', f"{own.split(': ')[1]}: {heat['loss_W']} W of heat, {heat['inside_C']} °C inside at 30 °C in the room with {heat['fans']} fan(s). Limit {heat['limit_C']} °C.", '']  # fmt: skip
     if away:
         T += [f'These found no room there and stand in the cells cabinet: {", ".join(away)}.', '']
@@ -383,6 +394,22 @@ def settings(B):
         if not rows:
             continue
         T += [f'## {c or "For all cells"}', '', *table([(a, b, i, f'{v} {u}'.strip(), m) for a, b, i, v, u, m in rows], ('name', 'block', 'connected to', 'value', 'what it means')), '']  # fmt: skip
+    for p in B['plans']:
+        if hot := [d['name'] for d in p.cell.devices if d['item'] == 'TC1']:
+            T += [
+                '## What stays live with the stop pressed',
+                '',
+                f'230 V in the {p.cell.name.lower()} cell, for its temperature controllers. Three places need the label "live with the stop pressed":',
+                '',
+                f'1. The fuse F4 in the {S.cabinet}, behind the breaker {hot_feed(p)}.',
+                *(
+                    f'{i}. The controller {d}, in the own cabinet of that cell, with a cover over its terminals.'
+                    for i, d in enumerate(hot, 2)
+                ),
+                '',
+                f'Before somebody opens a cover: main switch off, padlock on, measure. {p.main[0]} takes this cell away alone. The heaters themselves go off in a stop, by their contactors.',
+                '',
+            ]
     T += [
         '## To ask the maker before ordering',
         '',
