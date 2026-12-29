@@ -37,7 +37,7 @@ All places are measured in mm from the lowest corner of the part, as it is drawn
 
 - Limits that matter stand on the sheets in the lines T1, T2 and so on, each with its reason. All other sizes follow the general tolerance at the foot of the sheet.
 - The lines P1, P2 and so on are rows of equal pieces. The sections show the first of them.
-- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../inputs/cell_makers.csv).
+- Who makes a part in the first line follows from its size, its folds and its fits, and from the limits of the machines in [cell_makers.csv](../../../inputs/cell_makers.csv).
 - A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.
 
 ## Still open
