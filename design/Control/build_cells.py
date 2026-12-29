@@ -589,7 +589,7 @@ def work(t, units):
         secs, thick = {q['name']: q for q in disc.load()[0]}, thicker()
         deep = {q['program']: (float(q['y']), float(q['x'])) for q in rd(p / 'work.csv')}  # as it lies, and turned
         return [
-            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], job=secs[r['pallet']]['job'], cutters=secs[r['pallet']]['cutters'], order=secs[r['pallet']]['order'], filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':

@@ -711,9 +711,10 @@ class World:
     def setter(s):
         """No holder is as long as the table says: a person sets it by hand, on half a millimetre."""
         n, c = f'{s.name}/Z', s.stands()
-        if not s.last(n)[0].startswith('touches it') or 'broken' in s.gone or c not in s.q['values']['setter_Z']:
+        at = s.q['values']['setter_Z'].get(jobs.disc.kind(c) if c else '')
+        if not s.last(n)[0].startswith('touches it') or 'broken' in s.gone or at is None:
             return False
-        return s.z(n) < s.q['values']['setter_Z'][c] + s.longer.get(c, by_hand(c))
+        return s.z(n) < at + s.longer.get(c, by_hand(c))
 
     # --- contact with parts ---
     def last(s, n):

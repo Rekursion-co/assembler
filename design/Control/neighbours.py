@@ -5,7 +5,8 @@ a high one can be cut only while all of this stays above the high one (finding F
 packs the pallets, jobs.py before a spindle turns, and pallets.py that looks at the finished plan with the real milling programs.
 
 All heights are mm over the board on which the blanks stand, all places are in the frame of the pallet or of the bed: x to the right, y away from the door.
-A body is (name, 'round' or 'box', x0, y0, x1, y1, low): beside the middle of the spindle, and low above the tip of the cutter. A round one has x1 as its radius.
+A body is (name, 'round', 'cone' or 'box', x0, y0, x1, y1, low): beside the middle of the spindle, and low above the tip of the cutter. A round one has x1 as its radius,
+and so has a cone, which begins with its point at low and has 90 degrees.
 A level is [low, x0, y0, x1, y1]: so low comes the tip while the middle of the spindle is within this rectangle.
 """
 
@@ -39,8 +40,7 @@ def laid(q, to):
 def cutter(long, reach, r, shank, point, holder, heads):
     """Everything that moves with this cutter, over its tip. long: from the nose to the tip. point: a cone of 90 degrees and no cylinder.
     heads: the bodies of the spindle over its nose, see design/Mill/src/space.py."""
-    steps = [(k + 1.0, float(k)) for k in range(math.ceil(r))] if point else [(r, 0.0)]
-    out = [('cutter', 'round', 0.0, 0.0, wide, wide, low) for wide, low in steps]
+    out = [('cutter', 'cone' if point else 'round', 0.0, 0.0, r, r, 0.0)]
     out.append(('nut of the holder', 'round', 0.0, 0.0, 14.8, 14.8, long - holder))
     if reach < long - holder:
         out.append(('shank', 'round', 0.0, 0.0, shank, shank, reach))
@@ -50,11 +50,11 @@ def cutter(long, reach, r, shank, point, holder, heads):
 def apart(q, body, box):
     """mm between a body that moves along this level and a box (x0, y0, x1, y1), seen from above. 0: they overlap."""
     _, shape, x0, y0, x1, y1, _ = body
-    if shape == 'round':
+    if shape != 'box':
         x0 = y0 = x1 = y1 = 0.0
     dx = max(box[0] - q[3] - x1, q[1] + x0 - box[2], 0.0)
     dy = max(box[1] - q[4] - y1, q[2] + y0 - box[3], 0.0)
-    return max(math.hypot(dx, dy) - (body[4] if shape == 'round' else 0.0), 0.0)
+    return max(math.hypot(dx, dy) - (body[4] if shape != 'box' else 0.0), 0.0)
 
 
 def meets(L, under, bodies, others, beside, above):
@@ -65,7 +65,13 @@ def meets(L, under, bodies, others, beside, above):
         for q in L:
             for b in bodies:
                 deep = top + above - (under + q[0] + b[6])
-                if deep > 1e-6 and apart(q, b, (x0, y0, x1, y1)) < beside - 1e-6:
+                if deep <= 1e-6:
+                    continue
+                far = apart(q, b[:4] + (0.0, 0.0, b[6]) if b[1] == 'cone' else b, (x0, y0, x1, y1))
+                if b[1] == 'cone':  # so far out it is higher by the same amount, and beyond its radius there is nothing
+                    deep -= max(far - beside, 0.0)
+                    far -= b[4]
+                if deep > 1e-6 and far < beside - 1e-6:
                     out[b[0], name] = max(out.get((b[0], name), 0.0), deep)
     return [(a, b, round(d, 1)) for (a, b), d in out.items()]
 
@@ -75,8 +81,11 @@ def shadow(L, under, bodies, top, beside, above):
     out = []
     for q in L:
         for _, shape, x0, y0, x1, y1, low in bodies:
-            if under + q[0] + low < top + above - 1e-6:
-                if shape == 'round':
+            deep = top + above - (under + q[0] + low)
+            if deep > 1e-6:
+                if shape == 'cone':
+                    x1 = y1 = min(x1, deep)
+                if shape != 'box':
                     x0, y0 = -x1, -y1
                 out.append((q[1] + x0 - beside, q[2] + y0 - beside, q[3] + x1 + beside, q[4] + y1 + beside))
     keep = []

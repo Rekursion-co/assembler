@@ -14,10 +14,65 @@ import collections as C, csv, io, math, pathlib, sys
 FULL = 16  # places
 JOB = 3  # pallets that a person brings at once
 PROBE = 'P'
+SIZED = (
+    'R',
+    'B',
+)  # reamer and boring head have a size in their name: R5 is the reamer of 5 mm, B28 the boring head set to 28 mm
 OPEN = dict(  # where the hand reaches the disc. The disc turns by hand while a hatch is open, and looks for its home afterwards
     Mill='Open the chip hatch',
     LongMill='The bridge stands at the back now: open the hatch in the back wall',
 )
+
+
+def kind(c):
+    """The name of a cutter in design/Mill/inputs/cutters.csv."""
+    return c[0] if c[0] in SIZED else c
+
+
+def visits(programs):
+    """In which order the cutters work on a pallet: [(name of the cutter, [(program, block), ...]), ...]. programs: for each the blocks as (name, blocks that come before).
+    A cutter comes as late as its first program wants it and stays as long as it finds work, so a pallet needs few changes. One that comes too early would meet metal that another has to take first.
+    """
+    left = {
+        (i, k): (name, {(i, j) for j in after}) for i, L in enumerate(programs) for k, (name, after) in enumerate(L)
+    }
+    out = []
+    while left:
+        ready = {}
+        for key, (name, _) in sorted(left.items()):
+            mine = ready.setdefault(name, [])
+            if not any(j in left and j not in mine for j in left[key][1]):
+                mine.append(key)
+        all_ = {name: sum(n == name for n, _ in left.values()) for name in ready}
+        best = max(ready, key=lambda n: (len(ready[n]) == all_[n], len(ready[n]) / all_[n], [-ord(c) for c in n]))
+        if not ready[best]:
+            raise ValueError('two programs wait for each other')  # cannot be: each one has a first block
+        out.append((best, ready[best]))
+        for key in ready[best]:
+            del left[key]
+    return out
+
+
+def blocks(text):
+    """The blocks of a program as design/Mill/data/room.csv writes them: [(name of the cutter, numbers of those that come before)]."""
+    return [(n, {int(j) for j in after.split(',') if j}) for n, _, after in (q.partition('<') for q in text.split())]
+
+
+def stages(one):
+    """A pallet in parts between which a person sets the boring head to another size. Most have one part. Each is a pallet with its own cutters in the order in which they work."""
+    out, head, seen = [[]], None, set()
+    for c in one.get('order') or one['cutters']:
+        if kind(c) == 'B':
+            if head not in (None, c):
+                out.append([])
+            head = c
+        out[-1].append(c)
+    parts = []
+    for L in out:  # what a cutter works on this pallet counts once
+        own = {c: s for c, s in one.get('secs', {}).items() if c in L and c not in seen}
+        seen |= set(L)
+        parts.append(one | dict(name=one['name'] + (f'/{len(parts) + 1}' if parts else ''), cutters=list(dict.fromkeys(L)), order=L, secs=own))  # fmt: skip
+    return parts
 
 
 def use(one, c, life):
@@ -49,14 +104,19 @@ def fill(pallets, has=None, worn=None, life=20.0, rare=None):
         new = []
         # at the beginning of a job somebody stands there anyway
         if any(c not in at or ends(c, [one]) for c in S) or not i and any(c not in at or ends(c, rest) for c in later):
-            want = list(dict.fromkeys([*S, *one.get('filling', ()), *later, *([PROBE] if 'filling' in one else [])]))[:FULL]  # fmt: skip
+            # a filling does not know the sizes of reamer and boring head, and there is one head
+            rest_ = [c for c in (*one.get('filling', ()), *later) if c not in SIZED and not (kind(c) == 'B' and any(kind(s) == 'B' for s in S))]  # fmt: skip
+            head = next((c for c in rest_ if kind(c) == 'B'), None)
+            rest_ = [c for c in rest_ if kind(c) != 'B' or c == head]
+            want = list(dict.fromkeys([*S, *rest_, *([PROBE] if 'filling' in one else [])]))[:FULL]
             for c in want:
                 fresh = ends(c, rest)
                 if c in at:
                     if fresh:
                         new.append((at.index(c) + 1, c, c, True))
                 else:
-                    k = max((k for k in range(FULL) if at[k] not in want), key=lambda k: (not at[k], -rare.get(at[k], 0), -k))  # fmt: skip
+                    old = [k for k in range(FULL) if kind(c) == 'B' and at[k] and kind(at[k]) == 'B']
+                    k = max(old or (k for k in range(FULL) if at[k] not in want), key=lambda k: (not at[k], -rare.get(at[k], 0), -k))  # fmt: skip
                     new.append((k + 1, at[k], c, fresh))
                     at[k] = c
                 if fresh:
@@ -86,29 +146,38 @@ def table(path):
 
 
 def load():
-    """Pallets in the order of the plan with the seconds of each cutter, and the numbers of the tables."""
-    secs = {}
+    """Pallets in the order of the plan with the order of their cutters and the seconds of each, and the numbers of the tables."""
+    secs, own = {}, {r['program']: blocks(r['blocks']) for r in table(D / 'data/room.csv')}
     for r in table(D / 'data/work.csv'):
         secs[r['program']] = [(c, float(s)) for c, s in (q.split(':') for q in r['cutters'].split())]
     full = {r['disc']: r['cutters'].split() for r in table(D / 'data/fillings.csv')}
     L = []
     for r in table(D / 'data/pallets.csv'):
-        t = C.Counter()
-        for p in r['programs'].split('|'):
-            for c, s in secs[p.partition('@')[0]]:
-                t[c] += s
-        L.append(dict(name=r['pallet'], metal=r['metal'], disc=r['disc'], cutters=r['cutters'].split(), filling=full[r['disc']], tall=int(r['empty_above']), secs=t))  # fmt: skip
+        t, P = C.Counter(), [p.partition('@')[0] for p in r['programs'].split('|')]
+        for p in P:
+            for c, s in secs[p]:
+                names = {n for n, _ in own[p] if kind(n) == c}
+                for n in names:  # two sizes in one program share the seconds
+                    t[n] += s / len(names)
+        order = [c for c, _ in visits([own[p] for p in P])]
+        L.append(dict(name=r['pallet'], job=int(r['job']), metal=r['metal'], disc=r['disc'], cutters=list(dict.fromkeys(order)), order=order, filling=full[r['disc']], tall=int(r['empty_above']), secs=t))  # fmt: skip
     V = {r['name']: float(r['value']) for r in table(D / 'inputs/process.csv')}
     more = {r['item']: float(r['pieces']) for r in table(D / 'inputs/more.csv')}
     return L, V, dict(holders=int(more['tool holder ISO 20 ER16']), usd={r['id']: float(r['usd']) for r in table(D / 'inputs/cutters.csv')})  # fmt: skip
 
 
 def in_jobs(L):
-    """Three pallets with one metal and one filling belong together. One with high blanks lies on the top shelf, so it is the first of them."""
+    """Three pallets with one metal and one filling belong together. One with high blanks lies on the top shelf, so it is the first of them.
+    The plan says which: a person turns pieces over between two jobs, so nobody may bring a pallet with one of them earlier.
+    """
     out = []
     for one in L:
         last = out[-1] if out else []
-        if len(last) in (0, JOB) or one['tall'] or any(last[0][k] != one[k] for k in ('metal', 'filling')):
+        if (
+            len(last) in (0, JOB)
+            or one['tall']
+            or any(last[0].get(k) != one.get(k) for k in ('metal', 'filling', 'job'))
+        ):
             out.append([])
         out[-1].append(one)
     return out
@@ -124,6 +193,7 @@ def count(L, V, holders):
     J = in_jobs(L)
     for n, job in enumerate(J):
         h = life(V, job[0]['metal'])
+        job = [s for one in job for s in stages(one)]
         for one, (_, new, now) in zip(job, fill(job, has, worn, h, rare)):
             has = now
             for _, _, c, fresh in new:
@@ -168,9 +238,11 @@ def used(L, V, more, visits):
     out = []
     new = C.Counter(q.split(':')[1].rstrip('*') for r in visits for q in r['changes'].split() if q.endswith('*'))
     for c, usd in more['usd'].items():
-        h = {m: sum(one['secs'][c] for one in L if one['metal'] == m) / 3600 for m in ('soft', 'steel')}
+        h = {m: sum(s for one in L if one['metal'] == m for n, s in one['secs'].items() if kind(n) == c) / 3600 for m in ('soft', 'steel')}  # fmt: skip
         gone = sum(h[m] / life(V, m) for m in h)
-        pieces = 1 + new[c]
+        # a reamer for each size, and one boring head for all
+        sizes = {n for one in L for n in one['cutters'] if kind(n) == c}
+        pieces = max(1, len(sizes) if c == 'R' else 1) + sum(v for n, v in new.items() if kind(n) == c)
         out.append(dict(cutter=c, hours_soft=round(h['soft'], 2), hours_steel=round(h['steel'], 2), lives=round(gone, 2), pieces=pieces, usd=usd, sum_usd=round(pieces * usd, 2)))  # fmt: skip
     return out
 
@@ -187,7 +259,7 @@ def wrong(L, V, visits, kinds):
     """Reads the count again and looks whether each pallet finds its cutters in the disc, sharp enough."""
     out, at, gone = [], [''] * FULL, {}
     by = {r['before_pallet']: r for r in visits}
-    for one in L:
+    for one in [s for one in L for s in stages(one)]:
         r = by.pop(one['name'], None)
         for q in r['changes'].split() if r else ():
             k, c = q.rstrip('*').split(':')
@@ -196,6 +268,8 @@ def wrong(L, V, visits, kinds):
                 gone[c] = 0.0
         if len({c for c in at if c}) != sum(map(bool, at)):
             out.append(f"pallet {one['name']}: a cutter stands twice in the disc")
+        if sum(kind(c) == 'B' for c in at if c) > 1:
+            out.append(f"pallet {one['name']}: the boring head stands twice in the disc")
         for c in one['cutters']:
             if c not in at:
                 out.append(f"pallet {one['name']}: {c} is not in the disc")
@@ -216,7 +290,7 @@ def wrong(L, V, visits, kinds):
     return out
 
 
-MOST = 60  # changes in a line. Before the fillings there were 212
+MOST = 80  # changes in a line. Before the fillings there were 212. The sizes of reamer and boring head count since finding F214
 
 
 def test():

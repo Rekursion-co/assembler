@@ -230,15 +230,17 @@ def mill(q, unit, spec):
             out += [r + [None, dict(pallet=p['pallets'][k]['name'])] for r in L]
         else:
             out += L[:1]
+
     v = q['values']
     h = v['wear_h_steel' if p.get('metal') == 'steel' else 'wear_h_soft']
     try:
-        stand = disc.fill(p['pallets'], p.get('disc'), p.get('worn'), h, disc.often(q))
+        parts = [disc.stages(one | dict(order=[c for c, _ in turns(q, one)])) for one in p['pallets']]
+        stand = iter(disc.fill([s for L in parts for s in L], p.get('disc'), p.get('worn'), h, disc.often(q)))
     except ValueError as e:
         raise ValueError(f"{', '.join(one['name'] for one in p['pallets'])}: {e}")
 
     def tool(c, k):
-        T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][c]]
+        T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][disc.kind(c)]]
         by = B['place'][k - 1] - T[0][3]['Mill/Disc']
         for r in T:
             if 'Mill/Disc' in r[3]:
@@ -246,27 +248,42 @@ def mill(q, unit, spec):
         return T
 
     for s, one in enumerate(p['pallets']):
-        at_, new, now = stand[s]
-        if new:
-            do = disc.say('Mill', new, p.get('disc') or s)
-            fresh = [c for *_, c, f in new if f]
-            out.append([0, 'change', 'cutters changed', {}, '', '', '', unit, None, dict(do=do, now=now, fresh=fresh)])
-        out += B['fetch'][s]
-        for k, _, c, _ in new:
-            out += [[*r, *[None] * (9 - len(r)), dict(cutter=c, pallet=one['name'])] for r in tool(c, k) if r[1] != 'mill']  # fmt: skip
-        for c in one['cutters']:
-            T = tool(c, at_[c])
-            at = [i for i, r in enumerate(T) if r[1] == 'mill']
-            way, more = cutting(q, one, c, T[at[0] : at[-1] + 1])
-            if way:
-                T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
-            if p.get('check_again', True) and c != disc.PROBE:
-                T = again(T)
-            out += [[*r, *[None] * (9 - len(r)), more | dict(cutter=c, pallet=one['name'])] for r in T]
+        work = iter(turns(q, one))
+        for n, part in enumerate(parts[s]):
+            at_, new, now = next(stand)
+            if new:  # before the pallet comes, or in the middle of it where the boring head gets another size
+                do = disc.say('Mill', new, p.get('disc') or s or n)
+                fresh = [c for *_, c, f in new if f]
+                out.append([0, 'change', 'cutters changed', {}, '', '', '', unit, None, dict(do=do, now=now, fresh=fresh)])  # fmt: skip
+            if not n:
+                out += B['fetch'][s]
+            for k, _, c, _ in new:
+                out += [[*r, *[None] * (9 - len(r)), dict(cutter=c, pallet=one['name'])] for r in tool(c, k) if r[1] != 'mill']  # fmt: skip
+            for _ in part['order']:
+                c, own = next(work)
+                T = tool(c, at_[c])
+                at = [i for i, r in enumerate(T) if r[1] == 'mill']
+                way, more = cutting(q, one, c, T[at[0] : at[-1] + 1], blocks=own)
+                if way:
+                    T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
+                if p.get('check_again', True) and c != disc.PROBE:
+                    T = again(T)
+                out += [[*r, *[None] * (9 - len(r)), more | dict(cutter=c, pallet=one['name'])] for r in T]
         out += B['store'][s]
     for s in range(len(p['pallets']), 3):
         out += [r for r in B['fetch'][s] if r[2] == 'shelf above the pin']  # home was only tried from the top shelf
     return out + home(q, unit, q['played'][0])
+
+
+def turns(q, one):
+    """The cutters of a pallet one after the other, each with its blocks of the programs. A dry run has no programs and takes the order of the list."""
+    want = one.get('order') or one['cutters']
+    if one.get('dry'):
+        return [(c, None) for c in want]
+    got = disc.visits([[(b['name'], b['after']) for b in stands(q, one, i)[2]] for i in range(len(one['programs']))])
+    if [c for c, _ in got] != want:
+        raise ValueError(f"{one['name']}: its programs want the cutters {' '.join(c for c, _ in got)}, and the list has {' '.join(want)}")  # fmt: skip
+    return got
 
 
 def longmill(q, unit, spec):
@@ -305,9 +322,9 @@ def stands(q, one, i, unit='Mill'):
     return f, block, tools, to, up, (f, min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), up + block[2])
 
 
-def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
+def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     """The way of the cutter from the milling programs of this pallet or load, and its speed. A dry run has none: then the played envelope is run.
-    deep_room: lowest and highest Y of the long mill for any cutter, because only some were played along the whole bed, which looks the same from end to end.
+    blocks: which (program, block) of the pallet it does now, or all of this cutter. deep_room: lowest and highest Y of the long mill for any cutter, because only some were played along the whole bed, which looks the same from end to end.
     """
     if one.get('dry'):
         return None, {}
@@ -317,19 +334,20 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
     lo, hi = room(played)
     if deep_room:
         lo[names[1]], hi[names[1]] = min(lo[names[1]], deep_room[0]), max(hi[names[1]], deep_room[1])
-    touch, top, fast = v['setter_Z'][cutter], hi[names[2]], v['fast'] / 2
+    kind = disc.kind(cutter)
+    touch, top, fast = v['setter_Z'][kind], hi[names[2]], v['fast'] / 2
     low_Z, back = q['units'][unit][names[2]]['limits'][0], v.get('y_way', -1)
     P, F, S = [], [], set()
     stood = [stands(q, one, i, unit) for i in range(len(one['programs']))]
-    body, travels = nb.cutter(*v['cutters'][cutter], v['holder'], v['heads']), top - touch - v['deck']
+    body, travels = nb.cutter(*v['cutters'][kind], v['holder'], v['heads']), top - touch - v['deck']
     for i, (f, block, tools, to, up, _) in enumerate(stood):
         deck, own = v['deck'] + up, len(P)
-        for b in tools:
-            if b['tool'] != cutter:
+        for k, b in enumerate(tools):
+            if cutter not in (b['name'], b['tool']) if blocks is None else (i, k) not in blocks:
                 continue
             S.add(b['speed'])
             deep = max(
-                deck + block[2] - v['reach'][cutter], deck - v['spoil'] + 1
+                deck + block[2] - b['face'] - v['reach'][kind], deck - v['spoil'] + 1
             )  # not deeper than the flutes, never into the pallet
             for x, y, z_, feed in b['way']:
                 x, y = to(x, y)
@@ -448,7 +466,9 @@ def _gcode(path, ids):
     if not m:
         raise ValueError(f'{path.name}: no line says how large the blank is')
     block = tuple(float(v) for v in m.groups())
-    names = {t: rest.split()[-1] for t, rest in re.findall(r'\((T\d+) ([^)]+)\)', text)}
+    names = {t: rest.split()[-2:] for t, rest in re.findall(r'\((T\d+) ([^)]+)\)', text)}
+    face = re.search(r'FACE ([\d.]+)', text)  # mm that are taken off first, so that the flutes reach further down
+    face = float(face[1]) if face else 0.0
     out, at, mode, feed, hole = [], dict(X=-20.0, Y=-20.0, Z=50.0), 0, 0.0, {}
     for n, line in enumerate(text.splitlines(), 1):
         line = re.sub(r'\(.*?\)|;.*', '', line).strip().upper()
@@ -457,11 +477,15 @@ def _gcode(path, ids):
         G = [float(v) for k, v in W if k == 'G']
         if any(k == 'M' and float(v) == 6 for k, v in W):
             t = 'T' + next(str(int(float(v))) for k, v in W if k == 'T')
-            if names.get(t) not in ids:
+            size, tool = names.get(t, ('', ''))
+            if tool not in ids:
                 raise ValueError(
                     f'{path.name}: {t} is not a cutter of this cell. The program was written for another mill'
                 )
-            out.append(dict(tool=names[t], speed=0.0, way=[]))
+            name = tool + (f'{float(size):g}' if tool in disc.SIZED else '')
+            out.append(
+                dict(tool=tool, name=name, wide=float(size), speed=0.0, face=face, way=[], spots=[], after=set())
+            )
             mode = 0
         if 91 in G or 28 in G:
             break
@@ -484,6 +508,7 @@ def _gcode(path, ids):
             if 'Z' not in hole or 'R' not in hole or feed <= 0 or mode == 83 and hole.get('Q', 0) <= 0:
                 raise ValueError(f'{path.name}, line {n}: a hole without depth, start, step or feed')
             way += drilled(mode, new['X'], new['Y'], at['Z'], hole, feed / 60)
+            out[-1]['spots'].append((new['X'], new['Y'], out[-1]['wide'] / 2))
             at = new | dict(Z=at['Z'])  # G98: back to the height from which it came
             continue
         hole = {}
@@ -491,6 +516,7 @@ def _gcode(path, ids):
             way.append((new['X'], new['Y'], new['Z'], feed / 60 if mode else 0.0))
         else:
             cx, cy = at['X'] + D.get('I', 0.0), at['Y'] + D.get('J', 0.0)
+            out[-1]['spots'].append((round(cx, 2), round(cy, 2), math.hypot(D.get('I', 0.0), D.get('J', 0.0)) + out[-1]['wide'] / 2))  # fmt: skip
             r, a0 = math.hypot(at['X'] - cx, at['Y'] - cy), math.atan2(at['Y'] - cy, at['X'] - cx)
             turn = (math.atan2(new['Y'] - cy, new['X'] - cx) - a0) % (2 * math.pi)
             turn = (turn if turn > 1e-6 else 2 * math.pi) if mode == 3 else turn - 2 * math.pi
@@ -500,6 +526,11 @@ def _gcode(path, ids):
     for b in out:  # the start next to the blank is only for the other mill: here the way comes from above
         while b['way'] and b['way'][0][:2] == (-20.0, -20.0):
             b['way'].pop(0)
+        b['spots'] = sorted(set(b['spots']))
+    # Which blocks have to be done before this one: in an outline all, and of holes those that touch one of its own. A block without a hole takes the whole face down
+    touch = lambda a, b: not a or not b or any(math.dist(p[:2], q[:2]) < p[2] + q[2] + 0.1 for p in a for q in b)
+    for k, b in enumerate(out):
+        b['after'] = {j for j in range(k) if '(OUTLINE' in text or touch(out[j]['spots'], b['spots'])}
     return block, out
 
 

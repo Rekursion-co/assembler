@@ -4,6 +4,7 @@ python design/Mill/src/space.py [LongMill] [DESIGN | --check | --test]. DESIGN i
 lie elsewhere. They are read by the reader of the control program (design/Control/jobs.py), with the drilling cycles, so the planner and the machine see the same moves.
 The table keeps no moves. For each cutter of a program it says how low its tip comes over the underside of the blank, and within which rectangle:
 low,x0,y0,x1,y1 in mm from the corner of the program. It leaves out what lies within the rectangle of a lower level.
+blocks: its cutters one after the other, with the size of reamer and boring head, and behind < the blocks that have to be done before, counted from 0.
 thicker: the blank reaches so much further down than the program knows, see flanks.py. crc: of the program that was read.
 
 --check: is there a row for every program of data/work.csv, with all its cutters? The computer of the office has the programs: call it with their folder and --check, and each one is read again.
@@ -16,6 +17,7 @@ import functools
 import importlib.util
 import io
 import math
+import os
 import pathlib
 import sys
 import zlib
@@ -34,6 +36,7 @@ def table(path):
         return list(csv.DictReader(f))
 
 
+@functools.cache
 def process(cell='Mill'):
     out = {r['name']: float(r['value']) for r in table(MILL / 'inputs/process.csv')}
     return (
@@ -148,6 +151,11 @@ def ways(r):
     return {c: [[float(v) for v in k.split(',')] for k in L.split(';')] for c, L in (q.split(':') for q in r['levels'].split())}  # fmt: skip
 
 
+def blocks(r):
+    """The blocks of a program for visits() in design/Control/jobs.py: [(name of the cutter, numbers of those that come before)]."""
+    return [(n, {int(j) for j in after.split(',') if j}) for n, _, after in (q.partition('<') for q in r['blocks'].split())]  # fmt: skip
+
+
 def on_pallet(short, turned):
     """As jobs.on_pallet, with the corner of the blank at 0."""
     return (lambda x, y: (short - y, x)) if turned else (lambda x, y: (x, y))
@@ -185,6 +193,7 @@ def meets(cell, a, others):
     return out
 
 
+@functools.cache
 def flies(cell, c):
     """Height over the board of the tip of this cutter while the spindle travels, less the air that has to stay."""
     return moves(cell).rooms[c][5] - process(cell)['free_up']
@@ -211,6 +220,7 @@ def fits(cell, program, short, turned, under=0.0):
     return out if out[0] <= out[2] + 1e-6 and out[1] <= out[3] + 1e-6 else 'an axis ends before the hole or the edge'
 
 
+@functools.cache
 def nose_low(cell):
     """The lowest place of the nose over the board. 2 mm stay for a cutter that is longer than the table says, see ZERO in design/Control/jobs.py."""
     z = next(r for r in table(DESIGN / cell / 'data/axes.csv') if r['axis'] == 'Z')
@@ -248,7 +258,7 @@ def read(job):
     for b in tools:
         by[b['tool']] += nb.levels([(x, y, z + block[2] + r['thicker']) for x, y, z, _ in b['way']])
     text = ' '.join(c + ':' + ';'.join(','.join(f'{v:g}' for v in (rounded(q))) for q in L) for c, L in by.items())
-    return r['program'], dict(program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', levels=text)  # fmt: skip
+    return r['program'], dict(program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', blocks=' '.join(b['name'] + ('<' + ','.join(map(str, sorted(b['after']))) if b['after'] else '') for b in tools), levels=text)  # fmt: skip
 
 
 def rounded(q):
@@ -258,7 +268,7 @@ def rounded(q):
 
 def written(rows):
     s = io.StringIO()
-    w = csv.DictWriter(s, ('program', 'thicker', 'crc', 'levels'), lineterminator='\n')
+    w = csv.DictWriter(s, ('program', 'thicker', 'crc', 'blocks', 'levels'), lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
     return s.getvalue()
@@ -291,7 +301,7 @@ def main():
         import concurrent.futures as cf
 
         folder = pathlib.Path(where[0]) / cell
-        with cf.ProcessPoolExecutor(3) as ex:
+        with cf.ProcessPoolExecutor(int(os.environ.get("WORKERS", 3))) as ex:
             got = list(ex.map(read, [(cell, folder, r) for r in files(cell).values()], chunksize=40))
         lost = [f'{n}: {q}' for n, q in got if isinstance(q, str)]
         rows = sorted((q for _, q in got if not isinstance(q, str)), key=lambda r: r['program'])
@@ -343,6 +353,13 @@ def test(cell, rows):
         got = {b for b, _, _ in look(top, x)}
         seen.append(got == want)
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {sorted(got)}")
+    # a cutter for chamfers of 10 mm, its point 3.2 mm over the board, beside a bar that is 7 mm high
+    C = nb.cutter(75.0, 25.0, 5.0, 5.0, True, 45.0, [])
+    for what, x, want in (('its cone passes over the bar', 5.0, False), ('one mm nearer it does not', 4.0, True)):
+        got = nb.meets([[3.2, 0.0, 0.0, 9.0, 0.0]], 0.0, C, [('bar', 9.0 + x, -5.0, 60.0, 5.0, 7.0)], 0.2, 0.9)
+        over = nb.shadow([[3.2, 0.0, 0.0, 9.0, 0.0]], 0.0, C, 7.0, 0.2, 0.9)[0][2] > 9.0 + x
+        seen.append(bool(got) == want == over)
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}: {got}")
     print(f'{sum(seen)} of {len(seen)} right')
     return bool(bad) or not all(seen)
 

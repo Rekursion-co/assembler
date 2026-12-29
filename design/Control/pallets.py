@@ -10,9 +10,10 @@ and never "nothing to do".
 
 The second look reads design/Mill/data/pallets.csv, clamps.csv and work.csv as they are and takes nothing from plan.py: does each blank stand on the pallet and beside no
 other one, do the axes reach all its places, and does the spindle with all that hangs on it pass its neighbours, the bars and the jaws?
+And it follows every piece from pallet to pallet through sheet.csv: is each side cut once, in an order that sides.csv allows, and has a person the time to turn it over between two of them?
 """
 
-import collections as C, inspect, pathlib, sys, zlib
+import collections as C, inspect, os, pathlib, sys, zlib
 
 H = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(H), str(H.parent / 'Mill/src')]
@@ -25,7 +26,7 @@ WIDE = 13.9  # mm that two blanks stand apart at least, for the cutter between t
 
 def reader():
     """A mark of all lines that decide what a milling program becomes. When one of them changes, every pallet has to be run again."""
-    L = [jobs._gcode, jobs.drilled, jobs.found, jobs.on_pallet, jobs.stands, jobs.cutting]
+    L = [jobs._gcode, jobs.drilled, jobs.found, jobs.on_pallet, jobs.stands, jobs.cutting, jobs.turns, disc.visits]
     return (
         ''.join(inspect.getsource(f) for f in L)
         + inspect.getsource(neighbours)
@@ -41,13 +42,13 @@ def marks(q):
     base = zlib.crc32((reader() + repr(sorted(v.items())) + repr(sorted(rooms.items()))).encode())
     out = {}
     for name, _, par, *_ in q['work']:
-        what = [par[k] for k in ('metal', 'cutters', 'programs', 'thicker', 'bars')]
+        what = [par[k] for k in ('metal', 'order', 'programs', 'thicker', 'bars')]
         out[name] = f"{zlib.crc32(repr((what, [crc.get(p.partition('@')[0]) for p in par['programs']])).encode(), base):08x}"  # fmt: skip
     return out
 
 
 def played(q, c):
-    T = jobs.blocks(q)['tool'][c]
+    T = jobs.blocks(q)['tool'][disc.kind(c)]
     at = [i for i, r in enumerate(T) if r[1] == 'mill']
     return T[at[0] : at[-1] + 1]
 
@@ -59,13 +60,18 @@ def run(job):
     one, bad, points, seconds = par | dict(name=name, nc=folder), [], 0, 0.0
     import track
 
-    for c in one['cutters']:
+    try:
+        work = jobs.turns(q, one)
+    except ValueError as e:
+        return dict(name=name, points=0, seconds=0, fault=str(e))
+    for c, blocks in work:
         try:
-            way, more = jobs.cutting(q, one, c, played(q, c))
+            way, more = jobs.cutting(q, one, c, played(q, c), blocks=blocks)
             points += len(way['points'])
             seconds += track.Track(way['names'], way['points'], way['feeds'], way['accel'], way['corner']).seconds
         except ValueError as e:
             bad.append(str(e))
+    bad = list(dict.fromkeys(bad))
     return dict(name=name, points=points, seconds=round(seconds), fault=' | '.join(bad))
 
 
@@ -120,13 +126,68 @@ def look(rows, clamps, work, room=None):
     return bad
 
 
+def follow(rows, sheet, sides, work):
+    """What is wrong with the ways of the pieces. sheet: which piece stands in which place of which pallet, sides: the order in which its sides have to be cut."""
+    bad, way = [], C.defaultdict(list)
+    side, size = {r['program']: r for r in sides}, {r['program']: r for r in work}
+    job, put = {r['pallet']: int(r['job']) for r in rows}, {r['pallet']: r['programs'].split('|') for r in rows}
+    seen = C.Counter()
+    for r in sheet:
+        L, i = put.get(r['pallet'], ()), int(r['place']) - 1
+        if not 0 <= i < len(L):
+            bad.append(f"pallet {r['pallet']} has no place {r['place']}, but a piece for it")
+            continue
+        f, _, at = L[i].partition('@')
+        seen[r['pallet'], i] += 1
+        if [float(v) for v in at.split(',')[:2]] != [float(r['u']), float(r['v'])] or size[f]['part'] != r['part']:
+            bad.append(
+                f"pallet {r['pallet']}, place {r['place']}: the sheet says {r['part']} at {r['u']}, {r['v']}, and the control program cuts {L[i]}"
+            )
+        way[r['piece'], f.split('/')[0], size[f]['part']].append((int(r['pallet']), f))
+    for p, L in put.items():
+        bad += [
+            f'pallet {p}, place {i + 1}: {seen[p, i]} pieces for one place' for i in range(len(L)) if seen[p, i] != 1
+        ]
+    if len({k[0] for k in way}) != len(way):
+        bad.append('two parts have a piece with the same number')
+    each = C.Counter()
+    for (piece, *_), L in way.items():
+        L.sort()
+        for (a, f), (b, g) in zip(L, L[1:]):
+            if job[str(b)] - job[str(a)] < 2:
+                bad.append(f'piece {piece}: {g} on pallet {b} comes before a person could take it off pallet {a}')
+            if int(side[g]['stage']) < int(side[f]['stage']):
+                bad.append(f'piece {piece}: {g} on pallet {b} has to be cut before {f} on pallet {a}')
+        names = [f for _, f in L]
+        bad += [
+            f'piece {piece}: {f} comes before {side[f]["after"]}'
+            for i, f in enumerate(names)
+            if side[f]['after'] in names[i:]
+        ]
+        each.update(names)
+    for f, n in each.items():
+        if n != int(size[f]['pieces']):
+            bad.append(f"{f} is cut {n} times, and the line needs {size[f]['pieces']}")
+    part = {(f.split('/')[0], size[f]['part']) for f in each}
+    known = {}
+    for (piece, *key), L in way.items():
+        known.setdefault(tuple(key), set()).add(frozenset(f for _, f in L))
+    bad += [f'{k[1]}: its pieces do not all get the same sides' for k in part if len(known[k]) != 1]
+    return bad
+
+
 def plan():
     p = D / 'Mill/data'
-    return B.rd(p / 'pallets.csv'), B.rd(p / 'clamps.csv'), B.rd(p / 'work.csv')
+    return [B.rd(p / f'{n}.csv') for n in ('pallets', 'clamps', 'work')]
+
+
+def ways():
+    p = D / 'Mill/data'
+    return [B.rd(p / f'{n}.csv') for n in ('pallets', 'sheet', 'sides', 'work')]
 
 
 def check():
-    q, bad = cells.load('Mill'), look(*plan())
+    q, bad = cells.load('Mill'), look(*plan()) + follow(*ways())
     have = {r['name']: r for r in B.rd(OUT)} if OUT.exists() else {}
     want = marks(q)
     names = {f"pallet {r['pallet']}" for r in plan()[0]}
@@ -191,6 +252,43 @@ def test():
         got = look(*L)
         seen.append(len(got) > len(none))
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(none)} more")
+    # pieces on their way from pallet to pallet
+    L = ways()
+    plain = follow(*L)
+    print(f'the ways of the pieces without a planted mistake: {len(plain)}', *plain[:3], sep='\n  ')
+    many = C.Counter(r['piece'] for r in L[1])
+    who = next(n for n, k in many.items() if k > 2)
+    own = lambda S: sorted((r for r in S if r['piece'] == who), key=lambda r: int(r['pallet']))  # noqa: E731
+
+    def swap(L):  # the pallets with its first and its last side change their places in the line
+        a, b = own(L[1])[0]['pallet'], own(L[1])[-1]['pallet']
+        for r in (*L[0], *L[1]):
+            r['pallet'] = {a: b, b: a}.get(r['pallet'], r['pallet'])
+        r, s = (next(r for r in L[0] if r['pallet'] == p) for p in (a, b))
+        r['job'], s['job'] = s['job'], r['job']
+
+    def soon(L):  # the pallet with its second side comes with the job of its first one
+        a, b = (next(r for r in L[0] if r['pallet'] == q['pallet']) for q in own(L[1])[:2])
+        b['job'] = a['job']
+
+    for what, change in {
+        'the last side of a piece comes first': swap,
+        'the second side comes in the same job': soon,
+        'nobody says which piece belongs to a place': lambda L: L[1].remove(own(L[1])[1]),
+        'a side that nobody cuts': lambda L: (
+            L[1].remove(own(L[1])[-1]),
+            L[0].remove(next(r for r in L[0] if r['pallet'] == own(ways()[1])[-1]['pallet'])),
+        ),
+        'one number for two pieces': lambda L: [r.update(piece=who) for r in L[1] if r['piece'] == str(int(who) + 1)],
+        'two pieces change their places on the sheet': lambda L: [
+            r.update(u=str(float(r['u']) + 40)) for r in own(L[1])[:1]
+        ],
+    }.items():
+        L = copy.deepcopy(ways())
+        change(L)
+        got = follow(*L)
+        seen.append(len(got) > len(plain))
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(plain)} more")
     # a head that hangs lower, and an old mark
     kept = space.heads
     space.bodies.cache_clear()
@@ -231,7 +329,7 @@ def main():
 
     q = cells.load('Mill')
     folder = str(pathlib.Path(where[0]) / 'Mill')
-    with cf.ProcessPoolExecutor(4) as ex:
+    with cf.ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex:
         R = list(ex.map(run, [(w[0], w[2], folder) for w in q['work']]))
     sign = marks(q)
     rows = [dict(name=r['name'], sign=sign[r['name']], points=r['points'], seconds=r['seconds'], fault=r['fault']) for r in R]  # fmt: skip
