@@ -32,6 +32,12 @@ def rows(cell, name):
         return list(csv.DictReader(f))
 
 
+# bodies of a tool holder: {name: (radius, mm of its upper and lower end below the nose)}. The control program of the mills reads the same table
+HELD = {
+    r['body']: tuple(float(r[k]) for k in ('radius_mm', 'from_mm', 'to_mm')) for r in rows('Mill', 'inputs/holder.csv')
+}
+
+
 def three(text):
     return np.array([float(v) for v in text.split()])
 
@@ -301,14 +307,14 @@ def piece(name, r, p):
     if kind in ('tool', 'corner'):
         cone, holder, long, neck = f('cone'), f('holder'), f('long'), f('reach') - f('long')
         if kind == 'tool':
-            add = [bar(17.5, -5, -1), bar(14.8, -holder, -5), bar(f('r'), -long, neck)]
+            add = [*(bar(r_, -low, -up) for r_, up, low in HELD.values()), bar(f('r'), -long, neck)]
             if neck < -holder:
                 add.append(bar(f('shank'), neck, -holder))
         else:
             side = lambda r_, y0, y1: Shape('rod', p + (0, y0, -48), p + (0, y1, -48), r_)
             add = [
                 block(25, -32, 32, -64, -36.5), block(22, -32, 32, -36.5, -27.5), block(25, -32, 32, -27.5, -4),
-                bar(17.5, -4, -1), side(11, 32, 54), side(11, -54, -32), side(f('r'), 54, long), side(f('r'), -long, -54),
+                bar(HELD['ring'][0], -4, -HELD['ring'][1]), side(11, 32, 54), side(11, -54, -32), side(f('r'), 54, long), side(f('r'), -long, -54),
                 Shape('rod', p + (25, 49, -4), p + (25, 49, 16), 4), Shape('box', p + (12, 25, -12), p + (38, 58, -4)),
             ]  # fmt: skip
         return Body(name, '', add + ([bar(10, -1, cone)] if cone > 0 else []), [])

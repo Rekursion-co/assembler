@@ -250,7 +250,7 @@ Mill,spindle shaft,,,,"ask: Please quote one spindle shaft of C45 to our drawing
 Mill,strap loop,,,,"any shop: webbing 30 mm wide, 0.2 m, and two rivets"
 Mill,suction nozzle,KBE2807720K,,,
 Mill,tie rod M16,M20230.160.1000,,,"four rods of 1 m, cut to 646 mm. The anchor plate is not in this price"
-Mill,tool clip ISO 20,iso20-fork,,,
+Mill,tool clip ISO 20,,,,"made here from a plate of POM-C of 12 mm: sheet in design/Mill/clip/build"
 Mill,tool holder ISO 20 ER16,32678,,,
 Mill,pull stud ISO 20 M8,356531104987,,,
 Mill,tool setter,tool-setter,,,

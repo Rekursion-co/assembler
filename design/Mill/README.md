@@ -73,6 +73,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 | Question | Answer, all simulated |
 |---|---|
 | Does every blank find a place? | Yes, 3,936 sides of 1,775 pieces on 407 pallets, with 1,249 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into nine fillings of the disc, and people come 73 times to change cutters |
+| Does a tool leave its clip straight? | Yes. The disc turns with the spindle for the first 24 mm, and clip and holder stand 0.7 mm in each other at most: so far each lip gives way. If the disc or the axis hangs, the unit stops with the holder 0.65 mm beside its clip, and a person looks at the clip. We make the clips ourselves, and trial P34 bends one 2,000 times |
 | Does the spindle pass every neighbour? | Yes. Its nose is 80 mm wide and hangs low over a thin blank, so a higher one beside it needs room. One table says how low nose, nut and nozzle come in each program, and the plan, the control program and a check read it |
 | What did not fit? | 303 pieces, beside the 613 that are too big. For 98 no clamp finds a place, 69 would need more metal along two axes, 45 are too thin to be turned over, 23 are too high for their cutter, and in 23 metal stays behind. They go to a used mill |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
