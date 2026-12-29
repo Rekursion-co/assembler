@@ -154,7 +154,8 @@ class Bench:
         for d in D:
             s.bus.torque(d, v)
             s.bus.brake(d, v)
-        return s.wait(2.0, lambda: all(s.bus.enabled(d) == v for d in D))
+        # a D4 first proves the encoder of a motor with a brake and learns its load: up to 3 s on a belt
+        return s.wait(4.0, lambda: all(s.bus.enabled(d) == v for d in D))
 
     def axes(s):
         for n, a in s.c['axes'].items():
