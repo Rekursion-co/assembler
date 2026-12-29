@@ -685,7 +685,10 @@ def plants_lift():
         ('mains around a contactor of the lift', bypass),
         ('nobody watches the door of the lift', lambda T: T['Lift'].update(contacts=[r for r in T['Lift']['contacts'] if 'door' not in r['device']])),  # fmt: skip
         ('the solenoid of the door in the cable of its contacts', put('Lift', dict(to_terminal='E1'), cable='WB Axis lift door lock')),  # fmt: skip
-        ('more than the plug of the cabinet gives', lambda T: T['Lift']['circuits'][2].update(full_A='9.5')),
+        (
+            'more than the plug of the cabinet gives',
+            lambda T: [T[c]['circuits'][2].update(full_A='9.5') for c in ('Lift', 'Axis')],
+        ),
         ('the motor under test has 48 V that a stop leaves on', put('Axis', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='G1', from_terminal='+V')),  # fmt: skip
         ('the motor under test hangs on no drive', lambda T: next(d for d in T['Axis']['devices'] if d['name'] == 'Tray motor 1').update(driven_by='')),  # fmt: skip
         ('a torque ring without its wires', lose('Axis', 'Side torque ring')),
