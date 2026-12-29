@@ -35,7 +35,7 @@ const MODULES: [(&str, &str); 12] = [
     ("LC3", "4-channel load cell transmitter, RS485"),
     ("ENC2", "2-channel pulse counter, RS485"),
     ("NET8", "unmanaged 8 port switch, 24 V"),
-    ("TC1", "temperature controller 48x48, RS485"),
+    ("TC1", "temperature controller 48x48, 24 V, RS485"),
     ("PSU5", "DDR-15G-5"),
 ];
 
@@ -175,7 +175,12 @@ fn uses(d: &Design) -> Vec<Use> {
             d.rows(&f).iter().map(|r| (r["slot"].into(), r["terminal"].into())).collect();
         for (_, t) in &slots {
             let short = t.split(' ').next().unwrap_or("");
-            let name = MODULES.iter().find(|k| k.0 == short).map_or(t.as_str(), |k| k.1);
+            let mut name = MODULES.iter().find(|k| k.0 == short).map_or(t.as_str(), |k| k.1);
+            // a rail with a feed of its own for the controller takes the type for 230 V
+            let cores = d.rows(&f.replace("terminals", "cores"));
+            if short == "TC1" && cores.iter().any(|r| &r["device_terminal"] == "P-C1:L") {
+                name = "temperature controller 48x48, RS485";
+            }
             take("control", name, &place, 1.0);
         }
         take("central", "Rails, ducts, terminals, labels", &place, 1.0);

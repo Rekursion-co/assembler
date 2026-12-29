@@ -1,12 +1,12 @@
 wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
-1,power Z1,L1',power FC,1,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
-2,power FC,2,XP,L1,W FC,core 1,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
-3,power Z1,L2',power FC,3,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
-4,power FC,4,XP,L2,W FC,core 2,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
-5,power Z1,L3',power FC,5,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
-6,power FC,6,XP,L3,W FC,core 3,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
-7,power Z1,N',power FC,7,cabinet,light blue,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
-8,power FC,8,XP,N,W FC,core 4,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+1,power Z1,L1',power FC,1,cabinet,black,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
+2,power FC,2,XP,L1,W FC,core 1,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+3,power Z1,L2',power FC,3,cabinet,black,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
+4,power FC,4,XP,L2,W FC,core 2,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+5,power Z1,L3',power FC,5,cabinet,black,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
+6,power FC,6,XP,L3,W FC,core 3,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+7,power Z1,N',power FC,7,cabinet,light blue,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
+8,power FC,8,XP,N,W FC,core 4,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
 9,power PE,cells,PEC,main,W FC,green-yellow,6,5.7,0,0.0,,no,"feed of the cells cabinet, cable 5 x 6 mm2"
 10,power PE,bond,PEC,main bond,WPE cells cabinet,green-yellow,10,5.7,0,0.0,,no,earth of the cells cabinet
 11,XP,L1,FB00,1,cabinet,black,6,0.8,230,1.2,0.0,no,supply G0

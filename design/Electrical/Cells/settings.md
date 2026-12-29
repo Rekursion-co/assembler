@@ -101,6 +101,16 @@ For the program MOSAIC Safety Designer (free from the maker). Type it in once, c
 | G_UF | OSSD DOUBLE | A13:9 A13:10 G_FREE A13:11 | 0.3 s external K delay | outputs of K43 and K44 |
 | G_ST | STATUS | A12:8 G_RUN |  | relay K45. It drops at once, so the program stops the axes while power is still on |
 
+## What stays live with the stop pressed
+
+230 V in the motors cell, for its temperature controllers. Three places need the label "live with the stop pressed":
+
+1. The fuse F4 in the cells cabinet, behind the breaker FB11.
+2. The controller M5, in the own cabinet of that cell, with a cover over its terminals.
+3. The controller M6, in the own cabinet of that cell, with a cover over its terminals.
+
+Before somebody opens a cover: main switch off, padlock on, measure. FB10 takes this cell away alone. The heaters themselves go off in a stop, by their contactors.
+
 ## To ask the maker before ordering
 
 - The coil of the LC1D09BD on an output: the same question as for the contactors of the line, see [the settings of the line](../Safety/settings.md).

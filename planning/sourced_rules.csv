@@ -1,7 +1,7 @@
 family,group,match,except
 step drives,control,^CL57E,
 rail electronics,control,^(26244|25821|26211|SZ2032|DDR-60G-12|DDR-15G-5)$|^Modbus RTU Relay|^RS485 terminal block$|^feed terminal pair|^blade fuse|^16 channel relay,
-instruments,control,^4-channel load cell|^2-channel pulse|^temperature controller|^USB to 8|^adapter FFC|^flat cable FFC|^K8AK|^thermocouple,
+instruments,control,^4-channel load cell|^2-channel pulse|^temperature controller|^USB to 8|^adapter FFC|^flat cable FFC|^K8AK|^thermocouple|^124-1083,
 instruments,order,^Modbus RTU Relay|^T201DCH|^DEV-16771|^LAC$|^K8AK|^EE0|^EE5|^K7L|^P2RFZ|^F03-16|^HS-422S|^NAT6|^OPTC|^MLX|^1601-1112|^AS5600|^DRV5055|^ACC02THR,
 motors and brakes,control,^17HS|^23HS30|^42CM|^57 mm 2 Nm|^A6-EC|^NEMA 8|^YJ61|^braking resistor,
 motors and brakes,order,^RM-ASMO|^SL 5000|^RS 194,

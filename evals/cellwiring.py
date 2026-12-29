@@ -185,7 +185,7 @@ def ends(w):
         d, t = w[e + '_device'], w[e + '_terminal']
         if BAR.match(d) and d != 'XP':
             t = 'bar'
-        elif re.match(r'X(?!A$|1C?$|P$)', d):
+        elif re.fullmatch(r'X(?!A$|1C?$|P$)\w+', d):  # and not the motor or the scale of the axis X
             t = 'bar'
         elif re.match(r'F\d$', d) and t.startswith('zero'):
             t = 'zero'
@@ -305,13 +305,14 @@ def check(T):
     # fuses and breakers against the wires behind them
     for c in (*CELLS, SHARED):
         W = [w for w in T[c]['wires'] if w['mm2'] != 'cable']
-        net = Joined([ends(w) for w in W if num(w['volts']) in (24, 48, 12)])
         for f in T[c]['fuses']:
+            live = (230,) if '230 V' in f.get('for', '') or f['block'] == 'F4' else (24, 48, 12)
+            net = Joined([ends(w) for w in W if num(w['volts']) in live])
             a = num(f['amps'])
             p = (f['block'], f['fuse'].split(':')[1]) if ':' in f['fuse'] else (f['fuse'], '2')
             if num(f['load_A']) > a:
                 say(c, f'fuse {f["fuse"]} is smaller than its load')
-            hit = [w for w in W if num(w['volts']) in (24, 48) and any(net.top(e) == net.top(p) for e in ends(w))]
+            hit = [w for w in W if num(w['volts']) in live[:2] and any(net.top(e) == net.top(p) for e in ends(w))]
             if not hit:
                 say(c, f'fuse {f["fuse"]} feeds nothing')
             for w in hit:
@@ -584,7 +585,8 @@ def plants():
         ('a thin wire behind a large fuse', put(wire('Motors', use='48 V of U1', from_device='F3'), mm2='0.5')),
         ('a thin wire behind a breaker', put(wire('Mill', from_device='FB21', from_terminal='2'), mm2='0.75')),
         ('a cable that is ten times as long', put(wire('Lathe', use='48 V of U3.*'), length_m='60')),
-        ('a fuse smaller than its load', row('Motors', 'fuses', 'fuse', 'F1:2', amps='1.0')),
+        ('a fuse smaller than its load', row('Motors', 'fuses', 'fuse', 'F1:2', amps='0.1')),
+        ('a fuse of 230 V too big for its wire', row('Motors', 'fuses', 'fuse', 'F4:1', amps='16.0')),
         ('too much leakage behind one residual device', row('Motors', 'circuits', 'circuit', 'FB12', leakage_mA='9')),
         ('all cells on one phase', one_phase),
         ('a breaker smaller than its load', row('Motors', 'circuits', 'circuit', 'FB50', breaker='C10')),

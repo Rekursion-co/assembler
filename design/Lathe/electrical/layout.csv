@@ -16,19 +16,21 @@ Lathe: Cabinet,F2:1,fuse terminal,79.2,4,8.2,62,57
 Lathe: Cabinet,F2:2,fuse terminal,87.4,4,8.2,62,57
 Lathe: Cabinet,F3:1,fuse terminal,95.6,4,8.2,62,57
 Lathe: Cabinet,F3:2,fuse terminal,103.8,4,8.2,62,57
-Lathe: Cabinet,F3:zero 1,terminal,112.0,4,5.2,45,45
-Lathe: Cabinet,F3:zero 2,terminal,117.2,4,5.2,45,45
-Lathe: Cabinet,X0:1,terminal,122.4,4,5.2,45,45
-Lathe: Cabinet,X0:2,terminal,127.6,4,5.2,45,45
-Lathe: Cabinet,X0:3,terminal,132.8,4,5.2,45,45
-Lathe: Cabinet,X0:4,terminal,138.0,4,5.2,45,45
-Lathe: Cabinet,X0:5,terminal,143.2,4,5.2,45,45
-Lathe: Cabinet,X0:6,terminal,148.4,4,5.2,45,45
-Lathe: Cabinet,Xbrakes:1,terminal,153.6,4,5.2,45,45
-Lathe: Cabinet,Xbrakes:2,terminal,158.8,4,5.2,45,45
-Lathe: Cabinet,Xdrives:1,terminal,164.0,4,5.2,45,45
-Lathe: Cabinet,Xdrives:2,terminal,169.2,4,5.2,45,45
-Lathe: Cabinet,Xmodules:1,terminal,174.4,4,5.2,45,45
+Lathe: Cabinet,F3:3,fuse terminal,112.0,4,8.2,62,57
+Lathe: Cabinet,F3:4,fuse terminal,120.2,4,8.2,62,57
+Lathe: Cabinet,F3:zero 1,terminal,128.4,4,5.2,45,45
+Lathe: Cabinet,F3:zero 2,terminal,133.6,4,5.2,45,45
+Lathe: Cabinet,F3:zero 3,terminal,138.8,4,5.2,45,45
+Lathe: Cabinet,F3:zero 4,terminal,144.0,4,5.2,45,45
+Lathe: Cabinet,X0:1,terminal,149.2,4,5.2,45,45
+Lathe: Cabinet,X0:2,terminal,154.4,4,5.2,45,45
+Lathe: Cabinet,X0:3,terminal,159.6,4,5.2,45,45
+Lathe: Cabinet,X0:4,terminal,164.8,4,5.2,45,45
+Lathe: Cabinet,X0:5,terminal,170.0,4,5.2,45,45
+Lathe: Cabinet,Xbrakes:1,terminal,175.2,4,5.2,45,45
+Lathe: Cabinet,Xbrakes:2,terminal,180.4,4,5.2,45,45
+Lathe: Cabinet,Xdrives:1,terminal,185.6,4,5.2,45,45
+Lathe: Cabinet,Xdrives:2,terminal,190.8,4,5.2,45,45
 cells cabinet,Lathe G1,NDR-240,461,553.8,63,125.2,113.5
 cells cabinet,Lathe G2,NDR-120,529,553.8,40,125.2,113.5
 cells cabinet,Lathe X1C:1,terminal,288.2,144,5.2,45,45

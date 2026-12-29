@@ -341,6 +341,10 @@ def build(name):
                     driven_by=f'U{extra} {kind}, {chan("can", "speed", name_)}',
                     signal='CAN: wanted speed or place, out; speed, current, fault, in. turns/s',
                 )
+                most = next((r['supply_A'] for r in rd('Control/cells/can.csv') if (r['cell'], r['device']) == (name, name_)), '')  # fmt: skip
+                if most:
+                    d['watts'] = round(48 * float(most))
+                    d['note'] = f'{d["note"]} Here the drive is set to take {most} A from its supply at most, supply_A in Control/cells/can.csv'  # fmt: skip
             else:
                 d.update(driven_by='drive of the motor beside it', signal='angle to the drive')
         elif s == 'heater':
@@ -401,6 +405,9 @@ def steady(d):
     )
 
 
+POWER = {'TC1': (230, 6), 'CAN': (5, 1)}  # V and W of the modules that do not live on 24 V, see inputs/cell_supply.csv
+
+
 def boxes(cell, D, mods, drives, prices, add):
     """Drives, modules and supplies as lines of the same table."""
     for u, kind in drives.items():
@@ -414,45 +421,58 @@ def boxes(cell, D, mods, drives, prices, add):
         add(name='KB', kind='other', volts=24, watts=0, amps=0.25 * n, signal='none', driven_by='the drives, one output for each brake', safe_state='brakes shut', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note=f'opens {n} brakes. Its 24 V goes away in a stop')  # fmt: skip
     for i, m in enumerate(mods, 1):
         p = prices.get(m['type'], {})
-        add(name=f'M{i}', kind='module', volts=24, watts=p.get('watts', '') or 2, driven_by='RS485 or USB of the computer', signal=f"{m['type']}, {len(m['used'])} channels used, see channels.csv", safe_state='outputs off', safety='no', added='yes', item=m['type'], part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip
-    for g, kind, way, loads in supplies(cell, D):
+        volts, watts = POWER.get(m['type'], (24, 2))
+        add(name=f'M{i}', kind='module', volts=volts, watts=watts, driven_by='RS485 or USB of the computer', signal=f"{m['type']}, {len(m['used'])} channels used, see channels.csv", safe_state='outputs off', safety='no', added='yes', item=m['type'], part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip
+    for g, kind, feeds, way, loads in supplies(cell, D):
         p = prices[kind]
-        add(name=g, kind='supply', volts=230, watts=round(loads), signal=f'{p["part_number"]}: {way}', driven_by='mains, behind both contactors of the cell' if way.endswith('goes off in a stop') else 'mains', safe_state='off' if way.endswith('goes off in a stop') else 'stays on', safety='no', added='yes', item=kind, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note=p['source'])  # fmt: skip
+        add(name=g, kind='supply', volts=230, watts=round(loads), signal=f'{p["part_number"]}: {way}, ' + ('stays on' if feeds in STAYS else 'goes off in a stop'), feeds=feeds, feeds_V=re.search(r'(\d+) V', kind)[1], driven_by='mains' if feeds in STAYS else 'mains, behind both contactors of the cell', safe_state='stays on' if feeds in STAYS else 'off', safety='no', added='yes', item=kind, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note=p['source'])  # fmt: skip
 
 
 SIZES = {24: (('supply 24 V 120 W', 120), ('supply 24 V 240 W', 240), ('supply 24 V 480 W', 480)), 48: (('supply 48 V 500 W', 500), ('supply 48 V 1000 W', 1000), ('supply 48 V 1500 W', 1500))}  # fmt: skip
 TOGETHER, FULL = 0.7, 0.8  # as in supply.py: share of the loads that is on at once, and how full a supply is planned
 
 
+STAYS = ('electronics', 'safety circuit')  # what a supply feeds that a stop leaves on
+
+
+def supply(D, volts, feeds):
+    """Name of the one supply with this voltage for this purpose, None without one. By its columns, never by words of a text: "small motors" has "all motors" in it, and with that the lathe
+    got its motors of 48 V on the supply of 24 V (F204)."""
+    hit = [d['name'] for d in D if d['kind'] == 'supply' and str(d['feeds_V']) == str(volts) and d['feeds'] == feeds]
+    if len(hit) > 1:
+        raise SystemExit(f'{hit} all feed {feeds} with {volts} V')
+    return hit[0] if hit else None
+
+
 def supplies(cell, D):
-    """[(name, kind, what it feeds, W on it)]. Watts of the loads, all on at once."""
+    """[(name, kind, purpose, what it feeds, W on it)]. Watts of the loads, all on at once."""
     w = lambda ok: sum(number(d['watts']) for d in D if ok(d))
     v = lambda d, x: number(d['volts']) == x
     out = []
 
-    def one(volts, what, load, at_once=TOGETHER):
+    def one(volts, feeds, what, load, at_once=TOGETHER):
         if not load:
             return
         need = load * at_once / FULL
         kind = next((k for k, most in SIZES[volts] if most >= need), None)
         if not kind:
             raise SystemExit(f'{cell.name}: no supply for {load:.0f} W at {volts} V')
-        out.append((f'G{len(out) + 1}', kind, what, load))
+        out.append((f'G{len(out) + 1}', kind, feeds, what, load))
 
     low = lambda d: v(d, 24) or v(d, 12) or v(d, 5) or v(d, 3.3)
-    one(24, 'electronics, sensors, lamps, fans and pumps, stays on', w(lambda d: low(d) and steady(d)) + 3 * len(cell_drives(D)), 1.0)  # fmt: skip
-    one(24, 'brakes, valves and small motors, goes off in a stop', w(lambda d: low(d) and not steady(d)))
+    one(24, 'electronics', 'electronics, sensors, lamps, fans and pumps', w(lambda d: low(d) and steady(d)) + 3 * len(cell_drives(D)), 1.0)  # fmt: skip
+    one(24, 'brakes and valves', 'brakes, valves and small motors', w(lambda d: low(d) and not steady(d)))
     fast = [d for d in D if d['kind'] == 'motor' and v(d, 48) and 'ODrive' in d['driven_by']]
     axes = w(lambda d: d['kind'] == 'motor' and v(d, 48) and d not in fast)
     if (
         cell.name == 'Lathe'
     ):  # inputs/more.csv: one supply of 1000 W for all. The two fast drives share it, the program limits their current
-        out.append((f'G{len(out) + 1}', 'supply 48 V 1000 W', 'all motors, goes off in a stop', axes + 700))
+        out.append((f'G{len(out) + 1}', 'supply 48 V 1000 W', 'motors', 'all motors', axes + sum(number(d['watts']) for d in fast)))  # fmt: skip
     else:
-        one(48, 'step motors, goes off in a stop', axes)
+        one(48, 'motors', 'step motors', axes)
         for d in fast:
-            out.append((f'G{len(out) + 1}', 'supply 48 V 1500 W' if '60S' in d['item'] else 'supply 48 V 500 W', f'{d["name"]}, goes off in a stop', number(d['watts'])))  # fmt: skip
-    one(48, 'heaters, goes off in a stop', w(lambda d: d['kind'] == 'heater'), 1.0)
+            out.append((f'G{len(out) + 1}', 'supply 48 V 1500 W' if '60S' in d['item'] else 'supply 48 V 500 W', d['name'], d['name'], number(d['watts'])))  # fmt: skip
+    one(48, 'heaters', 'heaters', w(lambda d: d['kind'] == 'heater'), 1.0)
     return out
 
 
@@ -460,5 +480,5 @@ cell_drives = lambda D: [d for d in D if d['kind'] == 'drive']
 
 
 HEAD = (
-    'name,kind,axis,volts,watts,amps,driven_by,signal,safe_state,safety,part,note,added,item,part_number,usd,price_basis,near'
+    'name,kind,axis,volts,watts,amps,driven_by,signal,safe_state,safety,part,note,added,item,part_number,usd,price_basis,near,feeds,feeds_V'
 ).split(',')

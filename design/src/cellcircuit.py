@@ -46,7 +46,7 @@ def area(amps, length, volts, drop, fuse=0.0):
 
 
 def fuse_for(amps):
-    return next(f for f in FUSES if f >= max(1.25 * amps, 2.0))
+    return next(f for f in (*FUSES, 15.0, 20.0) if f >= max(1.25 * amps, 2.0))  # the line has nothing above 10 A
 
 
 class Plan:
@@ -180,6 +180,28 @@ class Plan:
         s.w(t, end, DC, use, 0.5, 24, amps)
 
 
+HOT_MA = 0.25  # mA of leakage of a temperature controller with double insulation. Assumption, the most that IEC 61010-1 would let a person feel is 0.5
+
+
+def controllers(p, f, hot, amps):
+    """230 V for the temperature controllers, from the breaker of the supply that stays on in a stop: they go on showing the temperature, and only the heaters go off.
+    f: that breaker. The fuse stands before the cable to the cell. The controllers have double insulation and no terminal for earth, so the third core goes from bar to bar.
+    """
+    say = 'temperature controllers, live with the stop pressed'
+    p.w((f, '2'), ('F4', 'bar'), BK, say, 1.5, 230, amps)
+    p.w((f, "N'"), ('F4', 'zero 1'), BL, say, 1.5, 230, amps)
+    p.fuses.append(dict(fuse='F4:1', block='F4', kind='glass fuse 5 x 20 mm, slow', amps=1.0, load_A=round(amps, 2), feeds=say, supply=f))  # fmt: skip
+    a, b = ('F4', '1'), ('F4', 'zero 1')
+    for d in hot:
+        p.w(a, (d['name'], 'L'), BK, say, 1.0, 230, amps, cable='W controllers')
+        p.w(b, (d['name'], 'N'), BL, say, 1.0, 230, amps, cable='W controllers')
+        a, b = (d['name'], 'L'), (d['name'], 'N')
+    if p.place('PE') != p.big:
+        p.count['bar PEC'] += 1
+        p.count['bar PE'] += 1
+        p.w(('PEC', p.count['bar PEC']), ('PE', p.count['bar PE']), PE, say, 1.0, 0, cable='W controllers')
+
+
 def mains(p):
     """Breakers, residual current device, contactors and supplies of one cell, all in the cells cabinet."""
     n, c = p.no, p.cell.name
@@ -190,8 +212,15 @@ def mains(p):
     full = lambda d: float(re.search(r'(\d+) W', d['item'])[1]) / EFF[24 if '24 V' in d['item'] else 48] / 230
     rows = []
     for d in G:
-        off = 'goes off in a stop' in d['signal']
+        off = d['feeds'] not in celldevices.STAYS
         rows.append(dict(name=d['name'], to=d['name'], load=load(d), full=full(d), off=off, what=d['signal'], breaker=BREAKER[d['item']], leak=0.75 if '48' in d['item'] else 1.0, terms=('L', 'N')))  # fmt: skip
+    hot = [
+        d for d in p.cell.devices if d['item'] == 'TC1'
+    ]  # temperature controllers live on the mains that a stop leaves on
+    hot_A = sum(num(d['watts']) for d in hot) / 230
+    if hot:
+        r = next(r for r in rows if r['name'] == p.g_on)
+        r.update(load=r['load'] + hot_A, full=r['full'] + hot_A, leak=r['leak'] + HOT_MA * len(hot), what=f'{r["what"]}. Also {len(hot)} temperature controllers over the fuse F4')  # fmt: skip
     for d in servo:
         m = next(x for x in p.cell.devices if x['kind'] == 'motor' and x['driven_by'].startswith(d['name'] + ' '))
         a = num(m['watts']) / 0.8 / 230
@@ -214,7 +243,7 @@ def mains(p):
         i += 1
         f = f'FB{n}{i}'
         a, b = last[r['off']]
-        heat = r['what'].find('heaters') >= 0
+        heat = r['name'] == celldevices.supply(p.cell.devices, 48, 'heaters')
         p.w(a, (f, '1'), BK, 'comb bar', m, 230, stop if r['off'] else r['full'])
         p.w(b, (f, 'N'), BL, 'comb bar', m, 230, stop if r['off'] else r['full'])
         last[r['off']] = ((f, '1'), (f, 'N'))
@@ -235,6 +264,8 @@ def mains(p):
             p.earth(r['to'], 'PE', q)
         else:
             p.w(('PEC', f'{r["to"]}'), (r['to'], 'PE'), PE, f'mains of {r["to"]}', q, 0, cable=cable)
+        if hot and r['name'] == p.g_on:
+            controllers(p, f, hot, hot_A)
         p.circuits.append(circuit(p, f, r['to'], r['what'], r['load'], r['full'], r['leak'], r['breaker'], f'R{n}', f'{ka} and {kb} in series' + (', then both heater contactors' if heat else '') if r['off'] else 'none, stays on in a stop', q, p.length(f, r['to'])))  # fmt: skip
     p.main = (f'FB{n}0', main, total)
     for c_ in p.circuits:
@@ -322,11 +353,16 @@ def drives(p):
         else:  # ODrive: a fast motor on its own supply, or on the one of the axes
             m = mine[0]
             a = num(m['watts']) / 48
-            own = next((g['name'] for g in D if g['kind'] == 'supply' and g['signal'].find(m['name']) >= 0), p.g_48)
-            limit = 1.15 * float(re.search(r'(\d+) W', p.dev[own]['item'])[1]) / 48
-            q = area(a, p.length(own, n), 48, 0.04, limit)
-            p.w((own, '+V'), (n, 'DC+'), BK, f'48 V of {n}, the supply limits it to {limit:.0f} A', q, 48, a, cable=f'W48 {n}')  # fmt: skip
-            p.w((own, '-V'), (n, 'DC-'), BK, f'48 V of {n}, zero', q, 48, a, cable=f'W48 {n}')
+            own = celldevices.supply(D, 48, m['name'])
+            if own:
+                limit = 1.15 * float(re.search(r'(\d+) W', p.dev[own]['item'])[1]) / 48
+                plus, zero, say = (own, '+V'), (own, '-V'), f', the supply limits it to {limit:.0f} A'
+            else:  # it shares the supply of the axes: a fuse of its own, because that supply gives more than its wire carries
+                (f, i), limit = p.feed(f'48 V of {n}', '48', a)
+                plus, zero, say = (f, i), (f, f'zero {i}'), ''
+            q = area(a, p.length(plus[0], n), 48, 0.04, limit)
+            p.w(plus, (n, 'DC+'), BK, f'48 V of {n}{say}', q, 48, a, cable=f'W48 {n}')
+            p.w(zero, (n, 'DC-'), BK, f'48 V of {n}, zero', q, 48, a, cable=f'W48 {n}')
             q = area(num(m['amps']), p.length(n, m['name']), 48, 0.05)
             for x in 'ABC':
                 p.w((n, 'motor ' + x), (m['name'], x), '', f'motor cable of {m["name"]}, screened', q, 48, num(m['amps']), cable=f'WM {m["name"]}')  # fmt: skip
@@ -403,7 +439,11 @@ def signals(p):
         if t == 'USB':
             continue
         own = t == 'IB'
-        if t != 'BUS':
+        if t not in (
+            'BUS',
+            'CAN',
+            'TC1',
+        ):  # the CAN adapter lives on its USB plug, the temperature controllers on 230 V
             a, b = (on_board('supply', '24 V'), on_board('supply', '0 V')) if own else '+-'
             p.w(p.plus('modules', where), (n, a), DC, f'supply of {n}', 0.75, 24, 0.1)
             p.w((n, b), p.tooth('X0', where), DZ, f'supply of {n}', 0.75, 24, 0.1)
@@ -568,7 +608,7 @@ def heaters(p):
     H = [d for d in p.cell.devices if d['kind'] == 'heater']
     if not H:
         return
-    g = next(d['name'] for d in p.cell.devices if d['kind'] == 'supply' and 'heaters' in d['signal'])
+    g = celldevices.supply(p.cell.devices, 48, 'heaters')
     zones = {
         'Press': [d for d in H if p.cell.at[d['name']][1] and H.index(d) < len(H) // 2],
         'Oven': [d for d in H if H.index(d) >= len(H) // 2],
@@ -649,13 +689,11 @@ def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
     p = Plan(cell, no, home, setting, set_)
     p.done, p.fused = set(), {}
     D = cell.devices
-    G = {d['name']: d['signal'] for d in D if d['kind'] == 'supply'}
-    find = lambda what: next((n for n, t in G.items() if what in t), None)
-    p.g_on, p.g_off, p.g_48 = find('electronics'), find('brakes'), find('step motors') or find('all motors')
+    p.g_on, p.g_off, p.g_48 = (celldevices.supply(D, v, k) for v, k in ((24, 'electronics'), (24, 'brakes and valves'), (48, 'motors')))  # fmt: skip
     load = lambda ok: sum(num(d['amps']) for d in D if ok(d))
     p.groups = {
         'sensors': ('on', 0.02 * sum(d['kind'] in ('limit', 'pressure switch', 'probe', 'thermometer', 'other') for d in D) + 0.2),  # fmt: skip
-        'modules': ('on', 0.1 * len(cell.modules) + 0.05),
+        'modules': ('on', 0.1 * sum(m['type'] not in celldevices.POWER for m in cell.modules) + 0.05),
         'drives': ('on', 0.15 * sum(d['item'] == 'D4' for d in D)),
         'outputs': ('on', load(lambda d: d['kind'] in ('lamp', 'fan') and num(d['volts']) == 24 and d['item'] != 'M36F' and d['name'] + ' drive' not in p.dev) + 0.1),  # fmt: skip
         'brakes': ('off', 0.25 * sum(d['kind'] == 'brake' for d in D) + 0.02 * sum(d['kind'] == 'home switch' for d in D)),  # fmt: skip

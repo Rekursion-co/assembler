@@ -2,11 +2,11 @@ name,what,volts,watts,amps,safety,item,part_number,usd,price_basis
 cells cabinet,steel cabinet 1200 x 800 x 300 mm with mounting plate,24,0.0,0.0,no,cells cabinet,775-5381,387.47,exact
 power FC,"in the power cabinet, between the filter and its contactors: feed of the cells cabinet",230,0.0,0.0,no,breaker C32 3P+N,NXB-63 3P+N C32,29.95,similar
 A10,safety controller of the four cells,24,3,0.13,yes,MOSAIC M1S,1100062 with memory card,403.66,exact
-A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
-A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
-A13,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
+A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,237.68,similar
+A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,237.68,similar
+A13,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,237.68,similar
 A14,speed of the grinding wheel,24,3,0.13,yes,MV0,MOSAIC-MV0,459,exact
-A15,8 inputs,24,3,0.13,yes,MI8,1100020,332,exact
+A15,8 inputs,24,3,0.13,yes,MI8,1100020,206.69,similar
 K11,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K12,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K13,"contactor of the laser source, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar

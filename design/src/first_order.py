@@ -16,6 +16,7 @@ import buying
 import first_own
 import first_wire
 import slidein
+import supply
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
 RESERVE = rust('RESERVE')
@@ -37,7 +38,8 @@ MODULE = {
     'LC3': '4-channel load cell transmitter, RS485',
     'ENC2': '2-channel pulse counter, RS485',
     'NET8': 'unmanaged 8 port switch, 24 V',
-    'TC1': 'temperature controller 48x48, RS485',
+    'TC1': 'temperature controller 48x48, 24 V, RS485',
+    'TC1 230 V': 'temperature controller 48x48, RS485',
     'PSU5': 'DDR-15G-5',
 }
 STAGE_KG = 140.0  # brackets, blocks and housings of the stages, as in cost.py
@@ -131,7 +133,8 @@ def uses():
     for p in glob('Machines/*/terminals*.csv'):
         w = owner(rail_of(p))
         for _, t in {(r['slot'], r['terminal']) for r in table(p)}:
-            take('control', MODULE.get(t.split(' ')[0], t), w, 1 / len(split(w)) if w != 'N02' else 0)
+            t = supply.module(rail_of(p), t)
+            take('control', MODULE.get(t) or MODULE.get(t.split(' ')[0], t), w, 1 / len(split(w)) if w != 'N02' else 0)
             if w == 'N02':  # these three rails serve the 24 stations
                 U[known['control', MODULE.get(t.split(' ')[0], t)]]['N02'] += 1
         U[known['central', 'Rails, ducts, terminals, labels']][w] += 1

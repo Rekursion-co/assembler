@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-85 devices, 386 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+85 devices, 384 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -11,14 +11,16 @@
 | FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.68 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
 | FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.84 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
-| FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.41 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
-| FB25 | UHP-500-48: Suction motor, goes off in a stop | L1 | 2.29 | 2.29 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
+| FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.37 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
+| FB25 | UHP-500-48: Suction motor, goes off in a stop | L1 | 2.29 | 2.09 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 
 In front of them stands FB20, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 
+`python evals/cellsupply.py --list` shows what hangs on each supply, and the check without `--list` whether each part gets the voltage that it takes.
+
 ## Cabinet
 
-Cabinet: 235 W of heat, 40.3 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cabinet: 232 W of heat, 40.1 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 These found no room there and stand in the cells cabinet: G1, G2, KB.
 
