@@ -43,7 +43,7 @@ Nobody has measured these minutes. So there are three counts: a poor one, the ex
 | Everything else | 128.0 | 1.8 | 3.4 | 5.1 | Bars, bodies, gluing, setting in the machine |
 | **Taken from people** | **300.0** | **36.6** | **54.6** | **71.5** | |
 | Parts, screws and shims into nests and plates | | 6.5 | 4.3 | 2.9 | |
-| 152 trays filled, carried, emptied, motors plugged in | | 34.6 | 23.9 | 15.8 | |
+| 151 trays filled, carried, emptied, motors plugged in | | 34.6 | 23.9 | 15.8 | |
 | Axes that come back, done again by hand | | 8.3 | 3.1 | 1.3 | |
 | **Work round the cell** | | **49.4** | **31.3** | **19.9** | |
 | **Falls away in a line** | | **-12.8** | **23.2** | **51.5** | |
@@ -72,14 +72,14 @@ Each kind of tray needs its own set of nests: 75 kinds in a line. `src/lists.py`
 | | |
 |---|---:|
 | Axes in a line | 141 |
-| Completely on trays, with something for people, not at all | 81, 44, 16 |
+| Completely on trays, with something for people, not at all | 80, 44, 17 |
 | Kinds of trays with nests | 75 |
 | Nests | 341, of them 296 printed: 14.3 kg of PETG |
 | Ground edges of steel, one for each length of rail | 45 |
 | Nests in which a part could still slide to one side, because a tool needs the place of the wall | 92 |
-| **Trays for one line** | **152** |
+| **Trays for one line** | **151** |
 
-**The last number eats much of the value.** 98 axes need a tray of their own and 27 need two. Each tray takes a person about 9 minutes to fill, carry and empty.
+**The last number eats much of the value.** 97 axes need a tray of their own and 27 need two. Each tray takes a person about 9 minutes to fill, carry and empty.
 
 Why an axis does not go on a tray, or not completely, stands beside it in [axes_on_trays.csv](data/axes_on_trays.csv).
 
@@ -169,7 +169,7 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 - **A full tray never goes through the hatch.** It weighs up to 15 kg. If it is stuck, the lift takes it down: hook and slides of the cell turn by hand, and the screw of the lift has a hexagon for a drill at its upper end ([how](../Lift/README.md)).
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
 - **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
-- **The lists of moves are only simulated (F163).** Each tray is played in both places of the table, beside a full tray in the other one. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 81 as far as the plan above gives them to the cell, 44 in part and 16 not at all.
+- **The lists of moves are only simulated (F163).** Each tray is played in both places of the table, beside a full tray in the other one. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 80 as far as the plan above gives them to the cell, 44 in part and 17 not at all.
 - **A tray takes longer than planned.** A rail tray takes about 21 minutes in the simulation and not 13, the rack with 84 mm of stroke 6. MINUTES
 - Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.

@@ -64,11 +64,25 @@ def pieces():
     return out
 
 
+def candidates():
+    """Axes that lists.py tries to bring on a tray: each one with a step for the cell and a rail that is short enough. Written before anybody knows its trays, so that no axis gets lost."""
+    stages = {(r['axis'], r['item']): r for r in rows('Stages/servo_stages.csv')}
+    longest = defaultdict(float)
+    for (a, _), r in stages.items():
+        longest[a] = max(longest[a], num(r['rail_mm']))
+    out = set()
+    for key, role, *_ in pieces():
+        r = stages.get(key)
+        long = num(r['rail_mm']) + 90 * r['unit'].startswith(('KK', 'MIS')) if r else longest.get(key[0])  # a bought unit is 90 mm longer than its rail
+        if role in STEP and num(STEP[role]['expected']) and not role.startswith(('straight', 'bracket')) and long is not None and long <= P['rail_long_mm']:  # fmt: skip
+            out.add(key)
+    return out
+
+
 def count(case):
     man = {k: num(r[case]) for k, r in MAN.items()}
     on, kind = trays()
     does = {k: set().union(*(DOES[kind[q]] for q in v)) for k, v in on.items() if v}
-
     by_role, taken, cell, people, sec = Counter(), Counter(), Counter(), defaultdict(Counter), Counter()
     laid, small, done = Counter(), Counter(), set()
     for key, role, n, minutes, long in pieces():
@@ -118,7 +132,9 @@ def counts():
     out.append(dict(what='first run of each kind watched, first line only', **{c: round(all_[c]['first'] / 60, 2) for c in CASES}))  # fmt: skip
     write('people.csv', out)
     e = all_['expected']
-    write('line_axes.csv', [dict(axis=k[0], item=k[1], takes_min=round(e['cell'][k], 2), people_min=round(sum(e['people'][k].values()), 2), cell_s=round(e['sec'][k], 1), whole='yes' if k in e['done'] else 'no') for k in sorted(e['cell'])])  # fmt: skip
+    empty = dict(takes_min=0, people_min=0, cell_s=0)
+    line = {k: dict(takes_min=round(e['cell'][k], 2), people_min=round(sum(e['people'][k].values()), 2), cell_s=round(e['sec'][k], 1)) for k in e['cell']}  # fmt: skip
+    write('line_axes.csv', [dict(axis=k[0], item=k[1], **line.get(k, empty)) for k in sorted(candidates())])
     work = {}
     for c in CASES:
         for k in all_[c]['cell']:
