@@ -31,23 +31,6 @@ PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,4,cells cabinet,earth bar in the cells cabinet,28,earth
 PEC,5,cells cabinet,earth bar in the cells cabinet,93,earth
 PEC,main 4,cells cabinet,earth bar in the cells cabinet,348,earth of the cell
-X home,1,cabinet,"24 V, group  home",44,X home
-X home,2,cabinet,"24 V, group  home",45,X home
-X motor,A+,cabinet,"24 V, group  motor",31,"motor cable of X motor, screened"
-X motor,A-,cabinet,"24 V, group  motor",32,"motor cable of X motor, screened"
-X motor,B+,cabinet,"24 V, group  motor",33,"motor cable of X motor, screened"
-X motor,B-,cabinet,"24 V, group  motor",34,"motor cable of X motor, screened"
-X motor encoder,0 V,cabinet,"24 V, group  motor encoder",36,encoder of X motor
-X motor encoder,5 V,cabinet,"24 V, group  motor encoder",35,encoder of X motor
-X motor encoder,A+,cabinet,"24 V, group  motor encoder",37,encoder of X motor
-X motor encoder,A-,cabinet,"24 V, group  motor encoder",38,encoder of X motor
-X motor encoder,B+,cabinet,"24 V, group  motor encoder",39,encoder of X motor
-X motor encoder,B-,cabinet,"24 V, group  motor encoder",40,encoder of X motor
-X scale,0 V,cabinet,"24 V, group  scale",165,um
-X scale,5 V,cabinet,"24 V, group  scale",164,um
-X scale,A,cabinet,"24 V, group  scale",166,um
-X scale,B,cabinet,"24 V, group  scale",167,um
-X scale,Z,cabinet,"24 V, group  scale",168,um
 X0,1,cabinet,zero of 24 V,142 144,zero for modules
 X0C,0,cells cabinet,zero of 24 V in the cells cabinet,313 315 320 322 334 336,coil K41
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,29 30,inputs see 24 V as on

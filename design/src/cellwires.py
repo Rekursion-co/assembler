@@ -200,13 +200,20 @@ def phases(plans, line):
     return main, best[1], best[2]
 
 
+def is_strip(d):
+    """A block of terminals in a cabinet. An axis has the same letter, but the motor and the switch of X have a space in their names."""
+    if ' ' in d:
+        return False
+    return d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '0123' and not d.startswith('FB')  # fmt: skip
+
+
 def terminals(plan, wires):
     """[(strip, number, wires on it)], one line for each terminal of a comb or a strip."""
     use = C.OrderedDict()
     for w in wires:
         for e in ('from', 'to'):
             d, t = w[e + '_device'], w[e + '_terminal']
-            if d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '0123' and not d.startswith('FB'):  # fmt: skip
+            if is_strip(d):
                 use.setdefault((d, t.split('.')[0]), []).append((w['wire'], w['use']))
     place = lambda d: plan.home.get(d, plan.big if d in ('XA', 'X0C', 'PEC', 'F0') else 'cabinet')
     out = []

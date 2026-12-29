@@ -50,6 +50,10 @@ Axis,cable 6 x 0.5 mm2,cable 6 x 0.5 mm2,9.8,m,1.35,13.22,guess,"0.30 a metre an
 Axis,cable 1 x 6 mm2,cable 1 x 6 mm2,11.4,m,2.4,27.46,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Axis,cable 1 x 10 mm2,cable 1 x 10 mm2,4.6,m,3.8,17.56,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Axis,network lead 1.5 m,network lead Cat 6 1.5 m,3,pieces,2.4311,7.29,similar,"AUD 3.75 without tax. https://www.accesscomms.com.au/patch-cables/slim-cat6-u-utp-patch-cable-1-5m-blue/ read in a search result, seen 29 December 2026",
+Axis,energy chain 15 mm high inside,nylon chain 15 x 20 with two ends,1,pieces of 1 m,6.6,6.6,similar,"15 x 20 with both ends: EUR 5.61 without tax for 1 m, at US$1.17. Its bend is 28 mm and ours is 50. https://www.motedis.es/en/Energy-chain-15-x-20-H-x-W-1-m-length, seen 29 December 2026","Pull: 15 x 20 mm inside, bend 50 mm, 864 mm long"
+Axis,energy chain 25 mm high inside,nylon chain 25 mm high inside with two ends,1,pieces of 1 m,29.4,29.4,similar,"25 x 50 with two ends: AUD 49.89 with 10 % tax for 1 m. https://www.makerstore.com.au/product/hard-dragchain-25x50/, read in a search result, seen 28 December 2026","Y: 25 x 57 mm inside, bend 55 mm, 540 mm long"
+Axis,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
+Axis,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",1.4,m,1.5,2.15,guess,"cut from sheet by the mill cell, holes for M4","14 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Axis,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Axis,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 all,LC1D09BD,LC1D09BD,4,pieces,70.06,280.24,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026",
@@ -66,7 +70,7 @@ all,small computer,item 3256810373303840,1,pieces,254.77,254.77,similar,"""Intel
 all,supply 24 V 120 W,NDR-120-24,1,pieces,30,30.0,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026",
 all,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all,breaker 1P+N,NXB-63 1P+N,9,pieces,5.76,51.84,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
-all,terminal,"terminal 2.5 mm2, two wires",109,pieces,0.6,65.4,guess,not looked up,
+all,terminal,"terminal 2.5 mm2, two wires",97,pieces,0.6,58.2,guess,not looked up,
 all,fuse terminal,terminal for a blade fuse with its fuse,16,pieces,5,80.0,guess,not looked up,
 all,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,
 all,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,

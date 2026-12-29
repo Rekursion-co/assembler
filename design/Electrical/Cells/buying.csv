@@ -265,7 +265,7 @@ all four,small computer,item 3256810373303840,1,pieces,254.77,254.77,similar,"""
 all four,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. https://www.masterelectronics.com/en/mean-well/ndr24024-48253671.html seen 28 December 2026,
 all four,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all four,breaker 1P+N,NXB-63 1P+N,22,pieces,5.76,126.72,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
-all four,terminal,"terminal 2.5 mm2, two wires",403,pieces,0.6,241.8,guess,not looked up,
+all four,terminal,"terminal 2.5 mm2, two wires",362,pieces,0.6,217.2,guess,not looked up,
 all four,fuse terminal,terminal for a blade fuse with its fuse,52,pieces,5,260.0,guess,not looked up,
 all four,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,
 all four,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,

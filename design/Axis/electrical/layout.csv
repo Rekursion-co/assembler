@@ -1,21 +1,9 @@
 cabinet,device,kind,x,y,width,height,depth
 Axis: Control box,M4,input board,15.0,65.0,160,30,120
-Axis: Control box,X home:1,terminal,180.0,10,5.2,45,45
-Axis: Control box,X home:2,terminal,185.2,10,5.2,45,45
-Axis: Control box,X motor:A+,terminal,190.4,10,5.2,45,45
-Axis: Control box,X motor:A-,terminal,195.6,10,5.2,45,45
-Axis: Control box,X motor:B+,terminal,200.8,10,5.2,45,45
-Axis: Control box,X motor:B-,terminal,206.0,10,5.2,45,45
-Axis: Control box,X motor encoder:0 V,terminal,211.2,10,5.2,45,45
-Axis: Control box,X motor encoder:5 V,terminal,216.4,10,5.2,45,45
-Axis: Control box,X motor encoder:A+,terminal,221.6,10,5.2,45,45
-Axis: Control box,X motor encoder:A-,terminal,226.8,10,5.2,45,45
-Axis: Control box,X motor encoder:B+,terminal,232.0,10,5.2,45,45
-Axis: Control box,X motor encoder:B-,terminal,237.2,10,5.2,45,45
-Axis: Control box,X0:1,terminal,242.4,10,5.2,45,45
-Axis: Control box,XB:1,terminal,247.6,10,5.2,45,45
-Axis: Control box,XB:2,terminal,252.8,10,5.2,45,45
-Axis: Control box,Xmodules:1,terminal,258.0,10,5.2,45,45
+Axis: Control box,X0:1,terminal,180.0,10,5.2,45,45
+Axis: Control box,XB:1,terminal,185.2,10,5.2,45,45
+Axis: Control box,XB:2,terminal,190.4,10,5.2,45,45
+Axis: Control box,Xmodules:1,terminal,195.6,10,5.2,45,45
 axis cabinet,Axis U1,D4,269,543.8,39,160,135
 axis cabinet,Axis U2,D4,313,543.8,39,160,135
 axis cabinet,Axis U3,D4,357,543.8,39,160,135

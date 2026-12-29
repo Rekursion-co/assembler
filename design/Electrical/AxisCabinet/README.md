@@ -37,8 +37,8 @@ The axis cabinet has 1 fan(s) of 55 m³/h.
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
 | Lift | 746 | 6 | 741 |
-| Axis | 1,043 | 796 | 247 |
-| all | 2,360 | 0 | 2,360 |
-| **sum** | **4,150** | 802 | **3,348** |
+| Axis | 1,090 | 796 | 294 |
+| all | 2,353 | 0 | 2,353 |
+| **sum** | **4,189** | 802 | **3,387** |
 
 [buying.csv](buying.csv) has every line. 16 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

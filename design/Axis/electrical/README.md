@@ -45,7 +45,20 @@ These signals are not part of the safety circuit. The program reads them before 
 
 ## Cables that move
 
-Nobody has looked for their places yet: `python design/src/cellloops.py` does that as soon as the drawings of the cell stand. Their lengths are counted from place to place.
+7 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| Gripper | Y | 3 | loop in spiral wrap | 47.4 | 258 | 88 mm of strap, side -x at 1120 390 2636 | 153 mm of strap, side -x at 1097 435 2626 |
+| Probe | Y | 1 | loop in spiral wrap | 45.4 | 237 | 44 mm of strap, side -x at 1060 384 2691 | 5 mm of strap, side +y at 1084 488 2654 |
+| Pull | base | 1 | chain 15 x 20, bend 50 | 50.0 | 864 | 82 mm of strap, side +z at 1228 703 2562 | 19 mm of strap, side +x at 1348 25 2543 |
+| Side | Y | 3 | loop in spiral wrap | 47.4 | 279 | 84 mm of strap, side +y at 1064 480 2691 | 15 mm of strap, side -x at 1086 371 2622 |
+| Upright | Y | 3 | loop in spiral wrap | 47.4 | 239 | 104 mm of strap, side -y at 1032 493 2778 | 140 mm of strap, side -y at 1075 526 2752 |
+| X | base | 8 | loop in spiral wrap | 54.7 | 545 | 4 mm of strap, side +z at 1651 496 2407 | 54 mm of strap, side -z at 1365 605 2354 |
+| Y | base | 21 | chain 25 x 57, bend 55 | 55.0 | 540 | 154 mm of strap, side -x at 1141 394 2628 | 68 mm of strap, side +x at 1390 391 2659 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
 
 ## Order of work
 

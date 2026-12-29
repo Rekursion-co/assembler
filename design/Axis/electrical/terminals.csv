@@ -29,18 +29,6 @@ PEC,4,axis cabinet,earth bar in the axis cabinet,30,earth
 PEC,5,axis cabinet,earth bar in the axis cabinet,92,earth
 PEC,6,axis cabinet,earth bar in the axis cabinet,152,earth
 PEC,main 7,axis cabinet,earth bar in the axis cabinet,331,earth of the cell
-X home,1,cabinet,"24 V, group  home",166,X home
-X home,2,cabinet,"24 V, group  home",167,X home
-X motor,A+,cabinet,"24 V, group  motor",156,"motor cable of X motor, screened"
-X motor,A-,cabinet,"24 V, group  motor",157,"motor cable of X motor, screened"
-X motor,B+,cabinet,"24 V, group  motor",158,"motor cable of X motor, screened"
-X motor,B-,cabinet,"24 V, group  motor",159,"motor cable of X motor, screened"
-X motor encoder,0 V,cabinet,"24 V, group  motor encoder",161,encoder of X motor
-X motor encoder,5 V,cabinet,"24 V, group  motor encoder",160,encoder of X motor
-X motor encoder,A+,cabinet,"24 V, group  motor encoder",162,encoder of X motor
-X motor encoder,A-,cabinet,"24 V, group  motor encoder",163,encoder of X motor
-X motor encoder,B+,cabinet,"24 V, group  motor encoder",164,encoder of X motor
-X motor encoder,B-,cabinet,"24 V, group  motor encoder",165,encoder of X motor
 X0,1,cabinet,zero of 24 V,216 218,zero for modules
 X0C,0,axis cabinet,zero of 24 V in the axis cabinet,297 299 304 306 318 320,coil K71
 X0C,1,axis cabinet,zero of 24 V in the axis cabinet,32 36,zero of G1

@@ -29,18 +29,6 @@ PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,main 3,cells cabinet,earth bar in the cells cabinet,337,earth of the cell
-X home,1,cabinet,"24 V, group  home",120,X home
-X home,2,cabinet,"24 V, group  home",121,X home
-X motor,A+,cabinet,"24 V, group  motor",110,"motor cable of X motor, screened"
-X motor,A-,cabinet,"24 V, group  motor",111,"motor cable of X motor, screened"
-X motor,B+,cabinet,"24 V, group  motor",112,"motor cable of X motor, screened"
-X motor,B-,cabinet,"24 V, group  motor",113,"motor cable of X motor, screened"
-X motor encoder,0 V,cabinet,"24 V, group  motor encoder",115,encoder of X motor
-X motor encoder,5 V,cabinet,"24 V, group  motor encoder",114,encoder of X motor
-X motor encoder,A+,cabinet,"24 V, group  motor encoder",116,encoder of X motor
-X motor encoder,A-,cabinet,"24 V, group  motor encoder",117,encoder of X motor
-X motor encoder,B+,cabinet,"24 V, group  motor encoder",118,encoder of X motor
-X motor encoder,B-,cabinet,"24 V, group  motor encoder",119,encoder of X motor
 X0,1,cabinet,zero of 24 V,32 36,zero of G1
 X0,2,cabinet,zero of 24 V,39 97,zero of 24 V
 X0,3,cabinet,zero of 24 V,136 139,supply of M1

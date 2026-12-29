@@ -199,6 +199,11 @@ def check(T):
     shared = {d['name'] for d in T[SHARED]['devices']}
     allw = [(c, w) for c in (*CELLS, SHARED) for w in T[c]['wires']]
     placed = {i['device'] for c in (*CELLS, SHARED) for i in T[c]['layout']}
+    for c in CELLS:  # what stands at its machine is no terminal that somebody buys and mounts
+        far = {d['name'] for d in T[c]['devices']}
+        for k, L in (('terminals', [r['strip'] for r in T[c]['terminals']]), ('layout', [r['device'].rsplit(':', 1)[0].removeprefix(f'{c} ') for r in T[c]['layout'] if r['kind'] in ('terminal', 'fuse terminal')])):  # fmt: skip
+            for n in sorted(far & set(L)):
+                say(c, f'{n} stands in {k}.csv as a row of terminals, and it is no terminal')
     for c in (*CELLS, SHARED):
         own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
         if c == SHARED:
@@ -655,6 +660,8 @@ def plants_lift():
         ('the motor under test has 48 V that a stop leaves on', put('Axis', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='G1', from_terminal='+V')),  # fmt: skip
         ('the motor under test hangs on no drive', lambda T: next(d for d in T['Axis']['devices'] if d['name'] == 'Tray motor 1').update(driven_by='')),  # fmt: skip
         ('a torque ring without its wires', lose('Axis', 'Side torque ring')),
+        ('a motor in the list of terminals', lambda T: T['Axis']['terminals'].append(dict(T['Axis']['terminals'][0], strip='X motor', terminal='A+'))),  # fmt: skip
+        ('a switch among the terminals of a box', lambda T: T['Axis']['layout'].append(dict(T['Axis']['layout'][1], device='X home:1', kind='terminal'))),  # fmt: skip
         ('nobody watches the hatch of the axis cell', lambda T: T['Axis'].update(contacts=[r for r in T['Axis']['contacts'] if 'Hatch' not in r['device']])),  # fmt: skip
         ('24 V on a small actuator', put('Axis', dict(to_device='Hook actuator', from_device='X12C?', to_terminal=r'\+'), from_device='F1', from_terminal='1')),  # fmt: skip
         ('the camera at a socket that is taken', put('Axis', dict(to_device='Camera'), from_terminal='USB 1')),
