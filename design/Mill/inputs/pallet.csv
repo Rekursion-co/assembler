@@ -11,7 +11,7 @@ hole_first_v,23,mm,"bar that closes a row of 6 mm, the smallest"
 hole_each,20,mm,from column to column
 holes,22,columns,
 families,4,columns,"columns stand 4 mm further back one after the other, so a thread comes every 16 mm in each column. Every fourth column fits a place of a bar"
-thread_mm,13,mm,length of thread M5 in the pallet
+thread_mm,14.5,mm,"length of thread M5 in the pallet. A screw M5x20 reaches 13.3 mm into it, and a tap cuts no full thread at its end. The hole is 2.5 mm deeper"
 clamp_first,30,mm,u of the first clamp of a bar
 clamp_each,20,mm,from clamp to clamp
 clamps,23,pieces,in one bar
@@ -41,6 +41,7 @@ clear,0.9,mm,least height of any tool over the bars
 full_kg,20,kg,"heaviest full pallet. Arm, store and Y drive are counted for this"
 turn_mm,120,mm,one more clamp for each full 120 mm of a blank
 bar_N,8000,N,"M5x20 of 12.9 at 7 Nm, half of what it can bear"
+bar_Nm,7,Nm,"torque of these screws. The usual 4.8 Nm of a screw in aluminium would press with 5,500 N only"
 dry,0.15,x,friction of steel on aluminium (assumption)
 joint,100,N/um,"stiffness of a bar against sliding on the pallet, for each screw M5. Low guess for about 2 cm2 of milled metal pressed together with 8,000 N. Trial P31 bends a pallet"
 key_Nm,6.6,Nm,"a key of 3 mm breaks above this, ISO 2936"

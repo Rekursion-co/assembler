@@ -9,7 +9,7 @@ LI007,7,Axis lift slide back,1,EN AW-6082-T6,plate,10,120,340,"sawn to size, 0/+
 LI008,8,Axis lift slide left,1,EN AW-6082-T6,plate,16,88,340,"sawn to size, 0/+0.5",1.247,1.293,workshop outside: milling,mill cell,
 LI009,9,Axis lift shoe + Axis lift shoe 2 + Axis lift shoe 3 + Axis lift shoe 4,4,POM-C,plate,8,50,50,"sawn to size, 0/+0.5, finished size 6.9 x 50 x 50",0.02151,0.1128,workshop outside: milling,workshop outside: milling,
 LI010,10,Axis lift slide right,1,EN AW-6082-T6,plate,16,88,340,"sawn to size, 0/+0.5",1.246,1.293,workshop outside: milling,mill cell,
-LI011,11,Axis lift home flag,1,S275JR,sheet,2,40,42,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.02484,0.02638,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+LI011,11,Axis lift home flag,1,S275JR,sheet,2,40,40,cut to size,0.02484,0.02512,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LI012,12,Axis lift shoe 5 + Axis lift shoe 6 + Axis lift shoe 7 + Axis lift shoe 8,4,POM-C,plate,8,50,50,"sawn to size, 0/+0.5, finished size 6.9 x 50 x 50",0.02151,0.1128,workshop outside: milling,workshop outside: milling,
 LI013,13,Axis lift beam,1,EN AW-6082-T6,tube 40 x 40 x 3,3,40,658,"sawn 2 mm longer, both ends milled",0.7864,0.7888,"metal dealer, then a workshop outside: milling, welding","metal dealer, then a workshop outside: milling, welding",Axis lift slide front: welded; Axis lift arm: welded; Axis lift arm 2: welded; Axis lift arm 3: welded; Axis lift arm 4: welded
 LI014,14,Axis lift strip + Axis lift strip 2,2,POM-C,flat,12,20,685,"sawn to size, 0/+0.5",0.2283,0.4636,workshop outside: milling,workshop outside: milling,

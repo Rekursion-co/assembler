@@ -35,3 +35,9 @@ Lift,* screw,M12 x 1,"Made of threaded rod M16, 2,440 mm long. The thread M16 st
 Lift,* nut,,"Thread M16-6H through it, chamfers of 1 mm at both ends. The two flats lie opposite each other, 24 -0.05/-0.1 apart"
 Lift,* nut housing,,The slot is 24.2 +0.1/0 wide. Corners up to R8 do no harm: neither nut reaches into them
 Lift,* wall *,,"Edges sealed with paint. Take full sheets of 2,500 x 1,250"
+Mill/pallet,Pallet,,"Take the burr off every groove and thread with a flat stone, because the bars have to lie on the top. Break the edges of the grooves by no more than 0.1. A countersink at a thread may be 5.2 mm wide and no more. Stamp the numbers 1 to 6 into the front edge"
+Mill/pallet,Bar,,"Buy the steel already quenched and tempered (C45+QT, yield 430 or more) and do not harden it afterwards, it would bend. The pockets on one side can bend it as well: rough them, let the bar lie loose, then mill the stop face and the ribs. Break the edges by 0.2, those of the ribs by 0.1. No burr in the pockets and on the underside"
+Mill/pallet,Front stop,,"The same steel as the bars. Break the edges by 0.2, those of the ribs by 0.1. No burr on the underside"
+Mill/pallet,Jaw*,,"Flat bar 12 x 4, cut to 11.6 long. The hole has a flat floor: use an end mill that cuts over its middle. Break the edges by 0.3"
+Mill/pallet,Clamp screw*,,"Set screw with a long pin, ISO 4028 M6 x 12 - 45H, hexagon 3. Drawn are its thread and its pin, not the hexagon"
+Mill/pallet,Board,,The size is an example: cut each board 4 mm shorter and 5 mm narrower than its blank. All boards of one row from the same sheet

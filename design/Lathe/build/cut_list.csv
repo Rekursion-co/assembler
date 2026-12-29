@@ -72,6 +72,6 @@ LA070,70,Hinge bar + Hinge bar 2 + Hinge bar 3,3,EN AW-6082-T6,flat,8,10,120,"sa
 LA071,71,Hinge plate + Hinge plate 2 + Hinge plate 3,3,EN AW-6082-T6,flat,6,9.5,120,"sawn to size, 0/+0.5",0.01815,0.0554,workshop outside: milling,mill cell,
 LA072,72,Hatch lock plate + Hatch lock plate 2 + Hatch lock plate 3,3,EN AW-5754-H22,plate,70,69,155,"sawn to size, 0/+0.5, finished size 60.5 x 69 x 155",0.367,5.997,"workshop outside: milling, welding","mill cell, welding outside",Housing front: welded
 LA073,73,Hatch key bar + Hatch key bar 2 + Hatch key bar 3,3,EN AW-6082-T6,flat,10,20,40,"sawn to size, 0/+0.5",0.02091,0.0648,workshop outside: milling,mill cell,
-LA074,74,Housing filter cover,1,EN AW-5754-H22,sheet,2,138,382,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.2677,0.2815,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+LA074,74,Housing filter cover,1,EN AW-5754-H22,sheet,2,138,364,cut to size,0.2677,0.2682,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA075,75,Filter cover bar + Filter cover bar 2,2,EN AW-6082-T6,flat,8,16,132,"sawn to size, 0/+0.5",0.04506,0.09124,workshop outside: milling,mill cell,
 LA076,76,Cable bar + Cable bar 2,2,EN AW-6082-T6,flat,10,20,68,"sawn to size, 0/+0.5",0.03645,0.07344,workshop outside: milling,mill cell,

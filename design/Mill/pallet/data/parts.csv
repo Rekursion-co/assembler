@@ -1,5 +1,5 @@
 no,name,group,make,material,size,kg,usd,note
-1,Pallet,base,mill,EN AW-6082,500x240x25,7.544,,"about 305 threads M5, not drawn"
+1,Pallet,base,mill,EN AW-6082,500x240x25,7.531,,"plate EN AW-6082-T651, stretched, so that it stays flat. The 303 threads M5 stand in patterns.csv, not in the shapes"
 2,Front stop,base,mill,C45,460x10x13,0.447,,stays on the pallet
 3,Board,base,sheet,POM-C,146x55x5,0.0566,,
 4,Blank,base,mill,EN AW-6082,150x60x25,0.6075,,

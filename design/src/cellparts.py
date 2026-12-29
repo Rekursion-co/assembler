@@ -10,12 +10,16 @@ import ast, collections as C, csv, math, pathlib, re, sys
 sys.dont_write_bytecode = True
 import numpy as np
 
+import cellpattern
 import cellsets
 import fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 CELLS = cellsets.ALL
-UNITS = ('Linear',)  # our own linear unit, two cells of the first line stand on it
+UNITS = {  # no cells, but made and drawn the same way
+    'Linear': 'our own linear unit',  # two cells of the first line stand on it
+    'Mill/pallet': 'the pallets of the mill cell',
+}
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'
 
@@ -77,6 +81,7 @@ class Shape:
         s.hi = np.array([float(r[k]) for k in ('x1', 'y1', 'z1')])
         s.rod = r['shape'] == 'rod'
         s.r, s.inner, s.k = float(r['r'] or 0), float(r['inner'] or 0), None
+        s.row = None  # the pattern that it belongs to
         s.c = (s.lo + s.hi) / 2
         L = s.hi - s.lo
         s.lean = (
@@ -140,6 +145,8 @@ class Part:
         s.listed_kg, s.usd = float(r['kg'] or 0), r['usd']
         s.add, s.cut, s.bought = [], [], r['make'] == 'buy'
         s.holes, s.bores, s.pins, s.pockets, s.seats, s.leans = [], [], [], [], [], []
+        s.patterns, s.details, s.pieces = [], [], None  # pieces: how many the workshop makes, if not one of each
+        s.grade = s.stock = ''  # better words for what it is made from
 
     def close(s):
         s.lo = np.min([q.min for q in s.add], axis=0)
@@ -200,6 +207,7 @@ class Screw:
         s.w = way[s.k]
         s.names = r['parts'].split(' + ')
         s.text = f"{s.size}x{s.long:g}"
+        s.nm = None  # torque that this joint asks for, if it is not the usual one
 
     def to(s, t):
         """Place on the axis, t mm behind the point where the head sits before it is sunk."""
@@ -212,14 +220,19 @@ class Cell:
     def __init__(s, name):
         s.name, d = name, f'{name}/data'
         s.parts = [Part(r) for r in rd(f'{d}/parts.csv')]
+        s.order = cellpattern.take(s)
         s.by = {p.name: p for p in s.parts}
+        ours = lambda names: all(n in s.by for n in names)
         for r in rd(f'{d}/shapes.csv'):
-            q = Shape(r)
-            (s.by[r['name']].add if r['what'] == 'add' else s.by[r['name']].cut).append(q)
+            if r['name'] in s.by:
+                (s.by[r['name']].add if r['what'] == 'add' else s.by[r['name']].cut).append(Shape(r))
         [p.close() for p in s.parts]
-        s.screws = [Screw(i, r) for i, r in enumerate(rd(f'{d}/screws.csv'), 1)]
-        s.held = rd(f'{d}/held.csv')
-        s.around = [tuple(float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')) for r in rd(f'{d}/around.csv')]
+        s.screws = [Screw(i, r) for i, r in enumerate(rd(f'{d}/screws.csv'), 1) if ours(r['parts'].split(' + '))]
+        s.held = [r for r in rd(f'{d}/held.csv') if r['part'] in s.by]
+        s.around = [tuple(float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')) for r in cellpattern.some(f'{d}/around.csv')]  # fmt: skip
+        s.patterns, s.limits = cellpattern.patterns(name), cellpattern.limits(name)
+        for r in cellpattern.some(f'{d}/details.csv'):
+            s.by[r['part']].details.append(r)
         s.points = []
         s.facts = rd('inputs/cell_bought.csv')
         s.ties = C.defaultdict(list)
@@ -227,6 +240,7 @@ class Cell:
             s.ties[r['part']].append((r['by'], r['how'], True))
             s.ties[r['by']].append((r['part'], r['how'], False))
         s.follow()
+        cellpattern.pull(s)
         s.bored()
         s.pocketed()
         s.railed()
@@ -382,6 +396,8 @@ class Cell:
                 continue
             seen = set()
             for q in p.cut:
+                if q.row:
+                    continue
                 if q.lean:
                     s.leaning(p, q)
                 elif q.rod:
@@ -439,7 +455,7 @@ class Cell:
             if p.bought:
                 continue
             for q in p.cut:
-                if q.rod:
+                if q.rod or q.row:
                     continue
                 lo, hi = np.maximum(q.lo, p.lo), np.minimum(q.hi, p.hi)
                 if np.any(hi - lo < 0.02):
