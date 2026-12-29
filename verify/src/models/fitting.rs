@@ -698,26 +698,29 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
     let g = |n: &str| p(d, n);
     let key = |r: &Row| (r["axis"].to_string(), r["item"].to_string());
     let or = |v: f64| if v.is_nan() { 0.0 } else { v };
-    let mut length: BTreeMap<(String, String), f64> = BTreeMap::new();
-    let mut longest: BTreeMap<String, f64> = BTreeMap::new();
-    let mut kind: BTreeMap<(String, String), String> = BTreeMap::new();
-    for r in d.rows("Stages/servo_stages.csv").iter() {
-        let l = or(r.f("rail_mm"));
-        let far = longest.entry(r["axis"].to_string()).or_default();
-        *far = far.max(l);
-        let unit = r["unit"].starts_with("KK") || r["unit"].starts_with("MIS");
-        length.insert(key(r), l + if unit { 90.0 } else { 0.0 });
-        let way: String = r["arrangement"].chars().take(14).collect();
-        kind.insert(key(r), format!("{} {} {} {l:.0} {} {way}", &r["unit"], &r["maker"], &r["lead"], &r["motor"]));
+    // which trays an axis has, and which steps a tray of that kind does. A step without a tray stays with people
+    let shape: BTreeMap<String, String> =
+        d.rows("Axis/data/trays.csv").iter().map(|r| (r["name"].to_string(), r["template"].to_string())).collect();
+    let mut trays: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
+    for r in d.rows("Axis/data/axes_on_trays.csv").iter() {
+        trays.insert(key(r), r["trays"].split("; ").filter(|t| !t.is_empty()).map(String::from).collect());
     }
-    let fits = |k: &(String, String)| length.get(k).or(longest.get(&k.0)).is_some_and(|l| *l <= man("long"));
+    let does = d.rows("Axis/inputs/tray_does.csv");
+    let on_tray = |k: &(String, String), role: &str| {
+        trays.get(k).is_some_and(|names| {
+            names
+                .iter()
+                .filter_map(|t| shape.get(t))
+                .any(|t| does.iter().any(|r| &r["tray"] == t && &r["step"] == role))
+        })
+    };
     let mut out: BTreeMap<String, Hours> = BTreeMap::new();
     let mut kinds = BTreeSet::new();
     let mut straight = BTreeSet::new();
     let mut see = |k: (String, String), role: String, n: f64, long: f64, minutes: f64| {
         let Some(s) = steps.iter().find(|s| s["role"] == role) else { return };
         let share = s.f(case);
-        if share <= 0.0 || !fits(&k) {
+        if share <= 0.0 || !on_tray(&k, &role) {
             return;
         }
         let h = out.entry(k.0.split('/').next().unwrap_or_default().to_string()).or_default();
@@ -727,7 +730,7 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
             h.people += if role == "small part" { n * man("screw") } else { n * man("lay") } / 60.0;
             if !bracket {
                 h.axes.insert(k.clone());
-                kinds.extend(kind.get(&k).cloned());
+                kinds.extend(trays[&k].iter().cloned());
             }
         }
         let screws = match &s["screws"] {
@@ -760,11 +763,15 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
         let role = format!("bracket {} {}", if made { "made" } else { "plain" }, &r["role"]);
         see(key(r), role, 1.0, 0.0, if made { 8.0 } else { 3.0 });
     }
-    let each = man("plug") + man("tray") / man("on_tray") + man("out") + man("again") * man("again_min");
-    let sec = g("tray_s") / man("on_tray") + g("look_s") + g("runin_s") + g("bits") * g("bit_s");
+    let moves = ["screw_drive", "bought_unit", "inline_unit"]; // their motor runs in the cell
     for h in out.values_mut() {
-        h.people += h.axes.len() as f64 * each / 60.0;
-        h.cell = (h.cell + h.axes.len() as f64 * sec / 3600.0) / g("ready");
+        let names = || h.axes.iter().flat_map(|k| &trays[k]);
+        let n = names().count() as f64;
+        let runs = names().filter(|t| shape.get(*t).is_some_and(|t| moves.contains(&t.as_str()))).count() as f64;
+        let again = h.axes.len() as f64 * man("again") * man("again_min");
+        h.people += (runs * man("plug") + n * (man("tray") + man("out")) + again) / 60.0;
+        let sec = n * (g("tray_s") + g("look_s") + g("bits") * g("bit_s")) + runs * g("runin_s");
+        h.cell = (h.cell + sec / 3600.0) / g("ready");
     }
     (out, kinds.len())
 }
@@ -869,10 +876,10 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
             .basis("data/moves.csv with speeds and starts of data/axes.csv, and a rest at each screw"),
         most("fitting.count", "Difference between the list of the work and the same work counted again", off.value().map(|v| round(v, 2)), "%", 1.0)
             .worst(off.at)
-            .basis("Parts/mechanics.csv, Stages/adapters.csv and servo_stages.csv against data/work.csv, for all three counts"),
+            .basis("Parts/mechanics.csv, Stages/adapters.csv and the trays of each axis against data/work.csv, for all three counts"),
         least("fitting.share", "Hours at the axes that a later line really saves, of all of them", round(100.0 * net[1] / all, 1), "%", 12.0)
             .worst(format!("{:.0} of {all:.0} h. {text}", net[1]))
-            .basis("step by step, inputs/steps.csv and people.csv")
+            .basis("step by step, inputs/steps.csv and people.csv, only steps that a tray of the axis really does")
             .note(format!("Poor count {:.0} h, best count {:.0} h. All minutes are assumptions", net[0], net[2])),
         most("fitting.time", "Days with two shifts that the cell works for one line", round(cell_h / 16.0, 1), "days", 10.0)
             .worst(format!("{cell_h:.0} h, ready {:.0} % of the time", 100.0 * g("ready")))

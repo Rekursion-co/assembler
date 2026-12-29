@@ -1222,7 +1222,7 @@ LAST = dt.date(2099, 1, 1)  # firstline.py puts the real last day here when it k
 def plan(R, fast=None):
     """Order dates by the rule of buying.py: (rows by supplier, days, what has no supplier, trials without a part, what waits for a trial of the cells).
 
-    The pieces of the trials P12 to P34 are ordered on the first day. What a cell needs besides waits until its trials have passed, or goes with
+    The pieces of the trials P12 to P35 are ordered on the first day. What a cell needs besides waits until its trials have passed, or goes with
     everything else when cells_before_trials says yes. fast asks for one of the two ways whatever the switch says."""
     fast = cells_first() if fast is None else fast
     T = table('inputs/trial_parts.csv')
@@ -1244,7 +1244,7 @@ def plan(R, fast=None):
     here = [t for t in T if any(t['trial'] in r['trial'].split() and t['group'] == r['group'] for r in L)]
     left_out = [t for t in T if t not in here]
     G, days, lost = buying.plan(rest, buying.dates(), shops(), [t for t in here if t['trial'].startswith('T')])
-    bring(G, whole, first, 'nothing: pieces of the trials P12 to P34')
+    bring(G, whole, first, 'nothing: pieces of the trials P12 to P35')
     return G, days, lost, left_out, held
 
 

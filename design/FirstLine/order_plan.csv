@@ -1,13 +1,13 @@
 order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,waits_for,trial_pieces_on,lines,about_USD,make_days,ship_days,times_are,biggest
 2027-01-04,2026-07-20,,2027-09-20,-168,TE load cells from the maker,Europe,,2027-01-04,1,32,252,7,maker lead time 36 weeks on the page of the dealer,FX293X-100A-0200-L
-2027-01-04,2027-02-11,,2027-02-01,38,"Rails, HIWIN or equal",China,nothing: pieces of the trials P12 to P34,,1,8,14,14,"assumed, ask in the quote",MGN9 rail 353 mm
-2027-01-04,2027-01-25,,2027-01-12,21,Shops in Australia,Australia,nothing: pieces of the trials P12 to P34,,12,456,5,3,"assumed, ask in the quote","Insulation tester 250 V, hand held; arbor press or bench vice for 3 kN; hardened and ground bar 10 mm h6, 60 HRC"
-2027-01-04,2027-01-14,,2027-01-30,10,Marketplaces in China,China,nothing: pieces of the trials P12 to P34,,1,36,10,16,"assumed, ask in the quote",needle set
-2027-01-04,2027-01-16,,2027-01-21,12,Shops in Europe,Europe,nothing: pieces of the trials P12 to P34,,5,339,7,10,"assumed, ask in the quote","glass scale 370; hardened shaft 8 mm h6, 64 HRC, 400 mm; air tank 5 l, 11 bar, two threads G1/2"
-2027-01-04,2027-01-05,,2027-01-30,1,No shop chosen,Australia,nothing: pieces of the trials P12 to P34,,10,1740,21,5,"assumed: a week to find a shop, then its time","ground parts of a linear unit of 300 mm:; threads ground into six bars, cut, etche; stators and rotors of the motor M42, cut"
-2027-01-04,2027-02-07,,2027-01-21,34,Shops in the USA,USA,nothing: pieces of the trials P12 to P34,,4,226,7,10,"assumed, ask in the quote","wedge clamps M8, a pack of four; oil mist unit; cone cutter"
-2027-01-04,2027-02-26,,2027-01-21,53,Boards from a board maker,China,nothing: pieces of the trials P12 to P34,,1,1,10,7,"assumed, ask in the quote",board of the probe
-2027-01-04,2027-01-26,,2027-01-23,22,StepperOnline and OYO,China,nothing: pieces of the trials P12 to P34,,1,19,7,12,"assumed, ask in the quote",17HS19-2004-ME1K
+2027-01-04,2027-02-11,,2027-02-01,38,"Rails, HIWIN or equal",China,nothing: pieces of the trials P12 to P35,,1,8,14,14,"assumed, ask in the quote",MGN9 rail 353 mm
+2027-01-04,2027-01-25,,2027-01-12,21,Shops in Australia,Australia,nothing: pieces of the trials P12 to P35,,12,456,5,3,"assumed, ask in the quote","Insulation tester 250 V, hand held; arbor press or bench vice for 3 kN; hardened and ground bar 10 mm h6, 60 HRC"
+2027-01-04,2027-01-14,,2027-01-30,10,Marketplaces in China,China,nothing: pieces of the trials P12 to P35,,1,36,10,16,"assumed, ask in the quote",needle set
+2027-01-04,2027-01-16,,2027-01-21,12,Shops in Europe,Europe,nothing: pieces of the trials P12 to P35,,5,339,7,10,"assumed, ask in the quote","glass scale 370; hardened shaft 8 mm h6, 64 HRC, 400 mm; air tank 5 l, 11 bar, two threads G1/2"
+2027-01-04,2027-01-05,,2027-01-30,1,No shop chosen,Australia,nothing: pieces of the trials P12 to P35,,10,1740,21,5,"assumed: a week to find a shop, then its time","ground parts of a linear unit of 300 mm:; threads ground into six bars, cut, etche; stators and rotors of the motor M42, cut"
+2027-01-04,2027-02-07,,2027-01-21,34,Shops in the USA,USA,nothing: pieces of the trials P12 to P35,,4,226,7,10,"assumed, ask in the quote","wedge clamps M8, a pack of four; oil mist unit; cone cutter"
+2027-01-04,2027-02-26,,2027-01-21,53,Boards from a board maker,China,nothing: pieces of the trials P12 to P35,,1,1,10,7,"assumed, ask in the quote",board of the probe
+2027-01-04,2027-01-26,,2027-01-23,22,StepperOnline and OYO,China,nothing: pieces of the trials P12 to P35,,1,19,7,12,"assumed, ask in the quote",17HS19-2004-ME1K
 2027-01-11,2027-01-13,,2027-02-13,2,Used machines and tools,Australia,,,7,52473,28,5,"assumed, ask in the quote","First used mill, 1,050 mm table; Second used mill, smaller; Third used mill, smaller"
 2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,31,2691,21,10,"assumed, ask in the quote","temperature controller 48x48, 24 V, RS48; ITS-LS2924B-D-24VDC; brake chopper 48 V, 100 W resistor"
 2027-01-11,2027-01-11,2027-01-16,2027-02-08,0,"Rails, HIWIN or equal",China,,,15,903,14,14,"assumed, ask in the quote",HGR-25-R1260-C; HGH25CA; roller table VRU2080
