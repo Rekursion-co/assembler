@@ -43,7 +43,7 @@ BITS = (
 )  # rack of the bits: x and y of the first one with the table at home, and the way to the next
 BIT_LOW = 2446.0  # so high stands the point of a bit in the rack
 BIT_OUT = (
-    12.0  # so far the driver goes to the right, away from the edge of the table, before a bit is clear of the latch
+    13.0  # so far towards the lift the driver goes along the rack before the collar of a bit is clear of the latch
 )
 COLLAR = 11.0, 13.0  # lower and upper face of the collar on a bit, over its point
 BAR = 762.0  # hook bar of a tray in the cell
@@ -159,17 +159,26 @@ def table(c, plate, end):
         k = c.buy('Contact block', m, box(x - 33, x + 33, YN, 782, 2439, 2451), 'contact block', note='22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray')  # fmt: skip
         for d in (-30, 30):
             c.screw('M3', 20, (x + d, 776, 2451), (0, 0, -1), [k, s])
-    # bits wait at the left edge of the table. Each stands on its collar, and a fork over the collar holds it back when the magnet of a driver goes up
+    # Bits wait at the left edge of the table. Each stands on its collar, and the narrow end of a keyhole over the collar holds
+    # it back when the magnet of a driver goes up. The keyholes lie along the tray: sideways there is no room for the bracket
+    # of the driver beside a full tray in the first place, and the table is at the end of its way.
     xb, low, top = BITS[0], BIT_LOW + COLLAR[0], BIT_LOW + COLLAR[0] + 4.0
     at = [BITS[1] + BITS[2] * i for i in range(5)]
     slot = lambda r, z0, z1: [
-        q for y in at for q in (rod('z', xb, y, r, z0, z1), box(xb, x0, y - r, y + r, z0, z1))
+        q
+        for y in at
+        for q in (
+            rod('z', xb, y, r, z0, z1),
+            rod('z', xb, y - BIT_OUT, r, z0, z1),
+            box(xb - r, xb + r, y - BIT_OUT, y, z0, z1),
+        )
     ]  # noqa: E731
     r = c.add('Bit rack', m, [box(xb - 23, xb + 52, 240, 395, lo - 10, lo), box(xb - 23, x0 - 1, 240, 395, lo, low)], 'mill', AL,
               cut=[*slot(3, BIT_LOW - 4, low + 1), *(rod('z', xb - 6, y, 2.5, low - 3, low + 1) for y in at)])  # fmt: skip
     for y in (260, 375):
         c.screw('M5', 12, (xb + 44, y, hi), (0, 0, -1), [t, r], sink=5)
-    f = c.add('Bit latch', m, box(xb - 23, x0 - 1, 240, 395, low, top), 'mill', AL, cut=[*slot(6.5, low - 1, low + 2.4), *slot(3.9, low + 2, top + 1)], note='its fingers stand over the collars of the bits. Hard anodised')  # fmt: skip
+    f = c.add('Bit latch', m, box(xb - 23, x0 - 1, 240, 395, low, top), 'mill', AL, cut=[*slot(6.5, low - 1, low + 2.4), *slot(3.9, low + 2, top + 1), *(rod('z', xb, y - BIT_OUT, 6.5, low + 2, top + 1) for y in at)],
+              note='a bit comes in at the wide end of its keyhole, the narrow end stands over its collar. Hard anodised')  # fmt: skip
     for y in (v - 15 for v in at):
         c.screw('M3', 12, (xb - 15, y, top), (0, 0, -1), [f, r])
     for y in at:
