@@ -12,6 +12,7 @@ import csv
 import io
 import itertools
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -243,6 +244,8 @@ def cables(W, big=cellsets.CELLS.cabinet):
             r['screen'] = 'yes, on earth at the drive'
         elif w['cable'] in SCREENED:
             r['screen'] = f"yes, on earth at terminal {SCREENED[w['cable']]} of the input board only"
+        elif re.fullmatch(r'\d[ES][+-]', w['from_terminal']):  # LC3
+            r['screen'] = 'yes, on earth at the module only: a bridge gives some millivolts'
     return [{('from' if k == 'from_' else k): v for k, v in r.items()} for r in out.values()]
 
 
@@ -273,7 +276,7 @@ def losses(cells, shelves, at, shared, set_):
         if 'wall' in n:
             continue
         fans = set_.fans if n == big else 1
-        if n.startswith('Gauge'):
+        if n != big and s.height < 200:  # a small box has no fan
             fans = 0
         out.append(cellcabinet.heat(L[n], s, fans))
     return out

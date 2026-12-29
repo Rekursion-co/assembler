@@ -38,3 +38,5 @@ name:Probe body,,probe,3.3,0.06,0.02,"own:three directions, um","",no,"own probe
 name:(Pallet|Chip) hatch,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the hatch, 6.7 W from the data sheet of the maker"
 spring contacts,,other,48,0,1.4,none,no current,no,"join the motor in the nest to its drive, to the load test and to the leak test"
 name:Axis lift door,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the door of the lift, 6.7 W from the data sheet of the maker"
+torque ring,,probe,5,0.07,0.014,"br:Nm","",no,"own ring with a full bridge of 350 ohm. The price of the ring has an amplifier board in it that this module makes needless"
+contact block,,other,,,,none,"",no,"spring contacts between table and tray. The wires of the tray motors end here"

@@ -88,12 +88,12 @@ WM Spindle motor,Spindle motor drive,Spindle motor,3,0.75,2.2,"yes, on earth at 
 WE Spindle motor,Spindle motor drive,Spindle motor,5,0.14,2.2,"yes, on earth at the drive",angle of Spindle motor
 WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.1,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 W Wire brake,Wire brake,X1C,2,0.34,5.6,,"pull, 0 to 20 mA"
-W Cutter drive,XsensorsC,Cutter drive,7,0.5,6.1,,"place, 4 to 20 mA"
+W Cutter drive,Cutter drive,X1C,5,0.5,6.1,,"place, 4 to 20 mA"
 W Load cell,5 V converter,Load cell,3,0.34,6.4,,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 W Leak test,Spring contacts,Leak test,5,0.75,6.3,,"from B-, behind both windings"
 W F3,F3,M3,1,0.75,5.1,,puts 48 V over 100 kohm on the winding
-W Contact drive,XsensorsC,Contact drive,7,0.5,6.2,,"place, 4 to 20 mA"
-W Hand drive,XsensorsC,Hand drive,7,0.5,6.5,,"place, 4 to 20 mA"
+W Contact drive,Contact drive,X1C,5,0.5,6.2,,"place, 4 to 20 mA"
+W Hand drive,Hand drive,X1C,5,0.5,6.5,,"place, 4 to 20 mA"
 W laser signals,Laser source,X1C,5,0.34,5.6,"yes, on earth at the drive","power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
 W laser bus,M9,Laser source,2,0.25,5.6,,state
 W Filter fan drive,F2,Filter fan drive,2,0.75,5.1,,24 V of Filter fan drive

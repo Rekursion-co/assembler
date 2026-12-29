@@ -261,6 +261,16 @@ def check(T):
                 if f'{d["name"]} brake' not in at:
                     say(c, f'the brake of {d["name"]} has no wire')
 
+        # one plus for each net: a supply, a converter or a fuse. A second one would feed back, and a stop would not cut it
+        plus = C.defaultdict(set)
+        for w in T[c]['wires']:
+            for d, t in ends(w):
+                if t in ('+V', 'out +') or re.fullmatch(r'F\d', d) and t.isdigit():
+                    plus[net.top((d, t))].add(f'{d} {t}')
+        for v in plus.values():
+            if len(v) > 1:
+                say(c, f'{" and ".join(sorted(v))} feed the same wires')
+
     # fuses and breakers against the wires behind them
     for c in (*CELLS, SHARED):
         W = [w for w in T[c]['wires'] if w['mm2'] != 'cable']
@@ -537,6 +547,7 @@ def plants():
         ('an end without a name', put(wire('Mill', to_device='XA'), to_terminal='')),
         ('a wire to a device that does not exist', put(wire('Lathe', to_device='X0C?'), to_device='B77')),
         ('a sensor without wires', lose('Motors', lambda w: 'Wire sensor' in (w['from_device'], w['to_device']))),
+        ('24 V on the 12 V of a small actuator', put(wire('Motors', to_device='Stacker lift', from_device='X12'), from_device='F1', from_terminal='3')),  # fmt: skip
         ('a valve without zero', lose('Mill', lambda w: w['from_device'] == 'Air vent' and w['from_terminal'] == '-')),
         ('a channel without a wire', lose('Gauge', lambda w: re.fullmatch(r'M\d', w['to_device']) and w['to_terminal'] == '1')),  # fmt: skip
         ('a thin wire behind a large fuse', put(wire('Motors', use='48 V of U1', from_device='F3'), mm2='0.5')),
