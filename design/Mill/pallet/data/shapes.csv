@@ -62,7 +62,6 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 1,Pallet,cut,box,14,225.95,-1.2,486,228.05,1,0,0
 1,Pallet,cut,box,14,229.95,-1.2,486,232.05,1,0,0
 1,Pallet,cut,box,14,233.95,-1.2,486,236.05,1,0,0
-1,Pallet,cut,box,14,237.95,-1.2,486,240.05,1,0,0
 2,Front stop,add,box,20,0,0,480,10,12,0,0
 2,Front stop,add,box,20,2.05,-1,480,3.95,0,0,0
 2,Front stop,add,box,20,6.05,-1,480,7.95,0,0,0

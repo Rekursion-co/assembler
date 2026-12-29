@@ -1,0 +1,9 @@
+part,title,cut,window,scale
+Pallet,D1 grooves and threads of the first column,x40,0 45 -25 2,2
+Pallet,"D2 edge for the lips, between two grooves",y125,0 34 -25 2,2
+Pallet,D3 the first columns from above,z-0.6,0 125 0 45,1.5
+Front stop,D1 from above,z11,20 110 -1 11,2
+Front stop,D2 through a screw,x40,-1 11 -2 13,6
+Bar,D1 from above,z11,18 90 70 88,3
+Bar,D2 through a clamp,x30,70 88 -2 13,6
+Bar,D3 through a screw,x40,70 88 -2 13,6

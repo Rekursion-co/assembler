@@ -57,7 +57,7 @@ MI055,56,Disc arm,1,EN AW-6082-T6,plate,70,115,408,"sawn to size, 0/+0.5, finish
 MI056,57,Disc hub,1,EN AW-6082-T6,round,35,,114,"sawn, 2 mm longer to turn",0.2552,0.2961,workshop outside: turning,workshop outside: turning,
 MI057,58,Tool disc,1,EN AW-6082-T6,plate,12,248,248,"sawn to size, 0/+0.5, then turned",1.494,1.993,workshop outside: turning,workshop outside: turning,
 MI058,60,Store post,1,S275JR,tube 50 x 50 x 4,4,50,692,"sawn 2 mm longer, both ends milled",3.981,3.998,"metal dealer, then a workshop outside: milling, welding","metal dealer, then a workshop outside: milling, welding",Post foot: welded; Lift bracket rib: welded
-MI059,61,Post spacer + Post spacer 2,2,S275JR,sheet,12,46,115,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.4722,0.9966,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI059,61,Post spacer + Post spacer 2,2,S275JR,sheet,12,46,110,cut to size,0.4722,0.9533,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI060,62,Post foot,1,S275JR,plate,10,66,90,"sawn to size, 0/+0.5",0.4563,0.4663,"workshop outside: milling, welding","mill cell, welding outside",Store post: welded
 MI061,63,Store side,1,EN AW-6082-T6,plate,12,236,419,"sawn to size, 0/+0.5",3.187,3.204,workshop outside: milling,mill cell,
 MI062,64,Shelf ledge + Shelf ledge 2 + Shelf ledge 3,3,S275JR,flat,10,16,236,"sawn to size, 0/+0.5",0.2942,0.8892,workshop outside: milling,mill cell,
@@ -74,7 +74,7 @@ MI072,74,Lift motor bracket 2,1,EN AW-6082-T6,plate,10,72,74,"sawn to size, 0/+0
 MI073,75,Lift bracket rib 2,1,S275JR,plate,35,36,50,"sawn to size, 0/+0.5, finished size 33 x 36 x 50",0.4635,0.4945,"workshop outside: milling, welding","mill cell, welding outside",Store post 2: welded
 MI074,76,Lift motor stand 2,1,EN AW-6082-T6,plate,35,54,67,"sawn to size, 0/+0.5, finished size 32 x 54 x 67",0.0836,0.3419,workshop outside: milling,mill cell,
 MI075,77,Store yoke,1,S275JR,flat,12,38,528,"sawn to size, 0/+0.5",1.879,1.89,workshop outside: milling,workshop outside: milling,
-MI076,78,Supply tray,1,S275JR,sheet,4,248,430,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",3.188,3.348,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI076,78,Supply tray,1,S275JR,sheet,4,248,410,cut to size,3.188,3.193,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI077,79,Air inlet foot,1,EN AW-6082-T6,flat,10,54,114,"sawn to size, 0/+0.5",0.1655,0.1662,workshop outside: milling,mill cell,
 MI078,80,Air vent foot,1,EN AW-6082-T6,flat,30,30,80,"sawn to size, 0/+0.5, finished size 26 x 30 x 80",0.1674,0.1944,workshop outside: milling,mill cell,
 MI079,81,Water tank,1,PETG,filament,,,,15 % for supports and waste (assumption),0.4136,0.4757,workshop outside: 3D printing,workshop outside: 3D printing,
@@ -83,7 +83,7 @@ MI081,83,Radiator shroud,1,PETG,filament,,,,15 % for supports and waste (assumpt
 MI082,84,Chip bin,1,S275JR,sheet,233,234,520,cut to size,4.209,222.6,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI083,85,Chip rack,1,S275JR,sheet,242,294,750,cut to size,11.77,418.9,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Chip inlet: welded
 MI084,86,Chip inlet,1,S275JR,round,40,,58.5,"sawn, 2 mm longer to turn",0.07629,0.5771,"workshop outside: turning, welding","workshop outside: turning, welding",Chip rack: welded
-MI085,87,Chip bin flap,1,S275JR,sheet,1,48,51,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.01809,0.01922,workshop outside: laser cutting and folding,"H-Form-press folds it, cut outside",
+MI085,87,Chip bin flap,1,S275JR,sheet,1,48,48,cut to size,0.01809,0.01809,workshop outside: laser cutting and folding,"H-Form-press folds it, cut outside",
 MI086,88,Chip bin lid,1,S275JR,sheet,1.5,282.5,300,"flat size, the workshop corrects it for its bend radius",0.7381,0.9979,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Chip bin guide: spot welded
 MI087,89,Chip bin guide,1,S275JR,sheet,1.5,73,234,cut to size,0.02171,0.2011,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Chip bin lid: spot welded
 MI088,90,Chip bin slide,1,S275JR,sheet,1.5,73.5,237,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.1947,0.2051,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
@@ -95,15 +95,15 @@ MI093,95,Suction wheel,1,EN AW-6082-T6,plate,40,118,118,"sawn to size, 0/+0.5, f
 MI094,96,Suction washer,1,S275JR,round,22,,4,"sawn, 2 mm longer to turn",0.005595,0.01194,workshop outside: turning,lathe cell,
 MI095,97,Suction outlet,1,S275JR,sheet,1.5,150,272,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.4567,0.4804,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI096,98,Cabinet foot,1,S275JR,sheet,80,108,708,cut to size,4.563,48.02,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
-MI097,99,Housing front,1,S275JR,sheet,1.5,780,1252,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",10.95,11.5,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI097,99,Housing front,1,S275JR,sheet,1.5,780,1192,cut to size,10.95,10.95,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI098,100,Housing left,1,S275JR,sheet,1.5,777,815,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",7.1,7.457,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
-MI099,101,Housing right,1,S275JR,sheet,1.5,779,820,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",7.155,7.522,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
-MI100,102,Housing roof,1,S275JR,sheet,1.5,744,1157,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",9.645,10.14,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
-MI101,103,Housing low roof,1,S275JR,sheet,1.5,91,816,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.8326,0.8744,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI099,101,Housing right,1,S275JR,sheet,1.5,779,780,cut to size,7.155,7.155,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI100,102,Housing roof,1,S275JR,sheet,1.5,744,1101,cut to size,9.645,9.645,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI101,103,Housing low roof,1,S275JR,sheet,1.5,91,777,cut to size,0.8326,0.8326,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI102,104,Housing back left,1,S275JR,sheet,3,552,787,cut to size,4.168,10.23,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Chip lock plate: welded
-MI103,105,Housing back right,1,S275JR,sheet,3,36,827,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.6672,0.7011,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
-MI104,106,Housing back low,1,S275JR,sheet,3,267,538,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",3.219,3.383,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Pallet lock plate: welded
-MI105,107,Housing back high,1,S275JR,sheet,3,360,538,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",4.339,4.561,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI103,105,Housing back right,1,S275JR,sheet,3,36,787,cut to size,0.6672,0.6672,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+MI104,106,Housing back low,1,S275JR,sheet,3,267,512,cut to size,3.219,3.219,"workshop outside: laser cutting and folding, welding","workshop outside: laser cutting and folding, welding",Pallet lock plate: welded
+MI105,107,Housing back high,1,S275JR,sheet,3,360,512,cut to size,4.339,4.341,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 MI106,108,Hinge bar + Hinge bar 2,2,EN AW-6082-T6,flat,8,11.5,120,"sawn to size, 0/+0.5, finished size 7 x 11.5 x 120",0.02548,0.05962,workshop outside: milling,mill cell,
 MI107,109,Pallet lock plate,1,S275JR,flat,20,47,154.7,"sawn to size, 0/+0.5, finished size 17 x 47 x 154.7",0.5155,1.142,"workshop outside: milling, welding","mill cell, welding outside",Housing back low: welded
 MI108,110,Pallet key arm,1,EN AW-6082-T6,plate,40,65,89,"sawn to size, 0/+0.5",0.1989,0.6248,workshop outside: milling,mill cell,

@@ -1,0 +1,8 @@
+part,id,kind,what,x,y,z,size,screw,dia,deep,thread_mm,head_dia,head_deep,nm,way,n,step,m,step2,families,shift,until
+Pallet,P1,groove,"grooves for the ribs of the bars, from one lower edge to the other",14,1.95,-1.2,472 2.1 1.2,,,,,,,,0 0 -1,59,0 4 0,,,,,
+Pallet,P2,thread,"threads M5-6H, 14.5 long, drill 4.2, 17 deep, down from the top, for the bars with screws M5x20 of class 12.9 and 7 Nm",40,23,0,,M5,4.2,17,14.5,,,7,0 0 -1,22,20 0 0,22,0 16 0,4,0 4 0,y231
+Pallet,P3,thread,"threads M5-6H, 14.5 long, drill 4.2, 17 deep, down from the top, for the front stop with the same screws",40,5,0,,M5,4.2,17,14.5,,,7,0 0 -1,11,40 0 0,,,,,
+Front stop,P1,hole,"holes Ø5.5 for screws M5, right through from the top, with a flat pocket Ø9 +0.2/0 for the head, 5.3 deep",40,5,12,,M5,5.5,13,,9,5.3,,0 0 -1,11,40 0 0,,,,,
+Bar,P1,hole,"holes Ø5.5 for screws M5, right through from the top, with a flat pocket Ø9 +0.2/0 for the head, 5.3 deep",40,79,12,,M5,5.5,13,,9,5.3,,0 0 -1,22,20 0 0,,,,,
+Bar,P2,pocket,"pockets for the jaws, from the back face, open above and below",23.8,72,-1,12.4 4 13,,,,,,,,0 1 0,23,20 0 0,,,,,
+Bar,P3,thread,"threads M6-6H from the floor of each pocket right through to the stop face, drill 5",30,76,6.6,,M6,5,10,10,,,,0 1 0,23,20 0 0,,,,,
