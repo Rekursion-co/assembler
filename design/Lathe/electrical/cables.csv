@@ -27,6 +27,8 @@ W Xmodules,F1,XmodulesC,2,0.75,5.0,,24 V for modules
 W Glass scale,M2,Glass scale,5,0.14,4.0,,um
 W Xvalves,F2,XvalvesC,2,0.75,5.0,,24 V for valves
 W Turret lock,M3,Turret lock,2,0.75,4.6,,pin out
+W M3,M3,Turret lock diode,1,0.5,5.0,,takes the spark of the coil
+W Turret lock diode,Turret lock diode,X0C,1,0.5,5.0,,takes the spark of the coil
 W Xsensors,F1,XsensorsC,2,0.75,5.0,,24 V for sensors
 W Touch probe,XsensorsC,Touch probe,2,0.34,4.5,,touched
 W Gauge,XsensorsC,Gauge,3,0.34,4.2,,"diameter against the master, um"
@@ -41,8 +43,6 @@ W Xoutputs,F1,XoutputsC,2,0.75,5.0,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.0,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.0,,C
-W XoutputsC,XoutputsC,Cabinet fan,1,0.5,5.0,,run
-W Cabinet fan,Cabinet fan,M5,1,0.5,5.0,,run
 W Tray code 1,XsensorsC,Tray code 1,2,0.34,3.9,,1 when the tray for grinding steel stands in
 W Tray code 2,XsensorsC,Tray code 2,2,0.34,3.9,,1 when the tray for turning aluminium stands in
 W Coolant flow,XsensorsC,Coolant flow,2,0.34,3.3,,1 while coolant flows

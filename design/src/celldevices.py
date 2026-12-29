@@ -427,6 +427,9 @@ def boxes(cell, D, mods, drives, prices, add):
         it = 'relay board for brakes' + ('' if n > 4 else ', 4 relays')
         p = prices[it]
         add(name='KB', kind='other', volts=24, watts=0, amps=0.25 * n, signal='none', driven_by='the drives, one output for each brake', safe_state='brakes shut', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note=f'opens {n} brakes. Its 24 V goes away in a stop')  # fmt: skip
+        p = prices['coil arrester 33 V']
+        for b in [d['name'] for d in D if d['kind'] == 'brake' and 'CL57' in d['driven_by']]:
+            add(name=f'{b} arrester', kind='other', volts=24, watts=0, amps='', signal='none', safe_state='', safety='no', added='yes', item='coil arrester 33 V', part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note='takes the spark of the coil, so the contact of the relay does not burn. Not a plain diode: with that the brake shuts late')  # fmt: skip
     for i, m in enumerate(mods, 1):
         p = prices.get(m['type'], {})
         volts, watts = POWER.get(m['type'], (24, 2))

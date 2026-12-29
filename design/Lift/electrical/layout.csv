@@ -18,3 +18,4 @@ axis cabinet,Lift XsensorsC:3,terminal,369.2,144,5.2,45,45
 "axis cabinet, left wall",Lift G3,UHP-500-48,30,596,81,233,31
 "axis cabinet, left wall",Lift M1,module,135,869,71,91,60
 "axis cabinet, left wall",Lift KB,relay board 4,116,591,75,90,60
+"axis cabinet, left wall",Lift Axis lift motor brake arrester,coil diode,165,995,12,30,15

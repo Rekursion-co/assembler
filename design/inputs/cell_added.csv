@@ -5,7 +5,7 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Cell may run,other,,control,,24,0,0.01,"di:1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over",0: stop,no,status output of the safety module. The program needs it for a controlled stop
 *,Power is on,other,,control,,24,0,0.01,di:1 while both contactors of the cell are closed,0: no axis is enabled,no,"closed contacts of both contactors in series"
 *,Cabinet thermometer,thermometer,,control,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the cabinet is small and warm
-*,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,10.3,0.43,"do:run",off,no,takes the heat of drives and supplies away
+*,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,10.3,0.43,none,off,no,"takes the heat of drives and supplies away. It runs as long as the cell has its 24 V. The thermometer beside it sees when it stands"
 Motors,Strip sensor,limit,,Strip sensor,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
 Motors,Wire sensor,limit,,Wire guide,inductive sensor PR08-2DP,24,0.3,0.013,"di:pulses while the wire runs over its pulley",,no,a broken wire would spoil a stator without anybody seeing it
 Motors,Wire load cell,probe,,Wire leaf,load cell FX293X-040B-0010-L,5,0.02,0.004,"av:pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N",the winder stops,no,"a brake that does not hold gives a loose winding that does not fit into its slots, and one that holds too hard stretches the wire. The wire goes round a pulley on an arm, and the arm rests on this cell"
@@ -49,6 +49,7 @@ Lathe,Tray code 2,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray
 Lathe,Coolant flow,pressure switch,,Pump head,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
 Lathe,Coolant level,limit,,Coolant tank,float switch,24,0,0.01,"di:1 while there is enough coolant",,no,the pump must not run dry
 Lathe,Turret pin sensor,limit,,Turret lock,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 when the pin stands in its hole",0: no cut,no,the turret is held by this pin
+Lathe,Turret lock diode,other,,control,coil diode 3 A,24,0,,none,,no,"takes the spark of the solenoid, so the contact of the relay does not burn (F210). The line on it belongs to the contact. Turned round it is a short circuit and the fuse opens. The pin comes a little later, its sensor waits for it"
 Lathe,Seal air,valve,,Seal air valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. It stands still beside the cabinet with its filter and its throttle, only a hose of 4 mm goes to the spindle. Its air comes from the tank of the motor cell"
 Lathe,Wheel brake resistor,other,,control,brake resistor of an ODrive,48,10,0.2,none,cold,no,"the wheel gives back 180 J in 2 s. The supply cannot take it"
 Lathe,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
@@ -67,6 +68,7 @@ Gauge,Shake sensor,probe,,Shake sensor,acceleration sensor on a board,3.3,0.03,0
 Gauge,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
 Motors,Laser limit resistor,other,,Laser source,two resistors of 374 ohm,10,0.1,0.02,none,,no,"both between the power input of the source and its zero. The output gives 20 mA at most: that is 3.74 V or 299 W of 800 W, whatever the program says. If one breaks off, 598 W are possible"
 Motors,Wire limit resistor,other,,control,resistor 39 ohm 5 W,24,2.3,0.24,none,,no,"in line with the coil of the wire brake, on the foot of its source. No more than 0.24 A can flow then, also when the control wire of the source breaks: 24 N in the wire at most and not 35. If it breaks, the brake is off and the winder stops"
+Motors,Stacker magnet diode,other,,control,coil diode 3 A,24,0,,none,,no,"takes the spark of the magnet, so the contact of the relay does not burn (F210). The line on it belongs to the contact. Turned round it is a short circuit and the fuse opens"
 Motors,Press heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,"sets the heat of the four press heaters. The contactors only stop it"
 Motors,Oven heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,the same for the oven
 Motors,Heaters are cut,other,,control,,24,0,0.01,"di:1 while both heater contactors have dropped out",,no,"the program asks for it before each start. At 0 in a stop one of the two hangs"

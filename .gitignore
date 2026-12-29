@@ -18,6 +18,8 @@ design/Control/cameras.csv
 design/Control/registers.json
 design/Control/bench_*.json
 design/Control/ring.json
+design/Control/pace.json
+design/Control/pace_*.json
 !design/Control/bench_trials.json
 # lists of moves for every part, made again by design/Gauge/src/jobs.py --lists
 design/Gauge/lists/

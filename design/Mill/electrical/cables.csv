@@ -6,7 +6,7 @@ WM Z motor,U1,Z motor,6,0.75,4.0,"yes, on earth at the drive","motor cable of Z 
 WE Z motor,U1,Z motor encoder,6,0.14,1.9,"yes, on earth at the drive",encoder of Z motor
 W G2 out,G2,F2,2,2.5,5.2,,24 V of G2
 W Xbrakes,Xbrakes,KB,1,1.0,5.2,,"relay board, off in a stop"
-W KB,KB,X0,1,1.0,5.2,,relay board
+W KB,KB,X0,4,1.0,5.2,,relay board
 W U1,U1,KB,3,0.5,5.2,,the drive opens its brake itself
 W Z home,Xbrakes,Z home,2,0.34,1.9,,Z home
 WM Arm motor,U1,Arm motor,4,0.75,1.7,"yes, on earth at the drive","motor cable of Arm motor, screened"

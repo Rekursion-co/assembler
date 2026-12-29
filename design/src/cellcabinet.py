@@ -47,6 +47,7 @@ SIZES = SIZE | {
         2.3,
         'cement resistor of 22 x 10 x 9 mm on a foot for the rail. Foot: assumption',
     ),
+    'coil diode': (12, 30, 15, 5, 5, 0, 'a diode of 9 x 5 mm with wires, on a foot for the rail. Foot: assumption'),
     'input board': (
         160,
         30,
@@ -99,6 +100,8 @@ def kind_of(d):
         return 'brake resistor'
     if n == 'Wire limit resistor':
         return 'limit resistor'
+    if n.endswith((' diode', ' arrester')):
+        return 'coil diode'
     return None
 
 

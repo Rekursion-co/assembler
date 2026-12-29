@@ -546,6 +546,33 @@ class OwnTimeDrives(simhw.SimMaster):
 GAP = 0.08  # s without a round of the made-up hardware: from 100 ms on real drives let go
 
 
+def paced(cell, folder, minutes, nap=0.0):
+    """pace.measure on a simulated cell in real time. nap: s that the computer stands still in the middle of it."""
+    import pace, run
+
+    h, go = Hard(cell), [True]
+    h.line.__class__, h.master.__class__ = OwnTime, OwnTimeDrives
+    h.master.told = lambda gap: None
+    lines = {i: modbus.Line(p) for i, p in h.port.items()}
+
+    def world():
+        t = time.monotonic()
+        while go[0]:
+            time.sleep(0.01)
+            n = time.monotonic()
+            if h.bus:
+                h.world(n - t)
+            t = n
+
+    f = run.works(cell, {}, (h.chain, lines), h.cal, None, h.maps, pathlib.Path(folder) / 'records', 0)
+    h.bus, h.w.plant = f.bus, f.plant
+    threading.Thread(target=world, daemon=True).start()
+    threading.Timer(30 * minutes, setattr, (h.master, 'nap', nap)).start()
+    r = pace.measure([f], cell, minutes, folder, 20)
+    go[0] = False
+    return r
+
+
 def live(cell='Lathe', show=False):
     """What run.works does with the wires. Everything is real but the hardware, and that lives in the same computer. When another program keeps this one busy, the made-up drives
     get no news and let go, as real ones do. The test measures its own gaps: a stop that comes together with one is no fault of the program. A person presses, and it goes on.

@@ -1,6 +1,7 @@
 """Starts the factory: drives, terminal modules, cameras, meters, operator page and records in one program.
 python run.py --templates            writes site.json and cameras.csv to be filled in once: network card, serial ports, vision computers, camera devices
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
+python run.py --pace                 measures for an hour whether this computer keeps time, see pace.py. Also with the name of a cell
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
 python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Lift): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
@@ -15,7 +16,7 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B, ethercat, modules
+import runtime as R, bus as B, ethercat, modules, pace
 
 SITE = dict(
     ethercat_card='eth1',
@@ -333,6 +334,7 @@ class Factory:
         )
 
     told = 0.0
+    paced = None  # name of the file in which pace.py has written that this computer keeps time. None: a test
 
     def round(s, dt):
         s.plant.tick(dt)
@@ -343,6 +345,8 @@ class Factory:
         if s.gap() > max(0.02, 1.2 * s.told):
             s.told = s.gap()
             print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
+            if s.paced is not None and pace.broke(s.told, s.paced):
+                print('from now on this computer counts as too slow, see START.md section 2. What runs goes on')
         if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
             s.bus.stuck = False
             for m in s.plant.m.values():
@@ -441,7 +445,11 @@ def backup(to):
 
 
 def test():
-    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end."""
+    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end.
+
+    It runs on any computer, also on a busy one. So it waits in the time of the program and its drives, which stand still in a gap, and it measures the longest gap against that of
+    another program that only sleeps, up to three times. What a busy computer does to every program is no fault of ours, and no proof for the computer of the line either: that one is measured with --pace.
+    """
     import random, urllib.request, tempfile, simhw, modbus
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
@@ -461,12 +469,14 @@ def test():
     hang = [0.0]
     go = [True]
     tick0 = f.plant.tick
+    load, lived = pace.Sleeper(), [0.0]
 
     def tick(dt):
         if hang[0]:
             z = hang[0]
             hang[0] = 0.0
             time.sleep(z)
+        lived[0] += dt
         tick0(dt)
 
     f.plant.tick = tick
@@ -493,8 +503,8 @@ def test():
         ).read()
 
     def until(g, sec):
-        t = time.monotonic()
-        while time.monotonic() - t < sec:
+        t, a, b = time.monotonic(), lived[0], hw[0].pace
+        while min(lived[0] - a, hw[0].pace - b) < sec and time.monotonic() - t < 10 * sec:
             if g(M()):
                 return True
             time.sleep(0.05)
@@ -568,7 +578,8 @@ def test():
         p.read = lambda n: (_ for _ in ()).throw(OSError('adapter gone'))
         good = until(lambda q: all(q[m]['state'] in ('SAFE_OFF', 'FAULT') for m in hit), 1.5)
         took = time.monotonic() - t1
-        ok(good and took < 0.5, f'{what}: not noticed within 0.5 s, {took:.2f} s')
+        late = 2 * load.worst(t1) if load.worst(t1) > 0.02 else 0.0  # a busy computer
+        ok(good and took < 0.5 + late, f'{what}: not noticed within {0.5 + late:.2f} s, {took:.2f} s')
         print(f'   {what}: {len(hit)} machines stopped after {took:.2f} s', flush=True)
         w.power = (
             i != own
@@ -624,12 +635,16 @@ def test():
         bad.append('the end of the program lets a held piece fall')
     if on or en:
         bad.append(('left on after the end', on[:3], en[:3]))
+    busy = load.close()
+    if why := pace.own(f.gap(), busy):
+        bad.append(why)
+    print(f'   {f.gaps()}. A program that only sleeps had {1000 * busy:.0f} ms meanwhile')
     print(
         f'whole program in real time: {len(names)} machines, {len(w.dr)} drives, {len(w.M)} modules, {f.ticks} rounds, {f.slow} late, drive rounds {hw[0].rounds}, {late} late | wrong {len(bad)}',
         *bad,
         sep='\n   ' if bad else ' ',
     )
-    return bad
+    return bad, busy
 
 
 def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
@@ -696,6 +711,9 @@ def cell(names):
             print(f'{c}: NOT READY, {len(left[c])} things are missing', *left[c], sep='\n   ')
     if any(left.values()):
         return 1
+    if '--pace' not in sys.argv and (slow := pace.left(names[0])):
+        print(f'{names[0]} STAYS OFF: {slow}')
+        return 1
     (H / 'records').mkdir(parents=True, exist_ok=True)
     F = {}
     for c in names:
@@ -704,6 +722,9 @@ def cell(names):
         print(f'{c} runs. Page: port {F[c].port}')
     meet(F)
     first, *others = F.values()
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure(list(F.values()), names[0]))
+    first.paced = names[0]
     first.run(others=others)
     return 0
 
@@ -723,7 +744,17 @@ def main():
         templates()
         return 0
     if '--test' in sys.argv:
-        return 1 if test() else 0
+        # a computer that stands still itself proves nothing about the program, so then once more
+        for left in (2, 1, 0):
+            bad, busy = test()
+            if not bad or busy < pace.LIMIT:
+                break
+            print(
+                f'this computer was too busy for this test: a program that only sleeps stood still for {1000 * busy:.0f} ms. '
+                + ('Once more' if left else 'Nothing is proved: run it again when the computer has less to do'),
+                flush=True,
+            )
+        return 1 if bad else 0
     if '--drives' in sys.argv:
         s = H / 'site.json'
         site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else first_site()
@@ -759,8 +790,11 @@ def main():
     if left:
         print(f'THE LINE STAYS OFF: {len(left)} signatures are missing, see python release.py')
         print('  ', '; '.join(f'{k} {why}' for k, why in left))
-    if '--check' in sys.argv or not ready or left:
-        return 0 if len(ready) == len(only) and not left else 1
+    slow = '' if trial or '--pace' in sys.argv else pace.left()
+    if slow:
+        print('THE LINE STAYS OFF:', slow)
+    if '--check' in sys.argv or not ready or left or slow:
+        return 0 if len(ready) == len(only) and not left and not slow else 1
     import eyes
 
     where = {(r['machine'], r['camera']): site['vision'][r['computer']] for r in rows}
@@ -774,6 +808,9 @@ def main():
         lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop, modules=site.get('modules', {}))),
         journal=J,
     )
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure([f]))
+    f.paced = ''
     if trial:
         f.page.note = 'SAFETY TESTS ARE RUNNING. The line is not released. Only the person who does the tests gives orders, nobody goes inside the guard'
         print(f.page.note)

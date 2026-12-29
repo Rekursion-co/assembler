@@ -42,7 +42,28 @@ The program talks to all drives every 4 ms. This is what a longer gap does. The 
 
 The 100 ms are how the chips of this bus are delivered, not a value from the manual of the drives. Confirm them on the first drive: pull the cable of the computer while its motor holds an axis that cannot fall, and measure when it lets go.
 
-**Measure the gap before the first job.** Let the line stand ready for an hour, with the cameras and the page at work, and copy a big file meanwhile. End with Ctrl-C: the last line gives the longest gap. It should stay below 8 ms. While it runs, the program writes down each new longest gap above 20 ms with its time (`journalctl -u factory`).
+**This computer does nothing else.** On an ordinary desk computer with Windows a test had a gap of 151 ms once in about eight minutes. So before you measure:
+
+| What | How |
+|---|---|
+| No other work | No desktop, browser, office program or remote session on it. The page is for another computer or a tablet |
+| No updates while it works | `sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer unattended-upgrades` (these are the names of Debian and Ubuntu). Update by hand when the line stands, then measure again |
+| No virus scan, no search index, no backup while it works | Let them run in a fixed hour in which nobody works. If you leave the scanner out, this computer gets no way into the internet |
+| The program goes first | `factory.service` gives it a fixed priority (`CPUSchedulingPolicy=rr`). Start it that way and not from a terminal. The kernel has to be the real-time one: `uname -v` shows `PREEMPT_RT` |
+| Full speed | Switch the sleep states and the energy saving of the processor off in the BIOS, and set `cpupower frequency-set -g performance` |
+
+**Then measure it for an hour. Without that the program does not start.**
+
+```sh
+sudo systemctl stop factory
+sudo systemd-run --pty --working-directory=/opt/assembler/design/Control -p User=factory -p AmbientCapabilities="CAP_NET_RAW CAP_NET_ADMIN CAP_SYS_NICE" -p LimitRTPRIO=80 -p CPUSchedulingPolicy=rr -p CPUSchedulingPriority=40 python3 -B run.py --pace
+```
+
+- For a cell put its name in between: `run.py Motors --pace`. Each computer is measured for itself.
+- All drives, modules, cameras and the page run as at work, and a big file is copied all the time. No motor gets power, and no job starts.
+- **The limit is 50 ms.** Two such gaps one after the other are as long for the drives as the 100 ms after which they let go. It should stay below 8 ms.
+- The result stands in `pace.json`. After a change of the computer, its kernel or its Python the program asks for a new measurement.
+- When a gap of 50 ms or more comes at work, what runs goes on, but the next start asks for a new measurement. The program writes down each new longest gap above 20 ms with its time (`journalctl -u factory`). Look what else the computer did then: `journalctl --since`.
 
 ### Two ways to the drives
 
@@ -172,6 +193,7 @@ python simaxis.py --minutes      # how long each kind of tray takes, after a cha
 python care.py --test            # the questions that come every day, week or month
 python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
+python pace.py --test            # what measures whether the computer keeps time
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
 
@@ -290,7 +312,7 @@ The axis cell needs three things more, and nobody has made them yet: a lever for
 
 | Part | What you do |
 |---|---|
-| `modules`, `supplies` | Press the blue button, measure each supply |
+| `modules`, `supplies` | Press the blue button, measure each supply, look whether the fan of the cabinet runs |
 | `safety` | Press the stop button, then open one hatch after the other. After each one the power has to stay away until the blue button is pressed. Only the shutter switch of the tray lift gives it back by itself. Then type your name. This is the test of the program and does not replace the one that a safety specialist signs |
 | `axes` | Bring each axis to its home mark by hand and say how far it stands from there. The program moves it 2 mm, then 20 mm, and asks where it stands. It only goes where the drawing has nothing in the way with all other axes at home |
 | `small`, `inputs`, `readings`, `outputs`, `spindles` | Look, measure, hold a target in front of a sensor, answer |
@@ -304,6 +326,8 @@ The axis cell needs three things more, and nobody has made them yet: a lever for
 | `board`, `laser` | Push the ball of the probe by 0.5 mm, never by more than 0.9: its star breaks. Type who of the maker of the laser has confirmed its inputs |
 
 The first four parts have to be right before the others start. The beam of the laser is never switched on: that belongs to the first cut, with the instructions of its maker.
+
+**After the bench test, and before the first job:** measure for an hour whether the computer of the cell keeps time, `python run.py Lathe --pace`. [Section 2](#how-evenly-the-computer-has-to-run) says how. The limit is 50 ms, and the cell does not start without it.
 
 **Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
 

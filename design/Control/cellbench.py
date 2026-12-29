@@ -214,6 +214,9 @@ class CellBench(bench.Bench):
             )
             if x is None or abs(x - v) > 0.05 * v:
                 s.fault(f"supply {d['name']} gives {x} V and not {v:g}")
+        for d in s.dev:  # it hangs on no output, so nothing later looks at it
+            if d['kind'] == 'fan' and not d['driven_by'] and not s.person('confirm', f"{d['name']}: it runs and blows through its filter (y/n)", d['name']):  # fmt: skip
+                s.fault(f"{d['name']} stands: look at its two wires and at the fuse of the outputs")
 
     def safety(s):
         """Each thing that has to take the power away, one after the other. Nothing may come back before somebody presses the blue button."""
@@ -1366,6 +1369,8 @@ def planted(cell):
         add(f'{d} speaks another protocol', 'modules', lambda r, b, h, d=d: setattr(r.can[d], 'protocol', 1), d)
         add(f'{d} has no watchdog', 'odrives', lambda r, b, h, d=d: setattr(r.can[d], 'watch', 1e9), 'watchdog', d)
     add('a supply gives a fifth too little', 'supplies', lambda r, b, h: h.volt.update(G2=0.8), 'G2')
+    if any(d['name'] == 'Cabinet fan' for d in dev):
+        add('the fan of the cabinet stands', 'supplies', lambda r, b, h: h.asleep.add('Cabinet fan'), 'Cabinet fan stands')  # fmt: skip
     add('the stop button does nothing', 'safety', lambda r, b, h: h.asleep.add('Stop button'), 'Stop button does not')
     locks = [d for d in dev if d['safety'] == 'yes' and d['kind'] == 'lock']
     for d in locks:

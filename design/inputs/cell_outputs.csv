@@ -1,21 +1,22 @@
-part,terminal,role,amps,together,state,source
-26244,9|1[0-6],gives,0.5,2,ask,"0.5 A for each output, open drain, https://www.waveshare.com/wiki/Modbus_RTU_IO_8CH seen 29 December 2026. The page names no sum for all eight and no current for a short time. 2 A together is our assumption: ask the maker for both"
-26419,[1-8],gives,0.02,,read,"0 to 20 mA into a small load, page of the maker seen 29 December 2026"
-Modbus RTU Relay (D),\d NO,gives,2,,assumed,"contacts for 10 A at 30 V DC with a heater. For a coil we allow 2 A, and only with a diode across the coil"
-EB0046506,NO\d,gives,2,,assumed,"contacts for 10 A at 30 V DC with a heater, for a coil 2 A"
-3272496008359,NO\d,gives,2,,assumed,"contacts for 10 A at 30 V DC with a heater, for a coil 2 A"
-electronics/D4,MOTOR \d brake -,gives,0.75,,own,electronics/D4/README.md: four outputs for brakes
-RCD-24-0.35/W/X3,coil \+,gives,0.35,,read,"RECOM RCD-24-0.35: 350 mA, the source holds it"
-CL57E-4A,\d+ \dDO\d,gives,0.05,,ask,"like drives of its kind: 100 mA at most, 50 mA advised. The manual of this drive has not been seen: ask for the current of its outputs"
-1100010,5|6|9|10,gives,0.4,,search,"ReeR Mosaic MI8O2: safe outputs 400 mA at 24 V DC, seen 29 December 2026"
-1100010,8|12,gives,0.1,,search,"ReeR Mosaic MI8O2: outputs for a lamp or a relay 100 mA, seen 29 December 2026"
-1100062 with memory card,5|6|9|10,gives,0.4,,search,"ReeR Mosaic M1S: safe outputs 400 mA at 24 V DC, seen 29 December 2026"
-1100062 with memory card,8|12,gives,0.1,,search,"ReeR Mosaic M1S: outputs for a lamp or a relay 100 mA, seen 29 December 2026"
-216522,1[24],gives,1,,assumed,contact of a button for coils of 24 V DC
-55.34.9.024 with socket and diode,[1-4][24],gives,1,,assumed,contact of a relay for coils of 24 V DC
-D1D40,-,takes,0.028,,search,"28 mA at 32 V, https://dtsheet.com/model/1372792 read in a search result, seen 29 December 2026"
-EB0046506,IN\d,takes,0.02,,assumed,input of a relay board with an optocoupler
-3272496008359,IN\d,takes,0.02,,assumed,input of a relay board with an optocoupler
-55.34.9.024 with socket and diode,A1,takes,,,own,its watts stand in devices.csv
-.*,A1,takes,,,own,"coil of a contactor, its watts stand in devices.csv"
-.*,E1,takes,,,own,"magnet of a guard lock, its watts stand in devices.csv"
+part,terminal,role,amps,together,opens,state,source
+26244,9|1[0-6],gives,0.5,2,,ask,"0.5 A for each output, open drain, https://www.waveshare.com/wiki/Modbus_RTU_IO_8CH seen 29 December 2026. The page names no sum for all eight and no current for a short time. 2 A together is our assumption: ask the maker for both"
+26419,[1-8],gives,0.02,,,read,"0 to 20 mA into a small load, page of the maker seen 29 December 2026"
+Modbus RTU Relay (D),\d NO,gives,2,,contact,assumed,"contacts for 10 A at 30 V DC with a heater. For a coil we allow 2 A, and only with a diode across the coil"
+EB0046506,NO\d,gives,2,,contact,assumed,"contacts for 10 A at 30 V DC with a heater, for a coil 2 A"
+3272496008359,NO\d,gives,2,,contact,assumed,"contacts for 10 A at 30 V DC with a heater, for a coil 2 A"
+electronics/D4,MOTOR \d brake -,gives,0.75,,,own,electronics/D4/README.md: four outputs for brakes
+RCD-24-0.35/W/X3,coil \+,gives,0.35,,,read,"RECOM RCD-24-0.35: 350 mA, the source holds it"
+CL57E-4A,\d+ \dDO\d,gives,0.05,,,ask,"like drives of its kind: 100 mA at most, 50 mA advised. The manual of this drive has not been seen: ask for the current of its outputs"
+1100010,5|6|9|10,gives,0.4,,,search,"ReeR Mosaic MI8O2: safe outputs 400 mA at 24 V DC, seen 29 December 2026"
+1100010,8|12,gives,0.1,,,search,"ReeR Mosaic MI8O2: outputs for a lamp or a relay 100 mA, seen 29 December 2026"
+1100062 with memory card,5|6|9|10,gives,0.4,,,search,"ReeR Mosaic M1S: safe outputs 400 mA at 24 V DC, seen 29 December 2026"
+1100062 with memory card,8|12,gives,0.1,,,search,"ReeR Mosaic M1S: outputs for a lamp or a relay 100 mA, seen 29 December 2026"
+216522,1[24],gives,1,,contact,assumed,contact of a button for coils of 24 V DC
+55.34.9.024 with socket and diode,[1-4][24],gives,1,,contact,assumed,contact of a relay for coils of 24 V DC
+D1D40,-,takes,0.028,,,search,"28 mA at 32 V, https://dtsheet.com/model/1372792 read in a search result, seen 29 December 2026"
+EB0046506,IN\d,takes,0.02,,,assumed,input of a relay board with an optocoupler
+3272496008359,IN\d,takes,0.02,,,assumed,input of a relay board with an optocoupler
+55.34.9.024 with socket and diode,A1,takes,,,,own,its watts stand in devices.csv
+.*,A1,takes,,,,own,"coil of a contactor, its watts stand in devices.csv"
+.*,E1,takes,,,,own,"magnet of a guard lock, its watts stand in devices.csv"
+.*,E1,quiet,,,,ask,"Bernstein SLC-F-024 is made for 24 V AC and DC. So it should have a rectifier inside, and the spark of its coil dies in that. Not read in a manual: ask the maker"
