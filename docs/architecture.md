@@ -67,6 +67,7 @@ flowchart TD
 | `actions.py`, `recipes.py` | When every output switches. Heating, cooling and waiting |
 | `ethercat.py`, `modbus.py`, `bus.py` | Motor drives and sensor modules |
 | `ring.py` | The second way to the drives: where a cable is open, whether new work may begin, and the test with a person |
+| `pace.py` | Measures for an hour whether the control computer keeps time. Without a passed measurement the program does not start |
 | `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
 | `bench.py` | Start-up test of one machine |
 | `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure, the axis cell and its tray lift: their moves, their wires and channels, and the tables made for them |

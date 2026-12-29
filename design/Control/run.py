@@ -1,6 +1,7 @@
 """Starts the factory: drives, terminal modules, cameras, meters, operator page and records in one program.
 python run.py --templates            writes site.json and cameras.csv to be filled in once: network card, serial ports, vision computers, camera devices
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
+python run.py --pace                 measures for an hour whether this computer keeps time, see pace.py. Also with the name of a cell
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
 python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Lift): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
@@ -15,7 +16,7 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B, ethercat, modules
+import runtime as R, bus as B, ethercat, modules, pace
 
 SITE = dict(
     ethercat_card='eth1',
@@ -333,6 +334,7 @@ class Factory:
         )
 
     told = 0.0
+    paced = None  # name of the file in which pace.py has written that this computer keeps time. None: a test
 
     def round(s, dt):
         s.plant.tick(dt)
@@ -343,6 +345,8 @@ class Factory:
         if s.gap() > max(0.02, 1.2 * s.told):
             s.told = s.gap()
             print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
+            if s.paced is not None and pace.broke(s.told, s.paced):
+                print('from now on this computer counts as too slow, see START.md section 2. What runs goes on')
         if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
             s.bus.stuck = False
             for m in s.plant.m.values():
@@ -696,6 +700,9 @@ def cell(names):
             print(f'{c}: NOT READY, {len(left[c])} things are missing', *left[c], sep='\n   ')
     if any(left.values()):
         return 1
+    if '--pace' not in sys.argv and (slow := pace.left(names[0])):
+        print(f'{names[0]} STAYS OFF: {slow}')
+        return 1
     (H / 'records').mkdir(parents=True, exist_ok=True)
     F = {}
     for c in names:
@@ -704,6 +711,9 @@ def cell(names):
         print(f'{c} runs. Page: port {F[c].port}')
     meet(F)
     first, *others = F.values()
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure(list(F.values()), names[0]))
+    first.paced = names[0]
     first.run(others=others)
     return 0
 
@@ -759,8 +769,11 @@ def main():
     if left:
         print(f'THE LINE STAYS OFF: {len(left)} signatures are missing, see python release.py')
         print('  ', '; '.join(f'{k} {why}' for k, why in left))
-    if '--check' in sys.argv or not ready or left:
-        return 0 if len(ready) == len(only) and not left else 1
+    slow = '' if trial or '--pace' in sys.argv else pace.left()
+    if slow:
+        print('THE LINE STAYS OFF:', slow)
+    if '--check' in sys.argv or not ready or left or slow:
+        return 0 if len(ready) == len(only) and not left and not slow else 1
     import eyes
 
     where = {(r['machine'], r['camera']): site['vision'][r['computer']] for r in rows}
@@ -774,6 +787,9 @@ def main():
         lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop, modules=site.get('modules', {}))),
         journal=J,
     )
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure([f]))
+    f.paced = ''
     if trial:
         f.page.note = 'SAFETY TESTS ARE RUNNING. The line is not released. Only the person who does the tests gives orders, nobody goes inside the guard'
         print(f.page.note)
