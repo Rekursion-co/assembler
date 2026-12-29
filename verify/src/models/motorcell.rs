@@ -718,16 +718,19 @@ pub fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
 /// Every part must hang on the shelf or the floor through screws, clamps and slides.
 pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
     let mut near: HashMap<String, Vec<String>> = HashMap::new();
-    let mut tie = |a: &str, b: &str| {
+    let mut tie = |a: &str, b: &str, both: bool| {
         near.entry(a.into()).or_default().push(b.into());
-        near.entry(b.into()).or_default().push(a.into());
+        if both {
+            near.entry(b.into()).or_default().push(a.into());
+        }
     };
     for r in d.rows(&c.table("data/screws.csv")).iter() {
         let names: Vec<&str> = r["parts"].split(" + ").collect();
-        names.windows(2).for_each(|w| tie(w[0], w[1]));
+        names.windows(2).for_each(|w| tie(w[0], w[1], true));
     }
+    // a bearing holds its shaft, and the shaft holds no bearing block: the screw would carry a block that nobody screws on
     for r in d.rows(&c.table("data/held.csv")).iter() {
-        tie(&r["part"], &r["by"]);
+        tie(&r["by"], &r["part"], !r["how"].contains("shoulder"));
     }
     let mut seen: Vec<String> = vec!["shelf".into(), "floor".into()];
     let mut i = 0;

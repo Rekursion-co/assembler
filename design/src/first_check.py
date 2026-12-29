@@ -641,7 +641,10 @@ def plant(P, X, B, build):
         ('a line of the order is lost', lambda Y: drop(Y, 'order.csv', item=f'^{re.escape(sensor)}$')),
         ('one sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item=f'^{re.escape(sensor)}$')),
         ('half a piece', lambda Y: put(Y, 'order.csv', dict(quantity='3.5'), how='^catalogue')),
-        ('the small switch with silver contacts', lambda Y: put(Y, 'order.csv', dict(part_number='D2MQ-1'), item='^D2MQ')),
+        (
+            'the small switch with silver contacts',
+            lambda Y: put(Y, 'order.csv', dict(part_number='D2MQ-1'), item='^D2MQ'),
+        ),
         ('a part number is gone', lambda Y: put(Y, 'order.csv', dict(part_number=''), how='^catalogue')),
         ('a page is gone', lambda Y: put(Y, 'order.csv', dict(source=''), how='^catalogue')),
         ('a page that nobody has opened', lambda Y: put(Y, 'order.csv', dict(source='https://example.com/part'), how='^catalogue')),  # fmt: skip
