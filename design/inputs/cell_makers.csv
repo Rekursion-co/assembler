@@ -1,0 +1,18 @@
+machine,key,value,unit,why
+used mill of the workshop,along,1000,mm,"travel of the table, three used mills in the first line"
+used mill of the workshop,across,500,mm,travel across the table
+bench lathe of the workshop,over_bed,211,mm,largest diameter over the bed
+bench lathe of the workshop,between,750,mm,length between the centres
+bench lathe of the workshop,bore,38,mm,"a bar up to this diameter goes through the spindle, so it may be longer"
+bench lathe of the workshop,grade,6,IT,"finest fit that is turned, measured and polished on it. Anything finer is ground outside"
+printer of the workshop,x,250,mm,room of the printer
+printer of the workshop,y,250,mm,the same
+printer of the workshop,z,250,mm,the same
+hand folder of the workshop,wide,1220,mm,longest fold
+hand folder of the workshop,sheet,1.5,mm,"thickest sheet over its whole width, mild steel"
+hand folder of the workshop,steel,235,N/mm2,"yield strength of that mild steel. A fold needs a moment that grows with thickness squared x length x yield strength"
+yield strength,EN AW-5754,130,N/mm2,"H22, EN 485-2: at least 130"
+yield strength,EN AW-6082,250,N/mm2,"T6, EN 485-2: at least 240 to 260 for thin sheet"
+yield strength,S275,275,N/mm2,"EN 10025-2, up to 16 mm"
+yield strength,C45,1200,N/mm2,"spring steel C75S in the parts that are sheet, assumption"
+yield strength,bronze,500,N/mm2,"hard spring strip, assumption"
