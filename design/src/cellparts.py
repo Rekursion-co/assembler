@@ -19,6 +19,7 @@ CELLS = cellsets.DRAWN
 UNITS = {  # no cells, but made and drawn the same way
     'Linear': 'our own linear unit',  # two cells of the first line stand on it
     'Mill/pallet': 'the pallets of the mill cell',
+    'Mill/clip': 'the tool clip of both mills',
     'LongMill/bed': 'the strips and clamps of the long mill',
     'LongMill/head': 'the angle heads of the long mill',
     'Axis/bench': 'the levers, the pen and the socket of the axis cell',

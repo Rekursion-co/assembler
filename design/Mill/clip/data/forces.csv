@@ -1,0 +1,18 @@
+what,value,unit,limit,rule,ok
+"push out or in, as drawn",7.94,N,,,
+stress at the root of an arm,29.48,N/mm2,30.00,at most,yes
+a lip springs out by,0.55,mm,1.50,at most,yes
+hardest pull outwards: the disc turns while the bridge stops,1.18,N,,,
+the weakest clip holds,2.71,N,2.35,at least,yes
+a hard stop of the disc with one tool springs a lip by,0.28,mm,0.40,at most,yes
+and in the program the start of the disc pushes along its edge with,0.30,N,,,
+"push of the stiffest clip, against the axis X with its lasting torque",13.07,N,169.65,at most,yes
+the same push bends the shaft of the gearbox of the disc,1.76,Nm,3.30,at most,yes
+stress in a lip when the drawbar lets go,14.68,N/mm2,30.00,at most,yes
+air over the rib when the holder comes,0.26,mm,0.20,at least,yes
+air under the rib,0.74,mm,0.20,at least,yes
+air beside the flange between the arms,0.30,mm,0.20,at least,yes
+air between a screw and the flange,0.55,mm,0.30,at least,yes
+air between a shoulder and the disc,0.89,mm,0.30,at least,yes
+air between two clips,13.11,mm,3.00,at least,yes
+two ways to work out an arm differ by,0.00,%,0.50,at most,yes

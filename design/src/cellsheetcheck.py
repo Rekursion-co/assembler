@@ -23,7 +23,7 @@ import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet', 'LongMill/bed', 'LongMill/head'
+CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet', 'Mill/clip', 'LongMill/bed', 'LongMill/head'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
 SOME = 'marked.csv', 'welds.csv', 'patterns.csv'  # a cell without a weld has no such file
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
@@ -1878,6 +1878,7 @@ def section(p, lo, r, s):
 SMALL = (
     'LongMill/head',
     'Axis/bench',
+    'Mill/clip',
 )  # sets of a few parts: a planted fault that needs a screw or a seam may find none there
 ORDERS = {  # units that are ordered by the piece: the part with the grooves, the one that stands on it, and what the planted faults change
     'Mill/pallet': dict(base='Pallet', top='Bar', along='y', step='0 4.02 0', more='23', x='20', groove=('y', '5.95', '6.05', '8.15'), pieces='33',

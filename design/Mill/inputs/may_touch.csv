@@ -1,7 +1,7 @@
 a,b,deep,steps,why
-Tool clip,tool,8.8,clip,the arms of the clip spring open. The holder is drawn as a plain round without its groove, so this is too much
+Tool clip,tool,0.8,clip,"each lip of the clip springs out by 0.5 while the neck of the holder passes it, clip/data/forces.csv"
 Clamp bar,pallet,0.3,,the bar presses the pallet up against the lips
 Lift motor bracket,Lift bearing,0.3,,pressed in
 Clamp worm wheel,Clamp worm,0.9,,the teeth mesh: both are drawn as plain rounds as large as the tips of their teeth
 Hatch hinge leaf,Hatch hinge,1.6,hatch|pulled out,"the two leaves of one hinge meet at its pin. They are drawn as flat strips without a knuckle"
-Pallet lock key,Pallet lock,3.5,hatch,"the key swings on its base while the hatch turns on 215 mm, and it is drawn stiff. The maker allows 150 mm and more"
+Pallet lock key,Pallet lock,2.7,hatch,"the key swings on its base while the hatch turns on 215 mm, and it is drawn stiff. The maker allows 150 mm and more"

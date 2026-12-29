@@ -742,102 +742,102 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 741,162,Disc hub,68,make,17,17,108.5,+z,8,3.5,no,bore,,,N7,,Disc gearbox
 742,162,Disc hub,68,make,26,8,0,+z,4.2,18.6,no,thread,M5,17,,225,Tool disc
 743,162,Disc hub,68,make,26,26,0,+z,4.2,18.6,no,thread,M5,17,,226,Tool disc
-744,165,Tool disc,69,make,3.26,118.26,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws 9
-745,165,Tool disc,69,make,5.31,118.26,6,+x,3,13.55,no,bore,M3,13.55,,,Clip screws 9
-746,165,Tool disc,69,make,3.26,128.26,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws 9
-747,165,Tool disc,69,make,5.31,128.26,6,+x,3,13.55,no,bore,M3,13.55,,,Clip screws 9
-748,165,Tool disc,69,make,227.66,118.26,6,+x,3,13.55,no,bore,M3,13.55,,,Clip screws
-749,165,Tool disc,69,make,241.21,118.26,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws
-750,165,Tool disc,69,make,227.66,128.26,6,+x,3,13.55,no,bore,M3,13.55,,,Clip screws
-751,165,Tool disc,69,make,241.21,128.26,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws
-752,165,Tool disc,69,make,118.26,3.26,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 13
-753,165,Tool disc,69,make,118.26,5.31,6,+y,3,13.55,no,bore,M3,13.55,,,Clip screws 13
-754,165,Tool disc,69,make,118.26,227.66,6,+y,3,13.55,no,bore,M3,13.55,,,Clip screws 5
-755,165,Tool disc,69,make,118.26,241.21,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 5
-756,165,Tool disc,69,make,128.26,3.26,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 13
-757,165,Tool disc,69,make,128.26,5.31,6,+y,3,13.55,no,bore,M3,13.55,,,Clip screws 13
-758,165,Tool disc,69,make,128.26,227.66,6,+y,3,13.55,no,bore,M3,13.55,,,Clip screws 5
-759,165,Tool disc,69,make,128.26,241.21,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 5
-760,165,Tool disc,69,make,-14.74,123.26,0,+z,40,4.5,no,bore,,,H7,,Tool clip 9
-761,165,Tool disc,69,make,-14.74,123.26,4.5,+z,40,3,no,bore,,,H7,,Tool clip 9
-762,165,Tool disc,69,make,-14.74,123.26,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 9
-763,165,Tool disc,69,make,-4.23,70.45,0,+z,40,4.5,no,bore,,,H7,,Tool clip 10
-764,165,Tool disc,69,make,-4.23,70.45,4.5,+z,40,3,no,bore,,,H7,,Tool clip 10
-765,165,Tool disc,69,make,-4.23,70.45,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 10
-766,165,Tool disc,69,make,-4.23,176.07,0,+z,40,4.5,no,bore,,,H7,,Tool clip 8
-767,165,Tool disc,69,make,-4.23,176.07,4.5,+z,40,3,no,bore,,,H7,,Tool clip 8
-768,165,Tool disc,69,make,-4.23,176.07,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 8
-769,165,Tool disc,69,make,25.68,25.68,0,+z,40,4.5,no,bore,,,H7,,Tool clip 11
-770,165,Tool disc,69,make,25.68,25.68,4.5,+z,40,3,no,bore,,,H7,,Tool clip 11
-771,165,Tool disc,69,make,25.68,25.68,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 11
-772,165,Tool disc,69,make,25.68,220.84,0,+z,40,4.5,no,bore,,,H7,,Tool clip 7
-773,165,Tool disc,69,make,25.68,220.84,4.5,+z,40,3,no,bore,,,H7,,Tool clip 7
-774,165,Tool disc,69,make,25.68,220.84,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 7
-775,165,Tool disc,69,make,70.45,-4.23,0,+z,40,4.5,no,bore,,,H7,,Tool clip 12
-776,165,Tool disc,69,make,70.45,-4.23,4.5,+z,40,3,no,bore,,,H7,,Tool clip 12
-777,165,Tool disc,69,make,70.45,-4.23,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 12
-778,165,Tool disc,69,make,70.45,250.76,0,+z,40,4.5,no,bore,,,H7,,Tool clip 6
-779,165,Tool disc,69,make,70.45,250.76,4.5,+z,40,3,no,bore,,,H7,,Tool clip 6
-780,165,Tool disc,69,make,70.45,250.76,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 6
-781,165,Tool disc,69,make,114.26,114.26,0,+z,10,3,no,counterbore,,,,223,Disc hub
-782,165,Tool disc,69,make,114.26,114.26,3,+z,5.5,9,yes,clearance,,,,223,Disc hub
-783,165,Tool disc,69,make,114.26,132.26,0,+z,10,3,no,counterbore,,,,224,Disc hub
-784,165,Tool disc,69,make,114.26,132.26,3,+z,5.5,9,yes,clearance,,,,224,Disc hub
-785,165,Tool disc,69,make,123.26,-14.74,0,+z,40,4.5,no,bore,,,H7,,Tool clip 13
-786,165,Tool disc,69,make,123.26,-14.74,4.5,+z,40,3,no,bore,,,H7,,Tool clip 13
-787,165,Tool disc,69,make,123.26,-14.74,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 13
-788,165,Tool disc,69,make,123.26,261.26,0,+z,40,4.5,no,bore,,,H7,,Tool clip 5
-789,165,Tool disc,69,make,123.26,261.26,4.5,+z,40,3,no,bore,,,H7,,Tool clip 5
-790,165,Tool disc,69,make,123.26,261.26,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 5
-791,165,Tool disc,69,make,132.26,114.26,0,+z,10,3,no,counterbore,,,,225,Disc hub
-792,165,Tool disc,69,make,132.26,114.26,3,+z,5.5,9,yes,clearance,,,,225,Disc hub
-793,165,Tool disc,69,make,132.26,132.26,0,+z,10,3,no,counterbore,,,,226,Disc hub
-794,165,Tool disc,69,make,132.26,132.26,3,+z,5.5,9,yes,clearance,,,,226,Disc hub
-795,165,Tool disc,69,make,176.07,-4.23,0,+z,40,4.5,no,bore,,,H7,,Tool clip 14
-796,165,Tool disc,69,make,176.07,-4.23,4.5,+z,40,3,no,bore,,,H7,,Tool clip 14
-797,165,Tool disc,69,make,176.07,-4.23,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 14
-798,165,Tool disc,69,make,176.07,250.76,0,+z,40,4.5,no,bore,,,H7,,Tool clip 4
-799,165,Tool disc,69,make,176.07,250.76,4.5,+z,40,3,no,bore,,,H7,,Tool clip 4
-800,165,Tool disc,69,make,176.07,250.76,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 4
-801,165,Tool disc,69,make,220.84,25.68,0,+z,40,4.5,no,bore,,,H7,,Tool clip 15
-802,165,Tool disc,69,make,220.84,25.68,4.5,+z,40,3,no,bore,,,H7,,Tool clip 15
-803,165,Tool disc,69,make,220.84,25.68,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 15
-804,165,Tool disc,69,make,220.84,220.84,0,+z,40,4.5,no,bore,,,H7,,Tool clip 3
-805,165,Tool disc,69,make,220.84,220.84,4.5,+z,40,3,no,bore,,,H7,,Tool clip 3
-806,165,Tool disc,69,make,220.84,220.84,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 3
-807,165,Tool disc,69,make,250.76,70.45,0,+z,40,4.5,no,bore,,,H7,,Tool clip 16
-808,165,Tool disc,69,make,250.76,70.45,4.5,+z,40,3,no,bore,,,H7,,Tool clip 16
-809,165,Tool disc,69,make,250.76,70.45,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 16
-810,165,Tool disc,69,make,250.76,176.07,0,+z,40,4.5,no,bore,,,H7,,Tool clip 2
-811,165,Tool disc,69,make,250.76,176.07,4.5,+z,40,3,no,bore,,,H7,,Tool clip 2
-812,165,Tool disc,69,make,250.76,176.07,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip 2
-813,165,Tool disc,69,make,261.26,123.26,0,+z,40,4.5,no,bore,,,H7,,Tool clip
-814,165,Tool disc,69,make,261.26,123.26,4.5,+z,40,3,no,bore,,,H7,,Tool clip
-815,165,Tool disc,69,make,261.26,123.26,7.5,+z,40,4.5,no,bore,,,H7,,Tool clip
-816,165,Tool disc,69,make,221.63,158.59,6,0.9239 0.3827 0,3,15.6,no,bore,,,H7,,Clip screws 2
-817,165,Tool disc,69,make,217.8,167.83,6,0.9239 0.3826 0,3,15.6,no,bore,,,H7,,Clip screws 2
-818,165,Tool disc,69,make,200.62,193.55,6,0.7071 0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 3
-819,165,Tool disc,69,make,193.55,200.62,6,0.7071 0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 3
-820,165,Tool disc,69,make,167.83,217.8,6,0.3826 0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 4
-821,165,Tool disc,69,make,158.59,221.63,6,0.3827 0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 4
-822,165,Tool disc,69,make,87.93,221.63,6,-0.3827 0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 6
-823,165,Tool disc,69,make,78.69,217.8,6,-0.3826 0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 6
-824,165,Tool disc,69,make,52.98,200.62,6,-0.7071 0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 7
-825,165,Tool disc,69,make,45.9,193.55,6,-0.7071 0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 7
-826,165,Tool disc,69,make,28.72,167.83,6,-0.9239 0.3826 0,3,15.6,no,bore,,,H7,,Clip screws 8
-827,165,Tool disc,69,make,24.9,158.59,6,-0.9239 0.3827 0,3,15.6,no,bore,,,H7,,Clip screws 8
-828,165,Tool disc,69,make,24.9,87.93,6,-0.9239 -0.3827 0,3,15.6,no,bore,,,H7,,Clip screws 2
-829,165,Tool disc,69,make,28.72,78.69,6,-0.9239 -0.3826 0,3,15.6,no,bore,,,H7,,Clip screws 2
-830,165,Tool disc,69,make,45.9,52.97,6,-0.7071 -0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 3
-831,165,Tool disc,69,make,52.98,45.9,6,-0.7071 -0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 3
-832,165,Tool disc,69,make,78.69,28.72,6,-0.3826 -0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 4
-833,165,Tool disc,69,make,87.93,24.89,6,-0.3827 -0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 4
-834,165,Tool disc,69,make,158.59,24.89,6,0.3827 -0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 6
-835,165,Tool disc,69,make,167.83,28.72,6,0.3826 -0.9239 0,3,15.6,no,bore,,,H7,,Clip screws 6
-836,165,Tool disc,69,make,193.55,45.9,6,0.7071 -0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 7
-837,165,Tool disc,69,make,200.62,52.97,6,0.7071 -0.7071 0,3,15.6,no,bore,,,H7,,Clip screws 7
-838,165,Tool disc,69,make,217.8,78.69,6,0.9239 -0.3826 0,3,15.6,no,bore,,,H7,,Clip screws 8
-839,165,Tool disc,69,make,221.63,87.93,6,0.9239 -0.3827 0,3,15.6,no,bore,,,H7,,Clip screws 8
+744,165,Tool disc,69,make,3.25,118.25,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws 9
+745,165,Tool disc,69,make,5.3,118.25,6,+x,3,13.95,no,bore,M3,13.95,,,Clip screws 9
+746,165,Tool disc,69,make,3.25,128.25,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws 9
+747,165,Tool disc,69,make,5.3,128.25,6,+x,3,13.95,no,bore,M3,13.95,,,Clip screws 9
+748,165,Tool disc,69,make,227.25,118.25,6,+x,3,13.95,no,bore,M3,13.95,,,Clip screws
+749,165,Tool disc,69,make,241.2,118.25,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws
+750,165,Tool disc,69,make,227.25,128.25,6,+x,3,13.95,no,bore,M3,13.95,,,Clip screws
+751,165,Tool disc,69,make,241.2,128.25,6,+x,3,2.05,no,bore,M3,2.05,,,Clip screws
+752,165,Tool disc,69,make,118.25,3.25,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 13
+753,165,Tool disc,69,make,118.25,5.3,6,+y,3,13.95,no,bore,M3,13.95,,,Clip screws 13
+754,165,Tool disc,69,make,118.25,227.25,6,+y,3,13.95,no,bore,M3,13.95,,,Clip screws 5
+755,165,Tool disc,69,make,118.25,241.2,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 5
+756,165,Tool disc,69,make,128.25,3.25,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 13
+757,165,Tool disc,69,make,128.25,5.3,6,+y,3,13.95,no,bore,M3,13.95,,,Clip screws 13
+758,165,Tool disc,69,make,128.25,227.25,6,+y,3,13.95,no,bore,M3,13.95,,,Clip screws 5
+759,165,Tool disc,69,make,128.25,241.2,6,+y,3,2.05,no,bore,M3,2.05,,,Clip screws 5
+760,165,Tool disc,69,make,-14.75,123.25,0,+z,40.1,4.5,no,bore,,,,,
+761,165,Tool disc,69,make,-14.75,123.25,4.5,+z,40.1,3,no,bore,,,,,
+762,165,Tool disc,69,make,-14.75,123.25,7.5,+z,40.1,4.5,no,bore,,,,,
+763,165,Tool disc,69,make,-4.24,70.44,0,+z,40.1,4.5,no,bore,,,,,
+764,165,Tool disc,69,make,-4.24,70.44,4.5,+z,40.1,3,no,bore,,,,,
+765,165,Tool disc,69,make,-4.24,70.44,7.5,+z,40.1,4.5,no,bore,,,,,
+766,165,Tool disc,69,make,-4.24,176.06,0,+z,40.1,4.5,no,bore,,,,,
+767,165,Tool disc,69,make,-4.24,176.06,4.5,+z,40.1,3,no,bore,,,,,
+768,165,Tool disc,69,make,-4.24,176.06,7.5,+z,40.1,4.5,no,bore,,,,,
+769,165,Tool disc,69,make,25.67,25.67,0,+z,40.1,4.5,no,bore,,,,,
+770,165,Tool disc,69,make,25.67,25.67,4.5,+z,40.1,3,no,bore,,,,,
+771,165,Tool disc,69,make,25.67,25.67,7.5,+z,40.1,4.5,no,bore,,,,,
+772,165,Tool disc,69,make,25.67,220.84,0,+z,40.1,4.5,no,bore,,,,,
+773,165,Tool disc,69,make,25.67,220.84,4.5,+z,40.1,3,no,bore,,,,,
+774,165,Tool disc,69,make,25.67,220.84,7.5,+z,40.1,4.5,no,bore,,,,,
+775,165,Tool disc,69,make,70.44,-4.24,0,+z,40.1,4.5,no,bore,,,,,
+776,165,Tool disc,69,make,70.44,-4.24,4.5,+z,40.1,3,no,bore,,,,,
+777,165,Tool disc,69,make,70.44,-4.24,7.5,+z,40.1,4.5,no,bore,,,,,
+778,165,Tool disc,69,make,70.44,250.75,0,+z,40.1,4.5,no,bore,,,,,
+779,165,Tool disc,69,make,70.44,250.75,4.5,+z,40.1,3,no,bore,,,,,
+780,165,Tool disc,69,make,70.44,250.75,7.5,+z,40.1,4.5,no,bore,,,,,
+781,165,Tool disc,69,make,114.25,114.25,0,+z,10,3,no,counterbore,,,,223,Disc hub
+782,165,Tool disc,69,make,114.25,114.25,3,+z,5.5,9,yes,clearance,,,,223,Disc hub
+783,165,Tool disc,69,make,114.25,132.25,0,+z,10,3,no,counterbore,,,,224,Disc hub
+784,165,Tool disc,69,make,114.25,132.25,3,+z,5.5,9,yes,clearance,,,,224,Disc hub
+785,165,Tool disc,69,make,123.25,-14.75,0,+z,40.1,4.5,no,bore,,,,,
+786,165,Tool disc,69,make,123.25,-14.75,4.5,+z,40.1,3,no,bore,,,,,
+787,165,Tool disc,69,make,123.25,-14.75,7.5,+z,40.1,4.5,no,bore,,,,,
+788,165,Tool disc,69,make,123.25,261.25,0,+z,40.1,4.5,no,bore,,,,,
+789,165,Tool disc,69,make,123.25,261.25,4.5,+z,40.1,3,no,bore,,,,,
+790,165,Tool disc,69,make,123.25,261.25,7.5,+z,40.1,4.5,no,bore,,,,,
+791,165,Tool disc,69,make,132.25,114.25,0,+z,10,3,no,counterbore,,,,225,Disc hub
+792,165,Tool disc,69,make,132.25,114.25,3,+z,5.5,9,yes,clearance,,,,225,Disc hub
+793,165,Tool disc,69,make,132.25,132.25,0,+z,10,3,no,counterbore,,,,226,Disc hub
+794,165,Tool disc,69,make,132.25,132.25,3,+z,5.5,9,yes,clearance,,,,226,Disc hub
+795,165,Tool disc,69,make,176.06,-4.24,0,+z,40.1,4.5,no,bore,,,,,
+796,165,Tool disc,69,make,176.06,-4.24,4.5,+z,40.1,3,no,bore,,,,,
+797,165,Tool disc,69,make,176.06,-4.24,7.5,+z,40.1,4.5,no,bore,,,,,
+798,165,Tool disc,69,make,176.06,250.75,0,+z,40.1,4.5,no,bore,,,,,
+799,165,Tool disc,69,make,176.06,250.75,4.5,+z,40.1,3,no,bore,,,,,
+800,165,Tool disc,69,make,176.06,250.75,7.5,+z,40.1,4.5,no,bore,,,,,
+801,165,Tool disc,69,make,220.84,25.67,0,+z,40.1,4.5,no,bore,,,,,
+802,165,Tool disc,69,make,220.84,25.67,4.5,+z,40.1,3,no,bore,,,,,
+803,165,Tool disc,69,make,220.84,25.67,7.5,+z,40.1,4.5,no,bore,,,,,
+804,165,Tool disc,69,make,220.84,220.84,0,+z,40.1,4.5,no,bore,,,,,
+805,165,Tool disc,69,make,220.84,220.84,4.5,+z,40.1,3,no,bore,,,,,
+806,165,Tool disc,69,make,220.84,220.84,7.5,+z,40.1,4.5,no,bore,,,,,
+807,165,Tool disc,69,make,250.75,70.44,0,+z,40.1,4.5,no,bore,,,,,
+808,165,Tool disc,69,make,250.75,70.44,4.5,+z,40.1,3,no,bore,,,,,
+809,165,Tool disc,69,make,250.75,70.44,7.5,+z,40.1,4.5,no,bore,,,,,
+810,165,Tool disc,69,make,250.75,176.06,0,+z,40.1,4.5,no,bore,,,,,
+811,165,Tool disc,69,make,250.75,176.06,4.5,+z,40.1,3,no,bore,,,,,
+812,165,Tool disc,69,make,250.75,176.06,7.5,+z,40.1,4.5,no,bore,,,,,
+813,165,Tool disc,69,make,261.25,123.25,0,+z,40.1,4.5,no,bore,,,,,
+814,165,Tool disc,69,make,261.25,123.25,4.5,+z,40.1,3,no,bore,,,,,
+815,165,Tool disc,69,make,261.25,123.25,7.5,+z,40.1,4.5,no,bore,,,,,
+816,165,Tool disc,69,make,221.25,158.43,6,0.9239 0.3827 0,3,16,no,bore,,,H7,,Clip screws 2
+817,165,Tool disc,69,make,217.42,167.67,6,0.9239 0.3827 0,3,16,no,bore,,,H7,,Clip screws 2
+818,165,Tool disc,69,make,200.33,193.26,6,0.7071 0.7071 0,3,16,no,bore,,,H7,,Clip screws 3
+819,165,Tool disc,69,make,193.26,200.33,6,0.7071 0.7071 0,3,16,no,bore,,,H7,,Clip screws 3
+820,165,Tool disc,69,make,167.67,217.42,6,0.3827 0.9239 0,3,16,no,bore,,,H7,,Clip screws 4
+821,165,Tool disc,69,make,158.43,221.25,6,0.3827 0.9239 0,3,16,no,bore,,,H7,,Clip screws 4
+822,165,Tool disc,69,make,88.07,221.25,6,-0.3827 0.9239 0,3,16,no,bore,,,H7,,Clip screws 6
+823,165,Tool disc,69,make,78.84,217.42,6,-0.3827 0.9239 0,3,16,no,bore,,,H7,,Clip screws 6
+824,165,Tool disc,69,make,53.25,200.33,6,-0.7071 0.7071 0,3,16,no,bore,,,H7,,Clip screws 7
+825,165,Tool disc,69,make,46.18,193.26,6,-0.7071 0.7071 0,3,16,no,bore,,,H7,,Clip screws 7
+826,165,Tool disc,69,make,29.08,167.67,6,-0.9239 0.3827 0,3,16,no,bore,,,H7,,Clip screws 8
+827,165,Tool disc,69,make,25.26,158.43,6,-0.9239 0.3827 0,3,16,no,bore,,,H7,,Clip screws 8
+828,165,Tool disc,69,make,25.26,88.07,6,-0.9239 -0.3827 0,3,16,no,bore,,,H7,,Clip screws 2
+829,165,Tool disc,69,make,29.08,78.84,6,-0.9239 -0.3827 0,3,16,no,bore,,,H7,,Clip screws 2
+830,165,Tool disc,69,make,46.18,53.25,6,-0.7071 -0.7071 0,3,16,no,bore,,,H7,,Clip screws 3
+831,165,Tool disc,69,make,53.25,46.18,6,-0.7071 -0.7071 0,3,16,no,bore,,,H7,,Clip screws 3
+832,165,Tool disc,69,make,78.84,29.08,6,-0.3827 -0.9239 0,3,16,no,bore,,,H7,,Clip screws 4
+833,165,Tool disc,69,make,88.07,25.26,6,-0.3827 -0.9239 0,3,16,no,bore,,,H7,,Clip screws 4
+834,165,Tool disc,69,make,158.43,25.26,6,0.3827 -0.9239 0,3,16,no,bore,,,H7,,Clip screws 6
+835,165,Tool disc,69,make,167.67,29.08,6,0.3827 -0.9239 0,3,16,no,bore,,,H7,,Clip screws 6
+836,165,Tool disc,69,make,193.26,46.18,6,0.7071 -0.7071 0,3,16,no,bore,,,H7,,Clip screws 7
+837,165,Tool disc,69,make,200.33,53.25,6,0.7071 -0.7071 0,3,16,no,bore,,,H7,,Clip screws 7
+838,165,Tool disc,69,make,217.42,78.84,6,0.9239 -0.3827 0,3,16,no,bore,,,H7,,Clip screws 8
+839,165,Tool disc,69,make,221.25,88.07,6,0.9239 -0.3827 0,3,16,no,bore,,,H7,,Clip screws 8
 840,198,Store post,71,make,50,25,50,-x,3.3,4,yes,thread,M4,4,,229,Store rail
 841,198,Store post,71,make,50,25,110,-x,3.3,4,yes,thread,M4,4,,230,Store rail
 842,198,Store post,71,make,50,25,170,-x,3.3,4,yes,thread,M4,4,,231,Store rail

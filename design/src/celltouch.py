@@ -224,13 +224,18 @@ def test():
         next(r for r in L if r['a'] == name).update(new)
         return L
 
-    clip = next(i for i, r in enumerate(cc.rows('Mill', 'data/moves.csv')) if r['what'] == 'into the clip') + 1
+    def still(M):
+        """The spindle leaves the tool disc along X and the disc stands, as it was until somebody drew the arms of the clip."""
+        return [r | dict(to=r['to'].split(';')[0]) if r['what'] == 'out of the clip' else r for r in M[:clip]]
+
+    clip = next(i for i, r in enumerate(cc.rows('Mill', 'data/moves.csv')) if r['what'] == 'into the clip') + 2
     lathe = 'longest screw'
     F = [
         ('the ground bar lies square and hits the cone', 'Cutter', lambda: play('Gauge', 'ground bar', square)[0]),
         ('the wheel goes 3 mm into the bar and not 1', 'large wheel hits bar', lambda: play('Lathe', lathe, lambda M: shifted(M, 'thread', 'X', 2.0))[0]),
         ('the wheel cuts in a step in which it should not', 'large wheel hits bar', lambda: play('Lathe', lathe, lambda M: [r | dict(what=r['what'].replace('thread', 'way back')) for r in M])[0]),
         ('a tool goes 6 mm too far into its clip', 'Tool clip', lambda: play('Mill', 'tools 1', lambda M: shifted(M, 'into the clip', 'X', -6.0, clip))[0]),
+        ('the disc stands still while a tool leaves its clip', 'Tool clip', lambda: play('Mill', 'tools 1', still)[0]),
         ('a line without an end', 'has no end', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep=''))[1].idle()),
         ('a line that allows more than 0.3 mm and gives no reason', 'nobody says why', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', why=''))[1].idle()),
         ('a line that allows 9 mm where 4 are enough', 'is the most', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', deep='9'))[1].idle()),
