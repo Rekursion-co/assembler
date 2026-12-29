@@ -2,6 +2,8 @@
 
 A small milling machine inside the Assembler that makes most of the Assembler's own milled parts. **It has only been simulated. Nothing has been built, and it has not cut anything yet.** Do not order parts from these files.
 
+**Its plan of work is being made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and most of the pallets cannot be milled as planned. The hours, pallets, cutters and savings on this page are open until then.
+
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
 It fills the free floor bay under the shelf in the north-east, 1.2 m wide and 0.8 m deep. It weighs about 480 kg. Its air comes from the pump of the [motor cell](../Motors/README.md), so it has none of its own.
