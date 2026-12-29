@@ -44,8 +44,15 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo test --release --locked
   standard:
+    # Two jobs share the checks: one runs those of LONG, the other one all but them. So none is left out
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [most, long]
+    env:
+      LONG: madeproduct oneproduct calibrate cellreach cellsafety cellseams_bad safetylogic_bad registers ring
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -55,7 +62,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
-      - run: cargo run --release --locked -- run --tier standard --skip faults
+      - if: matrix.share == 'most'
+        run: cargo run --release --locked -- run --tier standard --skip faults $LONG
+      # plant writes the plan of the control that others read
+      - if: matrix.share == 'long'
+        run: cargo run --release --locked -- run --tier standard --only plant $LONG
   tables:
     # The tables that the program writes, for people whose computer does not let them run it
     runs-on: ubuntu-latest
@@ -111,6 +122,16 @@ jobs:
           - Gauge/src/test_findpart.py --test
           - Gauge/src/test_findpart.py 49 --share 1/2
           - Gauge/src/test_findpart.py 49 --share 2/2
+          - Axis/src/lists.py --test
+          - Axis/src/nests.py --test
+          - src/cellsheetcheck.py
+          - Control/simwire.py --live Axis
+          - Control/pace.py --test
+          - Control/test_hardware.py
+          - Control/bench.py --test
+          - Control/test_vision.py
+          - Control/test_recovery.py
+          - Control/test_realpath.py
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
