@@ -330,10 +330,12 @@ class World:
         s.air = lambda: 7.5  # the mill takes its air from the motor cell: join() sets this
         s.leak = 0.0
         s.tray = 1
+        s.trays = [1] * 4  # the long mill: metal of each chip tray, 1 aluminium, 2 steel
         s.filled = {}
         s.tool = None
-        s.disc = None  # what the person has put into the disc of the mill. None: what the program believes
+        s.disc = None  # what the person has put into the disc of a mill. None: what the program believes
         s.fresh = []  # cutters that came new into their holders
+        s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
         s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
@@ -444,7 +446,7 @@ class World:
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
-        if s.name == 'Mill':
+        if s.name in ('Mill', 'LongMill'):
             s._tool()
         if s.name == 'Lift' and 'Axis' not in s.bus.w:
             s._axis_cell(dt)
@@ -681,14 +683,17 @@ class World:
 
     def _tool(s):
         """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
-        X, Z, D = s.z('Mill/X'), s.z('Mill/Z'), s.z('Mill/Disc')
+        X, Z, D = (s.z(f'{s.name}/{n}') for n in ('X', 'Z', 'Disc'))
         place = round((30.481 - D) / 22.5) % 16
+        at = -342.071 if s.name == 'Mill' else -384.071
         free = s.on('Air valves drawbar', 0.2) and s.air() > 5.5
-        if abs(X + 342.071) < 1 and abs(Z - 40) < 1:
+        if abs(X - at) < 1 and abs(Z - 40) < 1:
             if not free and s.tool is None and s.filled.get(place, 'tool' not in s.gone):
                 s.tool, s.filled[place] = place, False
             elif free and s.tool is not None:
                 s.tool, s.filled[place] = None, True
+        if s.name == 'LongMill':
+            return
         a, L = s.z('Mill/Arm'), abs(math.remainder(s.z('Mill/Lift'), 130))
         if a > 179:
             s.hangs = L < 4 and 'pallet' not in s.gone
@@ -700,15 +705,16 @@ class World:
 
     def stands(s):
         """The cutter that is really in the spindle."""
-        d = s.disc or s.m('Mill/Z').disc
+        d = s.disc or s.m(f'{s.name}/Z').disc
         return d[s.tool] if d and s.tool is not None else ''
 
     def setter(s):
         """No holder is as long as the table says: a person sets it by hand, on half a millimetre."""
-        c = s.stands()
-        if not s.last('Mill/Z')[0].startswith('touches it') or 'broken' in s.gone or c not in s.q['values']['setter_Z']:
+        n, c = f'{s.name}/Z', s.stands()
+        at = s.q['values']['setter_Z'].get(jobs.disc.kind(c) if c else '')
+        if not s.last(n)[0].startswith('touches it') or 'broken' in s.gone or at is None:
             return False
-        return s.z('Mill/Z') < s.q['values']['setter_Z'][c] + s.longer.get(c, by_hand(c))
+        return s.z(n) < at + s.longer.get(c, by_hand(c))
 
     # --- contact with parts ---
     def last(s, n):
@@ -938,6 +944,11 @@ class World:
         j = next((x for x, q in enumerate(L) if x > i and 'Lathe/Tail' in q['to']), len(L))
         return i < m.k <= j
 
+    def _LongMill(s, n):
+        if n.startswith('Tray ') and ' code ' in n:
+            return s.trays[int(n.split()[1]) - 1] == int(n[-1])
+        return s._Mill(n)
+
     def _Mill(s, n):
         down = s.on('Air valves drawbar', 0.2) and s.air() > 5.5
         if n == 'Tool released':
@@ -1072,7 +1083,7 @@ class Person:
             cell.done(next((w.typed(m) for m in cell.m.values() if m.number), None))
 
     def reads(s, w, text):
-        """Changes the cutters that the sentence names."""
+        """Does in the cell what the sentence says."""
         L = re.findall(r'place (\d+): (\w+(?:\.\d)?)( new)?', text) if 'cutters in the disc' in text else []
         if L:
             w.disc = w.disc or [''] * 16
@@ -1081,6 +1092,17 @@ class Person:
             if new and c not in w.gone:  # in a test somebody may forget it
                 w.fresh.append(c)
                 w.longer[c] = by_hand(f'{c} {len(w.fresh)}')
+        if L and 'mixed up' in w.gone:  # the first two of them in each other's place
+            a, b = (int(k) - 1 for k, *_ in L[:2])
+            w.disc[a], w.disc[b] = w.disc[b], w.disc[a]
+        if m := re.search(r'screw the second strips of (\d+) mm', text):
+            w.raised = int(m[1])
+        elif 'take every second strip off' in text:
+            w.raised = 0
+        for i, metal in enumerate(('aluminium', 'steel'), 1):
+            if f'the chip bin for {metal} in' in text:
+                w.trays = [t if f'tray {k}' in w.gone else i for k, t in enumerate(w.trays, 1)]
+                w.tray = w.tray if 'bin' in w.gone else i
 
 
 def by_hand(c):
@@ -1109,7 +1131,7 @@ def beside(bus, out):
 def join(plant, bus):
     for w in bus.w.values():
         w.plant = plant
-    for c in {'Mill', 'Lathe'} & bus.w.keys() if 'Motors' in bus.w else ():
+    for c in {'Mill', 'Lathe', 'LongMill'} & bus.w.keys() if 'Motors' in bus.w else ():
         bus.w[c].air = lambda: bus.w['Motors'].bar
 
 
@@ -1136,6 +1158,11 @@ def demo(cell):
     if cell == 'Mill':
         L = [dict(name=f'pallet {i + 1}', dry=True, cutters=c) for i, c in enumerate((['E10', 'D8'], ['T4'], ['P']))]
         return [('three pallets without material', dict(list='mill', pieces=3, par=dict(metal='alu', rpm=6000, pallets=L)))]  # fmt: skip
+    if cell == 'LongMill':  # each height of blanks once, with one load of steel behind those of aluminium
+        out = []
+        for name, metal, cut in (('bed at 130 mm', 'alu', ['E10', 'T4']), ('bed at 60 mm', 'steel', ['D8', 'T4', 'E10'])):  # fmt: skip
+            out.append((f'{name}, {metal}, without material', dict(list=name, par=dict(metal=metal, dry=True, rpm=6000, cutters=cut, programs=[]))))  # fmt: skip
+        return out
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
         return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]

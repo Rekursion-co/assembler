@@ -37,6 +37,8 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | Does every clamp find a place? | Yes, for all 2,010 clampings of these pieces: on a strip, in a groove, on its blank, and where no tool passes. Every cutter comes down to its blank and past both of its sides. A second program reads the plan again |
 | Does anything collide? | No, in 4,705 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m |
 | Do its programs cut the right shape? | Yes, in all 241 outline programs of the plan, checked by a second reader. The drilling programs are only timed. The converter of the mill cell writes and proves such programs, but has not run for this mill yet |
+| Does its control program work? | On simulated hardware: it runs loads for both metals, goes on after stops and power cuts, stops at 83 planted faults, and does not cut a second metal before a person has cleaned the bed. Counted before the strips were moved, 89 of 285 loads could run, 56 more waited for a list of moves for the ends of bars, 53 for tall bases and 40 for the vices. This is counted again with the final places of the blanks |
+| What happens when one motor of the bridge stops? | Calculated: when a screw jams, the program sees 0.2 mm between the two encoders after 2 ms, and a rail block gets 6,400 of the 9,000 N that we allow. When only the current is missing, the other motor pulls both sides, and the bridge stays square to 0.03 mm |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
 | What does it cost? | About US$22,600 with freight and 20 % reserve |
@@ -72,10 +74,10 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 - **It can hurt people.** A person stands at an open door 1.5 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is drawn and simulated, and nobody has signed it ([F153](../../planning/findings.csv)).
 - **It can burn.** It cuts aluminium and steel dry on the same bed. Each metal has its own four chip trays, a hose with an earth wire sucks at the cutter, and the program asks a person to clean and to change the trays between the metals (F154). A competent person has to judge the dust.
-- [Drawings, cut lists and an order of assembly](build/README.md) exist. The control program and the drilling programs are missing (F155).
+- [Drawings, cut lists and an order of assembly](build/README.md) exist. The programs for the ends of bars, for tall bases and for the vices are missing (F155). Wires, cabinet and control program are there, but no wire has been pulled and no motor has turned.
 - **Its cables run in two chains, the hoses beside them in loops.** One chain lies in a tray at the left foot of the bed, the other one on the beam of the bridge. Motor cables lie on one side of the divider, encoders and sensors on the other. The upper run of the chain at the bed reaches 1.36 m without a support: ask its maker before you buy it.
 - **To drill at the back, the spindle has to turn the other way**: an angle head has one shaft with a drill at each end, and one of the two always turns backwards.
-- Nobody has tested what happens when one of the two motors of the bridge stops (F156), or how exact a bar is after it has been turned (F157).
+- Nobody has tested what happens when one of the two motors of the bridge stops (F156). It is only calculated in [bridge.csv](../Control/cells/bridge.csv). Nobody has measured either, or how exact a bar is after it has been turned (F157).
 - **The places of the blanks are not final.** The plan keeps blanks apart, but it does not know yet that the nose of the spindle is wider than the cutter. It can hit a higher blank beside the one it cuts, on up to 111 loads ([F214](../../planning/findings.csv)). A blank that only gets holes may also stand where the X axis ends before the hole.
 - The clamps of the bed are calculated, not tried ([F172](../../planning/findings.csv)). Trial P16 pulls on clamped blanks.
 - Most prices are guesses.
@@ -96,6 +98,8 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 | [build/](build/README.md) | Drawings, cut list, holes, order of assembly, measuring list |
 | `src/saving.py` | Plans the line with and without used mills |
 | `src/draw.py` | The picture above |
+| [electrical/](electrical) | Wires, devices and channels, written by `design/src/cellwires.py`. The cabinet is [AxisCabinet](../Electrical/AxisCabinet/README.md) |
+| [Control](../Control/START.md) | `run.py LongMill` runs it, `longbed.py` makes its loads, `disc.py` says which cutter stands where, `bridge.py` calculates its two motors |
 | [data/](data) | Generated, do not change |
 
 ```sh

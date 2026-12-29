@@ -12,7 +12,7 @@ import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfil
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import build_cells, cellbench, cells, jobs, lie, panel, runtime as R, shop, simcell
+import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
@@ -121,7 +121,7 @@ class Rig:
         s.P, s.B, s.K, s.man = simcell.world([cell] if isinstance(cell, str) else cell, seed=seed)
         s.name = cell if isinstance(cell, str) else cell[0]
         s.cell, s.w = s.K[s.name], s.B.w[s.name]
-        s.w.tray = tray
+        s.w.tray, s.w.trays = tray, [tray] * 4
         s.dt = DT
         s.S = shop.shop(s.cell)
         s.S.care.rest()  # looks at fixed intervals have a test of their own
@@ -299,6 +299,7 @@ class Rig:
 def folder():
     d = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
     (d / 'plate.txt').write_text(NC, encoding='utf-8')  # made up here: real programs are held back, finding F04
+    (d / 'block.txt').write_text(NC.replace('X 20)', 'X 40)'), encoding='utf-8')
     return d
 
 
@@ -342,10 +343,21 @@ def kinds(cell, long):
             if par.get('passes') and key not in q['played']:
                 real.setdefault(key.split()[0], (f'real {key}', dict(list=key, par=par | dict(passes=6)), 1))
         return [(l, dict(list=l, par=dict(metal='alu' if l.startswith('short part') else 'steel')), 2 if l.startswith('short part') else 1) for l in L] + list(real.values()) + [bar(q, n) for n in hardest(q)[: None if long else 5]]  # fmt: skip
+    if (
+        cell == 'LongMill'
+    ):  # every cutter over each height of blanks, and with programs: one blank as drawn, one turned, one on a pallet of the mill cell
+        out, d = [], str(folder())
+        for h in longbed.heights(q):
+            B = list(longbed.blocks(q, f'bed at {h} mm')['tool'])
+            few = [B[i : i + 16] for i in range(0, len(B), 16)] if long else [B[:3]] if h == 120 else []
+            out += [(f'{h} mm, {len(c)} cutters', dict(list=f'bed at {h} mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=c, programs=[])), 1) for c in few]  # fmt: skip
+        at = ['block.txt@100,20,100,60', 'block.txt@300,1500,60,100', 'block.txt@10,10@250,800,340,400']
+        out.append(('from programs', dict(list='bed at 60 mm', par=dict(metal='alu', load='load 1', stops=1, cutters=['E10', 'D3.3'], programs=at, thicker=[0.0] * 3, nc=d)), 1))  # fmt: skip
+        return out
     if cell == 'Mill':
         B = list(jobs.blocks(q)['tool'])
         d = str(folder())
-        out = [('from programs', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[dict(name='pallet 1', cutters=['E10', 'D3.3'], programs=['plate.txt@10,10', 'plate.txt@200,30,90'], nc=d)])), 1)]  # fmt: skip
+        out = [('from programs', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[dict(name='pallet 1', cutters=['E10', 'D3.3'], programs=['plate.txt@20,20', 'plate.txt@200,30,90'], thicker=[0.0, 0.0], nc=d)])), 1)]  # fmt: skip
         few = [B[:16], B[16:], ['E10', 'P']] if long else [['E10', 'D8'], ['T4'], ['P', 'H10X']]
         out.append(('every cutter' if long else 'three pallets', dict(list='mill', pieces=3, par=dict(metal='steel', rpm=6000, pallets=[dict(name=f'pallet {i}', dry=True, cutters=c) for i, c in enumerate(few)])), 2))  # fmt: skip
         return out
@@ -718,9 +730,9 @@ BLIND = [
     ('*', 'Stack light .* has no effect', 'a person sees it, the page says the same'),
     ('Gauge', '(Puff|Cutter air) valve has no effect', 'the job master rings proves both at its start, every day'),
     ('Lathe', 'Coolant level stuck at 1', 'the flow switch stops the wheel, and once a month a person pushes it down'),
-    ('Mill', 'Oil mist unit has no effect', 'a person looks once a week, cells/care.csv'),
-    ('Mill', 'Filter thermostat stuck at 1', 'the thermometer beside it sees the same fire'),
-    ('Mill', 'Air pressure stuck at 1', 'the switch behind the shuttle valve misses the air, or Tool released does'),
+    ('.*Mill', 'Oil mist unit has no effect', 'a person looks once a week, cells/care.csv'),
+    ('.*Mill', 'Filter thermostat stuck at 1', 'the thermometer beside it sees the same fire'),
+    ('.*Mill', 'Air pressure stuck at 1', 'the switch behind the shuttle valve misses the air, or Tool released does'),
     ('Motors', 'Laser source ready stuck at 1', 'no beam cuts no sheet, and the lift of the stack finds none'),
     ('Motors', 'Laser source fault stuck at 0', 'no beam cuts no sheet, and the lift of the stack finds none'),
     ('Motors', 'Laser has mains stuck at 1', 'only the signal lies: the contactors open without the program'),
@@ -959,6 +971,15 @@ GONE = dict(
         ('no water for the spindle', 'water', 'Spindle water', ['Spindle water']),
         ('the hose of the suction is off', 'hose', 'Suction switch', ['Suction switch']),
     ],
+    LongMill=[
+        ('a cutter is not in its place', 'tool', 'Tool held', ['Tool held']),
+        ('a cutter broke', 'broken', 'Tool setter', ['setter']),
+        ('fire in the filter', 'fire', 0.0, ['Filter thermostat', 'Filter thermometer']),
+        ('no water for the spindle', 'water', 'Spindle water', ['Spindle water']),
+        ('the hose of the suction is off', 'hose', 'Suction switch', ['Suction switch']),
+        *((f'chip tray {k} for the other metal stays in', f'tray {k}', 0.0, [f'Tray {k} code']) for k in (1, 2, 3, 4)),
+        ('the chip bin for the other metal stays in', 'bin', 0.0, ['Bin code']),
+    ],
     Motors=[
         ('no sheet under the magnet', 'sheet', 'Stacker lift lag', ['Stacker', 'sheet']),
         ('the strip is at its end', 'strip', 'Strip sensor', ['Strip sensor']),
@@ -1111,7 +1132,19 @@ def more_mill(film):
         ('a fire, and the thermostat stuck at 1', fire, n[1], ['Filter thermometer']),
         ('the motor cell is switched off, no air at the start', low(0.0), 0.0, ['Air pressure']),
         ('too little air before a tool change', low(5.8), n[1], ['Air pressure']),
-        *tray('Bin code')(film),
+        *(tray('Bin code')(film) if film.cell == 'Mill' else pulled(film)),
+    ]
+
+
+def pulled(film):
+    """Somebody pulls a chip tray or the bin of the long mill out while it works, or pushes one for the other metal in."""
+    t = next(t for t, _, do, what, r in film.used if do == 'dial' and what == 'Spindle motor' and r['value']) + 3.0
+    put = lambda k, v: lambda rig: rig.w.trays.__setitem__(k, v)
+    mine = 1 if film.spec['par']['metal'] == 'alu' else 2
+    return [
+        ('chip tray 2 is pulled out while the mill works', put(1, 0), t, ['Tray 2 code']),
+        ('chip tray 4 for the other metal comes in while the mill works', put(3, 3 - mine), t, ['Tray 4 code']),
+        ('the chip bin is pulled out while the mill works', lambda rig: setattr(rig.w, 'tray', 0), t, ['Bin code']),
     ]
 
 
@@ -1315,7 +1348,15 @@ def more_axis(film):
     return out
 
 
-MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=more_gauge, Lift=more_lift, Axis=more_axis)
+MORE = dict(
+    Motors=more_motors,
+    Mill=more_mill,
+    LongMill=more_mill,
+    Lathe=more_lathe,
+    Gauge=more_gauge,
+    Lift=more_lift,
+    Axis=more_axis,
+)
 
 
 def plant(film, fault, wait=700.0):
@@ -1363,7 +1404,7 @@ def faults(film, share=1):
             if re.fullmatch(only, f[0]):
                 (F if f[2] is not None else film.none).append(f)
             continue
-        why = next((w for c, n, w in BLIND if c in ('*', film.cell) and re.fullmatch(n, f[0])), None)
+        why = next((w for c, n, w in BLIND if (c == '*' or re.fullmatch(c, film.cell)) and re.fullmatch(n, f[0])), None)
         film.blind.append((f[0], why)) if why else film.none.append(f[0]) if f[2] is None else F.append(f)
     F = F[:: 1 if only else share]
     if only:
@@ -1799,34 +1840,131 @@ def finds(n=12):
     return n, bad
 
 
-def cutters():
-    """Which cutter stands where in the tool disc of the mill (findings F208, F209). A person brings a whole filling at once, a worn cutter is asked for in time,
+def metals():
+    """Between aluminium and steel a person cleans the bed of the long mill and changes trays and bin (finding F154). Nothing may lead round this step: no drop, no power cut, no lost record. And nobody is asked for it without need."""
+    bad, n = [], 0
+
+    def load(rig, metal, cutters=('E10',)):
+        why = rig.add(metal, dict(list='bed at 60 mm', par=dict(metal=metal, rpm=6000, dry=True, cutters=list(cutters), programs=[])))  # fmt: skip
+        rig.S.going = True
+        return why
+
+    swept = lambda rig: [r['what'] for _, _, do, _, r in rig.used if do == 'swept']
+    m = lambda rig: rig.cell.m['LongMill']
+    waits = lambda rig: lambda: m(rig).at_wait and 'free of chips' in m(rig).at_wait
+
+    def case(name, f, want=''):
+        nonlocal n
+        n += 1
+        rig = Rig('LongMill')
+        why = f(rig)
+        if (want not in why) if want else why:
+            bad.append(f'LongMill, {name}: {why or "nobody noticed it"}')
+
+    def three(rig):
+        why = load(rig, 'alu') or load(rig, 'steel') or load(rig, 'steel') or rig.run()
+        return why or ('' if swept(rig) == ['alu', 'steel'] and rig.S.count()['done'] == 3 else f'cleaned for {swept(rig)}, {rig.S.count()}')  # fmt: skip
+
+    def left(what):
+        def f(rig):
+            why = load(rig, 'alu') or rig.run()
+            rig.w.gone.add(what)
+            why = why or load(rig, 'steel') or rig.run()
+            return why if m(rig).lay == 'alu' else f'the bed counts as clean for {m(rig).lay}'
+
+        return f
+
+    def swap(rig):  # the same metal again, and somebody has put another tray in between
+        why = load(rig, 'alu') or rig.run()
+        rig.w.trays[1] = 2
+        return why or load(rig, 'alu') or rig.run()
+
+    def drop(rig):
+        why = load(rig, 'alu') or rig.run() or load(rig, 'steel') or rig.run(until=waits(rig))
+        if why or not waits(rig)():
+            return why or 'nobody asks'
+        m(rig).stop = True
+        for _ in range(60):
+            rig.tick()
+        why = rig.S.drop()
+        rig.S.going = False
+        m(rig).hold = ''
+        why = why or ('' if rig.go_on() is True else 'does not get ready') or rig.run()
+        if why or m(rig).lay != 'alu':
+            return why or f'after the drop the bed counts as {m(rig).lay}'
+        k = len(swept(rig))
+        why = load(rig, 'steel') or rig.run()
+        return why or ('' if len(swept(rig)) == k + 1 else 'the second time nobody has to clean')
+
+    def cut(when, lost=False):
+        def f(rig):
+            why = load(rig, 'alu') or rig.run() or load(rig, 'steel') or rig.run(until=when(rig))
+            if why:
+                return why
+            before = m(rig).lay
+            rig.out()
+            if lost:
+                rig.P.j.mem.clear()
+            rig.anew()
+            if m(rig).lay != (None if lost else before):
+                return f'after the new start the bed counts as {m(rig).lay}, before as {before}'
+            if lost:
+                return ''
+            for _ in range(20):
+                rig.tick()
+            went = rig.go_on()
+            if went == 'stray':  # the bridge moved already: a person brings it home, and the load comes a second time
+                k = len(swept(rig))
+                why = rig.rescue() or load(rig, 'steel') or rig.run()
+                return why or ('' if len(swept(rig)) == k and m(rig).lay == 'steel' else 'the clean bed has to be cleaned once more')  # fmt: skip
+            why = ('' if went else 'does not go on') or rig.run()
+            return why or ('' if m(rig).lay == 'steel' and 'steel' in swept(rig) else f'cleaned for {swept(rig)}')
+
+        return f
+
+    case('three loads, one change', three)
+    for k in (1, 2, 3, 4):
+        case(f'the person confirms, but tray {k} for aluminium is still in', left(f'tray {k}'), f'Tray {k} code')
+    case('the person confirms, but the bin for aluminium is still in', left('bin'), 'Bin code')
+    case('tray 2 for steel comes between two loads of aluminium', swap, 'Tray 2 code')
+    case('the job is dropped while the person is asked', drop)
+    case('a new start while the person is asked', cut(waits))
+    case('a new start just after the step', cut(lambda rig: lambda: m(rig).lay == 'steel'))
+    case('the records are lost', cut(waits, True))
+    return n, bad
+
+
+def cutters(cell):
+    """Which cutter stands where in the tool disc of a mill (findings F208, F209). A person brings a whole filling at once, a worn cutter is asked for in time,
     and one that sits too long or too short stops the mill before it comes over a part."""
     bad, n, d = [], 0, str(folder())
     names = lambda *C_, **more: dict(name='pallet', dry=True, cutters=list(C_)) | more
 
     def load(rig, *pallets):
+        if cell == 'LongMill':  # one load is one job
+            more = dict(metal='alu', rpm=6000, dry=True, programs=[], nc=d)
+            return next(filter(None, [rig.add('x', dict(list='bed at 60 mm', par=more | {k: v for k, v in one.items() if k != 'name'})) for one in pallets]), '')  # fmt: skip
         return rig.add('x', dict(list='mill', pieces=len(pallets), par=dict(metal='alu', rpm=6000, nc=d, pallets=list(pallets))))  # fmt: skip
 
     def case(name, first, then, second, want, asked=None, look=lambda rig: ''):
         nonlocal n
         n += 1
-        rig = Rig('Mill')
+        rig = Rig(cell)
         rig.S.going = True
         why = load(rig, *first) or rig.run() if first else ''
         then(rig)
         k = len(rig.man.said)
         why = why or load(rig, *second) or rig.run()
-        said, m = rig.man.said[k:], rig.cell.m['Mill']
+        said, m = rig.man.said[k:], rig.cell.m[cell]
         if (want not in why) if want else why:
-            bad.append(f'Mill, {name}: {why or "nobody noticed it"}')
+            bad.append(f'{cell}, {name}: {why or "nobody noticed it"}')
         have = tuple(len({t for t in said if words in t}) for words in ('another length', 'change these cutters'))
         if asked and have != asked:
-            bad.append(f'Mill, {name}: the person was asked {have} and not {asked}')
+            bad.append(f'{cell}, {name}: the person was asked {have} and not {asked}')
         if not want and m.disc != rig.w.disc:
-            bad.append(f'Mill, {name}: the program believes {m.disc}, there stands {rig.w.disc}')
+            bad.append(f'{cell}, {name}: the program believes {m.disc}, there stands {rig.w.disc}')
         more = look(rig)
-        more and bad.append(f'Mill, {name}: {more}')
+        more and bad.append(f'{cell}, {name}: {more}')
 
     def other(rig):
         d = rig.w.disc
@@ -1834,30 +1972,35 @@ def cutters():
         d[a], d[b] = d[b], d[a]
 
     def over(rig):
-        m = rig.cell.m['Mill']
-        L = m.cfg['moves'].get(m.job or '', ())
-        return '' if L and not any(q['what'].startswith('mill') for q in L[: m.k + 1]) else 'it stopped after the cutter was over the part'  # fmt: skip
+        m = rig.cell.m[cell]
+        L = m.cfg['moves'].get(m.job or '', ())[: m.k + 1]
+        if cell == 'LongMill':  # measures a new cutter at its first use, so those before it have worked
+            L = L[max((i for i, q in enumerate(L) if q['what'] == 'change: over the tool'), default=0) :]
+        return '' if L and not any(q['what'].startswith('mill') for q in L) else 'it stopped after the cutter was over the part'  # fmt: skip
 
     def sharp(rig):
-        w = rig.cell.m['Mill'].worn.get('E10')
+        w = rig.cell.m[cell].worn.get('E10')
         return '' if (w or 0.0) < 0.5 and rig.w.fresh == ['E10'] else f'E10 counts as worn by {w}, new came {rig.w.fresh}'  # fmt: skip
 
     def works(rig):
-        m, q = rig.cell.m['Mill'], rig.cell.q
-        f = {c: cells.jobs.cutting(q, real, c, played(c))[0] for c in real['cutters']}
+        m, q = rig.cell.m[cell], rig.cell.q
+        long = ('LongMill', longbed.blocks(q, 'bed at 60 mm')['span']) if cell == 'LongMill' else ()
+        f = {c: cells.jobs.cutting(q, real, c, played(c), *long)[0] for c in real['cutters']}
         want = {c: cells.way_of(w).seconds / 3600 / q['values']['wear_h_soft'] for c, w in f.items()}
         return '' if all(abs(m.worn.get(c, 0) - v) < 0.02 * v + 1e-5 for c, v in want.items()) else f'worn {m.worn}, the programs take {want}'  # fmt: skip
 
     def played(c):
-        T = jobs.blocks(cells.load('Mill'))['tool'][c]
+        q = cells.load(cell)
+        T = (longbed.blocks(q, 'bed at 60 mm') if cell == 'LongMill' else jobs.blocks(q))['tool'][c]
         at = [i for i, r in enumerate(T) if r[1] == 'mill']
         return T[at[0] : at[-1] + 1]
 
     new = lambda mm: lambda rig: rig.w.longer.update(D8=mm)
-    gone = lambda v: lambda rig: setattr(rig.cell.m['Mill'], 'worn', dict(E10=v))
+    gone = lambda v: lambda rig: setattr(rig.cell.m[cell], 'worn', dict(E10=v))
     none = lambda rig: None  # noqa: E731
     two, eight = names('E10', 'D8'), names('D8')
-    real = dict(name='pallet', cutters=['E10', 'D3.3'], programs=['plate.txt@20,20'], nc=d)
+    at = 'plate.txt@20,20' if cell == 'Mill' else 'block.txt@100,20,100,60'
+    real = dict(name='pallet', cutters=['E10', 'D3.3'], programs=[at], nc=d, dry=False, thicker=[0.0])
     group = dict(filling=['E10', 'D8', 'T4', 'D3.3'])
     hour = lambda h: dict(secs=dict(E10=3600 * h))
 
@@ -1865,14 +2008,20 @@ def cutters():
         gone(0.97)(rig)
         rig.w.gone.add('E10')
 
-    case(
-        'high blanks under another pallet', [], none, [two, names('E10', tall=1)], 'nothing may lie on the shelf above'
-    )
-    case('high blanks on the top shelf', [], none, [names('E10', 'D8', tall=1), two], '', (0, 1))
+    if cell == 'Mill':
+        case('high blanks under another pallet', [], none, [two, names('E10', tall=1)], 'nothing may lie on the shelf above')  # fmt: skip
+        case('high blanks on the top shelf', [], none, [names('E10', 'D8', tall=1), two], '', (0, 1))
     case('the same cutters again', [two], none, [names('D8', 'E10')], '', (0, 0))
     case('one more cutter', [two], none, [names('D8', 'T4')], '', (0, 1))
     case('the whole filling comes at once', [names('E10', **group)], none, [names('T4', **group), names('D3.3', **group)], '', (0, 0))  # fmt: skip
-    case('three pallets with three sets of cutters', [], none, [two, names('T4'), names('E6', 'H10L')], '', (0, 1))
+    case(
+        'three pallets with three sets of cutters',
+        [],
+        none,
+        [two, names('T4'), names('E6', 'H10L')],
+        '',
+        (0, 1 if cell == 'Mill' else 3),
+    )
     case('a new cutter in its holder', [two], new(-0.8), [eight], '', (1, 0))
     case('a longer new cutter in its holder', [two], new(0.8), [eight], '', (1, 0))
     case('a holder that is far too long', [two], new(3.0), [eight], 'longer than the table says', look=over)
@@ -1882,9 +2031,141 @@ def cutters():
     case("two cutters in each other's place", [two], other, [names('D8', 'E10')], 'setter')
     case('a cutter that would wear out on this pallet', [two], gone(0.97), [names('E10', **hour(1))], '', (0, 1), sharp)
     case('one that lasts', [two], gone(0.9), [names('E10', **hour(1))], '', (0, 0))
-    case('one that would wear out on the last pallet of three', [two], gone(0.9), [names('E10', **hour(1))] * 3, '', (0, 1), sharp)  # fmt: skip
+    if cell == 'Mill':  # a load of the long mill is a job of its own
+        case('one that would wear out on the last pallet of three', [two], gone(0.9), [names('E10', **hour(1))] * 3, '', (0, 1), sharp)  # fmt: skip
     case('the person leaves the worn one in', [two], keeps, [names('E10', **hour(1))], '', None, lambda rig: '' if any('as long as the old one' in t for t in rig.man.said) else 'nobody noticed it')  # fmt: skip
+    if cell == 'Mill':
+        two_sizes = names('B28', 'E10') | dict(cutters=['B28', 'E10', 'B30'], order=['B28', 'E10', 'B30', 'E10'])
+        case('a boring head that a person sets in the middle of a pallet', [two], none, [two_sizes], '', (0, 2), lambda rig: '' if 'B30' in rig.w.disc and 'B28' not in rig.w.disc else f'{rig.w.disc}')  # fmt: skip
     case('the program counts how long a cutter works', [], none, [real], '', (0, 1), works)
+    return n, bad
+
+
+def programs():
+    """What the control program of the mill cell makes of milling programs as the planner writes them (finding F214): cycles for holes, a thicker block, a high neighbour,
+    the order of the cutters. Small programs in the real way of writing. The real ones are not in the repository, pallets.py runs those.
+    """
+    d, q, bad, n = folder(), cells.load('Mill'), [], 0
+    v = q['values']
+    HEAD = '(PART)\n({kind}, BLOCK {x} X {y} X {z})\nG17 G21 G40 G49 G80 G90 G94\n'
+    TOOL = '(T{n} {kind} {size} {c})\nT{n} M6\nS9000 M3\nG0 G54 X10. Y10.\nG43 H{n} Z10. M8\n'
+    END = 'G80\nM9\nG0 Z50. M5\nG91 G28 Z0\nM30\n'
+    made = lambda x, y, z, *P, kind='HOLES': HEAD.format(kind=kind, x=x, y=y, z=z) + ''.join(TOOL.format(n=i + 1, kind='X', size=s, c=c) + body for i, (c, s, body) in enumerate(P)) + END  # fmt: skip
+    hole = lambda x, y, z, c=81, more='': f'G98 G{c} X{x}. Y{y}. Z{z} R2.{more} F600\n'
+    slot = lambda z, x0=-7, x1=67, y=20: f'G0 X{x0}. Y{y}.\nG0 Z{0.5 if z < 0 else z}\nG1 Z{z} F500\nG1 X{x1}. F2000\nG0 Z5.\n'  # fmt: skip
+    files = dict(
+        holes=made(60, 40, 20, ('D3.3', '3.3', hole(20, 10, -12.5) + hole(40, 30, -15, 83, ' Q6.6') + hole(50, 30, -4, 82, ' P200'))),
+        seat=made(60, 40, 20, ('E10', '10', slot(-3)), ('B', '28', hole(20, 20, -20, 85)), ('B', '30', hole(20, 20, -10, 85)), ('C10', '10', hole(50, 10, -1, 82, ' P200'))),
+        tap=made(60, 40, 20, ('D3.3', '3.3', hole(20, 10, -12.5, 84))),
+        left=made(60, 40, 20, ('D3.3', '3.3', 'G18\n' + hole(20, 10, -12.5))),
+        side=made(60, 40, 20, ('E10', '10', slot(-14)), kind='OUTLINE'),
+        deep=made(60, 40, 40, ('E10', '10', slot(-22)), ('E10L', '10', slot(-32)), kind='OUTLINE'),
+        flat=made(60, 40, 10, ('C10', '10', hole(6, 30, -1, 82, ' P200')), ('E10', '10', slot(-2)), kind='OUTLINE'),
+        flat2=made(60, 40, 10, ('E10', '10', slot(-2)), ('C10', '10', hole(6, 30, -1, 82, ' P200')), kind='OUTLINE'),
+        high=made(60, 40, 90, ('E10X', '10', slot(-2)), kind='OUTLINE'),
+        mid=made(60, 40, 60, ('E10', '10', slot(-2)), kind='OUTLINE'),
+        bare='(PART)\nG0 X0. Y0.\nM30\n',
+    )  # fmt: skip
+    for k, text in files.items():
+        (d / f'{k}.nc').write_text(text)
+
+    def pallet(*P, thicker=None, bars=(), order=None):
+        one = dict(name='pallet', programs=[f'{p}' for p in P], nc=str(d), thicker=thicker if thicker is not None else [0.0] * len(P), bars=bars, cutters=[], order=order)  # fmt: skip
+        got = jobs.disc.visits([[(b['name'], b['after']) for b in jobs.stands(q, one, i)[2]] for i in range(len(P))]) if order is None else None  # fmt: skip
+        one['order'] = order or [c for c, _ in got]
+        one['cutters'] = list(dict.fromkeys(one['order']))
+        return one
+
+    def ways(one):
+        """All ways of a pallet: {(cutter, how often it came before): points as (x, y, height over the board)}."""
+        out = {}
+        for c, own in jobs.turns(q, one):
+            T = jobs.blocks(q)['tool'][jobs.disc.kind(c)]
+            at = [i for i, r in enumerate(T) if r[1] == 'mill']
+            w, _ = jobs.cutting(q, one, c, T[at[0] : at[-1] + 1], blocks=own)
+            k = (c, sum(a == c for a, _ in out))
+            out[k] = [(x - v['corner_x'], v['corner_y'] - y, z - v['setter_Z'][jobs.disc.kind(c)] - v['deck']) for x, y, z in w['points']]  # fmt: skip
+        return out
+
+    def case(name, f, want=''):
+        nonlocal n
+        n += 1
+        try:
+            why = f() or ''
+        except (ValueError, KeyError) as e:
+            why = f'{type(e).__name__}: {e}'
+        if (want not in why) if want else why:
+            bad.append(f'Mill, {name}: {why or "nobody noticed it"}')
+
+    def bottoms(P, x, y):
+        return round(min((z for a, b, z in P if math.dist((a, b), (x, y)) < 0.01), default=math.inf), 2)
+
+    def cycles():
+        (P,) = ways(pallet('holes.nc@100,50')).values()
+        got = [bottoms(P, 120, 60), bottoms(P, 140, 80), bottoms(P, 150, 80)]
+        steps = [z for a, b, z in P if math.dist((a, b), (140, 80)) < 0.01]
+        up = sum(b > a + 1 for a, b in zip(steps, steps[1:]))
+        return '' if got == [7.5, 5.0, 16.0] and up == 4 else f'the holes end at {got}, {up} times up for the chips'
+
+    def turned():
+        (P,) = ways(pallet('holes.nc@100,50,90')).values()
+        return '' if bottoms(P, 100 + 40 - 10, 50 + 20) == 7.5 else f'the first hole is not at 130, 70: {P[1:4]}'
+
+    def thick():
+        (P,) = ways(pallet('holes.nc@100,50', thicker=[6.0])).values()
+        return '' if bottoms(P, 120, 60) == 13.5 else f'the hole ends at {bottoms(P, 120, 60)} and not at 13.5'
+
+    def between():
+        got = ways(pallet('side.nc@20,50', 'side.nc@400,50'))
+        low = [z for P in got.values() for (a, _, z), (b, _, _) in zip(P, P[1:]) if abs(a - b) > 300]
+        return '' if low and min(low) > 60 else f'it goes from blank to blank {low} mm over the board'
+
+    def order():
+        got = [c for c, _ in jobs.turns(q, pallet('flat.nc@20,50', 'flat2.nc@200,50'))]
+        want = ['C10', 'E10', 'C10'], ['E10', 'C10', 'E10']
+        return '' if got in want else f'{got}'
+
+    def sizes():
+        one = pallet('seat.nc@100,50')
+        parts = [p['order'] for p in jobs.disc.stages(one)]
+        ok = (
+            len(parts) == 2
+            and 'B28' in parts[0]
+            and 'B30' in parts[1]
+            and parts[0].index('E10') < parts[0].index('B28')
+        )
+        L = jobs.mill(q, 'Mill', dict(list='mill', par=dict(metal='alu', pallets=[one | dict(thicker=[0.0])])))
+        asks = [r[9]['do'] for r in L if r[2] == 'cutters changed' and len(r) > 9]
+        return '' if ok and len(asks) == 2 and 'B30' in asks[1] and 'B28' in asks[1] else f'{parts}, asked {asks}'
+
+    case('cycles for holes', cycles)
+    case('a blank that stands turned', turned)
+    case('a block with 6 mm more below', thick)
+    case('from blank to blank', between)
+    case('two programs that want their cutters the other way round', order)
+    case('a boring head for two sizes in one clamping', sizes)
+    case('a cycle that nobody knows', lambda: ways(pallet('tap.nc@100,50')) and '', 'G84')
+    case('another plane', lambda: ways(pallet('left.nc@100,50')) and '', 'G18')
+    case('a program that is not there', lambda: ways(pallet('other.nc@100,50')) and '', 'not in the folder')
+    case(
+        'a program that does not say its blank', lambda: ways(pallet('bare.nc@100,50')) and '', 'how large the blank is'
+    )
+    case(
+        'nobody says how thick the blank is', lambda: ways(dict(pallet('holes.nc@100,50'), thicker=[])) and '', 'thick'
+    )
+    case('another order of the cutters on the list', lambda: ways(pallet('seat.nc@100,50', order=['B28', 'E10', 'B30', 'C10'])) and '', 'want the cutters')  # fmt: skip
+    case('a cutter on the list that no program wants', lambda: ways(pallet('holes.nc@100,50', order=['D3.3', 'E10'])) and '', 'want the cutters')  # fmt: skip
+    case('a hole beyond the end of the X axis', lambda: ways(pallet('holes.nc@450,50')) and '', 'outside of the room')
+    case(
+        'a low blank beside a higher one',
+        lambda: ways(pallet('side.nc@100,50', 'mid.nc@180,50')) and '',
+        'too low beside',
+    )
+    case('the same two far apart', lambda: ways(pallet('side.nc@20,50', 'mid.nc@300,50')) and '')
+    case('two blanks of one height side by side', lambda: ways(pallet('side.nc@100,50', 'side.nc@180,50')) and '')
+    case('a cut that comes down to a bar', lambda: ways(pallet('side.nc@100,50', bars=[('the bar at 60', 20.0, 72.0, 480.0, 86.0, 7.0)])) and '', 'too low beside the bar')  # fmt: skip
+    case('a blank higher than a long cutter can pass', lambda: ways(pallet('high.nc@100,50', 'mid.nc@300,50', thicker=[16.0, 0.0])) and '', 'mm high')  # fmt: skip
+    case('deeper than the edges of the cutter reach', lambda: ways(dict(pallet('deep.nc@100,50'))) and '')
     return n, bad
 
 
@@ -1929,6 +2210,7 @@ FILM = dict(
         (*bar(LATHE, hardest(LATHE)[0]), 2.0),
     ],
     Mill=[('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2, 2.0)],  # fmt: skip
+    LongMill=[('one load of steel', dict(list='bed at 60 mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[])), 1, 2.0)],  # fmt: skip
     Motors=[
         (
             'M42B',
@@ -1971,8 +2253,12 @@ def work(job):
         out['n'], out['bad'] = both(60 if long else 10)
     elif what == 'finds':
         out['n'], out['bad'] = finds(24 if long else 8)
+    elif what == 'metals':
+        out['n'], out['bad'] = metals()
     elif what == 'cutters':
-        out['n'], out['bad'] = cutters()
+        out['n'], out['bad'] = cutters(cell)
+    elif what == 'programs':
+        out['n'], out['bad'] = programs()
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -2015,7 +2301,8 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [('Mill', 'cutters', long, bool(show))] * ('Mill' in names)
+    J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
+    J += [('LongMill', 'metals', long, bool(show))] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
     J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
@@ -2034,8 +2321,12 @@ def main():
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'wire':
                 print(f"Motors: {r['n']} brakes and load cells of the wire that are old or broken, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'metals':
+                print(f"LongMill: {r['n']} ways through the change between aluminium and steel, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'programs':
+                print(f"Mill: {r['n']} looks at how milling programs are read, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'cutters':
-                print(f"Mill: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+                print(f"{r['cell']}: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'both':
                 print(f"Axis and Lift together: four trays {r['n']} times, {r['n'] - 1} times with a stop on the way, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'finds':

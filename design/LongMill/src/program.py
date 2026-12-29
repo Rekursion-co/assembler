@@ -28,7 +28,7 @@ RISE = 30.0  # a second strip below a blank whose ends are drilled: the head mus
 BARS = (1370.0, 3524.0)  # where blanks may stand whose ends are drilled
 OUT = 70.0  # way out of the rack: then the drills rise in front of its comb
 # the thickest, longest and shortest cutters go round the whole bed
-ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'))
+ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'), ())
 
 
 def cutters():
@@ -197,7 +197,8 @@ def main():
     sizes, rows = [], []
     piece = lambda p, **k: sizes.append(dict(motor=p, piece='', shape='', x=0, y=0, high=0, edge=0, groove=0, strip=0, low=0, cone=0, holder=0, long=0, reach=0, r=0, shank=0, kg=0) | k)  # fmt: skip
     # every cutter round the largest blank, and over a low one for the short cutters
-    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:]), 1):
+    # there are more than two discs full of them, so those in between have a disc of their own
+    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:], tools[POCKETS:-POCKETS]), 1):
         for high in (HIGH, USUAL, 60.0):
             WORK[2] = m.WORK[2] + (BEHIND if high > USUAL else 0.0)
             middle = (WORK[2] + WORK[3]) / 2
@@ -218,6 +219,7 @@ def main():
                 p.measure(long)
                 p.mill(long, reach, r, side, high, t in ROUND[part - 1])
                 p.tool(i, t, back=True, aside=aside)
+            p.do('bridge to the front', 'load', p.y(SETTER[1]))  # from there it always goes home
             rows += p.rows
     WORK[2] = m.WORK[2]
     # ends of bars
