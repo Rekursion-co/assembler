@@ -77,6 +77,8 @@ def buyable(P, X, B):
     bad = []
     answers = first_order.answers()
     bad += [f"order.csv {r['no']}: the lathe cell takes the place of {r['item']}" for r in X['order.csv'] if r['item'] in first_order.NOT_HERE]  # fmt: skip
+    here = {r['item'] for r in X['order.csv'] if r['group'] == 'workshop-buy'}
+    bad += [f'order.csv: {t["item"]} is missing, and nothing else in the workshop does its job' for t in table('inputs/first_workshop.csv') if t['item'] not in here]  # fmt: skip
     lump = {(r['cell'], r['item']) for r in table(first_order.LUMPS)}
     bad += [f"order.csv {r['no']}: {r['item']} is a lump sum, its parts stand in the wiring of the cells" for r in X['order.csv'] if (r['group'][5:], r['item']) in lump]  # fmt: skip
     for r in X['order.csv']:
@@ -366,6 +368,9 @@ def days(P, X, B):
         for k in ('parts', 'build', 'wiring', 'proof'):
             if f'{c} {k}' not in T:
                 bad.append(f'before.csv: no task "{c} {k}"')
+    for t in ('Pallets', 'Turned parts'):
+        if t not in T:
+            bad.append(f'before.csv: nobody has hours for {t.lower()}')
     start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
     late = [r['task'] for r in T.values() if r['end'] >= start]
     bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
@@ -677,6 +682,9 @@ def plant(P, X, B, build):
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
+        ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),
+        ('nobody turns the parts that the lathe cell leaves', lambda Y: drop(Y, 'Plan/before.csv', task='^Turned parts$')),  # fmt: skip
+        ('nothing turns what the lathe cell cannot', lambda Y: drop(Y, 'order.csv', item='^Bench lathe')),
         ('a used lathe although the lathe cell is here', lambda Y: put(Y, 'order.csv', dict(item='Used lathe'), group='^workshop')),  # fmt: skip
         ('a cell is built before its motors are made', lambda Y: put(Y, 'Plan/before.csv', dict(start='2027-02-01'), task='^Mill build')),  # fmt: skip
         ('a cell is ordered before its trials', lambda Y: put(Y, 'order.csv', dict(order_on='2027-01-11'), group='^cell Mill', order_on='^2027-0[2-9]')),  # fmt: skip

@@ -58,6 +58,8 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | 81 turned parts of the first line that the cell cannot make, from a workshop | 4,830. The price of US$45 for each is a guess |
 | Used lathe with its tools that falls away once | 8,360 |
 
+The first line turns these 81 parts itself, on a bench lathe that stands on the list of its workshop: about US$1,450 with its tools, and 61 hours of a machinist (45 minutes for each part is an assumption). It also turns the shafts of the four cells. The sum above keeps the price of a workshop, so that it stays comparable.
+
 **It does not pay back yet.** With units and screws the first line saves about US$1,300, after 51 hours of people who put them together. A whole line saves US$3,700. The turned parts take more than that away: a used lathe would make all of them, the cell makes only seven in ten. With the others from a workshop, and with US$620 more pay, the first line costs about **US$4,200 more** than with a used lathe. The used lathe for US$8,360 falls away. Together that is about half the price of the cell. An earlier count had only 29 parts from outside and 630 from the cell. Nobody had looked at each drawing then.
 
 What would help: `python design/Lathe/src/turned.py --what-if` counts it. With holes drilled afterwards at the mill cell, finer measuring and a collet with a stop, the cell makes 279 of the 330 parts of the first line. Even if every turned part came from the cell, the first line would only get back about the price of the cell.

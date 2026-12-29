@@ -4356,9 +4356,9 @@ Mill: Housing left,,,cell Mill,1,1,1.5x777x780,no,thinner than 3 mm,,,0,0,,,90.0
 Mill: Housing right,,,cell Mill,1,1,1.5x779x780,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Housing roof,,,cell Mill,1,1,1101x744x1.5,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Housing low roof,,,cell Mill,1,1,91x777x1.5,no,thinner than 3 mm,,,0,0,,,90.0,
-Mill: Housing back left,,,cell Mill,1,1,552x3x780,no,longer than 492 mm,,,0,0,,,90.0,
-Mill: Housing back right,,,cell Mill,1,1,36x3x780,no,longer than 492 mm,,,0,0,,,90.0,
-Mill: Housing back low,,,cell Mill,1,1,512x3x260,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Housing back left,,,cell Mill,1,1,552x3x787,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Housing back right,,,cell Mill,1,1,36x3x787,no,longer than 492 mm,,,0,0,,,90.0,
+Mill: Housing back low,,,cell Mill,1,1,512x3x267,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Housing back high,,,cell Mill,1,1,512x3x360,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Hinge bar,S8d3d332a,+z +x +y,cell Mill,1,1,120x7x11.5,yes,,642,0,0,0,,407,90.0,0
 Mill: Hinge bar 2,S8d3d332a,+z +x +y,cell Mill,1,1,120x7x11.5,yes,,642,0,0,0,,407,90.0,0
@@ -4373,6 +4373,8 @@ Mill: Chip key bar,S297dae8a,+z +x +y,cell Mill,1,1,40x10x20,yes,,340,0,0,0,,370
 Mill: Cabinet door,,,cell Mill,1,1,114x2x735,no,thinner than 3 mm,,,0,0,,,90.0,
 Mill: Door tongue,,,cell Mill,1,1,20x6x40,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
 Mill: Door tongue 2,,,cell Mill,1,1,20x6x40,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
+Mill: Cable bar,Sb3fcd3ea,-z +y +x,cell Mill,1,1,20x68x10,yes,,408,0,0,0,,359,90.0,0
+Mill: Cable bar 2,Sb3fcd3ea,-z +y +x,cell Mill,1,1,20x68x10,yes,,408,0,0,0,,359,90.0,0
 Lathe: Tray,,,cell Lathe,1,1,1500x823x62,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: Bed,,,cell Lathe,1,1,1270x300x100,no,longer than 492 mm,,,0,0,,,90.0,
 Lathe: Bed filling,,,cell Lathe,1,1,1270x288x30,no,longer than 492 mm,,,0,0,,,90.0,
@@ -4463,6 +4465,8 @@ Lathe: Hatch key bar 3,Sf2b0687a,-x +z +y,cell Lathe,1,1,20x10x40,yes,,340,0,0,0
 Lathe: Housing filter cover,,,cell Lathe,1,1,138x2x364,no,thinner than 3 mm,,,0,0,,,90.0,
 Lathe: Filter cover bar,S6d5cbd6a,+z +x +y,cell Lathe,1,1,132x8x16,yes,,686,0,0,0,,399,90.0,0
 Lathe: Filter cover bar 2,S6d5cbd6a,+z +x +y,cell Lathe,1,1,132x8x16,yes,,686,0,0,0,,399,90.0,0
+Lathe: Cable bar,S3cb5312a,-z +y +x,cell Lathe,1,1,20x68x10,yes,,408,0,0,0,,359,90.0,0
+Lathe: Cable bar 2,S3cb5312a,-z +y +x,cell Lathe,1,1,20x68x10,yes,,408,0,0,0,,359,90.0,0
 Gauge: Bed,,,cell Gauge,1,1,1220x200x100,no,longer than 492 mm,,,0,0,,,90.0,
 Gauge: Bed web left,S3ad8446a,-z +y +x,cell Gauge,1,1,12x188x88,yes,,1278,0,0,0,,509,90.0,0
 Gauge: Bed web right,Sa1da31ea,-z +y +x,cell Gauge,1,1,12x188x88,yes,,1152,0,0,0,,428,90.0,0
@@ -4589,8 +4593,10 @@ Gauge: Lock spacer,Sff4c131a,+z +x +y,cell Gauge,1,1,42x9x10,yes,,313,0,0,0,,375
 Gauge: Lock spacer 2,Sff4c131a,+z +x +y,cell Gauge,1,1,42x9x10,yes,,313,0,0,0,,375,90.0,0
 Gauge: Lock nut bar,Sbde8965s,+z +x +y,cell Gauge,1,1,42x14.5x12,yes,,327,0,0,0,,427,90.0,0
 Gauge: Lock nut bar 2,Sbde8965s,+z +x +y,cell Gauge,1,1,42x14.5x12,yes,,327,0,0,0,,427,90.0,0
-Gauge: Key arm,Sc2e2daes,-x +z +y,cell Gauge,1,1,40x5x142,yes,,924,0,0,0,,555,90.0,0
+Gauge: Key arm,S6272241s,-x +z +y,cell Gauge,1,1,92x5x148,partly,"2 mm of edges in corners, slots and beside steps, 20 mm of upright corners",1166,22,0,0,,561,90.0,1.7
 Gauge: Key carrier,Sfc2b921a,-x +z +y,cell Gauge,1,1,39x37.8x16.2,partly,"40 mm of rims of holes in its sides, 90 mm of edges in corners, slots and beside steps, 16 mm of upright corners",547,146,0,0,,432,90.0,24.0
+Gauge: Cable bar,S4f1ae2ea,+z +x +y,cell Gauge,1,1,68x20x10,yes,,408,0,0,0,,359,90.0,0
+Gauge: Cable bar 2,S4f1ae2ea,+z +x +y,cell Gauge,1,1,68x20x10,yes,,408,0,0,0,,359,90.0,0
 Linear: Base,S4e6e97as,-y +x +z,cell Linear,1,1,370x60x8,partly,"412 mm of edges in corners, slots and beside steps, 82 mm of upright corners",3053,494,0,0,,1027,90.0,14.6
 Linear: Way left,,,cell Linear,1,1,284x7.5x10,no,no two flat sides for the jaws,,,0,0,,,90.0,
 Linear: Way right,S39d08ecs,+z +x +y,cell Linear,1,1,284x7.5x10,partly,"94 mm of rims of holes in its sides, 4016 mm of edges in corners, slots and beside steps, 8 mm of upright corners, no flat ends for the pads, so only one side",4140,4118,0,0,,263,90.0,89.5

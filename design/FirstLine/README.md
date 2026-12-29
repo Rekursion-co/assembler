@@ -6,7 +6,8 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,577 lines, **US$144,793** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,580 lines, **US$144,793** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| Not in this price | The workshop, US$74,562, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-25: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
 | Days on the clock | 24.6 in 19 of 20 simulated runs with 5 people, 19.6 without any fault |
@@ -37,7 +38,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 - **Too late from the maker.** 1 x FX293X-100A-0200-L: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127).
 - **The trials come before the cells.** 67 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,750. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-06-07 and not on 2027-06-28, but a trial that fails costs parts that nobody needs. The owner decides.
 - **Parts that leave the workshop.** No cutter of ours finishes 35 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill. 1 of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners. Nobody has quoted yet.
-- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.
+- **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: 81 parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.
 - **Our own boards have other plugs than the bought ones.** 17 drives are our D4: [connections.csv](Electrical/connections.csv) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.
 - **The drives are on a ring.** The network goes from the computer over all 44 drives and back to its second port, so one open cable stops nothing. [leads.csv](Electrical/leads.csv) has every lead with its length, its way and the number for both ends, [dark.csv](Electrical/dark.csv) says what one breaker or one drive takes away. `python ring.py` in `design/Control` is the test with a person.
 - **3 modules are not bought,** because no program reads them: [empty_modules.csv](Electrical/empty_modules.csv) names their places on the rails and the wires that nobody lays.

@@ -64,6 +64,8 @@ Blanks stand in rows. Each row leans on a steel bar in front of it. The bar behi
 - **Load from the front to the back, unload from the back.** The next row covers the screws of the row before it.
 - **Nothing loose stands on the pallet**, and nothing is higher than 12 mm. No milling program of the plan comes lower than 12.9 mm there.
 
+Pallet, front stop, bar, jaw, board and clamp screw have [sheets, a cut list and an order of assembly](pallet/build). One pallet has 59 grooves and 303 threads, each with 14.5 mm of thread: with 13 mm the screws would have jammed at the bottom before they held.
+
 Why not wedges in T-slots, the usual way? In a finite element model, slots every 20 mm leave only about 30 % of the stiffness of the pallet, and the mill would chatter. Grooves and threads leave 84 %, and the steel bars give back more than the rest.
 
 | Question | Answer, all simulated |

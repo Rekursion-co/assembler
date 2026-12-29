@@ -295,6 +295,7 @@ def readme(P, X, fact, out):
         '| | |',
         '|---|---|',
         f"| To order | {len(O):,} lines, **US${f(total):,.0f}** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |",  # fmt: skip
+        f"| Not in this price | The workshop, US${sum(f(r['line_USD']) for r in O if r['group'] == 'workshop-buy'):,.0f}, the first fill of materials, US${sum(f(r['line_USD']) for r in O if r['group'] == 'fill'):,.0f}, both on the order list, and the work of people |",  # fmt: skip
         f"| Motors on drives | {len(drives)}, on {len(sup)} supplies of 48 V. The numbers of the whole line stay, so {len(X['Electrical/empty.csv'])} places in the cabinets are empty |",  # fmt: skip
         f"| Before the clock | {min(r['start'] for r in pre.values())} to {fact['ready']}: trials, workshop, cells, motors, cabinets. The goods alone would allow {fact['goods']} |",  # fmt: skip
         f"| Days on the clock | {c.get('p95_days', '?')} in 19 of 20 simulated runs with {fact['crew']} people, {fact['days']:.1f} without any fault |",  # fmt: skip
@@ -312,7 +313,7 @@ def readme(P, X, fact, out):
         *late,
         way,
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
-        '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
+        f"- **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: {sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')} parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, " + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         f"- **Our own boards have other plugs than the bought ones.** {sum(r['kind'] == 'D4' for r in X['Electrical/layout.csv'])} drives are our D4: [connections.csv]({'Electrical/connections.csv'}) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.",  # fmt: skip
         f"- **The drives are on a ring.** The network goes from the computer over all {len({r['drive'].partition('.')[0] for r in drives})} drives and back to its second port, so one open cable stops nothing. [leads.csv](Electrical/leads.csv) has every lead with its length, its way and the number for both ends, [dark.csv](Electrical/dark.csv) says what one breaker or one drive takes away. `python ring.py` in `design/Control` is the test with a person.",  # fmt: skip
         f"- **{len(X['Electrical/empty_modules.csv'])} modules are not bought,** because no program reads them: [empty_modules.csv](Electrical/empty_modules.csv) names their places on the rails and the wires that nobody lays.",  # fmt: skip

@@ -990,7 +990,7 @@ def order(P, T):
 NOT_HERE = (
     'Used lathe',
     'Turning holders and inserts',
-)  # the lathe cell belongs to the first line and brings its own tools
+)  # the lathe cell belongs to the first line and brings its own tools. inputs/first_workshop.csv has what turns the rest
 ASK = 'ask: '  # an open point that starts so is a question to a shop, ready to be copied into a mail
 LATE = 'comes too late from the maker'  # an open point that somebody has to decide, not a slip of the list
 HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
@@ -1112,6 +1112,12 @@ def rows(B):
                 if not x['quantity']:
                     continue
             out.append(x)
+    last = max(i for i, r in enumerate(out) if r['group'] == 'workshop-buy') + 1
+    for t in reversed(table('inputs/first_workshop.csv')):  # machines that only the workshop of the first line needs
+        n = f(t['quantity'])
+        out.insert(last, dict.fromkeys((*KEEP, 'open', 'who', 'with_freight_and_reserve_USD'), '') | dict(
+            group='workshop-buy', item=t['item'], what=t['what'], quantity=n, unit=t['unit'], how='by need', maker=t['maker'], part_number=t['part_number'], specification=t['specification'],
+            source=t['source'], seen=t['seen'], note=t['note'], price_is=t['price_is'], each_USD=f(t['each_USD']), line_USD=round(n * f(t['each_USD']), 2), in_the_plan=OUTSIDE['workshop-buy']))  # fmt: skip
     for r in out:
         if answers().get(r['source']) in buying.DEAD:
             r['open'] = '; '.join(x for x in (r['open'], 'this page did not open: look for the part again') if x)
