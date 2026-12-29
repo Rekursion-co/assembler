@@ -12,6 +12,7 @@ Motors: Cell cabinet,Spindle motor drive,small drive,428,175.0,76,118,35
 Motors: Cell cabinet,Q1,DC breaker 16 A,509,175.0,18,85,70
 Motors: Cell cabinet,M5,temperature controller,30,77.0,48,48,90
 Motors: Cell cabinet,M6,temperature controller,83,77.0,48,48,90
+Motors: Cell cabinet,Wire limit resistor,limit resistor,136,82.0,12,30,15
 Motors: Cell cabinet,F1:1,fuse terminal,30,4,8.2,62,57
 Motors: Cell cabinet,F1:2,fuse terminal,38.2,4,8.2,62,57
 Motors: Cell cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57

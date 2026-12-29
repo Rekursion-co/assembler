@@ -75,6 +75,7 @@ USB hub 4 ports,TP-Link,UH400,13.93,similar,"USB 3.0, takes its power from the c
 USB network adapter,TP-Link,UE306,13.17,similar,"USB 3.0 to 1 Gbit/s, chip AX88179. AUD 22.35 with 10 % tax, others ask 14 to 27. https://www.pbtech.com/au/product/NETTPL3061/TP-Link-UE306-USB-A-to-RJ45-Gigabit-Ethernet-Netwo read in a search result, seen 28 December 2026",
 RS485 port 8 lines,Waveshare,28214,35.99,exact,"USB TO 8CH RS485, each line apart from the others. https://www.waveshare.com/usb-to-8ch-rs485.htm seen 24 December 2026",
 two resistors of 374 ohm,Vishay,MRS25000C3740FCT00,0.2,similar,"0.6 W, 1 %. The page names no price. https://www.lcsc.com/product-detail/C1235805.html seen 28 December 2026",
+resistor 39 ohm 5 W,Yageo,SQP500JB-39R,0.21,similar,"wire in cement, 5 %. A list of shops names US$0.207, seen in a search result on 29 December 2026. https://octopart.com/it/part/yageo-group/SQP500JB-39R",
 small drive resistor 249 ohm,Vishay,MRS25000C2490FCT00,0.2,guess,"0.6 W, 1 %. The drive BLD70B takes 0 to 5 V as its speed, so 249 ohm and not 500. The number follows the pattern of the maker, its page was not opened",ask for the price with the resistors of 374 ohm
 "relay board for brakes, 4 relays",Kubii,3272496008359,4.36,exact,"4 channel relay module, order the type for 24 V. EUR 4.90 with 20 % tax. https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html read in a search result, seen 28 December 2026",
 terminal,any,"terminal 2.5 mm2, two wires",0.6,guess,not looked up,

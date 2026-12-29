@@ -68,6 +68,7 @@ electronics/C1 with the program of electronics/C1/gauge,,\d+ X\d+\.\d+ \+5V,give
 item 1005012638609861,,\+,takes,9,28,DC,,,ask,"amplifier for load cells with RS485: usual range, the page of the shop names none"
 item 1005012638609861,,\dE\+,gives,5,5,DC,\+,,ask,"bridges get 5 V: usual, ask the shop"
 EB0046506,,24V,takes,22,26,DC,,,read,https://www.elecbee.com/en-28847-16-Channel-24V-Relay-Module-LM2596-With-Optocoupler-Protection-Low-Level-Trigger-For-Auduino seen 29 December 2026: 24 V DC
+SQP500JB-39R,,[12],bears,0,350,DC,,,search,"a resistor of 5 W, it bears what its watts allow. design/Control/pull.py counts them"
 3272496008359,,24V,takes,22,26,DC,,,read,https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html seen 29 December 2026: coils for 24 V. The same page sells types for 5 and 12 V: look at the board
 EB0046506,,NO\d+,gives,24,24,DC,24V,,own,its common contacts are bridged to its 24 V
 EB0046506,,IN\d+,bears,0,26,DC,,,read,a drive pulls it to zero

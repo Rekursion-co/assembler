@@ -261,6 +261,12 @@ def signals(t):
                     t.wrong(
                         f"signal {n}: at the full current it pulls with {q['line'][-1][0]:g} N, cells/signals.csv says {q['full']:g}, or wires.csv has no 249 ohm behind the output"
                     )
+                r, ends = dev.get('Wire limit resistor', {}), {(x['from_terminal'], x['to_terminal']) for x in t.wires if 'Wire limit resistor' in (x['from_device'], x['to_device'])}  # fmt: skip
+                if f"resistor {pull.LIMIT['ohm']:g} ohm" not in r.get('item', '') or ends != {
+                    ('coil +', '1'),
+                    ('2', '+'),
+                }:
+                    t.wrong(f"signal {n}: wires.csv has no resistor of {pull.LIMIT['ohm']:g} ohm between the source and the coil, so a broken control wire gives the brake all that the source has")  # fmt: skip
             if n == 'Wire load cell' and abs(q['full'] * pull.ARM - pull.CELL_N) > 0.1:
                 t.wrong(
                     f"signal {n}: {pull.CELL_N:g} N at the cell are {pull.CELL_N / pull.ARM:.1f} N of the wire and not {q['full']:g}"
@@ -1010,6 +1016,9 @@ def test():
         ('the laser set to 500 W', 'Motors', lambda t: t.values.update(laser_W=500.0)),
         ('the resistor of the laser changed', 'Motors', lambda t: row(t.devices, name='Laser limit resistor').update(note=row(t.devices, name='Laser limit resistor')['note'].replace('3.74 V', '5.6 V'))),
         ('the resistor of the laser left out', 'Motors', lambda t: drop(t.devices, name='Laser limit resistor')),
+        ('the resistor of the wire brake left out', 'Motors', lambda t: drop(t.devices, name='Wire limit resistor')),
+        ('another resistor for the wire brake', 'Motors', lambda t: row(t.devices, name='Wire limit resistor').update(item='resistor 3.9 ohm 5 W')),
+        ('the resistor of the wire brake bridged', 'Motors', lambda t: row(t.wires, from_device='Wire limit resistor').update(from_device='Wire brake drive', from_terminal='coil +')),
         ('the resistor of a speed signal left out', 'Gauge', lambda t: [x.update(use='speed') for x in t.wires if x['from_device'] == 'M4']),
         ('a turned part with another feed than the one that was checked', 'Lathe', lambda t: next(iter(t.turned['lists'].values()))['sides'][0]['ops'][0].update(feed=9.0)),
         ('a turned part whose list is missing', 'Lathe', lambda t: t.turned['lists'].pop(next(iter(t.turned['lists'])))),

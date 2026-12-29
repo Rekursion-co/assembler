@@ -29,8 +29,8 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,2,506,5,3,"assumed, ask in the quote",CS-5M and 5 m of two-pair cable from the; CS-3M and 3 m of two-pair cable from the
 2027-02-22,2027-10-29,,2027-03-25,249,Magnet steel and wire,China,P12 P13 P14 P15,,2,962,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
 2027-02-22,2027-11-04,,2027-03-19,255,Small parts of our own motors,China,P12 P13 P14 P15,,68,2867,10,12,assumed. Single numbers are not chosen yet,electronics for motor M42B; electronics for motor M42; brake for motor M42B
-2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,111,6834,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
-2027-02-22,2027-02-27,,2027-03-20,5,No shop chosen,Australia,P12 P13 P14 P15,,38,386,21,5,"assumed: a week to find a shop, then its time","beam bender with mirror 25 mm; load cell FX293X-040B-0010-L; matt black paint, 400 ml"
+2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,112,6836,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
+2027-02-22,2027-02-27,,2027-03-20,5,No shop chosen,Australia,P12 P13 P14 P15,,44,414,21,5,"assumed: a week to find a shop, then its time","beam bender with mirror 25 mm; load cell FX293X-040B-0010-L; matt black paint, 400 ml"
 2027-02-22,2027-02-28,,2027-03-19,6,JLCMC,China,P12 P13 P14 P15,,8,181,12,10,"assumed, ask in the quote",ball screw 1202; air dryer and valve set; coupling
 2027-02-22,2027-03-02,,2027-03-17,8,Leadshine and Lichuan,China,P12 P13 P14 P15,,3,619,10,10,"assumed, ask in the quote",CL57E-4A; 42CME08-BZ; 42CME06
 2027-02-22,2027-03-01,,2027-03-18,7,RobotDigg,China,P12 P13 P14 P15,,13,523,5,16,"assumed, ask in the quote",ball screw 1204; nut 1204; block MGN12C
@@ -41,7 +41,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-22,2027-03-12,,2027-03-07,18,Actuonix,Canada,P12 P13 P14 P15,,1,320,3,10,in stock on 24 December 2026; transport assumed,Actuonix L12-30-50-12-I
 2027-02-22,2027-03-08,,2027-03-11,14,Shops in the USA,USA,P12 P13 P14 P15,,9,949,7,10,"assumed, ask in the quote",laser signs and glasses; grinding wheels CBN; air pump head
 2027-02-22,2027-03-05,,2027-03-14,11,Boards from a board maker,China,P12 P13 P14 P15,,1,5,10,7,"assumed, ask in the quote",spring contacts
-2027-02-22,2027-02-22,,2027-03-10,0,Metal merchant,Australia,P12 P13 P14 P15,,11,878,14,2,"assumed, ask in the quote","EN AW-6082-T6, stock; PTFE, stock; S275JR, stock"
+2027-02-22,2027-02-22,,2027-03-10,0,Metal merchant,Australia,P12 P13 P14 P15,,11,882,14,2,"assumed, ask in the quote","EN AW-6082-T6, stock; PTFE, stock; S275JR, stock"
 2027-02-22,2027-10-21,,2027-03-12,241,Waveshare,China,P12 P13 P14 P15,,5,184,5,10,"assumed, ask in the quote",AI8; DIO8; RS485 port 8 lines
 2027-02-22,2027-10-08,,2027-03-25,228,Makers in Europe,Europe,P12 P13 P14 P15,,13,2953,21,10,"assumed, ask in the quote",MI8O2; MV0; MOSAIC M1S
 2027-02-22,2027-02-22,,2027-11-08,0,TE load cells from the maker,Europe,P12 P13 P14 P15,,1,20,252,7,maker lead time 36 weeks on the page of the dealer,load cell FX293X-040B-0010-L

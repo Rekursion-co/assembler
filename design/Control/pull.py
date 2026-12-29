@@ -46,6 +46,16 @@ SOURCE = dict(
     A=0.35, full_V=0.13, zero_V=4.2, off_V=0.15, drop_V=1.5, supply_V=24.0
 )  # RECOM RCD-24-0.35. drop: assumption
 OHM = 249.0  # resistor behind the output of 0 to 20 mA
+# A resistor in line with the coil. The source alone gives 350 mA as soon as its control wire breaks or the program is off: 35 N in the wire, more than load cell and leaf
+# are made for. With it no more current can flow than the 24 V drive through both, also when the source itself is short-circuited. Yageo SQP500JB-39R
+LIMIT = dict(ohm=39.0, off=0.05, W=5.0)
+COPPER = 0.0039  # share by which the ohms of the coil rise for each degree
+CELSIUS = (
+    5.0,
+    20.0,
+    60.0,
+)  # of the coil: coldest, usual, warmest. It gets 2.5 of the 8.4 W that it is made for. Assumption
+SUPPLY_V = 24.5  # the most that the supply gives, 2 % over its 24 V
 WHEEL = (
     24.4  # mm from the axis to the wire, which lies between O-rings: 24.1 for the thinnest one, 24.7 for the thickest
 )
@@ -119,10 +129,34 @@ def wanted(wire, P):
     return min(max(T, IDLE * full()[1]), P['wire_pull_most_N'])
 
 
-def full():
-    """Pull at the full current of the source, and without any: (N, N)."""
+def coil(celsius):
+    """Ohms of the coil."""
+    return BRAKE['W'] / BRAKE['A'] ** 2 * (1 + COPPER * (celsius - 20))
+
+
+def limit(volts, celsius, ohm):
+    """A that can flow through coil and resistor."""
+    return min(SOURCE['A'], volts / (coil(celsius) + ohm))
+
+
+def torque(A):
     c = BRAKE['curve']
-    return tuple(q / WHEEL * 1000 + FELT + PULLEY[1] for q in (c[-1][1], c[0][1]))
+    return next((p + (A - a) / (b - a) * (q - p) for (a, p), (b, q) in zip(c, c[1:]) if A <= b), c[-1][1])
+
+
+def at_wire(Nm):
+    return Nm / WHEEL * 1000 + FELT + PULLEY[1]
+
+
+def full():
+    """Pull with the most current that the resistor lets through, and without any: (N, N)."""
+    A = limit(SOURCE['supply_V'] - SOURCE['drop_V'], CELSIUS[1], LIMIT['ohm'])
+    return at_wire(torque(A)), at_wire(torque(0.0))
+
+
+def highest():
+    """The most that the brake can ever pull with, whatever program, module and source do: a strong brake, a cold coil, a high supply."""
+    return at_wire(torque(limit(SUPPLY_V, CELSIUS[0], LIMIT['ohm'] * (1 - LIMIT['off']))) * (1 + BRAKE['off']))
 
 
 def current(pull):
@@ -183,7 +217,8 @@ def milliamp(amps):
 
 def line():
     """Pull and mA of the output, from the brake without current to its full one. cells.py tells the output what it reads here."""
-    return [[round(Nm / WHEEL * 1000 + FELT + PULLEY[1], 3), round(milliamp(A), 3)] for A, Nm in BRAKE['curve']]
+    top = limit(SOURCE['supply_V'] - SOURCE['drop_V'], CELSIUS[1], LIMIT['ohm'])
+    return [[round(at_wire(torque(A)), 3), round(milliamp(A), 3)] for A in [a for a, _ in BRAKE['curve'] if a < top] + [top]]  # fmt: skip
 
 
 class Slide:
@@ -281,7 +316,10 @@ def table(only=None):
         want = wanted(m['wire'], P)
         area = math.pi / 4 * m['wire'] ** 2
         amps = current(want)
-        ohm = BRAKE['W'] / BRAKE['A'] ** 2 * 1.24  # its coil at 80 °C
+        ohm = coil(CELSIUS[2])
+        weak = current(
+            at_wire((want - FELT - PULLEY[1]) * WHEEL / 1000 / (1 - BRAKE['off']))
+        )  # what the weakest brake of this type needs
         q = wind(m, want, V)
         slow = min(
             V['Wind Z'][0], V['Wind C'][0] * math.pi / 180 * m['at']
@@ -299,6 +337,7 @@ def table(only=None):
                 brake_Nm=round((want - FELT - PULLEY[1]) * WHEEL / 1000, 3),
                 brake_A=round(amps, 3),
                 coil_V=round(amps * ohm, 1),
+                weak_V=round(weak * (ohm + LIMIT['ohm'] * (1 + LIMIT['off'])), 1),
                 output_mA=round(milliamp(amps), 2),
                 load_cell_N=round(want * ARM, 1),
                 turn_s=round(q['turn'], 2),
@@ -321,13 +360,22 @@ def wrong(T):
     top = full()[0]
     hold = FELT * math.exp(GRIP * 2 * math.pi * TURNS)
     P = values()
+    h = highest()
+    if h * ARM > 0.8 * CELL_N:
+        out.append(
+            f'without its control wire the brake pulls with {h:.1f} N: {h * ARM:.0f} N at a load cell for {CELL_N:g} N'
+        )
+    if 2 * h > LEAF[-1][1]:
+        out.append(f'without its control wire the brake pulls with {h:.1f} N and bends the leaf over its stop')
+    if (W := (limit(SUPPLY_V, CELSIUS[0], LIMIT['ohm'] * (1 - LIMIT['off'])) ** 2) * LIMIT['ohm']) > LIMIT['W'] / 2:
+        out.append(f'the resistor gets {W:.1f} W')
     for r in T:
         say = lambda what: out.append(f"{r['motor']}: {what}")
         r['pull_N'] <= top * (1 - BRAKE['off']) or say(f"{r['pull_N']} N is more than a weak brake gives")
         r['brake_Nm'] <= BRAKE['Nm'] or say(f"{r['brake_Nm']} Nm is more than the rated torque")
         r['pull_N'] <= hold / 2 or say(f'the wire slips on the wheel at {hold:.1f} N')
         r['brake_A'] <= 0.9 * SOURCE['A'] or say(f"it needs {r['brake_A']} A, and the source gives {SOURCE['A']}")
-        r['coil_V'] <= SOURCE['supply_V'] - SOURCE['drop_V'] or say(f"the warm coil needs {r['coil_V']} V")
+        r['weak_V'] <= SOURCE['supply_V'] - SOURCE['drop_V'] or say(f"with a weak brake the warm coil and its resistor need {r['weak_V']} V")  # fmt: skip
         r['slow_rpm'] >= BRAKE['rpm'][1] or say(
             f"the brake turns with {r['slow_rpm']} turns a minute, too slow for an even torque"
         )
@@ -367,6 +415,16 @@ def plants():
         ('one turn round the wheel', 'TURNS', 1, 'M60S', 'slips'),
         ('a source of 150 mA', 'SOURCE', SOURCE | dict(A=0.15), 'M60S', 'source gives'),
         ('a supply of 12 V', 'SOURCE', SOURCE | dict(supply_V=12.0), 'M60S', 'warm coil'),
+        (
+            'no resistor, and the output of the module stands at the end where the source gives all',
+            'LIMIT',
+            LIMIT | dict(ohm=0.0),
+            'M60S',
+            'at a load cell',
+        ),
+        ('a resistor of 27 ohm', 'LIMIT', LIMIT | dict(ohm=27.0), 'M60S', 'over its stop'),
+        ('a resistor of 68 ohm', 'LIMIT', LIMIT | dict(ohm=68.0), 'M60S', 'warm coil'),
+        ('a resistor for 2 W', 'LIMIT', LIMIT | dict(W=2.0), 'M60S', 'the resistor gets'),
         ('a brake for 2 W', 'BRAKE', BRAKE | dict(slip_W=2.0), 'M60S', 'gets'),
         ('a brake that is even from 60 turns a minute', 'BRAKE', BRAKE | dict(rpm=(20.0, 60.0)), 'M42', 'too slow'),
         ('the arm doubles the pull once more', 'ARM', 2.8, 'M60S', 'ends before'),
@@ -384,8 +442,7 @@ def test():
         g[key] = old
         any(word in x for x in said) or bad.append(f'{name}: {said or "not noticed"}')
     for q in line():  # there and back
-        A = next(a for a, Nm in BRAKE['curve'] if abs(Nm / WHEEL * 1000 + FELT + PULLEY[1] - q[0]) < 1e-3)
-        abs(current(q[0]) - A) < 1e-3 or bad.append(f'{q[0]} N does not give back {A} A')
+        abs(milliamp(current(q[0])) - q[1]) < 0.02 or bad.append(f'{q[0]} N does not give back {q[1]} mA')
     print(*bad, sep='\n') if bad else None
     print(f'pull.py: {len(P)} planted mistakes, {len(bad)} not noticed')
     return 1 if bad else 0
@@ -403,7 +460,7 @@ def main():
         SAVED.write_text(text(T), encoding='utf-8', newline='\n')
     print(*bad, sep='\n') if bad else None
     a, b = full()
-    print(f'pull.py: {len(T)} wires, {b:.2f} N without current, {a:.1f} N at the full one, {len(bad)} wrong')
+    print(f'pull.py: {len(T)} wires, {b:.2f} N without current, {a:.1f} N at the full one, never more than {highest():.1f} N, {len(bad)} wrong')  # fmt: skip
     return 1 if bad else 0
 
 

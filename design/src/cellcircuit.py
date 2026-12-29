@@ -528,8 +528,13 @@ def wire_signal(p, d, m, typ, k, kind, text):
             p.w((small, '-'), p.tooth('X0', p.place(f[0])), DZ, f'24 V of {small}, zero', max(mm, 0.75), 24, a, cable=f'W {small}')  # fmt: skip
             mm = max(area(a, p.length(small, n), 24, 0.05), 0.75)
             if d['kind'] == 'brake':
-                for x in '+-':  # both ends of the coil belong to the source, none may touch zero
-                    p.w((small, f'coil {x}'), (n, x), '', f'coil of {n}', mm, 24, a, cable=f'W {n}')
+                r = 'Wire limit resistor'  # so that a broken control wire cannot give the coil all that the source has
+                p.w((small, 'coil +'), (r, '1'), '', f'coil of {n}', mm, 24, a)
+                for f in (
+                    (r, '2', '+'),
+                    (small, 'coil -', '-'),
+                ):  # both ends of the coil belong to the source, none may touch zero
+                    p.w(f[:2], (n, f[2]), '', f'coil of {n}', mm, 24, a, cable=f'W {n}')
             else:
                 for x in 'UVW':
                     p.w((small, x), (n, x), '', f'motor cable of {n}', mm, 24, a, cable=f'WM {n}')

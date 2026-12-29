@@ -2,13 +2,13 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-153 devices, 702 wires, 20 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+154 devices, 703 wires, 20 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.48 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.49 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.84 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
@@ -23,7 +23,7 @@ In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cell cabinet: 61 W of heat, 32.8 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cell cabinet: 63 W of heat, 32.9 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Press heater relay, Q2, Wire brake drive.
 

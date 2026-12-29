@@ -50,8 +50,8 @@
 "Spindle motor speed":{"kind":"dial","at":["Motors","M2",2],"full":24000.0,"most_s":10.0,"enable":"Spindle motor run","stop":"off","proof":["Spindle motor pulses"],"range":"volt"},
 "Spindle motor run":{"kind":"do","at":["Motors","M7",9],"stop":"off"},
 "Spindle motor pulses":{"kind":"turns","at":["Motors","M3",9],"rests":0.0,"most_s":10.0,"say":"The grinding wheel does not turn: look for a jam","say_off":"The grinding wheel still turns although it is off: wait and call somebody if it does not stop"},
-"Wire brake":{"kind":"dial","at":["Motors","M2",3],"full":35.0,"high":30.0,"stop":"off","say":"The wire needs more pull than its brake may give","bench":"Shut the cell and pull the wire slowly out behind the second small pulley, with a spring scale in line with the wire. Its brake may be off by a fifth, the program corrects that while it winds","range":"4-20","line":[[0.796,16.867],[3.009,14.532],[5.878,12.197],[9.976,9.862],[16.124,7.527],[21.861,5.192],[28.009,2.857],[34.976,0.522]]},
-"Wire load cell":{"kind":"ai","at":["Motors","M8",2],"full":31.79,"most_s":5.0,"say":"The wire is pulled much too weakly or too hard: look at its brake and whether it lies in the grooves of its pulleys. This stator is scrap: a loose winding does not fit into its slots and a stretched wire gets thin","say_off":"The load cell of the wire shows a pull while nothing pulls: look whether the arm is free","bench":"Hold the wheel of the brake and hang 1 kg on the wire behind the wheel, over the small pulley at the leaf. That is 9.81 N","range":"button"},
+"Wire brake":{"kind":"dial","at":["Motors","M2",3],"full":17.2,"high":15.7,"stop":"off","say":"The wire needs more pull than its brake may give","bench":"Shut the cell and pull the wire slowly out behind the second small pulley, with a spring scale in line with the wire. Its brake may be off by a fifth, the program corrects that while it winds","range":"4-20","line":[[0.796,16.867],[3.009,14.532],[5.878,12.197],[9.976,9.862],[16.124,7.527],[17.175,7.099]]},
+"Wire load cell":{"kind":"ai","at":["Motors","M8",1],"full":31.79,"most_s":5.0,"say":"The wire is pulled much too weakly or too hard: look at its brake and whether it lies in the grooves of its pulleys. This stator is scrap: a loose winding does not fit into its slots and a stretched wire gets thin","say_off":"The load cell of the wire shows a pull while nothing pulls: look whether the arm is free","bench":"Hold the wheel of the brake and hang 1 kg on the wire behind the wheel, over the small pulley at the leaf. That is 9.81 N","range":"button"},
 "Wire sensor":{"kind":"turns","at":["Motors","M7",2],"most_s":8.0,"say":"The wire does not run: it is torn or the spool is empty. This stator is scrap","say_off":"The wire runs although the needle stands"},
 "Cutter drive place out":{"kind":"dial","at":["Motors","M2",4],"full":30.0,"stop":"off","range":"4-20"},
 "Cutter drive place":{"kind":"ai","at":["Motors","M1",3],"full":30.0,"most_s":4.0,"say":"The wire cutter does not reach its place: look for a jam","say_off":"The wire cutter does not go back: look for a jam","range":"4-20"},
@@ -60,7 +60,7 @@
 "Contact drive lag":{"kind":"lag","at":["drive","Motors/Contact drive"],"full":2.0,"most_s":3.0,"say":"The contacts do not touch the plug of the motor: the motor lies wrong","say_off":"The contacts hang behind: look for something in their way"},
 "Leak test puts":{"kind":"do","at":["Motors","M3",2],"stop":"off","bench":"Measure 45 to 50 V between the contact A+ of the winding and 0 V. Then put a good stator on the contacts by hand: the volts behind both windings are 27 to 28. With 470 kohm from one of its wires to the stack they are below 25"},
 "Leak test volts":{"kind":"ai","at":["Motors","M1",4],"full":50.0,"low":-0.5,"high":35.0,"most_s":3.0,"say":"The leak test gives no sound reading: look at its wires","bench":"Join a battery of 1.5 V to the terminal of this input and to 0 V. The input counts ten times the volts that your meter shows","range":"volt"},
-"Load cell":{"kind":"ai","at":["Motors","M8",1],"full":44.5,"most_s":5.0,"say":"The motor gives no torque or far too much: look at its plug and at the coupling","say_off":"The load cell shows a load with nothing on it: look at the coupling","range":"button"},
+"Load cell":{"kind":"ai","at":["Motors","M8",2],"full":44.5,"most_s":5.0,"say":"The motor gives no torque or far too much: look at its plug and at the coupling","say_off":"The load cell shows a load with nothing on it: look at the coupling","range":"button"},
 "Hand drive lag":{"kind":"lag","at":["drive","Motors/Hand drive"],"full":3.0,"most_s":3.0,"say":"The hand holds nothing: look whether the piece lies on its place and take out what is loose","say_off":"The fingers hang behind although they are open: look for something that is stuck"}
 },
 "heaters":{
@@ -133,7 +133,7 @@
 "feed_straighten_N":3.0,
 "feed_light_felt_N":6.0,
 "feed_spring_N":221.0,
-"wire_pull_most_N":20.0,
+"wire_pull_most_N":13.0,
 "pull_s":2.0,
 "block_press_mm":2.07,
 "block_pin_mm":2.03,

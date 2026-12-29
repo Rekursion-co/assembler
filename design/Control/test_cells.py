@@ -1042,7 +1042,7 @@ def more_motors(film):
         ),
         (
             'the control wire of the brake is broken, it pulls with all it has',
-            lambda rig: rig.w.slip.update({'Wire brake': 2.6}),
+            lambda rig: rig.w.slip.update({'Wire brake': 99.0}),
             used('Wire brake', ('dial',)),
             ['Wire brake', 'Wire load cell'],
         ),
@@ -1436,10 +1436,11 @@ def wire(long):
         (1.15, most),
     ]  # twice too much is not much for the thin wire
     off = [(v, p) for v in ('arm', 'wire', 0, 610) for p in (least, most)] + [('dead', most), (2.0, most)]
+    off += [('all', p) for p in (least, most)]  # its control wire is broken: it pulls with all that its resistor allows
     off += [
         ('dead', 2.98)
     ]  # without current M20 gets 0.8 N in place of 1.0, which harms nothing. M42P is the thinnest where it matters
-    for what, pull_N in old + off if long else old[1:4] + off[:1] + off[-4:]:
+    for what, pull_N in old + off if long else old[1:4] + off[:1] + off[-6:]:
         n += 1
         rig = Rig('Motors')
         w, wind = rig.w, rig.cell.m['wind']
@@ -1451,6 +1452,8 @@ def wire(long):
             w.gone.add(what)
         elif what == 'dead':
             w.dead.add('Wire brake')
+        elif what == 'all':
+            w.slip['Wire brake'] = 99.0
         elif what in (0, 610):  # the load cell shows always the same: its cable is broken, or it is dead
             w.wire['Wire load cell'] = what
         else:

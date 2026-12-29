@@ -15,7 +15,7 @@ Its place is an assumption: middle at x 2030, y -235, z 1350 mm. Cable lengths f
 
 ## Computer and network
 
-The small computer `PC5` runs the machines of the second line. It is the same as `PC4` in the cells cabinet, whose four ports are taken. Each machine has a network port of its own, so one pulled plug stops only one of them: port 1 tray lift, port 2 axis cell. Port 3 waits for the long mill. Port 4 goes to the network switch of the line in the power cabinet: over it the pages of the machines reach the network of the house. The modules hang on the lines 6 and 7 of the RS485 port `A20`.
+The small computer `PC5` runs the machines of the second line. It is the same as `PC4` in the cells cabinet, whose four ports are taken. Each machine has a network port of its own, so one pulled plug stops only one of them: port 1 tray lift, port 2 axis cell. Port 3 goes to the drives of the [long mill](../LongMillCabinet/README.md). Port 4 goes to the network switch of the line in the power cabinet: over it the pages of the machines reach the network of the house. The modules hang on the lines 6 and 7 of the RS485 port `A20`.
 
 ## Safety controller
 

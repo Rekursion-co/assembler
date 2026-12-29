@@ -15,10 +15,6 @@ import re
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 
-OLD = {
-    'Motors': {'Wire pull switch'}
-}  # still in the drawings, but F206 has put a load cell in its place. This line goes with the part
-
 # bought parts that never have a wire
 DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
@@ -28,7 +24,7 @@ DEAD = re.compile(
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
     r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
-    r'|bevel gears|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
+    r'|bevel gears|O-ring|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
@@ -160,8 +156,6 @@ def rows(cell):
     known = {p['name'] for p in cell.parts}
     out, strange, drawn = [], [], {}
     for p in cell.parts:
-        if p['name'] in OLD.get(cell.name, ()):
-            continue
         named = [i for i in items if i['match'].startswith('name:') and re.fullmatch(i['match'][5:], p['name'])]
         if p['make'] != 'buy' and not named:  # a sensor of our own is known by its body
             continue

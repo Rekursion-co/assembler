@@ -18,7 +18,7 @@ cool_W_m2K,20,W/m2K,a hot body in still air with radiation
 grind_stock,0.05,mm,left on the radius by the laser and the press
 grind_mm3_s,0.5,mm3/s,assumption for a small CBN wheel
 grind_J_mm3,40,J/mm3,usual for grinding steel
-wire_N_mm2,60,N/mm2,"tension while winding, a third of the yield strength of soft copper wire"
+wire_N_mm2,60,N/mm2,"tension of the wire where it comes to the tooth. A maker of such wire allows 65 for the thickest to 82 for the thinnest (Elektrisola). design/Control/pull.py says what the brake is asked for"
 bearing_N,500,N,force of the joining press
 glue_s,300,s,"retaining adhesive holds after 5 minutes, usual data sheet value"
 test_s,90,s,"resistance, insulation, back voltage, no-load current, torque at two speeds"
@@ -64,7 +64,7 @@ feed_brake_N,25,N,"spring behind each of the two brake shoes of the coil, 45 mm 
 feed_straighten_N,3,N,"pull of the three straightener rolls: 1.2 N to bend the strip for good at 350 N/mm2 of yield strength, the rest is reserve"
 feed_light_felt_N,6,N,"force of each felt on the strip, 0.02 N/mm2 over 62 x 5 mm. Assumption"
 feed_spring_N,221,N,"die spring ISO 10243, 10 x 5 x 25, extra heavy, 36.8 N/mm, pressed by 6 mm. One on each side. https://shop.lesjofors.com/it/en-US/all-products/compression-springs/4-10025-5381/"
-wire_pull_most_N,20,N,the brake of the wire gives no more. Wire from 0.65 mm on is pulled with less than wire_N_mm2
+wire_pull_most_N,13,N,"the wire brake is asked for no more at the load cell. The thickest wire needs 11.6 N there for wire_N_mm2. The leaf of the wire arm stands at 11.8 mm with 12 N and lies on its stop from 24 N on"
 pull_s,2,s,"so long may the wire hang loose while the needle turns round, one turn takes 1.2 s or more. Assumption, to be seen at the first stator"
 block_press_mm,2.07,mm,"so far the force block gives way under the 2.58 kN at which the switch under the press comes. Sums of Almen and Laszlo for its five stacks of eight disc springs 20 x 10.2 x 0.8, the one in the middle and four outside"
 block_pin_mm,2.03,mm,the same for its middle stack alone under the 513 N of the pin

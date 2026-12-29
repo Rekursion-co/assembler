@@ -231,8 +231,26 @@ Wire spool 2,Spool pin,stands on a felt disc
 Spool felt,Spool pin,clamp ring under it
 Spool felt 2,Spool pin,clamp ring under it
 Wire guide,Wire guide post,"turns on the shank of its M3, which has thread lock"
-Wire eye,Wire leaf,glued into its hole
-Wire pull switch,Wind cheek,"stands in Ø8.4 in the cheek, its own two nuts, 13 across flats, hold it there"
+Wire eye,Wire guide post,glued into its hole
+Wire wheel,Wire brake,"slides on its shaft without play, one set screw M4"
+Wheel screw,Wire wheel,"thread M4, presses on the shaft"
+Wheel ring,Wire wheel,"stretched over the rim into the groove, the four fill it"
+Wheel ring 2,Wire wheel,"stretched over the rim into the groove, the four fill it"
+Wheel ring 3,Wire wheel,"stretched over the rim into the groove, the four fill it"
+Wheel ring 4,Wire wheel,"stretched over the rim into the groove, the four fill it"
+Wire eye 2,Wind cheek,glued into its hole
+Wire eye 3,Spool eye arm,glued into its hole
+Wire felt,Felt post,"slides on it, the spring presses the wire between the two felts"
+Wire felt 2,Felt post,"slides on it, the spring presses the wire between the two felts"
+Felt disc,Felt post,"slides on it, pressed by the spring"
+Felt spring,Felt disc,"stands on it, pressed from 12 to 8 mm under the cap, 0.12 N"
+Wire load cell,Load cell seat,"lies in its recess, a drop of silicone beside it"
+Arm screw,Wire arm,"thread M4, which has thread lock, turned until the arm lies level on the load cell"
+Leaf stop,Wire arm,"thread M4, which has thread lock, 17 mm below the holder without a wire"
+Wire pulley pin,Wire pulley holder,"pressed into both cheeks, Ø3 P7/m6"
+Wire pulley,Wire pulley holder,"its ball bearing turns on the pin with a little play, Ø3 G7/m6"
+Wire pulley 2,Wire pulley post,"turns on the shank of its M3, which has thread lock"
+Wire eye 4,Wire pulley post,glued into its hole
 Join deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Join Z coupling,Join Z motor,clamped on the shaft
 Join Z bearing,Join Z bearing block,pressed in

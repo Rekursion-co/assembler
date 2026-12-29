@@ -418,6 +418,8 @@ class World:
                     q['line'][0][0] if 'line' in q and want else 0.0
                 )  # what a brake drags without current stays as it is
                 want = rest + (want - rest) * s.slip.get(n, 1.0)
+                if 'line' in q:  # its resistor lets no more current through
+                    want = min(want, pull.highest())
                 up = q['full'] * (
                     1.0 if n == 'Laser source power' else dt / 0.1 if 'line' in q else dt / 4
                 )  # light needs no time, a powder brake a tenth of a second

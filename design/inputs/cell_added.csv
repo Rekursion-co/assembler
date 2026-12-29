@@ -66,6 +66,7 @@ Gauge,Master thermometer,thermometer,,Probe body,PT1000 with transmitter 4 to 20
 Gauge,Shake sensor,probe,,Shake sensor,acceleration sensor on a board,3.3,0.03,0.01,"own:mm/s2",,no,"quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet"
 Gauge,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
 Motors,Laser limit resistor,other,,Laser source,two resistors of 374 ohm,10,0.1,0.02,none,,no,"both between the power input of the source and its zero. The output gives 20 mA at most: that is 3.74 V or 299 W of 800 W, whatever the program says. If one breaks off, 598 W are possible"
+Motors,Wire limit resistor,other,,control,resistor 39 ohm 5 W,24,2.3,0.24,none,,no,"in line with the coil of the wire brake, on the foot of its source. No more than 0.24 A can flow then, also when the control wire of the source breaks: 24 N in the wire at most and not 35. If it breaks, the brake is off and the winder stops"
 Motors,Press heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,"sets the heat of the four press heaters. The contactors only stop it"
 Motors,Oven heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,the same for the oven
 Motors,Heaters are cut,other,,control,,24,0,0.01,"di:1 while both heater contactors have dropped out",,no,"the program asks for it before each start. At 0 in a stop one of the two hangs"

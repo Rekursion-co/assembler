@@ -1,14 +1,14 @@
 cell,item,needed,unit,bought_by,bought,used_at
 Motors,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Arm, Palm, Wrist hub"
 Motors,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Quill nut
-Motors,"thread lock 243, middle strength, 10 ml",0.1,ml,Motors,1,"Wire guide, Runner idler"
-Motors,"epoxy with steel, 283 g",24,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye, Load pad"
+Motors,"thread lock 243, middle strength, 10 ml",0.25,ml,Motors,1,"Wire guide, Arm screw, Leaf stop, Wire pulley, Runner idler"
+Motors,"epoxy with steel, 283 g",36,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye (4), Load pad"
 Motors,felt disc 40x3,2,pieces,Motors,2,Wire spool (2)
 Motors,felt disc 20x2,2,pieces,Motors,2,Coil disc (2)
 Motors,felt 5x5x67,0,pieces,Motors,2,"Slit block, Slit cover"
 Motors,felt 5x2x75,0,pieces,Motors,1,"Drawer felt, Drawer front"
 Motors,"contact glue, 30 ml",5,ml,Motors,1,"Brake felt (2), Drawer felt, Slit felt (2)"
-Motors,"black silicone for 260 °C, 95 ml",67,ml,Motors,1,"West wall, East wall, Back wall, Front wall, Feed side wall, Corner wall, Press side wall, Door frame, Press thermocouple, Powder pot, Palm"
+Motors,"black silicone for 260 °C, 95 ml",68,ml,Motors,1,"West wall, East wall, Back wall, Front wall, Feed side wall, Corner wall, Press side wall, Door frame, Press thermocouple, Wire load cell, Powder pot, Palm"
 Motors,"heat paste, 10 g",1.2,g,Motors,1,Heater (4)
 Motors,"silver solder with flux, 10 g",1,g,Motors,1,"Grinding wheel, Needle"
 Motors,"grease, 400 g",20,g,Motors,1,"Press spring (4), Press pin, Force block spring (5)"

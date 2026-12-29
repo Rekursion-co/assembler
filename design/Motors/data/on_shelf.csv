@@ -392,7 +392,7 @@ Wind X block 2,5408.0,331.0,0.034
 Wind X nut housing,5410.0,321.8,0.0597
 Wind X nut,5407.0,320.5,0.13
 Needle back,5408.0,351.0,0.1763
-Needle arm,5408.0,399.0,0.0666
+Needle arm,5405.0,399.0,0.0709
 Needle bar,5402.5,430.0,0.0339
 Needle,5410.5,430.0,0.01
 Wind riser,5408.0,430.0,0.171
@@ -405,13 +405,46 @@ Wire spool 2,5408.0,172.0,0.8
 Spool pin,5408.0,172.0,0.352
 Spool felt,5408.0,172.0,0.0008
 Spool felt 2,5408.0,172.0,0.0008
-Wire brake,5338.0,165.0,0.35
-Wire guide,5397.0,395.0,0.01
-Wire guide post,5403.0,395.0,0.0043
-Wire leaf block,5348.2,231.0,0.0088
-Wire leaf,5337.2,231.0,0.0033
-Wire eye,5337.0,235.8,0.001
-Wire pull switch,5360.6,231.0,0.02
+Wire guide,5397.0,422.0,0.01
+Wire guide post,5398.5,414.8,0.0156
+Wire eye,5397.0,403.2,0.001
+Wire plate,5310.5,179.0,0.1605
+Wire brake,5310.0,162.5,0.4
+Wire wheel,5310.0,188.0,0.0367
+Wheel screw,5315.5,188.0,0.0004
+Wheel ring,5310.0,187.5,0.0014
+Wheel ring 2,5310.0,190.5,0.0014
+Wheel ring 3,5310.0,193.5,0.0014
+Wheel ring 4,5310.0,196.5,0.0014
+Wire eye 2,5354.2,189.0,0.001
+Spool eye arm,5390.0,172.0,0.0052
+Wire eye 3,5408.0,172.0,0.001
+Felt post,5341.0,191.5,0.003
+Wire felt,5341.0,188.0,0.0002
+Wire felt 2,5341.0,190.0,0.0002
+Felt disc,5341.0,191.5,0.0003
+Felt spring,5341.0,196.0,0.0002
+Felt cap,5341.0,200.8,0.0005
+Load cell seat,5286.2,181.0,0.0153
+Wire load cell,5277.0,181.0,0.003
+Wire hinge block,5349.1,195.0,0.0079
+Wire arm,5310.8,189.5,0.0409
+Arm screw,5277.0,181.0,0.0008
+Leaf stop,5295.0,187.0,0.0008
+Wire hinge,5344.1,195.0,0.0019
+Hinge clamp,5342.4,195.0,0.0023
+Hinge clamp 2,5342.4,195.0,0.0021
+Wire leaf stiff,5327.8,195.0,0.0058
+Leaf spacer,5350.2,195.0,0.0044
+Wire leaf,5333.2,195.0,0.0019
+Leaf clamp,5350.2,195.0,0.0011
+Wire pulley holder,5306.0,195.0,0.0121
+Leaf plate,5317.5,195.0,0.0007
+Wire pulley,5297.0,195.0,0.008
+Wire pulley pin,5297.0,195.0,0.0011
+Wire pulley post,5320.8,205.0,0.0231
+Wire pulley 2,5309.0,207.0,0.008
+Wire eye 4,5309.0,226.8,0.001
 Cutter post,5477.5,448.0,0.1099
 Cutter drive,5473.5,480.0,0.06
 Wire cutter,5473.5,430.0,0.0377
