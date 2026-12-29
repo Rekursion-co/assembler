@@ -9,3 +9,4 @@ shut and moving,danger,Axis lift coupling,,turns
 shut and moving,danger,car of the axis cell,1184 -112 2440 1250 40 2571,fetches the tray with 15 kg behind it
 door open without power,open,Axis lift door*,,the lock lets it open only when the contactors have dropped
 door open without power,danger,way into the axis cell,1036 -84 2393 1356 -82 2517,the hook of the cell may still move behind its shutter
+*,still,Axis lift door,,a person opens it while its lock lets go

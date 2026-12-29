@@ -1,5 +1,5 @@
 id,question,share,detail
 parts_in_reach,Made parts that fit into a machine of the factory,0.9622,3128 of 3251
 screws_in_reach,"Screws up to M3, the size N11 can drive",0.0966,652 of 6748
-money_as_material,Money for parts that is spent on raw material,0.2491,"US$29,643 of US$118,996"
+money_as_material,Money for parts that is spent on raw material,0.2488,"US$29,643 of US$119,157"
 proven,Parts of itself the factory has really made,0.0,nothing has been built

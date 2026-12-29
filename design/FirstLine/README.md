@@ -6,7 +6,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,574 lines, **US$144,781** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,577 lines, **US$144,793** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-25: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
 | Days on the clock | 24.6 in 19 of 20 simulated runs with 5 people, 19.6 without any fault |
@@ -17,7 +17,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 | Step | What | Files | Who | Proven before the next step |
 |---|---|---|---|---|
 | 1 | Prepare the hall: floor, mains supply, way out for the fumes | [Floor plan](../Papers/Floor_plan.md), [Papers/Electrician](../Papers/Electrician/README.md), [Fumes](../Papers/Fumes.md) | manager, licensed electrician | The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards |
-| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [trial_order.csv](trial_order.csv), [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 87 lines say "ask": the question to send stands in the column open |
+| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [trial_order.csv](trial_order.csv), [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 90 lines say "ask": the question to send stands in the column open |
 | 3 | Make the trials (P16, P21, P23, P24, P25, P31, P32, P33 need the used mills of step 4), then order the rest by 2027-02-23 | [trials.csv](../Papers/trials.csv), [trials of the cells](Plan/trials.csv), [order_dates.csv](order_dates.csv) | technician | Each trial has passed. The parts of a cell are ordered when its own trials have passed. If a trial fails, buy the part of the study instead: `changes.csv` names it |
 | 4 | Set up the used mills, saw and welder (2027-02-22) | [order.csv](order.csv), group workshop-buy | machinist | One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then |
 | 5 | Build the motor cell first. It cannot make its own motors, so its first ones are bought | [Plan/before.csv](Plan/before.csv), [Motors](../Motors/README.md), [sheets](../Motors/build/README.md), [wiring](../Motors/electrical/README.md) | machinist, assembler, electrician | A motor from the cell passes trial P15 again, laser safety signed (F107) |

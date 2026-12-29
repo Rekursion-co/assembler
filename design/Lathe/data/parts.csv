@@ -172,7 +172,7 @@ no,name,group,make,material,size,kg,usd,note
 171,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
 172,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
 173,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
-174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay"
+174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
 175,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
 176,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
 177,Seal air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee between valve and throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
@@ -233,3 +233,9 @@ no,name,group,make,material,size,kg,usd,note
 232,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
 233,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
 234,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
+235,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+236,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+237,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+238,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+239,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+240,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,

@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, Place, block, box, hatch_lock, rod, table  # noqa: E402
+from kit import Cell, Place, block, box, cable_entry, hatch_lock, rod, table  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'EPDM': 1.2, 'carbide': 14.5})
@@ -1043,7 +1043,7 @@ def supply(c, bed):
     c.hold(f, b, 'hangs on two wire rings at its upper edge, the air pushes it open')
     bin_lid(c, g, b)
     suction(c, g, rk)
-    cab = c.buy('Cabinet', g, box(4800, 4912, 2180, 2908, 80, 780), 'cabinet flat')
+    cab = c.buy('Cabinet', g, box(4800, 4912, 2180, 2908, 80, 780), 'cabinet flat', note='cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out')  # fmt: skip
     ft = c.add(
         'Cabinet foot',
         g,
@@ -1070,7 +1070,7 @@ def supply(c, bed):
     for n, s, cut in (
         (
             'back left',
-            box(4798, 5350, 2950, 2953, 10, 790),
+            box(4798, 5350, 2950, 2953, 3, 790),
             [
                 box(5178, 5223, 2949, 2954, 376, 402),  # the key of the chip hatch
                 box(4918, 5162, 2949, 2954, 36, 744),
@@ -1078,11 +1078,12 @@ def supply(c, bed):
                 box(4800, 4912, 2949, 2954, 78, 782),
             ],
         ),
-        ('back right', box(5862, 5898, 2950, 2953, 10, 790), []),
-        ('back low', box(5350, 5862, 2950, 2953, 10, 270), []),
+        ('back right', box(5862, 5898, 2950, 2953, 3, 790), []),
+        ('back low', box(5350, 5862, 2950, 2953, 3, 270), []),
         ('back high', box(5350, 5862, 2950, 2953, 430, 790), []),
     ):
-        p = c.add(f'Housing {n}', g, s, 'sheet', ST, cut=cut)
+        # people stand behind it while the cell works, and the store of the pallets moves 7 mm behind it: no finger may get in below
+        p = c.add(f'Housing {n}', g, s, 'sheet', ST, cut=cut, note='ends 3 mm over the floor, a rubber edge closes the rest' if s[3] < 10 else '')  # fmt: skip
         c.hold(p, 'floor', 'on the frame of the line, behind an opening of the guard')
     a = c.add(
         'Pallet hatch', 'Hatch', box(5349.5, 5864, 2954, 2960, 266, 434), 'buy', 'polycarbonate', item='hatch with lock'
@@ -1186,6 +1187,9 @@ def build():
     magazine(c)
     store(c, bed, beam)
     supply(c, bed)
+    # into the foot of the cabinet. There the cables make a loop, so that the cabinet can roll out, and go on to the machine at its other side
+    cable_entry(c, 'Housing left', Place((4797, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot', -9, -4)])
+    c.names['Cabinet foot']['cut'].append(box(4906, 4911, 2565, 2635, 20, 81))
     return c
 
 

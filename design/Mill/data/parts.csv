@@ -273,16 +273,16 @@ no,name,group,make,material,size,kg,usd,note
 272,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
 273,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
 274,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-275,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+275,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,"cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out"
 276,Cabinet foot,base,sheet,S275,108x708x80,4.7384,,"sheet 3 mm, folded up on four sides"
 277,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
 278,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
 279,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
 280,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
 281,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
-282,Housing back left,base,sheet,S275,552x3x780,4.0796,,
-283,Housing back right,base,sheet,S275,36x3x780,0.6613,,
-284,Housing back low,base,sheet,S275,512x3x260,3.135,,
+282,Housing back left,base,sheet,S275,552x3x787,4.1706,,"ends 3 mm over the floor, a rubber edge closes the rest"
+283,Housing back right,base,sheet,S275,36x3x787,0.6672,,"ends 3 mm over the floor, a rubber edge closes the rest"
+284,Housing back low,base,sheet,S275,512x3x267,3.2194,,"ends 3 mm over the floor, a rubber edge closes the rest"
 285,Housing back high,base,sheet,S275,512x3x360,4.3407,,
 286,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
 287,Hinge bar,base,bar,EN AW-6082,120x7x11.5,0.0261,,
@@ -323,3 +323,7 @@ no,name,group,make,material,size,kg,usd,note
 322,Door tongue 2,base,sheet,S275,20x6x40,0.0105,,
 323,Rivets door 2,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
 324,Door nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+325,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+326,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+327,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+328,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,

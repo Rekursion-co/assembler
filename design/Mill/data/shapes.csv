@@ -840,21 +840,24 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 276,Cabinet foot,cut,rod,4822,2873,-1,4822,2873,4,4.5,0
 276,Cabinet foot,cut,rod,4890,2215,-1,4890,2215,4,4.5,0
 276,Cabinet foot,cut,rod,4890,2873,-1,4890,2873,4,4.5,0
+276,Cabinet foot,cut,box,4801,2600,20,4806,2660,70,0,0
+276,Cabinet foot,cut,box,4906,2565,20,4911,2635,81,0,0
 277,Housing front,add,box,4798,2141,10,5990,2142.5,790,0,0
 278,Housing left,add,box,4797,2143,10,4798.5,2920,790,0,0
 278,Housing left,cut,rod,4796,2165,64,4800,2165,64,5,0
+278,Housing left,cut,box,4796,2600,20,4799.5,2660,70,0,0
 279,Housing right,add,box,5990,2141,10,5991.5,2920,790,0,0
 280,Housing roof,add,box,4798,2178,888.5,5899,2922,890,0,0
 281,Housing low roof,add,box,5899,2143,791,5990,2920,792.5,0,0
-282,Housing back left,add,box,4798,2950,10,5350,2953,790,0,0
+282,Housing back left,add,box,4798,2950,3,5350,2953,790,0,0
 282,Housing back left,cut,box,5178,2949,376,5223,2954,402,0,0
 282,Housing back left,cut,box,4918,2949,36,5162,2954,744,0,0
 282,Housing back left,cut,box,4977,2949,748,5097,2954,786,0,0
 282,Housing back left,cut,box,4800,2949,78,4912,2954,782,0,0
 282,Housing back left,cut,rod,4836,2949,66,4836,2954,66,3,0
 282,Housing back left,cut,rod,4876,2949,66,4876,2954,66,3,0
-283,Housing back right,add,box,5862,2950,10,5898,2953,790,0,0
-284,Housing back low,add,box,5350,2950,10,5862,2953,270,0,0
+283,Housing back right,add,box,5862,2950,3,5898,2953,790,0,0
+284,Housing back low,add,box,5350,2950,3,5862,2953,270,0,0
 285,Housing back high,add,box,5350,2950,430,5862,2953,790,0,0
 286,Pallet hatch,add,box,5349.5,2954,266,5864,2960,434,0,0
 287,Hinge bar,add,box,5376,2953,434.5,5496,2960,446,0,0
@@ -944,3 +947,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 323,Rivets door 2,add,rod,4876,2951.5,767,4876,2955,767,1.6,0
 323,Rivets door 2,add,rod,4876,2948.5,767,4876,2951.5,767,2.4,0
 324,Door nut 2,add,rod,4876,2942,66,4876,2953,66,3,0
+325,Cable bar,add,box,4777,2596,10,4797,2664,20,0,0
+326,Cable bar 2,add,box,4777,2596,70,4797,2664,80,0,0
+327,Cable foam,add,box,4777,2600,20,4797,2660,45,0,0
+328,Cable foam 2,add,box,4777,2600,45,4797,2660,70,0,0

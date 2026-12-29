@@ -1,0 +1,11 @@
+case,kind,what,box,why
+line runs,housing,line,-28 -56 0 4789.5 3056 2200,nobody is inside the guard while the line has power
+line runs,housing,line behind the cell,4789.5 -56 0 5904 2953.9 2200,here the wall of the cell is the guard and people load pallets there
+line runs,housing,line beside the cell,5904 -56 0 6056 3056 2200,
+*,guard,guard and frame of the line,,
+*,wall,top of the guard,-200 -200 2200 6200 3200 2202,"nobody reaches over a guard of 2,200 mm: guard.py, after table 2 of the standard"
+line runs,danger,every axis,,
+person in the aisle,housing,its side of the aisle,-28 2141 0 6056 3200 3100,"a door of the line opens 15 s after its power is off, and the spindle may turn for 25 s. So the housing has to do without the guard"
+person in the aisle,danger,every axis,,
+*,still,Hatch,,a person opens it while its lock lets go
+*,still,Out,,a person pulls the pallet out

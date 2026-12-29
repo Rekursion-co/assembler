@@ -396,6 +396,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 178,Housing left,cut,rod,4445.5,51,1575,4450,51,1575,1.65,0
 178,Housing left,cut,rod,4445.5,51,1680,4450,51,1680,1.65,0
 178,Housing left,cut,rod,4445.5,51,1785,4450,51,1785,1.65,0
+178,Housing left,cut,box,4445,75,1690,4449,135,1790,0,0
 179,Housing right,add,box,5940,43.5,1386,5942,859.5,1822,0,0
 179,Housing right,add,box,5926,60,1820,5940,840,1822,0,0
 179,Housing right,cut,rod,5939.5,100,1436,5944.5,100,1436,1.65,0
@@ -601,3 +602,9 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 232,Housing filter cover,add,box,5757.5,861,1456,5895.5,863,1820,0,0
 233,Filter cover bar,add,box,5760.5,851.5,1460,5892.5,859.5,1476,0,0
 234,Filter cover bar 2,add,box,5760.5,851.5,1800,5892.5,859.5,1816,0,0
+235,Cable bar,add,box,4448,71,1680,4468,139,1690,0,0
+236,Cable bar 2,add,box,4448,71,1790,4468,139,1800,0,0
+237,Cable foam,add,box,4448,75,1690,4468,135,1715,0,0
+238,Cable foam 2,add,box,4448,75,1715,4468,135,1740,0,0
+239,Cable foam 3,add,box,4448,75,1740,4468,135,1765,0,0
+240,Cable foam 4,add,box,4448,75,1765,4468,135,1790,0,0

@@ -28,6 +28,10 @@ These found no room there and stand in the cells cabinet: G1, G2, KB.
 - Open: press the open button beside the hatch. The cell stops. 50 s after the contactors have dropped the lock can get current: press the button again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 
+### Cables into the housing
+
+All cables and hoses from outside come in through one opening of 60 mm width, in the left wall of the housing, into the foot of the cabinet. From there they go up through its floor, with a loop of 700 mm so that it can roll out, and through the other side of the foot to the machine. Take the upper bar off, lay the cables in layers between the strips of foam, and screw the bar on again: the foam closes round them. No hand gets as far as this opening, and chips and coolant stay inside.
+
 ### What the program has to ask
 
 These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.

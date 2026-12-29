@@ -26,6 +26,10 @@ These found no room there and stand in the cells cabinet: Air pump motor drive, 
 - Open: press the open button beside the hatch. The cell stops. 10 s after the contactors have dropped the lock can get current: press the button again, hold it and push the bar back. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 
+### Cables into the housing
+
+All cables and hoses from outside come in through one opening of 60 mm width, in the back wall of the housing, at its left end over the motor of X. Take the upper bar off, lay the cables in layers between the strips of foam, and screw the bar on again: the foam closes round them. No hand gets as far as this opening, and chips and coolant stay inside.
+
 ### One lock for four hatches: is that enough?
 
 The bar with its lock alone is not enough: the lock sees the bar and not the hatches. With a hatch wide open the bar still slides to its place. The springs alone are not enough either: they see an open hatch but do not hold it while the cutter runs down. Together they do both, in two channels each:
