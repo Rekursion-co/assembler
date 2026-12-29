@@ -41,7 +41,7 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | What happens when one motor of the bridge stops? | Calculated: when a screw jams, the program sees 0.2 mm between the two encoders after 2 ms, and a rail block gets 6,400 of the 9,000 N that we allow. When only the current is missing, the other motor pulls both sides, and the bridge stays square to 0.03 mm |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
-| What does it cost? | About US$22,600 with freight and 20 % reserve |
+| What does it cost? | About US$23,300 with freight and 20 % reserve |
 | Do housing and doors stop a broken cutter? | By calculation, with a reserve of 1.25 at the weakest place. The method and its sources stand in [guard.csv](inputs/guard.csv). Somebody who may judge it has to sign |
 
 ### A line without used mills

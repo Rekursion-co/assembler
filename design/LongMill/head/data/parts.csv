@@ -6,7 +6,7 @@ no,name,group,make,material,size,kg,usd,note
 5,Inner spacer,base,turn,C45,20x20x15.5,0.0106,,
 6,Outer spacer,base,turn,C45,26x26x15.5,0.014,,
 7,Bore ring,base,buy,retaining ring 26 for a bore,27.2x27.2x1.2,0.002,0.15,
-8,Pull stud,base,buy,pull stud ISO 20,11x11x33,0.03,19.35,
+8,Pull stud,base,buy,pull stud ISO 20,11x11x33,0.03,4.99,
 9,Front quill,base,turn,C45,25x73x25,0.059,,seat of the bearing and cone of the collet ground in one clamping
 10,Drill bearing,base,buy,bearing 71803,26x5x26,0.01,7.56,
 11,Collet,base,buy,collet ER16,15.9x26.9x15.9,0.02,1.8,"the size of its drill, inputs/heads.csv"

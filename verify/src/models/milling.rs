@@ -95,8 +95,10 @@ pub fn hardest(d: &Design, k: Work) -> (Worst, Worst, Worst, Worst) {
                 // of three teeth no more than two cut at once
                 let n = f * side * if w > 0.5 { 2.0 } else { 1.0 };
                 push.see(n, at(w));
-                // flutes of 45 degrees or less pull the cutter down with no more than the push across
-                seat.see((wedges(n, HOLDER + t.out, long) + n) / pull, format!("{}, {n:.0} N", at(w)));
+                // flutes of 45 degrees or less pull an end mill down with no more than the push across. The flat edge of a
+                // high-feed cutter pushes up the spindle, and that help is left out
+                let down = if t.feed { 0.0 } else { n };
+                seat.see((wedges(n, HOLDER + t.out, long) + down) / pull, format!("{}, {n:.0} N", at(w)));
                 let watt = watts(m, &t, rpm, w, deep);
                 power.see(watt, at(w));
                 torque.see(watt / (rpm * PI / 30.0) / p("spindle_Nm"), at(w));
@@ -124,7 +126,7 @@ fn forces(d: &Design) -> Vec<Finding> {
             .basis("depths of data/depths.csv, inputs/metals.csv, 0.88 Nm from offers for spindles of this kind"),
         most("milling.cone_seat", "Pull of the hardest cut on the cone of its tool holder over the pull of the spindle", seat.value(), "x", 0.5)
             .worst(seat.at)
-            .basis("cone 7:24, 32 mm long, 1,800 N of disc springs (inputs/spindle.csv), walls of the seat without friction, flutes of 45 degrees")
+            .basis("cone 7:24, 32 mm long, 1,800 N of disc springs (inputs/spindle.csv), walls of the seat without friction, flutes of 45 degrees on the end mills")
             .note("The pull is an assumption. A scale at the pull stud measures it in trial P20"),
         least("milling.clamp", "Friction of the pallet clamps over the hardest cut", hold / push.v, "x", 2.0)
             .worst(format!("{hold:.0} N against {:.0} N, {}", push.v, push.at))
