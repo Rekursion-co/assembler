@@ -1122,7 +1122,12 @@ def more_motors(film):
 
 def more_mill(film):
     n = [t for t, _, d, x, r in film.used if x == 'Air pressure' and d == 'prove']
+    water = [t for t, _, d, x, r in film.used if x == 'Spindle water' and d == 'guard']
     low = lambda v: lambda rig: setattr(rig.w, 'air', lambda: v)
+
+    def dry(rig):  # the pump stands during every change of cutter, and then the switch has to say so
+        rig.w.stuck['Spindle water'] = True
+        rig.w.gone.add('water')
 
     def blind(rig):
         rig.w.stuck['Air pressure'] = True
@@ -1135,6 +1140,7 @@ def more_mill(film):
     return [
         ('no air, and its switch stuck at 1', blind, n[1], ['Tool released', 'Tool held', 'Blow air switch']),
         ('a fire, and the thermostat stuck at 1', fire, n[1], ['Filter thermometer']),
+        ('no water behind the first cutter, and its switch stuck at 1', dry, water[1] + 1.0, ['Spindle water']),
         ('the motor cell is switched off, no air at the start', low(0.0), 0.0, ['Air pressure']),
         ('too little air before a tool change', low(5.8), n[1], ['Air pressure']),
         *(tray('Bin code')(film) if film.cell == 'Mill' else pulled(film)),
