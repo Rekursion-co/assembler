@@ -129,6 +129,9 @@ jobs:
           - src/cellpallets.py Mill --procs 4 --aside --share 1/2
           - src/cellpallets.py Mill --procs 4 --aside --share 2/2
           - src/cellpallets.py Mill --test
+          - Mill/src/widest.py
+          - Mill/src/widest.py LongMill
+          - Mill/src/widest.py --test
           - Axis/src/lists.py --test
           - Axis/src/nests.py --test
           - src/cellsheetcheck.py
