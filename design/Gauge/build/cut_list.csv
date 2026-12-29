@@ -87,7 +87,7 @@ GA085,90,Pad screw block,1,EN AW-6082-T6,plate,12,28,34,"sawn to size, 0/+0.5, f
 GA086,91,Pad screw block 2,1,EN AW-6082-T6,plate,12,28,34,"sawn to size, 0/+0.5, finished size 11 x 28 x 34",0.02493,0.03084,used mill of the workshop,mill cell,
 GA087,92,Pad motor plate,1,EN AW-6082-T6,plate,6,44,44,"sawn to size, 0/+0.5",0.02361,0.03136,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Side wall: welded
 GA088,93,Hose clip + Hose clip 2,2,PETG,filament,,,,15 % for supports and waste (assumption),0.007226,0.01662,printer of the workshop,H-Polymer,
-GA089,94,Nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.08842,0.1017,printer of the workshop,H-Polymer,
+GA089,94,Nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.08775,0.1009,printer of the workshop,H-Polymer,
 GA090,95,Brush nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.2431,0.2795,printer of the workshop,printer of the workshop,
 GA091,96,Housing left,1,EN AW-5754-H22,sheet,1.5,467,829,"flat size, to be corrected for the bend radius. 1 piece of 467 x 829 mm, 4 folds of 764, 396 mm",1.523,1.551,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
 GA092,97,Housing right,1,EN AW-5754-H22,sheet,1.5,467,829,"flat size, to be corrected for the bend radius. 1 piece of 467 x 829 mm, 4 folds of 764, 396 mm",1.523,1.551,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
