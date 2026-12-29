@@ -19,6 +19,7 @@ FIRST, SECOND = (1000.0, 500.0, 500.0), (
 )  # mm of travel of the first and of the other used mills, design/inputs/buy_as.csv
 BESIDE = 20.0  # mm of travel that a cutter needs beside a blank
 MOST = 4  # clampings of one side: a long blank is moved along the table, a wide one turned by half a turn
+SEAT = 10.0  # min to mill a round seat into soft jaws, for each side of a round blank. Assumption
 MOVE = 10.0  # min to find the zero again after a move, with a dial in two holes. Assumption, and not in the plan of the line
 OUTSIDE = 'a shop with a mill of more travel'
 SHAPE = 'no cutter reaches it', 'metal stays behind'  # only a wire or a spark makes these corners
@@ -34,6 +35,9 @@ HELD = (  # words of plan.py, how a used mill holds such a part
     ('no flat face at its ends', 'under fingers on a flat plate, a person finds its edge'),
     ('no flat spot on top', 'in the vice, a person finds its height'),
     ('too big', 'with clamps on the table'),
+    ('blank is round', 'in the vice, in soft jaws: a person mills the round seat into them first'),
+    ('has room for it', 'with clamps on the table'),
+    ('it is welded', 'in the vice on parallels, clamped on its foot'),
 )
 WHY = (  # words of the simulation, what the shop does about it
     ('no cutter is so slim', 'deep narrow hole or slot: start hole and wire'),
@@ -120,8 +124,9 @@ def made(X):
                 held = 'its own table holds it'
             elif times > 1:
                 held += f', each side in {times} clampings'
+        more = 0.0 if who.startswith('a shop') else sides * (times - 1) * MOVE + sides * SEAT * ('round' in r['why'])
         hours = 0.0 if who.startswith('a shop') else each * int(r['pieces']) / 60
-        out.append(dict(source=k[0], part=k[1], first_line=first, pieces=r['pieces'], blank=r['blank'], why=r['why'], who=who, second_line=later, held=held, clampings=sides * times * int(r['pieces']), moves_h=f"{sides * (times - 1) * int(r['pieces']) * MOVE / 60:.2f}", mill_h=f'{hours:.2f}', people_h=f'{hours * PEOPLE:.2f}'))  # fmt: skip
+        out.append(dict(source=k[0], part=k[1], first_line=first, pieces=r['pieces'], blank=r['blank'], why=r['why'], who=who, second_line=later, held=held, clampings=sides * times * int(r['pieces']), moves_h=f"{more * int(r['pieces']) / 60:.2f}", mill_h=f'{hours:.2f}', people_h=f'{hours * PEOPLE:.2f}'))  # fmt: skip
     for k, r in line.items():
         if r['programs'] and ('Outlines', k) not in cell | seen:
             bad.append(f'{k}: nobody makes it')
@@ -149,7 +154,7 @@ def main(check):
         L = [r for r in out if r['who'] == who]
         one = [r for r in L if r['first_line'] == 'yes']
         total = lambda k, L=one: sum(float(r[k]) for r in L)  # noqa: E731
-        print(f"{who}: {len(L)} parts, in the first line {len(one)}, {total('pieces'):.0f} pieces, {total('mill_h'):.0f} h at the machine and {total('people_h'):.0f} h of people, {total('moves_h'):.0f} h more to move long blanks along")  # fmt: skip
+        print(f"{who}: {len(L)} parts, in the first line {len(one)}, {total('pieces'):.0f} pieces, {total('mill_h'):.0f} h at the machine and {total('people_h'):.0f} h of people, {total('moves_h'):.0f} h more to move long blanks along and to mill round seats")  # fmt: skip
     print('faults', len(bad), *bad[:12], sep='\n' if bad else ' ')
     return bad
 
@@ -185,12 +190,15 @@ def test():
         == ('first used mill', 1),
         'a beam of 1630 mm is moved along once': used_mill([1630.0, 100.0, 36.0]) == ('first used mill', 2),
         'a small one goes to the second': used_mill([80.0, 45.0, 2.0])[0] == 'second used mill',
+        'a round blank counts the time for its seat': all(
+            float(r['moves_h']) for r in who if 'round' in r['why'] and float(r['mill_h'])
+        ),
         'no part leaves without a machine': all(r['who'] and r['held'] for r in who),
     }.items():
         right += ok
         print('right' if ok else 'WRONG', name)
-    print(f'{right} of {len(plants) + 5} right')
-    return [] if right == len(plants) + 5 else ['not all']
+    print(f'{right} of {len(plants) + 6} right')
+    return [] if right == len(plants) + 6 else ['not all']
 
 
 if __name__ == '__main__':

@@ -2,6 +2,7 @@
 
 python design/Mill/src/faces.py DESIGN [--check]   DESIGN: a design folder with the milling programs of the line and of the cell (finding F04)
 python design/Mill/src/faces.py --check | --test   without them: does the table fit work.csv? | small blocks with known answers
+LongMill: the same for the long mill. The ends of long bars are drilled from the side, and the probe does not look for these programs. But their holes count as metal that is gone.
 
 A person puts a blank against its bar, and nobody knows to a tenth of a millimetre where it stands along the pallet. So the probe touches it at both ends and once across, and once from above:
 a blank that is thicker than the list says would be cut with a pass that is too deep. But a blank is no block any more when its second side comes. The earlier sides have cut steps and holes
@@ -29,12 +30,12 @@ import space
 import work
 from space import probing  # of the control program
 
-HOME = work.HOME
+HOME, CELL = sides.HOME, sides.CELL
 sys.path[:0] = [str(HOME.parent / 'src')]
 VIEW = sides.VIEW
 GRID = 0.5  # mm
-P = {r['name']: float(r['value']) for r in work.table(HOME / 'inputs/process.csv')}
-PROBE = next(r for r in work.table(HOME / 'inputs/cutters.csv') if r['kind'] == 'probe')
+P = {r['name']: float(r['value']) for r in work.table(work.HOME / 'inputs/process.csv')}
+PROBE = next(r for r in work.table(work.HOME / 'inputs/cutters.csv') if r['kind'] == 'probe')
 BALL = float(PROBE['dia']) / 2
 LEAST = (
     1.5  # mm of the middle of the ball below the top, and there it meets the face: a burr or a rounded edge is no face
@@ -46,6 +47,9 @@ BAR = space.process()['probe_bar']  # mm over the board, below it the ball may m
 FLAT = 1.0  # mm to each side where the ball meets the same face, because a blank does not stand exactly at its place
 SAME = 0.05  # mm between the touches there
 ROUND = 0.5  # the same up and down: there it only moves by as much as the plate is thicker
+STANDS = {
+    r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stands', 'bed') in ('bed', 'pit')
+}  # on the table, with the spindle above
 NAME = re.compile(r'_(?:([ohf])_)?([xyz])([pn])\.nc$')
 FACES = 'x0', 'x1', 'y0', 'y1'
 
@@ -70,7 +74,7 @@ class Side:
         m = NAME.search(name)
         self.name, self.kind, self.axis, self.up = name, m[1] or 'h', 'xyz'.index(m[2]), m[3] == 'p'
         self.view = VIEW[m[2], m[3]]
-        path = folder / 'Mill/proof' / name.split('/')[-1] if self.kind == 'f' else folder / name
+        path = folder / CELL / 'proof' / name.split('/')[-1] if self.kind == 'f' else folder / name
         text = path.read_text(encoding='ascii', errors='replace')
         self.block = [float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups()]
         self.turned = work.is_turned(text)
@@ -79,20 +83,26 @@ class Side:
             q = Cuts(text)
             self.map, self.moves = q.deep, q.moves
         elif self.kind == 'h':
-            self.map, self.moves = self.holes(folder)
+            self.map, self.moves = self.holes(folder, text)
         else:  # it only takes off what stands over the part
             self.map, self.moves = np.zeros([math.ceil(v / GRID - 1e-9) for v in self.block[:2]], np.float32), []
 
-    def holes(self, folder):
+    def holes(self, folder, text):
         import jobs
 
         D, moves = np.zeros([math.ceil(v / GRID - 1e-9) for v in self.block[:2]], np.float32), []
         X, Y = ((np.arange(k) + 0.5) * GRID for k in D.shape)
-        path = jobs.found(folder / 'Mill', self.name)
+        if (
+            self.name in sides.DRILLS and self.name not in STANDS
+        ):  # an angle head or a person makes them, as the program of the line says
+            for (_, d), _, way, cycles in work.read(text)[1]:
+                moves += [(x, y, 2.0, x, y, low, d / 2 + (more[0] if more else 0.0)) for x, y, _, low, *more in cycles]
+            return self.drawn(D, X, Y, moves)
+        path = jobs.found(folder / CELL, self.name)
         # a program that first takes metal off counts from the raw face, and the part begins below it
         up = re.search(r'\(FACE ([\d.]+)\)', path.read_text(encoding='ascii', errors='replace'))
         up = float(up[1]) if up else 0.0
-        for b in jobs.gcode(path, space.moves('Mill').cutters)[1]:
+        for b in jobs.gcode(path, space.moves(CELL).cutters)[1]:
             way = [(x, y, z + up) for x, y, z, *_ in b['way']]
             new = {
                 (*(round(v, 2) for v in (*p, *q)), b['wide'] / 2)
@@ -100,6 +110,9 @@ class Side:
                 if min(p[2], q[2]) < -0.005  # rounded in the program
             }
             moves += new
+        return self.drawn(D, X, Y, moves)
+
+    def drawn(self, D, X, Y, moves):
         for (
             x0,
             y0,
@@ -311,7 +324,7 @@ def touches(r):
 def planned():
     """{part: rows of sides.csv} of all parts that the cell can make."""
     out = collections.defaultdict(list)
-    work_ = {r['program'] for r in work.table(HOME / 'data/work.csv') if float(r['seconds']) > 0}
+    work_ = {r['program'] for r in work.table(HOME / 'data/work.csv') if float(r['seconds']) > 0 and r.get('stands', 'bed') in ('bed', 'pit')}  # fmt: skip
     for r in work.table(HOME / 'data/sides.csv'):
         if not r['where'] and r['program'] in work_:
             out[r['part']].append(r)
@@ -473,7 +486,7 @@ def test():
 
 def main():
     path = HOME / 'data/touch.csv'
-    where = [a for a in sys.argv[1:] if not a.startswith('--')]
+    where = [a for a in sys.argv[1:] if not a.startswith('--') and a != 'LongMill']
     if '--test' in sys.argv:
         return test()
     if not where:

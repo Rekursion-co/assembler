@@ -1,6 +1,7 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, clamps.csv, sheet.csv, fillings.csv, parts_in_reach.csv, reach.csv and leaves.csv, the parts that the cell does not make, each with the reason. shop.py says who makes them.
 
-python design/Mill/src/plan.py [--better SECONDS] [--leaves]. --better looks for better weights than LIKE and writes nothing. --leaves only writes leaves.csv.
+python design/Mill/src/plan.py [--keep] [--better SECONDS] [--leaves]. --better looks for better weights than LIKE and writes nothing. --leaves only writes leaves.csv.
+--keep: only a few parts have come or gone. All pallets stay as they are, but for those that lose a blank or get a new one.
 Needs in data/: work.csv of work.py, sides.csv of sides.py, flanks.csv of flanks.py, room.csv of space.py, proof.csv of outlineproof.py or of `verify mill proof`, and drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix.
 The work needs more kinds of cutters than the disc holds, and a person changes them. So the kinds are sorted into a few fillings of the disc, as few as possible,
@@ -290,7 +291,7 @@ class Pallet:
     def empty_above(self, rows=None):
         rows = self.rows if rows is None else rows
         front = [s['high'] for row in rows if row['v'] < STRIP for s in row['sides']]
-        return max(s['high'] for row in rows for s in row['sides']) > TALL_ROOM or max(front) > LOW
+        return max(s['high'] for row in rows for s in row['sides']) > TALL_ROOM or max(front, default=0.0) > LOW
 
     def takes(self, s, i=None):
         """Puts a blank into row i, or into a new one. True if it stands there."""
@@ -506,6 +507,115 @@ def pack(sides, discs):
     return [(metal, k, p) for metal, k, L, *_ in line_of(sides, discs, LIKE)[0] for p in L]
 
 
+NO_ROOM = 'no pallet of the last plan has room for it'
+
+
+def numbers():
+    """{part: numbers of its pieces} in the last plan. A blank keeps the number that a person wrote on it."""
+    out = collections.defaultdict(set)
+    for r in table(HOME / 'data/sheet.csv'):
+        out[r['part']].add(int(r['piece']))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def again(good):
+    """The jobs of the last plan without the blanks that the cell no longer makes, and new ones where a pallet still has room for them. All other pallets stay as they are, so nobody has to play them again.
+    A blank that is left out only makes room. New ones go first to pallets that have changed anyway, and no blank that lies there may move for them.
+    """
+    left = {(s['piece'], s['program']): s for s in good}
+    rows, bars, sheet = (table(HOME / f'data/{n}.csv') for n in ('pallets', 'clamps', 'sheet'))
+    sets = {int(r['disc']): set(r['cutters'].split()) for r in table(HOME / 'data/fillings.csv')}
+    at, on = collections.defaultdict(list), collections.defaultdict(list)
+    for r in sheet:
+        at[r['pallet']].append(r)
+    for r in bars:
+        on[r['pallet']].append(r)
+    jobs, less, more = [], set(), set()
+
+    def weigh(p):
+        L = [s for row in p.rows for s in row['sides']]
+        p.kg = OWN['pallet'] + OWN['bar'] * len(p.rows) + sum(s['kg'] for s in L)
+        p.high, p.cut, p.pieces = max((s['high'] for s in L), default=0.0), set().union(*(s['cut'] for s in L)), {s['piece'] for s in L}  # fmt: skip
+
+    for r in rows:
+        p, names = Pallet(True), [q.partition('@')[0] for q in r['programs'].split('|')]
+        for c in on[r['pallet']]:
+            v, sides, holes = float(c['row']), [], collections.defaultdict(list)
+            for q in c['clamps'].split():
+                holes[int(q.split(':')[0])].append(float(q.split(':')[1]))
+            for k, screws in sorted(holes.items()):
+                h = at[r['pallet']][k - 1]
+                key = int(h['piece']), names[k - 1]
+                s = left.get(key)
+                way = next((w for w in s['ways'] if bool(w[3]) == (h['turned'] == '1')), None) if s else None
+                if not way or ' x '.join(s['size']) != h['blank']:
+                    less.add(int(r['pallet']))
+                    continue
+                a, b, _, marks, box = way
+                sides.append(dict(left.pop(key), a=a, b=b, marks=marks, turned=bool(marks), box=box, n=len(screws), u=float(h['u']), v=v, on=screws))  # fmt: skip
+            if sides:
+                p.rows.append(dict(v=v, deep=float(c['bar']) - v - B['bar_deep'] - B['play'], clamps=sum(s['n'] for s in sides), sides=sides))  # fmt: skip
+        L = [s for row in p.rows for s in row['sides']]
+        weigh(p)
+        p.may_be_high = not L or p.empty_above()
+        if not jobs or jobs[-1][4] != int(r['job']):
+            jobs.append((r['metal'], int(r['disc']) - 1, [], 0, int(r['job'])))
+        jobs[-1][2].append(p)
+    line = [(q, p) for q in jobs for p in q[2]]
+    number_of = {id(p): i for i, (_, p) in enumerate(line, 1)}
+
+    def enough():
+        """Are there bars for this many rows?"""
+        n = [len(p.rows) for _, p in line]
+        return max(sum(n[i : i + AT_ONCE]) for i in range(len(n))) <= BARS and all(sum(len(p.rows) for p in q[2]) <= BARS * 9 // 16 for q in jobs)  # fmt: skip
+
+    def takes(p, s):
+        old = p.rows, p.kg, p.high, p.cut, p.pieces
+        places_ = [(q['piece'], q['u'], q['v']) for row in p.rows for q in row['sides']]
+        for i in (*range(len(p.rows)), None):
+            p.cut, p.pieces = set(p.cut), set(p.pieces)
+            if p.takes(s, i):
+                now = {(q['piece'], q['u'], q['v']) for row in p.rows for q in row['sides']}
+                if now >= set(places_) and enough():
+                    return True
+            p.rows, p.kg, p.high, p.cut, p.pieces = old
+        return False
+
+    new = sorted(left.values(), key=lambda s: (-s['ways'][0][0] * s['ways'][0][1], s['program']))  # fmt: skip
+    for s in new:
+        if sum(q['piece'] == s['piece'] for q in good) > 1:
+            sys.exit(f"{s['program']} is not the only side of its piece: plan anew without --keep")
+        ways = sorted((i not in less | more, len(s['cut'] - p.cut), i) for i, (q, p) in enumerate(line, 1) if q[0] == s['metal'] and s['cut'] <= sets[q[1] + 1] and all(sizes_of(q[2]).get(k) == v for k, v in s['sized'].items()))  # fmt: skip
+        i = next((i for *_, i in ways if takes(line[i - 1][1], s)), None)
+        if not i:
+            print(s['program'], 'finds no place: it goes to a used mill as long as nobody plans anew without --keep')
+            good.remove(s)
+            continue
+        more.add(i)
+    for (
+        q,
+        p,
+    ) in (
+        line
+    ):  # a pallet that lost all it had takes a blank from another one of its job: without it all later ones would get other numbers
+        near = [(o, row, s) for o in sorted(q[2], key=lambda o: number_of[id(o)] not in less | more) if o is not p for row in o.rows for s in row['sides'] if sum(len(w['sides']) for w in o.rows) > 1]  # fmt: skip
+        if not p.rows:
+            o, row, s = next((n for n in near if takes(p, n[2])), (None, None, None))
+            if not o:
+                sys.exit(f'pallet {number_of[id(p)]} would be empty: plan anew without --keep')
+            row['sides'].remove(s)
+            row['clamps'] -= s['n']
+            o.rows = [w for w in o.rows if w['sides']]
+            weigh(o)
+            more |= {number_of[id(o)], number_of[id(p)]}
+    shop, out = Shop(good), []
+    for metal, k, L, _, job in jobs:
+        shop.take(L, job)
+        out.append((metal, k, L, shop.begun(), job))
+    print(len(less), 'pallets lose a blank,', len(more), 'get a new one,', len(line) - len(less | more), 'stay as they are. Changed:', *sorted(less | more))  # fmt: skip
+    return out, out[-1][4] - len(out)
+
+
 def cost(jobs, wait):
     """Hours that the choice of the pallets decides: swaps, changes of cutters on a pallet, a person who loads, and one who changes the filling. And the search for a piece, when many lie there."""
     n = sum(len(q[2]) for q in jobs)
@@ -558,6 +668,8 @@ def main():
         r['why'] = side.get(r['program'], {}).get('where') or why_not(r, out)
         of[r['part']].append(r)
     good, count, number, gone = [], collections.Counter(), 0, []
+    old = numbers() if '--keep' in sys.argv else {}
+    top = max((v[-1] for v in old.values()), default=0)
     hours, alone_ = (
         collections.Counter(),
         collections.Counter(),
@@ -576,6 +688,10 @@ def main():
             continue
         for k in range(n):
             number += 1  # what a person writes on the blank
+            if k < len(old.get(part, ())):
+                piece = old[part][k]
+            else:
+                piece = top = top + 1
             for r in rows:
                 if r['why']:
                     alone_[r['program'].split('/')[0], part] += (
@@ -589,7 +705,7 @@ def main():
                 for c in sorted(names[r['program']]):
                     if c[0] in 'RB':
                         sized[c[0]] = sized.get(c[0], '') + c
-                good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=LASTS[r['program']], cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
+                good.append(dict(program=r['program'], part=r['part'], piece=piece, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=LASTS[r['program']], cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
                 hours[r['metal']] += LASTS[r['program']] / 3600
     if '--leaves' in sys.argv:
         return write('leaves.csv', gone)
@@ -597,7 +713,18 @@ def main():
     print(len(good), 'sides of', number, 'pieces, fillings:', {m: len(d) for m, d in discs.items()}, flush=True)
     if '--better' in sys.argv:
         return better(good, discs, float(sys.argv[-1]))
-    jobs, wait = line_of(good, discs, LIKE)
+    jobs, wait = again(good) if old else line_of(good, discs, LIKE)
+    kept = {(s['program'].split('/')[0], s['part']) for s in good}
+    for part, rows in of.items():  # what again() has taken out of the list
+        source = min(r['program'].split('/')[0] for r in rows)
+        if not any(r['why'] for r in rows) and not any(k[1] == part for k in kept):
+            r, why = rows[0], NO_ROOM
+            count[source, 'made in the cell'] -= int(r['pieces'])
+            count[source, why] += int(r['pieces'])
+            hours[r['metal']] -= int(r['pieces']) * sum(LASTS[q['program']] for q in rows) / 3600
+            blank = sorted((float(r[k]) for k in 'xyz'), reverse=True)
+            gone.append(dict(source=source, part=part, pieces=r['pieces'], blank=' x '.join(f'{q:g}' for q in blank), sides=len(rows), why=why))  # fmt: skip
+    gone.sort(key=lambda r: r['part'])
     save(jobs, wait, good, of, alone_, count, hours, gone)
 
 
