@@ -61,6 +61,7 @@ def write(name, rows):
         w.writerows(rows)
 
 
+CELL, UNDER = 'Mill', 0.0  # the long mill sets its own name and the mm by which a pallet lifts a blank there, and uses pack()
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
@@ -100,11 +101,17 @@ def places(r):
         if touch * B['crush'] < P['clamp_N'] or bears < 1.5 * n * P['clamp_N']:
             continue
         if n <= B['row_clamps']:
-            box = space.fits('Mill', r['program'], short, bool(marks))
+            box = reach(r['program'], short, bool(marks))
             if not isinstance(box, str) and box[1] <= B['wide'] - behind(b) and box[3] >= B['stop_deep']:
                 if seat(r['kind'], 0.0, a, n, box):
                     out.append((a, b, n, marks, box))
     return out
+
+
+def reach(program, short, turned):
+    """Where on the pallet the corner of this blank may stand, or words why the cutters do not come to it. On the bed of the long mill it is the pallet that has to stand right, so here only the heights count."""
+    box = space.fits(CELL, program, short, turned, UNDER)
+    return box if CELL == 'Mill' or isinstance(box, str) else [-9e9, -9e9, 9e9, 9e9]
 
 
 def seat(kind, start, a, n, box):
@@ -150,10 +157,10 @@ def why_not(r, out):
         return 'its program failed the test'
     if z > HIGH:
         return 'too high'
-    if r['program'] not in space.room():
+    if r['program'] not in space.room(CELL):
         return 'nobody knows how low the spindle comes'
     if not places(r):
-        ends = [space.fits('Mill', r['program'], min(x, y), turned) for turned in (False, True)]
+        ends = [reach(r['program'], min(x, y), turned) for turned in (False, True)]
         return ends[0] if all(isinstance(e, str) for e in ends) else 'no place for the clamps'
     return ''
 
@@ -209,7 +216,7 @@ def in_line(discs):
 
 def clash(p, q):
     """Would the spindle hit blank q while it cuts blank p? Both lie on the same pallet."""
-    for x0, y0, x1, y1 in space.shadows('Mill', p['program'], p['short'], p['turned'], 0.0, q['high']):
+    for x0, y0, x1, y1 in space.shadows(CELL, p['program'], p['short'], p['turned'], UNDER, UNDER + q['high']):
         if x0 < q['u'] + q['a'] - p['u'] and x1 > q['u'] - p['u'] and y0 < q['v'] + q['b'] - p['v'] and y1 > q['v'] - p['v']:  # fmt: skip
             return True
     return False
@@ -248,8 +255,8 @@ def laid(rows):
 @functools.cache
 def apart(p, p_turned, p_high, p_size, p_short, q, q_turned, q_high, q_size, q_short):
     """Free width between two blanks of a row, p on the left."""
-    right = space.gaps('Mill', p, p_short, p_turned, 0.0, q_high, p_size)[1]
-    left = space.gaps('Mill', q, q_short, q_turned, 0.0, p_high, q_size)[0]
+    right = space.gaps(CELL, p, p_short, p_turned, UNDER, UNDER + q_high, p_size)[1]
+    left = space.gaps(CELL, q, q_short, q_turned, UNDER, UNDER + p_high, q_size)[0]
     return max(P['gap'], right, left)
 
 
@@ -277,7 +284,7 @@ class Pallet:
         """Puts a blank into row i, or into a new one. True if it stands there."""
         if self.kg + s['kg'] + (OWN['bar'] if i is None else 0) > B['full_kg']:
             return False
-        if max(self.high, s['high']) > min(space.flies('Mill', c) for c in self.cut | s['cut']):
+        if UNDER + max(self.high, s['high']) > min(space.flies(CELL, c) for c in self.cut | s['cut']):
             return False
         for a, b, n, marks, box in s['ways']:
             new = dict(s, a=a, b=b, marks=marks, turned=bool(marks), box=box, n=n)
@@ -465,6 +472,12 @@ def line_of(good, discs, like):
 LIKE = dict(deep=0.278, chain=1.007, new=0.0, rest=0.177, long=0.265, high=0.158, stay=0.335, home=0.641, size=0.1)
 RANGE = dict(deep=(0, 0.6), chain=(0.3, 4), new=(0, 0.4), rest=(0, 0.5), long=(0, 0.6), high=(0, 0.4), stay=(0.15, 0.75), home=(0, 1.0), size=(0, 0.6))  # fmt: skip
 LIE = 250  # pieces that may wait beside the cell before they count as work
+
+
+def pack(sides, discs):
+    """All blanks on pallets, for the bed of the long mill: [(metal, number of the filling, Pallet)]. The sides of a piece come in the order of its stages, and no two of them on one pallet.
+    How far apart its loads have to be is for the planner of the bed to say."""
+    return [(metal, k, p) for metal, k, L, *_ in line_of(sides, discs, LIKE)[0] for p in L]
 
 
 def cost(jobs, wait):
