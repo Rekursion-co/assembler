@@ -145,7 +145,7 @@ ways,S-Service-cassette/Y2 PlugDrive,,150,1,10.6,8.0,458,
 screw,S-Service-cassette/Z3 BrakeLift,10 x 10,108,1,84.1,5.0,2369,
 screw,S-Utility-witness/Y1 Encoder belt axis,10 x 5,200,1,134.2,5.0,4246,
 ways,S-Utility-witness/Y1 Encoder belt axis,,200,1,12.6,8.0,629,
-turned,parts of the line,up to 30,,373,1.98,4.78,,241
+turned,parts of the line,up to 30,,378,1.99,4.76,,241
 outside,too thick,,,85,0,0,,18
 outside,"holes, slots or flats beside the middle",,,41,0,0,,24
 outside,a fit that the cell does not hold,,,36,0,0,,22
