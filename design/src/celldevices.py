@@ -23,7 +23,7 @@ DEAD = re.compile(
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
-    r'|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
+    r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
     r'|bevel gears|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
@@ -66,6 +66,7 @@ OWNER = {  # motors that have another name than their axis
         'Probe actuator': 'Probe',
         'Hook actuator': 'Hook',
     },
+    'LongMill': {'Y motor left': 'Y', 'Y motor right': 'Y'},
 }
 NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|Water pump', re.I)
 # axes that may run against nothing: they need no home place
@@ -234,12 +235,15 @@ def build(name):
     bought = -(-len(hang) // 4)
     # only the D4 tells its torque, so a motor whose force the program wants to see does not fill up a bought drive
     force = {r['signal'].removesuffix(' current') for r in rd('Control/cells/signals.csv') if r['cell'] == name and r['kind'] == 'current'}  # fmt: skip
-    fill = [t for t in level if t[0] not in force][: 4 * bought - len(hang)]
-    order = hang + fill + [t for t in level if t not in fill]
+    free, fill = 4 * bought - len(hang), []
+    for t in level:  # two motors of one axis stay together: two kinds of drives would not follow alike
+        pair = [q for q in level if t[3] and q[3] == t[3]]
+        if t[0] not in force and t not in fill and len(pair) <= free - len(fill):
+            fill += pair
     unit = {}
-    for n, t in enumerate(order[: 4 * bought]):
+    for n, t in enumerate(hang + fill):
         unit[t[0]] = (f'U{n // 4 + 1}', n % 4 + 1, 'CL57E-4A')
-    for n, t in enumerate(order[4 * bought :]):
+    for n, t in enumerate(t for t in level if t not in fill):
         unit[t[0]] = (f'U{bought + n // 4 + 1}', n % 4 + 1, 'D4')
     drives = C.OrderedDict((u, k) for u, _, k in unit.values())
     extra = len(drives)

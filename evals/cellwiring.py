@@ -21,7 +21,8 @@ D = pathlib.Path(__file__).resolve().parents[1] / 'design'
 rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 SHARED = 'Electrical/Cells'
-SETS = {SHARED: CELLS, 'Electrical/AxisCabinet': ('Lift', 'Axis')}  # folder of what a set of cells shares
+AXIS, LONG = 'Electrical/AxisCabinet', 'Electrical/LongMillCabinet'
+SETS = {SHARED: CELLS, AXIS: ('Lift', 'Axis'), LONG: ('LongMill',)}  # folder of what a set of cells shares
 PORT = {
     'Motors': ('PC4', 1),
     'Mill': ('PC4', 2),
@@ -29,6 +30,7 @@ PORT = {
     'Gauge': ('PC4', 4),
     'Lift': ('PC5', 1),
     'Axis': ('PC5', 2),
+    'LongMill': ('axis cabinet PC5', 3),  # a guest: the computer stands in the cabinet of another set
 }  # computer of a cell and its network port
 NUMBER = {
     'Motors': 1,
@@ -37,6 +39,7 @@ NUMBER = {
     'Gauge': 4,
     'Lift': 6,
     'Axis': 7,
+    'LongMill': 8,
 }  # it stands in the names of the contactors
 tree = ast.parse((D / 'src/electrical.py').read_text(encoding='utf-8'))
 AMP = {0.14: 1, 0.22: 1.5} | next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'AMP' for t in n.targets))  # fmt: skip
@@ -56,7 +59,7 @@ STATES = {
 }  # contacts of other devices, no device of their own
 BAR = re.compile(r'^(X24[ABK]|X0C|XP|PE|PEC|power .*)$')
 INSIDE = re.compile(
-    r'^(K\d\d|A\d\d|FB\d\d|R\d|F\d|G0|XP|XA|X0C?|X1C?|X24[ABK]|X\w+|PEC?|PC4|A20|SW|Q\d|KB|cell frame.*|power .*|mains plug|cells cabinet A20|('
+    r'^(K\d\d|A\d\d|FB\d\d|R\d|F\d|G0|XP|XA|X0C?|X1C?|X24[ABK]|X\w+|PEC?|PC4|A20|SW|Q\d|KB|cell frame.*|power .*|mains plug|cells cabinet A20|axis cabinet (PC5|A20)|('
     + '|'.join(NUMBER)
     + r') U\d)$'
 )  # the network goes on to the drive of the next cell
@@ -74,7 +77,7 @@ def load(SHARED=SHARED):
     T['codes'] = rd('inputs/cell_codes.csv')
     T['guard'] = rd('Frame/guard.csv')
     T['line locks'] = rd('Electrical/Safety/contacts.csv')
-    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'((^|[a-z] )[Hh]atch|lift door)( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
+    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'((^|[a-z] )[Hh]atch|lift door)( \d+)?$|^Door \d$', p['name'])] for c in CELLS}  # fmt: skip
     T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
     T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
     S = {r['key']: r['value'] for r in rd('inputs/cell_electric.csv')}
@@ -207,7 +210,7 @@ def check(T):
     for c in (*CELLS, SHARED):
         own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
         if c == SHARED:
-            own |= {f'{x} Stop button' for x in CELLS} | {f'{T["cabinet"]} {x}' for x in ('door', 'mounting plate', 'housing')}  # fmt: skip
+            own |= {f'{x} Stop button{k}' for x in CELLS for k in ('', ' 2')} | {f'{T["cabinet"]} {x}' for x in ('door', 'mounting plate', 'housing')}  # fmt: skip
         seen = set()
         for i, w in enumerate(T[c]['wires'], 1):
             n = w['wire']
@@ -239,7 +242,7 @@ def check(T):
         at = C.defaultdict(set)
         for _, w in [(c, w) for w in T[c]['wires']] + [x for x in allw if x[0] == SHARED]:
             for d, t in ((w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])):
-                at[d.removeprefix(c + ' ') if d == f'{c} Stop button' else d].add(t)
+                at[d.removeprefix(c + ' ') if d.startswith(f'{c} Stop button') else d].add(t)
         net = Joined([ends(w) for w in T[c]['wires']])
         back = {net.top((w[e + '_device'], w[e + '_terminal'])) for w in T[c]['wires'] for e in ('from', 'to') if re.fullmatch(r'M\d+', w[e + '_device']) or re.fullmatch(r'MOTOR \d brake -', w[e + '_terminal'])}  # fmt: skip
         zero = back | {
@@ -625,6 +628,30 @@ def strangers():
     return [f'{p.parent.name}: nobody checks its wires' for p in D.glob('*/electrical') if p.parent.name not in known and (p.parent / 'data/axes.csv').exists()]  # fmt: skip
 
 
+def guests(TT):
+    """A set may use sockets of the cabinet of another set. Each socket must be there, and only one cable may be in it."""
+    out = []
+    host = {T['cabinet']: s for s, T in TT.items()}
+    ends_ = lambda T: [((w[e + '_device'], w[e + '_terminal']), w) for c in (*T['cells'], T['shared']) for w in T[c]['wires'] for e in ('from', 'to')]  # fmt: skip
+    for s, T in TT.items():
+        for (d, t), w in ends_(T):
+            name = next((n for n in host if d.startswith(n + ' ') and host[n] != s), None)
+            if not name:
+                continue
+            home, there = d.removeprefix(name + ' '), TT[host[name]]
+            if not any(x['name'] == home for x in there[there['shared']]['devices']):
+                out.append(f'{T["cabinet"]}: {d} does not exist')
+            taken = [q for q, _ in ends_(there) if q == (home, t)]
+            others = [q for x, U in TT.items() if x != s for q, _ in ends_(U) if q == (d, t)]
+            if (taken or others) and not t.startswith('8'):
+                out.append(f'{T["cabinet"]}: {t} of {d} is taken')
+            if t.startswith('LAN ') and t[4:] not in '1234' or t.startswith('USB ') and t[4:] not in '1234':
+                out.append(f'{T["cabinet"]}: {d} has no {t}')
+            if home.startswith('A20') and (not re.fullmatch(r'[1-8][AB]', t) or taken):
+                out.append(f'{T["cabinet"]}: line {t} of {d} is not free')
+    return out
+
+
 def plants_lift():
     S = 'Electrical/AxisCabinet'
 
@@ -675,15 +702,55 @@ def plants_lift():
     ]
 
 
+def plants_long():
+    L = 'LongMill'
+
+    def put(c, find, **k):
+        return lambda T: next(w for w in T[c]['wires'] if all(re.fullmatch(v, w[x]) for x, v in find.items())).update(k)
+
+    def lose(name):
+        def f(T):
+            keep = [w for w in T[L]['wires'] if name not in (w['from_device'], w['to_device'])]
+            assert len(keep) < len(T[L]['wires'])
+            for i, w in enumerate(keep, 1):
+                w['wire'] = str(i)
+            T[L]['wires'] = keep
+
+        return f
+
+    def bypass(T):
+        w = next(w for w in T[L]['wires'] if w['to_device'] == 'K82' and w['to_terminal'] == '1/L1')
+        T[L]['wires'].append(dict(w, wire=str(len(T[L]['wires']) + 1), to_terminal='2/T1'))
+
+    dev = lambda name, **k: lambda T: next(d for d in T[L]['devices'] if d['name'] == name).update(k)
+    return [
+        ('the long mill at the port of the axis cell', put(L, dict(from_device='axis cabinet PC5', from_terminal='LAN 3'), from_terminal='LAN 2')),  # fmt: skip
+        ('its CAN adapter in the socket of the camera of the axis cell', put(L, dict(from_device='axis cabinet PC5', from_terminal='USB 3'), from_terminal='USB 2')),  # fmt: skip
+        ('its modules on the line of the lift', put(L, dict(from_device='axis cabinet A20', from_terminal='8A'), from_terminal='6A')),  # fmt: skip
+        ('mains around a contactor of the long mill', bypass),
+        ('one motor of the bridge without a drive', dev('Y motor left', driven_by='')),
+        ('one home switch of the bridge without its wires', lose('Y home 2')),
+        ('nobody watches the second door', lambda T: T[L].update(contacts=[r for r in T[L]['contacts'] if 'Door 2' not in r['device']])),  # fmt: skip
+        ('the second stop button is not connected', lambda T: T[LONG].update(wires=[dict(w, wire=str(i)) for i, w in enumerate([w for w in T[LONG]['wires'] if 'Stop button 2' not in w['from_device'] + w['to_device']], 1)])),  # fmt: skip
+        ('the spindle on 48 V that a stop leaves on', put(L, dict(to_device='U3', to_terminal=r'DC\+'), from_device='G1', from_terminal='+V')),  # fmt: skip
+        ('more than the plug of the long mill gives', lambda T: T[L]['circuits'][3].update(full_A='14')),
+        ('its cabinet without a fan', lambda T: T[LONG]['heat'][1].update(air_m3_h='0')),
+        ('a brake of the head without its wires', lose('Z motor brake')),
+    ]
+
+
 def main():
     TT = {s: load(s) for s in SETS}
     BB = {s: check(T) for s, T in TT.items()}
+    BB[LONG] = BB[LONG] + guests(TT)
     if '--test' in sys.argv:
-        found, P = 0, [(SHARED, *p) for p in plants()] + [('Electrical/AxisCabinet', *p) for p in plants_lift()]
+        found, P = 0, [(SHARED, *p) for p in plants()] + [(AXIS, *p) for p in plants_lift()] + [
+            (LONG, *p) for p in plants_long()
+        ]
         for s, name, change in P:
             X = copy.deepcopy(TT[s])
             change(X)
-            new = [b for b in check(X) if b not in BB[s]]
+            new = [b for b in check(X) + (guests({**TT, s: X}) if s == LONG else []) if b not in BB[s]]
             found += bool(new)
             print(f'{name}:', new[0] if new else 'NOT NOTICED')
         print(f'{found} of {len(P)} planted mistakes noticed')

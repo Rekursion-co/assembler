@@ -13,6 +13,7 @@ start and again while the cell runs. Then somebody presses a stop button, the li
 8. a contact that hangs at one switch of the laser box is not forgotten when somebody opens and shuts another one
 9. the tray lift has no power while the shutter of the axis cell is open, and the lock of its door gets no current then
 10. the axis cell has no power while its shutter and the door of the lift are open together. One of them alone does not stop it
+11. the long mill, where a person can climb in through the hatch, does not start after it was open before somebody pressed the button beside it (F153)
 
 A key that breaks off inside its lock is not among the faults: one lock for one hatch cannot see that, a person has to accept it (EN ISO 14119).
 
@@ -36,6 +37,7 @@ rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')
 SETS = {
     'Electrical/Cells': ('Motors', 'Mill', 'Lathe', 'Gauge'),
     'Electrical/AxisCabinet': ('Lift', 'Axis'),
+    'Electrical/LongMillCabinet': ('LongMill',),
 }  # what shares a controller
 CELLS = tuple(c for s in SETS.values() for c in s)
 WAY = {
@@ -49,20 +51,22 @@ LINE_LATE_S = 1.5  # K2 of the line drops later than K5, design/Electrical/Safet
 JOBS = 2
 PLUS = {'X24A', 'X24B', 'LINE24'}
 MODULES = ('A10', 'A11', 'A12', 'A13', 'A14', 'A15')
-TESTS = {f'{m}:{t}' for m in MODULES[:4] for t in (13, 14, 15, 16)} | {
-    f'A15:{t}' for t in (9, 10, 11, 12)
-}  # A15 is the MI8, manual page 26
-OUT = {f'{m}:{t}' for m in MODULES[:4] for t in (5, 6, 8, 9, 10, 12)}
+TESTS = {f'{m}:{t}' for m in MODULES for t in (13, 14, 15, 16)}
+OUT = {f'{m}:{t}' for m in MODULES for t in (5, 6, 8, 9, 10, 12)}
+MI8_TESTS = (9, 10, 11, 12)  # the MI8 has other terminals and no outputs, manual page 26
 SCREENED = 'WY'  # cables of one core with an earthed screen: a hurt core touches zero before it can touch 24 V
 
 
 class Net:
     """Which sources each terminal is joined to, for a set of closed contacts."""
 
-    def __init__(s, wires, shorts=()):
+    def __init__(s, wires, shorts=(), mi8=()):
         s.w = [((a, i), (b, j)) for a, i, b, j in wires] + list(shorts) + [(('line feed', '+'), ('power K2', '13'))]
         s.pins = {p for w in s.w for p in w}
         s.memo = {}
+        s.live = TESTS | OUT
+        for m in mi8:
+            s.live = {k for k in s.live if not k.startswith(m)} | {f'{m}:{t}' for t in MI8_TESTS}
 
     def source(s, p):
         d, t = p
@@ -72,7 +76,7 @@ class Net:
             return '0'
         if d == 'line feed':
             return 'LINE24'
-        if f'{d}:{t}' in TESTS | OUT or d == 'A14' and t in ('5', '6', '9', '10') or t == 'out':
+        if f'{d}:{t}' in s.live or d == 'A14' and t in ('5', '6', '9', '10') or t == 'out':
             return f'{d}:{t}'
         return None
 
@@ -104,7 +108,8 @@ class Circuit:
         s.name = name
         folder, s.set = next((k, v) for k, v in SETS.items() if name in v)
         a, b = f'{folder}/', f'{name}/electrical/'
-        s.modules = [d['name'] for d in rd(a + 'devices.csv') if d['name'] in MODULES]
+        dev = [d for d in rd(a + 'devices.csv') if d['name'] in MODULES]
+        s.modules, s.mi8 = [d['name'] for d in dev], tuple(d['name'] for d in dev if d['item'] == 'MI8')
         W = [r for p in (a, b) for r in rd(p + 'wires.csv') if r['safety'] == 'yes']
         other, *s.way = WAY.get(name, ('',))
         other += '/electrical/'
@@ -115,7 +120,7 @@ class Circuit:
         vent = [r for r in W if 'vents in a stop' in r['use']]
         W = [r for r in W if r not in heat + vent]
         ends = lambda r: (r['from_device'], r['from_terminal'], r['to_device'], r['to_terminal'])
-        own = lambda e: tuple(x if x != 'Stop button' else f'{name} Stop button' for x in e)
+        own = lambda e: tuple(f'{name} {x}' if isinstance(x, str) and x.startswith('Stop button') else x for x in e)
         s.wires = [own(ends(r)) for r in W]
         s.cables = [r['cable'] for r in W]
         s.numbers = [r['wire'] for r in W]
@@ -156,9 +161,13 @@ class Circuit:
         s.cover = sorted(b for b in by if 'cover' in b or 'drawer' in b)
         s.shutter = [] if s.way else sorted(b for b in by if 'Shutter' in b)
         s.line = any(r[0] == 'LINE' for r in s.logic)
+        s.stops = sorted(b for b in by if b.startswith(f'{s.name} Stop button'))
+        s.seen = 'Seen button' in by  # a button beside a hatch through which a person can climb in
         # what each input must see: taken from the healthy circuit at rest, this is what the program of the controller is told
-        n = Net(s.wires)(frozenset(((d, a), (d, b)) for d, a, b, rest, w in s.contacts if rest))
-        s.tests = {p: set(v & TESTS) for p, v in n.items()}
+        n = Net(s.wires, mi8=s.mi8)(frozenset(((d, a), (d, b)) for d, a, b, rest, w in s.contacts if rest))
+        plus = {k for m in s.mi8 for k in (f'{m}:{t}' for t in MI8_TESTS)}
+        tests = {k for k in TESTS if not k.startswith(s.mi8 or '-')} | plus
+        s.tests = {p: set(v & tests) for p, v in n.items()}
 
     def same(s, button, lock):
         """Do wires alone lead from the contact of this button to this solenoid?"""
@@ -406,7 +415,7 @@ def networks(c, fault, base):
     kind, what = fault
     if kind not in ('broken', 'short'):
         return base, base
-    return base, Net([w for i, w in enumerate(c.wires) if not (kind == 'broken' and i == what)], what if kind == 'short' else ())  # fmt: skip
+    return base, Net([w for i, w in enumerate(c.wires) if not (kind == 'broken' and i == what)], what if kind == 'short' else (), c.mi8)  # fmt: skip
 
 
 def begin(c, fault, early, nets):
@@ -415,6 +424,8 @@ def begin(c, fault, early, nets):
     if c.rpm:
         p.hand['Small wheel switch'] = True  # a large wheel is on: the cover of the small one is not there
     p.settle(0.5)
+    if c.seen:
+        press(p, 'Seen button')
     start(p)
     return p
 
@@ -520,6 +531,13 @@ def play(c, p, fault, demand):
         out.append((3, 'power comes back alone'))
     start(p)
     p.settle(p.t + 1)
+    if c.seen:
+        if d == 'Hatch lock' and opened and p.power:
+            out.append((11, 'the cell starts although nobody has looked into the hatch'))
+        if not p.power:
+            press(p, 'Seen button')
+            start(p)
+            p.settle(p.t + 1)
     if kind in ('open', 'hold') and not opened:
         out.append((8, 'the hatch stays locked'))
     return finish(c, p, out, t0), p.power and (not c.beam or p.log[-1][2])
@@ -557,7 +575,7 @@ def finish(c, p, out, t0):
 
 
 def demands(c):
-    D_ = [('stop', f'{c.name} Stop button')]
+    D_ = [('stop', x) for x in c.stops]
     D_ += [('stop', f'{c.set[(c.set.index(c.name) + 1) % len(c.set)]} Stop button')] if len(c.set) > 1 else []
     D_ += [('line', '')] if c.line else []
     D_ += [(k, x) for x in c.shutter for k in ('shutter', 'shutter hold')]
@@ -610,7 +628,7 @@ def say(f, c):
 
 def check(c, short=False, part=0, parts=1):
     """[(fault, broken rules, notes, stories, stories after which the cell started again)]"""
-    R, DD, base = [], demands(c), Net(c.wires)
+    R, DD, base = [], demands(c), Net(c.wires, mi8=c.mi8)
     healthy = begin(c, ('none', None), True, (base, base))
     for f in faults(c)[part::parts]:
         name, two = say(f, c), networks(c, f, base)
@@ -790,6 +808,12 @@ def wrong():
         ('the axis cell goes on with an open hatch', 'Axis', closed('Hatch lock')),
         ('no feedback of the contactors of the axis cell', 'Axis', logic('A_KF', value='999')),
         ('the hatch of the axis cell opens with power on', 'Axis', logic('A_FREE', inputs='A_ASK')),
+        ('the second stop button of the long mill does nothing', 'LongMill', closed('LongMill Stop button 2')),
+        ('the long mill goes on with an open door', 'LongMill', closed('Door 2 lock')),
+        ('the doors of the long mill open with power on', 'LongMill', logic('B_FREE', inputs='B_ASK')),
+        ('no feedback of the contactors of the long mill', 'LongMill', logic('B_KF', value='999')),
+        ('nobody has to look into the hatch of the long mill', 'LongMill', logic('B_OK', inputs='ES B_HATCH B_DOOR1 B_DOOR2 A11:6')),
+        ('the doors of the long mill open while the spindle turns', 'LongMill', logic('B_STILL', value='5')),
         ('one speed sensor feeds both inputs', 'Lathe', lambda c: c.wires.__setitem__(slice(None), [w if w[:2] != ('A14', '11') else ('A14', '11', 'Wheel speed sensor 1', 'out') for w in c.wires])),  # fmt: skip
     ]
 

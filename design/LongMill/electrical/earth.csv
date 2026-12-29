@@ -1,0 +1,26 @@
+part,at,bar,screw,mm2,length_m,wire,how
+G1,PE,PEC,1,1.5,0.8,13,terminal of the device
+G2,PE,PEC,2,1.5,0.8,18,terminal of the device
+G3,PE,PEC,G3,1.5,5.8,23,terminal of the device
+G4,PE,PEC,G4,2.5,5.8,28,terminal of the device
+G5,PE,PEC,G5,1.5,5.8,33,terminal of the device
+U1,housing,PE,1,2.5,0.5,38,terminal of the device
+U2,housing,PE,2,2.5,0.5,90,terminal of the device
+cell frame,M6,PE,3,6,3.2,350,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,4,6,4.8,351,"ring lug M6 and toothed washer, paint taken off"
+Cabinet foot,lug,PE,5,6,1.1,352,"ring lug M6 and toothed washer, paint taken off"
+Chip bin,lug,PE,6,6,1.2,353,"ring lug M6 and toothed washer, paint taken off"
+Door rail,lug,PE,7,6,2.9,354,"ring lug M6 and toothed washer, paint taken off"
+Housing back,lug,PE,8,6,3.9,355,"ring lug M6 and toothed washer, paint taken off"
+Housing front,lug,PE,9,6,4.2,356,"ring lug M6 and toothed washer, paint taken off"
+Housing left,lug,PE,10,6,1.6,357,"ring lug M6 and toothed washer, paint taken off"
+Housing roof,lug,PE,11,6,2.9,358,"ring lug M6 and toothed washer, paint taken off"
+Housing sill,lug,PE,12,6,2.7,359,"ring lug M6 and toothed washer, paint taken off"
+Suction case,lug,PE,13,6,1.4,360,"ring lug M6 and toothed washer, paint taken off"
+Suction outlet,lug,PE,14,6,1.5,361,"ring lug M6 and toothed washer, paint taken off"
+X carriage,lug,PE,15,6,7.4,362,"ring lug M6 and toothed washer, paint taken off"
+Beam,lug,PE,16,6,5.6,363,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 8,PE,main,10,5.8,364,terminal of the device
+door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

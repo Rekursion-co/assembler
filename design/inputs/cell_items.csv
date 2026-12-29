@@ -28,6 +28,7 @@ lock solenoid,,lock,24,36,1.5,"rl:pin out","no current, a spring puts the pin in
 glass scale.*,,encoder,5,0.8,0.15,"ttl:um","",no,"TTL square wave"
 reading head,,encoder,5,0,0,none,"",no,"reading head of the scale beside it, one cable"
 hatch with lock,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4, 6.7 W from the data sheet of the maker"
+door with lock,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at a sliding door, 6.7 W from the data sheet of the maker"
 guard lock,,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4, 6.7 W from the data sheet of the maker. It holds the bar in front of all four hatches"
 contact board,,lock,24,0.2,0.01,safety,"open: no power",yes,"six spring contacts. The board in the hatch joins two pairs of them, another two at each hatch: inputs/cell_codes.csv"
 filter box|filter panel,,other,,,,none,"",no,"no wire of its own. Its suction is watched"

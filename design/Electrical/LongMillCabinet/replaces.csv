@@ -1,0 +1,6 @@
+cell,table,item,pieces,usd_each,usd,why
+LongMill,LongMill/inputs/more.csv,control and safety,1.0,899.8,899.8,"bus head with inputs and outputs, two stop relays, two stop buttons and supplies. Locks and their price stay with doors and hatch"
+LongMill,LongMill/inputs/more.csv,cables,1.0,373.8,373.8,every cable stands in the new list
+LongMill,LongMill/inputs/more.csv,drive of the spindle,1.0,229.0,229.0,the same drive
+LongMill,LongMill/inputs/more.csv,supply 48 V 1500 W of the spindle,1.0,400.0,400.0,the same supply
+LongMill,LongMill/inputs/more.csv,supply 48 V 500 W of the suction,1.0,130.0,130.0,the same supply

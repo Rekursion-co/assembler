@@ -1,0 +1,65 @@
+cabinet,device,kind,x,y,width,height,depth
+long mill cabinet,XP,breaker 1P+N,30,1060,18,85,70
+long mill cabinet,FB00,breaker 1P+N,48,1060,18,85,70
+long mill cabinet,R0,residual current breaker,66,1060,36,85,70
+long mill cabinet,FB80,breaker 1P+N,102,1060,18,85,70
+long mill cabinet,R8,residual current breaker,120,1060,36,85,70
+long mill cabinet,FB81,breaker 1P+N,156,1060,18,85,70
+long mill cabinet,FB82,breaker 1P+N,174,1060,18,85,70
+long mill cabinet,FB83,breaker 1P+N,192,1060,18,85,70
+long mill cabinet,FB84,breaker 1P+N,210,1060,18,85,70
+long mill cabinet,FB85,breaker 1P+N,228,1060,18,85,70
+long mill cabinet,K81,LC1D09BD,30,928,45,77,95
+long mill cabinet,K82,LC1D09BD,80,928,45,77,95
+long mill cabinet,A10,MOSAIC M1S,30,769,22.5,99,115
+long mill cabinet,A11,MOSAIC M1S,57.5,769,22.5,99,115
+long mill cabinet,K83,relay 4 changeover,246,1060,27,80,80
+long mill cabinet,K84,relay 4 changeover,278,1060,27,80,80
+long mill cabinet,K85,relay 4 changeover,310,1060,27,80,80
+long mill cabinet,G0,NDR-240,30,553.8,63,125.2,113.5
+long mill cabinet,LongMill G1,NDR-240,98,553.8,63,125.2,113.5
+long mill cabinet,LongMill G2,NDR-120,166,553.8,40,125.2,113.5
+long mill cabinet,F0:1,fuse terminal,30,144,8.2,62,57
+long mill cabinet,F0:2,fuse terminal,38.2,144,8.2,62,57
+long mill cabinet,F0:3,fuse terminal,46.4,144,8.2,62,57
+long mill cabinet,X0C:1,terminal,54.6,144,5.2,45,45
+long mill cabinet,X0C:2,terminal,59.8,144,5.2,45,45
+long mill cabinet,X0C:3,terminal,65.0,144,5.2,45,45
+long mill cabinet,X0C:4,terminal,70.2,144,5.2,45,45
+long mill cabinet,X0C:5,terminal,75.4,144,5.2,45,45
+long mill cabinet,X0C:6,terminal,80.6,144,5.2,45,45
+long mill cabinet,XA:1,terminal,85.8,144,5.2,45,45
+long mill cabinet,XA:2,terminal,91.0,144,5.2,45,45
+long mill cabinet,XA:3,terminal,96.2,144,5.2,45,45
+long mill cabinet,XA:4,terminal,101.4,144,5.2,45,45
+long mill cabinet,XA:5,terminal,106.6,144,5.2,45,45
+long mill cabinet,XA:6,terminal,111.8,144,5.2,45,45
+long mill cabinet,XA:7,terminal,117.0,144,5.2,45,45
+long mill cabinet,XA:8,terminal,122.2,144,5.2,45,45
+long mill cabinet,XA:9,terminal,127.4,144,5.2,45,45
+long mill cabinet,XA:10,terminal,132.6,144,5.2,45,45
+long mill cabinet,XA:11,terminal,137.8,144,5.2,45,45
+long mill cabinet,XA:12,terminal,143.0,144,5.2,45,45
+long mill cabinet,XA:13,terminal,148.2,144,5.2,45,45
+long mill cabinet,XA:14,terminal,153.4,144,5.2,45,45
+long mill cabinet,XA:15,terminal,158.6,144,5.2,45,45
+long mill cabinet,XA:16,terminal,163.8,144,5.2,45,45
+long mill cabinet,XA:17,terminal,169.0,144,5.2,45,45
+long mill cabinet,XA:18,terminal,174.2,144,5.2,45,45
+long mill cabinet,XA:19,terminal,179.4,144,5.2,45,45
+long mill cabinet,XA:20,terminal,184.6,144,5.2,45,45
+long mill cabinet,XA:21,terminal,189.8,144,5.2,45,45
+long mill cabinet,XA:22,terminal,195.0,144,5.2,45,45
+long mill cabinet,XA:23,terminal,200.2,144,5.2,45,45
+long mill cabinet,XA:24,terminal,205.4,144,5.2,45,45
+long mill cabinet,XA:25,terminal,210.6,144,5.2,45,45
+long mill cabinet,XA:26,terminal,215.8,144,5.2,45,45
+long mill cabinet,XA:27,terminal,221.0,144,5.2,45,45
+long mill cabinet,XA:28,terminal,226.2,144,5.2,45,45
+long mill cabinet,XA:29,terminal,231.4,144,5.2,45,45
+long mill cabinet,XA:30,terminal,236.6,144,5.2,45,45
+long mill cabinet,XA:31,terminal,241.8,144,5.2,45,45
+long mill cabinet,XA:32,terminal,247.0,144,5.2,45,45
+long mill cabinet,XA:33,terminal,252.2,144,5.2,45,45
+long mill cabinet,XA:34,terminal,257.4,144,5.2,45,45
+long mill cabinet,XA:35,terminal,262.6,144,5.2,45,45

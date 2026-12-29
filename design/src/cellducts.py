@@ -29,6 +29,48 @@ def read(cell):
     return Ducts(cell) if 'Back channel' in cell.box and 'Riser' in cell.box else None
 
 
+class Chains:
+    """The way of the cables in a machine that has its energy chains as parts, like the long mill: a motor on the bridge hangs on a cable that goes through the whole chain, wherever the bridge stands."""
+
+    def __init__(s, cell):
+        s.cell = cell
+        s.group = {p['name']: p['group'] for p in cell.parts}
+        s.on = {a['group']: a for a in cell.axes.values()}  # group -> the axis that carries it
+        s.long = {p['name'].split()[0]: float(p['material'].split()[2]) * 1000 for p in cell.parts if p['material'].startswith('cable chain')}  # fmt: skip
+
+    def carried(s, d, near):
+        """Group of a device, or of the part beside it."""
+        return next((s.group[n] for n in (d, near) if n in s.group), 'base')
+
+    def way(s, p, q, group):
+        """mm of cable from p, which stands still, to q on this group."""
+        axes = []
+        while group in s.on:
+            axes.insert(0, s.on[group])
+            group = s.on[group]['on']
+        mm = 0
+        for a in axes:
+            i = max(range(3), key=lambda k: abs(float(a['way'].split()[k])))
+            stroke = float(a['high']) - float(a['low'])
+            if a['axis'] not in s.long:  # a loop beside the slide
+                mm += stroke if a['kind'] == 'slide' else 0
+                continue
+            lo, hi = s.cell.box[a['axis'] + ' cable chain']
+            fixed = [(b + c) / 2 for b, c in zip(lo, hi)]
+            mm += apart(p, (*fixed[:2], lo[2])) + s.long[a['axis']]
+            p = [*fixed[:2], hi[2]]
+            p[i] = q[i]  # its other end moves with the slide
+        return mm + apart(p, q)
+
+    def bodies(s):
+        """The first own part of each group that hangs on a chain. Rails and screws in grease are no earth."""
+        return [next(p['name'] for p in s.cell.parts if p['group'] == s.on[g]['group'] and p['make'] in ('bar', 'mill') and float(p['kg']) > 10 and 'Foot' not in p['name']) for g in s.on if s.on[g]['axis'] in s.long]  # fmt: skip
+
+
+def chains(cell):
+    return Chains(cell) if any(p['material'].startswith('cable chain') for p in cell.parts) else None
+
+
 class Ducts:
     def __init__(s, cell):
         b = s.box = cell.box

@@ -23,7 +23,7 @@ PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}  # inputs and outputs of 
 BREAKER = {'supply 24 V 120 W': 'C10', 'supply 24 V 240 W': 'C10', 'supply 24 V 480 W': 'C10', 'supply 48 V 500 W': 'C10', 'supply 48 V 1000 W': 'C16', 'supply 48 V 1500 W': 'C16'}  # fmt: skip
 EFF = {24: 0.90, 48: 0.95}  # NDR and UHP, Mean Well data sheets, rounded down
 METAL = re.compile(
-    r'Housing (front|roof|left|right|back)|Suction (case|outlet)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
+    r'Housing (front|roof|left|right|back|sill)|Door rail|Suction (case|outlet)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
 )  # sheets that come off, and loose metal
 num = lambda x: float(x) if x not in ('', None) else 0.0
 # the input board is our own card, and its folder says which wire goes into which of its terminals
@@ -59,13 +59,14 @@ class Plan:
         s.port, s.computer = 'A20', set_.computer  # the port is the one for RS485
         if set_.host != set_.cabinet:  # they stand in the cabinet of another set
             s.port, s.computer = f'{set_.host} A20', f'{set_.host} {set_.computer}'
-            home |= {k: tuple(setting(set_.host, f'cabinet_{x}') for x in 'xyz') for k in (s.port, s.computer)}
+            home |= {k: set_.here([setting(set_.host, f'cabinet_{x}') for x in 'xyz']) for k in (s.port, s.computer)}
         s.W, s.fuses, s.circuits, s.comb, s.count = [], [], [], {}, C.Counter()
         s.dev = {d['name']: d for d in cell.devices}
         s.ducts = cellducts.read(cell) if hasattr(cell, 'box') else None
+        s.chains = cellducts.chains(cell) if hasattr(cell, 'box') else None
         s.cab = next((cell.at[n] for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.at), None)
-        s.cf = tuple(setting(set_.key, f'cabinet_{k}') for k in 'xyz')
-        s.pc = tuple(setting('*', f'power_{k}') for k in 'xyz')
+        s.cf = set_.here([setting(set_.key, f'cabinet_{k}') for k in 'xyz'])
+        s.pc = set_.here([setting('*', f'power_{k}') for k in 'xyz'])
 
     # places and lengths
     def place(s, d):
@@ -81,15 +82,28 @@ class Plan:
         return {s.big: s.cf, 'cabinet': s.cab, 'power cabinet': s.pc}.get(p, p)
 
     def length(s, a, b):
+        carried = s.carried(a, b)
         a, b = s.place(a), s.place(b)
         if a == b and isinstance(a, str):
             return 0.8 if a == s.big else 0.5  # over the ducts of one cabinet, usual value
         if a in (s.big, 'power cabinet'):
             a, b = b, a
+            carried = carried and (not carried[0], carried[1])
         far = b in (s.big, 'power cabinet')
         p, q = s.point(a), s.point(b)
-        way = (s.ducts.way(q, p, far) if s.ducts else cellducts.apart(p, q)) / 1000
+        if carried:
+            way = s.chains.way(*((q, p) if carried[0] else (p, q)), carried[1]) / 1000
+        else:
+            way = (s.ducts.way(q, p, far) if s.ducts else cellducts.apart(p, q)) / 1000
         return round(way * 1.1 + (1.5 if far else 0.6), 1)
+
+    def carried(s, a, b):
+        """(the first of the two ends is the one that moves, its group) or None."""
+        if not s.chains:
+            return None
+        g = [s.chains.carried(d, s.dev[d]['near'] if d in s.dev else '') for d in (a, b)]
+        moves = [k != 'base' for k in g]
+        return None if moves[0] == moves[1] else (moves[0], g[0] if moves[0] else g[1])
 
     def w(s, a, b, colour, use, mm2=0.5, volts=24, amps=0.0, cable='', safety='no'):
         """a, b: (device, terminal). A cable gets the name of its device unless one is given."""
@@ -459,7 +473,15 @@ def signals(p):
                 p.w(p.tooth('XB', where), (n, on_board('bus', 'B')), colour, what, 0.25, 5)
             p.w(last, to, colour, what, 0.25, 5, cable='W bus')
         if t == 'CAN':
-            p.w(('PC4', f'USB {p.no}'), (n, 'USB'), 'cable', 'CAN adapter', 'cable', 5, cable='W USB CAN')
+            p.w(
+                (p.computer, f'USB {p.no if p.team.line else p.team.lan(p.cell.name)}'),
+                (n, 'USB'),
+                'cable',
+                'CAN adapter',
+                'cable',
+                5,
+                cable='W USB CAN',
+            )
     for d in D:
         for m, typ, k, kind, text in use.get(d['name'], ()):
             wire_signal(p, d, m, typ, k, kind, text)
@@ -714,7 +736,7 @@ def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
     heaters(p)
     extras(p)
     for a, i, b, j, cable, mm2, use in safety:
-        n = {f'{cell.name} Stop button': 'Stop button'}
+        n = {f'{cell.name} {d}': d for d in p.dev if d.startswith('Stop button')}
         a, b = n.get(a, a), n.get(b, b)
         col = DZ if 'X0C' in (a, b) else DC
         p.w((a, i), (b, j), col, use, mm2, 24, 0.25 * mm2, cable=cable, safety='yes')
@@ -724,6 +746,9 @@ def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
         if METAL.fullmatch(n):
             p.home[n] = cell.at[n]
             p.earth(n, 'spring' if n == 'Drawer front' else 'lug', 6)
+    for n in p.chains.bodies() if p.chains else ():
+        p.home[n] = cell.at[n]
+        p.earth(n, 'lug', 6)
     p.w(('PE', 'main'), ('PEC', f'main {no}'), PE, 'earth of the cell', 10, 0, cable='WPE cell')
     network(p)
     return p

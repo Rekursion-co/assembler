@@ -110,10 +110,10 @@ def shared_wires(R, cells, at, setting, devices, needs, low, set_):
     """Feed of the cabinet, supply G0, stop buttons and the signals of the line."""
     big, g0_a = set_.cabinet, G0_A[set_.supply]
     dev = [dict(d, kind='other', driven_by='', signal='', part='', near='') for d in devices]
-    home = {f'{c} Stop button': at[c]['Stop button'] for c in cells} | {d['name']: big for d in devices if d['name'] != 'power FC'}  # fmt: skip
+    home = {f'{c} {n}': at[c][n] for c in cells for n in at[c] if n.startswith('Stop button')} | {d['name']: big for d in devices if d['name'] != 'power FC'}  # fmt: skip
     home |= {'power FC': 'power cabinet', 'F0': big, 'PEC': big}
     p = cellcircuit.Plan(
-        Stub(big, dev, tuple(setting(set_.key, f'cabinet_{k}') for k in 'xyz')), 0, home, setting, set_
+        Stub(big, dev, set_.here([setting(set_.key, f'cabinet_{k}') for k in 'xyz'])), 0, home, setting, set_
     )
     BK, BL, PE, DC, DZ = cellcircuit.BK, cellcircuit.BL, cellcircuit.PE, cellcircuit.DC, cellcircuit.DZ
     top = max(needs)
@@ -123,7 +123,7 @@ def shared_wires(R, cells, at, setting, devices, needs, low, set_):
             p.w(('power FC', str(2 * i)), ('XP', x), BL if x == 'N' else BK, f'feed of the {big}, cable 5 x 6 mm2', 6, 230, top, cable='W FC')  # fmt: skip
         p.w(('power PE', 'cells'), ('PEC', 'main'), PE, f'feed of the {big}, cable 5 x 6 mm2', 6, 0, cable='W FC')
     else:
-        p.home['mains plug'] = tuple(setting(set_.key, f'plug_{k}') for k in 'xyz')
+        p.home['mains plug'] = set_.here([setting(set_.key, f'plug_{k}') for k in 'xyz'])
         for i, x in ((1, 'L'), (3, 'N')):
             colour = BL if x == 'N' else BK
             p.w(('mains plug', x), ('Mains switch', str(i)), colour, f'feed of the {big} from a socket of its own', 2.5, 230, top, cable='W feed')  # fmt: skip
@@ -296,6 +296,10 @@ def build_all(set_=cellsets.CELLS):
     prices = {r['item']: r for r in celldevices.rd('inputs/cell_prices.csv')}
     cells = {c: celldevices.build(c) for c in set_.cells}
     at, shelves = cellcabinet.arrange(cells, {c: S[c, 'front'] for c in cells}, set_)
+    for places in at.values():
+        for n, p in places.items():
+            if p == 'host':
+                places[n] = set_.here([setting(set_.host, f'cabinet_{k}') for k in 'xyz'])
     R = cellsafe.design(cells, setting, set_)
     plans = []
     for n, (c, cell) in zip(set_.numbers, cells.items()):
