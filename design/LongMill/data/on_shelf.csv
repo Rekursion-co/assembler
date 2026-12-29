@@ -6,13 +6,15 @@ X cable chain,-20.0,1977.5,0.5
 X drive block,-509.5,1867.0,0.3727
 X motor plate,-536.0,1849.0,0.0933
 X motor,-568.5,1844.0,1.2
-X coupling,-518.0,1844.0,0.05
+X coupling,-520.5,1844.0,0.05
 X screw,-42.5,1844.0,1.4475
 X bearing,-499.5,1844.0,0.021
 X bearing 2,-491.5,1844.0,0.021
+X nut ring,-505.5,1844.0,0.006
 X bearing cover,-484.8,1845.2,0.0149
 X end block,429.0,1845.5,0.0605
 X end bearing,429.0,1844.0,0.02
+X end ring,433.5,1844.0,0.0005
 X block 3,-55.0,1847.7,0.3
 X block 4,55.0,1847.7,0.3
 X carriage top,0.0,1877.5,0.3286
@@ -26,23 +28,29 @@ Z block 2,-34.0,1793.8,0.18
 Z block 3,34.0,1793.8,0.18
 Z block 4,34.0,1793.8,0.18
 Z screw,0.0,1796.0,0.2
-Z bearing housing,0.0,1796.2,0.0535
+Z bearing housing,0.0,1796.2,0.0523
 Z bearing,0.0,1796.0,0.019
+Z bearing ring,0.0,1796.0,0.002
+Z sleeve,0.0,1796.0,0.0012
+Z sleeve 2,0.0,1796.0,0.0023
+Z nut ring,0.0,1796.0,0.004
 Z nut bracket,0.0,1795.5,0.037
 Z nut,0.0,1796.0,0.13
 Z motor,0.0,1870.0,0.55
 Z pulley,0.0,1796.0,0.02
 Z pulley 2,0.0,1870.0,0.02
 Z belt,0.0,1833.0,0.01
-Spindle,0.0,1712.0,3.0405
+Spindle,0.0,1712.0,3.0625
 Spindle nut,0.0,1712.0,0.078
-Spindle shaft,0.0,1712.0,0.6581
+Spindle shaft,0.0,1712.0,0.6621
 Spindle bearing,0.0,1712.0,0.14
 Spindle bearing 2,0.0,1712.0,0.14
 Spindle bearing 3,0.0,1712.0,0.14
-Spindle spacer inner,0.0,1712.0,0.0378
-Spindle spacer outer,0.0,1712.0,0.0624
+Spindle spacer inner,0.0,1712.0,0.0245
+Spindle spacer outer,0.0,1712.0,0.0404
 Spindle spacer front,0.0,1712.0,0.0018
+Spindle spacer front inner,0.0,1712.0,0.0011
+Spindle shaft nut,0.0,1712.0,0.0399
 Water sleeve,0.0,1712.0,0.1631
 Spindle motor,0.0,1712.0,0.96
 Spindle magnets,0.0,1712.0,0.0754
@@ -50,6 +58,7 @@ Spindle back plate,0.0,1712.0,0.6189
 Spindle tube,0.0,1712.0,0.1082
 Spindle rear bearing,0.0,1712.0,0.03
 Spindle rear bearing 2,0.0,1712.0,0.03
+Spindle spring ring,0.0,1712.0,0.0015
 Spindle sensor,0.0,1698.2,0.0006
 Disc springs,0.0,1712.0,0.13
 Drawbar,0.0,1712.0,0.0914

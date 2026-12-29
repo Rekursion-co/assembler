@@ -20,10 +20,6 @@ wave spring 32,1,3.39,cell,"similar: the price of Huyett WW3M-0035 for 35 mm. Th
 "foam rubber 3 mm, 200 x 300",1,3,cell,"guess: under pump head and radiator. No price seen, assumption"
 nut M10,9,0.08,cell,"guess: ISO 4032. No price seen, assumption"
 washer M6,2,0.03,cell,"guess: ISO 7089. No price seen, assumption"
-spindle nut M50 x 1.5,1,20,cell,"similar: SKF KM 10 at AUD 27.94 without tax, read in a search result, with its locking washer MB 10. https://au.rs-online.com/web/p/bearing-accessories/2372195 seen 28 December 2026"
-nut M20 x 1,1,4.02,cell,similar: as the shaft nut M20 in inputs/prices.csv
-nut M12 x 1 with a locking ring,1,1.2,cell,"guess: end of the ball screw 1610. No price seen, assumption"
-nut M10 x 1 with a locking ring,1,1,cell,"guess: end of the ball screw 1204. No price seen, assumption"
 "coolant concentrate, 1 l",1,18,cell,"guess: synthetic, 4 % in water: 0.32 l for one filling. No price seen, assumption"
 spring of the tail centre,1,0.5,cell,"guess: 60 N pressed by 6 mm, on a shank of 12 mm. No price seen, assumption"
 bearing 688 pair of the tail idler,1,0.6,cell,similar: the price of the bearing 688 pair in inputs/prices.csv

@@ -63,8 +63,8 @@ def wheel(c, car, x, s, turned):
     w = c.add('Wheel', g, r, 'turn', HARD, note='turned and ground on the lathe cell from bar 20 mm')
     for z in (ZW - 3.9, ZW + 1.3):
         b = c.buy('Wheel bearing', g, rod('z', x, y, 5, z, z + 3, 3), 'bearing MR106')
-        c.hold(b, m, 'pushed on')
-        c.hold(w, b, 'pressed on')
+        c.hold(b, m, 'pushed on with retaining compound')  # nothing else keeps it from sliding up the stud
+        c.hold(w, b, 'pressed on with retaining compound')
     t = c.add('Spacer', g, rod('z', x, y, 4, ZW - 0.9, ZW + 1.3, 3), 'turn', HARD, note='between the inner rings')
     c.hold(t, m, 'pushed on')
     if turned:
@@ -96,7 +96,7 @@ def build(nominal=LONG):
     for x in (8, 37):
         for y in (-23, 23):
             c.screw('M5', 20, (x, y, 0), (0, 0, 1), [base, b], sink=5)
-    sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 3), rod('x', 0, ZS, 4, x1 + 3, x1 + 16)],
+    sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 6), rod('x', 0, ZS, 4, x1 + 6, x1 + 16)],
                'grind', HARD, note='hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell')  # fmt: skip
     for x in (34, 39):
         p = c.buy('Screw bearing', g, rod('x', 0, ZS, 8, x, x + 5, 4), 'bearing 688')
@@ -121,6 +121,9 @@ def build(nominal=LONG):
         c.screw('M5', 20, (x1 + 9, y, 0), (0, 0, 1), [base, e], sink=5)
     p = c.buy('End bearing', g, rod('x', 0, ZS, 8, x1 + 6, x1 + 11, 4), 'bearing 688')
     c.hold(p, e, 'pressed in')
+    c.hold(sc, p, 'between shoulder and ring')
+    q = c.buy('End ring', g, rod('x', 0, ZS, 6, x1 + 11, x1 + 11.8, 4), 'retaining ring 8')
+    c.hold(q, sc, 'snapped into its groove')
     # carriage
     g, m = 'carriage', FIRST + CAR / 2
     # Bored from the end at the motor, because nothing reaches a chamber that is closed at both ends

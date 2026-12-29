@@ -61,6 +61,10 @@ M4,45,4645.0,625.0,1630.0,-1 0 0,5,Head plate front + Head side 2
 M4,40,4500.0,625.0,1630.0,1 0 0,2,Head plate rear + Head side 2
 M4,45,4645.0,625.0,1700.0,-1 0 0,5,Head plate front + Head side 2
 M4,40,4500.0,625.0,1700.0,1 0 0,2,Head plate rear + Head side 2
+M4,12,4604.0,591.82,1691.82,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,528.18,1691.82,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,528.18,1628.18,1 0 0,3,Head cover + Head plate front
+M4,12,4604.0,591.82,1628.18,1 0 0,3,Head cover + Head plate front
 M4,12,4500.0,544.4,1743.8,1 0 0,1,Head plate rear + Work motor
 M4,12,4500.0,544.4,1775.0,1 0 0,1,Head plate rear + Work motor
 M4,12,4500.0,575.6,1743.8,1 0 0,1,Head plate rear + Work motor
@@ -145,8 +149,12 @@ M3,10,4985.5,117.0,1584.5,0 -1 0,2.2,X motor plate + X motor
 M3,10,4985.5,117.0,1615.5,0 -1 0,2.2,X motor plate + X motor
 M4,12,4952.0,112.2,1566.0,0 0 1,1,Carriage + X motor plate
 M4,12,4988.0,112.2,1566.0,0 0 1,1,Carriage + X motor plate
-M4,25,4953.0,154.0,1566.0,0 0 1,2,Carriage + X bearing housing
-M4,25,4987.0,154.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M4,25,4953.0,152.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M4,25,4987.0,152.0,1566.0,0 0 1,2,Carriage + X bearing housing
+M3,10,4958.5,163.5,1592.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4958.5,163.5,1607.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4981.5,163.5,1592.5,0 -1 0,3,X bearing cover + X bearing housing
+M3,10,4981.5,163.5,1607.5,0 -1 0,3,X bearing cover + X bearing housing
 M5,35,4954.0,294.0,1588.0,0 0 1,5,X nut housing + Cross slide
 M5,35,4954.0,304.5,1588.0,0 0 1,5,X nut housing + Cross slide
 M5,35,4986.0,294.0,1588.0,0 0 1,5,X nut housing + Cross slide
@@ -175,6 +183,12 @@ M6,30,5124.0,388.0,1641.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,30,5124.0,388.0,1690.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,50,5124.0,521.0,1618.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
 M6,50,5124.0,521.0,1701.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
+M3,12,5024.0,502.517,1673.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,480.0,1686.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,457.483,1673.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,457.483,1647.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,480.0,1634.0,1 0 0,3,Spindle front lid + Grinding spindle
+M3,12,5024.0,502.517,1647.0,1 0 0,3,Spindle front lid + Grinding spindle
 M4,20,5116.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
 M4,20,5131.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
 M4,16,5045.0,422.0,1650.0,1 0 0,6,Small wheel switch + Spindle clamp

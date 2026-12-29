@@ -89,7 +89,9 @@ def family(cell, fix):
     """Made parts in groups of equal ones: same shape, same holes, same fits, standing the same way."""
     G = C.OrderedDict()
     for p in cell.parts:
-        if p.bought and not p.pieces:  # a bought part gets a sheet only where the workshop buys it as well
+        if (
+            p.bought and not p.pieces and not p.drawn
+        ):  # a bought part gets a sheet only where the workshop buys it as well, or a maker works to it
             continue
         p.solid = local(p)
         fit = sorted((h.kind, h.k, h.fit, *(round(float(v), 2) for v in h.c - p.lo)) for h in p.bores + p.pins)
@@ -353,7 +355,11 @@ def describe(cell, Q, F, fix):
         'turn': ', turned',
         'sheet': f', sheet {N(unfold(p).t)} mm' if p.make == 'sheet' else '',
         'cast': ', cast',
-        'buy': ', bought: this sheet says what to look for when it comes',
+        'buy': (
+            ', bought: this sheet goes with the order'
+            if p.drawn
+            else ', bought: this sheet says what to look for when it comes'
+        ),
     }.get(p.make, '')
     return dict(
         key=f'{cell.name} {p.no:03d} {p.name}',
@@ -864,6 +870,7 @@ def readme(cell, G, T, pages, page):
     made = sum(q['pieces'] for q in T['cut_list.csv'])
     drawn = sum(len(Q) for Q in G)
     buy = sum(float(r['buy_kg']) for r in T['cut_list.csv'])
+    ends = sum(p.drawn for Q in G for p in Q)
     no = [r for r in T['sequence.csv'] if r['key_reaches'] not in ('', 'yes')]
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
@@ -885,7 +892,7 @@ def readme(cell, G, T, pages, page):
         '|---:|---|---|',
         f'| 1 | [open_points.csv](open_points.csv) | {len(T["open_points.csv"])} places that do not work yet or need a decision, each with a proposal |',
         f'| 2 | [cut_list.csv](cut_list.csv) | Raw stock for {made} made parts, {buy:,.0f} kg to buy, and who makes them |',
-        f'| 3 | [drawings.pdf](drawings.pdf) | {len(G)} sheets for {drawn} parts, equal parts share one ({pages} pages) |',
+        f'| 3 | [drawings.pdf](drawings.pdf) | {len(G)} sheets for {drawn} parts, equal parts share one ({pages} pages){f". {ends} of them are bought screws with ends of our own: send the page with the order" if ends else ""} |',
         f'| 4 | [holes.csv](holes.csv) | The {sum(r["who"] == "make" for r in T["holes.csv"]):,} holes and bores to make, and {sum(r["who"] != "make" for r in T["holes.csv"]):,} that the bought parts must have |',
         *(
             [

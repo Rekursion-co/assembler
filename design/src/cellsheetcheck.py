@@ -284,6 +284,9 @@ class Tables:
         s.walls = [[float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')] for r in T['around']]
         s.facts = table(H / 'inputs/cell_bought.csv')
         s.made = [p for p in s.items if p.make != 'buy']
+        s.drawn = [
+            p for p in s.items if p.make == 'buy' and 'to our drawing' in p.note
+        ]  # the maker works to a sheet of ours
         s.holes = C.defaultdict(list)
         [s.follow(b) for b in s.bolts]
         for p in s.items:
@@ -713,8 +716,8 @@ def all_sheets(t, S):
 
 def whole(t, S):
     n = C.Counter(q.name for s in S for q in getattr(s, 'group', ()) if q)
-    return [f'{p.name}: on {n[p.name]} sheets' for p in t.made if n[p.name] != 1] + [
-        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy' and not t.order
+    return [f'{p.name}: on {n[p.name]} sheets' for p in t.made + t.drawn if n[p.name] != 1] + [
+        f'{q}: a bought part has a sheet' for q in n if t.by[q].make == 'buy' and not t.order and t.by[q] not in t.drawn
     ]
 
 
@@ -846,7 +849,10 @@ for _r in table(H / 'inputs/cell_makers.csv'):
 
 
 def seat(t, p):
-    """Bought bearing of a fast spindle, hybrid or of a class such as P5, that has metal of this part all round, inside or at one end."""
+    """Bought bearing of a fast spindle, hybrid or of a class such as P5, that has metal of this part all round, inside or at one end.
+    Only steel is ground. Soft metal would load the wheel, it is turned in one clamping."""
+    if not re.match('C45|S275', p.material):
+        return ''
     for b in t.items:
         if b.make != 'buy' or not re.match(r'bearing \d+ (hybrid|P\d)', b.material):
             continue
@@ -1656,7 +1662,7 @@ def fixings(t, F, S, world):
                 say(f'the sheet of {p.name} does not name it')
     for r in table(H / 'inputs/cell_sizes.csv'):
         if r['cell'] == t.name:
-            P = [p for p in (t.items if t.order else t.made) if fnmatch.fnmatchcase(p.name, r['part'])]
+            P = [p for p in (t.items if t.order else t.made + t.drawn) if fnmatch.fnmatchcase(p.name, r['part'])]
             if (
                 not P
                 or r['words']
@@ -1674,7 +1680,7 @@ def readme(t, F, S):
     bad = []
     x = F['README.md']
     W = C.Counter(r['weight'] for r in F['open_points.csv'])
-    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.items if t.order else t.made)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
+    want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.items if t.order else t.made + t.drawn)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
     bad += [f'README.md does not say "{w}"' for w in want if w not in x]
     bad += [
         f'README.md: {f} is not linked'

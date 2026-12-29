@@ -147,6 +147,7 @@ class Part:
         s.add, s.cut, s.bought = [], [], r['make'] == 'buy'
         s.holes, s.bores, s.pins, s.pockets, s.seats, s.leans = [], [], [], [], [], []
         s.patterns, s.details, s.pieces = [], [], None  # pieces: how many the workshop makes, if not one of each
+        s.drawn = s.bought and 'to our drawing' in s.note  # the maker needs a sheet
         s.grade = s.stock = ''  # better words for what it is made from
 
     def close(s):
