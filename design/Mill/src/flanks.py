@@ -2,7 +2,7 @@
 
 python design/Mill/src/flanks.py [DESIGN]. DESIGN is a design folder that holds the milling programs, which are held back
 (finding F04), so they may lie elsewhere. The table keeps no moves, only heights in mm above the underside of the blank:
-thicker: by how much the block must be thicker than work.csv says, from the notes of design/Outlines/index.csv
+thicker: 0, because work.csv and the programs of this cell name the blank as it stands on the pallet. The long mill takes it from the notes of design/Outlines/index.csv
 long, short: the lowest tool that reaches past the two long sides and past the two short ones. 99: none does
 """
 
@@ -70,27 +70,27 @@ def of_holes(text, size):
 
 
 def main(design):
-    notes = {r['key']: r['note'] for r in work.table(work.DESIGN / 'Outlines/index.csv')}
     rows, unread = [], []
     for r in work.table(work.HOME / 'data/work.csv'):
         if r['hand'] == 'too big' or float(r['seconds']) == 0:
             continue
-        name, size = r['program'], [float(r[k]) for k in 'xyz']
+        name, size, face = r['program'], [float(r[k]) for k in 'xyz'], float(r['face'])
         outline = r['kind'] == 'outline'
         file = design / ('Mill/proof/' + name.split('/')[-1] if outline else name)
-        more = thicker(name, notes.get(r['part'], '')) if outline else 0
         low = None
         if file.exists():
             text = file.read_text(encoding='ascii', errors='replace')
-            low = of_outline(text, size) if outline else of_holes(text, size)
-        if low and min(low) + more < -8:
+            low = of_outline(text, size) if outline else of_holes(text, [*size[:2], size[2] - face])
+        if low and face:
+            low = [min(v, size[2] - face) for v in low]  # the cutter that takes the rest off runs over all sides
+        if low and min(low) < -8:
             low = None  # a program of another issue of the part
         if low is None:
             unread.append(name)
         else:
-            low = [f'{math.floor(min(99.0, v + more) * 10) / 10:g}' for v in low]
+            low = [f'{math.floor(min(99.0, v) * 10) / 10:g}' for v in low]
         wide = size[0] >= size[1]  # then the tools that pass over y come past the long sides
-        rows.append(dict(program=name, thicker=more, long=low[wide] if low else '', short=low[not wide] if low else ''))
+        rows.append(dict(program=name, thicker=0, long=low[wide] if low else '', short=low[not wide] if low else ''))
     with open(work.HOME / 'data/flanks.csv', 'w', encoding='utf8', newline='') as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
         w.writeheader()

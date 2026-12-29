@@ -228,6 +228,25 @@ def compare(old_text, new_text, metal, high, hand):
     return dict(over_mm=round(over, 3), left_mm=round(left, 3), open=len(open_), played_s=round(seconds), faults='; '.join(dict.fromkeys(bad))[:200])  # fmt: skip
 
 
+def faced(text, metal, high):
+    """A program that takes metal off the whole face first: (the holes, counted from the new face, faults, seconds of the first part). high: of the raw blank."""
+    m = re.search(r'FACE ([\d.]+)', text)
+    if not m:
+        return text, [], 0.0
+    import outlineproof
+
+    n, parts = float(m[1]), re.split(r'^(?=\(T\d+ )', text, flags=re.M)
+    k = next((i for i, q in enumerate(parts[1:], 1) if re.search(r'^G98|^G3 ', q, re.M)), len(parts))
+    B = outlineproof.Block(''.join(parts[:k]), 0.25, metal)
+    bad = list(B.faults)
+    if abs(B.size[2] - high) > 0.06:
+        bad.append(f'the blank is {B.size[2]:g} mm high, and work.csv has {high:g}')
+    if B.deep.min() < n - 0.02 or B.deep.max() > n + 0.02:
+        bad.append(f'the face is {B.deep.min():.2f} to {B.deep.max():.2f} mm lower and not {n:g}')
+    up = lambda q: f'{q[1]}{float(q[2]) + n:.4f}'  # noqa: E731
+    return parts[0] + re.sub(r'([ZR])(-?[\d.]+)', up, ''.join(parts[k:])), bad, B.seconds
+
+
 def name_of(program):
     return program.split('/', 1)[1].replace('/', '_')
 
@@ -240,7 +259,9 @@ def one(r, change=None):
     old = (DESIGN / r['program']).read_text(encoding='ascii', errors='replace')
     new = (HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii')
     hand = int(r['hand'].split(' ')[0]) if r['hand'][:1].isdigit() else 0
-    got = compare(old, change(new) if change else new, r['metal'], float(r['z']), hand)
+    new, bad, first = faced(change(new) if change else new, r['metal'], float(r['z']))
+    got = compare(old, new, r['metal'], float(r['z']) - float(r['face']), hand)
+    got |= dict(faults='; '.join(q for q in (*bad, got['faults']) if q)[:200], played_s=round(got['played_s'] + first))
     return dict(program=r['program'], holes=r['holes'], by_hand=hand, plan_s=r['seconds']) | got
 
 
@@ -274,9 +295,10 @@ PLANTED = {
     'a thread with the wrong pitch': swap(r'THREAD (\S+) T(\d)', lambda m: {'3': 'THREAD 3.1 T4', '4': 'THREAD 2.4 T3'}.get(m[2], 'THREAD 1.9 T2')),
     'no drill before the thread': swap(r'^\(T\d+ DRILL[\s\S]*?M5\n(?=\(T\d+ THREAD)', ''),
     'a counterbore without its last ring': swap(r'^(G3 X[\d.]+ Y[\d.]+ I-)([\d.]+)( J0\. F)', lambda m: m[1] + f'{float(m[2]) + 0.2:.3f}' + m[3]),
-    'a fast move just over the blank': swap(r'^G0 Z10\.$', 'G0 Z0.5', 0),
+    'a fast move just over the blank': swap(r'^G0 Z10\.$(?=\nG80\nG0 X)', 'G0 Z0.5', 0),
     'a hole by hand that nobody named': swap(r'^\(BY HAND .*\n', ''),
     'a spindle that stands': swap(r'^S\d+ M3', 'S0 M3'),
+    'a face that is not cut down': swap(r'^(\(FACE )(\d+)', lambda m: m[1] + str(int(m[2]) + 1)),
     'a drill that is too short': swap(r'DRILL (\S+) (D\S+)', 'DRILL 2.05 D2'),
 }  # fmt: skip
 

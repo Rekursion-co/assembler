@@ -1,6 +1,6 @@
 """Turns the milling programs of the line into programs for the mill cell and times them. Writes data/work.csv.
 
-python design/Mill/src/work.py. Takes six minutes. The programs go to proof/, where `verify mill proof` plays all of them.
+python design/Mill/src/work.py [--sides | NAME ...]. Takes six minutes, or only makes the programs anew that data/sides.csv changes, or these. The programs go to proof/, where `verify mill proof` plays all of them.
 They stay on this computer: they are held back until a machinist has reviewed them (finding F04). Needs data/depths.csv (verify mill stiff) and the programs
 of design/Outlines and design/Programs (*.nc, made by outlines.py and programs.py, see design/README.md).
 
@@ -11,6 +11,8 @@ The programs of the line are written for a big, stiff mill with cutters up to 25
    Where it is faster, a high-feed cutter takes the metal in thin layers and leaves 0.3 mm on the walls for an end mill.
 4. The old program and the new plan are both cut on a grid. The new one must not take more, and what it leaves is written down.
 5. Every step gets the feed at which spindle and cutter stay inside their limits, and its time.
+6. data/sides.csv says in which order the sides of a part come. A second side leaves out what the first one has cut through. A block that was thicker for its clamps
+   loses the rest first, in the program of the next side or in one of its own (_f_ in its name). BLOCK is always the blank as it stands on the pallet.
 Holes are drilled, milled in a spiral or threaded with cutters of the cell. The torque of the spindle decides which.
 Their programs go to drilling/. drillproof.py plays them and compares every hole with the program of the line.
 """
@@ -52,6 +54,7 @@ RESERVE = 0.7  # of the depth at which chatter begins, as in verify/src/models/c
 WIDEST = 0.9  # the same for the widest hundredth of a track
 SKIN = 0.3  # mm that a high-feed cutter leaves on the walls
 PLUNGE = 10.0  # mm/s straight down
+DONE = 'done from the other side'
 
 
 def generator():
@@ -314,13 +317,39 @@ def hop(way):
     return way / v + v / a if way > v * v / a else 2 * math.sqrt(way / a)
 
 
-def plan(tools, block, metal, title):
-    """The same shape with the cutters of the cell: [(cutter, z0, z1, passes, lanes, seconds)] in the order of work, and the depth map. Nothing if no cutter reaches it."""
+def facing(block, high, metal):
+    """Takes `high` mm off the whole upper face, to and fro along the longer side: steps as plan() gives them, counted from the raw face."""
+    X, Y = block[:2]
+    along = X >= Y
+    a, b = (X, Y) if along else (Y, X)
+    best = None
+    for c in [c for c in CUTTERS if c['kind'] in ('mill', 'feed') and c['dia'] == 10 and c['reach'] < 30]:
+        d = c['dia']
+        inside = min(0.35 * d, b / 2)  # the first and the last lane, so that the cutter stands over the edge a little
+        n = max(1, math.ceil((b - 2 * inside) / (0.7 * d) - 1e-6) + 1) if b > 2 * inside + 0.01 else 1
+        at = [inside + (b - 2 * inside) * i / max(1, n - 1) for i in range(n)] if n > 1 else [b / 2]
+        way = [(-d / 2 - 1, at[0])]
+        for i, v in enumerate(at):
+            way += [(0.0 if i % 2 else a, v)]
+            if i + 1 < n:
+                way += [(0.0 if i % 2 else a, at[i + 1])]
+        way = [p if along else (p[1], p[0]) for p in way]
+        h, GX, GY = grid(block)
+        lanes = [(True, way, lane(np.ones((len(GX), len(GY)), bool), GX, GY, h, way, d))]
+        steps = [(c_, 0.0, high, n_, l_, s_) for c_, _, _, n_, s_, l_ in jobs_of(c, metal, 0.0, high, lanes)]
+        if best is None or sum(q[5] for q in steps) < sum(q[5] for q in best):
+            best = steps
+    return best
+
+
+def plan(shape, block, metal, title):
+    """The same shape with the cutters of the cell: [(cutter, z0, z1, passes, lanes, seconds)] in the order of work, and the depth map. Nothing if no cutter reaches it.
+    shape: what layers() gives."""
     import shapely
     import shapely.geometry as G
 
     O = generator()
-    keep, ends, stock = layers(tools, block)
+    keep, ends, stock = shape
     made = O.outline(keep, ends, stock, block[2], 1, metal == 'steel', title, lambda *_: 1)
     if not made:
         return None
@@ -438,19 +467,28 @@ def plan(tools, block, metal, title):
     return out, deep
 
 
-def program(steps, block, metal, title):
-    """The plan as a program that the cell can run."""
+def program(steps, block, metal, title, notes=()):
+    """The plan as a program that the cell can run. notes: more lines for the head."""
     f = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.') if v % 1 else f'{v:.0f}.'
     t = [
         f'({title.upper()[:60]})',
         f'(OUTLINE, BLOCK {block[0]:g} X {block[1]:g} X {block[2]:g})',
+        *notes,
         'G17 G21 G40 G49 G80 G90',
     ]
-    no = {}
+    return '\n'.join([*t, *cuts(steps, metal), 'M9', 'G0 Z50. M5', 'G91 G28 Z0', 'M30', ''])
+
+
+def cuts(steps, metal):
+    """The lines of these steps, each cutter with its call."""
+    f = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.') if v % 1 else f'{v:.0f}.'
+    t, no, now = [], {}, ''
     for c, z0, z1, n, lanes, _ in steps:
         rpm, feed, _ = limits(c, metal)
-        if c['id'] not in no:
-            no[c['id']] = len(no) + 1
+        if c['id'] != now:
+            now = c['id']
+            no.setdefault(now, len(no) + 1)
+            t += ['M9', 'G0 Z50. M5'] * bool(t)
             t += [
                 f'(T{no[c["id"]]} {"FEED" if c["kind"] == "feed" else "MILL"} {c["dia"]:g} {c["id"]})',
                 f'T{no[c["id"]]} M6',
@@ -482,7 +520,7 @@ def program(steps, block, metal, title):
                             break
                 t += [f'G1 X{f(x)} Y{f(y)}' + (f' F{F:.0f}' if not j else '') for j, (x, y) in enumerate(q[1:])]
         t += ['G0 Z5.']
-    return '\n'.join([*t, 'M9', 'G0 Z50. M5', 'G91 G28 Z0', 'M30', ''])
+    return t
 
 
 def run(chain):
@@ -708,16 +746,20 @@ def in_order(steps):
     return [steps[i] for i in out]
 
 
-def drill_program(steps, hand, block, title):
-    """The holes as a program that the cell can run. Sizes of reamer and boring head stand at the tool: a person sets them before."""
+def drill_program(steps, hand, block, title, first=(), face=0.0):
+    """The holes as a program that the cell can run. Sizes of reamer and boring head stand at the tool: a person sets them before.
+    first: lines that take `face` mm off before anything else. All depths count from the raw face then."""
     f = lambda v: f'{v + 0.0:.3f}'.rstrip('0').rstrip('.') if abs(v - round(v)) > 5e-4 else f'{round(v)}.'
     t = [
         f'({title.upper()[:60]})',
         f'(HOLES, BLOCK {block[0]:g} X {block[1]:g} X {block[2]:g})',
         'G17 G21 G40 G49 G80 G90 G94',
     ]
+    if first:
+        t.insert(2, f'(FACE {face:g})')
     t += [f'(BY HAND X{f(x)} Y{f(y)} {why.upper()})' for why, x, y in hand]
-    no, now = {}, None
+    t += first
+    no, now = {'face': 1} if first else {}, first or None
     for q in in_order(steps):
         c = next(c for c in CUTTERS if c['id'] == q['cutter'])
         size = q['d'] if q['cutter'] in 'RB' else c['dia']
@@ -727,10 +769,11 @@ def drill_program(steps, hand, block, title):
             t += ['G80', 'M9', 'G0 Z50. M5'] if now else []
             t += [f'(T{no[key]} {c["kind"].upper()} {size:g} {c["id"]})', f'T{no[key]} M6', f'S{q["rpm"]:.0f} M3', f'G0 G54 X{f(q["x"])} Y{f(q["y"])}', f'G43 H{no[key]} Z10. M8']  # fmt: skip
             now = key
-        x, y, up, low = q['x'], q['y'], 2.0 - q['start'], q['low']
+        x, y, start, low = q['x'], q['y'], q['start'] + face, q['low'] + face
+        up = 2.0 - start
         at = f'X{f(x)} Y{f(y)}'
         if q['way'] == 'drill':
-            peck = low - q['start'] > 3 * q['dia']
+            peck = low - start > 3 * q['dia']
             t.append(f'G98 G8{3 if peck else 1} {at} Z{f(-low)} R{f(up)}' + (f' Q{f(2 * q["dia"])}' if peck else '') + f' F{q["feed"]:.0f}')  # fmt: skip
         elif q['way'] == 'point':
             t.append(f'G98 G82 {at} Z{f(-low)} R{f(up)} P200 F{q["feed"]:.0f}')
@@ -740,16 +783,16 @@ def drill_program(steps, hand, block, title):
             r, pitch = (q['d'] - q['dia']) / 2, PITCH[q['d']]
             t += ['G80', f'G0 {at}', f'G0 Z{f(up)}', f'G0 Z{f(-low)}', f'G1 X{f(x + r)} F{q["feed"] / 2:.0f}']
             z = low
-            while z > q['start'] - pitch:
+            while z > start - pitch:
                 z -= pitch
                 t.append(f'G3 X{f(x + r)} Y{f(y)} I{f(-r)} J0. Z{f(-z)} F{q["feed"]:.0f}')
             t += [f'G1 X{f(x)}', 'G0 Z10.']
         else:
             t += ['G80', f'G0 {at}', f'G0 Z{f(up)}']
             for r, step, feed in q['rings']:
-                n = max(1, math.ceil((low - q['start']) / step))
-                t += [f'G0 {at}', f'G0 Z{f(0.3 - q["start"])}', f'G1 X{f(x + r)} F{feed:.0f}']
-                t += [f'G3 X{f(x + r)} Y{f(y)} I{f(-r)} J0. Z{f(-q["start"] - (low - q["start"]) * i / n)} F{feed:.0f}' for i in range(1, n + 1)]  # fmt: skip
+                n = max(1, math.ceil((low - start) / step))
+                t += [f'G0 {at}', f'G0 Z{f(0.3 - start)}', f'G1 X{f(x + r)} F{feed:.0f}']
+                t += [f'G3 X{f(x + r)} Y{f(y)} I{f(-r)} J0. Z{f(-start - (low - start) * i / n)} F{feed:.0f}' for i in range(1, n + 1)]  # fmt: skip
                 t += [f'G3 X{f(x + r)} Y{f(y)} I{f(-r)} J0. F{feed:.0f}', f'G1 X{f(x)}', f'G0 Z{f(up)}']
             t.append('G0 Z10.')
     return '\n'.join([*t, 'G80', 'M9', 'G0 Z50. M5', 'G91 G28 Z0', 'M30', ''])
@@ -795,44 +838,66 @@ def place(block):
 
 
 def one(job):
-    name, part, pieces, metal, text, write = job
-    block, tools = read(text)
-    row = dict(program=name, part=part, pieces=pieces, metal=metal, x=block[0], y=block[1], z=block[2])
-    outline = '(OUTLINE' in text
-    row |= dict(kind='outline' if outline else 'holes', holes=0, cut_mm3=0, seconds=0, cutters='', passes=0, left_mm3=0, over_mm3=0, hand='')  # fmt: skip
-    if not place(block):
+    name, part, pieces, metal, text, write, side, other = job
+    face, extra = float(side.get('face') or 0), float(side.get('extra') or 0)
+    # a program that only takes the rest off has none of the line: other is that of the opposite side
+    block, tools = read(text or other)
+    raw = block[0], block[1], block[2] + face + extra  # as it stands on the pallet
+    row = dict(program=name, part=part, pieces=pieces, metal=metal, x=raw[0], y=raw[1], z=round(raw[2], 3))
+    outline = not text or '(OUTLINE' in text
+    row |= dict(kind='outline' if outline else 'holes', holes=0, cut_mm3=0, seconds=0, cutters='', passes=0, left_mm3=0, over_mm3=0, hand='', face=f'{face:g}', extra=f'{extra:g}')  # fmt: skip
+    if not place(raw):
         return row | dict(hand='too big')
+    first = facing(raw, face, metal) if face else []
     if not outline:
         steps, count, hand = drilling(tools, metal, block)
         sec = holes(tools, metal, block)[0]
-        if write and steps:
+        for c, *_, s in first:
+            sec[c['id']] = sec.get(c['id'], 0.0) + s
+        if write and (steps or first):
             to = pathlib.Path(write).parent / 'drilling' / name.split('/', 1)[1].replace('/', '_')
-            to.write_text(drill_program(steps, hand, block, part), encoding='ascii', errors='replace')
+            text = drill_program(steps, hand, raw, part, cuts(first, metal), face)
+            to.write_text(text, encoding='ascii', errors='replace')
         return row | dict(holes=count, seconds=round(sum(sec.values()), 1), cutters=' '.join(f'{k}:{v:.1f}' for k, v in sec.items()),
                           hand=f'{len(hand)} of {count}, {hand[0][0]}' if hand else '')  # fmt: skip
-    old = cut(tools, block)
-    got = plan(tools, block, metal, part)
-    if not got:
-        return row | dict(hand='no cutter reaches it')
-    steps, new = got
+    old, gone = np.zeros([len(q) for q in grid(block)[1:]]), 0.0
+    steps, new, notes = [], old, [f'(FACE {face:g})'] if face else []
+    if text:
+        old, what = cut(tools, block), layers(tools, block)
+        if side.get('leaves') == '1':  # what the first side has cut through is gone
+            import sides
+
+            what = sides.rest(read(other), block, what, text)
+            gone = sides.mirrored_map(cut(read(other)[1], block), text)
+            notes += [f"(AFTER {side['after'].split('/')[-1]})"]
+        if all(k.equals(what[2]) for k in what[0]):  # nothing stays for this side
+            if not first:
+                return row | dict(hand=DONE)
+        else:
+            got = plan(what, block, metal, part)
+            if not got:
+                return row | dict(hand='no cutter reaches it')
+            steps, new = got
     h, *_ = grid(block)
+    steps = first + [(c, z0 + face, z1 + face, n, lanes, s) for c, z0, z1, n, lanes, s in steps]
     if write:
         (pathlib.Path(write) / name.split('/')[-1]).write_text(
-            program(steps, block, metal, part), encoding='ascii', errors='replace'
+            program(steps, raw, metal, part, notes), encoding='ascii', errors='replace'
         )
     # a cell of the grid on an edge may belong to either program
     edge = np.zeros_like(old, bool)
     for ax in (0, 1):
         for s in (1, -1):
             edge |= abs(np.roll(old, s, ax) - old) > 0.05
-    over, left = np.where(edge, 0, new - old), np.where(edge, 0, old - new)
+    stands = lambda deep: np.maximum(block[2] - gone - deep, 0.0)  # mm of metal in each column when both sides are done
+    more = np.where(edge, 0, stands(new) - stands(old))
     by, passes = {}, 0
     for c, _, _, n, _, sec in steps:
         by[c['id']] = by.get(c['id'], 0.0) + sec
         passes += n
     return row | dict(cut_mm3=round(float(new.sum()) * h * h), seconds=round(sum(by.values()), 1), passes=passes,
                       cutters=' '.join(f'{k}:{v:.1f}' for k, v in by.items()),
-                      left_mm3=round(float(left[left > 0.05].sum()) * h * h), over_mm3=round(float(over[over > 0.05].sum()) * h * h))  # fmt: skip
+                      left_mm3=round(float(more[more > 0.05].sum()) * h * h), over_mm3=round(float(-more[more < -0.05].sum()) * h * h))  # fmt: skip
 
 
 def is_steel(text):
@@ -843,11 +908,15 @@ def jobs(write, every=map):
     many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(DESIGN / f'Units/{q}.csv')}
     out = []
     later = {r['part'] for r in table(HOME / 'inputs/used_mill.csv')}  # the used mill makes them
+    side = {r['program']: r for r in table(HOME / 'data/sides.csv') if not r['where']}
+    extra = {r['after']: n for n, r in side.items() if '_f_' in n}  # a side of its own that only takes the rest off
     parts = [(r, [(n, (DESIGN / 'Outlines' / n).read_text(encoding='ascii', errors='replace')) for n in r['programs'].split()]) for r in table(DESIGN / 'Outlines/index.csv') if r['key'] not in later]  # fmt: skip
     hard = every(is_steel, [t for _, texts in parts for _, t in texts])
     for r, texts in parts:
         metal = 'steel' if any([next(hard) for _ in texts]) else 'soft'
-        out += [(f'Outlines/{n}', r['key'], many.get(r['key'], 1), metal, t, write) for n, t in texts]
+        by = {f'Outlines/{n}': t for n, t in texts}
+        by |= {extra[n]: '' for n in by if n in extra}
+        out += [(n, r['key'], many.get(r['key'], 1), metal, t, write, side.get(n, {}), by.get(side.get(n, {}).get('after'), '')) for n, t in by.items()]  # fmt: skip
     grade = {}
     for f in [*sorted(DESIGN.glob('Machines/*/parts.csv')), DESIGN / 'Frame/parts.csv']:
         for r in table(f):
@@ -858,28 +927,38 @@ def jobs(write, every=map):
         g = grade.get((r['machine'], r['part']), 'EN AW')  # drill jigs are aluminium
         metal = 'steel' if re.match(r'S\d|steel|C45|drawn|tool|EN 1\.|stainless', g) else 'soft'
         text = (DESIGN / 'Programs' / r['program']).read_text(encoding='ascii', errors='replace')
-        out.append((f'Programs/{r["program"]}', f'{r["machine"]}_{r["part"]}', 1, metal, text, write))
+        out.append((f'Programs/{r["program"]}', f'{r["machine"]}_{r["part"]}', 1, metal, text, write, {}, ''))
     return out
 
 
 def main():
     out, only = HOME / 'proof', set(sys.argv[1:])  # names of programs: the others keep their rows and files
+    if (
+        '--sides' in only
+    ):  # those that data/sides.csv makes different from the programs of the line, and those that it did before
+        now = {r['program']: (r['face'], r['extra'], r['leaves']) for r in table(HOME / 'data/sides.csv') if not r['where']}  # fmt: skip
+        was = {r['program']: (r['face'], r['extra']) for r in table(HOME / 'data/work.csv')}
+        only = {n.split('/')[-1] for n in now.keys() | was.keys() if set(now.get(n, '0')) | set(was.get(n, '0')) != {'0'}}  # fmt: skip
     for d in (out, HOME / 'drilling'):
         d.mkdir(exist_ok=True)
         for old in d.glob('*.nc'):
             if not only or old.name in only:
                 old.unlink()
     with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 12))) as ex:
-        J = [j for j in jobs(str(out), ex.map) if not only or j[0].split('/')[-1] in only]
+        J = jobs(str(out), ex.map)
+        known = {j[0] for j in J}
+        J = [j for j in J if not only or j[0].split('/')[-1] in only]
         J.sort(key=lambda j: -len(j[4]))  # the longest first and one by one, so that nobody waits for them at the end
         rows = [
-            q for n in (1, 16) for q in ex.map(one, [j for j in J if ('(OUTLINE' in j[4]) == (n == 1)], chunksize=n)
+            q
+            for n in (1, 16)
+            for q in ex.map(one, [j for j in J if ('(OUTLINE' in (j[4] or '(OUTLINE')) == (n == 1)], chunksize=n)
         ]
     if only:
         old = {r['program']: r for r in table(HOME / 'data/work.csv')}
         rows = [{k: str(v) for k, v in r.items()} for r in rows]
         print('rows that changed:', *(r['program'] for r in rows if old.get(r['program']) != r))
-        rows = list((old | {r['program']: r for r in rows}).values())
+        rows = [r for n, r in (old | {r['program']: r for r in rows}).items() if n in known]
     rows.sort(key=lambda r: r['program'])
     with open(HOME / 'data/work.csv', 'w', newline='', encoding='utf8') as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
