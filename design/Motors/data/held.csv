@@ -222,6 +222,8 @@ Wire spool 2,Spool pin,stands on a felt disc
 Spool felt,Spool pin,clamp ring under it
 Spool felt 2,Spool pin,clamp ring under it
 Wire guide,Wire guide post,"turns on the shank of its M3, which has thread lock"
+Wire eye,Wire leaf,glued into its hole
+Wire pull switch,Wind cheek,"stands in Ø8.4 in the cheek, its own two nuts, 13 across flats, hold it there"
 Join deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Join Z coupling,Join Z motor,clamped on the shaft
 Join Z bearing,Join Z bearing block,pressed in
@@ -252,6 +254,28 @@ Join spring switch,Join spring switch bracket,"stands in Ø8.4 in the sheet, its
 Driver motor,Driver gearbox,four M3 of the gearbox
 Driver bit,Driver gearbox,magnetic holder on the shaft
 Glue syringe,Joiner plate,clamped in its bore
+Force block pin,Force block post,"pressed in, 7 mm deep"
+Force block pin 2,Force block post,"pressed in, 7 mm deep"
+Force block washer,Force block foot,lies on it
+Force block spring,Force block washer,lies on it
+Force block washer 2,Force block spring,lies on it
+Force block head,Force block washer 2,the springs carry it
+Force block washer 3,Force block foot,lies on it
+Force block spring 2,Force block washer 3,lies on it
+Force block washer 4,Force block spring 2,lies on it
+Force block head,Force block washer 4,the springs carry it
+Force block washer 5,Force block foot,lies on it
+Force block spring 3,Force block washer 5,lies on it
+Force block washer 6,Force block spring 3,lies on it
+Force block head,Force block washer 6,the springs carry it
+Force block washer 7,Force block foot,lies on it
+Force block spring 4,Force block washer 7,lies on it
+Force block washer 8,Force block spring 4,lies on it
+Force block head,Force block washer 8,the springs carry it
+Force block washer 9,Force block foot,lies on it
+Force block spring 5,Force block washer 9,lies on it
+Force block plunger,Force block spring 5,its spring presses it up against the head
+Force block foot,Force block post,stands on two pins Ø4
 Test deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Torque ring,Load plate,lies on it
 Torque disc,Torque ring,"lies on it, the weight of the motor holds it down"
@@ -302,6 +326,8 @@ Air tank,Tank strap 2,pressed into the saddle
 Safety valve,Air tank,screwed into the tank
 Tank drain,Air tank,at its lowest place
 Air dryer and valves,Floor plate,on a small stand
+Powder air switch,Air dryer and valves,screwed into its tee G1/4
+Glue air switch,Air dryer and valves,screwed into its tee G1/4
 Air branch,Air dryer and valves,screwed into its last block
 Riser,shelf,three M4 into its rear bar
 Riser 2,shelf,three M4 into its rear bar

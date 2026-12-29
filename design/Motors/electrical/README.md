@@ -2,13 +2,13 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-149 devices, 690 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+152 devices, 703 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 0.58 | 0.4 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 0.58 | 0.41 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.83 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
@@ -66,9 +66,12 @@ These signals are not part of the safety circuit. The program reads them before 
 
 | signal | without it | what it tells |
 |---|---|---|
+| Powder air switch | no stack is coated | 1 while the powder pot has more than 2 bar in front of its throttle |
+| Glue air switch | no cap is joined | 1 while the syringe of the glue has more than 2 bar |
 | Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
 | Laser has mains | no beam is asked | 1 while both laser contactors are closed |
 | Suction switch | no cut and no grinding | 1 while the filter fan draws air |
+| Wire pull switch | the winder stops | 1 while the wire behind its brake pulls with more than 1 N |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
@@ -100,13 +103,13 @@ A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two
 Some ends are softer than the rest of their cable, or go through a slip ring:
 
 - W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A.
-- W Spring contacts: eight soft silicone wires of 0.08 mm2, they carry signals of a test.
+- W Spring contacts: six soft silicone wires of 0.08 mm2: the four of the motor, and two of the leak test. They carry signals of a test.
 - W Hand drive: seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv.
 - W Runner wrist home: three soft silicone wires of 0.08 mm2 in one jacket.
 - WE Wrist motor: six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted.
 - WM Wrist motor: four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A.
 - W Wire sensor: soft silicone, signals only.
-- W Leak test: three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable.
+- W Leak test: two soft silicone wires of 0.14 mm2 for 600 V, from the contact B- and from the stack. The test drives less than 1 mA, the rest of its way is the usual cable.
 
 ## Order of work
 

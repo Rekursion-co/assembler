@@ -9,6 +9,7 @@ import math, collections as C
 ORDER = (  # the first one that fits any unit is the state of the cell
     'fault',
     'waiting for a person',
+    'waiting for its neighbour',
     'stopped',
     'off',
     'stopping',
@@ -33,6 +34,8 @@ ACTS = (
     'list skip',
     'list good',
     'list scrap',
+    'care yes',
+    'care no',
 )
 
 
@@ -55,7 +58,10 @@ class Panel:
         return dict(
             state=word,
             say=say,
-            needs=word in ORDER[:3] or bool(s.S.said) or any(r['state'] == 'look' for r in L),
+            needs=word in ORDER[:3]
+            or bool(s.S.said)
+            or bool(s.S.care.stops() and s.S.next())
+            or any(r['state'] == 'look' for r in L),
             units=[dict(name=m.unit, state=w, say=t, job=(m.job or '').split(' ', 1)[-1]) for m, w, t in U],
             list=s.S.count(),
             going=s.S.going,
@@ -67,6 +73,7 @@ class Panel:
             look=[row(r) for r in L if r['state'] == 'look'],
             last=[row(r) | dict(state=r['state'], minutes=round(r['seconds'] / 60, 1)) for r in last],
             refused=[dict(why=w, count=n) for w, n in why.most_common(3)],
+            care=s.S.care.view(),
         )
 
     # --- what a person asks for ---
@@ -74,6 +81,8 @@ class Panel:
         """'' or why this order is not taken."""
         if a not in ACTS:
             return 'no such order'
+        if a in ('care yes', 'care no'):
+            return s.S.care.may(x)
         if a in ('list again', 'list skip', 'list good', 'list scrap'):
             if not isinstance(x, int) or isinstance(x, bool) or not 0 <= x < len(s.S.L):
                 return 'no such job on the list'
@@ -123,6 +132,8 @@ class Panel:
             s.cell.thread(None)
         elif a in ('list go', 'list pause'):
             s.S.going = a == 'list go'
+        elif a in ('care yes', 'care no'):
+            return s.S.care.answer(x, a == 'care yes')
         elif a == 'list again':
             return s.S.again(x)
         elif a == 'list skip':

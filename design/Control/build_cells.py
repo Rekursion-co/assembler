@@ -18,7 +18,7 @@ sys.path.insert(0, str(H))
 import cells, jobs, lie, loops as cable, turn
 
 D = H.parent
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+CELLS = cells.CELLS
 STEPMOTOR, SPINDLE = 4000, 8192  # counts of one turn: step motor with 1000 lines, motor on an ODrive
 EDGE = 1.5  # mm or degrees from home, on the side to which the axis travels: there the home switch changes
 OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
@@ -188,7 +188,7 @@ def signals(t):
         for k in ('full', 'low', 'high', 'rests', 'most_s'):
             if r[k]:
                 q[k] = float(r[k])
-        for k in ('enable', 'stop', 'say', 'say_off'):
+        for k in ('enable', 'stop', 'say', 'say_off', 'bench'):
             if r[k]:
                 q[k] = r[k]
         if r['proof']:
@@ -554,6 +554,13 @@ def work(t, units):
         ]
     if t.cell == 'Motors':
         return motors(t)
+    if t.cell == 'Lift':
+        name = t.moves[0]['motor']
+        a = next(a for a in t.axes if a['axis'] == name)
+        t.values['lift_mm_s'] = float(a['speed'])
+        s = float(a['high']) / cells.PACE / float(a['speed'])
+        # minutes of the cell without waiting, those of a person are an assumption
+        return [[text_, name, dict(trip=k), round(2 * s / 60, 1), m] for k, text_, m in (('both', 'one tray up and a finished one down', 2.0), ('up', 'a tray up', 1.0), ('down', 'a finished tray down', 1.0))]  # fmt: skip
     return lathe(t, units)
 
 
@@ -562,12 +569,14 @@ def motors(t):
     verify/src/models/motormaking.rs counts the same way."""
     p, P = D / 'Motors/inputs', t.values
     core = {}
+    # a brake that is the same for each wire tears the thin one and leaves the thick one loose
+    pull = lambda d: round(min(P['wire_N_mm2'] * math.pi / 4 * d * d, P['wire_pull_most_N']), 2)
     for r in rd(p / 'step_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')))  # fmt: skip
+        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')), pull=pull(f('wire')))  # fmt: skip
     for r in rd(p / 'magnet_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')))  # fmt: skip
+        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=pull(f('wire')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
     out, top = [], {}
     for r in rd(p / 'replaces.csv'):
@@ -587,7 +596,7 @@ def motors(t):
         grind = [
             round(2 * math.pi * c[k] * c['stack'] * P['grind_stock'] / P['grind_mm3_s'], 1) for k in ('bore', 'rotor')
         ]
-        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), pull_N=c['pull'], grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
         top.setdefault(key, set()).update(round(to(q['to'])['Press Z'] + c['stack'], 2) for q in t.moves if q['motor'] in (key, key + 'B') and q['what'] == 'hot plate down')  # fmt: skip
         out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
     if (
@@ -655,7 +664,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'verdict', 'watch', 'feel', 'angle') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
@@ -877,7 +886,7 @@ def test():
         ('the arm may go farther up than its ways are free', 'Gauge', lambda t: row(t.how, axis='Z').update(creep='0.3')),
         ('the hand counts from another place', 'Gauge', lambda t: row(t.axes, axis='Y').update(home='5')),
         ('a rule for a unit that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(unit='Gouge')),
-        ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
+        ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update({k: row(t.channels, device='Press spring switch')[k] for k in ('module', 'channel')})),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
         ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),
         ('a reason for a channel that is not there', 'Gauge', lambda t: row(t.left, channel='Camera').update(channel='Kamera')),

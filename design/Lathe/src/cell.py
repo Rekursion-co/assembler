@@ -635,6 +635,13 @@ def supply(c, tray):
         note='drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below',
     )
     c.hold(cab, 'shelf', 'two feet, clamped to the frame')
+    # dry air against the coolant. All of it stands still beside the cabinet, only one hose of 4 mm goes to the spindle
+    i = c.buy('Seal air set', g, box(4350, 4422, 760, 822, 1420, 1500), 'seal air set', note='filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption')  # fmt: skip
+    c.hold(i, cab, 'its holder is screwed to the wall of the cabinet')
+    v = c.add('Seal air valve', g, box(4366, 4406, 762, 800, 1500, 1555), 'buy', 'valve 24 V 5 mm hose', kg=0.1, note='between regulator and throttle. Its price stands with the wiring. Its size is an assumption')  # fmt: skip
+    c.hold(v, i, 'screwed into it')
+    s = c.add('Seal air switch', g, box(4372.5, 4399.5, 765, 792, 1555, 1620), 'buy', 'pressure switch G1/4', kg=0.1, note='in a tee between valve and throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption')  # fmt: skip
+    c.hold(s, v, 'in its tee G1/4')
     # The shelf above leaves 7 mm over the roof. So the roof slides in from the aisle on the folded edges of three walls, and the front with its four screws holds it
     for n, s in (('left', [box(4446, 4448, 43.5, 859.5, 1386, 1822), box(4448, 4462, 60, 840, 1820, 1822)]), ('right', [box(5940, 5942, 43.5, 859.5, 1386, 1822), box(5926, 5940, 60, 840, 1820, 1822)]),
                  ('back', [box(4446, 5942, 42, 43.5, 1386, 1822), box(4448, 4449.5, 43.5, 57.5, 1450, 1800), box(5938.5, 5940, 43.5, 57.5, 1450, 1800), box(4470, 5918, 43.5, 57.5, 1820.5, 1822)]),

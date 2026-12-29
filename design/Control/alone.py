@@ -74,6 +74,6 @@ def ranges(cell):
 
 
 if __name__ == '__main__':
-    for cell in sys.argv[1:] or ('Motors', 'Mill', 'Lathe', 'Gauge'):
+    for cell in sys.argv[1:] or ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift'):
         for n, (lo, hi, a, b) in ranges(cell).items():
             print(f'{cell:7}{n:18}{lo:8g}{hi:8g}  {a}{" | " if a and b else ""}{b}')

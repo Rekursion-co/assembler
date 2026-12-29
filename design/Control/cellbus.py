@@ -33,6 +33,16 @@ def devices(cell):
     return B.rd(H.parent / cell / 'electrical/devices.csv')
 
 
+def returns(cell):
+    """Locks after which the power comes back by itself: the safety program looks at them behind the blue button. Nobody can reach in through them."""
+    d = H.parent / cell / 'electrical'
+    if not (d / 'logic.csv').exists():
+        return set()
+    L = {r['name']: r['inputs'].split() for r in B.rd(d / 'logic.csv')}
+    late = {t for k, I in L.items() if k.endswith('_RUN') for n in I if not n.endswith('_RST') for t in L.get(n, ())}
+    return {r['use'].split(',')[0] for r in B.rd(d / 'wires.csv') if f"{r['to_device']}:{r['to_terminal']}" in late}
+
+
 def can(cell):
     """Motors on the CAN line: name of the drive as the program calls it -> row of cells/can.csv."""
     dev = {d['name']: d for d in devices(cell)}
@@ -201,6 +211,10 @@ class Wires(B.Bus):
     def read(s, a):
         q = s.mod[s._at(a)]
         return q.di[(a[2] - 1) % 8] and not q.lost
+
+    def lost(s, a):
+        """The module does not answer: what it shows is no news."""
+        return bool(s.mod[s._at(a)].lost)
 
     def reads(s, a):
         """How often this input has been read."""
@@ -467,7 +481,7 @@ def hang(cell):
         for k in D:
             if not coil(k):
                 off.setdefault(k, b.now - t)
-    return max(off.get(k, 99.0) for k in D), off.get(BEAM, 0.0)
+    return max((off.get(k, 99.0) for k in D), default=0.0), off.get(BEAM, 0.0)  # the tray lift has no output
 
 
 def doors():

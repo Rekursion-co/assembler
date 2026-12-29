@@ -83,6 +83,9 @@ class CellBench(bench.Bench):
         s.person(
             'reset', 'Shut every hatch, let go of the stop button and press the blue button at the cell. Then Enter'
         )
+        return s.awake()
+
+    def awake(s):
         D = s.bus.chain.d
         ok = s.wait(s.boot, lambda: s.bus.safety() and all(D[d].ok and not s.bus.chain.error(d) for d in D))
         if not ok:
@@ -182,6 +185,14 @@ class CellBench(bench.Bench):
             if not i and not s.person('dead', 'Measure behind the contactors: is the 48 V gone (y/n)'):
                 return s.fault('the 48 V stays although both contactors say that they are open')
             s.person('heal', f'{n}: shut it or let it go again, but do not press the blue button. Then Enter', n)
+            if n in cellbus.returns(s.m):
+                if not s.within(GATES[1], 5.0, bool) or not s.see(GATES[0]):
+                    return s.fault(
+                        f'{n}: the power has to come back by itself, because nobody can reach in there. It stays off'
+                    )
+                if not s.awake():
+                    return
+                continue
             s.wait(2.0)
             if s.see(GATES[0]) or s.see(GATES[1]):
                 return s.fault(f'{n}: the power comes back by itself')
@@ -336,8 +347,11 @@ class CellBench(bench.Bench):
             old = bool(s.see(n))
             for v in (not old, old) if q['kind'] == 'di' else (True, False):
                 how = ('Turn or pull by hand what it counts' if v else 'Let it stand') if q['kind'] == 'turns' else f"Make it show {'on' if v else 'off'}: hold a target there, block it or pull its plug"  # fmt: skip
+                if v and 'bench' in q:
+                    how = q['bench']
                 s.person('make', f'{n}: {how}. Then Enter', n, v)
-                if not s.within(n, 3.0, lambda x: x is not None and bool(x) == v):  # noqa: B023
+                # what counts pulses says only after some readings that it stands
+                if not s.within(n, max(3.0, q['most_s'] if q['kind'] == 'turns' else 0.0), lambda x: x is not None and bool(x) == v):  # noqa: B023  # fmt: skip
                     s.fault(f"{n} does not show {'on' if v else 'off'}")
                     break
 
@@ -350,12 +364,21 @@ class CellBench(bench.Bench):
             v, full = s.see(n), q['full']
             text = f"{n}: the program sees {'nothing' if v is None else format(v, '.4g')}. "
             if v is not None and abs(v) < 0.05 * full:
-                r = s.person('load', f'{text}Put a known load on it, about a third of {full:g}: a weight, a voltage, a resistor. How much is it, in the same unit', n)  # fmt: skip
+                how = (
+                    q.get('bench')
+                    or f'Put a known load on it, about a third of {full:g}: a weight, a voltage, a resistor'
+                )
+                r = s.person('load', f'{text}{how}. How much is it, in the same unit', n)
                 s.wait(1.0)
                 v = s.see(n)
                 s.person('unload', f'{n}: take the load away again. Then Enter', n)
             else:
-                r = s.person('read', f'{text}What does your own instrument say, in the same unit (0 to {full:g})', n)
+                r = s.person(
+                    'read',
+                    f"{text}{q['bench'] + '. ' if 'bench' in q else ''}"
+                    + f'What does your own instrument say, in the same unit (0 to {full:g})',
+                    n,
+                )
             if v is None or r is None or abs(v - r) > 0.03 * full or abs(r) < 0.05 * full:
                 s.fault(f"{n} shows {'nothing: its wire is broken' if v is None else format(v, '.4g')}, a person measures {r}")  # fmt: skip
 
@@ -375,6 +398,8 @@ class CellBench(bench.Bench):
         for p in rests:
             if not s.within(p, 15.0, lambda v: v is False):
                 return s.fault(f'{p} is on although {n} is off')
+        if 'bench' in q:
+            text += '. ' + q['bench']
         start()
         s.wait(1.0)  # one round of the slowest line, and a relay
         for p in P:
@@ -794,6 +819,7 @@ class Hand:
             False,
         )  # off: marks that are in the wrong place
         s.backward, s.shown, s.wrong = set(), {}, set()  # turns the other way round. dial -> share of its value
+        s.sticks = set()  # locks that do not give the power back
         s.asked = []
 
     def __call__(s, kind, text, *more):
@@ -816,7 +842,9 @@ class Hand:
         d = next(d for d in s.b.dev if d['name'] == n)
         if n in s.asleep:
             return
-        if 'laser' in d['safe_state']:
+        if n in cellbus.returns(s.b.m):
+            s.w.open = True
+        elif 'laser' in d['safe_state']:
             s.w.gone.add('leaf')
         else:
             s.w.shut = False
@@ -826,6 +854,9 @@ class Hand:
         s.r.dr[next(d for d, n in s.r.axis.items() if n == 'cut/Door')].p = 0.0
 
     def heal(s, n):
+        if n in cellbus.returns(s.b.m):
+            s.w.open = n in s.sticks
+            return
         s.w.shut = True
         s.w.ok = s.returns
 
@@ -971,6 +1002,8 @@ def planted(cell):
     for d in locks:
         n = d['name']
         add(f'{n} does nothing', 'safety', lambda r, b, h, n=n: h.asleep.add(n), n)
+        if n in cellbus.returns(cell):
+            add(f'{n} does not give the power back', 'safety', lambda r, b, h, n=n: h.sticks.add(n), n, 'by itself')
     add('a contactor is welded', 'safety', lambda r, b, h: r.w.stuck.update({GATES[1]: True}), 'contactor stays shut')
     add('the 48 V go past the contactors', 'safety', lambda r, b, h: setattr(h, 'welded', True), '48 V')
     add('the power comes back without the button', 'safety', lambda r, b, h: setattr(h, 'returns', True), 'by itself')
@@ -985,9 +1018,10 @@ def planted(cell):
         x.p = x.base = x.p / way / scale
 
     mm = [n for n, a in A.items() if a['kind'] == 'servo' and a['unit'] == 'mm' and len(a['drives']) == 1 and 'edge' in a and max(map(abs, q['alone'][n])) > 15]  # fmt: skip
-    n1, n2 = mm[:2]
+    n1, n2 = mm[0], mm[-1]  # a cell may have only one such axis
     (d1,), (d2,) = A[n1]['drives'], A[n2]['drives']
-    add(f'the motors of {n1} and {n2} have changed their plugs', 'axes', lambda r, b, h: setattr(r.master, 'D', r.dr | {d1: r.dr[d2], d2: r.dr[d1]}), short(n1), 'plugs', only=[n1, n2])  # fmt: skip
+    if n1 != n2:
+        add(f'the motors of {n1} and {n2} have changed their plugs', 'axes', lambda r, b, h: setattr(r.master, 'D', r.dr | {d1: r.dr[d2], d2: r.dr[d1]}), short(n1), 'plugs', only=[n1, n2])  # fmt: skip
     add(f'{n1} goes the wrong way', 'axes', lambda r, b, h: odd(r, d1, -1), short(n1), 'wrong way', only=[n1])
     add(f'{n2} has a screw with another pitch', 'axes', lambda r, b, h: odd(r, d2, 1, 1.05), short(n2), 'stands at', only=[n2])  # fmt: skip
     add(f'{n1} is jammed', 'axes', lambda r, b, h: setattr(r.dr[d1], 'drag', 0.75), short(n1), 'stands at', only=[n1])
@@ -1058,14 +1092,16 @@ def planted(cell):
     enables = {s['enable'] for s in sig.values() if 'enable' in s}
     do = [n for n in kind('do') if n not in enables and n != BEAM and not n.endswith('heater relay')]
     plain = [n for n in do if not sig[n].get('proof')]
-    add(f'{plain[0]} does nothing', 'outputs', lambda r, b, h: r.w.dead.add(plain[0]), plain[0], only=plain[:2])
-    add(f'the wires of {plain[0]} and {plain[1]} are swapped', 'outputs', lambda r, b, h: swap(r, plain[0], plain[1]), plain[0], only=plain[:2])  # fmt: skip
+    if plain:
+        add(f'{plain[0]} does nothing', 'outputs', lambda r, b, h: r.w.dead.add(plain[0]), plain[0], only=plain[:2])
+        add(f'the wires of {plain[0]} and {plain[1]} are swapped', 'outputs', lambda r, b, h: swap(r, plain[0], plain[1]), plain[0], only=plain[:2])  # fmt: skip
 
     def glued(r, b, h):
         put = r.w.put
         r.w.put = lambda n, v: put(n, v or n == plain[1])
 
-    add(f'the relay of {plain[1]} is welded', 'outputs', glued, plain[1], 'go off', only=[plain[1]])
+    if plain:
+        add(f'the relay of {plain[1]} is welded', 'outputs', glued, plain[1], 'go off', only=[plain[1]])
     for n in [n for n in do if sig[n].get('proof')]:
         p = sig[n]['proof'][-1]
         add(

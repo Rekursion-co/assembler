@@ -7,7 +7,7 @@ Before a motor takes a station the list looks whether all motors on the way can 
 
 import json, pathlib, collections as C
 
-import cells, jobs
+import care, cells, jobs
 
 DONE = ('done', 'scrap', 'refused', 'skipped')
 
@@ -93,6 +93,7 @@ class Shop:
         s.now = s.saved = 0.0
         s.home = None  # units that have to go home after a dropped job
         s.said = ''
+        s.care = care.Care(cell.name, s.keep)  # what somebody has to look at now and then
         if s.path and s.path.exists():
             for l in s.path.read_text(encoding='utf-8').splitlines():
                 try:
@@ -101,6 +102,8 @@ class Shop:
                     continue  # a line cut short by a power cut
                 if 'coil' in r:
                     s.cell.coil = r['coil']
+                elif 'care' in r and 'nr' not in r:
+                    s.care.heard(r)
                 elif r['nr'] < len(s.L):
                     s.L[r['nr']].update(r)
                 elif r['nr'] == len(s.L) and 'spec' in r:
@@ -130,10 +133,10 @@ class Shop:
             with open(s.path, 'a', encoding='utf-8', newline='\n') as f:
                 f.write(json.dumps(r) + '\n')
 
-    def add(s, name, spec, minutes=0.0, why=None):
-        """'' or why this job cannot be made."""
+    def add(s, name, spec, minutes=0.0, why=None, look=None):
+        """'' or why this job cannot be made. look: name in cells/care.csv, for a job that makes nothing and only shows that the cell is well."""
         why = fits(s.cell.q, spec) if why is None else why
-        r = dict(nr=len(s.L), name=name, spec=spec, state='refused' if why else 'waits', why=why, minutes=minutes, seconds=0.0, results=[])  # fmt: skip
+        r = dict(nr=len(s.L), name=name, spec=spec, state='refused' if why else 'waits', why=why, minutes=minutes, seconds=0.0, results=[], **(dict(care=look) if look else {}))  # fmt: skip
         s.L.append(r)
         s.keep(r)
         return why
@@ -144,6 +147,8 @@ class Shop:
             {k: r[k] for k in ('nr', 'state', 'why', 'seconds', 'results')}
             | ({'chunks': r['chunks']} if 'chunks' in r else {})
         )
+        if r.get('care') and state in ('done', 'scrap'):
+            s.care.note(r['care'], state == 'done', 'job')
 
     def first_line(s, nc=None):
         """Puts the work of the first line on the list. Jobs that cannot run yet are refused with the reason, so nobody waits for them."""
@@ -163,7 +168,7 @@ class Shop:
         r = s.L[nr]
         if r['state'] == 'look':
             s.set(r, 'scrap', 'made again')
-        return s.add(r['name'] + ' again', r['spec'], r['minutes'])
+        return s.add(r['name'] + ' again', r['spec'], r['minutes'], look=r.get('care'))
 
     def skip(s, nr):
         if s.L[nr]['state'] == 'waits':
@@ -178,7 +183,25 @@ class Shop:
         return [r for r in s.L if r['state'] == 'runs']
 
     def next(s):
-        return next((r for r in s.L if r['state'] == 'waits'), None)
+        L = [r for r in s.L if r['state'] == 'waits']
+        return next((r for r in L if r.get('care')), L[0] if L else None)
+
+    def watch(s, m):
+        s.care.watch(lambda n: None if m.bus.lost(tuple(m.sig[n]['at'])) else m.sees(n))
+
+    def waits_for_look(s, r):
+        """True when this job must not begin yet, because a look at the cell comes first. The cell does by itself what it can."""
+        if s.care.stops(but=r.get('care')):
+            return True
+        job = s.care.job()
+        if job and not r.get('care'):
+            if not s.run():
+                why = s.add(job['name'], dict(list=job['what'], par={}, pieces=0), look=job['name'])
+                if why:
+                    s.care.note(job['name'], False, why)
+            return True
+        s.care.begins()
+        return False
 
     def count(s):
         n = C.Counter()
@@ -213,6 +236,7 @@ class Shop:
     def tick(s, dt):
         s.now += dt
         m = next(iter(s.cell.m.values()))
+        s.watch(m)
         r = next(iter(s.run()), None)
         if s.home:
             return s.go_home()
@@ -232,7 +256,7 @@ class Shop:
                 )
             return
         r = s.next()
-        if s.going and r and s.free(m):
+        if s.going and r and s.free(m) and not s.waits_for_look(r):
             why = s.begin(m, f"{r['nr']} {r['name']}", r['spec'] | dict(nr=r['nr']))
             if why:
                 s.set(r, 'refused', why)
@@ -321,6 +345,8 @@ class Shop:
         R_, n = s.run(), s.next()
         if R_:
             return ', '.join(r['name'] for r in R_)
+        if n and s.going and s.care.stops(but=n.get('care')):
+            return s.care.stops(but=n.get('care'))
         return (
             'the list is finished'
             if not n
@@ -352,7 +378,7 @@ class Flow(Shop):
                             r['results'] += m.ended['results']
                         r['chunks'][k] = 'done'  # its unit has finished it, only this list did not hear of it any more
                 s.port = s.port or r.get('port', False)
-        s.last = next((r['spec']['list'] for r in reversed(s.L) if r.get('chunks', {}).get('0') == 'done'), '')
+        s.last = next((r['spec']['list'] for r in reversed(s.L) if r.get('chunks', {}).get('0') == 'done' and not r.get('care')), '')  # fmt: skip
 
     def places(s, r):
         L = jobs.phases(s.cell.q, r['spec']['list'])
@@ -456,7 +482,7 @@ class Flow(Shop):
                 return f'no played way from where it stands to the start of row {c["a"] + 1}'
             spec |= dict(route=way, at={n: 0.0 if n in still else z for n, z in m.goal.items()})
         par = spec['par'] | dict(
-            new_kind=i == 0 and s.last != r['spec']['list'],
+            new_kind=i == 0 and s.last != r['spec']['list'] and not r.get('care'),  # a look needs no other tools
             port_full=c is jobs.phases(q, r['spec']['list'])[-1] and s.port,
         )
         got = {k['what']: k['high'] for k in r['results'] if 'high' in k}
@@ -475,6 +501,7 @@ class Flow(Shop):
     def tick(s, dt):
         s.now += dt
         q, M = s.cell.q, s.cell.m
+        s.watch(M['hall'])
         for u, m in M.items():
             if m.state == 'RUN' and u != 'hall':
                 s.works[u] += dt
@@ -491,7 +518,9 @@ class Flow(Shop):
                 if v == 'runs' and m.job is None and m.state == 'READY':
                     r['chunks'][k] = 'done'
                     r['results'] += m.results
-                    if k == '0':  # the tools and the strip for this kind of motor are in the stations now
+                    if k == '0' and not r.get(
+                        'care'
+                    ):  # the tools and the strip for this kind of motor are in the stations now
                         s.last = r['spec']['list']
                     if L[int(k)]['unit'] == 'hand' and 'port' in L[int(k)]['at']:
                         s.port = r['port'] = int(k) == len(L) - 1
@@ -525,6 +554,8 @@ class Flow(Shop):
                 s.set(r, 'runs')
                 held = s.claims()
         n, on = s.next(), s.run()
+        if s.going and n and s.waits_for_look(n):
+            return
         if s.going and n and len(on) < s.MOST and all(r['spec']['list'] == n['spec']['list'] for r in on):
             if on and '1' not in on[-1]['chunks']:
                 return

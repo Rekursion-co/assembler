@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-66 devices, 336 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+67 devices, 339 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -37,6 +37,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 | signal | without it | what it tells |
 |---|---|---|
+| Seal air switch | the wheel does not start | 1 while the seal air is there in front of its throttle |
 | Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
 | Tray code 1 | no start | 1 when the tray for grinding steel stands in |
 | Tray code 2 | no start | 1 when the tray for turning aluminium stands in |
@@ -54,8 +55,8 @@ These signals are not part of the safety circuit. The program reads them before 
 |---|---|---|---|---|---|---|---|
 | B | X | 5 | bow in spiral wrap | 42.9 | 177 | 124 mm of strap, side -x at 5019 208 1660 | 89 mm of strap, side +y at 4956 206 1650 |
 | Rest | Z | 1 | loop in spiral wrap | 36.1 | 236 | 43 mm of strap, side +z at 4968 678 1576 | 5 mm of strap, side +z at 5034 741 1564 |
-| X | Z | 17 | loop in spiral wrap | 51.1 | 330 | 55 mm of strap, side -x at 5080 303 1678 | 23 mm of strap, side -x at 5096 316 1576 |
-| Z | base | 24 | chain 35 x 75, bend 75 | 75.0 | 641 | 34 mm of strap, side -z at 5069 769 1597 | 7 mm of strap, side +z at 5214 769 1819 |
+| X | Z | 16 | loop in spiral wrap | 51.1 | 330 | 55 mm of strap, side -x at 5080 303 1678 | 23 mm of strap, side -x at 5096 316 1576 |
+| Z | base | 23 | chain 35 x 75, bend 75 | 75.0 | 641 | 34 mm of strap, side -z at 5069 769 1597 | 7 mm of strap, side +z at 5214 769 1819 |
 
 A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
 

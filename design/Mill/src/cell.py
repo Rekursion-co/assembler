@@ -946,6 +946,8 @@ def suction(c, g, rack):
         note='with a wire mesh against sparks in front',
     )
     c.hold(f, case, 'slides in from the hatch')
+    s = c.add('Filter thermometer', g, rod('x', 2872.5, 716, 2, 5022, 5052), 'buy', 'PT1000 4x30', kg=0.02, note='in the warm air just behind the filter. Its price stands with the wiring')  # fmt: skip
+    c.hold(s, f, 'two wire clips on the mesh')
     lip = c.add('Suction inlet', g, [box(x0 + 1.5, x1 - 1.5, 2857, 2860, z0 + 2, z1 - 2), rod('y', xm, zm, 39.5, 2846, 2857), box(x0 + 1.5, x0 + 4.5, 2860, 2870, z0 + 2, z1 - 2), box(x1 - 4.5, x1 - 1.5, 2860, 2870, z0 + 2, z1 - 2)], 'print', 'PETG', cut=rod('y', xm, zm, 36.5, 2845, 2861))  # fmt: skip
     for x, s in ((x0, 1), (x1, -1)):
         c.rivets('Rivets inlet', g, case, lip, 'x', [(2865, z) for z in (z0 + 30, zm, z1 - 30)], x, s, 4.5)
@@ -1022,6 +1024,11 @@ def supply(c, bed):
     cooler(c, g, tray)
     v = c.buy('Air valves', g, box(5110, 5160, 2160, 2400, 60, 200), 'valve set')
     c.hold(v, bed, 'on the side of the bed')
+    # one switch looks at two valves: the shuttle lets through whichever of the two has air
+    w = c.buy('Blow air shuttle', g, box(5124, 5146, 2230, 2275, 200, 222), 'shuttle valve 6 mm', note='in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption')  # fmt: skip
+    c.hold(w, v, 'two M3 through its body into a strip on the valves')
+    s = c.add('Blow air switch', g, box(5121.5, 5148.5, 2186, 2213, 200, 265), 'buy', 'pressure switch G1/4', kg=0.1, note='at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption')  # fmt: skip
+    c.hold(s, v, 'in a block G1/4 that is screwed to the strip on the valves')
     o = c.buy('Oil mist unit', g, box(5050, 5160, 2410, 2550, 14, 174), 'oil mist unit')
     c.hold(o, tray, 'two M4 into the tray')
     xi, zi = 5037, 490  # the hose of the nozzle ends here

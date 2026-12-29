@@ -64,3 +64,10 @@ feed_brake_N,25,N,"spring behind each of the two brake shoes of the coil, 45 mm 
 feed_straighten_N,3,N,"pull of the three straightener rolls: 1.2 N to bend the strip for good at 350 N/mm2 of yield strength, the rest is reserve"
 feed_light_felt_N,6,N,"force of each felt on the strip, 0.02 N/mm2 over 62 x 5 mm. Assumption"
 feed_spring_N,221,N,"die spring ISO 10243, 10 x 5 x 25, extra heavy, 36.8 N/mm, pressed by 6 mm. One on each side. https://shop.lesjofors.com/it/en-US/all-products/compression-springs/4-10025-5381/"
+wire_pull_most_N,20,N,the brake of the wire gives no more. Wire from 0.65 mm on is pulled with less than wire_N_mm2
+pull_s,2,s,"so long may the wire hang loose while the needle turns round, one turn takes 1.2 s or more. Assumption, to be seen at the first stator"
+block_press_mm,2.07,mm,"so far the force block gives way under the 2.58 kN at which the switch under the press comes. Sums of Almen and Laszlo for its five stacks of eight disc springs 20 x 10.2 x 0.8, the one in the middle and four outside"
+block_pin_mm,2.03,mm,the same for its middle stack alone under the 513 N of the pin
+block_wide_mm,0.5,mm,so far the switch may come beside that place. Springs with half of their force are 1.1 mm off
+leak_low_V,25.7,V,behind both windings a good motor shows 48 V x 200 / 347 kohm = 27.7 V. 2 V less is a leak of 1.1 Mohm at winding B
+leak_high_V,29.4,V,more than that shows a loose pin on the stack

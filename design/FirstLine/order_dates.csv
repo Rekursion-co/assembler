@@ -7,19 +7,19 @@ date,what,needs
 2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027
 2027-02-08,Electrician checks Papers/Electrician and the building supply,licence
 2027-02-09,"Trials start, every quick trial piece is here","a bench, two people for two weeks"
-2027-02-22,Order the rest of the cell Motors,"trials P12 P13 P14 P15 have passed. 119 lines, about US$7,620"
+2027-02-22,Order the rest of the cell Motors,"trials P12 P13 P14 P15 have passed. 122 lines, about US$7,636"
 2027-02-23,Main order of everything that waited for a trial,"78 lines, about US$8,110"
 2027-02-24,"Workshop machines tested, one part each",machines in place and connected
 2027-02-25,Factories in China work again,orders of the weeks between wait in line until now
-2027-03-05,Consultant starts on Papers/hazards.csv and the safety concept,contract
-2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 104 lines, about US$7,356"
-2027-03-10,Order the rest of the cell Lathe,"trials P21 P22 have passed. 101 lines, about US$5,070"
+2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 107 lines, about US$7,370"
+2027-03-08,Consultant starts on Papers/hazards.csv and the safety concept,contract
+2027-03-10,Order the rest of the cell Lathe,"trials P21 P22 have passed. 104 lines, about US$5,085"
 2027-03-24,Order the rest of the cell Gauge,"trials P24 P25 have passed. 96 lines, about US$2,532"
 2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
 2027-05-03,Earliest start of the clock if only the goods counted,all deliveries counted and measured
-2027-05-04,The cell Motors is proven and works,"a motor from the cell passes trial P15 again, laser safety signed (F107)"
-2027-05-28,The cell Mill is proven and works,"trials P17 and P18, hatch lock and stop circuit signed (F113)"
-2027-06-03,The cell Lathe is proven and works,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)"
-2027-06-24,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
+2027-05-05,The cell Motors is proven and works,"a motor from the cell passes trial P15 again, laser safety signed (F107)"
+2027-05-31,The cell Mill is proven and works,"trials P17 and P18, hatch lock and stop circuit signed (F113)"
+2027-06-04,The cell Lathe is proven and works,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)"
+2027-06-25,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
 2027-06-28,The clock of the line starts,the last task before it is: Gauge proof
 2027-09-27,Start of the 30 days if the maker has to make those lines,TE load cells from the maker 2027-09-20

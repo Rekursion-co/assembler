@@ -10,6 +10,14 @@ Gauge,,,start,,,,,,within,Master thermometer,,,,,
 Gauge,,,start,,,,,,prove,Air pump motor turns,0,,,3,The air pump shows turns although it is off: somebody has to check its wire
 Gauge,,,start,,,,,,keep,Air pump motor run,Air pressure,,,,
 Gauge,,,start,,,,,,prove,Air pressure,1,,,,
+Gauge,,plate with .*,start,,,,,,on,Puff valve,,,,,
+Gauge,,plate with .*,start,,,,,,prove,Air pressure,0,,,30,"The air bottle does not get empty although the puff valve is open: the valve is stuck or its hose is blocked, so no air cleans the part. Or the pressure switch is stuck"
+Gauge,,plate with .*,start,,,,,,off,Puff valve,,,,,
+Gauge,,plate with .*,start,,,,,,prove,Air pressure,1,,,,
+Gauge,,plate with .*,start,,,,,,on,Cutter air valve,,,,,
+Gauge,,plate with .*,start,,,,,,prove,Air pressure,0,,,30,"The air bottle does not get empty although the cutter air valve is open: the valve is stuck or its hose is blocked, so no air cleans the cone. Or the pressure switch is stuck"
+Gauge,,plate with .*,start,,,,,,off,Cutter air valve,,,,,
+Gauge,,plate with .*,start,,,,,,prove,Air pressure,1,,,,
 Gauge,,,start,,,,,,on,Fan run,,,,,
 Gauge,,,start,,,,,,within,Grip motor current,,-5,15,,The jaws press although they are open: look for something that is stuck between them
 Gauge,,,start,,,,,,within,Pad motor current,,-5,15,,The pads press although they are open: look for something that is stuck
@@ -25,6 +33,7 @@ Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,on,Puff valve
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,wait,the air cleans the part,puff_s,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,off,Puff valve,,,,,
 Gauge,,,probe,beside the ball|before the ball|over the ball,,,,after,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Gauge,,,probe,beside the ball|before the ball|over the ball,,,,before,least,Shake sensor,,0.3,,,The shake sensor feels nothing although the arm moves beside it: its board or its wire is broken. Without it nobody knows whether the shelf is quiet while the cell measures
 Gauge,,,load|probe|cutter|brush|turner,down|between the pads|down on the ring|down beside the edge|into the hole,,,,before,angle,Wrist angle sensor,0.5,,,,
 Gauge,,,probe,down|touches .*,,,,before,feed,,8,,,,
 Gauge,,,probe,down,,,,before,feel,Probe body,0,0.05,0.9,,The part comes down on the ball: it hangs wrong between the jaws or it is another part. Take it out and look at the ball
@@ -53,6 +62,7 @@ Lathe,,,start,,,,,,guard,Tray code {code},1,,,,
 Lathe,,,start,,,,,,prove,Coolant level,1,,,,
 Lathe,,,start,,,,,,guard,Coolant level,1,,,,
 Lathe,,,start,,,,,,prove,Turret pin sensor,1,,,,
+Lathe,,,start,,,,,,off,Seal air,,,,,
 Lathe,,,start,,,,,,on,Seal air,,,,,
 Lathe,,,start,,,,,,on,Radiator fan run,,,,,
 Lathe,,,start,,,,,,within,Tail motor current,,-20,40,,The tail presses although it stands back: look for something that is stuck
@@ -77,6 +87,7 @@ Lathe,,,grind,thread|seats|seat at the end,,C,,before,lift,X,-2,,,,
 Lathe,,,grind,along the way,,,,before,lift,X,6,,,,
 Lathe,,,dress,over the diamond|into the prism,,,,before,feed,,2,,,,
 Lathe,,,turn,turn to the work|drill to the work|bore to the work|thread to the work,,,,after,guard,Work motor current,,-1,14,,
+Lathe,,,turn,along the bar|drills|bores|turns round.*|bores out.*,,,,before,least,Work motor current,,0.05,,,"The work motor shows no current although it turns the work: its drive does not report it, so a jam would stay hidden. Look at the settings of the drive"
 Lathe,,,turn,along the bar,,,,before,feed,,{turn_feed},,,,
 Lathe,,,turn,drills|bores,,,,before,feed,,{turn_feed},,,,
 Lathe,,,turn,along the bar|drills|bores,,,,before,on,Pump motor run,,,,,
@@ -88,11 +99,30 @@ Lathe,,turned .*,load,measured by hand,,,,before,typed,{of},{size},{size}-0.3,{s
 Lathe,,turned .*,load,size at the end,,,,before,judged,{of},{size},{low},{high},,"How many mm has {of}"
 Lathe,,turned .*,turn,turns round.*|bores out.*|drills in|reams|countersinks,,,,before,on,Pump motor run,,,,,
 Lathe,,,end,,,,,,off,Radiator fan run,,,,,
+Lift,,,start,,,,,,prove,Axis lift gap switch,1,,,,
+Lift,,,start,,,,,,guard,Axis lift gap switch,1,,,,
+Lift,,,start,,,,,,prove,Axis lift tray sensor,0,,,,A tray still lies on the strips: take it out first
+Lift,,,shaft,a person puts the tray on the strips,make,,,before,person,,,,,,"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door"
+Lift,,,shaft,goes up,,,loaded,before,prove,Axis lift tray sensor,1,,,,
+Lift,,,shaft,goes up,,,loaded,before,guard,Axis lift tray sensor,1,,,,
+Lift,,,shaft,goes up,,,loaded,after,free,Axis lift tray sensor,,,,,
+Lift,,,shaft,goes up,,,empty,before,prove,Axis lift tray sensor,0,,,,
+Lift,,,shaft,the cell pulls the tray in,gone,,,before,pass,Axis lift tray sensor,0,,,,The axis cell takes the tray
+Lift,,,shaft,the cell pushes the tray out,make,,,before,pass,Axis lift tray sensor,1,,,,The axis cell brings a finished tray
+Lift,,,shaft,comes down,,,,before,prove,Axis lift tray sensor,1,,,,
+Lift,,,shaft,comes down,,,,before,guard,Axis lift tray sensor,1,,,,
+Lift,,,shaft,comes down,,,,after,free,Axis lift tray sensor,,,,,
+Lift,,,shaft,a person takes the tray,put,,,before,person,,,,,,Open the door of the lift and take the tray out. Shut the door
+Lift,,,shaft,a person takes the tray,gone,,,after,prove,Axis lift tray sensor,0,,,,The tray still lies on the strips: open the door again and take it out
+Lift,,,shaft,goes up|comes down,,,,,pace,,lift_mm_s*0.9,,,,
+Lift,,,home,way home,,,,,pace,,lift_mm_s*0.9,,,,
 Mill,,,start,,,,,,prove,Bin code {code},1,,,,
 Mill,,,start,,,,,,prove,Bin code {other},0,,,,
 Mill,,,start,,,,,,guard,Bin code {code},1,,,,
 Mill,,,start,,,,,,prove,Filter thermostat,1,,,,
 Mill,,,start,,,,,,guard,Filter thermostat,1,,,,
+Mill,,,start,,,,,,within,Filter thermometer,,,,,
+Mill,,,start,,,,,,guard,Filter thermometer,,,,,
 Mill,,,start,,,,,,prove,Air pressure,1,,,,
 Mill,,,start,,,,,,guard,Air pressure,1,,,180,
 Mill,,,start,,,,,,prove,Tool released,0,,,,
@@ -101,6 +131,10 @@ Mill,,,start,,,,,,prove,Pallet seated,0,,,,
 Mill,,,start,,,,,,within,Clamp motor current,,-100,400,,The clamp presses although it is open: look for chips
 Mill,,,start,,,,,,on,Radiator fan run,,,,,
 Mill,,,start,,,,,,on,Water pump run,,,,,
+Mill,,,start,,,,,,off,Air valves seal air,,,,,
+Mill,,,start,,,,,,on,Air valves cone air,,,,,
+Mill,,,start,,,,,,prove,Blow air switch,1,,,,No air blows into the cone of the spindle: look at its valve and its hose. Chips in the cone make the cutter run out of true
+Mill,,,start,,,,,,off,Air valves cone air,,,,,
 Mill,,,start,,,,,,on,Air valves seal air,,,,,
 Mill,,,start,,,,,,spin,Suction motor,9000,,,,
 Mill,,,hatch,hatch opens,,,,before,person,,,,,,"Take the finished pallet out of the store and push {pallet} in. Shut the hatch"
@@ -197,6 +231,11 @@ Motors,press,,press,hot plate up,,,,before,free,Press spring switch,,,,,
 Motors,press,,press,hot plate up,,,,after,prove,Press spring switch,0,,,,
 Motors,press,,press,hot plate up,,,,after,guard,Press spring switch,0,,,,
 Motors,press,,press,hot plate up,,,,before,free,Press thermocouple,,,,,
+Motors,press,force block,press,plate on the block,,,,,short,,0.5,,,,
+Motors,press,force block,press,plate on the block,,,,after,free,Press spring switch,,,,,
+Motors,press,force block,press,plate on the block,,,,after,press,Press spring switch,0.25+block_press_mm,block_wide_mm,0.1,,"The force block does not give the force that it should: the springs under the press are weaker than before, or those of the block are. Change both sets of springs and run the block again. Until then no motor is made"
+Motors,press,force block,press,plate off the block,,,,after,prove,Press spring switch,0,,,,
+Motors,press,force block,press,plate off the block,,,,after,guard,Press spring switch,0,,,,
 Motors,coat,,start,,,,,,prove,Oven thermostat,1,,,,
 Motors,coat,,start,,,,,,guard,Oven thermostat,1,,,,
 Motors,coat,,start,,,,,,prove,Heaters are cut,0,,,,
@@ -211,14 +250,18 @@ Motors,grind,,grind,along the bore,,,,before,turns,Grind C,{grind_turns},,,,
 Motors,grind,,grind,along the bore,,,,before,time,,{grind_s},,,,
 Motors,grind,,grind,wheel home,,,,after,spin,Spindle motor speed,0,,,,
 Motors,wind,,start,,,,,,prove,Wire sensor,0,,,,
-Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,6,,,,
+Motors,wind,,start,,,,,,prove,Wire pull switch,0,,,,
+Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,{pull_N},,,,
 Motors,wind,,wind,down through the slot,,,,before,guard,Wire sensor,1,,,,
+Motors,wind,,wind,needle over the slot,,,,before,guard,Wire pull switch,1,pull_s,,pull_s,
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire sensor,,,,,
+Motors,wind,,wind,needle back over the bore,,,,before,free,Wire pull switch,,,,,
 Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,25,,,,
 Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,23,27,,
 Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,0,,,,
 Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
 Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
+Motors,wind,,wind,needle up,,,,after,prove,Wire pull switch,0,,,,
 Motors,join,,start,,,,,,prove,Join spring switch,0,,,,
 Motors,join,,start,,,,,,guard,Join spring switch,0,,,,
 Motors,join,,join,glue over the middle,,,,before,person,,,,,,"Put the rotor with its bearings and the second cap into the stator on the joining table, then shut the cell"
@@ -230,14 +273,23 @@ Motors,join,,join,pin down,,,,after,free,Join spring switch,,,,,
 Motors,join,,join,pin down,,,,after,press,Join spring switch,0.2,0.4,0.1,,
 Motors,join,,join,pin up,,,,after,prove,Join spring switch,0,,,,
 Motors,join,,join,pin up,,,,after,guard,Join spring switch,0,,,,
+Motors,join,force block,join,pin on the block,,,,,short,,0.5,,,,
+Motors,join,force block,join,pin on the block,,,,after,free,Join spring switch,,,,,
+Motors,join,force block,join,pin on the block,,,,after,press,Join spring switch,0.2+block_pin_mm,block_wide_mm,0.1,,"The force block does not give the force that it should: the springs over the pin are weaker than before, or those of the block are. Change both sets of springs and run the block again. Until then no motor is made"
+Motors,join,force block,join,pin off the block,,,,after,prove,Join spring switch,0,,,,
+Motors,join,force block,join,pin off the block,,,,after,guard,Join spring switch,0,,,,
 Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
 Motors,join,,join,driver up,,,,after,within,Driver motor current,,-0.2,0.4,,The driver shows a torque although it is free
 Motors,join,,join,head home,,,,after,wait,the glue sets,{glue_s},,,,
+Motors,test,,test,contacts,,,,before,on,Leak test puts,,,,,
+Motors,test,,test,contacts,,,,before,wait,the relay closes,0.3,,,,
+Motors,test,,test,contacts,,,,before,within,Leak test volts,,-0.5,1,,The leak test gets a voltage back although its contacts touch nothing: two of its wires touch each other
 Motors,test,,test,contacts,,,,after,squeeze,Contact drive lag,1.2,0.2,,,
-Motors,test,,test,contacts,,,,after,on,Leak test puts,,,,,
 Motors,test,,test,contacts,,,,after,wait,leak test,1,,,,
-Motors,test,,test,contacts,,,,after,verdict,Leak test current,0.02,,,,The winding touches the stack
+Motors,test,,test,contacts,,,,after,within,Leak test volts,,2,leak_high_V,,"The leak test gets no voltage back or too much: a winding touches the stack, or a pin or a wire of the test is loose. Measure this motor with the tester. If it is good look at the pins of the contact block and at the relay. If not press Drop"
+Motors,test,,test,contacts,,,,after,verdict,Leak test volts,,leak_low_V,leak_high_V,,The winding touches the stack
 Motors,test,,test,contacts,,,,after,off,Leak test puts,,,,,
+Motors,test,,test,contacts,,,,after,within,Leak test volts,,-0.5,1,,The voltage of the leak test does not go away: its relay sticks
 Motors,test,,test,contacts,,,,after,within,Load cell,,-0.6,0.6,,The load cell shows a load with nothing on it: look at the coupling
 Motors,test,,test,runs,,,,before,time,,{test_s},,,,
 Motors,test,,test,runs,,,,before,watch,Load cell,,2,17.7,,

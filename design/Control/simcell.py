@@ -183,6 +183,9 @@ class CellBus:
         w = s.w[s.at[a][0]]
         return w.frozen is not None or s.now - DELAY - w.calm > 0.2
 
+    def lost(s, a):
+        return False
+
     def silent(s, a):
         w = s.w[s.at[a][0]]
         return 0.02 if w.frozen is None else s.now - w.frozen[0]
@@ -278,6 +281,19 @@ SPRING = dict(
 )  # fmt: skip
 
 
+# The force block: stacks of eight disc springs 20 x 10.2 x 0.8 beside each other, five under the press and one under the pin
+BLOCK = dict(Press=('plate on the block', 5), Join=('pin on the block', 1))
+
+
+def disc(x):
+    """N of one stack of the force block that gives way by x mm. Almen and Laszlo."""
+    wide, bore, t, h, d = 20.0, 10.2, 0.8, 0.55, 20 / 10.2
+    k = ((d - 1) / d) ** 2 / ((d + 1) / (d - 1) - 2 / math.log(d)) / math.pi
+    s = min(max(x, 0.0) / 8, h) / t
+    flat = max(x - 8 * h, 0.0) * 50000  # then they lie on each other
+    return 4 * 206000 / 0.91 * t**4 / (k * wide * wide) * s * ((h / t - s) * (h / t - s / 2) + 1) + flat
+
+
 class World:
     """What happens in one cell: air, suction, speeds, parts, tools, people."""
 
@@ -334,6 +350,10 @@ class World:
         s.deeper = 0.0  # mm that the floors of a part lie deeper than drawn
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
+        s.leaky, s.loose = (
+            0.0,
+            False,
+        )  # kohm from a winding to the stack, 0: none. A pin or a wire of the leak test hangs loose
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
         s.soft, s.thick, s.most = (
@@ -341,6 +361,11 @@ class World:
             0.0,
             {},
         )  # springs: share of their load. mm that the work is higher than on the drawing. largest force
+        s.strips, s.pull, s.open = (
+            False,
+            None,
+            False,
+        )  # lift: a tray lies on it, since when the axis cell is at it, and its shutter is open
         s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
         s.was = s.slow_s = s.dry_s = 0.0
 
@@ -353,7 +378,7 @@ class World:
         return s.bus.d[a['drives'][0]]['p'] / a['per_mm']
 
     def power(s):
-        return s.ok and s.shut and s.mains
+        return s.ok and s.shut and s.mains and not s.open
 
     def modules_start(s):
         """A new start of the program puts every output off and every analog output to zero, modbus.Module.start."""
@@ -383,7 +408,7 @@ class World:
             s._probe()
         if s.name == 'Gauge':
             s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
-            s.bar = max(0.0, s.bar - (0.05 * dt if s.on('Puff valve') else 0.0) - s.leak * dt)
+            s.bar = max(0.0, s.bar - 0.05 * dt * (s.on('Puff valve') + s.on('Cutter air valve')) - s.leak * dt)
         if s.name == 'Motors':
             s.bar += (
                 (0.08 * dt if s.rpm['Air pump motor'] > 900 else 0.0)
@@ -398,6 +423,8 @@ class World:
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name == 'Mill':
             s._tool()
+        if s.name == 'Lift':
+            s._axis_cell(dt)
         if s.name == 'Lathe':
             s._bar(dt)
 
@@ -684,23 +711,38 @@ class World:
         q = SPRING[k]
         m = s.m(q['axis'])
         L = m.cfg['moves'].get(m.job) or ()
-        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == q['what']), None) if L else None
+        what, stacks = BLOCK[k] if L and m.spec['list'] == 'force block' else (q['what'], 0)
+        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == what), None) if L else None
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
         if z is not None and 'beside' in q:
             # pin, glue and driver hang on one head, and only the pin has springs. The glue ends 5 mm higher
             rows = s.q['lists'][m.spec['list']]
-            i = next(i for i, x in enumerate(rows) if x[2] == q['what'])
+            i = next(i for i, x in enumerate(rows) if x[2] == what)
             over = next(x[3][q['beside']] for x in reversed(rows[:i]) if q['beside'] in x[3])
             if abs(s.z(q['beside']) - over) > 1.0:
                 return rest, 0.0
         if z is None or 'stack' in s.gone:
             return rest, 0.0
+        if stacks:
+            return s.block(q, s.z(q['axis']) - z, load, rest, stacks)
         par, new = m.spec['par'], s.q['values']['sheet']
         high = sum(t + new / jobs.FILL - new for t in s.laid.get(m.spec.get('nr'), {}).values())
         x = max(0.0, s.z(q['axis']) - z + high - par['high'] + s.thick)
         p = min(max((q['bends'] * x - load) / (q['bends'] + q['rate']), rest), q['stop'])
         return p, max(q['bends'] * (x - p), 0.0)
+
+    def block(s, q, x, load, rest, stacks):
+        """The same with the force block under them: press, springs and block give way one behind the other under one force."""
+        if x <= 0 or 'stack' in s.gone:
+            return rest, 0.0
+        low, high = 0.0, 3.0  # mm that the block gives way
+        for _ in range(30):
+            b = (low + high) / 2
+            F = disc(b) * stacks * s.soft.get('block', 1.0)
+            p = min(max((F - load) / q['rate'], rest if F else 0.0), q['stop'])
+            low, high = (b, high) if b + p + F / q['bends'] < x else (low, b)
+        return p, F
 
     def _pressed(s):
         """A stack or a joint that never felt its force, or too much of it, is scrap."""
@@ -741,7 +783,7 @@ class World:
             return s.bus.rng.random() < 0.5 if s.stuck[n] == 'pulses' else s.stuck[n]
         q = s.q['signals'][n]
         if n == 'Cell may run':
-            return s.ok and s.shut
+            return s.ok and s.shut and not s.open
         if n == 'Power is on':
             return s.power()
         if n == 'Cabinet thermometer':
@@ -776,7 +818,7 @@ class World:
         if n.endswith(' scale'):
             return 41.7 + s.true(f'Gauge/{n[0]}')
         if n == 'Shake sensor':
-            return 1.5
+            return 1.5 if s.bus.d[s.axis['Gauge/X']['drives'][0]]['plan'] else 0.05  # the arm shakes the shelf
         if n.endswith('thermometer'):
             return s.temp[n.split()[0]]
         if n == 'Grip motor current':
@@ -792,11 +834,36 @@ class World:
             G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)
             return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Pad') - G - 0.5) * 35
 
+    def _Lift(s, n):
+        if n.endswith('gap switch'):
+            return 'nut' not in s.gone
+        return s.strips and 'crooked' not in s.gone
+
+    def _axis_cell(s, dt):
+        """The neighbour of the lift: when the lift offers it, it opens its shutter, takes the tray or brings one, and shuts it again. An open shutter cuts the power of the lift."""
+        c = s.plant and next((m.cell for m in s.plant.m.values() if getattr(m, 'cell', None) and m.cell.name == 'Lift'), None)  # fmt: skip
+        if c is None:
+            return
+        if s.pull is None:
+            o = 'neighbour' not in s.gone and c.offers()
+            if o and c.shutter(True):
+                s.pull = [s.bus.now, o[1]]
+            return
+        t = s.bus.now - s.pull[0]
+        s.open = 1.0 < t < 11.0 or 'shutter' in s.gone
+        if 7.0 < t < 11.0 and 'pull' not in s.gone:
+            s.strips = bool(s.pull[1])
+        if t > 11.5 and not s.open:
+            c.shutter(False)
+            s.pull = None
+
     def _Lathe(s, n):
         if n == 'Turret pin sensor':
             return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
         if n == 'Coolant flow':
             return s.on('Pump motor run', 1.0) and not {'hose', 'coolant'} & s.gone
+        if n == 'Seal air switch':
+            return s.on('Seal air', 0.1) and s.air() > 2.0
         if n == 'Coolant level':
             return 'coolant' not in s.gone
         if n.startswith('Tray code'):
@@ -810,6 +877,18 @@ class World:
         if n == 'Work motor current':
             return 3.0 if any(s.bus.d[d]['plan'] for d in s.axis['Lathe/C']['drives']) else 0.2
         return 0.0
+
+    def leaks(s):
+        """Volts behind both windings: 48 V over 100 kohm, winding A, 47 kohm, winding B, 180 and 20 kohm, stack."""
+        z = s.z('test/Test contacts')
+        m = s.m('test/Test contacts')
+        L = m.cfg['moves'].get(m.job) or ()
+        there = next((q['to']['test/Test contacts'] for q in L if q['what'].endswith('contacts')), None)
+        if not s.on('Leak test puts', 0.05) or there is None or z < there - 0.3 or s.loose:
+            return 0.0
+        G = 1 / s.leaky if s.leaky else 0.0  # a leak at winding B
+        up, down = 1 / 147, 1 / 200
+        return 48.0 * up / (up + down + G)
 
     def _tail(s):
         """The centre presses after it went into the work until it goes back."""
@@ -833,6 +912,10 @@ class World:
             return s.tray == int(n[-1])
         if n == 'Filter thermostat':
             return 'fire' not in s.gone
+        if n == 'Filter thermometer':
+            return 85.0 if 'fire' in s.gone else 27.0
+        if n == 'Blow air switch':
+            return (s.on('Air valves cone air', 0.1) or s.on('Air valves seal air', 0.1)) and s.air() > 2.0
         if n == 'Suction switch':
             return s.rpm['Suction motor'] > 5000 and 'hose' not in s.gone
         if n == 'Spindle water':
@@ -871,8 +954,13 @@ class World:
             return s.beyond('join/Join driver', 'screws', 30) * 0.02 if 'screw' not in s.gone else 0.0
         if n == 'Cutter drive place':
             return s.rpm['Cutter drive place out']
-        if n == 'Leak test current':
-            return (0.005 if 'leak' not in s.gone else 0.04) if s.on('Leak test puts') else 0.0
+        if n in ('Powder air switch', 'Glue air switch'):
+            return s.on(f"Air dryer and valves {n.split()[0].lower()} air", 0.1) and s.bar > 2.0
+        if n == 'Wire pull switch':
+            wind = any(s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C') for d in s.axis[a]['drives'])
+            return s.rpm['Wire brake'] > 1.0 and wind and 'wire' not in s.gone
+        if n == 'Leak test volts':
+            return s.leaks()
         if n == 'Load cell':
             m = s.m('test/Test load')
             L = m.cfg['moves'].get(m.job, ())
@@ -927,6 +1015,8 @@ class Person:
         if v and not v['opened']:
             s.said.append(v['say'])
             w.shut = False
+            if cell.name == 'Lift' and ('tray' not in w.gone if 'Lay the tray' in v['say'] else 'take' not in w.gone):
+                w.strips = 'Lay the tray' in v['say']
         elif v and not w.shut:
             w.shut = True
         elif v and not w.ok:
@@ -951,8 +1041,8 @@ def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=
 def join(plant, bus):
     for w in bus.w.values():
         w.plant = plant
-    if 'Motors' in bus.w and 'Mill' in bus.w:
-        bus.w['Mill'].air = lambda: bus.w['Motors'].bar
+    for c in {'Mill', 'Lathe'} & bus.w.keys() if 'Motors' in bus.w else ():
+        bus.w[c].air = lambda: bus.w['Motors'].bar
 
 
 def up(plant, bus, dt=0.02, sec=60.0, only=None):
@@ -981,6 +1071,8 @@ def demo(cell):
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
         return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
+    if cell == 'Lift':
+        return [(w[0], dict(list=w[1], par=w[2])) for w in q['work']]
     out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
     turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
     return out + turned[:2]

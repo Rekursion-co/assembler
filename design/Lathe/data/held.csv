@@ -141,6 +141,9 @@ Radiator,Tray,on rubber
 Pump motor,Pump head,four M3
 Radiator fan,Radiator,printed shroud
 Cabinet,shelf,"two feet, clamped to the frame"
+Seal air set,Cabinet,its holder is screwed to the wall of the cabinet
+Seal air valve,Seal air set,screwed into it
+Seal air switch,Seal air valve,in its tee G1/4
 Housing left,Tray,"stands inside its rim, sealed with silicone"
 Housing right,Tray,"stands inside its rim, sealed with silicone"
 Housing back,Tray,"stands inside its rim, sealed with silicone"

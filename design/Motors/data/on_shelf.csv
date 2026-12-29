@@ -406,6 +406,10 @@ Spool felt 2,5408.0,172.0,0.0008
 Wire brake,5338.0,165.0,0.35
 Wire guide,5397.0,395.0,0.01
 Wire guide post,5403.0,395.0,0.0043
+Wire leaf block,5348.2,231.0,0.0088
+Wire leaf,5337.2,231.0,0.0033
+Wire eye,5337.0,235.8,0.001
+Wire pull switch,5360.6,231.0,0.02
 Cutter post,5477.5,448.0,0.1099
 Cutter drive,5473.5,480.0,0.06
 Wire cutter,5473.5,430.0,0.0377
@@ -472,6 +476,34 @@ Driver gearbox,5631.0,430.0,0.25
 Driver motor,5631.0,430.0,0.37
 Driver bit,5631.0,430.0,0.02
 Glue syringe,5546.0,430.0,0.02
+Force block post,5610.0,528.0,0.14
+Force block foot,5610.0,528.0,0.0687
+Force block pin,5588.0,528.0,0.0012
+Force block pin 2,5632.0,528.0,0.0012
+Force block head,5610.0,528.0,0.1916
+Force block washer,5594.0,512.0,0.0036
+Force block spring,5594.0,512.0,0.0117
+Force block washer 2,5594.0,512.0,0.0036
+Force block sleeve,5594.0,512.0,0.0086
+Force block cap,5594.0,512.0,0.0004
+Force block washer 3,5594.0,544.0,0.0036
+Force block spring 2,5594.0,544.0,0.0117
+Force block washer 4,5594.0,544.0,0.0036
+Force block sleeve 2,5594.0,544.0,0.0086
+Force block cap 2,5594.0,544.0,0.0004
+Force block washer 5,5626.0,512.0,0.0036
+Force block spring 3,5626.0,512.0,0.0117
+Force block washer 6,5626.0,512.0,0.0036
+Force block sleeve 3,5626.0,512.0,0.0086
+Force block cap 3,5626.0,512.0,0.0004
+Force block washer 7,5626.0,544.0,0.0036
+Force block spring 4,5626.0,544.0,0.0117
+Force block washer 8,5626.0,544.0,0.0036
+Force block sleeve 4,5626.0,544.0,0.0086
+Force block cap 4,5626.0,544.0,0.0004
+Force block washer 9,5610.0,528.0,0.0036
+Force block spring 5,5610.0,528.0,0.0117
+Force block plunger,5610.0,528.0,0.0316
 Test deck,5787.0,310.0,1.944
 Load motor,5787.0,430.0,1.17
 Load plate,5787.0,430.0,0.1499

@@ -9,7 +9,7 @@ table,Mill/pallet/data/details.csv,690141d41f4e1e5ade4aefd9283c4c9d
 table,Mill/pallet/inputs/make.csv,cb1f9be1511fbf56d788c7c0465265d1
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 script,src/cellsheets.py,c6401b704635ff880e770fe3186d936e
-script,src/cellparts.py,9ce4bcce843e013bc9716c46e80f6839
+script,src/cellparts.py,abc61de8f784d9d6a625e31f0bb541c6
 script,src/cellfix.py,445486ee33a95045e25dee7fb9ddee45
 script,src/cellorder.py,e9033d82d264895823e1f8f046fab0e2
 script,src/cellpattern.py,b961da9a887c24a6cf42cf17088cf9b3

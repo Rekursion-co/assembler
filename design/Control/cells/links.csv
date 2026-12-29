@@ -8,6 +8,7 @@ Lathe,.*,B=0,the spindle lies flat again. The ways of a unit turn it at the same
 Lathe,.*,Tail=0,the tail goes home
 Lathe,.*,Z=0,
 Lathe,.*,X=0;Rest=0,the first move of every list backwards
+Lift,.*,Axis lift=0,"down to the door, the only place where a person reaches the strips"
 Mill,.*,X=-262.071;Lift=0,out of the disc
 Mill,.*,Disc=0,
 Mill,.*,X=0;Y=0,

@@ -4,11 +4,11 @@ M1,CAN,CAN,1,2,both,can,Suction motor,speed
 M2,DIO8,RS485 line 2,2,1,in,di,Tool setter,touched
 M2,DIO8,RS485 line 2,2,2,in,di,Radiator fan,turns
 M2,DIO8,RS485 line 2,2,3,in,di,Water pump,turns
-M2,DIO8,RS485 line 2,2,4,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-M2,DIO8,RS485 line 2,2,5,in,di,Power is on,1 while both contactors of the cell are closed
-M2,DIO8,RS485 line 2,2,6,in,di,Air pressure,1 above 6 bar on the side of the mill
-M2,DIO8,RS485 line 2,2,7,in,di,Suction switch,1 while air flows through the filter
-M2,DIO8,RS485 line 2,2,8,in,di,Filter thermostat,1 while the filter is cooler than 70 C
+M2,DIO8,RS485 line 2,2,4,in,di,Blow air switch,1 while cone air or seal air is there
+M2,DIO8,RS485 line 2,2,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M2,DIO8,RS485 line 2,2,6,in,di,Power is on,1 while both contactors of the cell are closed
+M2,DIO8,RS485 line 2,2,7,in,di,Air pressure,1 above 6 bar on the side of the mill
+M2,DIO8,RS485 line 2,2,8,in,di,Suction switch,1 while air flows through the filter
 M2,DIO8,RS485 line 2,2,9,out,do,Radiator fan,run
 M2,DIO8,RS485 line 2,2,10,out,do,Water pump,run
 M2,DIO8,RS485 line 2,2,11,out,do,Air valves drawbar,let the tool go
@@ -17,14 +17,16 @@ M2,DIO8,RS485 line 2,2,13,out,do,Air valves seal air,open
 M2,DIO8,RS485 line 2,2,14,out,do,Oil mist unit,open
 M2,DIO8,RS485 line 2,2,15,out,do,Stack light,"red, stopped by a fault"
 M2,DIO8,RS485 line 2,2,16,out,do,Stack light,"yellow, wants a person"
-M3,DIO8,RS485 line 2,3,1,in,di,Bin code 1,1 when the bin for aluminium stands in
-M3,DIO8,RS485 line 2,3,2,in,di,Bin code 2,1 when the bin for steel stands in
-M3,DIO8,RS485 line 2,3,3,in,di,Tool released,1 while the drawbar is pushed down
-M3,DIO8,RS485 line 2,3,4,in,di,Tool held,1 while the drawbar stands high and holds a tool
-M3,DIO8,RS485 line 2,3,5,in,di,Pallet sensor,1 while a pallet lies on the level in front of the arm
-M3,DIO8,RS485 line 2,3,6,in,di,Pallet seated,1 when the pallet touches the end of the lips
-M3,DIO8,RS485 line 2,3,7,in,di,Spindle water,1 while water flows
-M3,DIO8,RS485 line 2,3,9,out,do,Stack light,"green, works"
-M3,DIO8,RS485 line 2,3,10,out,do,Cabinet fan,run
-M3,DIO8,RS485 line 2,3,11,out,do,Work light,light
-M4,AI8,RS485 line 2,4,1,in,ai,Cabinet thermometer,C
+M3,AI8,RS485 line 2,3,1,in,ai,Filter thermometer,C
+M3,AI8,RS485 line 2,3,2,in,ai,Cabinet thermometer,C
+M4,DIO8,RS485 line 2,4,1,in,di,Filter thermostat,1 while the filter is cooler than 70 C
+M4,DIO8,RS485 line 2,4,2,in,di,Bin code 1,1 when the bin for aluminium stands in
+M4,DIO8,RS485 line 2,4,3,in,di,Bin code 2,1 when the bin for steel stands in
+M4,DIO8,RS485 line 2,4,4,in,di,Tool released,1 while the drawbar is pushed down
+M4,DIO8,RS485 line 2,4,5,in,di,Tool held,1 while the drawbar stands high and holds a tool
+M4,DIO8,RS485 line 2,4,6,in,di,Pallet sensor,1 while a pallet lies on the level in front of the arm
+M4,DIO8,RS485 line 2,4,7,in,di,Pallet seated,1 when the pallet touches the end of the lips
+M4,DIO8,RS485 line 2,4,8,in,di,Spindle water,1 while water flows
+M4,DIO8,RS485 line 2,4,9,out,do,Stack light,"green, works"
+M4,DIO8,RS485 line 2,4,10,out,do,Cabinet fan,run
+M4,DIO8,RS485 line 2,4,11,out,do,Work light,light

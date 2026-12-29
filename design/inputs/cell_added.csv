@@ -18,7 +18,7 @@ Motors,Press thermostat,thermometer,,Press thermocouple,thermostat with manual r
 Motors,Oven thermostat,thermometer,,Oven thermocouple,thermostat with manual reset 250 C,24,0,0.5,"di:1 while cooler than 250 C",open: heaters off,yes,second limit of the oven
 Motors,Air pressure,pressure switch,,Air tank,pressure sensor 0 to 10 bar,24,0.5,0.02,"ai:bar, 0 to 10",,no,"feeds two cells: no cut starts below 7.0 bar, the pump runs between 7.4 and 8.0"
 Motors,Suction switch,pressure switch,,Filter box,pressure switch 20-200 Pa,24,0,0.01,"di:1 while the filter fan draws air",0: no cut and no grinding,no,fumes of the laser and grinding dust. A fan that stands is seen by nobody
-Motors,Leak test,probe,,Leak test,resistors of the leak test,48,0.1,0.01,"rl:puts 48 V over 100 kohm on the winding;ai:current to earth, mA",no voltage at the contacts,no,"finds a winding that touches the stack. It cannot find weak insulation: samples by hand with the 250 V tester of the line, as in design/Papers/Insulation_test.md"
+Motors,Leak test,probe,,Leak test,resistors of the leak test,48,0.1,0.01,"rl:puts 48 V over 100 kohm on the winding;ai:volts behind both windings, 0 to 50 V",no voltage at the contacts,no,"finds a winding that touches the stack. 100 kohm, pin A+, winding A, pin A-, 47 kohm on the back of the contact block, pin B+, winding B, pin B-, 180 kohm, 20 kohm, one pin on the stack, the other pin on the stack, zero. The volts over the 20 kohm are 2.77 V with a good motor, 0 without a voltage or with a loose wire or pin, and less with a winding that touches. It cannot find weak insulation: samples by hand with the 250 V tester of the line, as in design/Papers/Insulation_test.md"
 Motors,Motor under test,motor,,Contact drive,,48,30,1.4,"step",no current,no,a free channel of a drive turns the new motor in its nest
 Mill,Open button,button,,Pallet lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,"asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own: else all locks would open together, and every hatch would have to be opened once before the next start"
 Mill,Open button 2,button,,Chip lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for the chip hatch
@@ -35,6 +35,8 @@ Mill,Pallet seated,limit,,Table wall,micro switch SS-01GL,24,0,0.01,"di:1 when t
 Mill,Spindle water,pressure switch,,Water pump,flow switch 1 l/min,24,0,0.01,"di:1 while water flows",0: the spindle stops,no,the winding would burn without water
 Mill,Spindle brake resistor,other,,control,brake resistor of an ODrive,48,20,0.4,none,cold,no,"the spindle gives back 505 J in 2 s. The supply cannot take it"
 Mill,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
+Mill,Blow air switch,pressure switch,,Blow air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while cone air or seal air is there",0: no tool change and no cut,no,"one switch behind a shuttle valve looks at both valves. At each start the program opens one after the other"
+Mill,Filter thermometer,thermometer,,Filter thermometer,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",over 60 C or no signal: stop of spindle and suction,no,"the thermostat beside it cannot be tried without a fire. This one shows every day that it lives"
 Lathe,Open button,button,,Hatch lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own
 Lathe,Open button 2,button,,Hatch lock 2,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 2
 Lathe,Open button 3,button,,Hatch lock 3,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 3
@@ -46,9 +48,10 @@ Lathe,Tray code 2,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray
 Lathe,Coolant flow,pressure switch,,Pump head,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
 Lathe,Coolant level,limit,,Coolant tank,float switch,24,0,0.01,"di:1 while there is enough coolant",,no,the pump must not run dry
 Lathe,Turret pin sensor,limit,,Turret lock,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 when the pin stands in its hole",0: no cut,no,the turret is held by this pin
-Lathe,Seal air,valve,,Cross slide,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. The files name no source of this air: a hose from the motor cell. The valve stands on the cross slide, only its hose goes to the spindle"
+Lathe,Seal air,valve,,Seal air valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. It stands still beside the cabinet with its filter and its throttle, only a hose of 4 mm goes to the spindle. Its air comes from the tank of the motor cell"
 Lathe,Wheel brake resistor,other,,control,brake resistor of an ODrive,48,10,0.2,none,cold,no,"the wheel gives back 180 J in 2 s. The supply cannot take it"
 Lathe,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
+Lathe,Seal air switch,pressure switch,,Seal air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while the seal air is there in front of its throttle",0: the wheel does not start,no,"without this air coolant runs into the bearings of the spindle"
 Gauge,Open button,button,,front,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock while it is held
 Gauge,Puff valve,valve,,Puff valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
 Gauge,Cutter air valve,valve,,Cutter air valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
@@ -71,6 +74,9 @@ Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.35,none,off,
 Motors,Press spring switch,limit,,Press spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the springs under the press give 2.6 kN or more",,no,"no drive of the cell can tell the force of the press"
 Motors,Join spring switch,limit,,Join spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the press pin pushes with 0.5 kN or more",,no,"no drive of the cell can tell the force of the press pin"
 Motors,5 V converter,supply,,control,converter 24 V to 5 V,24,0,0.02,none,off,no,"for the button that weighs the torque in the nest. Its signal is a share of these 5 V, so weigh it again after the converter was changed"
+Motors,Glue air switch,pressure switch,,Glue air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while the syringe of the glue has more than 2 bar",0: no cap is joined,no,"without it a valve that stays shut gives a motor without glue, and nothing shows it. It does not see a needle that is blocked: a person looks at the glue once a day, Control/cells/care.csv"
+Motors,Powder air switch,pressure switch,,Powder air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while the powder pot has more than 2 bar in front of its throttle",0: no stack is coated,no,"without air the powder lies still and the slots get no coat"
+Motors,Wire pull switch,limit,,Wire pull switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the wire behind its brake pulls with more than 1 N",0: the winder stops,no,"a brake that does not hold gives a loose winding that does not fit into its slots. A leaf spring with an eye bends by the pull of the wire"
 Lift,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: all cells of the axis cabinet stop,yes,"a person at the door of the lift must be able to stop it. Its plate has to say that it stops the lift and the axis cell and not the line"
 Lift,Stack light,none,,,,,,,,,,the light of the axis cell above says what both want
 Lift,Cabinet thermometer,none,,,,,,,,,,"the lift has no cabinet of its own"

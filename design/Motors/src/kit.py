@@ -13,6 +13,7 @@ HOME = pathlib.Path(__file__).resolve().parents[1]
 DENSITY = {
     'EN AW-6082': 2.70, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41,
     'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2, 'bronze': 8.8,
+    'spring steel': 7.9,
 }  # fmt: skip
 
 

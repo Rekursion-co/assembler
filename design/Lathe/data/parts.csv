@@ -173,66 +173,69 @@ no,name,group,make,material,size,kg,usd,note
 172,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
 173,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
 174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
-175,Housing left,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
-176,Housing right,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
-177,Housing back,base,sheet,EN AW-5754,1496x15.5x436,2.7327,,sheet
-178,Housing roof,base,sheet,EN AW-5754,1496x819x15.5,4.955,,sheet
-179,Housing front,base,sheet,EN AW-5754,1496x1.5x436,1.7372,,"sheet, holds the pieces of a burst wheel"
-180,Front nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-181,Front nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-182,Front nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-183,Front nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-184,Front nut 5,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-185,Front nut 6,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-186,Front nut 7,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-187,Front nut 8,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-188,Front nut 9,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-189,Front nut 10,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-190,Front nut 11,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-191,Hatch,base,buy,hatch with lock,166x5x349,0.6,163.3,
-192,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
-193,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-194,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
-195,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-196,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-197,Hatch lock plate,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-198,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
-199,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-200,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-201,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-202,Hatch 2,base,buy,hatch with lock,166x5x349,0.6,163.3,
-203,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
-204,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-205,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
-206,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-207,Hatch lock 2,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-208,Hatch lock plate 2,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-209,Hatch key bar 2,base,mill,EN AW-6082,20x10x40,0.0214,,
-210,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-211,Hatch lock key pin 3,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-212,Hatch lock key pin 4,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-213,Hatch 3,base,buy,hatch with lock,166x5x349,0.6,163.3,
-214,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
-215,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-216,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
-217,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-218,Hatch lock 3,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-219,Hatch lock plate 3,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
-220,Hatch key bar 3,base,mill,EN AW-6082,20x10x40,0.0214,,
-221,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-222,Hatch lock key pin 5,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-223,Hatch lock key pin 6,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-224,Rivets tray,base,buy,blind rivet 3.2x8,8x784.4x6.4,0.0027,0.09,3 pieces
-225,Rivets tray 2,base,buy,blind rivet 3.2x8,8x726.4x6.4,0.0045,0.15,5 pieces
-226,Rivets tray 3,base,buy,blind rivet 3.2x6,1236.4x7.5x6.4,0.0048,0.18,6 pieces
-227,Rivets back,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
-228,Rivets back 2,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
-229,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
-230,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
-231,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
-232,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-233,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-234,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-235,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-236,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-237,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+175,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
+176,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
+177,Seal air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee between valve and throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+178,Housing left,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
+179,Housing right,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
+180,Housing back,base,sheet,EN AW-5754,1496x15.5x436,2.7327,,sheet
+181,Housing roof,base,sheet,EN AW-5754,1496x819x15.5,4.955,,sheet
+182,Housing front,base,sheet,EN AW-5754,1496x1.5x436,1.7372,,"sheet, holds the pieces of a burst wheel"
+183,Front nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+184,Front nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+185,Front nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+186,Front nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+187,Front nut 5,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+188,Front nut 6,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+189,Front nut 7,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+190,Front nut 8,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+191,Front nut 9,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+192,Front nut 10,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+193,Front nut 11,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+194,Hatch,base,buy,hatch with lock,166x5x349,0.6,163.3,
+195,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
+196,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+197,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
+198,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+199,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+200,Hatch lock plate,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
+201,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
+202,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+203,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+204,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+205,Hatch 2,base,buy,hatch with lock,166x5x349,0.6,163.3,
+206,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
+207,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+208,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
+209,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+210,Hatch lock 2,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+211,Hatch lock plate 2,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
+212,Hatch key bar 2,base,mill,EN AW-6082,20x10x40,0.0214,,
+213,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+214,Hatch lock key pin 3,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+215,Hatch lock key pin 4,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+216,Hatch 3,base,buy,hatch with lock,166x5x349,0.6,163.3,
+217,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
+218,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+219,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
+220,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+221,Hatch lock 3,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+222,Hatch lock plate 3,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
+223,Hatch key bar 3,base,mill,EN AW-6082,20x10x40,0.0214,,
+224,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+225,Hatch lock key pin 5,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+226,Hatch lock key pin 6,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+227,Rivets tray,base,buy,blind rivet 3.2x8,8x784.4x6.4,0.0027,0.09,3 pieces
+228,Rivets tray 2,base,buy,blind rivet 3.2x8,8x726.4x6.4,0.0045,0.15,5 pieces
+229,Rivets tray 3,base,buy,blind rivet 3.2x6,1236.4x7.5x6.4,0.0048,0.18,6 pieces
+230,Rivets back,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
+231,Rivets back 2,base,buy,blind rivet 3.2x6,7.5x6.4x321.4,0.0032,0.12,4 pieces
+232,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
+233,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
+234,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
+235,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+236,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+237,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+238,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+239,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+240,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,

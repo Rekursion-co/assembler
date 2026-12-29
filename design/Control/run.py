@@ -3,7 +3,7 @@ python run.py --templates            writes site.json and cameras.csv to be fill
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
-python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
+python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Lift): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -89,7 +89,8 @@ def cell_sites():
     out = {}
     for i, c in enumerate(cells.CELLS):
         on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
-        out[c] = dict(ethercat_card=f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
+        alone = c == 'Lift'  # it stands beside the axis cell and has the computer of that cabinet
+        out[c] = dict(ethercat_card='eth1' if alone else f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
         if cellbus.can(c):
             out[c]['can'] = f'can{i}'
         if c == 'Mill':
@@ -699,7 +700,9 @@ def main():
         return 0
     if '--backup' in sys.argv:
         return backup(sys.argv[sys.argv.index('--backup') + 1])
-    if {*only} & {'Motors', 'Mill', 'Lathe', 'Gauge'}:
+    import cells
+
+    if {*only} & {*cells.CELLS}:
         return cell(only)
     if not (H / 'site.json').exists() or not (H / 'cameras.csv').exists():
         print('first: python run.py --templates, then fill in site.json and cameras.csv')

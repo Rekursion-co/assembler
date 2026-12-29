@@ -1,5 +1,5 @@
 cell,state,circuit,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,phase,contactors,cable_mm2
-Motors,from design/Electrical/Cells/circuits.csv,FB11,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.4,0.58,1.0,C10,FB10 C16,R1 in the cells cabinet,L2,"none, stays on in a stop",1.5
+Motors,from design/Electrical/Cells/circuits.csv,FB11,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.41,0.58,1.0,C10,FB10 C16,R1 in the cells cabinet,L2,"none, stays on in a stop",1.5
 Motors,from design/Electrical/Cells/circuits.csv,FB12,G2,"NDR-240-24: brakes, valves and small motors, goes off in a stop",0.83,1.16,1.0,C10,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,1.5
 Motors,from design/Electrical/Cells/circuits.csv,FB13,G3,"UHP-500-48: step motors, goes off in a stop",1.45,2.29,0.75,C10,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,1.5
 Motors,from design/Electrical/Cells/circuits.csv,FB14,G4,"UHP-1000-48: heaters, goes off in a stop",3.66,4.58,0.75,C16,FB10 C16,R1 in the cells cabinet,L2,"K11 and K12 in series, then both heater contactors",2.5

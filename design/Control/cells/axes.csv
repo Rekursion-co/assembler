@@ -14,6 +14,8 @@ Lathe,Lathe,Rest,drive,no,0,
 Lathe,Lathe,B,drive,no,0,
 Lathe,Lathe,Turret,drive,no,0,
 Lathe,Lathe,C,drive,yes,0,a round bar sweeps nothing new when it turns
+Lift,Lift,Axis lift,drive,no,0,its thread holds it where it stands
+Lift,Lift,Axis lift door,person,no,0,opened by a person
 Mill,Mill,Z,drive,no,2.5,spindle up first
 Mill,Mill,Clamp,drive,no,0.4,presses until the motor needs its current
 Mill,Mill,Y,drive,no,0,

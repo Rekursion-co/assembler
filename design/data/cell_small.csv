@@ -1,7 +1,7 @@
 cell,item,needed,unit,bought_by,bought,used_at
 Motors,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Arm, Palm, Wrist hub"
 Motors,"thread lock 243, middle strength, 10 ml",0.1,ml,Motors,1,"Wire guide, Runner idler"
-Motors,"epoxy with steel, 283 g",20,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Load pad"
+Motors,"epoxy with steel, 283 g",24,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye, Load pad"
 Motors,felt disc 40x3,2,pieces,Motors,2,Wire spool (2)
 Motors,felt disc 20x2,2,pieces,Motors,2,Coil disc (2)
 Motors,felt 5x5x67,0,pieces,Motors,2,"Slit block, Slit cover"
@@ -10,7 +10,7 @@ Motors,"contact glue, 30 ml",5,ml,Motors,1,"Brake felt (2), Drawer felt, Slit fe
 Motors,"black silicone for 260 °C, 95 ml",67,ml,Motors,1,"West wall, East wall, Back wall, Front wall, Feed side wall, Corner wall, Press side wall, Door frame, Press thermocouple, Powder pot, Palm"
 Motors,"heat paste, 10 g",1.2,g,Motors,1,Heater (4)
 Motors,"silver solder with flux, 10 g",1,g,Motors,1,"Grinding wheel, Needle"
-Motors,"grease, 400 g",10,g,Motors,1,"Press spring (4), Press pin"
+Motors,"grease, 400 g",20,g,Motors,1,"Press spring (4), Press pin, Force block spring (5)"
 Motors,"aluminium tape 50 mm, 10 m",0.7,m,Motors,1,Smoke hose (2)
 Motors,"double-sided tape 10 mm, 5 m",0.02,m,Motors,1,Load cell
 Motors,"foam rubber 3 mm, 200 x 300",1,sheets,Motors,1,Cable gland (2)
@@ -25,7 +25,7 @@ Motors,"shim rings 10 x 16 and shim sheet, a set",0.55,sets,Motors,1,"Press spri
 Motors,sealing washer M6,4,pieces,Motors,4,Cell cabinet
 Motors,nut M10 x 1 with a locking ring,10,pieces,Motors,10,"Cut Y ball screw, Cut X ball screw, Press Z ball screw, Grind Z ball screw, Grind X ball screw, Wind Z ball screw, Wind X ball screw, Join Z ball screw, Join X ball screw, Runner Z ball screw"
 Motors,nut M8 x 1 with a locking ring,1,pieces,Motors,1,Quill
-Motors,dowel pin 4x12,8,pieces,Motors,8,"Wind riser, Coil disc (2)"
+Motors,dowel pin 4x12,10,pieces,Motors,10,"Wind riser, Force block foot, Coil disc (2)"
 Mill,"retaining compound 638, 10 ml",0.75,ml,Motors,1,"Clamp worm wheel (2), Arm worm wheel, Radiator fan wheel, Suction wheel"
 Mill,"thread lock 222, low strength, 10 ml",0.9,ml,Motors,1,"Hub set screw (2), Clip screws (16)"
 Mill,"thread lock 243, middle strength, 10 ml",0.5,ml,Motors,1,Spindle nut

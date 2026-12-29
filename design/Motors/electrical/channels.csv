@@ -2,7 +2,7 @@ module,type,bus,address,channel,direction,kind,device,signal
 M1,AI8,RS485 line 1,1,1,in,ai,Laser head,"distance to the sheet, 0 to 10 V"
 M1,AI8,RS485 line 1,1,2,in,ai,Stacker lift,"place, 4 to 20 mA"
 M1,AI8,RS485 line 1,1,3,in,ai,Cutter drive,"place, 4 to 20 mA"
-M1,AI8,RS485 line 1,1,4,in,ai,Leak test,"current to earth, mA"
+M1,AI8,RS485 line 1,1,4,in,ai,Leak test,"volts behind both windings, 0 to 50 V"
 M1,AI8,RS485 line 1,1,5,in,ai,Contact drive,"place, 4 to 20 mA"
 M1,AI8,RS485 line 1,1,6,in,ai,Hand drive,"place, 4 to 20 mA"
 M1,AI8,RS485 line 1,1,7,in,ai,Cabinet thermometer,C
@@ -21,20 +21,21 @@ M3,RL8,RS485 line 1,3,9,in,di,Spindle motor,"pulses, 1 for each turn"
 M3,RL8,RS485 line 1,3,10,in,di,Laser source,ready
 M3,RL8,RS485 line 1,3,11,in,di,Laser source,fault
 M3,RL8,RS485 line 1,3,12,in,di,Filter fan,"pulses, 1 for each turn"
-M3,RL8,RS485 line 1,3,13,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-M3,RL8,RS485 line 1,3,14,in,di,Power is on,1 while both contactors of the cell are closed
-M3,RL8,RS485 line 1,3,15,in,di,Strip sensor,1 while there is strip under the sensor
-M3,RL8,RS485 line 1,3,16,in,di,Wire sensor,pulses while the wire runs over its pulley
+M3,RL8,RS485 line 1,3,13,in,di,Powder air switch,1 while the powder pot has more than 2 bar in front of its throttle
+M3,RL8,RS485 line 1,3,14,in,di,Glue air switch,1 while the syringe of the glue has more than 2 bar
+M3,RL8,RS485 line 1,3,15,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M3,RL8,RS485 line 1,3,16,in,di,Power is on,1 while both contactors of the cell are closed
 M4,USB,USB,4,1,in,usb,Camera,picture
 M5,TC1,RS485 line 1,5,1,in,tc,Press thermocouple,C
 M6,TC1,RS485 line 1,6,1,in,tc,Oven thermocouple,C
-M7,DIO8,RS485 line 1,7,1,in,di,Laser has mains,1 while both laser contactors are closed
-M7,DIO8,RS485 line 1,7,2,in,di,Press thermostat,1 while cooler than 250 C
-M7,DIO8,RS485 line 1,7,3,in,di,Oven thermostat,1 while cooler than 250 C
-M7,DIO8,RS485 line 1,7,4,in,di,Suction switch,1 while the filter fan draws air
-M7,DIO8,RS485 line 1,7,5,in,di,Heaters are cut,1 while both heater contactors have dropped out
-M7,DIO8,RS485 line 1,7,6,in,di,Press spring switch,1 while the springs under the press give 2.6 kN or more
-M7,DIO8,RS485 line 1,7,7,in,di,Join spring switch,1 while the press pin pushes with 0.5 kN or more
+M7,DIO8,RS485 line 1,7,1,in,di,Strip sensor,1 while there is strip under the sensor
+M7,DIO8,RS485 line 1,7,2,in,di,Wire sensor,pulses while the wire runs over its pulley
+M7,DIO8,RS485 line 1,7,3,in,di,Laser has mains,1 while both laser contactors are closed
+M7,DIO8,RS485 line 1,7,4,in,di,Press thermostat,1 while cooler than 250 C
+M7,DIO8,RS485 line 1,7,5,in,di,Oven thermostat,1 while cooler than 250 C
+M7,DIO8,RS485 line 1,7,6,in,di,Suction switch,1 while the filter fan draws air
+M7,DIO8,RS485 line 1,7,7,in,di,Heaters are cut,1 while both heater contactors have dropped out
+M7,DIO8,RS485 line 1,7,8,in,di,Press spring switch,1 while the springs under the press give 2.6 kN or more
 M7,DIO8,RS485 line 1,7,9,out,do,Spindle motor,run
 M7,DIO8,RS485 line 1,7,10,out,do,Laser source,beam asked
 M7,DIO8,RS485 line 1,7,11,out,do,Filter fan,run
@@ -45,6 +46,8 @@ M7,DIO8,RS485 line 1,7,15,out,do,Stack light,"red, stopped by a fault"
 M7,DIO8,RS485 line 1,7,16,out,do,Stack light,"yellow, wants a person"
 M8,AI8,RS485 line 1,8,1,in,ai,Load cell,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 M9,BUS,RS485 line 1,9,1,in,ser,Laser source,state
+M10,DIO8,RS485 line 1,10,1,in,di,Join spring switch,1 while the press pin pushes with 0.5 kN or more
+M10,DIO8,RS485 line 1,10,2,in,di,Wire pull switch,1 while the wire behind its brake pulls with more than 1 N
 M10,DIO8,RS485 line 1,10,9,out,do,Stack light,"green, works"
 M10,DIO8,RS485 line 1,10,10,out,do,Cabinet fan,run
 M10,DIO8,RS485 line 1,10,11,out,do,Press heater relay,"heat, on and off every two seconds"
