@@ -88,17 +88,11 @@ class Listed(pr.Program):
         s.turns[len(s.rows)] = turns
 
     def bit_back(s, tool, station):
-        n = len(s.rows)
-        s.bit(tool, station)
-        there, here = (next(r['to'].split('Y=')[1].split(';')[0] for r in s.rows[n:] if r['what'] == w) for w in ('over the rack of bits', 'over the next bit'))  # fmt: skip
-        for r in s.rows[n:]:  # the second bit goes home first, then the first one comes back
-            if r['what'] in ('over the rack of bits', 'over the next bit'):
-                old, new = (there, here) if 'rack' in r['what'] else (here, there)
-                r['to'] = r['to'].replace(f'Y={old}', f'Y={new}')
+        s.bit(tool, station, leave=2, take=0)
 
     def go(s, what, station, tool, x, y, **more):
         super().go(what, station, tool, x, y, **more)
-        if tool == 'Upright' and what.startswith('over the ') and what not in ('over the next screw', 'over the rack of bits', 'over the next bit'):  # fmt: skip
+        if tool == 'Upright' and what.startswith('over the ') and what not in ('over the next screw', *pr.AT_RACK):  # fmt: skip
             hit = [h for h in s.holes if math.hypot(h['x'] - x, h['y'] - y) < 0.05]
             assert hit, f'{s.name}: no picture shows the hole at {x:g} {y:g}'
             s.at_hole[len(s.rows)] = hit[-1]['hole']
@@ -116,7 +110,7 @@ def second(p):
     q.holes, q.at_hole, q.turns = p.holes, p.at_hole, p.turns
     for r in p.rows:
         to = dict(t.split('=') for t in r['to'].split(';') if t)
-        if 'X' in to and 'of bits' not in r['what'] and r['what'] not in ('home', 'over the next bit'):
+        if 'X' in to and r['what'] not in ('home', *pr.AT_RACK):
             to['X'] = f'{float(to["X"]) - SECOND:g}'
         q.rows.append(r | dict(to=';'.join(f'{k}={v}' for k, v in to.items())))
     move = lambda t: ' '.join(
@@ -385,7 +379,9 @@ def bare():
     import cellclash
 
     c = cellclash.Cell('Axis')
-    c.parts = [b for b in c.parts if b.name != 'Tray']
+    c.parts = [
+        b for b in c.parts if not b.name.startswith('Tray') or b.name.startswith('Tray ball')
+    ]  # the balls belong to the table
     return c
 
 

@@ -1,0 +1,20 @@
+part,group,pieces,grade,stock,note
+Bit lever,base,1,EN AW-6082-T6,"plate 10 mm, 210 x 100",for both drivers
+Bit lever cap,base,1,EN AW-6082-T6,plate 10 mm,"clamps the lever on the holder of the bit, Ø13"
+Bit lever rest,base,1,EN AW-6082-T6,"block 100 x 120 x 70","stands on a tray, two pins and three screws"
+Bit lever pin*,base,2,"dowel pin ISO 8734 6 m6 x 14, hardened",,bought
+Bit lever axle,base,1,"dowel pin ISO 8734 8 m6 x 70, hardened",,bought
+Bit lever bearing,base,1,bearing 688,,bought
+Bit lever roll,base,1,POM-C,round bar 30 mm,
+Bit lever weight 1,base,1,C45 bright,"flat bar 45 x 40",about 1.0 Nm
+Bit lever weight 2,base,1,C45 bright,"flat bar 45 x 40",about 2.5 Nm
+Motor lever,base,1,EN AW-6082-T6,plate 8 mm,for shafts of 8 and 5 mm
+Motor lever weight,base,1,C45 bright,flat bar 30 x 16,"the half with the heads of the screws"
+Motor lever weight 2,base,1,C45 bright,flat bar 30 x 16,"the half with the threads"
+Motor lever sleeve,base,1,EN AW-6082-T6,round bar 10 mm,
+Motor lever rest,base,1,POM-C,sheet 5 mm,
+Card pen,base,1,C45 bright,"hexagon bar 1/4 inch, 6.35 across flats",
+Card pen tip,base,1,"spring plunger M4 with a pin of 1.5 mm",,"bought. Order two"
+Lock nut socket,base,2,"C45+QT","round bar 20",one as a spare
+Lock nut socket key,base,2,"set screw ISO 4026 M5 x 10, 45H",,"bought, its hexagon is 2.5"
+Collar gauge,base,1,POM-C,round bar 20 mm,

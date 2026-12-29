@@ -1,13 +1,20 @@
 a,b,why
 Probe actuator,Probe rod,the rod runs into its actuator
-Upright bit,rail,the bit stands in the head of a screw in the rail
-Upright bit,bracket,the same in the bracket
-Upright bit,rack,the same in the rack
-Upright bit,base,the same in the base
-Upright bit,coupling,the same in the coupling
-Upright bit,pulleys with belt,the same in the hub of a pulley
-Upright bit,pinion,the same in the hub of the pinion
-Upright bit,Spare bit,one bit takes the place of the other
+=Upright bit,rail,the bit stands in the head of a screw in the rail
+=Upright bit,bracket,the same in the bracket
+=Upright bit,rack,the same in the rack
+=Upright bit,base,the same in the base
+=Upright bit,coupling,the same in the coupling
+=Upright bit,pulleys with belt,the same in the hub of a pulley
+=Upright bit,pinion,the same in the hub of the pinion
+=Upright bit,Spare bit,one bit takes the place of the other
+=Upright bit,Bit collar,the same with its collar
+=Upright bit,Bit latch,"in this model the bit goes up with its driver again, in truth it stays below the latch"
+=Upright bit collar,Bit latch,"the same, its collar"
+=Upright bit collar,Spare bit,the same
+=Upright bit holder,Spare bit,"in this model the new bit stays in the rack, in truth it goes with the driver"
+=Upright bit magnet,Spare bit,the same
+=Upright bit collar,Bit collar,the same
 Side bit,screw,the socket goes over the end of the shaft
 Side bit,lock nut,the socket holds the nut
 Side bit,socket,the bit stands in the hexagon hole of the socket

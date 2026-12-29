@@ -13,6 +13,9 @@ import numpy as np
 from cell import (
     BAR,
     BIT,
+    BIT_LOW,
+    BIT_OUT,
+    BITS,
     C0,
     CY,
     GRIP,
@@ -38,6 +41,12 @@ from kit import write
 P = PALLET
 OFF = {'Gripper': GRIP, 'Upright': UP, 'Side': SIDE, 'Probe': PROBE}
 FREE = 2461.0  # the gripper goes no lower: its motor passes over the motors of the neighbour axis
+AT_RACK = (
+    'over the rack of bits',
+    'bit into its latch',
+    'over the next bit',
+    'bit out of its latch',
+)  # these places stand on the table and not on a tray
 LEAST, MOST = 134.0, 748.0  # ends of the way of the carriage
 
 
@@ -162,14 +171,16 @@ class Program:
         self.along('back', station, 'Side', y - BIT - 26)
         self.up('Side', station)
 
-    def bit(self, tool, station):
-        """Changes the bit at the rack on the left edge of the table."""
-        x, y = C0 - 310 - 22 - XL, 270.0
-        self.go('over the rack of bits', station, tool, x, y)
-        self.down('bit down into its hole', station, tool, 2446)
+    def bit(self, tool, station, leave=0, take=2):
+        """Changes the bit at the rack on the left edge of the table. The collar of a bit goes sideways below the latch, so the magnet of the driver lets it go."""
+        x, y = BITS[0] - XL, [BITS[1] + n * BITS[2] for n in (leave, take)]
+        self.go(AT_RACK[0], station, tool, x + BIT_OUT, y[0])
+        self.down('bit down beside its latch', station, tool, BIT_LOW)
+        self.go(AT_RACK[1], station, tool, x, y[0])
         self.up(tool, station)
-        self.go('over the next bit', station, tool, x, y + 60)
-        self.down('takes the bit', station, tool, 2461)
+        self.go(AT_RACK[2], station, tool, x, y[1])
+        self.down('takes the bit', station, tool, BIT_LOW)
+        self.go(AT_RACK[3], station, tool, x + BIT_OUT, y[1])
         self.up(tool, station)
 
 
@@ -318,8 +329,8 @@ def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0, socke
         p.lay(
             'socket',
             [
-                rod('y', a, z, 7.5, y0 - 22, y0 - 0.1),
-                *plate(a - 8, a + 8, y0 - 0.1, y0 + 6, z - 8, z + 8, [(a, z, 6.6)]),
+                rod('y', a, z, 10, y0 - 22, y0 - 0.1),
+                *plate(a - 10, a + 10, y0 - 0.1, y0 + 6, z - 10, z + 10, [(a, z, 7.6)]),
             ],
             0.02,
         )
