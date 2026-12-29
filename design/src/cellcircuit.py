@@ -492,7 +492,7 @@ def wire_signal(p, d, m, typ, k, kind, text):
         p.w((m, f'{k} NO'), (n, '+'), DC, text, 0.75, 48 if n == 'Leak test' else 24, a)
         return p.w((n, '-'), p.tooth('X0', where), DZ, text, 0.75, 24, a) if n != 'Leak test' else None
     if kind == 'ai':
-        if n.startswith('Stacker lift'):
+        if d['kind'] == 'motor':  # small actuator
             return p.sig(n, 'place out', end, text)
         if n == 'Leak test':
             # out over both windings and back over both contacts of the stack: a good reading proves every wire and every pin
@@ -543,7 +543,10 @@ def wire_signal(p, d, m, typ, k, kind, text):
         p.can = d['driven_by'].split()[0]
         return None
     if kind == 'usb':
-        return p.w(('H4', f'USB {p.no}'), (n, 'USB'), 'cable', text, 'cable', 5, cable=f'W {n}')
+        at = (
+            ('H4', f'USB {p.no}') if p.team.line else (p.computer, f'USB {p.team.lan(p.cell.name)}')
+        )  # USB 1 has the RS485 port
+        return p.w(at, (n, 'USB'), 'cable', text, 'cable', 5, cable=f'W {n}')
     if kind == 'ser':
         for x in 'AB':
             p.w((m, f'{k} {x}'), (n, 'RS485 ' + x), '', text, 0.25, 5, cable='W laser bus')
@@ -603,14 +606,16 @@ def extras(p):
     D = p.dev
     if '12 V converter' in D:
         c = '12 V converter'
-        p.w(p.plus('valves', p.place(c)), (c, 'in +'), DC, 'converter for 12 V', 0.75, 24, 0.35)
-        p.w((c, 'in -'), p.tooth('X0', p.place(c)), DZ, 'converter for 12 V', 0.75, 24, 0.35)
-        for d in p.cell.devices:
-            if d['kind'] == 'motor' and num(d['volts']) == 12:
-                for x, k in (('+', 'X12'), ('-', 'X12Z')):
-                    if not p.count[k]:
-                        p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small lift', 0.75, 12, 0.5)
-                    p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
+        a = num(D[c]['amps'])
+        p.w(p.plus('valves', p.place(c)), (c, 'in +'), DC, 'converter for 12 V', 0.75, 24, a)
+        p.w((c, 'in -'), p.tooth('X0', p.place(c)), DZ, 'converter for 12 V', 0.75, 24, a)
+        small = [d for d in p.cell.devices if d['kind'] == 'motor' and num(d['volts']) == 12]
+        total = sum(num(d['amps']) for d in small)
+        for d in small:
+            for x, k in (('+', 'X12'), ('-', 'X12Z')):
+                if not p.count[k] + p.count[k + 'C']:
+                    p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small actuators', 0.75, 12, total)
+                p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small actuators', 0.5, 12, num(d['amps']))  # fmt: skip
     if '5 V converter' in D:
         c = '5 V converter'
         p.w(p.plus('modules', p.place(c)), (c, 'in +'), DC, 'converter for 5 V', 0.75, 24, 0.02)

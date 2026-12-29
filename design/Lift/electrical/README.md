@@ -31,7 +31,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 | signal | without it | what it tells |
 |---|---|---|
-| Cell may run | stop | 1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later, in |
+| Cell may run | stop | 1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over, in |
 | Power is on | no axis is enabled | 1 while both contactors of the cell are closed, in |
 | Axis lift tray sensor | the lift does not go up | 1 while the steel pad in the floor of a tray lies above it, in |
 | Axis lift gap switch | the lift does not start and wants a new bronze nut | 1 while the catch nut stands far enough below the bronze nut, in |

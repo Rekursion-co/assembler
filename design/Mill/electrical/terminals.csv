@@ -36,18 +36,6 @@ PEC,G3,cells cabinet,earth bar in the cells cabinet,23,mains of G3
 PEC,G4,cells cabinet,earth bar in the cells cabinet,28,mains of G4
 PEC,G5,cells cabinet,earth bar in the cells cabinet,33,mains of G5
 PEC,main 2,cells cabinet,earth bar in the cells cabinet,383,earth of the cell
-X home,1,cabinet,"24 V, group  home",125,X home
-X home,2,cabinet,"24 V, group  home",126,X home
-X motor,A+,cabinet,"24 V, group  motor",115,"motor cable of X motor, screened"
-X motor,A-,cabinet,"24 V, group  motor",116,"motor cable of X motor, screened"
-X motor,B+,cabinet,"24 V, group  motor",117,"motor cable of X motor, screened"
-X motor,B-,cabinet,"24 V, group  motor",118,"motor cable of X motor, screened"
-X motor encoder,0 V,cabinet,"24 V, group  motor encoder",120,encoder of X motor
-X motor encoder,5 V,cabinet,"24 V, group  motor encoder",119,encoder of X motor
-X motor encoder,A+,cabinet,"24 V, group  motor encoder",121,encoder of X motor
-X motor encoder,A-,cabinet,"24 V, group  motor encoder",122,encoder of X motor
-X motor encoder,B+,cabinet,"24 V, group  motor encoder",123,encoder of X motor
-X motor encoder,B-,cabinet,"24 V, group  motor encoder",124,encoder of X motor
 X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,52 55,zero of G2
 X0,3,cabinet,zero of 24 V,58 73,brake of Z motor
@@ -105,7 +93,7 @@ Xoutputs,1,cabinet,"24 V, group outputs",267 268,24 V for outputs
 Xoutputs,2,cabinet,"24 V, group outputs",279 314,run
 Xsensors,1,cabinet,"24 V, group sensors",221 222,24 V for sensors
 Xsensors,2,cabinet,"24 V, group sensors",256 261,1 while cone air or seal air is there
-Xsensors,3,cabinet,"24 V, group sensors",272 274,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+Xsensors,3,cabinet,"24 V, group sensors",272 274,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 Xsensors,4,cabinet,"24 V, group sensors",277 281,C
 Xsensors,5,cabinet,"24 V, group sensors",284 287,1 while air flows through the filter
 Xsensors,6,cabinet,"24 V, group sensors",290 293,1 when the bin for aluminium stands in

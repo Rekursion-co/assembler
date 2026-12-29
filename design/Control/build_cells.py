@@ -115,6 +115,10 @@ def axes(t):
             c['limits'] = [max(c['limits'][0], z(a_)), min(c['limits'][1], z(b_))]
         c['v'], c['a'] = float(a['speed']), float(a['accel'])
         c['creep'] = float(r['creep'])
+        if r['apart']:  # two motors: the encoders may differ by so much
+            c['apart'] = float(r['apart'])
+            if len(D_) < 2:
+                t.wrong(f"axis {r['axis']} has one motor, so apart means nothing")
         if kind == 'small':
             c.update(stroke=z(hi - lo), speed=c['v'], inpos=0.35)
         switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)

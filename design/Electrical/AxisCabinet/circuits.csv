@@ -2,4 +2,7 @@ circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,
 FB61,Lift,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.07,0.58,1.0,C10,FB60 C16,R6,"none, stays on in a stop",1.5,0.8,0.01,L
 FB62,Lift,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.03,0.58,1.0,C10,FB60 C16,R6,K61 and K62 in series,1.5,0.8,0.01,L
 FB63,Lift,G3,"UHP-500-48: step motors, goes off in a stop",0.08,2.29,0.75,C10,FB60 C16,R6,K61 and K62 in series,1.5,0.8,0.02,L
+FB71,Axis,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.2,0.58,1.0,C10,FB70 C16,R7,"none, stays on in a stop",1.5,0.8,0.01,L
+FB72,Axis,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.12,0.58,1.0,C10,FB70 C16,R7,K71 and K72 in series,1.5,0.8,0.01,L
+FB73,Axis,G3,"UHP-500-48: step motors, goes off in a stop",0.71,2.29,0.75,C10,FB70 C16,R7,K71 and K72 in series,1.5,0.8,0.02,L
 FB00,all,G0,"safety circuit and fans of the axis cabinet, stays on",0.3,0.6,1.0,C10,,R0,"none, stays on in a stop",2.5,1,0.0,L

@@ -14,13 +14,28 @@ OPEN = {  # what a person still has to do, by cell
         'Take the bronze nut out once and let the slide stand on the steel nut: the signal of the gap switch has to go, and the lift must not start. Do this with the platform empty and held from below.',
         'Take the motor off once with a full tray in the middle of the way: the slide has to stay where it is, held by the thread alone. This is calculated with friction from tables and nobody has tried it.',
     ),
+    'Axis': (
+        'Give each contact block 22 pins, not 12: two side by side for each of the four motor wires, because a pin carries 3 A and the largest motor takes 4 A, six for the encoder, three for the home switch, two for the brake, one for earth, and two spare. The price of the drawing counts 12.',
+        'The pins of a place without a tray are bare. The program takes the current of its motor away before a tray moves, but 24 V for the home switch and 5 V for the encoder stay there. Chips and loose screws on them blow a fuse of the drive. Put a flap over them or keep the table clean.',
+        'Measure how far the hook with a full tray and the table still go after the contactors have opened. The hatch stays locked for twice the assumed time.',
+        'The hatch has one lock and nothing else that sees it. If its key breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to the hatch (EN ISO 14119).',
+        'Take the motor off each of the three slides once: it has to stay where it is, held by its thread of 8 x 2 alone.',
+        'One axis of a line has a servo with a drive of its own for 230 V. This cell cannot run it in, people do it.',
+        'The torque rings are our own. Load each one with a weight on a lever and write its two numbers down before it turns a screw that counts (trial P29).',
+        'The registers of the module for the torque rings are not known: its leaflet has to come with the part.',
+    ),
 }
 STOPS = {  # what stops a cell besides its stop button and its lock
     'Lift': 'the open shutter of the axis cell. Then the cell pulls or pushes a tray, and the lift has no power. It gets power again by itself when the shutter has shut, because no person reaches there',
+    'Axis': 'an open shutter while the door of the lift is not shut and locked: then an arm could reach from the lift into the cell. With one of the two shut the cell goes on, so a person can fill the lift while it works. The stop button at the door of the lift stops the cell too',
 }
 LOCKED = {'Lift': 'The lock gets no current while the shutter of the axis cell is open.'}
 DOOR = {'Lift': 'door'}
-PORTS = 'Port 2 waits for the axis cell and port 3 for the long mill. '
+PORTS = 'Port 3 waits for the long mill. '
+MORE = {  # one more test before the first start
+    'Lift': 'Open the shutter of the axis cell by hand while the lift moves: it has to stop. Hold the open button of the door with the shutter open: the lock must not open.',
+    'Axis': 'Open the door of the lift with its button and push the shutter open by hand: the cell has to stop, and the blue button must do nothing until one of the two is shut. With the shutter shut the open door of the lift must not stop it. Then plug an axis into a tray and press a stop button while its motor turns: it has to lose its power with all the others.',
+}
 
 
 def name(c):
@@ -48,10 +63,10 @@ def cell(B, p):
         T += [f'It has none of its own. Drives, supplies, module and fuses stand in the {link}, and their names there begin with "{c}".']  # fmt: skip
     T += ['', '## Safety circuit', '']
     pw, lk = (' and '.join(f'`{k}`' for k in o[q]) for q in ('power', 'unlock'))
-    T += [f'- What stops it: a stop button, the {door} and {STOPS[c]}. The program stops the axes at once. {s("coast_s"):g} s later {pw} cut motors and brakes.']  # fmt: skip
+    T += [f'- What stops it: a stop button, the {door} and {STOPS[c]}. The program stops the axes at once. {s("coast_s"):g} s later {pw} cut {"motors and brakes" if any(d["kind"] == "brake" for d in p.cell.devices) else "the motors"}.']  # fmt: skip
     T += [f'- Open: press the open button beside the {door}. The machine stops. {s("wait_s"):g} s after the contactors have dropped the lock can get current over {lk}: press the button again, hold it and pull. Then the {door} has to be opened and shut once, or the blue button does nothing. {LOCKED.get(c, "")}'.rstrip()]  # fmt: skip
     T += [f'- Start: only with the blue button, after the {door} is shut and nobody presses a stop button.']
-    T += [f'- A lost supply: the contactors open, the brake shuts and the {door} stays locked. The key release of the lock opens it by hand.']  # fmt: skip
+    T += [f'- A lost supply: the contactors open, {"the brake shuts" if any(d["kind"] == "brake" and d["axis"] for d in p.cell.devices) else "the axes stand on their threads"} and the {door} stays locked. The key release of the lock opens it by hand.']  # fmt: skip
     ask = [(d['name'], d['safe_state'][3:], d['signal'].split(' (')[0]) for d in p.cell.devices if d['safe_state'].startswith('0: ')]  # fmt: skip
     T += ['', '### What the program has to ask', '', 'These signals are not part of the safety circuit. The program reads them before each start and while the machine works, and stops it itself.', '']  # fmt: skip
     T += table(ask, ('signal', 'without it', 'what it tells'))
@@ -70,7 +85,7 @@ def cell(B, p):
         'Supplies alone: 24 V and 48 V with all fuses out. Then one fuse after the other.',
         f'Contactors by hand: take one of {pw} out of action. The machine must still stop with the other one, and it must not start again.',
         f'Pull one wire of each channel of the lock. The machine stops. Take the mains away while the {door} is locked: it must stay locked. If it opens, the lock is the wrong kind (SLC-M): it has to be the SLC-F.',
-        *(['Open the shutter of the axis cell by hand while the lift moves: it has to stop. Hold the open button of the door with the shutter open: the lock must not open.'] if c == 'Lift' else []),
+        MORE[c],
     ), 1)]  # fmt: skip
     T += ['', '## Still open', ''] + ['- ' + x for x in OPEN[c]]
     T += ['- Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of valves and sensors are plain names, the numbers stand in the leaflets.', '']  # fmt: skip

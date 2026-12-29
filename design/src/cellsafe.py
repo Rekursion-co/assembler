@@ -23,6 +23,12 @@ LAST = (
 )  # came after the others and takes what is left, so the inputs of the other cells keep their terminals
 # openings that nobody reaches into: power goes when they open and comes back by itself when they shut
 AUTO = ('leaf', 'Shutter')
+WAY = {
+    'Axis': {
+        'Shutter switch': 'the shutter to the lift is shut',
+        'Axis lift door lock': 'the door of the lift is shut and locked',
+    }
+}
 WARN_S = 5.0  # horn of the line: its two signals may differ for this long at each start
 PLUS = {'X24A': 'controller', 'X24B': 'contacts and locks'}  # two fuses behind the supply G0
 ZERO = ('X0C', '0')
@@ -144,12 +150,16 @@ def design(cells, setting, set_=cellsets.CELLS):
         other = [d for d in have if have[d]['kind'] == 'lock' and d not in locks + hatch]
         inputs[c] = dict(locks=locks, groups=[[d] for d in locks] + ([hatch] if hatch else []) + [[d] for d in other])
         inputs[c]['pairs'] = [None if g[0] in LAST else ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
+        if not set_.line:  # what comes later moves no terminal of the cells before it
+            inputs[c]['reset'], inputs[c]['open'] = ctl.one(f'{c} reset'), ctl.one(f'{c} open button')
     for c in cells:
         have = kinds[c]
-        inputs[c]['reset'] = ctl.one(f'{c} reset')
         I = inputs[c]
+        if set_.line:
+            I['reset'] = ctl.one(f'{c} reset')
         I['buttons'] = sorted(d for d in have if d.startswith('Open button'))
-        I['open'] = ctl.one(f'{c} open button') if I['buttons'] else None
+        if set_.line:
+            I['open'] = ctl.one(f'{c} open button') if I['buttons'] else None
         # the lock whose hatch stands nearest to the button
         names = [have[b]['near'] for b in I['buttons']]
         I['locks'].sort(key=lambda d: names.index(have[d]['near']) if have[d]['near'] in names else 9)
@@ -160,7 +170,7 @@ def design(cells, setting, set_=cellsets.CELLS):
         I = inputs[c]
         I['pairs'] = [q or ctl.pair(f'{c} {g[0]}') for g, q in zip(I['groups'], I['pairs'])]
 
-    out = {}
+    out, seen = {}, {}
     for n, letter, c in zip(set_.numbers, set_.letters, cells):
         I, have, p = inputs[c], kinds[c], letter + '_'
         k = [f'K{n}{i}' for i in range(1, 6)]
@@ -215,6 +225,11 @@ def design(cells, setting, set_=cellsets.CELLS):
                 for a, b in zip(t, ('+', '-', 'out')):
                     w(c, ('A14', str(a)), (d, b), d, f'WB {d}', 0.34)
         good += [v for d, v in gates.items() if d != 'Small wheel switch' and not any(a in d for a in AUTO)]
+        if c in WAY:  # two openings in a row lead to this cell, and one of them has to be shut
+            here = [seen[d] for d in WAY[c]]
+            L[c].append((p + 'WAY', 'OR', ' '.join(here), '', '', ' or '.join(WAY[c].values())))
+            good.append(p + 'WAY')
+        seen |= gates
         auto = [v for d, v in gates.items() if 'Shutter' in d]
         may = [p + 'RST', *(['LINE'] if set_.line else []), *auto]
         if o:

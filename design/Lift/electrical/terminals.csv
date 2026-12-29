@@ -24,22 +24,22 @@ X0C,4,axis cabinet,zero of 24 V in the axis cabinet,53 56,zero of G1
 X0C,5,axis cabinet,zero of 24 V in the axis cabinet,66 70,1 while the steel pad in the floor of a tray lies above it
 X1C,1,axis cabinet,signals from the field,67 68,1 while the steel pad in the floor of a tray lies above it
 X1C,2,axis cabinet,signals from the field,71 72,1 while the catch nut stands far enough below the bronze nut
-XA,5,axis cabinet,strip of the safety circuit,73 74,"Axis lift door lock, channel 1"
-XA,6,axis cabinet,strip of the safety circuit,75 76,"Axis lift door lock, channel 1"
-XA,7,axis cabinet,strip of the safety circuit,77 78,"Axis lift door lock, channel 2"
-XA,8,axis cabinet,strip of the safety circuit,79 80,"Axis lift door lock, channel 2"
-XA,9,axis cabinet,strip of the safety circuit,81 82,"Shutter switch, channel 1"
-XA,10,axis cabinet,strip of the safety circuit,83 84,"Shutter switch, channel 1"
-XA,11,axis cabinet,strip of the safety circuit,85 86,"Shutter switch, channel 2"
-XA,12,axis cabinet,strip of the safety circuit,87 88,"Shutter switch, channel 2"
-XA,13,axis cabinet,strip of the safety circuit,89 90,open button not pressed
-XA,14,axis cabinet,strip of the safety circuit,91 92,open button not pressed
-XA,15,axis cabinet,strip of the safety circuit,107 108,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,16,axis cabinet,strip of the safety circuit,109 110,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,17,axis cabinet,strip of the safety circuit,112 113,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,18,axis cabinet,strip of the safety circuit,114 115,"solenoid of Axis lift door lock, zero"
-XA,19,axis cabinet,strip of the safety circuit,118 119,reset
-XA,20,axis cabinet,strip of the safety circuit,120 121,reset
+XA,7,axis cabinet,strip of the safety circuit,73 74,"Axis lift door lock, channel 1"
+XA,8,axis cabinet,strip of the safety circuit,75 76,"Axis lift door lock, channel 1"
+XA,9,axis cabinet,strip of the safety circuit,77 78,"Axis lift door lock, channel 2"
+XA,10,axis cabinet,strip of the safety circuit,79 80,"Axis lift door lock, channel 2"
+XA,11,axis cabinet,strip of the safety circuit,81 82,"Shutter switch, channel 1"
+XA,12,axis cabinet,strip of the safety circuit,83 84,"Shutter switch, channel 1"
+XA,13,axis cabinet,strip of the safety circuit,85 86,"Shutter switch, channel 2"
+XA,14,axis cabinet,strip of the safety circuit,87 88,"Shutter switch, channel 2"
+XA,15,axis cabinet,strip of the safety circuit,89 90,open button not pressed
+XA,16,axis cabinet,strip of the safety circuit,91 92,open button not pressed
+XA,17,axis cabinet,strip of the safety circuit,107 108,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,18,axis cabinet,strip of the safety circuit,109 110,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,19,axis cabinet,strip of the safety circuit,112 113,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,20,axis cabinet,strip of the safety circuit,114 115,"solenoid of Axis lift door lock, zero"
+XA,21,axis cabinet,strip of the safety circuit,118 119,reset
+XA,22,axis cabinet,strip of the safety circuit,120 121,reset
 XbrakesC,1,axis cabinet,"24 V, group brakes",43 44,24 V for brakes
 XbrakesC,2,axis cabinet,"24 V, group brakes",49,Axis lift home
 XmodulesC,1,axis cabinet,"24 V, group modules",54 55,24 V for modules

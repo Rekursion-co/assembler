@@ -67,9 +67,15 @@ def balance(B):
     return [*B['circuits'], *B['common'].circuits]
 
 
+def known_loops(cell):
+    """A new cell gets its wires before its loops, because the loops need to know the cables."""
+    p = celldevices.H / f'{cell}/data/loops.csv'
+    return celldevices.rd(p) if p.exists() else []
+
+
 def moving(cell, line):
     """Chains, straps and soft leads of the cables that go to moving parts: data/loops.csv of src/cellloops.py."""
-    loops = celldevices.rd(f'{cell}/data/loops.csv')
+    loops = known_loops(cell)
     chains = C.defaultdict(list)
     for r in loops:
         if r['kind'].startswith('chain'):
@@ -272,7 +278,9 @@ def cell(B, p, n):
 
 def loops(c):
     """The cables that go to moving parts, from data/loops.csv and inputs/cell_leads.csv."""
-    L = celldevices.rd(f'{c}/data/loops.csv')
+    L = known_loops(c)
+    if not L:
+        return ['', '## Cables that move', '', 'Nobody has looked for their places yet: `python design/src/cellloops.py` does that as soon as the drawings of the cell stand. Their lengths are counted from place to place.']  # fmt: skip
     T = ['', '## Cables that move', '', f'{len(L)} bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.', '']  # fmt: skip
     T += table([(r['group'], r['carried_by'], r['cables'], r['kind'], r['bend_mm'], r['length_mm'], r['strap_moving'], r['strap_still']) for r in L], ('to', 'from', 'cables', 'as', 'bend, mm', 'length, mm', 'strap that moves', 'strap that stands'))  # fmt: skip
     T += ['', 'A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.', '']  # fmt: skip

@@ -2,7 +2,7 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: all four cells stop,yes,"a person at the cell must be able to stop it. Its plate has to say that it stops the four cells and not the line. In inputs/more.csv it is part of the line for control and safety"
 *,Reset button,button,,front,reset button blue 1 NO,24,0.5,0.02,safety,open: no start,yes,no cell starts by itself after a stop or an open hatch
 *,Stack light,lamp,,front,stack light three colours 24 V,24,5,0.2,"do:red, stopped by a fault;do:yellow, wants a person;do:green, works",dark,no,a person has to see from the aisle what the cell wants
-*,Cell may run,other,,control,,24,0,0.01,"di:1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later",0: stop,no,status output of the safety module. The program needs it for a controlled stop
+*,Cell may run,other,,control,,24,0,0.01,"di:1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over",0: stop,no,status output of the safety module. The program needs it for a controlled stop
 *,Power is on,other,,control,,24,0,0.01,di:1 while both contactors of the cell are closed,0: no axis is enabled,no,"closed contacts of both contactors in series"
 *,Cabinet thermometer,thermometer,,control,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the cabinet is small and warm
 *,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,6,0.25,"do:run",off,no,takes the heat of drives and supplies away
@@ -70,7 +70,7 @@ Motors,Oven heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do
 Motors,Heaters are cut,other,,control,,24,0,0.01,"di:1 while both heater contactors have dropped out",,no,"the program asks for it before each start. At 0 in a stop one of the two hangs"
 Motors,Heater contactor 1,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the limit contacts of the two temperature controllers"
 Motors,Heater contactor 2,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the two thermostats that a person has to reset"
-Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.35,none,off,no,"for the small lift of the stacker"
+Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,1.2,none,off,no,"for the four small actuators: lift of the stacker, cutter, contacts and hand. 24 W at 12 V when all move"
 Motors,Press spring switch,limit,,Press spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the springs under the press give 2.6 kN or more",,no,"no drive of the cell can tell the force of the press"
 Motors,Join spring switch,limit,,Join spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the press pin pushes with 0.5 kN or more",,no,"no drive of the cell can tell the force of the press pin"
 Motors,5 V converter,supply,,control,converter 24 V to 5 V,24,0,0.02,none,off,no,"for the button that weighs the torque in the nest. Its signal is a share of these 5 V, so weigh it again after the converter was changed"
@@ -85,3 +85,14 @@ Lift,Open button,button,,Axis lift door lock,open button 1 NC and 1 NO,24,0.5,0.
 Lift,Shutter switch,lock,,at 1200 -76 2440,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the lift has no power,yes,"finding F169: it stands at the shutter of the axis cell. While the shutter is open the cell pulls or pushes a tray, then the lift has no power and its door stays locked"
 Lift,Axis lift tray sensor,limit,,Axis lift tray sensor,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the steel pad in the floor of a tray lies above it",0: the lift does not go up,no,a tray that lies crooked or not at all
 Lift,Axis lift gap switch,limit,,Axis lift gap switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the catch nut stands far enough below the bronze nut",0: the lift does not start and wants a new bronze nut,no,"finding F169: the bronze wears. When 1.5 mm are gone this signal goes, long before the steel nut carries"
+Axis,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: all cells of the axis cabinet stop,yes,"for the person on the ladder at the hatch. The one at the door of the lift stops the same machines. Its plate has to say that it does not stop the line"
+Axis,Cabinet thermometer,none,,,,,,,,,,"its box holds one card without heat, the drives stand in the axis cabinet"
+Axis,Cabinet fan,none,,,,,,,,,,"the same"
+Axis,Open button,button,,front,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock of the hatch beside it while it is held
+Axis,Tray motor 1,motor,,Contact block,M57,48,,,step,"no current, the axis in the tray stands",no,"finding F161: the motor of the axis that is tested. Its wires end at the contact block of the first place, the tray and its plug go on from there. It hangs on the 48 V of the others, so a stop takes its power too. The wires stand the largest motor of the kinds, and the drive gets the current of the real one from the list of the axis"
+Axis,Tray motor 2,motor,,Contact block 2,M57,48,,,step,"no current, the axis in the tray stands",no,the same at the second place
+Axis,Tray sensor 1,limit,,Contact block,micro switch SS-01GL,24,0,0.01,"di:1 while a tray lies against the stop of the first place",0: no work there and no current for its motor,no,"a plug that sits only half burns its pins"
+Axis,Tray sensor 2,limit,,Contact block 2,micro switch SS-01GL,24,0,0.01,"di:1 while a tray lies against the stop of the second place",0: no work there and no current for its motor,no,the same
+Axis,Shutter shut switch,limit,,at 1034 47 2470,micro switch SS-01GL,24,0,0.01,"di:1 while the shutter is shut",0: the table and the hook stay where they are,no,"a rubber wheel moves the shutter and may slip, so the encoder of its motor does not know the place"
+Axis,Shutter open switch,limit,,at 1728 47 2470,micro switch SS-01GL,24,0,0.01,"di:1 while the shutter is wide open",0: the hook does not go through,no,the same
+Axis,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.6,none,off,no,"for the two small actuators of hook and probe"

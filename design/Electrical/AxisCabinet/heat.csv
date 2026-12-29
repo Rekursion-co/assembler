@@ -1,2 +1,3 @@
 cabinet,loss_W,walls_W_K,fans,air_m3_h,inside_C,limit_C
-axis cabinet,73,9.7,1,55,32.6,45
+axis cabinet,131,9.7,1,55,34.6,45
+Axis: Control box,1,0.8,0,0,31.2,45

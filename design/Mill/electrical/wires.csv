@@ -270,8 +270,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 269,Stack light,red,M2,15,W Stack light,core 2,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
 270,Stack light,yellow,M2,16,W Stack light,core 3,0.5,2.0,24,0.2,0.13,no,"yellow, wants a person"
 271,Stack light,green,M4,9,W Stack light,core 4,0.5,2.0,24,0.2,0.13,no,"green, works"
-272,Xsensors,3.1,K25,11,W state,core 1,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-273,K25,14,M2,5,W state,core 2,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+272,Xsensors,3.1,K25,11,W state,core 1,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+273,K25,14,M2,5,W state,core 2,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 274,Xsensors,3.2,K21,13,W state,core 3,0.5,5.2,24,0.02,0.03,no,1 while both contactors of the cell are closed
 275,K21,14,K22,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
 276,K22,14,M2,6,W state,core 4,0.5,5.2,24,0.02,0.03,no,1 while both contactors of the cell are closed

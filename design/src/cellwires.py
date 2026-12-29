@@ -12,6 +12,7 @@ import csv
 import io
 import itertools
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -199,13 +200,20 @@ def phases(plans, line):
     return main, best[1], best[2]
 
 
+def is_strip(d):
+    """A block of terminals in a cabinet. An axis has the same letter, but the motor and the switch of X have a space in their names."""
+    if ' ' in d:
+        return False
+    return d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '0123' and not d.startswith('FB')  # fmt: skip
+
+
 def terminals(plan, wires):
     """[(strip, number, wires on it)], one line for each terminal of a comb or a strip."""
     use = C.OrderedDict()
     for w in wires:
         for e in ('from', 'to'):
             d, t = w[e + '_device'], w[e + '_terminal']
-            if d.startswith('X') and d not in ('XP', 'X24A', 'X24B', 'X24K') or d.startswith('PE') or d.startswith('F') and d[1:2] in '0123' and not d.startswith('FB'):  # fmt: skip
+            if is_strip(d):
                 use.setdefault((d, t.split('.')[0]), []).append((w['wire'], w['use']))
     place = lambda d: plan.home.get(d, plan.big if d in ('XA', 'X0C', 'PEC', 'F0') else 'cabinet')
     out = []
@@ -243,6 +251,8 @@ def cables(W, big=cellsets.CELLS.cabinet):
             r['screen'] = 'yes, on earth at the drive'
         elif w['cable'] in SCREENED:
             r['screen'] = f"yes, on earth at terminal {SCREENED[w['cable']]} of the input board only"
+        elif re.fullmatch(r'\d[ES][+-]', w['from_terminal']):  # LC3
+            r['screen'] = 'yes, on earth at the module only: a bridge gives some millivolts'
     return [{('from' if k == 'from_' else k): v for k, v in r.items()} for r in out.values()]
 
 
@@ -273,7 +283,7 @@ def losses(cells, shelves, at, shared, set_):
         if 'wall' in n:
             continue
         fans = set_.fans if n == big else 1
-        if n.startswith('Gauge'):
+        if n != big and s.height < 200:  # a small box has no fan
             fans = 0
         out.append(cellcabinet.heat(L[n], s, fans))
     return out
