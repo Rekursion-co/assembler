@@ -49,7 +49,7 @@ All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons
 
 ## How it works
 
-1. **Load.** A person lays the parts of one axis, sometimes of two, into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
+1. **Load.** A person lays the parts of one axis, or of half an axis, into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
 2. **Fetch.** A hook pulls the tray in. There are two places: one tray waits while the other is worked on.
 3. **Look.** A camera finds the holes.
 4. **Set the rail.** The jaws press it against a ground edge in the nest, right beside each screw. The driver turns the screw until a ring has measured the right torque.
@@ -63,19 +63,32 @@ It works with the bought parts that the plan of a line has today and with our ow
 
 ## Nests
 
-Each kind of axis needs its own set of nests, 81 kinds in a line. Nobody draws them by hand. [`src/nests.py`](src/nests.py) takes the model of an axis, looks for a place on the tray for each part, plays every move of the cell on it, and makes the nests round the parts. It writes a [drawing of every tray](build/nests.pdf), the [list of the nests](data/nests.csv), and what stays with people for each axis ([by_hand.csv](data/by_hand.csv)).
+Each kind of tray needs its own set of nests: 75 kinds in a line. `src/lists.py` makes tray and moves from the model of an axis. [`src/nests.py`](src/nests.py) turns that into prints: it adds walls beside the parts, something under each part that would hang in the air, and a foot with two dowels and a screw. Then it plays every move of the tray against them, and leaves out what a tool or a part would touch. It writes a [drawing of every tray](build/nests.pdf) and the [list of the nests](data/nests.csv).
 
 | | |
 |---|---:|
-| Kinds of axes, axes in a line | 81, 141 |
-| Different nests | 216, 9.0 kg of PETG |
-| Steps that the cell does, and people | 1,879, 737 |
-| Heaviest tray | 9.1 kg |
-| **Axes on one tray** | **0.89** |
+| Axes in a line | 141 |
+| Completely on trays, with something for people, not at all | 81, 44, 16 |
+| Kinds of trays with nests | 75 |
+| Nests | 341, of them 296 printed: 14.3 kg of PETG |
+| Ground edges of steel, one for each length of rail | 45 |
+| Nests in which a part could still slide to one side, because a tool needs the place of the wall | 92 |
+| **Trays for one line** | **152** |
 
-**The last number is worse than we thought.** The count of hours below expects two axes on a tray. Most trays hold one, and some axes need two trays, so a line needs 159 trays and not 71. That costs about 9 hours more of people's time (F160).
+**The last number is worse than we thought.** The count of hours below expects two axes on a tray. Now 98 axes need a tray of their own and 27 need two, so a line needs 152 trays and not 71. That costs about 9 hours more of people's time (F160).
 
-It also makes nests for axes that it has never seen: ten axes drawn by chance, with other rails, motors and brackets, all got nests and moves without a collision.
+Why an axis does not go on a tray, or not completely, stands beside it in [axes_on_trays.csv](data/axes_on_trays.csv).
+
+## Bits, camera and levers
+
+- **Bits.** Five places at the left edge of the table. Each bit carries a collar and stands on it. A fork over the collars, open to the right, holds the bit back when the driver goes up. So the driver leaves a bit from the side and takes the next one from above. The second place stays free for the change, the third one is for the clamp screws.
+- **Camera.** Two pins and two edges set it. A new camera looks at the same place again within about 0.3 mm (calculated).
+- **What a newton metre is.** A person shows it to both torque rings with a lever of 100 mm and a weight of 1.0 or 2.6 kg that hangs beside the table. The same lever fits both drivers, and one block on a tray carries its rest and a roll for the upright one. A small lever with its weight fixed on it does the same for the motor of an axis.
+- **Pen, socket, gauge.** The pen stands in the driver like a bit and marks the camera card. The socket takes the lock nut. The gauge sets the collars on the bits.
+
+Levers, pen and socket are loose parts with [their own sheets](bench/build/README.md). `src/bench.py` draws them and plays both levers on the cell: they turn by 25 degrees without touching anything.
+
+**How the big lever goes on.** Table away (X -599), tools near the hatch (Y -120), upright driver 32 mm down. A person clamps the lever on through the hatch. On the upright driver its cap looks at the hatch, on the lying one it looks up. Then the hatch closes, and the upright driver turns the lever by 180 degrees. The tools drive over the place of the rest, and the table brings the rest under the lever, which stands 3 degrees higher until then. Last, the person hangs the weight on its string. All these moves are played without a hit. In the model a block of 80 mm finds its way from the hatch to the lever and to the weight. No hand has tried it.
 
 ## What fits
 
@@ -108,7 +121,7 @@ It also makes nests for axes that it has never seen: ten axes drawn by chance, w
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 5,160 |
+| The cell, with freight and 20 % reserve | 5,630 |
 | of this the platform with a rail | 1,170 |
 | The lift for its trays | 620 |
 | Bits, grease and wipes for one line | 70 |
@@ -168,17 +181,21 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 | [`electrical/`](electrical/README.md) | Devices, wires, terminals, safety circuit, tests before the first start |
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | The moves with six trays |
-| `src/nests.py` | Nests, trays and moves for every kind of axis of the line |
+| `src/lists.py` | Tray and moves for every kind of axis of the line |
+| `src/nests.py` | The nests of these trays as prints and drawings |
 | [`build/`](build/README.md) | Sheets with tolerances, cut list, order of assembly, measuring list, nests |
 | `src/work.py` | The count of steps, the hours of the cell, and 60 plans of the line for each case |
+| `src/bench.py` | Levers, pen, socket and gauge, tables in `bench/` |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Axis/src/cell.py                 # parts, screws, axes
 python design/Axis/src/program.py              # moves
-python design/Axis/src/nests.py                # nests of all kinds, ten minutes. --check: a quarter of a minute, --test: planted faults and ten strange axes
-python design/Axis/src/nests.py --stl 12 FOLDER # the nests of kind 12 for the printer
+python design/Axis/src/lists.py                # trays and moves of all kinds. --check, --test: planted faults and ten strange axes
+python design/Axis/src/nests.py                # nests of the trays that changed. --again: all, more than an hour. --check: is a tray without its drawing? --test
+python design/Axis/src/nests.py --stl "rail 472 mm" FOLDER # the nests of one tray for the printer
+python design/Axis/src/bench.py                # levers, pen and socket. --check, --test
 python design/src/cellsheets.py Axis           # sheets and lists for the workshop
 python design/Axis/src/work.py --quick         # the count of steps
 python design/Axis/src/work.py                 # and the plans of the line, a quarter of an hour

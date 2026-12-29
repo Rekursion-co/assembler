@@ -3,9 +3,9 @@ aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
 steel,0,2.6,kg,the same
 trays,3,18,cell,"three more trays, 3.5 kg of aluminium each, so that people fill them while the cell works. Own parts"
 plugs of the trays,5,9,cell,"contact plate, cables and two plugs on each tray"
-nests,81,1.78,cell,"similar: 9.0 kg of PETG for all kinds (data/nests.csv), 111 g for each, ThriftyMake US$15.99 per kg. Material only. https://www.matterhackers.com/store/c/thriftymake-filament/thriftymake-petg seen 28 December 2026"
+nests,75,3.06,cell,"similar: 14.3 kg of PETG for all kinds of trays (data/nests.csv), 191 g for each, ThriftyMake US$15.99 per kg. Material only. https://www.matterhackers.com/store/c/thriftymake-filament/thriftymake-petg seen 28 December 2026"
 screw plates and combs,10,4,cell,own parts
-ground edges,4,36.29,cell,"similar: Two plates of ground tool steel 1.5x100x500 GBP 43.99 without tax, cut into strips for four edges, and 0.69 kg of aluminium each at 48.9 PLN per kg (ebmia.pl). 500 long, so two pieces for 640. https://cromwell.co.uk/shop/materials-maintenance-and-standard-parts/ground-flat-stock/1-5mmx100mmx500mm-groundflat-stock/p/IND4133210L seen 28 December 2026"
+ground edges,45,8.46,cell,"similar: One for each length of rail in data/nests.csv, together 8.3 m long and 21.5 wide. Five plates of ground tool steel 1.5x100x500, GBP 43.99 each without tax, cut into strips, on 8.4 kg of aluminium at 48.9 PLN per kg (ebmia.pl). https://cromwell.co.uk/shop/materials-maintenance-and-standard-parts/ground-flat-stock/1-5mmx100mmx500mm-groundflat-stock/p/IND4133210L seen 28 December 2026"
 step drives,3,38.97,cell,"similar: Our own board D4 from electronics/D4: US$38.97 at a board house, from its parts list read on 2026-12-26. I checked four main parts on lcsc.com, three agree. The bare board and the assembly are similar prices. https://www.lcsc.com/product-detail/C2970837.html seen 28 December 2026"
 drive for the motor under test,1,149,cell,"similar: ODrive S1, 48 V, reads the current. US$149.00 read in a search result, the shop itself refused automated reading. https://shop.odriverobotics.com/products/odrive-s1 seen 28 December 2026"
 controller,1,95,cell,"small computer with a touch screen, as in the line"
@@ -20,3 +20,4 @@ share of the lift,1,620,lift,what design/Lift costs more so that it also reaches
 platform with a rail,1,879,cell,"similar: Tri-Arc WLWP152436SL, five steps, deck of 610 x 914 mm at 1,270 mm, rail of 914 mm on three sides, base 889 x 1,803 mm, four wheels with a lock, 360 kg. Read in a search result, Zoro asked US$831 to 889 and US$380 to 400 for the freight. https://www.globalindustrial.com/p/5-step-800-lb-capacity-work-platform-with-24-w-x-36-l-platform seen 29 December 2026"
 nut M8,5,0.05,cell,"guess: ISO 4032, one below each foot and one spare. No price seen, assumption"
 "shim rings 6 x 12, 0.1 to 1 mm, a set",1,3,cell,"guess: rings DIN 988 for the play of the jaw screw. No price seen, assumption"
+"levers with weights, pen, socket",1,35,cell,"the set in bench/: 3 kg of aluminium, 4 kg of steel at the prices above, US$8 for bought parts. Own parts, material only"

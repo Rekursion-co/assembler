@@ -36,6 +36,16 @@ CY = 450.0  # the carriage as drawn: the line of the upright driver
 PROBE, GRIP, UP, SIDE = -81.5, -48.0, 0.0, 48.0  # tools along y from there
 OPEN, WAY = 46.0, 43.0  # half the way between the open jaws, and how far each one closes
 BIT = 60.0  # point of the lying bit in front of its driver
+BITS = (
+    C0 - 332,
+    270.0,
+    30.0,
+)  # rack of the bits: x and y of the first one with the table at home, and the way to the next
+BIT_LOW = 2446.0  # so high stands the point of a bit in the rack
+BIT_OUT = (
+    12.0  # so far the driver goes to the right, away from the edge of the table, before a bit is clear of the latch
+)
+COLLAR = 11.0, 13.0  # lower and upper face of the collar on a bit, over its point
 BAR = 762.0  # hook bar of a tray in the cell
 OUT = -862.0  # the hook goes this far to the lift
 SHUT = 322.0  # way of the shutter
@@ -96,6 +106,17 @@ def bed(c):
     return tubes, s, p, e
 
 
+def bit(x, y, z):
+    """A bit of 25 mm that stands on its point."""
+    return [rod('z', x, y, 2, z, z + 11), rod('z', x, y, 3.17, z + 11, z + 25)]
+
+
+def collar(c, group, x, y, z, on):
+    q = c.add(f'{on} collar' if group != 'X' else 'Bit collar', group, rod('z', x, y, 6, z + COLLAR[0], z + COLLAR[1]), 'sheet', ST, cut=[rod('z', x, y, 3.2, z, z + 25)], note='its hole is a hexagon of 6.45 across flats')  # fmt: skip
+    c.hold(q, on, 'glued on the lower end of the hexagon with retaining compound, in a gauge')
+    return q
+
+
 def table(c, plate, end):
     """Plate on six rail blocks with two places for trays, moved by a ball screw."""
     g, m = 'base', 'X'
@@ -138,15 +159,26 @@ def table(c, plate, end):
         k = c.buy('Contact block', m, box(x - 33, x + 33, YN, 782, 2439, 2451), 'contact block', note='22 sprung pins in two rows, 5 mm apart. Motor, encoder and home switch of the axis are plugged into the tray')  # fmt: skip
         for d in (-30, 30):
             c.screw('M3', 20, (x + d, 776, 2451), (0, 0, -1), [k, s])
-    # bits wait at the left edge of the table
-    xb = C0 - 332
-    r = c.add('Bit rack', m, [box(xb - 23, xb + 52, 240, 395, lo - 10, lo), box(xb - 23, x0 - 1, 240, 395, lo, 2446)], 'mill', AL,
-              cut=[rod('z', xb, 270 + 30 * i, 3.4, 2430, 2447) for i in range(5)])  # fmt: skip
+    # bits wait at the left edge of the table. Each stands on its collar, and a fork over the collar holds it back when the magnet of a driver goes up
+    xb, low, top = BITS[0], BIT_LOW + COLLAR[0], BIT_LOW + COLLAR[0] + 4.0
+    at = [BITS[1] + BITS[2] * i for i in range(5)]
+    slot = lambda r, z0, z1: [
+        q for y in at for q in (rod('z', xb, y, r, z0, z1), box(xb, x0, y - r, y + r, z0, z1))
+    ]  # noqa: E731
+    r = c.add('Bit rack', m, [box(xb - 23, xb + 52, 240, 395, lo - 10, lo), box(xb - 23, x0 - 1, 240, 395, lo, low)], 'mill', AL,
+              cut=[*slot(3, BIT_LOW - 4, low + 1), *(rod('z', xb - 6, y, 2.5, low - 3, low + 1) for y in at)])  # fmt: skip
     for y in (260, 375):
         c.screw('M5', 12, (xb + 44, y, hi), (0, 0, -1), [t, r], sink=5)
-    for i in range(5):
-        b = c.buy('Spare bit', m, rod('z', xb, 270 + 30 * i, 3.2, 2436, 2461), 'bit')
-        c.hold(b, r, 'stands in its hole')
+    f = c.add('Bit latch', m, box(xb - 23, x0 - 1, 240, 395, low, top), 'mill', AL, cut=[*slot(6.5, low - 1, low + 2.4), *slot(3.9, low + 2, top + 1)], note='its fingers stand over the collars of the bits. Hard anodised')  # fmt: skip
+    for y in (v - 15 for v in at):
+        c.screw('M3', 12, (xb - 15, y, top), (0, 0, -1), [f, r])
+    for y in at:
+        i = c.buy('Bit rack magnet', m, rod('z', xb - 6, y, 2.5, low - 3, low), 'magnet 5x3')
+        c.hold(i, r, 'glued into its hole, flush')
+    for y in at[2:]:  # the bit of the first place is in the driver, the second place stays free for the change
+        b = c.buy('Spare bit', m, bit(xb, y, BIT_LOW), 'bit')
+        c.hold(b, r, 'its collar stands on the rack, the magnet beside it holds it')
+        collar(c, m, xb, y, BIT_LOW, b)
     # ball screw 12 x 10
     y, z, u = YC, 2393.0, C0 + 249
     h = c.add('X nut housing', m, box(u, u + 30, y - 25, y + 25, 2378, lo), 'mill', AL, cut=[rod('x', y, z, 11.1, u - 1, u + 31)])  # fmt: skip
@@ -473,12 +505,13 @@ def tools(c, plate, shelf):
     y = CY + UP
     q, _ = driver(c, slide(c, plate, shelf, 'Upright', y, 'Upright', 'lifts the upright driver'), 'Upright', y, 'Upright')  # fmt: skip
     hexagon = 'its hexagon is 6.35 across flats'
-    h = c.add('Upright bit holder', 'Bit U', rod('z', XT, y, 6.5, 2520, 2583), 'turn', HARD, cut=[rod('z', XT, y, 4, 2560, 2584), rod('z', XT, y, 3.3, 2519, 2533)], note=hexagon)  # fmt: skip
+    h = c.add('Upright bit holder', 'Bit U', rod('z', XT, y, 6.5, 2520.6, 2583), 'turn', HARD, cut=[rod('z', XT, y, 4, 2560, 2584), rod('z', XT, y, 3.3, 2519, 2533)], note=hexagon)  # fmt: skip
     c.hold(h, q, 'glued on the shaft with retaining compound, 250 °C take it off')
     i = c.buy('Upright bit magnet', 'Bit U', rod('z', XT, y, 2.5, 2530, 2533), 'magnet 5x3')
     c.hold(i, h, 'glued into the bottom of the hexagon')
-    b = c.buy('Upright bit', 'Bit U', [rod('z', XT, y, 2, TIP, 2516), rod('z', XT, y, 3.17, 2516, 2530)], 'bit')
+    b = c.buy('Upright bit', 'Bit U', bit(XT, y, TIP), 'bit')
     c.hold(b, h, 'the magnet holds it in the hexagon')
+    collar(c, 'Bit U', XT, y, TIP, b)
     c.axis('Upright turn', 'Bit U', 'Upright', 'turn', (0, 0, 1), (XT, y, 0), -72000, 72000, 0, 'M42', 36, 'turns the bit, 100 turns a minute', gear=10.0, speed=600, accel=4000, eff=0.8)  # fmt: skip
     # driver that lies along y. Its head is bored from above for the shaft of the gear and from the end for the second shaft
     y = CY + SIDE
@@ -542,11 +575,16 @@ def tools(c, plate, shelf):
     c.hold(s, b, 'thread M3')
     c.axis('Probe', m, 'Y', 'slide', (0, 0, 1), (0, 0, 0), -50, 0, 0, 'A15', 1, 'lets the probe down', speed=20, accel=200)  # fmt: skip
     # camera
-    a = c.add('Camera arm', 'Y', box(984, 1111, CY + 74, CY + 80, 2636, 2673), 'mill', AL)
+    a = c.add('Camera arm', 'Y', [box(984, 1111, CY + 74, CY + 80, 2636, 2673), box(1076, 1111, CY + 71, CY + 74, 2662.1, 2665), box(1076, 1078.9, CY + 71, CY + 74, 2636, 2662.1)], 'mill', AL, note='two edges for the housing of the camera')  # fmt: skip
     for z in (2642, 2667):
         c.screw('M4', 16, (990, CY + 80, z), (0, -1, 0), [a, plate], sink=2)
+    for z in (2648, 2661):  # a new camera looks at the same place again
+        i = c.buy('Camera stop', 'Y', rod('y', 990, z, 1.5, CY + 64, CY + 80), 'dowel pin 3x16')
+        for part in (a, plate):
+            c.names[part]['cut'].append(rod('y', 990, z, 1.5, CY + 63.5, CY + 81))
+        c.hold(i, a, 'pressed in, it slides into its hole in the tool plate')
     q = c.buy('Camera', 'Y', [box(1079, 1111, CY + 42, CY + 74, 2636, 2662), rod('z', 1095, CY + 58, 8, 2628, 2636)], 'camera with ring light')  # fmt: skip
-    c.hold(q, a, 'two M3')
+    c.hold(q, a, 'two M3, pushed against both edges of the arm')
 
 
 def puller(c, tubes):
@@ -649,9 +687,16 @@ def shutter(c, front):
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 6, (x + a, y + d, 2524.5), (0, 0, 1), [b, o], sink=2.9)
-    w = c.add('Shutter wheel', g, [rod('z', x, y, 22.4, 2498, 2506), rod('z', x, y, 8, 2506, 2519)], 'turn', AL, cut=[rod('z', x, y, 2.5, 2509, 2520), rod('z', x, y, 21, 2500.4, 2503.6, 0)][:1])  # fmt: skip
+    w = c.add(
+        'Shutter wheel',
+        g,
+        [rod('z', x, y, 22.4, 2505.4, 2513.4), rod('z', x, y, 8, 2513.4, 2519)],
+        'turn',
+        AL,
+        cut=[rod('z', x, y, 2.5, 2509, 2520)],
+    )  # fmt: skip  over the highest load of a tray
     c.hold(w, o, 'glued on the shaft with retaining compound, 250 °C take it off')
-    t = c.buy('Shutter tyre', g, rod('z', x, y, 23.9, 2500.5, 2503.5, 22.4), 'O-ring 42x3')
+    t = c.buy('Shutter tyre', g, rod('z', x, y, 23.9, 2507.9, 2510.9, 22.4), 'O-ring 42x3')
     c.hold(t, w, 'stretched into its groove')
     c.axis('Shutter', 'Shutter', g, 'slide', (1, 0, 0), (0, 0, 0), 0, SHUT, 0, 'M42', 150, 'closes the way to the lift, a switch at each end', speed=150, accel=300, eff=0.8)  # fmt: skip
 

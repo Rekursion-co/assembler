@@ -1,10 +1,10 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
-X,X,base,slide,1 0 0,0 0 0,-599,28,0,M57,10,100,100,1.0,no,0.9,"table with the trays. It starts gently, so that the frame and the gauge cell on it stay quiet",34.76
-Y,Y,base,slide,0 1 0,0 0 0,-316.0,298.0,0,M42,4,100,200,1.0,no,0.85,tools along a tray,6.946
+X,X,base,slide,1 0 0,0 0 0,-599,28,0,M57,10,100,100,1.0,no,0.9,"table with the trays. It starts gently, so that the frame and the gauge cell on it stay quiet",34.962
+Y,Y,base,slide,0 1 0,0 0 0,-316.0,298.0,0,M42,4,100,200,1.0,no,0.85,tools along a tray,6.95
 Gripper,Gripper,Y,slide,0 0 1,0 0 0,-50,0,0,M42P,2,40,300,1.0,no,0.4,lifts the jaws,1.076
 Grip,Jaw A,Gripper,slide,-1 0 0,0 0 0,0,43.0,0,M42P,2,30,300,1.0,no,0.3,one motor and one screw move both jaws,0.095
 Grip B,Jaw B,Gripper,slide,1 0 0,0 0 0,0,43.0,0,M42P,2,30,300,1.0,no,0.3,one motor and one screw move both jaws,0.095
-Upright,Upright,Y,slide,0 0 1,0 0 0,-60,0,0,M42P,2,40,300,1.0,no,0.4,lifts the upright driver,1.064
+Upright,Upright,Y,slide,0 0 1,0 0 0,-60,0,0,M42P,2,40,300,1.0,no,0.4,lifts the upright driver,1.065
 Upright turn,Bit U,Upright,turn,0 0 1,1047 450 0,-72000,72000,0,M42,36,600,4000,10.0,no,0.8,"turns the bit, 100 turns a minute",0.061
 Side,Side,Y,slide,0 0 1,0 0 0,-70.3,0,0,M42P,2,40,300,1.0,no,0.4,lifts the lying driver,1.218
 Side turn,Bit S,Side,turn,0 1 0,1047 0 2520,-72000,72000,0,M42,36,600,4000,10.0,no,0.75,turns the lying bit,0.057

@@ -50,11 +50,17 @@ Tray ball,Guide,"turned into its thread M6 until the ball stands 1 mm out of the
 Tray ball 2,Guide,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
 Tray ball 3,Guide 3,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
 Tray ball 4,Guide 3,"turned into its thread M6 until the ball stands 1 mm out of the guide, thread lock of low strength"
-Spare bit,Bit rack,stands in its hole
-Spare bit 2,Bit rack,stands in its hole
-Spare bit 3,Bit rack,stands in its hole
-Spare bit 4,Bit rack,stands in its hole
-Spare bit 5,Bit rack,stands in its hole
+Bit rack magnet,Bit rack,"glued into its hole, flush"
+Bit rack magnet 2,Bit rack,"glued into its hole, flush"
+Bit rack magnet 3,Bit rack,"glued into its hole, flush"
+Bit rack magnet 4,Bit rack,"glued into its hole, flush"
+Bit rack magnet 5,Bit rack,"glued into its hole, flush"
+Spare bit,Bit rack,"its collar stands on the rack, the magnet beside it holds it"
+Bit collar,Spare bit,"glued on the lower end of the hexagon with retaining compound, in a gauge"
+Spare bit 2,Bit rack,"its collar stands on the rack, the magnet beside it holds it"
+Bit collar 2,Spare bit 2,"glued on the lower end of the hexagon with retaining compound, in a gauge"
+Spare bit 3,Bit rack,"its collar stands on the rack, the magnet beside it holds it"
+Bit collar 3,Spare bit 3,"glued on the lower end of the hexagon with retaining compound, in a gauge"
 X nut,X screw,runs on it
 X bearing left,X bearing block left,slides in its bore when the screw gets warm
 X screw,X bearing left,between its shoulder and a ring
@@ -129,6 +135,7 @@ Upright motor,Upright gear,four long M3
 Upright bit holder,Upright gear,"glued on the shaft with retaining compound, 250 °C take it off"
 Upright bit magnet,Upright bit holder,glued into the bottom of the hexagon
 Upright bit,Upright bit holder,the magnet holds it in the hexagon
+Upright bit collar,Upright bit,"glued on the lower end of the hexagon with retaining compound, in a gauge"
 Side block,Side rail,runs on it
 Side block 2,Side rail,runs on it
 Side nut,Side screw,runs on it
@@ -158,7 +165,9 @@ Probe body,Probe stem,"thread M6, it clamps the arm against the shoulder of the 
 Probe arm,Probe stem,clamped between the shoulder of the stem and the probe
 Probe push rod,Probe arm,"thread M4, thread lock of middle strength"
 Probe,Probe body,thread M3
-Camera,Camera arm,two M3
+Camera stop,Camera arm,"pressed in, it slides into its hole in the tool plate"
+Camera stop 2,Camera arm,"pressed in, it slides into its hole in the tool plate"
+Camera,Camera arm,"two M3, pushed against both edges of the arm"
 Porch arm,Bed tube east south,welded
 Porch arm 2,Bed tube east south,welded
 Puller plug south,Puller beam,"pushed into the tube, the screws hold it"
