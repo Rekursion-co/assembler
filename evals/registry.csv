@@ -203,5 +203,7 @@ longmillclamps_bad,quick,python,LongMill/src/clamps.py --test,making,Does this c
 longmillangle,quick,python,LongMill/src/angle.py --check,making,Do the files of the angle heads belong to their newest sizes?,Only that they are the newest
 axisnests,quick,python,Axis/src/nests.py --check,making,"Does every tray of the lists have its newest drawing, and does every drawing have its tray?",Only that they are the newest
 axisnests_bad,full,python,Axis/src/nests.py --test,making,"Does the maker of the nests notice 11 planted faults, among them a tray of the list that differs from the drawn one?",Only the mistakes that we thought of
+axisbits,standard,python,Axis/src/bits.py,mechanical,"Can each bit of the axis cell get in and out of its keyhole beside a full tray, and does the latch hold it?",The force of glue and magnet is a guess and not in it
+axisbits_bad,standard,python,Axis/src/bits.py --test,mechanical,Does this check notice its 6 planted faults?,Only the mistakes that we thought of
 axisbench,quick,python,Axis/src/bench.py --check,making,"Do the tables of the levers, pen, socket and gauge of the axis cell belong to the newest shapes?",Only that they are the newest
 axisbench_bad,standard,python,Axis/src/bench.py --test,making,Does the player of both levers notice 6 planted faults?,Only the mistakes that we thought of
