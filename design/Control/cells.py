@@ -612,7 +612,7 @@ class Maker:
             h = s.val['wear_h_steel' if s.par.get('steel') else 'wear_h_soft']
             sec = way_of(s.moves[-1]['way']).seconds if 'way' in s.moves[-1] else s.moves[-1]['seconds']
             return [dict(do=d, what=X, by=round(sec / 3600 / h, 5))]
-        if d in ('count', 'swept'):
+        if d in ('count', 'swept', 'raised'):
             return [dict(do=d, what=X)]
         if d == 'measure' and s.place and s.name not in s.q['played']:
             return []  # its touches know their size, see _sizes(). Other holes only say where the part is
@@ -866,6 +866,7 @@ class Unit(trays.Orders, R.Machine):
         s.faces = []  # what the ball has found at the part in the hand, see lie.py
         s.front = None  # after the pads: the direction, seen from the hand, that the end at the fixed pad looks to
         s.lay = r.get('lay')  # the long mill: what lay on its bed last. None: nobody knows, so it has to be cleaned
+        s.raised = r.get('raised')  # the long mill: mm of the second strips on its bed. None: nobody knows
         s.disc = r.get('disc')  # the mills: which cutter stands in which place of the disc. None: nobody knows
         s.tools = r.get('tools') or {}  # cutter -> mm that its holder was shorter than the table says, the last time
         s.worn = r.get('worn') or {}  # cutter -> which share of its life is gone
@@ -967,7 +968,7 @@ class Unit(trays.Orders, R.Machine):
             return 'not ready'
         if not spec.get('home') and (longbed.made(spec['list']) or 'pallets' in spec.get('par', {})):
             # the records know what lay on the bed last and what stands in the disc, the list of jobs does not
-            spec = spec | dict(par=spec['par'] | dict(was=s.lay, disc=s.disc, worn=s.worn))
+            spec = spec | dict(par=spec['par'] | dict(was=s.lay, raised=s.raised, disc=s.disc, worn=s.worn))
         s.fit(job, spec)
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
@@ -1007,6 +1008,7 @@ class Unit(trays.Orders, R.Machine):
                 pad=s.pad,
                 trim=s.trim,
                 lay=s.lay,
+                raised=s.raised,
                 disc=s.disc,
                 tools=s.tools,
                 worn=s.worn,
@@ -1206,6 +1208,11 @@ class Unit(trays.Orders, R.Machine):
     def _swept(s, r, new):
         """A person has cleaned the bed and changed trays and bin, and the switches show the new ones. From here on it is the bed of this metal."""
         s.lay = r['what']
+        return True
+
+    def _raised(s, r, new):
+        """A person has put the second strips on the bed, or has taken them off."""
+        s.raised = float(r['what'])
         return True
 
     def _filled(s, r, new):

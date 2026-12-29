@@ -4,6 +4,7 @@ The lists of design/LongMill/data/moves.csv hold every cutter over the largest b
 enough, because a long cutter only fits over a low blank, and may only use ways that were played at this height.
 Between aluminium and steel stands a step of its own (finding F154): a person cleans both halves, changes trays and chip bin and confirms it. What lay on the bed last
 stands in the records of the unit, so neither the list of jobs nor a new start of the program can leave the step out.
+Low blanks for short cutters stand on second strips (finding F211). No switch sees these, so a person confirms them too, and the records keep whether they are on.
 """
 
 import math, re
@@ -11,10 +12,12 @@ import disc
 
 ANGLE = 22.5  # degrees between two places of the disc
 FULL = disc.FULL
-BOARD = (
-    5.0  # mm, of a pallet under its blanks. A strip of the bed is so much lower that its board ends level with a pallet
-)
-OWN = ('bed swept', 'trays looked at', 'cutters changed')  # steps without a move, which no played list has
+OWN = (
+    'bed swept',
+    'strips looked at',
+    'trays looked at',
+    'cutters changed',
+)  # steps without a move, which no played list has
 METALS = dict(alu='aluminium', steel='steel')
 WHY = dict(
     end='the programs for the ends of bars are not converted yet (finding F155)',
@@ -65,6 +68,22 @@ def params(q, spec, p):
     p.setdefault('at front', half.format('front', p['load']))
     p.setdefault('at back', half.format('back', p['load']))
     p.update({'clean front': sweep.format('front'), 'clean back': sweep.format('back') + f'. Then put the four trays and the chip bin for {METALS[metal]} in'})  # fmt: skip
+    up = p.setdefault('up', 0)
+    on, p['strips'] = p.get('raised'), up
+    p['restrip'] = on != up
+    if p['restrip']:
+        know = 'Nobody knows whether second strips lie on the bed. ' if on is None else ''
+        for half in ('front', 'back'):
+            p[f'at {half}'] += f'. {know}' + (
+                f'Before that screw the second strips of {up:g} mm onto the strips of this half on which blanks of this load lie, with two pins and four screws each'
+                if up
+                else 'Before that take every second strip off this half, clean below it and look for screws that stand out'
+            )
+        p['strips sure'] = (
+            f'Look once more, at both halves: does every blank of this load lie on second strips of {up:g} mm, and are their screws tight? Then press Done. A blank that lies lower is cut in the wrong place'
+            if up
+            else 'Look once more, at both halves: is the last second strip off the bed? Then press Done. On such a strip a blank stands too high, and the spindle runs into it'
+        )
     p.setdefault('do', p['at front'])
     p['sure'] = (
         f'The next work is {METALS[metal]}. Look once more: are both halves of the bed, the table and the rails free of chips of {METALS[other]}, and are the four trays and the chip bin for {METALS[metal]} in? Then press Done. Two metals in one bin make the chips worthless, and chips of aluminium with those of steel can burn'
@@ -108,9 +127,10 @@ def blocks(q, name):
     return out
 
 
-def lies(name, f, at, block):
+def lies(name, f, at, block, thick):
     """Where a point of this program comes to on the bed, and how much higher its blank stands than one on the strips.
     at: corner of the blank, how wide it stands across the bed and how long along it. On a pallet of the mill cell comes the corner on the pallet first, then that of the pallet.
+    thick: of such a pallet. It lies on the bare strips and has boards of its own under its blanks, as thick as those of the bed.
     """
     import jobs
 
@@ -119,7 +139,7 @@ def lies(name, f, at, block):
         x1, y1, wide, _ = (float(v) for v in pallet.split(','))
         on = jobs.on_pallet(mine, block)
         # its long side lies along the bed, and its zero corner is the one on the right in front
-        return (lambda x, y: (lambda u, v: (x1 + wide - v, y1 + u))(*on(x, y))), BOARD
+        return (lambda x, y: (lambda u, v: (x1 + wide - v, y1 + u))(*on(x, y))), thick
     x0, y0, a, b = (float(v) for v in mine.split(','))
     if sorted((a, b)) != sorted(round(v, 1) for v in block[:2]):
         raise ValueError(
@@ -160,6 +180,8 @@ def rows(q, unit, spec, cutting, again, home):
     if p['clean']:
         out += [*visit(B, unit, (p['clean front'], p['clean back'])), [0, 'load', 'bed swept', {}, '', '', '', unit]]
     out += visit(B, unit, (p['at front'], p['at back']))
+    if p['restrip']:
+        out.append([0, 'load', 'strips looked at', {}, '', '', '', unit])
     out += (
         [[0, 'load', 'cutters changed', {}, '', '', '', unit, None, dict(now=now, fresh=[c for *_, c, f in new if f])]]
         if new

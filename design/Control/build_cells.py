@@ -686,20 +686,32 @@ def motors(t):
     return out
 
 
+def pallet_high():
+    """mm by which a blank on a pallet of the mill cell stands higher on the long mill than one on the strips. Both have the same board below them."""
+    return next(float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] == 'high')
+
+
 def loads(t):
     """Every load of the long mill for one line. Those that cannot run yet stand here too, and the list of jobs says why."""
     p, out = D / 'LongMill/data', []
-    high, held = {}, {}
+    high, held, stood = {}, {}, {}
+    tall = {r['pallet']: float(r['high']) for r in rd(p / 'pallets.csv')}
     for r in rd(p / 'bed_clamps.csv'):
         high[r['load']] = max(high.get(r['load'], 0.0), float(r['high']))
         held.setdefault(r['load'], set()).add(r['held'])
+        stood.setdefault(r['load'], set()).add(float(r.get('up') or 0))
+        if r['what'].startswith('pallet ') and abs(float(r['high']) - tall[r['what'].removeprefix('pallet ')] - pallet_high()) > 0.01:  # fmt: skip
+            t.wrong(f"load {r['load']}: {r['what']} is not as high in bed_clamps.csv as its blanks on a pallet")
     on = {r['pallet']: r['programs'].split('|') for r in rd(p / 'pallets.csv')}
     secs = {r['program']: [(c, float(s)) for c, s in (q.split(':') for q in r['cutters'].split())] for c in ('Mill', 'LongMill') for r in rd(D / c / 'data/work.csv')}  # fmt: skip
     H_ = sorted({int(m[1]) for r in t.moves if (m := re.fullmatch(r'tools \d+ at (\d+) mm', r['motor']))})
     for r in rd(p / 'loads_of_the_bed.csv'):
         n, P = r['load'], [q.partition('@') for q in r['programs'].split('|')]
         size = [[float(v) for v in q[2].split(',')] for q in P]
-        up = high.get(n, 0.0)
+        on_top = float(r.get('up') or 0)  # second strips
+        if stood.get(n, {0.0}) - {on_top}:
+            t.wrong(f'load {n}: bed_clamps.csv and loads_of_the_bed.csv do not agree about the second strips')
+        up = high.get(n, 0.0) + on_top
         stands = r['stands']
         if stands == 'bed' and 'vice' in held.get(n, ()):
             stands = 'vice'
@@ -720,7 +732,7 @@ def loads(t):
                 t.wrong(f'load {n}: nobody knows how long the cutters of {a} work')
             for c, s in secs.get(a.partition('@')[0], ()):
                 each[c] += s
-        par = dict(metal='steel' if r['metal'] == 'steel' else 'alu', load=f'load {n}', cutters=cut, secs={c: round(each[c]) for c in cut}, programs=progs, stops=int(float(r['stops_for_chips'] or 0)), **(dict(stands=stands) if stands != 'bed' else {}))  # fmt: skip
+        par = dict(metal='steel' if r['metal'] == 'steel' else 'alu', load=f'load {n}', cutters=cut, secs={c: round(each[c]) for c in cut}, programs=progs, stops=int(float(r['stops_for_chips'] or 0)), **(dict(up=on_top) if on_top else {}), **(dict(stands=stands) if stands != 'bed' else {}))  # fmt: skip
         out.append([f'load {n}', name, par, round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)])  # fmt: skip
     return out
 
@@ -891,15 +903,20 @@ def mill(t):
             touch[now] = to(r['to'])['Z'] - float(next(a['home'] for a in t.axes if a['axis'] == 'Z'))
     home = {a['axis']: float(a['home']) for a in t.axes}
     if long:  # the first blank of a load has its corner at the left stop, and y runs to the back like the bridge
-        B_ = {r['name']: float(r['value']) for r in rd(D / 'LongMill/inputs/bed.csv') if r['name'] in ('left', 'board')}
+        B_ = {
+            r['name']: float(r['value'])
+            for r in rd(D / 'LongMill/inputs/bed.csv')
+            if r['name'] in ('left', 'board', 'start')
+        }
         return dict(
             reach={q[0]: q[2] for q in g.cutters()},
             setter_Z={k: round(v, 3) for k, v in touch.items()},
             deck=g.PLANE - 310.0,
             spoil=B_['board'],
-            corner_x=round(B_['left'] + 40.0 - home['X'], 3),
+            corner_x=round(B_['left'] + B_.get('start', 40.0) - home['X'], 3),
             corner_y=round(g.WORK[2] - g.YS - home['Y'], 3),
             y_way=1,
+            pallet_high=pallet_high(),
         )
     return dict(
         reach={q[0]: q[2] for q in g.cutters()},
@@ -969,6 +986,8 @@ def metals(t):
         do = [r['do'] for r in L]
         if what == 'bed swept' and (do[:1] != ['ask'] or do[-1:] != ['swept'] or do.count('swept') != 1):
             t.wrong('"bed swept" has to ask a person first, then look at the switches, and only then count the bed as clean (finding F154)')  # fmt: skip
+    if [r['do'] for r in t.steps if r['what'] == 'strips looked at'] != ['ask', 'raised']:
+        t.wrong('"strips looked at" has to ask a person first and only then count the second strips as on or off (finding F211)')  # fmt: skip
     if not all(0 < float(r['apart'] or 9) <= 0.2 for r in t.how if r['axis'] == 'Y'):
         t.wrong('cells/axes.csv lets the two sides of the bridge differ by more than 0.2 mm (finding F156)')
 
@@ -1109,6 +1128,7 @@ def test():
         ('the bed counts as clean before the switches are read', 'LongMill', lambda t: t.steps.insert(0, t.steps.pop(t.steps.index(row(t.steps, do='swept'))))),
         ('nobody looks whether the tray for the other metal is out', 'LongMill', lambda t: t.steps.remove(row(t.steps, what='trays looked at', do='guard', name='Tray 3 code {other}'))),
         ('the bin is only looked at for one metal', 'LongMill', lambda t: row(t.steps, what='bed swept', name='Bin code {code}').update({'if': 'steel'})),
+        ('nobody is asked about the second strips', 'LongMill', lambda t: t.steps.remove(row(t.steps, what='strips looked at', do='ask'))),
         ('the two sides of the bridge may differ by 1 mm', 'LongMill', lambda t: row(t.how, axis='Y').update(apart='1')),
         ('a tray switch of the long mill without its wire', 'LongMill', lambda t: drop(t.channels, device='Tray 2 code 1')),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),

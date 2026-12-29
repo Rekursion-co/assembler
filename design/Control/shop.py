@@ -60,7 +60,8 @@ def first_line(q, nc=None):
             out.append((', '.join(one['name'] for one in job), dict(list='mill', pieces=len(job), par=par), minutes))
         return out
     if q['cell'] == 'LongMill':  # one metal after the other: between them stands the cleaning of the bed
-        W = sorted(W, key=lambda w: w[2]['metal'])
+        # and the loads on second strips together: at the end of the aluminium and at the beginning of the steel, so a person puts them on once
+        W = sorted(W, key=lambda w: (w[2]['metal'], w[2].get('up', 0) * (1 if w[2]['metal'] == 'alu' else -1)))
         return [(w[0], dict(list=w[1], pieces=1, par=w[2] | dict(nc=str(nc) if nc else '')), w[3]) for w in W]
     first = {}
     key = lambda w: (w[2].get('metal', ''), w[2].get('wheel', ''), w[2].get('d', w[1]), w[2].get('lead', 0))

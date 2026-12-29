@@ -138,7 +138,8 @@
 "spoil":5.0,
 "corner_x":-340.0,
 "corner_y":-1200.0,
-"y_way":1
+"y_way":1,
+"pallet_high":25.0
 },
 "coil":"",
 "rules":[
@@ -181,6 +182,8 @@
 {"station":"load","what":"bed swept","when":"before","do":"prove","name":"Bin code {code}","value":"1"},
 {"station":"load","what":"bed swept","when":"before","do":"prove","name":"Bin code {other}","value":"0"},
 {"station":"load","what":"bed swept","when":"before","do":"swept","name":"{metal}"},
+{"station":"load","what":"strips looked at","when":"before","do":"ask","say":"{strips sure}"},
+{"station":"load","what":"strips looked at","when":"before","do":"raised","name":"{strips}"},
 {"station":"load","what":"trays looked at","when":"before","do":"prove","name":"Tray 1 code {code}","value":"1"},
 {"station":"load","what":"trays looked at","when":"before","do":"prove","name":"Tray 1 code {other}","value":"0"},
 {"station":"load","what":"trays looked at","when":"before","do":"prove","name":"Tray 2 code {code}","value":"1"},

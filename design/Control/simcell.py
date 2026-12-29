@@ -335,6 +335,7 @@ class World:
         s.tool = None
         s.disc = None  # what the person has put into the disc of a mill. None: what the program believes
         s.fresh = []  # cutters that came new into their holders
+        s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
         s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
@@ -1093,6 +1094,10 @@ class Person:
         if L and 'mixed up' in w.gone:  # the first two of them in each other's place
             a, b = (int(k) - 1 for k, *_ in L[:2])
             w.disc[a], w.disc[b] = w.disc[b], w.disc[a]
+        if m := re.search(r'screw the second strips of (\d+) mm', text):
+            w.raised = int(m[1])
+        elif 'take every second strip off' in text:
+            w.raised = 0
         for i, metal in enumerate(('aluminium', 'steel'), 1):
             if f'the chip bin for {metal} in' in text:
                 w.trays = [t if f'tray {k}' in w.gone else i for k, t in enumerate(w.trays, 1)]

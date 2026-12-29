@@ -217,6 +217,8 @@ LongMill,,,load,bed swept,,,,before,prove,Tray 4 code {other},0,,,,
 LongMill,,,load,bed swept,,,,before,prove,Bin code {code},1,,,,
 LongMill,,,load,bed swept,,,,before,prove,Bin code {other},0,,,,
 LongMill,,,load,bed swept,,,,before,swept,{metal},,,,,
+LongMill,,,load,strips looked at,,,,before,ask,,,,,,{strips sure}
+LongMill,,,load,strips looked at,,,,before,raised,{strips},,,,,
 LongMill,,,load,trays looked at,,,,before,prove,Tray 1 code {code},1,,,,
 LongMill,,,load,trays looked at,,,,before,prove,Tray 1 code {other},0,,,,
 LongMill,,,load,trays looked at,,,,before,prove,Tray 2 code {code},1,,,,
