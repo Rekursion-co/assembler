@@ -35,10 +35,10 @@ HOME = 4  # bit 2 of 60FDh
 TURN = 4000  # counts of the encoder and pulses for one turn of a step motor
 AMP = {
     'CS-42': 2500,
-    'CS-42S': 2000,
+    'CS-42S': 2200,  # 1.5 times the torque of the belts of N01, N17 and N18. Its windings may take 2.8 A together
     'CS-42P': 1000,
     'CS-57': 5000,
-    'CS-57S': 5000,
+    'CS-57S': 5600,  # the same for the press of N07: may take 7.1 A
     'CS-20H': 600,
     '17LS13': 400,
     '17HS19E': 1000,

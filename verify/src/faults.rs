@@ -780,6 +780,18 @@ pub fn list() -> Vec<Fault> {
         every(times("moved_kg", 100.0)),
         "step_drive.start_drop",
     );
+    for (name, row, value, check) in [
+        ("brake of a hanging axis opens without a proof of the encoder", "proof", "0", "step_drive.blind_start"),
+        ("proof of the encoder without its last six pushes", "sure", "0", "step_drive.chance"),
+        ("rotor may run away from the field while its brake opens", "astray", "9", "step_drive.backwards"),
+        ("step drive that learns its load while a belt still hums", "calm", "0", "step_drive.belt_lag"),
+        ("step drive that hums and does not get softer", "hum", "9", "step_drive.belt_hum"),
+        ("step drive that brakes with all its might at any supply voltage", "soft", "999", "step_drive.bus_four"),
+        ("step drive with 5 A for the press", "most", "5", "step_drive.press"),
+        ("step drive that lets 9 A pass", "most", "9", "step_board.burst_shunt"),
+    ] {
+        plant(name, "../electronics/D4/guards.csv", first(is("name", row), set("value", value)), check);
+    }
     plant("motors of the step drives draw 5 A more", "data/axes.csv", every(more("run_A", 5.0)), "step_board.board_C");
     plant(
         "measuring resistors of D4 not in its parts list",
