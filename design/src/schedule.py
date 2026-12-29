@@ -126,8 +126,12 @@ class Milled(float):
     cell = long = None
 
 
+# s for one piece: a blank longer than the travel of a used mill is moved along and found again. Empty for the plan of the whole line, src/first_days.py fills it from Mill/data/elsewhere.csv
+MOVES = {}
+
+
 def milled(seconds, key, reach, pieces=1):
-    s = Milled(seconds)
+    s = Milled(seconds + MOVES.get(key, 0.0) / pieces)
     s.cell = reach[key] / pieces if key in reach else None
     s.long = LONG[key] / pieces if key in LONG else None
     return s

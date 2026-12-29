@@ -586,10 +586,10 @@ def work(t, units):
     """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
     p = D / t.cell / 'data'
     if t.cell == 'Mill':
-        secs, thick = {q['name']: q for q in disc.load()[0]}, thicker()
+        secs, thick, spot = {q['name']: q for q in disc.load()[0]}, thicker(), touches()
         deep = {q['program']: (float(q['y']), float(q['x'])) for q in rd(p / 'work.csv')}  # as it lies, and turned
         return [
-            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], job=secs[r['pallet']]['job'], cutters=secs[r['pallet']]['cutters'], order=secs[r['pallet']]['order'], filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], job=secs[r['pallet']]['job'], cutters=secs[r['pallet']]['cutters'], order=secs[r['pallet']]['order'], filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], touch=[spot[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
@@ -694,6 +694,12 @@ def thicker():
         for f in ('LongMill/data/near_sides.csv', 'Mill/data/flanks.csv')
         for r in rd(D / f)
     }
+
+
+def touches():
+    """Where the probe can touch the blank of each program, and as the last one how many mm this program faces off first, see design/Mill/src/faces.py and sides.py."""
+    face = {r['program']: r['face'] or '0' for r in rd(D / 'Mill/data/sides.csv')}
+    return {r['program']: ';'.join([*(r[k] for k in ('x0', 'x1', 'y0', 'y1', 'top')), face.get(r['program'], '0')]) for r in rd(D / 'Mill/data/touch.csv')}  # fmt: skip
 
 
 def bars(pallet, deep):
@@ -854,7 +860,7 @@ def rules(t, sig, units, lists):
         if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again', *longbed.OWN):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
-                for L in lists.values()
+                for L in (*lists.values(), [[0, *q] for q in jobs.BY_PROBE] if 'Mill' in units else ())
                 for q in L
             ):
                 t.wrong(f"rule {r['station']} | {r['what']} | {r['do']} {n} fits no played step")
@@ -933,10 +939,10 @@ def mill(t):
     hang, carriage = space.heads(t.cell)
     room = dict(
         cutters={c: [*q[1:5], c in space.moves(t.cell).points] for c, q in space.moves(t.cell).cutters.items()},
-        holder=g.HOLDER,
+        holder=[list(q) for q in space.holder()],
         heads=[list(b) for b in hang],
         carriage=carriage,
-        bar_side=0.2,
+        bar_side=probing.SIDE,
         bar_up=next(float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] == 'clear'),
     )
     if long:  # the first blank of a load has its corner at the left stop, and y runs to the back like the bridge
@@ -965,6 +971,11 @@ def mill(t):
         # the corner of the pallet, from which plan.py counts, and not that of the largest blank (finding F214)
         corner_x=round(g.XP - pallet['long'] / 2 - g.XS - home['X'], 3),
         corner_y=round(g.YS + pallet['wide'] / 2 - g.YT - home['Y'], 3),
+        probe=dict(
+            ball=space.moves('Mill').cutters['P'][3],
+            **{k: t.values[f'probe_{k}'] for k in ('bar', 'shift', 'size', 'high', 'long', 'agree')},
+            across=t.values['probe_shift'],
+        ),
         **room,
     )
 

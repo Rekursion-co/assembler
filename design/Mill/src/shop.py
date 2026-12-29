@@ -1,11 +1,35 @@
-"""The outlined parts that neither the mill cell nor the long mill finishes, as an order list for a shop with a wire: data/shop.csv.
-Every outlined part has to be in parts_in_reach.csv of one of the two mills, on this list, or in inputs/used_mill.csv, which the first used mill makes. --check writes nothing and says what would change.
+"""Who makes the parts that the mill cell leaves: data/elsewhere.csv, one line for each part with the machine by name and the hours, and data/shop.csv, the order list for a shop with a wire.
+
+python design/Mill/src/shop.py. --check writes nothing and says what would change. --test plants mistakes, each has to be noticed.
+data/leaves.csv of plan.py says which parts the cell leaves and why. Every outlined part has to be in one place: in parts_in_reach.csv of the cell, or in elsewhere.csv.
+The hours at a used mill are the minutes of the programs of the line and FACE seconds for each clamping, the same rule as in design/src/schedule.py. PEOPLE is its share for a person.
 """
 
 import csv, io, pathlib, re, sys
 
 D = pathlib.Path(__file__).resolve().parents[2]
-F = 'Mill/data/shop.csv'
+F, G = 'Mill/data/shop.csv', 'Mill/data/elsewhere.csv'
+FACE = 120.0  # s for a clamping, as in design/src/schedule.py
+HOLE = 25.0  # s for a hole, there too
+PEOPLE = 0.4  # share of the time of a used mill in which a person stands there, HAND['MILL'] of design/src/schedule.py
+FIRST, SECOND = (1000.0, 500.0, 500.0), (
+    600.0,
+    400.0,
+    450.0,
+)  # mm of travel of the first and of the other used mills, design/inputs/buy_as.csv
+LARGEST = 20.0  # mm of travel that a cutter needs beside a blank
+SHAPE = 'no cutter reaches it', 'metal stays behind'  # only a wire or a spark makes these corners
+HELD = (  # words of plan.py, how a used mill holds such a part
+    ('too thin', 'on a flat plate with double sided tape or under fingers'),
+    ('along two axes', 'in the vice, turned over twice'),
+    ('too high', 'in the vice'),
+    ('too long over so high', 'in the vice, with a longer holder'),
+    ('no place for the clamps', 'in the vice with soft jaws, or on tape'),
+    ('below the bars', 'in the vice on parallels'),
+    ('axis ends', 'in the vice'),
+    ('mm below the blank', 'in the vice, free below the hole'),
+    ('too big', 'with clamps on the table'),
+)
 WHY = (  # words of the simulation, what the shop does about it
     ('no cutter is so slim', 'deep narrow hole or slot: start hole and wire'),
     ('no cutter reaches it', 'narrow slot: wire'),
@@ -21,70 +45,152 @@ def rd(p):
         return list(csv.DictReader(f))
 
 
-def main(check):
-    done = {
-        r['part'] for m in ('Mill', 'LongMill') for r in rd(f'{m}/data/parts_in_reach.csv') if r['source'] == 'Outlines'
-    }
-    waits = {r['place'] for r in rd('../planning/first_line.csv') if r['state'] != 'works'}
-    names = sorted(
-        {r['place'] for r in rd('../planning/first_line.csv')} | {r['id'] for r in rd('../planning/machines.csv')},
-        key=len,
-        reverse=True,
+def tables():
+    """Everything that this script reads."""
+    names = ('Mill/data/parts_in_reach.csv', 'LongMill/data/parts_in_reach.csv', 'Mill/data/leaves.csv', 'Mill/data/work.csv', 'LongMill/data/work.csv', 'Outlines/index.csv', 'Programs/index.csv', '../planning/first_line.csv', '../planning/machines.csv')  # fmt: skip
+    return {n: rd(n) for n in names}
+
+
+def fits(blank, travel):
+    return all(a + LARGEST <= b for a, b in zip(sorted(blank[:2], reverse=True), travel)) and blank[2] <= travel[2]
+
+
+def used_mill(blank):
+    """The used mill that is large enough, by name. blank: mm, the longest first. The thinnest side stands upright, so a smaller mill is asked last only if it has the travel."""
+    return (
+        'second used mill'
+        if fits(blank, SECOND)
+        else 'first used mill' if fits(blank, FIRST) else 'a shop with a mill of more travel'
     )
+
+
+def minutes(X):
+    """{(source, part): (minutes at a used mill for one piece, clampings)}"""
+    out = {}
+    for r in X['Outlines/index.csv']:
+        sides = len({q.rsplit('_', 1)[-1] for q in r['programs'].split()})
+        out['Outlines', r['key']] = float(r['minutes'] or 0) + sides * FACE / 60, sides
+    for r in X['Programs/index.csv']:
+        if r['program']:
+            k = 'Programs', f"{r['machine']}_{r['part']}"
+            a, n = out.get(k, (0.0, 0))
+            out[k] = a + int(r['holes']) * HOLE / 60 + FACE / 60, n + 1
+    return out
+
+
+def made(X):
+    """Both tables and what is wrong: (elsewhere, shop, faults)."""
+    bad = []
+    cell = {(r['source'], r['part']) for r in X['Mill/data/parts_in_reach.csv']}
+    long = {(r['source'], r['part']) for r in X['LongMill/data/parts_in_reach.csv']}
+    waits = {r['place'] for r in X['../planning/first_line.csv'] if r['state'] != 'works'}
+    names = sorted({r['place'] for r in X['../planning/first_line.csv']} | {r['id'] for r in X['../planning/machines.csv']}, key=len, reverse=True)  # fmt: skip
+    place = lambda k: next(
+        (n for n in names if re.search(rf'(^|[_ ]){re.escape(n)}([_ ]|$)', k)), 'Frame or shared'
+    )  # noqa: E731
     said = {}
-    for m in ('LongMill', 'Mill'):
-        for r in rd(f'{m}/data/work.csv'):
-            if r['program'].startswith('Outlines/') and r['hand']:
-                said.setdefault(r['part'], []).append(r['hand'])
-    # block, pieces and metal as the mill cell knows them
-    size = {r['part']: r for r in rd('Mill/data/work.csv') if r['program'].startswith('Outlines/')}
-    out, bad = [], []
-    used = {r['part'] for r in rd('Mill/inputs/used_mill.csv')}
-    known = {r['key'] for r in rd('Outlines/index.csv') if r['programs']}
-    bad += [f'inputs/used_mill.csv: {k} is not drawn, or a mill of ours makes it now' for k in sorted(used) if k in done or k not in known]  # fmt: skip
-    for r in rd('Outlines/index.csv'):
-        k = r['key']
-        if k in done or k in used or not r['programs'] and k not in size:
-            continue
-        text = ' | '.join(said.get(k, []))
-        how = [h for w, h in WHY if w in text]
-        if not how and k in size:  # every pass runs, but the simulation leaves metal in corners
-            how = ['corner that no cutter fills: wire']
-        place = next((n for n in names if re.search(rf'(^|[_ ]){re.escape(n)}([_ ]|$)', k)), 'Frame or shared')
-        if not how:
-            bad.append(f'{k}: no reason in work.csv')
-            continue
-        q = size.get(k, {})
-        out.append(
-            dict(
-                part=k,
-                place=place,
-                first_line='no' if place in waits else 'yes',
-                pieces=q.get('pieces', '1'),
-                metal={'soft': 'aluminium or plastic: see the cut list'}.get(q.get('metal'), q.get('metal', '')),
-                block_mm=r['block'],
-                solid=f'outline and solid {k}',
-                what_for_the_shop=how[0],
-                left_mm3=round(float(r['left'] or 0)),
-            )
-        )
+    for r in X['Mill/data/work.csv']:
+        if r['hand']:
+            said.setdefault(r['part'], []).append(r['hand'])
+    of = {r['part']: r for r in X['Mill/data/work.csv']}
+    line = {r['key']: r for r in X['Outlines/index.csv']}
+    time, out, shop, seen = minutes(X), [], [], set()
+    for r in X['Mill/data/leaves.csv']:
+        k, blank = (r['source'], r['part']), [float(v) for v in r['blank'].split(' x ')]
+        first = 'no' if place(k[1]) in waits else 'yes'
+        seen.add(k)
+        if k in cell:
+            bad.append(f'{k[1]}: the cell makes it, and it leaves the cell too')
+        each, sides = time.get(k, (0.0, 0))
+        if not each:
+            bad.append(f'{k[1]}: nobody knows its hours')
+        if r['why'] in SHAPE:
+            text = ' | '.join(said.get(k[1], []))
+            how = next((h for w, h in WHY if w in text and w != 'too big'), 'corner that no cutter fills: wire')
+            who, later, held = 'a shop with a wire', 'a shop with a wire', how
+            shop.append(dict(part=k[1], place=place(k[1]), first_line=first, pieces=r['pieces'], metal={'soft': 'aluminium or plastic: see the cut list'}.get(of[k[1]]['metal'], of[k[1]]['metal']), block_mm=line[k[1]]['block'] if k[1] in line else r['blank'].replace(' ', ''), solid=f'outline and solid {k[1]}', what_for_the_shop=how, left_mm3=round(float(line.get(k[1], {}).get('left') or 0))))  # fmt: skip
+        else:
+            who = used_mill(blank)
+            later = 'long mill' if k in long else who
+            held = next((h for w, h in HELD if w in r['why']), '')
+            if not held:
+                bad.append(f'{k[1]}: nobody says how a used mill holds it ({r["why"]})')
+            if who.startswith('a shop'):
+                held = 'its own tables hold it'
+        hours = 0.0 if who.startswith('a shop') else each * int(r['pieces']) / 60
+        out.append(dict(source=k[0], part=k[1], first_line=first, pieces=r['pieces'], blank=r['blank'], why=r['why'], who=who, second_line=later, held=held, clampings=sides * int(r['pieces']), mill_h=f'{hours:.2f}', people_h=f'{hours * PEOPLE:.2f}'))  # fmt: skip
+    for k, r in line.items():
+        if r['programs'] and not {('Outlines', k), ('Programs', k)} & (cell | seen):
+            bad.append(f'{k}: nobody makes it')
+    return out, shop, bad
+
+
+def text(rows):
     f = io.StringIO()
-    w = csv.DictWriter(f, out[0], lineterminator='\n')
+    w = csv.DictWriter(f, rows[0], lineterminator='\n')
     w.writeheader()
-    w.writerows(out)
-    if check:
-        if not (D / F).exists() or (D / F).read_text(encoding='utf-8') != f.getvalue():
-            bad.append(f'{F} is old, run Mill/src/shop.py')
-    else:
-        (D / F).write_text(f.getvalue(), encoding='utf-8', newline='\n')
-    first = [r for r in out if r['first_line'] == 'yes']
-    print(
-        f"for a shop: {len(out)} parts, {len(first)} of them in the first line, {sum(int(r['pieces']) for r in first)} pieces | faults {len(bad)}",
-        *bad[:12],
-        sep='\n' if bad else ' ',
-    )
+    w.writerows(rows)
+    return f.getvalue()
+
+
+def main(check):
+    out, shop, bad = made(tables())
+    for name, rows in ((F, shop), (G, out)):
+        if not check:
+            (D / name).write_text(text(rows), encoding='utf-8', newline='\n')
+        elif not (D / name).exists() or (D / name).read_text(encoding='utf-8') != text(rows):
+            bad.append(f'{name} is old, run Mill/src/shop.py')
+    first = [r for r in shop if r['first_line'] == 'yes']
+    print(f"for a shop with a wire: {len(shop)} parts, {len(first)} of them in the first line, {sum(int(r['pieces']) for r in first)} pieces")  # fmt: skip
+    for who in sorted({r['who'] for r in out}):
+        L = [r for r in out if r['who'] == who]
+        one = [r for r in L if r['first_line'] == 'yes']
+        total = lambda k, L=one: sum(float(r[k]) for r in L)  # noqa: E731
+        print(f"{who}: {len(L)} parts, in the first line {len(one)}, {total('pieces'):.0f} pieces, {total('mill_h'):.0f} h at the machine and {total('people_h'):.0f} h of people")  # fmt: skip
+    print('faults', len(bad), *bad[:12], sep='\n' if bad else ' ')
     return bad
 
 
+def test():
+    """Each of these mistakes has to be noticed."""
+    X = tables()
+    if made(X)[2]:
+        print('there are faults without a planted one:', *made(X)[2][:5], sep='\n')
+        return ['faults']
+    right = 0
+    gone = next(i for i, r in enumerate(X['Mill/data/leaves.csv']) if r['source'] == 'Outlines')
+    big = next(
+        i
+        for i, r in enumerate(X['Mill/data/leaves.csv'])
+        if r['why'] == 'too big' and fits([float(v) for v in r['blank'].split(' x ')], FIRST)
+    )
+    plants = {
+        'a part that the cell leaves is forgotten': lambda Y: Y['Mill/data/leaves.csv'].pop(gone),
+        'the cell loses a part and says nothing': lambda Y: Y['Mill/data/parts_in_reach.csv'].pop(3),
+        'a part stands in both lists': lambda Y: Y['Mill/data/parts_in_reach.csv'].append(
+            dict(Y['Mill/data/leaves.csv'][gone])
+        ),
+        'a reason that nobody knows': lambda Y: Y['Mill/data/leaves.csv'][big].update(why='the moon is full'),
+        'a part without hours': lambda Y: [Y[n].clear() for n in ('Programs/index.csv',)],
+    }
+    for name, plant in plants.items():
+        Y = {k: [dict(r) for r in v] for k, v in X.items()}
+        plant(Y)
+        got = made(Y)[2]
+        right += bool(got)
+        print('noticed' if got else 'NOT NOTICED', name, '|', got[0] if got else '')
+    who = made(X)[0]
+    for name, ok in {
+        'a blank of 1200 mm goes to no used mill': used_mill([1200.0, 100.0, 20.0]).startswith('a shop'),
+        'a blank of 900 x 450 mm goes to the first used mill': used_mill([900.0, 450.0, 20.0]) == 'first used mill',
+        'a small one goes to the second': used_mill([80.0, 45.0, 2.0]) == 'second used mill',
+        'no part leaves without a machine': all(r['who'] and r['held'] for r in who),
+    }.items():
+        right += ok
+        print('right' if ok else 'WRONG', name)
+    print(f'{right} of {len(plants) + 4} right')
+    return [] if right == len(plants) + 4 else ['not all']
+
+
 if __name__ == '__main__':
-    sys.exit(1 if main('--check' in sys.argv) else 0)
+    sys.exit(1 if (test() if '--test' in sys.argv else main('--check' in sys.argv)) else 0)

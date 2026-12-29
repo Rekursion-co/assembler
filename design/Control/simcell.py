@@ -338,6 +338,14 @@ class World:
         s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
+        s.beside, s.empty = (
+            {},
+            set(),
+        )  # (pallet, number of a blank) -> mm to the right, away from its bar, too high, too long. Places where no blank lies
+        s.give, s.table_ = (
+            0.04,
+            {},
+        )  # mm that the stylus gives way before the probe says it. The boxes of the pallet that is on the table
         s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
         s.size = 0.0
         s.high = HIGH
@@ -703,6 +711,54 @@ class World:
         if s.table and a > 1:
             s.table, s.hangs = False, True
 
+    def feels(s):
+        """The ball of the probe: at the setter, at a face of a blank, or at anything else that stands in its way. The blanks lie a little beside their places, as a person lays them in."""
+        n = f'{s.name}/Z'
+        if s.stands() != jobs.disc.PROBE or 'battery' in s.gone:
+            return False
+        v, what = s.q['values'], s.last(n)[0]
+        z = s.z(n) - v['setter_Z'][jobs.disc.PROBE] - s.longer.get(jobs.disc.PROBE, by_hand(jobs.disc.PROBE)) + s.give
+        if what.startswith('touches it with'):
+            return z < 0
+        m = s.m(n)
+        L = m.cfg['moves'].get(m.job) or ()
+        if m.k >= len(L) or not L[min(m.k, len(L) - 1)]['what'].startswith('probe') and not what.startswith('touches '):
+            return False
+        r = next(
+            (
+                r
+                for k in range(m.k, len(L) + 1)
+                for r in m.cfg['recipe'][m.job].get(str(k), ())
+                if r['do'] == 'meet' and 'pallet' in r
+            ),
+            None,
+        )
+        one = next((p for p in m.spec['par']['pallets'] if r and p['name'] == r['pallet']), None)
+        if one is None:
+            return False
+        u, w, h = s.z(f'{s.name}/X') - v['corner_x'], v['corner_y'] - s.z(f'{s.name}/Y'), z - v['deck']
+        if id(one) not in s.table_:
+            s.table_ = {id(one): ([jobs.stands(s.q, one, i)[5] for i in range(len(one['programs']))], {(i, k): e for i, k, e in jobs.touching(s.q, one)})}  # fmt: skip
+        boxes, faces = s.table_[id(one)]
+        ball = v['probe']['ball']
+        for i, (_, x0, y0, x1, y1, top) in enumerate(boxes):
+            if (one['name'], i) in s.empty:
+                continue
+            du, dw, dh, longer = s.beside.get((one['name'], i)) or aside(one['name'], i)
+            at = lambda side, k, other: faces[i, side][1][k] if (i, side) in faces else other  # noqa: B023, E731
+            # its faces may lie further in than its block
+            in_u = at('left', 0, x0 - ball) + du <= u <= at('right', 0, x1 + ball) + du + longer
+            in_w = at('front', 1, y0 - ball) + dw <= w <= at('behind', 1, y1 + ball) + dw
+            a = faces[i, 'top'][1]
+            if math.dist((u, w), a[:2]) < 2:  # and its top may be a step
+                top = a[2]
+            if in_u and in_w and h <= top + dh:
+                return True
+        return any(
+            x0 - ball < u < x1 + ball and y0 - ball < w < y1 + ball and h < top
+            for _, x0, y0, x1, y1, top in one.get('bars', ())
+        )
+
     def stands(s):
         """The cutter that is really in the spindle."""
         d = s.disc or s.m(f'{s.name}/Z').disc
@@ -957,6 +1013,8 @@ class World:
             return not down and s.tool is not None
         if n == 'Tool setter':
             return s.setter()
+        if n == 'Probe':
+            return s.feels()
         if n == 'Air pressure':
             return s.air() > 6.0
         if n.startswith('Bin code'):
@@ -970,7 +1028,7 @@ class World:
         if n == 'Suction switch':
             return s.rpm['Suction motor'] > 5000 and 'hose' not in s.gone
         if n == 'Spindle water':
-            return s.on('Water pump run', 1.0) and 'water' not in s.gone
+            return s.on('Water pump', 1.0) and 'water' not in s.gone
         if n == 'Pallet sensor':
             return 'pallet' not in s.gone and s.z('Mill/Arm') > 170
         if n == 'Pallet seated':
@@ -1106,8 +1164,14 @@ class Person:
 
 
 def by_hand(c):
-    """mm by which a person sets this holder too long or too short, half a millimetre at most."""
-    return zlib.crc32(c.encode()) % 100 / 100 - 0.5
+    """mm by which a person sets this holder too long or too short, half a millimetre at most. The probe is set again until it is within 0.3 mm."""
+    return (zlib.crc32(c.encode()) % 100 / 100 - 0.5) * (0.5 if c == jobs.disc.PROBE else 1.0)
+
+
+def aside(pallet, i):
+    """How a person has laid in this blank: mm to the right, away from its bar, too high as its plate is, too long as it was sawn."""
+    c = zlib.crc32(f'{pallet} {i}'.encode())
+    return c % 100 / 100 - 0.5, c // 100 % 100 / 400, c // 10000 % 100 / 250 - 0.2, c // 1000000 % 100 / 200
 
 
 def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=None):

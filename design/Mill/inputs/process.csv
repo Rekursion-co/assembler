@@ -14,6 +14,12 @@ corner,0.02,mm,rounding of corners that the path planner may use
 change_s,17,s,"one cutter back, the next one out and measured, spindle stopped and started. From the played moves, see milling.handling"
 speed_up_s,2,s,spindle up or down
 probe_s,14,s,finds one blank on the pallet: three touches
+probe_bar,8.2,mm,"so high over the board stays the ball of the probe beside a bar, which is 7 mm high there. The probe may be 0.6 mm longer than its table says"
+probe_shift,0.9,mm,"a blank may lie so far beside its place along or across the pallet. More, and a person puts it right. Two neighbours together stay below free_side (choice)"
+probe_size,0.7,mm,"the distance between both ends may be so much off. It is sawn to 0/+0.5 mm (choice)"
+probe_high,0.4,mm,"the upper face may be so much higher or lower. A plate of 100 mm may be 0.6 off, and then a person looks at it (choice)"
+probe_long,0.3,mm,"the probe may be so much longer or shorter than its table says: a person sets it in its holder once, with the setter (choice)"
+probe_agree,0.3,mm,"setter and probe may differ so much about the length of the probe: the way that the stylus gives way before it says so (assumption)"
 swap_s,75,s,one pallet back into the store and the next one on the table
 gap,14,mm,"free width between two blanks of a row, for the cutter"
 free_side,2,mm,"air between the spindle with all that hangs on it and a neighbour of the blank, seen from above. Covers a blank that a person sets 1 mm beside its place (choice)"

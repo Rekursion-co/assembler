@@ -7,6 +7,7 @@ rows() makes the played rows again from it, always the same, so that a job can g
 import math, pathlib, re
 import disc, longbed
 import neighbours as nb
+import probing
 
 
 def params(q, spec):
@@ -231,6 +232,10 @@ def mill(q, unit, spec):
         else:
             out += L[:1]
 
+    for one in p['pallets']:
+        if not one.get('dry') and (one.get('order') or one['cutters'])[:1] != [disc.PROBE]:
+            raise ValueError(f"{one['name']}: the probe has to find its blanks before anything cuts")
+
     v = q['values']
     h = v['wear_h_steel' if p.get('metal') == 'steel' else 'wear_h_soft']
     try:
@@ -263,6 +268,10 @@ def mill(q, unit, spec):
                 c, own = next(work)
                 T = tool(c, at_[c])
                 at = [i for i, r in enumerate(T) if r[1] == 'mill']
+                if c == disc.PROBE:
+                    T[at[0] : at[-1] + 1] = [[T[at[0]][0], *r] for r in found_first(q, one, T, at)]
+                    out += [[*r[:9], *[None] * (9 - len(r)), dict(cutter=c, pallet=one['name']) | (r[9] if len(r) > 9 else {})] for r in T]  # fmt: skip
+                    continue
                 way, more = cutting(q, one, c, T[at[0] : at[-1] + 1], blocks=own)
                 if way:
                     T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
@@ -281,9 +290,132 @@ def turns(q, one):
     if one.get('dry'):
         return [(c, None) for c in want]
     got = disc.visits([[(b['name'], b['after']) for b in stands(q, one, i)[2]] for i in range(len(one['programs']))])
+    if want[:1] == [disc.PROBE]:  # before the first cutter it finds the blanks
+        got = [(disc.PROBE, []), *got]
     if [c for c, _ in got] != want:
         raise ValueError(f"{one['name']}: its programs want the cutters {' '.join(c for c, _ in got)}, and the list has {' '.join(want)}")  # fmt: skip
     return got
+
+
+def touching(q, one):
+    """What the probe has to do on a pallet: [(number of the blank, name of the touch, its places as probing.ends gives them on the pallet, over the board)]."""
+    v, out = q['values']['probe'], []
+    first, last = (
+        p - q['values']['corner_x'] for p in q['units']['Mill']['Mill/X']['limits']
+    )  # the X axis does not come to the right end of every blank
+    if len(one.get('touch', ())) != len(one['programs']):
+        raise ValueError(
+            f"{one['name']}: nobody says where the probe can touch its blanks. Take it from the list of work again"
+        )
+    for i in range(len(one['programs'])):
+        f, block, _, to, up, _ = stands(q, one, i)
+        row = dict(zip(('x0', 'x1', 'y0', 'y1', 'top'), one['touch'][i].split(';')))
+        S = probing.spots(row, (*block[:2], block[2] + one['thicker'][i]), to, v['ball'], v['bar'])
+        S = {n: s for n, s in S.items() if all(first <= p[0] <= last for p in probing.ends(n, s, v['ball']))}
+        if why := probing.enough(S):
+            raise ValueError(f"{one['name']}, {f}: {why}, so the probe cannot find this blank")
+        out += [(i, n, probing.ends(n, s, v['ball'])) for n, s in S.items()]
+    return out
+
+
+# the steps that found_first() makes, as rows of a list. build_cells.py looks whether the rules for them fit
+BY_PROBE = [[a, b, {'Mill/X': 0.0, 'Mill/Y': 0.0, 'Mill/Z': 0.0}, '', '', '', 'Mill'] for a, b in (('measure', 'touches it with the probe'), ('probe', 'to the corner'), *(('probe', f'touches {n}') for n in probing.NAMES.values()), ('probe', 'away'))]  # fmt: skip
+
+
+def found_first(q, one, T, at):
+    """The rows with which the probe finds the blanks of a pallet: once more to the setter, where the probe itself has to say that it is touched, then each touch as one way and a slow part."""
+    v, n = q['values'], ['Mill/X', 'Mill/Y', 'Mill/Z']
+    lo, hi = room(T[at[0] : at[-1] + 1])
+    c = disc.PROBE
+    m = next(i for i, r in enumerate(T) if r[1] == 'measure')
+    out = [
+        ['measure', {'touches it': 'touches it with the probe'}.get(r[2], r[2]), dict(r[3]), '', '', '', 'Mill']
+        for r in T[m : m + 3]
+    ]
+    if one.get('dry'):
+        return out + [['probe', r[2], dict(r[3]), '', '', '', 'Mill'] for r in T[at[0] : at[-1] + 1]]
+    out.append(['probe', T[at[0]][2], dict(T[at[0]][3]), '', '', '', 'Mill'])
+    zero, top, fast = v['setter_Z'][c] + v['deck'], hi[n[2]], v['fast'] / 2
+    stood = [stands(q, one, i) for i in range(len(one['programs']))]
+    over = min(max(s[5][5] for s in stood) + v['free_up'] + probing.START, top - zero)
+    body = nb.cutter(*v['cutters'][c], v['holder'], v['heads'])
+    place = lambda p: (lo0(v, 'x') + p[0], lo0(v, 'y') - p[1], min(zero + p[2], top))  # noqa: E731
+    high = max(stood, key=lambda s: s[5][5])
+    if high[5][5] > min(v['carriage'], top - zero) - v['free_up']:
+        raise ValueError(
+            f"{one['name']}, {high[0]}: this blank is {high[5][5]:g} mm high, and with the probe the spindle does not pass over it"
+        )
+    first = {k: z for r in T[: at[0] + 1] for k, z in r[3].items() if k in n}
+    start = first[n[0]], first[n[1]], top
+    before, L = start, touching(q, one)
+    for i, name, (a, b, e) in L:
+        f = stood[i][0]
+        w = [(*a[:2], a[2]), (*e[:2], e[2])]
+        hit = nb.meets(
+            nb.levels(w), 0.0, body, [s[5] for j, s in enumerate(stood) if j != i], v['free_side'], v['free_up']
+        )
+        hit += nb.meets(nb.levels(w), 0.0, body, [tuple(k) for k in one.get('bars', ())], v['bar_side'], v['bar_up'])
+        if hit:
+            part, other, low = max(hit, key=lambda h: h[2])
+            raise ValueError(
+                f"{one['name']}, {f}: while the probe touches {probing.NAMES[name]}, the {part.lower()} comes {low:g} mm too low beside {other}"
+            )
+        A, B = place(a), place(b)
+        for p in (A, place(e)):
+            if (
+                any(not lo[k] - 0.01 <= z <= hi[k] + 0.01 for k, z in zip(n[:2], p))
+                or p[2] < q['units']['Mill'][n[2]]['limits'][0] + ZERO
+            ):
+                raise ValueError(
+                    f"{one['name']}, {f}: the probe goes to x {p[0]:.1f}, y {p[1]:.1f}, z {p[2]:.1f}, outside of the room that was played"
+                )
+        up = min(zero + over, top)
+        pts = [before, (*before[:2], up), (*A[:2], up), A]
+        way = dict(
+            names=n,
+            points=pts,
+            feeds=[fast] * 3,
+            accel=v['accel'] / 2,
+            corner=v['corner'],
+            to=dict(zip(n, A)),
+            leave=dict(zip(n, start)),
+        )
+        way['room'] = [lo | {n[2]: min(before[2], A[2]) - ZERO}, hi | {n[2]: top}]
+        k = max(range(3), key=lambda k: abs(B[k] - A[k]))
+        out.append(
+            [
+                'probe',
+                f'touches {probing.NAMES[name]}',
+                way['to'],
+                '',
+                '',
+                '',
+                'Mill',
+                way,
+                dict(
+                    blank=i,
+                    of=len(stood),
+                    side=name,
+                    axis=n[k],
+                    way=1 if B[k] > A[k] else -1,
+                    last=name == [s for j, s, _ in L if j == i][-1],
+                    program=f,
+                ),
+            ]
+        )
+        before = A
+    way = dict(
+        names=n,
+        points=[before, (*before[:2], top), start],
+        feeds=[fast] * 2,
+        accel=v['accel'] / 2,
+        corner=v['corner'],
+        to=dict(zip(n, start)),
+        leave=dict(zip(n, start)),
+    )
+    way['room'] = [lo | {n[2]: before[2] - ZERO}, hi | {n[2]: top}]
+    out.append(['probe', 'away', way['to'], '', '', '', 'Mill', way])
+    return out
 
 
 def longmill(q, unit, spec):
@@ -322,6 +454,14 @@ def stands(q, one, i, unit='Mill'):
     return f, block, tools, to, up, (f, min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), up + block[2])
 
 
+def along_top(one, i, b, block):
+    """1: the heights of this block of a program count from the upper face of its blank, where the probe has found it, like a person sets a mill. 0: they count from the board.
+    That is so where the program first faces the blank off, and where it cuts through: a plate may be 0.4 mm thicker than its name says, and a skin would stay below.
+    """
+    faced = float(one['touch'][i].split(';')[5]) if 'touch' in one else 0.0
+    return int(not faced and min(p[2] for p in b['way']) > 0.5 - block[2] - one['thicker'][i])
+
+
 def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     """The way of the cutter from the milling programs of this pallet or load, and its speed. A dry run has none: then the played envelope is run.
     blocks: which (program, block) of the pallet it does now, or all of this cutter. deep_room: lowest and highest Y of the long mill for any cutter, because only some were played along the whole bed, which looks the same from end to end.
@@ -337,7 +477,8 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     kind = disc.kind(cutter)
     touch, top, fast = v['setter_Z'][kind], hi[names[2]], v['fast'] / 2
     low_Z, back = q['units'][unit][names[2]]['limits'][0], v.get('y_way', -1)
-    P, F, S = [], [], set()
+    # whose: the blank of each point, which may lie a little beside its place, and whether its height goes along with the upper face of this blank or counts from the board
+    P, F, S, whose = [], [], set(), []
     stood = [stands(q, one, i, unit) for i in range(len(one['programs']))]
     body, travels = nb.cutter(*v['cutters'][kind], v['holder'], v['heads']), top - touch - v['deck']
     for i, (f, block, tools, to, up, _) in enumerate(stood):
@@ -346,6 +487,7 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
             if cutter not in (b['name'], b['tool']) if blocks is None else (i, k) not in blocks:
                 continue
             S.add(b['speed'])
+            along = along_top(one, i, b, block)
             deep = max(
                 deck + block[2] - b['face'] - v['reach'][kind], deck - v['spoil'] + 1
             )  # not deeper than the flutes, never into the pallet
@@ -362,7 +504,9 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
                 if P and len(P) == own:  # from one blank to the next one above all others
                     P += [(*P[-1][:2], top), (*p[:2], top)]
                     F += [0.0, 0.0]
+                    whose += [whose[-1], [i, along]]
                 P.append(p)
+                whose.append([i, along])
                 F.append(feed)
             L = nb.levels([(*to(x, y), up + block[2] + z) for x, y, z, _ in b['way']])
             others = [q[5] for j, q in enumerate(stood) if j != i]
@@ -396,6 +540,14 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
         to=dict(zip(names, b)),
     )
     w['room'] = [lo | {names[2]: low - ZERO}, hi | {names[2]: top}]
+    if 'touch' in one:  # the way goes along with each blank, as far as the probe found it beside its place
+        by, down, lim = v['probe']['shift'], v['probe']['high'], q['units'][unit]
+        w |= dict(whose=[None, whose[0], *whose, whose[-1], None], found=one['name'])
+        a, b = w['room']
+        w['room'] = [
+            {n: max(z - (down if n == names[2] else by), lim[n]['limits'][0]) for n, z in a.items()},
+            {n: z if n == names[2] else min(z + by, lim[n]['limits'][1]) for n, z in b.items()},
+        ]
     track.Track(names, pts, feeds, w['accel'], w['corner'])  # refuses a way it cannot run
     return w, dict(rpm=max(S))
 
@@ -445,7 +597,7 @@ def drilled(kind, x, y, high, hole, feed):
 def found(folder, name):
     """The file of a program. The mill cell writes them flat into two folders, by the names of design/Mill/src/work.py."""
     folder, flat = pathlib.Path(folder), name.split('/', 1)[-1].replace('/', '_')
-    for f in (folder / name, folder / flat, folder / 'proof' / flat, folder / 'drilling' / flat):
+    for f in (folder / name, folder / flat, folder / 'proof' / name.split('/')[-1], folder / 'drilling' / flat):
         if f.exists():
             return f
     raise ValueError(f'{name} is not in the folder of the milling programs, {folder}')

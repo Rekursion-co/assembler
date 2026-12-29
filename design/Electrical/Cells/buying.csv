@@ -107,6 +107,7 @@ Mill,micro switch SS-01GL,SS-01GL,10,pieces,2.18,21.8,exact,design/data/cost_lin
 Mill,open button 1 NC and 1 NO,216522,2,pieces,20.20,40.4,exact,"M22-D-G-X1/KC11/I, green, one contact of each kind, in its box. EUR 22.50 with 19 % tax. https://buerklin.com/en/p/eaton/control-devices-in-housings/216522/82P0124 read in a search result, seen 28 December 2026",
 Mill,pressure switch 0 to 10 bar with contact,PSL-E-N-1-10-OC-FP,2,pieces,25,50.0,guess,"1 to 10 bar, changeover contact, G1/4. Its page is known, its price not. https://tameson.com/products/psl-e-n-1-10-oc-fp-1-to-10bar-spdt-steel-pressure-switch-g1-4inch-42vac-flat-connector",
 Mill,pressure switch 20-200 Pa,ADPS-08-2-N,1,pieces,31.97,31.97,exact,"0.08 to 1.20 inch of water = 20 to 300 Pa, changeover contact. https://www.supplyhouse.com/Dwyer-ADPS-08-2-N-Adjustable-Differential-Pressure-Switch-w-M20-Connection-08-1-20-W-C read in a search result, seen 28 December 2026",
+Mill,receiver of the infrared touch probe,2090,1,pieces,0,0.0,similar,"comes with the probe: row P of design/Mill/inputs/cutters.csv. Five wires: supply 5 to 24 V, ground, common, a contact that opens and one that closes. https://www.robotdigg.com/product/2090",
 Mill,"relay board for brakes, 4 relays",3272496008359,1,pieces,4.36,4.36,exact,"4 channel relay module, order the type for 24 V. EUR 4.90 with 20 % tax. https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html read in a search result, seen 28 December 2026",
 Mill,reset button blue 1 NO,XB5AW36B5 + XALD01,1,pieces,43.68,43.68,exact,"button EUR 28.60 with 19 % tax, empty box with one hole of 22 mm EUR 16.84 without tax at https://ie.rs-online.com/web/p/control-station-enclosures/2762488 read in a search result, seen 28 December 2026",
 Mill,small drive for a motor without brushes,BLD70B,2,pieces,16,32.0,similar,"12 to 24 V, 0.05 to 3 A, speed by 0 to 5 V. Price from design/Motors/inputs/starters.csv. https://www.robotdigg.com/product/1233 seen 28 December 2026",
@@ -125,7 +126,7 @@ Mill,cable 5 x 0.14 mm2,cable 5 x 0.14 mm2,2.5,m,0.55,1.39,guess,"0.30 a metre a
 Mill,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,19.1,m,0.59,11.29,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 1 x 1 mm2,cable 1 x 1 mm2,5.7,m,0.65,3.72,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 2 x 0.5 mm2,cable 2 x 0.5 mm2,37.8,m,0.65,24.6,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Mill,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,9.6,m,0.66,6.32,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Mill,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,11.7,m,0.66,7.7,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 3 x 0.5 mm2,cable 3 x 0.5 mm2,5.7,m,0.82,4.69,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 4 x 0.5 mm2,cable 4 x 0.5 mm2,16.8,m,1.0,16.83,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 3 x 0.75 mm2,cable 3 x 0.75 mm2,2.5,m,1.09,2.76,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
@@ -275,7 +276,7 @@ all four,small computer,item 3256810373303840,1,pieces,254.77,254.77,similar,"""
 all four,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. https://www.masterelectronics.com/en/mean-well/ndr24024-48253671.html seen 28 December 2026,
 all four,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all four,breaker 1P+N,NXB-63 1P+N,22,pieces,5.76,126.72,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
-all four,terminal,"terminal 2.5 mm2, two wires",368,pieces,0.6,220.8,guess,not looked up,
+all four,terminal,"terminal 2.5 mm2, two wires",370,pieces,0.6,222.0,guess,not looked up,
 all four,fuse terminal,terminal for a blade fuse with its fuse,55,pieces,5,275.0,guess,not looked up,
 all four,fuse terminal 230 V,"3046032, UT 4-HESI (5X20)",1,pieces,7.87,7.87,similar,"for a glass fuse 5 x 20 mm, with a slow fuse of 1 A, US$0.50 guessed. The terminal: average of US$7.37 at https://thepartsdirect.com/part/ut4hesi5x20~phoenixcontact read in a search result, seen 29 December 2026",
 all four,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,

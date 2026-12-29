@@ -80,6 +80,11 @@ def cutter(kind, dia, deep=0.0):
 # --- reading
 
 
+def is_turned(text):
+    """The line says in the head of a program when the longer side of its block does not run as in the drawing. Not every BLOCK is this word: a part may be called a fixed block."""
+    return ' TURNED, BLOCK ' in text
+
+
 def read(text):
     """Block, and for each tool its moves: [(kind, dia), speed, [(fast, x, y, z, feed), ...], [cycle, ...]]."""
     block = tuple(float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups())
@@ -467,12 +472,12 @@ def plan(shape, block, metal, title):
     return out, deep
 
 
-def program(steps, block, metal, title, notes=()):
-    """The plan as a program that the cell can run. notes: more lines for the head."""
+def program(steps, block, metal, title, notes=(), turned=''):
+    """The plan as a program that the cell can run. notes: more lines for the head. turned: said if the longer side does not run as in the drawing."""
     f = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.') if v % 1 else f'{v:.0f}.'
     t = [
         f'({title.upper()[:60]})',
-        f'(OUTLINE, BLOCK {block[0]:g} X {block[1]:g} X {block[2]:g})',
+        f'(OUTLINE{turned}, BLOCK {block[0]:g} X {block[1]:g} X {block[2]:g})',
         *notes,
         'G17 G21 G40 G49 G80 G90',
     ]
@@ -840,7 +845,7 @@ def place(block):
 def one(job):
     name, part, pieces, metal, text, write, side, other = job
     face, extra = float(side.get('face') or 0), float(side.get('extra') or 0)
-    # a program that only takes the rest off has none of the line: other is that of the opposite side
+    # a program that only takes metal off has none of the line: other is its block
     block, tools = read(text or other)
     raw = block[0], block[1], block[2] + face + extra  # as it stands on the pallet
     row = dict(program=name, part=part, pieces=pieces, metal=metal, x=raw[0], y=raw[1], z=round(raw[2], 3))
@@ -882,7 +887,9 @@ def one(job):
     steps = first + [(c, z0 + face, z1 + face, n, lanes, s) for c, z0, z1, n, lanes, s in steps]
     if write:
         (pathlib.Path(write) / name.split('/')[-1]).write_text(
-            program(steps, raw, metal, part, notes), encoding='ascii', errors='replace'
+            program(steps, raw, metal, part, notes, ' TURNED' * (not text and is_turned(other))),
+            encoding='ascii',
+            errors='replace',
         )
     # a cell of the grid on an edge may belong to either program
     edge = np.zeros_like(old, bool)
@@ -907,16 +914,21 @@ def is_steel(text):
 def jobs(write, every=map):
     many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(DESIGN / f'Units/{q}.csv')}
     out = []
-    later = {r['part'] for r in table(HOME / 'inputs/used_mill.csv')}  # the used mill makes them
     side = {r['program']: r for r in table(HOME / 'data/sides.csv') if not r['where']}
-    extra = {r['after']: n for n, r in side.items() if '_f_' in n}  # a side of its own that only takes the rest off
-    parts = [(r, [(n, (DESIGN / 'Outlines' / n).read_text(encoding='ascii', errors='replace')) for n in r['programs'].split()]) for r in table(DESIGN / 'Outlines/index.csv') if r['key'] not in later]  # fmt: skip
+    own = {}  # part -> its sides that only take metal off, each with its block
+    for n, r in side.items():
+        if r['block']:
+            x, y, z, *t = r['block'].split(':')
+            own.setdefault(r['part'], {})[n] = f'(OUTLINE{" TURNED" if t else ""}, BLOCK {x} X {y} X {z})\n'
+    parts = [(r, [(n, (DESIGN / 'Outlines' / n).read_text(encoding='ascii', errors='replace')) for n in r['programs'].split()]) for r in table(DESIGN / 'Outlines/index.csv')]  # fmt: skip
     hard = every(is_steel, [t for _, texts in parts for _, t in texts])
     for r, texts in parts:
         metal = 'steel' if any([next(hard) for _ in texts]) else 'soft'
         by = {f'Outlines/{n}': t for n, t in texts}
-        by |= {extra[n]: '' for n in by if n in extra}
         out += [(n, r['key'], many.get(r['key'], 1), metal, t, write, side.get(n, {}), by.get(side.get(n, {}).get('after'), '')) for n, t in by.items()]  # fmt: skip
+        out += [
+            (n, r['key'], many.get(r['key'], 1), metal, '', write, side[n], t) for n, t in own.pop(r['key'], {}).items()
+        ]
     grade = {}
     for f in [*sorted(DESIGN.glob('Machines/*/parts.csv')), DESIGN / 'Frame/parts.csv']:
         for r in table(f):
@@ -927,7 +939,11 @@ def jobs(write, every=map):
         g = grade.get((r['machine'], r['part']), 'EN AW')  # drill jigs are aluminium
         metal = 'steel' if re.match(r'S\d|steel|C45|drawn|tool|EN 1\.|stainless', g) else 'soft'
         text = (DESIGN / 'Programs' / r['program']).read_text(encoding='ascii', errors='replace')
-        out.append((f'Programs/{r["program"]}', f'{r["machine"]}_{r["part"]}', 1, metal, text, write, {}, ''))
+        part = f'{r["machine"]}_{r["part"]}'
+        out.append(
+            (f'Programs/{r["program"]}', part, 1, metal, text, write, side.get(f'Programs/{r["program"]}', {}), '')
+        )
+        out += [(n, part, 1, metal, '', write, side[n], t) for n, t in own.pop(part, {}).items()]
     return out
 
 

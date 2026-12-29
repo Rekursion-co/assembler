@@ -318,6 +318,11 @@ def bar(q, name):
     return name, dict(list=name, par=par), 1 if par['metal'] == 'steel' else 2
 
 
+def plates(d, **more):
+    """A pallet with two plates of 100 x 60 x 20, the second one turned, and what the probe needs of them, as cells/Mill.json has it for a real pallet."""
+    return dict(name='pallet 1', cutters=['P', 'E10', 'D3.3'], order=['P', 'E10', 'D3.3'], programs=['plate.txt@20,20', 'plate.txt@200,30,90'], thicker=[0.0, 0.0], touch=['30:6:0;30:6:0;50:6:0;50:6:0;50:30;0'] * 2, nc=d) | more  # fmt: skip
+
+
 def kinds(cell, long):
     """(name, spec, tray): every kind of job of a cell."""
     q = cells.load(cell)
@@ -357,7 +362,7 @@ def kinds(cell, long):
     if cell == 'Mill':
         B = list(jobs.blocks(q)['tool'])
         d = str(folder())
-        out = [('from programs', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[dict(name='pallet 1', cutters=['E10', 'D3.3'], programs=['plate.txt@20,20', 'plate.txt@200,30,90'], thicker=[0.0, 0.0], nc=d)])), 1)]  # fmt: skip
+        out = [('from programs', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[plates(d)])), 1)]
         few = [B[:16], B[16:], ['E10', 'P']] if long else [['E10', 'D8'], ['T4'], ['P', 'H10X']]
         out.append(('every cutter' if long else 'three pallets', dict(list='mill', pieces=3, par=dict(metal='steel', rpm=6000, pallets=[dict(name=f'pallet {i}', dry=True, cutters=c) for i, c in enumerate(few)])), 2))  # fmt: skip
         return out
@@ -1985,7 +1990,7 @@ def cutters(cell):
     def works(rig):
         m, q = rig.cell.m[cell], rig.cell.q
         long = ('LongMill', longbed.blocks(q, 'bed at 60 mm')['span']) if cell == 'LongMill' else ()
-        f = {c: cells.jobs.cutting(q, real, c, played(c), *long)[0] for c in real['cutters']}
+        f = {c: cells.jobs.cutting(q, real, c, played(c), *long)[0] for c in real['cutters'] if c != 'P'}
         want = {c: cells.way_of(w).seconds / 3600 / q['values']['wear_h_soft'] for c, w in f.items()}
         return '' if all(abs(m.worn.get(c, 0) - v) < 0.02 * v + 1e-5 for c, v in want.items()) else f'worn {m.worn}, the programs take {want}'  # fmt: skip
 
@@ -2001,6 +2006,8 @@ def cutters(cell):
     two, eight = names('E10', 'D8'), names('D8')
     at = 'plate.txt@20,20' if cell == 'Mill' else 'block.txt@100,20,100,60'
     real = dict(name='pallet', cutters=['E10', 'D3.3'], programs=[at], nc=d, dry=False, thicker=[0.0])
+    if cell == 'Mill':
+        real |= plates(d, name='pallet', programs=[at], thicker=[0.0], touch=plates(d)['touch'][:1])
     group = dict(filling=['E10', 'D8', 'T4', 'D3.3'])
     hour = lambda h: dict(secs=dict(E10=3600 * h))
 
@@ -2038,6 +2045,119 @@ def cutters(cell):
         two_sizes = names('B28', 'E10') | dict(cutters=['B28', 'E10', 'B30'], order=['B28', 'E10', 'B30', 'E10'])
         case('a boring head that a person sets in the middle of a pallet', [two], none, [two_sizes], '', (0, 2), lambda rig: '' if 'B30' in rig.w.disc and 'B28' not in rig.w.disc else f'{rig.w.disc}')  # fmt: skip
     case('the program counts how long a cutter works', [], none, [real], '', (0, 1), works)
+    return n, bad
+
+
+def finding():
+    """The probe looks where each blank really lies before anything turns (finding F216). Planted: a probe that says nothing, one that always says something, blanks that lie wrong or are the wrong ones."""
+    d, bad, n = str(folder()), [], 0
+
+    def case(name, then=lambda rig: None, want='', look=lambda rig: '', one=None, until=None):
+        nonlocal n
+        n += 1
+        rig = Rig('Mill')
+        rig.S.going = True
+        then(rig)
+        turned, lying = [], []
+
+        def watch():
+            m = rig.cell.m['Mill']
+            if rig.w.stands() == 'P' and rig.w.rpm['Spindle motor'] > 5:
+                turned.append(m.k)
+            if m.seats.get('on') and len(m.seats['on']) == 2 and not lying:
+                lying.append(dict(m.seats['on']))
+            return until and until(rig)
+
+        why = rig.add('x', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[one or plates(d)]))) or rig.run(
+            until=watch
+        )
+        if (want not in why) if want else why:
+            bad.append(f'Mill, probe, {name}: {why or "nobody noticed it"}')
+        cut = [r for *_, r in rig.used if r['do'] == 'spin' and r.get('what') == 'Spindle motor' and r['value']]
+        if want and cut:
+            bad.append(f'Mill, probe, {name}: the spindle had turned before')
+        if turned:
+            bad.append(f'Mill, probe, {name}: the spindle turned with the probe')
+        more = look(rig, *lying) if not want else ''
+        more and bad.append(f'Mill, probe, {name}: {more}')
+        return rig
+
+    def right(rig, got=None):
+        """It found both blanks where they really are, and the ways go along with them."""
+        real = {i: rig.w.beside.get(('pallet 1', i)) or simcell.aside('pallet 1', i) for i in (0, 1)}
+        for i, (u, v, up, longer) in real.items():
+            if got is None or any(abs(a - b) > 0.06 for a, b in zip(got[str(i)], (u + longer / 2, -v, up))):
+                return (
+                    f'blank {i + 1} lies {u + longer / 2:.2f}, {-v:.2f}, {up:.2f} beside its place, and it found {got}'
+                )
+        m = rig.cell.m['Mill']
+        w = next(q['way'] for q in m.cfg['moves'][next(iter(m.cfg['moves']))] if q['what'] == 'mill: cuts')
+        m.seats = dict(of='pallet 1', on=got)
+        P, by = m.way(dict(way=w)).points, m.beside_(w)
+        off = [max(abs(a[k] + by[i[0]][k] - b[k]) for k in (0, 1)) for a, b, i in zip(w['points'], P, w['whose']) if i]
+        for lost in ({}, dict(of='pallet 2', on=got), dict(of='pallet 1', on={'0': got['0']})):
+            m.seats = lost
+            if m.beside_(w) is not None:
+                return f'it would cut with {lost}'
+        return (
+            ''
+            if max(off) < 0.001 and {i[0] for i in w['whose'] if i} == {0, 1}
+            else f'its way does not go along with the blanks: {max(off):.3f} mm'
+        )
+
+    lay = lambda *q, i=1: lambda rig: rig.w.beside.update({('pallet 1', i): q})
+    gone = lambda what: lambda rig: rig.w.gone.add(what)
+    long = lambda v: lambda rig: rig.w.longer.update(P=v)
+
+    def after(words, do):
+        """Something happens as soon as the program has come to this step."""
+
+        def look(rig):
+            m = rig.cell.m['Mill']
+            L = m.cfg['moves'].get(m.job or '') or ()
+            if not getattr(rig, 'done', False) and L and m.k < len(L) and L[m.k]['what'] == words:
+                rig.done = True
+                do(rig)
+            return False
+
+        return look
+
+    case('blanks as a person lays them in', look=right)
+    case('blanks as far beside as they may lie', lay(0.6, 0.8, 0.3, 0.3), look=right)
+    case('a blank too low', lay(-0.8, 0.0, -0.35, 0.0), look=right)
+    case(
+        'a blank whose top is a step', look=right, one=plates(d, touch=['30:6:0;30:6:0;50:6:0;50:6:0;50:30:2.5;0'] * 2)
+    )
+    case('the battery is empty', gone('battery'), 'The setter is not where it should be, or the probe says nothing')
+    case('the battery is empty after the setter', want='or the probe says nothing', until=after('probe: to the corner', gone('battery')))  # fmt: skip
+    case('its contact hangs', lambda rig: rig.w.stuck.update(Probe=True), 'Probe')
+    case(
+        'its contact hangs after the setter',
+        want='Probe',
+        until=after('probe: to the corner', lambda rig: rig.w.stuck.update(Probe=True)),
+    )
+    case(
+        'a blank is not there',
+        lambda rig: rig.w.empty.add(('pallet 1', 1)),
+        'Blank 2 (plate.txt) is not where it should be',
+    )
+    case('a blank lies too far along', lay(1.3, 0.0, 0.0, 0.0), 'mm too far right')
+    case('a blank lies 5 mm beside', lay(-5.0, 0.0, 0.0, 0.0), 'robe')
+    case('chips behind a blank', lay(0.0, 1.2, 0.0, 0.0), 'away from its bar')
+    case('a blank that is 1 mm too high', lay(0.0, 0.0, 1.0, 0.0), 'mm higher than the list says')
+    case(
+        'a blank with 8 mm of metal that nobody told', lay(0.0, 0.0, 8.0, 0.0), 'The probe touches something on its way'
+    )
+    case('a blank that is 1 mm too low', lay(0.0, 0.0, -1.0, 0.0), 'mm lower than the list says')
+    case('a blank that is too long', lay(0.0, 0.0, 0.0, 1.4), 'mm longer than the list says')
+    case('a blank that is too short', lay(0.0, 0.0, 0.0, -1.2), 'mm shorter than the list says')
+    case('a probe that sits 0.9 mm too long', long(0.9), 'longer than its table says')
+    case('a probe that sits 0.9 mm too short', long(-0.9), 'shorter than its table says')
+    case('a stylus that hangs loose', lambda rig: setattr(rig.w, 'give', -0.5), 'do not agree about its length')
+    case('nobody says where the probe can touch', want='nobody says where the probe can touch', one=plates(d, touch=[]))
+    case('a blank without a flat spot on top', want='no flat spot on top', one=plates(d, touch=['30:6:0;30:6:0;50:6:0;50:6:0;50:30;0', '30:6:0;30:6:0;50:6:0;50:6:0;;0']))  # fmt: skip
+    case('a blank without a flat end', want='no flat face at its ends', one=plates(d, touch=['30:6:0;30:6:0;50:6:0;50:6:0;50:30;0', '30:6:0;30:6:0;;;50:30;0']))  # fmt: skip
+    case('a pallet that forgets its probe', want='the probe has to find its blanks', one=plates(d, cutters=['E10', 'D3.3'], order=['E10', 'D3.3']))  # fmt: skip
     return n, bad
 
 
@@ -2169,8 +2289,15 @@ def programs():
     return n, bad
 
 
+REFUSED = dict(  # why a job of the first line may wait, in a repository without the milling programs and without the lists for real parts. Any other reason is a fault, and so is a cell without a word here that refuses a job
+    Mill=['the milling programs are not here'],
+    LongMill=['the milling programs are not here', '(finding F155)', 'is too long for blanks of'],
+    Gauge=['the control program has not looked at its list yet'],
+)
+
+
 def queue(cell):
-    """Counts, refuses what was never played, and keeps its list over a new start."""
+    """Counts, refuses what was never played, and keeps its list over a new start. A job that is refused for a reason that nobody knows is a fault (finding F214)."""
     out = []
     d = folder() / 'list'
     rig = Rig(cell)
@@ -2180,6 +2307,8 @@ def queue(cell):
     q = rig.cell.q
     if n['can'] + n['cannot'] != len(q['work']):
         out.append(f'{cell}: {n} of {len(q["work"])} jobs')
+    odd = {r['why'] for r in rig.S.L if r['why'] and not any(w in r['why'] for w in REFUSED.get(cell, ()))}
+    out += [f'{cell}: a job of the first line cannot run: {w}' for w in sorted(odd)[:3]]
     if not rig.S.add('x', dict(list='never played', par={})):
         out.append(f'{cell}: takes a job that was never played')
     again = shop.shop(rig.cell, d)
@@ -2209,7 +2338,10 @@ FILM = dict(
         ('short part, thick', dict(list='short part, thick', par=dict(metal='alu')), 2, 2.0),
         (*bar(LATHE, hardest(LATHE)[0]), 2.0),
     ],
-    Mill=[('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2, 2.0)],  # fmt: skip
+    Mill=[
+        ('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2, 2.0),  # fmt: skip
+        ('two plates that the probe finds', lambda: dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[plates(str(folder()))])), 1, 2.0),  # fmt: skip
+    ],
     LongMill=[('one load of steel', dict(list='bed at 60 mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[])), 1, 2.0)],  # fmt: skip
     Motors=[
         (
@@ -2259,12 +2391,15 @@ def work(job):
         out['n'], out['bad'] = cutters(cell)
     elif what == 'programs':
         out['n'], out['bad'] = programs()
+    elif what == 'finding':
+        out['n'], out['bad'] = finding()
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
     else:
         i = int(what)
-        film = Film(cell, *FILM[cell][i][1:3], FILM[cell][i][3])
+        spec = FILM[cell][i][1]
+        film = Film(cell, spec() if callable(spec) else spec, FILM[cell][i][2], FILM[cell][i][3])
         slow = cell == 'Motors'  # the short test plants every fourth of its faults, --long all
         a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
         b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
@@ -2301,7 +2436,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
+    J += [('Mill', k, long, bool(show)) for k in ('programs', 'finding')] * ('Mill' in names)
     J += [('LongMill', 'metals', long, bool(show))] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
     J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
@@ -2325,6 +2460,8 @@ def main():
                 print(f"LongMill: {r['n']} ways through the change between aluminium and steel, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'programs':
                 print(f"Mill: {r['n']} looks at how milling programs are read, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'finding':
+                print(f"Mill: {r['n']} ways in which blanks and the probe lie, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'cutters':
                 print(f"{r['cell']}: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'both':

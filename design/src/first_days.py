@@ -35,6 +35,7 @@ def hours():
 @functools.lru_cache(maxsize=None)
 def whole():
     """The work of the whole line, with the shares of the cells."""
+    schedule.MOVES = {(r['source'], r['part']): f(r['moves_h']) * 3600 / int(r['pieces']) for r in table('Mill/data/elsewhere.csv') if f(r['moves_h'])}  # fmt: skip
     all_cells.init()
     # share of its time in which the lathe cell needs a person: design/Lathe/src/work.py counts it from the turned parts
     schedule.HAND['TURN'] = next(f(r['people']) for r in table('Lathe/data/saving.csv') if r['case'] == 'lathe cell')

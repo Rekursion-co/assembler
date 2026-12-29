@@ -2,13 +2,13 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-88 devices, 392 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+89 devices, 395 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.7 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.71 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
 | FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.84 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 | FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.37 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
@@ -47,6 +47,7 @@ These signals are not part of the safety circuit. The program reads them before 
 | Bin code 1 | no start | 1 when the bin for aluminium stands in |
 | Bin code 2 | no start | 1 when the bin for steel stands in |
 | Tool held | the spindle must not turn | 1 while the drawbar stands high and holds a tool |
+| Probe | the search for a blank ends 1.5 mm behind its place | 1 while the probe is touched |
 | Spindle water | the spindle stops | 1 while water flows |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.

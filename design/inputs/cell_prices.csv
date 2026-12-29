@@ -9,6 +9,7 @@ filter fan 120 mm 24 V,Leipole,FK5522.024,41.71,exact,design/data/cost_lines.csv
 inductive sensor PR08-2DP,Autonics,PR08-2DP,21.87,exact,design/data/cost_lines.csv,
 inductive sensor for safe speed 1 kHz,Autonics,PR08-2DP,21.87,exact,"design/data/cost_lines.csv. PNP, normally open, 1 kHz: ReeR has to say whether it fits their speed module",
 inductive sensor E2S-W15,Omron,E2S-W15 1M,27.35,similar,design/data/cost_lines.csv,
+receiver of the infrared touch probe,RobotDigg,2090,0,similar,"comes with the probe: row P of design/Mill/inputs/cutters.csv. Five wires: supply 5 to 24 V, ground, common, a contact that opens and one that closes. https://www.robotdigg.com/product/2090",Does it bear 24 V all the time? How large is it?
 micro switch SS-01GL,Omron,SS-01GL,2.18,exact,design/data/cost_lines.csv,
 coded magnetic switch 2 NC,IDEM,MPC-114105,114,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026",
 isolator 2 pole 20 A lockable,British General,CPRSD220,17.00,exact,"2 poles, 20 A, IP65, red and yellow handle that takes a padlock. GBP 15.99 with 20 % tax. https://www.screwfix.com/p/british-general-cprsd220-20a-2-pole-rotary-isolator-no/866XF read in a search result, seen 28 December 2026",

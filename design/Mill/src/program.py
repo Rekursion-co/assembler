@@ -18,11 +18,12 @@ WORK = (468.0, 236.0, 100.0)  # room for blanks on a pallet, with the board
 STRIP, LOW = 32.0, 72.0  # the front strip of a pallet, and how high blanks may be there: the arm of the next one passes
 GROOVE = -108.0  # line of the groove for the pin of the arm, from the middle of the pallet
 SHELVES = 3
+PALLET_X, PALLET_Y, FREE = 500.0, 240.0, 4.2  # the probe begins 3 mm before a face that may lie 1.2 mm beside its place
 DECK = TOP + PALLET + SPOIL
 
 
 def cutters():
-    """What stands in the disc: every cutter, the reamer and boring head by turns, and the probe. (id, long, reach, radius, radius of the shank, cuts with its side)"""
+    """What stands in the disc: every cutter, the reamer and boring head by turns, and the probe. (id, long, reach, radius, radius of the shank, goes round a blank)"""
     out = []
     for r in table('inputs/cutters.csv'):
         out.append(
@@ -32,7 +33,7 @@ def cutters():
                 float(r['reach']),
                 float(r['dia']) / 2,
                 float(r['shank']) / 2,
-                r['kind'] in ('mill', 'feed', 'chamfer'),
+                r['kind'] in ('mill', 'feed', 'chamfer', 'probe'),
             )
         )
     return out
@@ -125,7 +126,13 @@ class Program:
         x, y = WORK[0] / 2, WORK[1] / 2
         if side:
             x, y = x + r + 0.6, y + r + 0.6
-        spots = [(-x, -y), (x, -y), (x, y), (-x, y), (-x, -y)]
+        left = -x
+        if (
+            name == 'P'
+        ):  # it begins FREE mm beside a blank, which may stand at the very edge of the pallet. To the right the X axis ends
+            left, y = -PALLET_X / 2 - r - FREE, PALLET_Y / 2 + r + FREE
+            x += 3.9
+        spots = [(left, -y), (x, -y), (x, y), (left, y), (left, -y)]
         self.do('to the corner', s, self.x(XP + spots[0][0]) | self.y(YS - spots[0][1]))
         self.do('down', s, self.z(over))
         if side:
@@ -133,7 +140,7 @@ class Program:
             for px, py in spots[1:]:
                 self.do('round the blanks', s, self.x(XP + px) | self.y(YS - py))
         self.do('up', s, self.z(over))
-        for px, py in ((x, y), (0, 0), (x, -y), (-x, y)):
+        for px, py in ((x, y), (0, 0), (x, -y), (left, y)):
             self.do('across the blanks', s, self.x(XP + px) | self.y(YS - py))
         self.do('up', s, self.z(ZUP))
 

@@ -41,3 +41,4 @@ spring contacts,,other,48,0,1.4,none,no current,no,"join the motor in the nest t
 name:Axis lift door,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the door of the lift, 6.7 W from the data sheet of the maker"
 torque ring,,probe,5,0.07,0.014,"br:Nm","",no,"own ring with a full bridge of 350 ohm. The price of the ring has an amplifier board in it that this module makes needless"
 contact block,,other,,,,none,"",no,"spring contacts between table and tray. The wires of the tray motors end here"
+name:Water pump,,pump,24,35,1.6,do:run,"no current",no,"as M36, with a pump head. Assumption. Its turns need no wire: a flow switch behind it shows the water itself (finding F216: this input of the module is for the probe)"

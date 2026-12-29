@@ -55,6 +55,7 @@ SKIP = ('printed', 'key', 'scoring', 'bought')  # not from bar or plate, or on a
 READY = ('tube', 'bush')  # bought in the finished section and cut to length
 TURNED = ('bearing sleeve', 'centring ring', 'pulley shaft', 'reducing bush', 'line shaft', 'output hub')
 rows, out_of, EXTRA = [], [], {}
+FAMILY, BLOCKS = {}, {}  # which plates a part comes from, and how large its block is in the milling programs
 
 
 def kind(mat):
@@ -88,7 +89,8 @@ def kind(mat):
 
 def allowance():
     """{part: [x, y, z]} what the block needs on top, so that something holds it while it is cut. It is faced off later.
-    outlines.py says it for a vice. The mill cell holds its blanks with bars and needs less, often nothing: design/Mill/data/sides.csv.
+    outlines.py says it for a vice. The mill cell holds its blanks with bars and needs less, often nothing: design/Mill/data/sides.csv. That table counts from the plates that one can buy,
+    so a blank for the cell is as thick as its first program thinks, and nobody has to face it before.
     """
     out = {}
     for r in rd('Outlines/index.csv'):
@@ -97,12 +99,13 @@ def allowance():
             e['xyz'.index(s)] = max(
                 e['xyz'.index(s)], float(mm)
             )  # held on each side in turn, so the larger one is enough
-    cell = {r['part'] for r in rd('Mill/data/parts_in_reach.csv') if r['source'] == 'Outlines'}
+    cell = {r['part'] for r in rd('Mill/data/parts_in_reach.csv')}
     out = {k: v for k, v in out.items() if k not in cell}
     for r in rd('Mill/data/sides.csv'):
-        if r['part'] in cell and float(r['extra']):
+        mm = float(r['extra']) or float(r['face']) * (r['stage'] == '0')  # stage 0 faces what the plate is thicker
+        if r['part'] in cell and mm:
             axis = re.search(r'_([xyz])[pn]\.nc$', r['program'])[1]
-            out[r['part']] = [float(r['extra']) * (axis == k) for k in 'xyz']
+            out.setdefault(r['part'], [0.0, 0.0, 0.0])['xyz'.index(axis)] = mm
     out.update(
         {k.split('_')[0]: v for k, v in out.items() if re.match(r'[HJ]\d+_', k)}
     )  # brackets and holders by number
@@ -136,6 +139,9 @@ def add(mat, size, n, who, bar=False, key=''):
             rows.append([grade, 'round', s, '', ln, n, math.pi / 4 * s * s * ln * RHO[fam] * n, work, who])
             return
     more = EXTRA.get(key, (0, 0, 0))
+    if key:
+        FAMILY[key] = fam
+        size = as_block(size, key)
     t, w, ln = sorted(a + b for a, b in zip(size, more))
     s = up(t, PLATE.get(fam, PLATE['steel']))
     if not s:
@@ -150,8 +156,8 @@ def add(mat, size, n, who, bar=False, key=''):
     rows.append([grade, form, s, round(w, 1), round(ln, 1), n, s * w * ln * RHO[fam] * n, work, who])
 
 
-def main():
-    EXTRA.update(allowance())
+def collect():
+    """Fills rows, out_of and FAMILY."""
     S = json.loads((H / 'data/source.json').read_text(encoding='utf-8'))
     welded = {(r['machine'], r['part']) for r in rd('data/welds.csv')}
     blank = {
@@ -215,6 +221,32 @@ def main():
     for r in rd('Holders/holders.csv'):
         if r['material'].startswith('alum'):
             add(r['material'], num(r['size'])[:3], int(r['quantity']), f"holder {r['no']}", key=r['no'])
+
+
+def as_block(size, key):
+    """The size that the milling programs think of. Some tables of parts only have whole millimetres."""
+    if not BLOCKS:
+        for r in rd('Mill/data/work.csv'):
+            b = float(r['x']), float(r['y']), float(r['z']) - float(r['face'] or 0) - float(r['extra'] or 0)
+            if '_f_' not in r['program']:
+                BLOCKS.setdefault(r['part'], sorted(b))
+                BLOCKS.setdefault(r['part'].split('_')[0], sorted(b)) if re.match(r'[HJ]\d+_', r['part']) else None
+    if key not in BLOCKS or any(abs(a - b) > 1 for a, b in zip(sorted(size), BLOCKS[key])):
+        return size
+    new = dict(zip(sorted(range(3), key=lambda i: size[i]), BLOCKS[key]))
+    return [new[i] for i in range(3)]
+
+
+def plates():
+    """{part: thicknesses that one can buy} for all parts with milling programs."""
+    if not FAMILY:
+        collect()
+    return {k: PLATE.get(f, PLATE['steel']) for k, f in FAMILY.items()}
+
+
+def main():
+    EXTRA.update(allowance())
+    collect()
     G = C.OrderedDict()
     for g, form, t, w, l, n, kg, work, who in sorted(
         rows, key=lambda r: (r[0], r[1], r[2] or 0, r[3] or 0, r[4], r[7])

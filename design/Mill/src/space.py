@@ -27,6 +27,7 @@ MILL = pathlib.Path(__file__).resolve().parents[1]
 DESIGN = MILL.parent
 sys.path[:0] = [str(DESIGN / 'Control')]
 import neighbours as nb  # noqa: E402
+import probing  # noqa: E402
 
 HIGHEST = 130.0  # mm over the board. No blank stands higher, so what hangs further up needs no look
 
@@ -34,6 +35,12 @@ HIGHEST = 130.0  # mm over the board. No blank stands higher, so what hangs furt
 def table(path):
     with open(path, encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
+
+
+@functools.cache
+def holder():
+    """[(name, radius, mm of its lower end below the nose)] of the bodies of a tool holder."""
+    return tuple((r['body'], float(r['radius_mm']), float(r['to_mm'])) for r in table(MILL / 'inputs/holder.csv'))
 
 
 @functools.cache
@@ -109,7 +116,9 @@ class moves:
         self.board = g.PLANE if cell == 'LongMill' else g.DECK
         self.long = {q[0]: q[1] for q in g.cutters()}  # from the nose to the tip
         self.cutters = {q[0]: q for q in g.cutters()}
-        self.holder = g.HOLDER
+        self.holder = holder()
+        if max(low for *_, low in self.holder) != g.HOLDER:
+            raise ValueError('inputs/holder.csv ends at another height than HOLDER in program.py')
         self.points = {r['id'] for home in ('Mill', cell) for r in table(DESIGN / home / 'inputs/cutters.csv') if r['kind'] == 'chamfer'}  # fmt: skip
         if cell == 'Mill':
             B = {r['name']: float(r['value']) for r in table(MILL / 'inputs/pallet.csv')}
@@ -156,6 +165,35 @@ def blocks(r):
     return [(n, {int(j) for j in after.split(',') if j}) for n, _, after in (q.partition('<') for q in r['blocks'].split())]  # fmt: skip
 
 
+@functools.cache
+def spots():
+    """What the probe needs of each blank: {program: (row of data/touch.csv, size of the blank)}. Only the mill cell has one so far."""
+    path = MILL / 'data/touch.csv'
+    size = {r['program']: tuple(float(r[k]) for k in 'xyz') for r in table(MILL / 'data/work.csv')}
+    return {r['program']: (r, size[r['program']]) for r in table(path) if r['program'] in size} if path.exists() else {}
+
+
+def touches(cell, program, to):
+    """{name of the touch: (level of the tip, ...)} of the probe, as it goes on the pallet. Which faces it takes depends on how the blank stands, see probing.py."""
+    if cell != 'Mill' or program not in spots():
+        return {}
+    r, size = spots()[program]
+    ball = moves(cell).cutters['P'][3]
+    out = {}
+    for n, q in probing.spots(r, size, to, ball, process()['probe_bar']).items():
+        a, _, e = probing.ends(n, q, ball)
+        out[n] = [min(a[2], e[2]), min(a[0], e[0]), min(a[1], e[1]), max(a[0], e[0]), max(a[1], e[1])]
+    return out
+
+
+def laid(cell, program, to):
+    """[(cutter, its levels at their places)] of one program, and of the probe that finds its blank before."""
+    out = [(c, [nb.laid(q, to) for q in L]) for c, L in room(cell)[program][1].items()]
+    if T := touches(cell, program, to):
+        out.append(('P', list(T.values())))
+    return out
+
+
 def on_pallet(short, turned):
     """As jobs.on_pallet, with the corner of the blank at 0."""
     return (lambda x, y: (short - y, x)) if turned else (lambda x, y: (x, y))
@@ -165,8 +203,8 @@ def on_pallet(short, turned):
 def shadows(cell, program, short, turned, under, top):
     """Rectangles beside the corner of this blank into which no other one with this top may reach. short: its size across. under: its underside over the board."""
     p, to, out = process(cell), on_pallet(short, turned), []
-    for c, L in room(cell)[program][1].items():
-        out += nb.shadow([nb.laid(q, to) for q in L], under, bodies(cell, c), top, p['free_side'], p['free_up'])
+    for c, L in laid(cell, program, to):
+        out += nb.shadow(L, under, bodies(cell, c), top, p['free_side'], p['free_up'])
     return [r for i, r in enumerate(out) if not any(k is not r and k[0] <= r[0] and k[1] <= r[1] and k[2] >= r[2] and k[3] >= r[3] and (k != r or j < i) for j, k in enumerate(out))]  # fmt: skip
 
 
@@ -187,10 +225,22 @@ def meets(cell, a, others):
     others: (name, x0, y0, x1, y1, top over the board) of all that stands beside it, blanks, bars and clamps."""
     p, out = process(cell), []
     program, to, under = a
-    for c, L in room(cell)[program][1].items():
-        L = [nb.laid(q, to) for q in L]
+    for c, L in laid(cell, program, to):
         out += [f'{c} on {program}: {b} {d:g} mm too low beside {n}' for b, n, d in nb.meets(L, under, bodies(cell, c), others, p['free_side'], p['free_up'])]  # fmt: skip
     return out
+
+
+@functools.cache
+def bars_meet(cell, program, short, turned, across):
+    """What would meet the bars in front of this blank and behind it: words, or nothing. The same question as in design/Control/jobs.py before a spindle turns. across: size of the blank between them."""
+    b = {r['name']: float(r['value']) for r in table(MILL / 'inputs/pallet.csv')}
+    top = b['bar_high'] - b['board']
+    S = [('the bar in front', -999.0, -50.0, 999.0, 0.0, top), ('the bar behind', -999.0, across, 999.0, across + 50.0, top)]  # fmt: skip
+    for c, L in laid(cell, program, on_pallet(short, turned)):
+        if hit := nb.meets(L, 0.0, bodies(cell, c), S, probing.SIDE, b['clear']):
+            part, other, low = max(hit, key=lambda q: q[2])
+            return f'{c}: the {part.lower()} comes {low:g} mm too low beside {other}'
+    return ''
 
 
 @functools.cache
@@ -201,16 +251,20 @@ def flies(cell, c):
 
 def fits(cell, program, short, turned, under=0.0):
     """Within which rectangle the corner of this blank may stand so that the axes bring every cutter to its places: (x0, y0, x1, y1), or words why there is none."""
-    thick, L = room(cell)[program]
     to, out = on_pallet(short, turned), [-9e9, -9e9, 9e9, 9e9]
-    for c, levels_ in L.items():
+    T = touches(cell, program, to)
+    if cell == 'Mill' and (why := probing.enough(T)):
+        return why
+    for c, levels_ in laid(cell, program, to):
         R = moves(cell).rooms[c]
+        if c == 'P' and 'left' in T:  # one end is enough, and the X axis does not come to the right end of every blank
+            levels_ = [q for n, q in T.items() if n != 'right']
         low = min(q[0] for q in levels_) + under
         if low < 1.0 - 5.0 - 0.01:  # it may cut into the board, never into the pallet
             return f'{c} comes {-low:.1f} mm below the blank'
         if low < nose_low(cell) - moves(cell).long[c]:
             return f'{c} is too short for so thin a blank'
-        for q in (nb.laid(q, to) for q in levels_):
+        for q in levels_:
             out = [
                 max(out[0], R[0] - q[1]),
                 max(out[1], R[1] - q[2]),

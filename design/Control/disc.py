@@ -116,6 +116,8 @@ def fill(pallets, has=None, worn=None, life=20.0, rare=None):
                         new.append((at.index(c) + 1, c, c, True))
                 else:
                     old = [k for k in range(FULL) if kind(c) == 'B' and at[k] and kind(at[k]) == 'B']
+                    # the last place is that of the probe: there is its cover, and no cutter needs to go out for it
+                    old = old or [k for k in range(FULL) if at[k] not in want and (k == FULL - 1) == (c == PROBE)]
                     k = max(old or (k for k in range(FULL) if at[k] not in want), key=lambda k: (not at[k], -rare.get(at[k], 0), -k))  # fmt: skip
                     new.append((k + 1, at[k], c, fresh))
                     at[k] = c
@@ -159,7 +161,7 @@ def load():
                 names = {n for n, _ in own[p] if kind(n) == c}
                 for n in names:  # two sizes in one program share the seconds
                     t[n] += s / len(names)
-        order = [c for c, _ in visits([own[p] for p in P])]
+        order = [PROBE, *(c for c, _ in visits([own[p] for p in P]))]  # it finds the blanks before anything cuts
         L.append(dict(name=r['pallet'], job=int(r['job']), metal=r['metal'], disc=r['disc'], cutters=list(dict.fromkeys(order)), order=order, filling=full[r['disc']], tall=int(r['empty_above']), secs=t))  # fmt: skip
     V = {r['name']: float(r['value']) for r in table(D / 'inputs/process.csv')}
     more = {r['item']: float(r['pieces']) for r in table(D / 'inputs/more.csv')}
@@ -349,7 +351,7 @@ def main():
         f"{total(visits, 'cutters')} cutters, {total(visits, 'worn')} of them because the old one is worn. {total(visits, 'person_min') / 60:.1f} h of a person, the cell waits {total(visits, 'cell_min') / 60:.1f} h, {len(bad)} wrong"
     )
     if '--more' in sys.argv:
-        for h in range(FULL, 34, 2):
+        for h in (*range(FULL, FULL + 6), *range(FULL + 6, 34, 2)):
             v = count(L, V, h)
             print(f"{h} holders: {total(v, 'person_min') / 60:.1f} h of a person, the cell waits {total(v, 'cell_min') / 60:.1f} h, {total(v, 'clamped_before') + total(v, 'clamped_then')} cutters clamped")  # fmt: skip
         print(f"cutters: {total(kinds, 'pieces')} pieces, US${total(kinds, 'sum_usd'):.0f}. The order list takes them from data/cutters_used.csv")  # fmt: skip

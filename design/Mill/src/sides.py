@@ -9,11 +9,14 @@ One piece of metal has up to six sides to cut, and each needs a clamping of its 
    the bars of a pallet hold the lowest 7 mm of a blank, and a second side has nothing below that could be cut off later.
 3. The first side may need metal below the part, or its cutter would meet the bars. The block is that much thicker, and the next side takes it off first.
    outlines.py asks for 8 mm in a vice. The bars need only what this table says, often nothing.
+4. A plate has only some thicknesses. A part of 18 mm comes from a plate of 20 mm, and its first clamping takes the other 2 mm off, before anything is cut from another side.
+   Where the first side leaves metal below the part, it leaves these 2 mm there too. design/src/cutlist.py knows the plates, and orders the blank as thick as this table says.
 What cannot be done so goes to one of the used mills: a part thinner than the bars that has to be turned over with metal on top, and a part that needs more metal along two axes.
 
-stage: 1 the side with metal below it, 2 the one that takes this metal off, 3 the other outlines, 4 holes. All sides of a stage come before those of the next one, and within a stage
+stage: 0 a side that takes off what the plate is thicker, 1 the side with metal below it, 2 the one that takes this metal off, 3 the other outlines, 4 holes. All sides of a stage come before those of the next one, and within a stage
    any order is right, so that the planner is free. One piece lies in one place only, and a person turns it over between two sides.
 after: the program that has to be done before this one. leaves: 1 if this one leaves out what the other has cut. face: mm that this program takes off first. extra: mm of metal below the part.
+block: of a side that has no program of the line (_f_ in its name): x:y:z of the blank without the metal that it takes off, and t if the line would turn it.
 low_long, low_short: how deep the cut goes at the sides across the short and across the long direction, in mm below the top of the part, 0 if it does not reach them.
 """
 
@@ -29,11 +32,16 @@ import sys
 import work
 
 HOME, DESIGN = work.HOME, work.DESIGN
+sys.path[:0] = [str(DESIGN / 'src')]
+import cutlist  # noqa: E402
+
 B = {r['name']: float(r['value']) for r in work.table(HOME / 'inputs/pallet.csv')}
 OVER = (
     B['bar_high'] + B['clear'] - B['board']
 )  # so high over the underside of a blank a cutter has to stay beside a bar
 SAME = 0.1  # mm by which two outlines may differ and still be the same edge
+# the axes along x and along y of a program before it is turned, and their direction, as VIEW in design/src/programs.py
+VIEW = {('z', 'n'): ((0, 1), (1, 1)), ('z', 'p'): ((0, 1), (1, -1)), ('y', 'n'): ((0, 1), (2, -1)), ('y', 'p'): ((0, 1), (2, 1)), ('x', 'n'): ((1, 1), (2, 1)), ('x', 'p'): ((1, 1), (2, -1))}  # fmt: skip
 
 
 def shape(text):
@@ -46,7 +54,7 @@ def shape(text):
         block,
         [stock.difference(k) for k in keep] or [G.Polygon()],
         ends or [0.0],
-        ' TURNED' in text.split('BLOCK')[0],
+        work.is_turned(text),
     )
 
 
@@ -81,13 +89,13 @@ def rest(first, block, second, text):
     keep, ends, stock = work.layers(first[1], first[0])
     a = first[0], [stock.difference(k) for k in keep], ends
     keep, ends, stock = second
-    cuts = left_over(a, (block, [stock.difference(k) for k in keep], ends, ' TURNED' in text.split('BLOCK')[0]))
+    cuts = left_over(a, (block, [stock.difference(k) for k in keep], ends, work.is_turned(text)))
     return [stock.difference(c) if not c.is_empty else stock for c in cuts], ends, stock
 
 
 def mirrored_map(deep, text):
     """The map of depths of the first side as the second one sees it."""
-    return deep[::-1] if ' TURNED' in text.split('BLOCK')[0] else deep[:, ::-1]
+    return deep[::-1] if work.is_turned(text) else deep[:, ::-1]
 
 
 def lows(cuts, ends, block):
@@ -138,11 +146,16 @@ def on_top(text):
 
 
 def sides(job):
-    """Rows of one part. programs: {(axis, + or -, kind): (program, text or None)}"""
-    part, P = job
-    out, why = {}, ''
+    """Rows of one part. programs: {(axis, + or -, kind): (program, text or None)}, plates: thicknesses that one can buy, or nothing for a round bar."""
+    part, P, plates = job
+    out, why, dims, first_of = {}, '', {}, {}
+    for (k, s, _), (name, text) in P.items():
+        b = work.read(text)[0]
+        a, d = b[1::-1] if work.is_turned(text) else b[:2]
+        for i, v in ((VIEW[k, s][0][0], a), (VIEW[k, s][1][0], d), ('xyz'.index(k), b[2])):
+            dims.setdefault('xyz'[i], v)
     for (k, s, kind), (name, _) in P.items():
-        out[name] = dict(program=name, part=part, stage=4 if kind == 'h' else 3, after='', leaves=0, face=0, extra=0, low_long='', low_short='', where='')  # fmt: skip
+        out[name] = dict(program=name, part=part, stage=4 if kind == 'h' else 3, after='', leaves=0, face=0, extra=0, block='', low_long='', low_short='', where='')  # fmt: skip
     thick = []
     for k in 'xyz':
         side = {s: P.get((k, s, 'o')) for s in 'pn'}
@@ -160,6 +173,7 @@ def sides(job):
             first = next(iter(cut))
             second = 'n' if first == 'p' else 'p'
             e = more(lows(*cut[first][1:3], cut[first][0]), cut[first][0])
+        first_of[k] = side[first][0]
         for s in cut:
             c = cut[s]
             rest = left_over(cut[first], c) if s == second else c[1]
@@ -181,19 +195,67 @@ def sides(job):
         if face:
             out[face[0]].update(face=e, after=side[first][0])
         else:  # a clamping of its own
-            name = re.sub(r'_o_[xyz][pn]\.nc$', f'_f_{k}{second}.nc', side[first][0])
-            out[name] = dict(program=name, part=part, stage=2, after=side[first][0], leaves=0, face=e, extra=0, low_long='', low_short='', where='')  # fmt: skip
+            q = own(part, side[first][0], k, second, dims, e, side[first][0])
+            out[q['program']] = q
     if len(thick) > 1:
         why = why or 'needs more metal along two axes'
     for r in out.values():
         r['stage'] = 1 if r['extra'] else 2 if r['face'] else r['stage']
+    if plates and not why:
+        why = plate(part, P, out, dims, first_of, plates)
     for r in out.values():
         r['where'] = why
     return list(out.values())
 
 
+def own(part, name, k, s, dims, face, after=''):
+    """A side that no program of the line has: it only takes metal off. name: of another program of this part. dims: mm along each axis of what is left then."""
+    (a, _), (b, _) = VIEW[k, s]
+    x, y = dims['xyz'[a]], dims['xyz'[b]]
+    m = (
+        re.sub(r'(_[oh])?_[xyz][pn]\.nc$', '', name)
+        if '_h_' in name or '_o_' in name
+        else f"{name.rsplit('/', 1)[0]}/{part}"
+    )
+    return dict(program=f'{m}_f_{k}{s}.nc', part=part, stage=2, after=after, leaves=0, face=face, extra=0, block=f'{max(x, y):g}:{min(x, y):g}:{dims[k]:g}' + ':t' * (y > x), low_long='', low_short='', where='')  # fmt: skip
+
+
+def plate(part, P, out, dims, first_of, plates):
+    """Finds who takes off what the plate is thicker than the block, and writes it into the rows of this part. Words if nobody can."""
+    at = lambda n: re.search(r'_([xyz])[pn]\.nc$', n)[1]  # noqa: E731
+    more = {at(n): r['extra'] for n, r in out.items() if r['extra']}
+    size = {k: v + more.get(k, 0) for k, v in dims.items()}
+    k = min(size, key=lambda k: (round(size[k], 1), k not in more, k not in first_of, all(q[0] != k for q in P)))
+    have = cutlist.up(size[k], plates)
+    rest = round((have or size[k]) - size[k], 2)
+    if rest <= 0.02:
+        return ''
+    if size[k] + rest > work.ROOM[2]:
+        return 'too high with the metal that the bars need'
+    if k in more:  # so much more stays below, and the next side finds it there
+        for n, r in out.items():
+            if at(n) == k and r['extra']:
+                r['extra'] = round(r['extra'] + rest, 2)
+            elif at(n) == k and r['face']:
+                r['face'] = round(r['face'] + rest, 2)
+        return ''
+    side = None
+    if not more:  # else the blank is larger than this side thinks
+        side = first_of.get(k)
+        if not side:
+            holes = [q for (a, _, kind), q in P.items() if a == k and kind == 'h']
+            side = next((n for n, text in holes if on_top(text) or not first_of), None)
+    if side:
+        out[side].update(face=rest, stage=0)
+        return ''
+    s = 'n' if (k, 'p', 'h') in P else 'p'
+    q = own(part, next(iter(P.values()))[0], k, s, size | {k: dims[k]}, rest)
+    out[q['program']] = q | dict(stage=0)
+    return ''
+
+
 def parts(folder=None):
-    """{part: {(axis, side, kind): (program, text)}} of what the cell cuts."""
+    """{part: {(axis, side, kind): (program, text)}} of what the cell cuts. The outline of a machine part comes from Outlines and its holes from Programs, and it is one piece of metal."""
     out = collections.defaultdict(dict)
     for r in work.table(HOME / 'data/work.csv'):
         if m := re.search(r'_o_([xyz])([pn])\.nc$', r['program']):
@@ -205,7 +267,7 @@ def parts(folder=None):
         if float(r['seconds']) == 0 or r['hand'] == 'too big' or '_f_' in r['program']:
             continue
         text = (folder / r['program']).read_text(encoding='ascii', errors='replace') if folder else None
-        out[r['program'].split('/')[0], r['part']][m[1], m[2], kind] = r['program'], text
+        out[r['part']][m[1], m[2], kind] = r['program'], text
     return out
 
 
@@ -219,13 +281,15 @@ def table(L):
 
 def wrong(rows, plan):
     """What is wrong with the table, seen without the programs. plan: rows of data/work.csv."""
-    out, by = [], collections.defaultdict(list)
+    out, by, plates = [], collections.defaultdict(list), cutlist.plates()
     for r in rows:
         by[r['part']].append(r)
     size = {r['program']: r for r in plan if float(r['seconds']) > 0 and r['hand'] != 'too big'}
     done = {r['program'] for r in plan if r['hand'] == work.DONE}
     lost = {r['part'] for r in plan if r['hand'] == 'no cutter reaches it'}  # these parts leave the cell anyway
-    side = re.compile(r'_([ohf])_([xyz])([pn])\.nc$')
+    side = re.compile(
+        r'_(?:([ohf])_)?([xyz])([pn])\.nc$'
+    )  # a program with holes for a machine part has no letter for its kind
     have = {r['program'] for r in rows}
     for n in size:
         if side.search(n) and n not in have:
@@ -239,7 +303,7 @@ def wrong(rows, plan):
             n, e, face, stage = r['program'], float(r['extra']), float(r['face']), int(r['stage'])
             m = side.search(n)
             axis = m[2] if m else ''
-            if stage != (1 if e else 2 if face else 3 if m and m[1] == 'o' else 4):
+            if stage != (1 if e else 0 if face and not r['after'] else 2 if face else 3 if m and m[1] == 'o' else 4):
                 out.append(f'{n} comes at stage {stage}')
             if n not in size:
                 if n not in done:
@@ -251,6 +315,8 @@ def wrong(rows, plan):
                 if below:
                     out.append(f'{n}: metal below the part along two axes')
                 below[axis] = e, m[3]
+            elif stage == 0:
+                pass  # the plate was thicker, and the look at the blanks below says whether it fits
             elif face:
                 want = below.pop(axis, (0, ''))
                 if want[0] != face or want[1] == m[3]:
@@ -268,6 +334,18 @@ def wrong(rows, plan):
                     out.append(f'{n}: the cutter comes down to the bars on all sides')
         for axis, (e, _) in below.items():
             out.append(f'{part}: {e:g} mm along {axis} stay for ever')
+        have = plates.get(part) or plates.get(part.split('_')[0])
+        first = next(
+            (size[r['program']] for r in sorted(R, key=lambda r: int(r['stage'])) if r['program'] in size), None
+        )
+        if have and first:
+            # the plate lies along the thinnest direction, of the part or of its blank with what the first clamping takes off or leaves below
+            dims = [(float(first[k]), float(first[k])) for k in 'xy'] + [(float(first['z']) - float(first['face'] or 0) - float(first['extra'] or 0), float(first['z']))]  # fmt: skip
+            thin = [v for w, v in dims if w <= min(d[0] for d in dims) + 0.05 or v == min(d[1] for d in dims)]
+            if all(abs((cutlist.up(v, have) or v) - v) > 0.03 for v in thin):
+                out.append(
+                    f"{part}: its blank is {thin[0]:g} mm thick at the first clamping, and there is no such plate"
+                )
     return out
 
 
@@ -306,8 +384,9 @@ def test():
         print(f"  {'yes' if ok else 'NO '} {what}")
     good = [r for r in rows if not r['where']]
     thick = next(r['program'] for r in good if float(r['extra']))
-    face = next(r['program'] for r in good if float(r['face']))
+    face = next(r['program'] for r in good if r['stage'] == '2')
     late = next(r['program'] for r in good if r['leaves'] == '1')
+    plate_ = next(r['program'] for r in good if r['stage'] == '0' and '_o_' in r['program'])
 
     def at(L, n):
         return next(r for r in L if r['program'] == n)
@@ -324,6 +403,10 @@ def test():
         'a program does not know that it has to take metal off': lambda R, W: at(W, face).update(face='0'),
         'a new program': lambda R, W: W.append(dict(at(W, thick), program='Outlines/other_o_zp.nc')),
         'a side that is not planned': lambda R, W: W.remove(at(W, late)),
+        'nobody knows that the plate is thicker': lambda R, W: (
+            at(R, plate_).update(face='0', stage='3'),
+            at(W, plate_).update(face='0', z=f"{float(at(W, plate_)['z']) - float(at(R, plate_)['face']):g}"),
+        ),
         'a blank that is too thin for the bars': lambda R, W: at(W, thick).update(z='3'),
     }.items():
         L = copy.deepcopy((rows, plan))
@@ -349,9 +432,17 @@ def main():
         print(f'sides.py: {len(bad)} mistakes', *bad[:8], sep='\n  ')
         return bool(bad)
     if where:
-        P = parts(pathlib.Path(where[0]))
+        P, thick = parts(pathlib.Path(where[0])), cutlist.plates()
         with cf.ProcessPoolExecutor(int(work.os.environ.get('WORKERS', 4))) as ex:
-            rows = [r for L in ex.map(sides, [(k[1], v) for k, v in sorted(P.items())], chunksize=8) for r in L]
+            rows = [
+                r
+                for L in ex.map(
+                    sides,
+                    [(k, v, thick.get(k) or thick.get(k.split('_')[0])) for k, v in sorted(P.items())],
+                    chunksize=8,
+                )
+                for r in L
+            ]
         rows.sort(key=lambda r: (r['part'], r['stage'], r['program']))
         old = not path.exists() or path.read_text(encoding='utf-8') != table(rows)
         if '--check' not in sys.argv:
@@ -359,8 +450,10 @@ def main():
         n = collections.Counter()
         for r in rows:
             n['sides that need metal below'] += r['extra'] > 0
-            n['of them faced off by the next side'] += r['face'] > 0 and '_f_' not in r['program']
-            n['faced off in a clamping of their own'] += '_f_' in r['program']
+            n['of them faced off by the next side'] += r['face'] > 0 and r['stage'] == 2 and '_f_' not in r['program']
+            n['faced off in a clamping of their own'] += r['stage'] == 2 and '_f_' in r['program']
+            n['sides that take off what the plate is thicker'] += r['stage'] == 0 and '_f_' not in r['program']
+            n['the same in a clamping of their own'] += r['stage'] == 0 and '_f_' in r['program']
             n['second sides that leave out what is gone'] += r['leaves']
         for why, k in collections.Counter(q['where'] for q in {r['part']: r for r in rows}.values()).items():
             n[f"parts {why or 'for the cell'}"] = k
