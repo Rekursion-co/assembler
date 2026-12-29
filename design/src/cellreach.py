@@ -330,8 +330,16 @@ PLANTS = {
         ('no strip at the foot of the guard', 'gone', 'Axis lift wall foot'),
         ('no mouth between shaft and axis cell', 'gone', 'Axis lift mouth*'),
         ('no lid over the car', 'gone', 'Axis lift mouth lid'),
+        ('no plug over the screw', 'gone', 'Axis lift roof plug'),
         ('no sheet above the guard', 'gone', 'Axis lift wall in'),
         ('a door 45 mm too low', 'shapes', 'Axis lift door', 'add', 'z1', -45.0),
+    ],
+    'Axis': [
+        ('a window of 50 x 50 in the back', 'window', 'Housing back', 1000, 2450),
+        ('no foam in the entry of the cables', 'gone', 'Cable foam*'),
+        ('the opening to the lift without its shutter', 'gone', 'Shutter'),
+        ('no hatch', 'gone', 'Hatch'),
+        ('no hood over the portal', 'gone', 'Housing hood'),
     ],
 }
 

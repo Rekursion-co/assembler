@@ -1978,7 +1978,7 @@ def pattern_faults(S):
 
 def drawn_faults(S):
     """(what is wrong, page, change of the file)"""
-    if first(S, r'^P\d+: ', 'other')[0]:
+    if first(S, r'^P1: \d+ grooves', 'other')[0]:
         yield from pattern_faults(S)
         return
     s, r = first(S, r'^M\d-6H')
@@ -2066,7 +2066,7 @@ def list_faults(t, F):
     yield 'a blank thinner than the part', 'cuts', put(
         'cut_list.csv',
         lambda r: r['form'] in ('plate', 'flat'),
-        thickness_or_diameter_mm=more('thickness_or_diameter_mm', -1),
+        thickness_or_diameter_mm=more('thickness_or_diameter_mm', -4),
     )
     yield 'one piece too few', 'cuts', put('cut_list.csv', lambda r: int(r['pieces']) > 1, pieces=more('pieces', -1))
     yield 'too little material', 'cuts', put(
@@ -2162,10 +2162,13 @@ def list_faults(t, F):
             'inspection.csv', fit, upper_mm=more('upper_mm', 0.01)
         )
         yield 'a fit that nobody measures', 'inspection', drop('inspection.csv', fit)
-    if any('face under' in r['what'] for r in F['inspection.csv']):
-        yield 'a rail seat that nobody measures', 'inspection', drop(
-            'inspection.csv', lambda r: 'face under' in r['what']
-        )
+    # two rails side by side have equal rows, and a rail may lie on two parts: one whose name stands in a single row
+    seats = [r['what'] for r in F['inspection.csv'] if 'face under' in r['what']]
+    once = [
+        w for w in seats if any(sum(n in v for v in seats) == 1 for n in re.findall(r'(?:under|,) ([A-Z][^,]*)', w))
+    ]
+    if once:
+        yield 'a rail seat that nobody measures', 'inspection', drop('inspection.csv', lambda r: r['what'] == once[0])
     known = 'rail holes do not match', 'thread too short', 'screw too long'
     if any(r['kind'] in known for r in F['open_points.csv']):
         yield 'a problem kept quiet', 'points', drop('open_points.csv', lambda r: r['kind'] in known)

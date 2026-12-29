@@ -24,7 +24,7 @@ import numpy as np
 
 import cellparts as cp
 
-SETS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Linear')
+SETS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Linear', 'Axis')
 AIR = 0.32  # mm. What is further away does not hold. The rolls of the motor cell have 0.3 mm of play on purpose
 STOP = re.compile(r'\bnut\b|retaining ring|circlip|lock ring|disc springs')
 FAST = re.compile(r'clamp|set screw|glue|solder|weld|one piece|shrunk|\bkey\b|pressed on|\bpinned\b|\bcone\b|thread')
