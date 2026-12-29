@@ -16,6 +16,8 @@ speed_up_s,2,s,spindle up or down
 probe_s,14,s,finds one blank on the pallet: three touches
 swap_s,75,s,one pallet back into the store and the next one on the table
 gap,14,mm,"free width between two blanks of a row, for the cutter"
+free_side,2,mm,"air between the spindle with all that hangs on it and a neighbour of the blank, seen from above. Covers a blank that a person sets 1 mm beside its place (choice)"
+free_up,2,mm,"the same in height. Covers a blank that is sawn 1 mm too high (choice)"
 clamp_N,4000,N,"one screw M6 in a bar at 4.8 Nm, sizes in pallet.csv. As before, when a wedge with an M4 screw was planned"
 clamp_mu,0.2,x,friction between clamp and blank (assumption)
 clamp_mm,5,mm,"height on which a clamp surely touches a blank, less on a thinner one"

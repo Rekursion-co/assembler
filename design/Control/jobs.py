@@ -6,6 +6,7 @@ rows() makes the played rows again from it, always the same, so that a job can g
 
 import math, pathlib, re
 import disc, longbed
+import neighbours as nb
 
 
 def params(q, spec):
@@ -286,6 +287,24 @@ def on_pallet(at, block):
     return (lambda x, y: (x0 + block[1] - y, y0 + x)) if turn else (lambda x, y: (x0 + x, y0 + y))
 
 
+def stands(q, one, i, unit='Mill'):
+    """One blank of a pallet or load: (program, size, blocks of cutters, places of its points, its zero over the board without its height, its box with name and top for the others).
+    A blank may be thicker than its program knows, and the more is below. Then the program lies so much higher."""
+    v = q['values']
+    f, _, at = one['programs'][i].partition('@')
+    block, tools = gcode(found(one['nc'], f), v['reach'])
+    if unit == 'LongMill':
+        to, up = longbed.lies(one['name'], f, at, block, v['pallet_high'])
+        up += one.get('up', 0)
+    else:
+        to, up = on_pallet(at, block), 0.0
+    if len(one.get('thicker', ())) != len(one['programs']):
+        raise ValueError(f"{one['name']}: nobody says how thick its blanks are. Take it from the list of work again")
+    up += one['thicker'][i]
+    (x0, y0), (x1, y1) = to(0.0, 0.0), to(block[0], block[1])
+    return f, block, tools, to, up, (f, min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), up + block[2])
+
+
 def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
     """The way of the cutter from the milling programs of this pallet or load, and its speed. A dry run has none: then the played envelope is run.
     deep_room: lowest and highest Y of the long mill for any cutter, because only some were played along the whole bed, which looks the same from end to end.
@@ -301,15 +320,10 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
     touch, top, fast = v['setter_Z'][cutter], hi[names[2]], v['fast'] / 2
     low_Z, back = q['units'][unit][names[2]]['limits'][0], v.get('y_way', -1)
     P, F, S = [], [], set()
-    for t in one['programs']:
-        f, _, at = t.partition('@')
-        block, tools = gcode(found(one['nc'], f), v['reach'])
-        if unit == 'LongMill':
-            to, up = longbed.lies(one['name'], f, at, block, v['pallet_high'])
-            up += one.get('up', 0)
-        else:
-            to, up = on_pallet(at, block), 0.0
-        deck = v['deck'] + up
+    stood = [stands(q, one, i, unit) for i in range(len(one['programs']))]
+    body, travels = nb.cutter(*v['cutters'][cutter], v['holder'], v['heads']), top - touch - v['deck']
+    for i, (f, block, tools, to, up, _) in enumerate(stood):
+        deck, own = v['deck'] + up, len(P)
         for b in tools:
             if b['tool'] != cutter:
                 continue
@@ -327,8 +341,21 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None):
                     )
                 if p[2] < low_Z + ZERO:
                     raise ValueError(f"{one['name']}, {f}: {cutter} is {low_Z + ZERO - p[2]:.1f} mm too short for so thin a blank, because the spindle cannot come lower")  # fmt: skip
+                if P and len(P) == own:  # from one blank to the next one above all others
+                    P += [(*P[-1][:2], top), (*p[:2], top)]
+                    F += [0.0, 0.0]
                 P.append(p)
                 F.append(feed)
+            L = nb.levels([(*to(x, y), up + block[2] + z) for x, y, z, _ in b['way']])
+            others = [q[5] for j, q in enumerate(stood) if j != i]
+            hit = nb.meets(L, 0.0, body, others, v['free_side'], v['free_up'])
+            hit += nb.meets(L, 0.0, body, [tuple(q) for q in one.get('bars', ())], v['bar_side'], v['bar_up'])
+            if hit:
+                a, other, low = max(hit, key=lambda h: h[2])
+                raise ValueError(f"{one['name']}, {f}: while {cutter} cuts, the {a.lower()} comes {low:g} mm too low beside {other}. The blanks do not go together on one table")  # fmt: skip
+    high = max(stood, key=lambda q: q[5][5])
+    if high[5][5] > min(v['carriage'], travels) - v['free_up'] and P:
+        raise ValueError(f"{one['name']}, {high[0]}: this blank is {high[5][5]:g} mm high, and with {cutter} the spindle passes over only {min(v['carriage'], travels) - v['free_up']:g} mm")  # fmt: skip
     if not P:
         raise ValueError(f"{one['name']}: no program uses the cutter {cutter}, but the list of the pallet has it")
     if len(S) > 1 or not v['spindle_rpm_min'] <= max(S) <= v['spindle_rpm_max']:

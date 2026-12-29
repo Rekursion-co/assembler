@@ -1,10 +1,11 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, data/clamps.csv, data/parts_in_reach.csv and data/reach.csv.
 
-python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py data/proof.csv of `verify mill proof` and data/drilled.csv of drillproof.py.
+python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py, data/room.csv of space.py, data/proof.csv of `verify mill proof` and data/drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix.
 The work needs more kinds of cutters than the disc holds, and a person changes them. So the kinds are sorted into a few fillings of the disc, as few as possible,
 and each pallet needs only the cutters of one of them. Pallets with the same filling follow each other. design/Control/disc.py counts what a person changes.
 Places are counted from the left front corner of the pallet: u along its long side, v away from the aisle, in mm.
+Blanks of very different heights do not go together everywhere: the spindle is wider than the gap between two blanks, see space.py and finding F214. So the rows stand by height, the lowest in front.
 Blanks stand in rows. Each row leans on a bar in front of it. The bar behind it carries the clamps, one or more for each blank.
 """
 
@@ -16,6 +17,7 @@ import math
 import pathlib
 import random
 
+import space
 from work import need
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
@@ -27,6 +29,8 @@ SHELVES = 3  # in the store
 POCKETS = 15  # and one for the probe
 SHORT = 20_000  # moves with which fillings() looks whether so many fillings could be enough
 LONG = 200_000  # and with which it looks again when that came near
+HIGH = 100.0  # the carriage of the spindle passes 107 mm over the board, and the shelves have no more room
+HALF = 46.0  # with a short cutter the nose of the spindle comes down to 48 mm over the board. Blanks up to here never meet it
 TALL_ROOM = 95.0  # a higher blank fills the shelf up to the next pallet: the place above it stays empty
 STRIP, LOW = (
     32.0,
@@ -81,17 +85,21 @@ def places(r):
         )  # a thin sheet that is pressed from the side
         if touch * B['crush'] < P['clamp_N'] or bears < 1.5 * n * P['clamp_N']:
             continue
-        if n <= B['row_clamps'] and seat(r['kind'], 0.0, a, n):
-            out.append((a, b, n, marks))
+        if n <= B['row_clamps']:
+            box = space.fits('Mill', r['program'], short, bool(marks))
+            if not isinstance(box, str) and box[1] <= B['wide'] - behind(b) and box[3] >= B['stop_deep']:
+                if seat(r['kind'], 0.0, a, n, box):
+                    out.append((a, b, n, marks, box))
     return out
 
 
-def seat(kind, start, a, n):
-    """The first place from `start` on where n clamps meet a blank of length a. (u, [u of each clamp]) or nothing."""
+def seat(kind, start, a, n, box):
+    """The first place from `start` on where n clamps meet a blank of length a. (u, [u of each clamp]) or nothing.
+    box: where its corner may stand, because the axes end beyond."""
     first, last = (SIDE, B['long'] - SIDE) if kind == 'outline' else (0.0, B['long'])
-    u = max(start, first)
+    u = max(start, first, box[0])
     half = B['jaw_wide'] / 2 + 1
-    while u + a <= last + 1e-6:
+    while u + a <= last + 1e-6 and u <= box[2] + 1e-6:
         if a >= 2 * half:
             on = [s for s in SCREWS if u + half <= s <= u + a - half]
         else:  # narrower than a jaw, which may stand over into the gaps
@@ -124,8 +132,13 @@ def why_not(r, out):
             return 'metal stays behind'
     elif r['program'] not in DRILLED or DRILLED[r['program']]['faults']:
         return 'its program failed the test'
+    if z > HIGH:
+        return 'too high'
+    if r['program'] not in space.room():
+        return 'nobody knows how low the spindle comes'
     if not places(r):
-        return 'no place for the clamps'
+        ends = [space.fits('Mill', r['program'], min(x, y), turned) for turned in (False, True)]
+        return ends[0] if all(isinstance(e, str) for e in ends) else 'no place for the clamps'
     return ''
 
 
@@ -178,72 +191,135 @@ def in_line(discs):
     return dict(zip((m for m in METALS if m in ways), best))
 
 
+def clash(p, q):
+    """Would the spindle hit blank q while it cuts blank p? Both lie on the same pallet."""
+    for x0, y0, x1, y1 in space.shadows('Mill', p['program'], p['short'], p['turned'], 0.0, q['high']):
+        if x0 < q['u'] + q['a'] - p['u'] and x1 > q['u'] - p['u'] and y0 < q['v'] + q['b'] - p['v'] and y1 > q['v'] - p['v']:  # fmt: skip
+            return True
+    return False
+
+
+def laid(rows):
+    """The rows with their places, the lowest in front: the arm passes over them, and no low blank stands behind a high one where the spindle could not reach it.
+    Nothing if they do not fit on a pallet."""
+    out, at = [], B['stop_deep']
+    for row in sorted(rows, key=lambda row: max(s['high'] for s in row['sides'])):
+        if at + behind(row['deep']) > B['wide']:
+            return None
+        if any(not s['box'][1] - 1e-6 <= at <= s['box'][3] + 1e-6 for s in row['sides']):
+            return None
+        out.append(dict(row, v=at, sides=[dict(s, v=at) if s.get('v') != at else s for s in row['sides']]))
+        at += behind(row['deep'])
+    return out
+
+
+def tried(p, s):
+    """Where this blank finds a place on this pallet: the new rows, or nothing. First beside others, then in a row of its own."""
+    cut = p['cutters'] | s['cut']
+    if max(p['high'], s['high']) > min(space.flies('Mill', c) for c in cut):
+        return None
+    for a, b, n, marks, box in s['ways']:
+        one = dict(s, a=a, b=b, marks=marks, turned=bool(marks), box=box)
+        for i, row in enumerate(p['rows']):
+            if not (row['deep'] - B['row_mm'] <= b <= row['deep'] and row['clamps'] + n <= B['row_clamps']):
+                continue
+            start = row['used'] + P['gap']
+            for _ in range(8):  # further and further from its neighbour
+                at = seat(s['kind'], start, a, n, box)
+                if not at:
+                    break
+                new = dict(one, u=at[0], on=at[1])
+                rows = laid([*p['rows'][:i], dict(row, used=at[0] + a, clamps=row['clamps'] + n, sides=[*row['sides'], new]), *p['rows'][i + 1 :]])  # fmt: skip
+                if rows and alone(rows):
+                    return rows, 0.0
+                start = at[0] + 6
+        if p['kg'] + s['kg'] + OWN['bar'] <= B['full_kg'] and p['next'] + behind(b) <= B['wide']:
+            start = 0.0
+            for _ in range(8):
+                at = seat(s['kind'], start, a, n, box)
+                if not at:
+                    break
+                new = dict(one, u=at[0], on=at[1])
+                rows = laid([*p['rows'], dict(deep=b, used=at[0] + a, clamps=n, sides=[new])])
+                if rows and alone(rows):
+                    return rows, OWN['bar']
+                start = at[0] + 12
+    return None
+
+
+_CLEAR = {}
+
+
+def alone(rows):
+    """Does the spindle reach every blank of these rows without hitting another one? Pairs that were looked at before are not looked at again."""
+    L = [s for row in rows for s in row['sides']]
+    for i, p in enumerate(L):
+        for q in L[i + 1 :]:
+            key = (p['program'], p['turned'], q['program'], q['turned'], round(q['u'] - p['u'], 2), round(q['v'] - p['v'], 2))  # fmt: skip
+            if key not in _CLEAR:
+                _CLEAR[key] = not clash(p, q) and not clash(q, p)
+            if not _CLEAR[key]:
+                return False
+    return True
+
+
+# in which order the blanks look for a place. The one with the fewest pallets wins
+ORDERS = {
+    'the deepest first': lambda s: (-s['ways'][0][1], -s['ways'][0][0]),
+    'high ones and low ones apart': lambda s: (s['high'] <= HALF, -s['ways'][0][1], -s['ways'][0][0]),
+    'in three heights': lambda s: ((s['high'] <= HALF) + (s['high'] <= HALF / 2), -s['ways'][0][1], -s['ways'][0][0]),
+    'the highest first in steps of 10 mm': lambda s: (-(s['high'] // 10), -s['ways'][0][1], -s['ways'][0][0]),
+}
+
+
 def pack(sides, discs):
-    """Rows of blanks on pallets, the deepest first. discs: metal -> fillings of the disc. A pallet belongs to one of them."""
-    pallets = []
+    """Rows of blanks on pallets, in the best of several orders. discs: metal -> fillings of the disc. A pallet belongs to one of them."""
     fits = {}  # which fillings hold these cutters
     for s in sides:
         key = s['metal'], tuple(sorted(s['cut']))
         if key not in fits:
             fits[key] = [k for k, d in enumerate(discs[s['metal']]) if s['cut'] <= d]
         s['discs'] = fits[key]
+    found = {name: packed(sides, order) for name, order in ORDERS.items()}
+    for name, L in found.items():
+        print(f'  {name}: {len(L)} pallets')
+    pallets = min(found.values(), key=len)
+    for p in pallets:
+        front = [s['high'] for row in p['rows'] if row['v'] < STRIP for s in row['sides']]
+        p['empty_above'] = p['tall'] or max(front) > LOW
+    return pallets
+
+
+def packed(sides, order):
+    pallets = []
     need = collections.Counter()  # blanks that have no other choice
     for s in sides:
         if len(s['discs']) == 1:
             need[s['metal'], s['discs'][0]] += s['ways'][0][0] * s['ways'][0][1]
-    for s in sorted(sides, key=lambda s: (s['high'] <= TALL_ROOM, -s['ways'][0][1], -s['ways'][0][0], s['program'])):
+    for s in sorted(sides, key=lambda s: (s['high'] <= TALL_ROOM, order(s), s['program'])):
         best, tall = None, s['high'] > TALL_ROOM
         for p in pallets:
             new = len(s['cut'] - p['cutters'])
             if p['metal'] != s['metal'] or p['disc'] not in s['discs'] or tall and not p['tall']:
                 continue
-            if p['kg'] + s['kg'] > B['full_kg']:
+            if p['kg'] + s['kg'] > B['full_kg'] or best and best[0] <= new:
                 continue
-            for a, b, n, marks in s['ways']:
-                if best and best[0] <= new:
+            if at := tried(p, s):
+                best = (new, p, *at)
+                if not new:
                     break
-                for row in p['rows']:
-                    if row['deep'] - B['row_mm'] <= b <= row['deep'] and row['clamps'] + n <= B['row_clamps']:
-                        at = seat(s['kind'], row['used'] + P['gap'], a, n)
-                        if at and (best is None or new < best[0]):
-                            best = (new, p, row, at, a, b, n, marks)
-                room = p['next'] + behind(b) <= B['wide'] and p['kg'] + s['kg'] + OWN['bar'] <= B['full_kg']
-                if room and (best is None or new < best[0]):
-                    best = (new, p, None, seat(s['kind'], 0.0, a, n), a, b, n, marks)
-            if best and best[0] == 0:
-                break
         if best is None:
-            a, b, n, marks = s['ways'][0]
             disc = max(s['discs'], key=lambda k: need[s['metal'], k])
-            p = dict(
-                metal=s['metal'],
-                disc=disc,
-                cutters=set(),
-                rows=[],
-                next=B['stop_deep'],
-                kg=OWN['pallet'],
-                tall=tall,
-            )
+            p = dict(metal=s['metal'], disc=disc, cutters=set(), rows=[], next=B['stop_deep'], kg=OWN['pallet'], tall=tall, high=0.0)  # fmt: skip
+            at = tried(p, s)
+            if not at:
+                raise ValueError(f"{s['program']} finds no place on an empty pallet, and why_not() should have said so")
             pallets.append(p)
-            best = (0, p, None, seat(s['kind'], 0.0, a, n), a, b, n, marks)
-        _, p, row, (u, clamps), a, b, n, marks = best
-        if row is None:
-            row = dict(deep=b, used=0.0, clamps=0, sides=[])
-            p['rows'].append(row)
-            p['next'] += behind(b)
-            p['kg'] += OWN['bar']
-        row['used'] = u + a
-        row['clamps'] += n
-        row['sides'].append(dict(s, u=u, on=clamps, marks=marks))
+            best = (0, p, *at)
+        _, p, rows, bar = best
+        p.update(rows=rows, next=rows[-1]['v'] + behind(rows[-1]['deep']), high=max(p['high'], s['high']))
         p['cutters'] |= s['cut']
-        p['kg'] += s['kg']
-    for p in pallets:  # a row of low blanks to the front, below the arm
-        p['rows'].sort(key=lambda row: max(s['high'] for s in row['sides']) > LOW)
-        at = B['stop_deep']
-        for row in p['rows']:
-            row['v'], at = at, at + behind(row['deep'])
-        front = [s['high'] for row in p['rows'] if row['v'] < STRIP for s in row['sides']]
-        p['empty_above'] = p['tall'] or max(front) > LOW
+        p['kg'] += s['kg'] + bar
     return pallets
 
 
@@ -301,7 +377,7 @@ def main():
             high = float(r['z']) + float(FLANKS[r['program']]['thicker'])
             kg = float(r['x']) * float(r['y']) * high * HEAVY[r['metal']]
             cut = {q.split(':')[0]: float(q.split(':')[1]) for q in r['cutters'].split()}
-            good += [dict(program=r['program'], part=r['part'], kind=r['kind'], metal=r['metal'], ways=places(r), high=high, kg=kg, seconds=float(r['seconds']), cut=set(cut), times=cut, hand=r['hand'].split(' ')[0] or '0') for _ in range(n)]  # fmt: skip
+            good += [dict(program=r['program'], part=r['part'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=high, kg=kg, seconds=float(r['seconds']), cut=set(cut), times=cut, hand=r['hand'].split(' ')[0] or '0') for _ in range(n)]  # fmt: skip
             hours[r['metal']] += float(r['seconds']) * n / 3600
     discs = in_line({m: fillings([s['cut'] for s in good if s['metal'] == m]) for m in {s['metal'] for s in good}})
     pallets = in_turn(pack(good, discs))

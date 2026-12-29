@@ -586,9 +586,10 @@ def work(t, units):
     """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
     p = D / t.cell / 'data'
     if t.cell == 'Mill':
-        secs = {q['name']: q for q in disc.load()[0]}
+        secs, thick = {q['name']: q for q in disc.load()[0]}, thicker()
+        deep = {q['program']: (float(q['y']), float(q['x'])) for q in rd(p / 'work.csv')}  # as it lies, and turned
         return [
-            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=r['programs'].split('|')), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
@@ -686,6 +687,31 @@ def motors(t):
     return out
 
 
+def thicker():
+    """mm by which the blank of a program reaches further down than the program knows, see design/Mill/src/flanks.py."""
+    return {
+        r['program']: float(r['thicker'] or 0)
+        for f in ('LongMill/data/near_sides.csv', 'Mill/data/flanks.csv')
+        for r in rd(D / f)
+    }
+
+
+def bars(pallet, deep):
+    """Stop, bars and jaws of a pallet as boxes over the board, as the cutter meets them: [name, x0, y0, x1, y1, top]. deep: of each blank, up to which its jaw comes."""
+    B_ = {r['name']: float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv')}
+    left, top = (B_['long'] - B_['bar_long']) / 2, B_['bar_high'] - B_['board']
+    out = [['the front stop', left, 0.0, left + B_['bar_long'], B_['stop_deep'], top]]
+    for r in rd(D / 'Mill/data/clamps.csv'):
+        if r['pallet'] == pallet:
+            v = float(r['bar'])
+            out.append([f"the bar at {v:g}", left, v - B_['bar_deep'], left + B_['bar_long'], v, top])
+            for q in r['clamps'].split():
+                i, u = q.split(':')
+                rear, u = float(r['row']) + deep[int(i) - 1], float(u)
+                out.append([f"the jaw at {u:g}", u - B_['jaw_wide'] / 2, rear, u + B_['jaw_wide'] / 2, v - B_['bar_deep'], top])  # fmt: skip
+    return out
+
+
 def pallet_high():
     """mm by which a blank on a pallet of the mill cell stands higher on the long mill than one on the strips. Both have the same board below them."""
     return next(float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] == 'high')
@@ -704,6 +730,7 @@ def loads(t):
             t.wrong(f"load {r['load']}: {r['what']} is not as high in bed_clamps.csv as its blanks on a pallet")
     on = {r['pallet']: r['programs'].split('|') for r in rd(p / 'pallets.csv')}
     secs = {r['program']: [(c, float(s)) for c, s in (q.split(':') for q in r['cutters'].split())] for c in ('Mill', 'LongMill') for r in rd(D / c / 'data/work.csv')}  # fmt: skip
+    thick = thicker()
     H_ = sorted({int(m[1]) for r in t.moves if (m := re.fullmatch(r'tools \d+ at (\d+) mm', r['motor']))})
     for r in rd(p / 'loads_of_the_bed.csv'):
         n, P = r['load'], [q.partition('@') for q in r['programs'].split('|')]
@@ -732,7 +759,7 @@ def loads(t):
                 t.wrong(f'load {n}: nobody knows how long the cutters of {a} work')
             for c, s in secs.get(a.partition('@')[0], ()):
                 each[c] += s
-        par = dict(metal='steel' if r['metal'] == 'steel' else 'alu', load=f'load {n}', cutters=cut, secs={c: round(each[c]) for c in cut}, programs=progs, stops=int(float(r['stops_for_chips'] or 0)), **(dict(up=on_top) if on_top else {}), **(dict(stands=stands) if stands != 'bed' else {}))  # fmt: skip
+        par = dict(metal='steel' if r['metal'] == 'steel' else 'alu', load=f'load {n}', cutters=cut, secs={c: round(each[c]) for c in cut}, programs=progs, thicker=[thick.get(q.partition('@')[0], 0.0) for q in progs], stops=int(float(r['stops_for_chips'] or 0)), **(dict(up=on_top) if on_top else {}), **(dict(stands=stands) if stands != 'bed' else {}))  # fmt: skip
         out.append([f'load {n}', name, par, round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)])  # fmt: skip
     return out
 
@@ -902,6 +929,16 @@ def mill(t):
         if r['what'] == 'touches it':
             touch[now] = to(r['to'])['Z'] - float(next(a['home'] for a in t.axes if a['axis'] == 'Z'))
     home = {a['axis']: float(a['home']) for a in t.axes}
+    space = own('Mill', 'space')
+    hang, carriage = space.heads(t.cell)
+    room = dict(
+        cutters={c: [*q[1:5], c in space.moves(t.cell).points] for c, q in space.moves(t.cell).cutters.items()},
+        holder=g.HOLDER,
+        heads=[list(b) for b in hang],
+        carriage=carriage,
+        bar_side=0.2,
+        bar_up=next(float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] == 'clear'),
+    )
     if long:  # the first blank of a load has its corner at the left stop, and y runs to the back like the bridge
         B_ = {
             r['name']: float(r['value'])
@@ -917,14 +954,18 @@ def mill(t):
             corner_y=round(g.WORK[2] - g.YS - home['Y'], 3),
             y_way=1,
             pallet_high=pallet_high(),
+            **room,
         )
+    pallet = {r['name']: float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] in ('long', 'wide')}
     return dict(
         reach={q[0]: q[2] for q in g.cutters()},
         setter_Z={k: round(v, 3) for k, v in touch.items()},
         deck=g.DECK - 310.0,  # over the setter, program.py measure()
         spoil=g.SPOIL,
-        corner_x=round(g.XP - g.WORK[0] / 2 - g.XS - home['X'], 3),
-        corner_y=round(g.YS + g.WORK[1] / 2 - g.YT - home['Y'], 3),
+        # the corner of the pallet, from which plan.py counts, and not that of the largest blank (finding F214)
+        corner_x=round(g.XP - pallet['long'] / 2 - g.XS - home['X'], 3),
+        corner_y=round(g.YS + pallet['wide'] / 2 - g.YT - home['Y'], 3),
+        **room,
     )
 
 
