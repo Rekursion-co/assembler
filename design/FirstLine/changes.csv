@@ -655,17 +655,18 @@ Mill cell,cell Mill,Spindle spacer outer: grinding,1,31.25,41.44,
 Mill cell,cell Mill,Spindle back plate: grinding,1,62.50,82.87,
 Mill cell,cell Mill,Spindle shaft nut: grinding,1,31.25,41.44,
 Mill cell,cell Mill,Spindle spring ring: grinding,1,31.25,41.44,
-Mill cell,cell Mill,tool holder ISO 20 ER16,20,855.40,1134.26,
+Mill cell,cell Mill,tool holder ISO 20 ER16,17,1275.00,1690.65,
+Mill cell,cell Mill,pull stud ISO 20 M8,17,84.83,112.48,
 Mill cell,cell Mill,pallets,6,276.00,365.98,
 Mill cell,cell Mill,bars with clamps,32,90.11,119.49,
 Mill cell,cell Mill,pin screws of the bars,736,65.50,86.86,
 Mill cell,cell Mill,screws of the bars,192,3.26,4.33,
-Mill cell,cell Mill,boards and keys of the pallets,1,117.80,156.20,
+Mill cell,cell Mill,boards and keys of the pallets,1,31.70,42.03,
 Mill cell,cell Mill,lifting table at the hatch,1,265.00,351.39,
 Mill cell,cell Mill,control and safety,1,393.40,521.65,
 Mill cell,cell Mill,cables,1,97.24,128.94,
 Mill cell,cell Mill,chip bins,2,20.80,27.58,
-Mill cell,cell Mill,class D fire extinguisher,1,315.50,418.35,
+Mill cell,cell Mill,class D fire extinguisher,1,203.30,269.58,
 Mill cell,cell Mill,screws and pins,1,18.35,24.33,
 Mill cell,cell Mill,drive of the spindle,1,229.00,303.65,
 Mill cell,cell Mill,supply 48 V 1500 W of the spindle,1,400.00,530.40,
@@ -2132,7 +2133,7 @@ correction: every line in cents: the price list has whole dollars,contract,"Benc
 correction: every line in cents: the price list has whole dollars,central,Emergency stop buttons,0,-0.28,-0.38,cents
 correction: every line in cents: the price list has whole dollars,central,Reset buttons and personal locks,0,-0.41,-0.56,cents
 correction: every line in cents: the price list has whole dollars,contract,Circuit boards,0,0.47,0.56,cents
-correction: every line in cents: the price list has whole dollars,contract,Wire cutting of the parts that no cutter reaches,0,0.11,0.13,cents
+correction: every line in cents: the price list has whole dollars,contract,Wire cutting of the parts that no cutter reaches,0,-0.11,-0.13,cents
 correction: every line in cents: the price list has whole dollars,engineering,Early delivery of one of each part for the trials,0,-0.31,-0.37,cents
 correction: every line in cents: the price list has whole dollars,central,Resistors and converters of the resistance meters,0,-0.27,-0.37,cents
 correction: every line in cents: the price list has whole dollars,central,"Insulation tester 250 V, hand held",0,0.02,0.02,cents

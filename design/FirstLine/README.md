@@ -6,7 +6,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,647 lines, **US$145,434** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,648 lines, **US$145,482** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Not in this price | The workshop, US$74,562, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2028-01-19: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
@@ -36,7 +36,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 - **Empty places.** 25 places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.
 - **Too late from the maker.** 1 x FX293X-100A-0200-L: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127).
-- **The trials come before the cells.** 70 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,919. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-12-06 and not on 2028-01-24, but a trial that fails costs parts that nobody needs. The owner decides.
+- **The trials come before the cells.** 70 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,833. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-12-06 and not on 2028-01-24, but a trial that fails costs parts that nobody needs. The owner decides.
 - **Parts that leave the workshop.** No cutter of ours finishes 20 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire. 1 of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners. Nobody has quoted yet.
 - **Parts for the used mills.** The mill cell leaves 615 parts that a person clamps on a used mill: 177 h at the machine by calculation, and they are in the days above. The reasons met most often: 443 x too big, 72 x no place for the clamps, 36 x too thin to be turned over, 34 x needs more metal along two axes. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.
 - **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: 81 parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.

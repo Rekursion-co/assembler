@@ -321,7 +321,7 @@ material,"borosilicate, ground edge",USD,293.187,similar,https://chemglass.com/c
 material,"NBR 70 Shore A|G10/FR-4 glass laminate|EN 1.4310 spring strip|borosilicate, ground edge|scoring blade",AUD,150,guess,,,,,
 material,stage metal,AUD,7.8,similar,,"brackets and made stage parts, with half of it cut away",,,
 contract,Circuit boards,AUD,90,similar,https://jlcpcb.com,"boards cost 2 to 15 USD for five; the rest is parts, gold and freight","10 types, 5 or more of each",10,
-contract,Wire cutting of the parts that no cutter reaches,AUD,1700,guess,,"Mill/data/shop.csv: 42 pieces of the first line, 14 of them equal and cut in one stack, so about 28 cuts at A$58 and the set-up",nobody has quoted. The parts too long for our own beds go on the first used mill,1,
+contract,Wire cutting of the parts that no cutter reaches,AUD,1240,guess,,"Mill/data/shop.csv: 33 pieces of the first line, 14 of them equal and cut in one stack, so 20 cuts at A$58 and the set-up",nobody has quoted. The parts too long for our own beds go on the first used mill,1,
 workshop-buy,"First used mill, 1,050 mm table",AUD,25000,exact,https://www.machines4u.com.au,Jyoti VMC-1050,,1,
 workshop-buy,"Second used mill, smaller",AUD,16000,exact,https://www.machines4u.com.au,Hartford HV60A,,1,
 workshop-buy,"Third used mill, smaller",AUD,16000,similar,https://www.machines4u.com.au,Hartford HV60A,"price of the second one, a further one of that size must be found. Without it the build takes more than 30 days",1,

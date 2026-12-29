@@ -1,11 +1,11 @@
 order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,waits_for,trial_pieces_on,lines,about_USD,make_days,ship_days,times_are,biggest
 2027-01-04,2026-07-20,,2027-09-20,-168,TE load cells from the maker,Europe,,2027-01-04,1,32,252,7,maker lead time 36 weeks on the page of the dealer,FX293X-100A-0200-L
 2027-01-04,2027-02-10,,2027-02-01,37,"Rails, HIWIN or equal",China,nothing: pieces of the trials P12 to P33,,1,8,14,14,"assumed, ask in the quote",MGN9 rail 353 mm
-2027-01-04,2027-01-25,,2027-01-12,21,Shops in Australia,Australia,nothing: pieces of the trials P12 to P33,,12,456,5,3,"assumed, ask in the quote","Insulation tester 250 V, hand held; arbor press or bench vice for 3 kN; hardened and ground bar 10 mm h6, 60 HRC"
+2027-01-04,2027-01-25,,2027-01-12,21,Shops in Australia,Australia,nothing: pieces of the trials P12 to P33,,13,488,5,3,"assumed, ask in the quote","Insulation tester 250 V, hand held; arbor press or bench vice for 3 kN; hardened and ground bar 10 mm h6, 60 HRC"
 2027-01-04,2027-01-14,,2027-01-30,10,Marketplaces in China,China,nothing: pieces of the trials P12 to P33,,1,36,10,16,"assumed, ask in the quote",needle set
 2027-01-04,2027-01-16,,2027-01-21,12,Shops in Europe,Europe,nothing: pieces of the trials P12 to P33,,5,339,7,10,"assumed, ask in the quote","glass scale 370; hardened shaft 8 mm h6, 64 HRC, 400 mm; air tank 5 l, 11 bar, two threads G1/2"
 2027-01-04,2027-01-05,,2027-01-30,1,No shop chosen,Australia,nothing: pieces of the trials P12 to P33,,10,1740,21,5,"assumed: a week to find a shop, then its time","ground parts of a linear unit of 300 mm:; threads ground into six bars, cut, etche; stators and rotors of the motor M42, cut"
-2027-01-04,2027-02-07,,2027-01-21,34,Shops in the USA,USA,nothing: pieces of the trials P12 to P33,,4,312,7,10,"assumed, ask in the quote","boards and keys of the pallets; wedge clamps M8, a pack of four; oil mist unit"
+2027-01-04,2027-02-07,,2027-01-21,34,Shops in the USA,USA,nothing: pieces of the trials P12 to P33,,3,194,7,10,"assumed, ask in the quote","wedge clamps M8, a pack of four; oil mist unit; cone cutter"
 2027-01-04,2027-02-25,,2027-01-21,52,Boards from a board maker,China,nothing: pieces of the trials P12 to P33,,1,1,10,7,"assumed, ask in the quote",board of the probe
 2027-01-04,2027-01-26,,2027-01-23,22,StepperOnline and OYO,China,nothing: pieces of the trials P12 to P33,,1,19,7,12,"assumed, ask in the quote",17HS19-2004-ME1K
 2027-01-11,2027-01-13,,2027-02-13,2,Used machines and tools,Australia,,,7,52473,28,5,"assumed, ask in the quote","First used mill, 1,050 mm table; Second used mill, smaller; Third used mill, smaller"
@@ -25,7 +25,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1319,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,3,195,14,2,"assumed, ask in the quote","relay for the oven fan, spacers and scre; plate and bar of the bench N22; crimped terminals and plugs for the boar"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
-2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,430,39728,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
+2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,430,39430,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
 2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,2,506,5,3,"assumed, ask in the quote",CS-5M and 5 m of two-pair cable from the; CS-3M and 3 m of two-pair cable from the
 2027-02-22,2027-10-29,,2027-03-25,249,Magnet steel and wire,China,P12 P13 P14 P15,,2,962,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
 2027-02-22,2027-11-04,,2027-03-19,255,Small parts of our own motors,China,P12 P13 P14 P15,,68,2867,10,12,assumed. Single numbers are not chosen yet,electronics for motor M42B; electronics for motor M42; brake for motor M42B
@@ -60,13 +60,13 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-23,2027-03-28,,2027-03-03,33,Shops in Australia,Australia,T18,2027-01-04,3,407,5,3,"assumed, ask in the quote",AF09-30-01-11; LC1D25BD; Emergency stop buttons: emergency stop
 2027-03-05,2027-11-02,,2027-03-27,242,JLCMC,China,P16 P31 P33,,11,213,12,10,"assumed, ask in the quote",worm set 30:1; bearing 7001 pair; valve set
 2027-03-05,2027-11-03,,2027-03-26,243,RobotDigg,China,P16 P31 P33,,9,551,5,16,"assumed, ask in the quote",rail HGR20; block HGH20CA; rail HGR15
-2027-03-05,2027-11-07,,2027-03-22,247,Shops in the USA,USA,P16 P31 P33,,13,1082,7,10,"assumed, ask in the quote",lifting table at the hatch; ODrive Pro; drive 48 V 40 A
+2027-03-05,2027-11-07,,2027-03-22,247,Shops in the USA,USA,P16 P31 P33,,14,1167,7,10,"assumed, ask in the quote",lifting table at the hatch; ODrive Pro; drive 48 V 40 A
 2027-03-05,2027-03-07,,2027-03-27,2,Small parts of our own motors,China,P16 P31 P33,,7,326,10,12,assumed. Single numbers are not chosen yet,material for our own motor M57; material for our own motor M42; material for our own motor M42B
-2027-03-05,2027-03-21,,2027-03-13,16,Shops in Australia,Australia,P16 P31 P33,,79,2237,5,3,"assumed, ask in the quote",supply 48 V 1500 W; supply 48 V 500 W; Spindle: grinding
+2027-03-05,2027-03-21,,2027-03-13,16,Shops in Australia,Australia,P16 P31 P33,,81,3715,5,3,"assumed, ask in the quote",tool holder ISO 20 ER16; supply 48 V 1500 W; class D fire extinguisher
 2027-03-05,2027-10-29,,2027-03-31,238,No shop chosen,Australia,P16 P31 P33,,59,1600,21,5,"assumed: a week to find a shop, then its time",spindle shaft; cutter H10; cutter P
 2027-03-05,2027-11-07,,2027-03-22,247,Bearings from a trader,USA,P16 P31 P33,,2,561,7,10,"assumed, ask in the quote",bearing 7007 hybrid; bearing 7003 hybrid
 2027-03-05,2027-11-07,,2027-03-22,247,Boards from a board maker,China,P16 P31 P33,,1,5,10,7,"assumed, ask in the quote",angle sensor
-2027-03-05,2027-11-07,,2027-03-22,247,Shops in Europe,Europe,P16 P31 P33,,8,1642,7,10,"assumed, ask in the quote",tool holder ISO 20 ER16; hatch with lock; class D fire extinguisher
+2027-03-05,2027-11-07,,2027-03-22,247,Shops in Europe,Europe,P16 P31 P33,,6,472,7,10,"assumed, ask in the quote",hatch with lock; pressure switch 0 to 10 bar with contact; air hose 10 m
 2027-03-05,2027-11-05,,2027-03-24,245,StepperOnline and OYO,China,P16 P31 P33,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
 2027-03-05,2027-03-13,,2027-03-21,8,Metal merchant,Australia,P16 P31 P33,,9,1390,14,2,"assumed, ask in the quote","S275JR, stock; pallets; EN AW-6082-T6, stock"
 2027-03-05,2027-11-21,,2027-03-20,261,Waveshare,China,P16 P31 P33,,2,71,5,10,"assumed, ask in the quote",DIO8; AI8

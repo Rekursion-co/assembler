@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, HashMap};
 use std::f64::consts::PI;
 
-use super::chatter::{Cutter, RESERVE, feed, mills_of, press};
+use super::chatter::{Cutter, HOLDER, RESERVE, feed, mills_of, press};
 use super::motorcell::{Cell, margins};
 use super::pallet::{loaded, size};
 use super::{cost, first_line};
@@ -55,9 +55,22 @@ pub fn pulls(d: &Design, m: &Row, t: &Cutter, rpm: f64, w: f64) -> f64 {
     p("use") * p("spindle_W").min(p("spindle_Nm") * rpm * PI / 30.0) / watts(m, t, rpm, w, 1.0)
 }
 
-/// The hardest cut that the depths allow: torque over that of the spindle, watts, and push across in N.
-pub fn hardest(d: &Design, k: Work) -> (Worst, Worst, Worst) {
+/// Force in N along the spindle with which a push across, some mm below the nose, wedges a cone 7:24 out of its seat.
+///
+/// The walls of the seat keep the cone from tipping. They push back near both ends of it, each push spread like a triangle, so
+/// their middles lie two thirds of the length apart. The slope of the walls turns both pushes into a force out of the seat.
+/// Friction would hold the cone and is left out.
+pub fn wedges(push: f64, below: f64, long: f64) -> f64 {
+    push * (2.0 * below + long) / (long * 2.0 / 3.0) * 7.0 / 48.0
+}
+
+/// The hardest cut that the depths allow: torque over that of the spindle, watts, push across in N, and pull on the cone.
+pub fn hardest(d: &Design, k: Work) -> (Worst, Worst, Worst, Worst) {
     let p = |n: &str| process(d, n);
+    let spindle = d.rows("Mill/inputs/spindle.csv");
+    let s = |n: &str| spindle.iter().find(|r| &r["name"] == n).expect("a value of the spindle").f("value");
+    let (pull, long) = (s("pull_N"), s("cone_long"));
+    let mut seat = Worst::most();
     let table = k.rows(d, "depths");
     let metals = d.rows("Mill/inputs/metals.csv");
     let (mut torque, mut power, mut push) = (Worst::most(), Worst::most(), Worst::most());
@@ -80,20 +93,23 @@ pub fn hardest(d: &Design, k: Work) -> (Worst, Worst, Worst) {
                     (RESERVE * r.f(name)).min(off * r.f("tip") * 1000.0 / (f * side)).min(strength / arm / (f * side));
                 let (f, _) = tooth_force(&t, m, r, w, deep);
                 // of three teeth no more than two cut at once
-                push.see(f * side * if w > 0.5 { 2.0 } else { 1.0 }, at(w));
+                let n = f * side * if w > 0.5 { 2.0 } else { 1.0 };
+                push.see(n, at(w));
+                // flutes of 45 degrees or less pull the cutter down with no more than the push across
+                seat.see((wedges(n, HOLDER + t.out, long) + n) / pull, format!("{}, {n:.0} N", at(w)));
                 let watt = watts(m, &t, rpm, w, deep);
                 power.see(watt, at(w));
                 torque.see(watt / (rpm * PI / 30.0) / p("spindle_Nm"), at(w));
             }
         }
     }
-    (torque, power, push)
+    (torque, power, push, seat)
 }
 
 /// Forces of the cuts on spindle and clamps.
 fn forces(d: &Design) -> Vec<Finding> {
     let p = |n: &str| process(d, n);
-    let (torque, power, push) = hardest(d, CELL);
+    let (torque, power, push, seat) = hardest(d, CELL);
     // clamps: the motor turns a worm, the worm a shaft with cams, they press the pallet up against two lips
     let motor =
         d.rows("Motors/data/motors.csv").iter().find(|r| &r["motor"] == "M42").map_or(f64::NAN, |r| r.f("hold_Nm"))
@@ -106,6 +122,10 @@ fn forces(d: &Design) -> Vec<Finding> {
         most("milling.torque", "Torque of the hardest cut over the torque of the spindle", torque.value(), "x", 0.8)
             .worst(torque.at)
             .basis("depths of data/depths.csv, inputs/metals.csv, 0.88 Nm from offers for spindles of this kind"),
+        most("milling.cone_seat", "Pull of the hardest cut on the cone of its tool holder over the pull of the spindle", seat.value(), "x", 0.5)
+            .worst(seat.at)
+            .basis("cone 7:24, 32 mm long, 1,800 N of disc springs (inputs/spindle.csv), walls of the seat without friction, flutes of 45 degrees")
+            .note("The pull is an assumption. A scale at the pull stud measures it in trial P20"),
         least("milling.clamp", "Friction of the pallet clamps over the hardest cut", hold / push.v, "x", 2.0)
             .worst(format!("{hold:.0} N against {:.0} N, {}", push.v, push.at))
             .basis("own motor M42 at 0.7 of its holding torque, worm 30:1, cams with 1.5 mm, friction 0.15 on lips and bars"),
@@ -859,6 +879,15 @@ pub fn run(d: &Design) -> Vec<Finding> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_cone_is_pushed_out_by_the_slope_of_its_seat() {
+        // 450 N, 48 mm below the nose, cone of 35 mm. By hand: levers of 77.17 and 53.83 mm over 23.33 mm
+        // give 1,488 N in front and 1,038 N behind. Their sum times 7/48 is 368 N
+        assert!((wedges(450.0, 48.0, 35.0) - 368.4).abs() < 0.5);
+        assert!(wedges(450.0, 80.0, 35.0) > wedges(450.0, 48.0, 35.0));
+        assert!(wedges(450.0, 48.0, 17.0) > wedges(450.0, 48.0, 35.0));
+    }
 
     const SLOT: &str = "(TEST BLOCK 7)\n(OUTLINE, BLOCK 40 X 20 X 10)\n(T1 MILL 10 E10)\nT1 M6\nS9000 M3\nG0 G54 X-20. Y-20.\nG43 H1 Z10. M8\nG0 X-6. Y10.\nG0 Z-2.\nG1 X46. Y10. F600\nG0 Z5.\nM30\n";
 

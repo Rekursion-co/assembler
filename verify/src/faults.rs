@@ -1420,6 +1420,7 @@ pub fn list() -> Vec<Fault> {
     let process = "Mill/inputs/process.csv";
     let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     plant("a spindle with half of the torque", process, value("spindle_Nm", 0.5), "milling.torque");
+    plant("disc springs that hardly pull at the tool holder", spindle, value("pull_N", 0.25), "milling.cone_seat");
     plant("a spindle with half of the power", process, value("spindle_W", 0.5), "milling.spindle_W");
     plant("a worm that rubs twice as much", process, value("worm_eff", 0.5), "milling.clamp");
     plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
@@ -1591,6 +1592,7 @@ pub fn list() -> Vec<Fault> {
     );
     let head = "LongMill/inputs/angle_head.csv";
     plant("gears that get three times the shock", head, value("shock", 3.0), "long_milling.gears");
+    plant("disc springs that hardly pull at an angle head", head, value("pull_N", 0.25), "long_milling.head_seat");
     plant("the pin of an angle head as thin as a needle", head, value("pin_mm", 0.08), "long_milling.head_pin");
     plant(
         "bearings of an angle head half as strong",
@@ -1600,10 +1602,15 @@ pub fn list() -> Vec<Fault> {
     );
     let own = "LongMill/inputs/process.csv";
     plant("angle heads that turn a third faster", own, value("head_rpm", 1.33), "long_milling.gear_pace");
-    plant("drills that push an angle head out", own, value("head_N", 1.3), "long_milling.head_seat");
     plant("drills in an angle head that only rub", own, value("head_N", 0.6), "long_milling.end_feed");
     plant("walls of long parts that may give way twice as far", process, value("off_mm", 2.0), "long_milling.accuracy");
     plant("a spindle with half of the torque for long parts", process, value("spindle_Nm", 0.5), "long_milling.torque");
+    plant(
+        "disc springs that hardly pull at the holders of the long mill",
+        "Mill/inputs/spindle.csv",
+        value("pull_N", 0.25),
+        "long_milling.cone_seat",
+    );
     plant(
         "a spindle with half of the power for long parts",
         process,

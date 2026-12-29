@@ -2,14 +2,15 @@ item,pieces,usd,how,source
 aluminium,0,5.2,kg,"cut to size, as in design/Motors/inputs/material.csv"
 steel,0,2.6,kg,"plate, tube and bar, the same"
 mineral,0,1.12,kg,"similar: 8 % resin at EUR 12.50 per kg with tax (20 kg, ebay.de, a floor resin), 92 % quartz sand 0.7 to 1.2 mm EUR 6.59 with tax for 25 kg from 48 bags. Both read in a search result. The guess had resin at US$7 per kg. https://www.hornbach.at/p/quarzsand-0-7-1-2-mm-25-kg-beige/6703883/ seen 28 December 2026"
-tool holder ISO 20 ER16,26,28,own,as in design/Mill/inputs/more.csv: 15 in the disc and 11 with other cutters
+tool holder ISO 20 ER16,17,75,own,"as in design/Mill/inputs/more.csv: 15 in the disc, the probe and one spare"
+pull stud ISO 20 M8,17,4.99,own,as in design/Mill/inputs/more.csv
 first set of cutters,1.5,0,cutters,"all of Mill/inputs/cutters.csv and inputs/cutters.csv, half of them twice"
 tools of the angle heads,1.5,0,heads,"all of inputs/heads.csv, half of them twice"
 bevel gears of the angle heads,16,1.2,own,"similar: RobotDigg module 1, 20 teeth, bore 8, US$1.20. Page read does not say hardened. https://www.robotdigg.com/product/1374/20-tooth-8mm-bore-bevel-gear seen 28 December 2026"
 bearings of the angle heads,32,7.56,own,"similar: Mean of Enduro 71803 LLB GBP 10.78, taken as the price without tax, and 61803 2RS no name 5.50 PLN net at ebmia.pl, half of each. https://www.hendersonbearings.co.uk/71803llb-enduro-bicycle-angular-contact-bearing-abec5-17x26x5mm.html seen 28 December 2026"
 collet nuts of the angle heads,16,10.88,own,"exact: ER16 mini nut, 45.00 PLN net. https://www.ebmia.pl/nakretki-er/11895-nakretka-stalowa-ner16mini.html seen 28 December 2026"
 collets of the angle heads,16,1.8,own,"similar: RobotDigg ER16 collet, US$1.80, seen in 3.175, 5 and 6.35 mm. Size of ours not given. A shop collet ER16 of 10 mm costs 29.28 PLN net. https://www.robotdigg.com/product/654/ER11,-ER16,-ER20-Collets seen 28 December 2026"
-bodies and cones of the angle heads,8,22.97,own,"similar: Sum for one: pull stud BT30 US$19.35 MariTool, 0.3 kg of aluminium at 48.9 PLN per kg and a pin, ebmia.pl. Steel bar and seals not in it. The pull stud is most of it; turned here it would cost far less. https://www.maritool.com/BT30-Pull-Studs seen 28 December 2026"
+bodies and cones of the angle heads,8,8.61,own,"similar: Sum for one: pull stud ISO 20 US$4.99, 0.3 kg of aluminium at 48.9 PLN per kg and a pin, ebmia.pl. Steel bar and seals not in it. The pull stud is most of it; turned here it would cost far less. https://www.maritool.com/BT30-Pull-Studs seen 28 December 2026"
 second strips of the bed,40,8.2,own,"1.5 kg of aluminium each at the price of the first row. They go on the strips under bars whose ends are drilled, and on all 20 strips under thin blanks (F211). The 40 strips themselves are in data/parts.csv"
 screws M5 x 25 of the second strips,160,0.1,own,"similar: class 12.9, 34.33 PLN net for 100 at ebmia.pl, as in the row of the screws"
 blocks with two jaws,75,0.94,own,"like the bars of the pallets in design/Mill/inputs/more.csv, by weight: 0.09 kg of steel, tempering, two jaws, two flat screws M6x16, two screws M5. A load needs up to 70 (data/bed_clamps.csv)"

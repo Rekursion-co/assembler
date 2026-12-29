@@ -4,7 +4,7 @@ use std::f64::consts::PI;
 
 use super::beams::{ALUMINIUM, Grid, MINERAL, P3, STEEL, Section};
 use super::chatter::{Cutter, Frame, Guess, HOLDER, Head, Machine, Stand, along, beam_tube, pressed, spring};
-use super::milling::{Work, hardest, hold, process, programs, supply};
+use super::milling::{Work, hardest, hold, process, programs, supply, wedges};
 use super::motorcell::{Cell, margins, shapes};
 use crate::judge::{Finding, Status, Worst, least, most, none, round};
 use crate::table::{Design, Row, numbers};
@@ -272,8 +272,8 @@ fn heads(d: &Design) -> Vec<Finding> {
     let touch = 189.8 * 2.5 * (along * v("shock") / (face * spur) * 2.0).sqrt();
     let teeth_ok = (bend / v("bend_limit")).max(touch / v("contact_limit"));
     let pace = PI * mean / 1000.0 * v("head_rpm") / 60.0;
-    // the push on the drill tips the cone over its edge, disc springs hold it
-    let tips = push * v("off_axis") / (v("pull_N") * v("cone_half"));
+    // the walls of the seat keep the cone from tipping, but their slope pushes it out, and disc springs hold it
+    let tips = wedges(push, v("off_axis"), v("cone_long")) / v("pull_N");
     let pin = nm * 1000.0 / v("pin_arm") + push * 0.05; // the drill is never quite in the middle
     let shear = pin / (PI / 4.0 * v("pin_mm").powi(2));
     let mut thin = Worst::least();
@@ -297,9 +297,9 @@ fn heads(d: &Design) -> Vec<Finding> {
             .note("A rough calculation. The maker of the gears must confirm it"),
         most("long_milling.gear_pace", "Speed at the teeth of an angle head", round(pace, 2), "m/s", v("pitch_speed"))
             .basis("6,000 rpm, mean diameter of the teeth"),
-        most("long_milling.head_seat", "Push of a drill that tips an angle head out of its cone, over the pull of the spindle", tips, "x", 0.8)
-            .worst(format!("{push:.0} N, {} mm below the nose, against {} N on {} mm", v("off_axis"), v("pull_N"), v("cone_half")))
-            .basis("the cone turns over its lower edge. Friction is left out"),
+        most("long_milling.head_seat", "Push of a drill that wedges an angle head out of its seat, over the pull of the spindle", tips, "x", 0.5)
+            .worst(format!("{push:.0} N, {} mm below the nose, against {} N", v("off_axis"), v("pull_N")))
+            .basis("cone 7:24, 32 mm long. The walls of the seat push back near both ends of it. Friction is left out"),
         most("long_milling.head_bearing", "Push of a drill over the load that its bearing carries at rest", push / v("bearing_static_N"), "x", 0.5)
             .basis("one angular contact bearing 71803 takes all of it (guess of its load, the maker must confirm)"),
         most("long_milling.head_pin", "Shear in the pin that keeps an angle head from turning", round(shear, 1), "N/mm²", 60.0)
@@ -495,7 +495,7 @@ fn rest(c: &Cell, d: &Design) -> Vec<Finding> {
 }
 
 fn cuts(d: &Design) -> Vec<Finding> {
-    let (torque, power, _) = hardest(d, PLAN);
+    let (torque, power, _, seat) = hardest(d, PLAN);
     vec![
         most(
             "long_milling.torque",
@@ -515,6 +515,15 @@ fn cuts(d: &Design) -> Vec<Finding> {
         )
         .worst(power.at)
         .basis("cutting pressure times metal in a second"),
+        most(
+            "long_milling.cone_seat",
+            "Pull of the hardest cut on the cone of its tool holder over the pull of the spindle",
+            seat.value(),
+            "x",
+            0.5,
+        )
+        .worst(seat.at)
+        .basis("the same as milling.cone_seat"),
     ]
 }
 

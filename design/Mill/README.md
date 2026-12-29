@@ -153,4 +153,4 @@ After `mill stiff`, or when the programs of the line change, run `work.py`, `ver
 - Damping by the flank of the cutter and cutting pressure: Tyler, Troutman, Schmitz, [Precision Engineering 46 (2016) 73–80](https://doi.org/10.1016/j.precisioneng.2016.03.018)
 - Stiffness of the rails: [HIWIN, EG series](https://www.hiwin.com). Damping of the filled beam: [a study of epoxy granite](https://zenodo.org/records/5573655)
 - Lifting by hand: [HSE leaflet INDG143](https://www.hse.gov.uk/pubns/indg143.pdf), figure 1
-- Tool holder: [Tormach, ISO 20 with ER16](https://tormach.com/iso20-tool-holder-er16a-30mm-32678.html)
+- Tool holder: [Tormach, ISO 20 with ER16, 30 mm](https://tormach.com/iso20-tool-holder-er16a-30mm-32678.html). Its cone: [drawing of a holder of Damen CNC](https://damencnc.com/en/iso20-er16-toolholder-pullstud/a3865)
