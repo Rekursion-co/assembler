@@ -14,6 +14,8 @@
 
 In front of them stands FB40, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 
+`python evals/cellsupply.py --list` shows what hangs on each supply, and the check without `--list` whether each part gets the voltage that it takes.
+
 ## Cabinet
 
 Control box: 3 W of heat, 33.9 °C inside at 30 °C in the room with 0 fan(s). Limit 45 °C.

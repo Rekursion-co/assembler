@@ -185,7 +185,7 @@ def design(P):
             more += f' and the own drives in {d} cabinets' * bool(d)
             what = 'electronics' if k.startswith('P-L') else 'switched loads'
             r['feeds'] = f"{what} of {m} rails{f' and {b} brake boards' if b else ''}{more}, {a:.1f} A"
-        elif k == 'P-O1' and 'N09' not in here:
+        elif k in ('P-O1', 'P-C1') and 'N09' not in here:
             continue
         circuits.append(r)
     new_phase = phases(circuits)
@@ -432,8 +432,8 @@ def cables(P, T):
     for r in T['circuits']:
         if r['cabinet'] != 'power':
             add('mains cable 3 x 1.5 mm2', f"power FB:{r['circuit']}", f"{r['cabinet']} XM", 5.0, f"230 V for {r['circuit']}", 'cabinets')  # fmt: skip
-        elif r['circuit'] == 'P-O1':
-            add('mains cable 3 x 1.5 mm2', 'power FB:P-O1', 'rail N09', next(f(x['supply_m']) for x in T['rails'] if x['rail'] == 'N09'), '230 V for the oven fan', 'N09')  # fmt: skip
+        elif r['circuit'] in ('P-O1', 'P-C1'):
+            add('mains cable 3 x 1.5 mm2', f"power FB:{r['circuit']}", 'rail N09', next(f(x['supply_m']) for x in T['rails'] if x['rail'] == 'N09'), '230 V for the oven fan' if r['circuit'] == 'P-O1' else '230 V for the controller of the oven, live with the stop pressed', 'N09')  # fmt: skip
     for r in table('Electrical/Safety/cables.csv'):
         add(r['take'], 'power cabinet', r['at'], 8.0, 'safety circuit ' + r['cable'], 'doors and buttons', 'length assumed, as in supply.py')  # fmt: skip
     return out

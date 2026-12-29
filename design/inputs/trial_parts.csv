@@ -20,7 +20,7 @@ T20,order,EG17-.*|MGL17-.*|EG23-.*|TG40-.*,2
 P13,cell Motors,first wire and powder|thermocouple,1
 P13,cell Motors,heater cartridge,4
 P13,central,Insulation tester .*,1
-P13,control,"temperature controller 48x48, RS485|NDR-480-24",1
+P13,control,"temperature controller 48x48, 24 V, RS485|NDR-480-24",1
 P13,wiring of the cells,electronic relay 100 V 40 A,1
 P14,cell Motors,needle set,1
 P14,own motors,enamelled copper wire,5

@@ -57,7 +57,7 @@ Axis,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",1.4,m,1.5,2.15,guess,"cu
 Axis,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Axis,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 all,LC1D09BD,LC1D09BD,4,pieces,70.06,280.24,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026",
-all,MI8O2,1100010,1,pieces,381,381.0,similar,"AutomationDirect MOSAIC-MI8O2: two search results, US$381 and US$336. The higher one is taken. https://cdn.automationdirect.com/static/specs/mosaicmi8o2.pdf read in a search result, seen 28 December 2026",
+all,MI8O2,1100010,1,pieces,237.68,237.68,similar,"TME, symbol 1100010, US$237.68 for one, read in a search result on 29 December 2026: the shop of the line's own M1S. It showed 0 in stock, so ask for the delivery time. In its place: AutomationDirect MOSAIC-MI8O2, US$336 to 381, https://cdn.automationdirect.com/static/specs/mosaicmi8o2.pdf . https://www.tme.eu/en/details/1100010/safety-switches-control-modules/reer/mi8o2/",
 all,MOSAIC M1S,1100062 with memory card,1,pieces,403.66,403.66,exact,"planning/swaps.csv: EUR 337.04 at TME and US$43.50 for the card. Cable and program are those of the line. https://www.automationdirect.com/pn/MOSAIC-M1S read in a search result, seen 28 December 2026",
 all,RS485 port 8 lines,28214,1,pieces,35.99,35.99,exact,"USB TO 8CH RS485, each line apart from the others. https://www.waveshare.com/usb-to-8ch-rs485.htm seen 24 December 2026",
 all,cells cabinet,775-5381,1,pieces,387.47,387.47,exact,"design/data/cost_lines.csv, the same as the other three",

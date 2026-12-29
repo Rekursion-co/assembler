@@ -18,7 +18,7 @@ GROUPS = (  # title, what the use of a wire begins with
     ('earth', lambda w: 'earth' in w['use']),
     ('sensors, valves and modules', lambda w: True),
 )
-OPEN = ('X', 'PE', 'F1', 'F2', 'F3')  # many wires meet there: a path ends
+OPEN = ('X', 'PE', 'F1', 'F2', 'F3', 'F4')  # many wires meet there: a path ends
 
 
 def page(title, n):

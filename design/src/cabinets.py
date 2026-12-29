@@ -37,6 +37,7 @@ ROOM_C, INSIDE_C, FAN_M3H, FANS = (
     2,
 )  # hottest room, hottest air inside (supplies carry full load to 50 C), air of one fan with its filter: order it by this figure
 TOGETHER = 0.7  # as in supply.py
+SMALLEST = 'C2'  # breaker of a circuit without a supply of its own, supply.py
 # width, height, depth, free above, free below, W of loss for each, source of the size
 SIZE = {
     'CL57E-4A': (39, 148, 94, 10, 10, None, 'manual 1.3'),
@@ -177,11 +178,15 @@ def layout(W, fuse, strips, bars):
     p.row(
         [('F0', 'breaker C50 3P+N')]
         + [(r, 'residual current breaker') for r in rcd]
-        + [(f"FB:{r['circuit']}", 'breaker 1P+N') for r in circuits],
+        + [(f"FB:{r['circuit']}", 'breaker 1P+N') for r in circuits if r['breaker'] != SMALLEST],
         0,
         40,
     )
-    p.row([(f"G:{r['circuit']}", 'NDR-480') for r in circuits if r['supply'] == '24 V 480 W'], duct=SMALL)
+    p.row(  # the small breaker stands here, the row above is full
+        [(f"G:{r['circuit']}", 'NDR-480') for r in circuits if r['supply'] == '24 V 480 W']
+        + [(f"FB:{r['circuit']}", 'breaker 1P+N') for r in circuits if r['breaker'] == SMALLEST],
+        duct=SMALL,
+    )
     warm = [f['feed'] for f in feeds if f['protection'].startswith('breaker')]
     p.row(
         [
@@ -282,6 +287,10 @@ def connections(fuse):
         assert len({c['phase'] for c in circuits if c['residual_device'] == r}) == 1, r
         last = (r, '2', "N'")
         for x in same:  # comb bar from breaker to breaker
+            if next(c['breaker'] for c in circuits if c['circuit'] == x) == SMALLEST:
+                for t, n, col in (('2', '1', BK), ("N'", 'N', BL)):
+                    w(P, r, t, f'FB:{x}', n, 2.5, col, 'to the breaker beside the supplies')
+                continue
             w(P, last[0], last[1], f'FB:{x}', '1', 2.5, BK, 'comb bar')
             w(P, last[0], last[2], f'FB:{x}', 'N', 2.5, BL, 'comb bar')
             last = (f'FB:{x}', '1', 'N')
@@ -303,8 +312,12 @@ def connections(fuse):
         k, x = c['cabinet'], c['circuit']
         if k == P:
             if c['supply'].startswith('230 V'):
-                w(P, f'FB:{x}', '2', 'rail N09', 'P-O1:L', 1.5, 'brown', 'cable 3 x 1.5 mm2 to the oven fan')
-                w(P, f'FB:{x}', "N'", 'rail N09', 'X:N', 1.5, BL, 'cable 3 x 1.5 mm2 to the oven fan')
+                on = c['contactors'] != 'behind both'
+                use = 'cable 3 x 1.5 mm2 to the ' + (
+                    'controller of the oven, live with the stop pressed' if on else 'oven fan'
+                )
+                w(P, f'FB:{x}', '2', 'rail N09', f'{x}:L', 1.5, 'brown', use)
+                w(P, f'FB:{x}', "N'", 'rail N09', 'P-C1:N' if on else 'X:N', 1.5, BL, use)
                 earth(P, 'rail N09', 'X:PE', 1.5)
                 continue
             w(P, f'FB:{x}', '2', f'G:{x}', 'L', 2.5, BK, 'supply 230 V')

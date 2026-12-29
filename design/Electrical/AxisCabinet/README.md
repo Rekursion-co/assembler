@@ -19,7 +19,7 @@ The small computer `PC5` runs the machines of the second line. It is the same as
 
 ## Safety controller
 
-MOSAIC M1S, MI8O2, US$785. It uses 12 inputs. Free: 4 inputs, 0 double outputs, 1 status outputs. In a power cut all contactors open and all locks stay shut: they are locked by a spring.
+MOSAIC M1S, MI8O2, US$641. It uses 12 inputs. Free: 4 inputs, 0 double outputs, 1 status outputs. In a power cut all contactors open and all locks stay shut: they are locked by a spring.
 
 [settings.md](settings.md) has every block and value. `python evals/cellsafety.py` plays every single fault through it, `python evals/cellwiring.py` checks the wires.
 
@@ -38,7 +38,7 @@ The axis cabinet has 1 fan(s) of 55 m³/h.
 |---|---|---|---|
 | Lift | 746 | 6 | 741 |
 | Axis | 1,090 | 796 | 294 |
-| all | 2,353 | 0 | 2,353 |
-| **sum** | **4,189** | 802 | **3,387** |
+| all | 2,210 | 0 | 2,210 |
+| **sum** | **4,046** | 802 | **3,244** |
 
 [buying.csv](buying.csv) has every line. 16 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

@@ -45,6 +45,15 @@ SIZES = SIZE | {
     'USB hub 4 ports': (90, 40, 15, 10, 10, 1, 'assumption, held by a cable tie'),
     'USB network adapter': (70, 25, 16, 10, 10, 1, 'assumption, held by a cable tie'),
     'fuse terminal': (8.2, 62, 57, 5, 5, 0.3, 'usual size of a terminal for a blade fuse'),
+    'fuse terminal 230 V': (
+        8.2,
+        62,
+        73,
+        5,
+        5,
+        0.3,
+        'Phoenix Contact UT 4-HESI (5X20): 6.2 wide in a shop, the rest assumed',
+    ),
     'bus terminal': (12, 60, 45, 5, 5, 0, 'usual size'),
 }
 
@@ -211,6 +220,7 @@ def arrange(cells, front, set_=cellsets.CELLS):
             at[n] = p
         for f in ('F1', 'F2', 'F3'):  # fuse terminals stand on the rows of the terminals
             at[f] = 'cabinet' if own and h > 200 else CF
+        at['F4'] = CF  # 230 V: beside its breaker, before the cable
         lo, hi = (min(b[0][i] for b in cell.box.values()) for i in range(3)), (max(b[1][i] for b in cell.box.values()) for i in range(3))  # fmt: skip
         lo, hi = tuple(lo), tuple(hi)
         at |= {'cell frame': tuple(lo), 'cell frame 2': (hi[0], hi[1], lo[2]), 'PE': here, 'PEC': CF}

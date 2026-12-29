@@ -448,6 +448,7 @@ power,G:P-S1,NDR-480,plate,316.5,849.8,85.5,125.2,128.5,250
 power,G:P-S2,NDR-480,plate,407.0,849.8,85.5,125.2,128.5,250
 power,G:P-S3,NDR-480,plate,497.5,849.8,85.5,125.2,128.5,250
 power,G:P-S4,NDR-480,plate,588.0,849.8,85.5,125.2,128.5,250
+power,FB:P-C1,breaker 1P+N,plate,678.5,869.9,18,85,70,250
 power,Q0,main switch 63 A,plate,45,664.8,72,85,70,250
 power,K1,LC1D25BD,plate,122,664.8,45,85,130,250
 power,K2,LC1D25BD,plate,172,664.8,45,85,130,250
