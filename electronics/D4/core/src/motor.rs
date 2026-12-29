@@ -71,9 +71,9 @@ const PUSHES: usize = 8;
 /// `CALM`, at most until `LAST`.
 const GROWS: u32 = ms(8);
 const STAYS: u32 = ms(6);
-const FALLS: u32 = ms(6);
-const CALM: u32 = ms(4);
-const LAST: u32 = ms(30);
+const FALLS: u32 = ms(5);
+const CALM: u32 = ms(3);
+const LAST: u32 = ms(14);
 /// These pushes are short, so they may take more than the set current: a sheet gives the torque of a motor with its rated current in both
 /// windings, which is 1.41 times the rated current across the rotor. That moves an axis with much friction too.
 const HARDER: f32 = 1.4;
@@ -285,9 +285,10 @@ pub struct Motor {
     took: Option<(f32, f32)>,
     /// Place of the rotor when it was found that its encoder counts backwards, periods.
     mark: f32,
-    // hum
+    // hum: softness, mean current of 3 ms and of 33 ms, square of what is above it, and since when it is too much
     ease: f32,
     mid: f32,
+    slow: f32,
     hum: f32,
     loud: u32,
     pub trouble: Option<Trouble>,
@@ -383,6 +384,7 @@ impl Motor {
             mark: 0.0,
             ease: 1.0,
             mid: 0.0,
+            slow: 0.0,
             hum: 0.0,
             loud: 0,
             trouble: None,
@@ -922,6 +924,10 @@ impl Motor {
                     if self.round < 3 {
                         self.push(s);
                     } else {
+                        // the axis stands, so the current that holds it now is the weight, but for the friction. A push on a springy belt can tell
+                        // something else
+                        let holds = if self.still >= ms(15) { self.mid } else { self.slow };
+                        self.load = holds + within(self.load - holds, self.rub);
                         self.here(s.count);
                         self.d = -self.load * self.kick;
                         self.go(Phase::Run);
@@ -988,8 +994,9 @@ impl Motor {
     /// Does the axis hum? A rotor on a soft belt can swing against its load with the control in between. Softer control ends that.
     fn listen(&mut self, set: &Setting) {
         if self.phase == Phase::Rest && self.tick < CALMS {
-            (self.mid, self.hum) = (self.iq, 0.0);
+            (self.mid, self.hum, self.slow) = (self.iq, 0.0, self.load);
         }
+        self.slow += (self.iq - self.slow) * T * 30.0;
         self.mid += (self.iq - self.mid) * T * 300.0;
         let z = self.iq - self.mid;
         self.hum += (z * z - self.hum) * T * 100.0;
