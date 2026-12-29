@@ -30,6 +30,15 @@ pub(crate) fn first(
     Arc::new(move |t| change(t.iter_mut().find(|r| fits(r)).expect("no row fits, the fault cannot be planted")))
 }
 
+/// A change that touches only the rows that fit.
+pub(crate) fn on(fits: impl Fn(&Row) -> bool, change: impl Fn(&mut Row)) -> impl Fn(&mut Row) {
+    move |r| {
+        if fits(r) {
+            change(r);
+        }
+    }
+}
+
 /// Keeps only the rows that fit.
 pub(crate) fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
     Arc::new(move |t| {
@@ -1424,7 +1433,7 @@ pub fn list() -> Vec<Fault> {
     );
     plant("walls that may give way twice as far", process, value("off_mm", 2.0), "milling.accuracy");
     plant("a pallet is forgotten", "Mill/data/pallets.csv", keep(|r| &r["pallet"] != "1"), "milling.pallets");
-    plant("every blank is probed for five minutes", process, value("probe_s", 22.0), "milling.days");
+    plant("every blank is probed for six minutes", process, value("probe_s", 26.0), "milling.days");
     plant(
         "only a third of the parts fit into the cell",
         "Mill/data/reach.csv",
@@ -1455,19 +1464,25 @@ pub fn list() -> Vec<Fault> {
         "milling.build_days",
     );
     let proof = "Mill/data/proof.csv";
-    let one = || is("program", "Outlines/J458_N18_Origin_wedge-1_o_zn.nc"); // any program that stands on a pallet
+    // many programs, so that some of them stand on a pallet in every plan
+    let one = || |r: &Row| r["program"].ends_with("_o_zp.nc");
     plant(
         "a cutter digs in too deep",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "milling.programs",
     );
     plant("a program of the plan was never played", proof, keep(move |r| !one()(r)), "milling.programs");
-    plant("a program goes too deep into one part", proof, first(one(), set("over_mm3", "50")), "milling.same_shape");
+    plant(
+        "a program goes too deep into one part",
+        proof,
+        every(on(one(), set("over_mm3", "50"))),
+        "milling.same_shape",
+    );
     plant(
         "a program leaves a corner",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "milling.left",
     );
     plant(
@@ -1482,7 +1497,13 @@ pub fn list() -> Vec<Fault> {
     let size = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     let clamps = "Mill/data/clamps.csv";
     plant("a bar stands between two grooves", clamps, first(any, more("bar", 2.0)), "milling.clamp_places");
-    plant("a row has one clamp for all its blanks", clamps, first(any, set("clamps", "1:50")), "milling.clamp_places");
+    let three = |r: &Row| r["clamps"].split_whitespace().any(|c| c.starts_with("3:")); // a row with three blanks
+    plant(
+        "a row has one clamp for all its blanks",
+        clamps,
+        first(three, set("clamps", "1:50")),
+        "milling.clamp_places",
+    );
     plant(
         "the screws of a bar miss their threads",
         clamps,
@@ -1641,24 +1662,24 @@ pub fn list() -> Vec<Fault> {
     plant("ribs of the blocks half as high", bed, value("rib_high", 0.5), "long_milling.clamp_strength");
     plant("fingers of thin sheet", bed, value("finger_high", 0.4), "long_milling.clamp_strength");
     let proof = "LongMill/data/proof.csv";
-    let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
+    let one = || |r: &Row| r["program"].ends_with("p.nc"); // many, so that some of them stand on the bed in every plan
     plant(
         "a cutter digs into a long blank",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "long_milling.programs",
     );
     plant("a program of the bed was never played", proof, keep(move |r| !one()(r)), "long_milling.programs");
     plant(
         "a program goes too deep into a long part",
         proof,
-        first(one(), set("over_mm3", "50")),
+        every(on(one(), set("over_mm3", "50"))),
         "long_milling.same_shape",
     );
     plant(
         "a program leaves a corner of a long part",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "long_milling.left",
     );
     // long_milling.price fails today (finding F159), so no fault can turn it red
