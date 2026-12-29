@@ -245,8 +245,11 @@ def test():
         def rd(path):
             rows = [dict(r) for r in read(path)]
             if change and path == f'{name}/data/{change[0]}.csv':
+                old = [dict(r) for r in rows]
                 for r in rows:
                     change[1](r)
+                if rows == old:
+                    raise SystemExit(f'{name}: a planted fault finds nothing to change')
             return rows
 
         cp.rd = rd
@@ -255,12 +258,12 @@ def test():
         finally:
             cp.rd = read
 
-    def shift(part, what='add', nr=0, **by):
-        """Moves one face of a shape. nr: which shape of the part, by: column and mm."""
+    def shift(part, what='add', nr=0, at=None, **by):
+        """Moves one face of a shape. nr: which shape of the part, at: only count those with this value in this column. by: column and mm."""
         seen = []
 
         def f(r):
-            if r['name'] == part and r['what'] == what:
+            if r['name'] == part and r['what'] == what and (not at or r[at[0]] == at[1]):
                 seen.append(r)
                 if len(seen) == nr + 1:
                     for k, v in by.items():
@@ -285,7 +288,7 @@ def test():
         ('Lathe', 'a step of the housing that rubs on the inner ring', shift('Tilt housing', 'cut', r=-4.5), 'Tilt bearing'),
         ('Lathe', 'a disc spring that rubs on the outer ring', shift('Turret springs', r=7.0), 'Turret bearing 2'),
         ('Mill', 'a housing whose ring for the bearing is forgotten', shift('Z bearing ring', z0=-3.0, z1=-3.0), 'Z screw'),
-        ('Mill', 'a spindle shaft without the step for its rear bearings', shift('Spindle shaft', nr=5, r=-1.5), 'Spindle rear bearing'),
+        ('Mill', 'a spindle shaft without the step for its rear bearings', shift('Spindle shaft', at=('z1', '589'), r=-1.5), 'Spindle rear bearing'),
         ('Gauge', 'a bearing 685 for the arm that a motor M42B lifts', ('parts', lambda r: r.update(material='bearing 685 pair') if r['name'] == 'Z bearing' else None), 'Z screw'),
         ('Mill', 'a table store that hangs on nothing', shift('Lift motor bracket', 'cut', nr=1, r=3.0), 'Lift screw'),
     ]  # fmt: skip
