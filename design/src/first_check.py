@@ -465,6 +465,19 @@ def making(P, X, B):
         if q and q['made_by'] == 'shop with a wire' and not first_make.METAL.match(q['material']):
             bad.append(f"wire_shop.csv: {r['part']} is {q['material']}, no wire cuts that")
     bad += [f'wire_shop.csv: nobody asked for {n}' for n in shop]
+    left = {(r['programs'], r['name']): r for r in X['Making/used_mill.csv']}
+    for r in table(first_make.LEFT):
+        p, q = by.get(first_make.bare(r['part'])), left.pop((r['source'], r['part']), None)
+        if r['who'] == 'a shop with a wire':
+            if q:
+                bad.append(f"used_mill.csv: {r['part']} is for a wire")
+        elif bool(p) != bool(q):
+            bad.append(f"used_mill.csv: {r['part']} is {'forgotten' if p else 'for a place that waits'}")
+        elif q and (q['pieces'] != p['pieces'] or q['why'] != r['why'] or not q['held']):
+            bad.append(f"used_mill.csv: {r['part']} differs from {first_make.LEFT}")
+        elif q and not q['made_by'].startswith('a shop') and not f(q['mill_h']):
+            bad.append(f"used_mill.csv: nobody knows how long {r['part']} takes")
+    bad += [f'used_mill.csv: nobody asked for {n}' for _, n in left]
     axes = {r['axis'] for r in X['Making/own_units.csv']}
     for r in table('Linear/data/bill.csv'):
         w = owner(r['axis'].split('/')[0])
@@ -692,6 +705,9 @@ def plant(P, X, B, build):
         ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', out | dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
+        ('a part that the cell leaves is forgotten', lambda Y: Y['Making/used_mill.csv'].pop(3)),
+        ('a part of the used mill without hours', lambda Y: put(Y, 'Making/used_mill.csv', dict(mill_h='0.00'), made_by='^first')),
+        ('a part leaves the cell for another reason', lambda Y: put(Y, 'Making/used_mill.csv', dict(why='corner'), made_by='^second')),  # fmt: skip
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),

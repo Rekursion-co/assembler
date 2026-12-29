@@ -1,132 +1,30 @@
 part,place,first_line,pieces,metal,block_mm,solid,what_for_the_shop,left_mm3
-A-Regrip-cradle_X3_Dock_screwnest-1_housing,A-Regrip-cradle,no,1,aluminium or plastic: see the cut list,72x94.2x20,outline and solid A-Regrip-cradle_X3_Dock_screwnest-1_housing,"thin part: wire it out of a thicker block, then no clamp has to hold it",7
-A-Regrip-cradle_X3_Dock_screwnest1_housing,A-Regrip-cradle,no,1,aluminium or plastic: see the cut list,72x94.2x20,outline and solid A-Regrip-cradle_X3_Dock_screwnest1_housing,"thin part: wire it out of a thicker block, then no clamp has to hold it",3
 C-Passive-scanner_024,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,320x110x18,outline and solid C-Passive-scanner_024,corner that no cutter fills: wire,0
 C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,18x18x58,outline and solid C-Passive-scanner_Z3_Load_servo0_housing,narrow slot: wire,739
 C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,18x18x58,outline and solid C-Passive-scanner_Z4_Load_servo1_housing,narrow slot: wire,763
 C-Passive-scanner_Z5_Load_servo2_housing,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,18x18x58,outline and solid C-Passive-scanner_Z5_Load_servo2_housing,narrow slot: wire,739
 C-Passive-scanner_Z6_Load_servo3_housing,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,18x18x58,outline and solid C-Passive-scanner_Z6_Load_servo3_housing,narrow slot: wire,751
-H-Assembly-jig_035,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,520x90x10,outline and solid H-Assembly-jig_035,"larger or taller than our beds take: a mill with 1,000 mm of travel",0
-H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,40x82x11,outline and solid H-Assembly-jig_Y3_servo_guide-120_housing,corner that no cutter fills: wire,89
+E-Storage_X1_Insulation_slide_housing,E-Storage,no,1,aluminium or plastic: see the cut list,65x50x48,outline and solid E-Storage_X1_Insulation_slide_housing,"thread or hole at an awkward place: mill, then tap by hand",230
+E-Winder_Z6_Servo_Z_rail_housing,E-Winder,no,1,aluminium or plastic: see the cut list,45x15x80,outline and solid E-Winder_Z6_Servo_Z_rail_housing,"thread or hole at an awkward place: mill, then tap by hand",10
 H-Assembly-jig_Y4_servo_guide120_housing,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,40x82x11,outline and solid H-Assembly-jig_Y4_servo_guide120_housing,corner that no cutter fills: wire,67
 H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig,yes,1,aluminium or plastic: see the cut list,10x20x22,outline and solid H-Finger-jig_Y4_servo_rail_housing,corner that no cutter fills: wire,62
-H019_A-Service-holder_spring_locknew-1,A-Service-holder,yes,1,aluminium or plastic: see the cut list,10x14.1x26,outline and solid H019_A-Service-holder_spring_locknew-1,corner that no cutter fills: wire,4
-H020_A-Service-holder_spring_locknew1,A-Service-holder,yes,1,aluminium or plastic: see the cut list,10x14.1x26,outline and solid H020_A-Service-holder_spring_locknew1,corner that no cutter fills: wire,4
-H021_A-Service-holder_spring_lockold-1,A-Service-holder,yes,1,aluminium or plastic: see the cut list,10x14.1x26,outline and solid H021_A-Service-holder_spring_lockold-1,corner that no cutter fills: wire,4
-H022_A-Service-holder_spring_lockold1,A-Service-holder,yes,1,aluminium or plastic: see the cut list,10x14.1x26,outline and solid H022_A-Service-holder_spring_lockold1,corner that no cutter fills: wire,4
-H078_H-Assembly-jig_load_cell-120,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,28x6x12,outline and solid H078_H-Assembly-jig_load_cell-120,corner that no cutter fills: wire,7
-H079_H-Assembly-jig_load_cell120,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,28x6x12,outline and solid H079_H-Assembly-jig_load_cell120,corner that no cutter fills: wire,7
-H109_L-Dispatch-station_Journal_controller,L-Dispatch-station,yes,1,aluminium or plastic: see the cut list,90x134x44,outline and solid H109_L-Dispatch-station_Journal_controller,deep narrow hole or slot: start hole and wire,4079
-H114_L-Lot-gate_Receipt_controller,L-Lot-gate,yes,1,aluminium or plastic: see the cut list,64x140x65,outline and solid H114_L-Lot-gate_Receipt_controller,deep narrow hole or slot: start hole and wire,4079
-J018_A-Regrip-cradle_Z_braked_screw,A-Regrip-cradle,no,1,aluminium or plastic: see the cut list,32x48x56,outline and solid J018_A-Regrip-cradle_Z_braked_screw,corner that no cutter fills: wire,0
-J031_C-Board-production_Brake_lift_stage-1,C-Board-production,yes,1,aluminium or plastic: see the cut list,86x60.45x40.65,outline and solid J031_C-Board-production_Brake_lift_stage-1,"thin part: wire it out of a thicker block, then no clamp has to hold it",0
-J047_C-Forge-verification_Y_servo_-145,C-Forge-verification,no,1,aluminium or plastic: see the cut list,48x50x39,outline and solid J047_C-Forge-verification_Y_servo_-145,corner that no cutter fills: wire,0
-J051_C-Forge-verification_Y_servo_115,C-Forge-verification,no,1,aluminium or plastic: see the cut list,48x50x39,outline and solid J051_C-Forge-verification_Y_servo_115,corner that no cutter fills: wire,0
-J052_C-Forge-verification_Y_servo_115,C-Forge-verification,no,1,aluminium or plastic: see the cut list,36x24x39,outline and solid J052_C-Forge-verification_Y_servo_115,corner that no cutter fills: wire,0
-J057_C-Offline-controls_Brake_belt_axis1,C-Offline-controls,no,1,aluminium or plastic: see the cut list,48x40x41.5,outline and solid J057_C-Offline-controls_Brake_belt_axis1,deep narrow hole or slot: start hole and wire,0
-J058_C-Offline-controls_Brake_belt_axis1,C-Offline-controls,no,1,aluminium or plastic: see the cut list,28x68x40,outline and solid J058_C-Offline-controls_Brake_belt_axis1,corner that no cutter fills: wire,0
-J069_C-Passive-scanner_Servo_wedge_liftL,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,80x51.05x40,outline and solid J069_C-Passive-scanner_Servo_wedge_liftL,corner that no cutter fills: wire,8
-J075_C-Passive-scanner_Servo_wedge_liftR,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,38x44x50.5,outline and solid J075_C-Passive-scanner_Servo_wedge_liftR,corner that no cutter fills: wire,0
-J077_C-Receiver-adapter_linear_motor-1,C-Receiver-adapter,no,1,aluminium or plastic: see the cut list,60x316x44.05,outline and solid J077_C-Receiver-adapter_linear_motor-1,deep narrow hole or slot: start hole and wire,190
-J080_C-Receiver-adapter_linear_motor1,C-Receiver-adapter,no,1,aluminium or plastic: see the cut list,61x286x44.05,outline and solid J080_C-Receiver-adapter_linear_motor1,deep narrow hole or slot: start hole and wire,367
-J106_E-Linear_F240_X_motor_rail,E-Linear,no,1,aluminium or plastic: see the cut list,78x55x37,outline and solid J106_E-Linear_F240_X_motor_rail,"thread or hole at an awkward place: mill, then tap by hand",30
-J113_E-Metrology_Y_servo_rail,E-Metrology,no,1,aluminium or plastic: see the cut list,155x117.5x21.5,outline and solid J113_E-Metrology_Y_servo_rail,"deep corner: wire, or a spark with an electrode where the floor is closed",3251
-J123_E-Rotary_braked_Z_guide-40,E-Rotary,no,1,aluminium or plastic: see the cut list,36x66x59,outline and solid J123_E-Rotary_braked_Z_guide-40,deep narrow hole or slot: start hole and wire,0
-J130_E-Storage_Braked_screw_Z,E-Storage,no,1,aluminium or plastic: see the cut list,34x70x116.45,outline and solid J130_E-Storage_Braked_screw_Z,"deep corner: wire, or a spark with an electrode where the floor is closed",1
-J135_H-Assembly-jig_linear_motor,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,48x48x28.85,outline and solid J135_H-Assembly-jig_linear_motor,corner that no cutter fills: wire,1
-J138_H-Assembly-jig_Z_servo,H-Assembly-jig,yes,1,aluminium or plastic: see the cut list,56x89x66,outline and solid J138_H-Assembly-jig_Z_servo,corner that no cutter fills: wire,49
-J150_H-Finishing_X_screw_stage,H-Finishing,no,1,aluminium or plastic: see the cut list,64x38x32,outline and solid J150_H-Finishing_X_screw_stage,corner that no cutter fills: wire,0
-J174_H-Mill-drill_Clamp_drive,H-Mill-drill,no,1,aluminium or plastic: see the cut list,41x33x30,outline and solid J174_H-Mill-drill_Clamp_drive,corner that no cutter fills: wire,1
-J182_H-Mill-drill_Braked_servo_Z,H-Mill-drill,no,1,aluminium or plastic: see the cut list,42x42x38,outline and solid J182_H-Mill-drill_Braked_servo_Z,corner that no cutter fills: wire,0
-J190_H-Polymer_transfer_drive-1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x68x52,outline and solid J190_H-Polymer_transfer_drive-1_second_stage,corner that no cutter fills: wire,0
-J199_H-Polymer_Y_linear_motor-1,H-Polymer,yes,1,aluminium or plastic: see the cut list,28x64x6,outline and solid J199_H-Polymer_Y_linear_motor-1,corner that no cutter fills: wire,1
-J202_H-Polymer_Y_linear_motor1,H-Polymer,yes,1,aluminium or plastic: see the cut list,28x64x6,outline and solid J202_H-Polymer_Y_linear_motor1,corner that no cutter fills: wire,2
-J214_H-Stock-saw_Lock_screw-234,H-Stock-saw,yes,1,aluminium or plastic: see the cut list,29x45x57.5,outline and solid J214_H-Stock-saw_Lock_screw-234,corner that no cutter fills: wire,3
-J259_N01_jaw_drive-1,N01,yes,1,steel,58x62x130.5,outline and solid J259_N01_jaw_drive-1,"thin part: wire it out of a thicker block, then no clamp has to hold it",6
-J261_N01_jaw_drive1,N01,yes,1,aluminium or plastic: see the cut list,38x40x44,outline and solid J261_N01_jaw_drive1,corner that no cutter fills: wire,3
-J267_N01_linear_motor-1,N01,yes,1,aluminium or plastic: see the cut list,16x202.5x19,outline and solid J267_N01_linear_motor-1,corner that no cutter fills: wire,0
-J273_N01_linear_motor1,N01,yes,1,aluminium or plastic: see the cut list,20x204.25x38,outline and solid J273_N01_linear_motor1,corner that no cutter fills: wire,6
-J289_N03_brakedZ_second_stage,N03,yes,1,aluminium or plastic: see the cut list,62x42x39,outline and solid J289_N03_brakedZ_second_stage,deep narrow hole or slot: start hole and wire,0
-J311_N06_Y_belt_way-1,N06,no,1,aluminium or plastic: see the cut list,48x60x33,outline and solid J311_N06_Y_belt_way-1,corner that no cutter fills: wire,27
-J315_N06_Y_belt_way1,N06,no,1,aluminium or plastic: see the cut list,41x38x62,outline and solid J315_N06_Y_belt_way1,corner that no cutter fills: wire,0
-J318_N06_Lift_screw-1,N06,no,1,aluminium or plastic: see the cut list,19x6x38,outline and solid J318_N06_Lift_screw-1,corner that no cutter fills: wire,0
-J321_N06_Lift_screw-1,N06,no,1,aluminium or plastic: see the cut list,32x46x67.73,outline and solid J321_N06_Lift_screw-1,corner that no cutter fills: wire,68
-J355_N09_Gate_servo,N09,yes,1,aluminium or plastic: see the cut list,48x30x37.8,outline and solid J355_N09_Gate_servo,corner that no cutter fills: wire,0
-J358_N09_Servo_wedge_liftL,N09,yes,1,aluminium or plastic: see the cut list,38x28x77.5,outline and solid J358_N09_Servo_wedge_liftL,"thin part: wire it out of a thicker block, then no clamp has to hold it",0
-J359_N09_Servo_wedge_liftL,N09,yes,1,aluminium or plastic: see the cut list,38x48x48.5,outline and solid J359_N09_Servo_wedge_liftL,deep narrow hole or slot: start hole and wire,0
-J365_N09_Servo_wedge_liftR,N09,yes,1,aluminium or plastic: see the cut list,48x18x39.5,outline and solid J365_N09_Servo_wedge_liftR,"thread or hole at an awkward place: mill, then tap by hand",0
-J366_N10_servo_rail-1,N10,yes,1,aluminium or plastic: see the cut list,50.8x34x6.6,outline and solid J366_N10_servo_rail-1,corner that no cutter fills: wire,6
-J368_N10_servo_rail1,N10,yes,1,aluminium or plastic: see the cut list,22x64x6.6,outline and solid J368_N10_servo_rail1,corner that no cutter fills: wire,0
-J371_N10_servo_rail0,N10,yes,1,aluminium or plastic: see the cut list,52x34x6.6,outline and solid J371_N10_servo_rail0,corner that no cutter fills: wire,0
-J376_N10_nest_lift,N10,yes,1,aluminium or plastic: see the cut list,27x90x20,outline and solid J376_N10_nest_lift,"thin part: wire it out of a thicker block, then no clamp has to hold it",15
-J390_N14_-408_linear_motor,N14,yes,1,aluminium or plastic: see the cut list,49x100x76,outline and solid J390_N14_-408_linear_motor,"thread or hole at an awkward place: mill, then tap by hand",797
-J402_N14_brake_drive,N14,yes,1,aluminium or plastic: see the cut list,21x46x59.73,outline and solid J402_N14_brake_drive,corner that no cutter fills: wire,123
-J408_N15_guided_cam_drive,N15,no,1,aluminium or plastic: see the cut list,86.25x69x41.25,outline and solid J408_N15_guided_cam_drive,corner that no cutter fills: wire,4
-J411_N15_lift_drive,N15,no,1,aluminium or plastic: see the cut list,36x20x44,outline and solid J411_N15_lift_drive,corner that no cutter fills: wire,0
-J426_N16_Y_linear_motor_R,N16,yes,1,aluminium or plastic: see the cut list,27x46x124,outline and solid J426_N16_Y_linear_motor_R,"deep corner: wire, or a spark with an electrode where the floor is closed",29
-J428_N16_Y_linear_motor_R,N16,yes,1,steel,218x146.2x58,outline and solid J428_N16_Y_linear_motor_R,"larger or taller than our beds take: a mill with 1,000 mm of travel",13
-J429_N16_Y_linear_motor_R,N16,yes,1,aluminium or plastic: see the cut list,32x48x41,outline and solid J429_N16_Y_linear_motor_R,deep narrow hole or slot: start hole and wire,0
-J436_N16_Lift_stage_L,N16,yes,1,aluminium or plastic: see the cut list,40x60x53.33,outline and solid J436_N16_Lift_stage_L,corner that no cutter fills: wire,7
-J439_N16_Lift_stage_R,N16,yes,1,aluminium or plastic: see the cut list,14x46x60,outline and solid J439_N16_Lift_stage_R,corner that no cutter fills: wire,0
+H-Form-press_Z3_Z_drive_housing,H-Form-press,yes,1,aluminium or plastic: see the cut list,55x44x45,outline and solid H-Form-press_Z3_Z_drive_housing,deep narrow hole or slot: start hole and wire,0
+J027_C-Board-production_X_guide_motor,C-Board-production,yes,1,aluminium or plastic: see the cut list,90x82x82,outline and solid J027_C-Board-production_X_guide_motor,"thread or hole at an awkward place: mill, then tap by hand",9
+J048_C-Forge-verification_Y_servo_-145,C-Forge-verification,no,1,aluminium or plastic: see the cut list,34x64x21,outline and solid J048_C-Forge-verification_Y_servo_-145,corner that no cutter fills: wire,19
+J066_C-Offline-controls_Braked_vertical_guide,C-Offline-controls,no,1,aluminium or plastic: see the cut list,44x32x32,outline and solid J066_C-Offline-controls_Braked_vertical_guide,corner that no cutter fills: wire,0
+J071_C-Passive-scanner_Servo_wedge_liftL,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,32x41x44,outline and solid J071_C-Passive-scanner_Servo_wedge_liftL,corner that no cutter fills: wire,0
+J152_H-Finishing_Servo_way-1,H-Finishing,no,1,aluminium or plastic: see the cut list,77.5x84x94,outline and solid J152_H-Finishing_Servo_way-1,deep narrow hole or slot: start hole and wire,15
+J191_H-Polymer_transfer_drive-1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J191_H-Polymer_transfer_drive-1_second_stage,deep narrow hole or slot: start hole and wire,0
+J197_H-Polymer_transfer_drive1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J197_H-Polymer_transfer_drive1_second_stage,deep narrow hole or slot: start hole and wire,0
+J245_L-Issue-rack_braked_Z_track,L-Issue-rack,yes,1,aluminium or plastic: see the cut list,34x50x32,outline and solid J245_L-Issue-rack_braked_Z_track,corner that no cutter fills: wire,0
+J413_N15_lift_drive,N15,no,1,aluminium or plastic: see the cut list,48.85x46x38,outline and solid J413_N15_lift_drive,corner that no cutter fills: wire,0
 J440_N16_Lift_stage_R,N16,yes,1,aluminium or plastic: see the cut list,32x60x53.33,outline and solid J440_N16_Lift_stage_R,corner that no cutter fills: wire,7
-J458_N18_Origin_wedge-1,N18,yes,1,aluminium or plastic: see the cut list,38x42x52,outline and solid J458_N18_Origin_wedge-1,corner that no cutter fills: wire,0
-J467_N19_Cascade_1_0,N19,yes,1,aluminium or plastic: see the cut list,33x74x120,outline and solid J467_N19_Cascade_1_0,corner that no cutter fills: wire,0
-J470_N19_Cascade_0_0,N19,yes,1,aluminium or plastic: see the cut list,32x68x58.55,outline and solid J470_N19_Cascade_0_0,corner that no cutter fills: wire,1
-J473_S-Dry-exchange_entry_slide,S-Dry-exchange,no,1,aluminium or plastic: see the cut list,82x32x6,outline and solid J473_S-Dry-exchange_entry_slide,corner that no cutter fills: wire,0
-J474_S-Dry-exchange_entry_slide,S-Dry-exchange,no,1,aluminium or plastic: see the cut list,124x66x51.65,outline and solid J474_S-Dry-exchange_entry_slide,"thread or hole at an awkward place: mill, then tap by hand",69
-J477_S-Dry-exchange_exit_slide,S-Dry-exchange,no,1,aluminium or plastic: see the cut list,124x66x51.65,outline and solid J477_S-Dry-exchange_exit_slide,"thread or hole at an awkward place: mill, then tap by hand",69
-J488_S-Service-cassette_PlugDrive,S-Service-cassette,no,1,aluminium or plastic: see the cut list,27.75x58x48,outline and solid J488_S-Service-cassette_PlugDrive,corner that no cutter fills: wire,0
-J497_S-Utility-witness_Encoder_belt_axis,S-Utility-witness,yes,1,aluminium or plastic: see the cut list,21x74x60,outline and solid J497_S-Utility-witness_Encoder_belt_axis,corner that no cutter fills: wire,31
-J503_N16_Y_linear_motor_R,N16,yes,1,aluminium or plastic: see the cut list,32x17.2x14,outline and solid J503_N16_Y_linear_motor_R,corner that no cutter fills: wire,0
-N01_040,N01,yes,1,aluminium or plastic: see the cut list,800x800x54,outline and solid N01_040,"larger or taller than our beds take: a mill with 1,000 mm of travel",0
-N04_Y5_Y_cam_box_housing,N04,yes,1,aluminium or plastic: see the cut list,41.1x28x94,outline and solid N04_Y5_Y_cam_box_housing,"thread or hole at an awkward place: mill, then tap by hand",102
-N06_X1_Closing_slide-1_slider_jaw-1,N06,no,1,steel,25.5x60.9x40.1,outline and solid N06_X1_Closing_slide-1_slider_jaw-1,deep narrow hole or slot: start hole and wire,61
-N06_X1_Closing_slide1_slider_jaw1,N06,no,1,steel,31.5x56.6x58.2,outline and solid N06_X1_Closing_slide1_slider_jaw1,deep narrow hole or slot: start hole and wire,74
-N07_043,N07,yes,1,steel,54x2x54,outline and solid N07_043,corner that no cutter fills: wire,3
-N07_Z7_lift_servo-1_slider_lift,N07,yes,1,steel,10.5x43.1x47.4,outline and solid N07_Z7_lift_servo-1_slider_lift,corner that no cutter fills: wire,11
-N10_X1_force_gripper_housing,N10,yes,1,aluminium or plastic: see the cut list,138x62.2x20,outline and solid N10_X1_force_gripper_housing,"thread or hole at an awkward place: mill, then tap by hand",955
-N20_008,N20,no,1,aluminium or plastic: see the cut list,350x10x64,outline and solid N20_008,corner that no cutter fills: wire,0
-S-Dry-exchange_006,S-Dry-exchange,no,1,aluminium or plastic: see the cut list,144x150x64,outline and solid S-Dry-exchange_006,"larger or taller than our beds take: a mill with 1,000 mm of travel",160
-feeds_E-Conversion_Y1_belt_clamp,E-Conversion,no,1,aluminium or plastic: see the cut list,5x40x22.5,outline and solid feeds_E-Conversion_Y1_belt_clamp,corner that no cutter fills: wire,10
+N13_X1_Index_actuator_housing,N13,yes,1,aluminium or plastic: see the cut list,56x25.4x40,outline and solid N13_X1_Index_actuator_housing,"thread or hole at an awkward place: mill, then tap by hand",288
+N15_Y2_belt_axis_coupling_housing,N15,no,1,aluminium or plastic: see the cut list,42.3x40x42.3,outline and solid N15_Y2_belt_axis_coupling_housing,deep narrow hole or slot: start hole and wire,174
+S-Service-cassette_Z3_BrakeLift_coupling_housing,S-Service-cassette,no,1,aluminium or plastic: see the cut list,42.3x42.3x40,outline and solid S-Service-cassette_Z3_BrakeLift_coupling_housing,deep narrow hole or slot: start hole and wire,175
 feeds_E-Winder_coupler_sleeve,E-Winder,no,1,steel,40x10x12,outline and solid feeds_E-Winder_coupler_sleeve,narrow slot: wire,0
-feeds_N01_F4_a_plate_inner,N01,yes,1,aluminium or plastic: see the cut list,6x93.2x42,outline and solid feeds_N01_F4_a_plate_inner,corner that no cutter fills: wire,5
-feeds_N01_F4_a_plate_outer,N01,yes,1,aluminium or plastic: see the cut list,6x93.2x42,outline and solid feeds_N01_F4_a_plate_outer,corner that no cutter fills: wire,5
-feeds_N01_F4_b_plate_inner,N01,yes,1,aluminium or plastic: see the cut list,6x93.2x42,outline and solid feeds_N01_F4_b_plate_inner,corner that no cutter fills: wire,5
-feeds_N01_F4_b_plate_outer,N01,yes,1,aluminium or plastic: see the cut list,6x93.2x42,outline and solid feeds_N01_F4_b_plate_outer,corner that no cutter fills: wire,5
-feeds_N01_stub_shaft_stub_shaft,N01,yes,1,steel,32x31.97x99,outline and solid feeds_N01_stub_shaft_stub_shaft,corner that no cutter fills: wire,1381
-feeds_N07_F13_lever,N07,yes,1,steel,58x18x6,outline and solid feeds_N07_F13_lever,corner that no cutter fills: wire,0
-feeds_N07_F13_plate,N07,yes,1,aluminium or plastic: see the cut list,59x99x6,outline and solid feeds_N07_F13_plate,corner that no cutter fills: wire,0
-feeds_N07_press_a_ram_plate,N07,yes,1,steel,59.8x48x6,outline and solid feeds_N07_press_a_ram_plate,corner that no cutter fills: wire,3
-feeds_N07_press_b_ram_plate,N07,yes,1,steel,59.8x48x6,outline and solid feeds_N07_press_b_ram_plate,corner that no cutter fills: wire,9
-feeds_N08_F6_cheek_left,N08,yes,1,aluminium or plastic: see the cut list,6x43x46,outline and solid feeds_N08_F6_cheek_left,corner that no cutter fills: wire,0
-feeds_N08_F6_cheek_right,N08,yes,1,aluminium or plastic: see the cut list,6x43x46,outline and solid feeds_N08_F6_cheek_right,corner that no cutter fills: wire,0
-feeds_N08_F6_motor_bracket,N08,yes,1,steel,36x54x52,outline and solid feeds_N08_F6_motor_bracket,corner that no cutter fills: wire,0
-feeds_N09_F4_coil_frame,N09,yes,1,steel,132x83x24.4,outline and solid feeds_N09_F4_coil_frame,deep narrow hole or slot: start hole and wire,16262
-feeds_N12_jacks_tube_L,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_L,"thin part: wire it out of a thicker block, then no clamp has to hold it",0
-feeds_N12_jacks_tube_R,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_R,"thin part: wire it out of a thicker block, then no clamp has to hold it",0
+feeds_N12_jacks_tube_L,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_L,corner that no cutter fills: wire,0
+feeds_N12_jacks_tube_R,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_R,corner that no cutter fills: wire,0
 feeds_N13_toggle_0_body,N13,yes,1,steel,30x50x64.1,outline and solid feeds_N13_toggle_0_body,deep narrow hole or slot: start hole and wire,892
 feeds_N13_toggle_1_body,N13,yes,1,steel,30x50x64.1,outline and solid feeds_N13_toggle_1_body,deep narrow hole or slot: start hole and wire,892
-feeds_N16_print_bar_clamp_strip,N16,yes,1,steel,174x11.13x15.3,outline and solid feeds_N16_print_bar_clamp_strip,"larger or taller than our beds take: a mill with 1,000 mm of travel",0
-feeds_N17_leaf_leaf,N17,yes,10,aluminium or plastic: see the cut list,5.6x221.6x70,outline and solid feeds_N17_leaf_leaf,corner that no cutter fills: wire,1
-feeds_N18_F6_2a_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x245x49.27,outline and solid feeds_N18_F6_2a_side_free,corner that no cutter fills: wire,0
-feeds_N18_F6_2a_side_motor,N18,yes,1,aluminium or plastic: see the cut list,5x245x49.27,outline and solid feeds_N18_F6_2a_side_motor,corner that no cutter fills: wire,0
-feeds_N18_F6_2b_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x245x49.27,outline and solid feeds_N18_F6_2b_side_free,corner that no cutter fills: wire,0
-feeds_N18_F6_2b_side_motor,N18,yes,1,aluminium or plastic: see the cut list,5x245x49.27,outline and solid feeds_N18_F6_2b_side_motor,corner that no cutter fills: wire,0
-feeds_N18_F7_a_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x220x44.28,outline and solid feeds_N18_F7_a_side_free,corner that no cutter fills: wire,0
-feeds_N18_F7_b_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x220x44.28,outline and solid feeds_N18_F7_b_side_free,corner that no cutter fills: wire,0
-feeds_N18_F7_c_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x156.5x44.28,outline and solid feeds_N18_F7_c_side_free,corner that no cutter fills: wire,0
-feeds_N18_F7_c_side_motor,N18,yes,1,aluminium or plastic: see the cut list,5x156.5x44.28,outline and solid feeds_N18_F7_c_side_motor,corner that no cutter fills: wire,0
-feeds_N18_F7_d_side_free,N18,yes,1,aluminium or plastic: see the cut list,5x156.5x44.28,outline and solid feeds_N18_F7_d_side_free,corner that no cutter fills: wire,0
-feeds_N18_F7_d_side_motor,N18,yes,1,aluminium or plastic: see the cut list,5x156.5x44.28,outline and solid feeds_N18_F7_d_side_motor,corner that no cutter fills: wire,0
-feeds_N18_X1_belt_clamp,N18,yes,1,aluminium or plastic: see the cut list,40x6x24.5,outline and solid feeds_N18_X1_belt_clamp,corner that no cutter fills: wire,19
-feeds_N20_X1_a_side_free,N20,no,1,aluminium or plastic: see the cut list,188x5x53.08,outline and solid feeds_N20_X1_a_side_free,corner that no cutter fills: wire,0
-feeds_N20_X1_a_side_motor,N20,no,1,aluminium or plastic: see the cut list,188x5x53.08,outline and solid feeds_N20_X1_a_side_motor,corner that no cutter fills: wire,0
-feeds_N20_X1_b_side_free,N20,no,1,aluminium or plastic: see the cut list,188x5x53.08,outline and solid feeds_N20_X1_b_side_free,corner that no cutter fills: wire,0
-feeds_N20_X1_b_side_motor,N20,no,1,aluminium or plastic: see the cut list,188x5x53.08,outline and solid feeds_N20_X1_b_side_motor,corner that no cutter fills: wire,0
-feeds_N20_Y2_a_belt_clamp,N20,no,1,aluminium or plastic: see the cut list,18x20x7.6,outline and solid feeds_N20_Y2_a_belt_clamp,corner that no cutter fills: wire,18
-feeds_N20_Y2_b_belt_clamp,N20,no,1,aluminium or plastic: see the cut list,18x20x7.6,outline and solid feeds_N20_Y2_b_belt_clamp,corner that no cutter fills: wire,18
 feeds_belt_clamp_toothed_plate,Frame or shared,yes,14,aluminium or plastic: see the cut list,25x22x6,outline and solid feeds_belt_clamp_toothed_plate,narrow slot: wire,0
-own_N07_Y3_link,N07,yes,1,steel,119x24.5x11.6,outline and solid own_N07_Y3_link,"thin part: wire it out of a thicker block, then no clamp has to hold it",206
-own_N16_R7_wedge,N16,yes,1,steel,12.1x46x7,outline and solid own_N16_R7_wedge,corner that no cutter fills: wire,0
-own_N17_Z4_anchor_L,N17,yes,1,aluminium or plastic: see the cut list,18x14x18,outline and solid own_N17_Z4_anchor_L,corner that no cutter fills: wire,0
-own_N17_Z4_anchor_R,N17,yes,1,aluminium or plastic: see the cut list,18x14x18,outline and solid own_N17_Z4_anchor_R,corner that no cutter fills: wire,0
