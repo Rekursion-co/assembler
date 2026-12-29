@@ -409,7 +409,7 @@ no,name,group,make,material,size,kg,usd,note
 408,Wire guide,Wind tool,buy,wire guide pulley,6x16x16,0.01,3.2,
 409,Wire guide post,Wind tool,mill,EN AW-6082,15x23.5x38,0.0156,,
 410,Wire eye,Wind tool,buy,ceramic wire eye,7x3.6x7,0.001,1,
-411,Wire plate,base,mill,EN AW-6082,87x8x89,0.1605,,"takes the heat of the brake too, at most 9 W. Bore the four holes of the brake from the brake itself"
+411,Wire plate,base,mill,EN AW-6082,87x8x89,0.1605,,"first measure the brake that was bought: shaft, its four threads, its length. Only then make this plate and the wheel. The plate takes the heat of the brake too, at most 9 W"
 412,Wire brake,base,buy,wire brake,70x65x70,0.4,61.52,"drawn from the ZKG-5YN. Assumed: shaft 6 mm thick and 20 long, four threads M4 in a square of 54. Its shaft has to lie level, or the powder runs to one side"
 413,Wire wheel,base,turn,EN AW-6082,56x22x56,0.0367,,"thin between hub and rim, so that the wire can start it quickly. The key for the set screw goes through a hole in the rim, below the rings"
 414,Wheel screw,base,buy,set screw M4x5,5x4x4,0.0004,0.05,
