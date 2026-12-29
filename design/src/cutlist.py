@@ -87,7 +87,9 @@ def kind(mat):
 
 
 def allowance():
-    """{part: [x, y, z]} what outlines.py wants on top, to hold the block while it is cut. It is faced off last."""
+    """{part: [x, y, z]} what the block needs on top, so that something holds it while it is cut. It is faced off later.
+    outlines.py says it for a vice. The mill cell holds its blanks with bars and needs less, often nothing: design/Mill/data/sides.csv.
+    """
     out = {}
     for r in rd('Outlines/index.csv'):
         for s, mm in set(re.findall(r'side ([xyz])[+-]: take the block ([\d.]+) mm thicker', r['note'])):
@@ -95,6 +97,12 @@ def allowance():
             e['xyz'.index(s)] = max(
                 e['xyz'.index(s)], float(mm)
             )  # held on each side in turn, so the larger one is enough
+    cell = {r['part'] for r in rd('Mill/data/parts_in_reach.csv') if r['source'] == 'Outlines'}
+    out = {k: v for k, v in out.items() if k not in cell}
+    for r in rd('Mill/data/sides.csv'):
+        if r['part'] in cell and float(r['extra']):
+            axis = re.search(r'_([xyz])[pn]\.nc$', r['program'])[1]
+            out[r['part']] = [float(r['extra']) * (axis == k) for k in 'xyz']
     out.update(
         {k.split('_')[0]: v for k, v in out.items() if re.match(r'[HJ]\d+_', k)}
     )  # brackets and holders by number
