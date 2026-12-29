@@ -1,5 +1,5 @@
 what,file,sha256
-table,Mill/data/parts.csv,c541c5cedce80d387a4785f258d254e0
+table,Mill/data/parts.csv,75369acea9c3cf225df163f3e6fa9966
 table,Mill/data/shapes.csv,ddda77e5892e4e48364723f019b00d16
 table,Mill/data/screws.csv,82a443a1765f6339e4284785947d8edb
 table,Mill/data/held.csv,52635807232c591c0045ef3ac9916bf4

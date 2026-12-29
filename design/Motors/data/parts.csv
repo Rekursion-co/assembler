@@ -645,6 +645,6 @@ no,name,group,make,material,size,kg,usd,note
 644,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
 645,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
 646,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge
-647,Smoke duct,base,sheet,EN AW-5754,100x99x804,0.6022,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
+647,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
 648,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
 649,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box

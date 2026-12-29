@@ -2,6 +2,7 @@ what,value,unit,limit,rule,ok
 "push out or in, as drawn",7.94,N,,,
 stress at the root of an arm,29.48,N/mm2,30.00,at most,yes
 a lip springs out by,0.55,mm,1.50,at most,yes
+stress when a drive hangs and the unit stops,64.31,N/mm2,67.00,at most,yes
 hardest pull outwards: the disc turns while the bridge stops,1.18,N,,,
 the weakest clip holds,2.71,N,2.35,at least,yes
 a hard stop of the disc with one tool springs a lip by,0.28,mm,0.40,at most,yes

@@ -22,6 +22,8 @@ E_mid,2800,N/mm2,"data sheet of TECAFORM AH at 23 °C, tensile test ISO 527"
 E_high,3000,N/mm2,"POM-C in the cold, stiffest maker (assumption)"
 notch,1.2,x,"peak of the stress in the corner of radius 1.5 at the root of an arm of 2.6 (assumption from the usual curves for a shoulder)"
 stress_limit,30,N/mm2,"for an arm that bends 100,000 times. The busiest clip, the one of the probe, bends 814 times for one line (407 pallets, out and in). No maker's curve was found: assumption, a bit under half of the yield stress of 67 N/mm2 in the data sheet"
+yield_stress,67,N/mm2,"data sheet of TECAFORM AH at 23 °C. Above that an arm stays bent"
+hang,0.65,mm,"the most that a holder stands beside its clip when disc or axis X hangs and the unit stops: simulated, 12 cases for each mill, design/Control/simcell.py. The limits are 0.2 degrees and 0.5 mm"
 rub_low,0.1,x,steel with a film of oil on POM (assumption)
 rub_high,0.3,x,"dry steel on POM (assumption, data sheets give 0.2 to 0.3)"
 holder_kg,0.35,kg,"holder with nut and cutter, as in LongMill/inputs/guard.csv: an assumption, weigh the heaviest"

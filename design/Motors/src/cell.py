@@ -10,7 +10,7 @@ from kit import Cell, Place, box, raster, rod, table
 Y = 430.0  # every work piece stands on this line
 FLOOR = 915.0  # top of the shelf
 DECK = 927.0  # top of the base plates
-SMOKE = 1232.0  # height of the pipe for the smoke of the laser: over the back channel, and below the bend of the fibre
+SMOKE = 1233.0  # height of the pipe for the smoke of the laser: over the back channel, and below the bend of the fibre
 WIND = 1016.0  # here the stator stands while it is wound, the needle passes below it
 NEST = 1000.0  # where the work pieces stand
 FEED_ACCEL = 3000.0  # degrees/s2 of the feed roll, that is 0.5 m/s2 of the strip
@@ -2484,15 +2484,15 @@ def floor(c):
         'Smoke duct',
         'base',
         [
-            box(4800, 4900, 6, 36, 454, SMOKE + 26),
-            box(4800, 4836, 36, 105, SMOKE - 26, SMOKE + 26),
+            box(4800, 4900, 6, 36, 454, SMOKE + 27),
+            box(4800, 4836, 36, 105, SMOKE - 27, SMOKE + 27),
             box(4800, 4900, 36, 92, 454, 508),
         ],
         'sheet',
         sheet,
         cut=[
-            box(4801, 4899, 7, 35, 455, SMOKE + 25),
-            box(4801, 4835, 34, 104, SMOKE - 25, SMOKE + 25),
+            box(4801, 4899, 7, 35, 455, SMOKE + 26),
+            box(4801, 4835, 34, 104, SMOKE - 26, SMOKE + 26),
             box(4801, 4899, 34, 91, 455, 507),
             rod('x', 78, SMOKE, 25, 4799, 4802),
             rod('x', 64, 481, 25, 4898, 4901),
