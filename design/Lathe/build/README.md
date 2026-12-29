@@ -12,7 +12,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 102 made parts, 220 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 79 sheets for 102 parts, equal parts share one (79 pages) |
 | 4 | [holes.csv](holes.csv) | The 815 holes and bores to make, and 283 that the bought parts must have |
-| 4 | [marked.csv](marked.csv) | 1 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
+| 4 | [marked.csv](marked.csv) | 1 line of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 14 seams with size, length, filler, order, and what is milled afterwards |
 | 5 | [inspection.csv](inspection.csv) | 91 sizes to measure, with limits and tool |
 | 6 | [sequence.csv](sequence.csv) | 274 steps to put 250 parts together, with screws, torque and key |

@@ -867,9 +867,12 @@ def readme(cell, G, T, pages, page):
     no = [r for r in T['sequence.csv'] if r['key_reaches'] not in ('', 'yes')]
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
+    bench = next(
+        (r['why'] for r in cp.rd('inputs/cell_order.csv') if r['cell'] == cell.name and r['rule'] == 'bench'), ''
+    )
     asked = sum(r['kind'].startswith('question for a') for r in T['open_points.csv'])
     L = [
-        '# Building ' + cp.UNITS.get(cell.name, f'the {cell.name.lower().rstrip("s")} cell'),
+        '# Building ' + cp.UNITS.get(cell.name, f'the {re.sub("(?<=or)s$", "", cell.name.lower())} cell'),
         '',
         'Drawings and tables for a workshop, calculated from the tables in [../data](../data). **Nothing has been built, and no competent person has signed a sheet.** '
         'Do not order parts before the open points of weight 1 are closed.',
@@ -886,7 +889,7 @@ def readme(cell, G, T, pages, page):
         f'| 4 | [holes.csv](holes.csv) | The {sum(r["who"] == "make" for r in T["holes.csv"]):,} holes and bores to make, and {sum(r["who"] != "make" for r in T["holes.csv"]):,} that the bought parts must have |',
         *(
             [
-                f'| 4 | [marked.csv](marked.csv) | {len(T["marked.csv"])} lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |'
+                f'| 4 | [marked.csv](marked.csv) | {len(T["marked.csv"])} {"line" if len(T["marked.csv"]) == 1 else "lines"} of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |'
             ]
             if T['marked.csv']
             else []
@@ -908,6 +911,7 @@ def readme(cell, G, T, pages, page):
         f'| 5 | [inspection.csv](inspection.csv) | {len(T["inspection.csv"])} sizes to measure, with limits and tool |',
         f'| 6 | [sequence.csv](sequence.csv) | {len(T["sequence.csv"])} steps to put {len(cell.parts)} parts together, with screws, torque and key |',
         '',
+        *([f'**On the bench.** {bench}.', ''] if bench else []),
         *order_text(cell, page),
         (
             'All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.'
