@@ -4,7 +4,7 @@ A light milling machine with a bed of 2.4 metres. It makes the parts that are to
 
 ![Computer drawing of the long mill without its housing, with bars, a plate and pallets on its bed](../../docs/media/long-mill.jpg)
 
-It stands beside the line, not in it. With its housing it takes 1.8 by 3.6 metres and weighs about 1,520 kg.
+It stands beside the line, not in it. With its housing it takes 1.8 by 3.6 metres and weighs about 1,670 kg.
 
 ## Why a second mill comes next
 
@@ -18,13 +18,13 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | Cable maker | About US$410 a line, if cable is bought cheaply | Rejected |
 | Assembly cell | 31 hours of a person for one line | Rejected |
 
-**It does not save money.** Two mill cells and two long mills cost about US$66,800, the three used mills that they replace US$49,900. What they bring is independence: no search for used machines, and every later workshop can be equipped with parts from the first one.
+**It does not save money.** Two mill cells and two long mills cost about US$68,600, the three used mills that they replace US$49,900. What they bring is independence: no search for used machines, and every later workshop can be equipped with parts from the first one.
 
 ## How it works
 
-1. **Load.** Small blanks are clamped on pallets of the mill cell beside the machine, three pallets at a time. Large ones go straight on the bed through one of two sliding doors. There lie 20 strips with grooves and threads, one every 120 mm. Small steel blocks with two jaws press long blanks from the side, and fingers hold thin plates from above. Whatever is longer than 1.6 m comes in through a hatch at the back.
+1. **Load.** Small blanks are clamped on pallets of the mill cell beside the machine, three pallets at a time. Large ones go straight on the bed through one of two sliding doors. There lie 20 strips with grooves and threads, one every 120 mm. [Small steel blocks](bed/build/README.md) with two jaws press long blanks from the side, and fingers hold thin plates from above. Whatever is too small for them is clamped in two vices. Whatever is longer than 1.6 m comes in through a hatch at the back.
 2. **Mill.** The head is the one of the mill cell: same spindle, same disc with 16 cutters. Here a bridge carries it along the bed, with a ball screw and an own motor on each side.
-3. **Drill the ends.** Eight angle heads wait in a rack at the front. The spindle picks one up and drills into the ends of bars, up to 75 mm high.
+3. **Drill the ends.** Eight [angle heads](head/build/README.md) wait in a rack at the front. The spindle picks one up and drills into the ends of bars, up to 75 mm high.
 4. **Turn a long bar.** A bar of more than 2.4 m is turned end for end and clamped again. A pin in a hole that is there already finds the place.
 5. **Tall frames.** The last two plates of the table lift out. A welded base of up to 845 x 640 x 400 mm stands in the pit below.
 
@@ -41,7 +41,8 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | What happens when one motor of the bridge stops? | Calculated: when a screw jams, the program sees 0.2 mm between the two encoders after 2 ms, and a rail block gets 6,400 of the 9,000 N that we allow. When only the current is missing, the other motor pulls both sides, and the bridge stays square to 0.03 mm |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
-| What does it cost? | About US$21,300 with freight and 20 % reserve |
+| What does it cost? | About US$22,300 with freight and 20 % reserve |
+| Do housing and doors stop a broken cutter? | By calculation, with a reserve of 1.25 at the weakest place. The method and its sources stand in [guard.csv](inputs/guard.csv). Somebody who may judge it has to sign |
 
 ### A line without used mills
 
@@ -71,9 +72,11 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 ## Before anybody builds it
 
-- **It can hurt people.** A person stands at an open door 1.7 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is drawn and simulated, but nobody has signed it, and nobody has calculated whether the housing stops a broken cutter ([F153](../../planning/findings.csv)).
-- **It can burn.** It cuts aluminium and steel dry on the same bed. Clean between the metals (F154).
-- Drawings, the loops of the moving cables and the drilling programs are missing (F155). Wires, cabinet and control program are there, but no wire has been pulled and no motor has turned.
+- **It can hurt people.** A person stands at an open door 1.5 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is drawn and simulated, and nobody has signed it ([F153](../../planning/findings.csv)).
+- **It can burn.** It cuts aluminium and steel dry on the same bed. Each metal has its own four chip trays, a hose with an earth wire sucks at the cutter, and the program asks a person to clean and to change the trays between the metals (F154). A competent person has to judge the dust.
+- [Drawings, cut lists and an order of assembly](build/README.md) exist. The programs for the ends of bars, for tall bases and for the vices are missing (F155). Wires, cabinet and control program are there, but no wire has been pulled and no motor has turned.
+- **Its cables run in two chains, the hoses beside them in loops.** One chain lies in a tray at the left foot of the bed, the other one on the beam of the bridge. Motor cables lie on one side of the divider, encoders and sensors on the other. The upper run of the chain at the bed reaches 1.36 m without a support: ask its maker before you buy it.
+- **To drill at the back, the spindle has to turn the other way**: an angle head has one shaft with a drill at each end, and one of the two always turns backwards.
 - Nobody has tested what happens when one of the two motors of the bridge stops (F156). It is only calculated in [bridge.csv](../Control/cells/bridge.csv). Nobody has measured either, or how exact a bar is after it has been turned (F157).
 - The clamps of the bed are calculated, not tried ([F172](../../planning/findings.csv)). Trial P16 pulls on clamped blanks.
 - Most prices are guesses.
@@ -88,6 +91,10 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 | `src/work.py` | Turns the programs of the line into programs for this mill, and times them |
 | `src/bed.py` | Where a tool passes low beside a blank, and where a clamp may stand |
 | `src/plan.py` | Puts the blanks on the bed, load by load, with the place of every clamp |
+| `src/clamps.py` | Strips, blocks and fingers as parts, with their drawings in `bed/build` |
+| `src/angle.py` | The angle head, with its drawings in `head/build` |
+| `src/guard.py` | Housing, doors and hatch against a broken cutter |
+| [build/](build/README.md) | Drawings, cut list, holes, order of assembly, measuring list |
 | `src/saving.py` | Plans the line with and without used mills |
 | `src/draw.py` | The picture above |
 | [electrical/](electrical) | Wires, devices and channels, written by `design/src/cellwires.py`. The cabinet is [AxisCabinet](../Electrical/AxisCabinet/README.md) |
@@ -97,6 +104,10 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 ```sh
 python design/LongMill/src/program.py --check          # writes parts and moves again
 python design/LongMill/src/plan.py --check             # plans the bed and its clamps again
+python design/LongMill/src/clamps.py --check           # strips, blocks and fingers
+python design/LongMill/src/angle.py --check            # angle head
+python design/LongMill/src/guard.py --check            # broken cutter
+python design/src/cellsheets.py LongMill LongMill/bed LongMill/head   # drawings and lists
 cd verify
 cargo run --release -- mill long                       # collisions, screws, reach
 cargo run --release -- models longmill long_chatter long_milling

@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-82 devices, 368 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+82 devices, 365 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -10,9 +10,9 @@
 |---|---|---|---|---|---|---|---|
 | FB81 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | 1.16 | 0.72 | C10 | R8 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB82 | NDR-120-24: brakes, valves and small motors, goes off in a stop | 0.58 | 0.1 | C10 | R8 | 1.5 mm², 0.8 m | K81 and K82 in series |
-| FB83 | UHP-500-48: step motors, goes off in a stop | 2.29 | 0.64 | C10 | R8 | 1.5 mm², 5.8 m | K81 and K82 in series |
-| FB84 | UHP-1500-48: Spindle motor, goes off in a stop | 6.86 | 6.37 | C16 | R8 | 2.5 mm², 5.8 m | K81 and K82 in series |
-| FB85 | UHP-500-48: Suction motor, goes off in a stop | 2.29 | 2.09 | C10 | R8 | 1.5 mm², 5.8 m | K81 and K82 in series |
+| FB83 | UHP-500-48: step motors, goes off in a stop | 2.29 | 0.64 | C10 | R8 | 1.5 mm², 5.9 m | K81 and K82 in series |
+| FB84 | UHP-1500-48: Spindle motor, goes off in a stop | 6.86 | 6.37 | C16 | R8 | 2.5 mm², 5.9 m | K81 and K82 in series |
+| FB85 | UHP-500-48: Suction motor, goes off in a stop | 2.29 | 2.09 | C10 | R8 | 1.5 mm², 5.9 m | K81 and K82 in series |
 
 In front of them stands FB80, C16. Everything is 230 V, 50 Hz, in the [long mill cabinet](../../Electrical/LongMillCabinet). Residual devices: 30 mA, type A.
 
@@ -49,7 +49,22 @@ These signals are not part of the safety circuit. The program reads them before 
 
 ## Cables that move
 
-Nobody has looked for their places yet: `python design/src/cellloops.py` does that as soon as the drawings of the cell stand. Their lengths are counted from place to place.
+6 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| Bridge | base | 6 | loop in spiral wrap | 60.0 | 1598 | 0 mm of strap, side +z at -657 1975 845 | 0 mm of strap, side -z at -657 1895 678 |
+| X | Bridge | 6 | loop in spiral wrap | 69.5 | 625 | 0 mm of strap, side +z at -37 1953 1350 | 0 mm of strap, side -z at -74 1953 1165 |
+| Z | X | 1 | loop in spiral wrap | 60.0 | 380 | 117 mm of strap, side -x at 74 1702 1115 | 11 mm of strap, side -x at 100 1821 1132 |
+| Bridge | base | 13 | chain 25 x 57, bend 75 | 75.0 | 1646 | 0 mm of strap, side +z at -652 1975 664 | 0 mm of strap, side -z at -652 1895 478 |
+| X | Bridge | 7 | chain 25 x 38, bend 75 | 75.0 | 643 | 0 mm of strap, side +z at -37 2013 1350 | 0 mm of strap, side -z at -74 2013 1165 |
+| Z | X | 9 | loop in spiral wrap | 60.0 | 336 | 22 mm of strap, side -x at 51 1677 1174 | 7 mm of strap, side +y at 77 1806 1173 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
+Some ends are softer than the rest of their cable, or go through a slip ring:
+
+- WM Spindle motor: three single wires of 6 mm2 with soft silicone, 5.5 mm each, under one screen and one braid. A stiff motor cable of this size would need a bend of 78 mm. Outside and bend are assumptions.
 
 ## Order of work
 

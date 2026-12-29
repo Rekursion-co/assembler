@@ -32,6 +32,7 @@ LongMill,LongMill,Disc,drive,no,0,,
 LongMill,LongMill,Y,drive,no,0,0.2,one motor on each side of the bridge. When one of them stands still the other one would turn the bridge out of square: at 0.2 mm both stop (finding F156)
 LongMill,LongMill,Door 1,person,no,0,,opened by a person
 LongMill,LongMill,Door 2,person,no,0,,opened by a person
+LongMill,LongMill,Hatch,person,no,0,,opened by a person
 Motors,cut,Stacker lift,drive,no,1,,the magnet leaves the stack first
 Motors,cut,Cut Y,drive,no,0,,
 Motors,cut,Cut X,drive,no,0,,

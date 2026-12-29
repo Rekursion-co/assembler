@@ -713,7 +713,9 @@ def loads(t):
         ]
         name = next((f'bed at {h} mm' for h in H_ if up <= h), f'bed at {math.ceil(up)} mm')
         cut, each = r['cutters'].split(), C.Counter()
-        for a in progs:
+        for a in (
+            progs if stands != 'end' else ()
+        ):  # angle heads drill the ends, and their drills do not stand in the disc
             if a.partition('@')[0] not in secs:
                 t.wrong(f'load {n}: nobody knows how long the cutters of {a} work')
             for c, s in secs.get(a.partition('@')[0], ()):

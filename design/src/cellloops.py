@@ -7,6 +7,8 @@ shape is a U loop that rolls for a straight way and a bow or a coil round the ax
 way, both legs and the bend have to stay clear of all bodies, work pieces and the factory beside the cell. What moves with the
 group is looked at where it stands at that moment, all else in every position of every program. Long ways get an energy chain.
 Several groups are worked out at once. A result that lies in the way of an earlier loop is worked out again after it.
+A long chain has to lie on a tray, and this search knows nothing of weight. So inputs/cell_chains.csv can say where a loop is clamped, and then it is only
+looked at whether that place is free.
 Writes data/loops.csv of each cell, which takes half an hour. The models in verify/ then play every program again with these
 loops in place. --check looks whether each cable that moves still has its loop, --test plants faults in the lists.
 """
@@ -19,6 +21,7 @@ import math
 import os
 import pathlib
 import pickle
+import re
 import sys
 import tempfile
 import time
@@ -646,6 +649,86 @@ def place(a, L, eye, make, low, high):
     return None, why[0]
 
 
+def claims(r, L, a):
+    """What is wrong with one row of inputs/cell_chains.csv before anybody looks whether its place is free. L: its cables, a: the axis that moves them."""
+    six = lambda t: np.array([float(v) for v in t.split()]).reshape(2, 3)
+    E, F, k = six(r['clamp_moving']), six(r['clamp_still']), int(np.argmax(np.abs(a.way)))
+    if not L:
+        return [f'nothing is called {r["leads"]}']
+    size, off = E[1] - E[0], abs(E[0] - F[0])
+    side = [i for i in range(3) if i != k and off[i] > 1]
+    if a.turns or len(side) != 1 or off[3 - k - side[0]] > 0.05 or np.abs(size - (F[1] - F[0])).max() > 0.05:
+        return ['both clamps of a rolling loop stand over each other and have one size']
+    s, t = side[0], 3 - k - side[0]
+    bend, most, out = off[s] / 2, max(L, key=lambda q: q[2]), []
+    if bend < most[2] - 0.6:
+        out.append(f'a bend of {bend:.0f} mm, and {most[0]} needs {most[2]:.0f}')
+    if m := re.fullmatch(r'chain (\d+) x (\d+), bend (\d+)', r['kind']):
+        ih, iw, turn = map(int, m.groups())
+        fits = [(oh, ow) for i, w, oh, ow, bends in CHAINS if (i, w) == (ih, iw) and turn in bends]
+        if not fits or abs(turn - bend) > 0.05 or (size[s], size[t]) != fits[0]:
+            out.append(f'its clamps do not have the size of a {r["kind"]}')
+        if sum(1.27 * q[1] ** 2 for q in L) > 0.6 * ih * iw or max(q[1] for q in L) > ih - 0.5:
+            out.append('the cables fill more than 60 % of the chain')
+    elif sum(q[1] ** 2 for q in L) > size[s] * size[t]:  # side by side, each in its own square
+        out.append('the bundle is thicker than its clamp')
+    return out
+
+
+def chains(cell, need, rows=None):
+    """The rows of inputs/cell_chains.csv for one cell with their cables. A cable belongs to the first row that names it."""
+    left = {g: list(L) for g, L in need.items()}
+    for r in cc.rows('inputs', 'cell_chains.csv') if rows is None else rows:
+        if r['cell'] == cell and r['group'] in left:
+            L = [q for q in left[r['group']] if re.fullmatch(r['leads'], q[0])]
+            left[r['group']] = [q for q in left[r['group']] if q not in L]
+            yield r, L
+
+
+def drawn(cell, eye, need, up, make, reach):
+    """The loops of inputs/cell_chains.csv: {group: [(cables, kind, place or the reason why it is not free)]}, and what is left for the search."""
+    out, left = collections.defaultdict(list), {g: list(L) for g, L in need.items()}
+    six = lambda t: np.array([float(v) for v in t.split()]).reshape(1, 2, 3)
+    for r, L in chains(cell, need):
+        g, h = r['group'], up[r['group']].on
+        left[g] = [q for q in left[g] if q not in L]
+        E, F, way = six(r['clamp_moving']), six(r['clamp_still']), up[g].way
+        k = int(np.argmax(np.abs(way)))
+        low, high = sorted(way[k] * v for v in reach[g])
+        if bad := claims(r, L, up[g]):
+            sys.exit(f'{cell} {g}, inputs/cell_chains.csv: {bad[0]}')
+        a = next(i for i in range(3) if i != k and abs(E[0, 0, i] - F[0, 0, i]) > 1)
+        rise, R = 1 if r['bend_at'] == 'high' else -1, abs(E[0, 0, a] - F[0, 0, a]) / 2
+        front = int(rise > 0)
+        c = max(abs(E[0, front, k] + s - F[0, front, k]) for s in (low, high)) / 2 + cables.TIGHT
+        far = np.eye(3)[k] * (high - low) + 2 * R + 60
+        near = np.minimum(E[0, 0], F[0, 0]) - far, np.maximum(E[0, 1], F[0, 1]) + far
+        under = [x for x in {b.group for b in eye.c.parts} | {g} if g in eye.over(x)]
+        shift, S = np.eye(3)[k], high - low
+        apart, mine = eye.see(h, under, near), eye.see(g, (), near, under)
+        n, why = max(1, math.ceil(S / 30)), ''
+        for i in range(n):
+            ends = low + S * i / n, low + S * (i + 1) / n
+            for q in legs(k, a, rise, E, F, c, R, [ends])[0]:
+                for B, off in ((apart, (0, 0)), (mine, ends[::-1])):
+                    x, y = q[0, 0] - shift * off[0], q[0, 1] - shift * off[1]
+                    if (hit := (np.minimum(B[:, 1], y) - np.maximum(B[:, 0], x) > 0.1).all(1)).any():
+                        why = f'the drawn place is not free, something stands at {B[hit][0].round(1).tolist()}'
+        every = legs(k, a, rise, E, F, c, R, [(low, high)])[0]
+        one, two, bend = (q[0] for q in every)
+        seen = np.stack([two, bend])
+        seen[:, 0] -= shift * high
+        seen[:, 1] -= shift * low
+        H, P = np.array(make[h]), np.array(make[g])
+        y = cables.strap(F[0], H, np.concatenate([eye.see(h, (), near), np.stack([one, bend])]), k, cables.POST if h == 'base' else MOST[1])  # fmt: skip
+        z = cables.strap(E[0], P, np.concatenate([eye.see(g, (), near), seen]), k, MOST[1])
+        why = why or ('' if y and z else 'no strap')
+        fixed = abs(F[0, front, k] - E[0, front, k] - (low + high) / 2)
+        long = round(S / 2 + fixed + math.pi * R + 2 * cables.TIGHT + 2 * cables.CLIP)
+        out[g].append((L, None, why) if why else (L, r['kind'], dict(moving=E[0], still=F[0], strap_moving=z, strap_still=y, rooms=np.stack([one, two, bend]), length=long, bend=R, shape=f'U {"xyz"[k]} {"xyz"[a]} {rise} {c:.1f} {R:.1f}')))  # fmt: skip
+    return out, left
+
+
 def played(cell, c):
     """The part of each way that a loop has to follow."""
     ends = places(cell, c)
@@ -745,8 +828,10 @@ def plan(cell, pool, first=None, eye=None, only=()):
     c, need, up, eye, make, reach = base(cell, eye, pool)
     stay, eye.loops = kept(cell, c, only) if only else ([], [])
     need = {g: L for g, L in need.items() if not only or g in only}
+    fixed, need = drawn(cell, eye, need, up, make, reach)
+    eye.loops += [(up[g].on, list(r['rooms'])) for g, L in fixed.items() for _, k, r in L if k]
     way = lambda g: 0 if up[g].turns else reach[g][1] - reach[g][0]
-    order = sorted(need, key=lambda g: (g not in first, -way(g), g))
+    order = sorted((g for g, L in need.items() if L), key=lambda g: (g not in first, -way(g), g))
     out, asked = [], {}
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, 'ways.pkl')
@@ -765,7 +850,9 @@ def plan(cell, pool, first=None, eye=None, only=()):
                 else:
                     done = hands.submit(searched, (g, list(eye.loops))).result()
                 eye.loops += [(a.on, list(r['rooms'])) for _, k, r in done if k]
-                out += lines(cell, a, done, reach[g], again)
+                out += lines(cell, a, fixed.pop(g, []) + done, reach[g], again)
+    for g, L in fixed.items():
+        out += lines(cell, up[g], L, reach[g])
     shut = sorted({r['group'] for r in out if r['state'].startswith('OPEN')})
     if set(shut) - set(first) and not only:  # another loop may stand in the only place of this one
         more = plan(cell, pool, (*first, *(g for g in shut if g not in first)), eye)
@@ -846,7 +933,7 @@ def pocketed(cell, c, reach, rows=None):
     return out
 
 
-def faults(cell, c, need, R, reach):
+def faults(cell, c, need, R, reach, drew=None):
     """What data/loops.csv does not say any more: cables without a loop, too sharp bends, ways that got longer."""
     out = []
     for g, L in need.items():
@@ -862,6 +949,14 @@ def faults(cell, c, need, R, reach):
             if float(r['low']) > reach[g][0] + 0.1 or float(r['high']) < reach[g][1] - 0.1:
                 out.append(f'{cell} {g}: {r["loop"]} follows {r["low"]} to {r["high"]}, the programs go from {reach[g][0]:.1f} to {reach[g][1]:.1f}')  # fmt: skip
     out += [f'{cell}: {r["loop"]} has no group with cables' for r in R if r['group'] not in need]
+    axis = {a.group: a for a in c.axes}
+    for r, L in chains(cell, need, drew):
+        out += [f'{cell} {r["group"]}, inputs/cell_chains.csv: {q}' for q in claims(r, L, axis[r['group']])]
+        if not any(
+            q['clamp_moving'] and np.allclose(*([float(v) for v in p['clamp_moving'].split()] for p in (q, r)))
+            for q in R
+        ):
+            out.append(f'{cell} {r["group"]}: data/loops.csv does not have the loop of inputs/cell_chains.csv')
     return out + pocketed(cell, c, reach)
 
 
@@ -885,6 +980,29 @@ def test(cell):
         'a group that carries nothing now': ({k: v for k, v in need.items() if k != g}, R, reach),
     }
     out = [f'{cell}: planted fault not found: {n}' for n, (a, b, d) in planted.items() if not faults(cell, c, a, b, d)]
+    axis = {a.group: a for a in c.axes}
+    for r, L in chains(cell, need):
+        E, F = ([float(v) for v in r[k].split()] for k in ('clamp_moving', 'clamp_still'))
+        k = int(np.argmax(np.abs(axis[r['group']].way)))
+        up = [i for i in range(3) if i != k and abs(E[i] - F[i]) > 1][0]
+        text = lambda P, i, by: ' '.join(f'{v + by * (j % 3 == i):g}' for j, v in enumerate(P))
+        wrong = {
+            'a loop that somebody drew and nobody saved': dict(clamp_moving=text(E, k, 1), clamp_still=text(F, k, 1)),
+            'clamps that do not stand over each other': dict(clamp_still=text(F, 3 - k - up, 5)),
+            'clamps that stand too near': dict(clamp_still=text(F, up, 0.5 * (E[up] - F[up]))),
+            'cables that nobody knows': dict(leads='planted'),
+        }
+        if r['kind'].startswith('chain'):
+            wrong['a chain of another size'] = dict(
+                kind='chain 25 x 38, bend 75' if ' 57,' in r['kind'] else 'chain 25 x 57, bend 75'
+            )
+        for n, q in wrong.items():
+            at = [p | q if p == r else p for p in cc.rows('inputs', 'cell_chains.csv')]
+            if not faults(cell, c, need, R, reach, at):
+                out.append(f'{cell}: planted fault not found: {n}')
+        thick = need | {r['group']: [(n, 3 * d, b) if (n, d, b) in L else (n, d, b) for n, d, b in need[r['group']]]}
+        if not faults(cell, c, thick, R, reach):
+            out.append(f'{cell}: planted fault not found: cables three times as thick')
     for r in [r for r in cc.rows('inputs', 'cell_coils.csv') if r['cell'] == cell]:
         wrong = {
             'a coil that is too short': dict(length_mm=float(r['length_mm']) * 0.8),

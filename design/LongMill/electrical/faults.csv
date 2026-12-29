@@ -22,10 +22,6 @@ LongMill Stop button 2 contact 11-12 always closed,no,,when this part is used ne
 LongMill Stop button 2 contact 11-12 always open,no,,at the next start
 LongMill Stop button 2 contact 21-22 always closed,no,,when this part is used next
 LongMill Stop button 2 contact 21-22 always open,no,,at the next start
-Hatch lock contact door 1-door 2 always closed,no,,when this part is used next
-Hatch lock contact door 1-door 2 always open,no,,at the next start
-Hatch lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
-Hatch lock contact bolt 1-bolt 2 always open,no,,at the next start
 Door 1 lock contact door 1-door 2 always closed,no,,when this part is used next
 Door 1 lock contact door 1-door 2 always open,no,,at the next start
 Door 1 lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
@@ -34,6 +30,10 @@ Door 2 lock contact door 1-door 2 always closed,no,,when this part is used next
 Door 2 lock contact door 1-door 2 always open,no,,at the next start
 Door 2 lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
 Door 2 lock contact bolt 1-bolt 2 always open,no,,at the next start
+Hatch lock contact door 1-door 2 always closed,no,,when this part is used next
+Hatch lock contact door 1-door 2 always open,no,,at the next start
+Hatch lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
+Hatch lock contact bolt 1-bolt 2 always open,no,,at the next start
 Seen button contact 13-14 always closed,no,,when this part is used next
 Seen button contact 13-14 always open,no,,when this part is used next
 Open button contact 11-12 always closed,no,the cell does not stop; the hatch stays locked,when this part is used next
@@ -84,82 +84,82 @@ Reset button contact 13-14 always open,no,,at the next start
 "wire 37 broken, XA:5 to LongMill Stop button 2:21",no,,at the next start
 "wire 38 broken, LongMill Stop button 2:22 to XA:6",no,,at the next start
 "wire 39 broken, XA:6 to A10:18",no,,at the next start
-"wire 276 broken, A10:15 to XA:7",no,,at the next start
-"wire 277 broken, XA:7 to Hatch lock:door 1",no,,at the next start
-"wire 278 broken, Hatch lock:door 2 to XA:8",no,,at the next start
-"wire 279 broken, XA:8 to A10:19",no,,at the next start
-"wire 280 broken, A10:16 to XA:9",no,,at the next start
-"wire 281 broken, XA:9 to Hatch lock:bolt 1",no,,at the next start
-"wire 282 broken, Hatch lock:bolt 2 to XA:10",no,,at the next start
-"wire 283 broken, XA:10 to A10:20",no,,at the next start
-"wire 284 broken, A10:13 to XA:11",no,,at the next start
-"wire 285 broken, XA:11 to Door 1 lock:door 1",no,,at the next start
-"wire 286 broken, Door 1 lock:door 2 to XA:12",no,,at the next start
-"wire 287 broken, XA:12 to A10:21",no,,at the next start
-"wire 288 broken, A10:14 to XA:13",no,,at the next start
-"wire 289 broken, XA:13 to Door 1 lock:bolt 1",no,,at the next start
-"wire 290 broken, Door 1 lock:bolt 2 to XA:14",no,,at the next start
-"wire 291 broken, XA:14 to A10:22",no,,at the next start
-"wire 292 broken, A10:15 to XA:15",no,,at the next start
-"wire 293 broken, XA:15 to Door 2 lock:door 1",no,,at the next start
-"wire 294 broken, Door 2 lock:door 2 to XA:16",no,,at the next start
-"wire 295 broken, XA:16 to A10:23",no,,at the next start
-"wire 296 broken, A10:16 to XA:17",no,,at the next start
-"wire 297 broken, XA:17 to Door 2 lock:bolt 1",no,,at the next start
-"wire 298 broken, Door 2 lock:bolt 2 to XA:18",no,,at the next start
-"wire 299 broken, XA:18 to A10:24",no,,at the next start
-"wire 300 broken, X24B:+ to XA:19",no,,when this part is used next
-"wire 301 broken, XA:19 to Seen button:13",no,,when this part is used next
-"wire 302 broken, Seen button:14 to XA:20",no,,when this part is used next
-"wire 303 broken, XA:20 to A11:7",no,,when this part is used next
-"wire 304 broken, X24B:+ to XA:21",no,,at the next start
-"wire 305 broken, XA:21 to Open button:11",no,,at the next start
-"wire 306 broken, Open button:12 to XA:22",no,,at the next start
-"wire 307 broken, XA:22 to Open button 2:11",no,,at the next start
-"wire 308 broken, Open button 2:12 to XA:23",no,,at the next start
-"wire 309 broken, XA:23 to Open button 3:11",no,,at the next start
-"wire 310 broken, Open button 3:12 to XA:24",no,,at the next start
-"wire 311 broken, XA:24 to A11:6",no,,at the next start
-"wire 312 broken, A10:5 to K81:A1",no,,at the next start
-"wire 313 broken, K81:A2 to X0C:0",no,,at the next start
-"wire 314 broken, A10:6 to K82:A1",no,,at the next start
-"wire 315 broken, K82:A2 to X0C:0",no,,at the next start
-"wire 316 broken, X24B:+ to K81:21",no,the hatch stays locked,at the next start
-"wire 317 broken, K81:22 to K82:21",no,the hatch stays locked,at the next start
-"wire 318 broken, K82:22 to A10:7",no,the hatch stays locked,at the next start
-"wire 319 broken, A10:9 to K83:A1",no,the hatch stays locked,when this part is used next
-"wire 320 broken, K83:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 321 broken, A10:10 to K84:A1",no,the hatch stays locked,when this part is used next
-"wire 322 broken, K84:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 323 broken, X24B:+ to K83:11",no,the hatch stays locked,at the next start
-"wire 324 broken, K83:12 to K84:11",no,the hatch stays locked,at the next start
-"wire 325 broken, K84:12 to A10:11",no,the hatch stays locked,when this part is used next
-"wire 326 broken, K82:22 to K83:21",no,the hatch stays locked,when this part is used next
-"wire 327 broken, K83:24 to K84:21",no,the hatch stays locked,when this part is used next
-"wire 328 broken, K84:24 to XA:25",no,the hatch stays locked,when this part is used next
-"wire 329 broken, XA:25 to Open button:13",no,the hatch stays locked,when this part is used next
-"wire 330 broken, Open button:14 to XA:26",no,the hatch stays locked,when this part is used next
-"wire 331 broken, XA:26 to Door 1 lock:E1",no,the hatch stays locked,when this part is used next
-"wire 332 broken, Door 1 lock:E2 to XA:27",no,the hatch stays locked,when this part is used next
-"wire 333 broken, XA:27 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 334 broken, XA:25 to XA:28",no,the hatch stays locked,when this part is used next
-"wire 335 broken, XA:28 to Open button 2:13",no,the hatch stays locked,when this part is used next
-"wire 336 broken, Open button 2:14 to XA:29",no,the hatch stays locked,when this part is used next
-"wire 337 broken, XA:29 to Door 2 lock:E1",no,the hatch stays locked,when this part is used next
-"wire 338 broken, Door 2 lock:E2 to XA:30",no,the hatch stays locked,when this part is used next
-"wire 339 broken, XA:30 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 340 broken, XA:28 to XA:31",no,the hatch stays locked,when this part is used next
-"wire 341 broken, XA:31 to Open button 3:13",no,the hatch stays locked,when this part is used next
-"wire 342 broken, Open button 3:14 to XA:32",no,the hatch stays locked,when this part is used next
-"wire 343 broken, XA:32 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
-"wire 344 broken, Hatch lock:E2 to XA:33",no,the hatch stays locked,when this part is used next
-"wire 345 broken, XA:33 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 346 broken, A10:12 to K85:A1",no,,only by the yearly test of every contact
-"wire 347 broken, K85:A2 to X0C:0",no,,only by the yearly test of every contact
-"wire 348 broken, K84:12 to XA:34",no,,at the next start
-"wire 349 broken, XA:34 to Reset button:13",no,,at the next start
-"wire 350 broken, Reset button:14 to XA:35",no,,at the next start
-"wire 351 broken, XA:35 to A11:5",no,,at the next start
+"wire 274 broken, A10:15 to XA:7",no,,at the next start
+"wire 275 broken, XA:7 to Door 1 lock:door 1",no,,at the next start
+"wire 276 broken, Door 1 lock:door 2 to XA:8",no,,at the next start
+"wire 277 broken, XA:8 to A10:19",no,,at the next start
+"wire 278 broken, A10:16 to XA:9",no,,at the next start
+"wire 279 broken, XA:9 to Door 1 lock:bolt 1",no,,at the next start
+"wire 280 broken, Door 1 lock:bolt 2 to XA:10",no,,at the next start
+"wire 281 broken, XA:10 to A10:20",no,,at the next start
+"wire 282 broken, A10:13 to XA:11",no,,at the next start
+"wire 283 broken, XA:11 to Door 2 lock:door 1",no,,at the next start
+"wire 284 broken, Door 2 lock:door 2 to XA:12",no,,at the next start
+"wire 285 broken, XA:12 to A10:21",no,,at the next start
+"wire 286 broken, A10:14 to XA:13",no,,at the next start
+"wire 287 broken, XA:13 to Door 2 lock:bolt 1",no,,at the next start
+"wire 288 broken, Door 2 lock:bolt 2 to XA:14",no,,at the next start
+"wire 289 broken, XA:14 to A10:22",no,,at the next start
+"wire 290 broken, A10:15 to XA:15",no,,at the next start
+"wire 291 broken, XA:15 to Hatch lock:door 1",no,,at the next start
+"wire 292 broken, Hatch lock:door 2 to XA:16",no,,at the next start
+"wire 293 broken, XA:16 to A10:23",no,,at the next start
+"wire 294 broken, A10:16 to XA:17",no,,at the next start
+"wire 295 broken, XA:17 to Hatch lock:bolt 1",no,,at the next start
+"wire 296 broken, Hatch lock:bolt 2 to XA:18",no,,at the next start
+"wire 297 broken, XA:18 to A10:24",no,,at the next start
+"wire 298 broken, X24B:+ to XA:19",no,,when this part is used next
+"wire 299 broken, XA:19 to Seen button:13",no,,when this part is used next
+"wire 300 broken, Seen button:14 to XA:20",no,,when this part is used next
+"wire 301 broken, XA:20 to A11:7",no,,when this part is used next
+"wire 302 broken, X24B:+ to XA:21",no,,at the next start
+"wire 303 broken, XA:21 to Open button:11",no,,at the next start
+"wire 304 broken, Open button:12 to XA:22",no,,at the next start
+"wire 305 broken, XA:22 to Open button 2:11",no,,at the next start
+"wire 306 broken, Open button 2:12 to XA:23",no,,at the next start
+"wire 307 broken, XA:23 to Open button 3:11",no,,at the next start
+"wire 308 broken, Open button 3:12 to XA:24",no,,at the next start
+"wire 309 broken, XA:24 to A11:6",no,,at the next start
+"wire 310 broken, A10:5 to K81:A1",no,,at the next start
+"wire 311 broken, K81:A2 to X0C:0",no,,at the next start
+"wire 312 broken, A10:6 to K82:A1",no,,at the next start
+"wire 313 broken, K82:A2 to X0C:0",no,,at the next start
+"wire 314 broken, X24B:+ to K81:21",no,the hatch stays locked,at the next start
+"wire 315 broken, K81:22 to K82:21",no,the hatch stays locked,at the next start
+"wire 316 broken, K82:22 to A10:7",no,the hatch stays locked,at the next start
+"wire 317 broken, A10:9 to K83:A1",no,the hatch stays locked,when this part is used next
+"wire 318 broken, K83:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 319 broken, A10:10 to K84:A1",no,the hatch stays locked,when this part is used next
+"wire 320 broken, K84:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 321 broken, X24B:+ to K83:11",no,the hatch stays locked,at the next start
+"wire 322 broken, K83:12 to K84:11",no,the hatch stays locked,at the next start
+"wire 323 broken, K84:12 to A10:11",no,the hatch stays locked,when this part is used next
+"wire 324 broken, K82:22 to K83:21",no,the hatch stays locked,when this part is used next
+"wire 325 broken, K83:24 to K84:21",no,the hatch stays locked,when this part is used next
+"wire 326 broken, K84:24 to XA:25",no,the hatch stays locked,when this part is used next
+"wire 327 broken, XA:25 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 328 broken, Open button:14 to XA:26",no,the hatch stays locked,when this part is used next
+"wire 329 broken, XA:26 to Door 1 lock:E1",no,the hatch stays locked,when this part is used next
+"wire 330 broken, Door 1 lock:E2 to XA:27",no,the hatch stays locked,when this part is used next
+"wire 331 broken, XA:27 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 332 broken, XA:25 to XA:28",no,the hatch stays locked,when this part is used next
+"wire 333 broken, XA:28 to Open button 2:13",no,the hatch stays locked,when this part is used next
+"wire 334 broken, Open button 2:14 to XA:29",no,the hatch stays locked,when this part is used next
+"wire 335 broken, XA:29 to Door 2 lock:E1",no,the hatch stays locked,when this part is used next
+"wire 336 broken, Door 2 lock:E2 to XA:30",no,the hatch stays locked,when this part is used next
+"wire 337 broken, XA:30 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 338 broken, XA:28 to XA:31",no,the hatch stays locked,when this part is used next
+"wire 339 broken, XA:31 to Open button 3:13",no,the hatch stays locked,when this part is used next
+"wire 340 broken, Open button 3:14 to XA:32",no,the hatch stays locked,when this part is used next
+"wire 341 broken, XA:32 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 342 broken, Hatch lock:E2 to XA:33",no,the hatch stays locked,when this part is used next
+"wire 343 broken, XA:33 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 344 broken, A10:12 to K85:A1",no,,only by the yearly test of every contact
+"wire 345 broken, K85:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 346 broken, K84:12 to XA:34",no,,at the next start
+"wire 347 broken, XA:34 to Reset button:13",no,,at the next start
+"wire 348 broken, Reset button:14 to XA:35",no,,at the next start
+"wire 349 broken, XA:35 to A11:5",no,,at the next start
 LongMill Stop button:11 touches X24B:+ (24 V),no,,at the next start
 LongMill Stop button:12 touches X24B:+ (24 V),no,,at the next start
 LongMill Stop button 2:11 touches X24B:+ (24 V),no,,at the next start
@@ -168,10 +168,6 @@ LongMill Stop button:21 touches X24B:+ (24 V),no,,at the next start
 LongMill Stop button:22 touches X24B:+ (24 V),no,,at the next start
 LongMill Stop button 2:21 touches X24B:+ (24 V),no,,at the next start
 LongMill Stop button 2:22 touches X24B:+ (24 V),no,,at the next start
-Hatch lock:door 1 touches X24B:+ (24 V),no,,at the next start
-Hatch lock:door 2 touches X24B:+ (24 V),no,,at the next start
-Hatch lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
-Hatch lock:bolt 2 touches X24B:+ (24 V),no,,at the next start
 Door 1 lock:door 1 touches X24B:+ (24 V),no,,at the next start
 Door 1 lock:door 2 touches X24B:+ (24 V),no,,at the next start
 Door 1 lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
@@ -180,6 +176,10 @@ Door 2 lock:door 1 touches X24B:+ (24 V),no,,at the next start
 Door 2 lock:door 2 touches X24B:+ (24 V),no,,at the next start
 Door 2 lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
 Door 2 lock:bolt 2 touches X24B:+ (24 V),no,,at the next start
+Hatch lock:door 1 touches X24B:+ (24 V),no,,at the next start
+Hatch lock:door 2 touches X24B:+ (24 V),no,,at the next start
+Hatch lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
+Hatch lock:bolt 2 touches X24B:+ (24 V),no,,at the next start
 Seen button:13 touches X24B:+ (24 V),no,,only by the yearly test of every contact
 Seen button:14 touches X24B:+ (24 V),no,,when this part is used next
 Open button:11 touches X24B:+ (24 V),no,,only by the yearly test of every contact

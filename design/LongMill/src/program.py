@@ -303,10 +303,10 @@ def main():
         for q, z in (('pallet', TABLE + 20), ('work', TABLE + 50)):
             p.stand(f'{q} {i + 1}', x, y, z)
     p.do('bridge to the back', 'load', p.z(ZUP) | p.x(0) | p.y(YS + m.AHEAD))
-    p.do('door 1 opens', 'load', {'Door 1': 1660})
+    p.do('door 1 opens', 'load', {'Door 1': m.OPEN})
     p.do('door 1 closes', 'load', {'Door 1': 0})
     p.do('bridge to the front', 'load', p.y(YS + m.BACK + 2))
-    p.do('door 2 opens', 'load', {'Door 2': -1660})
+    p.do('door 2 opens', 'load', {'Door 2': -m.OPEN})
     p.do('door 2 closes', 'load', {'Door 2': 0})
     rows += p.rows
     write('data/moves.csv', rows)

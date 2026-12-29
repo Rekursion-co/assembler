@@ -44,7 +44,9 @@ S = {r['name']: float(r['value']) for r in table(HOME / 'inputs/bed.csv')}
 P = {r['name']: float(r['value']) for r in table(MILL / 'inputs/process.csv')}
 P |= {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 E_MOD = {'steel': 210000.0, 'soft': 69000.0}  # N/mm2
-LOW = S['block_high'] + S['clear'] - S['board']  # no tool may come lower beside a block, over the underside of the blank
+LOW = (
+    S['block_high'] + S['clear'] - S['board']
+)  # no tool may come lower beside a block, over the underside of the blank
 
 
 # --- where the tools are
@@ -90,7 +92,9 @@ def stretches(r, more):
     out = []
     if r['kind'] == 'outline':
         file = PROGRAMS / 'LongMill/proof' / r['program'].split('/')[-1]
-        low = flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size) if file.exists() else [8.0, 8.0]
+        low = (
+            flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size) if file.exists() else [8.0, 8.0]
+        )
         if low[1 - along] + more < LOW:
             out += [(k, 'below', 0.0, size[along]) for k in (0, 1)]
         return out + [(k, 'top', 0.0, size[along]) for k in (0, 1)]
@@ -140,11 +144,17 @@ def read_programs(design):
             unread.append(r['program'])
         elif outline:
             file = design / 'LongMill/proof' / r['program'].split('/')[-1]
-            low = flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size) if file.exists() else [8.0, 8.0]
+            low = (
+                flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size)
+                if file.exists()
+                else [8.0, 8.0]
+            )
         elif not r['program'].endswith('.holes'):
             low = flanks.of_holes((design / r['program']).read_text(encoding='ascii', errors='replace'), size) or low
         w = size[0] >= size[1]
-        text = lambda side, kind: ' '.join(f'{a:g}:{b:g}' for k, n, a, b in joined(q or []) if (k, n) == (side, kind))  # noqa: E731, B023
+        text = lambda side, kind: ' '.join(
+            f'{a:g}:{b:g}' for k, n, a, b in joined(q or []) if (k, n) == (side, kind)
+        )  # noqa: E731, B023
         rows.append(dict(program=r['program'], thicker=more, long=f'{math.floor(min(FAR, low[w] + more) * 10) / 10:g}', short=f'{math.floor(min(FAR, low[not w] + more) * 10) / 10:g}',
                          read=int(q is not None), below_left=text(0, 'below'), below_right=text(1, 'below'), top_left=text(0, 'top'), top_right=text(1, 'top')))  # fmt: skip
     with open(HOME / 'data/near_sides.csv', 'w', encoding='utf8', newline='') as f:

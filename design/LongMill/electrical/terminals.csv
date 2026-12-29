@@ -28,16 +28,13 @@ PE,10,cabinet,earth bar in the cabinet of the cell,359,earth
 PE,11,cabinet,earth bar in the cabinet of the cell,360,earth
 PE,12,cabinet,earth bar in the cabinet of the cell,361,earth
 PE,13,cabinet,earth bar in the cabinet of the cell,362,earth
-PE,14,cabinet,earth bar in the cabinet of the cell,363,earth
-PE,15,cabinet,earth bar in the cabinet of the cell,364,earth
-PE,16,cabinet,earth bar in the cabinet of the cell,365,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,366,earth of the cell
+PE,main,cabinet,earth bar in the cabinet of the cell,363,earth of the cell
 PEC,1,long mill cabinet,earth bar in the long mill cabinet,13,earth
 PEC,2,long mill cabinet,earth bar in the long mill cabinet,18,earth
 PEC,G3,long mill cabinet,earth bar in the long mill cabinet,23,mains of G3
 PEC,G4,long mill cabinet,earth bar in the long mill cabinet,28,mains of G4
 PEC,G5,long mill cabinet,earth bar in the long mill cabinet,33,mains of G5
-PEC,main 8,long mill cabinet,earth bar in the long mill cabinet,366,earth of the cell
+PEC,main 8,long mill cabinet,earth bar in the long mill cabinet,363,earth of the cell
 X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,52 67,zero of G2
 X0,3,cabinet,zero of 24 V,70 72,brake of Z motor
@@ -68,18 +65,18 @@ X1,16,cabinet,signals from the field,261 262,1 when the tray for aluminium lies 
 X1,17,cabinet,signals from the field,264 265,1 when the tray for steel lies in place 3
 X1,18,cabinet,signals from the field,267 268,1 when the tray for aluminium lies in place 4
 X1,19,cabinet,signals from the field,270 271,1 when the tray for steel lies in place 4
-XA,7,long mill cabinet,strip of the safety circuit,276 277,"Hatch lock, channel 1"
-XA,8,long mill cabinet,strip of the safety circuit,278 279,"Hatch lock, channel 1"
-XA,9,long mill cabinet,strip of the safety circuit,280 281,"Hatch lock, channel 2"
-XA,10,long mill cabinet,strip of the safety circuit,282 283,"Hatch lock, channel 2"
-XA,11,long mill cabinet,strip of the safety circuit,284 285,"Door 1 lock, channel 1"
-XA,12,long mill cabinet,strip of the safety circuit,286 287,"Door 1 lock, channel 1"
-XA,13,long mill cabinet,strip of the safety circuit,288 289,"Door 1 lock, channel 2"
-XA,14,long mill cabinet,strip of the safety circuit,290 291,"Door 1 lock, channel 2"
-XA,15,long mill cabinet,strip of the safety circuit,292 293,"Door 2 lock, channel 1"
-XA,16,long mill cabinet,strip of the safety circuit,294 295,"Door 2 lock, channel 1"
-XA,17,long mill cabinet,strip of the safety circuit,296 297,"Door 2 lock, channel 2"
-XA,18,long mill cabinet,strip of the safety circuit,298 299,"Door 2 lock, channel 2"
+XA,7,long mill cabinet,strip of the safety circuit,276 277,"Door 1 lock, channel 1"
+XA,8,long mill cabinet,strip of the safety circuit,278 279,"Door 1 lock, channel 1"
+XA,9,long mill cabinet,strip of the safety circuit,280 281,"Door 1 lock, channel 2"
+XA,10,long mill cabinet,strip of the safety circuit,282 283,"Door 1 lock, channel 2"
+XA,11,long mill cabinet,strip of the safety circuit,284 285,"Door 2 lock, channel 1"
+XA,12,long mill cabinet,strip of the safety circuit,286 287,"Door 2 lock, channel 1"
+XA,13,long mill cabinet,strip of the safety circuit,288 289,"Door 2 lock, channel 2"
+XA,14,long mill cabinet,strip of the safety circuit,290 291,"Door 2 lock, channel 2"
+XA,15,long mill cabinet,strip of the safety circuit,292 293,"Hatch lock, channel 1"
+XA,16,long mill cabinet,strip of the safety circuit,294 295,"Hatch lock, channel 1"
+XA,17,long mill cabinet,strip of the safety circuit,296 297,"Hatch lock, channel 2"
+XA,18,long mill cabinet,strip of the safety circuit,298 299,"Hatch lock, channel 2"
 XA,19,long mill cabinet,strip of the safety circuit,300 301,nobody reaches in at the hatch
 XA,20,long mill cabinet,strip of the safety circuit,302 303,nobody reaches in at the hatch
 XA,21,long mill cabinet,strip of the safety circuit,304 305,open button not pressed

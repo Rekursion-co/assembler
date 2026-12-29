@@ -238,7 +238,7 @@ def draw(doc, n, p, F, sheets):
                 for d in filter(None, (s.dia, s.head)):
                     sh.draw_circle(at(a[i], a[j]), d / 2 * k)
         sh.finish(width=0.25, color=BLUE)
-        a = s.at[-1 - 2 * m] - p.org  # not all at the same piece, and away from the name of the view
+        a = s.at[max(-1 - 2 * m, -len(s.at))] - p.org  # not all at the same piece, and away from the name of the view
         c = at(a[i] + (s.size[i] / 2 if s.box else 0), a[j] + (s.size[j] if s.box else (s.head or s.dia) / 2))
         sh.draw_line(c, c + (6, -10))
         sh.finish(width=0.35, color=RED)

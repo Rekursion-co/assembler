@@ -43,7 +43,9 @@ P |= {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 KG = dict(steel=7.85e-6, soft=2.75e-6)
 S = bed.S
-cell = bed.load('mill_plan', MILL / 'src/plan.py')  # the planner of the pallets, with the programs and cutters of this mill
+cell = bed.load(
+    'mill_plan', MILL / 'src/plan.py'
+)  # the planner of the pallets, with the programs and cutters of this mill
 cell.FLANKS = {k: dict(r, long=r['long'] if r['read'] == '1' else '', short=r['short'] if r['read'] == '1' else '') for k, r in bed.NEAR.items()}  # fmt: skip
 cell.TALL_ROOM = cell.LOW = 1e9  # no store and no arm here
 cell.P['clamp_N'] = P['clamp_N']
@@ -77,7 +79,9 @@ def pallets(small):
         for row in p['rows']:
             for q in row['sides']:
                 long, deep = next(w[:2] for w in q['ways'] if w[3] == q['marks'])
-                sides.append(q | dict(a=deep, b=long, at=(row['v'], q['u'])))  # the long side of the pallet lies along the bed
+                sides.append(
+                    q | dict(a=deep, b=long, at=(row['v'], q['u']))
+                )  # the long side of the pallet lies along the bed
         out.append(dict(program=f'pallet {i}', metal=p['metal'], stands='bed', held='clamps', a=cell.B['wide'], b=cell.B['long'], high=25 + max(q['high'] for q in sides), room=P['width'], along=P['length_holes'],
                         cut=p['cutters'], heads=set(), kg=p['kg'], how=('block', 2), near=dict(below=[[], []], top=[[], []]), first=S['first'], gap=P['gap'], sides=sides, rows=p['rows'], no=i))  # fmt: skip
     return out
@@ -87,7 +91,7 @@ def pack(sides):
     """[{metal, stands, sides with their places, cutters}], the longest first. A shelf holds blanks beside each other."""
     loads = []
     for s in sorted(sides, key=lambda s: (s['stands'], s['held'], -s['b'], -s['a'], s['program'])):
-        best = None
+        best, side = None, P['vice_in'] if s['held'] == 'vice' else 0.0
         for q in loads if s['stands'] != 'pit' else ():
             if (q['metal'], q['stands'], q['held']) != (s['metal'], s['stands'], s['held']):
                 continue
@@ -107,7 +111,7 @@ def pack(sides):
                     break
             else:
                 if q['deep'] + s['gap'] <= s['along'] and (at := place(s, q['deep'] + s['gap'], s['along'])):
-                    best = (new, q, None, 0.0, at)
+                    best = (new, q, None, side, at)
             if best and best[1] is q and s['stands'] == 'end' and len(q['under'] | set(best[4][1])) > S['riser_strips']:
                 best = None  # no second strips left
             if best and best[0] == 0:
@@ -115,7 +119,7 @@ def pack(sides):
         if best is None:
             q = dict(metal=s['metal'], stands=s['stands'], held=s['held'], cutters=set(), rows=[], deep=-s['gap'], vices=0, pallets=0, kg=0.0, sides=[], under=set())  # fmt: skip
             loads.append(q)
-            best = (0, q, None, 0.0, place(s, 0.0, s['along']))
+            best = (0, q, None, side, place(s, 0.0, s['along']))
         _, q, row, x, (y, on) = best
         if row is None:
             row = dict(y=max(0.0, q['deep'] + s['gap']), deep=0.0)
@@ -130,6 +134,26 @@ def pack(sides):
         q['pallets'] += 'no' in s
         q['sides'].append(s | dict(at=(x, y), strips=on))
     return loads
+
+
+def off_the_screws(load):
+    """Second strips have no thread at the places of their own screws. If a block needs one of them, all blanks on these strips move by one groove, or by more."""
+    lost = {k * S['strip_long'] + S[n] for k in (0, 1) for n in ('riser_in', 'riser_out')}
+    back = S['raster'] * 1.5  # from the stop of a block to its two screws
+    groups = []
+    for s in load['sides'] if load['stands'] == 'end' else ():
+        near = [g for g in groups if any(set(q['strips']) & set(s['strips']) for q in g)]
+        groups = [g for g in groups if g not in near] + [[q for g in near for q in g] + [s]]
+    for g in groups:
+        for move in (S['raster'] * k for k in range(6)):
+            stops = {40 + move + s['at'][0] + v for s in g for v in (0.0, bed.beside('block', s['a']))}
+            fits = all(s['at'][0] + move + s['a'] <= s['room'] for s in g)
+            if fits and not any(abs(v - back - w) < 0.1 for v in stops for w in lost):
+                break
+        else:
+            sys.exit(f'no place for the clamps on second strips: {g[0]["program"]}')
+        for s in g:
+            s['at'] = (s['at'][0] + move, s['at'][1])
 
 
 def place(s, start, last):
@@ -159,7 +183,9 @@ def held(r):
     # a small or slim piece that only gets holes: a vice, on a spacer, so that every tool stays over the jaws
     grip = min(P['vice_mm'], z - 1, min(float(near['long']), float(near['short'])) - S['clear'])
     if max(x, y) <= P['vice_long'] and min(x, y) <= 125 and r['kind'] == 'holes' and grip >= P['vice_least']:
-        foot = P['vice_floor'] if z > P['vice_high'] - P['vice_floor'] else P['vice_high']  # a high one stands on the floor of the vice
+        foot = (
+            P['vice_floor'] if z > P['vice_high'] - P['vice_floor'] else P['vice_high']
+        )  # a high one stands on the floor of the vice
         if foot + z + max(OUT[q.split(':')[0]] for q in r['cutters'].split()) <= P['tall'] + 25:
             slim = ('vice', 0)
     if min(x, y) > (P['width'] if r['kind'] == 'outline' else P['width_holes']):
@@ -257,6 +283,8 @@ def main():
             jig[key] += sum(int(r['hand'].split(' ')[0]) for r in rows if r['why'] and r['hand'][:1].isdigit())
     on = pallets(small)
     loads = sorted(pack(good + on), key=lambda q: (q['stands'], q['held'], q['metal']))
+    for q in loads:
+        off_the_screws(q)
     rows, clamps, each = [], [], collections.defaultdict(lambda: [0.0, 0.0, 0, 0])
     for i, q in enumerate(loads, 1):
         blanks, still = [], 60 * P['bed_min']  # the machine stands still
@@ -264,9 +292,14 @@ def main():
             if s['stands'] != 'pit':  # a vice has its own jaws and stands on no strip
                 clamps.append(dict(load=i, what=s['program'], held='vice' if s['held'] == 'vice' else s['how'][0], x=f'{s["at"][0]:g}', y=f'{s["at"][1]:g}', wide=round(s['a'], 2), long=round(s['b'], 2), high=round(s['high'], 2),
                                    strips=' '.join(f'{c:g}' for c in s['strips'] if s['held'] != 'vice'), loose=0 if s['held'] == 'vice' else loose(s)))  # fmt: skip
-            if 'no' in s:  # clamped beside the machine while it still cuts the load before. Only the pallets are changed
+            if (
+                'no' in s
+            ):  # clamped beside the machine while it still cuts the load before. Only the pallets are changed
                 still += P['pallet_s']
-                blanks += [t | dict(at=(s['at'][0] + t['at'][0], s['at'][1] + t['at'][1]), by=60 * P['turn_min']) for t in s['sides']]
+                blanks += [
+                    t | dict(at=(s['at'][0] + t['at'][0], s['at'][1] + t['at'][1]), by=60 * P['turn_min'])
+                    for t in s['sides']
+                ]
             else:
                 by = 60 * (P['heavy_min'] if s['kg'] > 20 else P['turn_min']) + 60 * P['clamp_min'] * len(s['strips'])
                 if s['stands'] == 'end' and s['b'] > s['along']:  # too long for both ends at once: turned end for end
