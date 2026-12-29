@@ -147,6 +147,8 @@ def forces(v=V):
     say(
         'a lip springs out by', high[1], 'mm', 1.5, 'at most'
     )  # then its arm would meet the clip beside it or lose its shape
+    more = high[2] * v['notch'] * (high[1] + v['hang']) / high[1]  # once, and then a person looks at the clip
+    say('stress when a drive hangs and the unit stops', more, 'N/mm2', v['yield_stress'], 'at most')
     turn, start = math.radians(float(disc['speed'])), math.radians(float(disc['accel']))
     m, r = v['holder_kg'], RING / 1000
     pull = m * (turn**2 * r + v['stop_ms2'])
@@ -203,6 +205,7 @@ def test():
         ('the material that leads off charge, half as stiff', dict(E_low=1200.0), 'the weakest clip holds'),
         ('seats of the screws 1 mm further in', dict(head_seat=16.0), 'air between a screw'),
         ('shoulders 1 mm further back', dict(back=-15.4), 'air between a shoulder'),
+        ('a disc that may lag by 1.5 degrees, 3.6 mm at the clip', dict(hang=3.6), 'when a drive hangs'),
         ('a tool of 1 kg', dict(holder_kg=1.0), 'the weakest clip holds'),
     ]
     for what, change, want in plan:
