@@ -69,7 +69,7 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 ## Before anybody builds it
 
-- **It can hurt people.** A person stands at an open door 1.7 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is not designed ([F153](../../planning/findings.csv)).
+- **It can hurt people.** A person stands at an open door 1.7 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is drawn and simulated, but nobody has signed it, and nobody has calculated whether the housing stops a broken cutter ([F153](../../planning/findings.csv)).
 - **It can burn.** It cuts aluminium and steel dry on the same bed. Clean between the metals (F154).
 - Drawings, wiring, a control program and the drilling programs are missing (F155).
 - Nobody has tested what happens when one of the two motors of the bridge stops (F156), or how exact a bar is after it has been turned (F157).

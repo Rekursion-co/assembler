@@ -1703,6 +1703,12 @@ fn lathe() -> Vec<Fault> {
     plant("screws of the linear unit 6 mm shorter", screws, every(more("long", -6.0)), "linear.screws");
     plant("nobody screws the end block on", screws, keep(|r| !r["parts"].contains("End block")), "linear.loose");
     plant(
+        "nobody screws on the end block of the X screw of the mill cell",
+        "Mill/data/screws.csv",
+        keep(|r| !r["parts"].contains("X end block")),
+        "millcell.loose",
+    );
+    plant(
         "a carriage that runs into the end block",
         "Linear/data/moves.csv",
         to("Travel=210", "Travel=260"),
