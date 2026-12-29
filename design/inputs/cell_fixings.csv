@@ -55,31 +55,31 @@ Lathe,Housing back,Tray,holes,rivet,6,,,,,,
 Lathe,Housing back,Housing left,holes,rivet,4,,,,,,
 Lathe,Housing back,Housing right,holes,rivet,4,,,,,,
 Mill,Leg *,Bed,none,glue,,,,,,,
-Mill,Spindle nut,Spindle,none,thread,,,,,,,
-Mill,Cylinder lid,Spindle,none,thread,,,,,,,
-Mill,Spindle connections,Spindle,none,clip,,,,,,,
+*Mill,Spindle nut,Spindle,none,thread,,,,,,,
+*Mill,Cylinder lid,Spindle,none,thread,,,,,,,
+*Mill,Spindle connections,Spindle,none,clip,,,,,,,
 Mill,Clamp cam*,Clamp shaft*,none,pin,,,,,,,
 Mill,Clamp bar*,Clamp pin*,none,pin,,,,,,,
 Mill,Clamp worm wheel*,Clamp shaft*,none,key,,,,,,,
 Mill,Arm worm wheel,Arm shaft,none,key,,,,,,,
 Mill,Arm,Arm shaft,none,key,,,,,,,
-Mill,Disc hub,Disc gearbox,none,fit,,,,,,,
-Mill,Hub set screw*,Disc hub,none,thread,,,,,,,
-Mill,Suction lid,Suction case,none,snap,,,,,,,
-Mill,Suction wheel,Suction motor,none,glue,,,,,,,
-Mill,Water pump,Water tank,marked,insert,2,M4,,,,,"no hum in the tank with the pump running, no drop under it after an hour"
-Mill,Oil mist unit,Supply tray,marked,thread,2,M4,,,,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",stands upright within 2 mm over its height
-Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws end 1 mm above it,the ball valve turns its full quarter without touching anything
-Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
-Mill,Suction drive,Suction motor plate,marked,thread,4,M3,,,,,a film of paste all over the plate of the drive when it is taken off once
+*Mill,Disc hub,Disc gearbox,none,fit,,,,,,,
+*Mill,Hub set screw*,Disc hub,none,thread,,,,,,,
+*Mill,Suction lid,Suction case,none,snap,,,,,,,
+*Mill,Suction wheel,Suction motor,none,glue,,,,,,,
+*Mill,Water pump,Water tank,marked,insert,2,M4,,,,,"no hum in the tank with the pump running, no drop under it after an hour"
+*Mill,Oil mist unit,Supply tray,marked,thread,2,M4,,,,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",stands upright within 2 mm over its height
+*Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws end 1 mm above it,the ball valve turns its full quarter without touching anything
+*Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
+*Mill,Suction drive,Suction motor plate,marked,thread,4,M3,,,,,a film of paste all over the plate of the drive when it is taken off once
 Mill,Post foot*,floor,holes,anchor,2,M8,,,,,"the rails stand upright within 0.1 over 600 mm, and parallel to each other"
-Mill,Chip rack foot,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
-Mill,Cabinet foot,floor,holes,anchor,4,M8,,,,,the cabinet rolls out and in without a push at its end
-Mill,Suction case,Suction inlet,holes,rivet,6,,,,,,
-Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,
-Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
+*Mill,Chip rack foot,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
+*Mill,Cabinet foot,floor,holes,anchor,4,M8,,,,,the cabinet rolls out and in without a push at its end
+*Mill,Suction case,Suction inlet,holes,rivet,6,,,,,,
+*Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,
+*Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
 Mill,Cabinet door,Door tongue*,holes,rivet,2,,,,,,
-Mill,Clip screws*,Tool disc,none,thread,,,,,,,
+*Mill,Clip screws*,Tool disc,none,thread,,,,,,,
 Motors,Cut deck,shelf,holes,shelf,5,M6,,,,,"flat within 0.1 over its length, shims under it if not"
 Motors,Press deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 Motors,Coat deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
@@ -153,17 +153,53 @@ Axis,Housing hood left,Housing roof left,holes,rivet,4,,,,,,
 Axis,Housing hood right,Housing roof right,holes,rivet,4,,,,,,
 Axis,Housing hood,Housing hood left,holes,rivet,4,,,,,,
 Axis,Housing hood,Housing hood right,holes,rivet,4,,,,,,
-Mill,Spindle shaft nut,Spindle shaft,none,thread,,,,,,,
+*Mill,Spindle shaft nut,Spindle shaft,none,thread,,,,,,,
 Motors,Quill nut,Quill,none,thread,,,,,,,
 Lathe,Wheel shaft nut,Wheel shaft,none,thread,,,,,,,
 Lathe,Work spindle nut,Work spindle,none,thread,,,,,,,
 Lathe,Z end bearing,Screw seat,none,fit,,,,,,,
-Mill,X end bearing,X end block,none,fit,,,,,,,
+*Mill,X end bearing,X end block,none,fit,,,,,,,
 Mill,Y end bearing,Y end block,none,fit,,,,,,,
 Gauge,X bearing 2,X bearing block 2,none,fit,,,,,,,
+LongMill,Tray * code *,Tray switch block*,marked,thread,2,M2,,,,,"it clicks when the right tray is pushed in, and stays silent with the other one"
+LongMill,Bin code *,Bin switch block,marked,thread,2,M2,,,,,"it clicks when the right bin is pushed in, and stays silent with the other one"
+LongMill,Y home *,Y home bracket*,marked,thread,2,M2,,,,"nothing, the screws end in the open air","it clicks 2 to 6 mm before the foot reaches its stop"
+LongMill/bed,Clamp screw*,Block*,none,thread,,,,,,,
+LongMill/bed,Jaw*,Clamp screw*,none,glue,,,,,,,
+LongMill/bed,Heel screw*,Finger*,none,thread,,,,,,,
+LongMill/bed,Finger*,Strip *,none,thread,,,,,,,
 Axis,X bearing left,X bearing block left,none,fit,,,,,,,
 Axis,Y bearing 2,Y bearing block north,none,fit,,,,,,,
 Axis,Gripper sleeve,Gripper screw,none,fit,,,,,,,
 Axis,Upright sleeve,Upright screw,none,fit,,,,,,,
 Axis,Side sleeve,Side screw,none,fit,,,,,,,
 Motors,Force block foot,Force block post,none,pin,,,,,,,
+LongMill,Y end bearing*,Y end block *,none,fit,,,,,,,
+LongMill,Tie rod*,Foot *,none,thread,,,,,,,
+LongMill,Levelling foot*,Post plate*,none,thread,,,,,,,
+LongMill,House foot*,floor,holes,anchor,2,M8,,,,,the posts stand upright within 2 mm over their height
+LongMill,Sill apron*,Door sill,holes,rivet,9,,,,,,
+LongMill,Door ?,Door ? front stile,holes,rivet,9,,,,,,
+LongMill,Door ?,Door ? rear stile,holes,rivet,9,,,,,,
+LongMill,Door ?,Door ? middle stile,holes,rivet,8,,,,,,
+LongMill,Door ?,Door ? foot rail,holes,rivet,15,,,,,,
+LongMill,Door ?,Door ? head rail,holes,rivet,15,,,,,,
+LongMill,Hatch hinge leaf*,Hatch,holes,rivet,3,,,,,,
+LongMill,Air valves*,Valve block*,marked,thread,2,M4,,,,,"each valve clicks when its output is switched by hand, no hiss while it is off"
+LongMill,Stop button*,Housing *,marked,rivet nut,2,M4,,,,11 mm of rivet nut in the empty room behind the sheet,"pressed, it stays in and the drives have no power. It comes out with a quarter turn"
+LongMill,Reset button,Housing *,marked,rivet nut,2,M4,,,,11 mm of rivet nut in the empty room behind the sheet,its lamp blinks after a stop
+LongMill,Open button*,Housing *,marked,rivet nut,2,M4,,,,11 mm of rivet nut in the empty room behind the sheet,the lock of its door opens only when spindle and bridge stand still
+LongMill,Seen button,Housing *,marked,rivet nut,2,M4,,,,11 mm of rivet nut in the empty room behind the sheet,"the machine starts only after it was pressed, with the hatch shut"
+LongMill/head,Shaft bearing*,Head body,none,fit,,,,,,,
+LongMill/head,Drill bearing*,Head body,none,fit,,,,,,,
+LongMill/head,Head shaft,Shaft bearing,none,fit,,,,,,,
+LongMill/head,Inner spacer,Head shaft,none,fit,,,,,,,
+LongMill/head,Front quill,Drill bearing,none,fit,,,,,,,
+LongMill/head,Back quill,Drill bearing 2,none,fit,,,,,,,
+LongMill/head,Bore ring,Head body,none,snap,,,,,,,
+LongMill/head,Pull stud,Head shaft,none,thread,,,,,,,
+LongMill/head,Collet nut*,* quill,none,thread,,,,,,,
+LongMill/head,Front quill,Back quill,none,glue,,,,,,,
+LongMill/head,Upper wheel,Head shaft,none,glue,,,,,,,
+LongMill/head,Lower wheel,Front quill,none,glue,,,,,,,
+LongMill/head,Stop pin,Head body,none,fit,,,,,,,

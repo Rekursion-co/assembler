@@ -1,6 +1,6 @@
 circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,contactors,cable_mm2,length_m,drop_pct,phase
 FB81,LongMill,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.72,1.16,1.0,C10,FB80 C16,R8,"none, stays on in a stop",1.5,0.8,0.01,L
 FB82,LongMill,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.1,0.58,1.0,C10,FB80 C16,R8,K81 and K82 in series,1.5,0.8,0.01,L
-FB83,LongMill,G3,"UHP-500-48: step motors, goes off in a stop",0.64,2.29,0.75,C10,FB80 C16,R8,K81 and K82 in series,1.5,5.8,0.15,L
-FB84,LongMill,G4,"UHP-1500-48: Spindle motor, goes off in a stop",6.37,6.86,0.75,C16,FB80 C16,R8,K81 and K82 in series,2.5,5.8,0.27,L
-FB85,LongMill,G5,"UHP-500-48: Suction motor, goes off in a stop",2.09,2.29,0.75,C10,FB80 C16,R8,K81 and K82 in series,1.5,5.8,0.15,L
+FB83,LongMill,G3,"UHP-500-48: step motors, goes off in a stop",0.64,2.29,0.75,C10,FB80 C16,R8,K81 and K82 in series,1.5,5.9,0.15,L
+FB84,LongMill,G4,"UHP-1500-48: Spindle motor, goes off in a stop",6.37,6.86,0.75,C16,FB80 C16,R8,K81 and K82 in series,2.5,5.9,0.27,L
+FB85,LongMill,G5,"UHP-500-48: Suction motor, goes off in a stop",2.09,2.29,0.75,C10,FB80 C16,R8,K81 and K82 in series,1.5,5.9,0.15,L

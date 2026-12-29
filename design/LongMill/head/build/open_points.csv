@@ -1,0 +1,7 @@
+no,weight,kind,parts,count,what,proposal,place
+L001,2,question for a maker,Shaft bearing + Drill bearing,1,"How much load at rest does an angular contact bearing 71803 take, along and across?","Ask: the maker of the bearing. Until then: 1,400 N along (inputs/angle_head.csv). A push of 450 N on a drill gives about 860 N across on the lower bearing of the shaft",
+L002,2,question for a maker,Upper wheel + Lower wheel,1,"Drawing of the bevel wheel: distance from its back to the crossing of the axes, length of its hub, hardness, and may it turn at 6,000 1/min with 0.7 Nm?",Ask: the shop that sells the wheels. Until then: drawn with 19.5 mm to its back,
+L003,2,question for a trial,Front quill + Back quill,1,"Does one head drill twenty bars at the front and at the back without play, and does its body stay below 40 °C after ten minutes at 6,000 1/min?","Ask: trial P26, with one head, before the other seven are made. Until then: make one",
+L004,3,mass on the list is wrong,Head body,1,"parts.csv says 0.341 kg, the shape without its holes has 0.395 kg",Let the list take the mass from the shape,
+L005,3,no straight way in,Bore ring,1,"cannot move in along x, y or z: Head body and Head shaft in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L006,3,no straight way in,Front quill,1,"cannot move in along x, y or z: Drill bearing and Upper wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

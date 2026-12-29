@@ -1,0 +1,47 @@
+body,gram,m_s,joule,wall,material,mm,needs,has,unit,reserve
+impact test of the IFA: 3 mm of steel stopped it,100,115,661.2,test plate,steel,3,2.48,3,mm of steel,1.21
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Housing left,S275,1.5,0.46,1.5,mm of steel,3.24
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Housing front,S275,1.5,0.46,1.5,mm of steel,3.24
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Housing back,S275,1.5,0.46,1.5,mm of steel,3.24
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Housing roof,S275,1.5,0.46,1.5,mm of steel,3.24
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Guide cover,EN AW-5754,1.5,0.46,0.9,mm of steel,1.95
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Door 1,EN AW-5754,2.0,0.46,1.2,mm of steel,2.59
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Door 2,EN AW-5754,2.0,0.46,1.2,mm of steel,2.59
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,Hatch,S275,1.5,0.46,1.5,mm of steel,3.24
+"edge of a cutter of 16 mm, broken off at its full speed",103,20.1,20.7,pane of a door,polycarbonate,6,20.74,500.0,J,24.1
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Housing left,S275,1.5,0.02,1.5,mm of steel,97.98
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Housing front,S275,1.5,0.02,1.5,mm of steel,97.98
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Housing back,S275,1.5,0.02,1.5,mm of steel,97.98
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Housing roof,S275,1.5,0.02,1.5,mm of steel,97.98
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Guide cover,EN AW-5754,1.5,0.02,0.9,mm of steel,58.79
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Door 1,EN AW-5754,2.0,0.02,1.2,mm of steel,78.38
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Door 2,EN AW-5754,2.0,0.02,1.2,mm of steel,78.38
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,Hatch,S275,1.5,0.02,1.5,mm of steel,97.98
+"cutter B, 50 mm long, whirls and breaks at the collet",146,1.3,0.1,pane of a door,polycarbonate,6,0.12,500.0,J,4003.64
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Housing left,S275,1.5,0.24,1.5,mm of steel,6.19
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Housing front,S275,1.5,0.24,1.5,mm of steel,6.19
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Housing back,S275,1.5,0.24,1.5,mm of steel,6.19
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Housing roof,S275,1.5,0.24,1.5,mm of steel,6.19
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Guide cover,EN AW-5754,1.5,0.24,0.9,mm of steel,3.71
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Door 1,EN AW-5754,2.0,0.24,1.2,mm of steel,4.95
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Door 2,EN AW-5754,2.0,0.24,1.2,mm of steel,4.95
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,Hatch,S275,1.5,0.24,1.5,mm of steel,6.19
+projectile of the test at the speed of the largest cutter,100,20.1,20.2,pane of a door,polycarbonate,6,20.21,500.0,J,24.74
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Housing left,S275,1.5,0.69,1.5,mm of steel,2.18
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Housing front,S275,1.5,0.69,1.5,mm of steel,2.18
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Housing back,S275,1.5,0.69,1.5,mm of steel,2.18
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Housing roof,S275,1.5,0.69,1.5,mm of steel,2.18
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Guide cover,EN AW-5754,1.5,0.69,0.9,mm of steel,1.31
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Door 1,EN AW-5754,2.0,0.69,1.2,mm of steel,1.74
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Door 2,EN AW-5754,2.0,0.69,1.2,mm of steel,1.74
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,Hatch,S275,1.5,0.69,1.5,mm of steel,2.18
+"tool holder with its cutter comes loose, lands on the bed and rolls, the cutter hits first",350,14.7,37.6,pane of a door,polycarbonate,6,37.61,500.0,J,13.29
+"drill of an angle head, broken",20,37.7,14.2,Housing left,S275,1.5,0.72,1.5,mm of steel,2.09
+"drill of an angle head, broken",20,37.7,14.2,Housing front,S275,1.5,0.72,1.5,mm of steel,2.09
+"drill of an angle head, broken",20,37.7,14.2,Housing back,S275,1.5,0.72,1.5,mm of steel,2.09
+"drill of an angle head, broken",20,37.7,14.2,Housing roof,S275,1.5,0.72,1.5,mm of steel,2.09
+"drill of an angle head, broken",20,37.7,14.2,Guide cover,EN AW-5754,1.5,0.72,0.9,mm of steel,1.25
+"drill of an angle head, broken",20,37.7,14.2,Door 1,EN AW-5754,2.0,0.72,1.2,mm of steel,1.67
+"drill of an angle head, broken",20,37.7,14.2,Door 2,EN AW-5754,2.0,0.72,1.2,mm of steel,1.67
+"drill of an angle head, broken",20,37.7,14.2,Hatch,S275,1.5,0.72,1.5,mm of steel,2.09
+"drill of an angle head, broken",20,37.7,14.2,pane of a door,polycarbonate,6,14.21,500.0,J,35.18

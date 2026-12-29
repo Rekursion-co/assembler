@@ -50,7 +50,7 @@ long mill cabinet,plug_x,8545,mm,"assumption: a socket for 230 V and 15 A that c
 long mill cabinet,plug_y,5128,mm,the same
 long mill cabinet,plug_z,2300,mm,the same
 long mill cabinet,plug_A,15,A,"plug and socket of the building, AS/NZS 3112, 15 A. The sum of everything at its limit has to stay below it"
-LongMill,front,Housing sill,part,"side of the two doors. The buttons stand in the middle between them, where a person sees through both"
+LongMill,front,Door sill,part,"side of the two doors. The buttons stand in the middle between them, where a person sees through both"
 LongMill,coast_s,3,s,"as the mill cell: 2 s to stop the spindle, and a margin of one half. The bridge stops within 0.2 s, data/axes.csv"
 LongMill,run_down_s,25,s,"calculated: rotor, shaft and holder 3.2 kg cm2 at 24000 rpm hold 1,010 J and stand after 20 s with 0.04 Nm of friction (spindle_kgcm2 and spindle_drag in design/LongMill/inputs/process.csv, assumptions), and a margin of a quarter. Measure it"
 LongMill,wait_s,60,s,"lock_s in design/LongMill/inputs/process.csv: more than twice the run-down. The drive may have failed, then nothing brakes the spindle"

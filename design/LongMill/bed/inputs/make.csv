@@ -1,0 +1,10 @@
+part,group,pieces,grade,stock,note
+Strip left,base,20,EN AW-6082-T651,"plate 25 mm, milled on both sides to 20, or plate of 20 with its skin left on below","twenty stand on the table, one every 120 mm"
+Strip right,base,20,EN AW-6082-T651,"the same plate","the other half. Its three holes for the screws M8 stand at other places"
+Second strip,base,16,EN AW-6082-T651,"plate 32 mm, milled on both sides","for bars whose ends are drilled. A load needs up to eight pairs"
+Block,base,75,C45+QT,"bar 20 x 16 or next to it","a load needs up to 65"
+Jaw*,Jaws of Block,150,C45 bright,"flat bar 12 x 4, 2.3 m with the saw cuts","two in each block, the same as in the bars of the pallets. Make 160"
+Clamp screw*,Jaws of Block,150,"screw ISO 4028 M6 x 16, 45H",,"bought, two in each block"
+Finger,base,34,C45+QT,"flat bar 60 x 12","a load needs up to 32"
+Heel screw,base,34,"screw ISO 4026 M8 x 16, 45H",,"bought, one in each finger. Take M8 x 20 for plates of more than 5 mm"
+Board,base,1,POM-C,"sheet 5 mm","an example and not part of this order: boards are cut when the blanks are known"

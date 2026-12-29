@@ -92,7 +92,10 @@ class Program:
 
     def swap(self, old, new, x, z, on, s):
         """The same tool as another body: with its cone in the clip, without it in the spindle."""
-        y = float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0)) + YS
+        y = (
+            float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0))
+            + YS
+        )
         self.do('changes hands', s, piece=old, act='gone')
         self.do('changes hands', s, piece=new, act='make', by=f'{x:.3f} {y - FRONT:g} {z + DOWN:g}')
         self.do('changes hands', s, piece=new, act='put', by=on)
@@ -105,7 +108,8 @@ class Program:
 
     def mill(self, long, reach, r, side, high, all_round):
         """Round the largest blank and across it. The tip goes as deep as the cutter reaches, or down to its lower side.
-        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front."""
+        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front.
+        """
         s = 'mill'
         top = PLANE + high
         over = min(top + 2 + long, ZUP)
@@ -166,8 +170,18 @@ def sizes_of(name, piece, tools, chosen, heads):
             piece(name, piece=title, shape='tool', cone=cone, holder=HOLDER, long=long, reach=reach, r=r, shank=shank, kg=0.25)  # fmt: skip
     for h in heads:
         for title, cone in ((f'head {h["id"]}', 32), (f'head in the spindle {h["id"]}', 0)):
-            piece(name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75)
-        piece(name, piece=f'head at work {h["id"]}', shape='corner', cone=0, long=NUT + 0.1, r=float(h['dia']) / 2, kg=0.75)
+            piece(
+                name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75
+            )
+        piece(
+            name,
+            piece=f'head at work {h["id"]}',
+            shape='corner',
+            cone=0,
+            long=NUT + 0.1,
+            r=float(h['dia']) / 2,
+            kg=0.75,
+        )
 
 
 def ready(p, chosen, heads):
@@ -190,7 +204,9 @@ def main():
             name = f'tools {part} at {high:g} mm'
             p = Program(name)
             sizes_of(name, piece, tools, chosen, heads)
-            piece(name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100)
+            piece(
+                name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100
+            )
             ready(p, chosen, heads)
             p.do('bridge to the front', 'load', p.z(ZUP) | p.y(SETTER[1]))
             p.stand('work', 0, middle, PLANE)
@@ -285,10 +301,10 @@ def main():
         for q, z in (('pallet', TABLE + 20), ('work', TABLE + 50)):
             p.stand(f'{q} {i + 1}', x, y, z)
     p.do('bridge to the back', 'load', p.z(ZUP) | p.x(0) | p.y(YS + m.AHEAD))
-    p.do('door 1 opens', 'load', {'Door 1': 1660})
+    p.do('door 1 opens', 'load', {'Door 1': m.OPEN})
     p.do('door 1 closes', 'load', {'Door 1': 0})
     p.do('bridge to the front', 'load', p.y(YS + m.BACK + 2))
-    p.do('door 2 opens', 'load', {'Door 2': -1660})
+    p.do('door 2 opens', 'load', {'Door 2': -m.OPEN})
     p.do('door 2 closes', 'load', {'Door 2': 0})
     rows += p.rows
     write('data/moves.csv', rows)

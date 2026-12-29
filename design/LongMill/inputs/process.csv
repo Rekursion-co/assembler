@@ -40,6 +40,7 @@ vice_long,200,mm,"longest piece for one vice: a third of it stands over the jaws
 vice_least,2.5,mm,"least height on which the jaws hold a small piece that only gets holes"
 vice_floor,25,mm,"from the table to the floor between the jaws, on which a high piece stands (assumption: a vice of 125 mm is about 100 mm high)"
 vice_high,60,mm,from the table to that step
+vice_in,50,mm,"from the place where blanks begin to the first vice, so that a step clamp still finds table beside it"
 pallet_s,75,s,"one finished pallet off the bed and the next one on, by a person, as swap_s of the mill cell"
 change_s,25,s,"one cutter back, the next one out and measured: the bridge must go to the front for that. From the played moves, see long_milling.handling"
 vices,2,pieces,"on the bed at a time, taken from the list of the workshop"

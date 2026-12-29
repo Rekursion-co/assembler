@@ -4699,8 +4699,8 @@ loading,78,store,stands ready,,put,pallet 8,base
 loading,79,store,stands ready,,make,work 8,44 2332 793
 loading,80,store,stands ready,,put,work 8,base
 loading,81,load,bridge to the back,Z=87;X=0;Y=1270,,,
-loading,82,load,door 1 opens,Door 1=1660,,,
+loading,82,load,door 1 opens,Door 1=1580,,,
 loading,83,load,door 1 closes,Door 1=0,,,
 loading,84,load,bridge to the front,Y=-1428,,,
-loading,85,load,door 2 opens,Door 2=-1660,,,
+loading,85,load,door 2 opens,Door 2=-1580,,,
 loading,86,load,door 2 closes,Door 2=0,,,

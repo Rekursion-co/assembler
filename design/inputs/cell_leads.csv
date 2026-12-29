@@ -12,3 +12,4 @@ Motors,WE Wrist motor,,4,18,0.6,"six soft silicone wires of 0.08 mm2 in one jack
 Motors,WM Wrist motor,,4,18,0.6,"four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A"
 Motors,W Wire sensor,,3.2,14,0.4,"soft silicone, signals only"
 Motors,W Leak test,Spring contacts,3.5,16,0.4,"two soft silicone wires of 0.14 mm2 for 600 V, from the contact B- and from the stack. The test drives less than 1 mA, the rest of its way is the usual cable"
+LongMill,WM Spindle motor,,12,60,7.9,"three single wires of 6 mm2 with soft silicone, 5.5 mm each, under one screen and one braid. A stiff motor cable of this size would need a bend of 78 mm. Outside and bend are assumptions"

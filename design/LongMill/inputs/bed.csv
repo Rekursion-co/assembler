@@ -2,7 +2,7 @@ name,value,unit,basis
 strip_long,360,mm,"half a strip, across the bed. Two of them stand end to end, so the mill cell can make them"
 strip_wide,54,mm,along the bed
 strip_high,20,mm,"with the board of 5 mm on it a blank stands 25 mm over the table, as before"
-strip_each,120,mm,"from strip to strip. The table has threads M8 every 40 mm. Two pins in each half bring it back to its place"
+strip_each,120,mm,"from strip to strip. The table has threads M8 only where strips and vices stand. Two pins in each half bring it back to its place"
 strips,20,pieces,over the whole bed
 first,40,mm,"middle of the first strip, from the place where blanks may begin (WORK in src/machine.py)"
 first_end,102,mm,the same from the place where bars may begin whose ends are drilled
@@ -34,5 +34,7 @@ sag,0.2,mm,"most that a drill may bend a plate that stands over the last strip. 
 drill_N,450,N,"push of a drill at a free end, as head_N"
 pallets,3,pieces,"of the mill cell at a time, clamped like any other blank. Three more stand outside and are loaded. More at a time save nothing"
 riser_strips,8,pieces,strips of one load that carry a second strip
+riser_in,12,mm,"from the left end of a second strip to the first two screws that hold it. No block can use these four places, so the plan moves a load by 8 mm if it has to"
+riser_out,340,mm,the same to the other two
 screw_N,8000,N,"of a screw M5 of 12.9, as bar_N of the pallets"
 flat_screw,16,mm,"length of the flat screw M6 behind a jaw, with its pin"
