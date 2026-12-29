@@ -2076,9 +2076,10 @@ def list_faults(t, F):
     folded = lambda r: r['form'] == 'sheet' and 'fold' in r['cut'] and 'bent' not in r['cut'] and float(r['buy_kg']) > 0.05  # fmt: skip
     sheet_ = folded if has(folded) else lambda r: r['form'] == 'sheet' and float(r['buy_kg']) > 0.05
     times = lambda k, x: lambda r: f'{x * float(r[k]):.4g}'
-    yield 'a sheet as thick as a whole box', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm='30', buy_kg=times('buy_kg', 20))  # fmt: skip
-    yield 'a sheet half a millimetre too thick', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm=more('thickness_or_diameter_mm', 0.5))  # fmt: skip
-    yield 'twice the sheet that it takes', 'cuts', put('cut_list.csv', sheet_, buy_kg=times('buy_kg', 2.2))
+    if has(sheet_):  # the linear unit has no sheet of more than 50 g any more
+        yield 'a sheet as thick as a whole box', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm='30', buy_kg=times('buy_kg', 20))  # fmt: skip
+        yield 'a sheet half a millimetre too thick', 'cuts', put('cut_list.csv', sheet_, thickness_or_diameter_mm=more('thickness_or_diameter_mm', 0.5))  # fmt: skip
+        yield 'twice the sheet that it takes', 'cuts', put('cut_list.csv', sheet_, buy_kg=times('buy_kg', 2.2))
     if has(folded):
         yield 'a folded sheet without a fold', 'cuts', put('cut_list.csv', folded, cut='cut to size')
     for what, words, wrong in (
