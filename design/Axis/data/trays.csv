@@ -1,78 +1,78 @@
 name,template,values,moves,pictures,holes,nests,for,places,sign,cell
-tray of place 1,tray,{},29,0,0,0,,1 and 2,7101066534a0,c7f43397c95f
-tray of place 2,tray,{},30,0,0,0,,1 and 2,6104f167d20f,c7f43397c95f
-rail 472 mm,rail_unit,{},367,9,28,5,,1 and 2,48bf635c1db2,c7f43397c95f
-screw drive 368 mm,screw_drive,{},242,1,2,3,,1 and 2,e0a0950ef76b,c7f43397c95f
-linear unit 300 mm,bought_unit,{},153,3,4,2,A-Lead-comb/Z3; C-Forge-verification/X1; E-Harness/Z3; N11/X1; S-Dry-exchange/X1; S-Dry-exchange/X2,1 and 2,d4b2f562785d,c7f43397c95f
-rack 459 mm,rack_unit,"{""xr"": -68.0}",175,8,8,4,N09/Y1; N09/Y1; N16/Y3,1 and 2,bc7ef27808ec,c7f43397c95f
-own unit 370 mm,own_unit,{},118,6,12,2,,1 and 2,2d9dc2244cb2,c7f43397c95f
-camera card,card,{},33,0,0,1,,1 and 2,5e30502f6a2d,c7f43397c95f
-rail MGN9 472 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 472.0, ""first"": 6.0, ""y0"": 200.0}",367,9,28,5,A-Datum-press/Y2; N09/Y1; N09/Y1; N16/Y3,1 and 2,242560d79dce,c7f43397c95f
-rail MGN9 346 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 346.0, ""first"": 13.0, ""y0"": 200.0}",281,7,21,5,A-Lead-comb/Y1; A-Lead-comb/Y1,1 and 2,c470f5685a07,c7f43397c95f
-"screw drive 363 mm, block 31, motor 41.1 aside",screw_drive,"{""long"": 363.0, ""b"": 15.5, ""apart"": 41.1}",242,1,2,3,A-Lead-comb/Y1; A-Lead-comb/Y1,1 and 2,3feb7752d96b,c7f43397c95f
-"linear unit 400 mm, motor in line",inline_unit,"{""long"": 400.0}",30,1,2,1,A-Regrip-cradle/Y4; A-Service-holder/Y2; E-Distribution/Y1; E-Distribution/Y1; E-Storage/Y2; E-Winder/Y2; H-Finishing/Y2; H-Finishing/Y2; H-Stock-saw/Y3; L-Issue-rack/Y2; L-Issue-rack/Y2; N03/Y1; N03/Y1; N16/X2; N18/Z2; N18/Z3; N19/Y2; N19/Y2,1 and 2,b9fd53891d7a,c7f43397c95f
-rail MGN9 159 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 159.0, ""first"": 9.5, ""y0"": 200.0}",170,4,12,5,A-Regrip-cradle/Z6; A-Regrip-cradle/Z6,1 and 2,21e338f1625e,c7f43397c95f
-rail MGN9 92 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 92.0, ""first"": 6.0, ""y0"": 200.0}",133,3,9,5,A-Service-holder/Z5,1 and 2,3e843bdcfa18,c7f43397c95f
-"linear unit 300 mm, motor in line",inline_unit,"{""long"": 300.0}",30,1,2,1,C-Board-production/X1; E-Metrology/Y1; E-Rotary/Y1; L-Dispatch-station/Y1; L-Issue-rack/X1; L-Issue-rack/X1; L-Lot-gate/Y1; L-Recovery-bench/X1; N04/X1; N08/Y3; N08/Y3,1 and 2,73189c4e62ed,c7f43397c95f
-rail MGN9 54 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 54.0, ""first"": 7.0, ""y0"": 200.0}",108,2,7,5,C-Board-production/Z3; C-Board-production/Z3,1 and 2,4f89645dcae1,c7f43397c95f
-rail MGN9 137 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 137.0, ""first"": 8.5, ""y0"": 200.0}",158,4,11,5,C-Dry-pattern-bench/X1; C-Offline-controls/Z2; H-Assembly-jig/Y2,1 and 2,4d9dc4e77f70,c7f43397c95f
-"screw drive 180 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 180.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,C-Dry-pattern-bench/X1,1 and 2,25f2758ee6ac,c7f43397c95f
-rail MGN9 151 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 151.0, ""first"": 5.5, ""y0"": 200.0}",170,4,12,5,C-Forge-verification/Y2; C-Forge-verification/Y2,1 and 2,99eff771af20,c7f43397c95f
-"screw drive 194 mm, block 31, motor 43.1 aside",screw_drive,"{""long"": 194.0, ""b"": 15.5, ""apart"": 43.1}",242,1,2,3,C-Forge-verification/Y2; C-Forge-verification/Y2,1 and 2,6aa093fb91c5,c7f43397c95f
-rail MGN9 357 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 357.0, ""first"": 8.5, ""y0"": 200.0}",293,7,22,5,C-Offline-controls/Y1,1 and 2,a13e24223049,c7f43397c95f
-"screw drive 180 mm, block 31, motor 43.2 aside",screw_drive,"{""long"": 180.0, ""b"": 15.5, ""apart"": 43.2}",242,1,2,3,C-Offline-controls/Z2,1 and 2,bfaa420ef667,c7f43397c95f
-rail MGN9 60 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 60.0, ""first"": 10.0, ""y0"": 200.0}",108,2,7,5,C-Passive-scanner/Z2; C-Passive-scanner/Z2,1 and 2,dcfa2972e355,c7f43397c95f
-linear unit 400 mm,bought_unit,"{""long"": 400.0}",153,3,4,2,C-Receiver-adapter/Y1; C-Receiver-adapter/Y1; E-Linear/Y2; H-Polymer/Y2; H-Polymer/Y2; N14/X1,1 and 2,7a2be813f8ef,c7f43397c95f
-rail MGN9 63 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 63.0, ""first"": 11.5, ""y0"": 200.0}",108,2,7,5,C-Receiver-adapter/Z2,1 and 2,a862640d7151,c7f43397c95f
-rail MGN9 97 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 97.0, ""first"": 8.5, ""y0"": 200.0}",133,3,9,5,E-Distribution/Z2; L-Issue-rack/Z3,1 and 2,bdf9684fd6fe,c7f43397c95f
-rack 84 mm,rack_unit,"{""xr"": -68.0, ""long"": 84.0, ""step"": 60.0, ""first"": 12.0}",110,3,3,4,E-Distribution/Z2; H-Datum-fixture/Z2,1 and 2,061f96e8c714,c7f43397c95f
-rail MGN9 197 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 197.0, ""first"": 8.5, ""y0"": 200.0}",195,5,14,5,E-Drive/Y1,1 and 2,2d1caa2d0e87,c7f43397c95f
-rail MGN9 351 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 351.0, ""first"": 5.5, ""y0"": 200.0}",293,7,22,5,E-Harness/Y1; E-Harness/Y1,1 and 2,6772ac016b5e,c7f43397c95f
-"screw drive 368 mm, block 31, motor 41.1 aside",screw_drive,"{""long"": 368.0, ""b"": 15.5, ""apart"": 41.1}",242,1,2,3,E-Harness/Y1; E-Harness/Y1,1 and 2,5ad4344efd2b,c7f43397c95f
-linear unit 200 mm,bought_unit,"{""long"": 200.0}",153,3,4,2,E-Linear/X1; L-Recovery-bench/Z3; N10/Z6,1 and 2,8f3da710cb40,c7f43397c95f
-rail MGN9 99 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 99.0, ""first"": 9.5, ""y0"": 200.0}",133,3,9,5,E-Linear/Z3,1 and 2,96c055a6c963,c7f43397c95f
-"screw drive 142 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 142.5, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,E-Linear/Z3,1 and 2,f31309fd3a25,c7f43397c95f
-rail MGN9 55 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 55.0, ""first"": 7.5, ""y0"": 200.0}",108,2,7,5,E-Metrology/Z2; E-Metrology/Z2,1 and 2,1f0c666519a0,c7f43397c95f
-rail MGN9 66 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 66.0, ""first"": 13.0, ""y0"": 200.0}",108,2,7,5,E-Rotary/Z2; E-Rotary/Z2,1 and 2,bfff27f6c0b8,c7f43397c95f
-rail MGN9 107 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 107.0, ""first"": 13.5, ""y0"": 200.0}",133,3,9,5,E-Storage/Z3; H-Mill-drill/Y3; H-Mill-drill/Y3,1 and 2,27ee573b4e36,c7f43397c95f
-rack 124 mm,rack_unit,"{""xr"": -68.0, ""long"": 124.0, ""step"": 72.5, ""first"": 25.75}",110,3,3,4,H-Assembly-jig/Y2; N09/Z2,1 and 2,9fa1bf1f386e,c7f43397c95f
-rail MGN9 65 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 65.0, ""first"": 12.5, ""y0"": 200.0}",108,2,7,5,H-Assembly-jig/Z5,1 and 2,efa46233b48a,c7f43397c95f
-rail MGN9 108 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 108.0, ""first"": 14.0, ""y0"": 200.0}",133,3,9,5,H-Datum-fixture/Z2,1 and 2,b029d9f29b3d,c7f43397c95f
-rail MGN9 214 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 214.0, ""first"": 7.0, ""y0"": 200.0}",207,5,15,5,H-Finishing/X1,1 and 2,f6050d799f5b,c7f43397c95f
-rail MGN9 121 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 121.0, ""first"": 10.5, ""y0"": 200.0}",145,3,10,5,H-Mill-drill/X1; H-Mill-drill/X1; N10/Z5,1 and 2,68c45dff6e96,c7f43397c95f
-rail MGN9 56 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 56.0, ""first"": 8.0, ""y0"": 200.0}",108,2,7,5,H-Mill-drill/X2,1 and 2,2d22fae57bbf,c7f43397c95f
-rail MGN9 122 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 122.0, ""first"": 11.0, ""y0"": 200.0}",145,3,10,5,H-Mill-drill/Z4; H-Mill-drill/Z4,1 and 2,f76c8584cb98,c7f43397c95f
-rack 150 mm,rack_unit,"{""xr"": -68.0, ""long"": 150.0, ""step"": 72.5, ""first"": 38.75}",110,3,3,4,H-Polymer/X1,1 and 2,11e562420bee,c7f43397c95f
-rail MGN9 332 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 332.0, ""first"": 6.0, ""y0"": 200.0}",281,7,21,5,H-Polymer/Y2; H-Polymer/Y2,1 and 2,c1168a33493e,c7f43397c95f
-"linear unit 200 mm, motor in line",inline_unit,"{""long"": 200.0}",30,1,2,1,H-Polymer/Y3; H-Polymer/Y3; N05/X2; N10/Z6; S-Utility-witness/Y1,1 and 2,2f918c572f98,c7f43397c95f
-rail MGN9 109 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 109.0, ""first"": 14.5, ""y0"": 200.0}",133,3,9,5,H-Polymer/Z5,1 and 2,fa2c55ea693d,c7f43397c95f
-"screw drive 152 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 151.8, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,H-Polymer/Z5,1 and 2,9b2136b7bec6,c7f43397c95f
-rail MGN12 57 mm,rail_unit,"{""wide"": 12.0, ""high"": 8.0, ""step"": 25.0, ""long"": 57.0, ""first"": 16.0, ""y0"": 200.0}",100,2,6,5,H-Stock-saw/Y2; H-Stock-saw/Y2,1 and 2,452f3dc0211e,c7f43397c95f
-rail MGN9 147 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 147.0, ""first"": 13.5, ""y0"": 200.0}",158,4,11,5,H-Turning/Z4; H-Turning/Z4,1 and 2,881ad557408a,c7f43397c95f
-"screw drive 140 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 140.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,L-Issue-rack/Z3,1 and 2,182d7fc37528,c7f43397c95f
-rail MGN9 170 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 170.0, ""first"": 5.0, ""y0"": 200.0}",182,4,13,5,N01/X2; N01/X3,1 and 2,6a6bc69068b1,c7f43397c95f
-"screw drive 202 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 202.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,N01/X2,1 and 2,1c4f682e22bd,c7f43397c95f
-rail MGN9 353 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 353.0, ""first"": 6.5, ""y0"": 200.0}",293,7,22,5,N01/Y5,1 and 2,9adc22ed8f78,c7f43397c95f
-rail MGN9 342 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 342.0, ""first"": 11.0, ""y0"": 200.0}",281,7,21,5,N01/Y5,1 and 2,52bd571b2169,c7f43397c95f
-rack 90.5 mm,rack_unit,"{""xr"": -68.0, ""long"": 90.5, ""step"": 66.5, ""first"": 12.0}",110,3,3,4,N03/Z2,1 and 2,f2ac2e43ca0e,c7f43397c95f
-rail MGN9 103 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 103.0, ""first"": 11.5, ""y0"": 200.0}",133,3,9,5,N03/Z2,1 and 2,0769c28b39cf,c7f43397c95f
-rail MGN9 447 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 447.0, ""first"": 13.5, ""y0"": 200.0}",343,9,26,5,N04/Y3,1 and 2,0caad8355cee,c7f43397c95f
-linear unit 150 mm,bought_unit,"{""long"": 150.0}",153,3,4,2,N05/Y3; N15/Y3; S-Service-cassette/Y2,1 and 2,6181925bb06e,c7f43397c95f
-rail MGN9 166 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 166.0, ""first"": 13.0, ""y0"": 200.0}",170,4,12,5,N06/Z3; N06/Z3,1 and 2,a5e76e1d7697,c7f43397c95f
-"screw drive 209 mm, block 31, motor 43.1 aside",screw_drive,"{""long"": 209.0, ""b"": 15.5, ""apart"": 43.1}",242,1,2,3,N06/Z3; N06/Z3,1 and 2,eff84ab194d0,c7f43397c95f
-rail MGN9 354 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 354.0, ""first"": 7.0, ""y0"": 200.0}",293,7,22,5,N07/Y2,1 and 2,d3980fc0bcf5,c7f43397c95f
-rail MGN9 104 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 104.0, ""first"": 12.0, ""y0"": 200.0}",133,3,9,5,N09/Z3; N09/Z3,1 and 2,45ce1033dadc,c7f43397c95f
-rack 108 mm,rack_unit,"{""xr"": -68.0, ""long"": 108.0, ""step"": 72.5, ""first"": 17.75}",110,3,3,4,N10/Z5,1 and 2,8db960fc36b1,c7f43397c95f
-rail MGN9 94 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 94.0, ""first"": 7.0, ""y0"": 200.0}",133,3,9,5,N11/Z3,1 and 2,94976473db29,c7f43397c95f
-"screw drive 137 mm, block 31, motor 43.2 aside",screw_drive,"{""long"": 137.0, ""b"": 15.5, ""apart"": 43.2}",242,1,2,3,N11/Z3,1 and 2,2cc7f7752dc3,c7f43397c95f
-rack 534 mm,rack_unit,"{""xr"": -68.0, ""long"": 534.0, ""step"": 72.5, ""first"": 13.25}",188,9,9,4,N14/Y2; N14/Y2,1 and 2,dc49db322a27,c7f43397c95f
-rail MGN9 271 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 271.0, ""first"": 5.5, ""y0"": 200.0}",244,6,18,5,N14/Z3,1 and 2,b05e43429399,c7f43397c95f
-rack 258 mm,rack_unit,"{""xr"": -68.0, ""long"": 258.0, ""step"": 72.5, ""first"": 20.25}",136,5,5,4,N14/Z3,1 and 2,734fa7c034ad,c7f43397c95f
-rail MGN12 373 mm,rail_unit,"{""wide"": 12.0, ""high"": 8.0, ""step"": 25.0, ""long"": 373.0, ""first"": 11.5, ""y0"": 200.0}",263,9,19,5,N15/Y2,1 and 2,df77554dbde8,c7f43397c95f
-rail MGN9 387 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 387.0, ""first"": 13.5, ""y0"": 200.0}",306,8,23,5,N16/X1; N16/X1,1 and 2,22489727af8d,c7f43397c95f
-"screw drive 432 mm, block 40, motor 45 aside",screw_drive,"{""long"": 432.0, ""b"": 20.0, ""apart"": 45.0}",242,1,2,3,N16/X1,1 and 2,95b728e9f4cf,c7f43397c95f
-rail MGN9 182 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 182.0, ""first"": 11.0, ""y0"": 200.0}",182,4,13,5,N16/Y4,1 and 2,3667006d668f,c7f43397c95f
-rail MGN9 75 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 75.0, ""first"": 7.5, ""y0"": 200.0}",121,3,8,5,N16/Z6; N16/Z6,1 and 2,52fcc92d42b9,c7f43397c95f
-rail MGN9 72 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 72.0, ""first"": 6.0, ""y0"": 200.0}",121,3,8,5,N18/Z5,1 and 2,2fd5ee3889c7,c7f43397c95f
-rail MGN9 61 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 61.0, ""first"": 10.5, ""y0"": 200.0}",108,2,7,5,N18/Z5,1 and 2,d5bd65659c60,c7f43397c95f
-rail MGN9 69 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 69.0, ""first"": 14.5, ""y0"": 200.0}",108,2,7,5,S-Service-cassette/Z3,1 and 2,966c2db9887a,c7f43397c95f
+tray of place 1,tray,{},29,0,0,0,,1 and 2,7101066534a0,942b2434fb54
+tray of place 2,tray,{},30,0,0,0,,1 and 2,6104f167d20f,942b2434fb54
+rail 472 mm,rail_unit,{},367,9,28,5,,1 and 2,48bf635c1db2,942b2434fb54
+screw drive 368 mm,screw_drive,{},242,1,2,3,,1 and 2,e0a0950ef76b,942b2434fb54
+linear unit 300 mm,bought_unit,{},153,3,4,2,A-Lead-comb/Z3; C-Forge-verification/X1; E-Harness/Z3; N11/X1; S-Dry-exchange/X1; S-Dry-exchange/X2,1 and 2,d4b2f562785d,942b2434fb54
+rack 459 mm,rack_unit,"{""xr"": -68.0}",175,8,8,4,N09/Y1; N09/Y1; N16/Y3,1 and 2,bc7ef27808ec,942b2434fb54
+own unit 370 mm,own_unit,{},118,6,12,2,,1 and 2,2d9dc2244cb2,942b2434fb54
+camera card,card,{},33,0,0,1,,1 and 2,5e30502f6a2d,942b2434fb54
+rail MGN9 472 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 472.0, ""first"": 6.0, ""y0"": 200.0}",367,9,28,5,A-Datum-press/Y2; N09/Y1; N09/Y1; N16/Y3,1 and 2,242560d79dce,942b2434fb54
+rail MGN9 346 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 346.0, ""first"": 13.0, ""y0"": 200.0}",281,7,21,5,A-Lead-comb/Y1; A-Lead-comb/Y1,1 and 2,c470f5685a07,942b2434fb54
+"screw drive 363 mm, block 31, motor 41.1 aside",screw_drive,"{""long"": 363.0, ""b"": 15.5, ""apart"": 41.1}",242,1,2,3,A-Lead-comb/Y1; A-Lead-comb/Y1,1 and 2,3feb7752d96b,942b2434fb54
+"linear unit 400 mm, motor in line",inline_unit,"{""long"": 400.0}",30,1,2,1,A-Regrip-cradle/Y4; A-Service-holder/Y2; E-Distribution/Y1; E-Distribution/Y1; E-Storage/Y2; E-Winder/Y2; H-Finishing/Y2; H-Finishing/Y2; H-Stock-saw/Y3; L-Issue-rack/Y2; L-Issue-rack/Y2; N03/Y1; N03/Y1; N16/X2; N18/Z2; N18/Z3; N19/Y2; N19/Y2,1 and 2,b9fd53891d7a,942b2434fb54
+rail MGN9 159 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 159.0, ""first"": 9.5, ""y0"": 200.0}",170,4,12,5,A-Regrip-cradle/Z6; A-Regrip-cradle/Z6,1 and 2,21e338f1625e,942b2434fb54
+rail MGN9 92 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 92.0, ""first"": 6.0, ""y0"": 200.0}",133,3,9,5,A-Service-holder/Z5,1 and 2,3e843bdcfa18,942b2434fb54
+"linear unit 300 mm, motor in line",inline_unit,"{""long"": 300.0}",30,1,2,1,C-Board-production/X1; E-Metrology/Y1; E-Rotary/Y1; L-Dispatch-station/Y1; L-Issue-rack/X1; L-Issue-rack/X1; L-Lot-gate/Y1; L-Recovery-bench/X1; N04/X1; N08/Y3; N08/Y3,1 and 2,73189c4e62ed,942b2434fb54
+rail MGN9 54 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 54.0, ""first"": 7.0, ""y0"": 200.0}",108,2,7,5,C-Board-production/Z3; C-Board-production/Z3,1 and 2,4f89645dcae1,942b2434fb54
+rail MGN9 137 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 137.0, ""first"": 8.5, ""y0"": 200.0}",158,4,11,5,C-Dry-pattern-bench/X1; C-Offline-controls/Z2; H-Assembly-jig/Y2,1 and 2,4d9dc4e77f70,942b2434fb54
+"screw drive 180 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 180.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,C-Dry-pattern-bench/X1,1 and 2,25f2758ee6ac,942b2434fb54
+rail MGN9 151 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 151.0, ""first"": 5.5, ""y0"": 200.0}",170,4,12,5,C-Forge-verification/Y2; C-Forge-verification/Y2,1 and 2,99eff771af20,942b2434fb54
+"screw drive 194 mm, block 31, motor 43.1 aside",screw_drive,"{""long"": 194.0, ""b"": 15.5, ""apart"": 43.1}",242,1,2,3,C-Forge-verification/Y2; C-Forge-verification/Y2,1 and 2,6aa093fb91c5,942b2434fb54
+rail MGN9 357 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 357.0, ""first"": 8.5, ""y0"": 200.0}",293,7,22,5,C-Offline-controls/Y1,1 and 2,a13e24223049,942b2434fb54
+"screw drive 180 mm, block 31, motor 43.2 aside",screw_drive,"{""long"": 180.0, ""b"": 15.5, ""apart"": 43.2}",242,1,2,3,C-Offline-controls/Z2,1 and 2,bfaa420ef667,942b2434fb54
+rail MGN9 60 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 60.0, ""first"": 10.0, ""y0"": 200.0}",108,2,7,5,C-Passive-scanner/Z2; C-Passive-scanner/Z2,1 and 2,dcfa2972e355,942b2434fb54
+linear unit 400 mm,bought_unit,"{""long"": 400.0}",153,3,4,2,C-Receiver-adapter/Y1; C-Receiver-adapter/Y1; E-Linear/Y2; H-Polymer/Y2; H-Polymer/Y2; N14/X1,1 and 2,7a2be813f8ef,942b2434fb54
+rail MGN9 63 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 63.0, ""first"": 11.5, ""y0"": 200.0}",108,2,7,5,C-Receiver-adapter/Z2,1 and 2,a862640d7151,942b2434fb54
+rail MGN9 97 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 97.0, ""first"": 8.5, ""y0"": 200.0}",133,3,9,5,E-Distribution/Z2; L-Issue-rack/Z3,1 and 2,bdf9684fd6fe,942b2434fb54
+rack 84 mm,rack_unit,"{""xr"": -68.0, ""long"": 84.0, ""step"": 60.0, ""first"": 12.0}",110,3,3,4,E-Distribution/Z2; H-Datum-fixture/Z2,1 and 2,061f96e8c714,942b2434fb54
+rail MGN9 197 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 197.0, ""first"": 8.5, ""y0"": 200.0}",195,5,14,5,E-Drive/Y1,1 and 2,2d1caa2d0e87,942b2434fb54
+rail MGN9 351 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 351.0, ""first"": 5.5, ""y0"": 200.0}",293,7,22,5,E-Harness/Y1; E-Harness/Y1,1 and 2,6772ac016b5e,942b2434fb54
+"screw drive 368 mm, block 31, motor 41.1 aside",screw_drive,"{""long"": 368.0, ""b"": 15.5, ""apart"": 41.1}",242,1,2,3,E-Harness/Y1; E-Harness/Y1,1 and 2,5ad4344efd2b,942b2434fb54
+linear unit 200 mm,bought_unit,"{""long"": 200.0}",153,3,4,2,E-Linear/X1; L-Recovery-bench/Z3; N10/Z6,1 and 2,8f3da710cb40,942b2434fb54
+rail MGN9 99 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 99.0, ""first"": 9.5, ""y0"": 200.0}",133,3,9,5,E-Linear/Z3,1 and 2,96c055a6c963,942b2434fb54
+"screw drive 142 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 142.5, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,E-Linear/Z3,1 and 2,f31309fd3a25,942b2434fb54
+rail MGN9 55 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 55.0, ""first"": 7.5, ""y0"": 200.0}",108,2,7,5,E-Metrology/Z2; E-Metrology/Z2,1 and 2,1f0c666519a0,942b2434fb54
+rail MGN9 66 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 66.0, ""first"": 13.0, ""y0"": 200.0}",108,2,7,5,E-Rotary/Z2; E-Rotary/Z2,1 and 2,bfff27f6c0b8,942b2434fb54
+rail MGN9 107 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 107.0, ""first"": 13.5, ""y0"": 200.0}",133,3,9,5,E-Storage/Z3; H-Mill-drill/Y3; H-Mill-drill/Y3,1 and 2,27ee573b4e36,942b2434fb54
+rack 124 mm,rack_unit,"{""xr"": -68.0, ""long"": 124.0, ""step"": 72.5, ""first"": 25.75}",110,3,3,4,H-Assembly-jig/Y2; N09/Z2,1 and 2,9fa1bf1f386e,942b2434fb54
+rail MGN9 65 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 65.0, ""first"": 12.5, ""y0"": 200.0}",108,2,7,5,H-Assembly-jig/Z5,1 and 2,efa46233b48a,942b2434fb54
+rail MGN9 108 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 108.0, ""first"": 14.0, ""y0"": 200.0}",133,3,9,5,H-Datum-fixture/Z2,1 and 2,b029d9f29b3d,942b2434fb54
+rail MGN9 214 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 214.0, ""first"": 7.0, ""y0"": 200.0}",207,5,15,5,H-Finishing/X1,1 and 2,f6050d799f5b,942b2434fb54
+rail MGN9 121 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 121.0, ""first"": 10.5, ""y0"": 200.0}",145,3,10,5,H-Mill-drill/X1; H-Mill-drill/X1; N10/Z5,1 and 2,68c45dff6e96,942b2434fb54
+rail MGN9 56 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 56.0, ""first"": 8.0, ""y0"": 200.0}",108,2,7,5,H-Mill-drill/X2,1 and 2,2d22fae57bbf,942b2434fb54
+rail MGN9 122 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 122.0, ""first"": 11.0, ""y0"": 200.0}",145,3,10,5,H-Mill-drill/Z4; H-Mill-drill/Z4,1 and 2,f76c8584cb98,942b2434fb54
+rack 150 mm,rack_unit,"{""xr"": -68.0, ""long"": 150.0, ""step"": 72.5, ""first"": 38.75}",110,3,3,4,H-Polymer/X1,1 and 2,11e562420bee,942b2434fb54
+rail MGN9 332 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 332.0, ""first"": 6.0, ""y0"": 200.0}",281,7,21,5,H-Polymer/Y2; H-Polymer/Y2,1 and 2,c1168a33493e,942b2434fb54
+"linear unit 200 mm, motor in line",inline_unit,"{""long"": 200.0}",30,1,2,1,H-Polymer/Y3; H-Polymer/Y3; N05/X2; N10/Z6; S-Utility-witness/Y1,1 and 2,2f918c572f98,942b2434fb54
+rail MGN9 109 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 109.0, ""first"": 14.5, ""y0"": 200.0}",133,3,9,5,H-Polymer/Z5,1 and 2,fa2c55ea693d,942b2434fb54
+"screw drive 152 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 151.8, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,H-Polymer/Z5,1 and 2,9b2136b7bec6,942b2434fb54
+rail MGN12 57 mm,rail_unit,"{""wide"": 12.0, ""high"": 8.0, ""step"": 25.0, ""long"": 57.0, ""first"": 16.0, ""y0"": 200.0}",100,2,6,5,H-Stock-saw/Y2; H-Stock-saw/Y2,1 and 2,452f3dc0211e,942b2434fb54
+rail MGN9 147 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 147.0, ""first"": 13.5, ""y0"": 200.0}",158,4,11,5,H-Turning/Z4; H-Turning/Z4,1 and 2,881ad557408a,942b2434fb54
+"screw drive 140 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 140.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,L-Issue-rack/Z3,1 and 2,182d7fc37528,942b2434fb54
+rail MGN9 170 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 170.0, ""first"": 5.0, ""y0"": 200.0}",182,4,13,5,N01/X2; N01/X3,1 and 2,6a6bc69068b1,942b2434fb54
+"screw drive 202 mm, block 31, motor 40.5 aside",screw_drive,"{""long"": 202.0, ""b"": 15.5, ""apart"": 40.5}",242,1,2,3,N01/X2,1 and 2,1c4f682e22bd,942b2434fb54
+rail MGN9 353 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 353.0, ""first"": 6.5, ""y0"": 200.0}",293,7,22,5,N01/Y5,1 and 2,9adc22ed8f78,942b2434fb54
+rail MGN9 342 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 342.0, ""first"": 11.0, ""y0"": 200.0}",281,7,21,5,N01/Y5,1 and 2,52bd571b2169,942b2434fb54
+rack 90.5 mm,rack_unit,"{""xr"": -68.0, ""long"": 90.5, ""step"": 66.5, ""first"": 12.0}",110,3,3,4,N03/Z2,1 and 2,f2ac2e43ca0e,942b2434fb54
+rail MGN9 103 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 103.0, ""first"": 11.5, ""y0"": 200.0}",133,3,9,5,N03/Z2,1 and 2,0769c28b39cf,942b2434fb54
+rail MGN9 447 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 447.0, ""first"": 13.5, ""y0"": 200.0}",343,9,26,5,N04/Y3,1 and 2,0caad8355cee,942b2434fb54
+linear unit 150 mm,bought_unit,"{""long"": 150.0}",153,3,4,2,N05/Y3; N15/Y3; S-Service-cassette/Y2,1 and 2,6181925bb06e,942b2434fb54
+rail MGN9 166 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 166.0, ""first"": 13.0, ""y0"": 200.0}",170,4,12,5,N06/Z3; N06/Z3,1 and 2,a5e76e1d7697,942b2434fb54
+"screw drive 209 mm, block 31, motor 43.1 aside",screw_drive,"{""long"": 209.0, ""b"": 15.5, ""apart"": 43.1}",242,1,2,3,N06/Z3; N06/Z3,1 and 2,eff84ab194d0,942b2434fb54
+rail MGN9 354 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 354.0, ""first"": 7.0, ""y0"": 200.0}",293,7,22,5,N07/Y2,1 and 2,d3980fc0bcf5,942b2434fb54
+rail MGN9 104 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 104.0, ""first"": 12.0, ""y0"": 200.0}",133,3,9,5,N09/Z3; N09/Z3,1 and 2,45ce1033dadc,942b2434fb54
+rack 108 mm,rack_unit,"{""xr"": -68.0, ""long"": 108.0, ""step"": 72.5, ""first"": 17.75}",110,3,3,4,N10/Z5,1 and 2,8db960fc36b1,942b2434fb54
+rail MGN9 94 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 94.0, ""first"": 7.0, ""y0"": 200.0}",133,3,9,5,N11/Z3,1 and 2,94976473db29,942b2434fb54
+"screw drive 137 mm, block 31, motor 43.2 aside",screw_drive,"{""long"": 137.0, ""b"": 15.5, ""apart"": 43.2}",242,1,2,3,N11/Z3,1 and 2,2cc7f7752dc3,942b2434fb54
+rack 534 mm,rack_unit,"{""xr"": -68.0, ""long"": 534.0, ""step"": 72.5, ""first"": 13.25}",188,9,9,4,N14/Y2; N14/Y2,1 and 2,dc49db322a27,942b2434fb54
+rail MGN9 271 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 271.0, ""first"": 5.5, ""y0"": 200.0}",244,6,18,5,N14/Z3,1 and 2,b05e43429399,942b2434fb54
+rack 258 mm,rack_unit,"{""xr"": -68.0, ""long"": 258.0, ""step"": 72.5, ""first"": 20.25}",136,5,5,4,N14/Z3,1 and 2,734fa7c034ad,942b2434fb54
+rail MGN12 373 mm,rail_unit,"{""wide"": 12.0, ""high"": 8.0, ""step"": 25.0, ""long"": 373.0, ""first"": 11.5, ""y0"": 200.0}",263,9,19,5,N15/Y2,1 and 2,df77554dbde8,942b2434fb54
+rail MGN9 387 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 387.0, ""first"": 13.5, ""y0"": 200.0}",306,8,23,5,N16/X1; N16/X1,1 and 2,22489727af8d,942b2434fb54
+"screw drive 432 mm, block 40, motor 45 aside",screw_drive,"{""long"": 432.0, ""b"": 20.0, ""apart"": 45.0}",242,1,2,3,N16/X1,1 and 2,95b728e9f4cf,942b2434fb54
+rail MGN9 182 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 182.0, ""first"": 11.0, ""y0"": 200.0}",182,4,13,5,N16/Y4,1 and 2,3667006d668f,942b2434fb54
+rail MGN9 75 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 75.0, ""first"": 7.5, ""y0"": 200.0}",121,3,8,5,N16/Z6; N16/Z6,1 and 2,52fcc92d42b9,942b2434fb54
+rail MGN9 72 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 72.0, ""first"": 6.0, ""y0"": 200.0}",121,3,8,5,N18/Z5,1 and 2,2fd5ee3889c7,942b2434fb54
+rail MGN9 61 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 61.0, ""first"": 10.5, ""y0"": 200.0}",108,2,7,5,N18/Z5,1 and 2,d5bd65659c60,942b2434fb54
+rail MGN9 69 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 69.0, ""first"": 14.5, ""y0"": 200.0}",108,2,7,5,S-Service-cassette/Z3,1 and 2,966c2db9887a,942b2434fb54
