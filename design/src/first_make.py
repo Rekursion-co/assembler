@@ -209,6 +209,9 @@ def own_motors(B):
 
 
 WIRE = 'Mill/data/shop.csv'  # Mill/src/shop.py: the outlined parts that no cutter of ours finishes
+LEFT = (
+    'Mill/data/elsewhere.csv'  # there too: every part that the mill cell leaves, who makes it and how long that takes
+)
 
 
 METAL = re.compile(r'EN AW|S\d|C\d|X\d|\d+Cr')
@@ -220,18 +223,26 @@ def bare(name):
 
 
 def wire_shop(P, made):
-    """What leaves the workshop: for a shop with a wire, or for the first used mill where our own beds are too short."""
+    """What leaves the workshop for a shop with a wire."""
     M, out = {r['part']: r for r in made}, []
     for r in table(WIRE):
         m = M.get(bare(r['part']))
         if m:
-            large = r['what_for_the_shop'].startswith('larger or taller than our beds')
             # a wire cuts with sparks, so the part has to carry current
             plastic = 'wire' in r['what_for_the_shop'] and not METAL.match(m['material'])
-            who = (
-                'first used mill of the workshop' if large else 'mill cell and hand' if plastic else 'shop with a wire'
-            )
+            who = 'mill cell and hand' if plastic else 'shop with a wire'
             out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['block_mm'], made_by=who, what='plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time' if plastic else r['what_for_the_shop'], drawing=m['drawing']))  # fmt: skip
+    return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
+
+
+def used_mill(P, made):
+    """What the used mills make, because the mill cell cannot hold it or does not reach it. A person clamps it there, and its hours are in the plan of the line."""
+    M, out = {r['part']: r for r in made}, []
+    for r in table(LEFT):
+        m = M.get(bare(r['part']))
+        if m and r['who'] != 'a shop with a wire':
+            many = int(m['pieces']) / int(r['pieces'])
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['blank'].replace(' ', ''), programs=r['source'], made_by=r['who'], held=r['held'], why=r['why'], clampings=round(int(r['clampings']) * many), mill_h=f"{f(r['mill_h']) * many:.2f}", people_h=f"{f(r['people_h']) * many:.2f}", drawing=m['drawing']))  # fmt: skip
     return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
 
 
@@ -250,4 +261,4 @@ def jigs(P):
 def design(P, B):
     cut, gone = cut_list(P)
     made = parts(P, cut)
-    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made))  # fmt: skip
+    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made))  # fmt: skip

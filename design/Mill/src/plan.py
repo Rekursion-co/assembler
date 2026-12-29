@@ -1,6 +1,6 @@
-"""Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, clamps.csv, sheet.csv, fillings.csv, parts_in_reach.csv and reach.csv.
+"""Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, clamps.csv, sheet.csv, fillings.csv, parts_in_reach.csv, reach.csv and leaves.csv, the parts that the cell does not make, each with the reason. shop.py says who makes them.
 
-python design/Mill/src/plan.py [--better SECONDS]. --better looks for better weights than LIKE and writes nothing.
+python design/Mill/src/plan.py [--better SECONDS] [--leaves]. --better looks for better weights than LIKE and writes nothing. --leaves only writes leaves.csv.
 Needs in data/: work.csv of work.py, sides.csv of sides.py, flanks.csv of flanks.py, room.csv of space.py, proof.csv of outlineproof.py or of `verify mill proof`, and drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix.
 The work needs more kinds of cutters than the disc holds, and a person changes them. So the kinds are sorted into a few fillings of the disc, as few as possible,
@@ -61,7 +61,10 @@ def write(name, rows):
         w.writerows(rows)
 
 
-CELL, UNDER = 'Mill', 0.0  # the long mill sets its own name and the mm by which a pallet lifts a blank there, and uses pack()
+CELL, UNDER = (
+    'Mill',
+    0.0,
+)  # the long mill sets its own name and the mm by which a pallet lifts a blank there, and uses pack()
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
@@ -531,7 +534,7 @@ def main():
     for r in work:
         r['why'] = side.get(r['program'], {}).get('where') or why_not(r, out)
         of[r['program'].split('/')[0], r['part']].append(r)
-    good, count, number = [], collections.Counter(), 0
+    good, count, number, gone = [], collections.Counter(), 0, []
     hours, alone_ = (
         collections.Counter(),
         collections.Counter(),
@@ -542,6 +545,8 @@ def main():
         why = max(set(bad), key=lambda w: (w == 'too big', bad.count(w), w)) if bad else 'made in the cell'
         count[key[0], why] += n
         if bad:
+            blank = sorted((float(rows[0][k]) for k in 'xyz'), reverse=True)
+            gone.append(dict(source=key[0], part=key[1], pieces=n, blank=' x '.join(f'{q:g}' for q in blank), sides=len({r['program'][-6:-3] for r in rows}), why=why))  # fmt: skip
             continue
         for k in range(n):
             number += 1  # what a person writes on the blank
@@ -558,15 +563,23 @@ def main():
                         sized[c[0]] = sized.get(c[0], '') + c
                 good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=float(r['seconds']), cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
                 hours[r['metal']] += float(r['seconds']) / 3600
+    # drawn after the last run of work.py, or left out there before. They have no program for the cell, so nobody asked its clamps
+    block = {r['key']: r for r in table(HOME.parent / 'Outlines/index.csv')}
+    many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(HOME.parent / f'Units/{q}.csv')}
+    for r in table(HOME / 'inputs/used_mill.csv'):
+        q = block[r['part']]
+        gone.append(dict(source='Outlines', part=r['part'], pieces=many.get(r['part'], 1), blank=' x '.join(sorted(q['block'].split('x'), key=float, reverse=True)), sides=int(q['sides']), why='no place for the clamps'))  # fmt: skip
+    if '--leaves' in sys.argv:
+        return write('leaves.csv', gone)
     discs = in_line({m: fillings([s['cut'] for s in good if s['metal'] == m]) for m in {s['metal'] for s in good}})
     print(len(good), 'sides of', number, 'pieces, fillings:', {m: len(d) for m, d in discs.items()}, flush=True)
     if '--better' in sys.argv:
         return better(good, discs, float(sys.argv[-1]))
     jobs, wait = line_of(good, discs, LIKE)
-    save(jobs, wait, good, of, alone_, count, hours)
+    save(jobs, wait, good, of, alone_, count, hours, gone)
 
 
-def save(jobs, wait, good, of, alone_, count, hours):
+def save(jobs, wait, good, of, alone_, count, hours, gone):
     first = {k: i for i, k in enumerate(dict.fromkeys(q[:2] for q in jobs), 1)}
     rows, bars, sheet, each = [], [], [], collections.defaultdict(lambda: [0.0, 0.0, 0, 0])
     line = [(metal, k, p) for metal, k, L, *_ in jobs for p in L]
@@ -607,6 +620,7 @@ def save(jobs, wait, good, of, alone_, count, hours):
     write('sheet.csv', sheet)
     write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3] + alone_[k] * int(of[k][0]['pieces'])) for k, v in sorted(each.items())])  # fmt: skip
     write('fillings.csv', [dict(disc=first[k], metal=k[0], pallets=sum(q[:2] == k for q in line), cutters=' '.join(sorted(set().union(*(q[2].cut for q in line if q[:2] == k))))) for k in first])  # fmt: skip
+    write('leaves.csv', gone)
     write('reach.csv', [dict(source=k[0], result=k[1], pieces=v) for k, v in sorted(count.items())])
     total = sum(r['cut_s'] + r['other_s'] for r in rows) / 3600
     print(len(good), 'blanks on', len(rows), 'pallets |', {k: round(v) for k, v in hours.items()}, 'h of cutting,', round(total), 'h with everything |',
