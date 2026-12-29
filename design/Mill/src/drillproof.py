@@ -4,7 +4,7 @@ python design/Mill/src/drillproof.py [--check | --test]. work.py writes the prog
 For each axis it notes which ring of metal every tool takes at every depth, in the program of the line and in that of the cell.
 The new one must not take more, and it may leave only what work.csv names as work by hand. Threads: size, pitch, hand and depth.
 Tools: how deep they reach, speed, torque and push of drills, no fast move through metal. --check: does the list fit work.csv?
---test plants faults in the programs. The programs stay on this computer (F04), so without them only --check works.
+--test plants faults in small programs that it makes itself, so it works everywhere. The real programs stay on this computer (F04), and where they are it plants the same faults in some of them too.
 """
 
 import collections
@@ -239,6 +239,9 @@ def faced(text, metal, high):
     k = next((i for i, q in enumerate(parts[1:], 1) if re.search(r'^G98|^G3 ', q, re.M)), len(parts))
     B = outlineproof.Block(''.join(parts[:k]), 0.25, metal)
     bad = list(B.faults)
+    turns = [float(v) for v in re.findall(r'^S(\d+)', ''.join(parts[:k]), re.M)]
+    if not turns or not PROCESS['spindle_rpm_min'] - 1 <= min(turns) <= max(turns) <= PROCESS['spindle_rpm_max'] + 1:
+        bad.append(f'the face is cut with the speeds {turns}')
     if abs(B.size[2] - high) > 0.06:
         bad.append(f'the blank is {B.size[2]:g} mm high, and work.csv has {high:g}')
     if B.deep.min() < n - 0.02 or B.deep.max() > n + 0.02:
@@ -255,9 +258,12 @@ def wanted():
     return [r for r in rows(HOME / 'data/work.csv') if r['kind'] == 'holes' and float(r['seconds'])]
 
 
-def one(r, change=None):
-    old = (DESIGN / r['program']).read_text(encoding='ascii', errors='replace')
-    new = (HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii')
+def one(r, change=None, texts=None):
+    """texts: the program of the line and that of the cell, if they are not in a file."""
+    old, new = texts or (
+        (DESIGN / r['program']).read_text(encoding='ascii', errors='replace'),
+        (HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii'),
+    )
     hand = int(r['hand'].split(' ')[0]) if r['hand'][:1].isdigit() else 0
     new, bad, first = faced(change(new) if change else new, r['metal'], float(r['z']))
     got = compare(old, new, r['metal'], float(r['z']) - float(r['face']), hand)
@@ -295,12 +301,55 @@ PLANTED = {
     'a thread with the wrong pitch': swap(r'THREAD (\S+) T(\d)', lambda m: {'3': 'THREAD 3.1 T4', '4': 'THREAD 2.4 T3'}.get(m[2], 'THREAD 1.9 T2')),
     'no drill before the thread': swap(r'^\(T\d+ DRILL[\s\S]*?M5\n(?=\(T\d+ THREAD)', ''),
     'a counterbore without its last ring': swap(r'^(G3 X[\d.]+ Y[\d.]+ I-)([\d.]+)( J0\. F)', lambda m: m[1] + f'{float(m[2]) + 0.2:.3f}' + m[3]),
-    'a fast move just over the blank': swap(r'^G0 Z10\.$(?=\nG80\nG0 X)', 'G0 Z0.5', 0),
+    'a fast move just over the blank': swap(r'^G0 Z10\.$(?=\nG80\nG0 X)', 'G0 Z-1.5', 0),
     'a hole by hand that nobody named': swap(r'^\(BY HAND .*\n', ''),
     'a spindle that stands': swap(r'^S\d+ M3', 'S0 M3'),
     'a face that is not cut down': swap(r'^(\(FACE )(\d+)', lambda m: m[1] + str(int(m[2]) + 1)),
     'a drill that is too short': swap(r'DRILL (\S+) (D\S+)', 'DRILL 2.05 D2'),
 }  # fmt: skip
+
+
+def small():
+    """Made-up plates with holes, as the line writes them and as work.py makes a program of them: [(row of work.csv, (text of the line, text of the cell))]."""
+    import work
+
+    spots = [(12, 10), (30, 10), (48, 10), (12, 30), (30, 30), (48, 30)]
+
+    def line(metal, high, *tools):
+        t = [f'%\n(TEST)\n(SIDE z-, BLOCK 60 X 40 X {high})\nG21 G17 G40 G49 G80 G90 G94']
+        for n, (kind, dia, at, *z) in enumerate(tools, 1):
+            t.append(f'(T{n} {kind} {dia})\nT{n} M6\nS2400 M3\nG0 G54 X{at[0][0]} Y{at[0][1]}\nG43 H{n} Z10. M8')
+            for x, y in at:
+                if kind == 'MILL':  # one ring for each depth, and then one flat
+                    r = z[1]
+                    t.append(f'G0 X{x} Y{y}\nG0 Z2\nG1 X{x + r} F398\nG1 Z0 F200')
+                    t += [f'G3 X{x + r} Y{y} I-{r} J0 Z-{z[0] * k / 3:.3f} F199' for k in (1, 2, 3)]
+                    t.append(f'G3 X{x + r} Y{y} I-{r} J0 F398\nG1 X{x}\nG0 Z10.')
+                else:
+                    t.append(
+                        f"G98 {dict(SPOT='G82', DRILL='G81', TAP='G84')[kind]} X{x} Y{y} Z-{z[0]} R2{' P200' if kind == 'SPOT' else ''} F119"
+                    )
+            t.append('G80\nM9\nG0 Z50. M5')
+        return metal, high, '\n'.join([*t, 'G91 G28 Z0\nG90\nM30\n%\n'])
+
+    a, b = spots[:4], spots[4:]
+    kinds = [
+        line('soft', 12, ('SPOT', 6, a, 1.75), ('DRILL', 3.3, a, 13.0), ('DRILL', 4.5, b, 13.4), ('MILL', 6, b, 4.3, 1), ('TAP', 4, a, 9.0)),
+        line('soft', 16, ('SPOT', 6, a, 1.35), ('DRILL', 2.5, a, 9.0), ('DRILL', 5.5, b, 17.7), ('MILL', 6, b, 5.4, 2), ('TAP', 3, a, 5.5)),
+        line('steel', 14, ('SPOT', 6, a, 2.2), ('DRILL', 4.2, a, 15.3), ('DRILL', 3.3, b, 15.0), ('TAP', 5, a, 10.0)),
+        line('soft', 16, ('SPOT', 6, a, 1.35), ('DRILL', 2.5, a, 13.5), ('TAP', 3, a, 12.0)),  # threads that only a hand can cut so deep
+    ]  # fmt: skip
+    out = []
+    for i, (metal, high, old) in enumerate(kinds):
+        for face in (0.0, 2.0):
+            block, tools = work.read(old)
+            steps, count, hand = work.drilling(tools, metal, block)
+            raw = *block[:2], block[2] + face
+            first = work.cuts(work.facing(raw, face, metal), metal) if face else ()
+            new = work.drill_program(steps, hand, raw, 'test', first, face)
+            row = dict(program=f'test {i + 1}', metal=metal, z=raw[2], face=face, holes=count, seconds=0, hand=f'{len(hand)} of {count}' if hand else '')  # fmt: skip
+            out.append((row, (old, new)))
+    return out
 
 
 def main():
@@ -317,22 +366,20 @@ def main():
         print(f'drillproof: {len(have)} programs on the list, {len(bad)} old or with a fault', *bad[:5], sep='\n  ')
         return bool(bad)
     if '--test' in sys.argv:
-        missed = []
+        own, missed = small(), []
+        real = [r for r in W[:: max(1, len(W) // 400)] if (HOME / 'drilling' / name_of(r['program'])).exists() and (DESIGN / r['program']).exists()]  # fmt: skip
+        good = [f"{r['program']}: {q['faults']}" for r, T in own if (q := one(r, None, T))['faults']]
+        print(f'  {len(own)} small programs without a planted fault, {len(good)} with a fault', *good, sep='\n  ')
         for name, change in PLANTED.items():
-            tried = seen = 0
-            for r in W[:: max(1, len(W) // 400)]:
-                text = (HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii')
-                if tried == 12:
-                    break
-                if change(text) is None:
-                    continue
-                tried += 1
-                seen += bool(one(r, change)['faults'])
-            print(f'  {name}: noticed in {seen} of {tried} programs')
-            if not tried or seen < 0.75 * tried:
+            # a hole that is named as work by hand may be drilled in any way or not at all: nobody notices, and the hand finishes it
+            L = [bool(one(r, change, T)['faults']) for r, T in own if change(T[1]) and (not r['hand'] or 'by hand' in name)]  # fmt: skip
+            some = [r for r in real if change((HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii'))][:12]  # fmt: skip
+            R = [bool(one(r, change)['faults']) for r in some]
+            print(f'  {name}: noticed in {sum(L)} of {len(L)} small programs and in {sum(R)} of {len(R)} of the line')
+            if not L or not all(L) or sum(R) < 0.75 * len(R):
                 missed.append(name)
         print(f'planted faults noticed: {len(PLANTED) - len(missed)} of {len(PLANTED)}')
-        return bool(missed)
+        return bool(missed or good)
     with cf.ProcessPoolExecutor(4) as ex:
         R = list(ex.map(one, W, chunksize=40))
     path.write_text(table(R), encoding='utf-8', newline='')

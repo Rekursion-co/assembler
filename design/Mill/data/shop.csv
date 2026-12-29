@@ -17,6 +17,7 @@ J152_H-Finishing_Servo_way-1,H-Finishing,no,1,aluminium or plastic: see the cut 
 J191_H-Polymer_transfer_drive-1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J191_H-Polymer_transfer_drive-1_second_stage,deep narrow hole or slot: start hole and wire,0
 J197_H-Polymer_transfer_drive1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J197_H-Polymer_transfer_drive1_second_stage,deep narrow hole or slot: start hole and wire,0
 J245_L-Issue-rack_braked_Z_track,L-Issue-rack,yes,1,aluminium or plastic: see the cut list,34x50x32,outline and solid J245_L-Issue-rack_braked_Z_track,corner that no cutter fills: wire,0
+J364_N09_Servo_wedge_liftR,N09,yes,1,aluminium or plastic: see the cut list,28x29x40,outline and solid J364_N09_Servo_wedge_liftR,corner that no cutter fills: wire,31
 J413_N15_lift_drive,N15,no,1,aluminium or plastic: see the cut list,48.85x46x38,outline and solid J413_N15_lift_drive,corner that no cutter fills: wire,0
 J440_N16_Lift_stage_R,N16,yes,1,aluminium or plastic: see the cut list,32x60x53.33,outline and solid J440_N16_Lift_stage_R,corner that no cutter fills: wire,7
 N13_X1_Index_actuator_housing,N13,yes,1,aluminium or plastic: see the cut list,56x25.4x40,outline and solid N13_X1_Index_actuator_housing,"thread or hole at an awkward place: mill, then tap by hand",288

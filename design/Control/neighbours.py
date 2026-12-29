@@ -39,10 +39,11 @@ def laid(q, to):
 
 def cutter(long, reach, r, shank, point, holder, heads):
     """Everything that moves with this cutter, over its tip. long: from the nose to the tip. point: a cone of 90 degrees and no cylinder.
+    holder: [(name, radius, mm of its lower end below the nose)] from design/Mill/inputs/holder.csv, which the drawing of the holder reads too.
     heads: the bodies of the spindle over its nose, see design/Mill/src/space.py."""
     out = [('cutter', 'cone' if point else 'round', 0.0, 0.0, r, r, 0.0)]
-    out.append(('nut of the holder', 'round', 0.0, 0.0, 14.8, 14.8, long - holder))
-    if reach < long - holder:
+    out += [(f'{name} of the holder', 'round', 0.0, 0.0, wide, wide, long - low) for name, wide, low in holder]
+    if reach < long - max(low for *_, low in holder):
         out.append(('shank', 'round', 0.0, 0.0, shank, shank, reach))
     return out + [(*b[:6], b[6] + long) for b in heads]
 

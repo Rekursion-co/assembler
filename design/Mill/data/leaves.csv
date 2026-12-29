@@ -1,319 +1,7 @@
 source,part,pieces,blank,sides,why
-Outlines,A-Datum-press_003,1,380 x 102 x 100,2,too big
-Outlines,A-Regrip-cradle_X3_Dock_screwnest-1_housing,1,94.2 x 72 x 20,3,too high with the metal that the bars need
-Outlines,A-Regrip-cradle_X3_Dock_screwnest1_housing,1,94.2 x 72 x 20,3,too high with the metal that the bars need
-Outlines,C-Dry-pattern-bench_X1_linear_stage_rail,1,136.9 x 20 x 8,3,too big
-Outlines,C-Dry-pattern-bench_Z2_clamp_slide-110_housing,1,150 x 18 x 10,4,too big
-Outlines,C-Dry-pattern-bench_Z2_clamp_slide100_housing,1,150 x 18 x 10,4,too big
-Outlines,C-Forge-verification_Y2_Y_servo_-145_rail,1,150.9 x 20 x 8,3,too big
-Outlines,C-Forge-verification_Y2_Y_servo_115_rail,1,150.9 x 20 x 8,3,too big
-Outlines,C-Offline-controls_Z2_Braked_vertical_guide_rail,1,136.9 x 20 x 8,3,too big
-Outlines,C-Passive-scanner_024,1,320 x 110 x 18,1,metal stays behind
-Outlines,C-Passive-scanner_Z3_Load_servo0_housing,1,58 x 18 x 18,3,no cutter reaches it
-Outlines,C-Passive-scanner_Z4_Load_servo1_housing,1,58 x 18 x 18,3,no cutter reaches it
-Outlines,C-Passive-scanner_Z5_Load_servo2_housing,1,58 x 18 x 18,3,no cutter reaches it
-Outlines,C-Passive-scanner_Z6_Load_servo3_housing,1,58 x 18 x 18,3,no cutter reaches it
-Outlines,E-Storage_X1_Insulation_slide_housing,1,65 x 50 x 48,5,metal stays behind
-Outlines,E-Winder_Z6_Servo_Z_rail_housing,1,80 x 45 x 23,3,metal stays behind
-Outlines,H-Assembly-jig_035,1,520 x 90 x 10,1,too big
-Outlines,H-Assembly-jig_X1_end_guide_housing,1,56 x 40 x 11,5,no place for the clamps
-Outlines,H-Assembly-jig_Y3_servo_guide-120_housing,1,82 x 40 x 11,4,no place for the clamps
-Outlines,H-Assembly-jig_Y4_servo_guide120_housing,1,82 x 40 x 11,4,metal stays behind
-Outlines,H-Datum-fixture_Z2_Brake_ram_rail,1,107.9 x 20 x 8,2,too big
-Outlines,H-Finger-jig_X1_return_actuator-1_housing,1,45 x 34 x 18,3,no place for the clamps
-Outlines,H-Finger-jig_X2_return_actuator1_housing,1,45 x 34 x 18,3,no place for the clamps
-Outlines,H-Finger-jig_Y4_servo_rail_housing,1,22 x 20 x 10,2,metal stays behind
-Outlines,H-Form-press_Z3_Z_drive_housing,1,55 x 45 x 44,3,metal stays behind
-Outlines,H-Mill-drill_031,1,152 x 101 x 72,1,too big
-Outlines,H-Polymer_Y2_transfer_drive-1_second_stage_rail,1,331.9 x 20 x 8,3,too big
-Outlines,H-Polymer_Y2_transfer_drive1_second_stage_rail,1,331.9 x 20 x 8,3,too big
-Outlines,H-Turning_Z4_Guided_electric_lift_rail,1,146.9 x 20 x 8,4,too big
-Outlines,H019_A-Service-holder_spring_locknew-1,1,26 x 14.1 x 10,2,no place for the clamps
-Outlines,H020_A-Service-holder_spring_locknew1,1,26 x 14.1 x 10,2,no place for the clamps
-Outlines,H021_A-Service-holder_spring_lockold-1,1,26 x 14.1 x 10,2,no place for the clamps
-Outlines,H022_A-Service-holder_spring_lockold1,1,26 x 14.1 x 10,2,no place for the clamps
-Outlines,H078_H-Assembly-jig_load_cell-120,1,28 x 12 x 6,2,too thin to be turned over
-Outlines,H079_H-Assembly-jig_load_cell120,1,28 x 12 x 6,2,too thin to be turned over
-Outlines,H109_L-Dispatch-station_Journal_controller,1,134 x 90 x 44,3,too big
-Outlines,H112_L-Issue-rack_scale,1,360 x 120 x 20,3,too big
-Outlines,H114_L-Lot-gate_Receipt_controller,1,140 x 65 x 64,3,too big
-Outlines,H115_L-Recovery-bench_6061_scale,1,104 x 104 x 100,3,too big
-Outlines,H118_L-Recovery-bench_Grade_scale,1,104 x 104 x 100,3,too big
-Outlines,H120_L-Recovery-bench_Reuse_scale,1,104 x 104 x 100,3,too big
-Outlines,H145_N06_Load_cell-1,1,115 x 80 x 10,3,too big
-Outlines,H146_N06_Load_cell1,1,115 x 80 x 10,3,too big
-Outlines,H170_N15_feed_NC_valve,1,180 x 48 x 28,3,too big
-Outlines,H172_N15_return_NC_valve,1,180 x 48 x 28,3,too big
-Outlines,J004_A-Datum-press_Linear_motor,1,103 x 74 x 46,5,too big
-Outlines,J012_A-Lead-comb_braked_Z_servo,1,94 x 60 x 42,3,cutter too long over so high a blank
-Outlines,J014_A-Regrip-cradle_Y_belt_servo,1,94 x 86 x 66.5,3,needs more metal along two axes
-Outlines,J015_A-Regrip-cradle_Y_belt_servo,1,139.75 x 103.25 x 60,3,too big
-Outlines,J017_A-Regrip-cradle_Z_braked_screw,1,142 x 84.75 x 58.75,5,too big
-Outlines,J018_A-Regrip-cradle_Z_braked_screw,1,56 x 48 x 32,4,needs more metal along two axes
-Outlines,J020_A-Service-holder_braked_Y_feed,1,182 x 106 x 60,4,too big
-Outlines,J027_C-Board-production_X_guide_motor,1,90 x 82 x 82,3,metal stays behind
-Outlines,J028_C-Board-production_X_guide_motor,1,114 x 96 x 76,4,too big
-Outlines,J031_C-Board-production_Brake_lift_stage-1,1,86 x 60.45 x 40.65,5,needs more metal along two axes
-Outlines,J033_C-Board-production_Brake_lift_stage-1,1,550.25 x 66.25 x 35.05,2,too big
-Outlines,J037_C-Board-production_Brake_lift_stage1,1,550 x 66 x 35.05,2,too big
-Outlines,J041_C-Dry-pattern-bench_linear_stage,1,47.38 x 32 x 28,4,needs more metal along two axes
-Outlines,J047_C-Forge-verification_Y_servo_-145,1,50 x 48 x 39,6,needs more metal along two axes
-Outlines,J048_C-Forge-verification_Y_servo_-145,1,64 x 42 x 21,4,metal stays behind
-Outlines,J051_C-Forge-verification_Y_servo_115,1,50 x 48 x 39,6,needs more metal along two axes
-Outlines,J052_C-Forge-verification_Y_servo_115,1,39 x 36 x 24,4,needs more metal along two axes
-Outlines,J057_C-Offline-controls_Brake_belt_axis1,1,48 x 41.5 x 40,4,needs more metal along two axes
-Outlines,J058_C-Offline-controls_Brake_belt_axis1,1,68 x 40 x 28,4,needs more metal along two axes
-Outlines,J064_C-Offline-controls_Braked_vertical_guide,1,47.38 x 30 x 26,4,needs more metal along two axes
-Outlines,J066_C-Offline-controls_Braked_vertical_guide,1,44 x 40 x 32,4,metal stays behind
-Outlines,J069_C-Passive-scanner_Servo_wedge_liftL,1,80 x 51.05 x 40,4,needs more metal along two axes
-Outlines,J071_C-Passive-scanner_Servo_wedge_liftL,1,44 x 41 x 40,4,metal stays behind
-Outlines,J075_C-Passive-scanner_Servo_wedge_liftR,1,50.5 x 44 x 38,4,needs more metal along two axes
-Outlines,J077_C-Receiver-adapter_linear_motor-1,1,316 x 60 x 44.05,3,needs more metal along two axes
-Outlines,J080_C-Receiver-adapter_linear_motor1,1,286 x 61 x 44.05,3,needs more metal along two axes
-Outlines,J087_E-Distribution_Servo_guide_-135,1,94 x 94 x 66.5,3,needs more metal along two axes
-Outlines,J090_E-Distribution_Servo_guide_105,1,94 x 94 x 66.5,3,needs more metal along two axes
-Outlines,J091_E-Distribution_Braked_guided_ram,1,103 x 77 x 54.5,3,too big
-Outlines,J093_E-Distribution_Braked_guided_ram,1,106 x 40 x 34,3,too big
-Outlines,J098_E-Drive_Brake_screw_stage,1,113 x 42 x 36,4,too big
-Outlines,J106_E-Linear_F240_X_motor_rail,1,78 x 55 x 37,3,needs more metal along two axes
-Outlines,J107_E-Linear_F240_X_motor_rail,1,130 x 68 x 48,5,too big
-Outlines,J111_E-Linear_braked_Z_slide,1,84.3 x 78 x 67,2,needs more metal along two axes
-Outlines,J113_E-Metrology_Y_servo_rail,1,155 x 117.5 x 21.5,5,too big
-Outlines,J114_E-Metrology_Y_servo_rail,1,94 x 90 x 68,4,needs more metal along two axes
-Outlines,J115_E-Metrology_Y_servo_rail,1,143 x 90 x 76,2,needs more metal along two axes
-Outlines,J123_E-Rotary_braked_Z_guide-40,1,66 x 59 x 36,5,needs more metal along two axes
-Outlines,J129_E-Storage_Braked_screw_Z,1,111.55 x 38 x 38,4,too big
-Outlines,J130_E-Storage_Braked_screw_Z,1,116.45 x 70 x 34,4,too big
-Outlines,J134_H-Assembly-jig_linear_motor,1,64 x 9 x 5,1,no place for the clamps
-Outlines,J135_H-Assembly-jig_linear_motor,1,48 x 48 x 28.85,4,needs more metal along two axes
-Outlines,J136_H-Assembly-jig_linear_motor,1,136.9 x 20 x 6,1,no place for the clamps
-Outlines,J138_H-Assembly-jig_Z_servo,1,89 x 66 x 56,4,needs more metal along two axes
-Outlines,J141_H-Datum-fixture_Servo_rail,1,223 x 110 x 48,4,too big
-Outlines,J150_H-Finishing_X_screw_stage,1,64 x 38 x 32,3,needs more metal along two axes
-Outlines,J151_H-Finishing_Servo_way-1,1,501.5 x 60 x 38.75,3,too big
-Outlines,J152_H-Finishing_Servo_way-1,1,94 x 84 x 77.5,4,metal stays behind
-Outlines,J161_H-Form-press_Servo_track,1,94 x 90 x 57.55,3,needs more metal along two axes
-Outlines,J162_H-Form-press_Servo_track,1,94 x 92 x 57.55,3,needs more metal along two axes
-Outlines,J165_H-Mill-drill_X_servo_way-1,1,120.9 x 20 x 2,1,no place for the clamps
-Outlines,J169_H-Mill-drill_X_servo_way1,1,120.9 x 20 x 2,1,no place for the clamps
-Outlines,J174_H-Mill-drill_Clamp_drive,1,41 x 33 x 30,4,needs more metal along two axes
-Outlines,J181_H-Mill-drill_Braked_servo_Z,1,121.9 x 20 x 2,1,no place for the clamps
-Outlines,J182_H-Mill-drill_Braked_servo_Z,1,42 x 42 x 38,5,needs more metal along two axes
-Outlines,J187_H-Polymer_transfer_drive-1,1,93.5 x 74 x 36,4,cutter too long over so high a blank
-Outlines,J190_H-Polymer_transfer_drive-1_second_stage,1,68 x 52 x 32,3,needs more metal along two axes
-Outlines,J191_H-Polymer_transfer_drive-1_second_stage,1,58 x 40 x 37,3,metal stays behind
-Outlines,J193_H-Polymer_transfer_drive1,1,93.5 x 74 x 36,4,cutter too long over so high a blank
-Outlines,J197_H-Polymer_transfer_drive1_second_stage,1,58 x 40 x 37,3,metal stays behind
-Outlines,J199_H-Polymer_Y_linear_motor-1,1,64 x 28 x 6,2,too thin to be turned over
-Outlines,J202_H-Polymer_Y_linear_motor1,1,64 x 28 x 6,2,too thin to be turned over
-Outlines,J214_H-Stock-saw_Lock_screw-234,1,57.5 x 45 x 29,3,needs more metal along two axes
-Outlines,J218_H-Stock-saw_Linear_motor_guide,1,471.5 x 105 x 73.25,3,too big
-Outlines,J220_H-Stock-saw_Z_screw_column,1,170 x 85.75 x 71.5,4,too big
-Outlines,J227_H-Turning_Guided_electric_lift,1,68 x 22 x 18,2,no place for the clamps
-Outlines,J239_L-Issue-rack_Y_linear_motor_guide-350,1,138 x 84 x 48,3,too big
-Outlines,J241_L-Issue-rack_Y_linear_motor_guide310,1,94 x 90 x 66.5,3,needs more metal along two axes
-Outlines,J244_L-Issue-rack_braked_Z_track,1,87.55 x 74 x 47,3,needs more metal along two axes
-Outlines,J245_L-Issue-rack_braked_Z_track,1,50 x 40 x 34,4,metal stays behind
-Outlines,J247_L-Lot-gate_Servo_linear_guide,1,93 x 79 x 69,4,needs more metal along two axes
-Outlines,J249_L-Recovery-bench_X_belt_axis,1,94 x 82 x 58.5,3,needs more metal along two axes
-Outlines,J251_L-Recovery-bench_Y_guided_belt,1,139.25 x 96 x 76.88,4,too big
-Outlines,J259_N01_jaw_drive-1,1,130.5 x 62 x 58,4,too big
-Outlines,J261_N01_jaw_drive1,1,44 x 40 x 38,5,needs more metal along two axes
-Outlines,J265_N01_jaw_drive1,1,135.5 x 106 x 40,4,too big
-Outlines,J267_N01_linear_motor-1,1,202.5 x 19 x 16,3,needs more metal along two axes
-Outlines,J273_N01_linear_motor1,1,204.25 x 38 x 20,4,needs more metal along two axes
-Outlines,J276_N01_linear_motor1,1,309 x 48.5 x 18,4,too big
-Outlines,J285_N03_brakedZ,1,44 x 40 x 24.85,4,needs more metal along two axes
-Outlines,J289_N03_brakedZ_second_stage,1,62 x 42 x 39,5,needs more metal along two axes
-Outlines,J296_N04_encoded_belt_brake,1,20 x 6 x 4,1,no place for the clamps
-Outlines,J309_N06_Y_belt_way-1,1,62 x 41 x 38,3,needs more metal along two axes
-Outlines,J311_N06_Y_belt_way-1,1,60 x 48 x 33,3,needs more metal along two axes
-Outlines,J315_N06_Y_belt_way1,1,62 x 41 x 38,3,needs more metal along two axes
-Outlines,J317_N06_Y_belt_way1,1,70 x 44 x 24,4,needs more metal along two axes
-Outlines,J318_N06_Lift_screw-1,1,38 x 19 x 6,3,too thin to be turned over
-Outlines,J321_N06_Lift_screw-1,1,67.73 x 46 x 32,6,needs more metal along two axes
-Outlines,J335_N07_shear_drive,1,182 x 102.1 x 40,3,too big
-Outlines,J338_N08_draw_servo,1,567 x 89 x 77.25,4,too big
-Outlines,J339_N08_draw_servo,1,89 x 84 x 48,3,cutter too long over so high a blank
-Outlines,J342_N08_Y_linear_motor-1,1,108 x 60 x 24,3,too big
-Outlines,J345_N08_Y_linear_motor1,1,108 x 60 x 24,3,too big
-Outlines,J346_N09_Linear_motor_trackL,1,64.25 x 42 x 30,4,needs more metal along two axes
-Outlines,J355_N09_Gate_servo,1,48 x 37.8 x 30,3,needs more metal along two axes
-Outlines,J358_N09_Servo_wedge_liftL,1,77.5 x 38 x 28,4,needs more metal along two axes
-Outlines,J359_N09_Servo_wedge_liftL,1,48.5 x 48 x 38,4,needs more metal along two axes
-Outlines,J363_N09_Servo_wedge_liftR,1,546 x 59 x 26.5,2,too big
-Outlines,J365_N09_Servo_wedge_liftR,1,48 x 39.5 x 18,4,needs more metal along two axes
-Outlines,J366_N10_servo_rail-1,1,50.8 x 34 x 6.6,2,too thin to be turned over
-Outlines,J367_N10_servo_rail-1,1,136.95 x 70.1 x 60,4,too big
-Outlines,J368_N10_servo_rail1,1,64 x 22 x 6.6,2,too thin to be turned over
-Outlines,J371_N10_servo_rail0,1,52 x 34 x 6.6,2,too thin to be turned over
-Outlines,J376_N10_nest_lift,1,98 x 27 x 20,5,no place for the clamps
-Outlines,J378_N10_guided_lift-1,1,121.8 x 80 x 74,4,too big
-Outlines,J387_N14_X_motor,1,124 x 111 x 98,4,too big
-Outlines,J390_N14_-408_linear_motor,1,100 x 76 x 49,3,needs more metal along two axes
-Outlines,J392_N14_408_linear_motor,1,79 x 61 x 28,4,needs more metal along two axes
-Outlines,J402_N14_brake_drive,1,59.73 x 46 x 21,2,needs more metal along two axes
-Outlines,J407_N15_belt_axis,1,99.5 x 48 x 32,4,no place for the clamps
-Outlines,J408_N15_guided_cam_drive,1,86.25 x 69 x 41.25,3,needs more metal along two axes
-Outlines,J409_N15_guided_cam_drive,1,123 x 81 x 71,3,too big
-Outlines,J411_N15_lift_drive,1,44 x 36 x 20,4,needs more metal along two axes
-Outlines,J413_N15_lift_drive,1,48.85 x 46 x 38,4,metal stays behind
-Outlines,J416_N16_X_drive_L,1,351.45 x 20 x 1,1,no place for the clamps
-Outlines,J419_N16_X_drive_R,1,351.45 x 20 x 1,1,no place for the clamps
-Outlines,J424_N16_Y_linear_motor_L,1,471.9 x 14 x 2,1,no place for the clamps
-Outlines,J426_N16_Y_linear_motor_R,1,124 x 46 x 35,3,too big
-Outlines,J428_N16_Y_linear_motor_R,1,218 x 146.2 x 66,4,too big
-Outlines,J429_N16_Y_linear_motor_R,1,48 x 41 x 32,3,needs more metal along two axes
-Outlines,J436_N16_Lift_stage_L,1,60 x 53.33 x 40,3,needs more metal along two axes
-Outlines,J439_N16_Lift_stage_R,1,60 x 46 x 14,4,needs more metal along two axes
-Outlines,J440_N16_Lift_stage_R,1,60 x 53.33 x 40,4,metal stays behind
-Outlines,J444_N18_Lift_drive_inner,1,108 x 84 x 38,4,too big
-Outlines,J447_N18_Lift_drive_outer,1,108 x 84 x 38,4,too big
-Outlines,J458_N18_Origin_wedge-1,1,52 x 42 x 38,4,needs more metal along two axes
-Outlines,J467_N19_Cascade_1_0,1,120 x 74 x 33,3,needs more metal along two axes
-Outlines,J470_N19_Cascade_0_0,1,68 x 58.55 x 32,4,needs more metal along two axes
-Outlines,J472_N19_Cascade_0_0,1,115 x 32 x 28,3,too big
-Outlines,J473_S-Dry-exchange_entry_slide,1,82 x 32 x 6,2,too thin to be turned over
-Outlines,J474_S-Dry-exchange_entry_slide,1,124 x 66 x 51.65,3,needs more metal along two axes
-Outlines,J475_S-Dry-exchange_entry_slide,1,142.5 x 97 x 63,3,too big
-Outlines,J477_S-Dry-exchange_exit_slide,1,124 x 66 x 51.65,3,needs more metal along two axes
-Outlines,J478_S-Dry-exchange_exit_slide,1,142.5 x 97 x 63,3,too big
-Outlines,J479_S-Dry-exchange_Brake_linear_motor_Y,1,558 x 82 x 51.5,4,too big
-Outlines,J488_S-Service-cassette_PlugDrive,1,58 x 48 x 27.75,3,needs more metal along two axes
-Outlines,J493_S-Service-cassette_BrakeLift,1,20 x 8 x 4.55,1,no place for the clamps
-Outlines,J494_S-Service-cassette_BrakeLift,1,153 x 48 x 44,5,too big
-Outlines,J496_S-Utility-witness_Encoder_belt_axis,1,94 x 60 x 44,3,cutter too long over so high a blank
-Outlines,J497_S-Utility-witness_Encoder_belt_axis,1,74 x 60 x 21,4,needs more metal along two axes
-Outlines,J503_N16_Y_linear_motor_R,1,32 x 17.2 x 14,4,needs more metal along two axes
-Outlines,L-Dispatch-station_004,1,150 x 144 x 108,2,too big
-Outlines,N01_040,1,800 x 800 x 54,1,too big
-Outlines,N01_041,1,716.5 x 40 x 14,1,too big
-Outlines,N01_042,1,668.5 x 40 x 14,1,too big
-Outlines,N01_089,1,756 x 174 x 12,1,too big
-Outlines,N01_X2_jaw_drive-1_rail,1,169.9 x 20 x 8,3,too big
-Outlines,N04_X2_X_cam_box_housing,1,94 x 37.1 x 32,4,cutter too long over so high a blank
-Outlines,N04_Y5_Y_cam_box_housing,1,94 x 41.1 x 36,4,no place for the clamps
-Outlines,N06_X1_Closing_slide-1_slider_jaw-1,1,60.9 x 40.1 x 25.5,4,needs more metal along two axes
-Outlines,N06_X1_Closing_slide1_slider_jaw1,1,58.2 x 56.6 x 31.5,4,needs more metal along two axes
-Outlines,N06_Y2_Y_belt_way-1_rail,1,636.8 x 32 x 8,3,too big
-Outlines,N06_Y2_Y_belt_way1_rail,1,636.8 x 32 x 8,2,too big
-Outlines,N07_043,1,54 x 54 x 2,1,no place for the clamps
-Outlines,N07_Y2_Y_servo_rail_second_stage_rail,1,354.4 x 20 x 8,2,too big
-Outlines,N07_Z7_lift_servo-1_slider_lift,1,47.4 x 43.1 x 10.5,3,both sides reach below the bars
-Outlines,N08_Z4_Z_servo_housing,1,110 x 60 x 50,4,too big
-Outlines,N09_049,1,540 x 248 x 14,1,too big
-Outlines,N09_Z3_Servo_wedge_liftL_rail,1,103.9 x 20 x 8,2,too big
-Outlines,N10_X1_force_gripper_housing,1,138 x 62.2 x 20,5,too big
-Outlines,N13_X1_Index_actuator_housing,1,56 x 40 x 25.4,3,metal stays behind
-Outlines,N14_Y2_-408_linear_motor_rail,1,633.4 x 27 x 8,1,too big
-Outlines,N14_Y2_408_linear_motor_rail,1,596.9 x 20 x 8,2,too big
-Outlines,N15_X1_locking_gripper_slider_feed,1,125 x 59.4 x 11.5,3,too big
-Outlines,N15_Y2_belt_axis_coupling_housing,1,44.3 x 42.3 x 40,4,metal stays behind
-Outlines,N16_049,1,540 x 230 x 14,1,too big
-Outlines,N16_F8_Pressure_servo_housing,1,100 x 48 x 44,3,cutter too long over so high a blank
-Outlines,N16_Y3_Y_linear_motor_R_rail,1,501.8 x 32 x 8,3,too big
-Outlines,N17_025,1,850 x 250 x 5,1,too big
-Outlines,N17_026,1,740 x 120 x 26,1,too big
-Outlines,N19_Z3_Cascade_1_0_rail,1,141.9 x 20 x 8,3,too big
-Outlines,N19_Z4_Cascade_0_0_rail,1,120.9 x 20 x 8,2,too big
-Outlines,N20_008,1,350 x 64 x 10,2,needs more metal along two axes
-Outlines,S-Dry-exchange_006,1,150 x 144 x 72,3,too big
-Outlines,S-Service-cassette_Z3_BrakeLift_coupling_housing,1,42.3 x 42.3 x 40,3,metal stays behind
-Outlines,feeds_A-Regrip-cradle_Y4_bar,1,580 x 30 x 15,2,too big
-Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,2,too thin to be turned over
-Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
-Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
-Outlines,feeds_N01_F4_a_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
-Outlines,feeds_N01_F4_b_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
-Outlines,feeds_N01_F4_b_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
-Outlines,feeds_N01_stub_shaft_stub_shaft,1,99 x 32 x 31.969,4,too high with the metal that the bars need
-Outlines,feeds_N07_F13_lever,1,58 x 18 x 6,2,too thin to be turned over
-Outlines,feeds_N07_F13_plate,1,99 x 59 x 6,2,too thin to be turned over
-Outlines,feeds_N07_press_a_column,1,105 x 44 x 39,2,too big
-Outlines,feeds_N07_press_a_ram_plate,1,59.8 x 48 x 6,2,too thin to be turned over
-Outlines,feeds_N07_press_b_column,1,105 x 44 x 39,2,too big
-Outlines,feeds_N07_press_b_ram_plate,1,59.8 x 48 x 6,2,too thin to be turned over
-Outlines,feeds_N08_F6_cheek_left,1,46 x 43 x 6,2,too thin to be turned over
-Outlines,feeds_N08_F6_cheek_right,1,46 x 43 x 6,2,too thin to be turned over
-Outlines,feeds_N08_F6_grooved_plate,1,192 x 160 x 14.5,4,too big
-Outlines,feeds_N08_F6_motor_bracket,1,54 x 52 x 36,3,needs more metal along two axes
-Outlines,feeds_N09_F4_coil_frame,1,132 x 83 x 24.4,5,too big
-Outlines,feeds_N11_Y2_a_side_free,1,260 x 42.075 x 4,2,too thin to be turned over
-Outlines,feeds_N11_Y2_b_side_free,1,260 x 42.075 x 4,1,too thin to be turned over
-Outlines,feeds_N12_jacks_tube_L,1,85 x 50 x 50,2,metal stays behind
-Outlines,feeds_N12_jacks_tube_R,1,85 x 50 x 50,2,metal stays behind
-Outlines,feeds_N13_toggle_0_body,1,64.1 x 50 x 30,5,metal stays behind
-Outlines,feeds_N13_toggle_1_body,1,64.1 x 50 x 30,5,metal stays behind
-Outlines,feeds_N16_print_bar_clamp_strip,1,174 x 15.3 x 11.129,2,too big
-Outlines,feeds_N17_F5_a_side_free,1,520 x 44.275 x 5,2,too big
-Outlines,feeds_N17_F5_a_side_motor,1,520 x 44.275 x 5,1,too big
-Outlines,feeds_N17_F5_b_side_free,1,520 x 44.275 x 5,1,too big
-Outlines,feeds_N17_F5_b_side_motor,1,520 x 44.275 x 5,2,too big
-Outlines,feeds_N17_X1_bar_front,1,765 x 25 x 19,2,too big
-Outlines,feeds_N17_X1_bar_rear,1,765 x 25 x 19,2,too big
-Outlines,feeds_N17_X1_belt_clamp,1,30 x 23.18 x 5.4,2,too thin to be turned over
-Outlines,feeds_N17_X1_cover,1,757 x 70 x 41,2,too big
-Outlines,feeds_N17_X1_post_front_1,1,370 x 30 x 10,3,too big
-Outlines,feeds_N17_X1_post_front_2,1,370 x 30 x 10,3,too big
-Outlines,feeds_N17_X1_post_rear_1,1,370 x 30 x 10,3,too big
-Outlines,feeds_N17_X1_post_rear_2,1,370 x 30 x 10,3,too big
-Outlines,feeds_N17_X1_slide,1,755 x 140 x 28,2,too big
-Outlines,feeds_N17_leaf_leaf,10,221.6 x 70 x 5.6,2,both sides reach below the bars
-Outlines,feeds_N17_scale_deck,1,520 x 192 x 10,1,too big
-Outlines,feeds_N18_F6_0a_bed,1,735.95 x 26 x 10,2,too big
-Outlines,feeds_N18_F6_0a_leg_1,1,100.315 x 30 x 28,3,too big
-Outlines,feeds_N18_F6_0a_side_free,1,810 x 49.275 x 5,1,too big
-Outlines,feeds_N18_F6_0a_side_motor,1,810 x 49.275 x 5,2,too big
-Outlines,feeds_N18_F6_0b_bed,1,735.95 x 26 x 10,2,too big
-Outlines,feeds_N18_F6_0b_leg_1,1,100.315 x 30 x 28,3,too big
-Outlines,feeds_N18_F6_0b_side_free,1,810 x 49.275 x 5,2,too big
-Outlines,feeds_N18_F6_0b_side_motor,1,810 x 49.275 x 5,1,too big
-Outlines,feeds_N18_F6_1a_bed,1,505.95 x 26 x 10,2,too big
-Outlines,feeds_N18_F6_1a_side_free,1,580 x 49.275 x 5,1,too big
-Outlines,feeds_N18_F6_1a_side_motor,1,580 x 49.275 x 5,2,too big
-Outlines,feeds_N18_F6_1b_bed,1,505.95 x 26 x 10,2,too big
-Outlines,feeds_N18_F6_1b_side_free,1,580 x 49.275 x 5,2,too big
-Outlines,feeds_N18_F6_1b_side_motor,1,580 x 49.275 x 5,1,too big
-Outlines,feeds_N18_F6_2a_side_free,1,245 x 49.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_F6_2a_side_motor,1,245 x 49.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F6_2b_side_free,1,245 x 49.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F6_2b_side_motor,1,245 x 49.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_F7_a_side_free,1,220 x 44.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F7_a_side_motor,1,220 x 44.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_F7_b_side_free,1,220 x 44.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_F7_b_side_motor,1,220 x 44.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F7_c_side_free,1,156.5 x 44.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_F7_c_side_motor,1,156.5 x 44.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F7_d_side_free,1,156.5 x 44.275 x 5,2,too thin to be turned over
-Outlines,feeds_N18_F7_d_side_motor,1,156.5 x 44.275 x 5,1,too thin to be turned over
-Outlines,feeds_N18_X1_bar_front_1,1,770 x 25 x 19,2,too big
-Outlines,feeds_N18_X1_bar_front_2,1,770 x 25 x 19,2,too big
-Outlines,feeds_N18_X1_bar_rear_1,1,770 x 25 x 19,2,too big
-Outlines,feeds_N18_X1_bar_rear_2,1,770 x 25 x 19,2,too big
-Outlines,feeds_N18_X1_belt_clamp,1,40 x 24.5 x 6,2,too thin to be turned over
-Outlines,feeds_N20_X1_a_side_free,1,188 x 53.075 x 5,1,too thin to be turned over
-Outlines,feeds_N20_X1_a_side_motor,1,188 x 53.075 x 5,2,too thin to be turned over
-Outlines,feeds_N20_X1_b_side_free,1,188 x 53.075 x 5,1,too thin to be turned over
-Outlines,feeds_N20_X1_b_side_motor,1,188 x 53.075 x 5,2,too thin to be turned over
-Outlines,feeds_N20_Y2_a_belt_clamp,1,20 x 18 x 7.6,2,too thin to be turned over
-Outlines,feeds_N20_Y2_b_belt_clamp,1,20 x 18 x 7.6,2,too thin to be turned over
-Outlines,feeds_S-Service-cassette_Y1_bar_L,1,600 x 30 x 20,2,too big
-Outlines,feeds_S-Service-cassette_Y1_bar_R,1,600 x 30 x 20,2,too big
-Outlines,feeds_belt_clamp_toothed_plate,14,25 x 22 x 6,1,no cutter reaches it
-Outlines,own_N07_Y3_link,1,119 x 24.5 x 19.6,3,too big
-Outlines,own_N16_R7_plate,1,540 x 230 x 13,2,too big
-Outlines,own_N16_R7_strap_1,1,31 x 22 x 4.2,1,too thin to be turned over
-Outlines,own_N16_R7_strap_2,1,31 x 22 x 4.2,1,too thin to be turned over
-Outlines,own_N16_R7_wedge,1,46 x 12.1 x 7,2,too thin to be turned over
-Outlines,own_N16_Z5_housing,1,120 x 104 x 37,4,too big
-Outlines,own_N17_Z4_anchor_L,1,18 x 18 x 14,2,no place for the clamps
-Outlines,own_N17_Z4_anchor_R,1,18 x 18 x 14,2,no place for the clamps
-Outlines,units_A-Service-holder_R7_jaw-1_body,1,51 x 23.8 x 14,4,no place for the clamps
-Outlines,units_A-Service-holder_R7_jaw1_body,1,51 x 23.8 x 14,4,no place for the clamps
-Outlines,units_N06_R4_jaw-1_block,1,128.473 x 44 x 21.5,3,too big
 Programs,A-Datum-press_001,1,505 x 380 x 14,1,too big
 Programs,A-Datum-press_002,1,501 x 80 x 20,1,too big
-Programs,A-Datum-press_003,1,380 x 102 x 100,3,too big
+Outlines,A-Datum-press_003,1,380 x 102 x 100,4,too big
 Programs,A-Datum-press_005,1,150 x 100 x 20,2,too big
 Programs,A-Datum-press_006,1,104 x 64 x 30,1,too big
 Programs,A-Datum-press_007,1,104 x 64 x 30,1,too big
@@ -332,7 +20,7 @@ Programs,A-Lead-comb_039,1,110 x 48 x 34,1,too big
 Programs,A-Lead-comb_040,1,110 x 48 x 34,1,too big
 Programs,A-Lead-comb_041,1,110 x 48 x 44,1,too big
 Programs,A-Lead-comb_042,1,110 x 48 x 44,1,too big
-Programs,A-Lead-comb_043,1,284 x 32 x 14,5,too big
+Outlines,A-Lead-comb_043,1,284 x 32 x 15,5,too big
 Programs,A-Regrip-cradle_001,1,580 x 420 x 350,1,too big
 Programs,A-Regrip-cradle_022,1,117 x 56 x 28,2,too big
 Programs,A-Regrip-cradle_032,1,799 x 432 x 10,1,too big
@@ -341,6 +29,8 @@ Programs,A-Regrip-cradle_034,1,116 x 48 x 28.56,1,too big
 Programs,A-Regrip-cradle_035,1,116 x 48 x 28.56,1,too big
 Programs,A-Regrip-cradle_036,1,116 x 48 x 28.56,1,too big
 Programs,A-Regrip-cradle_037,1,116 x 44 x 44,1,too big
+Outlines,A-Regrip-cradle_X3_Dock_screwnest-1_housing,1,94.2 x 72 x 20,3,too high with the metal that the bars need
+Outlines,A-Regrip-cradle_X3_Dock_screwnest1_housing,1,94.2 x 72 x 20,3,too high with the metal that the bars need
 Programs,A-Service-holder_009,1,440 x 302 x 220,3,too big
 Programs,A-Service-holder_035,1,757 x 232 x 10,2,too big
 Programs,A-Service-holder_036,1,116 x 48 x 37.4,1,too big
@@ -367,21 +57,29 @@ Programs,C-Dry-pattern-bench_007,1,210 x 190 x 10,2,too big
 Programs,C-Dry-pattern-bench_008,1,160 x 70 x 70,2,too big
 Programs,C-Dry-pattern-bench_027,1,160 x 60 x 60,2,too big
 Programs,C-Dry-pattern-bench_032,1,452 x 362 x 10,1,too big
+Programs,C-Dry-pattern-bench_033,1,18 x 16 x 8,1,no place for the clamps
+Outlines,C-Dry-pattern-bench_X1_linear_stage_rail,1,136.9 x 20 x 8,3,too big
+Outlines,C-Dry-pattern-bench_Z2_clamp_slide-110_housing,1,150 x 18 x 10,4,too big
+Outlines,C-Dry-pattern-bench_Z2_clamp_slide100_housing,1,150 x 18 x 10,4,too big
 Programs,C-Forge-verification_001,1,340 x 330 x 12,2,too big
 Programs,C-Forge-verification_005,1,30 x 8 x 3,1,no place for the clamps
 Programs,C-Forge-verification_006,1,30 x 8 x 3,1,no place for the clamps
 Programs,C-Forge-verification_029,1,352 x 342 x 10,1,too big
+Outlines,C-Forge-verification_Y2_Y_servo_-145_rail,1,150.9 x 20 x 8,3,too big
+Outlines,C-Forge-verification_Y2_Y_servo_115_rail,1,150.9 x 20 x 8,3,too big
 Programs,C-Offline-controls_001,1,520 x 380 x 300,3,too big
 Programs,C-Offline-controls_004,1,100 x 80 x 70,1,cutter too long over so high a blank
 Programs,C-Offline-controls_010,1,70 x 50 x 4,1,no place for the clamps
 Programs,C-Offline-controls_016,1,20 x 16 x 3,2,no place for the clamps
 Programs,C-Offline-controls_026,1,532 x 392 x 10,1,too big
+Outlines,C-Offline-controls_Z2_Braked_vertical_guide_rail,1,136.9 x 20 x 8,3,too big
 Programs,C-Passive-scanner_001,1,640 x 600 x 8,2,too big
 Programs,C-Passive-scanner_004,1,356 x 232 x 12,1,no place for the clamps
 Programs,C-Passive-scanner_005,1,132 x 18 x 12,2,too big
 Programs,C-Passive-scanner_006,1,132 x 18 x 12,2,too big
 Programs,C-Passive-scanner_012,1,170 x 110 x 30,1,too big
 Programs,C-Passive-scanner_013,1,170 x 110 x 30,1,too big
+Outlines,C-Passive-scanner_024,1,320 x 110 x 20,2,metal stays behind
 Programs,C-Passive-scanner_036,1,819.5 x 652 x 10,2,too big
 Programs,C-Passive-scanner_037,1,116 x 48 x 12,1,too big
 Programs,C-Passive-scanner_038,1,116 x 48 x 12,1,too big
@@ -391,8 +89,12 @@ Programs,C-Passive-scanner_041,1,119 x 30.75 x 12,1,too big
 Programs,C-Passive-scanner_042,1,119 x 30.75 x 12,1,too big
 Programs,C-Passive-scanner_043,1,119 x 30.75 x 12,1,too big
 Programs,C-Passive-scanner_044,1,119 x 30.75 x 12,1,too big
+Outlines,C-Passive-scanner_Z3_Load_servo0_housing,1,58 x 18 x 18,3,no cutter reaches it
+Outlines,C-Passive-scanner_Z4_Load_servo1_housing,1,58 x 18 x 18,3,no cutter reaches it
+Outlines,C-Passive-scanner_Z5_Load_servo2_housing,1,58 x 18 x 18,3,no cutter reaches it
+Outlines,C-Passive-scanner_Z6_Load_servo3_housing,1,58 x 18 x 18,3,no cutter reaches it
 Programs,C-Receiver-adapter_001,1,280 x 270 x 270,3,too big
-Programs,C-Receiver-adapter_007,1,114 x 84 x 24,1,no place for the clamps
+Outlines,C-Receiver-adapter_007,1,114 x 84 x 30,2,no place for the clamps
 Programs,C-Receiver-adapter_025,1,292 x 282 x 10,1,too big
 Programs,E-Conversion_001,1,385 x 329 x 291,2,too big
 Programs,E-Conversion_034,1,580 x 303 x 10,1,too big
@@ -423,10 +125,10 @@ Programs,E-Distribution_056,1,116 x 48 x 27.2,1,too big
 Programs,E-Distribution_057,1,116 x 48 x 27.2,1,too big
 Programs,E-Distribution_058,1,116 x 48 x 27.2,1,too big
 Programs,E-Drive_001,1,500 x 460 x 10,1,too big
-Programs,E-Drive_020,1,132 x 20 x 14,2,too big
+Programs,E-Drive_020,1,132 x 20 x 15,2,too big
 Programs,E-Drive_025,1,400 x 286 x 6,1,too big
 Programs,E-Drive_026,1,512 x 472 x 10,1,too big
-Programs,E-Drive_027,1,130 x 88 x 42,2,cutter too long over so high a blank
+Outlines,E-Drive_027,1,130 x 88 x 45,2,cutter too long over so high a blank
 Programs,E-Harness_001,1,440 x 340 x 10,1,too big
 Programs,E-Harness_003,1,10 x 6 x 2,1,no place for the clamps
 Programs,E-Harness_004,1,10 x 6 x 2,1,no place for the clamps
@@ -439,11 +141,12 @@ Programs,E-Harness_031,1,110 x 48 x 34,1,too big
 Programs,E-Harness_032,1,110 x 48 x 34,1,too big
 Programs,E-Harness_033,1,110 x 48 x 34,1,too big
 Programs,E-Harness_034,1,110 x 48 x 34,1,too big
-Programs,E-Harness_035,1,284 x 32 x 14,4,too big
+Outlines,E-Harness_035,1,284 x 32 x 15,5,too big
 Programs,E-Linear_001,1,310 x 300 x 280,3,too big
 Programs,E-Linear_004,1,40 x 32 x 5,1,no place for the clamps
 Programs,E-Linear_006,1,20 x 10 x 2,1,no place for the clamps
 Programs,E-Linear_007,1,20 x 10 x 2,1,no place for the clamps
+Programs,E-Linear_013,1,28 x 26 x 4,1,no place for the clamps
 Programs,E-Linear_022,1,195 x 110 x 30,3,too big
 Programs,E-Linear_023,1,468 x 312 x 10,2,too big
 Programs,E-Linear_024,1,116 x 48 x 48,1,too big
@@ -470,11 +173,13 @@ Programs,E-Storage_031,1,116 x 48 x 34,1,too big
 Programs,E-Storage_032,1,116 x 48 x 34,1,too big
 Programs,E-Storage_033,1,106 x 40 x 10,1,too big
 Programs,E-Storage_034,1,106 x 40 x 10,1,too big
+Outlines,E-Storage_X1_Insulation_slide_housing,1,65 x 50 x 48,5,metal stays behind
 Programs,E-Winder_001,1,560 x 460 x 10,1,too big
 Programs,E-Winder_002,1,360 x 90 x 20,2,cutter too long over so high a blank
 Programs,E-Winder_003,1,360 x 90 x 20,1,cutter too long over so high a blank
 Programs,E-Winder_030,1,220 x 60 x 45,2,too big
 Programs,E-Winder_031,1,572 x 472 x 10,1,too big
+Outlines,E-Winder_Z6_Servo_Z_rail_housing,1,80 x 45 x 25,3,metal stays behind
 Programs,Frame_001,1,502 x 242 x 3,2,too big
 Programs,Frame_002,1,502 x 242 x 3,2,too big
 Programs,Frame_003,1,502 x 242 x 3,1,too big
@@ -552,26 +257,34 @@ Programs,Frame_815,1,502 x 242 x 10,2,too big
 Programs,Frame_816,1,502 x 242 x 10,2,too big
 Programs,H-Assembly-jig_001,1,640 x 490 x 10,2,too big
 Programs,H-Assembly-jig_034,1,652 x 502 x 10,1,too big
-Programs,H-Assembly-jig_035,1,520 x 90 x 10,1,too big
+Outlines,H-Assembly-jig_035,1,520 x 90 x 10,2,too big
+Outlines,H-Assembly-jig_X1_end_guide_housing,1,56 x 40 x 11,5,no place for the clamps
+Outlines,H-Assembly-jig_Y3_servo_guide-120_housing,1,82 x 40 x 11,4,no place for the clamps
+Outlines,H-Assembly-jig_Y4_servo_guide120_housing,1,82 x 40 x 11,4,metal stays behind
 Programs,H-Datum-fixture_001,1,520 x 450 x 355,1,too big
 Programs,H-Datum-fixture_029,1,490 x 100 x 30,2,an axis ends before the hole or the edge
 Programs,H-Datum-fixture_030,1,532 x 482 x 10,1,too big
+Outlines,H-Datum-fixture_Z2_Brake_ram_rail,1,107.9 x 20 x 8,2,too big
 Programs,H-Finger-jig_002,1,106 x 70 x 20,1,too big
 Programs,H-Finger-jig_003,1,106 x 70 x 20,1,too big
+Outlines,H-Finger-jig_X1_return_actuator-1_housing,1,45 x 34 x 20,4,no place for the clamps
+Outlines,H-Finger-jig_X2_return_actuator1_housing,1,45 x 34 x 20,4,no place for the clamps
+Outlines,H-Finger-jig_Y4_servo_rail_housing,1,22 x 20 x 10,2,metal stays behind
 Programs,H-Finishing_001,1,540 x 390 x 195,2,too big
 Programs,H-Finishing_016,1,500 x 36 x 36,2,an axis ends before the hole or the edge
+Programs,H-Finishing_017,1,500 x 40 x 36,2,an axis ends before the hole or the edge
 Programs,H-Finishing_018,1,770 x 402 x 10,1,too big
 Programs,H-Finishing_019,1,106 x 48 x 48,1,too big
 Programs,H-Finishing_020,1,106 x 48 x 48,1,too big
 Programs,H-Finishing_021,1,106 x 48 x 48,1,too big
 Programs,H-Finishing_022,1,106 x 48 x 48,1,too big
 Programs,H-Form-press_001,1,600 x 410 x 275,1,too big
-Programs,H-Form-press_002,1,110 x 79 x 55,2,too big
+Programs,H-Form-press_002,1,110 x 79 x 55,3,too big
 Programs,H-Form-press_003,1,175 x 135 x 90,1,cutter too long over so high a blank
 Programs,H-Form-press_005,1,153 x 36 x 10,1,too big
 Programs,H-Form-press_007,1,180 x 6 x 3,1,no place for the clamps
 Programs,H-Form-press_019,1,550 x 160 x 45,2,too big
-Programs,H-Form-press_020,1,142 x 91 x 31,2,too big
+Outlines,H-Form-press_020,1,142 x 91 x 40,3,too big
 Programs,H-Form-press_027,1,125 x 50 x 25,2,too big
 Programs,H-Form-press_035,1,180 x 140 x 30,2,too big
 Programs,H-Form-press_037,1,812 x 422 x 10,1,too big
@@ -579,37 +292,229 @@ Programs,H-Form-press_038,1,116 x 48 x 47.6,1,too big
 Programs,H-Form-press_039,1,116 x 48 x 47.6,1,too big
 Programs,H-Form-press_040,1,116 x 84 x 47.6,1,too big
 Programs,H-Form-press_041,1,116 x 84 x 47.6,1,too big
+Outlines,H-Form-press_Z3_Z_drive_housing,1,55 x 45 x 45,4,metal stays behind
 Programs,H-Mill-drill_001,1,900 x 580 x 12,3,too big
 Programs,H-Mill-drill_002,1,490 x 375 x 30,2,too big
 Programs,H-Mill-drill_005,1,430 x 168 x 12,3,too big
 Programs,H-Mill-drill_008,1,266 x 168 x 20,3,too big
-Programs,H-Mill-drill_013,1,180 x 130 x 20,5,too big
+Programs,H-Mill-drill_009,1,35 x 9 x 7,2,no place for the clamps
+Outlines,H-Mill-drill_013,1,180 x 130 x 20,6,too big
 Programs,H-Mill-drill_014,1,130 x 12 x 10,2,too big
 Programs,H-Mill-drill_015,1,130 x 12 x 10,2,too big
 Programs,H-Mill-drill_016,1,130 x 12 x 10,2,too big
 Programs,H-Mill-drill_017,1,130 x 12 x 10,2,too big
 Programs,H-Mill-drill_018,1,130 x 12 x 10,2,too big
 Programs,H-Mill-drill_030,1,912 x 592 x 10,2,too big
-Programs,H-Mill-drill_031,1,152 x 101 x 72,2,too big
+Outlines,H-Mill-drill_031,1,152 x 101 x 72,3,too big
 Programs,H-Polymer_001,1,610 x 580 x 398,2,too big
-Programs,H-Polymer_002,1,90 x 85 x 85,1,cutter too long over so high a blank
-Programs,H-Polymer_006,1,72 x 12 x 1.6,1,no place for the clamps
-Programs,H-Polymer_007,1,72 x 12 x 1.6,1,no place for the clamps
+Programs,H-Polymer_002,1,90 x 85 x 85,2,cutter too long over so high a blank
+Programs,H-Polymer_006,1,72 x 12 x 2,1,no place for the clamps
+Programs,H-Polymer_007,1,72 x 12 x 2,1,no place for the clamps
 Programs,H-Polymer_019,1,120 x 18 x 18,3,too big
 Programs,H-Polymer_025,1,390 x 354 x 6,1,too big
 Programs,H-Polymer_027,1,580 x 360 x 6,1,too big
 Programs,H-Polymer_028,1,622 x 592 x 10,2,too big
+Outlines,H-Polymer_Y2_transfer_drive-1_second_stage_rail,1,331.9 x 20 x 8,3,too big
+Outlines,H-Polymer_Y2_transfer_drive1_second_stage_rail,1,331.9 x 20 x 8,3,too big
 Programs,H-Stock-saw_001,1,700 x 510 x 250,2,too big
 Programs,H-Stock-saw_003,1,260 x 106 x 42,1,too big
 Programs,H-Stock-saw_004,1,260 x 106 x 42,1,too big
+Programs,H-Stock-saw_005,1,478 x 150 x 15,2,an axis ends before the hole or the edge
 Programs,H-Stock-saw_027,1,712 x 602 x 10,2,too big
 Programs,H-Turning_001,1,365 x 350 x 270,3,too big
-Programs,H-Turning_008,1,128 x 110 x 56,2,too big
+Programs,H-Turning_008,1,128 x 110 x 60,2,too big
 Programs,H-Turning_019,1,340 x 245 x 5,1,too big
 Programs,H-Turning_020,1,340 x 245 x 5,1,too big
 Programs,H-Turning_021,1,340 x 328 x 5,1,too big
 Programs,H-Turning_022,1,340 x 328 x 5,1,too big
 Programs,H-Turning_025,1,362 x 282 x 10,1,too big
+Outlines,H-Turning_Z4_Guided_electric_lift_rail,1,146.9 x 20 x 8,4,too big
+Outlines,H019_A-Service-holder_spring_locknew-1,1,26 x 14.1 x 10,2,no place for the clamps
+Outlines,H020_A-Service-holder_spring_locknew1,1,26 x 14.1 x 10,2,no place for the clamps
+Outlines,H021_A-Service-holder_spring_lockold-1,1,26 x 14.1 x 10,2,no place for the clamps
+Outlines,H022_A-Service-holder_spring_lockold1,1,26 x 14.1 x 10,2,no place for the clamps
+Outlines,H078_H-Assembly-jig_load_cell-120,1,28 x 12 x 6,2,too thin to be turned over
+Outlines,H079_H-Assembly-jig_load_cell120,1,28 x 12 x 6,2,too thin to be turned over
+Outlines,H109_L-Dispatch-station_Journal_controller,1,134 x 90 x 45,3,too big
+Outlines,H112_L-Issue-rack_scale,1,360 x 120 x 20,3,too big
+Outlines,H114_L-Lot-gate_Receipt_controller,1,140 x 70 x 65,4,too big
+Outlines,H115_L-Recovery-bench_6061_scale,1,104 x 104 x 100,3,too big
+Outlines,H118_L-Recovery-bench_Grade_scale,1,104 x 104 x 100,3,too big
+Outlines,H120_L-Recovery-bench_Reuse_scale,1,104 x 104 x 100,3,too big
+Outlines,H145_N06_Load_cell-1,1,115 x 80 x 10,3,too big
+Outlines,H146_N06_Load_cell1,1,115 x 80 x 10,3,too big
+Outlines,H170_N15_feed_NC_valve,1,180 x 48 x 28,3,too big
+Outlines,H172_N15_return_NC_valve,1,180 x 48 x 28,3,too big
+Outlines,J004_A-Datum-press_Linear_motor,1,103 x 74 x 46,5,too big
+Outlines,J007_A-Lead-comb_-1_Y_drive,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J009_A-Lead-comb_1_Y_drive,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J012_A-Lead-comb_braked_Z_servo,1,94 x 60 x 45,3,cutter too long over so high a blank
+Outlines,J014_A-Regrip-cradle_Y_belt_servo,1,94 x 86 x 66.5,3,needs more metal along two axes
+Outlines,J015_A-Regrip-cradle_Y_belt_servo,1,139.75 x 103.25 x 60,3,too big
+Outlines,J017_A-Regrip-cradle_Z_braked_screw,1,142 x 84.75 x 58.75,5,too big
+Outlines,J018_A-Regrip-cradle_Z_braked_screw,1,56 x 48 x 32,4,needs more metal along two axes
+Outlines,J020_A-Service-holder_braked_Y_feed,1,182 x 106 x 60,4,too big
+Outlines,J027_C-Board-production_X_guide_motor,1,90 x 90 x 90,4,metal stays behind
+Outlines,J028_C-Board-production_X_guide_motor,1,114 x 96 x 76,4,too big
+Outlines,J031_C-Board-production_Brake_lift_stage-1,1,86 x 60.45 x 40.65,5,needs more metal along two axes
+Outlines,J033_C-Board-production_Brake_lift_stage-1,1,550.25 x 66.25 x 35.05,2,too big
+Outlines,J037_C-Board-production_Brake_lift_stage1,1,550 x 66 x 35.05,2,too big
+Outlines,J041_C-Dry-pattern-bench_linear_stage,1,47.38 x 32 x 28,4,needs more metal along two axes
+Outlines,J047_C-Forge-verification_Y_servo_-145,1,50 x 48 x 39,6,needs more metal along two axes
+Outlines,J048_C-Forge-verification_Y_servo_-145,1,64 x 42 x 21,4,metal stays behind
+Outlines,J051_C-Forge-verification_Y_servo_115,1,50 x 48 x 39,6,needs more metal along two axes
+Outlines,J052_C-Forge-verification_Y_servo_115,1,39 x 36 x 24,4,needs more metal along two axes
+Outlines,J053_C-Offline-controls_Brake_belt_axis0,1,78 x 68 x 27.65,3,needs more metal along two axes
+Outlines,J057_C-Offline-controls_Brake_belt_axis1,1,48 x 41.5 x 40,4,needs more metal along two axes
+Outlines,J058_C-Offline-controls_Brake_belt_axis1,1,68 x 40 x 28,4,needs more metal along two axes
+Outlines,J064_C-Offline-controls_Braked_vertical_guide,1,47.38 x 30 x 26,4,needs more metal along two axes
+Outlines,J066_C-Offline-controls_Braked_vertical_guide,1,44 x 40 x 35,4,metal stays behind
+Outlines,J069_C-Passive-scanner_Servo_wedge_liftL,1,80 x 51.05 x 40,4,needs more metal along two axes
+Outlines,J071_C-Passive-scanner_Servo_wedge_liftL,1,44 x 41 x 40,4,metal stays behind
+Outlines,J073_C-Passive-scanner_Servo_wedge_liftR,1,28 x 13.6 x 8,1,no place for the clamps
+Outlines,J075_C-Passive-scanner_Servo_wedge_liftR,1,50.5 x 44 x 38,4,needs more metal along two axes
+Outlines,J076_C-Receiver-adapter_linear_motor-1,1,82 x 20 x 6,1,no place for the clamps
+Outlines,J077_C-Receiver-adapter_linear_motor-1,1,316 x 60 x 44.05,3,needs more metal along two axes
+Outlines,J079_C-Receiver-adapter_linear_motor1,1,78 x 20 x 6,1,no place for the clamps
+Outlines,J080_C-Receiver-adapter_linear_motor1,1,286 x 61 x 44.05,3,needs more metal along two axes
+Outlines,J087_E-Distribution_Servo_guide_-135,1,94 x 94 x 66.5,3,too high with the metal that the bars need
+Outlines,J090_E-Distribution_Servo_guide_105,1,94 x 94 x 66.5,3,too high with the metal that the bars need
+Outlines,J091_E-Distribution_Braked_guided_ram,1,103 x 77 x 54.5,3,too big
+Outlines,J093_E-Distribution_Braked_guided_ram,1,106 x 40 x 35,4,too big
+Outlines,J098_E-Drive_Brake_screw_stage,1,113 x 42 x 40,4,too big
+Outlines,J100_E-Harness_-1telescopic_servo,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J102_E-Harness_1telescopic_servo,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J106_E-Linear_F240_X_motor_rail,1,78 x 55 x 37,3,needs more metal along two axes
+Outlines,J107_E-Linear_F240_X_motor_rail,1,130 x 68 x 48,5,too big
+Outlines,J109_E-Linear_Y_servo_guide,1,82 x 55 x 6,1,no place for the clamps
+Outlines,J111_E-Linear_braked_Z_slide,1,84.3 x 78 x 67,2,needs more metal along two axes
+Outlines,J113_E-Metrology_Y_servo_rail,1,155 x 117.5 x 21.5,5,too big
+Outlines,J114_E-Metrology_Y_servo_rail,1,94 x 90 x 68,4,needs more metal along two axes
+Outlines,J115_E-Metrology_Y_servo_rail,1,143 x 90 x 76,2,needs more metal along two axes
+Outlines,J123_E-Rotary_braked_Z_guide-40,1,66 x 59 x 36,5,needs more metal along two axes
+Outlines,J129_E-Storage_Braked_screw_Z,1,111.55 x 38 x 38,4,too big
+Outlines,J130_E-Storage_Braked_screw_Z,1,116.45 x 70 x 34,4,too big
+Outlines,J134_H-Assembly-jig_linear_motor,1,64 x 9 x 5,1,no place for the clamps
+Outlines,J135_H-Assembly-jig_linear_motor,1,48 x 48 x 28.85,4,needs more metal along two axes
+Outlines,J136_H-Assembly-jig_linear_motor,1,136.9 x 20 x 6,1,no place for the clamps
+Outlines,J138_H-Assembly-jig_Z_servo,1,89 x 66 x 56,4,needs more metal along two axes
+Outlines,J141_H-Datum-fixture_Servo_rail,1,223 x 110 x 48,4,too big
+Outlines,J145_H-Datum-fixture_Brake_ram,1,20 x 8 x 2.5,1,no place for the clamps
+Outlines,J150_H-Finishing_X_screw_stage,1,64 x 38 x 32,3,needs more metal along two axes
+Outlines,J151_H-Finishing_Servo_way-1,1,501.5 x 60 x 38.75,3,too big
+Outlines,J152_H-Finishing_Servo_way-1,1,94 x 92 x 80,4,metal stays behind
+Outlines,J160_H-Form-press_Servo_track,1,82 x 25 x 8,1,no place for the clamps
+Outlines,J161_H-Form-press_Servo_track,1,94 x 90 x 57.55,3,needs more metal along two axes
+Outlines,J162_H-Form-press_Servo_track,1,94 x 92 x 57.55,3,too high with the metal that the bars need
+Outlines,J165_H-Mill-drill_X_servo_way-1,1,120.9 x 20 x 2,1,no place for the clamps
+Outlines,J169_H-Mill-drill_X_servo_way1,1,120.9 x 20 x 2,1,no place for the clamps
+Outlines,J174_H-Mill-drill_Clamp_drive,1,41 x 33 x 30,4,needs more metal along two axes
+Outlines,J181_H-Mill-drill_Braked_servo_Z,1,121.9 x 20 x 2,1,no place for the clamps
+Outlines,J182_H-Mill-drill_Braked_servo_Z,1,42 x 42 x 38,5,needs more metal along two axes
+Outlines,J187_H-Polymer_transfer_drive-1,1,93.5 x 74 x 40,4,cutter too long over so high a blank
+Outlines,J190_H-Polymer_transfer_drive-1_second_stage,1,68 x 52 x 32,3,needs more metal along two axes
+Outlines,J191_H-Polymer_transfer_drive-1_second_stage,1,58 x 40 x 37,4,metal stays behind
+Outlines,J193_H-Polymer_transfer_drive1,1,93.5 x 74 x 40,4,cutter too long over so high a blank
+Outlines,J197_H-Polymer_transfer_drive1_second_stage,1,58 x 40 x 37,4,metal stays behind
+Outlines,J199_H-Polymer_Y_linear_motor-1,1,64 x 28 x 6,2,too thin to be turned over
+Outlines,J202_H-Polymer_Y_linear_motor1,1,64 x 28 x 6,2,too thin to be turned over
+Outlines,J207_H-Polymer_Z_screw_module,1,16 x 14 x 3,1,no place for the clamps
+Outlines,J214_H-Stock-saw_Lock_screw-234,1,57.5 x 45 x 29,3,needs more metal along two axes
+Outlines,J218_H-Stock-saw_Linear_motor_guide,1,471.5 x 105 x 73.25,3,too big
+Outlines,J220_H-Stock-saw_Z_screw_column,1,170 x 85.75 x 71.5,4,too big
+Outlines,J227_H-Turning_Guided_electric_lift,1,68 x 22 x 20,2,no place for the clamps
+Outlines,J233_L-Issue-rack_X_motor_guide-105,1,370 x 60 x 8,1,no place for the clamps
+Outlines,J239_L-Issue-rack_Y_linear_motor_guide-350,1,138 x 84 x 48,3,too big
+Outlines,J241_L-Issue-rack_Y_linear_motor_guide310,1,94 x 90 x 66.5,3,needs more metal along two axes
+Outlines,J244_L-Issue-rack_braked_Z_track,1,87.55 x 74 x 47,3,needs more metal along two axes
+Outlines,J245_L-Issue-rack_braked_Z_track,1,50 x 40 x 35,4,metal stays behind
+Outlines,J247_L-Lot-gate_Servo_linear_guide,1,93 x 79 x 69,4,needs more metal along two axes
+Outlines,J249_L-Recovery-bench_X_belt_axis,1,94 x 82 x 58.5,3,too high with the metal that the bars need
+Outlines,J251_L-Recovery-bench_Y_guided_belt,1,139.25 x 96 x 76.88,4,too big
+Outlines,J252_L-Recovery-bench_Braked_rack_drive,1,82 x 44 x 3,1,no place for the clamps
+Outlines,J259_N01_jaw_drive-1,1,130.5 x 70 x 60,5,too big
+Outlines,J261_N01_jaw_drive1,1,44 x 40 x 38,5,needs more metal along two axes
+Outlines,J265_N01_jaw_drive1,1,135.5 x 106 x 40,4,too big
+Outlines,J267_N01_linear_motor-1,1,202.5 x 19 x 16,3,needs more metal along two axes
+Outlines,J273_N01_linear_motor1,1,204.25 x 38 x 20,4,needs more metal along two axes
+Outlines,J276_N01_linear_motor1,1,309 x 48.5 x 18,4,too big
+Outlines,J285_N03_brakedZ,1,44 x 40 x 24.85,4,needs more metal along two axes
+Outlines,J289_N03_brakedZ_second_stage,1,62 x 42 x 39,5,needs more metal along two axes
+Outlines,J296_N04_encoded_belt_brake,1,20 x 6 x 4,1,no place for the clamps
+Outlines,J300_N05_linear_drive,1,82 x 22 x 4,1,no place for the clamps
+Outlines,J303_N05_Y_servo_way,1,77 x 60 x 2.5,1,no place for the clamps
+Outlines,J309_N06_Y_belt_way-1,1,62 x 41 x 38,3,needs more metal along two axes
+Outlines,J311_N06_Y_belt_way-1,1,60 x 48 x 33,3,needs more metal along two axes
+Outlines,J315_N06_Y_belt_way1,1,62 x 41 x 38,3,needs more metal along two axes
+Outlines,J317_N06_Y_belt_way1,1,70 x 44 x 24,4,needs more metal along two axes
+Outlines,J318_N06_Lift_screw-1,1,38 x 19 x 6,3,too thin to be turned over
+Outlines,J321_N06_Lift_screw-1,1,67.73 x 46 x 32,6,needs more metal along two axes
+Outlines,J335_N07_shear_drive,1,182 x 102.1 x 40,3,too big
+Outlines,J338_N08_draw_servo,1,567 x 89 x 77.25,4,too big
+Outlines,J339_N08_draw_servo,1,89 x 84 x 48,3,cutter too long over so high a blank
+Outlines,J342_N08_Y_linear_motor-1,1,108 x 60 x 24,3,too big
+Outlines,J345_N08_Y_linear_motor1,1,108 x 60 x 24,3,too big
+Outlines,J346_N09_Linear_motor_trackL,1,64.25 x 42 x 30,4,needs more metal along two axes
+Outlines,J355_N09_Gate_servo,1,48 x 37.8 x 30,3,needs more metal along two axes
+Outlines,J358_N09_Servo_wedge_liftL,1,77.5 x 38 x 28,4,needs more metal along two axes
+Outlines,J359_N09_Servo_wedge_liftL,1,48.5 x 48 x 38,4,needs more metal along two axes
+Outlines,J363_N09_Servo_wedge_liftR,1,546 x 59 x 26.5,2,too big
+Outlines,J364_N09_Servo_wedge_liftR,1,40 x 29 x 28,4,metal stays behind
+Outlines,J365_N09_Servo_wedge_liftR,1,48 x 39.5 x 18,4,needs more metal along two axes
+Outlines,J366_N10_servo_rail-1,1,50.8 x 34 x 6.6,2,too thin to be turned over
+Outlines,J367_N10_servo_rail-1,1,136.95 x 70.1 x 60,4,too big
+Outlines,J368_N10_servo_rail1,1,64 x 22 x 6.6,2,too thin to be turned over
+Outlines,J371_N10_servo_rail0,1,52 x 34 x 6.6,2,too thin to be turned over
+Outlines,J376_N10_nest_lift,1,98 x 27 x 20,5,no place for the clamps
+Outlines,J378_N10_guided_lift-1,1,121.8 x 88 x 80,5,too big
+Outlines,J384_N11_Z_servo_guide,1,60 x 12 x 1.5,1,no flat face at its ends
+Outlines,J386_N14_X_motor,1,382 x 64 x 43,3,no flat face at its ends
+Outlines,J387_N14_X_motor,1,124 x 111 x 98,4,too big
+Outlines,J390_N14_-408_linear_motor,1,100 x 76 x 49,3,needs more metal along two axes
+Outlines,J392_N14_408_linear_motor,1,79 x 61 x 28,4,needs more metal along two axes
+Outlines,J399_N14_brake_drive,1,94 x 78.85 x 42,5,too high with the metal that the bars need
+Outlines,J402_N14_brake_drive,1,59.73 x 46 x 21,2,needs more metal along two axes
+Outlines,J407_N15_belt_axis,1,99.5 x 48 x 35,5,no place for the clamps
+Outlines,J408_N15_guided_cam_drive,1,86.25 x 69 x 41.25,3,needs more metal along two axes
+Outlines,J409_N15_guided_cam_drive,1,123 x 81 x 71,3,too big
+Outlines,J411_N15_lift_drive,1,44 x 36 x 20,4,needs more metal along two axes
+Outlines,J413_N15_lift_drive,1,48.85 x 46 x 38,4,metal stays behind
+Outlines,J414_N16_X_drive_L,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J416_N16_X_drive_L,1,351.45 x 20 x 1,1,no flat face at its ends
+Outlines,J417_N16_X_drive_R,1,28.9 x 20 x 1,1,no flat face at its ends
+Outlines,J419_N16_X_drive_R,1,351.45 x 20 x 1,1,no flat face at its ends
+Outlines,J424_N16_Y_linear_motor_L,1,471.9 x 14 x 2,1,no place for the clamps
+Outlines,J426_N16_Y_linear_motor_R,1,124 x 46 x 35,3,too big
+Outlines,J428_N16_Y_linear_motor_R,1,218 x 146.2 x 70,4,too big
+Outlines,J429_N16_Y_linear_motor_R,1,48 x 41 x 32,3,needs more metal along two axes
+Outlines,J436_N16_Lift_stage_L,1,60 x 53.33 x 40,3,needs more metal along two axes
+Outlines,J437_N16_Lift_stage_L,1,20 x 8 x 3,1,no place for the clamps
+Outlines,J439_N16_Lift_stage_R,1,60 x 46 x 14,4,needs more metal along two axes
+Outlines,J440_N16_Lift_stage_R,1,60 x 53.33 x 40,4,metal stays behind
+Outlines,J441_N16_Lift_stage_R,1,20 x 8 x 3,1,no place for the clamps
+Outlines,J444_N18_Lift_drive_inner,1,108 x 84 x 38,4,too big
+Outlines,J447_N18_Lift_drive_outer,1,108 x 84 x 38,4,too big
+Outlines,J449_N18_Cross_wedge-1,1,31 x 13 x 1,1,no flat face at its ends
+Outlines,J453_N18_Cross_wedge1,1,31 x 13 x 1,1,no flat face at its ends
+Outlines,J458_N18_Origin_wedge-1,1,52 x 42 x 38,4,needs more metal along two axes
+Outlines,J462_N19_Servo_rail-355,1,60 x 47.5 x 4,1,no place for the clamps
+Outlines,J463_N19_Servo_rail315,1,60 x 47.5 x 4,1,no place for the clamps
+Outlines,J467_N19_Cascade_1_0,1,120 x 74 x 33,3,needs more metal along two axes
+Outlines,J470_N19_Cascade_0_0,1,68 x 58.55 x 32,4,needs more metal along two axes
+Outlines,J472_N19_Cascade_0_0,1,115 x 32 x 30,3,too big
+Outlines,J473_S-Dry-exchange_entry_slide,1,82 x 32 x 6,2,too thin to be turned over
+Outlines,J474_S-Dry-exchange_entry_slide,1,124 x 66 x 51.65,3,needs more metal along two axes
+Outlines,J475_S-Dry-exchange_entry_slide,1,142.5 x 97 x 63,3,too big
+Outlines,J477_S-Dry-exchange_exit_slide,1,124 x 66 x 51.65,3,needs more metal along two axes
+Outlines,J478_S-Dry-exchange_exit_slide,1,142.5 x 97 x 63,3,too big
+Outlines,J479_S-Dry-exchange_Brake_linear_motor_Y,1,558 x 82 x 51.5,4,too big
+Outlines,J481_S-Reference-witness_Linear_motor_track,1,24.45 x 7 x 1,1,no flat face at its ends
+Outlines,J488_S-Service-cassette_PlugDrive,1,58 x 48 x 27.75,3,needs more metal along two axes
+Outlines,J493_S-Service-cassette_BrakeLift,1,20 x 8 x 5,1,no place for the clamps
+Outlines,J494_S-Service-cassette_BrakeLift,1,153 x 56 x 45,5,too big
+Outlines,J496_S-Utility-witness_Encoder_belt_axis,1,94 x 60 x 45,3,cutter too long over so high a blank
+Outlines,J497_S-Utility-witness_Encoder_belt_axis,1,74 x 60 x 21,4,needs more metal along two axes
+Outlines,J503_N16_Y_linear_motor_R,1,32 x 17.2 x 14,4,needs more metal along two axes
 Programs,Jigs_J01,1,500 x 285 x 20,1,too big
 Programs,Jigs_J02,1,530 x 328 x 20,1,too big
 Programs,Jigs_J04,1,450 x 355 x 20,1,too big
@@ -628,7 +533,7 @@ Programs,Jigs_J23,1,580 x 240 x 20,1,too big
 Programs,Jigs_J24,1,260 x 250 x 20,1,too big
 Programs,Jigs_J25,1,600 x 300 x 20,1,too big
 Programs,L-Dispatch-station_001,1,338 x 246 x 184,1,too big
-Programs,L-Dispatch-station_004,1,150 x 144 x 108,4,too big
+Outlines,L-Dispatch-station_004,1,150 x 144 x 108,4,too big
 Programs,L-Dispatch-station_006,1,128 x 20 x 8,2,too big
 Programs,L-Dispatch-station_007,1,128 x 20 x 8,2,too big
 Programs,L-Dispatch-station_012,1,335 x 120 x 6,2,too big
@@ -638,7 +543,7 @@ Programs,L-Dispatch-station_024,1,116 x 48 x 48,1,too big
 Programs,L-Dispatch-station_025,1,116 x 48 x 48,1,too big
 Programs,L-Dispatch-station_026,1,116 x 48 x 48,1,too big
 Programs,L-Issue-rack_001,1,760 x 500 x 7,4,too big
-Programs,L-Issue-rack_005,1,360 x 120 x 23,2,too big
+Outlines,L-Issue-rack_005,1,360 x 120 x 25,3,too big
 Programs,L-Issue-rack_014,1,338 x 40 x 40,2,too big
 Programs,L-Issue-rack_015,1,338 x 40 x 40,3,too big
 Programs,L-Issue-rack_016,1,338 x 40 x 40,3,too big
@@ -663,22 +568,23 @@ Programs,N01_036,1,250 x 29.24 x 12,1,too big
 Programs,N01_037,1,250 x 29.24 x 12,1,too big
 Programs,N01_038,1,250 x 29.24 x 12,1,too big
 Programs,N01_039,1,250 x 29.24 x 12,1,too big
-Programs,N01_040,1,800 x 800 x 54,3,too big
-Programs,N01_041,1,716.5 x 40 x 14,3,too big
-Programs,N01_042,1,668.5 x 40 x 14,3,too big
+Outlines,N01_040,1,800 x 800 x 54,3,too big
+Outlines,N01_041,1,716.5 x 40 x 14,4,too big
+Outlines,N01_042,1,668.5 x 40 x 14,4,too big
 Programs,N01_045,1,1210 x 40 x 10,2,too big
 Programs,N01_046,1,1210 x 40 x 10,2,too big
 Programs,N01_050,1,100 x 96 x 5,1,no place for the clamps
-Programs,N01_089,1,756 x 174 x 12,1,too big
+Outlines,N01_089,1,756 x 174 x 12,2,too big
+Outlines,N01_X2_jaw_drive-1_rail,1,169.9 x 20 x 8,3,too big
 Programs,N02_001,1,490 x 230 x 8,1,an axis ends before the hole or the edge
 Programs,N02_013,1,186 x 28 x 12,3,too big
 Programs,N02_029,1,502 x 242 x 10,1,too big
 Programs,N03_001,1,600 x 450 x 312,1,too big
 Programs,N03_002,1,200 x 160 x 100,1,cutter too long over so high a blank
-Programs,N03_026,1,117 x 28 x 22,2,too big
+Programs,N03_026,1,117 x 28 x 25,2,too big
 Programs,N03_027,1,118 x 36 x 28,3,too big
 Programs,N03_028,1,612 x 462 x 10,1,too big
-Programs,N03_029,1,334 x 45 x 38,5,too big
+Outlines,N03_029,1,334 x 45 x 40,5,too big
 Programs,N04_001,1,760 x 600 x 8,3,too big
 Programs,N04_002,1,530 x 62 x 50,2,too big
 Programs,N04_008,1,370 x 108 x 10,1,too big
@@ -691,14 +597,16 @@ Programs,N04_026,1,240 x 100 x 35,3,too big
 Programs,N04_027,1,390 x 60 x 40,2,too big
 Programs,N04_029,1,290 x 40 x 12,2,too big
 Programs,N04_030,1,772 x 612 x 10,2,too big
+Outlines,N04_X2_X_cam_box_housing,1,94 x 37.1 x 35,4,cutter too long over so high a blank
+Outlines,N04_Y5_Y_cam_box_housing,1,94 x 41.1 x 40,4,no place for the clamps
 Programs,N05_002,1,108 x 18 x 18,1,too big
 Programs,N05_003,1,108 x 18 x 18,1,too big
-Programs,N05_004,1,110 x 100 x 14,2,too big
+Programs,N05_004,1,110 x 100 x 14,3,too big
 Programs,N05_005,1,110 x 100 x 14,3,too big
-Programs,N05_009,1,320 x 136 x 14,2,too big
-Programs,N05_010,1,40 x 14 x 14,1,no place for the clamps
-Programs,N05_011,1,40 x 14 x 14,1,no place for the clamps
-Programs,N05_014,1,40 x 14 x 14,1,no place for the clamps
+Programs,N05_009,1,320 x 136 x 15,2,too big
+Outlines,N05_010,1,40 x 15 x 14,3,no place for the clamps
+Outlines,N05_011,1,40 x 15 x 14,3,no place for the clamps
+Outlines,N05_014,1,40 x 15 x 14,3,no place for the clamps
 Programs,N05_022,1,16 x 14 x 14,2,no place for the clamps
 Programs,N05_029,1,16 x 14 x 14,2,no place for the clamps
 Programs,N05_039,1,1170 x 230 x 12,2,too big
@@ -713,17 +621,24 @@ Programs,N06_024,1,116 x 48 x 40.8,1,too big
 Programs,N06_025,1,116 x 48 x 40.8,1,too big
 Programs,N06_026,1,116 x 48 x 40.8,1,too big
 Programs,N06_027,1,116 x 48 x 40.8,1,too big
+Outlines,N06_X1_Closing_slide-1_slider_jaw-1,1,60.9 x 40.1 x 25.5,4,needs more metal along two axes
+Outlines,N06_X1_Closing_slide1_slider_jaw1,1,58.2 x 56.6 x 31.5,4,needs more metal along two axes
+Outlines,N06_Y2_Y_belt_way-1_rail,1,636.8 x 32 x 8,3,too big
+Outlines,N06_Y2_Y_belt_way1_rail,1,636.8 x 32 x 8,2,too big
 Programs,N07_001,1,810 x 570 x 8,3,too big
-Programs,N07_008,1,230 x 100 x 28,1,cutter too long over so high a blank
+Programs,N07_008,1,230 x 100 x 28,2,cutter too long over so high a blank
 Programs,N07_027,1,137 x 44 x 36,1,too big
 Programs,N07_029,1,137 x 44 x 36,1,too big
 Programs,N07_039,1,342 x 70 x 46,2,too big
 Programs,N07_041,1,822 x 585 x 10,2,too big
-Programs,N07_042,1,148 x 60 x 30,2,too big
+Outlines,N07_042,1,148 x 60 x 30,3,too big
+Outlines,N07_043,1,54 x 54 x 2,2,no place for the clamps
+Outlines,N07_Y2_Y_servo_rail_second_stage_rail,1,354.4 x 20 x 8,2,too big
+Outlines,N07_Z7_lift_servo-1_slider_lift,1,47.4 x 43.1 x 10.5,3,both sides reach below the bars
 Programs,N08_001,1,880 x 600 x 8,3,too big
 Programs,N08_002,1,211 x 192 x 15,2,too big
 Programs,N08_003,1,192 x 176 x 75,2,too big
-Programs,N08_005,1,91 x 36 x 26,1,cutter too long over so high a blank
+Programs,N08_005,1,91 x 36 x 26,2,cutter too long over so high a blank
 Programs,N08_007,1,450 x 114 x 14,1,too big
 Programs,N08_008,1,450 x 114 x 14,1,too big
 Programs,N08_021,1,132 x 18 x 12,2,too big
@@ -741,13 +656,14 @@ Programs,N08_060,1,119 x 30.75 x 12,1,too big
 Programs,N08_061,1,119 x 30.75 x 12,1,too big
 Programs,N08_062,1,119 x 30.75 x 12,1,too big
 Programs,N08_063,1,119 x 30.75 x 12,1,too big
+Outlines,N08_Z4_Z_servo_housing,1,110 x 60 x 50,4,too big
 Programs,N09_001,1,640 x 600 x 339,3,too big
-Programs,N09_007,1,210 x 92 x 24,1,cutter too long over so high a blank
-Programs,N09_008,1,210 x 92 x 24,1,cutter too long over so high a blank
+Programs,N09_007,1,210 x 92 x 24,2,cutter too long over so high a blank
+Programs,N09_008,1,210 x 92 x 24,2,cutter too long over so high a blank
 Programs,N09_010,1,356 x 232 x 12,2,too big
 Programs,N09_011,1,132 x 18 x 12,2,too big
 Programs,N09_012,1,132 x 18 x 12,2,too big
-Programs,N09_035,1,245 x 25 x 18,3,too big
+Programs,N09_035,1,245 x 25 x 18,4,too big
 Programs,N09_038,1,819.5 x 652 x 10,2,too big
 Programs,N09_039,1,116 x 48 x 12,1,too big
 Programs,N09_040,1,116 x 48 x 12,1,too big
@@ -757,7 +673,8 @@ Programs,N09_043,1,119 x 30.75 x 12,1,too big
 Programs,N09_044,1,119 x 30.75 x 12,1,too big
 Programs,N09_045,1,119 x 30.75 x 12,1,too big
 Programs,N09_046,1,119 x 30.75 x 12,1,too big
-Programs,N09_049,1,540 x 248 x 14,3,too big
+Outlines,N09_049,1,540 x 248 x 14,4,too big
+Outlines,N09_Z3_Servo_wedge_liftL_rail,1,103.9 x 20 x 8,2,too big
 Programs,N10_020,1,64 x 22 x 5,1,no place for the clamps
 Programs,N10_021,1,64 x 22 x 5,1,no place for the clamps
 Programs,N10_024,1,224 x 20 x 18,2,too big
@@ -769,12 +686,16 @@ Programs,N10_030,1,116 x 48 x 15,1,too big
 Programs,N10_031,1,116 x 48 x 15,1,too big
 Programs,N10_032,1,116 x 48 x 40,1,too big
 Programs,N10_033,1,116 x 48 x 40,1,too big
+Outlines,N10_X1_force_gripper_housing,1,138 x 62.2 x 20,5,too big
+Outlines,N10_Z7_braked_shoe_cylinder_housing,1,130 x 120 x 44,3,too big
 Programs,N11_001,1,420 x 360 x 290,1,too big
 Programs,N11_007,1,240 x 100 x 10,1,cutter too long over so high a blank
 Programs,N11_008,1,240 x 100 x 10,1,cutter too long over so high a blank
 Programs,N11_009,1,198 x 100 x 12,2,cutter too long over so high a blank
+Programs,N11_011,1,12 x 10 x 4.6,2,no place for the clamps
+Programs,N11_013,1,12 x 10 x 4.6,2,no place for the clamps
 Programs,N11_024,1,432 x 377 x 10,1,too big
-Programs,N11_025,1,68 x 44 x 20,3,no place for the clamps
+Outlines,N11_025,1,68 x 44 x 20,3,no place for the clamps
 Programs,N12_001,1,56 x 14 x 14,2,no place for the clamps
 Programs,N12_003,1,56 x 14 x 14,2,no place for the clamps
 Programs,N12_005,1,760 x 300 x 6,1,too big
@@ -785,12 +706,14 @@ Programs,N12_032,1,846 x 312 x 10,1,too big
 Programs,N13_001,1,920 x 620 x 10,2,too big
 Programs,N13_002,1,280 x 140 x 6,1,no place for the clamps
 Programs,N13_006,1,520 x 120 x 30,2,too big
+Programs,N13_007,1,480 x 50 x 32,2,too big
 Programs,N13_010,1,80 x 60 x 5,1,no place for the clamps
 Programs,N13_033,1,932 x 632 x 10,2,too big
-Programs,N14_001,1,294 x 60 x 56,2,too big
-Programs,N14_002,1,294 x 60 x 56,1,too big
-Programs,N14_003,1,294 x 60 x 56,3,too big
-Programs,N14_004,1,294 x 60 x 56,2,too big
+Outlines,N13_X1_Index_actuator_housing,1,56 x 40 x 30,4,metal stays behind
+Outlines,N14_001,1,294 x 64 x 60,4,too big
+Outlines,N14_002,1,294 x 64 x 60,3,too big
+Outlines,N14_003,1,294 x 64 x 60,4,too big
+Outlines,N14_004,1,294 x 64 x 60,4,too big
 Programs,N14_023,1,860 x 40 x 5,2,too big
 Programs,N14_026,1,106 x 40 x 10,1,too big
 Programs,N14_027,1,860 x 50 x 5,2,too big
@@ -804,15 +727,19 @@ Programs,N14_035,1,116 x 48 x 48,1,too big
 Programs,N14_036,1,116 x 48 x 48,1,too big
 Programs,N14_037,1,116 x 48 x 48,1,too big
 Programs,N14_038,1,116 x 48 x 48,1,too big
-Programs,N14_039,1,294 x 48 x 32,3,too big
-Programs,N14_040,1,294 x 48 x 32,3,too big
-Programs,N14_041,1,294 x 48 x 32,3,too big
-Programs,N14_042,1,294 x 48 x 32,3,too big
+Programs,N14_039,1,294 x 48 x 35,3,too big
+Programs,N14_040,1,294 x 48 x 35,3,too big
+Programs,N14_041,1,294 x 48 x 35,3,too big
+Programs,N14_042,1,294 x 48 x 35,3,too big
+Outlines,N14_Y2_-408_linear_motor_rail,1,633.4 x 27 x 8,1,too big
+Outlines,N14_Y2_408_linear_motor_rail,1,596.9 x 20 x 8,2,too big
 Programs,N15_001,1,560 x 400 x 375,1,too big
-Programs,N15_011,1,20 x 20 x 4.5,1,no place for the clamps
+Programs,N15_011,1,20 x 20 x 5,1,no place for the clamps
 Programs,N15_019,1,130 x 50 x 20,1,D8 comes 4.7 mm below the blank
 Programs,N15_021,1,164 x 145 x 100,2,too big
 Programs,N15_039,1,609 x 412 x 10,1,too big
+Outlines,N15_X1_locking_gripper_slider_feed,1,125 x 59.4 x 11.5,3,too big
+Outlines,N15_Y2_belt_axis_coupling_housing,1,44.3 x 42.3 x 40,4,metal stays behind
 Programs,N16_013,1,132 x 18 x 12,2,too big
 Programs,N16_014,1,132 x 18 x 12,2,too big
 Programs,N16_027,1,840 x 590 x 350,4,too big
@@ -829,13 +756,15 @@ Programs,N16_041,1,119 x 30.75 x 12,1,too big
 Programs,N16_042,1,119 x 30.75 x 12,1,too big
 Programs,N16_043,1,119 x 30.75 x 12,1,too big
 Programs,N16_044,1,540 x 320 x 8,2,too big
-Programs,N16_049,1,540 x 230 x 14,3,too big
+Outlines,N16_049,1,540 x 230 x 14,4,too big
+Outlines,N16_F8_Pressure_servo_housing,1,100 x 48 x 45,4,cutter too long over so high a blank
+Outlines,N16_Y3_Y_linear_motor_R_rail,1,501.8 x 32 x 8,3,too big
 Programs,N17_001,1,850 x 250 x 5,1,too big
 Programs,N17_021,1,850 x 370 x 5,1,too big
 Programs,N17_022,1,850 x 370 x 5,1,too big
 Programs,N17_024,1,862 x 262 x 10,2,too big
-Programs,N17_025,1,850 x 250 x 5,1,too big
-Programs,N17_026,1,740 x 120 x 26,3,too big
+Outlines,N17_025,1,850 x 250 x 5,2,too big
+Outlines,N17_026,1,740 x 120 x 26,3,too big
 Programs,N18_001,1,620 x 540 x 8,2,too big
 Programs,N18_002,1,1055 x 620 x 8,2,too big
 Programs,N18_005,1,540 x 220 x 16,2,too big
@@ -854,6 +783,8 @@ Programs,N18_051,1,620 x 190 x 8,1,too big
 Programs,N18_052,1,620 x 580 x 8,2,too big
 Programs,N19_001,1,350 x 342 x 40,2,too big
 Programs,N19_002,1,350 x 342 x 40,2,too big
+Programs,N19_003,1,200 x 9 x 7,2,no place for the clamps
+Outlines,N19_004,1,200 x 13 x 8,2,no place for the clamps
 Programs,N19_035,1,710 x 206 x 18,1,too big
 Programs,N19_036,1,722 x 597 x 10,2,too big
 Programs,N19_037,1,217 x 48 x 12,1,too big
@@ -865,12 +796,18 @@ Programs,N19_042,1,234 x 39.1 x 32.3,1,too big
 Programs,N19_043,1,234 x 39.1 x 32.3,1,too big
 Programs,N19_044,1,234 x 39.1 x 32.3,1,too big
 Programs,N19_046,1,102 x 42 x 8,2,too big
+Outlines,N19_Z3_Cascade_1_0_rail,1,141.9 x 20 x 8,3,too big
+Outlines,N19_Z4_Cascade_0_0_rail,1,120.9 x 20 x 8,2,too big
+Outlines,N20_008,1,350 x 64 x 10,3,needs more metal along two axes
 Programs,N20_009,1,350 x 5 x 2,1,no place for the clamps
 Programs,N20_010,1,350 x 5 x 2,1,no place for the clamps
 Programs,N20_020,1,524 x 10 x 4,1,too big
 Programs,N20_023,1,618 x 536 x 10,3,too big
+Outlines,N20_Z3_Lift_slide-1_housing,1,20 x 16 x 8,2,no place for the clamps
+Outlines,N20_Z3_Lift_slide1_housing,1,20 x 16 x 8,2,no place for the clamps
 Programs,S-Dry-exchange_001,1,580 x 440 x 240,2,too big
 Programs,S-Dry-exchange_004,1,580 x 170 x 4,2,too big
+Outlines,S-Dry-exchange_006,1,150 x 144 x 64,3,too big
 Programs,S-Dry-exchange_026,1,184 x 170 x 5,2,no place for the clamps
 Programs,S-Dry-exchange_030,1,592 x 452 x 10,1,too big
 Programs,S-Reference-witness_001,1,480 x 260 x 250,3,too big
@@ -885,6 +822,7 @@ Programs,S-Service-cassette_003,1,108 x 96 x 20,2,cutter too long over so high a
 Programs,S-Service-cassette_012,1,102 x 90 x 6,1,no place for the clamps
 Programs,S-Service-cassette_019,1,300 x 120 x 20,4,too big
 Programs,S-Service-cassette_024,1,612 x 432 x 10,1,too big
+Outlines,S-Service-cassette_Z3_BrakeLift_coupling_housing,1,42.3 x 42.3 x 40,3,metal stays behind
 Programs,S-Utility-witness_001,1,460 x 360 x 7,1,too big
 Programs,S-Utility-witness_003,1,240 x 90 x 16,3,too big
 Programs,S-Utility-witness_032,1,170 x 138 x 80,1,too big
@@ -893,25 +831,104 @@ Programs,S-Utility-witness_034,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_035,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_036,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_037,1,116 x 48 x 46.92,1,too big
-Outlines,feeds_A-Datum-press_cell_seat_housing,1,28 x 28 x 9.6,1,no place for the clamps
-Outlines,feeds_N01_stub_shaft_bearing_plate,1,92 x 53.4 x 14,2,no place for the clamps
-Outlines,J007_A-Lead-comb_-1_Y_drive,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J009_A-Lead-comb_1_Y_drive,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J053_C-Offline-controls_Brake_belt_axis0,1,78 x 68 x 27.65,2,no place for the clamps
-Outlines,J100_E-Harness_-1telescopic_servo,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J102_E-Harness_1telescopic_servo,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J145_H-Datum-fixture_Brake_ram,1,20 x 8 x 2.05,0,no place for the clamps
-Outlines,J207_H-Polymer_Z_screw_module,1,16 x 14 x 3,0,no place for the clamps
-Outlines,J364_N09_Servo_wedge_liftR,1,40 x 29 x 28,2,no place for the clamps
-Outlines,J384_N11_Z_servo_guide,1,60 x 12 x 1.5,0,no place for the clamps
-Outlines,J399_N14_brake_drive,1,94 x 78.85 x 42,4,no place for the clamps
-Outlines,J414_N16_X_drive_L,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J417_N16_X_drive_R,1,28.9 x 20 x 1,0,no place for the clamps
-Outlines,J437_N16_Lift_stage_L,1,20 x 8 x 2.55,0,no place for the clamps
-Outlines,J441_N16_Lift_stage_R,1,20 x 8 x 2.55,0,no place for the clamps
-Outlines,J449_N18_Cross_wedge-1,1,31 x 13 x 1,0,no place for the clamps
-Outlines,J453_N18_Cross_wedge1,1,31 x 13 x 1,0,no place for the clamps
-Outlines,J481_S-Reference-witness_Linear_motor_track,1,24.45 x 7 x 1,0,no place for the clamps
-Outlines,N10_Z7_braked_shoe_cylinder_housing,1,130 x 120 x 44,3,no place for the clamps
-Outlines,feeds_N11_Y2_a_side_motor,1,260 x 42.08 x 4,1,no place for the clamps
-Outlines,feeds_N11_Y2_b_side_motor,1,260 x 42.08 x 4,1,no place for the clamps
+Outlines,feeds_A-Regrip-cradle_Y4_bar,1,580 x 30 x 15,2,too big
+Outlines,feeds_C-Receiver_matrix_angle_1,1,16 x 16 x 14,3,no place for the clamps
+Outlines,feeds_C-Receiver_matrix_angle_2,1,16 x 16 x 14,3,no place for the clamps
+Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,2,too thin to be turned over
+Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
+Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
+Outlines,feeds_N01_F4_a_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
+Outlines,feeds_N01_F4_b_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
+Outlines,feeds_N01_F4_b_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
+Outlines,feeds_N01_stub_shaft_stub_shaft,1,99 x 32 x 31.969,4,too high with the metal that the bars need
+Outlines,feeds_N07_F13_lever,1,58 x 18 x 6,2,too thin to be turned over
+Outlines,feeds_N07_F13_plate,1,99 x 59 x 6,2,too thin to be turned over
+Outlines,feeds_N07_press_a_column,1,105 x 44 x 39,2,too big
+Outlines,feeds_N07_press_a_ram_plate,1,59.8 x 48 x 6,2,too thin to be turned over
+Outlines,feeds_N07_press_b_column,1,105 x 44 x 39,2,too big
+Outlines,feeds_N07_press_b_ram_plate,1,59.8 x 48 x 6,2,too thin to be turned over
+Outlines,feeds_N07_scorer_a_bridge,1,50 x 11 x 6,3,no place for the clamps
+Outlines,feeds_N07_scorer_b_bridge,1,50 x 11 x 6,3,no place for the clamps
+Outlines,feeds_N08_F6_cheek_left,1,46 x 43 x 6,2,too thin to be turned over
+Outlines,feeds_N08_F6_cheek_right,1,46 x 43 x 6,2,too thin to be turned over
+Outlines,feeds_N08_F6_grooved_plate,1,192 x 160 x 14.5,4,too big
+Outlines,feeds_N08_F6_motor_bracket,1,54 x 52 x 36,3,needs more metal along two axes
+Outlines,feeds_N09_F4_coil_frame,1,132 x 83 x 24.4,5,too big
+Outlines,feeds_N11_Y2_a_side_free,1,260 x 42.075 x 4,2,too thin to be turned over
+Outlines,feeds_N11_Y2_a_side_motor,1,260 x 42.075 x 4,1,too thin to be turned over
+Outlines,feeds_N11_Y2_b_side_free,1,260 x 42.075 x 4,1,too thin to be turned over
+Outlines,feeds_N11_Y2_b_side_motor,1,260 x 42.075 x 4,2,too thin to be turned over
+Outlines,feeds_N12_jacks_tube_L,1,85 x 50 x 50,2,metal stays behind
+Outlines,feeds_N12_jacks_tube_R,1,85 x 50 x 50,2,metal stays behind
+Outlines,feeds_N13_toggle_0_body,1,64.1 x 50 x 30,5,metal stays behind
+Outlines,feeds_N13_toggle_1_body,1,64.1 x 50 x 30,5,metal stays behind
+Outlines,feeds_N16_print_bar_clamp_strip,1,174 x 15.3 x 11.129,2,too big
+Outlines,feeds_N17_F5_a_side_free,1,520 x 44.275 x 5,2,too big
+Outlines,feeds_N17_F5_a_side_motor,1,520 x 44.275 x 5,1,too big
+Outlines,feeds_N17_F5_b_side_free,1,520 x 44.275 x 5,1,too big
+Outlines,feeds_N17_F5_b_side_motor,1,520 x 44.275 x 5,2,too big
+Outlines,feeds_N17_X1_bar_front,1,765 x 25 x 19,2,too big
+Outlines,feeds_N17_X1_bar_rear,1,765 x 25 x 19,2,too big
+Outlines,feeds_N17_X1_belt_clamp,1,30 x 23.18 x 5.4,2,too thin to be turned over
+Outlines,feeds_N17_X1_cover,1,757 x 70 x 41,2,too big
+Outlines,feeds_N17_X1_lug,1,40 x 24 x 8,1,no place for the clamps
+Outlines,feeds_N17_X1_lug_clamp,1,40 x 24 x 5.4,2,no place for the clamps
+Outlines,feeds_N17_X1_post_front_1,1,370 x 30 x 10,3,too big
+Outlines,feeds_N17_X1_post_front_2,1,370 x 30 x 10,3,too big
+Outlines,feeds_N17_X1_post_rear_1,1,370 x 30 x 10,3,too big
+Outlines,feeds_N17_X1_post_rear_2,1,370 x 30 x 10,3,too big
+Outlines,feeds_N17_X1_roof_clamp,1,26 x 24 x 6.4,2,no place for the clamps
+Outlines,feeds_N17_X1_slide,1,755 x 140 x 28,2,too big
+Outlines,feeds_N17_leaf_leaf,10,221.6 x 70 x 5.6,2,both sides reach below the bars
+Outlines,feeds_N17_scale_deck,1,520 x 192 x 10,1,too big
+Outlines,feeds_N18_F6_0a_bed,1,735.95 x 26 x 10,2,too big
+Outlines,feeds_N18_F6_0a_leg_1,1,100.315 x 30 x 30,3,too big
+Outlines,feeds_N18_F6_0a_side_free,1,810 x 49.275 x 5,1,too big
+Outlines,feeds_N18_F6_0a_side_motor,1,810 x 49.275 x 5,2,too big
+Outlines,feeds_N18_F6_0b_bed,1,735.95 x 26 x 10,2,too big
+Outlines,feeds_N18_F6_0b_leg_1,1,100.315 x 30 x 30,3,too big
+Outlines,feeds_N18_F6_0b_side_free,1,810 x 49.275 x 5,2,too big
+Outlines,feeds_N18_F6_0b_side_motor,1,810 x 49.275 x 5,1,too big
+Outlines,feeds_N18_F6_1a_bed,1,505.95 x 26 x 10,2,too big
+Outlines,feeds_N18_F6_1a_side_free,1,580 x 49.275 x 5,1,too big
+Outlines,feeds_N18_F6_1a_side_motor,1,580 x 49.275 x 5,2,too big
+Outlines,feeds_N18_F6_1b_bed,1,505.95 x 26 x 10,2,too big
+Outlines,feeds_N18_F6_1b_side_free,1,580 x 49.275 x 5,2,too big
+Outlines,feeds_N18_F6_1b_side_motor,1,580 x 49.275 x 5,1,too big
+Outlines,feeds_N18_F6_2a_side_free,1,245 x 49.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_F6_2a_side_motor,1,245 x 49.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F6_2b_side_free,1,245 x 49.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F6_2b_side_motor,1,245 x 49.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_F7_a_side_free,1,220 x 44.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F7_a_side_motor,1,220 x 44.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_F7_b_side_free,1,220 x 44.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_F7_b_side_motor,1,220 x 44.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F7_c_side_free,1,156.5 x 44.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_F7_c_side_motor,1,156.5 x 44.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F7_d_side_free,1,156.5 x 44.275 x 5,2,too thin to be turned over
+Outlines,feeds_N18_F7_d_side_motor,1,156.5 x 44.275 x 5,1,too thin to be turned over
+Outlines,feeds_N18_X1_bar_front_1,1,770 x 25 x 19,2,too big
+Outlines,feeds_N18_X1_bar_front_2,1,770 x 25 x 19,2,too big
+Outlines,feeds_N18_X1_bar_rear_1,1,770 x 25 x 19,2,too big
+Outlines,feeds_N18_X1_bar_rear_2,1,770 x 25 x 19,2,too big
+Outlines,feeds_N18_X1_belt_clamp,1,40 x 24.5 x 6,2,too thin to be turned over
+Outlines,feeds_N20_X1_a_side_free,1,188 x 53.075 x 5,1,too thin to be turned over
+Outlines,feeds_N20_X1_a_side_motor,1,188 x 53.075 x 5,2,too thin to be turned over
+Outlines,feeds_N20_X1_b_side_free,1,188 x 53.075 x 5,1,too thin to be turned over
+Outlines,feeds_N20_X1_b_side_motor,1,188 x 53.075 x 5,2,too thin to be turned over
+Outlines,feeds_N20_Y2_a_belt_clamp,1,20 x 18 x 7.6,2,too thin to be turned over
+Outlines,feeds_N20_Y2_b_belt_clamp,1,20 x 18 x 7.6,2,too thin to be turned over
+Outlines,feeds_S-Service-cassette_Y1_bar_L,1,600 x 30 x 20,2,too big
+Outlines,feeds_S-Service-cassette_Y1_bar_R,1,600 x 30 x 20,2,too big
+Outlines,feeds_belt_clamp_toothed_plate,14,25 x 22 x 6,1,no cutter reaches it
+Outlines,own_N07_Y3_link,1,119 x 24.5 x 20,3,too big
+Outlines,own_N16_R7_plate,1,540 x 230 x 13,2,too big
+Outlines,own_N16_R7_strap_1,1,31 x 22 x 4.2,1,too thin to be turned over
+Outlines,own_N16_R7_strap_2,1,31 x 22 x 4.2,1,too thin to be turned over
+Outlines,own_N16_R7_wedge,1,46 x 12.1 x 7,2,too thin to be turned over
+Outlines,own_N16_Z5_housing,1,120 x 104 x 37,4,too big
+Outlines,own_N17_Z4_anchor_L,1,18 x 18 x 14,2,no place for the clamps
+Outlines,own_N17_Z4_anchor_R,1,18 x 18 x 14,2,no place for the clamps
+Outlines,units_A-Service-holder_R7_jaw-1_body,1,51 x 23.8 x 15,5,no place for the clamps
+Outlines,units_A-Service-holder_R7_jaw1_body,1,51 x 23.8 x 15,5,no place for the clamps
+Outlines,units_N06_R4_jaw-1_block,1,128.473 x 44 x 25,3,too big

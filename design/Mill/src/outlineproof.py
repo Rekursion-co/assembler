@@ -209,7 +209,7 @@ def on_grid(job, grid):
     high = old.size[2]
     if other := pair(folder, name, text):
         q = Block((folder / 'Outlines' / other).read_text(encoding='ascii', errors='replace'), grid)
-        below = mirrored(q.deep, ' TURNED' in line.split('BLOCK')[0])
+        below = mirrored(q.deep, ' TURNED, BLOCK ' in line)
     over, left = differ((np.maximum(old.deep, 0), below, high), (np.maximum(new.deep - new.face, 0), below, high), grid)
     flat = float((new.deep < new.face - 0.02).sum()) * grid * grid if new.face else 0.0
     if flat > 1.0:

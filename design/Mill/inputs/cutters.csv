@@ -30,4 +30,4 @@ T6,thread,4.0,6,18,18,90,3,25,20,threads M5 and M6
 T8,thread,6.0,6,22,22,90,3,30,22,threads M8 and M10
 R,ream,4,6,20,20,90,4,40,16,"reamer for pins, sizes 3 to 6 are changed by hand"
 B,bore,16,10,40,40,90,1,50,95,fine boring head 14 to 40 mm for bearing seats
-P,probe,4,10,40,40,90,0,50,170,touch probe
+P,probe,3,50,28,28,90,0,85,219.39,"touch probe with an infrared receiver, ball 3 mm. Its body may be 50 mm wide and end 85 mm below the nut: to be asked"

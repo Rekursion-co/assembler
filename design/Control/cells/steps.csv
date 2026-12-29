@@ -130,7 +130,7 @@ Mill,,,start,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it sh
 Mill,,,start,,,,,,prove,Pallet seated,0,,,,
 Mill,,,start,,,,,,within,Clamp motor current,,-100,400,,The clamp presses although it is open: look for chips
 Mill,,,start,,,,,,on,Radiator fan run,,,,,
-Mill,,,start,,,,,,on,Water pump run,,,,,
+Mill,,,start,,,,,,on,Water pump,,,,,
 Mill,,,start,,,,,,off,Air valves seal air,,,,,
 Mill,,,start,,,,,,on,Air valves cone air,,,,,
 Mill,,,start,,,,,,prove,Blow air switch,1,,,,No air blows into the cone of the spindle: look at its valve and its hose. Chips in the cone make the cutter run out of true
@@ -158,17 +158,25 @@ Mill,,,change,down over the tool,,,,after,off,Air valves cone air,,,,,
 Mill,,,change,spindle clamps,gone,,,before,off,Air valves drawbar,,,,,
 Mill,,,change,spindle clamps,gone,,,before,prove,Tool held,1,,,,
 Mill,,,change,spindle clamps,gone,,,before,guard,Tool held,1,,,,The tool in the spindle is loose: keep the hatches shut until the spindle stands
-Mill,,,measure,touches it.*,,,,,short,,1,,,,
+Mill,,,measure,touches it( again)?,,,,,short,,1,,,,
 Mill,,,measure,touches it.*,,,,before,prove,Tool setter,0,,,,
-Mill,,,measure,touches it.*,,,,after,length,Tool setter,2.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Take the pallet out and look at it
+Mill,,,measure,touches it( again)?,,,,after,length,Tool setter,2.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Take the pallet out and look at it
 Mill,,,measure,touches it again,,,,after,same,,0.05,,,,Cutter {cutter} got shorter while it worked: a tooth is broken. Look at the last blanks and change it
-Mill,,,measure,touches it.*,,,,after,holder,{cutter},0.1,,,,"Cutter {cutter} has another length than the last time. Look through the window: is it the right one, or did somebody put a new cutter into its holder? Then press Done. If another cutter stands in its place press Stop and drop this job."
+Mill,,,measure,touches it( again)?,,,,after,holder,{cutter},0.1,,,,"Cutter {cutter} has another length than the last time. Look through the window: is it the right one, or did somebody put a new cutter into its holder? Then press Done. If another cutter stands in its place press Stop and drop this job."
+Mill,,,measure,touches it with the probe,,,,,short,,3,,,,
+Mill,,,measure,touches it with the probe,,,,before,prove,Probe,0,,,,
+Mill,,,measure,touches it with the probe,,,,after,meet,Probe,,,,,
+Mill,,,probe,.*,,,,before,prove,Probe,0,,,,
+Mill,,,probe,.*,,,,before,guard,Probe,0,,,,The probe touches something on its way: look whether a blank or a bar stands where it should not
+Mill,,,probe,.*,,,,after,free,Probe,,,,,
+Mill,,,probe,touches .*,,,,after,meet,Probe,,,,,
 Mill,,,mill,to the corner|cuts,,,,before,spin,Spindle motor,{rpm},,,,
 Mill,,,mill,to the corner|cuts,,,steel,before,on,Oil mist unit,,,,,
 Mill,,,mill,cuts,,,,before,lift,Z,5,,,,
 Mill,,,mill,cuts,,,,after,wear,{cutter},,,,,
-Mill,,,change|swap|store|hatch|measure,.*,,,,before,off,Oil mist unit,,,,,
-Mill,,,change|swap|store|hatch|measure,.*,,,,before,spin,Spindle motor,0,,,,
+Mill,,,change|swap|store|hatch|measure|probe,.*,,,,before,off,Oil mist unit,,,,,
+Mill,,,change|swap|store|hatch|measure|probe,.*,,,,before,spin,Spindle motor,0,,,,
+Mill,,,change,out of the clip|into the clip,,,,before,feed,,10,,,,
 Mill,,,change,spindle lets go,gone,,,before,free,Tool held,,,,,
 Mill,,,change,spindle lets go,gone,,,before,prove,Air pressure,1,,,,
 Mill,,,change,spindle lets go,gone,,,before,on,Air valves drawbar,,,,,
@@ -176,7 +184,7 @@ Mill,,,change,spindle lets go,gone,,,before,prove,Tool held,0,,,,The spindle doe
 Mill,,,end,,,,,,off,Air valves drawbar,,,,,
 Mill,,,end,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
 Mill,,,end,,,,,,spin,Suction motor,0,,,,
-Mill,,,end,,,,,,off,Water pump run,,,,,
+Mill,,,end,,,,,,off,Water pump,,,,,
 Mill,,,end,,,,,,off,Radiator fan run,,,,,
 LongMill,,,start,,,,,,prove,Filter thermostat,1,,,,
 LongMill,,,start,,,,,,guard,Filter thermostat,1,,,,
@@ -187,7 +195,7 @@ LongMill,,,start,,,,,,guard,Air pressure,1,,,180,
 LongMill,,,start,,,,,,prove,Tool released,0,,,,
 LongMill,,,start,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
 LongMill,,,start,,,,,,on,Radiator fan run,,,,,
-LongMill,,,start,,,,,,on,Water pump run,,,,,
+LongMill,,,start,,,,,,on,Water pump,,,,,
 LongMill,,,start,,,,,,off,Air valves seal air,,,,,
 LongMill,,,start,,,,,,on,Air valves cone air,,,,,
 LongMill,,,start,,,,,,prove,Blow air switch,1,,,,No air blows into the cone of the spindle: look at its valve and its hose. Chips in the cone make the cutter run out of true
@@ -259,6 +267,7 @@ LongMill,,,mill,cuts,,,,before,lift,Z,5,,,,
 LongMill,,,mill,cuts,,,,after,wear,{cutter},,,,,
 LongMill,,,change|store|load|measure,.*,,,,before,off,Oil mist unit,,,,,
 LongMill,,,change|store|load|measure,.*,,,,before,spin,Spindle motor,0,,,,
+LongMill,,,change,out of the clip|into the clip,,,,before,feed,,10,,,,
 LongMill,,,change,spindle lets go,gone,,,before,free,Tool held,,,,,
 LongMill,,,change,spindle lets go,gone,,,before,prove,Air pressure,1,,,,
 LongMill,,,change,spindle lets go,gone,,,before,on,Air valves drawbar,,,,,
@@ -266,7 +275,7 @@ LongMill,,,change,spindle lets go,gone,,,before,prove,Tool held,0,,,,The spindle
 LongMill,,,end,,,,,,off,Air valves drawbar,,,,,
 LongMill,,,end,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
 LongMill,,,end,,,,,,spin,Suction motor,0,,,,
-LongMill,,,end,,,,,,off,Water pump run,,,,,
+LongMill,,,end,,,,,,off,Water pump,,,,,
 LongMill,,,end,,,,,,off,Radiator fan run,,,,,
 Motors,hall,,start,,,,,,spin,Filter fan speed,2400,,,,
 Motors,hall,,start,,,,,,keep,Air pump motor,Air pressure,pump_on_bar,air_bar,,

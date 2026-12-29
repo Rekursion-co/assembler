@@ -99,4 +99,7 @@ def main(design):
 
 
 if __name__ == '__main__':
-    main(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else work.DESIGN)
+    where = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else work.DESIGN
+    if not (where / 'Mill/proof').is_dir():  # else it would write an empty table over a good one
+        sys.exit(f'flanks.py: {where} holds no milling programs')
+    main(where)

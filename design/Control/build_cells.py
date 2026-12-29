@@ -10,12 +10,12 @@ Tables for people, in cells/: axes.csv (which program unit moves an axis), signa
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
 
-import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collections as C
+import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, tempfile, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, disc, jobs, lie, longbed, loops as cable, pull, turn
+import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -25,7 +25,20 @@ TRAY = dict(
     kind='turn', per_turn='360', low='-1e9', high='1e9', home='0', speed='7200', accel='20000'
 )  # the motor of an axis in a tray, 1200 turns a minute at most
 OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
-rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+
+
+def rd(p):
+    """A table. A sentence with a comma and without quotes would push the next column into the wrong place, and nobody would see it before the page of the machine says half a sentence."""
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for i, r in enumerate(rows, 2):
+        if None in r or None in r.values():
+            raise ValueError(
+                f'{pathlib.Path(p).name}, line {i}: {"more" if None in r else "fewer"} columns than in the first line'
+            )
+    return rows
+
+
 z = lambda v: round(v, 4) + 0.0
 
 
@@ -61,8 +74,15 @@ class Tables:
 
 def trays(t, L=None):
     """The lists of the axis cell, one for each kind of tray, made from the model of the axes. Only those that were played with a full tray beside them."""
-    out = []
-    for name, played, signed, rows, more in L or _trays():
+    out, L = [], L or _trays()
+    at = lambda r: tuple(float(q[2:]) for q in r['to'].split(';') if q[:2] in ('X=', 'Y='))  # noqa: E731
+    rack = {at(r) for *_, rows, _ in L for r in rows if r['what'] in fixed()[1:]}
+    for name, played, signed, rows, more in L:
+        for r in rows:
+            if r['what'] not in fixed() and at(r) in rack:
+                t.wrong(
+                    f"{name}: '{r['what']}' goes to the rack of bits, and AT_RACK in design/Axis/src/program.py does not name it. In the second place the table would move away with the bit in its latch"
+                )
         if not played:
             t.wrong(f'{name} was not played as it is now: run design/Axis/src/lists.py --play')
         elif not signed:
@@ -86,6 +106,11 @@ def screws(t):
             seen |= {h[0] for h in q.get('see', ())}
             if q.get('hole', 0) and q['hole'] not in seen:
                 t.wrong(f"{name} step {k}: the driver goes to hole {q['hole']}, which no picture has shown before")
+
+
+def fixed():
+    """The moves of the axis cell that go to a place on its table and not on a tray, so they stay where they are when a tray lies in the second place."""
+    return ['home', *own('Axis', 'lists').pr.AT_RACK]
 
 
 @functools.lru_cache(None)
@@ -169,6 +194,8 @@ def axes(t):
             c['apart'] = float(r['apart'])
             if len(D_) < 2:
                 t.wrong(f"axis {r['axis']} has one motor, so apart means nothing")
+        if r['follow']:  # it may lag less than the other axes
+            c['follow'] = float(r['follow'])
         if kind == 'small':
             c.update(stroke=z(hi - lo), speed=c['v'], inpos=0.35)
         switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)
@@ -586,10 +613,10 @@ def work(t, units):
     """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
     p = D / t.cell / 'data'
     if t.cell == 'Mill':
-        secs, thick = {q['name']: q for q in disc.load()[0]}, thicker()
+        secs, thick, spot = {q['name']: q for q in disc.load()[0]}, thicker(), touches()
         deep = {q['program']: (float(q['y']), float(q['x'])) for q in rd(p / 'work.csv')}  # as it lies, and turned
         return [
-            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], job=secs[r['pallet']]['job'], cutters=secs[r['pallet']]['cutters'], order=secs[r['pallet']]['order'], filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], job=secs[r['pallet']]['job'], cutters=secs[r['pallet']]['cutters'], order=secs[r['pallet']]['order'], filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=(P := r['programs'].split('|')), thicker=[thick[q.partition('@')[0]] for q in P], touch=[spot[q.partition('@')[0]] for q in P], bars=bars(r['pallet'], [deep[q.partition('@')[0]][q.endswith(',90')] for q in P])), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
@@ -694,6 +721,12 @@ def thicker():
         for f in ('LongMill/data/near_sides.csv', 'Mill/data/flanks.csv')
         for r in rd(D / f)
     }
+
+
+def touches():
+    """Where the probe can touch the blank of each program, and as the last one how many mm this program faces off first, see design/Mill/src/faces.py and sides.py."""
+    face = {r['program']: r['face'] or '0' for r in rd(D / 'Mill/data/sides.csv')}
+    return {r['program']: ';'.join([*(r[k] for k in ('x0', 'x1', 'y0', 'y1', 'top')), face.get(r['program'], '0')]) for r in rd(D / 'Mill/data/touch.csv')}  # fmt: skip
 
 
 def bars(pallet, deep):
@@ -854,7 +887,7 @@ def rules(t, sig, units, lists):
         if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again', *longbed.OWN):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
-                for L in lists.values()
+                for L in (*lists.values(), [[0, *q] for q in jobs.BY_PROBE] if 'Mill' in units else ())
                 for q in L
             ):
                 t.wrong(f"rule {r['station']} | {r['what']} | {r['do']} {n} fits no played step")
@@ -933,10 +966,10 @@ def mill(t):
     hang, carriage = space.heads(t.cell)
     room = dict(
         cutters={c: [*q[1:5], c in space.moves(t.cell).points] for c, q in space.moves(t.cell).cutters.items()},
-        holder=g.HOLDER,
+        holder=[list(q) for q in space.holder()],
         heads=[list(b) for b in hang],
         carriage=carriage,
-        bar_side=0.2,
+        bar_side=probing.SIDE,
         bar_up=next(float(r['value']) for r in rd(D / 'Mill/inputs/pallet.csv') if r['name'] == 'clear'),
     )
     if long:  # the first blank of a load has its corner at the left stop, and y runs to the back like the bridge
@@ -965,6 +998,11 @@ def mill(t):
         # the corner of the pallet, from which plan.py counts, and not that of the largest blank (finding F214)
         corner_x=round(g.XP - pallet['long'] / 2 - g.XS - home['X'], 3),
         corner_y=round(g.YS + pallet['wide'] / 2 - g.YT - home['Y'], 3),
+        probe=dict(
+            ball=space.moves('Mill').cutters['P'][3],
+            **{k: t.values[f'probe_{k}'] for k in ('bar', 'shift', 'size', 'high', 'long', 'agree')},
+            across=t.values['probe_shift'],
+        ),
         **room,
     )
 
@@ -1060,7 +1098,7 @@ def build(t):
         coil=next((r['name'] for r in t.steps if r['do'] == 'coil'), ''),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
-        **(dict(second=own('Axis', 'lists').SECOND) if t.cell == 'Axis' else {}),
+        **(dict(second=own('Axis', 'lists').SECOND, fixed=fixed()) if t.cell == 'Axis' else {}),
         played=sorted(first),
         lists=lists,
         work=W,
@@ -1174,6 +1212,7 @@ def test():
         ('a tray switch of the long mill without its wire', 'LongMill', lambda t: drop(t.channels, device='Tray 2 code 1')),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
         ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
+        ('a fifth move at the rack of bits', 'Axis', lambda t: trays(t, [(*q, [r | dict(what=r['what'].replace('bit out of its latch', 'bit lifted away')) for r in rows], more) for *q, rows, more in _trays()])),
         ('a tray that nobody has played', 'Axis', lambda t: trays(t, [(n, n != 'rack 84 mm', *q) for n, _, *q in _trays()])),
         ('a tray that was changed after it was played', 'Axis', lambda t: trays(t, [(n, p, n != 'rack 84 mm', *q) for n, p, _, *q in _trays()])),
         ('a screw without its torque', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'nm' in q).pop('nm')),
@@ -1209,7 +1248,18 @@ def test():
         r['shape'] = ' '.join(f(r['shape'].split()))
         if sound or not cable.Look(c, t.loops).hits(home):
             miss.append(name)
-    print(f'build_cells.py: {len(F) + len(G) - len(miss)} of {len(F) + len(G)} planted mistakes noticed', *miss)
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d) / 'signals.csv'
+        p.write_text(
+            'signal,say,say_off\nSpindle water,No water flows, look at the hoses,It shows flow\n', encoding='utf-8'
+        )
+        try:
+            rd(p)
+            miss.append('a sentence with a comma and without quotes')
+        except ValueError:
+            pass
+    many = len(F) + len(G) + 1
+    print(f'build_cells.py: {many - len(miss)} of {many} planted mistakes noticed', *miss)
     return 1 if miss else 0
 
 

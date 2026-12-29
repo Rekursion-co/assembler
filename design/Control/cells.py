@@ -13,16 +13,23 @@ import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, disc, jobs, lie, longbed, partlists, track, trays, turn
+import runtime as R, disc, jobs, lie, longbed, partlists, probing, track, trays, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
-PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
+ASIDE = (
+    10.0  # degrees: the disc works from 4.4 before to 1 behind each of its places, so between them nothing falls apart
+)
+TURNS = 3.0  # degrees: a disc that turns less does it on the way of another axis, and may stop anywhere on it
+PACE = jobs.PACE  # share of the speed and acceleration of axes.csv that a move may take
 BESIDE = (
     5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
 )
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
-COARSE, FINE = 0.25, 0.02  # mm in which a cutter comes to its setter, first to find it and then to measure it
+COARSE, FINE = (
+    0.25,
+    0.02,
+)  # mm in which a cutter comes to its setter, first to find it and then to measure it. The probe comes to a blank in the same steps
 READS = 30  # and so many readings without a change: a fast pulse that is read now and then looks the same by chance, half of the times
 BEAM, STANDS = (
     'Laser source beam',
@@ -119,7 +126,7 @@ def _load(cell, folder):
     if cell == 'Gauge':
         q['lists'] = partlists.Lists(q)
     if cell == 'Axis':  # each tray also works in the second place of the table, and was played there
-        two = {f'{n}, place 2': trays.second(L, q['second']) for n, L in q['lists'].items() if not n.startswith('tray of')}  # fmt: skip
+        two = {f'{n}, place 2': trays.second(L, q['second'], q['fixed']) for n, L in q['lists'].items() if not n.startswith('tray of')}  # fmt: skip
         q['lists'] |= two
         q['played'] = sorted([*q['played'], *two])
     return q
@@ -179,8 +186,8 @@ class Ways:
         if fold:
             i = s.names.index(fold[0])
             on = lambda p: (*p[:i], s._fold(p[i]), *p[i + 1 :])
-            turns = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) > 1.5]
-            pieces = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) <= 1.5]
+            turns = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) > TURNS]
+            pieces = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) <= TURNS]
             s.turning = Ways(names, turns)
             s.still = {(a, b) for a, b in turns if a == b} | {(a, a) for a, b in turns}
         L = sorted({(tuple(a), tuple(b)) for a, b in pieces if a != b})
@@ -215,7 +222,7 @@ class Ways:
                 a, b = a | {l: 0.0}, b | {l: 0.0}
         if s.fold:
             n = s.fold[0]
-            far = abs(a[n] - b[n]) > 1.5
+            far = abs(a[n] - b[n]) > TURNS
             a, b = a | {n: s._fold(a[n])}, b | {n: s._fold(b[n])}
             if far:  # the disc turns: only where it turned when it was played
                 w = tuple(slack[k] for k in s.names)
@@ -350,9 +357,9 @@ def ways(q, unit, name=''):
         fold = None
         if q['cell'] == 'Mill':
             place = jobs.blocks(q)['place']
-            fold = 'Mill/Disc', place[0], place[0] - place[1]
+            fold = 'Mill/Disc', place[0] - ASIDE, place[0] - place[1]
         if unit == 'LongMill' and longbed.made(name):
-            fold = 'LongMill/Disc', longbed.blocks(q, name)['place'][0], longbed.ANGLE
+            fold = 'LongMill/Disc', longbed.blocks(q, name)['place'][0] - ASIDE, longbed.ANGLE
         if unit == 'wind':
             c = max(r[3].get('wind/Wind C', 0.0) for r in q['lists'][name])
             fold = 'wind/Wind C', 0.0, 2 * c  # the needle stood half a slot to each side of a tooth
@@ -592,6 +599,10 @@ class Maker:
             return [dict(do=d, what=X, low=lo, high=hi, rest=v, held=held, grace=0.0, most=1.0, say=s.say(r, q))]
         if d == 'angle':
             return [dict(do=d, what=X, value=v, most=most, say=s.say(r, q))]
+        if d == 'meet':  # at the setter the row says nothing about it, there it is the axis that just came down
+            n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
+            a, b = s.moved[n]
+            return [dict(do=d, what=X, short=probing.START, reach=probing.BEYOND, say=s.say(r, q)) | dict(axis=n, way=1 if b > a else -1) | {k: s.own[k] for k in ('axis', 'way', 'blank', 'of', 'side', 'program', 'last', 'pallet') if k in s.own}]  # fmt: skip
         if d in ('scales', 'sizes'):
             return [dict(do=d, what=X)]
         if d == 'held':
@@ -866,6 +877,9 @@ class Unit(trays.Orders, R.Machine):
         s.faces = []  # what the ball has found at the part in the hand, see lie.py
         s.front = None  # after the pads: the direction, seen from the hand, that the end at the fixed pad looks to
         s.lay = r.get('lay')  # the long mill: what lay on its bed last. None: nobody knows, so it has to be cleaned
+        s.seats = (
+            r.get('seats') or {}
+        )  # a mill: how far the blanks of the pallet lie beside their places, as the probe found them
         s.raised = r.get('raised')  # the long mill: mm of the second strips on its bed. None: nobody knows
         s.disc = r.get('disc')  # the mills: which cutter stands in which place of the disc. None: nobody knows
         s.tools = r.get('tools') or {}  # cutter -> mm that its holder was shorter than the table says, the last time
@@ -1009,6 +1023,7 @@ class Unit(trays.Orders, R.Machine):
                 trim=s.trim,
                 lay=s.lay,
                 raised=s.raised,
+                seats=s.seats,
                 disc=s.disc,
                 tools=s.tools,
                 worn=s.worn,
@@ -1024,7 +1039,17 @@ class Unit(trays.Orders, R.Machine):
             if s.real is None or s.real[0] is not w:  # after a new start of the program: the faces are in the record
                 s.real = w, w | dict(points=[list(s.follow(m, i).values()) for i in range(len(w['points']))])
             return way_of(s.real[1])
-        return way_of(w, -s.marks[-1] if w.get('zero') and s.marks else 0.0)
+        return way_of(w, -s.marks[-1] if w.get('zero') and s.marks else 0.0, s.beside_(w))
+
+    def beside_(s, w):
+        """How far each blank of this way lies beside its place, in the directions of the axes: ((X, Y, Z), ...), or nothing for a way without blanks."""
+        if 'whose' not in w:
+            return ()
+        L = s.seats.get('on') if s.seats.get('of') == w['found'] else None
+        n = {q[0] for q in w['whose'] if q}
+        if not L or any(str(i) not in L for i in n):
+            return None
+        return tuple(tuple(L.get(str(i), ())) for i in range(max(n) + 1))
 
     def planned(s, job, k):
         """Where the drawing has all axes after so many moves. A trip of the hand starts where the trip before it ended."""
@@ -1044,7 +1069,8 @@ class Unit(trays.Orders, R.Machine):
         off = {'Lathe': 'Lathe/X', 'Mill': 'Mill/Z', 'LongMill': 'LongMill/Z'}.get(s.cell.name)
         L = s.cfg['moves'].get((s.trail or [''])[0]) or ()
         m = L[s.trail[1]] if s.trail and s.trail[1] < len(L) else {}
-        cut = [(*m['way']['room'], at | dict(zip(m['way']['names'], m['way']['points'][0])))] if 'room' in m.get('way', ()) else []  # fmt: skip
+        room = m['way']['room'] if 'room' in m.get('way', ()) else None
+        cut = [(*m['way']['room'], at | m['way'].get('leave', dict(zip(m['way']['names'], m['way']['points'][0]))))] if 'room' in m.get('way', ()) else []  # fmt: skip
         if 'out' in m.get('way', ()) and inside(at, cut):  # a turning tool: out of the bore or off the work, then back
             p = at
             for to in m['way']['out']:
@@ -1055,13 +1081,16 @@ class Unit(trays.Orders, R.Machine):
             if off and inside(at, [(lo, hi)]):
                 go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
                 break
+        out = (
+            len(go) if room and cut and go else 0
+        )  # so many moves stay in the room of the cutter, which was played as a box and not as lines
         L = s.ways.route(go[-1] if go else s.ways.snap(at, s.slack), dict.fromkeys(at, 0.0))
         if L is None:
             return None
         turn = {n for n, a in A.items() if a.get('feed') or a.get('turns') == 'free'}
         table = {n: 360.0 * round(z / 360) for n, z in s.goal.items() if A[n].get('turns') == 'whole' and n not in at}  # it may turn anywhere, so it is in no way  # fmt: skip
         L = [*L, table] if any(abs(z - s.goal[n]) > 0.1 for n, z in table.items()) else L
-        return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()})  # fmt: skip
+        return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()}, **(dict(room=[*room, out]) if out else {}))  # fmt: skip
 
     @property
     def slack(s):
@@ -1228,9 +1257,13 @@ class Unit(trays.Orders, R.Machine):
         return True
 
     def _length(s, r, new):
-        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more in fine ones."""
+        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more: to the last place where nothing touched, and from there in fine ones."""
         n, way, z = r['axis'], r['way'], s.goal[r['axis']]
         z0 = s.planned(s.job, s.k)[n]
+        if s.nominal is None and abs(z - z0) > 0.004:  # after a stop in the middle of it: begin where nothing touches
+            s._go({n: z0}, 0.2)
+            s.seek = True
+            return False
         s.nominal = q = s.nominal or dict(step=COARSE, got=None, far=0.0)
         if q['got'] is None:
             v = s.sees(r['what'])
@@ -1240,14 +1273,19 @@ class Unit(trays.Orders, R.Machine):
                 if not q['far']:
                     s.latch = f"Cutter {r['cutter']} is more than {r['short']:g} mm longer than the table says, or the setter sticks: look which cutter stands in this place of the disc ({r['what']})"
                     return False
-                q.update(step=FINE, back=True)
+                q.update(step=FINE, back=2)
                 s._go({n: z - way * 2 * COARSE}, 0.2)
                 s.seek = True
                 return False
-            if v and q.pop('back', None):
+            back = q.pop('back', 0)
+            if v and back:
                 s.latch = f"The setter still shows a touch although the cutter went back: clean it ({r['what']})"
                 return False
-            q.pop('back', None)
+            if back == 2:
+                q['back'] = 1
+                s._go({n: z + way * COARSE}, 0.2)
+                s.seek = True
+                return False
             lo, hi = s.cfg['axes'][n]['limits']
             if v:
                 q['got'] = round(way * (z - z0) - r['short'], 4)
@@ -1263,6 +1301,85 @@ class Unit(trays.Orders, R.Machine):
             s._go({n: z0}, 0.2)
             s.seek = True
             return False
+        return True
+
+    def _meet(s, r, new):
+        """The probe comes to a face in coarse steps. Between the last place where it was free and the first one where it was not, it looks at the middle again and again.
+        Where the face is counts from its drawn place, and the last touch of a blank says how that lies. A blank that lies badly stops the cell before anything turns.
+        """
+        n, way, z = r['axis'], r['way'], s.goal[r['axis']]
+        z0 = s.planned(s.job, s.k)[n]
+        q = s.nominal = s.nominal or dict(free=None, met=None)
+        if q['free'] is None:  # also after a stop in the middle of it: begin where nothing touches
+            if abs(z - z0) > 0.004:
+                return s._feels(n, z0)
+            v = s.sees(r['what'])
+            if v is None:
+                return s.fail(r)
+            if v:
+                s.latch = f"The probe says that it is touched, and it stands free. Look at its stylus, at the light of the probe and at its receiver ({r['what']})"
+                return False
+            q['free'] = z
+            return s._feels(n, z + way * COARSE)
+        if q.get('got') is None:
+            v = s.sees(r['what'])
+            if v is None:
+                return s.fail(r)
+            q['met' if v else 'free'] = z
+            if q['met'] is None:
+                if way * (z - z0) >= r['short'] + r['reach'] - 1e-6:
+                    where = f"Blank {r['blank'] + 1} ({r['program']})" if 'blank' in r else 'The setter'
+                    s.latch = f"{where} is not where it should be, or the probe says nothing. Look at the blank, at the light of the probe, its battery and its receiver ({r['what']})"
+                    return False
+                return s._feels(n, z + way * min(COARSE, r['short'] + r['reach'] - way * (z - z0)))
+            if abs(q['met'] - q['free']) > probing.FINE:
+                return s._feels(n, (q['met'] + q['free']) / 2)
+            q['got'] = round(way * (q['met'] - z0) - r['short'], 4)
+            s._go({n: z0}, 0.15)
+            s.seek = True
+            return False
+        if abs(z - z0) > 0.004:
+            s._go({n: z0}, 0.15)
+            s.seek = True
+            return False
+        return s._found(r, q['got'])
+
+    def _feels(s, n, z):
+        s._go({n: z}, 0.08)
+        s.seek = True
+        return False
+
+    def _found(s, r, got):
+        """What one touch says. blank: number on the pallet. The first one of a pallet makes an empty list."""
+        P = s.q['values']['probe']
+        if 'blank' not in r:  # at the setter, just after the setter itself has measured the probe
+            if abs(s.marks[-1]) > P['long']:
+                s.latch = f"The probe is {abs(s.marks[-1]):.2f} mm {'shorter' if s.marks[-1] > 0 else 'longer'} than its table says: set it in its holder again, at the setter ({r['what']})"
+                return False
+            if abs(got - s.marks[-1]) > P['agree']:
+                s.latch = f"The setter and the probe do not agree about its length, they are {abs(got - s.marks[-1]):.2f} mm apart. Look whether the stylus sits tight ({r['what']})"
+                return False
+            s.seats = {}
+            return True
+        i = str(r['blank'])
+        if r['side'] == 'top':
+            got -= s.marks[-1]  # a shorter probe meets the same face lower
+        old = s.seats if s.seats.get('of') == r['pallet'] else {}
+        s.seats = dict(
+            of=r['pallet'],
+            on=old.get('on', {}),
+            met=(old.get('met', {}) if old.get('nr') == i else {}) | {r['side']: got},
+            nr=i,
+        )
+        if not r['last']:
+            return True
+        by, why = probing.lies(s.seats['met'], P)
+        if why:
+            s.latch = f"Blank {r['blank'] + 1} of {r['of']} ({r['program']}) {why}"
+            return False
+        s.seats['on'] = s.seats['on'] | {
+            i: [by[0], -by[1], by[2]]
+        }  # the table brings the blanks, so Y runs the other way
         return True
 
     def _holder(s, r, new):
@@ -1869,12 +1986,14 @@ class Unit(trays.Orders, R.Machine):
         """How far the arm runs from straight, along it and along the cell. The ground bar counts as straight."""
         out = dict(at=round(time.time()))
         for n, m, turned in (('Y', 'X', False), ('X', 'Y', True)):
-            P = C.defaultdict(list)
+            P, line = C.defaultdict(list), []
             for k, _, got, *_ in s.sized.get('master', ()):
                 at = s.planned(s.job, k)
                 if (abs(at['Gauge/C']) > 45) == turned:
                     P[at[f'Gauge/{n}']].append(got)
-                    aside = at[f'Gauge/{m}']
+                    line.append(at[f'Gauge/{m}'])
+            # the bar may lie a few degrees askew in the jaws, so its touches lie to both sides of the line that counts
+            aside = (min(line) + max(line)) / 2
             moved = max((max(g) - min(g) for g in P.values()), default=9.0)
             if moved > STAYS:
                 s.latch = f'The ground bar has moved in the jaws by {moved:.3f} mm while it was measured: wipe the bar and the jaws, then drop this job and begin again'  # fmt: skip
@@ -2086,11 +2205,17 @@ class Unit(trays.Orders, R.Machine):
             if on.snap(a, dict.fromkeys(a, lie.SHIFT + 0.4)) is None or not all(s.ways.free(p, q, tight) for p, q in zip(P, P[1:])):  # fmt: skip
                 return f"{m['what']}: this way was never played on the computer, the job must not run"
         elif 'way' in m:
+            if s.beside_(m['way']) is None:
+                return (
+                    f"{m['what']}: nobody has found the blanks of {m['way']['found']}, the probe has to do that first"
+                )
             box = [m['way']['room']] if 'room' in m['way'] else s.rooms
             if not box or not all(
                 inside(p, box) for p in (a, b, *(dict(zip(s.way(m).names, p)) for p in s.way(m).points))
             ):
                 return 'this way leaves the room that was played on the computer: the job must not run'
+        elif s.k < (s.spec or {}).get('room', (0, 0, 0))[2] and all(inside(p, [s.spec['room']]) for p in (a, b)):
+            pass  # out of the work: up first, then over the blanks to where the cutter came in
         elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)) and not s.beside(plan, a, b):
             return f"{m['what']}: this way was never played on the computer, the job must not run"
         return s.cell.clear(s, m) if s.cell else ''
@@ -2215,6 +2340,17 @@ class Unit(trays.Orders, R.Machine):
                 if late and (v or 0) < (0.3 * q['full'] if q['kind'] == 'spindle' else 1):
                     s.latch = s.latch or f"{q['say']} ({p})"
 
+    def bent(s):
+        """A mill that stops while X and the disc bring a holder out of its clip or into it may have pushed it against one arm of this clip."""
+        L = s.cfg['moves'].get(s.job) or ()
+        m = L[s.k] if s.k < len(L) else {}
+        if not m.get('what', '').endswith((' out of the clip', ' into the clip')) or 'to' not in m:
+            return ''
+        B = longbed.blocks(s.q, s.spec['list']) if s.unit == 'LongMill' else jobs.blocks(s.q)
+        at = m['to'][f'{s.unit}/Disc']
+        off = [abs((z - at + 180) % 360 - 180) for z in B['place']]
+        return f'. Look at the clip of place {off.index(min(off)) + 1} in the disc before the next tool goes in: do both arms stand as they should, and do they still hold?'
+
     def words(s):
         """State in words, and the next thing for a person: (state, sentence)."""
         f = s.latch or s.fault
@@ -2241,7 +2377,7 @@ class Unit(trays.Orders, R.Machine):
             n = 'Cell may run' if not s.sees('Cell may run') else 'Power is on'
             return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
         if s.state in ('FAULT', 'NEED_PERSON'):
-            return 'fault', advice(f) + '. Then press Reset'
+            return 'fault', advice(f) + s.bent() + '. Then press Reset'
         if s.stray:
             L = ', '.join(n.split('/')[1] for n in s.stray)
             if any(s.cfg['axes'][n].get('feed') for n in s.stray):
@@ -2296,14 +2432,28 @@ def inside(p, rooms):
 _WAYS = {}
 
 
-def way_of(w, by=0.0):
-    """The track of a move. by: the axis 'zero' goes so much higher between its first two and last two points."""
-    k = id(w), by
+def way_of(w, by=0.0, beside=()):
+    """The track of a move. by: the axis 'zero' goes so much higher between its first two and last two points. beside: (X, Y, Z) by which each blank lies beside its place, see probing.py."""
+    k = id(w), by, beside
     if k not in _WAYS:
         P = w['points']
         if by:
             i, top = w['names'].index(w['zero']), P[0][w['names'].index(w['zero'])]
             P = [*P[:2], *((*p[:i], min(p[i] + by, top), *p[i + 1 :]) for p in P[2:-2]), *P[-2:]]
+        if beside:
+            top = P[0][2]
+            P = [
+                (
+                    p
+                    if i is None
+                    else (
+                        p[0] + beside[i[0]][0],
+                        p[1] + beside[i[0]][1],
+                        p[2] if p[2] > top - 0.01 else min(p[2] + i[1] * beside[i[0]][2], top),
+                    )
+                )
+                for p, i in zip(P, w['whose'])
+            ]
         if len(_WAYS) > 50:
             _WAYS.clear()
         _WAYS[k] = (

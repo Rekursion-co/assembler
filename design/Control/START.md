@@ -222,19 +222,31 @@ What a person has to do is written with each tray in `../Axis/data/trays.csv` an
 
 If the power goes away while the hook holds a tray, the table does not look for its home mark until the hook is back, because it would pull at the tray. When the lift says that the safety controller holds it, look at the shutter first: *Reset* and *Start* at the axis cell shut it.
 
-**The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 32 kinds. The pallets are sorted into nine fillings of the disc. In one line somebody comes 73 times to the disc: 24 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
+**The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 31 kinds. The pallets are sorted into ten fillings of the disc. In one line somebody comes 70 times to the disc: 24 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
 
-**Pieces with several sides.** One line needs 407 pallets, and most pieces come back two to six times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet.
+**Pieces with several sides.** One line needs 424 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet.
 
 - Write the number of the column `piece` on a blank the first time that you hold it, on a face that is not cut next. Two pieces of the same part have two numbers, because one may be further than the other.
 - `up` is the side that looks to the spindle, `blank` its size as you see it from above and its height. `next` is the pallet on which this piece comes back, at least two jobs later. Empty: it is finished here.
-- Up to 265 pieces lie beside the cell at the same time. Sort them by `next`, not by part.
+- Up to 406 pieces lie beside the cell at the same time, begun and not finished. Sort them by `next`, not by part.
 - `takes_off` over 0: this side takes off the metal that the first clamping needed below the part. Then the blank is so much higher than the part, and that is right.
+
+**The probe looks for each blank first** (finding F216). Place 16 of the disc holds an infrared probe with a ball of 3 mm. At the start of each pallet it touches every blank from above, at both ends and once across, at least from above and at one end. The spindle stands still for that. The milling program then goes along with the blank.
+
+- Push each blank against its bar and to its mark. The probe takes what is left: 0.9 mm along and across, 0.4 mm in height, 0.7 mm in length. More than that and the page says what is wrong: *lies 1.3 mm too far right*, *stands 8.0 mm higher than the list says*. Then open the pallet hatch, put the blank right and press *Go on*.
+- Before the first blank the probe touches the tool setter. The setter has measured it just before, and both have to agree within 0.3 mm. So a silent probe, a loose stylus, or a chip on its ball stops the cell while nothing turns.
+- The probe may sit 0.6 mm longer or shorter in its holder than its table says. Set it once, with the setter.
+- A long blank is touched at its left end only: the X axis does not come to the other one. Then nobody sees whether it is too long.
+- **What it does not see:** a blank that stands askew by less than its limits, because it is touched once across. And one that was turned round by half a turn, if both ends look the same: look at the mark on the blank.
+- The program refuses every pallet without the probe. If the bought one disappoints, a round pin in a holder could take its place, and the drives would notice the touch by their own following error. That is an idea for a trial, the program cannot do it yet.
+
+**Changing cutters.**
 
 - Before a pallet the page says which cutter goes into which place, which one comes out, and which one has to be a new one. Press *Open*, open the chip hatch, turn the disc by hand and change only what the page names. Read the number on each holder twice.
 - The program counts how long each cutter has worked: 20 hours in aluminium or 3 hours in steel are its whole life. These two numbers are assumptions, `wear_h_soft` and `wear_h_steel` in `../Mill/inputs/process.csv`. Correct them when you know your cutters.
 - Then it measures each new cutter, before the table goes under the spindle. Stay until that is done. A cutter that sits more than 1 mm too long or 1.5 mm too short stops the mill, and the page names it.
 - It measures again before each use. When the length is another one than the last time, the page asks whether it is the right cutter. When a new cutter is exactly as long as the old one, it asks whether it is really new.
+- A holder leaves its clip while the disc turns with it. When the disc or the axis hangs just then, the mill stops with the holder at most 0.65 mm beside its clip (simulated), and the page names this clip. Look at both of its arms before the next tool goes in.
 - **What nothing can see:** two new cutters of the same length in each other's place, at their first use.
 - A pallet with a blank higher than 95 mm, or higher than 72 mm in the front row, goes onto the top shelf. The list of work puts it first in its job, and the program refuses another order.
 
@@ -294,6 +306,7 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 | Motors | every day | Is there glue all round both caps of the last motor? *Yes* or *No* |
 | Motors | once a year, and after every change of springs | `python cellbench.py Motors give`: a force gauge says the true numbers, about 2,600 N under the press and 510 N under the joining head |
 | Mill, LongMill | every week | Did the oil in the glass of the mist unit go down, and is there enough? *Yes* or *No* |
+| Mill | every two weeks | Charge the probe of place 16 in the disc, about a month before it is empty. *Yes* when its light says that it is full |
 | Lathe | 30 days | Push the float in the coolant tank down for two seconds. The program sees it by itself |
 | Axis | 30 days, and before the first tray | `python cellbench.py Axis rings`: the levers with their weights, at both drivers. A ring that shows too little gives every screw too much |
 | Axis | every week | Look at both bits and at the socket. Wipe the glass of the camera without moving it |

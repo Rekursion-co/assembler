@@ -68,6 +68,7 @@ CELL, UNDER = (
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
+LASTS = space.seconds(CELL)  # {program: s}, with the drives of the cell
 P = {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 B = {r['name']: float(r['value']) for r in table(HOME / 'inputs/pallet.csv')}
 SPRING = {'steel': 210000.0, 'soft': 69000.0}  # N/mm2
@@ -76,6 +77,8 @@ OWN = json.loads((HOME / 'pallet/data/weights.json').read_text())  # kg of a pal
 BARS = int(
     next(float(r['pieces']) for r in table(HOME / 'inputs/more.csv') if r['item'] == 'bars with clamps')
 )  # for six pallets: three in the cell, and three that a person fills
+AT_ONCE = 6  # pallets: three in the cell and three that a person fills
+RESERVE = 1.1  # so much more than twice the push of the cutter the clamps shall hold, where one more finds a place
 SCREWS = [B['clamp_first'] + B['clamp_each'] * i for i in range(int(B['clamps']))]
 
 
@@ -96,18 +99,24 @@ def places(r):
     for a, b, low, marks in ((long, short, row['long'], ''), (short, long, row['short'], ',90')):
         if float(low or 8) + B['board'] < B['bar_high'] + B['clear'] or B['stop_deep'] + behind(b) > B['wide']:
             continue
-        n = max(math.ceil(need(r, b, high, min(high, P['clamp_mm'])) / P['clamp_N']), 1 + int(a // B['turn_mm']))
+        if r['program'] in space.room(CELL) and space.bars_meet(CELL, r['program'], short, bool(marks), b):
+            continue
+        push = need(r, b, high, min(high, P['clamp_mm'])) / P['clamp_N']
+        least = max(math.ceil(push), 1 + int(a // B['turn_mm']))
         touch = min(a, B['jaw_wide']) * (min(B['board'] + high, B['jaw_top']) - B['board'] - 0.2)  # mm2 below a jaw
         bears = (
             math.pi**2 * SPRING[r['metal']] * a * high**3 / (12 * 0.9 * b * b)
         )  # a thin sheet that is pressed from the side
-        if touch * B['crush'] < P['clamp_N'] or bears < 1.5 * n * P['clamp_N']:
+        if touch * B['crush'] < P['clamp_N']:
             continue
-        if n <= B['row_clamps']:
+        for n in sorted({least, max(least, math.ceil(RESERVE * push))}, reverse=True):
+            if bears < 1.5 * n * P['clamp_N'] or n > B['row_clamps']:
+                continue
             box = reach(r['program'], short, bool(marks))
             if not isinstance(box, str) and box[1] <= B['wide'] - behind(b) and box[3] >= B['stop_deep']:
                 if seat(r['kind'], 0.0, a, n, box):
                     out.append((a, b, n, marks, box))
+                    break
     return out
 
 
@@ -287,7 +296,9 @@ class Pallet:
         """Puts a blank into row i, or into a new one. True if it stands there."""
         if self.kg + s['kg'] + (OWN['bar'] if i is None else 0) > B['full_kg']:
             return False
-        if UNDER + max(self.high, s['high']) > min(space.flies(CELL, c) for c in self.cut | s['cut']):
+        if UNDER + max(self.high, s['high']) > min(
+            space.flies(CELL, c) for c in self.cut | s['cut'] | ({'P'} if CELL == 'Mill' else set())
+        ):  # the probe goes over every pallet first
             return False
         for a, b, n, marks, box in s['ways']:
             new = dict(s, a=a, b=b, marks=marks, turned=bool(marks), box=box, n=n)
@@ -357,9 +368,20 @@ class Shop:
         return sum(bool(L) and piece in self.last for piece, L in self.left.items())
 
 
-def job_of(pool, disc, many, like, bars, stand=()):
-    """Up to three pallets from these sides, with the cutters of one filling. many: piece -> sides that are still to come. like: weights of what counts.
-    bars: how many of them are free, the others hold the pallets of the job before. stand: sizes of reamer and boring head that stand in the disc now.
+def bars_left(before, new):
+    """How many bars the last of these new pallets may still get. before: bars of each pallet that came earlier, new: those of this job.
+    Any six pallets in a row have to get along with the bars that there are, in whatever order this job goes into the store. And the next job must find enough of them to begin.
+    """
+    free = BARS * 9 // 16 - sum(new)
+    top = sorted(new, reverse=True)
+    for k in range(1, len(new) + 1):
+        free = min(free, BARS - sum(before[-(AT_ONCE - k) :]) - sum(top[:k]))
+    return min(free, BARS - 4 - sum(before[-(AT_ONCE - 1 - len(new)) :]) - sum(new))
+
+
+def job_of(pool, disc, many, like, before, stand=()):
+    """Up to three pallets from these sides, with the cutters of one filling. many: piece -> sides that are still to come, and more for a piece that was begun. like: weights of what counts.
+    before: how many bars each pallet of the jobs before has. stand: sizes of reamer and boring head that stand in the disc now.
     """
     pool = [s for s in pool if s['cut'] <= disc]
     out, used, sizes = [], set(), {}
@@ -375,7 +397,7 @@ def job_of(pool, disc, many, like, bars, stand=()):
     for _ in range(SHELVES):
         p = Pallet(not any(q.empty_above() for q in out))
         dead = set()
-        while p.deep_left() > 20 and len(p.rows) + sum(len(q.rows) for q in out) < bars:
+        while p.deep_left() > 20 and bars_left(before, [len(q.rows) for q in (*out, p)]) > 0:
             # how well would a row of each depth be filled?
             free = [s for s in pool if fits(s) and p.kg + s['kg'] < B['full_kg']]
             ways = sorted(((w[1], w[0] + P['gap'], s) for s in free for w in s['ways'] if behind(w[1]) <= p.deep_left()), key=lambda q: q[0])  # fmt: skip
@@ -452,11 +474,11 @@ def line_of(good, discs, like):
             if not pool:
                 wait, job = wait + 1, job + 1
                 continue
-            many = {k: len(L) for k, L in shop.left.items()}
-            bars = min(BARS * 9 // 16, BARS - (sum(len(p.rows) for p in jobs[-1][2]) if jobs else 0))
-            got = job_of(pool, discs[metal][now], many, like, bars, stand)
+            many = {k: len(L) + like['begun'] * (k in shop.last) for k, L in shop.left.items()}
+            before = [len(p.rows) for q in jobs[-AT_ONCE:] for p in q[2]]
+            got = job_of(pool, discs[metal][now], many, like, before, stand)
             if worth(got) < like['stay'] * SHELVES:
-                all_ = [(worth(q) + like['home'] * (k == now) if q else -1.0, -k, q) for k, d in enumerate(discs[metal]) for q in [got if k == now else job_of(pool, d, many, like, bars, stand)]]  # fmt: skip
+                all_ = [(worth(q) + like['home'] * (k == now) if q else -1.0, -k, q) for k, d in enumerate(discs[metal]) for q in [got if k == now else job_of(pool, d, many, like, before, stand)]]  # fmt: skip
                 mark, k, got = max(all_, key=lambda q: q[:2])
                 now = -k
             if not got:
@@ -471,9 +493,10 @@ def line_of(good, discs, like):
 
 
 # What counts when a row is chosen: full rows, deep blanks first, pieces with many sides first, few new cutters, no small rest, long blanks first, neighbours of one height, the sizes of reamer and boring head that stand in the disc.
+# begun: a piece that was cut before counts as if it had so many sides more, so that fewer lie beside the cell.
 # stay: how full a job has to be before nobody looks for another filling. home: what it counts that the disc can stay as it is. Found by better()
-LIKE = dict(deep=0.278, chain=1.007, new=0.0, rest=0.177, long=0.265, high=0.158, stay=0.335, home=0.641, size=0.1)
-RANGE = dict(deep=(0, 0.6), chain=(0.3, 4), new=(0, 0.4), rest=(0, 0.5), long=(0, 0.6), high=(0, 0.4), stay=(0.15, 0.75), home=(0, 1.0), size=(0, 0.6))  # fmt: skip
+LIKE = dict(deep=0.203, chain=1.673, new=0.008, rest=0.01, long=0.218, high=0.224, stay=0.215, home=0.229, size=0.245, begun=4.032)  # fmt: skip
+RANGE = dict(deep=(0, 0.6), chain=(0.3, 4), new=(0, 0.4), rest=(0, 0.5), long=(0, 0.6), high=(0, 0.4), stay=(0.15, 0.75), home=(0, 1.0), size=(0, 0.6), begun=(0, 8))  # fmt: skip
 LIE = 250  # pieces that may wait beside the cell before they count as work
 
 
@@ -533,42 +556,41 @@ def main():
     of = collections.defaultdict(list)
     for r in work:
         r['why'] = side.get(r['program'], {}).get('where') or why_not(r, out)
-        of[r['program'].split('/')[0], r['part']].append(r)
+        of[r['part']].append(r)
     good, count, number, gone = [], collections.Counter(), 0, []
     hours, alone_ = (
         collections.Counter(),
         collections.Counter(),
     )  # alone_: holes by hand on sides that the cell never sees
-    for key, rows in sorted(of.items()):
+    for part, rows in sorted(
+        of.items()
+    ):  # the outline of a machine part comes from Outlines and its holes from Programs, and it is one piece of metal
+        source = min(r['program'].split('/')[0] for r in rows)
         bad = [r['why'] for r in rows if r['why'] not in ('', 'nothing to cut')]
         n = int(rows[0]['pieces'])
         why = max(set(bad), key=lambda w: (w == 'too big', bad.count(w), w)) if bad else 'made in the cell'
-        count[key[0], why] += n
+        count[source, why] += n
         if bad:
             blank = sorted((float(rows[0][k]) for k in 'xyz'), reverse=True)
-            gone.append(dict(source=key[0], part=key[1], pieces=n, blank=' x '.join(f'{q:g}' for q in blank), sides=len({r['program'][-6:-3] for r in rows}), why=why))  # fmt: skip
+            gone.append(dict(source=source, part=part, pieces=n, blank=' x '.join(f'{q:g}' for q in blank), sides=len({r['program'][-6:-3] for r in rows}), why=why))  # fmt: skip
             continue
         for k in range(n):
             number += 1  # what a person writes on the blank
             for r in rows:
                 if r['why']:
-                    alone_[key] += int(r['hand'].split(' ')[0]) if r['hand'] and not k else 0
+                    alone_[r['program'].split('/')[0], part] += (
+                        int(r['hand'].split(' ')[0]) if r['hand'] and not k else 0
+                    )
                     continue
                 q = side.get(r['program'], dict(stage='4', after=''))
                 cut = {c.split(':')[0]: float(c.split(':')[1]) for c in r['cutters'].split()}
                 kg = float(r['x']) * float(r['y']) * float(r['z']) * HEAVY[r['metal']]
                 sized = {}
-                for c in names[r['program']]:
+                for c in sorted(names[r['program']]):
                     if c[0] in 'RB':
                         sized[c[0]] = sized.get(c[0], '') + c
-                good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=float(r['seconds']), cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
-                hours[r['metal']] += float(r['seconds']) / 3600
-    # drawn after the last run of work.py, or left out there before. They have no program for the cell, so nobody asked its clamps
-    block = {r['key']: r for r in table(HOME.parent / 'Outlines/index.csv')}
-    many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(HOME.parent / f'Units/{q}.csv')}
-    for r in table(HOME / 'inputs/used_mill.csv'):
-        q = block[r['part']]
-        gone.append(dict(source='Outlines', part=r['part'], pieces=many.get(r['part'], 1), blank=' x '.join(sorted(q['block'].split('x'), key=float, reverse=True)), sides=int(q['sides']), why='no place for the clamps'))  # fmt: skip
+                good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=LASTS[r['program']], cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
+                hours[r['metal']] += LASTS[r['program']] / 3600
     if '--leaves' in sys.argv:
         return write('leaves.csv', gone)
     discs = in_line({m: fillings([s['cut'] for s in good if s['metal'] == m]) for m in {s['metal'] for s in good}})
@@ -618,7 +640,7 @@ def save(jobs, wait, good, of, alone_, count, hours, gone):
     write('clamps.csv', bars)
     write('pallets.csv', rows)
     write('sheet.csv', sheet)
-    write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3] + alone_[k] * int(of[k][0]['pieces'])) for k, v in sorted(each.items())])  # fmt: skip
+    write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k[1]][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3] + alone_[k] * int(of[k[1]][0]['pieces'])) for k, v in sorted(each.items())])  # fmt: skip
     write('fillings.csv', [dict(disc=first[k], metal=k[0], pallets=sum(q[:2] == k for q in line), cutters=' '.join(sorted(set().union(*(q[2].cut for q in line if q[:2] == k))))) for k in first])  # fmt: skip
     write('leaves.csv', gone)
     write('reach.csv', [dict(source=k[0], result=k[1], pieces=v) for k, v in sorted(count.items())])

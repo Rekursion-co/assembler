@@ -17,19 +17,35 @@ import collections as C, inspect, os, pathlib, sys, zlib
 
 H = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(H), str(H.parent / 'Mill/src')]
-import cells, disc, jobs, neighbours  # noqa: E402
+import cells, disc, jobs, neighbours, probing  # noqa: E402
 import build_cells as B  # noqa: E402
 
 D, OUT = H.parent, H / 'cells/pallets.csv'
 WIDE = 13.9  # mm that two blanks stand apart at least, for the cutter between them
+NEAR = 0.03  # share by which the hours of the plan may differ from those of the control program
+TOUCH_S = 3.0  # s for the slow part of one touch of the probe, seen in the simulated runs of test_cells.py
 
 
 def reader():
     """A mark of all lines that decide what a milling program becomes. When one of them changes, every pallet has to be run again."""
-    L = [jobs._gcode, jobs.drilled, jobs.found, jobs.on_pallet, jobs.stands, jobs.cutting, jobs.turns, disc.visits]
+    L = [
+        jobs._gcode,
+        jobs.drilled,
+        jobs.found,
+        jobs.on_pallet,
+        jobs.stands,
+        jobs.along_top,
+        jobs.cutting,
+        jobs.quick,
+        jobs.touching,
+        jobs.found_first,
+        jobs.turns,
+        disc.visits,
+    ]
     return (
         ''.join(inspect.getsource(f) for f in L)
         + inspect.getsource(neighbours)
+        + inspect.getsource(probing)
         + repr((jobs.ZERO, jobs.NEAR, jobs.CYCLES))
     )
 
@@ -37,12 +53,13 @@ def reader():
 def marks(q):
     """{pallet: sign} of the plan: its blanks and bars, the programs themselves, and what the control program knows about the machine."""
     crc = {r['program']: r['crc'] for r in B.rd(D / 'Mill/data/room.csv')}
-    v = {k: q['values'][k] for k in ('corner_x', 'corner_y', 'deck', 'spoil', 'cutters', 'holder', 'heads', 'carriage', 'setter_Z', 'reach', 'free_side', 'free_up', 'bar_side', 'bar_up')}  # fmt: skip
+    v = {k: q['values'][k] for k in ('corner_x', 'corner_y', 'deck', 'spoil', 'cutters', 'holder', 'heads', 'carriage', 'setter_Z', 'reach', 'free_side', 'free_up', 'bar_side', 'bar_up', 'probe')}  # fmt: skip
     rooms = {c: jobs.room(played(q, c)) for c in v['cutters']}
+    rooms['axes'] = [(a, z['v'], z['a']) for a, z in sorted(q['units']['Mill'].items()) if a[-2:] in ('/X', '/Y', '/Z')]
     base = zlib.crc32((reader() + repr(sorted(v.items())) + repr(sorted(rooms.items()))).encode())
     out = {}
     for name, _, par, *_ in q['work']:
-        what = [par[k] for k in ('metal', 'order', 'programs', 'thicker', 'bars')]
+        what = [par[k] for k in ('metal', 'order', 'programs', 'thicker', 'bars', 'touch')]
         out[name] = f"{zlib.crc32(repr((what, [crc.get(p.partition('@')[0]) for p in par['programs']])).encode(), base):08x}"  # fmt: skip
     return out
 
@@ -64,8 +81,18 @@ def run(job):
         work = jobs.turns(q, one)
     except ValueError as e:
         return dict(name=name, points=0, seconds=0, fault=str(e))
+    if one.get('order', [''])[0] != disc.PROBE:
+        bad.append(f'{name}: the probe does not look for its blanks first')
     for c, blocks in work:
         try:
+            if c == disc.PROBE:
+                T = jobs.blocks(q)['tool'][c]
+                L = jobs.found_first(q, one, T, [i for i, r in enumerate(T) if r[1] == 'mill'])
+                ways_ = [r[7] for r in L if len(r) > 7]
+                points += sum(len(w['points']) for w in ways_)
+                seconds += sum(track.Track(w['names'], w['points'], w['feeds'], w['accel'], w['corner']).seconds for w in ways_)  # fmt: skip
+                seconds += TOUCH_S * sum(len(r) > 8 for r in L)
+                continue
             way, more = jobs.cutting(q, one, c, played(q, c), blocks=blocks)
             points += len(way['points'])
             seconds += track.Track(way['names'], way['points'], way['feeds'], way['accel'], way['corner']).seconds
@@ -107,7 +134,7 @@ def look(rows, clamps, work, room=None):
         own = [(f"the bar at {q['bar']}", 20.0, float(q['bar']) - P_['bar_deep'], 480.0, float(q['bar']), P_['bar_high'] - P_['board']) for q in bars[r['pallet']]]  # fmt: skip
         own.append(('the front stop', 20.0, 0.0, 480.0, P_['stop_deep'], P_['bar_high'] - P_['board']))
         high = max([b[2][5] for b in blanks], default=0.0)
-        flies = min([m.rooms[c][5] for c in r['cutters'].split() if c in m.rooms], default=0.0)
+        flies = min([m.rooms[c][5] for c in ('P', *r['cutters'].split()) if c in m.rooms], default=0.0)
         if high > min(flies, carriage) - air['free_up'] + 0.01:
             bad.append(f'{name}: a blank of {high:g} mm, and the spindle passes over {min(flies, carriage) - air["free_up"]:g} mm')  # fmt: skip
         for i, (f, to, box) in enumerate(blanks):
@@ -115,9 +142,13 @@ def look(rows, clamps, work, room=None):
             for o in others:
                 if max(o[1] - box[3], box[1] - o[3], o[2] - box[4], box[2] - o[4]) < WIDE:
                     bad.append(f'{name}, {f}: stands closer than {WIDE:g} mm to {o[0]}')
-            for c, L in room[f][1].items():
-                L, body = [neighbours.laid(q, to) for q in L], space.bodies('Mill', c)
-                R = m.rooms[c]
+            touch = space.touches('Mill', f, to)
+            if why := probing.enough(touch):
+                bad.append(f'{name}, {f}: {why}, so the probe cannot find this blank')
+            R = m.rooms['P']  # one end of a long blank is enough
+            touch = [q for n, q in touch.items() if n != 'right' or 'left' not in touch or q[3] <= R[3] + 0.11]
+            for c, L in [*((c, [neighbours.laid(q, to) for q in L]) for c, L in room[f][1].items()), ('P', touch)]:
+                body, R = space.bodies('Mill', c), m.rooms[c]
                 if any(q[1] < R[0] - 0.11 or q[2] < R[1] - 0.11 or q[3] > R[3] + 0.11 or q[4] > R[4] + 0.11 for q in L):
                     bad.append(f'{name}, {f}: {c} has to go where no axis has brought it')
                 hit = neighbours.meets(L, 0.0, body, others, air['free_side'], air['free_up'])
@@ -143,7 +174,7 @@ def follow(rows, sheet, sides, work):
             bad.append(
                 f"pallet {r['pallet']}, place {r['place']}: the sheet says {r['part']} at {r['u']}, {r['v']}, and the control program cuts {L[i]}"
             )
-        way[r['piece'], f.split('/')[0], size[f]['part']].append((int(r['pallet']), f))
+        way[r['piece'], size[f]['part']].append((int(r['pallet']), f))
     for p, L in put.items():
         bad += [
             f'pallet {p}, place {i + 1}: {seen[p, i]} pieces for one place' for i in range(len(L)) if seen[p, i] != 1
@@ -151,7 +182,7 @@ def follow(rows, sheet, sides, work):
     if len({k[0] for k in way}) != len(way):
         bad.append('two parts have a piece with the same number')
     each = C.Counter()
-    for (piece, *_), L in way.items():
+    for (piece, _), L in way.items():
         L.sort()
         for (a, f), (b, g) in zip(L, L[1:]):
             if job[str(b)] - job[str(a)] < 2:
@@ -168,11 +199,10 @@ def follow(rows, sheet, sides, work):
     for f, n in each.items():
         if n != int(size[f]['pieces']):
             bad.append(f"{f} is cut {n} times, and the line needs {size[f]['pieces']}")
-    part = {(f.split('/')[0], size[f]['part']) for f in each}
-    known = {}
-    for (piece, *key), L in way.items():
-        known.setdefault(tuple(key), set()).add(frozenset(f for _, f in L))
-    bad += [f'{k[1]}: its pieces do not all get the same sides' for k in part if len(known[k]) != 1]
+    known = C.defaultdict(set)
+    for (_, part), L in way.items():
+        known[part].add(frozenset(f for _, f in L))
+    bad += [f'{part}: its pieces do not all get the same sides' for part, L in known.items() if len(L) != 1]
     return bad
 
 
@@ -184,6 +214,16 @@ def plan():
 def ways():
     p = D / 'Mill/data'
     return [B.rd(p / f'{n}.csv') for n in ('pallets', 'sheet', 'sides', 'work')]
+
+
+def times(rows, have):
+    """The hours of the plan come from space.lasts(), with a mean way from blank to blank. Here they stand against what the control program needed for the same pallets."""
+    P_ = {r['name']: float(r['value']) for r in B.rd(D / 'Mill/inputs/process.csv')}
+    plan_ = sum(float(r['cut_s']) + int(r['blanks']) * P_['probe_s'] for r in rows)
+    real = sum(float(r['seconds']) for r in have)
+    if abs(plan_ / max(real, 1) - 1) <= NEAR:
+        return []
+    return [f'the plan counts {plan_ / 3600:.1f} h of moves, and the control program needs {real / 3600:.1f} h']
 
 
 def check():
@@ -201,6 +241,7 @@ def check():
         elif have[n]['fault']:
             bad.append(have[n]['fault'])
     bad += [f'{n} is not in the plan' for n in have if n not in want]
+    bad += times(plan()[0], have.values())
     print(f'pallets.py: {len(want)} pallets, {len(bad)} faults', *bad[:8], sep='\n  ')
     return bad
 
@@ -218,6 +259,14 @@ def test():
     part = lambda r: [q.partition('@') for q in r['programs'].split('|')]  # noqa: E731
     put = lambda r, L: r.update(programs='|'.join(f'{f}@{at}' for f, _, at in L))  # noqa: E731
     i = next(i for i, r in enumerate(rows) if len(part(r)) > 4)
+
+    def turned(L):  # a long blank with its corner where it was, and now it lies across the pallet and over its edge
+        for r in L[0]:
+            q = part(r)
+            for k, (f, s, at) in enumerate(q):
+                if at.count(',') == 1 and float(at.split(',')[1]) + float(size[f]['x']) > 250:
+                    q[k] = f, s, at + ',90'
+                    return put(r, q)
 
     def shift(L, by):
         q = part(L[0][i])
@@ -240,7 +289,7 @@ def test():
         'a blank 30 mm further to the right': lambda L: shift(L, 30),
         'a blank 300 mm to the left': lambda L: shift(L, -300),
         'high blanks beside a flat one': taller,
-        'a blank that stands turned': lambda L: put(L[0][i], [(f, s, at + ',90' if k == 0 and at.count(',') == 1 else at) for k, (f, s, at) in enumerate(part(L[0][i]))]),  # fmt: skip
+        'a blank that stands turned': turned,
         'a program that nobody has read': lambda L: put(L[0][i], [('Programs/new_zp.nc', '@', '16,10'), *part(L[0][i])]),  # fmt: skip
         'a cutter that is not on the list': lambda L: L[0][i].update(cutters=L[0][i]['cutters'].split(' ', 1)[1]),
         'a bar 4 mm further in front': lambda L: [r.update(bar=f"{float(r['bar']) - 4:g}") for r in L[1]],
@@ -303,6 +352,26 @@ def test():
     print(
         f"  {'yes' if seen[-1] else 'NO '} a hood of 180 x 180 mm that hangs 20 mm below the nose: {len(got) - len(none)} more"
     )
+    spots = space.spots
+    f = rows[0]['programs'].split('@')[0]
+    for what, new in (
+        ('a blank without a flat face at its ends', dict(x0='', x1='', y0='', y1='')),
+        ('a blank that nobody has looked at for the probe', None),
+        ('a face that the probe finds 60 mm beside the blank', dict(x0='', x1='', top='-60:-60')),
+    ):
+        have = {k: (r | (new or {}), s) for k, (r, s) in spots().items() if new or k != f}
+        space.spots = lambda have=have: have
+        got = look(rows, clamps, work)
+        seen.append(len(got) > len(none))
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(none)} more")
+    space.spots = spots
+    ran = B.rd(OUT)
+    for what, L in (
+        ('the plan counts half of the time', [r | dict(cut_s=float(r['cut_s']) / 2) for r in rows]),
+        ('the plan forgets the probe', [r | dict(blanks=0) for r in rows]),
+    ):
+        seen.append(bool(times(L, ran)))
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}")
     q = cells.load('Mill')
     old, kept = marks(q), jobs.NEAR
     jobs.NEAR = 0.7

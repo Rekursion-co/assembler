@@ -9,7 +9,8 @@ into the faces that the probe has to meet. This script takes away what all other
 
 x0, x1, y0, y1: the faces at the low and at the high end of x and of y of the program. along:depth:in, in mm: the place along the face, how far the middle of the ball stands below the top
 of the blank, and how far the face lies within the block there, because an earlier side has cut the outside off. Empty: no flat spot, for example on a round part.
-top: x:y of a spot on the face from above.
+A thin sheet has no room for the ball below its edge: there depth is less than 0, the ball meets the edge itself, and `in` counts how far it goes past the edge.
+top: x:y of a spot on the face from above, or x:y:depth if the uppermost face has no room for the ball and it goes down on a step.
 """
 
 import collections
@@ -26,19 +27,25 @@ import outlineproof as proof
 import sides
 import space
 import work
+from space import probing  # of the control program
 
 HOME = work.HOME
 sys.path[:0] = [str(HOME.parent / 'src')]
-# the axes along x and along y of a program before it is turned, and their direction, as VIEW in design/src/programs.py
-VIEW = {('z', 'n'): ((0, 1), (1, 1)), ('z', 'p'): ((0, 1), (1, -1)), ('y', 'n'): ((0, 1), (2, -1)), ('y', 'p'): ((0, 1), (2, 1)), ('x', 'n'): ((1, 1), (2, 1)), ('x', 'p'): ((1, 1), (2, -1))}  # fmt: skip
+VIEW = sides.VIEW
 GRID = 0.5  # mm
 P = {r['name']: float(r['value']) for r in work.table(HOME / 'inputs/process.csv')}
 PROBE = next(r for r in work.table(HOME / 'inputs/cutters.csv') if r['kind'] == 'probe')
 BALL = float(PROBE['dia']) / 2
-LEAST = BALL + 1.5  # mm of the middle of the ball below the top: a burr or a rounded edge is no face
+LEAST = (
+    1.5  # mm of the middle of the ball below the top, and there it meets the face: a burr or a rounded edge is no face
+)
+OVER = 0.4  # mm of the middle of the ball over the edge of a thin sheet, for which the ball stands as low as the board allows. It still meets the edge, 0.05 mm farther in
 DEEPEST = float(PROBE['reach']) - BALL - 3.0  # then the body of the probe comes too close to the top
 FAR = 40.0  # mm within the block. No outline leaves so much round a part
-FLAT = 2.0  # mm to each side that have to be flat, because a blank does not stand exactly at its place
+BAR = space.process()['probe_bar']  # mm over the board, below it the ball may meet a bar
+FLAT = 1.0  # mm to each side where the ball meets the same face, because a blank does not stand exactly at its place
+SAME = 0.05  # mm between the touches there
+ROUND = 0.5  # the same up and down: there it only moves by as much as the plate is thicker
 NAME = re.compile(r'_(?:([ohf])_)?([xyz])([pn])\.nc$')
 FACES = 'x0', 'x1', 'y0', 'y1'
 
@@ -66,7 +73,7 @@ class Side:
         path = folder / 'Mill/proof' / name.split('/')[-1] if self.kind == 'f' else folder / name
         text = path.read_text(encoding='ascii', errors='replace')
         self.block = [float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups()]
-        self.turned = ' TURNED' in text.split('BLOCK')[0]
+        self.turned = work.is_turned(text)
         self.wide, self.deep = self.block[1::-1] if self.turned else self.block[:2]
         if self.kind == 'o':
             q = Cuts(text)
@@ -81,12 +88,16 @@ class Side:
 
         D, moves = np.zeros([math.ceil(v / GRID - 1e-9) for v in self.block[:2]], np.float32), []
         X, Y = ((np.arange(k) + 0.5) * GRID for k in D.shape)
-        for b in jobs.gcode(jobs.found(folder / 'Mill', self.name), space.moves('Mill').cutters)[1]:
-            way = [q[:3] for q in b['way']]
+        path = jobs.found(folder / 'Mill', self.name)
+        # a program that first takes metal off counts from the raw face, and the part begins below it
+        up = re.search(r'\(FACE ([\d.]+)\)', path.read_text(encoding='ascii', errors='replace'))
+        up = float(up[1]) if up else 0.0
+        for b in jobs.gcode(path, space.moves('Mill').cutters)[1]:
+            way = [(x, y, z + up) for x, y, z, *_ in b['way']]
             new = {
                 (*(round(v, 2) for v in (*p, *q)), b['wide'] / 2)
                 for p, q in zip(way[:1] + way, way)
-                if min(p[2], q[2]) < 0
+                if min(p[2], q[2]) < -0.005  # rounded in the program
             }
             moves += new
         for (
@@ -154,54 +165,118 @@ def spots(side, others, size, face=0.0, extra=0.0):
     high = size[side.axis]
     whole = high + face + extra
     out = {}
-    k = round(FLAT / GRID)
+    k, h = round(FLAT / GRID), round(ROUND / GRID)
+    lowest = whole - probing.ABOVE - BALL  # the middle of the ball stands no lower than this
+    thin = (
+        lowest < LEAST + 2 * GRID
+    )  # then the ball has one height: as low as it may, or just over the edge. A sheet of less than 2 mm has none
+    if thin:
+        h = 0
+
+    def solid(p, t):
+        """Is there metal at these points of the part, t below the top of the blank?"""
+        gone = (t < 0) | (t > whole)
+        for o in others:
+            gone |= o.gone(p, size[o.axis])
+        return ~gone
+
+    def exact(there, deep):
+        """Where the metal really begins on a line that goes into the blank. there: mm on this line -> point of the part. The map knows it to half a millimetre, the moves know it better."""
+        at = lambda v: any(o.cuts(there(v), size[o.axis]) for o in others)  # noqa: E731
+        if deep <= 0 and not at(0.01):
+            return 0.0
+        lo, hi = max(deep - GRID, 0.0), deep + GRID
+        if at(hi) or not at(lo):
+            return None
+        while hi - lo > 0.004:
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if at(mid) else (lo, mid)
+        return hi
+
     for f in FACES:
         long = side.block[1 if f[0] == 'x' else 0]
-        s, t, n = np.arange(GRID / 2, long, GRID), np.arange(GRID / 2, min(DEEPEST + FLAT, whole), GRID), np.arange(GRID / 2, min(FAR, side.block['xy'.index(f[0])] / 2), GRID)  # fmt: skip
+        s = np.arange(GRID / 2, long, GRID)
+        t = np.array([lowest]) if thin else np.arange(GRID / 2, min(DEEPEST + ROUND, whole), GRID)
+        n = np.arange(GRID / 2, min(FAR, side.block['xy'.index(f[0])] / 2), GRID)
         out[f] = None
-        if len(s) <= 2 * k or len(t) <= 2 * k or not len(n):
+        if len(s) <= 2 * k or len(t) <= 2 * h or not len(n):
             continue
         A, T, N = np.meshgrid(s, t, n, indexing='ij')
-        p = side.body(*sheet(f, A, N, side.block), T - face, high)
-        gone = np.zeros(A.shape, bool)
-        for o in others:
-            gone |= o.gone(p, size[o.axis])
-        first = np.where(gone.all(2), 99.0, np.argmin(gone, 2) * GRID)
-        w = windows(first, (2 * k + 1, 2 * k + 1))
+        if thin:  # the edge of the sheet, and how far the ball goes past it
+            T = np.clip(T, 0.05, whole - 0.05)
+        got = solid(side.body(*sheet(f, A, N, side.block), T - face, high), T)
+        first = np.where(got.any(2), np.argmax(got, 2) * GRID, 99.0)
+        meets = touched(first) if lowest >= -OVER else np.full(first.shape, 99.0)
+        w = windows(meets, (2 * k + 1, 2 * h + 1))
         low, up = w.min((2, 3)), w.max((2, 3))
-        # the stylus stands over the ball: nothing above may reach further out than the spot
-        free = windows(np.minimum.accumulate(first, 1), (2 * k + 1, 2 * k + 1)).min((2, 3)) >= low
-        ok = (low == up) & (low < 90) & free & (t[None, k : k + low.shape[1]] >= LEAST)
-        if not ok.any():
-            continue
+        # the stylus stands over the ball and is thinner: nothing above may reach further out than the spot
+        wide = 2 * (k + 2) + 1
+        above = np.pad(np.minimum.accumulate(first, 1), ((k + 2 - k, k + 2 - k), (0, 0)), constant_values=99.0)
+        free = windows(above, (wide, 2 * h + 1)).min((2, 3)) >= np.floor(low / GRID) * GRID
+        mid = t[None, h : h + low.shape[1]]
+        ok = (up - low <= SAME) & (low < 90) & free & (thin | (mid >= LEAST) & (mid <= lowest))
         c = np.argwhere(ok)
-        cost = low[ok] * 10 + t[c[:, 1] + k] + abs(s[c[:, 0] + k] - long / 2) * 0.02
-        i, j = c[int(np.argmin(cost))]
-        a, d, deep = float(s[i + k]), float(t[j + k]), float(low[i, j])
-        if deep:  # the map knows the face to half a millimetre, the moves know it better
-            at = lambda v: any(o.cuts(side.body(*sheet(f, a, v, side.block), d - face, high), size[o.axis]) for o in others)  # noqa: B023, E731  # fmt: skip
-            lo, hi = deep - GRID, deep + GRID
-            if at(hi) or not at(lo):
-                continue
-            while hi - lo > 0.004:
-                mid = (lo + hi) / 2
-                lo, hi = (mid, hi) if at(mid) else (lo, mid)
-            deep = round(hi, 2)
-        out[f] = round(a, 2), round(d, 2), deep
-    x, y = (np.arange(GRID / 2, v, GRID) for v in side.block[:2])
+        if not len(c):
+            continue
+        cost = low[ok] * 10 + mid[0, c[:, 1]] + abs(s[c[:, 0] + k] - long / 2) * 0.02
+        for q in np.argsort(cost, kind='stable')[:6]:
+            i, j = c[q]
+            a, d, more = float(s[i + k]), float(t[j + h]), float(low[i, j])
+            into = BALL - math.sqrt(BALL**2 - d * d) if d < 0 else 0.0
+            line = lambda a_: lambda v: side.body(
+                *sheet(f, a_, v, side.block), max(d, 0.05) - face, high
+            )  # noqa: B023, E731
+            deep = [exact(line(a_), more) for a_ in (a, a - FLAT, a + FLAT)] if others else [0.0]  # fmt: skip
+            if None not in deep and max(deep) - min(deep) <= SAME:
+                out[f] = round(a, 2), round(d, 2), round(deep[0] + into, 2)
+                break
     out['top'] = None
+    x, y = (np.arange(GRID / 2, v, GRID) for v in side.block[:2])
     if len(x) > 2 * k and len(y) > 2 * k:
         A, C = np.meshgrid(x, y, indexing='ij')
-        gone = np.zeros(A.shape, bool)
-        p = side.body(A, C, np.full(A.shape, 0.2 - face), high)
-        for o in others:
-            gone |= o.gone(p, size[o.axis])
-        ok = ~windows(gone, (2 * k + 1, 2 * k + 1)).any((2, 3))
-        if ok.any():
-            c = np.argwhere(ok)
-            near = out['x0'] or (side.block[1] / 2, 0, 0)  # close to the first touch from the side: a short way
+        near = out['x0'] or (side.block[1] / 2, 0, 0)  # close to the first touch from the side: a short way
+        skin = np.full(A.shape, 0.2)
+        flat = windows(solid(side.body(A, C, skin - face, high), skin), (2 * k + 1, 2 * k + 1)).all((2, 3))
+        # over a low blank the ball comes below the bars, which stand beside it on two sides, and a bar needs its room
+        if whole - probing.BEYOND < BAR:
+            far = [np.minimum(q[k : k + n], v - q[k : k + n]) >= BALL + probing.SIDE - 1e-9 for q, n, v in zip((x, y), flat.shape, side.block)]  # fmt: skip
+            both = far[0][:, None] & far[1][None]
+            across = far[1][None] if side.block[0] >= side.block[1] else far[0][:, None]
+            flat = next((q for q in (flat & both, flat & across) if q.any()), flat)
+        if flat.any():
+            c = np.argwhere(flat)
             i, j = c[int(np.argmin(x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])))]
             out['top'] = float(x[i + k]), float(y[j + k])
+        elif len(x) * len(y) < 1e5:  # down on a step, as far as stylus and body let it
+            n = np.arange(GRID / 2, min(DEEPEST, whole), GRID)
+            A, C, N = np.meshgrid(x, y, n, indexing='ij')
+            got = solid(side.body(A, C, N - face, high), N)
+            first = np.where(got.any(2), np.argmax(got, 2) * GRID, 99.0)
+            w = windows(touched(first), (2 * k + 1, 2 * k + 1))
+            low, up = w.min((2, 3)), w.max((2, 3))
+            c = np.argwhere((up - low <= SAME) & (low < 90) & (low == first[k : k + low.shape[0], k : k + low.shape[1]]))  # fmt: skip
+            cost = low[tuple(c.T)] * 10 + x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])
+            for q in np.argsort(cost, kind='stable')[:6]:
+                i, j = c[q]
+                a, b = float(x[i + k]), float(y[j + k])
+                line = lambda a_, b_: lambda v: side.body(a_, b_, v - face, high)  # noqa: E731
+                deep = [exact(line(a + p, b + q_), float(low[i, j])) for p, q_ in ((0, 0), (-FLAT, 0), (FLAT, 0), (0, -FLAT), (0, FLAT))]  # fmt: skip
+                if None not in deep and max(deep) - min(deep) <= SAME:
+                    out['top'] = (a, b, round(deep[0], 2)) if deep[0] > 0.01 else (a, b)
+                    break
+    return out
+
+
+def touched(first):
+    """How far the ball goes in until it meets something, for its middle over each point of the map. first: mm to the first metal there."""
+    n = int(BALL / GRID)
+    big = np.pad(first, n, constant_values=99.0)
+    out = np.full(first.shape, 99.0)
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            if (d := math.hypot(i, j) * GRID) <= BALL:
+                part_ = big[n + i : n + i + first.shape[0], n + j : n + j + first.shape[1]]
+                np.minimum(out, part_ + BALL - math.sqrt(max(BALL**2 - d * d, 0.0)), out=out)
     return out
 
 
@@ -211,9 +286,9 @@ def part(job):
     S = {r['program']: Side(r['program'], folder) for r in rows}
     size = {}
     for s in S.values():
-        for (axis, _), v in zip(s.view, (s.wide, s.deep)):
-            size.setdefault(axis, v)
-        if s.kind != 'f':  # its program knows the part with the metal below it
+        if s.kind != 'f':  # its program knows the part with the metal that comes off
+            for (axis, _), v in zip(s.view, (s.wide, s.deep)):
+                size.setdefault(axis, v)
             size.setdefault(s.axis, s.block[2])
     out = []
     for r in rows:
@@ -229,7 +304,7 @@ def line(name, got):
 
 
 def touches(r):
-    """{face: (along, depth, in)} and top: (x, y) of a row of the table, without the faces that have no spot."""
+    """{face: (along, depth, in)} and top: (x, y) or (x, y, depth) of a row of the table, without the faces that have no spot."""
     return {f: tuple(float(v) for v in r[f].split(':')) for f in (*FACES, 'top') if r[f]}
 
 
@@ -239,7 +314,7 @@ def planned():
     work_ = {r['program'] for r in work.table(HOME / 'data/work.csv') if float(r['seconds']) > 0}
     for r in work.table(HOME / 'data/sides.csv'):
         if not r['where'] and r['program'] in work_:
-            out[r['program'].split('/')[0], r['part']].append(r)
+            out[r['part']].append(r)
     return out
 
 
@@ -254,9 +329,9 @@ def wrong(rows, size):
         x, y, z = size[n]
         for f, q in touches(r).items():
             if f == 'top':
-                ok = 0 < q[0] < x and 0 < q[1] < y
+                ok = 0 < q[0] < x and 0 < q[1] < y and (len(q) < 3 or 0 < q[2] < min(DEEPEST, z))
             else:
-                ok = 0 < q[0] < (y if f[0] == 'x' else x) and LEAST <= q[1] <= min(DEEPEST, z) and 0 <= q[2] < (x if f[0] == 'x' else y) / 2  # fmt: skip
+                ok = 0 < q[0] < (y if f[0] == 'x' else x) and -OVER <= q[1] <= min(DEEPEST, z) and (q[1] >= LEAST or z < LEAST + BALL + probing.ABOVE + 2 * GRID) and 0 <= q[2] < (x if f[0] == 'x' else y) / 2  # fmt: skip
             if not ok:
                 out.append(f'{n}: the spot {r[f]} is not on the face {f}')
     return out
@@ -280,10 +355,24 @@ def small(folder):
         )
 
     write('p_o_zp.nc', 'Z+', (60, 40, 20), [(-6, -4), (-6, 44)], -20.3)  # leaves the block as it is
+    # drills one hole of 8 mm and 14 mm deep from below, after it has taken 8 mm off
+    (folder / 'Outlines').mkdir()
+    (folder / 'Outlines/p_h_zn.nc').write_text('(TEST)\n(SIDE Z-, BLOCK 60 X 40 X 20)\n')
+    lanes = ''.join(f'G1 X{x} Y{y} Z-8. F600\n' for y in range(4, 40, 8) for x in ((0, 60) if y % 16 == 4 else (60, 0)))
+    (folder / 'Mill/drilling/p_h_zn.nc').write_text(f'(TEST)\n(HOLES, BLOCK 60 X 40 X 28)\n(FACE 8)\nG17 G21 G40 G49 G80 G90 G94\n(T1 MILL 10 E10)\nT1 M6\nS9000 M3\nG0 G54 X0. Y4.\nG43 H1 Z10. M8\nG0 Z0.5\n{lanes}G80\nM9\nG0 Z50. M5\n(T2 DRILL 8 D8)\nT2 M6\nS3000 M3\nG0 G54 X30. Y20.\nG43 H2 Z10. M8\nG98 G81 X30. Y20. Z-22. R2. F600\nG80\nM9\nG0 Z50. M5\nG91 G28 Z0\nM30\n')  # fmt: skip
     seen = []
     one = lambda n: Side(n, folder)  # noqa: E731
     size = {0: 60.0, 1: 40.0, 2: 20.0}
     top = one('p_o_zp.nc')
+    q = Side('Outlines/p_h_zn.nc', folder)
+    seen.append(
+        (
+            'a program that faces off first cuts nothing of the part there',
+            abs(q.map.max() - 14) < 0.01 and (q.map > 0).mean() < 0.05,
+        )
+    )
+    got = spots(top, [q], size)
+    seen.append(('and its blank still has a top and ends', got['top'] and got['x0'] and got['x0'][2] == 0))
     write(
         'q_o_yn.nc', 'Y-', (60, 20, 40), [(-6, 0), (0, 0), (0, 20), (-6, 20)], -40.3
     )  # takes 5 mm off at the low end of x
@@ -296,7 +385,9 @@ def small(folder):
         'q_o_yn.nc', 'Y-', (60, 20, 40), [(-6, 10), (12, 10)], -40.3
     )  # a slot through the end, 5 to 15 mm below the top
     got = spots(top, [one('q_o_yn.nc')], size)
-    seen.append(('beside a slot at half height', got['x0'] and got['x0'][1] > 15 + FLAT - 0.6 and got['x0'][2] == 0))
+    seen.append(
+        ('beside a slot at half height', got['x0'] and not 5 - BALL < got['x0'][1] < 15 + BALL and got['x0'][2] == 0)
+    )
     write('q_o_yn.nc', 'Y-', (60, 20, 40), [(-6, 3), (66, 3), (66, 17), (-6, 17), (-6, 10), (66, 10)], -40.3)
     got = spots(top, [one('q_o_yn.nc')], size)
     seen.append(('nothing is left of the part', got['x0'] is None and got['top'] is None))
@@ -314,6 +405,38 @@ def small(folder):
     )
     got = spots(top, [], size, face=8.0)
     seen.append(('with 8 mm of metal over the part', got['x0'] and got['x0'][1] < LEAST + 1))
+    write('s_o_zp.nc', 'Z+', (60, 40, 2), [(-6, -4), (-6, 44)], -2.3)
+    sheet_ = spots(one('s_o_zp.nc'), [], {0: 60.0, 1: 40.0, 2: 2.0})
+    d = BALL - math.sqrt(BALL**2 - sheet_['x0'][1] ** 2) if sheet_['x0'] else 9
+    seen.append(('a sheet of 2 mm is touched at its edge', sheet_['x0'] and -OVER <= sheet_['x0'][1] < 0 and abs(sheet_['x0'][2] - d) < 0.006))  # fmt: skip
+    seen.append(
+        ('and its ball stays over the board', sheet_['x0'] and 2 - sheet_['x0'][1] - BALL >= probing.ABOVE - 1e-6)
+    )
+    write('s_o_zp.nc', 'Z+', (60, 40, 4), [(-6, -4), (-6, 44)], -4.3)
+    sheet_ = spots(one('s_o_zp.nc'), [], {0: 60.0, 1: 40.0, 2: 4.0})
+    seen.append(
+        (
+            'a sheet of 4 mm is touched below its edge',
+            sheet_['x0'] and LEAST <= sheet_['x0'][1] <= 1.6 and sheet_['x0'][2] == 0,
+        )
+    )
+    write('s_o_zp.nc', 'Z+', (60, 40, 1.2), [(-6, -4), (-6, 44)], -1.5)
+    sheet_ = spots(one('s_o_zp.nc'), [], {0: 60.0, 1: 40.0, 2: 1.2})
+    seen.append(('a sheet of 1.2 mm is too thin for that', not any(sheet_[f] for f in FACES) and sheet_['top']))
+    rows = [(x, y) for y in range(-4, 45, 8) for x in ((-6, 66) if y % 16 else (66, -6))]
+    write('t_o_zp.nc', 'Z+', (60, 40, 20), rows, -3)
+    got = spots(top, [one('t_o_zp.nc')], size)
+    seen.append(
+        ('the whole top was cut down by 3 mm', got['top'] and len(got['top']) == 3 and abs(got['top'][2] - 3) < 0.02)
+    )
+    write('t_o_zp.nc', 'Z+', (60, 40, 20), [q for q in rows if q[1] != 20], -3)
+    got = spots(top, [one('t_o_zp.nc')], size)
+    seen.append(
+        (
+            'a rib of 6 mm stayed, and the ball stands on it',
+            got['top'] and len(got['top']) == 2 and abs(got['top'][1] - 20) < 2.1,
+        )
+    )
     return seen
 
 
@@ -337,6 +460,8 @@ def test():
         ('a spot too deep for the probe', lambda L: L[n].update(x0=L[n]['x0'].split(':')[0] + ':60:0')),
         ('a spot on the edge', lambda L: L[n].update(x0=L[n]['x0'].split(':')[0] + ':0.5:0')),
         ('a spot on top beside the blank', lambda L: L[n].update(top='-3:5')),
+        ('a step too deep for the probe', lambda L: L[n].update(top='5:5:60')),
+        ('a ball far over the edge', lambda L: L[n].update(x0=L[n]['x0'].split(':')[0] + ':-1:0')),
     ):
         L = copy.deepcopy(rows)
         change(L)
@@ -369,6 +494,8 @@ def main():
         n[f"{sum(bool(r[f]) for f in ('x0', 'x1'))} along x and {sum(bool(r[f]) for f in ('y0', 'y1'))} along y"] += 1
         n['with a face that an earlier side has cut'] += any(q[2] > 0 for f, q in touches(r).items() if f != 'top')
         n['nothing on top'] += not r['top']
+        n['on a step below the top'] += r['top'].count(':') == 2
+        n['a thin sheet, touched at its edge'] += any(q[1] < 0 for f, q in touches(r).items() if f != 'top')
     print(f'faces.py: {len(rows)} programs', *(f'{v} {k}' for k, v in n.most_common()), sep='\n  ')
     return old and '--check' in sys.argv
 

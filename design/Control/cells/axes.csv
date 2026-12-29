@@ -1,77 +1,77 @@
-cell,unit,axis,how,round,creep,apart,reason
-Gauge,Gauge,Z,drive,no,0.6,,lifts first when the axes look for home. Goes with the lower side of the part where no ring sets the depth of a chamfer
-Gauge,Gauge,X,drive,no,0.6,,the ball touches with it
-Gauge,Gauge,Y,drive,no,0.6,,the ball touches with it
-Gauge,Gauge,C,drive,no,0,,
-Gauge,Gauge,Turn,drive,no,0,,
-Gauge,Gauge,Pad,drive,no,3,,presses until the motor needs its current
-Gauge,Gauge,Grip,drive,no,2,,closes until the motor needs its current
-Gauge,Gauge,Grip B,Grip,no,2,,one motor and one screw move both jaws
-Lathe,Lathe,X,drive,no,0.1,,the wheel leaves the work first
-Lathe,Lathe,Z,drive,no,0.5,,
-Lathe,Lathe,Tail,drive,no,1,,
-Lathe,Lathe,Rest,drive,no,0,,
-Lathe,Lathe,B,drive,no,0,,
-Lathe,Lathe,Turret,drive,no,0,,
-Lathe,Lathe,C,drive,yes,0,,a round bar sweeps nothing new when it turns
-Lift,Lift,Axis lift,drive,no,0,,its thread holds it where it stands
-Lift,Lift,Axis lift door,person,no,0,,opened by a person
-Mill,Mill,Z,drive,no,2.5,,spindle up first
-Mill,Mill,Clamp,drive,no,0.4,,presses until the motor needs its current
-Mill,Mill,Y,drive,no,0,,
-Mill,Mill,X,drive,no,0,,
-Mill,Mill,Disc,drive,no,0,,
-Mill,Mill,Arm,drive,no,0,,
-Mill,Mill,Lift,drive,no,0,,
-Mill,Mill,Pallet,Arm,no,0,,the arm pulls the pallet. It has no drive
-Mill,Mill,Out,person,no,0,,a person pulls the pallet out
-Mill,Mill,Hatch,person,no,0,,opened by a person
-LongMill,LongMill,Z,drive,no,2.5,,spindle up first
-LongMill,LongMill,X,drive,no,0,,
-LongMill,LongMill,Disc,drive,no,0,,
-LongMill,LongMill,Y,drive,no,0,0.2,one motor on each side of the bridge. When one of them stands still the other one would turn the bridge out of square: at 0.2 mm both stop (finding F156)
-LongMill,LongMill,Door 1,person,no,0,,opened by a person
-LongMill,LongMill,Door 2,person,no,0,,opened by a person
-LongMill,LongMill,Hatch,person,no,0,,opened by a person
-Motors,cut,Stacker lift,drive,no,1,,the magnet leaves the stack first
-Motors,cut,Cut Y,drive,no,0,,
-Motors,cut,Cut X,drive,no,0,,
-Motors,cut,Stacker turn,drive,no,0,,
-Motors,cut,Door,drive,no,0,,
-Motors,cut,Cut feed,drive,feed,0,,the strip counts from zero after each move
-Motors,press,Press Z,drive,no,4,,presses until the motor needs its current
-Motors,grind,Grind Z,drive,no,0,,the wheel comes out of the bore first
-Motors,grind,Grind X,drive,no,0,,
-Motors,grind,Grind C,drive,yes,0,,a round stack sweeps nothing new when it turns
-Motors,wind,Wind Z,drive,no,0,,the needle comes out of the slot first
-Motors,wind,Wind X,drive,no,0,,
-Motors,wind,Wind C,drive,no,0,,
-Motors,join,Join Z,drive,no,4,,presses until the motor needs its current
-Motors,join,Join X,drive,no,0,,
-Motors,join,Join C,drive,no,0,,
-Motors,join,Join driver,drive,yes,400,,a screw driver
-Motors,test,Test contacts,drive,no,1.5,,presses until the actuator falls behind
-Motors,test,Test load,drive,yes,0,,a shaft
-Motors,hand,Runner Z,drive,no,0,,the arm lifts first
-Motors,hand,Runner arm,drive,no,0,,
-Motors,hand,Runner wrist,drive,no,0,,
-Motors,hand,Runner X,drive,no,0,,
-Motors,hand,Runner finger 1,drive,no,2,,closes until the actuator falls behind
-Motors,hand,Runner finger 2,Runner finger 1,no,2,,both fingers on one drive with a pinion
-Motors,cut,Coil,none,no,0,,pulled by the strip
-Motors,grind,Grind spindle,none,no,0,,a spindle: its speed counts and not its place
-Axis,Axis,Gripper,drive,no,0.5,,lifts first when the axes look for home
-Axis,Axis,Upright,drive,no,3,,the bit goes on until it feels the screw
-Axis,Axis,Side,drive,no,0.5,,
-Axis,Axis,Probe,drive,no,0,,
-Axis,Axis,Hook,drive,no,0,,its spring lifts the fork
-Axis,Axis,Y,drive,no,3,,"the lying bit goes on until it feels the screw, and each hole lies a little beside its place"
-Axis,Axis,X,drive,no,1,,each hole lies a little beside its place
-Axis,Axis,Pull,drive,no,0,,
-Axis,Axis,Shutter,drive,no,0,,
-Axis,Axis,Grip,drive,no,3,,closes until the motor needs its current
-Axis,Axis,Grip B,Grip,no,3,,one motor and one screw move both jaws
-Axis,Axis,Upright turn,drive,yes,0,,a bit sweeps nothing new when it turns
-Axis,Axis,Side turn,drive,yes,0,,
-Axis,Axis,Tray motor 1,tray,yes,0,,the motor of the axis in the first place. It is there only while a tray is plugged in
-Axis,Axis,Tray motor 2,tray,yes,0,,the same in the second place
+cell,unit,axis,how,round,creep,apart,follow,reason
+Gauge,Gauge,Z,drive,no,0.6,,,lifts first when the axes look for home. Goes with the lower side of the part where no ring sets the depth of a chamfer
+Gauge,Gauge,X,drive,no,0.6,,,the ball touches with it
+Gauge,Gauge,Y,drive,no,0.6,,,the ball touches with it
+Gauge,Gauge,C,drive,no,0,,,
+Gauge,Gauge,Turn,drive,no,0,,,
+Gauge,Gauge,Pad,drive,no,3,,,presses until the motor needs its current
+Gauge,Gauge,Grip,drive,no,2,,,closes until the motor needs its current
+Gauge,Gauge,Grip B,Grip,no,2,,,one motor and one screw move both jaws
+Lathe,Lathe,X,drive,no,0.1,,,the wheel leaves the work first
+Lathe,Lathe,Z,drive,no,0.5,,,
+Lathe,Lathe,Tail,drive,no,1,,,
+Lathe,Lathe,Rest,drive,no,0,,,
+Lathe,Lathe,B,drive,no,0,,,
+Lathe,Lathe,Turret,drive,no,0,,,
+Lathe,Lathe,C,drive,yes,0,,,a round bar sweeps nothing new when it turns
+Lift,Lift,Axis lift,drive,no,0,,,its thread holds it where it stands
+Lift,Lift,Axis lift door,person,no,0,,,opened by a person
+Mill,Mill,Z,drive,no,2.5,,,spindle up first
+Mill,Mill,Clamp,drive,no,0.4,,,presses until the motor needs its current
+Mill,Mill,Y,drive,no,0,,,
+Mill,Mill,X,drive,no,0,,0.5,"it pulls each holder out of its clip while the disc turns, and brings it back"
+Mill,Mill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder. Its lips give way by 0.55 mm, and its arms break somewhere above 1 mm (design/Mill/src/clip.py). X pulls the holder out while the disc turns"
+Mill,Mill,Arm,drive,no,0,,,
+Mill,Mill,Lift,drive,no,0,,,
+Mill,Mill,Pallet,Arm,no,0,,,the arm pulls the pallet. It has no drive
+Mill,Mill,Out,person,no,0,,,a person pulls the pallet out
+Mill,Mill,Hatch,person,no,0,,,opened by a person
+LongMill,LongMill,Z,drive,no,2.5,,,spindle up first
+LongMill,LongMill,X,drive,no,0,,0.5,"it pulls each holder out of its clip while the disc turns, and brings it back"
+LongMill,LongMill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder. Its lips give way by 0.55 mm, and its arms break somewhere above 1 mm (design/Mill/src/clip.py). X pulls the holder out while the disc turns"
+LongMill,LongMill,Y,drive,no,0,0.2,,one motor on each side of the bridge. When one of them stands still the other one would turn the bridge out of square: at 0.2 mm both stop (finding F156)
+LongMill,LongMill,Door 1,person,no,0,,,opened by a person
+LongMill,LongMill,Door 2,person,no,0,,,opened by a person
+LongMill,LongMill,Hatch,person,no,0,,,opened by a person
+Motors,cut,Stacker lift,drive,no,1,,,the magnet leaves the stack first
+Motors,cut,Cut Y,drive,no,0,,,
+Motors,cut,Cut X,drive,no,0,,,
+Motors,cut,Stacker turn,drive,no,0,,,
+Motors,cut,Door,drive,no,0,,,
+Motors,cut,Cut feed,drive,feed,0,,,the strip counts from zero after each move
+Motors,press,Press Z,drive,no,4,,,presses until the motor needs its current
+Motors,grind,Grind Z,drive,no,0,,,the wheel comes out of the bore first
+Motors,grind,Grind X,drive,no,0,,,
+Motors,grind,Grind C,drive,yes,0,,,a round stack sweeps nothing new when it turns
+Motors,wind,Wind Z,drive,no,0,,,the needle comes out of the slot first
+Motors,wind,Wind X,drive,no,0,,,
+Motors,wind,Wind C,drive,no,0,,,
+Motors,join,Join Z,drive,no,4,,,presses until the motor needs its current
+Motors,join,Join X,drive,no,0,,,
+Motors,join,Join C,drive,no,0,,,
+Motors,join,Join driver,drive,yes,400,,,a screw driver
+Motors,test,Test contacts,drive,no,1.5,,,presses until the actuator falls behind
+Motors,test,Test load,drive,yes,0,,,a shaft
+Motors,hand,Runner Z,drive,no,0,,,the arm lifts first
+Motors,hand,Runner arm,drive,no,0,,,
+Motors,hand,Runner wrist,drive,no,0,,,
+Motors,hand,Runner X,drive,no,0,,,
+Motors,hand,Runner finger 1,drive,no,2,,,closes until the actuator falls behind
+Motors,hand,Runner finger 2,Runner finger 1,no,2,,,both fingers on one drive with a pinion
+Motors,cut,Coil,none,no,0,,,pulled by the strip
+Motors,grind,Grind spindle,none,no,0,,,a spindle: its speed counts and not its place
+Axis,Axis,Gripper,drive,no,0.5,,,lifts first when the axes look for home
+Axis,Axis,Upright,drive,no,3,,,the bit goes on until it feels the screw
+Axis,Axis,Side,drive,no,0.5,,,
+Axis,Axis,Probe,drive,no,0,,,
+Axis,Axis,Hook,drive,no,0,,,its spring lifts the fork
+Axis,Axis,Y,drive,no,3,,,"the lying bit goes on until it feels the screw, and each hole lies a little beside its place"
+Axis,Axis,X,drive,no,1,,,each hole lies a little beside its place
+Axis,Axis,Pull,drive,no,0,,,
+Axis,Axis,Shutter,drive,no,0,,,
+Axis,Axis,Grip,drive,no,3,,,closes until the motor needs its current
+Axis,Axis,Grip B,Grip,no,3,,,one motor and one screw move both jaws
+Axis,Axis,Upright turn,drive,yes,0,,,a bit sweeps nothing new when it turns
+Axis,Axis,Side turn,drive,yes,0,,,
+Axis,Axis,Tray motor 1,tray,yes,0,,,the motor of the axis in the first place. It is there only while a tray is plugged in
+Axis,Axis,Tray motor 2,tray,yes,0,,,the same in the second place

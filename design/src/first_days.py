@@ -35,6 +35,7 @@ def hours():
 @functools.lru_cache(maxsize=None)
 def whole():
     """The work of the whole line, with the shares of the cells."""
+    schedule.MOVES = {(r['source'], r['part']): f(r['moves_h']) * 3600 / int(r['pieces']) for r in table('Mill/data/elsewhere.csv') if f(r['moves_h'])}  # fmt: skip
     all_cells.init()
     # share of its time in which the lathe cell needs a person: design/Lathe/src/work.py counts it from the turned parts
     schedule.HAND['TURN'] = next(f(r['people']) for r in table('Lathe/data/saving.csv') if r['case'] == 'lathe cell')
@@ -302,6 +303,11 @@ def before(P, B, T, G, R, info, held=()):
         if c == 'Mill':
             n, hours_ = pallet_hours(h)
             put('Pallets', f"Make the pallets of the mill cell: {n['pallets']} pallets and {n['bars with clamps']} bars", 'machinist', 1, hours_, [last_part], book='Mill/pallet/build/cut_list.csv Mill/pallet/build/patterns.csv')  # fmt: skip
+            clips = sum(int(r['pieces']) for r in table('Mill/clip/inputs/make.csv') if r['part'] == 'Tool clip') - 1
+            tried = [
+                t for t in ('P34',) if any(r['trial'] == t for r in trials)
+            ]  # the first clip is the one of its trial
+            put('Clips', f'Make the other {clips} tool clips of the mill cell, when the first one has passed its trial', 'machinist', 1, clips * h['clip_h'] + h['clip_first_h'], [last_part, *tried], proof='every clip: arms and mouth measured as drawn', book='Mill/clip/build/cut_list.csv Mill/clip/build/drawings.pdf')  # fmt: skip
         ax = len(table(f'{c}/data/axes.csv'))
         # motors that the motor cell makes for this cell
         need = [last_part] + ([] if c == 'Motors' else [c + ' motors'])
@@ -316,6 +322,8 @@ def before(P, B, T, G, R, info, held=()):
             need.append(prev['cell'])
         if c == 'Gauge':
             need.append('Lathe proof')
+        if c == 'Mill':
+            need.append('Clips')  # the cell cannot make them itself: no disc holds a tool before
         put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip

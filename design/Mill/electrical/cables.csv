@@ -61,6 +61,7 @@ W Tool released,Xsensors,Tool released,3,0.34,1.9,,1 while the drawbar is pushed
 W Tool held,Xsensors,Tool held,3,0.34,1.9,,1 while the drawbar stands high and holds a tool
 W Pallet sensor,Xsensors,Pallet sensor,3,0.34,1.8,,1 while a pallet lies on the level in front of the arm
 W Pallet seated,Xsensors,Pallet seated,2,0.34,1.5,,1 when the pallet touches the end of the lips
+W Probe,Xsensors,Probe,3,0.34,1.9,,1 while the probe is touched
 W Spindle water,Xsensors,Spindle water,2,0.34,1.1,,1 while water flows
 W Work light,Xoutputs,Work light,2,0.5,1.7,,light
 W Air vent,Xvalves,Air vent,2,0.5,1.6,,"open while both contactors are in, vents in a stop"
