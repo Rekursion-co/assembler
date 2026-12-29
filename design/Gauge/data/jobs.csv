@@ -4265,7 +4265,7 @@ Motors: Tank strap 2,,,cell Motors,1,1,20x203.2x203.2,no,"too wide or too thick 
 Motors: Riser,,,cell Motors,1,1,168x30x460,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 Motors: Riser 2,,,cell Motors,1,1,88x30x460,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
 Motors: Back channel,,,cell Motors,1,1,1220x16x195,no,longer than 492 mm,,,0,0,,,90.0,
-Motors: Smoke duct,,,cell Motors,1,1,100x99x808,no,longer than 492 mm,,,0,0,,,90.0,
+Motors: Smoke duct,,,cell Motors,1,1,100x99x806,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Bed,,,cell Mill,1,1,810x556x120,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Y rail seat,,,cell Mill,1,1,40x528x12,no,longer than 492 mm,,,0,0,,,90.0,
 Mill: Y rail seat 2,,,cell Mill,1,1,40x528x12,no,longer than 492 mm,,,0,0,,,90.0,
