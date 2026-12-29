@@ -12,6 +12,20 @@ use crate::table::{Design, Edit, found, num, re};
 /// Parts of one line, without tools, workshop and work.
 pub const LIMIT: f64 = 150_000.0;
 
+/// Metal and plastic of the made parts of a cell as its cut list buys them, and what shops outside do to them, in US$ without
+/// freight and reserve.
+pub fn blanks(d: &Design, cell: &str) -> (f64, f64) {
+    let prices = d.rows("inputs/cell_metal.csv");
+    let list = d.rows(&format!("{cell}/build/cut_list.csv"));
+    let metal = list.iter().map(|r| {
+        let one = prices.iter().find(|p| r["material"].starts_with(&p["material"]));
+        r.f("buy_kg") * one.unwrap_or_else(|| panic!("no price a kg of {}", &r["material"])).f("usd_per_kg")
+    });
+    let shops = d.rows("inputs/cell_outside.csv");
+    let work = shops.iter().filter(|r| &r["cell"] == cell).map(|r| r.f("hours") * r.f("usd_per_hour"));
+    (metal.sum(), work.sum())
+}
+
 /// What the parts of the price list cost with freight, spares and reserve.
 pub fn bought(d: &Design) -> f64 {
     let t = d.rows("data/cost_parts_only.csv");

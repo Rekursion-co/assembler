@@ -1,0 +1,13 @@
+cell,part,work,hours,usd_per_hour,price_is,source
+Mill,Spindle,grinding,1.25,125,guess,"seats of the bearings and the nose, between centres. Hours are an assumption. Shops in the USA take US$75 to 250 an hour for work on such machines, US$125 is taken, https://fabcon.com/articles/?p=302 seen in a search result on 29 December 2026"
+Mill,Spindle nut,grinding,0.5,125,guess,"one face square to the thread. Rate and hours as for the spindle"
+Mill,Spindle spacer inner,grinding,0.25,125,guess,"both spacers in one clamping, so that they are equally long. Rate and hours as for the spindle"
+Mill,Spindle spacer outer,grinding,0.25,125,guess,"together with the inner one"
+Mill,Spindle back plate,grinding,0.5,125,guess,"seat and face. Rate and hours as for the spindle"
+Lathe,Work spindle,grinding,1,125,guess,"seats of the bearings and the taper. Rate and hours as for the spindle of the mill"
+Lathe,Grinding spindle,grinding,1,125,guess,"seats of the bearings and of the wheel. Rate and hours as for the spindle of the mill"
+Lathe,Wheel shaft,grinding,0.5,125,guess,"two seats. Rate and hours as for the spindle of the mill"
+Lathe,Tray,cutting and folding,0.5,150,guess,"folds of 1,496 mm in 2 mm. The metal is counted with the cell. Hours are an assumption, the rate is the middle of US$75 to 250 an hour for folding, https://homeguide.com/costs/sheet-metal-fabrication-cost seen in a search result on 29 December 2026"
+Lathe,Housing back,cutting and folding,0.5,150,guess,"folds of 1,448 mm. Rate and hours as for the tray"
+Gauge,Housing back,cutting and folding,0.5,150,guess,"folds of 1,280 mm. Rate and hours as for the tray of the lathe cell"
+Gauge,Housing front,cutting and folding,0.5,150,guess,"folds of 1,280 mm. Rate and hours as for the tray of the lathe cell"

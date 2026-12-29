@@ -431,7 +431,7 @@ def motors(B):
     # the cell itself
     st = {r['motor']: r for r in table(M + 'inputs/starters.csv')}
     parts = C.OrderedDict()
-    drives, kg = 0.0, C.Counter()
+    drives = 0.0
     pr = {r['item']: r for r in table(M + 'inputs/prices.csv')}
     for r in table(M + 'data/parts.csv'):
         if r['material'] in st:
@@ -439,9 +439,6 @@ def motors(B):
             drives += f(st[r['material']]['drive'])
         elif r['make'] == 'buy':
             parts.setdefault(('buy', r['material'], r['usd']), []).append(r)
-        else:
-            k = 'print' if r['make'] == 'print' else 'aluminium' if r['material'].startswith('EN AW') else 'steel'
-            kg[k, r['material']] += f(r['kg'])
     for k, R in parts.items():
         if k[0] == 'start':
             q = st[k[1]]
@@ -451,9 +448,7 @@ def motors(B):
             B.add('motors', len(R), each, CELL, who='motor cell, its first motors', group='cell Motors', item=q['price_line'] or f'small brushless motor with drive, takes the place of {k[1]}', what=f'the cell starts with this bought motor and makes its own {k[1]} later. {q["why"]}'.strip(), **({c: src_[c] for c in ('how', 'maker', 'part_number', 'specification', 'source', 'seen', 'second_source')} if src_ else dict(how='shop', specification=q['why'], source=link(q['why']), seen='page')), price_is='exact')  # fmt: skip
         else:
             cell_line(B, 'motors', 'Motors', k[1], len(R), f(k[2]), R, pr)
-    for (k, m), n in kg.items():
-        w = 1.15 if k == 'print' else 1.25
-        stock(B, 'motors', 'Motors', m, n, w, usd[k], src[k])
+    stock(B, 'motors', 'Motors')
     for r in table(M + 'inputs/material.csv'):
         if r['how'] == 'cell':
             B.add('motors', 1, f(r['usd']), CELL, who='motor cell', group='cell Motors', item=r['item'], unit='set', how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
@@ -483,8 +478,20 @@ def cell_line(B, step, cell, item, n, usd, R, pr):
     B.add(step, n, usd, CELL, who=f'{cell} cell: {who}'[:400], group=f'cell {cell}', item=f'material for our own motor {item}' if own else name, what=R[0]['note'] if len(R) == 1 else '', how='made here' if own else 'shop', specification=text or f"part {R[0]['no']} of design/{cell}/data/parts.csv, {R[0]['size']} mm", file='Motors/inputs/motor_parts.csv' if own else '', source=link(text), price_is=q.get('how', 'guess'), note='made by the motor cell, so that cell comes first' if own else '')  # fmt: skip
 
 
-def stock(B, step, cell, grade, kg, waste, usd, text):
-    B.add(step, kg * waste, usd, CELL, who=f'{cell} cell: {say(kg)} kg of finished parts', group=f'cell {cell}', item=f'{grade}, stock', unit='kg', what=f'blanks with {waste - 1:.0%} waste. Sizes in the parts list', how='list', part_number=grade, specification=text or grade, file=f'{cell}/data/parts.csv', source=link(text), price_is='similar')  # fmt: skip
+def stock(B, step, cell):
+    """Metal and plastic of a cell as its cut list buys them, and the parts that leave the workshop: they have a line each."""
+    P, kg, done = table('inputs/cell_metal.csv'), C.Counter(), C.Counter()
+    file = f'{cell}/build/cut_list.csv'
+    for r in table(file):
+        kg[r['material']] += f(r['buy_kg'])
+        done[r['material']] += f(r['finished_kg'])
+    for m, n in kg.items():
+        p = next(p for p in P if m.startswith(p['material']))
+        B.add(step, n, f(p['usd_per_kg']), CELL, who=f'{cell} cell: {say(done[m])} kg of finished parts', group=f'cell {cell}', item=f'{m}, stock', unit='kg', what='blanks and flat pieces as the cut list names them', how='list', part_number=m, specification=p['source'], file=file, source=link(p['source']), price_is=p['price_is'])  # fmt: skip
+    for r in table('inputs/cell_outside.csv'):
+        if r['cell'] == cell:
+            maker = 'any sheet metal shop' if 'folding' in r['work'] else 'any shop that grinds shafts'
+            B.add(step, 1, f(r['hours']) * f(r['usd_per_hour']), CELL, who=f"{cell} cell: {r['part']}", group=f'cell {cell}', item=f"{r['part']}: {r['work']}", unit='piece', what='work of a shop, its metal stands in another line', how='list', maker=maker, specification=r['source'], file=f'{cell}/build/drawings.pdf', source=link(r['source']), price_is=r['price_is'])  # fmt: skip
 
 
 def cell(B, name, cut):
@@ -492,19 +499,14 @@ def cell(B, name, cut):
     step = name.lower()
     pr = {r['item']: r for r in table(f'{name}/inputs/prices.csv')}
     M = table(f'{name}/inputs/more.csv')
-    by = {r['item']: r for r in M}
-    G, kg, steps = C.OrderedDict(), C.Counter(), 0
+    G, steps = C.OrderedDict(), 0
     for r in table(f'{name}/data/parts.csv'):
         if r['make'] == 'buy':
             G.setdefault((r['material'], r['usd']), []).append(r)
             steps += r['material'][:3] in ('M42', 'M57')
-        else:
-            k = 'aluminium' if r['material'].startswith('EN AW') else 'mineral' if r['material'] == 'mineral' else 'steel'  # fmt: skip
-            kg[k, r['material']] += f(r['kg'])
     for (m, usd), R in G.items():
         cell_line(B, step, name, m, len(R), f(usd), R, pr)
-    for (k, m), n in kg.items():
-        stock(B, step, name, m, n, 1.0 if k == 'mineral' else 1.4, f(by[k]['usd']), by[k]['source'])
+    stock(B, step, name)
     for r in M:
         if r['how'] == 'cell':
             B.add(step, f(r['pieces']), f(r['usd']), CELL, who=f'{name} cell', group=f'cell {name}', item=r['item'], how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip

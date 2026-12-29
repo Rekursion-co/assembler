@@ -1,6 +1,4 @@
 item,pieces,usd,how,source
-aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
-steel,0,2.6,kg,the same
 master plate,1,238.3,cell,"guess: one hardened plate 140 x 60 x 20 with three honed bores 40, 25 and 16 and a slot, sheet in ../masterplate, with a certificate of a calibration laboratory. No shop has been asked. The number is what three bought rings with certificates would cost, so that something stands here. The question is ready in ../../inputs/first_numbers.csv, assumption"
 ground bar,1,208.05,cell,"similar: Holex flat straight edge 460300, DIN 874 class 0, special steel ground all round, 500 x 50 x 10 mm, 0.007 mm from flat: US$305.32 per metre, so US$152.66, and US$55.39 for its certificate. Both read on the page. Src/program.py wants 320 mm: cut it first, then have it measured, because a cut can bend it. Cutting is not counted. https://www.hoffmann-group.com/US/en/hus/p/460300-500 seen 28 December 2026"
 narrow jaws,1,14,cell,"second pair, own part"

@@ -1,7 +1,4 @@
 item,pieces,usd,how,source
-aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
-steel,0,2.6,kg,the same
-mineral,0,0.9,kg,the same
 collets ER40 and ER20,1,171.1,cell,"similar: Sum at ebmia.pl, net PLN: ER40 set of 23 from 4 to 23 mm 579.34, two single ones (26 and 30 mm, price of the 10 mm one) 79.40, ER20 10 mm 36.98 and 12 mm 11.86. Above 26 mm not seen. https://www.ebmia.pl/tuleje-er/39969-tuleja-zaciskowa-er40d10.html seen 28 December 2026"
 large wheels,6,32.6,cell,"similar: Norton 66252836664, 38A, 152 x 12.7 x 31.75 mm, 120 grit, K, five for US$162.99. We need 10 mm and J. As many as one line wears, see turning.wheels. https://www.zoro.com/norton-abrasives-grinding-wheel-t1-6x12x125-ao-120g-pk5-66252836664/i/G2754351 read in a search result, seen 28 December 2026"
 small wheels,8,6,cell,similar: guess after the wheel of 32 mm in inputs/prices.csv. Nobody sells 36 x 10 mm from the shelf
@@ -15,7 +12,6 @@ second tray,1,45,cell,"one tray for grinding steel, one for turning aluminium. T
 master pins 6 to 10 mm,1,91.14,cell,"similar: Five test pins 483940 of Hoffmann, 6, 7, 8, 9 and 10 mm, DIN 2269, class 1 (1 um). The page names EUR 5.74 and EUR 20.47 for one pin, the higher one is taken with 20 % tax. Class ZZ (5 um) costs US$36 for five. https://hoffmann-group.com/IE/en/brownlo/p/483940-8 read in a search result, seen 28 December 2026"
 hard bar for a first try,1,10.5,cell,"similar: Three shafts 12 mm x 600 mm, US$3.50 each, RobotDigg. Size of the bars not in the list, thicker ones cost more. https://www.robotdigg.com/product/920/8mm,-10mm-or-12mm-linear-shaft-or-smooth-rod-in-lengths seen 28 December 2026"
 screws and pins,1,59.03,cell,"similar: As Gauge (packs at ebmia.pl, net PLN: M3x16 5.43, M4x20 9.52, M5x25 34.33, M6x20 38.69 for 100 each, pins 2.5x20 16.62 and 5x32 29.28 for 100, washers 5), and M10x12 70.39 for 100, pins 8x32 25.32 for 50. How many are needed is not in the batch, the packs are . https://www.ebmia.pl/m3-m14/56812-sruba-din-912-m4x20-klasa-88-stal-bez-pokrycia.html seen 28 December 2026"
-round parts of the cell from a workshop,6,45,cell,"work spindle, snout and four shafts in data/parts.csv. The cell cannot turn its own. Guess, as outside_usd in inputs/process.csv"
 key 5 x 5 x 12,2,0.3,cell,"guess: DIN 6885 A, C45. No price seen, assumption"
 wave spring 32,1,3.39,cell,"similar: the price of Huyett WW3M-0035 for 35 mm. This one: 32 outside, 25 inside. https://www.zoro.com/huyett-wave-washer-steel-plain-finish-ww3m-0035/i/G9159775/ seen 28 December 2026"
 "epoxy with steel, 283 g",1,19.99,cell,"exact: J-B Weld 8281, 10 oz, US$19.99. A layer of 1 mm under the rails of the bed, and as much again that runs out. https://www.jbweld.com/product/j-b-weld-professional-size seen 28 December 2026"

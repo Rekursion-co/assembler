@@ -804,14 +804,10 @@ fn forces(c: &Cell, d: &Design) -> Vec<Finding> {
 /// Price of the cell in US$ with freight and reserve, and that of what it wears out for one line.
 pub fn cost(d: &Design) -> (f64, f64) {
     let more = d.rows("Gauge/inputs/more.csv");
-    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
-    let mut parts = 0.0;
-    for r in d.rows("Gauge/data/parts.csv").iter() {
-        parts += match &r["make"] {
-            "buy" => r.f("usd").max(0.0),
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
-            _ => r.f("kg") * kg("steel") * 1.4,
-        };
+    let (metal, shops) = super::cost::blanks(d, "Gauge");
+    let mut parts = metal + shops;
+    for r in d.rows("Gauge/data/parts.csv").iter().filter(|r| &r["make"] == "buy") {
+        parts += r.f("usd").max(0.0);
     }
     let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
     // freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line

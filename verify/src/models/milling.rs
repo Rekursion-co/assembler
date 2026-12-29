@@ -282,19 +282,15 @@ fn pallets(d: &Design) -> Vec<Finding> {
 /// Price of the mill cell in US$ with freight and reserve, and that of its parts and material alone.
 pub fn cost(d: &Design) -> (f64, f64) {
     let more = d.rows("Mill/inputs/more.csv");
-    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).unwrap_or_else(|| panic!("no price of {n}")).f("usd");
     let lines = d.rows("data/cost_lines.csv");
     let drive = lines.iter().find(|l| &l["name"] == "CL57E-4A").expect("price of a drive").f("each_USD");
     let (mut parts, mut steps) = (0.0, 0.0);
     for r in d.rows("Mill/data/parts.csv").iter() {
-        parts += match &r["make"] {
-            "buy" => r.f("usd"),
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
-            _ if &r["material"] == "mineral" => r.f("kg") * kg("mineral"),
-            _ => r.f("kg") * kg("steel") * 1.4,
-        };
+        parts += if &r["make"] == "buy" { r.f("usd") } else { 0.0 };
         steps += (&r["make"] == "buy" && ["M42", "M57"].iter().any(|m| r["material"].starts_with(m))) as u8 as f64;
     }
+    let (metal, shops) = cost::blanks(d, "Mill");
+    parts += metal + shops;
     let set: f64 = d.rows("Mill/inputs/cutters.csv").iter().map(|r| r.f("usd")).sum();
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
     let sets = more.iter().find(|r| &r["how"] == "cutters").map_or(1.0, |r| r.f("pieces"));

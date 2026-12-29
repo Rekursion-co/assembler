@@ -1,7 +1,4 @@
 item,pieces,usd,how,source
-aluminium,0,5.2,kg,"cut to size, as in design/Motors/inputs/material.csv"
-steel,0,2.6,kg,"plate and bar, the same"
-mineral,0,1.482,kg,"similar: 8 % epoxy at US$14.93 per kg (GlassCast 50, 32 kg, GBP 373.99 ex VAT) + 92 % kiln dried sand, 20 kg for AUD 10.60 (search result). US$7 a kg for resin not seen in this lot size. Quantity 0. https://its.co.uk/pd/Glass-Cast-50-Clear-Epoxy-Casting-Resin--Hardener-Kit---32kg_GLAEPG5032KIT.htm seen 28 December 2026"
 tool holder ISO 20 ER16,20,42.77,cell,"similar: EUR 39.99, balanced G2.5 at 30,000 rpm, read in the copy of a search engine. Tormach asks US$75. https://namicam.com/en/tool-holderschucks/1496-iso20-tool-holdercollet-chuck-er16-g25-30000rpm.html seen 28 December 2026"
 first set of cutters,1.5,0,cutters,"all of inputs/cutters.csv, half of them twice"
 pallets,6,46,cell,"8.1 kg of aluminium plate for US$42, front stop of steel, 11 screws. The cell can cut grooves and threads itself. Three stand in the cell, three outside. Sizes in pallet.csv"

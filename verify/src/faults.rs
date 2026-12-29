@@ -317,6 +317,18 @@ pub fn list() -> Vec<Fault> {
         every(times("usd", 1.5)),
         "cost.plan_table",
     );
+    plant(
+        "a cut list that buys boxes as solid blocks",
+        "Mill/build/cut_list.csv",
+        every(times("buy_kg", 2.5)),
+        "cost.plan_table",
+    );
+    plant(
+        "a shop that asks for twice the hours for a spindle",
+        "inputs/cell_outside.csv",
+        every(times("hours", 2.0)),
+        "cost.plan_table",
+    );
     let first_line = "../planning/first_line.csv";
     plant(
         "who takes over a job waits too",
