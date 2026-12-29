@@ -8,14 +8,14 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 48 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 143 made parts, 449 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 120 sheets for 143 parts, equal parts share one (122 pages) |
-| 4 | [holes.csv](holes.csv) | The 1,020 holes and bores to make, and 345 that the bought parts must have |
+| 1 | [open_points.csv](open_points.csv) | 49 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 144 made parts, 450 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 121 sheets for 144 parts, equal parts share one (123 pages) |
+| 4 | [holes.csv](holes.csv) | The 1,022 holes and bores to make, and 345 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 9 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 14 seams with size, length, filler, order, and what is milled afterwards |
-| 5 | [inspection.csv](inspection.csv) | 131 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 376 steps to put 334 parts together, with screws, torque and key |
+| 5 | [inspection.csv](inspection.csv) | 132 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 377 steps to put 335 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -33,7 +33,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 5 points have to be settled before parts are ordered (weight 2), 43 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 6 points have to be settled before parts are ordered (weight 2), 43 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

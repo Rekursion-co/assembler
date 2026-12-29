@@ -59,7 +59,8 @@ Spindle spacer front,Spindle bearing 3,between the bearings
 Water sleeve,Spindle,"pushed in from behind, two O-rings"
 Spindle motor,Water sleeve,"glued in, as in the other own motors"
 Spindle magnets,Spindle shaft,glued and wound round
-Spindle back plate,Spindle,clamped by the cylinder
+Spindle back plate,Spindle,clamped by the tube behind it
+Spindle tube,Spindle back plate,pressed on it by the floor of the cylinder
 Spindle rear bearing,Spindle back plate,"slides in it, pushed by a wave spring"
 Spindle rear bearing 2,Spindle back plate,"slides in it, pushed by a wave spring"
 Spindle sensor,Spindle back plate,glued in a pocket

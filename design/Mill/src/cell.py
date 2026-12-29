@@ -319,14 +319,14 @@ def z_axis(c, car, top):
 def spindle(c, g):
     """Own spindle in the outside sizes of a bought one with 2.2 kW: 80 mm round, 300 mm long. Its motor is the M60S.
     From below: nut, three bearings, motor in its water sleeve, two bearings, disc springs that hold the tool, two
-    air pistons that let it go. The first cell starts with a bought spindle in the same clamps."""
+    air pistons that let it go. It runs in a steel box before it goes into the cell (trial P20)."""
 
     def r(outer, z0, z1, inner=0.0):
         return rod('z', XS, YS, outer, NOSE + z0, NOSE + z1, inner)
 
     body = c.add('Spindle', g, r(40, 0, 300), 'mill', 'C45',
-                 cut=[r(36, -1, 5.5), r(31, 5.4, 66), r(34.5, 65.9, 216), r(36, 215.9, 285), r(37.5, 284.9, 301), box(XS - 12, XS + 12, YS - 41, YS - 34, NOSE + 92, NOSE + 135)],
-                 note='housing, bearing seats ground in one clamping after the sleeve is in')  # fmt: skip
+                 cut=[r(36, -1, 5.5), r(31, 5.4, 65), r(28.5, 64.9, 66), r(34.5, 65.9, 216), r(36, 215.9, 285), r(37.5, 284.9, 301), box(XS - 12, XS + 12, YS - 41, YS - 34, NOSE + 92, NOSE + 135)],
+                 note='housing, bearing seats ground in one clamping. A shoulder of 1 mm at z 65 holds the outer rings of the front bearings against the nut')  # fmt: skip
     nut = c.add(
         'Spindle nut',
         g,
@@ -361,7 +361,9 @@ def spindle(c, g):
     mag = c.add('Spindle magnets', g, r(13.35, 76, 121, 10.35), 'buy', 'magnet', item='magnets of the M60S', note='eight blocks 9 x 3 x 45 mm, glued on the flats, wound round with 0.3 mm of glass fibre')  # fmt: skip
     c.hold(mag, shaft, 'glued and wound round')
     back = c.add('Spindle back plate', g, r(34.45, 131, 159.5, 17.5), 'mill', 'C45')
-    c.hold(back, body, 'clamped by the cylinder')
+    c.hold(back, body, 'clamped by the tube behind it')
+    tube = c.add('Spindle tube', g, r(34.45, 159.5, 216, 31), 'mill', AL, note='0.05 longer than its space, so the lid presses cylinder, tube, back plate and sleeve together')  # fmt: skip
+    c.hold(tube, back, 'pressed on it by the floor of the cylinder')
     for z in (139, 149.2):
         b = c.buy('Spindle rear bearing', g, r(17.4, z, z + 10, 8.5), 'bearing 7003 hybrid')
         c.hold(b, back, 'slides in it, pushed by a wave spring')

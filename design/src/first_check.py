@@ -373,7 +373,7 @@ def days(P, X, B):
         for k in ('parts', 'build', 'wiring', 'proof'):
             if f'{c} {k}' not in T:
                 bad.append(f'before.csv: no task "{c} {k}"')
-    for t in ('Pallets', 'Turned parts'):
+    for t in ('Pallets', 'Spindle', 'Turned parts'):
         if t not in T:
             bad.append(f'before.csv: nobody has hours for {t.lower()}')
     start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
@@ -688,6 +688,7 @@ def plant(P, X, B, build):
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),
+        ('the own spindle goes into the cell without its run in the box', lambda Y: drop(Y, 'Plan/before.csv', task='^Spindle$')),  # fmt: skip
         ('nobody turns the parts that the lathe cell leaves', lambda Y: drop(Y, 'Plan/before.csv', task='^Turned parts$')),  # fmt: skip
         ('nobody pays for the grinding of a spindle', lambda Y: drop(Y, 'order.csv', item='^Work spindle: grinding')),
         ('a shop is paid for a part that we make', lambda Y: put(Y, 'order.csv', dict(item='Bed plate: grinding'), item='^Wheel shaft: grinding')),  # fmt: skip
