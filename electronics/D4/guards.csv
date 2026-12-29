@@ -1,7 +1,7 @@
 name,value,unit,what,without_it
 proof,2,counts,movement of the rotor inside the play of its shut brake that a push has to give before the brake may open,a hanging axis falls when the plug of the encoder is out
 astray,0.25,periods,way that the rotor may leave the field or run ahead of it while its brake opens,a motor with swapped encoder wires turns by more than one period
-calm,1,,above 0: an axis that hums while it learns first gets softer and the current that holds it at rest corrects the weight it has learned,an axis on a springy belt starts with a weight that is not there and falls behind by up to 5 mm
+calm,1,,above 0: the drive learns in peace. A stop after a push has a shortest time and an axis that hums gets softer first. Then the current that holds it corrects the learned weight,an axis on a springy belt starts with a wrong weight or inertia and falls behind by more than 1.5 mm
 hum,0.25,,ripple of the current as a share of the largest one before the control gets softer,the winder hums with nearly its full current while it stands
 soft,50,V,supply at which a motor that brakes gives 80 W back at most. Less above it and more below,four heavy axes that brake together reach the voltage at which the board switches off
 most,5.6,A,largest current of a motor across its rotor for one second,the press of N07 has 1.37 times the torque of its work instead of 1.5

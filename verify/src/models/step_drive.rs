@@ -680,8 +680,7 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
 ///
 /// The other rotor goes at least 2 counts every 12 to 28 ms, forth or back. In most cases a weight brings it back. That is what the pushes of the
 /// other motor do. Only the program of the drive runs here, and it sees nothing but these counts.
-fn chance(d: &Design) -> Finding {
-    const PROOFS: usize = 120_000;
+fn chance(d: &Design, proofs: usize) -> Finding {
     let set = Setting { peak: 5.0, open: false, counts: 4000, brake: true };
     let guards = guards(d);
     let passed: usize = side_by_side((0..40).collect(), |part: u64| {
@@ -719,18 +718,18 @@ fn chance(d: &Design) -> Finding {
             }
             false
         };
-        (0..PROOFS / 40).filter(|_| one(&mut dice)).count()
+        (0..proofs / 40).filter(|_| one(&mut dice)).count()
     })
     .into_iter()
     .sum();
     most(
         "step_drive.chance",
-        "Proofs in 120,000 that take the encoder of another motor for the own one while both motors are pushed",
+        "Proofs in 40,000 that take the encoder of another motor for the own one while both motors are pushed",
         passed as f64,
         "proofs",
-        5.0,
+        1.0,
     )
-    .basis("the program of the drive with random movements of the other rotor (Monte Carlo). Limit: 1 of 24,000, because a heavy axis falls then")
+    .basis("the program of the drive with random movements of the other rotor (Monte Carlo). Limit: 1, because a heavy axis falls then")
     .note("needs encoders in the wrong plugs. Motors 1 and 3 of a board, 2 and 4, and motors of different boards can be pushed at the same time")
 }
 
@@ -788,18 +787,18 @@ fn brakes(all: &[Axis]) -> Vec<Finding> {
 }
 
 /// Four equal axes that brake at the same moment give back more than the braking resistor takes.
-fn supply(all: &[Axis], names: &[&str], groups: u64) -> (Worst, Vec<String>) {
-    let jobs: Vec<(&Axis, u64)> = (names.iter())
-        .filter_map(|n| all.iter().find(|a| a.m.axis == *n))
-        .flat_map(|a| (0..groups).map(move |g| (a, g)))
-        .collect();
-    let mut high = Worst::most();
-    let mut bad = vec![];
+fn supply(all: &[Axis], groups: &[(&str, u64)], soft: Option<f32>) -> (Vec<(f64, String)>, Vec<String>) {
+    let jobs: Vec<(&Axis, u64)> =
+        groups.iter().filter_map(|(n, g)| Some((all.iter().find(|a| a.m.axis == *n)?, *g))).collect();
+    let (mut high, mut bad) = (vec![], vec![]);
     for (a, g, (runs, rig)) in side_by_side(jobs, |(a, g)| {
         let runs = race(&[a; 4], |r| {
             let mut dice = Dice::new(g + 1);
             // a capacitor that has lost a fifth, and a supply at 50 V
             (r.feed.farad, r.feed.set, r.feed.volts, r.feed.most) = (0.8 * r.feed.farad, 50.0, 50.0, 50.0);
+            if let Some(v) = soft {
+                r.board.axis.iter_mut().for_each(|a| a.motor.guards.soft = v);
+            }
             for m in &mut r.motors {
                 m.q = dice.roll() * TAU / 50.0;
                 m.load[0] = m.q;
@@ -809,11 +808,12 @@ fn supply(all: &[Axis], names: &[&str], groups: u64) -> (Worst, Vec<String>) {
         });
         (a, g, runs)
     }) {
-        high.see(rig.feed.most, format!("{} four times, group {g}", a.m.axis));
+        high.push((rig.feed.most, format!("{} four times, group {g}", a.m.axis)));
         for r in runs.iter().filter(|r| r.error != 0 || r.lag_mm > 1.5) {
             bad.push(format!("{} group {g}: {:04X}h, {:.2}", r.axis, r.error, r.lag_mm));
         }
     }
+    high.sort_by(|a, b| b.0.total_cmp(&a.0));
     (high, bad)
 }
 
@@ -1182,7 +1182,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         out.extend(blind(&all));
     }
     if look(&["chance"]) {
-        out.push(chance(d));
+        out.push(chance(d, 40_000));
     }
     if look(&["any_brake"]) {
         out.extend(brakes(&all));
@@ -1191,16 +1191,18 @@ pub fn run(d: &Design) -> Vec<Finding> {
         out.extend(push(&all));
     }
     if look(&["bus_four"]) {
-        let (high, bad) = supply(&all, &["N01/X1", "N07/R11"], 6);
+        let groups: Vec<(&str, u64)> =
+            ["N01/X1", "N07/R11"].into_iter().flat_map(|a| (0..6).map(move |g| (a, g))).collect();
+        let (high, bad) = supply(&all, &groups, None);
         out.push(
             most(
                 "step_drive.bus_four",
                 "Highest supply voltage when four equal heavy axes on one board brake at the same moment",
-                if bad.is_empty() { high.value() } else { Some(99.0) },
+                if bad.is_empty() { high.first().map(|h| h.0) } else { Some(99.0) },
                 "V",
                 57.0,
             )
-            .worst(if bad.is_empty() { high.at.clone() } else { bad.join(", ") })
+            .worst(if bad.is_empty() { high.first().map_or(String::new(), |h| h.1.clone()) } else { bad.join(", ") })
             .basis(format!(
                 "{SIM}. A supply set to 50 V and a capacitor that has lost a fifth. Limit: 3 V below the 60 V at which the firmware switches off"
             ))
@@ -1313,6 +1315,13 @@ mod tests {
         println!("furthest behind {:.3} at {}", sway.v, sway.at);
         println!("largest current at rest {:.3} at {}", hum.v, hum.at);
         println!("ready at the latest after {:.3} s at {}", ready.v, ready.at);
+        // the same without the peace while it learns
+        let mut rough = axes(&d);
+        rough.iter_mut().for_each(|a| a.guards.calm = 0.0);
+        let rough = super::soft(&d, &rough);
+        let jobs = (0..100).flat_map(|p| fours(&rough).into_iter().map(move |v| (0.5, p as f64 / 100.0, v))).collect();
+        let worse = belts(&d, jobs).0;
+        println!("without peace furthest behind {:.3} at {}", worse.v, worse.at);
         assert!(shaken.is_empty(), "{shaken:#?}");
         assert!(sway.v <= 1.5 && hum.v <= 0.5 && ready.v <= 3.0);
     }
@@ -1329,10 +1338,29 @@ mod tests {
             }
         }
         names.truncate(25);
-        let (high, bad) = supply(&all, &names, 30);
-        println!("{} axes, highest {:.2} V at {}", names.len(), high.v, high.at);
+        let groups: Vec<(&str, u64)> = names.iter().flat_map(|a| (0..30).map(move |g| (*a, g))).collect();
+        let (high, bad) = supply(&all, &groups, None);
+        let (free, _) = supply(&all, &groups, Some(999.0));
+        println!("{} axes, highest {:.2} V at {}", names.len(), high[0].0, high[0].1);
+        for (n, (v, at)) in free.iter().enumerate().take(20) {
+            println!(
+                "without the limit {v:.2} V at {at}, with it number {} is {:.2} V at {}",
+                n + 1,
+                high[n].0,
+                high[n].1
+            );
+        }
         assert!(bad.is_empty(), "{bad:#?}");
-        assert!(high.v <= 58.0);
+        assert!(high[0].0 <= 58.0);
+    }
+
+    /// Slower still: encoders of two motors in each other's plugs, both pushed at the same moment.
+    #[test]
+    #[ignore]
+    fn by_chance_hardly_a_foreign_encoder_passes() {
+        let found = chance(&Design::here(), 200_000);
+        println!("200,000 proofs, {} passed", found.value.unwrap_or(f64::NAN));
+        assert!(found.value.is_some_and(|v| v <= 4.0));
     }
 
     /// Slow: some hundred moves and starts with the firmware in the loop.

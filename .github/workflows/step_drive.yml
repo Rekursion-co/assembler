@@ -1,6 +1,6 @@
 name: step drive, long
-# The long simulations of the board D4: hundreds of starts of hanging axes, soft belts from 100 places, 750 groups of four equal axes.
-# Only when its program or its simulation changes, or by hand
+# The long simulations of the board D4: hundreds of starts of hanging axes, soft belts from 100 places, 720 groups of four equal
+# axes with and without the limit of the power, 200,000 proofs of a foreign encoder. Only when its program or its simulation changes, or by hand
 on:
   workflow_dispatch:
   pull_request:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [hanging_axes_start, soft_belts_follow, four_equal_axes]
+        test: [hanging_axes_start, soft_belts_follow, four_equal_axes, by_chance]
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal && rustup default stable

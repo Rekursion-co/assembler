@@ -51,7 +51,8 @@ pub struct Guards {
     pub proof: f32,
     /// Periods that the rotor may go away from the field, or ahead of it, before the encoder is taken for one that counts backwards.
     pub astray: f32,
-    /// Above 0: an axis that hums while it learns first gets softer, and the current that holds it then corrects the weight that it has learned.
+    /// Above 0: the drive learns in peace. A stop after a push has a shortest time, an axis that hums first gets softer, and the current that holds
+    /// it then corrects the weight that it has learned.
     pub calm: f32,
     /// Ripple of the current, as a share of the largest current, above which the control gets softer.
     pub hum: f32,
@@ -1161,7 +1162,8 @@ impl Motor {
         }
         let stop = self.tick as f32 * T;
         // a weight that hangs turns the rotor by itself, and more current that way would only speed it up
-        let long = stop >= STOP * self.swing || abs(self.load) > HANGS * set.peak;
+        let least = if self.guards.calm > 0.0 { STOP } else { 0.0 };
+        let long = stop >= least * self.swing || abs(self.load) > HANGS * set.peak;
         if way * self.v <= 0.0 && long || stop >= STOPS * self.swing || self.tick >= ms(100) {
             let [b, w] = fit(&self.sums, &self.side);
             let b = if b > 0.0 { (b * 1e6).clamp(3e3, 3e7) } else { 1e5 };
