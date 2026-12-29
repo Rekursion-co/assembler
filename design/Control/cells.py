@@ -13,15 +13,16 @@ import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, jobs, lie, partlists, track, trays, turn
+import runtime as R, disc, jobs, lie, longbed, partlists, track, trays, turn
 
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift')
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
 BESIDE = (
     5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
 )
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
+COARSE, FINE = 0.25, 0.02  # mm in which a cutter comes to its setter, first to find it and then to measure it
 READS = 30  # and so many readings without a change: a fast pulse that is read now and then looks the same by chance, half of the times
 BEAM, STANDS = (
     'Laser source beam',
@@ -342,14 +343,16 @@ def pieces(q, unit, lists):
 
 
 def ways(q, unit, name=''):
-    """The played ways of a unit over all lists. The winder has another pitch for each core, so there every list stands alone. So does each tray of the axis cell, with the ways that fetch it."""
-    alone = unit in ('wind', 'Axis')
+    """The played ways of a unit over all lists. The winder has another pitch for each core, so there every list stands alone. So does each tray of the axis cell, with the ways that fetch it, and each height of blanks in the long mill."""
+    alone = unit in ('wind', 'Axis', 'LongMill')
     key = (unit, name) if alone else unit
     if key not in q['ways']:
         fold = None
         if q['cell'] == 'Mill':
             place = jobs.blocks(q)['place']
             fold = 'Mill/Disc', place[0], place[0] - place[1]
+        if unit == 'LongMill' and longbed.made(name):
+            fold = 'LongMill/Disc', longbed.blocks(q, name)['place'][0], longbed.ANGLE
         if unit == 'wind':
             c = max(r[3].get('wind/Wind C', 0.0) for r in q['lists'][name])
             fold = 'wind/Wind C', 0.0, 2 * c  # the needle stood half a slot to each side of a tooth
@@ -555,9 +558,11 @@ class Maker:
         if d == 'trim':
             by, runs = r['value'].split('/')
             return [dict(do=d, what=X, by=by, runs=runs, want=lo, say=s.say(r, s.sig[by]))]
-        if d in ('touch', 'squeeze'):
+        if d in ('touch', 'squeeze', 'length'):
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
+            if d == 'length':
+                return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, short=s.held_back, cutter=s.par.get('cutter', ''), say=s.say(r, q))]  # fmt: skip
             out = dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))
             if q['kind'] == 'ib' and s.par.get('metal') == 'alu' and not s.on_ring:  # the ball dents it more than steel
                 out['dent'] = s.val['dent_down' if n.endswith('/Z') else 'dent_side']
@@ -599,7 +604,11 @@ class Maker:
             return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, travel=v, wide=lo, more=hi, tall=tall, high=high, piece=piece, say=s.say(r, q), early=s.say(r if 'say' in r else dict(name=X), q, 0))]  # fmt: skip
         if d == 'coil':
             return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
-        if d == 'count':
+        if d == 'filled':
+            return [dict(do=d, what='disc', now=s.par['now'])]
+        if d == 'holder':
+            return [dict(do=d, what=X, value=v, say=s.say(r, q), most=9e9)]
+        if d in ('count', 'swept'):
             return [dict(do=d, what=X)]
         if d == 'measure' and s.place and s.name not in s.q['played']:
             return []  # its touches know their size, see _sizes(). Other holes only say where the part is
@@ -852,6 +861,9 @@ class Unit(trays.Orders, R.Machine):
         s.chart = r.get('chart')  # how far the arm runs from straight, seen at a ground bar, and when
         s.faces = []  # what the ball has found at the part in the hand, see lie.py
         s.front = None  # after the pads: the direction, seen from the hand, that the end at the fixed pad looks to
+        s.lay = r.get('lay')  # the long mill: what lay on its bed last. None: nobody knows, so it has to be cleaned
+        s.disc = r.get('disc')  # the mills: which cutter stands in which place of the disc. None: nobody knows
+        s.tools = r.get('tools') or {}  # cutter -> mm that its holder was shorter than the table says, the last time
         s.pad = r.get(
             'pad', 0.0
         )  # how far behind its drawn place the fixed pad puts the end of a part. The last part has shown it
@@ -935,7 +947,11 @@ class Unit(trays.Orders, R.Machine):
         s.end = q['end']
         L = spec['list']
         s.rooms = jobs.rooms(s.q, s.unit, spec)
-        s.ways = ways(s.q, s.unit, L) if L in s.q['played'] or L == 'mill' else Ways(*pieces(s.q, s.unit, [L]))
+        s.ways = (
+            ways(s.q, s.unit, L)
+            if L in s.q['played'] or L == 'mill' or longbed.made(L)
+            else Ways(*pieces(s.q, s.unit, [L]))
+        )
         s.ways.rooms = s.ways.boxes(s.rooms) if s.q['cell'] == 'Lathe' else []
         s.last = None
 
@@ -943,6 +959,9 @@ class Unit(trays.Orders, R.Machine):
         """A new job. '' or why not."""
         if s.job or s.state != 'READY' or s.hand or s.check:
             return 'not ready'
+        if not spec.get('home') and (longbed.made(spec['list']) or 'pallets' in spec.get('par', {})):
+            # the records know what lay on the bed last and what stands in the disc, the list of jobs does not
+            spec = spec | dict(par=spec['par'] | dict(was=s.lay, disc=s.disc))
         s.fit(job, spec)
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
@@ -974,7 +993,11 @@ class Unit(trays.Orders, R.Machine):
         """What the cell has learned and needs for the next part."""
         own = s.trays_known() if s.cell and s.cell.name == 'Axis' else {}
         return {
-            k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad, trim=s.trim).items() if v
+            k: v
+            for k, v in dict(
+                ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad, trim=s.trim, lay=s.lay, disc=s.disc, tools=s.tools
+            ).items()
+            if v
         } | own
 
     def way(s, m):
@@ -1001,7 +1024,7 @@ class Unit(trays.Orders, R.Machine):
             return None
         at = {n: s.goal[n] for n in s.ways.names}
         go = []
-        off = {'Lathe': 'Lathe/X', 'Mill': 'Mill/Z'}.get(s.cell.name)
+        off = {'Lathe': 'Lathe/X', 'Mill': 'Mill/Z', 'LongMill': 'LongMill/Z'}.get(s.cell.name)
         L = s.cfg['moves'].get((s.trail or [''])[0]) or ()
         m = L[s.trail[1]] if s.trail and s.trail[1] < len(L) else {}
         cut = [(*m['way']['room'], at | dict(zip(m['way']['names'], m['way']['points'][0])))] if 'room' in m.get('way', ()) else []  # fmt: skip
@@ -1164,6 +1187,64 @@ class Unit(trays.Orders, R.Machine):
 
     def _late(s, r):
         return s.t - s.began > r.get('most', 5.0)
+
+    def _swept(s, r, new):
+        """A person has cleaned the bed and changed trays and bin, and the switches show the new ones. From here on it is the bed of this metal."""
+        s.lay = r['what']
+        return True
+
+    def _filled(s, r, new):
+        """A person has changed cutters in the disc. The new ones may have other lengths than the last time."""
+        s.disc = r['now']
+        return True
+
+    def _length(s, r, new):
+        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more in fine ones."""
+        n, way, z = r['axis'], r['way'], s.goal[r['axis']]
+        z0 = s.planned(s.job, s.k)[n]
+        s.nominal = q = s.nominal or dict(step=COARSE, got=None, far=0.0)
+        if q['got'] is None:
+            v = s.sees(r['what'])
+            if v is None:
+                return s.fail(r)
+            if v and q['step'] == COARSE:
+                if not q['far']:
+                    s.latch = f"Cutter {r['cutter']} is more than {r['short']:g} mm longer than the table says, or the setter sticks: look which cutter stands in this place of the disc ({r['what']})"
+                    return False
+                q.update(step=FINE, back=True)
+                s._go({n: z - way * 2 * COARSE}, 0.2)
+                s.seek = True
+                return False
+            if v and q.pop('back', None):
+                s.latch = f"The setter still shows a touch although the cutter went back: clean it ({r['what']})"
+                return False
+            q.pop('back', None)
+            lo, hi = s.cfg['axes'][n]['limits']
+            if v:
+                q['got'] = round(way * (z - z0) - r['short'], 4)
+                s.marks.append(q['got'])
+            elif way * (z - z0) >= r['reach'] - 1e-6 or not lo <= z + way * q['step'] <= hi:
+                return s.fail(r)
+            else:
+                q['far'] += 1
+                s._go({n: z + way * q['step']}, 0.2 if q['step'] == COARSE else 0.1)
+                s.seek = True
+                return False
+        if abs(z - z0) > 0.004:
+            s._go({n: z0}, 0.2)
+            s.seek = True
+            return False
+        return True
+
+    def _holder(s, r, new):
+        """No two holders are set equally by hand. Another length than the last time means another holder in this place, or a new cutter in the old one: only a person knows which."""
+        got, old = s.marks[-1], s.tools.get(r['what'])
+        if old is not None and abs(got - old) > r['value']:
+            more = f"{abs(got - old):.2f} mm {'shorter' if got > old else 'longer'}"
+            if not s._ask(r | dict(say=f"{r['say']} It is {more} than the last time"), new):
+                return False
+        s.tools = s.tools | {r['what']: got}
+        return True
 
     def _put(s, r, new):
         n = r['what']

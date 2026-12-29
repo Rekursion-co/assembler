@@ -3,7 +3,7 @@ python run.py --templates            writes site.json and cameras.csv to be fill
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
-python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Lift): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
+python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Axis, Lift, LongMill): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -87,14 +87,14 @@ def cell_sites():
     import cellbus, cells
 
     out = {}
-    own = dict(Lift='eth1', Axis='eth2')  # they share the computer of their cabinet
-    pages = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Axis')
+    own = dict(Lift='eth1', Axis='eth2', LongMill='eth3')  # they share the computer of their cabinet
+    pages = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Axis', 'LongMill')
     for i, c in enumerate(cells.CELLS):
         on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
         out[c] = dict(ethercat_card=own.get(c, f'eth{i + 2}'), lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + pages.index(c))  # fmt: skip
         if cellbus.can(c):
             out[c]['can'] = f'can{i}'
-        if c == 'Mill':
+        if c in ('Mill', 'LongMill'):
             out[c]['nc'] = ''  # folder of the milling programs
         if c == 'Axis':
             out[c]['camera'] = dict(device='/dev/v4l/by-path/Axis-camera', exposure=100)

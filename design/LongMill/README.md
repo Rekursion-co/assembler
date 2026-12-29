@@ -35,8 +35,10 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | How many parts can it make? | 1,089 pieces, on top of the 1,889 of the mill cell. 119 are left, 57 of them because no clamp finds a place: small pads 2 mm thick, slim thin plates, and plates with holes all along the edge. Tubes of the frame count here, which have holes but no program |
 | How long does it take for one line? | 22.5 days, day and night, if one machine does it all. 342 hours of that are cutting. The bed is loaded 285 times, and that takes a person 145 hours. Jobs that have no program yet come on top, so a line needs two machines |
 | Does every clamp find a place? | Yes, for all 2,016 clampings of these pieces: on a strip, in a groove, on its blank, and where no tool passes. A second program reads the plan again |
-| Does anything collide? | No, in 4,705 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m |
+| Does anything collide? | No, in 5,138 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m |
 | Do its programs cut the right shape? | Yes, in all 241 outline programs of the plan, checked by a second reader. The drilling programs are only timed. The converter of the mill cell writes and proves such programs, but has not run for this mill yet |
+| Does its control program work? | On simulated hardware: it runs loads for both metals, goes on after stops and power cuts, stops at 83 planted faults, and does not cut a second metal before a person has cleaned the bed. 89 of the 285 loads can run today, 56 more wait for a list of moves for the ends of bars, 53 for tall bases, 40 for the vices, and 47 have cutters that are too short or too long for the bed |
+| What happens when one motor of the bridge stops? | Calculated: when a screw jams, the program sees 0.2 mm between the two encoders after 2 ms, and a rail block gets 6,400 of the 9,000 N that we allow. When only the current is missing, the other motor pulls both sides, and the bridge stays square to 0.03 mm |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
 | What does it cost? | About US$21,300 with freight and 20 % reserve |
@@ -71,8 +73,8 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 - **It can hurt people.** A person stands at an open door 1.7 m wide while a bridge of 200 kg stands beside them. The circuit for doors, hatch and emergency stop is drawn and simulated, but nobody has signed it, and nobody has calculated whether the housing stops a broken cutter ([F153](../../planning/findings.csv)).
 - **It can burn.** It cuts aluminium and steel dry on the same bed. Clean between the metals (F154).
-- Drawings, wiring, a control program and the drilling programs are missing (F155).
-- Nobody has tested what happens when one of the two motors of the bridge stops (F156), or how exact a bar is after it has been turned (F157).
+- Drawings, the loops of the moving cables and the drilling programs are missing (F155). Wires, cabinet and control program are there, but no wire has been pulled and no motor has turned.
+- Nobody has tested what happens when one of the two motors of the bridge stops (F156). It is only calculated in [bridge.csv](../Control/cells/bridge.csv). Nobody has measured either, or how exact a bar is after it has been turned (F157).
 - The clamps of the bed are calculated, not tried ([F172](../../planning/findings.csv)). Trial P16 pulls on clamped blanks.
 - Most prices are guesses.
 
@@ -88,6 +90,8 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 | `src/plan.py` | Puts the blanks on the bed, load by load, with the place of every clamp |
 | `src/saving.py` | Plans the line with and without used mills |
 | `src/draw.py` | The picture above |
+| [electrical/](electrical) | Wires, devices and channels, written by `design/src/cellwires.py`. The cabinet is [AxisCabinet](../Electrical/AxisCabinet/README.md) |
+| [Control](../Control/START.md) | `run.py LongMill` runs it, `longbed.py` makes its loads, `disc.py` says which cutter stands where, `bridge.py` calculates its two motors |
 | [data/](data) | Generated, do not change |
 
 ```sh

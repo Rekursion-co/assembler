@@ -28,7 +28,7 @@ RISE = 30.0  # a second strip below a blank whose ends are drilled: the head mus
 BARS = (1370.0, 3524.0)  # where blanks may stand whose ends are drilled
 OUT = 70.0  # way out of the rack: then the drills rise in front of its comb
 # the thickest, longest and shortest cutters go round the whole bed
-ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'))
+ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'), ())
 
 
 def cutters():
@@ -92,7 +92,10 @@ class Program:
 
     def swap(self, old, new, x, z, on, s):
         """The same tool as another body: with its cone in the clip, without it in the spindle."""
-        y = float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0)) + YS
+        y = (
+            float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0))
+            + YS
+        )
         self.do('changes hands', s, piece=old, act='gone')
         self.do('changes hands', s, piece=new, act='make', by=f'{x:.3f} {y - FRONT:g} {z + DOWN:g}')
         self.do('changes hands', s, piece=new, act='put', by=on)
@@ -105,7 +108,8 @@ class Program:
 
     def mill(self, long, reach, r, side, high, all_round):
         """Round the largest blank and across it. The tip goes as deep as the cutter reaches, or down to its lower side.
-        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front."""
+        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front.
+        """
         s = 'mill'
         top = PLANE + high
         over = min(top + 2 + long, ZUP)
@@ -166,8 +170,18 @@ def sizes_of(name, piece, tools, chosen, heads):
             piece(name, piece=title, shape='tool', cone=cone, holder=HOLDER, long=long, reach=reach, r=r, shank=shank, kg=0.25)  # fmt: skip
     for h in heads:
         for title, cone in ((f'head {h["id"]}', 32), (f'head in the spindle {h["id"]}', 0)):
-            piece(name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75)
-        piece(name, piece=f'head at work {h["id"]}', shape='corner', cone=0, long=NUT + 0.1, r=float(h['dia']) / 2, kg=0.75)
+            piece(
+                name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75
+            )
+        piece(
+            name,
+            piece=f'head at work {h["id"]}',
+            shape='corner',
+            cone=0,
+            long=NUT + 0.1,
+            r=float(h['dia']) / 2,
+            kg=0.75,
+        )
 
 
 def ready(p, chosen, heads):
@@ -183,14 +197,17 @@ def main():
     sizes, rows = [], []
     piece = lambda p, **k: sizes.append(dict(motor=p, piece='', shape='', x=0, y=0, high=0, edge=0, groove=0, strip=0, low=0, cone=0, holder=0, long=0, reach=0, r=0, shank=0, kg=0) | k)  # fmt: skip
     # every cutter round the largest blank, and over a low one for the short cutters
-    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:]), 1):
+    # there are more than two discs full of them, so those in between have a disc of their own
+    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:], tools[POCKETS:-POCKETS]), 1):
         for high in (HIGH, USUAL, 60.0):
             WORK[2] = m.WORK[2] + (BEHIND if high > USUAL else 0.0)
             middle = (WORK[2] + WORK[3]) / 2
             name = f'tools {part} at {high:g} mm'
             p = Program(name)
             sizes_of(name, piece, tools, chosen, heads)
-            piece(name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100)
+            piece(
+                name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100
+            )
             ready(p, chosen, heads)
             p.do('bridge to the front', 'load', p.z(ZUP) | p.y(SETTER[1]))
             p.stand('work', 0, middle, PLANE)
@@ -202,6 +219,7 @@ def main():
                 p.measure(long)
                 p.mill(long, reach, r, side, high, t in ROUND[part - 1])
                 p.tool(i, t, back=True, aside=aside)
+            p.do('bridge to the front', 'load', p.y(SETTER[1]))  # from there it always goes home
             rows += p.rows
     WORK[2] = m.WORK[2]
     # ends of bars

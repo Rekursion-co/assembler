@@ -256,8 +256,9 @@ def main():
     if rail == 'safety':
         r = dict(address=60, module='DIO8', line='of the safety input, see site.json')
     fast = FAST
-    if rail in ('Motors', 'Mill', 'Lathe', 'Gauge'):
-        import cellbus
+    import cellbus, cells
+
+    if rail in cells.CELLS:
 
         r = next((dict(address=q['address'], module=q['type'], line=q['bus'].split()[-1]) for q in cellbus.channels(rail) if q['module'] == slot), None)  # fmt: skip
         fast = cellbus.baud(rail, int(r['line'])) if r else FAST

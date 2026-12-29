@@ -7,7 +7,7 @@ Before a motor takes a station the list looks whether all motors on the way can 
 
 import json, pathlib, collections as C
 
-import care, cells, jobs
+import care, cells, jobs, longbed
 
 DONE = ('done', 'scrap', 'refused', 'skipped')
 
@@ -17,7 +17,11 @@ def fits(q, spec):
     name = spec['list']
     if q['cell'] == 'Gauge' and name not in q['played']:
         return q['lists'].why(name)  # partlists.py has looked at it
-    if name not in q['lists'] and not (name == 'mill' and spec.get('par', {}).get('pallets')):
+    if q['cell'] == 'LongMill' and longbed.made(name):
+        why = longbed.refused(q, spec)
+        if why:
+            return why
+    elif name not in q['lists'] and not (name == 'mill' and spec.get('par', {}).get('pallets')):
         return 'its moves have not gone through the collision check yet'
     if name in q['lists'] and name not in q['played'] and name not in q.get('turned', ()):  # those were all played
         why = cells.between(q, name)
@@ -58,6 +62,9 @@ def first_line(q, nc=None):
             out[-1][1]['pieces'] += 1
             out[-1][2] += minutes
         return [(', '.join(n), spec, round(m, 1)) for n, spec, m in out]
+    if q['cell'] == 'LongMill':  # one metal after the other: between them stands the cleaning of the bed
+        W = sorted(W, key=lambda w: w[2]['metal'])
+        return [(w[0], dict(list=w[1], pieces=1, par=w[2] | dict(nc=str(nc) if nc else '')), w[3]) for w in W]
     first = {}
     key = lambda w: (w[2].get('metal', ''), w[2].get('wheel', ''), w[2].get('d', w[1]), w[2].get('lead', 0))
     for w in W:
@@ -156,8 +163,9 @@ class Shop:
         for name, spec, minutes in first_line(s.cell.q, nc):
             k = json.dumps(spec, sort_keys=True)
             if k not in seen:
-                none = s.cell.q['cell'] == 'Mill' and not nc
-                seen[k] = 'the milling programs are not here: name their folder (finding F04)' if none else None
+                none = s.cell.q['cell'] in ('Mill', 'LongMill') and not nc
+                seen[k] = longbed.refused(s.cell.q, spec) if longbed.made(spec['list']) else ''
+                seen[k] = seen[k] or 'the milling programs are not here: name their folder (finding F04)' * none
                 seen[k] = seen[k] or fits(s.cell.q, spec)
             s.add(name, spec, minutes, seen[k])
             n[seen[k]] += spec.get('pieces', 1)

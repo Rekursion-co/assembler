@@ -26,6 +26,12 @@ Mill,Mill,Lift,drive,no,0,,
 Mill,Mill,Pallet,Arm,no,0,,the arm pulls the pallet. It has no drive
 Mill,Mill,Out,person,no,0,,a person pulls the pallet out
 Mill,Mill,Hatch,person,no,0,,opened by a person
+LongMill,LongMill,Z,drive,no,2.5,,spindle up first
+LongMill,LongMill,X,drive,no,0,,
+LongMill,LongMill,Disc,drive,no,0,,
+LongMill,LongMill,Y,drive,no,0,0.2,one motor on each side of the bridge. When one of them stands still the other one would turn the bridge out of square: at 0.2 mm both stop (finding F156)
+LongMill,LongMill,Door 1,person,no,0,,opened by a person
+LongMill,LongMill,Door 2,person,no,0,,opened by a person
 Motors,cut,Stacker lift,drive,no,1,,the magnet leaves the stack first
 Motors,cut,Cut Y,drive,no,0,,
 Motors,cut,Cut X,drive,no,0,,

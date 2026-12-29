@@ -341,6 +341,111 @@ tools 2 at 60 mm,head HT6,corner,0,0,0,0,0,0,0,32,0,80.0,0,2.0,0,0.75
 tools 2 at 60 mm,head in the spindle HT6,corner,0,0,0,0,0,0,0,0,0,80.0,0,2.0,0,0.75
 tools 2 at 60 mm,head at work HT6,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.0,0,0.75
 tools 2 at 60 mm,work,work,600.0,2400.0,60.0,0,0,0,60.0,0,0,0,0,0,0,100
+tools 3 at 130 mm,tool D2.5,tool,0,0,0,0,0,0,0,32,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 130 mm,tool in the spindle D2.5,tool,0,0,0,0,0,0,0,0,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 130 mm,tool D3.3,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 130 mm,tool in the spindle D3.3,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 130 mm,tool D4.2,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 130 mm,tool in the spindle D4.2,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 130 mm,tool D4.5,tool,0,0,0,0,0,0,0,32,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 130 mm,tool in the spindle D4.5,tool,0,0,0,0,0,0,0,0,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 130 mm,tool D5,tool,0,0,0,0,0,0,0,32,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 130 mm,tool in the spindle D5,tool,0,0,0,0,0,0,0,0,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 130 mm,head HC,corner,0,0,0,0,0,0,0,32,0,70.0,0,3.0,0,0.75
+tools 3 at 130 mm,head in the spindle HC,corner,0,0,0,0,0,0,0,0,0,70.0,0,3.0,0,0.75
+tools 3 at 130 mm,head at work HC,corner,0,0,0,0,0,0,0,0,0,54.1,0,3.0,0,0.75
+tools 3 at 130 mm,head H3.3,corner,0,0,0,0,0,0,0,32,0,96.0,0,1.65,0,0.75
+tools 3 at 130 mm,head in the spindle H3.3,corner,0,0,0,0,0,0,0,0,0,96.0,0,1.65,0,0.75
+tools 3 at 130 mm,head at work H3.3,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.65,0,0.75
+tools 3 at 130 mm,head H4.2,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.1,0,0.75
+tools 3 at 130 mm,head in the spindle H4.2,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.1,0,0.75
+tools 3 at 130 mm,head at work H4.2,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.1,0,0.75
+tools 3 at 130 mm,head H4.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.25,0,0.75
+tools 3 at 130 mm,head in the spindle H4.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.25,0,0.75
+tools 3 at 130 mm,head at work H4.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.25,0,0.75
+tools 3 at 130 mm,head H5.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.75,0,0.75
+tools 3 at 130 mm,head in the spindle H5.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.75,0,0.75
+tools 3 at 130 mm,head at work H5.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.75,0,0.75
+tools 3 at 130 mm,head H8,corner,0,0,0,0,0,0,0,32,0,96.0,0,4.0,0,0.75
+tools 3 at 130 mm,head in the spindle H8,corner,0,0,0,0,0,0,0,0,0,96.0,0,4.0,0,0.75
+tools 3 at 130 mm,head at work H8,corner,0,0,0,0,0,0,0,0,0,54.1,0,4.0,0,0.75
+tools 3 at 130 mm,head HT4,corner,0,0,0,0,0,0,0,32,0,76.0,0,1.55,0,0.75
+tools 3 at 130 mm,head in the spindle HT4,corner,0,0,0,0,0,0,0,0,0,76.0,0,1.55,0,0.75
+tools 3 at 130 mm,head at work HT4,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.55,0,0.75
+tools 3 at 130 mm,head HT6,corner,0,0,0,0,0,0,0,32,0,80.0,0,2.0,0,0.75
+tools 3 at 130 mm,head in the spindle HT6,corner,0,0,0,0,0,0,0,0,0,80.0,0,2.0,0,0.75
+tools 3 at 130 mm,head at work HT6,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.0,0,0.75
+tools 3 at 130 mm,work,work,600.0,2340.0,130.0,0,0,0,130.0,0,0,0,0,0,0,100
+tools 3 at 120 mm,tool D2.5,tool,0,0,0,0,0,0,0,32,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 120 mm,tool in the spindle D2.5,tool,0,0,0,0,0,0,0,0,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 120 mm,tool D3.3,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 120 mm,tool in the spindle D3.3,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 120 mm,tool D4.2,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 120 mm,tool in the spindle D4.2,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 120 mm,tool D4.5,tool,0,0,0,0,0,0,0,32,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 120 mm,tool in the spindle D4.5,tool,0,0,0,0,0,0,0,0,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 120 mm,tool D5,tool,0,0,0,0,0,0,0,32,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 120 mm,tool in the spindle D5,tool,0,0,0,0,0,0,0,0,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 120 mm,head HC,corner,0,0,0,0,0,0,0,32,0,70.0,0,3.0,0,0.75
+tools 3 at 120 mm,head in the spindle HC,corner,0,0,0,0,0,0,0,0,0,70.0,0,3.0,0,0.75
+tools 3 at 120 mm,head at work HC,corner,0,0,0,0,0,0,0,0,0,54.1,0,3.0,0,0.75
+tools 3 at 120 mm,head H3.3,corner,0,0,0,0,0,0,0,32,0,96.0,0,1.65,0,0.75
+tools 3 at 120 mm,head in the spindle H3.3,corner,0,0,0,0,0,0,0,0,0,96.0,0,1.65,0,0.75
+tools 3 at 120 mm,head at work H3.3,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.65,0,0.75
+tools 3 at 120 mm,head H4.2,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.1,0,0.75
+tools 3 at 120 mm,head in the spindle H4.2,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.1,0,0.75
+tools 3 at 120 mm,head at work H4.2,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.1,0,0.75
+tools 3 at 120 mm,head H4.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.25,0,0.75
+tools 3 at 120 mm,head in the spindle H4.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.25,0,0.75
+tools 3 at 120 mm,head at work H4.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.25,0,0.75
+tools 3 at 120 mm,head H5.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.75,0,0.75
+tools 3 at 120 mm,head in the spindle H5.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.75,0,0.75
+tools 3 at 120 mm,head at work H5.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.75,0,0.75
+tools 3 at 120 mm,head H8,corner,0,0,0,0,0,0,0,32,0,96.0,0,4.0,0,0.75
+tools 3 at 120 mm,head in the spindle H8,corner,0,0,0,0,0,0,0,0,0,96.0,0,4.0,0,0.75
+tools 3 at 120 mm,head at work H8,corner,0,0,0,0,0,0,0,0,0,54.1,0,4.0,0,0.75
+tools 3 at 120 mm,head HT4,corner,0,0,0,0,0,0,0,32,0,76.0,0,1.55,0,0.75
+tools 3 at 120 mm,head in the spindle HT4,corner,0,0,0,0,0,0,0,0,0,76.0,0,1.55,0,0.75
+tools 3 at 120 mm,head at work HT4,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.55,0,0.75
+tools 3 at 120 mm,head HT6,corner,0,0,0,0,0,0,0,32,0,80.0,0,2.0,0,0.75
+tools 3 at 120 mm,head in the spindle HT6,corner,0,0,0,0,0,0,0,0,0,80.0,0,2.0,0,0.75
+tools 3 at 120 mm,head at work HT6,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.0,0,0.75
+tools 3 at 120 mm,work,work,600.0,2400.0,120.0,0,0,0,120.0,0,0,0,0,0,0,100
+tools 3 at 60 mm,tool D2.5,tool,0,0,0,0,0,0,0,32,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 60 mm,tool in the spindle D2.5,tool,0,0,0,0,0,0,0,0,30.0,70.0,30.0,1.25,1.5,0.25
+tools 3 at 60 mm,tool D3.3,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 60 mm,tool in the spindle D3.3,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,1.65,2.0,0.25
+tools 3 at 60 mm,tool D4.2,tool,0,0,0,0,0,0,0,32,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 60 mm,tool in the spindle D4.2,tool,0,0,0,0,0,0,0,0,30.0,84.0,45.0,2.1,2.5,0.25
+tools 3 at 60 mm,tool D4.5,tool,0,0,0,0,0,0,0,32,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 60 mm,tool in the spindle D4.5,tool,0,0,0,0,0,0,0,0,30.0,120.0,80.0,2.25,2.5,0.25
+tools 3 at 60 mm,tool D5,tool,0,0,0,0,0,0,0,32,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 60 mm,tool in the spindle D5,tool,0,0,0,0,0,0,0,0,30.0,125.0,86.0,2.5,2.5,0.25
+tools 3 at 60 mm,head HC,corner,0,0,0,0,0,0,0,32,0,70.0,0,3.0,0,0.75
+tools 3 at 60 mm,head in the spindle HC,corner,0,0,0,0,0,0,0,0,0,70.0,0,3.0,0,0.75
+tools 3 at 60 mm,head at work HC,corner,0,0,0,0,0,0,0,0,0,54.1,0,3.0,0,0.75
+tools 3 at 60 mm,head H3.3,corner,0,0,0,0,0,0,0,32,0,96.0,0,1.65,0,0.75
+tools 3 at 60 mm,head in the spindle H3.3,corner,0,0,0,0,0,0,0,0,0,96.0,0,1.65,0,0.75
+tools 3 at 60 mm,head at work H3.3,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.65,0,0.75
+tools 3 at 60 mm,head H4.2,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.1,0,0.75
+tools 3 at 60 mm,head in the spindle H4.2,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.1,0,0.75
+tools 3 at 60 mm,head at work H4.2,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.1,0,0.75
+tools 3 at 60 mm,head H4.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.25,0,0.75
+tools 3 at 60 mm,head in the spindle H4.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.25,0,0.75
+tools 3 at 60 mm,head at work H4.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.25,0,0.75
+tools 3 at 60 mm,head H5.5,corner,0,0,0,0,0,0,0,32,0,96.0,0,2.75,0,0.75
+tools 3 at 60 mm,head in the spindle H5.5,corner,0,0,0,0,0,0,0,0,0,96.0,0,2.75,0,0.75
+tools 3 at 60 mm,head at work H5.5,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.75,0,0.75
+tools 3 at 60 mm,head H8,corner,0,0,0,0,0,0,0,32,0,96.0,0,4.0,0,0.75
+tools 3 at 60 mm,head in the spindle H8,corner,0,0,0,0,0,0,0,0,0,96.0,0,4.0,0,0.75
+tools 3 at 60 mm,head at work H8,corner,0,0,0,0,0,0,0,0,0,54.1,0,4.0,0,0.75
+tools 3 at 60 mm,head HT4,corner,0,0,0,0,0,0,0,32,0,76.0,0,1.55,0,0.75
+tools 3 at 60 mm,head in the spindle HT4,corner,0,0,0,0,0,0,0,0,0,76.0,0,1.55,0,0.75
+tools 3 at 60 mm,head at work HT4,corner,0,0,0,0,0,0,0,0,0,54.1,0,1.55,0,0.75
+tools 3 at 60 mm,head HT6,corner,0,0,0,0,0,0,0,32,0,80.0,0,2.0,0,0.75
+tools 3 at 60 mm,head in the spindle HT6,corner,0,0,0,0,0,0,0,0,0,80.0,0,2.0,0,0.75
+tools 3 at 60 mm,head at work HT6,corner,0,0,0,0,0,0,0,0,0,54.1,0,2.0,0,0.75
+tools 3 at 60 mm,work,work,600.0,2400.0,60.0,0,0,0,60.0,0,0,0,0,0,0,100
 angle heads,tool E10,tool,0,0,0,0,0,0,0,32,30.0,60.0,22.0,5.0,5.0,0.25
 angle heads,tool in the spindle E10,tool,0,0,0,0,0,0,0,0,30.0,60.0,22.0,5.0,5.0,0.25
 angle heads,tool E10L,tool,0,0,0,0,0,0,0,32,30.0,82.0,45.0,5.0,5.0,0.25
