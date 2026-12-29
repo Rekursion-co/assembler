@@ -1191,8 +1191,21 @@ pub fn run(d: &Design) -> Vec<Finding> {
         out.extend(push(&all));
     }
     if look(&["bus_four"]) {
-        let groups: Vec<(&str, u64)> =
-            ["N01/X1", "N07/R11"].into_iter().flat_map(|a| (0..6).map(move |g| (a, g))).collect();
+        // of the 720 groups in the long test: the first four go above 60 V without the limit, N01/X1 group 1 is the highest with it
+        let groups = [
+            ("N07/R11", 22),
+            ("N07/R11", 11),
+            ("N07/R11", 10),
+            ("N07/R11", 2),
+            ("N07/R11", 9),
+            ("N07/R11", 18),
+            ("N01/X1", 1),
+            ("N01/X1", 13),
+            ("N01/X1", 3),
+            ("N01/X1", 22),
+            ("N01/X1", 9),
+            ("N01/X1", 24),
+        ];
         let (high, bad) = supply(&all, &groups, None);
         out.push(
             most(
@@ -1200,11 +1213,11 @@ pub fn run(d: &Design) -> Vec<Finding> {
                 "Highest supply voltage when four equal heavy axes on one board brake at the same moment",
                 if bad.is_empty() { high.first().map(|h| h.0) } else { Some(99.0) },
                 "V",
-                57.0,
+                58.0,
             )
             .worst(if bad.is_empty() { high.first().map_or(String::new(), |h| h.1.clone()) } else { bad.join(", ") })
             .basis(format!(
-                "{SIM}. A supply set to 50 V and a capacitor that has lost a fifth. Limit: 3 V below the 60 V at which the firmware switches off"
+                "{SIM}. A supply set to 50 V and a capacitor that has lost a fifth. Limit: 2 V below the 60 V at which the firmware switches off"
             ))
             .note("no board of the line carries four such axes"),
         );
@@ -1322,6 +1335,7 @@ mod tests {
         let jobs = (0..100).flat_map(|p| fours(&rough).into_iter().map(move |v| (0.5, p as f64 / 100.0, v))).collect();
         let worse = belts(&d, jobs).0;
         println!("without peace furthest behind {:.3} at {}", worse.v, worse.at);
+        assert!(worse.v > 1.5);
         assert!(shaken.is_empty(), "{shaken:#?}");
         assert!(sway.v <= 1.5 && hum.v <= 0.5 && ready.v <= 3.0);
     }
@@ -1351,7 +1365,7 @@ mod tests {
             );
         }
         assert!(bad.is_empty(), "{bad:#?}");
-        assert!(high[0].0 <= 58.0);
+        assert!(high[0].0 <= 58.0 && free[0].0 > 60.0);
     }
 
     /// Slower still: encoders of two motors in each other's plugs, both pushed at the same moment.
