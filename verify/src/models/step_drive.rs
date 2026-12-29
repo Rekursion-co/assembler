@@ -11,7 +11,7 @@ use crate::physics::motors::Motor;
 use crate::physics::stepper::{PERIOD, Rig, Stepper};
 use crate::physics::values::Dice;
 use crate::table::{Design, found, num};
-use step_drive::motor::{GUARDS, Guards};
+use step_drive::motor::{GUARDS, Guards, Motor as Drive, Sense, Setting};
 
 const CYCLE: f64 = 0.004;
 
@@ -64,7 +64,7 @@ pub(super) fn guards(d: &Design) -> Guards {
         hum: get("hum"),
         soft: get("soft"),
         most: get("most"),
-        hold: get("hold"),
+        sure: get("sure"),
     }
 }
 
@@ -672,39 +672,62 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
     ]
 }
 
-/// The encoder of another motor can pass the proof by chance. Then the brake opens although nothing counts, and the field has to hold the axis.
-fn chance(all: &[Axis]) -> Finding {
-    let heavy = hanging(all);
-    let jobs: Vec<(usize, Vec<&Axis>)> = (0..20).flat_map(|p| fours(&heavy).into_iter().map(move |v| (p, v))).collect();
-    let mut drop = Worst::most();
-    for found in side_by_side(jobs, |(p, four)| {
-        let (mut rig, begun) = start(&four, |r| {
-            put(r, (p as f64 + 0.3) / 20.0);
-            r.motors.iter_mut().for_each(|m| m.pulled = Some(m.count()));
-            r.board.axis.iter_mut().for_each(|a| a.motor.guards.proof = 0.0);
-        });
-        let from = rig.motors.each_ref().map(|m| m.q);
-        rig.wait(0.3);
-        let each = four.iter().enumerate().map(|(k, a)| {
-            let later = (rig.motors[k].q - from[k]).abs();
-            (format!("{}, {p}", a.m.axis), a.m.mm(begun.moved[k] + later))
-        });
-        each.collect::<Vec<_>>()
-    }) {
-        for (at, way) in found {
-            drop.see(way, at);
-        }
-    }
+/// Two motors with crossed encoders are pushed about at the same moment. How often does the proof take the other rotor for its own?
+///
+/// The other rotor goes at least 2 counts every 12 to 28 ms, forth or back. In most cases a weight brings it back. That is what the pushes of the
+/// other motor do. Only the program of the drive runs here, and it sees nothing but these counts.
+fn chance(d: &Design) -> Finding {
+    const PROOFS: usize = 40_000;
+    let set = Setting { peak: 5.0, open: false, counts: 4000, brake: true };
+    let guards = guards(d);
+    let passed: usize = side_by_side((0..40).collect(), |part: u64| {
+        let mut dice = Dice::new(part + 1);
+        let one = |dice: &mut Dice| {
+            let mut m = Drive::default();
+            (m.guards, m.dice) = (guards, (dice.roll() * 4e9) as u32);
+            m.look(&Sense::default());
+            let falls = dice.roll();
+            let (mut count, mut rest, mut next, mut back) = (0i32, 0i32, 0u32, u32::MAX);
+            for t in 0..50_000u32 {
+                if t == back {
+                    count = rest;
+                }
+                if t == next {
+                    if dice.roll() < 0.75 {
+                        let way = if dice.roll() < 0.5 { 1 } else { -1 } * dice.between(2.0, 12.0) as i32;
+                        count = rest + way;
+                        if dice.roll() < falls {
+                            back = t + dice.between(60.0, 200.0) as u32;
+                        } else {
+                            rest = count;
+                        }
+                        if rest.abs() > 15 {
+                            rest = 0;
+                        }
+                    }
+                    next = t + dice.between(300.0, 700.0) as u32;
+                }
+                m.fast(&Sense { count, bus: 48.0, turn: true, ..Sense::default() }, &set);
+                match m.proving() {
+                    (_, true) => {}
+                    _ => return m.trouble.is_none(),
+                }
+            }
+            false
+        };
+        (0..PROOFS / 40).filter(|_| one(&mut dice)).count()
+    })
+    .into_iter()
+    .sum();
     most(
-        "step_drive.chance_drop",
-        "Encoder of another motor that has passed the proof by chance: how far a hanging axis moves before its brake is shut again",
-        drop.value(),
-        "mm",
-        1.5,
+        "step_drive.chance",
+        "Proofs in 40,000 that take the encoder of another motor for the own one while both motors are pushed",
+        passed as f64,
+        "proofs",
+        6.0,
     )
-    .worst(drop.at.clone())
-    .basis(format!("{SIM}. Limit: FOLLOW of Control/runtime.py"))
-    .note("about 1 of 1,500 starts in which two motors with crossed encoders prove them at the same moment, calculated")
+    .basis("the program of the drive with random movements of the other rotor (Monte Carlo). Limit: 1 of 6,667, then a heavy axis may fall")
+    .note("needs encoders in the wrong plugs. Motors 1 and 3 of a board, 2 and 4, and motors of different boards can be pushed at the same time")
 }
 
 /// The brakes of the motors that we buy are not measured. Hanging axes have to start with any play and strength, and a second time too.
@@ -1154,8 +1177,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
     if look(&["blind_drop", "blind_start"]) {
         out.extend(blind(&all));
     }
-    if look(&["chance_drop"]) {
-        out.push(chance(&all));
+    if look(&["chance"]) {
+        out.push(chance(d));
     }
     if look(&["any_brake"]) {
         out.extend(brakes(&all));
@@ -1164,18 +1187,18 @@ pub fn run(d: &Design) -> Vec<Finding> {
         out.extend(push(&all));
     }
     if look(&["bus_four"]) {
-        let (high, bad) = supply(&all, &["N01/X1", "N07/R11"], 4);
+        let (high, bad) = supply(&all, &["N01/X1", "N07/R11"], 6);
         out.push(
             most(
                 "step_drive.bus_four",
                 "Highest supply voltage when four equal heavy axes on one board brake at the same moment",
                 if bad.is_empty() { high.value() } else { Some(99.0) },
                 "V",
-                58.0,
+                57.0,
             )
             .worst(if bad.is_empty() { high.at.clone() } else { bad.join(", ") })
             .basis(format!(
-                "{SIM}. A supply set to 50 V and a capacitor that has lost a fifth. Limit: 2 V below the 60 V at which the firmware switches off"
+                "{SIM}. A supply set to 50 V and a capacitor that has lost a fifth. Limit: 3 V below the 60 V at which the firmware switches off"
             ))
             .note("no board of the line carries four such axes"),
         );
@@ -1188,7 +1211,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         ("hum", table.hum, firm.hum),
         ("soft", table.soft, firm.soft),
         ("most", table.most, firm.most),
-        ("hold", table.hold, firm.hold),
+        ("sure", table.sure, firm.sure),
     ]
     .iter()
     .filter(|(_, a, b)| a != b)
@@ -1304,7 +1327,7 @@ mod tests {
         let (high, bad) = supply(&all, &names, 30);
         println!("{} axes, highest {:.2} V at {}", names.len(), high.v, high.at);
         assert!(bad.is_empty(), "{bad:#?}");
-        assert!(high.v <= 58.0);
+        assert!(high.v <= 57.0);
     }
 
     /// Slow: some hundred moves and starts with the firmware in the loop.

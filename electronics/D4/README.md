@@ -63,16 +63,16 @@ Sockets with 3.0 mm pitch for the crimped terminal 43030. The dot stands at pin 
 
 The brake stays shut until the drive has seen the encoder count its own motor. This costs no part, it is only program:
 
-1. A shut brake leaves the rotor a little play. The motor pushes for about 10 ms at eight angles of its field, again and again in another order. The encoder has to count at least 2 steps forth at the angles of one half and back at the others. When enough pushes agree, at least 8 that moved the rotor, the angle of the rotor is known too. This takes about 0.4 s.
+1. A shut brake leaves the rotor a little play. The motor pushes for about 10 ms at eight angles of its field, again and again in another order. The encoder has to count at least 2 steps forth at the angles of one half and back at the others. At least 8 pushes that moved the rotor have to point to one angle of the rotor. Then six more pushes, where the field pulls most, all have to move it the right way. This takes about 0.45 s. If 16 pushes move nothing at all, it ends.
 2. Motors 1 and 3 of a board do this together, then motors 2 and 4. So encoders in neighbouring plugs do not pass for each other.
 3. Then the brake opens. The field already stands where the rotor is, a little ahead for the weight, and leans against every fast movement.
-4. If the rotor leaves the field by a quarter of a period, the encoder counts backwards. If it never counts at all, the encoder belongs to another motor. In both cases the field holds the rotor until the brake has shut, and the drive reports 7305h.
+4. If the rotor leaves the field by a quarter of a period, the encoder counts backwards. The field holds the rotor until the brake has shut, and the drive reports 7305h.
 
 | What is wrong | What happens |
 |---|---|
 | Plug of the encoder out, one wire broken, two wires that touch, dead encoder | 7305h, the brake stays shut |
 | Encoder of another motor that stands still | 7305h, the brake stays shut |
-| Encoder of another motor that proves its own at the same moment: plug 1 with 3, 2 with 4, or a motor of another board | 7305h. By chance about 1 of 1,500 starts passes this step, calculated. Then the brake opens, the field holds the axis until the brake has shut again, and 7305h follows |
+| Encoder of another motor that proves its own at the same moment: plug 1 with 3, 2 with 4, or a motor of another board | 7305h. By chance fewer than 1 of 6,000 starts passes this step, simulated with the program alone (step_drive.chance). **Then nothing holds the axis: a heavy one can fall by 30 mm** before its brake is shut again. So try every plug once before a load hangs on the motor, step 6 below |
 | Encoder that counts backwards | 7305h after less than half a period. The first step cannot see this, because it looks like a rotor half a period further |
 | Brake without play | 7305h, the brake stays shut |
 | Brake that slips | the axis moves by a few counts, then 7305h |
@@ -111,7 +111,7 @@ Caps for the nozzle sit on the ten sockets. Take them off after soldering. Their
 
 - **What keeps a hanging axis from falling when it is switched on has only been simulated (F140, F173).** See [How a hanging axis starts](#how-a-hanging-axis-starts). No axis that hangs may run on a D4 before the test with 100 starts.
 - **Nobody has measured how much play the brakes of the motors have.** The proof of the encoder needs at least 0.2 degrees. A brake without play does not let anything fall, but its axis does not start.
-- **Four equal heavy axes that brake together** give back more than the braking resistor takes (F142). Above 52 V of supply the motors give less back, so set the supply to 50 V at most. With a broken braking resistor the board still switches off.
+- **Four equal heavy axes that brake together** give back more than the braking resistor takes (F142). So each motor gives back 100 W at most when the supply is at 50 V, less above and more below. Set the supply to 50 V at most. With a broken braking resistor the board still switches off.
 - **Too little torque in reserve on one axis.** X1 of H-Finishing has 1.42 times what its work needs at 2,292 rpm by the curve of the data sheet. The aim is 1.5. There the voltage is the limit, so the bought drive at 48 V has it too.
 - **A short right at the motor plug can kill a transistor:** 265 A by calculation where the part stands 140 A (F123). A short behind 1 m of cable stays at 56 A. A faster switch-off does not help: with 0.1 instead of 0.5 microseconds it is still 172 A. A choke of 2.2 uH in each of the 16 wires would bring it below 90 A, for US$1.60 a board and a new layout of all four channels. A transistor costs US$0.15, so this waits for the next version of the board. Until then, measure each motor plug first, see step 5.
 - **The time that the processor needs is not known.** The program for the chip has been checked by the compiler, but never linked, loaded or run. 40 µs are there for each period.
