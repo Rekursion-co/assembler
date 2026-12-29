@@ -99,7 +99,7 @@ def test():
                 return
             for q in (*b.add, *b.cut):
                 q.a, q.b, q.lo, q.hi = q.a + by, q.b + by, q.lo + by, q.hi + by
-            b.lo, b.hi = b.lo + by, b.hi + by
+            b.__init__(b.name, b.group, b.add, b.cut)  # it also keeps the ends of each of its shapes
 
         return f
 
