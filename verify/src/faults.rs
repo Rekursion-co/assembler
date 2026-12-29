@@ -2012,6 +2012,16 @@ fn axis_cell() -> Vec<Fault> {
     );
     plant("screws of the axis cell 6 mm shorter", screws, every(more("long", -6.0)), "fitting.screws");
     plant(
+        "a plug in the sill of the axis cell 8 mm too thin, so its screws squeeze the tube",
+        shapes,
+        every(|r: &mut Row| {
+            if &r["name"] == "Sill plug south" {
+                r.set("z0", "2345".to_string());
+            }
+        }),
+        "fitting.screws",
+    );
+    plant(
         "nobody screws the south leg of the portal on",
         screws,
         keep(|r| !r["parts"].contains("Portal leg south")),
