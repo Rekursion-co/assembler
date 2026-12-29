@@ -2375,7 +2375,7 @@ def programs():
 
 REFUSED = dict(  # why a job of the first line may wait, in a repository without the milling programs and without the lists for real parts. Any other reason is a fault, and so is a cell without a word here that refuses a job
     Mill=['the milling programs are not here'],
-    LongMill=['the milling programs are not here', '(finding F155)', 'is too long for blanks of'],
+    LongMill=['the milling programs are not here', '(finding F155)', '(finding F211)', 'is too long for blanks of'],
     Gauge=['the control program has not looked at its list yet'],
 )
 

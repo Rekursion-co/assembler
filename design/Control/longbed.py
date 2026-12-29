@@ -223,7 +223,7 @@ def refused(q, spec):
     if p.get('stands', 'bed') in WHY:
         return WHY[p['stands']]
     if int(name.split()[2]) not in heights(q):
-        return f'blanks as high as in "{name}" were not played'
+        return f'blanks as high as in "{name}" were not played, the highest are {max(heights(q))} mm: the bed is planned anew (finding F211)'
     C_ = p.get('cutters', ())
     if p.get('metal') not in METALS:
         return 'the load does not say its metal'

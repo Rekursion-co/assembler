@@ -413,8 +413,8 @@ def test():
         'a new program': lambda R, W: W.append(dict(at(W, thick), program='Outlines/other_o_zp.nc')),
         'a side that is not planned': lambda R, W: W.remove(at(W, late)),
         'nobody knows that the plate is thicker': lambda R, W: (
-            at(R, plate_).update(face='0', stage='3'),
             at(W, plate_).update(face='0', z=f"{float(at(W, plate_)['z']) - float(at(R, plate_)['face']):g}"),
+            at(R, plate_).update(face='0', stage='3'),
         ),
         'a blank that is too thin for the bars': lambda R, W: at(W, thick).update(z='3'),
     }.items():

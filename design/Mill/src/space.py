@@ -372,7 +372,7 @@ def wrong(cell, rows):
             out.append(f'{n} has other cutters than the plan')
         elif float(have[n]['thicker']) != r['thicker']:
             out.append(f'{n} has another thickness of its blank')
-        elif any(len(q) != 5 or q[1] > q[3] or q[2] > q[4] or not -5 <= q[0] <= 200 for K in L.values() for q in K):
+        elif any(len(q) != 5 or q[1] > q[3] or q[2] > q[4] or not -5 <= q[0] <= float(r['z']) + r['thicker'] + 15 for K in L.values() for q in K):
             out.append(f'{n} has levels that cannot be')
         elif {q.split(':')[0] for q in have[n]['seconds'].split() if float(q.split(':')[1]) > 0} != set(L):
             out.append(f'{n} has no time for each of its cutters')
@@ -430,10 +430,11 @@ def test(cell, rows):
     # a flat blank of 100 x 60 mm beside others: nose 60 mm over the board with an end mill that cuts it out
     L, B = [[2.0, -5.0, -5.0, 105.0, 65.0]], bodies(cell, 'E10')
     look = lambda top, x: nb.meets(L, 0.0, B, [('other', x, 0.0, x + 50.0, 60.0, top)], 2.0, 2.0)  # noqa: E731
+    stop = {'Head stop'} & {b[0] for b in B}  # it holds an angle head of the long mill, and hangs beside the nose
     for what, top, x, want in (
         ('a low one stands close', 20.0, 121.0, set()),
         ('the nut of the holder', 40.0, 121.0, {'nut of the holder'}),
-        ('the nose', 70.0, 135.0, {'Spindle', 'Chip nozzle'}),
+        ('the nose', 70.0, 135.0, {'Spindle', 'Chip nozzle', *stop}),
         ('only the nozzle', 80.0, 155.0, {'Chip nozzle'}),
         ('far enough', 90.0, 230.0, set()),
         ('the nozzle hangs on one side only', 80.0, -105.0, set()),
