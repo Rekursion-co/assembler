@@ -439,7 +439,10 @@ class Machine:
                     return f'{n}: drive {d} reports {e}'
                 z = s.bus.demand(d)
                 v = s._speed(d, z)  # a drive runs behind by about 15 ms of travel at speed
-                if n in s.moving and abs(z - s.bus.position(d)) / a['per_mm'] > FOLLOW + 0.015 * v / a['per_mm']:
+                if (
+                    n in s.moving
+                    and abs(z - s.bus.position(d)) / a['per_mm'] > a.get('follow', FOLLOW) + 0.015 * v / a['per_mm']
+                ):
                     return f'{n}: drive {d} lags behind'
             p = [s.bus.position(d) / a['per_mm'] for d in a['drives']]
             if (

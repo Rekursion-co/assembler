@@ -16,7 +16,7 @@ sys.path.insert(0, str(H))
 import runtime as R, disc, jobs, lie, longbed, partlists, probing, track, trays, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
-PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
+PACE = jobs.PACE  # share of the speed and acceleration of axes.csv that a move may take
 BESIDE = (
     5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
 )
@@ -122,7 +122,7 @@ def _load(cell, folder):
     if cell == 'Gauge':
         q['lists'] = partlists.Lists(q)
     if cell == 'Axis':  # each tray also works in the second place of the table, and was played there
-        two = {f'{n}, place 2': trays.second(L, q['second']) for n, L in q['lists'].items() if not n.startswith('tray of')}  # fmt: skip
+        two = {f'{n}, place 2': trays.second(L, q['second'], q['fixed']) for n, L in q['lists'].items() if not n.startswith('tray of')}  # fmt: skip
         q['lists'] |= two
         q['played'] = sorted([*q['played'], *two])
     return q
@@ -1249,7 +1249,7 @@ class Unit(trays.Orders, R.Machine):
         return True
 
     def _length(s, r, new):
-        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more in fine ones."""
+        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more: to the last place where nothing touched, and from there in fine ones."""
         n, way, z = r['axis'], r['way'], s.goal[r['axis']]
         z0 = s.planned(s.job, s.k)[n]
         s.nominal = q = s.nominal or dict(step=COARSE, got=None, far=0.0)
@@ -1261,14 +1261,19 @@ class Unit(trays.Orders, R.Machine):
                 if not q['far']:
                     s.latch = f"Cutter {r['cutter']} is more than {r['short']:g} mm longer than the table says, or the setter sticks: look which cutter stands in this place of the disc ({r['what']})"
                     return False
-                q.update(step=FINE, back=True)
+                q.update(step=FINE, back=2)
                 s._go({n: z - way * 2 * COARSE}, 0.2)
                 s.seek = True
                 return False
-            if v and q.pop('back', None):
+            back = q.pop('back', 0)
+            if v and back:
                 s.latch = f"The setter still shows a touch although the cutter went back: clean it ({r['what']})"
                 return False
-            q.pop('back', None)
+            if back == 2:
+                q['back'] = 1
+                s._go({n: z + way * COARSE}, 0.2)
+                s.seek = True
+                return False
             lo, hi = s.cfg['axes'][n]['limits']
             if v:
                 q['got'] = round(way * (z - z0) - r['short'], 4)

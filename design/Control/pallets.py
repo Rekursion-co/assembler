@@ -22,6 +22,7 @@ import build_cells as B  # noqa: E402
 
 D, OUT = H.parent, H / 'cells/pallets.csv'
 WIDE = 13.9  # mm that two blanks stand apart at least, for the cutter between them
+NEAR = 0.03  # share by which the hours of the plan may differ from those of the control program
 TOUCH_S = 3.0  # s for the slow part of one touch of the probe, seen in the simulated runs of test_cells.py
 
 
@@ -35,6 +36,7 @@ def reader():
         jobs.stands,
         jobs.along_top,
         jobs.cutting,
+        jobs.quick,
         jobs.touching,
         jobs.found_first,
         jobs.turns,
@@ -53,6 +55,7 @@ def marks(q):
     crc = {r['program']: r['crc'] for r in B.rd(D / 'Mill/data/room.csv')}
     v = {k: q['values'][k] for k in ('corner_x', 'corner_y', 'deck', 'spoil', 'cutters', 'holder', 'heads', 'carriage', 'setter_Z', 'reach', 'free_side', 'free_up', 'bar_side', 'bar_up', 'probe')}  # fmt: skip
     rooms = {c: jobs.room(played(q, c)) for c in v['cutters']}
+    rooms['axes'] = [(a, z['v'], z['a']) for a, z in sorted(q['units']['Mill'].items()) if a[-2:] in ('/X', '/Y', '/Z')]
     base = zlib.crc32((reader() + repr(sorted(v.items())) + repr(sorted(rooms.items()))).encode())
     out = {}
     for name, _, par, *_ in q['work']:
@@ -213,6 +216,16 @@ def ways():
     return [B.rd(p / f'{n}.csv') for n in ('pallets', 'sheet', 'sides', 'work')]
 
 
+def times(rows, have):
+    """The hours of the plan come from space.lasts(), with a mean way from blank to blank. Here they stand against what the control program needed for the same pallets."""
+    P_ = {r['name']: float(r['value']) for r in B.rd(D / 'Mill/inputs/process.csv')}
+    plan_ = sum(float(r['cut_s']) + int(r['blanks']) * P_['probe_s'] for r in rows)
+    real = sum(float(r['seconds']) for r in have)
+    if abs(plan_ / max(real, 1) - 1) <= NEAR:
+        return []
+    return [f'the plan counts {plan_ / 3600:.1f} h of moves, and the control program needs {real / 3600:.1f} h']
+
+
 def check():
     q, bad = cells.load('Mill'), look(*plan()) + follow(*ways())
     have = {r['name']: r for r in B.rd(OUT)} if OUT.exists() else {}
@@ -228,6 +241,7 @@ def check():
         elif have[n]['fault']:
             bad.append(have[n]['fault'])
     bad += [f'{n} is not in the plan' for n in have if n not in want]
+    bad += times(plan()[0], have.values())
     print(f'pallets.py: {len(want)} pallets, {len(bad)} faults', *bad[:8], sep='\n  ')
     return bad
 
@@ -245,6 +259,14 @@ def test():
     part = lambda r: [q.partition('@') for q in r['programs'].split('|')]  # noqa: E731
     put = lambda r, L: r.update(programs='|'.join(f'{f}@{at}' for f, _, at in L))  # noqa: E731
     i = next(i for i, r in enumerate(rows) if len(part(r)) > 4)
+
+    def turned(L):  # a long blank with its corner where it was, and now it lies across the pallet and over its edge
+        for r in L[0]:
+            q = part(r)
+            for k, (f, s, at) in enumerate(q):
+                if at.count(',') == 1 and float(at.split(',')[1]) + float(size[f]['x']) > 250:
+                    q[k] = f, s, at + ',90'
+                    return put(r, q)
 
     def shift(L, by):
         q = part(L[0][i])
@@ -267,7 +289,7 @@ def test():
         'a blank 30 mm further to the right': lambda L: shift(L, 30),
         'a blank 300 mm to the left': lambda L: shift(L, -300),
         'high blanks beside a flat one': taller,
-        'a blank that stands turned': lambda L: put(L[0][i], [(f, s, at + ',90' if k == 0 and at.count(',') == 1 else at) for k, (f, s, at) in enumerate(part(L[0][i]))]),  # fmt: skip
+        'a blank that stands turned': turned,
         'a program that nobody has read': lambda L: put(L[0][i], [('Programs/new_zp.nc', '@', '16,10'), *part(L[0][i])]),  # fmt: skip
         'a cutter that is not on the list': lambda L: L[0][i].update(cutters=L[0][i]['cutters'].split(' ', 1)[1]),
         'a bar 4 mm further in front': lambda L: [r.update(bar=f"{float(r['bar']) - 4:g}") for r in L[1]],
@@ -343,6 +365,13 @@ def test():
         seen.append(len(got) > len(none))
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(none)} more")
     space.spots = spots
+    ran = B.rd(OUT)
+    for what, L in (
+        ('the plan counts half of the time', [r | dict(cut_s=float(r['cut_s']) / 2) for r in rows]),
+        ('the plan forgets the probe', [r | dict(blanks=0) for r in rows]),
+    ):
+        seen.append(bool(times(L, ran)))
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}")
     q = cells.load('Mill')
     old, kept = marks(q), jobs.NEAR
     jobs.NEAR = 0.7

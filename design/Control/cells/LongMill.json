@@ -1,7 +1,7 @@
 {
 "cell":"LongMill",
 "units":{
-"LongMill":{"LongMill/Z":{"drives":["LongMill-U1.1"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[-89.0,87.0],"v":100.0,"a":1500.0,"creep":2.5,"edge":1.5},"LongMill/X":{"drives":["LongMill-U1.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":400.0,"limits":[-384.0915,310.0],"v":200.0,"a":2000.0,"creep":0.0,"edge":1.5},"LongMill/Disc":{"drives":["LongMill-U1.2"],"kind":"servo","unit":"degree","home":0.0,"per_mm":111.11111,"limits":[-0.02,360.02],"v":180.0,"a":360.0,"creep":0.0,"edge":1.5},"LongMill/Y":{"drives":["LongMill-U2.1","LongMill-U2.2"],"kind":"servo","unit":"mm","home":0.0,"per_mm":160.0,"limits":[-1430.0,1270.0],"v":100.0,"a":800.0,"creep":0.0,"apart":0.2,"edge":1.5}}
+"LongMill":{"LongMill/Z":{"drives":["LongMill-U1.1"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[-89.0,87.0],"v":100.0,"a":1500.0,"creep":2.5,"edge":1.5},"LongMill/X":{"drives":["LongMill-U1.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":400.0,"limits":[-384.0915,310.0],"v":200.0,"a":2000.0,"creep":0.0,"edge":1.5},"LongMill/Disc":{"drives":["LongMill-U1.2"],"kind":"servo","unit":"degree","home":0.0,"per_mm":111.11111,"limits":[-0.02,360.02],"v":180.0,"a":360.0,"creep":0.0,"follow":0.2,"edge":1.5},"LongMill/Y":{"drives":["LongMill-U2.1","LongMill-U2.2"],"kind":"servo","unit":"mm","home":0.0,"per_mm":160.0,"limits":[-1430.0,1270.0],"v":100.0,"a":800.0,"creep":0.0,"apart":0.2,"edge":1.5}}
 },
 "signals":{
 "Cell may run":{"kind":"di","at":["LongMill","M2",4],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
@@ -57,8 +57,9 @@
 "accel":800.0,
 "corner":0.02,
 "change_s":25.0,
+"measure_s":19.0,
 "speed_up_s":2.0,
-"probe_s":14.0,
+"probe_s":16.0,
 "probe_bar":8.2,
 "probe_shift":0.9,
 "probe_size":0.7,

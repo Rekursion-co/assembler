@@ -68,6 +68,7 @@ CELL, UNDER = (
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
+LASTS = space.seconds(CELL)  # {program: s}, with the drives of the cell
 P = {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 B = {r['name']: float(r['value']) for r in table(HOME / 'inputs/pallet.csv')}
 SPRING = {'steel': 210000.0, 'soft': 69000.0}  # N/mm2
@@ -494,9 +495,7 @@ def line_of(good, discs, like):
 # What counts when a row is chosen: full rows, deep blanks first, pieces with many sides first, few new cutters, no small rest, long blanks first, neighbours of one height, the sizes of reamer and boring head that stand in the disc.
 # begun: a piece that was cut before counts as if it had so many sides more, so that fewer lie beside the cell.
 # stay: how full a job has to be before nobody looks for another filling. home: what it counts that the disc can stay as it is. Found by better()
-LIKE = dict(
-    deep=0.278, chain=1.007, new=0.0, rest=0.177, long=0.265, high=0.158, stay=0.335, home=0.641, size=0.1, begun=2.0
-)
+LIKE = dict(deep=0.203, chain=1.673, new=0.008, rest=0.01, long=0.218, high=0.224, stay=0.215, home=0.229, size=0.245, begun=4.032)  # fmt: skip
 RANGE = dict(deep=(0, 0.6), chain=(0.3, 4), new=(0, 0.4), rest=(0, 0.5), long=(0, 0.6), high=(0, 0.4), stay=(0.15, 0.75), home=(0, 1.0), size=(0, 0.6), begun=(0, 8))  # fmt: skip
 LIE = 250  # pieces that may wait beside the cell before they count as work
 
@@ -587,11 +586,11 @@ def main():
                 cut = {c.split(':')[0]: float(c.split(':')[1]) for c in r['cutters'].split()}
                 kg = float(r['x']) * float(r['y']) * float(r['z']) * HEAVY[r['metal']]
                 sized = {}
-                for c in names[r['program']]:
+                for c in sorted(names[r['program']]):
                     if c[0] in 'RB':
                         sized[c[0]] = sized.get(c[0], '') + c
-                good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=float(r['seconds']), cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
-                hours[r['metal']] += float(r['seconds']) / 3600
+                good.append(dict(program=r['program'], part=r['part'], piece=number, stage=int(q['stage']), after=q['after'], kind=r['kind'], metal=r['metal'], ways=places(r), short=min(float(r['x']), float(r['y'])), high=float(r['z']), kg=kg, seconds=LASTS[r['program']], cut=set(cut), sized=sized, times=cut, hand=r['hand'].split(' ')[0] or '0', size=(r['x'], r['y'], r['z']), face=float(r['face'] or 0)))  # fmt: skip
+                hours[r['metal']] += LASTS[r['program']] / 3600
     if '--leaves' in sys.argv:
         return write('leaves.csv', gone)
     discs = in_line({m: fillings([s['cut'] for s in good if s['metal'] == m]) for m in {s['metal'] for s in good}})

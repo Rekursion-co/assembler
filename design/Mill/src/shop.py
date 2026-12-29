@@ -31,6 +31,8 @@ HELD = (  # words of plan.py, how a used mill holds such a part
     ('below the bars', 'in the vice on parallels'),
     ('axis ends', 'in the vice'),
     ('mm below the blank', 'in the vice, free below the hole'),
+    ('no flat face at its ends', 'under fingers on a flat plate, a person finds its edge'),
+    ('no flat spot on top', 'in the vice, a person finds its height'),
     ('too big', 'with clamps on the table'),
 )
 WHY = (  # words of the simulation, what the shop does about it

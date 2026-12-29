@@ -335,7 +335,7 @@ def found_first(q, one, T, at):
     if one.get('dry'):
         return out + [['probe', r[2], dict(r[3]), '', '', '', 'Mill'] for r in T[at[0] : at[-1] + 1]]
     out.append(['probe', T[at[0]][2], dict(T[at[0]][3]), '', '', '', 'Mill'])
-    zero, top, fast = v['setter_Z'][c] + v['deck'], hi[n[2]], v['fast'] / 2
+    zero, top, axes = v['setter_Z'][c] + v['deck'], hi[n[2]], q['units']['Mill']
     stood = [stands(q, one, i) for i in range(len(one['programs']))]
     over = min(max(s[5][5] for s in stood) + v['free_up'] + probing.START, top - zero)
     body = nb.cutter(*v['cutters'][c], v['holder'], v['heads'])
@@ -374,8 +374,8 @@ def found_first(q, one, T, at):
         way = dict(
             names=n,
             points=pts,
-            feeds=[fast] * 3,
-            accel=v['accel'] / 2,
+            feeds=quick(axes, n, pts)[0],
+            accel=quick(axes, n, pts)[1],
             corner=v['corner'],
             to=dict(zip(n, A)),
             leave=dict(zip(n, start)),
@@ -404,11 +404,12 @@ def found_first(q, one, T, at):
             ]
         )
         before = A
+    pts = [before, (*before[:2], top), start]
     way = dict(
         names=n,
-        points=[before, (*before[:2], top), start],
-        feeds=[fast] * 2,
-        accel=v['accel'] / 2,
+        points=pts,
+        feeds=quick(axes, n, pts)[0],
+        accel=quick(axes, n, pts)[1],
         corner=v['corner'],
         to=dict(zip(n, start)),
         leave=dict(zip(n, start)),
@@ -475,12 +476,15 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     if deep_room:
         lo[names[1]], hi[names[1]] = min(lo[names[1]], deep_room[0]), max(hi[names[1]], deep_room[1])
     kind = disc.kind(cutter)
-    touch, top, fast = v['setter_Z'][kind], hi[names[2]], v['fast'] / 2
+    touch, top = v['setter_Z'][kind], hi[names[2]]
     low_Z, back = q['units'][unit][names[2]]['limits'][0], v.get('y_way', -1)
     # whose: the blank of each point, which may lie a little beside its place, and whether its height goes along with the upper face of this blank or counts from the board
     P, F, S, whose = [], [], set(), []
     stood = [stands(q, one, i, unit) for i in range(len(one['programs']))]
     body, travels = nb.cutter(*v['cutters'][kind], v['holder'], v['heads']), top - touch - v['deck']
+    # from blank to blank it goes no higher than all that hangs on the spindle needs to pass over the highest of them
+    tall = max([s[5][5] for s in stood] + [b[5] for b in one.get('bars', ())])
+    over = min(top, touch + v['deck'] + tall + v['free_up'] - min(0.0, *(b[6] for b in body)))
     for i, (f, block, tools, to, up, _) in enumerate(stood):
         deck, own = v['deck'] + up, len(P)
         for k, b in enumerate(tools):
@@ -502,9 +506,12 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
                 if p[2] < low_Z + ZERO:
                     raise ValueError(f"{one['name']}, {f}: {cutter} is {low_Z + ZERO - p[2]:.1f} mm too short for so thin a blank, because the spindle cannot come lower")  # fmt: skip
                 if P and len(P) == own:  # from one blank to the next one above all others
-                    P += [(*P[-1][:2], top), (*p[:2], top)]
-                    F += [0.0, 0.0]
-                    whose += [whose[-1], [i, along]]
+                    high = max(over, P[-1][2], p[2])
+                    for w, o in (((*P[-1][:2], high), whose[-1]), ((*p[:2], high), [i, along])):
+                        if w != P[-1]:
+                            P, F, whose = [*P, w], [*F, 0.0], [*whose, o]
+                if P and p == P[-1]:
+                    continue
                 P.append(p)
                 whose.append([i, along])
                 F.append(feed)
@@ -528,13 +535,13 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     a = (played[0][3][names[0]], played[0][3][names[1]], top)
     b = (at[names[0]], at[names[1]], top)
     pts = [a, (*P[0][:2], top), *P, (*P[-1][:2], top), b]
-    feeds = [min(f or fast, fast) for f in [0, *F, 0, 0]]
+    feeds, accel = quick(q['units'][unit], names, pts, [0, *F, 0, 0])
     low = min(p[2] for p in P)
     w = dict(
         names=names,
         points=pts,
         feeds=feeds,
-        accel=v['accel'] / 2,
+        accel=accel,
         corner=v['corner'],
         zero=names[2],
         to=dict(zip(names, b)),
@@ -552,7 +559,19 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     return w, dict(rpm=max(S))
 
 
+PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
 ZERO = 2.0  # mm that a cutter may be longer or shorter than the table says, the setter measures it
+
+
+def quick(axes, names, P, feeds=None):
+    """(speed along each piece of a way, acceleration): as fast as the slowest of its axes allows, or as its program wants it. axes: of cells/*.json."""
+    top = [PACE * axes[n]['v'] for n in names]
+    out = []
+    for i, (p, q) in enumerate(zip(P, P[1:])):
+        long = math.dist(p, q)
+        most = min((v * long / abs(b - a) for v, a, b in zip(top, p, q) if abs(b - a) > 1e-9), default=min(top))
+        out.append(min(feeds[i], most) if feeds and feeds[i] else most)
+    return out, PACE * min(axes[n]['a'] for n in names)
 
 
 def lo0(v, a):

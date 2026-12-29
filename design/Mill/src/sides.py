@@ -1,7 +1,9 @@
 """In which order the sides of a part are cut, and how much thicker its block has to be. Writes data/sides.csv.
 
-python design/Mill/src/sides.py DESIGN [--check]   DESIGN: a design folder with the milling programs of the line (finding F04)
-python design/Mill/src/sides.py --check | --test   without them: does the table fit work.csv? | small shapes with known answers
+python design/Mill/src/sides.py [LongMill] DESIGN [--check]   DESIGN: a design folder with the milling programs of the line (finding F04)
+python design/Mill/src/sides.py [LongMill] --check | --test   without them: does the table fit work.csv? | small shapes with known answers
+
+LongMill: the same for the long mill. The blocks on its strips are as high beside a blank as the bars of a pallet.
 
 One piece of metal has up to six sides to cut, and each needs a clamping of its own. The order matters:
 1. Outlines come before holes, because many holes begin on the floor of a pocket.
@@ -31,14 +33,19 @@ import sys
 
 import work
 
-HOME, DESIGN = work.HOME, work.DESIGN
+DESIGN = work.DESIGN
+CELL = 'LongMill' if 'LongMill' in sys.argv else 'Mill'
+HOME = DESIGN / CELL
 sys.path[:0] = [str(DESIGN / 'src')]
 import cutlist  # noqa: E402
 
-B = {r['name']: float(r['value']) for r in work.table(HOME / 'inputs/pallet.csv')}
+B = {r['name']: float(r['value']) for r in work.table(work.HOME / 'inputs/pallet.csv')}
 OVER = (
     B['bar_high'] + B['clear'] - B['board']
 )  # so high over the underside of a blank a cutter has to stay beside a bar
+HIGH = work.ROOM[2] if CELL == 'Mill' else next(float(r['value']) for r in work.table(HOME / 'inputs/process.csv') if r['name'] == 'high')  # fmt: skip
+# an angle head drills the end of a long bar, and a tall base stands in a pit: no cutter faces anything off there
+DRILLS = {r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stands', 'bed') != 'bed'}
 SAME = 0.1  # mm by which two outlines may differ and still be the same edge
 # the axes along x and along y of a program before it is turned, and their direction, as VIEW in design/src/programs.py
 VIEW = {('z', 'n'): ((0, 1), (1, 1)), ('z', 'p'): ((0, 1), (1, -1)), ('y', 'n'): ((0, 1), (2, -1)), ('y', 'p'): ((0, 1), (2, 1)), ('x', 'n'): ((1, 1), (2, 1)), ('x', 'p'): ((1, 1), (2, -1))}  # fmt: skip
@@ -184,11 +191,13 @@ def sides(job):
         high = cut[first][0][2]
         out[side[first][0]]['extra'] = e
         thick.append(k)
-        if high + e > work.ROOM[2]:
+        if high + e > HIGH:
             why = why or 'too high with the metal that the bars need'
         if high < OVER:
             why = why or 'too thin to be turned over'
         face = side.get(second) if second in cut else P.get((k, second, 'h'))
+        if face and face[0] in DRILLS:
+            face = None
         # holes come after all outlines. So a side with holes can only do it if no other outline waits, or if all its holes begin on the face
         if face and second not in cut and any(kind == 'o' and k_ != k for k_, _, kind in P) and not on_top(face[1]):
             face = None
@@ -230,7 +239,7 @@ def plate(part, P, out, dims, first_of, plates):
     rest = round((have or size[k]) - size[k], 2)
     if rest <= 0.02:
         return ''
-    if size[k] + rest > work.ROOM[2]:
+    if size[k] + rest > HIGH:
         return 'too high with the metal that the bars need'
     if k in more:  # so much more stays below, and the next side finds it there
         for n, r in out.items():
@@ -243,7 +252,7 @@ def plate(part, P, out, dims, first_of, plates):
     if not more:  # else the blank is larger than this side thinks
         side = first_of.get(k)
         if not side:
-            holes = [q for (a, _, kind), q in P.items() if a == k and kind == 'h']
+            holes = [q for (a, _, kind), q in P.items() if a == k and kind == 'h' and q[0] not in DRILLS]
             side = next((n for n, text in holes if on_top(text) or not first_of), None)
     if side:
         out[side].update(face=rest, stage=0)
@@ -422,7 +431,7 @@ def test():
 
 def main():
     path = HOME / 'data/sides.csv'
-    where = [a for a in sys.argv[1:] if not a.startswith('--')]
+    where = [a for a in sys.argv[1:] if not a.startswith('--') and a != 'LongMill']
     if '--test' in sys.argv:
         return test()
     if not where:

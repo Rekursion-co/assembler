@@ -93,7 +93,7 @@ def places(cell):
             x, two = 0.0, []
             for r, at in zip(L, out[n]):
                 if 'X=' in r['to']:
-                    x = 0.0 if r['what'] in ('home', 'over the rack of bits', 'over the next bit') else 310.0
+                    x = 0.0 if r['what'] in build_cells.fixed() else 310.0
                 two.append(at | {'Axis/X': at['Axis/X'] - x})
             out[f'{n}, place 2'] = two
     return out
@@ -2048,6 +2048,77 @@ def cutters(cell):
     return n, bad
 
 
+def clips(cell):
+    """X pulls a holder out of its clip while the disc turns with it, and brings it back in the same way. One of the two hangs: the unit has to stop before the holder bends an arm of the clip.
+    The step says where both should be together, the drives of the simulation say where they are."""
+    bad, n, far = [], 0, 0.0
+    A = {a: f'{cell}/{a}' for a in ('X', 'Disc')}
+    spec, tray = next(
+        (s, t) for _, s, t in kinds(cell, False) if any(p.get('dry') for p in s['par'].get('pallets', [s['par']]))
+    )
+    for word in ('out of the clip', 'into the clip'):
+        for nr in (0, 1):
+            for hangs in (None, 'Disc', 'X'):
+                n += 1
+                rig = Rig(cell, tray)
+                rig.S.going = True
+                rig.add('x', copy.deepcopy(spec))
+                m, beside, met = rig.cell.m[cell], [0.0], [0]
+                where = lambda: {
+                    a: rig.B.d[m.cfg['axes'][k]['drives'][0]]['p'] / m.cfg['axes'][k]['per_mm'] for a, k in A.items()
+                }  # noqa: B023, E731
+
+                def look():
+                    L = m.cfg['moves'].get(m.job or '') or ()  # noqa: B023
+                    q = L[m.k] if m.k < len(L) else {}  # noqa: B023
+                    if not q.get('what', '').endswith(word) or not all(k in m.moving for k in A.values()):  # noqa: B023
+                        return bool(met[0]) and not hangs and not m.moving  # noqa: B023
+                    nth = sum(p['what'].endswith(word) for p in L[max(0, m.k - 1) : m.k])  # noqa: B023
+                    if nth != nr:  # noqa: B023
+                        return False
+                    if not met[0]:  # noqa: B023
+                        met[0], old = 1, m.planned(m.job, m.k)  # noqa: B023
+                        met.append([(old[k], q['to'][k]) for k in A.values()])
+                        if hangs:  # noqa: B023
+                            rig.B.d[m.cfg['axes'][A[hangs]]['drives'][0]]['stuck'] = True  # noqa: B023
+                    return False
+
+                def aside():
+                    """mm between holder and clip, along the edge of the disc."""
+                    (x0, x1), (d0, d1) = met[1]  # noqa: B023
+                    at = where()  # noqa: B023
+                    return abs(at['Disc'] - d0 - (at['X'] - x0) / (x1 - x0) * (d1 - d0)) * math.pi / 180 * CLIP_R
+
+                def until():
+                    over = look()  # noqa: B023
+                    if met[0]:  # noqa: B023
+                        beside[0] = max(beside[0], aside())  # noqa: B023
+                    return over
+
+                why = rig.run(until=until)
+                for _ in range(100):  # until everything stands
+                    rig.tick()
+                    if met[0] and hangs:
+                        beside[0] = max(beside[0], aside())
+                name = f"{cell}, {word}, step {nr + 1}, {f'{hangs} hangs' if hangs else 'both move'}"
+                if not met[0]:
+                    bad.append(f'{name}: no step of the list moves X and the disc together')
+                elif hangs and A[hangs] not in why and hangs not in why:
+                    bad.append(f'{name}: {why or "nobody noticed it"}')
+                elif not hangs and why:
+                    bad.append(f'{name}: {why}')
+                elif beside[0] > CLIP_BENDS:
+                    bad.append(
+                        f'{name}: the holder stood {beside[0]:.2f} mm beside its clip, and an arm bends by {CLIP_BENDS:g}'
+                    )
+                far = max(far, beside[0])
+    return n, bad, f'at most {far:.2f} mm beside the clip'
+
+
+CLIP_R = 138.0  # mm from the middle of the disc to a holder
+CLIP_BENDS = 0.8  # mm that a holder may stand beside its clip before an arm breaks
+
+
 def finding():
     """The probe looks where each blank really lies before anything turns (finding F216). Planted: a probe that says nothing, one that always says something, blanks that lie wrong or are the wrong ones."""
     d, bad, n = str(folder()), [], 0
@@ -2393,6 +2464,8 @@ def work(job):
         out['n'], out['bad'] = programs()
     elif what == 'finding':
         out['n'], out['bad'] = finding()
+    elif what == 'clips':
+        out['n'], out['bad'], out['text'] = clips(cell)
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -2437,6 +2510,7 @@ def main():
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
     J += [('Mill', k, long, bool(show)) for k in ('programs', 'finding')] * ('Mill' in names)
+    J += [(c, 'clips', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]
     J += [('LongMill', 'metals', long, bool(show))] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
     J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
@@ -2462,6 +2536,8 @@ def main():
                 print(f"Mill: {r['n']} looks at how milling programs are read, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'finding':
                 print(f"Mill: {r['n']} ways in which blanks and the probe lie, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'clips':
+                print(f"{r['cell']}: {r['n']} times X and the disc bring a holder out of its clip or into it, or one of them hangs: {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'cutters':
                 print(f"{r['cell']}: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'both':

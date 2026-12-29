@@ -15,7 +15,7 @@ import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, disc, jobs, lie, longbed, loops as cable, pull, turn
+import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -61,8 +61,15 @@ class Tables:
 
 def trays(t, L=None):
     """The lists of the axis cell, one for each kind of tray, made from the model of the axes. Only those that were played with a full tray beside them."""
-    out = []
-    for name, played, signed, rows, more in L or _trays():
+    out, L = [], L or _trays()
+    at = lambda r: tuple(float(q[2:]) for q in r['to'].split(';') if q[:2] in ('X=', 'Y='))  # noqa: E731
+    rack = {at(r) for *_, rows, _ in L for r in rows if r['what'] in fixed()[1:]}
+    for name, played, signed, rows, more in L:
+        for r in rows:
+            if r['what'] not in fixed() and at(r) in rack:
+                t.wrong(
+                    f"{name}: '{r['what']}' goes to the rack of bits, and AT_RACK in design/Axis/src/program.py does not name it. In the second place the table would move away with the bit in its latch"
+                )
         if not played:
             t.wrong(f'{name} was not played as it is now: run design/Axis/src/lists.py --play')
         elif not signed:
@@ -86,6 +93,11 @@ def screws(t):
             seen |= {h[0] for h in q.get('see', ())}
             if q.get('hole', 0) and q['hole'] not in seen:
                 t.wrong(f"{name} step {k}: the driver goes to hole {q['hole']}, which no picture has shown before")
+
+
+def fixed():
+    """The moves of the axis cell that go to a place on its table and not on a tray, so they stay where they are when a tray lies in the second place."""
+    return ['home', *own('Axis', 'lists').pr.AT_RACK]
 
 
 @functools.lru_cache(None)
@@ -169,6 +181,8 @@ def axes(t):
             c['apart'] = float(r['apart'])
             if len(D_) < 2:
                 t.wrong(f"axis {r['axis']} has one motor, so apart means nothing")
+        if r['follow']:  # it may lag less than the other axes
+            c['follow'] = float(r['follow'])
         if kind == 'small':
             c.update(stroke=z(hi - lo), speed=c['v'], inpos=0.35)
         switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)
@@ -1071,7 +1085,7 @@ def build(t):
         coil=next((r['name'] for r in t.steps if r['do'] == 'coil'), ''),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
-        **(dict(second=own('Axis', 'lists').SECOND) if t.cell == 'Axis' else {}),
+        **(dict(second=own('Axis', 'lists').SECOND, fixed=fixed()) if t.cell == 'Axis' else {}),
         played=sorted(first),
         lists=lists,
         work=W,
@@ -1185,6 +1199,7 @@ def test():
         ('a tray switch of the long mill without its wire', 'LongMill', lambda t: drop(t.channels, device='Tray 2 code 1')),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
         ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
+        ('a fifth move at the rack of bits', 'Axis', lambda t: trays(t, [(*q, [r | dict(what=r['what'].replace('bit out of its latch', 'bit lifted away')) for r in rows], more) for *q, rows, more in _trays()])),
         ('a tray that nobody has played', 'Axis', lambda t: trays(t, [(n, n != 'rack 84 mm', *q) for n, _, *q in _trays()])),
         ('a tray that was changed after it was played', 'Axis', lambda t: trays(t, [(n, p, n != 'rack 84 mm', *q) for n, p, _, *q in _trays()])),
         ('a screw without its torque', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'nm' in q).pop('nm')),

@@ -222,13 +222,13 @@ What a person has to do is written with each tray in `../Axis/data/trays.csv` an
 
 If the power goes away while the hook holds a tray, the table does not look for its home mark until the hook is back, because it would pull at the tray. When the lift says that the safety controller holds it, look at the shutter first: *Reset* and *Start* at the axis cell shut it.
 
-**The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 32 kinds. The pallets are sorted into nine fillings of the disc. In one line somebody comes 73 times to the disc: 24 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
+**The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 31 kinds. The pallets are sorted into ten fillings of the disc. In one line somebody comes 70 times to the disc: 24 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
 
-**Pieces with several sides.** One line needs 407 pallets, and most pieces come back two to six times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet.
+**Pieces with several sides.** One line needs 424 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet.
 
 - Write the number of the column `piece` on a blank the first time that you hold it, on a face that is not cut next. Two pieces of the same part have two numbers, because one may be further than the other.
 - `up` is the side that looks to the spindle, `blank` its size as you see it from above and its height. `next` is the pallet on which this piece comes back, at least two jobs later. Empty: it is finished here.
-- Up to 265 pieces lie beside the cell at the same time. Sort them by `next`, not by part.
+- Up to 406 pieces lie beside the cell at the same time, begun and not finished. Sort them by `next`, not by part.
 - `takes_off` over 0: this side takes off the metal that the first clamping needed below the part. Then the blank is so much higher than the part, and that is right.
 
 **The probe looks for each blank first** (finding F216). Place 16 of the disc holds an infrared probe with a ball of 3 mm. At the start of each pallet it touches every blank from above, at both ends and once across, at least from above and at one end. The spindle stands still for that. The milling program then goes along with the blank.

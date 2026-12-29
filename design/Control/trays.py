@@ -17,7 +17,6 @@ import math
 import runtime as R
 import track
 
-FIXED = 'over the rack of bits', 'over the next bit', 'home'  # these places stand on the table and not on a tray
 QUICK = 0.04  # s to stop a driver whose torque is right
 FAR = 0.6  # mm that a hole may lie beside its place. More: the part lies wrong in its nest, or somebody has moved the camera
 START, SNUG = (
@@ -45,12 +44,12 @@ NEAR, FEEL = (
 STEP = 0.005  # mm: so fine does the motor of the axis turn back to find its play
 
 
-def second(rows, by):
-    """The rows of a tray in the second place: the table goes so much further. Only the rack of the bits stands on the table itself."""
+def second(rows, by, fixed):
+    """The rows of a tray in the second place: the table goes so much further. fixed: moves to places that stand on the table itself, from AT_RACK in design/Axis/src/program.py."""
     out = []
     for r in rows:
         q = list(r)
-        if 'Axis/X' in r[3] and r[2] not in FIXED:
+        if 'Axis/X' in r[3] and r[2] not in fixed:
             q[3] = r[3] | {'Axis/X': round(r[3]['Axis/X'] - by, 4)}
         out.append(q)
     return out

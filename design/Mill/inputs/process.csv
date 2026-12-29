@@ -11,9 +11,10 @@ fast,200,mm/s,"X, Y and Z without cutting"
 feed_max,133,mm/s,while cutting
 accel,2000,mm/s2,X and Y while cutting
 corner,0.02,mm,rounding of corners that the path planner may use
-change_s,17,s,"one cutter back, the next one out and measured, spindle stopped and started. From the played moves, see milling.handling"
+change_s,36,s,"a cutter out of the disc, measured, spindle started and stopped, measured again and back. From the simulated control program, see design/Control/START.md. The moves alone: milling.handling"
+measure_s,19,s,"a cutter that a person has just put in: out of the disc, measured and back. From the same run"
 speed_up_s,2,s,spindle up or down
-probe_s,14,s,finds one blank on the pallet: three touches
+probe_s,16,s,"finds one blank on the pallet: four touches and the ways between them, as the control program runs them, see design/Control/pallets.py"
 probe_bar,8.2,mm,"so high over the board stays the ball of the probe beside a bar, which is 7 mm high there. The probe may be 0.6 mm longer than its table says"
 probe_shift,0.9,mm,"a blank may lie so far beside its place along or across the pallet. More, and a person puts it right. Two neighbours together stay below free_side (choice)"
 probe_size,0.7,mm,"the distance between both ends may be so much off. It is sawn to 0/+0.5 mm (choice)"

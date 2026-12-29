@@ -225,8 +225,8 @@ def count(L, V, holders):
                         worn=sum(f for *_, f in new),
                         clamped_before=early,
                         clamped_then=len(want) - early,
-                        person_min=round(V['disc_open_min'] + len(new) * V['disc_each_min'] + len(want) * V['holder_min'] + len(new) * V['change_s'] / 60, 1),  # fmt: skip
-                        cell_min=round(V['disc_open_min'] + len(new) * V['disc_each_min'] + (len(want) - early) * V['holder_min'] + len(new) * V['change_s'] / 60, 1),  # fmt: skip
+                        person_min=round(V['disc_open_min'] + len(new) * V['disc_each_min'] + len(want) * V['holder_min'] + len(new) * V['measure_s'] / 60, 1),  # fmt: skip
+                        cell_min=round(V['disc_open_min'] + len(new) * V['disc_each_min'] + (len(want) - early) * V['holder_min'] + len(new) * V['measure_s'] / 60, 1),  # fmt: skip
                         changes=' '.join(f'{k}:{c}{"*" * f}' for k, _, c, f in new),
                     )
                 )

@@ -911,10 +911,11 @@ def is_steel(text):
     return steel(read(text)[1])
 
 
-def jobs(write, every=map):
+def jobs(write, every=map, home=HOME):
+    """One job for each program of the line. home: the mill whose data/sides.csv says in which order the sides are cut."""
     many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(DESIGN / f'Units/{q}.csv')}
     out = []
-    side = {r['program']: r for r in table(HOME / 'data/sides.csv') if not r['where']}
+    side = {r['program']: r for r in table(home / 'data/sides.csv') if not r['where']}
     own = {}  # part -> its sides that only take metal off, each with its block
     for n, r in side.items():
         if r['block']:

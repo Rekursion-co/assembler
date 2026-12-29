@@ -469,10 +469,28 @@ def flats():
     for w in q['work'][:2]:
         rig.add(w[0], dict(list=w[1], par=w[2]))
     rig.S.going = True
+    lines, was = {}, cells.Unit._chart
+
+    def look(s, r, new):
+        at = [s.planned(s.job, q[0]) for q in s.sized.get('master', ())]
+        for m_, turned in (('X', False), ('Y', True)):
+            lines[m_] = [p[f'Gauge/{m_}'] for p in at if (abs(p['Gauge/C']) > 45) == turned]
+        return was(s, r, new)
+
+    cells.Unit._chart = look
     why = rig.run()
+    cells.Unit._chart = was
     m = rig.cell.m['Gauge']
     if why or not m.chart or not m.deep:
         return 1, [f'the masters: {why or [r["results"] for r in rig.S.L]}']
+    # the bar lies askew in the jaws, so each touch has another place across. A face near any of them was seen
+    for n_, m_ in (('Y', 'X'), ('X', 'Y')):
+        far = max(abs(v - m.chart[n_][1]) for v in lines[m_])
+        if far > cells.CROSS - 10:
+            bad.append(
+                f'the ground bar was touched {far:.0f} mm beside the line that the chart along {n_} counts from, and {cells.CROSS:g} are allowed'
+            )
+    wide = max(max(L) - min(L) for L in lines.values())
     again = copy.deepcopy(rig)
     again.anew()
     if not again.cell.m['Gauge'].chart or not again.cell.m['Gauge'].deep:
@@ -533,6 +551,7 @@ def flats():
             bad.pop()
         else:
             bad.append(f'planted: what the ground bar has shown {what}, and nothing shows it')
+    print(f'the ground bar lies askew: its touches are {wide:.0f} mm apart across')
     return n, bad
 
 

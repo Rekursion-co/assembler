@@ -4,6 +4,7 @@ python design/Mill/src/space.py [LongMill] [DESIGN | --check | --test]. DESIGN i
 lie elsewhere. They are read by the reader of the control program (design/Control/jobs.py), with the drilling cycles, so the planner and the machine see the same moves.
 The table keeps no moves. For each cutter of a program it says how low its tip comes over the underside of the blank, and within which rectangle:
 low,x0,y0,x1,y1 in mm from the corner of the program. It leaves out what lies within the rectangle of a lower level.
+seconds: how long the machine needs for each cutter, with the speed and acceleration of its axes.
 blocks: its cutters one after the other, with the size of reamer and boring head, and behind < the blocks that have to be done before, counted from 0.
 thicker: the blank reaches so much further down than the program knows, see flanks.py. crc: of the program that was read.
 
@@ -140,6 +141,12 @@ class moves:
                 q = self.rooms.setdefault(now, [x, y, z, x, y, z])
                 for i, v in enumerate((x, y, z)):
                     q[i], q[i + 3] = min(q[i], v), max(q[i + 3], v)
+        if (
+            cell == 'LongMill'
+        ):  # its bed looks the same from the front to the back, so only some cutters were played along all of it. See blocks() in design/Control/longbed.py
+            y = min(q[1] for q in self.rooms.values()), max(q[4] for q in self.rooms.values())
+            for q in self.rooms.values():
+                q[1], q[4] = y
 
 
 @functools.cache
@@ -158,6 +165,11 @@ def room(cell='Mill'):
 
 def ways(r):
     return {c: [[float(v) for v in k.split(',')] for k in L.split(';')] for c, L in (q.split(':') for q in r['levels'].split())}  # fmt: skip
+
+
+def seconds(cell='Mill'):
+    """{program: seconds that the control program needs for it}"""
+    return {r['program']: sum(float(q.split(':')[1]) for q in r['seconds'].split()) for r in table(DESIGN / cell / 'data/room.csv')}  # fmt: skip
 
 
 def blocks(r):
@@ -308,11 +320,31 @@ def read(job):
     want, have = {q.split(':')[0] for q in r['cutters'].split()}, {b['tool'] for b in tools if b['way']}
     if want != have:
         return r['program'], f'it uses {sorted(have)}, and data/work.csv has {sorted(want)}'
-    by = collections.defaultdict(list)
+    by, sec = collections.defaultdict(list), collections.Counter()
     for b in tools:
+        if b['way']:
+            sec[b['tool']] += lasts(cell, b['way'])
         by[b['tool']] += nb.levels([(x, y, z + block[2] + r['thicker']) for x, y, z, _ in b['way']])
     text = ' '.join(c + ':' + ';'.join(','.join(f'{v:g}' for v in (rounded(q))) for q in L) for c, L in by.items())
-    return r['program'], dict(program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', blocks=' '.join(b['name'] + ('<' + ','.join(map(str, sorted(b['after']))) if b['after'] else '') for b in tools), levels=text)  # fmt: skip
+    return r['program'], dict(program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', blocks=' '.join(b['name'] + ('<' + ','.join(map(str, sorted(b['after']))) if b['after'] else '') for b in tools), levels=text, seconds=' '.join(f'{c}:{s:.1f}' for c, s in sec.items()))  # fmt: skip
+
+
+AWAY, LIFT = (
+    120.0,
+    15.0,
+)  # mm from the blank before, and over the upper face of this one: so a cutter comes and goes. About the mean of the pallets, whose hours design/Control/pallets.py compares with the plan
+
+
+def lasts(cell, way):
+    """Seconds of a block of a program as the control program runs it, with the way from the blank before. Axes that are slower than the feed, ramps and corners count."""
+    import jobs
+    import track
+
+    axes = {r['axis']: dict(v=float(r['speed']), a=float(r['accel'])) for r in table(DESIGN / cell / 'data/axes.csv')}
+    (x, y, _, _), (x1, y1, _, _) = way[0], way[-1]
+    P = [(x - AWAY, y, LIFT), (x, y, LIFT), *(p[:3] for p in way), (x1, y1, LIFT)]
+    feeds, accel = jobs.quick(axes, 'XYZ', P, [0, 0, *(p[3] for p in way[1:]), 0])
+    return track.Track('XYZ', P, feeds, accel, 0.02).seconds
 
 
 def rounded(q):
@@ -322,7 +354,7 @@ def rounded(q):
 
 def written(rows):
     s = io.StringIO()
-    w = csv.DictWriter(s, ('program', 'thicker', 'crc', 'blocks', 'levels'), lineterminator='\n')
+    w = csv.DictWriter(s, ('program', 'thicker', 'crc', 'blocks', 'levels', 'seconds'), lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
     return s.getvalue()
@@ -342,6 +374,8 @@ def wrong(cell, rows):
             out.append(f'{n} has another thickness of its blank')
         elif any(len(q) != 5 or q[1] > q[3] or q[2] > q[4] or not -5 <= q[0] <= 200 for K in L.values() for q in K):
             out.append(f'{n} has levels that cannot be')
+        elif {q.split(':')[0] for q in have[n]['seconds'].split() if float(q.split(':')[1]) > 0} != set(L):
+            out.append(f'{n} has no time for each of its cutters')
     return out + [f'{n} is not in the plan' for n in have if n not in F]
 
 
@@ -384,6 +418,7 @@ def test(cell, rows):
     for what, change in (
         ('a program was not read', lambda L: L.pop(n)),
         ('a cutter of a program was not read', lambda L: L[n].update(levels=L[n]['levels'].split(' ', 1)[1])),
+        ('a cutter that needs no time', lambda L: L[n].update(seconds='E10:0.0 ' + L[n]['seconds'].split(' ', 1)[1])),
         ('a program that nobody plans', lambda L: L.append(dict(L[n], program='Programs/other_zp.nc'))),
         ('a blank that is 8 mm thicker', lambda L: L[n].update(thicker=f"{float(L[n]['thicker']) + 8:g}")),
         ('a rectangle the wrong way round', lambda L: L[n].update(levels='E10:3,50,0,10,20 ' + L[n]['levels'].split(' ', 1)[1])),
@@ -408,7 +443,7 @@ def test(cell, rows):
         seen.append(got == want)
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {sorted(got)}")
     # a cutter for chamfers of 10 mm, its point 3.2 mm over the board, beside a bar that is 7 mm high
-    C = nb.cutter(75.0, 25.0, 5.0, 5.0, True, 45.0, [])
+    C = nb.cutter(75.0, 25.0, 5.0, 5.0, True, holder(), [])
     for what, x, want in (('its cone passes over the bar', 5.0, False), ('one mm nearer it does not', 4.0, True)):
         got = nb.meets([[3.2, 0.0, 0.0, 9.0, 0.0]], 0.0, C, [('bar', 9.0 + x, -5.0, 60.0, 5.0, 7.0)], 0.2, 0.9)
         over = nb.shadow([[3.2, 0.0, 0.0, 9.0, 0.0]], 0.0, C, 7.0, 0.2, 0.9)[0][2] > 9.0 + x
