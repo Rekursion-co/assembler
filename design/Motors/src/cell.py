@@ -1510,7 +1510,11 @@ def wire_way(c, x):
     needle has passed a tooth, the leaf can: the pulley goes up by as much as 14 mm. The leaf is clamped on an arm that lies on a load cell. The pulley is 47 mm from the
     hinge of the arm and the cell 67 mm, so the cell feels 1.4 N for each newton in the wire (design/Control/pull.py).
     The soft strip gives way by 1 mm for 0.45 N at the pulley. After 7.5 mm, at 3.5 N, the holder lies on the stiff strip below it: 4.7 N for a millimetre. After 17 mm, at
-    48 N, a screw stops it. The thickest wire pulls with 12 N, 24 N at the pulley: 11.8 mm down, 590 MPa in the soft strip and 450 in the stiff one. At the stop 790 and 980.
+    48 N, a screw stops it. The thickest wire pulls with 12 N, 24 N at the pulley: 11.8 mm down, 590 MPa in the soft strip and 450 in the stiff one. With its
+    rated 0.5 Nm the brake pulls with 20.6 N: 15.5 mm, 730 and 830. When its control fails it may give 0.85 Nm, 35 N. Then the holder lies on the screw, which takes the rest: 790 and
+    980, below the 1,200 at which such a strip stays bent.
+    One line has 372 motors with 80,000 turns of the needle, and the leaf moves twice in each. The stress goes up and down by 113 MPa at most round a middle of 383 (M36). That is
+    1.6 times below what the strip bears for ever, with 1,500 MPa of strength, a rolled surface and a factor of 1.5 for its clamp, all assumed. So it lasts for ten lines too.
     All calculated, trial P14 has to show it.
     """
     r, y, low, up = (
@@ -1529,7 +1533,7 @@ def wire_way(c, x):
         'mill',
         AL,
         cut=rod('y', axle, low, 10, 174, 184),
-        note='takes the heat of the brake too, at most 9 W. Bore the four holes of the brake from the brake itself',
+        note='first measure the brake that was bought: shaft, its four threads, its length. Only then make this plate and the wheel. The plate takes the heat of the brake too, at most 9 W',
     )
     for z in (1152, 1201):
         c.screw('M4', 20, (x - 42, 179, z), (-1, 0, 0), [cheek, plate], sink=4)
