@@ -654,7 +654,7 @@ def supply(c, t):
         q = c.add('Hose clip', g, [box(x, x + 10, 2670, 2686, 1447, 1455), box(x, x + 10, 2683, 2717, 1447, 1479)], 'print', 'PETG', cut=rod('x', 2700, 1461, 14.05, x - 1, x + 11))  # fmt: skip
         c.screw('M3', 16, (x + 5, 2676.5, 1455), (0, 0, -1), [q, f'Tool plate rib{" 2" if i else ""}'], sink=0)
         c.hold(h, q, 'pushed through its ring of 28.1 mm')
-    n = c.add('Nozzle', g, [box(XE + 15, XE + 22, YP - 20, YP + 20, 1470, 1496), box(5561, 5587, 2440, 2470, 1449, 1475), box(5552, 5587, 2412, 2440, 1436, 1475), box(XE + 15, 5560, YP - 20, 2412, 1462, 1470)], 'print', 'PETG', note='beside the cutter, a second branch goes to the brush')  # fmt: skip
+    n = c.add('Nozzle', g, [box(XE + 15, XE + 22, YP - 20, YP + 20, 1470, 1496), box(5561, 5587, 2440, 2470, 1449, 1475), box(5561, 5587, 2412, 2440, 1436, 1475), box(5552, 5561, 2412, 2438.5, 1436, 1475), box(XE + 15, 5560, YP - 20, 2412, 1462, 1470)], 'print', 'PETG', note='beside the cutter, a second branch goes to the brush')  # fmt: skip
     c.hold(n, h, 'plugged in')
     w = c.add('Brush nozzle', g, [box(5600, 5607, 2178, 2232, 1440, 1494), box(5560, 5600, 2190, 2220, 1418, 1444), box(5560, 5588, 2220, 2412, 1418, 1444)], 'print', 'PETG')  # fmt: skip
     c.hold(w, n, 'plugged in')

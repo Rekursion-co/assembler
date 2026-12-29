@@ -1,0 +1,3 @@
+no,group,sheet,part,pieces,what,size,upper_mm,lower_mm,tool,how_many,if_wrong,place,minutes
+M001,4,"drawings.pdf, page 1, line 22",Tool clip,18,both arms beside the slot,2.6,0.05,-0.05,"micrometer, from outside to a pin in the slot",every clip,Too thick: mill it again. Too thin: scrap it,,2.0
+M002,4,"drawings.pdf, page 1, line 23",Tool clip,18,between the lips,23,0.1,-0.1,inside caliper,every clip,Too narrow: mill it again. Too wide: scrap it,,2.0

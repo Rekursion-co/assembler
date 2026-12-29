@@ -12,6 +12,8 @@ import sys
 sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
+sys.path.append(str(HOME / 'src'))  # at the end: the long mill has programs of the same names
+import clip  # noqa: E402
 import kit  # noqa: E402
 from kit import Cell, Place, block, box, cable_entry, hatch_lock, rod, table  # noqa: E402
 
@@ -42,6 +44,14 @@ PICK = math.degrees(math.asin(70.0 / RING))  # direction of the pocket that meet
 TAKE = DISC[0] + RING * math.cos(math.radians(PICK))  # x of the spindle when it takes a tool
 POCKETS = 16
 CHANGE = 490.0  # height of the nose when it takes or gives a tool
+LEAVE = (12.0, 24.0)  # so far the spindle has gone at each stop while the disc turns with it
+
+
+def follow(d):
+    """Direction of the disc when the spindle has moved by d along x out of a clip: the tool leaves straight between the two arms, though the spindle passes beside the middle of the disc."""
+    return math.degrees(math.atan2(YS - DISC[1], TAKE - DISC[0] + d))
+
+
 STORE = 2825.0  # middle of the pallets in the store
 PITCH = 130.0  # from shelf to shelf
 SWAP = 2575.0  # middle of the table when a pallet changes over
@@ -379,7 +389,7 @@ def spindle(c, g):
     )
     c.hold(nut, body, 'thread M72 x 1.5, glued with thread lock of middle strength')
     shaft = c.add('Spindle shaft', g, [r(float(q['outer']) / 2, float(q['from']), float(q['to']), 3.5) for q in table('inputs/spindle_shaft.csv')],
-                  'buy', 'C45', item='spindle shaft', cut=[r(10.5, -1, 34), r(4.0, 33.9, 65)], note='turns. Hardened, ground to a drawing with its cone ISO 20')  # fmt: skip
+                  'buy', 'C45', item='spindle shaft', cut=[r(11.05, -1, 34), r(8.25, 33.9, 60), r(4.0, 59.9, 65)], note='turns. Hardened. Its cone 7:24 is drawn as a round hole. Grind it until a bought holder ISO 20 stands with its flange 2.2 mm below the nose')  # fmt: skip
     for i, z in enumerate((5.5, 20, 45)):
         b = c.buy('Spindle bearing', g, r(31, z, z + 14, 17.5), 'bearing 7007 hybrid')
         c.hold(b, body, 'pressed in')
@@ -781,18 +791,11 @@ def magazine(c):
         w = 2 * math.pi * i / POCKETS
         px, py = x + RING * math.cos(w), y + RING * math.sin(w)
         ex, ey = math.cos(w), math.sin(w)
-        f = c.buy(
-            'Tool clip',
-            'Disc',
-            rod('z', px, py, 20, 475, 485, 15),
-            'tool clip ISO 20',
-            cut=('rod', px, py, 480, px + 21 * ex, py + 21 * ey, 480, 12, 0),
-            note='open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc',
-        )
+        f = c.buy('Tool clip', 'Disc', clip.in_cell(px, py, w, 480), 'tool clip ISO 20', note='our own, drawn in clip/. It opens to the outside')  # fmt: skip
         c.names[d]['cut'].append(rod('z', px, py, 20.05, 473, 487))
         # The two screws lean against the axes of the disc, so they are drawn as a part. A key comes from outside through the open fork
         ends = lambda t, b: (x + t * ex - b * ey, y + t * ey + b * ex, 480)  # noqa: B023, E731
-        shapes, u = [], RING - 16.6  # low heads, sunk in the plastic, so that the tool passes them
+        shapes, u = [], RING - clip.V['head_seat']  # low heads, sunk in the plastic, so that the tool passes them
         for b in (-5, 5):
             shapes += [('rod', *ends(u - 16, b), *ends(u, b), 1.5, 0), ('rod', *ends(u, b), *ends(u + 1.6, b), 2.85, 0)]
             c.names[d]['cut'].append(('rod', *ends(u - 17, b), *ends(RING - 18, b), 1.5, 0))
@@ -800,8 +803,9 @@ def magazine(c):
             c.names[f]['cut'].append(('rod', *ends(u - 0.05, b), *ends(RING, b), 2.9, 0))
         q = c.buy('Clip screws', 'Disc', shapes, 'screw M3x16', kg=0.002, note='2 pieces, button head ISO 7380')
         c.names[q]['pieces'] = 2
+        c.hold(f, d, 'in its round pocket, two button heads clamp it there')
+        c.hold(q, f, 'their heads clamp it')
         c.hold(q, d, 'thread M3, a drop of thread lock of low strength')
-        c.hold(f, q, 'clamped by its two heads')
     c.axis(
         'Disc', 'Disc', 'base', 'turn', (0, 0, 1), (x, y, 0), 0, 360, 0, 'M42', 36.0, 'tool disc', speed=180, accel=360
     )

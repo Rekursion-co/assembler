@@ -197,7 +197,7 @@ def bed(c):
         p = c.buy('Y end bearing', g, rod('y', s, 170, 17.5, 3966, 3977, 7.5), 'bearing 6202')
         c.hold(p, e, 'slides in its bore when the screw gets warm')
         c.hold(w, p, 'between its shoulder and a ring')
-        p = c.buy('Y end ring', g, rod('y', s, 170, 10.5, 3977, 3978, 7.1), 'retaining ring 15 for a shaft')
+        p = c.buy('Y end ring', g, rod('y', s, 170, 10.5, 3977, 3978, 7.5), 'retaining ring 15 for a shaft')
         c.hold(p, w, 'snaps into its groove')
         for y0, y1, y2 in ((976, 986, 989), (4056, 4046, 4041.5)):
             p = c.add('End stop', g, box(r - out * 25, r - out * 45, y0, y1, 206, 268), 'bar', ST)

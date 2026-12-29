@@ -11,7 +11,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 10,1,Head body,1,make,25,32,58.8,+z,26,1.2,no,bore,,,,,
 11,1,Head body,1,make,25,32,57.5,+z,27.2,1.3,no,bore,,,,,groove for Bore ring
 12,1,Head body,1,make,50,81,52,+z,8,8,no,bore,,,N7,,Stop pin
-13,2,Head shaft,2,make,17.5,17.5,50,+z,8.5,24,no,bore,M10,24,,,Pull stud
+13,2,Head shaft,2,make,17.5,17.5,50,+z,6.8,24,no,bore,M8,24,,,Pull stud
 14,5,Inner spacer,3,make,10,10,0,+z,17,15.5,yes,bore,,,H7,,Head shaft
 15,6,Outer spacer,4,make,13,13,0,+z,23,15.5,yes,bore,,,,,"free for Inner spacer, 3 play"
 16,9,Front quill,5,make,12.5,0,12.5,+y,16,3.4,no,bore,,,,,Collet

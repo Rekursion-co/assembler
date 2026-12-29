@@ -1,0 +1,37 @@
+name,value,unit,source
+arm,2.6,mm,thickness of an arm. src/clip.py --search shows what other sizes give
+gap,11.5,mm,"half of the opening between the two lips. The neck of the holder is 12.0, so each lip gives way by 0.5"
+bore,12.1,mm,"radius of the rib round the neck: 0.1 of play, so the clip rests without stress"
+free,15.3,mm,"radius that the flange needs above and below the rib, and half of the way between the arms"
+rib,3.0,mm,height of the rib in the groove of the holder
+high,10,mm,"height of the clip, the disc is 12 thick"
+root,-12.3,mm,"where an arm begins, from the axis of the holder. Plus is outwards"
+lip_from,1.5,mm,where the lip begins on its arm
+tip,6.5,mm,end of the arm
+back,-14.4,mm,"back of the shoulders, 0.4 clear of the edge of the disc"
+seat_r,20,mm,"the back is round and stands in a pocket of 20.05 in the edge of the disc, src/cell.py"
+seat_to,-8.0,mm,"the inner end of the back rib, its outer end is at -5"
+head_seat,17.0,mm,"from the axis of the holder to the seats of the two screw heads. The heads of 1.6 mm stay 0.4 behind the flange"
+neck_r,12.0,mm,"groove of the flange, read from the maker's drawing of a holder ISO 20 ER16 (Damen 3066). Measure the holder that was bought before the first clip is cut"
+land_r,15.0,mm,"flange above and below the groove, the same drawing"
+groove_top,8.24,mm,"from the nose of the spindle down to the upper edge of the groove, the same drawing with a gauge length of 52 mm"
+groove_low,12.24,mm,"down to its lower edge, the same drawing"
+play,0.05,mm,"each of arm, opening and neck may be off by so much (tolerance on the sheet and in the holder)"
+E_low,2400,N/mm2,"POM-C at 40 °C (assumption). Not the grade that leads off static charge: its data sheet gives half the stiffness"
+E_mid,2800,N/mm2,"data sheet of TECAFORM AH at 23 °C, tensile test ISO 527"
+E_high,3000,N/mm2,"POM-C in the cold, stiffest maker (assumption)"
+notch,1.2,x,"peak of the stress in the corner of radius 1.5 at the root of an arm of 2.6 (assumption from the usual curves for a shoulder)"
+stress_limit,30,N/mm2,"for an arm that bends 100,000 times. The busiest clip, the one of the probe, bends 814 times for one line (407 pallets, out and in). No maker's curve was found: assumption, a bit under half of the yield stress of 67 N/mm2 in the data sheet"
+yield_stress,67,N/mm2,"data sheet of TECAFORM AH at 23 °C. Above that an arm stays bent"
+hang,0.65,mm,"the most that a holder stands beside its clip when disc or axis X hangs and the unit stops: simulated, 12 cases for each mill, design/Control/simcell.py. The limits are 0.2 degrees and 0.5 mm"
+rub_low,0.1,x,steel with a film of oil on POM (assumption)
+rub_high,0.3,x,"dry steel on POM (assumption, data sheets give 0.2 to 0.3)"
+holder_kg,0.35,kg,"holder with nut and cutter, as in LongMill/inputs/guard.csv: an assumption, weigh the heaviest"
+stop_ms2,2.0,m/s2,"hardest stop of the bridge of the long mill, which carries the disc there. Its two motors can brake with 1.3 at twice their lasting torque, the rest is rubbing"
+wanted,2.0,x,"in the worst case the clip still holds so many times the hardest pull"
+disc_nm,0.21,Nm,"lasting torque of the motor M42, Motors/inputs/motor_parts.csv"
+x_nm,0.3,Nm,"lasting torque of the motor M57 of the axis X, the same table"
+peak,2.0,x,what a driver gives for a moment over the lasting torque (assumption)
+gear_nm,3.3,Nm,"bending that the shaft of the gearbox of the disc carries: 300 N across in the middle of its 22 mm, read in a list for a like gearbox of another maker (assumption for ours)"
+knock_N,60,N,"push down on the holder when the drawbar lets go (assumption: a cone 7:24 comes out by itself)"
+used_mill_h,0.6,h,"for one clip on the used mill: three clampings, about 12 minutes of cutting (assumption). The first one takes 3 h more for program and trial"

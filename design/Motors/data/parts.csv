@@ -152,7 +152,7 @@ no,name,group,make,material,size,kg,usd,note
 151,Corner wall,base,sheet,S275,62x14x427,0.3245,,"matt black paint with soot inside, closes the light of the laser in. Black silicone in each corner and along the lower edge"
 152,Press side wall,base,sheet,S275,13.5x79x427,0.4604,,"matt black paint with soot inside, closes the light of the laser in. Black silicone in each corner and along the lower edge"
 153,Door frame,base,sheet,S275,268x13.5x427,0.6257,,"matt black paint with soot inside, closes the light of the laser in. Black silicone in each corner and along the lower edge"
-154,Roof,base,sheet,S275,372.5x564x49.5,1.7024,,"matt black paint with soot inside. Its folded edges reach 11 mm over the walls. It goes on before corner wall and door frame and comes off after them, with the deck on a bench. A switch in the safety circuit knows whether it is there"
+154,Roof,base,sheet,S275,372.5x564x49.5,1.7016,,"matt black paint with soot inside. Its folded edges reach 11 mm over the walls. It goes on before corner wall and door frame and comes off after them, with the deck on a bench. A switch in the safety circuit knows whether it is there"
 155,Rivets,base,buy,blind rivet 3.2x6,6.4x7x391.4,0.004,0.15,5 pieces
 156,Rivets 2,base,buy,blind rivet 3.2x6,6.4x7x391.4,0.004,0.15,5 pieces
 157,Rivets 3,base,buy,blind rivet 3.2x6,6.4x7x356.4,0.004,0.15,5 pieces
@@ -645,6 +645,6 @@ no,name,group,make,material,size,kg,usd,note
 644,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
 645,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
 646,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge
-647,Smoke duct,base,sheet,EN AW-5754,100x99x808,0.6092,,"flat duct behind the shelf, 27 cm2. Rubber plugs close the three holes of 10 mm for the key"
+647,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
 648,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
 649,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box

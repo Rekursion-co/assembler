@@ -218,7 +218,7 @@ no,name,group,make,material,size,kg,usd,note
 217,Hose,base,buy,hose 28 mm,824x244x28,0.3,63.03,
 218,Hose clip,base,print,PETG,10x47x32,0.0076,,
 219,Hose clip 2,base,print,PETG,10x47x32,0.0076,,
-220,Nozzle,base,print,PETG,42x90x60,0.0884,,"beside the cutter, a second branch goes to the brush"
+220,Nozzle,base,print,PETG,42x90x60,0.0877,,"beside the cutter, a second branch goes to the brush"
 221,Brush nozzle,base,print,PETG,47x234x76,0.2431,,
 222,Air pump,base,buy,air pump head,75x80x50,0.4,18,
 223,Air pump motor,base,buy,M36P,27x36x36,0.16,25.7,

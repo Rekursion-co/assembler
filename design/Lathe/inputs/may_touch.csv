@@ -16,8 +16,8 @@ slim holder,Collet nut,0.3,,the holder is clamped in the collet
 bar,Collet nut,0.3,,the bar is clamped in the collet
 beam,Collet nut,0.3,,the beam is clamped in the collet
 beam,base plate,0.3,,four clamps
-large wheel,bar,1.1,thread|seat,the wheel cuts
-Diamond,large wheel,2.3,over the diamond,the diamond cuts the wheel
+large wheel,bar,1.1,thread|seat,"the wheel cuts: 1.0 deep at the seats, 0.8 in the thread"
+Diamond,large wheel,2.3,over the diamond,"the wheel touches the diamond in the middle of its end. It is drawn as a flat pin of 6 mm and has a point there, so only the rim of the pin stands in the wheel"
 large wheel,Wheel shaft,0.3,,on its cone
 small wheel,Wheel shaft,0.3,,on its cone
 Rest fork,bar,0.3,,the pads touch

@@ -47,4 +47,4 @@ no,pages,part_a,part_b,seam,throat_mm,wall_mm,length_mm,where,filler,holds_kN,tu
 46,95 and 93,Puller arm south,Puller post south,fillet,4,10,64,all round the end of the post,5356,6.5,9,clamp a straight bar between the two tabs for the beam while they are tacked,,,the faces for the beam 30 mm apart in x and level within 0.5
 47,96 and 97,Puller post north,Puller foot north,fillet,3,10,84,all round where the two meet,5356,6.4,9,before the foot comes to the frame,,,post upright within 1 mm
 48,97 and 10,Puller foot north,Bed tube east north,fillet,3,20,84,all round the end of the foot,5356,6.4,9,four tacks first,,,its upper face level within 0.5 mm over its length
-49,120 and 93,Shutter bracket,Puller post south,fillet,3,5.5,43,three sides that a torch reaches,5356,3.3,10,"last of all, after the seats have been milled",,,bore square to the seats of the rails within 0.5 degrees
+49,121 and 93,Shutter bracket,Puller post south,fillet,3,5.5,43,three sides that a torch reaches,5356,3.3,10,"last of all, after the seats have been milled",,,bore square to the seats of the rails within 0.5 degrees

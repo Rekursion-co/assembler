@@ -63,7 +63,7 @@ MI061,65,Arm,1,S275JR,flat,25,26,152,"sawn to size, 0/+0.5, finished size 24 x 2
 MI062,66,Setter post,1,EN AW-6082-T6,flat,20,44,142,"sawn to size, 0/+0.5, finished size 18 x 44 x 142",0.09099,0.3374,used mill of the workshop,mill cell,
 MI063,67,Disc arm,1,EN AW-6082-T6,plate,70,115,408,"sawn to size, 0/+0.5, finished size 61 x 115 x 408",1.065,8.868,used mill of the workshop,mill cell,
 MI064,68,Disc hub,1,EN AW-6082-T6,round,35,,114,"sawn, 2 mm longer to turn",0.2552,0.2961,bench lathe of the workshop,bench lathe of the workshop,
-MI065,69,Tool disc,1,EN AW-6082-T6,plate,12,248,248,"sawn to size, 0/+0.5, then milled round",1.494,1.993,used mill of the workshop,used mill of the workshop,
+MI065,69,Tool disc,1,EN AW-6082-T6,plate,12,248,248,"sawn to size, 0/+0.5, then milled round",1.493,1.993,used mill of the workshop,used mill of the workshop,
 MI066,71,Store post,1,S275JR,tube 50 x 50 x 4,4,50,692,"sawn 2 mm longer, both ends milled",3.981,3.998,"metal dealer cuts it to length, then used mill of the workshop, welder of the workshop","metal dealer cuts it to length, then used mill of the workshop, welder of the workshop",Post foot: welded; Lift bracket rib: welded
 MI067,72,Post spacer + Post spacer 2,2,S275JR,sheet,12,46,110,cut to size,0.4722,0.9533,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 MI068,73,Post foot,1,S275JR,plate,10,66,90,"sawn to size, 0/+0.5",0.4563,0.4663,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Store post: welded

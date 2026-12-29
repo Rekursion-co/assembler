@@ -5,5 +5,5 @@ Cable lift nut,Cable lift screw,0.3,,runs in the thread
 Cable lift catch nut,Cable lift screw,0.3,,runs in the thread
 Gear lift nut,Gear lift screw,0.3,,runs in the thread
 Gear lift catch nut,Gear lift screw,0.3,,runs in the thread
-Axis lift door lock key,Axis lift door lock,3.8,door,"the blade of the radius actuator swings on its base when the door turns, here it is drawn stiff"
+Axis lift door lock key,Axis lift door lock,2.4,door,"the key swings on its base while the door turns on 347 mm, and it is drawn stiff. The maker allows 150 mm and more"
 tray,axis cell car of the factory,16.5,goes up|comes down,"this car of the axis cell is drawn at the end of its way, 862 mm out of the cell, to check it against the roof and the mouth. While the lift moves it stands in the cell"

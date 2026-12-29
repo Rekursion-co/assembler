@@ -15,13 +15,13 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 2,Head shaft,add,rod,0,0,-6.5,0,0,-4,9.3,0
 2,Head shaft,add,rod,0,0,-32,0,0,-6.5,8.5,0
 2,Head shaft,add,rod,0,0,-42,0,0,-32,4,0
-2,Head shaft,cut,rod,0,0,8,0,0,33,4.25,0
+2,Head shaft,cut,rod,0,0,8,0,0,33,3.4,0
 3,Shaft bearing,add,rod,0,0,-11.5,0,0,-6.5,13,8.5
 4,Shaft bearing 2,add,rod,0,0,-32,0,0,-27,13,8.5
 5,Inner spacer,add,rod,0,0,-27,0,0,-11.5,10,8.5
 6,Outer spacer,add,rod,0,0,-27,0,0,-11.5,13,11.5
 7,Bore ring,add,rod,0,0,-6.5,0,0,-5.3,13.6,11
-8,Pull stud,add,rod,0,0,12,0,0,32,4.2,0
+8,Pull stud,add,rod,0,0,12,0,0,32,3.35,0
 8,Pull stud,add,rod,0,0,32,0,0,45,5.5,0
 9,Front quill,add,rod,0,-27,-48,0,-19.5,-48,8.5,0
 9,Front quill,add,rod,0,-31,-48,0,-27,-48,12.5,0

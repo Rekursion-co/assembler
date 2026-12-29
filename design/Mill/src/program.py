@@ -8,7 +8,7 @@ the largest blanks at each height and put back, the pallet back into the store, 
 import math
 import sys
 
-from cell import CHANGE, DISC, HOME, NOSE, PALLET, PICK, PITCH, POCKETS, RING, SETTER, STORE, SWAP, TAKE, TOP, XP, XS, YS, YT  # fmt: skip
+from cell import CHANGE, DISC, HOME, LEAVE, NOSE, PALLET, PICK, PITCH, POCKETS, RING, SETTER, STORE, SWAP, TAKE, TOP, XP, XS, YS, YT, follow  # fmt: skip
 from kit import table, write
 
 ZUP = 537.0  # nose at the top
@@ -86,10 +86,12 @@ class Program:
         self.do('arm back', s, {'Arm': 0, 'Pallet': 0})
 
     def tool(self, i, name, back=False):
-        """Pocket i comes to the spindle at the side of the beam. The spindle goes down over it, and leaves sideways."""
+        """Pocket i comes to the spindle at the side of the beam. The spindle goes down over it, and leaves sideways.
+        The disc turns with it, so that the holder goes straight out between the arms of its clip."""
         s = 'change'
         out = TAKE + 80
         turn = {'Disc': (PICK - 360.0 * i / POCKETS) % 360}
+        leave = [self.x(TAKE + d) | {'Disc': (follow(d) - 360.0 * i / POCKETS) % 360} for d in LEAVE]
         place = f'{TAKE:.3f} {YS:g} {CHANGE:g}'
         if not back:
             self.do('table away, spindle to the disc', s, self.z(ZUP) | self.y(SWAP) | turn | self.x(TAKE))
@@ -97,13 +99,17 @@ class Program:
             self.do('spindle clamps', s, piece=f'tool {name}', act='gone')
             self.do('spindle clamps', s, piece=f'tool in the spindle {name}', act='make', by=place)
             self.do('spindle clamps', s, piece=f'tool in the spindle {name}', act='put', by='Z')
-            self.do('out of the clip', s, self.x(out))
+            for to in leave:
+                self.do('out of the clip', s, to)
+            self.do('away from the disc', s, self.x(out))
             self.do('up', s, self.z(ZUP))
         else:
             self.do('table away, spindle up', s, self.z(ZUP) | self.y(SWAP))
-            self.do('beside the disc', s, self.x(out) | turn)
+            self.do('beside the disc', s, leave[-1] | self.x(out))
             self.do('down', s, self.z(CHANGE))
-            self.do('into the clip', s, self.x(TAKE))
+            self.do('to the clip', s, leave[-1])
+            self.do('into the clip', s, leave[0])
+            self.do('into the clip', s, self.x(TAKE) | turn)
             self.do('spindle lets go', s, piece=f'tool in the spindle {name}', act='gone')
             self.do('spindle lets go', s, piece=f'tool {name}', act='make', by=place)
             self.do('spindle lets go', s, piece=f'tool {name}', act='put', by='Disc')

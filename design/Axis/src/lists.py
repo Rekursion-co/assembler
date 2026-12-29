@@ -1,7 +1,8 @@
 """Makes nests and moves for the axes of a line from their model, and the lists of the axis cell for its control program.
 
 python design/Axis/src/lists.py            writes data/trays.csv (every tray of a line and for which axes it is) and data/axes_on_trays.csv (what the cell does for each axis, and why not)
-python design/Axis/src/lists.py --play     plays every tray in both places of the table beside a full tray, looks for bodies that meet, and signs the trays that are free of it
+python design/Axis/src/lists.py --play     plays every tray in both places of the table beside a full tray, looks for bodies that meet, and signs the trays that are free of it.
+                                          Only new and changed ones. With --again all, and then it also says which line of may_touch.csv no tray needs
 python design/Axis/src/lists.py --check    says whether the files are old and whether a tray or the shapes of the cell were changed after it was played
 python design/Axis/src/lists.py --test     plants faults, and makes and plays trays for ten axes that nobody chose
 python design/Axis/src/lists.py --stl DIR  writes the nests of all trays as STL for the printer, never into the repository
@@ -203,7 +204,7 @@ def drive(r):
         return f'a screw of {long:.0f} mm is too short: its nut holder and both ends do not find room'
     if (apart + 20 + b) / 2 + 3 > cell.OPEN:
         return 'its motor plate is wider than the jaws open'
-    return f'screw drive {long:.0f} mm, block {2 * b:g}, motor {apart:g} aside', 'screw_drive', dict(long=long, b=b, apart=round(apart, 2), socket=True)  # fmt: skip
+    return f'screw drive {long:.0f} mm, block {2 * b:g}, motor {apart:g} aside', 'screw_drive', dict(long=long, b=b, apart=round(apart, 2))  # fmt: skip
 
 
 def unit(r):
@@ -261,7 +262,7 @@ def wanted(line=None):
 
 SHOWN = {  # the six trays of program.py. The first one is played with every place
     'rail 472 mm': ('rail_unit', {}),
-    'screw drive 368 mm': ('screw_drive', dict(socket=True)),
+    'screw drive 368 mm': ('screw_drive', {}),
     'linear unit 300 mm': ('bought_unit', {}),
     'rack 459 mm': ('rack_unit', dict(xr=RACK)),
     'own unit 370 mm': ('own_unit', {}),
@@ -392,13 +393,13 @@ def bare():
 
 
 def played(job):
-    """Plays one tray in one place: (name, place, what meets, moves beyond an end, positions)."""
-    import cellclash
+    """Plays one tray in one place: (name, place, what meets, moves beyond an end, positions, how deep the bodies stand in each other that may touch)."""
+    import celltouch
 
     name, template, values, place = job
     p = fetch(place) if template == 'tray' else make(name, template, values, place)
-    q = cellclash.Play(bare(), p.name, False, moves(p), [{k: str(v) for k, v in r.items()} for r in p.sizes])  # fmt: skip
-    return name, place, [f'{k} ({v})' for k, v in q.hits.items()], sorted(q.beyond), q.poses
+    q = celltouch.Play(bare(), p.name, False, moves(p), [{k: str(v) for k, v in r.items()} for r in p.sizes])  # fmt: skip
+    return name, place, [f'{k} ({v})' for k, v in q.hits.items()], sorted(q.beyond), q.poses, q.rules.seen
 
 
 def all_trays():
@@ -456,14 +457,17 @@ def files(signs):
     )
 
 
-def play():
-    signs, bad, poses = known(), [], 0
+def play(again=False):
+    import celltouch
+
+    signs, bad, poses, rules = {} if again else known(), [], 0, celltouch.Rules('Axis')
     _, L, _ = files(signs)
     todo = [(r['name'], r['template'], json.loads(r['values']), i) for r in L if r['places'] != '1 and 2' for i in ((1, 2) if r['template'] != 'tray' else (int(r['name'][-1]),))]  # fmt: skip
     good = collections.Counter()
     with ProcessPoolExecutor(3) as pool:
-        for name, place, hits, beyond, n in pool.map(played, todo):
+        for name, place, hits, beyond, n, seen in pool.map(played, todo):
             poses += n
+            rules.add(seen)
             bad += [f'{name}, place {place}: {t}' for t in hits + beyond]
             good[name] += not hits + beyond
             if hits + beyond:
@@ -472,6 +476,11 @@ def play():
         if good[r['name']] == (1 if r['template'] == 'tray' else 2):
             signs[r['name'], r['sign']] = '1 and 2'
     save(files(signs)[0])
+    if all(r['places'] != '1 and 2' for r in L):  # only all trays together say what no tray needs
+        celltouch.standing(bare(), rules)
+        rules.table()
+        bad += rules.idle()
+        print(*rules.idle(), sep='\n')
     print(
         f'lists.py: {len(todo)} programs played, {poses} positions, {len(bad)} bodies that meet or moves beyond an end'
     )
@@ -531,14 +540,14 @@ def stranger(dice):
 
 def test():
     """Faults in made trays: each has to be found. Then ten axes that nobody chose."""
-    import cellclash
+    import celltouch
 
     A, _ = all_trays()
     c = bare()
 
     def found(p):
         try:
-            q = cellclash.Play(c, p.name, False, moves(p), [{k: str(v) for k, v in r.items()} for r in p.sizes])
+            q = celltouch.Play(c, p.name, False, moves(p), [{k: str(v) for k, v in r.items()} for r in p.sizes])
         except (KeyError, StopIteration) as e:
             return [str(e)]
         return width(p) + list(q.hits) + sorted(q.beyond)
@@ -571,6 +580,8 @@ def test():
         ('the gripper over the tray beside', lambda: change(tray('screw drive 368 mm'), lambda p: shift(p, 'over the bearing pair', 'X', -60))),
         ('a nest over the edge of the tray', lambda: change(tray('rack 459 mm'), lambda p: grow(p, 'screw plate', 4, 40))),
         ('a tray in the second place that forgets the way of the table', lambda: change(tray('own unit 370 mm', 2), lambda p: shift(p, 'over the next screw', 'X', 310))),
+        ('the socket is pushed 4 mm further, and the end of the shaft meets its bottom', lambda: change(tray('screw drive 368 mm'), lambda p: shift(p, 'follows the nut', 'Y', 4))),
+        ('the lying driver goes 5 mm too far into the head of a screw', lambda: change(tray('screw drive 368 mm'), lambda p: shift(p, 'bit into the screw', 'Y', 5))),
         ('a table that goes too far', lambda: change(tray('rail 472 mm', 2), lambda p: shift(p, 'over the next screw', 'X', -40))),
         ('the hook comes before the shutter is open', lambda: change(fetch(1), lambda p: p.rows.remove(row(p, 'shutter opens')))),
         ('a rail with a carriage that is wider than its nest', lambda: tray('rail 472 mm', wide=30.0)),
@@ -599,7 +610,7 @@ def test():
         n += 1
         made += [(name, t, v, place) for name, (t, v, _) in T.items() for place in (1, 2)]
     with ProcessPoolExecutor(3) as pool:
-        bad += [f'{name}, place {place}: {t}' for name, place, hits, beyond, _ in pool.map(played, made) for t in hits + beyond]  # fmt: skip
+        bad += [f'{name}, place {place}: {t}' for name, place, hits, beyond, *_ in pool.map(played, made) for t in hits + beyond]  # fmt: skip
     for name, t, v, _ in made[::2]:
         bad += width(make(name, t, v))
     print(*(miss + bad), sep='\n')
@@ -611,7 +622,7 @@ def main():
     if '--test' in sys.argv:
         return test()
     if '--play' in sys.argv:
-        return play()
+        return play('--again' in sys.argv)
     if '--stl' in sys.argv:
         return stl(sys.argv[sys.argv.index('--stl') + 1])
     F, L, out = files(known())

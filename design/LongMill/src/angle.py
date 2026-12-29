@@ -100,7 +100,7 @@ def build():
     ]
     body = c.add('Head body', g, add, 'mill', AL, cut=cut, note='the waist of 44 mm hangs in the rack')
     shaft = c.add('Head shaft', g, [rod('z', 0, 0, 10, -1, 32), rod('z', 0, 0, 17.5, -4, -1), rod('z', 0, 0, 9.3, top, -4), rod('z', 0, 0, 8.5, seat, top), rod('z', 0, 0, 4, AXIS + 6, seat)], 'turn', ST,
-                  cut=[rod('z', 0, 0, 4.25, 8, 33)], note='cone ISO 20 for the spindle, drawn as a round bar. Cone and seat of the bearings ground in one clamping')  # fmt: skip
+                  cut=[rod('z', 0, 0, 3.4, 8, 33)], note='cone 7:24 ISO 20 for the spindle, drawn as a round bar, its flange 1.0 clear of the nose. Cone and seat of the bearings ground in one clamping')  # fmt: skip
     b = [
         c.buy('Shaft bearing', g, rod('z', 0, 0, 13, z, z + BEARING, 8.5), 'bearing 71803')
         for z in (top - BEARING, seat)
@@ -114,8 +114,8 @@ def build():
     c.hold(shaft, b[0], 'without play on its seat Ø17 h6, against its shoulder')
     q = c.buy('Bore ring', g, rod('z', 0, 0, 13.6, top, top + RING, 11), 'retaining ring 26 for a bore')
     c.hold(q, body, 'snaps into its groove')
-    s = c.buy('Pull stud', g, [rod('z', 0, 0, 4.2, 12, 32), rod('z', 0, 0, 5.5, 32, 45)], 'pull stud ISO 20')
-    c.hold(s, shaft, 'its thread M10, 25 Nm, thread lock of low strength')
+    s = c.buy('Pull stud', g, [rod('z', 0, 0, 3.35, 12, 32), rod('z', 0, 0, 5.5, 32, 45)], 'pull stud ISO 20')
+    c.hold(s, shaft, 'its thread M8, 15 Nm, thread lock of low strength')
     front, back = quill(c, 'Front quill', -1, body), quill(c, 'Back quill', 1, body)
     c.hold(front, back, GLUE + ', pushed together until the bearings have no play')
     w = wheel(c, 'Upper wheel', 'z', 0, 0, 1, SHORT)

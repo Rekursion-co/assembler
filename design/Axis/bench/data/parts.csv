@@ -17,6 +17,6 @@ no,name,group,make,material,size,kg,usd,note
 16,Motor lever rest,base,mill,POM-C,70x50x5,0.0247,,lies loose on the tray
 17,Card pen,base,turn,C45,8x8x23.5,0.006,,"a piece of a hexagon bar 6.35, turned to Ø8 below. Drawn round"
 18,Card pen tip,base,buy,spring plunger M4 with pin,3.3x3.3x16.5,0.001,3,
-19,Lock nut socket,base,turn,C45,20x20x28,0.059,,"its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round"
-20,Lock nut socket key,base,buy,set screw M5x10,4.2x4.2x10,0.001,0.1,its hexagon of 2.5 takes the bit
+19,Lock nut socket,base,turn,C45,20x20x28,0.0534,,"its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round. Behind it 12 mm of the shaft have to go in"
+20,Lock nut socket key,base,buy,set screw M5x6,4.2x4.2x6,0.001,0.1,its hexagon of 2.5 takes the bit
 21,Collar gauge,base,turn,POM-C,20x20x11,0.0042,,"the bit stands on its point on a flat plate, the collar on the gauge"

@@ -34,5 +34,6 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 33,15,Motor lever sleeve,13,make,4,0,4,+y,5,8,yes,bore,,,,,
 34,17,Card pen,15,make,4,4,0,+z,3.3,18.5,no,bore,M4,18.5,,,Card pen tip
 35,19,Lock nut socket,17,make,10,10,0,+z,15.1,6,no,bore,,,,,
-36,19,Lock nut socket,17,make,10,10,13,+z,4.2,15,no,bore,M5,15,,,Lock nut socket key
-37,21,Collar gauge,19,make,10,10,0,+z,7.2,11,yes,bore,,,,,
+36,19,Lock nut socket,17,make,10,10,6,+z,8.5,12.7,no,bore,,,,,
+37,19,Lock nut socket,17,make,10,10,18.7,+z,4.2,9.3,no,bore,M5,9.3,,,Lock nut socket key
+38,21,Collar gauge,19,make,10,10,0,+z,7.2,11,yes,bore,,,,,

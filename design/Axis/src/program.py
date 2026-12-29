@@ -300,13 +300,13 @@ def rail_unit(name='rail 472 mm', long=472.0, y0=200.0, wide=9.0, high=6.5, step
     return p
 
 
-def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0, socket=False):
+def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0):
     """Drive with a ball screw 8 x 5. Its motor stands beside it. Everything is pushed in one direction, away from the lift side.
     b: half of its block. apart: between screw and motor.
-    socket: the lying driver keeps its bit for screws. The lock nut waits in a socket with a hexagon hole, which the bit takes up like a screw and brings back.
+    The lying driver keeps its bit for screws. The lock nut waits in a socket with a hexagon hole, which the bit takes up like a screw and brings back.
     """
     p, h, xs, xm = start(name), 'drive', 35.0, 35.0 - apart
-    s, m, z, f = XL + xs, XL + xm, SHAFT, 310.0 + 16 * socket  # f: face of the block
+    s, m, z, f = XL + xs, XL + xm, SHAFT, 326.0  # f: face of the block
     end = f - 22 + long  # of the screw
     p.lay('nest', [box(s - b, s + b, f, f + 20, P, z - b), box(m - 20, m + 20, f + 6, f + 120, P, z - 20), box(s - b, s + b, f + 30, end - 26, P, z - b), box(s - 8, s + 8, end - 24, end - 14, P, z - 5),
                    box(s - 6, s + 6, 170, 182, P, z - 11), box(XL + 0, XL + 25, 134, 142, P, z - 20), box(XL + 0, XL + 25, 114, 126, P, z - 10.6), box(XL + 0, XL + 25, 84, 108, P, z - 20)], 0.5)  # fmt: skip
@@ -319,21 +319,15 @@ def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0, socke
     p.lay('motor plate', plate(x0, x1, 134, 142, z - 20, z + 20, [(m, z, 11), (s, z, 9.2)]), 0.05)
     p.lay('pulleys with belt', [box(m - 10.5, m - 2.6, 114, 126, z - 10.5, z + 10.5), box(m + 2.6, s - 4.1, 114, 126, z - 10.5, z + 10.5), box(s + 4.1, s + 10.5, 114, 126, z - 10.5, z + 10.5)], 0.06)  # fmt: skip
     p.lay('cover', [box(x0, x1, 82, 84, z - 20, z + 20), box(x0, x0 + 2, 84, 110, z - 20, z + 20), box(x1 - 2, x1, 84, 110, z - 20, z + 20), box(x0 + 2, x1 - 2, 84, 110, z + 18, z + 20)], 0.02)  # fmt: skip
-    comb = (-125.0, 262.0)
-    y0 = 256.0 + 26 * socket  # here the lock nut waits. A socket is longer, and the carriage has to get before it
-    p.lay('screw comb', [box(XL - 135, XL - 60, 262, 280, P, 2481)], 0.1)
+    comb = (-129.0, 262.0)
+    y0 = 282.0  # here the lock nut waits, so far back that the carriage gets before its socket
+    p.lay('screw comb', [box(XL - 139, XL - 64, 262, 280, P, 2481)], 0.1)
     p.lay('lock nut', [rod('y', XL - 52, z, 6.5, y0, y0 + 6)], 0.01)
     p.lay('stand of the lock nut', [box(XL - 58, XL - 46, y0 + 6.2, y0 + 24, P, 2481)], 0.02)
-    if socket:
-        a = XL - 52
-        p.lay(
-            'socket',
-            [
-                rod('y', a, z, 10, y0 - 22, y0 - 0.1),
-                *plate(a - 10, a + 10, y0 - 0.1, y0 + 6, z - 10, z + 10, [(a, z, 7.6)]),
-            ],
-            0.02,
-        )
+    # the socket as bench.py draws it, its length counted from the bit: a hole that leads the bit, the hexagon of the set screw, room for the end of the shaft, the nut
+    a = XL - 52
+    ring = lambda y1, y2, r: plate(a - 10, a + 10, y0 + y1, y0 + y2, z - 10, z + 10, [(a, z, r)])  # noqa: E731
+    p.lay('socket', [*ring(-22, -18.8, 2.1), *ring(-18.8, -15.8, 1.3), rod('y', a, z, 10, y0 - 15.8, y0 - 12.7), *ring(-12.7, 0, 4.25), *ring(0, 6, 7.6)], 0.02)  # fmt: skip
     # bearing pair: onto the shaft, then the closed jaws push it into the block
     p.take('bearing pair', xs, 176, 7.7, h)
     p.up('Gripper', h)
@@ -350,13 +344,12 @@ def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0, socke
     p.up('Gripper', h)
     # lock nut
     p.bit('Upright', h)
-    n = 16.0 if socket else 0.0  # so far the nut sits before the point of the bit
-    p.go('before the lock nut', h, 'Side', -52, y0 - BIT - 12 - n - 6 * socket)
+    n = 16.0  # so far the nut sits before the point of the bit
+    p.go('before the lock nut', h, 'Side', -52, y0 - BIT - 18 - n)
     p.down('down', h, 'Side', z)
-    p.along('bit into the socket' if socket else 'socket over the nut', h, 'Side', y0 - BIT - n)
+    p.along('bit into the socket', h, 'Side', y0 - BIT - n)
     p.do('nut sticks to the magnet', h, piece='lock nut', act='put', by='Side')
-    if socket:
-        p.do('socket sticks to the magnet', h, piece='socket', act='put', by='Side')
+    p.do('socket sticks to the magnet', h, piece='socket', act='put', by='Side')
     p.along('back', h, 'Side', y0 - BIT - 14 - n)
     p.up('Side', h)
     p.go('before the shaft', h, 'Side', xs, f - 50 - BIT + n / 4 - n)
@@ -367,13 +360,12 @@ def screw_drive(name='screw drive 368 mm', long=368.0, b=20.0, apart=45.0, socke
     p.do('nut is tight', h, piece='lock nut', act='gone')
     p.along('back', h, 'Side', f - 50 - BIT + n / 4 - n)
     p.up('Side', h)
-    if socket:
-        p.go('before the stand of the socket', h, 'Side', -52, y0 - BIT - 14 - n)
-        p.down('down', h, 'Side', z)
-        p.along('socket back into its stand', h, 'Side', y0 - BIT - n)
-        p.do('leaves the socket', h, piece='socket', act='put', by='X')
-        p.along('back', h, 'Side', y0 - BIT - 12 - n - 6)
-        p.up('Side', h)
+    p.go('before the stand of the socket', h, 'Side', -52, y0 - BIT - 14 - n)
+    p.down('down', h, 'Side', z)
+    p.along('socket back into its stand', h, 'Side', y0 - BIT - n)
+    p.do('leaves the socket', h, piece='socket', act='put', by='X')
+    p.along('back', h, 'Side', y0 - BIT - 18 - n)
+    p.up('Side', h)
     # motor plate, eight screws
     p.take('motor plate', mid, 138, half, h, wide=3)
     p.up('Gripper', h)
