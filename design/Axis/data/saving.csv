@@ -2,24 +2,24 @@ gauge_cell,case,crew,runs,days_p95,assembler_h,pay_usd,cell_days,best
 no,by hand,4,60,36.3,1277,187595,0.0,
 no,by hand,5,60,30.6,1296,186230,0.0,
 no,by hand,6,60,28.6,1320,187222,0.0,yes
-no,"expected, first line",4,60,35.3,1219,184581,1.8,
-no,"expected, first line",5,60,29.8,1243,183875,1.8,yes
-no,"expected, first line",6,60,28.4,1278,185935,1.8,
-no,"expected, later lines",4,60,34.8,1195,183420,1.8,
-no,"expected, later lines",5,60,29.6,1216,182585,1.8,yes
-no,"expected, later lines",6,60,28.3,1260,185714,1.8,
-no,"poor, later lines",4,60,35.9,1262,186623,1.8,
-no,"poor, later lines",5,60,30.5,1282,185718,1.8,
-no,"poor, later lines",6,60,28.6,1311,187113,1.8,yes
+no,"expected, first line",4,60,36.5,1270,186986,1.3,
+no,"expected, first line",5,60,30.4,1287,185800,1.3,
+no,"expected, first line",6,60,28.6,1311,187100,1.3,yes
+no,"expected, later lines",4,60,35.7,1246,186021,1.3,
+no,"expected, later lines",5,60,29.9,1264,184588,1.3,yes
+no,"expected, later lines",6,60,28.5,1293,186655,1.3,
+no,"poor, later lines",4,60,36.5,1293,188060,1.3,
+no,"poor, later lines",5,60,30.7,1312,187116,1.3,
+no,"poor, later lines",6,60,28.7,1335,188207,1.3,yes
 yes,by hand,4,60,36.4,1277,185809,0.0,
 yes,by hand,5,60,30.5,1294,184406,0.0,
 yes,by hand,6,60,28.7,1321,185680,0.0,yes
-yes,"expected, first line",4,60,35.3,1221,182851,1.8,
-yes,"expected, first line",5,60,29.7,1241,181803,1.8,yes
-yes,"expected, first line",6,60,28.4,1276,184010,1.8,
-yes,"expected, later lines",4,60,35.3,1195,181760,1.8,
-yes,"expected, later lines",5,60,29.6,1217,180819,1.8,yes
-yes,"expected, later lines",6,60,27.9,1259,183699,1.8,
-yes,"poor, later lines",4,60,35.7,1263,185142,1.8,
-yes,"poor, later lines",5,60,30.4,1282,184007,1.8,
-yes,"poor, later lines",6,60,28.6,1311,185363,1.8,yes
+yes,"expected, first line",4,60,35.9,1265,185119,1.3,
+yes,"expected, first line",5,60,30.5,1289,184115,1.3,
+yes,"expected, first line",6,60,28.6,1319,185594,1.3,yes
+yes,"expected, later lines",4,60,35.6,1246,184463,1.3,
+yes,"expected, later lines",5,60,30.5,1269,183338,1.3,
+yes,"expected, later lines",6,60,28.4,1301,185002,1.3,yes
+yes,"poor, later lines",4,60,36.3,1292,186481,1.3,
+yes,"poor, later lines",5,60,30.6,1310,185200,1.3,
+yes,"poor, later lines",6,60,28.7,1338,186405,1.3,yes
