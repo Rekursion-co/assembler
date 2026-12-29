@@ -170,6 +170,7 @@ python simcell.py Axis Lift      # both with simulated hardware and their pages
 python holes.py --test           # what finds the holes in the pictures of the axis cell
 python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
+python pull.py --check           # how hard each wire is pulled while a stator is wound
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
 
@@ -204,6 +205,8 @@ If the power goes away while the hook holds a tray, the table does not look for 
 **A job is refused** when its moves have not gone through the collision check. The list on the page says how many, and why. After a change of the tables of a cell: `python build_cells.py`.
 
 **Turned parts:** the page asks for the bar and its length, and says when to turn it round. Before the last cut of a fit it asks for a size. Measure with the micrometer, type the number into the field and press *Done here*. The last cut takes the rest off. A size that cannot be right is not taken.
+
+**The wire of the motor cell:** a powder brake holds the wire back while the needle pulls it, a leaf spring with a small pulley keeps it tight when the needle turns back, and a load cell under the arm measures the pull. No two such brakes are alike, and each gets weaker with the years. So the program looks at the load cell while the wire runs and tells the brake more or less, up to 30 % and 0.6 N. It stops when more is needed, when the wire is torn, or when the pull is wrong for 4 s. The stator on the table is then scrap. Thread the wire so: the eye over the spool, the eye in the cheek, between the felts, three turns in the grooves of the wheel, over the pulley at the leaf, under the second pulley, through the eye beside it, through the eye in front of the head, over its pulley, needle. Eyes and needle rub, so the tooth gets about half as much again as the load cell shows. `pull.py` counts with that. The bench test takes the zero of the load cell first, with nothing on it, and then a weight of 1 kg. The powder of a new brake lies on one side: while the bench test asks how hard it pulls, turn its wheel twenty times by hand, wait 10 s, and do that ten times. Keep oil and water away from it.
 
 **The sheet of the motor cell:** when a coil is threaded the page asks for its thickness, 0.32 to 0.38 mm for a sheet of 0.35. Measure with a micrometer at three places, type the middle value and write it on the coil. The program takes as many sheets as make the height of the stack, and the press looks for the stack there. 0.01 mm too much or too little is enough to stop the press at a high stack. If you change the coil and the page did not ask for it, press *A new coil is in*.
 

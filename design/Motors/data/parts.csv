@@ -406,7 +406,7 @@ no,name,group,make,material,size,kg,usd,note
 405,Spool pin,base,bar,C45,16x16x223,0.352,,
 406,Spool felt,base,buy,felt disc 40x3,40x40x3,0.0008,0.3,
 407,Spool felt 2,base,buy,felt disc 40x3,40x40x3,0.0008,0.3,
-408,Wire brake,base,buy,wire brake,32x70x50,0.35,132.2,
+408,Wire brake,base,buy,wire brake,32x70x50,0.4,61.52,
 409,Wire guide,Wind tool,buy,wire guide pulley,6x16x16,0.01,3.2,
 410,Wire guide post,Wind tool,mill,EN AW-6082,6x12x22,0.0043,,
 411,Wire leaf block,base,mill,EN AW-6082,11.6x14x20,0.0088,,

@@ -25,6 +25,15 @@ SIZES = SIZE | {
     'ODrive Pro': (70, 100, 45, 15, 15, None, 'assumption, with its heat sink'),
     'ODrive S1': (70, 80, 40, 15, 15, None, 'assumption, with its heat sink'),
     'small drive': (76, 118, 35, 5, 5, 3, 'assumption'),
+    'current source': (
+        25,
+        60,
+        40,
+        5,
+        5,
+        2,
+        'a module of 22 x 13 mm with wires, glued on a foot for the rail. Foot: assumption',
+    ),
     'LC1D09BD': (45, 77, 95, 10, 10, 5.4, 'Schneider data sheet'),
     'AF09': (45, 86, 77, 10, 10, 2, 'ABB data sheet'),
     'electronic relay': (45, 100, 90, 20, 20, 9, 'assumption, with its heat sink'),
@@ -68,7 +77,7 @@ def kind_of(d):
     if d['kind'] == 'drive':
         if d['part']:
             return None  # the drawings have it beside its motor
-        return 'small drive' if n.endswith(' drive') else i
+        return 'current source' if i.startswith('current source') else 'small drive' if n.endswith(' drive') else i
     if d['kind'] == 'module':
         return {'IB': 'input board', 'TC1': 'temperature controller', 'BUS': 'bus terminal', 'USB': None}.get(i, 'module')  # fmt: skip
     if n == 'KB':

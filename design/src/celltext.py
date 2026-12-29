@@ -129,7 +129,7 @@ def buying(B):
             line(c, item, k)
         if hot := sum(d['item'] == 'TC1' for d in p.cell.devices):
             line(c, 'terminal cover 48 x 48', hot, note='over the terminals of 230 V of the temperature controllers')
-        k = sum('speed, 0 to 5 V' in d['signal'] for d in p.cell.devices)
+        k = sum('speed, 0 to 5 V' in d['signal'] or 'falls from' in d['signal'] for d in p.cell.devices)
         if k:
             line(c, 'small drive resistor 249 ohm', k, note='turns the 0 to 20 mA of the module into 0 to 5 V')
         cables(c, p.numbered)

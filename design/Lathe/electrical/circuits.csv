@@ -1,4 +1,4 @@
 circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,contactors,cable_mm2,length_m,drop_pct,phase
-FB31,Lathe,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,FB30 C16,R3,"none, stays on in a stop",1.5,0.8,0.01,L2
+FB31,Lathe,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.73,1.16,1.0,C10,FB30 C16,R3,"none, stays on in a stop",1.5,0.8,0.01,L2
 FB32,Lathe,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.18,0.58,1.0,C10,FB30 C16,R3,K31 and K32 in series,1.5,0.8,0.01,L2
 FB33,Lathe,G3,"UHP-1000-48: all motors, goes off in a stop",3.56,4.58,0.75,C16,FB30 C16,R3,K31 and K32 in series,2.5,0.8,0.02,L2

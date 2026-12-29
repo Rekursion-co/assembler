@@ -38,6 +38,10 @@ ODrive Pro,,brake [RS],gives,48,48,DC,DC\+,,read,only while it brakes
 ODrive S1,,motor [ABC],gives,48,48,DC,DC\+,,read,chops its own supply
 ODrive S1,,brake [RS],gives,48,48,DC,DC\+,,read,only while it brakes
 ODrive Pro,,encoder 5 V,gives,5,5,DC,DC\+,,read,4.6 to 4.9 V and 0.6 A for all sensors together
+RCD-24-0.35/W/X3,,\+,takes,4.5,36,DC,,,read,"https://assets.rs-online.com/v1699406132/Datasheets/20934237bba99b096e230a53610fd1b6.pdf seen 29 December 2026, the type without wires"
+RCD-24-0.35/W/X3,,coil \+,gives,24,24,DC,\+,,read,"2 to 35 V, never more than its supply"
+RCD-24-0.35/W/X3,,coil -,gives,24,24,DC,\+,,read,the other end of the coil. It must not touch zero
+RCD-24-0.35/W/X3,,dim,bears,0,15,DC,,,read,"-0.3 to 15 V, 0.2 mA at most"
 BLD70B,,\+,takes,12,24,DC,,,read,https://robotdigg.com/product/1233 seen 29 December 2026: 12 to 24 V DC
 BLD70B,,[UVW],gives,24,24,DC,\+,,read,chops its own supply
 BLD70B,,5 V|H\+?.*5 V,gives,5,5,DC,\+,,assumed,supply of the sensors in the motor
@@ -116,6 +120,7 @@ E2S-W15 1M,,\+,takes,10,30,DC,,,search,"Omron E2S: 12 to 24 V DC, 10 to 30 V"
 Lathe: Gauge,,\+,takes,20,28,DC,,,ask,own measuring head with an amplifier that nobody has chosen yet
 Lathe: Touch probe,,\d+,bears,0,30,DC,,,own,contact of our own
 load cell FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
+FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
 GPO-3,,5 V,takes,4.5,5.5,DC,,,search,"chip AS5047P, 4.5 to 5.5 V. Without its regulator bridge no 3.3 V"
 AS5048A-TS_EK_AB,,5 V,takes,4.5,5.5,DC,,,search,3.3 or 5 V by shop page and electronics/C1/gauge/README.md
 glass scale,,5 V,takes,4.5,5.5,DC,,,assumed,"with 5 V TTL, as ordered"
@@ -139,7 +144,7 @@ V114-5G,,\+,takes,21.6,26.4,DC,,,search,"SMC, number 5 in the name: 24 V DC"
 FK5522.024,,\+,takes,21.6,26.4,DC,,,search,number 024: 24 V DC
 LBL500 24 WW O 300,,\+,takes,21.6,26.4,DC,,,search,24 V DC
 1148-3795,,\+,takes,21.6,26.4,DC,,,search,"24 V DC, inputs/cell_prices.csv"
-wire brake,,-,none,,,DC,,,ask,"OPEN: a coil of 24 V and 0.25 A on an output of 20 mA. It needs either a power stage or, with electronics of its own, a supply of 24 V. No wire brings one, because nobody has chosen the part"
+wire brake,,[+-],bears,0,24,DC,,,read,"24 V and 0.35 A: Mitsubishi ZKG-5YN, page of the maker. Its source gives it only the volts that the current needs"
 fibre laser 800 W,,[LN],takes,200,240,AC,,,search,"one phase, 230 V: design/Motors/inputs"
 763-7952,,\d,takes,200,240,AC,,,search,lamp for 230 V AC
 CPRSD220,,\d,bears,0,250,AC,,,search,isolator for the mains

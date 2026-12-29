@@ -27,6 +27,11 @@ BEAM, STANDS = (
     'Laser source beam',
     1.0,
 )  # s that the beam may stay at one place: laserbox.stop counts with beam_stays_s of process.csv
+TRIM = (
+    2.4,
+    0.3,
+    0.6,
+)  # s of running wire for one look, and how far the brake may be off its curve: a share, and N. More is no old brake, there something is wrong
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
@@ -377,6 +382,33 @@ def between(q, name):
 CHANGE = ('feed', 'pace', 'time', 'turns', 'lift', 'short', 'skip', 'kept')
 
 
+def output(q, v):
+    """mA for this value. Most outputs rise from their zero to the full value. One with a line of its own goes from point to point, and it rests at 20 mA."""
+    if 'line' not in q:
+        u = v / q['full']
+        return min(4 + 16 * u if q['range'] == '4-20' else 20 * u, 20.0)
+    L = q['line']
+    if not v:
+        return 20.0
+    for (a, p), (b, r) in zip(L, L[1:]):
+        if v < b:
+            return min(p, p + (v - a) / (b - a) * (r - p))
+    return L[-1][1]
+
+
+def asked(q, mA):
+    """The other way round: what this current asks for."""
+    if 'line' not in q:
+        return (max(mA - 4, 0) / 16 if q['range'] == '4-20' else mA / 20) * q['full']
+    L = q['line']
+    if mA >= L[0][1]:
+        return 0.0
+    for (a, p), (b, r) in zip(L, L[1:]):
+        if mA > r:
+            return a + (mA - p) / (r - p) * (b - a)
+    return L[-1][0]
+
+
 class Maker:
     """Turns rows of a played list into the moves and orders of one unit."""
 
@@ -473,7 +505,7 @@ class Maker:
     def expand(s, r):
         """One rule of steps.csv as orders for the unit."""
         d, X = r['do'], fill(r.get('name', ''), s.par)
-        v = calc(fill(r['value'], s.par), s.val) if 'value' in r and d != 'keep' else None
+        v = calc(fill(r['value'], s.par), s.val) if 'value' in r and d not in ('keep', 'trim') else None
         lo, hi = (calc(fill(r[k], s.par), s.val) if k in r else None for k in ('low', 'high'))
         q = s.sig.get(X, {})
         most = calc(r['most_s'], s.val) if 'most_s' in r else q.get('most_s', 5.0)
@@ -520,6 +552,9 @@ class Maker:
             return [dict(do=d, what=X, value=v)]
         if d == 'keep':
             return [dict(do=d, what=X, by=r['value'], low=lo, high=hi)]
+        if d == 'trim':
+            by, runs = r['value'].split('/')
+            return [dict(do=d, what=X, by=by, runs=runs, want=lo, say=s.say(r, s.sig[by]))]
         if d in ('touch', 'squeeze'):
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
@@ -813,6 +848,7 @@ class Unit(trays.Orders, R.Machine):
         super().__init__(name, cfg, bus, journal, learned)
         s.ring = r.get('ring')  # how much too large the probe has shown a ring of known size, and when
         s.deep = r.get('deep')  # the same of a step of known depth
+        s.trim = r.get('trim') or {}  # output and wanted pull -> what the brake had to be told for it the last time
         s.chart = r.get('chart')  # how far the arm runs from straight, seen at a ground bar, and when
         s.faces = []  # what the ball has found at the part in the hand, see lie.py
         s.front = None  # after the pads: the direction, seen from the hand, that the end at the fixed pad looks to
@@ -935,9 +971,11 @@ class Unit(trays.Orders, R.Machine):
         )
 
     def known(s):
-        """What the gauge cell has learned and needs for the next part."""
+        """What the cell has learned and needs for the next part."""
         own = s.trays_known() if s.cell and s.cell.name == 'Axis' else {}
-        return {k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad).items() if v} | own
+        return {
+            k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad, trim=s.trim).items() if v
+        } | own
 
     def way(s, m):
         """The way of a move. A milling program goes as much lower as the setter found the cutter shorter, a last cut as much deeper as the person measured too much."""
@@ -1030,7 +1068,8 @@ class Unit(trays.Orders, R.Machine):
         if (
             q.get('range') == 'button'
         ):  # a force button with its own amplifier: 0.5 V without a load, 4.5 V at its full range
-            return (u - 500) / 4000 * full if 300 <= u <= 4700 else None
+            zero = getattr(s.bus, 'cal', {}).get('zero', {}).get(n, 500.0)  # each button has its own, 300 to 700 mV
+            return (u - zero) / 4000 * full if 150 <= u <= 4900 else None
         if q.get('range') == 'mA':
             return u / 1000  # mV at the resistor of 1 kohm
         if not WIRE[0] <= u <= WIRE[1]:
@@ -1136,13 +1175,15 @@ class Unit(trays.Orders, R.Machine):
     def _dial(s, r, new):
         q = s.sig[r['what']]
         if r['value'] > q.get('high', 9e9):  # the last gate before the output, whoever asked
-            s.bus.dial(tuple(q['at']), 0.0)  # nothing asks for more than 20 mA either, see min() below
+            s.bus.dial(tuple(q['at']), output(q, 0.0))
             return s.fail(q | dict(what=r['what']))
         if q['kind'] == 'spindle':
             s.bus.spin(tuple(q['at']), r['value'])
         else:
-            u = r['value'] / q['full']
-            s.bus.dial(tuple(q['at']), min(4 + 16 * u if q['range'] == '4-20' else 20 * u, 20.0))
+            v = s.trim.get(
+                f"{r['what']} {r['value']:g}", r['value']
+            )  # what the brake needed the last time for this pull
+            s.bus.dial(tuple(q['at']), output(q, v))
         (s.lit.add if r['value'] else s.lit.discard)(r['what'])
         return True
 
@@ -1166,6 +1207,7 @@ class Unit(trays.Orders, R.Machine):
 
     def _free(s, r, new):
         s.guards.pop(r['what'], None)
+        s.regs.pop(r['what'], None)
         return True
 
     def _least(s, r, new):
@@ -1241,6 +1283,33 @@ class Unit(trays.Orders, R.Machine):
     def _keep(s, r, new):
         s.regs[r['what']] = r
         return True
+
+    def _trim(s, r, new):
+        s.regs[r['what']] = r | dict(seen=[], since=None)
+        return True
+
+    def trims(s, n, r):
+        """Brings the pull of the wire to what it has to be: no two powder brakes are alike, and each gets weaker with the years. It looks only while the wire runs,
+        and it takes the higher half of what it saw: while the needle turns back the brake stands and the leaf holds the wire with less.
+        """
+        v = s.sees(r['by'])
+        if n not in s.lit or v is None or not s.sees(r['runs']):
+            r.update(seen=[], since=None)
+            return
+        if r['since'] is None:
+            r['since'] = s.t
+        r['seen'].append(v)
+        if s.t - r['since'] < TRIM[0]:
+            return
+        top = sorted(r['seen'])[len(r['seen']) // 2 :]
+        key, want = f"{n} {r['want']:g}", r['want']
+        v = s.trim.get(key, want) + 0.7 * (want - sum(top) / len(top))
+        r.update(seen=[], since=None)
+        if abs(v - want) > TRIM[1] * want + TRIM[2]:
+            s.latch = s.latch or f"{r['say']} ({n}, {r['by']})"  # either of them may be the one that lies
+            return
+        s.trim[key] = v = round(max(v, s.sig[n]['line'][0][0]), 3)  # less than without current is not to be had
+        s.bus.dial(tuple(s.sig[n]['at']), output(s.sig[n], v))
 
     def _wait(s, r=None, new=None):
         if r is None:  # the base class has a step of the same name
@@ -1767,8 +1836,9 @@ class Unit(trays.Orders, R.Machine):
                     s.pressed[r['what']] = r
                 elif r['do'] == 'free':
                     guard.pop(r['what'], None)
+                    regs.pop(r['what'], None)
                     s.pressed.pop(r['what'], None)
-                elif r['do'] == 'keep':
+                elif r['do'] in ('keep', 'trim'):
                     regs[r['what']] = r
         return on, {n: v for n, v in dial.items() if v}, guard, regs
 
@@ -2009,6 +2079,9 @@ class Unit(trays.Orders, R.Machine):
             )
             s.j.put(machine=s.name, job=None, step=0, at=dict(s.goal))
         for n, r in s.regs.items() if s.state == 'RUN' else ():
+            if r['do'] == 'trim':
+                s.trims(n, r)
+                continue
             v = s.sees(r['by'])
             low, high = (r['low'], r['high']) if r.get('low') is not None else (0.5, 0.5)
             v = float(v) if v is not None else high + 1

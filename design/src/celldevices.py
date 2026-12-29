@@ -15,6 +15,10 @@ import re
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 
+OLD = {
+    'Motors': {'Wire pull switch'}
+}  # still in the drawings, but F206 has put a load cell in its place. This line goes with the part
+
 # bought parts that never have a wire
 DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
@@ -156,6 +160,8 @@ def rows(cell):
     known = {p['name'] for p in cell.parts}
     out, strange, drawn = [], [], {}
     for p in cell.parts:
+        if p['name'] in OLD.get(cell.name, ()):
+            continue
         named = [i for i in items if i['match'].startswith('name:') and re.fullmatch(i['match'][5:], p['name'])]
         if p['make'] != 'buy' and not named:  # a sensor of our own is known by its body
             continue
@@ -371,13 +377,13 @@ def build(name):
                 put.append(chan(k, t, name_))
                 text.append(f'{t}, {"in" if k in IN else "out"} ({put[-1]})')
             d.update(driven_by=', '.join(put), signal='; '.join(text))
-        small = re.match(r'M36', d['item'])  # small motor without brushes: each needs a drive
+        small = next((v for k, v in SMALL.items() if d['item'].startswith(k)), None)
         if small:
             d['driven_by'] = f'{name_} drive, ' + d['driven_by']
         add(**d)
         if small:
-            q = prices['small drive for a motor without brushes']
-            add(name=f'{name_} drive', kind='drive', axis=axis, volts=24, watts=3, amps='', signal='see its motor', safe_state='no current', safety='no', added='yes', item=q['item'], part_number=q['part_number'], usd=q['usd'], price_basis=q['basis'], near='control', note='inputs/more.csv of the gauge cell counts two of them for cutter and brush' if name == 'Gauge' else 'the price of the motor is material only')  # fmt: skip
+            q = prices[small]
+            add(name=f'{name_} drive', kind='drive', axis=axis, volts=24, watts=1 if d['kind'] == 'brake' else 3, amps='', signal='see the brake' if d['kind'] == 'brake' else 'see its motor', safe_state='no current', safety='no', added='yes', item=q['item'], part_number=q['part_number'], usd=q['usd'], price_basis=q['basis'], near='control', note=f'keeps the current at what the program asks, also when the coil of the {name_.lower()} gets warm' if d['kind'] == 'brake' else 'inputs/more.csv of the gauge cell counts two of them for cutter and brush' if name == 'Gauge' else 'the price of the motor is material only')  # fmt: skip
     missing = (
         {a for a, v in cell.axes.items() if v['motor'] != 'none'} - set(used_motors) - {'Grip B', 'Runner finger 2'}
     )
@@ -397,6 +403,10 @@ def boxed(cell, D, u, kind):
         for n in own
     )
     return own[0] if fits else ''
+
+
+# what cannot hang on 24 V as it is: motors without brushes need a drive each, and a module gives 20 mA where the brake wants 350
+SMALL = {'M36': 'small drive for a motor without brushes', 'wire brake': 'current source 350 mA'}
 
 
 def steady(d):

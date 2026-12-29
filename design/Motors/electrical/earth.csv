@@ -14,16 +14,16 @@ U4,housing,PE,5,2.5,0.5,249,terminal of the device
 U5,housing,PE,6,2.5,0.5,296,terminal of the device
 U6,housing,PE,7,2.5,0.5,354,terminal of the device
 U7,PE,Air pump motor,PE,0.75,1.8,387,terminal of the device
-cell frame,M6,PE,8,6,2.2,684,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,9,6,2.6,685,"ring lug M6 and toothed washer, paint taken off"
-Air tank,lug,PE,10,6,2.0,686,"ring lug M6 and toothed washer, paint taken off"
-Back channel,lug,PE,11,6,2.1,687,"ring lug M6 and toothed washer, paint taken off"
-Drawer front,spring,PE,12,6,3.5,688,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
-Riser,lug,PE,13,6,2.0,689,"ring lug M6 and toothed washer, paint taken off"
-Riser 2,lug,PE,14,6,2.3,690,"ring lug M6 and toothed washer, paint taken off"
-Roof,lug,PE,15,6,2.7,691,"ring lug M6 and toothed washer, paint taken off"
-Smoke duct,lug,PE,16,6,1.6,692,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 1,PE,main,10,5.1,693,terminal of the device
+cell frame,M6,PE,8,6,2.2,686,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,9,6,2.6,687,"ring lug M6 and toothed washer, paint taken off"
+Air tank,lug,PE,10,6,2.0,688,"ring lug M6 and toothed washer, paint taken off"
+Back channel,lug,PE,11,6,2.1,689,"ring lug M6 and toothed washer, paint taken off"
+Drawer front,spring,PE,12,6,3.5,690,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
+Riser,lug,PE,13,6,2.0,691,"ring lug M6 and toothed washer, paint taken off"
+Riser 2,lug,PE,14,6,2.3,692,"ring lug M6 and toothed washer, paint taken off"
+Roof,lug,PE,15,6,2.7,693,"ring lug M6 and toothed washer, paint taken off"
+Smoke duct,lug,PE,16,6,1.6,694,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 1,PE,main,10,5.1,695,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

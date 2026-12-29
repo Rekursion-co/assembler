@@ -15,7 +15,7 @@ import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, lie, loops as cable, turn
+import cells, jobs, lie, loops as cable, pull, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -255,6 +255,16 @@ def signals(t):
             t.wrong(f'signal {n}: cells/signals.csv does not say which axis it measures')
         if r['kind'] in ('ai', 'dial'):
             q['range'] = span(ch[n])
+            if 'falls from' in ch[n]['signal']:  # more current at the output is less pull, see pull.py
+                q['line'] = pull.line()
+                if abs(q['full'] - q['line'][-1][0]) > 0.1 or not any('20 mA give 5 V' in x['use'] for x in t.wires if (x['from_device'], x['from_terminal']) == (ch[n]['module'], ch[n]['channel'])):  # fmt: skip
+                    t.wrong(
+                        f"signal {n}: at the full current it pulls with {q['line'][-1][0]:g} N, cells/signals.csv says {q['full']:g}, or wires.csv has no 249 ohm behind the output"
+                    )
+            if n == 'Wire load cell' and abs(q['full'] * pull.ARM - pull.CELL_N) > 0.1:
+                t.wrong(
+                    f"signal {n}: {pull.CELL_N:g} N at the cell are {pull.CELL_N / pull.ARM:.1f} N of the wire and not {q['full']:g}"
+                )
             top = re.search(r'\b0 to (\d+) V\b', ch[n]['signal'])
             if (
                 r['kind'] == 'dial' and top and n != 'Laser source power'
@@ -626,13 +636,13 @@ def motors(t):
     p, P = D / 'Motors/inputs', t.values
     core = {}
     # a brake that is the same for each wire tears the thin one and leaves the thick one loose
-    pull = lambda d: round(min(P['wire_N_mm2'] * math.pi / 4 * d * d, P['wire_pull_most_N']), 2)
+    hold = lambda d: round(pull.wanted(d, P), 2)
     for r in rd(p / 'step_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')), pull=pull(f('wire')))  # fmt: skip
+        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     for r in rd(p / 'magnet_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=pull(f('wire')))  # fmt: skip
+        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
     out, top = [], {}
     for r in rd(p / 'replaces.csv'):
@@ -740,7 +750,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")

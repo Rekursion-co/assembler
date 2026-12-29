@@ -8,7 +8,7 @@
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB31 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 1.16 | 0.71 | C10 | R3 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB31 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 1.16 | 0.73 | C10 | R3 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB32 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L2 | 0.58 | 0.18 | C10 | R3 | 1.5 mm², 0.8 m | K31 and K32 in series |
 | FB33 | UHP-1000-48: all motors, goes off in a stop | L2 | 4.58 | 3.56 | C16 | R3 | 2.5 mm², 0.8 m | K31 and K32 in series |
 

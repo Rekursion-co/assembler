@@ -107,8 +107,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 106,F3,2,U2,SUPPLY 4,cabinet,black,0.5,0.5,48,2.0,0.16,no,48 V of U2
 107,F3,zero 2,U2,SUPPLY 7,cabinet,black,0.5,0.5,48,2.0,0.16,no,"48 V of U2, zero"
 108,U2,housing,PE,2,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
-109,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.83,1.97,no,24 V of G1
-110,G1,-V,X0,5.1,W G1 out,core 2,2.5,5.2,24,5.83,1.97,no,zero of G1
+109,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,6.04,2.04,no,24 V of G1
+110,G1,-V,X0,5.1,W G1 out,core 2,2.5,5.2,24,6.04,2.04,no,zero of G1
 111,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
 112,Xdrives,1.2,U2,SUPPLY 5,cabinet,blue,0.5,0.5,24,0.15,0.02,no,"electronics of the drive, stays on"
 113,Xbrakes,4.1,U2,SUPPLY 2,cabinet,blue,0.5,0.5,24,0.3,0.05,no,"brakes and home switches, off in a stop"
@@ -263,7 +263,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 262,U4,CANH,U5,CANH,cabinet,blue,0.25,0.5,5,0.0,,no,speed
 263,U4,CANL,U5,CANL,cabinet,blue,0.25,0.5,5,0.0,,no,speed
 264,U4,GND,U5,GND,cabinet,blue,0.25,0.5,5,0.0,,no,speed
-265,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,0.97,0.11,no,24 V for outputs
+265,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.15,0.12,no,24 V for outputs
 266,Xoutputs,1.2,Stack light,+,W Stack light,core 1,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
 267,Stack light,red,M2,15,W Stack light,core 2,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
 268,Stack light,yellow,M2,16,W Stack light,core 3,0.5,2.0,24,0.2,0.13,no,"yellow, wants a person"
@@ -275,8 +275,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 274,K22,14,M2,6,W state,core 4,0.5,5.2,24,0.02,0.03,no,1 while both contactors of the cell are closed
 275,Xsensors,4.1,Cabinet thermometer,+,cabinet,,0.34,0.5,24,0.02,0.0,no,C
 276,Cabinet thermometer,out,M3,2,cabinet,blue,0.5,0.5,24,0.02,0.0,no,C
-277,Xoutputs,2.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.25,0.04,no,run
-278,Cabinet fan,-,M4,10,cabinet,blue,0.5,0.5,24,0.25,0.04,no,run
+277,Xoutputs,2.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,run
+278,Cabinet fan,-,M4,10,cabinet,blue,0.5,0.5,24,0.43,0.07,no,run
 279,Xsensors,4.2,Air pressure,1,W Air pressure,core 1,0.34,1.5,24,0.02,0.01,no,1 above 6 bar on the side of the mill
 280,Air pressure,2,X1,4,W Air pressure,core 2,0.34,1.5,24,0.02,0.01,no,1 above 6 bar on the side of the mill
 281,X1,4,M2,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 above 6 bar on the side of the mill

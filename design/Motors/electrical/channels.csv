@@ -9,7 +9,7 @@ M1,AI8,RS485 line 1,1,7,in,ai,Cabinet thermometer,C
 M1,AI8,RS485 line 1,1,8,in,ai,Air pressure,"bar, 0 to 10"
 M2,AO8,RS485 line 1,2,1,out,ao,Stacker lift,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,2,out,ao,Spindle motor,"speed, 0 to 5 V"
-M2,AO8,RS485 line 1,2,3,out,ao,Wire brake,"pull, 0 to 20 mA"
+M2,AO8,RS485 line 1,2,3,out,ao,Wire brake,"pull, falls from 4.2 to 0.13 V"
 M2,AO8,RS485 line 1,2,4,out,ao,Cutter drive,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,5,out,ao,Contact drive,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,6,out,ao,Hand drive,"place, 4 to 20 mA"
@@ -45,9 +45,9 @@ M7,DIO8,RS485 line 1,7,14,out,do,Air dryer and valves glue air,open
 M7,DIO8,RS485 line 1,7,15,out,do,Stack light,"red, stopped by a fault"
 M7,DIO8,RS485 line 1,7,16,out,do,Stack light,"yellow, wants a person"
 M8,AI8,RS485 line 1,8,1,in,ai,Load cell,"N, 0.5 to 4.5 V for 0 to 44.5 N"
+M8,AI8,RS485 line 1,8,2,in,ai,Wire load cell,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
 M9,BUS,RS485 line 1,9,1,in,ser,Laser source,state
 M10,DIO8,RS485 line 1,10,1,in,di,Join spring switch,1 while the press pin pushes with 0.5 kN or more
-M10,DIO8,RS485 line 1,10,2,in,di,Wire pull switch,1 while the wire behind its brake pulls with more than 1 N
 M10,DIO8,RS485 line 1,10,9,out,do,Stack light,"green, works"
 M10,DIO8,RS485 line 1,10,10,out,do,Cabinet fan,run
 M10,DIO8,RS485 line 1,10,11,out,do,Press heater relay,"heat, on and off every two seconds"

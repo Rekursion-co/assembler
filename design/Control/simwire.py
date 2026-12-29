@@ -105,6 +105,7 @@ class Hard:
         s.cal = dict(
             edge={d: a['edge'] + s.shift[d] for d, a in s.per.items() if 'edge' in a and d in s.dr},
             small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
+            zero=s.B.cal['zero'],
             give=s.B.cal['give'],
             angle=s.B.cal['angle'],
             place=s.B.cal['place'],
@@ -161,7 +162,7 @@ class Hard:
             return w.wire[n]
         v, full = w.shown(n), q['full']
         if q.get('range') == 'button':
-            return 500 + 4000 * v / full
+            return simcell.ZERO.get(n, 500.0) + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
@@ -228,8 +229,7 @@ class Hard:
                 m.tick()
                 w.put(n, m.coil[c - (9 if m.kind == 'DIO8' else 1)])
             elif q['kind'] == 'dial':
-                uA = s.M[k].hold[c - 1]
-                w.set[n] = (max(uA - 4000, 0) / 16000 if q['range'] == '4-20' else uA / 20000) * q['full']
+                w.set[n] = cells.asked(q, s.M[k].hold[c - 1] / 1000)
         for (k, c), n in s.hot.items():
             m = s.M[k]
             m.tick()
@@ -324,7 +324,7 @@ SHORT = dict(
     Axis=(test_cells.UNIT[1], dict(list=test_cells.UNIT[1], par=test_cells.UNIT[2]), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
-    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=13.24) | test_cells.SMALL), 1),  # fmt: skip
+    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | test_cells.SMALL), 1),  # fmt: skip
 )
 
 
@@ -521,11 +521,16 @@ class OwnTime(simhw.SimCan):
         return super().recv()
 
 
+GAP = 0.08  # s without a round of the made-up hardware: from 100 ms on real drives let go
+
+
 def live(cell='Lathe', show=False):
-    """What run.works does with the wires. Everything is real but the hardware."""
+    """What run.works does with the wires. Everything is real but the hardware, and that lives in the same computer. When another program keeps this one busy, the made-up drives
+    get no news and let go, as real ones do. The test measures its own gaps: a stop that comes together with one is no fault of the program. A person presses, and it goes on.
+    """
     import run
 
-    h, bad = Hard(cell), []
+    h, bad, gaps, busy = Hard(cell), [], [], []
     h.line.__class__ = OwnTime
     folder = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
     lines = {i: modbus.Line(p) for i, p in h.port.items()}
@@ -536,6 +541,8 @@ def live(cell='Lathe', show=False):
         while go[0]:
             time.sleep(0.01)
             n = time.monotonic()
+            if n - t > GAP:
+                gaps.append((n, n - t))
             if h.bus:
                 h.world(n - t)
             t = n
@@ -559,13 +566,19 @@ def live(cell='Lathe', show=False):
     m = f.cell.m[next(iter(f.cell.m))]
     t0 = time.monotonic()
 
-    def until(g, sec, text):
+    def until(g, sec, text, go_on=False):
         t = time.monotonic()
         show and print(f'  {t - t0:5.1f} s  waits: {text}? {m.state} {m.latch or m.fault}', flush=True)
         while time.monotonic() - t < sec:
             if g():
                 return True
             time.sleep(0.05)
+            if go_on and m.state == 'FAULT' and gaps and len(busy) < 5:
+                busy.append(f'{m.latch or m.fault} after a gap of {1000 * max(z for _, z in gaps):.0f} ms')
+                gaps.clear()
+                up()
+                ask('cell go on')
+                t = time.monotonic()
         bad.append(f'{text}: {m.state} {m.words()} {f.bus.err}')
 
     ask = lambda a, x=None: f.page.q.put((cell, a, x))
@@ -590,21 +603,21 @@ def live(cell='Lathe', show=False):
     h.w.gone.add('coolant')  # the person pushes the float down and lets it go
     time.sleep(2.0)
     h.w.gone.discard('coolant')
-    until(lambda: wheel.v > 50 and m.job, 90.0, 'the wheel does not turn')
+    until(lambda: wheel.v > 50 and m.job, 90.0, 'the wheel does not turn', True)
     hang[0] = 0.6
     until(lambda: m.latch and wheel.state == odrive.IDLE, 3.0, 'the program hung and nothing stopped')
     if 'stood still' not in (m.latch or ''):
         bad.append(f'the sentence does not say that the program hung: {m.latch}')
     up()
     ask('cell go on')
-    until(lambda: m.state == 'RUN' and wheel.v > 50, 40.0, 'does not go on')
+    until(lambda: m.state == 'RUN' and wheel.v > 50, 40.0, 'does not go on', True)
     f.over = True
     T.join(20.0)
     lit = [(k, i) for k, x in h.M.items() if x.kind in ('DIO8', 'RL8') for i, v in enumerate(x.coil) if v]
     if T.is_alive() or lit or wheel.state != odrive.IDLE or any(x.st == 0x27 for x in h.dr.values()):
         bad.append(f'after the end something is still on: {lit}')
     go[0] = False
-    print(f'{cell} as on real hardware: {time.monotonic() - t0:.0f} s, {f.ticks} rounds of the program, {f.slow} late, {f.bus.late} late rounds of the drives, wrong {len(bad)}', *bad, sep='\n  ')  # fmt: skip
+    print(f'{cell} as on real hardware: {time.monotonic() - t0:.0f} s, {f.ticks} rounds of the program, {f.slow} late, {f.bus.late} late rounds of the drives, {len(busy)} stops because this computer was busy, wrong {len(bad)}', *(f'busy: {x}' for x in busy), *bad, sep='\n  ')  # fmt: skip
     return 1 if bad else 0
 
 

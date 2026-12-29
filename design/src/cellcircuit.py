@@ -520,18 +520,22 @@ def wire_signal(p, d, m, typ, k, kind, text):
         p.w(here, end, DC, text, 0.5, 24, 0.02, cable='W state')
         return
     if small:
-        if small not in p.done:  # its own fuse, plus and zero, three wires and five hall wires to the motor
+        if small not in p.done:  # its own fuse, plus and zero, then the wires to the motor or the coil
             p.done.add(small)
             f, q = p.feed(small, 'on' if d['kind'] in ('fan', 'pump') else 'off', a)
             mm = area(a, p.length(f[0], small), 24, 0.03, q)
             p.w(f, (small, '+'), DC, f'24 V of {small}', max(mm, 0.75), 24, a, cable=f'W {small}')
             p.w((small, '-'), p.tooth('X0', p.place(f[0])), DZ, f'24 V of {small}, zero', max(mm, 0.75), 24, a, cable=f'W {small}')  # fmt: skip
             mm = max(area(a, p.length(small, n), 24, 0.05), 0.75)
-            for x in 'UVW':
-                p.w((small, x), (n, x), '', f'motor cable of {n}', mm, 24, a, cable=f'WM {n}')
-            for x in ('5 V', '0 V', 'H1', 'H2', 'H3'):
-                p.w((small, x), (n, x), '', f'angle of {n}', 0.14, 5, 0.02, cable=f'WE {n}')
-        t = {'do': 'EN', 'ao': 'SV', 'di': 'PG'}[kind]
+            if d['kind'] == 'brake':
+                for x in '+-':  # both ends of the coil belong to the source, none may touch zero
+                    p.w((small, f'coil {x}'), (n, x), '', f'coil of {n}', mm, 24, a, cable=f'W {n}')
+            else:
+                for x in 'UVW':
+                    p.w((small, x), (n, x), '', f'motor cable of {n}', mm, 24, a, cable=f'WM {n}')
+                for x in ('5 V', '0 V', 'H1', 'H2', 'H3'):
+                    p.w((small, x), (n, x), '', f'angle of {n}', 0.14, 5, 0.02, cable=f'WE {n}')
+        t = 'dim' if d['kind'] == 'brake' else {'do': 'EN', 'ao': 'SV', 'di': 'PG'}[kind]
         return p.w((small, t) if kind == 'di' else end, end if kind == 'di' else (small, t), DC, text + (', over 249 ohm: 20 mA give 5 V' if kind == 'ao' else ''), 0.5, 24, 0.02, cable=f'WS {small}')  # fmt: skip
     if kind == 'di':
         if n == 'Laser source':
@@ -566,8 +570,10 @@ def wire_signal(p, d, m, typ, k, kind, text):
             p.w((n, '0 V'), p.tooth('X0', where), '', 'zero of the leak test', SMALL, 24, 0.001)
             return p.sig(n, 'volts', end, text)
         if num(d['volts']) == 5:  # it stands 5.25 V at most
-            for x in '+-':
-                p.w(('5 V converter', f'out {x}'), (n, x), '', text, SMALL, 5, 0.02)
+            p.w(('5 V converter', 'out +'), (n, '+'), '', text, SMALL, 5, 0.02)
+            first = '5 V' not in p.done  # its zero has a wire to the comb already, so only one more fits there
+            p.done.add('5 V')
+            p.w(('5 V converter', 'out -') if first else p.tooth('X0', where), (n, '-'), '', text, SMALL, 5, 0.02)
             return p.sig(n, 'out', end, text)
         p.w(p.plus('sensors', where), (n, '+'), '', text, SMALL, 24, max(a, 0.02))
         if num(d['watts']) >= 0.5:
