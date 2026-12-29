@@ -51,7 +51,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 **It does not replace the people.** They still clamp and turn 4,021 sides of 1,706 blanks, about 162 hours for one line, and change cutters, about 14 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
-**It makes the parts of a line dearer, not cheaper.** The limit of US$150,000 leaves out workshop and pay, and those are the two places where this cell saves. In the first line it also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
+**What it brings is independence, and only a little money.** The cell costs about US$12,900. The used mill and the pay that it saves in the first line are worth about US$11,200 ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
 ## Pallets, bars and clamps
 
