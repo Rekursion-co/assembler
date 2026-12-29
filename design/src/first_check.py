@@ -398,6 +398,9 @@ def days(P, X, B):
     plugs = next((f(r['quantity']) for r in X['order.csv'] if r['item'].startswith('plug housing') and r['who'].startswith(f'{long_} motor cables')), 0)  # fmt: skip
     if plugs < 2 * long_:
         bad.append(f'order.csv: {plugs:g} plugs for {long_} motor cables with two plugs each, finding F166')
+    for r in X['order.csv']:
+        if r['item'].startswith('D2MQ') and '-105' not in r['part_number']:
+            bad.append(f"order.csv: {r['part_number']} has silver contacts, and an input sends 2.3 mA, finding F205")
     done = {r['place'] for r in X['Plan/line.csv']}
     lost = [m for m in P.work if m not in done and not any(r['place'].startswith(m) for r in X['Plan/line.csv'])]
     bad += [f'line.csv: nobody builds {m}' for m in lost]
@@ -638,6 +641,7 @@ def plant(P, X, B, build):
         ('a line of the order is lost', lambda Y: drop(Y, 'order.csv', item=f'^{re.escape(sensor)}$')),
         ('one sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item=f'^{re.escape(sensor)}$')),
         ('half a piece', lambda Y: put(Y, 'order.csv', dict(quantity='3.5'), how='^catalogue')),
+        ('the small switch with silver contacts', lambda Y: put(Y, 'order.csv', dict(part_number='D2MQ-1'), item='^D2MQ')),
         ('a part number is gone', lambda Y: put(Y, 'order.csv', dict(part_number=''), how='^catalogue')),
         ('a page is gone', lambda Y: put(Y, 'order.csv', dict(source=''), how='^catalogue')),
         ('a page that nobody has opened', lambda Y: put(Y, 'order.csv', dict(source='https://example.com/part'), how='^catalogue')),  # fmt: skip
