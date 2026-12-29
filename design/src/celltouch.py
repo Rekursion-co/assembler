@@ -1,0 +1,237 @@
+"""Bodies that may touch each other: how deep, and in which steps of a program?
+
+python design/src/celltouch.py [Cell ...] [--still] [--procs 2] [--table] [--test]
+
+design/<Cell>/inputs/may_touch.csv says which bodies are meant to touch, and cellclash.py leaves such a pair out for the whole way. So a line for a wanted
+touch can hide a hit somewhere else. Here each line has ends: `deep`, the most mm that the two may stand in each other, and `steps`, words of
+station and step in which they may, with | between them ("as drawn" is the cell before it moves). This program plays the same moves as cellclash.py, with its bodies,
+and looks at all pairs: those without a line may not touch at all, those with a line only within its ends. A line without `deep` is a fault.
+How deep: the longest unbroken way through both bodies, along the axis on which it is the shortest. So a tool between two arms of a clip counts each arm.
+--table shows for each line how deep the two really stand in which step. --still leaves the moves out.
+"""
+
+import math
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import cellclash as cc
+import cellsets
+import numpy as np
+
+# mm: faces that only lie on each other. More has to be seen in a step or as drawn, or the line allows too much
+NONE = 0.3
+DRAWN = 'as drawn'
+# the lists of the axis cell come from its src/lists.py, which plays all trays with these ends and says itself what no tray needs
+LISTS = {'Axis'}
+
+
+def common(a, pa, b, pb):
+    """A point that lies in both bodies and how deep they stand in each other there, or None."""
+    (alo, ahi), (blo, bhi) = cc.bounds(pa, a.lo, a.hi), cc.bounds(pb, b.lo, b.hi)
+    lo, hi = np.maximum(alo, blo), np.minimum(ahi, bhi)
+    if (hi - lo < 2 * cc.TIGHT).any():
+        return None
+    P = lo + (hi - lo) * cc.UNIT
+    on = a.has((P - pa[1]) @ pa[0], cc.TIGHT)
+    if on.any():
+        on &= b.has((P - pb[1]) @ pb[0], cc.TIGHT)
+    if not on.any():
+        return None
+    ways = []
+    for k in range(3):
+        run, most = np.zeros((cc.GRID, cc.GRID), int), 0
+        for q in np.moveaxis(on.reshape(cc.GRID, cc.GRID, cc.GRID), k, 0):
+            run = (run + 1) * q
+            most = max(most, run.max())
+        ways.append(most * (hi - lo)[k] / cc.GRID)
+    return P[on][0], float(min(ways))
+
+
+class Rules:
+    """The lines of may_touch.csv with their ends, and what was seen of each."""
+
+    def __init__(s, cell, rows=None):
+        s.rows = cc.rows(cell, 'inputs/may_touch.csv') if rows is None else rows
+        s.lines = [(r['a'], r['b'], float(r.get('deep') or 'nan'), [w for w in (r.get('steps') or '').split('|') if w]) for r in s.rows]  # fmt: skip
+        s.seen, s.of = {}, {}
+
+    def find(s, a, b):
+        if (a, b) not in s.of:
+            fits = lambda n, rule: rule == '*' or n == rule or n.startswith(rule + ' ') or '=' + n == rule
+            s.of[a, b] = [i for i, (p, q, _, _) in enumerate(s.lines) if fits(a, p) and fits(b, q) or fits(b, p) and fits(a, q)]  # fmt: skip
+        return s.of[a, b]
+
+    def let(s, a, b, mm, step):
+        """May these two stand so deep in each other in this step?"""
+        ok = False
+        for i in s.find(a, b):
+            _, _, deep, words = s.lines[i]
+            T = s.seen.setdefault((i, step), [0.0, set()])
+            T[0] = max(T[0], mm)
+            T[1].add((a, b))
+            ok = ok or mm <= deep + 0.05 and (not words or any(w in step for w in words))
+        return ok
+
+    def add(s, seen):
+        for k, (mm, who) in seen.items():
+            T = s.seen.setdefault(k, [0.0, set()])
+            T[0], T[1] = max(T[0], mm), T[1] | who
+
+    def idle(s):
+        """Lines that have no end, or that allow much more than anybody needs."""
+        out = []
+        for i, (a, b, deep, words) in enumerate(s.lines):
+            L = {step: mm for (j, step), (mm, _) in s.seen.items() if j == i}
+            if math.isnan(deep):
+                out.append(f'{a} and {b}: this line has no end')
+            elif deep > NONE and not L:
+                out.append(f'{a} and {b}: may stand {deep:g} mm in each other, but they never do')
+            elif deep > 1.5 * max(L.values(), default=0.0) + 1.0:
+                out.append(f'{a} and {b}: may stand {deep:g} mm in each other, but {max(L.values()):.1f} is the most')
+            out += [f'{a} and {b}: no step "{w}" in which they touch' for w in words if not any(w in q for q in L)]
+        return out
+
+    def table(s):
+        for i, (a, b, deep, words) in enumerate(s.lines):
+            L = {step: v for (j, step), v in s.seen.items() if j == i}
+            print(f'    {a} and {b}, may be {deep:g} mm{" in " + ", ".join(words) if words else ""}:' + ('' if L else ' they never touch'))  # fmt: skip
+            for step, (mm, who) in sorted(L.items()):
+                print(f'        {mm:5.1f}  {step}  ({" and ".join(min(who))}{f", {len(who)} pairs" if len(who) > 1 else ""})')  # fmt: skip
+
+
+class Play(cc.Play):
+    """Plays a program as cellclash.py does, with the ends of each line."""
+
+    def __init__(s, c, motor, busy, moves=None, sizes=None, rules=None):
+        s.rules = rules or Rules(c.name)
+        super().__init__(c, motor, busy, moves, sizes)
+
+    def fine(s, a, b):
+        return False
+
+    def meet(s, a, pa, b, pb, turn):
+        if a.name in s.pieces or b.name in s.pieces:
+            return common(a, pa, b, pb)
+        key = a.name, b.name, turn, *np.round(pa[0].T @ (pb[1] - pa[1]), 3)
+        if key not in s.known:
+            s.known[key] = common(a, pa, b, pb)
+        return s.known[key]
+
+    def hit(s, a, b, found, when):
+        if not isinstance(
+            found, tuple
+        ):  # a piece that is laid on the group of this body: where they stand does not change with the moves
+            found = found, 0.0
+        p, mm = found
+        step = when[len(s.motor) + 1 :]  # station and step
+        if not s.rules.let(a, b, mm, step):
+            more = f', {mm:.1f} mm deep' if s.rules.find(a, b) else ''
+            s.hits.setdefault(f'{a} hits {b}', f'{when} at {p[0]:.0f} {p[1]:.0f} {p[2]:.0f}{more}')
+
+
+def standing(c, rules):
+    known = {}
+    poses = [c.pose(b.group, c.home, known) for b in c.parts]
+    lo, hi = map(np.array, zip(*(cc.bounds(p, b.lo, b.hi) for p, b in zip(poses, c.parts))))
+    bad = []
+    for i, j in cc.pairs(lo, hi, lo, hi):
+        if i < j:
+            q = common(c.parts[i], poses[i], c.parts[j], poses[j])
+            if q and not rules.let(c.parts[i].name, c.parts[j].name, q[1], DRAWN):
+                bad.append(f'{c.parts[i].name} in {c.parts[j].name}, {q[1]:.1f} mm')
+    return bad
+
+
+def played(job):
+    cell, motor, busy, rows, change = job
+    c = cc.Cell(cell)
+    if change:
+        change(c)
+    p = Play(c, motor, busy, rules=Rules(cell, rows))
+    return p.hits, p.beyond, p.poses, p.rules.seen
+
+
+def check(cell, pool, still, table):
+    c, rules = cc.Cell(cell), Rules(cell)
+    bad, poses = [f'as drawn: {t}' for t in standing(c, rules)], 0
+    if not still:
+        motors = list(dict.fromkeys(r['motor'] for r in cc.rows(cell, 'data/moves.csv')))
+        busy = (False, True) if cc.rows(cell, 'data/busy.csv') else (False,)
+        for hits, beyond, n, seen in pool.map(played, [(cell, m, w, None, None) for m in motors for w in busy]):
+            bad += [f'{k} ({v})' for k, v in hits.items()] + sorted(beyond)
+            poses += n
+            rules.add(seen)
+        bad += [t for t in rules.idle() if cell not in LISTS or 'has no end' in t]
+    pairs = {(i, *q) for (i, _), (_, who) in rules.seen.items() for q in who}
+    print(f'{cell}: {len(rules.lines)} lines, {len(pairs)} pairs that touch, {poses} positions, {len(bad)} faults', flush=True)  # fmt: skip
+    for t in bad[:60]:
+        print('   ', t)
+    if table:
+        rules.table()
+    return len(bad)
+
+
+def shifted(moves, words, axis, by, only=None):
+    """These moves with one axis further in all steps that have the words. only: the first steps of the program are enough."""
+    out = []
+    for r in moves[:only]:
+        to = dict(q.split('=') for q in r['to'].split(';') if q)
+        if words in r['what'] and axis in to:
+            to[axis] = f'{float(to[axis]) + by:g}'
+        out.append(r | dict(to=';'.join(f'{k}={v}' for k, v in to.items())))
+    return out
+
+
+def test():
+    """Faults that a line without ends would hide. Each has to be noticed."""
+
+    def play(cell, motor, change=lambda M: M, lines=None):
+        M = change([r for r in cc.rows(cell, 'data/moves.csv') if r['motor'] == motor])
+        p = Play(cc.Cell(cell), motor, False, M, rules=Rules(cell, lines))
+        return [f'{k} ({v})' for k, v in p.hits.items()], p.rules
+
+    def square(M):
+        """The ground bar as it lay until somebody looked: square to the cell, so that it hit ring and cone, and two lines allowed it."""
+        first, n = next(i for i, r in enumerate(M) if 'turns the part' == r['what'] and r['to'] == 'C=84'), 0
+        for r in M[first:]:
+            r['to'] = r['to'].replace('C=84', 'C=90')
+            if r['what'] == 'over the ball':
+                r['to'] = f'X={-220 + 31 * min(n, 20 - n)};Y=160'
+                n += 1
+        assert n == 21
+        return M
+
+    def wider(cell, name, **new):
+        """The lines of a cell with other ends for one of them."""
+        L = cc.rows(cell, 'inputs/may_touch.csv')
+        next(r for r in L if r['a'] == name).update(new)
+        return L
+
+    clip = next(i for i, r in enumerate(cc.rows('Mill', 'data/moves.csv')) if r['what'] == 'into the clip') + 1
+    lathe = 'longest screw'
+    F = [
+        ('the ground bar lies square and hits the cone', 'Cutter', lambda: play('Gauge', 'ground bar', square)[0]),
+        ('the wheel goes 3 mm into the bar and not 1', 'large wheel hits bar', lambda: play('Lathe', lathe, lambda M: shifted(M, 'thread', 'X', 2.0))[0]),
+        ('the wheel cuts in a step in which it should not', 'large wheel hits bar', lambda: play('Lathe', lathe, lambda M: [r | dict(what=r['what'].replace('thread', 'way back')) for r in M])[0]),
+        ('a tool goes 6 mm too far into its clip', 'Tool clip', lambda: play('Mill', 'tools 1', lambda M: shifted(M, 'into the clip', 'X', -6.0, clip))[0]),
+        ('a line without an end', 'has no end', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep=''))[1].idle()),
+        ('a line that allows 9 mm where 4 are enough', '3.6 is the most', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', deep='9'))[1].idle()),
+        ('a line for a touch that never comes', 'they never do', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift nut', deep='2'))[1].idle()),
+        ('a line for a step that no program has', 'no step "knocks"', lambda: play('Lift', 'Axis lift', lines=wider('Lift', 'Axis lift door lock key', steps='door|knocks'))[1].idle()),
+    ]  # fmt: skip
+    seen = []
+    for name, word, f in F:
+        found = [t for t in f() if word in t]
+        seen.append(bool(found))
+        print('noticed' if found else 'MISSED ', name, found[:1], flush=True)
+    print(f'planted faults noticed: {sum(seen)} of {len(seen)}')
+    return not all(seen)
+
+
+if __name__ == '__main__':
+    if '--test' in sys.argv:
+        sys.exit(test())
+    n = int(sys.argv[sys.argv.index('--procs') + 1]) if '--procs' in sys.argv else 2
+    names = [a for a in sys.argv[1:] if not a.startswith('--') and not a.isdigit()] or cellsets.ALL
+    with ProcessPoolExecutor(n) as pool:
+        sys.exit(sum(check(q, pool, '--still' in sys.argv, '--table' in sys.argv) for q in names) > 0)
