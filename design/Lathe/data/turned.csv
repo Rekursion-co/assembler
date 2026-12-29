@@ -405,6 +405,10 @@ Motors Quill sleeve,cell,1,0,steel,11.2 x 18,turned 11.2 x 18 562e77,12.0,"turni
 Motors Wind disc,cell,1,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
 Motors Wind riser,cell,1,0,aluminium,88 x 16,,,,,,,,thicker than 30 mm,too thick
 Motors Spool pin,cell,1,0,steel,16 x 223,,,,,,,,"too thin for its length: it gives way by 86 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
+Motors Wire wheel,cell,1,0,aluminium,56 x 22,,,,,,,,thicker than 30 mm,too thick
+Motors Felt post,cell,1,0,aluminium,14 x 17,turned 14 x 17 d84c5f,14.0,"turning tool, drill 3.4",,,2.15,4.5,,
+Motors Felt disc,cell,1,0,aluminium,14 x 1,,,,,,,,"only 0.2 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Motors Felt cap,cell,1,0,aluminium,12 x 1.5,,,,,,,,"only 0.6 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Motors Press pin,cell,1,0,steel,25 x 57,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Motors Pin stop ring,cell,1,0,steel,25 x 9.68,turned 25 x 9.68 aad07a,25.0,"turning tool, drill 8, boring bar 6",,,7.2,5.0,,
 Motors Pin cap,cell,1,0,steel,28 x 9,turned 28 x 9 3eb750,28.0,"turning tool, drill 6.6, boring bar 4",,,3.69,5.0,,

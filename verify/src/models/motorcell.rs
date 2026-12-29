@@ -660,13 +660,30 @@ pub fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
         if spans[0].0.abs() > 0.3 {
             bad.push(format!("{who}: its head stands {:.1} mm off", spans[0].0));
         }
-        if spans.windows(2).any(|w| (w[1].0 - w[0].1).abs() > 0.3) {
-            let gaps: Vec<String> = spans.windows(2).map(|w| format!("{:.1}", w[1].0 - w[0].1)).collect();
+        let (last, tip) = (spans[spans.len() - 1], sink + long);
+        // a part that lies inside the one before it is a plug in a tube
+        let mut outer = vec![spans[0]];
+        for q in &spans[1..] {
+            let o = outer[outer.len() - 1];
+            if q.0 < o.0 - 0.3 || q.1 > o.1 + 0.3 {
+                outer.push(*q);
+            }
+        }
+        let mut gaps: Vec<f64> = outer.windows(2).map(|w| w[1].0 - w[0].1).collect();
+        if outer.len() < spans.len() {
+            // the screw has to stand in metal all the way, or it would squeeze the tube
+            let end = tip.min(last.1);
+            let empty = (-20..1200)
+                .map(|i| (i as f64 + 0.5) * step)
+                .filter(|t| *t > spans[0].0 && *t < end && !names.iter().any(|n| on(by[n], *t)))
+                .count();
+            gaps.push(empty as f64 * step);
+        }
+        if gaps.iter().any(|g| g.abs() > 0.3) {
+            let gaps: Vec<String> = gaps.iter().map(|g| format!("{g:.1}")).collect();
             bad.push(format!("{who}: gap of {} mm between the parts", gaps.join(", ")));
             continue;
         }
-        let last = spans[spans.len() - 1];
-        let tip = sink + long;
         let bite = tip.min(last.1) - last.0;
         // steel holds with one diameter of thread, aluminium wants more. The makers of small motors and blocks give less
         let bought = listed.iter().any(|p| p["name"] == *names[names.len() - 1] && &p["make"] == "buy");
