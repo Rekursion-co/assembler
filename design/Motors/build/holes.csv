@@ -697,7 +697,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 696,147,East wall,72,make,12,133,165,+x,3.3,1.5,no,bore,,,,,Rivets 7
 697,147,East wall,72,make,12,133,250,+x,3.3,1.5,no,bore,,,,,Rivets 7
 698,147,East wall,72,make,12,133,335,+x,3.3,1.5,no,bore,,,,,Rivets 7
-699,147,East wall,72,make,12,35,317,+x,50.6,1.5,no,bore,,,,,"free for Smoke hose, 0.6 play"
+699,147,East wall,72,make,12,35,318,+x,50.6,1.5,no,bore,,,,,"free for Smoke hose, 0.6 play"
 700,147,East wall,72,make,12,57,385,+x,36,1.5,no,bore,,,,,"free for Collimator, 1 play"
 701,147,East wall,72,make,13.5,27,6,-x,3.4,1.5,yes,clearance,,,,199,Cut deck
 702,147,East wall,72,make,13.5,107,6,-x,3.4,1.5,yes,clearance,,,,201,Cut deck
@@ -3394,12 +3394,11 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 3393,645,Riser 2,254,make,50,29,264,+y,4.5,1,no,bore,,,,,
 3394,645,Riser 2,254,make,74,0,264,+y,10,1,no,bore,,,,,
 3395,645,Riser 2,254,make,74,29,264,+y,4.5,1,no,bore,,,,,
-3396,647,Smoke duct,256,make,0,72,778,+x,50,1,no,bore,,,H7,,Smoke hose
-3397,647,Smoke duct,256,make,1,72,778,+x,50,1,no,bore,,,,,
-3398,647,Smoke duct,256,make,99,58,27,+x,50,1,no,bore,,,H7,,Smoke hose 2
-3399,647,Smoke duct,256,make,15,0,450,+y,10,1,no,bore,,,,,
-3400,647,Smoke duct,256,make,15,29,450,+y,4.5,1,no,bore,,,,,
-3401,647,Smoke duct,256,make,50,0,450,+y,10,1,no,bore,,,,,
-3402,647,Smoke duct,256,make,50,29,450,+y,4.5,1,no,bore,,,,,
-3403,647,Smoke duct,256,make,85,0,450,+y,10,1,no,bore,,,,,
-3404,647,Smoke duct,256,make,85,29,450,+y,4.5,1,no,bore,,,,,
+3396,647,Smoke duct,256,make,0,72,779,+x,50,1,no,bore,,,H7,,Smoke hose
+3397,647,Smoke duct,256,make,99,58,27,+x,50,1,no,bore,,,H7,,Smoke hose 2
+3398,647,Smoke duct,256,make,15,0,450,+y,10,1,no,bore,,,,,
+3399,647,Smoke duct,256,make,15,29,450,+y,4.5,1,no,bore,,,,,
+3400,647,Smoke duct,256,make,50,0,450,+y,10,1,no,bore,,,,,
+3401,647,Smoke duct,256,make,50,29,450,+y,4.5,1,no,bore,,,,,
+3402,647,Smoke duct,256,make,85,0,450,+y,10,1,no,bore,,,,,
+3403,647,Smoke duct,256,make,85,29,450,+y,4.5,1,no,bore,,,,,
