@@ -15,7 +15,7 @@ import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, lie, loops as cable, pull, turn
+import cells, disc, jobs, lie, loops as cable, pull, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -582,8 +582,9 @@ def work(t, units):
     """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
     p = D / t.cell / 'data'
     if t.cell == 'Mill':
+        secs = {q['name']: q for q in disc.load()[0]}
         return [
-            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), programs=r['programs'].split('|')), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), filling=secs[r['pallet']]['filling'], tall=secs[r['pallet']]['tall'], secs={c: round(v) for c, v in sorted(secs[r['pallet']]['secs'].items())}, programs=r['programs'].split('|')), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
@@ -756,7 +757,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
@@ -766,7 +767,7 @@ def rules(t, sig, units, lists):
             t.wrong(f"rule {r['station']} | {r['what']}: no unit {r['unit']}")
         if r['job'] and not any(re.fullmatch(r['job'], n) for n in lists):
             t.wrong(f"rule {r['station']} | {r['what']}: no list {r['job']}")
-        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again'):
+        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again', 'cutters changed'):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
                 for L in lists.values()

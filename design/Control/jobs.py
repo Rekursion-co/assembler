@@ -5,6 +5,7 @@ rows() makes the played rows again from it, always the same, so that a job can g
 """
 
 import math, pathlib, re
+import disc
 
 
 def params(q, spec):
@@ -203,7 +204,8 @@ def blocks(q):
 def mill(q, unit, spec):
     """One filling of the store, up to three pallets: in through the hatch, onto the table, one cutter after the other, back.
 
-    The three belong together because the shelves were played in this order. Cutters stand in the disc in the order of the list.
+    The three belong together because the shelves were played in this order. Before a pallet a person changes cutters in the disc when it needs others, see disc.py. The new ones are
+    measured at once, while that person still stands there.
     """
     p = spec.get('par', {})
     if 'pallets' not in p:
@@ -211,6 +213,11 @@ def mill(q, unit, spec):
     B, out = blocks(q), []
     if len(p['pallets']) > 3:
         raise ValueError('the store has three shelves')
+    for one in p['pallets'][1:]:
+        if one.get('tall'):
+            raise ValueError(
+                f"{one['name']} carries high blanks: nothing may lie on the shelf above it, so it has to be the first of its job"
+            )
     for k, L in enumerate(
         B['hatch']
     ):  # the shelves go up to the top one as in the played list, a person comes only where a pallet is missing
@@ -218,16 +225,32 @@ def mill(q, unit, spec):
             out += [r + [None, dict(pallet=p['pallets'][k]['name'])] for r in L]
         else:
             out += L[:1]
+    v = q['values']
+    h = v['wear_h_steel' if p.get('metal') == 'steel' else 'wear_h_soft']
+    try:
+        stand = disc.fill(p['pallets'], p.get('disc'), p.get('worn'), h, disc.often(q))
+    except ValueError as e:
+        raise ValueError(f"{', '.join(one['name'] for one in p['pallets'])}: {e}")
+
+    def tool(c, k):
+        T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][c]]
+        by = B['place'][k - 1] - T[0][3]['Mill/Disc']
+        for r in T:
+            if 'Mill/Disc' in r[3]:
+                r[3]['Mill/Disc'] = round(r[3]['Mill/Disc'] + by, 3)
+        return T
+
     for s, one in enumerate(p['pallets']):
+        at_, new, now = stand[s]
+        if new:
+            do = disc.say('Mill', new, p.get('disc') or s)
+            fresh = [c for *_, c, f in new if f]
+            out.append([0, 'change', 'cutters changed', {}, '', '', '', unit, None, dict(do=do, now=now, fresh=fresh)])
         out += B['fetch'][s]
-        if len(one['cutters']) > 16:
-            raise ValueError(f"{one['name']} needs {len(one['cutters'])} cutters and the disc holds 16")
-        for k, c in enumerate(one['cutters']):
-            T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][c]]
-            by = B['place'][k] - T[0][3]['Mill/Disc']
-            for r in T:
-                if 'Mill/Disc' in r[3]:
-                    r[3]['Mill/Disc'] = round(r[3]['Mill/Disc'] + by, 3)
+        for k, _, c, _ in new:
+            out += [[*r, *[None] * (9 - len(r)), dict(cutter=c, pallet=one['name'])] for r in tool(c, k) if r[1] != 'mill']  # fmt: skip
+        for c in one['cutters']:
+            T = tool(c, at_[c])
             at = [i for i, r in enumerate(T) if r[1] == 'mill']
             way, more = cutting(q, one, c, T[at[0] : at[-1] + 1])
             if way:

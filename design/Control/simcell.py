@@ -8,7 +8,7 @@ Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tr
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
 """
 
-import bisect, copy, json, math, pathlib, random, re, sys, collections as C
+import bisect, copy, json, math, pathlib, random, re, sys, zlib, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -332,6 +332,9 @@ class World:
         s.tray = 1
         s.filled = {}
         s.tool = None
+        s.disc = None  # what the person has put into the disc of the mill. None: what the program believes
+        s.fresh = []  # cutters that came new into their holders
+        s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
         s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
         s.size = 0.0
@@ -695,6 +698,18 @@ class World:
         if s.table and a > 1:
             s.table, s.hangs = False, True
 
+    def stands(s):
+        """The cutter that is really in the spindle."""
+        d = s.disc or s.m('Mill/Z').disc
+        return d[s.tool] if d and s.tool is not None else ''
+
+    def setter(s):
+        """No holder is as long as the table says: a person sets it by hand, on half a millimetre."""
+        c = s.stands()
+        if not s.last('Mill/Z')[0].startswith('touches it') or 'broken' in s.gone or c not in s.q['values']['setter_Z']:
+            return False
+        return s.z('Mill/Z') < s.q['values']['setter_Z'][c] + s.longer.get(c, by_hand(c))
+
     # --- contact with parts ---
     def last(s, n):
         """The last move of the unit of this axis that went to its end, and where the drawing has the axis now."""
@@ -930,7 +945,7 @@ class World:
         if n == 'Tool held':
             return not down and s.tool is not None
         if n == 'Tool setter':
-            return s.beyond('Mill/Z', 'touches it', 0.3) > 0 and 'broken' not in s.gone
+            return s.setter()
         if n == 'Air pressure':
             return s.air() > 6.0
         if n.startswith('Bin code'):
@@ -1043,6 +1058,7 @@ class Person:
         if v and not v['opened']:
             s.said.append(v['say'])
             w.shut = False
+            s.reads(w, v['say'])
             if cell.name == 'Lift' and ('tray' not in w.gone if 'Lay the tray' in v['say'] else 'take' not in w.gone):
                 w.strips = 'Lay the tray' in v['say']
         elif v and not w.shut:
@@ -1054,6 +1070,22 @@ class Person:
         elif ask:
             s.said += [m.at_wait for m in cell.m.values() if m.at_wait]
             cell.done(next((w.typed(m) for m in cell.m.values() if m.number), None))
+
+    def reads(s, w, text):
+        """Changes the cutters that the sentence names."""
+        L = re.findall(r'place (\d+): (\w+(?:\.\d)?)( new)?', text) if 'cutters in the disc' in text else []
+        if L:
+            w.disc = w.disc or [''] * 16
+        for k, c, new in L:
+            w.disc[int(k) - 1] = c
+            if new and c not in w.gone:  # in a test somebody may forget it
+                w.fresh.append(c)
+                w.longer[c] = by_hand(f'{c} {len(w.fresh)}')
+
+
+def by_hand(c):
+    """mm by which a person sets this holder too long or too short, half a millimetre at most."""
+    return zlib.crc32(c.encode()) % 100 / 100 - 0.5
 
 
 def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=None):

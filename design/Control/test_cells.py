@@ -775,7 +775,7 @@ def plan(film):
 
     def first(n, wrong):
         """The first order that sees a value that does not fit. A guard counts from its beginning."""
-        return next((t for t, _, do, what, r in film.used if (what == n or r.get('hard') == n) and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict', 'angle', 'least', *TURNS) and wrong(do, r)), None)  # fmt: skip
+        return next((t for t, _, do, what, r in film.used if (what == n or r.get('hard') == n) and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'length', 'verdict', 'angle', 'least', *TURNS) and wrong(do, r)), None)  # fmt: skip
 
     def add(name, plant, t, *words):
         out.append((name, plant, t, words))
@@ -793,7 +793,7 @@ def plan(film):
                     n,
                     lambda do, r: do in ('prove', 'guard')
                     and bool(r['want']) != bool(v)
-                    or do in ('touch', 'press')
+                    or do in ('touch', 'press', 'length')
                     and not v,
                 )
                 if (
@@ -872,7 +872,7 @@ def plan(film):
             back = lambda rig, a=a, much=much: rig.B.d[a['drives'][1]].update(back=much * a['per_mm'])
             add(f'one of two motors of {short} stays {much:.2f} mm behind', back, T[0], 'sides are')
     # what is missing, broken or open
-    at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
+    at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'length', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
     gone = lambda *g: lambda rig: rig.w.gone.update(g)
     mean = dict(  # moments of the axis cell that no signal names
         probe=lambda do, r: do in ('trace', 'play'),
@@ -1800,6 +1800,95 @@ def finds(n=12):
     return n, bad
 
 
+def cutters():
+    """Which cutter stands where in the tool disc of the mill (findings F208, F209). A person brings a whole filling at once, a worn cutter is asked for in time,
+    and one that sits too long or too short stops the mill before it comes over a part."""
+    bad, n, d = [], 0, str(folder())
+    names = lambda *C_, **more: dict(name='pallet', dry=True, cutters=list(C_)) | more
+
+    def load(rig, *pallets):
+        return rig.add('x', dict(list='mill', pieces=len(pallets), par=dict(metal='alu', rpm=6000, nc=d, pallets=list(pallets))))  # fmt: skip
+
+    def case(name, first, then, second, want, asked=None, look=lambda rig: ''):
+        nonlocal n
+        n += 1
+        rig = Rig('Mill')
+        rig.S.going = True
+        why = load(rig, *first) or rig.run() if first else ''
+        then(rig)
+        k = len(rig.man.said)
+        why = why or load(rig, *second) or rig.run()
+        said, m = rig.man.said[k:], rig.cell.m['Mill']
+        if (want not in why) if want else why:
+            bad.append(f'Mill, {name}: {why or "nobody noticed it"}')
+        have = tuple(len({t for t in said if words in t}) for words in ('another length', 'change these cutters'))
+        if asked and have != asked:
+            bad.append(f'Mill, {name}: the person was asked {have} and not {asked}')
+        if not want and m.disc != rig.w.disc:
+            bad.append(f'Mill, {name}: the program believes {m.disc}, there stands {rig.w.disc}')
+        more = look(rig)
+        more and bad.append(f'Mill, {name}: {more}')
+
+    def other(rig):
+        d = rig.w.disc
+        a, b = d.index('E10'), d.index('D8')
+        d[a], d[b] = d[b], d[a]
+
+    def over(rig):
+        m = rig.cell.m['Mill']
+        L = m.cfg['moves'].get(m.job or '', ())
+        return '' if L and not any(q['what'].startswith('mill') for q in L[: m.k + 1]) else 'it stopped after the cutter was over the part'  # fmt: skip
+
+    def sharp(rig):
+        w = rig.cell.m['Mill'].worn.get('E10')
+        return '' if (w or 0.0) < 0.5 and rig.w.fresh == ['E10'] else f'E10 counts as worn by {w}, new came {rig.w.fresh}'  # fmt: skip
+
+    def works(rig):
+        m, q = rig.cell.m['Mill'], rig.cell.q
+        f = {c: cells.jobs.cutting(q, real, c, played(c))[0] for c in real['cutters']}
+        want = {c: cells.way_of(w).seconds / 3600 / q['values']['wear_h_soft'] for c, w in f.items()}
+        return '' if all(abs(m.worn.get(c, 0) - v) < 0.02 * v + 1e-5 for c, v in want.items()) else f'worn {m.worn}, the programs take {want}'  # fmt: skip
+
+    def played(c):
+        T = jobs.blocks(cells.load('Mill'))['tool'][c]
+        at = [i for i, r in enumerate(T) if r[1] == 'mill']
+        return T[at[0] : at[-1] + 1]
+
+    new = lambda mm: lambda rig: rig.w.longer.update(D8=mm)
+    gone = lambda v: lambda rig: setattr(rig.cell.m['Mill'], 'worn', dict(E10=v))
+    none = lambda rig: None  # noqa: E731
+    two, eight = names('E10', 'D8'), names('D8')
+    real = dict(name='pallet', cutters=['E10', 'D3.3'], programs=['plate.txt@20,20'], nc=d)
+    group = dict(filling=['E10', 'D8', 'T4', 'D3.3'])
+    hour = lambda h: dict(secs=dict(E10=3600 * h))
+
+    def keeps(rig):
+        gone(0.97)(rig)
+        rig.w.gone.add('E10')
+
+    case(
+        'high blanks under another pallet', [], none, [two, names('E10', tall=1)], 'nothing may lie on the shelf above'
+    )
+    case('high blanks on the top shelf', [], none, [names('E10', 'D8', tall=1), two], '', (0, 1))
+    case('the same cutters again', [two], none, [names('D8', 'E10')], '', (0, 0))
+    case('one more cutter', [two], none, [names('D8', 'T4')], '', (0, 1))
+    case('the whole filling comes at once', [names('E10', **group)], none, [names('T4', **group), names('D3.3', **group)], '', (0, 0))  # fmt: skip
+    case('three pallets with three sets of cutters', [], none, [two, names('T4'), names('E6', 'H10L')], '', (0, 1))
+    case('a new cutter in its holder', [two], new(-0.8), [eight], '', (1, 0))
+    case('a longer new cutter in its holder', [two], new(0.8), [eight], '', (1, 0))
+    case('a holder that is far too long', [two], new(3.0), [eight], 'longer than the table says', look=over)
+    case('a holder that is far too short', [two], new(-3.0), [eight], 'does not touch the setter', look=over)
+    case('too long from the beginning', [], new(3.0), [two], 'longer than the table says', look=over)
+    case('too short from the beginning', [], new(-3.0), [two], 'does not touch the setter', look=over)
+    case("two cutters in each other's place", [two], other, [names('D8', 'E10')], 'setter')
+    case('a cutter that would wear out on this pallet', [two], gone(0.97), [names('E10', **hour(1))], '', (0, 1), sharp)
+    case('one that lasts', [two], gone(0.9), [names('E10', **hour(1))], '', (0, 0))
+    case('one that would wear out on the last pallet of three', [two], gone(0.9), [names('E10', **hour(1))] * 3, '', (0, 1), sharp)  # fmt: skip
+    case('the person leaves the worn one in', [two], keeps, [names('E10', **hour(1))], '', None, lambda rig: '' if any('as long as the old one' in t for t in rig.man.said) else 'nobody noticed it')  # fmt: skip
+    case('the program counts how long a cutter works', [], none, [real], '', (0, 1), works)
+    return n, bad
+
+
 def queue(cell):
     """Counts, refuses what was never played, and keeps its list over a new start."""
     out = []
@@ -1883,6 +1972,8 @@ def work(job):
         out['n'], out['bad'] = both(60 if long else 10)
     elif what == 'finds':
         out['n'], out['bad'] = finds(24 if long else 8)
+    elif what == 'cutters':
+        out['n'], out['bad'] = cutters()
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1925,6 +2016,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
+    J += [('Mill', 'cutters', long, bool(show))] * ('Mill' in names)
     J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
@@ -1943,6 +2035,8 @@ def main():
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'wire':
                 print(f"Motors: {r['n']} brakes and load cells of the wire that are old or broken, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'cutters':
+                print(f"Mill: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'both':
                 print(f"Axis and Lift together: four trays {r['n']} times, {r['n'] - 1} times with a stop on the way, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'finds':

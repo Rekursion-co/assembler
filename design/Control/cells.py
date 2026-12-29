@@ -13,7 +13,7 @@ import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, jobs, lie, partlists, track, trays, turn
+import runtime as R, disc, jobs, lie, partlists, track, trays, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
@@ -22,6 +22,7 @@ BESIDE = (
 )
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
+COARSE, FINE = 0.25, 0.02  # mm in which a cutter comes to its setter, first to find it and then to measure it
 READS = 30  # and so many readings without a change: a fast pulse that is read now and then looks the same by chance, half of the times
 BEAM, STANDS = (
     'Laser source beam',
@@ -555,9 +556,11 @@ class Maker:
         if d == 'trim':
             by, runs = r['value'].split('/')
             return [dict(do=d, what=X, by=by, runs=runs, want=lo, say=s.say(r, s.sig[by]))]
-        if d in ('touch', 'squeeze'):
+        if d in ('touch', 'squeeze', 'length'):
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
+            if d == 'length':
+                return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, short=s.held_back, cutter=s.par.get('cutter', ''), say=s.say(r, q))]  # fmt: skip
             out = dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))
             if q['kind'] == 'ib' and s.par.get('metal') == 'alu' and not s.on_ring:  # the ball dents it more than steel
                 out['dent'] = s.val['dent_down' if n.endswith('/Z') else 'dent_side']
@@ -599,6 +602,14 @@ class Maker:
             return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, travel=v, wide=lo, more=hi, tall=tall, high=high, piece=piece, say=s.say(r, q), early=s.say(r if 'say' in r else dict(name=X), q, 0))]  # fmt: skip
         if d == 'coil':
             return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
+        if d == 'filled':
+            return [dict(do=d, what='disc', now=s.par['now'], new=s.par['fresh'])]
+        if d == 'holder':
+            return [dict(do=d, what=X, value=v, say=s.say(r, q), most=9e9)]
+        if d == 'wear':
+            h = s.val['wear_h_steel' if s.par.get('steel') else 'wear_h_soft']
+            sec = way_of(s.moves[-1]['way']).seconds if 'way' in s.moves[-1] else s.moves[-1]['seconds']
+            return [dict(do=d, what=X, by=round(sec / 3600 / h, 5))]
         if d == 'count':
             return [dict(do=d, what=X)]
         if d == 'measure' and s.place and s.name not in s.q['played']:
@@ -852,6 +863,10 @@ class Unit(trays.Orders, R.Machine):
         s.chart = r.get('chart')  # how far the arm runs from straight, seen at a ground bar, and when
         s.faces = []  # what the ball has found at the part in the hand, see lie.py
         s.front = None  # after the pads: the direction, seen from the hand, that the end at the fixed pad looks to
+        s.disc = r.get('disc')  # the mill: which cutter stands in which place of the disc. None: nobody knows
+        s.tools = r.get('tools') or {}  # cutter -> mm that its holder was shorter than the table says, the last time
+        s.worn = r.get('worn') or {}  # cutter -> which share of its life is gone
+        s.asked = r.get('asked') or []  # cutters that a person was asked to replace and that nobody has measured since
         s.pad = r.get(
             'pad', 0.0
         )  # how far behind its drawn place the fixed pad puts the end of a part. The last part has shown it
@@ -943,6 +958,10 @@ class Unit(trays.Orders, R.Machine):
         """A new job. '' or why not."""
         if s.job or s.state != 'READY' or s.hand or s.check:
             return 'not ready'
+        if not spec.get('home') and 'pallets' in spec.get(
+            'par', {}
+        ):  # the list of jobs does not know what stands in the disc
+            spec = spec | dict(par=spec['par'] | dict(disc=s.disc, worn=s.worn))
         s.fit(job, spec)
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
@@ -974,7 +993,19 @@ class Unit(trays.Orders, R.Machine):
         """What the cell has learned and needs for the next part."""
         own = s.trays_known() if s.cell and s.cell.name == 'Axis' else {}
         return {
-            k: v for k, v in dict(ring=s.ring, deep=s.deep, chart=s.chart, pad=s.pad, trim=s.trim).items() if v
+            k: v
+            for k, v in dict(
+                ring=s.ring,
+                deep=s.deep,
+                chart=s.chart,
+                pad=s.pad,
+                trim=s.trim,
+                disc=s.disc,
+                tools=s.tools,
+                worn=s.worn,
+                asked=s.asked,
+            ).items()
+            if v
         } | own
 
     def way(s, m):
@@ -1164,6 +1195,71 @@ class Unit(trays.Orders, R.Machine):
 
     def _late(s, r):
         return s.t - s.began > r.get('most', 5.0)
+
+    def _filled(s, r, new):
+        """A person has changed cutters in the disc."""
+        s.disc = r['now']
+        s.worn = {c: v for c, v in s.worn.items() if c not in r['new']}
+        s.asked = sorted({*s.asked, *r['new']})
+        return True
+
+    def _wear(s, r, new):
+        """The cutter has worked as long as this move took."""
+        s.worn = s.worn | {r['what']: round(s.worn.get(r['what'], 0.0) + r['by'], 5)}
+        return True
+
+    def _length(s, r, new):
+        """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more in fine ones."""
+        n, way, z = r['axis'], r['way'], s.goal[r['axis']]
+        z0 = s.planned(s.job, s.k)[n]
+        s.nominal = q = s.nominal or dict(step=COARSE, got=None, far=0.0)
+        if q['got'] is None:
+            v = s.sees(r['what'])
+            if v is None:
+                return s.fail(r)
+            if v and q['step'] == COARSE:
+                if not q['far']:
+                    s.latch = f"Cutter {r['cutter']} is more than {r['short']:g} mm longer than the table says, or the setter sticks: look which cutter stands in this place of the disc ({r['what']})"
+                    return False
+                q.update(step=FINE, back=True)
+                s._go({n: z - way * 2 * COARSE}, 0.2)
+                s.seek = True
+                return False
+            if v and q.pop('back', None):
+                s.latch = f"The setter still shows a touch although the cutter went back: clean it ({r['what']})"
+                return False
+            q.pop('back', None)
+            lo, hi = s.cfg['axes'][n]['limits']
+            if v:
+                q['got'] = round(way * (z - z0) - r['short'], 4)
+                s.marks.append(q['got'])
+            elif way * (z - z0) >= r['reach'] - 1e-6 or not lo <= z + way * q['step'] <= hi:
+                return s.fail(r)
+            else:
+                q['far'] += 1
+                s._go({n: z + way * q['step']}, 0.2 if q['step'] == COARSE else 0.1)
+                s.seek = True
+                return False
+        if abs(z - z0) > 0.004:
+            s._go({n: z0}, 0.2)
+            s.seek = True
+            return False
+        return True
+
+    def _holder(s, r, new):
+        """No two holders are set equally by hand. Another length than the last time means another holder in this place, or a new cutter in the old one: only a person knows which.
+        And a new cutter that is exactly as long as the old one is probably the old one."""
+        n, got, old = r['what'], s.marks[-1], s.tools.get(r['what'])
+        if old is not None and n in s.asked and abs(got - old) <= 1.5 * FINE:
+            if not s._ask(r | dict(say=f'Cutter {n} should be a new one, but it is exactly as long as the old one. Look at it. If it is new press Done. If not press Stop and drop this job'), new):  # fmt: skip
+                return False
+        elif old is not None and n not in s.asked and abs(got - old) > r['value']:
+            more = f"{abs(got - old):.2f} mm {'shorter' if got > old else 'longer'}"
+            if not s._ask(r | dict(say=f"{r['say']} It is {more} than the last time"), new):
+                return False
+        s.tools = s.tools | {n: got}
+        s.asked = [c for c in s.asked if c != n]
+        return True
 
     def _put(s, r, new):
         n = r['what']
