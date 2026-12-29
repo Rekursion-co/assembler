@@ -49,6 +49,8 @@ Lathe,Seal air,do,,,,Seal air switch,,,keep,,,,,The switch has to come at 2 bar.
 Lathe,Seal air switch,di,,,,,,0,,3,,"The spindle gets no seal air: look at its valve, at its filter and at the hose from the motor cell. Coolant would run into the bearings","The seal air does not stop although its valve is shut: the valve is stuck, or somebody has to check the switch",
 Lathe,Tail motor current,current,400,,,,,,,4,,The centre of the tail does not press on the work: the work is missing or too short,The tail presses although it stands back: look for something that is stuck,
 Lathe,Work motor current,current,20,-1,14,,,,,3,,The work motor needs far too much current: look for a jam and for a blunt tool,,
+Lift,Axis lift tray sensor,di,,,,,,,,3,,No tray is seen on the strips: it is missing or lies crooked,A tray lies on the strips although they should be empty,Lay a tray on the strips and push it to the stop
+Lift,Axis lift gap switch,di,,,,,,,,3,,"The bronze nut is worn, the slide has come down towards the steel nut under it: a new bronze nut has to go in before the lift moves again",,"The bronze nut is in and the slide hangs on it. To see it off, take the target away"
 Mill,Spindle motor,spindle,25000,,,,,,off,12,,The spindle does not come to its speed or runs away from it: look at spindle and cutter,The spindle still turns although it is off: keep the hatches shut and call somebody,
 Mill,Suction motor,spindle,12000,,,Suction switch,,,off,12,,The suction fan does not come to its speed: look at the fan,The suction fan still turns although it is off,
 Mill,Suction switch,di,,,,,,0,,10,,"No air through the filter: it is full, or the hose is off",The suction switch shows air although the fan stands: somebody has to check the switch,

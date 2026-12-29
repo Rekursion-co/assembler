@@ -40,6 +40,9 @@ def params(q, spec):
     if cell == 'Mill':
         p.update(code=1 if metal == 'alu' else 2, other=2 if metal == 'alu' else 1)
         p.setdefault('pallet', 'the next pallet')
+    if cell == 'Lift':
+        p.setdefault('trip', 'both')
+        p.update(loaded=p['trip'] != 'down', empty=p['trip'] == 'down')
     if cell == 'Motors':
         p.setdefault('motor', spec['list'].split(',')[0])
         p.setdefault('powder', True)
@@ -55,7 +58,7 @@ def params(q, spec):
 def rows(q, unit, spec):
     if spec.get('home'):
         return [[0, 'home', 'way home', dict(p), '', '', '', unit] for p in spec['route']]
-    f = dict(Mill=mill, Lathe=lathe, Motors=motors).get(q['cell'])
+    f = dict(Mill=mill, Lathe=lathe, Motors=motors, Lift=lift).get(q['cell'])
     out = f(q, unit, spec) if f else None
     if out is not None:
         return out
@@ -70,6 +73,20 @@ def home(q, unit, name):
 def linked(q, job, name):
     """Does this line of links.csv belong to the list? A list that was not played goes home like all others. One of a turned part ends at home by itself."""
     return name not in q.get('turned', ()) and (name not in q['played'] or bool(re.fullmatch(job, name)))
+
+
+def lift(q, unit, spec):
+    """The played list brings one tray up and another one down. A trip for one of them leaves the other half out: less stands on the strips, and the way is the same."""
+    L, trip = q['lists'][spec['list']], spec.get('par', {}).get('trip', 'both')
+    k = next(i for i, r in enumerate(L) if r[2] == 'waits at the cell')
+    if trip == 'up':
+        L = L[: k + 1]
+    elif trip == 'down':
+        up = next(i for i, r in enumerate(L) if r[2] == 'goes up')
+        L = [L[0], L[up], *L[k:]]
+    elif trip != 'both':
+        raise ValueError(f'the lift knows no trip {trip}')
+    return L + home(q, unit, spec['list'])
 
 
 def lathe(q, unit, spec):

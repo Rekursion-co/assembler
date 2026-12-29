@@ -99,6 +99,23 @@ Lathe,,turned .*,load,measured by hand,,,,before,typed,{of},{size},{size}-0.3,{s
 Lathe,,turned .*,load,size at the end,,,,before,judged,{of},{size},{low},{high},,"How many mm has {of}"
 Lathe,,turned .*,turn,turns round.*|bores out.*|drills in|reams|countersinks,,,,before,on,Pump motor run,,,,,
 Lathe,,,end,,,,,,off,Radiator fan run,,,,,
+Lift,,,start,,,,,,prove,Axis lift gap switch,1,,,,
+Lift,,,start,,,,,,guard,Axis lift gap switch,1,,,,
+Lift,,,start,,,,,,prove,Axis lift tray sensor,0,,,,A tray still lies on the strips: take it out first
+Lift,,,shaft,a person puts the tray on the strips,make,,,before,person,,,,,,"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door"
+Lift,,,shaft,goes up,,,loaded,before,prove,Axis lift tray sensor,1,,,,
+Lift,,,shaft,goes up,,,loaded,before,guard,Axis lift tray sensor,1,,,,
+Lift,,,shaft,goes up,,,loaded,after,free,Axis lift tray sensor,,,,,
+Lift,,,shaft,goes up,,,empty,before,prove,Axis lift tray sensor,0,,,,
+Lift,,,shaft,the cell pulls the tray in,gone,,,before,pass,Axis lift tray sensor,0,,,,The axis cell takes the tray
+Lift,,,shaft,the cell pushes the tray out,make,,,before,pass,Axis lift tray sensor,1,,,,The axis cell brings a finished tray
+Lift,,,shaft,comes down,,,,before,prove,Axis lift tray sensor,1,,,,
+Lift,,,shaft,comes down,,,,before,guard,Axis lift tray sensor,1,,,,
+Lift,,,shaft,comes down,,,,after,free,Axis lift tray sensor,,,,,
+Lift,,,shaft,a person takes the tray,put,,,before,person,,,,,,Open the door of the lift and take the tray out. Shut the door
+Lift,,,shaft,a person takes the tray,gone,,,after,prove,Axis lift tray sensor,0,,,,The tray still lies on the strips: open the door again and take it out
+Lift,,,shaft,goes up|comes down,,,,,pace,,lift_mm_s*0.9,,,,
+Lift,,,home,way home,,,,,pace,,lift_mm_s*0.9,,,,
 Mill,,,start,,,,,,prove,Bin code {code},1,,,,
 Mill,,,start,,,,,,prove,Bin code {other},0,,,,
 Mill,,,start,,,,,,guard,Bin code {code},1,,,,

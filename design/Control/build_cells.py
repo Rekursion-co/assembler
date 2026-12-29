@@ -18,7 +18,7 @@ sys.path.insert(0, str(H))
 import cells, jobs, lie, loops as cable, turn
 
 D = H.parent
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+CELLS = cells.CELLS
 STEPMOTOR, SPINDLE = 4000, 8192  # counts of one turn: step motor with 1000 lines, motor on an ODrive
 EDGE = 1.5  # mm or degrees from home, on the side to which the axis travels: there the home switch changes
 OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
@@ -554,6 +554,13 @@ def work(t, units):
         ]
     if t.cell == 'Motors':
         return motors(t)
+    if t.cell == 'Lift':
+        name = t.moves[0]['motor']
+        a = next(a for a in t.axes if a['axis'] == name)
+        t.values['lift_mm_s'] = float(a['speed'])
+        s = float(a['high']) / cells.PACE / float(a['speed'])
+        # minutes of the cell without waiting, those of a person are an assumption
+        return [[text_, name, dict(trip=k), round(2 * s / 60, 1), m] for k, text_, m in (('both', 'one tray up and a finished one down', 2.0), ('up', 'a tray up', 1.0), ('down', 'a finished tray down', 1.0))]  # fmt: skip
     return lathe(t, units)
 
 
@@ -657,7 +664,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")

@@ -361,6 +361,11 @@ class World:
             0.0,
             {},
         )  # springs: share of their load. mm that the work is higher than on the drawing. largest force
+        s.strips, s.pull, s.open = (
+            False,
+            None,
+            False,
+        )  # lift: a tray lies on it, since when the axis cell is at it, and its shutter is open
         s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
         s.was = s.slow_s = s.dry_s = 0.0
 
@@ -373,7 +378,7 @@ class World:
         return s.bus.d[a['drives'][0]]['p'] / a['per_mm']
 
     def power(s):
-        return s.ok and s.shut and s.mains
+        return s.ok and s.shut and s.mains and not s.open
 
     def modules_start(s):
         """A new start of the program puts every output off and every analog output to zero, modbus.Module.start."""
@@ -418,6 +423,8 @@ class World:
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name == 'Mill':
             s._tool()
+        if s.name == 'Lift':
+            s._axis_cell(dt)
         if s.name == 'Lathe':
             s._bar(dt)
 
@@ -776,7 +783,7 @@ class World:
             return s.bus.rng.random() < 0.5 if s.stuck[n] == 'pulses' else s.stuck[n]
         q = s.q['signals'][n]
         if n == 'Cell may run':
-            return s.ok and s.shut
+            return s.ok and s.shut and not s.open
         if n == 'Power is on':
             return s.power()
         if n == 'Cabinet thermometer':
@@ -826,6 +833,26 @@ class World:
             L = s.m('Gauge/Pad')
             G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)
             return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Pad') - G - 0.5) * 35
+
+    def _Lift(s, n):
+        if n.endswith('gap switch'):
+            return 'nut' not in s.gone
+        return s.strips and 'crooked' not in s.gone
+
+    def _axis_cell(s, dt):
+        """The neighbour of the lift: opens its shutter when the strips stand level, takes the tray or brings one, and shuts it again. The shutter cuts the power of the lift."""
+        h = s.plant and next((m.cell.handing for m in s.plant.m.values() if getattr(m, 'cell', None) and m.cell.name == 'Lift'), None)  # fmt: skip
+        A = next(iter(s.axis))
+        if s.pull is None:
+            if h and h['away'] is None and 'neighbour' not in s.gone and abs(s.z(A) - s.axis[A]['limits'][1]) < 0.5:
+                s.pull = s.bus.now
+            return
+        t = s.bus.now - s.pull
+        s.open = 3.0 < t < 11.0
+        if t > 7.0 and h and s.strips != bool(h['want']) and 'pull' not in s.gone and s.open:
+            s.strips = bool(h['want'])
+        if t > 11.0 and 'shutter' not in s.gone:
+            s.pull = None
 
     def _Lathe(s, n):
         if n == 'Turret pin sensor':
@@ -985,6 +1012,8 @@ class Person:
         if v and not v['opened']:
             s.said.append(v['say'])
             w.shut = False
+            if cell.name == 'Lift' and 'hand' not in w.gone:
+                w.strips = 'Lay the tray' in v['say']
         elif v and not w.shut:
             w.shut = True
         elif v and not w.ok:
@@ -1039,6 +1068,8 @@ def demo(cell):
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
         return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
+    if cell == 'Lift':
+        return [(w[0], dict(list=w[1], par=w[2])) for w in q['work']]
     out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
     turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
     return out + turned[:2]
