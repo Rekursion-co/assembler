@@ -24,6 +24,7 @@ STEP, NOTCH = 13.0, (
 )  # mm deep, and u, v, width: a slot in the side of the master plate, clear of its rings and of the jaws
 BESIDE = 12.0  # mm from the middle of this slot to the two places beside it. Both sides, so a plate that hangs askew shows the same step
 BAR = 320.0, 10.0, 50.0  # ground bar, it stands on its narrow side
+PAST = 84.0  # degrees of the wrist while it lies along the cell: 6 less than square, so that it passes 4 mm beside ring and cone
 
 
 def solid(long, wide, thick, holes=()):
@@ -71,7 +72,7 @@ class Program:
 
     def at(self, x, y, u=0.0, v=0.0):
         """Arm so that the point u, v of the part stands at x, y."""
-        c, s = {0: (1, 0), 90: (0, 1), 180: (-1, 0), -90: (0, -1)}[round(self.turn)]
+        c, s = (round(float(f(np.radians(self.turn))), 9) for f in (np.cos, np.sin))
         v, u = v * self.over, u - self.shift
         return {'X': x - (v * c - u * s) - XC, 'Y': YC - (y - (v * s + u * c))}
 
@@ -411,7 +412,7 @@ def bar():
     p.put('lies in the first tray', 'part', lies(p, TRAY_IN, y, FLOOR), 'base', 1.26)
     p.take(TRAY_IN, y, FLOOR, 'load', 'takes it from the first tray')
     end = p.long / 2 - 5
-    for angle, far in ((0.0, YP - FRONT - p.long / 2), (90.0, end)):
+    for angle, far in ((0.0, YP - FRONT - p.long / 2), (PAST, end)):
         p.enter('probe', angle)
         go = [(u, 0.0, 0.0) for u in np.linspace(-end, far, 11).round(1).tolist()]
         p.below(go + go[-2::-1])
