@@ -2,7 +2,7 @@
 
 python design/src/cellclash.py [Cell ...] [--still] [--test]. Reads the tables of design/<Cell>/data and shares no code
 with the scripts that wrote them. It asks the same questions as the model motorcell in verify/, for computers that
-cannot run that program: two bodies collide if a point of a fine grid in the space that they share lies more than
+cannot run that program: two bodies collide if a point of a fine grid in the space that two of their shapes share lies more than
 0.12 mm inside both. In inputs/may_touch.csv a name also stands for all names that begin with it: Jaw pad for Jaw pad 2. With = before it, it
 stands for this one body: =Cutter is the cone, not the motor of the cutter. --still leaves the moves out. --test plants faults, each of them has to be noticed.
 """
@@ -79,7 +79,8 @@ class Lanes:
 class Body:
     def __init__(s, name, group, add, cut):
         s.name, s.group, s.add, s.cut = name, group, add, cut
-        s.lo, s.hi = np.min([q.lo for q in add], 0), np.max([q.hi for q in add], 0)
+        s.each = np.array([q.lo for q in add]), np.array([q.hi for q in add])
+        s.lo, s.hi = s.each[0].min(0), s.each[1].max(0)
 
     def has(s, P, tight=0.0):
         on = np.zeros(len(P), bool)
@@ -115,17 +116,34 @@ def bounds(pose, lo, hi):
     return c - e, c + e
 
 
+def common(a, pa, b, pb):
+    """For each shape of a and each shape of b that share a room: (points of a fine grid there, which of them lie in both bodies, size of the room).
+    It goes shape by shape. One grid over the common room of two whole bodies has its points up to some centimetres apart, and a thin overlap slips through between them.
+    """
+    (alo, ahi), (blo, bhi) = bounds(pa, a.lo, a.hi), bounds(pb, b.lo, b.hi)
+    if (np.minimum(ahi, bhi) - np.maximum(alo, blo) < 2 * TIGHT).any():
+        return
+    (alo, ahi), (blo, bhi) = bounds(pa, *a.each), bounds(pb, *b.each)
+    lo, hi = np.maximum(alo[:, None], blo[None]), np.minimum(ahi[:, None], bhi[None])
+    for i, j in np.argwhere((hi - lo >= 2 * TIGHT).all(2)):
+        wide = (hi - lo)[i, j]
+        P = lo[i, j] + wide * UNIT
+        A, B = (P - pa[1]) @ pa[0], (P - pb[1]) @ pb[0]
+        on = a.add[i].has(A, TIGHT)
+        if on.any():
+            on &= b.add[j].has(B, TIGHT)
+        for body, Q in ((a, A), (b, B)):
+            for q in body.cut:
+                if not on.any():
+                    break
+                on &= ~q.has(Q, -TIGHT)
+        if on.any():
+            yield P, on, wide
+
+
 def clash(a, pa, b, pb):
     """A point that lies in both bodies, or None."""
-    (alo, ahi), (blo, bhi) = bounds(pa, a.lo, a.hi), bounds(pb, b.lo, b.hi)
-    lo, hi = np.maximum(alo, blo), np.minimum(ahi, bhi)
-    if (hi - lo < 2 * TIGHT).any():
-        return None
-    P = lo + (hi - lo) * UNIT
-    P = P[a.has((P - pa[1]) @ pa[0], TIGHT)]
-    if len(P):
-        P = P[b.has((P - pb[1]) @ pb[0], TIGHT)]
-    return P[0] if len(P) else None
+    return next((P[on][0] for P, on, _ in common(a, pa, b, pb)), None)
 
 
 class Axis:
@@ -572,10 +590,25 @@ def test(name):
     return good, len(faults) + bool(exact)
 
 
+def thin():
+    """A block that stands 1 mm deep in one leg of a large angle. A single grid over both bodies has no point there, so a look that takes them whole does not see it."""
+    I, Z = np.eye(3), np.zeros(3)
+    angle = Body('angle', '', [Shape('box', (0, 0, 0), (300, 300, 10)), Shape('box', (0, 0, 0), (10, 300, 300))], [])
+    block = Body('block', '', [Shape('box', (9, 100, 100), (200, 200, 200))], [])
+    beside = Body('beside', '', [Shape('box', (10, 100, 100), (200, 200, 200))], [])
+    P = np.array([9, 100, 100]) + np.array([191, 100, 100]) * UNIT
+    whole = (angle.has(P, TIGHT) & block.has(P, TIGHT)).any()
+    good = (
+        not whole and clash(angle, (I, Z), block, (I, Z)) is not None and clash(angle, (I, Z), beside, (I, Z)) is None
+    )
+    print(f'  {"yes" if good else "NO "} a block 1 mm deep in a large angle')
+    return good, 1
+
+
 if __name__ == '__main__':
     names = [a for a in sys.argv[1:] if not a.startswith('--')] or CELLS
     if '--test' in sys.argv:
-        got = [test(n) for n in names]
+        got = [thin(), *(test(n) for n in names)]
         print(f'planted faults noticed: {sum(g for g, _ in got)} of {sum(n for _, n in got)}')
         sys.exit(any(g < n for g, n in got))
     with ProcessPoolExecutor(2) as pool:

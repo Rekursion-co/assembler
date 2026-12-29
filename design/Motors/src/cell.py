@@ -10,6 +10,7 @@ from kit import Cell, Place, box, raster, rod, table
 Y = 430.0  # every work piece stands on this line
 FLOOR = 915.0  # top of the shelf
 DECK = 927.0  # top of the base plates
+SMOKE = 1232.0  # height of the pipe for the smoke of the laser: over the back channel, and below the bend of the fibre
 WIND = 1016.0  # here the stator stands while it is wound, the needle passes below it
 NEST = 1000.0  # where the work pieces stand
 FEED_ACCEL = 3000.0  # degrees/s2 of the feed roll, that is 0.5 m/s2 of the strip
@@ -461,7 +462,10 @@ def cut(c):
         [
             rod('x', by, bz, 15, 4655, 4730),
             box(4730, 4830, by - 5, by + 5, 1268, 1305),
-            box(4830, 4903, by - 5, by + 5, 1190, 1280),
+            box(4830, 4840, by - 5, by + 5, 1261, 1280),
+            box(4840, 4852, by - 5, by + 5, 1252, 1272),
+            box(4852, 4880, by - 5, by + 5, 1226, 1264),
+            box(4880, 4903, by - 5, by + 5, 1190, 1238),
             box(4898, 4935, by - 5, by + 5, 1100, 1200),
             box(4925, 4935, 70, by + 5, 1000, 1100),
             box(4925, 4935, 26, 80, 928, 1000),
@@ -585,7 +589,7 @@ def cut(c):
         [box(4638, 4639.5, 43, 525, FLOOR, 1354), box(4626, 4638, 44.5, 46, DECK, 1354), box(4639.5, 4651.5, 523.5, 525, DECK, 1342)],
         cut=[
             rod('x', by, bz, 18, 4637, 4641),
-            rod('x', 78, 1235, 25.3, 4637, 4641),
+            rod('x', 78, SMOKE, 25.3, 4637, 4641),
             box(4637, 4641, 128, 162, 1060, 1200),
         ],
     )  # fmt: skip
@@ -621,8 +625,8 @@ def cut(c):
                 4330.5, 4372, 493.5, 495, 1306, 1338
             ),  # covers the notch of the front wall and grips round the end of the west wall
             box(4330.5, 4332, 480, 495, 1306, 1343),
-            box(4447.5, 4449, 493.5, 605.5, 1343, 1354),
-            box(4701.5, 4703, 528, 605.5, 1343, 1354),
+            box(4447.5, 4449, 493.5, 602.4, 1343, 1354),  # it ends behind the door frame
+            box(4701.5, 4703, 528, 602.4, 1343, 1354),
             box(4449, 4701.5, 604, 605.5, 1338, 1354),
         ],
         'sheet',
@@ -2479,23 +2483,27 @@ def floor(c):
     s = c.add(
         'Smoke duct',
         'base',
-        [box(4800, 4900, 6, 36, 454, 1262), box(4800, 4852, 36, 105, 1208, 1262), box(4800, 4900, 36, 92, 454, 508)],
+        [
+            box(4800, 4900, 6, 36, 454, SMOKE + 26),
+            box(4800, 4836, 36, 105, SMOKE - 26, SMOKE + 26),
+            box(4800, 4900, 36, 92, 454, 508),
+        ],
         'sheet',
         sheet,
         cut=[
-            box(4801, 4899, 7, 35, 455, 1261),
-            box(4801, 4851, 34, 104, 1209, 1261),
+            box(4801, 4899, 7, 35, 455, SMOKE + 25),
+            box(4801, 4835, 34, 104, SMOKE - 25, SMOKE + 25),
             box(4801, 4899, 34, 91, 455, 507),
-            rod('x', 78, 1235, 25, 4799, 4802),
+            rod('x', 78, SMOKE, 25, 4799, 4802),
             rod('x', 64, 481, 25, 4898, 4901),
         ],
-        note='flat duct behind the shelf, 27 cm2. Rubber plugs close the three holes of 10 mm for the key',
+        note='flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key',
     )
     rear(s, (4815, 4850, 4885), 35)
     a = c.buy(
         'Smoke hose',
         'base',
-        rod('x', 78, 1235, 25, 4638, 4801, 23.5),
+        rod('x', 78, SMOKE, 25, 4638, 4801, 23.5),
         'aluminium pipe 50 mm, flexible',
         note='from the laser box to the duct',
     )

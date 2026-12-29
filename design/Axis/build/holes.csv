@@ -1411,73 +1411,75 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1410,329,Shutter rail,116,make,459,0,6.2,+y,2.5,10.5,no,thread,M3,9.5,,398,Housing front
 1411,329,Shutter rail,116,make,14,13,0,+z,2.5,7,no,thread,M3,6,,399,Shutter ledge
 1412,329,Shutter rail,116,make,94,13,0,+z,2.5,7,no,thread,M3,6,,400,Shutter ledge
-1413,329,Shutter rail,116,make,184,13,0,+z,2.5,7,no,thread,M3,6,,401,Shutter ledge
-1414,329,Shutter rail,116,make,274,13,0,+z,2.5,7,no,thread,M3,6,,402,Shutter ledge
-1415,329,Shutter rail,116,make,364,13,0,+z,2.5,7,no,thread,M3,6,,403,Shutter ledge
-1416,329,Shutter rail,116,make,459,13,0,+z,2.5,7,no,thread,M3,6,,404,Shutter ledge
+1413,329,Shutter rail,116,make,184,13,0,+z,2.5,7,no,thread,M3,6,,401,Shutter ledge 2
+1414,329,Shutter rail,116,make,274,13,0,+z,2.5,7,no,thread,M3,6,,402,Shutter ledge 2
+1415,329,Shutter rail,116,make,364,13,0,+z,2.5,7,no,thread,M3,6,,403,Shutter ledge 2
+1416,329,Shutter rail,116,make,459,13,0,+z,2.5,7,no,thread,M3,6,,404,Shutter ledge 2
 1417,330,Shutter ledge,117,make,14,5.7,0,+z,3.4,3,yes,clearance,,,,399,Shutter rail
 1418,330,Shutter ledge,117,make,94,5.7,0,+z,3.4,3,yes,clearance,,,,400,Shutter rail
-1419,330,Shutter ledge,117,make,184,5.7,0,+z,3.4,3,yes,clearance,,,,401,Shutter rail
-1420,330,Shutter ledge,117,make,274,5.7,0,+z,3.4,3,yes,clearance,,,,402,Shutter rail
-1421,330,Shutter ledge,117,make,364,5.7,0,+z,3.4,3,yes,clearance,,,,403,Shutter rail
-1422,330,Shutter ledge,117,make,459,5.7,0,+z,3.4,3,yes,clearance,,,,404,Shutter rail
-1423,332,Shutter foot,119,make,5,0,5.5,+y,2.5,10.5,no,thread,M3,9.5,,405,Housing front
-1424,332,Shutter foot,119,make,21,0,5.5,+y,2.5,10.5,no,thread,M3,9.5,,406,Housing front
-1425,333,Shutter bracket,120,make,13.5,6.7,0,+z,6.5,2.9,no,counterbore,,,,407,Shutter motor
-1426,333,Shutter bracket,120,make,13.5,6.7,2.9,+z,3.4,2.6,yes,clearance,,,,407,Shutter motor
-1427,333,Shutter bracket,120,make,13.5,37.7,0,+z,6.5,2.9,no,counterbore,,,,408,Shutter motor
-1428,333,Shutter bracket,120,make,13.5,37.7,2.9,+z,3.4,2.6,yes,clearance,,,,408,Shutter motor
-1429,333,Shutter bracket,120,make,29,22.2,0,+z,22.4,5.5,yes,bore,,,,,the collar of Shutter motor goes in
-1430,333,Shutter bracket,120,make,44.5,6.7,0,+z,6.5,2.9,no,counterbore,,,,409,Shutter motor
-1431,333,Shutter bracket,120,make,44.5,6.7,2.9,+z,3.4,2.6,yes,clearance,,,,409,Shutter motor
-1432,333,Shutter bracket,120,make,44.5,37.7,0,+z,6.5,2.9,no,counterbore,,,,410,Shutter motor
-1433,333,Shutter bracket,120,make,44.5,37.7,2.9,+z,3.4,2.6,yes,clearance,,,,410,Shutter motor
-1434,334,Shutter motor,,"bought, must have it",5.6,5.65,20,+z,2.5,3.4,no,thread,M3,3.4,,407,Shutter bracket
-1435,334,Shutter motor,,"bought, must have it",5.6,36.65,20,+z,2.5,3.4,no,thread,M3,3.4,,408,Shutter bracket
-1436,334,Shutter motor,,"bought, must have it",36.6,5.65,20,+z,2.5,3.4,no,thread,M3,3.4,,409,Shutter bracket
-1437,334,Shutter motor,,"bought, must have it",36.6,36.65,20,+z,2.5,3.4,no,thread,M3,3.4,,410,Shutter bracket
-1438,335,Shutter wheel,121,make,22.4,22.4,3.6,+z,5,10,no,bore,,,H7,,Shutter motor
-1439,337,Hatch,,"bought, must have it",129,0,167.25,+y,3.4,5,yes,clearance,,,,412,Hatch hinge and Hinge plate
-1440,337,Hatch,,"bought, must have it",161,0,167.25,+y,3.4,5,yes,clearance,,,,414,Hatch hinge and Hinge plate
-1441,337,Hatch,,"bought, must have it",179.3,5,12.5,-y,4.5,5,yes,clearance,,,,423,Hatch lock key and Hatch key bar
-1442,337,Hatch,,"bought, must have it",179.3,5,42.5,-y,4.5,5,yes,clearance,,,,424,Hatch lock key and Hatch key bar
-1443,337,Hatch,,"bought, must have it",197,0,167.25,+y,3.4,5,yes,clearance,,,,416,Hatch hinge and Hinge plate
-1444,337,Hatch,,"bought, must have it",229,0,167.25,+y,3.4,5,yes,clearance,,,,418,Hatch hinge and Hinge plate
-1445,338,Hatch hinge,,"bought, must have it",10,0,3.75,+y,3.4,2,yes,clearance,,,,412,Hatch and Hinge plate
-1446,338,Hatch hinge,,"bought, must have it",10,0,16.25,+y,3.4,2,yes,clearance,,,,411,Hinge strip and Housing front and Hinge bar
-1447,338,Hatch hinge,,"bought, must have it",42,0,3.75,+y,3.4,2,yes,clearance,,,,414,Hatch and Hinge plate
-1448,338,Hatch hinge,,"bought, must have it",42,0,16.25,+y,3.4,2,yes,clearance,,,,413,Hinge strip and Housing front and Hinge bar
-1449,338,Hatch hinge,,"bought, must have it",78,0,3.75,+y,3.4,2,yes,clearance,,,,416,Hatch and Hinge plate
-1450,338,Hatch hinge,,"bought, must have it",78,0,16.25,+y,3.4,2,yes,clearance,,,,415,Hinge strip and Housing front and Hinge bar
-1451,338,Hatch hinge,,"bought, must have it",110,0,3.75,+y,3.4,2,yes,clearance,,,,418,Hatch and Hinge plate
-1452,338,Hatch hinge,,"bought, must have it",110,0,16.25,+y,3.4,2,yes,clearance,,,,417,Hinge strip and Housing front and Hinge bar
-1453,339,Hinge strip,122,make,10,0,5.75,+y,3.4,5,yes,clearance,,,,411,Hatch hinge and Housing front and Hinge bar
-1454,339,Hinge strip,122,make,42,0,5.75,+y,3.4,5,yes,clearance,,,,413,Hatch hinge and Housing front and Hinge bar
-1455,339,Hinge strip,122,make,78,0,5.75,+y,3.4,5,yes,clearance,,,,415,Hatch hinge and Housing front and Hinge bar
-1456,339,Hinge strip,122,make,110,0,5.75,+y,3.4,5,yes,clearance,,,,417,Hatch hinge and Housing front and Hinge bar
-1457,340,Hinge plate,123,make,10,0,5.75,+y,2.5,5,yes,thread,M3,5,,412,Hatch hinge and Hatch
-1458,340,Hinge plate,123,make,42,0,5.75,+y,2.5,5,yes,thread,M3,5,,414,Hatch hinge and Hatch
-1459,340,Hinge plate,123,make,78,0,5.75,+y,2.5,5,yes,thread,M3,5,,416,Hatch hinge and Hatch
-1460,340,Hinge plate,123,make,110,0,5.75,+y,2.5,5,yes,thread,M3,5,,418,Hatch hinge and Hatch
-1461,341,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,422,Hatch lock plate
-1462,341,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,421,Hatch lock plate
-1463,341,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,420,Hatch lock plate
-1464,341,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,419,Hatch lock plate
-1465,342,Hatch lock plate,124,make,5.6,6,22.5,-z,4.2,12.6,no,thread,M5,11,,422,Hatch lock
-1466,342,Hatch lock plate,124,make,5.6,36,22.5,-z,4.2,12.6,no,thread,M5,11,,421,Hatch lock
-1467,342,Hatch lock plate,124,make,15,8.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,425,Housing floor
-1468,342,Hatch lock plate,124,make,15,33.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,426,Housing floor
-1469,342,Hatch lock plate,124,make,140,8.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,427,Housing floor
-1470,342,Hatch lock plate,124,make,140,33.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,428,Housing floor
-1471,342,Hatch lock plate,124,make,149.6,6,22.5,-z,4.2,12.6,no,thread,M5,11,,420,Hatch lock
-1472,342,Hatch lock plate,124,make,149.6,36,22.5,-z,4.2,12.6,no,thread,M5,11,,419,Hatch lock
-1473,343,Hatch key bar,125,make,10,3.9,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
-1474,343,Hatch key bar,125,make,10,3.9,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
-1475,343,Hatch key bar,125,make,10,10,5,-y,3.3,10,yes,thread,M4,10,,423,Hatch lock key and Hatch
-1476,343,Hatch key bar,125,make,10,10,35,-y,3.3,10,yes,thread,M4,10,,424,Hatch lock key and Hatch
-1477,344,Hatch lock key,,"bought, must have it",10,6,5,-y,4.5,6,yes,clearance,,,,423,Hatch and Hatch key bar
-1478,344,Hatch lock key,,"bought, must have it",10,6,35,-y,4.5,6,yes,clearance,,,,424,Hatch and Hatch key bar
-1479,347,Cable bar,126,make,0,7,5,+x,2.5,10.5,no,thread,M3,9.5,,429,Housing right
-1480,347,Cable bar,126,make,0,121,5,+x,2.5,10.5,no,thread,M3,9.5,,430,Housing right
-1481,348,Cable bar 2,126,make,0,7,5,+x,2.5,10.5,no,thread,M3,9.5,,431,Housing right
-1482,348,Cable bar 2,126,make,0,121,5,+x,2.5,10.5,no,thread,M3,9.5,,432,Housing right
+1419,330,Shutter ledge,117,make,143,23.4,0,+z,49.8,3,yes,bore,,,,,
+1420,331,Shutter ledge 2,118,make,-8.51,23.4,0,+z,49.8,3,yes,bore,,,,,
+1421,331,Shutter ledge 2,118,make,32.49,5.7,0,+z,3.4,3,yes,clearance,,,,401,Shutter rail
+1422,331,Shutter ledge 2,118,make,122.49,5.7,0,+z,3.4,3,yes,clearance,,,,402,Shutter rail
+1423,331,Shutter ledge 2,118,make,212.49,5.7,0,+z,3.4,3,yes,clearance,,,,403,Shutter rail
+1424,331,Shutter ledge 2,118,make,307.49,5.7,0,+z,3.4,3,yes,clearance,,,,404,Shutter rail
+1425,333,Shutter foot,120,make,5,0,5.5,+y,2.5,10.5,no,thread,M3,9.5,,405,Housing front
+1426,333,Shutter foot,120,make,21,0,5.5,+y,2.5,10.5,no,thread,M3,9.5,,406,Housing front
+1427,334,Shutter bracket,121,make,13.5,6.7,0,+z,6.5,2.9,no,counterbore,,,,407,Shutter motor
+1428,334,Shutter bracket,121,make,13.5,6.7,2.9,+z,3.4,2.6,yes,clearance,,,,407,Shutter motor
+1429,334,Shutter bracket,121,make,13.5,37.7,0,+z,6.5,2.9,no,counterbore,,,,408,Shutter motor
+1430,334,Shutter bracket,121,make,13.5,37.7,2.9,+z,3.4,2.6,yes,clearance,,,,408,Shutter motor
+1431,334,Shutter bracket,121,make,29,22.2,0,+z,22.4,5.5,yes,bore,,,,,the collar of Shutter motor goes in
+1432,334,Shutter bracket,121,make,44.5,6.7,0,+z,6.5,2.9,no,counterbore,,,,409,Shutter motor
+1433,334,Shutter bracket,121,make,44.5,6.7,2.9,+z,3.4,2.6,yes,clearance,,,,409,Shutter motor
+1434,334,Shutter bracket,121,make,44.5,37.7,0,+z,6.5,2.9,no,counterbore,,,,410,Shutter motor
+1435,334,Shutter bracket,121,make,44.5,37.7,2.9,+z,3.4,2.6,yes,clearance,,,,410,Shutter motor
+1436,335,Shutter motor,,"bought, must have it",5.6,5.65,20,+z,2.5,3.4,no,thread,M3,3.4,,407,Shutter bracket
+1437,335,Shutter motor,,"bought, must have it",5.6,36.65,20,+z,2.5,3.4,no,thread,M3,3.4,,408,Shutter bracket
+1438,335,Shutter motor,,"bought, must have it",36.6,5.65,20,+z,2.5,3.4,no,thread,M3,3.4,,409,Shutter bracket
+1439,335,Shutter motor,,"bought, must have it",36.6,36.65,20,+z,2.5,3.4,no,thread,M3,3.4,,410,Shutter bracket
+1440,336,Shutter wheel,122,make,22.4,22.4,3.6,+z,5,10,no,bore,,,H7,,Shutter motor
+1441,338,Hatch,,"bought, must have it",129,0,167.25,+y,3.4,5,yes,clearance,,,,412,Hatch hinge and Hinge plate
+1442,338,Hatch,,"bought, must have it",161,0,167.25,+y,3.4,5,yes,clearance,,,,414,Hatch hinge and Hinge plate
+1443,338,Hatch,,"bought, must have it",179.3,5,12.5,-y,4.5,5,yes,clearance,,,,423,Hatch lock key and Hatch key bar
+1444,338,Hatch,,"bought, must have it",179.3,5,42.5,-y,4.5,5,yes,clearance,,,,424,Hatch lock key and Hatch key bar
+1445,338,Hatch,,"bought, must have it",197,0,167.25,+y,3.4,5,yes,clearance,,,,416,Hatch hinge and Hinge plate
+1446,338,Hatch,,"bought, must have it",229,0,167.25,+y,3.4,5,yes,clearance,,,,418,Hatch hinge and Hinge plate
+1447,339,Hatch hinge,,"bought, must have it",10,0,3.75,+y,3.4,2,yes,clearance,,,,412,Hatch and Hinge plate
+1448,339,Hatch hinge,,"bought, must have it",10,0,16.25,+y,3.4,2,yes,clearance,,,,411,Hinge strip and Housing front and Hinge bar
+1449,339,Hatch hinge,,"bought, must have it",42,0,3.75,+y,3.4,2,yes,clearance,,,,414,Hatch and Hinge plate
+1450,339,Hatch hinge,,"bought, must have it",42,0,16.25,+y,3.4,2,yes,clearance,,,,413,Hinge strip and Housing front and Hinge bar
+1451,339,Hatch hinge,,"bought, must have it",78,0,3.75,+y,3.4,2,yes,clearance,,,,416,Hatch and Hinge plate
+1452,339,Hatch hinge,,"bought, must have it",78,0,16.25,+y,3.4,2,yes,clearance,,,,415,Hinge strip and Housing front and Hinge bar
+1453,339,Hatch hinge,,"bought, must have it",110,0,3.75,+y,3.4,2,yes,clearance,,,,418,Hatch and Hinge plate
+1454,339,Hatch hinge,,"bought, must have it",110,0,16.25,+y,3.4,2,yes,clearance,,,,417,Hinge strip and Housing front and Hinge bar
+1455,340,Hinge strip,123,make,10,0,5.75,+y,3.4,5,yes,clearance,,,,411,Hatch hinge and Housing front and Hinge bar
+1456,340,Hinge strip,123,make,42,0,5.75,+y,3.4,5,yes,clearance,,,,413,Hatch hinge and Housing front and Hinge bar
+1457,340,Hinge strip,123,make,78,0,5.75,+y,3.4,5,yes,clearance,,,,415,Hatch hinge and Housing front and Hinge bar
+1458,340,Hinge strip,123,make,110,0,5.75,+y,3.4,5,yes,clearance,,,,417,Hatch hinge and Housing front and Hinge bar
+1459,341,Hinge plate,124,make,10,0,5.75,+y,2.5,5,yes,thread,M3,5,,412,Hatch hinge and Hatch
+1460,341,Hinge plate,124,make,42,0,5.75,+y,2.5,5,yes,thread,M3,5,,414,Hatch hinge and Hatch
+1461,341,Hinge plate,124,make,78,0,5.75,+y,2.5,5,yes,thread,M3,5,,416,Hatch hinge and Hatch
+1462,341,Hinge plate,124,make,110,0,5.75,+y,2.5,5,yes,thread,M3,5,,418,Hatch hinge and Hatch
+1463,342,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,422,Hatch lock plate
+1464,342,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,421,Hatch lock plate
+1465,342,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,420,Hatch lock plate
+1466,342,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,419,Hatch lock plate
+1467,343,Hatch lock plate,125,make,5.6,6,22.5,-z,4.2,12.6,no,thread,M5,11,,422,Hatch lock
+1468,343,Hatch lock plate,125,make,5.6,36,22.5,-z,4.2,12.6,no,thread,M5,11,,421,Hatch lock
+1469,343,Hatch lock plate,125,make,15,8.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,425,Housing floor
+1470,343,Hatch lock plate,125,make,15,33.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,426,Housing floor
+1471,343,Hatch lock plate,125,make,140,8.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,427,Housing floor
+1472,343,Hatch lock plate,125,make,140,33.5,0,+z,3.3,13.5,yes,thread,M4,13.5,,428,Housing floor
+1473,343,Hatch lock plate,125,make,149.6,6,22.5,-z,4.2,12.6,no,thread,M5,11,,420,Hatch lock
+1474,343,Hatch lock plate,125,make,149.6,36,22.5,-z,4.2,12.6,no,thread,M5,11,,419,Hatch lock
+1475,344,Hatch key bar,126,make,10,3.9,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
+1476,344,Hatch key bar,126,make,10,3.9,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
+1477,344,Hatch key bar,126,make,10,10,5,-y,3.3,10,yes,thread,M4,10,,423,Hatch lock key and Hatch
+1478,344,Hatch key bar,126,make,10,10,35,-y,3.3,10,yes,thread,M4,10,,424,Hatch lock key and Hatch
+1479,345,Hatch lock key,,"bought, must have it",10,6,5,-y,4.5,6,yes,clearance,,,,423,Hatch and Hatch key bar
+1480,345,Hatch lock key,,"bought, must have it",10,6,35,-y,4.5,6,yes,clearance,,,,424,Hatch and Hatch key bar
+1481,348,Cable bar,127,make,0,7,5,+x,2.5,10.5,no,thread,M3,9.5,,429,Housing right
+1482,348,Cable bar,127,make,0,121,5,+x,2.5,10.5,no,thread,M3,9.5,,430,Housing right
+1483,349,Cable bar 2,127,make,0,7,5,+x,2.5,10.5,no,thread,M3,9.5,,431,Housing right
+1484,349,Cable bar 2,127,make,0,121,5,+x,2.5,10.5,no,thread,M3,9.5,,432,Housing right

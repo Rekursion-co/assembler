@@ -1,2 +1,2 @@
-a,b,why
-Tool clip,tool,"the clip springs open, the tool leaves it sideways"
+a,b,deep,steps,why
+Tool clip,tool,0.8,clip,"each lip of the clip springs out by 0.5 while the neck of the holder passes it, Mill/clip/data/forces.csv"

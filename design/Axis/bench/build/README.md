@@ -11,7 +11,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 1 | [open_points.csv](open_points.csv) | 0 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 15 made parts, 7 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 19 sheets for 20 parts, equal parts share one (19 pages) |
-| 4 | [holes.csv](holes.csv) | The 37 holes and bores to make, and 0 that the bought parts must have |
+| 4 | [holes.csv](holes.csv) | The 38 holes and bores to make, and 0 that the bought parts must have |
 | 5 | [inspection.csv](inspection.csv) | 12 sizes to measure, with limits and tool |
 | 6 | [sequence.csv](sequence.csv) | 21 steps to put 20 parts together, with screws, torque and key |
 
@@ -36,7 +36,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | Card pen | 1 | 15 | C45 bright |  |
 | Card pen tip | 1 | 16 | spring plunger M4 with a pin of 1.5 mm | bought. Order two |
 | Lock nut socket | 2 | 17 | C45+QT | one as a spare |
-| Lock nut socket key | 2 | 18 | set screw ISO 4026 M5 x 10, 45H | bought, its hexagon is 2.5 |
+| Lock nut socket key | 2 | 18 | set screw ISO 4026 M5 x 6, 45H | bought, its hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less |
 | Collar gauge | 1 | 19 | POM-C |  |
 
 The steps in sequence.csv put one of each together.

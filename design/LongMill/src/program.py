@@ -71,6 +71,7 @@ class Program:
         s = 'change'
         out = TAKE + 80
         turn = {'Disc': (PICK - 360.0 * i / POCKETS) % 360}
+        leave = [self.x(TAKE + d) | {'Disc': (m.head.follow(d) - 360.0 * i / POCKETS) % 360} for d in m.head.LEAVE]
         if not back:
             self.do('spindle to the disc', s, self.z(ZUP))
             if aside:
@@ -78,15 +79,19 @@ class Program:
             self.do('over the tool', s, turn | self.x(TAKE))
             self.do('down over the tool', s, self.z(CHANGE))
             self.swap(f'tool {name}', f'tool in the spindle {name}', TAKE, CHANGE, 'Z', s)
-            self.do('out of the clip', s, self.x(out))
+            for to in leave:
+                self.do('out of the clip', s, to)
+            self.do('away from the disc', s, self.x(out))
             self.do('up', s, self.z(ZUP))
         else:
             self.do('up', s, self.z(ZUP))
             if aside:
                 self.do('bridge to the front', s, self.y(SETTER[1]))
-            self.do('beside the disc', s, self.x(out) | turn)
+            self.do('beside the disc', s, leave[-1] | self.x(out))
             self.do('down', s, self.z(CHANGE))
-            self.do('into the clip', s, self.x(TAKE))
+            self.do('to the clip', s, leave[-1])
+            self.do('into the clip', s, leave[0])
+            self.do('into the clip', s, self.x(TAKE) | turn)
             self.swap(f'tool in the spindle {name}', f'tool {name}', TAKE, CHANGE, 'Disc', s)
             self.do('up', s, self.z(ZUP))
 

@@ -674,22 +674,28 @@ def puller(c, tubes):
     c.screw('M3', 30, (1232, 818.75, 2566.2), (-1, 0, 0), [p, 'Pull belt 2', k], sink=4)
 
 
+WHEEL = 1399.0, 72.2  # axis of the wheel that moves the shutter
+
+
 def shutter(c, front):
     """A sheet that hangs in a rail over the hatch and runs along the wall. A rubber tyre moves it."""
     g = 'base'
     r = c.add('Shutter rail', g, box(1256, 1728, 41.5, 57, 2513.8, 2523.5), 'mill', AL, cut=[box(1255, 1729, 46.5, 52, 2513, 2516.5)])  # fmt: skip
     for x in (1275, 1345, 1430, 1500, 1715):
         c.screw('M3', 10, (x, 40, 2520), (0, 1, 0), [front, r])
-    e = c.add('Shutter ledge', g, box(1256, 1728, 48.8, 57, 2510.8, 2513.8), 'mill', POM, note='the end at the opening chamfered 1 mm: the shutter comes back onto it')  # fmt: skip
-    for x in (1270, 1350, 1440, 1530, 1620, 1715):
-        c.screw('M3', 8, (x, 54.5, 2510.8), (0, 0, 1), [e, r])
+    ledge = []  # in two pieces: between them turns the wheel that moves the sheet
+    for x0, x1, places in ((1256, 1390.5, (1270, 1350)), (1407.5, 1728, (1440, 1530, 1620, 1715))):
+        e = c.add('Shutter ledge', g, box(x0, x1, 48.8, 57, 2510.8, 2513.8), 'mill', POM, cut=[rod('z', *WHEEL, 24.9, 2510, 2515)], note='both ends chamfered 1 mm above: the shutter comes back onto it')  # fmt: skip
+        for x in places:
+            c.screw('M3', 8, (x, 54.5, 2510.8), (0, 0, 1), [e, r])
+        ledge.append(e)
     s = c.add('Shutter', 'Shutter', [box(1036, 1404, 46.8, 48.3, 2427, 2515.5), box(1076, 1404, 48.3, 51.3, 2514, 2515.5)], 'sheet', SHEET)  # fmt: skip
-    c.hold(s, e, 'hangs on it with its folded edge')
+    c.hold(s, ledge[0], 'hangs on it with its folded edge')
     # closed, it hangs over the end of the rail. This foot takes its other end
     f = c.add('Shutter foot', g, box(1014, 1044, 41.5, 53, 2412, 2432), 'mill', AL, cut=[box(1030, 1045, 46.3, 48.8, 2426.8, 2433), box(1040, 1045, 45, 50.1, 2426.8, 2433)])  # fmt: skip
     for x in (1019, 1035):
         c.screw('M3', 10, (x, 40, 2417.5), (0, 1, 0), [front, f])
-    x, y = 1399.0, 72.2
+    x, y = WHEEL
     b = c.add('Shutter bracket', g, box(1370, 1421, 50, 96, 2524.5, 2530), 'mill', AL, cut=[rod('z', x, y, 11.2, 2523, 2531)])  # fmt: skip
     c.hold(b, 'Puller post south', 'welded')
     o = c.buy('Shutter motor', g, [box(x - 21.1, x + 21.1, y - 21.15, y + 21.15, 2530, 2581.2), rod('z', x, y, 2.5, 2510, 2530)], 'M42')  # fmt: skip

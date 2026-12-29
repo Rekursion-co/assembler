@@ -1,35 +1,15 @@
-a,b,why
-Probe actuator,Probe rod,the rod runs into its actuator
-=Upright bit,rail,the bit stands in the head of a screw in the rail
-=Upright bit,bracket,the same in the bracket
-=Upright bit,rack,the same in the rack
-=Upright bit,base,the same in the base
-=Upright bit,coupling,the same in the coupling
-=Upright bit,pulleys with belt,the same in the hub of a pulley
-=Upright bit,pinion,the same in the hub of the pinion
-=Upright bit,Spare bit,one bit takes the place of the other
-=Upright bit,Bit collar,the same with its collar
-=Upright bit,Bit latch,"in this model the bit goes up with its driver again, in truth it stays below the latch"
-=Upright bit collar,Bit latch,"the same, its collar"
-=Upright bit collar,Spare bit,the same
-=Upright bit holder,Spare bit,"in this model the new bit stays in the rack, in truth it goes with the driver"
-=Upright bit magnet,Spare bit,the same
-=Upright bit collar,Bit collar,the same
-Side bit,screw,the socket goes over the end of the shaft
-Side bit,lock nut,the socket holds the nut
-Side bit,socket,the bit stands in the hexagon hole of the socket
-socket,lock nut,the nut sits in it
-socket,screw,it goes over the end of the shaft
-Side bit,motor plate,the bit stands in the head of a screw
-Side bit,plate of the motor,the same
-Side bit,cover,the same
-lock nut,screw,runs on its thread
-Jaw,rail,the jaws hold it
-Jaw,rack,the jaws hold it
-Probe,rail,the ball touches
-Probe,nut holder,the ball touches
-Probe,carriage of the unit,the ball touches
-pulleys with belt,screw,sit on the shaft
-pulleys with belt,motor,sit on the shaft
-pulleys with belt,motor plate,sit on the shaft
-Shutter wheel,Shutter,the wheel rolls on it
+a,b,deep,steps,why
+=Upright bit,rail,3.1,follows the screw|turns the screw,"the bit stands in the hexagon of a screw M3 in the rail, and the rail is played as a full box"
+=Upright bit,bracket,4.5,follows the screw|turns the screw|up,"the bit stands in the hexagon of a screw in the bracket, which is played as a full box"
+=Upright bit,rack,4.1,follows the screw|turns the screw,"the bit stands in the hexagon of a screw in the rack, which is played as a full box"
+=Upright bit,base,3.1,follows the screw|turns the screw,"the bit stands in the hexagon of a screw in the base, which is played as a full box"
+=Upright bit,coupling,1.7,bit through the window|turns the screw,"the bit stands in the hexagon of the clamp screw of the coupling"
+=Upright bit,pinion,1.7,bit into the clamp screw|turns the screw,"the bit stands in the hexagon of the clamp screw in the hub of the pinion"
+=Upright bit,Spare bit,6.4,takes the bit|its latch|up,"one bit takes the place of the other: the bit in the driver and the one in the rack are the same piece in truth"
+=Upright bit,Bit collar,1.7,its latch,"its own collar, drawn a second time in the rack"
+=Upright bit collar,Spare bit,1.7,its latch,"the collar of the same bit, drawn a second time at the driver"
+=Upright bit holder,Spare bit,3.5,its latch,"in this model the new bit stays in the rack, in truth it goes with the driver"
+=Upright bit collar,Bit collar,1.7,takes the bit|its latch,"the same collar, drawn at the driver and in the rack"
+Side bit,screw comb,0.9,bit into the screw,"the bit stands in the hexagon of a screw in the comb"
+Side bit,socket,2.5,,"the bit stands in the hexagon hole of the socket, which is played as a full round"
+=lock nut,=screw,6.1,nut onto the thread|follows the nut,"the nut runs on its thread and is played as a full round"

@@ -8,15 +8,15 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 11 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 156 made parts, 82 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 125 sheets for 162 parts, equal parts share one (126 pages). 6 of them are bought screws with ends of our own: send the page with the order |
-| 4 | [holes.csv](holes.csv) | The 1,148 holes and bores to make, and 334 that the bought parts must have |
+| 1 | [open_points.csv](open_points.csv) | 10 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 157 made parts, 82 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 126 sheets for 163 parts, equal parts share one (127 pages). 6 of them are bought screws with ends of our own: send the page with the order |
+| 4 | [holes.csv](holes.csv) | The 1,150 holes and bores to make, and 334 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 1 line of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 49 seams with size, length, filler, order, and what is milled afterwards |
 | 4 | [patterns.csv](patterns.csv) | 90 places of holes, pockets and grooves that stand in rows. A sheet has one line for a whole row, a program for a machine can read the places from here |
 | 5 | [inspection.csv](inspection.csv) | 97 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 388 steps to put 351 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 388 steps to put 352 parts together, with screws, torque and key |
 
 **On the bench.** The whole cell is put together and tried on a stand beside the line. Then four people or a stacker put it on the tunnel from the aisle, its four studs into the holes in the plate there. It weighs about 84 kg without trays.
 
@@ -36,7 +36,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 5 points have to be settled before parts are ordered (weight 2), 6 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 5 points have to be settled before parts are ordered (weight 2), 5 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

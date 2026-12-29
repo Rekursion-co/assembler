@@ -47,7 +47,7 @@ LO045,47,Spindle clamp 2,1,EN AW-6082-T6,plate,35,100,112,"sawn to size, 0/+0.5"
 LO046,48,Head chain arm,1,EN AW-6082-T6,plate,25,93.5,191,"sawn to size, 0/+0.5",0.1486,1.205,used mill of the workshop,mill cell,
 LO047,49,Disc arm,1,EN AW-6082-T6,plate,70,115,408,"sawn to size, 0/+0.5, finished size 61 x 115 x 408",1.065,8.868,used mill of the workshop,mill cell,
 LO048,50,Disc hub,1,EN AW-6082-T6,round,35,,114,"sawn, 2 mm longer to turn",0.2552,0.2961,bench lathe of the workshop,bench lathe of the workshop,
-LO049,51,Tool disc,1,EN AW-6082-T6,plate,12,248,248,"sawn to size, 0/+0.5, then milled round",1.494,1.993,used mill of the workshop,used mill of the workshop,
+LO049,51,Tool disc,1,EN AW-6082-T6,plate,12,248,248,"sawn to size, 0/+0.5, then milled round",1.493,1.993,used mill of the workshop,used mill of the workshop,
 LO050,53,Head stop,1,S275JR,plate,25,36,44,"sawn to size, 0/+0.5, finished size 23 x 36 x 44",0.1985,0.3109,used mill of the workshop,mill cell,
 LO051,54,Side beam left,1,S275JR,tube 200 x 100 x 10,10,100,3082,"sawn 2 mm longer, both ends milled",135.3,135.5,"metal dealer cuts it to length, then used mill of the workshop, in 4 clampings, welder of the workshop","metal dealer cuts it to length, then used mill of the workshop, in 4 clampings, welder of the workshop",Beam cap: welded; End stop: welded; End stop 2: welded; Post: welded; Post 2: welded; Post 3: welded; Post 4: welded; Post 5: welded
 LO052,56,Side beam filling left + Side beam filling right,2,mineral casting,poured,,,,"poured in place or in a mould, 5 % for waste",101.5,213.1,"on site, by hand","on site, by hand",

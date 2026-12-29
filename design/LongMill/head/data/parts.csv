@@ -1,12 +1,12 @@
 no,name,group,make,material,size,kg,usd,note
 1,Head body,base,mill,EN AW-6082,63x90x60,0.3405,,the waist of 44 mm hangs in the rack
-2,Head shaft,base,turn,C45,35x35x74,0.1481,,"cone ISO 20 for the spindle, drawn as a round bar. Cone and seat of the bearings ground in one clamping"
+2,Head shaft,base,turn,C45,35x35x74,0.1519,,"cone 7:24 ISO 20 for the spindle, drawn as a round bar, its flange 1.0 clear of the nose. Cone and seat of the bearings ground in one clamping"
 3,Shaft bearing,base,buy,bearing 71803,26x26x5,0.01,7.56,
 4,Shaft bearing 2,base,buy,bearing 71803,26x26x5,0.01,7.56,
 5,Inner spacer,base,turn,C45,20x20x15.5,0.0106,,
 6,Outer spacer,base,turn,C45,26x26x15.5,0.014,,
 7,Bore ring,base,buy,retaining ring 26 for a bore,27.2x27.2x1.2,0.002,0.15,
-8,Pull stud,base,buy,pull stud ISO 20,11x11x33,0.03,19.35,
+8,Pull stud,base,buy,pull stud ISO 20,11x11x33,0.03,4.99,
 9,Front quill,base,turn,C45,25x73x25,0.059,,seat of the bearing and cone of the collet ground in one clamping
 10,Drill bearing,base,buy,bearing 71803,26x5x26,0.01,7.56,
 11,Collet,base,buy,collet ER16,15.9x26.9x15.9,0.02,1.8,"the size of its drill, inputs/heads.csv"

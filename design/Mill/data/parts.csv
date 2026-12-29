@@ -65,7 +65,7 @@ no,name,group,make,material,size,kg,usd,note
 64,Z belt,X,buy,belt GT3 9 mm,24x49x9,0.01,0.8,
 65,Spindle,Z,mill,C45,80x80x300,3.0625,,"housing, bearing seats ground in one clamping. Its shoulder behind the front bearings presses their outer rings against the nut"
 66,Spindle nut,Z,mill,C45,72x72x4.9,0.078,,"holds the bearings, narrow gap of 0.5 mm against chips"
-67,Spindle shaft,Z,buy,C45,50x50x202,0.6621,380,"turns. Hardened, ground to a drawing with its cone ISO 20"
+67,Spindle shaft,Z,buy,C45,50x50x202,0.6187,380,turns. Hardened. Its cone 7:24 is drawn as a round hole. Grind it until a bought holder ISO 20 stands with its flange 2.2 mm below the nose
 68,Spindle bearing,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
 69,Spindle bearing 2,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
 70,Spindle bearing 3,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
@@ -164,37 +164,37 @@ no,name,group,make,material,size,kg,usd,note
 163,Hub set screw,Disc,buy,set screw M5x12,12x5x5,0.0012,0.06,
 164,Hub set screw 2,Disc,buy,set screw M5x12,12x5x5,0.0012,0.06,
 165,Tool disc,Disc,mill,EN AW-6082,248x248x12,1.5651,,one piece
-166,Tool clip,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+166,Tool clip,Disc,buy,tool clip ISO 20,26.5x35.8x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 167,Clip screws,Disc,buy,screw M3x16,17.6x15.7x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-168,Tool clip 2,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+168,Tool clip 2,Disc,buy,tool clip ISO 20,32.2x40.5x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 169,Clip screws 2,Disc,buy,screw M3x16,20.1x20.3x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-170,Tool clip 3,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+170,Tool clip 3,Disc,buy,tool clip ISO 20,36.8x39.4x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 171,Clip screws 3,Disc,buy,screw M3x16,22.4x21.4x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-172,Tool clip 4,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+172,Tool clip 4,Disc,buy,tool clip ISO 20,40.5x32.2x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 173,Clip screws 4,Disc,buy,screw M3x16,20.3x20.1x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-174,Tool clip 5,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+174,Tool clip 5,Disc,buy,tool clip ISO 20,35.8x26.5x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 175,Clip screws 5,Disc,buy,screw M3x16,15.7x17.6x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-176,Tool clip 6,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+176,Tool clip 6,Disc,buy,tool clip ISO 20,32.6x32.3x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 177,Clip screws 6,Disc,buy,screw M3x16,14.3x20.1x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-178,Tool clip 7,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+178,Tool clip 7,Disc,buy,tool clip ISO 20,33.1x37.2x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 179,Clip screws 7,Disc,buy,screw M3x16,11.6x19.5x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-180,Tool clip 8,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+180,Tool clip 8,Disc,buy,tool clip ISO 20,30.4x37.9x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 181,Clip screws 8,Disc,buy,screw M3x16,8.2x16x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-182,Tool clip 9,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+182,Tool clip 9,Disc,buy,tool clip ISO 20,26.5x33.2x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 183,Clip screws 9,Disc,buy,screw M3x16,4.4x10x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-184,Tool clip 10,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+184,Tool clip 10,Disc,buy,tool clip ISO 20,30.4x32.6x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 185,Clip screws 10,Disc,buy,screw M3x16,8.2x14.3x0,0.002,0.1,"2 pieces, button head ISO 7380"
-186,Tool clip 11,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+186,Tool clip 11,Disc,buy,tool clip ISO 20,33.1x33.1x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 187,Clip screws 11,Disc,buy,screw M3x16,11.6x11.6x0,0.002,0.1,"2 pieces, button head ISO 7380"
-188,Tool clip 12,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+188,Tool clip 12,Disc,buy,tool clip ISO 20,32.6x30.4x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 189,Clip screws 12,Disc,buy,screw M3x16,14.3x8.2x0,0.002,0.1,"2 pieces, button head ISO 7380"
-190,Tool clip 13,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+190,Tool clip 13,Disc,buy,tool clip ISO 20,33.2x26.5x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 191,Clip screws 13,Disc,buy,screw M3x16,10x4.3x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-192,Tool clip 14,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+192,Tool clip 14,Disc,buy,tool clip ISO 20,37.9x30.4x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 193,Clip screws 14,Disc,buy,screw M3x16,16x8.2x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-194,Tool clip 15,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+194,Tool clip 15,Disc,buy,tool clip ISO 20,36.8x33.1x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 195,Clip screws 15,Disc,buy,screw M3x16,19.5x11.6x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
-196,Tool clip 16,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,open to the outside. Drill its two holes of 3.4 mm in line with the threads of the disc
+196,Tool clip 16,Disc,buy,tool clip ISO 20,32.3x32.6x10,0.02,6,"our own, drawn in clip/. It opens to the outside"
 197,Clip screws 16,Disc,buy,screw M3x16,20.1x14.3x5.7,0.002,0.1,"2 pieces, button head ISO 7380"
 198,Store post,base,bar,S275,50x50x690,3.9865,,tube 50 x 50 x 4
 199,Post spacer,base,sheet,S275,46x12x110,0.4767,,

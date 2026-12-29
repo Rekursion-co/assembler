@@ -188,10 +188,10 @@ def build():
     c.hold(b, 'floor', 'the magnet of the driver holds it in the hexagon, in place of a bit')
     # socket for the lock nut
     x, y, z = -40.0, 60.0, 0.0
-    k = c.add('Lock nut socket', g, rod('z', x, y, 10, 0, 28), 'turn', ST, cut=[rod('z', x, y, 7.55, -1, 6), rod('z', x, y, 2.1, 13, 29)],
-              note='its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round')  # fmt: skip
-    s = c.buy('Lock nut socket key', g, rod('z', x, y, 2.1, 14, 24), 'set screw M5x10', cut=[rod('z', x, y, 1.25, 21, 25)], note='its hexagon of 2.5 takes the bit')  # fmt: skip
-    c.hold(s, k, 'thread M5, turned in to its end with retaining compound')
+    k = c.add('Lock nut socket', g, rod('z', x, y, 10, 0, 28), 'turn', ST, cut=[rod('z', x, y, 7.55, -1, 6), rod('z', x, y, 4.25, 5, 18.7), rod('z', x, y, 2.1, 18, 29)],
+              note='its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round. Behind it 12 mm of the shaft have to go in')  # fmt: skip
+    s = c.buy('Lock nut socket key', g, rod('z', x, y, 2.1, 18.8, 24.8), 'set screw M5x6', cut=[rod('z', x, y, 1.25, 21.8, 25)], note='its hexagon of 2.5 takes the bit')  # fmt: skip
+    c.hold(s, k, 'thread M5, turned in until it stands 3.2 below the end of the socket, with retaining compound')
     c.hold(k, 'floor', 'waits in its nest, the bit of the lying driver takes it along')
     # gauge for the collars
     x, y = -40.0, 100.0
