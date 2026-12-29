@@ -77,6 +77,12 @@ def pieces_of(read=None):
     return cut('src/work.py', '\ndef errors(', '\ndef kind('), cut('src/shapes.py', '\ndef lays(', '\ndef outside(')
 
 
+def playing(code):
+    """design/src/cellclash.py without what no proof uses: how the cell stands still, its screws, what holds its parts, and the planted faults at the end."""
+    begin, rest = code.split('\ndef standing(')
+    return begin + rest.split('\ndef piece(')[1].split('\ndef test(')[0]
+
+
 def numbers_read(process, read=None):
     """The lines of inputs/process.csv that planner or proof read. Times and prices are read by pace.py and work.py only."""
     code = text(PLANNER + CELL[:1] + TESTS[:1], read) + ''.join(pieces_of(read))
@@ -90,7 +96,7 @@ def sums(process, read=None):
     numbers = numbers_read(process, read)
     plan = digest(text(PLANNER, read), *pieces_of(read), numbers, text(CELL, read))
     # the planted faults at the end of proof.py and cellclash.py do not change what a proof says
-    proof = digest(numbers, text(CELL, read), *(q.split('\ndef put(')[0] for q in (text(TESTS[:1], read), text(TESTS[1:], read))), text(['../src/cellclash.py'], read).split('\ndef test(')[0])  # fmt: skip
+    proof = digest(numbers, text(CELL, read), *(q.split('\ndef put(')[0] for q in (text(TESTS[:1], read), text(TESTS[1:], read))), playing(text(['../src/cellclash.py'], read)))  # fmt: skip
     return plan, proof, digest(plan, proof)[:12]
 
 
