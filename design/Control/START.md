@@ -175,9 +175,9 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
-## 8. The four cells beside the line, the axis cell and its tray lift
+## 8. The four cells beside the line, the axis cell, its tray lift and the long mill
 
-The motor, mill, lathe and gauge cell, the axis cell and its tray lift run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors. Only the axis cell and its lift run together, `python run.py Axis,Lift`, because they hand each other the trays.
+The motor, mill, lathe and gauge cell, the axis cell, its tray lift and the long mill run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors. Only the axis cell and its lift run together, `python run.py Axis,Lift`, because they hand each other the trays.
 
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
@@ -194,6 +194,7 @@ python care.py --test            # the questions that come every day, week or mo
 python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
 python pace.py --test            # what measures whether the computer keeps time
+python bridge.py --check         # what the bridge of the long mill does when one of its two motors fails
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
 
@@ -230,7 +231,14 @@ If the power goes away while the hook holds a tray, the table does not look for 
 - **What nothing can see:** two new cutters of the same length in each other's place, at their first use.
 - A pallet with a blank higher than 95 mm, or higher than 72 mm in the front row, goes onto the top shelf. The list of work puts it first in its job, and the program refuses another order.
 
-**The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
+**The long mill** (`python run.py LongMill`) runs on the computer of the axis cabinet. One job is one load of the bed, for one metal, with the blanks at the places of `../LongMill/data/bed_clamps.csv`. The bridge goes to the back, you load the front half at door 1, then it goes to the front and you load the back half at door 2 or through the hatch in the back wall.
+
+- **Between aluminium and steel you have to clean the bed.** The page first sends you to both halves with the right vacuum cleaner, and to the four chip trays and the bin. Then it asks once more, with the lids shut, and only *Done* after that counts. Switches show which trays and which bin are in: with one of the wrong metal nothing starts, and when somebody pulls one out while the mill works it stops. What lay on the bed last stands in the records, also after a dropped job, a power cut or a new start. When the records are lost, the mill asks for the cleaning. **No switch sees chips on the bed.** That is why a person looks twice.
+- **The two motors of the bridge** have to stay within 0.2 mm of each other. When one screw jams the mill stops 2 ms later (calculated by `bridge.py`). A motor without current that does not say so, or a coupling that slips, does not show there: the rails keep the bridge square to 0.03 mm, and one motor pulls both sides. The drive looks for its motor each time it gets power, and a coupling that has slipped by 1 mm or more shows when the mill looks for its home marks.
+- **Its cutters** stand in the same kind of disc as those of the mill cell, and what is written there counts here too. You reach the disc through the hatch in the back wall while the bridge stands at the back. Each new cutter is measured at its first use, before it comes over a blank.
+- What it cannot do yet: ends of bars, tall bases in the pit, blanks in a vice, blanks longer than the bed, and thin blanks for short cutters. Such jobs are refused with the reason ([finding F155](../../planning/findings.csv)).
+
+**The air comes from the motor cell.** Neither mill has a pump. When the pressure is too low they wait three minutes, then they stop and say so. The laser starts no cut below 7 bar.
 
 **When the whole computer goes out in the middle of a move,** nobody knows where that axis stands. The page then does not take a *Yes*. Press *Drop this job*, take the pieces out, switch on hand mode of the unit that the page names, bring the axis to its home mark with the buttons, press *It stands on its home mark*, bring the other axes home and end hand mode. After a power cut at the drives alone the program still sees where they stop, and the job goes on.
 
@@ -278,7 +286,7 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 | Motors | 30 days, and before the first motor | The hand puts the force block under the press and under the pin, by itself, in about ten minutes. Its springs are as strong as those of the cell: when one of both has lost a third of its force, the switch does not come at the right place |
 | Motors | every day | Is there glue all round both caps of the last motor? *Yes* or *No* |
 | Motors | once a year, and after every change of springs | `python cellbench.py Motors give`: a force gauge says the true numbers, about 2,600 N under the press and 510 N under the joining head |
-| Mill | every week | Did the oil in the glass of the mist unit go down, and is there enough? *Yes* or *No* |
+| Mill, LongMill | every week | Did the oil in the glass of the mist unit go down, and is there enough? *Yes* or *No* |
 | Lathe | 30 days | Push the float in the coolant tank down for two seconds. The program sees it by itself |
 | Axis | 30 days, and before the first tray | `python cellbench.py Axis rings`: the levers with their weights, at both drivers. A ring that shows too little gives every screw too much |
 | Axis | every week | Look at both bits and at the socket. Wipe the glass of the camera without moving it |
@@ -287,8 +295,8 @@ A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables 
 
 **Before the first power,** what `run.py` names:
 
-1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. The tray lift has the first port of the computer in the cabinet of the axis cell, the axis cell the second one. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`, for the axis cell also the camera. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
-2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Set `<axis>.config.I_bus_soft_max` to `supply_A` of the same list: this is what the supply of 48 V has left for the motor. In the lathe the work and the wheel motor share one supply of 1,000 W with the axes. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
+1. EtherCAT drives: each cell has a line of its own, from the network port of the computer that carries its number: 1 motor cell, 2 mill, 3 lathe, 4 gauge cell. The tray lift has the first port of the computer in the cabinet of the axis cell, the axis cell the second one, the long mill the third one. `ip link` shows what Linux calls these ports, pull a cable to see which is which, and write the names into `site.json`, for the axis cell also the camera. Nothing else may hang on them: the network of the house comes over the small USB adapter N4. Then give each drive its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
+2. ODrive (spindle and suction of both mills, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Set `<axis>.config.I_bus_soft_max` to `supply_A` of the same list: this is what the supply of 48 V has left for the motor. In the lathe the work and the wheel motor share one supply of 1,000 W with the axes. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. Their 230 V stays on when somebody presses stop. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
 4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
 5. Input board of the gauge probe: the card C1 with the program c1gauge. `../../electronics/C1/gauge/README.md` says how to set it up. It is simulated, nobody has built it. The glass scales of the gauge cell and of the lathe hang on a counter (ENC2, see `../<Cell>/electrical/devices.csv`) whose registers are not published: ask the maker before you order it. If you have it already, find them with `python registers.py`. Without them the gauge cell does not start.

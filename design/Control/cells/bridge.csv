@@ -1,0 +1,11 @@
+case,bridge,encoders_mm,skew_mm,block_N,screw_N,noticed_ms,by,what
+sound,soft,0.02,0.023,270.0,290.0,,,both motors work
+sound,stiff,0.012,0.012,290.0,290.0,,,both motors work
+dark,soft,0.061,0.025,290.0,260.0,,,"the right motor gets no current any more, and its drive says nothing"
+dark,stiff,0.048,0.012,280.0,250.0,,,"the right motor gets no current any more, and its drive says nothing"
+slips,soft,0.033,0.012,140.0,260.0,,,"the coupling on the right slips, its motor turns on"
+slips,stiff,0.033,0.006,130.0,250.0,,,"the coupling on the right slips, its motor turns on"
+jams,soft,0.938,0.485,5710.0,3160.0,2.0,the two encoders,the right screw jams at once
+jams,stiff,0.811,0.272,6410.0,3860.0,2.0,the two encoders,the right screw jams at once
+"jams, drive on",soft,0.938,0.485,5710.0,3160.0,,,"the same, and the program does nothing"
+"jams, drive on",stiff,0.811,0.272,6410.0,3860.0,,,"the same, and the program does nothing"

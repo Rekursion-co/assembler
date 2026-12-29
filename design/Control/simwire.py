@@ -23,6 +23,8 @@ VERSION = {
     'Lathe-U4': (4, 4, 58),
     'Mill-U4': (4, 4, 58),
     'Mill-U5': (5, 1, 0),
+    'LongMill-U3': (4, 4, 58),
+    'LongMill-U4': (5, 1, 0),
 }  # made up. The bench test reads the real ones
 
 
@@ -324,6 +326,7 @@ SHORT = dict(
     Axis=(test_cells.UNIT[1], dict(list=test_cells.UNIT[1], par=test_cells.UNIT[2]), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
+    LongMill=('one load', dict(list='bed at 60 mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[])), 1),  # fmt: skip
     Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | test_cells.SMALL), 1),  # fmt: skip
 )
 
@@ -398,12 +401,25 @@ def working(r):
             ('the wheel turns too slowly', runs('Spindle motor', 500), put(a, 'gain', 0.6), put(a, 'gain', 1.0), ['Lathe-U4', 'Spindle motor']),  # fmt: skip
             ('the work motor is blocked', lambda: abs(b.v) > 1, put(b, 'stuck', True), put(b, 'stuck', False), ['Lathe-U3', 'C']),  # fmt: skip
         ]
-    if r.name == 'Mill':
-        a, b = r.can['Mill-U5'], r.can['Mill-U4']
-        return [
-            ('the fan of the suction is blocked', runs('Suction motor', 5000), put(a, 'stuck', True), put(a, 'stuck', False), ['Mill-U5', 'Suction']),  # fmt: skip
-            ('the spindle turns too fast', runs('Spindle motor', 3000), put(b, 'gain', 1.4), put(b, 'gain', 1.0), ['Mill-U4', 'Spindle motor']),  # fmt: skip
+    if r.name in ('Mill', 'LongMill'):
+        fan, turn = ('Mill-U5', 'Mill-U4') if r.name == 'Mill' else ('LongMill-U4', 'LongMill-U3')
+        a, b = r.can[fan], r.can[turn]
+        out = [
+            ('the fan of the suction is blocked', runs('Suction motor', 5000), put(a, 'stuck', True), put(a, 'stuck', False), [fan, 'Suction']),  # fmt: skip
+            ('the spindle turns too fast', runs('Spindle motor', 3000), put(b, 'gain', 1.4), put(b, 'gain', 1.0), [turn, 'Spindle motor']),  # fmt: skip
         ]
+        if r.name == 'LongMill':  # one motor on each side of the bridge
+            D, m = r.q['units']['LongMill']['LongMill/Y']['drives'], r.cell.m['LongMill']
+            goes = lambda: inside() and 'LongMill/Y' in m.moving
+            one, two = (r.dr[d] for d in D)
+            level = two.p - one.p
+            for d, x, side in zip(D, (one, two), ('left', 'right')):
+
+                def heal(x=x):  # the bridge springs back into its square when no motor pushes any more
+                    x.drag, two.p = 0.0, one.p + level
+
+                out.append((f'the {side} motor of the bridge stops', goes, put(x, 'drag', 0.75), heal, [d, 'LongMill/Y']))  # fmt: skip
+        return out
     if r.name == 'Gauge':
         m, w, g = next(m for m in r.M.values() if m.kind == 'IB'), r.w, r.cell.m['Gauge']
         comes = lambda rest: lambda: g.moving and any(q['do'] == 'feel' and q['rest'] == rest for q in g.guards.values())  # fmt: skip

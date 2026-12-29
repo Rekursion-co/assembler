@@ -1,6 +1,6 @@
 """Which cutter stands in which place of the tool disc of a mill, and what a person has to change there.
 
-The disc holds 16 cutters, and the mill cell has 32 kinds of them. design/Mill/src/plan.py sorts the work into a few fillings of the disc, and pallets with
+The disc holds 16 cutters. The mill cell has 32 kinds of them, the long mill 37. design/Mill/src/plan.py sorts the work into a few fillings of the disc, and pallets with
 the same filling follow each other. When a pallet needs a cutter that is not there, a person brings the whole filling at once.
 The same visit takes out the cutters that would wear out before the job ends. What stands where, and how much each cutter has worked, stays in the records of the unit.
 
@@ -16,6 +16,7 @@ JOB = 3  # pallets that a person brings at once
 PROBE = 'P'
 OPEN = dict(  # where the hand reaches the disc. The disc turns by hand while a hatch is open, and looks for its home afterwards
     Mill='Open the chip hatch',
+    LongMill='The bridge stands at the back now: open the hatch in the back wall',
 )
 
 
@@ -70,7 +71,9 @@ def say(cell, new, known):
     """What the person reads."""
     t = ', '.join(f'place {k}: {c}' + (' new, the old one is worn' if a == c else ' new' * f + (f' in place of {a}' if a else '')) for k, a, c, f in new)  # fmt: skip
     rest = '' if known else ' Nobody knows what stands there now: whatever is in one of these places goes out.'
-    return f'{OPEN[cell]} and change these cutters in the disc. {t}.{rest} The numbers stand on the disc and on the holders. Then stay until the cell has measured the new ones'
+    # in the long mill somebody stands at the hatch while the bridge is there, and the setter is at the other end: there each new one is measured at its first use
+    stay = '. Then stay until the cell has measured the new ones' if cell == 'Mill' else ''
+    return f'{OPEN[cell]} and change these cutters in the disc. {t}.{rest} The numbers stand on the disc and on the holders{stay}'
 
 
 # --- the count for the first line ---
