@@ -445,7 +445,11 @@ def backup(to):
 
 
 def test():
-    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end."""
+    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end.
+
+    It runs on any computer, also on a busy one. So it waits in the time of the program and its drives, which stand still in a gap, and it measures the longest gap against that of
+    another program that only sleeps. What a busy computer does to every program is no fault of ours, and no proof for the computer of the line either: that one is measured with --pace.
+    """
     import random, urllib.request, tempfile, simhw, modbus
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
@@ -465,12 +469,14 @@ def test():
     hang = [0.0]
     go = [True]
     tick0 = f.plant.tick
+    load, lived = pace.Sleeper(), [0.0]
 
     def tick(dt):
         if hang[0]:
             z = hang[0]
             hang[0] = 0.0
             time.sleep(z)
+        lived[0] += dt
         tick0(dt)
 
     f.plant.tick = tick
@@ -497,8 +503,8 @@ def test():
         ).read()
 
     def until(g, sec):
-        t = time.monotonic()
-        while time.monotonic() - t < sec:
+        t, a, b = time.monotonic(), lived[0], hw[0].pace
+        while min(lived[0] - a, hw[0].pace - b) < sec and time.monotonic() - t < 10 * sec:
             if g(M()):
                 return True
             time.sleep(0.05)
@@ -572,7 +578,8 @@ def test():
         p.read = lambda n: (_ for _ in ()).throw(OSError('adapter gone'))
         good = until(lambda q: all(q[m]['state'] in ('SAFE_OFF', 'FAULT') for m in hit), 1.5)
         took = time.monotonic() - t1
-        ok(good and took < 0.5, f'{what}: not noticed within 0.5 s, {took:.2f} s')
+        late = 2 * load.worst(t1) if load.worst(t1) > 0.02 else 0.0  # a busy computer
+        ok(good and took < 0.5 + late, f'{what}: not noticed within {0.5 + late:.2f} s, {took:.2f} s')
         print(f'   {what}: {len(hit)} machines stopped after {took:.2f} s', flush=True)
         w.power = (
             i != own
@@ -628,6 +635,10 @@ def test():
         bad.append('the end of the program lets a held piece fall')
     if on or en:
         bad.append(('left on after the end', on[:3], en[:3]))
+    busy = load.close()
+    if why := pace.own(f.gap(), busy):
+        bad.append(why)
+    print(f'   {f.gaps()}. A program that only sleeps had {1000 * busy:.0f} ms meanwhile')
     print(
         f'whole program in real time: {len(names)} machines, {len(w.dr)} drives, {len(w.M)} modules, {f.ticks} rounds, {f.slow} late, drive rounds {hw[0].rounds}, {late} late | wrong {len(bad)}',
         *bad,

@@ -7,7 +7,7 @@ python pace.py --test           plants faults, each has to be noticed
 Without a passed measurement of this computer the program of the line does not start, and a gap over the limit at work takes the pass away again (finding F190, START.md section 2).
 """
 
-import json, pathlib, platform, shutil, sys, tempfile, threading, time, urllib.request
+import json, pathlib, platform, shutil, subprocess, sys, tempfile, threading, time, urllib.request
 import bus, ethercat
 
 HERE = pathlib.Path(__file__).parent
@@ -165,6 +165,39 @@ def say(r):
     return 1 if r['wrong'] else 0
 
 
+class Sleeper:
+    """How busy the computer is itself, for tests that run on any computer: a program of its own that only sleeps for 4 ms, again and again, and says when it woke up late."""
+
+    CODE = """import time
+t = begin = time.monotonic()
+while t < begin + 1800:
+    time.sleep(0.004)
+    n = time.monotonic()
+    n - t > 0.008 and print(n, n - t, flush=True)
+    t = n"""
+
+    def __init__(s):
+        s.L = [(0.0, 0.004)]
+        s.p = subprocess.Popen([sys.executable, '-B', '-c', s.CODE], stdout=subprocess.PIPE, text=True)
+        threading.Thread(target=lambda: s.L.extend(tuple(map(float, r.split())) for r in s.p.stdout), daemon=True).start()  # fmt: skip
+
+    def worst(s, since=0.0):
+        """Its longest gap from this moment on, in s."""
+        return max(gap for t, gap in list(s.L) if t >= since or not t)
+
+    def close(s):
+        s.p.kill()
+        s.p.wait()
+        return s.worst()
+
+
+def own(gap, load):
+    """'' or that a gap is too long for this load. A program that only sleeps shows what the computer does to every program, so what goes far beyond that comes from ours."""
+    if gap < LIMIT or gap <= 0.02 + 2 * load:
+        return ''
+    return f'the longest gap was {1000 * gap:.0f} ms, and a program that only sleeps had {1000 * load:.0f} ms at most: that comes from our own program'
+
+
 class Line:
     """A made-up line of drives for the test."""
 
@@ -200,6 +233,8 @@ def test():
             miss.append(f'{name}: {got or "not noticed"}')
 
     good = play(gaps=[(5, 0.02), (30, 0.049)])
+    case('120 ms on a computer that is as busy', own(0.12, 0.08), '')
+    case('120 ms on a computer with nothing to do', own(0.12, 0.01), 'our own program')
     case('short gaps', good['wrong'], '')
     case('one gap of 51 ms in an hour', play(gaps=[(59, 0.051)])['wrong'], 'the longest gap')
     case('the program stands still at the end', play(gaps=[(59.99, 1.0)])['wrong'], 'the longest gap')
@@ -223,11 +258,11 @@ def test():
     import simwire
 
     for name, hang, want in (('a cell in real time', 0.0, ''), ('it stands still for 0.3 s', 0.3, 'the longest gap')):
+        z = Sleeper()
         r = simwire.paced('Gauge', d, 0.1, hang)
-        slow = '' if hang else r['wrong'] if r['longest_ms'] >= 1000 * LIMIT else ''
-        if slow:
-            print(f'   note: this computer is busy, {slow}')
-        why = '' if slow else wrong(r | dict(minutes=float(MINUTES), rounds=10**9))
+        busy = z.close()
+        print(f"   {name}: longest gap {r['longest_ms']:.0f} ms, a program that only sleeps had {1000 * busy:.0f} ms")
+        why = wrong(r | dict(minutes=float(MINUTES), rounds=10**9)) if hang else own(r['longest_ms'] / 1000, busy)
         case(name, why, want)
         case(name + ', no motor gets power', ', '.join(r['power']), '')
         case(name + ', the rounds are counted', '' if r['rounds'] > 300 else f"{r['rounds']} rounds in 6 s", '')
