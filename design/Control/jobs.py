@@ -380,7 +380,7 @@ def found_first(q, one, T, at):
             to=dict(zip(n, A)),
             leave=dict(zip(n, start)),
         )
-        way['room'] = [lo | {n[2]: min(before[2], A[2]) - ZERO}, hi | {n[2]: top}]
+        way['room'] = [lo | {n[2]: min(before[2], A[2], place(e)[2]) - ZERO}, hi | {n[2]: top}]
         k = max(range(3), key=lambda k: abs(B[k] - A[k]))
         out.append(
             [
@@ -614,8 +614,9 @@ def drilled(kind, x, y, high, hole, feed):
 
 
 def found(folder, name):
-    """The file of a program. The mill cell writes them flat into two folders, by the names of design/Mill/src/work.py."""
-    folder, flat = pathlib.Path(folder), name.split('/', 1)[-1].replace('/', '_')
+    """The file of a program. The mills write them flat into two folders, by the names of design/Mill/src/work.py. The tubes and panels of the frame have no program of the line, and the long mill makes one."""
+    folder, flat = pathlib.Path(folder), name.removesuffix('.holes').split('/', 1)[-1].replace('/', '_')
+    flat += '' if '.' in flat else '.nc'
     for f in (folder / name, folder / flat, folder / 'proof' / name.split('/')[-1], folder / 'drilling' / flat):
         if f.exists():
             return f

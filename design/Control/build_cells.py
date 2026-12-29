@@ -10,7 +10,7 @@ Tables for people, in cells/: axes.csv (which program unit moves an axis), signa
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
 
-import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, collections as C
+import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, tempfile, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -25,7 +25,20 @@ TRAY = dict(
     kind='turn', per_turn='360', low='-1e9', high='1e9', home='0', speed='7200', accel='20000'
 )  # the motor of an axis in a tray, 1200 turns a minute at most
 OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
-rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+
+
+def rd(p):
+    """A table. A sentence with a comma and without quotes would push the next column into the wrong place, and nobody would see it before the page of the machine says half a sentence."""
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for i, r in enumerate(rows, 2):
+        if None in r or None in r.values():
+            raise ValueError(
+                f'{pathlib.Path(p).name}, line {i}: {"more" if None in r else "fewer"} columns than in the first line'
+            )
+    return rows
+
+
 z = lambda v: round(v, 4) + 0.0
 
 
@@ -1235,7 +1248,18 @@ def test():
         r['shape'] = ' '.join(f(r['shape'].split()))
         if sound or not cable.Look(c, t.loops).hits(home):
             miss.append(name)
-    print(f'build_cells.py: {len(F) + len(G) - len(miss)} of {len(F) + len(G)} planted mistakes noticed', *miss)
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d) / 'signals.csv'
+        p.write_text(
+            'signal,say,say_off\nSpindle water,No water flows, look at the hoses,It shows flow\n', encoding='utf-8'
+        )
+        try:
+            rd(p)
+            miss.append('a sentence with a comma and without quotes')
+        except ValueError:
+            pass
+    many = len(F) + len(G) + 1
+    print(f'build_cells.py: {many - len(miss)} of {many} planted mistakes noticed', *miss)
     return 1 if miss else 0
 
 

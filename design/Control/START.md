@@ -246,6 +246,7 @@ If the power goes away while the hook holds a tray, the table does not look for 
 - The program counts how long each cutter has worked: 20 hours in aluminium or 3 hours in steel are its whole life. These two numbers are assumptions, `wear_h_soft` and `wear_h_steel` in `../Mill/inputs/process.csv`. Correct them when you know your cutters.
 - Then it measures each new cutter, before the table goes under the spindle. Stay until that is done. A cutter that sits more than 1 mm too long or 1.5 mm too short stops the mill, and the page names it.
 - It measures again before each use. When the length is another one than the last time, the page asks whether it is the right cutter. When a new cutter is exactly as long as the old one, it asks whether it is really new.
+- A holder leaves its clip while the disc turns with it. When the disc or the axis hangs just then, the mill stops with the holder at most 0.65 mm beside its clip (simulated), and the page names this clip. Look at both of its arms before the next tool goes in.
 - **What nothing can see:** two new cutters of the same length in each other's place, at their first use.
 - A pallet with a blank higher than 95 mm, or higher than 72 mm in the front row, goes onto the top shelf. The list of work puts it first in its job, and the program refuses another order.
 

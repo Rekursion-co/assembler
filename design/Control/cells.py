@@ -16,6 +16,10 @@ sys.path.insert(0, str(H))
 import runtime as R, disc, jobs, lie, longbed, partlists, probing, track, trays, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
+ASIDE = (
+    10.0  # degrees: the disc works from 4.4 before to 1 behind each of its places, so between them nothing falls apart
+)
+TURNS = 3.0  # degrees: a disc that turns less does it on the way of another axis, and may stop anywhere on it
 PACE = jobs.PACE  # share of the speed and acceleration of axes.csv that a move may take
 BESIDE = (
     5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
@@ -182,8 +186,8 @@ class Ways:
         if fold:
             i = s.names.index(fold[0])
             on = lambda p: (*p[:i], s._fold(p[i]), *p[i + 1 :])
-            turns = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) > 1.5]
-            pieces = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) <= 1.5]
+            turns = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) > TURNS]
+            pieces = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) <= TURNS]
             s.turning = Ways(names, turns)
             s.still = {(a, b) for a, b in turns if a == b} | {(a, a) for a, b in turns}
         L = sorted({(tuple(a), tuple(b)) for a, b in pieces if a != b})
@@ -218,7 +222,7 @@ class Ways:
                 a, b = a | {l: 0.0}, b | {l: 0.0}
         if s.fold:
             n = s.fold[0]
-            far = abs(a[n] - b[n]) > 1.5
+            far = abs(a[n] - b[n]) > TURNS
             a, b = a | {n: s._fold(a[n])}, b | {n: s._fold(b[n])}
             if far:  # the disc turns: only where it turned when it was played
                 w = tuple(slack[k] for k in s.names)
@@ -353,9 +357,9 @@ def ways(q, unit, name=''):
         fold = None
         if q['cell'] == 'Mill':
             place = jobs.blocks(q)['place']
-            fold = 'Mill/Disc', place[0], place[0] - place[1]
+            fold = 'Mill/Disc', place[0] - ASIDE, place[0] - place[1]
         if unit == 'LongMill' and longbed.made(name):
-            fold = 'LongMill/Disc', longbed.blocks(q, name)['place'][0], longbed.ANGLE
+            fold = 'LongMill/Disc', longbed.blocks(q, name)['place'][0] - ASIDE, longbed.ANGLE
         if unit == 'wind':
             c = max(r[3].get('wind/Wind C', 0.0) for r in q['lists'][name])
             fold = 'wind/Wind C', 0.0, 2 * c  # the needle stood half a slot to each side of a tooth
@@ -1065,6 +1069,7 @@ class Unit(trays.Orders, R.Machine):
         off = {'Lathe': 'Lathe/X', 'Mill': 'Mill/Z', 'LongMill': 'LongMill/Z'}.get(s.cell.name)
         L = s.cfg['moves'].get((s.trail or [''])[0]) or ()
         m = L[s.trail[1]] if s.trail and s.trail[1] < len(L) else {}
+        room = m['way']['room'] if 'room' in m.get('way', ()) else None
         cut = [(*m['way']['room'], at | m['way'].get('leave', dict(zip(m['way']['names'], m['way']['points'][0]))))] if 'room' in m.get('way', ()) else []  # fmt: skip
         if 'out' in m.get('way', ()) and inside(at, cut):  # a turning tool: out of the bore or off the work, then back
             p = at
@@ -1076,13 +1081,16 @@ class Unit(trays.Orders, R.Machine):
             if off and inside(at, [(lo, hi)]):
                 go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
                 break
+        out = (
+            len(go) if room and cut and go else 0
+        )  # so many moves stay in the room of the cutter, which was played as a box and not as lines
         L = s.ways.route(go[-1] if go else s.ways.snap(at, s.slack), dict.fromkeys(at, 0.0))
         if L is None:
             return None
         turn = {n for n, a in A.items() if a.get('feed') or a.get('turns') == 'free'}
         table = {n: 360.0 * round(z / 360) for n, z in s.goal.items() if A[n].get('turns') == 'whole' and n not in at}  # it may turn anywhere, so it is in no way  # fmt: skip
         L = [*L, table] if any(abs(z - s.goal[n]) > 0.1 for n, z in table.items()) else L
-        return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()})  # fmt: skip
+        return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()}, **(dict(room=[*room, out]) if out else {}))  # fmt: skip
 
     @property
     def slack(s):
@@ -1252,6 +1260,10 @@ class Unit(trays.Orders, R.Machine):
         """How much shorter this cutter is than the table says. Feels for the setter in coarse steps, goes back until it is free again, and comes once more: to the last place where nothing touched, and from there in fine ones."""
         n, way, z = r['axis'], r['way'], s.goal[r['axis']]
         z0 = s.planned(s.job, s.k)[n]
+        if s.nominal is None and abs(z - z0) > 0.004:  # after a stop in the middle of it: begin where nothing touches
+            s._go({n: z0}, 0.2)
+            s.seek = True
+            return False
         s.nominal = q = s.nominal or dict(step=COARSE, got=None, far=0.0)
         if q['got'] is None:
             v = s.sees(r['what'])
@@ -2202,6 +2214,8 @@ class Unit(trays.Orders, R.Machine):
                 inside(p, box) for p in (a, b, *(dict(zip(s.way(m).names, p)) for p in s.way(m).points))
             ):
                 return 'this way leaves the room that was played on the computer: the job must not run'
+        elif s.k < (s.spec or {}).get('room', (0, 0, 0))[2] and all(inside(p, [s.spec['room']]) for p in (a, b)):
+            pass  # out of the work: up first, then over the blanks to where the cutter came in
         elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)) and not s.beside(plan, a, b):
             return f"{m['what']}: this way was never played on the computer, the job must not run"
         return s.cell.clear(s, m) if s.cell else ''
@@ -2326,6 +2340,17 @@ class Unit(trays.Orders, R.Machine):
                 if late and (v or 0) < (0.3 * q['full'] if q['kind'] == 'spindle' else 1):
                     s.latch = s.latch or f"{q['say']} ({p})"
 
+    def bent(s):
+        """A mill that stops while X and the disc bring a holder out of its clip or into it may have pushed it against one arm of this clip."""
+        L = s.cfg['moves'].get(s.job) or ()
+        m = L[s.k] if s.k < len(L) else {}
+        if not m.get('what', '').endswith((' out of the clip', ' into the clip')) or 'to' not in m:
+            return ''
+        B = longbed.blocks(s.q, s.spec['list']) if s.unit == 'LongMill' else jobs.blocks(s.q)
+        at = m['to'][f'{s.unit}/Disc']
+        off = [abs((z - at + 180) % 360 - 180) for z in B['place']]
+        return f'. Look at the clip of place {off.index(min(off)) + 1} in the disc before the next tool goes in: do both arms stand as they should, and do they still hold?'
+
     def words(s):
         """State in words, and the next thing for a person: (state, sentence)."""
         f = s.latch or s.fault
@@ -2352,7 +2377,7 @@ class Unit(trays.Orders, R.Machine):
             n = 'Cell may run' if not s.sees('Cell may run') else 'Power is on'
             return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
         if s.state in ('FAULT', 'NEED_PERSON'):
-            return 'fault', advice(f) + '. Then press Reset'
+            return 'fault', advice(f) + s.bent() + '. Then press Reset'
         if s.stray:
             L = ', '.join(n.split('/')[1] for n in s.stray)
             if any(s.cfg['axes'][n].get('feed') for n in s.stray):

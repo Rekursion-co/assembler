@@ -791,7 +791,7 @@ def plan(film):
 
     def first(n, wrong):
         """The first order that sees a value that does not fit. A guard counts from its beginning."""
-        return next((t for t, _, do, what, r in film.used if (what == n or r.get('hard') == n) and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'length', 'verdict', 'angle', 'least', *TURNS) and wrong(do, r)), None)  # fmt: skip
+        return next((t for t, _, do, what, r in film.used if (what == n or r.get('hard') == n) and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'length', 'meet', 'verdict', 'angle', 'least', *TURNS) and wrong(do, r)), None)  # fmt: skip
 
     def add(name, plant, t, *words):
         out.append((name, plant, t, words))
@@ -809,7 +809,7 @@ def plan(film):
                     n,
                     lambda do, r: do in ('prove', 'guard')
                     and bool(r['want']) != bool(v)
-                    or do in ('touch', 'press', 'length')
+                    or do in ('touch', 'press', 'length', 'meet')
                     and not v,
                 )
                 if (
@@ -888,7 +888,7 @@ def plan(film):
             back = lambda rig, a=a, much=much: rig.B.d[a['drives'][1]].update(back=much * a['per_mm'])
             add(f'one of two motors of {short} stays {much:.2f} mm behind', back, T[0], 'sides are')
     # what is missing, broken or open
-    at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'length', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
+    at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d in ('prove', 'guard') and r.get('want') or d in ('squeeze', 'touch', 'length', 'meet', 'verdict') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
     gone = lambda *g: lambda rig: rig.w.gone.update(g)
     mean = dict(  # moments of the axis cell that no signal names
         probe=lambda do, r: do in ('trace', 'play'),
@@ -2107,6 +2107,8 @@ def clips(cell):
                     bad.append(f'{name}: {why or "nobody noticed it"}')
                 elif not hangs and why:
                     bad.append(f'{name}: {why}')
+                elif hangs and f'clip of place {1 + stands(rig, m)} in' not in m.words()[1]:
+                    bad.append(f'{name}: nobody says which clip to look at, only: {m.words()[1]}')
                 elif beside[0] > CLIP_BENDS:
                     bad.append(
                         f'{name}: the holder stood {beside[0]:.2f} mm beside its clip, and an arm bends by {CLIP_BENDS:g}'
@@ -2115,8 +2117,16 @@ def clips(cell):
     return n, bad, f'at most {far:.2f} mm beside the clip'
 
 
+def stands(rig, m):
+    """Which place of the disc the tool belongs to that the unit works with, from the list of the job and not from the angle."""
+    c = next(
+        r[9]['cutter'] for r in jobs.rows(rig.cell.q, m.unit, m.spec)[m.k :] if len(r) > 9 and r[9] and 'cutter' in r[9]
+    )
+    return next(k for k, v in enumerate(rig.w.disc or m.disc) if v == c)
+
+
 CLIP_R = 138.0  # mm from the middle of the disc to a holder
-CLIP_BENDS = 0.8  # mm that a holder may stand beside its clip before an arm breaks
+CLIP_BENDS = 0.8  # mm that a holder may stand beside its clip. The lips give way by 0.55 mm, the arms break somewhere above 1 mm, see design/Mill/src/clip.py
 
 
 def finding():
@@ -2324,6 +2334,9 @@ def programs():
             and 'B28' in parts[0]
             and 'B30' in parts[1]
             and parts[0].index('E10') < parts[0].index('B28')
+        )
+        one |= dict(
+            order=['P', *one['order']], cutters=['P', *one['cutters']], touch=['20:6:0;20:6:0;30:6:0;30:6:0;50:36;0']
         )
         L = jobs.mill(q, 'Mill', dict(list='mill', par=dict(metal='alu', pallets=[one | dict(thicker=[0.0])])))
         asks = [r[9]['do'] for r in L if r[2] == 'cutters changed' and len(r) > 9]

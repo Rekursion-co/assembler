@@ -295,11 +295,11 @@ def nose_low(cell):
 
 # --- the table ---
 def files(cell):
-    """The programs that need a row: every one of the plan that cuts something."""
+    """The programs that need a row: every one of the plan that cuts something. An angle head at the end of a bar has no cutter below the nose."""
     out = {}
     thick = {r['program']: r['thicker'] for r in table(DESIGN / cell / 'data/flanks.csv')} if cell == 'Mill' else {}
     for r in table(DESIGN / cell / 'data/work.csv'):
-        if float(r['seconds']) > 0 and r['hand'] != 'too big':
+        if float(r['seconds']) > 0 and r['hand'] != 'too big' and r.get('stands', 'bed') in ('bed', 'pit'):
             out[r['program']] = dict(r, thicker=float(thick.get(r['program']) or 0))
     return out
 

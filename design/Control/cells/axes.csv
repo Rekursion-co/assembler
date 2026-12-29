@@ -19,16 +19,16 @@ Lift,Lift,Axis lift door,person,no,0,,,opened by a person
 Mill,Mill,Z,drive,no,2.5,,,spindle up first
 Mill,Mill,Clamp,drive,no,0.4,,,presses until the motor needs its current
 Mill,Mill,Y,drive,no,0,,,
-Mill,Mill,X,drive,no,0,,,
-Mill,Mill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder, as much as an arm of the clip bends. X pulls the holder out while the disc turns: if the disc hangs, it would break this arm"
+Mill,Mill,X,drive,no,0,,0.5,"it pulls each holder out of its clip while the disc turns, and brings it back"
+Mill,Mill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder. Its lips give way by 0.55 mm, and its arms break somewhere above 1 mm (design/Mill/src/clip.py). X pulls the holder out while the disc turns"
 Mill,Mill,Arm,drive,no,0,,,
 Mill,Mill,Lift,drive,no,0,,,
 Mill,Mill,Pallet,Arm,no,0,,,the arm pulls the pallet. It has no drive
 Mill,Mill,Out,person,no,0,,,a person pulls the pallet out
 Mill,Mill,Hatch,person,no,0,,,opened by a person
 LongMill,LongMill,Z,drive,no,2.5,,,spindle up first
-LongMill,LongMill,X,drive,no,0,,,
-LongMill,LongMill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder, as much as an arm of the clip bends. X pulls the holder out while the disc turns: if the disc hangs, it would break this arm"
+LongMill,LongMill,X,drive,no,0,,0.5,"it pulls each holder out of its clip while the disc turns, and brings it back"
+LongMill,LongMill,Disc,drive,no,0,,0.2,"0.2 degrees are 0.5 mm at the clip of a holder. Its lips give way by 0.55 mm, and its arms break somewhere above 1 mm (design/Mill/src/clip.py). X pulls the holder out while the disc turns"
 LongMill,LongMill,Y,drive,no,0,0.2,,one motor on each side of the bridge. When one of them stands still the other one would turn the bridge out of square: at 0.2 mm both stop (finding F156)
 LongMill,LongMill,Door 1,person,no,0,,,opened by a person
 LongMill,LongMill,Door 2,person,no,0,,,opened by a person
