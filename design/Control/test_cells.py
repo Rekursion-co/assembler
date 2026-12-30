@@ -2225,7 +2225,7 @@ def finding(cell='Mill'):
     lay = lambda *q, i=1: lambda rig: rig.w.beside.update({(name_, i): q})
     only = lambda what: [what if i == 1 else q for i, q in enumerate(lies(d)['touch'])]
     gone = lambda what: lambda rig: rig.w.gone.add(what)
-    long = lambda v: lambda rig: rig.w.longer.update(P=v)
+    grown = lambda v: lambda rig: rig.w.longer.update(P=v)
 
     def after(words, do):
         """Something happens as soon as the program has come to this step."""
@@ -2271,8 +2271,8 @@ def finding(cell='Mill'):
     case('a blank that is 1 mm too low', lay(0.0, 0.0, -1.0, 0.0), 'mm lower than the list says')
     case('a blank that is too long', lay(0.0, 0.0, 0.0, 1.4), 'mm longer than the list says')
     case('a blank that is too short', lay(0.0, 0.0, 0.0, -1.2), 'mm shorter than the list says')
-    case('a probe that sits 0.9 mm too long', long(0.9), 'longer than its table says')
-    case('a probe that sits 0.9 mm too short', long(-0.9), 'shorter than its table says')
+    case('a probe that sits 0.9 mm too long', grown(0.9), 'longer than its table says')
+    case('a probe that sits 0.9 mm too short', grown(-0.9), 'shorter than its table says')
     case('a stylus that hangs loose', lambda rig: setattr(rig.w, 'give', -0.5), 'do not agree about its length')
     case('nobody says where the probe can touch', want='nobody says where the probe can touch', one=lies(d, touch=[]))
     case('a blank without a flat spot on top', want='no flat spot on top', one=lies(d, touch=only('30:6:0;30:6:0;50:6:0;50:6:0;;0')))  # fmt: skip
