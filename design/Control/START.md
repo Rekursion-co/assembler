@@ -213,10 +213,17 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 
 **The axis cell** puts one axis on one tray together. Its list has a job for each tray that it can do in a line, and with each job it orders the trip of the lift by itself: a new tray comes, and the finished one from the other place goes out. What it does with a tray, step by step:
 
-- *Look.* The camera finds every hole before a driver goes there. A hole that is not there, is not round or lies more than 0.6 mm beside its place stops the job.
-- *Screws.* The bit looks for the head, turns slowly at first, then faster, and stops at the torque that a ring measures behind the bit. The current of its motor is a second look: when both do not agree the job stops. A screw that is crossed, stripped, missing or stands too high is written down, and a person puts it right. After three bad ones in a row the cell stops.
+- *Look.* The camera finds every hole before a driver goes there. A hole that is not there, is not round or lies more than 0.6 mm beside its place stops the job. Most trays for rails carry the rails of two or three axes, each in its own lane: when two of them lie in each other's lane, the camera sees it before a screw is turned.
+- *Screws.* The bit looks for the head, turns slowly at first, then faster, and stops at the torque that a ring measures behind the bit. The current of its motor is a second look: when both do not agree the job stops. For the housing round a coupling and for the coupling itself the bit takes up a key, a long one and a short one, that stand on the tray. A key that is not there stops the job. A screw that is crossed, stripped, missing or stands too high is written down, and a person puts it right. After three bad ones in a row the cell stops.
 - *Push on.* Carriages, bearings and plates go on with a force that the motor feels. Too much or none at all stops the job.
-- *Run-in.* The motor of the axis is plugged into the tray. The cell looks for the home mark of the axis, runs it to and fro twenty times, reads its friction, and measures its play and the bow of its rail with the probe. **Look at the first axis of each kind yourself:** the page says how far its home mark stands from the place at which the probe has met the carriage. *It is good* makes that the rule for all others of this kind.
+- *Run-in.* The motor of the axis is plugged into the tray. The cell looks for the home mark of the axis, runs it to and fro twenty times, reads its friction, and measures its play and the bow of its rail with the probe. **Look at the first axis of each kind yourself:** the page says how far its home mark stands from the place at which the probe has met the carriage. *It is good* makes that the rule for all others of this kind. A home mark more than 3 mm beside its drawing is refused.
+
+**What a person sets on a tray before it goes into the lift.** The page says it once more when the lift asks for the tray:
+
+- *Three rails.* Which rail lies in which lane. All begin at the same stop, and lane 3 is the one beside the brackets. A lane may stay empty.
+- *A drive with a long screw.* The loose rest goes under the end of the screw, as many millimetres from the bearing block as the page says. Measure it with a ruler. Closer, the nut pushes it along or gets stuck on it when the axis runs in. The cell only sees that the axis is too stiff. No sensor sees a rest that was forgotten: the end of the screw then hangs down.
+- *A bought unit.* Its home switch sits so that the carriage still has 2.5 mm to its end when the switch comes (assumption, look at the first one).
+- *Bits, sockets and keys.* The two sockets, one for each size of lock nut, and the two keys stand in the nests of the trays that need them. Put them back there. The cell stops when one is missing.
 
 What a person has to do is written with each tray in `../Axis/data/trays.csv` and `axes_on_trays.csv`: which parts lie on it, and what the cell leaves over. After a stop while a screw turns, a rail is measured or an axis runs in, that axis is a case for a person: the rest of the tray goes on.
 

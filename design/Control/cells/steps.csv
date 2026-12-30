@@ -102,7 +102,7 @@ Lathe,,,end,,,,,,off,Radiator fan run,,,,,
 Lift,,,start,,,,,,prove,Axis lift gap switch,1,,,,
 Lift,,,start,,,,,,guard,Axis lift gap switch,1,,,,
 Lift,,,start,,,,,,prove,Axis lift tray sensor,0,,,,A tray still lies on the strips: take it out first
-Lift,,,shaft,a person puts the tray on the strips,make,,,before,person,,,,,,"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door"
+Lift,,,shaft,a person puts the tray on the strips,make,,,before,person,,,,,,"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door{lay}"
 Lift,,,shaft,goes up,,,loaded,before,prove,Axis lift tray sensor,1,,,,
 Lift,,,shaft,goes up,,,loaded,before,guard,Axis lift tray sensor,1,,,,
 Lift,,,shaft,goes up,,,loaded,after,free,Axis lift tray sensor,,,,,
@@ -468,11 +468,13 @@ Axis,,,.*,pushes it onto the rail|onto the shaft|onto both shafts|against block 
 Axis,,,drive,presses them into the block,,,,before,guard,Y load,,-60,press_N,,The bearings go in too hard: open the hatch and look whether they stand straight and whether the hole is clean
 Axis,,,drive,presses them into the block,,,,before,least,Y load,,15,,,"The bearings go into their block without a force: the hole is too wide, or they are not there. Look at them"
 Axis,,,drive,presses them into the block,,,,after,guard,Y load,,-60,60,,
-Axis,,,.*,bit into the screw|bit into the socket|bit into the clamp screw|bit through the window|takes the bit,,,,,short,,1.5,,,,
+Axis,,,.*,bit into the screw|bit into the socket|bit into the .* key|key to its screw|bit into the clamp screw|bit through the window|takes the bit,,,,,short,,1.5,,,,
 Axis,,,.*,bit into the screw,,Upright,,after,seat,Upright load,1.5+bit_in_mm,set_down_N/2,,,
-Axis,,,.*,bit into the screw|bit into the socket,,Y,,before,free,Y load,,,,,
+Axis,,,.*,bit into the screw|bit into the socket|bit into the long key,,Y,,before,free,Y load,,,,,
 Axis,,,.*,bit into the screw,,Y,,after,seat,Y load,1.5+bit_in_mm,set_down_N/2,,,
 Axis,,,drive,bit into the socket,,,,after,seat,Y load,1.5+bit_in_mm,set_down_N/2,,,The socket for the lock nut does not stand in its place: look at the tray
+Axis,,,drive,bit into the long key,,,,after,seat,Y load,1.5+bit_in_mm,set_down_N/2,,,The long key does not stand in its place: look at the tray
+Axis,,,drive,bit into the short key,,,,after,seat,Upright load,1.5+bit_in_mm,set_down_N/2,,,The short key does not stand in its place: look at the tray
 Axis,,,drive,takes the bit,,,,after,seat,Upright load,1.5+bit_in_mm,set_down_N/2,,,"No bit stands in the rack: put the right one in. The first hole is for the bit of the screws, the third one for the clamp screws"
 Axis,,,.*,follows the screw|follows the nut,,Upright,,before,screw,Upright torque ring,{nm},{pitch},height_limit_mm,,
 Axis,,,.*,follows the screw|follows the nut,,Y,,before,screw,Side torque ring,{nm},{pitch},height_limit_mm,,

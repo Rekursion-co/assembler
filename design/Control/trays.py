@@ -8,6 +8,7 @@ A row of the played list only shows where the tools go. The way of a screw into 
   last    slowly, until the torque begins to rise
   tight   at a crawl, until the wanted torque
   height  the bit presses on the head: does it stand where it has to?
+A screw that waits in its part, like those in the housing round a coupling, is met there: the key comes slowly until it stands in the head, goes back a little, and the first turn begins.
 A bad screw does not stop the cell. The axis goes on and comes back to a person, with a record of each screw. Three bad ones after each other stop it.
 Never yet run on hardware.
 """
@@ -19,6 +20,7 @@ import track
 
 QUICK = 0.04  # s to stop a driver whose torque is right
 FAR = 0.6  # mm that a hole may lie beside its place. More: the part lies wrong in its nest, or somebody has moved the camera
+EASE = 0.15  # mm that a key goes back from the head of a waiting screw, so that it does not press on it while the thread takes hold
 START, SNUG = (
     0.3,
     0.25,
@@ -26,6 +28,10 @@ START, SNUG = (
 TURN = dict(
     bite=240.0, run=600.0, last=240.0, tight=25.0
 )  # degrees a second. The last one is slow because the ring is asked only some 15 times a second
+SMALL = (
+    1.3,
+    0.5,
+)  # a screw that wants less Nm than the first gets this much less speed, but never less than the share behind it: one that meets metal early gets its torque between two looks at the ring
 UPTURN = 4000.0  # degrees/s2
 BAD = 3  # screws after each other that are not right
 SPARE = 1.5  # turns that a screw may need more than drawn
@@ -37,11 +43,27 @@ RISE = 6  # looks until a bit turns evenly
 SOUND = 0.85, 1.25  # shares of the wanted torque between which a screw is right
 OFF = 0.12  # Nm that a torque ring may show without a load
 NEARBY = 3.0  # mm before the probe at which the carriage of the axis slows down
+SEARCH = 2.0  # turns of its motor a second while an axis looks for its home mark. From there it stops within QUICK, and a bought unit has only 2.5 mm left behind its mark
 NEAR, FEEL = (
     5.0,
     1.0,
 )  # mm/s of a bit before it meets metal, and when it looks for the height of a head. The program needs about 0.06 s to stop
 STEP = 0.005  # mm: so fine does the motor of the axis turn back to find its play
+
+
+def reach(run, home=None):
+    """So far from its home mark the run-in brings an axis at the most: over its stroke, or on to the ball of the probe when that is not there. home: where the first axis of this kind has met it."""
+    return max(run['stroke'] - 1.0, max((home or run['at']) - NEARBY, 0.5) + 4 * NEARBY)
+
+
+def no_room(run):
+    """'' when the run-in stays between the ends that its tray leaves free."""
+    low, high = run['room']
+    if low > -1.0:
+        return f'its axis stands at its end {-low:.1f} mm behind its home mark: the look for the mark would run against it'  # fmt: skip
+    if reach(run) > high + 0.01:
+        return f'the run-in goes {reach(run):.1f} mm from the home mark, and the tray leaves {high:.1f} mm free'
+    return ''
 
 
 def second(rows, by, fixed):
@@ -105,7 +127,12 @@ class Orders:
         if t['hit'] is None:
             t['hit'] = getattr(s, '_see_' + t['see'][0])(*t['see'][1:]) or None
             if t['hit']:
-                [s.bus.halt(d, QUICK) for n in s.moving for d in A[n]['drives']]
+                for n in s.moving:
+                    for d in A[n][
+                        'drives'
+                    ]:  # an axis on the tray slows down as fast as its motor can: stopped harder it lags, and that would count as a broken drive
+                        soft = s.was.get(d, (0, 0, 0.0))[2] / A[n]['per_mm'] / A[n]['a'] if t['see'][0] in ('stiff', 'evenly') else 0.0  # fmt: skip
+                        s.bus.halt(d, max(QUICK, soft))
         elif all(s.bus.standstill(d) for n in s.moving for d in A[n]['drives']):
             s.goal.update({n: round(s.stands(n), 4) for n in s.moving})
             s.moving, s.seek, s.since = {}, False, 0.0
@@ -292,7 +319,8 @@ class Orders:
 
     def spin(s, r, turns, how, feed=0.0, see=None):
         """Turns the bit, and follows the thread."""
-        sec, up = track.even_time(abs(360.0 * turns), TURN[how], UPTURN)
+        fast = TURN[how] * (min(max(r['value'] / SMALL[0], SMALL[1]), 1.0) if how == 'run' else 1.0)
+        sec, up = track.even_time(abs(360.0 * turns), fast, UPTURN)
         to = {r['turn']: s.goal[r['turn']] + 360.0 * turns}
         if feed:
             to[r['axis']] = round(s.goal[r['axis']] + r['way'] * feed, 4)
@@ -348,6 +376,8 @@ class Orders:
             if not s.zeroed(r, q):
                 return False
             q['ph'] = 'near'
+            if r['held']:
+                return s.creep({r['axis']: round(a + way * (free + 1.0), 4), r['turn']: s.goal[r['turn']] + 60.0}, (free + 1.0) / FEEL, s.feel(r, r['touch'], 'head'))  # fmt: skip
             return (
                 s.creep(
                     {r['axis']: round(a + way * free, 4)},
@@ -357,7 +387,12 @@ class Orders:
                 if free > 0.5
                 else False
             )
-        if ph == 'near':
+        if ph == 'near' and r['held']:
+            if not met:
+                return s.spoiled(r, name, 0.0, f"Its head was not found: no screw waits there, or the key is not on the bit ({r['load']})")  # fmt: skip
+            q['ph'] = 'ease'
+            return s.creep({r['axis']: round(z - way * EASE, 4)}, 0.3)
+        if ph in ('near', 'ease'):
             if met:
                 return s.once_more(r, q, 'does not find its hole')
             q['ph'] = 'bite'
@@ -417,7 +452,7 @@ class Orders:
         if ph == 'again':  # off the metal, a little beside, and once more
             if abs(z - a) > 0.05:
                 return s.creep({r['axis']: a, r['turn']: s.goal[r['turn']] - 540.0}, 0.9)
-            i, by = (q['tries'] - 1) % 2, r['beside'] * (1 if q['tries'] % 4 in (1, 2) else -1)
+            i, by = (q['tries'] - 1) % 2, r['beside'] * (1 if q['tries'] % 4 in (1, 2) else -1) * (not r['held'])
             q.update(ph='zero', t=s.t)
             return s.creep({n: round(q['at'][n] + by * (k == i), 4) for k, n in enumerate(r['side'])}, 0.3)
         raise ValueError(ph)
@@ -448,6 +483,11 @@ class Orders:
         s.doing = f'turns {name}'
         if q is None:
             q = s.nominal = dict(ph='zero', t=s.t, top=0.0)
+            if (
+                abs(s.goal[r['axis']] - r['to']) > 0.05
+            ):  # there was a stop while the bit pulled: it is wedged in the head, so it turns back before it goes off and begins again
+                q['ph'] = 'loose'
+                return s.creep({r['turn']: s.goal[r['turn']] - 90.0}, 0.8)
         met = s.hit()
         if s.twist(r) is None or met == 'wire':
             return s.fail(r)
@@ -455,6 +495,9 @@ class Orders:
             s.latch = s.liar(r, met)
             if s.latch:
                 return False
+        if q['ph'] == 'loose':
+            q.update(ph='zero', t=s.t + 0.6)
+            return s.creep({r['axis']: r['to']}, 0.6)
         if q['ph'] == 'zero':
             if not s.zeroed(r, q):
                 return False
@@ -540,7 +583,7 @@ class Orders:
                 'home mark',
                 nm(),
                 False,
-                f'The home switch of the axis never came: the axis is blocked, or it ran against its end. {back}',
+                f'The home switch of the axis never came: the axis is blocked, or it ran against its end. Hand it back to a person',
             )
             return s.done_with(r)
         if met == 'stiff':
@@ -548,12 +591,15 @@ class Orders:
             return s.done_with(r)
         if met == 'wire':
             return s.fail(r)
+        if q['ph'] == 'plug' and (why := no_room(r)):
+            s.judge('room of the run-in', 0.0, False, f'{why[0].upper()}{why[1:]}. Hand it back to a person')
+            return s.done_with(r)
         if q['ph'] == 'plug':
             if s.bus.enabled(d):
                 q['ph'] = 'mark'
                 s.bus.met(d, True)
                 way = r['stroke'] + 40.0
-                sec, up = s.went(r, way, 15.0)
+                sec, up = s.went(r, way, SEARCH * r['lead'])
                 return s.creep({n: round(s.goal[n] - 360.0 * way / r['lead'], 3)}, sec, ('mark', r, d), up)  # fmt: skip
             if s.t - q['t'] > 3.0:
                 s.latch = f"The motor of the axis in place {r['place']} does not answer: look whether it is plugged into the tray and whether the pins of the tray are clean ({s.bus.error(d) or n})"
@@ -571,9 +617,9 @@ class Orders:
                 q['i'] += 1
                 return s.creep({n: s.mm(r, z)}, sec, ('evenly', r, s.t, sec), up)
             v = sum(q['load']) / max(len(q['load']), 1)
-            s.judge('run-in, Nm', v, 0.02 * r['value'] < v <= r['value'], f'The axis needs {v:.3f} Nm to run, {r["value"]:.3f} are allowed: a bearing is pressed too hard or something is askew. {back}' if v > r['value'] else f'The motor of the axis needs next to no torque: its coupling or its belt is loose. {back}')  # fmt: skip
+            s.judge('run-in, Nm', v, 0.02 * r['value'] < v <= r['value'], f'The axis needs {v:.3f} Nm to run, {r["value"]:.3f} are allowed: a bearing is pressed too hard or something is askew. Hand it back to a person' if v > r['value'] else f'The motor of the axis needs next to no torque: its coupling or its belt is loose. Hand it back to a person')  # fmt: skip
             q['ph'] = 'place'
-            z = max((s.homes.get(r['kind']) or r['at']) - NEARBY, 0.5)
+            z = max(min(s.homes.get(r['kind']) or r['at'], r['at'] + NEARBY) - NEARBY, 0.5)
             here = (s.goal[n] - q['mark']) * r['lead'] / 360.0
             sec, up = s.went(r, z - here, r['speed'])
             return s.creep({n: s.mm(r, z)}, sec, stiff, up)
@@ -589,7 +635,9 @@ class Orders:
         """The carriage of the axis comes to the ball of the probe and goes back. Where it comes says whether the home mark is right, and how late it goes back is the play."""
         n, q = r['motor'], s.nominal
         if s.ran is None or n not in s.cfg['axes']:  # the run-in has said already what is wrong, or there was a stop
-            if n in s.cfg['axes'] or not any(k['what'] in ('run-in, Nm', 'home mark') for k in s.results):
+            if n in s.cfg['axes'] or not any(
+                k['what'] in ('run-in, Nm', 'home mark', 'room of the run-in') for k in s.results
+            ):
                 s.judge('play', 0.0, False, 'The cell was stopped before it had measured the play of this axis: hand it back to a person')  # fmt: skip
             return s.done_with(r)
         if q is None:
@@ -605,13 +653,16 @@ class Orders:
                 return s.fail(r | dict(say='The ball is pushed before the carriage of the axis comes: look what stands before the probe'))  # fmt: skip
             q['ph'] = 'there'
             sec, up = s.went(r, 4 * NEARBY, 2.0)
-            return s.creep({n: s.mm(r, z + 4 * NEARBY)}, sec, ('ball', r), up)  # fmt: skip
+            return s.creep({n: s.mm(r, min(z + 4 * NEARBY, r['room'][1]))}, sec, ('ball', r), up)  # fmt: skip
         if q['ph'] == 'there':
             if met != 'ball':
                 s.judge('home mark', z, False, f"The carriage does not come to the probe: its home mark stands at another place than on the drawing, or the ball does not move ({r['what']})")  # fmt: skip
                 return s.done_with(r)
             z -= ball()
             known = s.homes.get(r['kind'])
+            if known is None and abs(z - r['at']) > NEARBY:  # the next ones would leave the room of their tray
+                s.judge('home mark', z, False, f"The probe has met this axis {z:.1f} mm behind its home mark, and its drawing says {r['at']:g}: look where its home switch sits. Hand it back to a person")  # fmt: skip
+                return s.done_with(r)
             if known is None:
                 s.judge('home of a new kind', z, False, f'The first axis of this kind: look whether its home mark stands right, {z:.2f} mm before the place at which the probe has met it. Then press Done, and the cell compares the next ones with it')  # fmt: skip
                 s.results[-1]['kind'] = r['kind']

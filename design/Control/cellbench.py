@@ -1219,7 +1219,7 @@ class Hand:
         place, z = int(n[-1]), s.w.z(n)
         s.was = s.r.truth(n, None)
         s.w.own.trays[place] = True
-        s.w.own.axis = dict(place=place, lead=5.0, zero=z - 360.0 * 30.0 / 5.0, c=30.0, stroke=120.0, v=0.0)
+        s.w.own.axis = dict(place=place, lead=5.0, zero=z - 360.0 * 30.0 / 5.0, c=30.0, room=[-6.0, 120.0], v=0.0)
 
     def turned(s, n):
         return 300 < s.r.truth(n, None) - s.was < 420

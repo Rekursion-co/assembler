@@ -36,7 +36,7 @@
 {"station":"start","do":"prove","name":"Axis lift gap switch","value":"1"},
 {"station":"start","do":"guard","name":"Axis lift gap switch","value":"1"},
 {"station":"start","do":"prove","name":"Axis lift tray sensor","value":"0","say":"A tray still lies on the strips: take it out first"},
-{"station":"shaft","what":"a person puts the tray on the strips","act":"make","when":"before","do":"person","say":"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door"},
+{"station":"shaft","what":"a person puts the tray on the strips","act":"make","when":"before","do":"person","say":"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door{lay}"},
 {"station":"shaft","what":"goes up","if":"loaded","when":"before","do":"prove","name":"Axis lift tray sensor","value":"1"},
 {"station":"shaft","what":"goes up","if":"loaded","when":"before","do":"guard","name":"Axis lift tray sensor","value":"1"},
 {"station":"shaft","what":"goes up","if":"loaded","when":"after","do":"free","name":"Axis lift tray sensor"},

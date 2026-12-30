@@ -422,7 +422,9 @@ class Pair(Shop):
             spec = spec | dict(list=kind if p == 1 else f'{kind}, place 2', par=spec.get('par', {}) | dict(place=p, out=out[0] if out else 0))  # fmt: skip
         why = super().begin(m, name, spec)
         if not why and s.lift:
-            s.trip = f'{trip}: {name}', dict(list=s.lift.cell.q['work'][0][1], par=dict(trip=trip), pieces=0)
+            s.trip = f'{trip}: {name}', dict(
+                list=s.lift.cell.q['work'][0][1], par=dict(trip=trip, lay=spec.get('par', {}).get('lay', '')), pieces=0
+            )
         return why
 
 
