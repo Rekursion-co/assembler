@@ -13,7 +13,7 @@ M3x12 countersunk,12
 M3x12 with nut,2
 M3x14,4
 M3x16,2
-M3x16 countersunk,2
+M3x16 countersunk,5
 M3x20,2
 M3x20 with nut,2
 M3x25 countersunk,8
@@ -44,7 +44,7 @@ M4x40,4
 M4x8,9
 M4x8 countersunk,6
 "M4x8, stainless",2
-M5x12,88
+M5x12,92
 M5x12 countersunk,12
 M5x16,28
 M5x16 countersunk,45
@@ -56,9 +56,8 @@ M5x35,4
 M5x35 countersunk,6
 M5x70 countersunk,6
 M6x16,4
-M6x20,6
 M6x20 with nut and rubber cap,2
-M6x25,5
+M6x25,13
 M6x30,40
 M6x55,16
 M6x70,8

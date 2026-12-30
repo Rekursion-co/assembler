@@ -1,8 +1,11 @@
 """Starts the factory: drives, terminal modules, cameras, meters, operator page and records in one program.
 python run.py --templates            writes site.json and cameras.csv to be filled in once: network card, serial ports, vision computers, camera devices
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
+python run.py --pace                 measures for an hour whether this computer keeps time, see pace.py. Also with the name of a cell
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
+python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Axis, Lift, LongMill): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
+python run.py Gauge --list           writes the work of one line into the list of this cell, before its program starts. --some also when a part of it cannot run yet
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -14,10 +17,11 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B, modules
+import runtime as R, bus as B, ethercat, modules, pace
 
 SITE = dict(
     ethercat_card='eth1',
+    ethercat_back='eth0',
     lines={str(i): f'/dev/serial/by-path/line{i}' for i in range(1, B.LINES + 1)},
     safety=dict(
         line=1,
@@ -31,7 +35,9 @@ SITE = dict(
     records='records/journal.jsonl',
     page=8080,
     installed=[],
-    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
+    empty_rails=[],
+    empty_places=[],
+    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. empty_places: modules on their rails that are not there, as rail/slot, because no program reads them. ethercat_card and ethercat_back: the two network ports where the cable to the first drive and the cable from the last drive end. Without the second cable leave ethercat_back empty. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
 )
 CAM = ('name', 'machine', 'camera', 'computer', 'device', 'exposure')
 ALIVE = 0.3  # s without a sign of life from the program before the axes are braked
@@ -39,21 +45,74 @@ FRESH = 0.3  # s: an older answer of the safety input counts as stopped
 
 
 def first_line():
-    """Machines of the first line. The places that wait for the second one stand in planning/first_line.csv."""
-    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] == 'waits'}
+    """Machines of the first line. planning/first_line.csv names the places that wait for the second one, and the options that can be added."""
+    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] in ('waits', 'option')}
     return [m for m in json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'] if m not in waits]
 
 
-def templates():
-    import eyes
+def empty_rails():
+    """Rails that wait although their machine works: N02 has a group of docks less at first."""
+    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] in ('waits', 'option')}
+    return sorted({r['rail'] for r in B.rd(H / 'address.csv') if r['rail'] in waits and r['machine'] not in waits})
 
+
+def empty_places():
+    """Modules that the first line does without, because no program reads them."""
+    return [f"{r['rail']}/{r['slot']}" for r in B.rd(H.parent / 'FirstLine/Electrical/empty_modules.csv')]
+
+
+def on_the_rails(site):
+    """The modules that are there: rows of address.csv without those of the empty rails and places."""
+    gone, free = site.get('empty_rails', ()), site.get('empty_places', ())
+    return [r for r in modules.addresses() if r['rail'] not in gone and f"{r['rail']}/{r['slot']}" not in free]
+
+
+def on_the_cable(site):
+    """{motor: row of the drive list} of the machines that stand here. Only their drives answer: the first line has fewer than the study."""
+    here, more = site.get('installed'), set(site.get('modules', {}))
+    study = set(json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'])
+    return {n: r for n, r in ethercat.listed().items() if r['machine'] in (more | set(here or study))}
+
+
+def cable_list(site):
+    """The drives in the order of the cable: place, name, number for its memory, kind, machines. For the person who numbers them."""
+    L, no, kind = on_the_cable(site), ethercat.numbers(), ethercat.makes()
+    out = []
+    for i, u in enumerate(ethercat.layout(L)):
+        n = ethercat.name_of(u)
+        out.append((i + 1, n, no[n], kind.get(n, 'not in the lists of the first line'), ' '.join(sorted({L[d]['machine'] for d in u if d}))))  # fmt: skip
+    return out
+
+
+def cell_sites():
+    """Network card, CAN adapter and serial ports of each cell, to be filled in. A cell may have a computer of its own: then only its part counts there."""
+    import cellbus, cells
+
+    out = {}
+    own = dict(Lift='eth1', Axis='eth2', LongMill='eth3')  # they share the computer of their cabinet
+    pages = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Lift', 'Axis', 'LongMill')
+    for i, c in enumerate(cells.CELLS):
+        on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
+        out[c] = dict(ethercat_card=own.get(c, f'eth{i + 2}'), lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + pages.index(c))  # fmt: skip
+        if cellbus.can(c):
+            out[c]['can'] = f'can{i}'
+        if c in ('Mill', 'LongMill'):
+            out[c]['nc'] = ''  # folder of the milling programs
+        if c == 'Axis':
+            out[c]['camera'] = dict(device='/dev/v4l/by-path/Axis-camera', exposure=100)
+    return out
+
+
+def first_site():
+    """site.json as it is written for the first line, with a code for the page."""
+    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), empty_places=empty_places(), cells=cell_sites())  # fmt: skip
+
+
+def templates():
     for f, make in (
         (
             H / 'site.json',
-            lambda f: f.write_text(
-                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line()), indent=1),
-                encoding='utf-8',
-            ),
+            lambda f: f.write_text(json.dumps(first_site(), indent=1), encoding='utf-8'),
         ),
         (H / 'cameras.csv', cams),
     ):
@@ -67,9 +126,11 @@ def templates():
 def cams(f):
     import eyes, vision
 
-    K = sorted({(m, c) for m, c, _ in vision.table()})
     s = H / 'site.json'
-    pc = list((json.loads(s.read_text(encoding='utf-8')) if s.exists() else SITE)['vision'])
+    site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else SITE
+    here = site.get('installed')
+    K = sorted({(m, c) for m, c, _ in vision.table() if not here or m in here})
+    pc = list(site['vision'])
     n = -(-len(K) // len(pc))
     with open(f, 'w', newline='', encoding='utf-8') as g:
         w = csv.writer(g, lineterminator='\n')
@@ -85,10 +146,22 @@ def missing(cfg, site, rows, only=()):
     taught = eyes.missing()
     blind = aims.untaught(cfg)
     known = registers.known()
-    tab = modules.addresses()
+    tab = on_the_rails(site)
+    cable, kind = on_the_cable(site), ethercat.makes()
     for m, c in cfg['machines'].items():
         if only and m not in only:
             continue
+        mine = [d for a in c['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
+        if any(d not in cable for d in mine):
+            out[m].append(
+                'it does not stand under "installed" in site.json, so its drives are not expected on the cable'
+            )
+        out[m] += [
+            f'{a} can fall, and {d.partition(".")[0]} is our own drive D4: a CL57E-4A has to stand there (finding F140)'
+            for d in mine
+            if kind.get(d.partition('.')[0]) == 'D4'
+            for a in ethercat.hangs([d])
+        ]
         f = H / f'bench_{m}.json'
         if not f.exists():
             out[m].append('no bench test yet: python bench.py ' + m)
@@ -222,7 +295,7 @@ class Factory:
             machines={m: cfg['machines'][m] for m in names},
             interlocks=[p for p in cfg['interlocks'] if all(q in names for q in p)],
         )
-        tab = [r for r in modules.addresses() if r['machine'] in names]
+        tab = [r for r in on_the_rails(site) if r['machine'] in names]
         D = [d for m in names for a in cfg['machines'][m]['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
         chain, lines = hardware or real(site, tab, D)
         c0, l0 = merge(names)
@@ -245,28 +318,63 @@ class Factory:
         s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None, rows)
         s.page = screen.Screen(s.plant, s.line)
         s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
+        s.gate = None
+        if chain and getattr(chain.master, 'ring', None):
+            import ring
+
+            s.gate = s.line.gate = s.page.gate = ring.Gate(chain, s.plant.j, untested=ring.proof(chain.master.names))
         s.over = False
         s.ticks = s.slow = 0
 
-    def run(s, until=None):
-        """The program's own round. Whatever goes wrong here, the axes are braked and the outputs switched off."""
+    def gap(s):
+        """The longest time between two exchanges with the drives since the start, in s."""
+        return max((x.worst for x in getattr(s.bus.chain, 'lines', [s.bus.chain]) if hasattr(x, 'worst')), default=0.0)
+
+    def gaps(s):
+        return (
+            f'longest gap between two rounds of the drives: {1000 * s.gap():.0f} ms. From 100 ms on all of them let go'
+        )
+
+    told = 0.0
+    paced = None  # name of the file in which pace.py has written that this computer keeps time. None: a test
+
+    def round(s, dt):
+        s.plant.tick(dt)
+        s.line.tick(dt)
+        s.gate and s.gate.tick()
+        s.page.tick()
+        s.ticks += 1
+        if s.gap() > max(0.02, 1.2 * s.told):
+            s.told = s.gap()
+            print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
+            if s.paced is not None and pace.broke(s.told, s.paced):
+                print('from now on this computer counts as too slow, see START.md section 2. What runs goes on')
+        if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
+            s.bus.stuck = False
+            for m in s.plant.m.values():
+                if m.state == 'RUN':
+                    m.latch = 'the program stood still for a moment: axes were braked'
+
+    def close(s):
+        print(s.gaps())
+        keep = s.plant.holding()
+        if keep:
+            print('still holding a piece, valve and pump stay on:', ', '.join(keep))
+        s.bus.end(keep)
+        s.page.web.shutdown()
+        s.page.web.server_close()
+
+    def run(s, until=None, others=()):
+        """The program's own round. Whatever goes wrong here, the axes are braked and the outputs switched off. others: cells that work hand in hand with this one, in the same round."""
         try:
             n = last = time.monotonic()
             while not s.over and not (until and until()):
                 now = time.monotonic()
                 dt = min(now - last, 0.05)
                 last = now
-                s.plant.tick(max(dt, 0.001))
-                s.line.tick()
-                s.page.tick()
-                s.ticks += 1
-                if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
-                    s.bus.stuck = False
-                    [
-                        setattr(m, 'latch', 'the program stood still for a moment: axes were braked')
-                        for m in s.plant.m.values()
-                        if m.state == 'RUN'
-                    ]
+                dt = max(dt, 0.001)
+                for f in (s, *others):
+                    f.round(dt)
                 n += R.TICK
                 w = n - time.monotonic()
                 if w > 0:
@@ -277,12 +385,11 @@ class Factory:
         except KeyboardInterrupt:
             pass
         finally:
-            keep = s.plant.holding()
-            if keep:
-                print('still holding a piece, valve and pump stay on:', ', '.join(keep))
-            s.bus.end(keep)
-            s.page.web.shutdown()
-            s.page.web.server_close()
+            for f in (s, *others):
+                try:
+                    f.close()
+                except Exception as e:  # the outputs of the other cell have to go off too
+                    print('at the end:', type(e).__name__, e, flush=True)
 
 
 def safety_input(bus, q):
@@ -299,17 +406,15 @@ def safety_input(bus, q):
 
 def real(site, tab, D, line=None):
     """Opens the real buses. line: the drives on the wire, when they are not all of the factory (bench)."""
-    import modbus, ethercat
+    import modbus
 
     need = {int(r['line']) for r in tab} | {int(site['safety']['line'])}
     lines = {i: modbus.serial_line(site['lines'][str(i)]) for i in need}
     if not D:
         return None, lines
     facts = ethercat.listed()
-    line = line or list(facts)
-    m = ethercat.Soem(
-        site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False)
-    )
+    line = line or list(on_the_cable(site))
+    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes(), site.get('ethercat_back'))  # fmt: skip
     return ethercat.Chain(m, D, line, site.get('turned', ())), lines
 
 
@@ -321,7 +426,15 @@ def backup(to):
     n = 0
     for f in sorted(
         f
-        for g in ('site.json', 'cameras.csv', 'bench_*.json', 'learned/**/*', 'records/**/*', 'registers*.json')
+        for g in (
+            'site.json',
+            'cameras.csv',
+            'bench_*.json',
+            'learned/**/*',
+            'records/**/*',
+            'registers*.json',
+            'ring.json',
+        )
         for f in H.glob(g)
         if f.is_file() and f.name != 'bench_trials.json'
     ):
@@ -334,8 +447,12 @@ def backup(to):
 
 
 def test():
-    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end."""
-    import random, urllib.request, tempfile, simhw, ethercat, modbus
+    """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end.
+
+    It runs on any computer, also on a busy one. So it waits in the time of the program and its drives, which stand still in a gap, and it measures the longest gap against that of
+    another program that only sleeps, up to three times. What a busy computer does to every program is no fault of ours, and no proof for the computer of the line either: that one is measured with --pace.
+    """
+    import random, urllib.request, tempfile, simhw, modbus
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
     names = ['N04', 'N13', 'H-Datum-fixture']
@@ -354,12 +471,14 @@ def test():
     hang = [0.0]
     go = [True]
     tick0 = f.plant.tick
+    load, lived = pace.Sleeper(), [0.0]
 
     def tick(dt):
         if hang[0]:
             z = hang[0]
             hang[0] = 0.0
             time.sleep(z)
+        lived[0] += dt
         tick0(dt)
 
     f.plant.tick = tick
@@ -386,8 +505,8 @@ def test():
         ).read()
 
     def until(g, sec):
-        t = time.monotonic()
-        while time.monotonic() - t < sec:
+        t, a, b = time.monotonic(), lived[0], hw[0].pace
+        while min(lived[0] - a, hw[0].pace - b) < sec and time.monotonic() - t < 10 * sec:
             if g(M()):
                 return True
             time.sleep(0.05)
@@ -461,7 +580,8 @@ def test():
         p.read = lambda n: (_ for _ in ()).throw(OSError('adapter gone'))
         good = until(lambda q: all(q[m]['state'] in ('SAFE_OFF', 'FAULT') for m in hit), 1.5)
         took = time.monotonic() - t1
-        ok(good and took < 0.5, f'{what}: not noticed within 0.5 s, {took:.2f} s')
+        late = 2 * load.worst(t1) if load.worst(t1) > 0.02 else 0.0  # a busy computer
+        ok(good and took < 0.5 + late, f'{what}: not noticed within {0.5 + late:.2f} s, {took:.2f} s')
         print(f'   {what}: {len(hit)} machines stopped after {took:.2f} s', flush=True)
         w.power = (
             i != own
@@ -517,12 +637,164 @@ def test():
         bad.append('the end of the program lets a held piece fall')
     if on or en:
         bad.append(('left on after the end', on[:3], en[:3]))
+    busy = load.close()
+    if why := pace.own(f.gap(), busy):
+        bad.append(why)
+    print(f'   {f.gaps()}. A program that only sleeps had {1000 * busy:.0f} ms meanwhile')
     print(
         f'whole program in real time: {len(names)} machines, {len(w.dr)} drives, {len(w.M)} modules, {f.ticks} rounds, {f.slow} late, drive rounds {hw[0].rounds}, {late} late | wrong {len(bad)}',
         *bad,
         sep='\n   ' if bad else ' ',
     )
-    return bad
+    return bad, busy
+
+
+def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
+    """The bus of one cell with its threads, as soon as its modules answer. site: its part of site.json, under cells. hardware: (Drives, lines) for the test."""
+    import cellbus, cells, modbus, odrive
+
+    class Live(Alive, cellbus.Wires):
+        pass
+
+    if hardware is None:
+        F, can = cellbus.facts(cell), cellbus.can(cell)
+        hw = cellbus.bench(cell).get('can', {})  # the bench test starts without it and reads it
+        chain = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
+        line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw.get(d)) for d, r in can.items()]) if can else None  # fmt: skip
+        hardware = cellbus.Drives(chain, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
+    more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
+    bus = Live(cells.config([cell]), *hardware, cellbus.bench(cell) if cal is None else cal, **more)
+    for at in bus.eyes if site.get('camera') else ():
+        import camera
+
+        cam = camera.Cam(site['camera']['device'], site['camera'].get('exposure', 100))
+        bus.eyes[at] = lambda: camera.grey(cam.shot())  # noqa: B023
+    bus.begin()
+    t = time.monotonic()
+    while time.monotonic() - t < 8.0 and any(q.seen < 0 for q in bus.mod.values()):
+        bus.step(R.TICK)
+        bus.safety()
+        time.sleep(0.01)  # every module has to answer first. The drives do when their contactors are shut
+    return bus
+
+
+def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=None, page=None, nc=None):
+    """One cell on its own wires, with the threads and the page of the line."""
+    import cells, panel, screen, shop
+
+    f = Factory.__new__(Factory)
+    f.bus = wires(cell, site, hardware, cal, table, maps)
+    f.cfg = f.bus.cfg
+    f.plant = R.Plant(f.cfg, f.bus, journal, live=True)
+    f.cell = cells.Cell(cell, f.plant)
+    f.shop = shop.shop(f.cell, pathlib.Path(journal).with_suffix('.list') if journal else None)
+    f.line = f.shop
+    f.page = screen.Screen(f.plant, cells={cell: panel.Panel(f.cell, f.shop, nc)})
+    f.port = f.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
+    f.over, f.ticks, f.slow, f.gate = False, 0, 0, None
+    return f
+
+
+def cell(names):
+    """Starts one cell, or says what keeps it from starting. The axis cell and its lift give each other trays, so one program runs both."""
+    import cellbus, cells
+
+    if {*names} != {'Axis', 'Lift'} and (len(names) != 1 or names[0] not in cells.CELLS):
+        print('one cell for each program, only Axis,Lift together: ' + ', '.join(cells.CELLS))
+        return 1
+    left = {c: cellbus.lacks(c) for c in names}
+    sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
+    for c in names:
+        if c not in sites.get('cells', {}):
+            left[c].append('site.json does not name its network card, CAN adapter and serial ports: python run.py --templates')  # fmt: skip
+        elif cells.load(c)['cell'] == 'Axis' and not sites['cells'][c].get('camera'):
+            left[c].append('site.json does not name the camera of the axis cell')
+        if left[c]:
+            print(f'{c}: NOT READY, {len(left[c])} things are missing', *left[c], sep='\n   ')
+    if any(left.values()):
+        return 1
+    if '--pace' not in sys.argv and (slow := pace.left(names[0])):
+        print(f'{names[0]} STAYS OFF: {slow}')
+        return 1
+    (H / 'records').mkdir(parents=True, exist_ok=True)
+    F = {}
+    for c in names:
+        site = sites['cells'][c] | dict(page_code=sites.get('page_code', ''))
+        F[c] = works(c, site, journal=H / f'records/{c}.jsonl', nc=site.get('nc'))
+        print(f'{c} runs. Page: port {F[c].port}')
+    meet(F)
+    first, *others = F.values()
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure(list(F.values()), names[0]))
+    first.paced = names[0]
+    first.run(others=others)
+    return 0
+
+
+def waiting(path):
+    """How many jobs of this list are not finished. Only read: shop.py would judge a job that was cut off, and that belongs to the program of the cell."""
+    state = {}
+    for l in path.read_text(encoding='utf-8').splitlines() if path.exists() else ():
+        try:
+            r = json.loads(l)
+        except ValueError:
+            continue  # cut short by a power cut
+        if 'nr' in r:
+            state[r['nr']] = r.get('state', state.get(r['nr']))
+    return sum(s in ('waits', 'runs', 'look') for s in state.values())
+
+
+def fill(cell, path, nc='', some=False):
+    """Puts the work of one line onto the list that shop.py keeps on the disk. ('' or why not, what first_line() counted).
+    Not from the page: to look at all programs of a mill takes many minutes, and the program of a running cell may not stand still.
+    """
+    import shop
+
+    q = cell.q['cell']
+    if q == 'Lift':
+        return 'the axis cell orders the trips of its lift by itself', {}
+    if q in ('Mill', 'LongMill') and not (nc and pathlib.Path(nc).is_dir()):
+        return 'site.json has to name the folder of the milling programs, as nc of this cell (finding F04)', {}
+    if left := waiting(path):
+        return f'{left} jobs still stand on it. Finish or skip them first', {}
+    new = shop.shop(cell)
+    n = new.first_line(nc)
+    if n['cannot'] and not some:
+        return f"{n['cannot']} of {n['can'] + n['cannot']} jobs cannot run: " + '; '.join(n['why']), n
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = shop.shop(cell, path)
+    for r in new.L:
+        old.add(r['name'], r['spec'], r['minutes'], r['why'])
+    return '', n
+
+
+def lists(names):
+    """python run.py CELL --list"""
+    import simcell, socket
+
+    sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
+    bad = 0
+    for c in names:
+        site = sites.get('cells', {}).get(c, {})
+        with socket.socket() as s:
+            s.settimeout(1.0)
+            if site.get('page') and s.connect_ex(('127.0.0.1', int(site['page']))) == 0:
+                print(f'{c}: its program runs. End it first, it would not read the new list')
+                bad += 1
+                continue
+        # a simulated cell only lends its tables here
+        why, n = fill(simcell.world([c])[2][c], H / f'records/{c}.list', site.get('nc', ''), '--some' in sys.argv)
+        print(f'{c}: NOT WRITTEN, {why}' if why else f"{c}: {n['can']} jobs wait on the list, {n['cannot']} cannot run")
+        bad += bool(why)
+    return 1 if bad else 0
+
+
+def meet(F):
+    """The axis cell and its lift know each other from now on. F: name -> Factory."""
+    import shop, trays
+
+    trays.meet({c: f.cell for c, f in F.items()})
+    shop.pair({c: f.shop for c, f in F.items()})
 
 
 def main():
@@ -532,9 +804,29 @@ def main():
         templates()
         return 0
     if '--test' in sys.argv:
-        return 1 if test() else 0
+        # a computer that stands still itself proves nothing about the program, so then once more
+        for left in (2, 1, 0):
+            bad, busy = test()
+            if not bad or busy < pace.LIMIT:
+                break
+            print(
+                f'this computer was too busy for this test: a program that only sleeps stood still for {1000 * busy:.0f} ms. '
+                + ('Once more' if left else 'Nothing is proved: run it again when the computer has less to do'),
+                flush=True,
+            )
+        return 1 if bad else 0
+    if '--drives' in sys.argv:
+        s = H / 'site.json'
+        site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else first_site()
+        print('place on the cable, drive, number for its memory, kind, machines')
+        [print(f'{p:4} {n} {a:4}  {k:10} {m}') for p, n, a, k, m in cable_list(site)]
+        return 0
     if '--backup' in sys.argv:
         return backup(sys.argv[sys.argv.index('--backup') + 1])
+    import cells
+
+    if {*only} & {*cells.CELLS}:
+        return lists(only) if '--list' in sys.argv else cell(only)
     if not (H / 'site.json').exists() or not (H / 'cameras.csv').exists():
         print('first: python run.py --templates, then fill in site.json and cameras.csv')
         return 1
@@ -558,8 +850,11 @@ def main():
     if left:
         print(f'THE LINE STAYS OFF: {len(left)} signatures are missing, see python release.py')
         print('  ', '; '.join(f'{k} {why}' for k, why in left))
-    if '--check' in sys.argv or not ready or left:
-        return 0 if len(ready) == len(only) and not left else 1
+    slow = '' if trial or '--pace' in sys.argv else pace.left()
+    if slow:
+        print('THE LINE STAYS OFF:', slow)
+    if '--check' in sys.argv or not ready or left or slow:
+        return 0 if len(ready) == len(only) and not left and not slow else 1
     import eyes
 
     where = {(r['machine'], r['camera']): site['vision'][r['computer']] for r in rows}
@@ -573,6 +868,9 @@ def main():
         lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop, modules=site.get('modules', {}))),
         journal=J,
     )
+    if '--pace' in sys.argv:
+        return pace.say(pace.measure([f]))
+    f.paced = ''
     if trial:
         f.page.note = 'SAFETY TESTS ARE RUNNING. The line is not released. Only the person who does the tests gives orders, nobody goes inside the guard'
         print(f.page.note)

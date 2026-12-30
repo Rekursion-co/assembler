@@ -1,0 +1,121 @@
+strip,terminal,stands_in,what,wires,use
+F1,1,cabinet,fuses of 24 V that stays on,95,24 V for drives
+F1,2,cabinet,fuses of 24 V that stays on,142,24 V for modules
+F1,3,cabinet,fuses of 24 V that stays on,162,24 V for sensors
+F1,4,cabinet,fuses of 24 V that stays on,166,24 V of Radiator fan drive
+F1,5,cabinet,fuses of 24 V that stays on,178,24 V of Water pump drive
+F1,6,cabinet,fuses of 24 V that stays on,207,24 V for outputs
+F1,bar,cabinet,fuses of 24 V that stays on,93,24 V of G1
+F2,1,cabinet,fuses of 24 V that a stop cuts,53,24 V for brakes
+F2,2,cabinet,fuses of 24 V that a stop cuts,189,24 V for valves
+F2,bar,cabinet,fuses of 24 V that a stop cuts,51,24 V of G2
+F3,1,cabinet,fuses of 48 V,36,48 V of U1
+F3,2,cabinet,fuses of 48 V,88 90,48 V of U2
+F3,bar,cabinet,fuses of 48 V,34,48 V of G3
+F3,zero 1,cabinet,fuses of 48 V,37,"48 V of U1, zero"
+F3,zero 2,cabinet,fuses of 48 V,89 91,"48 V of U2, zero"
+F3,zero bar,cabinet,fuses of 48 V,35,zero of G3
+PE,1,cabinet,earth bar in the cabinet of the cell,38,earth
+PE,2,cabinet,earth bar in the cabinet of the cell,92,earth
+PE,3,cabinet,earth bar in the cabinet of the cell,355,earth
+PE,4,cabinet,earth bar in the cabinet of the cell,356,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,357,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,358,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,359,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,360,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,361,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,362,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,363,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,364,earth
+PE,13,cabinet,earth bar in the cabinet of the cell,365,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,366,earth of the cell
+PEC,1,long mill cabinet,earth bar in the long mill cabinet,13,earth
+PEC,2,long mill cabinet,earth bar in the long mill cabinet,18,earth
+PEC,G3,long mill cabinet,earth bar in the long mill cabinet,23,mains of G3
+PEC,G4,long mill cabinet,earth bar in the long mill cabinet,28,mains of G4
+PEC,G5,long mill cabinet,earth bar in the long mill cabinet,33,mains of G5
+PEC,main 8,long mill cabinet,earth bar in the long mill cabinet,366,earth of the cell
+X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
+X0,2,cabinet,zero of 24 V,52 67,zero of G2
+X0,3,cabinet,zero of 24 V,70 72,brake of Z motor
+X0,4,cabinet,zero of 24 V,87 94,Disc home
+X0,5,cabinet,zero of 24 V,98 144,zero of 24 V
+X0,6,cabinet,zero of 24 V,148 152,supply of M3
+X0,7,cabinet,zero of 24 V,156 167,supply of M5
+X0,8,cabinet,zero of 24 V,179 235,"24 V of Water pump drive, zero"
+X0,9,cabinet,zero of 24 V,239 246,1 while the drawbar stands high and holds a tool
+X0,10,cabinet,zero of 24 V,276 278,"open while both contactors are in, vents in a stop"
+X0C,0,long mill cabinet,zero of 24 V in the long mill cabinet,316 318 323 325 336 342 348 350,coil K81
+X1,1,cabinet,signals from the field,164 165,touched
+X1,2,cabinet,signals from the field,197 198,1 while cone air or seal air is there
+X1,3,cabinet,signals from the field,202 203,C
+X1,4,cabinet,signals from the field,220 221,1 above 6 bar on the side of the mill
+X1,5,cabinet,signals from the field,223 224,1 while air flows through the filter
+X1,6,cabinet,signals from the field,226 227,1 while the filter is cooler than 70 C
+X1,7,cabinet,signals from the field,229 230,1 when the bin for aluminium stands in
+X1,8,cabinet,signals from the field,232 233,1 when the bin for steel stands in
+X1,9,cabinet,signals from the field,236 237,1 while the drawbar is pushed down
+X1,10,cabinet,signals from the field,240 241,1 while the drawbar stands high and holds a tool
+X1,11,cabinet,signals from the field,243 244,1 while water flows
+X1,12,cabinet,signals from the field,247 248,1 while the probe is touched
+X1,13,cabinet,signals from the field,252 253,1 when the tray for aluminium lies in place 1
+X1,14,cabinet,signals from the field,255 256,1 when the tray for steel lies in place 1
+X1,15,cabinet,signals from the field,258 259,1 when the tray for aluminium lies in place 2
+X1,16,cabinet,signals from the field,261 262,1 when the tray for steel lies in place 2
+X1,17,cabinet,signals from the field,264 265,1 when the tray for aluminium lies in place 3
+X1,18,cabinet,signals from the field,267 268,1 when the tray for steel lies in place 3
+X1,19,cabinet,signals from the field,270 271,1 when the tray for aluminium lies in place 4
+X1,20,cabinet,signals from the field,273 274,1 when the tray for steel lies in place 4
+XA,7,long mill cabinet,strip of the safety circuit,279 280,"Door 1 lock, channel 1"
+XA,8,long mill cabinet,strip of the safety circuit,281 282,"Door 1 lock, channel 1"
+XA,9,long mill cabinet,strip of the safety circuit,283 284,"Door 1 lock, channel 2"
+XA,10,long mill cabinet,strip of the safety circuit,285 286,"Door 1 lock, channel 2"
+XA,11,long mill cabinet,strip of the safety circuit,287 288,"Door 2 lock, channel 1"
+XA,12,long mill cabinet,strip of the safety circuit,289 290,"Door 2 lock, channel 1"
+XA,13,long mill cabinet,strip of the safety circuit,291 292,"Door 2 lock, channel 2"
+XA,14,long mill cabinet,strip of the safety circuit,293 294,"Door 2 lock, channel 2"
+XA,15,long mill cabinet,strip of the safety circuit,295 296,"Hatch lock, channel 1"
+XA,16,long mill cabinet,strip of the safety circuit,297 298,"Hatch lock, channel 1"
+XA,17,long mill cabinet,strip of the safety circuit,299 300,"Hatch lock, channel 2"
+XA,18,long mill cabinet,strip of the safety circuit,301 302,"Hatch lock, channel 2"
+XA,19,long mill cabinet,strip of the safety circuit,303 304,nobody reaches in at the hatch
+XA,20,long mill cabinet,strip of the safety circuit,305 306,nobody reaches in at the hatch
+XA,21,long mill cabinet,strip of the safety circuit,307 308,open button not pressed
+XA,22,long mill cabinet,strip of the safety circuit,309 310,open button not pressed
+XA,23,long mill cabinet,strip of the safety circuit,311 312,open button not pressed
+XA,24,long mill cabinet,strip of the safety circuit,313 314,open button not pressed
+XA,25,long mill cabinet,strip of the safety circuit,331 332 337,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,26,long mill cabinet,strip of the safety circuit,333 334,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,27,long mill cabinet,strip of the safety circuit,335 336,"solenoid of Door 1 lock, zero"
+XA,28,long mill cabinet,strip of the safety circuit,337 338 343,jumper between two terminals
+XA,29,long mill cabinet,strip of the safety circuit,339 340,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,30,long mill cabinet,strip of the safety circuit,341 342,"solenoid of Door 2 lock, zero"
+XA,31,long mill cabinet,strip of the safety circuit,343 344,jumper between two terminals
+XA,32,long mill cabinet,strip of the safety circuit,345 346,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,33,long mill cabinet,strip of the safety circuit,347 348,"solenoid of Hatch lock, zero"
+XA,34,long mill cabinet,strip of the safety circuit,351 352,reset
+XA,35,long mill cabinet,strip of the safety circuit,353 354,reset
+Xbrakes,1,cabinet,"24 V, group brakes",53 54,24 V for brakes
+Xbrakes,2,cabinet,"24 V, group brakes",66 73,"relay board, off in a stop"
+Xbrakes,3,cabinet,"24 V, group brakes",85 97,Disc home
+Xdrives,1,cabinet,"24 V, group drives",95 96,24 V for drives
+Xmodules,1,cabinet,"24 V, group modules",142 143,24 V for modules
+Xmodules,2,cabinet,"24 V, group modules",147 151,supply of M3
+Xmodules,3,cabinet,"24 V, group modules",155,supply of M5
+Xoutputs,1,cabinet,"24 V, group outputs",207 208,24 V for outputs
+Xoutputs,2,cabinet,"24 V, group outputs",249 277,light
+Xsensors,1,cabinet,"24 V, group sensors",162 163,24 V for sensors
+Xsensors,2,cabinet,"24 V, group sensors",196 201,1 while cone air or seal air is there
+Xsensors,3,cabinet,"24 V, group sensors",212 214,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+Xsensors,4,cabinet,"24 V, group sensors",217 219,C
+Xsensors,5,cabinet,"24 V, group sensors",222 225,1 while air flows through the filter
+Xsensors,6,cabinet,"24 V, group sensors",228 231,1 when the bin for aluminium stands in
+Xsensors,7,cabinet,"24 V, group sensors",234 238,1 while the drawbar is pushed down
+Xsensors,8,cabinet,"24 V, group sensors",242 245,1 while water flows
+Xsensors,9,cabinet,"24 V, group sensors",251 254,1 when the tray for aluminium lies in place 1
+Xsensors,10,cabinet,"24 V, group sensors",257 260,1 when the tray for aluminium lies in place 2
+Xsensors,11,cabinet,"24 V, group sensors",263 266,1 when the tray for aluminium lies in place 3
+Xsensors,12,cabinet,"24 V, group sensors",269 272,1 when the tray for aluminium lies in place 4
+Xvalves,1,cabinet,"24 V, group valves",189 190,24 V for valves
+Xvalves,2,cabinet,"24 V, group valves",192 194,open
+Xvalves,3,cabinet,"24 V, group valves",199 275,open

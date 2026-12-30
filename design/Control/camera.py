@@ -86,6 +86,13 @@ class Cam:
 HUB = Hub()
 
 
+def grey(im):
+    """For holes.py: grey, and half as many pixels each way."""
+    import cv2, holes
+
+    return cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), holes.SIZE, interpolation=cv2.INTER_AREA)
+
+
 def server(cams, port, lamp=None):
     import cv2
 

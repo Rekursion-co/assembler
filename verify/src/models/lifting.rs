@@ -45,6 +45,7 @@ fn along(r: &Row) -> usize {
 /// Sag of the platform at the end that looks to the cell, with the full tray, and the play of the shoes.
 fn level(c: &Cell, d: &Design) -> Vec<Finding> {
     let (mut sag, mut lean, mut sway) = (Worst::most(), Worst::most(), Worst::least());
+    let mut turns = 0.0f64; // of the screw in a second, the fastest
     for r in places(d) {
         let n = &r["place"];
         let (long, up) = (r.f("tray_long_mm") / 1000.0, r.f("tray_up_mm"));
@@ -71,7 +72,7 @@ fn level(c: &Cell, d: &Design) -> Vec<Finding> {
         let lift = up - p(d, "low_mm");
         let (z0, z1) = ((low + 35.0 + lift) / 1000.0, (high - 35.0 + lift) / 1000.0);
         let end = mast.1[2] / 1000.0;
-        let tie = 1.9; // m: two angles to the guard and through it to the frame
+        let tie = end - 0.01; // the slide runs round the mast, so only the plate at its head can hold it: on the frame of the shaft
         let level = z1;
         // nodes: mast at foot, tie, lower and upper shoes, top; slide low and high; beam at its middle and at each arm; arm ends under the tray
         let mut nodes = vec![
@@ -100,7 +101,7 @@ fn level(c: &Cell, d: &Design) -> Vec<Finding> {
         }
         let plates = Section::bar(ALUMINIUM, 0.12, 0.05);
         g.beam(5, 6, &plates, side);
-        g.spring(Some(4), 5, nodes[5], [0.0, 0.0, 1.2e7, 0.0, 0.0, 0.0]); // threaded rod of 1.6 m
+        g.spring(Some(4), 5, nodes[5], [0.0, 0.0, 1.2e7, 0.0, 0.0, 0.0]); // threaded rod between nut and head, with its bearings, taken low
         g.rigid(6, 7);
         let bar = Section::tube(ALUMINIUM, 0.04, 0.04, 0.003);
         let mut line: Vec<usize> = std::iter::once(7).chain((0..arms.len()).map(|i| first + 2 * i)).collect();
@@ -144,7 +145,9 @@ fn level(c: &Cell, d: &Design) -> Vec<Finding> {
         );
         // lying across: the tray must not slide sideways off its strips
         lean.see(((a - b).abs() / (2.0 * wide * 1000.0)).atan().to_degrees(), n.to_string());
-        sway.see(g.modes()[0].0, format!("{n}, tray at {top:.2} m"));
+        sway.see(g.modes()[0].0 / 2.0 / PI, format!("{n}, tray at {top:.2} m"));
+        let axis = c.axes.iter().find(|a| a.name == *n).unwrap();
+        turns = turns.max(axis.row.f("speed") / axis.row.f("per_turn"));
     }
     vec![
         most(
@@ -163,10 +166,10 @@ fn level(c: &Cell, d: &Design) -> Vec<Finding> {
             "Slowest swinging of a lift with its tray at the top",
             sway.value().map(|v| round(v, 1)),
             "Hz",
-            25.0,
+            round(1.5 * turns, 1),
         )
         .worst(sway.at)
-        .basis("the lift stops from 10 mm/s and the cell pulls the tray at its top"),
+        .basis("1.5 times the turns of the screw in a second: a rod that is not straight shakes the lift that often"),
     ]
 }
 

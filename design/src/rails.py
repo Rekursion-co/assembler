@@ -135,8 +135,8 @@ def outside(W, fr, m):
     return np.stack([B.min(1), B.max(1)], 1)
 
 
-def motor_boxes():
-    """Every placed motor, stage body and bracket over its whole travel, in factory coordinates."""
+def motor_boxes(moves=False):
+    """Every placed motor, stage body and bracket over its whole travel, in factory coordinates. moves: over each single move."""
     import csv, re
 
     d, M = mounts()
@@ -169,14 +169,17 @@ def motor_boxes():
             p['group'] for p in q['parts'] if re.sub(r' wall ?\d', '', p['name']) == x['item'].split(' + ')[0]
         )
         v = np.array([(P.get(gr) or [0, 0, 0])[:3] for P in q['poses']] or [[0, 0, 0]], float)
-        p = [
-            np.array([u * w + o for u, w, o in zip(k, a['sign'], a['offset'])])
-            for k in (c - s / 2 + v.min(0), c + s / 2 + v.max(0))
-        ]
+        if moves:  # the space of each single move between two poses
+            w = np.array([[np.minimum(v[i], v[j]), np.maximum(v[i], v[j])] for i, j in (q['moves'] or [(0, 0)])])
+        else:
+            w = np.array([[v.min(0), v.max(0)]])
+        B = np.stack([c - s / 2 + w[:, 0], c + s / 2 + w[:, 1]], 1)
+        B = np.unique(B.round(2), axis=0) if moves else B
+        B = B * np.array(a['sign']) + np.array(a['offset'])
         if t['yaw']:
-            p = [np.array([-k[1], k[0], k[2]]) for k in p]
-        p = [k + np.array(t['offset']) for k in p]
-        out.append((m, x['axis'], x['item'], np.minimum(*p), np.maximum(*p)))
+            B = np.stack([-B[..., 1], B[..., 0], B[..., 2]], -1)
+        B = np.sort(B + np.array(t['offset']), axis=1)
+        out.append((m, x['axis'], x['item'], B) if moves else (m, x['axis'], x['item'], *B[0]))
     return out
 
 
@@ -192,6 +195,7 @@ def motors(W, fr):
         for x in csv.DictReader(open(H / 'Electrical/rails.csv', encoding='utf-8'))
     }
     Q = motor_boxes()
+    single = motor_boxes(moves=True)
     bad = []
     old = world(F / 'R3/keyed.json')
     f = H / 'Electrical/interlocks.csv'
@@ -212,13 +216,16 @@ def motors(W, fr):
     boxes = np.concatenate([b for _, _, b in G_])
     owner = np.array([o for _, o, _ in G_], object)
     apart = {m: np.array([o != m and frozenset((o, m)) not in lock for o in owner])[index] for m in {v[0] for v in Q}}
-    for m, ax, it, lo, hi in Q:
+    for (m, ax, it, lo, hi), (*_, each) in zip(Q, single):
         own = old[m][0]
         hit = np.flatnonzero(np.all((lo + 1 < boxes[:, 1]) & (hi - 1 > boxes[:, 0]), 1) & apart[m])
         told = set()
         for h in hit:
             k, b = name[index[h]], boxes[h]
             if index[h] in told:
+                continue
+            # a group that goes sideways only above the frame fills less than one box round its whole way
+            if not np.any(np.all((each[:, 0] + 1 < b[1]) & (each[:, 1] - 1 > b[0]), 1)):
                 continue
             x0, x1 = np.maximum(lo, b[0]) + 1, np.minimum(hi, b[1]) - 1
             if k[:5] == 'rail ' or not np.any(np.all((own[:, 0] <= x0) & (own[:, 1] >= x1), 1)):

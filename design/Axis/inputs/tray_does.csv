@@ -1,0 +1,41 @@
+tray,step,less,how
+rail_unit,rail,,jaws press it against its edge and the driver turns every screw
+rail_unit,straight rail,,the probe runs along it
+rail_unit,carriage,,pushed onto the rail
+rail_unit,bracket made carriage,,laid on the block and screwed
+rail_unit,bracket plain carriage,,laid on the block and screwed
+rail_unit,small part,,its screws
+screw_drive,ball screw and nut,,held in the nest while the bearings go on
+screw_drive,screw bearing,,pressed into the block
+screw_drive,bearing block,,held in the nest
+screw_drive,motor plate,,pushed against block and motor and screwed
+screw_drive,pulley,,the pair with its belt is pushed on
+screw_drive,belt cover,,pushed on
+screw_drive,bracket made nut,,held while the nut is run in
+screw_drive,bracket made motor,,the screws at the motor
+screw_drive,small part,,its screws
+bought_unit,linear unit,,run in and measured
+bought_unit,coupling,,both clamp screws
+bought_unit,pulley,,the pair with its belt is pushed on
+bought_unit,small part,,screws of the motor plate. A person lays the plate itself
+inline_unit,linear unit,,run in and measured. A person has put motor and unit together
+inline_unit,coupling,,both clamp screws through the window
+rack_unit,rack,,pressed against its edge and screwed
+rack_unit,straight rack,,the edge of the nest
+rack_unit,pinion,,pushed on and clamped
+rack_unit,gearbox,,the screws from the side
+rack_unit,bracket made motor,,the screws at the motor
+rack_unit,small part,,its screws
+rail_lanes,rail,,jaws press each one against its own edge and the driver turns every screw
+rail_lanes,straight rail,,the probe runs along each one
+rail_lanes,carriage,,pushed onto the rail
+rail_lanes,bracket made carriage,,laid on the block and screwed
+rail_lanes,bracket plain carriage,,laid on the block and screwed
+rail_lanes,small part,,its screws
+inline_drive,ball screw and nut,,held in the nest while the bearings go on
+inline_drive,screw bearing,,pressed into the block
+inline_drive,bearing block,,held in the nest
+inline_drive,coupling,,pushed on together with the motor. Both clamp screws
+inline_drive,motor plate,,the housing round the coupling is pushed against the block and screwed from inside
+inline_drive,bracket made nut,,held while the nut is run in
+inline_drive,small part,4,the lock nut and the four screws of the housing. The four screws of the motor are reached from the other side of the block only

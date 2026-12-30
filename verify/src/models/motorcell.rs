@@ -13,7 +13,7 @@ use crate::table::{Design, Row, num};
 const TIGHT: f64 = 0.12; // mm
 const GRID: usize = 11;
 
-type P3 = [f64; 3];
+pub type P3 = [f64; 3];
 
 fn sub(a: P3, b: P3) -> P3 {
     [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -88,6 +88,80 @@ impl Shape {
         }
     }
 
+    /// Where a line o + t d is inside this shape, without its bore: from t, to t, and the normals there.
+    fn span(&self, o: P3, d: P3) -> Option<(f64, f64, P3, P3)> {
+        let (mut t0, mut t1, mut n0, mut n1) = (f64::NEG_INFINITY, f64::INFINITY, [0.0; 3], [0.0; 3]);
+        // between two planes with this normal
+        let mut slab = |n: P3, low: f64, high: f64| -> bool {
+            let (v, at) = (dot(n, d), dot(n, o));
+            if v.abs() < 1e-12 {
+                return at > low && at < high;
+            }
+            let (a, b) = ((low - at) / v, (high - at) / v);
+            if a.min(b) > t0 {
+                (t0, n0) = (a.min(b), n);
+            }
+            if a.max(b) < t1 {
+                (t1, n1) = (a.max(b), n);
+            }
+            true
+        };
+        match *self {
+            Shape::Box { lo, hi } => {
+                for i in 0..3 {
+                    let n = std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 });
+                    if !slab(n, lo[i], hi[i]) {
+                        return None;
+                    }
+                }
+            }
+            Shape::Rod { a, along, long, r, .. } => {
+                let at = dot(a, along);
+                if !slab(along, at, at + long) {
+                    return None;
+                }
+                let (v, u) = (sub(o, a), dot(d, along));
+                let side = |t: f64| -> P3 {
+                    let q: P3 = std::array::from_fn(|i| v[i] + d[i] * t);
+                    let l = dot(q, along);
+                    std::array::from_fn(|i| (q[i] - along[i] * l) / r)
+                };
+                let w = dot(v, along);
+                let (aa, bb, cc) = (1.0 - u * u, dot(v, d) - u * w, dot(v, v) - w * w - r * r);
+                if aa < 1e-12 {
+                    if cc > 0.0 {
+                        return None;
+                    }
+                } else {
+                    let root = bb * bb - aa * cc;
+                    if root <= 0.0 {
+                        return None;
+                    }
+                    let (x, y) = ((-bb - root.sqrt()) / aa, (-bb + root.sqrt()) / aa);
+                    if x > t0 {
+                        (t0, n0) = (x, side(x));
+                    }
+                    if y < t1 {
+                        (t1, n1) = (y, side(y));
+                    }
+                }
+            }
+            Shape::Lanes { .. } => return None, // lanes of a rail: too narrow to matter for light
+        }
+        (t0 < t1).then_some((t0, t1, n0, n1))
+    }
+
+    /// The bore of a tube as a shape of its own.
+    fn bore(&self) -> Option<Shape> {
+        match *self {
+            Shape::Rod { a, along, long, inner, .. } if inner > 0.0 => {
+                let from = std::array::from_fn(|i| a[i] - along[i]);
+                Some(Shape::Rod { a: from, along, long: long + 2.0, r: inner, inner: 0.0 })
+            }
+            _ => None,
+        }
+    }
+
     fn bounds(&self) -> (P3, P3) {
         match *self {
             Shape::Box { lo, hi } => (lo, hi),
@@ -107,6 +181,7 @@ pub struct Part {
     pub group: String,
     add: Vec<Shape>,
     cut: Vec<Shape>,
+    each: Vec<(P3, P3)>, // the box round each shape of `add`
     pub lo: P3,
     pub hi: P3,
     pub kg: f64,
@@ -117,7 +192,29 @@ impl Part {
         let all: Vec<(P3, P3)> = add.iter().map(Shape::bounds).collect();
         let lo = std::array::from_fn(|i| all.iter().map(|b| b.0[i]).fold(f64::INFINITY, f64::min));
         let hi = std::array::from_fn(|i| all.iter().map(|b| b.1[i]).fold(f64::NEG_INFINITY, f64::max));
-        Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
+        Part { name: name.into(), group: group.into(), add, cut, each: all, lo, hi, kg }
+    }
+
+    pub fn solid(&self, p: P3) -> bool {
+        self.has(p, 0.0)
+    }
+
+    /// Where a ray from o along d first meets this part, nearer than `far`, and the normal there.
+    pub fn first(&self, o: P3, d: P3, far: f64) -> Option<(f64, P3)> {
+        let hull = Shape::Box { lo: self.lo, hi: self.hi };
+        if hull.span(o, d).is_none_or(|(a, b, ..)| b < 1e-6 || a > far) {
+            return None;
+        }
+        let add: Vec<_> = self.add.iter().filter_map(|s| s.span(o, d)).collect();
+        let bores = self.add.iter().filter_map(Shape::bore);
+        let cut: Vec<_> = self.cut.iter().cloned().chain(bores).filter_map(|s| s.span(o, d)).collect();
+        // it begins where a body begins or where a hole ends
+        let ends = add.iter().map(|s| (s.0, s.2)).chain(cut.iter().map(|s| (s.1, s.3)));
+        ends.filter(|(t, _)| {
+            let e = t + 1e-7;
+            *t > 1e-6 && *t < far && add.iter().any(|s| s.0 < e && e < s.1) && !cut.iter().any(|s| s.0 < e && e < s.1)
+        })
+        .min_by(|a, b| a.0.total_cmp(&b.0))
     }
 
     fn has(&self, p: P3, tight: f64) -> bool {
@@ -178,26 +275,144 @@ impl Pose {
     }
 }
 
-/// The deepest shared box if two bodies are inside each other.
+/// A point that lies in both bodies. It looks shape by shape: one grid over the common room of two whole bodies has its points
+/// up to some centimetres apart, and a thin overlap slips through between them.
 fn clash(a: &Part, pa: &Pose, b: &Part, pb: &Pose) -> Option<P3> {
-    let ((alo, ahi), (blo, bhi)) = (pa.bounds(a.lo, a.hi), pb.bounds(b.lo, b.hi));
-    let lo: P3 = std::array::from_fn(|i| alo[i].max(blo[i]));
-    let hi: P3 = std::array::from_fn(|i| ahi[i].min(bhi[i]));
-    if (0..3).any(|i| hi[i] - lo[i] < 2.0 * TIGHT) {
-        return None;
-    }
-    for i in 0..GRID {
-        for j in 0..GRID {
-            for k in 0..GRID {
-                let f = |n: usize, q: usize| lo[n] + (hi[n] - lo[n]) * (q as f64 + 0.5) / GRID as f64;
-                let p = [f(0, i), f(1, j), f(2, k)];
-                if a.has(pa.back(p), TIGHT) && b.has(pb.back(p), TIGHT) {
+    let shared = |(alo, ahi): (P3, P3), (blo, bhi): (P3, P3)| {
+        let lo: P3 = std::array::from_fn(|i| f64::max(alo[i], blo[i]));
+        let hi: P3 = std::array::from_fn(|i| f64::min(ahi[i], bhi[i]));
+        (0..3).all(|i| hi[i] - lo[i] >= 2.0 * TIGHT).then_some((lo, hi))
+    };
+    let whole = pb.bounds(b.lo, b.hi);
+    shared(pa.bounds(a.lo, a.hi), whole)?;
+    let others: Vec<(P3, P3)> = b.each.iter().map(|q| pb.bounds(q.0, q.1)).collect();
+    for (one, room) in a.add.iter().zip(&a.each) {
+        let room = pa.bounds(room.0, room.1);
+        if shared(room, whole).is_none() {
+            continue;
+        }
+        for (other, near) in b.add.iter().zip(&others) {
+            let Some((lo, hi)) = shared(room, *near) else { continue };
+            let f = |n: usize, q: usize| lo[n] + (hi[n] - lo[n]) * (q as f64 + 0.5) / GRID as f64;
+            for n in 0..GRID.pow(3) {
+                let p = [f(0, n / GRID / GRID), f(1, n / GRID % GRID), f(2, n % GRID)];
+                let (q, r) = (pa.back(p), pb.back(p));
+                if one.has(q, TIGHT)
+                    && other.has(r, TIGHT)
+                    && !a.cut.iter().any(|s| s.has(q, -TIGHT))
+                    && !b.cut.iter().any(|s| s.has(r, -TIGHT))
+                {
                     return Some(p);
                 }
             }
         }
     }
     None
+}
+
+/// A bundle of cables between two groups that move against each other. design/src/cellloops.py finds its place.
+struct Loop {
+    name: String,
+    group: usize,
+    on: usize,
+    moving: (P3, P3), // clamp on the group, in the drawn place
+    still: (P3, P3),  // clamp on the group that carries it
+    shape: Way,
+}
+
+enum Way {
+    /// Two legs along axis `k` and a bend at their end. `reach`: from the middle of both clamps to the bend.
+    U { k: usize, up: f64, reach: f64, bend: f64 },
+    /// Round axis `k`, from the still clamp at `start` over `span` degrees, both in the drawn place.
+    Bow { k: usize, at: P3, start: f64, span: f64, r: f64, z: f64, thick: f64 },
+}
+
+impl Loop {
+    fn read(c: &Cell, r: &Row) -> Option<Loop> {
+        let word: Vec<&str> = r["shape"].split_whitespace().collect();
+        let n = |i: usize| word[i].parse::<f64>().expect("a number in the shape of a loop");
+        let k = "xyz".find(*word.get(1)?)?;
+        let six = |text: &str| {
+            let v: Vec<f64> = text.split_whitespace().map(|x| x.parse().expect("a clamp of six numbers")).collect();
+            ([v[0], v[1], v[2]], [v[3], v[4], v[5]])
+        };
+        let shape = match word[0] {
+            "U" => Way::U { k, up: n(3), reach: n(4), bend: n(5) },
+            _ => {
+                let at = c.axes[c.groups[c.group(&r["group"])].axis?].at;
+                Way::Bow { k, at, start: n(2), span: n(3), r: n(4), z: n(5), thick: n(6) }
+            }
+        };
+        let (moving, still) = (six(&r["clamp_moving"]), six(&r["clamp_still"]));
+        Some(Loop {
+            name: r["loop"].into(),
+            group: c.group(&r["group"]),
+            on: c.group(&r["carried_by"]),
+            moving,
+            still,
+            shape,
+        })
+    }
+
+    /// The bundle as boxes in the frame of the group that carries it.
+    fn shapes(&self, poses: &[Pose]) -> Vec<Shape> {
+        let (own, on) = (&poses[self.group], &poses[self.on]);
+        let seen = |p: P3| on.back(own.out(p));
+        match self.shape {
+            Way::U { k, up, reach, bend } => {
+                let by = seen(self.moving.0)[k] - self.moving.0[k];
+                let (mut a, f) = (self.moving, self.still);
+                a.0[k] += by;
+                a.1[k] += by;
+                let front = |b: &(P3, P3)| if up > 0.0 { b.1[k] } else { b.0[k] };
+                let p = (front(&a) + front(&f)) / 2.0 + up * reach;
+                let across = (0..3).find(|i| *i != k && (a.0[*i] - f.0[*i]).abs() > bend).unwrap_or((k + 1) % 3);
+                let end = p + up * (bend + (a.1[across] - a.0[across]) / 2.0);
+                let to = |b: &(P3, P3)| {
+                    let mut b = *b;
+                    if up > 0.0 {
+                        b.1[k] = p
+                    } else {
+                        b.0[k] = p
+                    }
+                    Shape::Box { lo: b.0, hi: b.1 }
+                };
+                let mut lo: P3 = std::array::from_fn(|i| a.0[i].min(f.0[i]));
+                let mut hi: P3 = std::array::from_fn(|i| a.1[i].max(f.1[i]));
+                (lo[k], hi[k]) = (p.min(end), p.max(end));
+                vec![to(&a), to(&f), Shape::Box { lo, hi }]
+            }
+            Way::Bow { k, at, start, span, r, z, thick } => {
+                let [i, j] = if k == 0 {
+                    [1, 2]
+                } else if k == 1 {
+                    [0, 2]
+                } else {
+                    [0, 1]
+                };
+                let sign = if (i + 1) % 3 == j { 1.0 } else { -1.0 };
+                let spot = |deg: f64, r: f64| {
+                    let mut p = [0.0; 3];
+                    (p[i], p[j], p[k]) =
+                        (at[i] + r * deg.to_radians().cos(), at[j] + sign * r * deg.to_radians().sin(), z);
+                    p
+                };
+                // how far the group has turned, from a point on it
+                let q = seen(spot(0.0, 100.0));
+                let turned = (sign * (q[j] - at[j])).atan2(q[i] - at[i]).to_degrees();
+                // the finder keeps every bow between 50 and 405 degrees, so only one turn fits
+                let bow = span.signum() * ((span.abs() + span.signum() * turned - 48.0).rem_euclid(360.0) + 48.0);
+                (0..=40)
+                    .map(|n| {
+                        let f = n as f64 / 40.0;
+                        let ease = (f.min(1.0 - f) * 8.0).min(1.0);
+                        let p = spot(start + bow * f, r + (r * span / bow - r) * ease);
+                        Shape::Box { lo: p.map(|v| v - thick / 2.0), hi: p.map(|v| v + thick / 2.0) }
+                    })
+                    .collect()
+            }
+        }
+    }
 }
 
 pub struct Axis {
@@ -211,7 +426,7 @@ pub struct Axis {
     pub high: f64,
     home: f64,
     pub speed: f64,
-    accel: f64,
+    pub accel: f64,
     pub row: Row,
 }
 
@@ -233,6 +448,8 @@ pub struct Cell {
 }
 
 pub type Places = Vec<f64>; // of each axis
+/// Place of one part, and whether that is where it was drawn.
+pub struct Still(Pose, bool);
 /// Parts that move as one, where they are, the number of their group, whether they moved, and the space they fill.
 type Together<'a> = (Vec<&'a Part>, Pose, usize, bool, (P3, P3));
 
@@ -324,6 +541,30 @@ impl Cell {
         (0..self.groups.len()).map(|g| self.pose(g, at)).collect()
     }
 
+    /// The first part that a ray from o along d meets while the axes stand at `at`: how far, which part, and the normal there.
+    pub fn first(&self, at: &[Still], o: P3, d: P3, some: &[usize]) -> Option<(f64, usize, P3)> {
+        let mut best: Option<(f64, usize, P3)> = None;
+        for i in some {
+            let q = &at[*i].0;
+            let far = best.map_or(1e9, |b| b.0);
+            let (o_, d_) = if at[*i].1 { (o, d) } else { (q.back(o), q.back(std::array::from_fn(|k| d[k] + q.t[k]))) };
+            if let Some((t, n)) = self.parts[*i].first(o_, d_, far) {
+                best = Some((t, *i, std::array::from_fn(|k| dot(q.m[k], n))));
+            }
+        }
+        best
+    }
+
+    /// Place of every part while the named axes stand somewhere else than at home.
+    pub fn stand(&self, named: &[(&str, f64)]) -> Vec<Still> {
+        let mut at = self.home();
+        for (name, v) in named {
+            at[self.axis(name)] = *v;
+        }
+        let poses = self.poses(&at);
+        self.parts.iter().map(|p| Still(poses[self.group(&p.group)], poses[self.group(&p.group)] == HOME)).collect()
+    }
+
     /// Speed and acceleration of an axis.
     pub fn pace(&self, name: &str) -> (f64, f64) {
         let a = &self.axes[self.axis(name)];
@@ -340,6 +581,13 @@ impl Cell {
     pub fn bounds(&self, name: &str) -> (P3, P3) {
         let p = self.parts.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("no part {name}"));
         (p.lo, p.hi)
+    }
+
+    /// Thickness of a sheet along one direction. Its first shape is the flat sheet, the folded edges come after it.
+    pub fn thick(&self, name: &str, i: usize) -> f64 {
+        let p = self.parts.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("no part {name}"));
+        let (lo, hi) = p.add[0].bounds();
+        hi[i] - lo[i]
     }
 
     /// What hangs on an axis, kg.
@@ -360,7 +608,7 @@ impl Cell {
     }
 
     /// Values of a line such as `Wind Z=12;Wind X=3`, by the number of the axis.
-    fn values(&self, text: &str) -> Vec<(usize, f64)> {
+    pub fn values(&self, text: &str) -> Vec<(usize, f64)> {
         text.split(';').filter_map(|q| q.split_once('=')).map(|(k, v)| (self.axis(k), num(v))).collect()
     }
 }
@@ -371,8 +619,13 @@ fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
-    let fits =
-        |n: &str, rule: &str| rule == "*" || n == rule || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '));
+    // a name stands for all names that begin with it, with = before it for this one body only
+    let fits = |n: &str, rule: &str| {
+        rule == "*"
+            || n == rule
+            || rule.strip_prefix('=') == Some(n)
+            || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '))
+    };
     list.iter().any(|(p, q)| (fits(a, p) && fits(b, q)) || (fits(b, p) && fits(a, q)))
 }
 
@@ -421,13 +674,30 @@ pub fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
         if spans[0].0.abs() > 0.3 {
             bad.push(format!("{who}: its head stands {:.1} mm off", spans[0].0));
         }
-        if spans.windows(2).any(|w| (w[1].0 - w[0].1).abs() > 0.3) {
-            let gaps: Vec<String> = spans.windows(2).map(|w| format!("{:.1}", w[1].0 - w[0].1)).collect();
+        let (last, tip) = (spans[spans.len() - 1], sink + long);
+        // a part that lies inside the one before it is a plug in a tube
+        let mut outer = vec![spans[0]];
+        for q in &spans[1..] {
+            let o = outer[outer.len() - 1];
+            if q.0 < o.0 - 0.3 || q.1 > o.1 + 0.3 {
+                outer.push(*q);
+            }
+        }
+        let mut gaps: Vec<f64> = outer.windows(2).map(|w| w[1].0 - w[0].1).collect();
+        if outer.len() < spans.len() {
+            // the screw has to stand in metal all the way, or it would squeeze the tube
+            let end = tip.min(last.1);
+            let empty = (-20..1200)
+                .map(|i| (i as f64 + 0.5) * step)
+                .filter(|t| *t > spans[0].0 && *t < end && !names.iter().any(|n| on(by[n], *t)))
+                .count();
+            gaps.push(empty as f64 * step);
+        }
+        if gaps.iter().any(|g| g.abs() > 0.3) {
+            let gaps: Vec<String> = gaps.iter().map(|g| format!("{g:.1}")).collect();
             bad.push(format!("{who}: gap of {} mm between the parts", gaps.join(", ")));
             continue;
         }
-        let last = spans[spans.len() - 1];
-        let tip = sink + long;
         let bite = tip.min(last.1) - last.0;
         // steel holds with one diameter of thread, aluminium wants more. The makers of small motors and blocks give less
         let bought = listed.iter().any(|p| p["name"] == *names[names.len() - 1] && &p["make"] == "buy");
@@ -479,16 +749,19 @@ pub fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
 /// Every part must hang on the shelf or the floor through screws, clamps and slides.
 pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
     let mut near: HashMap<String, Vec<String>> = HashMap::new();
-    let mut tie = |a: &str, b: &str| {
+    let mut tie = |a: &str, b: &str, both: bool| {
         near.entry(a.into()).or_default().push(b.into());
-        near.entry(b.into()).or_default().push(a.into());
+        if both {
+            near.entry(b.into()).or_default().push(a.into());
+        }
     };
     for r in d.rows(&c.table("data/screws.csv")).iter() {
         let names: Vec<&str> = r["parts"].split(" + ").collect();
-        names.windows(2).for_each(|w| tie(w[0], w[1]));
+        names.windows(2).for_each(|w| tie(w[0], w[1], true));
     }
+    // a bearing holds its shaft, and the shaft holds no bearing block: the screw would carry a block that nobody screws on
     for r in d.rows(&c.table("data/held.csv")).iter() {
-        tie(&r["part"], &r["by"]);
+        tie(&r["by"], &r["part"], !r["how"].contains("shoulder"));
     }
     let mut seen: Vec<String> = vec!["shelf".into(), "floor".into()];
     let mut i = 0;
@@ -538,6 +811,7 @@ struct Stage<'a> {
     around: Part2,
     list: Vec<(String, String)>,
     pieces: BTreeMap<String, Piece>,
+    loops: Vec<Loop>,
     last: Vec<Pose>,
     seen: Seen,
 }
@@ -578,6 +852,9 @@ fn play(c: &Cell, d: &Design, motor: &str, busy: bool) -> Seen {
         around: Part2 { parts: bodies, lo, hi },
         list: may(c, d),
         pieces: BTreeMap::new(),
+        loops: (d.rows_if(&c.table("data/loops.csv")).iter().flat_map(|t| t.iter()))
+            .filter_map(|r| Loop::read(c, r))
+            .collect(),
         last: vec![],
         seen: Seen::default(),
     };
@@ -665,6 +942,9 @@ impl Stage<'_> {
         let shown: Vec<usize> = (0..c.groups.len())
             .filter(|g| !c.groups[*g].parts.is_empty() && !self.pieces.contains_key(&c.groups[*g].name))
             .collect();
+        let bundles: Vec<Part> = (self.loops.iter())
+            .map(|q| Part::new(&q.name, &c.groups[q.on].name, q.shapes(&poses), vec![], 0.0))
+            .collect();
         let mut sets: Vec<Together> = (shown.iter())
             .map(|&g| {
                 let (q, p) = (&c.groups[g], poses[g]);
@@ -676,6 +956,12 @@ impl Stage<'_> {
             let p = poses[q.on].after(&q.own);
             let moved = self.last.get(q.on) != Some(&poses[q.on]);
             sets.push((vec![&q.part], p, q.on, moved, p.bounds(q.part.lo, q.part.hi)));
+        }
+        for (i, (q, part)) in self.loops.iter().zip(&bundles).enumerate() {
+            let moved = [q.group, q.on].iter().any(|g| self.last.get(*g) != Some(&poses[*g]));
+            // a number of its own, so that it is compared with both of its groups as well
+            let p = poses[q.on];
+            sets.push((vec![part], p, c.groups.len() + i, moved, p.bounds(part.lo, part.hi)));
         }
         let mut found: Vec<(String, String, P3)> = vec![];
         for (i, (these, pa, ga, _, all)) in sets.iter().enumerate().filter(|s| s.1.3) {
@@ -937,7 +1223,7 @@ pub fn process(d: &Design, name: &str) -> f64 {
 /// Torque that the hardest move of each axis needs over what an unlucky motor of our own gives.
 fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
     let extra: HashMap<&str, f64> = // process force in N, or torque in Nm at the axis
-        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.12), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
+        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.203), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
     let heaviest = d.rows("Motors/data/pieces.csv").iter().map(|r| r.f("kg")).fold(0.0, f64::max);
     let mut slip = Worst::least();
     let low = margins(c, d, &|a| {
@@ -1206,5 +1492,15 @@ mod tests {
         let bar = |x| Part::new("bar", "", vec![rod(x, 2.9)], vec![], 1.0);
         assert!(clash(&block, &HOME, &bar(0.0), &HOME).is_none());
         assert!(clash(&block, &HOME, &bar(1.0), &HOME).is_some());
+    }
+
+    #[test]
+    fn a_block_one_millimetre_deep_in_a_large_angle_is_seen() {
+        let plate = |lo: P3, hi: P3| Shape::Box { lo, hi };
+        let legs = vec![plate([0.0; 3], [300.0, 300.0, 10.0]), plate([0.0; 3], [10.0, 300.0, 300.0])];
+        let angle = Part::new("angle", "", legs, vec![], 1.0);
+        let block = |x: f64| Part::new("block", "", vec![plate([x, 100.0, 100.0], [200.0; 3])], vec![], 1.0);
+        assert!(clash(&angle, &HOME, &block(9.0), &HOME).is_some());
+        assert!(clash(&angle, &HOME, &block(10.0), &HOME).is_none());
     }
 }

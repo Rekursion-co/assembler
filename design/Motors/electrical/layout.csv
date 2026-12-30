@@ -1,0 +1,164 @@
+cabinet,device,kind,x,y,width,height,depth
+Motors: Cell cabinet,U7,A6-EC servo drive,30,185.0,55,170,180
+Motors: Cell cabinet,U3,D4,90,180.0,39,160,135
+Motors: Cell cabinet,U4,D4,134,180.0,39,160,135
+Motors: Cell cabinet,U5,D4,178,180.0,39,160,135
+Motors: Cell cabinet,U6,D4,222,180.0,39,160,135
+Motors: Cell cabinet,U1,CL57E-4A,266,180.0,39,148,94
+Motors: Cell cabinet,U2,CL57E-4A,310,180.0,39,148,94
+Motors: Cell cabinet,12 V converter,converter,354,190.0,32,125,102
+Motors: Cell cabinet,5 V converter,converter,391,190.0,32,125,102
+Motors: Cell cabinet,Spindle motor drive,small drive,428,175.0,76,118,35
+Motors: Cell cabinet,Q1,DC breaker 16 A,509,175.0,18,85,70
+Motors: Cell cabinet,M5,temperature controller,30,77.0,48,48,90
+Motors: Cell cabinet,M6,temperature controller,83,77.0,48,48,90
+Motors: Cell cabinet,Wire limit resistor,limit resistor,136,82.0,12,30,15
+Motors: Cell cabinet,Stacker magnet diode,coil diode,153,77.0,12,30,15
+Motors: Cell cabinet,Press Z motor brake arrester,coil diode,170,77.0,12,30,15
+Motors: Cell cabinet,Grind Z motor brake arrester,coil diode,187,77.0,12,30,15
+Motors: Cell cabinet,Wind Z motor brake arrester,coil diode,204,77.0,12,30,15
+Motors: Cell cabinet,Join Z motor brake arrester,coil diode,221,77.0,12,30,15
+Motors: Cell cabinet,Runner Z motor brake arrester,coil diode,238,77.0,12,30,15
+Motors: Cell cabinet,F1:1,fuse terminal,30,4,8.2,62,57
+Motors: Cell cabinet,F1:2,fuse terminal,38.2,4,8.2,62,57
+Motors: Cell cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57
+Motors: Cell cabinet,F1:4,fuse terminal,54.6,4,8.2,62,57
+Motors: Cell cabinet,F2:1,fuse terminal,62.8,4,8.2,62,57
+Motors: Cell cabinet,F2:2,fuse terminal,71.0,4,8.2,62,57
+Motors: Cell cabinet,F2:3,fuse terminal,79.2,4,8.2,62,57
+Motors: Cell cabinet,F2:4,fuse terminal,87.4,4,8.2,62,57
+Motors: Cell cabinet,F2:5,fuse terminal,95.6,4,8.2,62,57
+Motors: Cell cabinet,F2:6,fuse terminal,103.8,4,8.2,62,57
+Motors: Cell cabinet,F3:1,fuse terminal,112.0,4,8.2,62,57
+Motors: Cell cabinet,F3:2,fuse terminal,120.2,4,8.2,62,57
+Motors: Cell cabinet,F3:3,fuse terminal,128.4,4,8.2,62,57
+Motors: Cell cabinet,F3:4,fuse terminal,136.6,4,8.2,62,57
+Motors: Cell cabinet,F3:5,fuse terminal,144.8,4,8.2,62,57
+Motors: Cell cabinet,F3:6,fuse terminal,153.0,4,8.2,62,57
+Motors: Cell cabinet,F3:7,fuse terminal,161.2,4,8.2,62,57
+Motors: Cell cabinet,F3:zero 1,terminal,169.4,4,5.2,45,45
+Motors: Cell cabinet,F3:zero 2,terminal,174.6,4,5.2,45,45
+Motors: Cell cabinet,F3:zero 3,terminal,179.8,4,5.2,45,45
+Motors: Cell cabinet,F3:zero 4,terminal,185.0,4,5.2,45,45
+Motors: Cell cabinet,F3:zero 5,terminal,190.2,4,5.2,45,45
+Motors: Cell cabinet,F3:zero 6,terminal,195.4,4,5.2,45,45
+Motors: Cell cabinet,X0:1,terminal,200.6,4,5.2,45,45
+Motors: Cell cabinet,X0:2,terminal,205.8,4,5.2,45,45
+Motors: Cell cabinet,X0:3,terminal,211.0,4,5.2,45,45
+Motors: Cell cabinet,X0:4,terminal,216.2,4,5.2,45,45
+Motors: Cell cabinet,X0:5,terminal,221.4,4,5.2,45,45
+Motors: Cell cabinet,X0:6,terminal,226.6,4,5.2,45,45
+Motors: Cell cabinet,X0:7,terminal,231.8,4,5.2,45,45
+Motors: Cell cabinet,X0:8,terminal,237.0,4,5.2,45,45
+Motors: Cell cabinet,X0:9,terminal,242.2,4,5.2,45,45
+Motors: Cell cabinet,X0:10,terminal,247.4,4,5.2,45,45
+Motors: Cell cabinet,X0:11,terminal,252.6,4,5.2,45,45
+Motors: Cell cabinet,X0:12,terminal,257.8,4,5.2,45,45
+Motors: Cell cabinet,X0:13,terminal,263.0,4,5.2,45,45
+Motors: Cell cabinet,X0:14,terminal,268.2,4,5.2,45,45
+Motors: Cell cabinet,X0:15,terminal,273.4,4,5.2,45,45
+Motors: Cell cabinet,X0:16,terminal,278.6,4,5.2,45,45
+Motors: Cell cabinet,X12:1,terminal,283.8,4,5.2,45,45
+Motors: Cell cabinet,X12:2,terminal,289.0,4,5.2,45,45
+Motors: Cell cabinet,X12:3,terminal,294.2,4,5.2,45,45
+Motors: Cell cabinet,X12Z:1,terminal,299.4,4,5.2,45,45
+Motors: Cell cabinet,X12Z:2,terminal,304.6,4,5.2,45,45
+Motors: Cell cabinet,X12Z:3,terminal,309.8,4,5.2,45,45
+Motors: Cell cabinet,X48O:1,terminal,315.0,4,5.2,45,45
+Motors: Cell cabinet,X48O:2,terminal,320.2,4,5.2,45,45
+Motors: Cell cabinet,X48O:3,terminal,325.4,4,5.2,45,45
+Motors: Cell cabinet,X48O:4,terminal,330.6,4,5.2,45,45
+Motors: Cell cabinet,X48O:5,terminal,335.8,4,5.2,45,45
+Motors: Cell cabinet,X48O:6,terminal,341.0,4,5.2,45,45
+Motors: Cell cabinet,X48P:1,terminal,346.2,4,5.2,45,45
+Motors: Cell cabinet,X48P:2,terminal,351.4,4,5.2,45,45
+Motors: Cell cabinet,X48P:3,terminal,356.6,4,5.2,45,45
+Motors: Cell cabinet,X48P:4,terminal,361.8,4,5.2,45,45
+Motors: Cell cabinet,X48P:5,terminal,367.0,4,5.2,45,45
+Motors: Cell cabinet,X48P:6,terminal,372.2,4,5.2,45,45
+Motors: Cell cabinet,X48Z:1,terminal,377.4,4,5.2,45,45
+Motors: Cell cabinet,X48Z:2,terminal,382.6,4,5.2,45,45
+Motors: Cell cabinet,X48Z:3,terminal,387.8,4,5.2,45,45
+Motors: Cell cabinet,X48Z:4,terminal,393.0,4,5.2,45,45
+Motors: Cell cabinet,X48Z:5,terminal,398.2,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:1,terminal,403.4,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:2,terminal,408.6,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:3,terminal,413.8,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:4,terminal,419.0,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:5,terminal,424.2,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:6,terminal,429.4,4,5.2,45,45
+Motors: Cell cabinet,Xbrakes:7,terminal,434.6,4,5.2,45,45
+Motors: Cell cabinet,Xdrives:1,terminal,439.8,4,5.2,45,45
+Motors: Cell cabinet,Xdrives:2,terminal,445.0,4,5.2,45,45
+Motors: Cell cabinet,Xdrives:3,terminal,450.2,4,5.2,45,45
+Motors: Cell cabinet,Xlimits:1,terminal,455.4,4,5.2,45,45
+Motors: Cell cabinet,Xlimits:2,terminal,460.6,4,5.2,45,45
+Motors: Cell cabinet,Xmodules:1,terminal,465.8,4,5.2,45,45
+Motors: Cell cabinet,Xoutputs:1,terminal,471.0,4,5.2,45,45
+Motors: Cell cabinet,Xvalves:1,terminal,476.2,4,5.2,45,45
+cells cabinet,Motors G1,NDR-120,135,553.8,40,125.2,113.5
+cells cabinet,Motors G2,NDR-240,180,553.8,63,125.2,113.5
+cells cabinet,Motors Press heater relay,electronic relay,248,553.8,45,100,90
+cells cabinet,Motors Oven heater relay,electronic relay,298,553.8,45,100,90
+cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
+cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
+cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
+cells cabinet,Motors F4:1,fuse terminal 230 V,402.6,144,8.2,62,73
+cells cabinet,Motors F4:zero 1,terminal,410.8,144,5.2,45,45
+cells cabinet,Motors X1C:1,terminal,416.0,144,5.2,45,45
+cells cabinet,Motors X1C:2,terminal,421.2,144,5.2,45,45
+cells cabinet,Motors X1C:3,terminal,426.4,144,5.2,45,45
+cells cabinet,Motors X1C:4,terminal,431.6,144,5.2,45,45
+cells cabinet,Motors X1C:5,terminal,436.8,144,5.2,45,45
+cells cabinet,Motors X1C:6,terminal,442.0,144,5.2,45,45
+cells cabinet,Motors X1C:7,terminal,447.2,144,5.2,45,45
+cells cabinet,Motors X1C:8,terminal,452.4,144,5.2,45,45
+cells cabinet,Motors X1C:9,terminal,457.6,144,5.2,45,45
+cells cabinet,Motors X1C:10,terminal,462.8,144,5.2,45,45
+cells cabinet,Motors X1C:11,terminal,468.0,144,5.2,45,45
+cells cabinet,Motors X1C:12,terminal,473.2,144,5.2,45,45
+cells cabinet,Motors X1C:13,terminal,478.4,144,5.2,45,45
+cells cabinet,Motors X1C:14,terminal,483.6,144,5.2,45,45
+cells cabinet,Motors X1C:15,terminal,488.8,144,5.2,45,45
+cells cabinet,Motors X1C:16,terminal,494.0,144,5.2,45,45
+cells cabinet,Motors X1C:17,terminal,499.2,144,5.2,45,45
+cells cabinet,Motors X1C:18,terminal,504.4,144,5.2,45,45
+cells cabinet,Motors X1C:19,terminal,509.6,144,5.2,45,45
+cells cabinet,Motors X1C:20,terminal,514.8,144,5.2,45,45
+cells cabinet,Motors X1C:21,terminal,520.0,144,5.2,45,45
+cells cabinet,Motors X1C:22,terminal,525.2,144,5.2,45,45
+cells cabinet,Motors X1C:23,terminal,530.4,144,5.2,45,45
+cells cabinet,Motors X1C:24,terminal,535.6,144,5.2,45,45
+cells cabinet,Motors X1C:25,terminal,540.8,144,5.2,45,45
+cells cabinet,Motors XAGNDC:1,terminal,546.0,144,5.2,45,45
+cells cabinet,Motors XAGNDC:2,terminal,551.2,144,5.2,45,45
+cells cabinet,Motors XAGNDC:3,terminal,556.4,144,5.2,45,45
+cells cabinet,Motors XmodulesC:1,terminal,561.6,144,5.2,45,45
+cells cabinet,Motors XmodulesC:2,terminal,566.8,144,5.2,45,45
+cells cabinet,Motors XmodulesC:3,terminal,572.0,144,5.2,45,45
+cells cabinet,Motors XmodulesC:4,terminal,577.2,144,5.2,45,45
+cells cabinet,Motors XoutputsC:1,terminal,582.4,144,5.2,45,45
+cells cabinet,Motors XoutputsC:2,terminal,587.6,144,5.2,45,45
+cells cabinet,Motors XsensorsC:1,terminal,592.8,144,5.2,45,45
+cells cabinet,Motors XsensorsC:2,terminal,598.0,144,5.2,45,45
+cells cabinet,Motors XsensorsC:3,terminal,603.2,144,5.2,45,45
+cells cabinet,Motors XsensorsC:4,terminal,608.4,144,5.2,45,45
+cells cabinet,Motors XsensorsC:5,terminal,613.6,144,5.2,45,45
+cells cabinet,Motors XsensorsC:6,terminal,618.8,144,5.2,45,45
+cells cabinet,Motors XsensorsC:7,terminal,624.0,144,5.2,45,45
+cells cabinet,Motors XsensorsC:8,terminal,629.2,144,5.2,45,45
+cells cabinet,Motors XvalvesC:1,terminal,634.4,144,5.2,45,45
+cells cabinet,Motors XvalvesC:2,terminal,639.6,144,5.2,45,45
+cells cabinet,Motors XvalvesC:3,terminal,644.8,144,5.2,45,45
+"cells cabinet, left wall",Motors G4,UHP-1000-48,30,504,115,240,41
+"cells cabinet, left wall",Motors G3,UHP-500-48,30,226,81,233,31
+"cells cabinet, left wall",Motors Filter fan drive,small drive,116,221,76,118,35
+"cells cabinet, left wall",Motors M1,module,135,784,71,91,60
+"cells cabinet, left wall",Motors M2,module,30,95,71,91,60
+"cells cabinet, left wall",Motors M3,module,106,95,71,91,60
+"cells cabinet, left wall",Motors Wire brake drive,current source,165,995,25,60,40
+"cells cabinet, left wall",Motors M9,bus terminal,195,995,12,60,45
+"cells cabinet, right wall",Motors M7,module,30,1054,71,91,60
+"cells cabinet, right wall",Motors M8,module,106,1054,71,91,60
+"cells cabinet, right wall",Motors M10,module,30,928,71,91,60
+"cells cabinet, right wall",Motors KB,relay board 16,30,803,180,90,60

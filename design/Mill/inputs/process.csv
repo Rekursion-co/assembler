@@ -11,16 +11,33 @@ fast,200,mm/s,"X, Y and Z without cutting"
 feed_max,133,mm/s,while cutting
 accel,2000,mm/s2,X and Y while cutting
 corner,0.02,mm,rounding of corners that the path planner may use
-change_s,17,s,"one cutter back, the next one out and measured, spindle stopped and started. From the played moves, see milling.handling"
+change_s,39,s,"a cutter out of the disc, measured, spindle started and stopped, measured again and back. From the simulated control program, see design/Control/START.md. The moves alone: milling.handling"
+measure_s,21,s,"a cutter that a person has just put in: out of the disc, measured and back. From the same run"
 speed_up_s,2,s,spindle up or down
-probe_s,14,s,finds one blank on the pallet: three touches
+probe_s,16,s,"finds one blank on the pallet: four touches and the ways between them, as the control program runs them, see design/Control/pallets.py"
+probe_bar,8.2,mm,"so high over the board stays the ball of the probe beside a bar, which is 7 mm high there. The probe may be 0.6 mm longer than its table says"
+probe_shift,0.9,mm,"a blank may lie so far beside its place along or across the pallet. More, and a person puts it right. Two neighbours together stay below free_side (choice)"
+probe_size,0.7,mm,"the distance between both ends may be so much off. It is sawn to 0/+0.5 mm (choice)"
+probe_high,0.4,mm,"the upper face may be so much higher or lower. A plate of 100 mm may be 0.6 off, and then a person looks at it (choice)"
+probe_long,0.3,mm,"the probe may be so much longer or shorter than its table says: a person sets it in its holder once, with the setter (choice)"
+probe_agree,0.3,mm,"setter and probe may differ so much about the length of the probe: the way that the stylus gives way before it says so (assumption)"
+sight_below_mm,75,mm,"the probe sends its light from a ring so far below the nose of the spindle, in the lower half of its body of 50 mm, which ends 87 mm below it. Read from photos of such probes. Assumption, a question for its maker"
+sight_r_mm,25.5,mm,"radius of that ring: just outside the body. Assumption"
+sight_points,3,pieces,"the receiver sees the probe if so many of the eight points of the ring that face it have a free way to it. Such probes have a light every 60 to 120 degrees, so one of them lies within three points. Assumption"
+sight_degrees,60,degree,"so far beside its middle the window of the receiver still sees the light. Assumption"
 swap_s,75,s,one pallet back into the store and the next one on the table
 gap,14,mm,"free width between two blanks of a row, for the cutter"
+free_side,2,mm,"air between the spindle with all that hangs on it and a neighbour of the blank, seen from above. Covers a blank that a person sets 1 mm beside its place (choice)"
+free_up,2,mm,"the same in height. Covers a blank that is sawn 1 mm too high (choice)"
 clamp_N,4000,N,"one screw M6 in a bar at 4.8 Nm, sizes in pallet.csv. As before, when a wedge with an M4 screw was planned"
 clamp_mu,0.2,x,friction between clamp and blank (assumption)
 clamp_mm,5,mm,"height on which a clamp surely touches a blank, less on a thinner one"
 people_min,2,min,"a person clamps one blank or turns it over, as FACE in design/src/schedule.py"
 load_min,4,min,a person puts one pallet in and takes one out
+bar_min,1,min,"a person screws on a bar without clamps, because the row behind it leans on it, and takes it off again: five or six screws M5 with a driver. Assumption"
+disc_open_min,2,min,"a person opens the hatch to the disc of the cutters, shuts it and presses the blue button. Assumption"
+disc_each_min,0.3,min,"one holder out of its clip and another one in, both numbers read. Assumption"
+holder_min,3,min,"a cutter into the collet of a holder and set to its length at the bench. Assumption"
 wear_h_soft,20,h,cutting time of one end mill in aluminium
 wear_h_steel,3,h,cutting time of one end mill in steel
 scrap,0.04,share,parts made twice
@@ -28,3 +45,7 @@ stops,0.90,share,of the time in which the cell is ready
 day_h,24,h,the cell works day and night
 worm_eff,0.35,share,"worm set 30:1 of the clamps, greased. Holds without current"
 warm_K,5,K,blank warmer than at the check
+floor_mm,120,mm,"slab of a workshop that lies on the ground, assumption. An upper floor swings much more: measure there"
+floor_GPa,25,GPa,"concrete, a low usual value"
+soil_MN_m3,30,MN/m3,"bedding of the slab, medium sand 30 to 80, usual table"
+floor_um,5,um,"most that the floor may move beside the paste printer, a tenth of the smallest gap that it prints (choice)"

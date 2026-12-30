@@ -1,23 +1,22 @@
 size,long,x,y,z,way,sink,parts
-M3,12,55.0,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,108.6,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,162.2,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,215.8,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,269.4,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,323.0,-27.6,0.0,0 0 1,3.4,Base + Way left
-M3,12,55.0,27.6,0.0,0 0 1,3.4,Base + Way right
-M3,12,108.6,27.6,0.0,0 0 1,3.4,Base + Way right
-M3,12,162.2,27.6,0.0,0 0 1,3.4,Base + Way right
-M3,12,215.8,27.6,0.0,0 0 1,3.4,Base + Way right
-M3,12,269.4,27.6,0.0,0 0 1,3.4,Base + Way right
-M3,12,323.0,27.6,0.0,0 0 1,3.4,Base + Way right
+M3,12,55.0,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,108.6,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,162.2,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,215.8,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,269.4,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,323.0,-27.5,0.0,0 0 1,3.4,Base + Way left
+M3,12,55.0,27.5,0.0,0 0 1,3.4,Base + Way right
+M3,12,108.6,27.5,0.0,0 0 1,3.4,Base + Way right
+M3,12,162.2,27.5,0.0,0 0 1,3.4,Base + Way right
+M3,12,215.8,27.5,0.0,0 0 1,3.4,Base + Way right
+M3,12,269.4,27.5,0.0,0 0 1,3.4,Base + Way right
+M3,12,323.0,27.5,0.0,0 0 1,3.4,Base + Way right
 M5,20,8.0,-23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,8.0,23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,37.0,-23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,37.0,23.0,0.0,0 0 1,5,Base + Motor block
-M3,8,47.0,-11.0,13.0,-1 0 0,1.4,Bearing lid + Motor block
-M3,8,47.0,-11.0,33.0,-1 0 0,1.4,Bearing lid + Motor block
-M3,8,47.0,11.0,13.0,-1 0 0,1.4,Bearing lid + Motor block
-M3,8,47.0,11.0,33.0,-1 0 0,1.4,Bearing lid + Motor block
+M3,8,47.0,0.0,12.0,-1 0 0,0,Bearing lid + Motor block
+M3,8,47.0,-11.0,33.0,-1 0 0,0,Bearing lid + Motor block
+M3,8,47.0,11.0,33.0,-1 0 0,0,Bearing lid + Motor block
 M5,20,340.0,-22.0,0.0,0 0 1,5,Base + End block
 M5,20,340.0,22.0,0.0,0 0 1,5,Base + End block

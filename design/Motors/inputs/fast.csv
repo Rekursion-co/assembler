@@ -11,7 +11,7 @@ resin_W_mK,0.6,W/mK,"winding cast in filled epoxy, usual data sheet value 0.6 to
 slot_liner_mm,0.25,mm,epoxy powder on the slot walls
 liner_W_mK,0.25,W/mK,"epoxy powder, usual value"
 fan_body_K_W,0.8,K/W,"motor on a plate of 8 mm aluminium that the air of the fan sweeps: 0.06 m2 at 50 W/m2K, and 0.4 K/W for the joints. Assumption"
-water_K_W,0.15,K/W,"stack to water through the sleeve, 1 litre a minute in a groove of 8 x 2.5 mm. Assumption"
+water_K_W,0.15,K/W,"stack to water through the sleeve, 1 litre a minute in a groove of 8 x 2.5 mm with 5.5 turns. Assumption. With twice as much the winding would stay below 115 °C, 130 are allowed"
 water_C,50,°C,water behind the radiator at 40 °C in the room
 room_C,40,°C,hot day
 drive_A,70,A,"ODrive Pro with a cooled plate, docs.odriverobotics.com seen 26 December 2026"

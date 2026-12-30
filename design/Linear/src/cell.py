@@ -41,7 +41,10 @@ def way(c, base, name, s, x0, x1):
         x = x0 + 8 + (x1 - x0 - 16) * k / (n - 1)
         if min(abs(x - h) for h in range(85, int(LONG) + 35, 100)) < 9:
             x += 11  # beside the screw that holds the unit
-        c.screw('M3', 12, (x, s * 27.6, 0), (0, 0, 1), [base, w], sink=3.4)
+        c.screw('M3', 12, (x, s * 27.5, 0), (0, 0, 1), [base, w], sink=3.4)
+        c.names[base]['cut'].append(
+            box(x - 3.25, x + 3.25, *sorted((s * 27.5, s * 32)), -1, 3.4)
+        )  # the pocket is a slot from the side
     return w
 
 
@@ -60,16 +63,16 @@ def wheel(c, car, x, s, turned):
     w = c.add('Wheel', g, r, 'turn', HARD, note='turned and ground on the lathe cell from bar 20 mm')
     for z in (ZW - 3.9, ZW + 1.3):
         b = c.buy('Wheel bearing', g, rod('z', x, y, 5, z, z + 3, 3), 'bearing MR106')
-        c.hold(b, m, 'pushed on')
-        c.hold(w, b, 'pressed on')
+        c.hold(b, m, 'pushed on with retaining compound')  # nothing else keeps it from sliding up the stud
+        c.hold(w, b, 'pressed on with retaining compound')
     t = c.add('Spacer', g, rod('z', x, y, 4, ZW - 0.9, ZW + 1.3, 3), 'turn', HARD, note='between the inner rings')
     c.hold(t, m, 'pushed on')
     if turned:
         n = c.add('Stud nut', g, rod('z', x, y, 5.5, 38, 41, 3.5), 'turn', HARD)
-        c.hold(n, m, 'thread')
+        c.hold(n, m, 'thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength')
         c.hold(m, car, 'clamped by its nut')
     else:
-        c.hold(m, car, 'thread M5, 12 mm deep')
+        c.hold(m, car, 'thread M5, 12 mm deep, 3 Nm and thread lock of medium strength')
 
 
 def build(nominal=LONG):
@@ -93,7 +96,7 @@ def build(nominal=LONG):
     for x in (8, 37):
         for y in (-23, 23):
             c.screw('M5', 20, (x, y, 0), (0, 0, 1), [base, b], sink=5)
-    sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 3), rod('x', 0, ZS, 4, x1 + 3, x1 + 16)],
+    sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 6), rod('x', 0, ZS, 4, x1 + 6, x1 + 16)],
                'grind', HARD, note='hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell')  # fmt: skip
     for x in (34, 39):
         p = c.buy('Screw bearing', g, rod('x', 0, ZS, 8, x, x + 5, 4), 'bearing 688')
@@ -106,18 +109,28 @@ def build(nominal=LONG):
         'Shim', g, rod('x', 0, ZS, 8, 44, 45, 6.6), 'turn', AL, note='ground until the bearings run without play'
     )
     c.hold(shim, lid, 'pressed on the outer ring by the lid')
-    for y in (-11, 11):
-        for z in (ZS - 10, ZS + 10):
-            c.screw('M3', 8, (47, y, z), (-1, 0, 0), [lid, b], sink=1.4)
+    for y, z in (
+        (0, ZS - 11),
+        (-11, ZS + 10),
+        (11, ZS + 10),
+    ):  # the lower head stands between two wheels, the upper ones enter the carriage
+        c.screw('M3', 8, (47, y, z), (-1, 0, 0), [lid, b], sink=0)
     e = c.add('End block', g, box(x1, x1 + 18, -30, 30, 8, 44.5), 'mill', AL,
               cut=[rod('x', 0, ZS, 8, x1 + 5, x1 + 19), rod('x', 0, ZS, 5.6, x1 - 1, x1 + 6)])  # fmt: skip
     for y in (-22, 22):
         c.screw('M5', 20, (x1 + 9, y, 0), (0, 0, 1), [base, e], sink=5)
     p = c.buy('End bearing', g, rod('x', 0, ZS, 8, x1 + 6, x1 + 11, 4), 'bearing 688')
     c.hold(p, e, 'pressed in')
+    c.hold(sc, p, 'between shoulder and ring')
+    q = c.buy('End ring', g, rod('x', 0, ZS, 6, x1 + 11, x1 + 11.8, 4), 'retaining ring 8')
+    c.hold(q, sc, 'snapped into its groove')
     # carriage
     g, m = 'carriage', FIRST + CAR / 2
-    cut = [rod('x', 0, ZS, 5.7, m - 36, m + 36), rod('x', 0, ZS, 8, m - 14.5, m + 14.5)]
+    # Bored from the end at the motor, because nothing reaches a chamber that is closed at both ends
+    cut = [rod('x', 0, ZS, 5.7, m - 36, m + 36), rod('x', 0, ZS, 8, m - 36, m + 14.5)]
+    cut += [
+        rod('x', d, ZS + 10, 3.5, m - 36, m - 32.5) for d in (-11, 11)
+    ]  # for the heads of the bearing lid at the start of the travel
     cut += [rod('z', m + a, d, 2.1, 34, 45) for a in (-15, 15) for d in (-15, 15)]
     for a in (-XW, XW):
         cut += [rod('z', m + a, -YW, 2.5, 18, 32), rod('z', m + a, YW, 3.5, 18, 45), rod('z', m + a, YW, 6.5, 38, 45)]

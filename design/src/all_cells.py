@@ -7,6 +7,7 @@ cells and two long mills stand in for all three, as in design/LongMill/src/savin
 
 import concurrent.futures as cf
 import csv
+import os
 import pathlib
 import sys
 
@@ -42,7 +43,9 @@ def init():
     ):
         rows = list(schedule.rd(H / path))
         total = lambda k: sum(float(r[k]) * int(r['pieces']) for r in rows)  # noqa: B023, E731
-        schedule.HAND[place] = total('people_s') / total('cell_s')
+        more = list(schedule.rd(H / 'Mill/data/changes.csv')) if place == 'CELL' else []  # people change its cutters
+        minutes = lambda k: 60 * sum(float(r[k]) for r in more)  # noqa: B023, E731
+        schedule.HAND[place] = (total('people_s') + minutes('person_min')) / (total('cell_s') + minutes('cell_min'))
 
 
 def one(a):
@@ -54,7 +57,7 @@ def one(a):
 
 def main():
     todo = [(n, c, s) for n in CASES for c in CREWS for s in range(RUNS)]
-    with cf.ProcessPoolExecutor(8, initializer=init) as ex:
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 8)), initializer=init) as ex:
         got = dict(zip(todo, ex.map(one, todo, chunksize=5)))
     rows = []
     for n in CASES:

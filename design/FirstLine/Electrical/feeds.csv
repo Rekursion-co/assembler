@@ -1,0 +1,86 @@
+feed,starts_at,goes_to,carries,volts,load_A,protection_A,protection,cable_mm2,length_m,drop_pct
+A-Datum-press logic,P-L1,rail A-Datum-press,electronics,24,0.64,1.0,blade fuse,0.75,6.4,0.89
+A-Datum-press switched,P-S2,rail A-Datum-press,loads that a stop switches off,24,0.78,1.0,blade fuse,0.75,6.4,1.08
+A-Lead-comb logic,P-L2,rail A-Lead-comb,electronics,24,1.06,2.0,blade fuse,0.75,5.1,1.17
+A-Lead-comb switched,P-S2,rail A-Lead-comb,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.1,0.0
+A-Service-holder logic,P-L3,rail A-Service-holder,electronics,24,0.3,1.0,blade fuse,0.75,3.3,0.21
+A-Service-holder switched,P-S3,rail A-Service-holder,loads that a stop switches off,24,0.14,1.0,blade fuse,0.75,3.3,0.1
+C-Board-production logic,P-L1,rail C-Board-production,electronics,24,0.1,1.0,blade fuse,0.75,7.8,0.17
+C-Board-production switched,P-S3,rail C-Board-production,loads that a stop switches off,24,0.4,1.0,blade fuse,0.75,7.8,0.68
+C-Passive-scanner logic,P-L1,rail C-Passive-scanner,electronics,24,0.56,1.0,blade fuse,0.75,7.1,0.86
+C-Passive-scanner switched,P-S3,rail C-Passive-scanner,loads that a stop switches off,24,0.56,1.0,blade fuse,0.75,7.1,0.86
+E-Drive logic,P-L1,rail E-Drive,electronics,24,0.12,1.0,blade fuse,0.75,5.5,0.14
+E-Drive switched,P-S2,rail E-Drive,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.5,0.0
+E-Harness logic,P-L3,rail E-Harness,electronics,24,2.31,3.0,blade fuse,0.75,6.9,3.45
+E-Harness switched,P-S2,rail E-Harness,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,6.9,0.0
+H-Assembly-jig logic,P-L1,rail H-Assembly-jig,electronics,24,0.55,1.0,blade fuse,0.75,5.3,0.63
+H-Assembly-jig switched,P-S2,rail H-Assembly-jig,loads that a stop switches off,24,1.42,2.0,blade fuse,0.75,5.3,1.63
+H-Finger-jig logic,P-L1,rail H-Finger-jig,electronics,24,0.26,1.0,blade fuse,0.75,4.7,0.26
+H-Finger-jig switched,P-S4,rail H-Finger-jig,loads that a stop switches off,24,0.42,1.0,blade fuse,0.75,4.7,0.43
+H-Form-press logic,P-L3,rail H-Form-press,electronics,24,3.19,4.0,blade fuse,0.75,3.9,2.7
+H-Form-press switched,P-S1,rail H-Form-press,loads that a stop switches off,24,0.14,1.0,blade fuse,0.75,3.9,0.12
+H-Polymer logic,P-L2,rail H-Polymer,electronics,24,0.84,2.0,blade fuse,0.75,5.8,1.06
+H-Polymer switched,P-S2,rail H-Polymer,loads that a stop switches off,24,3.36,5.0,blade fuse,1.0,5.8,3.17
+H-Stock-saw logic,P-L3,rail H-Stock-saw,electronics,24,0.39,1.0,blade fuse,0.75,6.9,0.58
+H-Stock-saw switched,P-S3,rail H-Stock-saw,loads that a stop switches off,24,0.64,1.0,blade fuse,0.75,6.9,0.96
+L-Dispatch-station logic,P-L2,rail L-Dispatch-station,electronics,24,1.08,2.0,blade fuse,0.75,3.4,0.8
+L-Dispatch-station switched,P-S2,rail L-Dispatch-station,loads that a stop switches off,24,0.4,1.0,blade fuse,0.75,3.4,0.29
+L-Issue-rack logic,P-L2,rail L-Issue-rack,electronics,24,2.42,4.0,blade fuse,0.75,5.4,2.83
+L-Issue-rack switched,P-S2,rail L-Issue-rack,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.4,0.0
+L-Lot-gate logic,P-L3,rail L-Lot-gate,electronics,24,1.34,2.0,blade fuse,0.75,6.2,1.8
+L-Lot-gate switched,P-S1,rail L-Lot-gate,loads that a stop switches off,24,0.4,1.0,blade fuse,0.75,6.2,0.54
+N01 logic,P-L2,rail N01,electronics,24,0.17,1.0,blade fuse,0.75,5.8,0.21
+N01 switched,P-S3,rail N01,loads that a stop switches off,24,1.3,2.0,blade fuse,0.75,5.8,1.63
+N02-A logic,P-L2,rail N02-A,electronics,24,2.03,3.0,blade fuse,0.75,7.4,3.25
+N02-A switched,P-S1,rail N02-A,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.4,3.08
+N02-B logic,P-L2,rail N02-B,electronics,24,2.03,3.0,blade fuse,0.75,7.6,3.34
+N02-B switched,P-S2,rail N02-B,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.6,3.16
+N02-C logic,P-L1,rail N02-C,electronics,24,2.03,3.0,blade fuse,0.75,7.9,3.47
+N02-C switched,P-S3,rail N02-C,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.9,3.29
+N03 logic,P-L1,rail N03,electronics,24,3.04,4.0,blade fuse,0.75,4.5,2.96
+N03 switched,P-S2,rail N03,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,4.5,0.0
+N04 logic,P-L3,rail N04,electronics,24,0.37,1.0,blade fuse,0.75,8.2,0.66
+N04 switched,P-S1,rail N04,loads that a stop switches off,24,0.78,1.0,blade fuse,0.75,8.2,1.39
+N07 logic,P-L3,rail N07,electronics,24,0.72,1.0,blade fuse,0.75,6.1,0.95
+N07 switched,P-S4,rail N07,loads that a stop switches off,24,0.69,1.0,blade fuse,0.75,6.1,0.91
+N08 logic,P-L1,rail N08,electronics,24,1.87,3.0,blade fuse,0.75,9.4,3.81
+N08 switched,P-S3,rail N08,loads that a stop switches off,24,1.64,3.0,blade fuse,0.75,9.4,3.34
+N09 logic,P-L1,rail N09,electronics,24,0.34,1.0,blade fuse,0.75,7.2,0.53
+N09 switched,P-S3,rail N09,loads that a stop switches off,24,0.8,1.0,blade fuse,0.75,7.2,1.25
+N10 logic,P-L2,rail N10,electronics,24,0.38,1.0,blade fuse,0.75,2.6,0.21
+N10 switched,P-S1,rail N10,loads that a stop switches off,24,1.42,2.0,blade fuse,0.75,2.6,0.8
+N11 logic,P-L2,rail N11,electronics,24,1.81,3.0,blade fuse,0.75,6.3,2.47
+N11 switched,P-S2,rail N11,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,6.3,0.0
+N12 logic,P-L2,rail N12,electronics,24,0.1,1.0,blade fuse,0.75,5.1,0.11
+N12 switched,P-S2,rail N12,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.1,0.0
+N13 logic,P-L2,rail N13,electronics,24,1.91,3.0,blade fuse,0.75,7.0,2.9
+N13 switched,P-S4,rail N13,loads that a stop switches off,24,0.14,1.0,blade fuse,0.75,7.0,0.21
+N14 logic,P-L2,rail N14,electronics,24,3.06,4.0,blade fuse,0.75,4.4,2.92
+N14 switched,P-S2,rail N14,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,4.4,0.0
+N16 logic,P-L3,rail N16,electronics,24,1.87,3.0,blade fuse,0.75,9.5,3.85
+N16 switched,P-S1,rail N16,loads that a stop switches off,24,0.96,2.0,blade fuse,0.75,9.5,1.98
+N17 logic,P-L2,rail N17,electronics,24,3.33,5.0,blade fuse,0.75,3.0,2.16
+N17 switched,P-S4,rail N17,loads that a stop switches off,24,2.28,3.0,blade fuse,0.75,3.0,1.48
+N18 logic,P-L2,rail N18,electronics,24,0.16,1.0,blade fuse,0.75,8.6,0.3
+N18 switched,P-S2,rail N18,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,8.6,0.0
+N19 logic,P-L3,rail N19,electronics,24,0.56,1.0,blade fuse,0.75,8.3,1.01
+N19 switched,P-S2,rail N19,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,8.3,0.0
+S-Reference-witness logic,P-L2,rail S-Reference-witness,electronics,24,0.56,1.0,blade fuse,0.75,3.5,0.42
+S-Reference-witness switched,P-S2,rail S-Reference-witness,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,3.5,0.0
+S-Utility-witness logic,P-L1,rail S-Utility-witness,electronics,24,2.11,3.0,blade fuse,0.75,4.9,2.24
+S-Utility-witness switched,P-S2,rail S-Utility-witness,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,4.9,0.0
+D1 brakes 1,P-S1,relay board 1 in D1,14 brakes,24,3.5,5.0,blade fuse,1.0,5.0,2.84
+D1 brakes 2,P-S2,relay board 2 in D1,"11 brakes, and 5 brakes and 28 home switches of our own drives",24,4.28,5.0,blade fuse,1.0,5.0,3.48
+D1 brakes 3,P-S3,relay board 3 in D1,9 brakes,24,2.25,4.0,blade fuse,0.75,5.0,2.44
+D2 brakes 1,P-S3,relay board 1 in D2,7 brakes,24,1.75,5.0,blade fuse,1.0,5.0,1.42
+D2 brakes 2,P-S4,relay board 2 in D2,"4 brakes, and 8 brakes and 19 home switches of our own drives",24,3.19,5.0,blade fuse,1.0,5.0,2.59
+D2 brakes 3,P-S1,relay board 3 in D2,9 brakes,24,2.25,5.0,blade fuse,1.0,5.0,1.83
+Battery unit,P-L1,power cabinet,the four feeds below and 1 A to charge,24,5.75,7.5,blade fuse,2.5,1.0,0.37
+Safety circuit,battery unit,power cabinet,"safety controller, its contactors and relays, one door lock of 12 W and the horns",24,1.6,2.0,blade fuse,0.75,1.0,0.35
+Door locks and lamps,battery unit,power cabinet,"three lamp towers, smoke alarms, input module, receivers in the three door locks",24,1.15,2.0,blade fuse,0.75,1.0,0.25
+Computers and network,battery unit,power cabinet,"two computers, network switch, RS485 ports, input module",24,1.9,3.0,blade fuse,0.75,1.0,0.41
+Cabinet fans,battery unit,power cabinet,six fans,24,1.5,2.0,blade fuse,0.75,1.0,0.33
+N09 Oven heater,P-H1,rail N09,heater,48,15.62,16.0,"breaker, DC",2.5,7.2,3.66
+H-Polymer Heated chuck strips,P-H1,rail H-Polymer,heater,48,3.06,6.0,"breaker, DC",2.5,5.8,0.58
+D1 own drives,P-L3,own drives in D1,electronics of 8 step drives D4,24,1.2,2,blade fuse,0.75,5,1.3
+D2 own drives,P-L3,own drives in D2,electronics of 9 step drives D4,24,1.35,2,blade fuse,0.75,5,1.46

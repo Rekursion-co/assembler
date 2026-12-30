@@ -1,0 +1,267 @@
+"""What people and cells of the first line make: which parts, from which piece of the cut list, with which drawing. Called by firstline.py.
+
+The lists of the study describe 56 machines. Nobody may make a part for a machine that waits, so every name in them is traced to its place.
+"""
+
+import collections as C
+import functools
+import re
+
+from first_places import GROUP, STATIONS, f, owner, say, table, there
+
+SHARED = {  # drawings of parts that do not stand on the sheets of their machine
+    'bracket ': 'Stages/brackets.pdf',
+    'holder ': 'Holders/holders.pdf',
+    'units_': 'Units/units.pdf',
+    'feeds_': 'Units/feeds.pdf',
+    'own_': 'Slides/drawings.pdf',
+    'Frame ': 'Frame/drawings.pdf',
+}
+
+
+@functools.lru_cache(maxsize=None)
+def heads():
+    """The heads of our own sensors in the first line: number -> its row, with the holder it replaces and its sheet."""
+    ours = {(r['place'], r['item']) for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}
+    out = {}
+    for k in ('G1', 'T1'):
+        for r in table(f'../electronics/{k}/holders/holders.csv'):
+            item = 'Beam sender and receiver' if r['machine'] == 'N02' else r['item']
+            if (r['machine'], item) in ours:
+                out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/holders.pdf'}
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def known():
+    """name in the cut list -> (place, pieces in the whole line, drawing)"""
+    K = {}
+    for r in table('Stages/adapters.csv'):
+        K[f"bracket {r['no']}"] = r['machine'], 1, SHARED['bracket ']
+    for r in table('Holders/holders.csv'):
+        K[f"holder {r['no']}"] = r['machine'], int(r['quantity']), SHARED['holder ']
+    for no, r in heads().items():
+        K[f'head {no}'] = r['machine'], int(r['quantity']), r['file']
+    for p, d in (('Slides/slides.csv', 'Slides/drawings.pdf'), ('Slides/own.csv', 'Slides/drawings.pdf'), ('Units/units.csv', 'Units/units.pdf'), ('Units/feeds.csv', 'Units/feeds.pdf')):  # fmt: skip
+        for r in table(p):
+            K[r['name']] = r['machine'], int(float(r.get('number') or 1)), d
+    for r in table('Stages/stageparts.csv'):
+        K[r['name']] = r['axis'].split('/')[0], 1, 'Stages/drives.pdf'
+    for r in table('Programs/index.csv'):  # a drill jig goes to the place whose part it guides the drill for
+        if m := re.match(r'drill jig for (\S+) (\S+)', r['name']):
+            K[f"Jigs {r['part']}"] = 'frame' if m[1] == 'Frame' else m[1], 1, 'Programs/by_hand.csv'
+    return K
+
+
+@functools.lru_cache(maxsize=None)
+def light():
+    return {r['no'] for r in table('Frame/light.csv')}
+
+
+def trace(name):
+    """(place, pieces in the whole line, drawing) of one name of the cut list."""
+    if name in known():
+        return known()[name]
+    m = re.fullmatch(r'(\S+) \w+(/\w+)?', name)
+    if not m:
+        raise KeyError(f'{name}: nobody knows this part')
+    if m[1] == 'Frame':
+        return 'frame', 1, 'Frame/light_drawings.pdf' if name[6:] in light() else SHARED['Frame ']
+    return (
+        m[1],
+        STATIONS if m[1] == 'N02' else 1,
+        f'Machines/{m[1]}/drawings.pdf' if not m[2] else 'Parts/weldments.pdf',
+    )
+
+
+def share(P, place, n):
+    """Pieces that the places need which work."""
+    if place == 'frame':
+        return n
+    if place == 'N02':
+        return n * P.stations() // STATIONS
+    return 0 if place in P.wait or place == 'Winding' else n
+
+
+def cut_list(P):
+    """The cut list of the study without the pieces of places that wait. The numbers stay as they are."""
+    out, gone = [], []
+    for r in table('Parts/cut_list.csv'):
+        N = [(n, *trace(n)) for n in r['for'].split('; ')]
+        if sum(n[2] for n in N) != int(r['pieces']):
+            raise ValueError(f"{r['no']}: the names do not give the {r['pieces']} pieces")
+        keep = [(n, share(P, pl, k)) for n, pl, k, _ in N]
+        n = sum(k for _, k in keep)
+        gone += [(r['no'], a, pl, k - b) for (a, pl, k, _), (_, b) in zip(N, keep) if k > b]
+        if n:
+            out.append({**r, 'pieces': n, 'kg': round(f(r['kg']) * n / int(r['pieces']), 3), 'for': '; '.join(a for a, k in keep if k)})  # fmt: skip
+    return out, gone
+
+
+def key(name):
+    """The other lists write the same part in three ways."""
+    return re.sub(r'^(bracket|holder|head) ', '', name).split('/')[0].replace(' ', '_')
+
+
+def number(r):
+    """The programs themselves are held back, finding F04. A list may only name their numbers."""
+    return r['program'].split('/')[-1].split('.')[0]
+
+
+@functools.lru_cache(maxsize=None)
+def routes():
+    """part -> what else has to be done to it: programs, turning, welding, anodising, measuring."""
+    R = C.defaultdict(lambda: C.defaultdict(list))
+    for r in table('Programs/index.csv'):
+        if r['program']:  # a side without a program is worked by hand
+            R[f"{r['machine']}_{r['part']}"]['programs'].append(number(r))
+    for r in table('Parts/lathe.csv'):
+        R[r['part']]['turned'] = ['yes']
+    for r in table('Parts/weld_route.csv'):
+        R[f"{r['machine']}_{r['part']}"]['welded'] = ['yes']
+    for r in table('Parts/anodise.csv'):
+        R[f"{r['machine']}_{r['no']}"]['anodised'] = ['yes']
+    for r in table('Programs/by_hand.csv'):
+        R[f"{r['machine']}_{r['part']}"]['holes_by_hand'].append('1')
+    for r in table('Parts/inspection.csv'):
+        R[key(r['part'])]['measured'].append(r['no'])
+    return R
+
+
+def others():
+    """Parts that are made but are on no saw: printed, cast, or from stock that is bought in its shape. (name, material)"""
+    for m in sorted({r['module'] for r in table('data/machines.csv')}):
+        for r in table(f'Machines/{m}/parts.csv'):
+            if r['make'] == 'MAKE':
+                yield f"{m} {r['no']}", r['grade']
+    for r in table('Frame/parts.csv'):
+        if r['make'] == 'MAKE':
+            yield f"Frame {r['no']}", r['grade']
+    old = {r['instead_of'] for r in heads().values()}
+    for r in table('Holders/holders.csv'):
+        if r['no'] not in old:
+            yield f"holder {r['no']}", r['material']
+    for no, r in heads().items():
+        yield f'head {no}', r['material']
+    for r in table('Stages/stageparts.csv'):
+        yield r['name'], r['note'].split(',')[0]
+    for p in ('Slides/slides.csv', 'Slides/own.csv', 'Units/units.csv', 'Units/feeds.csv'):
+        for r in table(p):
+            yield r['name'], r['material']
+
+
+def parts(P, cut):
+    """Every part with its place, its piece of the cut list and its way through the workshop."""
+    G = C.OrderedDict()
+
+    def put(n, no, material):
+        place, k, d = trace(n)
+        k = share(P, place, k)
+        if k:
+            g = G.setdefault(key(n), dict(part=key(n), place=place, pieces=k, material=material, cut=C.Counter(), drawing=d))  # fmt: skip
+            if no:
+                g['cut'][no] += 1
+
+    for r in cut:
+        for n in r['for'].split('; '):
+            put(n, r['no'], r['material'])
+    for n, material in others():
+        if key(n) not in G:
+            put(n, '', material)
+    out = []
+    for k, g in G.items():
+        q = routes().get(k, {})
+        g['cut'] = ' '.join(
+            no if n == 1 else f'{no}*{n}' for no, n in g['cut'].items()
+        )  # a welded part has several pieces
+        flag = {c: ''.join(q.get(c, [])) for c in ('turned', 'welded', 'anodised')}
+        out.append(dict(**g, programs=' '.join(q.get('programs', [])), **flag, holes_by_hand=len(q.get('holes_by_hand', [])) or '', measured=' '.join(q.get('measured', []))))  # fmt: skip
+    return sorted(out, key=lambda r: (r['place'] != 'frame', r['place'], r['part']))
+
+
+def machines(P, made):
+    """The papers of every place that works: drawings, circuit, sequence."""
+    M = {r['module']: r for r in table('data/machines.csv')}
+    pr, n = C.Counter(), C.Counter()
+    for r in made:
+        pr[r['place']] += len(r['programs'].split())
+        n[r['place']] += r['pieces']
+    out = []
+    name = lambda f_: f_ if there(f_) else ''
+    for m in ['frame'] + [m for m in M if m in P.work]:
+        if m == 'frame':
+            S = table('Frame/sequence.csv')
+            out.append(dict(place='frame', what='frame, floor, crane and guard', count=1, drawings=name('Frame/drawings.pdf'), light_parts=name('Frame/light_drawings.pdf'), circuit='', parts=name('Frame/parts.csv'), screws=name('Frame/screws.csv'), sequence=name('Frame/sequence.csv'), steps=len(S), assembly_h='', pieces_made=n['frame'], programs=pr['frame'] or sum(r['machine'] == 'Frame' for r in table('Programs/index.csv'))))  # fmt: skip
+            continue
+        d, k = f'Machines/{m}/', P.stations() if m == 'N02' else 1
+        wires = [name(d + 'schematic.pdf')] if m != 'N02' else [name(d + f'schematic_{x}.pdf') for x in ('A', 'B', 'C', 'D')[: P.stations() // GROUP]]  # fmt: skip
+        out.append(dict(place=m, what=P.name.get(m, m), count=k, drawings=name(d + 'drawings.pdf'), light_parts='', circuit=' '.join(wires), parts=name(d + 'parts.csv'), screws=name(d + 'screws.csv'), sequence=name(d + 'sequence.csv'), steps=int(M[m]['steps']), assembly_h=f"{f(M[m]['assembly_h']) * k:g}", pieces_made=n[m], programs=pr[m]))  # fmt: skip
+    return out
+
+
+def own_units(B):
+    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/README.md' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
+
+
+def own_motors(B):
+    D = {r['motor']: r for r in table('Motors/data/motors.csv')}
+    out = []
+    for mk, n in B.motors.items():
+        out.append(dict(motor=mk, pieces=say(n), kind=D.get(mk.replace('A15', 'M15'), {}).get('kind', '')))
+    return sorted(out, key=lambda r: r['motor'])
+
+
+WIRE = 'Mill/data/shop.csv'  # Mill/src/shop.py: the outlined parts that no cutter of ours finishes
+LEFT = (
+    'Mill/data/elsewhere.csv'  # there too: every part that the mill cell leaves, who makes it and how long that takes
+)
+
+
+METAL = re.compile(r'EN AW|S\d|C\d|X\d|\d+Cr')
+
+
+def bare(name):
+    """Brackets and holders carry only their number in parts.csv: J031_C-Board-production_Brake_lift_stage-1 is J031."""
+    return re.sub(r'^([JH]\d{3})_.*', r'\1', name)
+
+
+def wire_shop(P, made):
+    """What leaves the workshop for a shop with a wire."""
+    M, out = {r['part']: r for r in made}, []
+    for r in table(WIRE):
+        m = M.get(bare(r['part']))
+        if m:
+            # a wire cuts with sparks, so the part has to carry current
+            plastic = 'wire' in r['what_for_the_shop'] and not METAL.match(m['material'])
+            who = 'mill cell and hand' if plastic else 'shop with a wire'
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['block_mm'], made_by=who, what='plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time' if plastic else r['what_for_the_shop'], drawing=m['drawing']))  # fmt: skip
+    return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
+
+
+def used_mill(P, made):
+    """What the used mills make, because the mill cell cannot hold it or does not reach it. A person clamps it there, and its hours are in the plan of the line."""
+    M, out = {r['part']: r for r in made}, []
+    for r in table(LEFT):
+        m = M.get(bare(r['part']))
+        if m and r['who'] != 'a shop with a wire':
+            many = int(m['pieces']) / int(r['pieces'])
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['blank'].replace(' ', ''), programs=r['source'], made_by=r['who'], held=r['held'], why=r['why'], clampings=round(int(r['clampings']) * many), mill_h=f"{f(r['mill_h']) * many:.2f}", people_h=f"{f(r['people_h']) * many:.2f}", drawing=m['drawing']))  # fmt: skip
+    return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
+
+
+def jigs(P):
+    """Drill jigs of the study, for the places that work."""
+    out = []
+    for r in table('Programs/index.csv'):
+        if r['machine'] != 'Jigs':
+            continue
+        m = re.match(r'drill jig for (\S+) (\S+)', r['name'])
+        if m and not (m[1] in P.wait):
+            out.append(dict(jig=r['part'], for_place=m[1], for_part=m[2], block=r['block'], program=number(r)))  # fmt: skip
+    return out
+
+
+def design(P, B):
+    cut, gone = cut_list(P)
+    made = parts(P, cut)
+    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made))  # fmt: skip

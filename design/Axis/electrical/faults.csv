@@ -1,0 +1,202 @@
+fault,dangerous,other_effect,noticed
+"K71 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K71 does not pull in,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"K72 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K72 does not pull in,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"K73 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K73 does not pull in,no,the hatch stays locked,when this part is used next
+"K74 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K74 does not pull in,no,the hatch stays locked,when this part is used next
+"K75 does not drop out, all contacts",no,,only by the yearly test of every contact
+K75 does not pull in,no,,only by the yearly test of every contact
+output A11:10 stays at 24 V,no,the hatch stays locked,when this part is used next
+output A11:5 stays at 24 V,no,the hatch stays locked,when this part is used next
+output A11:6 stays at 24 V,no,the hatch stays locked,when this part is used next
+output A11:8 stays at 24 V,no,,only by the yearly test of every contact
+output A11:9 stays at 24 V,no,the hatch stays locked,when this part is used next
+Lift Stop button contact 11-12 always closed,no,,when this part is used next
+Lift Stop button contact 11-12 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button contact 21-22 always closed,no,,when this part is used next
+Lift Stop button contact 21-22 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button contact 11-12 always closed,no,,when this part is used next
+Axis Stop button contact 11-12 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button contact 21-22 always closed,no,,when this part is used next
+Axis Stop button contact 21-22 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock contact door 1-door 2 always closed,no,,when this part is used next
+Hatch lock contact door 1-door 2 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
+Hatch lock contact bolt 1-bolt 2 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Open button contact 11-12 always closed,no,the cell does not stop; the hatch stays locked,when this part is used next
+Open button contact 11-12 always open,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Open button contact 13-14 always closed,no,,only by the yearly test of every contact
+Open button contact 13-14 always open,no,the hatch stays locked,when this part is used next
+K71 contact 13-14 always closed,no,,only by the yearly test of every contact
+K71 contact 13-14 always open,no,,only by the yearly test of every contact
+K71 contact 21-22 always closed,no,,only by the yearly test of every contact
+K71 contact 21-22 always open,no,the hatch stays locked,when this part is used next
+K72 contact 13-14 always closed,no,,only by the yearly test of every contact
+K72 contact 13-14 always open,no,,only by the yearly test of every contact
+K72 contact 21-22 always closed,no,,only by the yearly test of every contact
+K72 contact 21-22 always open,no,the hatch stays locked,when this part is used next
+K73 contact 11-12 always closed,no,,only by the yearly test of every contact
+K73 contact 11-12 always open,no,the hatch stays locked,when this part is used next
+K73 contact 21-24 always closed,no,,only by the yearly test of every contact
+K73 contact 21-24 always open,no,the hatch stays locked,when this part is used next
+K74 contact 11-12 always closed,no,,only by the yearly test of every contact
+K74 contact 11-12 always open,no,the hatch stays locked,when this part is used next
+K74 contact 21-24 always closed,no,,only by the yearly test of every contact
+K74 contact 21-24 always open,no,the hatch stays locked,when this part is used next
+K75 contact 11-14 always closed,no,,only by the yearly test of every contact
+K75 contact 11-14 always open,no,,only by the yearly test of every contact
+Reset button contact 13-14 always closed,no,,when this part is used next
+Reset button contact 13-14 always open,no,,when this part is used next
+Axis lift door lock contact door 1-door 2 always closed,no,,only by the yearly test of every contact
+Axis lift door lock contact door 1-door 2 always open,no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock contact bolt 1-bolt 2 always closed,no,,only by the yearly test of every contact
+Axis lift door lock contact bolt 1-bolt 2 always open,no,Shutter switch alone stops the cell,when this part is used next
+Shutter switch contact 11-12 always closed,no,,only by the yearly test of every contact
+Shutter switch contact 11-12 always open,no,Axis lift door lock alone stops the cell,when this part is used next
+Shutter switch contact 21-22 always closed,no,,only by the yearly test of every contact
+Shutter switch contact 21-22 always open,no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 32 broken, X24A:+ to A10:1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+"wire 33 broken, A10:4 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+"wire 34 broken, X24A:+ to A11:1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+"wire 35 broken, A11:4 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+"wire 36 broken, A10:13 to XA:1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 37 broken, XA:1 to Lift Stop button:11",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 38 broken, Lift Stop button:12 to XA:2",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 39 broken, XA:2 to Axis Stop button:11",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 40 broken, Axis Stop button:12 to XA:3",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 41 broken, XA:3 to A10:17",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 42 broken, A10:14 to XA:4",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 43 broken, XA:4 to Lift Stop button:21",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 44 broken, Lift Stop button:22 to XA:5",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 45 broken, XA:5 to Axis Stop button:21",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 46 broken, Axis Stop button:22 to XA:6",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 47 broken, XA:6 to A10:18",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 282 broken, A11:13 to XA:23",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 283 broken, XA:23 to Hatch lock:door 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 284 broken, Hatch lock:door 2 to XA:24",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 285 broken, XA:24 to A11:17",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 286 broken, A11:14 to XA:25",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 287 broken, XA:25 to Hatch lock:bolt 1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 288 broken, Hatch lock:bolt 2 to XA:26",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 289 broken, XA:26 to A11:18",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 290 broken, X24B:+ to XA:27",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 291 broken, XA:27 to Open button:11",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 292 broken, Open button:12 to XA:28",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 293 broken, XA:28 to A11:20",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 294 broken, A11:5 to K71:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 295 broken, K71:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 296 broken, A11:6 to K72:A1",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 297 broken, K72:A2 to X0C:0",no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+"wire 298 broken, X24B:+ to K71:21",no,the hatch stays locked,when this part is used next
+"wire 299 broken, K71:22 to K72:21",no,the hatch stays locked,when this part is used next
+"wire 300 broken, K72:22 to A11:7",no,the hatch stays locked,when this part is used next
+"wire 301 broken, A11:9 to K73:A1",no,the hatch stays locked,when this part is used next
+"wire 302 broken, K73:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 303 broken, A11:10 to K74:A1",no,the hatch stays locked,when this part is used next
+"wire 304 broken, K74:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 305 broken, X24B:+ to K73:11",no,the hatch stays locked,when this part is used next
+"wire 306 broken, K73:12 to K74:11",no,the hatch stays locked,when this part is used next
+"wire 307 broken, K74:12 to A11:11",no,the hatch stays locked,when this part is used next
+"wire 308 broken, K72:22 to XA:29",no,the hatch stays locked,when this part is used next
+"wire 309 broken, XA:29 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 310 broken, Open button:14 to XA:30",no,the hatch stays locked,when this part is used next
+"wire 311 broken, XA:30 to K73:21",no,the hatch stays locked,when this part is used next
+"wire 312 broken, K73:24 to K74:21",no,the hatch stays locked,when this part is used next
+"wire 313 broken, K74:24 to XA:31",no,the hatch stays locked,when this part is used next
+"wire 314 broken, XA:31 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 315 broken, Hatch lock:E2 to XA:32",no,the hatch stays locked,when this part is used next
+"wire 316 broken, XA:32 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 317 broken, A11:8 to K75:A1",no,,only by the yearly test of every contact
+"wire 318 broken, K75:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 319 broken, K74:12 to XA:33",no,,when this part is used next
+"wire 320 broken, XA:33 to Reset button:13",no,,when this part is used next
+"wire 321 broken, Reset button:14 to XA:34",no,,when this part is used next
+"wire 322 broken, XA:34 to A11:19",no,,when this part is used next
+"wire 75 broken, A10:15 to XA:7",no,Shutter switch alone stops the cell,when this part is used next
+"wire 76 broken, XA:7 to Axis lift door lock:door 1",no,Shutter switch alone stops the cell,when this part is used next
+"wire 77 broken, Axis lift door lock:door 2 to XA:8",no,Shutter switch alone stops the cell,when this part is used next
+"wire 78 broken, XA:8 to A10:19",no,Shutter switch alone stops the cell,when this part is used next
+"wire 79 broken, A10:16 to XA:9",no,Shutter switch alone stops the cell,when this part is used next
+"wire 80 broken, XA:9 to Axis lift door lock:bolt 1",no,Shutter switch alone stops the cell,when this part is used next
+"wire 81 broken, Axis lift door lock:bolt 2 to XA:10",no,Shutter switch alone stops the cell,when this part is used next
+"wire 82 broken, XA:10 to A10:20",no,Shutter switch alone stops the cell,when this part is used next
+"wire 83 broken, A10:13 to XA:11",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 84 broken, XA:11 to Shutter switch:11",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 85 broken, Shutter switch:12 to XA:12",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 86 broken, XA:12 to A10:21",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 87 broken, A10:14 to XA:13",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 88 broken, XA:13 to Shutter switch:21",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 89 broken, Shutter switch:22 to XA:14",no,Axis lift door lock alone stops the cell,when this part is used next
+"wire 90 broken, XA:14 to A10:22",no,Axis lift door lock alone stops the cell,when this part is used next
+Lift Stop button:11 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:12 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:11 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:12 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:21 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:22 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:21 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:22 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 1 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 2 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:bolt 1 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:bolt 2 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Open button:11 touches X24B:+ (24 V),no,,only by the yearly test of every contact
+Open button:12 touches X24B:+ (24 V),no,the cell does not stop; the hatch stays locked,when this part is used next
+Open button:13 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+Open button:14 touches X24B:+ (24 V),no,the hatch stays locked,when this part is used next
+Hatch lock:E1 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Hatch lock:E2 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+Reset button:13 touches X24B:+ (24 V),no,the hatch stays locked,when this part is used next
+Reset button:14 touches X24B:+ (24 V),no,,when this part is used next
+Axis lift door lock:door 1 touches X24B:+ (24 V),no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:door 2 touches X24B:+ (24 V),no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:bolt 1 touches X24B:+ (24 V),no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:bolt 2 touches X24B:+ (24 V),no,Shutter switch alone stops the cell,when this part is used next
+Shutter switch:11 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:12 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:21 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:22 touches X24B:+ (24 V),no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis lift door lock:door 1 touches Axis lift door lock:door 2,no,,only by the yearly test of every contact
+Axis lift door lock:door 1 touches Axis lift door lock:bolt 1,no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:door 1 touches Axis lift door lock:bolt 2,no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:door 2 touches Axis lift door lock:bolt 1,no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:door 2 touches Axis lift door lock:bolt 2,no,Shutter switch alone stops the cell,when this part is used next
+Axis lift door lock:bolt 1 touches Axis lift door lock:bolt 2,no,,only by the yearly test of every contact
+Hatch lock:door 1 touches Hatch lock:door 2,no,,when this part is used next
+Hatch lock:door 1 touches Hatch lock:bolt 1,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 1 touches Hatch lock:bolt 2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 1 touches Hatch lock:E2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 2 touches Hatch lock:bolt 1,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 2 touches Hatch lock:bolt 2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:door 2 touches Hatch lock:E2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:bolt 1 touches Hatch lock:bolt 2,no,,when this part is used next
+Hatch lock:bolt 1 touches Hatch lock:E2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Hatch lock:bolt 2 touches Hatch lock:E2,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:11 touches Shutter switch:12,no,,only by the yearly test of every contact
+Shutter switch:11 touches Shutter switch:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:11 touches Shutter switch:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:12 touches Shutter switch:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:12 touches Shutter switch:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Shutter switch:21 touches Shutter switch:22,no,,only by the yearly test of every contact
+Open button:11 touches Open button:12,no,the cell does not stop; the hatch stays locked,when this part is used next
+Open button:11 touches Open button:13,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+Open button:11 touches Open button:14,no,the hatch stays locked,when this part is used next
+Open button:12 touches Open button:13,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell; the hatch stays locked,at the next start
+Open button:12 touches Open button:14,no,the hatch stays locked,when this part is used next
+Open button:13 touches Open button:14,no,,only by the yearly test of every contact
+Reset button:13 touches Reset button:14,no,,when this part is used next
+Axis Stop button:11 touches Axis Stop button:12,no,,when this part is used next
+Axis Stop button:11 touches Axis Stop button:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:11 touches Axis Stop button:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:12 touches Axis Stop button:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:12 touches Axis Stop button:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Axis Stop button:21 touches Axis Stop button:22,no,,when this part is used next
+Lift Stop button:11 touches Lift Stop button:12,no,,when this part is used next
+Lift Stop button:11 touches Lift Stop button:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:11 touches Lift Stop button:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:12 touches Lift Stop button:21,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:12 touches Lift Stop button:22,no,Axis lift door lock alone stops the cell; Shutter switch alone stops the cell,at the next start
+Lift Stop button:21 touches Lift Stop button:22,no,,when this part is used next

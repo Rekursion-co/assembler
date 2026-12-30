@@ -1,0 +1,374 @@
+no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,screw_row,use
+1,1,Axis lift foot,1,make,25,25,0,+z,11,10,yes,bore,,,,,
+2,1,Axis lift foot,1,make,25,275,0,+z,11,10,yes,bore,,,,,
+3,1,Axis lift foot,1,make,260,25,0,+z,11,10,yes,bore,,,,,
+4,1,Axis lift foot,1,make,260,275,0,+z,11,10,yes,bore,,,,,
+5,3,Axis lift head,3,make,107,21,7,-z,5.5,7,yes,clearance,,,,25,Axis lift head block
+6,3,Axis lift head,3,make,107,21,12,-z,10,5,no,counterbore,,,,25,Axis lift head block
+7,3,Axis lift head,3,make,107,59,7,-z,5.5,7,yes,clearance,,,,23,Axis lift head block
+8,3,Axis lift head,3,make,107,59,12,-z,10,5,no,counterbore,,,,23,Axis lift head block
+9,3,Axis lift head,3,make,124,40,0,+z,29,12,yes,bore,,,,,
+10,3,Axis lift head,3,make,143,21,7,-z,5.5,7,yes,clearance,,,,26,Axis lift head block
+11,3,Axis lift head,3,make,143,21,12,-z,10,5,no,counterbore,,,,26,Axis lift head block
+12,3,Axis lift head,3,make,143,59,7,-z,5.5,7,yes,clearance,,,,24,Axis lift head block
+13,3,Axis lift head,3,make,143,59,12,-z,10,5,no,counterbore,,,,24,Axis lift head block
+14,3,Axis lift head,3,make,162.5,15,0,+z,6.6,12,yes,clearance,,,,36,Axis lift head nut 2
+15,3,Axis lift head,3,make,162.5,65,0,+z,6.6,12,yes,clearance,,,,35,Axis lift head nut
+16,4,Axis lift motor bracket,4,make,20.43,8.43,8,-z,5.5,8,yes,clearance,,,,29,Axis lift motor
+17,4,Axis lift motor bracket,4,make,20.43,55.57,8,-z,5.5,8,yes,clearance,,,,27,Axis lift motor
+18,4,Axis lift motor bracket,4,make,44,32,0,+z,38.4,8,yes,bore,,,,,the collar of Axis lift motor goes in
+19,4,Axis lift motor bracket,4,make,67.57,8.43,8,-z,5.5,8,yes,clearance,,,,30,Axis lift motor
+20,4,Axis lift motor bracket,4,make,67.57,55.57,8,-z,5.5,8,yes,clearance,,,,28,Axis lift motor
+21,5,Axis lift home bracket,5,make,37,0,58,+y,8.4,3,no,bore,,,,,"free for Axis lift home, 0.4 play"
+22,7,Axis lift slide front,6,make,0,8,25,+x,10,5,no,counterbore,,,,7,Axis lift slide right
+23,7,Axis lift slide front,6,make,5,8,25,+x,5.5,5,yes,clearance,,,,7,Axis lift slide right
+24,7,Axis lift slide front,6,make,0,8,150,+x,10,5,no,counterbore,,,,8,Axis lift slide right
+25,7,Axis lift slide front,6,make,5,8,150,+x,5.5,5,yes,clearance,,,,8,Axis lift slide right
+26,7,Axis lift slide front,6,make,0,8,285,+x,10,5,no,counterbore,,,,9,Axis lift slide right
+27,7,Axis lift slide front,6,make,5,8,285,+x,5.5,5,yes,clearance,,,,9,Axis lift slide right
+28,7,Axis lift slide front,6,make,0,112,25,+x,10,5,no,counterbore,,,,1,Axis lift slide left
+29,7,Axis lift slide front,6,make,5,112,25,+x,5.5,5,yes,clearance,,,,1,Axis lift slide left
+30,7,Axis lift slide front,6,make,0,112,150,+x,10,5,no,counterbore,,,,2,Axis lift slide left
+31,7,Axis lift slide front,6,make,5,112,150,+x,5.5,5,yes,clearance,,,,2,Axis lift slide left
+32,7,Axis lift slide front,6,make,0,112,285,+x,10,5,no,counterbore,,,,3,Axis lift slide left
+33,7,Axis lift slide front,6,make,5,112,285,+x,5.5,5,yes,clearance,,,,3,Axis lift slide left
+34,8,Axis lift slide back,7,make,0,40,142,+x,10,5,no,counterbore,,,,33,Axis lift nut housing
+35,8,Axis lift slide back,7,make,5,40,142,+x,5.5,5,yes,clearance,,,,33,Axis lift nut housing
+36,8,Axis lift slide back,7,make,0,40,198,+x,10,5,no,counterbore,,,,34,Axis lift nut housing
+37,8,Axis lift slide back,7,make,5,40,198,+x,5.5,5,yes,clearance,,,,34,Axis lift nut housing
+38,8,Axis lift slide back,7,make,0,80,142,+x,10,5,no,counterbore,,,,31,Axis lift nut housing
+39,8,Axis lift slide back,7,make,5,80,142,+x,5.5,5,yes,clearance,,,,31,Axis lift nut housing
+40,8,Axis lift slide back,7,make,0,80,198,+x,10,5,no,counterbore,,,,32,Axis lift nut housing
+41,8,Axis lift slide back,7,make,5,80,198,+x,5.5,5,yes,clearance,,,,32,Axis lift nut housing
+42,8,Axis lift slide back,7,make,5,8,25,-x,5.5,5,yes,clearance,,,,10,Axis lift slide right
+43,8,Axis lift slide back,7,make,10,8,25,-x,10,5,no,counterbore,,,,10,Axis lift slide right
+44,8,Axis lift slide back,7,make,5,8,170,-x,5.5,5,yes,clearance,,,,11,Axis lift slide right
+45,8,Axis lift slide back,7,make,10,8,170,-x,10,5,no,counterbore,,,,11,Axis lift slide right
+46,8,Axis lift slide back,7,make,5,8,315,-x,5.5,5,yes,clearance,,,,12,Axis lift slide right
+47,8,Axis lift slide back,7,make,10,8,315,-x,10,5,no,counterbore,,,,12,Axis lift slide right
+48,8,Axis lift slide back,7,make,5,112,25,-x,5.5,5,yes,clearance,,,,4,Axis lift slide left
+49,8,Axis lift slide back,7,make,10,112,25,-x,10,5,no,counterbore,,,,4,Axis lift slide left
+50,8,Axis lift slide back,7,make,5,112,170,-x,5.5,5,yes,clearance,,,,5,Axis lift slide left
+51,8,Axis lift slide back,7,make,10,112,170,-x,10,5,no,counterbore,,,,5,Axis lift slide left
+52,8,Axis lift slide back,7,make,5,112,315,-x,5.5,5,yes,clearance,,,,6,Axis lift slide left
+53,8,Axis lift slide back,7,make,10,112,315,-x,10,5,no,counterbore,,,,6,Axis lift slide left
+54,9,Axis lift slide left,8,make,0,8,25,+x,4.2,22.6,no,thread,M5,21,,1,Axis lift slide front
+55,9,Axis lift slide left,8,make,0,8,150,+x,4.2,22.6,no,thread,M5,21,,2,Axis lift slide front
+56,9,Axis lift slide left,8,make,0,8,285,+x,4.2,22.6,no,thread,M5,21,,3,Axis lift slide front
+57,9,Axis lift slide left,8,make,88,8,25,-x,4.2,22.6,no,thread,M5,21,,4,Axis lift slide back
+58,9,Axis lift slide left,8,make,88,8,170,-x,4.2,22.6,no,thread,M5,21,,5,Axis lift slide back
+59,9,Axis lift slide left,8,make,88,8,315,-x,4.2,22.6,no,thread,M5,21,,6,Axis lift slide back
+60,12,Axis lift slide right,10,make,0,8,25,+x,4.2,22.6,no,thread,M5,21,,7,Axis lift slide front
+61,12,Axis lift slide right,10,make,0,8,150,+x,4.2,22.6,no,thread,M5,21,,8,Axis lift slide front
+62,12,Axis lift slide right,10,make,0,8,285,+x,4.2,22.6,no,thread,M5,21,,9,Axis lift slide front
+63,12,Axis lift slide right,10,make,88,8,25,-x,4.2,22.6,no,thread,M5,21,,10,Axis lift slide back
+64,12,Axis lift slide right,10,make,88,8,170,-x,4.2,22.6,no,thread,M5,21,,11,Axis lift slide back
+65,12,Axis lift slide right,10,make,88,8,315,-x,4.2,22.6,no,thread,M5,21,,12,Axis lift slide back
+66,12,Axis lift slide right,10,make,32,0,30,+y,2.5,8,no,thread,M3,7,,13,Axis lift home flag
+67,12,Axis lift slide right,10,make,56,0,30,+y,2.5,8,no,thread,M3,7,,14,Axis lift home flag
+68,15,Axis lift home flag,11,make,8,0,30,+y,3.4,2,yes,clearance,,,,13,Axis lift slide right
+69,15,Axis lift home flag,11,make,32,0,30,+y,3.4,2,yes,clearance,,,,14,Axis lift slide right
+70,21,Axis lift strip,14,make,10,44,6,-z,5.5,6,yes,clearance,,,,21,Axis lift shim 7 and Axis lift strip nut 7
+71,21,Axis lift strip,14,make,10,44,12,-z,10,6,no,counterbore,,,,21,Axis lift shim 7 and Axis lift strip nut 7
+72,21,Axis lift strip,14,make,10,245.33,6,-z,5.5,6,yes,clearance,,,,19,Axis lift shim 5 and Axis lift strip nut 5
+73,21,Axis lift strip,14,make,10,245.33,12,-z,10,6,no,counterbore,,,,19,Axis lift shim 5 and Axis lift strip nut 5
+74,21,Axis lift strip,14,make,10,446.67,6,-z,5.5,6,yes,clearance,,,,17,Axis lift shim 3 and Axis lift strip nut 3
+75,21,Axis lift strip,14,make,10,446.67,12,-z,10,6,no,counterbore,,,,17,Axis lift shim 3 and Axis lift strip nut 3
+76,21,Axis lift strip,14,make,10,648,6,-z,5.5,6,yes,clearance,,,,15,Axis lift shim and Axis lift strip nut
+77,21,Axis lift strip,14,make,10,648,12,-z,10,6,no,counterbore,,,,15,Axis lift shim and Axis lift strip nut
+78,22,Axis lift strip 2,14,make,10,44,6,-z,5.5,6,yes,clearance,,,,22,Axis lift shim 8 and Axis lift strip nut 8
+79,22,Axis lift strip 2,14,make,10,44,12,-z,10,6,no,counterbore,,,,22,Axis lift shim 8 and Axis lift strip nut 8
+80,22,Axis lift strip 2,14,make,10,245.33,6,-z,5.5,6,yes,clearance,,,,20,Axis lift shim 6 and Axis lift strip nut 6
+81,22,Axis lift strip 2,14,make,10,245.33,12,-z,10,6,no,counterbore,,,,20,Axis lift shim 6 and Axis lift strip nut 6
+82,22,Axis lift strip 2,14,make,10,446.67,6,-z,5.5,6,yes,clearance,,,,18,Axis lift shim 4 and Axis lift strip nut 4
+83,22,Axis lift strip 2,14,make,10,446.67,12,-z,10,6,no,counterbore,,,,18,Axis lift shim 4 and Axis lift strip nut 4
+84,22,Axis lift strip 2,14,make,10,648,6,-z,5.5,6,yes,clearance,,,,16,Axis lift shim 2 and Axis lift strip nut 2
+85,22,Axis lift strip 2,14,make,10,648,12,-z,10,6,no,counterbore,,,,16,Axis lift shim 2 and Axis lift strip nut 2
+86,23,Axis lift arm,15,make,22,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut
+87,23,Axis lift arm,15,make,282,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 2
+88,24,Axis lift shim,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,15,Axis lift strip and Axis lift strip nut
+89,25,Axis lift strip nut,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,15,Axis lift strip and Axis lift shim
+90,26,Axis lift shim 2,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,16,Axis lift strip 2 and Axis lift strip nut 2
+91,27,Axis lift strip nut 2,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,16,Axis lift strip 2 and Axis lift shim 2
+92,28,Axis lift arm 2,15,make,22,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 3
+93,28,Axis lift arm 2,15,make,282,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 4
+94,29,Axis lift shim 3,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,17,Axis lift strip and Axis lift strip nut 3
+95,30,Axis lift strip nut 3,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,17,Axis lift strip and Axis lift shim 3
+96,31,Axis lift shim 4,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,18,Axis lift strip 2 and Axis lift strip nut 4
+97,32,Axis lift strip nut 4,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,18,Axis lift strip 2 and Axis lift shim 4
+98,33,Axis lift arm 3,15,make,22,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 5
+99,33,Axis lift arm 3,15,make,282,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 6
+100,34,Axis lift shim 5,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,19,Axis lift strip and Axis lift strip nut 5
+101,35,Axis lift strip nut 5,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,19,Axis lift strip and Axis lift shim 5
+102,36,Axis lift shim 6,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,20,Axis lift strip 2 and Axis lift strip nut 6
+103,37,Axis lift strip nut 6,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,20,Axis lift strip 2 and Axis lift shim 6
+104,38,Axis lift arm 4,16,make,22,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 7
+105,38,Axis lift arm 4,16,make,282,20,27,+z,7,3,no,bore,,,,,Axis lift strip nut 8
+106,39,Axis lift shim 7,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,21,Axis lift strip and Axis lift strip nut 7
+107,40,Axis lift strip nut 7,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,21,Axis lift strip and Axis lift shim 7
+108,41,Axis lift shim 8,,"bought, must have it",5,5,1,-z,5.5,1,yes,clearance,,,,22,Axis lift strip 2 and Axis lift strip nut 8
+109,42,Axis lift strip nut 8,,"bought, must have it",3.4,3.4,14,-z,4.2,9,no,thread,M5,9,,22,Axis lift strip 2 and Axis lift shim 8
+110,45,Axis lift ball stop,19,make,12,12,0,+z,6,24,yes,bore,M6,24,,,Axis lift ball
+111,45,Axis lift ball stop,19,make,45,12,0,+z,8,24,yes,bore,M8 x 1,24,,,Axis lift tray sensor
+112,48,Axis lift head block,20,make,7,7,26,-z,4.2,20.6,no,thread,M5,19,,25,Axis lift head
+113,48,Axis lift head block,20,make,7,45,26,-z,4.2,20.6,no,thread,M5,19,,23,Axis lift head
+114,48,Axis lift head block,20,make,24,26,0,+z,20,2,no,bore,,,,,
+115,48,Axis lift head block,20,make,24,26,2,+z,28,16,no,bore,,,H6,,Axis lift head bearing
+116,48,Axis lift head block,20,make,24,26,19.3,+z,28,6.7,no,bore,,,,,
+117,48,Axis lift head block,20,make,24,26,18,+z,29.4,1.3,no,bore,,,,,groove for Axis lift bearing ring
+118,48,Axis lift head block,20,make,43,7,26,-z,4.2,20.6,no,thread,M5,19,,26,Axis lift head
+119,48,Axis lift head block,20,make,43,45,26,-z,4.2,20.6,no,thread,M5,19,,24,Axis lift head
+120,54,Axis lift motor,,"bought, must have it",4.63,4.63,111,-z,4.2,8,no,thread,M5,8,,29,Axis lift motor bracket
+121,54,Axis lift motor,,"bought, must have it",4.63,51.77,111,-z,4.2,8,no,thread,M5,8,,27,Axis lift motor bracket
+122,54,Axis lift motor,,"bought, must have it",51.77,4.63,111,-z,4.2,8,no,thread,M5,8,,30,Axis lift motor bracket
+123,54,Axis lift motor,,"bought, must have it",51.77,51.77,111,-z,4.2,8,no,thread,M5,8,,28,Axis lift motor bracket
+124,56,Axis lift nut housing,22,make,0,8,12,+x,4.2,22.6,no,thread,M5,21,,33,Axis lift slide back
+125,56,Axis lift nut housing,22,make,0,8,68,+x,4.2,22.6,no,thread,M5,21,,34,Axis lift slide back
+126,56,Axis lift nut housing,22,make,0,48,12,+x,4.2,22.6,no,thread,M5,21,,31,Axis lift slide back
+127,56,Axis lift nut housing,22,make,0,48,68,+x,4.2,22.6,no,thread,M5,21,,32,Axis lift slide back
+128,56,Axis lift nut housing,22,make,30,0,36.7,+y,8,15.9,no,bore,M8 x 1,15.9,,,Axis lift gap switch
+129,56,Axis lift nut housing,22,make,30,28,78,+z,20,8,no,bore,,,,,
+130,57,Axis lift nut,23,make,14,12,0,+z,16,24,yes,bore,M16,24,,,Axis lift screw
+131,60,Axis lift post,24,make,0,12.5,74,+x,9,2.5,no,bore,,,,,Axis lift wall nut
+132,60,Axis lift post,24,make,0,12.5,554,+x,9,2.5,no,bore,,,,,Axis lift wall nut 7
+133,60,Axis lift post,24,make,0,12.5,1034,+x,9,2.5,no,bore,,,,,Axis lift wall nut 13
+134,60,Axis lift post,24,make,0,12.5,1514,+x,9,2.5,no,bore,,,,,Axis lift wall nut 19
+135,60,Axis lift post,24,make,0,12.5,1994,+x,9,2.5,no,bore,,,,,Axis lift wall nut 25
+136,60,Axis lift post,24,make,0,12.5,2474,+x,9,2.5,no,bore,,,,,Axis lift wall nut 31
+137,60,Axis lift post,24,make,12.5,0,2181,+y,6.6,2.5,no,bore,,,,,
+138,60,Axis lift post,24,make,12.5,22.5,2181,+y,6.6,2.5,no,bore,,,,,
+139,60,Axis lift post,24,make,12.5,22.5,16,+y,3.3,2.5,no,bore,,,,,Axis lift foot rivets
+140,60,Axis lift post,24,make,12.5,22.5,48,+y,3.3,2.5,no,bore,,,,,Axis lift foot rivets
+141,60,Axis lift post,24,make,12.5,22.5,2224,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets
+142,60,Axis lift post,24,make,12.5,22.5,2314,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets
+143,60,Axis lift post,24,make,12.5,22.5,2404,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets
+144,60,Axis lift post,24,make,12.5,22.5,2494,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets
+145,61,Axis lift post foot,25,make,48,22,0,+z,11,6,yes,bore,,,,,
+146,62,Axis lift post 2,26,make,22.5,12.5,74,+x,9,2.5,no,bore,,,,,Axis lift wall nut 2
+147,62,Axis lift post 2,26,make,22.5,12.5,554,+x,9,2.5,no,bore,,,,,Axis lift wall nut 8
+148,62,Axis lift post 2,26,make,22.5,12.5,1034,+x,9,2.5,no,bore,,,,,Axis lift wall nut 14
+149,62,Axis lift post 2,26,make,22.5,12.5,1514,+x,9,2.5,no,bore,,,,,Axis lift wall nut 20
+150,62,Axis lift post 2,26,make,22.5,12.5,1994,+x,9,2.5,no,bore,,,,,Axis lift wall nut 26
+151,62,Axis lift post 2,26,make,22.5,12.5,2474,+x,9,2.5,no,bore,,,,,Axis lift wall nut 32
+152,62,Axis lift post 2,26,make,12.5,0,2181,+y,6.6,2.5,no,bore,,,,,
+153,62,Axis lift post 2,26,make,12.5,22.5,2181,+y,6.6,2.5,no,bore,,,,,
+154,62,Axis lift post 2,26,make,12.5,22.5,16,+y,3.3,2.5,no,bore,,,,,Axis lift foot rivets 2
+155,62,Axis lift post 2,26,make,12.5,22.5,48,+y,3.3,2.5,no,bore,,,,,Axis lift foot rivets 2
+156,62,Axis lift post 2,26,make,12.5,22.5,2224,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets 2
+157,62,Axis lift post 2,26,make,12.5,22.5,2314,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets 2
+158,62,Axis lift post 2,26,make,12.5,22.5,2404,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets 2
+159,62,Axis lift post 2,26,make,12.5,22.5,2494,+y,3.3,2.5,no,bore,,,,,Axis lift wall rivets 2
+160,63,Axis lift post foot 2,27,make,22,22,0,+z,11,6,yes,bore,,,,,
+161,64,Axis lift post 3,28,make,0,12.5,74,+x,9,2.5,no,bore,,,,,Axis lift wall nut 3
+162,64,Axis lift post 3,28,make,0,12.5,554,+x,9,2.5,no,bore,,,,,Axis lift wall nut 9
+163,64,Axis lift post 3,28,make,0,12.5,1034,+x,9,2.5,no,bore,,,,,Axis lift wall nut 15
+164,64,Axis lift post 3,28,make,0,12.5,1514,+x,9,2.5,no,bore,,,,,Axis lift wall nut 21
+165,64,Axis lift post 3,28,make,0,12.5,1994,+x,9,2.5,no,bore,,,,,Axis lift wall nut 27
+166,64,Axis lift post 3,28,make,0,12.5,2474,+x,9,2.5,no,bore,,,,,Axis lift wall nut 33
+167,64,Axis lift post 3,28,make,12.5,0,114,+y,9,2.5,no,bore,,,,,Axis lift wall nut 5
+168,64,Axis lift post 3,28,make,12.5,0,514,+y,9,2.5,no,bore,,,,,Axis lift wall nut 11
+169,64,Axis lift post 3,28,make,12.5,0,994,+y,9,2.5,no,bore,,,,,Axis lift wall nut 17
+170,64,Axis lift post 3,28,make,12.5,0,1474,+y,9,2.5,no,bore,,,,,Axis lift wall nut 23
+171,64,Axis lift post 3,28,make,12.5,0,1954,+y,9,2.5,no,bore,,,,,Axis lift wall nut 29
+172,64,Axis lift post 3,28,make,12.5,0,2434,+y,9,2.5,no,bore,,,,,Axis lift wall nut 35
+173,65,Axis lift post foot 3,29,make,48,48,0,+z,11,6,yes,bore,,,,,
+174,66,Axis lift post 4,30,make,22.5,12.5,74,+x,9,2.5,no,bore,,,,,Axis lift wall nut 4
+175,66,Axis lift post 4,30,make,22.5,12.5,554,+x,9,2.5,no,bore,,,,,Axis lift wall nut 10
+176,66,Axis lift post 4,30,make,22.5,12.5,1034,+x,9,2.5,no,bore,,,,,Axis lift wall nut 16
+177,66,Axis lift post 4,30,make,22.5,12.5,1514,+x,9,2.5,no,bore,,,,,Axis lift wall nut 22
+178,66,Axis lift post 4,30,make,22.5,12.5,1994,+x,9,2.5,no,bore,,,,,Axis lift wall nut 28
+179,66,Axis lift post 4,30,make,22.5,12.5,2474,+x,9,2.5,no,bore,,,,,Axis lift wall nut 34
+180,66,Axis lift post 4,30,make,12.5,0,114,+y,9,2.5,no,bore,,,,,Axis lift wall nut 6
+181,66,Axis lift post 4,30,make,12.5,0,514,+y,9,2.5,no,bore,,,,,Axis lift wall nut 12
+182,66,Axis lift post 4,30,make,12.5,0,994,+y,9,2.5,no,bore,,,,,Axis lift wall nut 18
+183,66,Axis lift post 4,30,make,12.5,0,1474,+y,9,2.5,no,bore,,,,,Axis lift wall nut 24
+184,66,Axis lift post 4,30,make,12.5,0,1954,+y,9,2.5,no,bore,,,,,Axis lift wall nut 30
+185,66,Axis lift post 4,30,make,12.5,0,2434,+y,9,2.5,no,bore,,,,,Axis lift wall nut 36
+186,67,Axis lift post foot 4,31,make,22,48,0,+z,11,6,yes,bore,,,,,
+187,68,Axis lift rail,32,make,12.5,146,22.5,+z,9,2.5,no,bore,,,,,Axis lift wall nut 39
+188,68,Axis lift rail,32,make,12.5,556,22.5,+z,9,2.5,no,bore,,,,,Axis lift wall nut 37
+189,69,Axis lift rail 2,33,make,12.5,146,22.5,+z,9,2.5,no,bore,,,,,Axis lift wall nut 40
+190,69,Axis lift rail 2,33,make,12.5,336,0,+z,9,2.5,no,bore,,,,,Axis lift head nut 2
+191,69,Axis lift rail 2,33,make,12.5,386,0,+z,9,2.5,no,bore,,,,,Axis lift head nut
+192,69,Axis lift rail 2,33,make,12.5,556,22.5,+z,9,2.5,no,bore,,,,,Axis lift wall nut 38
+193,70,Axis lift rail 3,34,make,265.5,12.5,22.5,+z,9,2.5,no,bore,,,,,Axis lift wall nut 41
+194,74,Axis lift head nut,,"bought, must have it",4.4,4.4,0,+z,5,8,no,thread,M6,8,,35,Axis lift head
+195,75,Axis lift head nut 2,,"bought, must have it",4.4,4.4,0,+z,5,8,no,thread,M6,8,,36,Axis lift head
+196,76,Axis lift wall out,37,make,21.5,0,112,+y,6.6,9,yes,clearance,,,,45,Axis lift wall nut 5
+197,76,Axis lift wall out,37,make,21.5,0,512,+y,6.6,9,yes,clearance,,,,51,Axis lift wall nut 11
+198,76,Axis lift wall out,37,make,21.5,0,992,+y,6.6,9,yes,clearance,,,,57,Axis lift wall nut 17
+199,76,Axis lift wall out,37,make,21.5,0,1472,+y,6.6,9,yes,clearance,,,,63,Axis lift wall nut 23
+200,76,Axis lift wall out,37,make,21.5,0,1952,+y,6.6,9,yes,clearance,,,,69,Axis lift wall nut 29
+201,76,Axis lift wall out,37,make,21.5,0,2432,+y,6.6,9,yes,clearance,,,,75,Axis lift wall nut 35
+202,76,Axis lift wall out,37,make,40,0,907,+y,3.4,9,yes,clearance,,,,82,Axis lift door hinge and Axis lift hinge bar
+203,76,Axis lift wall out,37,make,40,0,939,+y,3.4,9,yes,clearance,,,,84,Axis lift door hinge and Axis lift hinge bar
+204,76,Axis lift wall out,37,make,40,0,975,+y,3.4,9,yes,clearance,,,,86,Axis lift door hinge and Axis lift hinge bar
+205,76,Axis lift wall out,37,make,40,0,1007,+y,3.4,9,yes,clearance,,,,88,Axis lift door hinge and Axis lift hinge bar
+206,76,Axis lift wall out,37,make,577.5,0,112,+y,6.6,9,yes,clearance,,,,46,Axis lift wall nut 6
+207,76,Axis lift wall out,37,make,577.5,0,512,+y,6.6,9,yes,clearance,,,,52,Axis lift wall nut 12
+208,76,Axis lift wall out,37,make,577.5,0,992,+y,6.6,9,yes,clearance,,,,58,Axis lift wall nut 18
+209,76,Axis lift wall out,37,make,577.5,0,1472,+y,6.6,9,yes,clearance,,,,64,Axis lift wall nut 24
+210,76,Axis lift wall out,37,make,577.5,0,1952,+y,6.6,9,yes,clearance,,,,70,Axis lift wall nut 30
+211,76,Axis lift wall out,37,make,577.5,0,2432,+y,6.6,9,yes,clearance,,,,76,Axis lift wall nut 36
+212,77,Axis lift wall left,38,make,0,12.5,72,+x,6.6,9,yes,clearance,,,,43,Axis lift wall nut 3
+213,77,Axis lift wall left,38,make,0,12.5,552,+x,6.6,9,yes,clearance,,,,49,Axis lift wall nut 9
+214,77,Axis lift wall left,38,make,0,12.5,1032,+x,6.6,9,yes,clearance,,,,55,Axis lift wall nut 15
+215,77,Axis lift wall left,38,make,0,12.5,1512,+x,6.6,9,yes,clearance,,,,61,Axis lift wall nut 21
+216,77,Axis lift wall left,38,make,0,12.5,1992,+x,6.6,9,yes,clearance,,,,67,Axis lift wall nut 27
+217,77,Axis lift wall left,38,make,0,12.5,2472,+x,6.6,9,yes,clearance,,,,73,Axis lift wall nut 33
+218,77,Axis lift wall left,38,make,0,727,72,+x,6.6,9,yes,clearance,,,,41,Axis lift wall nut
+219,77,Axis lift wall left,38,make,0,727,552,+x,6.6,9,yes,clearance,,,,47,Axis lift wall nut 7
+220,77,Axis lift wall left,38,make,0,727,1032,+x,6.6,9,yes,clearance,,,,53,Axis lift wall nut 13
+221,77,Axis lift wall left,38,make,0,727,1512,+x,6.6,9,yes,clearance,,,,59,Axis lift wall nut 19
+222,77,Axis lift wall left,38,make,0,727,1992,+x,6.6,9,yes,clearance,,,,65,Axis lift wall nut 25
+223,77,Axis lift wall left,38,make,0,727,2472,+x,6.6,9,yes,clearance,,,,71,Axis lift wall nut 31
+224,78,Axis lift wall right,38,make,9,12.5,72,-x,6.6,9,yes,clearance,,,,44,Axis lift wall nut 4
+225,78,Axis lift wall right,38,make,9,12.5,552,-x,6.6,9,yes,clearance,,,,50,Axis lift wall nut 10
+226,78,Axis lift wall right,38,make,9,12.5,1032,-x,6.6,9,yes,clearance,,,,56,Axis lift wall nut 16
+227,78,Axis lift wall right,38,make,9,12.5,1512,-x,6.6,9,yes,clearance,,,,62,Axis lift wall nut 22
+228,78,Axis lift wall right,38,make,9,12.5,1992,-x,6.6,9,yes,clearance,,,,68,Axis lift wall nut 28
+229,78,Axis lift wall right,38,make,9,12.5,2472,-x,6.6,9,yes,clearance,,,,74,Axis lift wall nut 34
+230,78,Axis lift wall right,38,make,9,727,72,-x,6.6,9,yes,clearance,,,,42,Axis lift wall nut 2
+231,78,Axis lift wall right,38,make,9,727,552,-x,6.6,9,yes,clearance,,,,48,Axis lift wall nut 8
+232,78,Axis lift wall right,38,make,9,727,1032,-x,6.6,9,yes,clearance,,,,54,Axis lift wall nut 14
+233,78,Axis lift wall right,38,make,9,727,1512,-x,6.6,9,yes,clearance,,,,60,Axis lift wall nut 20
+234,78,Axis lift wall right,38,make,9,727,1992,-x,6.6,9,yes,clearance,,,,66,Axis lift wall nut 26
+235,78,Axis lift wall right,38,make,9,727,2472,-x,6.6,9,yes,clearance,,,,72,Axis lift wall nut 32
+236,79,Axis lift roof,39,make,21.5,180,9,-z,6.6,9,yes,clearance,,,,79,Axis lift wall nut 39
+237,79,Axis lift roof,39,make,21.5,590,9,-z,6.6,9,yes,clearance,,,,77,Axis lift wall nut 37
+238,79,Axis lift roof,39,make,299.5,21.5,9,-z,6.6,9,yes,clearance,,,,81,Axis lift wall nut 41
+239,79,Axis lift roof,39,make,539,359,5,-z,4.5,5,yes,clearance,,,,39,Axis lift plug plate
+240,79,Axis lift roof,39,make,539,359,9,-z,8,4,no,counterbore,,,,39,Axis lift plug plate
+241,79,Axis lift roof,39,make,539,373,9,-z,4.5,9,yes,clearance,,,,40,Axis lift roof plug and Axis lift plug plate
+242,79,Axis lift roof,39,make,539,395,0,+z,30,9,yes,bore,,,,,"free for Axis lift roof plug, 0.2 play"
+243,79,Axis lift roof,39,make,539,417,9,-z,4.5,9,yes,clearance,,,,38,Axis lift roof plug and Axis lift plug plate
+244,79,Axis lift roof,39,make,539,431,5,-z,4.5,5,yes,clearance,,,,37,Axis lift plug plate
+245,79,Axis lift roof,39,make,539,431,9,-z,8,4,no,counterbore,,,,37,Axis lift plug plate
+246,79,Axis lift roof,39,make,577.5,180,9,-z,6.6,9,yes,clearance,,,,80,Axis lift wall nut 40
+247,79,Axis lift roof,39,make,577.5,590,9,-z,6.6,9,yes,clearance,,,,78,Axis lift wall nut 38
+248,80,Axis lift plug plate,40,make,25,6,10,-z,3.3,10,yes,thread,M4,10,,39,Axis lift roof
+249,80,Axis lift plug plate,40,make,25,20,10,-z,3.3,10,yes,thread,M4,10,,40,Axis lift roof plug and Axis lift roof
+250,80,Axis lift plug plate,40,make,25,42,0,+z,30,10,yes,bore,,,,,
+251,80,Axis lift plug plate,40,make,25,64,10,-z,3.3,10,yes,thread,M4,10,,38,Axis lift roof plug and Axis lift roof
+252,80,Axis lift plug plate,40,make,25,78,10,-z,3.3,10,yes,thread,M4,10,,37,Axis lift roof
+253,81,Axis lift roof plug,41,make,20,8,11,-z,4.5,2,yes,clearance,,,,40,Axis lift roof and Axis lift plug plate
+254,81,Axis lift roof plug,41,make,20,52,11,-z,4.5,2,yes,clearance,,,,38,Axis lift roof and Axis lift plug plate
+255,82,Axis lift wall nut,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,41,Axis lift wall left
+256,83,Axis lift wall nut 2,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,42,Axis lift wall right
+257,84,Axis lift wall nut 3,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,43,Axis lift wall left
+258,85,Axis lift wall nut 4,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,44,Axis lift wall right
+259,86,Axis lift wall nut 5,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,45,Axis lift wall out
+260,87,Axis lift wall nut 6,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,46,Axis lift wall out
+261,88,Axis lift wall nut 7,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,47,Axis lift wall left
+262,89,Axis lift wall nut 8,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,48,Axis lift wall right
+263,90,Axis lift wall nut 9,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,49,Axis lift wall left
+264,91,Axis lift wall nut 10,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,50,Axis lift wall right
+265,92,Axis lift wall nut 11,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,51,Axis lift wall out
+266,93,Axis lift wall nut 12,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,52,Axis lift wall out
+267,94,Axis lift wall nut 13,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,53,Axis lift wall left
+268,95,Axis lift wall nut 14,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,54,Axis lift wall right
+269,96,Axis lift wall nut 15,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,55,Axis lift wall left
+270,97,Axis lift wall nut 16,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,56,Axis lift wall right
+271,98,Axis lift wall nut 17,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,57,Axis lift wall out
+272,99,Axis lift wall nut 18,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,58,Axis lift wall out
+273,100,Axis lift wall nut 19,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,59,Axis lift wall left
+274,101,Axis lift wall nut 20,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,60,Axis lift wall right
+275,102,Axis lift wall nut 21,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,61,Axis lift wall left
+276,103,Axis lift wall nut 22,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,62,Axis lift wall right
+277,104,Axis lift wall nut 23,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,63,Axis lift wall out
+278,105,Axis lift wall nut 24,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,64,Axis lift wall out
+279,106,Axis lift wall nut 25,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,65,Axis lift wall left
+280,107,Axis lift wall nut 26,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,66,Axis lift wall right
+281,108,Axis lift wall nut 27,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,67,Axis lift wall left
+282,109,Axis lift wall nut 28,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,68,Axis lift wall right
+283,110,Axis lift wall nut 29,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,69,Axis lift wall out
+284,111,Axis lift wall nut 30,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,70,Axis lift wall out
+285,112,Axis lift wall nut 31,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,71,Axis lift wall left
+286,113,Axis lift wall nut 32,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,72,Axis lift wall right
+287,114,Axis lift wall nut 33,,"bought, must have it",0,4.4,4.4,+x,5,11,no,thread,M6,11,,73,Axis lift wall left
+288,115,Axis lift wall nut 34,,"bought, must have it",15.5,4.4,4.4,-x,5,11,no,thread,M6,11,,74,Axis lift wall right
+289,116,Axis lift wall nut 35,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,75,Axis lift wall out
+290,117,Axis lift wall nut 36,,"bought, must have it",4.4,0,4.4,+y,5,11,no,thread,M6,11,,76,Axis lift wall out
+291,118,Axis lift wall nut 37,,"bought, must have it",4.4,4.4,15.5,-z,5,11,no,thread,M6,11,,77,Axis lift roof
+292,119,Axis lift wall nut 38,,"bought, must have it",4.4,4.4,15.5,-z,5,11,no,thread,M6,11,,78,Axis lift roof
+293,120,Axis lift wall nut 39,,"bought, must have it",4.4,4.4,15.5,-z,5,11,no,thread,M6,11,,79,Axis lift roof
+294,121,Axis lift wall nut 40,,"bought, must have it",4.4,4.4,15.5,-z,5,11,no,thread,M6,11,,80,Axis lift roof
+295,122,Axis lift wall nut 41,,"bought, must have it",4.4,4.4,15.5,-z,5,11,no,thread,M6,11,,81,Axis lift roof
+296,123,Axis lift wall foot,42,make,12.5,0,14,+y,3.3,1.5,yes,bore,,,,,Axis lift foot rivets
+297,123,Axis lift wall foot,42,make,12.5,0,46,+y,3.3,1.5,yes,bore,,,,,Axis lift foot rivets
+298,123,Axis lift wall foot,42,make,568.5,0,14,+y,3.3,1.5,yes,bore,,,,,Axis lift foot rivets 2
+299,123,Axis lift wall foot,42,make,568.5,0,46,+y,3.3,1.5,yes,bore,,,,,Axis lift foot rivets 2
+300,126,Axis lift wall in,43,make,12.5,0,60,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets
+301,126,Axis lift wall in,43,make,12.5,0,150,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets
+302,126,Axis lift wall in,43,make,12.5,0,240,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets
+303,126,Axis lift wall in,43,make,12.5,0,330,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets
+304,126,Axis lift wall in,43,make,12.5,0,17,+y,6.6,1.5,yes,bore,,,,,
+305,126,Axis lift wall in,43,make,56,0,204,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets
+306,126,Axis lift wall in,43,make,146,0,204,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets
+307,126,Axis lift wall in,43,make,236,0,204,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets
+308,126,Axis lift wall in,43,make,326,0,204,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets
+309,126,Axis lift wall in,43,make,367,0,235,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets 2
+310,126,Axis lift wall in,43,make,367,0,285,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets 2
+311,126,Axis lift wall in,43,make,367,0,335,+y,3.3,1.5,yes,bore,,,,,Axis lift mouth rivets 2
+312,126,Axis lift wall in,43,make,568.5,0,60,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets 2
+313,126,Axis lift wall in,43,make,568.5,0,150,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets 2
+314,126,Axis lift wall in,43,make,568.5,0,240,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets 2
+315,126,Axis lift wall in,43,make,568.5,0,330,+y,3.3,1.5,yes,bore,,,,,Axis lift wall rivets 2
+316,126,Axis lift wall in,43,make,568.5,0,17,+y,6.6,1.5,yes,bore,,,,,
+317,129,Axis lift mouth,44,make,0,15,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+318,129,Axis lift mouth,44,make,0,60,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+319,129,Axis lift mouth,44,make,0,105,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+320,129,Axis lift mouth,44,make,331,15,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+321,129,Axis lift mouth,44,make,331,60,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+322,129,Axis lift mouth,44,make,331,105,218,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+323,129,Axis lift mouth,44,make,31,0,10,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets
+324,129,Axis lift mouth,44,make,121,0,10,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets
+325,129,Axis lift mouth,44,make,211,0,10,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets
+326,129,Axis lift mouth,44,make,301,0,10,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets
+327,129,Axis lift mouth,44,make,342,0,41,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets 2
+328,129,Axis lift mouth,44,make,342,0,91,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets 2
+329,129,Axis lift mouth,44,make,342,0,141,+y,3.3,1,no,bore,,,,,Axis lift mouth rivets 2
+330,132,Axis lift mouth lid,45,make,0,63,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+331,132,Axis lift mouth lid,45,make,0,108,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+332,132,Axis lift mouth lid,45,make,0,153,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets
+333,132,Axis lift mouth lid,45,make,333,63,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+334,132,Axis lift mouth lid,45,make,333,108,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+335,132,Axis lift mouth lid,45,make,333,153,48,+x,3.3,1,no,bore,,,,,Axis lift lid rivets 2
+336,135,Axis lift door,46,make,5.5,0,54,+y,3.4,6,yes,clearance,,,,83,Axis lift door hinge leaf and Axis lift hinge plate
+337,135,Axis lift door,46,make,5.5,0,86,+y,3.4,6,yes,clearance,,,,85,Axis lift door hinge leaf and Axis lift hinge plate
+338,135,Axis lift door,46,make,5.5,0,122,+y,3.4,6,yes,clearance,,,,87,Axis lift door hinge leaf and Axis lift hinge plate
+339,135,Axis lift door,46,make,5.5,0,154,+y,3.4,6,yes,clearance,,,,89,Axis lift door hinge leaf and Axis lift hinge plate
+340,135,Axis lift door,46,make,329.5,6,103.7,-y,4.5,6,yes,clearance,,,,95,Axis lift door lock key and Axis lift door handle
+341,135,Axis lift door,46,make,336,0,103.7,+y,3,6,yes,bore,,,H7,,Axis lift door lock key pin 2
+342,135,Axis lift door,46,make,353,0,103.7,+y,3,6,yes,bore,,,H7,,Axis lift door lock key pin
+343,135,Axis lift door,46,make,359.5,6,103.7,-y,4.5,6,yes,clearance,,,,94,Axis lift door lock key and Axis lift door handle
+344,136,Axis lift hinge bar,47,make,5,0,10,+y,2.5,7,no,thread,M3,6,,82,Axis lift door hinge and Axis lift wall out
+345,136,Axis lift hinge bar,47,make,5,0,42,+y,2.5,7,no,thread,M3,6,,84,Axis lift door hinge and Axis lift wall out
+346,136,Axis lift hinge bar,47,make,5,0,78,+y,2.5,7,no,thread,M3,6,,86,Axis lift door hinge and Axis lift wall out
+347,136,Axis lift hinge bar,47,make,5,0,110,+y,2.5,7,no,thread,M3,6,,88,Axis lift door hinge and Axis lift wall out
+348,137,Axis lift hinge plate,48,make,5,0,10,+y,2.5,8,yes,thread,M3,8,,83,Axis lift door hinge leaf and Axis lift door
+349,137,Axis lift hinge plate,48,make,5,0,42,+y,2.5,8,yes,thread,M3,8,,85,Axis lift door hinge leaf and Axis lift door
+350,137,Axis lift hinge plate,48,make,5,0,78,+y,2.5,8,yes,thread,M3,8,,87,Axis lift door hinge leaf and Axis lift door
+351,137,Axis lift hinge plate,48,make,5,0,110,+y,2.5,8,yes,thread,M3,8,,89,Axis lift door hinge leaf and Axis lift door
+352,138,Axis lift door hinge,,"bought, must have it",5,0,10,+y,3.4,2,yes,clearance,,,,82,Axis lift wall out and Axis lift hinge bar
+353,138,Axis lift door hinge,,"bought, must have it",5,0,42,+y,3.4,2,yes,clearance,,,,84,Axis lift wall out and Axis lift hinge bar
+354,138,Axis lift door hinge,,"bought, must have it",5,0,78,+y,3.4,2,yes,clearance,,,,86,Axis lift wall out and Axis lift hinge bar
+355,138,Axis lift door hinge,,"bought, must have it",5,0,110,+y,3.4,2,yes,clearance,,,,88,Axis lift wall out and Axis lift hinge bar
+356,139,Axis lift door hinge leaf,,"bought, must have it",5.4,0,10,+y,3.4,2,yes,clearance,,,,83,Axis lift door and Axis lift hinge plate
+357,139,Axis lift door hinge leaf,,"bought, must have it",5.4,0,42,+y,3.4,2,yes,clearance,,,,85,Axis lift door and Axis lift hinge plate
+358,139,Axis lift door hinge leaf,,"bought, must have it",5.4,0,78,+y,3.4,2,yes,clearance,,,,87,Axis lift door and Axis lift hinge plate
+359,139,Axis lift door hinge leaf,,"bought, must have it",5.4,0,110,+y,3.4,2,yes,clearance,,,,89,Axis lift door and Axis lift hinge plate
+360,140,Axis lift door lock,,"bought, must have it",0,6,5.4,+x,5.5,35,yes,clearance,,,,91,Axis lift door lock plate
+361,140,Axis lift door lock,,"bought, must have it",0,6,149.4,+x,5.5,35,yes,clearance,,,,93,Axis lift door lock plate
+362,140,Axis lift door lock,,"bought, must have it",0,36,5.4,+x,5.5,35,yes,clearance,,,,90,Axis lift door lock plate
+363,140,Axis lift door lock,,"bought, must have it",0,36,149.4,+x,5.5,35,yes,clearance,,,,92,Axis lift door lock plate
+364,141,Axis lift door lock plate,49,make,0,6,5.4,+x,4.2,12.6,no,thread,M5,11,,91,Axis lift door lock
+365,141,Axis lift door lock plate,49,make,0,6,149.4,+x,4.2,12.6,no,thread,M5,11,,93,Axis lift door lock
+366,141,Axis lift door lock plate,49,make,0,36,5.4,+x,4.2,12.6,no,thread,M5,11,,90,Axis lift door lock
+367,141,Axis lift door lock plate,49,make,0,36,149.4,+x,4.2,12.6,no,thread,M5,11,,92,Axis lift door lock
+368,142,Axis lift door handle,50,make,5,30,10,-y,3.3,10.4,no,thread,M4,9,,95,Axis lift door lock key and Axis lift door
+369,142,Axis lift door handle,50,make,11.5,24.9,10,+y,3,5.1,no,bore,,,N7,,Axis lift door lock key pin 2
+370,142,Axis lift door handle,50,make,28.5,24.9,10,+y,3,5.1,no,bore,,,N7,,Axis lift door lock key pin
+371,142,Axis lift door handle,50,make,35,30,10,-y,3.3,10.4,no,thread,M4,9,,94,Axis lift door lock key and Axis lift door
+372,143,Axis lift door lock key,,"bought, must have it",5,6,10,-y,4.5,6,yes,clearance,,,,95,Axis lift door and Axis lift door handle
+373,143,Axis lift door lock key,,"bought, must have it",35,6,10,-y,4.5,6,yes,clearance,,,,94,Axis lift door and Axis lift door handle

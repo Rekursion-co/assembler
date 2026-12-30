@@ -1,0 +1,131 @@
+cell,item,needed,unit,bought_by,bought,used_at
+Motors,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Arm, Palm, Wrist hub"
+Motors,"thread lock 222, low strength, 10 ml",0.2,ml,Motors,1,"Quill nut, Runner roller (3)"
+Motors,"thread lock 243, middle strength, 10 ml",0.2,ml,Motors,1,"Wire guide, Arm screw, Leaf stop, Wire pulley"
+Motors,"epoxy with steel, 283 g",36,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye (4), Load pad"
+Motors,felt disc 40x3,2,pieces,Motors,2,Wire spool (2)
+Motors,felt disc 20x2,2,pieces,Motors,2,Coil disc (2)
+Motors,felt 5x5x67,0,pieces,Motors,2,"Slit block, Slit cover"
+Motors,felt 5x2x75,0,pieces,Motors,1,"Drawer felt, Drawer front"
+Motors,"contact glue, 30 ml",5,ml,Motors,1,"Brake felt (2), Drawer felt, Slit felt (2)"
+Motors,"black silicone for 260 °C, 95 ml",69,ml,Motors,1,"West wall, East wall, Back wall, Front wall, Feed side wall, Corner wall, Press side wall, Door frame, Press thermocouple, Powder rim, Wire load cell, Powder pot, Palm"
+Motors,"heat paste, 10 g",1.2,g,Motors,1,Heater (4)
+Motors,"silver solder with flux, 10 g",1,g,Motors,1,"Grinding wheel, Needle"
+Motors,"grease, 400 g",20,g,Motors,1,"Press spring (4), Press pin, Force block spring (5)"
+Motors,"aluminium tape 50 mm, 10 m",0.7,m,Motors,1,Smoke hose (2)
+Motors,"double-sided tape 10 mm, 5 m",0.02,m,Motors,1,Load cell
+Motors,"foam rubber 3 mm, 200 x 300",1,sheets,Motors,1,Cable gland (2)
+Motors,"matt black paint, 400 ml",4.2,m2,Motors,2,"Light disc, Drawer handle, West wall, East wall, Back wall, Front wall, Feed side wall, Corner wall, Press side wall, Door frame, Roof, Corner bar (2), Slit block, Slit cover, Light hood, Fibre ring (2), Ring nut bar (2), Gland nut bar (2), Cable gland (2), Door leaf, Door guide (2), Door sill"
+Motors,"braided cord 0.5 mm, 10 m",1.2,m,Motors,1,"Door motor, Door drum, Door magnet bar"
+Motors,"cable ties 2.5 x 100, 100 pieces",1,pieces,Motors,1,Arm
+Motors,rubber foot 20 x 10 mm,10,pieces,Motors,10,"Floor plate, Air pump cradle, Laser source, Filter box"
+Motors,clamp ring 8 mm,2,pieces,Motors,2,Spool felt (2)
+Motors,"rubber sheet 0.5 mm, 100 x 500",0.8,sheets,Motors,1,Tank strap (2)
+Motors,rubber plug for a hole of 10 mm,13,pieces,Motors,13,"Riser (2), Smoke duct, Back channel"
+Motors,"shim rings 10 x 16 and shim sheet, a set",0.55,sets,Motors,1,"Press spring sleeve (4), Cut deck, Press deck, Coat deck, Grind deck, Wind deck, Join deck, Test deck"
+Motors,sealing washer M6,4,pieces,Motors,4,Cell cabinet
+Motors,dowel pin 4x12,10,pieces,Motors,10,"Wind riser, Force block foot, Coil disc (2)"
+Mill,"contact glue, 30 ml",4,ml,Mill,1,"Probe, Chip bin felt"
+Mill,"felt strip 14 x 2, self adhesive, 10 m",10,m,Mill,1,"Probe, Suction lid, Housing front, Housing left, Housing right, Housing roof, Housing low roof"
+Mill,"retaining compound 638, 10 ml",1.05,ml,Motors,1,"Clamp worm wheel (2), Arm lower bearing, Arm worm wheel, Arm upper bearing, Radiator fan wheel, Suction wheel"
+Mill,"thread lock 222, low strength, 10 ml",1.15,ml,Motors,1,"X nut ring, Z nut ring, Y nut ring, Hub set screw (2), Clip screws (16), Lift nut ring (2)"
+Mill,"thread lock 243, middle strength, 10 ml",1,ml,Motors,1,"Spindle nut, Spindle shaft nut"
+Mill,"epoxy with steel, 283 g",430,g,Mill,2,"Leg left, Leg right, Beam, Spindle motor, Spindle magnets, Spindle sensor"
+Mill,"heat paste, 10 g",1.4,g,Motors,1,Suction drive
+Mill,felt strip,1,pieces,Mill,1,"Chip bin slide, Chip bin felt"
+Mill,O-ring 64 x 2.5,2,pieces,Mill,2,Water sleeve
+Mill,O-ring 8 x 2,1,pieces,Mill,1,Spindle connections
+Mill,wave spring 35,1,pieces,Mill,1,Spindle rear bearing (2)
+Mill,band clip 80 to 100,1,pieces,Mill,1,Spindle connections
+Mill,key 5 x 5 x 10,3,pieces,Mill,3,"Clamp worm wheel (2), Arm"
+Mill,key 5 x 5 x 12,1,pieces,Mill,1,Arm worm wheel
+Mill,dowel pin 3x20,4,pieces,Mill,4,Clamp cam (4)
+Mill,dowel pin 5x24,4,pieces,Mill,4,Clamp bar (2)
+Mill,rubber foot 20 x 10 mm,4,pieces,Mill,4,"Supply tray, Oil mist unit"
+Mill,rubber washer M4,2,pieces,Mill,2,Water pump
+Mill,"glass fibre roving, 20 m",5,m,Mill,1,Spindle magnets
+Mill,nut M12,1,pieces,Mill,1,Drawbar
+Lathe,"retaining compound 638, 10 ml",1.5,ml,Motors,1,"Work pulley, Tilt wheel, Turret wheel, Radiator fan wheel"
+Lathe,"thread lock 222, low strength, 10 ml",0.65,ml,Motors,1,"Z nut ring, X nut ring, Wheel shaft nut, Set screw (9), Diamond"
+Lathe,"thread lock 270, high strength, 10 ml",0.2,ml,Motors,1,Idler pin
+Lathe,"epoxy with steel, 283 g",240,g,Lathe,1,"Bed, Spindle motor, Spindle magnets, Turret pads, Snout"
+Lathe,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Turret slip ring
+Lathe,"silicone, 300 ml",180,ml,Lathe,1,"Housing left, Housing right, Housing back"
+Lathe,"felt strip 14 x 2, self adhesive, 5 m",2.7,m,Lathe,1,Housing roof
+Lathe,wave spring 32,1,pieces,Lathe,1,Spindle rear bearing
+Lathe,key 5 x 5 x 12,2,pieces,Lathe,2,"Tilt wheel, Turret wheel"
+Lathe,nut M10,9,pieces,Lathe,9,"Bed, Console"
+Lathe,washer M6,2,pieces,Lathe,2,Filter nut (2)
+Lathe,washer M4,2,pieces,Lathe,2,Radiator nut (2)
+Lathe,"foam rubber 3 mm, 200 x 300",0.6,sheets,Lathe,1,"Pump head, Radiator"
+Lathe,"contact glue, 30 ml",3,ml,Motors,1,Pump head
+Lathe,"glass fibre roving, 20 m",2.5,m,Mill,1,Spindle magnets
+Gauge,"retaining compound 638, 10 ml",1.4,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2), Probe cap, Pad bearing, Fan wheel"
+Gauge,"thread lock 222, low strength, 10 ml",0.1,ml,Motors,1,"X nut ring, Ring holder"
+Gauge,"thread lock 270, high strength, 10 ml",0.1,ml,Motors,1,Lock bar knob
+Gauge,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Wrist slip ring
+Gauge,"epoxy with steel, 283 g",6,g,Motors,1,"Slip ring holder, Shake sensor, Bridge board (4)"
+Gauge,glue and steel sheet for the probe,0.4,sets,Gauge,1,"Probe hub plate (2), Probe gauges"
+Gauge,"contact glue, 30 ml",8,ml,Gauge,1,"Jaw pad (2), Front pad, Back pad face, Air pump"
+Gauge,"tin solder, 50 g",2,g,Gauge,1,Contact board (4)
+Gauge,rivet nuts M4 and felt,1,sets,Gauge,1,"Housing left, Housing right, Housing back, Housing front"
+Gauge,key 5 x 5 x 12,1,pieces,Gauge,1,Wrist wheel
+Gauge,dowel pin 3x10,2,pieces,Gauge,4,Gripper plate
+Gauge,dowel pin 5x16,4,pieces,Gauge,4,"Tray in, Tray out"
+Gauge,nut M8,6,pieces,Gauge,6,"Bed, Tool plate"
+Gauge,washer M5,8,pieces,Gauge,8,"Dock leg in (2), Dock leg out (2)"
+Gauge,"foam rubber 3 mm, 200 x 300",0.3,sheets,Gauge,1,Air pump
+Gauge,"rubber mat 1.5 mm, 400 x 500",2,pieces,Gauge,2,"Tray in, Tray out"
+Mill,O-ring 60 x 3.5,2,pieces,Mill,2,Piston (2)
+Mill,O-ring 20 x 2.5,2,pieces,Mill,2,Piston (2)
+Mill,wave spring 30,2,pieces,Mill,2,Piston (2)
+Mill,ring magnet of the angle sensor,1,pieces,Mill,1,Spindle sensor
+Mill,wire mesh 230 x 176,1,pieces,Mill,1,Suction filter
+Mill,wire ring 12 mm,2,pieces,Mill,2,Chip bin flap
+Mill,"coolant with inhibitor, 1 l",0.5,l,Mill,1,Water tank
+Mill,"black silicone for 260 °C, 95 ml",6,ml,Motors,1,"Cylinder wall, Cylinder lid"
+Lathe,"coolant concentrate, 1 l",0.32,l,Lathe,1,Coolant tank
+Lathe,spring of the tail centre,1,pieces,Lathe,1,Tail centre
+Lathe,bearing 688 pair of the tail idler,1,pieces,Lathe,1,Tail idler
+Gauge,plain bush of the wrist worm,1,pieces,Gauge,1,Wrist worm
+Gauge,set screw M5x16,1,pieces,Gauge,1,Lock bar knob
+Lift,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Axis lift ball
+Lift,"grease, 400 g",10,g,Motors,1,Axis lift screw
+Lift,stud anchor M10x90,8,pieces,Lift,8,"Axis lift foot, Axis lift post foot (4)"
+Lift,wide washer M6,43,pieces,Lift,45,"Axis lift wall out, Axis lift wall left, Axis lift wall right, Axis lift roof"
+Lift,washer M6,8,pieces,Lift,8,Axis lift post (2)
+Lift,rivet nut M6 for the guard,2,pieces,Lift,2,Axis lift post (2)
+Lift,"shim rings 5 x 10, 0.1 to 1 mm, a set",1,sets,Lift,1,Axis lift shim (8)
+Lift,"steel foil 0.1 mm, 100 x 300",0.9,sheets,Lift,1,"Axis lift shoe (8), Axis lift foot"
+Axis,"thread lock 222, low strength, 10 ml",0.3,ml,Motors,1,"Tray ball (4), X nut ring, Y nut ring"
+Axis,"thread lock 243, middle strength, 10 ml",0.1,ml,Motors,1,"Probe push rod, Hook rod"
+Axis,"retaining compound 638, 10 ml",1.35,ml,Motors,1,"Bit collar (3), Upright bit holder, Upright bit collar, Side shaft, Side bevel wheel (2), Shutter wheel"
+Axis,"epoxy with steel, 283 g",4.1,g,Motors,1,"Bit rack magnet (5), Upright bit magnet, Side bit magnet, Tray pad board"
+Axis,"tin solder, 50 g",0.5,g,Gauge,1,Tray pad board
+Axis,glue and steel sheet for the probe,0.2,sets,Gauge,1,"Upright torque ring, Side torque ring"
+Axis,nut M8,4,pieces,Axis,5,Leg plug (4)
+Axis,"shim rings 6 x 12, 0.1 to 1 mm, a set",1,sets,Axis,1,Jaw screw end ring
+LongMill,"contact glue, 30 ml",4,ml,LongMill,1,"Probe, Chip bin felt"
+LongMill,"retaining compound 638, 10 ml",0.3,ml,Motors,1,"Radiator fan wheel, Suction wheel"
+LongMill,"thread lock 222, low strength, 10 ml",1.1,ml,Motors,1,"X nut ring, Z nut ring, Hub set screw (2), Clip screws (16), Y nut ring (2)"
+LongMill,"thread lock 243, middle strength, 10 ml",0.6,ml,Motors,1,"Spindle nut, Spindle shaft nut"
+LongMill,"epoxy with steel, 283 g",660,g,LongMill,3,"Y rail seat left, Y rail seat right, Side beam left, Side beam right, Spindle motor, Spindle magnets, Spindle sensor, Side beam filling left, Side beam filling right, Beam cap (2), Stop pad (8)"
+LongMill,"heat paste, 10 g",1.4,g,Motors,1,Suction drive
+LongMill,"felt strip 14 x 2, self adhesive, 10 m",45.8,m,LongMill,5,"Suction lid, Housing left (3), Housing front, Housing back, Housing roof (3), Sill apron (2)"
+LongMill,felt strip,1,pieces,LongMill,1,"Chip bin slide, Chip bin felt"
+LongMill,O-ring 64 x 2.5,2,pieces,LongMill,2,Water sleeve
+LongMill,O-ring 8 x 2,1,pieces,LongMill,1,Spindle connections
+LongMill,wave spring 35,1,pieces,LongMill,1,Spindle rear bearing (2)
+LongMill,band clip 80 to 100,1,pieces,LongMill,1,Spindle connections
+LongMill,rubber foot 20 x 10 mm,4,pieces,LongMill,4,"Supply tray, Oil mist unit"
+LongMill,rubber washer M4,2,pieces,LongMill,2,Water pump
+LongMill,"glass fibre roving, 20 m",5,m,LongMill,1,Spindle magnets
+LongMill,nut M12,1,pieces,LongMill,1,Drawbar
+LongMill,O-ring 60 x 3.5,2,pieces,LongMill,2,Piston (2)
+LongMill,O-ring 20 x 2.5,2,pieces,LongMill,2,Piston (2)
+LongMill,wave spring 30,2,pieces,LongMill,2,Piston (2)
+LongMill,ring magnet of the angle sensor,1,pieces,LongMill,1,Spindle sensor
+LongMill,wire mesh 230 x 176,1,pieces,LongMill,1,Suction filter
+LongMill,wire ring 12 mm,2,pieces,LongMill,2,Chip bin flap
+LongMill,"coolant with inhibitor, 1 l",0.5,l,LongMill,1,Water tank
+LongMill,"black silicone for 260 °C, 95 ml",6,ml,Motors,1,"Cylinder wall, Cylinder lid"

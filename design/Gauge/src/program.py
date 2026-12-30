@@ -2,7 +2,7 @@
 
 python design/Gauge/src/program.py [--check]. The checks in verify/ play these moves and look for collisions and for moves beyond
 the end of an axis. Played: the largest part, the longest part, a long and a wide thin plate that are gripped twice, a bearing block with a fit, the smallest
-part, and the plate with the master rings.
+part, the plate with the master rings and a step for depths, and a ground bar that shows how straight the arm runs.
 """
 
 import sys
@@ -17,6 +17,14 @@ HOP = 1509.0  # lower side of a part that passes over probe, cutter and brush
 FRONT = 2156.0  # no part comes nearer to the front wall
 NEAR = 3.0  # mm before the ball touches
 SPIN = 2448.0  # the longest part has room here to turn
+STEP, NOTCH = 13.0, (
+    35.0,
+    24.0,
+    12.0,
+)  # mm deep, and u, v, width: a slot in the side of the master plate, clear of its rings and of the jaws
+BESIDE = 12.0  # mm from the middle of this slot to the two places beside it. Both sides, so a plate that hangs askew shows the same step
+BAR = 320.0, 10.0, 50.0  # ground bar, it stands on its narrow side
+PAST = 84.0  # degrees of the wrist while it lies along the cell: 6 less than square, so that it passes 4 mm beside ring and cone
 
 
 def solid(long, wide, thick, holes=()):
@@ -64,7 +72,7 @@ class Program:
 
     def at(self, x, y, u=0.0, v=0.0):
         """Arm so that the point u, v of the part stands at x, y."""
-        c, s = {0: (1, 0), 90: (0, 1), 180: (-1, 0), -90: (0, -1)}[round(self.turn)]
+        c, s = (round(float(f(np.radians(self.turn))), 9) for f in (np.cos, np.sin))
         v, u = v * self.over, u - self.shift
         return {'X': x - (v * c - u * s) - XC, 'Y': YC - (y - (v * s + u * c))}
 
@@ -131,6 +139,7 @@ class Program:
         side = TIP - min(
             8.0, self.thick * 0.7, self.grip - 1 if self.long < 48 else 9.0
         )  # the ball stays under the jaws
+        near = 1.0 if self.wide > 157 else NEAR  # a wide part would reach over the holder of the ring
         for angle in (0.0, 180.0):
             self.enter(h, angle)
             for v in (-1, 1):
@@ -140,10 +149,10 @@ class Program:
                     s = -1 if angle == 180 else 1
                     away = s * v * self.over  # side of the part on which the ball stands, along x
                     go = lambda gap: {'X': self.at(XP, YP, u, v * self.wide / 2)['X'] - away * (BALL + gap), 'Y': self.at(XP, YP, u)['Y']}  # noqa: B023, E731  # fmt: skip
-                    self.do('beside the ball', h, go(NEAR))
+                    self.do('beside the ball', h, go(near))
                     self.do('down', h, self.level(side))
                     self.do('touches a side', h, go(0))
-                    self.do('back', h, go(NEAR))
+                    self.do('back', h, go(near))
                     self.up(h)
             # the end that looks to the aisle: the part stands behind the ball
             u = -self.long / 2 if angle == 0 else self.long / 2
@@ -165,6 +174,16 @@ class Program:
                     self.do('touches the hole', h, go(e * (d / 2 - BALL)))
                 self.do('to the middle', h, go(0))
                 self.up(h)
+
+    def below(self, points, h='probe'):
+        """The ball touches the lower side or a floor. points: (u, v, mm that this face lies higher). The arm stays low between them."""
+        for i, (u, v, up) in enumerate(points):
+            self.do('over the ball', h, self.at(XP, YP, u, v))
+            if up or not i:
+                self.do('down', h, self.level(TIP - up + NEAR))
+            self.do('touches the floor' if up else 'touches the lower side', h, self.level(TIP - up))
+            self.do('back', h, self.level(TIP + NEAR))
+        self.up(h)
 
     def touch_long(self):
         """The part lies along the bed, one half after the other. Its width is measured along the arm. Its length is not measured."""
@@ -347,11 +366,19 @@ def part(name, long, wide, thick, grip, holes=(), kg=1.0, thin=False, small=Fals
 
 
 def masters():
-    """The plate with the rings is a part like any other: gripped by the same jaws, measured at the same place."""
-    p = Program('plate with the master rings', 140, 60, 20, 10, [(-50, 0, 40), (0, 0, 25), (40, 0, 16)], 1.1)
+    """The plate with the rings is a part like any other: gripped by the same jaws, measured at the same place.
+    A slot in its side is the master for depths: as deep as the seats of the bearings, so the arm goes the same way there.
+    """
+    p = Program('plate with the master rings', 140, 60, 20, 10, [(-43, 0, 40), (0, 0, 25), (40, 0, 16)], 1.1)
     p.what = 'master plate'
     p.do('home', 'load', {'X': 0.0, 'Y': 100.0, 'Z': 0.0, 'C': 0.0, 'Pad': 0.0, 'Turn': 0.0})
-    p.put('lies on its stand', 'master plate', lies(p, XM, YM, ZM), 'base', 1.1)
+    u, v, d = NOTCH
+    p.holes.append(NOTCH)  # open below, and above it the plate is left
+    plate = lies(p, XM, YM, ZM) + [
+        (XM + v - d / 2, YM + u - d / 2, ZM + STEP, XM + v + d / 2, YM + u + d / 2, ZM + p.thick)
+    ]
+    p.holes.pop()
+    p.put('lies on its stand', 'master plate', plate, 'base', 1.1)
     p.take(XM, YM, ZM, 'probe', 'takes the plate')
     for angle in (0.0, 90.0):
         p.up('probe')
@@ -368,10 +395,34 @@ def masters():
             p.up('probe')
     p.do('away from the wall', 'probe', {'Y': 120.0})
     p.do('turns the plate', 'probe', {'C': 0.0})
+    p.below([(u - BESIDE, v, 0.0), (u, v, STEP), (u + BESIDE, v, 0.0)] * 2)
     p.do('over its stand', 'probe', p.at(XM, YM))
     p.do('down', 'probe', p.level(ZM))
     p.leave('base', 'probe', 'lies on its stand')
     p.up('probe')
+    return p
+
+
+def bar():
+    """A ground bar, held like a part, once along the arm and once along the cell. What the ball finds at its lower side is the arm and not the bar.
+    There and back, so that a part that moves in the jaws shows."""
+    p = Program('ground bar', *BAR, 25.0, (), 1.26)
+    y = max(2172 + p.long / 2, YC - LONG)
+    p.do('home', 'load', {'X': TRAY_IN - XC, 'Y': 160.0, 'Z': 0.0, 'C': 0.0, 'Pad': 0.0, 'Turn': 0.0})
+    p.put('lies in the first tray', 'part', lies(p, TRAY_IN, y, FLOOR), 'base', 1.26)
+    p.take(TRAY_IN, y, FLOOR, 'load', 'takes it from the first tray')
+    end = p.long / 2 - 5
+    for angle, far in ((0.0, YP - FRONT - p.long / 2), (PAST, end)):
+        p.enter('probe', angle)
+        go = [(u, 0.0, 0.0) for u in np.linspace(-end, far, 11).round(1).tolist()]
+        p.below(go + go[-2::-1])
+        if not angle:
+            p.flip(False, 65.0)  # along the cell the parts reach farther to the side of the trays
+    p.enter('load', 0.0)
+    p.do('over the second tray', 'load', p.at(TRAY_OUT, y))
+    p.do('down', 'load', p.level(FLOOR))
+    p.leave('base', 'load', 'lies in the second tray')
+    p.up('load')
     return p
 
 
@@ -393,6 +444,7 @@ def main():
         part('bearing block', 86, 44, 44, 20.0, [(0, 0, 22)], 0.45),
         part('smallest part', 16, 12, 8, 4.4, (), 0.004, small=True),
         masters(),
+        bar(),
     ]
     write('data/moves.csv', [r for p in all_ for r in p.rows])
     write('data/pieces.csv', [r for p in all_ for r in p.sizes])

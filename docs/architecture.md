@@ -66,13 +66,26 @@ flowchart TD
 | `runtime.py` | Moves, waits, stops, asks a person |
 | `actions.py`, `recipes.py` | When every output switches. Heating, cooling and waiting |
 | `ethercat.py`, `modbus.py`, `bus.py` | Motor drives and sensor modules |
+| `ring.py` | The second way to the drives: where a cable is open, whether new work may begin, and the test with a person |
+| `pace.py` | Measures for an hour whether the control computer keeps time. Without a passed measurement the program does not start |
 | `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
 | `bench.py` | Start-up test of one machine |
+| `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure, the axis cell with its tray lift and the long mill: their moves, their wires and channels, and the tables made for them |
+| `longbed.py`, `disc.py` | Loads for the bed of the long mill, and what has to be clean before the other metal comes. Which cutter stands in which place of the disc of both mills |
+| `bridge.py`, `pull.py` | Two small sums behind the program: what the bridge of the long mill does when one of its two motors fails, and how hard the wire is pulled in the motor cell |
+| `trays.py` | Orders that only the axis cell has: a screw to its torque, a part pushed on, a hole looked for, the run-in of a finished axis |
+| `holes.py` | Finds the holes of an axis in a picture, and learns from dots on a card where the camera stands |
+| `disc.py` | Which cutter stands in which place of the disc of the mill cell, when a person changes it, and how many cutters one line needs |
+| `lie.py` | How a part lies in the hand of the gauge cell, from the touches of the ball. The cutter follows the real edge |
+| `partlists.py` | Lists of moves for the real parts of the gauge cell, which are made on the control computer. Only a list runs that was proved with the tables of today |
+| `cellbench.py` | First start of a cell. It leads a person through safety, axes, inputs, outputs, forces and drives, and writes down what it finds. After the first piece of the gauge cell it learns where ball and cutter stand |
 | `screen.py` | Page for the operator |
 | `sim.py`, `simhw.py`, `eyes.py` | Simulated machines, drives and pictures |
 | `standin.py` | Stand-ins for the packages that talk to real drives and modules. They keep to the makers' manuals |
 
 The simulated drive was written by the author of the driver, and both made the same mistakes (finding F34). `standin.py` was therefore written from the manual, with the values from the factory. One real drive, one actuator and one module still have to prove both.
+
+All machines share one line of drives, one computer and one safety input. The line of drives is a ring: it ends at the second port of the computer, so one open cable stops nothing ([START.md](../design/Control/START.md#two-ways-to-the-drives)). A gap of more than 100 ms in the exchange with the drives stops all of them, and a shorter one stops none. [`START.md`](../design/Control/START.md#how-evenly-the-computer-has-to-run) says what each gap does and how to measure it.
 
 **After any stop in the middle of a job nothing goes on by itself.** The program names each axis whose place it cannot know, and a person looks. Keep that rule when you change `runtime.py`. `test_recovery.py` watches it.
 

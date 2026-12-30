@@ -1,0 +1,49 @@
+label_at_both_ends,from_device,from_terminal,to_device,to_terminal,way_m,lead_m,route,use
+537,power PC1,LAN2,D1-01,IN,6.2,10,"down in power, out through its brush entry, in the tray under the cabinets, in through the brush entry of D1 and up",EtherCAT from drive to drive
+538,D1-01,OUT,D1-02,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+539,D1-02,OUT,D1-03,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+540,D1-03,OUT,D1-04,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+541,D1-04,OUT 1 2 3 6,D1-05,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+542,D1-05,NET out 5 1 6 2,D1-06,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+543,D1-06,NET out 5 1 6 2,D1-07,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+544,D1-07,OUT,D1-08,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+545,D1-08,OUT,D1-09,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+546,D1-09,OUT,D1-10,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+547,D1-10,OUT 1 2 3 6,D1-11,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+548,D1-11,NET out 5 1 6 2,D1-12,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+549,D1-12,OUT,D1-13,IN,1.0,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
+550,D1-13,OUT 1 2 3 6,D1-14,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+551,D1-14,NET out 5 1 6 2,D1-15,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+552,D1-15,OUT 1 2 3 6,D1-16,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+553,D1-16,NET out 5 1 6 2,D1-17,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+554,D1-17,OUT 1 2 3 6,D1-18,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+555,D1-18,NET out 5 1 6 2,D1-19,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+556,D1-19,NET out 5 1 6 2,D1-20,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+557,D1-20,OUT,D1-21,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+558,D1-21,OUT 1 2 3 6,D1-22,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+559,D1-22,NET out 5 1 6 2,D1-23,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+562,D1-23,OUT,D1-26,IN,0.9,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
+563,D1-26,OUT,D1-27,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+564,D1-27,OUT,D2-01,IN,3.9,5,"down in D1, out through its brush entry, in the tray under the cabinets, in through the brush entry of D2 and up",EtherCAT from drive to drive
+565,D2-01,OUT,D2-02,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+566,D2-02,OUT,D2-03,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+570,D2-03,OUT 1 2 3 6,D2-07,NET in 3 7 4 8,0.4,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+571,D2-07,NET out 5 1 6 2,D2-08,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+577,D2-08,OUT,D2-14,IN,0.5,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
+578,D2-14,OUT 1 2 3 6,D2-15,NET in 3 7 4 8,1.1,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
+579,D2-15,NET out 5 1 6 2,D2-16,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+580,D2-16,NET out 5 1 6 2,D2-17,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+581,D2-17,NET out 5 1 6 2,D2-18,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+583,D2-18,OUT 1 2 3 6,D2-20,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+584,D2-20,NET out 5 1 6 2,D2-21,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+585,D2-21,OUT,D2-22,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+586,D2-22,OUT,D2-23,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+587,D2-23,OUT 1 2 3 6,D2-24,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+588,D2-24,NET out 5 1 6 2,D2-25,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+589,D2-25,NET out 5 1 6 2,D2-26,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+590,D2-26,NET out 5 1 6 2,D2-27,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+592,D2-27,NET out 5 1 6 2,D2-29,IN 3 6 1 2,1.0,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
+594,N1,LAN,SW1,1,0.7,1.5,in the ducts of the cabinet,network
+595,PC2,LAN1,SW1,2,0.6,1.5,in the ducts of the cabinet,network
+596,PC3,LAN1,SW1,3,0.4,0.5,in the ducts of the cabinet,network
+2029,D2-29,OUT,power PC1,LAN1,4.0,5,"down in D2, out through its brush entry, in the tray under the cabinets, in through the brush entry of power and up",EtherCAT from drive to drive

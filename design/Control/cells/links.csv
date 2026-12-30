@@ -1,0 +1,20 @@
+cell,job,to,reason
+Gauge,.*,Z=0,the arm lifts first
+Gauge,.*,X=-491.5;Y=160,over the trays to the place where every list begins
+Gauge,.*,Grip=0;Grip B=0,the jaws open for the next part
+Gauge,.*,X=0;Y=0,the first move of every list backwards
+Lathe,.*,Z=-200,"with the wheel 100 mm away, to the place where every list has its carriage. Lists run along the whole bed with the wheel only 58 mm away"
+Lathe,.*,B=0,the spindle lies flat again. The ways of a unit turn it at the same place
+Lathe,.*,Tail=0,the tail goes home
+Lathe,.*,Z=0,
+Lathe,.*,X=0;Rest=0,the first move of every list backwards
+Lift,.*,Axis lift=0,"down to the door, the only place where a person reaches the strips"
+Mill,.*,X=-262.071;Lift=0,out of the disc
+Mill,.*,Disc=0,
+Mill,.*,X=0;Y=0,
+Mill,.*,Z=0,
+LongMill,.*,X=-304.071,out of the disc
+LongMill,.*,Disc=0,
+LongMill,.*,X=0;Y=0,
+LongMill,.*,Z=0,
+Axis,.*,X=0;Y=0;Gripper=0;Upright=0;Side=0;Probe=0;Pull=0;Hook=0;Shutter=0;Grip=0;Grip B=0,"all tools are up at the end of a list, so the table and the carriage go home over the trays"

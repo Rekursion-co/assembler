@@ -7,7 +7,7 @@ contact_limit,1100,N/mm2,on the flank of a hardened tooth (assumption)
 shock,1.75,x,for the shocks of a drill that breaks through and for uneven bearing of the teeth
 pitch_speed,5.5,m/s,most for straight bevel gears with grease (assumption)
 off_axis,48,mm,from the nose of the spindle to the axis of the drills
-cone_half,15.9,mm,half of the large diameter of the cone ISO 20: the edge over which a push on the drill tips the head
+cone_long,32,mm,"length of the cone ISO 20, 22 mm wide at its large end, as in Mill/inputs/spindle.csv"
 pull_N,1800,N,"of the disc springs of the spindle, as in Mill/inputs/spindle.csv"
 bearing_static_N,1400,N,"along, for one angular contact bearing 71803 (17 x 26 x 5). Lowest of three makers is not known: guess"
 pin_mm,8,mm,"pin that keeps the body from turning, in the block Head stop"

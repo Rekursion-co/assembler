@@ -1,0 +1,46 @@
+case,danger,opening_mm,what,reaches_mm,way_mm,gets_in_at,touches
+shut and moving,group Axis lift,0 to 4,fingertip,2,more than 52,,no
+shut and moving,Axis lift screw,0 to 4,fingertip,2,more than 52,,no
+shut and moving,Axis lift coupling,0 to 4,fingertip,2,more than 52,,no
+shut and moving,car of the axis cell,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Axis lift,4 to 6,fingertip,10,more than 60,,no
+shut and moving,Axis lift screw,4 to 6,fingertip,10,more than 60,,no
+shut and moving,Axis lift coupling,4 to 6,fingertip,10,more than 60,,no
+shut and moving,car of the axis cell,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Axis lift,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,Axis lift screw,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,Axis lift coupling,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,car of the axis cell,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Axis lift,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,Axis lift screw,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,Axis lift coupling,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,car of the axis cell,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Axis lift,10 to 12,hand,100,more than 150,,no
+shut and moving,Axis lift screw,10 to 12,hand,100,more than 150,,no
+shut and moving,Axis lift coupling,10 to 12,hand,100,more than 150,,no
+shut and moving,car of the axis cell,10 to 12,hand,100,more than 150,,no
+shut and moving,group Axis lift,12 to 20,hand,120,more than 170,,no
+shut and moving,Axis lift screw,12 to 20,hand,120,more than 170,,no
+shut and moving,Axis lift coupling,12 to 20,hand,120,more than 170,,no
+shut and moving,car of the axis cell,12 to 20,hand,120,more than 170,,no
+shut and moving,group Axis lift,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift screw,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift coupling,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,car of the axis cell,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Axis lift,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift screw,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift coupling,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,car of the axis cell,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Axis lift,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift screw,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,Axis lift coupling,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,car of the axis cell,40 to 120,arm up to the shoulder,850,more than 900,,no
+door open without power,way into the axis cell,0 to 4,fingertip,2,more than 52,,no
+door open without power,way into the axis cell,4 to 6,fingertip,10,more than 60,,no
+door open without power,way into the axis cell,6 to 8,finger up to the knuckle,20,more than 70,,no
+door open without power,way into the axis cell,8 to 10,finger up to the knuckle,80,more than 130,,no
+door open without power,way into the axis cell,10 to 12,hand,100,more than 150,,no
+door open without power,way into the axis cell,12 to 20,hand,120,more than 170,,no
+door open without power,way into the axis cell,20 to 30,arm up to the shoulder,850,more than 900,,no
+door open without power,way into the axis cell,30 to 40,arm up to the shoulder,850,more than 900,,no
+door open without power,way into the axis cell,40 to 120,arm up to the shoulder,850,more than 900,,no

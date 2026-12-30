@@ -19,11 +19,16 @@ pub mod first_line;
 pub mod fitting;
 pub mod force_button;
 pub mod gauging;
+pub mod gearboxes;
 pub mod gerber;
+pub mod hatches;
 pub mod heat;
+pub mod laserbox;
 pub mod lifting;
 pub mod light_gate;
 pub mod linear;
+pub mod load_cells;
+pub mod longbed;
 pub mod longmill;
 pub mod maker;
 pub mod making;
@@ -55,7 +60,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 40] = [
+pub const ALL: [(&str, Model); 43] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -83,6 +88,7 @@ pub const ALL: [(&str, Model); 40] = [
     ("maker", maker::run),
     ("motorcell", motorcell::run),
     ("motormaking", motormaking::run),
+    ("laserbox", laserbox::run),
     ("longmill", longmill::run),
     ("long_chatter", longmill::depths),
     ("long_milling", longmill::work),
@@ -96,6 +102,8 @@ pub const ALL: [(&str, Model); 40] = [
     ("gauging", gauging::run),
     ("lifting", lifting::run),
     ("fitting", fitting::run),
+    ("gearboxes", gearboxes::run),
+    ("load_cells", load_cells::run),
 ];
 
 /// Runs the models of some areas, or all if none is named, side by side.
@@ -107,12 +115,17 @@ pub fn run(d: &Design, areas: &[String]) -> Vec<Finding> {
     })
 }
 
-/// The model that gives a result. motion.gearhead_speed is worked out with the tolerances, the room for the rail boards in a model of its own.
-pub fn area_of(id: &str) -> Model {
-    let area = match id {
+/// Name of the model that gives a result. motion.gearhead_speed is worked out with the tolerances, the room for the rail boards in a model of its own.
+pub fn area_name(id: &str) -> &str {
+    match id {
         "motion.gearhead_speed" => "tolerance",
         "rail_board.room" => "rail_room",
         _ => id.split('.').next().unwrap(),
-    };
+    }
+}
+
+/// The model that gives a result.
+pub fn area_of(id: &str) -> Model {
+    let area = area_name(id);
     ALL.iter().find(|(a, _)| *a == area).unwrap_or_else(|| panic!("no model for {id}")).1
 }

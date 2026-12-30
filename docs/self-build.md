@@ -11,13 +11,13 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 
 ## What stands in the way
 
-- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. The same is true for the [long mill](../design/LongMill/README.md), which takes parts up to 2.4 m. Together they would make 98 % of the milled and drilled pieces. An outside mill makes them today.
-- **It cannot turn shafts.** H-Turning only parts short spacers. A [lathe cell](../design/Lathe/README.md) that turns and grinds exists as files and in the simulation.
+- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. The same is true for the [long mill](../design/LongMill/README.md), which takes parts up to 2.4 m. Together they would make 80 % of the milled and drilled pieces. An outside mill makes them today.
+- **It cannot turn shafts yet.** H-Turning only parts short spacers. A [lathe cell](../design/Lathe/README.md) that turns and grinds is part of the first line, but it exists only as files and in the simulation.
 - **It cannot weld, lift or wire itself.** People do that.
 - **It buys its electronics.** Drives, input boxes and converters come from a few makers. The added module [N21](../design/Modules/N21/README.md) and two [boards of our own](../electronics/README.md) are drawn to change that.
 - **It buys what it measures with.** A sensor is cheap, a calibrated one is not. The added module [N22](../design/Modules/N22/README.md) calibrates four kinds of [our own sensors](../electronics/sensors.md). Its two reference cells and its glass scale stay bought.
-- **People break the edges and measure.** That is about 350 hours for one line. A [gauge cell](../design/Gauge/README.md) that takes over 70 of them exists as files and in the simulation.
-- **People put the axes together.** That is about 430 hours for one line. An [axis cell](../design/Axis/README.md) that saves about 60 of them exists as files and in the simulation.
+- **People break the edges and measure.** That is about 350 hours for one line. A [gauge cell](../design/Gauge/README.md) that takes over about 33 of them exists as files and in the simulation.
+- **People put the axes together.** That is about 430 hours for one line. An [axis cell](../design/Axis/README.md) exists as files and in the simulation, but it saves only about 37 of them. It would need three to twelve lines to pay for itself.
 - **It buys its precision.** Rails, ball screws and bearings come from a few makers, most of them in one country. [Our own linear unit](../design/Linear/README.md) could take the place of 96 of 125 bought units and screws. Nobody has built one yet. Motors too, until the [motor cell](../design/Motors/README.md) has been built and tested. So far it exists as files and in the simulation.
 
 ## The way there

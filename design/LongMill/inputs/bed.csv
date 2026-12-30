@@ -1,0 +1,44 @@
+name,value,unit,basis
+strip_long,360,mm,"half a strip, across the bed. Two of them stand end to end, so the mill cell can make them"
+strip_wide,54,mm,along the bed
+strip_high,20,mm,"with the board of 5 mm on it a blank stands 25 mm over the table, as before"
+strip_each,120,mm,"from strip to strip. The table has threads M8 only where strips and vices stand. Two pins in each half bring it back to its place"
+strips,20,pieces,over the whole bed
+first,40,mm,"middle of the first strip, from the place where blanks may begin (WORK in src/machine.py)"
+first_end,102,mm,the same from the place where bars may begin whose ends are drilled
+raster,8,mm,"from groove to groove across the bed, and so between the places of a block. A thread M5 lies behind every groove, on both sides of the strip"
+groove_wide,2.1,mm,"cutter E2X, as in the pallets"
+groove_deep,1.2,mm,
+rib_high,1,mm,"two ribs under a block, in the grooves"
+rib_wide,1.9,mm,
+block_deep,18,mm,"across the bed. Its back is the stop for the next blank"
+block_wide,52,mm,along the bed
+block_high,12,mm,"as the bars of the pallets: 7 mm over the underside of a blank"
+jaw_at,7.5,mm,two jaws of the pallets on both sides of the middle of the strip
+jaw_wide,12,mm,
+screw_at,20.5,mm,"two screws M5 of 12.9 on both sides of the middle, 8,000 N each"
+play,0.2,mm,between a jaw that is all the way back and the blank
+stroke,8.2,mm,"of a jaw. The flat screw M6x16 keeps 5.5 mm of thread"
+board,5,mm,strips of hard plastic under the blanks
+clear,0.9,mm,least height of any tool over the blocks
+finger_lip,8,mm,"a finger presses on the edge of a thin plate, so wide"
+finger_wide,40,mm,along the bed
+finger_out,30,mm,beside the plate
+finger_N,4000,N,"half of its screw M5, the other half goes into its heel"
+finger_high,10,mm,over the plate
+finger_free,2,mm,between a finger and any tool
+finger_step,3,mm,"both corners of a finger beside its plate are cut back so far, across and along: a cutter in a hole at the corner of a plate stands out past the plate there"
+span,600,mm,one more strip with clamps for each full 600 mm of a blank
+riser_high,30,mm,"a second strip on the first one. Under bars whose ends are drilled it lets the body of an angle head, 32 mm deep below its axis, pass over the strips between two rows. Under thin blanks it lifts the work to the short cutters: the nose stops 73 mm above the low strips. It has the same grooves and threads"
+left,-380,mm,left end of the strips in the drawing
+start,80,mm,"from there to the left side of the first blank, that is x -300, behind its stop. The spindle reaches from x -305.6 to 310. Further left the disc with the cutters is in the way"
+sag,0.2,mm,"most that a drill may bend a plate that stands over the last strip. Beyond that a loose block goes under it"
+drill_N,450,N,"push of a drill at a free end, as head_N"
+pallets,3,pieces,"of the mill cell at a time, clamped like any other blank. Three more stand outside and are loaded. More at a time save nothing"
+riser_strips,20,pieces,strips of one load that carry a second strip
+riser_in,60,mm,"from both ends of a second strip to its outer screws. All four stand on its middle line, halfway between two grooves, so they take no thread from a block"
+riser_next,124,mm,the same to its inner screws
+screw_N,8000,N,"of a screw M5 of 12.9, as bar_N of the pallets"
+flat_screw,16,mm,"length of the flat screw M6 behind a jaw, with its pin"
+blocks,70,pieces,"of them a load may need. The workshop has 75"
+fingers,32,pieces,"the same, it has 34"

@@ -1,0 +1,2 @@
+cell,cable,group,pocket,hub,hub_r_mm,wall_r_mm,high_mm,bundle_mm,bend_mm,length_mm,ends_deg,why
+Motors,W Hand drive,hand,Arm end,Wrist hub,6,17.5,5.7,3,7.5,120,630,"ends_deg: winding from the way out of the pocket (towards the arm) to the hole of the palm (away from the shoulder) with the axis at 0, more when the hand turns to plus. Seven soft silicone wires under one thin sleeve, two of 0.14 mm2 and five of 0.08 mm2. Above the arm there is no room, driver and needle pass 5 mm over it"

@@ -1,0 +1,4 @@
+machine,rail,slot,module,line,address,wires_that_nobody_lays,what,why
+H-Assembly-jig,H-Assembly-jig,4,LC3,6,8,W010 W011,"its place on the rail stays free, with the number that it gets later",Load cell electronics that no program reads
+L-Lot-gate,L-Lot-gate,2,LC3,7,15,W002 W003 W004 W005,"its place on the rail stays free, with the number that it gets later",Load cell electronics that no program reads
+N17,N17,5,LC3,6,4,W010,"its place on the rail stays free, with the number that it gets later",Load cell electronics that no program reads

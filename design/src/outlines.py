@@ -12,7 +12,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import csv, glob, json, math, os, pickle, re, shutil, tempfile, time, collections as C
 import numpy as np, shapely, shapely.geometry as G, shapely.ops as SO
-import drawsolid as D, programs as P
+import drawsolid as D, fastmoves, programs as P
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Outlines'
@@ -216,7 +216,9 @@ def outline(L, lev, stock, Z, up, steel, title, T):
         else:
             L_.append([A, z])
         u_ = v_
-    Q = []  # layers: upper end, lower end, what is part from here up, what is still there
+    Q = (
+        []
+    )  # layers: upper end, lower end, what is part from here up, what is still there for the next tool, the same with thin rests
     for A, z in L_:
         if z > DEEP:
             if top >= DEEP - 0.5:
@@ -224,7 +226,7 @@ def outline(L, lev, stock, Z, up, steel, title, T):
             z = DEEP
         sh = join(sh, A)
         need = stock.difference(sh)
-        Q.append([top, z, sh, need, need])
+        Q.append([top, z, sh, need, need, need])
         top = z
     for (
         d,
@@ -239,7 +241,7 @@ def outline(L, lev, stock, Z, up, steel, title, T):
             for i, q in enumerate(Q)
         ]
         for i, q in enumerate(Q):
-            z0, z, sh_, need, rest = q
+            z0, z, sh_, need, rest, _ = q
             if need.area < 0.3 or rest.buffer(-0.36).area < 0.02 or z > fl[2]:
                 continue  # what is left are inner corners with the radius of the tool, 2 mm at most. Too deep for this diameter: the corner keeps the larger radius
             if not any(use[i:]):
@@ -263,9 +265,10 @@ def outline(L, lev, stock, Z, up, steel, title, T):
                         for v in [tracks(g, rest, R)]
                         if v[0]
                     ],
+                    SO.unary_union([v[5] for v in Q[:i]]),  # what this tool and the wider ones left standing above
                 )
             )
-            q[4] = nr
+            q[4], q[5] = nr, q[5].difference(sw).buffer(-0.02).buffer(0.02)
             dmax = max(dmax, z)
     if not ops:
         return None
@@ -273,7 +276,7 @@ def outline(L, lev, stock, Z, up, steel, title, T):
     sec = 40.0
     for d, O in ops.items():
         fl = next(q[1:] for q in CUT if q[0] == d)
-        deep = max(z for _, z, _ in O)
+        deep = max(q[1] for q in O)
         ln = '' if deep <= fl[0] else 'long' if deep <= fl[1] else 'extra long'
         no = T('mill', d, ln)
         n = min(8000, round((300 if not steel else 120) / (math.pi * d / 1000), -1))
@@ -287,7 +290,16 @@ def outline(L, lev, stock, Z, up, steel, title, T):
             f'G43 H{no} Z10. M8',
         ]
         sec += 12
-        for z0, z1, areas in O:
+        for z0, z1, areas, above in O:
+
+            def hits(p):
+                return not above.is_empty and above.intersects(G.Point(p).buffer(d / 2 + 0.05))  # noqa: B023
+
+            def down(p, at):
+                """Over the start of a track and down to 0.5 mm above the last pass. Slowly from the top on, where a wider tool left a rest."""
+                slow = [f'G1 Z{f(-at + 0.5)} F100'] if hits(p) else [f'G0 Z{f(-at + 0.5)}']
+                return ['G0 Z5.', f'G0 X{f(p[0])} Y{f(p[1])}', *(['G0 Z0.5'] if hits(p) else []), *slow]
+
             for (
                 segs,
                 area,
@@ -306,6 +318,10 @@ def outline(L, lev, stock, Z, up, steel, title, T):
                             q = q[::-1] if pos and math.dist(pos, q[-1]) < math.dist(pos, q[0]) else q
                         else:
                             j = min(range(len(q) - 1), key=lambda u: math.dist(pos, q[u])) if pos else 0
+                            if hits(q[j]):  # begin where nothing stands above
+                                j = min(
+                                    range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u]))
+                                )  # noqa: B023
                             q = q[j:-1] + q[: j + 1]
                         way = math.dist(pos, q[0]) if pos else 1e9
                         near = way < 0.01 or way < 3 * d and area.covers(G.LineString([pos, q[0]]))
@@ -317,17 +333,14 @@ def outline(L, lev, stock, Z, up, steel, title, T):
                             if near:
                                 t.append(f'G1 X{f(q[0][0])} Y{f(q[0][1])} F{F:.0f}')
                             else:
-                                t += ['G0 Z5.', f'G0 X{f(q[0][0])} Y{f(q[0][1])}', f'G0 Z{f(-at + .5)}']
-                                sec += 1.5
+                                q = q[::-1] if hits(q[0]) and not hits(q[-1]) else q
+                                t += down(q[0], at)
+                                sec += 1.5 + (at / 100 * 60 if hits(q[0]) else 0)
                             t.append(f'G1 Z{f(-z)} F{min(F, 600):.0f}')
                             sec += (way if near else 0) / F * 60 + (z - at) / min(F, 600) * 60
                         else:  # down a gentle slope along the track, then one full lap that also takes the slope away
-                            t += [
-                                'G0 Z5.',
-                                f'G0 X{f(q[0][0])} Y{f(q[0][1])}',
-                                f'G0 Z{f(-at + .5)}',
-                                f'G1 Z{f(-at)} F200',
-                            ]
+                            t += [*down(q[0], at), f'G1 Z{f(-at)} F200']
+                            sec += at / 100 * 60 if hits(q[0]) else 0
                             run = 0
                             rl = min(le, 14 * (z - at))
                             i_ = 0
@@ -504,6 +517,13 @@ def one(job):
         fill = []
         rows = []
         bores = []
+        pair = (
+            given if isinstance(given, tuple) else None
+        )  # pocket for two bearings: size, depth in the solid, depth to mill
+        if pair:
+            note.append(
+                f'pocket dia {f(pair[0])}: measure the two bearings first and mill it 0.05 less deep than both, {f(pair[2])} in the program'
+            )
         for k, *p, d, dep, thr in hs:
             k = 'xyz'.index(k)
             ends = [  # fits on the same line that close this bore on both sides: no outline can reach it
@@ -532,6 +552,11 @@ def one(job):
             n[k] = 1
             fill.append(Part.makeCylinder(d / 2 + 0.01, dep, V(*q), V(*n)))
             real, pin = seat(d) or d if d > P.BORE else CORE.get(d, PIN.get(d, d)), d in PIN
+            held = (
+                pair and not thr and (real, round(dep, 2)) == pair[:2]
+            )  # the cover has to press on the bearings, not on the block
+            if held:
+                dep, pair = pair[2], None
             M = None if pin or d > P.BORE else TAP.get(real)
             rows.append(
                 dict(
@@ -555,6 +580,8 @@ def one(job):
                     joint=f'{key} {d}',
                 )
             )
+        if pair:
+            bad.append(f'no pocket dia {f(pair[0])} x {f(pair[1])} for the two bearings')
         S = s.fuse(fill) if fill else s
         S = S.common(Part.makeBox(*L3))
         S = S.removeSplitter()
@@ -707,7 +734,7 @@ def one(job):
             sh3[k] = -1
             cutv = dz.reshape(sh3) < np.expand_dims(m2, k) - 1e-6
             done |= cutv
-            bad += er
+            bad += er + fastmoves.faults(text, tl)
             gone = (cutv & core).sum()
             if gone:
                 at_ = np.argwhere(cutv & core) * h
@@ -795,7 +822,10 @@ def cached(job):
                 job[2],
                 str(job[3]),
                 json.dumps(job[4]),
-                *((H / 'src' / f).read_text(encoding='utf-8') for f in ('outlines.py', 'programs.py', 'drawsolid.py')),
+                *(
+                    (H / 'src' / f).read_text(encoding='utf-8')
+                    for f in ('outlines.py', 'programs.py', 'drawsolid.py', 'fastmoves.py')
+                ),
             ]
         ).encode()
     ).hexdigest()[:32]
@@ -826,12 +856,13 @@ def jobs():
         )
     for r in rd(H / 'Stages/stageparts.csv'):
         if r['role'] not in SKIP:
+            m = re.search(r'pocket ([\d.]+) H6 x ([\d.]+) mm.*0\.05 mm less deep', r['note'])
             J.append(
                 (
                     r['name'],
                     f"Stages/made/{r['name']}.step",
                     'S275J' if 'steel' in r['note'][:14] else 'EN AW',
-                    None,
+                    (float(m[1]), float(m[2]), round(float(m[2]) - 0.05, 2)) if m else None,
                     [],
                 )
             )
@@ -910,7 +941,8 @@ def main():
 
     t0 = time.time()
     J = jobs()
-    only = [] if '--queue' in sys.argv else [a for a in sys.argv[1:] if not a.startswith('-') and not a.endswith('.py')]
+    own = sys.argv[1 : sys.argv.index('--queue')] if '--queue' in sys.argv else sys.argv[1:]
+    only = [a for a in own if not a.startswith('-') and not a.endswith('.py')]
     if only:
         J = [j for j in J if any(o in j[0] for o in only)]
     R = [one(j) for j in J] if len(J) < 4 else None
@@ -951,10 +983,11 @@ def main():
                 __import__('os').environ.get('FREECAD_PYTHON', r'C:/Program Files/FreeCAD 26.3/bin/python.exe')
             )
         )
-        n = 14
+        n = int(os.environ.get('WORKERS', 14))  # each takes up to 2 GB
         tk = tempfile.mkdtemp()
         pr = [
-            subprocess.Popen([str(exe), '-B', '-W', 'ignore', __file__, f'-p{i}/{n}', '--queue', tk]) for i in range(n)
+            subprocess.Popen([str(exe), '-B', '-W', 'ignore', __file__, f'-p{i}/{n}', *only, '--queue', tk])
+            for i in range(n)
         ]
         [q.wait() for q in pr]
         R = []

@@ -1,0 +1,979 @@
+source,part,first_line,pieces,blank,why,who,second_line,held,clampings,moves_h,mill_h,people_h
+Programs,A-Datum-press_001,yes,1,505 x 380 x 14,too big,second used mill,long mill,with clamps on the table,1,0.00,0.22,0.09
+Programs,A-Datum-press_002,yes,1,501 x 80 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,A-Datum-press_003,yes,1,380 x 102 x 100,too big,second used mill,second used mill,with clamps on the table,5,0.00,1.66,0.66
+Programs,A-Datum-press_005,yes,1,150 x 100 x 20,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,A-Datum-press_006,yes,1,104 x 64 x 30,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Datum-press_007,yes,1,104 x 64 x 30,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Datum-press_018,yes,1,16 x 14 x 14,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,A-Datum-press_022,yes,1,236 x 36 x 36,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,A-Datum-press_023,yes,1,236 x 36 x 36,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,A-Datum-press_027,yes,1,517 x 392 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,A-Lead-comb_001,yes,1,420 x 340 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,A-Lead-comb_003,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,A-Lead-comb_004,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,A-Lead-comb_030,yes,1,41 x 32 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.09,0.04
+Programs,A-Lead-comb_031,yes,1,41 x 32 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.09,0.04
+Programs,A-Lead-comb_036,yes,1,574 x 432 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.26,0.10
+Programs,A-Lead-comb_037,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,A-Lead-comb_038,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,A-Lead-comb_039,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,A-Lead-comb_040,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,A-Lead-comb_041,yes,1,110 x 48 x 44,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,A-Lead-comb_042,yes,1,110 x 48 x 44,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Outlines,A-Lead-comb_043,yes,1,284 x 32 x 15,too big,second used mill,long mill,with clamps on the table,6,0.00,0.37,0.15
+Programs,A-Regrip-cradle_001,no,1,580 x 420 x 350,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.14,0.06
+Programs,A-Regrip-cradle_022,no,1,117 x 56 x 28,too big,second used mill,long mill,with clamps on the table,2,0.00,0.11,0.04
+Programs,A-Regrip-cradle_032,no,1,799 x 432 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.20,0.08
+Programs,A-Regrip-cradle_033,no,1,116 x 48 x 28.56,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Regrip-cradle_034,no,1,116 x 48 x 28.56,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Regrip-cradle_035,no,1,116 x 48 x 28.56,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Regrip-cradle_036,no,1,116 x 48 x 28.56,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,A-Regrip-cradle_037,no,1,116 x 44 x 44,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.09,0.04
+Outlines,A-Regrip-cradle_X3_Dock_screwnest-1_housing,no,1,94.2 x 72 x 20,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,0.62,0.25
+Outlines,A-Regrip-cradle_X3_Dock_screwnest1_housing,no,1,94.2 x 72 x 20,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,0.55,0.22
+Programs,A-Service-holder_009,yes,1,440 x 302 x 220,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.33,0.13
+Programs,A-Service-holder_035,yes,1,757 x 232 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.32,0.13
+Programs,A-Service-holder_036,yes,1,116 x 48 x 37.4,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,A-Service-holder_037,yes,1,116 x 48 x 37.4,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,A-Service-holder_038,yes,1,116 x 48 x 37.4,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,A-Service-holder_039,yes,1,116 x 48 x 37.4,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_001,yes,1,580 x 500 x 285,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.39,0.15
+Programs,C-Board-production_006,yes,1,326 x 16 x 12,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,C-Board-production_007,yes,1,356 x 232 x 12,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,C-Board-production_008,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.12,0.05
+Programs,C-Board-production_009,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.12,0.05
+Programs,C-Board-production_022,yes,1,809.5 x 512 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.28,0.11
+Programs,C-Board-production_023,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_024,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_025,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_026,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_027,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_028,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_029,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Board-production_030,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Dry-pattern-bench_001,no,1,440 x 350 x 228,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.38,0.15
+Programs,C-Dry-pattern-bench_002,no,1,20 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,C-Dry-pattern-bench_003,no,1,20 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,C-Dry-pattern-bench_006,no,1,160 x 102 x 100,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,C-Dry-pattern-bench_007,no,1,210 x 190 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,C-Dry-pattern-bench_008,no,1,160 x 70 x 70,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,C-Dry-pattern-bench_022,no,1,20 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,C-Dry-pattern-bench_023,no,1,20 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,C-Dry-pattern-bench_027,no,1,160 x 60 x 60,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,C-Dry-pattern-bench_032,no,1,452 x 362 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
+Programs,C-Dry-pattern-bench_033,no,1,18 x 16 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,C-Dry-pattern-bench_X1_linear_stage_rail,no,1,136.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Outlines,C-Dry-pattern-bench_Z2_clamp_slide-110_housing,no,1,150 x 18 x 10,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.57,0.23
+Outlines,C-Dry-pattern-bench_Z2_clamp_slide100_housing,no,1,150 x 18 x 10,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.59,0.24
+Programs,C-Forge-verification_001,no,1,340 x 330 x 12,too big,second used mill,long mill,with clamps on the table,2,0.00,0.47,0.19
+Programs,C-Forge-verification_005,no,1,30 x 8 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,C-Forge-verification_006,no,1,30 x 8 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,C-Forge-verification_029,no,1,352 x 342 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
+Outlines,C-Forge-verification_Y2_Y_servo_-145_rail,no,1,150.9 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.21,0.08
+Outlines,C-Forge-verification_Y2_Y_servo_115_rail,no,1,150.9 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.20,0.08
+Programs,C-Offline-controls_001,no,1,520 x 380 x 300,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.42,0.17
+Programs,C-Offline-controls_004,no,1,100 x 80 x 70,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.07,0.03
+Programs,C-Offline-controls_010,no,1,70 x 50 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,C-Offline-controls_016,no,1,20 x 16 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.10,0.04
+Programs,C-Offline-controls_026,no,1,532 x 392 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,C-Offline-controls_Z2_Braked_vertical_guide_rail,no,1,136.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Programs,C-Passive-scanner_001,yes,1,640 x 600 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.50,0.20
+Programs,C-Passive-scanner_004,yes,1,356 x 232 x 12,"it is welded, not a block",second used mill,long mill,"in the vice on parallels, clamped on its foot",1,0.00,0.12,0.05
+Programs,C-Passive-scanner_005,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,C-Passive-scanner_006,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,C-Passive-scanner_012,yes,1,170 x 110 x 30,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.10,0.04
+Programs,C-Passive-scanner_013,yes,1,170 x 110 x 30,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.10,0.04
+Outlines,C-Passive-scanner_024,yes,1,320 x 110 x 20,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,2,0.00,0.00,0.00
+Programs,C-Passive-scanner_036,yes,1,819.5 x 652 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.29,0.12
+Programs,C-Passive-scanner_037,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_038,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_039,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_040,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_041,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_042,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_043,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,C-Passive-scanner_044,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,C-Passive-scanner_Z3_Load_servo0_housing,yes,1,58 x 18 x 18,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,3,0.00,0.00,0.00
+Outlines,C-Passive-scanner_Z4_Load_servo1_housing,yes,1,58 x 18 x 18,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,3,0.00,0.00,0.00
+Outlines,C-Passive-scanner_Z5_Load_servo2_housing,yes,1,58 x 18 x 18,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,3,0.00,0.00,0.00
+Outlines,C-Passive-scanner_Z6_Load_servo3_housing,yes,1,58 x 18 x 18,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,3,0.00,0.00,0.00
+Programs,C-Receiver-adapter_001,no,1,280 x 270 x 270,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.38,0.15
+Outlines,C-Receiver-adapter_007,no,1,114 x 84 x 30,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",2,0.00,0.28,0.11
+Programs,C-Receiver-adapter_025,no,1,292 x 282 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
+Programs,E-Conversion_001,no,1,385 x 329 x 291,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.26,0.10
+Programs,E-Conversion_034,no,1,580 x 303 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.26,0.10
+Programs,E-Conversion_035,no,1,116 x 43.52 x 29.24,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Conversion_036,no,1,116 x 43.52 x 29.24,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Conversion_037,no,1,116 x 43.52 x 29.24,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Conversion_038,no,1,116 x 43.52 x 29.24,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Distribution_001,no,1,530 x 325 x 320,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.32,0.13
+Programs,E-Distribution_011,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_012,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_013,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_014,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_015,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_016,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_017,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_018,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_019,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_020,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_021,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_022,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_023,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_024,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_025,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_026,no,1,10 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Distribution_054,no,1,712 x 332 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.16,0.06
+Programs,E-Distribution_055,no,1,116 x 48 x 27.2,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Distribution_056,no,1,116 x 48 x 27.2,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Distribution_057,no,1,116 x 48 x 27.2,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Distribution_058,no,1,116 x 48 x 27.2,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Drive_001,yes,1,500 x 460 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.39,0.16
+Programs,E-Drive_018,yes,1,90 x 90 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,E-Drive_020,yes,1,132 x 20 x 15,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.03
+Programs,E-Drive_025,yes,1,400 x 286 x 6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,E-Drive_026,yes,1,512 x 472 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,E-Drive_027,yes,1,130 x 88 x 45,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.22,0.09
+Programs,E-Harness_001,yes,1,440 x 340 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.16,0.06
+Programs,E-Harness_003,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Harness_004,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Harness_005,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Harness_006,yes,1,10 x 6 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,E-Harness_024,yes,1,41 x 32 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.09,0.04
+Programs,E-Harness_025,yes,1,41 x 32 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.09,0.04
+Programs,E-Harness_030,yes,1,517 x 452 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.20,0.08
+Programs,E-Harness_031,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Harness_032,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Harness_033,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Harness_034,yes,1,110 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Outlines,E-Harness_035,yes,1,284 x 32 x 15,too big,second used mill,long mill,with clamps on the table,5,0.00,0.32,0.13
+Programs,E-Linear_001,no,1,310 x 300 x 280,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.29,0.12
+Programs,E-Linear_004,no,1,40 x 32 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,E-Linear_006,no,1,20 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Linear_007,no,1,20 x 10 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Linear_013,no,1,28 x 26 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Linear_022,no,1,195 x 110 x 30,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.20,0.08
+Programs,E-Linear_023,no,1,468 x 312 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.29,0.12
+Programs,E-Linear_024,no,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Linear_025,no,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Metrology_001,no,1,440 x 340 x 248,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.32,0.13
+Programs,E-Metrology_003,no,1,122 x 122 x 8,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.06,0.02
+Programs,E-Metrology_004,no,1,90 x 90 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.07,0.03
+Programs,E-Metrology_006,no,1,24 x 24 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,E-Metrology_010,no,1,46 x 46 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,E-Metrology_021,no,1,32 x 32 x 31,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,E-Metrology_025,no,1,638 x 260 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.26,0.10
+Programs,E-Metrology_026,no,1,116 x 50 x 50,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Rotary_001,no,1,480 x 340 x 240,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.16,0.06
+Programs,E-Rotary_003,no,1,122 x 122 x 8,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,E-Rotary_004,no,1,90 x 90 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.07,0.03
+Programs,E-Rotary_005,no,1,108 x 108 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.14,0.06
+Programs,E-Rotary_014,no,1,108 x 108 x 2,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.07,0.03
+Programs,E-Rotary_015,no,1,24 x 24 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.06,0.02
+Programs,E-Rotary_016,no,1,108 x 108 x 2,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.16,0.06
+Programs,E-Rotary_025,no,1,108 x 108 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.07,0.03
+Programs,E-Rotary_026,no,1,46 x 46 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,E-Rotary_034,no,1,32 x 32 x 32,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.09,0.03
+Programs,E-Rotary_039,no,1,678 x 252 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,E-Rotary_040,no,1,116 x 50 x 50,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Storage_001,no,1,530 x 420 x 328,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.24,0.10
+Programs,E-Storage_002,no,1,130 x 96 x 80,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.12,0.05
+Programs,E-Storage_009,no,1,120 x 50 x 22,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,E-Storage_010,no,1,32 x 30 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Storage_018,no,1,60 x 40 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Storage_019,no,1,60 x 40 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,E-Storage_023,no,1,160 x 60 x 16,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.11,0.04
+Programs,E-Storage_028,no,1,732 x 432 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,E-Storage_029,no,1,116 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Storage_030,no,1,116 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Storage_031,no,1,116 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Storage_032,no,1,116 x 48 x 34,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,E-Storage_033,no,1,106 x 40 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,E-Storage_034,no,1,106 x 40 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Outlines,E-Storage_X1_Insulation_slide_housing,no,1,65 x 50 x 48,metal stays behind,a shop with a wire,a shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",5,0.00,0.00,0.00
+Programs,E-Winder_001,no,1,560 x 460 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.28,0.11
+Programs,E-Winder_002,no,1,360 x 90 x 20,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",2,0.00,0.16,0.06
+Programs,E-Winder_003,no,1,360 x 90 x 20,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.08,0.03
+Programs,E-Winder_016,no,1,48 x 48 x 6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.07,0.03
+Programs,E-Winder_026,no,1,84 x 84 x 4,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.06,0.02
+Programs,E-Winder_030,no,1,220 x 60 x 45,too big,second used mill,long mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,E-Winder_031,no,1,572 x 472 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
+Outlines,E-Winder_Z6_Servo_Z_rail_housing,no,1,80 x 45 x 25,metal stays behind,a shop with a wire,a shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",3,0.00,0.00,0.00
+Programs,Frame_001,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_002,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_003,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_004,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_005,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_006,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_007,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_008,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_009,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_010,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_011,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_012,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_013,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_014,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_015,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_016,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_017,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_018,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_019,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_020,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_021,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_022,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_023,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_024,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_168,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,Frame_169,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_170,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_171,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,Frame_172,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_173,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_174,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,Frame_175,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_176,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_177,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,Frame_178,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_179,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.40,0.16
+Programs,Frame_180,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_181,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_183,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_184,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_684,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_685,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_686,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_687,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.05,0.02
+Programs,Frame_709,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_710,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_711,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
+Programs,Frame_712,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.05,0.02
+Programs,Frame_731,yes,1,469 x 72 x 5,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,Frame_739,yes,1,469 x 72 x 5,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,Frame_741,yes,1,469 x 72 x 5,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,Frame_793,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_794,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_795,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_796,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_797,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_798,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_799,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_800,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_801,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_802,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_803,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_804,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_805,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_806,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_807,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_808,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_809,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_810,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_811,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_812,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_813,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_814,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_815,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_816,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,H-Assembly-jig_001,yes,1,640 x 490 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.53,0.21
+Programs,H-Assembly-jig_034,yes,1,652 x 502 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",2,0.17,0.14,0.06
+Outlines,H-Assembly-jig_035,yes,1,520 x 90 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.27,0.11
+Outlines,H-Assembly-jig_X1_end_guide_housing,yes,1,56 x 40 x 11,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",5,0.00,0.95,0.38
+Outlines,H-Assembly-jig_Y3_servo_guide-120_housing,yes,1,82 x 40 x 11,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",4,0.00,0.78,0.31
+Outlines,H-Assembly-jig_Y4_servo_guide120_housing,yes,1,82 x 40 x 11,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,4,0.00,0.00,0.00
+Programs,H-Datum-fixture_001,no,1,520 x 450 x 355,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.21,0.09
+Programs,H-Datum-fixture_007,no,1,20 x 20 x 16,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,H-Datum-fixture_008,no,1,20 x 20 x 16,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,H-Datum-fixture_009,no,1,20 x 20 x 16,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,H-Datum-fixture_010,no,1,17 x 11.98 x 11.98,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,H-Datum-fixture_029,no,1,490 x 100 x 30,an axis ends before the hole or the edge,second used mill,long mill,in the vice,2,0.00,0.14,0.05
+Programs,H-Datum-fixture_030,no,1,532 x 482 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",2,0.17,0.13,0.05
+Outlines,H-Datum-fixture_Z2_Brake_ram_rail,no,1,107.9 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.13,0.05
+Programs,H-Finger-jig_002,yes,1,106 x 70 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,H-Finger-jig_003,yes,1,106 x 70 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Outlines,H-Finger-jig_X1_return_actuator-1_housing,yes,1,45 x 34 x 20,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",3,0.00,0.39,0.15
+Outlines,H-Finger-jig_X2_return_actuator1_housing,yes,1,45 x 34 x 20,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.40,0.16
+Outlines,H-Finger-jig_Y4_servo_rail_housing,yes,1,22 x 20 x 10,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,2,0.00,0.00,0.00
+Programs,H-Finishing_001,no,1,540 x 390 x 195,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.29,0.12
+Programs,H-Finishing_016,no,1,500 x 36 x 36,an axis ends before the hole or the edge,second used mill,long mill,in the vice,2,0.00,0.21,0.08
+Programs,H-Finishing_017,no,1,500 x 40 x 36,an axis ends before the hole or the edge,second used mill,long mill,in the vice,2,0.00,0.11,0.04
+Programs,H-Finishing_018,no,1,770 x 402 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,H-Finishing_019,no,1,106 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Finishing_020,no,1,106 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Finishing_021,no,1,106 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Finishing_022,no,1,106 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Form-press_001,yes,1,600 x 410 x 275,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.26,0.10
+Programs,H-Form-press_002,yes,1,110 x 79 x 55,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,H-Form-press_003,yes,1,175 x 135 x 90,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.14,0.06
+Programs,H-Form-press_005,yes,1,153 x 36 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Form-press_007,yes,1,180 x 6 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,H-Form-press_019,yes,1,550 x 160 x 45,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.23,0.09
+Outlines,H-Form-press_020,yes,1,142 x 91 x 40,too big,second used mill,long mill,with clamps on the table,4,0.00,0.57,0.23
+Programs,H-Form-press_027,yes,1,125 x 50 x 25,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,H-Form-press_035,yes,1,180 x 140 x 30,too big,second used mill,long mill,with clamps on the table,2,0.00,0.23,0.09
+Programs,H-Form-press_037,yes,1,812 x 422 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,H-Form-press_038,yes,1,116 x 48 x 47.6,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Form-press_039,yes,1,116 x 48 x 47.6,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Form-press_040,yes,1,116 x 84 x 47.6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,H-Form-press_041,yes,1,116 x 84 x 47.6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,H-Form-press_Z3_Z_drive_housing,yes,1,55 x 45 x 45,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,3,0.00,0.00,0.00
+Programs,H-Mill-drill_001,no,1,900 x 580 x 12,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.38,0.15
+Programs,H-Mill-drill_002,no,1,490 x 375 x 30,too big,second used mill,long mill,with clamps on the table,2,0.00,0.39,0.15
+Programs,H-Mill-drill_005,no,1,430 x 168 x 12,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.39,0.16
+Programs,H-Mill-drill_008,no,1,266 x 168 x 20,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.31,0.12
+Programs,H-Mill-drill_009,no,1,35 x 9 x 7,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,H-Mill-drill_013,no,1,180 x 130 x 20,too big,second used mill,second used mill,with clamps on the table,7,0.00,0.65,0.26
+Programs,H-Mill-drill_014,no,1,130 x 12 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,H-Mill-drill_015,no,1,130 x 12 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,H-Mill-drill_016,no,1,130 x 12 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,H-Mill-drill_017,no,1,130 x 12 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,H-Mill-drill_018,no,1,130 x 12 x 10,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,H-Mill-drill_030,no,1,912 x 592 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.23,0.09
+Outlines,H-Mill-drill_031,no,1,152 x 101 x 72,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.37,0.15
+Programs,H-Polymer_001,yes,1,610 x 580 x 398,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.33,0.13
+Programs,H-Polymer_002,yes,1,90 x 85 x 85,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.07,0.03
+Programs,H-Polymer_006,yes,1,72 x 12 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,H-Polymer_007,yes,1,72 x 12 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,H-Polymer_019,yes,1,120 x 18 x 18,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.13,0.05
+Programs,H-Polymer_025,yes,1,390 x 354 x 6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,H-Polymer_027,yes,1,580 x 360 x 6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,H-Polymer_028,yes,1,622 x 592 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.18,0.07
+Outlines,H-Polymer_Y2_transfer_drive-1_second_stage_rail,yes,1,331.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
+Outlines,H-Polymer_Y2_transfer_drive1_second_stage_rail,yes,1,331.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
+Programs,H-Stock-saw_001,yes,1,700 x 510 x 250,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.41,0.17
+Programs,H-Stock-saw_003,yes,1,260 x 106 x 42,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,H-Stock-saw_004,yes,1,260 x 106 x 42,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,H-Stock-saw_005,yes,1,478 x 150 x 15,an axis ends before the hole or the edge,second used mill,long mill,in the vice,2,0.00,0.23,0.09
+Programs,H-Stock-saw_027,yes,1,712 x 602 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,H-Turning_001,no,1,365 x 350 x 270,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.54,0.22
+Programs,H-Turning_008,no,1,128 x 110 x 60,too big,second used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
+Programs,H-Turning_018,no,1,78 x 78 x 25,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,H-Turning_019,no,1,340 x 245 x 5,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,H-Turning_020,no,1,340 x 245 x 5,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,H-Turning_021,no,1,340 x 328 x 5,too big,second used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
+Programs,H-Turning_022,no,1,340 x 328 x 5,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,H-Turning_025,no,1,362 x 282 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Outlines,H-Turning_Z4_Guided_electric_lift_rail,no,1,146.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,4,0.00,0.29,0.12
+Outlines,H019_A-Service-holder_spring_locknew-1,yes,1,26 x 14.1 x 10,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
+Outlines,H020_A-Service-holder_spring_locknew1,yes,1,26 x 14.1 x 10,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
+Outlines,H021_A-Service-holder_spring_lockold-1,yes,1,26 x 14.1 x 10,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
+Outlines,H022_A-Service-holder_spring_lockold1,yes,1,26 x 14.1 x 10,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
+Outlines,H078_H-Assembly-jig_load_cell-120,yes,1,28 x 12 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.27,0.11
+Outlines,H079_H-Assembly-jig_load_cell120,yes,1,28 x 12 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.27,0.11
+Outlines,H109_L-Dispatch-station_Journal_controller,yes,1,134 x 90 x 45,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.49,0.20
+Outlines,H112_L-Issue-rack_scale,yes,1,360 x 120 x 20,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,H114_L-Lot-gate_Receipt_controller,yes,1,140 x 70 x 65,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.50,0.20
+Outlines,H115_L-Recovery-bench_6061_scale,no,1,104 x 104 x 100,too big,second used mill,long mill,with clamps on the table,3,0.00,0.34,0.14
+Outlines,H118_L-Recovery-bench_Grade_scale,no,1,104 x 104 x 100,too big,second used mill,long mill,with clamps on the table,3,0.00,0.34,0.14
+Outlines,H120_L-Recovery-bench_Reuse_scale,no,1,104 x 104 x 100,too big,second used mill,long mill,with clamps on the table,3,0.00,0.34,0.14
+Outlines,H145_N06_Load_cell-1,no,1,115 x 80 x 10,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.23,0.09
+Outlines,H146_N06_Load_cell1,no,1,115 x 80 x 10,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.23,0.09
+Outlines,H170_N15_feed_NC_valve,no,1,180 x 48 x 28,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.38,0.15
+Outlines,H172_N15_return_NC_valve,no,1,180 x 48 x 28,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.38,0.15
+Outlines,J004_A-Datum-press_Linear_motor,yes,1,103 x 74 x 46,too big,second used mill,long mill,with clamps on the table,5,0.00,0.66,0.27
+Outlines,J007_A-Lead-comb_-1_Y_drive,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J009_A-Lead-comb_1_Y_drive,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J012_A-Lead-comb_braked_Z_servo,yes,1,94 x 60 x 45,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.29,0.12
+Outlines,J014_A-Regrip-cradle_Y_belt_servo,no,1,94 x 86 x 66.5,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,1.02,0.41
+Outlines,J015_A-Regrip-cradle_Y_belt_servo,no,1,139.75 x 103.25 x 60,too big,second used mill,long mill,with clamps on the table,3,0.00,1.27,0.51
+Outlines,J017_A-Regrip-cradle_Z_braked_screw,no,1,142 x 84.75 x 58.75,too big,second used mill,second used mill,with clamps on the table,5,0.00,1.32,0.53
+Outlines,J018_A-Regrip-cradle_Z_braked_screw,no,1,56 x 48 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.45,0.18
+Outlines,J020_A-Service-holder_braked_Y_feed,yes,1,182 x 106 x 60,too big,second used mill,second used mill,with clamps on the table,4,0.00,1.18,0.47
+Outlines,J027_C-Board-production_X_guide_motor,yes,1,90 x 90 x 90,metal stays behind,a shop with a wire,a shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",3,0.00,0.00,0.00
+Outlines,J028_C-Board-production_X_guide_motor,yes,1,114 x 96 x 76,too big,second used mill,long mill,with clamps on the table,4,0.00,1.35,0.54
+Outlines,J031_C-Board-production_Brake_lift_stage-1,yes,1,86 x 60.45 x 40.65,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",5,0.00,0.77,0.31
+Outlines,J033_C-Board-production_Brake_lift_stage-1,yes,1,550.25 x 66.25 x 35.05,too big,second used mill,long mill,with clamps on the table,2,0.00,0.70,0.28
+Outlines,J037_C-Board-production_Brake_lift_stage1,yes,1,550 x 66 x 35.05,too big,second used mill,long mill,with clamps on the table,2,0.00,0.71,0.28
+Outlines,J041_C-Dry-pattern-bench_linear_stage,no,1,47.38 x 32 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.37,0.15
+Outlines,J047_C-Forge-verification_Y_servo_-145,no,1,50 x 48 x 39,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",6,0.00,0.53,0.21
+Outlines,J048_C-Forge-verification_Y_servo_-145,no,1,64 x 42 x 21,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,3,0.00,0.00,0.00
+Outlines,J051_C-Forge-verification_Y_servo_115,no,1,50 x 48 x 39,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",6,0.00,0.53,0.21
+Outlines,J052_C-Forge-verification_Y_servo_115,no,1,39 x 36 x 24,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.30,0.12
+Outlines,J053_C-Offline-controls_Brake_belt_axis0,no,1,78 x 68 x 27.65,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.46,0.18
+Outlines,J057_C-Offline-controls_Brake_belt_axis1,no,1,48 x 41.5 x 40,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.40,0.16
+Outlines,J058_C-Offline-controls_Brake_belt_axis1,no,1,68 x 40 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.39,0.16
+Outlines,J064_C-Offline-controls_Braked_vertical_guide,no,1,47.38 x 30 x 26,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.39,0.16
+Outlines,J066_C-Offline-controls_Braked_vertical_guide,no,1,44 x 40 x 35,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,3,0.00,0.00,0.00
+Outlines,J069_C-Passive-scanner_Servo_wedge_liftL,yes,1,80 x 51.05 x 40,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.94,0.38
+Outlines,J071_C-Passive-scanner_Servo_wedge_liftL,yes,1,44 x 41 x 40,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,3,0.00,0.00,0.00
+Outlines,J073_C-Passive-scanner_Servo_wedge_liftR,yes,1,28 x 13.6 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J075_C-Passive-scanner_Servo_wedge_liftR,yes,1,50.5 x 44 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.35,0.14
+Outlines,J076_C-Receiver-adapter_linear_motor-1,no,1,82 x 20 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J077_C-Receiver-adapter_linear_motor-1,no,1,316 x 60 x 44.05,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,1.49,0.60
+Outlines,J079_C-Receiver-adapter_linear_motor1,no,1,78 x 20 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J080_C-Receiver-adapter_linear_motor1,no,1,286 x 61 x 44.05,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,1.62,0.65
+Outlines,J087_E-Distribution_Servo_guide_-135,no,1,94 x 94 x 66.5,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,1.04,0.42
+Outlines,J090_E-Distribution_Servo_guide_105,no,1,94 x 94 x 66.5,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,1.05,0.42
+Outlines,J091_E-Distribution_Braked_guided_ram,no,1,103 x 77 x 54.5,too big,second used mill,long mill,with clamps on the table,3,0.00,0.83,0.33
+Outlines,J093_E-Distribution_Braked_guided_ram,no,1,106 x 40 x 35,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.22,0.09
+Outlines,J098_E-Drive_Brake_screw_stage,yes,1,113 x 42 x 40,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.26,0.10
+Outlines,J100_E-Harness_-1telescopic_servo,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J102_E-Harness_1telescopic_servo,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J106_E-Linear_F240_X_motor_rail,no,1,78 x 55 x 37,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.68,0.27
+Outlines,J107_E-Linear_F240_X_motor_rail,no,1,130 x 68 x 48,too big,second used mill,long mill,with clamps on the table,5,0.00,0.44,0.18
+Outlines,J109_E-Linear_Y_servo_guide,no,1,82 x 55 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J111_E-Linear_braked_Z_slide,no,1,84.3 x 78 x 67,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",2,0.00,0.48,0.19
+Outlines,J113_E-Metrology_Y_servo_rail,no,1,155 x 117.5 x 21.5,too big,second used mill,second used mill,with clamps on the table,5,0.00,1.47,0.59
+Outlines,J114_E-Metrology_Y_servo_rail,no,1,94 x 90 x 68,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,3.27,1.31
+Outlines,J115_E-Metrology_Y_servo_rail,no,1,143 x 90 x 76,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",2,0.00,0.96,0.38
+Outlines,J123_E-Rotary_braked_Z_guide-40,no,1,66 x 59 x 36,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",5,0.00,0.47,0.19
+Outlines,J129_E-Storage_Braked_screw_Z,no,1,111.55 x 38 x 38,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.49,0.19
+Outlines,J130_E-Storage_Braked_screw_Z,no,1,116.45 x 70 x 34,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.77,0.31
+Outlines,J134_H-Assembly-jig_linear_motor,yes,1,64 x 9 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J135_H-Assembly-jig_linear_motor,yes,1,48 x 48 x 28.85,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.57,0.23
+Outlines,J136_H-Assembly-jig_linear_motor,yes,1,136.9 x 20 x 6,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J138_H-Assembly-jig_Z_servo,yes,1,89 x 66 x 56,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.38,0.55
+Outlines,J141_H-Datum-fixture_Servo_rail,no,1,223 x 110 x 48,too big,second used mill,long mill,with clamps on the table,4,0.00,0.97,0.39
+Outlines,J145_H-Datum-fixture_Brake_ram,no,1,20 x 8 x 2.5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J150_H-Finishing_X_screw_stage,no,1,64 x 38 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.44,0.17
+Outlines,J151_H-Finishing_Servo_way-1,no,1,501.5 x 60 x 38.75,too big,second used mill,long mill,with clamps on the table,3,0.00,1.06,0.43
+Outlines,J152_H-Finishing_Servo_way-1,no,1,94 x 92 x 80,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,4,0.00,0.00,0.00
+Outlines,J160_H-Form-press_Servo_track,yes,1,82 x 25 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J161_H-Form-press_Servo_track,yes,1,94 x 90 x 57.55,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.93,0.37
+Outlines,J162_H-Form-press_Servo_track,yes,1,94 x 92 x 57.55,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,1.22,0.49
+Outlines,J165_H-Mill-drill_X_servo_way-1,no,1,120.9 x 20 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J169_H-Mill-drill_X_servo_way1,no,1,120.9 x 20 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J174_H-Mill-drill_Clamp_drive,no,1,41 x 33 x 30,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.36,0.14
+Outlines,J181_H-Mill-drill_Braked_servo_Z,no,1,121.9 x 20 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J182_H-Mill-drill_Braked_servo_Z,no,1,42 x 42 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",5,0.00,0.51,0.20
+Outlines,J187_H-Polymer_transfer_drive-1,yes,1,93.5 x 74 x 40,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.26,0.10
+Outlines,J190_H-Polymer_transfer_drive-1_second_stage,yes,1,68 x 52 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.47,0.19
+Outlines,J191_H-Polymer_transfer_drive-1_second_stage,yes,1,58 x 40 x 37,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,2,0.00,0.00,0.00
+Outlines,J193_H-Polymer_transfer_drive1,yes,1,93.5 x 74 x 40,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.26,0.10
+Outlines,J197_H-Polymer_transfer_drive1_second_stage,yes,1,58 x 40 x 37,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,2,0.00,0.00,0.00
+Outlines,J199_H-Polymer_Y_linear_motor-1,yes,1,64 x 28 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
+Outlines,J202_H-Polymer_Y_linear_motor1,yes,1,64 x 28 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
+Outlines,J207_H-Polymer_Z_screw_module,yes,1,16 x 14 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J214_H-Stock-saw_Lock_screw-234,yes,1,57.5 x 45 x 29,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.63,0.25
+Outlines,J218_H-Stock-saw_Linear_motor_guide,yes,1,471.5 x 105 x 73.25,too big,second used mill,second used mill,with clamps on the table,3,0.00,2.32,0.93
+Outlines,J220_H-Stock-saw_Z_screw_column,yes,1,170 x 85.75 x 71.5,too big,second used mill,second used mill,with clamps on the table,4,0.00,1.53,0.61
+Outlines,J227_H-Turning_Guided_electric_lift,no,1,68 x 22 x 20,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.12,0.05
+Outlines,J233_L-Issue-rack_X_motor_guide-105,yes,1,370 x 60 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J239_L-Issue-rack_Y_linear_motor_guide-350,yes,1,138 x 84 x 48,too big,second used mill,long mill,with clamps on the table,3,0.00,0.72,0.29
+Outlines,J241_L-Issue-rack_Y_linear_motor_guide310,yes,1,94 x 90 x 66.5,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,1.04,0.42
+Outlines,J244_L-Issue-rack_braked_Z_track,yes,1,87.55 x 74 x 47,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.45,0.18
+Outlines,J245_L-Issue-rack_braked_Z_track,yes,1,50 x 40 x 35,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,3,0.00,0.00,0.00
+Outlines,J247_L-Lot-gate_Servo_linear_guide,yes,1,93 x 79 x 69,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.10,0.44
+Outlines,J249_L-Recovery-bench_X_belt_axis,no,1,94 x 82 x 58.5,too high with the metal that the bars need,second used mill,second used mill,in the vice,3,0.00,1.01,0.40
+Outlines,J251_L-Recovery-bench_Y_guided_belt,no,1,139.25 x 96 x 76.88,too big,second used mill,second used mill,with clamps on the table,4,0.00,1.33,0.53
+Outlines,J252_L-Recovery-bench_Braked_rack_drive,no,1,82 x 44 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J259_N01_jaw_drive-1,yes,1,130.5 x 70 x 60,too big,second used mill,second used mill,with clamps on the table,4,0.00,4.78,1.91
+Outlines,J261_N01_jaw_drive1,yes,1,44 x 40 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",5,0.00,0.63,0.25
+Outlines,J265_N01_jaw_drive1,yes,1,135.5 x 106 x 40,too big,second used mill,second used mill,with clamps on the table,4,0.00,2.89,1.16
+Outlines,J267_N01_linear_motor-1,yes,1,202.5 x 19 x 16,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.51,0.20
+Outlines,J273_N01_linear_motor1,yes,1,204.25 x 38 x 20,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.72,0.29
+Outlines,J276_N01_linear_motor1,yes,1,309 x 48.5 x 18,too big,second used mill,long mill,with clamps on the table,4,0.00,0.44,0.18
+Outlines,J285_N03_brakedZ,yes,1,44 x 40 x 24.85,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.57,0.23
+Outlines,J289_N03_brakedZ_second_stage,yes,1,62 x 42 x 39,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",5,0.00,0.77,0.31
+Outlines,J296_N04_encoded_belt_brake,yes,1,20 x 6 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J300_N05_linear_drive,no,1,82 x 22 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J303_N05_Y_servo_way,no,1,77 x 60 x 2.5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,J309_N06_Y_belt_way-1,no,1,62 x 41 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.38,0.15
+Outlines,J311_N06_Y_belt_way-1,no,1,60 x 48 x 33,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.52,0.21
+Outlines,J315_N06_Y_belt_way1,no,1,62 x 41 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.33,0.13
+Outlines,J317_N06_Y_belt_way1,no,1,70 x 44 x 24,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.48,0.19
+Outlines,J318_N06_Lift_screw-1,no,1,38 x 19 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,3,0.00,0.17,0.07
+Outlines,J321_N06_Lift_screw-1,no,1,67.73 x 46 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",6,0.00,0.96,0.38
+Outlines,J335_N07_shear_drive,yes,1,182 x 102.1 x 40,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.84,0.34
+Outlines,J338_N08_draw_servo,yes,1,567 x 89 x 77.25,too big,second used mill,second used mill,with clamps on the table,4,0.00,3.01,1.20
+Outlines,J339_N08_draw_servo,yes,1,89 x 84 x 48,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.55,0.22
+Outlines,J342_N08_Y_linear_motor-1,yes,1,108 x 60 x 24,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,J345_N08_Y_linear_motor1,yes,1,108 x 60 x 24,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,J346_N09_Linear_motor_trackL,yes,1,64.25 x 42 x 30,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.69,0.27
+Outlines,J355_N09_Gate_servo,yes,1,48 x 37.8 x 30,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.26,0.10
+Outlines,J358_N09_Servo_wedge_liftL,yes,1,77.5 x 38 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.49,0.20
+Outlines,J359_N09_Servo_wedge_liftL,yes,1,48.5 x 48 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.39,0.16
+Outlines,J363_N09_Servo_wedge_liftR,yes,1,546 x 59 x 26.5,too big,second used mill,long mill,with clamps on the table,2,0.00,0.56,0.22
+Outlines,J364_N09_Servo_wedge_liftR,yes,1,40 x 29 x 28,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,4,0.00,0.00,0.00
+Outlines,J365_N09_Servo_wedge_liftR,yes,1,48 x 39.5 x 18,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.35,0.14
+Outlines,J366_N10_servo_rail-1,yes,1,50.8 x 34 x 6.6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11
+Outlines,J367_N10_servo_rail-1,yes,1,136.95 x 70.1 x 60,too big,second used mill,long mill,with clamps on the table,4,0.00,1.76,0.70
+Outlines,J368_N10_servo_rail1,yes,1,64 x 22 x 6.6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.13,0.05
+Outlines,J371_N10_servo_rail0,yes,1,52 x 34 x 6.6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.14,0.06
+Outlines,J376_N10_nest_lift,yes,1,98 x 27 x 20,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",4,0.00,0.45,0.18
+Outlines,J378_N10_guided_lift-1,yes,1,121.8 x 88 x 80,too big,second used mill,long mill,with clamps on the table,4,0.00,1.09,0.44
+Outlines,J384_N11_Z_servo_guide,yes,1,60 x 12 x 1.5,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.05,0.02
+Outlines,J386_N14_X_motor,yes,1,382 x 64 x 43,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,3,0.00,1.15,0.46
+Outlines,J387_N14_X_motor,yes,1,124 x 111 x 98,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.66,0.26
+Outlines,J390_N14_-408_linear_motor,yes,1,100 x 76 x 49,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.95,0.38
+Outlines,J392_N14_408_linear_motor,yes,1,79 x 61 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.76,0.70
+Outlines,J399_N14_brake_drive,yes,1,94 x 78.85 x 42,too high with the metal that the bars need,second used mill,second used mill,in the vice,5,0.00,1.22,0.49
+Outlines,J402_N14_brake_drive,yes,1,59.73 x 46 x 21,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",2,0.00,0.44,0.18
+Outlines,J407_N15_belt_axis,no,1,99.5 x 48 x 35,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",4,0.00,0.27,0.11
+Outlines,J408_N15_guided_cam_drive,no,1,86.25 x 69 x 41.25,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.70,0.28
+Outlines,J409_N15_guided_cam_drive,no,1,123 x 81 x 71,too big,second used mill,long mill,with clamps on the table,3,0.00,1.00,0.40
+Outlines,J411_N15_lift_drive,no,1,44 x 36 x 20,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.37,0.15
+Outlines,J413_N15_lift_drive,no,1,48.85 x 46 x 38,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,4,0.00,0.00,0.00
+Outlines,J414_N16_X_drive_L,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J416_N16_X_drive_L,yes,1,351.45 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J417_N16_X_drive_R,yes,1,28.9 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J419_N16_X_drive_R,yes,1,351.45 x 20 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.06,0.02
+Outlines,J424_N16_Y_linear_motor_L,yes,1,471.9 x 14 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J426_N16_Y_linear_motor_R,yes,1,124 x 46 x 35,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.59,0.24
+Outlines,J428_N16_Y_linear_motor_R,yes,1,218 x 146.2 x 70,too big,second used mill,second used mill,with clamps on the table,3,0.00,7.72,3.09
+Outlines,J429_N16_Y_linear_motor_R,yes,1,48 x 41 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.27,0.11
+Outlines,J436_N16_Lift_stage_L,yes,1,60 x 53.33 x 40,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.52,0.21
+Outlines,J437_N16_Lift_stage_L,yes,1,20 x 8 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J439_N16_Lift_stage_R,yes,1,60 x 46 x 14,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.44,0.18
+Outlines,J440_N16_Lift_stage_R,yes,1,60 x 53.33 x 40,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,3,0.00,0.00,0.00
+Outlines,J441_N16_Lift_stage_R,yes,1,20 x 8 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J444_N18_Lift_drive_inner,yes,1,108 x 84 x 38,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.67,0.27
+Outlines,J447_N18_Lift_drive_outer,yes,1,108 x 84 x 38,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.72,0.29
+Outlines,J449_N18_Cross_wedge-1,yes,1,31 x 13 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.05,0.02
+Outlines,J453_N18_Cross_wedge1,yes,1,31 x 13 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.05,0.02
+Outlines,J458_N18_Origin_wedge-1,yes,1,52 x 42 x 38,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.34,0.14
+Outlines,J462_N19_Servo_rail-355,yes,1,60 x 47.5 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J463_N19_Servo_rail315,yes,1,60 x 47.5 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J467_N19_Cascade_1_0,yes,1,120 x 74 x 33,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.52,0.21
+Outlines,J470_N19_Cascade_0_0,yes,1,68 x 58.55 x 32,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.61,0.25
+Outlines,J472_N19_Cascade_0_0,yes,1,115 x 32 x 30,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.17,0.07
+Outlines,J473_S-Dry-exchange_entry_slide,no,1,82 x 32 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.13,0.05
+Outlines,J474_S-Dry-exchange_entry_slide,no,1,124 x 66 x 51.65,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.71,0.28
+Outlines,J475_S-Dry-exchange_entry_slide,no,1,142.5 x 97 x 63,too big,second used mill,second used mill,with clamps on the table,3,0.00,1.26,0.50
+Outlines,J477_S-Dry-exchange_exit_slide,no,1,124 x 66 x 51.65,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.71,0.28
+Outlines,J478_S-Dry-exchange_exit_slide,no,1,142.5 x 97 x 63,too big,second used mill,second used mill,with clamps on the table,3,0.00,1.26,0.50
+Outlines,J479_S-Dry-exchange_Brake_linear_motor_Y,no,1,558 x 82 x 51.5,too big,second used mill,second used mill,with clamps on the table,4,0.00,2.01,0.80
+Outlines,J481_S-Reference-witness_Linear_motor_track,yes,1,24.45 x 7 x 1,no flat face at its ends,second used mill,second used mill,"under fingers on a flat plate, a person finds its edge",1,0.00,0.05,0.02
+Outlines,J488_S-Service-cassette_PlugDrive,no,1,58 x 48 x 27.75,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.31,0.13
+Outlines,J493_S-Service-cassette_BrakeLift,no,1,20 x 8 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J494_S-Service-cassette_BrakeLift,no,1,153 x 56 x 45,too big,second used mill,second used mill,with clamps on the table,5,0.00,0.59,0.23
+Outlines,J496_S-Utility-witness_Encoder_belt_axis,yes,1,94 x 60 x 45,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",3,0.00,0.32,0.13
+Outlines,J497_S-Utility-witness_Encoder_belt_axis,yes,1,74 x 60 x 21,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.06,0.43
+Outlines,J503_N16_Y_linear_motor_R,yes,1,32 x 17.2 x 14,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.32,0.13
+Programs,Jigs_J02,yes,1,98 x 60 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Jigs_J05,yes,1,240 x 106 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Jigs_J08,yes,1,525 x 240 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.33,0.13
+Programs,Jigs_J09,yes,1,545 x 360 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.34,0.14
+Programs,Jigs_J13,yes,1,172 x 124 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Jigs_J14,yes,1,239 x 172 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,Jigs_J16,yes,1,290 x 207 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
+Programs,Jigs_J18,yes,1,550 x 340 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
+Programs,Jigs_J24,yes,1,260 x 154 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,Jigs_J25,yes,1,60 x 60 x 20,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,L-Dispatch-station_001,yes,1,338 x 246 x 184,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.22,0.09
+Outlines,L-Dispatch-station_004,yes,1,150 x 144 x 108,too big,second used mill,second used mill,with clamps on the table,6,0.00,0.95,0.38
+Programs,L-Dispatch-station_006,yes,1,128 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,L-Dispatch-station_007,yes,1,128 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,L-Dispatch-station_012,yes,1,335 x 120 x 6,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,L-Dispatch-station_022,yes,1,565 x 196 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.19,0.08
+Programs,L-Dispatch-station_023,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,L-Dispatch-station_024,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,L-Dispatch-station_025,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,L-Dispatch-station_026,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,L-Issue-rack_001,yes,1,760 x 500 x 7,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.51,0.20
+Outlines,L-Issue-rack_005,yes,1,360 x 120 x 25,too big,second used mill,long mill,with clamps on the table,3,0.00,0.75,0.30
+Programs,L-Issue-rack_014,yes,1,338 x 40 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.10,0.04
+Programs,L-Issue-rack_015,yes,1,338 x 40 x 40,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,L-Issue-rack_016,yes,1,338 x 40 x 40,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,L-Issue-rack_017,yes,1,338 x 40 x 40,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,L-Issue-rack_020,yes,1,700 x 231 x 62,too big,first used mill,long mill,with clamps on the table,2,0.00,0.13,0.05
+Programs,L-Issue-rack_021,yes,1,772 x 512 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.21,0.09
+Programs,L-Lot-gate_001,yes,1,400 x 248 x 220,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.29,0.12
+Programs,L-Lot-gate_007,yes,1,140 x 50 x 6,too big,second used mill,long mill,with clamps on the table,3,0.00,0.14,0.06
+Programs,L-Lot-gate_008,yes,1,330 x 105 x 6,too big,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Programs,L-Lot-gate_016,yes,1,300 x 52 x 6,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Programs,L-Lot-gate_017,yes,1,632 x 236 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.26,0.10
+Programs,L-Recovery-bench_001,no,1,690 x 600 x 377,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.47,0.19
+Programs,L-Recovery-bench_015,no,1,72 x 72 x 70,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,L-Recovery-bench_016,no,1,68 x 68 x 4,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,L-Recovery-bench_024,no,1,118 x 44 x 20,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,L-Recovery-bench_028,no,1,702 x 617 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,N01_005,yes,1,2436 x 100 x 60,too big,first used mill,long mill,"with clamps on the table, each side in 3 clampings",9,1.00,0.34,0.14
+Programs,N01_007,yes,1,2436 x 100 x 60,too big,first used mill,long mill,"with clamps on the table, each side in 3 clampings",9,1.00,0.34,0.14
+Programs,N01_011,yes,1,586 x 160 x 40,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.46,0.18
+Programs,N01_023,yes,1,184 x 86 x 28,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.22,0.09
+Programs,N01_033,yes,1,150 x 148 x 12,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.22,0.09
+Programs,N01_034,yes,1,150 x 148 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.20,0.08
+Programs,N01_036,yes,1,250 x 29.24 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N01_037,yes,1,250 x 29.24 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N01_038,yes,1,250 x 29.24 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N01_039,yes,1,250 x 29.24 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,N01_040,yes,1,800 x 800 x 54,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.56,0.23
+Outlines,N01_041,yes,1,716.5 x 40 x 14,too big,first used mill,long mill,with clamps on the table,4,0.00,0.36,0.14
+Outlines,N01_042,yes,1,668.5 x 40 x 14,too big,first used mill,long mill,with clamps on the table,4,0.00,0.36,0.14
+Programs,N01_045,yes,1,1210 x 40 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.23,0.09
+Programs,N01_046,yes,1,1210 x 40 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.23,0.09
+Programs,N01_050,yes,1,100 x 96 x 5,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,N01_056,yes,1,274 x 15 x 15,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,N01_064,yes,1,274 x 15 x 15,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Outlines,N01_089,yes,1,756 x 174 x 12,too big,first used mill,long mill,with clamps on the table,2,0.00,0.24,0.09
+Outlines,N01_X2_jaw_drive-1_rail,yes,1,169.9 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.20,0.08
+Programs,N02_001,yes,1,490 x 230 x 8,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.24,0.10
+Programs,N02_006,yes,1,41 x 10 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N02_013,yes,1,186 x 28 x 12,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.14,0.06
+Programs,N02_022,yes,1,14 x 14 x 3,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N02_023,yes,1,14 x 14 x 3,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N02_024,yes,1,14 x 14 x 3,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N02_029,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.13,0.05
+Programs,N03_001,yes,1,600 x 450 x 312,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.23,0.09
+Programs,N03_002,yes,1,200 x 160 x 100,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.17,0.07
+Programs,N03_026,yes,1,117 x 28 x 25,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N03_027,yes,1,118 x 36 x 28,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.17,0.07
+Programs,N03_028,yes,1,612 x 462 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,N03_029,yes,1,334 x 45 x 40,too big,second used mill,long mill,with clamps on the table,6,0.00,0.37,0.15
+Programs,N04_001,yes,1,760 x 600 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.39,0.16
+Programs,N04_002,yes,1,530 x 62 x 50,too big,second used mill,long mill,with clamps on the table,2,0.00,0.22,0.09
+Programs,N04_008,yes,1,370 x 108 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,N04_009,yes,1,370 x 108 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.07,0.03
+Programs,N04_011,yes,1,230 x 183 x 6,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.10,0.04
+Programs,N04_018,yes,1,8 x 6 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,N04_019,yes,1,8 x 6 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,N04_020,yes,1,10 x 6 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,N04_026,yes,1,240 x 100 x 35,too big,second used mill,long mill,with clamps on the table,3,0.00,0.16,0.06
+Programs,N04_027,yes,1,390 x 60 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N04_029,yes,1,290 x 40 x 12,too big,second used mill,long mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N04_030,yes,1,772 x 612 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.21,0.09
+Outlines,N04_X2_X_cam_box_housing,yes,1,94 x 37.1 x 35,cutter too long over so high a blank,second used mill,second used mill,"in the vice, with a longer holder",3,0.00,0.39,0.16
+Outlines,N04_Y5_Y_cam_box_housing,yes,1,94 x 41.1 x 40,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.67,0.27
+Programs,N05_002,no,1,108 x 18 x 18,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N05_003,no,1,108 x 18 x 18,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N05_004,no,1,110 x 100 x 14,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.11,0.04
+Programs,N05_005,no,1,110 x 100 x 14,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.16,0.07
+Programs,N05_009,no,1,320 x 136 x 15,too big,second used mill,long mill,with clamps on the table,2,0.00,0.16,0.06
+Outlines,N05_010,no,1,40 x 15 x 14,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.17,0.07
+Outlines,N05_011,no,1,40 x 15 x 14,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.17,0.07
+Programs,N05_012,no,1,24 x 6.6 x 6.6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Outlines,N05_014,no,1,40 x 15 x 14,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.17,0.07
+Programs,N05_015,no,1,24 x 6.6 x 6.6,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_022,no,1,16 x 14 x 14,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.08,0.03
+Programs,N05_029,no,1,16 x 14 x 14,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.08,0.03
+Programs,N05_033,no,1,26 x 26 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_034,no,1,26 x 26 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_035,no,1,26 x 26 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_036,no,1,26 x 26 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_037,no,1,26 x 26 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N05_039,no,1,1170 x 230 x 12,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,N05_040,no,1,1602 x 242 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.33,0.13
+Programs,N05_041,no,1,150 x 102 x 4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.21,0.08
+Programs,N06_001,no,1,600 x 470 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.56,0.22
+Programs,N06_011,no,1,175 x 40 x 20,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.22,0.09
+Programs,N06_013,no,1,135 x 30 x 7,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N06_014,no,1,135 x 30 x 7,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N06_023,no,1,807 x 482 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",2,0.17,0.20,0.08
+Programs,N06_024,no,1,116 x 48 x 40.8,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N06_025,no,1,116 x 48 x 40.8,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N06_026,no,1,116 x 48 x 40.8,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N06_027,no,1,116 x 48 x 40.8,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,N06_X1_Closing_slide-1_slider_jaw-1,no,1,60.9 x 40.1 x 25.5,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.61,0.64
+Outlines,N06_X1_Closing_slide1_slider_jaw1,no,1,58.2 x 56.6 x 31.5,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,2.14,0.86
+Outlines,N06_Y2_Y_belt_way-1_rail,no,1,636.8 x 32 x 8,too big,first used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
+Outlines,N06_Y2_Y_belt_way1_rail,no,1,636.8 x 32 x 8,too big,first used mill,long mill,with clamps on the table,2,0.00,0.23,0.09
+Programs,N07_001,yes,1,810 x 570 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.49,0.20
+Programs,N07_008,yes,1,230 x 100 x 28,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.09,0.04
+Programs,N07_027,yes,1,137 x 44 x 36,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N07_029,yes,1,137 x 44 x 36,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N07_039,yes,1,342 x 70 x 46,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,N07_041,yes,1,822 x 585 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.21,0.09
+Outlines,N07_042,yes,1,148 x 60 x 30,too big,second used mill,long mill,with clamps on the table,3,0.00,0.48,0.19
+Outlines,N07_043,yes,1,54 x 54 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.18,0.07
+Outlines,N07_Y2_Y_servo_rail_second_stage_rail,yes,1,354.4 x 20 x 8,too big,second used mill,long mill,with clamps on the table,2,0.00,0.23,0.09
+Outlines,N07_Z7_lift_servo-1_slider_lift,yes,1,47.4 x 43.1 x 10.5,both sides reach below the bars,second used mill,second used mill,in the vice on parallels,3,0.00,0.56,0.23
+Programs,N08_001,yes,1,880 x 600 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.66,0.26
+Programs,N08_002,yes,1,211 x 192 x 15,too big,second used mill,long mill,with clamps on the table,2,0.00,0.36,0.14
+Programs,N08_003,yes,1,192 x 176 x 75,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.18,0.07
+Programs,N08_005,yes,1,91 x 36 x 26,cutter too long over so high a blank,second used mill,second used mill,"in the vice, with a longer holder",1,0.00,0.05,0.02
+Programs,N08_007,yes,1,450 x 114 x 14,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,N08_008,yes,1,450 x 114 x 14,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,N08_021,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N08_022,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N08_049,yes,1,310 x 40 x 40,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,N08_050,yes,1,310 x 40 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N08_051,yes,1,310 x 40 x 40,too big,second used mill,long mill,with clamps on the table,3,0.00,0.15,0.06
+Programs,N08_052,yes,1,310 x 40 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N08_055,yes,1,892 x 819.5 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.34,0.14
+Programs,N08_056,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_057,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_058,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_059,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_060,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_061,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_062,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N08_063,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,N08_Z4_Z_servo_housing,yes,1,110 x 60 x 50,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.60,0.24
+Programs,N09_001,yes,1,640 x 600 x 339,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.57,0.23
+Programs,N09_007,yes,1,210 x 92 x 24,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.12,0.05
+Programs,N09_008,yes,1,210 x 92 x 24,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.12,0.05
+Programs,N09_010,yes,1,356 x 232 x 12,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,N09_011,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N09_012,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N09_035,yes,1,245 x 25 x 18,too big,second used mill,long mill,with clamps on the table,3,0.00,0.16,0.06
+Programs,N09_038,yes,1,819.5 x 652 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.29,0.12
+Programs,N09_039,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_040,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_041,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_042,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_043,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_044,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_045,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N09_046,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,N09_049,yes,1,540 x 248 x 14,too big,second used mill,long mill,with clamps on the table,4,0.00,0.57,0.23
+Outlines,N09_Z3_Servo_wedge_liftL_rail,yes,1,103.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,2,0.00,0.13,0.05
+Programs,N10_020,yes,1,64 x 22 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,N10_021,yes,1,64 x 22 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Programs,N10_024,yes,1,224 x 20 x 18,too big,second used mill,long mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N10_025,yes,1,64 x 22 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,N10_027,yes,1,799.5 x 352 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.19,0.07
+Programs,N10_028,yes,1,116 x 48 x 15,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N10_029,yes,1,116 x 48 x 15,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N10_030,yes,1,116 x 48 x 15,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N10_031,yes,1,116 x 48 x 15,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N10_032,yes,1,116 x 48 x 40,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N10_033,yes,1,116 x 48 x 40,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,N10_X1_force_gripper_housing,yes,1,138 x 62.2 x 20,too big,second used mill,second used mill,with clamps on the table,5,0.00,0.93,0.37
+Outlines,N10_Z7_braked_shoe_cylinder_housing,yes,1,130 x 120 x 44,too big,second used mill,second used mill,with clamps on the table,3,0.00,1.01,0.41
+Programs,N11_001,yes,1,420 x 360 x 290,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.21,0.09
+Programs,N11_007,yes,1,240 x 100 x 10,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.05,0.02
+Programs,N11_008,yes,1,240 x 100 x 10,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.05,0.02
+Programs,N11_009,yes,1,198 x 100 x 12,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",2,0.00,0.09,0.04
+Programs,N11_011,yes,1,12 x 10 x 4.6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,N11_013,yes,1,12 x 10 x 4.6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.04,0.02
+Programs,N11_024,yes,1,432 x 377 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,N11_025,yes,1,68 x 44 x 20,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",4,0.00,0.41,0.17
+Programs,N12_001,yes,1,56 x 14 x 14,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.09,0.03
+Programs,N12_003,yes,1,56 x 14 x 14,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.09,0.03
+Programs,N12_005,yes,1,760 x 300 x 6,too big,first used mill,long mill,with clamps on the table,1,0.00,0.23,0.09
+Programs,N12_006,yes,1,105 x 56 x 16,too big,second used mill,long mill,with clamps on the table,2,0.00,0.13,0.05
+Programs,N12_022,yes,1,740 x 120 x 15,too big,first used mill,long mill,with clamps on the table,2,0.00,0.26,0.10
+Programs,N12_027,yes,1,600 x 150 x 77,too big,first used mill,long mill,with clamps on the table,1,0.00,0.20,0.08
+Programs,N12_032,yes,1,846 x 312 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,N13_001,yes,1,920 x 620 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.50,0.20
+Programs,N13_002,yes,1,280 x 140 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.14,0.06
+Programs,N13_006,yes,1,520 x 120 x 30,too big,second used mill,long mill,with clamps on the table,2,0.00,0.23,0.09
+Programs,N13_007,yes,1,480 x 50 x 32,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N13_010,yes,1,80 x 60 x 5,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,N13_012,yes,1,20 x 20 x 8,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N13_013,yes,1,20 x 20 x 8,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N13_024,yes,1,38 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N13_025,yes,1,38 x 12 x 12,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N13_033,yes,1,932 x 632 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.24,0.10
+Outlines,N13_X1_Index_actuator_housing,yes,1,56 x 40 x 30,metal stays behind,a shop with a wire,a shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",3,0.00,0.00,0.00
+Outlines,N14_001,yes,1,294 x 64 x 60,too big,second used mill,long mill,with clamps on the table,4,0.00,0.70,0.28
+Outlines,N14_002,yes,1,294 x 64 x 60,too big,second used mill,long mill,with clamps on the table,3,0.00,0.65,0.26
+Outlines,N14_003,yes,1,294 x 64 x 60,too big,second used mill,second used mill,with clamps on the table,5,0.00,0.77,0.31
+Outlines,N14_004,yes,1,294 x 64 x 60,too big,second used mill,long mill,with clamps on the table,4,0.00,0.71,0.28
+Programs,N14_023,yes,1,860 x 40 x 5,too big,first used mill,long mill,with clamps on the table,2,0.00,0.11,0.04
+Programs,N14_026,yes,1,106 x 40 x 10,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N14_027,yes,1,860 x 50 x 5,too big,first used mill,long mill,with clamps on the table,2,0.00,0.21,0.09
+Programs,N14_028,yes,1,860 x 40 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
+Programs,N14_030,yes,1,888 x 812 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.36,0.14
+Programs,N14_031,yes,1,108 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N14_032,yes,1,108 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N14_033,yes,1,108 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N14_034,yes,1,108 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N14_035,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N14_036,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N14_037,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N14_038,yes,1,116 x 48 x 48,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N14_039,yes,1,294 x 48 x 35,too big,second used mill,long mill,with clamps on the table,3,0.00,0.16,0.06
+Programs,N14_040,yes,1,294 x 48 x 35,too big,second used mill,long mill,with clamps on the table,3,0.00,0.16,0.06
+Programs,N14_041,yes,1,294 x 48 x 35,too big,second used mill,long mill,with clamps on the table,3,0.00,0.14,0.06
+Programs,N14_042,yes,1,294 x 48 x 35,too big,second used mill,long mill,with clamps on the table,3,0.00,0.14,0.06
+Outlines,N14_Y2_-408_linear_motor_rail,yes,1,633.4 x 27 x 8,too big,first used mill,long mill,with clamps on the table,1,0.00,0.23,0.09
+Outlines,N14_Y2_408_linear_motor_rail,yes,1,596.9 x 20 x 8,too big,first used mill,long mill,with clamps on the table,2,0.00,0.43,0.17
+Programs,N15_001,no,1,560 x 400 x 375,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.23,0.09
+Programs,N15_011,no,1,20 x 20 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,N15_019,no,1,130 x 50 x 20,D8 comes 4.7 mm below the blank,second used mill,long mill,"in the vice, free below the hole",1,0.00,0.05,0.02
+Programs,N15_021,no,1,164 x 145 x 100,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.14,0.06
+Programs,N15_039,no,1,609 x 412 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,N15_X1_locking_gripper_slider_feed,no,1,125 x 59.4 x 11.5,too big,second used mill,long mill,with clamps on the table,3,0.00,0.97,0.39
+Outlines,N15_Y2_belt_axis_coupling_housing,no,1,44.3 x 42.3 x 40,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,3,0.00,0.00,0.00
+Programs,N16_007,yes,1,18 x 10 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N16_008,yes,1,18 x 10 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N16_009,yes,1,18 x 10 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N16_010,yes,1,18 x 10 x 10,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N16_013,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N16_014,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N16_027,yes,1,840 x 590 x 350,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.61,0.25
+Programs,N16_028,yes,1,240 x 179.88 x 20,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.26,0.10
+Programs,N16_029,yes,1,240 x 179.88 x 20,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.18,0.07
+Programs,N16_033,yes,1,770 x 434 x 18,too big,first used mill,long mill,with clamps on the table,2,0.00,0.33,0.13
+Programs,N16_035,yes,1,852 x 814.5 x 10,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.33,0.13
+Programs,N16_036,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_037,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_038,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_039,yes,1,116 x 48 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_040,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_041,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_042,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_043,yes,1,119 x 30.75 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N16_044,yes,1,540 x 320 x 8,too big,second used mill,long mill,with clamps on the table,2,0.00,0.21,0.09
+Outlines,N16_049,yes,1,540 x 230 x 14,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.56,0.22
+Outlines,N16_F8_Pressure_servo_housing,yes,1,100 x 48 x 45,cutter too long over so high a blank,second used mill,second used mill,"in the vice, with a longer holder",3,0.00,0.64,0.26
+Outlines,N16_Y3_Y_linear_motor_R_rail,yes,1,501.8 x 32 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.27,0.11
+Programs,N17_001,yes,1,850 x 250 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.31,0.12
+Programs,N17_021,yes,1,850 x 370 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,N17_022,yes,1,850 x 370 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
+Programs,N17_024,yes,1,862 x 262 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.28,0.11
+Outlines,N17_025,yes,1,850 x 250 x 5,too big,first used mill,long mill,with clamps on the table,2,0.00,0.50,0.20
+Outlines,N17_026,yes,1,740 x 120 x 26,too big,first used mill,long mill,with clamps on the table,4,0.00,0.69,0.28
+Programs,N18_001,yes,1,620 x 540 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.22,0.09
+Programs,N18_002,yes,1,1055 x 620 x 8,too big,first used mill,first used mill,"with clamps on the table, each side in 4 clampings",8,1.00,0.37,0.15
+Programs,N18_005,yes,1,540 x 220 x 16,too big,second used mill,long mill,with clamps on the table,2,0.00,0.48,0.19
+Programs,N18_016,yes,1,200 x 85 x 6,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.09,0.04
+Programs,N18_018,yes,1,200 x 35 x 3,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,N18_032,yes,1,1055 x 320 x 20,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.24,0.10
+Programs,N18_033,yes,1,1055 x 320 x 20,too big,first used mill,first used mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.32,0.13
+Programs,N18_034,yes,1,580 x 76 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N18_035,yes,1,620 x 245 x 8,too big,first used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N18_036,yes,1,580 x 76 x 20,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N18_041,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N18_042,yes,1,132 x 18 x 12,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.08,0.03
+Programs,N18_049,yes,1,580 x 244 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N18_050,yes,1,580 x 244 x 12,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N18_051,yes,1,620 x 190 x 8,too big,first used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,N18_052,yes,1,620 x 580 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.17,0.07
+Programs,N19_001,yes,1,350 x 342 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.16,0.07
+Programs,N19_002,yes,1,350 x 342 x 40,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,N19_003,yes,1,200 x 9 x 7,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,N19_004,yes,1,200 x 13 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.12,0.05
+Programs,N19_015,yes,1,8 x 8 x 7,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.04,0.02
+Programs,N19_035,yes,1,710 x 206 x 18,too big,first used mill,long mill,with clamps on the table,1,0.00,0.21,0.09
+Programs,N19_036,yes,1,722 x 597 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.32,0.13
+Programs,N19_037,yes,1,217 x 48 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_038,yes,1,217 x 48 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_039,yes,1,217 x 48 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_040,yes,1,217 x 48 x 12,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_041,yes,1,234 x 39.1 x 32.3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_042,yes,1,234 x 39.1 x 32.3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_043,yes,1,234 x 39.1 x 32.3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_044,yes,1,234 x 39.1 x 32.3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,N19_046,yes,1,102 x 42 x 8,too big,second used mill,long mill,with clamps on the table,2,0.00,0.10,0.04
+Outlines,N19_Z3_Cascade_1_0_rail,yes,1,141.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Outlines,N19_Z4_Cascade_0_0_rail,yes,1,120.9 x 20 x 8,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.13,0.05
+Programs,N20_003,no,1,420 x 55 x 52,"it is welded, not a block",second used mill,long mill,"in the vice on parallels, clamped on its foot",3,0.00,0.14,0.06
+Outlines,N20_008,no,1,350 x 64 x 10,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,0.50,0.20
+Programs,N20_009,no,1,350 x 5 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,N20_010,no,1,350 x 5 x 2,no place for the clamps,second used mill,long mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Programs,N20_020,no,1,524 x 10 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,N20_023,no,1,618 x 536 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",6,0.50,0.32,0.13
+Outlines,N20_Z3_Lift_slide-1_housing,no,1,20 x 16 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Outlines,N20_Z3_Lift_slide1_housing,no,1,20 x 16 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
+Programs,S-Dry-exchange_001,no,1,580 x 440 x 240,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.36,0.14
+Programs,S-Dry-exchange_004,no,1,580 x 170 x 4,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.06
+Outlines,S-Dry-exchange_006,no,1,150 x 144 x 64,too big,second used mill,second used mill,with clamps on the table,3,0.00,1.07,0.43
+Programs,S-Dry-exchange_026,no,1,184 x 170 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.12,0.05
+Programs,S-Dry-exchange_030,no,1,592 x 452 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Programs,S-Reference-witness_001,yes,1,480 x 260 x 250,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.46,0.18
+Programs,S-Reference-witness_019,yes,1,50.68 x 40 x 40,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",1,0.17,0.05,0.02
+Programs,S-Reference-witness_024,yes,1,420 x 258 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,S-Reference-witness_025,yes,1,420 x 258 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,S-Reference-witness_026,yes,1,258 x 252 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,S-Reference-witness_027,yes,1,258 x 252 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,S-Reference-witness_028,yes,1,420 x 260 x 4,too big,second used mill,long mill,with clamps on the table,1,0.00,0.09,0.04
+Programs,S-Reference-witness_029,yes,1,492 x 272 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.13,0.05
+Programs,S-Service-cassette_001,no,1,600 x 420 x 300,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.19,0.07
+Programs,S-Service-cassette_003,no,1,108 x 96 x 20,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",2,0.00,0.12,0.05
+Programs,S-Service-cassette_012,no,1,102 x 90 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.07,0.03
+Programs,S-Service-cassette_019,no,1,300 x 120 x 20,too big,second used mill,long mill,with clamps on the table,4,0.00,0.24,0.10
+Programs,S-Service-cassette_024,no,1,612 x 432 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,S-Service-cassette_Z3_BrakeLift_coupling_housing,no,1,42.3 x 42.3 x 40,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,3,0.00,0.00,0.00
+Programs,S-Utility-witness_001,yes,1,460 x 360 x 7,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.28,0.11
+Programs,S-Utility-witness_003,yes,1,240 x 90 x 16,too big,second used mill,long mill,with clamps on the table,3,0.00,0.17,0.07
+Programs,S-Utility-witness_032,yes,1,170 x 138 x 80,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.06,0.02
+Programs,S-Utility-witness_033,yes,1,577 x 472 x 10,too big,first used mill,long mill,with clamps on the table,1,0.00,0.17,0.07
+Programs,S-Utility-witness_034,yes,1,116 x 48 x 46.92,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,S-Utility-witness_035,yes,1,116 x 48 x 46.92,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,S-Utility-witness_036,yes,1,116 x 48 x 46.92,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,S-Utility-witness_037,yes,1,116 x 48 x 46.92,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.05,0.02
+Outlines,feeds_A-Regrip-cradle_Y4_bar,no,1,580 x 30 x 15,too big,second used mill,long mill,with clamps on the table,2,0.00,0.32,0.13
+Outlines,feeds_C-Receiver_matrix_angle_1,yes,1,16 x 16 x 14,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Outlines,feeds_C-Receiver_matrix_angle_2,yes,1,16 x 16 x 14,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,3,0.00,0.20,0.08
+Outlines,feeds_E-Conversion_Y1_belt_clamp,no,1,40 x 22.5 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.39,0.16
+Outlines,feeds_E-Winder_coupler_sleeve,no,1,40 x 12 x 10,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,4,0.00,0.00,0.00
+Outlines,feeds_N01_F4_a_plate_inner,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11
+Outlines,feeds_N01_F4_a_plate_outer,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.29,0.11
+Outlines,feeds_N01_F4_b_plate_inner,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11
+Outlines,feeds_N01_F4_b_plate_outer,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.29,0.11
+Outlines,feeds_N01_stub_shaft_stub_shaft,yes,1,99 x 32 x 31.969,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",4,0.67,2.74,1.09
+Outlines,feeds_N07_F13_lever,yes,1,58 x 18 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N07_F13_plate,yes,1,99 x 59 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
+Outlines,feeds_N07_press_a_column,yes,1,105 x 44 x 39,too big,second used mill,long mill,with clamps on the table,2,0.00,0.24,0.10
+Outlines,feeds_N07_press_a_ram_plate,yes,1,59.8 x 48 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.24,0.09
+Outlines,feeds_N07_press_b_column,yes,1,105 x 44 x 39,too big,second used mill,long mill,with clamps on the table,2,0.00,0.24,0.10
+Outlines,feeds_N07_press_b_ram_plate,yes,1,59.8 x 48 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.38,0.15
+Outlines,feeds_N07_scorer_a_bridge,yes,1,50 x 11 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.12,0.05
+Outlines,feeds_N07_scorer_b_bridge,yes,1,50 x 11 x 6,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.12,0.05
+Outlines,feeds_N08_F6_cheek_left,yes,1,46 x 43 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.12,0.05
+Outlines,feeds_N08_F6_cheek_right,yes,1,46 x 43 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.12,0.05
+Outlines,feeds_N08_F6_grooved_plate,yes,1,192 x 160 x 14.5,too big,second used mill,second used mill,with clamps on the table,4,0.00,1.03,0.41
+Outlines,feeds_N08_F6_motor_bracket,yes,1,54 x 52 x 36,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.82,0.33
+Outlines,feeds_N09_F4_coil_frame,yes,1,132 x 83 x 24.4,too big,second used mill,second used mill,with clamps on the table,5,0.00,4.19,1.68
+Outlines,feeds_N11_Y2_a_side_free,yes,1,260 x 42.075 x 4,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.14,0.06
+Outlines,feeds_N11_Y2_a_side_motor,yes,1,260 x 42.075 x 4,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.11,0.04
+Outlines,feeds_N11_Y2_b_side_free,yes,1,260 x 42.075 x 4,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.11,0.04
+Outlines,feeds_N11_Y2_b_side_motor,yes,1,260 x 42.075 x 4,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.14,0.06
+Outlines,feeds_N12_jacks_tube_L,yes,1,85 x 50 x 50,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,2,0.00,0.00,0.00
+Outlines,feeds_N12_jacks_tube_R,yes,1,85 x 50 x 50,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,2,0.00,0.00,0.00
+Outlines,feeds_N13_toggle_0_body,yes,1,64.1 x 50 x 30,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,5,0.00,0.00,0.00
+Outlines,feeds_N13_toggle_1_body,yes,1,64.1 x 50 x 30,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,5,0.00,0.00,0.00
+Outlines,feeds_N16_print_bar_clamp_strip,yes,1,174 x 15.3 x 11.129,too big,second used mill,second used mill,with clamps on the table,2,0.00,1.07,0.43
+Outlines,feeds_N17_F5_a_side_free,yes,1,520 x 44.275 x 5,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.15,0.06
+Outlines,feeds_N17_F5_a_side_motor,yes,1,520 x 44.275 x 5,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,feeds_N17_F5_b_side_free,yes,1,520 x 44.275 x 5,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.12,0.05
+Outlines,feeds_N17_F5_b_side_motor,yes,1,520 x 44.275 x 5,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.15,0.06
+Outlines,feeds_N17_X1_bar_front,yes,1,765 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.21,0.08
+Outlines,feeds_N17_X1_bar_rear,yes,1,765 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.21,0.08
+Outlines,feeds_N17_X1_belt_clamp,yes,1,30 x 23.18 x 5.4,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.40,0.16
+Outlines,feeds_N17_X1_cover,yes,1,757 x 70 x 41,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.81,0.32
+Outlines,feeds_N17_X1_lug,yes,1,40 x 24 x 8,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.08,0.03
+Outlines,feeds_N17_X1_lug_clamp,yes,1,40 x 24 x 5.4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.39,0.16
+Outlines,feeds_N17_X1_post_front_1,yes,1,370 x 30 x 10,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,feeds_N17_X1_post_front_2,yes,1,370 x 30 x 10,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,feeds_N17_X1_post_rear_1,yes,1,370 x 30 x 10,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,feeds_N17_X1_post_rear_2,yes,1,370 x 30 x 10,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
+Outlines,feeds_N17_X1_roof_clamp,yes,1,26 x 24 x 6.4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.39,0.16
+Outlines,feeds_N17_X1_slide,yes,1,755 x 140 x 28,too big,first used mill,long mill,with clamps on the table,2,0.00,1.02,0.41
+Outlines,feeds_N17_leaf_leaf,yes,10,221.6 x 70 x 5.6,both sides reach below the bars,second used mill,second used mill,in the vice on parallels,20,0.00,2.00,0.80
+Outlines,feeds_N17_scale_deck,yes,1,520 x 192 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
+Outlines,feeds_N18_F6_0a_bed,yes,1,735.95 x 26 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Outlines,feeds_N18_F6_0a_leg_1,yes,1,100.315 x 30 x 30,too big,second used mill,long mill,with clamps on the table,3,0.00,0.19,0.07
+Outlines,feeds_N18_F6_0a_side_free,yes,1,810 x 49.275 x 5,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.14,0.06
+Outlines,feeds_N18_F6_0a_side_motor,yes,1,810 x 49.275 x 5,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.17,0.07
+Outlines,feeds_N18_F6_0b_bed,yes,1,735.95 x 26 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Outlines,feeds_N18_F6_0b_leg_1,yes,1,100.315 x 30 x 30,too big,second used mill,long mill,with clamps on the table,3,0.00,0.19,0.07
+Outlines,feeds_N18_F6_0b_side_free,yes,1,810 x 49.275 x 5,too big,first used mill,first used mill,with clamps on the table,2,0.00,0.17,0.07
+Outlines,feeds_N18_F6_0b_side_motor,yes,1,810 x 49.275 x 5,too big,first used mill,first used mill,with clamps on the table,1,0.00,0.14,0.06
+Outlines,feeds_N18_F6_1a_bed,yes,1,505.95 x 26 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.06
+Outlines,feeds_N18_F6_1a_side_free,yes,1,580 x 49.275 x 5,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.13,0.05
+Outlines,feeds_N18_F6_1a_side_motor,yes,1,580 x 49.275 x 5,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.16,0.06
+Outlines,feeds_N18_F6_1b_bed,yes,1,505.95 x 26 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.06
+Outlines,feeds_N18_F6_1b_side_free,yes,1,580 x 49.275 x 5,too big,second used mill,second used mill,with clamps on the table,2,0.00,0.16,0.06
+Outlines,feeds_N18_F6_1b_side_motor,yes,1,580 x 49.275 x 5,too big,second used mill,second used mill,with clamps on the table,1,0.00,0.13,0.05
+Outlines,feeds_N18_F6_2a_side_free,yes,1,245 x 49.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.11,0.05
+Outlines,feeds_N18_F6_2a_side_motor,yes,1,245 x 49.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.14,0.06
+Outlines,feeds_N18_F6_2b_side_free,yes,1,245 x 49.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N18_F6_2b_side_motor,yes,1,245 x 49.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.11,0.04
+Outlines,feeds_N18_F7_a_side_free,yes,1,220 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N18_F7_a_side_motor,yes,1,220 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.12,0.05
+Outlines,feeds_N18_F7_b_side_free,yes,1,220 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.12,0.05
+Outlines,feeds_N18_F7_b_side_motor,yes,1,220 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N18_F7_c_side_free,yes,1,156.5 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.12,0.05
+Outlines,feeds_N18_F7_c_side_motor,yes,1,156.5 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.13,0.05
+Outlines,feeds_N18_F7_d_side_free,yes,1,156.5 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N18_F7_d_side_motor,yes,1,156.5 x 44.275 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.11,0.04
+Outlines,feeds_N18_X1_bar_front_1,yes,1,770 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
+Outlines,feeds_N18_X1_bar_front_2,yes,1,770 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
+Outlines,feeds_N18_X1_bar_rear_1,yes,1,770 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
+Outlines,feeds_N18_X1_bar_rear_2,yes,1,770 x 25 x 19,too big,first used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
+Outlines,feeds_N18_X1_belt_clamp,yes,1,40 x 24.5 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.26,0.10
+Outlines,feeds_N20_X1_a_side_free,no,1,188 x 53.075 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.14,0.06
+Outlines,feeds_N20_X1_a_side_motor,no,1,188 x 53.075 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N20_X1_b_side_free,no,1,188 x 53.075 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.14,0.06
+Outlines,feeds_N20_X1_b_side_motor,no,1,188 x 53.075 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
+Outlines,feeds_N20_Y2_a_belt_clamp,no,1,20 x 18 x 7.6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.26,0.10
+Outlines,feeds_N20_Y2_b_belt_clamp,no,1,20 x 18 x 7.6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.26,0.10
+Outlines,feeds_S-Service-cassette_Y1_bar_L,no,1,600 x 30 x 20,too big,first used mill,long mill,with clamps on the table,2,0.00,0.33,0.13
+Outlines,feeds_S-Service-cassette_Y1_bar_R,no,1,600 x 30 x 20,too big,first used mill,long mill,with clamps on the table,2,0.00,0.33,0.13
+Outlines,feeds_belt_clamp_toothed_plate,yes,14,25 x 22 x 6,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,14,0.00,0.00,0.00
+Outlines,feeds_reducing_bush_bush,yes,2,20 x 5 x 4.968,its blank is round,second used mill,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",2,0.33,0.21,0.08
+Outlines,own_N07_Y3_link,yes,1,119 x 24.5 x 20,too big,second used mill,second used mill,with clamps on the table,3,0.00,0.83,0.33
+Outlines,own_N16_R7_plate,yes,1,540 x 230 x 13,too big,second used mill,long mill,with clamps on the table,2,0.00,0.39,0.16
+Outlines,own_N16_R7_strap_1,yes,1,31 x 22 x 4.2,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.08,0.03
+Outlines,own_N16_R7_strap_2,yes,1,31 x 22 x 4.2,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,1,0.00,0.08,0.03
+Outlines,own_N16_R7_wedge,yes,1,46 x 12.1 x 7,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.12,0.05
+Outlines,own_N16_Z5_housing,yes,1,120 x 104 x 37,too big,second used mill,long mill,with clamps on the table,4,0.00,2.59,1.04
+Outlines,own_N17_Z4_anchor_L,yes,1,18 x 18 x 14,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.14,0.06
+Outlines,own_N17_Z4_anchor_R,yes,1,18 x 18 x 14,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.14,0.06
+Outlines,units_A-Service-holder_R7_jaw-1_body,yes,1,51 x 23.8 x 15,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.27,0.11
+Outlines,units_A-Service-holder_R7_jaw1_body,yes,1,51 x 23.8 x 15,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.27,0.11
+Outlines,units_N06_R4_jaw-1_block,no,1,128.473 x 44 x 25,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12

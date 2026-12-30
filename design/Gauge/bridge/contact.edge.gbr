@@ -1,0 +1,14 @@
+%TF.GenerationSoftware,rekursion,bridgeboards.py,1*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+G36*
+X36000000Y0D02*
+X36000000Y12000000D01*
+X0Y12000000D01*
+X0Y0D01*
+X36000000Y0D01*
+G37*
+M02*

@@ -1,0 +1,78 @@
+cell,list,minutes,sign
+Axis,"drive in line 108 mm, block 40, motor 169, stroke 32",8.0,d59774d8236f
+Axis,"drive in line 134 mm, block 28, motor 137, stroke 70",9.3,2d7047aed318
+Axis,"drive in line 136 mm, block 28, motor 169, stroke 72",9.3,6347513e5e72
+Axis,"drive in line 144 mm, block 31, motor 169, stroke 70",8.6,db40a91eaa5d
+Axis,"drive in line 158 mm, block 31, motor 137, stroke 84",8.8,1b50ab7d6079
+Axis,"drive in line 196 mm, block 31, motor 169, stroke 122",9.2,2e8d5c7c6aed
+Axis,"drive in line 219 mm, block 31, motor 137, stroke 145",9.5,78a276431fd1
+Axis,"drive in line 234 mm, block 31, motor 137, stroke 160",9.6,73d809855de5
+Axis,"drive in line 375 mm, block 31, motor 169, stroke 305",11.1,cc1cbdac35e1
+Axis,"drive in line 394 mm, block 31, motor 169, stroke 320",11.4,b762c09bc651
+Axis,"drive in line 396 mm, block 40, motor 169, stroke 320",11.2,21e194b3fd62
+Axis,"drive in line 426 mm, block 40, motor 169, stroke 350",11.5,a9a3112464b2
+Axis,"drive in line 72 mm, block 28, motor 169, stroke 8",7.9,1bbe5158fc9d
+Axis,"drive in line 93 mm, block 40, motor 169, stroke 17",7.8,981ab702d689
+Axis,"drive in line 98 mm, block 31, motor 169, stroke 24",8.0,22524abd4fde
+Axis,"drive in line 99 mm, block 28, motor 169, stroke 35",8.6,8a80d5cc9997
+Axis,linear unit 150 mm,9.3,d0e139b3a3bc
+Axis,"linear unit 150 mm, stroke 9",8.8,78f148165405
+Axis,linear unit 200 mm,9.5,67c7734bded4
+Axis,"linear unit 200 mm, motor in line",3.9,f5a964263d16
+Axis,linear unit 300 mm,10.5,7dfe159feb9a
+Axis,"linear unit 300 mm, motor in line",4.6,1d9d156d9018
+Axis,linear unit 400 mm,12.1,11be688fdff4
+Axis,"linear unit 400 mm, motor in line",5.9,74f5641ab257
+Axis,rack 108 mm,6.1,4e4b07fdbbc0
+Axis,rack 124 mm,6.1,21c795d0c027
+Axis,rack 150 mm,6.1,4d2f8aaadcdd
+Axis,rack 258 mm,7.5,d96786283811
+Axis,rack 459 mm,10.0,ccaa3e4923cc
+Axis,rack 534 mm,10.9,113b46f600cb
+Axis,rack 84 mm,6.1,8ec040037815
+Axis,rack 90.5 mm,6.1,ab51e6024699
+Axis,rail MGN12 373 mm,15.3,dfc0cca8f8f0
+Axis,rail MGN12 57 mm,5.7,7d38519d2029
+Axis,rails MGN9 103 + 447 + 354 mm,39.8,8f119669e0a5
+Axis,rails MGN9 104 + 121 + 94 mm,19.1,03739a019719
+Axis,rails MGN9 107 + 107 + 122 mm,19.1,c1f5186dc0f9
+Axis,rails MGN9 121 + 121 + 56 mm,18.5,c119150a6758
+Axis,rails MGN9 122 + 147 + 147 mm,21.8,791037ec42f9
+Axis,rails MGN9 137 + 65 + 214 mm,22.6,148fb75b7294
+Axis,rails MGN9 151 + 151 + 63 mm,21.3,3f5aef83e2b6
+Axis,rails MGN9 159 + 159 + 92 mm,22.5,be160ad68632
+Axis,rails MGN9 170 + 170 + 353 mm,32.8,3ecd27c7a8ff
+Axis,rails MGN9 182 + 75 + 75 mm,19.9,70b587adb956
+Axis,rails MGN9 271 + 69 mm,18.3,c7565e98431a
+Axis,rails MGN9 332 + 332 + 109 mm,35.4,6ece2fa2c68c
+Axis,rails MGN9 342 + 72 + 61 mm,25.2,148a3bb56453
+Axis,rails MGN9 351 + 351 + 99 mm,37.0,3c596c6dea54
+Axis,rails MGN9 357 + 137 + 97 mm,29.2,d748fe24a2d1
+Axis,rails MGN9 387 + 387 + 472 mm,52.0,ade12f45c3b9
+Axis,rails MGN9 472 + 346 + 346 mm,49.1,d9d13432a047
+Axis,rails MGN9 472 + 472 + 104 mm,46.6,80d6b0544da8
+Axis,rails MGN9 54 + 54 + 137 mm,17.0,e123a72d6e34
+Axis,rails MGN9 55 + 55 + 107 mm,15.7,a4257a5a447d
+Axis,rails MGN9 60 + 60 + 197 mm,19.0,b606c07c3f32
+Axis,rails MGN9 66 + 66 + 108 mm,15.8,34280968fd63
+Axis,rails MGN9 97 + 166 + 166 mm,22.3,ccc42f753b1d
+Axis,"screw drive 101 mm, block 28, motor 40.5 aside",12.7,223736a82e62
+Axis,"screw drive 109 mm, block 31, motor 43.1 aside",12.4,005d0fd37533
+Axis,"screw drive 142 mm, block 31, motor 43.2 aside",12.8,a4a66c433d6c
+Axis,"screw drive 142 mm, block 40, motor 49.2 aside",12.6,6823d51f378f
+Axis,"screw drive 145 mm, block 31, motor 40.5 aside",12.8,3fccb80cf714
+Axis,"screw drive 148 mm, block 31, motor 40.5 aside",12.8,58164f63f175
+Axis,"screw drive 157 mm, block 31, motor 40.5 aside",13.0,33ae5aeb6da4
+Axis,"screw drive 185 mm, block 31, motor 40.5 aside",13.3,9b5447a19d47
+Axis,"screw drive 185 mm, block 31, motor 43.2 aside",13.3,7a556b92c575
+Axis,"screw drive 199 mm, block 31, motor 43.1 aside",13.5,08a18726bbd3
+Axis,"screw drive 207 mm, block 31, motor 40.5 aside",13.6,72e406811652
+Axis,"screw drive 214 mm, block 31, motor 43.1 aside",13.6,56d2c9ec0ecd
+Axis,"screw drive 368 mm, block 31, motor 41.1 aside",15.3,17bcfd494c7a
+Axis,"screw drive 373 mm, block 31, motor 41.1 aside",15.4,6ad8b7efde47
+Axis,"screw drive 437 mm, block 40, motor 45 aside",15.9,36685d1e355b
+Axis,"screw drive 86 mm, block 28, motor 40.5 aside",12.4,f66a22873533
+Axis,"screw drive 89 mm, block 28, motor 40.5 aside",12.4,93af83035a60
+Axis,"screw drive 93 mm, block 28, motor 41.7 aside",12.5,8e52c1a1fa75
+Axis,"screw drive 98 mm, block 28, motor 40.5 aside",12.6,9b5e7a743d77
+Axis,"screw drive 98 mm, block 31, motor 43.2 aside",12.2,a430817326df

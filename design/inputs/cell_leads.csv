@@ -1,0 +1,15 @@
+cell,cable,ends_at,outside_mm,bend_mm,length_m,why
+Lathe,WM Spindle motor,,10,35,0.6,"plug on the cross slide, from there three single wires of 4 mm2 with soft silicone, 4.5 mm each, under one braid. They carry 31 A over 0.6 m with 7 W of heat"
+Lathe,W Touch probe,Slip ring tab,,,0.15,two of the six wires of the slip ring in the turret shaft lead on to the probe
+Gauge,WM Grip motor,Wrist,,,0.4,"four of the twelve wires of the slip ring in the wrist shaft lead on to the motor, 1.4 A each"
+Gauge,WE Grip motor,Wrist,,,0.4,six of the twelve wires of the same slip ring
+Gauge,W Grip home,Wrist,,,0.4,the last two wires of the same slip ring
+Motors,W Stacker magnet,,3.2,14,0.4,"two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
+Motors,W Spring contacts,,4.5,20,0.4,"six soft silicone wires of 0.08 mm2: the four of the motor, and two of the leak test. They carry signals of a test"
+Motors,W Hand drive,Arm end,4,18,0.8,"seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv"
+Motors,W Runner wrist home,,2.6,12,0.6,three soft silicone wires of 0.08 mm2 in one jacket
+Motors,WE Wrist motor,,4,18,0.6,"six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted"
+Motors,WM Wrist motor,,4,18,0.6,"four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A"
+Motors,W Wire sensor,,3.2,14,0.4,"soft silicone, signals only"
+Motors,W Leak test,Spring contacts,3.5,16,0.4,"two soft silicone wires of 0.14 mm2 for 600 V, from the contact B- and from the stack. The test drives less than 1 mA, the rest of its way is the usual cable"
+LongMill,WM Spindle motor,,12,60,7.9,"three single wires of 6 mm2 with soft silicone, 5.5 mm each, under one screen and one braid. A stiff motor cable of this size would need a bend of 78 mm. Outside and bend are assumptions"

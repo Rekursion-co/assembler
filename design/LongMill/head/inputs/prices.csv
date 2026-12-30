@@ -1,0 +1,8 @@
+item,usd,kg,how,source
+bearing 71803,7.56,0.01,similar,as in inputs/more.csv: mean of an angular contact bearing 71803 and a deep groove one of the same size
+"bevel wheel module 1, 20 teeth, bore 8",1.2,0.03,similar,"RobotDigg module 1, 20 teeth, bore 8, as in inputs/more.csv. The page does not say hardened"
+collet ER16,1.8,0.02,similar,as in inputs/more.csv
+collet nut ER16 mini,10.88,0.02,exact,"ER16 mini nut, as in inputs/more.csv"
+retaining ring 26 for a bore,0.15,0.002,guess,DIN 472 26 x 1.2. No price seen
+pull stud ISO 20,4.99,0.03,similar,as in design/Mill/inputs/more.csv
+dowel pin 8x28,0.3,0.011,guess,"ISO 8734, 8 m6 x 28. No price seen"

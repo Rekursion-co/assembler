@@ -1,0 +1,32 @@
+module,type,bus,address,channel,direction,kind,device,signal
+M1,ENC2,RS485 line 4,1,1,in,ttl,X scale,um
+M1,ENC2,RS485 line 4,1,2,in,ttl,Y scale,um
+M2,USB,USB,2,1,in,usb,Camera,picture
+M3,IB,RS485 line 4,3,1,in,own,Probe body,"three directions, um"
+M3,IB,RS485 line 4,3,2,in,own,Shake sensor,mm/s2
+M3,IB,RS485 line 4,3,3,in,enc,Wrist angle sensor,"turn of the wrist, deg"
+M4,AO8,RS485 line 4,4,1,out,ao,Cutter motor,"speed, 0 to 5 V"
+M4,AO8,RS485 line 4,4,2,out,ao,Brush motor,"speed, 0 to 5 V"
+M5,DIO8,RS485 line 4,5,1,in,di,Cutter motor,"pulses, 1 for each turn"
+M5,DIO8,RS485 line 4,5,2,in,di,Brush motor,"pulses, 1 for each turn"
+M5,DIO8,RS485 line 4,5,3,in,di,Fan,turns
+M5,DIO8,RS485 line 4,5,4,in,di,Air pump motor,turns
+M5,DIO8,RS485 line 4,5,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+M5,DIO8,RS485 line 4,5,6,in,di,Power is on,1 while both contactors of the cell are closed
+M5,DIO8,RS485 line 4,5,7,in,di,Air pressure,1 above 1.5 bar
+M5,DIO8,RS485 line 4,5,8,in,di,Suction switch,1 while the fan draws air through the cassette
+M5,DIO8,RS485 line 4,5,9,out,do,Cutter motor,run
+M5,DIO8,RS485 line 4,5,10,out,do,Brush motor,run
+M5,DIO8,RS485 line 4,5,11,out,do,Fan,run
+M5,DIO8,RS485 line 4,5,12,out,do,Air pump motor,run
+M5,DIO8,RS485 line 4,5,13,out,do,Puff valve,open
+M5,DIO8,RS485 line 4,5,14,out,do,Cutter air valve,open
+M5,DIO8,RS485 line 4,5,15,out,do,Stack light,"red, stopped by a fault"
+M5,DIO8,RS485 line 4,5,16,out,do,Stack light,"yellow, wants a person"
+M6,DIO8,RS485 line 4,6,1,in,di,Cassette code 1,1 when the cassette for aluminium is in
+M6,DIO8,RS485 line 4,6,2,in,di,Cassette code 2,1 when the cassette for steel is in
+M6,DIO8,RS485 line 4,6,9,out,do,Stack light,"green, works"
+M6,DIO8,RS485 line 4,6,10,out,do,Work light,light
+M7,AI8,RS485 line 4,7,1,in,ai,Cabinet thermometer,C
+M7,AI8,RS485 line 4,7,2,in,ai,Part thermometer,C
+M7,AI8,RS485 line 4,7,3,in,ai,Master thermometer,C

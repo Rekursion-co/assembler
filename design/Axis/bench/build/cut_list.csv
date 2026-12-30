@@ -1,0 +1,23 @@
+no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
+AX001,1,Bit lever,1,EN AW-6082-T6,plate,10,203,203,"sawn to size, 0/+0.5, then turned",0.3343,1.113,bench lathe of the workshop,bench lathe of the workshop,"plate 10 mm, 210 x 100"
+AX002,2,Bit lever cap,1,EN AW-6082-T6,flat,10,12.7,32,"sawn to size, 0/+0.5",0.008196,0.01097,used mill of the workshop,mill cell,plate 10 mm
+AX003,3,Bit lever rest,1,EN AW-6082-T6,plate,70,90,114,"sawn to size, 0/+0.5, finished size 65.1 x 90 x 114",0.3337,1.939,used mill of the workshop,mill cell,block 100 x 120 x 70
+AX004,7,Bit lever roll,1,POM-C,round,28,,8,"sawn, 2 mm longer to turn",0.002877,0.006946,bench lathe of the workshop,bench lathe of the workshop,round bar 30 mm
+AX005,8,Bit lever weight 1,1,C45 bright,flat,40,45,71,"sawn to size, 0/+0.5",0.9969,1.003,used mill of the workshop,mill cell,flat bar 45 x 40
+AX006,9,Bit lever weight 2,1,C45 bright,flat,40,45,184,"sawn to size, 0/+0.5",2.594,2.6,used mill of the workshop,mill cell,flat bar 45 x 40
+AX007,10,Motor lever,1,EN AW-6082-T6,flat,8,24,110,"sawn to size, 0/+0.5",0.03776,0.05702,used mill of the workshop,mill cell,plate 8 mm
+AX008,11,Motor lever weight,1,C45 bright,plate,16,28,40,"sawn to size, 0/+0.5",0.1367,0.1407,used mill of the workshop,mill cell,flat bar 30 x 16
+AX009,12,Motor lever weight 2,1,C45 bright,plate,16,28,40,"sawn to size, 0/+0.5",0.1389,0.1407,used mill of the workshop,mill cell,flat bar 30 x 16
+AX010,13,Motor lever sleeve,1,EN AW-6082-T6,round,10,,10,"sawn, 2 mm longer to turn",0.0006291,0.002121,bench lathe of the workshop,bench lathe of the workshop,round bar 10 mm
+AX011,14,Motor lever rest,1,POM-C,plate,5,50,70,"sawn to size, 0/+0.5",0.02467,0.02467,used mill of the workshop,used mill of the workshop,sheet 5 mm
+AX012,15,Card pen,1,C45 bright,round,8,,25.5,"sawn, 2 mm longer to turn",0.005976,0.01006,bench lathe of the workshop,lathe cell,"hexagon bar 1/4 inch, 6.35 across flats"
+AX013,17,Lock nut socket,2,C45+QT,round,20,,40.8,"sawn, 2 mm longer to turn",0.03045,0.2012,bench lathe of the workshop,lathe cell,round bar 20
+AX014,19,Lock nut socket M6,2,C45+QT,round,16,,39,"sawn, 2 mm longer to turn",0.02128,0.1231,bench lathe of the workshop,lathe cell,round bar 16
+AX015,20,Long key,2,C45+QT,round,8,,21.7,"sawn, 2 mm longer to turn",0.006179,0.01712,bench lathe of the workshop,lathe cell,round bar 8
+AX016,22,Short key,2,C45+QT,round,8,,20,"sawn, 2 mm longer to turn",0.003593,0.01578,bench lathe of the workshop,lathe cell,round bar 8
+AX017,24,Screw guide 10,2,PETG,filament,,,,15 % for supports and waste (assumption),0.03322,0.07642,printer of the workshop,H-Polymer,printed
+AX018,25,Screw guide 8,2,PETG,filament,,,,15 % for supports and waste (assumption),0.02326,0.0535,printer of the workshop,H-Polymer,printed
+AX019,26,Screw rest 40,2,PETG,filament,,,,15 % for supports and waste (assumption),0.01183,0.0272,printer of the workshop,H-Polymer,printed
+AX020,27,Screw rest 31,2,PETG,filament,,,,15 % for supports and waste (assumption),0.007702,0.01772,printer of the workshop,H-Polymer,printed
+AX021,28,Screw rest 28,2,PETG,filament,,,,15 % for supports and waste (assumption),0.006358,0.01462,printer of the workshop,H-Polymer,printed
+AX022,29,Collar gauge,1,POM-C,round,20,,13,"sawn, 2 mm longer to turn",0.004241,0.005759,bench lathe of the workshop,bench lathe of the workshop,round bar 20 mm

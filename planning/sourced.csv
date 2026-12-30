@@ -1,27 +1,27 @@
 family,lines,parts_USD,today_USD,share_pct,state,made_by,saves_parts_USD,saves_from,why_we_buy_it,what_it_takes_to_make_it
-aluminium,4,14839,17807,11.4,bought,,,,"The largest group: about 2,900 kg of plate and bar","A furnace, moulds and a mill with more travel. See module_choice.csv: rejected"
-"guard, safety, site kit",26,9897,13539,8.7,bought,,,,"Door locks, stop buttons, safety controller and extraction. A copy of our own would have no proof of safety",Nothing. These stay bought
-motors and brakes,16,8980,12285,7.9,bought,,,,"214 motors, most of them for 20 to 55 US dollars","A winder, stamped steel sheets and magnets. The material alone costs about as much as the motor"
+aluminium,4,14841,17809,11.3,bought,,,,"The largest group: about 2,900 kg of plate and bar","A furnace, moulds and a mill with more travel. See module_choice.csv: rejected"
+"guard, safety, site kit",26,10627,14538,9.2,bought,,,,"Door locks, stop buttons, safety controller and extraction. A copy of our own would have no proof of safety",Nothing. These stay bought
+motors and brakes,16,8980,12285,7.8,bought,,,,"214 motors, most of them for 20 to 55 US dollars","A winder, stamped steel sheets and magnets. The material alone costs about as much as the motor"
 frame steel,12,8372,10046,6.4,bought,,,,Tubes and sheet from the steel merchant,Nothing. It is raw material already
-cables and wiring,53,6646,9092,5.8,later,N07,1000,"105 finished motor cables against wire, plugs and crimping, estimate",Finished motor cables with moulded plugs,The crimper N07 with a second die and longer lengths
-distance and light sensors,11,6252,8553,5.5,now,N22,3800,electronics/T1/savings.csv + electronics/G1/savings.csv + electronics/I1/savings.csv,"What costs money is that somebody has calibrated each one. 9 light gates stay bought because ours cannot do their place, and so do two scales and a magnetic tape","Three small boards, T1, G1 and I1, and a machine that calibrates them"
-rail electronics,16,6002,8211,5.3,now,N21,5160,electronics/R1/savings.csv,"Small modules with a housing, a supply and terminals each",One board for each rail: R1
-step drives,1,5793,7925,5.1,now,N21,4070,electronics/D4/savings.csv,"51 drives of one maker, the dearest single line of the control",One board for four motors: D4
-"supplies, breakers, cabinets",19,5569,7618,4.9,bought,,,,Parts at 230 and 400 V with approvals,Nothing. These stay bought
+cables and wiring,56,6768,9259,5.9,later,N07,1000,"105 finished motor cables against wire, plugs and crimping, estimate",Finished motor cables with moulded plugs,The crimper N07 with a second die and longer lengths
+distance and light sensors,11,6252,8553,5.4,now,N22,3792,electronics/T1/savings.csv + electronics/G1/savings.csv + electronics/I1/savings.csv,"What costs money is that somebody has calibrated each one. 9 light gates stay bought because ours cannot do their place, and so do two scales and a magnetic tape","Three small boards, T1, G1 and I1, and a machine that calibrates them"
+rail electronics,17,6035,8256,5.2,now,N21,5160,electronics/R1/savings.csv,"Small modules with a housing, a supply and terminals each",One board for each rail: R1
+step drives,1,5793,7925,5.0,now,N21,4070,electronics/D4/savings.csv,"51 drives of one maker, the dearest single line of the control",One board for four motors: D4
+"supplies, breakers, cabinets",20,5575,7627,4.8,bought,,,,Parts at 230 and 400 V with approvals,Nothing. These stay bought
 linear units,16,5020,6867,4.4,bought,,,,Ground rails with a ball screw for 58 to 92 US dollars,Grinding within 0.01 mm over 600 mm
-small actuators,7,5003,6844,4.4,next,N21,2550,"51 pushers at 80 US dollars against motor, screw and board at about 30, estimate","51 electric pushers, each with its own gear motor and sensor","A gear motor, a screw, a printed body and a small board that measures the way"
-"screws, bearings, belts",75,4995,6833,4.4,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
-other small parts,295,4106,5617,3.6,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
-cameras and light,14,3271,4475,2.9,bought,,,,41 cameras for 49 US dollars each,The chip and the lens cost most of it
+small actuators,7,5003,6844,4.3,next,N21,2550,"51 pushers at 80 US dollars against motor, screw and board at about 30, estimate","51 electric pushers, each with its own gear motor and sensor","A gear motor, a screw, a printed body and a small board that measures the way"
+"screws, bearings, belts",75,4995,6833,4.3,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
+other small parts,294,4107,5618,3.6,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
+cameras and light,14,3446,4714,3.0,bought,,,,41 cameras for 49 US dollars each,The chip and the lens cost most of it
 vacuum and air,17,3241,4434,2.8,bought,,,,Pumps and valves. The 11 vacuum sensors for 69 US dollars are on R1 now and count there,A small pump could be made. Nobody has drawn it
+work done outside,5,3256,3907,2.5,later,mill,,,"Large plates, turning and grinding",A mill with 400 x 300 mm of travel and a lathe: B01 and B02 in self_build.csv
 steel for parts,5,3009,3611,2.3,bought,,,,Raw material,Nothing. It is raw material already
-"gearheads, racks, pinions",12,2466,3373,2.2,bought,,,,Hardened gears,Gear cutting and hardening
-instruments,26,2409,3296,2.1,next,N21,215,"5 load cell amplifiers at 58 US dollars against boards at about 15, estimate","Amplifiers, counters and approved temperature limiters",An amplifier board. The temperature limiters stay bought
+instruments,28,2589,3542,2.2,next,N21,215,"5 load cell amplifiers at 58 US dollars against boards at about 15, estimate","Amplifiers, counters and approved temperature limiters",An amplifier board. The temperature limiters stay bought
 plastics and other stock,13,2591,3109,2.0,bought,,,,Raw material,Nothing. It is raw material already
-work done outside,4,2452,2942,1.9,later,mill,,,"Large plates, turning and grinding",A mill with 400 x 300 mm of travel and a lathe: B01 and B02 in self_build.csv
-computers and network,9,1874,2564,1.6,bought,,,,Small computers and switches,Not worth it
+computers and network,10,1900,2599,1.7,bought,,,,Small computers and switches,Not worth it
 rails and carriages,83,1785,2442,1.6,bought,,,,Ground rails,Grinding and hardening
-force sensors,6,1160,1587,1.0,now,N22,255,electronics/F1/savings.csv,"Glued strain gauges with calibration. Three button cells of 8 mm stay bought, our cap needs 19 mm","A milled cap over two coils on a board, F1, and a press with a reference cell"
-switches,2,1158,1584,1.0,bought,,,,495 small switches for about 2 US dollars each,Not worth it
+"gearheads, racks, pinions",13,1297,1774,1.1,bought,,,,Hardened gears,Gear cutting and hardening
+switches,2,1250,1710,1.1,bought,,,,495 small switches for about 2 US dollars each,Not worth it
+force sensors,6,1172,1603,1.0,now,N22,266,electronics/F1/savings.csv,"Glued strain gauges with calibration. Three button cells of 8 mm stay bought, our cap needs 19 mm","A milled cap over two coils on a board, F1, and a press with a reference cell"
 screws and nuts,87,830,996,0.6,bought,,,,Under 8 US cents each,Not worth it
 holding magnets,4,419,573,0.4,bought,,,,,Not worth it

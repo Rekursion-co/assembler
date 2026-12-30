@@ -1,0 +1,21 @@
+cabinet,device,kind,x,y,width,height,depth
+axis cabinet,Lift U1,CL57E-4A,135,543.8,39,148,94
+axis cabinet,Lift G1,NDR-120,179,553.8,40,125.2,113.5
+axis cabinet,Lift G2,NDR-120,224,553.8,40,125.2,113.5
+axis cabinet,Lift F1:1,fuse terminal,294.8,144,8.2,62,57
+axis cabinet,Lift F1:2,fuse terminal,303.0,144,8.2,62,57
+axis cabinet,Lift F2:1,fuse terminal,311.2,144,8.2,62,57
+axis cabinet,Lift F3:1,fuse terminal,319.4,144,8.2,62,57
+axis cabinet,Lift F3:zero 1,terminal,327.6,144,5.2,45,45
+axis cabinet,Lift X1C:1,terminal,332.8,144,5.2,45,45
+axis cabinet,Lift X1C:2,terminal,338.0,144,5.2,45,45
+axis cabinet,Lift XbrakesC:1,terminal,343.2,144,5.2,45,45
+axis cabinet,Lift XbrakesC:2,terminal,348.4,144,5.2,45,45
+axis cabinet,Lift XmodulesC:1,terminal,353.6,144,5.2,45,45
+axis cabinet,Lift XsensorsC:1,terminal,358.8,144,5.2,45,45
+axis cabinet,Lift XsensorsC:2,terminal,364.0,144,5.2,45,45
+axis cabinet,Lift XsensorsC:3,terminal,369.2,144,5.2,45,45
+"axis cabinet, left wall",Lift G3,UHP-500-48,30,596,81,233,31
+"axis cabinet, left wall",Lift M1,module,135,869,71,91,60
+"axis cabinet, left wall",Lift KB,relay board 4,116,591,75,90,60
+"axis cabinet, left wall",Lift Axis lift motor brake arrester,coil diode,165,995,12,30,15

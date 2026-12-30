@@ -2,17 +2,17 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W001,N10/X1 force gripper,1,brown,+,12V,supply 12 V
 W001,N10/X1 force gripper,2,blue,-,0V,supply
 W001,N10/X1 force gripper,3,white,position reference,M2:AO1,wanted position
-W001,N10/X1 force gripper,4,green,position,M3:AI1,measured position
+W001,N10/X1 force gripper,4,green,position,M3:AI1+,measured position
 W001,N10/X1 force gripper,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W008,N10/Z7a braked shoe cylinder,1,brown,+,12V,supply 12 V
 W008,N10/Z7a braked shoe cylinder,2,blue,-,0V,supply
 W008,N10/Z7a braked shoe cylinder,3,white,position reference,M2:AO2,wanted position
-W008,N10/Z7a braked shoe cylinder,4,green,position,M3:AI2,measured position
+W008,N10/Z7a braked shoe cylinder,4,green,position,M3:AI2+,measured position
 W008,N10/Z7a braked shoe cylinder,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W009,N10/Z7b braked shoe cylinder,1,brown,+,12V,supply 12 V
 W009,N10/Z7b braked shoe cylinder,2,blue,-,0V,supply
 W009,N10/Z7b braked shoe cylinder,3,white,position reference,M2:AO3,wanted position
-W009,N10/Z7b braked shoe cylinder,4,green,position,M3:AI3,measured position
+W009,N10/Z7b braked shoe cylinder,4,green,position,M3:AI3+,measured position
 W009,N10/Z7b braked shoe cylinder,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W010,latching magnet-1,1,white,+1,M4:RL1,"load, plus from the relay"
 W010,latching magnet-1,2,green,+2,M4:RL2,"load, plus from the relay"
@@ -24,10 +24,10 @@ W011,latching magnet1,2,green,+2,M4:RL4,"load, plus from the relay"
 W011,latching magnet1,3,blue,-,0V,load
 W011,latching magnet1,4,brown,switch +,24L+,supply of the switch
 W011,latching magnet1,5,yellow,out,M4:DI10,signal
-W012,vision IR,1,brown,+,24L+,supply
-W012,vision IR,2,blue,-,0V,supply
-W012,vision IR,3,white,signal +,M3:AI4+,4 to 20 mA
-W012,vision IR,4,green,signal -,M3:AI4-,4 to 20 mA
+W012,vision IR,1,brown,+ (white),24L+,supply
+W012,vision IR,2,white,out (brown),M3:AI4+,"4 to 20 mA, supply and signal on the same two wires"
+W012,vision IR,3,green,cut off,X:PE,"spare, at the rail on earth"
+W012,vision IR,4,yellow,cut off,X:PE,"spare, at the rail on earth"
 W013,Part eye,1,brown,+,24L+,supply
 W013,Part eye,2,blue,-,0V,supply
 W013,Part eye,3,black,out,M4:DI11,signal
@@ -49,11 +49,15 @@ rail,on the rail,15,white-blue,0V,M4:-,supply of the module
 rail,on the rail,16,white,M3:A,M4:A,"RS485, twisted pair from module to module"
 rail,on the rail,17,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
 rail,on the rail,18,white-blue,0V,M4:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,19,blue,24S+,M4:COM1,common contact for latching magnet-1
-rail,on the rail,20,blue,24S+,M4:COM2,common contact for latching magnet-1
-rail,on the rail,21,blue,24S+,M4:COM3,common contact for latching magnet1
-rail,on the rail,22,blue,24S+,M4:COM4,common contact for latching magnet1
-rail,on the rail,23,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,24,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,25,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,26,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,19,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,20,white-blue,0V,M3:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,21,white-blue,0V,M3:AI3-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,22,blue,24S+,M4:COM1,common contact for latching magnet-1
+rail,on the rail,23,blue,24S+,M4:COM2,common contact for latching magnet-1
+rail,on the rail,24,blue,24S+,M4:COM3,common contact for latching magnet1
+rail,on the rail,25,blue,24S+,M4:COM4,common contact for latching magnet1
+rail,on the rail,26,white-blue,0V,M3:AI4-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,27,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,28,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,29,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,30,white-blue,G12:out-,0V,24 to 12 V converter 60 W

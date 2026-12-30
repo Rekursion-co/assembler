@@ -1,0 +1,29 @@
+no,name,group,make,material,size,kg,usd,note
+1,Strip left,base,mill,EN AW-6082,359.8x54x20,0.973,,"plate EN AW-6082-T651. Two pins of 5 mm bring it back to its place. The threads M5 stand in patterns.csv, not in the shapes"
+2,Strip right,base,mill,EN AW-6082,359.8x54x20,0.973,,"plate EN AW-6082-T651. Two pins of 5 mm bring it back to its place. The threads M5 stand in patterns.csv, not in the shapes"
+3,Block,base,mill,C45,18x52x13,0.0715,,
+4,Jaw,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+5,Clamp screw,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+6,Jaw 2,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+7,Clamp screw 2,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+8,Board,base,sheet,POM-C,93x54x5,0.0354,,
+9,Blank,base,mill,EN AW-6082,100x180x25,1.215,,
+10,Block 2,base,mill,C45,18x52x13,0.0715,,
+11,Jaw 3,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+12,Clamp screw 3,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+13,Jaw 4,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+14,Clamp screw 4,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+15,Board 2,base,sheet,POM-C,73x54x5,0.0278,,
+16,Blank 2,base,mill,EN AW-6082,80x180x12,0.4666,,
+17,Block 3,base,mill,C45,18x52x13,0.0715,,
+18,Jaw 5,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+19,Clamp screw 5,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+20,Jaw 6,Jaws of Block,mill,C45,4x12x11.6,0.0041,,
+21,Clamp screw 6,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
+22,Board 3,base,sheet,POM-C,28x54x5,0.0107,,
+23,Blank 3,base,mill,EN AW-6082,32x180x3,0.0467,,
+24,Finger,base,mill,C45,38x54x10,0.1205,,"the ends of both slots are round, 2 mm of radius in the two cut corners"
+25,Heel screw,base,buy,screw M8x16 flat,8x8x16,0.0045,0.12,
+26,Finger 2,base,mill,C45,38x54x10,0.1205,,"the ends of both slots are round, 2 mm of radius in the two cut corners"
+27,Heel screw 2,base,buy,screw M8x16 flat,8x8x16,0.0045,0.12,
+28,Second strip,base,mill,EN AW-6082,359.8x54x31,1.501,,"its two ribs stand in grooves of the first strip. The threads M5 stand in patterns.csv, not in the shapes"

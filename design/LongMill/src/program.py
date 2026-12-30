@@ -16,25 +16,36 @@ CHANGE, PICK, POCKETS, RING, TAKE, DISC, NOSE = (m.head.CHANGE, m.head.PICK, m.h
 ZUP, ZLOW = 537.0, 361.0  # nose at the top and at the bottom
 HOLDER = 30.0
 WORK = list(m.WORK)
-# highest blank above the plane: the carriage is 132 mm above it. On the low strips a blank may be 5 mm higher
+# highest blank above the plane: the carriage is 132 mm above it, and so is the ball of the probe
 HIGH = 130.0
 # a higher one stands BEHIND further back, or the carriage would touch it while a short cutter is measured
 USUAL = 120.0
 BEHIND = 60.0
+SHORT = 107.0  # the highest blank that D8, E10U and H10U pass. plan.py only lays a blank under a cutter that is played at its height or higher
 BAR = 95.0  # highest bar whose ends are drilled, played
 NUT = 54.0  # from the axis of an angle head to the front of its collet nut
 AXIS = 48.0  # from the nose down to the drills of an angle head
-RISE = 25.0  # bars below a blank whose ends are drilled: the head must come below its hole
+RISE = 30.0  # a second strip below a blank whose ends are drilled: the head must come below its hole
 BARS = (1370.0, 3524.0)  # where blanks may stand whose ends are drilled
 OUT = 70.0  # way out of the rack: then the drills rise in front of its comb
 # the thickest, longest and shortest cutters go round the whole bed
-ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'))
+ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B', 'P'), ())
+BESIDE = 1.1  # the programs go round a blank 1 mm beside its face
+PROBE = 5.1  # the probe comes down 3 mm before a face, and its ball has a radius of 1.5
+
+
+def longest():
+    """Where the longest blank ends, one that only gets holes from above: the probe touches that end too."""
+    import csv
+
+    with open(HOME / 'inputs/process.csv', encoding='utf-8', newline='') as f:
+        return m.WORK[2] + float(next(r['value'] for r in csv.DictReader(f) if r['name'] == 'length_holes'))
 
 
 def cutters():
     out = []
     for r in cutter_table():
-        out.append((r['id'], HOLDER + float(r['out']), float(r['reach']), float(r['dia']) / 2, float(r['shank']) / 2, r['kind'] in ('mill', 'feed', 'chamfer')))  # fmt: skip
+        out.append((r['id'], HOLDER + float(r['out']), float(r['reach']), float(r['dia']) / 2, float(r['shank']) / 2, r['kind'] in ('mill', 'feed', 'chamfer', 'probe')))  # fmt: skip
     return out
 
 
@@ -71,6 +82,7 @@ class Program:
         s = 'change'
         out = TAKE + 80
         turn = {'Disc': (PICK - 360.0 * i / POCKETS) % 360}
+        leave = [self.x(TAKE + d) | {'Disc': (m.head.follow(d) - 360.0 * i / POCKETS) % 360} for d in m.head.LEAVE]
         if not back:
             self.do('spindle to the disc', s, self.z(ZUP))
             if aside:
@@ -78,21 +90,28 @@ class Program:
             self.do('over the tool', s, turn | self.x(TAKE))
             self.do('down over the tool', s, self.z(CHANGE))
             self.swap(f'tool {name}', f'tool in the spindle {name}', TAKE, CHANGE, 'Z', s)
-            self.do('out of the clip', s, self.x(out))
+            for to in leave:
+                self.do('out of the clip', s, to)
+            self.do('away from the disc', s, self.x(out))
             self.do('up', s, self.z(ZUP))
         else:
             self.do('up', s, self.z(ZUP))
             if aside:
                 self.do('bridge to the front', s, self.y(SETTER[1]))
-            self.do('beside the disc', s, self.x(out) | turn)
+            self.do('beside the disc', s, leave[-1] | self.x(out))
             self.do('down', s, self.z(CHANGE))
-            self.do('into the clip', s, self.x(TAKE))
+            self.do('to the clip', s, leave[-1])
+            self.do('into the clip', s, leave[0])
+            self.do('into the clip', s, self.x(TAKE) | turn)
             self.swap(f'tool in the spindle {name}', f'tool {name}', TAKE, CHANGE, 'Disc', s)
             self.do('up', s, self.z(ZUP))
 
     def swap(self, old, new, x, z, on, s):
         """The same tool as another body: with its cone in the clip, without it in the spindle."""
-        y = float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0)) + YS
+        y = (
+            float(next((r['to'].split('Y=')[1].split(';')[0] for r in reversed(self.rows) if 'Y=' in r['to']), 0.0))
+            + YS
+        )
         self.do('changes hands', s, piece=old, act='gone')
         self.do('changes hands', s, piece=new, act='make', by=f'{x:.3f} {y - FRONT:g} {z + DOWN:g}')
         self.do('changes hands', s, piece=new, act='put', by=on)
@@ -103,15 +122,17 @@ class Program:
         self.do('touches it', s, self.z(310 + long))
         self.do('up', s, self.z(ZUP))
 
-    def mill(self, long, reach, r, side, high, all_round):
+    def mill(self, name, long, reach, r, side, high, all_round):
         """Round the largest blank and across it. The tip goes as deep as the cutter reaches, or down to its lower side.
-        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front."""
+        all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front.
+        """
         s = 'mill'
         top = PLANE + high
         over = min(top + 2 + long, ZUP)
         low = max(PLANE + 1 + long, top - reach + long, ZLOW)
         x0, x1, y0, y1 = WORK
-        e = r + 0.6 if side else 0.0
+        e = PROBE if name == 'P' else r + BESIDE if side else 0.0
+        y1 = longest() if name == 'P' or not side else y1  # drills go over the longest blank as well
         # beside a blank of the full width only a cutter that reaches there: it ends at 310
         spots = [(x0 - e, y0 - e), (x1 + e, y0 - e), (x1 + e, y1 + e), (x0 - e, y1 + e), (x0 - e, y0 - e)]
         self.do('to the corner', s, self.x(spots[0][0]) | self.y(spots[0][1]))
@@ -166,8 +187,18 @@ def sizes_of(name, piece, tools, chosen, heads):
             piece(name, piece=title, shape='tool', cone=cone, holder=HOLDER, long=long, reach=reach, r=r, shank=shank, kg=0.25)  # fmt: skip
     for h in heads:
         for title, cone in ((f'head {h["id"]}', 32), (f'head in the spindle {h["id"]}', 0)):
-            piece(name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75)
-        piece(name, piece=f'head at work {h["id"]}', shape='corner', cone=0, long=NUT + 0.1, r=float(h['dia']) / 2, kg=0.75)
+            piece(
+                name, piece=title, shape='corner', cone=cone, long=NUT + float(h['out']), r=float(h['dia']) / 2, kg=0.75
+            )
+        piece(
+            name,
+            piece=f'head at work {h["id"]}',
+            shape='corner',
+            cone=0,
+            long=NUT + 0.1,
+            r=float(h['dia']) / 2,
+            kg=0.75,
+        )
 
 
 def ready(p, chosen, heads):
@@ -183,14 +214,17 @@ def main():
     sizes, rows = [], []
     piece = lambda p, **k: sizes.append(dict(motor=p, piece='', shape='', x=0, y=0, high=0, edge=0, groove=0, strip=0, low=0, cone=0, holder=0, long=0, reach=0, r=0, shank=0, kg=0) | k)  # fmt: skip
     # every cutter round the largest blank, and over a low one for the short cutters
-    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:]), 1):
-        for high in (HIGH, USUAL, 60.0):
+    # there are more than two discs full of them, so those in between have a disc of their own
+    for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:], tools[POCKETS:-POCKETS]), 1):
+        for high in (HIGH, USUAL, SHORT, 60.0):
             WORK[2] = m.WORK[2] + (BEHIND if high > USUAL else 0.0)
             middle = (WORK[2] + WORK[3]) / 2
             name = f'tools {part} at {high:g} mm'
             p = Program(name)
             sizes_of(name, piece, tools, chosen, heads)
-            piece(name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100)
+            piece(
+                name, piece='work', shape='work', x=WORK[1] - WORK[0], y=WORK[3] - WORK[2], high=high, low=high, kg=100
+            )
             ready(p, chosen, heads)
             p.do('bridge to the front', 'load', p.z(ZUP) | p.y(SETTER[1]))
             p.stand('work', 0, middle, PLANE)
@@ -200,8 +234,9 @@ def main():
                 aside = CHANGE - long < PLANE + high + 2
                 p.tool(i, t, aside=aside)
                 p.measure(long)
-                p.mill(long, reach, r, side, high, t in ROUND[part - 1])
+                p.mill(t, long, reach, r, side, high, t in ROUND[part - 1])
                 p.tool(i, t, back=True, aside=aside)
+            p.do('bridge to the front', 'load', p.y(SETTER[1]))  # from there it always goes home
             rows += p.rows
     WORK[2] = m.WORK[2]
     # ends of bars
@@ -238,6 +273,7 @@ def main():
         'Table plate 5',
         *(f'Table tube {i + 1}' for i in range(first, first + 3)),
         *(f'Tube end {i + 1}' for i in range(ends, ends + 6)),
+        *(f'Bed strip {i}' for i in range(27, 41)),
     ):
         p.do('lifted out by a person', 'pit', piece=q, act='fit', by=away)
     piece(name, piece='work', shape='work', x=640, y=845, high=400, low=400, kg=60)
@@ -277,17 +313,17 @@ def main():
     p = Program(name)
     sizes_of(name, piece, tools, chosen, heads)
     ready(p, chosen, heads)
-    for i in range(9):
-        piece(name, piece=f'pallet {i + 1}', shape='pallet', x=500, y=240, high=25, edge=7.8, groove=-108, kg=8.0)
-        piece(name, piece=f'work {i + 1}', shape='work', x=468, y=236, high=100, strip=32, low=72, kg=12)
-        y = WORK[2] + 130 + 262 * i
-        for q, z in (('pallet', TABLE), ('work', PLANE)):
-            p.stand(f'{q} {i + 1}', 0, y, z)
+    for i in range(8):  # pallets lie along the bed, on the strips, two beside each other
+        piece(name, piece=f'pallet {i + 1}', shape='work', x=240, y=500, high=25, low=25, kg=8.0)
+        piece(name, piece=f'work {i + 1}', shape='work', x=236, y=468, high=105, low=105, kg=12)
+        x, y = -220 + 264 * (i % 2), WORK[2] + 260 + 520 * (i // 2)
+        for q, z in (('pallet', TABLE + 20), ('work', TABLE + 50)):
+            p.stand(f'{q} {i + 1}', x, y, z)
     p.do('bridge to the back', 'load', p.z(ZUP) | p.x(0) | p.y(YS + m.AHEAD))
-    p.do('door 1 opens', 'load', {'Door 1': 1660})
+    p.do('door 1 opens', 'load', {'Door 1': m.OPEN})
     p.do('door 1 closes', 'load', {'Door 1': 0})
     p.do('bridge to the front', 'load', p.y(YS + m.BACK + 2))
-    p.do('door 2 opens', 'load', {'Door 2': -1660})
+    p.do('door 2 opens', 'load', {'Door 2': -m.OPEN})
     p.do('door 2 closes', 'load', {'Door 2': 0})
     rows += p.rows
     write('data/moves.csv', rows)

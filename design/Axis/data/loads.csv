@@ -1,0 +1,183 @@
+load,tray,lane,axis,item,long
+1,rails MGN9 472 + 346 + 346 mm,1,A-Datum-press/Y2,Linear motor,472
+1,rails MGN9 472 + 346 + 346 mm,2,A-Lead-comb/Y1,-1 Y drive,346
+1,rails MGN9 472 + 346 + 346 mm,3,A-Lead-comb/Y1,1 Y drive,346
+2,"screw drive 86 mm, block 28, motor 40.5 aside",1,A-Datum-press/Z3,Brake servo press,86
+3,"screw drive 368 mm, block 31, motor 41.1 aside",1,A-Lead-comb/Y1,-1 Y drive,368
+4,"screw drive 368 mm, block 31, motor 41.1 aside",1,A-Lead-comb/Y1,1 Y drive,368
+5,linear unit 300 mm,1,A-Lead-comb/Z3,braked Z servo,300
+6,"linear unit 400 mm, motor in line",1,A-Regrip-cradle/Y4,Y belt servo,400
+7,"drive in line 136 mm, block 28, motor 169, stroke 72",1,A-Regrip-cradle/Z6,Z braked screw,136
+8,rails MGN9 159 + 159 + 92 mm,1,A-Regrip-cradle/Z6,Z braked screw,159
+8,rails MGN9 159 + 159 + 92 mm,2,A-Regrip-cradle/Z6,Z braked screw,159
+8,rails MGN9 159 + 159 + 92 mm,3,A-Service-holder/Z5,Z electric slide,92
+9,"linear unit 400 mm, motor in line",1,A-Service-holder/Y2,braked Y feed,400
+10,"screw drive 142 mm, block 40, motor 49.2 aside",1,A-Service-holder/Z5,Z electric slide,142
+11,"linear unit 300 mm, motor in line",1,C-Board-production/X1,X guide motor,300
+12,"drive in line 93 mm, block 40, motor 169, stroke 17",1,C-Board-production/Z3,Brake lift stage-1,93
+13,rails MGN9 54 + 54 + 137 mm,1,C-Board-production/Z3,Brake lift stage-1,54
+13,rails MGN9 54 + 54 + 137 mm,2,C-Board-production/Z3,Brake lift stage1,54
+13,rails MGN9 54 + 54 + 137 mm,3,C-Dry-pattern-bench/X1,linear stage,137
+14,"screw drive 98 mm, block 31, motor 43.2 aside",1,C-Board-production/Z3,Brake lift stage1,98
+15,"screw drive 185 mm, block 31, motor 40.5 aside",1,C-Dry-pattern-bench/X1,linear stage,185
+16,linear unit 300 mm,1,C-Forge-verification/X1,X linear motor,300
+17,rails MGN9 151 + 151 + 63 mm,1,C-Forge-verification/Y2,Y servo -145,151
+17,rails MGN9 151 + 151 + 63 mm,2,C-Forge-verification/Y2,Y servo 115,151
+17,rails MGN9 151 + 151 + 63 mm,3,C-Receiver-adapter/Z2,linear forcer,63
+18,"screw drive 199 mm, block 31, motor 43.1 aside",1,C-Forge-verification/Y2,Y servo -145,199
+19,"screw drive 199 mm, block 31, motor 43.1 aside",1,C-Forge-verification/Y2,Y servo 115,199
+20,"drive in line 394 mm, block 31, motor 169, stroke 320",1,C-Offline-controls/Y1,Brake belt axis1,394
+21,rails MGN9 357 + 137 + 97 mm,1,C-Offline-controls/Y1,Brake belt axis1,357
+21,rails MGN9 357 + 137 + 97 mm,2,C-Offline-controls/Z2,Braked vertical guide,137
+21,rails MGN9 357 + 137 + 97 mm,3,E-Distribution/Z2,Braked guided ram,97
+22,"screw drive 185 mm, block 31, motor 43.2 aside",1,C-Offline-controls/Z2,Braked vertical guide,185
+23,rails MGN9 60 + 60 + 197 mm,1,C-Passive-scanner/Z2,Servo wedge liftL,60
+23,rails MGN9 60 + 60 + 197 mm,2,C-Passive-scanner/Z2,Servo wedge liftR,60
+23,rails MGN9 60 + 60 + 197 mm,3,E-Drive/Y1,Brake screw stage,197
+24,"screw drive 98 mm, block 28, motor 40.5 aside",1,C-Passive-scanner/Z2,Servo wedge liftL,98
+25,"screw drive 98 mm, block 28, motor 40.5 aside",1,C-Passive-scanner/Z2,Servo wedge liftR,98
+26,linear unit 400 mm,1,C-Receiver-adapter/Y1,linear motor-1,400
+27,linear unit 400 mm,1,C-Receiver-adapter/Y1,linear motor1,400
+28,"screw drive 101 mm, block 28, motor 40.5 aside",1,C-Receiver-adapter/Z2,linear forcer,101
+29,"linear unit 400 mm, motor in line",1,E-Distribution/Y1,Servo guide -135,400
+30,"linear unit 400 mm, motor in line",1,E-Distribution/Y1,Servo guide 105,400
+31,rack 84 mm,1,E-Distribution/Z2,Braked guided ram,84
+32,"drive in line 234 mm, block 31, motor 137, stroke 160",1,E-Drive/Y1,Brake screw stage,234
+33,rails MGN9 351 + 351 + 99 mm,1,E-Harness/Y1,-1telescopic servo,351
+33,rails MGN9 351 + 351 + 99 mm,2,E-Harness/Y1,1telescopic servo,351
+33,rails MGN9 351 + 351 + 99 mm,3,E-Linear/Z3,braked Z slide,99
+34,"screw drive 373 mm, block 31, motor 41.1 aside",1,E-Harness/Y1,-1telescopic servo,373
+35,"screw drive 373 mm, block 31, motor 41.1 aside",1,E-Harness/Y1,1telescopic servo,373
+36,linear unit 300 mm,1,E-Harness/Z3,mast,300
+37,linear unit 200 mm,1,E-Linear/X1,F240 X motor rail,200
+38,linear unit 400 mm,1,E-Linear/Y2,Y servo guide,400
+39,"screw drive 148 mm, block 31, motor 40.5 aside",1,E-Linear/Z3,braked Z slide,147.5
+40,"linear unit 300 mm, motor in line",1,E-Metrology/Y1,Y servo rail,300
+41,rails MGN9 55 + 55 + 107 mm,1,E-Metrology/Z2,guided Z drive-46,55
+41,rails MGN9 55 + 55 + 107 mm,2,E-Metrology/Z2,guided Z drive18,55
+41,rails MGN9 55 + 55 + 107 mm,3,E-Storage/Z3,Braked screw Z,107
+42,"screw drive 93 mm, block 28, motor 41.7 aside",1,E-Metrology/Z2,guided Z drive-46,93
+43,"linear unit 300 mm, motor in line",1,E-Rotary/Y1,feed motor,300
+44,rails MGN9 66 + 66 + 108 mm,1,E-Rotary/Z2,braked Z guide-40,66
+44,rails MGN9 66 + 66 + 108 mm,2,E-Rotary/Z2,braked Z guide16,66
+44,rails MGN9 66 + 66 + 108 mm,3,H-Datum-fixture/Z2,Brake ram,108
+45,"screw drive 93 mm, block 28, motor 41.7 aside",1,E-Rotary/Z2,braked Z guide-40,93
+46,"linear unit 400 mm, motor in line",1,E-Storage/Y2,Servo Y,400
+47,"drive in line 144 mm, block 31, motor 169, stroke 70",1,E-Storage/Z3,Braked screw Z,144
+48,"linear unit 400 mm, motor in line",1,E-Winder/Y2,Linear motor,400
+49,rack 124 mm,1,H-Assembly-jig/Y2,linear motor,124
+50,rails MGN9 137 + 65 + 214 mm,1,H-Assembly-jig/Y2,linear motor,137
+50,rails MGN9 137 + 65 + 214 mm,2,H-Assembly-jig/Z5,Z servo,65
+50,rails MGN9 137 + 65 + 214 mm,3,H-Finishing/X1,X screw stage,214
+51,rack 84 mm,1,H-Datum-fixture/Z2,Brake ram,84
+52,"linear unit 400 mm, motor in line",1,H-Finishing/Y2,Servo way-1,400
+53,"linear unit 400 mm, motor in line",1,H-Finishing/Y2,Servo way1,400
+54,"drive in line 158 mm, block 31, motor 137, stroke 84",1,H-Mill-drill/X1,X servo way-1,158
+55,rails MGN9 121 + 121 + 56 mm,1,H-Mill-drill/X1,X servo way-1,121
+55,rails MGN9 121 + 121 + 56 mm,2,H-Mill-drill/X1,X servo way1,121
+55,rails MGN9 121 + 121 + 56 mm,3,H-Mill-drill/X2,Clamp drive,56
+56,"drive in line 158 mm, block 31, motor 137, stroke 84",1,H-Mill-drill/X1,X servo way1,158
+57,"drive in line 72 mm, block 28, motor 169, stroke 8",1,H-Mill-drill/X2,Clamp drive,72
+58,"drive in line 134 mm, block 28, motor 137, stroke 70",1,H-Mill-drill/Y3,Y servo way-1,134
+59,rails MGN9 107 + 107 + 122 mm,1,H-Mill-drill/Y3,Y servo way-1,107
+59,rails MGN9 107 + 107 + 122 mm,2,H-Mill-drill/Y3,Y servo way1,107
+59,rails MGN9 107 + 107 + 122 mm,3,H-Mill-drill/Z4,Braked servo Z,122
+60,"drive in line 99 mm, block 28, motor 169, stroke 35",1,H-Mill-drill/Z4,Braked servo Z,99
+61,rails MGN9 122 + 147 + 147 mm,1,H-Mill-drill/Z4,Braked servo Z,122
+61,rails MGN9 122 + 147 + 147 mm,2,H-Turning/Z4,Guided electric lift,147
+61,rails MGN9 122 + 147 + 147 mm,3,H-Turning/Z4,Guided electric lift,147
+62,rack 150 mm,1,H-Polymer/X1,X stage,150
+63,linear unit 400 mm,1,H-Polymer/Y2,transfer drive-1,400
+64,rails MGN9 332 + 332 + 109 mm,1,H-Polymer/Y2,transfer drive-1 second stage,332
+64,rails MGN9 332 + 332 + 109 mm,2,H-Polymer/Y2,transfer drive1 second stage,332
+64,rails MGN9 332 + 332 + 109 mm,3,H-Polymer/Z5,Z screw module,109
+65,linear unit 400 mm,1,H-Polymer/Y2,transfer drive1,400
+66,"linear unit 200 mm, motor in line",1,H-Polymer/Y3,Y linear motor-1,200
+67,"linear unit 200 mm, motor in line",1,H-Polymer/Y3,Y linear motor1,200
+68,"screw drive 157 mm, block 31, motor 40.5 aside",1,H-Polymer/Z5,Z screw module,156.8
+69,rail MGN12 57 mm,1,H-Stock-saw/Y2,Lock screw-177,57
+70,rail MGN12 57 mm,1,H-Stock-saw/Y2,Lock screw-234,57
+71,"linear unit 400 mm, motor in line",1,H-Stock-saw/Y3,Linear motor guide,400
+72,"screw drive 89 mm, block 28, motor 40.5 aside",1,H-Turning/X1,Feed motor,89.1
+73,"linear unit 300 mm, motor in line",1,L-Dispatch-station/Y1,Belt servo axis,300
+74,"linear unit 300 mm, motor in line",1,L-Issue-rack/X1,X motor guide-105,300
+75,"linear unit 300 mm, motor in line",1,L-Issue-rack/X1,X motor guide-185,300
+76,"linear unit 400 mm, motor in line",1,L-Issue-rack/Y2,Y linear motor guide-350,400
+77,"linear unit 400 mm, motor in line",1,L-Issue-rack/Y2,Y linear motor guide310,400
+78,rails MGN9 97 + 166 + 166 mm,1,L-Issue-rack/Z3,braked Z track,97
+78,rails MGN9 97 + 166 + 166 mm,2,N06/Z3,Lift screw-1,166
+78,rails MGN9 97 + 166 + 166 mm,3,N06/Z3,Lift screw1,166
+79,"screw drive 145 mm, block 31, motor 40.5 aside",1,L-Issue-rack/Z3,braked Z track,145
+80,"linear unit 300 mm, motor in line",1,L-Lot-gate/Y1,Servo linear guide,300
+81,"linear unit 300 mm, motor in line",1,L-Recovery-bench/X1,X belt axis,300
+82,linear unit 200 mm,1,L-Recovery-bench/Z3,Braked rack drive,200
+83,rails MGN9 170 + 170 + 353 mm,1,N01/X2,jaw drive-1,170
+83,rails MGN9 170 + 170 + 353 mm,2,N01/X3,jaw drive1,170
+83,rails MGN9 170 + 170 + 353 mm,3,N01/Y5,linear motor-1,353
+84,"screw drive 207 mm, block 31, motor 40.5 aside",1,N01/X2,jaw drive-1,207
+85,"drive in line 196 mm, block 31, motor 169, stroke 122",1,N01/X3,jaw drive1,196
+86,"drive in line 375 mm, block 31, motor 169, stroke 305",1,N01/Y5,linear motor-1,375
+87,"drive in line 375 mm, block 31, motor 169, stroke 305",1,N01/Y5,linear motor1,375
+88,rails MGN9 342 + 72 + 61 mm,1,N01/Y5,linear motor1,342
+88,rails MGN9 342 + 72 + 61 mm,2,N18/Z5,Origin wedge-1,72
+88,rails MGN9 342 + 72 + 61 mm,3,N18/Z5,Origin wedge1,61
+89,"linear unit 400 mm, motor in line",1,N03/Y1,beltGuide-1,400
+90,"linear unit 400 mm, motor in line",1,N03/Y1,beltGuide1,400
+91,rack 90.5 mm,1,N03/Z2,brakedZ,90.5
+92,rails MGN9 103 + 447 + 354 mm,1,N03/Z2,brakedZ second stage,103
+92,rails MGN9 103 + 447 + 354 mm,2,N04/Y3,encoded belt brake,447
+92,rails MGN9 103 + 447 + 354 mm,3,N07/Y2,Y servo rail second stage,354
+93,"linear unit 300 mm, motor in line",1,N04/X1,cross guide,300
+94,"linear unit 200 mm, motor in line",1,N05/X2,linear drive,200
+95,linear unit 150 mm,1,N05/Y3,Y servo way,150
+96,"screw drive 214 mm, block 31, motor 43.1 aside",1,N06/Z3,Lift screw-1,214
+97,"screw drive 214 mm, block 31, motor 43.1 aside",1,N06/Z3,Lift screw1,214
+98,"linear unit 300 mm, motor in line",1,N08/Y3,Y linear motor-1,300
+99,"linear unit 300 mm, motor in line",1,N08/Y3,Y linear motor1,300
+100,rack 459 mm,1,N09/Y1,Linear motor trackL,459
+101,rails MGN9 472 + 472 + 104 mm,1,N09/Y1,Linear motor trackL,472
+101,rails MGN9 472 + 472 + 104 mm,2,N09/Y1,Linear motor trackR,472
+101,rails MGN9 472 + 472 + 104 mm,3,N09/Z3,Servo wedge liftL,104
+102,rack 459 mm,1,N09/Y1,Linear motor trackR,459
+103,rack 124 mm,1,N09/Z2,Gate servo,124
+104,rails MGN9 104 + 121 + 94 mm,1,N09/Z3,Servo wedge liftL,104
+104,rails MGN9 104 + 121 + 94 mm,2,N10/Z5,nest lift,121
+104,rails MGN9 104 + 121 + 94 mm,3,N11/Z3,Z servo guide,94
+105,rack 108 mm,1,N10/Z5,nest lift,108
+106,"linear unit 200 mm, motor in line",1,N10/Z6,guided lift-1,200
+107,linear unit 200 mm,1,N10/Z6,guided lift1,200
+108,linear unit 300 mm,1,N11/X1,X servo rail,300
+109,"screw drive 142 mm, block 31, motor 43.2 aside",1,N11/Z3,Z servo guide,142
+110,linear unit 400 mm,1,N14/X1,X motor,400
+111,rack 534 mm,1,N14/Y2,-408 linear motor,534
+112,rack 534 mm,1,N14/Y2,408 linear motor,534
+113,rack 258 mm,1,N14/Z3,brake drive,258
+114,rails MGN9 271 + 69 mm,1,N14/Z3,brake drive,271
+114,rails MGN9 271 + 69 mm,2,S-Service-cassette/Z3,BrakeLift,69
+115,"drive in line 396 mm, block 40, motor 169, stroke 320",1,N15/Y2,belt axis,396
+116,rail MGN12 373 mm,1,N15/Y2,belt axis,373
+117,"linear unit 150 mm, stroke 9",1,N15/Y3,guided cam drive,150
+118,"drive in line 426 mm, block 40, motor 169, stroke 350",1,N16/X1,X drive L,426
+119,rails MGN9 387 + 387 + 472 mm,1,N16/X1,X drive L,387
+119,rails MGN9 387 + 387 + 472 mm,2,N16/X1,X drive R,387
+119,rails MGN9 387 + 387 + 472 mm,3,N16/Y3,Y linear motor L,472
+120,"screw drive 437 mm, block 40, motor 45 aside",1,N16/X1,X drive R,437
+121,"linear unit 400 mm, motor in line",1,N16/X2,Wipe drive,400
+122,rack 459 mm,1,N16/Y3,Y linear motor R,459
+123,"drive in line 219 mm, block 31, motor 137, stroke 145",1,N16/Y4,Print rail,219
+124,rails MGN9 182 + 75 + 75 mm,1,N16/Y4,Print rail,182
+124,rails MGN9 182 + 75 + 75 mm,2,N16/Z6,Lift stage L,75
+124,rails MGN9 182 + 75 + 75 mm,3,N16/Z6,Lift stage R,75
+125,"linear unit 400 mm, motor in line",1,N18/Z2,Lift drive inner,400
+126,"linear unit 400 mm, motor in line",1,N18/Z3,Lift drive outer,400
+127,"drive in line 98 mm, block 31, motor 169, stroke 24",1,N18/Z4,Cross wedge-1,98
+128,"drive in line 98 mm, block 31, motor 169, stroke 24",1,N18/Z4,Cross wedge1,98
+129,"screw drive 109 mm, block 31, motor 43.1 aside",1,N18/Z5,Origin wedge-1,109
+130,"screw drive 109 mm, block 31, motor 43.1 aside",1,N18/Z5,Origin wedge1,109
+131,"linear unit 400 mm, motor in line",1,N19/Y2,Servo rail-355,400
+132,"linear unit 400 mm, motor in line",1,N19/Y2,Servo rail315,400
+133,linear unit 300 mm,1,S-Dry-exchange/X1,entry slide,300
+134,linear unit 300 mm,1,S-Dry-exchange/X2,exit slide,300
+135,linear unit 150 mm,1,S-Service-cassette/Y2,PlugDrive,150
+136,"drive in line 108 mm, block 40, motor 169, stroke 32",1,S-Service-cassette/Z3,BrakeLift,108
+137,"linear unit 200 mm, motor in line",1,S-Utility-witness/Y1,Encoder belt axis,200

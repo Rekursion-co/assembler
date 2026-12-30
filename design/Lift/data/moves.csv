@@ -1,11 +1,17 @@
 motor,step,station,what,to,act,piece,by
 Axis lift,1,shaft,waits at the bottom,Axis lift=0,,,
-Axis lift,2,shaft,a person puts the tray on the strips and shuts the door,,make,tray,0 0 0
-Axis lift,3,shaft,a person puts the tray on the strips and shuts the door,,put,tray,Axis lift
-Axis lift,4,shaft,goes up,Axis lift=1525,,,
-Axis lift,5,shaft,the cell pulls the tray in,,put,tray,base
-Axis lift,6,shaft,the cell pulls the tray in,,gone,tray,
-Axis lift,7,shaft,waits at the cell,Axis lift=1525,,,
-Axis lift,8,shaft,the cell pushes the tray out,,make,tray at the top,0 0 0
-Axis lift,9,shaft,the cell pushes the tray out,,put,tray at the top,Axis lift
-Axis lift,10,shaft,comes down,Axis lift=0,,,
+Axis lift,2,shaft,a person opens the door,Axis lift door=-110,,,
+Axis lift,3,shaft,a person puts the tray on the strips,,make,tray,0 0 0
+Axis lift,4,shaft,a person puts the tray on the strips,,put,tray,Axis lift
+Axis lift,5,shaft,a person shuts the door,Axis lift door=0,,,
+Axis lift,6,shaft,goes up,Axis lift=1525,,,
+Axis lift,7,shaft,the cell pulls the tray in,,put,tray,base
+Axis lift,8,shaft,the cell pulls the tray in,,gone,tray,
+Axis lift,9,shaft,waits at the cell,Axis lift=1525,,,
+Axis lift,10,shaft,the cell pushes the tray out,,make,tray at the top,0 0 0
+Axis lift,11,shaft,the cell pushes the tray out,,put,tray at the top,Axis lift
+Axis lift,12,shaft,comes down,Axis lift=0,,,
+Axis lift,13,shaft,a person opens the door,Axis lift door=-110,,,
+Axis lift,14,shaft,a person takes the tray,,put,tray at the top,base
+Axis lift,15,shaft,a person takes the tray,,gone,tray at the top,
+Axis lift,16,shaft,a person shuts the door,Axis lift door=0,,,

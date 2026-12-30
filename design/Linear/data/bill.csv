@@ -3,84 +3,84 @@ A-Datum-press/Y2,Linear motor,screw,10 x 10,S08,522,538,7.14,150.0
 A-Lead-comb/Y1,-1 Y drive,screw,8 x 5,S10,368,384,4.08,150.0
 A-Lead-comb/Y1,1 Y drive,screw,8 x 5,S10,368,384,4.08,150.0
 A-Service-holder/Z5,Z electric slide,screw,10 x 10,S03,142,158,3.16,51.86
-C-Board-production/X1,X guide motor,unit,10 x 5,,300,338,18.51,66.03
-C-Board-production/Y2,Y motor guide-1,unit,10 x 10,,600,638,24.29,92.15
-C-Board-production/Y2,Y motor guide1,unit,10 x 10,,600,638,24.29,92.15
+C-Board-production/X1,X guide motor,unit,10 x 5,,300,338,18.4,66.03
+C-Board-production/Y2,Y motor guide-1,unit,10 x 10,,600,638,24.19,92.15
+C-Board-production/Y2,Y motor guide1,unit,10 x 10,,600,638,24.19,92.15
 C-Board-production/Z3,Brake lift stage-1,screw,10 x 10,S01,93,109,2.65,51.86
 C-Board-production/Z3,Brake lift stage1,screw,8 x 10,S09,98,114,2.27,33.71
 C-Dry-pattern-bench/X1,linear stage,screw,8 x 5,S38,185,201,2.85,33.71
-C-Forge-verification/X1,X linear motor,unit,10 x 5,,300,338,18.51,66.03
+C-Forge-verification/X1,X linear motor,unit,10 x 5,,300,338,18.4,66.03
 C-Forge-verification/Y2,Y servo -145,screw,8 x 5,S41,199,215,2.95,33.71
 C-Forge-verification/Y2,Y servo 115,screw,8 x 5,S41,199,215,2.95,33.71
-C-Offline-controls/Y1,Brake belt axis0,unit,10 x 5,,500,538,22.36,81.52
+C-Offline-controls/Y1,Brake belt axis0,unit,10 x 5,,500,538,22.26,81.52
 C-Offline-controls/Y1,Brake belt axis1,screw,8 x 5,S47,394,410,4.26,150.0
 C-Offline-controls/Z2,Braked vertical guide,screw,8 x 5,S39,185,201,2.85,33.71
-C-Passive-scanner/Y1,Linear motor trackL,unit,10 x 10,,600,638,24.29,92.15
-C-Passive-scanner/Y1,Linear motor trackR,unit,10 x 10,,600,638,24.29,92.15
+C-Passive-scanner/Y1,Linear motor trackL,unit,10 x 10,,600,638,24.19,92.15
+C-Passive-scanner/Y1,Linear motor trackR,unit,10 x 10,,600,638,24.19,92.15
 C-Passive-scanner/Z2,Servo wedge liftL,screw,8 x 2,S19,98,114,2.27,46.33
 C-Passive-scanner/Z2,Servo wedge liftR,screw,8 x 2,S19,98,114,2.27,46.33
-C-Receiver-adapter/Y1,linear motor-1,unit,10 x 10,,400,438,20.43,71.56
-C-Receiver-adapter/Y1,linear motor1,unit,10 x 10,,400,438,20.43,71.56
-E-Distribution/Y1,Servo guide -135,unit,10 x 5,,400,438,20.43,71.56
-E-Distribution/Y1,Servo guide 105,unit,10 x 5,,400,438,20.43,71.56
+C-Receiver-adapter/Y1,linear motor-1,unit,10 x 10,,400,438,20.33,71.56
+C-Receiver-adapter/Y1,linear motor1,unit,10 x 10,,400,438,20.33,71.56
+E-Distribution/Y1,Servo guide -135,unit,10 x 5,,400,438,20.33,71.56
+E-Distribution/Y1,Servo guide 105,unit,10 x 5,,400,438,20.33,71.56
 E-Drive/Y1,Brake screw stage,screw,8 x 5,S45,234,250,3.18,33.71
 E-Harness/Y1,-1telescopic servo,screw,8 x 5,S11,373,389,4.12,150.0
 E-Harness/Y1,1telescopic servo,screw,8 x 5,S11,373,389,4.12,150.0
-E-Linear/X1,F240 X motor rail,unit,10 x 5,,200,238,16.58,58.47
-E-Linear/Y2,Y servo guide,unit,10 x 5,,400,438,20.43,71.56
+E-Linear/X1,F240 X motor rail,unit,10 x 5,,200,238,16.48,58.47
+E-Linear/Y2,Y servo guide,unit,10 x 5,,400,438,20.33,71.56
 E-Linear/Z3,braked Z slide,screw,8 x 5,S33,147.5,163.5,2.6,33.71
 E-Metrology/Z2,guided Z drive-46,screw,8 x 2,S18,93,109,2.24,46.33
 E-Rotary/Z2,braked Z guide-40,screw,8 x 2,S18,93,109,2.24,46.33
-E-Winder/Y2,Linear motor,unit,10 x 5,,400,438,20.43,71.56
+E-Winder/Y2,Linear motor,unit,10 x 5,,400,438,20.33,71.56
 H-Finishing/Z3,Braked plunge,screw,8 x 2,S17,90,106,2.22,46.33
-H-Form-press/Y1,Servo track,unit,10 x 10,,600,638,24.29,92.15
+H-Form-press/Y1,Servo track,unit,10 x 10,,600,638,24.19,92.15
 H-Mill-drill/X1,X servo way-1,screw,8 x 5,S35,158,174,2.67,33.71
 H-Mill-drill/X1,X servo way1,screw,8 x 5,S35,158,174,2.67,33.71
-H-Polymer/Y2,transfer drive-1,unit,10 x 10,,400,438,20.43,71.56
-H-Polymer/Y2,transfer drive1,unit,10 x 10,,400,438,20.43,71.56
-H-Polymer/Y3,Y linear motor-1,unit,10 x 5,,200,238,16.58,58.47
-H-Polymer/Y3,Y linear motor1,unit,10 x 5,,200,238,16.58,58.47
+H-Polymer/Y2,transfer drive-1,unit,10 x 10,,400,438,20.33,71.56
+H-Polymer/Y2,transfer drive1,unit,10 x 10,,400,438,20.33,71.56
+H-Polymer/Y3,Y linear motor-1,unit,10 x 5,,200,238,16.48,58.47
+H-Polymer/Y3,Y linear motor1,unit,10 x 5,,200,238,16.48,58.47
 H-Polymer/Z5,Z screw module,screw,8 x 5,S34,156.8,172.8,2.67,33.71
 H-Stock-saw/Y2,Lock screw-177,screw,8 x 5,S26,78,94,2.14,33.71
 H-Stock-saw/Y2,Lock screw-234,screw,8 x 5,S26,78,94,2.14,33.71
-L-Dispatch-station/Y1,Belt servo axis,unit,10 x 5,,300,338,18.51,66.03
-L-Issue-rack/X1,X motor guide-105,unit,10 x 5,,300,338,18.51,66.03
-L-Issue-rack/X1,X motor guide-185,unit,10 x 5,,300,338,18.51,66.03
-L-Issue-rack/Y2,Y linear motor guide-350,unit,10 x 10,,400,438,20.43,71.56
-L-Issue-rack/Y2,Y linear motor guide310,unit,10 x 10,,400,438,20.43,71.56
+L-Dispatch-station/Y1,Belt servo axis,unit,10 x 5,,300,338,18.4,66.03
+L-Issue-rack/X1,X motor guide-105,unit,10 x 5,,300,338,18.4,66.03
+L-Issue-rack/X1,X motor guide-185,unit,10 x 5,,300,338,18.4,66.03
+L-Issue-rack/Y2,Y linear motor guide-350,unit,10 x 10,,400,438,20.33,71.56
+L-Issue-rack/Y2,Y linear motor guide310,unit,10 x 10,,400,438,20.33,71.56
 L-Issue-rack/Z3,braked Z track,screw,8 x 5,S32,145,161,2.59,33.71
-L-Lot-gate/Y1,Servo linear guide,unit,10 x 5,,300,338,18.51,66.03
-L-Recovery-bench/Y2,Y guided belt,unit,10 x 10,,600,638,24.29,92.15
-L-Recovery-bench/Z3,Braked rack drive,unit,10 x 5,,200,238,16.58,58.47
+L-Lot-gate/Y1,Servo linear guide,unit,10 x 5,,300,338,18.4,66.03
+L-Recovery-bench/Y2,Y guided belt,unit,10 x 10,,600,638,24.19,92.15
+L-Recovery-bench/Z3,Braked rack drive,unit,10 x 5,,200,238,16.48,58.47
 N01/X2,jaw drive-1,screw,8 x 5,S42,207,223,3.0,33.71
 N01/X3,jaw drive1,screw,8 x 5,S40,196,212,2.93,33.71
 N01/Y5,linear motor-1,screw,8 x 10,S12,375,391,4.13,150.0
 N01/Y5,linear motor1,screw,8 x 10,S12,375,391,4.13,150.0
-N03/Y1,beltGuide-1,unit,10 x 10,,400,438,20.43,71.56
-N03/Y1,beltGuide1,unit,10 x 10,,400,438,20.43,71.56
-N04/X1,cross guide,unit,10 x 5,,300,338,18.51,66.03
+N03/Y1,beltGuide-1,unit,10 x 10,,400,438,20.33,71.56
+N03/Y1,beltGuide1,unit,10 x 10,,400,438,20.33,71.56
+N04/X1,cross guide,unit,10 x 5,,300,338,18.4,66.03
 N04/Z7,probe slide,screw,8 x 2,S15,89,105,2.21,46.33
-N05/X2,linear drive,unit,10 x 5,,200,238,16.58,58.47
-N05/Y3,Y servo way,unit,10 x 10,,150,188,15.62,55.0
+N05/X2,linear drive,unit,10 x 5,,200,238,16.48,58.47
+N05/Y3,Y servo way,unit,10 x 10,,150,188,15.51,55.0
 N06/Z3,Lift screw-1,screw,8 x 5,S43,214,230,3.05,33.71
 N06/Z3,Lift screw1,screw,8 x 5,S43,214,230,3.05,33.71
-N07/Y2,Y servo rail,unit,10 x 5,,500,538,22.36,81.52
-N08/X1,X linear motor,unit,10 x 10,,600,638,24.29,92.15
-N08/Y2,draw servo,unit,10 x 10,,600,638,24.29,92.15
-N08/Y3,Y linear motor-1,unit,10 x 5,,300,338,18.51,66.03
-N08/Y3,Y linear motor1,unit,10 x 5,,300,338,18.51,66.03
-N10/Y3,servo rail-1,unit,10 x 10,,600,638,24.29,92.15
-N10/Y3,servo rail1,unit,10 x 10,,600,638,24.29,92.15
-N10/Y4,servo rail0,unit,10 x 10,,600,638,24.29,92.15
-N10/Z6,guided lift-1,unit,10 x 5,,200,238,16.58,58.47
-N10/Z6,guided lift1,unit,10 x 5,,200,238,16.58,58.47
-N11/X1,X servo rail,unit,10 x 5,,300,338,18.51,66.03
+N07/Y2,Y servo rail,unit,10 x 5,,500,538,22.26,81.52
+N08/X1,X linear motor,unit,10 x 10,,600,638,24.19,92.15
+N08/Y2,draw servo,unit,10 x 10,,600,638,24.19,92.15
+N08/Y3,Y linear motor-1,unit,10 x 5,,300,338,18.4,66.03
+N08/Y3,Y linear motor1,unit,10 x 5,,300,338,18.4,66.03
+N10/Y3,servo rail-1,unit,10 x 10,,600,638,24.19,92.15
+N10/Y3,servo rail1,unit,10 x 10,,600,638,24.19,92.15
+N10/Y4,servo rail0,unit,10 x 10,,600,638,24.19,92.15
+N10/Z6,guided lift-1,unit,10 x 5,,200,238,16.48,58.47
+N10/Z6,guided lift1,unit,10 x 5,,200,238,16.48,58.47
+N11/X1,X servo rail,unit,10 x 5,,300,338,18.4,66.03
 N11/Z3,Z servo guide,screw,8 x 5,S30,142,158,2.57,33.71
 N15/Y2,belt axis,screw,10 x 10,S04,396,412,5.82,51.86
-N15/Y3,guided cam drive,unit,10 x 5,,150,188,15.62,53.67
+N15/Y3,guided cam drive,unit,10 x 5,,150,188,15.51,53.67
 N16/X1,X drive L,screw,10 x 10,S05,426,442,6.14,150.0
 N16/X1,X drive R,screw,10 x 10,S06,437,453,6.25,150.0
-N16/X2,Wipe drive,unit,10 x 5,,400,438,20.43,71.56
+N16/X2,Wipe drive,unit,10 x 5,,400,438,20.33,71.56
 N16/Y4,Print rail,screw,8 x 5,S44,219,235,3.08,33.71
 N18/Z4,Cross wedge-1,screw,8 x 5,S27,98,114,2.27,33.71
 N18/Z4,Cross wedge1,screw,8 x 5,S27,98,114,2.27,33.71
@@ -88,10 +88,10 @@ N18/Z5,Origin wedge-1,screw,8 x 5,S28,109,125,2.34,33.71
 N18/Z5,Origin wedge1,screw,8 x 5,S28,109,125,2.34,33.71
 N19/Z3,Cascade 1 0,screw,8 x 5,S37,179,195,2.81,33.71
 N19/Z4,Cascade 0 0,screw,8 x 5,S36,158,174,2.67,33.71
-S-Dry-exchange/X1,entry slide,unit,10 x 5,,300,338,18.51,66.03
-S-Dry-exchange/X2,exit slide,unit,10 x 5,,300,338,18.51,66.03
-S-Dry-exchange/Y3,Brake linear motor Y,unit,10 x 10,,500,538,22.36,81.52
+S-Dry-exchange/X1,entry slide,unit,10 x 5,,300,338,18.4,66.03
+S-Dry-exchange/X2,exit slide,unit,10 x 5,,300,338,18.4,66.03
+S-Dry-exchange/Y3,Brake linear motor Y,unit,10 x 10,,500,538,22.26,81.52
 S-Reference-witness/X1,Linear motor track,screw,8 x 5,S29,134,150,2.51,33.71
-S-Service-cassette/Y2,PlugDrive,unit,10 x 5,,150,188,15.62,53.67
+S-Service-cassette/Y2,PlugDrive,unit,10 x 5,,150,188,15.51,53.67
 S-Service-cassette/Z3,BrakeLift,screw,10 x 10,S02,108,124,2.81,51.86
-S-Utility-witness/Y1,Encoder belt axis,unit,10 x 5,,200,238,16.58,58.47
+S-Utility-witness/Y1,Encoder belt axis,unit,10 x 5,,200,238,16.48,58.47

@@ -1,0 +1,9 @@
+cell,table,item,pieces,usd_each,usd,why
+Lift,Lift/inputs/more.csv,cable to the cell above,4.0,1.4,5.6,every cable stands in the new list
+Axis,Axis/inputs/more.csv,step drives,3.0,38.97,116.91,the same three drives. Two of their channels are free and turn the motor under test
+Axis,Axis/inputs/more.csv,drive for the motor under test,1.0,149.0,149.0,"it is made for motors with three windings. The axes of a line have step motors with two, all but one of 131 that have a motor"
+Axis,Axis/inputs/more.csv,controller,1.0,95.0,95.0,the computer of the axis cabinet runs lift and cell
+Axis,Axis/inputs/more.csv,input board,1.0,35.0,35.0,the modules stand in the new list one by one
+Axis,Axis/inputs/more.csv,supply 48 V 240 W,1.0,75.45,75.45,a supply of 500 W takes its place
+Axis,Axis/inputs/more.csv,stop relay and locks,1.0,159.0,159.0,stop relay and stop button
+Axis,Axis/inputs/more.csv,cables,1.0,166.0,166.0,every cable stands in the new list

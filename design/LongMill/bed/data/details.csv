@@ -1,0 +1,6 @@
+part,title,cut,window,scale
+Strip left,"D1 grooves and threads, cut through a row of threads",y-20.5,0 45 -21 2,2
+Strip left,D2 the first places from above,z-0.6,0 90 -28 28,1.5
+Block,D1 from above,z11,20 42 -28 28,1
+Block,D2 through a clamp,y7.5,20 42 -2 13,3
+Block,D3 through a screw,y20.5,20 42 -2 13,3

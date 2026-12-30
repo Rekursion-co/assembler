@@ -1,0 +1,33 @@
+cell,table,item,why
+Motors,Motors/inputs/material.csv,control and safety,"module, two door switches, stop relay and supply: each of them stands in the new list"
+Motors,Motors/inputs/material.csv,cables,every cable stands in the new list
+Mill,Mill/inputs/more.csv,control and safety,"module, stop relay, stop button and supply"
+Mill,Mill/inputs/more.csv,cables,the same
+Mill,Mill/inputs/more.csv,drive of the spindle,the same drive
+Mill,Mill/inputs/more.csv,supply 48 V 1500 W of the spindle,the same supply
+Mill,Mill/inputs/more.csv,supply 48 V 500 W of the suction,the same supply
+Lathe,Lathe/inputs/more.csv,drive of the wheel,the same drive
+Lathe,Lathe/inputs/more.csv,drive of the work,the same drive
+Lathe,Lathe/inputs/more.csv,supply 48 V 1000 W,the same supply
+Lathe,Lathe/inputs/more.csv,control and safety,"module, stop relay, stop button"
+Lathe,Lathe/inputs/more.csv,cables,every cable stands in the new list
+Gauge,Gauge/inputs/more.csv,step drive D4,the same drive
+Gauge,Gauge/inputs/more.csv,step drive CL57E-4A,the same drive
+Gauge,Gauge/inputs/more.csv,drives of cutter and brush,the same two drives
+Gauge,Gauge/inputs/more.csv,input board,the same board
+Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
+Gauge,Gauge/inputs/more.csv,stop relay and locks,"stop relay and stop button"
+Gauge,Gauge/inputs/more.csv,cables,every cable stands in the new list
+Lift,Lift/inputs/more.csv,cable to the cell above,every cable stands in the new list
+Axis,Axis/inputs/more.csv,step drives,the same three drives. Two of their channels are free and turn the motor under test
+Axis,Axis/inputs/more.csv,drive for the motor under test,"it is made for motors with three windings. The axes of a line have step motors with two, all but one of 131 that have a motor"
+Axis,Axis/inputs/more.csv,controller,the computer of the axis cabinet runs lift and cell
+Axis,Axis/inputs/more.csv,input board,the modules stand in the new list one by one
+Axis,Axis/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
+Axis,Axis/inputs/more.csv,stop relay and locks,"stop relay and stop button"
+Axis,Axis/inputs/more.csv,cables,every cable stands in the new list
+LongMill,LongMill/inputs/more.csv,control and safety,"bus head with inputs and outputs, two stop relays, two stop buttons and supplies. Locks and their price stay with doors and hatch"
+LongMill,LongMill/inputs/more.csv,cables,every cable stands in the new list
+LongMill,LongMill/inputs/more.csv,drive of the spindle,the same drive
+LongMill,LongMill/inputs/more.csv,supply 48 V 1500 W of the spindle,the same supply
+LongMill,LongMill/inputs/more.csv,supply 48 V 500 W of the suction,the same supply

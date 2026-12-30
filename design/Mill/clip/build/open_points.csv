@@ -1,0 +1,3 @@
+no,weight,kind,parts,count,what,proposal,place
+M001,2,fixing only in words,Tool clip,1,"""two screws ISO 7380 M3 x 16 in the edge of the tool disc"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+M002,2,fixing only in words,Tool clip + floor,2,"""two screws ISO 7380 M3 x 16 in the edge of the tool disc"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,

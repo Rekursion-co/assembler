@@ -1,0 +1,5 @@
+body,radius_mm,from_mm,to_mm,why
+upper land of the flange,15,2.2,8.2,"mm below the nose of the spindle. This table is the holder as it is sold, from a maker's drawing (6.0 high, with a chamfer below). Measure the holder that was bought and change it here. The room that the plan keeps free stands in design/Mill/inputs/holder.csv"
+groove,12,8.2,12.2,the clip holds the tool here
+lower land of the flange,15,12.2,18.6,6.4 high in the same drawing
+nut,14.8,18.6,,"down to the end that the program of the cell knows. A nut ER16 of the shape A is 28 across, the mini nut of the drawing 22"

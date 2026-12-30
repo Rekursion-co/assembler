@@ -1,0 +1,26 @@
+no,weight,kind,parts,count,what,proposal,place
+L001,2,bearing can creep along its bore,Work spindle bearing 3 + Head plate rear,1,"bearing 6010: no step, ring or cover on either side, only the fit G7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
+L002,2,question for a maker,Hatch lock key + Hatch lock key 2 + Hatch lock key 3,1,Drawing of the radius actuator ACR-1: places of its holes and least radius of a hatch,"Ask: Bernstein, part 3911742398. Until then: its body in the drawing is the room that it may take, the holes are taken from the part itself",
+L003,2,question for a maker,Turret slip ring,1,Exact length of the slip ring and shape of its end,"Ask: the part itself: measure it. Until then: the bore is drawn for 12 x 17, turn it last",
+L004,2,question for a maker,Z screw + X screw,1,"What do both ends cost, turned to our sheet, and is the shoulder a closed ring where the groove of the balls runs through it?","Ask: the shop that sells the screw, with the page of its sheet. Until then: US$10 for each screw are assumed. Its standard ends are 54 mm long and fit nowhere here",
+L005,2,question for a signature,Housing front,1,Does the front of the housing hold the pieces of a burst wheel?,"Ask: a competent person for grinding machines, with the sheet of the wheel maker. Until then: by a textbook formula the wall takes 4 times the energy of the wheel, that is no proof",
+L006,3,deep bore,Snout,1,"bore Ø18, 289 deep, that is 16 times its width",Drill from both ends or buy it deep drilled,
+L007,3,deep bore,Turret shaft,1,"bore Ø6, 65.2 deep, that is 11 times its width",Drill from both ends or buy it deep drilled,
+L008,3,held but not touching,Work belt + Motor pulley,1,"""runs on it"", but 3.9 mm of air lie between the two",Move them together or name the part that really holds it,
+L009,3,length not in stock,Hatch lock + Hatch lock spacer + Hatch lock shelf,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 288 of screws.csv; M5x55, row 289 of screws.csv"
+L010,3,length not in stock,Hatch lock + Hatch lock spacer 2 + Hatch lock shelf,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 290 of screws.csv; M5x55, row 291 of screws.csv"
+L011,3,length not in stock,Hatch lock 2 + Hatch lock spacer 3 + Hatch lock shelf 2,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 302 of screws.csv; M5x55, row 303 of screws.csv"
+L012,3,length not in stock,Hatch lock 2 + Hatch lock spacer 4 + Hatch lock shelf 2,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 304 of screws.csv; M5x55, row 305 of screws.csv"
+L013,3,length not in stock,Hatch lock 3 + Hatch lock spacer 5 + Hatch lock shelf 3,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 316 of screws.csv; M5x55, row 317 of screws.csv"
+L014,3,length not in stock,Hatch lock 3 + Hatch lock spacer 6 + Hatch lock shelf 3,2,M5x55 is a length that no other machine of the line uses,Take 50 or 60 mm and sink the head to suit,"M5x55, row 318 of screws.csv; M5x55, row 319 of screws.csv"
+L015,3,mass on the list is wrong,Fan shroud,1,"parts.csv says 0 kg, the shape without its holes has 0.0501 kg",Let the list take the mass from the shape,
+L016,3,mass on the list is wrong,Spindle rear plate,1,"parts.csv says 0.228 kg, the shape without its holes has 0.268 kg",Let the list take the mass from the shape,
+L017,3,mass on the list is wrong,Turret disc,1,"parts.csv says 1.92 kg, the shape without its holes has 3.05 kg",Let the list take the mass from the shape,
+L018,3,mass on the list is wrong,Turret housing,1,"parts.csv says 0.174 kg, the shape without its holes has 0.249 kg",Let the list take the mass from the shape,
+L019,3,no straight way in,Set screw 3,1,"cannot move in along x, y or z: Turret disc in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L020,3,no straight way in,Set screw 4,1,"cannot move in along x, y or z: Turret disc in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L021,3,no straight way in,Tool thread,1,"cannot move in along x, y or z: Turret disc in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L022,3,no straight way in,Tool turn,1,"cannot move in along x, y or z: Turret disc in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L023,3,no straight way in,Touch probe,1,"cannot move in along x, y or z: Turret disc in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L024,3,no straight way in,Wheel speed sensor 1,1,"cannot move in along x, y or z: Grinding spindle and Spindle rear plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+L025,3,no straight way in,Wheel speed sensor 2,1,"cannot move in along x, y or z: Grinding spindle and Spindle rear plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

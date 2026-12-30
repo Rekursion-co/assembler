@@ -1,0 +1,17 @@
+device,terminal_a,terminal_b,closed_at_rest,worked_by
+Scrap drawer switch,11,12,yes,Scrap drawer switch
+Scrap drawer switch,21,22,yes,Scrap drawer switch
+Door leaf switch,11,12,yes,Door leaf switch
+Door leaf switch,21,22,yes,Door leaf switch
+Laser cover switch,11,12,yes,Laser cover switch
+Laser cover switch,21,22,yes,Laser cover switch
+K11,13,14,no,K11
+K11,21,22,yes,K11
+K12,13,14,no,K12
+K12,21,22,yes,K12
+K13,13,14,no,K13
+K13,21,22,yes,K13
+K14,13,14,no,K14
+K14,21,22,yes,K14
+K15,11,14,no,K15
+Reset button,13,14,no,Reset button

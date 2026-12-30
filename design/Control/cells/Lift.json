@@ -1,0 +1,72 @@
+{
+"cell":"Lift",
+"units":{
+"Lift":{"Lift/Axis lift":{"drives":["Lift-U1.1"],"kind":"servo","unit":"mm","home":0.0,"per_mm":2000.0,"limits":[0.0,1525.0],"v":10.0,"a":50.0,"creep":0.0,"edge":1.5}}
+},
+"signals":{
+"Cell may run":{"kind":"di","at":["Lift","M1",1],"most_s":2.0,"say":"The safety controller holds the lift: shut its door, and see that the axis cell has shut its shutter: when that stands open, first press Reset and Start at the axis cell. Then press Reset at the lift"},
+"Power is on":{"kind":"di","at":["Lift","M1",2],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
+"Axis lift tray sensor":{"kind":"di","at":["Lift","M1",3],"most_s":3.0,"say":"No tray is seen on the strips: it is missing or lies crooked","say_off":"A tray lies on the strips although they should be empty","bench":"Lay a tray on the strips and push it to the stop"},
+"Axis lift gap switch":{"kind":"di","at":["Lift","M1",4],"most_s":3.0,"say":"The bronze nut is worn, the slide has come down towards the steel nut under it: a new bronze nut has to go in before the lift moves again","bench":"The bronze nut is in and the slide hangs on it. To see it off, take the target away"}
+},
+"heaters":{
+
+},
+"values":{
+"low_mm":900.0,
+"friction_low":0.1,
+"friction_high":0.2,
+"shoe_friction":0.2,
+"shoe_play_mm":0.1,
+"arm_reach_mm":850.0,
+"hand_kg":16.0,
+"hold_angle_deg":2.5,
+"lean_N":300.0,
+"level_mm":0.5,
+"bronze_MPa":5.0,
+"trips_a_day":16.0,
+"screw_mm":16.0,
+"pitch_mm":2.0,
+"set_aside_usd":500.0,
+"tie_N_per_m":200000.0,
+"lift_mm_s":10.0
+},
+"coil":"",
+"rules":[
+{"station":"start","do":"prove","name":"Axis lift gap switch","value":"1"},
+{"station":"start","do":"guard","name":"Axis lift gap switch","value":"1"},
+{"station":"start","do":"prove","name":"Axis lift tray sensor","value":"0","say":"A tray still lies on the strips: take it out first"},
+{"station":"shaft","what":"a person puts the tray on the strips","act":"make","when":"before","do":"person","say":"Open the door of the lift. Lay the tray on the two strips and push it to the stop: with everything on it, it may weigh 15 kg. Shut the door{lay}"},
+{"station":"shaft","what":"goes up","if":"loaded","when":"before","do":"prove","name":"Axis lift tray sensor","value":"1"},
+{"station":"shaft","what":"goes up","if":"loaded","when":"before","do":"guard","name":"Axis lift tray sensor","value":"1"},
+{"station":"shaft","what":"goes up","if":"loaded","when":"after","do":"free","name":"Axis lift tray sensor"},
+{"station":"shaft","what":"goes up","if":"empty","when":"before","do":"prove","name":"Axis lift tray sensor","value":"0"},
+{"station":"shaft","what":"the cell pulls the tray in","act":"gone","when":"before","do":"pass","name":"Axis lift tray sensor","value":"0","say":"The axis cell takes the tray"},
+{"station":"shaft","what":"the cell pushes the tray out","act":"make","when":"before","do":"pass","name":"Axis lift tray sensor","value":"1","say":"The axis cell brings a finished tray"},
+{"station":"shaft","what":"comes down","when":"before","do":"prove","name":"Axis lift tray sensor","value":"1"},
+{"station":"shaft","what":"comes down","when":"before","do":"guard","name":"Axis lift tray sensor","value":"1"},
+{"station":"shaft","what":"comes down","when":"after","do":"free","name":"Axis lift tray sensor"},
+{"station":"shaft","what":"a person takes the tray","act":"put","when":"before","do":"person","say":"Open the door of the lift and take the tray out. Shut the door"},
+{"station":"shaft","what":"a person takes the tray","act":"gone","when":"after","do":"prove","name":"Axis lift tray sensor","value":"0","say":"The tray still lies on the strips: open the door again and take it out"},
+{"station":"shaft","what":"goes up|comes down","do":"pace","value":"lift_mm_s*0.9"},
+{"station":"home","what":"way home","do":"pace","value":"lift_mm_s*0.9"}
+],
+"links":[
+[".*",{"Lift/Axis lift":0.0}]
+],
+"played":["Axis lift"],
+"lists":{
+"Axis lift":[[1,"shaft","waits at the bottom",{"Lift/Axis lift":0.0},"","","","Lift"],[2,"shaft","a person opens the door",{},"","","","Lift"],[3,"shaft","a person puts the tray on the strips",{},"make","tray","0 0 0","Lift"],[4,"shaft","a person puts the tray on the strips",{},"put","tray","Axis lift","Lift"],[5,"shaft","a person shuts the door",{},"","","","Lift"],[6,"shaft","goes up",{"Lift/Axis lift":1525.0},"","","","Lift"],[7,"shaft","the cell pulls the tray in",{},"put","tray","base","Lift"],[8,"shaft","the cell pulls the tray in",{},"gone","tray","","Lift"],[9,"shaft","waits at the cell",{"Lift/Axis lift":1525.0},"","","","Lift"],[10,"shaft","the cell pushes the tray out",{},"make","tray at the top","0 0 0","Lift"],[11,"shaft","the cell pushes the tray out",{},"put","tray at the top","Axis lift","Lift"],[12,"shaft","comes down",{"Lift/Axis lift":0.0},"","","","Lift"],[13,"shaft","a person opens the door",{},"","","","Lift"],[14,"shaft","a person takes the tray",{},"put","tray at the top","base","Lift"],[15,"shaft","a person takes the tray",{},"gone","tray at the top","","Lift"],[16,"shaft","a person shuts the door",{},"","","","Lift"]]
+},
+"work":[
+["one tray up and a finished one down","Axis lift",{"trip":"both"},5.6,2.0],
+["a tray up","Axis lift",{"trip":"up"},5.6,1.0],
+["a finished tray down","Axis lift",{"trip":"down"},5.6,1.0]
+],
+"alone":{
+"Lift/Axis lift":[0.0,26.0]
+},
+"block":{
+
+}
+}

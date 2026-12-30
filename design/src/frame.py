@@ -14,22 +14,22 @@ PRIMARY = re.compile(
 SECOND = re.compile(r'panel|tie|anchor|strap|rail|plate|keeper', re.I)
 LOOSE = set()
 WALK_X, WALK_Y, WALK_T, WALK_KG = (
-    (44, 848, 1608, 2258, 3548, 4362),
+    (44, 848, 1608, 2258, 3548, 4318, 4780),
     ((872, 1498), (1503, 2129)),
     30,
     34.04,
-)  # floor of the aisle: panels meet on the middle of the deck beams. Bars 30 x 5 along x, kg per m2 from the maker's table
+)  # floor of the aisle: panels meet on the middle of the deck beams, and the last one ends 26 mm before the blades of the lift N01. Bars 30 x 5 along x, kg per m2 from the maker's table
 
 
 def walkway():
-    """Nobody could stand in the aisle: it was open between the deck beams. Ten panels of floor grating close it, so that people can load the machines."""
+    """Nobody could stand in the aisle: it was open between the deck beams. Twelve panels of floor close it, so that people can load the machines."""
     return [
         [
             f'Walkway panel {n + 1}',
             a + 2 * (a > 44),
             y0,
             893,
-            b - a - 2 * (a > 44) - 2 * (b < 4362),
+            b - a - 2 * (a > 44) - 2 * (b < WALK_X[-1]),
             y1 - y0,
             WALK_T,
             'bought',

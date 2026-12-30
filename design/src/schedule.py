@@ -126,8 +126,12 @@ class Milled(float):
     cell = long = None
 
 
+# s for one piece: a blank longer than the travel of a used mill is moved along and found again. Empty for the plan of the whole line, src/first_days.py fills it from Mill/data/elsewhere.csv
+MOVES = {}
+
+
 def milled(seconds, key, reach, pieces=1):
-    s = Milled(seconds)
+    s = Milled(seconds + MOVES.get(key, 0.0) / pieces)
     s.cell = reach[key] / pieces if key in reach else None
     s.long = LONG[key] / pieces if key in LONG else None
     return s
@@ -255,7 +259,7 @@ def data():
         x['blank'] = sorted((float(v) for v in re.findall(r'[\d.]+', raw[x['job']]['stock_mm'])[:3]), reverse=True)
     drill = C.defaultdict(lambda: [0, set()])
     item = {}  # number of the drawing for the number of the part in the study. Its programs drill all of its pieces
-    for m in (H / 'Machines').iterdir():
+    for m in sorted((H / 'Machines').iterdir(), key=lambda p: p.name):  # a disk of Linux gives them in any order
         for h in rd(m / 'holes.csv'):
             q = drill[m.name, h['part']]
             item[m.name, h['part']] = f'{m.name}_{h["item"]}'
@@ -592,7 +596,7 @@ def run(D, cfg, seed=0, log=None):
         if (j, pos[j]) in rank:
             return rank[j, pos[j]]
         d = jobs[j][1][pos[j]][1]
-        own = [v for k, v in ((k, getattr(d, LIGHT[k], None)) for k in LIGHT if k in cap) if v]
+        own = [v for k, v in ((k, getattr(d, LIGHT[k], None)) for k in LIGHT if k in cap) if v is not None]
         rank[j, pos[j]] = r = 0 if not own else 1 if min(own) > 2 * d else 2
         return r
 
@@ -605,7 +609,7 @@ def run(D, cfg, seed=0, log=None):
         wait = queue['MILL' if k in LIGHT else k]
         while free[k] and wait:
             if k in LIGHT:
-                q = min((q for q in wait if in_light(q[1], k)), default=None)
+                q = min((q for q in wait if in_light(q[1], k) is not None), default=None)
             elif k == 'MILL' and cfg.get('light'):
                 # the used mill does what own mills cannot do or do slowly
                 q = min(wait, key=lambda q: (by_own(q[1]), q))

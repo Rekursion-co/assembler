@@ -1,5 +1,5 @@
 name,value,unit,basis
-laser_W,300,W,fibre laser on the parts list
+laser_W,300,W,"set by the program. The source gives up to 800 W, so a harder cut has a reserve"
 cut_energy,65,J/mm3,"1,200 W cut 0.5 mm sheet at 20 m/min with a kerf of 0.11 mm: Xiang and others 2023, doi 10.3390/ma16041642"
 kerf,0.08,mm,assumption for a spot of 0.05 mm. The study with 1.2 kW had 0.11 mm
 sheet,0.35,mm,M270-35A with bonding varnish
@@ -18,7 +18,7 @@ cool_W_m2K,20,W/m2K,a hot body in still air with radiation
 grind_stock,0.05,mm,left on the radius by the laser and the press
 grind_mm3_s,0.5,mm3/s,assumption for a small CBN wheel
 grind_J_mm3,40,J/mm3,usual for grinding steel
-wire_N_mm2,60,N/mm2,"tension while winding, a third of the yield strength of soft copper wire"
+wire_N_mm2,60,N/mm2,"tension of the wire where it comes to the tooth. A maker of such wire allows 65 for the thickest to 82 for the thinnest (Elektrisola). design/Control/pull.py says what the brake is asked for"
 bearing_N,500,N,force of the joining press
 glue_s,300,s,"retaining adhesive holds after 5 minutes, usual data sheet value"
 test_s,90,s,"resistance, insulation, back voltage, no-load current, torque at two speeds"
@@ -26,8 +26,48 @@ nozzle,0.5,mm,cutting head
 air_bar,8,bar,cutting air over the atmosphere
 air_use,0.6,,share of the time in which the nozzle blows
 supply_W,2944,W,80 % of a circuit with 16 A and 230 V
-laser_eff,0.33,,wall plug efficiency of fibre lasers
+laser_mains_W,2800,W,"most that the laser source takes, at 800 W of light. Data of the maker, prices.csv"
 others_W,560,W,"filter fan 60, drives 250, pump controls, lamp and computer 250. Assumption"
 days_goal,26.9,days,"middle time to build one line, README.md: the set must be ready when the next line needs it"
 hours_a_day,22,h,two hours for refilling and cleaning
 scrap,0.08,,motors that fail the test. Assumption
+laser_m2,1.4,,"beam quality, data of the maker"
+laser_nm,1080,nm,"the same"
+laser_core,0.014,mm,"diameter of the beam in the fibre. Usual for this power, the maker does not state it. Assumption"
+lens_in,50,mm,"lens that makes the beam parallel, F109 asks for it"
+lens_out,80,mm,"lens that focuses the beam, the same"
+height_mm,0.2,mm,"error of the height sensor and waves in the sheet. Assumption"
+mist_mm,0.4,mm,"nozzle of the oil mist unit in the mill cell. A wider one takes too much air from the tank that both cells share"
+mist_bar,3,bar,"its pressure behind a regulator"
+release_l,1.2,l,"free air for one tool change in the mill cell: two pistons of 38 cm2 go 3 mm at 6 bar, twice, and as much again in hoses"
+release_s,60,s,"shortest time between two tool changes"
+seal_l_min,2,l/min,"seal air of the spindles in mill cell and lathe cell. Assumption"
+tank_l,11,l,"air tank of the motor cell"
+pump_on_bar,7.4,bar,"below this the pump starts, and it stops at 8 bar"
+release_bar,6,bar,"the tool of the mill cell comes out only above this, design/Mill/inputs/spindle.csv"
+laser_full_W,800,W,"all that the source can give, if program and limit resistor both fail"
+class1_mW,1.95,mW,"IEC 60825-1, class 1 for longer than 100 s at 1080 nm: 0.39 mW times C4 = 5 and C7 = 1. A laser safety officer has to confirm it"
+black_share,0.15,,"light that matt black paint with soot sends back at 1080 nm. Assumption, usual values are 0.05 to 0.1"
+metal_share,0.6,,"the same for bare steel and aluminium. Assumption"
+metal_takes,0.6,,"share of the beam that the floor of the scrap drawer takes, dirty with slag. Assumption, clean aluminium takes 0.1"
+beam_stays_s,10,s,"longest time that the beam stands still before the program notices that no axis moves"
+fibre_bend_mm,200,mm,"smallest bend of the fibre in its steel hose. Assumption, F109 asks for it"
+plug_mm,75,mm,"plug of the fibre behind its socket, with its sleeve. Assumption"
+stage_tilt_mrad,0.1,mrad,"tilt of a carriage on its way: 0.005 mm between two blocks 45 mm apart. Assumption"
+door_air_m_s,0.2,m/s,"air into the open door that holds the smoke back. Assumption"
+scrap_fill,0.15,,"share of its room that loose sheet scrap fills. Assumption"
+feed_coil_kg,24,kg,"full coil: 300 mm outside, 150 mm inside, 62 mm wide, 96 % steel"
+feed_grip,0.12,,"friction of oiled steel on oiled steel, coated sheet on the feed roll"
+feed_hub_friction,0.3,,"hub of PETG on its steel pin. Assumption"
+feed_felt_friction,0.22,,"felt on aluminium or steel. Assumption"
+feed_brake_N,25,N,"spring behind each of the two brake shoes of the coil, 45 mm beside the axis"
+feed_straighten_N,3,N,"pull of the three straightener rolls: 1.2 N to bend the strip for good at 350 N/mm2 of yield strength, the rest is reserve"
+feed_light_felt_N,6,N,"force of each felt on the strip, 0.02 N/mm2 over 62 x 5 mm. Assumption"
+feed_spring_N,221,N,"die spring ISO 10243, 10 x 5 x 25, extra heavy, 36.8 N/mm, pressed by 6 mm. One on each side. https://shop.lesjofors.com/it/en-US/all-products/compression-springs/4-10025-5381/"
+wire_pull_most_N,13,N,"the wire brake is asked for no more at the load cell. The thickest wire needs 11.6 N there for wire_N_mm2. The leaf of the wire arm stands at 11.8 mm with 12 N and lies on its stop from 24 N on"
+pull_s,2,s,"so long may the wire hang loose while the needle turns round, one turn takes 1.2 s or more. Assumption, to be seen at the first stator"
+block_press_mm,2.07,mm,"so far the force block gives way under the 2.58 kN at which the switch under the press comes. Sums of Almen and Laszlo for its five stacks of eight disc springs 20 x 10.2 x 0.8, the one in the middle and four outside"
+block_pin_mm,2.03,mm,the same for its middle stack alone under the 513 N of the pin
+block_wide_mm,0.5,mm,so far the switch may come beside that place. Springs with half of their force are 1.1 mm off
+leak_low_V,25.7,V,behind both windings a good motor shows 48 V x 200 / 347 kohm = 27.7 V. 2 V less is a leak of 1.1 Mohm at winding B
+leak_high_V,29.4,V,more than that shows a loose pin on the stack

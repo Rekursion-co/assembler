@@ -4,7 +4,7 @@ use std::f64::consts::PI;
 
 use super::beams::{ALUMINIUM, Grid, MINERAL, P3, STEEL, Section};
 use super::chatter::{Cutter, Frame, Guess, HOLDER, Head, Machine, Stand, along, beam_tube, pressed, spring};
-use super::milling::{Work, hardest, hold, process, programs, supply};
+use super::milling::{Work, hardest, hold, process, programs, supply, wedges};
 use super::motorcell::{Cell, margins, shapes};
 use crate::judge::{Finding, Status, Worst, least, most, none, round};
 use crate::table::{Design, Row, numbers};
@@ -234,7 +234,9 @@ fn handling(c: &Cell, d: &Design) -> Finding {
     let across = c.takes("Disc=180", &mut c.home());
     let stop = 2.0 * own(d, "speed_up_s") + 1.0;
     let (cutter, head) = (sum["cutter"].0 / sum["cutter"].1 + across + stop, sum["head"].0 / sum["head"].1 + stop);
-    let (a, b) = (cutter / own(d, "change_s"), head / own(d, "head_s"));
+    // one head alone in a load: the plan adds the way to their rack and back once for each load
+    let alone = own(d, "head_s") + own(d, "heads_s");
+    let (a, b) = (cutter / own(d, "change_s"), head / alone);
     most(
         "long_milling.handling",
         "Played time of a change of cutter or angle head over the time in the plan",
@@ -242,11 +244,7 @@ fn handling(c: &Cell, d: &Design) -> Finding {
         "x",
         1.0,
     )
-    .worst(format!(
-        "cutter {cutter:.1} s of {} s, angle head {head:.1} s of {} s",
-        own(d, "change_s"),
-        own(d, "head_s")
-    ))
+    .worst(format!("cutter {cutter:.1} s of {} s, angle head {head:.1} s of {alone} s", own(d, "change_s")))
     .basis("data/moves.csv with speed and acceleration of data/axes.csv")
 }
 
@@ -272,8 +270,8 @@ fn heads(d: &Design) -> Vec<Finding> {
     let touch = 189.8 * 2.5 * (along * v("shock") / (face * spur) * 2.0).sqrt();
     let teeth_ok = (bend / v("bend_limit")).max(touch / v("contact_limit"));
     let pace = PI * mean / 1000.0 * v("head_rpm") / 60.0;
-    // the push on the drill tips the cone over its edge, disc springs hold it
-    let tips = push * v("off_axis") / (v("pull_N") * v("cone_half"));
+    // the walls of the seat keep the cone from tipping, but their slope pushes it out, and disc springs hold it
+    let tips = wedges(push, v("off_axis"), v("cone_long")) / v("pull_N");
     let pin = nm * 1000.0 / v("pin_arm") + push * 0.05; // the drill is never quite in the middle
     let shear = pin / (PI / 4.0 * v("pin_mm").powi(2));
     let mut thin = Worst::least();
@@ -297,9 +295,9 @@ fn heads(d: &Design) -> Vec<Finding> {
             .note("A rough calculation. The maker of the gears must confirm it"),
         most("long_milling.gear_pace", "Speed at the teeth of an angle head", round(pace, 2), "m/s", v("pitch_speed"))
             .basis("6,000 rpm, mean diameter of the teeth"),
-        most("long_milling.head_seat", "Push of a drill that tips an angle head out of its cone, over the pull of the spindle", tips, "x", 0.8)
-            .worst(format!("{push:.0} N, {} mm below the nose, against {} N on {} mm", v("off_axis"), v("pull_N"), v("cone_half")))
-            .basis("the cone turns over its lower edge. Friction is left out"),
+        most("long_milling.head_seat", "Push of a drill that wedges an angle head out of its seat, over the pull of the spindle", tips, "x", 0.5)
+            .worst(format!("{push:.0} N, {} mm below the nose, against {} N", v("off_axis"), v("pull_N")))
+            .basis("cone 7:24, 32 mm long. The walls of the seat push back near both ends of it. Friction is left out"),
         most("long_milling.head_bearing", "Push of a drill over the load that its bearing carries at rest", push / v("bearing_static_N"), "x", 0.5)
             .basis("one angular contact bearing 71803 takes all of it (guess of its load, the maker must confirm)"),
         most("long_milling.head_pin", "Shear in the pin that keeps an angle head from turning", round(shear, 1), "N/mm²", 60.0)
@@ -377,7 +375,9 @@ fn loads(c: &Cell, d: &Design) -> Vec<Finding> {
             // across the bed and along it. Bars whose ends are drilled leave room for two angle heads between their rows
             let end = stands == "end";
             let (wide, long) = if end { (v("width"), 2154.0) } else { (v("width_holes"), v("length_holes")) };
-            if at[0] + at[2] > wide + 0.6 || at[1] + at[3] > long + 0.6 {
+            // a longer bar begins at the front of the bed, and its tail stands in the hatch
+            let tail = at[3] > long && at[1] < 0.6 && at[3] <= v("bar_length");
+            if at[0] + at[2] > wide + 0.6 || (at[1] + at[3] > long + 0.6 && !tail) {
                 bad.push(format!("{load}: {names} stands over the edge"));
             }
             let mine = [at[0], at[1], at[0] + at[2], at[1] + at[3]];
@@ -396,8 +396,41 @@ fn loads(c: &Cell, d: &Design) -> Vec<Finding> {
             bad.push(format!("{load}: {tools:.0} cutters for 15 places"));
         }
         let still = r.f("still_s");
-        busy +=
-            r.f("cut_s") + (tools + 1.0) * v("change_s") + angle * v("head_s") + r.f("blanks") * v("probe_s") + still;
+        // rack and setter stand in front: for each cutter and head the bridge goes there from the farthest blank and back
+        let ends: Vec<(&str, f64)> = r["programs"]
+            .split('|')
+            .filter_map(|q| q.split_once('@'))
+            .map(|(names, at)| (names, numbers(at, &[',']).get(1..4).map_or(0.0, |n| n[0] + n[2])))
+            .collect();
+        let way = |mm: f64| 2.0 * mm / v("bridge_mm_s");
+        let far = |tool: &str| {
+            let uses = |name: &str| {
+                let w = by.get(name)?;
+                w["cutters"].split_whitespace().any(|c| c == tool || c.split(':').next() == Some(tool)).then_some(())
+            };
+            let own = ends.iter().filter(|e| e.0.split('+').any(|n| uses(n).is_some())).map(|e| e.1);
+            own.fold(f64::NAN, f64::max)
+        };
+        let last = ends.iter().map(|e| e.1).fold(0.0, f64::max);
+        let or_last = |mm: f64| if mm.is_nan() { last } else { mm };
+        let mut fixed = v("change_s") + way(last);
+        for tool in r["cutters"].split_whitespace() {
+            fixed += v("change_s") + way(or_last(far(tool)));
+        }
+        for head in r["heads"].split_whitespace() {
+            fixed += v("head_s") + way(or_last(far(head)) + v("head_way_mm"));
+        }
+        if angle > 0.0 {
+            fixed += v("heads_s");
+        }
+        for (names, _) in &ends {
+            fixed += v(match (stands, names.contains('+')) {
+                ("end", true) => "probe_ends_s",
+                ("end", false) => "probe_end_s",
+                _ => "probe_s",
+            });
+        }
+        busy += r.f("cut_s") + fixed + still;
         people += r.f("people_s") / 3600.0;
         stands_still += still / 3600.0;
         heavy.see(r.f("kg"), load.clone());
@@ -493,7 +526,7 @@ fn rest(c: &Cell, d: &Design) -> Vec<Finding> {
 }
 
 fn cuts(d: &Design) -> Vec<Finding> {
-    let (torque, power, _) = hardest(d, PLAN);
+    let (torque, power, _, seat) = hardest(d, PLAN);
     vec![
         most(
             "long_milling.torque",
@@ -513,6 +546,15 @@ fn cuts(d: &Design) -> Vec<Finding> {
         )
         .worst(power.at)
         .basis("cutting pressure times metal in a second"),
+        most(
+            "long_milling.cone_seat",
+            "Pull of the hardest cut on the cone of its tool holder over the pull of the spindle",
+            seat.value(),
+            "x",
+            0.5,
+        )
+        .worst(seat.at)
+        .basis("the same as milling.cone_seat"),
     ]
 }
 
@@ -538,9 +580,10 @@ pub fn cost(d: &Design) -> (f64, String) {
     let lines = d.rows("data/cost_lines.csv");
     let drive = lines.iter().find(|l| &l["name"] == "CL57E-4A").expect("price of a drive").f("each_USD");
     let drives = (steps / 4.0_f64).ceil() * drive;
-    let all = (parts + metal + tools + extra + drives) * super::first_line::CELL;
+    let wires = super::cost::wires(d, "LongMillCabinet", "");
+    let all = (parts + metal + tools + extra + drives + wires) * super::first_line::CELL;
     let text = format!(
-        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, the rest US${extra:.0}, then 10.5 % freight and spares and 20 % reserve"
+        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, cabinet and wires US${wires:.0}, the rest US${extra:.0}, then 10.5 % freight and spares and 20 % reserve"
     );
     (all, text)
 }
@@ -548,7 +591,7 @@ pub fn cost(d: &Design) -> (f64, String) {
 /// What the line costs and how long it takes with own mills in place of used ones.
 fn saving(d: &Design) -> Vec<Finding> {
     let (each, what) = cost(d);
-    let (cell, _) = super::milling::cost(d);
+    let cell = super::milling::cost(d).0 + super::milling::wires(d);
     let lines = d.rows("data/cost_lines.csv");
     let price =
         |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}")).f("mid_USD");
@@ -612,6 +655,7 @@ pub fn work(d: &Design) -> Vec<Finding> {
     out.push(supply(d, PLAN));
     out.extend(programs(d, PLAN));
     out.push(hold(d, PLAN));
+    out.extend(super::longbed::run(d));
     out.extend(saving(d));
     out
 }

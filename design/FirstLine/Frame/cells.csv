@@ -1,0 +1,5 @@
+cell,x0,y0,z0,x1,y1,z1,parts,stands_in_the_way,nearest,distance_mm,to_the_next_cell_mm
+Motors,4330,6,20,5914,864,1357,985,,"frame, Shelf panel",0,26.9
+Mill,4776,2132,0,5992,3025,891,1101,,"frame, Deck beam",0.5,493
+Lathe,4330,37,1384,5947,872,1824,439,,"frame, Shelf panel",0,26.9
+Gauge,4616,2118,1384,5958,2972,1824,603,,"frame, Shelf panel",0,493

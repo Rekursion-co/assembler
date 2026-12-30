@@ -1,0 +1,30 @@
+part,group,pieces,grade,stock,note
+Bit lever,base,1,EN AW-6082-T6,"plate 10 mm, 210 x 100",for both drivers
+Bit lever cap,base,1,EN AW-6082-T6,plate 10 mm,"clamps the lever on the holder of the bit, Ø13"
+Bit lever rest,base,1,EN AW-6082-T6,"block 100 x 120 x 70","stands on a tray, two pins and three screws"
+Bit lever pin*,base,2,"dowel pin ISO 8734 6 m6 x 14, hardened",,bought
+Bit lever axle,base,1,"dowel pin ISO 8734 8 m6 x 70, hardened",,bought
+Bit lever bearing,base,1,bearing 688,,bought
+Bit lever roll,base,1,POM-C,round bar 30 mm,
+Bit lever weight 1,base,1,C45 bright,"flat bar 45 x 40",about 1.0 Nm
+Bit lever weight 2,base,1,C45 bright,"flat bar 45 x 40",about 2.5 Nm
+Motor lever,base,1,EN AW-6082-T6,plate 8 mm,for shafts of 8 and 5 mm
+Motor lever weight,base,1,C45 bright,flat bar 30 x 16,"the half with the heads of the screws"
+Motor lever weight 2,base,1,C45 bright,flat bar 30 x 16,"the half with the threads"
+Motor lever sleeve,base,1,EN AW-6082-T6,round bar 10 mm,
+Motor lever rest,base,1,POM-C,sheet 5 mm,
+Card pen,base,1,C45 bright,"hexagon bar 1/4 inch, 6.35 across flats",
+Card pen tip,base,1,"spring plunger M4 with a pin of 1.5 mm",,"bought. Order two"
+Lock nut socket,base,2,"C45+QT","round bar 20",for M8 x 1. One as a spare
+Lock nut socket M6,base,2,"C45+QT","round bar 16",for M6 x 0.75. One as a spare
+* set screw,base,8,"set screw ISO 4026 M5 x 6, 45H",,"bought, two for each socket and each key. The hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less"
+Long key,base,2,"C45+QT","round bar 8",one as a spare
+Long key tip,base,2,"hexagon key ISO 2936, 2 mm, long",,"bought, one long key gives a long and a short tip"
+Short key,base,2,"C45+QT","round bar 8",one as a spare
+Short key tip,base,2,"hexagon key ISO 2936, 2 mm, long",,from the same long key
+Screw guide 10,base,2,PETG,printed,"for drives with a block of 40 mm, one on each tray that waits"
+Screw guide 8,base,2,PETG,printed,"for drives with a block of 28 or 31 mm"
+Screw rest 40,base,2,PETG,printed,
+Screw rest 31,base,2,PETG,printed,
+Screw rest 28,base,2,PETG,printed,
+Collar gauge,base,1,POM-C,round bar 20 mm,

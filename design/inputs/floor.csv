@@ -1,0 +1,15 @@
+name,x,y,wide,deep,high,free_side,free_mm,basis,why,needed_by
+Cells cabinet,6250,1500,300,800,1200,+x,1400,assumed,"supplies, contactors and safety controller of the four cells (Electrical/Cells). The right end of the guard has no door",first line
+Lifting table,5607,3520,560,860,720,+y,800,offer,"stands before the pallet hatch of the mill cell, a full pallet slides onto it (Mill/inputs/more.csv)",first line
+Steps and platform,-1253,1500,2400,1100,923,-x,1000,Frame/guard_extra.csv,"way up to the floor of the aisle, 923 mm above the slab",first line
+Extractor for fumes,-700,2720,900,500,1600,-x,600,"size assumed, measure it","only fumes. A pipe leads the air outside, at least 3 m from any window (Papers/Fumes.md)",first line
+Extractor for chips,-700,3420,900,500,1600,-x,600,"size assumed, measure it","only chips. The bag comes off to the left",first line
+Water separator,-450,3920,400,400,650,-x,600,inputs/kits_to_buy.csv,"for fine aluminium dust, in the hose before the extractor for chips",first line
+Solder bench,-900,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench. One damper gives the air either to this bench or to the glue bench",first line
+Glue bench,-2700,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench, nothing hot on it",first line
+Tray lift,,,,,,-y,1000,Lift/data/shapes.csv,"its door is in the front, a person puts a tray of 15 kg on the platform",second line
+Platform of the axis cell,540,-1117,889,1803,2184,-y,800,Axis/inputs/more.csv,"five steps, a deck of 610 x 914 mm at 1,270 mm and a rail at 2,184 mm on three sides, on wheels that lock. A person stands before the hatch of the axis cell, in front of the hood of the guard. It may stand elsewhere as long as the hatch is shut",second line
+Axis cabinet,2030,-235,800,300,1200,-y,1400,Electrical/AxisCabinet,"for tray lift, axis cell and the computer of the long mill. Its door is as wide as the cabinet. Left of the lift a hood of the guard is in the way",second line
+Long mill,8515,4958,,,,-x,1300,LongMill/data/shapes.csv,"two sliding doors, and room for a hoist. Turned half round, x and y are the place of its zero point",second line
+"Long mill, service side",8515,4958,,,,+x,800,LongMill/data/shapes.csv,"its cabinet and its chip bin",second line
+"Long mill, hatch",8515,4958,,,,-y,3000,LongMill/data/shapes.csv,"bars of 3 m go in here, on two roller stands",second line

@@ -4,7 +4,7 @@ A core has two named ends. A: terminal of the device. B: terminal on the machine
 switch the minus side (open collector), so a load hangs between plus and its output. The common contacts of the relay modules are fed with plus.
 """
 
-import re
+import csv, pathlib, re
 
 PLUS, OFF, ZERO = '24L+', '24S+', '0V'  # plus of the electronics, plus that a stop takes away, common zero of both
 # colours by DIN 47100, in the order in which they are given out
@@ -19,11 +19,46 @@ FIXED = {
     '5V': 'brown',
     ZERO: 'blue',
     'X:N': 'blue',
+    'P-C1:N': 'blue',
     'X:PE': 'green-yellow',
 }  # IEC 60947-5-2: brown plus, blue zero, black signal
 NAME = dict(
     di='DI', do='DO', rl='RL', rx='RX', ai='AI', ao='AO', br='CH', tc='TC', en='EN', net='NET', bus='BUS', fu='FU'
 )
+
+
+_analog = []
+
+
+def analog(part):
+    """The line of inputs/analog.csv for a bought part: from which plus it lives, how many wires it has and what comes back. None if the table does not know it."""
+    if not _analog:
+        f = pathlib.Path(__file__).resolve().parents[1] / 'inputs/analog.csv'
+        _analog.extend(csv.DictReader(open(f, encoding='utf-8')))
+    return next((r for r in _analog if r['part'] in part), None) if part else None
+
+
+def setting(part):
+    """What the input for this part has to be set to: the jumper of its channel on the module, and the range that the control program writes."""
+    return '0 to 5 V, jumper off' if analog(part)['input'] == 'voltage' else '4 to 20 mA, jumper on'
+
+
+def sensor(a, inputs):
+    """[(terminal at the device, terminal on the rail, use)] of sensors with an analog signal. a: line of analog.csv."""
+    L = []
+    for i, t in enumerate(inputs, 1):
+        n = f'{i} ' if len(inputs) > 1 else ''
+        end = lambda k, own: f'{n}{k}' + (f' ({a[own]})' if a[own] else '')
+        L.append((end('+', 'plus'), a['rail'], 'supply 5 V' if a['rail'] == '5V' else 'supply'))
+        if a['wires'] == '2':
+            L.append((end('out', 'out'), t + '+', f'{a["signal"]}, supply and signal on the same two wires'))
+            continue
+        L.append((end('-', 'minus'), ZERO, 'supply'))
+        if a['wires'] == '3':
+            L.append((end('out', 'out'), t + '+', a['signal']))
+        else:
+            L += [(f'{n}signal {s}', t + s, a['signal']) for s in '+-']
+    return L
 
 
 def of(w, off):
@@ -57,7 +92,7 @@ def of(w, off):
         return (
             L
             + [('position reference', t.replace('AO', 'AO'), 'wanted position') for t in got['ao']]
-            + [('position', t, 'measured position') for t in got['ai']]
+            + [('position', t + '+', 'measured position') for t in got['ai']]
         )
     if c == 'bridge':
         t = got['br'][0]
@@ -76,16 +111,8 @@ def of(w, off):
             ('-', ZERO, 'supply'),
             *((k, f'{t} {k}', 'pulses') for k in ('A', '/A', 'B', '/B', 'Z', '/Z')),
         ]
-    if c.startswith('analog') and len(got['ai']) > 1:
-        return [
-            x
-            for i, t in enumerate(got['ai'], 1)
-            for x in (
-                (f'button {i} +', '5V', 'supply 5 V'),
-                (f'button {i} -', ZERO, 'supply'),
-                (f'button {i} out', t, 'measured value'),
-            )
-        ]
+    if c.startswith('analog'):
+        return sensor(analog(w['bought']), got['ai'])
     if c.startswith('relays'):
         return [(f'point {i}', t, 'test point') for i, t in enumerate(got['rx'], 1)] + [
             (f'meter {i}{s}', t + s, 'meter') for i, t in enumerate(got['ai'], 1) for s in '+-'
@@ -108,7 +135,6 @@ def of(w, off):
             L.append(('-', ZERO, 'supply'))
         L += [(f'in {i}' if len(do) > 1 else 'in', t, 'order, zero from the output') for i, t in enumerate(do, 1)]
     L += [(f'out {i}' if len(di) > 1 else 'out', t, 'signal') for i, t in enumerate(di, 1)]
-    L += [(f'signal {s}', t + s, '4 to 20 mA') for t in got.get('ai', []) for s in '+-']
     if c == 'serial':
         L += [(k, f'X:{k}', 'RS485') for k in 'AB']
     return L
@@ -150,8 +176,8 @@ def tint(a, b):
     """Colour of a single wire on the rail, IEC 60204-1: blue for 24 V, white-blue for its zero, black for 48 V and 230 V."""
     if 'PE' in a + b:
         return 'green-yellow'
-    if any(k in a + b for k in ('X48', 'P-O1', 'HR:', ':1', ':2', ':3', ':4', ':5', ':6')) and re.search(
-        r'X48|P-O1|load|HK\d:[1-6]$', a + '|' + b
+    if any(k in a + b for k in ('X48', 'P-O1', 'P-C1:L', 'HR:', ':1', ':2', ':3', ':4', ':5', ':6')) and re.search(
+        r'X48|P-O1|P-C1:L|load|HK\d:[1-6]$', a + '|' + b
     ):
         return 'black'
     return 'white-blue' if ZERO in (a, b) else 'white' if a.endswith(':A') else 'brown' if a.endswith(':B') else 'blue'
@@ -177,7 +203,13 @@ def rail(types, wires, off, extra):
     for i, t in enumerate(types):
         if t in ('FEED2', 'BUS'):
             continue
-        L += [(PLUS, f'M{i}:+', 'supply of the module'), (ZERO, f'M{i}:-', 'supply of the module')]
+        if (
+            t == 'TC1 230 V'
+        ):  # from both of its terminals an own wire to an own circuit: its zero belongs to another residual device than that of the fan
+            use = 'supply of the controller, 230 V, live with the stop pressed'
+            L += [('P-C1:L', f'M{i}:L', use), ('P-C1:N', f'M{i}:N', use)]
+        else:
+            L += [(PLUS, f'M{i}:+', 'supply of the module'), (ZERO, f'M{i}:-', 'supply of the module')]
         if t != 'NET8':
             L += [(f'{last}:{k}', f'M{i}:{k}', 'RS485, twisted pair from module to module') for k in 'AB']
             last = f'M{i}'
@@ -192,6 +224,13 @@ def rail(types, wires, off, extra):
         L += [
             (plus(w, off), f'M{t[1]}:COM{t[2]}', f"common contact for {w['dev']}") for t in w['chans'] if t[3] == 'rl'
         ]
+        two = w.get('kind', '').startswith('analog') and analog(w['bought'])['wires'] == '4'
+        if not two and not w.get('kind', '').startswith('relays'):
+            L += [
+                (ZERO, f'M{t[1]}:AI{t[2]}-', 'zero of this input: its sensor gives the signal against 0 V')
+                for t in w['chans']
+                if t[3] == 'ai'
+            ]
     for n, _ in extra:
         if n.startswith('24 to '):
             v = n.split()[2]

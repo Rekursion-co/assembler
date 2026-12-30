@@ -123,7 +123,7 @@ def split(name, what, quantity):
 def screws():
     """All screws by standard and size, with the washers."""
     N = C.Counter()
-    for p in [*glob.glob(str(H / 'Machines/*/screws.csv')), str(H / 'Frame/screws.csv')]:
+    for p in [*sorted(glob.glob(str(H / 'Machines/*/screws.csv'))), str(H / 'Frame/screws.csv')]:
         for r in rd(p):
             N[f"{STYLE[r['style']]} M{r['M']}x{r['L']}"] += 32 if 'N02' in p else 1
     for r in rd('Stages/fixings.csv'):
@@ -575,7 +575,8 @@ def main():
     m2 = sum(a['m2'] for a in A)
     paid = next(float(r['quantity']) for r in R if r['item'] == 'Clear anodising')
     n, blind = selftest(R, limits, links, exists, mech, order)
-    tried = rd('inputs/trial_parts.csv')
+    # T1 to T20 belong to the whole line. P12 to P35 are trials of the cells, which only design/FirstLine buys
+    tried = [t for t in rd('inputs/trial_parts.csv') if t['trial'].startswith('T')]
     for r in R:
         t = [t for t in tried if t['group'] == r['group'] and re.fullmatch(t['match'], r['item'].split(': ')[0])]
         r['trial'] = ' '.join(x['trial'] for x in t)

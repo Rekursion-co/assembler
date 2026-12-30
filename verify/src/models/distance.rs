@@ -148,7 +148,7 @@ fn size(d: &Design) -> Vec<Finding> {
         most("distance.size", "How much the sensor is larger than the bought one", worst.value(), "mm", 0.0)
             .worst(worst.at)
             .basis("shell.csv against bought.csv")
-            .note("The four places of an ILD1220 get an adapter, because the holes and the beam lie elsewhere. The housing sticks out by 3 mm at one end and stands 2.5 mm higher. Nothing stands there in the drawings of the four places, but the parts of the design are boxes"),
+            .note("Only for the three places of E-Metrology, which get an adapter, because the holes and the beam lie elsewhere. The four places of the first line have heads of their own. The housing sticks out by 3 mm at one end and stands 2.5 mm higher. Nothing stands there in the drawings, but the parts of the design are boxes"),
         missing("distance.beam_place", "Does the beam leave at the same place along the housing as in the HG-C1000?", "Panasonic HG-C1000, no drawing with this number was found", "The holes fit. The spot may land some mm beside the old one: measure one bought piece, then move the holder"),
     ]
 }

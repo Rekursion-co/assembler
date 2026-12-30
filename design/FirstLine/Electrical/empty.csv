@@ -1,0 +1,103 @@
+cabinet,device,kind,on,x,y,width,height,left_out
+D1,D1-24,CL57E-4A,plate,529,518.8,39,148,motors of N20
+D1,D1-25,A6-EC servo drive,plate,45,263.8,55,170,motors of H-Mill-drill
+D2,G:D2-F2,NDR-480,plate,135.5,984.8,85.5,125.2,D2-F1 feeds its drives
+D2,G:D2-F5,NDR-480,plate,407.0,984.8,85.5,125.2,D2-F4 feeds its drives
+D2,Q:D2-F2,DC breaker 16 A,plate,515.5,1004.9,18,85,D2-F1 feeds its drives
+D2,Q:D2-F5,DC breaker 16 A,plate,569.5,1004.9,18,85,D2-F4 feeds its drives
+D2,D2-04,CL57E-4A,plate,177,746.8,39,148,"motors of C-Dry-pattern-bench, C-Forge-verification"
+D2,D2-05,CL57E-4A,plate,221,746.8,39,148,"motors of C-Forge-verification, C-Offline-controls"
+D2,D2-06,CL57E-4A,plate,265,746.8,39,148,"motors of C-Receiver-adapter, E-Conversion"
+D2,D2-09,CL57E-4A,plate,397,746.8,39,148,"motors of E-Linear, E-Metrology"
+D2,D2-10,CL57E-4A,plate,441,746.8,39,148,"motors of E-Metrology, E-Rotary"
+D2,D2-11,CL57E-4A,plate,485,746.8,39,148,"motors of E-Rotary, E-Storage, E-Winder"
+D2,D2-12,CL57E-4A,plate,529,746.8,39,148,"motors of E-Winder, H-Datum-fixture"
+D2,D2-13,CL57E-4A,plate,573,746.8,39,148,"motors of H-Datum-fixture, H-Finishing"
+D2,D2-19,CL57E-4A,plate,221,518.8,39,148,"motors of N05, N06"
+D2,D2-28,A6-EC servo drive,plate,45,238.8,55,170,motors of H-Turning
+D2,V:D2-F2,braking clamp,plate,285,273.8,60,100,D2-F1 feeds its drives
+D2,KB4,relay board 16,side wall,60,720,180,90,nothing hangs on it yet
+power,FB:D2-F2,breaker 1P+N,plate,423,1060.0,18,85,nothing hangs on it yet
+power,FB:D2-F5,breaker 1P+N,plate,477,1060.0,18,85,nothing hangs on it yet
+power,F1 way 2,blade fuse 1 A,in its block,,,,,"A-Regrip-cradle logic, rail A-Regrip-cradle"
+power,F1 way 5,blade fuse 2 A,in its block,,,,,"E-Distribution logic, rail E-Distribution"
+power,F1 way 7,blade fuse 1 A,in its block,,,,,"E-Linear logic, rail E-Linear"
+power,F1 way 8,blade fuse 1 A,in its block,,,,,"E-Storage logic, rail E-Storage"
+power,F1 way 9,blade fuse 1 A,in its block,,,,,"E-Winder logic, rail E-Winder"
+power,F1 way 12,blade fuse 3 A,in its block,,,,,"H-Finishing logic, rail H-Finishing"
+power,F2 way 1,blade fuse 1 A,in its block,,,,,"H-Mill-drill logic, rail H-Mill-drill"
+power,F2 way 4,blade fuse 2 A,in its block,,,,,"N05 logic, rail N05"
+power,F3 way 2,blade fuse 1 A,in its block,,,,,"C-Receiver-adapter logic, rail C-Receiver-adapter"
+power,F3 way 3,blade fuse 1 A,in its block,,,,,"E-Metrology logic, rail E-Metrology"
+power,F3 way 7,blade fuse 1 A,in its block,,,,,"L-Recovery-bench logic, rail L-Recovery-bench"
+power,F3 way 11,blade fuse 1 A,in its block,,,,,"N06 logic, rail N06"
+power,F4 way 7,blade fuse 1 A,in its block,,,,,"S-Dry-exchange logic, rail S-Dry-exchange"
+power,F5 way 2,blade fuse 1 A,in its block,,,,,"C-Dry-pattern-bench logic, rail C-Dry-pattern-bench"
+power,F5 way 3,blade fuse 2 A,in its block,,,,,"C-Forge-verification logic, rail C-Forge-verification"
+power,F5 way 4,blade fuse 3 A,in its block,,,,,"C-Offline-controls logic, rail C-Offline-controls"
+power,F5 way 5,blade fuse 1 A,in its block,,,,,"E-Conversion logic, rail E-Conversion"
+power,F5 way 7,blade fuse 1 A,in its block,,,,,"E-Rotary logic, rail E-Rotary"
+power,F5 way 8,blade fuse 5 A,in its block,,,,,"H-Datum-fixture logic, rail H-Datum-fixture"
+power,F5 way 11,blade fuse 1 A,in its block,,,,,"H-Turning logic, rail H-Turning"
+power,F6 way 1,blade fuse 3 A,in its block,,,,,"N02-D logic, rail N02-D"
+power,F6 way 4,blade fuse 2 A,in its block,,,,,"N15 logic, rail N15"
+power,F6 way 7,blade fuse 1 A,in its block,,,,,"N20 logic, rail N20"
+power,F6 way 8,blade fuse 1 A,in its block,,,,,"S-Service-cassette logic, rail S-Service-cassette"
+power,F7 way 1,blade fuse 1 A,in its block,,,,,"C-Dry-pattern-bench switched, rail C-Dry-pattern-bench"
+power,F7 way 2,blade fuse 1 A,in its block,,,,,"C-Offline-controls switched, rail C-Offline-controls"
+power,F8 way 3,blade fuse 1 A,in its block,,,,,"A-Regrip-cradle switched, rail A-Regrip-cradle"
+power,F8 way 4,blade fuse 1 A,in its block,,,,,"C-Forge-verification switched, rail C-Forge-verification"
+power,F8 way 5,blade fuse 1 A,in its block,,,,,"C-Receiver-adapter switched, rail C-Receiver-adapter"
+power,F8 way 6,blade fuse 1 A,in its block,,,,,"E-Distribution switched, rail E-Distribution"
+power,F8 way 9,blade fuse 1 A,in its block,,,,,"E-Linear switched, rail E-Linear"
+power,F8 way 10,blade fuse 1 A,in its block,,,,,"E-Metrology switched, rail E-Metrology"
+power,F8 way 11,blade fuse 1 A,in its block,,,,,"E-Rotary switched, rail E-Rotary"
+power,F9 way 1,blade fuse 1 A,in its block,,,,,"H-Datum-fixture switched, rail H-Datum-fixture"
+power,F9 way 2,blade fuse 1 A,in its block,,,,,"H-Finishing switched, rail H-Finishing"
+power,F9 way 3,blade fuse 1 A,in its block,,,,,"H-Mill-drill switched, rail H-Mill-drill"
+power,F9 way 5,blade fuse 1 A,in its block,,,,,"H-Turning switched, rail H-Turning"
+power,F9 way 10,blade fuse 1 A,in its block,,,,,"N06 switched, rail N06"
+power,F10 way 4,blade fuse 2 A,in its block,,,,,"N20 switched, rail N20"
+power,F10 way 5,blade fuse 1 A,in its block,,,,,"S-Dry-exchange switched, rail S-Dry-exchange"
+power,F10 way 7,blade fuse 1 A,in its block,,,,,"S-Service-cassette switched, rail S-Service-cassette"
+power,F11 way 4,blade fuse 1 A,in its block,,,,,"E-Winder switched, rail E-Winder"
+power,F11 way 10,blade fuse 1 A,in its block,,,,,"N15 switched, rail N15"
+power,F12 way 1,blade fuse 1 A,in its block,,,,,"E-Conversion switched, rail E-Conversion"
+power,F12 way 2,blade fuse 2 A,in its block,,,,,"E-Storage switched, rail E-Storage"
+power,F12 way 4,blade fuse 1 A,in its block,,,,,"L-Recovery-bench switched, rail L-Recovery-bench"
+power,F12 way 5,blade fuse 7.5 A,in its block,,,,,"N02-D switched, rail N02-D"
+power,F12 way 6,blade fuse 1 A,in its block,,,,,"N05 switched, rail N05"
+power,F12 way 11,blade fuse 3 A,in its block,,,,,"D2 brakes 4, relay board 4 in D2"
+D1,D1-04.2,output of a drive,on its drive,,,,,motor H-Mill-drill/X1a X servo way-1
+D1,D1-04.3,output of a drive,on its drive,,,,,motor H-Mill-drill/X1b X servo way1
+D1,D1-04.4,output of a drive,on its drive,,,,,motor H-Mill-drill/X2 Clamp drive
+D1,D1-05.1,output of a drive,on its drive,,,,,motor H-Mill-drill/Y3 Y servo way-1
+D1,D1-05.2,output of a drive,on its drive,,,,,motor H-Mill-drill/Z4 Braked servo Z
+D1,D1-09.3,output of a drive,on its drive,,,,,motor L-Recovery-bench/X1 X belt axis
+D1,D1-09.4,output of a drive,on its drive,,,,,motor L-Recovery-bench/Y2 Y guided belt
+D1,D1-10.1,output of a drive,on its drive,,,,,motor L-Recovery-bench/Z3 Braked rack drive
+D1,D1-11.1,output of a drive,on its drive,,,,,motor N06/Y2a Y belt way-1
+D1,D1-11.2,output of a drive,on its drive,,,,,motor N06/Z3a Lift screw-1
+D1,D1-23.3,output of a drive,on its drive,,,,,motor N20/X1a Covered drag belt-1
+D1,D1-23.4,output of a drive,on its drive,,,,,motor N20/X1b Covered drag belt1
+D2,D2-02.2,output of a drive,on its drive,,,,,motor A-Regrip-cradle/R7 Quarter stop rotary drive
+D2,D2-02.3,output of a drive,on its drive,,,,,motor A-Regrip-cradle/Y4 Y belt servo
+D2,D2-02.4,output of a drive,on its drive,,,,,motor A-Regrip-cradle/Z6 Z braked screw
+D2,D2-07.1,output of a drive,on its drive,,,,,motor E-Distribution/Y1a Servo guide -135
+D2,D2-07.2,output of a drive,on its drive,,,,,motor E-Distribution/Y1b Servo guide 105
+D2,D2-07.3,output of a drive,on its drive,,,,,motor E-Distribution/Z2 Braked guided ram
+D2,D2-14.1,output of a drive,on its drive,,,,,motor H-Finishing/Z3 Braked plunge
+D2,D2-15.1,output of a drive,on its drive,,,,,motor H-Turning/X1 Feed motor
+D2,D2-15.2,output of a drive,on its drive,,,,,motor H-Turning/Z4 Guided electric lift
+D2,D2-18.3,output of a drive,on its drive,,,,,motor N05/X1 Feed servo
+D2,D2-18.4,output of a drive,on its drive,,,,,motor N05/X2 linear drive
+D2,D2-20.1,output of a drive,on its drive,,,,,motor N06/Z3b Lift screw1
+D2,D2-24.1,output of a drive,on its drive,,,,,motor N15/Y2 belt axis
+D2,D2-24.2,output of a drive,on its drive,,,,,motor N15/Y3 guided cam drive
+D2,D2-24.3,output of a drive,on its drive,,,,,motor N15/Z4 lift drive
+D2,D2-25.3,output of a drive,on its drive,,,,,motor S-Dry-exchange/X1 entry slide
+D2,D2-25.4,output of a drive,on its drive,,,,,motor S-Dry-exchange/X2 exit slide
+D2,D2-26.1,output of a drive,on its drive,,,,,motor S-Dry-exchange/Y3 Brake linear motor Y
+D2,D2-26.3,output of a drive,on its drive,,,,,motor S-Service-cassette/Y1 DrivePinion
+D2,D2-26.4,output of a drive,on its drive,,,,,motor S-Service-cassette/Y2 PlugDrive
+D2,D2-27.1,output of a drive,on its drive,,,,,motor S-Service-cassette/Z3 BrakeLift

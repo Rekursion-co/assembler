@@ -1,0 +1,21 @@
+name,pieces,kg,stays,can_be_left_out,USD,why
+Edge standard,18,117.2,18,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Shelf panel,108,1302.5,108,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Deck beam,8,558.5,8,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Roof tie,9,88.8,9,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Rear anchor,4,2.6,4,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Bearer cheek,4,184.3,4,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Tunnel bearer,4,133.1,4,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Tunnel divider,5,193.6,5,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Tunnel riser,8,13.1,8,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Deck foot,16,161.9,16,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Sill,28,261.7,28,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Shelf tie,130,131.4,130,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Nose web,130,189.3,130,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Walkway panel,12,201,12,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Nest spacer,24,23.6,19,5,30,"those carry H-Datum-fixture, N02-D or N02-D"
+Mast dock,2,37.4,2,0,0,carries machines that work
+Nest plate,66,490.4,7,59,853,those carry nobody
+Bed sill,132,334,14,118,601,those carry nobody
+Drawer post,96,0.9,76,20,1,those carry N02-D
+Lock plate under a nest,24,78.7,21,3,59,"those carry H-Datum-fixture, N02-D or N02-D"

@@ -11,6 +11,7 @@ import pathlib
 
 H = pathlib.Path(__file__).resolve().parents[1]
 
+import leads
 from homeswitch import FAST
 
 SUPPLY_W = 480.0  # Mean Well NDR-480, 48 V or 24 V
@@ -21,6 +22,7 @@ FULL = 0.8  # a supply is planned for this share of its power
 GROUP_W = SUPPLY_W * FULL / TOGETHER  # motors on one supply
 LEAK_SUPPLY, LEAK_SERVO = 2.0, 3.5  # mA. Supply: data sheet NDR-480 at 240 V. Servo drive: assumption, to be measured
 RCD_MA, RCD_SHARE = 30.0, 0.35  # normal leakage stays below this share, or the device trips for nothing
+RCD_MOST = 5  # circuits behind one device, docs/decisions.md
 FUSES = (
     1.0,
     2.0,
@@ -39,6 +41,8 @@ HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where bo
     ('H-Polymer', 'Heated chuck strips', 147.0, 48, 100, 130),
     ('H-Polymer', 'heater', 50.0, 24, 260, 290),
 )
+MAINS = ('N09',)  # rails whose temperature controllers take 230 V. All others take 24 V: their rails have no 230 V
+OVEN_W, OVEN_LEAK = 6, 0.25  # W and mA of such a controller: 6 VA by its data sheet, the leakage is an assumption
 CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut
     ('Battery unit', 'the four feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
@@ -65,6 +69,11 @@ def groups(drives):
         out[name] = n
         load += w
     return out
+
+
+def module(rail, kind):
+    """Which type of a module this rail takes: (name of the table T in electrical.py)."""
+    return kind + ' 230 V' if kind == 'TC1' and rail in MAINS else kind
 
 
 def share(loads, most):
@@ -184,6 +193,10 @@ def plan(motors, rails, area):
             'C10',
             False,
         )
+    # the controller of the oven shows the temperature also while a stop holds the heater off
+    circuit(
+        'P-C1', '230 V controller', 'power', 'temperature controller of the oven N09', OVEN_W, OVEN_LEAK, 'C2', False
+    )
     for i in range(max(switched)):
         n = sum(k == i + 1 for k in switched)
         circuit(
@@ -250,11 +263,11 @@ def plan(motors, rails, area):
         while left:
             n += 1
             p = min(phase, key=phase.get)
-            leak = 0.0
+            leak, many = 0.0, 0
             for c in list(left):
-                if leak and leak + c['leakage_mA'] > RCD_MA * RCD_SHARE:
+                if leak and leak + c['leakage_mA'] > RCD_MA * RCD_SHARE or many == RCD_MOST:
                     continue
-                leak += c['leakage_mA']
+                leak, many = leak + c['leakage_mA'], many + 1
                 phase[p] += c['input_A']
                 c.update(phase=p, residual_device=f'R{n}')
                 left.remove(c)
@@ -319,6 +332,22 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'MCB C10 1P+N',
             'one before each supply and one for the oven fan',
             power,
+        ),
+        (
+            'Breaker C2, 1 pole + N',
+            sum(c['breaker'] == 'C2' for c in circuits),
+            'any',
+            'MCB C2 1P+N',
+            'the temperature controller of the oven, 230 V that a stop leaves on',
+            power,
+        ),
+        (
+            'Cover for the terminals of a controller',
+            len(MAINS),
+            'RS PRO',
+            '124-1083',
+            'over the terminals of each controller that takes 230 V, with a label: live with the stop pressed',
+            'machine rails',
         ),
         (
             'Servo breaker C16, 1 pole + N',
@@ -447,14 +476,14 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             math.ceil(
                 (
                     sum(c['cabinet'] != 'power' for c in circuits) * 5
-                    + next(float(r['supply_m']) for r in rails if r['rail'] == 'N09')
+                    + 2 * next(float(r['supply_m']) for r in rails if r['rail'] == 'N09')
                 )
                 * SPARE
             ),
             'any',
             'mains cable 3 x 1.5 mm2',
             metre,
-            'power cabinet to D1 and D2, and to the oven fan',
+            'power cabinet to D1 and D2, to the oven fan and to the controller of the oven',
         ),
         (
             'Wire 6 mm2 for the cabinets',
@@ -561,7 +590,10 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'metres, RS485 from rail to rail',
             'machines',
         ),
-        ('Network lead 5 m', 25, 'any', 'network lead Cat 6 5 m', '', 'cabinets and machines'),
+        *(
+            (f'Network lead {m:g} m', n, 'any', f'network lead Cat 6 {m:g} m', 'from drive to drive, in and between the cabinets: Cabinets/leads.csv' + ', and from the switch to rails and devices' * (m == 5), 'cabinets and machines')
+            for m, n in sorted((leads.buy(sorted({q['drive'].partition('.')[0] for q in motors})) + C.Counter({5: 2 * sum(w['cable'].startswith('Ethernet') for w in wires)})).items())
+        ),  # fmt: skip
         ('Cable tray 100 mm', 12, 'any', 'cable tray 100 mm', 'metres', 'over the line'),
         (
             'Ferrules, 0.25 to 6 mm2',

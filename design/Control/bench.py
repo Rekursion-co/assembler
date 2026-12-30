@@ -32,6 +32,8 @@ class Bench:
         s.t = 0.0
         s.hands = 0
 
+    span = 0.0, FULL  # what a small drive tells at both ends of its stroke
+    slack = 0.0  # mm that an axis may want beyond the stroke of its small drive
     skip = False
     trials = False  # also run the lists that are for the computer only
     live = False  # True with a real person: the question gets a thread of its own
@@ -100,7 +102,7 @@ class Bench:
         u = a['per_mm']
         C_ = s.bus.cal.setdefault('small', {})
         st = s.bus.state[d]
-        C_[d] = dict(zero=0.0, sign=1.0, stroke=S, lo=0.0, hi=FULL)
+        C_[d] = dict(zero=0.0, sign=1.0, stroke=S, lo=s.span[0], hi=s.span[1])
         st.update(plan=None, target=None)
         s.wait(0.5)
         x = s.bus.position(d) / u
@@ -121,7 +123,7 @@ class Bench:
         st.update(plan=None, target=None)
         lo, hi = a['limits']
         e = [C_[d]['zero'] + sg * v for v in (lo, hi)]
-        if min(e) < 0 or max(e) > S:
+        if min(e) < -s.slack or max(e) > S + s.slack:
             s.fault(
                 n, f'{d}: the axis needs {min(e):.1f} to {max(e):.1f} mm of a stroke of {S:g}: fit it further along'
             )
@@ -152,7 +154,8 @@ class Bench:
         for d in D:
             s.bus.torque(d, v)
             s.bus.brake(d, v)
-        return s.wait(2.0, lambda: all(s.bus.enabled(d) == v for d in D))
+        # a D4 first proves the encoder of a motor with a brake and learns its load: up to 3 s on a belt
+        return s.wait(4.0, lambda: all(s.bus.enabled(d) == v for d in D))
 
     def axes(s):
         for n, a in s.c['axes'].items():
@@ -595,16 +598,17 @@ def real(m, card, port, line=False, ask=asking, save=True, **k):
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
     cfg = dict(machines={m: cfg['machines'][m]}, interlocks=[])
-    T = [r for r in bus.rd(H / 'address.csv') if r['machine'] == m]
     D = [d for a in cfg['machines'][m]['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
     f = H / 'site.json'
     site = dict(run.SITE, **(json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}))
+    T = [r for r in run.on_the_rails(site) if r['machine'] == m]
     site['ethercat_card'] = card
     n = {int(r['line']) for r in T}
     site['lines'] = dict(site['lines'], **{str(i): port for i in n})
     if not line:  # one adapter on the bench: the module of the safety input hangs on it too
         site['safety'] = dict(site['safety'], line=min(n))
         site['numbered'] = False
+        site['ethercat_back'] = ''  # one cable from the computer to the first drive on the bench
     chain, lines = run.real(site, T, D, None if line else [d for d in run_units(D)])
     b = run.Alive(cfg, T, chain, lines)
     run.safety_input(b, site['safety'])

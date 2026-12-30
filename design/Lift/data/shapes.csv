@@ -1,74 +1,426 @@
 no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
-1,Axis lift foot,add,box,1301,-587,0,1601,-287,10,0,0
+1,Axis lift foot,add,box,1301,-587,0,1583,-287,10,0,0
 1,Axis lift foot,cut,rod,1326,-312,-1,1326,-312,11,5.5,0
-1,Axis lift foot,cut,rod,1576,-312,-1,1576,-312,11,5.5,0
+1,Axis lift foot,cut,rod,1561,-312,-1,1561,-312,11,5.5,0
 1,Axis lift foot,cut,rod,1326,-562,-1,1326,-562,11,5.5,0
-1,Axis lift foot,cut,rod,1576,-562,-1,1576,-562,11,5.5,0
-2,Axis lift mast,add,box,1411,-477,10,1491,-397,2465,0,0
-2,Axis lift mast,cut,box,1414,-474,9,1488,-400,2466,0,0
-3,Axis lift anchor,add,rod,1326,-312,0,1326,-312,26,5,0
-4,Axis lift anchor 2,add,rod,1576,-312,0,1576,-312,26,5,0
-5,Axis lift anchor 3,add,rod,1326,-562,0,1326,-562,26,5,0
-6,Axis lift anchor 4,add,rod,1576,-562,0,1576,-562,26,5,0
+1,Axis lift foot,cut,rod,1561,-562,-1,1561,-562,11,5.5,0
+2,Axis lift mast,add,box,1411,-477,10,1491,-397,2488,0,0
+2,Axis lift mast,cut,box,1414,-474,9,1488,-400,2489,0,0
+3,Axis lift head,add,box,1411,-477,2488,1586,-397,2500,0,0
+3,Axis lift head,cut,rod,1535,-437,2487,1535,-437,2501,14.5,0
+4,Axis lift motor bracket,add,box,1491,-469,268,1565,-405,276,0,0
+4,Axis lift motor bracket,cut,rod,1535,-437,267,1535,-437,277,19.2,0
+5,Axis lift home bracket,add,box,1414,-480,500,1488,-477,540,0,0
+5,Axis lift home bracket,add,box,1441,-518,500,1461,-477,503,0,0
+5,Axis lift home bracket,add,box,1441,-518,500,1461,-515,574,0,0
+5,Axis lift home bracket,cut,rod,1451,-519,558,1451,-514,558,4.2,0
+5,Axis lift home bracket,cut,box,1446.8,-519,558,1455.2,-514,575,0,0
+6,Axis lift home,add,rod,1451,-530,558,1451,-500,558,4,0
+6,Axis lift home,add,rod,1451,-515,558,1451,-511.5,558,7.5,0
+6,Axis lift home,add,rod,1451,-521.5,558,1451,-518,558,7.5,0
 7,Axis lift slide front,add,box,1397,-497,550,1407,-377,890,0,0
+7,Axis lift slide front,cut,box,1404,-462.1,559.9,1408,-411.9,610.1,0,0
+7,Axis lift slide front,cut,box,1404,-462.1,829.9,1408,-411.9,880.1,0,0
 8,Axis lift slide back,add,box,1495,-497,550,1505,-377,890,0,0
+8,Axis lift slide back,cut,box,1494,-462.1,559.9,1498,-411.9,610.1,0,0
+8,Axis lift slide back,cut,box,1494,-462.1,829.9,1498,-411.9,880.1,0,0
 9,Axis lift slide left,add,box,1407,-393,550,1495,-377,890,0,0
-10,Axis lift shoe,add,box,1426,-396.9,560,1476,-393,610,0,0
-11,Axis lift shoe 2,add,box,1426,-396.9,830,1476,-393,880,0,0
+9,Axis lift slide left,cut,box,1425.9,-394,559.9,1476.1,-390,610.1,0,0
+9,Axis lift slide left,cut,box,1425.9,-394,829.9,1476.1,-390,880.1,0,0
+10,Axis lift shoe,add,box,1426,-396.9,568.5,1476,-390,601.5,0,0
+10,Axis lift shoe,add,box,1434.5,-396.9,601.5,1467.5,-390,610,0,0
+10,Axis lift shoe,add,box,1434.5,-396.9,560,1467.5,-390,568.5,0,0
+11,Axis lift shoe 2,add,box,1426,-396.9,838.5,1476,-390,871.5,0,0
+11,Axis lift shoe 2,add,box,1434.5,-396.9,871.5,1467.5,-390,880,0,0
+11,Axis lift shoe 2,add,box,1434.5,-396.9,830,1467.5,-390,838.5,0,0
 12,Axis lift slide right,add,box,1407,-497,550,1495,-481,890,0,0
-13,Axis lift shoe 3,add,box,1426,-481,560,1476,-477.1,610,0,0
-14,Axis lift shoe 4,add,box,1426,-481,830,1476,-477.1,880,0,0
-15,Axis lift shoe 5,add,box,1407,-462,560,1410.9,-412,610,0,0
-16,Axis lift shoe 6,add,box,1491.1,-462,560,1495,-412,610,0,0
-17,Axis lift shoe 7,add,box,1407,-462,830,1410.9,-412,880,0,0
-18,Axis lift shoe 8,add,box,1491.1,-462,830,1495,-412,880,0,0
-19,Axis lift beam,add,box,1357,-776,840,1397,-98,880,0,0
-19,Axis lift beam,cut,box,1360,-777,843,1394,-97,877,0,0
-20,Axis lift arm,add,box,1046,-148,860,1357,-108,890,0,0
-20,Axis lift arm,cut,box,1045,-145,863,1358,-111,887,0,0
-21,Axis lift strip,add,box,1061,-776,890,1071,-91,900,0,0
-22,Axis lift strip 2,add,box,1321,-776,890,1331,-91,900,0,0
-23,Axis lift arm 2,add,box,1046,-354,860,1357,-314,890,0,0
-23,Axis lift arm 2,cut,box,1045,-351,863,1358,-317,887,0,0
-24,Axis lift arm 3,add,box,1046,-560,860,1357,-520,890,0,0
-24,Axis lift arm 3,cut,box,1045,-557,863,1358,-523,887,0,0
-25,Axis lift arm 4,add,box,1046,-766,860,1357,-726,890,0,0
-25,Axis lift arm 4,cut,box,1045,-763,863,1358,-729,887,0,0
-26,Axis lift side guide,add,box,1040,-776,890,1044,-98,922,0,0
-27,Axis lift side guide 2,add,box,1348,-776,890,1352,-98,922,0,0
-28,Axis lift ball stop,add,box,1186,-762,890,1206,-742,899,0,0
-29,Axis lift screw,add,rod,1535,-437,308,1535,-437,2459,8,0
-30,Axis lift head,add,box,1411,-477,2465,1561,-397,2477,0,0
-31,Axis lift head block,add,box,1511,-463,2439,1561,-411,2465,0,0
-31,Axis lift head block,cut,rod,1535,-437,2438,1535,-437,2466,14,0
-32,Axis lift head bearing,add,rod,1535,-437,2441,1535,-437,2449,14,8
-33,Axis lift head bearing 2,add,rod,1535,-437,2449.5,1535,-437,2457.5,14,8
-34,Axis lift motor bracket,add,box,1491,-469,268,1565,-405,276,0,0
-34,Axis lift motor bracket,cut,rod,1535,-437,267,1535,-437,277,19.2,0
-35,Axis lift motor,add,box,1506.8,-465.2,157,1563.2,-408.8,268,0,0
-35,Axis lift motor,add,rod,1535,-437,268,1535,-437,290,4,0
-36,Axis lift coupling,add,rod,1535,-437,280,1535,-437,306,12.5,6.05
-37,Axis lift nut housing,add,box,1505,-465,680,1559,-409,760,0,0
-37,Axis lift nut housing,cut,rod,1535,-437,679,1535,-437,761,14.05,0
-38,Axis lift nut,add,rod,1535,-437,734,1535,-437,758,14,8
-39,Axis lift catch nut,add,rod,1535,-437,714,1535,-437,730,14,8
-40,Axis lift gap switch,add,box,1526,-483,724,1544,-465,744,0,0
-41,Axis lift low switch,add,box,1513,-515,510,1531,-497,530,0,0
-42,Axis lift post,add,box,1005,-108.5,0,1030,-83.5,2555,0,0
-42,Axis lift post,cut,box,1007.5,-106,-1,1027.5,-86,2556,0,0
-43,Axis lift post 2,add,box,1561,-108.5,0,1586,-83.5,2555,0,0
-43,Axis lift post 2,cut,box,1563.5,-106,-1,1583.5,-86,2556,0,0
-44,Axis lift post 3,add,box,1005,-813,0,1030,-788,2555,0,0
-44,Axis lift post 3,cut,box,1007.5,-810.5,-1,1027.5,-790.5,2556,0,0
-45,Axis lift post 4,add,box,1561,-813,0,1586,-788,2555,0,0
-45,Axis lift post 4,cut,box,1563.5,-810.5,-1,1583.5,-790.5,2556,0,0
-46,Axis lift wall out,add,box,996,-822,30,1595,-813,2555,0,0
-46,Axis lift wall out,cut,box,1031,-823,860,1361,-812,1070,0,0
-47,Axis lift wall left,add,box,996,-813,30,1005,-82,2555,0,0
-48,Axis lift wall right,add,box,1586,-813,30,1595,-82,2555,0,0
-49,Axis lift roof,add,box,996,-822,2555,1595,-82,2564,0,0
-50,Axis lift wall in,add,box,1005,-83.5,2170,1586,-82,2555,0,0
-50,Axis lift wall in,cut,box,1036,-84,2393,1356,-81,2517,0,0
-51,Axis lift door,add,box,1032,-822,861,1360,-813,1069,0,0
-52,Axis lift door lock,add,box,1362,-813,940,1396,-779,1020,0,0
-53,Axis lift control box,add,box,1491,-762,60,1581,-662,160,0,0
+12,Axis lift slide right,cut,box,1425.9,-484,559.9,1476.1,-480,610.1,0,0
+12,Axis lift slide right,cut,box,1425.9,-484,829.9,1476.1,-480,880.1,0,0
+13,Axis lift shoe 3,add,box,1426,-484,568.5,1476,-477.1,601.5,0,0
+13,Axis lift shoe 3,add,box,1434.5,-484,601.5,1467.5,-477.1,610,0,0
+13,Axis lift shoe 3,add,box,1434.5,-484,560,1467.5,-477.1,568.5,0,0
+14,Axis lift shoe 4,add,box,1426,-484,838.5,1476,-477.1,871.5,0,0
+14,Axis lift shoe 4,add,box,1434.5,-484,871.5,1467.5,-477.1,880,0,0
+14,Axis lift shoe 4,add,box,1434.5,-484,830,1467.5,-477.1,838.5,0,0
+15,Axis lift home flag,add,box,1431,-499,550,1471,-497,590,0,0
+16,Axis lift shoe 5,add,box,1404,-462,568.5,1410.9,-412,601.5,0,0
+16,Axis lift shoe 5,add,box,1404,-453.5,601.5,1410.9,-420.5,610,0,0
+16,Axis lift shoe 5,add,box,1404,-453.5,560,1410.9,-420.5,568.5,0,0
+17,Axis lift shoe 6,add,box,1491.1,-462,568.5,1498,-412,601.5,0,0
+17,Axis lift shoe 6,add,box,1491.1,-453.5,601.5,1498,-420.5,610,0,0
+17,Axis lift shoe 6,add,box,1491.1,-453.5,560,1498,-420.5,568.5,0,0
+18,Axis lift shoe 7,add,box,1404,-462,838.5,1410.9,-412,871.5,0,0
+18,Axis lift shoe 7,add,box,1404,-453.5,871.5,1410.9,-420.5,880,0,0
+18,Axis lift shoe 7,add,box,1404,-453.5,830,1410.9,-420.5,838.5,0,0
+19,Axis lift shoe 8,add,box,1491.1,-462,838.5,1498,-412,871.5,0,0
+19,Axis lift shoe 8,add,box,1491.1,-453.5,871.5,1498,-420.5,880,0,0
+19,Axis lift shoe 8,add,box,1491.1,-453.5,830,1498,-420.5,838.5,0,0
+20,Axis lift beam,add,box,1357,-754,847,1397,-98,887,0,0
+20,Axis lift beam,cut,box,1360,-755,850,1394,-97,884,0,0
+21,Axis lift strip,add,box,1056,-776,888,1076,-91,900,0,0
+22,Axis lift strip 2,add,box,1316,-776,888,1336,-91,900,0,0
+23,Axis lift arm,add,box,1044,-148,857,1357,-108,887,0,0
+23,Axis lift arm,cut,box,1043,-145,860,1358,-111,884,0,0
+23,Axis lift arm,cut,rod,1066,-128,883,1066,-128,887.1,3.5,0
+23,Axis lift arm,cut,rod,1326,-128,883,1326,-128,887.1,3.5,0
+24,Axis lift shim,add,rod,1066,-128,887,1066,-128,888,5,0
+25,Axis lift strip nut,add,rod,1066,-128,873,1066,-128,887,3.4,0
+26,Axis lift shim 2,add,rod,1326,-128,887,1326,-128,888,5,0
+27,Axis lift strip nut 2,add,rod,1326,-128,873,1326,-128,887,3.4,0
+28,Axis lift arm 2,add,box,1044,-349.333,857,1357,-309.333,887,0,0
+28,Axis lift arm 2,cut,box,1043,-346.333,860,1358,-312.333,884,0,0
+28,Axis lift arm 2,cut,rod,1066,-329.333,883,1066,-329.333,887.1,3.5,0
+28,Axis lift arm 2,cut,rod,1326,-329.333,883,1326,-329.333,887.1,3.5,0
+29,Axis lift shim 3,add,rod,1066,-329.333,887,1066,-329.333,888,5,0
+30,Axis lift strip nut 3,add,rod,1066,-329.333,873,1066,-329.333,887,3.4,0
+31,Axis lift shim 4,add,rod,1326,-329.333,887,1326,-329.333,888,5,0
+32,Axis lift strip nut 4,add,rod,1326,-329.333,873,1326,-329.333,887,3.4,0
+33,Axis lift arm 3,add,box,1044,-550.667,857,1357,-510.667,887,0,0
+33,Axis lift arm 3,cut,box,1043,-547.667,860,1358,-513.667,884,0,0
+33,Axis lift arm 3,cut,rod,1066,-530.667,883,1066,-530.667,887.1,3.5,0
+33,Axis lift arm 3,cut,rod,1326,-530.667,883,1326,-530.667,887.1,3.5,0
+34,Axis lift shim 5,add,rod,1066,-530.667,887,1066,-530.667,888,5,0
+35,Axis lift strip nut 5,add,rod,1066,-530.667,873,1066,-530.667,887,3.4,0
+36,Axis lift shim 6,add,rod,1326,-530.667,887,1326,-530.667,888,5,0
+37,Axis lift strip nut 6,add,rod,1326,-530.667,873,1326,-530.667,887,3.4,0
+38,Axis lift arm 4,add,box,1044,-752,857,1357,-712,887,0,0
+38,Axis lift arm 4,cut,box,1043,-749,860,1358,-715,884,0,0
+38,Axis lift arm 4,cut,rod,1066,-732,883,1066,-732,887.1,3.5,0
+38,Axis lift arm 4,cut,rod,1326,-732,883,1326,-732,887.1,3.5,0
+39,Axis lift shim 7,add,rod,1066,-732,887,1066,-732,888,5,0
+40,Axis lift strip nut 7,add,rod,1066,-732,873,1066,-732,887,3.4,0
+41,Axis lift shim 8,add,rod,1326,-732,887,1326,-732,888,5,0
+42,Axis lift strip nut 8,add,rod,1326,-732,873,1326,-732,887,3.4,0
+43,Axis lift side guide,add,box,1040,-776,862,1044,-98,922,0,0
+44,Axis lift side guide 2,add,box,1348,-776,887,1352,-98,922,0,0
+45,Axis lift ball stop,add,box,1166,-776,873,1226,-752,897,0,0
+45,Axis lift ball stop,cut,rod,1178,-764,872,1178,-764,898,3,0
+45,Axis lift ball stop,cut,rod,1211,-764,872,1211,-764,898,4,0
+46,Axis lift ball,add,rod,1178,-764,885,1178,-764,900,3,0
+47,Axis lift tray sensor,add,rod,1211,-764,868.5,1211,-764,898.5,4,0
+47,Axis lift tray sensor,add,rod,1211,-764,869.5,1211,-764,873,7.5,0
+48,Axis lift head block,add,box,1511,-463,2462,1561,-411,2488,0,0
+48,Axis lift head block,cut,rod,1535,-437,2464,1535,-437,2489,14,0
+48,Axis lift head block,cut,rod,1535,-437,2461,1535,-437,2464,10,0
+48,Axis lift head block,cut,rod,1535,-437,2480,1535,-437,2481.3,14.7,14
+49,Axis lift head bearing,add,rod,1535,-437,2464,1535,-437,2472,14,6
+50,Axis lift head bearing 2,add,rod,1535,-437,2472,1535,-437,2480,14,6
+51,Axis lift bearing ring,add,rod,1535,-437,2480,1535,-437,2481.2,14.6,11.5
+52,Axis lift screw,add,rod,1535,-437,293,1535,-437,308,6,0
+52,Axis lift screw,add,rod,1535,-437,308,1535,-437,2464,8,0
+52,Axis lift screw,add,rod,1535,-437,2464,1535,-437,2480,6,0
+52,Axis lift screw,add,rod,1535,-437,2480,1535,-437,2494,6,0
+52,Axis lift screw,add,rod,1535,-437,2494,1535,-437,2504,4,0
+53,Axis lift screw nut,add,rod,1535,-437,2480,1535,-437,2487,10.5,6.05
+54,Axis lift motor,add,box,1506.8,-465.2,157,1563.2,-408.8,268,0,0
+54,Axis lift motor,add,rod,1535,-437,268,1535,-437,290,4,0
+55,Axis lift coupling,add,rod,1535,-437,280,1535,-437,306,12.5,6.05
+56,Axis lift nut housing,add,box,1505,-465,680,1559,-409,766,0,0
+56,Axis lift nut housing,cut,box,1517,-449.1,679,1553,-424.9,758,0,0
+56,Axis lift nut housing,cut,rod,1535,-437,757,1535,-437,767,10,0
+56,Axis lift nut housing,cut,rod,1535,-466,716.7,1535,-449,716.7,4,0
+57,Axis lift nut,add,rod,1535,-437,734,1535,-437,758,14,8
+57,Axis lift nut,cut,box,1520,-425,733,1550,-422,759,0,0
+57,Axis lift nut,cut,box,1520,-452,733,1550,-449,759,0,0
+58,Axis lift catch nut,add,box,1528.1,-449,715.2,1541.9,-425,730,0,0
+58,Axis lift catch nut,add,box,1526.4,-446,715.2,1528.1,-428,730,0,0
+58,Axis lift catch nut,add,box,1524.7,-443,715.2,1526.4,-431,730,0,0
+58,Axis lift catch nut,add,box,1522.9,-440,715.2,1524.7,-434,730,0,0
+58,Axis lift catch nut,add,box,1541.9,-446,715.2,1543.6,-428,730,0,0
+58,Axis lift catch nut,add,box,1543.6,-443,715.2,1545.3,-431,730,0,0
+58,Axis lift catch nut,add,box,1545.3,-440,715.2,1547.1,-434,730,0,0
+58,Axis lift catch nut,cut,rod,1535,-437,714,1535,-437,731,8,0
+59,Axis lift gap switch,add,rod,1535,-480,716.7,1535,-450,716.7,4,0
+59,Axis lift gap switch,add,rod,1535,-468.5,716.7,1535,-465,716.7,7.5,0
+60,Axis lift post,add,box,1005,-108.5,6,1030,-83.5,2525,0,0
+60,Axis lift post,cut,box,1007.5,-106,5,1027.5,-86,2526,0,0
+60,Axis lift post,cut,rod,1004.9,-96,80,1009,-96,80,4.5,0
+60,Axis lift post,cut,rod,1004.9,-96,560,1009,-96,560,4.5,0
+60,Axis lift post,cut,rod,1004.9,-96,1040,1009,-96,1040,4.5,0
+60,Axis lift post,cut,rod,1004.9,-96,1520,1009,-96,1520,4.5,0
+60,Axis lift post,cut,rod,1004.9,-96,2000,1009,-96,2000,4.5,0
+60,Axis lift post,cut,rod,1004.9,-96,2480,1009,-96,2480,4.5,0
+60,Axis lift post,cut,rod,1017.5,-86.5,22,1017.5,-81.5,22,1.65,0
+60,Axis lift post,cut,rod,1017.5,-86.5,54,1017.5,-81.5,54,1.65,0
+60,Axis lift post,cut,rod,1017.5,-86.5,2230,1017.5,-81.5,2230,1.65,0
+60,Axis lift post,cut,rod,1017.5,-86.5,2320,1017.5,-81.5,2320,1.65,0
+60,Axis lift post,cut,rod,1017.5,-86.5,2410,1017.5,-81.5,2410,1.65,0
+60,Axis lift post,cut,rod,1017.5,-86.5,2500,1017.5,-81.5,2500,1.65,0
+60,Axis lift post,cut,rod,1017.5,-109.5,2187,1017.5,-82.5,2187,3.3,0
+61,Axis lift post foot,add,box,1005,-153.5,0,1075,-83.5,6,0,0
+61,Axis lift post foot,cut,rod,1053,-131.5,-1,1053,-131.5,7,5.5,0
+62,Axis lift post 2,add,box,1561,-108.5,6,1586,-83.5,2525,0,0
+62,Axis lift post 2,cut,box,1563.5,-106,5,1583.5,-86,2526,0,0
+62,Axis lift post 2,cut,rod,1582,-96,80,1586.1,-96,80,4.5,0
+62,Axis lift post 2,cut,rod,1582,-96,560,1586.1,-96,560,4.5,0
+62,Axis lift post 2,cut,rod,1582,-96,1040,1586.1,-96,1040,4.5,0
+62,Axis lift post 2,cut,rod,1582,-96,1520,1586.1,-96,1520,4.5,0
+62,Axis lift post 2,cut,rod,1582,-96,2000,1586.1,-96,2000,4.5,0
+62,Axis lift post 2,cut,rod,1582,-96,2480,1586.1,-96,2480,4.5,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,22,1573.5,-81.5,22,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,54,1573.5,-81.5,54,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,2230,1573.5,-81.5,2230,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,2320,1573.5,-81.5,2320,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,2410,1573.5,-81.5,2410,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-86.5,2500,1573.5,-81.5,2500,1.65,0
+62,Axis lift post 2,cut,rod,1573.5,-109.5,2187,1573.5,-82.5,2187,3.3,0
+63,Axis lift post foot 2,add,box,1516,-153.5,0,1586,-83.5,6,0,0
+63,Axis lift post foot 2,cut,rod,1538,-131.5,-1,1538,-131.5,7,5.5,0
+64,Axis lift post 3,add,box,1005,-823,6,1030,-798,2525,0,0
+64,Axis lift post 3,cut,box,1007.5,-820.5,5,1027.5,-800.5,2526,0,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,80,1009,-810.5,80,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,120,1017.5,-819,120,4.5,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,560,1009,-810.5,560,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,520,1017.5,-819,520,4.5,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,1040,1009,-810.5,1040,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,1000,1017.5,-819,1000,4.5,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,1520,1009,-810.5,1520,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,1480,1017.5,-819,1480,4.5,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,2000,1009,-810.5,2000,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,1960,1017.5,-819,1960,4.5,0
+64,Axis lift post 3,cut,rod,1004.9,-810.5,2480,1009,-810.5,2480,4.5,0
+64,Axis lift post 3,cut,rod,1017.5,-823.1,2440,1017.5,-819,2440,4.5,0
+65,Axis lift post foot 3,add,box,1005,-823,0,1075,-753,6,0,0
+65,Axis lift post foot 3,cut,rod,1053,-775,-1,1053,-775,7,5.5,0
+66,Axis lift post 4,add,box,1561,-823,6,1586,-798,2525,0,0
+66,Axis lift post 4,cut,box,1563.5,-820.5,5,1583.5,-800.5,2526,0,0
+66,Axis lift post 4,cut,rod,1582,-810.5,80,1586.1,-810.5,80,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,120,1573.5,-819,120,4.5,0
+66,Axis lift post 4,cut,rod,1582,-810.5,560,1586.1,-810.5,560,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,520,1573.5,-819,520,4.5,0
+66,Axis lift post 4,cut,rod,1582,-810.5,1040,1586.1,-810.5,1040,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,1000,1573.5,-819,1000,4.5,0
+66,Axis lift post 4,cut,rod,1582,-810.5,1520,1586.1,-810.5,1520,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,1480,1573.5,-819,1480,4.5,0
+66,Axis lift post 4,cut,rod,1582,-810.5,2000,1586.1,-810.5,2000,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,1960,1573.5,-819,1960,4.5,0
+66,Axis lift post 4,cut,rod,1582,-810.5,2480,1586.1,-810.5,2480,4.5,0
+66,Axis lift post 4,cut,rod,1573.5,-823.1,2440,1573.5,-819,2440,4.5,0
+67,Axis lift post foot 4,add,box,1516,-823,0,1586,-753,6,0,0
+67,Axis lift post foot 4,cut,rod,1538,-775,-1,1538,-775,7,5.5,0
+68,Axis lift rail,add,box,1005,-798,2500,1030,-108.5,2525,0,0
+68,Axis lift rail,cut,box,1007.5,-799,2502.5,1027.5,-107.5,2522.5,0,0
+68,Axis lift rail,cut,rod,1017.5,-242,2521,1017.5,-242,2525.1,4.5,0
+68,Axis lift rail,cut,rod,1017.5,-652,2521,1017.5,-652,2525.1,4.5,0
+69,Axis lift rail 2,add,box,1561,-798,2500,1586,-108.5,2525,0,0
+69,Axis lift rail 2,cut,box,1563.5,-799,2502.5,1583.5,-107.5,2522.5,0,0
+69,Axis lift rail 2,cut,rod,1573.5,-412,2499.9,1573.5,-412,2504,4.5,0
+69,Axis lift rail 2,cut,rod,1573.5,-462,2499.9,1573.5,-462,2504,4.5,0
+69,Axis lift rail 2,cut,rod,1573.5,-242,2521,1573.5,-242,2525.1,4.5,0
+69,Axis lift rail 2,cut,rod,1573.5,-652,2521,1573.5,-652,2525.1,4.5,0
+70,Axis lift rail 3,add,box,1030,-823,2500,1561,-798,2525,0,0
+70,Axis lift rail 3,cut,box,1029,-820.5,2502.5,1562,-800.5,2522.5,0,0
+70,Axis lift rail 3,cut,rod,1295.5,-810.5,2521,1295.5,-810.5,2525.1,4.5,0
+71,Axis lift rail 4,add,box,1030,-823,1075,1561,-798,1100,0,0
+71,Axis lift rail 4,cut,box,1029,-820.5,1077.5,1562,-800.5,1097.5,0,0
+72,Axis lift rail 5,add,box,1030,-823,745,1561,-798,770,0,0
+72,Axis lift rail 5,cut,box,1029,-820.5,747.5,1562,-800.5,767.5,0,0
+73,Axis lift rail 6,add,box,1421,-823,770,1446,-798,1075,0,0
+73,Axis lift rail 6,cut,box,1423.5,-820.5,769,1443.5,-800.5,1076,0,0
+74,Axis lift head nut,add,rod,1573.5,-412,2500,1573.5,-412,2515.5,4.4,0
+75,Axis lift head nut 2,add,rod,1573.5,-462,2500,1573.5,-462,2515.5,4.4,0
+76,Axis lift wall out,add,box,996,-832,8,1595,-823,2525,0,0
+76,Axis lift wall out,cut,box,1041,-833,860,1409,-822,1070,0,0
+77,Axis lift wall left,add,box,996,-823,8,1005,-82,2525,0,0
+78,Axis lift wall right,add,box,1586,-823,8,1595,-82,2525,0,0
+79,Axis lift roof,add,box,996,-832,2525,1595,-82,2534,0,0
+79,Axis lift roof,cut,rod,1535,-437,2524,1535,-437,2535,15,0
+79,Axis lift roof,cut,box,1176,-122,2524,1260,-81,2535,0,0
+80,Axis lift plug plate,add,box,1510,-479,2515,1560,-395,2525,0,0
+80,Axis lift plug plate,cut,rod,1535,-437,2514,1535,-437,2526,15,0
+81,Axis lift roof plug,add,rod,1535,-437,2525,1535,-437,2534,14.9,0
+81,Axis lift roof plug,add,box,1515,-467,2534,1555,-407,2536,0,0
+82,Axis lift wall nut,add,rod,1005,-96,80,1020.5,-96,80,4.4,0
+83,Axis lift wall nut 2,add,rod,1570.5,-96,80,1586,-96,80,4.4,0
+84,Axis lift wall nut 3,add,rod,1005,-810.5,80,1020.5,-810.5,80,4.4,0
+85,Axis lift wall nut 4,add,rod,1570.5,-810.5,80,1586,-810.5,80,4.4,0
+86,Axis lift wall nut 5,add,rod,1017.5,-823,120,1017.5,-807.5,120,4.4,0
+87,Axis lift wall nut 6,add,rod,1573.5,-823,120,1573.5,-807.5,120,4.4,0
+88,Axis lift wall nut 7,add,rod,1005,-96,560,1020.5,-96,560,4.4,0
+89,Axis lift wall nut 8,add,rod,1570.5,-96,560,1586,-96,560,4.4,0
+90,Axis lift wall nut 9,add,rod,1005,-810.5,560,1020.5,-810.5,560,4.4,0
+91,Axis lift wall nut 10,add,rod,1570.5,-810.5,560,1586,-810.5,560,4.4,0
+92,Axis lift wall nut 11,add,rod,1017.5,-823,520,1017.5,-807.5,520,4.4,0
+93,Axis lift wall nut 12,add,rod,1573.5,-823,520,1573.5,-807.5,520,4.4,0
+94,Axis lift wall nut 13,add,rod,1005,-96,1040,1020.5,-96,1040,4.4,0
+95,Axis lift wall nut 14,add,rod,1570.5,-96,1040,1586,-96,1040,4.4,0
+96,Axis lift wall nut 15,add,rod,1005,-810.5,1040,1020.5,-810.5,1040,4.4,0
+97,Axis lift wall nut 16,add,rod,1570.5,-810.5,1040,1586,-810.5,1040,4.4,0
+98,Axis lift wall nut 17,add,rod,1017.5,-823,1000,1017.5,-807.5,1000,4.4,0
+99,Axis lift wall nut 18,add,rod,1573.5,-823,1000,1573.5,-807.5,1000,4.4,0
+100,Axis lift wall nut 19,add,rod,1005,-96,1520,1020.5,-96,1520,4.4,0
+101,Axis lift wall nut 20,add,rod,1570.5,-96,1520,1586,-96,1520,4.4,0
+102,Axis lift wall nut 21,add,rod,1005,-810.5,1520,1020.5,-810.5,1520,4.4,0
+103,Axis lift wall nut 22,add,rod,1570.5,-810.5,1520,1586,-810.5,1520,4.4,0
+104,Axis lift wall nut 23,add,rod,1017.5,-823,1480,1017.5,-807.5,1480,4.4,0
+105,Axis lift wall nut 24,add,rod,1573.5,-823,1480,1573.5,-807.5,1480,4.4,0
+106,Axis lift wall nut 25,add,rod,1005,-96,2000,1020.5,-96,2000,4.4,0
+107,Axis lift wall nut 26,add,rod,1570.5,-96,2000,1586,-96,2000,4.4,0
+108,Axis lift wall nut 27,add,rod,1005,-810.5,2000,1020.5,-810.5,2000,4.4,0
+109,Axis lift wall nut 28,add,rod,1570.5,-810.5,2000,1586,-810.5,2000,4.4,0
+110,Axis lift wall nut 29,add,rod,1017.5,-823,1960,1017.5,-807.5,1960,4.4,0
+111,Axis lift wall nut 30,add,rod,1573.5,-823,1960,1573.5,-807.5,1960,4.4,0
+112,Axis lift wall nut 31,add,rod,1005,-96,2480,1020.5,-96,2480,4.4,0
+113,Axis lift wall nut 32,add,rod,1570.5,-96,2480,1586,-96,2480,4.4,0
+114,Axis lift wall nut 33,add,rod,1005,-810.5,2480,1020.5,-810.5,2480,4.4,0
+115,Axis lift wall nut 34,add,rod,1570.5,-810.5,2480,1586,-810.5,2480,4.4,0
+116,Axis lift wall nut 35,add,rod,1017.5,-823,2440,1017.5,-807.5,2440,4.4,0
+117,Axis lift wall nut 36,add,rod,1573.5,-823,2440,1573.5,-807.5,2440,4.4,0
+118,Axis lift wall nut 37,add,rod,1017.5,-242,2509.5,1017.5,-242,2525,4.4,0
+119,Axis lift wall nut 38,add,rod,1573.5,-242,2509.5,1573.5,-242,2525,4.4,0
+120,Axis lift wall nut 39,add,rod,1017.5,-652,2509.5,1017.5,-652,2525,4.4,0
+121,Axis lift wall nut 40,add,rod,1573.5,-652,2509.5,1573.5,-652,2525,4.4,0
+122,Axis lift wall nut 41,add,rod,1295.5,-810.5,2509.5,1295.5,-810.5,2525,4.4,0
+123,Axis lift wall foot,add,box,1005,-83.5,8,1586,-82,68,0,0
+123,Axis lift wall foot,cut,rod,1017.5,-86.5,22,1017.5,-81.5,22,1.65,0
+123,Axis lift wall foot,cut,rod,1017.5,-86.5,54,1017.5,-81.5,54,1.65,0
+123,Axis lift wall foot,cut,rod,1573.5,-86.5,22,1573.5,-81.5,22,1.65,0
+123,Axis lift wall foot,cut,rod,1573.5,-86.5,54,1573.5,-81.5,54,1.65,0
+124,Axis lift foot rivets,add,rod,1017.5,-82,22,1017.5,-81,22,3.2,0
+124,Axis lift foot rivets,add,rod,1017.5,-86,22,1017.5,-82,22,1.6,0
+124,Axis lift foot rivets,add,rod,1017.5,-89,22,1017.5,-86,22,2.4,0
+124,Axis lift foot rivets,add,rod,1017.5,-82,54,1017.5,-81,54,3.2,0
+124,Axis lift foot rivets,add,rod,1017.5,-86,54,1017.5,-82,54,1.6,0
+124,Axis lift foot rivets,add,rod,1017.5,-89,54,1017.5,-86,54,2.4,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-82,22,1573.5,-81,22,3.2,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-86,22,1573.5,-82,22,1.6,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-89,22,1573.5,-86,22,2.4,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-82,54,1573.5,-81,54,3.2,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-86,54,1573.5,-82,54,1.6,0
+125,Axis lift foot rivets 2,add,rod,1573.5,-89,54,1573.5,-86,54,2.4,0
+126,Axis lift wall in,add,box,1005,-83.5,2170,1586,-82,2525,0,0
+126,Axis lift wall in,cut,box,1036,-84,2393,1356,-81,2517,0,0
+126,Axis lift wall in,cut,box,1176,-84,2505,1260,-81,2526,0,0
+126,Axis lift wall in,cut,rod,1017.5,-86.5,2230,1017.5,-81.5,2230,1.65,0
+126,Axis lift wall in,cut,rod,1017.5,-86.5,2320,1017.5,-81.5,2320,1.65,0
+126,Axis lift wall in,cut,rod,1017.5,-86.5,2410,1017.5,-81.5,2410,1.65,0
+126,Axis lift wall in,cut,rod,1017.5,-86.5,2500,1017.5,-81.5,2500,1.65,0
+126,Axis lift wall in,cut,rod,1573.5,-86.5,2230,1573.5,-81.5,2230,1.65,0
+126,Axis lift wall in,cut,rod,1573.5,-86.5,2320,1573.5,-81.5,2320,1.65,0
+126,Axis lift wall in,cut,rod,1573.5,-86.5,2410,1573.5,-81.5,2410,1.65,0
+126,Axis lift wall in,cut,rod,1573.5,-86.5,2500,1573.5,-81.5,2500,1.65,0
+126,Axis lift wall in,cut,rod,1017.5,-83.5,2187,1017.5,-81,2187,3.3,0
+126,Axis lift wall in,cut,rod,1573.5,-83.5,2187,1573.5,-81,2187,3.3,0
+126,Axis lift wall in,cut,rod,1061,-84,2374,1061,-80.5,2374,1.65,0
+126,Axis lift wall in,cut,rod,1151,-84,2374,1151,-80.5,2374,1.65,0
+126,Axis lift wall in,cut,rod,1241,-84,2374,1241,-80.5,2374,1.65,0
+126,Axis lift wall in,cut,rod,1331,-84,2374,1331,-80.5,2374,1.65,0
+126,Axis lift wall in,cut,rod,1372,-84,2405,1372,-80.5,2405,1.65,0
+126,Axis lift wall in,cut,rod,1372,-84,2455,1372,-80.5,2455,1.65,0
+126,Axis lift wall in,cut,rod,1372,-84,2505,1372,-80.5,2505,1.65,0
+127,Axis lift wall rivets,add,rod,1017.5,-82,2230,1017.5,-81,2230,3.2,0
+127,Axis lift wall rivets,add,rod,1017.5,-86,2230,1017.5,-82,2230,1.6,0
+127,Axis lift wall rivets,add,rod,1017.5,-89,2230,1017.5,-86,2230,2.4,0
+127,Axis lift wall rivets,add,rod,1017.5,-82,2320,1017.5,-81,2320,3.2,0
+127,Axis lift wall rivets,add,rod,1017.5,-86,2320,1017.5,-82,2320,1.6,0
+127,Axis lift wall rivets,add,rod,1017.5,-89,2320,1017.5,-86,2320,2.4,0
+127,Axis lift wall rivets,add,rod,1017.5,-82,2410,1017.5,-81,2410,3.2,0
+127,Axis lift wall rivets,add,rod,1017.5,-86,2410,1017.5,-82,2410,1.6,0
+127,Axis lift wall rivets,add,rod,1017.5,-89,2410,1017.5,-86,2410,2.4,0
+127,Axis lift wall rivets,add,rod,1017.5,-82,2500,1017.5,-81,2500,3.2,0
+127,Axis lift wall rivets,add,rod,1017.5,-86,2500,1017.5,-82,2500,1.6,0
+127,Axis lift wall rivets,add,rod,1017.5,-89,2500,1017.5,-86,2500,2.4,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-82,2230,1573.5,-81,2230,3.2,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-86,2230,1573.5,-82,2230,1.6,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-89,2230,1573.5,-86,2230,2.4,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-82,2320,1573.5,-81,2320,3.2,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-86,2320,1573.5,-82,2320,1.6,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-89,2320,1573.5,-86,2320,2.4,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-82,2410,1573.5,-81,2410,3.2,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-86,2410,1573.5,-82,2410,1.6,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-89,2410,1573.5,-86,2410,2.4,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-82,2500,1573.5,-81,2500,3.2,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-86,2500,1573.5,-82,2500,1.6,0
+128,Axis lift wall rivets 2,add,rod,1573.5,-89,2500,1573.5,-86,2500,2.4,0
+129,Axis lift mouth,add,box,1030,-82,2384,1362,38,2385,0,0
+129,Axis lift mouth,add,box,1030,-82,2364,1362,-81,2384,0,0
+129,Axis lift mouth,add,box,1362,-82,2384,1380,-81,2525,0,0
+129,Axis lift mouth,add,box,1030,-82,2385,1031,38,2592,0,0
+129,Axis lift mouth,add,box,1361,-82,2385,1362,38,2592,0,0
+129,Axis lift mouth,cut,rod,1061,-84,2374,1061,-80.5,2374,1.65,0
+129,Axis lift mouth,cut,rod,1151,-84,2374,1151,-80.5,2374,1.65,0
+129,Axis lift mouth,cut,rod,1241,-84,2374,1241,-80.5,2374,1.65,0
+129,Axis lift mouth,cut,rod,1331,-84,2374,1331,-80.5,2374,1.65,0
+129,Axis lift mouth,cut,rod,1372,-84,2405,1372,-80.5,2405,1.65,0
+129,Axis lift mouth,cut,rod,1372,-84,2455,1372,-80.5,2455,1.65,0
+129,Axis lift mouth,cut,rod,1372,-84,2505,1372,-80.5,2505,1.65,0
+129,Axis lift mouth,cut,rod,1028.5,23,2582,1031.5,23,2582,1.65,0
+129,Axis lift mouth,cut,rod,1028.5,-22,2582,1031.5,-22,2582,1.65,0
+129,Axis lift mouth,cut,rod,1028.5,-67,2582,1031.5,-67,2582,1.65,0
+129,Axis lift mouth,cut,rod,1360.5,23,2582,1363.5,23,2582,1.65,0
+129,Axis lift mouth,cut,rod,1360.5,-22,2582,1363.5,-22,2582,1.65,0
+129,Axis lift mouth,cut,rod,1360.5,-67,2582,1363.5,-67,2582,1.65,0
+130,Axis lift mouth rivets,add,rod,1061,-81,2374,1061,-80,2374,3.2,0
+130,Axis lift mouth rivets,add,rod,1061,-83.5,2374,1061,-81,2374,1.6,0
+130,Axis lift mouth rivets,add,rod,1061,-86.5,2374,1061,-83.5,2374,2.4,0
+130,Axis lift mouth rivets,add,rod,1151,-81,2374,1151,-80,2374,3.2,0
+130,Axis lift mouth rivets,add,rod,1151,-83.5,2374,1151,-81,2374,1.6,0
+130,Axis lift mouth rivets,add,rod,1151,-86.5,2374,1151,-83.5,2374,2.4,0
+130,Axis lift mouth rivets,add,rod,1241,-81,2374,1241,-80,2374,3.2,0
+130,Axis lift mouth rivets,add,rod,1241,-83.5,2374,1241,-81,2374,1.6,0
+130,Axis lift mouth rivets,add,rod,1241,-86.5,2374,1241,-83.5,2374,2.4,0
+130,Axis lift mouth rivets,add,rod,1331,-81,2374,1331,-80,2374,3.2,0
+130,Axis lift mouth rivets,add,rod,1331,-83.5,2374,1331,-81,2374,1.6,0
+130,Axis lift mouth rivets,add,rod,1331,-86.5,2374,1331,-83.5,2374,2.4,0
+131,Axis lift mouth rivets 2,add,rod,1372,-81,2405,1372,-80,2405,3.2,0
+131,Axis lift mouth rivets 2,add,rod,1372,-83.5,2405,1372,-81,2405,1.6,0
+131,Axis lift mouth rivets 2,add,rod,1372,-86.5,2405,1372,-83.5,2405,2.4,0
+131,Axis lift mouth rivets 2,add,rod,1372,-81,2455,1372,-80,2455,3.2,0
+131,Axis lift mouth rivets 2,add,rod,1372,-83.5,2455,1372,-81,2455,1.6,0
+131,Axis lift mouth rivets 2,add,rod,1372,-86.5,2455,1372,-83.5,2455,2.4,0
+131,Axis lift mouth rivets 2,add,rod,1372,-81,2505,1372,-80,2505,3.2,0
+131,Axis lift mouth rivets 2,add,rod,1372,-83.5,2505,1372,-81,2505,1.6,0
+131,Axis lift mouth rivets 2,add,rod,1372,-86.5,2505,1372,-83.5,2505,2.4,0
+132,Axis lift mouth lid,add,box,1029,-130,2592,1363,38,2593,0,0
+132,Axis lift mouth lid,add,box,1029,-130,2534,1363,-129,2592,0,0
+132,Axis lift mouth lid,add,box,1029,-129,2534,1030,-82,2592,0,0
+132,Axis lift mouth lid,add,box,1029,-82,2572,1030,38,2592,0,0
+132,Axis lift mouth lid,add,box,1362,-129,2534,1363,-82,2592,0,0
+132,Axis lift mouth lid,add,box,1362,-82,2572,1363,38,2592,0,0
+132,Axis lift mouth lid,cut,rod,1028.5,23,2582,1031.5,23,2582,1.65,0
+132,Axis lift mouth lid,cut,rod,1028.5,-22,2582,1031.5,-22,2582,1.65,0
+132,Axis lift mouth lid,cut,rod,1028.5,-67,2582,1031.5,-67,2582,1.65,0
+132,Axis lift mouth lid,cut,rod,1360.5,23,2582,1363.5,23,2582,1.65,0
+132,Axis lift mouth lid,cut,rod,1360.5,-22,2582,1363.5,-22,2582,1.65,0
+132,Axis lift mouth lid,cut,rod,1360.5,-67,2582,1363.5,-67,2582,1.65,0
+133,Axis lift lid rivets,add,rod,1028,23,2582,1029,23,2582,3.2,0
+133,Axis lift lid rivets,add,rod,1029,23,2582,1031,23,2582,1.6,0
+133,Axis lift lid rivets,add,rod,1031,23,2582,1034,23,2582,2.4,0
+133,Axis lift lid rivets,add,rod,1028,-22,2582,1029,-22,2582,3.2,0
+133,Axis lift lid rivets,add,rod,1029,-22,2582,1031,-22,2582,1.6,0
+133,Axis lift lid rivets,add,rod,1031,-22,2582,1034,-22,2582,2.4,0
+133,Axis lift lid rivets,add,rod,1028,-67,2582,1029,-67,2582,3.2,0
+133,Axis lift lid rivets,add,rod,1029,-67,2582,1031,-67,2582,1.6,0
+133,Axis lift lid rivets,add,rod,1031,-67,2582,1034,-67,2582,2.4,0
+134,Axis lift lid rivets 2,add,rod,1363,23,2582,1364,23,2582,3.2,0
+134,Axis lift lid rivets 2,add,rod,1361,23,2582,1363,23,2582,1.6,0
+134,Axis lift lid rivets 2,add,rod,1358,23,2582,1361,23,2582,2.4,0
+134,Axis lift lid rivets 2,add,rod,1363,-22,2582,1364,-22,2582,3.2,0
+134,Axis lift lid rivets 2,add,rod,1361,-22,2582,1363,-22,2582,1.6,0
+134,Axis lift lid rivets 2,add,rod,1358,-22,2582,1361,-22,2582,2.4,0
+134,Axis lift lid rivets 2,add,rod,1363,-67,2582,1364,-67,2582,3.2,0
+134,Axis lift lid rivets 2,add,rod,1361,-67,2582,1363,-67,2582,1.6,0
+134,Axis lift lid rivets 2,add,rod,1358,-67,2582,1361,-67,2582,2.4,0
+135,Axis lift door,add,box,1042,-832,861,1408,-826,1069,0,0
+135,Axis lift door,cut,rod,1395,-832.1,964.7,1395,-819,964.7,1.5,0
+135,Axis lift door,cut,rod,1378,-832.1,964.7,1378,-819,964.7,1.5,0
+136,Axis lift hinge bar,add,box,1031,-823,905,1041,-815,1025,0,0
+137,Axis lift hinge plate,add,box,1042.5,-826,905,1052.5,-818,1025,0,0
+138,Axis lift door hinge,add,box,1031,-834,905,1041.3,-832,1025,0,0
+139,Axis lift door hinge leaf,add,box,1042.1,-834,905,1051.9,-832,1025,0,0
+140,Axis lift door lock,add,box,1369,-809,781,1404,-767,942.6,0,0
+140,Axis lift door lock,add,box,1404,-809,795,1413,-767,915,0,0
+140,Axis lift door lock,add,box,1369,-803,942.6,1402.4,-773,973,0,0
+140,Axis lift door lock,cut,box,1381.3,-804,961.3,1391.7,-774,968.1,0,0
+141,Axis lift door lock plate,add,box,1404,-809,781.4,1413.1,-767,791.4,0,0
+141,Axis lift door lock plate,add,box,1404,-809,925.4,1413.1,-767,935.4,0,0
+141,Axis lift door lock plate,add,box,1413,-809,781,1421,-767,941,0,0
+142,Axis lift door handle,add,box,1366.5,-862,954.7,1406.5,-832,974.7,0,0
+142,Axis lift door handle,cut,rod,1395,-837.1,964.7,1395,-819,964.7,1.5,0
+142,Axis lift door handle,cut,rod,1378,-837.1,964.7,1378,-819,964.7,1.5,0
+143,Axis lift door lock key,add,box,1381.65,-820,961.7,1391.35,-776.6,967.7,0,0
+143,Axis lift door lock key,add,box,1366.5,-826,954.7,1406.5,-820,974.7,0,0
+143,Axis lift door lock key,cut,rod,1395,-837.1,964.7,1395,-819,964.7,1.5,0
+143,Axis lift door lock key,cut,rod,1378,-837.1,964.7,1378,-819,964.7,1.5,0
+144,Axis lift door lock key pin,add,rod,1395,-837,964.7,1395,-821,964.7,1.5,0
+145,Axis lift door lock key pin 2,add,rod,1378,-837,964.7,1378,-821,964.7,1.5,0

@@ -1,11 +1,10 @@
 name,poor,expected,best,unit,what
 lay,0.5,0.35,0.25,min,"a part out of its box, wiped and laid in its nest"
 screw,0.1,0.05,0.03,min,"a screw, nut or shim stood in the plate with holes"
-plug,1.5,1,0.5,min,"motor and home switch of one axis plugged into the tray"
+plug,1.5,1,0.5,min,motor and home switch of one axis plugged into the tray
 tray,10,7,5,min,"one tray: the right nests on it, a look at the list, into the lift, out of the lift, wiped"
-on_tray,1.5,2,2.5,axes,"axes on one tray. The played trays hold one or two"
+tray_same,7,4,3,min,"one tray whose nests stay on it: a look at the list, into the lift, out of the lift, wiped"
 out,3,2,1,min,"axis taken out, record read, oil and a label on it, laid in the kit of the machine"
 again,0.1,0.05,0.03,share,axes that the cell hands back
 again_min,40,30,20,min,to find out why and to put right by hand
-first,25,15,8,min,"first run of each kind of axis: somebody stands beside it and measures the result. Only for the first line"
-long,600,640,640,mm,longest rail or unit that fits in a tray
+first,25,15,8,min,first run of each kind of axis: somebody stands beside it and measures the result. Only for the first line

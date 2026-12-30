@@ -5,6 +5,6 @@ W003,C-Offline-controls/Z2 Braked vertical guide,18,"motor and encoder cable, wi
 W004,Controller0,7,"small computer, 24 V and Ethernet",NET8,2,1,Ethernet and signal,4,0.25,1.03,24,0.8,0.54
 W005,Controller1,14,"small computer, 24 V and Ethernet",NET8,2,2,Ethernet and signal,4,0.25,0.75,24,0.8,0.39
 W006,Seat detector,28,"sensor or switch, 24 V PNP, three wires",DIO8,3,1,signal,3,0.25,0.78,24,0.02,0.01
-W007,Flux probe,22,"transmitter, 4 to 20 mA",AI8,4,1,shielded signal,4,0.25,1.0,24,0.05,0.03
+W007,Flux probe,22,"magnetic field sensor, 0 to 5 V",AI8,4,1,shielded signal,4,0.25,1.0,24,0.05,0.03
 W008,Reader,23,"camera on its USB or ribbon cable, with its own small lamp",DIO8,3,9,signal,2,0.25,1.06,24,0.1,0.07
 W009,Switch magnet,21,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,1,power,5,0.75,1.01,24,0.5,0.11

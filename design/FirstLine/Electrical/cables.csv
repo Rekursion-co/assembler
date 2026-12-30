@@ -1,0 +1,349 @@
+cable,kind,starts_at,goes_to,length_m,carries,machine,note
+C001,CS-10M,D1-01.1,motor C-Board-production/X1 X guide motor,10,motor and encoder,C-Board-production,"made here, finding F166"
+C002,control cable 4 x 0.22 mm2,D1-01.1,home switch C-Board-production/X1,5.18,home switch,C-Board-production,
+C003,CS-10MB,D1-01.2,motor C-Board-production/Y2a Y motor guide-1,10,motor and encoder and brake,C-Board-production,"made here, finding F166"
+C004,control cable 4 x 0.22 mm2,D1-01.2,home switch C-Board-production/Y2,5.22,home switch,C-Board-production,
+C005,CS-10MB,D1-01.3,motor C-Board-production/Y2b Y motor guide1,10,motor and encoder and brake,C-Board-production,"made here, finding F166"
+C006,control cable 4 x 0.22 mm2,D1-01.3,home switch C-Board-production/Y2,5.45,home switch,C-Board-production,
+C007,CS-10MB,D1-01.4,motor C-Board-production/Z3a Brake lift stage-1,10,motor and encoder and brake,C-Board-production,"made here, finding F166"
+C008,control cable 4 x 0.22 mm2,D1-01.4,home switch C-Board-production/Z3,5.25,home switch,C-Board-production,
+C009,CS-10MB,D1-02.1,motor C-Board-production/Z3b Brake lift stage1,10,motor and encoder and brake,C-Board-production,"made here, finding F166"
+C010,control cable 4 x 0.22 mm2,D1-02.1,home switch C-Board-production/Z3,5.48,home switch,C-Board-production,
+C011,CS-5MB,D1-02.2,motor C-Passive-scanner/Y1a Linear motor trackL,5,motor and encoder and brake,C-Passive-scanner,
+C012,control cable 4 x 0.22 mm2,D1-02.2,home switch C-Passive-scanner/Y1,3.52,home switch,C-Passive-scanner,
+C013,CS-5MB,D1-02.3,motor C-Passive-scanner/Y1b Linear motor trackR,5,motor and encoder and brake,C-Passive-scanner,
+C014,control cable 4 x 0.22 mm2,D1-02.3,home switch C-Passive-scanner/Y1,3.75,home switch,C-Passive-scanner,
+C015,CS-5MB,D1-02.4,motor C-Passive-scanner/Z2a Servo wedge liftL,5,motor and encoder and brake,C-Passive-scanner,
+C016,control cable 4 x 0.22 mm2,D1-02.4,home switch C-Passive-scanner/Z2,3.47,home switch,C-Passive-scanner,
+C017,CS-5MB,D1-03.1,motor C-Passive-scanner/Z2b Servo wedge liftR,5,motor and encoder and brake,C-Passive-scanner,
+C018,control cable 4 x 0.22 mm2,D1-03.1,home switch C-Passive-scanner/Z2,3.7,home switch,C-Passive-scanner,
+C019,CS-5M,D1-03.2,motor H-Assembly-jig/R7a feed spindle-25,5,motor and encoder,H-Assembly-jig,
+C020,control cable 4 x 0.44 mm2,D1-03.2,home sensor H-Assembly-jig/R7,3.27,home switch,H-Assembly-jig,
+C021,CS-5M,D1-03.3,motor H-Assembly-jig/R7b feed spindle25,5,motor and encoder,H-Assembly-jig,
+C022,control cable 4 x 0.44 mm2,D1-03.3,home sensor H-Assembly-jig/R7,3.33,home switch,H-Assembly-jig,
+C023,CS-5M,D1-03.4,motor H-Assembly-jig/Y2 linear motor,5,motor and encoder,H-Assembly-jig,
+C024,control cable 4 x 0.22 mm2,D1-03.4,home switch H-Assembly-jig/Y2,3.08,home switch,H-Assembly-jig,
+C025,CS-5MB,D1-04.1,motor H-Assembly-jig/Z5 Z servo,5,motor and encoder and brake,H-Assembly-jig,
+C026,control cable 4 x 0.22 mm2,D1-04.1,home switch H-Assembly-jig/Z5,3.2,home switch,H-Assembly-jig,
+C027,CS-3M,D1-05.3,motor H-Polymer/F7 dry feed encoder,3,motor and encoder,H-Polymer,
+C028,control cable 4 x 0.22 mm2,D1-05.3,home switch H-Polymer/F7,2.75,home switch,H-Polymer,
+C029,CS-3M,D1-05.4,motor H-Polymer/X1 X stage,3,motor and encoder,H-Polymer,
+C030,control cable 4 x 0.22 mm2,D1-05.4,home switch H-Polymer/X1,2.58,home switch,H-Polymer,
+C031,CS-3M,D1-06.1,motor H-Polymer/Y2a transfer drive-1,3,motor and encoder,H-Polymer,
+C032,control cable 4 x 0.22 mm2,D1-06.1,home switch H-Polymer/Y2,2.89,home switch,H-Polymer,
+C033,CS-3M,D1-06.2,motor H-Polymer/Y2b transfer drive1,3,motor and encoder,H-Polymer,
+C034,control cable 4 x 0.22 mm2,D1-06.2,home switch H-Polymer/Y2,2.52,home switch,H-Polymer,
+C035,CS-3M,D1-06.3,motor H-Polymer/Y3a Y linear motor-1,3,motor and encoder,H-Polymer,
+C036,control cable 4 x 0.22 mm2,D1-06.3,home switch H-Polymer/Y3,2.76,home switch,H-Polymer,
+C037,CS-3M,D1-06.4,motor H-Polymer/Y3b Y linear motor1,3,motor and encoder,H-Polymer,
+C038,control cable 4 x 0.22 mm2,D1-06.4,home switch H-Polymer/Y3,2.39,home switch,H-Polymer,
+C039,CS-3MB,D1-07.1,motor H-Polymer/Z5 Z screw module,3,motor and encoder and brake,H-Polymer,
+C040,control cable 4 x 0.22 mm2,D1-07.1,home switch H-Polymer/Z5,2.75,home switch,H-Polymer,
+C041,CS-5MB,D1-07.2,motor H-Stock-saw/Y2a Lock screw-177,5,motor and encoder and brake,H-Stock-saw,
+C042,control cable 4 x 0.22 mm2,D1-07.2,home switch H-Stock-saw/Y2,3.68,home switch,H-Stock-saw,
+C043,CS-5MB,D1-07.3,motor H-Stock-saw/Y2b Lock screw-234,5,motor and encoder and brake,H-Stock-saw,
+C044,control cable 4 x 0.22 mm2,D1-07.3,home switch H-Stock-saw/Y2,3.62,home switch,H-Stock-saw,
+C045,CS-5M,D1-07.4,motor H-Stock-saw/Y3 Linear motor guide,5,motor and encoder,H-Stock-saw,
+C046,control cable 4 x 0.22 mm2,D1-07.4,home switch H-Stock-saw/Y3,3.65,home switch,H-Stock-saw,
+C047,CS-5MB,D1-08.1,motor H-Stock-saw/Z5 Z screw column,5,motor and encoder and brake,H-Stock-saw,
+C048,control cable 4 x 0.22 mm2,D1-08.1,home switch H-Stock-saw/Z5,3.19,home switch,H-Stock-saw,
+C049,CS-5MB,D1-08.2,motor L-Issue-rack/X1a X motor guide-185,5,motor and encoder and brake,L-Issue-rack,
+C050,control cable 4 x 0.22 mm2,D1-08.2,home switch L-Issue-rack/X1,3.25,home switch,L-Issue-rack,
+C051,CS-5MB,D1-08.3,motor L-Issue-rack/X1b X motor guide-105,5,motor and encoder and brake,L-Issue-rack,
+C052,control cable 4 x 0.22 mm2,D1-08.3,home switch L-Issue-rack/X1,3.15,home switch,L-Issue-rack,
+C053,CS-5M,D1-08.4,motor L-Issue-rack/Y2a Y linear motor guide-350,5,motor and encoder,L-Issue-rack,
+C054,control cable 4 x 0.22 mm2,D1-08.4,home switch L-Issue-rack/Y2,3.11,home switch,L-Issue-rack,
+C055,CS-3M,D1-09.1,motor L-Issue-rack/Y2b Y linear motor guide310,3,motor and encoder,L-Issue-rack,
+C056,control cable 4 x 0.22 mm2,D1-09.1,home switch L-Issue-rack/Y2,2.36,home switch,L-Issue-rack,
+C057,CS-5MB,D1-09.2,motor L-Issue-rack/Z3 braked Z track,5,motor and encoder and brake,L-Issue-rack,
+C058,control cable 4 x 0.22 mm2,D1-09.2,home switch L-Issue-rack/Z3,3.04,home switch,L-Issue-rack,
+C059,CS-10M,D1-10.2,motor N04/X1 cross guide,10,motor and encoder,N04,"made here, finding F166"
+C060,control cable 4 x 0.22 mm2,D1-10.2,home switch N04/X1,5.1,home switch,N04,
+C061,CS-5MB,D1-10.3,motor N04/Y3 encoded belt brake,5,motor and encoder and brake,N04,
+C062,control cable 4 x 0.22 mm2,D1-10.3,home switch N04/Y3,4.98,home switch,N04,
+C063,CS-5MB,D1-10.4,motor N04/Z7 probe slide,5,motor and encoder and brake,N04,
+C064,control cable 4 x 0.22 mm2,D1-10.4,home switch N04/Z7,4.94,home switch,N04,
+C065,CS-5M,D1-11.3,motor N07/F12a -1strip indexer,5,motor and encoder,N07,
+C066,control cable 4 x 0.22 mm2,D1-11.3,home switch N07/F12,4.04,home switch,N07,
+C067,CS-5M,D1-11.4,motor N07/F12b 1strip indexer,5,motor and encoder,N07,
+C068,control cable 4 x 0.22 mm2,D1-11.4,home switch N07/F12,4.33,home switch,N07,
+C069,CS-5M,D1-12.1,motor N07/F13 drive base,5,motor and encoder,N07,
+C070,control cable 4 x 0.22 mm2,D1-12.1,home switch N07/F13,3.64,home switch,N07,
+C071,CS-5M,D1-12.2,motor N07/R11 payoff cartridge,5,motor and encoder,N07,
+C072,control cable 4 x 0.22 mm2,D1-12.2,home switch N07/R11,3.62,home switch,N07,
+C073,CS-5M,D1-12.3,motor N07/Y2 Y servo rail,5,motor and encoder,N07,
+C074,control cable 4 x 0.22 mm2,D1-12.3,home switch N07/Y2,4.43,home switch,N07,
+C075,CS-5M,D1-12.4,motor N07/Z5 -1servo,5,motor and encoder,N07,
+C076,control cable 4 x 0.22 mm2,D1-12.4,home switch N07/Z5,4.2,home switch,N07,
+C077,CS-5M,D1-13.1,motor N07/Z6 1servo,5,motor and encoder,N07,
+C078,control cable 4 x 0.22 mm2,D1-13.1,home switch N07/Z6,4.49,home switch,N07,
+C079,CS-5MB,D1-13.2,motor N07/Z8 shear drive,5,motor and encoder and brake,N07,
+C080,control cable 4 x 0.22 mm2,D1-13.2,home switch N07/Z8,3.73,home switch,N07,
+C081,CS-10M,D1-13.3,motor N08/R5 theta drive,10,motor and encoder,N08,"made here, finding F166"
+C082,control cable 4 x 0.22 mm2,D1-13.3,home switch N08/R5,6.13,home switch,N08,
+C083,CS-10M,D1-13.4,motor N08/X1 X linear motor,10,motor and encoder,N08,"made here, finding F166"
+C084,control cable 4 x 0.22 mm2,D1-13.4,home switch N08/X1,5.67,home switch,N08,
+C085,CS-10M,D1-14.1,motor N08/Y2 draw servo,10,motor and encoder,N08,"made here, finding F166"
+C086,control cable 4 x 0.22 mm2,D1-14.1,home switch N08/Y2,5.97,home switch,N08,
+C087,CS-10M,D1-14.2,motor N08/Y3a Y linear motor-1,10,motor and encoder,N08,"made here, finding F166"
+C088,control cable 4 x 0.22 mm2,D1-14.2,home switch N08/Y3,6.07,home switch,N08,
+C089,CS-10M,D1-14.3,motor N08/Y3b Y linear motor1,10,motor and encoder,N08,"made here, finding F166"
+C090,control cable 4 x 0.22 mm2,D1-14.3,home switch N08/Y3,5.21,home switch,N08,
+C091,CS-5MB,D1-14.4,motor N09/Y1a Linear motor trackL,5,motor and encoder and brake,N09,
+C092,control cable 4 x 0.22 mm2,D1-14.4,home switch N09/Y1,3.47,home switch,N09,
+C093,CS-5MB,D1-15.1,motor N09/Y1b Linear motor trackR,5,motor and encoder and brake,N09,
+C094,control cable 4 x 0.22 mm2,D1-15.1,home switch N09/Y1,3.24,home switch,N09,
+C095,CS-5MB,D1-15.2,motor N09/Z2 Gate servo,5,motor and encoder and brake,N09,
+C096,control cable 4 x 0.22 mm2,D1-15.2,home switch N09/Z2,3.84,home switch,N09,
+C097,CS-5MB,D1-15.3,motor N09/Z3a Servo wedge liftL,5,motor and encoder and brake,N09,
+C098,control cable 4 x 0.22 mm2,D1-15.3,home switch N09/Z3,3.41,home switch,N09,
+C099,CS-5MB,D1-15.4,motor N09/Z3b Servo wedge liftR,5,motor and encoder and brake,N09,
+C100,control cable 4 x 0.22 mm2,D1-15.4,home switch N09/Z3,3.18,home switch,N09,
+C101,CS-10MB,D1-16.1,motor N16/X1a X drive L,10,motor and encoder and brake,N16,"made here, finding F166"
+C102,control cable 4 x 0.22 mm2,D1-16.1,home switch N16/X1,5.84,home switch,N16,
+C103,CS-10MB,D1-16.2,motor N16/X1b X drive R,10,motor and encoder and brake,N16,"made here, finding F166"
+C104,control cable 4 x 0.22 mm2,D1-16.2,home switch N16/X1,5.4,home switch,N16,
+C105,CS-10M,D1-16.3,motor N16/X2 Wipe drive,10,motor and encoder,N16,"made here, finding F166"
+C106,control cable 4 x 0.22 mm2,D1-16.3,home switch N16/X2,6.32,home switch,N16,
+C107,CS-10M,D1-16.4,motor N16/Y4 Print rail,10,motor and encoder,N16,"made here, finding F166"
+C108,control cable 4 x 0.22 mm2,D1-16.4,home switch N16/Y4,6.19,home switch,N16,
+C109,CS-10MB,D1-17.1,motor N16/Z6a Lift stage L,10,motor and encoder and brake,N16,"made here, finding F166"
+C110,control cable 4 x 0.22 mm2,D1-17.1,home switch N16/Z6,6.09,home switch,N16,
+C111,CS-10MB,D1-17.2,motor N16/Z6b Lift stage R,10,motor and encoder and brake,N16,"made here, finding F166"
+C112,control cable 4 x 0.22 mm2,D1-17.2,home switch N16/Z6,5.77,home switch,N16,
+C113,CS-10M,D1-17.3,motor N18/F63 Powered track1-1,10,motor and encoder,N18,"made here, finding F166"
+C114,control cable 4 x 0.22 mm2,D1-17.3,home switch N18/F6,5.28,home switch,N18,
+C115,CS-5M,D1-17.4,motor N18/F64 Powered track11,5,motor and encoder,N18,
+C116,control cable 4 x 0.22 mm2,D1-17.4,home switch N18/F6,4.83,home switch,N18,
+C117,CS-10M,D1-18.1,motor N18/F65 Powered track2-1,10,motor and encoder,N18,"made here, finding F166"
+C118,control cable 4 x 0.22 mm2,D1-18.1,home switch N18/F6,5.78,home switch,N18,
+C119,CS-10M,D1-18.2,motor N18/F66 Powered track21,10,motor and encoder,N18,"made here, finding F166"
+C120,control cable 4 x 0.22 mm2,D1-18.2,home switch N18/F6,5.33,home switch,N18,
+C121,CS-5M,D1-18.3,motor N18/F6a Powered track0-1,5,motor and encoder,N18,
+C122,control cable 4 x 0.22 mm2,D1-18.3,home switch N18/F6,4.81,home switch,N18,
+C123,CS-5M,D1-18.4,motor N18/F6b Powered track01,5,motor and encoder,N18,
+C124,control cable 4 x 0.22 mm2,D1-18.4,home switch N18/F6,4.36,home switch,N18,
+C125,CS-10M,D1-19.1,motor N18/F73 Pickup belt-1,10,motor and encoder,N18,"made here, finding F166"
+C126,control cable 4 x 0.22 mm2,D1-19.1,home switch N18/F7,5.44,home switch,N18,
+C127,CS-5M,D1-19.2,motor N18/F74 Pickup belt1,5,motor and encoder,N18,
+C128,control cable 4 x 0.22 mm2,D1-19.2,home switch N18/F7,4.99,home switch,N18,
+C129,CS-10M,D1-19.3,motor N18/F7a Receiver belt-1,10,motor and encoder,N18,"made here, finding F166"
+C130,control cable 4 x 0.22 mm2,D1-19.3,home switch N18/F7,6.71,home switch,N18,
+C131,CS-10M,D1-19.4,motor N18/F7b Receiver belt1,10,motor and encoder,N18,"made here, finding F166"
+C132,control cable 4 x 0.22 mm2,D1-19.4,home switch N18/F7,6.26,home switch,N18,
+C133,CS-10MB,D1-20.1,motor N18/X1 Motor guide-1,10,motor and encoder and brake,N18,"made here, finding F166"
+C134,control cable 4 x 0.22 mm2,D1-20.1,home switch N18/X1,6.27,home switch,N18,
+C135,CS-5MB,D1-20.2,motor N18/Z2 Lift drive inner,5,motor and encoder and brake,N18,
+C136,control cable 4 x 0.22 mm2,D1-20.2,home switch N18/Z2,4.62,home switch,N18,
+C137,CS-10MB,D1-20.3,motor N18/Z3 Lift drive outer,10,motor and encoder and brake,N18,"made here, finding F166"
+C138,control cable 4 x 0.22 mm2,D1-20.3,home switch N18/Z3,5.31,home switch,N18,
+C139,CS-10MB,D1-20.4,motor N18/Z4a Cross wedge-1,10,motor and encoder and brake,N18,"made here, finding F166"
+C140,control cable 4 x 0.22 mm2,D1-20.4,home switch N18/Z4,6.63,home switch,N18,
+C141,CS-10MB,D1-21.1,motor N18/Z4b Cross wedge1,10,motor and encoder and brake,N18,"made here, finding F166"
+C142,control cable 4 x 0.22 mm2,D1-21.1,home switch N18/Z4,6.18,home switch,N18,
+C143,CS-10MB,D1-21.2,motor N18/Z5a Origin wedge-1,10,motor and encoder and brake,N18,"made here, finding F166"
+C144,control cable 4 x 0.22 mm2,D1-21.2,home switch N18/Z5,5.37,home switch,N18,
+C145,CS-5MB,D1-21.3,motor N18/Z5b Origin wedge1,5,motor and encoder and brake,N18,
+C146,control cable 4 x 0.22 mm2,D1-21.3,home switch N18/Z5,4.92,home switch,N18,
+C147,CS-5M,D1-21.4,motor N19/R5 cam brake servo,5,motor and encoder,N19,
+C148,control cable 4 x 0.22 mm2,D1-21.4,home switch N19/R5,4.95,home switch,N19,
+C149,CS-5M,D1-22.1,motor N19/R6 outer brake servo,5,motor and encoder,N19,
+C150,control cable 4 x 0.22 mm2,D1-22.1,home switch N19/R6,4.84,home switch,N19,
+C151,CS-10M,D1-22.2,motor N19/R7 inner brake servo,10,motor and encoder,N19,"made here, finding F166"
+C152,control cable 4 x 0.22 mm2,D1-22.2,home switch N19/R7,5.06,home switch,N19,
+C153,CS-10MB,D1-22.3,motor N19/Y2a Servo rail-355,10,motor and encoder and brake,N19,"made here, finding F166"
+C154,control cable 4 x 0.22 mm2,D1-22.3,home switch N19/Y2,5.33,home switch,N19,
+C155,CS-5MB,D1-22.4,motor N19/Y2b Servo rail315,5,motor and encoder and brake,N19,
+C156,control cable 4 x 0.22 mm2,D1-22.4,home switch N19/Y2,4.56,home switch,N19,
+C157,CS-10MB,D1-23.1,motor N19/Z3 Cascade 1 0,10,motor and encoder and brake,N19,"made here, finding F166"
+C158,control cable 4 x 0.22 mm2,D1-23.1,home switch N19/Z3,5.22,home switch,N19,
+C159,CS-5MB,D1-23.2,motor N19/Z4 Cascade 0 0,5,motor and encoder and brake,N19,
+C160,control cable 4 x 0.22 mm2,D1-23.2,home switch N19/Z4,4.8,home switch,N19,
+C161,A6-5M,D1-26,motor H-Stock-saw/R6 Head,5,motor and encoder,H-Stock-saw,
+C162,A6-10M,D1-27,motor N16/Y3 Y linear motor R,10,motor and encoder,N16,
+C163,CS-10MB,D2-01.1,motor A-Datum-press/Y2 Linear motor,10,motor and encoder and brake,A-Datum-press,"made here, finding F166"
+C164,control cable 4 x 0.22 mm2,D2-01.1,home switch A-Datum-press/Y2,5.82,home switch,A-Datum-press,
+C165,CS-10MB,D2-01.2,motor A-Datum-press/Z3 Brake servo press,10,motor and encoder and brake,A-Datum-press,"made here, finding F166"
+C166,control cable 4 x 0.22 mm2,D2-01.2,home switch A-Datum-press/Z3,5.97,home switch,A-Datum-press,
+C167,CS-5MB,D2-01.3,motor A-Lead-comb/Y1a -1 Y drive,5,motor and encoder and brake,A-Lead-comb,
+C168,control cable 4 x 0.22 mm2,D2-01.3,home switch A-Lead-comb/Y1,3.68,home switch,A-Lead-comb,
+C169,CS-5MB,D2-01.4,motor A-Lead-comb/Y1b 1 Y drive,5,motor and encoder and brake,A-Lead-comb,
+C170,control cable 4 x 0.22 mm2,D2-01.4,home switch A-Lead-comb/Y1,3.97,home switch,A-Lead-comb,
+C171,CS-5MB,D2-02.1,motor A-Lead-comb/Z3 braked Z servo,5,motor and encoder and brake,A-Lead-comb,
+C172,control cable 4 x 0.22 mm2,D2-02.1,home switch A-Lead-comb/Z3,3.56,home switch,A-Lead-comb,
+C173,CS-5M,D2-03.1,motor A-Service-holder/R7a nutrunner-1,5,motor and encoder,A-Service-holder,
+C174,control cable 4 x 0.44 mm2,D2-03.1,home sensor A-Service-holder/R7,4.28,home switch,A-Service-holder,
+C175,CS-5M,D2-03.2,motor A-Service-holder/R7b nutrunner1,5,motor and encoder,A-Service-holder,
+C176,control cable 4 x 0.44 mm2,D2-03.2,home sensor A-Service-holder/R7,4.31,home switch,A-Service-holder,
+C177,CS-5MB,D2-03.3,motor A-Service-holder/Y2 braked Y feed,5,motor and encoder and brake,A-Service-holder,
+C178,control cable 4 x 0.22 mm2,D2-03.3,home switch A-Service-holder/Y2,4.01,home switch,A-Service-holder,
+C179,CS-5MB,D2-03.4,motor A-Service-holder/Z5 Z electric slide,5,motor and encoder and brake,A-Service-holder,
+C180,control cable 4 x 0.22 mm2,D2-03.4,home switch A-Service-holder/Z5,4.21,home switch,A-Service-holder,
+C181,CS-5M,D2-07.4,motor E-Drive/R2 M017 servo,5,motor and encoder,E-Drive,
+C182,control cable 4 x 0.44 mm2,D2-07.4,home sensor E-Drive/R2,4.23,home switch,E-Drive,
+C183,CS-5M,D2-08.1,motor E-Drive/Y1 Brake screw stage,5,motor and encoder,E-Drive,
+C184,control cable 4 x 0.22 mm2,D2-08.1,home switch E-Drive/Y1,3.95,home switch,E-Drive,
+C185,CS-5MB,D2-08.2,motor E-Harness/Y1a -1telescopic servo,5,motor and encoder and brake,E-Harness,
+C186,control cable 4 x 0.22 mm2,D2-08.2,home switch E-Harness/Y1,4.99,home switch,E-Harness,
+C187,CS-5MB,D2-08.3,motor E-Harness/Y1b 1telescopic servo,5,motor and encoder and brake,E-Harness,
+C188,control cable 4 x 0.22 mm2,D2-08.3,home switch E-Harness/Y1,4.76,home switch,E-Harness,
+C189,CS-5MB,D2-08.4,motor E-Harness/Z3 mast,5,motor and encoder and brake,E-Harness,
+C190,control cable 4 x 0.22 mm2,D2-08.4,home switch E-Harness/Z3,4.55,home switch,E-Harness,
+C191,CS-3M,D2-14.2,motor H-Form-press/R4 Brake servo,3,motor and encoder,H-Form-press,
+C192,control cable 4 x 0.22 mm2,D2-14.2,home switch H-Form-press/R4,2.89,home switch,H-Form-press,
+C193,CS-5M,D2-14.3,motor H-Form-press/Y1 Servo track,5,motor and encoder,H-Form-press,
+C194,control cable 4 x 0.22 mm2,D2-14.3,home switch H-Form-press/Y1,3.04,home switch,H-Form-press,
+C195,CS-3MB,D2-14.4,motor H-Form-press/Z2 Brake cylinder,3,motor and encoder and brake,H-Form-press,
+C196,control cable 4 x 0.22 mm2,D2-14.4,home switch H-Form-press/Z2,2.98,home switch,H-Form-press,
+C197,CS-5M,D2-15.3,motor L-Dispatch-station/Y1 Belt servo axis,5,motor and encoder,L-Dispatch-station,
+C198,control cable 4 x 0.22 mm2,D2-15.3,home switch L-Dispatch-station/Y1,4.55,home switch,L-Dispatch-station,
+C199,CS-10M,D2-15.4,motor L-Lot-gate/Y1 Servo linear guide,10,motor and encoder,L-Lot-gate,"made here, finding F166"
+C200,control cable 4 x 0.22 mm2,D2-15.4,home switch L-Lot-gate/Y1,7.15,home switch,L-Lot-gate,
+C201,CS-10M,D2-16.1,motor N01/F4a transfer belt-1,10,motor and encoder,N01,"made here, finding F166"
+C202,control cable 4 x 0.22 mm2,D2-16.1,home switch N01/F4,8.86,home switch,N01,
+C203,CS-10M,D2-16.2,motor N01/F4b transfer belt1,10,motor and encoder,N01,"made here, finding F166"
+C204,control cable 4 x 0.22 mm2,D2-16.2,home switch N01/F4,8.7,home switch,N01,
+C205,CS-10MB,D2-16.3,motor N01/X1 travel servo,10,motor and encoder and brake,N01,"made here, finding F166"
+C206,control cable 4 x 0.22 mm2,D2-16.3,home switch N01/X1,7.01,home switch,N01,
+C207,CS-10MB,D2-16.4,motor N01/X2 jaw drive-1,10,motor and encoder and brake,N01,"made here, finding F166"
+C208,control cable 4 x 0.22 mm2,D2-16.4,home switch N01/X2,8.85,home switch,N01,
+C209,CS-10MB,D2-17.1,motor N01/X3 jaw drive1,10,motor and encoder and brake,N01,"made here, finding F166"
+C210,control cable 4 x 0.22 mm2,D2-17.1,home switch N01/X3,8.43,home switch,N01,
+C211,CS-10MB,D2-17.2,motor N01/Y5a linear motor-1,10,motor and encoder and brake,N01,"made here, finding F166"
+C212,control cable 4 x 0.22 mm2,D2-17.2,home switch N01/Y5,8.76,home switch,N01,
+C213,CS-10MB,D2-17.3,motor N01/Y5b linear motor1,10,motor and encoder and brake,N01,"made here, finding F166"
+C214,control cable 4 x 0.22 mm2,D2-17.3,home switch N01/Y5,8.6,home switch,N01,
+C215,CS-5M,D2-17.4,motor N03/Y1a beltGuide-1,5,motor and encoder,N03,
+C216,control cable 4 x 0.22 mm2,D2-17.4,home switch N03/Y1,3.34,home switch,N03,
+C217,CS-3M,D2-18.1,motor N03/Y1b beltGuide1,3,motor and encoder,N03,
+C218,control cable 4 x 0.22 mm2,D2-18.1,home switch N03/Y1,2.92,home switch,N03,
+C219,CS-5MB,D2-18.2,motor N03/Z2 brakedZ,5,motor and encoder and brake,N03,
+C220,control cable 4 x 0.22 mm2,D2-18.2,home switch N03/Z2,3.29,home switch,N03,
+C221,CS-5M,D2-20.2,motor N10/Y3a servo rail-1,5,motor and encoder,N10,
+C222,control cable 4 x 0.22 mm2,D2-20.2,home switch N10/Y3,4.17,home switch,N10,
+C223,CS-5M,D2-20.3,motor N10/Y3b servo rail1,5,motor and encoder,N10,
+C224,control cable 4 x 0.22 mm2,D2-20.3,home switch N10/Y3,4.39,home switch,N10,
+C225,CS-5M,D2-20.4,motor N10/Y4 servo rail0,5,motor and encoder,N10,
+C226,control cable 4 x 0.22 mm2,D2-20.4,home switch N10/Y4,4.33,home switch,N10,
+C227,CS-5MB,D2-21.1,motor N10/Z5 nest lift,5,motor and encoder and brake,N10,
+C228,control cable 4 x 0.22 mm2,D2-21.1,home switch N10/Z5,4.45,home switch,N10,
+C229,CS-5MB,D2-21.2,motor N10/Z6a guided lift-1,5,motor and encoder and brake,N10,
+C230,control cable 4 x 0.22 mm2,D2-21.2,home switch N10/Z6,4.31,home switch,N10,
+C231,CS-5MB,D2-21.3,motor N10/Z6b guided lift1,5,motor and encoder and brake,N10,
+C232,control cable 4 x 0.22 mm2,D2-21.3,home switch N10/Z6,4.53,home switch,N10,
+C233,CS-10M,D2-21.4,motor N11/R4 torque spindle,10,motor and encoder,N11,"made here, finding F166"
+C234,control cable 4 x 0.44 mm2,D2-21.4,home sensor N11/R4,6.95,home switch,N11,
+C235,CS-10M,D2-22.1,motor N11/X1 X servo rail,10,motor and encoder,N11,"made here, finding F166"
+C236,control cable 4 x 0.22 mm2,D2-22.1,home switch N11/X1,6.89,home switch,N11,
+C237,CS-10M,D2-22.2,motor N11/Y2a powered conveyor-1,10,motor and encoder,N11,"made here, finding F166"
+C238,control cable 4 x 0.22 mm2,D2-22.2,home switch N11/Y2,6.39,home switch,N11,
+C239,CS-10M,D2-22.3,motor N11/Y2b powered conveyor1,10,motor and encoder,N11,"made here, finding F166"
+C240,control cable 4 x 0.22 mm2,D2-22.3,home switch N11/Y2,6.64,home switch,N11,
+C241,CS-10MB,D2-22.4,motor N11/Z3 Z servo guide,10,motor and encoder and brake,N11,"made here, finding F166"
+C242,control cable 4 x 0.22 mm2,D2-22.4,home switch N11/Z3,6.97,home switch,N11,
+C243,CS-10MB,D2-23.1,motor N14/X1 X motor,10,motor and encoder and brake,N14,"made here, finding F166"
+C244,control cable 4 x 0.22 mm2,D2-23.1,home switch N14/X1,6.54,home switch,N14,
+C245,CS-10MB,D2-23.2,motor N14/Y2a -408 linear motor,10,motor and encoder and brake,N14,"made here, finding F166"
+C246,control cable 4 x 0.22 mm2,D2-23.2,home switch N14/Y2,6.87,home switch,N14,
+C247,CS-10MB,D2-23.3,motor N14/Y2b 408 linear motor,10,motor and encoder and brake,N14,"made here, finding F166"
+C248,control cable 4 x 0.22 mm2,D2-23.3,home switch N14/Y2,5.93,home switch,N14,
+C249,CS-10MB,D2-23.4,motor N14/Z3 brake drive,10,motor and encoder and brake,N14,"made here, finding F166"
+C250,control cable 4 x 0.22 mm2,D2-23.4,home switch N14/Z3,6.39,home switch,N14,
+C251,CS-5M,D2-24.4,motor N17/F5a Powered belt -86,5,motor and encoder,N17,
+C252,control cable 4 x 0.22 mm2,D2-24.4,home switch N17/F5,4.37,home switch,N17,
+C253,CS-5M,D2-25.1,motor N17/F5b Powered belt 30,5,motor and encoder,N17,
+C254,control cable 4 x 0.22 mm2,D2-25.1,home switch N17/F5,4.24,home switch,N17,
+C255,CS-5MB,D2-25.2,motor N17/X1 Roof servo guide,5,motor and encoder and brake,N17,
+C256,control cable 4 x 0.22 mm2,D2-25.2,home switch N17/X1,4.1,home switch,N17,
+C257,CS-5MB,D2-26.2,motor S-Reference-witness/X1 Linear motor track,5,motor and encoder and brake,S-Reference-witness,
+C258,control cable 4 x 0.22 mm2,D2-26.2,home switch S-Reference-witness/X1,4.16,home switch,S-Reference-witness,
+C259,CS-5MB,D2-27.2,motor S-Utility-witness/Y1 Encoder belt axis,5,motor and encoder and brake,S-Utility-witness,
+C260,control cable 4 x 0.22 mm2,D2-27.2,home switch S-Utility-witness/Y1,3.28,home switch,S-Utility-witness,
+C261,A6-10MB,D2-29,motor N01/Z6 braked servo,10,motor and encoder and brake,N01,
+C262,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail A-Datum-press,6.4,electronics and loads that a stop switches off,A-Datum-press,
+C263,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail A-Lead-comb,5.1,electronics and loads that a stop switches off,A-Lead-comb,
+C264,power cable 4 x 0.75 mm2,P-L3 and P-S3,rail A-Service-holder,3.3,electronics and loads that a stop switches off,A-Service-holder,
+C265,power cable 4 x 0.75 mm2,P-L1 and P-S3,rail C-Board-production,7.8,electronics and loads that a stop switches off,C-Board-production,
+C266,power cable 4 x 0.75 mm2,P-L1 and P-S3,rail C-Passive-scanner,7.1,electronics and loads that a stop switches off,C-Passive-scanner,
+C267,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail E-Drive,5.5,electronics and loads that a stop switches off,E-Drive,
+C268,power cable 4 x 0.75 mm2,P-L3 and P-S2,rail E-Harness,6.9,electronics and loads that a stop switches off,E-Harness,
+C269,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail H-Assembly-jig,5.3,electronics and loads that a stop switches off,H-Assembly-jig,
+C270,power cable 4 x 0.75 mm2,P-L1 and P-S4,rail H-Finger-jig,4.7,electronics and loads that a stop switches off,H-Finger-jig,
+C271,power cable 4 x 0.75 mm2,P-L3 and P-S1,rail H-Form-press,3.9,electronics and loads that a stop switches off,H-Form-press,
+C272,power cable 4 x 1 mm2,P-L2 and P-S2,rail H-Polymer,5.8,electronics and loads that a stop switches off,H-Polymer,
+C273,power cable 2 x 2.5 mm2,P-H1,rail H-Polymer,5.8,heater,H-Polymer,
+C274,power cable 4 x 0.75 mm2,P-L3 and P-S3,rail H-Stock-saw,6.9,electronics and loads that a stop switches off,H-Stock-saw,
+C275,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail L-Dispatch-station,3.4,electronics and loads that a stop switches off,L-Dispatch-station,
+C276,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail L-Issue-rack,5.4,electronics and loads that a stop switches off,L-Issue-rack,
+C277,power cable 4 x 0.75 mm2,P-L3 and P-S1,rail L-Lot-gate,6.2,electronics and loads that a stop switches off,L-Lot-gate,
+C278,power cable 4 x 0.75 mm2,P-L2 and P-S3,rail N01,5.8,electronics and loads that a stop switches off,N01,
+C279,power cable 2 x 0.75 mm2,P-L2,rail N02-A,7.4,electronics,N02-A,
+C280,power cable 2 x 2.5 mm2,P-S1,rail N02-A,7.4,loads that a stop switches off,N02-A,
+C281,power cable 2 x 0.75 mm2,P-L2,rail N02-B,7.6,electronics,N02-B,
+C282,power cable 2 x 2.5 mm2,P-S2,rail N02-B,7.6,loads that a stop switches off,N02-B,
+C283,power cable 2 x 0.75 mm2,P-L1,rail N02-C,7.9,electronics,N02-C,
+C284,power cable 2 x 2.5 mm2,P-S3,rail N02-C,7.9,loads that a stop switches off,N02-C,
+C285,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail N03,4.5,electronics and loads that a stop switches off,N03,
+C286,power cable 4 x 0.75 mm2,P-L3 and P-S1,rail N04,8.2,electronics and loads that a stop switches off,N04,
+C287,power cable 4 x 0.75 mm2,P-L3 and P-S4,rail N07,6.1,electronics and loads that a stop switches off,N07,
+C288,power cable 4 x 0.75 mm2,P-L1 and P-S3,rail N08,9.4,electronics and loads that a stop switches off,N08,
+C289,power cable 4 x 0.75 mm2,P-L1 and P-S3,rail N09,7.2,electronics and loads that a stop switches off,N09,
+C290,power cable 2 x 2.5 mm2,P-H1,rail N09,7.2,heater,N09,
+C291,power cable 4 x 0.75 mm2,P-L2 and P-S1,rail N10,2.6,electronics and loads that a stop switches off,N10,
+C292,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail N11,6.3,electronics and loads that a stop switches off,N11,
+C293,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail N12,5.1,electronics and loads that a stop switches off,N12,
+C294,power cable 4 x 0.75 mm2,P-L2 and P-S4,rail N13,7,electronics and loads that a stop switches off,N13,
+C295,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail N14,4.4,electronics and loads that a stop switches off,N14,
+C296,power cable 4 x 0.75 mm2,P-L3 and P-S1,rail N16,9.5,electronics and loads that a stop switches off,N16,
+C297,power cable 4 x 0.75 mm2,P-L2 and P-S4,rail N17,3,electronics and loads that a stop switches off,N17,
+C298,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail N18,8.6,electronics and loads that a stop switches off,N18,
+C299,power cable 4 x 0.75 mm2,P-L3 and P-S2,rail N19,8.3,electronics and loads that a stop switches off,N19,
+C300,power cable 4 x 0.75 mm2,P-L2 and P-S2,rail S-Reference-witness,3.5,electronics and loads that a stop switches off,S-Reference-witness,
+C301,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail S-Utility-witness,4.9,electronics and loads that a stop switches off,S-Utility-witness,
+C302,power cable 2 x 1 mm2,P-S1,relay board 1 in D1,5,14 brakes,cabinets,
+C303,power cable 2 x 1 mm2,P-S2,relay board 2 in D1,5,"11 brakes, and 5 brakes and 28 home switches of our own drives",cabinets,
+C304,power cable 2 x 0.75 mm2,P-S3,relay board 3 in D1,5,9 brakes,cabinets,
+C305,power cable 2 x 1 mm2,P-S3,relay board 1 in D2,5,7 brakes,cabinets,
+C306,power cable 2 x 1 mm2,P-S4,relay board 2 in D2,5,"4 brakes, and 8 brakes and 19 home switches of our own drives",cabinets,
+C307,power cable 2 x 1 mm2,P-S1,relay board 3 in D2,5,9 brakes,cabinets,
+C308,power cable 2 x 0.75 mm2,P-L3,own drives in D1,5,electronics of 8 step drives D4,cabinets,
+C309,power cable 2 x 0.75 mm2,P-L3,own drives in D2,5,electronics of 9 step drives D4,cabinets,
+C310,mains cable 3 x 1.5 mm2,power FB:D1-F1,D1 XM,5,230 V for D1-F1,cabinets,
+C311,mains cable 3 x 1.5 mm2,power FB:D1-F2,D1 XM,5,230 V for D1-F2,cabinets,
+C312,mains cable 3 x 1.5 mm2,power FB:D1-F3,D1 XM,5,230 V for D1-F3,cabinets,
+C313,mains cable 3 x 1.5 mm2,power FB:D1-F4,D1 XM,5,230 V for D1-F4,cabinets,
+C314,mains cable 3 x 1.5 mm2,power FB:D2-F1,D2 XM,5,230 V for D2-F1,cabinets,
+C315,mains cable 3 x 1.5 mm2,power FB:D2-F3,D2 XM,5,230 V for D2-F3,cabinets,
+C316,mains cable 3 x 1.5 mm2,power FB:D2-F4,D2 XM,5,230 V for D2-F4,cabinets,
+C317,mains cable 3 x 1.5 mm2,power FB:D1-S1,D1 XM,5,230 V for D1-S1,cabinets,
+C318,mains cable 3 x 1.5 mm2,power FB:D2-S1,D2 XM,5,230 V for D2-S1,cabinets,
+C319,mains cable 3 x 1.5 mm2,power FB:P-C1,rail N09,7.2,"230 V for the controller of the oven, live with the stop pressed",N09,
+C320,mains cable 3 x 1.5 mm2,power FB:P-O1,rail N09,7.2,230 V for the oven fan,N09,
+C321,shielded signal cable 6 x 0.25 mm2,power cabinet,B1,8,safety circuit WB1,doors and buttons,"length assumed, as in supply.py"
+C322,shielded signal cable 6 x 0.25 mm2,power cabinet,B2,8,safety circuit WB2,doors and buttons,"length assumed, as in supply.py"
+C323,shielded signal cable 6 x 0.25 mm2,power cabinet,B3,8,safety circuit WB3,doors and buttons,"length assumed, as in supply.py"
+C324,control cable 4 x 0.22 mm2,power cabinet,F1,8,safety circuit WF1,doors and buttons,"length assumed, as in supply.py"
+C325,control cable 4 x 0.22 mm2,power cabinet,F2,8,safety circuit WF2,doors and buttons,"length assumed, as in supply.py"
+C326,control cable 4 x 0.22 mm2,power cabinet,F3,8,safety circuit WF3,doors and buttons,"length assumed, as in supply.py"
+C327,control cable 4 x 0.22 mm2,power cabinet,F4,8,safety circuit WF4,doors and buttons,"length assumed, as in supply.py"
+C328,control cable 4 x 0.22 mm2,power cabinet,H1,8,safety circuit WH1,doors and buttons,"length assumed, as in supply.py"
+C329,control cable 4 x 0.22 mm2,power cabinet,H2,8,safety circuit WH2,doors and buttons,"length assumed, as in supply.py"
+C330,control cable 4 x 0.22 mm2,power cabinet,H3,8,safety circuit WH3,doors and buttons,"length assumed, as in supply.py"
+C331,control cable 4 x 0.22 mm2,power cabinet,OA1,8,safety circuit WOA1,doors and buttons,"length assumed, as in supply.py"
+C332,control cable 4 x 0.22 mm2,power cabinet,OA2,8,safety circuit WOA2,doors and buttons,"length assumed, as in supply.py"
+C333,control cable 4 x 0.22 mm2,power cabinet,OA3,8,safety circuit WOA3,doors and buttons,"length assumed, as in supply.py"
+C334,control cable 4 x 0.22 mm2,power cabinet,OI1,8,safety circuit WOI1,doors and buttons,"length assumed, as in supply.py"
+C335,control cable 4 x 0.22 mm2,power cabinet,OI2,8,safety circuit WOI2,doors and buttons,"length assumed, as in supply.py"
+C336,control cable 4 x 0.22 mm2,power cabinet,OI3,8,safety circuit WOI3,doors and buttons,"length assumed, as in supply.py"
+C337,control cable 4 x 0.22 mm2,power cabinet,R1,8,safety circuit WR1,doors and buttons,"length assumed, as in supply.py"
+C338,control cable 4 x 0.22 mm2,power cabinet,R2,8,safety circuit WR2,doors and buttons,"length assumed, as in supply.py"
+C339,control cable 4 x 0.22 mm2,power cabinet,R3,8,safety circuit WR3,doors and buttons,"length assumed, as in supply.py"
+C340,control cable 4 x 0.22 mm2,power cabinet,S1,8,safety circuit WS1,doors and buttons,"length assumed, as in supply.py"
+C341,control cable 4 x 0.22 mm2,power cabinet,S2,8,safety circuit WS2,doors and buttons,"length assumed, as in supply.py"
+C342,control cable 4 x 0.22 mm2,power cabinet,S3,8,safety circuit WS3,doors and buttons,"length assumed, as in supply.py"
+C343,control cable 4 x 0.22 mm2,power cabinet,S4,8,safety circuit WS4,doors and buttons,"length assumed, as in supply.py"
+C344,control cable 4 x 0.22 mm2,power cabinet,S5,8,safety circuit WS5,doors and buttons,"length assumed, as in supply.py"
+C345,control cable 4 x 0.22 mm2,power cabinet,S6,8,safety circuit WS6,doors and buttons,"length assumed, as in supply.py"
+C346,shielded signal cable 4 x 0.25 mm2,power cabinet,B1,8,safety circuit WY1,doors and buttons,"length assumed, as in supply.py"
+C347,shielded signal cable 4 x 0.25 mm2,power cabinet,B2,8,safety circuit WY2,doors and buttons,"length assumed, as in supply.py"
+C348,shielded signal cable 4 x 0.25 mm2,power cabinet,B3,8,safety circuit WY3,doors and buttons,"length assumed, as in supply.py"

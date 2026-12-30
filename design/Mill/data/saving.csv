@@ -1,5 +1,5 @@
 case,mills,cell,runs,days_p95,parts_day,machinist_h,helper_h,pay_usd,mill_days,cell_days
-"three used mills, as planned",3,0,60,28.3,20.1,494,1315,195225,16.5,0.0
-mill cell and two used mills,2,1,60,26.8,18.6,458,1361,189056,15.3,13.2
-mill cell and one used mill,1,1,60,38.6,30.6,746,1134,242679,28.7,14.7
-two used mills,2,0,60,35.7,27.7,678,1137,232578,24.7,0.0
+"three used mills, as planned",3,0,60,28.5,20.2,498,1331,197385,16.6,0.0
+mill cell and two used mills,2,1,60,27.7,19.6,484,1421,197603,16.4,13.1
+mill cell and one used mill,1,1,60,41.7,33.7,822,1096,256362,31.8,14.0
+two used mills,2,0,60,35.4,27.7,675,1136,233937,24.7,0.0

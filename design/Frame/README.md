@@ -1,6 +1,6 @@
 # The shared frame
 
-816 made parts, 4,301 kg, and 10 bought panels. 385 parts are light steel: tubes, and sheets with ribs (3,313 kg). The others are cut from bar or plate. 1919 screws, lowest safety factor 2.15. **Not released for manufacture or operation.**
+816 made parts, 4,303 kg, and 12 bought panels. 385 parts are light steel: tubes, and sheets with ribs (3,315 kg). The others are cut from bar or plate. 1913 screws, lowest safety factor 2.15. **Not released for manufacture or operation.**
 
 | To build it you need | File |
 |---|---|
@@ -12,7 +12,7 @@
 | Sheets of all other parts | [drawings.pdf](drawings.pdf) |
 | Steel to order for the light parts | [light_cuts.csv](light_cuts.csv) |
 | Why a light part is strong enough | [light.csv](light.csv), [light_joints.csv](light_joints.csv) |
-| Panels of the guard round the line | [guard.csv](guard.csv), [guard_buy.csv](guard_buy.csv) |
+| Panels of the guard round the line | [guard.csv](guard.csv), [guard_extra.csv](guard_extra.csv) with hoods, steps and cabinet stands, [guard_buy.csv](guard_buy.csv) |
 
 The first calculation used solid bars and plates. It stays in `data/frame_solid/`, because the way of assembly was checked with it. Do not build from that folder.
 

@@ -41,6 +41,10 @@ For the program MOSAIC Safety Designer (free from the maker). Its file can only 
 4. Smoke: the line stops like with "open". The doors stay closed until somebody opens them. Take the supply terminal of the smoke alarm out for a moment to reset it.
 5. Power cut: the battery unit keeps controller and locks alive. With an empty battery the lock is opened with the key release of the lock from outside. A person inside presses the escape release at the back of the lock and pushes the door open. It needs no key and also stops the line. Mount the lock so that its back can be reached from inside, and never cover it.
 
+## What stays live with the stop pressed
+
+The 24 V of the electronics, and 230 V at one place outside the cabinet: the controller of the oven on the rail N09, breaker P-C1. It goes on showing the temperature while a stop holds the heater off. Its terminals on the rail need a cover and the label "live with the stop pressed". The main switch and the breaker take this 230 V away.
+
 ## Cables
 
 Electrical/Safety/cables.csv says which cable goes where. The solenoid of each lock has a cable of its own (WY1 to WY3) with one core in use. Connect its screen and the other cores to earth in the power cabinet: if the cable is hurt, the fuse blows before the lock can open.

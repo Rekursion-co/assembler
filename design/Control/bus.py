@@ -107,12 +107,12 @@ class Bus:
 
         maps = registers.known() if maps is None else maps
         s.quick = set()
-        T = {}
+        T, A = {}, {}
         for m in cfg['machines']:
-            for f in (B / 'Machines' / m).glob('terminals*.csv'):
-                T.update(
-                    {(m, f.stem[-1] if '_' in f.stem else '', t['slot'], int(t['channel'])): t['use'] for t in rd(f)}
-                )
+            for f in sorted((B / 'Machines' / m).glob('terminals*.csv')):
+                for t in rd(f):
+                    k = m, f.stem[-1] if '_' in f.stem else '', t['slot'], int(t['channel'])
+                    T[k], A[k] = t['use'], t['setting']
         for r in table:
             if r['machine'] not in cfg['machines']:
                 continue
@@ -130,8 +130,8 @@ class Bus:
             }  # outputs are channels 9 to 16 of DIO8, 1 to 8 of RL8
             if r['module'] == 'AI8':
                 q.range = [
-                    3 if re.search('pressure|vision IR', q.uses.get(c, ''), re.I) else 0 for c in range(1, 9)
-                ]  # 3: 4 to 20 mA, read in uA. 0: 0 to 5 V, read in mV
+                    3 if A.get((r['machine'], u, r['slot'], c), '').startswith('4 to 20 mA') else 0 for c in range(1, 9)
+                ]  # 3: 4 to 20 mA, read in uA. 0: 0 to 5 V, read in mV. The wire list says it, src/cores.py
             if r['module'] in maps:
                 q.map = dict(maps[r['module']])
             s.mod[r['machine'], u, r['slot']] = q
@@ -332,9 +332,13 @@ class Bus:
     def brake_set(s, k):
         return s.chain.brake_set(k) if s.servo(k) else True  # screws and worms hold by themselves
 
-    def move(s, k, z, sec, dist):
+    def follow(s, k, way, i, per):
+        s.chain.follow(k, way, i, per)
+        s.done_at[k] = 9e9
+
+    def move(s, k, z, sec, dist, ramp=None):
         if s.servo(k):
-            s.chain.move(k, z, sec, dist)
+            s.chain.move(k, z, sec, dist, ramp)
             s.done_at[k] = 9e9
         elif k in s.small:
             s.state[k]['plan'] = (
@@ -353,8 +357,12 @@ class Bus:
         if h['ask'] is not None:
             h.update(at=h['ask'], ask=None)
 
-    def halt(s, k):
-        s.chain.halt(k) if s.servo(k) else s.state[k].update(plan=None) if k in s.small else s.hand[k].update(ask=None)
+    def halt(s, k, *sec):
+        (
+            s.chain.halt(k, *sec)
+            if s.servo(k)
+            else s.state[k].update(plan=None) if k in s.small else s.hand[k].update(ask=None)
+        )
 
     def standstill(s, k):
         """Not moving, and every sensor of the machine has been read since."""
@@ -400,6 +408,11 @@ class Bus:
             q.pulse.append(i)
         else:
             q.out[i] = v == 'on'
+
+    def dial(s, a, mA):
+        """Current of an analog output: the speed asked of a spindle."""
+        m, sl, c = a
+        s.mod[m, '', str(sl)].mA[c - 1] = mA
 
     def level(s, a):
         m, sl, c = a

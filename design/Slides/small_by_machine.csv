@@ -1,0 +1,110 @@
+machine,list,part,quantity
+A-Datum-press,small,M3x10,4
+A-Datum-press,small,M3x8 countersunk,8
+A-Datum-press,small,grub screw M3x4,2
+A-Regrip-cradle,small,M3x10,8
+A-Regrip-cradle,small,M3x8 countersunk,8
+A-Regrip-cradle,small,grub screw M3x4,4
+A-Service-holder,small,M3x10,2
+A-Service-holder,small,M4x74,1
+A-Service-holder,small,brake cable 1.5 mm with housing 0.4 m,2
+A-Service-holder,small,grub screw M3x4,1
+A-Service-holder,small,spring 5x0.6x30,2
+C-Dry-pattern-bench,small,"M3 threaded rod, 46 mm",1
+C-Dry-pattern-bench,small,M3x10,6
+C-Dry-pattern-bench,small,M3x8 countersunk,4
+C-Dry-pattern-bench,small,grub screw M3x4,3
+C-Dry-pattern-bench,small,nut M3,2
+C-Dry-pattern-bench,small,washer M3,1
+C-Forge-verification,small,M2x8 countersunk,4
+C-Forge-verification,small,M3x10,2
+C-Forge-verification,small,M4x34,2
+C-Forge-verification,small,brake cable 1.5 mm with housing 0.4 m,1
+C-Forge-verification,small,grub screw M3x4,1
+C-Forge-verification,small,spring 5x0.6x30,1
+C-Passive-scanner,small,M3x10,8
+C-Passive-scanner,small,grub screw M3x4,4
+E-Storage,small,M3x8 countersunk,4
+E-Winder,small,M3x10,4
+E-Winder,small,M3x8 countersunk,4
+E-Winder,small,grub screw M3x4,2
+H-Assembly-jig,small,M3x10,6
+H-Assembly-jig,small,M3x8 countersunk,2
+H-Assembly-jig,small,grub screw M3x4,3
+H-Finger-jig,small,M3x10,6
+H-Finger-jig,small,grub screw M3x4,3
+H-Form-press,small,bush 6x10x10,4
+H-Form-press,small,pin 6h6x30,2
+H-Polymer,own_small,M3x10,4
+H-Polymer,own_small,M3x8 countersunk,10
+H-Polymer,own_small,bearing 4x10x4 (MR104),4
+H-Polymer,own_small,"belt GT2 6 mm, 0.12 m",2
+H-Polymer,own_small,"compression spring 5.5x0.45x50, about 0.1 N/mm",2
+H-Polymer,own_small,dowel pin 3x9,2
+H-Polymer,own_small,grub screw M3x4,6
+H-Polymer,own_small,"shoulder screw 4x8 M3, or M4 stud with nut",2
+H-Stock-saw,small,M3x10,2
+H-Stock-saw,small,M3x8 countersunk,4
+H-Stock-saw,small,grub screw M3x4,1
+N04,small,M3x8 countersunk,6
+N06,small,M2x6,4
+N06,small,M2x8,8
+N06,small,M3x10,4
+N06,small,M3x12,8
+N06,small,M4x16 countersunk,4
+N06,small,carriage MGN7C,2
+N06,small,grub screw M3x4,2
+N06,small,"rail MGN7, 32.5 mm",2
+N06,small,shim washer 4x8x1,4
+N07,own_small,M3x10 countersunk,2
+N07,own_small,dowel pin 3x8 with clip,2
+N07,own_small,dowel pin 4x16,4
+N07,own_small,grub screw M3x4,1
+N07,own_small,nut M4,2
+N07,own_small,shoulder screw 5x4 M4,2
+N07,small,M3x10,4
+N07,small,M3x8 countersunk,16
+N07,small,"M4 threaded rod, 46 mm",2
+N07,small,grub screw M3x4,2
+N07,small,nut M4,2
+N08,small,M3x10,2
+N08,small,bush 6x10x10,4
+N08,small,grub screw M3x4,1
+N08,small,pin 6h6x62,2
+N10,small,M3x10,2
+N10,small,M3x6,2
+N10,small,M3x8 countersunk,4
+N10,small,bush 6x10x10,4
+N10,small,grub screw M3x4,1
+N10,small,pin 6h6x53,2
+N10,small,shoulder screw 5x4 M4,1
+N13,small,M3x8 countersunk,4
+N15,small,M2x8 countersunk,8
+N15,small,M3x10,2
+N15,small,M3x8 countersunk,8
+N15,small,grub screw M3x4,1
+N15,small,shoulder screw 5x4 M4,1
+N16,own_small,M3x10,4
+N16,own_small,M5x16 countersunk,2
+N16,own_small,bearing 3x8x3 (MR83),8
+N16,own_small,bearing 4x13x5 (624),1
+N16,own_small,"compression spring 7x0.9x45, about 2 N/mm",1
+N16,own_small,dowel pin 3x14,4
+N16,own_small,dowel pin 4x16,3
+N16,own_small,dowel pin 5x16,1
+N16,own_small,extension spring 4x0.4x20,2
+N16,own_small,nut M4,1
+N16,own_small,"shoulder screw 6x10 M5, low head, with wave washer",4
+N16,own_small,spring pin 2x10,6
+N16,small,bush 6x10x10,4
+N16,small,pin 6h6x29,2
+N17,own_small,M3x10,4
+N17,own_small,M4x10,6
+N17,own_small,M4x25,4
+N17,own_small,bearing 4x10x4 (MR104),8
+N17,own_small,"belt GT2 6 mm, 0.2 m",2
+N17,own_small,dowel pin 3x12,4
+N17,own_small,grub screw M3x4,4
+N17,own_small,"shoulder screw 4x10 M3, or M4 stud with nut",4
+N20,small,M3x10,4
+N20,small,grub screw M3x4,2

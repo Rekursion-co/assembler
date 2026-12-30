@@ -7,6 +7,7 @@ The cell is built first, before the clock of the plan starts, and works beside t
 
 import concurrent.futures as cf
 import csv
+import os
 import pathlib
 import sys
 
@@ -31,9 +32,14 @@ def init():
     with open(HOME / 'data/parts_in_reach.csv', encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
     # people clamp and turn the blanks: their share of the time that the cell works
-    schedule.HAND['CELL'] = sum(float(r['people_s']) * int(r['pieces']) for r in rows) / sum(
-        float(r['cell_s']) * int(r['pieces']) for r in rows
+    # and they change cutters, while the cell waits
+    with open(HOME / 'data/changes.csv', encoding='utf8', newline='') as f:
+        visits = list(csv.DictReader(f))
+    people = sum(float(r['people_s']) * int(r['pieces']) for r in rows) + 60 * sum(
+        float(r['person_min']) for r in visits
     )
+    cell = sum(float(r['cell_s']) * int(r['pieces']) for r in rows) + 60 * sum(float(r['cell_min']) for r in visits)
+    schedule.HAND['CELL'] = people / cell
 
 
 def one(a):
@@ -51,7 +57,7 @@ def one(a):
 
 
 def main():
-    with cf.ProcessPoolExecutor(8, initializer=init) as ex:
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 8)), initializer=init) as ex:
         got = list(ex.map(one, [(c, s) for _, c in CASES for s in range(RUNS)], chunksize=5))
     rows = []
     for i, (name, cap) in enumerate(CASES):

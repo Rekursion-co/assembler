@@ -104,7 +104,7 @@ def main():
     K = C.Counter()
     lines = C.Counter()
     light = {r['no'] for r in rd('Frame/light.csv')}
-    for p in [*glob.glob(str(H / 'Machines/*/parts.csv')), str(H / 'Frame/parts.csv')]:
+    for p in [*sorted(glob.glob(str(H / 'Machines/*/parts.csv'))), str(H / 'Frame/parts.csv')]:
         n = 32 if 'N02' in p else 1
         for x in rd(p):
             if x['make'] in ('BUY', 'UNIT') or 'Frame' in p and x['no'] in light:
@@ -121,7 +121,7 @@ def main():
             lines[g] += n
     grade = {
         (p.replace('\\', '/').split('/')[-2], x['no']): x['grade']
-        for p in glob.glob(str(H / 'Machines/*/parts.csv'))
+        for p in sorted(glob.glob(str(H / 'Machines/*/parts.csv')))
         for x in rd(p)
     }
     for x in rd('Parts/weld_pieces.csv'):  # metal that is milled away after the welding, bought with the pieces

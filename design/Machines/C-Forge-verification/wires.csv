@@ -7,4 +7,4 @@ W005,pattern driver,52,"instrument or recorder, Ethernet",DIO8,4,9,Ethernet and 
 W006,independent recorder,53,"instrument or recorder, Ethernet",DIO8,4,10,Ethernet and signal,6,0.25,0.9,24,0.5,0.29
 W007,force cell,18,"load cell, full bridge, six wires",LC3,6,1,shielded signal,6,0.25,0.97,24,0.02,0.01
 W008,vision,15,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.93,24,0.02,0.01
-W009,depth gauge,16,"transmitter, 4 to 20 mA",AI8,3,2,shielded signal,4,0.25,0.92,24,0.05,0.03
+W009,depth gauge,16,"distance sensor, 0 to 5 V",AI8,3,2,shielded signal,4,0.25,0.92,24,0.05,0.03

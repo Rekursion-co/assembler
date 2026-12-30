@@ -1,0 +1,29 @@
+part,at,bar,screw,mm2,length_m,wire,how
+G1,PE,PEC,1,1.5,0.8,13,terminal of the device
+PE,1,PEC,2,1.0,5.1,20,terminal of the device
+G2,PE,PEC,3,1.5,0.8,25,terminal of the device
+G3,PE,PEC,4,1.5,0.8,30,terminal of the device
+G4,PE,PEC,5,2.5,0.8,39,terminal of the device
+U7,PE,PEC,U7,2.5,5.1,44,terminal of the device
+Laser isolator,PE,PEC,laser,2.5,5.6,55,terminal of the device
+Laser isolator,PE,Laser source,PE,2.5,0.6,58,terminal of the device
+U1,housing,PE,2,2.5,0.5,65,terminal of the device
+U2,housing,PE,3,2.5,0.5,143,terminal of the device
+U3,housing,PE,4,2.5,0.5,203,terminal of the device
+U4,housing,PE,5,2.5,0.5,259,terminal of the device
+U5,housing,PE,6,2.5,0.5,306,terminal of the device
+U6,housing,PE,7,2.5,0.5,364,terminal of the device
+U7,PE,Air pump motor,PE,0.75,1.8,397,terminal of the device
+cell frame,M6,PE,8,6,2.2,700,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,9,6,2.6,701,"ring lug M6 and toothed washer, paint taken off"
+Air tank,lug,PE,10,6,2.0,702,"ring lug M6 and toothed washer, paint taken off"
+Back channel,lug,PE,11,6,2.1,703,"ring lug M6 and toothed washer, paint taken off"
+Drawer front,spring,PE,12,6,3.5,704,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
+Riser,lug,PE,13,6,2.0,705,"ring lug M6 and toothed washer, paint taken off"
+Riser 2,lug,PE,14,6,2.3,706,"ring lug M6 and toothed washer, paint taken off"
+Roof,lug,PE,15,6,2.7,707,"ring lug M6 and toothed washer, paint taken off"
+Smoke duct,lug,PE,16,6,1.6,708,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 1,PE,main,10,5.1,709,terminal of the device
+door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

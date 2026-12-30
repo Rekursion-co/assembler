@@ -1,0 +1,4 @@
+circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,contactors,cable_mm2,length_m,drop_pct,phase
+FB41,Gauge,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.72,1.16,1.0,C10,FB40 C16,R4,"none, stays on in a stop",1.5,0.8,0.01,L3
+FB42,Gauge,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.47,0.58,1.0,C10,FB40 C16,R4,K41 and K42 in series,1.5,0.8,0.01,L3
+FB43,Gauge,G3,"UHP-500-48: step motors, goes off in a stop",0.47,2.29,0.75,C10,FB40 C16,R4,K41 and K42 in series,1.5,0.8,0.02,L3

@@ -1,0 +1,15 @@
+part,what,rail,volts_from,volts_to,wires,signal,input,plus,minus,out,note,source
+FX29,load button,5V,5,5,3,0.5 to 4.5 V,voltage,,,,24 V destroys it,electrical data of the order line: 0.5 to 4.5 V at 5 V
+AS5600,own board with an angle chip,5V,5,5,3,0 to 5 V,voltage,,,,,Boards/AS5600-14
+DRV5055,magnetic field sensor,5V,5,5,3,0 to 5 V,voltage,,,,on a small holder,https://www.ti.com/product/DRV5055/part-details/DRV5055A4QLPG
+MLX90614,infrared thermometer,24L+,24,24,3,0 to 3.3 V,voltage,,,,"stands on a small own board with a regulator for 3.3 V and a filter for its pulses. The bare part does not bear 24 V",https://www.digikey.com.au/en/products/detail/melexis-technologies-nv/MLX90614ESF-BCI-000-TU/2666249
+PSE541,vacuum sensor,24L+,12,24,3,1 to 5 V,voltage,,,,,https://docs.rs-online.com/f18c/A700000013641248.pdf
+HG-C1,distance sensor,24L+,12,24,4,0 to 5 V,voltage,,,,set its analog output to voltage: it can give 4 to 20 mA as well,https://www.rapidonline.com/panasonic-hg-c1030-p-laser-rangefinder-24v-dc-30mm-range-compact-design-05-6969
+ILD1220,distance sensor,24L+,11.2,30,4,4 to 20 mA,current,,,,,https://www.micro-epsilon.com/fileadmin/download/products/cat--optoNCDT--en.pdf
+T201DCH,current transducer,24L+,11.5,28,3,"0 to 10 V, halved to 0 to 5 V by two resistors of 10 k 0.1 % at the terminal",voltage,,,,the input bears 5 V only,https://www.seneca.it/media/3688/brochure_serie_t201_2308_eng.pdf
+EE575,air speed probe,24L+,19,29,3,0 to 5 V,voltage,white,brown,green,order EE575-V2A2: 0 to 5 V for 0 to 5 m/s at 19 to 29 V. Its own cable has the plus on white and the zero on brown,https://www.epluse.com/fileadmin/data/product/ee575/datasheet_EE575.pdf
+HS-422S,shake sensor,24L+,15,30,2,4 to 20 mA,current,pin 2 white,,pin 4 black,,https://hansfordsensors.com/wp-content/uploads/2023/03/HS-422S-M12-TS328.8.pdf
+1601-1112,light sensor,24L+,15,36,2,4 to 20 mA,current,1,,2,,https://docs.rs-online.com/20cd/A700000015418570.pdf
+OPTCS,infrared thermometer,24L+,5,30,2,4 to 20 mA,current,white,,brown,"above 12 V its electronics in the cable bear 65 C, not 75",https://cdn.automationdirect.com/static/specs/optrisirpyro.pdf
+NAT6,pressure transmitter,24L+,9,32,2,4 to 20 mA,current,,,,,https://media.trafag.com/datasheet/H72303al_EN_8252_NAT_Industrial_Pressure_Transmitter.pdf
+L12-,position of a small actuator,12V,12,12,4,0 to 3.3 V,voltage,,,,,https://www.actuonix.com/l12-30-210-12-i

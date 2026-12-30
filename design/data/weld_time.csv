@@ -79,10 +79,10 @@ FRAME,079,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,080,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,081,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,082,Shelf panel,2.62,7,58.4,0,0,0
-FRAME,083,Shelf panel,2.17,6,50.0,0,0,0
-FRAME,084,Shelf panel,2.17,6,50.0,0,0,0
-FRAME,085,Shelf panel,2.17,6,50.0,0,0,0
-FRAME,086,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,083,Shelf panel,3.51,9,75.2,0,0,0
+FRAME,084,Shelf panel,3.51,9,75.2,0,0,0
+FRAME,085,Shelf panel,3.51,9,75.2,0,0,0
+FRAME,086,Shelf panel,3.51,9,75.2,0,0,0
 FRAME,087,Shelf panel,1.29,5,36.5,0,0,0
 FRAME,088,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,089,Shelf panel,2.17,6,50.0,0,0,0
@@ -96,7 +96,7 @@ FRAME,096,Shelf panel,2.62,7,58.4,0,0,0
 FRAME,097,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,098,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,099,Shelf panel,2.17,6,50.0,0,0,0
-FRAME,100,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,100,Shelf panel,2.62,7,58.4,0,0,0
 FRAME,101,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,102,Shelf panel,1.29,5,36.5,0,0,0
 FRAME,103,Shelf panel,2.62,7,58.4,0,0,0
@@ -205,15 +205,19 @@ GUARD,3,panel front,1.0,5,33.0,0,0,0
 GUARD,4,door front,1.2,6,38.4,0,0,0
 GUARD,5,panel front,1.0,5,33.0,0,0,0
 GUARD,6,panel front,1.0,5,33.0,0,0,0
-GUARD,1,panel back,1.0,5,33.0,0,0,0
+GUARD,1,door back,1.2,6,38.4,0,0,0
 GUARD,2,panel back,1.0,5,33.0,0,0,0
 GUARD,3,panel back,1.0,5,33.0,0,0,0
-GUARD,4,door back,1.2,6,38.4,0,0,0
+GUARD,4,panel back,1.0,5,33.0,0,0,0
 GUARD,5,panel back,1.0,5,33.0,0,0,0
-GUARD,6,panel back,1.0,5,33.0,0,0,0
-GUARD,1,panel left end,1.0,5,33.0,0,0,0
-GUARD,2,door left end,1.2,6,38.4,0,0,0
-GUARD,3,panel left end,1.0,5,33.0,0,0,0
+GUARD,6,mouth back,0.8,4,27.6,0,0,0
 GUARD,1,panel right end,1.0,5,33.0,0,0,0
 GUARD,2,panel right end,1.0,5,33.0,0,0,0
 GUARD,3,panel right end,1.0,5,33.0,0,0,0
+GUARD,1,panel left end,1.0,5,33.0,0,0,0
+GUARD,2,top left end,0.8,4,27.6,0,0,0
+GUARD,3,sill left end,0.8,4,27.6,0,0,0
+GUARD,4,door left end,1.2,6,38.4,0,0,0
+GUARD,5,panel left end,1.0,5,33.0,0,0,0
+GUARD,6,top left end,0.8,4,27.6,0,0,0
+GUARD,extra,"steps, gate, cabinet stands, hoods",20.92,74,479.0,0,0,0

@@ -3,12 +3,14 @@ IO 8CH and Relay (D): inputs function 2 from 0, outputs functions 1, 5 and 15 fr
 Analog input: function 4 from 0, range of each channel at 0x1000 (0 = 0 to 5 V in mV, 3 = 4 to 20 mA in uA). All: address 0x4000, speed 0x2000, version 0x8000.
 The modules have no time-out of their own: an output would stay on when this computer stops. Heaters, pumps and winches are therefore only ever switched on for 3 s at a time and renewed every second.
 A module comes with address 1 and 9600 baud. python modbus.py --number PORT RAIL SLOT gives it the address of address.csv and 115200 baud; only this one module may be on the line.
+The modules of a cell: python modbus.py --number PORT Motors M7, with the address and the speed of its line from electrical/channels.csv.
 Never yet tried on a real module. Relay 16CH is taken to have the same numbers with 16 channels.
 """
 
 import struct, sys
 
 BAUD, FAST, NEW = 5, 115200, 9600  # code for 115200 without parity, and the speed a module comes with
+SPEEDS = {38400: 3, FAST: BAUD}  # a line with a slow module on it runs at 38400
 KINDS = ('DIO8', 'RL8', 'RL16', 'AO8', 'AI8')  # those whose register numbers are known
 
 
@@ -105,6 +107,7 @@ class Module:
         s.set = None
         s.mA = [0.0] * 8
         s.short = set()
+        s.fast = set()  # like short, but off within half a second: the beam of a laser
         s.renewed = {}
         s.pulse = []
         s.sent = None
@@ -118,6 +121,8 @@ class Module:
         if s.kind in ('DIO8', 'RL8', 'RL16'):
             s.line.coils(s.addr, [False] * len(s.out))
             s.set = [False] * len(s.out)
+        if s.map:
+            s.map.pop('asked', None)  # somebody may have changed its settings meanwhile
         if s.kind == 'AI8' and s.range:
             s.line.regs(s.addr, 0x1000, s.range)
             if s.line.words(s.addr, 3, 0x1000, 8) != s.range:
@@ -129,25 +134,26 @@ class Module:
                 s.start()
                 s.sent = None
             if s.kind in ('DIO8', 'RL8', 'RL16'):
-                want = [v and i not in s.short for i, v in enumerate(s.out)]
+                held = s.short | s.fast
+                want = [v and i not in held for i, v in enumerate(s.out)]
                 while s.pulse:
                     s.line.coil(s.addr, 0x200 + s.pulse[0], 5)
                     s.pulse.pop(0)
                     s.n = 1  # half a second, for magnets that lock and let go. The next reading back waits until it is over
-                for i in s.short:  # dangerous when forgotten: on for 3 s, renewed each second
-                    if s.out[i] and now - s.renewed.get(i, -9.0) >= RENEW:
-                        s.line.coil(s.addr, 0x200 + i, HOLD)
+                for i in held:  # dangerous when forgotten: on for 3 s, renewed each second
+                    if s.out[i] and now - s.renewed.get(i, -9.0) >= (0.15 if i in s.fast else RENEW):
+                        s.line.coil(s.addr, 0x200 + i, 5 if i in s.fast else HOLD)
                         s.renewed[i] = now
                     if not s.out[i] and i in s.renewed:
                         s.line.coil(s.addr, i, 0)
                         del s.renewed[i]
                 for i, v in enumerate(want):
-                    if i not in s.short and v != s.set[i]:
+                    if i not in held and v != s.set[i]:
                         s.line.coil(s.addr, i, 0xFF00 if v else 0)
                         s.set[i] = v
                 if s.n % 20 == 19 and [
-                    v for i, v in enumerate(s.line.bits(s.addr, 1, 0, len(s.out))) if i not in s.short
-                ] != [v for i, v in enumerate(want) if i not in s.short]:
+                    v for i, v in enumerate(s.line.bits(s.addr, 1, 0, len(s.out))) if i not in held
+                ] != [v for i, v in enumerate(want) if i not in held]:
                     s.set = [None] * len(s.out)  # it was off in between: say everything again
                 if s.kind != 'RL16':
                     s.di = s.line.bits(s.addr, 2, 0, 8)
@@ -171,30 +177,33 @@ class Module:
             s.lost = f'{s.name}: {e}'
 
 
-def number(open_, new):
+def number(open_, new, fast=FAST):
     """Gives one new module, alone on the line, its address and speed. open_(baud) gives a Line. Address 0 reaches any module. Gives what was done."""
-    l = open_(FAST)
+    l = open_(fast)
     try:
         if l.words(new, 3, 0x4000, 1) == [new]:
             return f'has address {new} already'
     except (Lost, Refused):
         pass
-    for baud in (NEW, FAST):  # as delivered, or stopped half way the last time
+    for baud in dict.fromkeys((NEW, fast, FAST)):  # as delivered, or stopped half way the last time
         l = open_(baud)
         try:
             was = l.words(0, 3, 0x4000, 1)[0]
         except Lost:
             continue
         l.reg(0, 0x4000, new)
-        if baud != FAST:
+        if baud != fast:
             try:
-                l.reg(new, 0x2000, BAUD)
+                l.reg(new, 0x2000, SPEEDS[fast])
             except Lost:
                 pass  # some change their speed before they answer
-        if open_(FAST).words(new, 3, 0x4000, 1) != [new]:
+        if open_(fast).words(new, 3, 0x4000, 1) != [new]:
             raise Lost('the module does not answer at its new address')
         return f'address {was} changed to {new}'
     raise Lost('no module answers, neither at 9600 nor at 115200 baud. Is it alone on the line and does it have power?')
+
+
+WAIT = 0.02, 0.03  # s for an answer, longer on a slow line
 
 
 class Port:
@@ -208,7 +217,7 @@ class Port:
         import serial
 
         s.close()
-        s.p = serial.Serial(s.name, s.baud, timeout=0.02)
+        s.p = serial.Serial(s.name, s.baud, timeout=WAIT[s.baud < FAST])
 
     def close(s):
         try:
@@ -246,6 +255,13 @@ def main():
     r = next((r for r in csv.DictReader(open(f, encoding='utf-8')) if (r['rail'], r['slot']) == (rail, slot)), None)
     if rail == 'safety':
         r = dict(address=60, module='DIO8', line='of the safety input, see site.json')
+    fast = FAST
+    import cellbus, cells
+
+    if rail in cells.CELLS:
+
+        r = next((dict(address=q['address'], module=q['type'], line=q['bus'].split()[-1]) for q in cellbus.channels(rail) if q['module'] == slot), None)  # fmt: skip
+        fast = cellbus.baud(rail, int(r['line'])) if r else FAST
     if not r:
         print('no such rail and slot in address.csv')
         return 1
@@ -259,7 +275,11 @@ def main():
         last[:] = [serial_line(port, baud)]
         return last[0]
 
-    print(f"{rail} slot {slot} {r['module']}, line {r['line']}:", number(open_, int(r['address'])))
+    print(
+        f"{rail} slot {slot} {r['module']}, line {r['line']}:",
+        number(open_, int(r['address']), fast),
+        f'at {fast} baud',
+    )
     return 0
 
 

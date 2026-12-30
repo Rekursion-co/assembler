@@ -1,0 +1,35 @@
+no,name,group,make,material,size,kg,usd,note
+1,Tray,base,mill,EN AW-6082,300x690x8,4.4712,,one of the trays of the cell
+2,Bit lever,base,mill,EN AW-6082,203x203x10,0.3364,,for both drivers. The end of the string is tied through the hole of 2 mm
+3,Bit lever cap,base,mill,EN AW-6082,32x12.7x10,0.0093,,"bored together with the lever, a sheet of 0.3 mm between them"
+4,Bit lever rest,base,mill,EN AW-6082,90x114x65.1,0.3552,,"its side carries the lever of the upright driver, its low step the one of the lying driver"
+5,Bit lever pin,base,buy,dowel pin 6x14,6x6x14,0.0031,0.15,
+6,Bit lever pin 2,base,buy,dowel pin 6x14,6x6x14,0.0031,0.15,
+7,Bit lever axle,base,buy,dowel pin 8x70,71x8x8,0.0276,0.8,
+8,Bit lever bearing,base,buy,bearing 688,5x16x16,0.0036,0.3,
+9,Bit lever roll,base,turn,POM-C,6x27x27,0.0029,,
+10,Bit lever weight 1,base,bar,C45,45x71x40,0.9961,,"weighed on a scale to 1 g, and its number stamped on"
+11,Bit lever weight 2,base,bar,C45,45x184x40,2.5928,,"weighed on a scale to 1 g, and its number stamped on"
+12,Motor lever,base,mill,EN AW-6082,110x8x24,0.0463,,"clamped on a shaft of 8 mm, with its sleeve on one of 5 mm"
+13,Motor lever weight,base,bar,C45,40x16x28,0.1407,,
+14,Motor lever weight 2,base,bar,C45,40x16x28,0.1407,,
+15,Motor lever sleeve,base,turn,EN AW-6082,8x8x8,0.0006,,
+16,Motor lever rest,base,mill,POM-C,70x50x5,0.0247,,lies loose on the tray
+17,Card pen,base,turn,C45,8x8x23.5,0.006,,"a piece of a hexagon bar 6.35, turned to Ø8 below. Drawn round"
+18,Card pen tip,base,buy,spring plunger M4 with pin,3.3x3.3x16.5,0.001,3,
+19,Lock nut socket,base,turn,C45,20x20x38.8,0.0299,,"for lock nuts of 8 mm with a fine thread of 1 mm. Its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round. The nut stands 0.8 out of it. Behind it up to 22 mm of the screw have to go in"
+20,Lock nut socket set screw,base,buy,set screw M5x6,4.2x4.2x6,0.001,0.1,its hexagon of 2.5 takes the bit
+21,Lock nut socket M6,base,turn,C45,16x16x37,0.0209,,"for lock nuts of 6 mm with a fine thread of 0.75 mm. Its wide end is a hexagon of 10.1 across flats, 4.2 deep, with a hole of 2 mm in each corner, drawn round. The nut stands 0.8 out of it. Behind it up to 22 mm of the screw have to go in"
+22,Lock nut socket M6 set screw,base,buy,set screw M5x6,4.2x4.2x6,0.001,0.1,its hexagon of 2.5 takes the bit
+23,Long key,base,turn,C45,8x8x19.7,0.0062,,for the lying driver. In the lower hole sits a piece of a hexagon key of 2 mm
+24,Long key set screw,base,buy,set screw M5x6,4.2x4.2x6,0.001,0.1,its hexagon of 2.5 takes the bit
+25,Long key tip,base,buy,hexagon key 2,2.3x2.3x45.6,0.002,0.8,"cut from a long key of 2 mm across flats, both ends ground square. Drawn round"
+26,Short key,base,turn,C45,6.8x6.8x18,0.0036,,for the upright driver. In the lower hole sits a piece of a hexagon key of 2 mm
+27,Short key set screw,base,buy,set screw M5x6,4.2x4.2x6,0.001,0.1,its hexagon of 2.5 takes the bit
+28,Short key tip,base,buy,hexagon key 2,2.3x2.3x11,0.002,0.8,"cut from a long key of 2 mm across flats, both ends ground square. Drawn round"
+29,Screw guide 10,base,print,PETG,32.9x32.9x46.5,0.0332,,"for the housing with a bore of 33.5. The four holes open into funnels of 6 mm at the stud, 2 mm deep, so that a key which hangs a little finds them"
+30,Screw guide 8,base,print,PETG,27.4x27.4x46.5,0.0232,,"for the housing with a bore of 28. The four holes open into funnels of 6 mm at the stud, 2 mm deep, so that a key which hangs a little finds them"
+31,Screw rest 40,base,print,PETG,48x12x22.9,0.0118,,slides on the bar under a drive with a block of 40 mm
+32,Screw rest 31,base,print,PETG,39x12x19.4,0.0077,,slides on the bar under a drive with a block of 31 mm
+33,Screw rest 28,base,print,PETG,36x12x17.9,0.0064,,slides on the bar under a drive with a block of 28 mm
+34,Collar gauge,base,turn,POM-C,20x20x11,0.0042,,"the bit stands on its point on a flat plate, the collar on the gauge"

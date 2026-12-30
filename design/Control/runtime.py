@@ -32,6 +32,7 @@ GAIN, SETTLE, LEAD, PERIOD, NO_HEAT = (
     60.0,
 )  # share of power for each K, s, K the set value runs ahead, s, s
 FOLLOW, INPOS = 1.5, 0.05  # mm or degrees: largest lag while moving, window at the end of a move
+SIDES = 0.3  # mm that the encoders of two motors on one axis may differ. An axis may ask for less (apart)
 
 
 class Journal:
@@ -420,6 +421,15 @@ class Machine:
         s.state = 'FAULT'
         s.since = 0.0
 
+    def _speed(s, d, z):
+        """Speed of the wanted place, over a whole round at least. After a late round the next one follows at once, the place is still the old one, and the axis would seem to stand."""
+        t, last, v = s.was.get(d, (0.0, z, 0.0))
+        t += s.dt
+        if t > 0.9 * TICK:
+            t, last, v = 0.0, z, abs(z - last) / t
+        s.was[d] = t, last, v
+        return v
+
     def fault_now(s):
         for n, a in s.cfg['axes'].items():
             for d in a['drives']:
@@ -428,13 +438,17 @@ class Machine:
                     s.looked_at.discard(n)
                     return f'{n}: drive {d} reports {e}'
                 z = s.bus.demand(d)
-                v = abs(z - s.was.get(d, z)) / s.dt
-                s.was[d] = z  # a drive runs behind by about 15 ms of travel at speed
-                if n in s.moving and abs(z - s.bus.position(d)) / a['per_mm'] > FOLLOW + 0.015 * v / a['per_mm']:
+                v = s._speed(d, z)  # a drive runs behind by about 15 ms of travel at speed
+                if (
+                    n in s.moving
+                    and abs(z - s.bus.position(d)) / a['per_mm'] > a.get('follow', FOLLOW) + 0.015 * v / a['per_mm']
+                ):
                     return f'{n}: drive {d} lags behind'
             p = [s.bus.position(d) / a['per_mm'] for d in a['drives']]
             if (
-                len(p) > 1 and not s.hand and max(p) - min(p) > (1.4 if s.refs else 0.3) + 3 * a.get('inpos', 0)
+                len(p) > 1
+                and not s.hand
+                and max(p) - min(p) > (1.4 if s.refs else a.get('apart', SIDES)) + 3 * a.get('inpos', 0)
             ):  # while the home switches are read, each side learns its own place
                 return f'{n}: the two sides are {max(p) - min(p):.2f} mm apart'
         if s.held and any(s.bus.level((s.name, *l)) < VACUUM for l in s.held):
@@ -572,6 +586,7 @@ class Machine:
                         s.left[n] = z - s.goal[n]
                         s._fed(n)
                 s.moving = {}
+                s.phase = 0  # an axis that was on its way over its home switch begins there again, or it would count as home where it was stopped
                 s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), broken=True)
 
     def _after_cut(s):
@@ -689,6 +704,8 @@ class Machine:
                     s.reached = s.t
                 done = s.reached is not None and s.t - s.reached >= r.get('hold', 0.0)
                 s.doing = f'{n}: {T:.0f} of {z:.0f} °C'
+            elif r['do'] != 'cool':
+                done = s.order(r, new)
             else:
                 if new and n in s.hot:
                     h = s.cfg['heaters'][n]
@@ -699,11 +716,27 @@ class Machine:
                 s.doing = f'{n} cools: {max(a, b):.0f}, goes on at {z:.0f} °C'
             if not done:
                 if s.t - s.cooked[2] > r.get('most', z + 60.0):
-                    s.latch = f'takes too long. {s.doing}'
+                    s.latch = s.latch or f'takes too long. {s.doing}'
                 return True
             s.cooked = [s.k, s.cooked[1] + 1, None]
         s.doing = ''
         return bool(L) and s.t < s.pause
+
+    # --- what the units of the cells do in their own way, see cells.py ---
+    def order(s, r, new):
+        """An order of a recipe that only a cell knows. True when it is done."""
+        raise ValueError(f"unknown order {r['do']}")
+
+    def veto(s, to):
+        """Why this move must not start now, or ''."""
+        return ''
+
+    def send(s, to, m):
+        """Gives the drives their order. Both sides of a gantry get it in the same round."""
+        for n, z in to.items():
+            a = s.cfg['axes'][n]
+            D = a['drives'] if s.side is None or s.job != BY_HAND else [a['drives'][s.side]]
+            [s.bus.move(d, z * a['per_mm'], m['seconds'], abs(z - s.goal[n]) * a['per_mm']) for d in D]
 
     def _go(s, to, sec):
         """A small move outside the list."""
@@ -748,8 +781,8 @@ class Machine:
             setattr(s, 'since', 0.0),
             setattr(s, 'limit', t + 4.0),
         )
-        if s.phase and not all(s.bus.standstill(d) for d in a['drives']):
-            return
+        if s.phase and not all(s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving[n]) < a.get('inpos', INPOS) for d in a['drives']):  # fmt: skip
+            return  # a drive that has just lost its power stands still as well, but not where it should
         if s.phase == 0:
             go(e + 0.7 * q, 1.0)
         elif s.phase == 1:
@@ -984,6 +1017,14 @@ class Machine:
                 [s.bus.correct(d, by * a['per_mm']) for d in a['drives']]
                 s.goal[n] = round(s.goal[n] - by, 3)
 
+    def over(s, n, a, m, pair):
+        """How far past the end of its played way an axis may go when a camera or a touch has corrected its place. The hard ends lie 3 mm outside, a turning servo has none."""
+        return 0.0 if n not in pair else 9.0 if a['kind'] == 'servo' and a['unit'] == 'degree' else 1.5
+
+    def found(s, to, m):
+        """A cell that has touched its part goes to where the part really is."""
+        return to
+
     def _run(s, seq):
         if s.refs is None and s.job != BY_HAND:
             s.phase = 0
@@ -1074,14 +1115,22 @@ class Machine:
             pair = s.aim.axes()  # axes that go to a measured or taught place, or come back from one
             to = {n: s.aim.target(n, plan, s.k) for n in [*m['to'], *(n for n in pair if n not in m['to'])]}
             to = {n: z for n, z in to.items() if n in m['to'] or abs(z - s.goal[n]) > s._near(n)}
+            to = s.found(to, m)
+            if s.latch:
+                return
             for n, z in to.items():
                 a = s.cfg['axes'][n]
                 lo, hi = a['limits']
-                # the hard ends lie 3 mm outside, a turning servo has none
-                more = 0.0 if n not in pair else 9.0 if a['kind'] == 'servo' and a['unit'] == 'degree' else 1.5
+                more = s.over(n, a, m, pair)
+                if s.job == BY_HAND and n in s.check:
+                    more = 1e9  # nobody knows its place, so its count says nothing about its ends. jog() lets it through too
                 if not lo - 0.01 - more <= z <= hi + 0.01 + more:
                     s.latch = f'{n}: target {z} outside {lo} to {hi}'
                     return
+            no = s.veto(to)
+            if no:
+                s.latch = no
+                return
             if any(s.heat.get(n, 0.0) > HOT for n in m['to']):
                 s.cool = True
             if s.ticket is None:  # on the disk first, then the move
@@ -1103,10 +1152,16 @@ class Machine:
             s._share(to, m['seconds'])
             s.limit = 3 * m['seconds'] + 3 if all(s.cfg['axes'][n]['kind'] != 'hand' for n in m['to']) else 900.0
             s.since = 0.0  # a person gets a quarter of an hour
-            for n, z in to.items():  # both sides of a gantry get the order in the same round
-                a = s.cfg['axes'][n]
-                D = a['drives'] if s.side is None or s.job != BY_HAND else [a['drives'][s.side]]
-                [s.bus.move(d, z * a['per_mm'], m['seconds'], abs(z - s.goal[n]) * a['per_mm']) for d in D]
+            s.send(to, m)
+
+
+def kind(cfg):
+    """A unit of a cell has its own class, all other machines share one."""
+    if 'cell' not in cfg:
+        return Machine
+    import cells
+
+    return cells.Unit
 
 
 class Plant:
@@ -1117,7 +1172,7 @@ class Plant:
         s.eyes = eyes
         s.live = live
         s.j = Journal(journal, live)
-        s.m = {n: Machine(n, c, bus, s.j, learned) for n, c in cfg['machines'].items()}
+        s.m = {n: kind(c)(n, c, bus, s.j, learned) for n, c in cfg['machines'].items()}
         s.pairs = [tuple(p) for p in cfg['interlocks']]
         [setattr(m, 'eyes', eyes) for m in s.m.values()]
 

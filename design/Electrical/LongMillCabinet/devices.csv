@@ -1,0 +1,13 @@
+name,what,volts,watts,amps,safety,item,part_number,usd,price_basis
+long mill cabinet,steel cabinet 1200 x 800 x 300 mm with mounting plate,24,0.0,0.0,no,cells cabinet,775-5381,387.47,exact
+Mains switch,"outside on the long mill cabinet, between the plug and everything else",230,0.0,0.0,no,isolator 2 pole 20 A lockable,CPRSD220,17.00,exact
+A10,safety controller of this set,24,3,0.13,yes,MOSAIC M1S,1100062 with memory card,403.66,exact
+A11,8 inputs,24,3,0.13,yes,MI8,1100020,206.69,similar
+K81,"contactor of the LongMill cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
+K82,"contactor of the LongMill cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
+K83,"lock relay of the LongMill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K84,"lock relay of the LongMill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K85,tells the program that the LongMill cell may run,24,0.9,0.04,no,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+R8,residual current device of the LongMill cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
+G0,"safety circuit and fans of this cabinet, stays on",230,0.0,0.0,no,supply 24 V 120 W,NDR-120-24,30,exact
+long mill cabinet fan 1,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,FK5522.024,41.71,exact

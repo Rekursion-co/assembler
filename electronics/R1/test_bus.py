@@ -164,7 +164,8 @@ def run():
         q.short = {i for i in range(8) if first and re.search(DANGER, name(first + i), re.I)}  # as in bus.py
         q.names = {i: name(first + i) for i in range(8)} if first else {}
         if q.kind == 'AI8':
-            q.range = [3 if re.search('pressure|vision IR', name(c), re.I) else 0 for c in range(1, 9)]
+            sets = plan.uses(RAIL, 'setting')
+            q.range = [3 if sets.get((int(m['slot']), c), '').startswith('4 to 20 mA') else 0 for c in range(1, 9)]
         mods[q.kind] = q
     assert set(mods) == {'DIO8', 'RL8', 'AI8', 'AO8'}, mods
     rows = [(0, 'setup', ' '.join(f'{w:04X}' for w in words), '')]

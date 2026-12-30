@@ -1,5 +1,5 @@
 holder,machine,item,bought,variant,quantity,load_N,limit_N,fits,note
-H003,A-Datum-press,Load cell,FX293X-040B-0010-L,44 N,1,35.0,10,new holder,"watch: 1400 mV, 10 N. the holder has metal above and below the cell and no opening for the button: it takes the load past the cell, also past the bought one. Needs an opening"
+H003,A-Datum-press,Load cell,FX293X-100A-0200-L,890 N,1,350,111,new holder,"watch: 1000 mV, 111 N. The seat of today is drawn for the bought cell. The neck of the board needs a wider slot, 6.4 mm at the rim"
 H032,C-Forge-verification,force cell,DYHW-108-H3.5-10kg,,1,35.0,,no,"the cell has 8 mm across and 3.5 mm height. A cap of 19 mm does not go in, and smaller coils see too little. Keep the bought cell"
 H043,C-Receiver-adapter,force cell,FX293X-040B-0010-L,44 N,1,35.0,,new holder,"design/Holders/holders.csv, load_N shared by the cells. The design asks for no accuracy. the holder has metal above and below the cell and no opening for the button: it takes the load past the cell, also past the bought one. Needs an opening"
 H060,E-Linear,force bridge,FX293X-100A-0050-L,222 N,1,35.0,,new holder,"design/Holders/holders.csv, load_N shared by the cells. The design asks for no accuracy."

@@ -5,6 +5,12 @@ M42B,grind,Grind Z=175;Grind X=30
 M42B,wind,Wind Z=175.91;Wind X=9.75;Wind C=22.5
 M42B,join,Join Z=170;Join X=64
 M42B,test,Test contacts=30
+M42,cut,Cut Y=90;Stacker turn=0
+M42,press,Press Z=150
+M42,grind,Grind Z=175;Grind X=30
+M42,wind,Wind Z=175.91;Wind X=9.75;Wind C=22.5
+M42,join,Join Z=170;Join X=64
+M42,test,Test contacts=30
 M42P,cut,Cut Y=90;Stacker turn=0
 M42P,press,Press Z=150
 M42P,grind,Grind Z=175;Grind X=30
@@ -17,12 +23,24 @@ M57B,grind,Grind Z=175;Grind X=30
 M57B,wind,Wind Z=177.26;Wind X=16;Wind C=22.5
 M57B,join,Join Z=170;Join X=64
 M57B,test,Test contacts=30
+M57,cut,Cut Y=90;Stacker turn=0
+M57,press,Press Z=150
+M57,grind,Grind Z=175;Grind X=30
+M57,wind,Wind Z=177.26;Wind X=16;Wind C=22.5
+M57,join,Join Z=170;Join X=64
+M57,test,Test contacts=30
 M60B,cut,Cut Y=90;Stacker turn=0
 M60B,press,Press Z=150
 M60B,grind,Grind Z=175;Grind X=30
 M60B,wind,Wind Z=175.18;Wind X=17.8;Wind C=15
 M60B,join,Join Z=170;Join X=64
 M60B,test,Test contacts=30
+M60,cut,Cut Y=90;Stacker turn=0
+M60,press,Press Z=150
+M60,grind,Grind Z=175;Grind X=30
+M60,wind,Wind Z=175.18;Wind X=17.8;Wind C=15
+M60,join,Join Z=170;Join X=64
+M60,test,Test contacts=30
 M60F,cut,Cut Y=90;Stacker turn=0
 M60F,press,Press Z=150
 M60F,grind,Grind Z=175;Grind X=30

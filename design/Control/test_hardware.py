@@ -247,8 +247,9 @@ def machine(a):
             x.k = 0
             x.taken()
         ready(P, m) or bad.append((m, 'does not recover from lost vacuum', x.state, x.latch))
-    if w.M:
-        k = sorted(w.M)[0]
+    ask = sorted(k for k, q in w.M.items() if q.kind != 'LC3')  # no round of the program asks a load cell module
+    if ask:
+        k = ask[0]
         fault(
             'module silent',
             lambda: setattr(w.M[k], 'silent', True),

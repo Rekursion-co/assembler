@@ -48,10 +48,18 @@ T = {
     'TC1': (
         dict(tc=(1, 2)),
         48,
-        0.05,
+        0.21,  # 5 W at most on 24 V DC
+        'any',
+        'temperature controller 48x48, 24 V, RS485',
+        'temperature controller with its own limit, two sensors, for 24 V DC',
+    ),
+    'TC1 230 V': (  # on the rails of supply.MAINS. The lists of the rails call both of them TC1: same terminals, same registers
+        dict(tc=(1, 2)),
+        48,
+        0,
         'any',
         'temperature controller 48x48, RS485',
-        'temperature controller with its own limit, two sensors',
+        'temperature controller with its own limit, two sensors, for 230 V AC',
     ),
     'ENC2': (dict(en=(1, 2)), 75, 0.1, 'any', '2-channel pulse counter, RS485', 'RS485 counter for two TTL read heads'),
     'FEED2': (
@@ -371,7 +379,7 @@ def design(m, units, q, axes):
         if vac:
             wire(R, W, tag + 'Vacuum valve', '', u, 'valve', I)
             wire(R, W, tag + 'Vacuum level', '', u, 'analog', I)
-    sw, lo = I['switched'] + I['12 V'] * 0.5 / 0.9, I['logic'] + sum(T[t['type']][2] for t in R.t)
+    sw, lo = I['switched'] + I['12 V'] * 0.5 / 0.9, I['logic'] + sum(T[supply.module(m, t['type'])][2] for t in R.t)
     w24 = 24 * (sw + lo)
     heat = sum(P_ for _, P_, V_ in HEATER.get(m, ()) if V_ == 48)
     assert (heat > 0) == any(c == 'heater' for _, c in dev), m
@@ -379,7 +387,7 @@ def design(m, units, q, axes):
         ([('24 to 12 V converter 60 W', 53)] if I['12 V'] else [])
         + (
             [('24 to 5 V converter 5 W', 18)]
-            if any((c_ := chosen_part(q['name'], d)).startswith(('FX29', 'AS5600', 'DRV5055')) for d, _ in dev)
+            if any('5V' in (a, b) for w in wires for a, b, _ in cores.of(w, OFF))
             else []
         )
         + [(r['product'], watches.RAIL) for r in watches.ducts(q['name'])]
@@ -391,7 +399,9 @@ def design(m, units, q, axes):
             if k
             else []
         )
-    L = sum(T[t['type']][1] for t in R.t) + sum(w for _, w in extra) + 40
+    L = (
+        sum(T[t['type']][1] for t in R.t) + sum(w for _, w in extra) + 40 + 20 * (m in supply.MAINS)
+    )  # its terminals for 230 V
     return dict(
         name=m,
         units=units,
@@ -409,6 +419,10 @@ def design(m, units, q, axes):
 
 def wire(R, W, lab, pid, u, c, I):
     s, di, do, ai, ao, br, tc, en, eth, amps, n, what = CLASS[c]
+    bought = 'PSE541-M5' if lab.endswith('Vacuum level') else chosen_part('N02' if R.n[:3] == 'N02' else R.n, lab)
+    if c.startswith('analog'):
+        a = cores.analog(bought)
+        what = f"{a['what']}, {a['signal'].split(', ')[0]}" + (' each' if ai > 1 else '')
     to = None
     strong = c in ('fan', 'magnet', 'heater', 'pump', 'brake', 'unit', 'ohm')  # more than an output of 0.5 A can carry
     if c == 'heater':
@@ -432,6 +446,7 @@ def wire(R, W, lab, pid, u, c, I):
     W(
         kind=c,
         dev=lab,
+        bought=bought,
         pid=pid,
         unit=u,
         sig=what,
@@ -447,8 +462,9 @@ def wire(R, W, lab, pid, u, c, I):
     )
 
 
-# --- central cabinets: north side, outside the enclosure, Position of the middle, room for motors (28 drives of 39 mm in two rows)
-CAB = {'D1': (1300, 3400, 1350, 112), 'D2': (2900, 3400, 1350, 112)}
+# --- central cabinets: north side, outside the enclosure, on the stands of guard.py. Position of the middle, room for motors (28 drives of 39 mm in two rows)
+# To their left the back door of the guard opens, to their right people load the mill cell: src/floor.py checks it
+CAB = {'D1': (1420, 3400, 1350, 112), 'D2': (2900, 3400, 1350, 112)}
 POWER = (4300, 3400, 1350)
 STEPS = (3.0, 5.0, 10.0)  # cable lengths sold, m
 
@@ -711,16 +727,32 @@ def finish(a):
             rail_terminal=b,
             use=u,
         )
-        for k, (a, b, u) in enumerate(cores.rail([t['type'] for t in d['rail'].t], d['wires'], OFF, d['extra']), 1)
+        for k, (a, b, u) in enumerate(
+            cores.rail([supply.module(m, t['type']) for t in d['rail'].t], d['wires'], OFF, d['extra']), 1
+        )
     ]
     s = '' if not m.startswith('N02') else '_' + m[-1]
+    sets = {}  # what each analog input is set to
+    for w in d['wires']:
+        for t in w['chans']:
+            if t[3] == 'ai':
+                k = w.get('kind', '')
+                sets[t[1], t[2]] = (
+                    '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
+                )
     for name, rr in (
         ('wires', rows),
         ('cores', core),
         (
             'terminals',
             [
-                dict(slot=i, terminal=t['type'], channel=c, use=l)
+                dict(
+                    slot=i,
+                    terminal=t['type'],
+                    channel=c,
+                    use=l,
+                    setting=sets.get((i, c), '') if t['type'] == 'AI8' else '',
+                )
                 for i, t in enumerate(d['rail'].t)
                 for c, l in sorted(t['used'].items())
             ],
@@ -798,7 +830,7 @@ def main():
     E_ = {x['use']: x for x in rd(H / 'Parts/found.csv') if x['type'] == 'E'}
     for d in D:
         p = P[d['name']]
-        [buy.update({t['type']: 1}) for t in d['rail'].t]
+        [buy.update({supply.module(d['name'], t['type']): 1}) for t in d['rail'].t]
         own = [n for n, _ in d['extra'] if 'pressure switch' not in n]  # those are counted below
         [buy.update({n: 2 if ' pair ' in n else 1}) for n in own]
         cab.append(
@@ -958,6 +990,22 @@ def main():
                 'any',
                 'fanless N100, 2 x i226-V',
                 'one runs the line, one all USB cameras, one is the spare for both',
+                'power cabinet',
+            ),
+            (
+                'Network port at USB',
+                2,
+                'TP-Link',
+                'UE306',
+                'both ports of the line controller belong to the drives, so the network of the house hangs on this one. One is the spare',
+                'power cabinet',
+            ),
+            (
+                '24 to 12 V converter for the computers',
+                1,
+                'Mean Well',
+                'DDR-60G-12',
+                'the line controller and the computer of the cameras take 12 V',
                 'power cabinet',
             ),
             (

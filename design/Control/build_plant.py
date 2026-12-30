@@ -114,7 +114,7 @@ def main():
                         s['seconds'] = round(max(s['seconds'], abs(z - at[a]) / axes[a]['speed'] + 0.4), 3)
                     at[a] = z
         sfx = '_A' if m == 'N02' else ''
-        T = rd(f.parent / f'terminals{sfx}.csv')
+        T = [{k: t[k] for k in ('slot', 'terminal', 'channel', 'use')} for t in rd(f.parent / f'terminals{sfx}.csv')]
         one = lambda t: t['terminal'] in ('DIO8', 'RL8') and (
             int(t['channel']) <= 8 if t['terminal'] == 'DIO8' else int(t['channel']) > 8
         )

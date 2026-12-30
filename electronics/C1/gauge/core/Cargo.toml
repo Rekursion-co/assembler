@@ -1,0 +1,14 @@
+[package]
+name = "gauge-core"
+description = "Program of the card C1 when it reads the probe of the gauge cell, without the chip"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+c1-core = { path = "../../core" } # what a frame on the line leads to
+sense = { path = "../../../sense" }
+
+[lib]
+doctest = false

@@ -631,6 +631,82 @@ def scale():
     return [m]
 
 
+def cell_seat():
+    """The one load cell that the control program of the first line reads. The block of the study was screwed between nose and slide and carried the force itself."""
+    x, y = 1000.0, 2292.5
+    m = one(
+        'A-Datum-press_cell_seat',
+        'A-Datum-press',
+        'Load cell',
+        'ram',
+        'The nose pushes on a plunger, the plunger on the button of the cell, and the cell on the slide. No other way for the force: 0.2 mm of air stay between nose and cover. The cell stands 890 N, the drive may push with 350 N.',
+        [],
+    )
+    m.replaces = []  # the cell stays on the order list, Parts/choice.csv
+    S3 = [
+        (x + 10.4, y - 10.4),
+        (x + 10.4, y + 10.4),
+        (x - 10.4, y + 10.4),
+    ]  # the fourth corner has a screw of a bracket
+    m.add(
+        'housing',
+        cut(
+            box(x - 14, x + 14, y - 14, y + 14, 638.4, 648),
+            hz(20.0, x, y, 638, 645.4),
+            box(x, x + 15, y - 4, y + 4, 638, 645.4),
+            *(hz(3.4, *p, 638, 649) for p in S3),
+        ),
+        AL + ', milled',
+        'Seat for the cell, 7 mm deep, its floor flat to 0.02 mm. The slot lets the cable out.',
+    )
+    m.add('cell', hz(19.7, x, y, 640.45, 645.4), BU, '', buy=True)
+    m.add(
+        'plunger',
+        cut(
+            fuse(hz(19.6, x, y, 638.45, 640.45), hz(11.98, x, y, 635.0, 638.46)),
+            hz(4.2, x, y, 634, 639.2),
+        ),
+        'steel C45, turned',
+        'M5 thread for the stud of the nose, 4 mm deep. Turn the upper face last: it lies on the button. Grease the shaft.',
+    )
+    m.add(
+        'cover',
+        cut(
+            box(x - 14, x + 14, y - 14, y + 14, 635.2, 638.4),
+            hz(12.03, x, y, 634, 640),
+            *(hz(3.4, *p, 634, 640) for p in S3),
+            *(Part.makeCone(3.4, 1.7, 1.7, V(*p, 635.19)) for p in S3),
+        ),
+        'steel, bright flat 30x4',
+        'Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M3x16 takes 3.4 mm of thread in the slide.',
+    )
+    m.may |= {('plunger', 'cell'), ('plunger', 'cover')}
+    m.may |= {
+        (p, '# Load cell') for p in ('housing', 'cell', 'plunger', 'cover')
+    }  # they stand where the block of the study was
+    m.screws['M3x16 countersunk'] += 3
+    [
+        m.hole(
+            'Driven slide',
+            'z',
+            (*p, 648.0),
+            2.5,
+            3.9,
+            'M3 thread, 3.5 deep, seat of the load cell. Not deeper: a counterbore passes above',
+        )
+        for p in S3
+    ]
+    m.hole(
+        'Exchange nose',
+        'z',
+        (x, y, 635.0),
+        5.0,
+        3.8,
+        'stud M5 only 3.8 long: it must not touch the floor of the plunger',
+    )
+    return [m]
+
+
 def oven_fan():
     x, y = 1000.0, 2403.75
     f = F(2, x, y)
@@ -3038,7 +3114,7 @@ def bolted():
         'N01_floor_rails',
         'N01',
         'Floor rail 1',
-        'HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack SRFD2 with its own six holes.',
+        'HGR25 rails with M6 screws every 60 mm through the bar into the sole plate, HGH25 carriages with four M6 each, rack CALP-2.0-1000 with its own eight holes for M6.',
     )
     for b, y in ((1, 2072.5), (2, 2672.5)):
         for x in [430.0 + 60 * n for n in range(20)]:
@@ -3058,10 +3134,10 @@ def bolted():
                 for c in (-17.5, 17.5)
             ]
     [
-        m.hole('Sole plate', 'z', (550.0 + 180 * n, 2570.0, 460.0), 5, 10, T(6, 'through', 'travel rack'))
-        for n in range(6)
+        m.hole('Sole plate', 'z', (560.19 + 125.66 * n, 2570.0, 460.0), 5, 10, T(6, 'through', 'travel rack'))
+        for n in range(8)
     ]
-    m.screws.update({'M6x30': 40, 'M6x55': 16, 'M6x20': 6})
+    m.screws.update({'M6x30': 40, 'M6x55': 16, 'M6x25': 8})
     m = new(
         'N01_mast_rails',
         'N01',
@@ -3745,7 +3821,7 @@ def small_items():
         'N01',
         'Travel pinion',
         'cart',
-        'Carries the travel pinion between gearbox and lower bearing.',
+        'Carries the travel pinion under the truck. The bearing sits in a plate below the truck, 32 mm over the middle of the teeth, so that the gearbox does not carry the push of the rack alone.',
         [],
     )
     f = F(2, 1210.0, 2609.1)
@@ -3754,17 +3830,45 @@ def small_items():
     m.add(
         'stub_shaft',
         cut(
-            fuse(f.cy(20, 0, 0, 462, 560), f.cy(32, 0, 0, 530, 560)),
+            fuse(f.cy(20, 0, 0, 461, 560), f.cy(26, 0, 0, 516, 560), f.cy(32, 0, 0, 530, 560)),
             f.cy(14, 0, 0, 524, 561),
             f.bx(-1, 1, 0, 20, 522, 561),
             hx(5, 2620, 545, 1190, 1210),
             hx(6.6, 2620, 545, 1210, 1230),
-            f.bx(-3, 3, 7.5, 12, 480, 500),
+            f.bx(-3, 3, 6.5, 12, 472, 490),
         ),
         'steel C45, turned, 20h6',
-        'Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6 mm for the pinion. The lower end sits in a bearing 6004.',
+        'Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6P9, 3.5 deep, for the pinion. The shoulder of 26 mm sits on the inner ring of the bearing. Order from below: pinion with its hub up and its set screw on the key, ring, bearing.',
     )
-    m.screws.update({'M6x25': 1, 'key 6x6x18': 1, 'bearing 6004': 1})
+    m.add(
+        'distance_ring',
+        cut(f.cy(26, 0, 0, 499, 504), f.cy(20.1, 0, 0, 498, 505)),
+        'steel, turned',
+        'Between the hub of the pinion and the inner ring of the bearing.',
+    )
+    P4 = [(1171.0, 2592.0), (1249.0, 2592.0), (1171.0, 2628.0), (1249.0, 2628.0)]
+    m.add(
+        'bearing_plate',
+        cut(
+            fuse(box(1164, 1256, 2584, 2636, 502, 510), f.cy(53, 0, 0, 510, 516)),
+            f.cy(42, 0, 0, 504, 517),
+            f.cy(35, 0, 0, 501, 505),
+            *(hz(5.5, *p, 501, 511) for p in P4),
+            *(hz(9.5, *p, 501, 507.2) for p in P4),
+        ),
+        AL + ', plate 16 mm',
+        'Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.',
+    )
+    for x, y in P4:
+        m.hole(
+            'truck body 1' if x < 1200 else 'truck body 2',
+            'z',
+            (x, y, 510.0),
+            4.2,
+            14,
+            'M5 thread, 12 deep, plate of the lower bearing',
+        )
+    m.screws.update({'M6x25': 1, 'key 6x6x18': 1, 'bearing 6004': 1, 'M5x12': 4})
     L.append(m)
     m = one(
         'A-Lead_finger',
@@ -3848,6 +3952,7 @@ FEEDS = [
     scrap_belts,
     forks,
     scale,
+    cell_seat,
     oven_fan,
     chip_feeder,
     cups,

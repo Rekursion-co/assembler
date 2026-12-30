@@ -2,22 +2,22 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W005,C-Passive-scanner/Z3 Load servo0,1,brown,+,12V,supply 12 V
 W005,C-Passive-scanner/Z3 Load servo0,2,blue,-,0V,supply
 W005,C-Passive-scanner/Z3 Load servo0,3,white,position reference,M2:AO1,wanted position
-W005,C-Passive-scanner/Z3 Load servo0,4,green,position,M3:AI1,measured position
+W005,C-Passive-scanner/Z3 Load servo0,4,green,position,M3:AI1+,measured position
 W005,C-Passive-scanner/Z3 Load servo0,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W006,C-Passive-scanner/Z4 Load servo1,1,brown,+,12V,supply 12 V
 W006,C-Passive-scanner/Z4 Load servo1,2,blue,-,0V,supply
 W006,C-Passive-scanner/Z4 Load servo1,3,white,position reference,M2:AO2,wanted position
-W006,C-Passive-scanner/Z4 Load servo1,4,green,position,M3:AI2,measured position
+W006,C-Passive-scanner/Z4 Load servo1,4,green,position,M3:AI2+,measured position
 W006,C-Passive-scanner/Z4 Load servo1,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W007,C-Passive-scanner/Z5 Load servo2,1,brown,+,12V,supply 12 V
 W007,C-Passive-scanner/Z5 Load servo2,2,blue,-,0V,supply
 W007,C-Passive-scanner/Z5 Load servo2,3,white,position reference,M2:AO3,wanted position
-W007,C-Passive-scanner/Z5 Load servo2,4,green,position,M3:AI3,measured position
+W007,C-Passive-scanner/Z5 Load servo2,4,green,position,M3:AI3+,measured position
 W007,C-Passive-scanner/Z5 Load servo2,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W008,C-Passive-scanner/Z6 Load servo3,1,brown,+,12V,supply 12 V
 W008,C-Passive-scanner/Z6 Load servo3,2,blue,-,0V,supply
 W008,C-Passive-scanner/Z6 Load servo3,3,white,position reference,M2:AO4,wanted position
-W008,C-Passive-scanner/Z6 Load servo3,4,green,position,M3:AI4,measured position
+W008,C-Passive-scanner/Z6 Load servo3,4,green,position,M3:AI4+,measured position
 W008,C-Passive-scanner/Z6 Load servo3,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W010,Battery ohmmeter and relay bank,1,white,point 1,M4:RX1,test point
 W010,Battery ohmmeter and relay bank,2,brown,point 2,M4:RX2,test point
@@ -54,7 +54,11 @@ rail,on the rail,14,blue,24L+,M4:+,supply of the module
 rail,on the rail,15,white-blue,0V,M4:-,supply of the module
 rail,on the rail,16,white,M3:A,M4:A,"RS485, twisted pair from module to module"
 rail,on the rail,17,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
-rail,on the rail,18,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,19,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,20,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,21,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,18,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,19,white-blue,0V,M3:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,20,white-blue,0V,M3:AI3-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,21,white-blue,0V,M3:AI4-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,22,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,23,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,24,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,25,white-blue,G12:out-,0V,24 to 12 V converter 60 W

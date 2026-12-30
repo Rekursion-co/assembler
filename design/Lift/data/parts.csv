@@ -1,54 +1,146 @@
 no,name,group,make,material,size,kg,usd,note
-1,Axis lift foot,base,laser,S275,300x300x10,7.0352,,
-2,Axis lift mast,base,bar,S275,80x80x2455,17.8071,,tube 80 x 80 x 3
-3,Axis lift anchor,base,buy,stud anchor,10x10x26,0.09,0.4196,
-4,Axis lift anchor 2,base,buy,stud anchor,10x10x26,0.09,0.4196,
-5,Axis lift anchor 3,base,buy,stud anchor,10x10x26,0.09,0.4196,
-6,Axis lift anchor 4,base,buy,stud anchor,10x10x26,0.09,0.4196,
-7,Axis lift slide front,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
-8,Axis lift slide back,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
-9,Axis lift slide left,Axis lift,mill,EN AW-6082,88x16x340,1.2925,,
-10,Axis lift shoe,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
-11,Axis lift shoe 2,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
-12,Axis lift slide right,Axis lift,mill,EN AW-6082,88x16x340,1.2925,,
-13,Axis lift shoe 3,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
-14,Axis lift shoe 4,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
-15,Axis lift shoe 5,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
-16,Axis lift shoe 6,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
-17,Axis lift shoe 7,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
-18,Axis lift shoe 8,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
-19,Axis lift beam,Axis lift,bar,EN AW-6082,40x678x40,0.8128,,tube 40 x 40 x 3
-20,Axis lift arm,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
-21,Axis lift strip,Axis lift,mill,POM-C,10x685x10,0.0966,,
-22,Axis lift strip 2,Axis lift,mill,POM-C,10x685x10,0.0966,,
-23,Axis lift arm 2,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
-24,Axis lift arm 3,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
-25,Axis lift arm 4,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
-26,Axis lift side guide,Axis lift,sheet,S275,4x678x32,0.6813,,
-27,Axis lift side guide 2,Axis lift,sheet,S275,4x678x32,0.6813,,
-28,Axis lift ball stop,Axis lift,mill,POM-C,20x20x9,0.0051,,"sprung ball, holds the tray with 15 N"
-29,Axis lift screw,base,buy,threaded rod M16,16x16x2151,2.75,10.02,
-30,Axis lift head,base,mill,S275,150x80x12,1.1304,,
-31,Axis lift head block,base,mill,EN AW-6082,50x52x26,0.1393,,
-32,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,9,
-33,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,9,
-34,Axis lift motor bracket,base,mill,S275,74x64x8,0.2247,,
-35,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,42.4,
-36,Axis lift coupling,base,buy,coupling,25x25x26,0.05,2.286,
-37,Axis lift nut housing,Axis lift,mill,EN AW-6082,54x56x80,0.5192,,
-38,Axis lift nut,Axis lift,buy,bronze nut M16,28x28x24,0.12,14.18,
-39,Axis lift catch nut,Axis lift,buy,catch nut M16,28x28x16,0.09,0.1116,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
-40,Axis lift gap switch,Axis lift,buy,metal switch I1,18x18x20,0.04,5,
-41,Axis lift low switch,base,buy,metal switch I1,18x18x20,0.04,5,
-42,Axis lift post,base,bar,S275,25x25x2555,4.5128,,tube 25 x 25 x 2.5
-43,Axis lift post 2,base,bar,S275,25x25x2555,4.5128,,tube 25 x 25 x 2.5
-44,Axis lift post 3,base,bar,S275,25x25x2555,4.5128,,tube 25 x 25 x 2.5
-45,Axis lift post 4,base,bar,S275,25x25x2555,4.5128,,tube 25 x 25 x 2.5
-46,Axis lift wall out,base,sheet,plywood,599x9x2525,8.4426,,
-47,Axis lift wall left,base,sheet,plywood,9x731x2525,10.7978,,
-48,Axis lift wall right,base,sheet,plywood,9x731x2525,10.7978,,
-49,Axis lift roof,base,sheet,plywood,599x740x9,2.5931,,
-50,Axis lift wall in,base,sheet,S275,581x1.5x385,2.1667,,
-51,Axis lift door,base,sheet,polycarbonate,328x9x208,0.7368,,
-52,Axis lift door lock,base,buy,door lock,34x34x80,0.35,161.2,
-53,Axis lift control box,base,buy,control box small,90x100x100,0.6,32.11,
+1,Axis lift foot,base,bar,S275,282x300x10,6.6113,,
+2,Axis lift mast,base,bar,S275,80x80x2478,17.9739,,tube 80 x 80 x 3
+3,Axis lift head,base,mill,S275,175x80x12,1.2566,,
+4,Axis lift motor bracket,base,mill,S275,74x64x8,0.2247,,
+5,Axis lift home bracket,base,sheet,S275,74x41x74,0.1179,,
+6,Axis lift home,base,buy,inductive sensor M8,15x30x15,0.05,0,PR08-2DP. Its face stands 1 mm in front of the flag
+7,Axis lift slide front,Axis lift,mill,EN AW-6082,10x120x340,1.0608,,
+8,Axis lift slide back,Axis lift,mill,EN AW-6082,10x120x340,1.0608,,
+9,Axis lift slide left,Axis lift,mill,EN AW-6082,88x16x340,1.2517,,
+10,Axis lift shoe,Axis lift,mill,POM-C,50x6.9x50,0.0215,,
+11,Axis lift shoe 2,Axis lift,mill,POM-C,50x6.9x50,0.0215,,
+12,Axis lift slide right,Axis lift,mill,EN AW-6082,88x16x340,1.2517,,
+13,Axis lift shoe 3,Axis lift,mill,POM-C,50x6.9x50,0.0215,,
+14,Axis lift shoe 4,Axis lift,mill,POM-C,50x6.9x50,0.0215,,
+15,Axis lift home flag,Axis lift,sheet,S275,40x2x40,0.0251,,"steel, so that the sensor sees it from 1 mm"
+16,Axis lift shoe 5,Axis lift,mill,POM-C,6.9x50x50,0.0215,,
+17,Axis lift shoe 6,Axis lift,mill,POM-C,6.9x50x50,0.0215,,
+18,Axis lift shoe 7,Axis lift,mill,POM-C,6.9x50x50,0.0215,,
+19,Axis lift shoe 8,Axis lift,mill,POM-C,6.9x50x50,0.0215,,
+20,Axis lift beam,Axis lift,bar,EN AW-6082,40x656x40,0.7864,,tube 40 x 40 x 3
+21,Axis lift strip,Axis lift,mill,POM-C,20x685x12,0.2318,,
+22,Axis lift strip 2,Axis lift,mill,POM-C,20x685x12,0.2318,,
+23,Axis lift arm,Axis lift,bar,EN AW-6082,313x40x30,0.3245,,tube 40 x 30 x 3
+24,Axis lift shim,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+25,Axis lift strip nut,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+26,Axis lift shim 2,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+27,Axis lift strip nut 2,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+28,Axis lift arm 2,Axis lift,bar,EN AW-6082,313x40x30,0.3245,,tube 40 x 30 x 3
+29,Axis lift shim 3,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+30,Axis lift strip nut 3,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+31,Axis lift shim 4,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+32,Axis lift strip nut 4,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+33,Axis lift arm 3,Axis lift,bar,EN AW-6082,313x40x30,0.3245,,tube 40 x 30 x 3
+34,Axis lift shim 5,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+35,Axis lift strip nut 5,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+36,Axis lift shim 6,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+37,Axis lift strip nut 6,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+38,Axis lift arm 4,Axis lift,bar,EN AW-6082,313x40x30,0.3245,,tube 40 x 30 x 3
+39,Axis lift shim 7,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+40,Axis lift strip nut 7,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+41,Axis lift shim 8,Axis lift,buy,shim ring 5x10x1,10x10x1,0.0005,0.1,
+42,Axis lift strip nut 8,Axis lift,buy,rivet nut M5 long,6.8x6.8x14,0.004,0.12,
+43,Axis lift side guide,Axis lift,bar,EN AW-6082,4x678x60,0.4393,,
+44,Axis lift side guide 2,Axis lift,bar,EN AW-6082,4x678x35,0.2563,,
+45,Axis lift ball stop,Axis lift,mill,EN AW-6082,60x24x24,0.0882,,threads M6 for the ball and M8 x 1 for the sensor
+46,Axis lift ball,Axis lift,buy,spring plunger M6,6x6x15,0.004,0.6804,its ball snaps into a hole in the floor of the tray and holds it with 15 N
+47,Axis lift tray sensor,Axis lift,buy,inductive sensor M8,15x15x30,0.05,0,PR08-2DP. The lift goes up only while it sees the pad of steel in the floor of the tray
+48,Axis lift head block,base,mill,EN AW-6082,50x52x26,0.1407,,
+49,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,9,
+50,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,9,
+51,Axis lift bearing ring,base,buy,retaining ring 28,29.2x29.2x1.2,0.002,0.1,
+52,Axis lift screw,base,turn,S275,16x16x2211,3.4468,10.02,"M12 x 1 at its upper end, above it a hexagon for a socket: with it a person brings a stuck tray down"
+53,Axis lift screw nut,base,buy,nut M12 x 1,21x21x7,0.012,1.2,
+54,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,42.4,
+55,Axis lift coupling,base,buy,coupling,25x25x26,0.05,2.286,
+56,Axis lift nut housing,Axis lift,mill,EN AW-6082,54x56x86,0.5089,,thread M8 x 1 for the sensor
+57,Axis lift nut,Axis lift,turn,bronze,28x28x24,0.0639,14.18,two flats 24 apart
+58,Axis lift catch nut,Axis lift,buy,catch nut M16,24.2x24x14.8,0.033,0.1116,"hexagon 24 across flats, 4 mm under the bronze nut. A sensor sees when the gap gets smaller than 2.5 mm"
+59,Axis lift gap switch,Axis lift,buy,inductive sensor M8,15x30x15,0.05,0,PR08-2DP. It sees the lower edge of the catch nut. When the bronze has worn by 1.5 mm the edge has passed it
+60,Axis lift post,base,bar,S275,25x25x2519,4.4492,,tube 25 x 25 x 2.5
+61,Axis lift post foot,base,bar,S275,70x70x6,0.2263,,
+62,Axis lift post 2,base,bar,S275,25x25x2519,4.4492,,tube 25 x 25 x 2.5
+63,Axis lift post foot 2,base,bar,S275,70x70x6,0.2263,,
+64,Axis lift post 3,base,bar,S275,25x25x2519,4.4492,,tube 25 x 25 x 2.5
+65,Axis lift post foot 3,base,bar,S275,70x70x6,0.2263,,
+66,Axis lift post 4,base,bar,S275,25x25x2519,4.4492,,tube 25 x 25 x 2.5
+67,Axis lift post foot 4,base,bar,S275,70x70x6,0.2263,,
+68,Axis lift rail,base,bar,S275,25x689.5x25,1.2178,,tube 25 x 25 x 2.5
+69,Axis lift rail 2,base,bar,S275,25x689.5x25,1.2178,,tube 25 x 25 x 2.5
+70,Axis lift rail 3,base,bar,S275,531x25x25,0.9379,,tube 25 x 25 x 2.5
+71,Axis lift rail 4,base,bar,S275,531x25x25,0.9379,,tube 25 x 25 x 2.5
+72,Axis lift rail 5,base,bar,S275,531x25x25,0.9379,,tube 25 x 25 x 2.5
+73,Axis lift rail 6,base,bar,S275,25x25x305,0.5387,,tube 25 x 25 x 2.5
+74,Axis lift head nut,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+75,Axis lift head nut 2,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+76,Axis lift wall out,base,sheet,plywood,599x9x2517,8.3679,,a wide washer M6 under every head
+77,Axis lift wall left,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
+78,Axis lift wall right,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
+79,Axis lift roof,base,sheet,plywood,599x750x9,2.6043,,a wide washer M6 under every head
+80,Axis lift plug plate,base,bar,EN AW-6082,50x84x10,0.0943,,
+81,Axis lift roof plug,base,print,PETG,40x60x11,0.0141,,comes out when the screw has to be turned by hand
+82,Axis lift wall nut,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+83,Axis lift wall nut 2,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+84,Axis lift wall nut 3,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+85,Axis lift wall nut 4,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+86,Axis lift wall nut 5,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+87,Axis lift wall nut 6,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+88,Axis lift wall nut 7,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+89,Axis lift wall nut 8,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+90,Axis lift wall nut 9,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+91,Axis lift wall nut 10,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+92,Axis lift wall nut 11,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+93,Axis lift wall nut 12,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+94,Axis lift wall nut 13,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+95,Axis lift wall nut 14,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+96,Axis lift wall nut 15,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+97,Axis lift wall nut 16,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+98,Axis lift wall nut 17,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+99,Axis lift wall nut 18,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+100,Axis lift wall nut 19,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+101,Axis lift wall nut 20,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+102,Axis lift wall nut 21,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+103,Axis lift wall nut 22,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+104,Axis lift wall nut 23,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+105,Axis lift wall nut 24,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+106,Axis lift wall nut 25,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+107,Axis lift wall nut 26,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+108,Axis lift wall nut 27,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+109,Axis lift wall nut 28,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+110,Axis lift wall nut 29,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+111,Axis lift wall nut 30,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+112,Axis lift wall nut 31,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+113,Axis lift wall nut 32,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+114,Axis lift wall nut 33,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+115,Axis lift wall nut 34,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
+116,Axis lift wall nut 35,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+117,Axis lift wall nut 36,base,buy,rivet nut M6,8.8x15.5x8.8,0.006,0.0467,
+118,Axis lift wall nut 37,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+119,Axis lift wall nut 38,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+120,Axis lift wall nut 39,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+121,Axis lift wall nut 40,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+122,Axis lift wall nut 41,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
+123,Axis lift wall foot,base,sheet,S275,581x1.5x60,0.4105,,
+124,Axis lift foot rivets,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+125,Axis lift foot rivets 2,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+126,Axis lift wall in,base,sheet,S275,581x1.5x355,1.9416,,
+127,Axis lift wall rivets,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+128,Axis lift wall rivets 2,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+129,Axis lift mouth,base,sheet,S275,350x120x228,0.7748,,
+130,Axis lift mouth rivets,base,buy,blind rivet 3.2x6,276.4x6.5x6.4,0.0032,0.12,4 pieces
+131,Axis lift mouth rivets 2,base,buy,blind rivet 3.2x6,6.4x6.5x106.4,0.0024,0.09,3 pieces
+132,Axis lift mouth lid,base,sheet,S275,334x168x59,0.673,,
+133,Axis lift lid rivets,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+134,Axis lift lid rivets 2,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+135,Axis lift door,Axis lift door,sheet,polycarbonate,366x6x208,0.5481,,
+136,Axis lift hinge bar,base,bar,EN AW-6082,10x8x120,0.0259,,
+137,Axis lift hinge plate,Axis lift door,bar,EN AW-6082,10x8x120,0.0259,,
+138,Axis lift door hinge,base,buy,hatch hinge,10.3x2x120,0.05,16.95,
+139,Axis lift door hinge leaf,Axis lift door,buy,S275,9.8x2x120,0.02,,the other leaf of the same hinge
+140,Axis lift door lock,base,buy,guard lock body,44x42x192,0.484,161.09,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+141,Axis lift door lock plate,base,mill,S275,17x42x160,0.482,,one piece or welded from three
+142,Axis lift door handle,Axis lift door,mill,EN AW-6082,40x30x20,0.0646,,
+143,Axis lift door lock key,Axis lift door,buy,radius actuator,40x49.4x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+144,Axis lift door lock key pin,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+145,Axis lift door lock key pin 2,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,

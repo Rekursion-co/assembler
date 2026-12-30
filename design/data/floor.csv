@@ -1,0 +1,21 @@
+what,x0,x1,y0,y1,high,free_x0,free_x1,free_y0,free_y1,basis,why
+Cabinet D1,1020,1820,3250,3550,1950,1020,1820,3550,4950,src/electrical.py,its door opens away from the line and is as wide as the cabinet
+Cabinet D2,2500,3300,3250,3550,1950,2500,3300,3550,4950,src/electrical.py,its door opens away from the line and is as wide as the cabinet
+Power cabinet,3900,4700,3250,3550,1950,3900,4700,3550,4950,src/electrical.py,its door opens away from the line and is as wide as the cabinet
+Cells cabinet,6100,6400,1100,1900,1200,6400,7800,1100,1900,assumed,"supplies, contactors and safety controller of the four cells (Electrical/Cells). The right end of the guard has no door"
+Lifting table,5327,5887,3090,3950,720,5327,5887,3950,4750,offer,"stands before the pallet hatch of the mill cell, a full pallet slides onto it (Mill/inputs/more.csv)"
+Steps and platform,-2453,-53,950,2050,923,-3453,-2453,950,2050,Frame/guard_extra.csv,"way up to the floor of the aisle, 923 mm above the slab"
+Extractor for fumes,-1150,-250,2470,2970,1600,-1750,-1150,2470,2970,"size assumed, measure it","only fumes. A pipe leads the air outside, at least 3 m from any window (Papers/Fumes.md)"
+Extractor for chips,-1150,-250,3170,3670,1600,-1750,-1150,3170,3670,"size assumed, measure it",only chips. The bag comes off to the left
+Water separator,-650,-250,3720,4120,650,-1250,-650,3720,4120,inputs/kits_to_buy.csv,"for fine aluminium dust, in the hose before the extractor for chips"
+Solder bench,-1500,-300,0,600,900,-1500,-300,-1000,0,inputs/kits_to_buy.csv,hood on the bench. One damper gives the air either to this bench or to the glue bench
+Glue bench,-3300,-2100,0,600,900,-3300,-2100,-1000,0,inputs/kits_to_buy.csv,"hood on the bench, nothing hot on it"
+Tray lift,996,1595,-862,-81,2525,996,1595,-1862,-862,Lift/data/shapes.csv,"its door is in the front, a person puts a tray of 15 kg on the platform"
+Platform of the axis cell,96,984,-2018,-216,2184,96,984,-2818,-2018,Axis/inputs/more.csv,"five steps, a deck of 610 x 914 mm at 1,270 mm and a rail at 2,184 mm on three sides, on wheels that lock. A person stands before the hatch of the axis cell, in front of the hood of the guard. It may stand elsewhere as long as the hatch is shut"
+Axis cabinet,1630,2430,-385,-85,1200,1630,2430,-1785,-385,Electrical/AxisCabinet,"for tray lift, axis cell and the computer of the long mill. Its door is as wide as the cabinet. Left of the lift a hood of the guard is in the way"
+Long mill,7805,9632,1406,4958,1494,6505,7805,1406,4958,LongMill/data/shapes.csv,"two sliding doors, and room for a hoist. Turned half round, x and y are the place of its zero point"
+"Long mill, service side",7805,9632,1406,4958,1494,9632,10432,1406,4958,LongMill/data/shapes.csv,its cabinet and its chip bin
+"Long mill, hatch",7955,9215,1406,1568,990,7955,9215,-1594,1406,LongMill/data/shapes.csv,"bars of 3 m go in here, on two roller stands"
+door front,,,,,,3014,4028,-1895,-81,src/guard.py,sweep of the door and room beside it
+door back,,,,,,-28,986,3081,4895,src/guard.py,sweep of the door and room beside it
+door left end,,,,,,-1890,-53,981,2019,src/guard.py,sweep of the door and room beside it

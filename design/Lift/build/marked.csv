@@ -1,0 +1,6 @@
+no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_deep_mm,thread_mm,free_behind_mm,behind,torque_Nm,face,area,holes_already_there,measure_after
+1,43,Axis lift foot,no,floor slab,4,M10,,anchor,10,60,,100,"concrete, 100 mm at least (assumption)",ask,x 1326 y -312; x 1561 y -312; x 1326 y -562; x 1561 y -562,,,"the mast stands upright within 1 mm over its height in both directions, thin sheet under the foot if not"
+2,21,Axis lift post foot,no,floor slab,1,M10,,anchor,10,60,,100,"concrete, 100 mm at least (assumption)",ask,x 1053 y -131.5,,,"the posts stand upright within 2 mm over their height, 11 mm of air to the guard"
+3,21,Axis lift post foot 2,no,floor slab,1,M10,,anchor,10,60,,100,"concrete, 100 mm at least (assumption)",ask,x 1538 y -131.5,,,"the posts stand upright within 2 mm over their height, 11 mm of air to the guard"
+4,21,Axis lift post foot 3,no,floor slab,1,M10,,anchor,10,60,,100,"concrete, 100 mm at least (assumption)",ask,x 1053 y -775,,,"the posts stand upright within 2 mm over their height, 11 mm of air to the guard"
+5,21,Axis lift post foot 4,no,floor slab,1,M10,,anchor,10,60,,100,"concrete, 100 mm at least (assumption)",ask,x 1538 y -775,,,"the posts stand upright within 2 mm over their height, 11 mm of air to the guard"

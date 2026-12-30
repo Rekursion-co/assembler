@@ -1,0 +1,5 @@
+cell,group,leads,kind,bend_at,clamp_moving,clamp_still,why
+LongMill,Bridge,W.*,"chain 25 x 57, bend 75",high,-688.5 1965 628.5 -615.5 1985 663.5,-688.5 1885 478.5 -615.5 1905 513.5,"lies in the lower tray. Motor cables on one side of a divider, encoders and sensors on the other"
+LongMill,Bridge,(?!W).*,loop in spiral wrap,high,-688 1965 798.5 -626 1985 844.5,-688 1885 678.5 -626 1905 724.5,"suction hose of 46 mm with water and air beside it, in the upper tray"
+LongMill,X,W.*,"chain 25 x 38, bend 75",high,-47 1986 1315 -27 2040 1350,-84 1986 1165 -64 2040 1200,"lies on the beam, behind the motor of the Z axis"
+LongMill,X,(?!W).*,loop in spiral wrap,high,-47 1922 1304 -27 1984 1350,-84 1922 1165 -64 1984 1211,"suction, water and air of the head, beside the chain"

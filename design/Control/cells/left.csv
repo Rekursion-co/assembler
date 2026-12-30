@@ -1,0 +1,9 @@
+cell,channel,reason
+Gauge,Camera,no picture program for the trays exists yet. The jaws prove that a part is there
+Lathe,Glass scale,not used yet: the program counts the turns of the motor. The registers of its counter ENC2 are not published. Ask the maker before you order it
+Lathe,Gauge,"its reading corrects the next pass. That needs the first ground screw, trial on the machine"
+Lathe,Touch probe,used in the list of short parts only after the collet jaws are known
+Motors,Camera,no picture program for the strip exists yet. The height of the stack proves each sheet
+Motors,Laser source state,the interface of the source is not published. Its two contacts ready and fault are used
+Motors,Press heater relay,the relay of a heater
+Motors,Oven heater relay,the relay of a heater

@@ -10,6 +10,7 @@ use crate::judge::{Finding, least, most, none};
 use crate::table::{Design, Edit, Row, found, num, numbers, re};
 
 const TABLE: &str = "../planning/first_line.csv";
+const SENSORS: &str = "../planning/first_sensors.csv"; // ours, bought or none, for each place of our own sensors in the first line
 const LINES: &str = "data/cost_lines.csv";
 /// Reserve of 20 % on everything. Freight and duty of 9 % (planning/freight.csv) and spares of 5 % on what comes ready-made.
 pub const RESERVE: f64 = 1.2;
@@ -34,15 +35,15 @@ const MODULES: [(&str, &str); 12] = [
     ("LC3", "4-channel load cell transmitter, RS485"),
     ("ENC2", "2-channel pulse counter, RS485"),
     ("NET8", "unmanaged 8 port switch, 24 V"),
-    ("TC1", "temperature controller 48x48, RS485"),
+    ("TC1", "temperature controller 48x48, 24 V, RS485"),
     ("PSU5", "DDR-15G-5"),
 ];
 
 /// Cable that is bought over cable that is planned, and area that is anodised over the area of the list.
 const SPARE: f64 = 1.1;
 const ANODISE: f64 = 1.07;
-/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 40 m of hose at 17.27, of 1,618.
-const HOOD: f64 = (16.50 + 40.0 / 12.0 * 17.27) / 1618.0;
+/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 45 m of hose at 17.27, of 1,704.
+const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
 /// Own circuit boards of a single machine, design/Boards.
 const BOARDS: [(&str, &str); 2] =
     [("C-Forge-verification", "C-Forge-golden-bridge"), ("C-Offline-controls", "C-Offline-spring-connector")];
@@ -52,6 +53,13 @@ type Use = BTreeMap<String, f64>;
 /// The places of the table with one of these states.
 pub fn places(d: &Design, state: &str) -> BTreeSet<String> {
     d.rows(TABLE).iter().filter(|r| &r["state"] == state).map(|r| r["place"].into()).collect()
+}
+
+/// Every place that the first line is built without: what waits, and the options that nobody has asked for yet.
+pub fn away(d: &Design) -> BTreeSet<String> {
+    let mut all = places(d, "waits");
+    all.extend(places(d, "option"));
+    all
 }
 
 /// Is this line one that comes ready-made? Freight, duty and spares are counted on those only.
@@ -167,7 +175,12 @@ fn uses(d: &Design) -> Vec<Use> {
             d.rows(&f).iter().map(|r| (r["slot"].into(), r["terminal"].into())).collect();
         for (_, t) in &slots {
             let short = t.split(' ').next().unwrap_or("");
-            let name = MODULES.iter().find(|k| k.0 == short).map_or(t.as_str(), |k| k.1);
+            let mut name = MODULES.iter().find(|k| k.0 == short).map_or(t.as_str(), |k| k.1);
+            // a rail with a feed of its own for the controller takes the type for 230 V
+            let cores = d.rows(&f.replace("terminals", "cores"));
+            if short == "TC1" && cores.iter().any(|r| &r["device_terminal"] == "P-C1:L") {
+                name = "temperature controller 48x48, RS485";
+            }
             take("control", name, &place, 1.0);
         }
         take("central", "Rails, ducts, terminals, labels", &place, 1.0);
@@ -296,6 +309,15 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
     let lines = d.rows(LINES);
     let price = |n: &str| lines.iter().find(|l| &l["name"] == n).map_or(f64::NAN, |l| l.f("each_USD"));
     let docks = |m: &str, n: f64| if m == "N02" && wait.contains("N02-D") { n * GROUP / DOCKS } else { 0.0 };
+    let sensors = d.rows(SENSORS);
+    let buys = |kind: &str, r: &Row| {
+        (sensors.iter()).any(|s| {
+            s["kind"] == *kind
+                && s["place"] == r["machine"]
+                && s["item"] == r["item"]
+                && ["bought", "none"].contains(&&s["first_line"])
+        })
+    };
     match kind {
         "R1" => {
             let modules = ["26244", "25821", "26211", "Modbus RTU Relay (D)", "DDR-60G-12", "DDR-15G-5"];
@@ -318,8 +340,11 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
         "T1" | "G1" => {
             let (mut old, mut n) = (0.0, 0.0);
             for r in d.rows(&format!("../electronics/{kind}/use.csv")).iter().filter(|r| &r["use"] == "yes") {
-                let q =
-                    if wait.contains(&r["machine"]) { r.f("quantity") } else { docks(&r["machine"], r.f("quantity")) };
+                let q = if wait.contains(&r["machine"]) || buys(kind, r) {
+                    r.f("quantity")
+                } else {
+                    docks(&r["machine"], r.f("quantity"))
+                };
                 old += q * price(&r["old"]);
                 n += q * r["sensors"].split(' ').count() as f64;
             }
@@ -328,8 +353,11 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
         _ => {
             let (mut old, mut n) = (0.0, 0.0);
             for r in d.rows(&format!("../electronics/{kind}/fit.csv")).iter().filter(|r| &r["fits"] != "no") {
-                let q =
-                    if wait.contains(&r["machine"]) { r.f("quantity") } else { docks(&r["machine"], r.f("quantity")) };
+                let q = if wait.contains(&r["machine"]) || buys(kind, r) {
+                    r.f("quantity")
+                } else {
+                    docks(&r["machine"], r.f("quantity"))
+                };
                 old += q * price(&r["bought"]);
                 n += q;
             }
@@ -340,7 +368,7 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
 
 /// The first line as it is planned: some places wait, and some motors come as a bought kit although the motor cell could make them.
 pub fn first(d: &Design) -> Design {
-    without(d, &places(d, "waits")).with(
+    without(d, &away(d)).with(
         "Motors/inputs/replaces.csv",
         Edit::Rows(Arc::new(|t| {
             t.iter_mut().filter(|r| r.get("first_line") == Some("buy")).for_each(|r| r.set("pieces", 0));
@@ -349,18 +377,18 @@ pub fn first(d: &Design) -> Design {
 }
 
 /// The same design with a longer list of places that wait.
-pub fn waiting(d: &Design, wait: &BTreeSet<String>) -> Design {
-    let wait = wait.clone();
+pub fn working(d: &Design, place: &str) -> Design {
+    let place = place.to_string();
     d.with(
         TABLE,
         Edit::Rows(Arc::new(move |t| {
-            t.iter_mut().filter(|r| wait.contains(&r["place"])).for_each(|r| r.set("state", "waits"));
+            t.iter_mut().filter(|r| r["place"] == place).for_each(|r| r.set("state", "works"));
         })),
     )
 }
 
 /// The same design without the places of a list: shorter price list, fewer motors, drives and own boards.
-fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
+pub fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
     let lines = d.rows(LINES);
     let less = gone(d, wait);
     let whole = total(&lines, |i| less[i]);
@@ -446,7 +474,7 @@ pub fn prices(d: &Design) -> BTreeMap<String, f64> {
 
 pub fn run(d: &Design) -> Vec<Finding> {
     let table = d.rows(TABLE);
-    let wait = places(d, "waits");
+    let wait = away(d);
     let machines = d.rows("../planning/machines.csv");
     let mut bad: Vec<String> = vec![];
     for m in machines.iter() {
@@ -455,11 +483,14 @@ pub fn run(d: &Design) -> Vec<Finding> {
             bad.push(format!("{} stands {n} times in the table", &m["id"]));
         }
     }
-    let cells = ["mill cell", "motor cell", "gauge cell"];
+    let cells = ["mill cell", "motor cell", "gauge cell", "lathe cell"];
     for r in table.iter() {
         let known = ["N02-D", "Winding"].contains(&&r["place"]) || machines.iter().any(|m| m["id"] == r["place"]);
-        if !known || !["waits", "could wait", "works"].contains(&&r["state"]) {
+        if !known || !["waits", "option", "works"].contains(&&r["state"]) {
             bad.push(format!("{}: unknown place or state", &r["place"]));
+        }
+        if &r["state"] == "option" && (r["why"].is_empty() || r["what_gets_worse"].is_empty()) {
+            bad.push(format!("the option {} does not say what it adds", &r["place"]));
         }
         if &r["state"] == "waits" {
             let heirs: Vec<&str> = r["job_goes_to"].split(", ").filter(|h| !h.is_empty()).collect();
@@ -471,6 +502,30 @@ pub fn run(d: &Design) -> Vec<Finding> {
                     bad.push(format!("{h} takes the job of {}, but is not there", &r["place"]));
                 }
             }
+        }
+    }
+
+    // each of our own sensors: made or bought in the first line, and nobody forgotten
+    let sensors = d.rows(SENSORS);
+    for (kind, file, column, no) in [
+        ("T1", "use", "use", "no"),
+        ("G1", "use", "use", "no"),
+        ("I1", "fit", "fits", "no"),
+        ("F1", "fit", "fits", "no"),
+    ] {
+        let places = d.rows(&format!("../electronics/{kind}/{file}.csv"));
+        let here = |r: &&Row| r[column] != *no && !wait.contains(&r["machine"]);
+        for r in places.iter().filter(here) {
+            let said = (sensors.iter())
+                .filter(|s| s["kind"] == *kind && s["place"] == r["machine"] && s["item"] == r["item"])
+                .filter(|s| ["ours", "bought", "none"].contains(&&s["first_line"]) && !s["why"].is_empty())
+                .count();
+            if said != 1 {
+                bad.push(format!("{kind} at {} {}: {said} words in first_sensors.csv", &r["machine"], &r["item"]));
+            }
+        }
+        if sensors.iter().filter(|s| s["kind"] == *kind).count() != places.iter().filter(here).count() {
+            bad.push(format!("first_sensors.csv has places of {kind} that nothing else knows"));
         }
     }
 
@@ -546,7 +601,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
 
     vec![
         none("first_line.table", "Faults in the table of machines that the first line has", "faults", &bad, 3)
-            .basis("planning/first_line.csv against planning/machines.csv"),
+            .basis("planning/first_line.csv against planning/machines.csv, first_sensors.csv against use.csv and fit.csv"),
         none("first_line.needed", "Places that wait although something needs them", "faults", &need, 3)
             .basis("inputs/line.csv, interlocks of Control/plant.json, needs in study/Continuity/graph.csv"),
         none("first_line.adds_up", "Lines of the price list of which the machines use more than there is", "lines", &over, 3)

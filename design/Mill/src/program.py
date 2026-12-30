@@ -8,7 +8,7 @@ the largest blanks at each height and put back, the pallet back into the store, 
 import math
 import sys
 
-from cell import CHANGE, DISC, HOME, NOSE, PALLET, PICK, PITCH, POCKETS, RING, SETTER, STORE, SWAP, TAKE, TOP, XP, XS, YS, YT  # fmt: skip
+from cell import CHANGE, DISC, HOME, LEAVE, NOSE, PALLET, PICK, PITCH, POCKETS, RING, SETTER, STORE, SWAP, TAKE, TOP, XP, XS, YS, YT, follow  # fmt: skip
 from kit import table, write
 
 ZUP = 537.0  # nose at the top
@@ -18,11 +18,12 @@ WORK = (468.0, 236.0, 100.0)  # room for blanks on a pallet, with the board
 STRIP, LOW = 32.0, 72.0  # the front strip of a pallet, and how high blanks may be there: the arm of the next one passes
 GROOVE = -108.0  # line of the groove for the pin of the arm, from the middle of the pallet
 SHELVES = 3
+PALLET_X, PALLET_Y, FREE = 500.0, 240.0, 4.2  # the probe begins 3 mm before a face that may lie 1.2 mm beside its place
 DECK = TOP + PALLET + SPOIL
 
 
 def cutters():
-    """What stands in the disc: every cutter, the reamer and boring head by turns, and the probe. (id, long, reach, radius, radius of the shank, cuts with its side)"""
+    """What stands in the disc: every cutter, the reamer and boring head by turns, and the probe. (id, long, reach, radius, radius of the shank, goes round a blank)"""
     out = []
     for r in table('inputs/cutters.csv'):
         out.append(
@@ -32,7 +33,7 @@ def cutters():
                 float(r['reach']),
                 float(r['dia']) / 2,
                 float(r['shank']) / 2,
-                r['kind'] in ('mill', 'feed', 'chamfer'),
+                r['kind'] in ('mill', 'feed', 'chamfer', 'probe'),
             )
         )
     return out
@@ -86,10 +87,12 @@ class Program:
         self.do('arm back', s, {'Arm': 0, 'Pallet': 0})
 
     def tool(self, i, name, back=False):
-        """Pocket i comes to the spindle at the side of the beam. The spindle goes down over it, and leaves sideways."""
+        """Pocket i comes to the spindle at the side of the beam. The spindle goes down over it, and leaves sideways.
+        The disc turns with it, so that the holder goes straight out between the arms of its clip."""
         s = 'change'
         out = TAKE + 80
         turn = {'Disc': (PICK - 360.0 * i / POCKETS) % 360}
+        leave = [self.x(TAKE + d) | {'Disc': (follow(d) - 360.0 * i / POCKETS) % 360} for d in LEAVE]
         place = f'{TAKE:.3f} {YS:g} {CHANGE:g}'
         if not back:
             self.do('table away, spindle to the disc', s, self.z(ZUP) | self.y(SWAP) | turn | self.x(TAKE))
@@ -97,22 +100,26 @@ class Program:
             self.do('spindle clamps', s, piece=f'tool {name}', act='gone')
             self.do('spindle clamps', s, piece=f'tool in the spindle {name}', act='make', by=place)
             self.do('spindle clamps', s, piece=f'tool in the spindle {name}', act='put', by='Z')
-            self.do('out of the clip', s, self.x(out))
+            for to in leave:
+                self.do('out of the clip', s, to)
+            self.do('away from the disc', s, self.x(out))
             self.do('up', s, self.z(ZUP))
         else:
             self.do('table away, spindle up', s, self.z(ZUP) | self.y(SWAP))
-            self.do('beside the disc', s, self.x(out) | turn)
+            self.do('beside the disc', s, leave[-1] | self.x(out))
             self.do('down', s, self.z(CHANGE))
-            self.do('into the clip', s, self.x(TAKE))
+            self.do('to the clip', s, leave[-1])
+            self.do('into the clip', s, leave[0])
+            self.do('into the clip', s, self.x(TAKE) | turn)
             self.do('spindle lets go', s, piece=f'tool in the spindle {name}', act='gone')
             self.do('spindle lets go', s, piece=f'tool {name}', act='make', by=place)
             self.do('spindle lets go', s, piece=f'tool {name}', act='put', by='Disc')
             self.do('up', s, self.z(ZUP))
 
-    def measure(self, i, long):
-        """The disc turns a little, so that the head stands between two clips."""
+    def measure(self, long):
+        """The disc stays as the tool has left it. So the head stands between two clips, and beside the thick probe if that is the next tool."""
         s = 'measure'
-        self.do('over the setter', s, self.x(XP + SETTER) | {'Disc': (PICK + 1.0 - 360.0 * i / POCKETS) % 360})
+        self.do('over the setter', s, self.x(XP + SETTER))
         self.do('touches it', s, self.z(310 + long))
         self.do('up', s, self.z(ZUP))
 
@@ -125,7 +132,13 @@ class Program:
         x, y = WORK[0] / 2, WORK[1] / 2
         if side:
             x, y = x + r + 0.6, y + r + 0.6
-        spots = [(-x, -y), (x, -y), (x, y), (-x, y), (-x, -y)]
+        left = -x
+        if (
+            name == 'P'
+        ):  # it begins FREE mm beside a blank, which may stand at the very edge of the pallet. To the right the X axis ends
+            left, y = -PALLET_X / 2 - r - FREE, PALLET_Y / 2 + r + FREE
+            x += 3.9
+        spots = [(left, -y), (x, -y), (x, y), (left, y), (left, -y)]
         self.do('to the corner', s, self.x(XP + spots[0][0]) | self.y(YS - spots[0][1]))
         self.do('down', s, self.z(over))
         if side:
@@ -133,7 +146,7 @@ class Program:
             for px, py in spots[1:]:
                 self.do('round the blanks', s, self.x(XP + px) | self.y(YS - py))
         self.do('up', s, self.z(over))
-        for px, py in ((x, y), (0, 0), (x, -y), (-x, y)):
+        for px, py in ((x, y), (0, 0), (x, -y), (left, y)):
             self.do('across the blanks', s, self.x(XP + px) | self.y(YS - py))
         self.do('up', s, self.z(ZUP))
 
@@ -215,7 +228,7 @@ def main():
                 if (k == 2 and i % 4) or DECK - SPOIL + high + 2 + long > ZUP + 0.1:
                     continue  # the third pallet with every fourth cutter. A cutter that is too long for these blanks stays in the disc
                 p.tool(i, t)
-                p.measure(i, long)
+                p.measure(long)
                 p.mill(t, long, reach, r, side, high)
                 p.tool(i, t, back=True)
             p.store(k)

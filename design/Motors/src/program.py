@@ -7,7 +7,7 @@ beyond the end of an axis. The order is the order of one motor. In the shop the 
 import math
 import sys
 
-from cell import ARM, AT, CARRIERS, HEAD_Y, NEST, WIND, PIVOT, RACK_Y, STRIP, Y
+from cell import ARM, AT, BLOCK, BLOCK_HALF, BLOCK_HIGH, CARRIERS, HEAD_Y, NEST, WIND, PIVOT, RACK_Y, STRIP, Y
 from kit import table, write
 
 AISLE = 700.0  # the hand travels on this line
@@ -312,6 +312,27 @@ class Program:
         self.visit('port', 4522, 690, max(self.low(940, self.height), 1061), self.half, 'motor', 'put')
         return self.rows
 
+    def force(self):
+        """The hand puts the force block under the press and under the pin, and back on its post. Nobody has to be there."""
+        x, y, z = BLOCK
+        q, high = 'carrier block', self.height
+        self.do('hand waits', self.tip(SWAP, AISLE, HIGH), station='block')
+        self.do('stands on its post', act='make', piece=q, by=f'{x:g} {y:g} {z:g}', station='block')
+        self.visit('block', x, y, self.low(z, high), self.half, q, 'take')
+        self.visit('press', AT['press'], Y, self.low(NEST, high), self.half, q, 'put')
+        self.do('plate on the block', {'Press Z': 164 - high}, station='press')
+        self.do('plate off the block', {'Press Z': 0}, station='press')
+        self.visit('press', AT['press'], Y, self.low(NEST, high), self.half, q, 'take')
+        self.visit('join', AT['join'], Y, self.low(NEST, high), self.half, q, 'put', by='Join table')
+        self.do('pin over the block', {'Join X': 24}, station='join')
+        self.do('pin on the block', {'Join Z': 1205 - NEST - high}, station='join')
+        self.do('pin off the block', {'Join Z': 0}, station='join')
+        self.do('head back', {'Join X': 0}, station='join')
+        self.visit('join', AT['join'], Y, self.low(NEST, high), self.half, q, 'take')
+        self.visit('block', x, y, self.low(z, high), self.half, q, 'put')
+        self.do('rests on its post', act='gone', piece=q, station='block')
+        return self.rows
+
 
 def main():
     sizes = {r['motor']: r for r in table('data/motors.csv')}
@@ -319,7 +340,7 @@ def main():
     magnets = {r['motor']: r for r in table('inputs/magnet_motors.csv')}
     needles = {r['motor']: r for r in table('inputs/needles.csv')}
     moves, pieces, busy = [], [], []
-    for name in ('M42B', 'M42P', 'M57B', 'M60B', 'M60F', 'M60S', 'M36', 'M20', 'M15', 'M15L'):
+    for name in ('M42B', 'M42', 'M42P', 'M57B', 'M57', 'M60B', 'M60', 'M60F', 'M60S', 'M36', 'M20', 'M15', 'M15L'):
         base = name.rstrip('B')
         f = lambda t, k: float(t[base][k])
         long = float(sizes[base]['length_mm'])
@@ -397,9 +418,13 @@ def main():
                 half=half,
                 high=high,
                 inner=0,
-                kg=round(float(sizes[base]['kg']) + 0.006 * brake, 3),
+                kg=round(float(sizes[base]['kg']) + 0.006 * (high - long), 3),
             ),
         ]
+    p = Program('force block', BLOCK_HALF, False, BLOCK_HIGH, 0, 0, BLOCK_HIGH)
+    moves += p.force()
+    kg = sum(float(r['kg']) for r in table('data/parts.csv') if r['group'] == 'carrier block')
+    pieces.append(dict(motor=p.motor, piece='carrier block', shape='square', half=BLOCK_HALF, high=BLOCK_HIGH, inner=0, kg=round(kg, 3)))  # fmt: skip
     write('data/moves.csv', moves)
     keys = list(pieces[0])
     write('data/pieces.csv', [{k: q.get(k, 0) for k in keys} for q in pieces])

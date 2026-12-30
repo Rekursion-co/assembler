@@ -1,0 +1,56 @@
+cell,key,value,unit,basis
+*,cabinet_x,6250,mm,"middle of the cells cabinet: outside the right end of the guard, which has no door. Assumption: the main layout has to keep 800 x 300 mm of floor free there"
+*,cabinet_y,1500,mm,the same
+*,cabinet_z,1350,mm,the height of the other three cabinets
+*,power_x,4300,mm,"middle of the power cabinet, POWER in design/src/electrical.py"
+*,power_y,3400,mm,the same
+*,power_z,1350,mm,the same
+*,building_A,32,A,"breaker of the building in front of the line. The filter of 36 A that planning/swaps.csv plans needs it"
+*,line_wait_s,15,s,"how long the line keeps its doors locked after its contactors have opened and the longest stop is over, see design/src/safetycircuit.py"
+Motors,front,Door frame,part,side of the aisle
+Motors,coast_s,1.5,s,"as for the line, longest stop there 0.71 s"
+Motors,run_down_s,4,s,"assumption: grinding wheel of 0.05 kg on a small motor, 9 J, friction 0.005 Nm. Has to stay under the time in which the doors of the line are locked. Measure it"
+Motors,wait_s,0,s,"no hatch with a lock: the doors of the line guard the open side of the cell"
+Motors,gland_hose_mm,8,mm,"outside of the hose for the cutting air. Assumption: no table names it. It has to be black, a clear one lets the light out"
+Mill,front,Pallet hatch,part,"side outside the guard, where a person loads the pallets"
+Mill,coast_s,3,s,"spindle_W and speed_up_s in design/Mill/inputs/process.csv: 2 s to stop the spindle, and a margin of one half"
+Mill,run_down_s,25,s,"calculated: shaft, holder and cutter 0.00016 kgm2 at 24000 rpm hold 505 J. Friction 0.016 Nm is an assumption. Measure it"
+Mill,wait_s,50,s,"twice the run-down. The drive may have failed, then nothing brakes the spindle"
+Lathe,front,Hatch,part,side of the aisle
+Lathe,coast_s,3,s,"the wheel of 0.8 kg holds 180 J at 3820 rpm. The drive takes it out in 2 s through the brake resistor"
+Lathe,run_down_s,30,s,"calculated: wheel 0.00225 kgm2, friction 0.03 Nm is an assumption. Measure it"
+Lathe,wait_s,60,s,twice the run-down. The speed module must see standstill as well
+Lathe,large_rpm_max,4400,rpm,"15 % over the 3820 rpm of a new large wheel of 150 mm at 30 m/s. That is 34.6 m/s, wheels are sold for 40"
+Lathe,small_rpm_max,17600,rpm,"10 % over the 16000 rpm of the small wheel of 36 mm, 33.2 m/s"
+Lathe,teeth,2,pieces,"of the disc on the wheel shaft: 293 Hz at 17600 rpm for each tooth, so 587 Hz. The sensor follows 1 kHz, the module 5 kHz"
+Lathe,zero_Hz,1,Hz,"lowest threshold of the speed module: 30 rpm"
+Gauge,front,Hatch,part,side of the aisle
+Gauge,coast_s,1.5,s,as for the line
+Gauge,run_down_s,4,s,"assumption: brush of 75 mm, 0.00002 kgm2 at 9000 rpm, 9 J, friction 0.005 Nm. Measure it"
+Gauge,wait_s,10,s,more than twice the run-down
+axis cabinet,cabinet_x,2030,mm,"middle of the cabinet of the second line: outside the guard, right of the lift, its back 4 mm off the guard. The place comes from design/src/floor.py"
+axis cabinet,cabinet_y,-235,mm,the same
+axis cabinet,cabinet_z,1350,mm,the height of the other cabinets
+axis cabinet,plug_x,2030,mm,"assumption: a socket for 230 V and 10 A that comes down from the ceiling over the cabinet, so no cable crosses the floor before the lift or a door of the guard"
+axis cabinet,plug_y,-235,mm,the same
+axis cabinet,plug_z,2300,mm,the same
+axis cabinet,plug_A,10,A,"plug and socket of the building, AS/NZS 3112. The sum of everything at its limit has to stay below it"
+Lift,front,Axis lift door,part,"side of a person who brings a tray"
+Lift,coast_s,0.5,s,"the slide moves with 10 mm/s and stops within 0.2 s at 50 mm/s2, data/axes.csv"
+Lift,run_down_s,1,s,"assumption: the brake shuts in 0.1 s, the supply needs up to 0.5 s until its 24 V are gone, and the thread holds itself. Measure it"
+Lift,wait_s,2,s,twice the run-down
+Axis,front,Hatch,part,"the hatch is 2.3 m above the floor. Who opens it stands on the platform with a rail and has the three buttons beside it"
+Axis,coast_s,2,s,"data/axes.csv: the hook needs 1.5 s from 150 mm/s at 100 mm/s2, and a margin of a third"
+Axis,run_down_s,1,s,"assumption: the table with two full trays holds 0.15 J, its screw stops it within 0.2 s. The three slides stand on threads that hold themselves. The supply needs up to 0.5 s until its 48 V are gone. Measure it"
+Axis,wait_s,2,s,twice the run-down
+long mill cabinet,cabinet_x,8545,mm,"middle of the cabinet of the long mill: behind the end of its housing that has no hatch, its back 20 mm off the sheet. Assumption: 1,400 mm of floor before its door stay free"
+long mill cabinet,cabinet_y,5128,mm,the same
+long mill cabinet,cabinet_z,1350,mm,the height of the other cabinets
+long mill cabinet,plug_x,8545,mm,"assumption: a socket for 230 V and 15 A that comes down from the ceiling over the cabinet"
+long mill cabinet,plug_y,5128,mm,the same
+long mill cabinet,plug_z,2300,mm,the same
+long mill cabinet,plug_A,15,A,"plug and socket of the building, AS/NZS 3112, 15 A. The sum of everything at its limit has to stay below it"
+LongMill,front,Door sill,part,"side of the two doors. The buttons stand in the middle between them, where a person sees through both"
+LongMill,coast_s,3,s,"as the mill cell: 2 s to stop the spindle, and a margin of one half. The bridge stops within 0.2 s, data/axes.csv"
+LongMill,run_down_s,25,s,"calculated: rotor, shaft and holder 3.2 kg cm2 at 24000 rpm hold 1,010 J and stand after 20 s with 0.04 Nm of friction (spindle_kgcm2 and spindle_drag in design/LongMill/inputs/process.csv, assumptions), and a margin of a quarter. Measure it"
+LongMill,wait_s,60,s,"lock_s in design/LongMill/inputs/process.csv: more than twice the run-down. The drive may have failed, then nothing brakes the spindle"

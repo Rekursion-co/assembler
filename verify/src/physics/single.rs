@@ -216,6 +216,10 @@ fn air(c: &Case) -> Vec<Finding> {
     let watts: f64 = table.iter().map(|r| r.f("loss_W")).sum();
     // what a run of the whole line takes on average from the mains ends as heat in the room: 1.4 kWh in 43 minutes
     let line = watts.max(2000.0);
+    // the four cells at their usual work, all at the same time. Supplies of this kind take 0.95 of volts times amps as power
+    let cells: f64 = c.d.rows("Electrical/Cells/circuits.csv").iter().map(|r| r.f("load_A") * 230.0 * 0.95).sum();
+    let alone = heat::room(line, &c.p, extracted, 8.0).last().copied().unwrap();
+    let line = line + cells;
     let usual = heat::room(line, &c.p, extracted, 8.0).last().copied().unwrap();
     let planned = table.iter().map(|r| r.f("room_C")).fold(f64::INFINITY, f64::min); // what the cabinets were calculated for
     let cold = |outside: f64| {
@@ -229,7 +233,7 @@ fn air(c: &Case) -> Vec<Finding> {
             .note("The air flow of the fans behind their mats is assumed"),
         most("physics.room", "Room after eight hours of work on a day of 28 °C, without cooling", usual, "°C", planned)
             .worst(format!("cooling of {:.1} kW keeps it at {planned:.0} °C, {:.1} kW when it is 35 °C outside", cold(28.0), cold(35.0)))
-            .basis("heat balance: 2 kW of the line, two people, lights, against walls and the air of the extraction")
+            .basis(format!("heat balance: 2 kW of the line, {:.1} kW of the four cells at their usual work, two people, lights, against walls and the air of the extraction. While the cells rest: {alone:.0} °C", cells / 1000.0))
             .note("No room is chosen yet. Volume and walls are assumed. The limit is the room for which the cabinets were calculated"),
     ]
 }

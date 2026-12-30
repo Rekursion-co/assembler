@@ -1,0 +1,145 @@
+case,danger,opening_mm,what,reaches_mm,way_mm,gets_in_at,touches
+line runs,group X,0 to 4,fingertip,2,more than 52,,no
+line runs,group Z,0 to 4,fingertip,2,more than 52,,no
+line runs,group Arm,0 to 4,fingertip,2,more than 52,,no
+line runs,group Clamp,0 to 4,fingertip,2,more than 52,,no
+line runs,group Pallet,0 to 4,fingertip,2,more than 52,,no
+line runs,group Table,0 to 4,fingertip,2,more than 52,,no
+line runs,group Disc,0 to 4,fingertip,2,more than 52,,no
+line runs,group Lift,0 to 4,fingertip,2,15,5237 2954 2,no
+line runs,group X,4 to 6,fingertip,10,more than 60,,no
+line runs,group Z,4 to 6,fingertip,10,more than 60,,no
+line runs,group Arm,4 to 6,fingertip,10,more than 60,,no
+line runs,group Clamp,4 to 6,fingertip,10,more than 60,,no
+line runs,group Pallet,4 to 6,fingertip,10,more than 60,,no
+line runs,group Table,4 to 6,fingertip,10,more than 60,,no
+line runs,group Disc,4 to 6,fingertip,10,more than 60,,no
+line runs,group Lift,4 to 6,fingertip,10,more than 60,,no
+line runs,group X,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Z,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Arm,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Clamp,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Pallet,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Table,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Disc,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Lift,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group X,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Z,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Arm,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Clamp,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Pallet,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Table,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Disc,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Lift,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group X,10 to 12,hand,100,more than 150,,no
+line runs,group Z,10 to 12,hand,100,more than 150,,no
+line runs,group Arm,10 to 12,hand,100,more than 150,,no
+line runs,group Clamp,10 to 12,hand,100,more than 150,,no
+line runs,group Pallet,10 to 12,hand,100,more than 150,,no
+line runs,group Table,10 to 12,hand,100,more than 150,,no
+line runs,group Disc,10 to 12,hand,100,more than 150,,no
+line runs,group Lift,10 to 12,hand,100,more than 150,,no
+line runs,group X,12 to 20,hand,120,more than 170,,no
+line runs,group Z,12 to 20,hand,120,more than 170,,no
+line runs,group Arm,12 to 20,hand,120,more than 170,,no
+line runs,group Clamp,12 to 20,hand,120,more than 170,,no
+line runs,group Pallet,12 to 20,hand,120,more than 170,,no
+line runs,group Table,12 to 20,hand,120,more than 170,,no
+line runs,group Disc,12 to 20,hand,120,more than 170,,no
+line runs,group Lift,12 to 20,hand,120,more than 170,,no
+line runs,group X,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Z,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Arm,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Clamp,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Pallet,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Table,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Disc,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Lift,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group X,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Z,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Arm,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Clamp,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Pallet,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Table,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Disc,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Lift,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group X,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Z,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Arm,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Clamp,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Pallet,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Table,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Disc,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Lift,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group X,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Z,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Arm,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Clamp,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Pallet,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Table,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Disc,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group Lift,0 to 4,fingertip,2,more than 52,,no
+person in the aisle,group X,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Z,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Arm,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Clamp,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Pallet,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Table,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Disc,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group Lift,4 to 6,fingertip,10,more than 60,,no
+person in the aisle,group X,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Z,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Arm,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Clamp,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Pallet,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Table,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Disc,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group Lift,6 to 8,finger up to the knuckle,20,more than 70,,no
+person in the aisle,group X,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Z,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Arm,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Clamp,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Pallet,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Table,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Disc,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group Lift,8 to 10,finger up to the knuckle,80,more than 130,,no
+person in the aisle,group X,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Z,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Arm,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Clamp,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Pallet,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Table,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Disc,10 to 12,hand,100,more than 150,,no
+person in the aisle,group Lift,10 to 12,hand,100,more than 150,,no
+person in the aisle,group X,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Z,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Arm,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Clamp,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Pallet,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Table,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Disc,12 to 20,hand,120,more than 170,,no
+person in the aisle,group Lift,12 to 20,hand,120,more than 170,,no
+person in the aisle,group X,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Z,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Arm,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Clamp,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Pallet,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Table,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Disc,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Lift,20 to 30,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group X,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Z,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Arm,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Clamp,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Pallet,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Table,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Disc,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Lift,30 to 40,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group X,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Z,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Arm,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Clamp,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Pallet,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Table,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Disc,40 to 120,arm up to the shoulder,850,more than 900,,no
+person in the aisle,group Lift,40 to 120,arm up to the shoulder,850,more than 900,,no

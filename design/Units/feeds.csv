@@ -211,6 +211,9 @@ feeds_N17_scale_puck_3,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57
 feeds_N17_scale_puck_4,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
 feeds_N17_scale_guide_pin_1,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
 feeds_N17_scale_guide_pin_2,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
+feeds_A-Datum-press_cell_seat_housing,A-Datum-press,,Load cell,"EN AW-6082, milled",28.0x28.0x9.6,4.83,7.5,"Seat for the cell, 7 mm deep, its floor flat to 0.02 mm. The slot lets the cable out.",1
+feeds_A-Datum-press_cell_seat_plunger,A-Datum-press,,Load cell,"steel C45, turned",19.6x19.6x5.5,0.93,2.1,"M5 thread for the stud of the nose, 4 mm deep. Turn the upper face last: it lies on the button. Grease the shaft.",1
+feeds_A-Datum-press_cell_seat_cover,A-Datum-press,,Load cell,"steel, bright flat 30x4",28.0x28.0x3.2,2.0,2.5,"Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M3x16 takes 3.4 mm of thread in the slide.",1
 feeds_N09_F4_plate,N09,N09/F4,Heater fan,stainless steel 1.5 mm,108.0x88.0x1.6,14.87,15.2,Closes the well from inside. The two middle holes carry the fan: check their distance against the fan that was delivered.,1
 feeds_N09_F4_well,N09,N09/F4,Heater fan,"stainless steel 1 mm, rolled",80.0x80.0x26.0,6.45,166.4,Keeps the insulation out of the well.,1
 feeds_N09_F4_washer_frame,N09,N09/F4,Heater fan,steel 1.5 mm,108.0x88.0x1.5,6.58,14.3,Counter plate on top of the roof.,1
@@ -331,7 +334,9 @@ feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-6082, sheet 1 mm, folded",5.6x221.6
 feeds_N17_cup_pad,N17,,Cup -720 -48,"closed-cell sponge rubber EPDM, 10 mm",60.0x60.0x10.0,8.64,36.0,Cut with a sharp tube or a printed template. Glue it to the manifold.,4
 feeds_E-Drive_spring_array_block,E-Drive,,Spring array,glass-epoxy G10,60.0x21.0x15.0,18.04,18.9,Drill the ten holes in one setting. Press the sleeves in until they stand flush.,1
 feeds_E-Harness_test_block_block,E-Harness,,test module,POM,15.0x30.0x14.0,5.92,6.3,,1
-feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.0x32.0x98.0,38.48,100.3,Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6 mm for the pinion. The lower end sits in a bearing 6004.,1
+feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.0x32.0x99.0,41.7,101.3,"Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6P9, 3.5 deep, for the pinion. The shoulder of 26 mm sits on the inner ring of the bearing. Order from below: pinion with its hub up and its set screw on the key, ring, bearing.",1
+feeds_N01_stub_shaft_distance_ring,N01,,Travel pinion,"steel, turned",26.0x26.0x5.0,1.07,3.4,Between the hub of the pinion and the inner ring of the bearing.,1
+feeds_N01_stub_shaft_bearing_plate,N01,,Travel pinion,"EN AW-6082, plate 16 mm",92.0x53.4x14.0,31.22,68.8,"Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.",1
 feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,"steel 2 mm, hardened",10.0x2.0x33.0,0.62,0.7,Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.,8
 feeds_belt_clamp_toothed_plate,N17,,Roof servo guide,EN AW-6082,25.0x22.0x6.0,2.97,3.3,"Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.",14
 feeds_belt_clamp_flat_plate,N17,,Roof servo guide,steel 4 mm,25.0x22.0x4.0,2.13,2.2,,14

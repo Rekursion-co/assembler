@@ -100,9 +100,10 @@ def loads(each=None):
     for cell, top in (('Motors', 915), ('Lathe', 1384), ('Gauge', 1384), ('Axis', 1970)):
         for q in rd(f'{cell}/data/on_shelf.csv'):
             x, y, w = float(q['x']), float(q['y']), float(q['kg'])
-            i = next(
-                r[9] for r in P + T if abs(r[3] + r[6] - top) < 2 and 0 <= x - r[1] < r[4] and 0 <= y - r[2] < r[5]
-            )
+            # a part that reaches over the edge hangs on the nearest panel
+            off = lambda r: max(r[1] - x, x - r[1] - r[4], r[2] - y, y - r[2] - r[5], 0)
+            far, i = min((off(r), r[9]) for r in P + T if abs(r[3] + r[6] - top) < 2)
+            assert far < 20, f'{cell}: {q["name"]} stands {far:.0f} mm beside the shelf'
             W[i] += w
             if each is not None:
                 of = each.setdefault(cell, {})

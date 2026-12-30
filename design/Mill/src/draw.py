@@ -7,7 +7,7 @@ import math
 from cell import CHANGE, DISC, HOME, PALLET, POCKETS, RING, STORE, TOP, XP, YT
 from pallet import B
 
-HIDE = ('housing', 'hatch', 'cabinet')
+HIDE = ('housing', 'hatch', 'hinge', 'cabinet')
 ALU, IRON, BLANK, TOOL = (0.70, 0.76, 0.86), (0.55, 0.57, 0.62), (0.95, 0.72, 0.30), (0.35, 0.37, 0.42)
 
 

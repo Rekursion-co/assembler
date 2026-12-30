@@ -227,10 +227,24 @@ fn axes(d: &Design, limit: usize) -> Vec<Finding> {
     ]
 }
 
+/// A ball screw is long from here on, mm. Shorter ones are cut from bars of 100 to 200 mm.
+const LONG: f64 = 300.0;
+
+/// Axes of the first line whose long ball screw gives way to a bought lead screw (planning/swaps.csv).
+pub fn led_by_lead_screws(d: &Design) -> std::collections::BTreeSet<String> {
+    const KEEPS: [&str; 1] = ["N04/Y3"]; // its nut would last 1,500 hours
+    let away = super::first_line::away(d);
+    (d.rows("Stages/ball_screws.csv").iter())
+        .filter(|r| r["screw"].ends_with("x 10") && r.f("A_whole") > LONG)
+        .flat_map(|r| {
+            r["used_for"].split("; ").map(|u| u.split(' ').next().unwrap_or("").to_string()).collect::<Vec<_>>()
+        })
+        .filter(|a| !KEEPS.contains(&a.as_str()) && !away.contains(a.split('/').next().unwrap_or("")))
+        .collect()
+}
+
 /// Long ball screws "to drawing" that a bought lead screw with a cast nut replaces: 8 mm, four starts of 2 mm.
 fn bought_screws(d: &Design) -> Vec<Finding> {
-    const KEEPS: [&str; 1] = ["N04/Y3"]; // its nut would last 1,500 hours
-    const LONG: f64 = 300.0; // shorter ones are cut from bars of 100 to 200 mm
     let (dia, lead, pitch, deep) = (8.0, 8.0, 2.0, 1.25);
     let u = |n: &str| of(d, n);
     let (stages, all, moments) = (d.rows("data/stages.csv"), d.rows("data/axes.csv"), d.rows("Stages/moments.csv"));
@@ -241,11 +255,11 @@ fn bought_screws(d: &Design) -> Vec<Finding> {
     let area = PI * mid * deep * u("loose_nut_mm") / pitch / 2.0;
     let (mut hours, mut torque, mut whip) = (Worst::least(), Worst::least(), Worst::most());
     let mut n = 0.0;
-    let waits = super::first_line::places(d, "waits");
+    let led = led_by_lead_screws(d);
     for r in d.rows("Stages/ball_screws.csv").iter().filter(|r| r["screw"].ends_with("x 10") && r.f("A_whole") > LONG) {
         for one in r["used_for"].split("; ") {
             let (axis, item) = one.split_once(' ').expect("an axis and its screw");
-            if KEEPS.contains(&axis) || waits.contains(axis.split('/').next().unwrap_or("")) {
+            if !led.contains(axis) {
                 continue;
             }
             let same = |q: &&Row| &q["axis"] == axis && q["item"].trim() == item.trim();

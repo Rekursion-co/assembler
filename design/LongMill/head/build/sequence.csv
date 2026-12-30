@@ -1,0 +1,23 @@
+step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,key_reaches,key_way,in_the_way,held_by,comes_from,kg,note
+1,bench,lay down,Head body,"drawings.pdf, page 1",,,,,,,,,,,,0.341,
+2,bench,lay down,Front quill,"drawings.pdf, page 5",,,,,,,,,,,,0.059,
+3,bench,glue in,Lower wheel,"bevel wheel module 1, 20 teeth, bore 8",,Front quill,,,,,,,,"Front quill: glued, retaining compound 638 on Ø8 H7/h6",the back,0.03,
+4,bench,mount,Drill bearing,bearing 71803,,Front quill,,,,,,,,"Drill bearing: without play on its seat Ø17 h6, against its collar",the back,0.01,
+5,bench,mount the group,Front quill,"drawings.pdf, page 5",Drill bearing + Lower wheel,Head body,,,,,,,,"Head body: Ø26 H6/h6, against the step of its bore",the front,0.099,
+6,bench,mount,Shaft bearing,bearing 71803,,Head body,,,,,,,,"Head body: Ø26 H6/h6, below its ring",above,0.01,
+7,bench,lay down,Head shaft,"drawings.pdf, page 2",,,,,,,,,,,,0.152,
+8,bench,glue in,Upper wheel,"bevel wheel module 1, 20 teeth, bore 8",,Head shaft,,,,,,,,"Head shaft: glued, retaining compound 638 on Ø8 H7/h6",below,0.03,
+9,bench,mount the group,Head shaft,"drawings.pdf, page 2",Upper wheel,Shaft bearing,,,,,,,,"Shaft bearing: without play on its seat Ø17 h6, against its shoulder",,0.182,"no straight way in along x, y or z: Lower wheel in the way, turn or tilt it"
+10,bench,mount,Bore ring,retaining ring 26 for a bore,,Head body,,,,,,,,Head body: snaps into its groove,,0.002,"no straight way in along x, y or z: Head body and Head shaft in the way, turn or tilt it"
+11,bench,mount,Shaft bearing 2,bearing 71803,,Head body,,,,,,,,"Head body: Ø26 H6/h6, against the step of its bore",above,0.01,
+12,bench,mount,Outer spacer,"drawings.pdf, page 4",,Shaft bearing 2,,,,,,,,Shaft bearing 2: lies between the two bearings,,0.014,"no straight way in along x, y or z: Head body and Head shaft in the way, turn or tilt it"
+13,bench,mount,Inner spacer,"drawings.pdf, page 3",,Head shaft,,,,,,,,"Head shaft: Ø17 H7/h6, slips on, between the two bearings",,0.0106,"no straight way in along x, y or z: Head shaft and Shaft bearing in the way, turn or tilt it"
+14,bench,press in,Stop pin,dowel pin 8x28,,Head body,,,,,,,,"Head body: pressed in, its Ø8 in a bore N7",above,0.011,
+15,bench,mount,Drill bearing 2,bearing 71803,,Head body,,,,,,,,"Head body: Ø26 H6/h6, against the step of its bore",the back,0.01,
+16,bench,glue in,Back quill,"drawings.pdf, page 6",,Drill bearing 2 + Front quill,,,,,,,,"Drill bearing 2: without play on its seat Ø17 h6, against its collar; Back quill: glued, retaining compound 638 on Ø8 H7/h6, pushed together until the bearings have no play",the back,0.045,
+17,cell,mount the group,Head body,"drawings.pdf, page 1",Head shaft + Shaft bearing + Shaft bearing 2 + Inner spacer + Outer spacer + Bore ring + Front quill + Drill bearing + Back quill + Drill bearing 2 + Upper wheel + Lower wheel + Stop pin,floor,,,,,,,,"floor: hangs in the rack, and by its bearings on the cone in the spindle",above,0.734,
+18,cell,mount,Collet 2,collet ER16,,Back quill,,,,,,,,"Back quill: its cone, drawn in by the nut",the back,0.02,
+19,cell,mount,Collet nut 2,collet nut ER16 mini,,Back quill,,,,,,,,"Back quill: its thread M19 x 1, 25 Nm",the back,0.02,
+20,cell,mount,Collet,collet ER16,,Front quill,,,,,,,,"Front quill: its cone, drawn in by the nut",the front,0.02,
+21,cell,mount,Collet nut,collet nut ER16 mini,,Front quill,,,,,,,,"Front quill: its thread M19 x 1, 25 Nm",the front,0.02,
+22,cell,mount,Pull stud,pull stud ISO 20,,Head shaft,,,,,,,,"Head shaft: its thread M8, 15 Nm, thread lock of low strength",above,0.03,

@@ -3,39 +3,39 @@ Bed web left,Bed,"welded, then the seats of the rails are milled"
 Bed web right,Bed,"welded, then the seats of the rails are milled"
 Tool plate bar,Bed,"welded, then milled"
 Foot,shelf,stands on it
-Bed,Foot,set by its screw until all six carry
+Bed,Foot,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Foot 2,shelf,stands on it
-Bed,Foot 2,set by its screw until all six carry
+Bed,Foot 2,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Foot 3,shelf,stands on it
-Bed,Foot 3,set by its screw until all six carry
+Bed,Foot 3,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Foot 4,shelf,stands on it
-Bed,Foot 4,set by its screw until all six carry
+Bed,Foot 4,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Foot 5,shelf,stands on it
-Tool plate,Foot 5,set by its screw until all six carry
+Tool plate,Foot 5,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Foot 6,shelf,stands on it
-Tool plate,Foot 6,set by its screw until all six carry
+Tool plate,Foot 6,"thread M8 on the stud of the foot, turned until all six carry, then its lock nut below"
 Rail seat,Bed,"welded, then milled"
 Rail seat 2,Bed,"welded, then milled"
 X coupling,X motor,clamped on the shaft
 X bearing,X bearing block,pressed in
-X screw,X bearing,shoulder and nut
-X bearing 2,X bearing block 2,pressed in
-X screw,X bearing 2,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
+X nut ring,X screw,"its thread, 6 Nm with a socket with four teeth, thread lock of low strength"
+X bearing 2,X bearing block 2,slides in its bore when the screw gets warm
+X screw,X bearing 2,between its shoulder and a ring
+X end ring,X screw,snaps into its groove
 Carriage block,Bed rail,runs on it
 Carriage block 2,Bed rail,runs on it
 Carriage block 3,Bed rail 2,runs on it
 Carriage block 4,Bed rail 2,runs on it
 X nut,X screw,runs on it
-X scale,Bed,three M4 on set pads
-X scale arm,Carriage,"two M4 from behind, carries the reading head"
 Z block,Column rail,runs on it
 Z block 2,Column rail,runs on it
 Z block 3,Column rail 2,runs on it
 Z block 4,Column rail 2,runs on it
 Z bearing,Z bearing block low,pressed in
-Z screw,Z bearing,clamped between two nuts
+Z screw,Z bearing,its shoulder pushes the bearing against the step in the block
 Z bearing 2,Z bearing block high,pressed in
-Z screw,Z bearing 2,clamped between two nuts
+Z screw,Z bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Z nut,Z screw,runs on it
 Z pulley,Z screw,clamped
 Z motor pulley,Z motor,clamped
@@ -43,27 +43,31 @@ Z belt,Z pulley,runs on it
 Z belt 2,Z pulley,runs on it
 Y coupling,Y motor,clamped on the shaft
 Y bearing,Y bearing block,pressed in
+Y ball screw,Y bearing,its shoulder pushes the bearing against the step in the block
 Y bearing 2,Y bearing block 2,pressed in
-Y ball screw,Y bearing 2,shoulder and nut
+Y ball screw,Y bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Y block,Y rail,runs on it
 Y block 2,Y rail,runs on it
 Y block 3,Y rail 2,runs on it
 Y block 4,Y rail 2,runs on it
 Y nut,Y ball screw,runs on it
-Y scale,Arm rib 2,"on an angle, one end free to grow"
-Y reading head,Y carriage,two M3 at the edge of the carriage
+Wrist slip ring,Wrist shaft,"a drop of soft glue, so that it can be pulled out"
+Slip ring holder,Y carriage,"pressed into the round pocket under it, with a drop of glue"
 Wrist bearing,Wrist,pressed in
 Wrist shaft,Wrist bearing,runs in it
 Wrist bearing 2,Wrist,pressed in
 Wrist shaft,Wrist bearing 2,runs in it
-Wrist wheel,Wrist shaft,key and glue
-Wrist motor,Wrist,four M3 through a sprung plate
+Wrist wheel,Wrist shaft,key 5 x 5 x 12 DIN 6885 and retaining compound. The bore of the slip ring leaves no metal for a deeper groove
+Wrist ring,Wrist shaft,pushed on the shaft
+Wrist ring 2,Wrist shaft,pushed on the shaft
+Wrist ring 3,Wrist shaft,pushed on the shaft
+Wrist shim,Y carriage,the carriage presses it on the upper bearing
 Wrist worm,Wrist motor,"clamped on the shaft, the far end runs in a bush"
-Camera,Wrist,two M3
-Gripper plate,Wrist shaft,"pressed on, glued and two pins"
-Jaw screw bearing,Gripper plate,pressed in a slot and pinned
+Camera,Wrist,two M3 into the wrist
+Gripper plate,Wrist shaft,"glued with retaining compound, bore 25 H7/h6, and two pins 3 x 10 in the joint"
+Wrist pin,Gripper plate,glued with retaining compound
+Wrist pin 2,Gripper plate,glued with retaining compound
 Jaw screw,Jaw screw bearing,runs in it
-Jaw screw bearing 2,Gripper plate,pressed in a slot and pinned
 Jaw screw,Jaw screw bearing 2,runs in it
 Grip motor pulley,Grip motor,clamped
 Jaw pulley,Jaw screw,clamped
@@ -75,58 +79,167 @@ Jaw pad,Jaw,glued
 Jaw block 2,Jaw rail,runs on it
 Jaw carrier 2,Jaw screw,runs on it
 Jaw pad 2,Jaw 2,glued
-Dock leg in,shelf,"stands on it, two clips"
-Dock leg in 2,shelf,"stands on it, two clips"
-Tray in,Dock in,slides in from the aisle to a stop with two pins
-Dock leg out,shelf,"stands on it, two clips"
-Dock leg out 2,shelf,"stands on it, two clips"
-Tray out,Dock out,slides in from the aisle to a stop with two pins
-Probe body,Probe stand,three M3
-Probe,Probe body,thread M3
-Cutter block,Cutter rail,"runs on it, a spring lifts it with 2 N up to a stop"
-Cutter holder,Cutter block,two more M3 from above
+Dock leg in,shelf,two M5x16 with washers from below
+Dock leg in 2,shelf,two M5x16 with washers from below
+Tray in,Dock in,"slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge"
+Tray pin,Dock in,pressed in
+Tray pin 2,Dock in,pressed in
+Dock leg out,shelf,two M5x16 with washers from below
+Dock leg out 2,shelf,two M5x16 with washers from below
+Tray out,Dock out,"slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge"
+Tray pin 3,Dock out,pressed in
+Tray pin 4,Dock out,pressed in
+Probe hub plate,Probe star,"glued with epoxy of two parts, edge on edge with the lugs of the star"
+Probe hub plate 2,Probe star,"glued with epoxy of two parts, edge on edge with the lugs of the star"
+Probe stem,Probe hub plate 2,its collar of 7 mm stands on it and the nut below pulls it down
+Probe nut,Probe stem,thread M3
+Probe,Probe stem,"thread M2 x 0.4, 3.2 mm long"
+Probe cap,Probe stem,Ø4 H7/h6 and a drop of retaining compound
+Probe gauges,Probe star,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
+Probe gauges,Probe strip,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
+Cutter block,Cutter rail,runs on it. The lift spring pushes it up to the head of the stop screw
+Stop foot,Tool plate,"stands on it, the weight of the slide keeps it down. The rail behind it keeps it from turning"
+Stop nut,Stop foot,"thread M3, locks the stop screw on it. Flat spanner 5.5, at most 3.5 mm thick, from the front"
+Spring shim,Stop nut,"lies on it, the lift spring keeps it down"
+Spring shim 2,Spring shim,"lies on it, the lift spring keeps it down"
+Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
+Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
+Stop screw,Stop foot,"thread M3, locked by the stop nut"
+Stop cover,Cutter holder,pressed in by hand until it is flush
 Cutter collet,Cutter motor,clamped on the shaft
 Cutter,Cutter collet,clamped
-Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out"
+Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
 Ring,Ring holder,pressed in
-Brush motor,Brush stand,four M3 from above
 Brush collet,Brush motor,clamped on the shaft
 Brush,Brush collet,screw from above
 Turner bearing,Turner block,pressed in
-Turner shaft,Turner bearing,runs in it
+Turner shaft,Turner bearing,between the sleeves
 Turner bearing 2,Turner block,pressed in
-Turner shaft,Turner bearing 2,runs in it
+Turner shaft,Turner bearing 2,between the sleeves
+Turner sleeve,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
+Turner sleeve 2,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
+Turner sleeve 3,Turner shaft,"pushed on it, the wheel presses the stack against the collar"
 Front pad,Turner shaft,glued
 Turner wheel,Turner shaft,clamped
 Turner pulley,Turner motor,clamped
 Turner belt,Turner pulley,runs on it
 Turner belt 2,Turner pulley,runs on it
 Pad block,Pad rail,runs on it
-Pad bearing,Pad arm,pressed in
-Back pad,Pad bearing,shoulder and ring
+Pad bearing,Pad arm,"pushed against the step with retaining compound, which holds it when the pad goes back"
+Back pad,Pad bearing,between its shoulder and a ring
+Pad sleeve,Back pad,pushed on it
+Pad ring,Back pad,snaps into its groove
 Back pad face,Back pad,glued
 Pad screw bearing,Pad screw block,pressed in
-Pad screw,Pad screw bearing,clamped between two nuts
+Pad screw,Pad screw bearing,its shoulder pushes the bearing against the step in the block
 Pad screw bearing 2,Pad screw block 2,pressed in
-Pad screw,Pad screw bearing 2,clamped between two nuts
+Pad screw,Pad screw bearing 2,"its shoulder pushes the bearing against the step in the block. Push this block outwards with about 50 N while its screws are tightened, then no play is left"
 Pad motor plate,Side wall,welded
-Pad motor,Pad motor plate,four M3
 Pad coupling,Pad motor,clamped
 Filter box,shelf,"stands on it, slides out"
-Fan,Filter box,printed shroud
-Control box,shelf,four clips
-Hose,Filter box,plugged in
-Hose,Tool plate,clips
+Control box,shelf,"four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet"
+Rivets terminal rail,Control box,closed in its holes
+Control box,Terminal rail,2 blind rivets 3.2 x 6
+Hose,Filter box,"plugged into its side, under the first tray"
+Hose,Hose clip,pushed through its ring of 28.1 mm
+Hose,Hose clip 2,pushed through its ring of 28.1 mm
 Nozzle,Hose,plugged in
 Brush nozzle,Nozzle,plugged in
-Air pump,Tool plate,on rubber
+Air pump,Tool plate,"on foam rubber, glued on both sides with contact glue"
 Air pump motor,Air pump,four M3
-Housing left,shelf,rivets and a felt edge
-Housing right,shelf,rivets and a felt edge
-Housing back,shelf,rivets and a felt edge
-Housing roof,Housing back,rivets and a felt edge
-Housing front,shelf,rivets and a felt edge
-Hatch,Housing front,"hinge above, between two webs of the shelf"
-Hatch 2,Housing front,"hinge above, between two webs of the shelf"
-Hatch 3,Housing front,"hinge above, between two webs of the shelf"
-Hatch 4,Housing front,"hinge above, between two webs of the shelf"
+Puff valve,Tool plate,two M3 through its body into the plate
+Cutter air valve,Tool plate,two M3 through its body into the plate
+Shake sensor,Tool plate,glued flat on the plate: on a soft stand it would feel itself
+Housing left,shelf,"3 M4 through its folded edge, a strip of felt 2 mm under it"
+Housing right,shelf,"3 M4 through its folded edge, a strip of felt 2 mm under it"
+Housing back,shelf,"2 M4 through its folded edge, a strip of felt 2 mm under it"
+Housing front,shelf,"6 M4 through its folded edge, a strip of felt 2 mm under it"
+Lock bar,Lock bar pin,hangs on the five pins and slides
+Lock bar,Lock bar pin 2,hangs on the five pins and slides
+Lock bar,Lock bar pin 3,hangs on the five pins and slides
+Lock bar,Lock bar pin 4,hangs on the five pins and slides
+Lock bar,Lock bar pin 5,hangs on the five pins and slides
+Lock bar knob,Lock bar,"thread M5 on its stud, glued with thread lock of high strength"
+Bridge board,Hatch rail,"glued into its pocket, flush with the lower edge"
+Contact stud,Housing front,"pressed in, flush outside"
+Contact nut,Contact stud,thread M3
+Contact block,Contact nut,pressed against the front
+Contact stud 2,Housing front,"pressed in, flush outside"
+Contact nut 2,Contact stud 2,thread M3
+Contact block,Contact nut 2,pressed against the front
+Spring contact,Contact block,pressed in
+Spring contact 2,Contact block,pressed in
+Spring contact 3,Contact block,pressed in
+Spring contact 4,Contact block,pressed in
+Spring contact 5,Contact block,pressed in
+Spring contact 6,Contact block,pressed in
+Contact board,Contact block,soldered to the six springs
+Bridge board 2,Hatch rail 2,"glued into its pocket, flush with the lower edge"
+Contact stud 3,Housing front,"pressed in, flush outside"
+Contact nut 3,Contact stud 3,thread M3
+Contact block 2,Contact nut 3,pressed against the front
+Contact stud 4,Housing front,"pressed in, flush outside"
+Contact nut 4,Contact stud 4,thread M3
+Contact block 2,Contact nut 4,pressed against the front
+Spring contact 7,Contact block 2,pressed in
+Spring contact 8,Contact block 2,pressed in
+Spring contact 9,Contact block 2,pressed in
+Spring contact 10,Contact block 2,pressed in
+Spring contact 11,Contact block 2,pressed in
+Spring contact 12,Contact block 2,pressed in
+Contact board 2,Contact block 2,soldered to the six springs
+Bridge board 3,Hatch rail 3,"glued into its pocket, flush with the lower edge"
+Contact stud 5,Housing front,"pressed in, flush outside"
+Contact nut 5,Contact stud 5,thread M3
+Contact block 3,Contact nut 5,pressed against the front
+Contact stud 6,Housing front,"pressed in, flush outside"
+Contact nut 6,Contact stud 6,thread M3
+Contact block 3,Contact nut 6,pressed against the front
+Spring contact 13,Contact block 3,pressed in
+Spring contact 14,Contact block 3,pressed in
+Spring contact 15,Contact block 3,pressed in
+Spring contact 16,Contact block 3,pressed in
+Spring contact 17,Contact block 3,pressed in
+Spring contact 18,Contact block 3,pressed in
+Contact board 3,Contact block 3,soldered to the six springs
+Bridge board 4,Hatch rail 4,"glued into its pocket, flush with the lower edge"
+Contact stud 7,Housing front,"pressed in, flush outside"
+Contact nut 7,Contact stud 7,thread M3
+Contact block 4,Contact nut 7,pressed against the front
+Contact stud 8,Housing front,"pressed in, flush outside"
+Contact nut 8,Contact stud 8,thread M3
+Contact block 4,Contact nut 8,pressed against the front
+Spring contact 19,Contact block 4,pressed in
+Spring contact 20,Contact block 4,pressed in
+Spring contact 21,Contact block 4,pressed in
+Spring contact 22,Contact block 4,pressed in
+Spring contact 23,Contact block 4,pressed in
+Spring contact 24,Contact block 4,pressed in
+Contact board 4,Contact block 4,soldered to the six springs
+Key arm pin,Key arm,pressed in
+Key arm pin 2,Key arm,pressed in
+Key pin,Key carrier,pressed in
+Key pin 2,Key carrier,pressed in
+Rivets roof,Housing roof,closed in its holes
+Housing roof,Housing left,5 blind rivets 3.2 x 6
+Rivets back,Housing back,closed in its holes
+Housing back,Housing left,4 blind rivets 3.2 x 6
+Rivets front,Housing front,closed in its holes
+Housing front,Housing left,4 blind rivets 3.2 x 6
+Rivets roof 2,Housing roof,closed in its holes
+Housing roof,Housing right,5 blind rivets 3.2 x 6
+Rivets back 2,Housing back,closed in its holes
+Housing back,Housing right,4 blind rivets 3.2 x 6
+Rivets front 2,Housing front,closed in its holes
+Housing front,Housing right,4 blind rivets 3.2 x 6
+Rivets roof 3,Housing roof,closed in its holes
+Housing roof,Housing back,7 blind rivets 3.2 x 6
+Rivets roof 4,Housing roof,closed in its holes
+Housing roof,Housing front,7 blind rivets 3.2 x 6
+Cable foam,Cable bar,clamped between the two bars
+Cable foam 2,Cable foam,clamped between the two bars
+Cable foam 3,Cable foam 2,clamped between the two bars
+Cable foam 4,Cable foam 3,clamped between the two bars
+Hose,Hose clip low,pushed through its ring of 28.1 mm
+Fan shroud,Filter box,four M3 into brass inserts of the printed box
+Fan wheel,Fan,pushed on the shaft with retaining compound

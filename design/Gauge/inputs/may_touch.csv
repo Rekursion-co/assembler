@@ -1,21 +1,21 @@
-a,b,why
-Wrist worm,Wrist wheel,the teeth mesh
-Z belt,Z pulley,runs on it
-Z belt,Z motor pulley,runs on it
-Z screw,Z nut,the nut runs in the thread
-Grip belt,Jaw pulley,runs on it
-Grip belt,Grip motor pulley,runs on it
-Turner belt,Turner wheel,runs on it
-Turner belt,Turner pulley,runs on it
-Cutter,part,the cone cuts the edge
-Ring,part,slides on the part
-Brush,part,the bristles bend
-Jaw pad,part,the pads hold it
-Jaw pad,master plate,the pads hold it
-Front pad,part,holds it
-Back pad face,part,holds it
-Probe,part,the ball touches
-Probe,master plate,the ball touches
-Tray in,part,the part lies on it
-Tray out,part,the part lies on it
-Master stand,master plate,lies on it
+a,b,deep,steps,why
+Wrist worm,Wrist wheel,1.2,,the teeth mesh: both are drawn as plain rounds as large as the tips of their teeth
+Z belt,Z pulley,0.3,,runs on it
+Z belt,Z motor pulley,0.3,,runs on it
+Z screw,Z nut,0.3,,the nut runs in the thread
+Grip belt,Jaw pulley,1.1,,"the belt is drawn as two straight strips at its mean width, so it enters the larger pulley. Its true slanted runs meet nothing"
+Grip belt,Grip motor pulley,0.3,,runs on it
+Turner belt,Turner wheel,1.1,,drawn straight like the belt of the grip. Its true slanted runs meet nothing
+Turner belt,Turner pulley,0.3,,runs on it
+=Cutter,part,0.3,,the cone cuts the edge
+=Ring,part,0.3,,slides on the part
+=Brush,part,1.7,bristles|along the corner,"the bristles bend, the brush is drawn as a solid round"
+Jaw pad,part,0.3,,the pads hold it
+Jaw pad,master plate,0.3,,the pads hold it
+Front pad,part,0.3,,holds it
+Back pad face,part,0.3,,holds it
+=Probe,part,0.3,touches,the ball touches
+=Probe,master plate,0.3,,the ball touches
+Tray in,part,0.3,,the part lies on it
+Tray out,part,0.3,,the part lies on it
+Master stand,master plate,0.3,,lies on it

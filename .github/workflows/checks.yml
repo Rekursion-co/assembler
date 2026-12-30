@@ -27,11 +27,32 @@ jobs:
           key: rust-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
           restore-keys: rust-
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
-      # the jobs standard and faults run the checks at the same time
+      # the jobs rust-tests, standard and faults run the checks at the same time
       - run: python -B tools/preflight.py --no-checks
-  standard:
+  rust-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: tests-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
+          restore-keys: tests-
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked
+  standard:
+    # Two jobs share the checks: one runs those of LONG, the other one all but them. So none is left out
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [most, long]
+    env:
+      LONG: madeproduct oneproduct calibrate cellreach cellsafety cellseams_bad safetylogic_bad registers ring
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,7 +62,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
-      - run: cargo run --release --locked -- run --tier standard --skip faults
+      - if: matrix.share == 'most'
+        run: cargo run --release --locked -- run --tier standard --skip faults $LONG
+      # plant writes the plan of the control that others read
+      - if: matrix.share == 'long'
+        run: cargo run --release --locked -- run --tier standard --only plant $LONG
   tables:
     # The tables that the program writes, for people whose computer does not let them run it
     runs-on: ubuntu-latest
@@ -60,14 +85,82 @@ jobs:
             planning/price_plan.csv
           if-no-files-found: error
   faults:
-    # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed
+    # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed. Six jobs share them
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4, 5, 6]
+    env:
+      FAULT_SHARE: ${{ matrix.share }}/6
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
       - run: cargo run --release --locked -- run --only faults
+  cells:
+    # The long checks of the four cells. In evals/registry.csv they stand on the tier full, which nothing else here runs. They need no Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - Control/test_cells.py
+          - Control/test_lists.py
+          - Control/simwire.py --test
+          - Control/simwire.py --live
+          - Control/build_cells.py --ways
+          - Control/cellbench.py --test
+          - Lathe/src/turned.py --check
+          - Lathe/src/turned.py --test
+          - Gauge/src/jobs.py --check --procs 4 --share 1/3
+          - Gauge/src/jobs.py --check --procs 4 --share 2/3
+          - Gauge/src/jobs.py --check --procs 4 --share 3/3
+          - Gauge/src/jobs.py --play --procs 4
+          - Gauge/src/test_findpart.py --test
+          - Gauge/src/test_findpart.py 49 --share 1/2
+          - Gauge/src/test_findpart.py 49 --share 2/2
+          - src/celltouch.py Gauge Lathe Lift --procs 4
+          - src/celltouch.py Mill --procs 4
+          - src/cellpallets.py Mill --procs 4 --share 1/2
+          - src/cellpallets.py Mill --procs 4 --share 2/2
+          - src/cellpallets.py Mill --procs 4 --aside --share 1/2
+          - src/cellpallets.py Mill --procs 4 --aside --share 2/2
+          - src/cellpallets.py Mill --test
+          - src/cellpallets.py LongMill --procs 4 --share 1/3
+          - src/cellpallets.py LongMill --procs 4 --share 2/3
+          - src/cellpallets.py LongMill --procs 4 --share 3/3
+          - src/cellpallets.py LongMill --test
+          - Mill/src/widest.py
+          - Mill/src/widest.py LongMill
+          - Mill/src/widest.py --test
+          - Axis/src/lists.py --test
+          - Axis/src/nests.py --test
+          - src/cellsheetcheck.py
+          - Control/simwire.py --live Axis
+          - Control/pace.py --test
+          - Control/test_hardware.py
+          - Control/bench.py --test
+          - Control/test_vision.py
+          - Control/test_recovery.py
+          - Control/test_realpath.py
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -B design/${{ matrix.check }}
+      # lists of moves that came out differently here than on the computer where they were proved
+      - if: always() && contains(matrix.check, 'jobs.py --check')
+        uses: actions/upload-artifact@v7
+        with:
+          name: other-lists-${{ strategy.job-index }}
+          path: design/Gauge/lists/other
+          if-no-files-found: ignore
   rail-board:
     # The only place where the program of the board R1 is built for its chip. Nobody has run it on a chip yet
     runs-on: ubuntu-latest
@@ -208,7 +301,7 @@ jobs:
         run: |
           mkdir -p ../bin
           tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
-          for p in c1 c1test; do
+          for p in c1 c1gauge c1test; do
             "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
           done
           ls -l ../bin

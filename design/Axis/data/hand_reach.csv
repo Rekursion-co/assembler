@@ -1,0 +1,127 @@
+case,danger,opening_mm,what,reaches_mm,way_mm,gets_in_at,touches
+shut and moving,group X,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Y,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Gripper,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Jaw A,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Jaw B,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Upright,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Bit U,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Side,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Bit S,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Probe,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Pull,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Hook,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group Shutter,0 to 4,fingertip,2,more than 52,,no
+shut and moving,group X,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Y,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Gripper,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Jaw A,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Jaw B,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Upright,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Bit U,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Side,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Bit S,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Probe,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Pull,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Hook,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group Shutter,4 to 6,fingertip,10,more than 60,,no
+shut and moving,group X,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Y,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Gripper,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Jaw A,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Jaw B,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Upright,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Bit U,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Side,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Bit S,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Probe,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Pull,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Hook,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group Shutter,6 to 8,finger up to the knuckle,20,more than 70,,no
+shut and moving,group X,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Y,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Gripper,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Jaw A,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Jaw B,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Upright,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Bit U,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Side,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Bit S,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Probe,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Pull,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Hook,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group Shutter,8 to 10,finger up to the knuckle,80,more than 130,,no
+shut and moving,group X,10 to 12,hand,100,more than 150,,no
+shut and moving,group Y,10 to 12,hand,100,more than 150,,no
+shut and moving,group Gripper,10 to 12,hand,100,more than 150,,no
+shut and moving,group Jaw A,10 to 12,hand,100,more than 150,,no
+shut and moving,group Jaw B,10 to 12,hand,100,more than 150,,no
+shut and moving,group Upright,10 to 12,hand,100,more than 150,,no
+shut and moving,group Bit U,10 to 12,hand,100,more than 150,,no
+shut and moving,group Side,10 to 12,hand,100,more than 150,,no
+shut and moving,group Bit S,10 to 12,hand,100,more than 150,,no
+shut and moving,group Probe,10 to 12,hand,100,more than 150,,no
+shut and moving,group Pull,10 to 12,hand,100,more than 150,,no
+shut and moving,group Hook,10 to 12,hand,100,more than 150,,no
+shut and moving,group Shutter,10 to 12,hand,100,more than 150,,no
+shut and moving,group X,12 to 20,hand,120,more than 170,,no
+shut and moving,group Y,12 to 20,hand,120,more than 170,,no
+shut and moving,group Gripper,12 to 20,hand,120,more than 170,,no
+shut and moving,group Jaw A,12 to 20,hand,120,more than 170,,no
+shut and moving,group Jaw B,12 to 20,hand,120,more than 170,,no
+shut and moving,group Upright,12 to 20,hand,120,more than 170,,no
+shut and moving,group Bit U,12 to 20,hand,120,more than 170,,no
+shut and moving,group Side,12 to 20,hand,120,more than 170,,no
+shut and moving,group Bit S,12 to 20,hand,120,more than 170,,no
+shut and moving,group Probe,12 to 20,hand,120,more than 170,,no
+shut and moving,group Pull,12 to 20,hand,120,more than 170,,no
+shut and moving,group Hook,12 to 20,hand,120,more than 170,,no
+shut and moving,group Shutter,12 to 20,hand,120,more than 170,,no
+shut and moving,group X,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Y,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Gripper,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw A,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw B,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Upright,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit U,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Side,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit S,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Probe,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Pull,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Hook,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Shutter,20 to 30,arm up to the shoulder,850,more than 900,,no
+shut and moving,group X,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Y,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Gripper,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw A,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw B,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Upright,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit U,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Side,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit S,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Probe,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Pull,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Hook,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Shutter,30 to 40,arm up to the shoulder,850,more than 900,,no
+shut and moving,group X,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Y,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Gripper,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw A,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Jaw B,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Upright,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit U,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Side,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Bit S,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Probe,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Pull,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Hook,40 to 120,arm up to the shoulder,850,more than 900,,no
+shut and moving,group Shutter,40 to 120,arm up to the shoulder,850,more than 900,,no
+hatch open without power,opening to the lift,0 to 4,fingertip,2,more than 52,,no
+hatch open without power,opening to the lift,4 to 6,fingertip,10,more than 60,,no
+hatch open without power,opening to the lift,6 to 8,finger up to the knuckle,20,more than 70,,no
+hatch open without power,opening to the lift,8 to 10,finger up to the knuckle,80,more than 130,,no
+hatch open without power,opening to the lift,10 to 12,hand,100,more than 150,,no
+hatch open without power,opening to the lift,12 to 20,hand,120,more than 170,,no
+hatch open without power,opening to the lift,20 to 30,arm up to the shoulder,850,more than 900,,no
+hatch open without power,opening to the lift,30 to 40,arm up to the shoulder,850,more than 900,,no
+hatch open without power,opening to the lift,40 to 120,arm up to the shoulder,850,more than 900,,no

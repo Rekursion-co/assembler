@@ -10,8 +10,8 @@ A small board that looks for light it sends itself. A sender and a receiver make
 |---|---|
 | Needed for one line | 74 boards: 34 senders, 34 receivers, 6 that look at a surface. Made as 3 panels with 84 |
 | Price of what they replace | US$1,006 |
-| Price of one board | US$5.00 from a board house, US$3.57 made here. A pair needs two |
-| Saving in one line | US$587 with boards from a board house, US$706 made here |
+| Price of one board | US$5.10 from a board house, US$3.67 made here. A pair needs two |
+| Saving in one line | US$578 with boards from a board house, US$698 made here |
 | Share of the price that is a guess | 13 %. Another 30 % is the price of a similar thing |
 
 N21, N22, freight, tax and the hours of people are not in it. The lines are in [savings.csv](savings.csv) and [parts.csv](parts.csv).
@@ -47,6 +47,8 @@ A gate is 32 x 10 x 4.8 mm with its wires, the bought one 14.5 mm long. Each pla
 
 So **34 of 36 pairs and 6 of 13 surface gates.** The other nine keep the bought one.
 
+**The first line uses the 32 pairs of N02 only.** Their two heads and a hood for the receiver are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screw as the one of today. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. For the other places nobody has drawn a head, and each would save about US$20. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
+
 These figures are for the weakest lamp in its data sheet, 3 mm beside the line. [A maker of light gates](https://bannerengineering.com/ca/en/company/expert-insights/what-is-excess-gain-how-to-use.html) advises 5 times for a slightly dirty place and 10 times for a dirty one.
 
 **Dark surfaces:** X is set on a white card at 15 mm. At 15 mm it sees surfaces that send back 40 % of what white paper does, at 12 mm 31 %, at 10 mm 27 %. White, natural aluminium and bare boards should do. Black plastic, black anodised parts and polished metal at an angle may not. N22 can set a lower limit for one place. Nobody has measured the surfaces of the design.
@@ -67,7 +69,7 @@ Too much light makes the receiver say "beam broken". The machine stops, and noth
 | | |
 |---|---|
 | Size | 29.5 x 10 x 4.8 mm, with wires 32 mm |
-| Fixing | the board has no holes. The bought gates sit in printed holders, and **these need a longer pocket** of 32 x 10 x 4.8 mm. A film insulates the lower side |
+| Fixing | the board has no holes. The bought gates sit in printed holders, and **these need a longer pocket** of 32 x 10 x 4.8 mm. For N02 it is drawn. A film insulates the lower side |
 | Light | leaves and comes in at the top side, away from the wires. Sender and receiver stand face to face, one of them turned round |
 | Wires | three spring terminals for stripped wire of 0.13 to 0.33 mm² (AWG 26 to 22): 24 V, 0 V, OUT |
 | Water and dust | only the cap. Not sealed like the bought one |
@@ -96,7 +98,7 @@ From [verify/src/models/light_gate.rs](../../verify/src/models/light_gate.rs), w
 
 | Fails | What to do |
 |---|---|
-| `light_gate.full`: a filament lamp blinds it at half the light that the bought one bears | Turn it away from such lamps, or print a hood |
+| `light_gate.full`: a filament lamp blinds it at half the light that the bought one bears | At N02 a printed hood keeps lamps under the ceiling out of the eye ([holders](holders/holders.csv)). Elsewhere turn it away from such lamps |
 | `light_gate.supplies`: white lamps with a bad electronic supply hide a weak beam from 403 lx on | The same. How much light such lamps send at 940 nm is assumed |
 
 **No data:** a measured piece of any kind, six kinds of parts without a figure for the oven, the tape of the terminal, lamp and eye, surge from drives on the same rail, water, the matt share of real surfaces.

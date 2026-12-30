@@ -13,7 +13,7 @@ SIDE = 15.0
 LIFTS = (0, 3, 8, 15, 30, 60, 120, 200)  # clearance each side of the piece; how far it may first be raised, mm
 PART = {'N05': 'stock'}  # tools are changed at the magazine; the test piece in the spindle stays there
 BODY = (1300.0, 1700.0)  # a person at the south and north shelf needs the aisle free this far
-FLOOR, LAST_X = 923.0, 4362.0  # top of the floor grating and its end towards the crane
+FLOOR, LAST_X = 923.0, 4780.0  # top of the floor of the aisle and its end towards the lift: WALK_X of frame.py
 POST = 2138  # strap below the tunnel post that stands at x 2160 to 2236
 OWN = {'N17': 'moves its own tote on belts', 'N01': 'the crane itself'}
 

@@ -1,0 +1,5 @@
+device,terminal_a,terminal_b,closed_at_rest,worked_by
+Lift Stop button,11,12,yes,Lift Stop button
+Lift Stop button,21,22,yes,Lift Stop button
+Axis Stop button,11,12,yes,Axis Stop button
+Axis Stop button,21,22,yes,Axis Stop button

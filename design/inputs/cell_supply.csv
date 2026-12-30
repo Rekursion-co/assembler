@@ -1,0 +1,189 @@
+part,kind,terminal,role,volts_from,volts_to,current,out_of,watts,state,source
+NDR-120-24,,L|N,takes,90,264,AC,,,search,"Mean Well data sheet, 90 to 264 V AC"
+NDR-120-24,,\+V,gives,24,24,DC,L,120,search,"Mean Well, the name of the part says volts and watts"
+NDR-240-24,,L|N,takes,90,264,AC,,,search,"Mean Well data sheet, 90 to 264 V AC"
+NDR-240-24,,\+V,gives,24,24,DC,L,240,search,"Mean Well, the name of the part says volts and watts"
+UHP-500-48,,L|N,takes,90,264,AC,,,assumed,"Mean Well data sheet, 90 to 264 V AC. Of this series only its power was read"
+UHP-500-48,,\+V,gives,48,48,DC,L,501,search,"Mean Well, the name of the part says volts and watts"
+UHP-1000-48,,L|N,takes,90,264,AC,,,assumed,"Mean Well data sheet, 90 to 264 V AC. Of this series only its power was read"
+UHP-1000-48,,\+V,gives,48,48,DC,L,1008,search,"Mean Well, the name of the part says volts and watts"
+UHP-1500-48,,L|N,takes,90,264,AC,,,assumed,"Mean Well data sheet, 90 to 264 V AC. Of this series only its power was read"
+UHP-1500-48,,\+V,gives,48,48,DC,L,1512,search,"Mean Well, the name of the part says volts and watts"
+DDR-60G-12,,in \+,takes,9,36,DC,,,assumed,"Mean Well, letter G: 9 to 36 V DC"
+DDR-60G-12,,out \+,gives,12,12,DC,in \+,60,assumed,"Mean Well, the name of the part says volts and watts"
+DDR-15G-5,,in \+,takes,9,36,DC,,,assumed,"Mean Well, letter G: 9 to 36 V DC"
+DDR-15G-5,,out \+,gives,5,5,DC,in \+,15,assumed,"Mean Well, the name of the part says volts and watts"
+CL57E-4A,,VDC,takes,24,48,DC,,,assumed,"shop page of the maker, 24 to 48 V DC"
+CL57E-4A,,MOTOR .*,gives,48,48,DC,VDC,,assumed,chops its own supply
+CL57E-4A,,ENC .*5 V,gives,5,5,DC,VDC,,assumed,supply of the encoder
+CL57E-4A,,\d+ \dDI\d|\d+ \dDO\d,bears,0,30,DC,,,assumed,inputs and outputs for 24 V
+CL57E-4A,,ENC .*[AB][+-],bears,0,5.5,DC,,,assumed,signals of the encoder
+electronics/D4,,SUPPLY [34],takes,24,52,DC,,,own,"electronics/D4, our own board: 48 V of the motors"
+electronics/D4,,SUPPLY 5,takes,20,28,DC,,,own,electronics/D4: 24 V of its electronics
+electronics/D4,,SUPPLY 2,takes,20,28,DC,,,own,electronics/D4: 24 V of brakes and home switches
+electronics/D4,,MOTOR .*[AB][+-],gives,48,48,DC,SUPPLY [34],,own,chops its own supply
+electronics/D4,,MOTOR .*brake \+,gives,24,24,DC,SUPPLY 2,,own,output for a brake
+electronics/D4,,ENC .*24 V,gives,24,24,DC,SUPPLY 2,,own,for a home switch
+electronics/D4,,ENC .*home,bears,0,28,DC,,,own,input for a home switch
+electronics/D4,,ENC .*5 V,gives,5,5,DC,SUPPLY 5,,own,supply of the encoder
+electronics/D4,,ENC .*[AB][+-],bears,0,5.5,DC,,,own,signals of the encoder
+electronics/D4,,MOTOR .*brake -,bears,0,28,DC,,,own,the other end of the brake
+part of A6-EC400H2A1-M17,,L[13],takes,200,240,AC,,,search,"name of the part: servo for 230 V, one phase"
+part of A6-EC400H2A1-M17,,[UVW],gives,230,230,AC,L[13],,assumed,motor of the same set
+part of A6-EC400H2A1-M17,,CN\d,bears,0,28,DC,,,assumed,plug of the encoder
+ODrive Pro,,DC\+,takes,15,58,DC,,,read,"data sheet, docs.odriverobotics.com seen 29 December 2026"
+ODrive S1,,DC\+,takes,12,50.5,DC,,,read,"data sheet, docs.odriverobotics.com seen 29 December 2026"
+ODrive Pro,,motor [ABC],gives,48,48,DC,DC\+,,read,chops its own supply
+ODrive Pro,,brake [RS],gives,48,48,DC,DC\+,,read,only while it brakes
+ODrive S1,,motor [ABC],gives,48,48,DC,DC\+,,read,chops its own supply
+ODrive S1,,brake [RS],gives,48,48,DC,DC\+,,read,only while it brakes
+ODrive Pro,,encoder 5 V,gives,5,5,DC,DC\+,,read,4.6 to 4.9 V and 0.6 A for all sensors together
+RCD-24-0.35/W/X3,,\+,takes,4.5,36,DC,,,read,"https://assets.rs-online.com/v1699406132/Datasheets/20934237bba99b096e230a53610fd1b6.pdf seen 29 December 2026, the type without wires"
+RCD-24-0.35/W/X3,,coil \+,gives,24,24,DC,\+,,read,"2 to 35 V, never more than its supply"
+RCD-24-0.35/W/X3,,coil -,gives,24,24,DC,\+,,read,the other end of the coil. It must not touch zero
+RCD-24-0.35/W/X3,,dim,bears,0,15,DC,,,read,"-0.3 to 15 V, 0.2 mA at most"
+BLD70B,,\+,takes,12,24,DC,,,read,https://robotdigg.com/product/1233 seen 29 December 2026: 12 to 24 V DC
+BLD70B,,[UVW],gives,24,24,DC,\+,,read,chops its own supply
+BLD70B,,5 V|H\+?.*5 V,gives,5,5,DC,\+,,assumed,supply of the sensors in the motor
+25821,,\+,takes,7,36,DC,,,assumed,its sisters of the same maker: 7 to 36 V. The page did not open
+25821,,\d+[+-]?,bears,0,30,DC,,,assumed,inputs
+26419,,\+,takes,15,36,DC,,,read,"page of the maker seen 29 December 2026: 7 to 36 V, but more than 15 V for its outputs of 20 mA"
+26244,,\+,takes,7,36,DC,,,read,page of the maker seen 29 December 2026: 7 to 36 V
+26244,,\d+,bears,0,36,DC,,,read,page of the maker seen 29 December 2026: inputs and outputs 5 to 36 V
+Modbus RTU Relay (D),,\+,takes,7,36,DC,,,read,page of the maker seen 29 December 2026: 7 to 36 V
+Modbus RTU Relay (D),,\d+ NO,passes,,,DC,# COM,,read,contact
+Modbus RTU Relay (D),,\d+ COM|\d+ NO,bears,0,48,DC,,,assumed,"page of the maker seen 29 December 2026: 10 A at 250 V AC or 30 V DC. The leak test switches 48 V behind 100 kohm, half a milliampere, which makes no arc"
+Modbus RTU Relay (D),,\d+,bears,0,36,DC,,,read,page of the maker seen 29 December 2026: inputs 5 to 36 V
+TK4S-T4RN,,L|N,takes,100,240,AC,,,search,"code 4 of the maker: 100 to 240 V AC, 6 VA, double insulation. Code 2 is 24 V. https://www.wolfautomation.com/content/autonics-tkseries-tempcont-productman.pdf read in a search result, seen 29 December 2026"
+TK4S-T4RN,,AL\d,bears,0,250,AC DC,,,search,"contact of the alarm, 250 V AC. For 24 V DC and 0.1 A: assumption"
+TK4S-T2RN,,[+]|L,takes,21.6,52.8,DC,,,search,"code 2 of the maker: 24 to 48 V DC or 24 V AC, 10 %, 5 W on DC, from an insulated supply with limited voltage and current, or Class 2 or SELV. https://www.wolfautomation.com/content/autonics-tkseries-tempcont-productman.pdf read in a search result, seen 29 December 2026"
+WJ168,,\+,takes,8,32,DC,,,search,"8 to 32 V DC, read in a search result, seen 29 December 2026"
+WJ168,,\d+ 5 V,gives,5,5,DC,\+,,ask,two sisters of this module (WJ167 and WJ99) give 5 V for a scale. Whether this one does stands nowhere: ask the maker with the question for its registers
+IEC 60947-7-1 rail terminal 2.5 mm2,,-,none,,,DC,,,own,terminals of the bus
+port of the computer,,-,none,,,DC,,,own,takes its 5 V from the computer
+USB-CAN Adapter,,-,none,,,DC,,,search,"takes 5 V from its USB plug. Its terminals are CANH, CANL and GND, there are none for a supply"
+electronics/C1 with the program of electronics/C1/gauge,,(\d+ )?X\d+\.\d+ \+24V,takes,20,28,DC,,,own,"electronics/C1, our own board"
+electronics/C1 with the program of electronics/C1/gauge,,\d+ X\d+\.\d+ E\+,gives,3.3,3.3,DC,(\d+ )?X\d+\.\d+ \+24V,,own,electronics/C1/gauge/README.md
+electronics/C1 with the program of electronics/C1/gauge,,\d+ X\d+\.\d+ \+5V,gives,5,5,DC,(\d+ )?X\d+\.\d+ \+24V,,own,electronics/C1/gauge/README.md
+item 1005012638609861,,\+,takes,9,28,DC,,,ask,"amplifier for load cells with RS485: usual range, the page of the shop names none"
+item 1005012638609861,,\dE\+,gives,5,5,DC,\+,,ask,"bridges get 5 V: usual, ask the shop"
+EB0046506,,24V,takes,22,26,DC,,,read,https://www.elecbee.com/en-28847-16-Channel-24V-Relay-Module-LM2596-With-Optocoupler-Protection-Low-Level-Trigger-For-Auduino seen 29 December 2026: 24 V DC
+SQP500JB-39R,,[12],bears,0,350,DC,,,search,"a resistor of 5 W, it bears what its watts allow. design/Control/pull.py counts them"
+P6KE33CA,,1,bears,0,28.2,DC,,,search,"stands 28.2 V for ever, lets go from 33 V on"
+1N5408,,band,bears,0,400,DC,,,search,"1000 V against its way, less than half of it used"
+3272496008359,,24V,takes,22,26,DC,,,read,https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html seen 29 December 2026: coils for 24 V. The same page sells types for 5 and 12 V: look at the board
+EB0046506,,NO\d+,gives,24,24,DC,24V,,own,its common contacts are bridged to its 24 V
+EB0046506,,IN\d+,bears,0,26,DC,,,read,a drive pulls it to zero
+3272496008359,,NO\d+,gives,24,24,DC,24V,,own,its common contacts are bridged to its 24 V
+3272496008359,,IN\d+,bears,0,26,DC,,,read,a drive pulls it to zero
+M42,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M42B,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M42P,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M57,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M57B,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M20,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
+M60,,[UVW],takes,200,240,AC,,,own,"design/Motors, own winding for the servo drive of 230 V"
+M60S,,[ABC],takes,24,48,DC,,,own,"design/Motors, own winding"
+M60F,,[ABC],takes,24,48,DC,,,own,"design/Motors, own winding"
+M36,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
+M36,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+M36F,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
+M36F,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+M36P,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
+M36P,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+A15,,\+,takes,11,13,DC,,,search,"Actuonix L12-I with 12 V, design/inputs/analog.csv"
+in the motor,encoder,5 V,takes,4.5,5.5,DC,,,own,"design/Motors, chip on its board"
+in the motor,encoder,[AB][+-],bears,0,5.5,DC,,,own,signals
+in the motor,brake,\+,takes,21.6,26.4,DC,,,own,"brake with a spring, 24 V and 10 %"
+SS-01GL,,\d+,bears,0,30,DC,,,search,"micro switch for small currents, 30 V DC and 0.1 A"
+MPC-114105,,\d+,bears,0,26.4,DC,,,search,"coded switch, 24 V"
+PSL-E-N-1-10-OC-FP,,\d+,bears,0,42,DC,,,search,https://tameson.com/products/psl-e-n-1-10-oc-fp-1-to-10bar-spdt-steel-pressure-switch-g1-4inch-42vac-flat-connector : 42 V
+ADPS-08-2-N,,\d+,bears,0,30,DC,,,assumed,contact for 24 V
+XB5AW36B5 + XALD01,,\d+,bears,0,30,DC,,,assumed,"button for 24 V, its lamp takes 24 V"
+216522,,\d+,bears,0,30,DC,,,search,contacts for 24 V
+KSD301-R 250 C,,\d+,bears,0,250,DC,,,assumed,"contact for 250 V AC, 24 V DC and 0.1 A assumed"
+KSD301 70 C normally closed,,\d+,bears,0,250,DC,,,assumed,"contact for 250 V AC, 24 V DC and 0.1 A assumed"
+"G1/4, reed contact, 1 l/min",,\d+,bears,0,30,DC,,,assumed,reed contact for 24 V
+051-9232,,\d+,bears,0,30,DC,,,assumed,reed contact for 24 V
+tool setter,,\d+,bears,0,30,DC,,,ask,"contact, no maker chosen"
+contact board,,\d+,bears,0,30,DC,,,own,springs of our own
+XALK178F,,.*,bears,0,30,DC,,,assumed,contacts of the stop button
+polycarbonate,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
+polycarbonate,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
+hatch with lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
+hatch with lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
+door with lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
+door with lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
+guard lock,,(door|bolt) \d+,bears,0,30,DC,,,search,"Bernstein SLC-F-024, contacts"
+guard lock,,E1,bears,0,26.4,DC,,,search,"Bernstein SLC-F-024: solenoid for 24 V, over the two lock relays"
+PR08-2DP,,\+,takes,10,30,DC,,,search,"Autonics PR08: 12 to 24 V DC, 10 to 30 V"
+E2S-W15 1M,,\+,takes,10,30,DC,,,search,"Omron E2S: 12 to 24 V DC, 10 to 30 V"
+2090,,\+,takes,5,24,DC,,,search,"RobotDigg 2090: the receiver takes 5 to 24 V DC, the product page says no more"
+797-5018,,\+,takes,9,32,DC,,,search,"9 to 32 V, inputs/cell_prices.csv"
+3290 + SBW PT100 0 to 100 C,,\+,takes,10,30,DC,,,assumed,"two wires, usual transmitter: 8 to 30 V"
+Lathe: Gauge,,\+,takes,20,28,DC,,,ask,own measuring head with an amplifier that nobody has chosen yet
+Lathe: Touch probe,,\d+,bears,0,30,DC,,,own,contact of our own
+load cell FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
+FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
+GPO-3,,5 V,takes,4.5,5.5,DC,,,search,"chip AS5047P, 4.5 to 5.5 V. Without its regulator bridge no 3.3 V"
+AS5048A-TS_EK_AB,,5 V,takes,4.5,5.5,DC,,,search,3.3 or 5 V by shop page and electronics/C1/gauge/README.md
+glass scale,,5 V,takes,4.5,5.5,DC,,,assumed,"with 5 V TTL, as ordered"
+glass scale 1 m,,5 V,takes,4.5,5.5,DC,,,assumed,"with 5 V TTL, as ordered"
+glass scale 370,,5 V,takes,4.5,5.5,DC,,,assumed,"with 5 V TTL, as ordered"
+reading head,,-,none,,,DC,,,own,belongs to the glass scale
+EVAL-ADXL355Z,,3\.3 V,takes,2.25,3.6,DC,,,search,"Analog Devices, 2.25 to 3.6 V: never 5 V. electronics/C1/gauge/README.md"
+Gauge: Probe body,,supply,takes,3.0,3.6,DC,,,own,own bridge of 350 ohm at 3.3 V
+own strain gauge probe,,supply,takes,3.0,3.6,DC,,,own,own bridge of 350 ohm at 3.3 V
+torque ring,,E\+,takes,3.0,5.5,DC,,,own,own bridge of 350 ohm
+laser cutting head,,\+,takes,20,28,DC,,,ask,"height sensor of the head: assumption, no maker chosen"
+camera,,-,none,,,DC,,,own,takes 5 V from its USB plug
+camera with ring light,,-,none,,,DC,,,own,takes 5 V from its USB plug
+electromagnet 60 mm,,\+,takes,21.6,26.4,DC,,,assumed,ordered for 24 V DC
+air dryer and valve set,,\+,takes,21.6,26.4,DC,,,assumed,ordered for 24 V DC
+valve set,,\+,takes,21.6,26.4,DC,,,assumed,ordered for 24 V DC
+oil mist unit,,\+,takes,21.6,26.4,DC,,,assumed,its valve is ordered for 24 V DC
+lock solenoid,,\+,takes,21.6,26.4,DC,,,assumed,ordered for 24 V DC
+V114-5G,,\+,takes,21.6,26.4,DC,,,search,"SMC, number 5 in the name: 24 V DC"
+"3V210-08-NC, 24 V DC, thread G",,\+,takes,21.6,26.4,DC,,,search,ordered for 24 V DC
+FK5522.024,,\+,takes,21.6,26.4,DC,,,search,number 024: 24 V DC
+LBL500 24 WW O 300,,\+,takes,21.6,26.4,DC,,,search,24 V DC
+1148-3795,,\+,takes,21.6,26.4,DC,,,search,"24 V DC, inputs/cell_prices.csv"
+wire brake,,[+-],bears,0,24,DC,,,read,"24 V and 0.35 A: Mitsubishi ZKG-5YN, page of the maker. Its source gives it only the volts that the current needs"
+fibre laser 800 W,,[LN],takes,200,240,AC,,,search,"one phase, 230 V: design/Motors/inputs"
+763-7952,,\d,takes,200,240,AC,,,search,lamp for 230 V AC
+CPRSD220,,\d,bears,0,250,AC,,,search,isolator for the mains
+AF09-30-01-11,,A1,bears,0,60,DC,,,search,"coil of 24 to 60 V AC or 20 to 60 V DC, over the contacts of the limits. https://proax.ca/en/product/1365494/ABBAF093001K11 read in a search result, seen 29 December 2026"
+AF09-30-01-11,,\d/[LT]\d,bears,0,400,AC,,,search,poles for the mains
+AF09-30-01-11,,\d\d,bears,0,250,DC AC,,,search,contact that tells its state
+D1D40,,\+,bears,3.5,32,DC,,,search,"Sensata: 3.5 to 32 V DC at its input, read in a search result, seen 29 December 2026"
+D1D40,,1|2,bears,0,100,DC,,,search,Sensata: up to 100 V DC through its output
+D1D40,,2,passes,,,DC,1,,search,its output
+heater cartridge,,1|2,takes,24,48,DC,,,own,ordered for 48 V
+"MFR1WSFTE52-100K, -47K, -180K and -20K",,\+,bears,0,350,DC,,,own,resistors of 100 kohm in series
+spring contacts,,.*,bears,0,48,DC,,,own,pins of our own
+MRS25000C3740FCT00,,.*,bears,0,12,DC,,,own,resistor
+"set of 8 brake resistors, 2 ohm, 50 W",,[RS],bears,0,60,DC,,,assumed,resistors
+Motors: Motor under test,,[AB][+-],takes,24,48,DC,,,own,"the new motor, behind a drive that sets the current"
+Axis: Tray home 1,,\+,takes,10,30,DC,,,own,"sensor of the axis on the tray, 10 to 30 V: PR08 or a micro switch"
+Axis: Tray home 2,,\+,takes,10,30,DC,,,own,"sensor of the axis on the tray, 10 to 30 V: PR08 or a micro switch"
+Axis: Motor under test,,[AB][+-],takes,24,48,DC,,,own,the new motor
+1100062 with memory card,,1,takes,19.2,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %
+1100062 with memory card,,\d\d?,bears,0,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %. Inputs and outputs
+1100010,,1,takes,19.2,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %
+1100010,,\d\d?,bears,0,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %. Inputs and outputs
+MOSAIC-MV0,,1,takes,19.2,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %
+MOSAIC-MV0,,\d\d?,bears,0,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %. Inputs and outputs
+1100020,,1,takes,19.2,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %
+1100020,,\d\d?,bears,0,28.8,DC,,,search,ReeR MOSAIC: 24 V DC and 20 %. Inputs and outputs
+MOSAIC-MV0,,5|9,gives,24,24,DC,1,,assumed,supply of the two sensors of speed
+LC1D09BD,,A[12],bears,0,30,DC,,,search,letters BD: coil of 24 V DC
+LC1D09BD,,\d/[LT]\d|\d,bears,0,400,AC,,,search,poles for the mains
+LC1D09BD,,\d\d,bears,0,250,DC AC,,,search,contacts that tell its state
+55.34.9.024 with socket and diode,,.*,bears,0,30,DC,,,search,number 024: coil of 24 V DC
+200210,,.*,bears,0,250,AC,,,search,residual current breaker
+NXB-63 3P+N C32,,.*,bears,0,400,AC,,,search,breaker
+775-5381,,-,none,,,DC,,,own,steel cabinet
+item 3256810373303840,,(\d+ )?12 V \+,takes,11.4,12.6,DC,,,search,"small computer for 12 V, page of the shop read in a search result"
+UH400,,-,none,,,DC,,,search,takes its power from the computer
+UE306,,-,none,,,DC,,,search,takes its power from the computer
+28214,,\+,takes,5,36,DC,,,read,"https://www.waveshare.com/usb-to-8ch-rs485.htm seen 29 December 2026: 5 to 36 V at its terminals, or 5 V from USB"

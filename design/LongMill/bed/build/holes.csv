@@ -1,0 +1,19 @@
+no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,screw_row,use
+1,1,Strip left,1,make,19.9,27,0,+z,5,20,yes,bore,,,,,
+2,1,Strip left,1,make,339.9,27,0,+z,5,20,yes,bore,,,,,
+3,2,Strip right,2,make,19.9,27,0,+z,5,20,yes,bore,,,,,
+4,2,Strip right,2,make,339.9,27,0,+z,5,20,yes,bore,,,,,
+5,4,Jaw,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw, 0.2 play"
+6,6,Jaw 2,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw 2, 0.2 play"
+7,11,Jaw 3,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw 3, 0.2 play"
+8,13,Jaw 4,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw 4, 0.2 play"
+9,18,Jaw 5,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw 5, 0.2 play"
+10,20,Jaw 6,4,make,1.5,6,6.3,+x,4.2,2.5,no,bore,,,,,"free for Clamp screw 6, 0.2 play"
+11,28,Second strip,9,make,59.9,27,12.7,-z,5.5,11.7,yes,clearance,,,,7,Strip right
+12,28,Second strip,9,make,59.9,27,31,-z,10,18.3,no,counterbore,,,,7,Strip right
+13,28,Second strip,9,make,123.9,27,12.7,-z,5.5,11.7,yes,clearance,,,,9,Strip right
+14,28,Second strip,9,make,123.9,27,31,-z,10,18.3,no,counterbore,,,,9,Strip right
+15,28,Second strip,9,make,235.9,27,12.7,-z,5.5,11.7,yes,clearance,,,,10,Strip right
+16,28,Second strip,9,make,235.9,27,31,-z,10,18.3,no,counterbore,,,,10,Strip right
+17,28,Second strip,9,make,299.9,27,12.7,-z,5.5,11.7,yes,clearance,,,,8,Strip right
+18,28,Second strip,9,make,299.9,27,31,-z,10,18.3,no,counterbore,,,,8,Strip right

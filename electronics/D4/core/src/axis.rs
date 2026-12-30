@@ -20,8 +20,7 @@ pub mod error {
     pub const BRAKE: u16 = 0xFF02;
 }
 
-/// Largest current of one channel, A, and the current that it carries for ever.
-pub const MOST: f32 = 5.0;
+/// Current that one channel carries for ever, A. The largest is `Guards::most`.
 pub const STEADY: f32 = 4.0;
 /// Current in one winding that no order can explain, A. The amplifiers see 6.4 A.
 const TOO_MUCH: f32 = 6.2;
@@ -82,10 +81,11 @@ impl Table {
         }
     }
 
-    fn setting(&self) -> Setting {
+    /// most: the largest current that the channel may give, A.
+    fn setting(&self, most: f32) -> Setting {
         Setting {
             open: self.loop_kind == 1,
-            peak: (self.milliamp as f32 * 0.001).min(MOST),
+            peak: (self.milliamp as f32 * 0.001).min(most),
             counts: self.counts.max(crate::motor::POLES as u16) as i32,
             brake: self.brake != 0,
         }
@@ -256,7 +256,7 @@ impl Axis {
 
     /// Everything of one motor in one period of the bridges.
     pub fn fast(&mut self, mut s: Sense, volts: bool) -> Out {
-        let set = self.table.setting();
+        let set = self.table.setting(self.motor.guards.most);
         self.time = self.time.saturating_add(1);
         let has_brake = self.table.brake != 0;
         s.free = !has_brake || self.brake && self.time >= ms(self.table.opens as u32);
@@ -278,10 +278,11 @@ impl Axis {
         if abs(s.a) > TOO_MUCH || abs(s.b) > TOO_MUCH {
             return self.drop_dead(error::CURRENT);
         }
-        // the channel may take 5 A for about a second
+        // the channel may take its largest current for one second, and 5 A for 1.7 s
         let i2 = s.a * s.a + s.b * s.b;
         self.heat = (self.heat + (i2 - STEADY * STEADY) / RATE as f32).max(0.0);
-        if self.heat > MOST * MOST - STEADY * STEADY {
+        let most = self.motor.guards.most;
+        if self.heat > most * most - STEADY * STEADY {
             return self.give_up(error::CURRENT);
         }
         if self.motor.running() && !set.open && self.state == State::Enabled {

@@ -714,6 +714,11 @@ def bought(g, rows, errs):
         for x, y in itertools.combinations(mine, 2):
             if hit(B(x), B(y)):
                 errs.append((m, x['item'], 'its real part meets that of ' + y['item']))
+    for x in rows:  # drawn as large as the maker says, and not with the size of another part
+        if x['box'] and re.fullmatch(r'[\d.]+(x[\d.]+){2}', x['body_mm'] or '') and float(x['quantity'] or 1) == 1:
+            drawn, real = (sorted(float(v) for v in x[k].split('x')) for k in ('box', 'body_mm'))
+            if any(a < b - 0.6 for a, b in zip(drawn, real)):
+                errs.append((x['machine'], x['item'], 'is drawn smaller than it is', x['box'], x['body_mm']))
     RANGE = {
         'ILD1220-10': (20, 30),
         'ILD1220-50': (35, 85),
@@ -1213,6 +1218,9 @@ def main():
     u[n] = str(float(u[n]) + 12)
     k['centre'] = ' '.join(u)
     trial('sensor at the wrong distance', lambda e: bought(g, c3, e))
+    c4 = copy.deepcopy(choice)
+    next(x for x in c4 if x['part_number'] == 'HG-C1030-P')['box'] = '31x44x18'
+    trial('sensor drawn with the size of another one', lambda e: bought(g, c4, e))
     h2 = copy.deepcopy(hs)
     k = next(r for r in hr if r['result'] == 'block with arm')
     p0 = max(g[k['machine']]['parts'], key=lambda p: p['size'][0] * p['size'][1] * p['size'][2])

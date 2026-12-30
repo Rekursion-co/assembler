@@ -4,7 +4,7 @@ A small arm that breaks the sharp edges of parts and measures them. Until now pe
 
 ![Computer drawing of the gauge cell without its housing: two trays, probe, cutter, brush, the clamp that turns parts over, and the arm that holds a plate over the cutter](../../docs/media/gauge-cell.jpg)
 
-It stands on a long shelf in the north-east that was free, above the motor cell, and weighs about 89 kg. So the Assembler needs no second machine for it.
+It stands on a long shelf in the north-east that was free, above the motor cell, and weighs about 90 kg. So the Assembler needs no second machine for it.
 
 ## Why this comes next
 
@@ -19,7 +19,7 @@ After motors, milled parts, shafts and screws, most of what a line still buys ca
 | Sawing | US$4,600 | Partly. The saw works alone already between two bars |
 | Rails with their carriages | US$3,600 | Not yet. Their tracks are hardened and ground |
 
-The 19,100 are an upper bound: nine tenths of all edges and all measuring. What the cell really saves is about a third of it, see below. The numbers for carrying and sawing are upper bounds of the same kind, and a closer look would shrink them too.
+The 19,100 are an upper bound: nine tenths of all edges and all measuring. What the cell really saves is far less, see below. The numbers for carrying and sawing are upper bounds of the same kind, and a closer look would shrink them too.
 
 ## How it works
 
@@ -27,7 +27,7 @@ The 19,100 are an upper bound: nine tenths of all edges and all measuring. What 
 2. **Measure the outside.** Two jaws hold the part over a probe that stands still. That also tells where the edges really are.
 3. **Break the edges.** The arm moves the part along a small cone. A plastic ring round the cone touches the part, so the chamfer is always as deep as the ring allows. A brush rounds the upright corners.
 4. **Turn over.** Two pads hold the part, the jaws let go, and the pads turn it.
-5. **Measure the sizes of the inspection plan.** The same probe touches a ring of known size before and after. Only the difference counts, so slow errors fall out.
+5. **Measure the sizes of the inspection plan.** The same probe touches a bore of known size in the [master plate](masterplate/README.md) before and after. Only the difference counts, so slow errors fall out.
 6. **Sort.** Good parts go to the second tray. A part with a doubtful or wrong size goes back to the first one, with a note for a person.
 
 ![The same cell while two pads hold a part and the arm waits above it](../../docs/media/gauge-turn.jpg)
@@ -42,21 +42,45 @@ Nothing is clamped by hand, and no part needs its own fixture. Aluminium and ste
 | Longest part | 492 x 140 x 40 mm, one half after the other |
 | Smallest part | 16 x 8 x 3 mm |
 | Heaviest part | 4 kg |
+| Materials | Aluminium and steel |
 
-1,892 of the 3,896 jobs in the plan of the line fit. **The cell takes 1,370 of them**, those that save a person at least one minute. With all of them it would work twice as long and save the same.
+The first count only compared the size of each part with this table, and it was much too good. Now a program plans the moves for every part from its drawing. A second program checks each list again and looks for mistakes.
+
+| The jobs of making parts in the plan of the line | Number | Hours by hand |
+|---|---:|---:|
+| The cell can break all edges | 476 | 18 |
+| It can break some of them, people do the rest | 1,576 | 47 |
+| It can do nothing | 1,905 | 86 |
+
+On the parts that it can hold, the cell reaches 88 % of the length of all edges. **It takes 873 of these jobs**, those that save a person at least one minute. Half of them are between 70 and 290 mm long. With all others that fit it would work much longer and save little more.
+
+| Why not | Number | Hours by hand |
+|---|---:|---:|
+| Smaller than 16 x 8 x 3 mm | 508 | 16 |
+| Welded parts and their ribs | 351 | 32 |
+| Sloped or round outside | 277 | 6 |
+| Plastics, rubber, glass and brass | 223 | 7 |
+| No shape in the drawings, so nothing to plan with | 175 | 9 |
+| Longer than 492 mm, or heavier than 4 kg | 142 | 8 |
+| Too wide or too thick | 128 | 6 |
+| No flat place for jaws, pads or ball | 101 | 2 |
+
+Other limits would help little. Tools for plastics would let in about 170 pieces of the whole line, with 5 hours of hand work. Jaws for parts down to 5 mm would let in about 50 pieces, with one hour. Sheets thinner than 3 mm cannot be held in this way at all.
 
 ## What the simulation shows
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 182 hours, or 9.5 days, day and night. The line is planned for 28.3 days |
-| How much hand work falls away? | 70 of about 350 hours for edges and measuring |
-| Does anything collide? | No, in 1,864 moves with seven parts |
+| How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.3 days |
+| How much hand work falls away? | 33 of about 350 hours for edges and measuring |
+| How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
+| Does anything collide? | No. 1,725 lists for real parts with 716,089 moves were checked. A second program played ten of the hardest again |
+| Does the camera find a part? | In 29 of 36 drawn trays, at most 0.04 mm and 0.1 degrees off. It gave the other 7 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
 | How many bad sizes does it pass? | At worst 109 in a million. The parts that come in are assumed to have 2,700 |
 | How many good ones does it hand back? | 3 of 100 |
-| What if it measures twice as badly? | Then it can judge a third of those sizes. The edges stay as they are |
+| What if it measures twice as badly? | Then it can judge 82 of the 226 sizes. The edges stay as they are |
 | Do the neighbours disturb it? | Hardly. It waits when the shelf shakes three times as hard as usual |
 | Does it make sparks or dust that can burn? | In the model there is 21 times less dust in the air than allowed. That does not cover the filter, see below |
 
@@ -64,18 +88,24 @@ Nothing is clamped by hand, and no part needs its own fixture. Aluminium and ste
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 5,070 |
-| Pay that one line saves | 6,030 |
+| The cell, with freight and 20 % reserve | 4,630 |
+| Pay that one line saves | 1,340, give or take 340 |
 | Cutters, brushes and filters for one line | 550 |
 
-So it pays for itself with the first line, and the line is ready a little earlier (27.7 instead of 28.3 days, 19 of 20 times).
+**So it does not pay for itself with the first line. It needs about 6 lines.** The line is ready at about the same time (28.3 instead of 28.4 days, 19 of 20 times). An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
 
-**It replaces no bought part.** Its price comes on top of the parts of a line ([every step](../../planning/price_plan.csv)). In the first line it does the job of H-Finishing, which waits. What it takes away is hand work and the need for people who can measure to a few micrometres.
+What it is still good for:
+
+- **873 pieces that nobody has to file alone.** Without the cell a person needs about 44 hours for them and for 226 measurements. With it, 12 hours of loading and finishing stay.
+- **Measuring to a few micrometres**, without a person who has learned it.
+- **The same chamfer every time**, also at night.
+
+It replaces no bought part. Its price comes on top of the parts of a line ([every step](../../planning/price_plan.csv)). In the plan of the first line it does the job of H-Finishing, which waits. If the cell goes, H-Finishing has to come back.
 
 ## What people still do
 
-- **Parts that do not fit**: long bars, large plates, sheets under 3 mm, very small parts.
-- **Edges inside narrow slots and pockets.** The cone needs about 7 mm of room. The files do not say how many parts have such edges, so the saving above is a little too good.
+- **Parts that do not fit**: long bars, large plates, sheets under 3 mm, very small parts, plastics.
+- **Edges in corners, in narrow slots and beside steps.** The cone needs about 7 mm of room. On the parts that the cell takes, 61 of 1,002 m stay for people. They were counted for each part, and the saving above leaves them out.
 - **Welded parts** and the gaps in assemblies.
 - **Bores under 3.5 mm**, threads, roughness, and the length of parts over 320 mm.
 - **Everything that is bought.** About 40 hours of looking at deliveries stay.
@@ -85,14 +115,18 @@ The surface plate, the micrometers and the tumbler are still bought.
 
 ## What still comes from outside
 
-Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
+Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterplate/README.md) with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
 
 ## Before anybody builds it
 
-- **It can hurt people.** The arm pushes harder than 100 N and the cone turns with 9,000 rpm. The hatches have locks, but no safety circuit knows them ([F148](../../planning/findings.csv)).
+- **It can hurt people.** The arm pushes harder than 100 N and the cone turns with 9,000 rpm. One lock with a bar holds all four hatches, and springs at each hatch tell whether it is shut. The [circuit](electrical/README.md) stops the cell with every single fault that we played. The boards and springs are our own and have no approval, so a safety person has to accept them. If not, bought switches take their place, about US$87 each ([F148](../../planning/findings.csv)).
 - **It can burn.** Fine aluminium with steel dust burns very hot. Cassettes and brushes are separate, and a pin tells which cassette is in. Nobody who may judge it has looked at that (F149).
-- **It may measure worse than calculated.** The probe is our own and does not exist yet. Its error, the friction of the pads and the tilt of the arm are assumptions (F150).
-- Drawings, wiring and a control program are missing (F151). Many prices are guesses.
+- **It may measure worse than calculated.** The probe is our own. It is drawn down to its board and its program, but nobody has built one (F187). Its error, the friction of the pads and the tilt of the arm are assumptions (F150).
+- **The lists of moves are only as good as the drawings.** In them each part is exactly as drawn, and nothing bends or slips. The planner and its proof have the same author. The first piece of each kind needs a person beside the stop button.
+- **The camera has only seen drawn pictures.** Real metal shines and is dirty. Two parts that differ only in a hidden hole look the same to it.
+- Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Many prices are guesses.
+- Three hatches are reached from the floor of the aisle, the fourth from the bay of the lift N01.
+- **The stop of the cutter has to be set by hand.** It decides how high the ring stands when no part is there: 87.1 to 87.5 mm above the tool plate. Push the slide down by about 16 mm until the stop screw grips, set it with a hex key of 2.5 mm and lock its nut. Then 215 g on the ring must press it down, and 120 g must not. If 215 g do not, take a shim out from under the spring.
 - Trial P24 measures one ring 25 times, P25 moves plates by hand along the same cone. Until both pass, the plan keeps the people.
 
 ## Files
@@ -102,19 +136,37 @@ Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate,
 | [inputs/process.csv](inputs/process.csv) | Every assumption about gripping, cutting and measuring, with its reason. Change these |
 | [inputs/](inputs) | Prices, and which parts may touch |
 | `src/cell.py` | Parts, screws and axes of the cell |
-| `src/program.py` | The moves with six parts and with the master rings |
-| `src/work.py` | What the cell does for one line, how long it takes, and 60 plans of the line with and without it |
+| `src/program.py` | The moves with sample parts and with the master rings |
+| `src/shapes.py` | The true shape of the parts that the line makes |
+| `src/plan.py`, `src/posed.py` | Plan the moves for one part from its shape and its list of sizes |
+| `src/steady.py` | Rounds sines and distances and brings outlines into one form, so that another computer plans the same list. `src/test_steady.py` imitates such a computer |
+| `src/proof.py` | Plays a list again and looks for collisions, wrong edges, a loose grip and wrong touches |
+| `src/pace.py` | How long a list takes, with the rules of the control program |
+| `src/jobs.py` | Plans and proves all parts, and writes the lists |
+| `src/added.py` | Says whether old proofs still count after bodies were added to the cell. It refuses all that a part could meet |
+| `src/findpart.py` | Finds a part in a picture of the tray. `src/test_findpart.py` tests it with drawn pictures |
+| `src/work.py` | What the cell does for one line, how long it takes, and 240 plans of the line with and without it |
 | `src/draw.py` | The pictures |
+| [data/jobs.csv](data/jobs.csv) | Every kind of part: does it fit, why not, how it lies, what is left for people, and the name of its list |
+| [data/parts_in_reach.csv](data/parts_in_reach.csv) | From each job of the plan to its part and its list |
+| [data/proved.csv](data/proved.csv) | Result and check sum of each proof. The control refuses a list that is not in it |
 | [data/](data) | Generated, do not change |
+| [masterplate/](masterplate/README.md) | Sheet, sizes to measure and care of the plate that every bore and depth is compared with |
 
 ```sh
 python design/Gauge/src/cell.py                # parts, screws, axes
-python design/Gauge/src/program.py             # moves
-python design/Gauge/src/work.py                # half a minute
+python design/Gauge/src/program.py             # sample moves
+python design/Gauge/src/shapes.py              # shapes. After a change of a solid: --solids FOLDER
+python design/Gauge/src/jobs.py --procs 6      # plans and proves what is new
+python design/Gauge/src/jobs.py --lists        # writes the lists of moves to design/Gauge/lists
+python design/Gauge/src/jobs.py --play --procs 4  # the ten hardest lists in the second program
+python design/Gauge/src/work.py                # about ten minutes
 cd verify
 cargo run --release -- gauge                   # collisions, grip, chamfer, stiffness, errors, dust, time, price
 cargo run --release -- gauge stiff             # how far the arm gives, and how it swings
 ```
+
+The lists are not in the repository. All of them take 64 MB. Planning and writing them from nothing took 14 minutes with six processes. After that it takes half a minute. The control takes only a list that is the same as the proved one, to the last sign. `--lists FOLDER PART` writes only one.
 
 ## Sources
 

@@ -1,149 +1,158 @@
-work,what,size,long_mm,pieces,cell_min,people_min,steel_mm3
-screw,A-Datum-press/Y2 Linear motor,10 x 10,522,1,291.3,5.0,8910
-screw,A-Lead-comb/Y1 -1 Y drive,8 x 5,368,1,160.4,5.0,4931
-screw,A-Lead-comb/Y1 1 Y drive,8 x 5,368,1,160.4,5.0,4931
-screw,A-Service-holder/Z5 Z electric slide,10 x 10,142,1,101.3,5.0,2906
-screw,C-Board-production/X1 X guide motor,10 x 5,300,1,181.4,5.0,5762
-ways,C-Board-production/X1 X guide motor,,300,1,17.2,8.0,971
-screw,C-Board-production/Y2 Y motor guide-1,10 x 10,600,1,347.5,5.0,10695
-ways,C-Board-production/Y2 Y motor guide-1,,600,1,29.6,8.0,1997
-screw,C-Board-production/Y2 Y motor guide1,10 x 10,600,1,347.5,5.0,10695
-ways,C-Board-production/Y2 Y motor guide1,,600,1,29.6,8.0,1997
-screw,C-Board-production/Z3 Brake lift stage-1,10 x 10,93,1,76.9,5.0,2132
-screw,C-Board-production/Z3 Brake lift stage1,8 x 10,98,1,67.2,5.0,1751
-screw,C-Dry-pattern-bench/X1 linear stage,8 x 5,185,1,90.3,5.0,2741
-screw,C-Forge-verification/X1 X linear motor,10 x 5,300,1,181.4,5.0,5762
-ways,C-Forge-verification/X1 X linear motor,,300,1,17.2,8.0,971
-screw,C-Forge-verification/Y2 Y servo -145,8 x 5,199,1,95.5,5.0,2908
-screw,C-Forge-verification/Y2 Y servo 115,8 x 5,199,1,95.5,5.0,2908
-screw,C-Offline-controls/Y1 Brake belt axis0,10 x 5,500,1,274.9,5.0,8792
-ways,C-Offline-controls/Y1 Brake belt axis0,,500,1,25.7,8.0,1655
-screw,C-Offline-controls/Y1 Brake belt axis1,8 x 5,394,1,170.0,5.0,5242
-screw,C-Offline-controls/Z2 Braked vertical guide,8 x 5,185,1,90.3,5.0,2741
-screw,C-Passive-scanner/Y1 Linear motor trackL,10 x 10,600,1,347.5,5.0,10695
-ways,C-Passive-scanner/Y1 Linear motor trackL,,600,1,29.6,8.0,1997
-screw,C-Passive-scanner/Y1 Linear motor trackR,10 x 10,600,1,347.5,5.0,10695
-ways,C-Passive-scanner/Y1 Linear motor trackR,,600,1,29.6,8.0,1997
-screw,C-Passive-scanner/Z2 Servo wedge liftL,8 x 2,98,1,64.1,5.0,1698
-screw,C-Passive-scanner/Z2 Servo wedge liftR,8 x 2,98,1,64.1,5.0,1698
-screw,C-Receiver-adapter/Y1 linear motor-1,10 x 10,400,1,247.7,5.0,7536
-ways,C-Receiver-adapter/Y1 linear motor-1,,400,1,21.1,8.0,1313
-screw,C-Receiver-adapter/Y1 linear motor1,10 x 10,400,1,247.7,5.0,7536
-ways,C-Receiver-adapter/Y1 linear motor1,,400,1,21.1,8.0,1313
-screw,E-Distribution/Y1 Servo guide -135,10 x 5,400,1,228.5,5.0,7277
-ways,E-Distribution/Y1 Servo guide -135,,400,1,21.1,8.0,1313
-screw,E-Distribution/Y1 Servo guide 105,10 x 5,400,1,228.5,5.0,7277
-ways,E-Distribution/Y1 Servo guide 105,,400,1,21.1,8.0,1313
-screw,E-Drive/Y1 Brake screw stage,8 x 5,234,1,109.2,5.0,3327
-screw,E-Harness/Y1 -1telescopic servo,8 x 5,373,1,162.2,5.0,4991
-screw,E-Harness/Y1 1telescopic servo,8 x 5,373,1,162.2,5.0,4991
-screw,E-Linear/X1 F240 X motor rail,10 x 5,200,1,134.2,5.0,4246
-ways,E-Linear/X1 F240 X motor rail,,200,1,12.6,8.0,629
-screw,E-Linear/Y2 Y servo guide,10 x 5,400,1,228.5,5.0,7277
-ways,E-Linear/Y2 Y servo guide,,400,1,21.1,8.0,1313
-screw,E-Linear/Z3 braked Z slide,8 x 5,147.5,1,75.6,5.0,2292
-screw,E-Metrology/Z2 guided Z drive-46,8 x 2,93,1,61.9,5.0,1638
-screw,E-Rotary/Z2 braked Z guide-40,8 x 2,93,1,61.9,5.0,1638
-screw,E-Winder/Y2 Linear motor,10 x 5,400,1,228.5,5.0,7277
-ways,E-Winder/Y2 Linear motor,,400,1,21.1,8.0,1313
-screw,H-Finishing/Z3 Braked plunge,8 x 2,90,1,60.6,5.0,1602
-screw,H-Form-press/Y1 Servo track,10 x 10,600,1,347.5,5.0,10695
-ways,H-Form-press/Y1 Servo track,,600,1,29.6,8.0,1997
-screw,H-Mill-drill/X1 X servo way-1,8 x 5,158,1,80.3,5.0,2418
-screw,H-Mill-drill/X1 X servo way1,8 x 5,158,1,80.3,5.0,2418
-screw,H-Polymer/Y2 transfer drive-1,10 x 10,400,1,247.7,5.0,7536
-ways,H-Polymer/Y2 transfer drive-1,,400,1,21.1,8.0,1313
-screw,H-Polymer/Y2 transfer drive1,10 x 10,400,1,247.7,5.0,7536
-ways,H-Polymer/Y2 transfer drive1,,400,1,21.1,8.0,1313
-screw,H-Polymer/Y3 Y linear motor-1,10 x 5,200,1,134.2,5.0,4246
-ways,H-Polymer/Y3 Y linear motor-1,,200,1,12.6,8.0,629
-screw,H-Polymer/Y3 Y linear motor1,10 x 5,200,1,134.2,5.0,4246
-ways,H-Polymer/Y3 Y linear motor1,,200,1,12.6,8.0,629
-screw,H-Polymer/Z5 Z screw module,8 x 5,156.8,1,79.8,5.0,2403
-screw,H-Stock-saw/Y2 Lock screw-177,8 x 5,78,1,49.1,5.0,1460
-screw,H-Stock-saw/Y2 Lock screw-234,8 x 5,78,1,49.1,5.0,1460
-screw,L-Dispatch-station/Y1 Belt servo axis,10 x 5,300,1,181.4,5.0,5762
-ways,L-Dispatch-station/Y1 Belt servo axis,,300,1,17.2,8.0,971
-screw,L-Issue-rack/X1 X motor guide-105,10 x 5,300,1,181.4,5.0,5762
-ways,L-Issue-rack/X1 X motor guide-105,,300,1,17.2,8.0,971
-screw,L-Issue-rack/X1 X motor guide-185,10 x 5,300,1,181.4,5.0,5762
-ways,L-Issue-rack/X1 X motor guide-185,,300,1,17.2,8.0,971
-screw,L-Issue-rack/Y2 Y linear motor guide-350,10 x 10,400,1,247.7,5.0,7536
-ways,L-Issue-rack/Y2 Y linear motor guide-350,,400,1,21.1,8.0,1313
-screw,L-Issue-rack/Y2 Y linear motor guide310,10 x 10,400,1,247.7,5.0,7536
-ways,L-Issue-rack/Y2 Y linear motor guide310,,400,1,21.1,8.0,1313
-screw,L-Issue-rack/Z3 braked Z track,8 x 5,145,1,74.7,5.0,2262
-screw,L-Lot-gate/Y1 Servo linear guide,10 x 5,300,1,181.4,5.0,5762
-ways,L-Lot-gate/Y1 Servo linear guide,,300,1,17.2,8.0,971
-screw,L-Recovery-bench/Y2 Y guided belt,10 x 10,600,1,347.5,5.0,10695
-ways,L-Recovery-bench/Y2 Y guided belt,,600,1,29.6,8.0,1997
-screw,L-Recovery-bench/Z3 Braked rack drive,10 x 5,200,1,134.2,5.0,4246
-ways,L-Recovery-bench/Z3 Braked rack drive,,200,1,12.6,8.0,629
-screw,N01/X2 jaw drive-1,8 x 5,207,1,98.4,5.0,3004
-screw,N01/X3 jaw drive1,8 x 5,196,1,94.4,5.0,2872
-screw,N01/Y5 linear motor-1,8 x 10,375,1,180.5,5.0,5289
-screw,N01/Y5 linear motor1,8 x 10,375,1,180.5,5.0,5289
-screw,N03/Y1 beltGuide-1,10 x 10,400,1,247.7,5.0,7536
-ways,N03/Y1 beltGuide-1,,400,1,21.1,8.0,1313
-screw,N03/Y1 beltGuide1,10 x 10,400,1,247.7,5.0,7536
-ways,N03/Y1 beltGuide1,,400,1,21.1,8.0,1313
-screw,N04/X1 cross guide,10 x 5,300,1,181.4,5.0,5762
-ways,N04/X1 cross guide,,300,1,17.2,8.0,971
-screw,N04/Z7 probe slide,8 x 2,89,1,59.4,5.0,1590
-screw,N05/X2 linear drive,10 x 5,200,1,134.2,5.0,4246
-ways,N05/X2 linear drive,,200,1,12.6,8.0,629
-screw,N05/Y3 Y servo way,10 x 10,150,1,122.9,5.0,3586
-ways,N05/Y3 Y servo way,,150,1,10.6,8.0,458
-screw,N06/Z3 Lift screw-1,8 x 5,214,1,101.0,5.0,3088
-screw,N06/Z3 Lift screw1,8 x 5,214,1,101.0,5.0,3088
-screw,N07/Y2 Y servo rail,10 x 5,500,1,274.9,5.0,8792
-ways,N07/Y2 Y servo rail,,500,1,25.7,8.0,1655
-screw,N08/X1 X linear motor,10 x 10,600,1,347.5,5.0,10695
-ways,N08/X1 X linear motor,,600,1,29.6,8.0,1997
-screw,N08/Y2 draw servo,10 x 10,600,1,347.5,5.0,10695
-ways,N08/Y2 draw servo,,600,1,29.6,8.0,1997
-screw,N08/Y3 Y linear motor-1,10 x 5,300,1,181.4,5.0,5762
-ways,N08/Y3 Y linear motor-1,,300,1,17.2,8.0,971
-screw,N08/Y3 Y linear motor1,10 x 5,300,1,181.4,5.0,5762
-ways,N08/Y3 Y linear motor1,,300,1,17.2,8.0,971
-screw,N10/Y3 servo rail-1,10 x 10,600,1,347.5,5.0,10695
-ways,N10/Y3 servo rail-1,,600,1,29.6,8.0,1997
-screw,N10/Y3 servo rail1,10 x 10,600,1,347.5,5.0,10695
-ways,N10/Y3 servo rail1,,600,1,29.6,8.0,1997
-screw,N10/Y4 servo rail0,10 x 10,600,1,347.5,5.0,10695
-ways,N10/Y4 servo rail0,,600,1,29.6,8.0,1997
-screw,N10/Z6 guided lift-1,10 x 5,200,1,134.2,5.0,4246
-ways,N10/Z6 guided lift-1,,200,1,12.6,8.0,629
-screw,N10/Z6 guided lift1,10 x 5,200,1,134.2,5.0,4246
-ways,N10/Z6 guided lift1,,200,1,12.6,8.0,629
-screw,N11/X1 X servo rail,10 x 5,300,1,181.4,5.0,5762
-ways,N11/X1 X servo rail,,300,1,17.2,8.0,971
-screw,N11/Z3 Z servo guide,8 x 5,142,1,73.6,5.0,2226
-screw,N15/Y2 belt axis,10 x 10,396,1,228.0,5.0,6919
-screw,N15/Y3 guided cam drive,10 x 5,150,1,110.6,5.0,3489
-ways,N15/Y3 guided cam drive,,150,1,10.6,8.0,458
-screw,N16/X1 X drive L,10 x 10,426,1,243.3,5.0,7393
-screw,N16/X1 X drive R,10 x 10,437,1,248.6,5.0,7567
-screw,N16/X2 Wipe drive,10 x 5,400,1,228.5,5.0,7277
-ways,N16/X2 Wipe drive,,400,1,21.1,8.0,1313
-screw,N16/Y4 Print rail,8 x 5,219,1,102.9,5.0,3148
-screw,N18/Z4 Cross wedge-1,8 x 5,98,1,57.3,5.0,1700
-screw,N18/Z4 Cross wedge1,8 x 5,98,1,57.3,5.0,1700
-screw,N18/Z5 Origin wedge-1,8 x 5,109,1,61.3,5.0,1831
-screw,N18/Z5 Origin wedge1,8 x 5,109,1,61.3,5.0,1831
-screw,N19/Z3 Cascade 1 0,8 x 5,179,1,88.1,5.0,2669
-screw,N19/Z4 Cascade 0 0,8 x 5,158,1,80.3,5.0,2418
-screw,S-Dry-exchange/X1 entry slide,10 x 5,300,1,181.4,5.0,5762
-ways,S-Dry-exchange/X1 entry slide,,300,1,17.2,8.0,971
-screw,S-Dry-exchange/X2 exit slide,10 x 5,300,1,181.4,5.0,5762
-ways,S-Dry-exchange/X2 exit slide,,300,1,17.2,8.0,971
-screw,S-Dry-exchange/Y3 Brake linear motor Y,10 x 10,500,1,297.6,5.0,9115
-ways,S-Dry-exchange/Y3 Brake linear motor Y,,500,1,25.7,8.0,1655
-screw,S-Reference-witness/X1 Linear motor track,8 x 5,134,1,70.6,5.0,2130
-screw,S-Service-cassette/Y2 PlugDrive,10 x 5,150,1,110.6,5.0,3489
-ways,S-Service-cassette/Y2 PlugDrive,,150,1,10.6,8.0,458
-screw,S-Service-cassette/Z3 BrakeLift,10 x 10,108,1,84.1,5.0,2369
-screw,S-Utility-witness/Y1 Encoder belt axis,10 x 5,200,1,134.2,5.0,4246
-ways,S-Utility-witness/Y1 Encoder belt axis,,200,1,12.6,8.0,629
-turned,parts of the line,up to 30,,630,8.2,2.5,
-outside,parts thicker than 30 mm,,,29,0,0,
+work,what,size,long_mm,pieces,cell_min,people_min,steel_mm3,first_line
+screw,A-Datum-press/Y2 Linear motor,10 x 10,522,1,291.3,5.0,8910,
+screw,A-Lead-comb/Y1 -1 Y drive,8 x 5,368,1,160.4,5.0,4931,
+screw,A-Lead-comb/Y1 1 Y drive,8 x 5,368,1,160.4,5.0,4931,
+screw,A-Service-holder/Z5 Z electric slide,10 x 10,142,1,101.3,5.0,2906,
+screw,C-Board-production/X1 X guide motor,10 x 5,300,1,181.4,5.0,5762,
+ways,C-Board-production/X1 X guide motor,,300,1,17.2,8.0,971,
+screw,C-Board-production/Y2 Y motor guide-1,10 x 10,600,1,347.5,5.0,10695,
+ways,C-Board-production/Y2 Y motor guide-1,,600,1,29.6,8.0,1997,
+screw,C-Board-production/Y2 Y motor guide1,10 x 10,600,1,347.5,5.0,10695,
+ways,C-Board-production/Y2 Y motor guide1,,600,1,29.6,8.0,1997,
+screw,C-Board-production/Z3 Brake lift stage-1,10 x 10,93,1,76.9,5.0,2132,
+screw,C-Board-production/Z3 Brake lift stage1,8 x 10,98,1,67.2,5.0,1751,
+screw,C-Dry-pattern-bench/X1 linear stage,8 x 5,185,1,90.3,5.0,2741,
+screw,C-Forge-verification/X1 X linear motor,10 x 5,300,1,181.4,5.0,5762,
+ways,C-Forge-verification/X1 X linear motor,,300,1,17.2,8.0,971,
+screw,C-Forge-verification/Y2 Y servo -145,8 x 5,199,1,95.5,5.0,2908,
+screw,C-Forge-verification/Y2 Y servo 115,8 x 5,199,1,95.5,5.0,2908,
+screw,C-Offline-controls/Y1 Brake belt axis0,10 x 5,500,1,274.9,5.0,8792,
+ways,C-Offline-controls/Y1 Brake belt axis0,,500,1,25.7,8.0,1655,
+screw,C-Offline-controls/Y1 Brake belt axis1,8 x 5,394,1,170.0,5.0,5242,
+screw,C-Offline-controls/Z2 Braked vertical guide,8 x 5,185,1,90.3,5.0,2741,
+screw,C-Passive-scanner/Y1 Linear motor trackL,10 x 10,600,1,347.5,5.0,10695,
+ways,C-Passive-scanner/Y1 Linear motor trackL,,600,1,29.6,8.0,1997,
+screw,C-Passive-scanner/Y1 Linear motor trackR,10 x 10,600,1,347.5,5.0,10695,
+ways,C-Passive-scanner/Y1 Linear motor trackR,,600,1,29.6,8.0,1997,
+screw,C-Passive-scanner/Z2 Servo wedge liftL,8 x 2,98,1,64.1,5.0,1698,
+screw,C-Passive-scanner/Z2 Servo wedge liftR,8 x 2,98,1,64.1,5.0,1698,
+screw,C-Receiver-adapter/Y1 linear motor-1,10 x 10,400,1,247.7,5.0,7536,
+ways,C-Receiver-adapter/Y1 linear motor-1,,400,1,21.1,8.0,1313,
+screw,C-Receiver-adapter/Y1 linear motor1,10 x 10,400,1,247.7,5.0,7536,
+ways,C-Receiver-adapter/Y1 linear motor1,,400,1,21.1,8.0,1313,
+screw,E-Distribution/Y1 Servo guide -135,10 x 5,400,1,228.5,5.0,7277,
+ways,E-Distribution/Y1 Servo guide -135,,400,1,21.1,8.0,1313,
+screw,E-Distribution/Y1 Servo guide 105,10 x 5,400,1,228.5,5.0,7277,
+ways,E-Distribution/Y1 Servo guide 105,,400,1,21.1,8.0,1313,
+screw,E-Drive/Y1 Brake screw stage,8 x 5,234,1,109.2,5.0,3327,
+screw,E-Harness/Y1 -1telescopic servo,8 x 5,373,1,162.2,5.0,4991,
+screw,E-Harness/Y1 1telescopic servo,8 x 5,373,1,162.2,5.0,4991,
+screw,E-Linear/X1 F240 X motor rail,10 x 5,200,1,134.2,5.0,4246,
+ways,E-Linear/X1 F240 X motor rail,,200,1,12.6,8.0,629,
+screw,E-Linear/Y2 Y servo guide,10 x 5,400,1,228.5,5.0,7277,
+ways,E-Linear/Y2 Y servo guide,,400,1,21.1,8.0,1313,
+screw,E-Linear/Z3 braked Z slide,8 x 5,147.5,1,75.6,5.0,2292,
+screw,E-Metrology/Z2 guided Z drive-46,8 x 2,93,1,61.9,5.0,1638,
+screw,E-Rotary/Z2 braked Z guide-40,8 x 2,93,1,61.9,5.0,1638,
+screw,E-Winder/Y2 Linear motor,10 x 5,400,1,228.5,5.0,7277,
+ways,E-Winder/Y2 Linear motor,,400,1,21.1,8.0,1313,
+screw,H-Finishing/Z3 Braked plunge,8 x 2,90,1,60.6,5.0,1602,
+screw,H-Form-press/Y1 Servo track,10 x 10,600,1,347.5,5.0,10695,
+ways,H-Form-press/Y1 Servo track,,600,1,29.6,8.0,1997,
+screw,H-Mill-drill/X1 X servo way-1,8 x 5,158,1,80.3,5.0,2418,
+screw,H-Mill-drill/X1 X servo way1,8 x 5,158,1,80.3,5.0,2418,
+screw,H-Polymer/Y2 transfer drive-1,10 x 10,400,1,247.7,5.0,7536,
+ways,H-Polymer/Y2 transfer drive-1,,400,1,21.1,8.0,1313,
+screw,H-Polymer/Y2 transfer drive1,10 x 10,400,1,247.7,5.0,7536,
+ways,H-Polymer/Y2 transfer drive1,,400,1,21.1,8.0,1313,
+screw,H-Polymer/Y3 Y linear motor-1,10 x 5,200,1,134.2,5.0,4246,
+ways,H-Polymer/Y3 Y linear motor-1,,200,1,12.6,8.0,629,
+screw,H-Polymer/Y3 Y linear motor1,10 x 5,200,1,134.2,5.0,4246,
+ways,H-Polymer/Y3 Y linear motor1,,200,1,12.6,8.0,629,
+screw,H-Polymer/Z5 Z screw module,8 x 5,156.8,1,79.8,5.0,2403,
+screw,H-Stock-saw/Y2 Lock screw-177,8 x 5,78,1,49.1,5.0,1460,
+screw,H-Stock-saw/Y2 Lock screw-234,8 x 5,78,1,49.1,5.0,1460,
+screw,L-Dispatch-station/Y1 Belt servo axis,10 x 5,300,1,181.4,5.0,5762,
+ways,L-Dispatch-station/Y1 Belt servo axis,,300,1,17.2,8.0,971,
+screw,L-Issue-rack/X1 X motor guide-105,10 x 5,300,1,181.4,5.0,5762,
+ways,L-Issue-rack/X1 X motor guide-105,,300,1,17.2,8.0,971,
+screw,L-Issue-rack/X1 X motor guide-185,10 x 5,300,1,181.4,5.0,5762,
+ways,L-Issue-rack/X1 X motor guide-185,,300,1,17.2,8.0,971,
+screw,L-Issue-rack/Y2 Y linear motor guide-350,10 x 10,400,1,247.7,5.0,7536,
+ways,L-Issue-rack/Y2 Y linear motor guide-350,,400,1,21.1,8.0,1313,
+screw,L-Issue-rack/Y2 Y linear motor guide310,10 x 10,400,1,247.7,5.0,7536,
+ways,L-Issue-rack/Y2 Y linear motor guide310,,400,1,21.1,8.0,1313,
+screw,L-Issue-rack/Z3 braked Z track,8 x 5,145,1,74.7,5.0,2262,
+screw,L-Lot-gate/Y1 Servo linear guide,10 x 5,300,1,181.4,5.0,5762,
+ways,L-Lot-gate/Y1 Servo linear guide,,300,1,17.2,8.0,971,
+screw,L-Recovery-bench/Y2 Y guided belt,10 x 10,600,1,347.5,5.0,10695,
+ways,L-Recovery-bench/Y2 Y guided belt,,600,1,29.6,8.0,1997,
+screw,L-Recovery-bench/Z3 Braked rack drive,10 x 5,200,1,134.2,5.0,4246,
+ways,L-Recovery-bench/Z3 Braked rack drive,,200,1,12.6,8.0,629,
+screw,N01/X2 jaw drive-1,8 x 5,207,1,98.4,5.0,3004,
+screw,N01/X3 jaw drive1,8 x 5,196,1,94.4,5.0,2872,
+screw,N01/Y5 linear motor-1,8 x 10,375,1,180.5,5.0,5289,
+screw,N01/Y5 linear motor1,8 x 10,375,1,180.5,5.0,5289,
+screw,N03/Y1 beltGuide-1,10 x 10,400,1,247.7,5.0,7536,
+ways,N03/Y1 beltGuide-1,,400,1,21.1,8.0,1313,
+screw,N03/Y1 beltGuide1,10 x 10,400,1,247.7,5.0,7536,
+ways,N03/Y1 beltGuide1,,400,1,21.1,8.0,1313,
+screw,N04/X1 cross guide,10 x 5,300,1,181.4,5.0,5762,
+ways,N04/X1 cross guide,,300,1,17.2,8.0,971,
+screw,N04/Z7 probe slide,8 x 2,89,1,59.4,5.0,1590,
+screw,N05/X2 linear drive,10 x 5,200,1,134.2,5.0,4246,
+ways,N05/X2 linear drive,,200,1,12.6,8.0,629,
+screw,N05/Y3 Y servo way,10 x 10,150,1,122.9,5.0,3586,
+ways,N05/Y3 Y servo way,,150,1,10.6,8.0,458,
+screw,N06/Z3 Lift screw-1,8 x 5,214,1,101.0,5.0,3088,
+screw,N06/Z3 Lift screw1,8 x 5,214,1,101.0,5.0,3088,
+screw,N07/Y2 Y servo rail,10 x 5,500,1,274.9,5.0,8792,
+ways,N07/Y2 Y servo rail,,500,1,25.7,8.0,1655,
+screw,N08/X1 X linear motor,10 x 10,600,1,347.5,5.0,10695,
+ways,N08/X1 X linear motor,,600,1,29.6,8.0,1997,
+screw,N08/Y2 draw servo,10 x 10,600,1,347.5,5.0,10695,
+ways,N08/Y2 draw servo,,600,1,29.6,8.0,1997,
+screw,N08/Y3 Y linear motor-1,10 x 5,300,1,181.4,5.0,5762,
+ways,N08/Y3 Y linear motor-1,,300,1,17.2,8.0,971,
+screw,N08/Y3 Y linear motor1,10 x 5,300,1,181.4,5.0,5762,
+ways,N08/Y3 Y linear motor1,,300,1,17.2,8.0,971,
+screw,N10/Y3 servo rail-1,10 x 10,600,1,347.5,5.0,10695,
+ways,N10/Y3 servo rail-1,,600,1,29.6,8.0,1997,
+screw,N10/Y3 servo rail1,10 x 10,600,1,347.5,5.0,10695,
+ways,N10/Y3 servo rail1,,600,1,29.6,8.0,1997,
+screw,N10/Y4 servo rail0,10 x 10,600,1,347.5,5.0,10695,
+ways,N10/Y4 servo rail0,,600,1,29.6,8.0,1997,
+screw,N10/Z6 guided lift-1,10 x 5,200,1,134.2,5.0,4246,
+ways,N10/Z6 guided lift-1,,200,1,12.6,8.0,629,
+screw,N10/Z6 guided lift1,10 x 5,200,1,134.2,5.0,4246,
+ways,N10/Z6 guided lift1,,200,1,12.6,8.0,629,
+screw,N11/X1 X servo rail,10 x 5,300,1,181.4,5.0,5762,
+ways,N11/X1 X servo rail,,300,1,17.2,8.0,971,
+screw,N11/Z3 Z servo guide,8 x 5,142,1,73.6,5.0,2226,
+screw,N15/Y2 belt axis,10 x 10,396,1,228.0,5.0,6919,
+screw,N15/Y3 guided cam drive,10 x 5,150,1,110.6,5.0,3489,
+ways,N15/Y3 guided cam drive,,150,1,10.6,8.0,458,
+screw,N16/X1 X drive L,10 x 10,426,1,243.3,5.0,7393,
+screw,N16/X1 X drive R,10 x 10,437,1,248.6,5.0,7567,
+screw,N16/X2 Wipe drive,10 x 5,400,1,228.5,5.0,7277,
+ways,N16/X2 Wipe drive,,400,1,21.1,8.0,1313,
+screw,N16/Y4 Print rail,8 x 5,219,1,102.9,5.0,3148,
+screw,N18/Z4 Cross wedge-1,8 x 5,98,1,57.3,5.0,1700,
+screw,N18/Z4 Cross wedge1,8 x 5,98,1,57.3,5.0,1700,
+screw,N18/Z5 Origin wedge-1,8 x 5,109,1,61.3,5.0,1831,
+screw,N18/Z5 Origin wedge1,8 x 5,109,1,61.3,5.0,1831,
+screw,N19/Z3 Cascade 1 0,8 x 5,179,1,88.1,5.0,2669,
+screw,N19/Z4 Cascade 0 0,8 x 5,158,1,80.3,5.0,2418,
+screw,S-Dry-exchange/X1 entry slide,10 x 5,300,1,181.4,5.0,5762,
+ways,S-Dry-exchange/X1 entry slide,,300,1,17.2,8.0,971,
+screw,S-Dry-exchange/X2 exit slide,10 x 5,300,1,181.4,5.0,5762,
+ways,S-Dry-exchange/X2 exit slide,,300,1,17.2,8.0,971,
+screw,S-Dry-exchange/Y3 Brake linear motor Y,10 x 10,500,1,297.6,5.0,9115,
+ways,S-Dry-exchange/Y3 Brake linear motor Y,,500,1,25.7,8.0,1655,
+screw,S-Reference-witness/X1 Linear motor track,8 x 5,134,1,70.6,5.0,2130,
+screw,S-Service-cassette/Y2 PlugDrive,10 x 5,150,1,110.6,5.0,3489,
+ways,S-Service-cassette/Y2 PlugDrive,,150,1,10.6,8.0,458,
+screw,S-Service-cassette/Z3 BrakeLift,10 x 10,108,1,84.1,5.0,2369,
+screw,S-Utility-witness/Y1 Encoder belt axis,10 x 5,200,1,134.2,5.0,4246,
+ways,S-Utility-witness/Y1 Encoder belt axis,,200,1,12.6,8.0,629,
+turned,parts of the line,up to 30,,378,1.99,4.76,,241
+outside,too thick,,,85,0,0,,18
+outside,"holes, slots or flats beside the middle",,,41,0,0,,24
+outside,a fit that the cell does not hold,,,36,0,0,,22
+laser,"flat, for the laser",,,18,0,0,,8
+outside,too short or thin to hold,,,15,0,0,,7
+outside,rubber or laminate,,,12,0,0,,2
+outside,a groove,,,10,0,0,,5
+outside,too long or deep for its thickness,,,5,0,0,,2
+outside,"two centre lines, or a thread that only a note names",,,2,0,0,,0
+outside,needs a sixth tool,,,1,0,0,,1

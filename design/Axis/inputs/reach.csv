@@ -1,0 +1,10 @@
+case,kind,what,box,why
+*,housing,housing,388.5 40 2326 1843.5 859.5 2525.5,what a person on the platform or in the aisle stands outside of
+*,housing,hood,846 40 2525.5 1425.5 859.5 2798.5,over the portal
+*,wall,shaft of the lift,996 -832 0 1595 -82 2534,"its door is locked while this cell has power and its shutter stands open"
+*,wall,mouth of the lift,1029 -82 2383 1364 40 2594,the tunnel between the shaft and this cell
+shut and moving,danger,every axis,,
+hatch open without power,open,Hatch*,,the lock lets it open only when the contactors have dropped
+hatch open without power,danger,opening to the lift,1076 40 2427 1364 44 2510,the lift has its own contactors and may move while this hatch is open. Who gets a finger into the opening counts as hurt
+hatch open without power,still,Shutter,,two switches watch it: the lift has power only while it is shut
+*,closes,Cable foam*,,"three strips that two bars press together round the cables, 20 mm deep. A finger can only get through with force"

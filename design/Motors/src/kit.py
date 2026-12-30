@@ -5,6 +5,7 @@ Every part belongs to a group. A group stands still or hangs on an axis, which h
 """
 
 import csv
+import io
 import math
 import pathlib
 
@@ -12,7 +13,8 @@ HOME = pathlib.Path(__file__).resolve().parents[1]
 # g/cm³
 DENSITY = {
     'EN AW-6082': 2.70, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41,
-    'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2,
+    'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2, 'bronze': 8.8,
+    'spring steel': 7.9,
 }  # fmt: skip
 
 
@@ -22,11 +24,14 @@ def table(path):
 
 
 def write(path, rows, head=None):
-    (HOME / path).parent.mkdir(exist_ok=True)
-    with open(HOME / path, 'w', newline='', encoding='utf8') as f:
-        w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
-        w.writeheader()
-        w.writerows(rows)
+    f = io.StringIO()
+    w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+    to, new = HOME / path, f.getvalue().encode('utf8')
+    to.parent.mkdir(exist_ok=True)
+    if not to.exists() or to.read_bytes() != new:  # a table that is the same stays untouched, another check may be reading it
+        to.write_bytes(new)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -58,7 +63,34 @@ def volume(s, lo=None, hi=None):
     d = [max(q - p, 0) for p, q in zip(a, b)]
     if s[0] == 'box':
         return d[0] * d[1] * d[2]
+    k = max(range(3), key=lambda i: abs(s[4 + i] - s[1 + i]))
+    i, j = (q for q in range(3) if q != k)
+    if lo and any(
+        s[1 + q] - s[7] < lo[q] - 1e-6 or s[1 + q] + s[7] > hi[q] + 1e-6 for q in (i, j)
+    ):  # part of the circle lies outside
+        return d[k] * (inside(s[7], s[1 + i], s[1 + j], lo[i], hi[i], lo[j], hi[j]) - inside(s[8], s[1 + i], s[1 + j], lo[i], hi[i], lo[j], hi[j]))  # fmt: skip
     return math.pi * (s[7] ** 2 - s[8] ** 2) * max(d)
+
+
+def inside(r, x, y, x0, x1, y0, y1, n=400):
+    """Area of a circle that lies in a rectangle, in n strips."""
+    a, b = max(x0, x - r), min(x1, x + r)
+    if r <= 0 or b <= a:
+        return 0.0
+    w, area = (b - a) / n, 0.0
+    for k in range(n):
+        h = math.sqrt(max(r * r - (a + (k + 0.5) * w - x) ** 2, 0))
+        area += w * max(min(y1, y + h) - max(y0, y - h), 0)
+    return area
+
+
+def raster(long, pitch, apart, edge=5.0):
+    """Places of the rail screws along a rail. The maker drills a hole every `pitch` mm, and the rail is cut so that both ends are alike.
+    Only so many holes are used that no two screws stand more than `apart` mm from each other."""
+    n = int((long - 2 * edge) // pitch)
+    first = (long - n * pitch) / 2
+    m = max(1, math.ceil(n / max(1, apart // pitch) - 1e-9))
+    return [first + pitch * k for k in sorted({round(i * n / m) for i in range(m + 1)})]
 
 
 def block(c, name, group, x, y, z, long, wide, high, item, along, up, rail):
@@ -109,6 +141,78 @@ class Place:
         return ('rod', *lo, *hi, r, inner)
 
 
+def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar, shelf=None):
+    """Lock of a hatch that swings, with its key. The price of the lock stands with the hatch.
+
+    place: u along the lock from its cable end to its head, v out of its mouth towards the key, w away from its plate. far: v of the face that carries
+    the key. bar: (name, shapes, long) of the part that takes the threads of the key. hatch: the part between key and bar, or nothing.
+    shelf: shapes of a plate of its own, 0.5 mm under the lock, welded to the first one. Then loose spacers lie between lock and shelf: cheaper than an angle cut out of a block.
+    A hatch turns, so it needs the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more. The maker's drawing of the ACR-1 has not been
+    seen: its body here is the room that it may take."""
+    b, r, key, high = place.box, place.rod, 183.7, 26.5
+    body = [b(0, 161.6, -21, 21, 9, 44), b(14, 134, -21, 21, 0, 9), b(161.6, 192, -15, 15, 10.6, 44)]
+    mouth = b(key - 3.4, key + 3.4, -14, 16, high - 5.2, high + 5.2)
+    lock = c.add(name, group, body, 'buy', 'guard lock body', cut=[mouth], kg=0.484, note='SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it')  # fmt: skip
+    pads = [b(u - 5, u + 5, -21, 21, -0.5 if shelf else -0.1, 9) for u in (5.4, 149.4)]
+    q = c.add(f'{name} plate', group, plate if shelf else [*pads, *plate], 'sheet' if shelf else 'mill', material, note='' if shelf else 'one piece or welded from three')  # fmt: skip
+    c.hold(q, wall, 'welded')
+    if shelf:
+        s = c.add(f'{name} shelf', group, shelf, 'sheet', material)
+        c.hold(s, q, 'welded')
+    for u, pad in zip((5.4, 149.4), pads):
+        under = [c.add(f'{name} spacer', group, pad, 'mill', material), s] if shelf else [q]
+        for v in (-15, 15):
+            c.screw('M5', 55 if shelf else 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, *under])
+    title, shapes, long = bar
+    pins = [high - 8.5, high + 8.5]
+    holes = [r('v', key, w, 1.5, far - 7, far + (11.1 if hatch else 5.1)) for w in pins]
+    k = c.add(title, moving, shapes, 'mill', 'EN AW-6082', cut=holes)
+    if hatch:
+        c.names[hatch]['cut'] += [r('v', key, w, 1.5, far - 7, far + 6.1) for w in pins]
+    e = c.buy(f'{name} key', moving, [b(key - 3, key + 3, -11.4, far - 6, high - 4.85, high + 4.85), b(key - 10, key + 10, far - 6, far, high - 20, high + 20)],
+              'radius actuator', cut=holes, note='ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set')  # fmt: skip
+    for w in (high - 15, high + 15):
+        c.screw('M4', long, place.point(key, far - 6, w), place.way('v'), [e, *([hatch] if hatch else []), k])
+    for w in pins:
+        t = 11 if hatch else 5
+        i = c.buy(f'{name} key pin', moving, r('v', key, w, 1.5, far - 5, far + t), f'dowel pin 3x{t + 5}')
+        c.hold(i, k, 'pressed in')
+    return lock, k
+
+
+SEAT = 'its shoulder pushes the bearing against the step in the block'
+PLAY = SEAT + '. Push this block outwards with about 50 N while its screws are tightened, then no play is left'
+ENDS = (
+    'both ends turned to our drawing'  # the standard ends of the makers are 54 mm long, and there is room for 11 to 33
+)
+FOAM = 25.0  # a strip of foam is 25 mm high and 20 mm deep
+
+
+def cable_entry(c, wall, place, wide, layers, thick, through=()):
+    """Opening for the cables that come into a cell from outside, with strips of soft foam between two bars. The cables lie between the strips.
+
+    place: the middle of the opening on that face of the wall where the bars stand, u along the bars, v up, w away from the wall. thick: of the wall.
+    through: (part, from, to) of other sheets with the same opening, measured along w. The strips fill the opening without cables. With them
+    they are pressed together by up to a third. The upper bar comes off, so plugs up to the size of the opening go through.
+    """
+    h = layers * FOAM / 2
+    for n, a, b in ((wall, -thick - 1, 1), *through):
+        c.names[n]['cut'].append(place.box(-wide / 2, wide / 2, -h, h, a, b))
+    bars = []
+    for s in (-1, 1):
+        v = sorted((s * h, s * (h + 10)))
+        q = c.add('Cable bar', 'base', place.box(-wide / 2 - 4, wide / 2 + 4, *v, 0, 20), 'bar', 'EN AW-6082', note='The upper one comes off: lay the cables between the strips of foam, then screw it on again')  # fmt: skip
+        for u in (-wide / 2 + 3, wide / 2 - 3):
+            c.screw('M3', 10, place.point(u, s * (h + 5), -thick), place.way('w'), [wall, q])
+        bars.append(q)
+    under = bars[0]
+    for i in range(layers):
+        f = c.buy('Cable foam', 'base', place.box(-wide / 2, wide / 2, i * FOAM - h, (i + 1) * FOAM - h, 0, 20), 'foam strip 25x20')  # fmt: skip
+        c.hold(f, under, 'clamped between the two bars')
+        under = f
+    return bars
+
+
 class Cell:
     def __init__(self):
         self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}
@@ -116,6 +220,7 @@ class Cell:
 
     def add(self, name, group, shapes, make, material, cut=(), item='', kg=None, note=''):
         """make: mill, bar, sheet, print, laser (cut by the cell itself) or buy. item: line of inputs/prices.csv."""
+        assert isinstance(group, str), f'{name}: group {group}'  # a loop variable took the name of the group once
         n = sum(1 for p in self.parts if p['base'] == name) + 1
         full = name if n == 1 else f'{name} {n}'
         shapes = [shapes] if isinstance(shapes[0], str) else list(shapes)
@@ -157,6 +262,100 @@ class Cell:
     def hold(self, part, by, how):
         """Held without a screw: pressed, clamped, glued, hung in."""
         self.held.append(dict(part=part, by=by, how=how))
+
+    def through(self, part, size, axis, pts, start, end, head=None):
+        """Holes of a part for screws into something that is no part of the cell: a panel of the shelf or the floor. pts: middle of each hole in the two
+        other directions. head: from and to of the pocket for the head."""
+        free, pocket = {'M4': (2.25, 4.0), 'M5': (2.75, 5.0), 'M6': (3.3, 5.5), 'M8': (4.5, 7.5)}[size]
+        for a, b in pts:
+            self.names[part]['cut'].append(rod(axis, a, b, free, start, end))
+            if head:
+                self.names[part]['cut'].append(rod(axis, a, b, pocket, *head))
+
+    def rivets(self, name, group, first, second, axis, pts, at, way, grip):
+        """A row of blind rivets 3.2 as one part, 6 long up to a grip of 3.5 mm, 8 long above. at: the outer face of the first sheet, where the heads lie. way: +1 or -1, from there through both sheets.
+        grip: thickness of the two together."""
+        shapes, long = [], 6 if grip <= 3.5 else 8
+        for a, b in pts:
+            to = lambda t: at + way * t  # noqa: E731
+            shapes += [
+                rod(axis, a, b, 3.2, to(-1), to(0)),
+                rod(axis, a, b, 1.6, to(0), to(grip)),
+                rod(axis, a, b, 2.4, to(grip), to(grip + 3)),
+            ]
+            for p in (first, second):
+                self.names[p]['cut'].append(rod(axis, a, b, 1.65, to(-0.5), to(grip + 0.5)))
+        r = self.prices[f'blind rivet 3.2x{long}']
+        n = self.add(
+            name,
+            group,
+            shapes,
+            'buy',
+            r['item'],
+            item=r['item'],
+            kg=float(r['kg']) * len(pts),
+            note=f'{len(pts)} pieces',
+        )
+        self.names[n]['pieces'] = len(pts)
+        self.hold(n, first, 'closed in its holes')
+        self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
+        return n
+
+    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None):
+        """Printed ring round the wheel of a fan M36F that blows along +y, with a bar across it that carries the motor. y: the face it lies on, x and z:
+        the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if they turn into
+        threads of the part behind it."""
+        ring = lambda r, a, b, inner=0: rod('y', x, z, r, y + a, y + b, inner)  # noqa: E731
+        q = self.add('Fan shroud', group, [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 24, 56), box(x - 58, x + 58, y + 20, y + 24, z - 5, z + 5), ring(18, 20, 24)], 'print', 'PETG', cut=[ring(56, -1, 19), ring(3.6, 18, 25)])  # fmt: skip
+        for u, w in screws:
+            if how:
+                self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 5))
+            else:
+                self.screw('M3', 10, (x + u, y + 4, z + w), (0, -1, 0), [q, behind])
+        if how:
+            self.hold(q, behind, how)
+        wheel = self.add(f'{fan} wheel', group, ring(54, 5, 17, 3), 'buy', 'PETG', kg=0.04, note='printed, part of the M36F. It goes on after the screws of the motor')  # fmt: skip
+        self.hold(wheel, fan, 'pushed on the shaft with retaining compound')
+        for u, w in ((14, 0), (-14, 0), (0, 14), (0, -14)):
+            self.screw('M3', 8, (x + u, y + 20, z + w), (0, 1, 0), [q, fan])
+        return q
+
+    def sleeve(
+        self, name, group, axis, mid, inner, outer, a, b, shaft, how='pushed on the shaft', material='C45', note=''
+    ):
+        """Turned ring on a shaft that passes a push on from one part to the next. a, b: its two faces, along the axis."""
+        s = self.add(name, group, rod(axis, *mid, outer, a, b, inner), 'turn', material, note=note)
+        self.hold(s, shaft, how)
+        return s
+
+    def cover(self, name, group, axis, end, way, mid, half, block, at=(13.5, 15.0), ring=14.0, deep=0.5):
+        """Ring that presses the two bearings of a drive against the step in their block. axis: the ball screw. end: where the
+        block ends on it, the bearings end "deep" below that. ring: radius of the bearings. way: +1 or -1, from the block to the cover. mid: the ball screw in the two
+        other directions. half: from there to the four sides of the cover. at: from there to its screws."""
+        k = 'xyz'.index(axis)
+        i, j = (q for q in range(3) if q != k)
+
+        def to(t, u, v):
+            p = [0.0] * 3
+            p[k], p[i], p[j] = t, u, v
+            return p
+
+        near = to(end, mid[0] - half[0], mid[1] - half[2])
+        far = to(end + 5 * way, mid[0] + half[1], mid[1] + half[3])
+        sides = [v for q in zip(near, far) for v in sorted(q)]
+        part = self.add(name, group, [box(*sides), rod(axis, *mid, ring - 0.1, *sorted((end, end - deep * way)))], 'mill', 'EN AW-6082',
+                        cut=rod(axis, *mid, ring - (2.0 if ring > 13 else 1.2), end - 6, end + 6), note='its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it')  # fmt: skip
+        for u in (-at[0], at[0]):
+            for v in (-at[1], at[1]):
+                self.screw(
+                    'M3',
+                    10,
+                    to(end + 5 * way, mid[0] + u, mid[1] + v),
+                    [int(q) for q in to(-way, 0, 0)],
+                    [part, block],
+                    sink=3,
+                )
+        return part
 
     def axis(
         self,
@@ -214,7 +413,9 @@ class Cell:
         big = size > 25
         um = long
         c0 = um + 48 + start
-        end = um + 48 + stroke + carriage + 2 + 14
+        # the heads in the flange of the nut stay 1 mm away from the first bearing block, and its far end from the second one
+        n0 = max(c0 + carriage / 2 - 21, um + 51 + start)
+        end = um + 48 + stroke + carriage + max(2, n0 + 41 - c0 - carriage) + 14
         mid = 27.5
         T = lambda s: f'{name} {s}'
         base = self.add(T('base plate'), fixed, p.box(um, end, -half, half, 0, 12), 'mill', 'EN AW-6082')
@@ -234,30 +435,46 @@ class Cell:
             'EN AW-6082',
             cut=p.rod('u', 0, mid, hole, um - 1, um + 9),
         )
-        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 6.05), 'coupling')
+        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 5.05), 'coupling')
         self.hold(self.parts[-1]['name'], m, 'clamped on the shaft')
         spindle = self.buy(
             T('ball screw'),
             fixed,
-            p.rod('u', 0, mid, 6, um + 22, end - 2),
+            # both ends turned down for their bearings. The two shoulders between them face outwards
+            [
+                p.rod('u', 0, mid, 5, um + 22, um + 41),
+                p.rod('u', 0, mid, 6, um + 41, end - 10),
+                p.rod('u', 0, mid, 5, end - 10, end - 2),
+            ],
             f'ball screw 120{lead:g}',
             kg=(end - um) * 0.00089,
+            note=ENDS,
         )
         for i, (a, b) in enumerate(((um + 30, um + 46), (end - 14, end))):
-            block = self.add(T('bearing block'), fixed, p.box(a, b, -22, 22, 12, 43 if i == 0 else 42), 'mill', 'EN AW-6082',
-                             cut=[p.rod('u', 0, mid, 14, a - 1, b + 1)])  # fmt: skip
+            # The bore ends in a step on the outer side of each block. The shoulders of the screw push both bearings against them.
+            step, seat = (a + 3, a + 3) if i == 0 else (b - 2, b - 10)
+            free = (step, b + 1) if i == 0 else (a - 1, step)
+            cut = [p.rod('u', 0, mid, 13, *free), p.rod('u', 0, mid, 11, a - 1, b + 1)]
+            groove = (seat + 8, seat + 9.3) if i == 0 else (seat - 1.3, seat)
+            if big:
+                cut.append(p.rod('u', 0, mid, 13.6, *groove))
+            top = 46 if big else 43 if i == 0 else 42
+            block = self.add(T('bearing block'), fixed, p.box(a, b, -22, 22, 12, top), 'mill', 'EN AW-6082', cut=cut)
             bearing = self.buy(
                 T('bearing'),
                 fixed,
-                p.rod('u', 0, mid, 14, a + 3, a + 11, 6.0),
-                'bearing 6001' if not big else 'bearing 7001 B',
+                p.rod('u', 0, mid, 13, seat, seat + 8, 5.0),
+                'bearing 6000' if not big else 'bearing 7000 AC',
             )
             self.hold(bearing, block, 'pressed in')
-            for v in (-16, 16):
+            self.hold(spindle, bearing, PLAY if i else SEAT)
+            if big:  # a ring keeps the bearing on its step when the load turns round
+                ring = self.buy(T('bearing ring'), fixed, p.rod('u', 0, mid, 13.5, groove[0], groove[0] + 1.2, 10.6), 'retaining ring 26')  # fmt: skip
+                self.hold(ring, block, 'snaps into its groove')
+            for v in (-16.5, 16.5):
                 self.screw('M5', 25, p.point((a + b) / 2, v, 0), p.way('w'), [base, block], sink=5)
-        self.hold(spindle, bearing, 'shoulder and nut')
         for v in (-size + 5, size - 5):
-            self.screw('M4', 20, p.point(um + 4, v, 0), p.way('w'), [base, plate], sink=4)
+            self.screw('M4', 20, p.point(um + 4.6, v, 0), p.way('w'), [base, plate], sink=4)
         d = 23.57 if big else 15.5
         for v in (-d, d):
             for w in (mid - d, mid + d):
@@ -277,13 +494,10 @@ class Cell:
             rail = self.buy(
                 T('rail'), fixed, p.box(um + 47, end, v - 6, v + 6, 30, 38), 'rail MGN12', kg=(end - um - 47) * 0.00065
             )
-            n = max(2, round((end - um - 47) / 75))
-            for k in range(n):
-                u = um + 47 + 12 + (end - um - 47 - 24) * k / (n - 1)
-                self.screw('M4', 20, p.point(u, v, 0), p.way('w'), [base, bar], sink=4)
-                self.screw(
-                    'M3', 10, p.point(u + (6 if k == 0 else -6), v, 38), [-c for c in p.way('w')], [rail, bar], sink=4.5
-                )
+            for k, u in enumerate(raster(end - um - 47, 25, 75)):
+                self.screw('M3', 10, p.point(um + 47 + u, v, 38), [-c for c in p.way('w')], [rail, bar], sink=4.5)
+                # the screws from below stand beside those of the rail
+                self.screw('M4', 20, p.point(um + 47 + u + (-6 if k else 6), v, 0), p.way('w'), [base, bar], sink=4)
             blocks = (
                 (c0 + 0.3, c0 + carriage - size_b - 0.3) if carriage >= 2 * size_b else (c0 + (carriage - size_b) / 2,)
             )
@@ -291,16 +505,16 @@ class Cell:
                 b = self.buy(T('block'), moving, p.box(u, u + size_b, v - 13.5, v + 13.5, 33, 43), 'block MGN12H' if long_block else 'block MGN12C',
                              cut=p.box(u - 1, u + size_b + 1, v - 6.3, v + 6.3, 32, 38.4))  # fmt: skip
                 self.hold(b, rail, 'runs on it')
-                for k in (-1, 1):
-                    self.screw(
-                        'M3',
-                        10,
-                        p.point(u + size_b / 2 + k * (10 if long_block else 7.5), v + k * 10, 53),
-                        [-c for c in p.way('w')],
-                        [car, b],
-                        sink=3.4,
-                    )
-        n0 = c0 + carriage / 2 - 21
+                for du in (-1, 1):
+                    for dv in (-10, 10):
+                        self.screw(
+                            'M3',
+                            10,
+                            p.point(u + size_b / 2 + du * (10 if long_block else 7.5), v + dv, 53),
+                            [-c for c in p.way('w')],
+                            [car, b],
+                            sink=3.4,
+                        )
         house = self.add(
             T('nut housing'),
             moving,
@@ -318,7 +532,7 @@ class Cell:
         )
         self.hold(nut, spindle, 'runs on it')
         for v in (-16, 16):
-            self.screw('M5', 16, p.point(n0, v, mid), p.way('u'), [nut, house])
+            self.screw('M4', 16, p.point(n0, v, mid), p.way('u'), [nut, house])  # holes of 4.5 in the flange
             for u in (n0 + 14, n0 + 32):
                 self.screw('M4', 16, p.point(u, v, 53), [-c for c in p.way('w')], [car, house], sink=4)
         self.axis(
@@ -350,6 +564,8 @@ class Cell:
         for i, p in enumerate(self.parts, 1):
             size = 'x'.join(f'{b - a:.1f}'.rstrip('0').rstrip('.') for a, b in zip(p['lo'], p['hi']))
             price = self.prices[p['item']]['usd'] if p['item'] else ''
+            if p.get('pieces'):  # a row of rivets is one part
+                price = round(float(price) * p['pieces'], 3)
             rows.append(
                 dict(
                     no=i,

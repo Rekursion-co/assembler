@@ -24,158 +24,227 @@ Tie rod 4,Foot right,"thread M16 in the plate, 24 mm deep"
 Beam,Tie rod 4,nut with 40 kN
 Beam,Leg left,pressed on by the rods
 Beam,Leg right,pressed on by the rods
-X cable chain,Beam,clipped into its tray
+X chain strip,Beam,welded
 X coupling,X motor,clamped on the shaft
 X bearing,X drive block,pressed in
-X screw,X bearing,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
 X bearing 2,X drive block,pressed in
-X screw,X bearing 2,shoulder and nut
-X end bearing,X end block,pressed in
+X screw,X bearing 2,between its shoulder and the nut
+X nut ring,X screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 9 Nm"
+X end bearing,X end block,slides in its bore when the screw gets warm
+X screw,X end bearing,between its shoulder and a ring
+X end ring,X screw,snaps into its groove
 X block,X rail,runs on it
 X block 2,X rail,runs on it
-X block 3,X rail,runs on it
-X block 4,X rail,runs on it
+X block 3,X rail 2,runs on it
+X block 4,X rail 2,runs on it
 X nut,X screw,runs on it
 Z block,Z rail,runs on it
 Z block 2,Z rail,runs on it
 Z block 3,Z rail 2,runs on it
 Z block 4,Z rail 2,runs on it
 Z bearing,Z bearing housing,pressed in
-Z screw,Z bearing,shoulder and nut
+Z screw,Z bearing,between its shoulder and the nut
+Z bearing ring,Z bearing housing,"snaps into its groove, the slide hangs on it"
+Z sleeve,Z screw,"pushed on it, the nut presses pulley and rings on the shoulder"
+Z sleeve 2,Z screw,"pushed on it, the nut presses pulley and rings on the shoulder"
+Z nut ring,Z screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 6 Nm"
 Z nut,Z screw,runs on it
 Z pulley,Z screw,clamped
 Z pulley 2,Z motor,clamped
 Z belt,Z pulley 2,runs on it
-Spindle nut,Spindle,"thread, glued"
+Spindle nut,Spindle,"thread M72 x 1.5, glued with thread lock of middle strength"
 Spindle bearing,Spindle,pressed in
-Spindle shaft,Spindle bearing,shoulder and nut
+Spindle shaft,Spindle bearing,between its nose and the nut behind the third one
 Spindle bearing 2,Spindle,pressed in
-Spindle shaft,Spindle bearing 2,shoulder and nut
+Spindle shaft,Spindle bearing 2,between its nose and the nut behind the third one
 Spindle bearing 3,Spindle,pressed in
-Spindle shaft,Spindle bearing 3,shoulder and nut
+Spindle shaft,Spindle bearing 3,between its nose and the nut behind the third one
 Spindle spacer inner,Spindle bearing 3,between the bearings
 Spindle spacer outer,Spindle bearing 3,between the bearings
-Spindle spacer front,Spindle bearing 3,between the bearings
+Spindle spacer front,Spindle bearing,between the first two bearings
+Spindle spacer front inner,Spindle bearing,between the first two bearings
+Spindle shaft nut,Spindle shaft,"thread M35 x 1.5, 25 Nm, glued with thread lock of middle strength"
 Water sleeve,Spindle,"pushed in from behind, two O-rings"
 Spindle motor,Water sleeve,"glued in, as in the other own motors"
 Spindle magnets,Spindle shaft,glued and wound round
-Spindle back plate,Spindle,clamped by the cylinder
+Spindle back plate,Spindle,clamped by the tube behind it
+Spindle tube,Spindle back plate,pressed on it by the floor of the cylinder
 Spindle rear bearing,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle shaft,Spindle rear bearing,the disc springs press it on its shoulder
 Spindle rear bearing 2,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle shaft,Spindle rear bearing 2,the disc springs press it on its shoulder
+Spindle spring ring,Spindle shaft,pushed on it
 Spindle sensor,Spindle back plate,glued in a pocket
 Disc springs,Spindle shaft,sit on the shaft
 Drawbar,Disc springs,nut on the springs
 Cylinder floor,Spindle,shoulder in the housing
-Cylinder wall,Cylinder floor,pressed on it by the lid
-Cylinder lid,Spindle,thread M75 x 1.5
-Piston,Cylinder floor,runs in it
-Piston 2,Cylinder wall,runs in it
-Spindle connections,Spindle,"two M4, O-ring"
+Cylinder wall,Cylinder floor,"pressed on it by the lid, a film of silicone between"
+Cylinder lid,Spindle,"thread M75 x 1.5, a film of silicone on the edge of the wall below"
+Piston,Cylinder floor,"runs in it, one O-ring 60 x 3.5 round it and one 20 x 2.5 round its rod"
+Piston 2,Cylinder wall,"runs in it, one O-ring 60 x 3.5 round it and one 20 x 2.5 round its rod"
+Spindle connections,Spindle,a band clip of 12 mm round the housing presses it on its O-ring
+Plug band,Spindle,pulled round it
 Spindle,Spindle clamp,clamped round
 Spindle,Spindle clamp 2,clamped round
 Chip nozzle,Spindle,clamped
 Disc motor,Disc gearbox,four M3 of the set
-Disc hub,Disc gearbox,"on its shaft, screw and key"
-Tool clip,Tool disc,two screws M3 on a flat of the disc
-Tool clip 2,Tool disc,two screws M3 on a flat of the disc
-Tool clip 3,Tool disc,two screws M3 on a flat of the disc
-Tool clip 4,Tool disc,two screws M3 on a flat of the disc
-Tool clip 5,Tool disc,two screws M3 on a flat of the disc
-Tool clip 6,Tool disc,two screws M3 on a flat of the disc
-Tool clip 7,Tool disc,two screws M3 on a flat of the disc
-Tool clip 8,Tool disc,two screws M3 on a flat of the disc
-Tool clip 9,Tool disc,two screws M3 on a flat of the disc
-Tool clip 10,Tool disc,two screws M3 on a flat of the disc
-Tool clip 11,Tool disc,two screws M3 on a flat of the disc
-Tool clip 12,Tool disc,two screws M3 on a flat of the disc
-Tool clip 13,Tool disc,two screws M3 on a flat of the disc
-Tool clip 14,Tool disc,two screws M3 on a flat of the disc
-Tool clip 15,Tool disc,two screws M3 on a flat of the disc
-Tool clip 16,Tool disc,two screws M3 on a flat of the disc
+Disc hub,Disc gearbox,"on its shaft of 8 mm, bore H7/h6, two set screws press on it"
+Hub set screw,Disc hub,"thread M5, a drop of thread lock of low strength"
+Hub set screw 2,Disc hub,"thread M5, a drop of thread lock of low strength"
+Tool clip,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws,Tool clip,their heads clamp it
+Clip screws,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 2,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 2,Tool clip 2,their heads clamp it
+Clip screws 2,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 3,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 3,Tool clip 3,their heads clamp it
+Clip screws 3,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 4,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 4,Tool clip 4,their heads clamp it
+Clip screws 4,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 5,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 5,Tool clip 5,their heads clamp it
+Clip screws 5,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 6,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 6,Tool clip 6,their heads clamp it
+Clip screws 6,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 7,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 7,Tool clip 7,their heads clamp it
+Clip screws 7,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 8,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 8,Tool clip 8,their heads clamp it
+Clip screws 8,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 9,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 9,Tool clip 9,their heads clamp it
+Clip screws 9,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 10,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 10,Tool clip 10,their heads clamp it
+Clip screws 10,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 11,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 11,Tool clip 11,their heads clamp it
+Clip screws 11,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 12,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 12,Tool clip 12,their heads clamp it
+Clip screws 12,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 13,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 13,Tool clip 13,their heads clamp it
+Clip screws 13,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 14,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 14,Tool clip 14,their heads clamp it
+Clip screws 14,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 15,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 15,Tool clip 15,their heads clamp it
+Clip screws 15,Tool disc,"thread M3, a drop of thread lock of low strength"
+Tool clip 16,Tool disc,"in its round pocket, two button heads clamp it there"
+Clip screws 16,Tool clip 16,their heads clamp it
+Clip screws 16,Tool disc,"thread M3, a drop of thread lock of low strength"
 Head stop,Spindle clamp,and a pin of 4 mm
 Side beam filling left,Side beam left,cast in
 Beam cap,Side beam left,welded
-Beam cap 2,Side beam left,welded
+Beam cap 2,Side beam left,glued with epoxy after the beam has been filled
 Y rail seat left,Side beam left,glued with epoxy while it is set level
 Y coupling left,Y motor left,clamped on the shaft
 Y bearing,Y drive block left,pressed in
-Y screw left,Y bearing,shoulder and nut
+Y screw left,Y bearing,between its shoulder and the nut
 Y bearing 2,Y drive block left,pressed in
-Y screw left,Y bearing 2,shoulder and nut
-Y end bearing,Y end block left,pressed in
+Y screw left,Y bearing 2,between its shoulder and the nut
+Y nut ring,Y screw left,"its thread, 20 Nm with a hook, thread lock of low strength"
+Y end bearing,Y end block left,slides in its bore when the screw gets warm
+Y screw left,Y end bearing,between its shoulder and a ring
+Y end ring,Y screw left,snaps into its groove
 End stop,Side beam left,welded
 Stop pad,End stop,glued
 End stop 2,Side beam left,welded
 Stop pad 2,End stop 2,glued
 Post,Side beam left,welded
 Post plate,Post,welded
-Levelling foot,Post plate,thread
+Levelling foot,Post plate,thread M16
 Levelling foot,floor,stands on it
 Post 2,Side beam left,welded
 Post plate 2,Post 2,welded
-Levelling foot 2,Post plate 2,thread
+Levelling foot 2,Post plate 2,thread M16
 Levelling foot 2,floor,stands on it
 Post 3,Side beam left,welded
 Post plate 3,Post 3,welded
-Levelling foot 3,Post plate 3,thread
+Levelling foot 3,Post plate 3,thread M16
 Levelling foot 3,floor,stands on it
 Post 4,Side beam left,welded
 Post plate 4,Post 4,welded
-Levelling foot 4,Post plate 4,thread
+Levelling foot 4,Post plate 4,thread M16
 Levelling foot 4,floor,stands on it
 Post 5,Side beam left,welded
 Post plate 5,Post 5,welded
-Levelling foot 5,Post plate 5,thread
+Levelling foot 5,Post plate 5,thread M16
 Levelling foot 5,floor,stands on it
-Lower bar,Post 5,welded
-Lower bar 2,Post 5,welded
-Lower bar 3,Post 5,welded
+Lower bar,Post,welded
+Lower bar,Post 2,welded
+Lower bar 2,Post 2,welded
+Lower bar 2,Post 3,welded
+Lower bar 3,Post 3,welded
+Lower bar 3,Post 4,welded
+Lower bar 4,Post 4,welded
 Lower bar 4,Post 5,welded
 Side beam filling right,Side beam right,cast in
 Beam cap 3,Side beam right,welded
-Beam cap 4,Side beam right,welded
+Beam cap 4,Side beam right,glued with epoxy after the beam has been filled
 Y rail seat right,Side beam right,glued with epoxy while it is set level
 Y coupling right,Y motor right,clamped on the shaft
 Y bearing 3,Y drive block right,pressed in
-Y screw right,Y bearing 3,shoulder and nut
+Y screw right,Y bearing 3,between its shoulder and the nut
 Y bearing 4,Y drive block right,pressed in
-Y screw right,Y bearing 4,shoulder and nut
-Y end bearing 2,Y end block right,pressed in
+Y screw right,Y bearing 4,between its shoulder and the nut
+Y nut ring 2,Y screw right,"its thread, 20 Nm with a hook, thread lock of low strength"
+Y end bearing 2,Y end block right,slides in its bore when the screw gets warm
+Y screw right,Y end bearing 2,between its shoulder and a ring
+Y end ring 2,Y screw right,snaps into its groove
 End stop 3,Side beam right,welded
 Stop pad 3,End stop 3,glued
 End stop 4,Side beam right,welded
 Stop pad 4,End stop 4,glued
 Post 6,Side beam right,welded
 Post plate 6,Post 6,welded
-Levelling foot 6,Post plate 6,thread
+Levelling foot 6,Post plate 6,thread M16
 Levelling foot 6,floor,stands on it
 Post 7,Side beam right,welded
 Post plate 7,Post 7,welded
-Levelling foot 7,Post plate 7,thread
+Levelling foot 7,Post plate 7,thread M16
 Levelling foot 7,floor,stands on it
 Post 8,Side beam right,welded
 Post plate 8,Post 8,welded
-Levelling foot 8,Post plate 8,thread
+Levelling foot 8,Post plate 8,thread M16
 Levelling foot 8,floor,stands on it
 Post 9,Side beam right,welded
 Post plate 9,Post 9,welded
-Levelling foot 9,Post plate 9,thread
+Levelling foot 9,Post plate 9,thread M16
 Levelling foot 9,floor,stands on it
 Post 10,Side beam right,welded
 Post plate 10,Post 10,welded
-Levelling foot 10,Post plate 10,thread
+Levelling foot 10,Post plate 10,thread M16
 Levelling foot 10,floor,stands on it
-Lower bar 5,Post 10,welded
-Lower bar 6,Post 10,welded
-Lower bar 7,Post 10,welded
+Lower bar 5,Post 6,welded
+Lower bar 5,Post 7,welded
+Lower bar 6,Post 7,welded
+Lower bar 6,Post 8,welded
+Lower bar 7,Post 8,welded
+Lower bar 7,Post 9,welded
+Lower bar 8,Post 9,welded
 Lower bar 8,Post 10,welded
 Lower cross bar,Post,welded
-Lower cross bar 2,Post,welded
-Lower cross bar 3,Post,welded
-Lower cross bar 4,Post,welded
-Lower cross bar 5,Post,welded
-Pit tube,Post,welded
-Pit tube 2,Post,welded
+Lower cross bar,Post 6,welded
+Lower cross bar 2,Post 2,welded
+Lower cross bar 2,Post 7,welded
+Lower cross bar 3,Post 3,welded
+Lower cross bar 3,Post 8,welded
+Lower cross bar 4,Post 4,welded
+Lower cross bar 4,Post 9,welded
+Lower cross bar 5,Post 5,welded
+Lower cross bar 5,Post 10,welded
+Pit tube,Post 3,welded
+Pit tube,Post 8,welded
+Pit tube 2,Post 4,welded
+Pit tube 2,Post 9,welded
 Tube end,Front tube,welded
 Tube end 2,Front tube,welded
 Tube end 3,Table tube,welded
@@ -198,52 +267,430 @@ Tube end 19,Table tube 9,welded
 Tube end 20,Table tube 9,welded
 Tube end 21,Table tube 10,welded
 Tube end 22,Table tube 10,welded
-Chip wall,Table tube,two screws M4 in every second tube
-Chip wall 2,Table tube,two screws M4 in every second tube
-Chip tray,Post,"slides on two angles, comes out below the doors"
-Chip tray 2,Post,"slides on two angles, comes out below the doors"
-Chip tray 3,Post,"slides on two angles, comes out below the doors"
-Chip tray 4,Post,"slides on two angles, comes out below the doors"
 Supply tray,floor,on four rubber feet
-Air pump cradle,Supply tray,four M5 and rubber
-Air pump head,Air pump cradle,four M5
-Air pump motor,Air pump head,flange with four M4
-Air tank,Supply tray,two straps on two stands
-Water tank,Supply tray,four M4
-Radiator,Water tank,two brackets
-Radiator shroud,Radiator,four M4
-Radiator fan,Radiator shroud,four M3 on the arm
-Water pump,Water tank,two M4 and rubber
-Oil mist unit,Supply tray,two M4
-Chip rack,floor,two anchors M8
-Chip bin,Chip rack,slides on it
-Suction case,Chip rack,four M5
+Air inlet,Air inlet foot,two M5 into its foot
+Air hose,Air inlet,plugged in
+Air vent,Air vent foot,two M4 through its body into the foot
+Water tank,Supply tray,stands on it
+Tank insert,Water tank,melted into its hole of 5.6 mm
+Tank insert 2,Water tank,melted into its hole of 5.6 mm
+Tank insert 3,Water tank,melted into its hole of 5.6 mm
+Tank insert 4,Water tank,melted into its hole of 5.6 mm
+Tank insert 5,Water tank,melted into its hole of 5.6 mm
+Tank insert 6,Water tank,melted into its hole of 5.6 mm
+Radiator fan wheel,Radiator fan,pushed on the shaft with retaining compound
+Water pump,Water tank,two M4 with rubber washers
+Blow air shuttle,Air valves,two M3 through its body into a strip on the valves
+Blow air switch,Air valves,in a block G1/4 that is screwed to the strip on the valves
+Oil mist unit,Supply tray,two M4 into the tray
+Chip rack foot,floor,two anchors M8
+Chip rack,Chip rack foot,welded
+Chip rack shelf,Chip rack,welded
+Chip bin,Chip rack shelf,slides on it
+Chip inlet,Chip rack,welded
+Chip bin flap,Chip bin,"hangs on two wire rings at its upper edge, the air pushes it open"
+Chip bin lid,Chip bin,lies in it with its edge
+Chip bin guide,Chip bin lid,spot welded
+Chip bin slide,Chip bin guide,"slides in it, under the felt"
+Rivets strap,Chip bin slide,closed in its holes
+Chip bin slide,Chip bin strap,2 blind rivets 3.2 x 6
+Suction nut,Suction case,squeezed into its hole of 7 mm
+Suction nut 2,Suction case,squeezed into its hole of 7 mm
+Suction nut 3,Suction case,squeezed into its hole of 7 mm
+Suction nut 4,Suction case,squeezed into its hole of 7 mm
+Suction lid,Suction case,"snaps into it with its two folded sides, felt between"
+Chip bin felt,Suction case,glued
 Suction filter,Suction case,slides in from the hatch
-Suction inlet,Suction case,"six rivets, sealed"
-Suction motor plate,Suction case,four angles
-Suction wheel,Suction motor,clamped with a screw M8 in the end of the shaft
-Suction drive,Suction motor plate,"four M3, heat paste"
-Suction outlet,Suction case,"eight rivets, sealed"
-Cabinet,Cabinet foot,rolls out to the back on two rails
+Filter thermometer,Suction filter,two wire clips on the mesh
+Rivets inlet,Suction case,closed in its holes
+Suction case,Suction inlet,3 blind rivets 3.2 x 8
+Rivets inlet 2,Suction case,closed in its holes
+Suction case,Suction inlet,3 blind rivets 3.2 x 8
+Suction wheel,Suction motor,"glued with retaining compound on the shaft, bore 14 H7/h6"
+Suction drive,Suction motor plate,"four M3 into the plate, heat paste between"
+Rivets outlet,Suction outlet,closed in its holes
+Suction outlet,Suction case,8 blind rivets 3.2 x 6
+Cabinet foot side,Cabinet foot,welded
+Cabinet,Cabinet foot side,rolls out to the back on two rails
+Cabinet foot side 2,Cabinet foot,welded
+Cabinet,Cabinet foot side 2,rolls out to the back on two rails
+Cabinet foot end,Cabinet foot side 2,welded
+Cabinet foot end 2,Cabinet foot side 2,welded
 Cabinet foot,floor,four anchors M8
-House post,floor,plate and anchor
-House post 2,floor,plate and anchor
-House post 3,floor,plate and anchor
-House post 4,floor,plate and anchor
+Y home 1,Y home bracket,two M2 x 10 through its body
+Y home 2,Y home bracket 2,two M2 x 10 through its body
+Bin code 1,Bin switch block,two M2 x 10 through its body
+Bin code 2,Bin switch block,two M2 x 10 through its body
+Chip bin tab,Chip bin,spot welded
+House foot,floor,two anchors M8
+House post,House foot,welded
+House foot 2,floor,two anchors M8
+House post 2,House foot 2,welded
+House foot 3,floor,two anchors M8
+House post 3,House foot 3,welded
+House foot 4,floor,two anchors M8
+House post 4,House foot 4,welded
+House foot 5,floor,two anchors M8
+House post 5,House foot 5,welded
+House foot 6,floor,two anchors M8
+House post 6,House foot 6,welded
+House beam,House post,welded
+House beam,House post 2,welded
+House beam,House post 3,welded
 House beam,House post 4,welded
-House post 5,floor,plate and anchor
-House post 6,floor,plate and anchor
+House beam 2,House post 5,welded
 House beam 2,House post 6,welded
-House cross beam,House beam,welded
-House cross beam 2,House beam,welded
-Housing left,House post,screws M4 every 200 mm
-Housing front,House post,screws M4 every 200 mm
-Housing back,House post,screws M4 every 200 mm
-Housing roof,House post,screws M4 every 200 mm
-Housing sill,House post,screws M4 every 200 mm
-Hatch,Housing back,"hangs on two hinges at its upper edge, held shut by its lock. Drawn closed"
-Door rail,House post 5,screwed
-Door 1,Door rail,"hangs on two rollers, held shut by its lock"
-Door 2,Door rail,"hangs on two rollers, held shut by its lock"
-Y cable chain,Side beam left,its tray stands on three arms
-Air valves,Housing left,four M4
+Cross plug,House cross beam,welded into its end
+Cross plug 2,House cross beam,welded into its end
+Cross plug 3,House cross beam 2,welded into its end
+Cross plug 4,House cross beam 2,welded into its end
+Cross plug 5,House cross beam 3,welded into its end
+Cross plug 6,House cross beam 3,welded into its end
+Cross plug 7,House cross beam 4,welded into its end
+Cross plug 8,House cross beam 4,welded into its end
+House rail,House post 2,welded
+House rail 2,House post 3,welded
+House rail 3,House post 4,welded
+House rail 4,House post,welded
+House rail 4,House post 5,welded
+House rail 5,House post 4,welded
+House rail 5,House post 6,welded
+Hatch rail,House post 4,welded
+Hatch rail,House post 6,welded
+Hatch rail 2,House post 4,welded
+Hatch rail 2,House post 6,welded
+Wall nut,House post,squeezed into its hole of 6 mm
+Wall nut 2,House post,squeezed into its hole of 6 mm
+Wall nut 3,House post,squeezed into its hole of 6 mm
+Wall nut 4,House post,squeezed into its hole of 6 mm
+Wall nut 5,House post,squeezed into its hole of 6 mm
+Wall nut 6,House post,squeezed into its hole of 6 mm
+Wall nut 7,House post 2,squeezed into its hole of 6 mm
+Wall nut 8,House post 2,squeezed into its hole of 6 mm
+Wall nut 9,House post 2,squeezed into its hole of 6 mm
+Wall nut 10,House post 2,squeezed into its hole of 6 mm
+Wall nut 11,House post 2,squeezed into its hole of 6 mm
+Wall nut 12,House post 2,squeezed into its hole of 6 mm
+Wall nut 13,House beam,squeezed into its hole of 6 mm
+Wall nut 14,House beam,squeezed into its hole of 6 mm
+Wall nut 15,House beam,squeezed into its hole of 6 mm
+Wall nut 16,House rail,squeezed into its hole of 6 mm
+Wall nut 17,House rail,squeezed into its hole of 6 mm
+Wall nut 18,House rail,squeezed into its hole of 6 mm
+Wall nut 19,House post 2,squeezed into its hole of 6 mm
+Wall nut 20,House post 2,squeezed into its hole of 6 mm
+Wall nut 21,House post 2,squeezed into its hole of 6 mm
+Wall nut 22,House post 2,squeezed into its hole of 6 mm
+Wall nut 23,House post 2,squeezed into its hole of 6 mm
+Wall nut 24,House post 2,squeezed into its hole of 6 mm
+Wall nut 25,House post 3,squeezed into its hole of 6 mm
+Wall nut 26,House post 3,squeezed into its hole of 6 mm
+Wall nut 27,House post 3,squeezed into its hole of 6 mm
+Wall nut 28,House post 3,squeezed into its hole of 6 mm
+Wall nut 29,House post 3,squeezed into its hole of 6 mm
+Wall nut 30,House post 3,squeezed into its hole of 6 mm
+Wall nut 31,House beam,squeezed into its hole of 6 mm
+Wall nut 32,House beam,squeezed into its hole of 6 mm
+Wall nut 33,House beam,squeezed into its hole of 6 mm
+Wall nut 34,House rail 2,squeezed into its hole of 6 mm
+Wall nut 35,House rail 2,squeezed into its hole of 6 mm
+Wall nut 36,House rail 2,squeezed into its hole of 6 mm
+Wall nut 37,House post 3,squeezed into its hole of 6 mm
+Wall nut 38,House post 3,squeezed into its hole of 6 mm
+Wall nut 39,House post 3,squeezed into its hole of 6 mm
+Wall nut 40,House post 3,squeezed into its hole of 6 mm
+Wall nut 41,House post 3,squeezed into its hole of 6 mm
+Wall nut 42,House post 3,squeezed into its hole of 6 mm
+Wall nut 43,House post 4,squeezed into its hole of 6 mm
+Wall nut 44,House post 4,squeezed into its hole of 6 mm
+Wall nut 45,House post 4,squeezed into its hole of 6 mm
+Wall nut 46,House post 4,squeezed into its hole of 6 mm
+Wall nut 47,House post 4,squeezed into its hole of 6 mm
+Wall nut 48,House post 4,squeezed into its hole of 6 mm
+Wall nut 49,House beam,squeezed into its hole of 6 mm
+Wall nut 50,House beam,squeezed into its hole of 6 mm
+Wall nut 51,House beam,squeezed into its hole of 6 mm
+Wall nut 52,House rail 3,squeezed into its hole of 6 mm
+Wall nut 53,House rail 3,squeezed into its hole of 6 mm
+Wall nut 54,House rail 3,squeezed into its hole of 6 mm
+Wall nut 55,House post,squeezed into its hole of 6 mm
+Wall nut 56,House post,squeezed into its hole of 6 mm
+Wall nut 57,House post,squeezed into its hole of 6 mm
+Wall nut 58,House post,squeezed into its hole of 6 mm
+Wall nut 59,House post,squeezed into its hole of 6 mm
+Wall nut 60,House post 5,squeezed into its hole of 6 mm
+Wall nut 61,House post 5,squeezed into its hole of 6 mm
+Wall nut 62,House post 5,squeezed into its hole of 6 mm
+Wall nut 63,House post 5,squeezed into its hole of 6 mm
+Wall nut 64,House post 5,squeezed into its hole of 6 mm
+Wall nut 65,House cross beam,squeezed into its hole of 6 mm
+Wall nut 66,House cross beam,squeezed into its hole of 6 mm
+Wall nut 67,House cross beam,squeezed into its hole of 6 mm
+Wall nut 68,House rail 4,squeezed into its hole of 6 mm
+Wall nut 69,House rail 4,squeezed into its hole of 6 mm
+Wall nut 70,House rail 4,squeezed into its hole of 6 mm
+Wall nut 71,House post 4,squeezed into its hole of 6 mm
+Wall nut 72,House post 4,squeezed into its hole of 6 mm
+Wall nut 73,House post 4,squeezed into its hole of 6 mm
+Wall nut 74,House post 4,squeezed into its hole of 6 mm
+Wall nut 75,House post 4,squeezed into its hole of 6 mm
+Wall nut 76,House post 6,squeezed into its hole of 6 mm
+Wall nut 77,House post 6,squeezed into its hole of 6 mm
+Wall nut 78,House post 6,squeezed into its hole of 6 mm
+Wall nut 79,House post 6,squeezed into its hole of 6 mm
+Wall nut 80,House post 6,squeezed into its hole of 6 mm
+Wall nut 81,House cross beam 4,squeezed into its hole of 6 mm
+Wall nut 82,House cross beam 4,squeezed into its hole of 6 mm
+Wall nut 83,House cross beam 4,squeezed into its hole of 6 mm
+Wall nut 84,House rail 5,squeezed into its hole of 6 mm
+Wall nut 85,House rail 5,squeezed into its hole of 6 mm
+Wall nut 86,House rail 5,squeezed into its hole of 6 mm
+Wall nut 87,Hatch rail,squeezed into its hole of 6 mm
+Wall nut 88,Hatch rail,squeezed into its hole of 6 mm
+Wall nut 89,Hatch rail,squeezed into its hole of 6 mm
+Wall nut 90,Hatch rail 2,squeezed into its hole of 6 mm
+Wall nut 91,Hatch rail 2,squeezed into its hole of 6 mm
+Wall nut 92,Hatch rail 2,squeezed into its hole of 6 mm
+Wall nut 93,House beam,squeezed into its hole of 6 mm
+Wall nut 94,House beam,squeezed into its hole of 6 mm
+Wall nut 95,House beam,squeezed into its hole of 6 mm
+Wall nut 96,House beam,squeezed into its hole of 6 mm
+Wall nut 97,House beam 2,squeezed into its hole of 6 mm
+Wall nut 98,House beam 2,squeezed into its hole of 6 mm
+Wall nut 99,House beam 2,squeezed into its hole of 6 mm
+Wall nut 100,House beam 2,squeezed into its hole of 6 mm
+Wall nut 101,House cross beam,squeezed into its hole of 6 mm
+Wall nut 102,House cross beam,squeezed into its hole of 6 mm
+Wall nut 103,House cross beam,squeezed into its hole of 6 mm
+Wall nut 104,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 105,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 106,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 107,House beam,squeezed into its hole of 6 mm
+Wall nut 108,House beam,squeezed into its hole of 6 mm
+Wall nut 109,House beam,squeezed into its hole of 6 mm
+Wall nut 110,House beam,squeezed into its hole of 6 mm
+Wall nut 111,House beam 2,squeezed into its hole of 6 mm
+Wall nut 112,House beam 2,squeezed into its hole of 6 mm
+Wall nut 113,House beam 2,squeezed into its hole of 6 mm
+Wall nut 114,House beam 2,squeezed into its hole of 6 mm
+Wall nut 115,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 116,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 117,House cross beam 2,squeezed into its hole of 6 mm
+Wall nut 118,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 119,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 120,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 121,House beam,squeezed into its hole of 6 mm
+Wall nut 122,House beam,squeezed into its hole of 6 mm
+Wall nut 123,House beam,squeezed into its hole of 6 mm
+Wall nut 124,House beam,squeezed into its hole of 6 mm
+Wall nut 125,House beam 2,squeezed into its hole of 6 mm
+Wall nut 126,House beam 2,squeezed into its hole of 6 mm
+Wall nut 127,House beam 2,squeezed into its hole of 6 mm
+Wall nut 128,House beam 2,squeezed into its hole of 6 mm
+Wall nut 129,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 130,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 131,House cross beam 3,squeezed into its hole of 6 mm
+Wall nut 132,House cross beam 4,squeezed into its hole of 6 mm
+Wall nut 133,House cross beam 4,squeezed into its hole of 6 mm
+Wall nut 134,House cross beam 4,squeezed into its hole of 6 mm
+Sill nut,Door sill,squeezed into its hole of 9 mm
+Sill nut 2,Door sill,squeezed into its hole of 9 mm
+Sill nut 3,Door sill,squeezed into its hole of 9 mm
+Sill nut 4,Door sill,squeezed into its hole of 9 mm
+House foot 7,floor,two anchors M8
+Sill post,House foot 7,welded
+Sill post,Door sill,welded
+House foot 8,floor,two anchors M8
+Sill post 2,House foot 8,welded
+Sill post 2,Door sill,welded
+House foot 9,floor,two anchors M8
+Sill post 3,House foot 9,welded
+Sill post 3,Door sill,welded
+Rivets apron,Sill apron,closed in its holes
+Sill apron,Door sill,9 blind rivets 3.2 x 8
+Rivets apron 2,Sill apron 2,closed in its holes
+Sill apron 2,Door sill,9 blind rivets 3.2 x 8
+Door rail,Door sill,welded
+Door stop,Door sill,welded
+Stop pad 5,Door stop,glued
+Door stop 2,Door sill,welded
+Stop pad 6,Door stop 2,glued
+Door rail 2,Door sill,welded
+Door stop 3,Door sill,welded
+Stop pad 7,Door stop 3,glued
+Door stop 4,Door sill,welded
+Stop pad 8,Door stop 4,glued
+Guide bracket,House beam 2,welded
+Guide bracket 2,House beam 2,welded
+Guide bracket 3,House beam 2,welded
+Guide bracket 4,House beam 2,welded
+Guide bracket 5,House beam 2,welded
+Door post,House post 6,welded
+Door post,Door sill,welded
+Door 1 lock plate,House post 5,welded
+Wall nut 135,House post 5,squeezed into its hole of 6 mm
+Wall nut 136,House post 5,squeezed into its hole of 6 mm
+Wall nut 137,House post 5,squeezed into its hole of 6 mm
+Wall nut 138,House post 5,squeezed into its hole of 6 mm
+Wall nut 139,House post 5,squeezed into its hole of 6 mm
+Wall nut 140,House post 5,squeezed into its hole of 6 mm
+Rivets front stile,Door 1,closed in its holes
+Door 1,Door 1 front stile,9 blind rivets 3.2 x 8
+Rivets rear stile,Door 1,closed in its holes
+Door 1,Door 1 rear stile,9 blind rivets 3.2 x 8
+Rivets middle stile,Door 1,closed in its holes
+Door 1,Door 1 middle stile,8 blind rivets 3.2 x 8
+Rivets foot rail,Door 1,closed in its holes
+Door 1,Door 1 foot rail,15 blind rivets 3.2 x 8
+Rivets head rail,Door 1,closed in its holes
+Door 1,Door 1 head rail,15 blind rivets 3.2 x 8
+Door nut,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 2,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 3,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 4,Door 1 foot rail,squeezed into its hole of 7 mm
+Door bearing,Door wheel,pressed in
+Door bearing,Door axle,between the shoulder of the axle and a ring
+Door axle ring,Door axle,snaps into its groove
+Peg nut,Door 1 head rail,squeezed into its hole of 6 mm
+Door nut 5,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 6,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 7,Door 1 foot rail,squeezed into its hole of 7 mm
+Door nut 8,Door 1 foot rail,squeezed into its hole of 7 mm
+Door bearing 2,Door wheel 2,pressed in
+Door bearing 2,Door axle 2,between the shoulder of the axle and a ring
+Door axle ring 2,Door axle 2,snaps into its groove
+Peg nut 2,Door 1 head rail,squeezed into its hole of 6 mm
+Door nut 9,Door 1 front stile,squeezed into its hole of 7 mm
+Door nut 10,Door 1 front stile,squeezed into its hole of 7 mm
+Key pin,Door 1 key bar,pressed in
+Key pin 2,Door 1 key bar,pressed in
+Door nut 11,Door 1 rear stile,squeezed into its hole of 6 mm
+Door nut 12,Door 1 rear stile,squeezed into its hole of 6 mm
+Door nut 13,Door 1 rear stile,squeezed into its hole of 6 mm
+Door 1,Door rail,stands on it with two wheels
+Door 2 lock plate,Door post,welded
+Wall nut 141,Door post,squeezed into its hole of 6 mm
+Wall nut 142,Door post,squeezed into its hole of 6 mm
+Wall nut 143,Door post,squeezed into its hole of 6 mm
+Wall nut 144,Door post,squeezed into its hole of 6 mm
+Wall nut 145,Door post,squeezed into its hole of 6 mm
+Wall nut 146,Door post,squeezed into its hole of 6 mm
+Rivets front stile 2,Door 2,closed in its holes
+Door 2,Door 2 front stile,9 blind rivets 3.2 x 8
+Rivets rear stile 2,Door 2,closed in its holes
+Door 2,Door 2 rear stile,9 blind rivets 3.2 x 8
+Rivets middle stile 2,Door 2,closed in its holes
+Door 2,Door 2 middle stile,8 blind rivets 3.2 x 8
+Rivets foot rail 2,Door 2,closed in its holes
+Door 2,Door 2 foot rail,15 blind rivets 3.2 x 8
+Rivets head rail 2,Door 2,closed in its holes
+Door 2,Door 2 head rail,15 blind rivets 3.2 x 8
+Door nut 14,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 15,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 16,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 17,Door 2 foot rail,squeezed into its hole of 7 mm
+Door bearing 3,Door wheel 3,pressed in
+Door bearing 3,Door axle 3,between the shoulder of the axle and a ring
+Door axle ring 3,Door axle 3,snaps into its groove
+Peg nut 3,Door 2 head rail,squeezed into its hole of 6 mm
+Door nut 18,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 19,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 20,Door 2 foot rail,squeezed into its hole of 7 mm
+Door nut 21,Door 2 foot rail,squeezed into its hole of 7 mm
+Door bearing 4,Door wheel 4,pressed in
+Door bearing 4,Door axle 4,between the shoulder of the axle and a ring
+Door axle ring 4,Door axle 4,snaps into its groove
+Peg nut 4,Door 2 head rail,squeezed into its hole of 6 mm
+Door nut 22,Door 2 front stile,squeezed into its hole of 7 mm
+Door nut 23,Door 2 front stile,squeezed into its hole of 7 mm
+Key pin 3,Door 2 key bar,pressed in
+Key pin 4,Door 2 key bar,pressed in
+Door nut 24,Door 2 rear stile,squeezed into its hole of 6 mm
+Door nut 25,Door 2 rear stile,squeezed into its hole of 6 mm
+Door nut 26,Door 2 rear stile,squeezed into its hole of 6 mm
+Door 2,Door rail 2,stands on it with two wheels
+Hinge nut,Hatch rail,squeezed into its hole of 6 mm
+Hinge nut 2,Hatch rail,squeezed into its hole of 6 mm
+Rivets hinge,Hatch hinge leaf,closed in its holes
+Hatch hinge leaf,Hatch,3 blind rivets 3.2 x 6
+Hatch hinge leaf,Hatch hinge,turns on the wire of the hinge
+Hinge nut 3,Hatch rail,squeezed into its hole of 6 mm
+Hinge nut 4,Hatch rail,squeezed into its hole of 6 mm
+Rivets hinge 2,Hatch hinge leaf 2,closed in its holes
+Hatch hinge leaf 2,Hatch,3 blind rivets 3.2 x 6
+Hatch hinge leaf 2,Hatch hinge 2,turns on the wire of the hinge
+Hatch lock key pin,Hatch key arm,pressed in
+Hatch lock key pin 2,Hatch key arm,pressed in
+Lock nut,Hatch rail 2,squeezed into its hole of 9 mm
+Lock nut 2,Hatch rail 2,squeezed into its hole of 9 mm
+Arm nut,Hatch,pulled against it
+Arm nut 2,Hatch,pulled against it
+Tray angle,Post,welded
+Tray angle,Post 6,welded
+Tray angle 2,Post 2,welded
+Tray angle 2,Post 7,welded
+Chip tray,Tray angle,"slides on it, comes out below the bed when its door is open"
+Chip tray,Tray angle 2,"slides on it, comes out below the bed when its door is open"
+Tray 1 code 1,Tray switch block,two M2 x 10 through its body
+Tray 1 code 2,Tray switch block,two M2 x 10 through its body
+Tray angle 3,Post 2,welded
+Tray angle 3,Post 7,welded
+Tray angle 4,Post 3,welded
+Tray angle 4,Post 8,welded
+Chip tray 2,Tray angle 3,"slides on it, comes out below the bed when its door is open"
+Chip tray 2,Tray angle 4,"slides on it, comes out below the bed when its door is open"
+Tray 2 code 1,Tray switch block 2,two M2 x 10 through its body
+Tray 2 code 2,Tray switch block 2,two M2 x 10 through its body
+Tray angle 5,Post 3,welded
+Tray angle 5,Post 8,welded
+Tray angle 6,Post 4,welded
+Tray angle 6,Post 9,welded
+Chip tray 3,Tray angle 5,"slides on it, comes out below the bed when its door is open"
+Chip tray 3,Tray angle 6,"slides on it, comes out below the bed when its door is open"
+Tray 3 code 1,Tray switch block 3,two M2 x 10 through its body
+Tray 3 code 2,Tray switch block 3,two M2 x 10 through its body
+Tray angle 7,Post 4,welded
+Tray angle 7,Post 9,welded
+Tray angle 8,Post 5,welded
+Tray angle 8,Post 10,welded
+Chip tray 4,Tray angle 7,"slides on it, comes out below the bed when its door is open"
+Chip tray 4,Tray angle 8,"slides on it, comes out below the bed when its door is open"
+Tray 4 code 1,Tray switch block 4,two M2 x 10 through its body
+Tray 4 code 2,Tray switch block 4,two M2 x 10 through its body
+Tray arm,Post 3,welded
+Tray arm 2,Post 4,welded
+Tray arm 3,Post 5,welded
+Hose arm,House post 3,welded
+Hose arm 2,House post 4,welded
+Chain tray,Tray arm,welded
+Chain tray 2,Tray arm 2,welded
+Chain tray 2,Tray arm 3,welded
+Hose tray,Hose arm,welded
+Hose tray,Hose arm 2,welded
+Air valves,Valve block,two M4
+Air valves,Valve block 2,two M4
+Cable foam,Cable bar,clamped between the two bars
+Cable foam 2,Cable foam,clamped between the two bars
+Cable foam 3,Cable foam 2,clamped between the two bars
+Button nut,Housing roof 2,squeezed into its hole of 6 mm
+Button nut 2,Housing roof 2,squeezed into its hole of 6 mm
+Stop button,Housing roof 2,two M4 through its floor into two rivet nuts
+Button nut 3,Housing roof 2,squeezed into its hole of 6 mm
+Button nut 4,Housing roof 2,squeezed into its hole of 6 mm
+Reset button,Housing roof 2,two M4 through its floor into two rivet nuts
+Button nut 5,Housing roof 2,squeezed into its hole of 6 mm
+Button nut 6,Housing roof 2,squeezed into its hole of 6 mm
+Open button,Housing roof 2,two M4 through its floor into two rivet nuts
+Button nut 7,Housing roof 2,squeezed into its hole of 6 mm
+Button nut 8,Housing roof 2,squeezed into its hole of 6 mm
+Open button 2,Housing roof 2,two M4 through its floor into two rivet nuts
+Button nut 9,Housing back,squeezed into its hole of 6 mm
+Button nut 10,Housing back,squeezed into its hole of 6 mm
+Stop button 2,Housing back,two M4 through its floor into two rivet nuts
+Button nut 11,Housing back,squeezed into its hole of 6 mm
+Button nut 12,Housing back,squeezed into its hole of 6 mm
+Seen button,Housing back,two M4 through its floor into two rivet nuts
+Button nut 13,Housing back,squeezed into its hole of 6 mm
+Button nut 14,Housing back,squeezed into its hole of 6 mm
+Open button 3,Housing back,two M4 through its floor into two rivet nuts
+Probe,Housing front,glued with contact glue

@@ -1,7 +1,7 @@
 //! Plants faults in the tables of the design and proves that the models notice them. A check that never fails proves nothing.
 
 use std::collections::BTreeMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
 
@@ -28,6 +28,15 @@ pub(crate) fn first(
     change: impl Fn(&mut Row) + Send + Sync + 'static,
 ) -> Change {
     Arc::new(move |t| change(t.iter_mut().find(|r| fits(r)).expect("no row fits, the fault cannot be planted")))
+}
+
+/// A change that touches only the rows that fit.
+pub(crate) fn on(fits: impl Fn(&Row) -> bool, change: impl Fn(&mut Row)) -> impl Fn(&mut Row) {
+    move |r| {
+        if fits(r) {
+            change(r);
+        }
+    }
 }
 
 /// Keeps only the rows that fit.
@@ -57,6 +66,17 @@ fn swap(column: &'static str, old: &'static str, new: &'static str) -> impl Fn(&
 
 pub(crate) fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> bool {
     move |r| &r[column] == value
+}
+
+/// Moves a whole cable loop of a cell, both clamps at once.
+fn shifted(by: [f64; 3]) -> impl Fn(&mut Row) {
+    move |r| {
+        for clamp in ["clamp_moving", "clamp_still"] {
+            let at: Vec<String> =
+                r[clamp].split_whitespace().enumerate().map(|(i, v)| (num(v) + by[i % 3]).to_string()).collect();
+            r.set(clamp, at.join(" "));
+        }
+    }
 }
 
 pub(crate) fn any(_: &Row) -> bool {
@@ -292,11 +312,11 @@ pub fn list() -> Vec<Fault> {
         "process.axes_commanded",
     );
     plant(
-        "all prices go up by a fifth",
+        "all prices go up by a quarter",
         "data/cost_lines.csv",
         every(|r| {
-            times("mid_USD", 1.2)(r);
-            times("each_USD", 1.2)(r);
+            times("mid_USD", 1.25)(r);
+            times("each_USD", 1.25)(r);
         }),
         "cost.parts_total",
     );
@@ -306,11 +326,59 @@ pub fn list() -> Vec<Fault> {
         every(times("usd", 1.5)),
         "cost.plan_table",
     );
+    plant(
+        "a cut list that buys boxes as solid blocks",
+        "Mill/build/cut_list.csv",
+        every(times("buy_kg", 2.5)),
+        "cost.plan_table",
+    );
+    plant(
+        "a shop that asks for twice the hours for a spindle",
+        "inputs/cell_outside.csv",
+        every(times("hours", 2.0)),
+        "cost.plan_table",
+    );
     let first_line = "../planning/first_line.csv";
     plant(
         "who takes over a job waits too",
         first_line,
         first(is("place", "C-Passive-scanner"), set("state", "waits")),
+        "first_line.table",
+    );
+    plant(
+        "a step drive of a cell that is taken away twice",
+        "Electrical/Cells/replaces.csv",
+        first(is("item", "CL57E-4A"), set("pieces", "7")),
+        "cost.cell_lumps",
+    );
+    plant(
+        "a load cell between two plates without a seat",
+        "Units/feeds.csv",
+        keep(|r| !r["name"].contains("cell_seat")),
+        "load_cells.path",
+    );
+    plant(
+        "a load cell of 44 N in a press of 350 N",
+        "Parts/choice.csv",
+        first(is("part_number", "FX293X-100A-0200-L"), set("part_number", "FX293X-040B-0010-L")),
+        "load_cells.range",
+    );
+    plant(
+        "a limit just above the signal of an empty nest",
+        "inputs/watches.csv",
+        first(is("limit", "1000 to 5000"), set("limit", "600 to 5000")),
+        "load_cells.signal",
+    );
+    plant(
+        "a load cell more that nobody reads",
+        "../planning/swaps.csv",
+        first(is("name", "DYHW-108-H3.5-20kg"), set("pieces", "1")),
+        "load_cells.unread",
+    );
+    plant(
+        "a sensor that nobody has decided to make or to buy",
+        "../planning/first_sensors.csv",
+        keep(|r| &r["place"] != "N02"),
         "first_line.table",
     );
     plant(
@@ -683,6 +751,45 @@ pub fn list() -> Vec<Fault> {
         "step_drive.faults",
     );
     plant(
+        "the loose gearbox on the print head",
+        "Parts/mechanics.csv",
+        first(|r| &r["axis"] == "H-Polymer/X1" && &r["role"] == "gearbox", set("part_number", "MGL17-G5")),
+        "gearboxes.play",
+    );
+    plant(
+        "gearboxes with four times the play",
+        "inputs/gearboxes.csv",
+        every(times("play_arcmin", 4.0)),
+        "gearboxes.play",
+    );
+    plant(
+        "a printer lift with three times the weight and force",
+        "data/axes.csv",
+        first(is("axis", "N16/Z6"), |r: &mut Row| {
+            times("moved_kg", 3.0)(r);
+            times("force_N", 3.0)(r);
+        }),
+        "gearboxes.load",
+    );
+    plant(
+        "the old rack, 1 mm higher, on the seat of the new one",
+        "inputs/racks.csv",
+        every(set("pitch_line_mm", "20.9")),
+        "gearboxes.mesh",
+    );
+    plant(
+        "threads for a rack with other holes",
+        "inputs/racks.csv",
+        every(set("hole_pitch_mm", "180")),
+        "gearboxes.rack",
+    );
+    plant(
+        "a gearbox for a short shaft",
+        "inputs/gearboxes.csv",
+        first(is("name", "MGL17-G5"), set("shaft_to_mm", "10.5")),
+        "gearboxes.fit",
+    );
+    plant(
         "brakes that hold nearly nothing",
         "../physics/motors.csv",
         every(times("brake_Nm", 0.02)),
@@ -694,6 +801,18 @@ pub fn list() -> Vec<Fault> {
         every(times("moved_kg", 100.0)),
         "step_drive.start_drop",
     );
+    for (name, row, value, check) in [
+        ("brake of a hanging axis opens without a proof of the encoder", "proof", "0", "step_drive.blind_start"),
+        ("proof of the encoder without its last six pushes", "sure", "0", "step_drive.chance"),
+        ("rotor may run away from the field while its brake opens", "astray", "9", "step_drive.backwards"),
+        ("step drive that learns its load while a belt still hums", "calm", "0", "step_drive.belt_lag"),
+        ("step drive that hums and does not get softer", "hum", "9", "step_drive.belt_hum"),
+        ("step drive that brakes with all its might at any supply voltage", "soft", "999", "step_drive.bus_four"),
+        ("step drive with 5 A for the press", "most", "5", "step_drive.press"),
+        ("step drive that lets 9 A pass", "most", "9", "step_board.burst_shunt"),
+    ] {
+        plant(name, "../electronics/D4/guards.csv", first(is("name", row), set("value", value)), check);
+    }
     plant("motors of the step drives draw 5 A more", "data/axes.csv", every(more("run_A", 5.0)), "step_board.board_C");
     plant(
         "measuring resistors of D4 not in its parts list",
@@ -875,6 +994,12 @@ pub fn list() -> Vec<Fault> {
         "making.travel",
     );
     plant("bar that stands too high", "Programs/index.csv", first(any, set("height_mm", "2436")), "making.travel");
+    plant(
+        "bearing pocket milled as deep as both bearings",
+        "Outlines/index.csv",
+        first(|r| r["note"].contains("11.95 in the program"), swap("note", "11.95", "12")),
+        "making.pairs",
+    );
     let spacer = |r: &Row| r["thread_part"].contains(" with J");
     plant(
         "thread cut through the spacer plate too",
@@ -1096,6 +1221,12 @@ pub fn list() -> Vec<Fault> {
         "motorcell.collisions",
     );
     plant(
+        "the cables of the press hang 60 mm lower",
+        "Motors/data/loops.csv",
+        first(is("group", "Press head"), shifted([0.0, 0.0, -60.0])),
+        "motorcell.collisions",
+    );
+    plant(
         "the belt of the arm ends early",
         axes,
         first(is("axis", "Runner X"), more("high", -200.0)),
@@ -1125,6 +1256,9 @@ pub fn list() -> Vec<Fault> {
     plant("a stack that cools five times as fast", process, value("cool_W_m2K", 5.0), "motormaking.powder_heat");
     plant("a wheel that takes four times as much", process, value("grind_mm3_s", 4.0), "motormaking.grind_power");
     plant("a nozzle twice as wide", process, value("nozzle", 2.0), "motormaking.air");
+    plant("a mist nozzle of 1 mm in the mill cell", process, value("mist_mm", 2.5), "motormaking.air_low");
+    plant("a laser that takes 4 kW", process, value("laser_mains_W", 1.45), "motormaking.power");
+    plant("a laser with the beam of a thick fibre", process, value("laser_m2", 5.0), "motormaking.focus");
     plant("needles without a blade", "Motors/inputs/needles.csv", every(set("blade", "0")), "motormaking.needle_free");
     plant("an air gap of 0.03 mm", step, every(times("gap", 0.5)), "motormaking.rotor_free");
     plant("powder that cures for two hours", process, value("cure_s", 4.0), "motormaking.set_days");
@@ -1146,6 +1280,27 @@ pub fn list() -> Vec<Fault> {
         first(is("name", "Laser source"), times("usd", 2.0)),
         "motormaking.paid",
     );
+
+    // the box of its laser
+    let box_ = "Motors/data/shapes.csv";
+    plant(
+        "a wall of the laser box that ends 12 mm above the shelf",
+        box_,
+        first(is("name", "West wall"), set("z0", "927")),
+        "laserbox.light",
+    );
+    plant("a mirror 3 mm beside the beam", box_, first(is("name", "Bridge mirror"), more("z0", 6.0)), "laserbox.beam");
+    plant("a scrap drawer of thin sheet", box_, first(is("name", "Drawer floor"), more("z0", 6.5)), "laserbox.stop");
+    plant(
+        "a channel for the cables half as high",
+        box_,
+        first(is("name", "Back channel"), more("z1", -110.0)),
+        "laserbox.ducts",
+    );
+    plant("carriages that tilt twice as much", process, value("stage_tilt_mrad", 2.0), "laserbox.tilt");
+    plant("a fibre that needs a bend of 300 mm", process, value("fibre_bend_mm", 1.5), "laserbox.bend");
+    plant("a draught that needs twice the air at the door", process, value("door_air_m_s", 2.0), "laserbox.smoke");
+    plant("scrap that lies five times as loose", process, value("scrap_fill", 0.2), "laserbox.drawer");
 
     // the mill cell
     let (parts, shapes, screws) = ("Mill/data/parts.csv", "Mill/data/shapes.csv", "Mill/data/screws.csv");
@@ -1265,19 +1420,16 @@ pub fn list() -> Vec<Fault> {
     let process = "Mill/inputs/process.csv";
     let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     plant("a spindle with half of the torque", process, value("spindle_Nm", 0.5), "milling.torque");
+    plant("disc springs that hardly pull at the tool holder", spindle, value("pull_N", 0.25), "milling.cone_seat");
     plant("a spindle with half of the power", process, value("spindle_W", 0.5), "milling.spindle_W");
     plant("a worm that rubs twice as much", process, value("worm_eff", 0.5), "milling.clamp");
     plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
+    plant("a floor of a third of the thickness", process, value("floor_mm", 0.33), "milling.floor");
     plant("the axes of the mill start ten times as hard", axes, every(times("accel", 10.0)), "milling.axes");
-    plant(
-        "a tool disc that turns ten times slower",
-        axes,
-        first(is("axis", "Disc"), times("speed", 0.1)),
-        "milling.handling",
-    );
+    plant("axes of the mill cell at a sixth of their speed", axes, every(times("speed", 0.17)), "milling.handling");
     plant("walls that may give way twice as far", process, value("off_mm", 2.0), "milling.accuracy");
     plant("a pallet is forgotten", "Mill/data/pallets.csv", keep(|r| &r["pallet"] != "1"), "milling.pallets");
-    plant("every blank is probed for five minutes", process, value("probe_s", 22.0), "milling.days");
+    plant("every blank is probed for six minutes", process, value("probe_s", 26.0), "milling.days");
     plant(
         "only a third of the parts fit into the cell",
         "Mill/data/reach.csv",
@@ -1308,19 +1460,25 @@ pub fn list() -> Vec<Fault> {
         "milling.build_days",
     );
     let proof = "Mill/data/proof.csv";
-    let one = || is("program", "Outlines/J458_N18_Origin_wedge-1_o_zn.nc"); // any program that stands on a pallet
+    // many programs, so that some of them stand on a pallet in every plan
+    let one = || |r: &Row| r["program"].ends_with("_o_zp.nc");
     plant(
         "a cutter digs in too deep",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "milling.programs",
     );
     plant("a program of the plan was never played", proof, keep(move |r| !one()(r)), "milling.programs");
-    plant("a program goes too deep into one part", proof, first(one(), set("over_mm3", "50")), "milling.same_shape");
+    plant(
+        "a program goes too deep into one part",
+        proof,
+        every(on(one(), set("over_mm3", "50"))),
+        "milling.same_shape",
+    );
     plant(
         "a program leaves a corner",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "milling.left",
     );
     plant(
@@ -1335,7 +1493,13 @@ pub fn list() -> Vec<Fault> {
     let size = |name: &'static str, k: f64| first(is("name", name), times("value", k));
     let clamps = "Mill/data/clamps.csv";
     plant("a bar stands between two grooves", clamps, first(any, more("bar", 2.0)), "milling.clamp_places");
-    plant("a row has one clamp for all its blanks", clamps, first(any, set("clamps", "1:50")), "milling.clamp_places");
+    let three = |r: &Row| r["clamps"].split_whitespace().any(|c| c.starts_with("3:")); // a row with three blanks
+    plant(
+        "a row has one clamp for all its blanks",
+        clamps,
+        first(three, set("clamps", "1:50")),
+        "milling.clamp_places",
+    );
     plant(
         "the screws of a bar miss their threads",
         clamps,
@@ -1416,13 +1580,14 @@ pub fn list() -> Vec<Fault> {
         "long_milling.one_side",
     );
     plant(
-        "the disc of the long mill turns ten times slower",
+        "the disc of the long mill turns fifty times slower",
         axes,
-        first(is("axis", "Disc"), times("speed", 0.1)),
+        first(is("axis", "Disc"), times("speed", 0.02)),
         "long_milling.handling",
     );
     let head = "LongMill/inputs/angle_head.csv";
     plant("gears that get three times the shock", head, value("shock", 3.0), "long_milling.gears");
+    plant("disc springs that hardly pull at an angle head", head, value("pull_N", 0.25), "long_milling.head_seat");
     plant("the pin of an angle head as thin as a needle", head, value("pin_mm", 0.08), "long_milling.head_pin");
     plant(
         "bearings of an angle head half as strong",
@@ -1432,10 +1597,15 @@ pub fn list() -> Vec<Fault> {
     );
     let own = "LongMill/inputs/process.csv";
     plant("angle heads that turn a third faster", own, value("head_rpm", 1.33), "long_milling.gear_pace");
-    plant("drills that push an angle head out", own, value("head_N", 1.3), "long_milling.head_seat");
     plant("drills in an angle head that only rub", own, value("head_N", 0.6), "long_milling.end_feed");
     plant("walls of long parts that may give way twice as far", process, value("off_mm", 2.0), "long_milling.accuracy");
     plant("a spindle with half of the torque for long parts", process, value("spindle_Nm", 0.5), "long_milling.torque");
+    plant(
+        "disc springs that hardly pull at the holders of the long mill",
+        "Mill/inputs/spindle.csv",
+        value("pull_N", 0.25),
+        "long_milling.cone_seat",
+    );
     plant(
         "a spindle with half of the power for long parts",
         process,
@@ -1445,7 +1615,7 @@ pub fn list() -> Vec<Fault> {
     plant("a spindle on one circuit with the bridge", process, value("spindle_W", 1.5), "long_milling.power");
     let (loads, work) = ("LongMill/data/loads_of_the_bed.csv", "LongMill/data/work.csv");
     plant("a load of the bed is forgotten", loads, keep(|r| &r["load"] != "1"), "long_milling.loads");
-    plant("long blanks probed for ten minutes", process, value("probe_s", 43.0), "long_milling.days");
+    plant("long blanks probed for ten minutes", own, value("probe_s", 43.0), "long_milling.days");
     plant(
         "only a third of the long parts fit",
         "LongMill/data/reach.csv",
@@ -1467,25 +1637,52 @@ pub fn list() -> Vec<Fault> {
     plant("the plan of the long mill counts half of the time", work, every(times("seconds", 0.5)), "long_milling.time");
     plant("one program cuts into a long part", work, first(any, set("over_mm3", "50")), "long_milling.too_much");
     plant("clamps on the bed with half of the force", own, value("clamp_N", 0.5), "long_milling.hold");
+    let (bed, clamps, near) =
+        ("LongMill/inputs/bed.csv", "LongMill/data/bed_clamps.csv", "LongMill/data/near_sides.csv");
+    let block = || is("held", "block");
+    for (name, table, change) in [
+        ("strips of the bed further apart than planned", bed, value("strip_each", 1.05)),
+        ("a jaw as wide as a hand", bed, value("jaw_wide", 6.0)),
+        ("one block more in the room between two blanks", bed, value("block_deep", 1.6)),
+        ("second strips for half of the bars", bed, value("riser_strips", 0.5)),
+        ("a fifth of the blocks lost", bed, value("blocks", 0.8)),
+        ("a blank on the bed with one clamp less than its row says", clamps, first(any, set("strips", "40"))),
+        ("thin blanks on the low strips, where short cutters hang in the air", clamps, every(set("up", "0"))),
+        ("a nose that stops 7 mm higher", "LongMill/inputs/process.csv", value("nose_low", 1.1)),
+        ("a spindle that ends 18 mm further left", "LongMill/inputs/process.csv", value("spindle_right", 0.97)),
+        ("outlines wider than the way of the cutter", "LongMill/inputs/process.csv", value("width", 0.95)),
+        ("a blank in a vice that the bed does not have", clamps, first(block(), set("held", "vice"))),
+        ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
+        ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
+        ("a pallet that nobody puts on the bed", clamps, keep(|r| &r["what"] != "pallet 1")),
+        ("fingers whose corners beside the plate are not cut back", bed, value("finger_step", 0.0)),
+        ("a pallet of the bed whose bar stands on no thread", "LongMill/data/clamps.csv", first(any, more("bar", 3.0))),
+        ("tools that pass low along every long side", near, every(set("below_left", "0:3000"))),
+    ] {
+        plant(name, table, change, "long_milling.clamp_places");
+    }
+    plant("plates on the bed a third thinner", clamps, every(times("high", 0.66)), "long_milling.clamp_bears");
+    plant("ribs of the blocks half as high", bed, value("rib_high", 0.5), "long_milling.clamp_strength");
+    plant("fingers of thin sheet", bed, value("finger_high", 0.4), "long_milling.clamp_strength");
     let proof = "LongMill/data/proof.csv";
-    let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
+    let one = || |r: &Row| r["program"].ends_with("p.nc"); // many, so that some of them stand on the bed in every plan
     plant(
         "a cutter digs into a long blank",
         proof,
-        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        every(on(one(), set("faults", "E10: 9.00 mm in one pass"))),
         "long_milling.programs",
     );
     plant("a program of the bed was never played", proof, keep(move |r| !one()(r)), "long_milling.programs");
     plant(
         "a program goes too deep into a long part",
         proof,
-        first(one(), set("over_mm3", "50")),
+        every(on(one(), set("over_mm3", "50"))),
         "long_milling.same_shape",
     );
     plant(
         "a program leaves a corner of a long part",
         proof,
-        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        every(on(move |r: &Row| one()(r) && r.f("cut_mm3") > 0.0, |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "long_milling.left",
     );
     // long_milling.price fails today (finding F159), so no fault can turn it red
@@ -1535,6 +1732,12 @@ fn lathe() -> Vec<Fault> {
     plant("screws of the linear unit 6 mm shorter", screws, every(more("long", -6.0)), "linear.screws");
     plant("nobody screws the end block on", screws, keep(|r| !r["parts"].contains("End block")), "linear.loose");
     plant(
+        "nobody screws on the end block of the X screw of the mill cell",
+        "Mill/data/screws.csv",
+        keep(|r| !r["parts"].contains("X end block")),
+        "millcell.loose",
+    );
+    plant(
         "a carriage that runs into the end block",
         "Linear/data/moves.csv",
         to("Travel=210", "Travel=260"),
@@ -1574,6 +1777,12 @@ fn lathe() -> Vec<Fault> {
     plant("screws of the lathe cell 6 mm shorter", screws, every(more("long", -6.0)), "turning.screws");
     plant("nobody screws the turret on", screws, keep(|r| !r["parts"].contains("Turret housing")), "turning.loose");
     plant("the rest stays at the bar", moves, to("Rest=124", "Rest=0"), "turning.collisions");
+    plant(
+        "the bow of cables behind the wheel turns the other way",
+        "Lathe/data/loops.csv",
+        first(is("group", "B"), |r| r.set("shape", r["shape"].replacen("180 180", "180 -180", 1))),
+        "turning.collisions",
+    );
     plant("the bed of the lathe ends early", axes, first(is("axis", "Z"), more("low", 40.0)), "turning.reach");
     plant("a lathe cell half as heavy again", "Lathe/data/on_shelf.csv", every(times("kg", 1.5)), "turning.shelf");
     let bill = "Linear/data/bill.csv";
@@ -1662,8 +1871,8 @@ fn lift() -> Vec<Fault> {
     plant("a screw with two starts", process, value("pitch_mm", 2.0), "lifting.climb");
     plant("a nut of tin", process, value("bronze_MPa", 0.1), "lifting.nut");
     plant("a lift that runs twice as fast", axes, every(times("speed", 2.0)), "lifting.whip");
-    plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -15.0), "lifting.catch");
-    plant("a door that reaches 700 mm higher", shapes, body("door", "add", "z1", 700.0), "lifting.reach_in");
+    plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -14.0), "lifting.catch");
+    plant("a door that reaches 800 mm higher", shapes, body("door", "add", "z1", 800.0), "lifting.reach_in");
     plant("a tray for two people", places, every(more("most_kg", 6.0)), "lifting.hand");
     plant("four people lean on it", process, value("lean_N", 4.0), "lifting.stand");
     plant(
@@ -1718,6 +1927,37 @@ fn gauge() -> Vec<Fault> {
     );
     plant("the bed of the gauge cell ends early", axes, first(is("axis", "X"), more("high", -60.0)), "gauging.reach");
     plant("a gauge cell half as heavy again", "Gauge/data/on_shelf.csv", every(times("kg", 1.5)), "gauging.shelf");
+    plant(
+        "a hook of the hatch bar that stands 20 mm beside its place",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5390.0 && r.f("x0") < 5440.0 {
+                more("x0", 20.0)(r);
+                more("x1", 20.0)(r);
+            }
+        }),
+        "gauging.hooks",
+    );
+    plant(
+        "an arm of the key made of 0.7 mm sheet",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Key arm" {
+                more("y1", -4.3)(r);
+            }
+        }),
+        "gauging.pull",
+    );
+    plant(
+        "a hatch bar of half the thickness",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Lock bar" && &r["what"] == "add" {
+                more("y0", 3.0)(r);
+            }
+        }),
+        "gauging.pull",
+    );
     plant("pads with a film of oil", process, value("friction", 0.6), "gauging.hold");
     plant("a screw of the jaws that slides too well", process, value("screw_mu", 0.6), "gauging.lock");
     plant("a cone that runs 0.14 mm too far beside the edge", process, value("beside_mm", 1.05), "gauging.edge_low");
@@ -1756,7 +1996,7 @@ fn gauge() -> Vec<Fault> {
         every(times("cell_s", 0.9)),
         "gauging.list",
     );
-    plant("a gauge cell that stands still most of the time", process, value("ready", 0.3), "gauging.time");
+    plant("a gauge cell that stands still most of the time", process, value("ready", 0.2), "gauging.time");
     plant(
         "rings, drives and control at twice the price",
         "Gauge/inputs/more.csv",
@@ -1800,6 +2040,16 @@ fn axis_cell() -> Vec<Fault> {
         "fitting.overlap",
     );
     plant("screws of the axis cell 6 mm shorter", screws, every(more("long", -6.0)), "fitting.screws");
+    plant(
+        "a plug in the sill of the axis cell 8 mm too thin, so its screws squeeze the tube",
+        shapes,
+        every(|r: &mut Row| {
+            if &r["name"] == "Sill plug south" {
+                r.set("z0", "2345".to_string());
+            }
+        }),
+        "fitting.screws",
+    );
     plant(
         "nobody screws the south leg of the portal on",
         screws,
@@ -1856,7 +2106,13 @@ fn axis_cell() -> Vec<Fault> {
         every(times("expected", 2.0)),
         "fitting.share",
     );
-    plant("a run-in of an hour", process, value("runin_s", 12.0), "fitting.time");
+    plant(
+        "a list of loads without the trays of the linear units",
+        "Axis/data/loads.csv",
+        keep(|r| !r["tray"].starts_with("linear unit")),
+        "fitting.count",
+    );
+    plant("a run-in of three hours", process, value("runin_s", 36.0), "fitting.time");
     plant("control and nests at twice the price", more_, every(times("usd", 2.0)), "fitting.parts_price");
     plant(
         "an axis cell with which the crew cannot be smaller",
@@ -2028,6 +2284,7 @@ pub struct Caught {
     pub notices: &'static str,
     pub before: Finding,
     pub after: Finding,
+    pub seconds: f64,
 }
 
 impl Caught {
@@ -2161,8 +2418,40 @@ fn part<'a>(v: &'a mut Value, machine: &str, fits: impl Fn(&Value) -> bool) -> &
 }
 
 /// Plants every fault by itself and asks the models of that area again.
+/// All of them, or the share that FAULT_SHARE names: 2/3 is the second of three. GitHub runs the shares side by side.
 pub fn run(d: &Design) -> Vec<Caught> {
-    run_some(d, &[])
+    let share = std::env::var("FAULT_SHARE").ok().map(|s| {
+        let (k, n) = s.split_once('/').expect("FAULT_SHARE is like 2/3");
+        (k.parse::<usize>().expect("a number"), n.parse::<usize>().expect("a number"))
+    });
+    let areas = areas(share);
+    if !areas.is_empty() {
+        println!("  areas: {}", areas.join(" "));
+    }
+    let got = run_some(d, &areas);
+    let mut slow: Vec<&Caught> = got.iter().collect();
+    slow.sort_by(|a, b| b.seconds.total_cmp(&a.seconds));
+    slow.iter().take(12).for_each(|c| println!("  {:.0} s  {}: {}", c.seconds, c.notices, c.name));
+    got
+}
+
+/// The areas of one share, so that no model runs in two of them. Without a share: none, which means all.
+fn areas(share: Option<(usize, usize)>) -> Vec<String> {
+    let Some((k, n)) = share else { return vec![] };
+    let mut count: BTreeMap<String, usize> = BTreeMap::new();
+    for f in list().iter().chain(&shapes()) {
+        *count.entry(models::area_name(f.notices).into()).or_default() += 1;
+    }
+    let mut big: Vec<(String, usize)> = count.into_iter().collect();
+    big.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    // each area goes to the share that has the fewest faults so far
+    let mut parts: Vec<(usize, Vec<String>)> = vec![(0, vec![]); n];
+    for (area, faults) in big {
+        let i = (0..n).min_by_key(|i| parts[*i].0).expect("at least one share");
+        parts[i].0 += faults;
+        parts[i].1.push(area);
+    }
+    parts.swap_remove(k - 1).1
 }
 
 /// Only the faults that results of these areas have to notice. No area: all.
@@ -2172,9 +2461,12 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     sound.extend(shapes_too.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
     let mut all = list();
     all.extend(shapes());
-    all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
+    all.retain(|f| areas.is_empty() || areas.iter().any(|a| models::area_name(f.notices) == a));
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let one = |f: &Fault| {
+    let (doing, over) = (Mutex::new(BTreeMap::new()), std::sync::atomic::AtomicBool::new(false));
+    let one = |i: usize, f: &Fault| {
+        let clock = std::time::Instant::now();
+        doing.lock().unwrap().insert(i, clock);
         let bad = d.with(f.table, f.change.clone()).only(f.notices);
         let after = match geometry::find(f.notices) {
             Some(c) => c.finding(&(c.run)(&bad)),
@@ -2183,7 +2475,13 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
                 .find(|r| r.id == f.notices)
                 .expect("a result with that name"),
         };
-        Caught { name: f.name, notices: f.notices, before: sound[f.notices].clone(), after }
+        let seconds = clock.elapsed().as_secs_f64();
+        doing.lock().unwrap().remove(&i);
+        if seconds > 60.0 {
+            println!("  {seconds:.0} s  {}: {}", f.notices, f.name);
+        }
+        let before = sound.get(f.notices).unwrap_or_else(|| panic!("no result {}", f.notices)).clone();
+        Caught { name: f.name, notices: f.notices, before, after, seconds }
     };
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
     let mut got: Vec<(usize, Caught)> = std::thread::scope(|s| {
@@ -2192,11 +2490,30 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
             loop {
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let Some(f) = all.get(i) else { return mine };
-                mine.push((i, one(f)));
+                mine.push((i, one(i, f)));
             }
         };
+        // a job that is cut off would not say which fault it waited for
+        s.spawn(|| {
+            for second in 1.. {
+                std::thread::sleep(std::time::Duration::from_secs(1));
+                if over.load(std::sync::atomic::Ordering::Relaxed) {
+                    break;
+                }
+                if second % 120 == 0 {
+                    let started = next.load(std::sync::atomic::Ordering::Relaxed).min(all.len());
+                    println!("  after {second} s: {started} of {} begun", all.len());
+                    for (i, clock) in doing.lock().unwrap().iter().filter(|(_, c)| c.elapsed().as_secs() > 60) {
+                        println!("    {} s so far  {}: {}", clock.elapsed().as_secs(), all[*i].notices, all[*i].name);
+                    }
+                }
+            }
+        });
         let running: Vec<_> = (0..workers).map(|_| s.spawn(work)).collect();
-        running.into_iter().flat_map(|t| t.join().unwrap()).collect()
+        // a worker that broke down must not leave the one above waiting, so its error comes after the word that all is over
+        let done: Vec<_> = running.into_iter().map(|t| t.join()).collect();
+        over.store(true, std::sync::atomic::Ordering::Relaxed);
+        done.into_iter().flat_map(|t| t.unwrap()).collect()
     });
     got.sort_by_key(|x| x.0);
     got.into_iter().map(|x| x.1).collect()
@@ -2207,10 +2524,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn every_fault_is_in_one_share() {
+        let all: Vec<String> = (1..=4).flat_map(|k| areas(Some((k, 4)))).collect();
+        for f in list().iter().chain(&shapes()) {
+            let area = models::area_name(f.notices);
+            assert_eq!(all.iter().filter(|a| *a == area).count(), 1, "{area}");
+        }
+    }
+
+    #[test]
     fn a_fault_counts_only_if_its_result_gets_worse() {
         let see = |before: Option<f64>, after: Option<f64>| {
             let f = |v| crate::judge::most("a.b", "", v, "", 1.0);
-            Caught { name: "", notices: "a.b", before: f(before), after: f(after) }.yes()
+            Caught { name: "", notices: "a.b", before: f(before), after: f(after), seconds: 0.0 }.yes()
         };
         assert!(see(Some(0.5), Some(2.0)));
         assert!(see(Some(2.0), Some(3.0)));

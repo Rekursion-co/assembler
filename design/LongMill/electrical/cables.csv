@@ -1,0 +1,86 @@
+cable,from,to,cores,mm2,length_m,screen,use
+W G3,FB83,G3,3,1.5,5.9,,mains of G3
+W G4,FB84,G4,3,2.5,5.9,,mains of G4
+W G5,FB85,G5,3,1.5,5.9,,mains of G5
+WM X motor,U1,X motor,4,0.75,1.8,"yes, on earth at the drive","motor cable of X motor, screened"
+WE X motor,U1,X motor encoder,6,0.14,1.8,"yes, on earth at the drive",encoder of X motor
+W G2 out,G2,F2,2,2.5,5.9,,24 V of G2
+W X home,Xbrakes,X home,2,0.34,1.8,,X home
+WM Z motor,U1,Z motor,6,0.75,2.7,"yes, on earth at the drive","motor cable of Z motor, screened"
+WE Z motor,U1,Z motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Z motor
+W Z home,Xbrakes,Z home,2,0.34,2.7,,Z home
+WM Disc motor,U1,Disc motor,4,0.75,2.3,"yes, on earth at the drive","motor cable of Disc motor, screened"
+WE Disc motor,U1,Disc motor encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Disc motor
+W Disc home,Xbrakes,Disc home,3,0.34,2.3,,Disc home
+W G1 out,G1,F1,2,2.5,5.9,,24 V of G1
+WM Y motor left,U2,Y motor left,4,0.5,3.2,"yes, on earth at the drive","motor cable of Y motor left, screened"
+WE Y motor left,U2,Y motor left encoder,6,0.14,3.2,"yes, on earth at the drive",encoder of Y motor left
+W Y home 1,U2,Y home 1,2,0.34,3.2,,Y home 1
+WM Y motor right,U2,Y motor right,4,0.5,4.3,"yes, on earth at the drive","motor cable of Y motor right, screened"
+WE Y motor right,U2,Y motor right encoder,6,0.14,4.3,"yes, on earth at the drive",encoder of Y motor right
+W Y home 2,U2,Y home 2,2,0.34,4.3,,Y home 2
+WM Spindle motor,U3,Spindle motor,3,6,2.6,"yes, on earth at the drive","motor cable of Spindle motor, screened"
+WE Spindle sensor,U3,Spindle sensor,6,0.14,2.6,"yes, on earth at the drive",angle of Spindle motor
+WM Suction motor,U4,Suction motor,3,1.5,1.3,"yes, on earth at the drive","motor cable of Suction motor, screened"
+W USB CAN,axis cabinet PC5,M1,1,cable,0.6,,CAN adapter
+W bus,axis cabinet A20,M2,2,0.25,13.6,"yes, on earth at the drive","RS485 line 8, address 2"
+W CAN,M1,U3,3,0.25,13.6,"yes, on earth at the drive",speed
+W Tool setter,Xsensors,Tool setter,2,0.34,3.4,,touched
+WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,1.2,"yes, on earth at the drive",motor cable of Radiator fan
+WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,1.2,"yes, on earth at the drive",angle of Radiator fan
+WM Water pump,Water pump drive,Water pump,3,0.75,1.1,"yes, on earth at the drive",motor cable of Water pump
+WE Water pump,Water pump drive,Water pump,5,0.14,1.1,"yes, on earth at the drive",angle of Water pump
+W Air valves drawbar,Xvalves,Air valves drawbar,2,0.5,1.5,,let the tool go
+W Air valves cone air,Xvalves,Air valves cone air,2,0.5,1.5,,open
+W Air valves seal air,Xvalves,Air valves seal air,2,0.5,1.5,,open
+W Blow air switch,Xsensors,Blow air switch,2,0.34,1.5,,1 while cone air or seal air is there
+W Oil mist unit,Xvalves,Oil mist unit,2,0.5,1.3,,open
+W Filter thermometer,Xsensors,Filter thermometer,2,0.34,1.5,,C
+W Stack light,Xoutputs,Stack light,4,0.5,2.7,,"red, stopped by a fault"
+W state,Xsensors,K85,4,0.5,5.9,,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+W Air pressure,Xsensors,Air pressure,2,0.34,1.5,,1 above 6 bar on the side of the mill
+W Suction switch,Xsensors,Suction switch,2,0.34,1.4,,1 while air flows through the filter
+W Filter thermostat,Xsensors,Filter thermostat,2,0.34,1.4,,1 while the filter is cooler than 70 C
+W Bin code 1,Xsensors,Bin code 1,2,0.34,1.2,,1 when the bin for aluminium stands in
+W Bin code 2,Xsensors,Bin code 2,2,0.34,1.3,,1 when the bin for steel stands in
+W Tool released,Xsensors,Tool released,3,0.34,2.8,,1 while the drawbar is pushed down
+W Tool held,Xsensors,Tool held,3,0.34,2.8,,1 while the drawbar stands high and holds a tool
+W Spindle water,Xsensors,Spindle water,2,0.34,1.1,,1 while water flows
+W Probe,Xsensors,Probe,3,0.34,4.8,,1 while the probe is touched
+W Work light,Xoutputs,Work light,2,0.5,4.2,,light
+W Tray 1 code 1,Xsensors,Tray 1 code 1,2,0.34,2.9,,1 when the tray for aluminium lies in place 1
+W Tray 1 code 2,Xsensors,Tray 1 code 2,2,0.34,2.9,,1 when the tray for steel lies in place 1
+W Tray 2 code 1,Xsensors,Tray 2 code 1,2,0.34,1.9,,1 when the tray for aluminium lies in place 2
+W Tray 2 code 2,Xsensors,Tray 2 code 2,2,0.34,1.9,,1 when the tray for steel lies in place 2
+W Tray 3 code 1,Xsensors,Tray 3 code 1,2,0.34,1.8,,1 when the tray for aluminium lies in place 3
+W Tray 3 code 2,Xsensors,Tray 3 code 2,2,0.34,1.8,,1 when the tray for steel lies in place 3
+W Tray 4 code 1,Xsensors,Tray 4 code 1,2,0.34,2.4,,1 when the tray for aluminium lies in place 4
+W Tray 4 code 2,Xsensors,Tray 4 code 2,2,0.34,2.4,,1 when the tray for steel lies in place 4
+W Air vent,Xvalves,Air vent,2,0.5,1.6,,"open while both contactors are in, vents in a stop"
+WB Door 1 lock,XA,Door 1 lock,5,0.5,3.0,,"Door 1 lock, channel 1"
+WB Door 2 lock,XA,Door 2 lock,5,0.5,6.8,,"Door 2 lock, channel 1"
+WB Hatch lock,XA,Hatch lock,5,0.5,6.4,,"Hatch lock, channel 1"
+WR 2,XA,Seen button,2,0.5,6.3,,nobody reaches in at the hatch
+WO Open button,XA,Open button,2,0.5,4.3,,open button not pressed
+WO Open button 2,XA,Open button 2,2,0.5,4.4,,open button not pressed
+WO Open button 3,XA,Open button 3,2,0.5,6.4,,open button not pressed
+WY Open button,XA,Open button,2,0.5,4.3,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Door 1 lock,XA,Door 1 lock,1,0.5,3.0,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","solenoid of Door 1 lock, alone in a cable with earthed screen"
+WY Open button 2,XA,Open button 2,2,0.5,4.4,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Door 2 lock,XA,Door 2 lock,1,0.5,6.8,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","solenoid of Door 2 lock, alone in a cable with earthed screen"
+WY Open button 3,XA,Open button 3,2,0.5,6.4,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Hatch lock,XA,Hatch lock,1,0.5,6.4,"yes, and it is on earth in the long mill cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch lock, alone in a cable with earthed screen"
+WR,XA,Reset button,2,0.5,4.2,,reset
+WPE cell frame,cell frame,PE,1,6,3.2,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,4.9,,earth
+WPE Cabinet foot,Cabinet foot,PE,1,6,1.1,,earth
+WPE Chip bin,Chip bin,PE,1,6,1.2,,earth
+WPE Door rail,Door rail,PE,1,6,2.7,,earth
+WPE Housing back,Housing back,PE,1,6,3.7,,earth
+WPE Housing front,Housing front,PE,1,6,4.0,,earth
+WPE Housing left,Housing left,PE,1,6,2.7,,earth
+WPE Housing roof,Housing roof,PE,1,6,4.2,,earth
+WPE Suction case,Suction case,PE,1,6,1.4,,earth
+WPE Suction outlet,Suction outlet,PE,1,6,1.5,,earth
+WPE cell,PE,PEC,1,10,5.9,,earth of the cell
+WN U1,axis cabinet PC5,U1,1,cable,13.6,"yes, on earth at the drive",EtherCAT from drive to drive

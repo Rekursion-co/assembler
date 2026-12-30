@@ -2,15 +2,19 @@ name,x,y,kg
 Beam filling,-19.0,1940.0,67.1472
 X rail,-17.0,1856.2,1.9918
 X rail 2,-17.0,1856.2,1.9918
-X cable chain,-20.0,1977.5,0.5
-X drive block,-510.0,1866.0,0.3409
-X motor,-566.5,1844.0,1.2
-X coupling,-516.0,1844.0,0.05
-X screw,-41.5,1844.0,1.4475
-X bearing,-497.0,1844.0,0.021
-X bearing 2,-487.0,1844.0,0.021
-X end block,429.0,1845.5,0.0742
+X chain strip,147.5,1981.0,2.2372
+X drive block,-509.5,1867.0,0.3727
+X motor plate,-536.0,1849.0,0.0933
+X motor,-568.5,1844.0,1.2
+X coupling,-520.5,1844.0,0.05
+X screw,-42.5,1844.0,1.4475
+X bearing,-499.5,1844.0,0.021
+X bearing 2,-491.5,1844.0,0.021
+X nut ring,-505.5,1844.0,0.006
+X bearing cover,-484.8,1845.2,0.0149
+X end block,429.0,1845.5,0.0605
 X end bearing,429.0,1844.0,0.02
+X end ring,433.5,1844.0,0.0005
 X block 3,-55.0,1847.7,0.3
 X block 4,55.0,1847.7,0.3
 X carriage top,0.0,1877.5,0.3286
@@ -24,65 +28,261 @@ Z block 2,-34.0,1793.8,0.18
 Z block 3,34.0,1793.8,0.18
 Z block 4,34.0,1793.8,0.18
 Z screw,0.0,1796.0,0.2
-Z bearing housing,0.0,1796.2,0.0535
+Z bearing housing,0.0,1796.2,0.0523
 Z bearing,0.0,1796.0,0.019
+Z bearing ring,0.0,1796.0,0.002
+Z sleeve,0.0,1796.0,0.0012
+Z sleeve 2,0.0,1796.0,0.0023
+Z nut ring,0.0,1796.0,0.004
 Z nut bracket,0.0,1795.5,0.037
 Z nut,0.0,1796.0,0.13
 Z motor,0.0,1870.0,0.55
 Z pulley,0.0,1796.0,0.02
 Z pulley 2,0.0,1870.0,0.02
 Z belt,0.0,1833.0,0.01
-Spindle,0.0,1712.0,3.083
+Spindle,0.0,1712.0,3.0625
 Spindle nut,0.0,1712.0,0.078
-Spindle shaft,0.0,1712.0,0.6581
+Spindle shaft,0.0,1712.0,0.6187
 Spindle bearing,0.0,1712.0,0.14
 Spindle bearing 2,0.0,1712.0,0.14
 Spindle bearing 3,0.0,1712.0,0.14
-Spindle spacer inner,0.0,1712.0,0.0378
-Spindle spacer outer,0.0,1712.0,0.0624
+Spindle spacer inner,0.0,1712.0,0.0245
+Spindle spacer outer,0.0,1712.0,0.0404
 Spindle spacer front,0.0,1712.0,0.0018
+Spindle spacer front inner,0.0,1712.0,0.0011
+Spindle shaft nut,0.0,1712.0,0.0399
 Water sleeve,0.0,1712.0,0.1631
 Spindle motor,0.0,1712.0,0.96
 Spindle magnets,0.0,1712.0,0.0754
 Spindle back plate,0.0,1712.0,0.6189
+Spindle tube,0.0,1712.0,0.1082
 Spindle rear bearing,0.0,1712.0,0.03
 Spindle rear bearing 2,0.0,1712.0,0.03
+Spindle spring ring,0.0,1712.0,0.0015
 Spindle sensor,0.0,1698.2,0.0006
 Disc springs,0.0,1712.0,0.13
 Drawbar,0.0,1712.0,0.0914
 Cylinder floor,0.0,1712.0,0.1298
 Cylinder wall,0.0,1712.0,0.1071
-Cylinder lid,0.0,1712.0,0.2199
+Cylinder lid,0.0,1712.0,0.2339
 Piston,0.0,1712.0,0.1314
 Piston 2,0.0,1712.0,0.1338
-Spindle connections,0.0,1668.7,0.0454
-Spindle clamp,0.0,1712.0,0.8607
-Spindle clamp 2,0.0,1712.0,0.8607
+Spindle connections,0.0,1668.7,0.0342
+Plug band,6.0,1712.0,0.03
+Spindle clamp,0.0,1706.0,0.8722
+Spindle clamp 2,0.0,1706.0,0.8722
 Chip nozzle,50.5,1712.0,0.1
+Head chain arm,-37.5,1945.5,0.1493
 Disc arm,-509.5,1806.0,1.0683
 Disc gearbox,-503.0,1642.0,0.25
 Disc motor,-503.0,1642.0,0.375
 Disc hub,-503.0,1642.0,0.2594
+Hub set screw,-513.0,1642.0,0.0012
+Hub set screw 2,-493.0,1642.0,0.0012
 Tool disc,-503.0,1642.0,1.5651
-Tool clip,-365.0,1642.0,0.02
-Tool clip 2,-375.5,1694.8,0.02
-Tool clip 3,-405.4,1739.6,0.02
-Tool clip 4,-450.2,1769.5,0.02
-Tool clip 5,-503.0,1780.0,0.02
-Tool clip 6,-555.8,1769.5,0.02
-Tool clip 7,-600.6,1739.6,0.02
-Tool clip 8,-630.5,1694.8,0.02
-Tool clip 9,-641.0,1642.0,0.02
-Tool clip 10,-630.5,1589.2,0.02
-Tool clip 11,-600.6,1544.4,0.02
-Tool clip 12,-555.8,1514.5,0.02
-Tool clip 13,-503.0,1504.0,0.02
-Tool clip 14,-450.2,1514.5,0.02
-Tool clip 15,-405.4,1544.4,0.02
-Tool clip 16,-375.5,1589.2,0.02
+Tool clip,-371.8,1642.0,0.02
+Clip screws,-389.2,1642.0,0.002
+Tool clip 2,-379.3,1693.7,0.02
+Clip screws 2,-397.9,1686.2,0.002
+Tool clip 3,-407.5,1737.5,0.02
+Clip screws 3,-421.9,1722.5,0.002
+Tool clip 4,-451.3,1765.7,0.02
+Clip screws 4,-458.8,1747.1,0.002
+Tool clip 5,-503.0,1773.2,0.02
+Clip screws 5,-503.0,1755.8,0.002
+Tool clip 6,-553.5,1765.8,0.02
+Clip screws 6,-549.6,1747.1,0.002
+Tool clip 7,-597.1,1737.7,0.02
+Clip screws 7,-589.1,1722.5,0.002
+Tool clip 8,-625.8,1693.7,0.02
+Clip screws 8,-615.5,1685.5,0.002
+Tool clip 9,-634.2,1642.0,0.02
+Clip screws 9,-624.7,1642.0,0.002
+Tool clip 10,-625.8,1591.5,0.02
+Clip screws 10,-615.5,1595.4,0.002
+Tool clip 11,-597.1,1547.9,0.02
+Clip screws 11,-589.1,1555.9,0.002
+Tool clip 12,-553.5,1519.2,0.02
+Clip screws 12,-549.6,1529.5,0.002
+Tool clip 13,-503.0,1510.8,0.02
+Clip screws 13,-503.0,1520.3,0.002
+Tool clip 14,-451.3,1519.2,0.02
+Clip screws 14,-459.5,1529.5,0.002
+Tool clip 15,-407.5,1547.9,0.02
+Clip screws 15,-422.5,1555.9,0.002
+Tool clip 16,-379.2,1591.5,0.02
+Clip screws 16,-397.9,1595.4,0.002
 Head stop,28.0,1757.5,0.2405
 House beam,-720.0,1720.0,11.9201
-House beam 2,580.0,1720.0,11.9201
+House beam 2,580.0,1720.0,18.3633
 House cross beam,-70.0,30.0,4.3916
-House cross beam 2,-70.0,3410.0,4.3916
-Housing roof,-70.0,1720.0,50.7408
+Cross plug,-692.5,30.0,0.1345
+Cross plug 2,552.5,30.0,0.1345
+House cross beam 2,-70.0,1150.0,4.3916
+Cross plug 3,-692.5,1150.0,0.1345
+Cross plug 4,552.5,1150.0,0.1345
+House cross beam 3,-70.0,2280.0,4.3916
+Cross plug 5,-692.5,2280.0,0.1345
+Cross plug 6,552.5,2280.0,0.1345
+House cross beam 4,-70.0,3410.0,4.3916
+Cross plug 7,-692.5,3410.0,0.1345
+Cross plug 8,552.5,3410.0,0.1345
+Hatch rail,-70.0,3410.0,4.3916
+Wall nut 5,-705.0,30.0,0.002
+Wall nut 6,-705.0,30.0,0.002
+Wall nut 11,-705.0,1140.0,0.002
+Wall nut 12,-705.0,1140.0,0.002
+Wall nut 13,-705.0,210.0,0.002
+Wall nut 14,-705.0,580.0,0.002
+Wall nut 15,-705.0,950.0,0.002
+Wall nut 23,-705.0,1160.0,0.002
+Wall nut 24,-705.0,1160.0,0.002
+Wall nut 29,-705.0,2270.0,0.002
+Wall nut 30,-705.0,2270.0,0.002
+Wall nut 31,-705.0,1350.0,0.002
+Wall nut 32,-705.0,1715.0,0.002
+Wall nut 33,-705.0,2080.0,0.002
+Wall nut 41,-705.0,2290.0,0.002
+Wall nut 42,-705.0,2290.0,0.002
+Wall nut 47,-705.0,3410.0,0.002
+Wall nut 48,-705.0,3410.0,0.002
+Wall nut 49,-705.0,2480.0,0.002
+Wall nut 50,-705.0,2855.0,0.002
+Wall nut 51,-705.0,3230.0,0.002
+Wall nut 59,-720.0,15.0,0.002
+Wall nut 64,580.0,15.0,0.002
+Wall nut 65,-500.0,15.0,0.002
+Wall nut 66,-70.0,15.0,0.002
+Wall nut 67,360.0,15.0,0.002
+Wall nut 75,-720.0,3425.0,0.002
+Wall nut 80,580.0,3425.0,0.002
+Wall nut 81,-500.0,3425.0,0.002
+Wall nut 82,-70.0,3425.0,0.002
+Wall nut 83,360.0,3425.0,0.002
+Wall nut 87,-500.0,3425.0,0.002
+Wall nut 88,0.0,3425.0,0.002
+Wall nut 89,400.0,3425.0,0.002
+Housing roof,-70.0,580.0,17.9717
+Wall nut 93,-720.0,160.0,0.002
+Wall nut 94,-720.0,440.0,0.002
+Wall nut 95,-720.0,720.0,0.002
+Wall nut 96,-720.0,1000.0,0.002
+Wall nut 97,580.0,160.0,0.002
+Wall nut 98,580.0,440.0,0.002
+Wall nut 99,580.0,720.0,0.002
+Wall nut 100,580.0,1000.0,0.002
+Wall nut 101,-500.0,20.0,0.002
+Wall nut 102,-70.0,20.0,0.002
+Wall nut 103,360.0,20.0,0.002
+Wall nut 104,-500.0,1140.0,0.002
+Wall nut 105,-70.0,1140.0,0.002
+Wall nut 106,360.0,1140.0,0.002
+Housing roof 2,-70.0,1715.0,17.8139
+Wall nut 107,-720.0,1300.0,0.002
+Wall nut 108,-720.0,1576.7,0.002
+Wall nut 109,-720.0,1853.3,0.002
+Wall nut 110,-720.0,2130.0,0.002
+Wall nut 111,580.0,1300.0,0.002
+Wall nut 112,580.0,1576.7,0.002
+Wall nut 113,580.0,1853.3,0.002
+Wall nut 114,580.0,2130.0,0.002
+Wall nut 115,-500.0,1160.0,0.002
+Wall nut 116,-70.0,1160.0,0.002
+Wall nut 117,360.0,1160.0,0.002
+Wall nut 118,-500.0,2270.0,0.002
+Wall nut 119,-70.0,2270.0,0.002
+Wall nut 120,360.0,2270.0,0.002
+Housing roof 3,-70.0,2855.0,18.1295
+Wall nut 121,-720.0,2430.0,0.002
+Wall nut 122,-720.0,2713.3,0.002
+Wall nut 123,-720.0,2996.7,0.002
+Wall nut 124,-720.0,3280.0,0.002
+Wall nut 125,580.0,2430.0,0.002
+Wall nut 126,580.0,2713.3,0.002
+Wall nut 127,580.0,2996.7,0.002
+Wall nut 128,580.0,3280.0,0.002
+Wall nut 129,-500.0,2290.0,0.002
+Wall nut 130,-70.0,2290.0,0.002
+Wall nut 131,360.0,2290.0,0.002
+Wall nut 132,-500.0,3420.0,0.002
+Wall nut 133,-70.0,3420.0,0.002
+Wall nut 134,360.0,3420.0,0.002
+Door guide,617.0,1720.0,1.3112
+Door guide 2,657.0,1720.0,1.3112
+Guide bracket,636.0,50.0,0.1017
+Guide bracket 2,636.0,880.0,0.1017
+Guide bracket 3,636.0,1720.0,0.1017
+Guide bracket 4,636.0,2560.0,0.1017
+Guide bracket 5,636.0,3390.0,0.1017
+Guide cover,636.2,865.0,0.4897
+Guide cover 2,636.2,2575.0,0.4897
+Wall nut 138,595.0,32.0,0.002
+Wall nut 139,595.0,32.0,0.002
+Wall nut 140,595.0,32.0,0.002
+Door 1 head rail,617.0,909.0,0.6462
+Rivets head rail,608.0,909.0,0.0135
+Door 1 pane,610.0,770.0,2.4
+Door 1 pane bar,617.0,770.0,1.4915
+Door 1 pane bar 2,617.0,770.0,1.4915
+Door 1 pane bar 3,617.0,307.5,0.471
+Door 1 pane bar 4,617.0,1232.5,0.471
+Door peg,617.0,178.0,0.0065
+Peg nut,617.0,178.0,0.002
+Door peg 2,617.0,1640.0,0.0065
+Peg nut 2,617.0,1640.0,0.002
+Door 1 key,634.5,56.4,0.03
+Key pin,630.0,73.0,0.0006
+Key pin 2,639.0,89.0,0.0006
+Door nut 12,622.0,1750.0,0.002
+Door nut 13,622.0,1750.0,0.002
+Wall nut 144,635.0,3408.0,0.002
+Wall nut 145,635.0,3408.0,0.002
+Wall nut 146,635.0,3408.0,0.002
+Door 2 head rail,657.0,2531.0,0.6462
+Rivets head rail 2,648.0,2531.0,0.0135
+Door 2 pane,650.0,2670.0,2.4
+Door 2 pane bar,657.0,2670.0,1.4915
+Door 2 pane bar 2,657.0,2670.0,1.4915
+Door 2 pane bar 3,657.0,3132.5,0.471
+Door 2 pane bar 4,657.0,2207.5,0.471
+Door peg 3,657.0,3262.0,0.0065
+Peg nut 3,657.0,3262.0,0.002
+Door peg 4,657.0,1800.0,0.0065
+Peg nut 4,657.0,1800.0,0.002
+Door 2 key,674.5,3383.6,0.03
+Key pin 3,670.0,3367.0,0.0006
+Key pin 4,679.0,3351.0,0.0006
+Door nut 25,662.0,1690.0,0.002
+Door nut 26,662.0,1690.0,0.002
+Hatch hinge,-220.0,3432.5,0.05
+Hatch hinge leaf,-220.0,3440.1,0.02
+Hinge nut,-265.0,3425.0,0.002
+Hinge nut 2,-175.0,3425.0,0.002
+Rivets hinge,-220.0,3440.5,0.0024
+Hatch hinge 2,220.0,3432.5,0.05
+Hatch hinge leaf 2,220.0,3440.1,0.02
+Hinge nut 3,175.0,3425.0,0.002
+Hinge nut 4,265.0,3425.0,0.002
+Rivets hinge 2,220.0,3440.5,0.0024
+Stop button,486.0,1606.0,0.15
+Button nut,467.0,1587.0,0.002
+Button nut 2,505.0,1625.0,0.002
+Reset button,486.0,1682.0,0.15
+Button nut 3,467.0,1663.0,0.002
+Button nut 4,505.0,1701.0,0.002
+Open button,486.0,1758.0,0.15
+Button nut 5,467.0,1739.0,0.002
+Button nut 6,505.0,1777.0,0.002
+Open button 2,486.0,1834.0,0.15
+Button nut 7,467.0,1815.0,0.002
+Button nut 8,505.0,1853.0,0.002
+Stop button 2,374.0,3458.0,0.15
+Button nut 9,355.0,3426.2,0.002
+Button nut 10,393.0,3426.2,0.002
+Seen button,450.0,3458.0,0.15
+Button nut 11,431.0,3426.2,0.002
+Button nut 12,469.0,3426.2,0.002
+Open button 3,526.0,3458.0,0.15
+Button nut 13,507.0,3426.2,0.002
+Button nut 14,545.0,3426.2,0.002
+Probe,150.0,25.5,0.05

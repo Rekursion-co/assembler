@@ -1,25 +1,25 @@
-a,b,why
-Tilt wheel,Tilt worm,the teeth mesh
-Turret wheel,Turret worm,the teeth mesh
-Turret disc,Turret lock,its pin locks the disc
-Turret disc,Turret pads,runs on them
-Work belt,Work pulley,runs on it
-Work belt,Motor pulley,runs on it
-Tail belt,Tail pulley,runs on it
-Tail belt,Tail idler,runs on it
-Tail belt,Belt clamp,clamped
-Rest screw,Rest nut,the nut runs in the thread
-Tail centre,bar,the centre sits in the end of the work
-Tail centre,beam,the centre sits in the end of the beam
-slim holder,bar,the bar is clamped in it
-slim holder,Collet nut,the holder is clamped in the collet
-bar,Collet nut,the bar is clamped in the collet
-beam,Collet nut,the beam is clamped in the collet
-beam,base plate,four clamps
-large wheel,bar,the wheel cuts
-Diamond,large wheel,the diamond cuts the wheel
-large wheel,Wheel shaft,on its cone
-small wheel,Wheel shaft,on its cone
-Rest fork,bar,the pads touch
-beam,small wheel,the diamond prism on the beam cuts the wheel
-Gauge,bar,its fingers touch
+a,b,deep,steps,why
+Tilt wheel,Tilt worm,0.3,,the teeth mesh
+Turret wheel,Turret worm,0.3,,the teeth mesh
+Turret disc,Turret lock,0.3,,its pin locks the disc
+Turret disc,Turret pads,0.3,,runs on them
+Work belt,Work pulley,0.3,,runs on it
+Work belt,Motor pulley,0.3,,runs on it
+Tail belt,Tail pulley,0.3,,runs on it
+Tail belt,Tail idler,0.3,,runs on it
+Tail belt,Belt clamp,0.3,,clamped
+Rest screw,Rest nut,0.3,,the nut runs in the thread
+Tail centre,bar,0.3,,the centre sits in the end of the work
+Tail centre,beam,0.3,,the centre sits in the end of the beam
+slim holder,bar,0.3,,the bar is clamped in it
+slim holder,Collet nut,0.3,,the holder is clamped in the collet
+bar,Collet nut,0.3,,the bar is clamped in the collet
+beam,Collet nut,0.3,,the beam is clamped in the collet
+beam,base plate,0.3,,four clamps
+large wheel,bar,1.1,thread|seat,"the wheel cuts: 1.0 deep at the seats, 0.8 in the thread"
+Diamond,large wheel,2.3,over the diamond,"the wheel touches the diamond in the middle of its end. It is drawn as a flat pin of 6 mm and has a point there, so only the rim of the pin stands in the wheel"
+large wheel,Wheel shaft,0.3,,on its cone
+small wheel,Wheel shaft,0.3,,on its cone
+Rest fork,bar,0.3,,the pads touch
+beam,small wheel,0.3,,the diamond prism on the beam cuts the wheel
+Gauge,bar,0.3,,its fingers touch

@@ -1,0 +1,9 @@
+cell,bearing,side,why
+Mill,Arm upper bearing,push,"two rings of POM on both sides of the worm wheel stand between table and bridge, 0.1 mm of play"
+Mill,Arm lower bearing,push,"the same two rings"
+Axis,Side shaft bearing,push,"the bevel wheels only push the shaft up, and the gear above, glued to it, carries its weight"
+LongMill,Door bearing,push,"pressed into its wheel, Ø22 P7 in plastic. The rail stands in the groove of the wheel, so a door that leans takes the same way back"
+LongMill,Door bearing 2,push,"pressed into its wheel, Ø22 P7 in plastic. The rail stands in the groove of the wheel, so a door that leans takes the same way back"
+LongMill,Door bearing 3,push,"pressed into its wheel, Ø22 P7 in plastic. The rail stands in the groove of the wheel, so a door that leans takes the same way back"
+LongMill,Door bearing 4,push,"pressed into its wheel, Ø22 P7 in plastic. The rail stands in the groove of the wheel, so a door that leans takes the same way back"
+Axis/bench,Bit lever bearing,push,"pressed into the roll, Ø16 P7 in plastic, against a step. It carries 26 N across and nothing along"

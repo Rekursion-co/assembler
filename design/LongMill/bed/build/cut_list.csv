@@ -1,0 +1,8 @@
+no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
+LO001,1,Strip left,20,EN AW-6082-T651,flat,20,54,359.8,"sawn to size, 0/+0.5",0.9527,20.98,used mill of the workshop,mill cell,"plate 25 mm, milled on both sides to 20, or plate of 20 with its skin left on below"
+LO002,2,Strip right,20,EN AW-6082-T651,flat,20,54,359.8,"sawn to size, 0/+0.5",0.9527,20.98,used mill of the workshop,mill cell,the same plate
+LO003,3,Block,75,C45+QT,flat,15,18,52,"sawn to size, 0/+0.5, finished size 13 x 18 x 52",0.06712,8.266,used mill of the workshop,mill cell,bar 20 x 16 or next to it
+LO004,4,Jaw + Jaw 2 + Jaw 3 + Jaw 4 + Jaw 5 + Jaw 6,150,C45 bright,plate,4,11.6,12,"sawn to size, 0/+0.5",0.004099,0.6556,used mill of the workshop,mill cell,"flat bar 12 x 4, 2.3 m with the saw cuts"
+LO005,6,Board,1,POM-C,sheet,5,54,93,cut to size,0.03541,0.03541,dealer cuts it to size,dealer cuts it to size,sheet 5 mm
+LO006,7,Finger,34,C45+QT,plate,10,38,54,"sawn to size, 0/+0.5",0.1289,5.477,used mill of the workshop,mill cell,flat bar 60 x 12
+LO007,9,Second strip,40,EN AW-6082-T651,flat,35,54,359.8,"sawn to size, 0/+0.5, finished size 31 x 54 x 359.8",1.482,73.44,used mill of the workshop,mill cell,"plate 32 mm, milled on both sides"

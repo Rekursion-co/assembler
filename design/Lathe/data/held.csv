@@ -1,130 +1,213 @@
 part,by,how
-Tray,shelf,"lies on it, clips at the edge"
+Tray,shelf,lies on it with the weight of the whole cell
 Bed filling,Bed,cast in
 Console,Bed,"welded, then the seats are milled"
 Console filling,Console,cast in
 Foot,Tray,stands on it
-Bed,Foot,set by its screw until all eight carry
+Bed,Foot,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 2,Tray,stands on it
-Bed,Foot 2,set by its screw until all eight carry
+Bed,Foot 2,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 3,Tray,stands on it
-Bed,Foot 3,set by its screw until all eight carry
+Bed,Foot 3,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 4,Tray,stands on it
-Bed,Foot 4,set by its screw until all eight carry
+Bed,Foot 4,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 5,Tray,stands on it
-Bed,Foot 5,set by its screw until all eight carry
+Bed,Foot 5,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 6,Tray,stands on it
-Bed,Foot 6,set by its screw until all eight carry
+Bed,Foot 6,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 7,Tray,stands on it
-Bed,Foot 7,set by its screw until all eight carry
+Bed,Foot 7,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 8,Tray,stands on it
-Bed,Foot 8,set by its screw until all eight carry
+Bed,Foot 8,"thread M10 on the stud of the foot, turned until all eight carry, then its lock nut below"
 Foot 9,Tray,stands on it
-Console,Foot 9,set by its screw
+Console,Foot 9,"thread M10 on the stud of the foot, turned until it carries as much as the others, then its lock nut below"
 Rail seat,Bed,"welded, then milled"
 Rail seat 2,Bed,"welded, then milled"
 End plate,Bed,welded
 Screw seat,Bed,welded
 Head seat,Console,welded
 Work spindle bearing,Head plate front,pressed in
-Work spindle,Work spindle bearing,shoulder and nut
+Work spindle,Work spindle bearing,between its collar and the nut at the rear
 Work spindle bearing 2,Head plate front,pressed in
-Work spindle,Work spindle bearing 2,shoulder and nut
-Work spindle bearing 3,Head plate rear,pressed in
-Work spindle,Work spindle bearing 3,shoulder and nut
-Collet nut,Work spindle,thread
-Work pulley,Work spindle,clamped
+Work spindle,Work spindle bearing 2,between its collar and the nut at the rear
+Work spindle bearing 3,Head plate rear,slides in its bore when the spindle gets warm
+Work spindle,Work spindle bearing 3,between its collar and the nut at the rear
+Work spindle tube,Work spindle,"pushed on it from the rear, the nut presses it on the front bearings"
+Work spindle nut,Work spindle,"thread M50 x 1.5, 60 Nm with a hook, locked by its washer"
+Collet nut,Work spindle,"thread M50 x 1.5, pulled with 170 Nm on the collet"
+Work pulley,Work spindle,glued with retaining compound
 Motor pulley,Work motor,clamped
 Work belt,Motor pulley,runs on it
 Z coupling,Z motor,clamped on the shaft
 Z bearing,Z drive block,pressed in
-Z screw,Z bearing,shoulder and nut
+Z screw,Z bearing,between its shoulder and the nut
 Z bearing 2,Z drive block,pressed in
-Z screw,Z bearing 2,shoulder and nut
-Z end bearing,Screw seat,pressed in
+Z screw,Z bearing 2,between its shoulder and the nut
+Z nut ring,Z screw,"its thread, turned with a socket with four teeth, thread lock of low strength, 9 Nm"
+Z end bearing,Screw seat,slides in its bore when the screw gets warm
+Z screw,Z end bearing,between its shoulder and a ring
+Z end ring,Z screw,snaps into its groove
 Z block,Bed rail,runs on it
 Z block 2,Bed rail,runs on it
-Z block 3,Bed rail,runs on it
-Z block 4,Bed rail,runs on it
+Z block 3,Bed rail 2,runs on it
+Z block 4,Bed rail 2,runs on it
 Z nut,Z screw,runs on it
-Glass scale,Bed,four M4
 Cross block,Cross rail,runs on it
 Cross block 2,Cross rail,runs on it
 Cross block 3,Cross rail 2,runs on it
 Cross block 4,Cross rail 2,runs on it
 X bearing,X bearing housing,pressed in
-X screw,X bearing,shoulder and nut
+X screw,X bearing,between its shoulder and the nut
+X sleeve,X screw,"pushed on it, the nut presses it on the bearing"
+X nut ring,X screw,"its thread, 4 Nm, thread lock of low strength"
 X coupling,X motor,clamped
 X nut,X screw,runs on it
 Tilt bearing,Tilt housing,pressed in
 Tilt shaft,Tilt bearing,runs in it
 Tilt bearing 2,Tilt housing,pressed in
 Tilt shaft,Tilt bearing 2,runs in it
-Tilt wheel,Tilt shaft,key
+Tilt wheel,Tilt shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
+Tilt sleeve,Tilt shaft,pushed on the shaft
+Tilt sleeve 2,Tilt shaft,pushed on the shaft
 Tilt worm,Tilt motor,pinned on the shaft
+Coolant nozzle,Nozzle holder,thread NPT 1/4
 Spindle arm,Tilt shaft,cone and screw M8
-Spindle strap,Spindle clamp,"two screws M6 x 50 from the front, gap 0.5 mm"
 Grinding spindle,Spindle clamp,clamped round
-Spindle strap 2,Spindle clamp 2,"two screws M6 x 50 from the front, gap 0.5 mm"
 Grinding spindle,Spindle clamp 2,clamped round
 Wheel bearing,Grinding spindle,pressed in
-Wheel shaft,Wheel bearing,shoulder and nut
+Wheel shaft,Wheel bearing,between its shoulder and the nut
 Wheel bearing 2,Grinding spindle,pressed in
-Wheel shaft,Wheel bearing 2,shoulder and nut
+Wheel shaft,Wheel bearing 2,between its shoulder and the nut
+Wheel shaft nut,Wheel shaft,"thread M20 x 1, 20 Nm with a key with two pins, thread lock of low strength"
 Spindle motor,Grinding spindle,glued in
 Spindle magnets,Wheel shaft,glued on flats and wound round
-Spindle rear bearing,Grinding spindle,"slides, pushed by a wave spring"
-Spindle cap,Grinding spindle,thread M60 x 1
+Spindle rear plate,Grinding spindle,"lies against its shoulder, the cap presses on it"
+Spindle rear bearing,Spindle rear plate,"slides, pushed by a wave spring"
+Wheel shaft,Spindle rear bearing,between its shoulder and the speed disc
+Speed disc sleeve,Wheel shaft,pushed on it before the disc
+Speed disc,Wheel shaft,pressed on the shaft
+Wheel speed sensor 1,Grinding spindle,thread M8 x 1 and a nut
+Wheel speed sensor 2,Grinding spindle,thread M8 x 1 and a nut
+Spindle cap,Grinding spindle,thread M65 x 1
+Turret bearing seat,Turret housing,pressed in
 Turret pads,Turret front plate,"glued into flat holes, then faced in one clamping"
-Turret disc,Turret shaft,"one piece with a flange, four M5"
+Turret slip ring,Turret shaft,"a drop of soft glue, so that it can be pulled out"
 Turret springs,Turret shaft,"pushed on, 800 N"
 Turret nut,Turret shaft,thread M20 x 1
 Turret bearing,Turret housing,pressed in
-Turret shaft,Turret bearing,runs in it
-Turret bearing 2,Turret housing,pressed in
-Turret shaft,Turret bearing 2,runs in it
-Turret wheel,Turret shaft,key
+Turret shaft,Turret bearing,the springs pull it against the step
+Turret bearing 2,Turret bearing seat,pressed in
+Turret shaft,Turret bearing 2,the springs press on it
+Turret sleeve,Turret shaft,"pushed on it, between the flange and the bearing"
+Turret wheel,Turret shaft,key 5 x 5 x 12 DIN 6885 and retaining compound
 Turret worm,Turret motor,pinned on the shaft
-Turret lock,Turret front plate,two M4
-Tool turn,Turret disc,two M5
-Tool bore,Turret disc,one M5
-Tool drill,Turret disc,one M5
-Tool thread,Turret disc,two M5
-Touch probe,Turret disc,one M4
+Turret lock,Turret housing,two M4 into the block on the housing
+Tool turn,Turret disc,"Ø12 in its bore, held by two set screws"
+Set screw,Turret disc,"thread M5, a drop of thread lock of low strength"
+Set screw,Tool turn,presses on a flat
+Set screw 2,Turret disc,"thread M5, a drop of thread lock of low strength"
+Set screw 2,Tool turn,presses on a flat
+Tool bore,Turret disc,"Ø11 in its bore, held by two set screws"
+Set screw 3,Turret disc,"thread M4, a drop of thread lock of low strength"
+Set screw 3,Tool bore,presses on a flat
+Set screw 4,Turret disc,"thread M4, a drop of thread lock of low strength"
+Set screw 4,Tool bore,presses on a flat
+Tool drill,Turret disc,"Ø11 in its bore, held by two set screws"
+Set screw 5,Turret disc,"thread M4, a drop of thread lock of low strength"
+Set screw 5,Tool drill,presses on a flat
+Set screw 6,Turret disc,"thread M4, a drop of thread lock of low strength"
+Set screw 6,Tool drill,presses on a flat
+Tool thread,Turret disc,"Ø12 in its bore, held by two set screws"
+Set screw 7,Turret disc,"thread M5, a drop of thread lock of low strength"
+Set screw 7,Tool thread,presses on a flat
+Set screw 8,Turret disc,"thread M5, a drop of thread lock of low strength"
+Set screw 8,Tool thread,presses on a flat
+Touch probe,Turret disc,"Ø12 in its bore, held by one set screw"
+Set screw 9,Turret disc,"thread M5, a drop of thread lock of low strength"
+Set screw 9,Touch probe,presses on a flat
 Rest block,Rest rail,runs on it
-Rest motor,Rest motor plate,"four M3 x 10 from the side of the base, before the plate is fixed"
 Rest coupling,Rest motor,clamped
 Rest screw,Rest coupling,"clamped, the bearings of the motor hold it"
 Rest nut,Rest screw,runs on it
-Gauge,Rest slide,two M4
 Tail block,Bed rail,runs on it
-Tail block 2,Bed rail,runs on it
+Tail block 2,Bed rail 2,runs on it
 Tail body,Tail plate,"welded, then milled"
 Tail filling,Tail body,cast in
 Snout,Tail body,"glued in, in line with the headstock"
 Tail centre,Snout,slides in it
-Diamond,Dresser holder,M6
-Dresser holder,Snout,clamped by a band round the snout
-Tail gearbox,Belt bracket,four M3 from above
+Diamond,Dresser holder,"thread M6, a drop of thread lock of low strength"
 Tail motor,Tail gearbox,four M3
 Tail pulley,Tail gearbox,clamped
-Idler pin,Bed,thread in a welded nut
+Idler pin,Bed,"thread M6 through the wall of the tube, with thread lock of high strength"
 Tail idler,Idler pin,two small ball bearings inside
 Tail belt,Tail pulley,runs on it
 Tail belt 2,Tail pulley,runs on it
-Coolant tank,Tray,"stands on it, slides out to the aisle"
-Pan,Coolant tank,hangs on its rim and on the bed
-Pump head,Tray,on rubber
-Coolant filter,Tray,on rubber
-Radiator,Tray,on rubber
+Tail belt 2,Belt clamp,clamped in the slot
+Coolant tank,Tray,"stands on it, comes out to the aisle when the front is off"
+Filter bracket,Filter foot,welded
+Filter stud,Tray,"pressed in from below, its head flush and sealed"
+Filter nut,Filter stud,"thread M6, with a washer"
+Filter stud 2,Tray,"pressed in from below, its head flush and sealed"
+Filter nut 2,Filter stud 2,"thread M6, with a washer"
+Filter foot,Tray,"stands on it, its two studs pull it down"
+Pump head,Tray,"on foam rubber, glued on both sides with contact glue"
+Radiator,Tray,on foam rubber
 Pump motor,Pump head,four M3
-Radiator fan,Radiator,printed shroud
-Cabinet,shelf,"two feet, clamped to the frame"
-Housing left,Tray,rivets and a felt edge
-Housing right,Tray,rivets and a felt edge
-Housing back,Tray,rivets and a felt edge
-Housing roof,Tray,rivets and a felt edge
-Housing front,Tray,rivets and a felt edge
-Hatch,Housing front,"hinge above, between two webs of the shelf"
-Hatch 2,Housing front,"hinge above, between two webs of the shelf"
-Hatch 3,Housing front,"hinge above, between two webs of the shelf"
+Seal air set,Cabinet,its holder is screwed to the wall of the cabinet
+Seal air valve,Seal air set,screwed into it
+Seal air switch,Seal air valve,in its tee G1/4
+Housing left,Tray,"stands inside its rim, sealed with silicone"
+Housing right,Tray,"stands inside its rim, sealed with silicone"
+Housing back,Tray,"stands inside its rim, sealed with silicone"
+Housing roof,Housing left,"lies on its folded edge with its weight, a strip of felt 2 mm wide between"
+Housing roof,Housing right,"lies on its folded edge with its weight, a strip of felt 2 mm wide between"
+Housing roof,Housing back,"lies on its folded edge with its weight, a strip of felt 2 mm wide between"
+Front nut,Housing front,squeezed into its hole of 6 mm
+Front nut 2,Housing front,squeezed into its hole of 6 mm
+Front nut 3,Housing front,squeezed into its hole of 6 mm
+Front nut 4,Housing front,squeezed into its hole of 6 mm
+Front nut 5,Housing front,squeezed into its hole of 6 mm
+Front nut 6,Housing front,squeezed into its hole of 6 mm
+Front nut 7,Housing front,squeezed into its hole of 6 mm
+Front nut 8,Housing roof,squeezed into its hole of 6 mm
+Front nut 9,Housing roof,squeezed into its hole of 6 mm
+Front nut 10,Housing roof,squeezed into its hole of 6 mm
+Front nut 11,Housing roof,squeezed into its hole of 6 mm
+Housing front,Tray,stands inside its rim
+Hatch lock plate,Housing front,welded
+Hatch lock shelf,Hatch lock plate,welded
+Hatch lock key pin,Hatch key bar,pressed in
+Hatch lock key pin 2,Hatch key bar,pressed in
+Hatch lock plate 2,Housing front,welded
+Hatch lock shelf 2,Hatch lock plate 2,welded
+Hatch lock key pin 3,Hatch key bar 2,pressed in
+Hatch lock key pin 4,Hatch key bar 2,pressed in
+Hatch lock plate 3,Housing front,welded
+Hatch lock shelf 3,Hatch lock plate 3,welded
+Hatch lock key pin 5,Hatch key bar 3,pressed in
+Hatch lock key pin 6,Hatch key bar 3,pressed in
+Rivets tray,Housing left,closed in its holes
+Housing left,Tray,3 blind rivets 3.2 x 8
+Rivets tray 2,Housing right,closed in its holes
+Housing right,Tray,5 blind rivets 3.2 x 8
+Rivets tray 3,Housing back,closed in its holes
+Housing back,Tray,6 blind rivets 3.2 x 6
+Rivets back,Housing back,closed in its holes
+Housing back,Housing left,4 blind rivets 3.2 x 6
+Rivets back 2,Housing back,closed in its holes
+Housing back,Housing right,4 blind rivets 3.2 x 6
+Cable foam,Cable bar,clamped between the two bars
+Cable foam 2,Cable foam,clamped between the two bars
+Cable foam 3,Cable foam 2,clamped between the two bars
+Cable foam 4,Cable foam 3,clamped between the two bars
+Radiator fan wheel,Radiator fan,pushed on the shaft with retaining compound
+Radiator stud,Tray,"pressed in from below, its head flush and sealed"
+Radiator nut,Radiator stud,"thread M4, with a washer"
+Radiator bracket,Tray,"stands on it, its stud pulls it down"
+Radiator stud 2,Tray,"pressed in from below, its head flush and sealed"
+Radiator nut 2,Radiator stud 2,"thread M4, with a washer"
+Radiator bracket 2,Tray,"stands on it, its stud pulls it down"
+Cabinet foot,shelf,two M6 into the shelf panel
+Cabinet,Cabinet foot,two M6 from inside through its floor into the bar
+Cabinet foot 2,shelf,two M6 into the shelf panel
+Cabinet,Cabinet foot 2,two M6 from inside through its floor into the bar
