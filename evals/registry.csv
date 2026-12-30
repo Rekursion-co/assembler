@@ -236,3 +236,5 @@ axisbench,quick,python,Axis/src/bench.py --check,making,"Do the tables of the le
 axisbench_bad,standard,python,Axis/src/bench.py --test,making,Does the player of both levers notice 6 planted faults?,Only the mistakes that we thought of
 aisle,quick,python,src/handover.py,loading,"Can a carrier go straight from the aisle into the printer, the placer and the oven, and out again?","Upright boxes, machines at rest. Nobody has tried it with a real carrier and handle"
 handover,quick,python,src/handover.py --line,loading,"Do two machines that hand over a piece hold it at the same place of the room?","Only the three hand-overs of N18 in the list of the line. Lifts and carts that a person moves are not in it"
+partner,quick,python,../tools/partner.py --check,process,"Does every finding that is not fixed have a gate, somebody who closes it and a way out, and is the page for the build partner up to date?",It cannot judge whether the gate and the way out are the right ones
+partner_bad,quick,python,../tools/partner.py --test,process,Does the check of the gates notice ten planted mistakes?,Only the mistakes that we thought of

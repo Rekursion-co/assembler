@@ -27,7 +27,7 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
-| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 15 |
+| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 16 |
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 15 |
 | C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 16 |
 | D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 25 |
@@ -99,6 +99,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F178 | The cells cost more than planned since their parts have prices of shops | owner | leave out the cell that is too dear and buy its parts |
 | F201 | Bearings of screws and shafts were held only in words | partner | bought screws with ends from the maker |
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
+| F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
 
 ### Gate B: before the parts of a cell are ordered
 
