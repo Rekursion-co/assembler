@@ -44,12 +44,12 @@ TABLE = 263.0  # upper side of the table
 PLANE = 288.0  # upper side of a pallet or of the bars below a large blank
 WORK = (-300.0, 300.0, 1192.0, 3592.0)  # room for blanks
 PLATES = ((1182, 1702, (1232, 1467, 1682)), (1702, 2222, (1722, 1962, 2202)), (2222, 2742, (2242, 2482, 2680)), (2742, 3180, (2824, 3160)), (3180, 3602, (3200, 3536)))  # fmt: skip
-# threads M8 between the strips for step clamps: two vices stand side by side, 50 mm from the left end of the blanks
+# threads M8 between the strips for step clamps of two vices side by side, 50 mm from the left end of the blanks. The plan of the bed uses no vice today, the threads keep the way back open
 VICES = [(x, WORK[2] + y) for y in (100, 220, 460, 580) for x in (-304.0, -131.5, 62.0)]
 TUBES = (1232, 1467, 1702, 1962, 2222, 2482, 2680, 2824, 3180, 3536)
 FIRST = 1036.0  # tube in front of the table that carries tool setter and rack
 POSTS = (1030, 1950, 2880, 3460, 4000)
-# posts with a cross tube for tall blanks, which stand below the table once its last two plates are out
+# posts with a cross tube for tall blanks, which stand below the table once its last two plates are out. No load uses this opening today, the plates shut it
 PIT = (2880, 3460)
 SETTER = (-300.0, 1105.0)
 RACK_Y, RACK_Z = YS + BACK, 440.0  # spindle and height of its nose when it takes an angle head
@@ -235,7 +235,7 @@ def bed(c):
         c.hold(q, posts[1][POSTS.index(y)], 'welded')
     for y in PIT:
         q = c.add('Pit tube', g, box(*inner, y - 40, y + 40, -80, 0), 'bar', ST, cut=[box(inner[0] - 1, inner[1] + 1, y - 34, y + 34, -74, -6)],
-                  note='tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm')  # fmt: skip
+                  note='tube 80 x 80 x 6. Tall blanks could stand on these two, on loose bars and spacers of 50 and 100 mm. No load uses that today')  # fmt: skip
         c.hold(q, posts[0][POSTS.index(y)], 'welded')
         c.hold(q, posts[1][POSTS.index(y)], 'welded')
     for y in (FIRST, *TUBES):
@@ -251,7 +251,7 @@ def bed(c):
     for k, (y0, y1, rows) in enumerate(PLATES):
         vices = [(x, y) for x, y in VICES if y0 < y < y1]
         t = c.add('Table plate', g, box(-320, 310, y0 + 0.5, y1 - 0.5, 238, TABLE), 'mill', AL, cut=[rod('z', x, y, 3.4, 237, TABLE + 1) for x, y in vices],
-                  note=f'{len(vices)} threads M8 for the clamps of two vices. ' * bool(vices) + 'The mill faces its own table when everything is screwed down' + (', lifts out for tall blanks' if k > 2 else ''))  # fmt: skip
+                  note=f'{len(vices)} threads M8 for the clamps of two vices: spare, the plan of the bed uses none. ' * bool(vices) + 'The mill faces its own table when everything is screwed down' + ('. It could lift out for tall blanks, no load uses that today' if k > 2 else ''))  # fmt: skip
         for y in rows:
             q = min(TUBES, key=lambda v: abs(v - y))
             name = ['Table tube' if i == 0 else f'Table tube {i + 1}' for i in range(len(TUBES))][TUBES.index(q)]
