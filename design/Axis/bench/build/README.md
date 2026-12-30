@@ -9,11 +9,11 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | | File | What it is for |
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 0 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 15 made parts, 7 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 19 sheets for 20 parts, equal parts share one (19 pages) |
-| 4 | [holes.csv](holes.csv) | The 38 holes and bores to make, and 0 that the bought parts must have |
-| 5 | [inspection.csv](inspection.csv) | 12 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 21 steps to put 20 parts together, with screws, torque and key |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 31 made parts, 8 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 29 sheets for 33 parts, equal parts share one (29 pages) |
+| 4 | [holes.csv](holes.csv) | The 55 holes and bores to make, and 0 that the bought parts must have |
+| 5 | [inspection.csv](inspection.csv) | 14 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 34 steps to put 33 parts together, with screws, torque and key |
 
 ## What to make
 
@@ -35,9 +35,19 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | Motor lever rest | 1 | 14 | POM-C |  |
 | Card pen | 1 | 15 | C45 bright |  |
 | Card pen tip | 1 | 16 | spring plunger M4 with a pin of 1.5 mm | bought. Order two |
-| Lock nut socket | 2 | 17 | C45+QT | one as a spare |
-| Lock nut socket key | 2 | 18 | set screw ISO 4026 M5 x 6, 45H | bought, its hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less |
-| Collar gauge | 1 | 19 | POM-C |  |
+| Lock nut socket | 2 | 17 | C45+QT | for M8 x 1. One as a spare |
+| Lock nut socket M6 | 2 | 19 | C45+QT | for M6 x 0.75. One as a spare |
+| Lock nut socket set screw | 8 | 18 | set screw ISO 4026 M5 x 6, 45H | bought, two for each socket and each key. The hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less |
+| Long key | 2 | 20 | C45+QT | one as a spare |
+| Long key tip | 2 | 21 | hexagon key ISO 2936, 2 mm, long | bought, one long key gives a long and a short tip |
+| Short key | 2 | 22 | C45+QT | one as a spare |
+| Short key tip | 2 | 23 | hexagon key ISO 2936, 2 mm, long | from the same long key |
+| Screw guide 10 | 2 | 24 | PETG | for drives with a block of 40 mm, one on each tray that waits |
+| Screw guide 8 | 2 | 25 | PETG | for drives with a block of 28 or 31 mm |
+| Screw rest 40 | 2 | 26 | PETG |  |
+| Screw rest 31 | 2 | 27 | PETG |  |
+| Screw rest 28 | 2 | 28 | PETG |  |
+| Collar gauge | 1 | 29 | POM-C |  |
 
 The steps in sequence.csv put one of each together.
 
