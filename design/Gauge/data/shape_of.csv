@@ -816,6 +816,7 @@ Frame_814,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes
 Frame_815,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
 Frame_816,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
 Frame_829,,1,1,frame,S275JR,,no drawing with a shape,
+Jigs_J26,,1,1,frame,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 A-Datum-press_001,,1,1,A-Datum-press,EN AW-6082-T6,380x505x14,longer than 492 mm,boxes and holes of its tables
 A-Datum-press_002,,1,1,A-Datum-press,EN AW-6082-T6,20x501x80,longer than 492 mm,boxes and holes of its tables
 A-Datum-press_003,,1,1,A-Datum-press,EN AW-6082-T6,100x380x102,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
@@ -1037,6 +1038,7 @@ J035,S1ac0d4f,1,1,C-Board-production,EN AW-6082-T6,74x38x48,,"its solid, 68.94 c
 J036,S15e6054,1,1,C-Board-production,EN AW-6082-T6,38x48x40,,"its solid, 41.32 cm3 in the list"
 J037,,1,1,C-Board-production,EN AW-6082-T6,66x550x35,longer than 492 mm,"its solid, 238.25 cm3 in the list"
 J038,S51196cc,1,1,C-Board-production,EN AW-6082-T6,42x28x38,,"its solid, 30.65 cm3 in the list"
+Jigs_J01,,1,1,C-Board-production,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 C-Passive-scanner_001,,1,1,C-Passive-scanner,EN AW-6082-T6,640x600x8,longer than 492 mm,boxes and holes of its tables
 C-Passive-scanner_004,,1,1,C-Passive-scanner,S275JR,232x356x12,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 C-Passive-scanner_005,S8db90d0,1,1,C-Passive-scanner,EN AW-6082-T6,132x12x18,,boxes and holes of its tables
@@ -1252,6 +1254,7 @@ J136,Sb48f178,1,1,H-Assembly-jig,EN AW-6082-T6,20x137x6,,"its solid, 15.86 cm3 i
 J137,Sf289ced,1,1,H-Assembly-jig,EN AW-6082-T6,34x38x50,,"its solid, 31.32 cm3 in the list"
 J138,Seb0b54d,1,1,H-Assembly-jig,EN AW-6082-T6,56x89x66,,"its solid, 79.51 cm3 in the list"
 J139,S7be97be,1,1,H-Assembly-jig,EN AW-6082-T6,32x28x47,,"its solid, 26.93 cm3 in the list"
+Jigs_J03,,1,1,H-Assembly-jig,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 T1-T1,,1,1,H-Assembly-jig,"nylon PA12 black, printed",,no drawing with a shape,
 T1-T2,,1,1,H-Assembly-jig,"nylon PA12 black, printed",,no drawing with a shape,
 units_H-Assembly-jig_R7_-25_body,S2b89ce4,1,1,H-Assembly-jig,EN AW-6082-T6,17.6x18.0x42.0,,"its solid, 9.49 cm3 in the list"
@@ -1345,6 +1348,7 @@ J161,Scbf1eb8,1,1,H-Form-press,EN AW-6082-T6,58x90x94,,"its solid, 86.17 cm3 in 
 J162,Sa3345ec,1,1,H-Form-press,EN AW-6082-T6,58x92x94,,"its solid, 86.87 cm3 in the list"
 J163,S760d7ed,1,1,H-Form-press,EN AW-6082-T6,40x35x40,,"its solid, 24.03 cm3 in the list"
 J164,S39694b3,1,1,H-Form-press,EN AW-6082-T6,48x35x100,,"its solid, 88.32 cm3 in the list"
+Jigs_J06,,1,1,H-Form-press,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 T1-T3,,1,1,H-Form-press,"nylon PA12 black, printed",,no drawing with a shape,
 units_H-Form-press_R4_hub,S187dbdc,1,1,H-Form-press,C45 bright,30.0x12.3x30.0,,"its solid, 6.65 cm3 in the list"
 units_H-Form-press_R4_plate,S14e612b,1,1,H-Form-press,S275JR,60.0x8.0x105.0,,"its solid, 37.48 cm3 in the list"
@@ -1432,6 +1436,8 @@ J206,S9662576,1,1,H-Polymer,EN AW-6082-T6,20x12x40,,"its solid, 6.39 cm3 in the 
 J207,S23a1bb1,1,1,H-Polymer,EN AW-6082-T6,14x3x16,,"its solid, 0.62 cm3 in the list"
 J208,S8126a5e,1,1,H-Polymer,EN AW-6082-T6,48x32x48,,"its solid, 29.48 cm3 in the list"
 J209,Sb755f4a,1,1,H-Polymer,EN AW-6082-T6,38x74x52,,"its solid, 83.94 cm3 in the list"
+Jigs_J08,,1,1,H-Polymer,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J09,,1,1,H-Polymer,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 feeds_H-Polymer_F7_axle_-1,S89cc1db,1,1,H-Polymer,S275JR,98.0x8.0x8.0,,"its solid, 4.93 cm3 in the list"
 feeds_H-Polymer_F7_axle_1,S89cc1db,1,1,H-Polymer,S275JR,98.0x8.0x8.0,,"its solid, 4.93 cm3 in the list"
 feeds_H-Polymer_F7_bracket,Se1cfc4f,1,1,H-Polymer,S275JR,50.0x50.0x75.0,,"its solid, 22.37 cm3 in the list"
@@ -1503,6 +1509,7 @@ J219,S9af6f99,1,1,H-Stock-saw,EN AW-6082-T6,44x68x97,,"its solid, 98.51 cm3 in t
 J220,,1,1,H-Stock-saw,EN AW-6082-T6,86x72x170,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 192.65 cm3 in the list"
 J221,Sccdae03,1,1,H-Stock-saw,EN AW-6082-T6,24x60x121,,"its solid, 101.32 cm3 in the list"
 J500,S5368bf5,1,1,H-Stock-saw,EN AW-6082-T6,14x53x44,,"its solid, 20 cm3 in the list"
+Jigs_J10,,1,1,H-Stock-saw,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 units_H-Stock-saw_R6_arbor,S082ae35,1,1,H-Stock-saw,C45 bright,120.5x44.0x44.0,,"its solid, 37.76 cm3 in the list"
 units_H-Stock-saw_R6_end_washer,,1,1,H-Stock-saw,S275JR,2.8x22.0x22.0,thinner than 3 mm,"its solid, 0.98 cm3 in the list"
 units_H-Stock-saw_R6_flange,S25c5d1b,1,1,H-Stock-saw,C45 bright,6.0x44.0x44.0,,"its solid, 8.24 cm3 in the list"
@@ -1615,6 +1622,8 @@ J275,S496a917,1,1,N01,EN AW-6082-T6,44x38x40,,"its solid, 49.44 cm3 in the list"
 J276,S5d00e5d,1,1,N01,EN AW-6082-T6,48x309x18,,"its solid, 144.31 cm3 in the list"
 J277,S2706bcf,1,1,N01,EN AW-6082-T6,26x68x28,,"its solid, 26.88 cm3 in the list"
 J278,S68a538a,1,1,N01,EN AW-6082-T6,34x66x28,,"its solid, 47.24 cm3 in the list"
+Jigs_J11,,1,1,N01,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J12,,1,1,N01,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N01_005,,1,1,N01,EN AW-6082-T6,60x100x2436,longer than 492 mm,boxes and holes of its tables
 N01_007,,1,1,N01,EN AW-6082-T6,60x100x2436,longer than 492 mm,boxes and holes of its tables
 N01_011,,1,1,N01,EN AW-6082-T6,586x160x40,longer than 492 mm,boxes and holes of its tables
@@ -2050,6 +2059,9 @@ J362,S8cf9b4e,1,1,N09,EN AW-6082-T6,32x18x32,,"its solid, 14.34 cm3 in the list"
 J363,,1,1,N09,EN AW-6082-T6,59x546x26,longer than 492 mm,"its solid, 222.9 cm3 in the list"
 J364,S0ae9052,1,1,N09,EN AW-6082-T6,28x29x40,,"its solid, 24.4 cm3 in the list"
 J365,Sdf3f365,1,1,N09,EN AW-6082-T6,48x18x40,,"its solid, 13.92 cm3 in the list"
+Jigs_J13,,1,1,N09,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J14,,1,1,N09,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J15,,1,1,N09,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N09_001,,1,1,N09,EN AW-6082-T6,640x600x339,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 N09_006,Sc0f552e,1,1,N09,EN AW-6082-T6,50x160x82,,boxes and holes of its tables
 N09_007,S375321d,1,1,N09,EN AW-6082-T6,24x210x92,,boxes and holes of its tables
@@ -2121,6 +2133,9 @@ J377,S73c9732,1,1,N10,EN AW-6082-T6,63x38x46,,"its solid, 37.32 cm3 in the list"
 J378,,1,1,N10,EN AW-6082-T6,80x74x122,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 91.33 cm3 in the list"
 J379,S29143e6,1,1,N10,EN AW-6082-T6,74x26x50,,"its solid, 41.7 cm3 in the list"
 J380,S35cb1af,1,1,N10,EN AW-6082-T6,80x28x99,,"its solid, 59.15 cm3 in the list"
+Jigs_J16,,1,1,N10,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J17,,1,1,N10,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+Jigs_J18,,1,1,N10,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N10_001,,1,1,N10,EN AW-6082-T6,340x550x405,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 N10_002,,1,1,N10,EN 1.4310 spring strip,15x155x0.4,thinner than 3 mm,boxes and holes of its tables
 N10_003,,1,1,N10,EN 1.4310 spring strip,70x155x0.4,thinner than 3 mm,boxes and holes of its tables
@@ -2249,6 +2264,7 @@ feeds_N12_jacks_tube_L,Sb073373,1,1,N12,EN AW-6082-T6,50.0x50.0x85.0,,"its solid
 feeds_N12_jacks_tube_R,Sb073373,1,1,N12,EN AW-6082-T6,50.0x50.0x85.0,,"its solid, 155.69 cm3 in the list"
 H166,,1,1,N13,"nylon PA12, printed",,no drawing with a shape,
 H167,,1,1,N13,"nylon PA12, printed",,no drawing with a shape,
+Jigs_J19,,1,1,N13,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N13_001,,1,1,N13,EN AW-6082-T6,920x620x10,longer than 492 mm,boxes and holes of its tables
 N13_002,S5b22a2e,1,1,N13,EN AW-6082-T6,280x140x6,,boxes and holes of its tables
 N13_003,S461dcd2,1,1,N13,EN AW-6082-T6,230x80x5,,boxes and holes of its tables
@@ -2381,6 +2397,7 @@ J440,S6562bf3,1,1,N16,EN AW-6082-T6,32x60x53,,"its solid, 63.55 cm3 in the list"
 J441,,1,1,N16,EN AW-6082-T6,8x20x3,thinner than 3 mm,"its solid, 0.33 cm3 in the list"
 J503,Sf8ea9b6,1,1,N16,EN AW-6082-T6,32x17x14,,"its solid, 2.98 cm3 in the list"
 J504,Sb00a70a,1,1,N16,EN AW-6082-T6,12x40x43,,"its solid, 8.1 cm3 in the list"
+Jigs_J20,,1,1,N16,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N16_006,S673ab35,1,1,N16,EN AW-6082-T6,120x104x10,,boxes and holes of its tables
 N16_007,Se7a136b,1,1,N16,POM-C natural,10x10x18,,boxes and holes of its tables
 N16_008,Se7a136b,1,1,N16,POM-C natural,10x10x18,,boxes and holes of its tables
@@ -2591,6 +2608,7 @@ J458,S9f5b3ff,1,1,N18,EN AW-6082-T6,38x42x52,,"its solid, 47.24 cm3 in the list"
 J459,S8a15cdf,1,1,N18,EN AW-6082-T6,14x20x16,,"its solid, 4.1 cm3 in the list"
 J460,Sca74090,1,1,N18,EN AW-6082-T6,26x42x38,,"its solid, 25.35 cm3 in the list"
 J461,Sa485cfa,1,1,N18,EN AW-6082-T6,38x32x30,,"its solid, 31.58 cm3 in the list"
+Jigs_J21,,1,1,N18,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N18_001,,1,1,N18,EN AW-6082-T6,540x620x8,longer than 492 mm,boxes and holes of its tables
 N18_002,,1,1,N18,EN AW-6082-T6,620x1055x8,longer than 492 mm,boxes and holes of its tables
 N18_005,,1,1,N18,EN AW-6082-T6,540x220x16,longer than 492 mm,boxes and holes of its tables
@@ -2818,6 +2836,7 @@ H200,,1,1,S-Reference-witness,"nylon PA12, printed",,no drawing with a shape,
 J481,,1,1,S-Reference-witness,EN AW-6082-T6,24x7x1,thinner than 3 mm,"its solid, 0.15 cm3 in the list"
 J482,S4cc8bb3,1,1,S-Reference-witness,EN AW-6082-T6,26x38x42,,"its solid, 26.21 cm3 in the list"
 J483,Sf2dea77,1,1,S-Reference-witness,EN AW-6082-T6,34x68x48,,"its solid, 59.91 cm3 in the list"
+Jigs_J24,,1,1,S-Reference-witness,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 S-Reference-witness_001,,1,1,S-Reference-witness,EN AW-6082-T6,480x260x250,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 S-Reference-witness_011,S366db51,1,1,S-Reference-witness,EN AW-6082-T6,80x36x15,,boxes and holes of its tables
 S-Reference-witness_012,S3b32eaf,1,1,S-Reference-witness,EN AW-6082-T6,240x160x10,,boxes and holes of its tables
