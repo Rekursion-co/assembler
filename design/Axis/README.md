@@ -89,7 +89,7 @@ A set of nests often serves several trays: 29 sets for the 77 kinds of trays of 
 | Completely on trays, with something for people, not at all | 92, 37 and 12 |
 | Kinds of trays | 77 |
 | Sets of nests | 29 |
-| Nests | 162 |
+| Nests, with the one for the camera card | 162 |
 | Nests in which a part could still slide to one side, because a tool needs the place of the wall | 64 |
 | **Trays for one line** | **137** |
 
