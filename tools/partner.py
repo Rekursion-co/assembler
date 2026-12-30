@@ -76,6 +76,7 @@ def money():
     order['parts'] = next(f(r['here_USD']) for r in read(LINE + 'price.csv') if r['why'].startswith('with freight'))
     cost = {r['name']: r for r in read('design/data/cost_lines.csv')}
     rate = {r['name']: f(r['each_USD']) for r in cost.values() if r['group'] == 'labour'}
+    rate['welder'] = rate['machinist']  # assumed: no page read for this one
     rate['electrician'] = f(cost['Licensed electrician, connection and certificate']['each_USD'])
     tasks = read(LINE + 'Plan/before.csv')
     hours = C.Counter()

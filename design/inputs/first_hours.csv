@@ -3,6 +3,7 @@ hours_a_day,8,h,assumption: one shift before the clock of the line starts
 days_a_week,5,days,assumption
 machinists,2,people,"assumption: one at the mills, one at saw and grinder"
 assemblers,3,people,assumption
+welders,2,people,"assumption: only for frame and guard, and one of them has the ticket for these seams. In the clock the crew of the line welds"
 electricians,1,people,"assumption: a licensed electrician, or a person trained for this work under one"
 mills,2,machines,"the used mills of the workshop, design/data/cost_lines.csv"
 heavy,2,times,assumption: a part of a cell takes twice as long as the mean milled part of the line. It weighs more and has more threads
@@ -28,6 +29,8 @@ pull_cable_min,8,min,"assumption: lay one cable from a cabinet to its place, two
 unit_h,1,h,"trial P21 measures it: one person puts one linear unit together, design/Linear/README.md"
 board_min,10,min,assumption: look at one board and test it on the bench before it goes in
 bench_n22_h,24,h,assumption: build the calibrating bench N22 and compare it with its references
+frame_again_h,2,h,"assumption: look at level, anchors and guard once more on the first day of the clock"
+cells_rest,1.5,times,"a cell that makes motors or screws stands still for the 8 of 24 hours in which people work inside the same guard: 24 / 16"
 runs,40,runs,as many as in design/src/all_cells.py
 trial_people,1,people,"assumption: one of the assemblers makes the trials P12 to P35. The two others are busy with T1 to T20"
 trial_goods_in_days,1,days,"as in design/src/buying.py: a trial starts the day after its last piece is here"

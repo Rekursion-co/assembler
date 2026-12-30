@@ -279,10 +279,14 @@ A place that is taught again deletes the offset of the camera on that machine, b
 
 ## 7. The line
 
-**The line is locked until people have signed.** `python release.py` shows which of the 20 signatures are missing, and `python release.py --write` makes the form `release.csv` for them. There are two steps:
+**The line is locked until people have signed.** `python release.py` shows which of the 25 signatures are missing, and `python release.py --write` makes the form `release.csv` for them. There are two steps:
 
-1. The hazard list, the settings of the safety controller, the eight tests of the electrician, the guard (V6) and the instruction of the people (V8). Then `python run.py --validation` runs, only for the person who does the safety tests.
-2. The other eight tests of V1 to V10. Then `python run.py` runs.
+1. The hazard list, the settings of the safety controller, the tests of the electrician but E10, the guard (V6) and the instruction of the people (V8). Then `python run.py --validation` runs, only for the person who does the safety tests.
+2. E10 and the other tests of V1 to V11. Then `python run.py` runs.
+
+**Each cell is locked in the same way.** `python release.py Mill` shows what is missing for the mill cell: its hazards, the settings of the safety controller of the cells, the tests E1 to E9 at this cell, its own safety tests and the closed guard (V3 and V6). First `python run.py Mill --validation` and the bench test `python cellbench.py Mill` run, then `python run.py Mill`. The computer of the cells keeps a form of its own.
+
+**No cell runs while a door or a panel of the guard is open or somebody is inside.** The motor cell has an open front, and the reach of a hand was checked at all four cells only with the guard closed. Whoever puts a machine into the line stops the cells before and locks their main switch.
 
 A change of the hazard list or of the settings makes their signatures invalid, because the form keeps the checksum of what was signed.
 

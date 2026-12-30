@@ -3,7 +3,7 @@ python run.py --templates            writes site.json and cameras.csv to be fill
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --pace                 measures for an hour whether this computer keeps time, see pace.py. Also with the name of a cell
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
-python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
+python run.py [CELL] --validation    for the person who tests the safety of the line (V1 to V11) or of one cell. Needs the first group of signatures, see release.py
 python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Axis, Lift, LongMill): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
 python run.py Gauge --list           writes the work of one line into the list of this cell, before its program starts. --some also when a part of it cannot run yet
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
@@ -714,7 +714,17 @@ def cell(names):
             print(f'{c}: NOT READY, {len(left[c])} things are missing', *left[c], sep='\n   ')
     if any(left.values()):
         return 1
-    if '--pace' not in sys.argv and (slow := pace.left(names[0])):
+    import release
+
+    trial = '--validation' in sys.argv
+    open_ = {c: release.unsigned(trial, place=c) for c in names}
+    for c, left in open_.items():
+        if left:
+            print(f'{c} STAYS OFF: {len(left)} signatures are missing, see python release.py {c}')
+            print('  ', '; '.join(f'{k} {why}' for k, why in left))
+    if any(open_.values()):
+        return 1
+    if not trial and '--pace' not in sys.argv and (slow := pace.left(names[0])):
         print(f'{names[0]} STAYS OFF: {slow}')
         return 1
     (H / 'records').mkdir(parents=True, exist_ok=True)
@@ -727,7 +737,11 @@ def cell(names):
     first, *others = F.values()
     if '--pace' in sys.argv:
         return pace.say(pace.measure(list(F.values()), names[0]))
-    first.paced = names[0]
+    if trial:
+        for f in F.values():
+            f.page.note = 'SAFETY TESTS ARE RUNNING. This cell is not released. Only the person who does the tests gives orders, nobody reaches into it'
+        print(first.page.note)
+    first.paced = '' if trial else names[0]
     first.run(others=others)
     return 0
 

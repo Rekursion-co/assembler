@@ -1045,6 +1045,11 @@ def real(cell, parts):
     """On the wires of site.json, with the threads that also run the cell later."""
     import run
 
+    import release
+
+    if left := release.unsigned(True, place=cell):  # a spindle, a press or the laser moves in this test
+        print(f'{cell} STAYS OFF: {len(left)} signatures are missing, see python release.py {cell}')
+        return 1
     sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
     if cell not in sites.get('cells', {}):
         print('site.json does not name its network card, CAN adapter and serial ports: python run.py --templates')

@@ -48,6 +48,10 @@ def run(jobs):
             sys.exit(f'{" ".join(q)}\n{log.read().decode("utf-8", "replace")[-1500:]}')
 
 
+def own(place, no):
+    return f"{re.sub(r'[^A-Za-z0-9_]+', '_', place).strip('_')}__{no}"
+
+
 def cells():
     """The sheets of the cells: number and page of each group of equal parts, and its solid as boxes, rounds and holes."""
     import cellfix, cellparts as cp, cellsheets as cs
@@ -62,7 +66,7 @@ def cells():
                 continue  # a bought screw whose ends a shop turns after our sheet
             if r is None:
                 sys.exit(f'{name}: {Q[0].name} is not in its cut list. Make the sheets again: python design/src/cellsheets.py {name}')
-            todo[r['no']] = Q[0].solid
+            todo[own(CELLS[name], r['no'])] = Q[0].solid  # two sets of sheets may use the same number
             rows.append(dict(part=r['no'], place=CELLS[name], pieces=r['pieces'], material=r['material'], drawing=f'{name}/build/drawings.pdf', page=r['page'], note=r['parts'], listed=r['finished_kg']))  # fmt: skip
         if by:
             sys.exit(f'{name}: no shape for {", ".join(by)}')
@@ -159,7 +163,7 @@ def build(to):
         rows, more_rows = lines(), more
         lost = []
         for r in rows + more_rows:
-            f = T / f"{r['part']}.step" if r in more_rows else find(r['part'], T)
+            f = T / f"{own(r['place'], r['part'])}.step" if r in more_rows else find(r['part'], T)
             if not f or not f.exists():
                 lost.append(r['part'])
                 continue

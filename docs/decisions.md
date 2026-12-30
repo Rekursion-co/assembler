@@ -4,6 +4,8 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-31 | Frame and guard of the first line are built before the first cell, and no cell runs while a door or a panel is open or somebody is inside | The mill cell is screwed to the frame, the motor cell has an open front, and the reach of a hand was checked with the closed guard only (F261). It needs two welders for about eight days before the clock | The safety consultant allows closed cells to go on while a door of the line is open |
+| 2026-12-31 | Each cell asks for signed safety tests of its own before it runs, also before its bench test | Only the line asked for them (F262) | |
 | 2026-12-31 | The first version for a build partner, v1, is the first line with the four cells. The long mill, the axis cell, the tray lift, the places that wait and the options are not in it | The lists, papers and models can only be complete for one fixed scope. The owner may still take a cell out, planning/gates.csv says until when | The owner wants another scope |
 | 2026-12-31 | The first line buys two used mills and not three | The mill cell takes the work of the third. In 40 simulated runs with five people the line takes 22.8 days in the middle and 24.3 at worst with two mills, and 22.7 and 24.3 with three | The mill cell fails trial P17, P18 or P31: then the third one is bought, about US$10,400 |
 | 2026-12-31 | A screw is tightened to the clamping force that its joint was calculated with | The lists gave every screw the torque for steel, also in aluminium and plastic. M4 in aluminium now gets 1.9 Nm and not 2.8 | A test on real joints shows another friction |

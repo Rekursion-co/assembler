@@ -6,9 +6,9 @@ For the first line: R1, D4, G1, T1 and two C1. **The programs are built by the c
 
 | Part | Pieces | Why |
 |---|---:|---|
-| ST STLINK-V3MINIE, adapter between USB and the pins SWDIO, SWCLK and NRST of the chip | 2, one is a spare | not on the order list yet. About A$36 each with tax, read in December 2026 |
-| Leads with spring tips or clips, pitch 2.54 mm | 1 set | the pads of the boards are round, 2.54 mm apart, without a plug |
-| Bench supply of 0 to 30 V with a limit of the current that can be set | 1 | not on the order list as a line of its own. D4 loads without its 48 V |
+| ST STLINK-V3MINIE, adapter between USB and the pins SWDIO, SWCLK and NRST of the chip | 2, one is a spare | on the order list, group *workshop-buy* |
+| Leads with spring tips or clips, pitch 2.54 mm | 1 set | the pads of the boards are round, 2.54 mm apart, without a plug. On the order list |
+| Bench supply of 0 to 30 V with a limit of the current that can be set | 1 | on the order list, group *workshop-buy*. D4 loads without its 48 V |
 | Stick USB to RS485 | 1 | to give R1 its place and to talk with C1. On the order list, group *bench N22* |
 
 ## 1. Get the programs

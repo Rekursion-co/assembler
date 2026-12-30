@@ -373,9 +373,15 @@ def days(P, X, B):
         for k in ('parts', 'build', 'wiring', 'proof'):
             if f'{c} {k}' not in T:
                 bad.append(f'before.csv: no task "{c} {k}"')
-    for t in ('Pallets', 'Spindle', 'Turned parts'):
+    for t in ('Pallets', 'Spindle', 'Turned parts', 'Frame saw', 'Frame weld', 'Frame mill', 'Frame up', 'Guard'):
         if t not in T:
             bad.append(f'before.csv: nobody has hours for {t.lower()}')
+    # the cells stand in the frame, and only the closed guard with its locks keeps people away from them
+    for k, first in [('build', 'Frame up')] + [('proof', t) for t in ('Guard', 'Cabinet power')]:
+        for c in CELLS:
+            a, b = T.get(first), T.get(f'{c} {k}')
+            if a and b and a['end'] >= b['start']:
+                bad.append(f"before.csv: {c} {k} starts on {b['start']}, before {first.lower()} is done on {a['end']}")
     start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
     late = [r['task'] for r in T.values() if r['end'] >= start]
     bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
@@ -646,6 +652,7 @@ def plant(P, X, B, build):
         if f(r['pieces']) < 0 and not re.search('places wait|options that', r['step'])
     }
     chosen = {r['part_number'] for r in table('Parts/choice.csv') if r['machine'] in P.work}
+    T0 = {r['task']: r for r in X['Plan/before.csv']}
     sensor = next(r['item'] for r in X['order.csv'] if r['item'] in chosen - taken and f(r['quantity']) > 2)
     # every hatch opens to the aisle today, so the faults turn one round to the hall
     hall = X['Frame/openings.csv'][0]
@@ -713,6 +720,9 @@ def plant(P, X, B, build):
         ('a part leaves the cell for another reason', lambda Y: put(Y, 'Making/used_mill.csv', dict(why='corner'), made_by='^second')),  # fmt: skip
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
+        ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
+        ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
+        ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),
         ('the own spindle goes into the cell without its run in the box', lambda Y: drop(Y, 'Plan/before.csv', task='^Spindle$')),  # fmt: skip
         ('nobody turns the parts that the lathe cell leaves', lambda Y: drop(Y, 'Plan/before.csv', task='^Turned parts$')),  # fmt: skip
