@@ -124,6 +124,14 @@ jobs:
           - Gauge/src/test_findpart.py 49 --share 2/2
           - src/celltouch.py Gauge Lathe Lift --procs 4
           - src/celltouch.py Mill --procs 4
+          - src/cellpallets.py Mill --procs 4 --share 1/2
+          - src/cellpallets.py Mill --procs 4 --share 2/2
+          - src/cellpallets.py Mill --procs 4 --aside --share 1/2
+          - src/cellpallets.py Mill --procs 4 --aside --share 2/2
+          - src/cellpallets.py Mill --test
+          - Mill/src/widest.py
+          - Mill/src/widest.py LongMill
+          - Mill/src/widest.py --test
           - Axis/src/lists.py --test
           - Axis/src/nests.py --test
           - src/cellsheetcheck.py
