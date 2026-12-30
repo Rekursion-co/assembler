@@ -2223,8 +2223,8 @@ def drawn_faults(S, t):
     some = [s for s in S if len(s.group) > 1 and any(one_more(s)[0] in x for x, _ in s.spans)]
     s3 = (some or S)[0]
     yield 'the wrong quantity', s3, lambda d: swap(d, s3.number - 1, *one_more(s3))
-    s4 = next(s for s in S if 'EN AW-6082' in s.said)
-    yield 'the wrong material', s4, lambda d: swap(d, s4.number - 1, 'EN AW-6082', 'EN AW-5754')
+    s4, mat = next((s, m) for m in ('EN AW-6082', 'POM-C') for s in S if m in s.said)  # the tool clip is of plastic
+    yield 'the wrong material', s4, lambda d: swap(d, s4.number - 1, mat, 'EN AW-5754')
     m = re.search(r'Mass ([\d.]+) kg', s4.said)[0]
     yield 'the wrong mass', s4, lambda d: swap(d, s4.number - 1, m, 'Mass 9.99 kg')
     m5 = re.search(r'Scale [\d.]+:[\d.]+', s4.said)[0]
@@ -2352,6 +2352,8 @@ def list_faults(t, F):
     other = {a: next(b for b, (k, w) in SIDES.items() if (k, -w) == SIDES[a]) for a in SIDES}
 
     def through(F):
+        if len(F['sequence.csv']) < 2:
+            raise StopIteration  # one part alone may come from any side
         for q in F['sequence.csv']:
             q['comes_from'] = other.get(q['comes_from'], '')
 
@@ -2622,7 +2624,7 @@ def test(name):
         G = {k: [dict(r) for r in v] if isinstance(v, list) else v for k, v in F.items()}
         try:
             change(G)
-        except StopIteration:
+        except (StopIteration, IndexError):
             out.append((what, None if t.name in SMALL else []))
             continue
         out.append((what, sorted(set(group[g](t, G)) - base[g])))
@@ -2630,7 +2632,7 @@ def test(name):
         hit = []
         try:
             u = Tables(name, lambda T: hit.extend(change(T)))
-        except StopIteration:
+        except (StopIteration, IndexError):
             out.append((what, None if t.name in SMALL else []))
             continue
         V = World(u)
