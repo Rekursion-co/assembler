@@ -1,5 +1,6 @@
 """The list of jobs for one product through the whole line, and the sender that starts the machines in order. The list is inputs/line.csv: machine, job, what has to be finished before, what a person does by hand, which verdicts
 have to be good. Trays are carried by a person. The machine starts only after the person has confirmed the hand-over on the page.
+The list inputs/line_aisle.csv makes the same product without N18: a person or a robot takes the board on its carrier by the handle from machine to machine along the aisle (python run.py --aisle).
 rules: a job is written to the disk before it is sent, and is never sent twice. After a restart every step that was at work waits for a person. A bad verdict or a dropped job stops this product, and nothing after it starts.
 N18 carries the board to N16, N08 and N09. It stands still at each of them until that machine has finished and is home again (column "at").
 """
@@ -21,8 +22,8 @@ WORD = dict(
 )
 
 
-def table():
-    return list(csv.DictReader(open(B / 'inputs/line.csv', encoding='utf-8-sig', newline='')))
+def table(name='line'):
+    return list(csv.DictReader(open(B / f'inputs/{name}.csv', encoding='utf-8-sig', newline='')))
 
 
 def waits(C, T=None):
@@ -84,6 +85,8 @@ class Line:
         if s.path and s.path.exists():
             d = json.loads(s.path.read_text(encoding='utf-8'))
             s.unit, s.st = d['unit'], d['steps']
+            if s.st and set(s.st) != {r['step'] for r in s.T}:
+                raise SystemExit(f'{s.unit} was started with the other list of steps. Start the program with that list')
             for n, q in s.st.items():
                 if q['state'] in ('send', 'run', 'back'):
                     s._to(n, 'look', 'the program ended during this step. Look at the machine and at the piece')
@@ -251,7 +254,12 @@ class Line:
 
 
 if __name__ == '__main__':
-    P = json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines']
-    w, bad = waits(P)
-    print(len(table()), 'steps, places to wait', w, '| wrong:', bad)
-    sys.exit(1 if bad else 0)
+    import products
+
+    P = products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8')))['machines']
+    wrong = 0
+    for name in ('line', 'line_aisle'):
+        w, bad = waits(P, table(name))
+        wrong += len(bad)
+        print(f'{name}:', len(table(name)), 'steps, places to wait', w, '| wrong:', bad)
+    sys.exit(1 if wrong else 0)
