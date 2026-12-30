@@ -358,6 +358,15 @@ The first four parts have to be right before the others start. The beam of the l
 
 **After the bench test, and before the first job:** measure for an hour whether the computer of the cell keeps time, `python run.py Lathe --pace`. [Section 2](#how-evenly-the-computer-has-to-run) says how. The limit is 50 ms, and the cell does not start without it.
 
+**Then stop the cell while its axes look for their home switches** (finding F222). In the simulation such a stop once left an axis up to 2 mm beside its mark. The bench test looks at the switches in its own way, so do this with the program that runs the cell, at the first cell that is built:
+
+1. Bring all axes home. Set a dial gauge against one of them so that you can read it through the window, and turn it to 0.
+2. Switch the mains of the cabinet off and on, press the blue button, put the first job into the list and press *Go*. The page says *homing*, and one axis after the other goes a few millimetres or degrees to and fro.
+3. Stop the cell while the axis with the gauge moves: the first time with the stop button, the second time open the hatch, the third time use the mains switch. Bring the cell back and press *Go on*.
+4. As soon as the page no longer says *homing*, press the stop button again and read the gauge. It has to show 0, at most 0.05 mm beside.
+
+Do that at each axis with a home switch, and write what the gauge showed into the finding. With more than 0.05 mm the cell gets no job.
+
 **Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
 
 ## After a stop
