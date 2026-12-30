@@ -4,3 +4,4 @@ dowel pin 6x14,0.15,0.0031,guess,"ISO 8734, hardened, sold in bags. No price see
 dowel pin 8x70,0.8,0.0276,guess,"ISO 8734, 8 m6 x 70. No price seen, assumption"
 spring plunger M4 with pin,3,0.001,guess,"pin of plastic or steel of 1.5 mm, stroke 1.5 mm, body 15 mm long. No price seen, assumption"
 set screw M5x6,0.1,0.001,guess,"ISO 4026, 45H, in boxes. Guess"
+hexagon key 2,0.8,0.002,guess,"ISO 2936, long pattern, 2 mm across flats. No price seen, assumption"
