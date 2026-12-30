@@ -243,9 +243,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 242,Xsensors,8.1,Spindle water,1,W Spindle water,core 1,0.34,1.1,24,0.02,0.01,no,1 while water flows
 243,Spindle water,2,X1,11,W Spindle water,core 2,0.34,1.1,24,0.02,0.01,no,1 while water flows
 244,X1,11,M4,5,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while water flows
-245,Xsensors,8.2,Probe,+,W Probe,core 1,0.34,2.6,24,0.02,0.02,no,1 while the probe is touched
-246,Probe,-,X0,9.2,W Probe,core 2,0.34,2.6,24,0.02,0.02,no,1 while the probe is touched
-247,Probe,out,X1,12,W Probe,core 3,0.34,2.6,24,0.02,0.02,no,1 while the probe is touched
+245,Xsensors,8.2,Probe,+,W Probe,core 1,0.34,4.8,24,0.02,0.05,no,1 while the probe is touched
+246,Probe,-,X0,9.2,W Probe,core 2,0.34,4.8,24,0.02,0.05,no,1 while the probe is touched
+247,Probe,out,X1,12,W Probe,core 3,0.34,4.8,24,0.02,0.05,no,1 while the probe is touched
 248,X1,12,M4,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the probe is touched
 249,Xoutputs,2.1,Work light,+,W Work light,core 1,0.5,4.2,24,0.42,0.57,no,light
 250,Work light,-,M4,10,W Work light,core 2,0.5,4.2,24,0.42,0.57,no,light

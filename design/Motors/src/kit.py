@@ -5,6 +5,7 @@ Every part belongs to a group. A group stands still or hangs on an axis, which h
 """
 
 import csv
+import io
 import math
 import pathlib
 
@@ -23,11 +24,14 @@ def table(path):
 
 
 def write(path, rows, head=None):
-    (HOME / path).parent.mkdir(exist_ok=True)
-    with open(HOME / path, 'w', newline='', encoding='utf8') as f:
-        w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
-        w.writeheader()
-        w.writerows(rows)
+    f = io.StringIO()
+    w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+    to, new = HOME / path, f.getvalue().encode('utf8')
+    to.parent.mkdir(exist_ok=True)
+    if not to.exists() or to.read_bytes() != new:  # a table that is the same stays untouched, another check may be reading it
+        to.write_bytes(new)
 
 
 def box(x0, x1, y0, y1, z0, z1):

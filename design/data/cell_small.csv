@@ -104,11 +104,11 @@ Axis,"tin solder, 50 g",0.5,g,Gauge,1,Tray pad board
 Axis,glue and steel sheet for the probe,0.2,sets,Gauge,1,"Upright torque ring, Side torque ring"
 Axis,nut M8,4,pieces,Axis,5,Leg plug (4)
 Axis,"shim rings 6 x 12, 0.1 to 1 mm, a set",1,sets,Axis,1,Jaw screw end ring
+LongMill,"contact glue, 30 ml",4,ml,LongMill,1,"Probe, Chip bin felt"
 LongMill,"retaining compound 638, 10 ml",0.3,ml,Motors,1,"Radiator fan wheel, Suction wheel"
 LongMill,"thread lock 222, low strength, 10 ml",1.1,ml,Motors,1,"X nut ring, Z nut ring, Hub set screw (2), Clip screws (16), Y nut ring (2)"
 LongMill,"thread lock 243, middle strength, 10 ml",0.6,ml,Motors,1,"Spindle nut, Spindle shaft nut"
 LongMill,"epoxy with steel, 283 g",660,g,LongMill,3,"Y rail seat left, Y rail seat right, Side beam left, Side beam right, Spindle motor, Spindle magnets, Spindle sensor, Side beam filling left, Side beam filling right, Beam cap (2), Stop pad (8)"
-LongMill,"contact glue, 30 ml",3,ml,LongMill,1,Chip bin felt
 LongMill,"heat paste, 10 g",1.4,g,Motors,1,Suction drive
 LongMill,"felt strip 14 x 2, self adhesive, 10 m",45.8,m,LongMill,5,"Suction lid, Housing left (3), Housing front, Housing back, Housing roof (3), Sill apron (2)"
 LongMill,felt strip,1,pieces,LongMill,1,"Chip bin slide, Chip bin felt"
