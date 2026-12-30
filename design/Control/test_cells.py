@@ -1385,6 +1385,7 @@ def more_axis(film):
         out += [
             ('the axis runs too stiff', own(drag=0.12), t, ['are allowed: a bearing']),
             ('the axis is blocked', own(drag=0.45), t, ['blocked']),
+            ('the axis jams while it runs', own(drag=0.45), t + 40, ['blocked or far too stiff']),
             ('the coupling of the axis is loose', own(drag=0.0), t, ['next to no torque']),
             ('the nut of the axis has play', own(play=0.06), t, ['of play']),
             (

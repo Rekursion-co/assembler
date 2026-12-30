@@ -43,6 +43,7 @@ RISE = 6  # looks until a bit turns evenly
 SOUND = 0.85, 1.25  # shares of the wanted torque between which a screw is right
 OFF = 0.12  # Nm that a torque ring may show without a load
 NEARBY = 3.0  # mm before the probe at which the carriage of the axis slows down
+SEARCH = 2.0  # turns of its motor a second while an axis looks for its home mark. From there it stops within QUICK, and a bought unit has only 2.5 mm left behind its mark
 NEAR, FEEL = (
     5.0,
     1.0,
@@ -126,7 +127,12 @@ class Orders:
         if t['hit'] is None:
             t['hit'] = getattr(s, '_see_' + t['see'][0])(*t['see'][1:]) or None
             if t['hit']:
-                [s.bus.halt(d, QUICK) for n in s.moving for d in A[n]['drives']]
+                for n in s.moving:
+                    for d in A[n][
+                        'drives'
+                    ]:  # an axis on the tray slows down as fast as its motor can: stopped harder it lags, and that would count as a broken drive
+                        soft = s.was.get(d, (0, 0, 0.0))[2] / A[n]['per_mm'] / A[n]['a'] if t['see'][0] in ('stiff', 'evenly') else 0.0  # fmt: skip
+                        s.bus.halt(d, max(QUICK, soft))
         elif all(s.bus.standstill(d) for n in s.moving for d in A[n]['drives']):
             s.goal.update({n: round(s.stands(n), 4) for n in s.moving})
             s.moving, s.seek, s.since = {}, False, 0.0
@@ -593,7 +599,7 @@ class Orders:
                 q['ph'] = 'mark'
                 s.bus.met(d, True)
                 way = r['stroke'] + 40.0
-                sec, up = s.went(r, way, 15.0)
+                sec, up = s.went(r, way, SEARCH * r['lead'])
                 return s.creep({n: round(s.goal[n] - 360.0 * way / r['lead'], 3)}, sec, ('mark', r, d), up)  # fmt: skip
             if s.t - q['t'] > 3.0:
                 s.latch = f"The motor of the axis in place {r['place']} does not answer: look whether it is plugged into the tray and whether the pins of the tray are clean ({s.bus.error(d) or n})"
