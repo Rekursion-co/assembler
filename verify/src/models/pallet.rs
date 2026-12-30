@@ -80,7 +80,8 @@ pub fn loaded_of(d: &Design, folder: &str, flanks: &str) -> Vec<Loaded> {
                     let low = &f[if turned { "short" } else { "long" }];
                     // no program at hand: outline programs never come lower than 8 mm
                     let low = if low.is_empty() { 8.0 } else { num(low) };
-                    let high = w.f("z") + f.f("thicker");
+                    // the long mill takes no blank that is thicker than its program knows, and its table has no such column
+                    let high = w.f("z") + f.get("thicker").map_or(0.0, num);
                     Blank { name: name.into(), work: w, u: at[0], v: at[1], a, b, high, low, clamps: vec![] }
                 })
                 .collect();

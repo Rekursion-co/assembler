@@ -250,7 +250,9 @@ def readme(P, X, fact, out):
     late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127)."] if slow else []  # fmt: skip
     wire, vice = X['Making/wire_shop.csv'], X['Making/used_mill.csv']
     far = sum(r['made_by'].startswith('a shop') for r in vice)
-    far = f' {far} of them are larger than the used mills reach, so a shop with a larger mill makes them.' if far else ''
+    far = (
+        f' {far} of them are larger than the used mills reach, so a shop with a larger mill makes them.' if far else ''
+    )
     most = ', '.join(f'{n} x {w}' for w, n in C.Counter(r['why'] for r in vice).most_common(4))
     n = sum(r['made_by'] == 'mill cell and hand' for r in wire)
     plastic = (
