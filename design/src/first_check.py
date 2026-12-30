@@ -241,11 +241,25 @@ def counted(P, X, B):
     here = bare(first_wire.kinds([w for w in X['Electrical/connections.csv'] if theirs(w['from_device'], w['to_device'], w['use'])]))  # fmt: skip
     block = lambda k: 'F#' in k[1:3]  # with fresh numbers the fuses fill fewer blocks, here they keep their ways
     bad = [f'connections.csv: {here[k]} wires from {k[1]} to {k[2]} in {k[0]}, by the rule {B.second[k]}' for k in sorted(set(here) | set(B.second)) if here[k] != B.second[k] and not block(k)]  # fmt: skip
-    used = {r['block'] for r in X['Electrical/terminals.csv']}
-    ends = [{w['from_device'], w['to_device']} for w in X['Electrical/connections.csv'] if w['cabinet'] == 'power']
-    for b in sorted(used):
-        if not any(b in e and any(re.match(r'G(:|\d)', str(d)) for d in e) for e in ends):
+    # a supply has two clamps for its plus, so its third block hangs on the plus of the first one: go on from block to block
+    plus = C.defaultdict(set)
+    for w in X['Electrical/connections.csv']:
+        if w['cabinet'] == 'power' and re.fullmatch(r'F\d+', w['to_device']) and w['to_terminal'] == '+':
+            plus[w['from_device']].add(w['to_device'])
+    fed = C.defaultdict(set)
+    for s in [d for d in plus if re.match(r'G(:|\d)', d)]:
+        go = [s]
+        while go:
+            for b in plus.get(go.pop(), ()):
+                if s not in fed[b]:
+                    fed[b].add(s)
+                    go.append(b)
+    for b, s in sorted({(r['block'], r['in_from']) for r in X['Electrical/terminals.csv']}):
+        want = {'G9' if s == 'battery unit' else 'G:' + s}
+        if not fed[b]:
             bad.append(f'connections.csv: no supply feeds the fuse block {b}')
+        elif fed[b] != want:
+            bad.append(f"connections.csv: {' and '.join(sorted(fed[b]))} feeds the fuse block {b}, terminals.csv says {s}")
     return bad
 
 
@@ -680,6 +694,8 @@ def plant(P, X, B, build):
         ('a wire ends at an empty place', lambda Y: put(Y, E + 'connections.csv', dict(to_device=row(Y, E + 'layout.csv', cabinet='^D1$', state='^(?!in place)')['device']), cabinet='^D1$')),  # fmt: skip
         ('a wire is lost', lambda Y: drop(Y, E + 'connections.csv', cabinet='^D2', from_device='^D2-0')),
         ('a fuse block without a supply', lambda Y: [Y[E + 'connections.csv'].remove(w) for w in list(Y[E + 'connections.csv']) if 'F3' in (w['from_device'], w['to_device'])]),  # fmt: skip
+        ('the third fuse block of a supply hangs on nothing', lambda Y: Y[E + 'connections.csv'].remove(row(Y, E + 'connections.csv', from_device=r'^F\d+$', to_device=r'^F\d+$', to_terminal=r'^\+$'))),  # fmt: skip
+        ('the third fuse block hangs on the block of another supply', lambda Y: put(Y, E + 'connections.csv', dict(from_device='F1'), from_device=r'^F\d+$', to_device=r'^F\d+$', to_terminal=r'^\+$')),  # fmt: skip
         ('a part number that no page knows', lambda Y: put(Y, 'order.csv', dict(part_number='XX-99'), group='^cell', how='^catalogue', item='^bearing')),  # fmt: skip
         ('two wires with one number', lambda Y: Y[E + 'connections.csv'].append(dict(Y[E + 'connections.csv'][5]))),
         ('all motors on one supply', lambda Y: [r.update(breaker=d0['breaker']) for r in Y[E + 'drives.csv']]),

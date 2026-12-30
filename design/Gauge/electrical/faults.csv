@@ -115,7 +115,7 @@ Reset button contact 13-14 always open,no,,when this part is used next
 "wire 74 broken, X24B:+ to power K5:41",no,,at the next start
 "wire 75 broken, power K5:44 to A10:19",no,,at the next start
 "wire 76 broken, power K2:14 to A10:20",no,,at the next start
-"wire 77 broken, power X0:0 to X0C:0",no,,at the next start
+"wire 77 broken, power X0V:0 to X0C:0",no,,at the next start
 "wire 284 broken, A12:13 to XA:75",no,,at the next start
 "wire 285 broken, XA:75 to Lock:door 1",no,,at the next start
 "wire 286 broken, Lock:door 2 to XA:76",no,,at the next start
@@ -258,7 +258,7 @@ Lock:door 2 touches Lock:E2,no,,at the next start
 Lock:bolt 1 touches Lock:bolt 2,no,,when this part is used next
 Lock:bolt 1 touches Lock:E2,no,,at the next start
 Lock:bolt 2 touches Lock:E2,no,,at the next start
-power K2:14 touches power X0:0,no,,at the next start
+power K2:14 touches power X0V:0,no,,at the next start
 power K5:41 touches power K5:44,no,,when this part is used next
 Open button:11 touches Open button:12,no,the cell does not stop; the hatch stays locked,when this part is used next
 Open button:11 touches Open button:13,no,the hatch stays locked,at the next start
