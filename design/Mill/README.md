@@ -72,7 +72,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 3,971 sides of 1,660 pieces on 424 pallets, with 1,316 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into ten fillings of the disc, and people come 70 times to change cutters |
+| Does every blank find a place? | Yes, 3,971 sides of 1,660 pieces on 424 pallets, with 1,316 rows. Eleven bars more carry no clamps: the row behind each of them leans on it, and the blanks that stood in front of it go to a used mill. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into ten fillings of the disc, and people come 70 times to change cutters |
 | Does a tool leave its clip straight? | Yes. The disc turns with the spindle for the first 24 mm, and clip and holder stand 0.7 mm in each other at most: so far each lip gives way. If the disc or the axis hangs, the unit stops with the holder 0.65 mm beside its clip, and a person looks at the clip. We make the clips ourselves, and trial P34 bends one 2,000 times |
 | What if a blank lies askew? | The probe touches it from three sides and from above, and the program moves with it. Up to 0.9 mm beside its place is allowed. More, or a silent probe, stops the mill and a person looks. Trial P35 measures how exact that is |
 | Does the spindle pass every neighbour? | Yes. Its nose is 80 mm wide and hangs low over a thin blank, so a higher one beside it needs room. One table says how low nose, nut and nozzle come in each program, and the plan, the control program and a check read it |
