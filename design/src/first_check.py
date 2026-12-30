@@ -428,6 +428,27 @@ def days(P, X, B):
     return bad
 
 
+def stood_in(P, X, B):
+    """What its maker sends late has something that stands in for it, as many of them, and only the motors that cannot do with it wait."""
+    bad, T = [], {r['task']: r for r in X['Plan/before.csv']}
+    t = (H / 'Control/pull.py').read_text(encoding='utf-8')
+    rough = set(re.findall(r"'(\w+)'", re.search(r'^BRIDGE = (.*)$', t, re.M)[1]))
+    wires = {r['motor'] for r in table('Control/cells/pull.csv')}
+    for q in table('inputs/first_late.csv'):
+        n = {k: sum(f(r['quantity']) for r in X['order.csv'] if (r['group'], r['item']) == (q['group'], q[k])) for k in ('item', 'stand_in')}  # fmt: skip
+        bad += [f"order.csv: {n[k]:g} x {q[k]}, inputs/first_late.csv says {q['pieces']}" for k in n if n[k] != f(q['pieces'])]  # fmt: skip
+        if set(q['kinds'].split()) != wires - rough:
+            bad.append(f"first_late.csv: {q['kinds']} wait for the {q['item']}, Control/pull.py says {' '.join(sorted(wires - rough))}")  # fmt: skip
+        here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['item']), default='')
+        s = T.get('Small motors')
+        if not s or s['start'] <= here:
+            bad.append(f"before.csv: the small motors start on {s and s['start']}, the {q['item']} comes on {here}")
+        here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['stand_in']), default='')
+        if not here or T['Motors proof']['start'] <= here:
+            bad.append(f"before.csv: the motor cell runs before the {q['stand_in']} is here")
+    return bad
+
+
 def frame_pieces(X, parts):
     """The frame of the first line: as many pieces of each kind as frame_parts.csv keeps, steel on the order for exactly these, in one grade."""
     bad, n = [], C.Counter()
@@ -611,6 +632,7 @@ def trialled(P, X, B):
 
 RULES = (
     money,
+    stood_in,
     buyable,
     numbers,
     complete,
@@ -786,6 +808,9 @@ def plant(P, X, B, build):
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
+        ('nothing stands in for the late load cell', lambda Y: drop(Y, 'order.csv', item='FX293X-040B-0025-L')),
+        ('small motors are wound before their load cell is here', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start']), task='^Small motors$')),  # fmt: skip
+        ('the late load cell is ordered once', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item='FX293X-040B-0010-L')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
         ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),

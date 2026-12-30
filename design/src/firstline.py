@@ -99,7 +99,7 @@ def earlier(R, G, pre, D, clock):
             continue
         g = r['group']
         c = g[5:] if g.startswith('cell ') else ''
-        need = start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
+        need = start['Small motors'] if first_order.late(r) and 'Small motors' in start else start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
         wait = goods_in
         early = next((t for k, t in EARLY.items() if r['item'].startswith(k)), None)
         if early:
@@ -147,6 +147,16 @@ def other_way(P, B, T, R, info):
     R = [dict(r) for r in R]
     G, when, _, _, held = first_order.plan(R, not first_order.cells_first())
     return first_days.start_day(G, when, first_days.before(P, B, T, G, R, info, held))[0]
+
+
+def in_stock(pre, ready, first):
+    """The day when the clock would start if a shop had what comes late: the small motors would follow the others at once."""
+    T = {r['task']: r for r in pre}
+    if 'Small motors' not in T:
+        return first
+    s = T['Small motors']
+    d = max([r['end'] for r in pre if r is not s] + [T['Line motors']['end'] + (s['end'] - s['start'])]) + dt.timedelta(1)
+    return min(first, d + dt.timedelta(-d.weekday() % 7))
 
 
 def build(P, out=HOME, days=True):
@@ -215,7 +225,7 @@ def build(P, out=HOME, days=True):
     for k, n in (('cut', 'cut_list'), ('bars', 'frame_cuts'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('used_mill', 'used_mill')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
-    facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info))  # fmt: skip
+    facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info), stock=in_stock(pre, ready, first))  # fmt: skip
     return X, B, T, facts
 
 
@@ -241,6 +251,17 @@ def text(rows):
 def back(t):
     """What somebody reads who opens the file."""
     return list(csv.DictReader(io.StringIO(t)))
+
+
+def late_one(X, fact):
+    """What the maker sends late, what stands in for it, and the day without this wait."""
+    out = []
+    for q in table('inputs/first_late.csv'):
+        r = next(r for r in X['order.csv'] if r['item'] == q['item'])
+        s = next(r for r in X['Plan/before.csv'] if r['task'] == 'Small motors')
+        gain = '' if fact['stock'] >= fact['first'] else f" If a shop has it in stock, the clock starts on {fact['stock']}: ask on the first day."
+        out.append(f"- **One part comes late.** The maker of the {q['item']} needs 36 weeks, so it comes on {r['there_on']}. The {q['stand_in']} has the same body and stands in for it. Only the small motors ({', '.join(q['kinds'].split())}) wait: {s['start']} to {s['end']}.{gain} Nobody has asked a shop yet.")  # fmt: skip
+    return out
 
 
 def readme(P, X, fact, out):
@@ -333,6 +354,7 @@ def readme(P, X, fact, out):
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         *late,
         way,
+        *late_one(X, fact),
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire.{plastic} Nobody has quoted yet.",  # fmt: skip
         f"- **Parts for the used mills.** The mill cell leaves {len(vice)} parts that a person clamps on a used mill: {sum(f(r['mill_h']) for r in vice):.0f} h at the machine by calculation, and they are in the days above.{far} The reasons met most often: {most}. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.",  # fmt: skip
         f"- **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: {sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')} parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, " + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip

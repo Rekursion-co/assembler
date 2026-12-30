@@ -462,6 +462,8 @@ def motors(B):
     for r in table(M + 'inputs/material.csv'):
         if r['how'] == 'cell':
             B.add('motors', 1, f(r['usd']), CELL, who='motor cell', group='cell Motors', item=r['item'], unit='set', how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
+    for r in table('inputs/first_late.csv'):
+        B.add('motors', int(r['pieces']), f(r['stand_in_USD']), CELL, who='motor cell, until the finer one is here', group=r['group'], item=r['stand_in'], what=f"stands in for the {r['item']}, which its maker sends late", how='catalogue', maker=r['maker'], part_number=r['part_number'], specification=r['what'], source=r['link'], seen='search', note=r['basis'], price_is=r['price_is'])  # fmt: skip
     drive(B, 'motors', 'Motors', math.ceil(drives / 4), f'{say(drives)} step motors')
     B.motors, B.cell_motors = count, cellneed
 
@@ -1304,6 +1306,11 @@ def waits_for(r):
     return sorted((t['trial'] for t in table('inputs/first_trials.csv') if t['holds_back'] and re.fullmatch(t['holds_back'], label(r))), key=lambda t: int(t[1:]))  # fmt: skip
 
 
+def late(r):
+    """This line takes its maker so long that something stands in for it: inputs/first_late.csv. It is ordered on the first day."""
+    return any(r['group'] == q['group'] and r['item'] == q['item'] for q in table('inputs/first_late.csv'))
+
+
 def seller(r):
     return next((s for s in shops() if re.fullmatch(s['match'], r['maker']) and re.fullmatch(s['part'] or '.*', r['item'])), None)  # fmt: skip
 
@@ -1351,12 +1358,14 @@ def plan(R, fast=None):
     whole = [
         r for r in L if 'P' in r['trial'] and r['first_pieces'] >= r['quantity']
     ]  # nothing is left to be ordered later
-    held = [] if fast else [r for r in L if r not in whole and waits_for(r)]
-    rest = [r for r in L if r not in whole and r not in held]
+    slow = [r for r in L if late(r)]
+    held = [] if fast else [r for r in L if r not in whole and r not in slow and waits_for(r)]
+    rest = [r for r in L if r not in whole and r not in slow and r not in held]
     here = [t for t in T if any(t['trial'] in r['trial'].split() and t['group'] == r['group'] for r in L)]
     left_out = [t for t in T if t not in here]
     G, days, lost = buying.plan(rest, buying.dates(), shops(), [t for t in here if t['trial'].startswith('T')])
     bring(G, whole, first, 'nothing: pieces of the trials P12 to P35')
+    bring(G, slow, first, 'nothing: the maker needs long, and another one stands in')
     return G, days, lost, left_out, held
 
 

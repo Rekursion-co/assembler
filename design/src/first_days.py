@@ -291,10 +291,17 @@ class Days:
 
 
 def arrival(G, R, group):
-    """The day when the last line of this group is here, and what comes last."""
+    """The day when the last line of this group is here, and what comes last. A line for which another one stands in holds only what asks for it."""
+    if group is not first_order.late:
+        R = [r for r in R if not first_order.late(r)]
     here = {(str(g['order_on']), g['supplier'], str(g['latest_order'])): g['arrives'] for g in G}
     L = [(here[str(r['order_on']), r['supplier'], str(r['latest_order'])], r['supplier']) for r in R if r['order_on'] and group(r)]  # fmt: skip
     return max(L) if L else (None, '')
+
+
+def small_motor(kind):
+    """The motor in a thing that the motor cell makes: A15G is a gripper with an M15, M36P a pump with an M36."""
+    return {'A15': 'M15', 'A15G': 'M15', 'A15L': 'M15L'}.get(kind, kind)
 
 
 def pallet_hours(h):
@@ -390,7 +397,12 @@ def before(P, B, T, G, R, info, held=()):
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
-    m = sum(B.motors.values())
+    kinds = {k for r in table('inputs/first_late.csv') for k in r['kinds'].split()}
+    # an actuator A15 has the motor M15 in it
+    small = sum(n for k, n in B.motors.items() if small_motor(k) in kinds)
+    m = sum(B.motors.values()) - small
+    if small:
+        put('Small motors', f'Change the load cells of the motor cell, then make {say(small)} small motors: their thin wire needs the finer one', 'assembler', 1, 2 + small * 0.1, ['Line motors'], first_order.late, days=small * per * 7 / h['days_a_week'] * h['cells_rest'], proof='1 kg on the wire shows 13.7 N, then trial P15 for each kind', book='./Making/own_motors.csv')  # fmt: skip
     put('Line motors', f'Motor cell makes {say(m)} motors, pumps, fans and small drives of the line', 'assembler', 1, m * 0.1, ['Motors proof', 'Gauge motors'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
     put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
