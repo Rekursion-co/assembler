@@ -1,7 +1,7 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, clamps.csv, sheet.csv, fillings.csv, parts_in_reach.csv, reach.csv and leaves.csv, the parts that the cell does not make, each with the reason. shop.py says who makes them.
 
 python design/Mill/src/plan.py [--keep] [--better SECONDS] [--leaves]. --better looks for better weights than LIKE and writes nothing. --leaves only writes leaves.csv.
---keep: only a few parts have come or gone. All pallets stay as they are, but for those that lose a blank or get a new one.
+--keep: only a few parts have come or gone. All pallets stay as they are, but for those that lose a blank or get a new one, and those where the probe needs more room.
 Needs in data/: work.csv of work.py, sides.csv of sides.py, flanks.csv of flanks.py, room.csv of space.py, proof.csv of outlineproof.py or of `verify mill proof`, and drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix.
 The work needs more kinds of cutters than the disc holds, and a person changes them. So the kinds are sorted into a few fillings of the disc, as few as possible,
@@ -16,6 +16,7 @@ which side is up, and on which pallet it comes back. Each piece has a number tha
 
 import bisect
 import collections
+import copy
 import csv
 import functools
 import itertools
@@ -510,6 +511,44 @@ def pack(sides, discs):
 NO_ROOM = 'no pallet of the last plan has room for it'
 
 
+def relaid(rows, high, more=(), often=30):
+    """The blanks of these rows once more on one pallet, and some more. None: they do not go together.
+    Each blank stays in its row and only changes its place there, because the rows were full before. The new ones take what is left.
+    """
+    all_ = {(s['piece'], s['program']): s['ways'] for row in rows for s in row}
+    rng, more = random.Random(sum(map(len, rows))), list(more)
+    rows = [[dict(s, ways=[w for w in s['ways'] if bool(w[3]) == s['turned']]) for s in row] for row in rows]
+
+    def with_row(p, row):
+        """This pallet with one more row, in the first order that has room."""
+        for _ in range(80):
+            q = copy.copy(p)
+            q.cut, q.pieces = set(p.cut), set(p.pieces)
+            for k, s in enumerate(row):
+                on = next(i for i, r in enumerate(q.rows) if any(o['program'] == row[0]['program'] and o['piece'] == row[0]['piece'] for o in r['sides'])) if k else None  # fmt: skip
+                if not q.takes(s, on):
+                    break
+            else:
+                return q
+            rng.shuffle(row)
+        return None
+
+    for _ in range(often):
+        p = Pallet(True)  # how high it may be counts at the end, when each row lies in its place
+        for row in rows:
+            p = p and with_row(p, row)
+        if p and all(any(p.takes(s, i) for i in (*range(len(p.rows)), None)) for s in more) and (high or not p.empty_above()):  # fmt: skip
+            p.may_be_high = high
+            for s in (s for row in p.rows for s in row['sides']):
+                s['ways'] = all_.get((s['piece'], s['program']), s['ways'])
+            return p
+        for row in rows:
+            rng.shuffle(row)
+        rng.shuffle(rows)
+        rng.shuffle(more)
+    return None
+
+
 def numbers():
     """{part: numbers of its pieces} in the last plan. A blank keeps the number that a person wrote on it."""
     out = collections.defaultdict(set)
@@ -530,7 +569,7 @@ def again(good):
         at[r['pallet']].append(r)
     for r in bars:
         on[r['pallet']].append(r)
-    jobs, less, more = [], set(), set()
+    jobs, less, more, moved, crowded = [], set(), set(), set(), []
 
     def weigh(p):
         L = [s for row in p.rows for s in row['sides']]
@@ -558,11 +597,57 @@ def again(good):
         L = [s for row in p.rows for s in row['sides']]
         weigh(p)
         p.may_be_high = not L or p.empty_above()
+        # the probe may ask for more room than when this pallet was planned
+        if not alone(p.rows) or laid(p.rows) is None or any(not s['box'][0] - 1e-6 <= s['u'] <= s['box'][2] + 1e-6 for s in L):  # fmt: skip
+            crowded.append(p)
         if not jobs or jobs[-1][4] != int(r['job']):
             jobs.append((r['metal'], int(r['disc']) - 1, [], 0, int(r['job'])))
         jobs[-1][2].append(p)
     line = [(q, p) for q in jobs for p in q[2]]
     number_of = {id(p): i for i, (_, p) in enumerate(line, 1)}
+    job_at = {id(p): q for q, p in line}
+    lying = lambda p: [w['sides'] for w in p.rows]  # noqa: E731
+    without = lambda L, s: [w for w in ([o for o in row if o is not s] for row in L) if w]  # noqa: E731
+
+    def may_go(s, a, b):
+        """May this side go from job a to job b? They have the same cutters, and the piece keeps the order of its sides."""
+        if a[:2] != b[:2] or s['sized']:
+            return False
+        at = [q[4] for q, p in line for row in p.rows for o in row['sides'] if o['piece'] == s['piece'] and o is not s]
+        return all(b[4] - k >= APART if a[4] > k else k - b[4] >= APART for k in at)
+
+    def leaves(p):
+        """One blank of a crowded pallet goes to another one that is not far away, or two of them change places."""
+        old, mine, own_ = lying(p), job_at[id(p)], {}
+        others = sorted((o for _, o in line if o is not p and all(o is not c for c in crowded) and job_at[id(o)][:2] == mine[:2]), key=lambda o: abs(number_of[id(o)] - number_of[id(p)]))  # fmt: skip
+        for o in others[:40]:
+            for s in sorted((s for row in old for s in row), key=lambda s: s['a'] * s['b']):
+                if s['piece'] in o.pieces or not may_go(s, mine, job_at[id(o)]):
+                    continue
+                rest = without(old, s)
+                key = s['piece'], s['program']
+                if key not in own_:
+                    own_[key] = relaid(rest, p.may_be_high)
+                if s['high'] > TALL_ROOM and not o.may_be_high:
+                    continue
+                own = own_[key]
+                if own and (to := relaid(lying(o), o.may_be_high, [s], 4)):
+                    return own, o, to
+                near = sorted((t for row in lying(o) for t in row if t['piece'] not in p.pieces and may_go(t, job_at[id(o)], mine)), key=lambda t: abs(math.log(t['a'] * t['b'] / s['a'] / s['b'])))  # fmt: skip
+                for t in near[:4]:
+                    if (to := relaid(without(lying(o), t), o.may_be_high, [s], 4)) and (new := relaid(rest, p.may_be_high, [t], 4)):  # fmt: skip
+                        return new, o, to
+        sys.exit(f'pallet {number_of[id(p)]}: the probe does not come to its blanks: plan anew without --keep')
+
+    for p in crowded:
+        new, o, to = relaid(lying(p), p.may_be_high), None, None
+        if not new:
+            new, o, to = leaves(p)
+        for q, n in ((p, new), (o, to)):
+            if q:
+                q.rows = n.rows
+                weigh(q)
+                moved.add(number_of[id(q)])
 
     def enough():
         """Are there bars for this many rows?"""
@@ -582,9 +667,14 @@ def again(good):
         return False
 
     new = sorted(left.values(), key=lambda s: (-s['ways'][0][0] * s['ways'][0][1], s['program']))  # fmt: skip
+    many = collections.Counter(s['piece'] for s in good)
     for s in new:
-        if sum(q['piece'] == s['piece'] for q in good) > 1:
-            sys.exit(f"{s['program']} is not the only side of its piece: plan anew without --keep")
+        if many[s['piece']] > 1:  # its sides would have to keep their order on several pallets
+            if any(q['piece'] == s['piece'] and (q['piece'], q['program']) not in left for q in good):
+                sys.exit(f"{s['program']} is a new side of a piece that lies on the pallets already: plan anew without --keep")  # fmt: skip
+            print(s['program'], 'has more than one side and was not in the last plan: a used mill makes it as long as nobody plans anew without --keep')  # fmt: skip
+            good.remove(s)
+            continue
         ways = sorted((i not in less | more, len(s['cut'] - p.cut), i) for i, (q, p) in enumerate(line, 1) if q[0] == s['metal'] and s['cut'] <= sets[q[1] + 1] and all(sizes_of(q[2]).get(k) == v for k, v in s['sized'].items()))  # fmt: skip
         i = next((i for *_, i in ways if takes(line[i - 1][1], s)), None)
         if not i:
@@ -612,7 +702,7 @@ def again(good):
     for metal, k, L, _, job in jobs:
         shop.take(L, job)
         out.append((metal, k, L, shop.begun(), job))
-    print(len(less), 'pallets lose a blank,', len(more), 'get a new one,', len(line) - len(less | more), 'stay as they are. Changed:', *sorted(less | more))  # fmt: skip
+    print(len(less), 'pallets lose a blank,', len(more), 'get a new one, on', len(moved), 'the blanks lie in other places,', len(line) - len(less | more | moved), 'stay as they are. Changed:', *sorted(less | more | moved))  # fmt: skip
     return out, out[-1][4] - len(out)
 
 

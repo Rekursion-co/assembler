@@ -493,7 +493,7 @@ Outlines,J371_N10_servo_rail0,1,52 x 34 x 6.6,2,too thin to be turned over
 Outlines,J376_N10_nest_lift,1,98 x 27 x 20,5,no place for the clamps
 Outlines,J378_N10_guided_lift-1,1,121.8 x 88 x 80,5,too big
 Outlines,J384_N11_Z_servo_guide,1,60 x 12 x 1.5,1,no flat face at its ends
-Outlines,J386_N14_X_motor,1,382 x 64 x 43,3,no flat face at its ends
+Outlines,J386_N14_X_motor,1,382 x 64 x 43,4,no pallet of the last plan has room for it
 Outlines,J387_N14_X_motor,1,124 x 111 x 98,4,too big
 Outlines,J390_N14_-408_linear_motor,1,100 x 76 x 49,3,needs more metal along two axes
 Outlines,J392_N14_408_linear_motor,1,79 x 61 x 28,4,needs more metal along two axes
@@ -876,8 +876,8 @@ Programs,S-Utility-witness_035,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_036,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_037,1,116 x 48 x 46.92,1,too big
 Outlines,feeds_A-Regrip-cradle_Y4_bar,1,580 x 30 x 15,2,too big
-Outlines,feeds_C-Receiver_matrix_angle_1,1,16 x 16 x 14,3,no place for the clamps
-Outlines,feeds_C-Receiver_matrix_angle_2,1,16 x 16 x 14,3,no place for the clamps
+Outlines,feeds_C-Receiver_matrix_angle_1,1,16 x 16 x 14,3,no pallet of the last plan has room for it
+Outlines,feeds_C-Receiver_matrix_angle_2,1,16 x 16 x 14,3,no pallet of the last plan has room for it
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,2,too thin to be turned over
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
 Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
