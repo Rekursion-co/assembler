@@ -8,7 +8,7 @@ table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
 script,src/cellsheets.py,c9a3f78139915fc2b50fbc7de5073b60
 script,src/cellparts.py,90f80dd768c495b653b6f8dfa39ca313
-script,src/cellfix.py,31380641abd14f1d1b1c7954b5493092
+script,src/cellfix.py,cdd082dac9b742e15f815e13b81076be
 script,src/cellfold.py,0fadbec997fc06a090fa6f81b153a415
 script,src/cellmakers.py,ed72fff40864405f8137f459bc554f7b
 script,src/cellorder.py,ce0e8b1f704fca3654bc0b53fdb03ffe

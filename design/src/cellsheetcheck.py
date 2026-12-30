@@ -1206,8 +1206,8 @@ def sequence(t, F, S, world):
                 met[k] = n
         if (r['where'] == 'cell') != ('the line' in group):
             say(f"is at the {r['where']}, but it is not")
-        if r['comes_from'] and p.name not in soft:
-            hit = road(world, names, group - set(names), r['comes_from'])
+        if r['comes_from']:
+            hit = p.name not in soft and road(world, names, group - set(names), r['comes_from'])
             if hit:
                 say(f"cannot come from {r['comes_from']}, {' and '.join(sorted(hit)[:4])} in the way")
         elif r['do'] != 'lay down' and r['part'] not in shut:
@@ -1498,7 +1498,7 @@ def tubes():
     return out
 
 
-def on_the_frame(r, a, B, say, world):
+def on_the_frame(r, a, B, say, world, there):
     """Screws into threads through the wall of a bar of the frame: each in a hole of the part, in front of enough steel, off the corners of the tube, with a head that a key reaches."""
     m = int(r['screw'][1:])
     at = [np.array([float(v) for v in q]) for q in re.findall(rf'x ({NUM}) y ({NUM}) z ({NUM})', r['face'])]
@@ -1543,8 +1543,9 @@ def on_the_frame(r, a, B, say, world):
         spot = c.copy()
         spot[k] = face + w * seat
         q = types.SimpleNamespace(i=(a.name, *c), m=m, at=spot, way=np.eye(3)[k] * -w, sink=0.0)
-        if not any(not (h - {a.name}) for L in world.tries(q).values() for h in L):
-            say(f'no key reaches the screw at {where}')
+        ways = [(h & there) - {a.name} for L in world.tries(q).values() for h in L]
+        if all(ways):
+            say(f"no key reaches the screw at {where}: {' and '.join(sorted(min(ways, key=len))[:3])} in the way")
 
 
 def num_(v):
@@ -1560,15 +1561,15 @@ def on_the_line(t, F, M, bad, world):
             continue
         say = lambda x: bad.append(f"marked.csv {r['no']} {r['marked_from']}: {x}")
         a, m = t.by[r['marked_from']], int(r['screw'][1:])
-        if r['holes_in'].endswith('of the frame'):
-            on_the_frame(r, a, B, say, world)
-            continue
         at = [(float(x), k, float(v)) for x, k, v in re.findall(rf'x ({NUM}) ([yz]) ({NUM})', r['face'])]
-        if len(at) != int(r['how_many']):
+        if len(at) != int(r['how_many']) and not r['holes_in'].endswith('of the frame'):
             say(f"{len(at)} places for {r['how_many']} holes")
         below = r['hole'] == 'clear'
         step = int(r['step'])
         there = {x for q in F['sequence.csv'] if int(q['step']) == step or int(q['step']) < step and q['where'] == 'cell' for x in [q['part'], *filter(None, q['with_parts'].split(' + '))]}  # fmt: skip
+        if r['holes_in'].endswith('of the frame'):
+            on_the_frame(r, a, B, say, world, there | {'the line'})
+            continue
         for x, k, v in at:
             rear = k == 'z'  # from behind into the edge of the panel
             way, i = (1, 2) if rear else (2, 1)

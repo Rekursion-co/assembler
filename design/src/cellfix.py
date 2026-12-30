@@ -118,6 +118,34 @@ def bars():
 PANELS, BARS = [], []
 
 
+def hits_key(q, head, M, hit):
+    """What is in the way of every tool for the screw in this hole, or nothing. head: on which side of the part it is, along the axis of the hole."""
+    flat, long, short = co_key(M)
+    up = np.eye(3)[q.k] * head
+    e, f = np.eye(3)[[v for v in range(3) if v != q.k]]
+    foot = np.array(q.c, float)
+    foot[q.k] = (q.b if head > 0 else q.a) + head * 0.2
+    ring = [(r, g) for r in (1.0, 0.5, 0.0) for g in np.radians(np.arange(0, 360, 20 if r else 360))]
+
+    def rod(rad, a, b):
+        return np.array([foot + up * z + rad * r * (math.cos(g) * e + math.sin(g) * f) for z in np.arange(a, b, 1.5) for r, g in ring])  # fmt: skip
+
+    stop = hit(rod(cp.HEAD[M] / 2 + 0.3, 0, M))
+    if stop:
+        return stop
+    best = hit(np.concatenate([rod(0.7 * flat + 0.5, M, 100), rod(14.0, 104, 200)]))
+    for down, arm in ((short, long), (long, short)):
+        if not best:
+            return []
+        z = 0.6 * M + down
+        if hit(rod(0.6 * flat + 0.3, M, z)):
+            continue
+        free = [not hit(np.array([foot + up * (z + v) + r * (math.cos(g) * e + math.sin(g) * f) for r in np.arange(2.0, arm, 1.5) for v in (-0.6 * flat, 0.0, 0.6 * flat)])) for g in np.radians(np.arange(0, 360, 10))]  # fmt: skip
+        if any(all(free[(i + k) % 36] for k in range(7)) for i in range(36)):
+            return []
+    return best
+
+
 def co_key(M):
     import cellorder
 
@@ -322,26 +350,26 @@ class Fixings:
             place = ' '.join(f'{a} {N(v)}' for a, v in zip('xyz', q.c))
             other = [v for v in range(3) if v != q.k]
             near = [
-                (name, gap, wall, hi[q.k] - lo[q.k] - 2 * wall)
+                (name, gap, wall, hi[q.k] - lo[q.k] - 2 * wall, head)
                 for name, lo, hi, wall in bars()
                 if all(lo[v] + 1.5 * M <= q.c[v] <= hi[v] - 1.5 * M for v in other)
-                for gap in (lo[q.k] - q.b, q.a - hi[q.k])
+                for gap, head in ((lo[q.k] - q.b, -1), (q.a - hi[q.k], 1))
                 if -0.1 <= gap <= WASHERS
             ]
             if len(near) != 1:
                 s.fail(p.name, h['by'], f'behind the hole at {place} there are {len(near)} bars of the frame', 'Move it')
                 continue
-            name, gap, wall, inside = near[0]
+            name, gap, wall, inside, head = near[0]
             if wall < M - 0.01:
                 s.fail(p.name, h['by'], f"{r['screw']} at {place} needs {M} mm of thread, the wall has {N(wall)}", 'Take a smaller screw')
                 continue
-            G.setdefault((name, wall, inside), []).append((place, q, q.b - q.a + max(gap, 0)))
+            G.setdefault((name, wall, inside), []).append((place, q, q.b - q.a + max(gap, 0), head))
         for (name, wall, inside), Q in G.items():
-            clamp = max(c for *_, c in Q)
+            clamp = max(c for _, _, c, _ in Q)
             long = next(v for v in LENGTHS[M] if v >= clamp + min(wall, 1.5 * M))
             if inside > 0 and long - clamp - wall > inside - 1:
                 s.fail(p.name, h['by'], f"{r['screw']} x {long} meets the far wall of the {name}", 'Take a shorter screw')
-            s.marked.append(dict(long=N(long), rear=False, part=p.name, holes_in=name, marked_from=p.name, count=len(Q), screw=r['screw'], hole='thread', drill=cp.DRILL[M], thread='through', deep='through', free=N(inside) if inside > 0 else r['free'], behind='the empty tube' if inside > 0 else r['behind'], nm=cp.torque(M, 'S275'), measure=r['measure'], after=p.name, places='; '.join(t for t, *_ in Q), pts=[q for _, q, _ in Q], below=True, M=M))  # fmt: skip
+            s.marked.append(dict(long=N(long), rear=False, part=p.name, holes_in=name, marked_from=p.name, count=len(Q), screw=r['screw'], hole='thread', drill=cp.DRILL[M], thread='through', deep='through', free=N(inside) if inside > 0 else r['free'], behind='the empty tube' if inside > 0 else r['behind'], nm=cp.torque(M, 'S275'), measure=r['measure'], after=p.name, places='; '.join(t for t, *_ in Q), pts=[q for _, q, *_ in Q], heads=[h for *_, h in Q], below=False, M=M))  # fmt: skip
 
     def short(s, p, by, n, what, need):
         s.bad.append(dict(kind='fixing only in words', parts=[p.name, by], what=f'{n} holes {what} are drawn, {need} are needed', do='Draw them in the cell', weight=2, count=1, place=''))  # fmt: skip
@@ -378,7 +406,12 @@ class Fixings:
                 return [p.name for p in here if np.all((p.lo < hi) & (p.hi > lo)) and p.has(P).any()]
 
             flat, long, short = co_key(r['M'])
-            for q in r['pts']:
+            for n, q in enumerate(r['pts']):
+                if 'heads' in r:  # into a bar of the frame, from any side
+                    way = hits_key(q, r['heads'][n], r['M'], hit)
+                    if way:
+                        out.append(dict(kind='no key reaches', parts=[r['part'], *way[:3]], what=f"the {r['screw']} at {' '.join(f'{a} {N(v)}' for a, v in zip('xyz', q.c))} into {r['holes_in']}: {' and '.join(way[:3])} in the way of driver and hex key", do='Move the hole to a free place, or put this part in first with a row in inputs/cell_order.csv', weight=1, count=1, place=''))  # fmt: skip
+                    continue
                 top = q.b + 0.2  # the head stands on the part or in its pocket
                 rad = cp.HEAD[r['M']] / 2 + 0.3
                 stop = hit(column(q, rad, top, top + r['M']))

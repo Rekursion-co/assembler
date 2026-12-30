@@ -8,7 +8,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 4 places that do not work yet or need a decision, each with a proposal |
+| 1 | [open_points.csv](open_points.csv) | 6 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 340 made parts, 130 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 9 sheets for 19 parts, equal parts share one (9 pages) |
 | 4 | [holes.csv](holes.csv) | The 18 holes and bores to make, and 0 that the bought parts must have |
@@ -46,9 +46,9 @@ All places are measured in mm from the lowest corner of the part, as it is drawn
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 4 points have to be settled before parts are ordered (weight 2), 0 are worth a look (weight 3). 2 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 6 points have to be settled before parts are ordered (weight 2), 0 are worth a look (weight 3). 2 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
-- 2 fixings exist in words only, such as "two M4". Their holes are on no sheet.
+- 4 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
 - Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.

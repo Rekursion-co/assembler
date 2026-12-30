@@ -1,1 +1,10 @@
 no,weight,kind,parts,count,what,proposal,place
+A001,2,fixing only in words,Card pen,1,"""the magnet of the driver holds it in the hexagon, in place of a bit"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A002,2,fixing only in words,Collar gauge,1,"""stands on a flat plate"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A003,2,fixing only in words,Lock nut socket,1,"""waits in its nest, the bit of the lying driver takes it along"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A004,2,fixing only in words,Lock nut socket M6,1,"""waits in its nest, the bit of the lying driver takes it along"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A005,2,fixing only in words,Long key,1,"""waits in its nest, the bit takes it along"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A006,2,fixing only in words,Motor lever rest,1,"""lies on the tray"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A007,2,fixing only in words,Screw guide 10,1,"""waits in the housing, the jaws pull it out"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A008,2,fixing only in words,Screw guide 8,1,"""waits in the housing, the jaws pull it out"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
+A009,2,fixing only in words,Short key,1,"""waits in its nest, the bit takes it along"" on the floor does not say with which screws",Draw its holes in the cell and give it a row in inputs/cell_fixings.csv,
