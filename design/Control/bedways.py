@@ -28,13 +28,14 @@ def run(job):
     (name, key, par), folder = job
     q = cells.load('LongMill')
     try:
-        L = [
-            r[8] for r in longbed.rows(q, 'LongMill', dict(list=key, par=par | dict(nc=folder))) if len(r) > 8 and r[8]
-        ]
+        moves, why = cells.unplayed(q, 'LongMill', dict(list=key, par=par | dict(nc=folder)))
     except ValueError as e:
         return dict(name=name, points=0, seconds=0, fault=str(e))
+    L = [m['way'] for m in moves if 'way' in m]
     seconds = sum(track.Track(w['names'], w['points'], w['feeds'], w['accel'], w['corner']).seconds for w in L)
-    return dict(name=name, points=sum(len(w['points']) for w in L), seconds=round(seconds), fault='')
+    return dict(
+        name=name, points=sum(len(w['points']) for w in L), seconds=round(seconds), fault=why and f'{name}: {why}'
+    )
 
 
 def marks(q):
@@ -227,6 +228,22 @@ def test():
         change(q2, L)
         seen.append(bool(got := check(q2, L)))
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got)} loads, {got[0] if got else ''}")
+    # without programs: each cutter comes from the disc, is measured, and goes back
+    dry = dict(list='bed at 130 mm', par=dict(metal='alu', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[]))
+    for what, change in {
+        '': lambda B: None,
+        'between two cutters the bridge goes where nobody has played': lambda B: B.update(turns=B['turns'] - 30),
+        'the bridge comes to the bed from a place that nobody has played': lambda B: B['front'][3].update({k: z + 9 for k, z in B['front'][3].items()}),  # fmt: skip
+    }.items():
+        q2 = cells._load.__wrapped__('LongMill', None)  # a fresh one, because the lists of the other were changed above
+        change(longbed.blocks(q2, dry['list']))
+        why = cells.unplayed(q2, 'LongMill', dry)[1]
+        if what:
+            seen.append(bool(why))
+            print(f"  {'yes' if seen[-1] else 'NO '} {what}: {why[:120]}")
+        else:
+            none = none or [why] * bool(why)
+            print(f'  a dry load: {why}')
     print(f'bedways.py: {sum(seen)} of {len(seen)} planted mistakes noticed')
     return none or not all(seen)
 

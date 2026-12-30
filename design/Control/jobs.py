@@ -576,8 +576,8 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     for r in played:
         at |= {n: z for n, z in r[3].items() if n in names}
     a = (played[0][3][names[0]], played[0][3][names[1]], top)
-    # the disc of the long mill stands at the front and its bridge is slow, so there a cutter ends over the front corner of the bed, where the probe came from too
-    b = (lo0(v, 'x'), lo0(v, 'y'), top) if deep_room else (at[names[0]], at[names[1]], top)
+    # the disc of the long mill stands at the front and its bridge is slow, so there a cutter ends where it came in. From there the lists go on
+    b = a if deep_room else (at[names[0]], at[names[1]], top)
     pts = [a, (*P[0][:2], top), *P, (*P[-1][:2], top), b]
     feeds, accel = quick(q['units'][unit], names, pts, [0, *F, 0, 0])
     low = min(p[2] for p in P)
