@@ -156,7 +156,7 @@ def lines():
             )
         for j in rd(f'{d.relative_to(H)}/joints.csv'):
             m = re.match(r'(\d+)x([\d.]+)', j['dowels'] or '')
-            if m:
+            if m and j.get('replaced') != 'yes':  # nobody reams a joint that is gone
                 s = float(m[2])
                 up, low = (v / 1000 for v in fits.limits(s, 'H7'))
                 add(

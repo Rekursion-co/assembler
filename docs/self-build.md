@@ -4,7 +4,7 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 
 | Question | Today | Kind of number |
 |---|---|---|
-| Made parts that fit into one of its own machines | <!-- fit -->96 %<!-- /fit --> | Size only. An upper limit |
+| Made parts that fit into one of its own machines | <!-- fit -->98 %<!-- /fit --> | Size only. An upper limit |
 | Screws of a size that N11 can drive (up to M3) | <!-- screws -->10 %<!-- /screws --> | Size only. An upper limit |
 | Price of the parts that is raw material | <!-- raw -->25 %<!-- /raw --> | Estimate |
 | Parts of itself that it has really made | 0 | Nothing has been built |

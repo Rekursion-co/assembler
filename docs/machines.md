@@ -17,17 +17,17 @@ The line itself. Trays travel past these stations.
 | [N05](../design/Machines/N05/README.md) Tool changer | Takes a used cutter out of the spindle and puts a new one in. | 49 | 3 | E1 |  |
 | [N06](../design/Machines/N06/README.md) Chip shaker | Grips a part, turns it over and sweeps the chips out of it. | 27 | 4 | E1 | F15 |
 | [N07](../design/Machines/N07/README.md) Lead maker | Feeds wire, cuts it, strips both ends and crimps a terminal on each. | 43 | 10 | E1 | F43, F122 |
-| [N08](../design/Machines/N08/README.md) Placing machine | Takes small electronic parts from tape by vacuum, turns them and places them on a board. | 64 | 6 | E1 | F15, F20, F38, F54 |
-| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104, F132, F179 |
+| [N08](../design/Machines/N08/README.md) Placing machine | Takes small electronic parts from tape by vacuum, turns them and places them on a board. | 64 | 6 | E1 | F15, F20, F38, F54, F226 |
+| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104, F132, F179, F226 |
 | [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 | F132, F179 |
 | [N11](../design/Machines/N11/README.md) Screwdriver | Takes small screws from a feeder by vacuum, finds the thread and drives them. | 30 | 4 | E1 | F20, F42 |
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |
 | [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132 |
 | [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F179 |
 | [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 | F140 |
-| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F179 |
+| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F179, F226 |
 | [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 |  |
-| [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 |  |
+| [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 | F226 |
 | [N19](../design/Machines/N19/README.md) Tray sealer | Peels the old label, turns the lid locks and puts a new serial label on. | 46 | 7 | E1 |  |
 | [N20](../design/Machines/N20/README.md) Chip collector | Covers the machining table, sucks off the chips and dries them for recycling. | 33 | 3 | E1 |  |
 

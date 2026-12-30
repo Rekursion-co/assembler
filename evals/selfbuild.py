@@ -59,7 +59,7 @@ def parts():
 
 def way(size, material):
     m = material.lower()
-    if re.search(r'petg|pla|print|pa12|nylon|asa', m):
+    if re.search(r'\b(petg|pla|pa12|nylon|asa)\b|print', m):  # whole words: 'plates' is steel
         return 'printer H-Polymer' if fits(size, PRINTER) else 'too big for H-Polymer'
     if size and size[-1] <= FOLDER[2]:
         return 'folding press H-Form-press' if fits(size, FOLDER) else 'too big for H-Form-press'
@@ -82,7 +82,7 @@ def main():
     for f in sorted(DESIGN.glob('Machines/*/joints.csv')) + [DESIGN / 'Frame/joints.csv']:
         for j in rows(f.relative_to(DESIGN)):
             m = re.match(r'M([\d.]+)', j['screw'])
-            if j['type'] == 'screw' and m:
+            if j['type'] == 'screw' and m and j.get('replaced') != 'yes':  # yes: a bought drive took the place of the drawn part
                 every += num(j['n'])
                 small += num(j['n']) if float(m[1]) <= SCREW and 'Frame' not in str(f) else 0
 
