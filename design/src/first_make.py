@@ -47,6 +47,9 @@ def known():
             K[r['name']] = r['machine'], int(float(r.get('number') or 1)), d
     for r in table('Stages/stageparts.csv'):
         K[r['name']] = r['axis'].split('/')[0], 1, 'Stages/drives.pdf'
+    for r in table('Programs/index.csv'):  # a drill jig goes to the place whose part it guides the drill for
+        if m := re.match(r'drill jig for (\S+) (\S+)', r['name']):
+            K[f"Jigs {r['part']}"] = 'frame' if m[1] == 'Frame' else m[1], 1, 'Programs/by_hand.csv'
     return K
 
 

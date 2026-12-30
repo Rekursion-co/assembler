@@ -1,13 +1,13 @@
 """Cut list: every piece of metal and plastic to order, with its stock size. Writes Parts/cut_list.csv.
 
-    python -B src/cutlist.py
+    python -B src/cutlist.py [--check]   --check: is the saved list still the one that comes out?
 
 The milling programs start from a block with the finished outside size, or some millimetres thicker where the vice needs them. So a piece is ordered sawn to size
 (0 to +0.5 mm) in the next stock thickness, and faced when that is more than the finished size. Welded parts are listed piece by piece. The light frame has its own list, Frame/light_cuts.csv.
 Stock sizes are common metric sizes, not yet confirmed by a supplier.
 """
 
-import csv, re, json, math, sys, pathlib, collections as C
+import csv, io, re, json, math, sys, pathlib, collections as C
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8')))
@@ -56,6 +56,7 @@ READY = ('tube', 'bush')  # bought in the finished section and cut to length
 TURNED = ('bearing sleeve', 'centring ring', 'pulley shaft', 'reducing bush', 'line shaft', 'output hub')
 rows, out_of, EXTRA = [], [], {}
 FAMILY, BLOCKS = {}, {}  # which plates a part comes from, and how large its block is in the milling programs
+NO_BLOCK = {}  # part -> why its blank has no four flat sides that bars and clamps could hold
 
 
 def kind(mat):
@@ -129,6 +130,7 @@ def add(mat, size, n, who, bar=False, key=''):
         )
         ln = d[0] if abs(d[1] - d[2]) < 0.6 < abs(d[0] - d[1]) else d[2]
         rows.append([mat, 'tube or bush', '', '', ln, n, 0.3 * math.prod(d) * RHO[fam] * n, 'cut to length', who])
+        NO_BLOCK[key] = 'its blank is round'
         return
     if bar:  # two equal sides are the diameter
         eq, ln = (d[0], d[2]) if abs(d[0] - d[1]) < 0.02 else (d[2], d[0])
@@ -137,6 +139,7 @@ def add(mat, size, n, who, bar=False, key=''):
             ln = round(ln + (0 if ground else 2), 1)
             work = 'cut to length' if ground else 'sawn, 2 mm longer to turn'
             rows.append([grade, 'round', s, '', ln, n, math.pi / 4 * s * s * ln * RHO[fam] * n, work, who])
+            NO_BLOCK[key] = 'its blank is round'
             return
     more = EXTRA.get(key, (0, 0, 0))
     if key:
@@ -175,6 +178,7 @@ def collect():
                 continue
             n, ids = 32 if m == 'N02' else 1, r['ids'].split()
             if (m, r['no']) in welded:
+                NO_BLOCK[f"{m}_{r['no']}"] = 'it is welded, not a block'
                 for i in ids:
                     add(
                         r['grade'],
@@ -221,6 +225,13 @@ def collect():
     for r in rd('Holders/holders.csv'):
         if r['material'].startswith('alum'):
             add(r['material'], num(r['size'])[:3], int(r['quantity']), f"holder {r['no']}", key=r['no'])
+    for r in rd('Programs/index.csv'):
+        if (
+            r['machine'] == 'Jigs'
+        ):  # the grade that Mill/src/work.py cuts them in, and always a plate of this thickness, however narrow the end is
+            b, a, t = num(r['block'])[:3]
+            rows.append(['EN AW-6082-T6', 'flat' if min(a, b) <= 60 and max(a, b) > 1.5 * min(a, b) else 'plate', t, min(a, b), max(a, b), 1, a * b * t * RHO['aluminium'], 'sawn to size, 0/+0.5', f"Jigs {r['part']}"])  # fmt: skip
+    NO_BLOCK.pop('', None)  # a round piece of a welded part, which is in the list as a whole
 
 
 def as_block(size, key):
@@ -244,6 +255,13 @@ def plates():
     return {k: PLATE.get(f, PLATE['steel']) for k, f in FAMILY.items()}
 
 
+def no_blocks():
+    """{part: why} of blanks without four flat sides. A flat clamp touches a round one along a line and pushes it out, and the probe would find its middle wrong."""
+    if not FAMILY:
+        collect()
+    return NO_BLOCK
+
+
 def main():
     EXTRA.update(allowance())
     collect()
@@ -255,13 +273,19 @@ def main():
         e[0] += n
         e[1] += kg
         e[2].append(who)
-    with open(H / 'Parts/cut_list.csv', 'w', newline='', encoding='utf-8') as f:
-        w_ = csv.writer(f)
-        w_.writerow('no,material,form,thickness_or_diameter_mm,width_mm,length_mm,pieces,kg,cut,for'.split(','))
-        for i, ((g, form, t, w, l, work), (n, kg, who)) in enumerate(G.items(), 1):
-            w_.writerow(
-                [f'C{i:04d}', g, form, t and f'{t:g}', w and f'{w:g}', f'{l:g}', n, round(kg, 3), work, '; '.join(who)]
-            )
+    f, path = io.StringIO(), H / 'Parts/cut_list.csv'
+    w_ = csv.writer(f)
+    w_.writerow('no,material,form,thickness_or_diameter_mm,width_mm,length_mm,pieces,kg,cut,for'.split(','))
+    for i, ((g, form, t, w, l, work), (n, kg, who)) in enumerate(G.items(), 1):
+        w_.writerow(
+            [f'C{i:04d}', g, form, t and f'{t:g}', w and f'{w:g}', f'{l:g}', n, round(kg, 3), work, '; '.join(who)]
+        )
+    text = f.getvalue().replace('\r\n', '\n')
+    if '--check' in sys.argv:
+        old = path.read_text(encoding='utf-8') != text
+        print('Parts/cut_list.csv is', 'OLD: run src/cutlist.py' if old else 'up to date')
+        return [('Parts/cut_list.csv', 'is old')] if old else []
+    path.write_text(text, encoding='utf-8', newline='')
     kg = C.Counter()
     face = C.Counter()
     for r in rows:

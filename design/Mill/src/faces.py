@@ -2,6 +2,8 @@
 
 python design/Mill/src/faces.py DESIGN [--check]   DESIGN: a design folder with the milling programs of the line and of the cell (finding F04)
 python design/Mill/src/faces.py --check | --test   without them: does the table fit work.csv? | small blocks with known answers
+LongMill: the same for the long mill. The ends of long bars are drilled from the side: their spots are in data/touch_ends.csv, see design/Control/ends.py. `up` is the side of the end, in the frame of its program,
+that looks up on the bed. There the probe comes along the end and not from above it, so each spot lies near this upper side.
 
 A person puts a blank against its bar, and nobody knows to a tenth of a millimetre where it stands along the pallet. So the probe touches it at both ends and once across, and once from above:
 a blank that is thicker than the list says would be cut with a pass that is too deep. But a blank is no block any more when its second side comes. The earlier sides have cut steps and holes
@@ -29,13 +31,14 @@ import space
 import work
 from space import probing  # of the control program
 
-HOME = work.HOME
+HOME, CELL = sides.HOME, sides.CELL
 sys.path[:0] = [str(HOME.parent / 'src')]
 VIEW = sides.VIEW
 GRID = 0.5  # mm
-P = {r['name']: float(r['value']) for r in work.table(HOME / 'inputs/process.csv')}
-PROBE = next(r for r in work.table(HOME / 'inputs/cutters.csv') if r['kind'] == 'probe')
+P = {r['name']: float(r['value']) for r in work.table(work.HOME / 'inputs/process.csv')}
+PROBE = next(r for r in work.table(work.HOME / 'inputs/cutters.csv') if r['kind'] == 'probe')
 BALL = float(PROBE['dia']) / 2
+HEADS = [r['id'] for r in work.table(HOME / 'inputs/heads.csv')] if CELL == 'LongMill' else []
 LEAST = (
     1.5  # mm of the middle of the ball below the top, and there it meets the face: a burr or a rounded edge is no face
 )
@@ -46,7 +49,11 @@ BAR = space.process()['probe_bar']  # mm over the board, below it the ball may m
 FLAT = 1.0  # mm to each side where the ball meets the same face, because a blank does not stand exactly at its place
 SAME = 0.05  # mm between the touches there
 ROUND = 0.5  # the same up and down: there it only moves by as much as the plate is thicker
-NAME = re.compile(r'_(?:([ohf])_)?([xyz])([pn])\.nc$')
+ENDS = {r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stands') == 'end' and float(r['seconds'])}
+STANDS = {
+    r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stands', 'bed') in ('bed', 'pit')
+}  # on the table, with the spindle above
+NAME = re.compile(r'_(?:([ohf])_)?([xyz])([pn])\.(?:nc|holes)$')
 FACES = 'x0', 'x1', 'y0', 'y1'
 
 
@@ -68,9 +75,14 @@ class Side:
 
     def __init__(self, name, folder):
         m = NAME.search(name)
-        self.name, self.kind, self.axis, self.up = name, m[1] or 'h', 'xyz'.index(m[2]), m[3] == 'p'
+        # the letter says which way the tool goes: with n it comes from the high end of the axis
+        self.name, self.kind, self.axis, self.up = name, m[1] or 'h', 'xyz'.index(m[2]), m[3] == 'n'
         self.view = VIEW[m[2], m[3]]
-        path = folder / 'Mill/proof' / name.split('/')[-1] if self.kind == 'f' else folder / name
+        path = folder / CELL / 'proof' / name.split('/')[-1] if self.kind == 'f' else folder / name
+        if name.endswith('.holes'):  # the light frame has no program of the line
+            import jobs
+
+            path = jobs.found(folder / CELL, name)
         text = path.read_text(encoding='ascii', errors='replace')
         self.block = [float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups()]
         self.turned = work.is_turned(text)
@@ -79,20 +91,26 @@ class Side:
             q = Cuts(text)
             self.map, self.moves = q.deep, q.moves
         elif self.kind == 'h':
-            self.map, self.moves = self.holes(folder)
+            self.map, self.moves = self.holes(folder, text)
         else:  # it only takes off what stands over the part
             self.map, self.moves = np.zeros([math.ceil(v / GRID - 1e-9) for v in self.block[:2]], np.float32), []
 
-    def holes(self, folder):
+    def holes(self, folder, text):
         import jobs
 
         D, moves = np.zeros([math.ceil(v / GRID - 1e-9) for v in self.block[:2]], np.float32), []
         X, Y = ((np.arange(k) + 0.5) * GRID for k in D.shape)
-        path = jobs.found(folder / 'Mill', self.name)
+        if (
+            self.name in sides.DRILLS and self.name not in STANDS and not self.name.endswith('.holes')
+        ):  # an angle head or a person makes them, as the program of the line says
+            for (_, d), _, way, cycles in work.read(text)[1]:
+                moves += [(x, y, 2.0, x, y, low, d / 2 + (more[0] if more else 0.0)) for x, y, _, low, *more in cycles]
+            return self.drawn(D, X, Y, moves)
+        path = jobs.found(folder / CELL, self.name)
         # a program that first takes metal off counts from the raw face, and the part begins below it
         up = re.search(r'\(FACE ([\d.]+)\)', path.read_text(encoding='ascii', errors='replace'))
         up = float(up[1]) if up else 0.0
-        for b in jobs.gcode(path, space.moves('Mill').cutters)[1]:
+        for b in jobs.gcode(path, {**space.moves(CELL).cutters, **dict.fromkeys(HEADS)})[1]:
             way = [(x, y, z + up) for x, y, z, *_ in b['way']]
             new = {
                 (*(round(v, 2) for v in (*p, *q)), b['wide'] / 2)
@@ -100,6 +118,9 @@ class Side:
                 if min(p[2], q[2]) < -0.005  # rounded in the program
             }
             moves += new
+        return self.drawn(D, X, Y, moves)
+
+    def drawn(self, D, X, Y, moves):
         for (
             x0,
             y0,
@@ -157,9 +178,10 @@ def sheet(face, along, inside, block):
     return {'x0': (inside, along), 'x1': (x - inside, along), 'y0': (along, inside), 'y1': (along, y - inside)}[face]
 
 
-def spots(side, others, size, face=0.0, extra=0.0):
+def spots(side, others, size, face=0.0, extra=0.0, up=None):
     """{face: (along, depth, in) or None} and the spot on top of the blank for one program. others: the sides that were cut before. size: of the part, along x, y and z.
-    face, extra: mm of metal that still stand over and below the part."""
+    face, extra: mm of metal that still stand over and below the part. up: y0 or y1 for the end of a bar that lies on its other side. There all spots have to be as near to this side as the stylus is long.
+    """
     from numpy.lib.stride_tricks import sliding_window_view as windows
 
     high = size[side.axis]
@@ -193,12 +215,18 @@ def spots(side, others, size, face=0.0, extra=0.0):
             lo, hi = (mid, hi) if at(mid) else (lo, mid)
         return hi
 
+    near_up = lambda y: (
+        np.asarray(y) if up == 'y0' else side.block[1] - np.asarray(y)
+    )  # noqa: E731. mm below the upper side of a lying bar
+
     for f in FACES:
+        out[f] = None
+        if up and f[0] == 'y' and f != up:
+            continue  # that one lies on the strips
         long = side.block[1 if f[0] == 'x' else 0]
         s = np.arange(GRID / 2, long, GRID)
         t = np.array([lowest]) if thin else np.arange(GRID / 2, min(DEEPEST + ROUND, whole), GRID)
         n = np.arange(GRID / 2, min(FAR, side.block['xy'.index(f[0])] / 2), GRID)
-        out[f] = None
         if len(s) <= 2 * k or len(t) <= 2 * h or not len(n):
             continue
         A, T, N = np.meshgrid(s, t, n, indexing='ij')
@@ -208,17 +236,22 @@ def spots(side, others, size, face=0.0, extra=0.0):
         first = np.where(got.any(2), np.argmax(got, 2) * GRID, 99.0)
         meets = touched(first) if lowest >= -OVER else np.full(first.shape, 99.0)
         w = windows(meets, (2 * k + 1, 2 * h + 1))
-        low, up = w.min((2, 3)), w.max((2, 3))
+        low, last = w.min((2, 3)), w.max((2, 3))
         # the stylus stands over the ball and is thinner: nothing above may reach further out than the spot
         wide = 2 * (k + 2) + 1
         above = np.pad(np.minimum.accumulate(first, 1), ((k + 2 - k, k + 2 - k), (0, 0)), constant_values=99.0)
         free = windows(above, (wide, 2 * h + 1)).min((2, 3)) >= np.floor(low / GRID) * GRID
         mid = t[None, h : h + low.shape[1]]
-        ok = (up - low <= SAME) & (low < 90) & free & (thin | (mid >= LEAST) & (mid <= lowest))
+        ok = (last - low <= SAME) & (low < 90) & free & (thin | (mid >= LEAST) & (mid <= lowest))
+        if up:  # nothing that stands out may be over the ball
+            ok &= low <= SAME
+        if up and f[0] == 'x':
+            deep = near_up(s[k : k + low.shape[0]])
+            ok &= ((deep >= LEAST) & (deep <= DEEPEST))[:, None]
         c = np.argwhere(ok)
         if not len(c):
             continue
-        cost = low[ok] * 10 + mid[0, c[:, 1]] + abs(s[c[:, 0] + k] - long / 2) * 0.02
+        cost = low[ok] * 10 + mid[0, c[:, 1]] + (near_up(s[c[:, 0] + k]) if up and f[0] == 'x' else abs(s[c[:, 0] + k] - long / 2) * 0.02)  # fmt: skip
         for q in np.argsort(cost, kind='stable')[:6]:
             i, j = c[q]
             a, d, more = float(s[i + k]), float(t[j + h]), float(low[i, j])
@@ -237,8 +270,11 @@ def spots(side, others, size, face=0.0, extra=0.0):
         near = out['x0'] or (side.block[1] / 2, 0, 0)  # close to the first touch from the side: a short way
         skin = np.full(A.shape, 0.2)
         flat = windows(solid(side.body(A, C, skin - face, high), skin), (2 * k + 1, 2 * k + 1)).all((2, 3))
+        if up:
+            deep = near_up(y[k : k + flat.shape[1]])
+            flat = flat & ((deep >= LEAST) & (deep <= DEEPEST))[None]
         # over a low blank the ball comes below the bars, which stand beside it on two sides, and a bar needs its room
-        if whole - probing.BEYOND < BAR:
+        if whole - probing.BEYOND < BAR and not up:
             far = [np.minimum(q[k : k + n], v - q[k : k + n]) >= BALL + probing.SIDE - 1e-9 for q, n, v in zip((x, y), flat.shape, side.block)]  # fmt: skip
             both = far[0][:, None] & far[1][None]
             across = far[1][None] if side.block[0] >= side.block[1] else far[0][:, None]
@@ -247,14 +283,14 @@ def spots(side, others, size, face=0.0, extra=0.0):
             c = np.argwhere(flat)
             i, j = c[int(np.argmin(x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])))]
             out['top'] = float(x[i + k]), float(y[j + k])
-        elif len(x) * len(y) < 1e5:  # down on a step, as far as stylus and body let it
+        elif len(x) * len(y) < 1e5 and not up:  # down on a step, as far as stylus and body let it
             n = np.arange(GRID / 2, min(DEEPEST, whole), GRID)
             A, C, N = np.meshgrid(x, y, n, indexing='ij')
             got = solid(side.body(A, C, N - face, high), N)
             first = np.where(got.any(2), np.argmax(got, 2) * GRID, 99.0)
             w = windows(touched(first), (2 * k + 1, 2 * k + 1))
-            low, up = w.min((2, 3)), w.max((2, 3))
-            c = np.argwhere((up - low <= SAME) & (low < 90) & (low == first[k : k + low.shape[0], k : k + low.shape[1]]))  # fmt: skip
+            low, last = w.min((2, 3)), w.max((2, 3))
+            c = np.argwhere((last - low <= SAME) & (low < 90) & (low == first[k : k + low.shape[0], k : k + low.shape[1]]))  # fmt: skip
             cost = low[tuple(c.T)] * 10 + x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])
             for q in np.argsort(cost, kind='stable')[:6]:
                 i, j = c[q]
@@ -293,6 +329,11 @@ def part(job):
     out = []
     for r in rows:
         others = [S[q['program']] for q in rows if q is not r and int(q['stage']) <= int(r['stage'])]
+        if r['program'] in ENDS:
+            out += [
+                line(r['program'], spots(S[r['program']], others, size, up=up)) | dict(up=up) for up in ('y0', 'y1')
+            ]
+            continue
         got = spots(S[r['program']], others, size, float(r['face']), float(r['extra']))
         out.append(line(r['program'], got))
     return out
@@ -311,11 +352,16 @@ def touches(r):
 def planned():
     """{part: rows of sides.csv} of all parts that the cell can make."""
     out = collections.defaultdict(list)
-    work_ = {r['program'] for r in work.table(HOME / 'data/work.csv') if float(r['seconds']) > 0}
-    for r in work.table(HOME / 'data/sides.csv'):
+    work_ = {r['program']: r for r in work.table(HOME / 'data/work.csv') if float(r['seconds']) > 0 and (r['program'] in STANDS or r['program'] in ENDS)}  # fmt: skip
+    known = work.table(HOME / 'data/sides.csv')
+    for r in known:
         if not r['where'] and r['program'] in work_:
             out[r['part']].append(r)
-    return out
+    for n in work_.keys() - {
+        r['program'] for r in known
+    }:  # tubes and panels of the light frame, which come with their outside finished
+        out[work_[n]['part']].append(dict(program=n, part=work_[n]['part'], stage='4', face='0', extra='0'))
+    return {k: sorted(L, key=lambda r: r['program']) for k, L in out.items()}
 
 
 def wrong(rows, size):
@@ -337,15 +383,74 @@ def wrong(rows, size):
     return out
 
 
-def sizes():
-    L = planned()
-    names = {r['program'] for R in L.values() for r in R}
+def wrong_ends(rows, size):
+    """The same for the ends of bars. size: {program: (x, y, z)} of the ends that an angle head drills."""
+    out, seen = [], collections.Counter((r['program'], r['up']) for r in rows)
+    out += [f'{n} is not in the table with its side {up} up' for n in size for up in ('y0', 'y1') if seen[n, up] != 1]
+    for r in rows:
+        if r['program'] not in size:
+            out.append(f"{r['program']} is not in the plan")
+            continue
+        x, y, z = size[r['program']]
+        for f, q in touches(r).items():
+            high = q[1] if f == 'top' else q[0]
+            under = high if r['up'] == 'y0' else y - high
+            if f[0] == 'y' and f != r['up']:
+                out.append(f"{r['program']}: {f} lies on the strips when {r['up']} looks up")
+            elif f[0] != 'y' and not LEAST - 1e-6 <= under <= DEEPEST + 1e-6:
+                out.append(f"{r['program']}: {f} is touched {under:g} mm below the upper side")
+            elif f != 'top' and not 0 < q[1] <= DEEPEST + ROUND or f == 'top' and not 0 < q[0] < x:
+                out.append(f"{r['program']}: {f} has a spot beside the bar")
+    return out
+
+
+def blanks():
+    """{program: (x, y, z)} of all blanks of the plan."""
+    names = {r['program'] for R in planned().values() for r in R}
     return {r['program']: tuple(float(r[k]) for k in 'xyz') for r in work.table(HOME / 'data/work.csv') if r['program'] in names}  # fmt: skip
+
+
+def ends_size():
+    return {n: q for n, q in blanks().items() if n in ENDS}
+
+
+def sizes():
+    return {n: q for n, q in blanks().items() if n not in ENDS}
+
+
+def seen_right(folder):
+    """Does each of the six sides find a hole of the drawing where the programs of the line put it, with its mouth on top? Holes with a known place, against design/src/programs.py."""
+    import random
+
+    import programs
+
+    R, out = random.Random(5), []
+    (folder / CELL / 'proof').mkdir(parents=True, exist_ok=True)
+    for size in ((90.0, 50.0, 30.0), (30.0, 90.0, 50.0), (50.0, 30.0, 90.0)):
+        for (axis, into), (a, b) in programs.VIEW.items():
+            k = 'xyz'.index(axis)
+            wide, deep = size[a[0]], size[b[0]]
+            name = f"part_f_{axis}{'p' if into > 0 else 'n'}.nc"
+            turned = ' TURNED' * (deep > wide)
+            (folder / CELL / 'proof' / name).write_text(f'(TEST)\n(FACE{turned}, BLOCK {max(wide, deep)} X {min(wide, deep)} X {size[k]})\n')  # fmt: skip
+            s = Side(name, folder)
+            for _ in range(5):
+                deeper = R.uniform(0, size[k])  # so far below the mouth, on the way of the drill
+                p = [R.uniform(0, v) for v in size]
+                p[k] = deeper if into > 0 else size[k] - deeper
+                want = (*programs.flat_xy(p, (axis, into), [0.0] * 3, size), deeper)
+                out.append(math.dist(s.own(p, size[k]), want) < 1e-6 and math.dist(s.body(*want, size[k]), p) < 1e-6)
+    return out
+
+
+def upside_down(self, name, folder, right=Side.__init__):
+    right(self, name, folder)
+    self.up = not self.up
 
 
 def small(folder):
     """A block of 60 x 40 x 20 mm with some sides, each with a known answer. Writes its programs into this folder."""
-    (folder / 'Mill/drilling').mkdir(parents=True)
+    (folder / CELL / 'drilling').mkdir(parents=True)
     head = '(TEST)\n(OUTLINE, SIDE {}, BLOCK {} X {} X {})\n(T1 MILL 10 L 22)\nT1 M6\nG0 X-20. Y-20.\nG0 Z5.\n'
 
     def write(name, side, size, points, z):
@@ -359,7 +464,7 @@ def small(folder):
     (folder / 'Outlines').mkdir()
     (folder / 'Outlines/p_h_zn.nc').write_text('(TEST)\n(SIDE Z-, BLOCK 60 X 40 X 20)\n')
     lanes = ''.join(f'G1 X{x} Y{y} Z-8. F600\n' for y in range(4, 40, 8) for x in ((0, 60) if y % 16 == 4 else (60, 0)))
-    (folder / 'Mill/drilling/p_h_zn.nc').write_text(f'(TEST)\n(HOLES, BLOCK 60 X 40 X 28)\n(FACE 8)\nG17 G21 G40 G49 G80 G90 G94\n(T1 MILL 10 E10)\nT1 M6\nS9000 M3\nG0 G54 X0. Y4.\nG43 H1 Z10. M8\nG0 Z0.5\n{lanes}G80\nM9\nG0 Z50. M5\n(T2 DRILL 8 D8)\nT2 M6\nS3000 M3\nG0 G54 X30. Y20.\nG43 H2 Z10. M8\nG98 G81 X30. Y20. Z-22. R2. F600\nG80\nM9\nG0 Z50. M5\nG91 G28 Z0\nM30\n')  # fmt: skip
+    (folder / CELL / 'drilling/p_h_zn.nc').write_text(f'(TEST)\n(HOLES, BLOCK 60 X 40 X 28)\n(FACE 8)\nG17 G21 G40 G49 G80 G90 G94\n(T1 MILL 10 E10)\nT1 M6\nS9000 M3\nG0 G54 X0. Y4.\nG43 H1 Z10. M8\nG0 Z0.5\n{lanes}G80\nM9\nG0 Z50. M5\n(T2 DRILL 8 D8)\nT2 M6\nS3000 M3\nG0 G54 X30. Y20.\nG43 H2 Z10. M8\nG98 G81 X30. Y20. Z-22. R2. F600\nG80\nM9\nG0 Z50. M5\nG91 G28 Z0\nM30\n')  # fmt: skip
     seen = []
     one = lambda n: Side(n, folder)  # noqa: E731
     size = {0: 60.0, 1: 40.0, 2: 20.0}
@@ -449,6 +554,15 @@ def test():
     print(f'faces.py: {len(none)} mistakes without a planted one', *none[:4], sep='\n  ')
     seen = []
     with tempfile.TemporaryDirectory() as d:
+        good = seen_right(pathlib.Path(d))
+        seen.append(all(good))
+        print(
+            f"  {'yes' if all(good) else 'NO '} {len(good)} points of the drawing lie on each side where the line's programs have them"
+        )
+        was, Side.__init__ = Side.__init__, upside_down
+        seen.append(not any(seen_right(pathlib.Path(d))[:5]))
+        Side.__init__ = was
+        print(f"  {'yes' if seen[-1] else 'NO '} planted: the sides seen from below")
         for what, ok in small(pathlib.Path(d)):
             seen.append(bool(ok))
             print(f"  {'yes' if ok else 'NO '} {what}")
@@ -467,28 +581,50 @@ def test():
         change(L)
         seen.append(len(wrong(L, size)) > len(none))
         print(f"  {'yes' if seen[-1] else 'NO '} {what}")
+    if ENDS:
+        lying, ends_ = work.table(HOME / 'data/touch_ends.csv'), ends_size()
+        none += wrong_ends(lying, ends_)
+        n = next(i for i, r in enumerate(lying) if r['x0'] and r['top'] and r['up'] == 'y1' and ends_[r['program']][1] > 2 * DEEPEST + 4)  # fmt: skip
+        low = f"{lying[n]['top'].split(':')[0]}:2"
+        for what, change in (
+            ('an end without a row', lambda L: L.pop(n)),
+            ('a spot on the end that the stylus does not reach from above', lambda L: L[n].update(top=low)),
+            ('a spot on a side of the bar that is too deep', lambda L: L[n].update(x0='2:3:0')),
+            ('a spot on the side that lies on the strips', lambda L: L[n].update(y0='5:3:0')),
+        ):
+            L = copy.deepcopy(lying)
+            change(L)
+            seen.append(len(wrong_ends(L, ends_)) > 0)
+            print(f"  {'yes' if seen[-1] else 'NO '} {what}")
     print(f'faces.py: {sum(seen)} of {len(seen)} right')
     return bool(none) or not all(seen)
 
 
 def main():
-    path = HOME / 'data/touch.csv'
-    where = [a for a in sys.argv[1:] if not a.startswith('--')]
+    path, at_ends = HOME / 'data/touch.csv', HOME / 'data/touch_ends.csv'
+    where = [a for a in sys.argv[1:] if not a.startswith('--') and a != 'LongMill']
     if '--test' in sys.argv:
         return test()
     if not where:
         if '--check' not in sys.argv:
             return print(__doc__)
         bad = wrong(work.table(path), sizes())
+        if CELL == 'LongMill':
+            bad += wrong_ends(work.table(at_ends), ends_size())
         print(f'faces.py: {len(sizes())} programs, {len(bad)} wrong', *bad[:8], sep='\n  ')
         return bool(bad)
     folder = pathlib.Path(where[0])
     with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 4))) as ex:
         rows = [r for L in ex.map(part, [(folder, R) for _, R in sorted(planned().items())], chunksize=8) for r in L]
     rows.sort(key=lambda r: r['program'])
-    old = not path.exists() or path.read_text(encoding='utf-8') != sides.table(rows)
-    if '--check' not in sys.argv:
-        path.write_text(sides.table(rows), encoding='utf-8', newline='')
+    lying, rows, old = [r for r in rows if 'up' in r], [r for r in rows if 'up' not in r], False
+    for to, L in ((path, rows), (at_ends, lying)):
+        if L:
+            old |= not to.exists() or to.read_text(encoding='utf-8') != sides.table(L)
+            if '--check' not in sys.argv:
+                to.write_text(sides.table(L), encoding='utf-8', newline='')
+    if lying:
+        print(f'faces.py: {len(lying) // 2} ends of bars, {sum(bool(r["top"]) and any(r[k] for k in ("x0", "x1")) and bool(r[r["up"]]) for r in lying)} of {len(lying)} ways to lie have all three spots')  # fmt: skip
     n = collections.Counter()
     for r in rows:
         n[f"{sum(bool(r[f]) for f in ('x0', 'x1'))} along x and {sum(bool(r[f]) for f in ('y0', 'y1'))} along y"] += 1

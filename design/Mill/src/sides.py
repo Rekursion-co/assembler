@@ -153,9 +153,9 @@ def on_top(text):
 
 
 def sides(job):
-    """Rows of one part. programs: {(axis, + or -, kind): (program, text or None)}, plates: thicknesses that one can buy, or nothing for a round bar."""
-    part, P, plates = job
-    out, why, dims, first_of = {}, '', {}, {}
+    """Rows of one part. programs: {(axis, + or -, kind): (program, text or None)}, plates: thicknesses that one can buy, or nothing for a round bar. why: words if the cell cannot hold such a blank."""
+    part, P, plates, why = job
+    out, dims, first_of = {}, {}, {}
     for (k, s, _), (name, text) in P.items():
         b = work.read(text)[0]
         a, d = b[1::-1] if work.is_turned(text) else b[:2]
@@ -290,7 +290,7 @@ def table(L):
 
 def wrong(rows, plan):
     """What is wrong with the table, seen without the programs. plan: rows of data/work.csv."""
-    out, by, plates = [], collections.defaultdict(list), cutlist.plates()
+    out, by, plates, odd = [], collections.defaultdict(list), cutlist.plates(), cutlist.no_blocks()
     for r in rows:
         by[r['part']].append(r)
     size = {r['program']: r for r in plan if float(r['seconds']) > 0 and r['hand'] != 'too big'}
@@ -304,6 +304,8 @@ def wrong(rows, plan):
         if side.search(n) and n not in have:
             out.append(f'{n} is not in the table')
     for part, R in by.items():
+        if CELL == 'Mill' and part in odd and not R[0]['where']:
+            out.append(f'{part}: {odd[part]}, and no clamp of a pallet holds it')
         if R[0]['where'] or part in lost:
             continue
         at = {r['program']: r for r in R}
@@ -417,6 +419,15 @@ def test():
             at(R, plate_).update(face='0', stage='3'),
         ),
         'a blank that is too thin for the bars': lambda R, W: at(W, thick).update(z='3'),
+        **(
+            {
+                'a round bar between flat clamps': lambda R, W: next(r for r in R if 'round' in r['where']).update(
+                    where=''
+                )
+            }
+            if CELL == 'Mill'
+            else {}
+        ),
     }.items():
         L = copy.deepcopy((rows, plan))
         change(*L)
@@ -442,12 +453,13 @@ def main():
         return bool(bad)
     if where:
         P, thick = parts(pathlib.Path(where[0])), cutlist.plates()
+        odd = cutlist.no_blocks() if CELL == 'Mill' else {}  # a tall welded base stands in the pit of the long mill
         with cf.ProcessPoolExecutor(int(work.os.environ.get('WORKERS', 4))) as ex:
             rows = [
                 r
                 for L in ex.map(
                     sides,
-                    [(k, v, thick.get(k) or thick.get(k.split('_')[0])) for k, v in sorted(P.items())],
+                    [(k, v, thick.get(k) or thick.get(k.split('_')[0]), odd.get(k, '')) for k, v in sorted(P.items())],
                     chunksize=8,
                 )
                 for r in L

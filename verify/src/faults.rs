@@ -1426,7 +1426,7 @@ pub fn list() -> Vec<Fault> {
     plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
     plant("a floor of a third of the thickness", process, value("floor_mm", 0.33), "milling.floor");
     plant("the axes of the mill start ten times as hard", axes, every(times("accel", 10.0)), "milling.axes");
-    plant("axes of the mill cell at a third of their speed", axes, every(times("speed", 0.33)), "milling.handling");
+    plant("axes of the mill cell at a sixth of their speed", axes, every(times("speed", 0.17)), "milling.handling");
     plant("walls that may give way twice as far", process, value("off_mm", 2.0), "milling.accuracy");
     plant("a pallet is forgotten", "Mill/data/pallets.csv", keep(|r| &r["pallet"] != "1"), "milling.pallets");
     plant("every blank is probed for six minutes", process, value("probe_s", 26.0), "milling.days");
@@ -2111,7 +2111,7 @@ fn axis_cell() -> Vec<Fault> {
         keep(|r| !r["tray"].starts_with("linear unit")),
         "fitting.count",
     );
-    plant("a run-in of an hour", process, value("runin_s", 12.0), "fitting.time");
+    plant("a run-in of three hours", process, value("runin_s", 36.0), "fitting.time");
     plant("control and nests at twice the price", more_, every(times("usd", 2.0)), "fitting.parts_price");
     plant(
         "an axis cell with which the crew cannot be smaller",

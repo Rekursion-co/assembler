@@ -85,8 +85,30 @@ def is_turned(text):
     return ' TURNED, BLOCK ' in text
 
 
+NEXT = '\n(NEXT SET-UP)\n'  # between the programs of one side that the line cuts in several set-ups
+ZERO = re.compile(r'X0 Y0 = HOLE AT X([\d.-]+) Y([\d.-]+) FROM THE LOWER LEFT CORNER(, PART TURNED BY 180)?')
+
+
 def read(text):
-    """Block, and for each tool its moves: [(kind, dia), speed, [(fast, x, y, z, feed), ...], [cycle, ...]]."""
+    """Block, and for each tool its moves: [(kind, dia), speed, [(fast, x, y, z, feed), ...], [cycle, ...]].
+    A later set-up counts from a hole that an earlier one has made. Here all places count from the lower left corner of the block.
+    """
+    out = [setup(t) for t in text.split(NEXT)]
+    return out[0][0], [q for _, tools in out for q in tools]
+
+
+def setup(text):
+    block, tools = plain(text)
+    if m := ZERO.search(text):
+        x0, y0, way = float(m[1]), float(m[2]), -1 if m[3] else 1
+        for q in tools:
+            q[2] = [(fast, x0 + way * x, y0 + way * y, *more) for fast, x, y, *more in q[2]]
+            q[3] = [(round(x0 + way * x, 3), round(y0 + way * y, 3), *more) for x, y, *more in q[3]]
+    return block, tools
+
+
+def plain(text):
+    """The same, in the coordinates of the program."""
     block = tuple(float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups())
     names = {int(t): (k.lower(), float(d)) for t, k, d in re.findall(r'\(T(\d+) ([A-Z ]+?) ([\d.]+)', text)}
     tools, x, y, z, feed, fast = [], 0.0, 0.0, 50.0, 0.0, True

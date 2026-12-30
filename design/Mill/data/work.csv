@@ -5183,31 +5183,31 @@ Programs/H-Turning/030_xn.nc,H-Turning_030,1,soft,40.0,20.0,20.0,holes,6,0,26.9,
 Programs/H-Turning/030_zn.nc,H-Turning_030,1,soft,40.0,20.0,20.0,holes,6,0,20.7,C10:2.0 D4.5:6.9 E4:11.8,0,0,0,,0,0
 Programs/H-Turning/031_xn.nc,H-Turning_031,1,soft,40.0,20.0,20.0,holes,6,0,26.9,C10:2.0 D3.3:4.0 T4:20.9,0,0,0,,0,0
 Programs/H-Turning/031_zn.nc,H-Turning_031,1,soft,40.0,20.0,20.0,holes,6,0,20.7,C10:2.0 D4.5:6.9 E4:11.8,0,0,0,,0,0
-Programs/Jigs/J01_zn.nc,Jigs_J01,1,soft,500.0,285.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J02_zn.nc,Jigs_J02,1,soft,530.0,328.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J01_zn.nc,Jigs_J01,1,soft,86.0,60.0,20.0,holes,4,0,9.5,C10:2.0 D3.3:7.6,0,0,0,,0,0
+Programs/Jigs/J02_zn.nc,Jigs_J02,1,soft,98.0,60.0,20.0,holes,6,0,13.6,C10:3.0 D4.2:10.6,0,0,0,,0,0
 Programs/Jigs/J03_zn.nc,Jigs_J03,1,soft,90.0,10.0,20.0,holes,2,0,5.2,C10:1.0 D2.5:4.2,0,0,0,,0,0
-Programs/Jigs/J04_zn.nc,Jigs_J04,1,soft,450.0,355.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J05_zn.nc,Jigs_J05,1,soft,450.0,355.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J06_zn.nc,Jigs_J06,1,soft,600.0,275.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J04_zn.nc,Jigs_J04,1,soft,240.0,89.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
+Programs/Jigs/J05_zn.nc,Jigs_J05,1,soft,240.0,106.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
+Programs/Jigs/J06_zn.nc,Jigs_J06,1,soft,330.0,104.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
 Programs/Jigs/J07_zn.nc,Jigs_J07,1,soft,375.0,30.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
-Programs/Jigs/J08_zn.nc,Jigs_J08,1,soft,580.0,398.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J09_zn.nc,Jigs_J09,1,soft,580.0,398.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J10_zn.nc,Jigs_J10,1,soft,510.0,250.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J08_zn.nc,Jigs_J08,1,soft,525.0,240.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J09_zn.nc,Jigs_J09,1,soft,545.0,360.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J10_zn.nc,Jigs_J10,1,soft,203.0,60.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
 Programs/Jigs/J11_zn.nc,Jigs_J11,1,soft,100.0,60.0,20.0,holes,4,0,9.5,C10:2.0 D3.3:7.6,0,0,0,,0,0
 Programs/Jigs/J12_zn.nc,Jigs_J12,1,soft,100.0,60.0,20.0,holes,8,0,17.5,C10:4.0 D5:13.6,0,0,0,,0,0
-Programs/Jigs/J13_zn.nc,Jigs_J13,1,soft,640.0,339.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J14_zn.nc,Jigs_J14,1,soft,640.0,339.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J13_zn.nc,Jigs_J13,1,soft,172.0,124.0,20.0,holes,4,0,10.3,C10:2.0 D2.5:8.3,0,0,0,,0,0
+Programs/Jigs/J14_zn.nc,Jigs_J14,1,soft,239.0,172.0,20.0,holes,8,0,20.6,C10:4.0 D2.5:16.7,0,0,0,,0,0
 Programs/Jigs/J15_zn.nc,Jigs_J15,1,soft,248.0,14.0,20.0,holes,8,0,18.1,C10:4.0 D4.2:14.1,0,0,0,,0,0
-Programs/Jigs/J16_zn.nc,Jigs_J16,1,soft,405.0,340.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J17_zn.nc,Jigs_J17,1,soft,405.0,340.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J16_zn.nc,Jigs_J16,1,soft,290.0,207.0,20.0,holes,30,0,66.9,C10:14.9 D4.5:52.0,0,0,0,,0,0
+Programs/Jigs/J17_zn.nc,Jigs_J17,1,soft,125.0,60.0,20.0,holes,8,0,19.1,C10:4.0 D3.3:15.1,0,0,0,,0,0
 Programs/Jigs/J18_zn.nc,Jigs_J18,1,soft,550.0,340.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/Jigs/J19_zn.nc,Jigs_J19,1,soft,120.0,30.0,20.0,holes,8,0,19.1,C10:4.0 D3.3:15.1,0,0,0,,0,0
 Programs/Jigs/J20_zn.nc,Jigs_J20,1,soft,230.0,14.0,20.0,holes,4,0,10.3,C10:2.0 D2.5:8.3,0,0,0,,0,0
 Programs/Jigs/J21_zn.nc,Jigs_J21,1,soft,76.0,20.0,20.0,holes,4,0,9.5,C10:2.0 D3.3:7.6,0,0,0,,0,0
-Programs/Jigs/J22_zn.nc,Jigs_J22,1,soft,580.0,240.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J23_zn.nc,Jigs_J23,1,soft,580.0,240.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J24_zn.nc,Jigs_J24,1,soft,260.0,250.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/Jigs/J25_zn.nc,Jigs_J25,1,soft,600.0,300.0,20.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/Jigs/J22_zn.nc,Jigs_J22,1,soft,407.0,66.0,20.0,holes,8,0,19.1,C10:4.0 D3.3:15.1,0,0,0,,0,0
+Programs/Jigs/J23_zn.nc,Jigs_J23,1,soft,405.0,63.0,20.0,holes,4,0,8.9,C10:2.0 D4.5:6.9,0,0,0,,0,0
+Programs/Jigs/J24_zn.nc,Jigs_J24,1,soft,260.0,154.0,20.0,holes,12,0,28.0,C10:5.9 D3.3:15.1 D4.5:6.9,0,0,0,,0,0
+Programs/Jigs/J25_zn.nc,Jigs_J25,1,soft,60.0,60.0,20.0,holes,6,0,13.6,C10:3.0 D4.2:10.6,0,0,0,,0,0
 Programs/Jigs/J26_zn.nc,Jigs_J26,1,soft,100.0,26.0,20.0,holes,8,0,17.5,C10:4.0 D5:13.6,0,0,0,,0,0
 Programs/L-Dispatch-station/001_zn.nc,L-Dispatch-station_001,1,soft,338.0,184.0,246.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/L-Dispatch-station/003_zp.nc,L-Dispatch-station_003,1,soft,174.0,160.0,6.0,holes,18,0,347.6,C10:11.9 E2X:335.8,0,0,0,,0,0

@@ -46,6 +46,8 @@ XLONG = {
 TRAVEL = (980.0, 480.0)  # the table of the first mill travels 1000 x 500 mm, less 20 to find the zero
 STAND = 400.0  # assumed: 650 mm from table to spindle nose, less 80 for board and clamps and 170 for chuck and drill. Measure it on the mill that is bought
 JIG = 20.0  # thickness of a drill jig
+JIG_FROM = 100.0  # a jig that is wider both ways only gets the corner beside its holes: the rest of the plate would guide nothing
+JIG_EDGE, JIG_LEAST = 15.0, 60.0  # metal beyond the last hole, and enough length on an edge to lay it flush
 SLIM = 8.2  # radius of an ER11M nut on a straight extension 200 mm long, for holes beside a tall part
 GRIP, NUT, CHUCK, NOSE = (
     25.0,
@@ -604,6 +606,13 @@ def partners(m, seen={}):
     return seen[m]
 
 
+def corner(long, at):
+    """Along one side of a jig: how much of it is needed, from the end that is nearer to the holes, and where it begins."""
+    low, high = max(at) + JIG_EDGE, long - min(at) + JIG_EDGE
+    need = max(JIG_LEAST, math.ceil(min(low, high)))
+    return (long, 0.0) if need >= long else (need, 0.0 if low <= high else round(long - need, 2))
+
+
 def by_hand(m, r, key, hs, lo, hi, how, jigs):
     """Lines for the bench: holes in the end of a bar too tall for the mill, with a jig, and plates too wide for it."""
     k = 'xyz'.index(key[0])
@@ -615,12 +624,22 @@ def by_hand(m, r, key, hs, lo, hi, how, jigs):
     if how == 'jig':
         pat = (round(X, 2), round(Y, 2), *((u, v, float(hs[i]['dia'])) for u, v, i in Q))
         if pat not in jigs:
+            (a, x0), (b, y0) = ((round(X, 2), 0.0), (round(Y, 2), 0.0)) if min(X, Y) <= JIG_FROM else (corner(round(X, 2), [q[0] for q in Q]), corner(round(Y, 2), [q[1] for q in Q]))  # fmt: skip
+            flush = f', flush at x {X if x0 else 0:g} y {Y if y0 else 0:g} of by_hand.csv' if (a, b) != (round(X, 2), round(Y, 2)) else ''  # fmt: skip
             jigs[pat] = (
-                f"{m} {r['no']} side {key[0]}{'+' if key[1] > 0 else '-'}",
-                [round(X, 2), round(Y, 2), JIG],
+                f"{m} {r['no']} side {key[0]}{'+' if key[1] > 0 else '-'}{flush}",
+                [a, b, JIG],
                 [
                     dict(
-                        joint=f'hole {n + 1}', part='', x=u, y=v, z=JIG, axis='z', into=-1, dia=hs[i]['dia'], depth=JIG
+                        joint=f'hole {n + 1}',
+                        part='',
+                        x=round(u - x0, 2),
+                        y=round(v - y0, 2),
+                        z=JIG,
+                        axis='z',
+                        into=-1,
+                        dia=hs[i]['dia'],
+                        depth=JIG,
                     )
                     | dict(kind='clearance', M='', style='', cbore=0, cbore_depth=0, thread=0)
                     for n, (u, v, i) in enumerate(Q)

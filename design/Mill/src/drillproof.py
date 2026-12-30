@@ -1,9 +1,10 @@
 """Plays the drilling programs of the cell and compares every hole with the program of the line. Writes data/drilled.csv.
 
-python design/Mill/src/drillproof.py [--check | --test]. work.py writes the programs to drilling/. This reader shares no code with it.
+python design/Mill/src/drillproof.py [LongMill] [--check | --test]. work.py writes the programs to drilling/. This reader shares no code with it.
 For each axis it notes which ring of metal every tool takes at every depth, in the program of the line and in that of the cell.
 The new one must not take more, and it may leave only what work.csv names as work by hand. Threads: size, pitch, hand and depth.
 Tools: how deep they reach, speed, torque and push of drills, no fast move through metal. --check: does the list fit work.csv?
+LongMill: the same for the long mill, with its angle heads. There the set-ups of a long part are one program, and the panels of the light frame have no program of the line to compare with.
 --test plants faults in small programs that it makes itself, so it works everywhere. The real programs stay on this computer (F04), and where they are it plants the same faults in some of them too.
 """
 
@@ -16,8 +17,9 @@ import pathlib
 import re
 import sys
 
-HOME = pathlib.Path(__file__).resolve().parents[1]
-DESIGN = HOME.parent
+MILL = pathlib.Path(__file__).resolve().parents[1]
+DESIGN = MILL.parent
+HOME = DESIGN / ('LongMill' if 'LongMill' in sys.argv else 'Mill')
 NEAR = 0.03  # mm on the radius that the new program may take more
 LESS = 0.08  # mm on the radius that may stay: the next smaller drill is up to 0.15 mm thinner
 COARSE = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5}  # ISO 261
@@ -28,9 +30,26 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-TOOLS = {r['id']: r for r in rows(HOME / 'inputs/cutters.csv')}
-METALS = {r['metal']: r for r in rows(HOME / 'inputs/metals.csv')}
-PROCESS = {r['name']: float(r['value']) for r in rows(HOME / 'inputs/process.csv')}
+TOOLS = {r['id']: r for h in dict.fromkeys((MILL, HOME)) for r in rows(h / 'inputs/cutters.csv')}
+METALS = {r['metal']: r for r in rows(MILL / 'inputs/metals.csv')}
+PROCESS = {r['name']: float(r['value']) for h in dict.fromkeys((MILL, HOME)) for r in rows(h / 'inputs/process.csv')}
+HEADS = (
+    {r['id']: r for r in rows(HOME / 'inputs/heads.csv')} if HOME != MILL else {}
+)  # drills that lie: for the ends of bars
+
+
+def played(texts):
+    """The set-ups of one side together, all counted from the lower left corner of the block as each head says it."""
+    axes, bad, seconds = {}, [], 0.0
+    for text in texts:
+        A, b, s = play(text)
+        if m := re.search(r'HOLE AT X([\d.-]+) Y([\d.-]+) FROM THE LOWER LEFT(.*)', text):
+            way = -1 if '180' in m[3] else 1
+            A = {(round(float(m[1]) + way * x, 3), round(float(m[2]) + way * y, 3)): v for (x, y), v in A.items()}
+        for k, v in A.items():
+            axes.setdefault(next((q for q in axes if math.dist(k, q) < 0.02), k), []).extend(v)
+        bad, seconds = bad + b, seconds + s
+    return axes, bad, seconds
 
 
 def play(text):
@@ -131,7 +150,7 @@ def beyond(A, B):
 
 def compare(old_text, new_text, metal, high, hand):
     """Numbers and faults of one program."""
-    old, _, _ = play(old_text)
+    old, _, _ = played([old_text] if isinstance(old_text, str) else old_text)
     new, bad, seconds = play(new_text)
     new = {next((k for k in old if math.dist(k, q) < 0.02), q): v for q, v in new.items()}
     over = left = 0.0
@@ -178,7 +197,7 @@ def compare(old_text, new_text, metal, high, hand):
         first = max(0.0, max(2.0 - s[3] for s in was))  # upper end of the lowest step of the line
         for s in now:
             kind, dia, ident, plane, deep, orbit, _, speed, feed, _ = s
-            c = TOOLS.get(ident)
+            c, lying = HEADS.get(ident) or TOOLS.get(ident), ident in HEADS
             if not c or c['kind'] != kind or kind not in ('ream', 'bore') and abs(float(c['dia']) - dia) > 0.001:
                 bad.append(f'tool {ident} {kind} {dia:g} is not in the list')
                 continue
@@ -193,7 +212,7 @@ def compare(old_text, new_text, metal, high, hand):
                 bad.append(f'{ident} reaches {c["reach"]} and not {deep:.1f} mm')
             if deep > deepest + 0.22 and deep > high + 0.55:
                 bad.append(f'{ident} goes {deep:.1f} mm deep, the line {deepest:.1f}')
-            if not PROCESS['spindle_rpm_min'] - 1 <= speed <= PROCESS['spindle_rpm_max'] + 1 or not 0 < feed <= PROCESS['feed_max'] * 60 + 1:  # fmt: skip
+            if not PROCESS['spindle_rpm_min'] - 1 <= speed <= PROCESS['head_rpm' if lying else 'spindle_rpm_max'] + 1 or not 0 < feed <= PROCESS['feed_max'] * 60 + 1:  # fmt: skip
                 bad.append(f'{ident} with S{speed:.0f} F{feed:.0f}')
             if kind in ('thread', 'ream', 'bore'):  # these need a hole that is wide enough before
                 need = (orbit + dia / 2 if kind != 'thread' else dia) - (0.8 if kind == 'bore' else 1.0 if kind == 'ream' else 0)  # fmt: skip
@@ -213,9 +232,12 @@ def compare(old_text, new_text, metal, high, hand):
                     dia, (deep + plane - 2.0) / 0.3
                 )  # a shallow hole takes only a piece of the point
                 force = m['kc'] * m['rake'] * (turn / 2) ** -m['mc'] * turn
-                if force * (dia**2 - core**2) / 8000 > 1.01 * PROCESS['use'] * PROCESS['spindle_Nm']:
+                if force * (dia**2 - core**2) / 8000 > 1.01 * (PROCESS['head_Nm'] if lying else PROCESS['use'] * PROCESS['spindle_Nm']):  # fmt: skip
                     bad.append(f'{ident}: {force * (dia**2 - core**2) / 8000:.2f} Nm')
-                if force * (dia - core) / 2 * 0.88 * (1.0 if core else 1.4) > 1.01 * PROCESS['drill_N']:
+                if (
+                    force * (dia - core) / 2 * 0.88 * (1.0 if core else 1.4)
+                    > 1.01 * PROCESS['head_N' if lying else 'drill_N']
+                ):
                     bad.append(f'{ident}: push {force * (dia - core) / 2 * 0.88:.0f} N')
             done.append(s)
     if over > NEAR:
@@ -255,13 +277,20 @@ def name_of(program):
 
 
 def wanted():
-    return [r for r in rows(HOME / 'data/work.csv') if r['kind'] == 'holes' and float(r['seconds'])]
+    return [r for r in rows(HOME / 'data/work.csv') if r['kind'] == 'holes' and float(r['seconds']) and not r['program'].endswith('.holes')]  # fmt: skip
+
+
+def of_line(program):
+    """The programs of the line for this side: one for each set-up, but in the mill cell a part needs only one."""
+    first = DESIGN / program
+    more = sorted(first.parent.glob(f'{first.stem}_[2-9].nc')) if HOME != MILL else []
+    return [p.read_text(encoding='ascii', errors='replace') for p in (first, *more)]
 
 
 def one(r, change=None, texts=None):
     """texts: the program of the line and that of the cell, if they are not in a file."""
     old, new = texts or (
-        (DESIGN / r['program']).read_text(encoding='ascii', errors='replace'),
+        of_line(r['program']),
         (HOME / 'drilling' / name_of(r['program'])).read_text(encoding='ascii'),
     )
     hand = int(r['hand'].split(' ')[0]) if r['hand'][:1].isdigit() else 0

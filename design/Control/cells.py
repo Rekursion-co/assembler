@@ -17,7 +17,7 @@ import runtime as R, disc, jobs, lie, longbed, partlists, probing, track, trays,
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
 ASIDE = (
-    10.0  # degrees: the disc works from 4.4 before to 1 behind each of its places, so between them nothing falls apart
+    10.0  # degrees: the disc works from 4.4 before to 0 behind each of its places, so between them nothing falls apart
 )
 TURNS = 3.0  # degrees: a disc that turns less does it on the way of another axis, and may stop anywhere on it
 PACE = jobs.PACE  # share of the speed and acceleration of axes.csv that a move may take
