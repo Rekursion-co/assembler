@@ -10,7 +10,7 @@ Tables for people, in cells/: axes.csv (which program unit moves an axis), signa
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
 
-import copy, csv, functools, importlib.util, io, json, math, pathlib, re, sys, tempfile, collections as C
+import copy, csv, functools, hashlib, importlib.util, io, json, math, pathlib, re, sys, tempfile, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -50,6 +50,7 @@ class Tables:
         p = D / cell
         s.axes = rd(p / 'data/axes.csv')
         s.more_rows = {}  # what the control program has to know of one row alone
+        s.stamps = {}
         s.guessed = []  # trays whose minutes nobody has simulated
         s.moves = trays(s) if cell == 'Axis' else rd(p / 'data/moves.csv')
         number = lambda c: {r['name']: float(r['value']) for r in rd(D / c / 'inputs/process.csv')}
@@ -89,7 +90,14 @@ def trays(t, L=None):
             t.wrong(f'{name} was changed after it was played: run design/Axis/src/lists.py')
         out += [dict(r) for r in rows]
         t.more_rows[name] = copy.deepcopy(more)  # the test changes it
+        t.stamps[name] = stamp(rows, more)
     return out
+
+
+def stamp(rows, more):
+    """Of what the control program gets from a list: its moves, and what it has to know of them. The minutes of a tray stay true while this stays, also when a body on the tray gets another shape."""
+    q = [[r[k] for k in ('station', 'what', 'to', 'act', 'piece', 'by')] for r in rows], sorted(more.items())
+    return hashlib.sha256(json.dumps(q, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def screws(t):
@@ -910,8 +918,8 @@ def axes_of_line(t):
         turns = [q['turns'] for q in t.more_rows[k].values() if 'turns' in q]
         sec = v['tray_s'] + v['look_s'] * int(n[k]['pictures']) / 10 + sum(v['clamp_s'] if q == 1 else v['rail_screw_s'] for q in turns)  # fmt: skip
         sec += v['runin_s'] if k in runs else v['map_s'] if k.startswith('rail') else 0
-        sec = 60 * took.get((k, n[k]['sign']), sec / 60)
-        t.guessed += [k] if (k, n[k]['sign']) not in took else []
+        sec = 60 * took.get((k, t.stamps[k]), sec / 60)
+        t.guessed += [k] if (k, t.stamps[k]) not in took else []
         par = dict(axis=' + '.join(dict.fromkeys(r['axis'] for r in L)))
         if k in runs:
             run = next(q['run'] for q in t.more_rows[k].values() if 'run' in q)
