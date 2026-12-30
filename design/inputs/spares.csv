@@ -11,6 +11,7 @@ Fan with filter mats,cabinets,5,mats of each size,GRM60-45,A blocked mat makes t
 Thermocouple,"N09, H-Polymer",2,pieces,thermocouple K,A broken one stops the oven,assumption
 Saw blade 140 mm,H-Stock-saw,2,pieces,2608837747,Wears,assumption
 Crimp die and punch,N07,1,set,crimp die and punch,A worn die makes bad crimps that look good,assumption
+Computer of the line,line and cameras,1,piece,^fanless N100,"The same one runs the line and the cameras. Set it up and try it with a backup before it goes on the shelf, design/Control/START.md. Without it a broken computer stops everything until one comes from China",assumption
 Battery unit,power cabinet,1,piece,DC UPS module,Batteries age. The locks of the doors hang on it,assumption
 Contactor,"power cabinet, cells cabinet",1,piece,AF09-30-01-11,The safety chain does not start with a bad one,assumption
 Safety controller with its memory card,line,1,piece,ReeR MOSAIC M1S,Without it nothing starts. Its program has to be loaded and tested again,assumption

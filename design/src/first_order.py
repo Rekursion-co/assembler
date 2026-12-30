@@ -996,6 +996,7 @@ def order(P, T):
 
 # ---------------------------------------------------------------- the list that somebody orders from
 
+SAYS = {'one runs the line, one all USB cameras, one is the spare for both': 'one runs the line, one all USB cameras. The spare for both is paid from the money for spare parts: Papers/Handover/Spares.csv'}  # the study orders three
 NOT_HERE = (
     'Used lathe',
     'Turning holders and inserts',
@@ -1095,7 +1096,7 @@ def rows(B):
         if r['quantity'] < 1e-6 and not (r['counted'] != 'yes') or r['item'] in NOT_HERE:
             continue
         q = r['quantity']
-        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open='', item=r['item'], quantity=q)  # fmt: skip
+        base = dict(group=r['group'], what=SAYS.get(r['what'], r['what']), unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open='', item=r['item'], quantity=q)  # fmt: skip
         if key[0] == 'new':
             r = complete(dict(r))
             out.append(base | {k: r[k] for k in KEEP} | dict(open=r['open'], unit=r['unit']))
