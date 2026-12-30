@@ -367,14 +367,13 @@ def takes(name):
 def main():
     """python simaxis.py --minutes: plays each kind of tray in the simulated cell and writes cells/minutes.csv for the list of work. A quarter of an hour with three processes"""
     import csv, multiprocessing, pathlib, sys
-    import cells
+    import build_cells, cells
 
     if '--minutes' not in sys.argv:
         print(main.__doc__)
         return 1
     here = pathlib.Path(__file__).resolve().parent
-    with open(here.parent / 'Axis/data/trays.csv', encoding='utf-8') as f:
-        signs = {r['name']: r['sign'] for r in csv.DictReader(f)}
+    signs = {n: build_cells.stamp(rows, more) for n, _, _, rows, more in build_cells._trays()}
     names = sorted({w[1] for w in cells.load('Axis')['work']})
     with multiprocessing.get_context('spawn').Pool(3) as pool:
         R = sorted(pool.imap_unordered(takes, names))
