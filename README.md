@@ -31030,7 +31030,7 @@ In the simulation the two make 80 % of the milled and drilled pieces. The mill c
 
 The first line does not need every machine. [17 of the 56 kinds wait](planning/first_line.csv) for the second line, because a cell or another machine does their job, or because nothing uses them yet. Six more are [options](docs/options.md): each does a job that only other products need, and you can add it to your line with one command.
 
-[design/FirstLine](design/FirstLine/README.md) has every list for that first line: what to order and when, what to make, how to wire it, and the way from an empty hall in 14 steps. Four cells inside it make motors, milled parts, shafts and measurements. They have drawings, wiring and a safety circuit of their own. All of it is calculated, and people still have to test and sign it.
+[design/FirstLine](design/FirstLine/README.md) has every list for that first line: what to order and when, what to make, how to wire it, and the way from an empty hall to a running line, step by step. Four cells inside it make motors, milled parts, shafts and measurements. They have drawings, wiring and a safety circuit of their own. All of it is calculated, and people still have to test and sign it.
 
 <br clear="right">
 
@@ -31040,6 +31040,7 @@ The first line does not need every machine. [17 of the 56 kinds wait](planning/f
 |---|---|---|
 | Curious | Watch the [simulation](https://rekursion-co.github.io/assembler/), read the [vision](VISION.md) and the [guide to the 56 machines](docs/machines.md) | 15 min |
 | New to the project | Do a [first task](docs/getting-started.md) that needs no equipment | 1 h |
+| A build partner | Read [what v1 is, what may start when, and who closes each open concern](docs/build-partner.md), then the [lists of the first line](design/FirstLine/README.md) | 2 h |
 | An engineer or machinist | Pick a [finding](planning/README.md#findings) in your field and check our numbers | an evening |
 | A programmer | Run `python tools/preflight.py`, then read the [map of the code](docs/architecture.md) | 30 min |
 | A workshop with tools | Make the [wire guide roller](roller/README.md) or take a [bench trial](planning/README.md#trials) | a day |
