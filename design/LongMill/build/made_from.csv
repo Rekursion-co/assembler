@@ -1,5 +1,5 @@
 what,file,sha256
-table,LongMill/data/parts.csv,b432cd2b4269c402458a4ac2fa16c5c1
+table,LongMill/data/parts.csv,dc50944508f5450620e73c724ba44334
 table,LongMill/data/shapes.csv,94c77a4c8b6608f6824e196d56ad093f
 table,LongMill/data/screws.csv,0707d02241960d1c4a863009e908b036
 table,LongMill/data/held.csv,8f47a4e185f15af726c875fb6812c72b
@@ -18,13 +18,13 @@ script,src/cellsolid.py,4fecfd6dc3f600aeb81bfabda2382216
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,d9a7c017bc7606203985df134bc5f127
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,fbb1660833fb3198bcb4d135eca711cc
+script,src/cutlist.py,348c29378f3e74e005439c3e49209fac
 script,src/inspection.py,f7bb6e9aef8bdee7fc4ba3c31ef689f3
 script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,3ee34ee84bab670e2074f359b6b85a8f
 made,LongMill/build/open_points.csv,00f7bfffcd352b4d47752a88f532549e
 made,LongMill/build/cut_list.csv,6065231efb6be2a00997f28b4949dd12
-made,LongMill/build/drawings.pdf,c31e69a74c7f7f68e831b559857a98c1
+made,LongMill/build/drawings.pdf,51dd9ef1bfefb17cef3856ae58a498f0
 made,LongMill/build/holes.csv,0bbd26cfef1f731d8b931452cb482ddb
 made,LongMill/build/marked.csv,e22b9d72c48e191c8b89017ef94a1150
 made,LongMill/build/welds.csv,78459c0d314cdf69f0be0fbb915e3942
@@ -33,7 +33,7 @@ made,LongMill/build/inspection.csv,799b224ecf6a92fa7e0fb76e3ae1d6cb
 made,LongMill/build/sequence.csv,83338cfa65976ec21499ed7c187922e5
 made,LongMill/build/README.md,1189606995d80fe139c7135bcc6cace2
 table,inputs/cell_fixings.csv,cdfa94a54f4e92496f460e282052aab6
-table,inputs/cell_sizes.csv,a66716d847a34725284ef7ec8981cff5
+table,inputs/cell_sizes.csv,13fe957fc66c2b14510af84780a2587b
 table,inputs/cell_welds.csv,32fcc0e06400326db9d86d4259d8dede
 table,inputs/cell_questions.csv,647b2ceda035f002c930d08003c1ff39
 table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5

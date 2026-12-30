@@ -225,8 +225,8 @@ no,name,group,make,material,size,kg,usd,note
 224,Lower cross bar 3,base,bar,S275,758x50x50,4.3794,,
 225,Lower cross bar 4,base,bar,S275,758x50x50,4.3794,,
 226,Lower cross bar 5,base,bar,S275,758x50x50,4.3794,,
-227,Pit tube,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
-228,Pit tube 2,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
+227,Pit tube,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks could stand on these two, on loose bars and spacers of 50 and 100 mm. No load uses that today"
+228,Pit tube 2,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks could stand on these two, on loose bars and spacers of 50 and 100 mm. No load uses that today"
 229,Front tube,base,bar,S275,738x80x80,13.3478,,
 230,Tube end,base,mill,S275,10x140x80,0.8792,,
 231,Tube end 2,base,mill,S275,10x140x80,0.8792,,
@@ -260,11 +260,11 @@ no,name,group,make,material,size,kg,usd,note
 259,Table tube 10,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
 260,Tube end 21,base,mill,S275,10x140x80,0.8792,,
 261,Tube end 22,base,mill,S275,10x140x80,0.8792,,
-262,Table plate,base,mill,EN AW-6082,630x519x25,22.0484,,9 threads M8 for the clamps of two vices. The mill faces its own table when everything is screwed down
-263,Table plate 2,base,mill,EN AW-6082,630x519x25,22.0631,,3 threads M8 for the clamps of two vices. The mill faces its own table when everything is screwed down
+262,Table plate,base,mill,EN AW-6082,630x519x25,22.0484,,"9 threads M8 for the clamps of two vices: spare, the plan of the bed uses none. The mill faces its own table when everything is screwed down"
+263,Table plate 2,base,mill,EN AW-6082,630x519x25,22.0631,,"3 threads M8 for the clamps of two vices: spare, the plan of the bed uses none. The mill faces its own table when everything is screwed down"
 264,Table plate 3,base,mill,EN AW-6082,630x519x25,22.0705,,The mill faces its own table when everything is screwed down
-265,Table plate 4,base,mill,EN AW-6082,630x437x25,18.5834,,"The mill faces its own table when everything is screwed down, lifts out for tall blanks"
-266,Table plate 5,base,mill,EN AW-6082,630x421x25,17.903,,"The mill faces its own table when everything is screwed down, lifts out for tall blanks"
+265,Table plate 4,base,mill,EN AW-6082,630x437x25,18.5834,,"The mill faces its own table when everything is screwed down. It could lift out for tall blanks, no load uses that today"
+266,Table plate 5,base,mill,EN AW-6082,630x421x25,17.903,,"The mill faces its own table when everything is screwed down. It could lift out for tall blanks, no load uses that today"
 267,Bed strip,base,buy,bed strip,359.8x54x20,0.973,7.08,"our own part, its sheet is in bed/build. Grooves and threads are not drawn here. Two pins of 5 mm bring it back to its place"
 268,Bed strip 2,base,buy,bed strip,359.8x54x20,0.973,7.08,"our own part, its sheet is in bed/build. Grooves and threads are not drawn here. Two pins of 5 mm bring it back to its place"
 269,Bed strip 3,base,buy,bed strip,359.8x54x20,0.973,7.08,"our own part, its sheet is in bed/build. Grooves and threads are not drawn here. Two pins of 5 mm bring it back to its place"
