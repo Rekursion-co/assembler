@@ -119,8 +119,8 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 - Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv): each point names the order, the part or the step that waits for its answer. Some prices are guesses (F116).
 - **The bed is cast first**, upside down on the granite plate of the workshop. Rail seats, foot nuts and the anchors of the tie rods lie in its mould: [bed/](bed/README.md). Cure and strength are usual values, nothing has been cast.
 - **One pump for two cells.** If the pump of the motor cell fails, both stand still (F180). Trial P33 measures how much air the oil mist really takes.
-- A person reaches the hatch from the bay of the lift N01, with the lift pushed aside.
-- Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
+- A person reaches the pallet hatch from the bay of the lift N01. The lift is down and pushed to the front, the main switch is locked, and a door of the guard is open meanwhile ([openings.csv](../FirstLine/Frame/openings.csv)).
+- Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. The first line buys two used mills. If P17, P18 or P31 fails, it needs the third one, about US$10,400.
 - P19 tests the own fan (F119). Until then the bought one stays. P20 tests the own spindle in a closed steel box **before** it goes into the cell (F121). If it fails, a bought one for about US$1,600 fits into the same clamps. Its converter takes about 14 A, more than the breaker of the building has left, so it needs a feed of its own.
 
 ## Files
