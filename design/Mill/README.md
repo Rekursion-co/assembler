@@ -45,13 +45,13 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,198 clamps has its place |
-| What does it cost? | About US$12,900 with freight and 20 % reserve |
+| What does it cost? | About US$12,900 with freight and 20 % reserve, and US$1,000 for its wires |
 | What does it save? | About US$10,200 for the first line: one used mill (US$10,400). Pay stays the same, US$200 more by calculation |
 | Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.7 days at the latest, with three used mills after 28.5. 60 runs cannot tell that difference for certain |
 
 **It does not replace the people.** They still clamp and turn 3,971 sides of 1,660 blanks, about 161 hours for one line, and change cutters, about 14 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
-**What it brings is independence, and only a little money.** The cell costs about US$12,900. The used mill that it saves in the first line is worth about US$10,400, and it saves no pay ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
+**What it brings is independence, and only a little money.** The cell costs about US$13,900 with its wires. The used mill that it saves in the first line is worth about US$10,400, and it saves no pay ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
 ## Pallets, bars and clamps
 

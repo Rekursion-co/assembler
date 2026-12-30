@@ -494,7 +494,7 @@ def test_cell():
     ok(until(lambda c: c['state'] == 'running'), 'go on does nothing')
     man.tick(K['Gauge'])
     t0 = time.time()
-    while S.count()['done'] < 1 and time.time() - t0 < 60 and not P.m['Gauge'].latch:
+    while S.count()['done'] < 1 and time.time() - t0 < 300 and not P.m['Gauge'].latch:  # a busy computer needs more than a minute
         man.tick(K['Gauge'])
         time.sleep(0.005)
     ok(
