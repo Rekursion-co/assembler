@@ -9,5 +9,6 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 3 | Function | WS-3 Level of the used mills. Precision level on the table, both ways | Within 0.02 mm per m | precision level |  |  |  |
 | 4 | Function | WS-4 Welds. Test pieces bent until they break, trial T16. Then look at every seam against the drawing | T16 has passed. Seams as on the sheet, level C of ISO 5817 and ISO 10042 | weld gauge |  |  |  |
 | 5 | Function | WS-5 Dust. Look at vacuum cleaners and bins | One of each for aluminium and one for steel, with labels | none |  |  |  |
+| 6 | Function | WS-6 Printer. Press the test button of the smoke alarm over the printer. Hold smoke at its suction | The alarm sounds and is heard at the desk, the smoke goes into the suction | smoke stick |  |  |  |
 
 Serial number: __________ Passed: yes / no. Name, signature, date: ______________________________

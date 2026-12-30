@@ -47,8 +47,8 @@ Evidence: [Electrical/safety.csv](../../Electrical/safety.csv), [Electrical/Safe
 | 103 | Mill | Table, pallet arm and the cams that press a pallet up | 2 1 1, c | All axes stand behind the locked hatches and lose their power when one opens | Setting with an open hatch is not possible and not planned | low | MI-1 MI-3 |  |
 | 113 | Lathe | Carriage, tail and tilting head | 2 1 1, c | All axes stand behind the locked hatches and lose their power 3 s after a stop | Setting with an open hatch is not possible and not planned | low | LA-1 LA-3 |  |
 | 114 | Gauge | The arm presses with up to 125 N and carries parts up to 4 kg. Two pads close on a part | 1 1 2, b | One steel bar holds all four hatches, a spring in its lock keeps it there. Six spring contacts at each hatch tell in two channels whether it is shut. 1.5 s after a stop both contactors open | The boards and springs are our own and have no approval. Four hatches in a row can hide a fault of one of them | medium | GA-1 GA-2 GA-3 GA-4 |  |
-| 123 | N22 | A finger below the ball of the press: 981 N and more, 33 mm of way at 2 mm/s. A sensor is changed every few minutes | 2 2 1, d | Lid with two guard switches. Each works a relay with forced contacts, both relays cut the 48 V of the motors. The program reads both relays and starts only after both have opened and closed again. The screw of the press holds by itself, so nothing falls | The two relays and the program have to be judged by somebody who may judge them (ISO 13849-2). Somebody who bridges a switch | medium | N22-2 S8 |  |
-| 135 | Workshop | Hand folder of 1,220 mm: fingers under the clamping bar | 1 2 1, b | One person works at it, hands off the bar before it closes |  | low | WS-1 |  |
+| 124 | N22 | A finger below the ball of the press: 981 N and more, 33 mm of way at 2 mm/s. A sensor is changed every few minutes | 2 2 1, d | Lid with two guard switches. Each works a relay with forced contacts, both relays cut the 48 V of the motors. The program reads both relays and starts only after both have opened and closed again. The screw of the press holds by itself, so nothing falls | The two relays and the program have to be judged by somebody who may judge them (ISO 13849-2). Somebody who bridges a switch | medium | N22-2 S8 |  |
+| 136 | Workshop | Hand folder of 1,220 mm: fingers under the clamping bar | 1 2 1, b | One person works at it, hands off the bar before it closes |  | low | WS-1 |  |
 
 ## Magnet
 
@@ -114,7 +114,7 @@ Evidence: [FirstLine/order.csv](../../FirstLine/order.csv), electronics/T1/READM
 | 23 | H-Form-press | Laser bracket, Laser bracket foot, Thickness laser | 1 1 1, a | Laser class 1 or 2 only: refuse class 3 at goods-in. Strobe not towards the doors | At changing and cleaning | low | V8 |  |
 | 32 | L-Dispatch-station | Strobe | 1 1 1, a | Laser class 1 or 2 only: refuse class 3 at goods-in. Strobe not towards the doors | At changing and cleaning | low | V8 |  |
 | 46 | N04 | strobed camera | 1 1 1, a | Laser class 1 or 2 only: refuse class 3 at goods-in. Strobe not towards the doors | At changing and cleaning | low | V8 |  |
-| 126 | N22 | The senders of T1 and G1, and the lamp that looks down onto the nest | 1 1 1, a | Light diodes and no lasers: IEC 62471 and not EN 60825-1 is for them. T1 sends about a milliwatt of red light through its slit. The infrared lamps flash for a small part of the time, only when the program asks | The class is calculated and not measured. A laboratory has to measure one piece of each | low | TR-1 |  |
+| 127 | N22 | The senders of T1 and G1, and the lamp that looks down onto the nest | 1 1 1, a | Light diodes and no lasers: IEC 62471 and not EN 60825-1 is for them. T1 sends about a milliwatt of red light through its slit. The infrared lamps flash for a small part of the time, only when the program asks | The class is calculated and not measured. A laboratory has to measure one piece of each | low | TR-1 |  |
 
 ## Part drops
 
@@ -162,7 +162,7 @@ Evidence: [FirstLine/Electrical/circuits.csv](../../FirstLine/Electrical/circuit
 | 80 | Whole line | 230 V in the power cabinet and at the 48 V supplies, the servo drives and the heaters. Everything else 48 V or less | 2 1 2, d | Residual current devices 30 mA for every 230 V circuit, every metal frame earthed, cabinets locked, work only by a licensed electrician | Stored charge in the drives: wait 5 min, measure | medium | E1 E2 E3 E4 E5 E6 E7 E8 |  |
 | 96 | Motors | Two temperature controllers and the fuse F4 keep 230 V when somebody presses stop | 2 1 1, c | Cover over their terminals, label "live with the stop pressed" at three places. Breaker FB10 and the main switch make them dead. Work only by a licensed electrician | A person who trusts the stop button | medium | CC-3 E1 |  |
 | 118 | Cells cabinet | 230 V for the four cells. The feed branches off in front of the contactors of the line, so a stop of the line leaves it live | 2 1 2, d | Breaker of its own in the power cabinet, residual devices 30 mA, doors with a key, label with the breaker that makes it dead. Work only by a licensed electrician | A person who thinks that the stop of the line makes this cabinet dead | medium | E1 E2 E3 E4 E5 E6 CC-3 |  |
-| 127 | N22 | 48 V and 24 V | 1 1 1, a | Supplies with safe separation (SELV, EN 61204-7). Nothing above 60 V DC inside | The mains side belongs to the bought supply. Do not open it | low | N22-1 |  |
+| 128 | N22 | 48 V and 24 V | 1 1 1, a | Supplies with safe separation (SELV, EN 61204-7). Nothing above 60 V DC inside | The mains side belongs to the bought supply. Do not open it | low | N22-1 |  |
 
 ## Somebody is locked in
 
@@ -264,7 +264,7 @@ Evidence: [Mill/README.md](../../Mill/README.md), [Mill/electrical/README.md](..
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
 | 99 | Mill | A cutter breaks or a blank comes loose while the spindle turns with up to 24,000 rpm, 21,000 with our own spindle | 2 1 2, d | Housing all round, hatches locked while it turns. Each clamp pushes with 4,000 N, twice as strong as the hardest cut. The probe finds each blank first. Trials P16 and P35 | The strength of housing and window against a broken cutter is only calculated. Dents and friction of the clamps are assumptions | unknown until measured | MI-5 P16 P18 |  |
-| 129 | Workshop | A blank flies out of the vice of a used mill because it is held on too little metal | 2 2 1, d | The milling programs are held back until a machinist has reviewed them. First run without metal. Guard shut, nobody in line with the vice | Blanks that are held on 6 mm or less | medium | WS-1 WS-2 |  |
+| 130 | Workshop | A blank flies out of the vice of a used mill because it is held on too little metal | 2 2 1, d | The milling programs are held back until a machinist has reviewed them. First run without metal. Guard shut, nobody in line with the vice | Blanks that are held on 6 mm or less | medium | WS-1 WS-2 |  |
 
 ## Reaching into a turning spindle
 
@@ -284,7 +284,7 @@ Evidence: [Mill/README.md](../../Mill/README.md), [Mill/electrical/README.md](..
 | 102 | Mill | Fine aluminium dust with sparks or rust of steel burns very hot. Water makes it worse | 2 1 2, d | Aluminium and steel never on one pallet. A bin for each metal, and the cell does not start with the wrong one. No cut without suction. Class D extinguisher for burning metal at the cell, no water | Somebody who may judge it has to look at bin, filter and hose. Dust left from the other metal | unknown until measured | MI-6 |  |
 | 110 | Lathe | Wet aluminium chips give off hydrogen. Mixed with steel dust they burn very hot | 2 1 2, d | A tray and a coolant for each metal. A code tells the control which tray is in, and it does not start with the wrong one. Lid of the tray open while it stands outside | Nobody has judged it. No sensor looks for hydrogen | unknown until measured | LA-9 |  |
 | 116 | Gauge | Dust of aluminium and steel meets in filter, hose or brush. A brush on steel can throw a spark | 2 1 2, d | A cassette and a brush for each metal. A pin tells the control which cassette is in, and it does not start with the wrong one or without suction | Nothing cleans hose and nozzles between the metals. Nobody has judged the filter | unknown until measured | GA-6 |  |
-| 133 | Workshop | Belt grinder and saw make dust of aluminium and steel in one room | 2 1 1, c | One vacuum cleaner for each metal, never the same. Floor swept each day. Class D extinguisher within reach | A bin in which both metals meet | medium | WS-5 |  |
+| 134 | Workshop | Belt grinder and saw make dust of aluminium and steel in one room | 2 1 1, c | One vacuum cleaner for each metal, never the same. Floor swept each day. Class D extinguisher within reach | A bin in which both metals meet | medium | WS-5 |  |
 
 ## Lifting
 
@@ -295,8 +295,8 @@ Evidence: [Mill/README.md](../../Mill/README.md), [FirstLine/Frame/openings.csv]
 | 104 | Mill | A full pallet weighs up to 20 kg and the hatch is only 0.3 m above the floor | 1 2 2, c | A small lifting table at the hatch: the pallet slides and nobody lifts it | Blanks up to 8.8 kg are still lifted by hand | low | TR-1 |  |
 | 112 | Lathe | Bars and base plates go in through hatches 1.45 to 1.8 m above the shelf of the line | 1 2 1, b | Two people for the longest bases. Step with a rail in the aisle | Work above the shoulders for small people | low | TR-1 |  |
 | 117 | Gauge | Trays with parts go in through hatches up to 1.8 m above the shelf of the line | 1 2 1, b | No part over 4 kg, few parts on a tray | Work above the shoulders for small people | low | TR-1 |  |
-| 128 | N22 | The cartridge weighs about 14 kg | 1 1 1, a | Two hands, hold it by both walls. Screws from above |  | low | TR-1 |  |
-| 137 | Assembly | 53 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, N18 Sole plate 93 kg, Frame Deck beam 70 kg. Whole cells weigh up to 457 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
+| 129 | N22 | The cartridge weighs about 14 kg | 1 1 1, a | Two hands, hold it by both walls. Screws from above |  | low | TR-1 |  |
+| 139 | Assembly | 53 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, N18 Sole plate 93 kg, Frame Deck beam 70 kg. Whole cells weigh up to 457 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
 
 ## Oil mist
 
@@ -330,13 +330,21 @@ Evidence: [Frame/guard_extra.csv](../../Frame/guard_extra.csv), [FirstLine/Frame
 |---|---|---|---|---|---|---|---|---|
 | 122 | Cells cabinet | People stand beside the cells of the line while they run and put a finger into a gap | 2 2 1, d | Every gap was tried on the computer with a test finger and a hand, 657 ways. Openings for cables are closed with foam | Calculated only | low | MI-9 LA-10 GA-7 MO-10 |  |
 
+## People inside the guard while a cell runs
+
+Evidence: [Electrical/Cells/README.md](../../Electrical/Cells/README.md), [FirstLine/Plan/before.csv](../../FirstLine/Plan/before.csv)
+
+| No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
+|---|---|---|---|---|---|---|---|---|
+| 123 | Cells cabinet | Machines are put into the line while the cells make parts. Somebody works beside the open front of the motor cell, or a panel of the guard is off | 2 2 1, d | An open door of the line stops all four cells. Before a panel comes off or somebody goes inside, the main switch of the cells is off and has the padlock of each person. The plan counts these hours as lost for the cells | No switch sees a panel that is off. Only the padlock protects then | medium | CC-1 V3 V6 |  |
+
 ## Press stays closed
 
 Evidence: [Modules/N22/sequence.csv](../../Modules/N22/sequence.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 124 | N22 | Current goes away while the press holds a sensor with 981 N | 1 1 1, a | The coupling can be turned by hand through the front, 5 turns for 2 mm. Gloves | The force of the frame lets go at once, 0.2 mm of way | low | TR-1 |  |
+| 125 | N22 | Current goes away while the press holds a sensor with 981 N | 1 1 1, a | The coupling can be turned by hand through the front, 5 turns for 2 mm. Gloves | The force of the frame lets go at once, 0.2 mm of way | low | TR-1 |  |
 
 ## Parts fly
 
@@ -344,7 +352,7 @@ Evidence: [Modules/N22/drawings.pdf](../../Modules/N22/drawings.pdf)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 125 | N22 | The button of a sensor or the ball breaks under load | 2 1 1, c | Covers of 3 mm polycarbonate and the lid stand all round. Never more than 981 N |  | low | TR-1 |  |
+| 126 | N22 | The button of a sensor or the ball breaks under load | 2 1 1, c | Covers of 3 mm polycarbonate and the lid stand all round. Never more than 981 N |  | low | TR-1 |  |
 
 ## Machine tools
 
@@ -352,7 +360,7 @@ Evidence: [FirstLine/order.csv](../../FirstLine/order.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 130 | Workshop | Used mills, used band saw, new bench lathe: hair, gloves or a sleeve caught, chips thrown | 2 2 1, d | Buy only with guard, emergency stop and brake working. Test before first use. No gloves at a turning spindle. Instruction signed by each person | Used machines: missing papers and changed guards | medium | WS-1 TR-1 |  |
+| 131 | Workshop | Used mills, used band saw, new bench lathe: hair, gloves or a sleeve caught, chips thrown | 2 2 1, d | Buy only with guard, emergency stop and brake working. Test before first use. No gloves at a turning spindle. Instruction signed by each person | Used machines: missing papers and changed guards | medium | WS-1 TR-1 |  |
 
 ## Forklift and heavy machines
 
@@ -360,7 +368,7 @@ Evidence: [FirstLine/order.csv](../../FirstLine/order.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 131 | Workshop | Used mills of up to 6 t are unloaded and placed, a hired forklift drives in the hall | 2 1 2, d | A firm for heavy loads does it. Only people with a licence drive the forklift. Nobody else in the hall while it moves | Floor that does not carry the wheel load | medium | WS-3 |  |
+| 132 | Workshop | Used mills of up to 6 t are unloaded and placed, a hired forklift drives in the hall | 2 1 2, d | A firm for heavy loads does it. Only people with a licence drive the forklift. Nobody else in the hall while it moves | Floor that does not carry the wheel load | medium | WS-3 |  |
 
 ## Welding
 
@@ -368,7 +376,7 @@ Evidence: [FirstLine/order.csv](../../FirstLine/order.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 132 | Workshop | Light, fumes, burns, shock. Aluminium TIG, about 320 m of seam | 2 2 1, d | Curtain, extraction, helmet, dry gloves. By a trained welder. Test pieces broken before the first seam that carries a load | Ozone at aluminium | medium | WS-4 |  |
+| 133 | Workshop | Light, fumes, burns, shock. Aluminium TIG, about 320 m of seam | 2 2 1, d | Curtain, extraction, helmet, dry gloves. By a trained welder. Test pieces broken before the first seam that carries a load | Ozone at aluminium | medium | WS-4 |  |
 
 ## Glue and paint
 
@@ -376,7 +384,15 @@ Evidence: [FirstLine/order.csv](../../FirstLine/order.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 134 | Workshop | Epoxy, retaining compound, primer and paint of the steel, vapour of alcohol | 1 2 1, b | Extraction, nitrile gloves, no flame while paint is wet, safety data sheets on the wall | Skin that becomes allergic to epoxy | medium | TR-1 |  |
+| 135 | Workshop | Epoxy, retaining compound, primer and paint of the steel, vapour of alcohol | 1 2 1, b | Extraction, nitrile gloves, no flame while paint is wet, safety data sheets on the wall | Skin that becomes allergic to epoxy | medium | TR-1 |  |
+
+## Printer
+
+Evidence: [FirstLine/order.csv](../../FirstLine/order.csv), [inputs/printing.csv](../../inputs/printing.csv)
+
+| No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
+|---|---|---|---|---|---|---|---|---|
+| 137 | Workshop | The printer for the holders runs day and night. Nozzle 250 °C, fumes of ASA, a print that comes loose and burns | 2 1 1, c | Smoke alarm over the printer, chamber shut, suction on for ASA. Nothing that burns within 1 m | A fault at night with nobody there | medium | WS-6 |  |
 
 ## Load falls or tips
 
@@ -384,4 +400,4 @@ Evidence: [Handover/Lifting.md](Handover/Lifting.md)
 
 | No | Where | How it can happen | S F P, level | Measure | Left over | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|---|
-| 136 | Transport | Machines and cells go from the workshop to the hall, on a truck or by hand | 2 1 1, c | Each machine on its own board with straps over its base plate and not over an axis. Axes blocked for the way, brakes shut. Weight written on each box | Boxes are not drawn | medium | TL-3 |  |
+| 138 | Transport | Machines and cells go from the workshop to the hall, on a truck or by hand | 2 1 1, c | Each machine on its own board with straps over its base plate and not over an axis. Axes blocked for the way, brakes shut. Weight written on each box | Boxes are not drawn | medium | TL-3 |  |

@@ -107,6 +107,7 @@ Order: first the electrician ([Electrician/tests.csv](Electrician/tests.csv)), t
 | WS-3 | Level of the used mills | Precision level on the table, both ways | Within 0.02 mm per m | precision level |
 | WS-4 | Welds | Test pieces bent until they break, trial T16. Then look at every seam against the drawing | T16 has passed. Seams as on the sheet, level C of ISO 5817 and ISO 10042 | weld gauge |
 | WS-5 | Dust | Look at vacuum cleaners and bins | One of each for aluminium and one for steel, with labels | none |
+| WS-6 | Printer | Press the test button of the smoke alarm over the printer. Hold smoke at its suction | The alarm sounds and is heard at the desk, the smoke goes into the suction | smoke stick |
 
 ## Handling
 

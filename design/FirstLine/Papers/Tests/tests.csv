@@ -702,6 +702,7 @@ Workshop,2,Function,"WS-2 Milling programs. A machinist reads five programs, run
 Workshop,3,Function,"WS-3 Level of the used mills. Precision level on the table, both ways",Within 0.02 mm per m,precision level,,,
 Workshop,4,Function,"WS-4 Welds. Test pieces bent until they break, trial T16. Then look at every seam against the drawing","T16 has passed. Seams as on the sheet, level C of ISO 5817 and ISO 10042",weld gauge,,,
 Workshop,5,Function,WS-5 Dust. Look at vacuum cleaners and bins,"One of each for aluminium and one for steel, with labels",none,,,
+Workshop,6,Function,WS-6 Printer. Press the test button of the smoke alarm over the printer. Hold smoke at its suction,"The alarm sounds and is heard at the desk, the smoke goes into the suction",smoke stick,,,
 Handling,1,Function,"TL-1 Lifting gear. Read the mark of crane, slings and eye bolts",Each may carry at least twice the heaviest load of its list,none,,,
 Handling,2,Function,"TL-2 First lift of each heavy part. Lift it 50 mm, wait one minute, look",It hangs level and nothing gives way,none,,,
 Handling,3,Function,"TL-3 Boxes. Look at straps, blocked axes and the weight on each box",As in Handover/Lifting.md,none,,,

@@ -22,3 +22,4 @@ Made by `python design/src/first_papers.py`. Do not edit. Nobody works at the li
 | Backup and putting it back | technician | the line is handed over | Puts a copy back on the spare computer or a second disk |
 | Maintenance plan | technician | the line is handed over | Does the work of one week with Maintenance.csv |
 | Work at 230 V | licensed electrician only | the first cable | Own licence |
+| Building inside the guard: main switch of the cells off, own padlock on it, before a panel comes off or somebody goes in | everybody | the first cell runs | Locks the main switch, tries to start a cell, takes the own padlock off last |

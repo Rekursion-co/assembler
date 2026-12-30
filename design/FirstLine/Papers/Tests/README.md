@@ -1,6 +1,6 @@
 # Test sheets
 
-Made by `python design/src/first_papers.py`. Do not edit. One sheet for each place that works, each cell and the line: 42 sheets with 737 lines. Nothing here is signed, sent, measured or tested, and nothing has been built. When is the line finished? [Finished.md](../Finished.md)
+Made by `python design/src/first_papers.py`. Do not edit. One sheet for each place that works, each cell and the line: 42 sheets with 738 lines. Nothing here is signed, sent, measured or tested, and nothing has been built. When is the line finished? [Finished.md](../Finished.md)
 
 | Sheet | Name | Lines |
 |---|---|---|
@@ -43,6 +43,6 @@ Made by `python design/src/first_papers.py`. Do not edit. One sheet for each pla
 | [Gauge cell](Gauge.md) |  | 27 |
 | [Cells cabinet](Cells_cabinet.md) |  | 6 |
 | [Calibrator N22, on a bench](N22.md) |  | 11 |
-| [Workshop](Workshop.md) |  | 5 |
+| [Workshop](Workshop.md) |  | 6 |
 | [Handling](Handling.md) |  | 4 |
 | [Line](Line.md) |  | 19 |
