@@ -68,6 +68,21 @@ fn node_of(p: &Part) -> String {
     }
 }
 
+/// The bodies on one side of a screw. A part and its plate go together, but of several brackets it goes into one: the nearest.
+fn through<'a>(there: &[Body], name: &str, nodes: &'a [String], s: &Screw, off: f64) -> Vec<&'a String> {
+    if name.contains(" with ") || nodes.len() < 2 {
+        return nodes.iter().collect();
+    }
+    let mut p = s.at;
+    p[s.along] += off * s.into;
+    let gap = |b: &Body| {
+        let far = [0, 1, 2].map(|k| (b.lo[k] - p[k]).max(p[k] - b.hi[k]).max(0.0));
+        far.iter().map(|v| v * v).sum::<f64>().sqrt()
+    };
+    let near = |n: &String| there.iter().filter(|b| b.node == *n).map(gap).fold(f64::INFINITY, f64::min);
+    nodes.iter().min_by_key(|n| (near(n) * 100.0).round() as u64).into_iter().collect()
+}
+
 pub fn run(d: &Design) -> Answer {
     let all = bodies::machines(d);
     let (gone, drives, units) = (bodies::replaced(d, &all), bodies::drives(d), bodies::units(d));
@@ -216,8 +231,10 @@ pub fn run(d: &Design) -> Answer {
                 }
             }
             for &i in &now {
-                let (a, b) = (&due[i].nodes.0, &due[i].nodes.1);
-                a.iter().take(1).for_each(|x| b.iter().take(1).for_each(|y| t.tie(x, y)));
+                let s = &due[i];
+                let mut held = through(&there, &s.names.0, &s.nodes.0, s, -1.0);
+                held.extend(through(&there, &s.names.1, &s.nodes.1, s, 1.0));
+                held.iter().skip(1).for_each(|x| t.tie(held[0], x));
             }
             let mut by_hand = 0;
             for &i in &now {

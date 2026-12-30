@@ -88,7 +88,13 @@ def machine(m, plant=None):
             out += name.get(x) or ([x] if x in known else [])
         return out
 
+    def hit(v, p):
+        """Of several brackets that hold one body, the one that this screw goes into."""
+        gap = lambda n: min(np.linalg.norm(np.maximum(np.maximum(b[2] - p, p - b[3]), 0)) for b in B if b[0] == n)
+        return min(v, key=lambda n: (round(gap(n), 2), v.index(n)))
+
     J = C.defaultdict(list)
+    held = C.defaultdict(dict)  # joint: every body that its screws hold together. A part and its spacer plate go together
     drive = []  # what holds without a screw: body, body, what it is
     lost = C.Counter()
     for r in rd('Stages/fixings.csv'):
@@ -100,8 +106,12 @@ def machine(m, plant=None):
             continue
         p = np.array([float(r[c]) for c in 'xyz'])
         k, d = 'xyz'.index(r['along']), int(r['into'])
+        side = lambda v, text, off: v if ' with ' in text else [hit(v, p + off * d * np.eye(3)[k])]
+        two = [side(a, r['clear_part'], -1.0), side(b, r['thread_part'], 1.0)]
         p[k] -= d * float(r['clear_mm'])
-        J[a[0], b[0], r['clear_part'], r['thread_part']].append(
+        key_ = next((j for j in J if j[2:] == (r['clear_part'], r['thread_part'])), (two[0][0], two[1][0], r['clear_part'], r['thread_part']))
+        held[key_].update(dict.fromkeys(two[0] + two[1]))
+        J[key_].append(
             (p, k, d, HEAD[float(r['M'])] / 2 + 0.3, float(r['sunk_mm']) + float(r['M']) + KEY, tuple(a))
         )
     hl = C.defaultdict(list)
@@ -124,6 +134,7 @@ def machine(m, plant=None):
             s, M = deep.get((j['key'], r['head_part']), 0.0), float(r['M'])
             p[k] += d * s
             own = a if r['head_part'] == j['part_a'] else b
+            held[a, b, name_a, name_b].update({a: None, b: None})
             J[a, b, name_a, name_b].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, (own,)))
         if not hl[j['key']]:
             drive.append((a, b, ('glued' if j['type'] in GLUED else 'fit', j['key'], '')))
@@ -198,9 +209,14 @@ def machine(m, plant=None):
     open_ = dict(J)
     links = [(f(a), f(b)) for a, b, _ in drive]
 
+    tie = {j: [f(x) for x in held[j]] for j in J}
+
+    def edges():
+        return [(tie[j][0], x) for j in open_ for x in tie[j][1:]] + [l[:2] for l in links_]
+
     def comps():
         nb = C.defaultdict(set)
-        for e in [(f(a), f(b)) for a, b, *_ in open_] + [l[:2] for l in links_]:
+        for e in edges():
             nb[e[0]].add(e[1])
             nb[e[1]].add(e[0])
         out = {}
@@ -241,7 +257,7 @@ def machine(m, plant=None):
             return None
         base = max((x for x in rest if any(gr[N == x] == 'fixed')), key=lambda x: size[x], default=max(rest, key=lambda x: size[x]))
         stay, todo = {base}, [base]
-        E = [(f(a), f(b)) for a, b, *_ in open_] + [l[:2] for l in links_]
+        E = edges()
         while todo:
             x = todo.pop()
             for a, b in E:
@@ -250,8 +266,8 @@ def machine(m, plant=None):
                         stay.add(q_)
                         todo.append(q_)
         group = set(alive) - stay
-        cut = [j for j in open_ if len({f(j[0]), f(j[1])} & group) == 1 and {f(j[0]), f(j[1])} <= set(alive)]
-        inside = [j for j in open_ if {f(j[0]), f(j[1])} <= group]
+        cut = [j for j in open_ if group & set(tie[j]) and stay & set(tie[j])]
+        inside = [j for j in open_ if set(tie[j]) <= group]
         if not inside or not cut or not set(cut) <= set(done) or any((a in group) != (b in group) for a, b, *_ in links_):
             return None
         # a straight way up past everything that stays
@@ -284,7 +300,7 @@ def machine(m, plant=None):
         for hub in sorted({f(b) for j in done for b in j[:2] if any(s[0][2] > HIGH for s in J[j])}):
             hold = whole(hub, done, K[hub])
             if hold:  # it comes down in one piece, and what is inside waits for the bench
-                bench.update({j: hub for j in open_ if hold[0] >= {f(j[0]), f(j[1])}})
+                bench.update({j: hub for j in open_ if hold[0] >= set(tie[j])})
                 done = [j for j in done if j in hold[1] or j not in bench]
         return done, sorted(keys, key=lambda j: (len(tool[j]) - sum(tool[j]), j))[:1]
 
