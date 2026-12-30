@@ -285,6 +285,27 @@ def check(T):
                 feed = {w['from_device'] for w in T[c]['wires'] if w['to_device'] == d['name'] and w['to_terminal'] in ('SUPPLY 3', 'SUPPLY 6', 'VDC', 'DC+')}  # fmt: skip
                 if not feed or not feed <= blocks | off:
                     say(c, f'{d["name"]} has 48 V that no contactor cuts')
+        # the brakes go the same way back: a brake that keeps its 24 V in a stop holds nothing. The one in a tray hangs on its drive and not on the relay board
+        low = Joined([ends(w) for w in T[c]['wires'] if num(w['volts']) == 24])
+        dead = {low.top(e) for w in T[c]['wires'] for e in ends(w) if e[0] in off and e[1] == '+V'}
+        for d in T[c]['devices']:
+            if d['kind'] != 'brake' or 'spring' not in d['safe_state']:
+                continue
+            at, ways = low.top((d['name'], '+')), set()
+            for w in T[c]['wires']:
+                for e in ends(w):
+                    if low.top(e) == at and re.fullmatch(
+                        r'U\d+|KB', e[0]
+                    ):  # who switches the brake, and the terminal on which its 24 V comes in
+                        ways.add((e[0], '24V' if e[0] == 'KB' else 'SUPPLY 2'))
+            fuses = {(e[0], 'bar') for w in T[c]['wires'] for e in ends(w) for x in ways if re.fullmatch(r'F\d', e[0]) and low.top(e) == low.top(x)}  # fmt: skip
+            if not ways or not fuses or any(low.top(x) not in dead for x in fuses):
+                say(c, f'{d["name"]} has 24 V that no contactor cuts')
+        # a motor of which one winding is turned round runs the wrong way: both ends of its cores carry the same letters
+        for w in T[c]['wires']:
+            (d, a), (e, b) = ends(w)
+            if re.fullmatch(r'[AB][+-]', b) and a[-2:] != b and re.match(r'MOTOR \d ', a):
+                say(c, f'{a} of {d} ends at {b} of {e}')
         for d in T[c]['devices']:
             if d['kind'] == 'motor' and d['volts'] == '48' and not re.match(r'U\d+[. ]', d['driven_by']):
                 say(c, f'{d["name"]} hangs on no drive of the cell')
@@ -690,6 +711,10 @@ def plants_lift():
             lambda T: [T[c]['circuits'][2].update(full_A='9.5') for c in ('Lift', 'Axis')],
         ),
         ('the motor under test has 48 V that a stop leaves on', put('Axis', dict(to_device='U2', to_terminal='SUPPLY 3'), from_device='G1', from_terminal='+V')),  # fmt: skip
+        ('the brake in the tray has 24 V that a stop leaves on', put('Axis', dict(to_device='U2', to_terminal='SUPPLY 2'), from_device='XdrivesC', from_terminal='1.3')),  # fmt: skip
+        ('the brake of the lift has 24 V that a stop leaves on', put('Lift', dict(to_device='KB', to_terminal='24V'), from_device='XdrivesC', from_terminal='1.3')),  # fmt: skip
+        ('a winding of the motor in the tray turned round', put('Axis', dict(to_device='Tray motor 1', to_terminal=r'B\+'), from_terminal='MOTOR 3 B-')),  # fmt: skip
+        ('the solenoid of the hatch of the axis cell in the cable of its contacts', put('Axis', dict(to_device='Hatch lock', to_terminal='E1'), cable='WB Hatch lock')),  # fmt: skip
         ('the motor under test hangs on no drive', lambda T: next(d for d in T['Axis']['devices'] if d['name'] == 'Tray motor 1').update(driven_by='')),  # fmt: skip
         ('a torque ring without its wires', lose('Axis', 'Side torque ring')),
         ('a motor in the list of terminals', lambda T: T['Axis']['terminals'].append(dict(T['Axis']['terminals'][0], strip='X motor', terminal='A+'))),  # fmt: skip
