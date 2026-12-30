@@ -279,7 +279,7 @@ def faults(rows, want, there, cut=None):
             continue
         if (r['pieces'], r['material']) != want[p][:2]:
             bad.append(f'{p}: pieces or material differ from the list')
-        if p in cut and 'rubber' not in r['material'] and not comes_out([float(v) for v in r['size_mm'].split('x')], cut[p]):
+        if p in cut and f'{p}/rubber' not in cut and not comes_out([float(v) for v in r['size_mm'].split('x')], cut[p]):
             q = cut[p]
             bad.append(f"{p}: {r['size_mm']} does not come out of {q['form']} {q['thickness_or_diameter_mm']} x {q['width_mm']} x {q['length_mm']}")
         if r['solids'] != '1':
