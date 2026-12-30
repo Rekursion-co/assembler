@@ -2,6 +2,7 @@
 
     python design/src/partmodels.py FOLDER            builds every solid and writes FOLDER/index.csv. Needs FreeCAD
     python design/src/partmodels.py FOLDER --keep     the same with the solids of brackets, drives, holders, slides and units that are there already. Only to try this script
+    python design/src/partmodels.py FOLDER --index    measures the solids of the folder again and writes its index
     python design/src/partmodels.py FOLDER --check    looks at a finished folder only: is every part there, once, with the size and the weight of the lists?
     python design/src/partmodels.py FOLDER --test     plants faults in a copy of the index, and each has to be noticed
 
@@ -47,7 +48,7 @@ def run(jobs):
             sys.exit(f'{" ".join(q)}\n{log.read().decode("utf-8", "replace")[-1500:]}')
 
 
-def cells(to):
+def cells():
     """The sheets of the cells: number and page of each group of equal parts, and its solid as boxes, rounds and holes."""
     import cellfix, cellparts as cp, cellsheets as cs
 
@@ -65,7 +66,7 @@ def cells(to):
             rows.append(dict(part=r['no'], place=CELLS[name], pieces=r['pieces'], material=r['material'], drawing=f'{name}/build/drawings.pdf', page=r['page'], note=r['parts'], listed=r['finished_kg']))  # fmt: skip
         if by:
             sys.exit(f'{name}: no shape for {", ".join(by)}')
-    return todo, rows
+    return todo, [dict(r, model=model(r)) for r in rows]
 
 
 def jigs():
@@ -139,8 +140,7 @@ def build(to):
     to.mkdir(parents=True, exist_ok=True)
     if any(to.iterdir()):
         sys.exit(f'{to} is not empty. Name a new folder')
-    P = rd('FirstLine/Making/parts.csv')
-    todo, more = cells(to)
+    todo, more = cells()
     todo |= jigs() | spacers()
     with tempfile.TemporaryDirectory(dir=to) as t:
         T = pathlib.Path(t)
@@ -156,23 +156,38 @@ def build(to):
         if '--keep' in sys.argv:
             jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
         run(jobs)
-        rows = []
-        page, _ = listed()
-        for r in P:
-            f = find(r['part'], T)
-            rows.append(dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(name_in(r), ''), note='', f=f))
-        rows += [dict(r, f=T / f"{r['part']}.step") for r in more]
-        lost = [r['part'] for r in rows if not r['f'] or not r['f'].exists()]
+        rows, more_rows = lines(), more
+        lost = []
+        for r in rows + more_rows:
+            f = T / f"{r['part']}.step" if r in more_rows else find(r['part'], T)
+            if not f or not f.exists():
+                lost.append(r['part'])
+                continue
+            (to / r['model']).parent.mkdir(exist_ok=True)
+            shutil.copyfile(f, to / r['model'])
         if lost:
             print(f'{len(lost)} parts have no solid: {", ".join(lost[:30])}')
             if '--keep' not in sys.argv:
                 sys.exit(1)
-            rows = [r for r in rows if r['part'] not in lost]
-        for r in rows:
-            g = to / re.sub(r'\W+', '_', r['place']).strip('_')
-            g.mkdir(exist_ok=True)
-            shutil.copyfile(r['f'], g / f"{r['part']}.step")
-            r['model'] = f"{g.name}/{r['part']}.step"
+    index(to, rows + more_rows)
+
+
+def model(r):
+    return f"{re.sub(r'[^A-Za-z0-9_]+', '_', r['place']).strip('_')}/{r['part']}.step"
+
+
+def lines():
+    """The rows of the index for the parts of the line, still without the measured columns."""
+    page = pages()
+    rows = [dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(name_in(r), ''), note='') for r in rd('FirstLine/Making/parts.csv')]
+    return [dict(r, model=model(r)) for r in rows]
+
+
+def index(to, rows):
+    """Opens every file of the folder again, measures it and writes index.csv."""
+    rows = [r for r in rows if (to / r['model']).exists()]
+    with tempfile.TemporaryDirectory() as t:
+        T = pathlib.Path(t)
         (T / 'read.json').write_text(json.dumps([r['model'] for r in rows]), encoding='utf-8')
         run([(pathlib.Path(__file__), '--read', to, T / 'read.json', i, N) for i in range(N)])
         got = {}
@@ -204,6 +219,8 @@ def find(part, T):
 def read(to, names, i, n):
     """Inside FreeCAD: opens the finished files again and measures them. What counts is the file that the workshop gets."""
     import FreeCAD, Part  # noqa: F401
+
+    import json, pathlib  # FreeCAD clears names of the main module when it starts
 
     out = {}
     for name in json.loads(pathlib.Path(names).read_text(encoding='utf-8'))[int(i) :: int(n)]:
@@ -257,7 +274,9 @@ def main():
     to = pathlib.Path(sys.argv[1]).resolve()
     if H.parent in to.parents:
         sys.exit('Name a folder outside the repository: solids do not belong in git')
-    if not {'--check', '--test'} & {*sys.argv}:
+    if '--index' in sys.argv:
+        index(to, lines() + cells()[1])
+    elif not {'--check', '--test'} & {*sys.argv}:
         build(to)
     with open(to / 'index.csv', encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f))
