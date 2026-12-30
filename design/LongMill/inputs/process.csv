@@ -54,8 +54,8 @@ bridge_mm_s,90,mm/s,"mean speed of the bridge on its way from a blank to the rac
 probe_s,17,s,"the probe touches one blank on the bed, simulated"
 probe_ends_s,27,s,"the same for a bar with both ends drilled"
 probe_end_s,15,s,and with one end
-pits,0,pieces,"loads with a tall base in the opening below the last plate of the table. None: 51 of them would need a load each, a used mill makes them. 1 brings them back, the opening is there and shut by its plates"
-vices,0,pieces,"on the bed at a time. None: 48 parts would need one, a used mill makes them in fewer hours of a person. 2 brings them back, the table has the threads"
+pits,0,pieces,"loads with a tall base in the opening below the last plate of the table. None: 34 pieces of the plan would need one each, a used mill makes them. 1 brings them back, the opening is there and shut by its plates"
+vices,0,pieces,"on the bed at a time. None: 166 pieces of the plan would need one, a used mill makes them in fewer hours of a person. 2 brings them back, the table has the threads"
 bed_min,5,min,"a person sweeps the bed, takes the finished blanks off and starts the next load"
 turn_min,2,min,"a person clamps or turns one blank, as FACE in design/src/schedule.py"
 heavy_min,6,min,"the same for a blank above 20 kg, with the hoist"
