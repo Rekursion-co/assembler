@@ -444,12 +444,14 @@ class Look:
             k, at = s.tools[t], {}
             tip = np.array(spindle(m.name))
             rod = lambda a, b, r: cc.Shape('rod', tip + (0, 0, a), tip + (0, 0, b), r)  # noqa: B023, E731
-            neck = k['reach'] - k['long']
-            edge, more = [rod(-k['long'], neck, k['r'])], []
+            # what hangs in the spindle may be longer than its table says, and the program goes by the table
+            real = k['long'] + k.get('more', 0.0)
+            neck = k['reach'] - real
+            edge, more = [rod(-real, neck, k['r'])], []
             if t == 'P':  # only its ball and its thin pin may touch a blank
                 more = [rod(neck, -k['holder'], k['shank'])]
             if k['cone']:  # a cone of 90 degrees, in steps of 1 mm
-                edge = [rod(i - k['long'], neck, i + 1.0) for i in range(math.ceil(k['r']))]
+                edge = [rod(i - real, neck, i + 1.0) for i in range(math.ceil(k['r']))]
             edge += ([rod(neck, -k['holder'], k['shank'])] if neck < -k['holder'] and not more else [])  # fmt: skip
             for n, shapes in (
                 ('cutter', edge),
@@ -740,7 +742,8 @@ def test(cell):
     most = max(
         bars_, key=lambda n: len(bars_[n])
     )  # a pallet with several rows. The first bar goes, and with it what the second row leans on
-    carries = [q for q in look.m.loads() if q['no'] == most or f'pallet {most}@' in q['programs'] or any(r['what'] == f'pallet {most}' for r in getattr(look.m, 'held', {}).get(q['no'], ()))][:1]  # fmt: skip
+    # a load of the long mill has numbers of its own, and load 87 need not carry pallet 87
+    carries = [q for q in look.m.loads() if (q['no'] == most if cell == 'Mill' else any(r['what'] == f'pallet {most}' for r in look.m.held[q['no']]))][:1]  # fmt: skip
     was = bars_[most]
     plant('the bar in front of a row is missing', None, lambda q: bars_.update({most: was[1:]}), lambda: bars_.update({most: was}), on=carries, word='nothing in front')  # fmt: skip
     off, high = look.m.faced, sorted(L, key=lambda q: -max(tops(q)))[:4]
@@ -759,7 +762,7 @@ def test(cell):
     if 'P' in tools:
         slim = lambda q: setattr(look, 'tools', tools | {'P': tools['P'] | dict(reach=6.0)})  # noqa: E731
         plant('the thick body of the probe begins 6 mm over its ball', None, slim, lambda: setattr(look, 'tools', tools))  # fmt: skip
-        deep = lambda q: setattr(look, 'tools', tools | {'P': tools['P'] | dict(long=tools['P']['long'] + 12)})  # noqa: E731, E501  # fmt: skip
+        deep = lambda q: setattr(look, 'tools', tools | {'P': tools['P'] | dict(more=12.0)})  # noqa: E731, E501  # fmt: skip
         plant('the probe is 12 mm longer than its table says', None, deep, lambda: setattr(look, 'tools', tools))
     if cell == 'LongMill':
         held = look.m.held
