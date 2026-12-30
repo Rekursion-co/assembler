@@ -2105,6 +2105,12 @@ fn axis_cell() -> Vec<Fault> {
         every(times("expected", 2.0)),
         "fitting.share",
     );
+    plant(
+        "a list of loads without the trays of the linear units",
+        "Axis/data/loads.csv",
+        keep(|r| !r["tray"].starts_with("linear unit")),
+        "fitting.count",
+    );
     plant("a run-in of an hour", process, value("runin_s", 12.0), "fitting.time");
     plant("control and nests at twice the price", more_, every(times("usd", 2.0)), "fitting.parts_price");
     plant(

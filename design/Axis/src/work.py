@@ -37,7 +37,8 @@ num = lambda s: float(s or 0)  # noqa: E731
 STEP = {r['role']: r for r in rows('Axis/inputs/steps.csv')}
 MAN = {r['name']: r for r in rows('Axis/inputs/people.csv')}
 P = {r['name']: float(r['value']) for r in rows('Axis/inputs/process.csv')}
-DOES, RUNS_IN = defaultdict(set), ('screw_drive', 'bought_unit', 'inline_unit')  # steps of each kind of tray, and the kinds whose motor runs
+DOES, RUNS_IN = defaultdict(set), ('screw_drive', 'bought_unit', 'inline_unit', 'inline_drive')  # steps of each kind of tray, and the kinds whose motor runs
+STAYS = ('rail_lanes',)  # the nests of this tray serve every length, so nobody changes them
 for _r in rows('Axis/inputs/tray_does.csv'):
     DOES[_r['tray']].add(_r['step'])
 
@@ -46,6 +47,15 @@ def trays():
     """{axis: names of its trays}, {name: its kind}"""
     kind = {r['name']: r['template'] for r in rows('Axis/data/trays.csv')}
     return {(r['axis'], r['item']): [q for q in r['trays'].split('; ') if q] for r in rows('Axis/data/axes_on_trays.csv')}, kind  # fmt: skip
+
+
+def loads():
+    """{axis: [(name of the tray, how many share it)]}. data/loads.csv names every tray that goes into the lift for one line, and each axis on it."""
+    L = rows('Axis/data/loads.csv')
+    many, out = Counter(r['load'] for r in L), defaultdict(list)
+    for r in L:
+        out[r['axis'], r['item']].append((r['tray'], many[r['load']]))
+    return out
 
 
 def pieces():
@@ -81,8 +91,8 @@ def candidates():
 
 def count(case):
     man = {k: num(r[case]) for k, r in MAN.items()}
-    on, kind = trays()
-    does = {k: set().union(*(DOES[kind[q]] for q in v)) for k, v in on.items() if v}
+    on, kind = loads(), trays()[1]
+    does = {k: set().union(*(DOES[kind[q]] for q, _ in v)) for k, v in on.items()}
     by_role, taken, cell, people, sec = Counter(), Counter(), Counter(), defaultdict(Counter), Counter()
     laid, small, done = Counter(), Counter(), set()
     for key, role, n, minutes, long in pieces():
@@ -107,19 +117,19 @@ def count(case):
         else:
             sec[key] += n * num(s['screws']) * P['screw_s']
         sec[key] += n * (num(s['pushes']) * P['push_s'] + num(s['clamps']) * P['clamp_s'])
-    kinds, per = {}, P['tray_s'] + P['look_s'] + P['bits'] * P['bit_s']
+    kinds, fill = {}, lambda q: man['tray_same' if kind[q] in STAYS else 'tray']
     for key in sorted({*cell}):
         q = people[key]
         q['parts laid in their nests'] = laid[key] * man['lay']
         q['screws and shims stood in their plates'] = small[key] * man['screw']
         if key in done:
-            n, runs = len(on[key]), sum(kind[q] in RUNS_IN for q in on[key])
+            n, runs = len(on[key]), sum(kind[q] in RUNS_IN for q, _ in on[key])
             q['motor and switch plugged in'] = runs * man['plug']
-            q['trays filled, carried and emptied'] = n * man['tray']
+            q['trays filled, carried and emptied'] = sum(fill(q) / m for q, m in on[key])
             q['axis taken out, record read'] = n * man['out']
             q['done again by hand'] = man['again'] * man['again_min']
-            sec[key] += n * per + runs * P['runin_s']
-            kinds.update({(key, t): t for t in on[key]})
+            sec[key] += sum((P['tray_s'] + P['bits'] * P['bit_s']) / m + P['look_s'] for _, m in on[key]) + runs * P['runin_s']  # fmt: skip
+            kinds.update({(key, t): t for t, _ in on[key]})
     return dict(by_role=by_role, taken=taken, cell=cell, people=people, sec=sec, kinds=kinds, done=done, first=len(set(kinds.values())) * man['first'])  # fmt: skip
 
 

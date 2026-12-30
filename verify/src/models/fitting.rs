@@ -701,16 +701,22 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
     // which trays an axis has, and which steps a tray of that kind does. A step without a tray stays with people
     let shape: BTreeMap<String, String> =
         d.rows("Axis/data/trays.csv").iter().map(|r| (r["name"].to_string(), r["template"].to_string())).collect();
-    let mut trays: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
-    for r in d.rows("Axis/data/axes_on_trays.csv").iter() {
-        trays.insert(key(r), r["trays"].split("; ").filter(|t| !t.is_empty()).map(String::from).collect());
+    // each tray that goes into the lift for one line, and the axes that share it: (name of the tray, its part of it)
+    let loads = d.rows("Axis/data/loads.csv");
+    let mut many: BTreeMap<String, f64> = BTreeMap::new();
+    for r in loads.iter() {
+        *many.entry(r["load"].to_string()).or_default() += 1.0;
+    }
+    let mut trays: BTreeMap<(String, String), Vec<(String, f64)>> = BTreeMap::new();
+    for r in loads.iter() {
+        trays.entry(key(r)).or_default().push((r["tray"].to_string(), 1.0 / many[&r["load"]]));
     }
     let does = d.rows("Axis/inputs/tray_does.csv");
     let on_tray = |k: &(String, String), role: &str| {
         trays.get(k).is_some_and(|names| {
             names
                 .iter()
-                .filter_map(|t| shape.get(t))
+                .filter_map(|t| shape.get(&t.0))
                 .any(|t| does.iter().any(|r| &r["tray"] == t && &r["step"] == role))
         })
     };
@@ -730,7 +736,7 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
             h.people += if role == "small part" { n * man("screw") } else { n * man("lay") } / 60.0;
             if !bracket {
                 h.axes.insert(k.clone());
-                kinds.extend(trays[&k].iter().cloned());
+                kinds.extend(trays[&k].iter().map(|t| t.0.clone()));
             }
         }
         let screws = match &s["screws"] {
@@ -763,14 +769,19 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
         let role = format!("bracket {} {}", if made { "made" } else { "plain" }, &r["role"]);
         see(key(r), role, 1.0, 0.0, if made { 8.0 } else { 3.0 });
     }
-    let moves = ["screw_drive", "bought_unit", "inline_unit"]; // their motor runs in the cell
+    let moves = ["screw_drive", "bought_unit", "inline_unit", "inline_drive"]; // their motor runs in the cell
+    let of = |t: &str| shape.get(t).map_or("", |s| s.as_str());
     for h in out.values_mut() {
         let names = || h.axes.iter().flat_map(|k| &trays[k]);
         let n = names().count() as f64;
-        let runs = names().filter(|t| shape.get(*t).is_some_and(|t| moves.contains(&t.as_str()))).count() as f64;
+        let part: f64 = names().map(|t| t.1).sum();
+        // the nests of this tray stay on it
+        let fill = |t: &str| if of(t) == "rail_lanes" { man("tray_same") } else { man("tray") };
+        let filled: f64 = names().map(|t| t.1 * fill(&t.0)).sum();
+        let runs = names().filter(|t| moves.contains(&of(&t.0))).count() as f64;
         let again = h.axes.len() as f64 * man("again") * man("again_min");
-        h.people += (runs * man("plug") + n * (man("tray") + man("out")) + again) / 60.0;
-        let sec = n * (g("tray_s") + g("look_s") + g("bits") * g("bit_s")) + runs * g("runin_s");
+        h.people += (runs * man("plug") + filled + n * man("out") + again) / 60.0;
+        let sec = part * (g("tray_s") + g("bits") * g("bit_s")) + n * g("look_s") + runs * g("runin_s");
         h.cell = (h.cell + sec / 3600.0) / g("ready");
     }
     (out, kinds.len())
