@@ -106,12 +106,12 @@ Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
 Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
 Stop screw,Stop foot,"thread M3, locked by the stop nut"
 Stop cover,Cutter holder,pressed in by hand until it is flush
-Cutter collet,Cutter motor,clamped on the shaft
-Cutter,Cutter collet,clamped
+Cutter collet,Cutter motor,clamped on the shaft by its set screw
+Cutter,Cutter collet,clamped by its two set screws
 Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
 Ring,Ring holder,pressed in
-Brush collet,Brush motor,clamped on the shaft
-Brush,Brush collet,screw from above
+Brush collet,Brush motor,clamped on the shaft by its set screw
+Brush,Brush collet,its shank clamped by a set screw
 Turner bearing,Turner block,pressed in
 Turner shaft,Turner bearing,between the sleeves
 Turner bearing 2,Turner block,pressed in
@@ -141,8 +141,8 @@ Control box,shelf,"four rubber-coated magnets 22 x 6 under it, 40 N each, on the
 Rivets terminal rail,Control box,closed in its holes
 Control box,Terminal rail,2 blind rivets 3.2 x 6
 Hose,Filter box,"plugged into its side, under the first tray"
-Hose,Hose clip,pushed through its ring of 28.1 mm
-Hose,Hose clip 2,pushed through its ring of 28.1 mm
+Hose,Hose clip,pressed into its open ring of 40.1 mm
+Hose,Hose clip 2,pressed into its open ring of 40.1 mm
 Nozzle,Hose,plugged in
 Brush nozzle,Nozzle,plugged in
 Air pump,Tool plate,"on foam rubber, glued on both sides with contact glue"
@@ -240,6 +240,15 @@ Cable foam,Cable bar,clamped between the two bars
 Cable foam 2,Cable foam,clamped between the two bars
 Cable foam 3,Cable foam 2,clamped between the two bars
 Cable foam 4,Cable foam 3,clamped between the two bars
-Hose,Hose clip low,pushed through its ring of 28.1 mm
+Hose,Hose clip low,pushed through its ring of 40.1 mm
 Fan shroud,Filter box,four M3 into brass inserts of the printed box
 Fan wheel,Fan,pushed on the shaft with retaining compound
+Collet screw,Cutter collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
+Collet screw 2,Cutter collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
+Collet screw 3,Cutter collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
+Collet screw 4,Brush collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
+Collet screw 5,Brush collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
+Control box nut,Control box,squeezed into its hole of 6 mm
+Control box nut 2,Control box,squeezed into its hole of 6 mm
+Control box nut 3,Control box,squeezed into its hole of 6 mm
+Control box nut 4,Control box,squeezed into its hole of 6 mm

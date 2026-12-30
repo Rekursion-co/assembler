@@ -6,5 +6,5 @@ M57,57 mm 2 Nm,,1,
 M57B,57 mm 2 Nm with brake,,1,
 M20,NEMA 8 hollow shaft,,1,the only small step motor with a price
 M60,A6-EC400H2A1-M17,,0,kit with its own drive
-M36,,39,0,small brushless motor with drive. RobotDigg 42BLS-052 24 V motor US$23 + drive BLD70B US$16 (product/1233). Frame 42 and not 36 mm. https://www.robotdigg.com/product/1232 seen 28 December 2026
+M36,,39,0,"small brushless motor with drive. RobotDigg 42BLS-052 24 V motor US$23 + drive BLD70B US$16 (product/1233). Frame 42 and not 36 mm: 42 x 42 x 52 mm has room at the grinding spindle, whose plate has holes for both motors, and above the filter box, where the holes are marked from it. Motors of this kind turn 4,000 a minute at their rated voltage (usual value): then the wheel turns half as fast, so halve the feed of the grinding steps until our own M36 is there. https://www.robotdigg.com/product/1232 seen 28 December 2026"
 A15,Actuonix L12-30-50-12-I,,0,has its own control

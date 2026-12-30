@@ -169,8 +169,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 168,M3,1 NO,Turret lock diode,band,W M3,core 1,0.5,5.0,24,0.02,0.03,no,takes the spark of the coil
 169,Turret lock diode,-,X0C,4.1,W Turret lock diode,core 1,0.5,5.0,24,0.02,0.03,no,takes the spark of the coil
 170,Turret lock,-,X0C,4.2,W Turret lock,core 2,0.75,4.6,24,1.5,1.49,no,pin out
-171,F1,3,XsensorsC,1.1,W Xsensors,core 1,0.75,5.0,24,0.46,0.5,no,24 V for sensors
-172,X0,4.1,X0C,5.1,W Xsensors,core 2,0.75,5.0,24,0.46,0.5,no,zero for sensors
+171,F1,3,XsensorsC,1.1,W Xsensors,core 1,0.75,5.0,24,0.44,0.48,no,24 V for sensors
+172,X0,4.1,X0C,5.1,W Xsensors,core 2,0.75,5.0,24,0.44,0.48,no,zero for sensors
 173,XsensorsC,1.2,Touch probe,1,W Touch probe,core 1,0.34,4.5,24,0.02,0.04,no,touched
 174,Touch probe,2,X1C,1,W Touch probe,core 2,0.34,4.5,24,0.02,0.04,no,touched
 175,X1C,1,M3,9,cabinet,blue,0.5,0.8,24,0.02,0.01,no,touched

@@ -580,7 +580,10 @@ def look(cell, R, free, why, solid, fix):
                 end = (same.lo[q.k], same.hi[q.k])[w > 0]
             held.append(stop)
         shafts[p.name] = held, seat
-        if not any(held):
+        # the free end of a shaft that gets warm: its bearing has to slide in the bore, and the shaft holds the ring inside on both sides
+        slides = any(r['part'] == p.name and r['by'] == seat.part.name and r['how'].startswith('slides in its bore when') for r in cell.held)  # fmt: skip
+        kept = any(r['by'] == p.name and re.match(r'between its .+ and (the nut|a ring)', r['how']) for r in cell.held)
+        if not any(held) and not (slides and kept):
             hard = re.search(r'bearing 7', p.material)
             add(
                 'bearing can creep along its bore',

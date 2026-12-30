@@ -183,7 +183,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 81,Cut Y motor,add,rod,4400,69,1179.5,4400,89,1179.5,2.5,0
 82,Cut Y motor plate,add,box,4377.85,69,1164,4422.15,77,1201.65,0,0
 82,Cut Y motor plate,cut,rod,4400,68,1179.5,4400,78,1179.5,11.1,0
-83,Cut Y coupling,add,rod,4400,78,1179.5,4400,98,1179.5,12.5,5.05
+82,Cut Y motor plate,cut,rod,4400,74.5,1179.5,4400,78,1179.5,13.5,0
+83,Cut Y coupling,add,rod,4400,75,1179.5,4400,98.5,1179.5,13,5.05
 84,Cut Y ball screw,add,rod,4400,91,1179.5,4400,110,1179.5,5,0
 84,Cut Y ball screw,add,rod,4400,110,1179.5,4400,295,1179.5,6,0
 84,Cut Y ball screw,add,rod,4400,295,1179.5,4400,303,1179.5,5,0
@@ -216,7 +217,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 101,Cut X motor,add,rod,4491.5,141,1232.5,4511.5,141,1232.5,2.5,0
 102,Cut X motor plate,add,box,4503.5,118.85,1217,4511.5,163.15,1254.65,0,0
 102,Cut X motor plate,cut,rod,4502.5,141,1232.5,4512.5,141,1232.5,11.1,0
-103,Cut X coupling,add,rod,4482.5,141,1232.5,4502.5,141,1232.5,12.5,5.05
+102,Cut X motor plate,cut,rod,4502.5,141,1232.5,4506,141,1232.5,13.5,0
+103,Cut X coupling,add,rod,4482,141,1232.5,4505.5,141,1232.5,13,5.05
 104,Cut X ball screw,add,rod,4470.5,141,1232.5,4489.5,141,1232.5,5,0
 104,Cut X ball screw,add,rod,4345.5,141,1232.5,4470.5,141,1232.5,6,0
 104,Cut X ball screw,add,rod,4337.5,141,1232.5,4345.5,141,1232.5,5,0
@@ -648,7 +650,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 202,Press Z motor,add,rod,4772,317.5,1224,4772,317.5,1244,4,0
 203,Press Z motor plate,add,box,4742.8,302,1236,4801.2,346.7,1244,0,0
 203,Press Z motor plate,cut,rod,4772,317.5,1235,4772,317.5,1245,19.2,0
-204,Press Z coupling,add,rod,4772,317.5,1215,4772,317.5,1235,12.5,5.05
+204,Press Z coupling,add,rod,4772,317.5,1214.5,4772,317.5,1238,13,5.05
 205,Press Z ball screw,add,rod,4772,317.5,1203,4772,317.5,1222,5,0
 205,Press Z ball screw,add,rod,4772,317.5,940,4772,317.5,1203,6,0
 205,Press Z ball screw,add,rod,4772,317.5,932,4772,317.5,940,5,0
@@ -819,7 +821,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 287,Grind Z motor,add,rod,5212,267.5,1253.8,5212,267.5,1273.8,2.5,0
 288,Grind Z motor plate,add,box,5189.85,252,1265.8,5234.15,289.65,1273.8,0,0
 288,Grind Z motor plate,cut,rod,5212,267.5,1264.8,5212,267.5,1274.8,11.1,0
-289,Grind Z coupling,add,rod,5212,267.5,1244.8,5212,267.5,1264.8,12.5,5.05
+288,Grind Z motor plate,cut,rod,5212,267.5,1264.8,5212,267.5,1268.3,13.5,0
+289,Grind Z coupling,add,rod,5212,267.5,1244.3,5212,267.5,1267.8,13,5.05
 290,Grind Z ball screw,add,rod,5212,267.5,1232.8,5212,267.5,1251.8,5,0
 290,Grind Z ball screw,add,rod,5212,267.5,937.8,5212,267.5,1232.8,6,0
 290,Grind Z ball screw,add,rod,5212,267.5,929.8,5212,267.5,937.8,5,0
@@ -866,7 +869,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 316,Grind X motor,add,rod,5140,320.5,1180,5160,320.5,1180,2.5,0
 317,Grind X motor plate,add,box,5140,305,1157.85,5148,342.65,1202.15,0,0
 317,Grind X motor plate,cut,rod,5139,320.5,1180,5149,320.5,1180,11.1,0
-318,Grind X coupling,add,rod,5149,320.5,1180,5169,320.5,1180,12.5,5.05
+317,Grind X motor plate,cut,rod,5145.5,320.5,1180,5149,320.5,1180,13.5,0
+318,Grind X coupling,add,rod,5146,320.5,1180,5169.5,320.5,1180,13,5.05
 319,Grind X ball screw,add,rod,5162,320.5,1180,5181,320.5,1180,5,0
 319,Grind X ball screw,add,rod,5181,320.5,1180,5282,320.5,1180,6,0
 319,Grind X ball screw,add,rod,5282,320.5,1180,5290,320.5,1180,5,0
@@ -896,6 +900,15 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 334,Spindle plate,add,box,5188,356,1288,5236,452,1300,0,0
 334,Spindle plate,cut,rod,5212,430,1287,5212,430,1301,9,0
 334,Spindle plate,cut,rod,5212,378,1287,5212,378,1301,6,0
+334,Spindle plate,cut,rod,5212,378,1287,5212,378,1290.5,11.5,0
+334,Spindle plate,cut,rod,5196.5,362.5,1287,5196.5,362.5,1301,1.7,0
+334,Spindle plate,cut,rod,5196.5,362.5,1296,5196.5,362.5,1301,3.2,0
+334,Spindle plate,cut,rod,5196.5,393.5,1287,5196.5,393.5,1301,1.7,0
+334,Spindle plate,cut,rod,5196.5,393.5,1296,5196.5,393.5,1301,3.2,0
+334,Spindle plate,cut,rod,5227.5,362.5,1287,5227.5,362.5,1301,1.7,0
+334,Spindle plate,cut,rod,5227.5,362.5,1296,5227.5,362.5,1301,3.2,0
+334,Spindle plate,cut,rod,5227.5,393.5,1287,5227.5,393.5,1301,1.7,0
+334,Spindle plate,cut,rod,5227.5,393.5,1296,5227.5,393.5,1301,3.2,0
 335,Spindle housing,add,rod,5212,430,1244,5212,430,1288,17,9.5
 335,Spindle housing,cut,rod,5212,430,1243,5212,430,1253,11,0
 335,Spindle housing,cut,rod,5212,430,1278,5212,430,1289,11,0
@@ -930,7 +943,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 348,Wind Z motor,add,rod,5408,267.5,1253.8,5408,267.5,1273.8,2.5,0
 349,Wind Z motor plate,add,box,5385.85,252,1265.8,5430.15,289.65,1273.8,0,0
 349,Wind Z motor plate,cut,rod,5408,267.5,1264.8,5408,267.5,1274.8,11.1,0
-350,Wind Z coupling,add,rod,5408,267.5,1244.8,5408,267.5,1264.8,12.5,5.05
+349,Wind Z motor plate,cut,rod,5408,267.5,1264.8,5408,267.5,1268.3,13.5,0
+350,Wind Z coupling,add,rod,5408,267.5,1244.3,5408,267.5,1267.8,13,5.05
 351,Wind Z ball screw,add,rod,5408,267.5,1232.8,5408,267.5,1251.8,5,0
 351,Wind Z ball screw,add,rod,5408,267.5,937.8,5408,267.5,1232.8,6,0
 351,Wind Z ball screw,add,rod,5408,267.5,929.8,5408,267.5,937.8,5,0
@@ -981,7 +995,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 377,Wind X motor,add,rod,5336,320.5,1180,5356,320.5,1180,2.5,0
 378,Wind X motor plate,add,box,5336,305,1157.85,5344,342.65,1202.15,0,0
 378,Wind X motor plate,cut,rod,5335,320.5,1180,5345,320.5,1180,11.1,0
-379,Wind X coupling,add,rod,5345,320.5,1180,5365,320.5,1180,12.5,5.05
+378,Wind X motor plate,cut,rod,5341.5,320.5,1180,5345,320.5,1180,13.5,0
+379,Wind X coupling,add,rod,5342,320.5,1180,5365.5,320.5,1180,13,5.05
 380,Wind X ball screw,add,rod,5358,320.5,1180,5377,320.5,1180,5,0
 380,Wind X ball screw,add,rod,5377,320.5,1180,5478,320.5,1180,6,0
 380,Wind X ball screw,add,rod,5478,320.5,1180,5486,320.5,1180,5,0
@@ -1126,7 +1141,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 453,Join Z motor,add,rod,5610,267.5,1253.8,5610,267.5,1273.8,2.5,0
 454,Join Z motor plate,add,box,5587.85,252,1265.8,5632.15,289.65,1273.8,0,0
 454,Join Z motor plate,cut,rod,5610,267.5,1264.8,5610,267.5,1274.8,11.1,0
-455,Join Z coupling,add,rod,5610,267.5,1244.8,5610,267.5,1264.8,12.5,5.05
+454,Join Z motor plate,cut,rod,5610,267.5,1264.8,5610,267.5,1268.3,13.5,0
+455,Join Z coupling,add,rod,5610,267.5,1244.3,5610,267.5,1267.8,13,5.05
 456,Join Z ball screw,add,rod,5610,267.5,1232.8,5610,267.5,1251.8,5,0
 456,Join Z ball screw,add,rod,5610,267.5,937.8,5610,267.5,1232.8,6,0
 456,Join Z ball screw,add,rod,5610,267.5,929.8,5610,267.5,937.8,5,0
@@ -1173,7 +1189,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 482,Join X motor,add,rod,5522,320.5,1180,5542,320.5,1180,2.5,0
 483,Join X motor plate,add,box,5522,305,1157.85,5530,342.65,1202.15,0,0
 483,Join X motor plate,cut,rod,5521,320.5,1180,5531,320.5,1180,11.1,0
-484,Join X coupling,add,rod,5531,320.5,1180,5551,320.5,1180,12.5,5.05
+483,Join X motor plate,cut,rod,5527.5,320.5,1180,5531,320.5,1180,13.5,0
+484,Join X coupling,add,rod,5528,320.5,1180,5551.5,320.5,1180,13,5.05
 485,Join X ball screw,add,rod,5544,320.5,1180,5563,320.5,1180,5,0
 485,Join X ball screw,add,rod,5563,320.5,1180,5682,320.5,1180,6,0
 485,Join X ball screw,add,rod,5682,320.5,1180,5690,320.5,1180,5,0
@@ -1237,40 +1254,40 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 518,Force block head,cut,rod,5610,528,977,5610,528,990.7,10.5,0
 518,Force block head,cut,rod,5610,528,990,5610,528,1003.5,8.1,0
 518,Force block head,cut,rod,5594,512,977,5594,512,989.65,10.5,0
-518,Force block head,cut,rod,5594,512,988.65,5594,512,1002.5,3.6,0
+518,Force block head,cut,rod,5594,512,988.65,5594,512,1002.5,3.7,0
 518,Force block head,cut,rod,5594,512,991.9,5594,512,1003.5,5.5,0
 518,Force block head,cut,rod,5594,544,977,5594,544,989.65,10.5,0
-518,Force block head,cut,rod,5594,544,988.65,5594,544,1002.5,3.6,0
+518,Force block head,cut,rod,5594,544,988.65,5594,544,1002.5,3.7,0
 518,Force block head,cut,rod,5594,544,991.9,5594,544,1003.5,5.5,0
 518,Force block head,cut,rod,5626,512,977,5626,512,989.65,10.5,0
-518,Force block head,cut,rod,5626,512,988.65,5626,512,1002.5,3.6,0
+518,Force block head,cut,rod,5626,512,988.65,5626,512,1002.5,3.7,0
 518,Force block head,cut,rod,5626,512,991.9,5626,512,1003.5,5.5,0
 518,Force block head,cut,rod,5626,544,977,5626,544,989.65,10.5,0
-518,Force block head,cut,rod,5626,544,988.65,5626,544,1002.5,3.6,0
+518,Force block head,cut,rod,5626,544,988.65,5626,544,1002.5,3.7,0
 518,Force block head,cut,rod,5626,544,991.9,5626,544,1003.5,5.5,0
 519,Force block washer,add,rod,5594,512,975,5594,512,977,10,5.25
 520,Force block spring,add,rod,5594,512,977,5594,512,987.65,10,5.1
 521,Force block washer 2,add,rod,5594,512,987.65,5594,512,989.65,10,5.25
 522,Force block sleeve,add,rod,5594,512,975,5594,512,986.2,5,0
-522,Force block sleeve,add,rod,5594,512,986.2,5594,512,991.9,3.5,0
+522,Force block sleeve,add,rod,5594,512,986.2,5594,512,991.9,3.6,0
 523,Force block cap,add,rod,5594,512,991.9,5594,512,992.9,5,0
 524,Force block washer 3,add,rod,5594,544,975,5594,544,977,10,5.25
 525,Force block spring 2,add,rod,5594,544,977,5594,544,987.65,10,5.1
 526,Force block washer 4,add,rod,5594,544,987.65,5594,544,989.65,10,5.25
 527,Force block sleeve 2,add,rod,5594,544,975,5594,544,986.2,5,0
-527,Force block sleeve 2,add,rod,5594,544,986.2,5594,544,991.9,3.5,0
+527,Force block sleeve 2,add,rod,5594,544,986.2,5594,544,991.9,3.6,0
 528,Force block cap 2,add,rod,5594,544,991.9,5594,544,992.9,5,0
 529,Force block washer 5,add,rod,5626,512,975,5626,512,977,10,5.25
 530,Force block spring 3,add,rod,5626,512,977,5626,512,987.65,10,5.1
 531,Force block washer 6,add,rod,5626,512,987.65,5626,512,989.65,10,5.25
 532,Force block sleeve 3,add,rod,5626,512,975,5626,512,986.2,5,0
-532,Force block sleeve 3,add,rod,5626,512,986.2,5626,512,991.9,3.5,0
+532,Force block sleeve 3,add,rod,5626,512,986.2,5626,512,991.9,3.6,0
 533,Force block cap 3,add,rod,5626,512,991.9,5626,512,992.9,5,0
 534,Force block washer 7,add,rod,5626,544,975,5626,544,977,10,5.25
 535,Force block spring 4,add,rod,5626,544,977,5626,544,987.65,10,5.1
 536,Force block washer 8,add,rod,5626,544,987.65,5626,544,989.65,10,5.25
 537,Force block sleeve 4,add,rod,5626,544,975,5626,544,986.2,5,0
-537,Force block sleeve 4,add,rod,5626,544,986.2,5626,544,991.9,3.5,0
+537,Force block sleeve 4,add,rod,5626,544,986.2,5626,544,991.9,3.6,0
 538,Force block cap 4,add,rod,5626,544,991.9,5626,544,992.9,5,0
 539,Force block washer 9,add,rod,5610,528,975,5610,528,977,10,5.25
 540,Force block spring 5,add,rod,5610,528,977,5610,528,987.7,10,5.1
@@ -1403,7 +1420,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 586,Runner Z motor,add,rod,4720,836.5,1253.8,4720,836.5,1273.8,2.5,0
 587,Runner Z motor plate,add,box,4697.85,814.35,1265.8,4742.15,852,1273.8,0,0
 587,Runner Z motor plate,cut,rod,4720,836.5,1264.8,4720,836.5,1274.8,11.1,0
-588,Runner Z coupling,add,rod,4720,836.5,1244.8,4720,836.5,1264.8,12.5,5.05
+587,Runner Z motor plate,cut,rod,4720,836.5,1264.8,4720,836.5,1268.3,13.5,0
+588,Runner Z coupling,add,rod,4720,836.5,1244.3,4720,836.5,1267.8,13,5.05
 589,Runner Z ball screw,add,rod,4720,836.5,1232.8,4720,836.5,1251.8,5,0
 589,Runner Z ball screw,add,rod,4720,836.5,977.8,4720,836.5,1232.8,6,0
 589,Runner Z ball screw,add,rod,4720,836.5,969.8,4720,836.5,977.8,5,0
@@ -1484,7 +1502,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 625,Port tray,cut,rod,4565,664,921,4565,664,941,5,0
 626,Floor plate,add,box,4806,90,20,5894,800,28,0,0
 627,Laser source,add,box,4850,200,28,5138,457,157.5,0,0
-628,Cell cabinet,add,box,4830,120,230,5430,330,630,0,0
+628,Cell cabinet,add,box,4830,120,230,5430,320,630,0,0
 629,Cabinet frame,add,box,4810,110,28,4830,340,640,0,0
 629,Cabinet frame,cut,rod,4809,145,270,4831,145,270,3.3,0
 629,Cabinet frame,cut,rod,4809,145,270,4816,145,270,5.5,0
@@ -1503,7 +1521,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 630,Cabinet frame 2,cut,rod,5444,305,270,5451,305,270,5.5,0
 630,Cabinet frame 2,cut,rod,5429,305,590,5451,305,590,3.3,0
 630,Cabinet frame 2,cut,rod,5444,305,590,5451,305,590,5.5,0
-631,Filter box,add,box,5480,120,28,5780,420,528,0,0
+631,Filter box,add,box,5480,100,28,5820,440,528,0,0
 632,Filter fan,add,box,5570,210,528,5690,330,568,0,0
 633,Air pump head,add,box,5480,450,60,5640,570,220,0,0
 634,Air pump motor,add,box,5640,480,110,5717,540,170,0,0
@@ -1572,6 +1590,6 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 650,Smoke duct,cut,rod,4885,5,904,4885,8,904,5,0
 651,Smoke hose,add,rod,4638,78,1233,4801,78,1233,25,23.5
 652,Smoke hose 2,add,rod,4899,64,481,5505,64,481,25,23.5
-652,Smoke hose 2,add,rod,5530,39,481,5530,120,481,25,23.5
+652,Smoke hose 2,add,rod,5530,39,481,5530,100,481,25,23.5
 653,Dryer foot,add,box,5740,459,28,5860,475,60,0,0
 654,Dryer foot 2,add,box,5740,535,28,5860,551,60,0,0

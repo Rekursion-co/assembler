@@ -116,7 +116,8 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 
 - **It can hurt people.** Hatch lock and stop circuit are [designed](electrical/README.md) and played with every single fault. Nobody who may judge them has signed ([F113](../../planning/findings.csv)). The strength of the housing against a broken cutter is only calculated. It hangs on the frame of the line with 38 screws M5, on angles behind its walls.
 - **It can burn.** Fine aluminium dust with sparks or rust from steel burns very hot (F112).
-- Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Some prices are guesses (F116).
+- Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv): each point names the order, the part or the step that waits for its answer. Some prices are guesses (F116).
+- **The bed is cast first**, upside down on the granite plate of the workshop. Rail seats, foot nuts and the anchors of the tie rods lie in its mould: [bed/](bed/README.md). Cure and strength are usual values, nothing has been cast.
 - **One pump for two cells.** If the pump of the motor cell fails, both stand still (F180). Trial P33 measures how much air the oil mist really takes.
 - A person reaches the hatch from the bay of the lift N01, with the lift pushed aside.
 - Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
@@ -130,6 +131,7 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | Every move of pallets and cutters, and the largest milling moves |
 | `src/work.py` | Turns the outline programs of the line into programs for this cell, and times all of them |
+| `src/bed.py` | Casting sheet, inserts, order and tie rods of the bed, in [bed/](bed/README.md). `--test` plants 18 faults |
 | `src/pallet.py`, `src/draw_pallet.py` | Pallet, bars and clamps from the sizes in `inputs/pallet.csv`, and their two pictures. Tables in [pallet/](pallet) |
 | `src/drillproof.py` | A second reader for the drilling programs: compares every hole with the program of the line, writes `data/drilled.csv`. `--test` plants 15 faults |
 | `src/outlineproof.py` | A second reader for the milling programs: what stays of the blank, against the programs of the line. `--test` plants 15 faults |

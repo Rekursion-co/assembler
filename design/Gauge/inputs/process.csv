@@ -41,7 +41,7 @@ path_mm,0.03,mm,"two axes that move together, plus or minus"
 angle_deg,0.02,deg,"angle of the wrist, corrected with the two touches of each side. Plus or minus"
 ring_worn_mm,0.05,mm,then the ring is screwed further in or changed
 runout_mm,0.02,mm,cone in its collet
-teeth,2,pieces,edges of the cutter
+teeth,4,pieces,"edges of the bought cone cutter. A chip of 0.033 mm for each edge in aluminium and 0.027 mm in steel, half of what two edges took"
 feed_alu,20,mm/s,along the edge
 feed_steel,8,mm/s,along the edge
 feed_hole,3.5,mm/s,"straight into a hole over the cone, about 2 s for the usual 7 mm. Assumption"

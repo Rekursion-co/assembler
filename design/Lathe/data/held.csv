@@ -126,15 +126,14 @@ Touch probe,Turret disc,"Ø12 in its bore, held by one set screw"
 Set screw 9,Turret disc,"thread M5, a drop of thread lock of low strength"
 Set screw 9,Touch probe,presses on a flat
 Rest block,Rest rail,runs on it
-Rest coupling,Rest motor,clamped
-Rest screw,Rest coupling,"clamped, the bearings of the motor hold it"
+Rest coupling,Rest motor,pushed on the shaft with retaining compound
+Rest screw,Rest coupling,"pushed into it with retaining compound, the bearings of the motor hold it"
 Rest nut,Rest screw,runs on it
 Tail block,Bed rail,runs on it
 Tail block 2,Bed rail 2,runs on it
 Tail body,Tail plate,"welded, then milled"
 Tail filling,Tail body,cast in
 Snout,Tail body,"glued in, in line with the headstock"
-Tail centre,Snout,slides in it
 Diamond,Dresser holder,"thread M6, a drop of thread lock of low strength"
 Tail motor,Tail gearbox,four M3
 Tail pulley,Tail gearbox,clamped
@@ -208,6 +207,17 @@ Radiator stud 2,Tray,"pressed in from below, its head flush and sealed"
 Radiator nut 2,Radiator stud 2,"thread M4, with a washer"
 Radiator bracket 2,Tray,"stands on it, its stud pulls it down"
 Cabinet foot,shelf,two M6 into the shelf panel
-Cabinet,Cabinet foot,two M6 from inside through its floor into the bar
 Cabinet foot 2,shelf,two M6 into the shelf panel
-Cabinet,Cabinet foot 2,two M6 from inside through its floor into the bar
+Tail quill,Snout,slides in it
+Tail centre,Tail quill,"its cone MT1, pushed in by hand and by the work"
+Cabinet seal,Cabinet,"glued on its rim, pressed from 3 to 1 mm by the lid"
+Cabinet nut,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 2,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 3,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 4,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 5,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 6,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 7,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 8,Cabinet,squeezed into its hole of 6 mm
+Cabinet strip,Cabinet,welded
+Cabinet strip 2,Cabinet,welded

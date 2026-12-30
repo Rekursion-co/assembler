@@ -80,6 +80,7 @@ def load(SHARED=SHARED):
     T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'((^|[a-z] )[Hh]atch|lift door)( \d+)?$|^Door \d$', p['name'])] for c in CELLS}  # fmt: skip
     T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
     T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
+    T['paid'] = {c: {p['name']: num(p['usd']) for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
     S = {r['key']: r['value'] for r in rd('inputs/cell_electric.csv')}
     T['cabinet'] = T[SHARED]['devices'][0]['name']
     T['plug'] = 0.0
@@ -207,6 +208,10 @@ def check(T):
         for k, L in (('terminals', [r['strip'] for r in T[c]['terminals']]), ('layout', [r['device'].rsplit(':', 1)[0].removeprefix(f'{c} ') for r in T[c]['layout'] if r['kind'] in ('terminal', 'fuse terminal')])):  # fmt: skip
             for n in sorted(far & set(L)):
                 say(c, f'{n} stands in {k}.csv as a row of terminals, and it is no terminal')
+    for c in CELLS:  # the parts list of a cell and the buying list of the cabinets go on one order
+        for d in T[c]['devices']:
+            if d['added'] == 'yes' and num(d['usd'] or 0) > 0 and T['paid'][c].get(d['part'], 0) > 0:
+                say(c, f'{d["name"]} is paid in parts.csv and in buying.csv')
     for c in (*CELLS, SHARED):
         own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
         if c == SHARED:
@@ -640,6 +645,7 @@ def plants():
         ('two devices in one USB socket', put(wire('Mill', from_device='PC4', from_terminal='USB 2'), from_terminal='USB 3')),  # fmt: skip
         ('a wire that is too thick for the plug of our drive', put(wire('Mill', to_device='U2', to_terminal='SUPPLY 5'), mm2='0.75')),  # fmt: skip
         ('a controller that is not connected', lose(SHARED, lambda w: 'A20' in (w['from_device'], w['to_device']))),
+        ('a load cell that is paid in two lists', row('Motors', 'devices', 'name', 'Wire load cell', added='yes', usd='20.45')),  # fmt: skip
     ]
 
 

@@ -6,6 +6,7 @@ run around python -B Motors/src/around.py                                       
 run pallet python -B Mill/src/pallet.py
 for c in Motors Mill Lathe Gauge; do run "$c" python -B $c/src/cell.py; run "$c-moves" python -B $c/src/program.py; done # parts, screws and axes of the cell, then its moves
 run frame python -B src/frame.py --draw; run modes python -B src/framemodes.py; run cutlist python -B src/cutlist.py   # shelves for the weights of today, and how they shake
+run bed python -B Mill/src/bed.py                                                    # casting sheet of the bed of the mill cell, with its inserts and tie rods
 run turned python -B Lathe/src/turned.py                                             # a list of moves for each turned part, those of the cells too
 run spring python -B Gauge/src/cutterspring.py; run masterplate python -B Gauge/masterplate/plate.py # small things of the gauge cell with sums or a sheet of their own
 run shapes python -B Gauge/src/shapes.py; run gaugejobs python -B Gauge/src/jobs.py --procs 6 # a list of moves for each part that the gauge cell takes, each proved

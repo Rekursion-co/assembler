@@ -12,13 +12,13 @@ M5,25,5390.0,2313.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
 M5,25,5390.0,2411.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
 M5,25,5390.0,2509.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
 M5,25,5390.0,2607.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
-M5,25,5390.0,2705.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
+M5,20,5390.0,2705.0,1403.0,0 0 1,5,Tool plate + Tool plate rib
 M5,25,5495.0,2227.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2325.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2423.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2521.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2619.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
-M5,25,5495.0,2717.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
+M5,20,5495.0,2717.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M4,16,4767.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
 M4,16,4887.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
 M4,16,5007.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
@@ -45,18 +45,18 @@ M6,16,4704.0,2845.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2845.0,1485.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1485.0,1 0 0,8,X motor plate + Bed web left
-M5,16,4716.0,2854.43,1497.43,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2854.43,1544.57,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2901.57,1497.43,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2901.57,1544.57,-1 0 0,5,X motor plate + X motor
-M4,40,4752.0,2852.0,1537.0,0 0 -1,0,X bearing block + Bed
-M4,40,4752.0,2904.0,1537.0,0 0 -1,0,X bearing block + Bed
-M3,10,4767.0,2859.5,1515.0,-1 0 0,3,X bearing cover + X bearing block
-M3,10,4767.0,2859.5,1527.0,-1 0 0,3,X bearing cover + X bearing block
-M3,10,4767.0,2896.5,1515.0,-1 0 0,3,X bearing cover + X bearing block
-M3,10,4767.0,2896.5,1527.0,-1 0 0,3,X bearing cover + X bearing block
-M4,40,5922.0,2852.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
-M4,40,5922.0,2904.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
+M5,16,4716.0,2854.43,1500.43,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2854.43,1547.57,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2901.57,1500.43,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2901.57,1547.57,-1 0 0,5,X motor plate + X motor
+M4,40,4752.0,2852.0,1541.0,0 0 -1,4,X bearing block + Bed
+M4,40,4752.0,2904.0,1541.0,0 0 -1,4,X bearing block + Bed
+M3,10,4767.0,2859.5,1518.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2859.5,1530.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2896.5,1518.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2896.5,1530.0,-1 0 0,3,X bearing cover + X bearing block
+M4,40,5922.0,2852.0,1541.0,0 0 -1,4,X bearing block 2 + Bed
+M4,40,5922.0,2904.0,1541.0,0 0 -1,4,X bearing block 2 + Bed
 M4,12,5282.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block
 M4,12,5282.0,2783.0,1553.0,0 0 -1,6,Carriage + Carriage block
 M4,12,5308.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block
@@ -73,12 +73,12 @@ M4,12,5402.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
 M4,12,5402.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
 M4,12,5428.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
 M4,12,5428.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
-M4,20,5351.0,2861.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5377.0,2861.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5351.0,2895.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5377.0,2895.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,16,5335.0,2863.0,1521.0,1 0 0,0.0,X nut + X nut housing
-M4,16,5335.0,2893.0,1521.0,1 0 0,0.0,X nut + X nut housing
+M4,16,5351.0,2858.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,16,5377.0,2858.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,16,5351.0,2898.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,16,5377.0,2898.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M5,25,5333.0,2859.0,1524.0,1 0 0,5,X nut + X nut housing
+M5,25,5333.0,2897.0,1524.0,1 0 0,5,X nut + X nut housing
 M4,30,4802.75,2805.9,1528.0,0 0 -1,1,X scale + Bed
 M4,30,5862.75,2805.9,1528.0,0 0 -1,1,X scale + Bed
 M4,30,5321.0,2842.9,1553.0,0 0 -1,6,Carriage + X scale arm + X reading head
@@ -360,8 +360,8 @@ M3,5,4745.8,2484.2,1390.0,0 0 1,0.0,Control box + Board spacer 3
 M3,5,4745.8,2484.2,1405.1,0 0 -1,0.0,Input board + Board spacer 3
 M3,5,4745.8,2635.8,1390.0,0 0 1,0.0,Control box + Board spacer 4
 M3,5,4745.8,2635.8,1405.1,0 0 -1,0.0,Input board + Board spacer 4
-M3,16,5390.0,2676.5,1455.0,0 0 -1,0,Hose clip + Tool plate rib
-M3,16,5495.0,2676.5,1455.0,0 0 -1,0,Hose clip 2 + Tool plate rib 2
+M3,16,5390.0,2667.5,1455.0,0 0 -1,0,Hose clip + Tool plate rib
+M3,16,5495.0,2667.5,1455.0,0 0 -1,0,Hose clip 2 + Tool plate rib 2
 M5,12,4741.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin
 M5,12,4986.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 2
 M5,12,5231.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 3
@@ -439,3 +439,7 @@ M3,8,4709.0,2350.0,1445.0,0 1 0,0.0,Fan shroud + Fan
 M3,8,4681.0,2350.0,1445.0,0 1 0,0.0,Fan shroud + Fan
 M3,8,4695.0,2350.0,1459.0,0 1 0,0.0,Fan shroud + Fan
 M3,8,4695.0,2350.0,1431.0,0 1 0,0.0,Fan shroud + Fan
+M4,8,4624.5,2405.0,1493.0,1 0 0,0.0,Control box lid + Control box nut
+M4,8,4624.5,2695.0,1493.0,1 0 0,0.0,Control box lid + Control box nut 2
+M4,8,4765.5,2405.0,1493.0,-1 0 0,0.0,Control box lid + Control box nut 3
+M4,8,4765.5,2695.0,1493.0,-1 0 0,0.0,Control box lid + Control box nut 4

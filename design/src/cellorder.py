@@ -32,7 +32,7 @@ BLADE, HANDLE, GRIPS = (
     14,
 )  # straight driver: length of the blade, length and radius of the handle (assumption)
 FIRM = re.compile(
-    r'weld(?!ed nut)|cast|glue|press|solder|shoulder and|thread in|one piece'
+    r'weld(?!ed nut)|cast|glue|press(?!ed on by)|solder|shoulder and|thread in|one piece'
 )  # done on the bench, before the rest comes
 FROM = {
     (0, 1): 'the right',
@@ -305,6 +305,8 @@ class Joint:
         for i in parts:
             s.mask |= 1 << i
         s.firm = bool(how and FIRM.search(how))
+        s.cast = bool(how and re.match(r'cast in\b', how))
+        s.weld = bool(how and re.search('weld(?!ed nut)', how))
 
 
 def clamped(held, name):
@@ -541,8 +543,15 @@ def order(cell):
             live = [j for j in J if all(i in S for i in j.parts)]
             reach = {id(j): j.screw is None or R.free(j.screw, m) for j in live}
             tries = []
-            for soft in (False, True):  # pressed, glued and welded joints are opened last, so they are made first
-                of, G = groups(S, live, lambda j: id(j) not in given and (not reach[id(j)] or j.firm and not soft))
+            # pressed, glued and welded joints are opened last, so they are made first. Resin burns beside a seam: a tube is welded, then
+            # filled, and only then anything else is fixed to it. What is cast in belongs together from the first day
+            ties = [lambda j: j.firm or j.cast, lambda j: False]
+            if any(j.cast for j in live):
+                ties[1:1] = [lambda j: j.cast or j.weld, lambda j: j.weld]
+            for level, tied in enumerate(ties):
+                if level > 1 and tries:  # nobody takes a casting apart to get round a corner
+                    break
+                of, G = groups(S, live, lambda j: id(j) not in given and (not reach[id(j)] or tied(j)))
                 if len(G) > 1:
                     tries.append(pick(G, of, live, base, m))
                     if tries[-1][
@@ -573,7 +582,9 @@ def order(cell):
                 continue
             g, way, _ = next((t for t in tries if t[2]), tries[0])
             cross = [j for j in live if any(i in g for i in j.parts) and any(i not in g for i in j.parts)]
-            head = max(g, key=lambda i: (sum(i in j.parts for j in live), kg[i], -i))
+            filled = {R.no[j.by] for j in live if j.cast and all(i in g for i in j.parts)}
+            alone = all(j.cast for j in live if j.screw is None and all(i in g for i in j.parts))
+            head = max(g, key=lambda i: (alone and i in filled, sum(i in j.parts for j in live), kg[i], -i))
             what = dict(head=head, parts=sorted(g), joints=cross, way=way, bench=bench, base=base)
             what['reach'] = {j.screw.i: R.free(j.screw, m) for j in cross if j.screw}
             what['wall'] = {
@@ -614,7 +625,25 @@ def order(cell):
             steps += before + [what]
         return steps
 
-    return R, take(range(len(R.P)), GROUND, J, False), free_parts, why
+    return R, poured(R, take(range(len(R.P)), GROUND, J, False)), free_parts, why
+
+
+def poured(R, steps):
+    """A casting comes after what lies in its mould: the inserts are set first, then it is poured round them."""
+    for s in [s for s in steps if 'first' in s and R.P[s['head']].make == 'cast']:
+        b = s['head']
+        L = [q for q in steps if len(q['parts']) == 1 and q['joints'] and all(j.cast and b in j.parts for j in q['joints'])]
+        if not L:
+            continue
+        s['joints'] = [j for q in L for j in q['joints']]
+        s['poured'] = s.pop('first')
+        for q in L:
+            q.update(joints=[], reach={}, wall={}, early={}, way=None, blocks=0, first=True, mould=b)
+        moved = {id(q) for q in L}
+        rest = [q for q in steps if id(q) not in moved]
+        at = next(i for i, q in enumerate(rest) if q is s)
+        steps = rest[:at] + L + rest[at:]
+    return steps
 
 
 def sum_or(L):

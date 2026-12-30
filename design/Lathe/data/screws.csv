@@ -65,10 +65,10 @@ M4,12,4604.0,591.82,1691.82,1 0 0,3,Head cover + Head plate front
 M4,12,4604.0,528.18,1691.82,1 0 0,3,Head cover + Head plate front
 M4,12,4604.0,528.18,1628.18,1 0 0,3,Head cover + Head plate front
 M4,12,4604.0,591.82,1628.18,1 0 0,3,Head cover + Head plate front
-M4,12,4500.0,544.4,1743.8,1 0 0,1,Head plate rear + Work motor
-M4,12,4500.0,544.4,1775.0,1 0 0,1,Head plate rear + Work motor
-M4,12,4500.0,575.6,1743.8,1 0 0,1,Head plate rear + Work motor
-M4,12,4500.0,575.6,1775.0,1 0 0,1,Head plate rear + Work motor
+M4,12,4500.0,544.4,1743.8,1 0 0,0.0,Head plate rear + Work motor
+M4,12,4500.0,544.4,1775.0,1 0 0,0.0,Head plate rear + Work motor
+M4,12,4500.0,575.6,1743.8,1 0 0,0.0,Head plate rear + Work motor
+M4,12,4500.0,575.6,1775.0,1 0 0,0.0,Head plate rear + Work motor
 M5,20,5824.0,211.5,1521.0,-1 0 0,0.0,Z motor plate + Z drive block
 M5,20,5824.0,211.5,1561.0,-1 0 0,0.0,Z motor plate + Z drive block
 M5,20,5824.0,278.5,1521.0,-1 0 0,0.0,Z motor plate + Z drive block
@@ -340,3 +340,21 @@ M3,8,5660.0,738.0,1464.0,0 1 0,0.0,Fan shroud + Radiator fan
 M3,8,5660.0,738.0,1436.0,0 1 0,0.0,Fan shroud + Radiator fan
 M3,8,5607.5,688.0,1397.5,0 1 0,0.0,Radiator bracket + Radiator
 M3,8,5712.5,688.0,1397.5,0 1 0,0.0,Radiator bracket 2 + Radiator
+M6,16,4342.0,200.0,1401.5,0 0 -1,0,Cabinet + Cabinet foot
+M6,16,4342.0,620.0,1401.5,0 0 -1,0,Cabinet + Cabinet foot
+M6,16,4434.0,200.0,1401.5,0 0 -1,0,Cabinet + Cabinet foot 2
+M6,16,4434.0,620.0,1401.5,0 0 -1,0,Cabinet + Cabinet foot 2
+M4,10,4330.0,67.0,1407.0,1 0 0,0.0,Cabinet lid + Cabinet nut
+M4,10,4330.0,410.0,1407.0,1 0 0,0.0,Cabinet lid + Cabinet nut 2
+M4,10,4330.0,753.0,1407.0,1 0 0,0.0,Cabinet lid + Cabinet nut 3
+M4,10,4330.0,67.0,1793.0,1 0 0,0.0,Cabinet lid + Cabinet nut 4
+M4,10,4330.0,410.0,1793.0,1 0 0,0.0,Cabinet lid + Cabinet nut 5
+M4,10,4330.0,753.0,1793.0,1 0 0,0.0,Cabinet lid + Cabinet nut 6
+M4,10,4330.0,67.0,1600.0,1 0 0,0.0,Cabinet lid + Cabinet nut 7
+M4,10,4330.0,753.0,1600.0,1 0 0,0.0,Cabinet lid + Cabinet nut 8
+M4,8,4432.5,217.5,1460.0,1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4432.5,217.5,1600.0,1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4432.5,217.5,1740.0,1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4432.5,647.5,1460.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,8,4432.5,647.5,1600.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,8,4432.5,647.5,1740.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2

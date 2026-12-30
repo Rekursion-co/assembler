@@ -40,6 +40,8 @@ RING, REACH, DRILL = 60.0, 80.0, 50.0  # radius of the turret disc, of the tips 
 STATIONS = ['free', 'turn', 'bore', 'drill', 'thread', 'probe']
 FLAT = 45.0  # the free place is cut back to this, so that the disc stays away from the ways of a unit
 DRESS = 40.0  # the diamond, from the tip of the tail
+FOLDED = (4330, 4442, 60, 760, 1400, 1800)  # the cabinet with its lid
+MORSE = ((5.8, 26, 44), (5.35, 44, 62), (4.9, 62, 80))  # cone MT1 in three steps: radius, from and to behind the tip of the centre
 
 
 def bed(c):
@@ -50,7 +52,7 @@ def bed(c):
                              box(4444, 4446, 42, 861, 1386, 1446), box(5942, 5944, 42, 861, 1386, 1446)], 'sheet', SHEET,
                  note='holds 70 litres, eight times the coolant of the cell. The motor cell stands below. The walls stand inside its rim, so all coolant drips into it')  # fmt: skip
     c.hold(tray, 'shelf', 'lies on it with the weight of the whole cell')
-    b = c.add('Bed', g, box(*BED), 'bar', ST, cut=[box(x0 - 1, x1 + 1, y0 + 6, y1 - 6, z0 + 6, z1 - 6)], note='tube 300 x 100 x 6. The rails are set on epoxy with the jig N13')  # fmt: skip
+    b = c.add('Bed', g, box(*BED), 'bar', ST, cut=[box(x0 - 1, x1 + 1, y0 + 6, y1 - 6, z0 + 6, z1 - 6)], note='tube 300 x 100 x 6. The rails are set on epoxy on the granite plate of the workshop: they lie on it with their upper faces, the bed lies on them. Their last 135 mm at both ends stand out over the plate, on two blocks set to its height within 0.01')  # fmt: skip
     f = c.add('Bed filling', g, box(x0, x1, y0 + 6, y1 - 6, z0 + 6, 1452), 'cast', 'mineral', note='damps the bed')
     c.hold(f, b, 'cast in')
     con = c.add('Console', g, box(4490, 4670, y1, 650, z0, z1), 'bar', ST, cut=[box(4496, 4664, y1 - 1, 651, z0 + 6, z1 - 6)], note='the same tube, 180 long, carries the headstock')  # fmt: skip
@@ -100,7 +102,7 @@ def carriage_drive(c, end, cap):
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (x + 54, YZ + a, ZS + d), (1, 0, 0), [k, m], sink=5)
-    k = c.buy('Z coupling', g, rod('x', YZ, ZS, 12.5, x + 25, x + 49, 5.05), 'coupling')
+    k = c.buy('Z coupling', g, rod('x', YZ, ZS, 13, x + 26, x + 49.5, 5.05), 'coupling')
     c.hold(k, m, 'clamped on the shaft')
     s = c.buy('Z screw', g, [rod('x', YZ, ZS, 6, 4614, 4624), rod('x', YZ, ZS, 8, 4624, x + 0.5), rod('x', YZ, ZS, 6, x + 0.5, x + 20.5), rod('x', YZ, ZS, 5, x + 20.5, x + 38)], 'ball screw 1610', note=kit.ENDS)  # fmt: skip
     for u in (x + 0.5, x + 8.5):
@@ -194,7 +196,7 @@ def cross(c, car):
     n = c.sleeve('X sleeve', m, 'y', (x, z), 4.05, 6, 146, 148, s, 'pushed on it, the nut presses it on the bearing')
     n = c.buy('X nut ring', m, rod('y', x, z, 7, 142, 146, 4), 'nut M8 x 1 thin')
     c.hold(n, s, 'its thread, 4 Nm, thread lock of low strength')
-    k = c.buy('X coupling', m, rod('y', x, z, 9, 117, 141, 3.05), 'coupling small')
+    k = c.buy('X coupling', m, rod('y', x, z, 9.5, 121.5, 140.75, 3.05), 'coupling small')
     c.hold(k, mo, 'clamped')
     n0 = PY - 180
     h = c.add('X nut housing', g, box(x - 23, x + 23, n0 - 12, n0 + 20, DECK + 2, SLIDE), 'mill', AL, cut=[rod('y', x, z, 11.2, n0 - 13, n0 + 21)])  # fmt: skip
@@ -489,14 +491,15 @@ def rest(c, car):
     w = c.add('Rest motor plate', m, [box(x - 22, x + 22, 649, 655, TOP + 0.5, TOP + 44), box(x - 30, x + 30, 649, 655, TOP + 0.5, TOP + 13)], 'mill', AL, cut=[rod('y', x, z, 11.2, 648, 656)])  # fmt: skip
     for a in (-26, 26):  # beside the motor
         c.screw('M3', 16, (x + a, 649, TOP + 6.5), (0, 1, 0), [w, b], sink=0)
-    mo = c.buy('Rest motor', m, [box(x - 21.2, x + 21.2, 625, 649, z - 21.2, z + 21.2), rod('y', x, z, 2.5, 649, 666)], 'M42P', note='under a cover against coolant')  # fmt: skip
+    mo = c.buy('Rest motor', m, [box(x - 21.2, x + 21.2, 625, 649, z - 21.2, z + 21.2), rod('y', x, z, 2.5, 649, 661.3)], 'M42P', note='under a cover against coolant. Its shaft is cut to 12.3 mm')  # fmt: skip
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):  # before the plate is fixed
             c.screw('M3', 8, (x + a, 655, z + d), (0, -1, 0), [w, mo], sink=3)
-    k = c.buy('Rest coupling', m, rod('y', x, z, 6, 656, 667.5, 4.05), 'coupling small')
-    c.hold(k, mo, 'clamped')
-    p = c.buy('Rest screw', m, [rod('y', x, z, 4, 667.5, 830)], 'own screw 8 x 2')
-    c.hold(p, k, 'clamped, the bearings of the motor hold it')
+    # rigid, because only the motor holds the screw. There is no room for a bought coupling of 19 x 19
+    k = c.add('Rest coupling', m, rod('y', x, z, 6, 656, 667.5), 'turn', HARD, cut=[rod('y', x, z, 2.5, 655, 661.5), rod('y', x, z, 4, 661.5, 668)], note='both bores in one clamping: Ø5 H7 for the motor, Ø8 H7 for the screw')  # fmt: skip
+    c.hold(k, mo, 'pushed on the shaft with retaining compound')
+    p = c.buy('Rest screw', m, [rod('y', x, z, 4, 661.5, 830)], 'own screw 8 x 2', note='6 mm of its end turned to Ø8 h6 without thread')  # fmt: skip
+    c.hold(p, k, 'pushed into it with retaining compound, the bearings of the motor hold it')
     c.hold(h, p, 'runs on it')
     # gauge: two spring fingers above and below the shaft
     e = c.add('Gauge', g, [box(PX + 9, PX + 15, 556, 650, ZC + 5, ZC + 11), box(PX + 9, PX + 15, 556, 650, ZC - 11, ZC - 5), box(PX + 7.5, PX + 22, 640, 664, ZC - 26, ZC + 14)], 'buy', AL, item='diameter gauge', kg=0.12,
@@ -580,10 +583,11 @@ def headstock(c, con):
     c.hold(n, sp, 'thread M50 x 1.5, pulled with 170 Nm on the collet')
     p = c.buy('Work pulley', w, rod('x', YC, ZC, 38, 4472, 4492, 24), 'pulley GT3 80', note='sold with a bore of 8 mm. Turn it out to 48 H7 and glue it to the spindle')  # fmt: skip
     c.hold(p, sp, 'glued with retaining compound')
-    m = c.buy('Work motor', g, [rod('x', YC, ZM, 29.8, 4508, 4585), rod('x', YC, ZM, 7, 4470, 4508)], 'M60F')
+    m = c.buy('Work motor', g, [rod('x', YC, ZM, 29.8, 4508, 4585), rod('x', YC, ZM, 7, 4470, 4508)], 'M60F', note='push it up until the belt gives way by 2 mm under 5 N of a finger, then turn its screws')  # fmt: skip
     for a in (-15.6, 15.6):
         for d in (-15.6, 15.6):
-            c.screw('M4', 12, (4500, YC + a, ZM + d), (1, 0, 0), [rear, m], sink=1)
+            c.screw('M4', 12, (4500, YC + a, ZM + d), (1, 0, 0), [rear, m])
+
     q = c.buy('Motor pulley', g, rod('x', YC, ZM, 9.5, 4472, 4492, 7), 'pulley GT3 20')
     c.hold(q, m, 'clamped')
     b = c.buy('Work belt', g, box(4477, 4487, YC - 9, YC + 9, 1700, 1746), 'belt GT3 9 mm', note='357 mm long, 119 teeth of 3 mm. Drawn as the space between the pulleys')  # fmt: skip
@@ -610,8 +614,8 @@ def tail(c, end):
     for q in (b, f):
         c.names[q]['cut'].append(rod('x', YC, ZC, 20.02, x0 - 1, x1 + 1))
     c.hold(s, b, 'glued in, in line with the headstock')
-    t = c.buy('Tail centre', m, [rod('x', YC, ZC, 1.5, TT, TT + 5), rod('x', YC, ZC, 5, TT + 5, TT + 16), rod('x', YC, ZC, 8.95, TT + 16, TT + 130)], 'fixed centre', note='slides 6 mm against a spring with 60 N')  # fmt: skip
-    c.hold(t, s, 'slides in it')
+    nose = [rod('x', YC, ZC, r, TT + a, TT + b) for r, a, b in ((1.5, 0, 2.6), (3, 2.6, 5.2), (4.5, 5.2, 7.8), (6.1, 7.8, 26))]  # fmt: skip
+    c.buy('Tail centre', m, nose + [rod('x', YC, ZC, r, TT + a, TT + b) for r, a, b in MORSE], 'fixed centre', note='carbide tip, cone MT1. Push it out from behind through the bore of its quill')  # fmt: skip
     # the diamond shapes the large wheel. The small wheel has its own prism on the beam for units
     u = TT + DRESS
     k = c.add('Dresser holder', m, [box(u - 7, u + 7, 514, 567, ZC - 58, ZC - 48), box(u - 7, u + 7, 546, 567, ZC - 48, ZC - 18)], 'mill', ST, cut=[rod('x', YC, ZC, 20.02, u - 8, u + 8)])  # fmt: skip
@@ -699,12 +703,13 @@ def supply(c, tray):
     c.hold(p, tray, 'on foam rubber, glued on both sides with contact glue')
     c.hold(r, tray, 'on foam rubber')
     c.hold(m, p, 'four M3')
-    cab = c.buy(
+    cab = c.cabinet(
         'Cabinet',
         g,
-        box(4330, 4442, 60, 760, 1400, 1800),
-        'cabinet flat',
-        note='drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below',
+        FOLDED,
+        -1,
+        [box(4440, 4443, 75, 135, 1690, 1790)],
+        note='drives, bus, supplies 48 V, stop relay. A rubber edge round its opening, which stands in line with the one in the housing. All cables from outside come up into it from below. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested',
     )
     # dry air against the coolant. All of it stands still beside the cabinet, only one hose of 4 mm goes to the spindle
     i = c.buy('Seal air set', g, box(4350, 4422, 760, 822, 1420, 1500), 'seal air set', note='filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption')  # fmt: skip
@@ -827,11 +832,12 @@ def last(c, tray):
         c.hold(n, i, 'thread M4, with a washer')
         c.through(q, 'M4', 'z', [(x, 674)], 1385, 1389)
         c.hold(q, tray, 'stands on it, its stud pulls it down')
-    for x in (4338, 4434):
+    for x in (4342, 4434):
         q = c.add('Cabinet foot', g, box(x - 8, x + 8, 42, 790, 1384, 1400), 'bar', AL, note='flat bar 16 x 16')
         c.through(q, 'M6', 'z', [(x, 50), (x, 778)], 1383, 1401, head=(1393, 1401))
         c.hold(q, 'shelf', 'two M6 into the shelf panel')
-        c.hold('Cabinet', q, 'two M6 from inside through its floor into the bar')
+        for y in (200, 620):  # from inside, before the plate comes in
+            c.screw('M6', 16, (x, y, 1401.5), (0, 0, -1), ['Cabinet', q], sink=0)
 
 
 def build():
@@ -848,6 +854,11 @@ def build():
     # from the cabinet, behind the head and over the coolant
     cable_entry(c, 'Housing left', Place((4448, 105, 1740), '+y', '+z', '+x'), 60, 4, 2)
     last(c, tray)
+    q = c.add('Tail quill', 'Tail', rod('x', YC, ZC, 8.95, TT + 26, TT + 130), 'turn', HARD, cut=[*(rod('x', YC, ZC, r, TT + a - (a == 26), TT + b) for r, a, b in MORSE), rod('x', YC, ZC, 3.25, TT + 80, TT + 131)],
+              note='slides 6 mm in the snout against a spring with 60 N. Cone MT1 in front, bored and ground in line with the outside within 0.005')  # fmt: skip
+    c.hold(q, 'Snout', 'slides in it')
+    c.hold('Tail centre', q, 'its cone MT1, pushed in by hand and by the work')
+    c.cabinet_rest('Cabinet', 'base', FOLDED, -1, (210, 640), [box(4430, 4445, 87, 140, 1680, 1769)])
     return c
 
 

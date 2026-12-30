@@ -424,3 +424,17 @@ M3,8,5880.0,2953.0,145.0,0 -1 0,0.0,Housing back right + Housing splice right 2
 M3,8,5852.0,2953.0,145.0,0 -1 0,0.0,Housing back low + Housing splice right 2
 M3,8,5880.0,2953.0,215.0,0 -1 0,0.0,Housing back right + Housing splice right 2
 M3,8,5852.0,2953.0,215.0,0 -1 0,0.0,Housing back low + Housing splice right 2
+M4,10,4912.0,2187.0,87.0,-1 0 0,0.0,Cabinet lid + Cabinet nut
+M4,10,4912.0,2544.0,87.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 2
+M4,10,4912.0,2901.0,87.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 3
+M4,10,4912.0,2187.0,773.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 4
+M4,10,4912.0,2544.0,773.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 5
+M4,10,4912.0,2901.0,773.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 6
+M4,10,4912.0,2187.0,430.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 7
+M4,10,4912.0,2901.0,430.0,-1 0 0,0.0,Cabinet lid + Cabinet nut 8
+M4,8,4809.5,2307.5,140.0,-1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4809.5,2307.5,430.0,-1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4809.5,2307.5,720.0,-1 0 0,0.0,Cabinet plate + Cabinet strip
+M4,8,4809.5,2780.5,140.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,8,4809.5,2780.5,430.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,8,4809.5,2780.5,720.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2

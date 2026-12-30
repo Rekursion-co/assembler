@@ -412,7 +412,7 @@ Motors Felt cap,cell,1,0,aluminium,12 x 1.5,,,,,,,,"only 0.6 mm to hold it for t
 Motors Press pin,cell,1,0,steel,25 x 57,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Motors Pin stop ring,cell,1,0,steel,25 x 9.68,turned 25 x 9.68 aad07a,25.0,"turning tool, drill 8, boring bar 6",,,7.2,5.0,,
 Motors Pin cap,cell,1,0,steel,28 x 9,turned 28 x 9 3eb750,28.0,"turning tool, drill 6.6, boring bar 4",,,3.69,5.0,,
-Motors Force block sleeve,cell,4,0,steel,10 x 16.9,turned 10 x 16.9 f5bbbd,10.0,"turning tool, drill 5.5",,,1.76,3.5,,
+Motors Force block sleeve,cell,4,0,steel,10 x 16.9,turned 10 x 16.9 1a3754,10.0,"turning tool, drill 5.5",,,1.76,3.5,,
 Motors Force block plunger,cell,1,0,steel,20 x 23.95,turned 20 x 23.95 fab7b9,20.0,turning tool,,,3.96,3.0,,
 Motors Torque sleeve,cell,4,0,aluminium,8 x 12.3,turned 8 x 12.3 c32c52,8.0,"turning tool, drill 5.5",,,1.28,3.5,,
 Motors Load pad,cell,1,0,steel,8 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
@@ -460,8 +460,10 @@ Lathe Turret bearing seat,cell,1,0,aluminium,48 x 15,,,,,,,,thicker than 30 mm,t
 Lathe Turret disc,cell,1,0,steel,120 x 40,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret shaft,cell,1,0,steel,42 x 82.4,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret sleeve,cell,1,0,steel,28 x 5.5,turned 28 x 5.5 516df1,28.0,"turning tool, drill 8, boring bar 6",,,5.75,5.0,,
+Lathe Rest coupling,cell,1,0,steel,12 x 11.5,,,,,,,,a reamer does not finish the bottom of Ø5 H7,a fit that the cell does not hold
 Lathe Snout,cell,1,0,steel,40 x 289,,,,,,,,thicker than 30 mm,too thick
 Lathe Idler pin,cell,1,0,steel,8 x 32,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Lathe Tail quill,cell,1,0,steel,17.9 x 104,,,,,,,,4 holes beside the middle or across,"holes, slots or flats beside the middle"
 Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
 Gauge Wrist ring,cell,1,0,steel,30 x 4.5,turned 30 x 4.5 cef146,30.0,"turning tool, drill 8, boring bar 6",,,7.6,5.0,,
 Gauge Wrist ring 2,cell,1,0,steel,30 x 1.1,,,,,,,,"only 0.3 mm to hold it for the other side, 2 are needed",too short or thin to hold

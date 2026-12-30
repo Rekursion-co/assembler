@@ -55,11 +55,11 @@ W state,Xsensors,K25,4,0.5,5.2,,"1 while the safety controller lets the cell run
 W Air pressure,Xsensors,Air pressure,2,0.34,1.5,,1 above 6 bar on the side of the mill
 W Suction switch,Xsensors,Suction switch,2,0.34,1.4,,1 while air flows through the filter
 W Filter thermostat,Xsensors,Filter thermostat,2,0.34,1.4,,1 while the filter is cooler than 70 C
-W Bin code 1,Xsensors,Bin code 1,2,0.34,1.2,,1 when the bin for aluminium stands in
-W Bin code 2,Xsensors,Bin code 2,2,0.34,1.2,,1 when the bin for steel stands in
+W Bin code 1,Xsensors,Bin code 1,2,0.34,1.3,,1 when the bin for aluminium stands in
+W Bin code 2,Xsensors,Bin code 2,2,0.34,1.3,,1 when the bin for steel stands in
 W Tool released,Xsensors,Tool released,3,0.34,1.9,,1 while the drawbar is pushed down
 W Tool held,Xsensors,Tool held,3,0.34,1.9,,1 while the drawbar stands high and holds a tool
-W Pallet sensor,Xsensors,Pallet sensor,3,0.34,1.8,,1 while a pallet lies on the level in front of the arm
+W Pallet sensor,Xsensors,Pallet sensor,3,0.34,1.9,,1 while a pallet lies on the level in front of the arm
 W Pallet seated,Xsensors,Pallet seated,2,0.34,1.5,,1 when the pallet touches the end of the lips
 W Probe,Xsensors,Probe,3,0.34,2.0,,1 while the probe is touched
 W Spindle water,Xsensors,Spindle water,2,0.34,1.1,,1 while water flows
@@ -78,7 +78,7 @@ WPE cell frame,cell frame,PE,1,6,1.6,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.9,,earth
 WPE Cabinet door,Cabinet door,PE,1,6,1.1,,earth
 WPE Cabinet foot,Cabinet foot,PE,1,6,1.1,,earth
-WPE Chip bin,Chip bin,PE,1,6,1.2,,earth
+WPE Chip bin,Chip bin,PE,1,6,1.3,,earth
 WPE Housing front,Housing front,PE,1,6,1.7,,earth
 WPE Housing left,Housing left,PE,1,6,0.7,,earth
 WPE Housing right,Housing right,PE,1,6,1.9,,earth
