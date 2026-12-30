@@ -1,5 +1,5 @@
-"""The order in which the brackets, rails and drives go on, written for the person who assembles: Machines/<machine>/brackets.csv. undo.py takes each machine apart on paper, this is its order
-backwards, so every screw can be reached with the key when its turn comes. First on the bench: what is glued or welded together. Exit code 1 if a joint of Stages/ is missing in the list.
+"""The order of the build with every real screw, written for the person who assembles: Machines/<machine>/brackets.csv. undo.py takes each machine apart on paper, this is its order
+backwards, so every screw can be reached when its turn comes. The column tool says where a screwdriver has no room and it takes the hand key. First on the bench: what is glued or welded together. Exit code 1 if a joint of Stages/ is missing in the list.
 """
 
 import csv, json, pathlib, sys, collections as C, concurrent.futures as cf
@@ -90,10 +90,18 @@ def one(m):
     FX = C.defaultdict(list)
     [FX[r['clear_part'], r['thread_part']].append(r) for r in rd('Stages/fixings.csv') if r['machine'] == m]
     GL = [r for r in rd('Stages/glued.csv') if r['machine'] == m]
-    if not FX and not GL:
-        return 0, 0
     order = undo.machine((m))
-    rounds = order[5]
+    rounds, reach, bench = order[5:8]
+    up = lambda j: f'; on the bench, {bench[j]} goes up in one piece later' if j in bench else ''
+    MP = C.defaultdict(list)  # the screws between the parts of the machine itself
+    at_ = C.defaultdict(list)
+    [at_[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv')]
+    for j in rd(f'Machines/{m}/joints.csv'):
+        if j['type'] == 'screw':
+            MP[j['name_a'], j['name_b']] += [dict(r, torque=j['torque_Nm']) for r in at_[j['key']] if not r['replaced']]
+    tool = lambda j: (
+        'screwdriver' if all(reach[j]) else f'hand key for {reach[j].count(False)} of {len(reach[j])}, screwdriver for the rest' if any(reach[j]) else 'hand key'
+    )
     out = []
     seen = set()
     done = []
@@ -101,7 +109,7 @@ def one(m):
     def add(**k):
         out.append(
             dict(
-                dict(step=len(out) + 1, do='', part='', onto='', screws='', torque_Nm='', driver='', at='', note=''),
+                dict(step=len(out) + 1, do='', part='', onto='', screws='', torque_Nm='', driver='', tool='', at='', note=''),
                 **k,
             )
         )
@@ -179,9 +187,21 @@ def one(m):
             if j in seen:
                 continue
             seen.add(j)
+            if MP[j]:
+                add(
+                    do='screw on',
+                    part=j[0],
+                    onto=j[1],
+                    screws=', '.join(f'{k} x {s}' for s, k in C.Counter(f"M{r['M']}x{r['L']}" for r in MP[j]).items()),
+                    torque_Nm=' / '.join(dict.fromkeys(r['torque'] for r in MP[j])),
+                    driver=', '.join(dict.fromkeys(WAY[r['axis'], -int(r['driver_side'])] for r in MP[j])),
+                    tool=tool(j),
+                    at=' '.join(f"({r['x']}, {r['y']}, {r['z']})" for r in MP[j]),
+                    note='parts of the machine: joints.csv, screws.csv' + up(j),
+                )
             S = FX.get(j)
+            assert S or MP[j], (m, 'no screws in the lists for', j)
             if not S:
-                add(do='screws of the machine parts', part=j[0], onto=j[1], note='see joints.csv and screws.csv')
                 continue
             n = C.Counter(
                 (
@@ -201,10 +221,14 @@ def one(m):
                 ),
                 torque_Nm=' / '.join(str(t) for t in dict.fromkeys(t for *_, t in n)),
                 driver=', '.join(dict.fromkeys(w for _, _, w, _ in n)),
+                tool=tool(j),
                 at=' '.join(f"({r['x']}, {r['y']}, {r['z']})" for r in S),
-                note="threads of the bought part" if S[0]['kind'][:5] == 'maker' else '',
+                note=("threads of the bought part" if S[0]['kind'][:5] == 'maker' else '') + up(j),
             )
     lost = [j for j in FX if j not in seen]
+    # every screw once: what undo.py took out, and what the list puts in
+    listed = sum(int(s.split(' x ')[0]) for r in out for s in r['screws'].split(', ') if s)
+    assert listed == order[2], (m, listed, 'screws in the list,', order[2], 'in the machine')
     [add(do='CANNOT BE REACHED', part=j[0], onto=j[1]) for j in lost]
     parallel(m, out)
     with open(H / f'Machines/{m}/brackets.csv', 'w', newline='', encoding='utf-8') as f:
@@ -217,7 +241,7 @@ def one(m):
     if '(brackets.csv)' not in t:
         assert t.count(a) == 1, m
         p.write_text(
-            t.replace(a, a + ' · [Brackets, rails and drives, in order](brackets.csv)'), encoding='utf-8', newline='\n'
+            t.replace(a, a + ' · [Order of the build with every screw](brackets.csv)'), encoding='utf-8', newline='\n'
         )
     return len(out), len(lost)
 

@@ -45,7 +45,7 @@ def grade(p):
 
 
 from devices import classify, CLASS
-import slidein
+import bodies, slidein
 
 SRC = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'data/source.json').read_text())
 WELDED = {(x_['machine'], x_['part']) for x_ in csv.DictReader(open(HERE / 'data/welds.csv', encoding='utf-8'))}
@@ -67,6 +67,7 @@ def role(m, name):
     return 'mechanical' if c in ('none', 'motor') else c
 
 
+REAL = bodies.replaced()  # drawn parts whose place a real drive has taken
 CHOICE = {
     (x['machine'], x['item']): x
     for x in reversed(list(csv.DictReader(open(HERE / 'Parts/choice.csv', encoding='utf-8'))))
@@ -356,6 +357,13 @@ def make(args, r=None, d=None):
     I = []
     owner = {}
     away = slidein.replaced(m)
+    # The drawn drives are only stand-ins: a real one has taken their place, and brackets hold it. The joints of the stand-ins stay in the lists, because the
+    # order of assembly is proved with them, but they get a mark, and nobody drills or buys anything for them
+    old = REAL.get(m, set())
+    gone = {j['key'] for j in r['joints'] if {j['a'], j['b']} & old}
+    for p in P.values():
+        p.holes = [h for h in p.holes if h['key'] not in gone]
+        p.spigots = [h for h in p.spigots if h['key'] not in gone]
     load = collections.Counter()
     for j in r['joints']:
         load[j['a']] = max(load[j['a']], j['load'])
@@ -503,6 +511,7 @@ def make(args, r=None, d=None):
                     head_dia=q['headd'],
                     style=q['style'],
                     slides=' '.join(sorted(P[q['head']].slides)),
+                    replaced='yes' if j['key'] in gone else '',
                 )
             )
     wcsv(d / 'screws.csv', scr)
@@ -528,6 +537,7 @@ def make(args, r=None, d=None):
                 design_N=round(j['load'], 1),
                 SF=round(j['joint'].get('SF', 0), 2) or '',
                 fit=j['joint'].get('fit', ''),
+                replaced='yes' if j['key'] in gone else '',
             )
             for j in r['joints']
         ]
@@ -563,6 +573,7 @@ def make(args, r=None, d=None):
             'design_N',
             'SF',
             'fit',
+            'replaced',
         ],
     )
     seq = []
@@ -580,22 +591,32 @@ def make(args, r=None, d=None):
             minutes=5,
         )
     )
-    done = set()
+    begun = set()
     for n, (u, sub, path, js, ch) in enumerate(reversed(r['steps']), 1):
         if path is None:
+            # a group that no joint ties to the machine comes twice: when it is begun and when it is ready
+            ready = u in begun
+            begun.add(u)
+            track = P[u].group == 'fixed'  # the rails in the floor, on which a whole machine drives
             seq.append(
                 dict(
                     step=n,
-                    fit=uname[u] + ' (start a bench sub-assembly)',
+                    fit=uname[u] + (' (start a bench sub-assembly)' if not ready else ' (floor track, ready)' if track else ' (work piece, ready)'),
                     units=1,
                     members=' '.join(r['units'][u]),
                     route='',
-                    path='place in bench vice or on datum plate',
+                    path=(
+                        'place in bench vice or on datum plate'
+                        if not ready
+                        else 'bolt it to the floor, the machine drives on it'
+                        if track
+                        else 'put it aside: it goes into the machine when the machine runs, after its last screw'
+                    ),
                     joints='',
-                    minutes=2,
+                    minutes=0 if ready else 2,
                 )
             )
-            T += 2
+            T += 0 if ready else 2
             continue
         kg = sum(P[i].kg for x in sub for i in r['units'][x])
         real = [(j, q) for j, q in ch if q['type'] not in ('one piece',)]
@@ -605,7 +626,7 @@ def make(args, r=None, d=None):
             else (1 if kg < 5 else 3 if kg < 20 else 10)
             + sum(
                 (
-                    0.35 * q['n'] * (1.5 if q['M'] < 3 else 1)
+                    (0 if j_['key'] in gone else 0.35 * q['n'] * (1.5 if q['M'] < 3 else 1))
                     if q['type'] == 'screw'
                     else (
                         4 * q['n']
@@ -626,7 +647,7 @@ def make(args, r=None, d=None):
                         )
                     )
                 )
-                for _, q in ch
+                for j_, q in ch
             )
             + sum(3 for _, q in ch if q.get('dowel'))
             + (8 if any(P[i].family == 'linear guide' for x in sub for i in r['units'][x]) else 0)
@@ -652,6 +673,7 @@ def make(args, r=None, d=None):
                     + ':'
                     + q['type']
                     + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']]} Nm" if 'M' in q else '')
+                    + (' (gone: a real drive stands there, see brackets.csv)' if j['key'] in gone else '')
                     for j, q in ch
                 ),
                 minutes=round(mn, 1),
@@ -727,8 +749,10 @@ def make(args, r=None, d=None):
 
 
 def summary(r, m, P, d, I, extra, io, T):
-    c = collections.Counter(j['joint']['type'] for j in r['joints'])
-    sf = [j['joint']['SF'] for j in r['joints'] if j['joint'].get('SF') and j['joint']['type'] == 'screw']
+    old = REAL.get(m, set())
+    real = [j for j in r['joints'] if not {j['a'], j['b']} & old]
+    c = collections.Counter(j['joint']['type'] for j in real)
+    sf = [j['joint']['SF'] for j in real if j['joint'].get('SF') and j['joint']['type'] == 'screw']
     W = [
         x
         for n in ([''] if m != 'N02' else ['_A', '_B', '_C', '_D'])
@@ -752,7 +776,7 @@ def summary(r, m, P, d, I, extra, io, T):
         buy=sum(x['make'] == 'BUY' for x in I),
         drawings=sum(x['make'] == 'MAKE' for x in I),
         screw_joints=c['screw'],
-        screws=sum(j['joint'].get('n', 0) for j in r['joints'] if j['joint']['type'] == 'screw'),
+        screws=sum(j['joint'].get('n', 0) for j in real if j['joint']['type'] == 'screw'),
         tapped=sum(h['kind'] == 'tapped' for h in H_),
         clearance=sum(h['kind'] == 'clearance' for h in H_),
         reamed=sum(h['kind'] in ('reamed', 'bearing bore') for h in H_),
@@ -776,7 +800,7 @@ def summary(r, m, P, d, I, extra, io, T):
         [
             f'# {m}: Build32 detail',
             '',
-            f"Digital detail is complete: {row['items']} items ({row['make']} made, {row['buy']} bought), {row['screw_joints']} screwed joints, lowest screw safety factor {row['min_screw_SF']}, {row['steps']} assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**",
+            f"Digital detail is complete: {row['items']} items ({row['make']} made, {row['buy']} bought), {row['screw_joints']} screwed joints, lowest screw safety factor {row['min_screw_SF']}, {row['steps']} assembly steps with clear insertion. **Not released for manufacture or operation.**",
             '',
             '[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf)'
             + (
@@ -794,6 +818,13 @@ def summary(r, m, P, d, I, extra, io, T):
             '',
         ]
         + [f'- {x}' for x in dict.fromkeys(r['log'])]
+        + (
+            [
+                f"- {len(r['joints']) - len(real)} joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought."
+            ]
+            if len(real) < len(r['joints'])
+            else []
+        )
         + (
             [
                 f"- {len(r['loose'])} parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it."

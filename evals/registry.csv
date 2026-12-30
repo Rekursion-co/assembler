@@ -17,9 +17,11 @@ grip,quick,rust,grip,mechanical,Has every screw the right length and grip?,Stren
 jointmove,quick,rust,jointmove,mechanical,Is anything fixed that has to move?,Believes the type of joint that joints.csv names
 held,quick,rust,held,mechanical,Is every part held by something?,"Asks whether a joint is there and not whether it is strong. Believes inputs/held.csv, a list of parts that somebody looked at one by one"
 bolts,quick,rust,bolts,mechanical,"Are bought parts held the way their maker says, and does no hole for a small slide meet another hole?",Does not compare the holes of two neighbouring parts (finding F01). For brackets `bracketholes` does
-apart,quick,python,src/undo.py,service,Can every screw be reached to take the machine apart?,
+build_order,quick,rust,build_order,assembly,"Can every machine be built in the order of its list, with the tool that the list names?","Parts are boxes. It looks at the way of the tool, not at the way of the part"
+apart,quick,python,src/undo.py,service,"Can every screw be reached to take the machine apart, and where is there no room for a screwdriver?","The screwdriver is a bit of 9 mm and a body of 50 x 50 x 180 mm. A wider tool or a hand that holds a part has not been tried"
+apart_bad,quick,python,src/undo.py --test,service,"Does the look at the screws notice a block before a head, once too near for any tool and once with room for a hand key only?",
 bracketholes,quick,python,src/bracketholes.py,making,Do bracket holes exist in the machine parts?,
-bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every bracket joint in the assembly list?,
+bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every screw of the machine in the list for the build?,The machine screws of two joints that also have a bracket were missing until it counted the screws
 papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying packs complete against the design?",Complete does not mean correct. The check buying says whether each line can be ordered
 buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
 stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive

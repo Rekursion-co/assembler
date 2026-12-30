@@ -260,7 +260,10 @@ def motion(m, src, joints, holes, errs):
                 )
             else:
                 drive += 1
-        if j['type'] in CUTS and not H_[j['key']] and not (a['material'] == b['material'] == 'bought'):
+        if j.get('replaced') == 'yes':  # a real drive stands there on its brackets
+            if H_[j['key']]:
+                errs.append((m, j['key'], f"a hole for a joint that is gone: {a['name']} + {b['name']}"))
+        elif j['type'] in CUTS and not H_[j['key']] and not (a['material'] == b['material'] == 'bought'):
             errs.append((m, j['key'], f"{j['type']} with no hole or spigot: {a['name']} + {b['name']}"))
         if (
             j['type'] == 'plain slide'
@@ -1189,6 +1192,11 @@ def main():
             [],
             e,
         ),
+    )
+    dead = next(q for q in rd(H / 'Machines/L-Issue-rack/joints.csv') if q['replaced'] == 'yes')
+    trial(
+        'hole for a drive that is gone',
+        lambda e: motion('L-Issue-rack', g['L-Issue-rack'], [dead], [dict(joint=dead['key'])], e),
     )
     trial('motor left off', lambda e: wiring(m2, g[m2], [dict(a, motors='3') for a in ax if a['machine'] == m2], [], e))
     y = copy.deepcopy(s)

@@ -7,6 +7,7 @@ use crate::judge::{Finding, none};
 use crate::table::Design;
 
 pub mod bodies;
+pub mod build;
 pub mod holding;
 pub mod joints;
 pub mod motion;
@@ -26,7 +27,7 @@ pub struct Check {
     pub run: fn(&Design) -> Answer,
 }
 
-pub const ALL: [Check; 6] = [
+pub const ALL: [Check; 7] = [
     Check {
         id: "sweep",
         question: "Does anything collide during the recorded moves?",
@@ -52,6 +53,12 @@ pub const ALL: [Check; 6] = [
         question: "Are bought parts held as their maker says, and do no two holes meet?",
         what: "wrong places",
         run: holding::bolts,
+    },
+    Check {
+        id: "build_order",
+        question: "Can every machine be built in the order of its list, with the tool that the list names?",
+        what: "wrong rows",
+        run: build::run,
     },
 ];
 
@@ -80,7 +87,7 @@ fn collisions(d: &Design) -> Answer {
 }
 
 pub fn find(id: &str) -> Option<&'static Check> {
-    static KNOWN: [Check; 6] = ALL;
+    static KNOWN: [Check; 7] = ALL;
     KNOWN.iter().find(|c| c.id == id)
 }
 

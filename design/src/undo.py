@@ -1,5 +1,6 @@
 """Can it be put together? Takes every machine apart on paper, screw by screw. A joint can be undone when the key and the screw get out in a straight line past everything that is still
 attached (moving groups may be pushed to any recorded place). What comes loose is taken away, and so on. If joints are left that nothing can undo, they could not be tightened either.
+It first undoes what a power screwdriver gets to, and takes the short hand key only where nothing else opens. So the way back, the order of the build, needs the key as seldom as possible.
 Knows the screws of the brackets (Stages/fixings.csv) and of the machine parts (Machines/*/holes.csv). Links inside a bought stage and inside a unit of Units/ count as free to open.
 python undo.py [-v] [machine ...]   exit code 1 if anything stays shut."""
 
@@ -13,9 +14,13 @@ H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8'))) if (H / p).exists() else []
 HEAD = {2.0: 3.8, 2.5: 4.5, 3.0: 5.5, 4.0: 7.0, 5.0: 8.5, 6.0: 10.0, 8.0: 13.0}
 KEY = 45.0
+BIT, BODY = 4.5, (25.0, 180.0)  # screwdriver: a bit in a hole of 9 mm, then a body of 50 x 50 x 180 mm
+HIGH = 2000.0  # work above this is done on the bench if the group can go up in one piece
+BITS = 50.0, 100.0, 200.0  # how far the bit stands out of the body
 
 
-def machine(m):
+def machine(m, plant=None):
+    """plant: (name of a joint's clamped part, of its other part, lo, hi) puts a block of metal there, in one piece with the other part. Only for the test."""
     G, new = stagecheck.build([m], units=True)
     q = G.get(m) or json.loads((H / 'data/source.json').read_text())[m]
     name = C.defaultdict(list)
@@ -52,6 +57,10 @@ def machine(m):
         v = [i for i in r['ids'].split() if i in have]
         [one('p' + v[0], 'p' + i) for i in v[1:]]
     [one('p' + r['id_a'], 'p' + r['id_b']) for r in rd('data/welds.csv') if r['machine'] == m]
+    if plant:
+        host = next(b for b in B if b[0] in name[plant[1]])
+        B.append(('planted', host[1], np.array(plant[2], float), np.array(plant[3], float)))
+        one('planted', host[0])
     [one(a, b) for a, b in json.loads((H / 'Stages/one_piece.json').read_text())]
     known = {b[0] for b in B}
     grp = {b[0]: b[1] for b in B}
@@ -131,6 +140,33 @@ def machine(m):
     poses = list(key.values())
     gi = {g: np.flatnonzero(gr == g) for g in ug}
     N = np.array(N, dtype=object)
+    size = C.Counter()
+    for n, a, b in zip(N, lo, hi):
+        size[n] += float(np.prod(b - a))
+
+    def driven(s, own, alive):
+        """Is there a pose of the machine and a bit with which the screwdriver stands on this screw? Its body has to stay clear of the clamped part too."""
+        p, k, d, _, L, mine = s
+        mine = {f(x) for x in mine}
+        sunk = L - KEY
+        for n in BITS:
+            ends = sorted((p[k], p[k] - d * (sunk + n))), sorted((p[k] - d * (sunk + n), p[k] - d * (sunk + n + BODY[1])))
+            box = []
+            for r, e in zip((BIT, BODY[0]), ends):
+                a, b = p - r, p + r
+                a[k], b[k] = e
+                box.append((a, b))
+            for q_ in poses:
+                z = q_.get(own, np.zeros(3))
+                if not any(
+                    N[i] in alive and (part or N[i] not in mine)
+                    for g, ix in gi.items()
+                    for w in (q_.get(g, np.zeros(3)) - z,)
+                    for part, (a, b) in enumerate(box)
+                    for i in ix[np.all((lo[ix] + w < b - 0.05) & (hi[ix] + w > a + 0.05), 1)]
+                ):
+                    return True
+        return False
 
     def blockers(s, own, alive):
         """Names in the way of one screw, in the best pose."""
@@ -190,9 +226,43 @@ def machine(m):
     ]
     rounds = []  # glued or clamped on the bench, stays together
 
+    tool = {}  # joint: for each of its screws, does the screwdriver get there?
+    bench = {}  # joint inside a group that goes up in one piece: the body that carries the group
+
+    def whole(hub, done, alive):
+        """Can this body come off with everything that hangs on it alone? Then: the group, and the joints that hold it."""
+        rest = [x for x in alive if x != hub]
+        if not rest:
+            return None
+        base = max((x for x in rest if any(gr[N == x] == 'fixed')), key=lambda x: size[x], default=max(rest, key=lambda x: size[x]))
+        stay, todo = {base}, [base]
+        E = [(f(a), f(b)) for a, b, *_ in open_] + [l[:2] for l in links_]
+        while todo:
+            x = todo.pop()
+            for a, b in E:
+                for p, q_ in ((a, b), (b, a)):
+                    if p == x and q_ != hub and q_ not in stay:
+                        stay.add(q_)
+                        todo.append(q_)
+        group = set(alive) - stay
+        cut = [j for j in open_ if len({f(j[0]), f(j[1])} & group) == 1 and {f(j[0]), f(j[1])} <= set(alive)]
+        inside = [j for j in open_ if {f(j[0]), f(j[1])} <= group]
+        if not inside or not cut or not set(cut) <= set(done) or any((a in group) != (b in group) for a, b, *_ in links_):
+            return None
+        # a straight way up past everything that stays
+        g = np.isin(N.astype(str), sorted(group))
+        r = np.isin(N.astype(str), sorted(stay))
+        for l, h in zip(lo[g], hi[g]):
+            near = np.all((lo[r][:, :2] < h[:2] - 0.05) & (hi[r][:, :2] > l[:2] + 0.05), 1)
+            if np.any(near & (hi[r][:, 2] > h[2] + 0.05)):
+                return None
+        return group, set(cut)
+
     def pass_():
+        """The joints that open now: all that need no key, or else the one that needs it for the fewest screws."""
         K = comps()
         done = []
+        keys = []
         for j, S in open_.items():
             alive = K[f(j[0])]
             hit = set()
@@ -201,8 +271,14 @@ def machine(m):
             if hit:
                 why[j] = hit
             else:
-                done.append(j)
-        return done
+                tool[j] = [driven(s, grp[s[5][0]] if s[5][0] in grp else grp.get(j[0], 'fixed'), alive) for s in S]
+                (done if all(tool[j]) else keys).append(j)
+        for hub in sorted({f(b) for j in done for b in j[:2] if any(s[0][2] > HIGH for s in J[j])}):
+            hold = whole(hub, done, K[hub])
+            if hold:  # it comes down in one piece, and what is inside waits for the bench
+                bench.update({j: hub for j in open_ if hold[0] >= {f(j[0]), f(j[1])}})
+                done = [j for j in done if j in hold[1] or j not in bench]
+        return done or sorted(keys, key=lambda j: (len(tool[j]) - sum(tool[j]), j))[:1]
 
     while open_:
         done = pass_()
@@ -224,6 +300,8 @@ def machine(m):
         for j in done:
             del open_[j]
     nm = {'p' + p['id']: p['name'] for p in q['parts']}
+    name_of = lambda n: max((b for b in B if f(b[0]) == n), key=lambda b: float(np.prod(b[3] - b[2])))[0]
+    name_of = lambda n, big=name_of: nm.get(big(n), big(n))
     label = lambda n: {nm.get(x, x) for x in {b[0] for b in B} if f(x) == n} or {n}
     return (
         m,
@@ -232,6 +310,8 @@ def machine(m):
         [(j[2], j[3], sorted({y for x in why[j] if x not in (f(j[0]), f(j[1])) for y in label(x)})) for j in open_],
         dict(lost),
         rounds,
+        {n: [t for j in J if j[2:] == n for t in tool.get(j, [])] for n in dict.fromkeys(j[2:] for j in J)},
+        {j[2:]: name_of(h) for j, h in bench.items()},
     )
 
 
@@ -249,9 +329,13 @@ def main(only=()):
         '| names not found',
         sum(len(r[4]) for r in R),
     )
-    for m, _, _, L, lost, _ in R:
+    hand = {(m, *j): t for m, *_, T, _ in R for j, t in T.items() if not all(t)}
+    print(sum(t.count(False) for t in hand.values()), 'screws at', len(hand), 'joints need the hand key, the screwdriver gets to all others')
+    for m, _, _, L, lost, *_ in R:
         for a, b, w in L:
             print('  ', m, '|', a, '->', b, '| behind', ', '.join(w)[:160])
+        if '-v' in sys.argv:
+            [print('   key', *j, t.count(False), 'of', len(t), sep=' | ') for j, t in hand.items() if j[0] == m]
         if '-v' in sys.argv:
             [print('      ?', m, k, v) for k, v in lost.items()]
     if '--learn' in sys.argv:  # tells fixings.py which bodies its screws have to keep clear of
@@ -266,5 +350,29 @@ def main(only=()):
     return sum(len(r[3]) for r in R)
 
 
+def test():
+    """Faults on purpose at one screw of the lot gate: its foot stands on the sole plate, the driver comes from above."""
+    m, a, b = 'L-Lot-gate', 'Sole plate', 'Foot'
+    r = next(r for r in rd(f'Machines/{m}/joints.csv') if {r['name_a'], r['name_b']} == {a, b} and r['type'] == 'screw')
+    s = [s for s in rd(f'Machines/{m}/screws.csv') if s['joint'] == r['key'] and s['axis'] == 'z'][2]  # the first ones stand beside a column
+    x, y, z, d = float(s['x']), float(s['y']), float(s['z']), int(s['driver_side'])
+    lid = lambda u, v, w: (r['name_a'], r['name_a'] if s['thread_part'] == r['part_a'] else r['name_b'], [x - w, y - w, min(z + d * u, z + d * v)], [x + w, y + w, max(z + d * u, z + d * v)])
+    n = lambda o: (len(o[3]), sum(t.count(False) for t in o[6].values()))
+    sound = n(machine(m))
+    cases = (
+        ('a block 20 mm before the head: nothing gets there', lid(20, 30, 15), lambda o: o[0] > sound[0]),
+        ('a block 80 mm before the head: only the hand key gets there', lid(80, 90, 15), lambda o: o[0] == sound[0] and o[1] > sound[1]),
+        ('a block 700 mm before the head: no difference', lid(700, 710, 15), lambda o: o == sound),
+    )
+    bad = 0
+    for what, block, right in cases:
+        o = n(machine(m, block))
+        bad += not right(o)
+        print('noticed' if right(o) else 'MISSED ', what, sound, '->', o)
+    return bad
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        sys.exit(1 if test() else 0)
     sys.exit(1 if main([a for a in sys.argv[1:] if a[0] != '-']) else 0)
