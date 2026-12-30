@@ -3,7 +3,7 @@ backwards, so every screw can be reached when its turn comes. The column tool sa
 What holds without a screw (a plug, a bearing, a drive with its carriage) goes in together, unless a row "put together now" or "put the drive together" comes later: until there its two halves are apart. First on the bench: what is glued or welded together. Exit code 1 if a joint of Stages/ is missing in the list.
 """
 
-import csv, json, pathlib, sys, collections as C, concurrent.futures as cf
+import csv, json, pathlib, re, sys, collections as C, concurrent.futures as cf
 
 sys.dont_write_bytecode = True
 import undo, slidein, bodies
@@ -17,6 +17,7 @@ NM = {
 SHEAR = {'acetal': 35, 'g10': 40}  # N/mm2 in the thread, as in finalise.py. Two times safety
 SRC = json.loads((H / 'data/source.json').read_text())
 REP = bodies.replaced()
+PART = {q: no for no, L in bodies.blocks().items() for q in L[1:]}  # brackets that are one part with another
 UNITS = [
     dict(e, parts=e['holes']) for f_ in ('units', 'feeds') for e in json.loads((H / f'Units/{f_}.json').read_text())
 ]
@@ -265,6 +266,10 @@ def one(m):
     assert listed == real == order[2], (m, listed, 'screws in the list,', real, 'in the machine,', order[2], 'taken apart')
     [add(do='CANNOT BE REACHED', part=j[0], onto=j[1]) for j in lost]
     parallel(m, out)
+    for r in out:
+        for q in dict.fromkeys(re.findall(r'\bJ\d+\b', f"{r['part']} {r['onto']}")):
+            if q in PART:
+                r['note'] = '; '.join(t for t in (r['note'], f'{q} is one part with {PART[q]}') if t)
     with open(H / f'Machines/{m}/brackets.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, list(out[0]), lineterminator='\n')
         w.writeheader()

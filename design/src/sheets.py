@@ -10,7 +10,7 @@ finished sheets back and compares them with the solids. It shares no code with t
 import collections as C, concurrent.futures as cf, csv, hashlib, json, math, os, pathlib, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
-import fits
+import bodies, fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 FC = os.environ.get('FREECAD_PYTHON', r'C:/Program Files/FreeCAD 26.3/bin/python.exe')
@@ -89,15 +89,18 @@ def parts():
         out.append(dict(file=file, key=key, step=step, mat=mat, qty=int(float(qty or 1)), use=use, text=text, **k))
 
     screws = C.defaultdict(C.Counter)
+    ONE = bodies.blocks()
+    part = {q: no for no, L in ONE.items() for q in L}  # brackets that are one part share a sheet
     for r in rd('Stages/fixings.csv'):
         for side in ('clear_part', 'thread_part'):
-            L = re.findall(r'\bJ\d+\b', r[side].split(' of ')[0])
+            L = list(dict.fromkeys(part.get(q, q) for q in re.findall(r'\bJ\d+\b', r[side].split(' of ')[0])))
             for w in L:
                 other = '' if len(L) == 1 else ' in this part or in ' + ' or '.join(q for q in L if q != w)
                 behind = ' with ' in r[side]  # a spacer plate, 'bed with J047', lets the screw pass
                 screws[w][
                     f"M{float(r['M']):g} {'thread' if side == 'thread_part' and not behind else 'through'}{other}"
                 ] += 1
+    AD = {r['no']: r for r in rd('Stages/adapters.csv')}
     for r in rd('Stages/adapters.csv'):
         if r['no'] and r['size']:
             g = 'S275JR' if r['material'] == 'steel' else 'EN AW-6082-T6'
@@ -113,7 +116,8 @@ def parts():
                 f'Stages/{name}.step',
                 g,
                 1,
-                f"{r['machine']}, {r['item']}, axis {r['axis']}. Carries: {r['role']} on {r['to']}",
+                f"{r['machine']}, {r['item']}, axis {r['axis']}. Carries: {r['role']} on {r['to']}"
+                + ''.join(f'. In the same part, {q}: {AD[q]["role"]} of {AD[q]["item"]}' for q in ONE.get(r['no'], [])[1:]),
                 t,
                 kind='bracket',
             )

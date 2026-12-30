@@ -206,6 +206,13 @@ TRIM = {
         [1045.0, 2291.5, 642.0, 1093.5, 2453.5, 650.0],
     ),
 }  # a box of a bracket that is in the way of a screw, and what it becomes
+MORE = {
+    # the plate beside the rail touched the bracket of the rail on 6 x 8 mm only: 453 MPa. The wall of that bracket goes up behind it now
+    ('H-Turning/Z4', 'Guided electric lift', 'rail'): (
+        [949.0, 2207.0, 475.0, 981.0, 2215.0, 521.93],
+        [941.0, 2207.0, 475.0, 955.0, 2215.0, 582.07],
+    ),
+}  # a box of a bracket, and the box it gets beside it
 
 
 def settle(AD, SH):
@@ -218,6 +225,12 @@ def settle(AD, SH):
                 if max(abs(p - q) for p, q in zip(b, old[0])) < 0.1:
                     b[:] = old[1]
             assert old[1] in boxes, ('TRIM no longer fits', r['axis'], r['item'], boxes)
+        if (r['axis'], r['item'], r['role']) in MORE and r['no'] in SH:
+            old, new = MORE[r['axis'], r['item'], r['role']]
+            boxes = SH[r['no']]['add']
+            if old in boxes and new not in boxes:
+                boxes.append(new)
+                r['boxes'] = len(boxes)
         if (r['axis'], r['item'], r['role'], r['to'], r['joint']) in SPARE:
             SH.pop(r['no'], None)
             continue

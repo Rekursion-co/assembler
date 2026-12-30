@@ -223,6 +223,20 @@ def reachable(m, holes):
     return out
 
 
+def blocks():
+    """Brackets that fixings.py joins to one part, because their shared face is too small for screws: {number of the part: all numbers in it}. The part has the number of the
+    bracket that holds on to the machine. The others keep their row in adapters.csv, without a size: they have no sheet, no solid and no blank of their own."""
+    f = H / 'Stages/one_piece.json'
+    to = {a: b for a, b, *_ in json.loads(f.read_text())} if f.exists() else {}
+    out = {}
+    for a in to:
+        b = a
+        while b in to:
+            b = to[b]
+        out.setdefault(b, [b]).append(a)
+    return out
+
+
 def planned():
     """{machine: holes of the brackets that take the screws of the drawn part in whose place they stand}. Each: bracket, 'head' or 'thread', the point on the face
     where the two parts meet, axis, direction into the bracket, M, length of thread in the bracket, metal under the head in the bracket."""

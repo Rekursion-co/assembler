@@ -76,7 +76,7 @@ def machine(m, plant=None):
         host = next(b for b in B if b[0] in name[plant[1]])
         B.append(('planted', host[1], np.array(plant[2], float), np.array(plant[3], float)))
         one('planted', host[0])
-    [one(a, b) for a, b in json.loads((H / 'Stages/one_piece.json').read_text())]
+    [one(a, b) for a, b, *_ in json.loads((H / 'Stages/one_piece.json').read_text())]
     known = {b[0] for b in B}
     grp = {b[0]: b[1] for b in B}
 
