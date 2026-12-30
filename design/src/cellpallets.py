@@ -696,7 +696,8 @@ def test(cell):
     L = [q for q in L if 2 <= len(tops(q)) <= 14]
     L.sort(key=lambda q: min(tops(q)) - max(tops(q)))
     many = 4
-    if cell == 'LongMill':  # a load of the bed takes ten times as long as a pallet, and every fault planted here is larger than these steps
+    if cell == 'LongMill':
+        # a load of the bed takes ten times as long as a pallet, and every fault planted here is larger than these steps
         look.step, look.travel, many = 12.0, 24.0, 3
         L.sort(key=lambda q: (len(tops(q)), min(tops(q)) - max(tops(q))))
     clean = []
@@ -766,7 +767,9 @@ def test(cell):
                 if (not head or ' stands in ' not in a)
                 and (word in a if word else not re.search('nothing in front|no clamp|before the bar', a))
             }
-            found += [next(iter([*(f'{a} ({b})' for a, b in hits.items()), *(w for w in [*beyond, *none] if word in w)]), '')]
+            found += [
+                next(iter([*(f'{a} ({b})' for a, b in hits.items()), *(w for w in [*beyond, *none] if word in w)]), '')
+            ]
         n = sum(map(bool, found))
         seen.append(n > 0)
         print(f"    {'yes' if n else 'NO '} {what}  ->  {n} of {len(on)}: {next(filter(None, found), '')[:170]}")
@@ -813,7 +816,10 @@ def test(cell):
 
         def pushed(kind, sides):
             """The first clamp of a blank with holes at its rim goes to the first of these holes."""
-            near = lambda r: next((v for side in sides if (v := look.m.near.get(r['what'], {}).get(side))), '')  # noqa: E731
+
+            def near(r):
+                return next((v for side in sides if (v := look.m.near.get(r['what'], {}).get(side))), '')
+
             holed = lambda r: r['held'] == kind and not r['half'] and near(r)  # noqa: E731
 
             def push(q):

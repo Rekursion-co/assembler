@@ -288,20 +288,35 @@ Probe,Housing front,"contact glue, on a strip of felt 1 mm"
 Air valves,Valve foot,two M4 into the block
 Air valves,Valve foot 2,two M4 into the block
 Rivets angle front,Housing front,closed in its holes
-Housing front,Housing angle front,6 blind rivets 3.2 x 6
-Housing angle front,floor,5 M5 into threads cut through the wall of the frame
+Housing front,Housing angle front,3 blind rivets 3.2 x 6
+Housing angle front,floor,3 M5 into threads cut through the wall of the frame
+Rivets angle front 2,Housing front,closed in its holes
+Housing front,Housing angle front 2,3 blind rivets 3.2 x 6
+Housing angle front 2,floor,2 M5 into threads cut through the wall of the frame
 Rivets angle right,Housing right,closed in its holes
-Housing right,Housing angle right,4 blind rivets 3.2 x 6
-Housing angle right,floor,3 M5 into threads cut through the wall of the frame
+Housing right,Housing angle right,2 blind rivets 3.2 x 6
+Housing angle right,floor,2 M5 into threads cut through the wall of the frame
+Rivets angle right 2,Housing right,closed in its holes
+Housing right,Housing angle right 2,2 blind rivets 3.2 x 6
+Housing angle right 2,floor,2 M5 into threads cut through the wall of the frame
 Rivets angle rear,Housing right,closed in its holes
-Housing right,Housing angle rear,4 blind rivets 3.2 x 6
-Housing angle rear,floor,3 M5 into threads cut through the wall of the frame
+Housing right,Housing angle rear,2 blind rivets 3.2 x 6
+Housing angle rear,floor,2 M5 into threads cut through the wall of the frame
+Rivets angle rear 2,Housing right,closed in its holes
+Housing right,Housing angle rear 2,2 blind rivets 3.2 x 6
+Housing angle rear 2,floor,2 M5 into threads cut through the wall of the frame
 Rivets angle roof,Housing roof,closed in its holes
-Housing roof,Housing angle roof,6 blind rivets 3.2 x 6
-Housing angle roof,floor,5 M5 into threads cut through the wall of the frame
+Housing roof,Housing angle roof,3 blind rivets 3.2 x 6
+Housing angle roof,floor,3 M5 into threads cut through the wall of the frame
 Rivets angle roof 2,Housing roof,closed in its holes
-Housing roof,Housing angle roof 2,6 blind rivets 3.2 x 6
-Housing angle roof 2,floor,5 M5 into threads cut through the wall of the frame
+Housing roof,Housing angle roof 2,3 blind rivets 3.2 x 6
+Housing angle roof 2,floor,2 M5 into threads cut through the wall of the frame
+Rivets angle roof 3,Housing roof,closed in its holes
+Housing roof,Housing angle roof 3,3 blind rivets 3.2 x 6
+Housing angle roof 3,floor,3 M5 into threads cut through the wall of the frame
+Rivets angle roof 4,Housing roof,closed in its holes
+Housing roof,Housing angle roof 4,3 blind rivets 3.2 x 6
+Housing angle roof 4,floor,2 M5 into threads cut through the wall of the frame
 Rivets angle back,Housing back left,closed in its holes
 Housing back left,Housing angle back,3 blind rivets 3.2 x 8
 Housing angle back,floor,2 M5 into threads cut through the wall of the frame
@@ -320,7 +335,7 @@ Housing strip long,floor,3 M5 into threads cut through the wall of the frame
 Rivets strip low,Housing left,closed in its holes
 Housing left,Housing strip low,2 blind rivets 3.2 x 6
 Housing strip low,floor,1 M5 into threads cut through the wall of the frame
-Housing low roof,floor,"3 M5 into threads cut through the wall of the frame, three more come through the angle of the right wall"
+Housing low roof,floor,"3 M5 into threads cut through the wall of the frame, four more come through the angles of the right wall"
 Rivets corner left,Housing left,closed in its holes
 Housing left,Housing corner left,4 blind rivets 3.2 x 6
 Front nut,Housing front,squeezed into its hole of 6 mm

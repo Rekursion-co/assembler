@@ -6,7 +6,7 @@ line runs,group Clamp,0 to 4,fingertip,2,more than 52,,no
 line runs,group Pallet,0 to 4,fingertip,2,more than 52,,no
 line runs,group Table,0 to 4,fingertip,2,more than 52,,no
 line runs,group Disc,0 to 4,fingertip,2,more than 52,,no
-line runs,group Lift,0 to 4,fingertip,2,16,5252 2954 2,no
+line runs,group Lift,0 to 4,fingertip,2,15,5237 2954 2,no
 line runs,group X,4 to 6,fingertip,10,more than 60,,no
 line runs,group Z,4 to 6,fingertip,10,more than 60,,no
 line runs,group Arm,4 to 6,fingertip,10,more than 60,,no

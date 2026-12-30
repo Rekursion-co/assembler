@@ -1299,14 +1299,17 @@ def housing_joints(c):
     bench. Screws M5 go from inside into threads that are cut through the wall of the leg or the beam."""
     g, into = 'base', 'M5 into threads cut through the wall of the frame'
     H = 'Housing '
+    # The hand folder of the workshop folds this steel up to 586 mm in one go. A longer angle is made in two pieces, with 2 mm between them
+    FOLD, CUT = 580, dict(front=5385, roof=5385, right=2600, rear=440)
+    RIGHT = 2250, 2550, 2650, 2850
     # name, its two legs, the wall that it is riveted to: axis, places, outer face, way in, thickness. Then its screws into the frame: axis, places, from and to
     for n, legs, wall, (ax, at, face, way, grip), (sx, pts, a, b) in (
         ('front', [box(4810, 5890, 2142.5, 2144.5, 763, 793), box(4810, 5890, 2142.5, 2172, 791, 793)], 'front',
          ('y', [(x, 773) for x in range(4830, 5871, 208)], 2141, 1, 3.5), ('z', [(x, 2160) for x in (4850, 5100, 5350, 5600, 5850)], 790, 794)),
         ('right', [box(5988, 5990, 2200, 2900, 760, 791), box(5960, 5990, 2200, 2900, 789, 791)], 'right',
-         ('x', [(y, 770) for y in (2220, 2440, 2660, 2880)], 5991.5, -1, 3.5), ('z', [(5972, y) for y in (2250, 2550, 2850)], 788, 793)),
+         ('x', [(y, 770) for y in (2220, 2440, 2660, 2880)], 5991.5, -1, 3.5), ('z', [(5972, y) for y in RIGHT], 788, 793)),
         ('rear', [box(5988, 5990, 2882, 2914, 40, 740), box(5960, 5990, 2912, 2914, 40, 740)], 'right',
-         ('x', [(2892, z) for z in (60, 280, 500, 720)], 5991.5, -1, 3.5), ('y', [(5972, z) for z in (100, 390, 680)], 2911, 2915)),
+         ('x', [(2892, z) for z in (60, 280, 500, 720)], 5991.5, -1, 3.5), ('y', [(5972, z) for z in (100, 390, 490, 680)], 2911, 2915)),
         ('roof', [box(4820, 5880, 2186, 2188, 858, 888.5), box(4820, 5880, 2186, 2216, 886.5, 888.5)], 'roof',
          ('z', [(x, 2206) for x in range(4840, 5861, 204)], 890, -1, 3.5), ('y', [(x, 870) for x in (4860, 5105, 5350, 5595, 5840)], 2185, 2189)),
         ('roof', [box(4820, 5880, 2912, 2914, 858, 888.5), box(4820, 5880, 2884, 2914, 886.5, 888.5)], 'roof',
@@ -1320,10 +1323,15 @@ def housing_joints(c):
         ('back', [box(5868, 5898, 2948, 2950, 280, 430), box(5896, 5898, 2926, 2950, 280, 430)], 'back right',
          ('y', [(5880, z) for z in (295, 415)], 2953, -1, 5), ('x', [(2936, z) for z in (320, 390)], 5895, 5899)),
     ):  # fmt: skip
-        q = c.add(f'{H}angle {n}', g, legs, 'sheet', ST, note='folded from 2 mm')
-        c.rivets(f'Rivets angle {n}', g, H + wall, q, ax, at, face, way, grip)
-        c.through(q, 'M5', sx, pts, a, b)
-        c.hold(q, 'floor', f'{len(pts)} {into}')
+        k = max(range(3), key=lambda i: legs[0][4 + i] - legs[0][1 + i])  # along the fold
+        lo, hi = legs[0][1 + k], legs[0][4 + k]
+        for u, v in [(lo, CUT[n] - 1), (CUT[n] + 1, hi)] if hi - lo > FOLD else [(lo, hi)]:
+            part = [tuple(u if i == 1 + k else v if i == 4 + k else w for i, w in enumerate(q)) for q in legs]
+            here = lambda P, a: [e for e in P if u < e['xyz'.replace(a, '').index('xyz'[k])] < v]  # noqa: B023, E731
+            q, own = c.add(f'{H}angle {n}', g, part, 'sheet', ST, note='folded from 2 mm'), here(pts, sx)
+            c.rivets(f'Rivets angle {n}', g, H + wall, q, ax, here(at, ax), face, way, grip)
+            c.through(q, 'M5', sx, own, a, b)
+            c.hold(q, 'floor', f'{len(own)} {into}')
     # the left wall ends flush with the beam and the leg of the frame. Two flat strips join them, above and below the cabinet
     for s, way, at, pts in (
         (box(4798, 4800, 2200, 2900, 781, 825), 'long', [(y, 786) for y in (2220, 2390, 2560, 2730, 2880)], [(y, 810) for y in (2230, 2550, 2870)]),
@@ -1334,9 +1342,9 @@ def housing_joints(c):
         c.through(q, 'M5', 'x', pts, 4797, 4801)
         c.hold(q, 'floor', f'{len(pts)} {into}')
     # the low roof lies between the angle of the right wall and the beam
-    c.names['Housing low roof']['cut'] += [rod('z', 5972, y, 3, 790, 793) for y in (2250, 2550, 2850)]
+    c.names['Housing low roof']['cut'] += [rod('z', 5972, y, 3, 790, 793) for y in RIGHT]
     c.through('Housing low roof', 'M5', 'z', [(5916, y) for y in (2250, 2550, 2850)], 790, 793)
-    c.hold('Housing low roof', 'floor', f'3 {into}, three more come through the angle of the right wall')
+    c.hold('Housing low roof', 'floor', f'3 {into}, four more come through the angles of the right wall')
     # both corners of the front wall. Its nuts stand out of it on the side of the calibrator, where 25 mm are free above its foot
     for n, x, legs, face, way in (
         ('left', 4814, [box(4798, 4800, 2142.5, 2172, 200, 750), box(4798, 4828, 2142.5, 2144.5, 200, 750)], 4796.5, 1),

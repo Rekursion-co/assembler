@@ -57,7 +57,8 @@ HOLDS = {  # what has to stand in the words of a fixing without a screw
 }
 
 
-ON_IT = re.compile(r'stands on it|lies on it|feet|magnets')  # nothing else keeps these on the shelf or the floor, all others need a row
+# nothing else keeps these on the shelf or the floor, all others need a row
+ON_IT = re.compile(r'stands on it|lies on it|feet|magnets')
 WASHERS = 3.0  # mm at most between a part and the bar of the frame that holds it
 RIM = 40.0  # the bar at each end of a shelf panel
 THICK = 22.0  # of a shelf panel
@@ -357,18 +358,27 @@ class Fixings:
                 if -0.1 <= gap <= WASHERS
             ]
             if len(near) != 1:
-                s.fail(p.name, h['by'], f'behind the hole at {place} there are {len(near)} bars of the frame', 'Move it')
+                s.fail(
+                    p.name, h['by'], f'behind the hole at {place} there are {len(near)} bars of the frame', 'Move it'
+                )
                 continue
             name, gap, wall, inside, head = near[0]
             if wall < M - 0.01:
-                s.fail(p.name, h['by'], f"{r['screw']} at {place} needs {M} mm of thread, the wall has {N(wall)}", 'Take a smaller screw')
+                s.fail(
+                    p.name,
+                    h['by'],
+                    f"{r['screw']} at {place} needs {M} mm of thread, the wall has {N(wall)}",
+                    'Take a smaller screw',
+                )
                 continue
             G.setdefault((name, wall, inside), []).append((place, q, q.b - q.a + max(gap, 0), head))
         for (name, wall, inside), Q in G.items():
             clamp = max(c for _, _, c, _ in Q)
             long = next(v for v in LENGTHS[M] if v >= clamp + min(wall, 1.5 * M))
             if inside > 0 and long - clamp - wall > inside - 1:
-                s.fail(p.name, h['by'], f"{r['screw']} x {long} meets the far wall of the {name}", 'Take a shorter screw')
+                s.fail(
+                    p.name, h['by'], f"{r['screw']} x {long} meets the far wall of the {name}", 'Take a shorter screw'
+                )
             s.marked.append(dict(long=N(long), rear=False, part=p.name, holes_in=name, marked_from=p.name, count=len(Q), screw=r['screw'], hole='thread', drill=cp.DRILL[M], thread='through', deep='through', free=N(inside) if inside > 0 else r['free'], behind='the empty tube' if inside > 0 else r['behind'], nm=cp.torque(M, 'S275'), measure=r['measure'], after=p.name, places='; '.join(t for t, *_ in Q), pts=[q for _, q, *_ in Q], heads=[h for *_, h in Q], below=False, M=M))  # fmt: skip
 
     def short(s, p, by, n, what, need):

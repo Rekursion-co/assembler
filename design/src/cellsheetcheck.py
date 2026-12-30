@@ -1508,7 +1508,9 @@ def on_the_frame(r, a, B, say, world, there):
         return say(f"there is no {r['holes_in']}")
     lo, hi, wall = B[r['holes_in']]
     if r['hole'] != 'thread' or r['drill_mm'] != f'{CORE[m]:g}' or r['hole_deep_mm'] != 'through' or not r['behind']:
-        say(f"a thread {r['screw']} right through the wall needs a drill of {CORE[m]:g} and a word on what is behind it")
+        say(
+            f"a thread {r['screw']} right through the wall needs a drill of {CORE[m]:g} and a word on what is behind it"
+        )
     if wall < m - 0.01:
         say(f"the wall of {wall:g} mm is too thin for {r['screw']}")
     for c in at:
@@ -1666,7 +1668,13 @@ def fixings(t, F, S, world):
                     bad.append(f"{a.name} on {b.name}: {n} holes for rivets go through both, {want} are needed, or the rivets are missing")  # fmt: skip
                 continue
             m = int(R[0]['screw'][1:])
-            n = len(bored(a, CORE[m] if kind == 'from below' else FREE[m], {'': None, 'frame': None, 'rear bar': 1}.get(kind, 2)))
+            n = len(
+                bored(
+                    a,
+                    CORE[m] if kind == 'from below' else FREE[m],
+                    {'': None, 'frame': None, 'rear bar': 1}.get(kind, 2),
+                )
+            )
             if n != want:
                 bad.append(f"{a.name}: {n} holes for {R[0]['screw']} are drawn, {want} are needed")
             n = sum(int(r['how_many']) for r in M if r['marked_from'] == a.name and r['holes_in'] not in t.by)
@@ -2405,7 +2413,9 @@ def list_faults(t, F):
     if here('marked.csv', frame):
         yield 'a hole in the frame that nobody lists', 'fixings', drop('marked.csv', frame)
         yield 'a hole in the frame beside the hole of the part', 'fixings', put('marked.csv', frame, face=lambda r: re.sub(rf'x ({NUM})', lambda m: f'x {float(m[1]) + 3:g}', r['face'], count=1))  # fmt: skip
-        yield 'the wrong drill for a hole in the frame', 'fixings', put('marked.csv', frame, drill_mm=more('drill_mm', 1))
+        yield 'the wrong drill for a hole in the frame', 'fixings', put(
+            'marked.csv', frame, drill_mm=more('drill_mm', 1)
+        )
         yield 'a screw into the frame that is too short', 'fixings', put('marked.csv', frame, long_mm='4')
         yield 'a hole in a bar of the frame that stands elsewhere', 'fixings', put('marked.csv', frame, holes_in='edge standard 30 of the frame')  # fmt: skip
     for kind, other in (('thread', 'rivet nut'), ('rivet nut', 'thread')):

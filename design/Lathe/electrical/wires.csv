@@ -330,11 +330,12 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 329,XA,74,A13,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 330,cell frame,M6,PE,3,WPE cell frame,green-yellow,6,1.3,0,0.0,,no,earth
 331,cell frame 2,M6,PE,4,WPE cell frame 2,green-yellow,6,3.1,0,0.0,,no,earth
-332,Housing back,lug,PE,5,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
-333,Housing front,lug,PE,6,WPE Housing front,green-yellow,6,2.0,0,0.0,,no,earth
-334,Housing left,lug,PE,7,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
-335,Housing right,lug,PE,8,WPE Housing right,green-yellow,6,2.4,0,0.0,,no,earth
-336,Housing roof,lug,PE,9,WPE Housing roof,green-yellow,6,1.8,0,0.0,,no,earth
-337,PE,main,PEC,main 3,WPE cell,green-yellow,10,5.0,0,0.0,,no,earth of the cell
-338,PC4,LAN 3,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive
-339,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+332,Cabinet foot,lug,PE,5,WPE Cabinet foot,green-yellow,6,0.9,0,0.0,,no,earth
+333,Housing back,lug,PE,6,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
+334,Housing front,lug,PE,7,WPE Housing front,green-yellow,6,2.0,0,0.0,,no,earth
+335,Housing left,lug,PE,8,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
+336,Housing right,lug,PE,9,WPE Housing right,green-yellow,6,2.4,0,0.0,,no,earth
+337,Housing roof,lug,PE,10,WPE Housing roof,green-yellow,6,1.8,0,0.0,,no,earth
+338,PE,main,PEC,main 3,WPE cell,green-yellow,10,5.0,0,0.0,,no,earth of the cell
+339,PC4,LAN 3,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive
+340,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive

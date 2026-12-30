@@ -352,39 +352,49 @@ no,name,group,make,material,size,kg,usd,note
 351,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.08,0,"only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall"
 352,Valve foot,base,mill,EN AW-6082,40x24x46,0.1192,,
 353,Valve foot 2,base,mill,EN AW-6082,40x24x46,0.1192,,
-354,Housing angle front,base,sheet,S275,1080x29.5x30,1.0089,,folded from 2 mm
-355,Rivets angle front,base,buy,blind rivet 3.2x6,1046.4x7.5x6.4,0.0048,0.18,6 pieces
-356,Housing angle right,base,sheet,S275,30x700x31,0.6704,,folded from 2 mm
-357,Rivets angle right,base,buy,blind rivet 3.2x6,7.5x666.4x6.4,0.0032,0.12,4 pieces
-358,Housing angle rear,base,sheet,S275,30x32x700,0.6814,,folded from 2 mm
-359,Rivets angle rear,base,buy,blind rivet 3.2x6,7.5x6.4x666.4,0.0032,0.12,4 pieces
-360,Housing angle roof,base,sheet,S275,1060x30x30.5,1.0068,,folded from 2 mm
-361,Rivets angle roof,base,buy,blind rivet 3.2x6,1026.4x6.4x7.5,0.0048,0.18,6 pieces
-362,Housing angle roof 2,base,sheet,S275,1060x30x30.5,1.0068,,folded from 2 mm
-363,Rivets angle roof 2,base,buy,blind rivet 3.2x6,1026.4x6.4x7.5,0.0048,0.18,6 pieces
-364,Housing angle back,base,sheet,S275,230x24x30,0.195,,folded from 2 mm
-365,Rivets angle back,base,buy,blind rivet 3.2x8,206.4x9x6.4,0.0027,0.09,3 pieces
-366,Housing angle back 2,base,sheet,S275,54x24x30,0.0458,,folded from 2 mm
-367,Rivets angle back 2,base,buy,blind rivet 3.2x8,44.4x9x6.4,0.0018,0.06,2 pieces
-368,Housing angle back 3,base,sheet,S275,464x24x30,0.3934,,folded from 2 mm
-369,Rivets angle back 3,base,buy,blind rivet 3.2x8,438.4x9x6.4,0.0036,0.12,4 pieces
-370,Housing angle back 4,base,sheet,S275,30x24x150,0.1272,,folded from 2 mm
-371,Rivets angle back 4,base,buy,blind rivet 3.2x8,6.4x9x126.4,0.0018,0.06,2 pieces
-372,Housing strip long,base,sheet,S275,2x700x44,0.4836,,"flat, 2 mm"
-373,Rivets strip long,base,buy,blind rivet 3.2x6,7.5x666.4x6.4,0.004,0.15,5 pieces
-374,Housing strip low,base,sheet,S275,2x49x62,0.0477,,"flat, 2 mm"
-375,Rivets strip low,base,buy,blind rivet 3.2x6,7.5x6.4x48.4,0.0016,0.06,2 pieces
-376,Housing corner left,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
-377,Rivets corner left,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
-378,Front nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-379,Front nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-380,Front nut 3,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-381,Housing corner right,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
-382,Rivets corner right,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
-383,Front nut 4,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-384,Front nut 5,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-385,Front nut 6,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-386,Housing splice left,base,bar,EN AW-6082,40x5x300,0.162,,flat bar 5 mm
-387,Housing splice left 2,base,bar,EN AW-6082,40x5x210,0.1134,,flat bar 5 mm
-388,Housing splice right,base,bar,EN AW-6082,56x5x300,0.2268,,flat bar 5 mm
-389,Housing splice right 2,base,bar,EN AW-6082,56x5x210,0.1588,,flat bar 5 mm
+354,Housing angle front,base,sheet,S275,574x29.5x30,0.5362,,folded from 2 mm
+355,Rivets angle front,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
+356,Housing angle front 2,base,sheet,S275,504x29.5x30,0.4708,,folded from 2 mm
+357,Rivets angle front 2,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
+358,Housing angle right,base,sheet,S275,30x399x31,0.3821,,folded from 2 mm
+359,Rivets angle right,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
+360,Housing angle right 2,base,sheet,S275,30x299x31,0.2864,,folded from 2 mm
+361,Rivets angle right 2,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
+362,Housing angle rear,base,sheet,S275,30x32x399,0.3884,,folded from 2 mm
+363,Rivets angle rear,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
+364,Housing angle rear 2,base,sheet,S275,30x32x299,0.291,,folded from 2 mm
+365,Rivets angle rear 2,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
+366,Housing angle roof,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
+367,Rivets angle roof,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+368,Housing angle roof 2,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
+369,Rivets angle roof 2,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+370,Housing angle roof 3,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
+371,Rivets angle roof 3,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+372,Housing angle roof 4,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
+373,Rivets angle roof 4,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+374,Housing angle back,base,sheet,S275,230x24x30,0.195,,folded from 2 mm
+375,Rivets angle back,base,buy,blind rivet 3.2x8,206.4x9x6.4,0.0027,0.09,3 pieces
+376,Housing angle back 2,base,sheet,S275,54x24x30,0.0458,,folded from 2 mm
+377,Rivets angle back 2,base,buy,blind rivet 3.2x8,44.4x9x6.4,0.0018,0.06,2 pieces
+378,Housing angle back 3,base,sheet,S275,464x24x30,0.3934,,folded from 2 mm
+379,Rivets angle back 3,base,buy,blind rivet 3.2x8,438.4x9x6.4,0.0036,0.12,4 pieces
+380,Housing angle back 4,base,sheet,S275,30x24x150,0.1272,,folded from 2 mm
+381,Rivets angle back 4,base,buy,blind rivet 3.2x8,6.4x9x126.4,0.0018,0.06,2 pieces
+382,Housing strip long,base,sheet,S275,2x700x44,0.4836,,"flat, 2 mm"
+383,Rivets strip long,base,buy,blind rivet 3.2x6,7.5x666.4x6.4,0.004,0.15,5 pieces
+384,Housing strip low,base,sheet,S275,2x49x62,0.0477,,"flat, 2 mm"
+385,Rivets strip low,base,buy,blind rivet 3.2x6,7.5x6.4x48.4,0.0016,0.06,2 pieces
+386,Housing corner left,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
+387,Rivets corner left,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
+388,Front nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+389,Front nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+390,Front nut 3,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+391,Housing corner right,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
+392,Rivets corner right,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
+393,Front nut 4,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+394,Front nut 5,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+395,Front nut 6,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+396,Housing splice left,base,bar,EN AW-6082,40x5x300,0.162,,flat bar 5 mm
+397,Housing splice left 2,base,bar,EN AW-6082,40x5x210,0.1134,,flat bar 5 mm
+398,Housing splice right,base,bar,EN AW-6082,56x5x300,0.2268,,flat bar 5 mm
+399,Housing splice right 2,base,bar,EN AW-6082,56x5x210,0.1588,,flat bar 5 mm

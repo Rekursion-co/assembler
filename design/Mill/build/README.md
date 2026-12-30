@@ -9,13 +9,13 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | | File | What it is for |
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 44 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 170 made parts, 457 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 150 sheets for 175 parts, equal parts share one (152 pages). 5 of them are bought screws with ends of our own: send the page with the order |
-| 4 | [holes.csv](holes.csv) | The 1,241 holes and bores to make, and 351 that the bought parts must have |
-| 4 | [marked.csv](marked.csv) | 23 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 175 made parts, 457 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 155 sheets for 180 parts, equal parts share one (157 pages). 5 of them are bought screws with ends of our own: send the page with the order |
+| 4 | [holes.csv](holes.csv) | The 1,244 holes and bores to make, and 351 that the bought parts must have |
+| 4 | [marked.csv](marked.csv) | 28 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 14 seams with size, length, filler, order, and what is milled afterwards |
 | 5 | [inspection.csv](inspection.csv) | 117 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 438 steps to put 389 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 448 steps to put 399 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 

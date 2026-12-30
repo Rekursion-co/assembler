@@ -337,9 +337,11 @@ def loose(c):
             gap = np.linalg.norm(np.maximum(0, np.maximum(a[:, None] - e, d - b[:, None])), axis=2).min()
             if gap > REACH:
                 far.append(f"{r['part']} is {gap:.0f} mm away from {r['by']}, which should hold it")
-    return [f'nothing holds {b.name}' for b in c.parts if b.name not in seen] + [
-        f'{n} is no part' for n in sorted(seen - {'shelf', 'floor'}) if n not in c.by
-    ] + far
+    return (
+        [f'nothing holds {b.name}' for b in c.parts if b.name not in seen]
+        + [f'{n} is no part' for n in sorted(seen - {'shelf', 'floor'}) if n not in c.by]
+        + far
+    )
 
 
 def piece(name, r, p):
@@ -644,7 +646,9 @@ def test(name):
     looks = standing, screws, loose, frame
     before = [set(f(Cell(name))) for f in looks]
     good = 0
-    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2, far=2) | (dict(inside=3) if name != 'LongMill' else {})
+    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2, far=2)
+    if name != 'LongMill':  # it stands beside the line
+        faults['inside'] = 3
     for (what, k), change in zip(faults.items(), (nudge, short, long, aside, cross, free, far, inside), strict=False):
         ok = bool(set(looks[k](Cell(name, change))) - before[k])
         good += ok

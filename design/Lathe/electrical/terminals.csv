@@ -28,11 +28,12 @@ PE,6,cabinet,earth bar in the cabinet of the cell,333,earth
 PE,7,cabinet,earth bar in the cabinet of the cell,334,earth
 PE,8,cabinet,earth bar in the cabinet of the cell,335,earth
 PE,9,cabinet,earth bar in the cabinet of the cell,336,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,337,earth of the cell
+PE,10,cabinet,earth bar in the cabinet of the cell,337,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,338,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
-PEC,main 3,cells cabinet,earth bar in the cells cabinet,337,earth of the cell
+PEC,main 3,cells cabinet,earth bar in the cells cabinet,338,earth of the cell
 X0,1,cabinet,zero of 24 V,32 36,zero of G1
 X0,2,cabinet,zero of 24 V,39 97,zero of 24 V
 X0,3,cabinet,zero of 24 V,136 165,zero for modules

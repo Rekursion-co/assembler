@@ -51,7 +51,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 **It does not replace the people.** They still clamp and turn 3,971 sides of 1,660 blanks, about 161 hours for one line, and change cutters, about 14 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
-**What it brings is independence, and only a little money.** The cell costs about US$13,900 with its wires. The used mill that it saves in the first line is worth about US$10,400, and it saves no pay ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
+**What it brings is independence, and only a little money.** The cell costs about US$14,000 with its wires. The used mill that it saves in the first line is worth about US$10,400, and it saves no pay ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
 ## Pallets, bars and clamps
 
@@ -114,7 +114,7 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 
 ## Before anybody builds it
 
-- **It can hurt people.** Hatch lock and stop circuit are [designed](electrical/README.md) and played with every single fault. Nobody who may judge them has signed ([F113](../../planning/findings.csv)). The strength of the housing against a broken cutter is only calculated. It hangs on the frame of the line with 36 screws M5, on angles behind its walls.
+- **It can hurt people.** Hatch lock and stop circuit are [designed](electrical/README.md) and played with every single fault. Nobody who may judge them has signed ([F113](../../planning/findings.csv)). The strength of the housing against a broken cutter is only calculated. It hangs on the frame of the line with 38 screws M5, on angles behind its walls.
 - **It can burn.** Fine aluminium dust with sparks or rust from steel burns very hot (F112).
 - Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Some prices are guesses (F116).
 - **One pump for two cells.** If the pump of the motor cell fails, both stand still (F180). Trial P33 measures how much air the oil mist really takes.
