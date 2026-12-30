@@ -16,7 +16,7 @@ import first_ring
 import first_wire
 import lightframe
 from first_make import trace
-from first_places import CELLS, H, Places, f, owner, table
+from first_places import CELLS, H, Places, f, owner, say, table
 
 HOW = ('catalogue', 'standard', 'list', 'drawing', 'made here', 'by need', 'board', 'kit', 'with another line', 'ask')
 DROP = 5.0  # %, voltage at the end of a 24 V feed
@@ -451,6 +451,27 @@ def stood_in(P, X, B):
     return bad
 
 
+def own_metal(P, X, B):
+    """Every linear unit and ground screw has its bar on the saw list, as long as its name says, and the order has the metal of the whole list."""
+    bad, own, cut = [], X['Making/own_units.csv'], X['Making/units_cut.csv']
+    units = C.Counter(f(r['long_mm']) for r in own if r['kind'] == 'linear unit')
+    for part, more in (('Base', 70), ('Way left', -16), ('Way right', -16), ('Screw', 24)):  # mm longer than the name of the unit
+        got = C.Counter()
+        for r in cut:
+            for n in re.findall(rf'(\d+) x LI\d+ {part}\b(?! \d)', r['for']):
+                got[f(r['length_mm']) - more] += int(n)
+        if got != units:
+            bad.append(f"units_cut.csv: {part} for {dict(got)}, own_units.csv has {dict(units)}")
+    for r in own:
+        if r['kind'] != 'linear unit' and not any(q['length_mm'] == say(f(r['long_mm']) + 2) and r['axis'] in q['for'] for q in cut):  # fmt: skip
+            bad.append(f"units_cut.csv: no bar for the ground screw {r['axis']}")
+    a = sum(f(r['kg']) for r in cut) * 1.03
+    b = sum(f(r['quantity']) for r in X['order.csv'] if r['group'] == 'own units' and r['file'] == './Making/units_cut.csv')  # fmt: skip
+    if abs(a - b) > 0.01 * a:
+        bad.append(f'order.csv: {b:.1f} kg of metal for our own units, units_cut.csv needs {a:.1f}')
+    return bad
+
+
 def frame_pieces(X, parts):
     """The frame of the first line: as many pieces of each kind as frame_parts.csv keeps, steel on the order for exactly these, in one grade."""
     bad, n = [], C.Counter()
@@ -635,6 +656,7 @@ def trialled(P, X, B):
 RULES = (
     money,
     stood_in,
+    own_metal,
     buyable,
     numbers,
     complete,
@@ -810,6 +832,9 @@ def plant(P, X, B, build):
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
+        ('a base of our own unit is cut for another length', lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'})),
+        ('no bar for a ground screw', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'S03 '})),
+        ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
         ('nothing stands in for the late load cell', lambda Y: drop(Y, 'order.csv', item='FX293X-040B-0025-L')),
         ('small motors are wound before their load cell is here', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start']), task='^Small motors$')),  # fmt: skip
         ('the late load cell comes from any shop', lambda Y: put(Y, 'order.csv', dict(maker='ask'), item='FX293X-040B-0010-L')),

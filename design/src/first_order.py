@@ -14,6 +14,7 @@ import re
 
 import buying
 import first_cabinet
+import first_make
 import first_own
 import first_wire
 import joinparts
@@ -569,15 +570,35 @@ def linear(B):
     units = [r for r in R if r['kind'] == 'unit']
     n = len(units)
     who = lambda Q: names(C.Counter(owner(r['axis'].split('/')[0]) for r in Q))
-    got = 0.0
     if n:
         part = C.Counter(r['material'] for r in table('Linear/data/parts.csv'))
         for item in ('bearing MR106', 'bearing 688', 'retaining ring 8'):
             q = small[item]
-            got += n * part[item] * f(q['usd'])
             B.add('lathe', n * part[item], f(q['usd']), CELL, who=who(units), group='own units', item=item, how='shop', specification=q['source'], part_number=item.split(' ', 1)[1] if 'bearing' in item else 'DIN 471 8 mm', price_is=q['how'], note=f'{part[item]} in each of {n} units')  # fmt: skip
-    mat = sum(f(r['material_usd']) for r in R) - got
-    B.add('lathe', 1, mat, CELL, who=who(R), group='own units', item=f'steel, aluminium, plastic and screws for {n} linear units and {len(R) - n} ground screws', unit='lot', how='list', file='./Making/own_units.csv Linear/data/parts.csv Linear/inputs/material.csv', specification='bright bar, key steel, plate and cast plastic. Sizes of a unit in the parts list, lengths in ./Making/own_units.csv', price_is='similar')  # fmt: skip
+    unit_metal(B, R, units, who)
+
+
+def unit_metal(B, R, units, who):
+    """The metal for our own units and screws, one line for each bar, with the plastic of the nuts and the small screws."""
+    usd = {r['what']: f(r['usd_kg']) for r in table('Linear/inputs/material.csv')}
+    own, kg = first_make.own_units(B), C.Counter()
+    for r in first_make.units_cut(own):
+        section = f"{r['thickness_or_diameter_mm']}" + (f" x {r['width_mm']}" if r['width_mm'] and r['form'] == 'flat' else ' mm')
+        kg[r['material'], r['form'], section] += f(r['kg'])
+    text = lambda m: 'shaft' if 'Cf53' in m else 'aluminium' if m.startswith('EN AW') else 'steel'  # noqa: E731
+    for (m, form, section), k in kg.items():
+        B.add('lathe', round(k * 1.03, 2), usd[text(m)], CELL, who=who(R), group='own units', item=f'{m}, {form} {section}, for our own units', unit='kg', how='list', maker='metal merchant', file='./Making/units_cut.csv', specification='lengths and pieces in the list, 3 % more for the saw', price_is='similar', note='price for a kilogram in Linear/inputs/material.csv')  # fmt: skip
+    grams = (len(units) * 5000 + (len(R) - len(units)) * 4000) * 1.6e-3  # cm3 of a nut as Linear/src/choose.py counts them
+    B.add('lathe', round(grams / 1000, 2), usd['plastic'], CELL, who=who(R), group='own units', item='epoxy with PTFE and graphite for the nuts', unit='kg', how='ask', specification='two-part casting epoxy, filled with PTFE and graphite powder. Trials P23 and P32 decide the mix', price_is='guess', note='no price seen, assumption')  # fmt: skip
+    size = {(r['long_mm'], r['lead_mm']): int(r['way_screws']) for r in table('Linear/build/lengths.csv')}
+    way = sum(size[r['long_mm'], r['size'].split(' x ')[1]] for r in units)
+    count = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv'))
+    drawn = next(int(r['way_screws']) for r in table('Linear/build/lengths.csv') if r['long_mm'] == '300')
+    count['M3', '12'] -= drawn
+    for (M, long), k in count.items():
+        q = k * len(units) + (way if (M, long) == ('M3', '12') else 0)
+        if q:
+            B.add('lathe', math.ceil(q * 1.05), 0.03, CELL, who=who(units), group='own units', item=f'screw ISO 4762 {M}x{long}, for our own units', how='standard', maker='any to this standard', part_number=f'ISO 4762 {M}x{long}, 8.8', specification='zinc plated or black', price_is='guess', note='5 % more. Linear/data/screws.csv')  # fmt: skip
 
 
 def savings(k):
@@ -618,7 +639,7 @@ def rail_boards(B):
         if w:
             B.add('R1', len(w), val(S, f'board.{v}.assembled_USD'), READY, who=names(C.Counter(owner(x) for x in w)), group='own boards', item=f'rail board R1-{v}', what=t, how='board', maker='any board maker, files here', part_number=f'R1-{v}', specification='bare board, parts and assembly in one order', file='../electronics/R1/parts.csv ../electronics/R1/made', source=S['board.bare_USD']['source'], seen='page', price_is='similar')  # fmt: skip
     B.add('R1', len(here) / len(rails), val(S, 'r1.cable_USD'), READY, who=f'{len(here)} of {len(rails)} rail boards', group='own boards', item='crimped terminals and plugs for the boards R1', unit='sets', what=S['r1.cable_USD']['what'] + ' in a full set', how='list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
-    B.add('R1', 1, val(S, 'r1.other_USD'), READY, who='all rail boards', group='own boards', item='relay for the oven fan, spacers and screws of the boards R1', unit='set', how='list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
+    B.add('R1', 1, val(S, 'r1.other_USD'), READY, who='all rail boards', group='own boards', item='relay for the oven fan, spacers and screws of the boards R1', unit='set', how='list', maker='see list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
 
 
 def step_drives(B):

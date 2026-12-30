@@ -5,6 +5,7 @@ The lists of the study describe 56 machines. Nobody may make a part for a machin
 
 import collections as C
 import functools
+import math
 import re
 
 import lightdraw
@@ -235,6 +236,45 @@ def own_units(B):
     return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/build/drawings.pdf Linear/build/lengths.pdf' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
 
 
+NUT = 40, 40, 30  # mm of aluminium round the nut of a ground screw that runs in a bracket: Linear/src/choose.py pays for this block
+
+
+def units_cut(own):
+    """Every piece of metal for the linear units and ground screws: Linear/build shows the unit of 300 mm, its table of lengths all others.
+
+    own: rows of own_units. The plastic of the nuts and the small screws are lines of their own on the order."""
+    size = {(r['long_mm'], r['lead_mm']): r for r in table('Linear/build/lengths.csv')}
+    drawn = next(r for r in size.values() if r['long_mm'] == '300')
+    long = {'Base': 'base_mm', 'Way left': 'way_mm', 'Way right': 'way_mm', 'Screw': 'screw_mm'}
+    G = C.OrderedDict()
+
+    def add(material, form, t, w, ln, n, cut, dens, who):
+        g = G.setdefault((material, form, f(t), f(w), round(f(ln), 1), cut), dict(pieces=0, dens=dens, who=C.Counter()))
+        g['pieces'] += n
+        g['who'][who] += n
+
+    kg = lambda form, t, w, ln, d: (math.pi / 4 * t * t if form == 'round' else t * w) * ln * d * 1e-6
+    for r in own:
+        if r['kind'] == 'linear unit':
+            s = size[r['long_mm'], r['size'].split(' x ')[1]]
+            for p in table('Linear/build/cut_list.csv'):
+                if p['material'].startswith('plastic'):
+                    continue
+                name = p['parts'].split(' + ')[0]
+                more = f(s[long[name]]) - f(drawn[long[name]]) if name in long else 0
+                d = 2.7 if p['material'].startswith('EN AW') else 7.85
+                cut = re.sub(r'(finished size [\d.]+ x [\d.]+ x )[\d.]+', lambda m: m[1] + f"{f(s[long[name]]):g}" if name in long else m[0], p['cut'])  # fmt: skip
+                add(p['material'], p['form'], p['thickness_or_diameter_mm'], p['width_mm'], f(p['length_mm']) + more, int(p['pieces']), cut, d, f"{p['no']} {name}")  # fmt: skip
+        else:
+            d = r['size'].split(' x ')[0]
+            add('Cf53 induction hardened, ground h6', 'round', d, 0, f(r['long_mm']) + 2, 1, 'cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned', 7.85, f"{r['screw'] or 'screw'} {r['axis']}")  # fmt: skip
+            add('EN AW-6082-T6', 'flat', NUT[2], NUT[0], NUT[1], 1, 'sawn to size, 0/+0.5: block round the nut', 2.7, f"nut of {r['axis']}")  # fmt: skip
+    out = []
+    for (m, form, t, w, ln, cut), g in sorted(G.items()):
+        out.append(dict(no=f'UC{len(out) + 1:03d}', material=m, form=form, thickness_or_diameter_mm=say(t), width_mm=say(w) if w else '', length_mm=say(ln), pieces=g['pieces'], kg=round(g['pieces'] * kg(form, t, w, ln, g['dens']), 3), cut=cut, **{'for': '; '.join(f'{n} x {k}' for k, n in g['who'].items())}))  # fmt: skip
+    return out
+
+
 MORE = dict(B=' with brake', P=' with pump head', F=' with fan wheel', G=' with worm gear')
 MOTOR = dict(  # motor of Motors/inputs -> what it is
     M42='step motor 42 mm',
@@ -319,4 +359,4 @@ def design(P, B, F):
     cut, gone = cut_list(P, away)
     bars = frame_cuts(away)
     made = parts(P, cut, bars, away)
-    return dict(cut=cut, bars=bars, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made, {r['no']: r for r in cut}))  # fmt: skip
+    return dict(cut=cut, bars=bars, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), units_cut=units_cut(own_units(B)), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made, {r['no']: r for r in cut}))  # fmt: skip

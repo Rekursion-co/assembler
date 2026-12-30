@@ -285,8 +285,14 @@ def lines(p, F):
     return R
 
 
+def hard_bar(p):
+    """mm of the hardened bar that a part is ground from, as its note says. 0 for all others."""
+    m = re.match(r'hardened bar (\d+) h6', p.note) if p.make == 'grind' else None
+    return int(m[1]) if m else 0
+
+
 def grade(p):
-    return p.grade or GRADE.get(p.material, p.material)
+    return p.grade or ('Cf53 induction hardened, ground h6' if hard_bar(p) else GRADE.get(p.material, p.material))
 
 
 def limited(cell, p, R):
@@ -531,6 +537,10 @@ def cut_list(cell, G, page, kg):
                 work += f', and a plate {N(shut)} x {N(b)} x {N(a)} welded on one end'
                 buy = (2 * wall * (a + b - 2 * wall) * ln + shut * a * b) * dens
             first = later = 'metal dealer cuts it to length, then ' + mk.mill((b, a, ln))
+        elif bar := hard_bar(p):
+            t, ln = bar, float(p.size[k]) + 2
+            form, work, buy = 'round', 'cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned', math.pi / 4 * t * t * ln * dens  # fmt: skip
+            first = later = 'lathe cell. For trial P21, before the cell exists, a shop that grinds threads'
         elif round_ and cl.up(2 * big, cl.ROUND):
             fine = any(h.fit == 'h6' and abs(h.d - 2 * big) < 0.12 for h in p.pins)  # a fit needs metal to turn off
             t, ln = cl.up(2 * big + (0.5 if fine else 0), cl.ROUND) or cl.up(2 * big, cl.ROUND), float(p.size[k]) + 2
