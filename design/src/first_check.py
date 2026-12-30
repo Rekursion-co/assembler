@@ -437,6 +437,8 @@ def stood_in(P, X, B):
     for q in table('inputs/first_late.csv'):
         n = {k: sum(f(r['quantity']) for r in X['order.csv'] if (r['group'], r['item']) == (q['group'], q[k])) for k in ('item', 'stand_in')}  # fmt: skip
         bad += [f"order.csv: {n[k]:g} x {q[k]}, inputs/first_late.csv says {q['pieces']}" for k in n if n[k] != f(q['pieces'])]  # fmt: skip
+        if {r['maker'] for r in X['order.csv'] if (r['group'], r['item']) == (q['group'], q['item'])} != {q['maker']}:
+            bad.append(f"order.csv: the {q['item']} does not come from its maker, so nobody counts the weeks that it takes")
         if set(q['kinds'].split()) != wires - rough:
             bad.append(f"first_late.csv: {q['kinds']} wait for the {q['item']}, Control/pull.py says {' '.join(sorted(wires - rough))}")  # fmt: skip
         here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['item']), default='')
@@ -618,7 +620,7 @@ def trialled(P, X, B):
     fast = first_order.cells_first()
     for r in order.values():
         w = first_order.waits_for(r)
-        if not w or not r['order_on'] or 'P' in r['trial'] and f(r['first_pieces']) >= f(r['quantity']):
+        if first_order.late(r) or not w or not r['order_on'] or 'P' in r['trial'] and f(r['first_pieces']) >= f(r['quantity']):
             continue
         end = max(task[t]['end'] for t in w if t in task)
         if not fast and r['order_on'] <= end:
@@ -810,6 +812,7 @@ def plant(P, X, B, build):
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
         ('nothing stands in for the late load cell', lambda Y: drop(Y, 'order.csv', item='FX293X-040B-0025-L')),
         ('small motors are wound before their load cell is here', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start']), task='^Small motors$')),  # fmt: skip
+        ('the late load cell comes from any shop', lambda Y: put(Y, 'order.csv', dict(maker='ask'), item='FX293X-040B-0010-L')),
         ('the late load cell is ordered once', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item='FX293X-040B-0010-L')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
         ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),

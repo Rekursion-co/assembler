@@ -2343,7 +2343,7 @@ def main():
     }  # drives of units.py with motor, gearhead and housing
     EXTRA_KG = {('A-Service-holder', 'receiver'): 2.1}  # the two motors of the nutrunners hang on it
     RHO = dict(
-        aluminium=2.7, steel=7.85, copper=8.9, acetal=1.42, g10=1.85, pcb=1.9
+        aluminium=2.7, steel=7.85, copper=8.9, acetal=1.42, g10=1.85, pcb=1.9, pc=1.2
     )  # weight follows the size and material that the part has now, not those of the study
     for m, q in src.items():
         for p in q['parts']:

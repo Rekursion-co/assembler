@@ -463,6 +463,9 @@ def motors(B):
         if r['how'] == 'cell':
             B.add('motors', 1, f(r['usd']), CELL, who='motor cell', group='cell Motors', item=r['item'], unit='set', how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
     for r in table('inputs/first_late.csv'):
+        for x in B.rows.values():
+            if (x['group'], x['item']) == (r['group'], r['item']):  # it can only come from its maker, not from any shop
+                x.update(how='catalogue', maker=r['maker'], part_number=r['item'].split()[-1], source=r['item_link'], seen='search', note=r['basis'])  # fmt: skip
         B.add('motors', int(r['pieces']), f(r['stand_in_USD']), CELL, who='motor cell, until the finer one is here', group=r['group'], item=r['stand_in'], what=f"stands in for the {r['item']}, which its maker sends late", how='catalogue', maker=r['maker'], part_number=r['part_number'], specification=r['what'], source=r['link'], seen='search', note=r['basis'], price_is=r['price_is'])  # fmt: skip
     drive(B, 'motors', 'Motors', math.ceil(drives / 4), f'{say(drives)} step motors')
     B.motors, B.cell_motors = count, cellneed
