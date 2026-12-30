@@ -1,0 +1,120 @@
+finding,gate,closes,fallback
+F03,D,machinist,measure every bore of the first block and ream it to size
+F04,D,machinist,the partner writes his own milling programs from the solid models
+F09,A,partner,the partner chooses his own blanks from the solid models
+F13,A,machinist,"the partner's own inspection plan, with the fits of ours"
+F15,F,technician,"spring or longer guide on the slide that sticks, trial T7"
+F18,F,technician,boards with paste printed by a board house
+F20,F,technician,teach each offset by hand with a pin gauge
+F25,E,electrician,the electrician changes breaker or wire before power is on
+F26,A,electrician,the cabinet builder draws them again from our wire lists
+F27,E,technician,spread the group over a second supply
+F28,E,safety person,none: no power on the motors without it
+F30,E,technician,none: the heater stays unplugged
+F33,F,technician,the sensor stays out and a person looks once a shift
+F34,D,technician,bought drives CL57E for all axes
+F35,D,technician,bought drives CL57E for all axes
+F38,F,technician,larger vacuum pump or other nozzle
+F39,F,technician,a recipe that oven --search finds with the measured values
+F40,F,technician,slower feed
+F42,F,technician,a person tightens with the torque screwdriver
+F43,F,technician,bought leads with crimps
+F45,F,technician,bought insulation tester of 100 V
+F46,D,technician,a second hub and a second port
+F47,B,buyer,gearbox with an adapter plate from the maker of the motor
+F54,E,safety person,none: oven and solder bench stay off
+F55,E,technician,"braces in the frame, or the precise machine on a foot of its own"
+F56,A,safety person,"none: the reading comes first, because a remark can still change the design"
+F68,D,technician,the author of the programs is there for the first start
+F97,F,technician,another paste or a slower belt
+F98,E,technician,larger braking resistor
+F102,E,technician,the lift carries half the load until its gear is changed
+F104,F,technician,a baffle or a second fan
+F105,A,owner,the cells rest in turn: 3.6 kW less at once
+F106,B,technician,"bought motors, `changes.csv` names each"
+F107,C,laser safety officer,a shop cuts the sheet for the motors
+F108,C,electrician and safety person,none: the cell stays without power
+F109,B,owner,"the dearer laser source, or a shop cuts the sheet"
+F110,D,technician,bought fans and pumps
+F111,A,owner,the owner accepts what the quotes add up to
+F112,C,safety person,only aluminium or only steel in the mill cell
+F113,C,safety person,none: the cell stays without power
+F114,B,technician,"more clamps on each pallet, or slim blanks in a vice"
+F115,C,electrician and safety person,none: the cell stays without power
+F116,D,technician,"the third used mill, US$10,373 with freight and work"
+F117,F,safety person,the mill cell runs when nobody is beside it and the paste printer rests
+F119,D,safety person,bought spindle and bought fans
+F120,not in v1,nobody,the first line buys its two extractors
+F121,D,technician,"bought spindle of 2.2 kW, about US$1,600, on a feed of its own"
+F122,D,technician,press motor one size larger
+F123,D,technician,"an ohmmeter at every motor plug, plugs only without 48 V"
+F124,D,technician,the bought drive and the bought rail blocks
+F125,A,owner,"bought drives, or D4 stays with the owner who had it made"
+F126,B,board maker,bought drives and rail blocks
+F127,not in v1,nobody,bought sensors
+F128,C,safety person,bought sensors with their own certificates
+F129,not in v1,nobody,bought force cells
+F130,F,technician,bought sensors HG-C1030
+F131,D,technician,bought sensors
+F132,E,technician,deeper hoods or bought light gates
+F134,B,board maker,bought sensors
+F135,not in v1,nobody,bought force cells
+F139,A,buyer,bought sensor heads
+F140,E,technician,bought drive on every hanging axis
+F141,E,technician,bought drive on the soft belt
+F144,C,safety person,a shop grinds shafts and ways
+F145,C,safety person,only one metal in the cell until it is signed
+F146,B,technician,bought linear units
+F147,C,electrician and safety person,none: the cell stays without power
+F148,C,safety person,people break the edges and measure
+F149,C,safety person,only one metal in the cell until it is signed
+F150,B,technician,people measure what is finer than 20 um
+F151,C,electrician and safety person,none: the cell stays without power
+F153,not in v1,nobody,"long mill, not built"
+F154,not in v1,nobody,"long mill, not built"
+F155,not in v1,nobody,"long mill, not built"
+F156,not in v1,nobody,"long mill, not built"
+F157,not in v1,nobody,"long mill, not built"
+F158,A,buyer,"another shop with a wire, or a person files the corner"
+F159,A,owner,three used mills and no mill cell
+F160,not in v1,nobody,"axis cell, not built"
+F161,not in v1,nobody,"axis cell, not built"
+F162,not in v1,nobody,"axis cell, not built"
+F163,not in v1,nobody,"axis cell, not built"
+F165,B,technician,pallets with bought clamps
+F169,not in v1,nobody,"tray lift of the axis cell, not built"
+F170,not in v1,nobody,"tray lift of the axis cell, not built"
+F172,not in v1,nobody,"long mill, not built"
+F173,D,technician,bought drive on every hanging axis
+F174,A,partner,"the partner asks, the owner answers from the lists"
+F176,A,owner,"Australian metal, US$9,800 to 21,000 more"
+F178,A,owner,leave out the cell that is too dear and buy its parts
+F179,B,buyer,"the gearbox of the older list, about US$16 more each"
+F180,C,technician,"a pump of its own for the mill cell, about US$590"
+F182,E,safety person,a bought step with railing
+F184,D,technician,move the step in the bay
+F187,B,technician,people measure
+F188,D,machinist,shim under the cover
+F189,E,technician,a second computer for the cameras
+F190,E,technician,none: the way back of the ring is changed until it passes
+F195,B,technician,slower winding with less pull
+F196,C,safety person,"a cover more, before the cell gets power"
+F199,C,technician,a person measures each motor
+F201,A,partner,bought screws with ends from the maker
+F206,B,technician,"another brake, the arm takes both"
+F207,not in v1,nobody,"axis cell, not built"
+F208,D,machinist,the times of the first week go into the plan
+F209,D,machinist,a mark in colour at each cutter
+F210,C,electrician,a contactor between relay and coil
+F211,not in v1,nobody,"long mill, not built"
+F212,not in v1,nobody,"axis cell, not built"
+F213,D,technician,a faster computer
+F214,D,machinist,a machinist reads each program and runs it above the metal first
+F215,D,machinist,blanks of the right thickness from the shop
+F216,D,technician,a person touches off each blank
+F217,B,partner,bought spindle with its own holders
+F218,B,technician,arms of the clip thinner or of another plastic
+F220,A,owner,the third used mill and no mill cell
+F221,not in v1,nobody,"axis cell, not built"
+F222,D,technician,a person looks at every axis before the first home run
+F225,D,technician,one cell works at a time
