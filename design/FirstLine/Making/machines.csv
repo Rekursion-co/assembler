@@ -29,7 +29,6 @@ N13,Rail setting jig,1,Machines/N13/drawings.pdf,,Machines/N13/schematic.pdf,Mac
 N14,Panel handler,1,Machines/N14/drawings.pdf,,Machines/N14/schematic.pdf,Machines/N14/parts.csv,Machines/N14/screws.csv,Machines/N14/sequence.csv,40,4.15,61,47
 N16,Paste printer,1,Machines/N16/drawings.pdf,,Machines/N16/schematic.pdf,Machines/N16/parts.csv,Machines/N16/screws.csv,Machines/N16/sequence.csv,50,5.74,131,54
 N17,Tray port,1,Machines/N17/drawings.pdf,,Machines/N17/schematic.pdf,Machines/N17/parts.csv,Machines/N17/screws.csv,Machines/N17/sequence.csv,25,5.06,125,13
-N18,Board loader,1,Machines/N18/drawings.pdf,,Machines/N18/schematic.pdf,Machines/N18/parts.csv,Machines/N18/screws.csv,Machines/N18/sequence.csv,72,8.21,171,70
 N19,Tray sealer,1,Machines/N19/drawings.pdf,,Machines/N19/schematic.pdf,Machines/N19/parts.csv,Machines/N19/screws.csv,Machines/N19/sequence.csv,40,4.01,74,26
 S-Reference-witness,Reference gauge,1,Machines/S-Reference-witness/drawings.pdf,,Machines/S-Reference-witness/schematic.pdf,Machines/S-Reference-witness/parts.csv,Machines/S-Reference-witness/screws.csv,Machines/S-Reference-witness/sequence.csv,36,3.73,44,34
 S-Utility-witness,Supply gauge,1,Machines/S-Utility-witness/drawings.pdf,,Machines/S-Utility-witness/schematic.pdf,Machines/S-Utility-witness/parts.csv,Machines/S-Utility-witness/screws.csv,Machines/S-Utility-witness/sequence.csv,37,3.65,34,24

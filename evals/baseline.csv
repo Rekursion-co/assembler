@@ -372,7 +372,6 @@ gearboxes.play,PASS,0.8727,lower,
 gearboxes.rack,PASS,0,lower,
 grip,PASS,,,
 guard,PASS,,,
-handover,FAIL,,,F226
 heat.bed_growth,PASS,0.2383,lower,
 heat.cabinet_rise,PASS,10.3267,lower,
 heat.cutout_current,PASS,6,higher,

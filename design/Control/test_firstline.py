@@ -163,22 +163,24 @@ def lists(bad):
     return len(D), len(order), len(mine)
 
 
+LAST = len({r['drive'].partition('.')[0] for r in built()[0]})  # the cable from the last drive back to the computer
 PULLS = (
     (2.0, (20,)),
     (3.5, ()),
     (5.0, (0,)),
     (6.5, ()),
-    (8.0, (44,)),
+    (8.0, (LAST,)),
     (9.5, (31,)),
     (10.5, ()),
-)  # one cable after the other while all machines work, two at once never
+)  # one cable after the other while all machines work, two at once never. The first and the last one lead to the computer
 
 
 def two_ways(x, bad):
     """After the jobs: a second cable opens too. Only the machines between the two may stop, and they have to say why."""
     M = x.plant.m
     x.pull(12)
-    x.go(lambda: False, 4.0)
+    # the program asks one drive after the other, and then waits until the contacts are calm. No break may take longer to find
+    x.go(lambda: False, ring.EVERY * len(x.chain.master.names) * ethercat.CYCLE + ring.CALM + 0.5)
     if any(m.state in ('FAULT', 'NEED_PERSON') for m in M.values()):
         bad.append('one open cable stops a machine')
     if x.chain.master.ring.cable(12) not in x.gate.blocked():

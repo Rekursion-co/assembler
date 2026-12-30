@@ -66,23 +66,6 @@ feeds_N17_X1_bar_front,feeds_N17_X1_bar_front,N17,1,EN AW-6082-T6,C0403,765x25x1
 feeds_N17_X1_bar_rear,feeds_N17_X1_bar_rear,N17,1,EN AW-6082-T6,C0403,765x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.21,0.08,Units/feeds.pdf
 feeds_N17_X1_cover,feeds_N17_X1_cover,N17,1,EN AW-6082-T6,C1225,757x70x41,Outlines,first used mill,with clamps on the table,too big,2,0.81,0.32,Units/feeds.pdf
 feeds_N17_X1_slide,feeds_N17_X1_slide,N17,1,EN AW-6082-T6,C1143,755x140x28,Outlines,first used mill,with clamps on the table,too big,2,1.02,0.41,Units/feeds.pdf
-N18_001,N18_001,N18,1,EN AW-6082-T6,C0661,620x540x8,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.22,0.09,Machines/N18/drawings.pdf
-N18_002,N18_002,N18,1,EN AW-6082-T6,C0666,1055x620x8,Programs,first used mill,"with clamps on the table, each side in 4 clampings",too big,8,0.37,0.15,Machines/N18/drawings.pdf
-N18_032,N18_032,N18,1,S275JR,C1741,1055x320x20,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,6,0.24,0.10,Machines/N18/drawings.pdf
-N18_033,N18_033,N18,1,S275JR,C1741,1055x320x20,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.32,0.13,Machines/N18/drawings.pdf
-N18_035,N18_035,N18,1,S275JR,C1708,620x245x8,Programs,first used mill,with clamps on the table,too big,1,0.06,0.02,Machines/N18/drawings.pdf
-N18_051,N18_051,N18,1,S275JR,C1707,620x190x8,Programs,first used mill,with clamps on the table,too big,1,0.09,0.04,Machines/N18/drawings.pdf
-N18_052,N18_052,N18,1,S275JR,C1709,620x580x8,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.17,0.07,Machines/N18/drawings.pdf
-feeds_N18_F6_0a_bed,feeds_N18_F6_0a_bed,N18,1,EN AW-6082-T6,C0281,735.95x26x10,Outlines,first used mill,with clamps on the table,too big,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F6_0a_side_free,feeds_N18_F6_0a_side_free,N18,1,EN AW-6082-T6,C0355,810x49.275x5,Outlines,first used mill,with clamps on the table,too big,1,0.14,0.06,Units/feeds.pdf
-feeds_N18_F6_0a_side_motor,feeds_N18_F6_0a_side_motor,N18,1,EN AW-6082-T6,C0355,810x49.275x5,Outlines,first used mill,with clamps on the table,too big,2,0.17,0.07,Units/feeds.pdf
-feeds_N18_F6_0b_bed,feeds_N18_F6_0b_bed,N18,1,EN AW-6082-T6,C0281,735.95x26x10,Outlines,first used mill,with clamps on the table,too big,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F6_0b_side_free,feeds_N18_F6_0b_side_free,N18,1,EN AW-6082-T6,C0355,810x49.275x5,Outlines,first used mill,with clamps on the table,too big,2,0.17,0.07,Units/feeds.pdf
-feeds_N18_F6_0b_side_motor,feeds_N18_F6_0b_side_motor,N18,1,EN AW-6082-T6,C0355,810x49.275x5,Outlines,first used mill,with clamps on the table,too big,1,0.14,0.06,Units/feeds.pdf
-feeds_N18_X1_bar_front_1,feeds_N18_X1_bar_front_1,N18,1,EN AW-6082-T6,C0404,770x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.18,0.07,Units/feeds.pdf
-feeds_N18_X1_bar_front_2,feeds_N18_X1_bar_front_2,N18,1,EN AW-6082-T6,C0404,770x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.18,0.07,Units/feeds.pdf
-feeds_N18_X1_bar_rear_1,feeds_N18_X1_bar_rear_1,N18,1,EN AW-6082-T6,C0404,770x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.18,0.07,Units/feeds.pdf
-feeds_N18_X1_bar_rear_2,feeds_N18_X1_bar_rear_2,N18,1,EN AW-6082-T6,C0404,770x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.18,0.07,Units/feeds.pdf
 N19_035,N19_035,N19,1,EN AW-6082-T6,C0924,710x206x18,Programs,first used mill,with clamps on the table,too big,1,0.21,0.09,Machines/N19/drawings.pdf
 N19_036,N19_036,N19,1,EN AW-6082-T6,C0761,722x597x10,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.32,0.13,Machines/N19/drawings.pdf
 S-Utility-witness_033,S-Utility-witness_033,S-Utility-witness,1,EN AW-6082-T6,C0748,577x472x10,Programs,first used mill,with clamps on the table,too big,1,0.17,0.07,Machines/S-Utility-witness/drawings.pdf
@@ -508,41 +491,6 @@ feeds_N17_leaf_leaf,feeds_N17_leaf_leaf,N17,10,EN AW-6082-T6,C0827,221.6x70x5.6,
 feeds_N17_scale_deck,feeds_N17_scale_deck,N17,1,EN AW-6082-T6,C0705,520x192x10,Outlines,second used mill,with clamps on the table,too big,1,0.10,0.04,Units/feeds.pdf
 own_N17_Z4_anchor_L,own_N17_Z4_anchor_L,N17,1,EN AW-6082-T6,C0868,18x18x14,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.14,0.06,Slides/drawings.pdf
 own_N17_Z4_anchor_R,own_N17_Z4_anchor_R,N17,1,EN AW-6082-T6,C0868,18x18x14,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.14,0.06,Slides/drawings.pdf
-J444,J444_N18_Lift_drive_inner,N18,1,EN AW-6082-T6,C1231,108x84x38,Outlines,second used mill,with clamps on the table,too big,4,0.67,0.27,Stages/brackets.pdf
-J447,J447_N18_Lift_drive_outer,N18,1,EN AW-6082-T6,C1231,108x84x38,Outlines,second used mill,with clamps on the table,too big,4,0.72,0.29,Stages/brackets.pdf
-J449,J449_N18_Cross_wedge-1,N18,1,EN AW-6082-T6,C0158,31x13x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.05,0.02,Stages/brackets.pdf
-J453,J453_N18_Cross_wedge1,N18,1,EN AW-6082-T6,C0158,31x13x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.05,0.02,Stages/brackets.pdf
-J458,J458_N18_Origin_wedge-1,N18,1,EN AW-6082-T6,C1157,52x42x38,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,0.34,0.14,Stages/brackets.pdf
-N18_005,N18_005,N18,1,EN AW-6082-T6,C0864,540x220x16,Programs,second used mill,with clamps on the table,too big,2,0.48,0.19,Machines/N18/drawings.pdf
-N18_016,N18_016,N18,1,S275JR,C1699,200x85x6,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/N18/drawings.pdf
-N18_018,N18_018,N18,1,S275JR,C1554,200x35x3,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.07,0.03,Machines/N18/drawings.pdf
-N18_034,N18_034,N18,1,EN AW-6082-T6,C0898,580x76x20,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N18/drawings.pdf
-N18_036,N18_036,N18,1,EN AW-6082-T6,C0898,580x76x20,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N18/drawings.pdf
-N18_041,N18_041,N18,1,EN AW-6082-T6,C0303,132x18x12,Programs,second used mill,with clamps on the table,too big,2,0.08,0.03,Machines/N18/drawings.pdf
-N18_042,N18_042,N18,1,EN AW-6082-T6,C0303,132x18x12,Programs,second used mill,with clamps on the table,too big,2,0.08,0.03,Machines/N18/drawings.pdf
-N18_049,N18_049,N18,1,EN AW-6082-T6,C0801,580x244x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N18/drawings.pdf
-N18_050,N18_050,N18,1,EN AW-6082-T6,C0801,580x244x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N18/drawings.pdf
-feeds_N18_F6_0a_leg_1,feeds_N18_F6_0a_leg_1,N18,1,EN AW-6082-T6,C0485,100.315x30x30,Outlines,second used mill,with clamps on the table,too big,3,0.19,0.07,Units/feeds.pdf
-feeds_N18_F6_0b_leg_1,feeds_N18_F6_0b_leg_1,N18,1,EN AW-6082-T6,C0485,100.315x30x30,Outlines,second used mill,with clamps on the table,too big,3,0.19,0.07,Units/feeds.pdf
-feeds_N18_F6_1a_bed,feeds_N18_F6_1a_bed,N18,1,EN AW-6082-T6,C0280,505.95x26x10,Outlines,second used mill,with clamps on the table,too big,2,0.14,0.06,Units/feeds.pdf
-feeds_N18_F6_1a_side_free,feeds_N18_F6_1a_side_free,N18,1,EN AW-6082-T6,C0354,580x49.275x5,Outlines,second used mill,with clamps on the table,too big,1,0.13,0.05,Units/feeds.pdf
-feeds_N18_F6_1a_side_motor,feeds_N18_F6_1a_side_motor,N18,1,EN AW-6082-T6,C0354,580x49.275x5,Outlines,second used mill,with clamps on the table,too big,2,0.16,0.06,Units/feeds.pdf
-feeds_N18_F6_1b_bed,feeds_N18_F6_1b_bed,N18,1,EN AW-6082-T6,C0280,505.95x26x10,Outlines,second used mill,with clamps on the table,too big,2,0.14,0.06,Units/feeds.pdf
-feeds_N18_F6_1b_side_free,feeds_N18_F6_1b_side_free,N18,1,EN AW-6082-T6,C0354,580x49.275x5,Outlines,second used mill,with clamps on the table,too big,2,0.16,0.06,Units/feeds.pdf
-feeds_N18_F6_1b_side_motor,feeds_N18_F6_1b_side_motor,N18,1,EN AW-6082-T6,C0354,580x49.275x5,Outlines,second used mill,with clamps on the table,too big,1,0.13,0.05,Units/feeds.pdf
-feeds_N18_F6_2a_side_free,feeds_N18_F6_2a_side_free,N18,1,EN AW-6082-T6,C0353,245x49.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.11,0.05,Units/feeds.pdf
-feeds_N18_F6_2a_side_motor,feeds_N18_F6_2a_side_motor,N18,1,EN AW-6082-T6,C0353,245x49.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.14,0.06,Units/feeds.pdf
-feeds_N18_F6_2b_side_free,feeds_N18_F6_2b_side_free,N18,1,EN AW-6082-T6,C0353,245x49.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F6_2b_side_motor,feeds_N18_F6_2b_side_motor,N18,1,EN AW-6082-T6,C0353,245x49.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.11,0.04,Units/feeds.pdf
-feeds_N18_F7_a_side_free,feeds_N18_F7_a_side_free,N18,1,EN AW-6082-T6,C0349,220x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F7_a_side_motor,feeds_N18_F7_a_side_motor,N18,1,EN AW-6082-T6,C0349,220x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.12,0.05,Units/feeds.pdf
-feeds_N18_F7_b_side_free,feeds_N18_F7_b_side_free,N18,1,EN AW-6082-T6,C0349,220x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.12,0.05,Units/feeds.pdf
-feeds_N18_F7_b_side_motor,feeds_N18_F7_b_side_motor,N18,1,EN AW-6082-T6,C0349,220x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F7_c_side_free,feeds_N18_F7_c_side_free,N18,1,EN AW-6082-T6,C0348,156.5x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.12,0.05,Units/feeds.pdf
-feeds_N18_F7_c_side_motor,feeds_N18_F7_c_side_motor,N18,1,EN AW-6082-T6,C0348,156.5x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.13,0.05,Units/feeds.pdf
-feeds_N18_F7_d_side_free,feeds_N18_F7_d_side_free,N18,1,EN AW-6082-T6,C0348,156.5x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.15,0.06,Units/feeds.pdf
-feeds_N18_F7_d_side_motor,feeds_N18_F7_d_side_motor,N18,1,EN AW-6082-T6,C0348,156.5x44.275x5,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.11,0.04,Units/feeds.pdf
-feeds_N18_X1_belt_clamp,feeds_N18_X1_belt_clamp,N18,1,EN AW-6082-T6,C0278,40x24.5x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.26,0.10,Units/feeds.pdf
 J462,J462_N19_Servo_rail-355,N19,1,EN AW-6082-T6,C0614,60x47.5x4,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Stages/brackets.pdf
 J463,J463_N19_Servo_rail315,N19,1,EN AW-6082-T6,C0614,60x47.5x4,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Stages/brackets.pdf
 J467,J467_N19_Cascade_1_0,N19,1,EN AW-6082-T6,C1187,120x74x33,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.52,0.21,Stages/brackets.pdf

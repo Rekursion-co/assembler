@@ -1,12 +1,12 @@
-"""One product runs through the whole line on simulated machines: 18 steps, 16 machines, a simulated person who carries and confirms. The same product also runs without N18, with the board handed over from the aisle (inputs/line_aisle.csv). Then the ways it can go wrong, and faulty copies of the list and of the sender that this test has to notice.
-The route of the board and the rule "N18 stands still at the place of its neighbour" are written here once more, by themselves, and not read from the list.
+"""One product runs through the whole line on simulated machines: 17 steps, 15 machines, a simulated person who carries and confirms and hands the board over from the aisle. The same product also runs with the loader N18 (inputs/line_loader.csv). Then the ways it can go wrong, and faulty copies of the list and of the sender that this test has to notice.
+The route of the board, the places where a machine stands still for the carrier and the rule "N18 stands still at the place of its neighbour" are written here once more, by themselves, and not read from the list.
 
 python test_line.py            all cases
-python test_line.py good       only one of them, or "faulty" for the ten faulty copies. "good" and "aisle" run with the real times and heating curves, the others ten times faster and without heating
+python test_line.py good       only one of them, or "faulty" for the eleven faulty copies. "good" and "loader" run with the real times and heating curves, the others ten times faster and without heating
 H-Polymer prints only the first and last lines of its list here. products.py checks every target of the whole list.
 """
 
-import concurrent.futures as F, copy, json, pathlib, sys, tempfile
+import concurrent.futures as F, json, pathlib, sys, tempfile
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -57,10 +57,9 @@ class Eyes:
         pass
 
 
-def config(quick):
+def config(quick, rows=None):
     P = products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8')))
-    names = {r['machine'] for r in line.table()} - {''} | {'N01', 'N04'}
-    assert {r['machine'] for r in line.table('line_aisle')} <= names | {''}
+    names = {r['machine'] for r in rows or line.table()} - {''} | {'N01', 'N04'}
     c = dict(machines={n: P['machines'][n] for n in sorted(names)}, interlocks=P['interlocks'])
     q = c['machines']['H-Polymer']
     n = len(q['moves']['SB8'])
@@ -81,7 +80,7 @@ def config(quick):
 
 class Run:
     def __init__(s, rows=None, quick=True, bad=(), asleep=(), path=None, sender=line.Line, bus=sim.SimBus):
-        s.c = config(quick)
+        s.c = config(quick, rows)
         s.bus = bus(s.c)  # physics/ puts a bus with masses, voltages and temperatures here
         s.eyes = Eyes(bad)
         s.P = R.Plant(s.c, s.bus, None, None, s.eyes)
@@ -154,10 +153,7 @@ class Run:
             elif not m.job and n in s.now:
                 s.jobs.append((n, *s.now.pop(n), s.t))
         for n, (x, z) in GUEST.items():
-            if s.aisle:
-                if s.P.m[n].job and s.P.m['N18'].job:
-                    s.bad.append(f'N18 works although {n} is loaded from the aisle')
-            elif s.P.m[n].job:
+            if not s.aisle and s.P.m[n].job:
                 h = s.P.m['N18']
                 if (
                     h.moving
@@ -225,26 +221,29 @@ def good():
     r = product(quick=False)
     return (
         r.bad,
-        f'{len(r.jobs)} jobs in {len({j[0] for j in r.jobs})} machines, {r.t / 60:.0f} min of machine time with one lead after the other',
+        f'{len(r.jobs)} jobs in {len({j[0] for j in r.jobs})} machines, {r.t / 60:.0f} min of machine time with one lead after the other. The board by hand: '
+        + ', '.join(f'{m} {w} {t / 60:.1f}' for m, w, t in r.board),
     )
 
 
-def aisle():
-    """Without N18: three times the board is set down and taken out by hand, and in between it is in no machine."""
-    r = product(line.table('line_aisle'), quick=False)
-    return r.bad, ', '.join(f'{m} {w} {t / 60:.1f} min' for m, w, t in r.board)
+def loader():
+    """With N18: it carries the board through all three machines and stands still at each of them."""
+    r = product(line.table('line_loader'), quick=False)
+    return r.bad, f'{r.t / 60:.0f} min, nobody touches the board between N17 and C-Board-production'
 
 
-def verdict():
-    """The camera refuses the paste: the board goes no further, N18 stays where it is, the leads go on."""
-    r = Run(bad=['paste'])
+def verdict(name='line'):
+    """The camera refuses the paste: the board goes no further, the leads go on. A loader stays where it is."""
+    r = Run(line.table(name), bad=['paste'])
     r.L.begin('SB8-TEST')
     r.until(lambda: False, 400, True)
     b = [] if r.P.m['N16'].state in ('FAULT', 'NEED_PERSON') else ['N16 goes on with bad paste']
     if any(n in ('N08', 'N09') for n, *_ in r.jobs) or r.L.st['place']['state'] != 'wait':
         b.append('the next machine starts after a bad verdict')
-    if r.P.m['N18'].at_wait != 'print':
+    if not r.aisle and r.P.m['N18'].at_wait != 'print':
         b.append('N18 leaves')
+    if len(r.board) > 1:
+        b.append('the page asks for the carrier although nobody has decided')
     if not r.L.st['print']['why']:
         b.append('the page does not say why')
     if r.L.st['leads']['state'] != 'done':
@@ -290,7 +289,7 @@ def restart():
     ]
     b += (
         []
-        if z.L.st['place']['state'] == 'look' and z.L.st['transfer']['state'] == 'look'
+        if z.L.st['place']['state'] == 'look'
         else ['a step that was at work goes on by itself']
     )
     return b, f'{len(done)} steps known as done'
@@ -358,9 +357,6 @@ def rail():
     return b, '7 questions, vacuum proved 3 times'
 
 
-T = line.table()
-
-
 def first():
     """The first line leaves machines out. None of them may be one that the product needs."""
     import run
@@ -371,14 +367,8 @@ def first():
     return b, f"{len(here)} machines, {len(c['machines'])} of them for this product"
 
 
-def edit(step, **w):
-    L = copy.deepcopy(T)
-    next(r for r in L if r['step'] == step).update(w)
-    return dict(rows=L)
-
-
-def edit_aisle(step, **w):
-    L = line.table('line_aisle')
+def edit(step, name='line', **w):
+    L = line.table(name)
     next(r for r in L if r['step'] == step).update(w)
     return dict(rows=L)
 
@@ -405,21 +395,22 @@ class Loose(line.Line):
                 q['n'] = -1
 
 
-# copies of list and sender with one mistake each. product() has to notice every one. A wrong "needs" alone does no harm for N08 and N09, because N18 comes to their place only after the step before: so "at" is taken away too
+# copies of list and sender with one mistake each. product() has to notice every one. With N18 a wrong "needs" alone does no harm for N08 and N09, because it comes to their place only after the step before: so "at" is taken away too
 FAULTY = {
-    'parts before paste': edit('place', needs='port', at=''),
-    'oven before parts': edit('solder', needs='print', at=''),
+    'parts before paste': edit('place', needs='port'),
+    'oven before parts': edit('solder', needs='print'),
     'screws before the test': edit('screws', needs='inserts'),
     'one lead too few': edit('wire', times='4'),
     'study list instead of the product': edit('place', job='nominal'),
-    'does not wait for N18': dict(sender=Hasty),
+    'a list for N18 although nobody brings the board': edit('solder', job='nominal'),
     'does not wait for the end': dict(sender=Loose),
-    'aisle: parts before paste': edit_aisle('place', needs='port'),
-    'aisle: a list for N18': edit_aisle('solder', job='nominal'),
-    'aisle: oven before parts': edit_aisle('solder', needs='print'),
+    'loader: parts before paste': edit('place', 'line_loader', needs='port', at=''),
+    'loader: oven before parts': edit('solder', 'line_loader', needs='print', at=''),
+    'loader: another list': edit('place', 'line_loader', job='nominal'),
+    'loader: does not wait for N18': dict(rows=line.table('line_loader'), sender=Hasty),
 }
 CASES = dict(
-    good=good, aisle=aisle, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first
+    good=good, loader=loader, verdict=verdict, loader_verdict=lambda: verdict('line_loader'), dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first
 )
 
 
