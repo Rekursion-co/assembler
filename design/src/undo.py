@@ -10,7 +10,7 @@ import csv, functools, json, pathlib, re, sys, collections as C, concurrent.futu
 
 sys.dont_write_bytecode = True
 import numpy as np
-import stagecheck
+import bodies, stagecheck
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8'))) if (H / p).exists() else []
@@ -21,6 +21,17 @@ HIGH = 2000.0  # work above this is done on the bench if the group can go up in 
 GLUED = 'bond', 'soldered'
 LOOSE = 'contact land', 'plain slide', 'work rests here', 'probe seat', 'moving contact', 'rests', 'workpiece'  # touches only
 BITS = 50.0, 100.0, 200.0  # how far the bit stands out of the body
+
+
+REP = bodies.replaced()
+
+
+def ends(m, j):
+    """The two sides of a row of joints.csv: node, node, name, name. Where a bracket took the place of a drawn part, it is the bracket."""
+    no = j['replaced']
+    old = REP.get(m, ()) if no not in ('', 'yes') else ()
+    side = [(no, no) if j['part_' + s] in old else ('p' + j['part_' + s], j['name_' + s]) for s in 'ab']
+    return side[0][0], side[1][0], side[0][1], side[1][1]
 
 
 def machine(m, plant=None):
@@ -97,7 +108,7 @@ def machine(m, plant=None):
     [hl[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv') if r['replaced'] != 'yes']
     deep = {(h['joint'], h['part']): float(h['cbore_depth'] or 0) for h in rd(f'Machines/{m}/holes.csv') if h['kind'] == 'clearance' and h['style'].startswith('counterb')}
     for j in rd(f'Machines/{m}/joints.csv'):
-        a, b = 'p' + j['part_a'], 'p' + j['part_b']
+        a, b, name_a, name_b = ends(m, j)
         if a not in known or b not in known or j['replaced'] == 'yes':
             continue
         if j['type'] == 'plain slide' and not j['fit'] and grp[a] != grp[b]:
@@ -112,7 +123,8 @@ def machine(m, plant=None):
             k, d = 'xyz'.index(r['axis']), -int(r['driver_side'])
             s, M = deep.get((j['key'], r['head_part']), 0.0), float(r['M'])
             p[k] += d * s
-            J[a, b, j['name_a'], j['name_b']].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, ('p' + r['head_part'],)))
+            own = a if r['head_part'] == j['part_a'] else b
+            J[a, b, name_a, name_b].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, (own,)))
         if not hl[j['key']]:
             drive.append((a, b, ('glued' if j['type'] in GLUED else 'fit', j['key'], '')))
     by = C.defaultdict(set)

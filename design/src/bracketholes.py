@@ -1,5 +1,7 @@
 """Every screw of a bracket that goes into a machine part or into a piece of a unit needs its hole on that drawing, and no two holes of one part may cross.
-Exit code 1 if a hole is missing, or if two holes come nearer than 0.4 mm. python bracketholes.py [-v]"""
+Some brackets take over the screws that were planned for a drawn drive. There every hole of the bracket needs its screw and its hole in the other part, and a joint
+that counts as gone may not have a hole in any bracket. Exit code 1 if a hole or a screw is missing, or if two holes come nearer than 0.4 mm.
+python bracketholes.py [-v]          python bracketholes.py --test   does it find planted mistakes?"""
 
 import csv, json, math, pathlib, re, sys, collections as C
 
@@ -41,6 +43,79 @@ def cross(a, b):
     return min(far(a, b), far(b, a))
 
 
+def taken(m, brackets, shapes, holes, screws, joints, drawn):
+    """Brackets with the holes of a drawn part, both ways. Returns what is wrong, and the number of screws that hold such brackets."""
+    bad = []
+    used = C.Counter()
+    pat = [(no, *h) for no in brackets for h in shapes[no]['holes'] if h[0] in ('head', 'thread')]
+    same = lambda a, b, k: all(abs(a[i] - b[i]) < 0.3 for i in range(3) if i != k)
+    at = lambda r: [float(r[c]) for c in 'xyz']
+    end = lambda h: float(h['xyz'[h['k']]]) + (float(h['into']) * float(h['depth']) if h['kind'] == 'clearance' else 0)
+    holes, drawn = ([dict(h, k='xyz'.index(h['axis'])) for h in L if h['kind'] in ('tapped', 'clearance')] for L in (holes, drawn))
+    J = {j['key']: j for j in joints}
+    for no, kind, x, y, z, k, into, M, deep, _, under in pat:
+        p = (x, y, z)
+        S = [s for s in screws if s['replaced'] == no and s['axis'] == 'xyz'[k] and same(at(s), p, k)]
+        if len(S) != 1:
+            bad.append((m, no, f'{len(S)} screws in the hole at {p}'))
+            continue
+        s = S[0]
+        used[s['joint']] += 1
+        want = 'tapped' if kind == 'head' else 'clearance'
+        h = next((h for h in holes if h['joint'] == s['joint'] and h['kind'] == want and h['k'] == k and same(at(h), p, k) and abs(end(h) - p[k]) < 0.3), None)
+        if not h:
+            bad.append((m, no, f"{s['joint']}: no hole in the machine part at {p}"))
+        else:  # what is left of the screw for the thread
+            bite = float(s['L']) - (under if kind == 'head' else float(h['depth']) - float(h['cbore_depth'] or 0))
+            if not 0.7 * M <= bite <= (float(h['depth']) + 0.6 if kind == 'head' else deep + 2.1):
+                bad.append((m, no, f"{s['joint']}: {bite:.1f} mm of the screw in the thread at {p}"))
+        if float(s['M']) != M or float(s['driver_side']) != (into if kind == 'head' else -into):
+            bad.append((m, no, f"{s['joint']}: wrong size or wrong side at {p}"))
+    for key, j in J.items():
+        if j['replaced'] not in ('', 'yes') and used[key] != int(j['n']):
+            bad.append((m, j['replaced'], f"{key}: {j['n']} screws in the list, {used[key]} holes in the bracket"))
+    for h in drawn:
+        for no, kind, x, y, z, k, *_ in pat:
+            if h['k'] == k and same(at(h), (x, y, z), k) and abs(end(h) - (x, y, z)[k]) < 0.3 and (h['kind'] == 'tapped') == (kind == 'head'):
+                bad.append((m, no, f"{h['joint']} counts as gone, but the bracket has a hole for it"))
+    return bad, sum(used.values())
+
+
+def lists(m):
+    """What taken() reads for one machine, or nothing if no bracket there has planned holes."""
+    no = [r['no'] for r in rd('Stages/adapters.csv') if r['machine'] == m and r['joint'] == 'planned holes']
+    shapes = json.loads((H / 'Stages/shapes.json').read_text())
+    return (m, no, shapes, *(rd(f'{a}{m}{b}') for a, b in (('Machines/', '/holes.csv'), ('Machines/', '/screws.csv'), ('Machines/', '/joints.csv'), ('data/drawn_holes/', '.csv'))))
+
+
+def test():
+    """Six planted mistakes in one machine. Each has to be found."""
+    m, no, shapes, holes, screws, joints, drawn = lists('N14')
+    j = next(j for j in joints if j['replaced'] not in ('', 'yes'))
+    key = j['key']
+    mine = [h for h in holes if h['joint'] == key]
+    but = lambda L, x: [v for v in L if v is not x]
+    s = next(s for s in screws if s['joint'] == key)
+    gone = [dict(v, replaced='yes') if v.get('key', v.get('joint')) == key else v for v in (*screws, *joints)]
+    turned = [dict(v, driver_side=-float(v['driver_side'])) if v is s else v for v in screws]
+    P = {
+        'nothing changed': (holes, screws, joints, drawn),
+        'a hole of the machine part left out': (but(holes, mine[0]), screws, joints, drawn),
+        'a screw left out': (holes, but(screws, s), joints, drawn),
+        'a joint in use counted as gone': ([h for h in holes if h not in mine], gone[: len(screws)], gone[len(screws) :], drawn + mine),
+        'a bracket with a screw that has no hole there': (holes, screws, [dict(v, n=int(v['n']) + 1) if v is j else v for v in joints], drawn),
+        'a screw from the wrong side': (holes, turned, joints, drawn),
+        'a screw too short': (holes, [dict(v, L=4) if v is s else v for v in screws], joints, drawn),
+    }
+    ok = True
+    for name, v in P.items():
+        bad, _ = taken(m, no, shapes, *v)
+        good = bool(bad) == (name != 'nothing changed')
+        ok &= good
+        print('ok   ' if good else 'WRONG', name, '|', bad[0] if bad else '')
+    return 0 if ok else 1
+
+
 def main():
     S = json.loads((H / 'data/source.json').read_text())
     U = {f"{e['name']} {b['name']}": b for e in slidein.units() for b in e['boxes']}
@@ -48,6 +123,11 @@ def main():
     miss = []
     near = []
     other = C.Counter()
+    wrong = []
+    held = C.Counter()
+    for m in dict.fromkeys(r['machine'] for r in rd('Stages/adapters.csv') if r['joint'] == 'planned holes'):
+        bad, held[m] = taken(*lists(m))
+        wrong += bad
     for m, q in S.items():
         gone = slidein.replaced(m)
         names = {p['name'] for p in q['parts'] if p['name'] not in gone and slidein.bare(p['name']) not in gone}
@@ -145,13 +225,15 @@ def main():
         *[f'  missing {v}' for v in miss[: 200 if '-v' in sys.argv else 15]],
         *[f'  too near {v}' for v in near[: 200 if '-v' in sys.argv else 25]],
         *[f'  no drawing {k} {v}' for k, v in other.items()],
+        *[f'  drawn joint {v}' for v in wrong[: 200 if '-v' in sys.argv else 15]],
         sep='\n',
     )
     print(
         f'{n} bracket holes in machine parts | missing {len(miss)} | holes that cross {len(near)} | parts without a drawing {len(other)}'
+        f' | {sum(held.values())} screws of drawn joints hold brackets in {len(held)} machines, wrong {len(wrong)}'
     )
-    return len(miss) + len(near) + len(other)
+    return len(miss) + len(near) + len(other) + len(wrong)
 
 
 if __name__ == '__main__':
-    sys.exit(1 if main() else 0)
+    sys.exit(test() if '--test' in sys.argv else 1 if main() else 0)

@@ -112,7 +112,7 @@ def one(m):
     carrier = {(j['name_a'], j['name_b']) for j in JT.values() if {j['part_a'], j['part_b']} <= work}
     for j in JT.values():
         if j['type'] == 'screw':
-            MP[j['name_a'], j['name_b']] += [dict(r, torque=j['torque_Nm']) for r in at_[j['key']] if not r['replaced']]
+            MP[undo.ends(m, j)[2:]] += [dict(r, torque=j['torque_Nm'], dowels=j['dowels']) for r in at_[j['key']] if r['replaced'] != 'yes']
     tool = lambda j: (
         'screwdriver' if all(reach[j]) else f'hand key for {reach[j].count(False)} of {len(reach[j])}, screwdriver for the rest' if any(reach[j]) else 'hand key'
     )
@@ -228,7 +228,9 @@ def one(m):
                     driver=', '.join(dict.fromkeys(WAY[r['axis'], -int(r['driver_side'])] for r in MP[j])),
                     tool=tool(j),
                     at=' '.join(f"({r['x']}, {r['y']}, {r['z']})" for r in MP[j]),
-                    note=('a carrier or a piece of the work, on a bench of its own' if j in carrier else 'parts of the machine: joints.csv, screws.csv') + up(j),
+                    note=('a carrier or a piece of the work, on a bench of its own' if j in carrier else 'parts of the machine: joints.csv, screws.csv')
+                    + ''.join(f'. Then two dowels {d[2:]} mm, drilled and reamed through both' for d in dict.fromkeys(r['dowels'] for r in MP[j]) if d)
+                    + up(j),
                 )
             S = FX.get(j)
             assert S or MP[j], (m, 'no screws in the lists for', j)

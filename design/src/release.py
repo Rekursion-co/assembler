@@ -73,6 +73,7 @@ def role(m, name):
 
 
 REAL = bodies.replaced()  # drawn parts whose place a real drive has taken
+PLAN = bodies.planned()  # and the brackets that took over the screws of such a part
 CHOICE = {
     (x['machine'], x['item']): x
     for x in reversed(list(csv.DictReader(open(HERE / 'Parts/choice.csv', encoding='utf-8'))))
@@ -305,6 +306,66 @@ def sheet(pdf, m, no, item, qty):
             plt.close(fig)
 
 
+def taken(m, r, old):
+    """Joints of a drawn part whose screws now go into the bracket that stands in its place: {joint: bracket}. The bracket has other metal under the head than the drawn part,
+    so the screw may need another length, and holds less or more."""
+    out = {}
+    for j in r['joints']:
+        q = j['joint']
+        if not {j['a'], j['b']} & old or q['type'] != 'screw':
+            continue
+        o, k = q['o'], q['axis']
+        own = r['parts'][q['head'] if q['thread'] in old else q['thread']]
+        mine = next((h for h in own.holes if h['key'] == j['key']), None)
+        if not mine:
+            continue
+        face = mine['p'][k] + (mine['s'] * mine['depth'] if mine['kind'] == 'clearance' else 0)  # where the two parts meet
+        hit = {}
+        for pt in q['pts']:
+            c = [0.0] * 3
+            c[o[0]], c[o[1]], c[k] = *pt, face
+            to = bodies.HIDDEN.get((m, *(round(float(v), 2) for v in c)), c)
+            if to is None:  # nobody can reach this one: no hole for it
+                own.holes = [h for h in own.holes if h['key'] != j['key'] or max(abs(h['p'][i] - c[i]) for i in o) > 0.01]
+                continue
+            for h in own.holes:
+                if h['key'] == j['key'] and max(abs(h['p'][i] - c[i]) for i in o) <= 0.01:
+                    h['p'] = [to[i] if i in o else h['p'][i] for i in range(3)]
+            pt = to[o[0]], to[o[1]]
+            h = next((h for h in PLAN.get(m, ()) if h[3] == k and abs(h[2][k] - face) < 0.3 and abs(h[2][o[0]] - pt[0]) < 0.3 and abs(h[2][o[1]] - pt[1]) < 0.3), None)
+            if h:
+                hit[tuple(pt)] = h
+        if not hit:
+            continue
+        no = {h[0] for h in hit.values()}
+        assert len(no) == 1 and {h[5] for h in hit.values()} == {q['M']}, (j['key'], no, 'one bracket and one thread for a joint')
+        out[j['key']] = no.pop()
+        left = sum(p is None and n[0] == m and abs(n[1 + k] - face) < 0.01 and any(abs(n[1 + o[0]] - x) + abs(n[1 + o[1]] - y) < 0.02 for x, y in q['pts']) for n, p in bodies.HIDDEN.items())
+        assert len(hit) + left == q['n'], (j['key'], 'the bracket takes all screws of the joint or none')
+        was = q['n'] * q['Fv']
+        q['pts'], q['n'] = list(hit), len(hit)
+        away = r['parts'][q['head'] if q['head'] in old else q['thread']]
+        away.holes = [h for h in away.holes if h['key'] != j['key']]  # that part does not exist
+        _, _, p, _, into, M, deep, under = next(iter(hit.values()))
+        if q['head'] in old:
+            tap = next(h for h in own.holes if h['key'] == j['key'])
+            room = tap.get('thread') or tap['depth']
+            L = q['L'] if q['L'] - under <= room + 0.01 else max(v for v in LENGTHS if v - under <= room + 0.01)
+            strip = SHEAR[own.mat] * math.pi * M * (L - under) * 0.5
+            As = {2: 2.07, 2.5: 3.39, 3: 5.03, 4: 8.78, 5: 14.2, 6: 20.1}[M]
+            q.update(L=L, Fv=round(min(0.6 * 450 * As, strip / SF_THREAD)), face=p[k] + into * under, dir=into, style='counterbore')
+        else:
+            q['Fv'] = min(q['Fv'], round(SHEAR['aluminium'] * math.pi * M * deep * 0.5 / SF_THREAD))
+        if not q.get('dowel'):
+            q['SF'] *= q['n'] * q['Fv'] / was
+            if q['n'] * MU * q['Fv'] < SF_SLIP * j['load']:  # two dowels carry the shear, by the same rule as in finalise.py
+                D = min(8, max(4, M))
+                q['dowel'] = D
+                q['SF'] = 2 * min(0.6 * 600 * math.pi * D * D / 4, 160 * D * min(1.5 * D, 8.0)) / j['load']
+                assert q['SF'] >= SF_SLIP, j['key']
+    return out
+
+
 def make(args, r=None, d=None):
     r = r or solve(args)
     m = r['module']
@@ -362,10 +423,13 @@ def make(args, r=None, d=None):
     I = []
     owner = {}
     away = slidein.replaced(m)
-    # The drawn drives are only stand-ins: a real one has taken their place, and brackets hold it. The joints of the stand-ins stay in the lists, because the
-    # order of assembly is proved with them, but they get a mark, and nobody drills or buys anything for them
+    # The drawn drives are only stand-ins: a real one has taken their place, and brackets hold it. Some brackets use the screws that were planned for the stand-in:
+    # these joints get the number of the bracket. The others stay in the lists, because the order of assembly is proved with them, but they get the mark yes,
+    # and nobody drills or buys anything for them. data/drawn_holes keeps their holes, because joins.py and holders.py look for free patterns there
     old = REAL.get(m, set())
-    gone = {j['key'] for j in r['joints'] if {j['a'], j['b']} & old}
+    by_bracket = taken(m, r, old)
+    gone = {j['key'] for j in r['joints'] if {j['a'], j['b']} & old and j['key'] not in by_bracket}
+    drawn = [(p, h) for p in P.values() for h in p.holes + p.spigots if h['key'] in gone]
     for p in P.values():
         p.holes = [h for h in p.holes if h['key'] not in gone]
         p.spigots = [h for h in p.spigots if h['key'] not in gone]
@@ -447,32 +511,26 @@ def make(args, r=None, d=None):
         )
     fields = ['no', 'name', 'ids', 'make', 'grade', 'size', 'kg', 'finish', 'role', 'load', 'holes']
     wcsv(d / 'parts.csv', [{k: x.get(k, '') for k in fields} for x in I + extra])
-    wcsv(
-        d / 'holes.csv',
-        [
-            dict(
-                item=owner[p.id]['no'],
-                joint=h['key'],
-                part=p.id,
-                name=p.name,
-                x=round(h['p'][0], 3),
-                y=round(h['p'][1], 3),
-                z=round(h['p'][2], 3),
-                axis='xyz'[h['k']],
-                into=h['s'] if h['kind'] not in ('spigot', 'stud') else h['s'],
-                dia=h['d'],
-                depth=round(h['depth'], 3),
-                kind=h['kind'],
-                M=h['M'],
-                style=h.get('style', ''),
-                cbore=h.get('cb', 0),
-                cbore_depth=round(h.get('cbd', 0), 3),
-                thread=round(h.get('thread', 0), 2),
-            )
-            for p in P.values()
-            for h in p.holes + p.spigots
-        ],
-        [
+    hole = lambda p, h: dict(
+        item=owner[p.id]['no'],
+        joint=h['key'],
+        part=p.id,
+        name=p.name,
+        x=round(h['p'][0], 3),
+        y=round(h['p'][1], 3),
+        z=round(h['p'][2], 3),
+        axis='xyz'[h['k']],
+        into=h['s'] if h['kind'] not in ('spigot', 'stud') else h['s'],
+        dia=h['d'],
+        depth=round(h['depth'], 3),
+        kind=h['kind'],
+        M=h['M'],
+        style=h.get('style', ''),
+        cbore=h.get('cb', 0),
+        cbore_depth=round(h.get('cbd', 0), 3),
+        thread=round(h.get('thread', 0), 2),
+    )
+    cols = [
             'item',
             'joint',
             'part',
@@ -490,9 +548,12 @@ def make(args, r=None, d=None):
             'cbore',
             'cbore_depth',
             'thread',
-        ],
-    )
-    mark = lambda j: {} if m == 'FRAME' else dict(replaced='yes' if j['key'] in gone else '')
+        ]
+    wcsv(d / 'holes.csv', [hole(p, h) for p in P.values() for h in p.holes + p.spigots], cols)
+    if m != 'FRAME' and d == OUT / m:
+        (HERE / 'data/drawn_holes').mkdir(exist_ok=True)
+        wcsv(HERE / f'data/drawn_holes/{m}.csv', [hole(p, h) for p, h in drawn], cols)
+    mark = lambda j: {} if m == 'FRAME' else dict(replaced=by_bracket.get(j['key'], 'yes' if j['key'] in gone else ''))
     scr = []
     for j in r['joints']:
         q = j['joint']
@@ -715,7 +776,7 @@ def make(args, r=None, d=None):
     if AX[m]:
         wcsv(d / 'axes.csv', AX[m])
     if not DRAW:
-        return summary(r, m, P, d, I, extra, io, T)
+        return summary(r, m, P, d, I, extra, io, T, gone, len(spacers))
     with PdfPages(d / 'drawings.pdf', metadata={'CreationDate': None, 'Title': m}) as pdf:
         light = (
             {q['no'] for q in csv.DictReader(open(HERE / 'Frame/light.csv', encoding='utf-8'))}
@@ -753,12 +814,11 @@ def make(args, r=None, d=None):
             same.setdefault(sig, []).append(x)
         for v in same.values():
             sheet(pdf, m, v[0]['no'], dict(v[0], same=[x['no'] for x in v[1:]]), len(v))
-    return summary(r, m, P, d, I, extra, io, T)
+    return summary(r, m, P, d, I, extra, io, T, gone, len(spacers))
 
 
-def summary(r, m, P, d, I, extra, io, T):
-    old = REAL.get(m, set())
-    real = [j for j in r['joints'] if not {j['a'], j['b']} & old]
+def summary(r, m, P, d, I, extra, io, T, gone, spacers):
+    real = [j for j in r['joints'] if j['key'] not in gone]
     c = collections.Counter(j['joint']['type'] for j in real)
     sf = [j['joint']['SF'] for j in real if j['joint'].get('SF') and j['joint']['type'] == 'screw']
     W = [
@@ -792,7 +852,7 @@ def summary(r, m, P, d, I, extra, io, T):
         one_piece=c['one piece'],
         bonds=c['bond'],
         added_parts=added,
-        spacers=len(spacers),
+        spacers=spacers,
         min_screw_SF=round(min(sf), 2),
         steps=len(r['steps']),
         unplaced=len(r['open']),

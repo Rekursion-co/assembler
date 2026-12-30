@@ -175,6 +175,8 @@ def machine(m, src, bores, seq, joints, screws, errs):
                 continue
             if sum(h['joint'] == k for h in screws) != int(j['n']):
                 errs.append((m, n, 'screw count ' + k))
+            if j.get('replaced', '') not in ('', 'yes'):
+                continue  # these screws hold a bracket, and the drawn part is not there: undo.py tries their way among the real parts
             for h in screws:
                 if h['joint'] != k:
                     continue

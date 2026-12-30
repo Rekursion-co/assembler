@@ -4,7 +4,7 @@
 //!
 //! The order comes from design/src/undo.py, which goes the other way: it takes the finished machine apart.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use serde_json::Value;
 
@@ -147,7 +147,9 @@ pub fn run(d: &Design) -> Answer {
             out.extend(if whole.is_empty() { rest.split('+').flat_map(of).collect() } else { whole });
             out
         };
-        let mut due = wanted(d, &m.name, &joints, &nodes, &mut bad);
+        let none = HashSet::new();
+        let old = gone.get(&m.name).unwrap_or(&none);
+        let mut due = wanted(d, &m.name, &joints, old, &nodes, &mut bad);
         let poses: Vec<HashMap<&str, P3>> = std::iter::once(HashMap::new())
             .chain(array(&source[&m.name]["poses"]).iter().map(|p| {
                 let place = |v: &Value| [0, 1, 2].map(|k| v[k].as_f64().unwrap_or(0.0));
@@ -161,19 +163,18 @@ pub fn run(d: &Design) -> Answer {
         let later: BTreeSet<&str> = list.iter().filter(|r| &r["do"] == TOGETHER).map(|r| &r["part"]).collect();
         sets.keys().filter(|of| !later.contains(of.1.as_str())).for_each(|of| whole(&mut t, of));
         // plugs, bearings, glue and guides hold from the start too, unless a row names them
-        let ends = |j: &Row| (format!("p{}", &j["part_a"]), format!("p{}", &j["part_b"]));
         let known = |x: &str| there.iter().any(|b| b.node == x);
         let group = |x: &str| there.iter().find(|b| b.node == x).map(|b| b.group.clone());
         let mut plugs = vec![];
         for j in joints.iter().filter(|j| &j["replaced"] != "yes") {
-            let (a, b) = ends(j);
+            let ((a, name_a), (b, name_b)) = (side(j, "a", old), side(j, "b", old));
             let guide = &j["type"] == "plain slide" && j["fit"].is_empty() && group(&a) != group(&b);
             let holds = !LOOSE.contains(&&j["type"]) && !matches!(&j["type"], "screw" | "one piece");
             if known(&a) && known(&b) && (guide || holds) {
-                plugs.push((&j["name_a"], &j["name_b"], a, b));
+                plugs.push((name_a, name_b, a, b));
             }
         }
-        let named = |r: &Row, p: &(&str, &str, String, String)| &r["part"] == p.0 && &r["onto"] == p.1;
+        let named = |r: &Row, p: &(String, String, String, String)| r["part"] == p.0 && r["onto"] == p.1;
         let now = |r: &Row| matches!(&r["do"], "put together now" | "glue in the machine");
         plugs.iter().filter(|p| !list.iter().any(|r| now(r) && named(r, p))).for_each(|p| t.tie(&p.2, &p.3));
         rows += list.len();
@@ -261,11 +262,21 @@ pub fn run(d: &Design) -> Answer {
     }
 }
 
+/// The body on one side of a joint, and its name in the lists. Where a bracket has taken the screws of a drawn part, it is that bracket.
+fn side(j: &Row, s: &str, old: &HashSet<String>) -> (String, String) {
+    let (id, by) = (&j[format!("part_{s}").as_str()], &j["replaced"]);
+    if old.contains(id) && !matches!(by, "" | "yes") {
+        return (by.into(), by.into());
+    }
+    (format!("p{id}"), j[format!("name_{s}").as_str()].into())
+}
+
 /// Every screw that the machine really has.
 fn wanted(
     d: &Design,
     m: &str,
     joints: &[Row],
+    old: &HashSet<String>,
     nodes: &dyn Fn(&str) -> Vec<String>,
     bad: &mut Vec<String>,
 ) -> Vec<Screw> {
@@ -303,10 +314,11 @@ fn wanted(
         .collect();
     for r in d.rows(&format!("Machines/{m}/screws.csv")).iter().filter(|r| &r["replaced"] != "yes") {
         let Some(j) = named.get(&r["joint"]) else { continue };
-        let (a, b) = (format!("p{}", &r["head_part"]), format!("p{}", &r["thread_part"]));
+        let (a, b) = (side(j, "a", old), side(j, "b", old));
+        let (head, thread) = if r["head_part"] == j["part_a"] { (&a.0, &b.0) } else { (&b.0, &a.0) };
         out.push(Screw {
-            names: (j["name_a"].into(), j["name_b"].into()),
-            nodes: (vec![a], vec![b]),
+            nodes: (vec![head.clone()], vec![thread.clone()]),
+            names: (a.1, b.1),
             at: r.xyz(),
             face: r.xyz(),
             along: axis(&r["axis"]),
