@@ -1,6 +1,6 @@
 # N01: Build32 detail
 
-Digital detail is complete: 90 items (65 made, 23 bought), 67 screwed joints, lowest screw safety factor 2.1, 91 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 89 items (64 made, 23 bought), 67 screwed joints, lowest screw safety factor 2.1, 91 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 

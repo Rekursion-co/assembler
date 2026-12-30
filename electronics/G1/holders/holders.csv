@@ -1,4 +1,4 @@
 no,instead_of,machine,item,variant,result,size,fixing,hold,material,quantity,light_y,light_z
-G1,H126,N02,Beam sender,S,head with an open pocket,12x14x86,"sunk 1, as H126",tape under the board and two cable ties 2.5 mm,"nylon PA12 black, printed",32,2130.15,549.7
-G2,H125,N02,Beam receiver,R,head with an open pocket,12x14x86,"sunk 1, as H125",tape under the board and two cable ties 2.5 mm,"nylon PA12 black, printed",32,2130.15,549.7
-G3,,N02,Beam receiver,R,hood over the light end of G2,28.4x16.7x11.2,pushed over the head from above,"0.15 mm of room, one drop of glue","nylon PA12 black, printed",32,2130.15,549.7
+G1,H126,N02,Beam sender,S,head with an open pocket,12x14x86,"sunk 1, as H126",tape under the board and two cable ties 2.5 mm,"PETG black, printed",32,2130.15,549.7
+G2,H125,N02,Beam receiver,R,head with an open pocket,12x14x86,"sunk 1, as H125",tape under the board and two cable ties 2.5 mm,"PETG black, printed",32,2130.15,549.7
+G3,,N02,Beam receiver,R,hood over the light end of G2,28.4x16.7x11.2,pushed over the head from above,"0.15 mm of room, one drop of glue","PETG black, printed",32,2130.15,549.7

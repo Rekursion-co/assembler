@@ -1,6 +1,6 @@
 no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
-MI001,1,Pallet,6,EN AW-6082-T651,plate,25,240,500,"sawn to size, 0/+0.5",7.531,48.6,used mill of the workshop,used mill of the workshop,"plate 25 mm, milled on both sides if it is thicker"
-MI002,2,Front stop,6,C45+QT,flat,10,13,460,"sawn to size, 0/+0.5",0.4021,2.817,used mill of the workshop,mill cell,bar 16 x 16 or next to it
-MI003,3,Board,1,POM-C,sheet,5,55,146,cut to size,0.05661,0.05661,dealer cuts it to size,dealer cuts it to size,one sheet 5 x 1000 x 1000 is enough for six full pallets
-MI004,4,Bar,32,C45+QT,flat,15,14,460,"sawn to size, 0/+0.5, finished size 13 x 14 x 460",0.3855,24.27,used mill of the workshop,mill cell,bar 16 x 16 or next to it
-MI005,5,Jaw + Jaw 2 + Jaw 3 + Jaw 4 + Jaw 5 + Jaw 6 + Jaw 7 + Jaw 8 + Jaw 9 + Jaw 10 + Jaw 11 + Jaw 12 + Jaw 13 + Jaw 14 + Jaw 15 + Jaw 16 + Jaw 17 + Jaw 18 + Jaw 19 + Jaw 20 + Jaw 21 + Jaw 22 + Jaw 23,736,C45 bright,plate,4,11.6,12,"sawn to size, 0/+0.5",0.004099,3.217,used mill of the workshop,mill cell,"flat bar 12 x 4, 11 m with the saw cuts"
+PA001,1,Pallet,6,EN AW-6082-T651,plate,25,240,500,"sawn to size, 0/+0.5",7.531,48.6,used mill of the workshop,used mill of the workshop,"plate 25 mm, milled on both sides if it is thicker"
+PA002,2,Front stop,6,C45+QT,flat,10,13,460,"sawn to size, 0/+0.5",0.4021,2.817,used mill of the workshop,mill cell,bar 16 x 16 or next to it
+PA003,3,Board,1,POM-C,sheet,5,55,146,cut to size,0.05661,0.05661,dealer cuts it to size,dealer cuts it to size,one sheet 5 x 1000 x 1000 is enough for six full pallets
+PA004,4,Bar,32,C45+QT,flat,15,14,460,"sawn to size, 0/+0.5, finished size 13 x 14 x 460",0.3855,24.27,used mill of the workshop,mill cell,bar 16 x 16 or next to it
+PA005,5,Jaw + Jaw 2 + Jaw 3 + Jaw 4 + Jaw 5 + Jaw 6 + Jaw 7 + Jaw 8 + Jaw 9 + Jaw 10 + Jaw 11 + Jaw 12 + Jaw 13 + Jaw 14 + Jaw 15 + Jaw 16 + Jaw 17 + Jaw 18 + Jaw 19 + Jaw 20 + Jaw 21 + Jaw 22 + Jaw 23,736,C45 bright,plate,4,11.6,12,"sawn to size, 0/+0.5",0.004099,3.217,used mill of the workshop,mill cell,"flat bar 12 x 4, 11 m with the saw cuts"

@@ -44,7 +44,7 @@ feeds_N17_X1_idler_spacer,N17,N17/X1,Roof servo guide,"steel or brass, turned",8
 feeds_N17_X1_arm,N17,N17/X1,Roof servo guide,EN AW-6082,30.0x52.0x46.3,17.63,72.2,Goes through the slot in the roof when the slide is pushed in.,1
 feeds_N17_X1_head,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x6",30.0x23.0x6.0,3.76,4.1,"Screw it on the arm from above the roof, then lay both ends of the belt on it.",1
 feeds_N17_X1_belt_clamp,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x6",30.0x23.2x5.4,2.91,3.8,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
-feeds_N17_X1_cover,N17,N17/X1,Roof servo guide,"EN AW-6082, sheet 1.5 mm, folded",757.0x70.0x41.0,167.38,2172.6,"Covers the belt, so that nobody can reach into it. Open at the motor.",1
+feeds_N17_X1_cover,N17,N17/X1,Roof servo guide,"EN AW-5754-H22, sheet 1.5 mm, folded",757.0x70.0x41.0,167.38,2172.6,"Covers the belt, so that nobody can reach into it. Open at the motor.",1
 feeds_E-Conversion_Y1_bar_left,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, bar 35x28",28.0x310.0x35.0,299.01,303.8,"Top face milled flat within 0.02 mm. Twelve M3 threads for the rail, four M4 below for the plates of motor and idler. Three M4 screws, heads 20 mm deep.",1
 feeds_E-Conversion_Y1_bar_right,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, bar 35x28",28.0x310.0x35.0,299.01,303.8,"Top face milled flat within 0.02 mm. Twelve M3 threads for the rail, four M4 below for the plates of motor and idler. Three M4 screws, heads 20 mm deep. Glue the printed holders of the two limit switches to the outer side with epoxy, 23 to 37 mm and 263 to 277 mm from the front end, tops 1 mm under the upper edge. Roughen both faces first.",1
 feeds_E-Conversion_Y1_truck,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, plate 10 mm",160.0x100.0x10.0,157.74,160.0,"Eight M3 screws into the two carriages. Two M4 threads for the extension beam, its holes stay as drawn.",1
@@ -69,7 +69,7 @@ feeds_N20_Y2_a_arm,N20,N20/Y2,Belt way-1,EN AW-6082,18.0x20.0x37.9,13.41,13.6,"C
 feeds_N20_Y2_a_belt_clamp,N20,N20/Y2,Belt way-1,EN AW-6082,18.0x20.0x7.6,2.18,2.7,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
 feeds_N20_Y2_a_cradle,N20,N20/Y2,Belt way-1,EN AW-6082,11.8x33.0x21.0,7.89,8.2,The strap presses the actuator against it.,1
 feeds_N20_Y2_a_strap,N20,N20/Y2,Belt way-1,"steel, bright flat 3 mm",3.0x33.0x20.5,1.94,2.0,Screw it on before the arm.,1
-feeds_N20_Y2_a_guide_post,N20,N20/Y2,Belt way-1,"steel, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
+feeds_N20_Y2_a_guide_post,N20,N20/Y2,Belt way-1,"steel Cf53, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
 feeds_N20_Y2_a_lift_block,N20,N20/Y2,Belt way-1,EN AW-6082,34.0x31.0x10.0,9.77,10.5,Bore 8H7 for the bushing. The crossbar lies on it.,1
 feeds_N20_Y2_a_motor_plate,N20,N20/Y2,Belt way-1,"EN AW-6082, plate 8 mm",8.0x54.0x56.0,19.38,24.2,"The holes of the motor are slots, 4 mm long, to tension the belt.",1
 feeds_N20_Y2_a_idler,N20,N20/Y2,Belt way-1,"POM, turned",11.0x23.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
@@ -80,7 +80,7 @@ feeds_N20_Y2_b_arm,N20,N20/Y2,Belt way1,EN AW-6082,18.0x20.0x37.9,13.41,13.6,"Cl
 feeds_N20_Y2_b_belt_clamp,N20,N20/Y2,Belt way1,EN AW-6082,18.0x20.0x7.6,2.18,2.7,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
 feeds_N20_Y2_b_cradle,N20,N20/Y2,Belt way1,EN AW-6082,11.8x33.0x21.0,7.89,8.2,The strap presses the actuator against it.,1
 feeds_N20_Y2_b_strap,N20,N20/Y2,Belt way1,"steel, bright flat 3 mm",3.0x33.0x20.5,1.94,2.0,Screw it on before the arm.,1
-feeds_N20_Y2_b_guide_post,N20,N20/Y2,Belt way1,"steel, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
+feeds_N20_Y2_b_guide_post,N20,N20/Y2,Belt way1,"steel Cf53, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
 feeds_N20_Y2_b_lift_block,N20,N20/Y2,Belt way1,EN AW-6082,34.0x31.0x10.0,9.77,10.5,Bore 8H7 for the bushing. The crossbar lies on it.,1
 feeds_N20_Y2_b_motor_plate,N20,N20/Y2,Belt way1,"EN AW-6082, plate 8 mm",8.0x54.0x56.0,19.38,24.2,"The holes of the motor are slots, 4 mm long, to tension the belt.",1
 feeds_N20_Y2_b_idler,N20,N20/Y2,Belt way1,"POM, turned",11.0x23.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
@@ -271,17 +271,17 @@ feeds_N07_F13_idle_roll,N07,N07/F13,drive base,"POM, turned",30.0x30.0x30.0,15.1
 feeds_N07_F13_spring_block,N07,N07/F13,drive base,"EN AW-6082, bar",23.0x9.4x14.0,2.45,3.0,M5 set screw sets the spring.,1
 feeds_N07_scorer_a_body,N07,N07/X1,-1vacuum scorer,"EN AW-6082, bar",24.0x27.0x30.0,9.31,19.4,Two walls carry the pins of the levers. Screwed to the slide before the levers go in.,1
 feeds_N07_scorer_a_lever_left,N07,N07/X1,-1vacuum scorer,"steel C45, milled",16.5x8.3x45.9,2.72,6.3,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
-feeds_N07_scorer_a_blade_left,N07,N07/X1,-1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_a_blade_left,N07,N07/X1,-1vacuum scorer,"tool steel 1.2842, 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
 feeds_N07_scorer_a_lever_right,N07,N07/X1,-1vacuum scorer,"steel C45, milled",17.6x8.3x45.9,2.84,6.7,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
-feeds_N07_scorer_a_blade_right,N07,N07/X1,-1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_a_blade_right,N07,N07/X1,-1vacuum scorer,"tool steel 1.2842, 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
 feeds_N07_scorer_a_cam_bar,N07,N07/X1,-1vacuum scorer,"steel, bright flat 9x4",32.0x9.0x4.0,1.04,1.2,Stands still. Oil it lightly. The last 0.35 mm of its width sets the depth of the cut: lap it to size on sample wires.,1
 feeds_N07_scorer_a_bridge,N07,N07/X1,-1vacuum scorer,"steel, bright flat",5.6x50.0x9.0,1.82,2.5,Across the slide. Screwed to the two strips of the housing: drill them together.,1
 feeds_N07_scorer_a_funnel,N07,N07/X1,-1vacuum scorer,"PETG, printed",9.4x20.0x9.8,0.78,1.8,"Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.",1
 feeds_N07_scorer_b_body,N07,N07/X1,1vacuum scorer,"EN AW-6082, bar",24.0x27.0x30.0,9.31,19.4,Two walls carry the pins of the levers. Screwed to the slide before the levers go in.,1
 feeds_N07_scorer_b_lever_left,N07,N07/X1,1vacuum scorer,"steel C45, milled",16.5x8.3x45.9,2.72,6.3,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
-feeds_N07_scorer_b_blade_left,N07,N07/X1,1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_b_blade_left,N07,N07/X1,1vacuum scorer,"tool steel 1.2842, 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
 feeds_N07_scorer_b_lever_right,N07,N07/X1,1vacuum scorer,"steel C45, milled",17.6x8.3x45.9,2.84,6.7,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
-feeds_N07_scorer_b_blade_right,N07,N07/X1,1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_b_blade_right,N07,N07/X1,1vacuum scorer,"tool steel 1.2842, 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
 feeds_N07_scorer_b_cam_bar,N07,N07/X1,1vacuum scorer,"steel, bright flat 9x4",32.0x9.0x4.0,1.04,1.2,Stands still. Oil it lightly. The last 0.35 mm of its width sets the depth of the cut: lap it to size on sample wires.,1
 feeds_N07_scorer_b_bridge,N07,N07/X1,1vacuum scorer,"steel, bright flat",5.6x50.0x9.0,1.82,2.5,Across the slide. Screwed to the two strips of the housing: drill them together.,1
 feeds_N07_scorer_b_funnel,N07,N07/X1,1vacuum scorer,"PETG, printed",9.4x20.0x9.8,0.78,1.8,"Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.",1
@@ -306,13 +306,13 @@ feeds_E-Winder_coupler_sleeve,E-Winder,,Coupler,"steel, bright flat bar 12x10 mm
 feeds_N13_toggle_0_body,N13,,Toggle0,"steel, bright flat 30x50",30.0x50.0x64.1,68.74,96.2,Bore 6H7 through both cheeks. Mill the channel 14.1 wide for the ram.,1
 feeds_N13_toggle_0_cover,N13,,Toggle0,steel 5 mm,30.0x31.0x5.0,4.47,4.7,"Closes the channel, the ram moves freely under it.",1
 feeds_N13_toggle_0_pin,N13,,Toggle0,"steel, dowel pin 6x30",30.0x6.0x6.0,0.85,1.1,Glued into the cam.,1
-feeds_N13_toggle_0_cam,N13,,Toggle0,"silver steel, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
+feeds_N13_toggle_0_cam,N13,,Toggle0,"silver steel 1.2210, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
 feeds_N13_toggle_0_ram,N13,,Toggle0,"steel, bright 14x14",14.0x92.0x14.0,16.9,18.0,Groove below for the spring that pulls it back. M6 thread in front.,1
 feeds_N13_toggle_0_stop_pin,N13,,Toggle0,"steel, dowel pin 3x12",3.0x3.0x12.1,0.09,0.1,,1
 feeds_N13_toggle_1_body,N13,,Toggle1,"steel, bright flat 30x50",30.0x50.0x64.1,68.74,96.2,Bore 6H7 through both cheeks. Mill the channel 14.1 wide for the ram.,1
 feeds_N13_toggle_1_cover,N13,,Toggle1,steel 5 mm,30.0x31.0x5.0,4.47,4.7,"Closes the channel, the ram moves freely under it.",1
 feeds_N13_toggle_1_pin,N13,,Toggle1,"steel, dowel pin 6x30",30.0x6.0x6.0,0.85,1.1,Glued into the cam.,1
-feeds_N13_toggle_1_cam,N13,,Toggle1,"silver steel, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
+feeds_N13_toggle_1_cam,N13,,Toggle1,"silver steel 1.2210, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
 feeds_N13_toggle_1_ram,N13,,Toggle1,"steel, bright 14x14",14.0x92.0x14.0,16.9,18.0,Groove below for the spring that pulls it back. M6 thread in front.,1
 feeds_N13_toggle_1_stop_pin,N13,,Toggle1,"steel, dowel pin 3x12",3.0x3.0x12.1,0.09,0.1,,1
 feeds_N15_feedsocket_face,N15,,feedsocket,"EN AW-6082, turned",18.0x35.0x18.0,4.41,11.3,"M12x1 thread behind the plate, nut and hose. Groove for an O-ring 10x2, 1.5 deep.",1
@@ -326,18 +326,18 @@ feeds_N16_print_bar_end_right,N16,,Enclosed print bar,POM 3 mm,3.0x16.2x48.4,2.2
 feeds_N16_projector_housing,N16,,SPI projector,"PETG, printed black",80.0x100.0x82.0,388.21,656.0,"Bore for a lens M12x0.5 with a brass insert, slot for the film frame, air slots at the side. Paint the inside matt black.",1
 feeds_N16_projector_film_frame,N16,,SPI projector,"PETG, printed",27.6x67.8x2.9,4.52,5.4,Holds the stripe film between two cover glasses 24x24x0.15. Pull it out to the front.,1
 feeds_N16_projector_lid,N16,,SPI projector,"EN AW-6082, plate 4 mm",80.0x100.0x4.0,31.47,32.0,Cools the lamp. Hangs under the bridge on four M5 screws.,1
-feeds_N17_outer_guide_0_channel,N17,,outer cable guide -120,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_outer_guide_1_channel,N17,,outer cable guide 111,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_inner_guide_0_channel,N17,,inner cable guide -120,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_inner_guide_1_channel,N17,,inner cable guide 111,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-6082, sheet 1 mm, folded",5.6x221.6x70.0,16.43,86.9,Five for each screen. Fold both edges the opposite way by 3 mm: they hook into the next leaf.,10
+feeds_N17_outer_guide_0_channel,N17,,outer cable guide -120,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_outer_guide_1_channel,N17,,outer cable guide 111,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_inner_guide_0_channel,N17,,inner cable guide -120,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_inner_guide_1_channel,N17,,inner cable guide 111,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-5754-H22, sheet 1 mm, folded",5.6x221.6x70.0,16.43,86.9,Five for each screen. Fold both edges the opposite way by 3 mm: they hook into the next leaf.,10
 feeds_N17_cup_pad,N17,,Cup -720 -48,"closed-cell sponge rubber EPDM, 10 mm",60.0x60.0x10.0,8.64,36.0,Cut with a sharp tube or a printed template. Glue it to the manifold.,4
 feeds_E-Drive_spring_array_block,E-Drive,,Spring array,glass-epoxy G10,60.0x21.0x15.0,18.04,18.9,Drill the ten holes in one setting. Press the sleeves in until they stand flush.,1
 feeds_E-Harness_test_block_block,E-Harness,,test module,POM,15.0x30.0x14.0,5.92,6.3,,1
 feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.0x32.0x99.0,41.7,101.3,"Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6P9, 3.5 deep, for the pinion. The shoulder of 26 mm sits on the inner ring of the bearing. Order from below: pinion with its hub up and its set screw on the key, ring, bearing.",1
 feeds_N01_stub_shaft_distance_ring,N01,,Travel pinion,"steel, turned",26.0x26.0x5.0,1.07,3.4,Between the hub of the pinion and the inner ring of the bearing.,1
 feeds_N01_stub_shaft_bearing_plate,N01,,Travel pinion,"EN AW-6082, plate 16 mm",92.0x53.4x14.0,31.22,68.8,"Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.",1
-feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,"steel 2 mm, hardened",10.0x2.0x33.0,0.62,0.7,Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.,8
+feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,EN 1.4310 spring strip 2 mm,10.0x2.0x33.0,0.62,0.7,Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.,8
 feeds_belt_clamp_toothed_plate,N17,,Roof servo guide,EN AW-6082,25.0x22.0x6.0,2.97,3.3,"Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.",14
 feeds_belt_clamp_flat_plate,N17,,Roof servo guide,steel 4 mm,25.0x22.0x4.0,2.13,2.2,,14
 feeds_reducing_bush_bush,N19,,Cascade 0 0,steel tube 5x0.5,5.0x5.0x12.0,0.08,0.3,,2

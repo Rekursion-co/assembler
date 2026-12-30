@@ -1001,59 +1001,206 @@ S-Service-cassette_Z3_BrakeLift_coupling_housing,Stages/drives.pdf,494,coupling 
 S-Service-cassette_Z3_BrakeLift_fixed_block,Stages/drives.pdf,495,fixed block,EN AW-6082-T6,1,12,12,6,1,0
 S-Service-cassette_Z3_BrakeLift_nut,Stages/drives.pdf,496,nut,EN AW-7075-T6,1,7,7,6,0,0
 S-Service-cassette_Z3_BrakeLift_rail,Stages/drives.pdf,497,rail,EN AW-6082-T6,1,3,3,3,0,0
-H005_A-Lead-comb_Electric_gripper_L,Holders/holders.pdf,1,holder,EN AW-6082-T6,1,0,0,0,0,0
-H006_A-Lead-comb_Electric_gripper_R,Holders/holders.pdf,2,holder,EN AW-6082-T6,1,0,0,0,0,0
-H011_A-Regrip-cradle_nest-1_sense,Holders/holders.pdf,3,holder,EN AW-6082-T6,1,0,0,0,0,0
-H012_A-Regrip-cradle_nest1_sense,Holders/holders.pdf,4,holder,EN AW-6082-T6,1,0,0,0,0,0
-H019_A-Service-holder_spring_locknew-1,Holders/holders.pdf,5,holder,EN AW-6082-T6,1,1,1,1,0,0
-H020_A-Service-holder_spring_locknew1,Holders/holders.pdf,6,holder,EN AW-6082-T6,1,1,1,1,0,0
-H021_A-Service-holder_spring_lockold-1,Holders/holders.pdf,7,holder,EN AW-6082-T6,1,1,1,1,0,0
-H022_A-Service-holder_spring_lockold1,Holders/holders.pdf,8,holder,EN AW-6082-T6,1,1,1,1,0,0
-H032_C-Forge-verification_force_cell,Holders/holders.pdf,9,holder,EN AW-6082-T6,1,0,0,0,0,0
-H033_C-Forge-verification_independent_recorder,Holders/holders.pdf,10,holder,EN AW-6082-T6,1,4,4,0,0,0
-H034_C-Forge-verification_pattern_driver,Holders/holders.pdf,11,holder,EN AW-6082-T6,1,4,4,0,0,0
-H043_C-Receiver-adapter_force_cell,Holders/holders.pdf,12,holder,EN AW-6082-T6,1,0,0,0,0,0
-H051_E-Distribution_Disconnect_A,Holders/holders.pdf,13,holder,EN AW-6082-T6,1,4,4,0,0,0
-H052_E-Distribution_Disconnect_B,Holders/holders.pdf,14,holder,EN AW-6082-T6,1,4,4,0,0,0
-H057_E-Harness_Electric_gripper_L,Holders/holders.pdf,15,holder,EN AW-6082-T6,1,0,0,0,0,0
-H058_E-Harness_Electric_gripper_R,Holders/holders.pdf,16,holder,EN AW-6082-T6,1,0,0,0,0,0
-H060_E-Linear_force_bridge,Holders/holders.pdf,17,holder,EN AW-6082-T6,1,2,2,0,0,0
-H064_E-Metrology_lower_centre_and_braked_bearings,Holders/holders.pdf,18,holder,EN AW-6082-T6,1,4,4,0,0,0
-H067_E-Rotary_braked_bearing_cassette,Holders/holders.pdf,19,holder,EN AW-6082-T6,1,4,4,0,0,0
-H078_H-Assembly-jig_load_cell-120,Holders/holders.pdf,20,holder,EN AW-6082-T6,1,4,4,0,0,0
-H079_H-Assembly-jig_load_cell120,Holders/holders.pdf,21,holder,EN AW-6082-T6,1,4,4,0,0,0
-H087_H-Datum-fixture_Load_cell0,Holders/holders.pdf,22,holder,EN AW-6082-T6,1,5,5,1,0,0
-H088_H-Datum-fixture_Load_cell1,Holders/holders.pdf,23,holder,EN AW-6082-T6,1,5,5,1,0,0
-H089_H-Datum-fixture_Load_cell2,Holders/holders.pdf,24,holder,EN AW-6082-T6,1,5,5,1,0,0
-H097_H-Form-press_Load_cell,Holders/holders.pdf,25,holder,EN AW-6082-T6,1,0,0,0,0,0
-H103_H-Stock-saw_EPM_coupler,Holders/holders.pdf,26,holder,EN AW-6082-T6,1,0,0,0,0,0
-H109_L-Dispatch-station_Journal_controller,Holders/holders.pdf,27,holder,EN AW-6082-T6,1,12,12,0,0,0
-H112_L-Issue-rack_scale,Holders/holders.pdf,28,holder,EN AW-6082-T6,1,30,30,0,0,0
-H114_L-Lot-gate_Receipt_controller,Holders/holders.pdf,29,holder,EN AW-6082-T6,1,12,12,0,0,0
-H115_L-Recovery-bench_6061_scale,Holders/holders.pdf,30,holder,EN AW-6082-T6,1,24,24,6,0,0
-H118_L-Recovery-bench_Grade_scale,Holders/holders.pdf,31,holder,EN AW-6082-T6,1,24,24,6,0,0
-H120_L-Recovery-bench_Reuse_scale,Holders/holders.pdf,32,holder,EN AW-6082-T6,1,24,24,6,0,0
-H134_N03_loadCell,Holders/holders.pdf,33,holder,EN AW-6082-T6,1,3,3,3,0,0
-H145_N06_Load_cell-1,Holders/holders.pdf,34,holder,EN AW-6082-T6,1,16,16,4,0,0
-H146_N06_Load_cell1,Holders/holders.pdf,35,holder,EN AW-6082-T6,1,16,16,4,0,0
-H152_N09_Filtered_cooling_inlet,Holders/holders.pdf,36,holder,EN AW-6082-T6,1,0,0,0,0,0
-H169_N14_force_cell,Holders/holders.pdf,37,holder,EN AW-6082-T6,1,2,2,2,0,0
-H170_N15_feed_NC_valve,Holders/holders.pdf,38,holder,EN AW-6082-T6,1,4,4,0,0,0
-H171_N15_load_button,Holders/holders.pdf,39,holder,EN AW-6082-T6,1,4,4,0,0,0
-H172_N15_return_NC_valve,Holders/holders.pdf,40,holder,EN AW-6082-T6,1,4,4,0,0,0
-H178_N17_Inner_leaf_winch,Holders/holders.pdf,41,holder,EN AW-6082-T6,1,6,6,6,0,0
-H179_N17_Outer_leaf_winch,Holders/holders.pdf,42,holder,EN AW-6082-T6,1,6,6,6,0,0
-H194_S-Reference-witness_Balance-100,Holders/holders.pdf,43,holder,EN AW-6082-T6,1,2,2,0,0,0
-H195_S-Reference-witness_Balance0,Holders/holders.pdf,44,holder,EN AW-6082-T6,1,2,2,0,0,0
-H196_S-Reference-witness_Balance100,Holders/holders.pdf,45,holder,EN AW-6082-T6,1,2,2,0,0,0
-H202_S-Service-cassette_FluxLatch,Holders/holders.pdf,46,holder,EN AW-6082-T6,1,0,0,0,0,0
-H203_S-Service-cassette_LLoad,Holders/holders.pdf,47,holder,EN AW-6082-T6,1,6,6,0,0,0
-H204_S-Service-cassette_RLoad,Holders/holders.pdf,48,holder,EN AW-6082-T6,1,6,6,0,0,0
-H206_S-Utility-witness_Base_peak_integrator,Holders/holders.pdf,49,holder,EN AW-6082-T6,1,4,4,0,0,0
-H207_S-Utility-witness_Dry_state_recorder,Holders/holders.pdf,50,holder,EN AW-6082-T6,1,4,4,0,0,0
-H208_S-Utility-witness_Journal_RTC,Holders/holders.pdf,51,holder,EN AW-6082-T6,1,4,4,0,0,0
-H210_S-Utility-witness_Process_peak_integrator,Holders/holders.pdf,52,holder,EN AW-6082-T6,1,4,4,0,0,0
-H211_S-Utility-witness_Service_peak_integrator,Holders/holders.pdf,53,holder,EN AW-6082-T6,1,4,4,0,0,0
+H001_A-Datum-press_Depth_readhead,Holders/holders.pdf,1,holder,"PETG, printed",1,0,0,0,0,0
+H002_A-Datum-press_Latching_magnet,Holders/holders.pdf,2,holder,"PETG, printed",1,2,2,0,0,0
+H004_A-Datum-press_Seat_switch,Holders/holders.pdf,3,holder,"PETG, printed",1,0,0,0,0,0
+H005_A-Lead-comb_Electric_gripper_L,Holders/holders.pdf,4,holder,EN AW-6082-T6,1,0,0,0,0,0
+H006_A-Lead-comb_Electric_gripper_R,Holders/holders.pdf,5,holder,EN AW-6082-T6,1,0,0,0,0,0
+H007_A-Lead-comb_inspection_line_camera,Holders/holders.pdf,6,holder,"PETG, printed",1,4,4,0,0,0
+H008_A-Regrip-cradle_Profile_camera,Holders/holders.pdf,7,holder,"PETG, printed",1,0,0,0,0,0
+H009_A-Regrip-cradle_hook-1_probe,Holders/holders.pdf,8,holder,"PETG, printed",1,2,2,0,0,0
+H010_A-Regrip-cradle_hook1_probe,Holders/holders.pdf,9,holder,"PETG, printed",1,2,2,0,0,0
+H011_A-Regrip-cradle_nest-1_sense,Holders/holders.pdf,10,holder,EN AW-6082-T6,1,0,0,0,0,0
+H012_A-Regrip-cradle_nest1_sense,Holders/holders.pdf,11,holder,EN AW-6082-T6,1,0,0,0,0,0
+H013_A-Service-holder_camera-1,Holders/holders.pdf,12,holder,"PETG, printed",1,2,2,0,0,0
+H014_A-Service-holder_camera1,Holders/holders.pdf,13,holder,"PETG, printed",1,3,0,0,0,0
+H015_A-Service-holder_load_stopnew-1,Holders/holders.pdf,14,holder,"PETG, printed",1,2,2,0,0,0
+H016_A-Service-holder_load_stopnew1,Holders/holders.pdf,15,holder,"PETG, printed",1,2,2,0,0,0
+H017_A-Service-holder_load_stopold-1,Holders/holders.pdf,16,holder,"PETG, printed",1,2,2,0,0,0
+H018_A-Service-holder_load_stopold1,Holders/holders.pdf,17,holder,"PETG, printed",1,2,2,0,0,0
+H019_A-Service-holder_spring_locknew-1,Holders/holders.pdf,18,holder,EN AW-6082-T6,1,1,1,1,0,0
+H020_A-Service-holder_spring_locknew1,Holders/holders.pdf,19,holder,EN AW-6082-T6,1,1,1,1,0,0
+H021_A-Service-holder_spring_lockold-1,Holders/holders.pdf,20,holder,EN AW-6082-T6,1,1,1,1,0,0
+H022_A-Service-holder_spring_lockold1,Holders/holders.pdf,21,holder,EN AW-6082-T6,1,1,1,1,0,0
+H023_C-Board-production_Camera,Holders/holders.pdf,22,holder,"PETG, printed",1,0,0,0,0,0
+H024_C-Board-production_Seat_optical_switch-1,Holders/holders.pdf,23,holder,"PETG, printed",1,2,2,2,0,0
+H025_C-Board-production_Seat_optical_switch1,Holders/holders.pdf,24,holder,"PETG, printed",1,2,2,2,0,0
+H026_C-Board-production_Strobe,Holders/holders.pdf,25,holder,"PETG, printed",1,0,0,0,0,0
+H028_C-Dry-pattern-bench_telecentric,Holders/holders.pdf,26,holder,"PETG, printed",1,0,0,0,0,0
+H029_C-Dry-pattern-bench_vision,Holders/holders.pdf,27,holder,"PETG, printed",1,0,0,0,0,0
+H030_C-Dry-pattern-bench_web_encoder,Holders/holders.pdf,28,holder,"PETG, printed",1,6,6,2,0,0
+H031_C-Forge-verification_depth_gauge,Holders/holders.pdf,29,holder,"PETG, printed",1,0,0,0,0,0
+H032_C-Forge-verification_force_cell,Holders/holders.pdf,30,holder,EN AW-6082-T6,1,0,0,0,0,0
+H033_C-Forge-verification_independent_recorder,Holders/holders.pdf,31,holder,EN AW-6082-T6,1,4,4,0,0,0
+H034_C-Forge-verification_pattern_driver,Holders/holders.pdf,32,holder,EN AW-6082-T6,1,4,4,0,0,0
+H035_C-Forge-verification_vision,Holders/holders.pdf,33,holder,"PETG, printed",1,3,0,0,0,0
+H036_C-Offline-controls_Controller0,Holders/holders.pdf,34,holder,"PETG, printed",1,2,2,0,0,0
+H037_C-Offline-controls_Controller1,Holders/holders.pdf,35,holder,"PETG, printed",1,2,2,0,0,0
+H038_C-Offline-controls_Flux_probe,Holders/holders.pdf,36,holder,"PETG, printed",1,0,0,0,0,0
+H039_C-Offline-controls_Reader,Holders/holders.pdf,37,holder,"PETG, printed",1,0,0,0,0,0
+H040_C-Offline-controls_Seat_detector,Holders/holders.pdf,38,holder,"PETG, printed",1,0,0,0,0,0
+H041_C-Offline-controls_Switch_magnet,Holders/holders.pdf,39,holder,"PETG, printed",1,4,4,4,0,0
+H042_C-Passive-scanner_Camera,Holders/holders.pdf,40,holder,"PETG, printed",1,8,8,0,0,0
+H043_C-Receiver-adapter_force_cell,Holders/holders.pdf,41,holder,EN AW-6082-T6,1,0,0,0,0,0
+H044_C-Receiver-adapter_reader,Holders/holders.pdf,42,holder,"PETG, printed",1,2,2,2,0,0
+H045_E-Conversion_Darkfield-1,Holders/holders.pdf,43,holder,"PETG, printed",1,0,0,0,0,0
+H046_E-Conversion_Darkfield1,Holders/holders.pdf,44,holder,"PETG, printed",1,0,0,0,0,0
+H047_E-Conversion_Limit-1,Holders/holders.pdf,45,holder,"PETG, printed",1,0,0,0,0,0
+H048_E-Conversion_Limit1,Holders/holders.pdf,46,holder,"PETG, printed",1,0,0,0,0,0
+H049_E-Conversion_RGB_depth_camera,Holders/holders.pdf,47,holder,"PETG, printed",1,2,2,2,0,0
+H050_E-Distribution_Code_reader,Holders/holders.pdf,48,holder,"PETG, printed",1,2,2,2,0,0
+H051_E-Distribution_Disconnect_A,Holders/holders.pdf,49,holder,EN AW-6082-T6,1,4,4,0,0,0
+H052_E-Distribution_Disconnect_B,Holders/holders.pdf,50,holder,EN AW-6082-T6,1,4,4,0,0,0
+H053_E-Distribution_Seat_laser,Holders/holders.pdf,51,holder,"PETG, printed",1,2,2,2,0,0
+H054_E-Drive_Index_head,Holders/holders.pdf,52,holder,"PETG, printed",1,2,2,0,0,0
+H055_E-Drive_Park_sensor,Holders/holders.pdf,53,holder,"PETG, printed",1,4,4,0,0,0
+H056_E-Drive_Seat_sensor,Holders/holders.pdf,54,holder,"PETG, printed",1,2,2,0,0,0
+H057_E-Harness_Electric_gripper_L,Holders/holders.pdf,55,holder,EN AW-6082-T6,1,0,0,0,0,0
+H058_E-Harness_Electric_gripper_R,Holders/holders.pdf,56,holder,EN AW-6082-T6,1,0,0,0,0,0
+H060_E-Linear_force_bridge,Holders/holders.pdf,57,holder,EN AW-6082-T6,1,2,2,0,0,0
+H061_E-Linear_optical_gap_and_Hall_head,Holders/holders.pdf,58,holder,"PETG, printed",1,4,4,4,0,0
+H062_E-Metrology_face_laser,Holders/holders.pdf,59,holder,"PETG, printed",1,4,0,0,0,0
+H063_E-Metrology_index_camera,Holders/holders.pdf,60,holder,"PETG, printed",1,3,0,0,0,0
+H064_E-Metrology_lower_centre_and_braked_bearings,Holders/holders.pdf,61,holder,EN AW-6082-T6,1,4,4,0,0,0
+H065_E-Metrology_radial_laser-80,Holders/holders.pdf,62,holder,"PETG, printed",1,6,1,0,0,0
+H066_E-Metrology_radial_laser60,Holders/holders.pdf,63,holder,"PETG, printed",1,6,2,0,0,0
+H067_E-Rotary_braked_bearing_cassette,Holders/holders.pdf,64,holder,EN AW-6082-T6,1,4,4,0,0,0
+H068_E-Rotary_radial_Hall_pair,Holders/holders.pdf,65,holder,"PETG, printed",1,0,0,0,0,0
+H069_E-Rotary_rim_gauge,Holders/holders.pdf,66,holder,"PETG, printed",1,1,1,1,0,0
+H070_E-Storage_Flag_reader,Holders/holders.pdf,67,holder,"PETG, printed",1,0,0,0,0,0
+H071_E-Storage_Latching_magnet-1,Holders/holders.pdf,68,holder,"PETG, printed",1,0,0,0,0,0
+H072_E-Storage_Latching_magnet1,Holders/holders.pdf,69,holder,"PETG, printed",1,0,0,0,0,0
+H073_E-Storage_Seat_sensor_plate,Holders/holders.pdf,70,holder,"PETG, printed",1,12,12,0,0,0
+H074_E-Storage_Telemetry_imager,Holders/holders.pdf,71,holder,"PETG, printed",1,0,0,0,0,0
+H075_E-Winder_Load_eye,Holders/holders.pdf,72,holder,"PETG, printed",1,2,2,0,0,0
+H076_H-Assembly-jig_gap_sensor-120,Holders/holders.pdf,73,holder,"PETG, printed",1,6,2,0,0,0
+H077_H-Assembly-jig_gap_sensor120,Holders/holders.pdf,74,holder,"PETG, printed",1,6,2,0,0,0
+H078_H-Assembly-jig_load_cell-120,Holders/holders.pdf,75,holder,EN AW-6082-T6,1,4,4,0,0,0
+H079_H-Assembly-jig_load_cell120,Holders/holders.pdf,76,holder,EN AW-6082-T6,1,4,4,0,0,0
+H080_H-Assembly-jig_magnetic_holder-25,Holders/holders.pdf,77,holder,"PETG, printed",1,1,1,1,0,0
+H081_H-Assembly-jig_magnetic_holder25,Holders/holders.pdf,78,holder,"PETG, printed",1,1,1,1,0,0
+H084_H-Datum-fixture_Comparator2,Holders/holders.pdf,79,holder,"PETG, printed",1,4,1,1,0,0
+H085_H-Datum-fixture_Fiducial_camera-1,Holders/holders.pdf,80,holder,"PETG, printed",1,4,1,1,0,0
+H086_H-Datum-fixture_Fiducial_camera1,Holders/holders.pdf,81,holder,"PETG, printed",1,4,1,1,0,0
+H087_H-Datum-fixture_Load_cell0,Holders/holders.pdf,82,holder,EN AW-6082-T6,1,5,5,1,0,0
+H088_H-Datum-fixture_Load_cell1,Holders/holders.pdf,83,holder,EN AW-6082-T6,1,5,5,1,0,0
+H089_H-Datum-fixture_Load_cell2,Holders/holders.pdf,84,holder,EN AW-6082-T6,1,5,5,1,0,0
+H090_H-Finger-jig_lock_sensor-1,Holders/holders.pdf,85,holder,"PETG, printed",1,2,2,0,0,0
+H091_H-Finger-jig_lock_sensor1,Holders/holders.pdf,86,holder,"PETG, printed",1,2,2,0,0,0
+H092_H-Finger-jig_profile_camera-1,Holders/holders.pdf,87,holder,"PETG, printed",1,2,2,0,0,0
+H093_H-Finger-jig_profile_camera1,Holders/holders.pdf,88,holder,"PETG, printed",1,2,2,0,0,0
+H094_H-Finishing_Witness_optics,Holders/holders.pdf,89,holder,"PETG, printed",1,0,0,0,0,0
+H095_H-Form-press_Angle_camera,Holders/holders.pdf,90,holder,"PETG, printed",1,2,2,2,0,0
+H096_H-Form-press_Datum_probe,Holders/holders.pdf,91,holder,"PETG, printed",1,0,0,0,0,0
+H097_H-Form-press_Load_cell,Holders/holders.pdf,92,holder,EN AW-6082-T6,1,0,0,0,0,0
+H098_H-Form-press_Thickness_laser,Holders/holders.pdf,93,holder,"PETG, printed",1,5,2,0,0,0
+H099_H-Mill-drill_Part_eye,Holders/holders.pdf,94,holder,"PETG, printed",1,6,6,2,0,0
+H100_H-Polymer_IR_and_profile,Holders/holders.pdf,95,holder,"ASA, printed",1,0,0,0,0,0
+H101_H-Polymer_Shutter_hoist_motor,Holders/holders.pdf,96,holder,"ASA, printed",1,2,2,2,0,0
+H102_H-Polymer_heater,Holders/holders.pdf,97,holder,"ASA, printed",1,2,2,0,0,0
+H103_H-Stock-saw_EPM_coupler,Holders/holders.pdf,98,holder,EN AW-6082-T6,1,0,0,0,0,0
+H104_H-Stock-saw_Encoded_stop,Holders/holders.pdf,99,holder,"PETG, printed",1,4,4,0,0,0
+H105_H-Stock-saw_Lot_and_length_camera,Holders/holders.pdf,100,holder,"PETG, printed",1,2,2,2,0,0
+H106_H-Turning_Optical_gauge,Holders/holders.pdf,101,holder,"PETG, printed",1,2,2,0,0,0
+H107_L-Dispatch-station_Home_switch,Holders/holders.pdf,102,holder,"PETG, printed",1,0,0,0,0,0
+H109_L-Dispatch-station_Journal_controller,Holders/holders.pdf,103,holder,EN AW-6082-T6,1,12,12,0,0,0
+H110_L-Dispatch-station_Strobe,Holders/holders.pdf,104,holder,"PETG, printed",1,0,0,0,0,0
+H111_L-Issue-rack_code_imager,Holders/holders.pdf,105,holder,"PETG, printed",1,3,3,0,0,0
+H112_L-Issue-rack_scale,Holders/holders.pdf,106,holder,EN AW-6082-T6,1,30,30,0,0,0
+H113_L-Lot-gate_Reader,Holders/holders.pdf,107,holder,"PETG, printed",1,5,2,2,0,0
+H114_L-Lot-gate_Receipt_controller,Holders/holders.pdf,108,holder,EN AW-6082-T6,1,12,12,0,0,0
+H115_L-Recovery-bench_6061_scale,Holders/holders.pdf,109,holder,EN AW-6082-T6,1,24,24,6,0,0
+H116_L-Recovery-bench_Code_and_witness_camera,Holders/holders.pdf,110,holder,"PETG, printed",1,4,4,0,0,0
+H117_L-Recovery-bench_Flux_sensor,Holders/holders.pdf,111,holder,"PETG, printed",1,1,1,1,0,0
+H118_L-Recovery-bench_Grade_scale,Holders/holders.pdf,112,holder,EN AW-6082-T6,1,24,24,6,0,0
+H119_L-Recovery-bench_Latching_magnet,Holders/holders.pdf,113,holder,"PETG, printed",1,2,2,2,0,0
+H120_L-Recovery-bench_Reuse_scale,Holders/holders.pdf,114,holder,EN AW-6082-T6,1,24,24,6,0,0
+H121_N01_Part_eye,Holders/holders.pdf,115,holder,"PETG, printed",1,6,6,2,0,0
+H125_N02_Beam_receiver,Holders/holders.pdf,116,holder,"PETG, printed",32,2,2,0,0,0
+H126_N02_Beam_sender,Holders/holders.pdf,117,holder,"PETG, printed",32,2,2,0,0,0
+H127_N02_Dock_code,Holders/holders.pdf,118,holder,"PETG, printed",32,4,4,0,0,0
+H128_N02_Left_seat_switch,Holders/holders.pdf,119,holder,"PETG, printed",32,2,2,0,0,0
+H129_N02_Lock_prox,Holders/holders.pdf,120,holder,"PETG, printed",32,2,2,0,0,0
+H130_N02_Rear_seat_switch,Holders/holders.pdf,121,holder,"PETG, printed",32,2,2,0,0,0
+H131_N02_Release_prox,Holders/holders.pdf,122,holder,"PETG, printed",32,2,2,0,0,0
+H132_N02_Right_seat_switch,Holders/holders.pdf,123,holder,"PETG, printed",32,2,2,0,0,0
+H133_N02_Spring_return_push_solenoid,Holders/holders.pdf,124,holder,"PETG, printed",32,4,4,0,0,0
+H134_N03_loadCell,Holders/holders.pdf,125,holder,EN AW-6082-T6,1,3,3,3,0,0
+H135_N03_stackProbe,Holders/holders.pdf,126,holder,"PETG, printed",1,4,4,0,0,0
+H136_N04_probe0,Holders/holders.pdf,127,holder,"PETG, printed",1,1,1,1,0,0
+H137_N04_probe1,Holders/holders.pdf,128,holder,"PETG, printed",1,1,1,1,0,0
+H138_N04_probe2,Holders/holders.pdf,129,holder,"PETG, printed",1,1,1,1,0,0
+H139_N04_strobed_camera,Holders/holders.pdf,130,holder,"PETG, printed",1,2,2,2,0,0
+H140_N05_Part_eye,Holders/holders.pdf,131,holder,"PETG, printed",1,4,4,4,0,0
+H141_N05_code_reader,Holders/holders.pdf,132,holder,"PETG, printed",1,2,2,0,0,0
+H142_N05_laser-55,Holders/holders.pdf,133,holder,"PETG, printed",1,0,0,0,0,0
+H143_N05_laser15,Holders/holders.pdf,134,holder,"PETG, printed",1,0,0,0,0,0
+H144_N06_Grazing_inspection,Holders/holders.pdf,135,holder,"PETG, printed",1,4,4,0,0,0
+H145_N06_Load_cell-1,Holders/holders.pdf,136,holder,EN AW-6082-T6,1,16,16,4,0,0
+H146_N06_Load_cell1,Holders/holders.pdf,137,holder,EN AW-6082-T6,1,16,16,4,0,0
+H147_N07_-1vision,Holders/holders.pdf,138,holder,"PETG, printed",1,0,0,0,0,0
+H148_N07_1vision,Holders/holders.pdf,139,holder,"PETG, printed",1,0,0,0,0,0
+H149_N08_electropermanent_coupler_with_seat_sensor,Holders/holders.pdf,140,holder,"PETG, printed",1,4,4,0,0,0
+H150_N08_fiducial_camera,Holders/holders.pdf,141,holder,"PETG, printed",1,0,0,0,0,0
+H151_N08_uplook,Holders/holders.pdf,142,holder,"PETG, printed",1,0,0,0,0,0
+H152_N09_Filtered_cooling_inlet,Holders/holders.pdf,143,holder,EN AW-6082-T6,1,0,0,0,0,0
+H153_N09_Inspection_objectiveL,Holders/holders.pdf,144,holder,"ASA, printed",1,0,0,0,0,0
+H154_N09_Inspection_objectiveR,Holders/holders.pdf,145,holder,"ASA, printed",1,0,0,0,0,0
+H155_N09_Part_eye,Holders/holders.pdf,146,holder,"ASA, printed",1,6,6,2,0,0
+H156_N10_Part_eye,Holders/holders.pdf,147,holder,"PETG, printed",1,4,4,4,0,0
+H157_N10_latching_magnet-1,Holders/holders.pdf,148,holder,"PETG, printed",1,0,0,0,0,0
+H158_N10_latching_magnet1,Holders/holders.pdf,149,holder,"PETG, printed",1,0,0,0,0,0
+H159_N10_vision_IR,Holders/holders.pdf,150,holder,"PETG, printed",1,1,1,1,0,0
+H160_N11_camera,Holders/holders.pdf,151,holder,"PETG, printed",1,2,2,2,0,0
+H161_N11_tray_sensor,Holders/holders.pdf,152,holder,"PETG, printed",1,2,2,2,0,0
+H162_N12_LPinSwitch,Holders/holders.pdf,153,holder,"PETG, printed",1,2,2,0,0,0
+H164_N12_RPinSwitch,Holders/holders.pdf,154,holder,"PETG, printed",1,2,2,0,0,0
+H166_N13_Gap_eye0,Holders/holders.pdf,155,holder,"PETG, printed",1,2,2,0,0,0
+H167_N13_Gap_eye1,Holders/holders.pdf,156,holder,"PETG, printed",1,2,2,0,0,0
+H168_N14_camera,Holders/holders.pdf,157,holder,"PETG, printed",1,0,0,0,0,0
+H169_N14_force_cell,Holders/holders.pdf,158,holder,EN AW-6082-T6,1,2,2,2,0,0
+H170_N15_feed_NC_valve,Holders/holders.pdf,159,holder,EN AW-6082-T6,1,4,4,0,0,0
+H171_N15_load_button,Holders/holders.pdf,160,holder,EN AW-6082-T6,1,4,4,0,0,0
+H172_N15_return_NC_valve,Holders/holders.pdf,161,holder,EN AW-6082-T6,1,4,4,0,0,0
+H173_N15_seat_prox,Holders/holders.pdf,162,holder,"PETG, printed",1,0,0,0,0,0
+H174_N16_Registration_scope,Holders/holders.pdf,163,holder,"PETG, printed",1,0,0,0,0,0
+H175_N16_SPI_camera,Holders/holders.pdf,164,holder,"PETG, printed",1,2,2,2,0,0
+H176_N17_Beam_-120,Holders/holders.pdf,165,holder,"PETG, printed",1,1,1,1,0,0
+H177_N17_Beam_106,Holders/holders.pdf,166,holder,"PETG, printed",1,1,1,1,0,0
+H178_N17_Inner_leaf_winch,Holders/holders.pdf,167,holder,EN AW-6082-T6,1,6,6,6,0,0
+H179_N17_Outer_leaf_winch,Holders/holders.pdf,168,holder,EN AW-6082-T6,1,6,6,6,0,0
+H180_N17_Seal_reader,Holders/holders.pdf,169,holder,"PETG, printed",1,2,2,2,0,0
+H181_N18_Clear_beam_inner,Holders/holders.pdf,170,holder,"PETG, printed",1,4,4,0,0,0
+H182_N18_Clear_beam_outer,Holders/holders.pdf,171,holder,"PETG, printed",1,7,7,1,0,0
+H183_N18_End_sensor-1,Holders/holders.pdf,172,holder,"PETG, printed",1,4,4,0,0,0
+H184_N18_End_sensor1,Holders/holders.pdf,173,holder,"PETG, printed",1,4,4,0,0,0
+H185_N18_Pressure_switch,Holders/holders.pdf,174,holder,"PETG, printed",1,4,4,0,0,0
+H186_N19_Corner_imager,Holders/holders.pdf,175,holder,"PETG, printed",1,1,1,1,0,0
+H187_N20_Raking_light-1,Holders/holders.pdf,176,holder,"PETG, printed",1,0,0,0,0,0
+H188_N20_Raking_light1,Holders/holders.pdf,177,holder,"PETG, printed",1,0,0,0,0,0
+H189_S-Dry-exchange_IR_and_coupon_reader,Holders/holders.pdf,178,holder,"PETG, printed",1,2,2,2,0,0
+H190_S-Dry-exchange_entry_seat_reader,Holders/holders.pdf,179,holder,"PETG, printed",1,2,2,2,0,0
+H191_S-Dry-exchange_entry_switch,Holders/holders.pdf,180,holder,"PETG, printed",1,1,1,1,0,0
+H192_S-Dry-exchange_exit_seat_reader,Holders/holders.pdf,181,holder,"PETG, printed",1,2,2,2,0,0
+H193_S-Dry-exchange_exit_switch,Holders/holders.pdf,182,holder,"PETG, printed",1,1,1,1,0,0
+H194_S-Reference-witness_Balance-100,Holders/holders.pdf,183,holder,EN AW-6082-T6,1,2,2,0,0,0
+H195_S-Reference-witness_Balance0,Holders/holders.pdf,184,holder,EN AW-6082-T6,1,2,2,0,0,0
+H196_S-Reference-witness_Balance100,Holders/holders.pdf,185,holder,EN AW-6082-T6,1,2,2,0,0,0
+H197_S-Reference-witness_Climate_recorder,Holders/holders.pdf,186,holder,"PETG, printed",1,1,1,1,0,0
+H198_S-Reference-witness_Optical_comparator,Holders/holders.pdf,187,holder,"PETG, printed",1,2,2,2,0,0
+H199_S-Reference-witness_Readhead,Holders/holders.pdf,188,holder,"PETG, printed",1,0,0,0,0,0
+H201_S-Service-cassette_DatumEye,Holders/holders.pdf,189,holder,"PETG, printed",1,0,0,0,0,0
+H202_S-Service-cassette_FluxLatch,Holders/holders.pdf,190,holder,EN AW-6082-T6,1,0,0,0,0,0
+H203_S-Service-cassette_LLoad,Holders/holders.pdf,191,holder,EN AW-6082-T6,1,6,6,0,0,0
+H204_S-Service-cassette_RLoad,Holders/holders.pdf,192,holder,EN AW-6082-T6,1,6,6,0,0,0
+H205_S-Service-cassette_Reader,Holders/holders.pdf,193,holder,"PETG, printed",1,0,0,0,0,0
+H206_S-Utility-witness_Base_peak_integrator,Holders/holders.pdf,194,holder,EN AW-6082-T6,1,4,4,0,0,0
+H207_S-Utility-witness_Dry_state_recorder,Holders/holders.pdf,195,holder,EN AW-6082-T6,1,4,4,0,0,0
+H208_S-Utility-witness_Journal_RTC,Holders/holders.pdf,196,holder,EN AW-6082-T6,1,4,4,0,0,0
+H209_S-Utility-witness_Luminance_eye,Holders/holders.pdf,197,holder,"PETG, printed",1,0,0,0,0,0
+H210_S-Utility-witness_Process_peak_integrator,Holders/holders.pdf,198,holder,EN AW-6082-T6,1,4,4,0,0,0
+H211_S-Utility-witness_Service_peak_integrator,Holders/holders.pdf,199,holder,EN AW-6082-T6,1,4,4,0,0,0
+H212_S-Utility-witness_Vacuum_gauge_and_flow_meter,Holders/holders.pdf,200,holder,"PETG, printed",1,4,4,0,0,0
 units_E-Drive_R2_end_washer,Units/units.pdf,1,unit,steel 2.5 mm,1,2,1,0,0,5
 units_E-Drive_R2_plate,Units/units.pdf,2,unit,"EN AW-6082, plate 8 mm",1,29,17,0,1,0
 units_E-Drive_R2_tube,Units/units.pdf,3,unit,"EN AW-6082, turned",1,8,7,4,2,8
@@ -1197,7 +1344,7 @@ feeds_N17_X1_idler_spacer,Units/feeds.pdf,43,unit,"steel or brass, turned",1,2,1
 feeds_N17_X1_arm,Units/feeds.pdf,44,unit,EN AW-6082,1,6,6,2,0,0
 feeds_N17_X1_head,Units/feeds.pdf,45,unit,"EN AW-6082, flat bar 25x6",1,8,6,4,0,0
 feeds_N17_X1_belt_clamp,Units/feeds.pdf,46,unit,"EN AW-6082, flat bar 25x6",1,8,4,0,0,0
-feeds_N17_X1_cover,Units/feeds.pdf,47,unit,"EN AW-6082, sheet 1.5 mm, folded",1,7,7,0,0,0
+feeds_N17_X1_cover,Units/feeds.pdf,47,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,7,7,0,0,0
 feeds_E-Conversion_Y1_bar_left,Units/feeds.pdf,48,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
 feeds_E-Conversion_Y1_bar_right,Units/feeds.pdf,49,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
 feeds_E-Conversion_Y1_truck,Units/feeds.pdf,50,unit,"EN AW-6082, plate 10 mm",1,22,20,2,0,0
@@ -1222,7 +1369,7 @@ feeds_N20_Y2_a_arm,Units/feeds.pdf,68,unit,EN AW-6082,1,5,5,5,0,0
 feeds_N20_Y2_a_belt_clamp,Units/feeds.pdf,69,unit,EN AW-6082,1,4,2,0,0,0
 feeds_N20_Y2_a_cradle,Units/feeds.pdf,70,unit,EN AW-6082,1,4,4,4,0,0
 feeds_N20_Y2_a_strap,Units/feeds.pdf,71,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
-feeds_N20_Y2_a_guide_post,Units/feeds.pdf,72,unit,"steel, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_a_guide_post,Units/feeds.pdf,72,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
 feeds_N20_Y2_a_lift_block,Units/feeds.pdf,73,unit,EN AW-6082,1,5,4,2,1,0
 feeds_N20_Y2_a_motor_plate,Units/feeds.pdf,74,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
 feeds_N20_Y2_a_idler,Units/feeds.pdf,75,unit,"POM, turned",1,6,3,0,2,9
@@ -1233,7 +1380,7 @@ feeds_N20_Y2_b_arm,Units/feeds.pdf,79,unit,EN AW-6082,1,5,5,5,0,0
 feeds_N20_Y2_b_belt_clamp,Units/feeds.pdf,80,unit,EN AW-6082,1,4,2,0,0,0
 feeds_N20_Y2_b_cradle,Units/feeds.pdf,81,unit,EN AW-6082,1,4,4,4,0,0
 feeds_N20_Y2_b_strap,Units/feeds.pdf,82,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
-feeds_N20_Y2_b_guide_post,Units/feeds.pdf,83,unit,"steel, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_b_guide_post,Units/feeds.pdf,83,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
 feeds_N20_Y2_b_lift_block,Units/feeds.pdf,84,unit,EN AW-6082,1,5,4,2,1,0
 feeds_N20_Y2_b_motor_plate,Units/feeds.pdf,85,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
 feeds_N20_Y2_b_idler,Units/feeds.pdf,86,unit,"POM, turned",1,6,3,0,2,9
@@ -1368,7 +1515,7 @@ feeds_A-Datum-press_cell_seat_housing,Units/feeds.pdf,214,unit,"EN AW-6082, mill
 feeds_A-Datum-press_cell_seat_plunger,Units/feeds.pdf,215,unit,"steel C45, turned",1,3,1,1,0,6
 feeds_A-Datum-press_cell_seat_cover,Units/feeds.pdf,216,unit,"steel, bright flat 30x4",1,7,4,0,1,0
 feeds_N09_F4_plate,Units/feeds.pdf,217,unit,stainless steel 1.5 mm,1,7,7,0,0,0
-feeds_N09_F4_well,Units/feeds.pdf,218,unit,"stainless steel 1 mm, rolled",1,2,1,0,0,5
+feeds_N09_F4_well,Units/feeds.pdf,218,unit,"stainless steel 1 mm, rolled",1,2,1,0,0,0
 feeds_N09_F4_washer_frame,Units/feeds.pdf,219,unit,steel 1.5 mm,1,5,5,0,0,0
 feeds_N09_F4_coil_frame,Units/feeds.pdf,220,unit,"stainless steel 1 mm, folded",1,13,13,0,0,0
 feeds_N08_F6_riser_1,Units/feeds.pdf,221,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
@@ -1424,17 +1571,17 @@ feeds_N07_F13_idle_roll,Units/feeds.pdf,270,unit,"POM, turned",1,2,1,0,1,5
 feeds_N07_F13_spring_block,Units/feeds.pdf,271,unit,"EN AW-6082, bar",1,3,3,1,0,0
 feeds_N07_scorer_a_body,Units/feeds.pdf,272,unit,"EN AW-6082, bar",1,8,8,2,4,0
 feeds_N07_scorer_a_lever_left,Units/feeds.pdf,273,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_left,Units/feeds.pdf,274,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_blade_left,Units/feeds.pdf,274,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
 feeds_N07_scorer_a_lever_right,Units/feeds.pdf,275,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_right,Units/feeds.pdf,276,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_blade_right,Units/feeds.pdf,276,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
 feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,277,unit,"steel, bright flat 9x4",1,5,1,1,0,0
 feeds_N07_scorer_a_bridge,Units/feeds.pdf,278,unit,"steel, bright flat",1,3,3,0,0,0
 feeds_N07_scorer_a_funnel,Units/feeds.pdf,279,unit,"PETG, printed",1,1,1,0,0,0
 feeds_N07_scorer_b_body,Units/feeds.pdf,280,unit,"EN AW-6082, bar",1,8,8,2,4,0
 feeds_N07_scorer_b_lever_left,Units/feeds.pdf,281,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_left,Units/feeds.pdf,282,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_blade_left,Units/feeds.pdf,282,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
 feeds_N07_scorer_b_lever_right,Units/feeds.pdf,283,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_right,Units/feeds.pdf,284,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_blade_right,Units/feeds.pdf,284,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
 feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,285,unit,"steel, bright flat 9x4",1,5,1,1,0,0
 feeds_N07_scorer_b_bridge,Units/feeds.pdf,286,unit,"steel, bright flat",1,3,3,0,0,0
 feeds_N07_scorer_b_funnel,Units/feeds.pdf,287,unit,"PETG, printed",1,1,1,0,0,0
@@ -1459,13 +1606,13 @@ feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,306,unit,"steel, bright flat bar 1
 feeds_N13_toggle_0_body,Units/feeds.pdf,307,unit,"steel, bright flat 30x50",1,15,13,4,2,0
 feeds_N13_toggle_0_cover,Units/feeds.pdf,308,unit,steel 5 mm,1,4,4,0,0,0
 feeds_N13_toggle_0_pin,Units/feeds.pdf,309,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_0_cam,Units/feeds.pdf,310,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_0_cam,Units/feeds.pdf,310,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
 feeds_N13_toggle_0_ram,Units/feeds.pdf,311,unit,"steel, bright 14x14",1,1,1,1,0,0
 feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,312,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
 feeds_N13_toggle_1_body,Units/feeds.pdf,313,unit,"steel, bright flat 30x50",1,15,13,4,2,0
 feeds_N13_toggle_1_cover,Units/feeds.pdf,314,unit,steel 5 mm,1,4,4,0,0,0
 feeds_N13_toggle_1_pin,Units/feeds.pdf,315,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_1_cam,Units/feeds.pdf,316,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_1_cam,Units/feeds.pdf,316,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
 feeds_N13_toggle_1_ram,Units/feeds.pdf,317,unit,"steel, bright 14x14",1,1,1,1,0,0
 feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,318,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
 feeds_N15_feedsocket_face,Units/feeds.pdf,319,unit,"EN AW-6082, turned",1,5,2,0,0,8
@@ -1479,18 +1626,18 @@ feeds_N16_print_bar_end_right,Units/feeds.pdf,326,unit,POM 3 mm,1,2,1,0,0,0
 feeds_N16_projector_housing,Units/feeds.pdf,327,unit,"PETG, printed black",1,7,7,0,0,0
 feeds_N16_projector_film_frame,Units/feeds.pdf,328,unit,"PETG, printed",1,1,1,0,0,0
 feeds_N16_projector_lid,Units/feeds.pdf,329,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
-feeds_N17_outer_guide_0_channel,Units/feeds.pdf,330,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_outer_guide_1_channel,Units/feeds.pdf,331,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_0_channel,Units/feeds.pdf,332,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_1_channel,Units/feeds.pdf,333,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_leaf_leaf,Units/feeds.pdf,334,unit,"EN AW-6082, sheet 1 mm, folded",10,0,0,0,0,0
+feeds_N17_outer_guide_0_channel,Units/feeds.pdf,330,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_outer_guide_1_channel,Units/feeds.pdf,331,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_0_channel,Units/feeds.pdf,332,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_1_channel,Units/feeds.pdf,333,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_leaf_leaf,Units/feeds.pdf,334,unit,"EN AW-5754-H22, sheet 1 mm, folded",10,0,0,0,0,0
 feeds_N17_cup_pad,Units/feeds.pdf,335,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
 feeds_E-Drive_spring_array_block,Units/feeds.pdf,336,unit,glass-epoxy G10,1,12,12,0,0,0
 feeds_E-Harness_test_block_block,Units/feeds.pdf,337,unit,POM,1,6,6,0,0,0
 feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,338,unit,"steel C45, turned, 20h6",1,6,3,1,2,5
 feeds_N01_stub_shaft_distance_ring,Units/feeds.pdf,339,unit,"steel, turned",1,2,1,0,0,5
 feeds_N01_stub_shaft_bearing_plate,Units/feeds.pdf,340,unit,"EN AW-6082, plate 16 mm",1,11,10,0,0,0
-feeds_A-Lead_finger_finger,Units/feeds.pdf,341,unit,"steel 2 mm, hardened",8,3,2,0,0,0
+feeds_A-Lead_finger_finger,Units/feeds.pdf,341,unit,EN 1.4310 spring strip 2 mm,8,3,2,0,0,0
 feeds_belt_clamp_toothed_plate,Units/feeds.pdf,342,unit,EN AW-6082,14,2,2,0,0,0
 feeds_belt_clamp_flat_plate,Units/feeds.pdf,343,unit,steel 4 mm,14,2,2,2,0,0
 feeds_reducing_bush_bush,Units/feeds.pdf,344,unit,steel tube 5x0.5,2,2,1,0,0,1

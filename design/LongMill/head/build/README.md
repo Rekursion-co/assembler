@@ -10,7 +10,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 10 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 6 made parts, 2 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 7 sheets for 7 parts, equal parts share one (7 pages). 1 of them are bought screws with ends of our own: send the page with the order |
+| 3 | [drawings.pdf](drawings.pdf) | 7 sheets for 7 parts, equal parts share one (8 pages). 1 of them are bought screws with ends of our own: send the page with the order |
 | 4 | [holes.csv](holes.csv) | The 30 holes and bores to make, and 0 that the bought parts must have |
 | 5 | [inspection.csv](inspection.csv) | 20 sizes to measure, with limits and tool |
 | 6 | [sequence.csv](sequence.csv) | 22 steps to put 19 parts together, with screws, torque and key |

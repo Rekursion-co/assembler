@@ -1,0 +1,181 @@
+jig,fits,block,hole,x_mm,y_mm,drill_mm
+J01,"C-Board-production 001 side y-, flush at x 0 y 0 of by_hand.csv",86x60x20,1,53.0,4.5,3.3
+J01,"C-Board-production 001 side y-, flush at x 0 y 0 of by_hand.csv",86x60x20,2,71.0,11.5,3.3
+J02,"E-Storage 001 side x-, flush at x 0 y 328 of by_hand.csv",98x60x20,1,64.5,26.5,4.2
+J02,"E-Storage 001 side x-, flush at x 0 y 328 of by_hand.csv",98x60x20,2,64.5,46.5,4.2
+J02,"E-Storage 001 side x-, flush at x 0 y 328 of by_hand.csv",98x60x20,3,82.5,26.5,4.2
+J03,H-Assembly-jig 035 side x-,90x10x20,1,29.2,5.0,2.5
+J04,"H-Datum-fixture 001 side x-, flush at x 0 y 0 of by_hand.csv",240x89x20,1,225.0,38.5,4.5
+J04,"H-Datum-fixture 001 side x-, flush at x 0 y 0 of by_hand.csv",240x89x20,2,225.0,73.5,4.5
+J05,"H-Datum-fixture 001 side x+, flush at x 0 y 355 of by_hand.csv",240x106x20,1,225.0,15.0,4.5
+J05,"H-Datum-fixture 001 side x+, flush at x 0 y 355 of by_hand.csv",240x106x20,2,225.0,85.0,4.5
+J06,"H-Form-press 001 side x-, flush at x 600 y 275 of by_hand.csv",330x104x20,1,15.0,15.0,4.5
+J06,"H-Form-press 001 side x-, flush at x 600 y 275 of by_hand.csv",330x104x20,2,55.0,45.0,4.5
+J07,H-Mill-drill 002 side x+,375x30x20,1,260.0,12.0,4.5
+J07,H-Mill-drill 002 side x+,375x30x20,2,272.0,4.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,1,30.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,2,30.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,3,57.5,230.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,4,72.5,230.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,5,110.0,15.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,6,110.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,7,110.0,45.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,8,110.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,9,125.0,173.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,10,125.0,187.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,11,154.0,110.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,12,154.0,131.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,13,190.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,14,190.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,15,194.0,110.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,16,194.0,131.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,17,207.5,173.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,18,207.5,187.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,19,210.0,15.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,20,210.0,45.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,21,270.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,22,270.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,23,290.0,173.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,24,290.0,187.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,25,310.0,15.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,26,310.0,45.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,27,316.0,110.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,28,316.0,131.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,29,350.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,30,350.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,31,356.0,110.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,32,356.0,131.05,3.3
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,33,372.5,173.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,34,372.5,187.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,35,410.0,15.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,36,410.0,45.0,4.2
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,37,430.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,38,430.0,55.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,39,455.0,173.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,40,455.0,187.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,41,510.0,37.0,4.5
+J08,"H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",525x240x20,42,510.0,55.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,1,30.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,2,30.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,3,50.0,342.0,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,4,80.0,342.0,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,5,110.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,6,110.0,157.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,7,110.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,8,110.0,187.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,9,125.0,15.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,10,125.0,29.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,11,154.0,70.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,12,154.0,91.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,13,190.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,14,190.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,15,194.0,70.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,16,194.0,91.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,17,207.5,15.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,18,207.5,29.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,19,210.0,157.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,20,210.0,187.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,21,270.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,22,270.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,23,290.0,15.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,24,290.0,29.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,25,310.0,157.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,26,310.0,187.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,27,316.0,70.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,28,316.0,91.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,29,350.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,30,350.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,31,356.0,70.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,32,356.0,91.95,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,33,372.5,15.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,34,372.5,29.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,35,410.0,157.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,36,410.0,187.0,4.2
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,37,430.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,38,430.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,39,455.0,15.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,40,455.0,29.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,41,500.0,342.0,3.3
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,42,510.0,147.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,43,510.0,165.0,4.5
+J09,"H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",545x360x20,44,530.0,342.0,3.3
+J10,"H-Stock-saw 001 side x-, flush at x 0 y 250 of by_hand.csv",203x60x20,1,170.0,40.0,4.5
+J10,"H-Stock-saw 001 side x-, flush at x 0 y 250 of by_hand.csv",203x60x20,2,188.0,54.0,4.5
+J11,N01 005 side z-,100x60x20,1,5.0,47.0,3.3
+J11,N01 005 side z-,100x60x20,2,94.5,13.0,3.3
+J12,N01 005 side z+,100x60x20,1,7.5,7.5,5.0
+J12,N01 005 side z+,100x60x20,2,7.5,52.5,5.0
+J12,N01 005 side z+,100x60x20,3,92.5,7.5,5.0
+J12,N01 005 side z+,100x60x20,4,92.5,52.5,5.0
+J13,"N09 001 side y-, flush at x 0 y 0 of by_hand.csv",172x124x20,1,157.0,17.0,2.5
+J13,"N09 001 side y-, flush at x 0 y 0 of by_hand.csv",172x124x20,2,157.0,109.0,2.5
+J14,"N09 001 side y+, flush at x 0 y 339 of by_hand.csv",172x239x20,1,157.0,15.0,2.5
+J14,"N09 001 side y+, flush at x 0 y 339 of by_hand.csv",172x239x20,2,157.0,80.0,2.5
+J14,"N09 001 side y+, flush at x 0 y 339 of by_hand.csv",172x239x20,3,157.0,145.0,2.5
+J14,"N09 001 side y+, flush at x 0 y 339 of by_hand.csv",172x239x20,4,157.0,210.0,2.5
+J15,N09 049 side y+,248x14x20,1,48.65,4.5,4.2
+J15,N09 049 side y+,248x14x20,2,64.65,9.5,4.2
+J15,N09 049 side y+,248x14x20,3,168.5,4.5,4.2
+J15,N09 049 side y+,248x14x20,4,181.5,9.5,4.2
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,1,6.0,113.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,2,6.0,127.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,3,20.0,113.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,4,20.0,127.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,5,51.0,15.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,6,51.0,29.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,7,51.0,211.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,8,51.0,225.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,9,65.0,15.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,10,65.0,29.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,11,65.0,211.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,12,65.0,225.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,13,76.0,246.5,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,14,178.0,105.0,4.5
+J16,"N10 001 side y-, flush at x 0 y 340 of by_hand.csv",207x290x20,15,192.0,135.0,4.5
+J17,"N10 001 side y+, flush at x 405 y 0 of by_hand.csv",60x125x20,1,43.1,70.0,3.3
+J17,"N10 001 side y+, flush at x 405 y 0 of by_hand.csv",60x125x20,2,43.1,110.0,3.3
+J17,"N10 001 side y+, flush at x 405 y 0 of by_hand.csv",60x125x20,3,55.1,70.0,3.3
+J17,"N10 001 side y+, flush at x 405 y 0 of by_hand.csv",60x125x20,4,55.1,110.0,3.3
+J18,N10 001 side z-,550x340x20,1,6.25,6.25,5.5
+J18,N10 001 side z-,550x340x20,2,6.25,88.12,5.5
+J18,N10 001 side z-,550x340x20,3,6.25,170.0,5.5
+J18,N10 001 side z-,550x340x20,4,6.25,251.88,5.5
+J18,N10 001 side z-,550x340x20,5,6.25,333.75,5.5
+J18,N10 001 side z-,550x340x20,6,220.0,157.0,3.3
+J18,N10 001 side z-,550x340x20,7,220.0,183.0,3.3
+J18,N10 001 side z-,550x340x20,8,275.0,157.0,3.3
+J18,N10 001 side z-,550x340x20,9,275.0,183.0,3.3
+J18,N10 001 side z-,550x340x20,10,330.0,157.0,3.3
+J18,N10 001 side z-,550x340x20,11,330.0,183.0,3.3
+J18,N10 001 side z-,550x340x20,12,543.75,6.25,5.5
+J18,N10 001 side z-,550x340x20,13,543.75,88.12,5.5
+J18,N10 001 side z-,550x340x20,14,543.75,170.0,5.5
+J18,N10 001 side z-,550x340x20,15,543.75,251.88,5.5
+J18,N10 001 side z-,550x340x20,16,543.75,333.75,5.5
+J19,N13 006 side x+,120x30x20,1,35.0,5.0,3.3
+J19,N13 006 side x+,120x30x20,2,35.0,25.0,3.3
+J19,N13 006 side x+,120x30x20,3,65.0,5.0,3.3
+J19,N13 006 side x+,120x30x20,4,65.0,25.0,3.3
+J20,N16 049 side y+,230x14x20,1,217.8,10.9,2.5
+J20,N16 049 side y+,230x14x20,2,226.8,2.9,2.5
+J21,N18 034 side x-,76x20x20,1,5.0,10.0,3.3
+J21,N18 034 side x-,76x20x20,2,71.0,10.0,3.3
+J22,"S-Dry-exchange 001 side x-, flush at x 0 y 240 of by_hand.csv",407x66x20,1,188.0,15.65,3.3
+J22,"S-Dry-exchange 001 side x-, flush at x 0 y 240 of by_hand.csv",407x66x20,2,192.0,29.65,3.3
+J22,"S-Dry-exchange 001 side x-, flush at x 0 y 240 of by_hand.csv",407x66x20,3,388.0,15.65,3.3
+J22,"S-Dry-exchange 001 side x-, flush at x 0 y 240 of by_hand.csv",407x66x20,4,392.0,29.65,3.3
+J23,"S-Dry-exchange 001 side x+, flush at x 0 y 0 of by_hand.csv",405x63x20,1,190.0,47.5,4.5
+J23,"S-Dry-exchange 001 side x+, flush at x 0 y 0 of by_hand.csv",405x63x20,2,390.0,47.5,4.5
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,1,15.0,98.5,3.3
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,2,15.0,138.5,3.3
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,3,31.0,98.5,3.3
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,4,31.0,138.5,3.3
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,5,230.0,85.0,4.5
+J24,"S-Reference-witness 001 side x+, flush at x 0 y 0 of by_hand.csv",260x154x20,6,246.0,35.0,4.5
+J25,"S-Service-cassette 001 side x-, flush at x 0 y 300 of by_hand.csv",60x60x20,1,9.5,35.8,4.2
+J25,"S-Service-cassette 001 side x-, flush at x 0 y 300 of by_hand.csv",60x60x20,2,9.5,54.8,4.2
+J25,"S-Service-cassette 001 side x-, flush at x 0 y 300 of by_hand.csv",60x60x20,3,35.5,35.8,4.2
+J26,Frame 170 side y+,100x26x20,1,15.0,11.5,5.0
+J26,Frame 170 side y+,100x26x20,2,38.0,11.5,5.0
+J26,Frame 170 side y+,100x26x20,3,62.0,11.5,5.0
+J26,Frame 170 side y+,100x26x20,4,85.0,11.5,5.0

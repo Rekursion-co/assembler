@@ -1151,11 +1151,6 @@ feeds_A-Datum-press_cell_seat_plunger,3,"Turn line 2: Ø19.6 from 3.45 to 5.45, 
 feeds_A-Datum-press_cell_seat_plunger,4,"Turn line 1: Ø11.98 from 0 to 3.45, about 2000 rpm"
 feeds_A-Datum-press_cell_seat_plunger,5,"Drill and tap line 3: M5-6H, thread 3.7 long, drill 4.2 from 0 to 4.2"
 feeds_A-Datum-press_cell_seat_plunger,6,"Turn the part round, soft jaws on Ø11.98, run-out 0.02 at most. Face to 5.45"
-feeds_N09_F4_well,1,"Saw round bar Ø80, 29 long. stainless steel 1 mm"
-feeds_N09_F4_well,2,Clamp with the end z = 26 outwards. Face it
-feeds_N09_F4_well,3,Line 1: Ø80 from 0 to 26 stays as the bar comes
-feeds_N09_F4_well,4,Drill and bore line 2: Ø78 from 0 to 26
-feeds_N09_F4_well,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
 feeds_N08_F6_shaft,1,"Ground rod Ø8. Cut 216 long, face both ends to 215, chamfer 0.5. Do not turn the outside: line 1"
 feeds_H-Polymer_F7_axle_-1,1,"Saw round bar Ø8, 101 long. steel"
 feeds_H-Polymer_F7_axle_-1,2,Clamp with the end x = 98 outwards. Face it
@@ -1215,7 +1210,7 @@ feeds_N13_toggle_0_pin,1,"Saw round bar Ø6, 33 long. steel"
 feeds_N13_toggle_0_pin,2,Clamp with the end x = 30 outwards. Face it
 feeds_N13_toggle_0_pin,3,Line 1: Ø6 from 0 to 30 stays as the bar comes
 feeds_N13_toggle_0_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 30"
-feeds_N13_toggle_0_cam,1,"Saw round bar Ø14, 21 long. silver steel"
+feeds_N13_toggle_0_cam,1,"Saw round bar Ø14, 21 long. silver steel 1.2210"
 feeds_N13_toggle_0_cam,2,Clamp with the end x = 18 outwards. Face it
 feeds_N13_toggle_0_cam,3,Line 1: Ø14 from 0 to 18 stays as the bar comes
 feeds_N13_toggle_0_cam,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 18"
@@ -1228,7 +1223,7 @@ feeds_N13_toggle_1_pin,1,"Saw round bar Ø6, 33 long. steel"
 feeds_N13_toggle_1_pin,2,Clamp with the end x = 30 outwards. Face it
 feeds_N13_toggle_1_pin,3,Line 1: Ø6 from 0 to 30 stays as the bar comes
 feeds_N13_toggle_1_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 30"
-feeds_N13_toggle_1_cam,1,"Saw round bar Ø14, 21 long. silver steel"
+feeds_N13_toggle_1_cam,1,"Saw round bar Ø14, 21 long. silver steel 1.2210"
 feeds_N13_toggle_1_cam,2,Clamp with the end x = 18 outwards. Face it
 feeds_N13_toggle_1_cam,3,Line 1: Ø14 from 0 to 18 stays as the bar comes
 feeds_N13_toggle_1_cam,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 18"
