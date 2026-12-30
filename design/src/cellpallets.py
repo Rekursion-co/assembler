@@ -13,6 +13,8 @@ In the mill cell the probe comes first. It touches each blank from above, at bot
 blank of the pallet. Its places are worked out here from the words over that table, and not by design/Control/probing.py. A person may lay a blank SHIFT mm beside its place, and then the
 cutters go along with it: --aside plays that, each blank moved towards its neighbours and the neighbours towards it, and a chip between a blank and the bar on which it leans.
 The holder is as wide as both tables together, the room that the plan keeps free and the holder as it is sold.
+In the long mill the control program leaves out a face where the probe would meet something. So the touches that it picks are played there (design/Control/bedfits.py), each of them has
+to be a face that the blank really has, and the clamps that it knows from data/bed_clamps.csv have to stand where this program stands them. Loads of bar ends are not played here.
 
 Every blank has to lean on the bar in front of it or on the stop, opposite each jaw that presses on it, and the jaw behind it has to reach it.
 The cutter may touch the blank that it cuts, and nothing else. A pallet with a place that an axis does not reach is named too. Angle heads are played in design/LongMill/src/angle.py.
@@ -69,6 +71,7 @@ class Mill:
     """x to the right, y away from the hatch, both from the corner of the pallet in front on the left. Heights from the upper side of the pallet."""
 
     name, on = 'Mill', 'Table'
+    held_along, first = 1, 1  # the bars stand in front and behind. The probe rather comes from behind
 
     def __init__(s):
         k, B = constants('Mill', 'cell'), sizes('Mill', 'pallet')
@@ -82,6 +85,13 @@ class Mill:
         s.bars = collections.defaultdict(list)
         for r in cc.rows('Mill', 'data/clamps.csv'):
             s.bars[r['pallet']].append(r)
+        s.halves = {}  # only the bed of the long mill has blanks that its axis does not cover in one go
+        sheet = HOME / 'Mill/data/sheet.csv'
+        s.off = {(r['pallet'], r['place']): float(r['takes_off'] or 0) for r in cc.rows('Mill', 'data/sheet.csv')} if sheet.exists() else {}  # fmt: skip
+
+    def faced(s, load, name, program):
+        """mm that the first cutter takes off the whole upper side of this blank."""
+        return s.off.get((load['no'], name.split()[-1]), 0.0)
 
     def loads(s):
         return [dict(name=f"pallet {r['pallet']}", no=r['pallet'], programs=r['programs']) for r in cc.rows('Mill', 'data/pallets.csv')]  # fmt: skip
@@ -145,6 +155,10 @@ class LongMill:
     """x across the bed from the left side of the first blank, y along it from where blanks may begin. Heights from the upper side of the strips."""
 
     name, on = 'LongMill', 'base'
+    held_along, first = (
+        0,
+        -1,
+    )  # clamps, and the bars of a turned pallet, stand on the left and on the right. The probe rather comes from the left
 
     def __init__(s):
         k, S, B = constants('LongMill', 'machine'), sizes('LongMill', 'bed'), sizes('Mill', 'pallet')
@@ -158,46 +172,88 @@ class LongMill:
         for r in cc.rows('LongMill', 'data/bed_clamps.csv'):
             s.held[r['load']].append(r)
         s.mill = Mill()
+        s.mill.work = s.work  # its pallets carry blanks of this mill
         s.pallets = {f"pallet {r['pallet']}": r for r in cc.rows('LongMill', 'data/pallets.csv')}
         s.mill.bars = collections.defaultdict(list)
         for r in cc.rows('LongMill', 'data/clamps.csv'):
             s.mill.bars[r['pallet']].append(r)
+        s.halves = {}  # {name of a blank that is turned end for end: how far along the bed it gets its holes now}
+        s.upto = {(r['program'], r['half']): float(r['to'] or 0) for r in cc.rows('LongMill', 'data/halves.csv')}
+        s.plan = None  # the tables of the bed as the control program reads them
+        s.second = set()  # programs that this load runs on the second half of a bar
+        s.off = {r['program']: float(r['face'] or 0) for r in cc.rows('LongMill', 'data/sides.csv')}
+
+    def faced(s, load, name, program):
+        return s.off.get(program, 0.0)
 
     def loads(s):
         L = cc.rows('LongMill', 'data/loads_of_the_bed.csv')
-        return [dict(name=f"load {r['load']}", no=r['load'], programs=r['programs']) for r in L if r['stands'] != 'pit']
+        return [dict(name=f"load {r['load']}", no=r['load'], programs=r['programs']) for r in L if r['stands'] == 'bed']
 
     def axes(s, x, y, nose):
         return dict(X=s.left + x, Y=s.front + y - s.ys, Z=nose - s.nose)
 
+    def picked(s, load):
+        """{(program, x, y): the touches that the control program makes for the blank there}. It leaves out a face where the probe would meet something, and only it knows which."""
+        if str(HOME / 'Control') not in sys.path:
+            sys.path.append(str(HOME / 'Control'))
+        import bedfits
+
+        if s.plan is None:
+            s.plan = bedfits.plan()
+        r = next(r for r in s.plan['loads_of_the_bed'] if r['load'] == load['no'])
+        bed = bedfits.Bed('bed', float(r['up'] or 0))
+        bed.blanks = bedfits.blanks(s.plan, r, {k: tuple(float(q[n]) for n in 'xyz') for k, q in s.work.items()})
+        return {(b['program'], round(b['x'], 1), round(b['y'], 1)): bed.touches(b, bed.near(b, bed.blanks)) for b in bed.blanks}  # fmt: skip
+
     def box(s, x0, y0, z0, x1, y1, z1):
         return s.left + x0, s.front + y0, s.up + z0, s.left + x1, s.front + y1, s.up + z1
 
+    def stray(s, load, around):
+        """Clamps that data/bed_clamps.csv has at another place or height than this model. The control program knows them only from there."""
+        have, out = [b for _, L in around for b in L], []
+        for r in s.held[load['no']]:
+            for q in (r['boxes'] or '').split():
+                x0, y0, x1, y1, top = (float(v) for v in q.split(':'))
+                w = s.box(x0, y0, 0.0, x1, y1, top + s.board)
+                if not any(all(abs(b[k] - w[k]) < 0.1 for k in (0, 1, 3, 4, 5)) for b in have):
+                    out.append(f'nothing stands where the table has a clamp of {r["what"]}: {q}')
+        return out
+
     def stand(s, load, rooms):
         S, B, around, blanks = s.S, s.B, [], []
-        first = 0.0
+        s.halves, s.second = {}, {r['what'] for r in s.held[load['no']] if r['half'] == '2'}
         for n, r in enumerate(s.held[load['no']], 1):
             x, y, wide, long, up = (float(r[k]) for k in ('x', 'y', 'wide', 'long', 'up'))
-            at = [first + float(v) for v in r['strips'].split()]
+            at = [float(v) for v in r['strips'].split()]
             if r['what'].startswith('pallet '):
                 q = s.pallets[r['what']]
                 # it lies with its long side along the bed, and its corner in front on the left is the one on the right
-                turn = lambda b, x=x, y=y, wide=wide: (x + wide - b[4], y + b[0], b[2] + B['high'], x + wide - b[1], y + b[3], b[5] + B['high'])  # fmt: skip
+                lift = B['high'] + up
+                turn = lambda b, x=x, y=y, wide=wide, lift=lift: (x + wide - b[4], y + b[0], b[2] + lift, x + wide - b[1], y + b[3], b[5] + lift)  # fmt: skip
                 m = s.mill
                 flat = lambda b: (b[0] - m.left, b[1] - m.front, b[2] - m.up, b[3] - m.left, b[4] - m.front, b[5] - m.up)  # fmt: skip
                 a, b = m.stand(dict(no=q['pallet'], programs=q['programs']), rooms)
                 around += [(f'{t} on {r["what"]}', [(*s.box(*turn(flat(w[:6]))), 0) for w in L]) for t, L in a]
                 for t, program, w, to, _ in b:
                     own = lambda u, v, to=to, x=x, y=y, wide=wide: (lambda p: (x + wide - p[1], y + p[0]))(to(u, v))
-                    blanks.append((f'{t} on {r["what"]}', program, turn(w), own, B['high']))
-                continue
-            q = s.work[r['what']]
-            thick = rooms[r['what']][0] if r['what'] in rooms else 0.0
-            a, b = float(q['x']), float(q['y'])
-            turned = abs(a - wide) > 0.06
-            to = (lambda u, v, x=x, y=y, b=b: (x + b - v, y + u)) if turned else (lambda u, v, x=x, y=y: (x + u, y + v))
-            top = up + S['board'] + float(q['z']) + thick
-            blanks.append((f'blank {n}', r['what'], (x, y, up + S['board'], x + wide, y + long, top), to, up))
+                    blanks.append((f'{t} on {r["what"]}', program, turn(w), own, lift))
+            else:
+                q = s.work[r['what']]
+                thick = rooms[r['what']][0] if r['what'] in rooms else 0.0
+                a, b = float(q['x']), float(q['y'])
+                turned = a >= b  # plan.py lays the long side along the bed, and a square blank with its x along it
+                to = (
+                    (lambda u, v, x=x, y=y, b=b: (x + b - v, y + u))
+                    if turned
+                    else (lambda u, v, x=x, y=y: (x + u, y + v))
+                )
+                if r['half']:
+                    s.halves[f'blank {n}'] = y + max(s.upto.get((r['what'], r['half']), 0.0), long / 2)
+                if r['half'] == '2':  # turned end for end
+                    to = lambda u, v, to=to, x=x, y=y, wide=wide, long=long: (2 * x + wide - to(u, v)[0], 2 * y + long - to(u, v)[1])  # fmt: skip
+                top = up + S['board'] + float(q['z']) + thick
+                blanks.append((f'blank {n}', r['what'], (x, y, up + S['board'], x + wide, y + long, top), to, up))
             for c in at:
                 if up:
                     around.append((f'second strip at {c:g}', [(*s.box(-S['start'], c - S['strip_wide'] / 2, 0, 2 * S['strip_long'] - S['start'], c + S['strip_wide'] / 2, up), 0)]))  # fmt: skip
@@ -249,11 +305,10 @@ class Look:
         c.T['around'] = []
         s.play = cc.Play(c, 'pallets', False, [], [])
         s.axes = {a.name: a for a in c.axes}
-        sheet = cc.HOME / cell / 'data/sheet.csv'  # what each program takes off the whole upper side of its blank
         # as the maker draws the flange, and as wide as the plan takes it: 17.5 mm where the drawing has 15
         s.held = [(float(r['radius_mm']), float(r['from_mm']), float(r['to_mm'] or 0)) for r in [*cc.rows('Mill', '../inputs/tool_holder.csv'), *cc.rows('Mill', 'inputs/holder.csv')]]  # fmt: skip
-        s.touch = {r['program']: r for r in cc.rows(cell, 'data/touch.csv')} if (cc.HOME / cell / 'data/touch.csv').exists() else {}  # fmt: skip
-        s.off = {(r['pallet'], r['place']): float(r['takes_off'] or 0) for r in cc.rows(cell, 'data/sheet.csv')} if sheet.exists() else {}  # fmt: skip
+        read = lambda n: {r['program']: r for r in cc.rows(cell, f'data/{n}.csv')} if (cc.HOME / cell / f'data/{n}.csv').exists() else {}  # fmt: skip  # noqa: E731
+        s.touch, s.again = read('touch'), read('touch_halves')  # again: when the other end of a long bar lies in front
 
     def go(s, at, to, when, step=STEP):
         """A straight way, with a look every few mm. Down and up needs one look at the lower end: all that stands here reaches down to the table."""
@@ -278,9 +333,10 @@ class Look:
             spots(path.read_text(encoding='utf-8'), float(s.m.work[program]['z']) + s.rooms[program][0]) if path else {}
         )
 
-    def touches(s, program, to, high):
-        """Ways of the probe round one blank: [(lower end over the underside of the blank, first place, last place)]. high: of the blank as it stands there."""
-        q, k = s.touch.get(program), s.tools.get('P')
+    def touches(s, program, to, high, every=False):
+        """Ways of the probe round one blank: [(lower end over the underside of the blank, first place, last place)]. high: of the blank as it stands there.
+        every: both sides between the clamps, although one is enough."""
+        q, k = (s.again if program in getattr(s.m, 'second', ()) else s.touch).get(program), s.tools.get('P')
         if not q or not k:
             return []
         x, y = (float(s.m.work[program][n]) for n in 'xy')
@@ -296,19 +352,40 @@ class Look:
             along, below, within = number(q[face].replace(':', ','))
             deep = within if face[1] == '0' else (x if face[0] == 'x' else y) - within
             p = to(deep, along) if face[0] == 'x' else to(along, deep)
-            # on the pallet the face looks to the left, to the right, to the front or to the back
+            # where it lies the face looks to the left, to the right, to the front or to the back
             i = 0 if (abs(to(1, 0)[0] - to(0, 0)[0]) > 0.5) == (face[0] == 'x') else 1
             away = 1 if p[i] > middle[i] else -1
             low = high - below - ball
-            if low < (OVER_BARS if i else OVER_BOARD) - 0.01:
+            held = i == s.m.held_along  # the clamps stand on these two sides, and one touch there is enough
+            if low < (OVER_BARS if held else OVER_BOARD) - 0.01:
                 continue
             a, b = list(p), list(p)
             a[i], b[i] = p[i] + away * (ball + BEFORE), p[i] + away * (ball - BEHIND)
-            if i:
-                across.append((away, (low, a, b)))
+            if held:
+                across.append((away * s.m.first, (low, a, b)))
             else:
                 out.append((low, a, b))
-        return out + [w for _, w in sorted(across, key=lambda w: -w[0])[:1]]  # behind the blank if it goes there
+        return out + [
+            w for _, w in sorted(across, key=lambda w: -w[0])[: None if every else 1]
+        ]  # behind the blank or on its left if it goes there
+
+    def chosen(s, picked, program, to, box):
+        """(which of its touches() the control program makes at this blank, what is wrong with them). They have to be faces that the blank really has."""
+        got = picked.get((program, round(box[0], 1), round(box[1], 1)))
+        if got is None:
+            return [], ['the control program does not know that it lies here']
+        ball, out, wrong = s.tools['P']['r'], [], []
+        own = s.touches(program, to, box[5] - box[2], every=True)
+        for name, (u, v, a, b, low) in got.items():
+            if name == 'top':
+                w = low - BEHIND, (u, v), (u, v)
+            else:
+                w = low, *((u + a * (ball + d), v + b * (ball + d)) for d in (BEFORE, -BEHIND))
+            same = [i for i, q in enumerate(own) if abs(w[0] - q[0]) < 0.1 and math.dist(w[1], q[1]) < 0.1 and math.dist(w[2], q[2]) < 0.1]  # fmt: skip
+            out += same[:1]
+            if not same:
+                wrong.append(f'the control program touches it {name}, where it has no such face')
+        return sorted(out), wrong
 
     def body(s, name, boxes, group):
         s.play.pieces[name] = [cc.Body(name, '', [cc.Shape('box', b[:3], b[3:6]) for b in boxes], []), group, (cc.I3, np.zeros(3))]  # fmt: skip
@@ -319,9 +396,15 @@ class Look:
         p.hits, p.poses, p.pieces = {}, 0, {}
         p.may.clear()
         around, blanks = m.stand(load, s.rooms)
+        beyond, skipped, faces = [], set(), {}
+        if hasattr(m, 'picked') and s.touch:
+            picked = m.picked(load)
+            for name, program, b, to, _ in blanks:
+                faces[name], wrong = s.chosen(picked, program, to, b)
+                beyond += [f'{load["name"]}, {name} {program}: {w}' for w in wrong]
+            beyond += [f'{load["name"]}: {w}' for w in m.stray(load, around)]
         if change:
             change(around, blanks)
-        beyond, skipped = [], set()
         if m.name == 'Mill':
             p.hits |= {w: load['name'] for w in leaning(m, load['no'], around, blanks)}
         else:
@@ -345,7 +428,10 @@ class Look:
         p.stand()
         use = collections.defaultdict(list)
         for name, program, b, to, up in blanks:
-            if ways := s.touches(program, to, b[5] - b[2]):
+            ways = s.touches(program, to, b[5] - b[2], every=name in faces)
+            if name in faces:
+                ways = [ways[i] for i in faces[name] if i < len(ways)]
+            if ways:
                 use['P'].append((name, program, to, up + m.board, ways))
         for name, program, b, to, up in blanks:
             ways = s.ways(program)
@@ -376,15 +462,15 @@ class Look:
                 p.may.clear()
                 when = f'{load["name"]}, {t} over {name} {program}'
                 own = next(b for n, _, b, _, _ in blanks if n == name)
-                off = 0.0 if t == 'P' else s.off.get((load['no'], name.split()[-1]), 0.0)
+                off = 0.0 if t == 'P' else m.faced(load, name, program)
                 # the first cutter faces its blank, and from then on the holder has that much more room over it
                 s.body(name, [m.box(*own[:5], own[5] - off)], m.on)
                 p.stand()
                 free = min(m.top, m.up + max(b[5] for n, _, b, _, _ in blanks if n == name) + 10 + k['long'] - m.nose)
                 if t == 'P':  # from touch to touch above the highest blank of the pallet, 5 mm in the control program
                     free = min(m.top, m.up + max(b[5] for _, _, b, _, _ in blanks) + 3 + k['long'] - m.nose)
-                found = 0
-                for i, (low, *q) in enumerate(levels):
+                found, began = 0, False
+                for low, *q in levels:
                     nose = m.up + up + low + k['long']
                     if t == 'P':  # down beside the face, slowly against it, back, up
                         P = [m.axes(*w, nose) for w in q]
@@ -396,9 +482,14 @@ class Look:
                         continue
                     if len(q) == 2:  # a place of the program itself
                         P = [m.axes(*to(*q), nose)]
+                        if to(*q)[1] > m.halves.get(name, 9e9):  # this one comes when the blank is turned
+                            continue
                     else:
                         (xa, ya), (xb, yb) = to(q[0], q[1]), to(q[2], q[3])
                         xa, xb, ya, yb = min(xa, xb), max(xa, xb), min(ya, yb), max(ya, yb)
+                        if ya > m.halves.get(name, 9e9):
+                            continue
+                        yb = min(yb, m.halves.get(name, 9e9))
                         P = [m.axes(x, y, nose) for x, y in ((xa, ya), (xb, ya), (xb, yb), (xa, yb), (xa, ya))]
                     for w in P:
                         for n, v in w.items():
@@ -406,15 +497,17 @@ class Look:
                             if not a.low - 0.01 <= v <= a.high + 0.01:
                                 beyond.append(f'{when}: {n} to {v:.1f}, but it ends at {a.low:.1f} and {a.high:.1f}')
                     # from blank to blank above all others, and within one 10 mm over it, as the programs do
-                    if not i or len(q) > 2:
-                        s.go(at, P[0] | dict(Z=free if i else m.top), when, TRAVEL)
+                    if not began or len(q) > 2:
+                        s.go(at, P[0] | dict(Z=free if began else m.top), when, TRAVEL)
+                    began = True
                     for w in P:
                         s.go(at, w, when, STEP if len(q) > 2 else 1e9)
                     if len(q) > 2:
                         s.go(at, dict(at, Z=free), when)
                 if t == 'P' and found < 2:
                     beyond.append(f'{when}: the probe touches only {found} of its faces')
-                s.go(at, dict(at, Z=m.top), when)
+                if at:
+                    s.go(at, dict(at, Z=m.top), when)
                 s.body(name, [m.box(*near[name])], m.on)
                 p.stand()
         p.c.may = rules
@@ -498,6 +591,7 @@ def places(text):
 
 def where(folder, program):
     """The file of a program: a cell keeps them flat in two folders. The first cuts of a face bear the name of their part twice."""
+    program = program.replace('.holes', '.nc')  # the light frame has no program of the line, only a list of its holes
     flat, last = program.partition('/')[2].replace('/', '_'), program.rpartition('/')[2]
     return next((q for q in (folder / 'proof' / flat, folder / 'proof' / last, folder / 'drilling' / flat) if q.exists()), None)  # fmt: skip
 
@@ -649,8 +743,8 @@ def test(cell):
     carries = [q for q in look.m.loads() if q['no'] == most or f'pallet {most}@' in q['programs'] or any(r['what'] == f'pallet {most}' for r in getattr(look.m, 'held', {}).get(q['no'], ()))][:1]  # fmt: skip
     was = bars_[most]
     plant('the bar in front of a row is missing', None, lambda q: bars_.update({most: was[1:]}), lambda: bars_.update({most: was}), on=carries, word='nothing in front')  # fmt: skip
-    off, high = look.off, sorted(L, key=lambda q: -max(tops(q)))[:4]
-    plant('a blank is 25 mm higher than its own program thinks', None, lambda q: setattr(look, 'off', {(q['no'], str(i)): -25.0 for i in range(1, 99)}), lambda: setattr(look, 'off', off), on=high)  # fmt: skip
+    off, high = look.m.faced, sorted(L, key=lambda q: -max(tops(q)))[:4]
+    plant('a blank is 25 mm higher than its own program thinks', None, lambda q: setattr(look.m, 'faced', lambda *a: -25.0), lambda: setattr(look.m, 'faced', off), on=high)  # fmt: skip
     rooms, tools = look.rooms, look.tools
 
     def lower(q):
@@ -667,6 +761,14 @@ def test(cell):
         plant('the thick body of the probe begins 6 mm over its ball', None, slim, lambda: setattr(look, 'tools', tools))  # fmt: skip
         deep = lambda q: setattr(look, 'tools', tools | {'P': tools['P'] | dict(long=tools['P']['long'] + 12)})  # noqa: E731, E501  # fmt: skip
         plant('the probe is 12 mm longer than its table says', None, deep, lambda: setattr(look, 'tools', tools))
+    if cell == 'LongMill':
+        held = look.m.held
+
+        def lowered(q):
+            up = lambda b: ':'.join([*b.split(':')[:4], str(float(b.split(':')[4]) - 30)])  # noqa: E731
+            look.m.held = {q['no']: [r | dict(boxes=' '.join(map(up, r['boxes'].split()))) for r in held[q['no']]]}
+
+        plant('the table says that all clamps stand 30 mm lower', None, lowered, lambda: setattr(look.m, 'held', held))
     # the reader: a place outside of every level has to be noticed
     text = 'G0 G54 X-20 Y-20\nG43 H1 Z10. M8\nG0 X5 Y5\nG1 Z-3 F100\nG1 X60 Y5\nG0 Z50. M5\n'
     out = [strange(text, 10.0, 0.0, [(7.0, 0.0, 0.0, w, 50.0)])[0] for w in (50.0, 60.0)]

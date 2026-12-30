@@ -31,6 +31,19 @@ def levels(way, step=STEP):
     return keep
 
 
+def fine(way, long=3.0):
+    """As levels(), but one for each move, and a slanting move in pieces of this length. The rectangle round a whole program holds the clamps between two of its holes, and this one does not."""
+    out, last = set(), None
+    for x, y, z, *_ in way:
+        n = 1 if not last or x == last[0] or y == last[1] else math.ceil(math.dist((x, y), last[:2]) / long)
+        a = last or (x, y, z)
+        P = [(a[0] + (x - a[0]) * i / n, a[1] + (y - a[1]) * i / n) for i in range(n + 1)]
+        for p, q in zip(P, P[1:]):
+            out.add((min(z, a[2]), min(p[0], q[0]), min(p[1], q[1]), max(p[0], q[0]), max(p[1], q[1])))
+        last = x, y, z
+    return sorted(out)
+
+
 def laid(q, to):
     """A level of a program where its blank stands. to: gives for a point of the program its place on the pallet or on the bed."""
     (ax, ay), (bx, by) = to(q[1], q[2]), to(q[3], q[4])

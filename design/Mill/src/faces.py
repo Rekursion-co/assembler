@@ -4,6 +4,7 @@ python design/Mill/src/faces.py DESIGN [--check]   DESIGN: a design folder with 
 python design/Mill/src/faces.py --check | --test   without them: does the table fit work.csv? | small blocks with known answers
 LongMill: the same for the long mill. The ends of long bars are drilled from the side: their spots are in data/touch_ends.csv, see design/Control/ends.py. `up` is the side of the end, in the frame of its program,
 that looks up on the bed. There the probe comes along the end and not from above it, so each spot lies near this upper side.
+A bar that is longer than the bed comes twice, the second time turned end for end (data/halves.csv). Then its other end lies in front, and data/touch_halves.csv has a spot on top near that one.
 
 A person puts a blank against its bar, and nobody knows to a tenth of a millimetre where it stands along the pallet. So the probe touches it at both ends and once across, and once from above:
 a blank that is thicker than the list says would be cut with a pass that is too deep. But a blank is no block any more when its second side comes. The earlier sides have cut steps and holes
@@ -53,6 +54,7 @@ ENDS = {r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stand
 STANDS = {
     r['program'] for r in work.table(HOME / 'data/work.csv') if r.get('stands', 'bed') in ('bed', 'pit')
 }  # on the table, with the spindle above
+TWICE = {r['program'] for r in work.table(HOME / 'data/work.csv') if CELL == 'LongMill' and r['stands'] == 'bed' and float(r['x']) > space.process(CELL)['length_holes']}  # fmt: skip
 NAME = re.compile(r'_(?:([ohf])_)?([xyz])([pn])\.(?:nc|holes)$')
 FACES = 'x0', 'x1', 'y0', 'y1'
 
@@ -178,9 +180,10 @@ def sheet(face, along, inside, block):
     return {'x0': (inside, along), 'x1': (x - inside, along), 'y0': (along, inside), 'y1': (along, y - inside)}[face]
 
 
-def spots(side, others, size, face=0.0, extra=0.0, up=None):
+def spots(side, others, size, face=0.0, extra=0.0, up=None, far=False):
     """{face: (along, depth, in) or None} and the spot on top of the blank for one program. others: the sides that were cut before. size: of the part, along x, y and z.
     face, extra: mm of metal that still stand over and below the part. up: y0 or y1 for the end of a bar that lies on its other side. There all spots have to be as near to this side as the stylus is long.
+    far: the spot on top belongs near the high end of x and not near the low one.
     """
     from numpy.lib.stride_tricks import sliding_window_view as windows
 
@@ -268,6 +271,7 @@ def spots(side, others, size, face=0.0, extra=0.0, up=None):
     if len(x) > 2 * k and len(y) > 2 * k:
         A, C = np.meshgrid(x, y, indexing='ij')
         near = out['x0'] or (side.block[1] / 2, 0, 0)  # close to the first touch from the side: a short way
+        end = side.block[0] if far else 0.0
         skin = np.full(A.shape, 0.2)
         flat = windows(solid(side.body(A, C, skin - face, high), skin), (2 * k + 1, 2 * k + 1)).all((2, 3))
         if up:
@@ -275,13 +279,13 @@ def spots(side, others, size, face=0.0, extra=0.0, up=None):
             flat = flat & ((deep >= LEAST) & (deep <= DEEPEST))[None]
         # over a low blank the ball comes below the bars, which stand beside it on two sides, and a bar needs its room
         if whole - probing.BEYOND < BAR and not up:
-            far = [np.minimum(q[k : k + n], v - q[k : k + n]) >= BALL + probing.SIDE - 1e-9 for q, n, v in zip((x, y), flat.shape, side.block)]  # fmt: skip
-            both = far[0][:, None] & far[1][None]
-            across = far[1][None] if side.block[0] >= side.block[1] else far[0][:, None]
+            room = [np.minimum(q[k : k + n], v - q[k : k + n]) >= BALL + probing.SIDE - 1e-9 for q, n, v in zip((x, y), flat.shape, side.block)]  # fmt: skip
+            both = room[0][:, None] & room[1][None]
+            across = room[1][None] if side.block[0] >= side.block[1] else room[0][:, None]
             flat = next((q for q in (flat & both, flat & across) if q.any()), flat)
         if flat.any():
             c = np.argwhere(flat)
-            i, j = c[int(np.argmin(x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])))]
+            i, j = c[int(np.argmin(abs(end - x[c[:, 0] + k]) + abs(y[c[:, 1] + k] - near[0])))]
             out['top'] = float(x[i + k]), float(y[j + k])
         elif len(x) * len(y) < 1e5 and not up:  # down on a step, as far as stylus and body let it
             n = np.arange(GRID / 2, min(DEEPEST, whole), GRID)
@@ -291,7 +295,7 @@ def spots(side, others, size, face=0.0, extra=0.0, up=None):
             w = windows(touched(first), (2 * k + 1, 2 * k + 1))
             low, last = w.min((2, 3)), w.max((2, 3))
             c = np.argwhere((last - low <= SAME) & (low < 90) & (low == first[k : k + low.shape[0], k : k + low.shape[1]]))  # fmt: skip
-            cost = low[tuple(c.T)] * 10 + x[c[:, 0] + k] + abs(y[c[:, 1] + k] - near[0])
+            cost = low[tuple(c.T)] * 10 + abs(end - x[c[:, 0] + k]) + abs(y[c[:, 1] + k] - near[0])
             for q in np.argsort(cost, kind='stable')[:6]:
                 i, j = c[q]
                 a, b = float(x[i + k]), float(y[j + k])
@@ -336,6 +340,9 @@ def part(job):
             continue
         got = spots(S[r['program']], others, size, float(r['face']), float(r['extra']))
         out.append(line(r['program'], got))
+        if r['program'] in TWICE:
+            got = spots(S[r['program']], others, size, float(r['face']), float(r['extra']), far=True)
+            out.append(line(r['program'], got) | dict(half=2))
     return out
 
 
@@ -408,6 +415,19 @@ def blanks():
     """{program: (x, y, z)} of all blanks of the plan."""
     names = {r['program'] for R in planned().values() for r in R}
     return {r['program']: tuple(float(r[k]) for k in 'xyz') for r in work.table(HOME / 'data/work.csv') if r['program'] in names}  # fmt: skip
+
+
+def twice_size():
+    return {n: q for n, q in blanks().items() if n in TWICE}
+
+
+def wrong_halves(rows, size):
+    """The same for the second halves. size: of the bars that come twice. Its spot on top and its end have to lie in the half that is on the bed."""
+    out = wrong(rows, size)
+    for r in rows:
+        if r['program'] in size and not out and (not r['x1'] or not r['top'] or float(r['top'].split(':')[0]) < size[r['program']][0] / 2):  # fmt: skip
+            out.append(f"{r['program']}: the second half has no spot at its end")
+    return out
 
 
 def ends_size():
@@ -596,12 +616,23 @@ def test():
             change(L)
             seen.append(len(wrong_ends(L, ends_)) > 0)
             print(f"  {'yes' if seen[-1] else 'NO '} {what}")
+        twice, bars_ = work.table(HOME / 'data/touch_halves.csv'), twice_size()
+        none += wrong_halves(twice, bars_)
+        for what, change in (
+            ('a second half without a row', lambda L: L.pop()),
+            ('a second half with the spots of the first one', lambda L: L[0].update(next(r for r in rows if r['program'] == L[0]['program']))),  # fmt: skip
+            ('a second half without its end', lambda L: L[0].update(x1='')),
+        ):
+            L = copy.deepcopy(twice)
+            change(L)
+            seen.append(len(wrong_halves(L, bars_)) > 0)
+            print(f"  {'yes' if seen[-1] else 'NO '} {what}")
     print(f'faces.py: {sum(seen)} of {len(seen)} right')
     return bool(none) or not all(seen)
 
 
 def main():
-    path, at_ends = HOME / 'data/touch.csv', HOME / 'data/touch_ends.csv'
+    path, at_ends, at_halves = (HOME / f'data/touch{n}.csv' for n in ('', '_ends', '_halves'))
     where = [a for a in sys.argv[1:] if not a.startswith('--') and a != 'LongMill']
     if '--test' in sys.argv:
         return test()
@@ -610,15 +641,17 @@ def main():
             return print(__doc__)
         bad = wrong(work.table(path), sizes())
         if CELL == 'LongMill':
-            bad += wrong_ends(work.table(at_ends), ends_size())
+            bad += wrong_ends(work.table(at_ends), ends_size()) + wrong_halves(work.table(at_halves), twice_size())
         print(f'faces.py: {len(sizes())} programs, {len(bad)} wrong', *bad[:8], sep='\n  ')
         return bool(bad)
     folder = pathlib.Path(where[0])
     with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 4))) as ex:
         rows = [r for L in ex.map(part, [(folder, R) for _, R in sorted(planned().items())], chunksize=8) for r in L]
     rows.sort(key=lambda r: r['program'])
-    lying, rows, old = [r for r in rows if 'up' in r], [r for r in rows if 'up' not in r], False
-    for to, L in ((path, rows), (at_ends, lying)):
+    lying, twice = [r for r in rows if 'up' in r], [r for r in rows if 'half' in r]
+    rows, old = [r for r in rows if 'up' not in r and 'half' not in r], False
+    twice = [{k: v for k, v in r.items() if k != 'half'} for r in twice]
+    for to, L in ((path, rows), (at_ends, lying), (at_halves, twice)):
         if L:
             old |= not to.exists() or to.read_text(encoding='utf-8') != sides.table(L)
             if '--check' not in sys.argv:

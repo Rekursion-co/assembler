@@ -1,18 +1,21 @@
 """What the long mill saves while a line is built: the plan of the line, run with own light mills in place of used mills.
 Writes data/saving.csv and data/outside.csv.
 
-python design/LongMill/src/saving.py. About a minute. Same faults, scrap and breakdowns as in design/src/schedule.py.
+python design/LongMill/src/saving.py. About ten minutes with four processes, WORKERS=n takes another number. Same faults, scrap and breakdowns as in design/src/schedule.py.
 
 The first cases only give the own mills parts whose programs were timed. In the others they also take jobs that the plan only knows by the size
 of their blank, and the faces of welded bases. Their time is assumed: NO_PROGRAM times the hours of a used mill.
 In a case without a used mill the parts that no own mill can finish are ordered milled before the start, as bought parts are. Only welded
-bases go away in between, for SHOP_DAYS, and they are welded first of all. data/outside.csv shows who takes what.
+bases go away in between, for SHOP_DAYS, and they are welded first of all. ordered_usd is what the shop asks for them. data/outside.csv shows who takes what.
+machines_usd is the price of the mills of a case, and sum_usd adds pay and shop of one line. python design/LongMill/src/saving.py --prices writes only these two again.
 """
 
 import collections
 import concurrent.futures as cf
 import csv
+import os
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -81,8 +84,45 @@ def outside(light):
     return [dict(counted=title, taken_by=who[k], what=w, jobs=jobs[k, w], hours_there=round(h, 1)) for (k, w), h in sorted(hours.items())]  # fmt: skip
 
 
+def machines():
+    """Prices of one mill cell, one long mill and up to three used mills, as verify counts them in milling.price_line and long_milling.price. The own ones are read from its last results."""
+    with open(HOME.parents[1] / 'verify/results.csv', encoding='utf8', newline='') as f:
+        words = ' '.join(' '.join(r.values()) for r in csv.DictReader(f) if r['id'] in ('milling.price_line', 'long_milling.price'))  # fmt: skip
+    own = [float(re.search(w + r' US\$([\d.]+)', words)[1]) for w in ('the cell alone', 'One long mill')]
+    with open(HOME.parent / 'data/cost_lines.csv', encoding='utf8', newline='') as f:
+        lines = [(r['name'], float(r['mid_USD'])) for r in csv.DictReader(f)]
+    price = lambda n: next(usd for name, usd in lines if name.startswith(n))  # noqa: E731
+    # a third for each mill of what the three share: holders, probes, cutters, two of the six vices, and half of moving and connecting all machines of the workshop
+    each = (price('Tool holders BT40') + price('Tool setter and edge probe') + price('Milling cutters, about') + price('Vices, 6 inch') / 3
+            + (price('Moving and setting up') + price('Connecting them')) / 2) / 3  # fmt: skip
+    used = [price(n) + each for n in ('First used mill', 'Second used mill', 'Third used mill')]
+    return own, used
+
+
+def sums(rows):
+    (cell, long), used = machines()
+    for r in rows:
+        usd = int(r['cell']) * cell + int(r['long']) * long + sum(used[: int(r['mills'])])
+        r |= dict(machines_usd=round(usd, -2), sum_usd=round(usd + float(r['pay_usd']) + float(r['ordered_usd']), -2))
+        r |= {k: int(r[k]) for k in ('machines_usd', 'sum_usd')}
+        print(
+            f"{r['case']}: machines US${r['machines_usd']:,}, pay US${int(r['pay_usd']):,}, shop US${int(r['ordered_usd']):,}, together US${r['sum_usd']:,}, {r['days_p95']} days"
+        )
+    return rows
+
+
+def write(name, table):
+    with open(HOME / 'data' / f'{name}.csv', 'w', encoding='utf8', newline='') as f:
+        w = csv.DictWriter(f, list(table[0]), lineterminator='\n')
+        w.writeheader()
+        w.writerows(table)
+
+
 def main():
-    with cf.ProcessPoolExecutor(12, initializer=init) as ex:
+    if '--prices' in sys.argv:
+        with open(HOME / 'data/saving.csv', encoding='utf8', newline='') as f:
+            return write('saving', sums(list(csv.DictReader(f))))
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 4)), initializer=init) as ex:
         rest = ex.map(outside, (False, True))
         got = list(ex.map(one, [(i, s) for i in range(len(CASES)) for s in range(RUNS)], chunksize=4))
         rest = [r for q in rest for r in q]
@@ -93,13 +133,10 @@ def main():
         days = sorted(x[0] for x in v)
         rows.append(dict(case=name, mills=cap['MILL'], cell=cap.get('CELL', 0), long=cap.get('LONG', 0), without_program=int('light' in more), runs=RUNS, days_mid=round(days[RUNS // 2], 1),
                          days_p95=round(days[int(0.95 * RUNS)], 1), parts_day=round(mean(1), 1), machinist_h=round(mean(2)), helper_h=round(mean(3)), pay_usd=round(mean(4)),
-                         mill_days=round(mean(5), 1), cell_days=round(mean(6), 1), long_days=round(mean(7), 1), ordered_parts=round(mean(8)), ordered_h=round(mean(9), 1)))  # fmt: skip
+                         mill_days=round(mean(5), 1), cell_days=round(mean(6), 1), long_days=round(mean(7), 1), ordered_parts=round(mean(8)), ordered_h=round(mean(9), 1), ordered_usd=round(mean(9) * P['shop_usd_h'])))  # fmt: skip
         print({k: v for k, v in rows[-1].items() if k not in ('mills', 'cell', 'long', 'runs')})
-    for name, table in (('saving', rows), ('outside', rest)):
-        with open(HOME / 'data' / f'{name}.csv', 'w', encoding='utf8', newline='') as f:
-            w = csv.DictWriter(f, list(table[0]), lineterminator='\n')
-            w.writeheader()
-            w.writerows(table)
+    write('saving', sums(rows))
+    write('outside', rest)
 
 
 if __name__ == '__main__':
