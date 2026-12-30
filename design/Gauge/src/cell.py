@@ -25,6 +25,7 @@ FOOT = {'in': 30.0, 'out': 40.0}  # screws in the legs of the docks, from the mi
 LONG, WIDE, THICK, HEAVY = 320.0, 160.0, 60.0, 4.0  # largest part, mm and kg
 LONG2, WIDE2, THICK2 = 492.0, 140.0, 40.0  # longer parts must be slimmer and lower
 TRAY_IN, TRAY_OUT, FLOOR = 4863.5, 5108.5, 1445.0  # middle of the trays, and where the parts lie
+HOSE_X, HOSE_Z = 4986.0, 1410.0  # the hose between both trays, and how high it lies under the first one
 XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter so that long parts pass over it
 XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
 XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
@@ -633,9 +634,8 @@ def supply(c, t):
     g = 'base'
     x0, x1 = 4626, 4764
     f = c.buy('Filter box', g, box(x0, x1, 2172, 2330, 1390, 1500), 'filter box', note='one cassette for aluminium, one for steel. A pin tells the control which one is in')  # fmt: skip
-    a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 54, 2332, 2344), rod('y', x0 + 69, 1445, 18, 2344, 2371)], 'M36F')
+    a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 3, 2335, 2354), rod('y', x0 + 69, 1445, 18, 2354, 2381)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')
     c.hold(f, 'shelf', 'stands on it, slides out')
-    c.hold(a, f, 'printed shroud')
     b = c.buy('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'control box', cut=box(x0 + 1.5, x1 - 1.5, 2386.5, 2713.5, 1391.5, 1501), note='input board and terminals, its lid is not drawn. The drives stand in the cells cabinet')  # fmt: skip
     c.hold(b, 'shelf', 'four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet')
     # the card lies flat. Its lower edge with the terminals of the probe looks along +x, its right edge with the others along +y
@@ -648,8 +648,11 @@ def supply(c, t):
     a, d = x0 + 1.5, (y - 80, y + 40)  # rail of 35 x 7.5, sheet of 1 mm
     i = c.buy('Terminal rail', g, box(a, a + 7.5, *d, 1450, 1485), 'terminal rail', cut=[box(a + 1, a + 9, *d, 1455, 1480), *(box(a - 1, a + 6.5, *d, z, z + 4) for z in (1450, 1481))])  # fmt: skip
     c.rivets('Rivets terminal rail', g, b, i, 'x', [(y - 65, 1467.5), (y + 25, 1467.5)], x0, 1, 2.5)
-    h = c.buy('Hose', g, [rod('x', 2700, 1461, 14, x1, 5588), rod('y', 5574, 1461, 14, 2470, 2700)], 'hose 28 mm')
-    c.hold(h, f, 'plugged in')
+    # from the nozzle along the back, down between both trays, and under the first one into the side of the filter box
+    way = [rod('x', 2700, 1461, 14, HOSE_X, 5588), rod('y', 5574, 1461, 14, 2470, 2700), rod('z', HOSE_X, 2700, 14, HOSE_Z, 1461)]
+    way += [rod('y', HOSE_X, HOSE_Z, 14, 2250, 2700), rod('x', 2250, HOSE_Z, 14, x1, HOSE_X)]
+    h = c.buy('Hose', g, way, 'hose 28 mm')
+    c.hold(h, f, 'plugged into its side, under the first tray')
     for i, x in enumerate((5385, 5490)):
         q = c.add('Hose clip', g, [box(x, x + 10, 2670, 2686, 1447, 1455), box(x, x + 10, 2683, 2717, 1447, 1479)], 'print', 'PETG', cut=rod('x', 2700, 1461, 14.05, x - 1, x + 11))  # fmt: skip
         c.screw('M3', 16, (x + 5, 2676.5, 1455), (0, 0, -1), [q, f'Tool plate rib{" 2" if i else ""}'], sink=0)
@@ -660,7 +663,7 @@ def supply(c, t):
     c.hold(w, n, 'plugged in')
     k = c.buy('Air pump', g, box(5225, 5300, 2600, 2680, PLATE + 3, 1468), 'air pump head')
     m = c.buy('Air pump motor', g, rod('x', 2640, 1440, 18, 5300, 5327), 'M36P')
-    c.hold(k, t, 'on rubber')
+    c.hold(k, t, 'on foam rubber, glued on both sides with contact glue')
     c.hold(m, k, 'four M3')
     for n, x in (('Puff valve', 5228), ('Cutter air valve', 5253)):
         v = c.add(n, g, box(x, x + 15, 2545, 2590, PLATE, PLATE + 50), 'buy', 'valve 24 V 5 mm hose', kg=0.06, note='its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen')  # fmt: skip
@@ -867,6 +870,15 @@ def hatches(c, g, front, doors):
         c.hold(i, carrier, 'pressed in')
 
 
+def hose_clip(c):
+    """Holds the hose between both trays, on the side of the first dock."""
+    x, y = TRAY_IN + 70, 2652
+    q = c.add('Hose clip low', 'base', [box(x, x + 8, y - 6, y + 6, 1385, 1431), box(x + 8, HOSE_X + 16, y - 6, y + 6, HOSE_Z - 8, HOSE_Z + 8), box(HOSE_X - 18, HOSE_X + 18, y - 6, y + 6, HOSE_Z - 18, HOSE_Z + 18)], 'print', 'PETG', cut=rod('y', HOSE_X, HOSE_Z, 14.05, y - 7, y + 7))  # fmt: skip
+    for z in (1390, 1426):
+        c.screw('M3', 16, (x + 8, y, z), (-1, 0, 0), [q, 'Dock leg in 2'], sink=0)
+    c.hold('Hose', q, 'pushed through its ring of 28.1 mm')
+
+
 def build():
     c = Cell()
     b, t = bed(c)
@@ -878,6 +890,8 @@ def build():
     supply(c, t)
     # between two webs of the frame, over the motor of X. Nobody gets there from the aisle
     cable_entry(c, 'Housing back', Place((4664, 2951.5, 1606), '+x', '+z', '+y'), 60, 4, 1.5)
+    hose_clip(c)  # these two last, so that no other part gets a new number
+    c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3 into brass inserts of the printed box')
     return c
 
 

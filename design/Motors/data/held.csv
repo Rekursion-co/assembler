@@ -158,7 +158,7 @@ Press thermocouple,Lower hot plate,"20 mm deep in its bore of 3.2, silicone for 
 Coat deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Porous plate,Powder pot,"lies on a step, sealed"
 Powder,Porous plate,lies on it
-Powder rim,Powder pot,clamped
+Powder rim,Powder pot,"slides on it with 0.1 mm of play, a drop of silicone for 250 °C holds it"
 Oven wool,Oven wall,pressed in
 Oven liner,Oven wool,stands in the wool
 Oven floor,Oven wool,"lies on it, inside the liner"
@@ -319,9 +319,11 @@ Runner block,Runner rail,runs on it
 Runner block 2,Runner rail,runs on it
 Runner block 3,Runner rail 2,runs on it
 Runner block 4,Runner rail 2,runs on it
-Runner belt,Runner motor,"on its pulley, clamped under the plate"
+Runner belt,Runner belt clamp,"both ends in its toothed slot. Lay it round the three rollers and the pulley first, then pull it tight at the plate of the motor"
 Runner pulley,Runner motor,clamped on the shaft
-Runner idler,Runner idler plate,"turns on the shank of its M5, which has thread lock"
+Runner roller,Runner idler plate,"turns on its ball bearings, the M5 in its bore has thread lock of low strength"
+Runner roller 2,Runner idler plate,"turns on its ball bearings, the M5 in its bore has thread lock of low strength"
+Runner roller 3,Runner beam,"turns on its ball bearings, the M5 in its bore has thread lock of low strength"
 Runner Z coupling,Runner Z motor,clamped on the shaft
 Runner Z bearing,Runner Z bearing block,pressed in
 Runner Z ball screw,Runner Z bearing,its shoulder pushes the bearing against the step in the block
@@ -355,13 +357,14 @@ Air tank,Tank saddle 2,lies in it
 Air tank,Tank strap 2,pressed into the saddle
 Safety valve,Air tank,screwed into the tank
 Tank drain,Air tank,at its lowest place
-Air dryer and valves,Floor plate,on a small stand
 Powder air switch,Air dryer and valves,screwed into its tee G1/4
 Glue air switch,Air dryer and valves,screwed into its tee G1/4
 Air branch,Air dryer and valves,screwed into its last block
 Riser,shelf,three M4 into its rear bar
 Riser 2,shelf,three M4 into its rear bar
-Back channel,shelf,on the upright bands behind the stations
+Back channel,shelf,"four M4 into threads cut through the upright ties of the frame, a washer of 2 mm behind the sheet at each"
 Smoke duct,shelf,three M4 into its rear bar
 Smoke hose,Smoke duct,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the wall"
 Smoke hose 2,Filter box,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the duct"
+Air dryer and valves,Dryer foot,two M4 into the bar
+Air dryer and valves,Dryer foot 2,two M4 into the bar

@@ -212,3 +212,35 @@ Axis/bench,Lock nut socket M6 set screw,Lock nut socket M6,none,thread,,,,,,,
 Axis/bench,Long key set screw,Long key,none,thread,,,,,,,
 Axis/bench,Short key set screw,Short key,none,thread,,,,,,,
 Axis/bench,Bit lever rest,floor,holes,,3,M4,,,,,"the lever of the upright driver lies on its side with its whole edge"
+Mill,Housing front,Housing angle front,holes,rivet,6,,,,,,
+Mill,Housing angle front,floor,holes,frame,5,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing right,Housing angle right,holes,rivet,4,,,,,,
+Mill,Housing angle right,floor,holes,frame,3,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing right,Housing angle rear,holes,rivet,4,,,,,,
+Mill,Housing angle rear,floor,holes,frame,3,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing roof,Housing angle roof,holes,rivet,6,,,,,,
+Mill,Housing angle roof,floor,holes,frame,5,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing roof,Housing angle roof 2,holes,rivet,6,,,,,,
+Mill,Housing angle roof 2,floor,holes,frame,5,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing back left,Housing angle back,holes,rivet,3,,,,,,
+Mill,Housing angle back,floor,holes,frame,2,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing back left,Housing angle back 2,holes,rivet,2,,,,,,
+Mill,Housing angle back 2,floor,holes,frame,1,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing back high,Housing angle back 3,holes,rivet,4,,,,,,
+Mill,Housing angle back 3,floor,holes,frame,3,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing back right,Housing angle back 4,holes,rivet,2,,,,,,
+Mill,Housing angle back 4,floor,holes,frame,2,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing left,Housing strip long,holes,rivet,5,,,,,,
+Mill,Housing strip long,floor,holes,frame,3,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing left,Housing strip low,holes,rivet,2,,,,,,
+Mill,Housing strip low,floor,holes,frame,1,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing low roof,floor,holes,frame,3,M5,,,,,"no light between the sheet and the frame, and nobody can pull it off by hand"
+Mill,Housing left,Housing corner left,holes,rivet,4,,,,,,
+Mill,Housing right,Housing corner right,holes,rivet,4,,,,,,
+Mill,Air valves,Valve foot*,marked,thread,2,M4,,,,,no valve hums or shakes when it switches
+Motors,Back channel,shelf,holes,frame,4,M4,,,,the wall of the line. The screws end 1 mm behind the tie,no draught at its edges with the fan running
+Motors,Air dryer and valves,Dryer foot*,marked,thread,2,M4,,,,,no valve hums or shakes when it switches
+Lathe,Cabinet foot*,shelf,holes,shelf,2,M6,,,,,the cabinet stands level within 1 mm
+Lathe,Cabinet,Cabinet foot*,marked,thread,2,M6,,,,,the door of the cabinet opens and shuts by itself
+Lathe,Radiator nut*,Radiator stud*,none,thread,,,,,,,
+Gauge,Fan shroud,Filter box,marked,insert,4,M3,Filter box,,,,"no paper slips under the ring with the fan running, the wheel turns free"

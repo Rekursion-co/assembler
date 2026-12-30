@@ -119,6 +119,7 @@ Lathe,boring bar,C08K-SCLCR06 + CCMT060204,,,
 Lathe,bronze pads,product/448,,,size from the drawing
 Lathe,cabinet flat,KX 1579.000,,,300 x 800 and not 400 x 700 mm: check the place
 Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
+Lathe,clinch stud M4x12,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,clinch stud M6x16,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,collet nut ER40,3900-0649,,,the title says bearing type: ask whether the ring turns on balls
 Lathe,collets ER40 and ER20,er40d10,,,above 26 mm not seen
@@ -146,6 +147,7 @@ Lathe,master pins 6 to 10 mm,483940,,,"one pin each of 6, 7, 8, 9 and 10 mm. The
 Lathe,nut 1204,1204ABN,,,
 Lathe,nut 1610,1610ABN,,,in the price of the screw
 Lathe,nut M10,ISO 4032 M10,,,
+Lathe,nut M4,ISO 4032 M4,,,with washer
 Lathe,nut M6,ISO 4032 M6,,,with washer
 Lathe,own screw 8 x 2,Zyltech T8x2,,,"the next length over 163 mm, cut here. Not the kind with four starts and 8 mm lead"
 Lathe,planetary gearbox 10:1,MG17-G10,,,
@@ -173,6 +175,7 @@ Lathe,spindle nut M50 x 1.5,KM 10 + MB 10,,,
 Lathe,spring of the tail centre,,,,any shop: about 1.6 x 16 x 40
 Lathe,tool holder,SCLCR-1010-06 + CCMT060204,,,
 Lathe,touch probe,CDN-8,,,"repeats to 10 um, 2 um are wanted"
+Lathe,washer M4,ISO 7089 M4,,,
 Lathe,washer M6,ISO 7089 M6,,,
 Lathe,wave spring 32,,,,any shop: for a bearing 6002
 Lathe,worm of the set,SW1-R1,,,in the price of the worm set
@@ -274,6 +277,7 @@ Motors,beam bender with mirror 25 mm,,,,"ask: Please quote three mounts for a mi
 Motors,beam delivery,,,,with: fibre laser 800 W
 Motors,bearing 7000 AC,7000ACDB-P5,,,"contact angle 25 degrees, sold as a matched pair: one pair is two bearings. The page has a filter: choose 10 mm bore"
 Motors,belt GT3 9 mm,product/60,,,HTD 3M: pulleys of the same profile
+Motors,belt roller 3M,,,,"any shop for belts: idler for 3M belts of 9 mm, 16 teeth or plain, 15 to 15.5 mm across, no flanges, two ball bearings, bore 5"
 Motors,belt drive set GT2,product/261 + product/285,,,"belt 6 mm and pulleys 9 mm wide: take both alike, length from the drawing"
 Motors,bit,product/128,,,size from the drawing
 Motors,"black silicone for 260 °C, 95 ml",82180,,,

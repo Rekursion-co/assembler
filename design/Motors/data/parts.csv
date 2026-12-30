@@ -567,84 +567,89 @@ no,name,group,make,material,size,kg,usd,note
 566,Contact tail,contacts,sheet,EN AW-5754,16x48x8.5,0.0035,,"bent twice. Carries the cable of the contacts back over the drive, away from the motor"
 567,Contact nut,contacts,buy,lock nut M3,6x6x4,0.0004,0.04,
 568,Runner beam,base,bar,EN AW-6082,1260x60x30,6.1236,,
-569,Runner rail,base,buy,rail MGN12,1260x12x8,0.8,9,
+569,Runner rail,base,buy,rail MGN12,1232x12x8,0.8,9,
 570,Runner rail 2,base,buy,rail MGN12,1260x12x8,0.8,9,
 571,Runner plate,runner,mill,EN AW-6082,124x92x10,0.308,,
 572,Runner block,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
 573,Runner block 2,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
 574,Runner block 3,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
 575,Runner block 4,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
-576,Runner belt,base,buy,belt GT3 9 mm,1236x3x9,0.09,19,
-577,Runner motor plate,base,mill,EN AW-6082,54x70x53,0.1421,,one piece
-578,Runner motor,base,buy,M42,42.3x42.3x73.2,0.37,15,
-579,Runner pulley,base,buy,pulley,19x19x12,0.03,2.1,20 teeth
-580,Runner idler,base,buy,pulley,16x16x12,0.03,2.1,
-581,Runner idler plate,base,mill,EN AW-6082,20x32x30.8,0.0532,,
-582,Runner Z base plate,runner,mill,EN AW-6082,108x12x306,1.0708,,
-583,Runner Z motor,runner,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-584,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0277,,
-585,Runner Z coupling,runner,buy,coupling,25x25x20,0.03,2.286,
-586,Runner Z ball screw,runner,buy,ball screw 1204,12x12x282,0.2723,23,both ends turned to our drawing
-587,Runner Z bearing block,runner,mill,EN AW-6082,44x31x16,0.0239,,
-588,Runner Z bearing,runner,buy,bearing 6000,26x26x8,0.019,1.12,
-589,Runner Z bearing block 2,runner,mill,EN AW-6082,44x30x14,0.0183,,
-590,Runner Z bearing 2,runner,buy,bearing 6000,26x26x8,0.019,1.12,
-591,Runner Z carriage,runner lift,mill,EN AW-6082,108x10x92,0.2683,,
-592,Runner Z rail bar,runner,bar,EN AW-6082,16x18x259,0.2014,,
-593,Runner Z rail,runner,buy,rail MGN12,12x8x259,0.1683,9,
-594,Runner Z block,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-595,Runner Z block 2,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-596,Runner Z rail bar 2,runner,bar,EN AW-6082,16x18x259,0.2014,,
-597,Runner Z rail 2,runner,buy,rail MGN12,12x8x259,0.1683,9,
-598,Runner Z block 3,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-599,Runner Z block 4,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-600,Runner Z nut housing,runner lift,mill,EN AW-6082,42x28.5x30,0.0597,,
-601,Runner Z nut,runner lift,buy,nut 1204,40x29.6x40,0.13,12,
-602,Runner gusset,runner,mill,EN AW-6082,8x84x92,0.1669,,
-603,Runner gusset 2,runner,mill,EN AW-6082,8x84x92,0.1669,,
-604,Shoulder back,runner lift,mill,EN AW-6082,92x10x127,0.3116,,
-605,Shoulder plate,runner lift,mill,EN AW-6082,74x68x10,0.1259,,
-606,Shoulder bearing,runner lift,buy,crossed roller ring RU42,70x70x12,0.29,22.63,
-607,Shoulder gearbox,runner lift,buy,planetary gearbox 10:1,42x42x63,0.25,22.17,its shaft of 8 x 25 is an assumption
-608,Shoulder motor,runner lift,buy,M42,42.3x42.3x51.2,0.37,15,
-609,Arm,arm,mill,EN AW-6082,374.4x36.8x40,0.4729,,"the wires of the hand come up through the long hole in its floor, a cable tie through the two small holes behind it holds them. Break the edges there"
-610,Arm end,arm,mill,EN AW-6082,71x44x8,0.0431,,"the round pocket below takes the coil of the seven wires of the hand, they leave it straight towards the arm. Break all edges there"
-611,Wrist motor,arm,buy,M42P,42.3x42.3x42,0.16,10.2,
-612,Palm,hand,mill,EN AW-6082,104x40x8,0.0885,,"the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires"
-613,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
-614,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
-615,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,
-616,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-617,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
-618,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
-619,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-620,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
-621,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
-622,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
-623,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
-624,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
-625,Cell cabinet,base,buy,cabinet 600x400x210,600x210x400,14.0,112,
-626,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
-627,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
-628,Filter box,base,buy,filter box,300x300x500,7.0,111.9,
-629,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
-630,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
-631,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
-632,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
-633,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
-634,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
-635,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-636,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
-637,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-638,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
-639,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
-640,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
-641,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-642,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-643,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
-644,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-645,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-646,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge
-647,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
-648,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
-649,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box
+576,Runner belt,base,buy,belt GT3 9 mm,1322.4x36.8x9,0.09,19,"2.6 m, open. Its way down to the motor is drawn in steps"
+577,Runner belt clamp,runner,mill,EN AW-6082,29x16x11.5,0.0123,,"its slot has the teeth of the belt on one side, HTD 3M: every 3 mm, 1.2 mm deep, printed or milled with a cutter of 1.5 mm. Both ends of the belt are pushed into it from below, 14 mm each, and the beam 1.5 mm under it keeps them there"
+578,Runner motor plate,base,mill,EN AW-6082,54x76.9x53,0.1634,,"one piece. Its four holes for the motor are 5.4 mm long and the one for its collar 24.2 mm, to pull the belt tight: 40 N, then a weight of 200 g in the middle of the strand of 1.2 m moves it by 15 mm"
+579,Runner motor,base,buy,M42,42.3x42.3x73.2,0.37,15,
+580,Runner pulley,base,buy,pulley,19x19x12,0.03,2.1,20 teeth
+581,Runner idler plate,base,mill,EN AW-6082,20x50x30,0.081,,
+582,Runner roller,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+583,Runner roller 2,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+584,Runner roller 3,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+585,Runner Z base plate,runner,mill,EN AW-6082,108x12x306,1.0708,,
+586,Runner Z motor,runner,buy,M42B,42.3x42.3x101.2,0.55,19.7,
+587,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0277,,
+588,Runner Z coupling,runner,buy,coupling,25x25x20,0.03,2.286,
+589,Runner Z ball screw,runner,buy,ball screw 1204,12x12x282,0.2723,23,both ends turned to our drawing
+590,Runner Z bearing block,runner,mill,EN AW-6082,44x31x16,0.0239,,
+591,Runner Z bearing,runner,buy,bearing 6000,26x26x8,0.019,1.12,
+592,Runner Z bearing block 2,runner,mill,EN AW-6082,44x30x14,0.0183,,
+593,Runner Z bearing 2,runner,buy,bearing 6000,26x26x8,0.019,1.12,
+594,Runner Z carriage,runner lift,mill,EN AW-6082,108x10x92,0.2683,,
+595,Runner Z rail bar,runner,bar,EN AW-6082,16x18x259,0.2014,,
+596,Runner Z rail,runner,buy,rail MGN12,12x8x259,0.1683,9,
+597,Runner Z block,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+598,Runner Z block 2,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+599,Runner Z rail bar 2,runner,bar,EN AW-6082,16x18x259,0.2014,,
+600,Runner Z rail 2,runner,buy,rail MGN12,12x8x259,0.1683,9,
+601,Runner Z block 3,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+602,Runner Z block 4,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+603,Runner Z nut housing,runner lift,mill,EN AW-6082,42x28.5x30,0.0597,,
+604,Runner Z nut,runner lift,buy,nut 1204,40x29.6x40,0.13,12,
+605,Runner gusset,runner,mill,EN AW-6082,8x84x92,0.1669,,
+606,Runner gusset 2,runner,mill,EN AW-6082,8x84x92,0.1669,,
+607,Shoulder back,runner lift,mill,EN AW-6082,92x10x127,0.3116,,
+608,Shoulder plate,runner lift,mill,EN AW-6082,74x68x10,0.1259,,
+609,Shoulder bearing,runner lift,buy,crossed roller ring RU42,70x70x12,0.29,22.63,
+610,Shoulder gearbox,runner lift,buy,planetary gearbox 10:1,42x42x63,0.25,22.17,its shaft of 8 x 25 is an assumption
+611,Shoulder motor,runner lift,buy,M42,42.3x42.3x51.2,0.37,15,
+612,Arm,arm,mill,EN AW-6082,374.4x36.8x40,0.4729,,"the wires of the hand come up through the long hole in its floor, a cable tie through the two small holes behind it holds them. Break the edges there"
+613,Arm end,arm,mill,EN AW-6082,71x44x8,0.0431,,"the round pocket below takes the coil of the seven wires of the hand, they leave it straight towards the arm. Break all edges there"
+614,Wrist motor,arm,buy,M42P,42.3x42.3x42,0.16,10.2,
+615,Palm,hand,mill,EN AW-6082,104x40x8,0.0885,,"the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires"
+616,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
+617,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
+618,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,
+619,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+620,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
+621,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
+622,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+623,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
+624,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
+625,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
+626,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
+627,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
+628,Cell cabinet,base,buy,cabinet 600x400x210,600x210x400,14.0,112,
+629,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
+630,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
+631,Filter box,base,buy,filter box,300x300x500,7.0,111.9,
+632,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
+633,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
+634,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
+635,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
+636,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
+637,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
+638,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+639,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
+640,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+641,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
+642,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
+643,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
+644,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+645,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+646,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
+647,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+648,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+649,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
+650,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
+651,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
+652,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box
+653,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
+654,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,

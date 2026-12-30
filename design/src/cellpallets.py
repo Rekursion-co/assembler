@@ -182,6 +182,7 @@ class LongMill:
         s.plan = None  # the tables of the bed as the control program reads them
         s.second = set()  # programs that this load runs on the second half of a bar
         s.off = {r['program']: float(r['face'] or 0) for r in cc.rows('LongMill', 'data/sides.csv')}
+        s.near = {r['program']: r for r in cc.rows('LongMill', 'data/near_sides.csv')}
 
     def faced(s, load, name, program):
         return s.off.get(program, 0.0)
@@ -208,6 +209,33 @@ class LongMill:
 
     def box(s, x0, y0, z0, x1, y1, z1):
         return s.left + x0, s.front + y0, s.up + z0, s.left + x1, s.front + y1, s.up + z1
+
+    def fingers(s, load, rooms):
+        """{blank: (its fingers, what is wrong with them)}. The rectangles of data/room.csv go over the whole rim of a plate and know nothing of the space between two of its holes, so without the
+        milling programs a cutter is not played against the fingers of its own blank. data/near_sides.csv has the stretches of both rims where it passes, to the millimetre, and these are looked at here.
+        """
+        S, out = s.S, {}
+        for n, r in enumerate(s.held[load['no']], 1):
+            if r['held'] != 'finger':
+                continue
+            q, near, wrong = s.work[r['what']], s.near[r['what']], []
+            q_ = float(q['x']), float(q['y'])
+            x, y, long = (float(r[k]) for k in ('x', 'y', 'long'))
+            for c in map(float, r['strips'].split()):
+                # its two corners beside the plate are cut back. That helps where no cutter comes further out than that
+                past = max((-min(w[1], w[2], q_[0] - w[3], q_[1] - w[4]) for L in rooms[r['what']][1].values() for w in L), default=0.0)  # fmt: skip
+                body = S['strip_wide'] / 2 + S['finger_free'] - (S['finger_step'] if past <= 1.01 + S['finger_step'] - S['finger_free'] else 0)  # fmt: skip
+                for kind, half in (('below', body), ('top', S['finger_wide'] / 2)):
+                    a, b = c - half - y, c + half - y
+                    if r['half'] == '2':  # turned end for end, and left is right
+                        a, b = long - b, long - a
+                    for u, v in (map(float, w.split(':')) for side in ('left', 'right') for w in near[f'{kind}_{side}'].split()):  # fmt: skip
+                        if a < v - 0.01 and b > u + 0.01:
+                            wrong.append(f'a finger at {c:g} stands where a cutter passes from {u:g} to {v:g} of {r["what"]}')  # fmt: skip
+            if near['read'] != '1' or max(float(q['x']), float(q['y'])) != long:
+                wrong.append(f'nobody knows where a cutter passes at the rims of {r["what"]}')
+            out[f'blank {n}'] = [f'finger at {x:g} {c:g}' for c in map(float, r['strips'].split())], wrong
+        return out
 
     def stray(s, load, around):
         """Clamps that data/bed_clamps.csv has at another place or height than this model. The control program knows them only from there."""
@@ -403,6 +431,8 @@ class Look:
                 faces[name], wrong = s.chosen(picked, program, to, b)
                 beyond += [f'{load["name"]}, {name} {program}: {w}' for w in wrong]
             beyond += [f'{load["name"]}: {w}' for w in m.stray(load, around)]
+        own = m.fingers(load, s.rooms) if m.name == 'LongMill' and not s.folder else {}
+        beyond += [f'{load["name"]}, {name}: {w}' for name, (_, wrong) in own.items() for w in wrong]
         if change:
             change(around, blanks)
         if m.name == 'Mill':
@@ -410,8 +440,8 @@ class Look:
         else:
             for n in (r['what'] for r in m.held[load['no']] if r['what'] in m.pallets):
                 q = m.pallets[n]
-                own = m.mill.stand(dict(no=q['pallet'], programs=q['programs']), s.rooms)
-                p.hits |= {w: f'{n}, {load["name"]}' for w in leaning(m.mill, q['pallet'], *own)}
+                there = m.mill.stand(dict(no=q['pallet'], programs=q['programs']), s.rooms)
+                p.hits |= {w: f'{n}, {load["name"]}' for w in leaning(m.mill, q['pallet'], *there)}
         for name, boxes in around:
             if name.startswith(
                 'bar '
@@ -460,13 +490,13 @@ class Look:
                 p.pieces[n] = [cc.Body(n, '', shapes, []), 'Z', (cc.I3, np.zeros(3))]
             p.stand()
             for name, program, to, up, levels in L:
-                p.c.may = rules + [('cutter', '=' + name)]
+                p.c.may = rules + [('cutter', '=' + n) for n in (name, *own.get(name, [()])[0])]
                 p.may.clear()
                 when = f'{load["name"]}, {t} over {name} {program}'
-                own = next(b for n, _, b, _, _ in blanks if n == name)
+                raw = next(b for n, _, b, _, _ in blanks if n == name)
                 off = 0.0 if t == 'P' else m.faced(load, name, program)
                 # the first cutter faces its blank, and from then on the holder has that much more room over it
-                s.body(name, [m.box(*own[:5], own[5] - off)], m.on)
+                s.body(name, [m.box(*raw[:5], raw[5] - off)], m.on)
                 p.stand()
                 free = min(m.top, m.up + max(b[5] for n, _, b, _, _ in blanks if n == name) + 10 + k['long'] - m.nose)
                 if t == 'P':  # from touch to touch above the highest blank of the pallet, 5 mm in the control program
@@ -728,7 +758,7 @@ def test(cell):
                 if (not head or ' stands in ' not in a)
                 and (word in a if word else not re.search('nothing in front|no clamp|before the bar', a))
             }
-            found += [next(iter([*(f'{a} ({b})' for a, b in hits.items()), *([] if word else [*beyond, *none])]), '')]
+            found += [next(iter([*(f'{a} ({b})' for a, b in hits.items()), *(w for w in [*beyond, *none] if word in w)]), '')]
         n = sum(map(bool, found))
         seen.append(n > 0)
         print(f"    {'yes' if n else 'NO '} {what}  ->  {n} of {len(on)}: {next(filter(None, found), '')[:170]}")
@@ -772,6 +802,18 @@ def test(cell):
             look.m.held = {q['no']: [r | dict(boxes=' '.join(map(up, r['boxes'].split()))) for r in held[q['no']]]}
 
         plant('the table says that all clamps stand 30 mm lower', None, lowered, lambda: setattr(look.m, 'held', held))
+
+        def pushed(q):
+            """The first finger of a plate with holes at its rim goes to the first of these holes."""
+            R = [dict(r) for r in held[q['no']]]
+            r, near = next((r, look.m.near[r['what']]) for r in R if holed(r))
+            u, v = map(float, (near['top_left'] or near['top_right']).split()[0].split(':'))
+            r['strips'] = f'{float(r["y"]) + (u + v) / 2:g} ' + r['strips'].partition(' ')[2]
+            look.m.held = {q['no']: R}
+
+        holed = lambda r: r['held'] == 'finger' and not r['half'] and any(look.m.near[r['what']][k] for k in ('top_left', 'top_right'))  # noqa: E731, E501  # fmt: skip
+        some = [q for q in look.m.loads() if any(map(holed, held[q['no']]))][:2]
+        plant('a finger stands on the hole of its own plate', None, pushed, lambda: setattr(look.m, 'held', held), on=some, word='a finger at')  # fmt: skip
     # the reader: a place outside of every level has to be noticed
     text = 'G0 G54 X-20 Y-20\nG43 H1 Z10. M8\nG0 X5 Y5\nG1 Z-3 F100\nG1 X60 Y5\nG0 Z50. M5\n'
     out = [strange(text, 10.0, 0.0, [(7.0, 0.0, 0.0, w, 50.0)])[0] for w in (50.0, 60.0)]

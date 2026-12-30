@@ -1179,12 +1179,65 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 297,Cabinet foot end,add,box,4805,2190,3,4907,2193,80,0,0
 298,Cabinet foot end 2,add,box,4805,2895,3,4907,2898,80,0,0
 299,Housing front,add,box,4798,2141,10,5990,2142.5,790,0,0
-300,Housing left,add,box,4797,2143,10,4798.5,2920,790,0,0
+299,Housing front,cut,rod,4830,2140.5,773,4830,2145,773,1.65,0
+299,Housing front,cut,rod,5038,2140.5,773,5038,2145,773,1.65,0
+299,Housing front,cut,rod,5246,2140.5,773,5246,2145,773,1.65,0
+299,Housing front,cut,rod,5454,2140.5,773,5454,2145,773,1.65,0
+299,Housing front,cut,rod,5662,2140.5,773,5662,2145,773,1.65,0
+299,Housing front,cut,rod,5870,2140.5,773,5870,2145,773,1.65,0
+299,Housing front,cut,rod,4814,2140,240,4814,2143,240,3,0
+299,Housing front,cut,rod,4814,2140,475,4814,2143,475,3,0
+299,Housing front,cut,rod,4814,2140,710,4814,2143,710,3,0
+299,Housing front,cut,rod,5974,2140,240,5974,2143,240,3,0
+299,Housing front,cut,rod,5974,2140,475,5974,2143,475,3,0
+299,Housing front,cut,rod,5974,2140,710,5974,2143,710,3,0
+300,Housing left,add,box,4796.5,2143,10,4798,2912,791,0,0
 300,Housing left,cut,rod,4796,2165,64,4800,2165,64,5,0
-300,Housing left,cut,box,4796,2600,20,4799.5,2660,70,0,0
-301,Housing right,add,box,5990,2141,10,5991.5,2920,790,0,0
-302,Housing roof,add,box,4798,2178,888.5,5899,2922,890,0,0
-303,Housing low roof,add,box,5899,2143,791,5990,2920,792.5,0,0
+300,Housing left,cut,box,4795.5,2600,20,4799,2660,70,0,0
+300,Housing left,cut,rod,4796,2220,786,4800.5,2220,786,1.65,0
+300,Housing left,cut,rod,4796,2390,786,4800.5,2390,786,1.65,0
+300,Housing left,cut,rod,4796,2560,786,4800.5,2560,786,1.65,0
+300,Housing left,cut,rod,4796,2730,786,4800.5,2730,786,1.65,0
+300,Housing left,cut,rod,4796,2880,786,4800.5,2880,786,1.65,0
+300,Housing left,cut,rod,4796,2905,24,4800.5,2905,24,1.65,0
+300,Housing left,cut,rod,4796,2905,66,4800.5,2905,66,1.65,0
+300,Housing left,cut,rod,4796,2160,220,4800.5,2160,220,1.65,0
+300,Housing left,cut,rod,4796,2160,390,4800.5,2160,390,1.65,0
+300,Housing left,cut,rod,4796,2160,560,4800.5,2160,560,1.65,0
+300,Housing left,cut,rod,4796,2160,730,4800.5,2160,730,1.65,0
+301,Housing right,add,box,5990,2141,10,5991.5,2912,790,0,0
+301,Housing right,cut,rod,5987.5,2220,770,5992,2220,770,1.65,0
+301,Housing right,cut,rod,5987.5,2440,770,5992,2440,770,1.65,0
+301,Housing right,cut,rod,5987.5,2660,770,5992,2660,770,1.65,0
+301,Housing right,cut,rod,5987.5,2880,770,5992,2880,770,1.65,0
+301,Housing right,cut,rod,5987.5,2892,60,5992,2892,60,1.65,0
+301,Housing right,cut,rod,5987.5,2892,280,5992,2892,280,1.65,0
+301,Housing right,cut,rod,5987.5,2892,500,5992,2892,500,1.65,0
+301,Housing right,cut,rod,5987.5,2892,720,5992,2892,720,1.65,0
+301,Housing right,cut,rod,5987.5,2160,220,5992,2160,220,1.65,0
+301,Housing right,cut,rod,5987.5,2160,390,5992,2160,390,1.65,0
+301,Housing right,cut,rod,5987.5,2160,560,5992,2160,560,1.65,0
+301,Housing right,cut,rod,5987.5,2160,730,5992,2160,730,1.65,0
+302,Housing roof,add,box,4799,2187,888.5,5897,2913,890,0,0
+302,Housing roof,cut,rod,4840,2206,886,4840,2206,890.5,1.65,0
+302,Housing roof,cut,rod,5044,2206,886,5044,2206,890.5,1.65,0
+302,Housing roof,cut,rod,5248,2206,886,5248,2206,890.5,1.65,0
+302,Housing roof,cut,rod,5452,2206,886,5452,2206,890.5,1.65,0
+302,Housing roof,cut,rod,5656,2206,886,5656,2206,890.5,1.65,0
+302,Housing roof,cut,rod,5860,2206,886,5860,2206,890.5,1.65,0
+302,Housing roof,cut,rod,4840,2894,886,4840,2894,890.5,1.65,0
+302,Housing roof,cut,rod,5044,2894,886,5044,2894,890.5,1.65,0
+302,Housing roof,cut,rod,5248,2894,886,5248,2894,890.5,1.65,0
+302,Housing roof,cut,rod,5452,2894,886,5452,2894,890.5,1.65,0
+302,Housing roof,cut,rod,5656,2894,886,5656,2894,890.5,1.65,0
+302,Housing roof,cut,rod,5860,2894,886,5860,2894,890.5,1.65,0
+303,Housing low roof,add,box,5899,2143,791,5990,2912,792.5,0,0
+303,Housing low roof,cut,rod,5972,2250,790,5972,2250,793,3,0
+303,Housing low roof,cut,rod,5972,2550,790,5972,2550,793,3,0
+303,Housing low roof,cut,rod,5972,2850,790,5972,2850,793,3,0
+303,Housing low roof,cut,rod,5916,2250,790,5916,2250,793,2.75,0
+303,Housing low roof,cut,rod,5916,2550,790,5916,2550,793,2.75,0
+303,Housing low roof,cut,rod,5916,2850,790,5916,2850,793,2.75,0
 304,Housing back left,add,box,4798,2950,3,5350,2953,790,0,0
 304,Housing back left,cut,box,5178,2949,376,5223,2954,402,0,0
 304,Housing back left,cut,box,4918,2949,36,5162,2954,744,0,0
@@ -1192,9 +1245,20 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 304,Housing back left,cut,box,4800,2949,78,4912,2954,782,0,0
 304,Housing back left,cut,rod,4836,2949,66,4836,2954,66,3,0
 304,Housing back left,cut,rod,4876,2949,66,4876,2954,66,3,0
+304,Housing back left,cut,rod,5125,2947.5,773,5125,2953.5,773,1.65,0
+304,Housing back left,cut,rod,5225,2947.5,773,5225,2953.5,773,1.65,0
+304,Housing back left,cut,rod,5325,2947.5,773,5325,2953.5,773,1.65,0
+304,Housing back left,cut,rod,4926,2947.5,776,4926,2953.5,776,1.65,0
+304,Housing back left,cut,rod,4964,2947.5,776,4964,2953.5,776,1.65,0
 305,Housing back right,add,box,5862,2950,3,5898,2953,790,0,0
+305,Housing back right,cut,rod,5880,2947.5,295,5880,2953.5,295,1.65,0
+305,Housing back right,cut,rod,5880,2947.5,415,5880,2953.5,415,1.65,0
 306,Housing back low,add,box,5350,2950,3,5862,2953,270,0,0
 307,Housing back high,add,box,5350,2950,430,5862,2953,790,0,0
+307,Housing back high,cut,rod,5390,2947.5,773,5390,2953.5,773,1.65,0
+307,Housing back high,cut,rod,5530,2947.5,773,5530,2953.5,773,1.65,0
+307,Housing back high,cut,rod,5670,2947.5,773,5670,2953.5,773,1.65,0
+307,Housing back high,cut,rod,5822,2947.5,773,5822,2953.5,773,1.65,0
 308,Pallet hatch,add,box,5349.5,2954,266,5864,2960,434,0,0
 309,Hinge bar,add,box,5376,2953,434.5,5496,2960,446,0,0
 310,Hatch hinge,add,box,5376,2960,434.5,5496,2962,446,0,0
@@ -1283,8 +1347,285 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 345,Rivets door 2,add,rod,4876,2951.5,767,4876,2955,767,1.6,0
 345,Rivets door 2,add,rod,4876,2948.5,767,4876,2951.5,767,2.4,0
 346,Door nut 2,add,rod,4876,2942,66,4876,2953,66,3,0
-347,Cable bar,add,box,4777,2596,10,4797,2664,20,0,0
-348,Cable bar 2,add,box,4777,2596,70,4797,2664,80,0,0
-349,Cable foam,add,box,4777,2600,20,4797,2660,45,0,0
-350,Cable foam 2,add,box,4777,2600,45,4797,2660,70,0,0
+347,Cable bar,add,box,4776.5,2596,10,4796.5,2664,20,0,0
+348,Cable bar 2,add,box,4776.5,2596,70,4796.5,2664,80,0,0
+349,Cable foam,add,box,4776.5,2600,20,4796.5,2660,45,0,0
+350,Cable foam 2,add,box,4776.5,2600,45,4796.5,2660,70,0,0
 351,Probe,add,box,5581,2143.5,515,5631,2174.5,565,0,0
+352,Valve foot,add,box,5115,2173,14,5155,2197,60,0,0
+353,Valve foot 2,add,box,5115,2363,14,5155,2387,60,0,0
+354,Housing angle front,add,box,4810,2142.5,763,5890,2144.5,793,0,0
+354,Housing angle front,add,box,4810,2142.5,791,5890,2172,793,0,0
+354,Housing angle front,cut,rod,4830,2140.5,773,4830,2145,773,1.65,0
+354,Housing angle front,cut,rod,5038,2140.5,773,5038,2145,773,1.65,0
+354,Housing angle front,cut,rod,5246,2140.5,773,5246,2145,773,1.65,0
+354,Housing angle front,cut,rod,5454,2140.5,773,5454,2145,773,1.65,0
+354,Housing angle front,cut,rod,5662,2140.5,773,5662,2145,773,1.65,0
+354,Housing angle front,cut,rod,5870,2140.5,773,5870,2145,773,1.65,0
+354,Housing angle front,cut,rod,4850,2160,790,4850,2160,794,2.75,0
+354,Housing angle front,cut,rod,5100,2160,790,5100,2160,794,2.75,0
+354,Housing angle front,cut,rod,5350,2160,790,5350,2160,794,2.75,0
+354,Housing angle front,cut,rod,5600,2160,790,5600,2160,794,2.75,0
+354,Housing angle front,cut,rod,5850,2160,790,5850,2160,794,2.75,0
+355,Rivets angle front,add,rod,4830,2140,773,4830,2141,773,3.2,0
+355,Rivets angle front,add,rod,4830,2141,773,4830,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,4830,2144.5,773,4830,2147.5,773,2.4,0
+355,Rivets angle front,add,rod,5038,2140,773,5038,2141,773,3.2,0
+355,Rivets angle front,add,rod,5038,2141,773,5038,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,5038,2144.5,773,5038,2147.5,773,2.4,0
+355,Rivets angle front,add,rod,5246,2140,773,5246,2141,773,3.2,0
+355,Rivets angle front,add,rod,5246,2141,773,5246,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,5246,2144.5,773,5246,2147.5,773,2.4,0
+355,Rivets angle front,add,rod,5454,2140,773,5454,2141,773,3.2,0
+355,Rivets angle front,add,rod,5454,2141,773,5454,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,5454,2144.5,773,5454,2147.5,773,2.4,0
+355,Rivets angle front,add,rod,5662,2140,773,5662,2141,773,3.2,0
+355,Rivets angle front,add,rod,5662,2141,773,5662,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,5662,2144.5,773,5662,2147.5,773,2.4,0
+355,Rivets angle front,add,rod,5870,2140,773,5870,2141,773,3.2,0
+355,Rivets angle front,add,rod,5870,2141,773,5870,2144.5,773,1.6,0
+355,Rivets angle front,add,rod,5870,2144.5,773,5870,2147.5,773,2.4,0
+356,Housing angle right,add,box,5988,2200,760,5990,2900,791,0,0
+356,Housing angle right,add,box,5960,2200,789,5990,2900,791,0,0
+356,Housing angle right,cut,rod,5987.5,2220,770,5992,2220,770,1.65,0
+356,Housing angle right,cut,rod,5987.5,2440,770,5992,2440,770,1.65,0
+356,Housing angle right,cut,rod,5987.5,2660,770,5992,2660,770,1.65,0
+356,Housing angle right,cut,rod,5987.5,2880,770,5992,2880,770,1.65,0
+356,Housing angle right,cut,rod,5972,2250,788,5972,2250,793,2.75,0
+356,Housing angle right,cut,rod,5972,2550,788,5972,2550,793,2.75,0
+356,Housing angle right,cut,rod,5972,2850,788,5972,2850,793,2.75,0
+357,Rivets angle right,add,rod,5991.5,2220,770,5992.5,2220,770,3.2,0
+357,Rivets angle right,add,rod,5988,2220,770,5991.5,2220,770,1.6,0
+357,Rivets angle right,add,rod,5985,2220,770,5988,2220,770,2.4,0
+357,Rivets angle right,add,rod,5991.5,2440,770,5992.5,2440,770,3.2,0
+357,Rivets angle right,add,rod,5988,2440,770,5991.5,2440,770,1.6,0
+357,Rivets angle right,add,rod,5985,2440,770,5988,2440,770,2.4,0
+357,Rivets angle right,add,rod,5991.5,2660,770,5992.5,2660,770,3.2,0
+357,Rivets angle right,add,rod,5988,2660,770,5991.5,2660,770,1.6,0
+357,Rivets angle right,add,rod,5985,2660,770,5988,2660,770,2.4,0
+357,Rivets angle right,add,rod,5991.5,2880,770,5992.5,2880,770,3.2,0
+357,Rivets angle right,add,rod,5988,2880,770,5991.5,2880,770,1.6,0
+357,Rivets angle right,add,rod,5985,2880,770,5988,2880,770,2.4,0
+358,Housing angle rear,add,box,5988,2882,40,5990,2914,740,0,0
+358,Housing angle rear,add,box,5960,2912,40,5990,2914,740,0,0
+358,Housing angle rear,cut,rod,5987.5,2892,60,5992,2892,60,1.65,0
+358,Housing angle rear,cut,rod,5987.5,2892,280,5992,2892,280,1.65,0
+358,Housing angle rear,cut,rod,5987.5,2892,500,5992,2892,500,1.65,0
+358,Housing angle rear,cut,rod,5987.5,2892,720,5992,2892,720,1.65,0
+358,Housing angle rear,cut,rod,5972,2911,100,5972,2915,100,2.75,0
+358,Housing angle rear,cut,rod,5972,2911,390,5972,2915,390,2.75,0
+358,Housing angle rear,cut,rod,5972,2911,680,5972,2915,680,2.75,0
+359,Rivets angle rear,add,rod,5991.5,2892,60,5992.5,2892,60,3.2,0
+359,Rivets angle rear,add,rod,5988,2892,60,5991.5,2892,60,1.6,0
+359,Rivets angle rear,add,rod,5985,2892,60,5988,2892,60,2.4,0
+359,Rivets angle rear,add,rod,5991.5,2892,280,5992.5,2892,280,3.2,0
+359,Rivets angle rear,add,rod,5988,2892,280,5991.5,2892,280,1.6,0
+359,Rivets angle rear,add,rod,5985,2892,280,5988,2892,280,2.4,0
+359,Rivets angle rear,add,rod,5991.5,2892,500,5992.5,2892,500,3.2,0
+359,Rivets angle rear,add,rod,5988,2892,500,5991.5,2892,500,1.6,0
+359,Rivets angle rear,add,rod,5985,2892,500,5988,2892,500,2.4,0
+359,Rivets angle rear,add,rod,5991.5,2892,720,5992.5,2892,720,3.2,0
+359,Rivets angle rear,add,rod,5988,2892,720,5991.5,2892,720,1.6,0
+359,Rivets angle rear,add,rod,5985,2892,720,5988,2892,720,2.4,0
+360,Housing angle roof,add,box,4820,2186,858,5880,2188,888.5,0,0
+360,Housing angle roof,add,box,4820,2186,886.5,5880,2216,888.5,0,0
+360,Housing angle roof,cut,rod,4840,2206,886,4840,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,5044,2206,886,5044,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,5248,2206,886,5248,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,5452,2206,886,5452,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,5656,2206,886,5656,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,5860,2206,886,5860,2206,890.5,1.65,0
+360,Housing angle roof,cut,rod,4860,2185,870,4860,2189,870,2.75,0
+360,Housing angle roof,cut,rod,5105,2185,870,5105,2189,870,2.75,0
+360,Housing angle roof,cut,rod,5350,2185,870,5350,2189,870,2.75,0
+360,Housing angle roof,cut,rod,5595,2185,870,5595,2189,870,2.75,0
+360,Housing angle roof,cut,rod,5840,2185,870,5840,2189,870,2.75,0
+361,Rivets angle roof,add,rod,4840,2206,890,4840,2206,891,3.2,0
+361,Rivets angle roof,add,rod,4840,2206,886.5,4840,2206,890,1.6,0
+361,Rivets angle roof,add,rod,4840,2206,883.5,4840,2206,886.5,2.4,0
+361,Rivets angle roof,add,rod,5044,2206,890,5044,2206,891,3.2,0
+361,Rivets angle roof,add,rod,5044,2206,886.5,5044,2206,890,1.6,0
+361,Rivets angle roof,add,rod,5044,2206,883.5,5044,2206,886.5,2.4,0
+361,Rivets angle roof,add,rod,5248,2206,890,5248,2206,891,3.2,0
+361,Rivets angle roof,add,rod,5248,2206,886.5,5248,2206,890,1.6,0
+361,Rivets angle roof,add,rod,5248,2206,883.5,5248,2206,886.5,2.4,0
+361,Rivets angle roof,add,rod,5452,2206,890,5452,2206,891,3.2,0
+361,Rivets angle roof,add,rod,5452,2206,886.5,5452,2206,890,1.6,0
+361,Rivets angle roof,add,rod,5452,2206,883.5,5452,2206,886.5,2.4,0
+361,Rivets angle roof,add,rod,5656,2206,890,5656,2206,891,3.2,0
+361,Rivets angle roof,add,rod,5656,2206,886.5,5656,2206,890,1.6,0
+361,Rivets angle roof,add,rod,5656,2206,883.5,5656,2206,886.5,2.4,0
+361,Rivets angle roof,add,rod,5860,2206,890,5860,2206,891,3.2,0
+361,Rivets angle roof,add,rod,5860,2206,886.5,5860,2206,890,1.6,0
+361,Rivets angle roof,add,rod,5860,2206,883.5,5860,2206,886.5,2.4,0
+362,Housing angle roof 2,add,box,4820,2912,858,5880,2914,888.5,0,0
+362,Housing angle roof 2,add,box,4820,2884,886.5,5880,2914,888.5,0,0
+362,Housing angle roof 2,cut,rod,4840,2894,886,4840,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,5044,2894,886,5044,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,5248,2894,886,5248,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,5452,2894,886,5452,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,5656,2894,886,5656,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,5860,2894,886,5860,2894,890.5,1.65,0
+362,Housing angle roof 2,cut,rod,4860,2911,870,4860,2915,870,2.75,0
+362,Housing angle roof 2,cut,rod,5105,2911,870,5105,2915,870,2.75,0
+362,Housing angle roof 2,cut,rod,5350,2911,870,5350,2915,870,2.75,0
+362,Housing angle roof 2,cut,rod,5595,2911,870,5595,2915,870,2.75,0
+362,Housing angle roof 2,cut,rod,5840,2911,870,5840,2915,870,2.75,0
+363,Rivets angle roof 2,add,rod,4840,2894,890,4840,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,4840,2894,886.5,4840,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,4840,2894,883.5,4840,2894,886.5,2.4,0
+363,Rivets angle roof 2,add,rod,5044,2894,890,5044,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,5044,2894,886.5,5044,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,5044,2894,883.5,5044,2894,886.5,2.4,0
+363,Rivets angle roof 2,add,rod,5248,2894,890,5248,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,5248,2894,886.5,5248,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,5248,2894,883.5,5248,2894,886.5,2.4,0
+363,Rivets angle roof 2,add,rod,5452,2894,890,5452,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,5452,2894,886.5,5452,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,5452,2894,883.5,5452,2894,886.5,2.4,0
+363,Rivets angle roof 2,add,rod,5656,2894,890,5656,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,5656,2894,886.5,5656,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,5656,2894,883.5,5656,2894,886.5,2.4,0
+363,Rivets angle roof 2,add,rod,5860,2894,890,5860,2894,891,3.2,0
+363,Rivets angle roof 2,add,rod,5860,2894,886.5,5860,2894,890,1.6,0
+363,Rivets angle roof 2,add,rod,5860,2894,883.5,5860,2894,886.5,2.4,0
+364,Housing angle back,add,box,5110,2948,763,5340,2950,793,0,0
+364,Housing angle back,add,box,5110,2926,791,5340,2950,793,0,0
+364,Housing angle back,cut,rod,5125,2947.5,773,5125,2953.5,773,1.65,0
+364,Housing angle back,cut,rod,5225,2947.5,773,5225,2953.5,773,1.65,0
+364,Housing angle back,cut,rod,5325,2947.5,773,5325,2953.5,773,1.65,0
+364,Housing angle back,cut,rod,5140,2938,790,5140,2938,794,2.75,0
+364,Housing angle back,cut,rod,5310,2938,790,5310,2938,794,2.75,0
+365,Rivets angle back,add,rod,5125,2953,773,5125,2954,773,3.2,0
+365,Rivets angle back,add,rod,5125,2948,773,5125,2953,773,1.6,0
+365,Rivets angle back,add,rod,5125,2945,773,5125,2948,773,2.4,0
+365,Rivets angle back,add,rod,5225,2953,773,5225,2954,773,3.2,0
+365,Rivets angle back,add,rod,5225,2948,773,5225,2953,773,1.6,0
+365,Rivets angle back,add,rod,5225,2945,773,5225,2948,773,2.4,0
+365,Rivets angle back,add,rod,5325,2953,773,5325,2954,773,3.2,0
+365,Rivets angle back,add,rod,5325,2948,773,5325,2953,773,1.6,0
+365,Rivets angle back,add,rod,5325,2945,773,5325,2948,773,2.4,0
+366,Housing angle back 2,add,box,4918,2948,763,4972,2950,793,0,0
+366,Housing angle back 2,add,box,4918,2926,791,4972,2950,793,0,0
+366,Housing angle back 2,cut,rod,4926,2947.5,776,4926,2953.5,776,1.65,0
+366,Housing angle back 2,cut,rod,4964,2947.5,776,4964,2953.5,776,1.65,0
+366,Housing angle back 2,cut,rod,4945,2938,790,4945,2938,794,2.75,0
+367,Rivets angle back 2,add,rod,4926,2953,776,4926,2954,776,3.2,0
+367,Rivets angle back 2,add,rod,4926,2948,776,4926,2953,776,1.6,0
+367,Rivets angle back 2,add,rod,4926,2945,776,4926,2948,776,2.4,0
+367,Rivets angle back 2,add,rod,4964,2953,776,4964,2954,776,3.2,0
+367,Rivets angle back 2,add,rod,4964,2948,776,4964,2953,776,1.6,0
+367,Rivets angle back 2,add,rod,4964,2945,776,4964,2948,776,2.4,0
+368,Housing angle back 3,add,box,5374,2948,763,5838,2950,793,0,0
+368,Housing angle back 3,add,box,5374,2926,791,5838,2950,793,0,0
+368,Housing angle back 3,cut,rod,5390,2947.5,773,5390,2953.5,773,1.65,0
+368,Housing angle back 3,cut,rod,5530,2947.5,773,5530,2953.5,773,1.65,0
+368,Housing angle back 3,cut,rod,5670,2947.5,773,5670,2953.5,773,1.65,0
+368,Housing angle back 3,cut,rod,5822,2947.5,773,5822,2953.5,773,1.65,0
+368,Housing angle back 3,cut,rod,5410,2938,790,5410,2938,794,2.75,0
+368,Housing angle back 3,cut,rod,5606,2938,790,5606,2938,794,2.75,0
+368,Housing angle back 3,cut,rod,5802,2938,790,5802,2938,794,2.75,0
+369,Rivets angle back 3,add,rod,5390,2953,773,5390,2954,773,3.2,0
+369,Rivets angle back 3,add,rod,5390,2948,773,5390,2953,773,1.6,0
+369,Rivets angle back 3,add,rod,5390,2945,773,5390,2948,773,2.4,0
+369,Rivets angle back 3,add,rod,5530,2953,773,5530,2954,773,3.2,0
+369,Rivets angle back 3,add,rod,5530,2948,773,5530,2953,773,1.6,0
+369,Rivets angle back 3,add,rod,5530,2945,773,5530,2948,773,2.4,0
+369,Rivets angle back 3,add,rod,5670,2953,773,5670,2954,773,3.2,0
+369,Rivets angle back 3,add,rod,5670,2948,773,5670,2953,773,1.6,0
+369,Rivets angle back 3,add,rod,5670,2945,773,5670,2948,773,2.4,0
+369,Rivets angle back 3,add,rod,5822,2953,773,5822,2954,773,3.2,0
+369,Rivets angle back 3,add,rod,5822,2948,773,5822,2953,773,1.6,0
+369,Rivets angle back 3,add,rod,5822,2945,773,5822,2948,773,2.4,0
+370,Housing angle back 4,add,box,5868,2948,280,5898,2950,430,0,0
+370,Housing angle back 4,add,box,5896,2926,280,5898,2950,430,0,0
+370,Housing angle back 4,cut,rod,5880,2947.5,295,5880,2953.5,295,1.65,0
+370,Housing angle back 4,cut,rod,5880,2947.5,415,5880,2953.5,415,1.65,0
+370,Housing angle back 4,cut,rod,5895,2936,320,5899,2936,320,2.75,0
+370,Housing angle back 4,cut,rod,5895,2936,390,5899,2936,390,2.75,0
+371,Rivets angle back 4,add,rod,5880,2953,295,5880,2954,295,3.2,0
+371,Rivets angle back 4,add,rod,5880,2948,295,5880,2953,295,1.6,0
+371,Rivets angle back 4,add,rod,5880,2945,295,5880,2948,295,2.4,0
+371,Rivets angle back 4,add,rod,5880,2953,415,5880,2954,415,3.2,0
+371,Rivets angle back 4,add,rod,5880,2948,415,5880,2953,415,1.6,0
+371,Rivets angle back 4,add,rod,5880,2945,415,5880,2948,415,2.4,0
+372,Housing strip long,add,box,4798,2200,781,4800,2900,825,0,0
+372,Housing strip long,cut,rod,4796,2220,786,4800.5,2220,786,1.65,0
+372,Housing strip long,cut,rod,4796,2390,786,4800.5,2390,786,1.65,0
+372,Housing strip long,cut,rod,4796,2560,786,4800.5,2560,786,1.65,0
+372,Housing strip long,cut,rod,4796,2730,786,4800.5,2730,786,1.65,0
+372,Housing strip long,cut,rod,4796,2880,786,4800.5,2880,786,1.65,0
+372,Housing strip long,cut,rod,4797,2230,810,4801,2230,810,2.75,0
+372,Housing strip long,cut,rod,4797,2550,810,4801,2550,810,2.75,0
+372,Housing strip long,cut,rod,4797,2870,810,4801,2870,810,2.75,0
+373,Rivets strip long,add,rod,4795.5,2220,786,4796.5,2220,786,3.2,0
+373,Rivets strip long,add,rod,4796.5,2220,786,4800,2220,786,1.6,0
+373,Rivets strip long,add,rod,4800,2220,786,4803,2220,786,2.4,0
+373,Rivets strip long,add,rod,4795.5,2390,786,4796.5,2390,786,3.2,0
+373,Rivets strip long,add,rod,4796.5,2390,786,4800,2390,786,1.6,0
+373,Rivets strip long,add,rod,4800,2390,786,4803,2390,786,2.4,0
+373,Rivets strip long,add,rod,4795.5,2560,786,4796.5,2560,786,3.2,0
+373,Rivets strip long,add,rod,4796.5,2560,786,4800,2560,786,1.6,0
+373,Rivets strip long,add,rod,4800,2560,786,4803,2560,786,2.4,0
+373,Rivets strip long,add,rod,4795.5,2730,786,4796.5,2730,786,3.2,0
+373,Rivets strip long,add,rod,4796.5,2730,786,4800,2730,786,1.6,0
+373,Rivets strip long,add,rod,4800,2730,786,4803,2730,786,2.4,0
+373,Rivets strip long,add,rod,4795.5,2880,786,4796.5,2880,786,3.2,0
+373,Rivets strip long,add,rod,4796.5,2880,786,4800,2880,786,1.6,0
+373,Rivets strip long,add,rod,4800,2880,786,4803,2880,786,2.4,0
+374,Housing strip low,add,box,4798,2899,14,4800,2948,76,0,0
+374,Housing strip low,cut,rod,4796,2905,24,4800.5,2905,24,1.65,0
+374,Housing strip low,cut,rod,4796,2905,66,4800.5,2905,66,1.65,0
+374,Housing strip low,cut,rod,4797,2936,45,4801,2936,45,2.75,0
+375,Rivets strip low,add,rod,4795.5,2905,24,4796.5,2905,24,3.2,0
+375,Rivets strip low,add,rod,4796.5,2905,24,4800,2905,24,1.6,0
+375,Rivets strip low,add,rod,4800,2905,24,4803,2905,24,2.4,0
+375,Rivets strip low,add,rod,4795.5,2905,66,4796.5,2905,66,3.2,0
+375,Rivets strip low,add,rod,4796.5,2905,66,4800,2905,66,1.6,0
+375,Rivets strip low,add,rod,4800,2905,66,4803,2905,66,2.4,0
+376,Housing corner left,add,box,4798,2142.5,200,4800,2172,750,0,0
+376,Housing corner left,add,box,4798,2142.5,200,4828,2144.5,750,0,0
+376,Housing corner left,cut,rod,4796,2160,220,4800.5,2160,220,1.65,0
+376,Housing corner left,cut,rod,4796,2160,390,4800.5,2160,390,1.65,0
+376,Housing corner left,cut,rod,4796,2160,560,4800.5,2160,560,1.65,0
+376,Housing corner left,cut,rod,4796,2160,730,4800.5,2160,730,1.65,0
+377,Rivets corner left,add,rod,4795.5,2160,220,4796.5,2160,220,3.2,0
+377,Rivets corner left,add,rod,4796.5,2160,220,4800,2160,220,1.6,0
+377,Rivets corner left,add,rod,4800,2160,220,4803,2160,220,2.4,0
+377,Rivets corner left,add,rod,4795.5,2160,390,4796.5,2160,390,3.2,0
+377,Rivets corner left,add,rod,4796.5,2160,390,4800,2160,390,1.6,0
+377,Rivets corner left,add,rod,4800,2160,390,4803,2160,390,2.4,0
+377,Rivets corner left,add,rod,4795.5,2160,560,4796.5,2160,560,3.2,0
+377,Rivets corner left,add,rod,4796.5,2160,560,4800,2160,560,1.6,0
+377,Rivets corner left,add,rod,4800,2160,560,4803,2160,560,2.4,0
+377,Rivets corner left,add,rod,4795.5,2160,730,4796.5,2160,730,3.2,0
+377,Rivets corner left,add,rod,4796.5,2160,730,4800,2160,730,1.6,0
+377,Rivets corner left,add,rod,4800,2160,730,4803,2160,730,2.4,0
+378,Front nut,add,rod,4814,2131.5,240,4814,2142.5,240,3,0
+379,Front nut 2,add,rod,4814,2131.5,475,4814,2142.5,475,3,0
+380,Front nut 3,add,rod,4814,2131.5,710,4814,2142.5,710,3,0
+381,Housing corner right,add,box,5988,2142.5,200,5990,2172,750,0,0
+381,Housing corner right,add,box,5960,2142.5,200,5990,2144.5,750,0,0
+381,Housing corner right,cut,rod,5987.5,2160,220,5992,2160,220,1.65,0
+381,Housing corner right,cut,rod,5987.5,2160,390,5992,2160,390,1.65,0
+381,Housing corner right,cut,rod,5987.5,2160,560,5992,2160,560,1.65,0
+381,Housing corner right,cut,rod,5987.5,2160,730,5992,2160,730,1.65,0
+382,Rivets corner right,add,rod,5991.5,2160,220,5992.5,2160,220,3.2,0
+382,Rivets corner right,add,rod,5988,2160,220,5991.5,2160,220,1.6,0
+382,Rivets corner right,add,rod,5985,2160,220,5988,2160,220,2.4,0
+382,Rivets corner right,add,rod,5991.5,2160,390,5992.5,2160,390,3.2,0
+382,Rivets corner right,add,rod,5988,2160,390,5991.5,2160,390,1.6,0
+382,Rivets corner right,add,rod,5985,2160,390,5988,2160,390,2.4,0
+382,Rivets corner right,add,rod,5991.5,2160,560,5992.5,2160,560,3.2,0
+382,Rivets corner right,add,rod,5988,2160,560,5991.5,2160,560,1.6,0
+382,Rivets corner right,add,rod,5985,2160,560,5988,2160,560,2.4,0
+382,Rivets corner right,add,rod,5991.5,2160,730,5992.5,2160,730,3.2,0
+382,Rivets corner right,add,rod,5988,2160,730,5991.5,2160,730,1.6,0
+382,Rivets corner right,add,rod,5985,2160,730,5988,2160,730,2.4,0
+383,Front nut 4,add,rod,5974,2131.5,240,5974,2142.5,240,3,0
+384,Front nut 5,add,rod,5974,2131.5,475,5974,2142.5,475,3,0
+385,Front nut 6,add,rod,5974,2131.5,710,5974,2142.5,710,3,0
+386,Housing splice left,add,box,5330,2945,455,5370,2950,755,0,0
+387,Housing splice left 2,add,box,5330,2945,40,5370,2950,250,0,0
+388,Housing splice right,add,box,5842,2945,455,5898,2950,755,0,0
+389,Housing splice right 2,add,box,5842,2945,40,5898,2950,250,0,0

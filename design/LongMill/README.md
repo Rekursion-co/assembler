@@ -104,7 +104,7 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 | [build/](build/README.md) | Drawings, cut list, holes, order of assembly, measuring list |
 | `src/saving.py` | Plans the line with and without used mills |
 | `src/draw.py` | The picture above |
-| [electrical/](electrical) | Wires, devices and channels, written by `design/src/cellwires.py`. The cabinet is [AxisCabinet](../Electrical/AxisCabinet/README.md) |
+| [electrical/](electrical) | Wires, devices and channels, written by `design/src/cellwires.py`. The cabinet is [LongMillCabinet](../Electrical/LongMillCabinet/README.md) |
 | [Control](../Control/START.md) | `run.py LongMill` runs it, `longbed.py` makes its loads, `disc.py` says which cutter stands where, `bridge.py` calculates its two motors |
 | [data/](data) | Generated, do not change |
 

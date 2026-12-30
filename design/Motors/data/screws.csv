@@ -831,17 +831,17 @@ M3,20,5814.0,285.0,1035.0,-1 0 0,3,Leak test + Contact post
 M3,8,5771.5,277.0,1087.0,1 0 0,3,Contact post + Contact drive
 M3,8,5771.5,293.0,1087.0,1 0 0,3,Contact post + Contact drive
 M3,20,5787.0,359.0,1097.5,0 0 -1,0.0,Contact tail + Contact block + Contact nut
-M3,12,4605.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,4730.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,4855.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,4980.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5105.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5230.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5355.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5480.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5605.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5730.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
-M3,12,5855.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,4616.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,4741.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,4866.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,4966.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5091.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5216.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5341.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5466.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5566.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5691.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
+M3,12,5816.0,802.0,953.0,0 0 -1,4.5,Runner rail + Runner beam
 M3,12,4605.0,838.0,953.0,0 0 -1,4.5,Runner rail 2 + Runner beam
 M3,12,4730.0,838.0,953.0,0 0 -1,4.5,Runner rail 2 + Runner beam
 M3,12,4855.0,838.0,953.0,0 0 -1,4.5,Runner rail 2 + Runner beam
@@ -869,14 +869,19 @@ M3,10,4748.8,828.0,968.0,0 0 -1,3.4,Runner plate + Runner block 4
 M3,10,4748.8,848.0,968.0,0 0 -1,3.4,Runner plate + Runner block 4
 M3,10,4768.8,828.0,968.0,0 0 -1,3.4,Runner plate + Runner block 4
 M3,10,4768.8,848.0,968.0,0 0 -1,3.4,Runner plate + Runner block 4
+M3,16,4712.0,815.8,968.0,0 0 -1,3.4,Runner plate + Runner belt clamp
+M3,16,4728.0,825.2,968.0,0 0 -1,3.4,Runner plate + Runner belt clamp
 M5,25,5870.0,797.0,930.0,-1 0 0,5,Runner motor plate + Runner beam
 M5,25,5870.0,843.0,930.0,-1 0 0,5,Runner motor plate + Runner beam
-M3,12,5876.5,800.5,960.0,0 0 1,2,Runner motor plate + Runner motor
-M3,12,5876.5,831.5,960.0,0 0 1,2,Runner motor plate + Runner motor
-M3,12,5907.5,800.5,960.0,0 0 1,2,Runner motor plate + Runner motor
-M3,12,5907.5,831.5,960.0,0 0 1,2,Runner motor plate + Runner motor
-M5,40,4580.0,816.0,930.0,1 0 0,5,Runner idler plate + Runner beam
-M5,20,4590.0,816.0,958.0,0 0 -1,0.0,Runner idler + Runner idler plate
+M3,12,5876.5,779.65,960.0,0 0 1,2,Runner motor plate + Runner motor
+M3,12,5876.5,810.65,960.0,0 0 1,2,Runner motor plate + Runner motor
+M3,12,5907.5,779.65,960.0,0 0 1,2,Runner motor plate + Runner motor
+M3,12,5907.5,810.65,960.0,0 0 1,2,Runner motor plate + Runner motor
+M5,40,4580.0,797.0,925.0,1 0 0,5,Runner idler plate + Runner beam
+M5,40,4580.0,825.0,925.0,1 0 0,5,Runner idler plate + Runner beam
+M5,25,4590.0,812.36,958.0,0 0 -1,0.0,Runner roller + Runner idler plate
+M5,25,4590.0,793.24,958.0,0 0 -1,0.0,Runner roller 2 + Runner idler plate
+M5,25,5848.0,812.36,958.0,0 0 -1,0.0,Runner roller 3 + Runner beam
 M5,25,4703.5,864.0,1235.8,0 -1 0,5,Runner Z base plate + Runner Z bearing block
 M5,25,4736.5,864.0,1235.8,0 -1 0,5,Runner Z base plate + Runner Z bearing block
 M5,25,4703.5,864.0,974.8,0 -1 0,5,Runner Z base plate + Runner Z bearing block 2
@@ -996,3 +1001,7 @@ M5,25,5840.5,612.0,20.0,0 0 1,5,Floor plate + Tank saddle 2
 M5,25,5840.5,768.0,20.0,0 0 1,5,Floor plate + Tank saddle 2
 M5,16,5840.5,588.4,44.0,0 1 0,0.0,Tank strap 2 + Tank saddle 2
 M5,16,5840.5,791.6,44.0,0 -1 0,0.0,Tank strap 2 + Tank saddle 2
+M5,25,5760.0,467.0,20.0,0 0 1,5,Floor plate + Dryer foot
+M5,25,5840.0,467.0,20.0,0 0 1,5,Floor plate + Dryer foot
+M5,25,5760.0,543.0,20.0,0 0 1,5,Floor plate + Dryer foot 2
+M5,25,5840.0,543.0,20.0,0 0 1,5,Floor plate + Dryer foot 2

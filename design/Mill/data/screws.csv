@@ -388,7 +388,39 @@ M4,20,5185.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar
 M4,20,5215.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar
 M4,10,4836.0,2955.0,66.0,0 -1 0,0.0,Cabinet door + Door nut
 M4,10,4876.0,2955.0,66.0,0 -1 0,0.0,Cabinet door + Door nut 2
-M3,10,4798.5,2603.0,15.0,-1 0 0,0.0,Housing left + Cable bar
-M3,10,4798.5,2657.0,15.0,-1 0 0,0.0,Housing left + Cable bar
-M3,10,4798.5,2603.0,75.0,-1 0 0,0.0,Housing left + Cable bar 2
-M3,10,4798.5,2657.0,75.0,-1 0 0,0.0,Housing left + Cable bar 2
+M3,10,4798.0,2603.0,15.0,-1 0 0,0.0,Housing left + Cable bar
+M3,10,4798.0,2657.0,15.0,-1 0 0,0.0,Housing left + Cable bar
+M3,10,4798.0,2603.0,75.0,-1 0 0,0.0,Housing left + Cable bar 2
+M3,10,4798.0,2657.0,75.0,-1 0 0,0.0,Housing left + Cable bar 2
+M5,16,5135.0,2185.0,10.0,0 0 1,0.0,Supply tray + Valve foot
+M5,16,5135.0,2375.0,10.0,0 0 1,0.0,Supply tray + Valve foot 2
+M4,10,4814.0,2144.5,240.0,0 -1 0,0.0,Housing corner left + Front nut
+M4,10,4814.0,2144.5,475.0,0 -1 0,0.0,Housing corner left + Front nut 2
+M4,10,4814.0,2144.5,710.0,0 -1 0,0.0,Housing corner left + Front nut 3
+M4,10,5974.0,2144.5,240.0,0 -1 0,0.0,Housing corner right + Front nut 4
+M4,10,5974.0,2144.5,475.0,0 -1 0,0.0,Housing corner right + Front nut 5
+M4,10,5974.0,2144.5,710.0,0 -1 0,0.0,Housing corner right + Front nut 6
+M3,8,5340.0,2953.0,490.0,0 -1 0,0.0,Housing back left + Housing splice left
+M3,8,5360.0,2953.0,490.0,0 -1 0,0.0,Housing back high + Housing splice left
+M3,8,5340.0,2953.0,605.0,0 -1 0,0.0,Housing back left + Housing splice left
+M3,8,5360.0,2953.0,605.0,0 -1 0,0.0,Housing back high + Housing splice left
+M3,8,5340.0,2953.0,720.0,0 -1 0,0.0,Housing back left + Housing splice left
+M3,8,5360.0,2953.0,720.0,0 -1 0,0.0,Housing back high + Housing splice left
+M3,8,5340.0,2953.0,75.0,0 -1 0,0.0,Housing back left + Housing splice left 2
+M3,8,5360.0,2953.0,75.0,0 -1 0,0.0,Housing back low + Housing splice left 2
+M3,8,5340.0,2953.0,145.0,0 -1 0,0.0,Housing back left + Housing splice left 2
+M3,8,5360.0,2953.0,145.0,0 -1 0,0.0,Housing back low + Housing splice left 2
+M3,8,5340.0,2953.0,215.0,0 -1 0,0.0,Housing back left + Housing splice left 2
+M3,8,5360.0,2953.0,215.0,0 -1 0,0.0,Housing back low + Housing splice left 2
+M3,8,5880.0,2953.0,490.0,0 -1 0,0.0,Housing back right + Housing splice right
+M3,8,5852.0,2953.0,490.0,0 -1 0,0.0,Housing back high + Housing splice right
+M3,8,5880.0,2953.0,605.0,0 -1 0,0.0,Housing back right + Housing splice right
+M3,8,5852.0,2953.0,605.0,0 -1 0,0.0,Housing back high + Housing splice right
+M3,8,5880.0,2953.0,720.0,0 -1 0,0.0,Housing back right + Housing splice right
+M3,8,5852.0,2953.0,720.0,0 -1 0,0.0,Housing back high + Housing splice right
+M3,8,5880.0,2953.0,75.0,0 -1 0,0.0,Housing back right + Housing splice right 2
+M3,8,5852.0,2953.0,75.0,0 -1 0,0.0,Housing back low + Housing splice right 2
+M3,8,5880.0,2953.0,145.0,0 -1 0,0.0,Housing back right + Housing splice right 2
+M3,8,5852.0,2953.0,145.0,0 -1 0,0.0,Housing back low + Housing splice right 2
+M3,8,5880.0,2953.0,215.0,0 -1 0,0.0,Housing back right + Housing splice right 2
+M3,8,5852.0,2953.0,215.0,0 -1 0,0.0,Housing back low + Housing splice right 2

@@ -224,6 +224,10 @@ def usable(kind, near, at, long, first):
             continue
         if any(a < u + half and b > u - half for side in near['below' if kind == 'block' else 'top'] for a, b in side):
             continue
+        # and nothing may come past the side of the plate where the body of the finger stands
+        body = S['strip_wide'] / 2 - S['finger_step'] + S['finger_free'] - 0.01
+        if kind == 'finger' and any(a < u + body and b > u - body for side in near['below'] for a, b in side):
+            continue
         out.append(c)
     return out
 

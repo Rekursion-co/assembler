@@ -301,6 +301,25 @@ class Cell:
         self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
         return n
 
+    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None):
+        """Printed ring round the wheel of a fan M36F that blows along +y, with a bar across it that carries the motor. y: the face it lies on, x and z:
+        the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if they turn into
+        threads of the part behind it."""
+        ring = lambda r, a, b, inner=0: rod('y', x, z, r, y + a, y + b, inner)  # noqa: E731
+        q = self.add('Fan shroud', group, [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 24, 56), box(x - 58, x + 58, y + 20, y + 24, z - 5, z + 5), ring(18, 20, 24)], 'print', 'PETG', cut=[ring(56, -1, 19), ring(3.6, 18, 25)])  # fmt: skip
+        for u, w in screws:
+            if how:
+                self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 5))
+            else:
+                self.screw('M3', 10, (x + u, y + 4, z + w), (0, -1, 0), [q, behind])
+        if how:
+            self.hold(q, behind, how)
+        wheel = self.add(f'{fan} wheel', group, ring(54, 5, 17, 3), 'buy', 'PETG', kg=0.04, note='printed, part of the M36F. It goes on after the screws of the motor')  # fmt: skip
+        self.hold(wheel, fan, 'pushed on the shaft with retaining compound')
+        for u, w in ((14, 0), (-14, 0), (0, 14), (0, -14)):
+            self.screw('M3', 8, (x + u, y + 20, z + w), (0, 1, 0), [q, fan])
+        return q
+
     def sleeve(
         self, name, group, axis, mid, inner, outer, a, b, shaft, how='pushed on the shaft', material='C45', note=''
     ):

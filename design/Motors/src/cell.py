@@ -1250,7 +1250,7 @@ def coat(c):
     rim = c.add(
         'Powder rim', 'base', rod('z', x, Y, 57.9, 1002, 1018, 55.1), 'print', 'PETG', note='sucks the dust away'
     )
-    c.hold(rim, pot, 'clamped')
+    c.hold(rim, pot, 'slides on it with 0.1 mm of play, a drop of silicone for 250 °C holds it')
     tabs = [box(o + dx - 6, o + dx + 6, *sorted((Y + s * 55.3, Y + s * 67)), DECK, 928.5) for dx, s in ((-25, -1), (25, -1), (25, 1))]  # fmt: skip
     oven = c.add('Oven wall', 'base', [rod('z', o, Y, 60, DECK, 1020, 58.5), *tabs], 'sheet', 'S275', cut=rod('z', o, Y, 58.4, 926, 929), note='three tabs folded out at its foot')  # fmt: skip
     for dx, s in ((-25, -1), (25, -1), (25, 1)):
@@ -2094,8 +2094,9 @@ def runner(c):
     )
     c.hold(beam, 'shelf', 'seven M6 into the shelf panels')
     for y in (802, 838):
-        r = c.buy('Runner rail', 'base', box(*ends, y - 6, y + 6, 945, 953), 'rail MGN12', kg=0.8)
-        for u in raster(ends[1] - ends[0], 25, 125):
+        end = ends[1] - (28 if y < 820 else 0)  # the first one leaves room for a roller of the belt, its blocks end at 5792
+        r = c.buy('Runner rail', 'base', box(ends[0], end, y - 6, y + 6, 945, 953), 'rail MGN12', kg=0.8)
+        for u in raster(end - ends[0], 25, 125):
             c.screw('M3', 12, (ends[0] + u, y, 953), (0, 0, -1), [r, beam], sink=4.5)
     plate = c.add('Runner plate', 'runner', box(x - 62, x + 62, 772, BACK, 958, 968), 'mill', AL)
     for y in (802, 838):
@@ -2128,29 +2129,37 @@ def runner(c):
         speed=800,
         accel=1500,
     )
-    belt = c.buy(
-        'Runner belt',
-        'base',
-        [box(ends[0] + 12, ends[1] - 12, 817, 820, 948, 957)],
-        'belt GT3 9 mm',
-        cut=box(x - 63, x + 63, 816, 821, 947, 957.5),
-    )
-    c.hold(belt, 'Runner motor', 'on its pulley, clamped under the plate')
-    mx = ends[1] + 32  # the motor stands with its shaft down over the end of the beam
-    em = c.add('Runner motor plate', 'base', [box(ends[1], ends[1] + 10, 780, 850, FLOOR, 968), box(ends[1], mx + 22, 794, 838, 960, 968)], 'mill', AL, cut=rod('z', mx, 816, 11.1, 959, 969), note='one piece')  # fmt: skip
+    # The belt runs to the plate between the slide blocks, where 9 mm are free, and back beside them. Three rollers lead it there
+    mx, there, back = ends[1] + 32, 820.0, 785.6  # the motor stands with its shaft down over the end of the beam. y of both strands
+    my, roll = back + 9.55, 7.64  # radius to the middle of the belt: 20 teeth of 3 mm at the motor, 16 at the rollers
+    rollers = ((ends[0] - 10, there - roll), (ends[0] - 10, back + roll), (ends[1] - 12, there - roll))
+    strand = lambda x0, x1, y: box(x0, x1, y - 1.2, y + 1.2, 947.5, 956.5)  # noqa: E731
+    turns = [box(ends[0] - 19.6, ends[0] - 17.4, back + roll, there - roll, 947.5, 956.5), box(mx + 8.4, mx + 10.8, my - 4, my + 4, 947.5, 956.5)]
+    down = [strand(ends[1] - 12, ends[1] + 1, 819), strand(ends[1], ends[1] + 11, 815), strand(ends[1] + 10, mx - 8, 810.5), strand(mx - 9, mx, 806.5)]  # fmt: skip
+    teeth = [rod('z', u, v, r, 947, 957) for u, v, r in ((mx, my, 9.55), *((*q, roll - 0.35) for q in rollers))]  # they sit in those of the wheels
+    belt = c.buy('Runner belt', 'base', [strand(ends[0] - 10, ends[1] - 12, there), strand(ends[0] - 10, mx, back), *turns, *down], 'belt GT3 9 mm', cut=teeth, note='2.6 m, open. Its way down to the motor is drawn in steps')  # fmt: skip
+    k = c.add('Runner belt clamp', 'runner', box(x - 14.5, x + 14.5, 813, 829, 946.5, 958), 'mill', AL, cut=box(x - 15, x + 15, there - 1.3, there + 1.3, 946, 957), note='its slot has the teeth of the belt on one side, HTD 3M: every 3 mm, 1.2 mm deep, printed or milled with a cutter of 1.5 mm. Both ends of the belt are pushed into it from below, 14 mm each, and the beam 1.5 mm under it keeps them there')  # fmt: skip
+    for u, v in ((-8, 815.8), (8, 825.2)):
+        c.screw('M3', 16, (x + u, v, 968), (0, 0, -1), [plate, k], sink=3.4)
+    c.hold(belt, k, 'both ends in its toothed slot. Lay it round the three rollers and the pulley first, then pull it tight at the plate of the motor')
+    # the belt passes the upright part of this plate in two slots
+    slots = [box(ends[1] - 1, ends[1] + 11, a, b, 946, 960) for a, b in ((back - 4, back + 4), (808.5, 821.5))]
+    em = c.add('Runner motor plate', 'base', [box(ends[1], ends[1] + 10, 776, 850, FLOOR, 968), box(ends[1], mx + 22, my - 22, 838, 960, 968)], 'mill', AL, cut=[rod('z', mx, my, 11.1, 959, 969), *slots], note='one piece. Its four holes for the motor are 5.4 mm long and the one for its collar 24.2 mm, to pull the belt tight: 40 N, then a weight of 200 g in the middle of the strand of 1.2 m moves it by 15 mm')  # fmt: skip
     for y in (797, 843):
         c.screw('M5', 25, (ends[1] + 10, y, 930), (-1, 0, 0), [em, beam], sink=5)
-    mm = c.buy('Runner motor', 'base', [box(mx - 21.15, mx + 21.15, 794.85, 837.15, 968, 1019.2), rod('z', mx, 816, 2.5, 946, 968)], 'M42')  # fmt: skip
+    mm = c.buy('Runner motor', 'base', [box(mx - 21.15, mx + 21.15, my - 21.15, my + 21.15, 968, 1019.2), rod('z', mx, my, 2.5, 946, 968)], 'M42')  # fmt: skip
     for sx in (-15.5, 15.5):
         for sy in (-15.5, 15.5):
-            c.screw('M3', 12, (mx + sx, 816 + sy, 960), (0, 0, 1), [em, mm], sink=2)
-    q = c.buy('Runner pulley', 'base', rod('z', mx, 816, 9.5, 946, 958, 2.5), 'pulley', note='20 teeth')
+            c.screw('M3', 12, (mx + sx, my + sy, 960), (0, 0, 1), [em, mm], sink=2)
+    q = c.buy('Runner pulley', 'base', rod('z', mx, my, 9.5, 946, 958, 2.5), 'pulley', note='20 teeth')
     c.hold(q, mm, 'clamped on the shaft')
-    idl = c.buy('Runner idler', 'base', rod('z', ends[0] - 10, 816, 8, 946, 958), 'pulley')
-    ip = c.add('Runner idler plate', 'base', box(ends[0] - 20, ends[0], 800, 832, FLOOR, 945.8), 'mill', AL)
-    c.screw('M5', 40, (ends[0] - 20, 816, 930), (1, 0, 0), [ip, beam], sink=5)
-    c.screw('M5', 20, (ends[0] - 10, 816, 958), (0, 0, -1), [idl, ip])
-    c.hold(idl, ip, 'turns on the shank of its M5, which has thread lock')
+    ip = c.add('Runner idler plate', 'base', box(ends[0] - 20, ends[0], 782, 832, FLOOR, 945), 'mill', AL)
+    for y in (797, 825):
+        c.screw('M5', 40, (ends[0] - 20, y, 925), (1, 0, 0), [ip, beam], sink=5)
+    for i, (u, v) in enumerate(rollers):
+        q = c.buy('Runner roller', 'base', [rod('z', u, v, roll - 0.4, 946, 958), rod('z', u, v, 4, 945, 946)], 'belt roller 3M')
+        c.screw('M5', 25, (u, v, 958), (0, 0, -1), [q, beam if i == 2 else ip])
+        c.hold(q, beam if i == 2 else ip, 'turns on its ball bearings, the M5 in its bore has thread lock of low strength')
     # column
     p = Place((x, BACK, TOP), '-z', '+x', '-y')
     base, car = c.stage('Runner Z', 'runner', 'runner lift', p, 'M42B', 150, brake=True, note='lifts the arm')
@@ -2433,7 +2442,6 @@ def floor(c):
     )
     c.hold(dr, t, 'at its lowest place')
     v = c.buy('Air dryer and valves', 'base', box(5740, 5860, 450, 560, 60, 260), 'air dryer and valve set')
-    c.hold(v, p, 'on a small stand')
     for n, y in (('Powder air switch', 480), ('Glue air switch', 530)):
         s = c.add(n, 'base', box(5786.5, 5813.5, y - 13.5, y + 13.5, 260, 325), 'buy', 'pressure switch G1/4', kg=0.1, note='in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption')  # fmt: skip
         c.hold(s, v, 'screwed into its tee G1/4')
@@ -2477,9 +2485,12 @@ def floor(c):
             box(5350, 5438, 41, 44, 1020, 1100),
             box(4665, 5875, 56, 59, 1190, 1206),
         ],
-        note='cables run to the stations behind them and come out at the upper edge',
+        note='cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key',
     )
-    c.hold(ch, 'shelf', 'on the upright bands behind the stations')
+    # four M4 into the upright ties behind the stations. The key comes through a wider hole in its front
+    c.through(ch, 'M4', 'y', [(u, 1150) for u in (4741, 5231, 5476, 5721)], 41, 44)
+    c.names[ch]['cut'] += [rod('y', u, 1150, 5, 56, 59) for u in (4741, 5231, 5476, 5721)]
+    c.hold(ch, 'shelf', 'four M4 into threads cut through the upright ties of the frame, a washer of 2 mm behind the sheet at each')
     s = c.add(
         'Smoke duct',
         'base',
@@ -2522,6 +2533,12 @@ def build():
     c = Cell()
     for part in (cut, press, coat, grind, wind, join, test, runner, port, floor):
         part(c)
+    # last, so that no other part got a new number
+    for y in (467, 543):
+        q = c.add('Dryer foot', 'base', box(5740, 5860, y - 8, y + 8, 28, 60), 'mill', AL)
+        for x in (5760, 5840):
+            c.screw('M5', 25, (x, y, 20), (0, 0, 1), ['Floor plate', q], sink=5)
+        c.hold('Air dryer and valves', q, 'two M4 into the bar')
     return c
 
 

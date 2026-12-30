@@ -22,8 +22,8 @@ no,name,group,make,material,size,kg,usd,note
 21,Clamp screw 6,Jaws of Block,buy,screw M6x16 with pin,16x6x6,0.0024,0.09,
 22,Board 3,base,sheet,POM-C,28x54x5,0.0107,,
 23,Blank 3,base,mill,EN AW-6082,32x180x3,0.0467,,
-24,Finger,base,mill,C45,38x54x10,0.1219,,the ends of both slots are round
+24,Finger,base,mill,C45,38x54x10,0.1205,,"the ends of both slots are round, 2 mm of radius in the two cut corners"
 25,Heel screw,base,buy,screw M8x16 flat,8x8x16,0.0045,0.12,
-26,Finger 2,base,mill,C45,38x54x10,0.1219,,the ends of both slots are round
+26,Finger 2,base,mill,C45,38x54x10,0.1205,,"the ends of both slots are round, 2 mm of radius in the two cut corners"
 27,Heel screw 2,base,buy,screw M8x16 flat,8x8x16,0.0045,0.12,
 28,Second strip,base,mill,EN AW-6082,359.8x54x31,1.501,,"its two ribs stand in grooves of the first strip. The threads M5 stand in patterns.csv, not in the shapes"

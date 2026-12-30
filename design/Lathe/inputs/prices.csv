@@ -81,3 +81,5 @@ nut M8 x 1 thin,0.15,0.003,guess,"ISO 8675, M8 x 1, 4 mm high, 13 mm across flat
 shaft nut M12 x 1,3.09,0.006,exact,"KM 1, DIN 981, 22 mm outside, 4 mm wide, GBP 2.42 without tax, no maker named, in stock. SKF GBP 2.62. https://acorn-ind.co.uk/p/km1-fag seen 29 December 2026"
 own nut M20 x 1,0.3,0.008,made,"own part, 25 mm across, 6 mm wide, turned on the lathe cell, two holes of 3 mm for the key. Material only, assumption"
 spindle nut M50 x 1.5,20,0.15,similar,"SKF KM 10 at AUD 27.94 without tax, read in a search result, with its locking washer MB 10. https://au.rs-online.com/web/p/bearing-accessories/2372195 seen 28 December 2026"
+clinch stud M4x12,0.3,0.003,guess,"steel, pressed into aluminium sheet of 1.6 mm and more, flush below. No price seen, assumption"
+nut M4,0.05,0.001,guess,"ISO 4032, with washer. No price seen, assumption"

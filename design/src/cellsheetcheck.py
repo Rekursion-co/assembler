@@ -19,6 +19,7 @@ import collections as C, concurrent.futures as cf, csv, fnmatch, io, json, math,
 
 sys.dont_write_bytecode = True
 import cellsets
+import lightparts
 import fitz
 import numpy as np
 
@@ -1153,7 +1154,11 @@ def sequence(t, F, S, world):
     }
     shut = {r['parts'] for r in F['open_points.csv'] if r['kind'] == 'no straight way in'}
     there = {}  # part: the step after which it stands in the cell
-    rules = [r for r in on_bench(t)[1] if r['rule'] != 'bench']
+    rules = [r for r in on_bench(t)[1] if r['rule'] not in ('bench', 'bends')]
+    soft = {r['part'] for r in on_bench(t)[1] if r['rule'] == 'bends'}  # these go round corners
+    for x in soft:
+        if x not in t.by or not re.match(r'belt |hose', t.by[x].material):
+            bad.append(f'inputs/cell_order.csv: {x} is neither a belt nor a hose, so it does not bend')
     tied, met = {}, {}  # part: the step that first joins it to something. Two parts of a rule: the step that joins them
     for n, r in enumerate(R, 1):
         say = lambda x: bad.append(f"sequence.csv step {r['step']} {r['part']}: {x}")
@@ -1201,7 +1206,7 @@ def sequence(t, F, S, world):
                 met[k] = n
         if (r['where'] == 'cell') != ('the line' in group):
             say(f"is at the {r['where']}, but it is not")
-        if r['comes_from']:
+        if r['comes_from'] and p.name not in soft:
             hit = road(world, names, group - set(names), r['comes_from'])
             if hit:
                 say(f"cannot come from {r['comes_from']}, {' and '.join(sorted(hit)[:4])} in the way")
@@ -1476,15 +1481,88 @@ def bored(p, d, k=None, along=False):
     return {(c.axis, *(round(float(v), 1) for i, v in enumerate((c.lo + c.hi) / 2) if along or i != c.axis)) for c in p.minus if c.round and c.axis is not None and near(2 * c.r, d) and k in (None, c.axis)}  # fmt: skip
 
 
+def tubes():
+    """The steel of the frame as it is built, by its number in the drawing of the frame: two corners and the thickness of its wall. A flat bar is a wall and nothing else."""
+    now = {r['id']: r['now'] for r in table(H / 'Frame/light.csv')}
+    out = {}
+    for name, x, y, z, a, b, h, metal, *_, i in json.loads((H / 'data/frame_source.json').read_text()):
+        if metal != 'steel':
+            continue
+        lo, size, wall = (x, y, z), (a, b, h), 0
+        if str(i) in now:
+            lo, size, wall = lightparts.outside(name, lo, size)
+            if not (tube := re.match(r'[RS]HS (\d+)x(\d+)x(\d+)', now[str(i)])) or sorted(size)[:2] != sorted(map(float, tube.groups()[:2])) or wall != float(tube[3]):  # fmt: skip
+                sys.exit(f'Frame/light.csv and the place of {name} {i} name two different tubes')
+        lo = np.array(lo, float)
+        out[f'{name.lower()} {i} of the frame'] = lo, lo + np.array(size, float), wall or min(size)
+    return out
+
+
+def on_the_frame(r, a, B, say, world):
+    """Screws into threads through the wall of a bar of the frame: each in a hole of the part, in front of enough steel, off the corners of the tube, with a head that a key reaches."""
+    m = int(r['screw'][1:])
+    at = [np.array([float(v) for v in q]) for q in re.findall(rf'x ({NUM}) y ({NUM}) z ({NUM})', r['face'])]
+    if len(at) != int(r['how_many']):
+        say(f"{len(at)} places for {r['how_many']} holes")
+    if r['holes_in'] not in B:
+        return say(f"there is no {r['holes_in']}")
+    lo, hi, wall = B[r['holes_in']]
+    if r['hole'] != 'thread' or r['drill_mm'] != f'{CORE[m]:g}' or r['hole_deep_mm'] != 'through' or not r['behind']:
+        say(f"a thread {r['screw']} right through the wall needs a drill of {CORE[m]:g} and a word on what is behind it")
+    if wall < m - 0.01:
+        say(f"the wall of {wall:g} mm is too thin for {r['screw']}")
+    for c in at:
+        where = ' '.join(f'{k} {v:g}' for k, v in zip('xyz', c))
+        mine = [q for q in a.minus if q.round and q.axis is not None and near(2 * q.r, FREE[m]) and all(abs((q.lo[i] + q.hi[i]) / 2 - c[i]) < 0.15 for i in range(3) if i != q.axis)]  # fmt: skip
+        k = next((q.axis for q in mine if q.lo[q.axis] - 0.1 <= c[q.axis] <= q.hi[q.axis] + 0.1), None)
+        if k is None:
+            say(f'the part has no hole at {where}')
+            continue
+        if any(not lo[i] + 1.5 * m - 0.01 <= c[i] <= hi[i] - 1.5 * m + 0.01 for i in range(3) if i != k):
+            say(f"the hole at {where} is beside the {r['holes_in']}")
+        w = 1.0 if c[k] > (lo[k] + hi[k]) / 2 else -1.0  # from the bar to the part
+        face = hi[k] if w > 0 else lo[k]
+        turn = [(math.cos(g) * (FREE[m] / 2 + 0.4), math.sin(g) * (FREE[m] / 2 + 0.4)) for g in np.arange(8) * math.pi / 4]  # fmt: skip
+        i, j = (v for v in range(3) if v != k)
+
+        def metal(e):  # of the part round the hole, e in front of the bar
+            P = np.zeros((8, 3))
+            P[:, i], P[:, j], P[:, k] = c[i] + [u for u, _ in turn], c[j] + [v for _, v in turn], face + w * e
+            return a.metal(P).any()
+
+        foot = next((e for e in np.arange(0.05, 3.2, 0.1) if metal(e)), None)
+        if foot is None:
+            say(f"the part does not lie on the {r['holes_in']} at {where}")
+            continue
+        seat = next(e for e in np.arange(foot, 200, 0.1) if not metal(e))
+        into = num_(r['long_mm']) - seat
+        if into < min(wall, 1.5 * m) - 0.2:
+            say(f"a screw of {r['long_mm']} mm goes {into:.1f} mm into a wall of {wall:g}")
+        if (room := hi[k] - lo[k] - 2 * wall) > 0 and into > wall + room:
+            say(f"a screw of {r['long_mm']} mm meets the far wall of the tube")
+        spot = c.copy()
+        spot[k] = face + w * seat
+        q = types.SimpleNamespace(i=(a.name, *c), m=m, at=spot, way=np.eye(3)[k] * -w, sink=0.0)
+        if not any(not (h - {a.name}) for L in world.tries(q).values() for h in L):
+            say(f'no key reaches the screw at {where}')
+
+
+def num_(v):
+    return float(v) if re.fullmatch(NUM, v or '') else -1.0
+
+
 def on_the_line(t, F, M, bad, world):
     """Holes into the shelf and the floor. Every place must lie on a hole of the part, over metal that takes the screw, clear of the ribs, and a key must reach it."""
-    P = panels()
-    num = lambda v: float(v) if re.fullmatch(NUM, v or '') else -1.0
+    P, B = panels(), tubes()
+    num = num_
     for n, r in enumerate(M, 1):
         if r['holes_in'] in t.by or r['marked_from'] not in t.by:
             continue
         say = lambda x: bad.append(f"marked.csv {r['no']} {r['marked_from']}: {x}")
         a, m = t.by[r['marked_from']], int(r['screw'][1:])
+        if r['holes_in'].endswith('of the frame'):
+            on_the_frame(r, a, B, say, world)
+            continue
         at = [(float(x), k, float(v)) for x, k, v in re.findall(rf'x ({NUM}) ([yz]) ({NUM})', r['face'])]
         if len(at) != int(r['how_many']):
             say(f"{len(at)} places for {r['how_many']} holes")
@@ -1587,7 +1665,7 @@ def fixings(t, F, S, world):
                     bad.append(f"{a.name} on {b.name}: {n} holes for rivets go through both, {want} are needed, or the rivets are missing")  # fmt: skip
                 continue
             m = int(R[0]['screw'][1:])
-            n = len(bored(a, CORE[m] if kind == 'from below' else FREE[m], {'': None, 'rear bar': 1}.get(kind, 2)))
+            n = len(bored(a, CORE[m] if kind == 'from below' else FREE[m], {'': None, 'frame': None, 'rear bar': 1}.get(kind, 2)))
             if n != want:
                 bad.append(f"{a.name}: {n} holes for {R[0]['screw']} are drawn, {want} are needed")
             n = sum(int(r['how_many']) for r in M if r['marked_from'] == a.name and r['holes_in'] not in t.by)
@@ -2322,6 +2400,13 @@ def list_faults(t, F):
         yield 'a screw into the shelf that is too long', 'fixings', put(
             'marked.csv', lambda r: shelf(r) and r['hole'] != 'clear', long_mm='60'
         )
+    frame = lambda r: r['holes_in'].endswith('of the frame')
+    if here('marked.csv', frame):
+        yield 'a hole in the frame that nobody lists', 'fixings', drop('marked.csv', frame)
+        yield 'a hole in the frame beside the hole of the part', 'fixings', put('marked.csv', frame, face=lambda r: re.sub(rf'x ({NUM})', lambda m: f'x {float(m[1]) + 3:g}', r['face'], count=1))  # fmt: skip
+        yield 'the wrong drill for a hole in the frame', 'fixings', put('marked.csv', frame, drill_mm=more('drill_mm', 1))
+        yield 'a screw into the frame that is too short', 'fixings', put('marked.csv', frame, long_mm='4')
+        yield 'a hole in a bar of the frame that stands elsewhere', 'fixings', put('marked.csv', frame, holes_in='edge standard 30 of the frame')  # fmt: skip
     for kind, other in (('thread', 'rivet nut'), ('rivet nut', 'thread')):
         if here('marked.csv', lambda r: shelf(r) and r['hole'] == kind):
             yield f'a {other} where the shelf takes a {kind}', 'fixings', put('marked.csv', lambda r: shelf(r) and r['hole'] == kind, hole=other)  # fmt: skip

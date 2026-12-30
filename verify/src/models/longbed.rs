@@ -40,12 +40,19 @@ fn half(d: &Design, held: &str) -> (f64, f64) {
 /// Does a tool come where a block or a finger stands? `turned`: the blank lies the other way round.
 fn in_the_way(d: &Design, r: &Row, near: &Row, middles: &[f64], turned: bool) -> bool {
     let (held, long) = (&r["held"], r.f("long"));
-    let kind = if held == "block" { "below" } else { "top" };
     let wide = half(d, held).1;
-    ["left", "right"].iter().any(|side| {
-        spans(&near[format!("{kind}_{side}").as_str()]).iter().any(|&(a, b)| {
-            let (a, b) = if turned { (long - b, long - a) } else { (a, b) };
-            middles.iter().any(|u| a < u + wide && b > u - wide)
+    let mut looks = vec![(if held == "block" { "below" } else { "top" }, wide)];
+    if held != "block" {
+        // a finger stands beside the plate as wide as its strip, but its two corners there are cut back
+        let s = |n: &str| size(d, n);
+        looks.push(("below", s("strip_wide") / 2.0 - s("finger_step") + s("finger_free") - 0.01));
+    }
+    looks.iter().any(|(kind, wide)| {
+        ["left", "right"].iter().any(|side| {
+            spans(&near[format!("{kind}_{side}").as_str()]).iter().any(|&(a, b)| {
+                let (a, b) = if turned { (long - b, long - a) } else { (a, b) };
+                middles.iter().any(|u| a < u + wide && b > u - wide)
+            })
         })
     })
 }
@@ -104,7 +111,8 @@ fn places(d: &Design) -> Finding {
             let (x, y, wide, long) = (r.f("x"), r.f("y"), r.f("wide"), r.f("long"));
             *seen.entry(what.to_string()).or_default() += 1;
             if let Some(p) = pallets.iter().find(|p| p.name == what) {
-                if !p.blanks.iter().all(|q| take(&q.name, x + q.v, y + q.u)) {
+                // a pallet lies with its front stop to the right
+                if !p.blanks.iter().all(|q| take(&q.name, x + wide - q.v - q.b, y + q.u)) {
                     say("has blanks that the load does not know");
                 }
             } else if !take(what, x, y) {

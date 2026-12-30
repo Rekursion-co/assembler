@@ -27,6 +27,7 @@ finger_out,30,mm,beside the plate
 finger_N,4000,N,"half of its screw M5, the other half goes into its heel"
 finger_high,10,mm,over the plate
 finger_free,2,mm,between a finger and any tool
+finger_step,3,mm,"both corners of a finger beside its plate are cut back so far, across and along: a cutter in a hole at the corner of a plate stands out past the plate there"
 span,600,mm,one more strip with clamps for each full 600 mm of a blank
 riser_high,30,mm,"a second strip on the first one. Under bars whose ends are drilled it lets the body of an angle head, 32 mm deep below its axis, pass over the strips between two rows. Under thin blanks it lifts the work to the short cutters: the nose stops 73 mm above the low strips. It has the same grooves and threads"
 left,-380,mm,left end of the strips in the drawing

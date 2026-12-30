@@ -105,3 +105,4 @@ bearing 6000,1.12,0.019,exact,"FLT 6000 2RS, 4.62 PLN net. https://www.ebmia.pl/
 bearing 7000 AC,1.09,0.019,similar,"half of the matched pair JLCMC 7000ACDB-P5, US$2.18. Contact angle 25 degrees, 2.4 kN at rest (NSK 7000 A5). https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026"
 retaining ring 26,0.1,0.002,guess,"DIN 472, 26 x 1.2, for the bore of a bearing 6000 or 7000. No price seen, assumption"
 nut M8 x 1 thin,0.15,0.003,guess,"ISO 8675, M8 x 1, 4 mm high, 13 mm across flats. No price seen, assumption"
+belt roller 3M,2.5,0.015,guess,"16 teeth of 3 mm or plain, 15.3 mm, without flanges, for a belt of 9 mm, two ball bearings inside, bore 5, a shim of 1 mm under it. No price seen, assumption"

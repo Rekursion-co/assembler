@@ -49,8 +49,8 @@ Z screw,Z end bearing,between its shoulder and a ring
 Z end ring,Z screw,snaps into its groove
 Z block,Bed rail,runs on it
 Z block 2,Bed rail,runs on it
-Z block 3,Bed rail,runs on it
-Z block 4,Bed rail,runs on it
+Z block 3,Bed rail 2,runs on it
+Z block 4,Bed rail 2,runs on it
 Z nut,Z screw,runs on it
 Cross block,Cross rail,runs on it
 Cross block 2,Cross rail,runs on it
@@ -130,7 +130,7 @@ Rest coupling,Rest motor,clamped
 Rest screw,Rest coupling,"clamped, the bearings of the motor hold it"
 Rest nut,Rest screw,runs on it
 Tail block,Bed rail,runs on it
-Tail block 2,Bed rail,runs on it
+Tail block 2,Bed rail 2,runs on it
 Tail body,Tail plate,"welded, then milled"
 Tail filling,Tail body,cast in
 Snout,Tail body,"glued in, in line with the headstock"
@@ -150,11 +150,9 @@ Filter nut,Filter stud,"thread M6, with a washer"
 Filter stud 2,Tray,"pressed in from below, its head flush and sealed"
 Filter nut 2,Filter stud 2,"thread M6, with a washer"
 Filter foot,Tray,"stands on it, its two studs pull it down"
-Pump head,Tray,on rubber
-Radiator,Tray,on rubber
+Pump head,Tray,"on foam rubber, glued on both sides with contact glue"
+Radiator,Tray,on foam rubber
 Pump motor,Pump head,four M3
-Radiator fan,Radiator,printed shroud
-Cabinet,shelf,"two feet, clamped to the frame"
 Seal air set,Cabinet,its holder is screwed to the wall of the cabinet
 Seal air valve,Seal air set,screwed into it
 Seal air switch,Seal air valve,in its tee G1/4
@@ -202,3 +200,14 @@ Cable foam,Cable bar,clamped between the two bars
 Cable foam 2,Cable foam,clamped between the two bars
 Cable foam 3,Cable foam 2,clamped between the two bars
 Cable foam 4,Cable foam 3,clamped between the two bars
+Radiator fan wheel,Radiator fan,pushed on the shaft with retaining compound
+Radiator stud,Tray,"pressed in from below, its head flush and sealed"
+Radiator nut,Radiator stud,"thread M4, with a washer"
+Radiator bracket,Tray,"stands on it, its stud pulls it down"
+Radiator stud 2,Tray,"pressed in from below, its head flush and sealed"
+Radiator nut 2,Radiator stud 2,"thread M4, with a washer"
+Radiator bracket 2,Tray,"stands on it, its stud pulls it down"
+Cabinet foot,shelf,two M6 into the shelf panel
+Cabinet,Cabinet foot,two M6 from inside through its floor into the bar
+Cabinet foot 2,shelf,two M6 into the shelf panel
+Cabinet,Cabinet foot 2,two M6 from inside through its floor into the bar

@@ -608,7 +608,6 @@ def housing(c):
         for z in (-385, -315):
             c.screw('M5', 25, (x0 + 1.5, y, z), (-1, 0, 0), ['Housing left 2', q])
         c.hold('Air valves', q, 'two M4')
-    c.held = [h for h in c.held if not (h['part'] == 'Air valves' and h['by'] == 'Supply tray')]
     cable_entry(c, 'Housing left 2', Place((x0, 2600, -330), '+y', '+z', '-x'), 120, 3, 1.5)
     # suction, water and air come in here and go straight into their tray
     c.names['Housing left 2']['cut'].append(rod('x', 2505, 221.5, 35, x0 - 1, x0 + 2.5))

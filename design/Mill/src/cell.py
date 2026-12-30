@@ -195,7 +195,7 @@ def x_axis(c, beam):
             for a in (-18, 18):
                 for d in (-16, 16):
                     c.screw('M5', 25, (x + a, f0, zr + d), (0, 1, 0), [car, q], sink=6)
-            c.hold(q, 'X rail', 'runs on it')
+            c.hold(q, 'X rail' if zr == LOW + 22 else 'X rail 2', 'runs on it')
     top = c.add(
         'X carriage top',
         m,
@@ -542,7 +542,7 @@ def y_axis(c, bed):
             for a in (-16, 16):
                 for d in (-18, 18):
                     c.screw('M5', 25, (x + a, y + d, 205), (0, 0, -1), [t, q], sink=6)
-            c.hold(q, 'Y rail', 'runs on it')
+            c.hold(q, 'Y rail 2' if i else 'Y rail', 'runs on it')
     ny = YT + 45  # the housing stands behind the bridge of the arm, so that a key reaches its screws
     h = c.add(
         'Y nut housing',
@@ -1130,7 +1130,6 @@ def supply(c, bed):
     c.hold(e, k, 'two M4 through its body into the foot')
     cooler(c, g, tray)
     v = c.buy('Air valves', g, box(5110, 5160, 2160, 2400, 60, 200), 'valve set')
-    c.hold(v, bed, 'on the side of the bed')
     # one switch looks at two valves: the shuttle lets through whichever of the two has air
     w = c.buy('Blow air shuttle', g, box(5124, 5146, 2230, 2275, 200, 222), 'shuttle valve 6 mm', note='in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption')  # fmt: skip
     c.hold(w, v, 'two M3 through its body into a strip on the valves')
@@ -1169,14 +1168,14 @@ def supply(c, bed):
     # housing: closes the cell against the line. In the back it has a hatch for pallets, one for chips and one for the cabinet
     for n, s in (
         ('front', box(4798, 5990, 2141, 2142.5, 10, 790)),
-        ('left', box(4797, 4798.5, 2143, 2920, 10, 790)),  # the air hose passes through it
-        ('right', box(5990, 5991.5, 2141, 2920, 10, 790)),
-        ('roof', box(4798, 5899, 2178, 2922, 888.5, 890)),
-        ('low roof', box(5899, 5990, 2143, 2920, 791, 792.5)),
+        # the tubes of the frame are up to 10 mm wider than its solid bars (src/lightparts.py). The air hose passes through the left wall
+        ('left', box(4796.5, 4798, 2143, 2912, 10, 791)),
+        ('right', box(5990, 5991.5, 2141, 2912, 10, 790)),
+        ('roof', box(4799, 5897, 2187, 2913, 888.5, 890)),
+        ('low roof', box(5899, 5990, 2143, 2912, 791, 792.5)),
     ):
         cut = rod('x', 2165, 64, 5, 4796, 4800) if n == 'left' else []
         p = c.add(f'Housing {n}', g, s, 'sheet', ST, cut=cut, note='sheet 1.5 mm with a felt edge')
-        c.hold(p, 'floor' if 'roof' not in n else 'shelf', 'clamped on the frame of the line with rubber')
     for n, s, cut in (
         (
             'back left',
@@ -1194,7 +1193,6 @@ def supply(c, bed):
     ):
         # people stand behind it while the cell works, and the store of the pallets moves 7 mm behind it: no finger may get in below
         p = c.add(f'Housing {n}', g, s, 'sheet', ST, cut=cut, note='ends 3 mm over the floor, a rubber edge closes the rest' if s[3] < 10 else '')  # fmt: skip
-        c.hold(p, 'floor', 'on the frame of the line, behind an opening of the guard')
     a = c.add(
         'Pallet hatch', 'Hatch', box(5349.5, 5864, 2954, 2960, 266, 434), 'buy', 'polycarbonate', item='hatch with lock'
     )
@@ -1288,6 +1286,83 @@ def supply(c, bed):
         c.screw('M4', 10, (x, 2955, 66), (0, -1, 0), [a, i])
 
 
+def valve_feet(c):
+    """Two blocks on the supply tray carry the valves beside the bed."""
+    for y in (2185, 2375):
+        q = c.add('Valve foot', 'base', box(5115, 5155, y - 12, y + 12, 14, 60), 'mill', AL)
+        c.screw('M5', 16, (5135, y, 10), (0, 0, 1), ['Supply tray', q])
+        c.hold('Air valves', q, 'two M4 into the block')
+
+
+def housing_joints(c):
+    """Holds the housing on the legs and beams of the frame, so that a broken cutter cannot push a wall away. Angles are riveted to the walls on the
+    bench. Screws M5 go from inside into threads that are cut through the wall of the leg or the beam."""
+    g, into = 'base', 'M5 into threads cut through the wall of the frame'
+    H = 'Housing '
+    # name, its two legs, the wall that it is riveted to: axis, places, outer face, way in, thickness. Then its screws into the frame: axis, places, from and to
+    for n, legs, wall, (ax, at, face, way, grip), (sx, pts, a, b) in (
+        ('front', [box(4810, 5890, 2142.5, 2144.5, 763, 793), box(4810, 5890, 2142.5, 2172, 791, 793)], 'front',
+         ('y', [(x, 773) for x in range(4830, 5871, 208)], 2141, 1, 3.5), ('z', [(x, 2160) for x in (4850, 5100, 5350, 5600, 5850)], 790, 794)),
+        ('right', [box(5988, 5990, 2200, 2900, 760, 791), box(5960, 5990, 2200, 2900, 789, 791)], 'right',
+         ('x', [(y, 770) for y in (2220, 2440, 2660, 2880)], 5991.5, -1, 3.5), ('z', [(5972, y) for y in (2250, 2550, 2850)], 788, 793)),
+        ('rear', [box(5988, 5990, 2882, 2914, 40, 740), box(5960, 5990, 2912, 2914, 40, 740)], 'right',
+         ('x', [(2892, z) for z in (60, 280, 500, 720)], 5991.5, -1, 3.5), ('y', [(5972, z) for z in (100, 390, 680)], 2911, 2915)),
+        ('roof', [box(4820, 5880, 2186, 2188, 858, 888.5), box(4820, 5880, 2186, 2216, 886.5, 888.5)], 'roof',
+         ('z', [(x, 2206) for x in range(4840, 5861, 204)], 890, -1, 3.5), ('y', [(x, 870) for x in (4860, 5105, 5350, 5595, 5840)], 2185, 2189)),
+        ('roof', [box(4820, 5880, 2912, 2914, 858, 888.5), box(4820, 5880, 2884, 2914, 886.5, 888.5)], 'roof',
+         ('z', [(x, 2894) for x in range(4840, 5861, 204)], 890, -1, 3.5), ('y', [(x, 870) for x in (4860, 5105, 5350, 5595, 5840)], 2911, 2915)),
+        ('back', [box(5110, 5340, 2948, 2950, 763, 793), box(5110, 5340, 2926, 2950, 791, 793)], 'back left',
+         ('y', [(x, 773) for x in (5125, 5225, 5325)], 2953, -1, 5), ('z', [(x, 2938) for x in (5140, 5310)], 790, 794)),
+        ('back', [box(4918, 4972, 2948, 2950, 763, 793), box(4918, 4972, 2926, 2950, 791, 793)], 'back left',
+         ('y', [(x, 776) for x in (4926, 4964)], 2953, -1, 5), ('z', [(4945, 2938)], 790, 794)),
+        ('back', [box(5374, 5838, 2948, 2950, 763, 793), box(5374, 5838, 2926, 2950, 791, 793)], 'back high',
+         ('y', [(x, 773) for x in (5390, 5530, 5670, 5822)], 2953, -1, 5), ('z', [(x, 2938) for x in (5410, 5606, 5802)], 790, 794)),
+        ('back', [box(5868, 5898, 2948, 2950, 280, 430), box(5896, 5898, 2926, 2950, 280, 430)], 'back right',
+         ('y', [(5880, z) for z in (295, 415)], 2953, -1, 5), ('x', [(2936, z) for z in (320, 390)], 5895, 5899)),
+    ):  # fmt: skip
+        q = c.add(f'{H}angle {n}', g, legs, 'sheet', ST, note='folded from 2 mm')
+        c.rivets(f'Rivets angle {n}', g, H + wall, q, ax, at, face, way, grip)
+        c.through(q, 'M5', sx, pts, a, b)
+        c.hold(q, 'floor', f'{len(pts)} {into}')
+    # the left wall ends flush with the beam and the leg of the frame. Two flat strips join them, above and below the cabinet
+    for s, way, at, pts in (
+        (box(4798, 4800, 2200, 2900, 781, 825), 'long', [(y, 786) for y in (2220, 2390, 2560, 2730, 2880)], [(y, 810) for y in (2230, 2550, 2870)]),
+        (box(4798, 4800, 2899, 2948, 14, 76), 'low', [(2905, 24), (2905, 66)], [(2936, 45)]),
+    ):  # fmt: skip
+        q = c.add(f'{H}strip {way}', g, s, 'sheet', ST, note='flat, 2 mm')
+        c.rivets(f'Rivets strip {way}', g, 'Housing left', q, 'x', at, 4796.5, 1, 3.5)
+        c.through(q, 'M5', 'x', pts, 4797, 4801)
+        c.hold(q, 'floor', f'{len(pts)} {into}')
+    # the low roof lies between the angle of the right wall and the beam
+    c.names['Housing low roof']['cut'] += [rod('z', 5972, y, 3, 790, 793) for y in (2250, 2550, 2850)]
+    c.through('Housing low roof', 'M5', 'z', [(5916, y) for y in (2250, 2550, 2850)], 790, 793)
+    c.hold('Housing low roof', 'floor', f'3 {into}, three more come through the angle of the right wall')
+    # both corners of the front wall. Its nuts stand out of it on the side of the calibrator, where 25 mm are free above its foot
+    for n, x, legs, face, way in (
+        ('left', 4814, [box(4798, 4800, 2142.5, 2172, 200, 750), box(4798, 4828, 2142.5, 2144.5, 200, 750)], 4796.5, 1),
+        ('right', 5974, [box(5988, 5990, 2142.5, 2172, 200, 750), box(5960, 5990, 2142.5, 2144.5, 200, 750)], 5991.5, -1),
+    ):  # fmt: skip
+        q = c.add(f'{H}corner {n}', g, legs, 'sheet', ST, note='folded from 2 mm')
+        c.rivets(f'Rivets corner {n}', g, H + n, q, 'x', [(2160, z) for z in (220, 390, 560, 730)], face, way, 3.5)
+        for z in (240, 475, 710):
+            i = c.buy('Front nut', g, rod('y', x, z, 3, 2131.5, 2142.5), 'rivet nut M4')
+            c.names['Housing front']['cut'].append(rod('y', x, z, 3, 2140, 2143))
+            c.hold(i, 'Housing front', 'squeezed into its hole of 6 mm')
+            c.screw('M4', 10, (x, 2144.5, z), (0, -1, 0), [q, i])
+    # bars inside join the back walls, three of them can be taken off from behind
+    for n, x0, x1, xr, xs, z0, z1, low in (
+        ('left', 5330, 5370, 5340, 5360, 455, 755, 'high'),
+        ('left', 5330, 5370, 5340, 5360, 40, 250, 'low'),
+        ('right', 5842, 5898, 5880, 5852, 455, 755, 'high'),
+        ('right', 5842, 5898, 5880, 5852, 40, 250, 'low'),
+    ):
+        q = c.add(f'{H}splice {n}', g, box(x0, x1, 2945, 2950, z0, z1), 'bar', AL, note='flat bar 5 mm')
+        half = (z1 - z0) / 2
+        for z in (z0 + 35, z0 + half, z1 - 35):
+            c.screw('M3', 8, (xr, 2953, z), (0, -1, 0), [f'{H}back {n}', q])
+            c.screw('M3', 8, (xs, 2953, z), (0, -1, 0), [f'{H}back {low}', q])
+
+
 def build():
     c = Cell()
     bed, beam = base(c)
@@ -1299,7 +1374,7 @@ def build():
     supply(c, bed)
     # into the foot of the cabinet. There the cables make a loop, so that the cabinet can roll out, and go on to the machine at its other side
     cable_entry(
-        c, 'Housing left', Place((4797, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot side', -9, -4)]
+        c, 'Housing left', Place((4796.5, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot side', -9.5, -4.5)]
     )
     c.names['Cabinet foot side 2']['cut'].append(box(4906, 4911, 2565, 2635, 20, 81))
     # A high blank would hide the probe from a receiver at the end of the bed. From the wall across the bed, above the blanks, it is seen at every touch: design/src/cellsight.py
@@ -1311,6 +1386,8 @@ def build():
         note='only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall',
     )
     c.hold(r, 'Housing front', 'contact glue, on a strip of felt 1 mm')
+    valve_feet(c)
+    housing_joints(c)
     return c
 
 

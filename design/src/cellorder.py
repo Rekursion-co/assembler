@@ -5,7 +5,8 @@ For every screw it is calculated which parts are in the way of a hex key: with t
 and if there is any such order this search finds one. Parts that cannot be parted in the cell come off together and are put together on the bench.
 The straight ways in are looked at along the three axes only. A part that has none may still go in at an angle.
 
-inputs/cell_order.csv has what the search does not see: a part that must go in after another one, or that is put together with it on the bench. With the rule
+inputs/cell_order.csv has what the search does not see: a part that must go in after another one, or that is put together with it on the bench. A part with the rule
+bends is a belt or a hose: it goes round corners and through slots, so it needs no straight way in. With the rule
 bench the whole cell is put together on a stand beside the line, so nothing of the line is in the way.
 """
 
@@ -424,17 +425,20 @@ def order(cell):
     J += [Joint([i, GROUND], how='', by='') for i in free_parts]
     deep = depth(len(R.P), J)
     kg = [0.0] + [p.listed_kg for p in cell.parts]
-    rules = [r for r in R.rules if r['rule'] != 'bench']
+    rules = [r for r in R.rules if r['rule'] not in ('bench', 'bends')]
+    soft = {R.no[r['part']] for r in R.rules if r['rule'] == 'bends'}
     after, bench_too = (
         [(R.no[r['part']], R.no[r['other']]) for r in rules if r['rule'] == k] for k in ('after', 'with')
     )
     if len(after) + len(bench_too) != len(rules):
-        sys.exit('inputs/cell_order.csv: a rule is neither after nor with nor bench')
+        sys.exit('inputs/cell_order.csv: a rule is neither after nor with nor bends nor bench')
     for j in J:
         j.firm = j.firm or any(a in j.parts and b in j.parts for a, b in bench_too)
     why = {}  # screw that no key reaches: the parts in its way, and what keeps those from coming later
 
     def way_out(g, rest):
+        if len(g) == 1 and g[0] in soft:
+            return WAYS[0]
         if len(g) == 1 and g[0] in R.rivets:
             # drilled open from the side of the heads, if nothing but its own sheets is there
             d, sheets = R.rivets[g[0]]

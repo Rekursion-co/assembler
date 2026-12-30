@@ -330,3 +330,13 @@ M3,10,4446.0,78.0,1685.0,1 0 0,0.0,Housing left + Cable bar
 M3,10,4446.0,132.0,1685.0,1 0 0,0.0,Housing left + Cable bar
 M3,10,4446.0,78.0,1795.0,1 0 0,0.0,Housing left + Cable bar 2
 M3,10,4446.0,132.0,1795.0,1 0 0,0.0,Housing left + Cable bar 2
+M3,10,5607.5,722.0,1397.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,5607.5,722.0,1502.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,5712.5,722.0,1397.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,5712.5,722.0,1502.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,8,5674.0,738.0,1450.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,5646.0,738.0,1450.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,5660.0,738.0,1464.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,5660.0,738.0,1436.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,5607.5,688.0,1397.5,0 1 0,0.0,Radiator bracket + Radiator
+M3,8,5712.5,688.0,1397.5,0 1 0,0.0,Radiator bracket 2 + Radiator

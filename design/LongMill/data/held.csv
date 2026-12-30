@@ -36,8 +36,8 @@ X screw,X end bearing,between its shoulder and a ring
 X end ring,X screw,snaps into its groove
 X block,X rail,runs on it
 X block 2,X rail,runs on it
-X block 3,X rail,runs on it
-X block 4,X rail,runs on it
+X block 3,X rail 2,runs on it
+X block 4,X rail 2,runs on it
 X nut,X screw,runs on it
 Z block,Z rail,runs on it
 Z block 2,Z rail,runs on it

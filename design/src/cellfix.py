@@ -2,7 +2,8 @@
 
 inputs/cell_fixings.csv sorts every fixing that stands in the cell in words only into one of three ways. A real screw or pin of the cell needs no row.
   holes    the holes are drawn in the shape of the part. The other half of the joint belongs to the line, a shelf panel or the floor, and it is worked out here what the
-           screw meets there: the end bar of the panel takes a thread, its thin sheet a rivet nut. Or it is a row of blind rivets through two sheets
+           screw meets there: the end bar of the panel takes a thread, its thin sheet a rivet nut, and a bar of the frame a thread through its wall. Or it is
+           a row of blind rivets through two sheets
   marked   a bought part whose holes nobody has published: put it in its place, mark, drill. The room for the hole is measured here over the whole face where the two
            touch, so it is safe wherever the maker has put the holes
   none     no screw at all: a fit, a pin, glue, a magnet, a hook, a belt. The words of the cell say which, with their sizes, and they go on the sheets of both parts
@@ -16,6 +17,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 
 import cellparts as cp
+import lightparts
 
 N = cp.N
 RIVET_NUT = {
@@ -55,6 +57,8 @@ HOLDS = {  # what has to stand in the words of a fixing without a screw
 }
 
 
+ON_IT = re.compile(r'stands on it|lies on it|feet|magnets')  # nothing else keeps these on the shelf or the floor, all others need a row
+WASHERS = 3.0  # mm at most between a part and the bar of the frame that holds it
 RIM = 40.0  # the bar at each end of a shelf panel
 THICK = 22.0  # of a shelf panel
 LENGTHS = {
@@ -100,7 +104,18 @@ def panel(x, y, top):
     sys.exit(f'no shelf panel at x {x:.0f} y {y:.0f} z {top:.0f}')
 
 
-PANELS = []
+def bars():
+    """The steel bars of the frame as they are built: name, lower and upper corner, thickness of their walls. A flat bar is as thick as it is thin."""
+    if not BARS:
+        P = lightparts.Lists()
+        for i, r in P.src.items():
+            lo, size, wall = P.box[i]
+            if r[7] == 'steel':
+                BARS.append((f'{lightparts.base(r[0]).lower()} {i} of the frame', lo, [u + v for u, v in zip(lo, size)], wall or min(size)))  # fmt: skip
+    return BARS
+
+
+PANELS, BARS = [], []
 
 
 def co_key(M):
@@ -182,6 +197,8 @@ class Fixings:
         for h in cell.held:
             r = only(L, h['part'], h['by'], 'inputs/cell_fixings.csv')
             if r is None:
+                if h['by'] in ('shelf', 'floor') and not ON_IT.search(h['how']):
+                    s.bad.append(dict(kind='fixing only in words', parts=[h['part']], what=f'"{h["how"]}" on the {h["by"]} does not say with which screws', do='Draw its holes in the cell and give it a row in inputs/cell_fixings.csv', weight=2, count=1, place=''))  # fmt: skip
                 continue
             used.add(id(r))
             s.of[h['part'], h['by']] = r
@@ -219,9 +236,11 @@ class Fixings:
             return
         M = int(r['screw'][1:])
         d = cp.DRILL[M] if kind == 'from below' else cp.CLEAR[M]
-        L = s.bores(p, d, {'': None, 'rear bar': 1}.get(kind, 2))
+        L = s.bores(p, d, {'': None, 'frame': None, 'rear bar': 1}.get(kind, 2))
         if len(L) != n:
             s.short(p, h['by'], len(L), f'Ø{N(d)}', n)
+        if kind == 'frame':
+            return s.framed(p, h, r, M, L)
         G = C.OrderedDict()
         for q in L if kind else ():
             place = f"x {N(q.c[0])} y {N(q.c[1])}"
@@ -295,6 +314,34 @@ class Fixings:
             s.marked.append(dict(long=long, rear=kind == 'rear bar', part=p.name, holes_in=what, marked_from=p.name, count=len(Q), screw=r['screw'], hole=hole, drill=drill, thread=thread, deep=deep, free=free, behind=behind, nm=(cp.torque(M, 'S275') if hole == 'thread' else cp.torque(M, 'EN')) if hole != 'anchor' else None, measure=r['measure'], after=p.name, places='; '.join(t for t, _ in Q), pts=[q for _, q in Q], below=kind == 'from below', M=M))  # fmt: skip
         if kind == 'rivet nut' and RIVET_NUT[M][1] > 20:
             s.fail(p.name, h['by'], f'a rivet nut {r["screw"]} is longer than the ribs are high', 'Take a smaller one')
+
+    def framed(s, p, h, r, M, L):
+        """Screws into threads that are cut through the wall of a bar of the frame, marked from the holes of the part."""
+        G = C.OrderedDict()
+        for q in L:
+            place = ' '.join(f'{a} {N(v)}' for a, v in zip('xyz', q.c))
+            other = [v for v in range(3) if v != q.k]
+            near = [
+                (name, gap, wall, hi[q.k] - lo[q.k] - 2 * wall)
+                for name, lo, hi, wall in bars()
+                if all(lo[v] + 1.5 * M <= q.c[v] <= hi[v] - 1.5 * M for v in other)
+                for gap in (lo[q.k] - q.b, q.a - hi[q.k])
+                if -0.1 <= gap <= WASHERS
+            ]
+            if len(near) != 1:
+                s.fail(p.name, h['by'], f'behind the hole at {place} there are {len(near)} bars of the frame', 'Move it')
+                continue
+            name, gap, wall, inside = near[0]
+            if wall < M - 0.01:
+                s.fail(p.name, h['by'], f"{r['screw']} at {place} needs {M} mm of thread, the wall has {N(wall)}", 'Take a smaller screw')
+                continue
+            G.setdefault((name, wall, inside), []).append((place, q, q.b - q.a + max(gap, 0)))
+        for (name, wall, inside), Q in G.items():
+            clamp = max(c for *_, c in Q)
+            long = next(v for v in LENGTHS[M] if v >= clamp + min(wall, 1.5 * M))
+            if inside > 0 and long - clamp - wall > inside - 1:
+                s.fail(p.name, h['by'], f"{r['screw']} x {long} meets the far wall of the {name}", 'Take a shorter screw')
+            s.marked.append(dict(long=N(long), rear=False, part=p.name, holes_in=name, marked_from=p.name, count=len(Q), screw=r['screw'], hole='thread', drill=cp.DRILL[M], thread='through', deep='through', free=N(inside) if inside > 0 else r['free'], behind='the empty tube' if inside > 0 else r['behind'], nm=cp.torque(M, 'S275'), measure=r['measure'], after=p.name, places='; '.join(t for t, *_ in Q), pts=[q for _, q, _ in Q], below=True, M=M))  # fmt: skip
 
     def short(s, p, by, n, what, need):
         s.bad.append(dict(kind='fixing only in words', parts=[p.name, by], what=f'{n} holes {what} are drawn, {need} are needed', do='Draw them in the cell', weight=2, count=1, place=''))  # fmt: skip

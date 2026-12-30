@@ -101,13 +101,14 @@ def finger(c, name, edge, side, y, z, thick, strips):
     """Presses on the edge of a thin plate. side: -1 when it stands left of the plate. Two screws press it down between the plate and its heel."""
     low = z + S['board'] + thick
     at = lambda a, b, u, v, lo, hi: box(*sorted((edge + side * a, edge + side * b)), y + u, y + v, lo, hi)
-    body = [at(1, REAR, -WIDE / 2, WIDE / 2, low, low + S['finger_high']), at(-LIP, 1, -S['finger_wide'] / 2, S['finger_wide'] / 2, low, low + S['finger_high'])]  # fmt: skip
+    step = 1 + S['finger_step']
+    body = [at(step, REAR, -WIDE / 2, WIDE / 2, low, low + S['finger_high']), at(1, step, S['finger_step'] - WIDE / 2, WIDE / 2 - S['finger_step'], low, low + S['finger_high']), at(-LIP, 1, -S['finger_wide'] / 2, S['finger_wide'] / 2, low, low + S['finger_high'])]  # fmt: skip
     cut = []
     for v in (-ROW, ROW):
         cut.append(at(NEAR - FREE / 2, OUT + FREE / 2, v - FREE / 2, v + FREE / 2, low - 1, low + 11))
         cut.append(at(NEAR - 4.7, OUT + 4.7, v - 4.7, v + 4.7, low + S['finger_high'] - SINK, low + 11))
     cut.append(rod('z', edge + side * HEEL, y, 4.02, low - 1, low + 11))
-    q = c.add(name, 'base', body, 'mill', ST, cut=cut, note='the ends of both slots are round')
+    q = c.add(name, 'base', body, 'mill', ST, cut=cut, note='the ends of both slots are round, 2 mm of radius in the two cut corners')
     h = c.buy('Heel screw', 'base', rod('z', edge + side * HEEL, y, 4, z, z + 16), 'screw M8x16 flat')
     c.hold(h, q, 'thread M8. Turn it until the finger lies level on the plate')
     c.hold(q, next(n for x0, n in reversed(strips) if edge + side * 8 > x0), 'two screws M5 x 25 of 12.9 through its slots, thread M5 of the strip, 4 Nm. M5 x 30 for plates of more than 5 mm')  # fmt: skip

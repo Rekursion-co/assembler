@@ -129,7 +129,7 @@ def carriage(c, screw):
             for a in (-18, 18):
                 for d in (-16, 16):
                     c.screw('M5', 20, (PX + u + a, y + d, DECK), (0, 0, -1), [p, q], sink=5.8)
-            c.hold(q, 'Bed rail', 'runs on it')
+            c.hold(q, 'Bed rail' if y == RAILS[0] else 'Bed rail 2', 'runs on it')
     h = c.add('Z nut housing', m, box(PX - 40, PX - 4, YZ - 26, YZ + 26, ZS - 22, TOP), 'mill', AL, cut=[rod('x', YZ, ZS, 14.2, PX - 41, PX - 3)])  # fmt: skip
     for a in (-32, -12):
         for d in (-20, 20):
@@ -601,7 +601,7 @@ def tail(c, end):
         for a in (-18, 18):
             for d in (-16, 16):
                 c.screw('M5', 20, (x0 + 50 + a, y + d, DECK), (0, 0, -1), [p, q], sink=5.8)
-        c.hold(q, 'Bed rail', 'runs on it')
+        c.hold(q, 'Bed rail' if y == RAILS[0] else 'Bed rail 2', 'runs on it')
     b = c.add('Tail body', m, box(x0, x1, 250, 600, DECK, DECK + 120), 'bar', ST, cut=[box(x0 + 6, x1 - 6, 249, 601, DECK + 6, DECK + 114)], note='tube 120 x 100 x 6')  # fmt: skip
     f = c.add('Tail filling', m, box(x0 + 6, x1 - 6, 250, 600, DECK + 6, DECK + 114), 'cast', 'mineral')
     c.hold(b, p, 'welded, then milled')
@@ -695,11 +695,10 @@ def supply(c, tray):
     for x in (xf - 25, xf + 25):
         c.screw('M6', 20, (x, 697, 1787), (0, 1, 0), [back, f], sink=0)
     r = c.buy('Radiator', g, box(5600, 5720, 690, 718, 1390, 1510), 'radiator 120 mm')
-    v = c.buy('Radiator fan', g, [rod('y', 5660, 1450, 54, 722, 734), rod('y', 5660, 1450, 18, 734, 761)], 'M36F')
-    for q in (p, r):
-        c.hold(q, tray, 'on rubber')
+    v = c.buy('Radiator fan', g, [rod('y', 5660, 1450, 3, 723, 742), rod('y', 5660, 1450, 18, 742, 769)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')  # fmt: skip
+    c.hold(p, tray, 'on foam rubber, glued on both sides with contact glue')
+    c.hold(r, tray, 'on foam rubber')
     c.hold(m, p, 'four M3')
-    c.hold(v, r, 'printed shroud')
     cab = c.buy(
         'Cabinet',
         g,
@@ -707,7 +706,6 @@ def supply(c, tray):
         'cabinet flat',
         note='drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below',
     )
-    c.hold(cab, 'shelf', 'two feet, clamped to the frame')
     # dry air against the coolant. All of it stands still beside the cabinet, only one hose of 4 mm goes to the spindle
     i = c.buy('Seal air set', g, box(4350, 4422, 760, 822, 1420, 1500), 'seal air set', note='filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption')  # fmt: skip
     c.hold(i, cab, 'its holder is screwed to the wall of the cabinet')
@@ -815,6 +813,27 @@ def supply(c, tray):
                     c.screw('M4', 10, (x, 863, z), (0, -1, 0), [w, q, i])
 
 
+def last(c, tray):
+    """Small parts drawn after all others, so that no other part got a new number: shroud and feet of the radiator, feet of the cabinet."""
+    g = 'base'
+    c.shroud(g, 'Radiator', 'Radiator fan', 5660, 718, 1450, [(u, w) for u in (-52.5, 52.5) for w in (-52.5, 52.5)])
+    for x in (5607.5, 5712.5):
+        q = c.add('Radiator bracket', g, [box(x - 7.5, x + 7.5, 688, 690, 1386, 1404), box(x - 7.5, x + 7.5, 664, 690, 1386, 1388)], 'sheet', AL, note='folded from 2 mm')  # fmt: skip
+        c.screw('M3', 8, (x, 688, 1397.5), (0, 1, 0), [q, 'Radiator'])
+        i = c.buy('Radiator stud', g, rod('z', x, 674, 2, 1384, 1398), 'clinch stud M4x12')
+        c.names[tray]['cut'].append(rod('z', x, 674, 2, 1383, 1387))
+        c.hold(i, tray, 'pressed in from below, its head flush and sealed')
+        n = c.buy('Radiator nut', g, rod('z', x, 674, 4, 1388, 1391.2, 2), 'nut M4')
+        c.hold(n, i, 'thread M4, with a washer')
+        c.through(q, 'M4', 'z', [(x, 674)], 1385, 1389)
+        c.hold(q, tray, 'stands on it, its stud pulls it down')
+    for x in (4338, 4434):
+        q = c.add('Cabinet foot', g, box(x - 8, x + 8, 42, 790, 1384, 1400), 'bar', AL, note='flat bar 16 x 16')
+        c.through(q, 'M6', 'z', [(x, 50), (x, 778)], 1383, 1401, head=(1393, 1401))
+        c.hold(q, 'shelf', 'two M6 into the shelf panel')
+        c.hold('Cabinet', q, 'two M6 from inside through its floor into the bar')
+
+
 def build():
     c = Cell()
     tray, _, con, end, cap = bed(c)
@@ -828,6 +847,7 @@ def build():
     supply(c, tray)
     # from the cabinet, behind the head and over the coolant
     cable_entry(c, 'Housing left', Place((4448, 105, 1740), '+y', '+z', '+x'), 60, 4, 2)
+    last(c, tray)
     return c
 
 

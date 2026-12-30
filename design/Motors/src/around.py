@@ -13,16 +13,25 @@ sys.dont_write_bytecode = True
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'design/src'))
 import layout  # noqa: E402
+import lightparts  # noqa: E402
 import rails  # noqa: E402
 from kit import write  # noqa: E402
 
 NEAR = np.array([[4150, 0, 0], [6030, 1000, 1420]], float)
 
 
+def frame():
+    """The bars of the frame. Its tubes are built up to 10 mm wider than the solid bars it was calculated with, so each box holds both."""
+    P = lightparts.Lists()
+    solid = {i: np.array([r[1:4], np.add(r[1:4], r[4:7])], float) for i, r in P.src.items()}
+    built = {i: np.array([lo, np.add(lo, size)], float) for i, (lo, size, _) in P.box.items()}
+    return np.array([[np.minimum(b[0], built[i][0]), np.maximum(b[1], built[i][1])] for i, b in solid.items()])
+
+
 def main():
     source = json.loads((ROOT / 'design/data/source.json').read_text(encoding='utf8'))
     shifts, mounts = rails.mounts()
-    groups = {'frame': rails.frame()}
+    groups = {'frame': frame()}
     for name in shifts:
         plain = 'N02' if name.startswith('N02') else name
         if plain not in source or name not in mounts:

@@ -186,7 +186,7 @@ no,name,group,make,material,size,kg,usd,note
 185,Filter stud 2,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
 186,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
 187,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
-188,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
+188,Radiator fan,base,buy,M36F,36x46x36,0.12,20.3,four holes M3 on a circle of 28 mm in its face
 189,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
 190,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
 191,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
@@ -263,3 +263,13 @@ no,name,group,make,material,size,kg,usd,note
 262,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
 263,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
 264,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+265,Fan shroud,base,print,PETG,120x24x120,0.0,,
+266,Radiator fan wheel,base,buy,PETG,108x12x108,0.04,,"printed, part of the M36F. It goes on after the screws of the motor"
+267,Radiator bracket,base,sheet,EN AW-6082,15x26x18,0.0036,,folded from 2 mm
+268,Radiator stud,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+269,Radiator nut,base,buy,nut M4,8x8x3.2,0.001,0.05,
+270,Radiator bracket 2,base,sheet,EN AW-6082,15x26x18,0.0036,,folded from 2 mm
+271,Radiator stud 2,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+272,Radiator nut 2,base,buy,nut M4,8x8x3.2,0.001,0.05,
+273,Cabinet foot,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
+274,Cabinet foot 2,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16

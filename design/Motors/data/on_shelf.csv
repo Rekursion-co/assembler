@@ -566,19 +566,22 @@ Spring contacts,5787.0,361.5,0.01
 Contact tail,5787.0,340.0,0.0035
 Contact nut,5787.0,359.0,0.0004
 Runner beam,5230.0,820.0,6.1236
-Runner rail,5230.0,802.0,0.8
+Runner rail,5216.0,802.0,0.8
 Runner rail 2,5230.0,838.0,0.8
 Runner plate,4720.0,818.0,0.308
 Runner block,4681.2,802.0,0.054
 Runner block 2,4758.8,802.0,0.054
 Runner block 3,4681.2,838.0,0.054
 Runner block 4,4758.8,838.0,0.054
-Runner belt,5230.0,818.5,0.09
-Runner motor plate,5887.0,815.0,0.1421
-Runner motor,5892.0,816.0,0.37
-Runner pulley,5892.0,816.0,0.03
-Runner idler,4590.0,816.0,0.03
-Runner idler plate,4590.0,816.0,0.0532
+Runner belt,5241.6,802.8,0.09
+Runner belt clamp,4720.0,821.0,0.0123
+Runner motor plate,5887.0,811.6,0.1634
+Runner motor,5892.0,795.1,0.37
+Runner pulley,5892.0,795.1,0.03
+Runner idler plate,4590.0,807.0,0.081
+Runner roller,4590.0,812.4,0.015
+Runner roller 2,4590.0,793.2,0.015
+Runner roller 3,5848.0,812.4,0.015
 Runner Z base plate,4720.0,858.0,1.0708
 Runner Z motor,4720.0,836.5,0.55
 Runner Z motor plate,4720.0,833.2,0.0277

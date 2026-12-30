@@ -14,10 +14,12 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import cellsets
+import lightparts
 import numpy as np
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
 CELLS = cellsets.ALL
+REACH = 8.0  # mm between a part and what holds it: a washer, felt, or a belt that is drawn as a straight strip
 TIGHT, GRID, STEP = 0.12, 11, 5.0  # mm, points a side, mm between two looks
 I3 = np.eye(3)
 F = (np.arange(GRID) + 0.5) / GRID
@@ -273,6 +275,51 @@ def screws(c):
     return bad
 
 
+def tubes():
+    """The steel of the frame as it is built. Its tubes are up to 10 mm wider than the solid bars in the calculation of the line, whose places data/frame_source.json has."""
+    if not TUBES:
+        L = lightparts.Lists()
+        for i, r in L.src.items():
+            (lo, size, wall), inside = L.box[i], []
+            if r[7] == 'steel':
+                lo, hi = np.array(lo, float), np.array(lo, float) + size
+                if wall:  # a tube is open from end to end
+                    k = int(np.argmax(size))
+                    t = np.where(np.arange(3) == k, -1.0, wall)
+                    inside = [Shape('box', lo + t, hi - t)]
+                TUBES.append(Body(f'{r[0]} {i}', '', [Shape('box', lo, hi)], inside))
+    return TUBES
+
+
+TUBES = []
+ON_FRAME = 'Motors', 'Mill', 'Lathe', 'Gauge', 'Lift'  # cells with a part that stands right beside a tube
+
+
+def frame(c):
+    """Parts that stand in a tube of the frame, and tubes that the tables of the cell do not know, so that no move was played against them."""
+    if c.name == 'LongMill':  # it stands beside the line
+        return []
+    known = {}
+    poses = [c.pose(b.group, c.home, known) for b in c.parts]
+    lo, hi = map(np.array, zip(*(bounds(p, b.lo, b.hi) for p, b in zip(poses, c.parts))))
+    around = np.array([[float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')] for r in c.T['around']])
+    bad = []
+    for t in tubes():
+        near = np.nonzero((lo < t.hi - TIGHT).all(1) & (hi > t.lo + TIGHT).all(1))[0]
+        for i in near:
+            p = clash(c.parts[i], poses[i], t, (I3, np.zeros(3)))
+            if p is not None:
+                bad.append(f'{c.parts[i].name} stands in the {t.name} of the frame at {p[0]:.0f} {p[1]:.0f} {p[2]:.0f}')
+        if len(near):  # it passes through the room of a part, so the cell has to know it there
+            a, b = np.maximum(t.lo, lo[near].min(0)), np.minimum(t.hi, hi[near].max(0))
+            P = a + (b - a) * UNIT[:: GRID // 2]
+            on = ((P[:, None] >= around[None, :, :3] - 0.1) & (P[:, None] <= around[None, :, 3:] + 0.1)).all(2).any(1)
+            if not on.all():
+                q = P[~on][0]
+                bad.append(f'around.csv does not know the {t.name} of the frame at {q[0]:.0f} {q[1]:.0f} {q[2]:.0f}')
+    return bad
+
+
 def loose(c):
     near = {}  # who holds whom. A bearing holds the shaft by its shoulder, but the shaft holds no bearing and no block
     ties = [(*q, True) for r in c.T['screws'] for n in [r['parts'].split(' + ')] for q in zip(n, n[1:])]
@@ -284,9 +331,16 @@ def loose(c):
         new = [n for n in near.get(todo.pop(), []) if n not in seen]
         seen |= set(new)
         todo += new
+    far = []  # said to be held by something that it does not come near
+    for r in c.T['held']:
+        if r['part'] in c.by and r['by'] in c.by:
+            (a, b), (d, e) = c.by[r['part']].each, c.by[r['by']].each
+            gap = np.linalg.norm(np.maximum(0, np.maximum(a[:, None] - e, d - b[:, None])), axis=2).min()
+            if gap > REACH:
+                far.append(f"{r['part']} is {gap:.0f} mm away from {r['by']}, which should hold it")
     return [f'nothing holds {b.name}' for b in c.parts if b.name not in seen] + [
         f'{n} is no part' for n in sorted(seen - {'shelf', 'floor'}) if n not in c.by
-    ]
+    ] + far
 
 
 def piece(name, r, p):
@@ -516,7 +570,7 @@ def played(job):
 
 def check(name, still, pool):
     c = Cell(name)
-    found = {'in each other': standing(c), 'screws': screws(c), 'held': loose(c)}
+    found = {'in each other': standing(c), 'screws': screws(c), 'held': loose(c), 'frame': frame(c)}
     poses = 0
     if not still:
         motors = list(dict.fromkeys(r['motor'] for r in rows(name, 'data/moves.csv')))
@@ -566,11 +620,32 @@ def test(name):
     def free(T):
         T['held'][:] = [r for r in T['held'] if 'motor' not in r['part'].lower() and 'motor' not in r['by'].lower()]
 
-    looks = standing, screws, loose
+    def far(T):  # the words name a part at the other end of the cell
+        at = {r['name']: float(r['x0']) + float(r['y0']) for r in T['shapes'] if r['what'] == 'add'}
+        r = next(r for r in T['held'] if r['part'] in at and r['by'] in at)
+        r['by'] = max(at, key=lambda n: abs(at[n] - at[r['part']]))
+
+    def inside(T):  # a wall goes 10 mm to one side, into the tube that it stands beside
+        near = [t for t in tubes() if t.cut]
+        for r in T['shapes']:
+            if r['what'] != 'add' or r['shape'] != 'box':
+                continue
+            a, b = (np.array([float(r[f'{k}{e}']) for k in 'xyz']) for e in '01')
+            for t in near:
+                for k in range(3):
+                    o = [v for v in range(3) if v != k]
+                    if (a[o] < t.hi[o] - 5).all() and (b[o] > t.lo[o] + 5).all():
+                        for gap, way in ((t.lo[k] - b[k], 1), (a[k] - t.hi[k], -1)):
+                            if -0.1 <= gap < 6:
+                                for e in '01':
+                                    r['xyz'[k] + e] = str(float(r['xyz'[k] + e]) + way * 10)
+                                return
+
+    looks = standing, screws, loose, frame
     before = [set(f(Cell(name))) for f in looks]
     good = 0
-    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2)
-    for (what, k), change in zip(faults.items(), (nudge, short, long, aside, cross, free)):
+    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2, far=2) | (dict(inside=3) if name in ON_FRAME else {})
+    for (what, k), change in zip(faults.items(), (nudge, short, long, aside, cross, free, far, inside), strict=False):
         ok = bool(set(looks[k](Cell(name, change))) - before[k])
         good += ok
         print(f'  {"yes" if ok else "NO "} {name}: {what}')

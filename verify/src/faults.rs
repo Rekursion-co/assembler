@@ -1580,9 +1580,9 @@ pub fn list() -> Vec<Fault> {
         "long_milling.one_side",
     );
     plant(
-        "the disc of the long mill turns ten times slower",
+        "the disc of the long mill turns fifty times slower",
         axes,
-        first(is("axis", "Disc"), times("speed", 0.1)),
+        first(is("axis", "Disc"), times("speed", 0.02)),
         "long_milling.handling",
     );
     let head = "LongMill/inputs/angle_head.csv";
@@ -1615,7 +1615,7 @@ pub fn list() -> Vec<Fault> {
     plant("a spindle on one circuit with the bridge", process, value("spindle_W", 1.5), "long_milling.power");
     let (loads, work) = ("LongMill/data/loads_of_the_bed.csv", "LongMill/data/work.csv");
     plant("a load of the bed is forgotten", loads, keep(|r| &r["load"] != "1"), "long_milling.loads");
-    plant("long blanks probed for ten minutes", process, value("probe_s", 43.0), "long_milling.days");
+    plant("long blanks probed for ten minutes", own, value("probe_s", 43.0), "long_milling.days");
     plant(
         "only a third of the long parts fit",
         "LongMill/data/reach.csv",
@@ -1651,10 +1651,11 @@ pub fn list() -> Vec<Fault> {
         ("a nose that stops 7 mm higher", "LongMill/inputs/process.csv", value("nose_low", 1.1)),
         ("a spindle that ends 18 mm further left", "LongMill/inputs/process.csv", value("spindle_right", 0.97)),
         ("outlines wider than the way of the cutter", "LongMill/inputs/process.csv", value("width", 0.95)),
-        ("a third vice that the workshop does not have", "LongMill/inputs/process.csv", value("vices", 0.5)),
+        ("a blank in a vice that the bed does not have", clamps, first(block(), set("held", "vice"))),
         ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
         ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
         ("a pallet that nobody puts on the bed", clamps, keep(|r| &r["what"] != "pallet 1")),
+        ("fingers whose corners beside the plate are not cut back", bed, value("finger_step", 0.0)),
         ("a pallet of the bed whose bar stands on no thread", "LongMill/data/clamps.csv", first(any, more("bar", 3.0))),
         ("tools that pass low along every long side", near, every(set("below_left", "0:3000"))),
     ] {
@@ -1681,7 +1682,7 @@ pub fn list() -> Vec<Fault> {
     plant(
         "a program leaves a corner of a long part",
         proof,
-        every(on(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
+        every(on(move |r: &Row| one()(r) && r.f("cut_mm3") > 0.0, |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0))),
         "long_milling.left",
     );
     // long_milling.price fails today (finding F159), so no fault can turn it red
