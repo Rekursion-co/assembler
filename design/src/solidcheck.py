@@ -1,5 +1,6 @@
 """FreeCAD Python. Rebuild every part as a solid, cut the released hole table, compare removed volume with the exact feature volume,
-check every screw lines up, and write one STEP assembly per machine. Usage: python solidcheck.py index count"""
+check every screw lines up, and write one STEP assembly per machine. Usage: python solidcheck.py index count
+With a folder behind it (partmodels.py does that) it writes one STEP file for each made part into that folder, and nothing else."""
 
 import sys
 
@@ -23,6 +24,8 @@ g['Frame'] = dict(
     ]
 )
 where = lambda m: H / 'Frame' if m == 'Frame' else H / 'Machines' / m
+EACH = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else None
+single = []
 AX = dict(x=V(1, 0, 0), y=V(0, 1, 0), z=V(0, 0, 1))
 light = lightparts.Lists() if names == ['Frame'] else None  # tubes and ribbed sheets in the place of solid bars
 rows = []
@@ -238,8 +241,22 @@ for m in names:
                 S_[ids[0]] = u_
         except Exception:
             pass
+    if EACH:
+        with open(where(m) / 'parts.csv', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                q_ = [S_[i] for i in r['ids'].split() if i in S_] if r['make'] == 'MAKE' else []
+                if not q_:
+                    continue
+                s = q_[0].copy() if len(q_) == 1 else Part.makeCompound(q_)
+                b_ = s.BoundBox
+                s.translate(V(-b_.XMin, -b_.YMin, -b_.ZMin))  # like the sheets: sizes count from the lowest corner
+                s.exportStep(str(EACH / f"{m}_{r['no']}.step"))
+                size = [round(x, 2) for x in (b_.XLength, b_.YLength, b_.ZLength)]
+                single.append(dict(part=f"{m}_{r['no']}", size=size, cm3=s.Volume / 1000, solids=len(s.Solids), valid=s.isValid()))
+        print(m, len(single), flush=True)
+        continue
     shapes = list(S_.values())
     Part.makeCompound(shapes).exportStep(str(where(m) / 'assembly.step'))
     rows.append(dict(module=m, solids=len(shapes), drilled_parts=made, holes=nh, faults=mb))
     print(m, nh, mb, flush=True)
-json.dump(dict(rows=rows, bad=bad), open(H / f'solid_{sys.argv[1]}.json', 'w'))
+json.dump(single or dict(rows=rows, bad=bad), open((EACH or H) / f'solid_{sys.argv[1]}.json', 'w'))

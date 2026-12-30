@@ -4,7 +4,7 @@ days_a_week,5,days,assumption
 machinists,2,people,"assumption: one at the mills, one at saw and grinder"
 assemblers,3,people,assumption
 electricians,1,people,"assumption: a licensed electrician, or a person trained for this work under one"
-mills,3,machines,"the used mills of the workshop, design/data/cost_lines.csv"
+mills,2,machines,"the used mills of the workshop, design/data/cost_lines.csv"
 heavy,2,times,assumption: a part of a cell takes twice as long as the mean milled part of the line. It weighs more and has more threads
 spindle_h,20,h,"assumption: put the spindle of the mill cell together, run it in the box and measure it, trial P20"
 turn_min,45,min,"assumption: one turned part on the bench lathe, with setting and measuring"

@@ -456,6 +456,8 @@ def strength(m, joints, errs, src=None, screws=()):
         load = float(j['design_N'])
         if Fv > 0.6 * 450 * As * 1.001 + 1:
             errs.append((m, j['key'], 'preload above 0.6 of proof'))
+        if abs(float(j['torque_Nm'] or 0) / (0.2 * Fv * d / 1000) - 1) > (0.06 if m != 'Frame' else 9):  # the frame has rivet nuts and a table of its own
+            errs.append((m, j['key'], f"{j['torque_Nm']} Nm does not give the {Fv:.0f} N that the joint is calculated with"))
         cap = n * 0.15 * Fv
         if j['dowels']:
             cap = max(cap, 2 * 0.6 * 600 * math.pi * float(j['dowels'][2:]) ** 2 / 4)

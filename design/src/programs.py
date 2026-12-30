@@ -900,6 +900,11 @@ def main():
         elif nc in idx:
             text = (OUT / nc).read_text()
         add(nc, 'Jigs', r, key, text, cnt, sec, note, [0, 0, 0], size, w, '1 of 1')
+    plates = [
+        dict(jig=f'J{no:02d}', fits=name, block='x'.join(f(q) for q in size), hole=i, x_mm=h['x'], y_mm=h['y'], drill_mm=h['dia'])
+        for no, (name, size, w) in enumerate(jigs.values(), 1)
+        for i, h in enumerate(w, 1)
+    ]  # whoever does not use our programs makes the jigs from this list
     if not chk:
         tool = {t: (k[0], k[1]) for k, t in T.t.items()}
         with open(OUT / 'tools.csv', 'w', newline='') as F:
@@ -914,10 +919,16 @@ def main():
             w = csv.DictWriter(F, hand[0], lineterminator='\n')
             w.writeheader()
             w.writerows(hand)
+        with open(OUT / 'jigs.csv', 'w', newline='', encoding='utf-8') as F:
+            w = csv.DictWriter(F, plates[0], lineterminator='\n')
+            w.writeheader()
+            w.writerows(plates)
     else:
         rows = [{k: str(v) for k, v in r.items()} for r in hand]
         if rows != rd(OUT / 'by_hand.csv'):
             bad.append(('by_hand.csv', 'does not match the hole tables'))
+        if [{k: str(v) for k, v in r.items()} for r in plates] != rd(OUT / 'jigs.csv'):
+            bad.append(('jigs.csv', 'does not match the hole tables'))
         extra = set(idx) - {q[0] for q in keep} - {''}
         bad += [(n, 'belongs to no part of the lists') for n in sorted(extra)]
     nh = sum(len(q[6]) for q in keep)

@@ -21,8 +21,8 @@ from first_places import H, f, owner, say, table, there
 
 CREWS = (4, 5, 6, 7)
 CAP = dict(
-    MILL=3, CELL=1, GAUGE=1
-)  # docs/decisions.md: the first line keeps its used mills. The lathe cell takes the place of the used lathe
+    MILL=2, CELL=1, GAUGE=1
+)  # docs/decisions.md: the mill cell saves the third used mill, the lathe cell the used lathe
 BENCHES = 3  # planning/swaps.csv leaves one of the four out
 LIMIT = 30.0
 
@@ -63,7 +63,7 @@ def work(P):
     return (
         {j: ops[j] for j in keep},
         {j: info[j] for j in keep},
-        drill,
+        {k: v for k, v in drill.items() if not off(k[0], k[0])},  # or run() makes a job of its own of every hole whose place has no job here
         {k: v for k, v in mach.items() if k not in P.wait},
         [q for q in graph if not off(q['station'], q['module'])],
     )

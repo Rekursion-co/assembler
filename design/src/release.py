@@ -31,7 +31,12 @@ TORQUE = {
     5: 5.5,
     6: 9.5,
     8: 23.0,
-}  # Nm, class 8.8 lubricated-by-plating nominal, 60% of proof used in design
+}  # Nm, class 8.8 in steel. The cells read this table, the machines use tight()
+
+
+def tight(q):
+    """Nm for the clamping force that the strength of this joint was calculated with, friction 0.2. Aluminium, plastic and thin washers have already lowered that force."""
+    return float(f"{0.2 * q['Fv'] * q['M'] / 1000:.2g}")
 
 
 def grade(p):
@@ -522,7 +527,7 @@ def make(args, r=None, d=None):
                 n=j['joint']['n'],
                 style=j['joint'].get('style', ''),
                 dowels=f"2x{j['joint']['dowel']}" if j['joint'].get('dowel') else '',
-                torque_Nm=TORQUE[j['joint']['M']] if 'M' in j['joint'] else '',
+                torque_Nm=tight(j['joint']) if 'M' in j['joint'] else '',
                 clamp_N=j['joint'].get('Fv', ''),
                 static_N=j['reaction_N'],
                 design_N=round(j['load'], 1),
@@ -651,7 +656,7 @@ def make(args, r=None, d=None):
                     j['key']
                     + ':'
                     + q['type']
-                    + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']]} Nm" if 'M' in q else '')
+                    + (f" {q['n']}xM{q['M']}x{q['L']} {tight(q)} Nm" if 'M' in q else '')
                     for j, q in ch
                 ),
                 minutes=round(mn, 1),
