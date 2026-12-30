@@ -244,10 +244,7 @@ fn handling(c: &Cell, d: &Design) -> Finding {
         "x",
         1.0,
     )
-    .worst(format!(
-        "cutter {cutter:.1} s of {} s, angle head {head:.1} s of {alone} s",
-        own(d, "change_s")
-    ))
+    .worst(format!("cutter {cutter:.1} s of {} s, angle head {head:.1} s of {alone} s", own(d, "change_s")))
     .basis("data/moves.csv with speed and acceleration of data/axes.csv")
 }
 
@@ -583,9 +580,10 @@ pub fn cost(d: &Design) -> (f64, String) {
     let lines = d.rows("data/cost_lines.csv");
     let drive = lines.iter().find(|l| &l["name"] == "CL57E-4A").expect("price of a drive").f("each_USD");
     let drives = (steps / 4.0_f64).ceil() * drive;
-    let all = (parts + metal + tools + extra + drives) * super::first_line::CELL;
+    let wires = super::cost::wires(d, "LongMillCabinet", "");
+    let all = (parts + metal + tools + extra + drives + wires) * super::first_line::CELL;
     let text = format!(
-        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, the rest US${extra:.0}, then 10.5 % freight and spares and 20 % reserve"
+        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, cabinet and wires US${wires:.0}, the rest US${extra:.0}, then 10.5 % freight and spares and 20 % reserve"
     );
     (all, text)
 }
@@ -593,7 +591,7 @@ pub fn cost(d: &Design) -> (f64, String) {
 /// What the line costs and how long it takes with own mills in place of used ones.
 fn saving(d: &Design) -> Vec<Finding> {
     let (each, what) = cost(d);
-    let (cell, _) = super::milling::cost(d);
+    let cell = super::milling::cost(d).0 + super::milling::wires(d);
     let lines = d.rows("data/cost_lines.csv");
     let price =
         |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}")).f("mid_USD");

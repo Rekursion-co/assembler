@@ -8,7 +8,7 @@ It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 
 
 ## What it is worth
 
-**Little, as it is drawn today. Our advice is not to build it.** It saves about US$700 to 2,700 of pay in a later line, hardly anything in the first one, and costs about US$6,250 with its lift ([F160](../../planning/findings.csv)).
+**Our advice is not to build it now, and to think again before a fourth line or so.** It saves about US$2,900 to 3,200 of pay in a later line and US$2,600 in the first one, and costs about US$10,300 with its lift, cabinet and wires. So it pays for itself after three to four lines at best, and after five to twelve with the same number of people as before. All of that rests on minutes that nobody has measured ([F160](../../planning/findings.csv)).
 
 For the first line, people need about 428 hours for the axes and drives of its machines. That is more than for any other work at the benches. We looked at it step by step, instead of guessing a share:
 
@@ -16,11 +16,11 @@ For the first line, people need about 428 hours for the axes and drives of its m
 |---|---:|
 | Everything at axes and drives | 428 |
 | Small bought sliders, turning drives and feeders. The cell takes none of them | 128 |
-| The rest: 300 hours at straight axes. Of these the cell takes | **54** |
+| The rest: 300 hours at straight axes. Of these the cell takes | **68** |
 | Work that comes new: filling nests and trays, plugging in, emptying, doing some again | 31 |
-| **Hours that really fall away** | **23** |
+| **Hours that really fall away** | **37** |
 
-That is 5 % of the 428 hours. A first guess was 60 %, and an earlier count said 15 %. That count took each step for each axis, whether there was a tray for it or not. Now a step counts only if a tray of that axis really does it ([axes_on_trays.csv](data/axes_on_trays.csv), [tray_does.csv](inputs/tray_does.csv)). The largest gap is the ball screw: 42 of the 58 axes that have one come without a tray for it, mostly because their motor stands in line with the screw.
+That is 9 % of the 428 hours. A first guess was 60 %. A step counts only if a tray of that axis really does it ([axes_on_trays.csv](data/axes_on_trays.csv), [tray_does.csv](inputs/tray_does.csv)). With the trays of an earlier version only 23 hours fell away. Then three rails came on one tray, drives with the motor in line got a tray of their own, and now 46 of the 58 axes with a ball screw have a tray for it, not 16.
 
 ### Step by step
 
@@ -30,24 +30,24 @@ Nobody has measured these minutes. So there are three counts: a poor one, the ex
 |---|---:|---:|---:|---:|---|
 | Rail onto its bar | 27.3 | 15.6 | 19.0 | 21.2 | Lay both in the nest |
 | Make the rail straight | 21.0 | 3.4 | 5.9 | 8.4 | Set the bar straight in the machine |
-| Bought linear unit | 29.2 | 2.1 | 4.2 | 6.4 | Screw it to the machine, put on a motor that stands in line |
+| Ball screw and nut | 19.3 | 3.1 | 5.4 | 7.7 | Screw the holder of the nut to what it moves, set both blocks in line. All of it at 12 of 58 axes |
+| Pulleys | 10.4 | 3.0 | 4.9 | 6.4 | Lay the belt round them |
+| Bearings of the screw | 7.7 | 3.1 | 4.6 | 5.5 | All of it at the same 12 axes |
+| Bought linear unit | 29.2 | 2.2 | 4.3 | 6.5 | Screw it to the machine, put on a motor that stands in line |
+| Motor plate | 11.5 | 3.1 | 4.3 | 5.5 | Plug the motor in. The four screws of a motor in line |
 | Bracket onto the carriage | 18.7 | 2.3 | 3.9 | 5.4 | Screw it to the machine |
-| Pulleys | 10.4 | 2.2 | 3.6 | 4.7 | Lay the belt round them |
 | Carriage onto the rail | 7.3 | 2.4 | 3.5 | 4.7 | Check the seals |
-| Coupling | 9.7 | 1.5 | 2.5 | 4.1 | Glue the sleeve, set the gap |
-| Small screws | 4.3 | 1.3 | 2.0 | 2.7 | Stand them in their plate |
-| Ball screw and nut | 19.3 | 1.1 | 1.9 | 2.7 | All of it at 42 of 58 axes |
-| Bearings of the screw | 7.7 | 1.1 | 1.6 | 1.9 | All of it at the same axes |
-| Motor plate | 11.5 | 1.1 | 1.5 | 1.9 | All of it where no tray has a ball screw |
+| Coupling | 9.7 | 2.1 | 3.5 | 5.7 | Glue the sleeve, set the gap |
+| Small screws | 4.3 | 1.4 | 2.1 | 2.8 | Stand them in their plate |
 | Rack | 5.5 | 0.7 | 1.3 | 1.9 | Set it to the pinion |
-| Everything else | 128.0 | 1.8 | 3.4 | 5.1 | Bars, bodies, gluing, setting in the machine |
-| **Taken from people** | **300.0** | **36.5** | **54.3** | **71.1** | |
-| Parts, screws and shims into nests and plates | | 6.4 | 4.2 | 2.9 | |
-| 151 trays filled, carried, emptied, motors plugged in | | 34.4 | 23.8 | 15.7 | |
-| Axes that come back, done again by hand | | 8.3 | 3.1 | 1.2 | |
-| **Work round the cell** | | **49.1** | **31.1** | **19.8** | |
-| **Falls away in a line** | | **-12.6** | **23.2** | **51.3** | |
-| The first line only: somebody watches the first tray of each kind | | 29.6 | 17.8 | 9.5 | |
+| Everything else | 128.0 | 2.6 | 5.4 | 8.2 | Bars, bodies, gluing, setting in the machine |
+| **Taken from people** | **300.0** | **44.8** | **68.1** | **89.9** | |
+| Parts, screws and shims into nests and plates | | 8.1 | 5.7 | 3.9 | |
+| 137 trays filled, carried, emptied, motors plugged in | | 33.2 | 22.5 | 14.5 | |
+| Axes that come back, done again by hand | | 8.6 | 3.2 | 1.3 | |
+| **Work round the cell** | | **50.0** | **31.4** | **19.7** | |
+| **Falls away in a line** | | **-5.2** | **36.7** | **70.2** | |
+| The first line only: somebody watches the first tray of each kind | | 12.1 | 7.3 | 3.9 | |
 
 All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons in [inputs/steps.csv](inputs/steps.csv), the minutes round the cell in [inputs/people.csv](inputs/people.csv).
 
@@ -81,14 +81,14 @@ It works with the bought parts that the plan of a line has today and with our ow
 
 ## Nests
 
-A set of nests often serves several trays: 30 sets for the 83 kinds of trays of a line. `src/lists.py` makes tray and moves from the model of an axis and from the [drawing of its screw](../Stages/ball_screws.csv). [`src/nests.py`](src/nests.py) turns that into prints: it adds walls beside the parts, something under each part that would hang in the air, and a foot with two dowels and a screw. Then it plays every tray of the set against them, and leaves out what a tool or a part would touch. It writes a [drawing of every set](build/nests.pdf) and the [list of the nests](data/nests.csv).
+A set of nests often serves several trays: 29 sets for the 77 kinds of trays of a line. `src/lists.py` makes tray and moves from the model of an axis and from the [drawing of its screw](../Stages/ball_screws.csv). [`src/nests.py`](src/nests.py) turns that into prints: it adds walls beside the parts, something under each part that would hang in the air, and a foot with two dowels and a screw. Then it plays every tray of the set against them, and leaves out what a tool or a part would touch. It writes a [drawing of every set](build/nests.pdf) and the [list of the nests](data/nests.csv).
 
 | | |
 |---|---:|
 | Axes in a line | 141 |
 | Completely on trays, with something for people, not at all | 92, 37 and 12 |
-| Kinds of trays | 83 |
-| Sets of nests | 30 |
+| Kinds of trays | 77 |
+| Sets of nests | 29 |
 | Nests | 162 |
 | Nests in which a part could still slide to one side, because a tool needs the place of the wall | 64 |
 | **Trays for one line** | **137** |
@@ -113,7 +113,7 @@ Levers, pen, sockets, keys, screw guides and rests are loose parts with [their o
 | Tray | 690 x 300 mm, 15 kg with everything on it |
 | Longest rail | 640 mm |
 | Screws | M3 and M4, from above and from one end. Lock nuts M8 x 1 and M6 x 0.75 |
-| Axes in one line | 141, on 83 kinds of trays |
+| Axes in one line | 141, of which 129 on 77 kinds of trays |
 
 **M5 and larger stay with people.** They need 5.5 Nm, more than the bought gear may carry. The lying driver reaches 3.5 Nm.
 
@@ -121,7 +121,7 @@ Levers, pen, sockets, keys, screw guides and rests are loose parts with [their o
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | Not counted again yet. The old trays took 30 hours, or 1.9 days with two shifts. The new ones carry more axes at a time, and the simulated control program has not timed them yet |
+| How long does it take for one line? | 27.6 hours for 137 trays, played with the control program on a simulated cell. With breakdowns that is 35 hours, or 2.2 days with two shifts |
 | Does anything collide? | No, in 2,261 moves with eight trays |
 | How straight does a rail get? | Within 31 µm in the nest. 50 are allowed |
 | And after it was taken out? | Up to 73 µm. The bar under it is thin and bends. So people set the bar straight in the machine |
@@ -137,9 +137,11 @@ Levers, pen, sockets, keys, screw guides and rests are loose parts with [their o
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 5,630 |
+| The cell, with freight and 20 % reserve | 5,340 |
 | of this the platform with a rail | 1,170 |
 | The lift for its trays | 620 |
+| Cabinet, wires, computer and safety circuit of both, over what the lines above have in them ([list](../Electrical/AxisCabinet/README.md)) | 4,330 |
+| **Together** | **10,300** |
 | Bits, grease and wipes for one line | 70 |
 
 What a line pays for work, with the cheapest crew that is ready in 30 days in 19 of 20 plans. Both sides may choose their crew:
@@ -147,17 +149,15 @@ What a line pays for work, with the cheapest crew that is ready in 30 days in 19
 | | Without the gauge cell | With the [gauge cell](../Gauge/README.md) |
 |---|---:|---:|
 | By hand | 187,222, crew of 6, 28.6 days | 185,680, crew of 6, 28.7 days |
-| With the axis cell, first line | 187,061, crew of 6, 28.6 days | 185,452, crew of 6, 28.4 days |
-| With the axis cell, later lines | 184,493, crew of 5, 29.9 days | 184,918, crew of 6, 28.4 days |
-| With the axis cell, poor count, later lines | 188,050, crew of 6, 28.7 days | 186,468, crew of 6, 29.3 days |
-| **Saved at the first line, after bits and grease** | **91** | **158** |
-| **Saved at each later line** | **2,659** | **692** |
+| With the axis cell, first line | 184,523, crew of 5, 29.8 days | 182,977, crew of 5, 29.9 days |
+| With the axis cell, later lines | 183,939, crew of 5, 29.9 days | 182,724, crew of 5, 29.8 days |
+| With the axis cell, poor count, later lines | 188,005, crew of 6, 28.7 days | 186,155, crew of 6, 28.7 days |
+| **Saved at the first line, after bits and grease** | **2,630** | **2,634** |
+| **Saved at each later line** | **3,214** | **2,887** |
 
-**So it needs about 3 to 10 lines to pay for itself, and with the poor count it never does.** The better number needs a crew of five that is ready after 29.9 of 30 days, and 60 plans cannot tell that for certain. With the same crew on both sides a later line saves about US$500 to 1,700.
+**So it needs three to four lines to pay for itself, and with the poor count it never does.** An earlier version of this page left out cabinet and wires and said two. Most of that comes from one person less: with the cell a crew of five is ready after 29.9 of 30 days, by hand it needs 30.5. That is close, and 60 plans cannot tell it for certain. With the same crew on both sides a later line saves US$900 to 2,200, and the price comes back after five to twelve lines.
 
-**What would change that** is drawn now, and these numbers do not count it yet: three rails on one tray, one set of nests for all lengths of rail MGN9, and a tray for drives with the motor in line.
-
-**With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans six people are ready after 28.6 days, and the line costs US$185,700 of pay. By hand it takes six people, 28.7 days and US$187,500, and without the axis cell six people, 28.7 days and US$186,800. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, it is 27.8 days and US$189,000, without the pieces that a milling shop makes. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
+**With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans five people are ready after 29.8 days, and the line costs US$183,200 of pay. Without the axis cell it takes six people, 28.7 days and US$186,400. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, six people are ready after 28.6 days for US$180,600, and a milling shop asks about US$22,100 on top. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
 
 **It replaces no bought part.** Its price would come on top of the parts of a line. So it waits for the second line ([decision](../../docs/decisions.md)).
 
@@ -176,13 +176,13 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 
 ## Before anybody builds it
 
-- **Its value rests on assumed minutes, and already with them it is small.** Time a person who fills ten trays and builds ten axes by hand before anybody orders a part (F160).
+- **Its value rests on assumed minutes.** Time a person who fills ten trays and builds ten axes by hand before anybody orders a part (F160). That costs a day and ten printed nests, and it decides more than any further drawing.
 - **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. A [safety circuit](electrical/README.md) is drawn now: a stop button, an open hatch, and an open shutter while the door of the lift is not locked cut the power of every motor, the one under test too (F161). None of 201 single faults defeats it in the simulation. Nothing is wired, and a competent person has to sign it. The cell stands 2 m high. People reach it from a platform with a rail on three sides, which stands on wheels in the aisle before the hatch. Nobody works from a ladder, and no hand reaches what moves while hatch and shutter are shut ([data/hand_reach.csv](data/hand_reach.csv), 126 ways, lengths of ISO 13857).
 - **A full tray never goes through the hatch.** It weighs up to 15 kg. If it is stuck, the lift takes it down: hook and slides of the cell turn by hand, and the screw of the lift has a hexagon for a drill at its upper end ([how](../Lift/README.md)).
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
 - **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
-- **The lists of moves are only simulated (F163).** All 83 kinds of trays are played in both places of the table, beside a full tray in the other one: 604,476 positions, and no body meets another. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 axes it does 92 as far as the plan above gives them to the cell, 37 in part and 12 not at all.
-- Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
+- **The lists of moves are only simulated (F163).** All 77 kinds of trays of a line and six more are played in both places of the table, beside a full tray in the other one: 604,476 positions, and no body meets another. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 axes it does 92 as far as the plan above gives them to the cell, 37 in part and 12 not at all.
+- Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. The lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.
 - It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
 

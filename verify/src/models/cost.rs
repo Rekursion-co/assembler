@@ -256,10 +256,19 @@ struct Wiring {
 }
 
 fn wiring(d: &Design) -> Wiring {
-    let sum = |file: &str| d.rows(file).iter().map(|r| r.f("usd")).sum::<f64>();
     let parts = d.rows("Electrical/Cells/buying.csv");
     let drives = parts.iter().filter(|r| &r["part_number"] == "CL57E-4A").map(|r| r.f("quantity")).sum();
-    Wiring { usd: sum("Electrical/Cells/buying.csv") - sum("Electrical/Cells/replaces.csv"), drives }
+    Wiring { usd: wires(d, "Cells", ""), drives }
+}
+
+/// What cabinet, wires, computer and safety circuit of one cell cost more than the lump sums in its price, before freight and reserve.
+/// "all" is what the cells of a cabinet share, "" is everything in it.
+pub fn wires(d: &Design, cabinet: &str, cell: &str) -> f64 {
+    let sum = |file: &str| {
+        let rows = d.rows(&format!("Electrical/{cabinet}/{file}.csv"));
+        rows.iter().filter(|r| cell.is_empty() || &r["cell"] == cell).map(|r| r.f("usd")).sum::<f64>()
+    };
+    sum("buying") - sum("replaces")
 }
 
 /// A lump sum may only be taken away as often, and at the price, as the price of its cell has it.
@@ -421,7 +430,7 @@ fn choices(full: &Design, d: &Design) -> Vec<Step> {
         .collect();
     out.push(Step {
         state: "open",
-        what: "Axis cell with its share of the tray lift".into(),
+        what: "Axis cell with its tray lift, their cabinet and wires".into(),
         usd: cell + lift,
         needs: "decided for the second line. Trials P29 and P30".into(),
     });

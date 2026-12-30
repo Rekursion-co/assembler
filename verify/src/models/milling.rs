@@ -324,9 +324,16 @@ pub fn cost(d: &Design) -> (f64, f64) {
     ((parts + extra + cutters + drives) * super::first_line::CELL, parts + drives)
 }
 
+/// Its own wires over the lump sums in its price, with freight and reserve. What it shares with the other cells in their cabinet is not in it:
+/// they need that without it too.
+pub fn wires(d: &Design) -> f64 {
+    cost::wires(d, "Cells", "Mill") * super::first_line::CELL
+}
+
 /// What the cell costs and what it saves.
 fn price(d: &Design) -> Vec<Finding> {
     let (cell, bare) = cost(d);
+    let wired = cell + wires(d);
     let lines = d.rows("data/cost_lines.csv");
     let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
     let total = cost::bought(&first_line::first(d));
@@ -342,9 +349,9 @@ fn price(d: &Design) -> Vec<Finding> {
             .worst(format!("the cell alone US${cell:.0}, of it US${bare:.0} for parts and material"))
             .basis("data/cost_parts_only.csv and data/parts.csv, with freight and 20 % reserve")
             .note("The limit counts parts and leaves out workshop and work, where the cell saves. cost.plan_line adds all cells up (finding F111)"),
-        least("milling.saving", "Pay and used mill that the cell saves over its own price", round(gain / cell, 2), "x", 1.0)
+        least("milling.saving", "Pay and used mill that the cell saves over its own price", round(gain / wired, 2), "x", 1.0)
             .worst(format!(
-                "US${:.0} of pay and US${third:.0} for the third used mill, against US${cell:.0}",
+                "US${:.0} of pay and US${third:.0} for the third used mill, against US${wired:.0} with its wires",
                 before.f("pay_usd") - after.f("pay_usd")
             ))
             .basis("data/saving.csv: the plan of the line 60 times with faults, with three used mills and with two and the cell")

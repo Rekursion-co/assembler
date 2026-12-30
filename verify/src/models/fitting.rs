@@ -818,9 +818,15 @@ pub fn cost(d: &Design) -> [f64; 3] {
         };
     }
     let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
+    // cabinet, wires, computer and safety circuit stand in lists of their own. The cell pays for what it shares with the lift
+    let wires = |cell: &str| super::cost::wires(d, "AxisCabinet", cell);
     // freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line. The lift has them in its price
     let whole = super::first_line::CELL;
-    [(parts + sum("cell")) * whole, sum("lift"), sum("line") * whole]
+    [
+        (parts + sum("cell") + wires("Axis") + wires("all")) * whole,
+        sum("lift") + wires("Lift") * whole,
+        sum("line") * whole,
+    ]
 }
 
 fn work(c: &Cell, d: &Design) -> Vec<Finding> {
@@ -913,9 +919,9 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
         most("fitting.time", "Days with two shifts that the cell works for one line", round(cell_h / 16.0, 1), "days", 10.0)
             .worst(format!("{cell_h:.0} h, ready {:.0} % of the time", 100.0 * g("ready")))
             .basis("two trays wait in it at most, so it works little at night. Limit: a third of the time in which a line is built"),
-        most("fitting.parts_price", "Price of the axis cell with its share of the lift", round(price, 0), "US$", 4500.0)
+        most("fitting.parts_price", "Price of the axis cell with its lift, their cabinet and wires", round(price, 0), "US$", 4500.0)
             .worst(format!("US${cell:.0} for the cell, US${lift:.0} for the lift"))
-            .basis("data/parts.csv and inputs/more.csv, with freight and 20 % reserve")
+            .basis("data/parts.csv, inputs/more.csv and Electrical/AxisCabinet, with freight and 20 % reserve")
             .note("It replaces no bought part, so it comes on top of the parts of a line (finding F111)"),
         most("fitting.saving", "Lines until the pay that is saved covers the price", lines.value().map(|v| round(v, 2)), "lines", g("paid_lines"))
             .worst(lines.at)
