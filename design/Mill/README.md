@@ -131,9 +131,17 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 | `src/program.py` | Every move of pallets and cutters, and the largest milling moves |
 | `src/work.py` | Turns the outline programs of the line into programs for this cell, and times all of them |
 | `src/pallet.py`, `src/draw_pallet.py` | Pallet, bars and clamps from the sizes in `inputs/pallet.csv`, and their two pictures. Tables in [pallet/](pallet) |
-| `src/drillproof.py` | A second reader for the drilling programs: compares every hole with the program of the line, writes `data/drilled.csv`. `--test` plants 14 faults |
+| `src/drillproof.py` | A second reader for the drilling programs: compares every hole with the program of the line, writes `data/drilled.csv`. `--test` plants 15 faults |
+| `src/outlineproof.py` | A second reader for the milling programs: what stays of the blank, against the programs of the line. `--test` plants 15 faults |
+| `src/sides.py` | In which order the sides of a part are cut, and how much thicker its blank is |
+| `src/space.py` | How low each program brings cutter, holder and spindle, and where |
+| `src/faces.py` | Where the probe touches each blank |
 | `src/flanks.py` | How low each program comes beside its blank, so that no cutter meets a bar |
 | `src/plan.py` | Packs the blanks on pallets, but only those whose programs passed the second reader, and gives each clamp its place |
+| `src/shop.py` | Who makes the parts that the cell leaves, by name |
+| `../src/cellpallets.py` | Plays spindle, holder, cutters and probe over every finished pallet, and asks whether each blank leans on a bar. `--test` plants 12 faults |
+| `../src/cellsight.py` | Does the receiver see the probe at every touch? `--test` plants 3 faults |
+| `src/widest.py` | Does the spindle pass the probe in every other place of the disc? `--test` plants 3 faults |
 | `src/saving.py` | Plans the line 240 times with and without the cell |
 | `src/draw.py` | The picture above |
 | [data/](data) | Generated, do not change |
@@ -148,7 +156,7 @@ cargo run --release -- models millcell chatter milling
 cargo run --release -- mill stiff                      # after a change of the machine: writes the safe depths
 ```
 
-After `mill stiff`, or when the programs of the line change, run `work.py`, `verify mill proof`, `drillproof.py`, `flanks.py`, `plan.py`, `saving.py` and `shop.py` in this order. It takes about fifteen minutes and needs the programs of the line (`design/rebuild.sh`).
+After `mill stiff`, or when the programs of the line change, run in `design/`: `Mill/src/work.py`, `sides.py`, `work.py --sides`, `verify mill proof`, `drillproof.py`, `outlineproof.py`, `flanks.py`, `space.py`, `faces.py`, `plan.py`, `Control/disc.py`, `Control/build_cells.py`, `Control/pallets.py design`, `saving.py`, `shop.py`, `src/all_cells.py`, `src/firstline.py` and `evals/cellsafety.py --write`. `plan.py` plans all pallets anew, `plan.py --keep` only those that have changed. It takes about half an hour and needs the programs of the line (`design/rebuild.sh`).
 
 ## Sources
 
