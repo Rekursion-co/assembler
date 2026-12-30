@@ -706,7 +706,10 @@ def plant(P, X, B, build):
         ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
         ('a part that the cell leaves is forgotten', lambda Y: Y['Making/used_mill.csv'].pop(3)),
-        ('a part of the used mill without hours', lambda Y: put(Y, 'Making/used_mill.csv', dict(mill_h='0.00'), made_by='^first')),
+        (
+            'a part of the used mill without hours',
+            lambda Y: put(Y, 'Making/used_mill.csv', dict(mill_h='0.00'), made_by='^first'),
+        ),
         ('a part leaves the cell for another reason', lambda Y: put(Y, 'Making/used_mill.csv', dict(why='corner'), made_by='^second')),  # fmt: skip
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
