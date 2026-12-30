@@ -1,5 +1,7 @@
 # Hazards, sheets for signature
 
+**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](../FirstLine/Papers/README.md): use those for the first build.**
+
 For the competent person. Each line is one entry of [hazards.csv](hazards.csv). Sign a line only after you have seen the evidence and the named tests have passed. An empty line means: not accepted. Nothing on these sheets is signed yet, and nobody may work on the line before all of them are.
 
 143 hazards. Risk that is left by our own judgement: 118 low, 25 medium. Your judgement goes first.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Assembler pictures of the cameras
+After=network.target
+
+[Service]
+# For the vision computer. It only answers questions for a picture and moves nothing, so it may start again by itself
+WorkingDirectory=/opt/assembler/design/Control
+User=factory
+ExecStart=/opt/assembler/venv/bin/python3 -B camera.py cameras.csv 8090
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

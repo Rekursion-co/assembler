@@ -1,0 +1,17 @@
+pack,lines,expected_USD,questions,without_shop_page
+Air_and_vacuum,34,2094,6,5
+Belts_bearings_guides,281,11409,5,21
+Cables_and_wiring,281,14006,17,122
+Contract_work,20,5551,9,16
+Control_and_power,178,24458,1,35
+Cutters_and_wheels,40,1940,34,33
+First_fill,20,1215,0,0
+Laser_and_optics,4,3115,2,1
+Lenses_cameras_sensors,51,6779,4,5
+Metal_and_stock,32,21798,0,14
+Motors_and_drives,126,6871,2,99
+Other_bought_parts,417,10792,24,258
+Own_boards,9,2534,0,3
+Screws_and_small_parts,70,596,0,70
+Workshop_machines,22,74562,0,2
+Nothing_to_ask,76,944,0,76

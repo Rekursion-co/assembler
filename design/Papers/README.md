@@ -1,5 +1,7 @@
 # Papers
 
+**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](../FirstLine/Papers/README.md): use those for the first build.** Floor plan, fumes, hand steps, insulation test, inspection plan, trials and the test of the step drive serve both.
+
 Prepared for the people who must decide, sign, connect or measure. **Nothing here is signed, sent or measured yet.**
 
 | For | File |

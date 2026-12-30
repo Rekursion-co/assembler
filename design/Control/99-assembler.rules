@@ -1,0 +1,23 @@
+# Names for the eight serial lines of one converter USB to 8 x RS485: /dev/assembler/line1 to line8.
+# Copy to /etc/udev/rules.d/, then: sudo udevadm control --reload && sudo udevadm trigger
+# Line 1 is the pair of screws that the converter calls channel 1 (or A). Written from the texts of the drivers, never tried with a real converter.
+
+# driver of the maker WCH (ch9344)
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB0", SYMLINK+="assembler/line1"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB1", SYMLINK+="assembler/line2"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB2", SYMLINK+="assembler/line3"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB3", SYMLINK+="assembler/line4"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB4", SYMLINK+="assembler/line5"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB5", SYMLINK+="assembler/line6"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB6", SYMLINK+="assembler/line7"
+SUBSYSTEM=="tty", KERNEL=="ttyCH9344USB7", SYMLINK+="assembler/line8"
+
+# a driver of the kernel itself, which counts the ports of one device from 0
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="0", SYMLINK+="assembler/line1"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="1", SYMLINK+="assembler/line2"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="2", SYMLINK+="assembler/line3"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="3", SYMLINK+="assembler/line4"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="4", SYMLINK+="assembler/line5"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="5", SYMLINK+="assembler/line6"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="6", SYMLINK+="assembler/line7"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb-serial", DRIVERS=="ch348", ATTRS{port_number}=="7", SYMLINK+="assembler/line8"

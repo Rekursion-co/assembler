@@ -1,0 +1,35 @@
+part,used_by,keep,unit,item,why,basis
+"Toothed belts S3M, one of each length",line,one of each length,,CDTC-P1-S3M|belt S3M,One torn belt stops a machine for as long as the shop needs to send one,assumption
+"Open belt HTD5M, 25 mm","line, N01 and H-Polymer",3,m,^HTD5M-25,The belt carries a load,assumption
+Belts of the conveyors T5 and flat belts,line,one of each length,,belt T5 endless|flat belt PU,Rubbing wear at the edges,assumption
+Belts GT3 of the cells,cells,one of each length,,belt GT3,As above,assumption
+Suction cups,line,one set,,flat cup with male|bellows cup,A torn cup lets a part fall,assumption
+Suction nozzles,N08,1,set,suction nozzle Juki,The tip wears and clogs,assumption
+Vacuum pump motors with head,line,1,piece,motor M36P,A pump that fails stops every machine on its tank,assumption
+"Fuses, each size",line and cells,the spare ones on the order list,,blade fuse ATO,The order list has one spare for two,data
+Fan with filter mats,cabinets,5,mats of each size,GRM60-45,A blocked mat makes the cabinet too warm,assumption
+Thermocouple,"N09, H-Polymer",2,pieces,thermocouple K,A broken one stops the oven,assumption
+Saw blade 140 mm,H-Stock-saw,2,pieces,2608837747,Wears,assumption
+Crimp die and punch,N07,1,set,crimp die and punch,A worn die makes bad crimps that look good,assumption
+Battery unit,power cabinet,1,piece,DC UPS module,Batteries age. The locks of the doors hang on it,assumption
+Contactor,"power cabinet, cells cabinet",1,piece,AF09-30-01-11,The safety chain does not start with a bad one,assumption
+Safety controller with its memory card,line,1,piece,ReeR MOSAIC M1S,Without it nothing starts. Its program has to be loaded and tested again,assumption
+Bought drives of the step motors,line,1,piece,^CL57E,A long way to the maker,assumption
+Bought servo motors with drive,line,one of each size,,^A6-EC\d+,A long way to the maker,assumption
+"Own boards R1, D4, G1, T1",line and cells,1,of each,^(rail board R1|step drive D4|light gate G1|gap sensor T1),A board house needs weeks. Load and test the spare one before it goes on the shelf,assumption
+Grinding wheel CBN,cell Motors,1,piece,grinding wheels CBN,Wears,assumption
+Winding needles,cell Motors,1,set,needle set,A bent needle breaks wire,assumption
+Felt discs and strips,cells,1,set,felt disc|felt strip,They dry out,assumption
+Lens window and nozzle of the laser head,cell Motors,5,windows,laser cutting head,Spatter burns into the glass. Ask the maker of the head for its number,assumption
+Filters H13 of the filter boxes,cells Motors and Gauge,1,set each,^filter box,A full filter stops the work,assumption
+Disc springs of clamps and tools,cells,1,set,^disc springs,A broken spring takes force from a clamp,assumption
+Cutters,cell Mill,the quantities of the order list,,^cutter ,Counted with the hours of wear in Mill/inputs/process.csv,data
+Filter panel,cell Mill,1,piece,filter panel,Fine dust,assumption
+"Seals of the hatches, foam and felt",cells,5,m,foam strip 25x20,Torn at the edges,assumption
+Large and small grinding wheels,cell Lathe,the quantities of the order list,,large wheels|small wheels,A wheel is worn at 130 mm,data
+Diamond dresser,cell Lathe,1,piece,diamond dresser,Wears,assumption
+Coolant filter and concentrate,cell Lathe,1,of each,coolant filter|coolant concentrate,Bad coolant harms skin,assumption
+Cone cutter and brush,cell Gauge,2,of each,cone cutter|nylon brush,"One cone is planned for 600 m of edge, trial P25",data
+Spring contacts of the hatches,cell Gauge,6,pieces,^spring contact$,A bent tip stops the cell,assumption
+Key and body of a guard lock,cells,1,piece,guard lock body,If a key breaks the cell must not run,assumption
+Relay with forced contacts,N22,1,piece,relay with forced contacts,The lid does not work without it,assumption

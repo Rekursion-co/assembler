@@ -36,6 +36,13 @@ The numbers are in [rules.csv](rules.csv). Programs read them from there.
 7. **One test field.** 64 round pads in two rows at the same place on every board. N21 has one block of spring probes for all of them.
 8. **One plug family.** Sockets with 3.0 mm pitch that take the crimped terminal 43030 of N07.
 
+## Order them and load their programs
+
+- [board_house/](board_house/README.md): lists of places and parts in the usual form of a board house, made by [positions.py](positions.py).
+- [PROGRAMS.md](PROGRAMS.md): build the programs, join the adapter, load them by hand.
+
+Nobody has done either of them yet.
+
 ## Before one of them runs a machine
 
 1. Build one of each and go through the bring-up in its read-me, on a bench, with a supply that limits the current.

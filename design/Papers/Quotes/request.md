@@ -1,5 +1,7 @@
 # Text for the quote requests
 
+**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](../../FirstLine/Papers/README.md): use those for the first build.**
+
 **Not sent to anybody.** Our own expected prices stand only in [overview.csv](overview.csv): do not pass that file on.
 
 > Hello,

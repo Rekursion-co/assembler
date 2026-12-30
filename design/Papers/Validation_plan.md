@@ -1,5 +1,7 @@
 # Validation plan, draft
 
+**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](../FirstLine/Papers/README.md): use those for the first build.**
+
 Done after wiring, before the first automatic run. Each line is signed in [validation.csv](validation.csv).
 
 | no | function | how | passes_if |

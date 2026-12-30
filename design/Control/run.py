@@ -22,7 +22,7 @@ import runtime as R, bus as B, ethercat, modules, pace
 SITE = dict(
     ethercat_card='eth1',
     ethercat_back='eth0',
-    lines={str(i): f'/dev/serial/by-path/line{i}' for i in range(1, B.LINES + 1)},
+    lines={str(i): f'/dev/assembler/line{i}' for i in range(1, B.LINES + 1)},
     safety=dict(
         line=1,
         address=60,
@@ -428,6 +428,7 @@ def backup(to):
         for g in (
             'site.json',
             'cameras.csv',
+            'release.csv',
             'bench_*.json',
             'learned/**/*',
             'records/**/*',

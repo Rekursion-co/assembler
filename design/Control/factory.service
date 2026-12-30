@@ -3,14 +3,14 @@ Description=Assembler control program
 After=network.target
 
 [Service]
-# Set the folder and the user of this computer
+# Folder, user and Python environment come from steps 5 to 7 of START.md, section 2
 WorkingDirectory=/opt/assembler/design/Control
 User=factory
 AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN CAP_SYS_NICE
 LimitRTPRIO=80
 CPUSchedulingPolicy=rr
 CPUSchedulingPriority=40
-ExecStart=/usr/bin/python3 -B run.py
+ExecStart=/opt/assembler/venv/bin/python3 -B run.py
 KillSignal=SIGINT
 TimeoutStopSec=20
 # A crash is looked at by a person. The program does not start again by itself

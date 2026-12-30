@@ -21,6 +21,10 @@ apart,quick,python,src/undo.py,service,Can every screw be reached to take the ma
 bracketholes,quick,python,src/bracketholes.py,making,Do bracket holes exist in the machine parts?,
 bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every bracket joint in the assembly list?,
 papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying packs complete against the design?",Complete does not mean correct. The check buying says whether each line can be ordered
+firstpapers,quick,python,src/first_papers.py --check,safety,"Has every working place, cell, cabinet and the workshop of the first line hazards, a proof and a test sheet, does every ask line have a question, does no waiting machine appear, and does each sentence still stand in the file that it comes from?",Complete does not mean correct. No competent person has read it
+firstpapers_bad,standard,python,src/first_papers.py --test,safety,Does the check of these papers notice 25 planted mistakes?,Only the mistakes that we thought of
+boardhouse,quick,python,../electronics/positions.py --check,electrical,"Do the lists for the board house name every part of the boards of the first line once, with package, side, place and turn, in the middle of its copper?",What a board house calls 0 degrees for a part with a mark. Only the first board shows it
+boardhouse_bad,quick,python,../electronics/positions.py --test,electrical,Does this check notice 9 planted mistakes?,Only the mistakes that we thought of
 buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
 stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive
 screen,quick,python,Control/screen.py --test,control,Does the operator page work?,

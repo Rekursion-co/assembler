@@ -1,0 +1,41 @@
+where,what,every,how,limit,basis,stands_in
+Whole line,Wrist straps,before each shift,Strap tester,Green lamp,data,
+Whole line,"Doors, locks, stop buttons",3 months,"Lines V1, V3 and V4 of the validation plan, one door each time",As in the validation plan,assumption,
+Whole line,"Residual current devices, test button",3 months,Press the test button of each,It trips,assumption,
+Whole line,"Residual current devices, measured",12 months,Licensed electrician,Lines E5 and E6,assumption,
+Whole line,Brakes of the hanging axes,6 months,python bench.py for each machine with such an axis,Sinks at most 0.1 mm,assumption,Control/bench.py#SAG
+Whole line,"Ball screws, ball nuts and rails",6 months or 500 hours,"Wipe off the old grease, a thin film of new grease, move once over the whole stroke",No rough place by hand,assumption,
+Whole line,Toothed belts,3 months,"Look at teeth and edges, press with a finger","No crack, no missing tooth",assumption,
+Whole line,Screws of moved parts,"after the first 50 hours, then 12 months","Look at the marks of paint, torque of each loose one from Machines/<name>/screws.csv",No mark has moved,assumption,
+Whole line,Filter mats of the cabinets,1 month,"Take out, knock out, new mat after three times",Cabinet below 45 °C,assumption,
+Whole line,Suction cups and hoses,1 week,Look for cracks. The vacuum switch has to hold with the pump off for 60 s,No drop below the switch,assumption,
+Whole line,"Hoods, extractor and its filter",3 months,Air meter at each hood,Air of fumes.csv,assumption,
+Whole line,Battery unit,12 months,Switch the mains off while nothing is made,Locks and computer hold for the time of the plan. New battery after 4 years,assumption,
+Whole line,Smoke alarms,1 month,Test button of each,The line stops and the phone rings,assumption,
+Whole line,Copy of the settings and records,1 week,"python run.py --backup, on a stick that lies somewhere else",The file can be opened,assumption,Control/START.md#--backup
+N09,Limits of the oven,12 months,Line V9,Both limits open,assumption,
+H-Stock-saw,Saw blade,when the motor of the blade comes near its limit,"Change with gloves, own padlock in the door switch",Cut square within 0.1 mm,assumption,
+N07,Crimp die,each new reel of wire or terminals,Work step CR1: height and pull of five crimps,0.91 to 0.99 mm and 30 N,data,Papers/hand_steps_form.csv#0.91
+Lamps,Lamps of the cameras and signal lamps,1 month,"Look at each. Light diodes, no lamp has to be changed by plan",All light up,assumption,
+Motors,Springs of press and pin,30 days,The cell does it by itself with its force block,The program compares,data,"Control/cells/care.csv#springs of press and pin,30"
+Motors,Glue needle,1 day,Look at the last motor,Glue all round both caps,data,"Control/cells/care.csv#Motors,glue,1"
+Motors,Force gauge under press and pin,365 days,python cellbench.py Motors give,The program compares,data,"Control/cells/care.csv#force gauge,365"
+Motors,Switches of the laser box,1 month,Test MO-3 with the source locked off,Contactors drop each time,assumption,
+Motors,Filter box and scrap drawer,1 week,"Source locked off. Empty the drawer, look at the spark trap",No dust on the clean side,assumption,
+Motors,Water in the air tank,1 week,Open the drain valve until no water comes,Tank dry,data,Motors/data/parts.csv#a person lets the water out once a week
+Motors,Tank and safety valve,"12 months, or what the law says","Lift the ring of the valve, look for rust. Inspection by a firm if your law asks for it",Valve blows and closes,assumption,
+Mill,Oil mist,7 days,Look at the glass,Enough for a week,data,"Control/cells/care.csv#Mill,oil mist,7"
+Mill,Battery of the probe,14 days,Charge it,Its light says full,data,"Control/cells/care.csv#battery of the probe,14"
+Mill,Cutters,"20 hours in aluminium, 3 hours in steel",The program counts and asks for a new one,No burr on the test edge,data,Mill/inputs/process.csv#wear_h
+Mill,Bins and suction filter,"at each change of the metal, at least 1 week","Outside, no flame, vacuum cleaner for this metal only",No dust of the other metal,assumption,
+Mill,Force of the clamps,6 months,Trial P16 with one clamp,"At least 4,000 N",assumption,
+Lathe,Float of the coolant,30 days,Push it down for two seconds,The program sees it by itself,data,"Control/cells/care.csv#float of the coolant,30"
+Lathe,Grinding wheel,when it measures 130 mm,"Ring test before the new one goes on, then one minute at full speed with the hatch shut","No crack, limit of speed as in LA-5",data,Lathe/inputs/process.csv#wheel_worn_mm
+Lathe,Coolant,1 month,"Strength with a refractometer, smell, skin of oil",As the maker of the coolant says. New after six months,assumption,
+Lathe,Trays of chips,1 day while aluminium is cut wet,"Empty outside, lid open",No wet chips over night,assumption,
+Gauge,Hatches,1 month,Open each of the four hatches alone while the cell runs without a part,It stops each time,data,Gauge/electrical/README.md#once a month
+Gauge,Rings and bar that serve as a measure,"rings each day, ground bar each month",The program asks,Limits in Gauge/inputs,data,"Control/START.md#Every day, at the gauge cell"
+Gauge,Filter cassettes,1 month,"Change as a whole, one for each metal",Suction switch stays on,assumption,
+N22,Lid,1 month,Trial S8 five times,No current at once each time,assumption,
+N22,Reference weights and scale,12 months,Trials S1 and S2,As in the trials,assumption,
+Workshop,"Used mills, saw, lathe",1 week,"Guard, stop, oil. Books of the makers",All work,assumption,
