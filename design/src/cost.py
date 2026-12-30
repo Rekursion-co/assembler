@@ -5,7 +5,7 @@ The range of each line follows from its basis. Low and high are the plain sums o
 """
 
 import csv, json, math, pathlib, re, collections as C, glob, sys
-import buying
+import buying, joinparts
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
@@ -201,7 +201,7 @@ def main():
         if k != 'bush'
     ]
     add('Bought parts of the machines', 'slides', 'bush', 'bronze bushes of the small mechanisms', G['bush'])
-    [add('Bought parts of the machines', 'slides', k, 'small mechanisms', v) for k, v in slidein.small().items()]
+    [add('Bought parts of the machines', 'slides', k, 'small mechanisms', v) for k, v in (slidein.small() + joinparts.total()[1]).items()]
     for k, w, n in (
         ('label roll motor', 'N19: small geared motor with roller that pulls the label liner', 1),
         ('extra input and output module', 'safety state for run.py', 1),

@@ -9,7 +9,7 @@ kit = the rows of inputs/kits_to_buy.csv with this name
 seen: page or sheet = read there      search = seen in a search result only, the shop refuses programs
 """
 
-import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, functools, watches
+import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, functools, joinparts, watches
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
@@ -134,6 +134,7 @@ def screws():
     for r in rd('Stages/fixings.csv'):
         N[f"ISO 4762 M{r['M']}x{r['length']}"] += 1
     N['ISO 4762 M2x6'] += 2 * len(watches.eyes())  # each eye on its holder
+    N.update(joinparts.total()[0])  # rails on their bars, ball nuts on their blocks
     return N
 
 

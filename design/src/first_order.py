@@ -15,6 +15,7 @@ import re
 import buying
 import first_own
 import first_wire
+import joinparts
 import lightframe
 import slidein
 import supply
@@ -170,6 +171,8 @@ def uses():
             take('material', f"{buying.STYLE[r['style']]} M{r['M']}x{r['L']}", p.split('/')[1], 1)
     for r in table('Stages/fixings.csv'):
         take('material', f"ISO 4762 M{r['M']}x{r['length']}", r['machine'], 1)
+    for m, name, n in joinparts.screws():
+        take('material', name, m, n)
     feeds = table('Electrical/feeds.csv')
     for r in table('Electrical/rails.csv'):
         w, n, way = owner(r['rail']), len(r['serves'].split()), f(r['supply_m'])
@@ -256,7 +259,7 @@ def small_parts():
     out = [(r['machine'], r['part'], int(r['quantity'])) for r in table('Slides/small_by_machine.csv')]
     for p in ('units', 'feeds'):
         out += [(r['machine'], k, n) for r in json.loads((H / f'Units/{p}.json').read_text()) for k, n in r['small'].items()]  # fmt: skip
-    return out
+    return out + joinparts.pins()
 
 
 def line_of_screw(r):

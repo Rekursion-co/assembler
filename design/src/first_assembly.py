@@ -17,6 +17,8 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
+import joinparts
+
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'FirstLine/Assembly'
 COLS = 'step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note'.split(',')  # fmt: skip
@@ -873,10 +875,17 @@ def bench(name, T, row):
         elif 'bearing' in t.role and i:
             do = 'press in'
         row(**dict(k, do=do, glue=g, belt=b))
-    for t in plain:  # the rail on its bar, the flange of the ball nut on its block: no list has these screws
+    for t in plain:  # the rail on its bar, the flange of the ball nut on its block: joinparts.py puts their screws on the order
         n, M = re.search(r'(\d+) threads (M\d(?:\.\d)?)', t.note).groups()
         v = small_torque(size(M))
-        what = 'rail onto its bar' if t.role == 'rail bar' else 'flange of the ball nut onto its block'
+        if t.role == 'rail bar':
+            n, name, M, v = joinparts.rail(t.note)
+            what = 'rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar'
+            if name in joinparts.PACKED:
+                what += '. The screws come in the bag of the rail: their heads are flat'
+        else:
+            short, long = joinparts.NUT[M.removeprefix('M')]
+            what = f'flange of the ball nut onto its block. Take {long}. Where it touches the bottom of the thread, take {short}: both are on the order'
         row(
             group=name,
             do='screw together',
@@ -884,11 +893,11 @@ def bench(name, T, row):
             onto=name,
             screws=f'{n} x {M}',
             screw_pieces=int(n),
-            screw_rows='no list has them',
+            screw_rows='rails and nuts',
             torque_Nm=v,
             tool=tool(size(M), v),
             thread_lock=LOW if size(M) < 3 else '',
-            note=f'{what}. The length depends on the rail or nut that is delivered. These screws are not on the order',
+            note=what,
         )
 
 
@@ -1383,7 +1392,7 @@ def make(m, X=None):
                     if r['list'] or 'screw' in r['note']
                     else 'after the glue has cured overnight'
                 )
-                + ('' if 'x' in d else '. No list has the length: take it from the two drawings'),
+                + ('' if 'x' in d else f". The order has the {joinparts.PIN[re.match('[0-9]+', d)[0]]}: grind it flush where it stands out"),
                 minutes=3 * n,
             )
             rows.insert(i + 1, rows.pop())
@@ -1654,7 +1663,7 @@ def errors(m, rows, play=None):
                     say(f"{at}: {t:g} Nm with a {r['tool']}")
             if not r['screws'].startswith(f'{k} x '):
                 say(f"{at}: {r['screws']} counted as {k}")
-            if r['screw_rows'] not in ('small parts', 'no list has them') and not r['side']:
+            if r['screw_rows'] not in ('small parts', 'rails and nuts') and not r['side']:
                 say(f'{at}: nobody knows from which side the screws go in')
     if m == 'frame':
         S = C.Counter(f"M{r['M']}x{r['L']}" for r in table('Frame/screws.csv', 'M', 'L'))
@@ -1978,9 +1987,8 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 
 ## What is missing
 
-- Dowels: `joints.csv` and the notes of `brackets.csv` ask for them, and each has a step here. Where the row has no length, no list has one. Look into `FirstLine/order.csv` whether they are ordered.
-- `no list has them` in `screw_rows`: the screws that hold a rail on its bar, and those of the flange of a ball nut. The bar and the block have the threads, but no list and no order has the screws. Their length depends on the rail and the nut that are delivered.
-- The torque screwdriver from 0.05 to 0.6 Nm and the thread lock are only in these lists. Look into `FirstLine/order.csv` whether they are ordered.
+- The thickness of the flange of the ball nuts: no maker's drawing at hand says it. The order has two lengths of screw for each (`rails and nuts` in `screw_rows`).
+- The length of the pins of glued brackets is chosen by rule, 16 mm for 3 mm pins (`src/joinparts.py`). Where a part is thinner, the pin is ground flush.
 
 ## Pictures
 
