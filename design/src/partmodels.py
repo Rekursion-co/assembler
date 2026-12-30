@@ -243,7 +243,25 @@ def read(to, names, i, n):
     (pathlib.Path(names).parent / f'read{i}.json').write_text(json.dumps(out), encoding='utf-8')
 
 
-def faults(rows, want, there):
+def stock():
+    """part -> its line in the cut list of the first line."""
+    return {re.sub(r'^(\S+) (\d+)$', r'\1_\2', n.strip()): r for r in rd('FirstLine/Making/cut_list.csv') for n in r['for'].split('; ')}
+
+
+def comes_out(size, r):
+    """The finished part, mm, fits into the piece that the saw gives. Folded sheet, angles and bought pins have other sizes when they are finished."""
+    t, w, long = (float(r[k] or 0) for k in ('thickness_or_diameter_mm', 'width_mm', 'length_mm'))
+    if r['form'] in ('ready', 'angle') or re.search('fold|bend', r['cut']):
+        return True
+    if r['form'] == 'rack':
+        return max(size) <= long + 0.6
+    if r['form'] in ('round', 'tube or bush') or not t:
+        d = max(t, w) + 0.12  # a bush is a little larger than its tube says until it is pressed in
+        return any(size[i] <= long + 0.12 and max(size[:i] + size[i + 1 :]) <= d for i in range(3))
+    return all(a <= b + 0.12 for a, b in zip(sorted(size), sorted((t, w, long))))
+
+
+def faults(rows, want, there, cut=None):
     """rows: the index. want: part -> (pieces, material) of the lists. there: the files in the folder."""
     bad = []
     seen = C.Counter(r['part'] for r in rows)
@@ -254,12 +272,16 @@ def faults(rows, want, there):
     bad += [f'{m}: the file is missing' for m in files if m not in there]
     bad += [f'{m}: the index does not know this file' for m in there if m not in files]
     _, kg = listed()
+    cut = stock() if cut is None else cut
     for r in rows:
         p = r['part']
         if p not in want:
             continue
         if (r['pieces'], r['material']) != want[p][:2]:
             bad.append(f'{p}: pieces or material differ from the list')
+        if p in cut and 'rubber' not in r['material'] and not comes_out([float(v) for v in r['size_mm'].split('x')], cut[p]):
+            q = cut[p]
+            bad.append(f"{p}: {r['size_mm']} does not come out of {q['form']} {q['thickness_or_diameter_mm']} x {q['width_mm']} x {q['length_mm']}")
         if r['solids'] != '1':
             bad.append(f"{p}: {r['solids']} bodies in place of one")
         if r['valid'] != 'yes':
@@ -306,8 +328,9 @@ def main():
             pieces=([dict(r, solids='2') if i == k else r for i, r in enumerate(rows)], there),
             file=(rows, there - {rows[k]['model']}),
             stranger=(rows, there | {'old/part.step'}),
+            short=(rows, there, stock() | {'Frame_001': dict(stock()['Frame_001'], length_mm='20')}),
         )
-        blind = [n for n, (R, F) in plant.items() if not C.Counter(faults(R, want, F)) - base]
+        blind = [n for n, (R, F, *Q) in plant.items() if not C.Counter(faults(R, want, F, *Q)) - base]
         print(f'{len(plant) - len(blind)} of {len(plant)} planted faults noticed' + (', not: ' + ', '.join(blind) if blind else ''))
         return bool(blind)
     print(f'{len(rows)} kinds of parts, {sum(int(r["pieces"]) for r in rows)} pieces, {len(there)} models, {len(bad)} faults')

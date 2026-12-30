@@ -393,6 +393,12 @@ def make(args, r=None, d=None):
         buy = big.mat in ('bought', 'pcb')
         lo = [min(p.lo[i] for p in ps) for i in range(3)]
         hi = [max(p.hi[i] for p in ps) for i in range(3)]
+        ends = 0  # kg of turned ends that stand out of the body: the stock has to be that much longer
+        for h in (h for p in ps for h in p.spigots):
+            k_, e = h['k'], h['p'][h['k']] + h['s'] * h['depth']
+            out_ = max(lo[k_] - e, e - hi[k_], 0)
+            ends += math.pi / 4 * h['d'] ** 2 * out_ * RHO.get(big.mat, 0) * 1e-6
+            lo[k_], hi[k_] = min(lo[k_], e), max(hi[k_], e)
         loose = big.id in r['loose']
         k = (
             'loose tool or test piece'
@@ -418,7 +424,7 @@ def make(args, r=None, d=None):
             make='BUY' if buy else 'MAKE',
             grade=('' if big.family == 'slide plate' else big.family) or grade(big),
             size='x'.join(f'{h - l:.4g}' for l, h in zip(lo, hi)),
-            kg=round(sum(p.kg for p in ps), 4),
+            kg=round(sum(p.kg for p in ps) + ends, 4),
             finish='none',
             role=k,
             load=round(max(load[p.id] for p in ps), 1),
