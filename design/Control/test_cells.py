@@ -713,6 +713,44 @@ def full(kind):
     return [f'{kind} in its real size: {why}'] if why else []
 
 
+def homing(cell, n, seed=3):
+    """A stop, an open hatch or a power cut while the axes go over their home switches, one after the other. Afterwards each axis stands where the program believes it to be, and the machine goes on."""
+    spec = FILM[cell][0][1]
+    spec = spec() if callable(spec) else spec
+
+    def fresh(t=None):
+        rig = Rig(cell)
+        rig.S.going = True
+        rig.add('x', spec)
+        if t:
+            rig.run(900.0, until=lambda: rig.B.now >= t)
+        return rig
+
+    rig = fresh()
+    busy = lambda: any(m.refs for m in rig.cell.m.values())  # noqa: E731
+    rig.run(300.0, until=busy)
+    a = rig.B.now
+    rig.run(300.0, until=lambda: not busy())
+    b, rng, bad = rig.B.now, random.Random(seed), []
+    for i in range(n):
+        t, how = rng.uniform(a, b), ('hatch', 'stop', 'mains')[i % 3]
+        rig = fresh(t)
+        if how == 'hatch':
+            rig.w.shut = False
+        elif how == 'mains':
+            rig.w.mains = False
+        else:
+            for m in rig.cell.m.values():
+                m.stop = True
+        for _ in range(int(2.0 / DT)):
+            rig.tick()
+        went = rig.go_on()
+        far = [f'{x} {rig.off(m, x):.2f}' for m in rig.cell.m.values() for x in m.cfg['axes'] if abs(rig.off(m, x)) > 0.05]  # fmt: skip
+        if not went or far:
+            bad.append(f'{cell}, {how} at {t:.2f} s, while an axis looks for its home switch: ' + ('does not go on: ' + '; '.join(m.name + ' ' + ' '.join(m.words()) for m in rig.cell.m.values()) if not went else 'beside its record: ' + ', '.join(far)))  # fmt: skip
+    return n, bad
+
+
 def drops(film, n, seed):
     """The job is dropped on the way: a person takes the pieces out, and the unit finds the way home over played places."""
     rng, bad, home = random.Random(seed), [], 0
@@ -2676,6 +2714,8 @@ def work(job):
         out['n'], out['bad'] = finding(cell)
     elif what == 'clips':
         out['n'], out['bad'], out['text'] = clips(cell)
+    elif what == 'homing':
+        out['n'], out['bad'] = homing(cell, 60 if long else 18)
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -2722,7 +2762,7 @@ def main():
     J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
     J += [(c, k, long, bool(show)) for k in ('finding', 'clips') for c in ('Mill', 'LongMill') if c in names]
     J += [('LongMill', k, long, bool(show)) for k in ('metals', 'rods')] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
-    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -2766,6 +2806,8 @@ def main():
                 )
             elif r['what'].startswith('lying'):
                 print(f"Gauge, parts beside their place, {r['what'][6:]}: {r['n']} looks at the chamfers, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'homing':
+                print(f"{r['cell']}: {r['n']} stops while the axes look for their home switches, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:

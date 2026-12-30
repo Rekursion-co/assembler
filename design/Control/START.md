@@ -224,7 +224,7 @@ If the power goes away while the hook holds a tray, the table does not look for 
 
 **The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 31 kinds. The pallets are sorted into ten fillings of the disc. In one line somebody comes 70 times to the disc: 24 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
 
-**Pieces with several sides.** One line needs 424 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet.
+**Pieces with several sides.** One line needs 424 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet. [clamps.csv](../Mill/data/clamps.csv) has one line for each bar: where its stop face stands, its screws, and which clamps press on which place. Eleven bars have no clamps, and their line says so in the column `note`. Screw them on all the same: the row behind such a bar leans on it. The blanks that stood in front of it go to a used mill now.
 
 - Write the number of the column `piece` on a blank the first time that you hold it, on a face that is not cut next. Two pieces of the same part have two numbers, because one may be further than the other.
 - `up` is the side that looks to the spindle, `blank` its size as you see it from above and its height. `next` is the pallet on which this piece comes back, at least two jobs later. Empty: it is finished here.
