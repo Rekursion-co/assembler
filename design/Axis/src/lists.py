@@ -15,6 +15,7 @@ design/Control/build_cells.py takes only trays that were signed.
 import collections
 import csv
 import hashlib
+import itertools
 import json
 import math
 import pathlib
@@ -33,22 +34,34 @@ import program as pr
 from cell import CY, PALLET, PLACE, TIP, XL, YN, YS
 
 sys.path.append(str(HOME.parent / 'Control'))
-from holes import DOTS, HIGH, LEVEL, RIM, VIEW  # what finds the holes later says how much a picture shows
+from holes import DOTS, FAR, HIGH, LEVEL, RIM, VIEW  # what finds the holes later says how much a picture shows
 
 CAMERA, LENS = 1095.0, 56.0  # x of its lens in the factory, and how far it stands behind the upright driver
 seen = lambda h: 1.0 - (h - LEVEL) / HIGH  # the picture shows less of what lies higher
 NEAR = 190.0  # least y of the lens: there its carriage ends
 SECOND = 2 * PLACE  # mm from the first place of the table to the second one
 SIDE = 146.0  # mm on each side of the middle of a tray that its load may take
-RACK = -68.0  # mm from the middle of the tray: nearer to its edge the gripper would stand over the tray beside
-END = 742.0  # the bar for the hook begins behind it
+RACK, END = pr.RACK, pr.END
 # rail: half of its width is wide / 2. holes every step mm. half: of its block, roof: over the bar, four: holes of the block
 RAILS = {
     'MGN9': dict(wide=9.0, high=6.5, step=20.0),
     'MGN12': dict(wide=12.0, high=8.0, step=25.0),
     'MGN15': dict(wide=15.0, high=10.0, step=40.0),
 }
-COLUMNS = ['name', 'template', 'values', 'moves', 'pictures', 'holes', 'nests', 'for', 'places', 'sign', 'cell']
+COLUMNS = [
+    'name',
+    'template',
+    'values',
+    'moves',
+    'pictures',
+    'holes',
+    'nests',
+    'for',
+    'places',
+    'sign',
+    'cell',
+    'set',
+]  # set: trays with the same name here stand on the same nests
 
 
 def rows(path):
@@ -108,7 +121,7 @@ def beside(p, way):
 def second(p):
     """The same tray in the second place: the table goes 310 mm further. Only the rack of the bits stands on the table itself."""
     q = Listed(p.name)
-    q.holes, q.at_hole, q.turns = p.holes, p.at_hole, p.turns
+    q.holes, q.at_hole, q.turns, q.ways, q.nut = p.holes, p.at_hole, p.turns, p.ways, p.nut
     for r in p.rows:
         to = dict(t.split('=') for t in r['to'].split(';') if t)
         if 'X' in to and r['what'] not in ('home', *pr.AT_RACK):
@@ -160,8 +173,11 @@ def fetch(place):
 
 
 # --- which trays a line needs ---
+LANE = pr.EDGE - 8  # mm: a longer rail does not fit beside others
+
+
 def rail(r):
-    """A rail of an axis on its bar, or why the cell cannot do it."""
+    """A rail of an axis on its bar, or why the cell cannot do it. Rails MGN9 go together on trays with three lanes, see lanes()."""
     size = r['rail'].split()[0] if r['rail'] else ''
     k = re.match(r'MGN(\d+)([CH]?)', size)
     long = round(float(r['rail_mm']))
@@ -170,6 +186,8 @@ def rail(r):
     q = dict(RAILS[f'MGN{k[1]}'])
     if k[1] == '15':
         return 'rail MGN15: its carriage is 32 mm wide and no nest was made for it yet'
+    if k[1] == '9' and long <= LANE:
+        return 'lane', long
     n = int((long - 10) // q['step']) + 1
     q |= dict(long=float(long), first=round((long - (n - 1) * q['step']) / 2, 2))
     y0 = min(200.0, END - long)
@@ -188,27 +206,53 @@ def boxes(r):
 
 
 AT = float(next(r['value'] for r in rows(HOME / 'inputs/process.csv') if r['name'] == 'home_at_mm'))
-MEETS = AT + 4  # least stroke: the carriage goes on a little after it has met the probe
+
+
+def meets(stroke):
+    """So far from its home mark an axis meets the ball. One with a short way meets it earlier, and goes on a little after it."""
+    return min(AT, stroke - 4)
+
+
+def screws():
+    """The drawn end of each ball screw: (axis and item) -> whole length, how far it comes out of its block, thread of the lock nut."""
+    out = {}
+    for r in rows(HOME.parent / 'Stages/ball_screws.csv'):
+        for n in r['used_for'].split('; '):
+            out[n] = dict(long=float(r['A_whole']), out=float(r['B_end']) + float(r['C_fine_thread']), thread=r['thread'])  # fmt: skip
+    return out
+
+
+SCREWS, SIZES = screws(), {'M6x0.75': 8, 'M8x1': 10}  # thread of the nut -> size of the screw, as in ENDS of program.py
 
 
 def drive(r):
-    """Ball screw with its motor beside it."""
-    B = boxes(r)
+    """Ball screw with its motor beside it, or in line with it."""
+    B, folded, stroke = boxes(r), 'folded' in r['arrangement'], float(r['stroke'])
     if r['motor'] != 'CS-42':
         return f'motor {r["motor"]}: its plate is wider than the jaws open' if r['motor'] else 'no motor of its own'
-    if 'folded' not in r['arrangement']:
-        return 'its motor stands in line with the screw: people put motor, coupling and bearings together'
-    if 'cover' not in B or 'screw' not in B:
-        return 'its drawing names no cover and no screw'
-    b, long = B['screw'][0] / 2, B['screw'][2] + 22
+    if 'screw' not in B or ('cover' if folded else 'motor') not in B:
+        return 'its drawing names no screw, or no cover and no motor'
+    b, long = B['screw'][0] / 2, B['screw'][2]  # long: from the face of its block to its end
+    f = 326 if folded else 332
+    if f + long > END:
+        return (
+            f'a screw of {long:.0f} mm is too long for the tray: {END - f:.0f} from the face of its block are the most'
+        )
+    if stroke < 8:
+        return f'a stroke of {stroke:g} mm is too short: the probe meets the nut holder 4 mm behind its home mark at the least'
+    if long < 20 + pr.ROOM + pr.runs(stroke, meets(stroke)) + pr.NUT / 2:
+        return f'a screw of {long:.0f} mm is too short for its stroke: the nut holder does not find room'
+    s = r.get('its screw') or SCREWS.get(f'{r["axis"]} {r["item"]}')
+    if not s:
+        return 'its screw has no drawing in design/Stages/ball_screws.csv'
+    assert abs(s['long'] - long - s['out']) < 0.6 and s['out'] == (pr.STICKS if folded else pr.STICKS_IN_LINE), f'{r["axis"]} {r["item"]}: its screw is drawn with other ends than its tray'  # fmt: skip
+    way = dict(stroke=stroke, at=meets(stroke), size=SIZES[s['thread']])
+    if not folded:
+        return f'drive in line {s["long"]:.0f} mm, block {2 * b:g}, motor {B["motor"][2]:.0f}, stroke {stroke:g}', 'inline_drive', dict(long=s['long'], b=b, motor=B['motor'][2]) | way  # fmt: skip
     apart = B['cover'][2] - b - 20
-    if 304 + long > END:
-        return f'a screw of {long:.0f} mm is too long for the tray: {END - 304:.0f} is the most'
-    if long < 108 + 2:
-        return f'a screw of {long:.0f} mm is too short: its nut holder and both ends do not find room'
-    if (apart + 20 + b) / 2 + 3 > cell.OPEN:
+    if (apart + 20 + b) / 2 + 1 > cell.OPEN:
         return 'its motor plate is wider than the jaws open'
-    return f'screw drive {long:.0f} mm, block {2 * b:g}, motor {apart:g} aside', 'screw_drive', dict(long=long, b=b, apart=round(apart, 2))  # fmt: skip
+    return f'screw drive {s["long"]:.0f} mm, block {2 * b:g}, motor {apart:g} aside', 'screw_drive', dict(long=s['long'], b=b, apart=round(apart, 2)) | way  # fmt: skip
 
 
 def unit(r):
@@ -216,11 +260,13 @@ def unit(r):
     long, folded = float(r['rail_mm']), 'folded' in r['arrangement']
     if r['motor'] != 'CS-42':
         return f'motor {r["motor"]}: no nest was made for it yet'
-    if float(r['stroke']) < MEETS:
-        return f'a stroke of {float(r["stroke"]):g} mm is too short: the probe meets a carriage {AT:g} mm behind its home mark'
     if long > (402 if folded else 470):
         return f'a unit with a rail of {long:.0f} mm is too long for the tray: {402 if folded else 470} is the most'
-    return (f'linear unit {long:.0f} mm', 'bought_unit', dict(long=long)) if folded else (f'linear unit {long:.0f} mm, motor in line', 'inline_unit', dict(long=long))  # fmt: skip
+    stroke = float(r['stroke'])
+    if stroke < 8:
+        return f'a stroke of {stroke:g} mm is too short: the probe meets the carriage 4 mm behind its home mark at the least'
+    name = f'linear unit {long:.0f} mm' + ('' if folded else ', motor in line') + (f', stroke {stroke:g}' if meets(stroke) < AT else '')  # fmt: skip
+    return name, 'bought_unit' if folded else 'inline_unit', dict(long=long, stroke=stroke, at=meets(stroke))
 
 
 def rack(r):
@@ -235,10 +281,34 @@ def rack(r):
     return f'rack {long:g} mm', 'rack_unit', dict(xr=RACK, long=long, step=round(step, 2), first=round((long - (n - 1) * step) / 2, 2))  # fmt: skip
 
 
+def lanes(rails):
+    """Rails for trays with three lanes: [(axis, item, mm)] -> [[three of them]]. A machine keeps its rails together, and what is left over goes with the rails of the machines next to it."""
+    by = collections.defaultdict(list)
+    for q in rails:
+        by[q[0].split('/')[0]].append(q)
+    full, rest = [], []
+    for m, Q in by.items():
+        n = len(Q) - len(Q) % 3
+        full += [Q[i : i + 3] for i in range(0, n, 3)]
+        if Q[n:]:
+            rest.append(Q[n:])
+    while rest:  # two of one machine and one of the next, then what stays
+        a = rest.pop(0)
+        while len(a) < 3 and rest:
+            k = next((i for i, q in enumerate(rest) if len(q) == 3 - len(a)), None)
+            k = next((i for i, q in enumerate(rest) if len(q) < 3 - len(a)), None) if k is None else k
+            if k is None:  # only pairs are left: one of them is parted
+                a, rest[0] = a + rest[0][: 3 - len(a)], rest[0][3 - len(a) :]
+                break
+            a = a + rest.pop(k)
+        full.append(a)
+    return full
+
+
 def wanted(line=None):
-    """(trays: name -> (template, values, axes), what the cell does for each axis)."""
+    """(trays: name -> (template, values, axes), what the cell does for each axis, every tray of a line: name and [(axis, item, mm)] for each lane)."""
     R = {(r['axis'], r['item']): r for r in rows(HOME.parent / 'data/stages.csv')}
-    trays, out = {}, []
+    trays, out, on, rails, single = {}, [], collections.defaultdict(list), [], []
     if line is None:
         line = [(k, R.get(k)) for k in ((r['axis'], r['item']) for r in rows(HOME / 'data/line_axes.csv'))]  # fmt: skip
     for key, r in line:
@@ -258,20 +328,56 @@ def wanted(line=None):
             if 'belt' in r['unit']:
                 A.append('its belt loop: people lay it round its rolls')
         good = [a for a in A if not isinstance(a, str)]
-        for name, template, values in good:
-            q = trays.setdefault(name, (template, values, []))
-            assert q[1] == values, f'{name}: two axes ask for the same tray with other sizes'
-            q[2].append(key[0])
-        out.append(dict(axis=key[0], item=key[1], trays='; '.join(a[0] for a in good), lead=r['lead'], stroke=r['stroke'], people='; '.join(a for a in A if isinstance(a, str))))  # fmt: skip
-    return trays, out
+        for a in good:
+            if a[0] == 'lane':
+                rails.append((*key, a[1]))
+            else:
+                single.append(((*key, float(a[2].get('long', r['rail_mm']))), a))
+        left = [a for a in A if isinstance(a, str)] + ['the four screws of its motor, they are reached from the other side of the block only'] * any(a[1] == 'inline_drive' for a in good)  # fmt: skip
+        out.append(dict(axis=key[0], item=key[1], lead=r['lead'], stroke=r['stroke'], people='; '.join(left)))
+    for Q in lanes(rails):
+        same = [(a, b) for a, b in itertools.combinations([q[2] for q in Q], 2) if a != b and alike(a, b)]
+        assert not same, f'rails of {same[0]} mm on one tray: the camera cannot say which is which'
+        L = [float(q[2]) for q in Q] + [0.0] * (3 - len(Q))
+        single.append((Q, (f'rails MGN9 {" + ".join(f"{v:g}" for v in L if v)} mm', 'rail_lanes', dict(longs=L))))
+    loads, first = [], {(q['axis'], q['item']): n for n, q in enumerate(out)}
+    for who, (name, template, values) in single:
+        who = [who] if isinstance(who, tuple) else who
+        q = trays.setdefault(name, (template, values, []))
+        if 'unit' in name:  # one tray for all axes with this unit: the longest stroke counts
+            values['stroke'] = q[1]['stroke'] = max(values['stroke'], q[1]['stroke'])
+        assert q[1] == values, f'{name}: two axes ask for the same tray with other sizes'
+        q[2].extend(w[0] for w in who)
+        loads.append((name, who))
+    loads.sort(key=lambda q: (min(first[w[:2]] for w in q[1]), q[0]))
+    for name, who in loads:
+        for w in who:
+            on[w[:2]].append(name)
+    for q in out:
+        q['trays'] = '; '.join(on[q['axis'], q['item']])
+    return trays, out, loads
 
 
-SHOWN = {  # the six trays of program.py. The first one is played with every place
+def nests_of(name, template, values):
+    """The name of the nests under a tray. Trays that differ only in lengths stand on the same ones."""
+    v = values
+    if template == 'rail_lanes':
+        return 'rails MGN9, three lanes'
+    if template == 'inline_drive':
+        return f'drive in line, block {2 * v.get("b", 20.0):g}'
+    if template == 'screw_drive':
+        return f'screw drive, block {2 * v.get("b", 20.0):g}, motor {round(2 * v.get("apart", 45.0)) / 2:g} aside'  # a tenth more or less is less than the play of a nest
+    return name
+
+
+SHOWN = {  # the trays of program.py. The first one is played with every place
     'rail 472 mm': ('rail_unit', {}),
     'screw drive 368 mm': ('screw_drive', {}),
     'linear unit 300 mm': ('bought_unit', {}),
     'rack 459 mm': ('rack_unit', dict(xr=RACK)),
     'own unit 370 mm': ('own_unit', {}),
+    'rails MGN9 472 + 472 + 472 mm': ('rail_lanes', {}),
+    'drive in line 426 mm, block 40': ('inline_drive', {}),
 }
 
 
@@ -346,7 +452,11 @@ def orders(p):
         n += 1
         nut = W[k + 1]['what'] == 'follows the nut'
         clamp = turns == 1
-        nm, pitch = ('nut_Nm', 'M8_mm') if nut else ('clamp_Nm', 'M3_mm') if clamp else NM[W[k]['station'], turns]
+        nm, pitch = (
+            (('nut_Nm', 'M8_mm') if p.nut == 10 else ('small_nut_Nm', 'M6_mm'))
+            if nut
+            else ('clamp_Nm', 'M3_mm') if clamp else NM[W[k]['station'], turns]
+        )
         at = k + 1 if nut else k - 1  # the order that does the turning stands at the row that goes down or along
         assert nut or W[at]['what'] in ('follows the screw', 'bit into the clamp screw', 'bit through the window'), W[at]['what']  # fmt: skip
         out[at] |= dict(nr=n, turns=turns, nm=nm, pitch=pitch)
@@ -355,7 +465,7 @@ def orders(p):
 
 def sign(p):
     """Changes with every move, hole and nest."""
-    t = json.dumps([[r[k] for k in ('station', 'what', 'to', 'act', 'piece', 'by')] for r in p.rows] + [[r['piece'], r['bodies']] for r in p.sizes] + p.holes)  # fmt: skip
+    t = json.dumps([[r[k] for k in ('station', 'what', 'to', 'act', 'piece', 'by')] for r in p.rows] + [[r['piece'], r['bodies']] for r in p.sizes] + p.holes + p.ways)  # fmt: skip
     return hashlib.sha256(t.encode()).hexdigest()[:12]
 
 
@@ -380,7 +490,57 @@ def width(p):
                 bad.append(f'{p.name}: {r["piece"]} stands over the edge of its load')
             if max(v[2], v[5]) + e * (v[2] == v[5]) > TIP - 0.2:
                 bad.append(f'{p.name}: {r["piece"]} is higher than a tray may be')
-    return sorted(set(bad))
+    return sorted(set(bad)) + in_the_way(p)
+
+
+def solids(text):
+    """The boxes round the bodies of a piece: low and high corner."""
+    for t in text.split('|'):
+        k, *v = t.split()
+        v = [float(q) for q in v]
+        e = [v[6] * (v[i] == v[i + 3]) if k == 'rod' else 0.0 for i in range(3)]
+        yield [min(v[i], v[i + 3]) - e[i] for i in range(3)], [max(v[i], v[i + 3]) + e[i] for i in range(3)]
+
+
+def swept(p):
+    """The room that the run-in of the control program takes on the tray: (piece, low corner, high corner). It looks for the home mark far beyond the stroke, so only the own end of the axis may stop it there."""
+    at = {r['piece']: r['bodies'] for r in p.sizes}
+    for piece, stroke, mark, on, end in p.ways:
+        B = [*solids(at[piece])]
+        back = min(min(lo[1] for lo, _ in B) - end, mark + stroke + pr.SEEKS)
+        for lo, hi in B:
+            yield piece, [lo[0], lo[1] - back, lo[2]], [hi[0], hi[1] + on, hi[2]]
+
+
+def in_the_way(p):
+    """The axis runs over its whole stroke and further while it lies in the tray. Whatever stands there would be hit, and no move of the cell shows it."""
+    bad, at = set(), {r['piece']: [*solids(r['bodies'])] for r in p.sizes}
+    for piece, lo, hi in swept(p):
+        for n, B in at.items():
+            if n not in (piece, 'tray', 'tray beside', 'screw', 'unit') and any(min(min(b[i], hi[i]) - max(a[i], lo[i]) for i in range(3)) > 0.01 for a, b in B):  # fmt: skip
+                bad.add(f'{p.name}: the {piece} runs into the {n} when the axis runs in')
+        if 'unit' in at and hi[1] > max(b[1] for _, b in at['unit']) - 5 + 0.01:
+            bad.add(f'{p.name}: the {piece} runs against the far end of its unit')
+        if 'screw' in at and hi[1] - pr.NUT / 2 > max(b[1] for _, b in at['screw']):
+            bad.add(f'{p.name}: the {piece} leaves its screw')
+        y = min(a[1] for a, _ in at[piece]) - next(w[2] for w in p.ways if w[0] == piece)
+        if y - next(w[4] for w in p.ways if w[0] == piece) < 2:
+            bad.add(f'{p.name}: the {piece} stands at its end before its home mark comes')
+    if any('touches the nut' in r['what'] or 'touches the carriage' in r['what'] for r in p.rows) != bool(p.ways):
+        bad.add(f'{p.name}: nobody has said where its run-in goes')
+    return sorted(bad)
+
+
+def asked():
+    """What the control program asks of an axis in the tray, against the numbers that these trays were made for."""
+    import re
+
+    t = (HOME.parent / 'Control/trays.py').read_text(encoding='utf-8')
+    want = [(r"way = r\['stroke'\] \+ ([\d.]+)", pr.SEEKS, 'so far beyond the stroke it looks for the home mark'), (r'(?m)^NEARBY = ([\d.]+)', pr.SLOWS, 'so far before the ball it slows down')]  # fmt: skip
+    bad = [f'Control/trays.py says something else than program.py: {why}' for w, v, why in want if [float(q) for q in re.findall(w, t)] != [v]]  # fmt: skip
+    if '4 * NEARBY, 2.0' not in t or pr.BEYOND != 4 * pr.SLOWS:
+        bad.append('Control/trays.py says something else than program.py: so far it goes on without a ball')
+    return bad
 
 
 def moves(p):
@@ -410,15 +570,15 @@ def played(job):
 
 def all_trays():
     """name -> (template, values, axes), first the shown ones."""
-    T, out = wanted()
+    T, out, on = wanted()
     A = {n: (t, v, []) for n, (t, v) in SHOWN.items()} | {'camera card': ('card', {}, [])}
     for n, q in T.items():
-        A[n] = q if n not in A else (*A[n][:2], q[2])
-    return A, out
+        A[n] = q
+    return A, out, on
 
 
 def table(signs):
-    A, out = all_trays()
+    A, out, on = all_trays()
     now = shapes()
     L = [dict(zip(COLUMNS, (f'tray of place {i}', 'tray', '{}', len(fetch(i).rows), 0, 0, 0, '', '', sign(fetch(i))))) for i in (1, 2)]  # fmt: skip
     for n, (t, v, axes) in A.items():
@@ -426,10 +586,11 @@ def table(signs):
         bad = width(p)
         assert not bad, bad[0]
         nests = sum('nest' in r['piece'] or r['piece'] in HOLDS for r in p.sizes)
-        L.append(dict(name=n, template=t, values=json.dumps(v), moves=len(p.rows), pictures=sum(r['what'] == 'camera over the holes' for r in p.rows), holes=len(p.holes), nests=nests, sign=sign(p)) | {'for': '; '.join(axes)})  # fmt: skip
+        L.append(dict(name=n, template=t, values=json.dumps(v), moves=len(p.rows), pictures=sum(r['what'] == 'camera over the holes' for r in p.rows), holes=len(p.holes), nests=nests, sign=sign(p), set=nests_of(n, t, v)) | {'for': '; '.join(axes)})  # fmt: skip
     for r in L:
         r['places'], r['cell'] = signs.get((r['name'], r['sign']), ''), now
-    return L, out
+    on = [dict(load=n, tray=name, lane=k, axis=w[0], item=w[1], long=f'{w[2]:g}') for n, (name, who) in enumerate(on, 1) for k, w in enumerate(who, 1)]  # fmt: skip
+    return L, out, on
 
 
 HOLDS = ('camera card', 'straight edge', 'spring clips', 'screw plate', 'screw comb', 'stand of the lock nut')
@@ -452,23 +613,25 @@ def known():
 
 
 def files(signs):
-    L, out = table(signs)
+    L, out, on = table(signs)
     return (
         {
             'trays.csv': text(L, COLUMNS),
             'axes_on_trays.csv': text(out, ['axis', 'item', 'trays', 'lead', 'stroke', 'people']),
+            'loads.csv': text(on, ['load', 'tray', 'lane', 'axis', 'item', 'long']),
         },
         L,
         out,
     )
 
 
-def play(again=False):
+def play(again=False, only=()):
+    """only: templates. Without them everything that is new."""
     import celltouch
 
     signs, bad, poses, rules = {} if again else known(), [], 0, celltouch.Rules('Axis')
     _, L, _ = files(signs)
-    todo = [(r['name'], r['template'], json.loads(r['values']), i) for r in L if r['places'] != '1 and 2' for i in ((1, 2) if r['template'] != 'tray' else (int(r['name'][-1]),))]  # fmt: skip
+    todo = [(r['name'], r['template'], json.loads(r['values']), i) for r in L if r['places'] != '1 and 2' and (not only or r['template'] in only) for i in ((1, 2) if r['template'] != 'tray' else (int(r['name'][-1]),))]  # fmt: skip
     good = collections.Counter()
     with ProcessPoolExecutor(3) as pool:
         for name, place, hits, beyond, n, seen in pool.map(played, todo):
@@ -482,7 +645,7 @@ def play(again=False):
         if good[r['name']] == (1 if r['template'] == 'tray' else 2):
             signs[r['name'], r['sign']] = '1 and 2'
     save(files(signs)[0])
-    if all(r['places'] != '1 and 2' for r in L):  # only all trays together say what no tray needs
+    if not only and all(r['places'] != '1 and 2' for r in L):  # only all trays together say what no tray needs
         celltouch.standing(bare(), rules)
         rules.table()
         bad += rules.idle()
@@ -502,7 +665,7 @@ def stl(folder):
     """Each nest as a solid made of its boxes. The printer takes boxes that overlap."""
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    A, _ = all_trays()
+    A, *_ = all_trays()
     n = 0
     for name, (t, v, _) in A.items():
         for r in make(name, t, v).sizes:
@@ -539,16 +702,41 @@ def stranger(dice):
     elif 'rack' in kind:
         line['pieces'] = f'rack: a: 10x12x{long - 13}.5 @ 0 0 0'
     else:
-        b = dice.choice((28, 31, 40))
-        line['pieces'] = f'screw: a: {b}x{b}x{long + dice.randint(20, 40)} @ 0 0 0 | cover: a: 28x40x{round(b / 2 + 20 + dice.uniform(38, 48), 1)} @ 0 0 0'  # fmt: skip
+        b, on = dice.choice((28, 31, 40)), long + dice.randint(20, 40)
+        line['its screw'] = dict(long=on + pr.STICKS, out=pr.STICKS, thread='M8x1' if b == 40 else 'M6x0.75')
+        line['stroke'] = str(max(on - 60, 5))
+        line['pieces'] = f'screw: a: {b}x{b}x{on} @ 0 0 0 | cover: a: 28x40x{round(b / 2 + 20 + dice.uniform(38, 48), 1)} @ 0 0 0'  # fmt: skip
     return line
+
+
+def camera_says(p, lies):
+    """What the camera does not find on tray p, when the holes lie as on tray `lies`: [(step, words)], and the step of the first screw that is turned. The pictures are drawn and searched by Control/holes.py."""
+    import holes
+    import numpy as np
+
+    out, rng = [], np.random.default_rng(3)
+    first = min(p.turns)
+    for step, q in sorted(orders(p).items()):
+        if 'see' not in q:
+            continue
+        x, y = next((h['x'] - h['beside_x'], h['y'] - h['beside_y']) for h in p.holes if h['step'] == step)
+        real = [[n, h['x'] - x, h['y'] - y, h['mm'], h['z'] - LEVEL] for n, h in enumerate(lies.holes) if abs(h['x'] - x) < VIEW[0] / 2 and abs(h['y'] - y) < VIEW[1] / 2]  # fmt: skip
+        got = holes.find(holes.draw(holes.CAL, real, rng=rng), holes.CAL, q['see'])
+        out += [(step, f'hole {n}: {w}') for n, w in got.items() if isinstance(w, str)]
+    return out, first
+
+
+def alike(a, b):
+    """Two rails MGN9 that the camera cannot tell from each other: as many holes, and the first one within what a rail may lie beside its place."""
+    n, at = zip(*((int((v - 10) // 20) + 1, (v - int((v - 10) // 20) * 20) / 2) for v in (a, b)))
+    return n[0] == n[1] and abs(at[0] - at[1]) <= FAR
 
 
 def test():
     """Faults in made trays: each has to be found. Then ten axes that nobody chose."""
     import celltouch
 
-    A, _ = all_trays()
+    A, *_ = all_trays()
     c = bare()
 
     def found(p):
@@ -600,16 +788,57 @@ def test():
         miss.append('a hole that no picture has shown')
     except AssertionError:
         pass
+    # the camera has to notice these before the first screw is turned
+    lane = lambda *longs: make('rails', 'rail_lanes', dict(longs=[float(v) for v in longs]))  # noqa: E731
+    drive_ = tray('drive in line 426 mm, block 40')
+
+    def moved(by):
+        q = tray('drive in line 426 mm, block 40')
+        q.holes[-1] = q.holes[-1] | dict(y=q.holes[-1]['y'] + by)
+        return q
+
+    C = [
+        ('the list names two rails the wrong way round', lane(472, 104, 346), lane(104, 472, 346), True),
+        ('a rail in the wrong lane', lane(472, 104, 0), lane(472, 0, 104), True),
+        ('a rail that is 20 mm shorter than the list says', lane(472, 472, 472), lane(472, 452, 472), True),
+        ('a coupling whose screw stands 2 mm beside the middle of the window', drive_, moved(2.0), False),
+        ('a coupling that is turned, so its screw does not look up', drive_, moved(200.0), False),
+    ]
+    for name, p, q, before in C:
+        said, first = camera_says(p, q)
+        if not said or before and min(s for s, _ in said) > first:
+            miss.append(name)
+    miss += [f'the camera does not find a sound tray: {camera_says(p, p)[0][:1]}' for p in (C[0][1], drive_) if camera_says(p, p)[0]]  # fmt: skip
+    # the run-in
+
+    def blocked(name, f):
+        p = tray(name)
+        f(p)
+        return width(p)
+
+    wall = [pr.box(XL + 30, XL + 34, 500, 504, PALLET, 2470)]
+    was = pr.SLOWS
+    pr.SLOWS = 2.0
+    W = [
+        ('a wall in the way of the nut holder', blocked('screw drive 368 mm', lambda p: p.lay('nest of a stranger', wall, 0.1))),
+        ('a wall in the way of a carriage', blocked('linear unit 300 mm', lambda p: p.lay('nest of a stranger', [pr.box(XL + 50, XL + 60, 480, 484, PALLET, 2484)], 0.1))),
+        ('an axis whose stroke is longer than its screw', blocked('drive in line 426 mm, block 40', lambda p: p.ways.__setitem__(0, (*p.ways[0][:3], p.ways[0][3] + 60, p.ways[0][4])))),
+        ('a home mark behind the end of the axis', blocked('linear unit 300 mm', lambda p: p.ways.__setitem__(0, (*p.ways[0][:2], 40.0, *p.ways[0][3:])))),
+        ('a drive that says nothing about its run-in', blocked('screw drive 368 mm', lambda p: p.ways.clear())),
+        ('a control program that slows down at another place', asked()),
+    ]  # fmt: skip
+    pr.SLOWS = was
+    miss += [n for n, found_ in W if not found_]
     one = sign(tray('rail 472 mm'))
     if sign(change(tray('rail 472 mm'), lambda p: shift(p, 'follows the screw', 'Upright', 0.1, 7))) == one:
         miss.append('a move that was changed after the tray was played')
     tray('rack 459 mm')  # one screw, and then the same tray again
     bad = [] if sign(tray('rail 472 mm')) == one else ['a tray changes with the tray that was made before it']
-    more = 2
+    more = 2 + len(C) + len(W)
     n, dice, made, refused = 0, random.Random(12), [], 0
     while n < 10:
         r = stranger(dice)
-        T, out = wanted([((r['axis'], r['item']), r)])
+        T, out, _ = wanted([((r['axis'], r['item']), r)])
         if not T:
             refused += 1
             continue
@@ -628,7 +857,7 @@ def main():
     if '--test' in sys.argv:
         return test()
     if '--play' in sys.argv:
-        return play('--again' in sys.argv)
+        return play('--again' in sys.argv, [a for a in sys.argv[1:] if a[0] != '-'])
     if '--stl' in sys.argv:
         return stl(sys.argv[sys.argv.index('--stl') + 1])
     F, L, out = files(known())
@@ -638,7 +867,8 @@ def main():
         print(
             'lists.py: old files:', ', '.join(old) or 'none', '| trays that were not played:', ', '.join(raw) or 'none'
         )
-        return bool(old or raw)
+        print(*asked(), sep='\n', end='')
+        return bool(old or raw or asked())
     save(F)
     n = collections.Counter('all' if not r['people'] else 'part' if r['trays'] else 'none' for r in out)
     print(f'lists.py: {len(L) - 2} kinds of trays with {sum(r["moves"] for r in L)} moves. Of {len(out)} axes the cell does {n["all"]} as far as planned, {n["part"]} in part, {n["none"]} not at all')  # fmt: skip

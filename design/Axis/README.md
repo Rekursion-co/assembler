@@ -53,44 +53,56 @@ All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons
 
 ## How it works
 
-1. **Load.** A person lays the parts of one axis, or of half an axis, into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
+1. **Load.** A person lays the parts of one axis, or of half an axis, into plastic nests on a tray and stands the screws in a plate with holes. Rails MGN9 go three on one tray. The tray goes into the lift.
 2. **Fetch.** A hook pulls the tray in. There are two places: one tray waits while the other is worked on.
-3. **Look.** A camera finds the holes.
+3. **Look.** A camera finds the holes. On a tray with three rails it looks at all of them before the first screw is turned. So two rails in the wrong lanes are noticed in time.
 4. **Set the rail.** The jaws press it against a ground edge in the nest, right beside each screw. The driver turns the screw until a ring has measured the right torque.
 5. **Push on.** Carriage, bearings, motor plate, pulleys and cover. The motor feels the force. If something sticks, the cell stops and does not push harder.
 6. **Screw from the side.** A second driver lies flat and turns the screws at the end of the axis.
-7. **Run in.** The motor of the axis is plugged into the tray. The cell drives it to and fro twenty times, reads the friction from its current, and touches the carriage with a probe to find play and home position. A record goes with the axis.
+7. **Run in.** The motor of the axis is plugged into the tray. The cell looks for the home mark at the motor, drives the axis to and fro twenty times and reads the friction from its current. Then the axis comes to a probe that waits behind the carriage. That shows play and home position. A record goes with the axis.
 
 ![The same cell while it pushes a motor plate against the bearing block and the motor](../../docs/media/axis-drive.jpg)
 
 It works with the bought parts that the plan of a line has today and with our own [linear units](../Linear/README.md).
 
+## Trays
+
+| Tray | What the cell does on it |
+|---|---|
+| Three rails MGN9 | Three lanes, each with rail, bar, block and bracket. One set of nests serves every length from 54 to 472 mm, because all rails begin at the same stop. A lane may stay empty |
+| Drive in line | Bearings, lock nut, housing round the coupling with four screws from inside, motor with its coupling, both clamp screws. A printed guide holds the four screws while a long key turns them, and the jaws pull it out again. The four screws of the motor stay with people: they are reached from the other side only |
+| Drive with its motor beside it | Bearings, lock nut, motor plate, both pulleys with their belt, cover |
+| Bought linear unit | Both clamp screws of the coupling, pulleys, run-in |
+| Rail MGN12, rack | One on a tray |
+
+**The run-in needs its way.** An axis goes over its whole stroke while it lies in the tray, and up to 12 mm further if the probe is not there. Until December 2026 no check had looked at that, and the probe stood on the wrong side of the carriage ([F221](../../planning/findings.csv)). Now `src/lists.py` lays the way of each run-in against everything on the tray, and compares its numbers with those of the control program.
+
+**What a person sets.** On a drive the loose rest goes under the end of the screw. On a bought unit the home switch sits so that 2.5 mm are left before the end of its way (assumption).
+
 ## Nests
 
-Each kind of tray needs its own set of nests: 75 kinds in a line. `src/lists.py` makes tray and moves from the model of an axis. [`src/nests.py`](src/nests.py) turns that into prints: it adds walls beside the parts, something under each part that would hang in the air, and a foot with two dowels and a screw. Then it plays every move of the tray against them, and leaves out what a tool or a part would touch. It writes a [drawing of every tray](build/nests.pdf) and the [list of the nests](data/nests.csv).
+A set of nests often serves several trays: 30 sets for the 83 kinds of trays of a line. `src/lists.py` makes tray and moves from the model of an axis and from the [drawing of its screw](../Stages/ball_screws.csv). [`src/nests.py`](src/nests.py) turns that into prints: it adds walls beside the parts, something under each part that would hang in the air, and a foot with two dowels and a screw. Then it plays every tray of the set against them, and leaves out what a tool or a part would touch. It writes a [drawing of every set](build/nests.pdf) and the [list of the nests](data/nests.csv).
 
 | | |
 |---|---:|
 | Axes in a line | 141 |
-| Completely on trays, with something for people, not at all | 80, 44, 17 |
-| Kinds of trays with nests | 75 |
-| Nests | 341, of them 296 printed: 14.3 kg of PETG |
-| Ground edges of steel, one for each length of rail | 45 |
-| Nests in which a part could still slide to one side, because a tool needs the place of the wall | 92 |
-| **Trays for one line** | **151** |
+| Completely on trays, with something for people, not at all | 92, 37 and 12 |
+| Kinds of trays | 83 |
+| Sets of nests | 30 |
+| Nests | 162 |
+| Nests in which a part could still slide to one side, because a tool needs the place of the wall | 64 |
+| **Trays for one line** | **137** |
 
-**The last number eats much of the value.** 97 axes need a tray of their own and 27 need two. Each tray takes a person about 9 minutes to fill, carry and empty.
-
-Why an axis does not go on a tray, or not completely, stands beside it in [axes_on_trays.csv](data/axes_on_trays.csv).
+Rails, drives and units of one axis lie on trays of their own, so an axis with a drive needs two. Which load carries what stands in [loads.csv](data/loads.csv). Why an axis does not go on a tray, or not completely, stands beside it in [axes_on_trays.csv](data/axes_on_trays.csv).
 
 ## Bits, camera and levers
 
 - **Bits.** Five places at the left edge of the table. Each bit carries a collar and stands on it. The latch over them has a keyhole for each bit: the bit comes down through the wide end and goes 13 mm along the tray, and the narrow end holds its collar back when the driver goes up. The next bit is taken from above and leaves the same way. The table stands still for all of it, because beside a full tray there is no room to go sideways. `src/bits.py` plays this for each place and lets no bit touch the latch where it must not. The second place stays free for the change, the third one is for the clamp screws.
 - **Camera.** Two pins and two edges set it. A new camera looks at the same place again within about 0.3 mm (calculated).
 - **What a newton metre is.** A person shows it to both torque rings with a lever of 100 mm and a weight of 1.0 or 2.6 kg that hangs beside the table. The same lever fits both drivers, and one block on a tray carries its rest and a roll for the upright one. A small lever with its weight fixed on it does the same for the motor of an axis.
-- **Pen, socket, gauge.** The pen stands in the driver like a bit and marks the camera card. The socket takes the lock nut, and behind the nut it has room for the 12 mm of shaft that come through it. The gauge sets the collars on the bits.
+- **Pen, sockets, keys, gauge.** The pen stands in the driver like a bit and marks the camera card. Two sockets take the lock nuts M8 x 1 and M6 x 0.75. Behind the nut they have room for the 22 mm of shaft that come through it. A long key reaches the screws inside the housing of a coupling, a short one goes through its window. The gauge sets the collars on the bits.
 
-Levers, pen and socket are loose parts with [their own sheets](bench/build/README.md). `src/bench.py` draws them and plays both levers on the cell: they turn by 25 degrees without touching anything.
+Levers, pen, sockets, keys, screw guides and rests are loose parts with [their own sheets](bench/build/README.md). `src/bench.py` draws them and plays both levers on the cell: they turn by 25 degrees without touching anything.
 
 **How the big lever goes on.** Table away (X -599), tools near the hatch (Y -120), upright driver 32 mm down. A person clamps the lever on through the hatch. On the upright driver its cap looks at the hatch, on the lying one it looks up. Then the hatch closes, and the upright driver turns the lever by 180 degrees. The tools drive over the place of the rest, and the table brings the rest under the lever, which stands 3 degrees higher until then. Last, the person hangs the weight on its string. All these moves are played without a hit. In the model a block of 80 mm finds its way from the hatch to the lever and to the weight. No hand has tried it.
 
@@ -100,8 +112,8 @@ Levers, pen and socket are loose parts with [their own sheets](bench/build/READM
 |---|---|
 | Tray | 690 x 300 mm, 15 kg with everything on it |
 | Longest rail | 640 mm |
-| Screws | M3 and M4, from above and from one end |
-| Axes in one line | 141, of 81 kinds |
+| Screws | M3 and M4, from above and from one end. Lock nuts M8 x 1 and M6 x 0.75 |
+| Axes in one line | 141, on 83 kinds of trays |
 
 **M5 and larger stay with people.** They need 5.5 Nm, more than the bought gear may carry. The lying driver reaches 3.5 Nm.
 
@@ -109,8 +121,8 @@ Levers, pen and socket are loose parts with [their own sheets](bench/build/READM
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 30 hours, or 1.9 days with two shifts. All 71 kinds of trays are played with the simulated control program: 23.4 hours without a stop, 4 to 22 minutes for one tray. The trays with a ball screw had no room for the way of the nut and are drawn again, so this number will change |
-| Does anything collide? | No, in 1,025 moves with six trays |
+| How long does it take for one line? | Not counted again yet. The old trays took 30 hours, or 1.9 days with two shifts. The new ones carry more axes at a time, and the simulated control program has not timed them yet |
+| Does anything collide? | No, in 2,261 moves with eight trays |
 | How straight does a rail get? | Within 31 µm in the nest. 50 are allowed |
 | And after it was taken out? | Up to 73 µm. The bar under it is thin and bends. So people set the bar straight in the machine |
 | How tight are the screws? | 99 of 100 get at least 86 % of their torque |
@@ -143,7 +155,7 @@ What a line pays for work, with the cheapest crew that is ready in 30 days in 19
 
 **So it needs about 3 to 10 lines to pay for itself, and with the poor count it never does.** The better number needs a crew of five that is ready after 29.9 of 30 days, and 60 plans cannot tell that for certain. With the same crew on both sides a later line saves about US$500 to 1,700.
 
-**What would change that:** motors beside the screw and not in line with it, fewer kinds of rails, and two or three rails on one tray. None of it is drawn.
+**What would change that** is drawn now, and these numbers do not count it yet: three rails on one tray, one set of nests for all lengths of rail MGN9, and a tray for drives with the motor in line.
 
 **With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans six people are ready after 28.6 days, and the line costs US$185,700 of pay. By hand it takes six people, 28.7 days and US$187,500, and without the axis cell six people, 28.7 days and US$186,800. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, it is 27.8 days and US$189,000, without the pieces that a milling shop makes. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
 
@@ -169,7 +181,7 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 - **A full tray never goes through the hatch.** It weighs up to 15 kg. If it is stuck, the lift takes it down: hook and slides of the cell turn by hand, and the screw of the lift has a hexagon for a drill at its upper end ([how](../Lift/README.md)).
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
 - **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
-- **The lists of moves are only simulated (F163).** Each tray is played in both places of the table, beside a full tray in the other one. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 80 as far as the plan above gives them to the cell, 44 in part and 17 not at all.
+- **The lists of moves are only simulated (F163).** All 83 kinds of trays are played in both places of the table, beside a full tray in the other one: 604,476 positions, and no body meets another. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 axes it does 92 as far as the plan above gives them to the cell, 37 in part and 12 not at all.
 - Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.
 - It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
@@ -183,7 +195,7 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 | [inputs/](inputs) | Prices, and which parts may touch, how deep and when |
 | [`electrical/`](electrical/README.md) | Devices, wires, terminals, safety circuit, tests before the first start |
 | `src/cell.py` | Parts, screws and axes of the cell |
-| `src/program.py` | The moves with six trays |
+| `src/program.py` | The moves with eight trays |
 | `src/lists.py` | Tray and moves for every kind of axis of the line |
 | `src/nests.py` | The nests of these trays as prints and drawings |
 | [`build/`](build/README.md) | Sheets with tolerances, cut list, order of assembly, measuring list, nests |
@@ -198,7 +210,7 @@ python design/Axis/src/cell.py                 # parts, screws, axes
 python design/Axis/src/program.py              # moves
 python design/Axis/src/lists.py                # trays and moves of all kinds. --play: all of them, about an hour. --check, --test: planted faults and ten strange axes
 python design/Axis/src/nests.py                # nests of the trays that changed. --again: all, more than an hour. --check: is a tray without its drawing? --test
-python design/Axis/src/nests.py --stl "rail 472 mm" FOLDER # the nests of one tray for the printer
+python design/Axis/src/nests.py --stl "rails MGN9, three lanes" FOLDER # the nests of one set for the printer
 python design/Axis/src/bench.py                # levers, pen and socket. --check, --test
 python design/Axis/src/bits.py                 # the change of a bit in all five places. --test
 python design/src/celltouch.py Axis            # do parts that may touch stand deeper in each other than they may? --table, --test

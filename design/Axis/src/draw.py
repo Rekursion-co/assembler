@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location('scenes', HOME.parent / 'Lathe/src
 scenes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scenes)  # it reads the tables of the folder in which this script lies
 WORK, STONE, PLASTIC = scenes.WORK, scenes.STONE, (0.93, 0.93, 0.90)
-scenes.COLOUR = {'tray': (0.70, 0.76, 0.84), 'straight edge': STONE, 'nest': PLASTIC, 'nest of the bracket': PLASTIC, 'stand of the lock nut': PLASTIC, 'spring clips': PLASTIC}  # fmt: skip
+scenes.COLOUR = {'tray': (0.70, 0.76, 0.84), 'straight edge': STONE, 'nest': PLASTIC, 'nest of the bracket': PLASTIC, 'stand of the lock nut': PLASTIC, 'spring clips': PLASTIC, 'rest of the screw': PLASTIC}  # fmt: skip
 scenes.COLOUR |= {n: WORK for n in ('rail', 'bar', 'block', 'bracket', 'motor', 'motor plate', 'fixed block', 'screw', 'nut holder', 'pulleys with belt', 'cover', 'other axis in the tray')}  # fmt: skip
 # the housing, and what would float in the air without it
 ALWAYS = (
