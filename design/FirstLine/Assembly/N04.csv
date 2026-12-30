@@ -117,12 +117,14 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 116,machine,screw on,probe2,D2MQ-1,1,platen,,the front,1 x M2.5x10,1,brackets 33,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.34,222 (low),,,,,,,0.5,
 117,machine,screw on,probe0,D2MQ-1,1,platen,,the front,1 x M2.5x10,1,brackets 34,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.34,222 (low),,,,,,,0.5,
 118,machine,glue,bracket J298 (carriage of probe slide),,,platen,"Camera arm return, Sole plate, X cam box, Y cam box, arm, base, bracket J291 (unit of cross guide), bracket J292 (carriage of cross guide), bracket J299 (fixed block of probe slide), column, drive cross guide, drive pedestal, drive probe slide, strobed camera, tower, track-85, track75",the left,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,39.93,crane,,,14.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x28 mm. Leave it overnight"
-119,machine,glue,J298,,,platen,,,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x38 mm. Leave it overnight"
-120,machine,screw on,Y magnetic follower,N04_006,1,Y cam box,,above,1 x M4x16,1,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
-121,machine,screw on,X magnetic follower,N04_007,1,X cam box,,above,1 x M4x16,1,brackets 36,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
-122,machine,fit after its drawing,long shoe,N04_013,1,,,,,,,,,,,,,0.01,,Machines/N04/drawings.pdf,8,3.0,
-123,machine,fit after its drawing,short shoe,N04_014,1,,,,,,,,,,,,,0.00,,Machines/N04/drawings.pdf,9,3.0,
-124,machine,more screws,base,,,X cam box,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-125,machine,more screws,base,,,Y cam box,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-126,tools and test pieces,lay in,sheet,N04_012,1,,,,,,,,,,,,,0.07,,Machines/N04/drawings.pdf,7,3.0,not fastened to the machine
-127,wiring,run and connect the wires,N04,,,,,,,,,,,,,,,,,Machines/N04/schematic.pdf,1,0,wire by wire after Machines/N04/wires.csv. Pull and prove each one
+119,machine,"drill, ream and press in the dowels",nut of probe slide,dowel pin 3 mm,2,platen,,,,,brackets 1,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+120,machine,glue,J298,,,platen,,,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x38 mm. Leave it overnight"
+121,machine,"drill, ream and press in the dowels",J298,dowel pin 3 mm,2,platen,,,,,brackets 3,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+122,machine,screw on,Y magnetic follower,N04_006,1,Y cam box,,above,1 x M4x16,1,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
+123,machine,screw on,X magnetic follower,N04_007,1,X cam box,,above,1 x M4x16,1,brackets 36,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
+124,machine,fit after its drawing,long shoe,N04_013,1,,,,,,,,,,,,,0.01,,Machines/N04/drawings.pdf,8,3.0,
+125,machine,fit after its drawing,short shoe,N04_014,1,,,,,,,,,,,,,0.00,,Machines/N04/drawings.pdf,9,3.0,
+126,machine,more screws,base,,,X cam box,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+127,machine,more screws,base,,,Y cam box,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+128,tools and test pieces,lay in,sheet,N04_012,1,,,,,,,,,,,,,0.07,,Machines/N04/drawings.pdf,7,3.0,not fastened to the machine
+129,wiring,run and connect the wires,N04,,,,,,,,,,,,,,,,,Machines/N04/schematic.pdf,1,0,wire by wire after Machines/N04/wires.csv. Pull and prove each one

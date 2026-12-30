@@ -249,104 +249,106 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 248,machine,more screws,J278,,,J276,,,2 x M3x12,2,brackets 45,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
 249,machine,lay down,truck body 1,N01_040,1,,,,,,,,,,,,,92.89,crane,Machines/N01/drawings.pdf,20,12.0,
 250,machine,screw on,mast-1,N01_005,1,truck body 1,,above,4 x M6x30,4,brackets 46,from above,"torque wrench, hex bit 5 mm",6.5,243 (medium),,,39.46,crane,Machines/N01/drawings.pdf,1,11.4,
-251,machine,screw on,mast1,N01_007,1,truck body 1,,above,4 x M6x30,4,brackets 47,from above,"torque wrench, hex bit 5 mm",6.5,243 (medium),,,39.46,crane,Machines/N01/drawings.pdf,2,11.4,
-252,machine,screw on,Stop lug,N01_048,1,truck body 1,,the front,2 x M4x16,2,brackets 48,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.45,,Machines/N01/drawings.pdf,24,1.7,
-253,machine,screw on,Head beam body 2 body 1,N01_089,1,mast-1,,above,2 x M4x16,2,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,9.84,,Machines/N01/drawings.pdf,43,3.7,
-254,machine,more screws,Head beam body 2 body 3,,,mast1,,,2 x M4x16,2,brackets 50,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.7,
-255,machine,screw on,Gearbox pad,N01_050,1,Head beam body 2 body 1,,above,2 x M4x12,2,brackets 51,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.13,,Machines/N01/drawings.pdf,26,1.7,
-256,machine,screw on,Bearing cheek-1 outer,,,Head beam body 2 body 1,"Bearing cheek-1 inner, Line shaft-1, belt column-1",above,1 x M4x20,1,brackets 52,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
-257,machine,more screws,Head beam body 2 body 1,,,Bearing cheek-1 inner,,,1 x M4x20,1,brackets 53,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
-258,machine,screw on,Idler cheek-1 outer,N01_057,1,truck body 1,,the left,2 x M4x20,2,brackets 54,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
-259,machine,screw on,Idler cheek-1 inner,N01_058,1,truck body 1,,the right,2 x M4x20,2,brackets 55,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
-260,machine,screw on,Clamp packer-1,N01_061,1,crosshead,,above,4 x M4x55,4,brackets 56,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
-261,machine,screw on,Belt clamp-1,N01_060,1,Clamp packer-1,,above,2 x M4x16,2,brackets 57,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,32,1.7,
-262,machine,screw on,Bearing cheek1 outer,,,Head beam body 2 body 1,"Bearing cheek1 inner, Line shaft1, belt column1",above,1 x M4x20,1,brackets 58,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
-263,machine,more screws,Head beam body 2 body 1,,,Bearing cheek1 inner,,,1 x M4x20,1,brackets 59,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
-264,machine,screw on,Idler cheek1 outer,N01_065,1,truck body 1,,the right,2 x M4x20,2,brackets 60,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
-265,machine,screw on,Idler cheek1 inner,N01_066,1,truck body 1,,the back,2 x M4x20,2,brackets 61,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
-266,machine,screw on,Clamp packer1,N01_069,1,crosshead,,above,4 x M4x55,4,brackets 62,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
-267,machine,screw on,Belt clamp1,N01_068,1,Clamp packer1,,above,2 x M4x16,2,brackets 63,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,36,1.7,
-268,machine,more screws,crosshead,,,guided catch-1,,,3 x M4x50,3,brackets 65,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,1.0,
-269,machine,more screws,crosshead,,,guided catch1,,,1 x M4x50,1,brackets 66,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
-270,machine,fit after its drawing,rail shoe-1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
-271,machine,fit after its drawing,rail shoe1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
-272,machine,fit after its drawing,rail shoe-11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
-273,machine,fit after its drawing,rail shoe11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
-274,machine,fit after its drawing,load shoe-1,N01_017,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,5,3.0,
-275,machine,fit after its drawing,load shoe1,N01_018,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,6,3.0,
-276,machine,fit after its drawing,blade-1 body 3,N01_041,1,,,,,,,,,,,,,2.59,,Machines/N01/drawings.pdf,21,3.0,
-277,machine,fit after its drawing,blade1 body 3,N01_042,1,,,,,,,,,,,,,2.41,,Machines/N01/drawings.pdf,22,3.0,
-278,machine,fit after its drawing,Floor rail 1,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
-279,machine,fit after its drawing,Floor rail 2,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
-280,machine,fit after its drawing,Travel rack,CALP-2.0-1000,1,,,,,,,,,,,,,1.74,,,,3.0,
-281,machine,fit after its drawing,Fork drive plate,N01_049,1,,,,,,,,,,,,,0.27,,Machines/N01/drawings.pdf,25,3.0,
-282,machine,fit after its drawing,Lift worm gearbox,NMRV040-15-B14,1,,,,,,,,,,,,,3.50,,,,3.0,
-283,machine,fit after its drawing,Lift motor adapter,N01_052,1,,,,,,,,,,,,,0.32,,Machines/N01/drawings.pdf,27,3.0,
-284,machine,fit after its drawing,Second lift brake,RS 194-6347,1,,,,,,,,,,,,,1.56,,,,3.0,
-285,machine,fit after its drawing,Mast rail-1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
-286,machine,fit after its drawing,Mast rail1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
-287,machine,fit after its drawing,Jaw rail-1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
-288,machine,fit after its drawing,Jaw rail1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
-289,machine,fit after its drawing,Spacer N01-A21-Bearing_cheek-1_inner,N01_S01,1,,,,,,,,,,,,,,,Machines/N01/parts.csv,,2.0,
-290,machine,more screws,Line shaft-1,,,Lift pulley-1,,,2 x M3x8,2,not in brackets.csv 12,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
-291,machine,more screws,Line shaft1,,,Lift pulley1,,,2 x M3x8,2,not in brackets.csv 13,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
-292,machine,more screws,Part eye,,,guided catch1,,,2 x M4x10,2,not in brackets.csv 14,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-293,tools and test pieces,lay in,keeper toe-11,N01_019,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,7,3.0,not fastened to the machine
-294,tools and test pieces,lay in,keeper toe11,N01_020,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,8,3.0,not fastened to the machine
-295,tools and test pieces,lay in,kept foot,N01_023,1,,,,,,,,,,,,,1.20,,Machines/N01/drawings.pdf,9,3.0,not fastened to the machine
-296,tools and test pieces,lay in,locator cheek-1-1,N01_024,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
-297,tools and test pieces,lay in,locator cheek1-1,N01_025,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
-298,tools and test pieces,lay in,locator cheek-11,N01_026,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
-299,tools and test pieces,lay in,keeper lip-11,N01_027,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,11,3.0,not fastened to the machine
-300,tools and test pieces,lay in,locator cheek11,N01_028,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
-301,tools and test pieces,lay in,keeper lip11,N01_029,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,12,3.0,not fastened to the machine
-302,tools and test pieces,lay in,deck,N01_032,1,,,,,,,,,,,,,2.07,,Machines/N01/drawings.pdf,14,3.0,not fastened to the machine
-303,tools and test pieces,lay in,Sole plate,N01_035,1,,,,,,,,,,,,,36.02,crane,Machines/N01/drawings.pdf,17,12.0,not fastened to the machine
-304,tools and test pieces,lay in,Land 34 keeper toe-11,N01_036,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
-305,tools and test pieces,lay in,Land 34 keeper toe-11,N01_037,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
-306,tools and test pieces,lay in,Land 39 keeper toe11,N01_038,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
-307,tools and test pieces,lay in,Land 39 keeper toe11,N01_039,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
-308,tools and test pieces,lay in,Rail bar 1,N01_045,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
-309,tools and test pieces,lay in,Rail bar 2,N01_046,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
-310,tools and test pieces,lay in,Travel stop 1,N01_076,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
-311,tools and test pieces,lay in,Travel stop 2,N01_077,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
-312,tools and test pieces,lay in,Floor packer 1,N01_078,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-313,tools and test pieces,lay in,Floor packer 2,N01_079,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-314,tools and test pieces,lay in,Floor packer 3,N01_080,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-315,tools and test pieces,lay in,Floor packer 4,N01_081,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-316,tools and test pieces,lay in,Floor packer 5,N01_082,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-317,tools and test pieces,lay in,Floor packer 6,N01_083,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-318,tools and test pieces,lay in,Floor packer 7,N01_084,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-319,tools and test pieces,lay in,Floor packer 8,N01_085,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-320,tools and test pieces,lay in,Floor packer 9,N01_086,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-321,tools and test pieces,lay in,Floor packer 10,N01_087,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
-322,tools and test pieces,lay in,jig J11,Jigs_J11,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
-323,tools and test pieces,lay in,jig J12,Jigs_J12,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
-324,tools and test pieces,screw together,Floor packer 1,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-325,tools and test pieces,screw together,Floor packer 10,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-326,tools and test pieces,screw together,Floor packer 2,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-327,tools and test pieces,screw together,Floor packer 3,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-328,tools and test pieces,screw together,Floor packer 4,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-329,tools and test pieces,screw together,Floor packer 5,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-330,tools and test pieces,screw together,Floor packer 6,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-331,tools and test pieces,screw together,Floor packer 7,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-332,tools and test pieces,screw together,Floor packer 8,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-333,tools and test pieces,screw together,Floor packer 9,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-334,tools and test pieces,screw together,Sole plate,,,Land 34 keeper toe-11,,,4 x M4x12,4,not in brackets.csv 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-335,tools and test pieces,screw together,Sole plate,,,Land 39 keeper toe11,,,4 x M4x12,4,not in brackets.csv 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-336,tools and test pieces,screw together,Rail bar 1,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-337,tools and test pieces,screw together,Rail bar 2,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-338,tools and test pieces,screw together,Travel stop 1,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-339,tools and test pieces,screw together,Travel stop 2,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-340,tools and test pieces,screw together,keeper lip-11,,,deck,,,2 x M3x8,2,not in brackets.csv 19,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-341,tools and test pieces,screw together,keeper lip11,,,deck,,,2 x M3x8,2,not in brackets.csv 20,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-342,tools and test pieces,screw together,kept foot,,,deck,,,4 x M4x10,4,not in brackets.csv 21,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-343,tools and test pieces,screw together,locator cheek-1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-344,tools and test pieces,screw together,locator cheek-11,,,deck,,,2 x M4x10,2,not in brackets.csv 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-345,tools and test pieces,screw together,locator cheek1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-346,tools and test pieces,screw together,locator cheek11,,,deck,,,2 x M4x10,2,not in brackets.csv 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-347,tools and test pieces,screw together,kept foot,,,keeper lip-11,,,2 x M4x10,2,not in brackets.csv 26,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-348,tools and test pieces,screw together,kept foot,,,keeper lip11,,,2 x M4x10,2,not in brackets.csv 27,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-349,tools and test pieces,screw together,keeper toe-11,,,kept foot,,,2 x M3x10,2,not in brackets.csv 28,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-350,tools and test pieces,screw together,keeper toe11,,,kept foot,,,7 x M3x10,7,not in brackets.csv 29,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,2.4,"tool or test piece, not in the order of the machine"
-351,wiring,run and connect the wires,N01,,,,,,,,,,,,,,,,,Machines/N01/schematic.pdf,1,0,wire by wire after Machines/N01/wires.csv. Pull and prove each one
+251,machine,"drill, ream and press in the dowels",truck body 1,dowel pin 6 mm,2,mast-1,,,,,brackets 46,,"drill, reamer 6 H7",,,,,,,,,6,"through both parts, after the screws have their torque. No list has the length: take it from the two drawings"
+252,machine,screw on,mast1,N01_007,1,truck body 1,,above,4 x M6x30,4,brackets 47,from above,"torque wrench, hex bit 5 mm",6.5,243 (medium),,,39.46,crane,Machines/N01/drawings.pdf,2,11.4,
+253,machine,"drill, ream and press in the dowels",truck body 2,dowel pin 6 mm,2,mast1,,,,,brackets 47,,"drill, reamer 6 H7",,,,,,,,,6,"through both parts, after the screws have their torque. No list has the length: take it from the two drawings"
+254,machine,screw on,Stop lug,N01_048,1,truck body 1,,the front,2 x M4x16,2,brackets 48,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.45,,Machines/N01/drawings.pdf,24,1.7,
+255,machine,screw on,Head beam body 2 body 1,N01_089,1,mast-1,,above,2 x M4x16,2,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,9.84,,Machines/N01/drawings.pdf,43,3.7,
+256,machine,more screws,Head beam body 2 body 3,,,mast1,,,2 x M4x16,2,brackets 50,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.7,
+257,machine,screw on,Gearbox pad,N01_050,1,Head beam body 2 body 1,,above,2 x M4x12,2,brackets 51,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.13,,Machines/N01/drawings.pdf,26,1.7,
+258,machine,screw on,Bearing cheek-1 outer,,,Head beam body 2 body 1,"Bearing cheek-1 inner, Line shaft-1, belt column-1",above,1 x M4x20,1,brackets 52,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
+259,machine,more screws,Head beam body 2 body 1,,,Bearing cheek-1 inner,,,1 x M4x20,1,brackets 53,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+260,machine,screw on,Idler cheek-1 outer,N01_057,1,truck body 1,,the left,2 x M4x20,2,brackets 54,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+261,machine,screw on,Idler cheek-1 inner,N01_058,1,truck body 1,,the right,2 x M4x20,2,brackets 55,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+262,machine,screw on,Clamp packer-1,N01_061,1,crosshead,,above,4 x M4x55,4,brackets 56,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
+263,machine,screw on,Belt clamp-1,N01_060,1,Clamp packer-1,,above,2 x M4x16,2,brackets 57,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,32,1.7,
+264,machine,screw on,Bearing cheek1 outer,,,Head beam body 2 body 1,"Bearing cheek1 inner, Line shaft1, belt column1",above,1 x M4x20,1,brackets 58,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
+265,machine,more screws,Head beam body 2 body 1,,,Bearing cheek1 inner,,,1 x M4x20,1,brackets 59,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+266,machine,screw on,Idler cheek1 outer,N01_065,1,truck body 1,,the right,2 x M4x20,2,brackets 60,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+267,machine,screw on,Idler cheek1 inner,N01_066,1,truck body 1,,the back,2 x M4x20,2,brackets 61,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+268,machine,screw on,Clamp packer1,N01_069,1,crosshead,,above,4 x M4x55,4,brackets 62,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
+269,machine,screw on,Belt clamp1,N01_068,1,Clamp packer1,,above,2 x M4x16,2,brackets 63,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,36,1.7,
+270,machine,more screws,crosshead,,,guided catch-1,,,3 x M4x50,3,brackets 65,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,1.0,
+271,machine,more screws,crosshead,,,guided catch1,,,1 x M4x50,1,brackets 66,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+272,machine,fit after its drawing,rail shoe-1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+273,machine,fit after its drawing,rail shoe1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+274,machine,fit after its drawing,rail shoe-11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+275,machine,fit after its drawing,rail shoe11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+276,machine,fit after its drawing,load shoe-1,N01_017,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,5,3.0,
+277,machine,fit after its drawing,load shoe1,N01_018,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,6,3.0,
+278,machine,fit after its drawing,blade-1 body 3,N01_041,1,,,,,,,,,,,,,2.59,,Machines/N01/drawings.pdf,21,3.0,
+279,machine,fit after its drawing,blade1 body 3,N01_042,1,,,,,,,,,,,,,2.41,,Machines/N01/drawings.pdf,22,3.0,
+280,machine,fit after its drawing,Floor rail 1,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
+281,machine,fit after its drawing,Floor rail 2,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
+282,machine,fit after its drawing,Travel rack,CALP-2.0-1000,1,,,,,,,,,,,,,1.74,,,,3.0,
+283,machine,fit after its drawing,Fork drive plate,N01_049,1,,,,,,,,,,,,,0.27,,Machines/N01/drawings.pdf,25,3.0,
+284,machine,fit after its drawing,Lift worm gearbox,NMRV040-15-B14,1,,,,,,,,,,,,,3.50,,,,3.0,
+285,machine,fit after its drawing,Lift motor adapter,N01_052,1,,,,,,,,,,,,,0.32,,Machines/N01/drawings.pdf,27,3.0,
+286,machine,fit after its drawing,Second lift brake,RS 194-6347,1,,,,,,,,,,,,,1.56,,,,3.0,
+287,machine,fit after its drawing,Mast rail-1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
+288,machine,fit after its drawing,Mast rail1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
+289,machine,fit after its drawing,Jaw rail-1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
+290,machine,fit after its drawing,Jaw rail1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
+291,machine,fit after its drawing,Spacer N01-A21-Bearing_cheek-1_inner,N01_S01,1,,,,,,,,,,,,,,,Machines/N01/parts.csv,,2.0,
+292,machine,more screws,Line shaft-1,,,Lift pulley-1,,,2 x M3x8,2,not in brackets.csv 12,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
+293,machine,more screws,Line shaft1,,,Lift pulley1,,,2 x M3x8,2,not in brackets.csv 13,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
+294,machine,more screws,Part eye,,,guided catch1,,,2 x M4x10,2,not in brackets.csv 14,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+295,tools and test pieces,lay in,keeper toe-11,N01_019,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,7,3.0,not fastened to the machine
+296,tools and test pieces,lay in,keeper toe11,N01_020,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,8,3.0,not fastened to the machine
+297,tools and test pieces,lay in,kept foot,N01_023,1,,,,,,,,,,,,,1.20,,Machines/N01/drawings.pdf,9,3.0,not fastened to the machine
+298,tools and test pieces,lay in,locator cheek-1-1,N01_024,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+299,tools and test pieces,lay in,locator cheek1-1,N01_025,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+300,tools and test pieces,lay in,locator cheek-11,N01_026,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+301,tools and test pieces,lay in,keeper lip-11,N01_027,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,11,3.0,not fastened to the machine
+302,tools and test pieces,lay in,locator cheek11,N01_028,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+303,tools and test pieces,lay in,keeper lip11,N01_029,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,12,3.0,not fastened to the machine
+304,tools and test pieces,lay in,deck,N01_032,1,,,,,,,,,,,,,2.07,,Machines/N01/drawings.pdf,14,3.0,not fastened to the machine
+305,tools and test pieces,lay in,Sole plate,N01_035,1,,,,,,,,,,,,,36.02,crane,Machines/N01/drawings.pdf,17,12.0,not fastened to the machine
+306,tools and test pieces,lay in,Land 34 keeper toe-11,N01_036,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+307,tools and test pieces,lay in,Land 34 keeper toe-11,N01_037,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+308,tools and test pieces,lay in,Land 39 keeper toe11,N01_038,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+309,tools and test pieces,lay in,Land 39 keeper toe11,N01_039,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+310,tools and test pieces,lay in,Rail bar 1,N01_045,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
+311,tools and test pieces,lay in,Rail bar 2,N01_046,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
+312,tools and test pieces,lay in,Travel stop 1,N01_076,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
+313,tools and test pieces,lay in,Travel stop 2,N01_077,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
+314,tools and test pieces,lay in,Floor packer 1,N01_078,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+315,tools and test pieces,lay in,Floor packer 2,N01_079,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+316,tools and test pieces,lay in,Floor packer 3,N01_080,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+317,tools and test pieces,lay in,Floor packer 4,N01_081,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+318,tools and test pieces,lay in,Floor packer 5,N01_082,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+319,tools and test pieces,lay in,Floor packer 6,N01_083,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+320,tools and test pieces,lay in,Floor packer 7,N01_084,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+321,tools and test pieces,lay in,Floor packer 8,N01_085,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+322,tools and test pieces,lay in,Floor packer 9,N01_086,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+323,tools and test pieces,lay in,Floor packer 10,N01_087,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+324,tools and test pieces,lay in,jig J11,Jigs_J11,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+325,tools and test pieces,lay in,jig J12,Jigs_J12,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+326,tools and test pieces,screw together,Floor packer 1,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+327,tools and test pieces,screw together,Floor packer 10,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+328,tools and test pieces,screw together,Floor packer 2,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+329,tools and test pieces,screw together,Floor packer 3,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+330,tools and test pieces,screw together,Floor packer 4,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+331,tools and test pieces,screw together,Floor packer 5,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+332,tools and test pieces,screw together,Floor packer 6,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+333,tools and test pieces,screw together,Floor packer 7,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+334,tools and test pieces,screw together,Floor packer 8,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+335,tools and test pieces,screw together,Floor packer 9,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+336,tools and test pieces,screw together,Sole plate,,,Land 34 keeper toe-11,,,4 x M4x12,4,not in brackets.csv 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+337,tools and test pieces,screw together,Sole plate,,,Land 39 keeper toe11,,,4 x M4x12,4,not in brackets.csv 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+338,tools and test pieces,screw together,Rail bar 1,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+339,tools and test pieces,screw together,Rail bar 2,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+340,tools and test pieces,screw together,Travel stop 1,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+341,tools and test pieces,screw together,Travel stop 2,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+342,tools and test pieces,screw together,keeper lip-11,,,deck,,,2 x M3x8,2,not in brackets.csv 19,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+343,tools and test pieces,screw together,keeper lip11,,,deck,,,2 x M3x8,2,not in brackets.csv 20,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+344,tools and test pieces,screw together,kept foot,,,deck,,,4 x M4x10,4,not in brackets.csv 21,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+345,tools and test pieces,screw together,locator cheek-1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+346,tools and test pieces,screw together,locator cheek-11,,,deck,,,2 x M4x10,2,not in brackets.csv 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+347,tools and test pieces,screw together,locator cheek1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+348,tools and test pieces,screw together,locator cheek11,,,deck,,,2 x M4x10,2,not in brackets.csv 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+349,tools and test pieces,screw together,kept foot,,,keeper lip-11,,,2 x M4x10,2,not in brackets.csv 26,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+350,tools and test pieces,screw together,kept foot,,,keeper lip11,,,2 x M4x10,2,not in brackets.csv 27,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+351,tools and test pieces,screw together,keeper toe-11,,,kept foot,,,2 x M3x10,2,not in brackets.csv 28,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+352,tools and test pieces,screw together,keeper toe11,,,kept foot,,,7 x M3x10,7,not in brackets.csv 29,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,2.4,"tool or test piece, not in the order of the machine"
+353,wiring,run and connect the wires,N01,,,,,,,,,,,,,,,,,Machines/N01/schematic.pdf,1,0,wire by wire after Machines/N01/wires.csv. Pull and prove each one

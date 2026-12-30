@@ -42,7 +42,10 @@ BENCH = (
     'clamp on the bench',
 )
 SCREW = ('screw on', 'screws of the machine parts')
-KNOWN = {*PAIR, *BENCH, *SCREW, TOGETHER}
+NOW = 'put together now'  # two parts without a screw between them, at this place of the order and not earlier
+KNOWN = {*PAIR, *BENCH, *SCREW, TOGETHER, NOW}
+DOWEL = 'drill, ream and press in the dowels'
+WORD = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
 WAY = {('x', 1): 'from the left (towards +x)', ('x', -1): 'from the right (towards -x)', ('y', 1): 'from the front (towards +y)', ('y', -1): 'from the back (towards -y)', ('z', 1): 'from below', ('z', -1): 'from above'}  # fmt: skip
 KEY = {'cap': {1.6: 1.5, 2: 1.5, 2.5: 2, 3: 2.5, 4: 3, 5: 4, 6: 5, 8: 6, 10: 8, 12: 10}, 'flat': {2: 1.3, 2.5: 1.5, 3: 2, 4: 2.5, 5: 3, 6: 4, 8: 5, 10: 6}, 'grub': {3: 1.5, 4: 2, 5: 2.5, 6: 3, 8: 4}}  # fmt: skip
 HEAD = {
@@ -302,6 +305,26 @@ def each(m, r):
     return n
 
 
+def M_(m):
+    return [r['part'] for r in table('FirstLine/Making/parts.csv', 'part', 'place') if r['place'] == m]
+
+
+def one_part(m):
+    """{number: number of the part that is made} for the brackets that are milled together with another one. Such a bracket has no size in Stages/adapters.csv, it is only a place on the other one."""
+    R = {r['no']: r for r in of('Stages/adapters.csv', m, 'no', 'size', 'solid') if r['no']}
+    out = {}
+    for n, r in R.items():
+        if r['size']:
+            continue
+        v = re.search(r'one part with (J\d+)', r['solid'])
+        if not v or v[1] not in R or not R[v[1]]['size']:
+            raise Fault(
+                f"{m}: bracket {n} of Stages/adapters.csv has no size, and \"{r['solid']}\" names no part that is made"
+            )
+        out[n] = v[1]
+    return out
+
+
 def things(m, X=None):
     """Everything that a person holds in the hand to build machine m. X: undo.model, to name the body of each part."""
     out = []
@@ -396,18 +419,21 @@ def things(m, X=None):
                     'loose' if work else '',
                     r['role'],
                 )
+    with_ = one_part(m)
     for r in of('Stages/adapters.csv', m, 'no', 'item', 'to', 'volume_cm3', 'material', 'role'):
         made = next((p for p in M if p == r['no'] or p.startswith(r['no'] + '_')), '')
-        if made:
+        if made and r['no'] not in with_:
+            all_ = [r] + [q for q in of('Stages/adapters.csv', m) if with_.get(q['no']) == r['no']]
             add(
                 f"bracket {r['no']} ({r['role']} of {r['item']})",
                 '',
                 left[made],
-                num(r['volume_cm3']) * density(r['material']) / 1000,
+                sum(num(q['volume_cm3']) for q in all_) * density(r['material']) / 1000,
                 made,
                 r['no'],
                 '',
                 'bracket',
+                f"one part with the places {' and '.join(q['no'] for q in all_[1:])}" if all_[1:] else '',
             )
     for r in table('Stages/stageparts.csv', 'name', 'axis', 'item', 'role', 'kg', 'note'):
         if r['name'] in M:
@@ -547,6 +573,25 @@ def _json(path):
 # ---------------------------------------------------------------- the rows of brackets.csv
 
 
+def bracket_screws(m, live):
+    """The screws of fixings.csv for this machine that do not stand in screws.csv as well. A screw of a bracket on the holes of a drawn part may stand in both: it is one screw."""
+    A = [r for r in live if r.get('replaced')]
+    out, used = [], set()
+    for q in of('Stages/fixings.csv', m, 'clear_part', 'thread_part', 'M', 'length', 'along', 'x', 'y', 'z'):
+        for i, r in enumerate(A):
+            if i in used or r['replaced'] not in (q['clear_part'], q['thread_part']):
+                continue
+            if r['axis'] != q['along'] or num(r['M']) != num(q['M']):
+                continue
+            off = {k: abs(num(q[k]) - num(r[k])) for k in 'xyz'}
+            if off.pop(r['axis']) < 25 and max(off.values()) < 0.3:
+                used.add(i)
+                break
+        else:
+            out.append(q)
+    return out
+
+
 def build_rows(m, X=None):
     """The rows of brackets.csv, each with: n (its number), list [(pieces, screw, M, torque, head)]. The old form has no screws of the machine parts: they come from screws.csv then."""
     path = f'Machines/{m}/brackets.csv'
@@ -563,7 +608,20 @@ def build_rows(m, X=None):
         'dowels',
         'clamp_N',
     )
-    S = table(f'Machines/{m}/screws.csv', 'joint', 'head_part', 'thread_part', 'axis', 'driver_side', 'M', 'L', 'style')
+    S = table(
+        f'Machines/{m}/screws.csv',
+        'joint',
+        'head_part',
+        'thread_part',
+        'x',
+        'y',
+        'z',
+        'axis',
+        'driver_side',
+        'M',
+        'L',
+        'style',
+    )
     marked = bool(S) and 'replaced' in S[0]
     to = {r['no']: r['to'] for r in of('Stages/adapters.csv', m, 'no', 'to', 'joint')}
     unsure = 0
@@ -618,10 +676,7 @@ def build_rows(m, X=None):
             for i, j in enumerate(j for r in reversed(undo.machine(m)[5]) for j in r if j[0] != 'later')
         ]
     out, filled, given = [], set(), C.Counter()
-    fixed = C.Counter(
-        frozenset((r['clear_part'], r['thread_part']))
-        for r in of('Stages/fixings.csv', m, 'clear_part', 'thread_part', 'M', 'length')
-    )
+    fixed = C.Counter(frozenset((r['clear_part'], r['thread_part'])) for r in bracket_screws(m, live))
     loose = {r['name'] for r in table(f'Machines/{m}/parts.csv', 'name', 'role') if 'loose' in r['role']}
     for r in T:
         r = dict(r)
@@ -653,11 +708,26 @@ def build_rows(m, X=None):
                 raise Fault(f"{path} step {r['step']}: {r['part']} onto {r['onto']} has no screws in screws.csv")
             r.update(from_screws(pair[k]), note='')
             filled.add(k)
+        # dowels: joints.csv has those of the drawn parts, the note of the row has those of the brackets
+        r['dowels'] = pins(j for j in J if frozenset((j['name_a'], j['name_b'])) == k) if r['do'] in SCREW else []
+        n, note = told(r['note'], f"{path} step {r['step']}")
+        if n and r['dowels'] and n != r['dowels']:
+            raise Fault(f"{path} step {r['step']}: the note has the dowels {n}, joints.csv has {r['dowels']}")
+        r['dowels'] = r['dowels'] or n
+        if r['do'] in SCREW:
+            r['note'] = note
         if r['do'] in SCREW:
             given[k] += sum(q[0] for q in r['list'])
         if r['do'] == TOGETHER and (r['onto'] or r['screws']):
             raise Fault(f"{path} step {r['step']}: a drive that is put together has no screws and nothing to go onto")
         out.append(r)
+    late = {}  # a pair with several rows gets its dowels once, after the last one
+    for r in out:
+        if r['dowels']:
+            k = frozenset((r['part'], r['onto']))
+            if k in late:
+                late[k]['dowels'] = []
+            late[k] = r
     # screws of tools and test pieces: nobody needs an order for them, they go together on the bench. Any other pair without a row is a gap of brackets.csv
     gaps = []
     for k in sorted(pair, key=sorted):
@@ -682,6 +752,7 @@ def build_rows(m, X=None):
                 n=step,
                 tool='',
                 do='loose' if free else 'gap',
+                dowels=pins(j for j in J if frozenset((j['name_a'], j['name_b'])) == k),
                 part=a,
                 onto=b,
                 **from_screws(pair[k]),
@@ -689,6 +760,38 @@ def build_rows(m, X=None):
             )
         )
     return out, J, live, new, gaps, unsure
+
+
+def pins(J):
+    """[(pieces, size)] of the dowels of these joints: joints.csv says 2x5."""
+    return [(int(n), f'{float(d):g} mm') for j in J if j['dowels'] for n, d in [j['dowels'].split('x')]]
+
+
+def told(note, where):
+    """The dowels that a note of brackets.csv asks for as [(pieces, size)], and the note without them."""
+    v = re.search(r'[;.,]?\s*\b(?:Then )?(\w+) dowels? (\d+(?:\.\d+)?) mm[^;]*', note, re.I)
+    if v:
+        out, note = v[1], (note[: v.start()] + note[v.end() :]).strip(' ;')
+        size_ = f'{float(v[2]):g} mm'
+    elif v := re.search(
+        r'\b(\w+) (\d+) mm dowel pins? drilled through both after curing where the face is (\d+) mm', note
+    ):
+        out, size_ = v[1], f'{v[2]} mm'
+        face = re.search(r'Face (\d+)x(\d+) mm', note)
+        if not face:
+            raise Fault(f'{where}: the dowels depend on the face, and the note has no face')
+        if min(int(face[1]), int(face[2])) < int(v[3]):
+            return [], note
+    elif v := re.search(r'\b(\w+) dowel pins? (\d+) m6 x (\d+)', note):
+        out, size_ = v[1], f'{v[2]}x{v[3]}'
+    elif re.search('dowel pin|dowels', note):
+        raise Fault(f'{where}: cannot read the dowels in "{note}"')
+    else:
+        return [], note
+    n = WORD.get(out.lower()) or (int(out) if out.isdigit() else 0)
+    if not n:
+        raise Fault(f'{where}: how many dowels are "{out}"?')
+    return [(n, size_)], note
 
 
 def from_screws(v):
@@ -820,6 +923,7 @@ def make(m, X=None):
         s.kg[s.g(n)] = s.kg.get(s.g(n), 0) + k
     spot = lambda name: next(iter(X.nodes(name)), None) if name else None
 
+    bodies = {b[0] for b in X.B}
     # what the bodies are asked: the screws in their order, and the links without a screw
     by = C.defaultdict(list)
     for (a, b, x, y), S in X.J.items():
@@ -829,6 +933,9 @@ def make(m, X=None):
         if r['do'] == TOGETHER:
             h = s.halves[r['part']]
             events.append((r['n'], [(h[0], x, []) for x in h[1:]]))
+        elif r['do'] == NOW:
+            a, b = spot(r['part']), spot(r['onto'])
+            events.append((r['n'], [(a, b, [])] if a in bodies and b in bodies else []))
         elif r['do'] in SCREW:
             k = frozenset((r['part'], r['onto']))
             link = by.get(k)
@@ -872,7 +979,6 @@ def make(m, X=None):
                     src=f"joint {j['key']}",
                 )
             )
-    bodies = {b[0] for b in X.B}
     glue = [(a, b, '') for a, b in sorted(X.free)]  # sorted: the list has to come out the same each time
     for w in work:
         w['done'] = False
@@ -907,9 +1013,14 @@ def make(m, X=None):
         (f"drive {n.split(' of ', 1)[1]}" for _ in (0,) if ' of ' in n), f'unit {s.unit(n)}' if s.unit(n) else ''
     )
 
+    with_ = one_part(m)
+
     def row(**k):
         r = dict.fromkeys(COLS, '')
         r.update({a: b for a, b in k.items() if b is not None})
+        for c in ('part', 'onto'):
+            if r[c] in with_:
+                r[c] = f'{with_[r[c]]} at the place {r[c]}'
         kg = float(r['kg'] or 0)
         n = int(r['screw_pieces'] or 0)
         r['lift'] = lift(kg)
@@ -1122,6 +1233,15 @@ def make(m, X=None):
                 note='move it by hand from end to end: it runs evenly',
                 minutes=2,
             )
+        elif r['do'] == NOW:
+            row(
+                **dict(
+                    {a: v for a, v in base.items() if a != 'side'},
+                    **{a: v for a, v in f.items() if a != 'note'},
+                    do=NOW,
+                )
+            )
+            extra(more)
         else:
             moves = any(s.f(n) in move for n in (spot(r['part']), spot(r['onto'])) if n)
             for i, (n, x, M, t, h) in enumerate(r['list']):
@@ -1244,6 +1364,32 @@ def make(m, X=None):
                 screw_rows=src(r),
                 note=r['note'],
             )
+    # the dowels are a step of their own, when the screws hold or the glue has cured
+    for r in R:
+        i = max((i for i, q in enumerate(rows) if q['screw_rows'] == src(r)), default=None)
+        for n, d in r['dowels'] if i is not None else ():
+            row(
+                group=rows[i]['group'],
+                do=DOWEL,
+                part=r['part'],
+                onto=r['onto'],
+                item=f'dowel pin {d}',
+                pieces=n,
+                screw_rows=src(r),
+                tool=f"drill, reamer {re.match(r'[0-9.]+', d)[0]} H7",
+                note='through both parts, '
+                + (
+                    'after the screws have their torque'
+                    if r['list'] or 'screw' in r['note']
+                    else 'after the glue has cured overnight'
+                )
+                + ('' if 'x' in d else '. No list has the length: take it from the two drawings'),
+                minutes=3 * n,
+            )
+            rows.insert(i + 1, rows.pop())
+            when.update({g: k + 1 for g, k in when.items() if k > i + 1})
+    for i, r in enumerate(rows):
+        r['step'] = i + 1
     if _read(f'Machines/{m}/wires.csv') and m not in OVERRIDE:
         row(
             group='wiring',
@@ -1553,7 +1699,7 @@ def errors(m, rows, play=None):
     have, at = C.defaultdict(C.Counter), {}
     for i, r in enumerate(rows):
         v = bracket(r['screw_rows'])
-        if v is not None:
+        if v is not None and r['do'] != DOWEL:
             at.setdefault(v, i)
             if r['screw_pieces']:
                 have[v][r['screws'].split(' x ', 1)[1], num(r['torque_Nm'])] += int(r['screw_pieces'])
@@ -1567,13 +1713,27 @@ def errors(m, rows, play=None):
     [say(f'step {n} is not in brackets.csv') for n in at if n not in {r['n'] for r in R}]
     cut = lambda x: re.match(r'M[\d.]+x[\d.]+', x)[0]
     want = C.Counter(cut(f"M{r['M']}x{r['L']}") for r in live) + C.Counter(
-        cut(f"M{r['M']}x{r['length']}") for r in of('Stages/fixings.csv', m, 'M', 'length')
+        cut(f"M{r['M']}x{r['length']}") for r in bracket_screws(m, live)
     )
     total = C.Counter()
     for c in have.values():
         for (x, _), n in c.items():
             total[cut(x)] += n
     [say(t) for t in differ('screws in all', want, total)]
+    want, total = C.Counter(), C.Counter()
+    for r in R:
+        for n, d in r['dowels']:
+            want[d] += n
+    ask = C.Counter()
+    for n, d in pins(J):
+        ask[d] += n
+    [say(f'dowels {d}: joints.csv has {n}, the rows have {want[d]}') for d, n in ask.items() if want[d] < n]
+    for i, r in enumerate(rows):
+        if r['do'] == DOWEL:
+            total[r['item'].removeprefix('dowel pin ')] += n_(r)
+            if any(q['screw_rows'] == r['screw_rows'] and q['do'] != DOWEL for q in rows[i + 1 :]):
+                say(f"step {r['step']}: the dowels go in before the joint holds")
+    [say(t) for t in differ('dowels', want, total)]
     if not new:
         say(
             f'Machines/{m}/brackets.csv has the old form: {sum(g[2] for g in gaps)} screws have no row in it'
@@ -1585,6 +1745,15 @@ def errors(m, rows, play=None):
         )
     else:
         [say(f'brackets.csv has no row for the {n} screws of {a} and {b}') for a, b, n in gaps]
+
+    # two brackets that the calculation has as one block, and that are made as two
+    made = {p.split('_')[0] for p in M_(m)}
+    joined = {frozenset((r['part'], r['onto'])) for r in R}
+    for a, b in json_table('Stages/one_piece.json'):
+        if {a, b} <= made and frozenset((a, b)) not in joined:
+            say(
+                f'{a} and {b} are one piece in Stages/one_piece.json, and FirstLine/Making/parts.csv makes two. Nothing joins them'
+            )
 
     # a drive is complete before it goes in, or exactly where brackets.csv puts it together
     apart = {r['part']: r['n'] for r in R if r['do'] == TOGETHER}
@@ -1628,9 +1797,16 @@ def errors(m, rows, play=None):
         there |= {r['part'], r['part'].removeprefix('bracket ').split(' ')[0]} if n_(r) else set()
         if r['screw_rows'].startswith('brackets') and r['screw_pieces'] and r['group'] == 'machine':
             for n in (r['part'], r['onto']):
+                n = re.sub(r'^(J\d{3}) at the place J\d{3}$', r'\1', n)
                 q = P.get(n)
                 if (q and q['make'] == 'MAKE' or re.fullmatch(r'J\d{3}', n)) and n not in there:
                     say(f"step {r['step']}: {n} takes a screw before it is there")
+    with_ = one_part(m)
+    for r in rows:
+        for c in ('part', 'onto', 'item'):
+            v = re.match(r'(?:bracket )?(J\d{3})\b', r[c])
+            if v and v[1] in with_:
+                say(f"step {r['step']}: {v[1]} is a place on {with_[v[1]]} and no part of its own")
     if play:
         [say(f'{t}') for t in replay(rows, play)]
     return bad
@@ -1802,6 +1978,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 
 ## What is missing
 
+- Dowels: `joints.csv` and the notes of `brackets.csv` ask for them, and each has a step here. Where the row has no length, no list has one. Look into `FirstLine/order.csv` whether they are ordered.
 - `no list has them` in `screw_rows`: the screws that hold a rail on its bar, and those of the flange of a ball nut. The bar and the block have the threads, but no list and no order has the screws. Their length depends on the rail and the nut that are delivered.
 - The torque screwdriver from 0.05 to 0.6 Nm and the thread lock are only in these lists. Look into `FirstLine/order.csv` whether they are ordered.
 
@@ -1914,7 +2091,7 @@ def made_up():
         new=new,
         B=B,
         f=lambda x: x,
-        nodes=lambda t: [n for n in box if say(n) == t],
+        nodes=lambda t: ['J001'] if t == 'J002' else [n for n in box if say(n) == t],
         J=J,
         free={
             ('rail of Z drive', 'motor of Z drive'),
@@ -1926,8 +2103,8 @@ def made_up():
     T = {
         f'Machines/{m}/parts.csv': [dict(no=f'00{i}', name=n, ids=str(i), make='MAKE', kg=k, role='mechanical') for i, (n, k) in enumerate((('Plate', '40'), ('Post', '2'), ('Slide', '0.1'), ('Lid', '0.5')), 1)],
         f'Machines/{m}/purchased.csv': [],
-        f'Machines/{m}/joints.csv': [dict(key=k, part_a=a, part_b=b, name_a=names.get('p' + a, ''), name_b=names.get('p' + b, 'ghost rail'), type='screw', screw='M4x12', n='1', dowels='', clamp_N='4800', fit='', replaced=r) for k, a, b, r in (('T1', '1', '2', ''), ('T2', '1', '4', ''), ('T3', '2', '9', 'yes'), ('T4', '2', '9', 'J001'))],
-        f'Machines/{m}/screws.csv': [dict(joint=k, head_part=a, thread_part=b, axis='z', driver_side='1', M='4', L='12', style='counterbore', replaced=r) for k, a, b, r in (('T1', '1', '2', ''), ('T2', '1', '4', ''), ('T3', '2', '9', 'yes'), ('T4', '2', '9', 'J001'))],
+        f'Machines/{m}/joints.csv': [dict(key=k, part_a=a, part_b=b, name_a=names.get('p' + a, ''), name_b=names.get('p' + b, 'ghost rail'), type='screw', screw='M4x12', n='1', dowels='2x5' if k == 'T4' else '', clamp_N='4800', fit='', replaced=r) for k, a, b, r in (('T1', '1', '2', ''), ('T2', '1', '4', ''), ('T3', '2', '9', 'yes'), ('T4', '2', '9', 'J001'))],
+        f'Machines/{m}/screws.csv': [dict(joint=k, head_part=a, thread_part=b, x=x, y=y, z=z, axis=v, driver_side='1', M='4', L='12', style='counterbore', replaced=r) for k, a, b, r, v, x, y, z in (('T1', '1', '2', '', 'z', '10', '50', '0'), ('T2', '1', '4', '', 'z', '65', '50', '0'), ('T3', '2', '9', 'yes', 'x', '30', '40', '90'), ('T4', '2', '9', 'J001', 'x', '30', '65', '100'))],
         f'Machines/{m}/brackets.csv': [
             row('1', 'screws of the machine parts', 'Plate', 'Post', '1 x M4x12', '1.6', 'from below', 'screwdriver', '(10, 50, 0)', ''),
             row('2', 'screw on', 'J001', 'Post', '1 x M5x16', '4.8', 'from the right (towards -x)', 'screwdriver', '(30, 35, 100)', ''),
@@ -1935,13 +2112,15 @@ def made_up():
             row('4', TOGETHER, 'Z drive', '', '', '', '', '', '', ''),
             row('5', 'screw on', 'Slide', 'carriage of Z drive', '1 x M2x6', '0.2', 'from the right (towards -x)', 'screwdriver', '(60, 50, 70)', ''),
             row('6', 'screws of the machine parts', 'Plate', 'Lid', '1 x M4x12', '1.6', 'from below', 'screwdriver', '(65, 50, 0)', ''),
-            row('7', 'screw on', 'J001', 'Post', '1 x M4x12', '1.6', 'from the right (towards -x)', 'hand key', '(30, 65, 100)', 'holes of the drawn part'),
+            row('7', 'screw on', 'J001', 'Post', '1 x M4x12', '1.6', 'from the right (towards -x)', 'hand key', '(30, 65, 100)', 'parts of the machine: joints.csv, screws.csv. Then two dowels 5 mm, drilled and reamed through both'),
+            row('8', NOW, 'motor of Z drive', 'Post', '', '', '', '', '', ''),
         ],
         'FirstLine/Making/parts.csv': [dict(part=p, place=m, pieces='1', material='EN AW-6082', drawing=f) for p, f in [(f'{m}_00{i}', 'test.pdf') for i in (1, 2, 3, 4)] + [('J001', 'test.pdf'), ('TEST_plate', 'test.pdf')]],
         'data/sheets.csv': [dict(part=p, file='test.pdf', page=str(i)) for i, p in enumerate([f'{m}_00{i}' for i in (1, 2, 3, 4)] + ['J001', 'TEST_plate'], 1)],
-        'Stages/adapters.csv': [dict(machine=m, no='J001', item='Z drive', to='Post', volume_cm3='40', material='aluminium', role='rail', joint='planned holes')],
+        'Stages/adapters.csv': [dict(machine=m, no='J001', item='Z drive', to='Post', volume_cm3='40', material='aluminium', role='rail', joint='planned holes', size='10x40x120', solid='clean')],
         'Stages/stageparts.csv': [dict(name='TEST_plate', axis='TEST/Z1', item='Z drive', role='motor plate', kg='0.1', note='')],
-        'Stages/fixings.csv': [dict(machine=m, M=a, length=b, clear_part=c, thread_part=d) for a, b, c, d in (('5', '16', 'J001', 'Post'), ('3', '12', 'rail of Z drive', 'J001'), ('2', '6', 'Slide', 'carriage of Z drive'))],
+        'Stages/fixings.csv': [dict(machine=m, M=a, length=b, clear_part=c, thread_part=d, along='x', x=x, y=y, z=z) for a, b, c, d, x, y, z in (('5', '16', 'J001', 'Post', '30', '35', '100'), ('3', '12', 'rail of Z drive', 'J001', '36', '50', '30'), ('2', '6', 'Slide', 'carriage of Z drive', '60', '50', '70'))],
+        'Stages/one_piece.json': [['J001', 'J002']],
         'Parts/mechanics.csv': [dict(machine=m, axis='TEST/Z1', item='Z drive', role=r, part_number=n, quantity='1', made_here='', detail=d, note='') for r, n, d in (('rail', 'MGN9 rail 120 mm', ''), ('carriage', 'MGN9C carriage', ''), ('belt', 'CDTC-P1-S3M-100-150', 'closed, S3M, centre distance 45 mm'))],
         'FirstLine/Electrical/drives.csv': [dict(machine=m, axis='TEST/Z1', motor_label='TEST/Z1 Z drive', motor='CS-42', kit='42CME06', brake='')],
     }  # fmt: skip
@@ -1972,12 +2151,18 @@ def test():
             sheet_index.cache_clear()
 
     def built():
-        rows, fact = make(m, made_up()[1])
+        X = made_up()[1]
+        if len(OVERRIDE['Stages/adapters.csv']) > 1:  # undo.py takes the names of fixings.csv
+            X.J = {
+                tuple('J002' if i == 3 and k[2] == 'rail of Z drive' else v for i, v in enumerate(k)): q
+                for k, q in X.J.items()
+            }
+        rows, fact = make(m, X)
         return text(rows), fact
 
-    def expect(what, word, change=None, spoil=None, raw=False):
+    def expect(what, word, change=None, spoil=None, raw=False, good=False):
         nonlocal n
-        n += 1
+        n += not good
         try:
             with tables(change if not raw else None):
                 rows, fact = built()
@@ -1994,7 +2179,7 @@ def test():
                 bad = errors(m, rows, fact)
         except Fault as e:
             bad = [str(e)]
-        if not any(word in b for b in bad):
+        if bad if good else not any(word in b for b in bad):
             missed.append(f'{what}: expected "{word}", found {bad[:3] or "nothing"}')
 
     with tables():
@@ -2051,6 +2236,89 @@ def test():
         'screws in all: M4x12 2 instead of 3',
         None,
         drop(screw_rows='brackets 7'),
+    )
+    expect(
+        'the screw of a bracket on old holes twice in the list',
+        'screws in all: M4x12 4 instead of 3',
+        None,
+        twice(screw_rows='brackets 7'),
+    )
+    expect(
+        'the screw of a bracket on old holes twice in brackets.csv',
+        'screws in all: M4x12 4 instead of 3',
+        lambda Y: Y[B].insert(7, dict(Y[B][6], step='9')),
+    )
+    F = 'Stages/fixings.csv'
+    double = lambda Y: Y[F].append(dict(Y[F][0], M='4', length='12', y='65'))
+    expect('one screw in both files is one screw', '', double, good=True)
+    expect(
+        'a screw in both files, and twice in the list',
+        'screws in all: M4x12 4 instead of 3',
+        double,
+        twice(screw_rows='brackets 7'),
+    )
+    expect(
+        'a second screw at another place of the same bracket',
+        'has no row for the 1 screws',
+        lambda Y: Y[F].append(dict(Y[F][0], M='4', length='12', y='55')),
+    )
+    expect('the dowels are lost', 'dowels: 5 mm 0 instead of 2', None, drop(do=DOWEL))
+    expect(
+        'the dowels before the screws',
+        'the dowels go in before the joint holds',
+        None,
+        shift(dict(do=DOWEL), dict(screw_rows='brackets 7')),
+    )
+    expect('other dowels in the note', 'joints.csv has', step(6, note='Then three dowels 5 mm, drilled'))
+    glue3 = 'glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. '
+    joint8 = lambda note: lambda Y: Y[B][7].update(do='glue in the machine', note=note)
+    expect('the dowels of a glued joint', '', joint8(glue3 + 'Face 14x48 mm'), good=True)
+    expect(
+        'they are lost',
+        'dowels: 3 mm 0 instead of 2',
+        joint8(glue3 + 'Face 14x48 mm'),
+        drop(do=DOWEL, item='dowel pin 3 mm'),
+    )
+    expect('no face for them', 'the note has no face', joint8(glue3))
+    expect('dowels that nobody can read', 'cannot read the dowels', joint8('with dowels'))
+    expect('the row put together now is lost', 'brackets.csv step 8', None, drop(do=NOW))
+    expect(
+        'one block made as two',
+        'Nothing joins them',
+        lambda Y: [
+            Y[P].append(dict(Y[P][4], part='J002')),
+            Y['Stages/adapters.csv'].append(dict(Y['Stages/adapters.csv'][0], no='J002')),
+            Y['data/sheets.csv'].append(dict(Y['data/sheets.csv'][4], part='J002')),
+        ],
+    )
+    A = 'Stages/adapters.csv'
+
+    def block(Y, solid='one part with J001', size=''):
+        """J002 is milled together with J001: the slide of the rail stands on it in brackets.csv."""
+        Y[A].append(dict(Y[A][0], no='J002', size=size, solid=solid, volume_cm3='10', joint='same piece'))
+        Y[B][2].update(onto='J002', note='J002 is one part with J001')
+        Y[F][1].update(thread_part='J002')
+
+    expect('a bracket that is one part with another one', '', block, good=True)
+    expect(
+        'such a bracket as a part of its own',
+        'J002 is a place on J001 and no part of its own',
+        block,
+        lambda rows: rows.insert(
+            at(rows, item='J001') + 1, dict(rows[at(rows, item='J001')], part='bracket J002 (rail)', item='J002')
+        ),
+    )
+    expect('a bracket without a size', 'names no part that is made', lambda Y: block(Y, solid='clean'))
+    expect(
+        'one part with a bracket that does not exist',
+        'names no part that is made',
+        lambda Y: block(Y, solid='one part with J009'),
+    )
+    expect(
+        'the part that is made is lost',
+        'made part: J001 0 instead of 1',
+        block,
+        put(where=dict(item='J001'), pieces=''),
     )
     expect(
         'a mark that is no bracket',

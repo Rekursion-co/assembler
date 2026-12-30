@@ -18,6 +18,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 
 ## What is missing
 
+- Dowels: `joints.csv` and the notes of `brackets.csv` ask for them, and each has a step here. Where the row has no length, no list has one. Look into `FirstLine/order.csv` whether they are ordered.
 - `no list has them` in `screw_rows`: the screws that hold a rail on its bar, and those of the flange of a ball nut. The bar and the block have the threads, but no list and no order has the screws. Their length depends on the rail and the nut that are delivered.
 - The torque screwdriver from 0.05 to 0.6 Nm and the thread lock are only in these lists. Look into `FirstLine/order.csv` whether they are ordered.
 
@@ -45,31 +46,31 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 | [A-Service-holder](A-Service-holder.csv), [pictures](A-Service-holder.pdf) | 1 | 158 | 101 | 117 | 6.1 | 12.1 | 0 |
 | [C-Board-production](C-Board-production.csv), [pictures](C-Board-production.pdf) | 1 | 160 | 93 | 144 | 7.9 | 11.2 | 0 |
 | [C-Passive-scanner](C-Passive-scanner.csv), [pictures](C-Passive-scanner.pdf) | 1 | 201 | 118 | 196 | 9.9 | 14.4 | 0 |
-| [E-Drive](E-Drive.csv), [pictures](E-Drive.pdf) | 1 | 112 | 74 | 144 | 4.1 | 6.5 | 0 |
+| [E-Drive](E-Drive.csv), [pictures](E-Drive.pdf) | 1 | 113 | 76 | 144 | 4.2 | 6.5 | 0 |
 | [E-Harness](E-Harness.csv), [pictures](E-Harness.pdf) | 1 | 134 | 89 | 153 | 6.3 | 8.2 | 0 |
-| [H-Assembly-jig](H-Assembly-jig.csv), [pictures](H-Assembly-jig.pdf) | 1 | 146 | 101 | 142 | 5.8 | 8.8 | 0 |
+| [H-Assembly-jig](H-Assembly-jig.csv), [pictures](H-Assembly-jig.pdf) | 1 | 147 | 103 | 142 | 5.9 | 8.8 | 0 |
 | [H-Finger-jig](H-Finger-jig.csv), [pictures](H-Finger-jig.pdf) | 1 | 62 | 43 | 40 | 2.9 | 1.1 | 0 |
 | [H-Form-press](H-Form-press.csv), [pictures](H-Form-press.pdf) | 1 | 108 | 84 | 121 | 4.6 | 11.7 | 0 |
-| [H-Polymer](H-Polymer.csv), [pictures](H-Polymer.pdf) | 1 | 290 | 204 | 291 | 14.0 | 15.1 | 0 |
-| [H-Stock-saw](H-Stock-saw.csv), [pictures](H-Stock-saw.pdf) | 1 | 165 | 106 | 175 | 7.2 | 11.6 | 0 |
+| [H-Polymer](H-Polymer.csv), [pictures](H-Polymer.pdf) | 1 | 292 | 208 | 291 | 14.2 | 15.1 | 0 |
+| [H-Stock-saw](H-Stock-saw.csv), [pictures](H-Stock-saw.pdf) | 1 | 167 | 110 | 175 | 7.4 | 11.6 | 0 |
 | [L-Dispatch-station](L-Dispatch-station.csv), [pictures](L-Dispatch-station.pdf) | 1 | 61 | 37 | 83 | 2.5 | 5.2 | 0 |
-| [L-Issue-rack](L-Issue-rack.csv), [pictures](L-Issue-rack.pdf) | 1 | 120 | 66 | 121 | 6.2 | 14.5 | 0 |
+| [L-Issue-rack](L-Issue-rack.csv), [pictures](L-Issue-rack.pdf) | 1 | 121 | 68 | 121 | 6.3 | 14.5 | 0 |
 | [L-Lot-gate](L-Lot-gate.csv), [pictures](L-Lot-gate.pdf) | 1 | 47 | 29 | 66 | 1.8 | 4.6 | 0 |
-| [N01](N01.csv), [pictures](N01.pdf) | 1 | 351 | 249 | 533 | 15.0 | 92.9 | 4 |
+| [N01](N01.csv), [pictures](N01.pdf) | 1 | 353 | 253 | 533 | 15.2 | 92.9 | 4 |
 | [N02](N02.csv), [pictures](N02.pdf) | 24 | 53 | 40 | 55 | 1.8 | 3.3 | 0 |
 | [N03](N03.csv), [pictures](N03.pdf) | 1 | 112 | 78 | 131 | 4.9 | 12.5 | 0 |
-| [N04](N04.csv), [pictures](N04.pdf) | 1 | 127 | 84 | 155 | 4.9 | 39.9 | 1 |
+| [N04](N04.csv), [pictures](N04.pdf) | 1 | 129 | 88 | 155 | 5.1 | 39.9 | 1 |
 | [N07](N07.csv), [pictures](N07.pdf) | 1 | 291 | 237 | 238 | 11.2 | 13.0 | 0 |
 | [N08](N08.csv), [pictures](N08.pdf) | 1 | 197 | 134 | 220 | 8.9 | 21.2 | 0 |
-| [N09](N09.csv), [pictures](N09.pdf) | 1 | 228 | 127 | 257 | 11.3 | 23.9 | 0 |
+| [N09](N09.csv), [pictures](N09.pdf) | 1 | 232 | 135 | 257 | 11.7 | 23.9 | 0 |
 | [N10](N10.csv), [pictures](N10.pdf) | 1 | 175 | 126 | 130 | 8.7 | 16.0 | 0 |
-| [N11](N11.csv), [pictures](N11.pdf) | 1 | 150 | 103 | 136 | 5.4 | 11.5 | 0 |
-| [N12](N12.csv), [pictures](N12.pdf) | 1 | 58 | 37 | 109 | 2.6 | 54.4 | 1 |
+| [N11](N11.csv), [pictures](N11.pdf) | 1 | 151 | 105 | 136 | 5.5 | 11.5 | 0 |
+| [N12](N12.csv), [pictures](N12.pdf) | 1 | 59 | 39 | 109 | 2.7 | 54.4 | 1 |
 | [N13](N13.csv), [pictures](N13.pdf) | 1 | 89 | 59 | 119 | 3.6 | 15.9 | 0 |
-| [N14](N14.csv), [pictures](N14.pdf) | 1 | 155 | 108 | 220 | 7.3 | 19.5 | 0 |
-| [N16](N16.csv), [pictures](N16.pdf) | 1 | 337 | 261 | 348 | 15.7 | 18.7 | 0 |
+| [N14](N14.csv), [pictures](N14.pdf) | 1 | 157 | 112 | 220 | 7.5 | 19.5 | 0 |
+| [N16](N16.csv), [pictures](N16.pdf) | 1 | 340 | 267 | 348 | 16.0 | 18.7 | 0 |
 | [N17](N17.csv), [pictures](N17.pdf) | 1 | 197 | 250 | 376 | 9.2 | 17.2 | 0 |
 | [N18](N18.csv), [pictures](N18.pdf) | 1 | 488 | 337 | 654 | 21.1 | 124.1 | 4 |
-| [N19](N19.csv), [pictures](N19.pdf) | 1 | 189 | 117 | 150 | 8.6 | 13.5 | 0 |
+| [N19](N19.csv), [pictures](N19.pdf) | 1 | 190 | 119 | 150 | 8.7 | 13.5 | 0 |
 | [S-Reference-witness](S-Reference-witness.csv), [pictures](S-Reference-witness.pdf) | 1 | 98 | 67 | 174 | 3.8 | 17.6 | 0 |
 | [S-Utility-witness](S-Utility-witness.csv), [pictures](S-Utility-witness.pdf) | 1 | 71 | 51 | 87 | 3.0 | 7.8 | 0 |

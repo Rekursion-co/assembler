@@ -123,25 +123,26 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 122,machine,screw on,end stop,H-Assembly-jig_018,1,sole body 1,,above,2 x M4x16,2,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.05,,Machines/H-Assembly-jig/drawings.pdf,7,1.7,
 123,machine,screw on,magnetic holder25,1266240,1,beam,,the right,1 x M4x16,1,brackets 20,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.04,,,,1.4,
 124,machine,glue,H-Assembly-jig_R7_25 motor_pilot,,,drive Z servo,,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.57,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x32 mm. Leave it overnight"
-125,machine,screw on,datum-180,H-Assembly-jig_014,1,sole body 1,,above,2 x M2x10,2,brackets 21,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
-126,machine,screw on,datum60,H-Assembly-jig_016,1,sole body 1,,above,2 x M2x10,2,brackets 22,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
-127,machine,join,pinion of Z servo,,,bracket J138 (motor of Z servo),,the right,,,brackets 3,,,,,,,1.52,,,,3.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
-128,machine,screw on,datum-60,H-Assembly-jig_015,1,sole body 1,,above,2 x M2x10,2,brackets 23,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
-129,machine,screw on,datum180,H-Assembly-jig_017,1,sole body 1,,above,2 x M2x10,2,brackets 24,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
-130,machine,screw on,jaw-120,,,servo guide-120,load cell-120,above,4 x M4x12,4,brackets 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.13,,,,2.4,
-131,machine,screw on,jaw120,,,servo guide120,load cell120,above,4 x M4x12,4,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.13,,,,2.4,
-132,machine,screw on,end ram,H-Assembly-jig_013,1,end guide,,above,2 x M4x12,2,brackets 27,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/H-Assembly-jig/drawings.pdf,5,1.7,
-133,machine,more screws,bed,,,end guide,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-134,machine,more screws,bed,,,gap sensor-120,,,1 x M4x10,1,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-135,machine,more screws,bed,,,gap sensor120,,,1 x M4x10,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-136,machine,more screws,bed,,,servo guide-120,,,2 x M4x10,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-137,machine,more screws,bed,,,servo guide120,,,2 x M4x10,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-138,machine,more screws,sole body 2,,,end guide,,,1 x M3x10,1,not in brackets.csv 5,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,brackets.csv has no row for these screws
-139,machine,more screws,jaw-120,,,load cell-120,,,2 x M4x8,2,not in brackets.csv 6,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-140,machine,more screws,jaw120,,,load cell120,,,2 x M4x8,2,not in brackets.csv 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-141,tools and test pieces,lay in,coupon-120,H-Assembly-jig_020,1,,,,,,,,,,,,,1.66,,Machines/H-Assembly-jig/drawings.pdf,8,3.0,not fastened to the machine
-142,tools and test pieces,lay in,keyed splice,H-Assembly-jig_022,1,,,,,,,,,,,,,0.10,,Machines/H-Assembly-jig/drawings.pdf,10,3.0,not fastened to the machine
-143,tools and test pieces,lay in,captive M3 head-25,H-Assembly-jig_023,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
-144,tools and test pieces,lay in,captive M3 head25,H-Assembly-jig_024,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
-145,tools and test pieces,lay in,jig J03,Jigs_J03,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
-146,wiring,run and connect the wires,H-Assembly-jig,,,,,,,,,,,,,,,,,Machines/H-Assembly-jig/schematic.pdf,1,0,wire by wire after Machines/H-Assembly-jig/wires.csv. Pull and prove each one
+125,machine,"drill, ream and press in the dowels",rack of Z servo,dowel pin 3 mm,2,H-Assembly-jig_R7_25 body,,,,,brackets 2,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+126,machine,screw on,datum-180,H-Assembly-jig_014,1,sole body 1,,above,2 x M2x10,2,brackets 21,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
+127,machine,screw on,datum60,H-Assembly-jig_016,1,sole body 1,,above,2 x M2x10,2,brackets 22,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
+128,machine,join,pinion of Z servo,,,bracket J138 (motor of Z servo),,the right,,,brackets 3,,,,,,,1.52,,,,3.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+129,machine,screw on,datum-60,H-Assembly-jig_015,1,sole body 1,,above,2 x M2x10,2,brackets 23,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
+130,machine,screw on,datum180,H-Assembly-jig_017,1,sole body 1,,above,2 x M2x10,2,brackets 24,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,0.01,,Machines/H-Assembly-jig/drawings.pdf,6,2.0,
+131,machine,screw on,jaw-120,,,servo guide-120,load cell-120,above,4 x M4x12,4,brackets 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.13,,,,2.4,
+132,machine,screw on,jaw120,,,servo guide120,load cell120,above,4 x M4x12,4,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.13,,,,2.4,
+133,machine,screw on,end ram,H-Assembly-jig_013,1,end guide,,above,2 x M4x12,2,brackets 27,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/H-Assembly-jig/drawings.pdf,5,1.7,
+134,machine,more screws,bed,,,end guide,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+135,machine,more screws,bed,,,gap sensor-120,,,1 x M4x10,1,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
+136,machine,more screws,bed,,,gap sensor120,,,1 x M4x10,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
+137,machine,more screws,bed,,,servo guide-120,,,2 x M4x10,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+138,machine,more screws,bed,,,servo guide120,,,2 x M4x10,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+139,machine,more screws,sole body 2,,,end guide,,,1 x M3x10,1,not in brackets.csv 5,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,brackets.csv has no row for these screws
+140,machine,more screws,jaw-120,,,load cell-120,,,2 x M4x8,2,not in brackets.csv 6,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+141,machine,more screws,jaw120,,,load cell120,,,2 x M4x8,2,not in brackets.csv 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+142,tools and test pieces,lay in,coupon-120,H-Assembly-jig_020,1,,,,,,,,,,,,,1.66,,Machines/H-Assembly-jig/drawings.pdf,8,3.0,not fastened to the machine
+143,tools and test pieces,lay in,keyed splice,H-Assembly-jig_022,1,,,,,,,,,,,,,0.10,,Machines/H-Assembly-jig/drawings.pdf,10,3.0,not fastened to the machine
+144,tools and test pieces,lay in,captive M3 head-25,H-Assembly-jig_023,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
+145,tools and test pieces,lay in,captive M3 head25,H-Assembly-jig_024,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
+146,tools and test pieces,lay in,jig J03,Jigs_J03,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+147,wiring,run and connect the wires,H-Assembly-jig,,,,,,,,,,,,,,,,,Machines/H-Assembly-jig/schematic.pdf,1,0,wire by wire after Machines/H-Assembly-jig/wires.csv. Pull and prove each one

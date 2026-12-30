@@ -106,46 +106,47 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 105,machine,screw on,bracket J382 (carriage of Z servo guide),J382,1,carriage of Z servo guide,,above,2 x M3x10,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.02,,Stages/brackets.pdf,386,1.7,threads of the bought part
 106,machine,more screws,J382,,,carriage of Z servo guide,,,2 x M3x12,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,threads of the bought part
 107,machine,glue,Z slide body 3,N11_025,1,bracket J382 (carriage of Z servo guide),,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.28,,Machines/N11/drawings.pdf,11,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x24 mm. Leave it overnight"
-108,machine,lay down,bed,N11_001,1,,,,,,,,,,,,,11.50,,Parts/weldments.pdf,32,5.0,
-109,machine,screw on,Sole plate,N11_024,1,bed,,the front,12 x M5x16,12,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,4.40,,Machines/N11/drawings.pdf,10,5.2,
-110,machine,screw on,bracket J381 (carriage of X servo rail),J381,1,carriage of X servo rail,,above,1 x M5x20,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,384,1.4,threads of the bought part
-111,machine,more screws,J381,,,carriage of X servo rail,,,1 x M5x16 with washers 1 mm,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
-112,machine,screw on,X truck,N11_022,1,bracket J381 (carriage of X servo rail),,the front,1 x M4x16,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Machines/N11/drawings.pdf,9,1.4,
-113,machine,more screws,J381,,,X truck,,,1 x M4x12,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
-114,machine,screw on,bracket J502 (unit of X servo rail),J502,1,unit of X servo rail,,the front,2 x M5x10,2,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.04,,Stages/brackets.pdf,385,1.7,threads of the bought part
-115,machine,screw on,bracket J502 (unit of X servo rail),,,bed,"X truck, bracket J381 (carriage of X servo rail), drive X servo rail",above,2 x M3x10,2,brackets 7,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,4.42,,,,1.7,
-116,machine,screw on,bracket J383 (nut of Z servo guide),J383,1,nut of Z servo guide,,above,2 x M4x16,2,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Stages/brackets.pdf,387,1.7,
-117,machine,screw on,bracket J383 (nut of Z servo guide),,,N11_R4 nose,"Z slide body 3, bracket J382 (carriage of Z servo guide), drive Z servo guide",the front,2 x M4x12,2,brackets 9,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.01,,,,1.7,
-118,machine,screw on,bracket J384 (rail of Z servo guide),J384,1,rail of Z servo guide,,above,2 x M5x16 with washers 1 mm,2,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,Stages/brackets.pdf,388,0.7,
-119,machine,screw on,bracket J385 (fixed block of Z servo guide),J385,1,fixed block of Z servo guide,,above,2 x M4x16,2,brackets 11,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.23,,Stages/brackets.pdf,389,1.7,
-120,machine,put in place,cover of Z servo guide,,,drive Z servo guide,,above,,,,,,,,,,0.02,,,,3.0,
-121,machine,screw on,bracket J385 (fixed block of Z servo guide),,,bracket J381 (carriage of X servo rail),"Z slide body 3, bracket J382 (carriage of Z servo guide), bracket J383 (nut of Z servo guide), bracket J384 (rail of Z servo guide), drive Z servo guide, unit N11_R4",above,2 x M4x16,2,brackets 12,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,2.40,,,,1.7,
-122,machine,screw on,datum,N11_009,1,bed,,the front,2 x M4x20,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.87,,Machines/N11/drawings.pdf,3,1.7,
-123,machine,screw on,edge guide1,N11_008,1,bed,,the front,2 x M4x20,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
-124,machine,screw on,edge guide-1,N11_007,1,bed,,the front,2 x M4x20,2,brackets 15,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
-125,machine,screw on,camera,IMX335-USB,1,Z slide body 3,,the back,2 x M2x8,2,brackets 16,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.18,222 (low),,,0.03,,,,2.0,
-126,machine,screw on,tray sensor,E2S-W15 1M,1,datum,,above,2 x M4x12,2,brackets 17,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,,,,0.02,,,,1.7,
-127,machine,fit after its drawing,vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
-128,tools and test pieces,lay in,fixture,N11_010,1,,,,,,,,,,,,,0.84,,Machines/N11/drawings.pdf,4,3.0,not fastened to the machine
-129,tools and test pieces,lay in,slot-1,N11_011,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
-130,tools and test pieces,lay in,jaw-1,N11_012,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,6,3.0,not fastened to the machine
-131,tools and test pieces,lay in,slot1,N11_013,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
-132,tools and test pieces,lay in,jaw1,N11_014,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,7,3.0,not fastened to the machine
-133,tools and test pieces,lay in,M3 root envelope,N11_015,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,8,3.0,not fastened to the machine
-134,tools and test pieces,lay in,Belt carrier plate,N11_026,1,,,,,,,,,,,,,0.99,,Machines/N11/drawings.pdf,12,3.0,not fastened to the machine
-135,tools and test pieces,lay in,Carrier riser 1,N11_027,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
-136,tools and test pieces,lay in,Carrier riser 2,N11_028,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
-137,tools and test pieces,lay in,Carrier riser 3,N11_029,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
-138,tools and test pieces,lay in,Carrier riser 4,N11_030,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
-139,tools and test pieces,glue,fixture,,,thread coupon,,,,,joint N11-L23-28,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
-140,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 1,,,2 x M3x16,2,not in brackets.csv 0,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-141,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 2,,,2 x M3x16,2,not in brackets.csv 1,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-142,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 3,,,1 x M4x20,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-143,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 4,,,1 x M4x20,1,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-144,tools and test pieces,screw together,Carrier riser 1,,,fixture,,,1 x M4x16,1,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-145,tools and test pieces,screw together,Carrier riser 2,,,fixture,,,1 x M4x16,1,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-146,tools and test pieces,screw together,fixture,,,jaw-1,,,1 x M4x16,1,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-147,tools and test pieces,screw together,fixture,,,jaw1,,,1 x M4x16,1,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-148,tools and test pieces,screw together,fixture,,,slot-1,,,1 x M2x16,1,not in brackets.csv 8,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
-149,tools and test pieces,screw together,fixture,,,slot1,,,1 x M2x16,1,not in brackets.csv 9,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
-150,wiring,run and connect the wires,N11,,,,,,,,,,,,,,,,,Machines/N11/schematic.pdf,1,0,wire by wire after Machines/N11/wires.csv. Pull and prove each one
+108,machine,"drill, ream and press in the dowels",J382,dowel pin 3 mm,2,Z slide body 1,,,,,brackets 2,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+109,machine,lay down,bed,N11_001,1,,,,,,,,,,,,,11.50,,Parts/weldments.pdf,32,5.0,
+110,machine,screw on,Sole plate,N11_024,1,bed,,the front,12 x M5x16,12,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,4.40,,Machines/N11/drawings.pdf,10,5.2,
+111,machine,screw on,bracket J381 (carriage of X servo rail),J381,1,carriage of X servo rail,,above,1 x M5x20,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,384,1.4,threads of the bought part
+112,machine,more screws,J381,,,carriage of X servo rail,,,1 x M5x16 with washers 1 mm,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
+113,machine,screw on,X truck,N11_022,1,bracket J381 (carriage of X servo rail),,the front,1 x M4x16,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Machines/N11/drawings.pdf,9,1.4,
+114,machine,more screws,J381,,,X truck,,,1 x M4x12,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+115,machine,screw on,bracket J502 (unit of X servo rail),J502,1,unit of X servo rail,,the front,2 x M5x10,2,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.04,,Stages/brackets.pdf,385,1.7,threads of the bought part
+116,machine,screw on,bracket J502 (unit of X servo rail),,,bed,"X truck, bracket J381 (carriage of X servo rail), drive X servo rail",above,2 x M3x10,2,brackets 7,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,4.42,,,,1.7,
+117,machine,screw on,bracket J383 (nut of Z servo guide),J383,1,nut of Z servo guide,,above,2 x M4x16,2,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Stages/brackets.pdf,387,1.7,
+118,machine,screw on,bracket J383 (nut of Z servo guide),,,N11_R4 nose,"Z slide body 3, bracket J382 (carriage of Z servo guide), drive Z servo guide",the front,2 x M4x12,2,brackets 9,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.01,,,,1.7,
+119,machine,screw on,bracket J384 (rail of Z servo guide),J384,1,rail of Z servo guide,,above,2 x M5x16 with washers 1 mm,2,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,Stages/brackets.pdf,388,0.7,
+120,machine,screw on,bracket J385 (fixed block of Z servo guide),J385,1,fixed block of Z servo guide,,above,2 x M4x16,2,brackets 11,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.23,,Stages/brackets.pdf,389,1.7,
+121,machine,put in place,cover of Z servo guide,,,drive Z servo guide,,above,,,,,,,,,,0.02,,,,3.0,
+122,machine,screw on,bracket J385 (fixed block of Z servo guide),,,bracket J381 (carriage of X servo rail),"Z slide body 3, bracket J382 (carriage of Z servo guide), bracket J383 (nut of Z servo guide), bracket J384 (rail of Z servo guide), drive Z servo guide, unit N11_R4",above,2 x M4x16,2,brackets 12,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,2.40,,,,1.7,
+123,machine,screw on,datum,N11_009,1,bed,,the front,2 x M4x20,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.87,,Machines/N11/drawings.pdf,3,1.7,
+124,machine,screw on,edge guide1,N11_008,1,bed,,the front,2 x M4x20,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
+125,machine,screw on,edge guide-1,N11_007,1,bed,,the front,2 x M4x20,2,brackets 15,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
+126,machine,screw on,camera,IMX335-USB,1,Z slide body 3,,the back,2 x M2x8,2,brackets 16,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.18,222 (low),,,0.03,,,,2.0,
+127,machine,screw on,tray sensor,E2S-W15 1M,1,datum,,above,2 x M4x12,2,brackets 17,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,,,,0.02,,,,1.7,
+128,machine,fit after its drawing,vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
+129,tools and test pieces,lay in,fixture,N11_010,1,,,,,,,,,,,,,0.84,,Machines/N11/drawings.pdf,4,3.0,not fastened to the machine
+130,tools and test pieces,lay in,slot-1,N11_011,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
+131,tools and test pieces,lay in,jaw-1,N11_012,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,6,3.0,not fastened to the machine
+132,tools and test pieces,lay in,slot1,N11_013,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
+133,tools and test pieces,lay in,jaw1,N11_014,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,7,3.0,not fastened to the machine
+134,tools and test pieces,lay in,M3 root envelope,N11_015,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,8,3.0,not fastened to the machine
+135,tools and test pieces,lay in,Belt carrier plate,N11_026,1,,,,,,,,,,,,,0.99,,Machines/N11/drawings.pdf,12,3.0,not fastened to the machine
+136,tools and test pieces,lay in,Carrier riser 1,N11_027,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
+137,tools and test pieces,lay in,Carrier riser 2,N11_028,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
+138,tools and test pieces,lay in,Carrier riser 3,N11_029,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
+139,tools and test pieces,lay in,Carrier riser 4,N11_030,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
+140,tools and test pieces,glue,fixture,,,thread coupon,,,,,joint N11-L23-28,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+141,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 1,,,2 x M3x16,2,not in brackets.csv 0,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+142,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 2,,,2 x M3x16,2,not in brackets.csv 1,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+143,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 3,,,1 x M4x20,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+144,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 4,,,1 x M4x20,1,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+145,tools and test pieces,screw together,Carrier riser 1,,,fixture,,,1 x M4x16,1,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+146,tools and test pieces,screw together,Carrier riser 2,,,fixture,,,1 x M4x16,1,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+147,tools and test pieces,screw together,fixture,,,jaw-1,,,1 x M4x16,1,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+148,tools and test pieces,screw together,fixture,,,jaw1,,,1 x M4x16,1,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+149,tools and test pieces,screw together,fixture,,,slot-1,,,1 x M2x16,1,not in brackets.csv 8,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+150,tools and test pieces,screw together,fixture,,,slot1,,,1 x M2x16,1,not in brackets.csv 9,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+151,wiring,run and connect the wires,N11,,,,,,,,,,,,,,,,,Machines/N11/schematic.pdf,1,0,wire by wire after Machines/N11/wires.csv. Pull and prove each one
