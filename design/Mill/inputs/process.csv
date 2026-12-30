@@ -21,6 +21,10 @@ probe_size,0.7,mm,"the distance between both ends may be so much off. It is sawn
 probe_high,0.4,mm,"the upper face may be so much higher or lower. A plate of 100 mm may be 0.6 off, and then a person looks at it (choice)"
 probe_long,0.3,mm,"the probe may be so much longer or shorter than its table says: a person sets it in its holder once, with the setter (choice)"
 probe_agree,0.3,mm,"setter and probe may differ so much about the length of the probe: the way that the stylus gives way before it says so (assumption)"
+sight_below_mm,75,mm,"the probe sends its light from a ring so far below the nose of the spindle, in the lower half of its body of 50 mm, which ends 87 mm below it. Read from photos of such probes. Assumption, a question for its maker"
+sight_r_mm,25.5,mm,"radius of that ring: just outside the body. Assumption"
+sight_points,3,pieces,"the receiver sees the probe if so many of the eight points of the ring that face it have a free way to it. Such probes have a light every 60 to 120 degrees, so one of them lies within three points. Assumption"
+sight_degrees,60,degree,"so far beside its middle the window of the receiver still sees the light. Assumption"
 swap_s,75,s,one pallet back into the store and the next one on the table
 gap,14,mm,"free width between two blanks of a row, for the cutter"
 free_side,2,mm,"air between the spindle with all that hangs on it and a neighbour of the blank, seen from above. Covers a blank that a person sets 1 mm beside its place (choice)"

@@ -349,4 +349,4 @@ no,name,group,make,material,size,kg,usd,note
 348,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
 349,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
 350,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-351,Probe,base,buy,receiver of the infrared touch probe,31x50x50,0.08,0,"only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall"
+351,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.08,0,"only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall"
