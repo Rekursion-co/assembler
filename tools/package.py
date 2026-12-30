@@ -25,7 +25,7 @@ START = """# Start here
 This folder is the Assembler, version {name}, commit {commit}. **It is designed, calculated and simulated. Nothing has been built, and nobody has signed it.**
 
 1. Read [docs/build-partner.md](docs/build-partner.md): what v1 is, what you may start when, what it costs, and who closes each open concern.
-2. Then [design/FirstLine/README.md](design/FirstLine/README.md): the 14 steps from an empty hall to a running line, with the list for each step.
+2. Then [design/FirstLine/README.md](design/FirstLine/README.md): the steps from an empty hall to a running line, with the list for each step.
 3. [Models/index.csv](Models/index.csv) has one row for each made part: pieces, material, drawing with page, solid model, size and weight. Quote from this list.
 4. `python tools/package.py . --check` compares every file with [MANIFEST.csv](MANIFEST.csv). Do it before you order, so that both sides work from the same version.
 
