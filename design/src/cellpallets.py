@@ -14,6 +14,7 @@ blank of the pallet. Its places are worked out here from the words over that tab
 cutters go along with it: --aside plays that, each blank moved towards its neighbours and the neighbours towards it, and a chip between a blank and the bar on which it leans.
 The holder is as wide as both tables together, the room that the plan keeps free and the holder as it is sold.
 
+Every blank has to lean on the bar in front of it or on the stop, opposite each jaw that presses on it, and the jaw behind it has to reach it.
 The cutter may touch the blank that it cuts, and nothing else. A pallet with a place that an axis does not reach is named too. Angle heads are played in design/LongMill/src/angle.py.
 --every 10 plays each tenth pallet, --share 1/3 the first of three shares. --test plants faults, among them a high blank and a low one that change places.
 """
@@ -32,6 +33,7 @@ import numpy as np
 HOME = pathlib.Path(__file__).resolve().parents[1]
 STEP, TRAVEL = 5.0, 10.0  # mm between two looks: round a blank, and on the way to the next one
 READER = 0.06  # mm that the two readers may differ
+LEAN = 0.05  # mm between a blank and the bar in front of it
 SHIFT = 0.9  # mm beside its place, along or across the pallet. The probe finds that. More, and it stops
 BEFORE, BEHIND = 3.0, 1.5  # mm: the probe begins its slow way so far before a face, and gives up so far behind it
 OVER_BOARD, OVER_BARS = (
@@ -111,6 +113,32 @@ class Mill:
             to = (lambda u, v, x=x, y=y, b=b: (x + b - v, y + u)) if turn else (lambda u, v, x=x, y=y: (x + u, y + v))
             blanks.append((f'blank {i}', program, (x, y, B['board'], x + wide, y + deep, B['board'] + float(r['z']) + thick), to, 0.0))  # fmt: skip
         return around, blanks
+
+
+def leaning(mill, no, around, blanks):
+    """What is wrong with the hold of the blanks on one pallet. A blank leans on the bar in front of it, or on the stop, and every jaw needs that face opposite. Bodies that meet do not show a bar that is missing."""
+    out, B = [], mill.B
+    fronts = [(name, b) for name, L in around if name == 'stop' or name.startswith('bar ') for b in L]
+    jaws = [(int(n), float(x), float(r['bar']) - B['bar_deep']) for r in mill.bars[no] for q in r['clamps'].split() for n, x in [q.split(':')]]  # fmt: skip
+    for i, (name, _, box, _, _) in enumerate(blanks, 1):
+        x0, y0, z0, x1, y1, _ = box
+        face = [
+            (b[0] - mill.left, b[3] - mill.left)
+            for _, b in fronts
+            if abs(b[4] - mill.front - y0) <= LEAN and b[5] - mill.up > z0 + 1
+        ]
+        mine = [(x, bar) for n, x, bar in jaws if n == i]
+        if not mine:
+            out.append(f'{name} has no clamp')
+        for x, bar in mine:
+            a, b = max(x0, x - B['jaw_wide'] / 2), min(
+                x1, x + B['jaw_wide'] / 2
+            )  # a small blank is narrower than the jaw
+            if b <= a or not any(u <= a + LEAN and b - LEAN <= v for u, v in face):
+                out.append(f'{name} has nothing in front of it at {x:g}, where a jaw presses')
+            if not -LEAN <= bar - y1 <= B['stroke'] + LEAN:
+                out.append(f'{name} ends {bar - y1:.1f} mm before the bar with its jaw at {x:g}')
+    return out
 
 
 class LongMill:
@@ -294,6 +322,13 @@ class Look:
         if change:
             change(around, blanks)
         beyond, skipped = [], set()
+        if m.name == 'Mill':
+            p.hits |= {w: load['name'] for w in leaning(m, load['no'], around, blanks)}
+        else:
+            for n in (r['what'] for r in m.held[load['no']] if r['what'] in m.pallets):
+                q = m.pallets[n]
+                own = m.mill.stand(dict(no=q['pallet'], programs=q['programs']), s.rooms)
+                p.hits |= {w: f'{n}, {load["name"]}' for w in leaning(m.mill, q['pallet'], *own)}
         for name, boxes in around:
             if name.startswith(
                 'bar '
@@ -581,7 +616,7 @@ def test(cell):
 
     seen = []
 
-    def plant(what, change=None, before=None, after=None, head=False, on=clean):
+    def plant(what, change=None, before=None, after=None, head=False, on=clean, word=''):
         """It counts as noticed where it shows on one of these pallets. On how many it does stands behind it.
         head: only what the head meets counts, not two blanks in one place."""
         found = []
@@ -591,8 +626,13 @@ def test(cell):
             hits, beyond, _, none = look.pallet(q, change)
             if after:
                 after()
-            hits = {a: b for a, b in hits.items() if not head or ' stands in ' not in a}
-            found += [next(iter([*(f'{a} ({b})' for a, b in hits.items()), *beyond, *none]), '')]
+            hits = {
+                a: b
+                for a, b in hits.items()
+                if (not head or ' stands in ' not in a)
+                and (word in a if word else not re.search('nothing in front|no clamp|before the bar', a))
+            }
+            found += [next(iter([*(f'{a} ({b})' for a, b in hits.items()), *([] if word else [*beyond, *none])]), '')]
         n = sum(map(bool, found))
         seen.append(n > 0)
         print(f"    {'yes' if n else 'NO '} {what}  ->  {n} of {len(on)}: {next(filter(None, found), '')[:170]}")
@@ -602,6 +642,13 @@ def test(cell):
     plant('a blank stands 250 mm further right', aside)
     plant('a program that nobody has read', gone)
     plant('all bars and clamps are 12 mm higher', bars)
+    bars_ = (look.m if cell == 'Mill' else look.m.mill).bars
+    most = max(
+        bars_, key=lambda n: len(bars_[n])
+    )  # a pallet with several rows. The first bar goes, and with it what the second row leans on
+    carries = [q for q in look.m.loads() if q['no'] == most or f'pallet {most}@' in q['programs'] or any(r['what'] == f'pallet {most}' for r in getattr(look.m, 'held', {}).get(q['no'], ()))][:1]  # fmt: skip
+    was = bars_[most]
+    plant('the bar in front of a row is missing', None, lambda q: bars_.update({most: was[1:]}), lambda: bars_.update({most: was}), on=carries, word='nothing in front')  # fmt: skip
     off, high = look.off, sorted(L, key=lambda q: -max(tops(q)))[:4]
     plant('a blank is 25 mm higher than its own program thinks', None, lambda q: setattr(look, 'off', {(q['no'], str(i)): -25.0 for i in range(1, 99)}), lambda: setattr(look, 'off', off), on=high)  # fmt: skip
     rooms, tools = look.rooms, look.tools

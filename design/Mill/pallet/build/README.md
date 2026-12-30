@@ -22,7 +22,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 |---|---:|---:|---|---|
 | Pallet | 6 | 1 | EN AW-6082-T651 | three stand in the cell, three are loaded outside |
 | Front stop | 6 | 2 | C45+QT | one stays on each pallet |
-| Bar | 32 | 4 | C45+QT | a load needs one to nine bars, 3.6 in the mean, so they are enough for six pallets with some to spare |
+| Bar | 32 | 4 | C45+QT | a load needs one to nine bars, 3.1 in the mean. Six pallets that follow each other need at most 32, so none is to spare |
 | Jaw | 736 | 5 | C45 bright | 23 in each bar. Make 760, they are small and get lost |
 | Clamp screw | 736 | 6 | screw ISO 4028 M6 x 12, 45H | bought, 23 in each bar |
 | Board | 1 | 3 | POM-C | an example and not part of this order: boards are cut when the blanks are known |

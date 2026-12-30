@@ -1302,15 +1302,15 @@ def build():
         c, 'Housing left', Place((4797, 2630, 45), '+y', '+z', '-x'), 60, 2, 1.5, [('Cabinet foot side', -9, -4)]
     )
     c.names['Cabinet foot side 2']['cut'].append(box(4906, 4911, 2565, 2635, 20, 81))
-    # the spindle never leaves its line along the bed, so the probe looks along this line at its receiver from every place
+    # A high blank would hide the probe from a receiver at the end of the bed. From the wall across the bed, above the blanks, it is seen at every touch: design/src/cellsight.py
     r = c.buy(
         'Probe',
         'base',
-        box(5958, 5989, YS - 25, YS + 25, 390, 440),
+        box(XP - 25, XP + 25, 2143.5, 2174.5, 515, 565),
         'receiver of the infrared touch probe',
         note='only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall',
     )
-    c.hold(r, 'Housing right', 'contact glue, on a strip of felt 1 mm')
+    c.hold(r, 'Housing front', 'contact glue, on a strip of felt 1 mm')
     return c
 
 
