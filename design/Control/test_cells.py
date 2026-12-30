@@ -2426,13 +2426,17 @@ def rods():
         'Blank 2 (bar_xn.txt) is not where it should be',
         then=lambda rig: rig.w.empty.add(('load 1', 1)),
     )
-    one = lambda at_, **more: tips(d, programs=[at_], thicker=[0.0], touch=tips(d)['touch'][1:], **more)  # noqa: E731
+    one = lambda at_, **more: tips(
+        d, **dict(programs=[at_], thicker=[0.0], touch=tips(d)['touch'][1:]) | more
+    )  # noqa: E731
     case('without second strips', one('bar_xn.txt@400,300,80,400', up=0.0), 'needs second strips')
     case('a hole deeper than the head reaches', one('deep_xn.txt@400,300,80,400'), 'mm deep and reaches')
-    case('its end lies too far to the back', one('bar_xn.txt@400,2000,80,400'), 'and this axis ends at')
+    both = lambda y: one(f'bar_xn.txt+bar_xp.txt@400,{y},80,400', touch=tips(d)['touch'][:1])  # noqa: E731
+    case('one of its ends lies too far to the back', both(2000), 'and this axis ends at')
+    case('a single end too far to the back lies in front', one('bar_xn.txt@400,2000,80,400'))
     case(
         'its end lies where the probe does not come to',
-        one('bar_xn.txt@400,2050,80,400'),
+        both(2050),
         'outside of the room that was played',
     )
     case('another bar stands before its end', tips(d, programs=['bar_xn.txt@100,300,80,400', 'bar_xn.txt@100,760,80,400'], touch=tips(d)['touch'][1:] * 2), 'too low beside')  # fmt: skip

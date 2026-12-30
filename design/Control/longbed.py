@@ -116,6 +116,8 @@ def blocks(q, name):
             out['tool'].setdefault(t, B)
             y += [r[3][k] for r in B if r[1] == 'mill' for k in r[3] if k.endswith('/Y')]
     unit = out['front'][7]
+    # over the bed each cutter comes in and goes out where the bridge was played on its way back to the front. Wide cutters were played further out, round the corner
+    out['start'] = {f'{unit}/X': next(r[3][f'{unit}/X'] for B in out['tool'].values() for r in B if r[2] == 'bridge to the setter'), f'{unit}/Y': out['turns']}  # fmt: skip
     out['span'] = min(y), max(y)  # the bed looks the same from its front to its back: only some cutters were played along all of it  # fmt: skip
     out['low'] = 0
     stands, _, high, _ = name.split()
@@ -328,6 +330,8 @@ def rows(q, unit, spec):
                 if turn in r[3]:
                     r[3][turn] = round((r[3][turn] + by) % 360.0, 3)
             at = [i for i, r in enumerate(T) if r[1] == 'mill']
+            if not p.get('dry'):
+                T[at[0]][3] |= B['start']
             more = {}
             if c == disc.PROBE:
                 T[at[0] : at[-1] + 1] = [[T[at[0]][0], *r] for r in jobs.found_first(q, one, T, at, unit, B['span'])]
