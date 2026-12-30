@@ -457,6 +457,8 @@ def strength(m, joints, errs, src=None, screws=()):
         n = int(j['n'])
         Fv = float(j['clamp_N'])
         load = float(j['design_N'])
+        if m != 'FRAME' and abs(float(j['torque_Nm']) / (0.2 * Fv * d / 1000) - 1) > 0.06:
+            errs.append((m, j['key'], f"{j['torque_Nm']} Nm do not give the clamping force of {Fv:.0f} N"))
         if Fv > 0.6 * 450 * As * 1.001 + 1:
             errs.append((m, j['key'], 'preload above 0.6 of proof'))
         cap = n * 0.15 * Fv
@@ -1205,6 +1207,8 @@ def main():
     z = copy.deepcopy(j)
     [q.update(n='1', clamp_N='50') for q in z if q['type'] == 'screw']
     trial('weak screws', lambda e: strength(m, z, e))
+    soft = min((q for q in j if q['type'] == 'screw'), key=lambda q: float(q['clamp_N']) / float(q['screw'][1:].split('x')[0]) ** 2)
+    trial('torque for steel in a soft thread', lambda e: strength(m, [dict(soft, torque_Nm=float(soft['torque_Nm']) * 1.5)], e))
     o = copy.deepcopy(sch)
     o[5000]['start_s'] = '0'
     trial('step started early', lambda e: schedule(ops, o, ppl, graph, info, e))

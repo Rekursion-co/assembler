@@ -1,7 +1,9 @@
 """Can it be put together? Takes every machine apart on paper, screw by screw. A joint can be undone when the key and the screw get out in a straight line past everything that is still
 attached (moving groups may be pushed to any recorded place). What comes loose is taken away, and so on. If joints are left that nothing can undo, they could not be tightened either.
 It first undoes what a power screwdriver gets to, and takes the short hand key only where nothing else opens. So the way back, the order of the build, needs the key as seldom as possible.
-Knows the screws of the brackets (Stages/fixings.csv) and of the machine parts (Machines/*/holes.csv). Links inside a bought stage and inside a unit of Units/ count as free to open.
+Knows every screw: those of the brackets (Stages/fixings.csv) and those between the parts (Machines/*/screws.csv), also through the flange of a bought part and in the carriers of the work.
+What holds without a screw stays together as long as anything else opens: a guide, a plug, a bearing, the parts of a drive or of a unit of Units/, glue. Where nothing opens, as few of them as possible do,
+and on the way back that is the step in which they go together. Guides and plugs open before anybody has to take the hand key, drives and glue only after that.
 python undo.py [-v] [machine ...]   exit code 1 if anything stays shut."""
 
 import csv, functools, json, pathlib, re, sys, collections as C, concurrent.futures as cf
@@ -16,6 +18,8 @@ HEAD = {2.0: 3.8, 2.5: 4.5, 3.0: 5.5, 4.0: 7.0, 5.0: 8.5, 6.0: 10.0, 8.0: 13.0}
 KEY = 45.0
 BIT, BODY = 4.5, (25.0, 180.0)  # screwdriver: a bit in a hole of 9 mm, then a body of 50 x 50 x 180 mm
 HIGH = 2000.0  # work above this is done on the bench if the group can go up in one piece
+GLUED = 'bond', 'soldered'
+LOOSE = 'contact land', 'plain slide', 'work rests here', 'probe seat', 'moving contact', 'rests', 'workpiece'  # touches only
 BITS = 50.0, 100.0, 200.0  # how far the bit stands out of the body
 
 
@@ -39,7 +43,7 @@ def machine(m, plant=None):
 
     have = {p['id'] for p in q['parts']}
     for p in q['parts']:
-        if p.get('payload') or p['material'] == 'rubber' and re.search('hose|cable|tail', p['name']):
+        if p['material'] == 'rubber' and re.search('hose|cable|tail', p['name']):
             continue
         x = new.get((m, p['id']))
         if x:
@@ -74,7 +78,7 @@ def machine(m, plant=None):
         return out
 
     J = C.defaultdict(list)
-    free = set()
+    drive = []  # what holds without a screw: body, body, what it is
     lost = C.Counter()
     for r in rd('Stages/fixings.csv'):
         if r['machine'] != m:
@@ -90,45 +94,35 @@ def machine(m, plant=None):
             (p, k, d, HEAD[float(r['M'])] / 2 + 0.3, float(r['sunk_mm']) + float(r['M']) + KEY, tuple(a))
         )
     hl = C.defaultdict(list)
-    [
-        hl[h['joint']].append(h)
-        for h in rd(f'Machines/{m}/holes.csv')
-        if h['kind'] == 'clearance' and '-BR' not in h['joint'] and '-OH' not in h['joint']
-    ]
+    [hl[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv') if r['replaced'] != 'yes']
+    deep = {(h['joint'], h['part']): float(h['cbore_depth'] or 0) for h in rd(f'Machines/{m}/holes.csv') if h['kind'] == 'clearance' and h['style'].startswith('counterb')}
     for j in rd(f'Machines/{m}/joints.csv'):
         a, b = 'p' + j['part_a'], 'p' + j['part_b']
-        if (
-            a not in known
-            or b not in known
-            or j['type']
-            in ('contact land', 'plain slide', 'work rests here', 'probe seat', 'moving contact', 'rests', 'workpiece')
-        ):
+        if a not in known or b not in known or j['replaced'] == 'yes':
+            continue
+        if j['type'] == 'plain slide' and not j['fit'] and grp[a] != grp[b]:
+            drive.append((a, b, ('slide', j['key'], '')))
+        if j['type'] in LOOSE:
             continue
         if j['type'] == 'one piece':
             one(a, b)
             continue
-        if j['type'] != 'screw':
-            free.add((a, b))
-            continue
-        for h in hl[j['key']]:
-            p = np.array([float(h[c]) for c in 'xyz'])
-            k, d = 'xyz'.index(h['axis']), int(h['into'])
-            s = float(h['cbore_depth'] or 0) if h['style'].startswith('counterb') else 0.0
+        for r in hl[j['key']]:
+            p = np.array([float(r[c]) for c in 'xyz'])
+            k, d = 'xyz'.index(r['axis']), -int(r['driver_side'])
+            s, M = deep.get((j['key'], r['head_part']), 0.0), float(r['M'])
             p[k] += d * s
-            M = float(h['M'] or 4)
-            J[a, b, j['name_a'], j['name_b']].append(
-                (p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, ('p' + h['part'],))
-            )
+            J[a, b, j['name_a'], j['name_b']].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, ('p' + r['head_part'],)))
         if not hl[j['key']]:
-            free.add((a, b))
+            drive.append((a, b, ('glued' if j['type'] in GLUED else 'fit', j['key'], '')))
     by = C.defaultdict(set)
     for p in new.values():
         if p['role'] == 'piece':
             continue
         by[p['of']].add(p['name'] if p['role'] == 'unit piece' else f"{p['role']} of {p['of'][1]}")
-    for v in by.values():
+    for of, v in by.items():
         v = sorted(v)
-        free |= {(v[0], x) for x in v[1:]}
+        drive += [(v[0], x, ('drive', of[1], '')) for x in v[1:]]
     N = [f(b[0]) for b in B]
     lo, hi = np.array([b[2] for b in B]), np.array([b[3] for b in B])
     gr = np.array([b[1] for b in B])
@@ -190,7 +184,7 @@ def machine(m, plant=None):
         return best
 
     open_ = dict(J)
-    links = [(f(a), f(b)) for a, b in free]
+    links = [(f(a), f(b)) for a, b, _ in drive]
 
     def comps():
         nb = C.defaultdict(set)
@@ -207,14 +201,13 @@ def machine(m, plant=None):
                     if v not in seen:
                         seen.add(v)
                         st.append(v)
+            seen = frozenset(seen)
             for v in seen:
                 out[v] = seen
         return out
 
-    links_ = []
-    why = (
-        {}
-    )  # links that open freely never hold anything back, so they can be left out from the start: the bodies of a stage are then blockers only while one of their own screws is still in
+    why = {}
+    # what holds without a screw: the parts of a drive, and what is glued or clamped on the bench
     links_ = [
         (f(a[0]), f(b[0]), n)
         for a, b, n in (
@@ -223,8 +216,8 @@ def machine(m, plant=None):
             if r['machine'] == m
         )
         if a and b
-    ]
-    rounds = []  # glued or clamped on the bench, stays together
+    ] + [(f(a), f(b), n) for a, b, n in drive]
+    rounds = []
 
     tool = {}  # joint: for each of its screws, does the screwdriver get there?
     bench = {}  # joint inside a group that goes up in one piece: the body that carries the group
@@ -258,42 +251,68 @@ def machine(m, plant=None):
                 return None
         return group, set(cut)
 
+    ways = {}  # what a joint finds in its way depends only on what hangs together with it
+
+    def look(j, alive):
+        if (j, alive) not in ways:
+            of = lambda s: grp[s[5][0]] if s[5][0] in grp else grp.get(j[0], 'fixed')
+            hit = set().union(*(blockers(s, of(s), alive) for s in J[j]))
+            ways[j, alive] = hit, None if hit else [driven(s, of(s), alive) for s in J[j]]
+        return ways[j, alive]
+
     def pass_():
-        """The joints that open now: all that need no key, or else the one that needs it for the fewest screws."""
+        """The joints that open now: those that need no key, and of the others the one that needs it for the fewest screws."""
         K = comps()
         done = []
         keys = []
-        for j, S in open_.items():
-            alive = K[f(j[0])]
-            hit = set()
-            for s in S:
-                hit |= blockers(s, grp[s[5][0]] if s[5][0] in grp else grp.get(j[0], 'fixed'), alive)
-            if hit:
-                why[j] = hit
-            else:
-                tool[j] = [driven(s, grp[s[5][0]] if s[5][0] in grp else grp.get(j[0], 'fixed'), alive) for s in S]
+        for j in open_:
+            why[j], tool[j] = look(j, K[f(j[0])])
+            if not why[j]:
                 (done if all(tool[j]) else keys).append(j)
         for hub in sorted({f(b) for j in done for b in j[:2] if any(s[0][2] > HIGH for s in J[j])}):
             hold = whole(hub, done, K[hub])
             if hold:  # it comes down in one piece, and what is inside waits for the bench
                 bench.update({j: hub for j in open_ if hold[0] >= {f(j[0]), f(j[1])}})
                 done = [j for j in done if j in hold[1] or j not in bench]
-        return done or sorted(keys, key=lambda j: (len(tool[j]) - sum(tool[j]), j))[:1]
+        return done, sorted(keys, key=lambda j: (len(tool[j]) - sum(tool[j]), j))[:1]
 
+    EASY = 'slide', 'fit'
+    kind = lambda n: n[0] if len(n) == 3 else 'glued'  # a pair of names is a row of Stages/glued.csv
     while open_:
-        done = pass_()
-        if not done and links_:  # some are glued or clamped only when the screws behind them are in. As few as possible
-            all_ = links_
-            for i in range(len(all_)):
-                links_ = all_[:i] + all_[i + 1 :]
-                done = pass_()
+        done, keys = pass_()
+        off = []
+        all_ = links_
+        names = sorted(dict.fromkeys(l[2] for l in all_), key=lambda n: ('slide', 'fit', 'drive', 'glued').index(kind(n)))
+        if not done:
+            for n in [n for n in names if kind(n) in EASY]:
+                links_ = [l for l in all_ if l[2] != n]
+                done = pass_()[0]
                 if done:
-                    rounds.append([('later', *all_[i][2])])
+                    off = [n]
                     break
             else:
-                links_ = []
-                done = pass_()
-                rounds.append([('later', *l[2]) for l in all_])
+                links_ = all_
+                done = keys
+        if not done:
+            for n in names:
+                links_ = [l for l in all_ if l[2] != n]
+                a, b = pass_()
+                done = a or b
+                if done:
+                    off = [n]
+                    break
+            else:
+                off = names
+                for n in reversed(names):  # put back what does not have to go
+                    links_ = [l for l in all_ if l[2] not in off or l[2] == n]
+                    if any(pass_()):
+                        off = [x for x in off if x != n]
+                links_ = [l for l in all_ if l[2] not in off]
+                a, b = pass_()
+                done = a or b
+        [tool.update({j: look(j, comps()[f(j[0])])[1]}) for j in done]
+        if off:
+            rounds.append([('later', *n) for n in off])
         if not done:
             break
         rounds.append([(j[2], j[3]) for j in done])
@@ -310,7 +329,7 @@ def machine(m, plant=None):
         [(j[2], j[3], sorted({y for x in why[j] if x not in (f(j[0]), f(j[1])) for y in label(x)})) for j in open_],
         dict(lost),
         rounds,
-        {n: [t for j in J if j[2:] == n for t in tool.get(j, [])] for n in dict.fromkeys(j[2:] for j in J)},
+        {n: [t for j in J if j[2:] == n for t in tool.get(j) or []] for n in dict.fromkeys(j[2:] for j in J)},
         {j[2:]: name_of(h) for j, h in bench.items()},
     )
 

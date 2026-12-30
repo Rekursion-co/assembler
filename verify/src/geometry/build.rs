@@ -1,9 +1,10 @@
 //! Can it be built in the order of the list? Follows Machines/*/brackets.csv from the first row to the last and lets each machine grow.
 //! At every screw it asks the parts that hang together by then: does the tool that the list names get to the head?
+//! The parts of a drive hang together from the start, unless a row of the list says when the drive is put together.
 //!
 //! The order comes from design/src/undo.py, which goes the other way: it takes the finished machine apart.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use serde_json::Value;
 
@@ -19,6 +20,11 @@ const BODY: (f64, f64) = (25.0, 180.0);
 const BITS: [f64; 3] = [50.0, 100.0, 200.0];
 /// Room for the short end of a hand key and the hand, before the head.
 const KEY: f64 = 45.0;
+/// The row at which a drive goes together that could not be fitted in one piece.
+const TOGETHER: &str = "put the drive together";
+/// Joints where two parts only touch.
+const LOOSE: [&str; 7] =
+    ["contact land", "plain slide", "work rests here", "probe seat", "moving contact", "rests", "workpiece"];
 /// A body closer than this only touches.
 const TOUCH: f64 = 0.05;
 
@@ -75,15 +81,18 @@ pub fn run(d: &Design) -> Answer {
         };
         // everything that stands there in the end
         let soft = re("hose|cable|tail");
+        let work = |p: &Part| p.payload && p.group != "fixed"; // the work and its carriers. A floor track is fixed
         let away = |p: &Part| {
-            p.payload
-                || gone.get(&m.name).is_some_and(|g| g.contains(&p.id))
-                || p.material == "rubber" && soft.is_match(&p.name)
+            gone.get(&m.name).is_some_and(|g| g.contains(&p.id)) || p.material == "rubber" && soft.is_match(&p.name)
         };
         let mut there: Vec<Body> = vec![];
+        let mut sets: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new(); // the bodies of each drive and unit
         for p in m.parts.iter().filter(|p| !away(p)).chain(drives.get(&m.name).into_iter().flatten()) {
             let half = p.size.map(|v| v / 2.0);
             let (lo, hi) = ([0, 1, 2].map(|k| p.centre[k] - half[k]), [0, 1, 2].map(|k| p.centre[k] + half[k]));
+            if !matches!(p.role.as_str(), "" | "piece") {
+                sets.entry(p.of.clone()).or_default().insert(node_of(p));
+            }
             there.push(Body { node: node_of(p), group: p.group.clone(), lo, hi });
         }
         for e in units.iter().filter(|e| text(&e["machine"]) == m.name && e["free"] != true) {
@@ -93,6 +102,8 @@ pub fn run(d: &Design) -> Answer {
                 for c in cells {
                     let at = |i: usize| [0, 1, 2].map(|k| c[i][k].as_f64().unwrap_or(f64::NAN));
                     let node = format!("{} {}", text(&e["name"]), text(&b["name"]));
+                    let axis = if text(&e["axis"]).is_empty() { text(&e["name"]) } else { text(&e["axis"]) };
+                    sets.entry((axis.into(), text(&e["item"]).into())).or_default().insert(node.clone());
                     there.push(Body { node, group: text(&b["group"]).into(), lo: at(0), hi: at(1) });
                 }
             }
@@ -119,10 +130,16 @@ pub fn run(d: &Design) -> Answer {
             let mut out: Vec<String> = with.captures(name).map(|c| c[1].to_string()).into_iter().collect();
             let rest = with.replace(name, "");
             let of = |x: &str| -> Vec<String> {
-                let drawn = m.parts.iter().filter(|p| p.name == x && !away(p)).map(|p| format!("p{}", p.id));
-                let mut v: Vec<String> = drawn.collect();
+                let named = |goods: bool| {
+                    let drawn = m.parts.iter().filter(move |p| p.name == x && work(p) == goods && !away(p));
+                    drawn.map(|p| format!("p{}", p.id)).collect::<Vec<String>>()
+                };
+                let mut v = named(false);
                 if v.is_empty() && there.iter().any(|b| b.node == x) {
                     v.push(x.into());
+                }
+                if v.is_empty() {
+                    v = named(true);
                 }
                 v
             };
@@ -137,8 +154,44 @@ pub fn run(d: &Design) -> Answer {
                 p.as_object().expect("groups").iter().map(|(g, v)| (g.as_str(), place(v))).collect()
             }))
             .collect();
+        let whole = |t: &mut Ties, of: &(String, String)| {
+            let v: Vec<&String> = sets[of].iter().collect();
+            v.iter().skip(1).for_each(|x| t.tie(v[0], x));
+        };
+        let later: BTreeSet<&str> = list.iter().filter(|r| &r["do"] == TOGETHER).map(|r| &r["part"]).collect();
+        sets.keys().filter(|of| !later.contains(of.1.as_str())).for_each(|of| whole(&mut t, of));
+        // plugs, bearings, glue and guides hold from the start too, unless a row names them
+        let ends = |j: &Row| (format!("p{}", &j["part_a"]), format!("p{}", &j["part_b"]));
+        let known = |x: &str| there.iter().any(|b| b.node == x);
+        let group = |x: &str| there.iter().find(|b| b.node == x).map(|b| b.group.clone());
+        let mut plugs = vec![];
+        for j in joints.iter().filter(|j| &j["replaced"] != "yes") {
+            let (a, b) = ends(j);
+            let guide = &j["type"] == "plain slide" && j["fit"].is_empty() && group(&a) != group(&b);
+            let holds = !LOOSE.contains(&&j["type"]) && !matches!(&j["type"], "screw" | "one piece");
+            if known(&a) && known(&b) && (guide || holds) {
+                plugs.push((&j["name_a"], &j["name_b"], a, b));
+            }
+        }
+        let named = |r: &Row, p: &(&str, &str, String, String)| &r["part"] == p.0 && &r["onto"] == p.1;
+        let now = |r: &Row| matches!(&r["do"], "put together now" | "glue in the machine");
+        plugs.iter().filter(|p| !list.iter().any(|r| now(r) && named(r, p))).for_each(|p| t.tie(&p.2, &p.3));
         rows += list.len();
         for r in list.iter() {
+            if &r["do"] == TOGETHER {
+                let mut found = false;
+                for of in sets.keys().filter(|of| of.1 == r["part"]) {
+                    found = true;
+                    whole(&mut t, of);
+                }
+                if !found {
+                    bad.push(format!("{} | step {} | no drive is called {}", m.name, &r["step"], &r["part"]));
+                }
+                continue;
+            }
+            if now(r) {
+                plugs.iter().filter(|p| named(r, p)).for_each(|p| t.tie(&p.2, &p.3));
+            }
             let (a, b) = (nodes(&r["part"]), nodes(&r["onto"]));
             if &r["do"] != "screw on" {
                 if ["glue", "join", "clamp"].iter().any(|w| r["do"].starts_with(w)) {

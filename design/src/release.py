@@ -34,6 +34,11 @@ TORQUE = {
 }  # Nm, class 8.8 lubricated-by-plating nominal, 60% of proof used in design
 
 
+def tight(q):
+    """Torque in Nm that gives the clamping force for which the joint was calculated, friction 0.2. In aluminium and plastic the thread would not stand the value for steel."""
+    return float(f"{0.2 * q['Fv'] * q['M'] / 1000:.2g}")
+
+
 def grade(p):
     if p.mat == 'steel':
         if min(p.size) < 1:
@@ -422,7 +427,9 @@ def make(args, r=None, d=None):
             owner[p.id] = it
         I.append(it)
     extra = []
-    for n, s in enumerate(r['spacers'], 1):
+    # only between two parts that a screw of this machine still pulls together
+    spacers = [s for s in r['spacers'] if s['key'] not in gone and s['key'] not in slidein.DROP]
+    for n, s in enumerate(spacers, 1):
         extra.append(
             dict(
                 no=f'S{n:02d}',
@@ -485,6 +492,7 @@ def make(args, r=None, d=None):
             'thread',
         ],
     )
+    mark = lambda j: {} if m == 'FRAME' else dict(replaced='yes' if j['key'] in gone else '')
     scr = []
     for j in r['joints']:
         q = j['joint']
@@ -511,7 +519,7 @@ def make(args, r=None, d=None):
                     head_dia=q['headd'],
                     style=q['style'],
                     slides=' '.join(sorted(P[q['head']].slides)),
-                    replaced='yes' if j['key'] in gone else '',
+                    **mark(j),
                 )
             )
     wcsv(d / 'screws.csv', scr)
@@ -531,13 +539,13 @@ def make(args, r=None, d=None):
                 n=j['joint']['n'],
                 style=j['joint'].get('style', ''),
                 dowels=f"2x{j['joint']['dowel']}" if j['joint'].get('dowel') else '',
-                torque_Nm=TORQUE[j['joint']['M']] if 'M' in j['joint'] else '',
+                torque_Nm=(TORQUE[j['joint']['M']] if m == 'FRAME' else tight(j['joint'])) if 'M' in j['joint'] else '',
                 clamp_N=j['joint'].get('Fv', ''),
                 static_N=j['reaction_N'],
                 design_N=round(j['load'], 1),
                 SF=round(j['joint'].get('SF', 0), 2) or '',
                 fit=j['joint'].get('fit', ''),
-                replaced='yes' if j['key'] in gone else '',
+                **mark(j),
             )
             for j in r['joints']
         ]
@@ -672,8 +680,8 @@ def make(args, r=None, d=None):
                     j['key']
                     + ':'
                     + q['type']
-                    + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']]} Nm" if 'M' in q else '')
-                    + (' (gone: a real drive stands there, see brackets.csv)' if j['key'] in gone else '')
+                    + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']] if m == 'FRAME' else tight(q)} Nm" if 'M' in q else '')
+                    + (' (gone, see brackets.csv)' if j['key'] in gone else '')
                     for j, q in ch
                 ),
                 minutes=round(mn, 1),
@@ -784,7 +792,7 @@ def summary(r, m, P, d, I, extra, io, T):
         one_piece=c['one piece'],
         bonds=c['bond'],
         added_parts=added,
-        spacers=len(r['spacers']),
+        spacers=len(spacers),
         min_screw_SF=round(min(sf), 2),
         steps=len(r['steps']),
         unplaced=len(r['open']),

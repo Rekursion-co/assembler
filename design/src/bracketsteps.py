@@ -1,5 +1,6 @@
 """The order of the build with every real screw, written for the person who assembles: Machines/<machine>/brackets.csv. undo.py takes each machine apart on paper, this is its order
-backwards, so every screw can be reached when its turn comes. The column tool says where a screwdriver has no room and it takes the hand key. First on the bench: what is glued or welded together. Exit code 1 if a joint of Stages/ is missing in the list.
+backwards, so every screw can be reached when its turn comes. The column tool says where a screwdriver has no room and it takes the hand key.
+What holds without a screw (a plug, a bearing, a drive with its carriage) goes in together, unless a row "put together now" or "put the drive together" comes later: until there its two halves are apart. First on the bench: what is glued or welded together. Exit code 1 if a joint of Stages/ is missing in the list.
 """
 
 import csv, json, pathlib, sys, collections as C, concurrent.futures as cf
@@ -13,6 +14,7 @@ rd = undo.rd
 NM = {
     M: round(0.2 * F * M / 1000, 1) for M, F in GRIP.items()
 }  # tightening torque for the clamping force that fixings.py counts on, friction 0.2
+SHEAR = {'acetal': 35, 'g10': 40}  # N/mm2 in the thread, as in finalise.py. Two times safety
 SRC = json.loads((H / 'data/source.json').read_text())
 REP = bodies.replaced()
 UNITS = [
@@ -30,6 +32,15 @@ WAY = {
 PARALLEL = {'MGN9': 0.004, 'MGN12': 0.009, 'MGN15': 0.010}
 FOIL = '0.01, 0.02, 0.03, 0.05 and 0.1 mm'  # the shim foils in prices.csv
 G_ = lambda r: 'epoxy' in r['how'] or r['how'].startswith('glue')
+
+
+def nm(m, r):
+    """Torque for one screw of a bracket. In plastic only what the thread can hold twice."""
+    soft = [SHEAR[p['material']] for p in SRC[m]['parts'] if p['name'] == r['thread_part'] and p['material'] in SHEAR]
+    if not soft:
+        return NM.get(int(r['M']), '')
+    M = int(r['M'])
+    return float(f"{0.2 * min(GRIP[M], soft[0] * 3.1416 * M * float(r['thread_mm']) * 0.5 / 2) * M / 1000:.2g}")
 
 
 def pairs(m):
@@ -96,7 +107,10 @@ def one(m):
     MP = C.defaultdict(list)  # the screws between the parts of the machine itself
     at_ = C.defaultdict(list)
     [at_[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv')]
-    for j in rd(f'Machines/{m}/joints.csv'):
+    JT = {j['key']: j for j in rd(f'Machines/{m}/joints.csv')}
+    work = {p['id'] for p in SRC[m]['parts'] if p['payload'] and p['group'] != 'fixed'}
+    carrier = {(j['name_a'], j['name_b']) for j in JT.values() if {j['part_a'], j['part_b']} <= work}
+    for j in JT.values():
         if j['type'] == 'screw':
             MP[j['name_a'], j['name_b']] += [dict(r, torque=j['torque_Nm']) for r in at_[j['key']] if not r['replaced']]
     tool = lambda j: (
@@ -181,6 +195,23 @@ def one(m):
             bond(r, 'on the bench')
     for i, rnd in enumerate(reversed(rounds)):
         for j in rnd:
+            if j[0] == 'later' and len(j) == 4:
+                if j[1] != 'drive':  # a plug, a bearing, a guide or a glued joint between parts of the machine
+                    r = JT[j[2]]
+                    add(
+                        do='glue in the machine' if j[1] == 'glued' else 'put together now',
+                        part=r['name_a'],
+                        onto=r['name_b'],
+                        note=f"{r['type']}, joint {j[2]}" + ('. Leave it overnight' if r['type'] == 'bond' else ''),
+                    )
+                    continue
+                u = next((e['name'] for e in UN if e['item'] == j[2]), '')
+                add(
+                    do='put the drive together',
+                    part=j[2],
+                    note=f'see Units/{u}' if u else 'until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in',
+                )
+                continue
             if j[0] == 'later' and len(j) == 3:
                 [bond(r, 'in the machine') for r in GL if (r['part_a'], r['part_b']) == j[1:]]
                 continue
@@ -197,7 +228,7 @@ def one(m):
                     driver=', '.join(dict.fromkeys(WAY[r['axis'], -int(r['driver_side'])] for r in MP[j])),
                     tool=tool(j),
                     at=' '.join(f"({r['x']}, {r['y']}, {r['z']})" for r in MP[j]),
-                    note='parts of the machine: joints.csv, screws.csv' + up(j),
+                    note=('a carrier or a piece of the work, on a bench of its own' if j in carrier else 'parts of the machine: joints.csv, screws.csv') + up(j),
                 )
             S = FX.get(j)
             assert S or MP[j], (m, 'no screws in the lists for', j)
@@ -208,7 +239,7 @@ def one(m):
                     f"M{r['M']}x{r['length']}",
                     float(r['washer'] or 0),
                     WAY[r['along'], int(r['into'])],
-                    NM.get(int(r['M']), ''),
+                    nm(m, r),
                 )
                 for r in S
             )
@@ -226,9 +257,10 @@ def one(m):
                 note=("threads of the bought part" if S[0]['kind'][:5] == 'maker' else '') + up(j),
             )
     lost = [j for j in FX if j not in seen]
-    # every screw once: what undo.py took out, and what the list puts in
+    # every screw of the machine once: those of the brackets, and those between its parts
+    real = sum(map(len, FX.values())) + sum(map(len, MP.values()))
     listed = sum(int(s.split(' x ')[0]) for r in out for s in r['screws'].split(', ') if s)
-    assert listed == order[2], (m, listed, 'screws in the list,', order[2], 'in the machine')
+    assert listed == real == order[2], (m, listed, 'screws in the list,', real, 'in the machine,', order[2], 'taken apart')
     [add(do='CANNOT BE REACHED', part=j[0], onto=j[1]) for j in lost]
     parallel(m, out)
     with open(H / f'Machines/{m}/brackets.csv', 'w', newline='', encoding='utf-8') as f:

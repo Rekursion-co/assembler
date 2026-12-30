@@ -18,16 +18,16 @@ jointmove,quick,rust,jointmove,mechanical,Is anything fixed that has to move?,Be
 held,quick,rust,held,mechanical,Is every part held by something?,"Asks whether a joint is there and not whether it is strong. Believes inputs/held.csv, a list of parts that somebody looked at one by one"
 bolts,quick,rust,bolts,mechanical,"Are bought parts held the way their maker says, and does no hole for a small slide meet another hole?",Does not compare the holes of two neighbouring parts (finding F01). For brackets `bracketholes` does
 build_order,quick,rust,build_order,assembly,"Can every machine be built in the order of its list, with the tool that the list names?","Parts are boxes. It looks at the way of the tool, not at the way of the part"
-apart,quick,python,src/undo.py,service,"Can every screw be reached to take the machine apart, and where is there no room for a screwdriver?","The screwdriver is a bit of 9 mm and a body of 50 x 50 x 180 mm. A wider tool or a hand that holds a part has not been tried"
+apart,quick,python,src/undo.py,service,"Can every screw be reached to take the machine apart, and where is there no room for a screwdriver?","The screwdriver is a bit of 9 mm and a body of 50 x 50 x 180 mm. A wider tool or a hand that holds a part has not been tried. It does not look at the way of a part into its place"
 apart_bad,quick,python,src/undo.py --test,service,"Does the look at the screws notice a block before a head, once too near for any tool and once with room for a hand key only?",
 bracketholes,quick,python,src/bracketholes.py,making,Do bracket holes exist in the machine parts?,
-bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every screw of the machine in the list for the build?,The machine screws of two joints that also have a bracket were missing until it counted the screws
+bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every screw of the machine in the list for the build?,It counts them against screws.csv and fixings.csv. It does not say in what order the cables come
 papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying packs complete against the design?",Complete does not mean correct. The check buying says whether each line can be ordered
 buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
 stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive
 screen,quick,python,Control/screen.py --test,control,Does the operator page work?,
 release,quick,python,Control/release.py --test,safety,Does the line stay off as long as one signature is missing or no longer valid?,Trusts the names that are typed in. Whoever wants to can remove the lock
-check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 18 faults of its own,Only the relations somebody thought of
+check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 20 faults of its own,Only the relations somebody thought of
 neighbours,standard,python,src/neighbours.py,motion,"Can neighbouring machines collide or lock each other out, and does any move meet the guard?",
 drawings,standard,release,src/drawcheck.py,making,Do 1016 drawing sheets agree with the solids?,"Machine parts and frame only. Brackets, drive parts, holders, slides, units and feeds are in the check sheets"
 sheets,full,release,src/sheetcheck.py --dry,making,"Does every line of the 1715 sheets of brackets, drive parts, holders, slides, units and feeds agree with the solid, and is every bore, step, fit and thread on them?",Whether a size needs a limit where the tables name none

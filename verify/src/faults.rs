@@ -2417,6 +2417,12 @@ fn shapes() -> Vec<Fault> {
             "build_order",
         ),
         fault(
+            "nobody says when a drive goes together",
+            "Machines/N18/brackets.csv",
+            rows(keep(|r| &r["do"] != "put the drive together")),
+            "build_order",
+        ),
+        fault(
             "the build list wants a screwdriver everywhere",
             "Machines/H-Turning/brackets.csv",
             rows(every(set("tool", "screwdriver"))),
