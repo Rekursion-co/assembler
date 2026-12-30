@@ -586,6 +586,7 @@ class Machine:
                         s.left[n] = z - s.goal[n]
                         s._fed(n)
                 s.moving = {}
+                s.phase = 0  # an axis that was on its way over its home switch begins there again, or it would count as home where it was stopped
                 s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), broken=True)
 
     def _after_cut(s):
@@ -780,8 +781,8 @@ class Machine:
             setattr(s, 'since', 0.0),
             setattr(s, 'limit', t + 4.0),
         )
-        if s.phase and not all(s.bus.standstill(d) for d in a['drives']):
-            return
+        if s.phase and not all(s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving[n]) < a.get('inpos', INPOS) for d in a['drives']):  # fmt: skip
+            return  # a drive that has just lost its power stands still as well, but not where it should
         if s.phase == 0:
             go(e + 0.7 * q, 1.0)
         elif s.phase == 1:
