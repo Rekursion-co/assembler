@@ -57,6 +57,10 @@ PITCH = 130.0  # from shelf to shelf
 SWAP = 2575.0  # middle of the table when a pallet changes over
 SWING = 125.0  # arm that pulls the pallets
 SETTER = -271.0  # tool setter, from the middle of the pallet
+RODS = (LEFT + 40, RIGHT - 44)  # x of the tie rods
+ANCHOR = (84.0, 109.0)  # height of the bars in the bed that hold the tie rods
+FEET = [(x, y) for x in (LEFT + 30, RIGHT - 30) for y in (2180, 2650)]
+FOLDED = (4800, 4912, 2180, 2908, 80, 780)  # the cabinet with its lid
 END = 336.0  # block at the far end of the X screw, from the middle of the pallet
 FAR = 240.0  # last place of the spindle along the beam, the same
 BOLTS = 13  # screws in each X rail
@@ -73,18 +77,16 @@ def base(c):
     b = c.add(
         'Bed', g, box(LEFT, RIGHT, 2146, 2702, 30, 150), 'cast', 'mineral',
         cut=[box(XP - 50, XP + 50, 2145, 2703, 118, 151), *(box(x - 20, x + 20, 2160, 2691, 138, 151) for x in (XP - RAIL, XP + RAIL))],
-        note='cast in place in a plywood mould. The rail seats are set level in it with the jig N13',
+        note='cast upside down on the granite plate of the workshop, with the inserts of Mill/bed/README.md. It leaves its mould after 24 hours and carries load after 7 days',
     )  # fmt: skip
-    for x in (LEFT + 30, RIGHT - 30):
-        for y in (2180, 2650):
-            f = c.buy('Levelling foot', g, rod('z', x, y, 24, 0, 30), 'levelling foot M16')
-            c.hold(f, b, 'thread cast in')
-            c.hold(f, 'floor', 'stands on it')
+    for x, y in FEET:
+        f = c.buy('Levelling foot', g, rod('z', x, y, 24, 0, 30), 'levelling foot M16', note='its stud cut to 50 mm above the ball')  # fmt: skip
+        c.hold(f, 'floor', 'stands on it')
     for x in (XP - RAIL, XP + RAIL):
         s = c.add(
             'Y rail seat', g, box(x - 20, x + 20, 2160, 2688, 138, 150), 'bar', ST, note='flat bar 40 x 12, cast in'
         )
-        c.hold(s, b, 'cast in, two rows of anchors')
+        c.hold(s, b, 'cast in')
         r = c.buy('Y rail', g, box(x - 10, x + 10, 2161, 2687, 150, 167.5), 'rail HGR20', kg=1.17)
         for k in range(9):
             c.screw('M5', 16, (x, 2184 + 60 * k, 167.5), (0, 0, -1), [r, s], sink=9)
@@ -94,10 +96,10 @@ def base(c):
     c.names[b]['cut'].append(box(XP - 48.2, XP + 48.2, 2159, 2689, 107.9, 119))
     c.hold(seat, b, 'cast in')
     legs = []
-    rods = [(x, y) for x in (LEFT + 40, RIGHT - 44) for y in (2604, 2676)]
+    rods = [(x, y) for x in RODS for y in (2604, 2676)]
     for name, x0 in (('left', LEFT), ('right', RIGHT - 80)):
         t = c.add(f'Leg {name}', g, box(x0, x0 + 80, 2580, 2700, 150, LOW), 'bar', ST, cut=[box(x0 + 8, x0 + 72, 2588, 2692, 149, LOW + 1)],
-                  note='tube 120 x 80 x 8, ends milled square on the cell itself')  # fmt: skip
+                  note='tube 120 x 80 x 8, both ends milled square on the used mill of the workshop, both legs within 0.02 of the same length')  # fmt: skip
         f = c.add(f'Leg filling {name}', g, box(x0 + 8, x0 + 72, 2588, 2692, 150, LOW), 'cast', 'mineral',
                   cut=[rod('z', x, y, 8.6, 149, LOW + 1) for x, y in rods])  # fmt: skip
         c.hold(f, t, 'cast in')
@@ -105,14 +107,13 @@ def base(c):
         legs.append(t)
     beam = c.add('Beam', g, [box(LEFT, RIGHT, FACE, FACE + 150, LOW, HIGH), box(LEFT - 12, LEFT, FACE, FACE + 150, LOW, HIGH)], 'bar', ST,
                  cut=[box(LEFT, RIGHT + 1, FACE + 8, FACE + 142, LOW + 8, HIGH - 8), *(rod('z', x, y, 8.6, LOW - 1, HIGH + 1) for x, y in rods)],
-                 note='tube 250 x 150 x 8 with a welded plate of 12 mm at its left end. The rails are set on epoxy with the jig N13')  # fmt: skip
+                 note='tube 250 x 150 x 8 with a welded plate of 12 mm at its left end. The rails are set on epoxy on the granite plate: they lie on it with their upper faces, the beam lies on them')  # fmt: skip
     f = c.add('Beam filling', g, box(LEFT, RIGHT, FACE + 8, FACE + 142, LOW + 8, HIGH - 8), 'cast', 'mineral', cut=[rod('z', x, y, 8.6, LOW + 7, HIGH - 7) for x, y in rods])  # fmt: skip
     c.hold(f, beam, 'cast in')
     for x, y in rods:
-        r = c.buy('Tie rod', g, [rod('z', x, y, 8, 50, HIGH + 16), rod('z', x, y, 13, HIGH, HIGH + 14)], 'tie rod M16')
-        c.names[b]['cut'].append(rod('z', x, y, 8, 49, 151))
-        c.hold(r, b, 'anchor plate cast in')
-        c.hold(beam, r, 'nut with 40 kN')
+        r = c.buy('Tie rod', g, [rod('z', x, y, 8, ANCHOR[0], HIGH + 20), rod('z', x, y, 15, HIGH, HIGH + 3), rod('z', x, y, 13, HIGH + 3, HIGH + 17)], 'tie rod M16', note='with a hard washer and a nut above')  # fmt: skip
+        c.names[b]['cut'].append(rod('z', x, y, 9, ANCHOR[1], 151))
+        c.hold(beam, r, 'nut M16 with 120 Nm, thread and washer oiled: 40 kN')
         c.hold(beam, legs[0] if x < XP else legs[1], 'pressed on by the rods')
     for z in (LOW + 22, HIGH - 22):
         r = c.buy(
@@ -121,6 +122,26 @@ def base(c):
         for k in range(BOLTS):
             c.screw('M5', 16, (LEFT + 38 + 60 * k, FACE - 17.5, z), (0, 1, 0), [r, beam], sink=9)
     return b, beam
+
+
+def bed_inserts(c):
+    """What lies in the mould before the bed is cast, drawn after all others so that no other part got a new number. Sums and casting sheet: bed.py."""
+    g = 'base'
+    for x in RODS:
+        a = c.add('Tie rod anchor', g, box(x - 20, x + 20, 2586, 2694, *ANCHOR), 'bar', ST, cut=[rod('z', x, y, 8, ANCHOR[0] - 1, ANCHOR[1] + 1) for y in (2604, 2676)],
+                  note='flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below')  # fmt: skip
+        c.names['Bed']['cut'].append(box(x - 20, x + 20, 2586, 2694, *ANCHOR))
+        c.hold(a, 'Bed', 'cast in')
+        for p in c.parts:
+            if p['base'] == 'Tie rod' and p['shapes'][0][1] == x:
+                c.hold(p['name'], a, 'thread M16, 25 mm deep')
+    for i, (x, y) in enumerate(FEET):
+        n = c.buy('Foot nut', g, rod('z', x, y, 13, 30, 78, 8), 'long nut M16')
+        c.names['Bed']['cut'].append(rod('z', x, y, 13, 29, 78))
+        c.hold(n, 'Bed', 'cast in')
+        foot = 'Levelling foot' + (f' {i + 1}' if i else '')
+        c.hold(foot, n, 'thread M16, 24 mm deep at least, and a lock nut below')
+        c.hold('Bed', foot, 'stands on it')
 
 
 def x_axis(c, beam):
@@ -630,7 +651,7 @@ def y_axis(c, bed):
     px, py = XP, YT + 17
     wheel = c.buy('Arm worm wheel', m, rod('z', px, py, 22, 218, 230, 8), 'worm set 40:1')
     sh = c.add('Arm shaft', m, rod('z', px, py, 8, 186, 276), 'turn', 'C45')
-    c.names[t]['cut'].append(rod('z', px, py, 11, 184, 206))
+    c.names[t]['cut'] += [rod('z', px, py, 11, 187, 206), rod('z', px, py, 9, 184, 188)]  # the bearing stands on a step
     lb = c.buy('Arm lower bearing', m, rod('z', px, py, 11, 187, 199, 8), 'needle bearing HK1612')
     c.hold(lb, t, 'pressed in with retaining compound')
     c.hold(sh, lb, 'runs in it')
@@ -1154,7 +1175,8 @@ def supply(c, bed):
     c.hold(f, b, 'hangs on two wire rings at its upper edge, the air pushes it open')
     bin_lid(c, g, b)
     suction(c, g, rk)
-    cab = c.buy('Cabinet', g, box(4800, 4912, 2180, 2908, 80, 780), 'cabinet flat', note='cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out')  # fmt: skip
+    # its plate stands on the left, so it opens to the right when it is rolled out
+    cab = c.cabinet('Cabinet', g, FOLDED, 1, [box(4822, 4882, 2300, 2450, 79, 82)], note='a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested')  # fmt: skip
     ft = c.add('Cabinet foot', g, box(4802, 4910, 2190, 2898, 0, 3), 'sheet', ST)
     c.through(ft, 'M8', 'z', [(x, y) for x in (4822, 4890) for y in (2215, 2873)], -1, 4)
     for x in (4802, 4907):
@@ -1396,6 +1418,8 @@ def build():
     c.hold(r, 'Housing front', 'contact glue, on a strip of felt 1 mm')
     valve_feet(c)
     housing_joints(c)
+    bed_inserts(c)
+    c.cabinet_rest('Cabinet', 'base', FOLDED, 1, (2300, 2773))
     return c
 
 

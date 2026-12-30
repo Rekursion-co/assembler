@@ -1,24 +1,24 @@
 no,name,group,make,material,size,kg,usd,note
-1,Bed,base,cast,mineral,810x556x120,119.0348,,cast in place in a plywood mould. The rail seats are set level in it with the jig N13
-2,Levelling foot,base,buy,levelling foot M16,48x48x30,0.3,6.92,
-3,Levelling foot 2,base,buy,levelling foot M16,48x48x30,0.3,6.92,
-4,Levelling foot 3,base,buy,levelling foot M16,48x48x30,0.3,6.92,
-5,Levelling foot 4,base,buy,levelling foot M16,48x48x30,0.3,6.92,
+1,Bed,base,cast,mineral,810x556x120,119.0348,,"cast upside down on the granite plate of the workshop, with the inserts of Mill/bed/README.md. It leaves its mould after 24 hours and carries load after 7 days"
+2,Levelling foot,base,buy,levelling foot M16,48x48x30,0.3,6.92,its stud cut to 50 mm above the ball
+3,Levelling foot 2,base,buy,levelling foot M16,48x48x30,0.3,6.92,its stud cut to 50 mm above the ball
+4,Levelling foot 3,base,buy,levelling foot M16,48x48x30,0.3,6.92,its stud cut to 50 mm above the ball
+5,Levelling foot 4,base,buy,levelling foot M16,48x48x30,0.3,6.92,its stud cut to 50 mm above the ball
 6,Y rail seat,base,bar,S275,40x528x12,1.9895,,"flat bar 40 x 12, cast in"
 7,Y rail,base,buy,rail HGR20,20x526x17.5,1.17,28,
 8,Y rail seat 2,base,bar,S275,40x528x12,1.9895,,"flat bar 40 x 12, cast in"
 9,Y rail 2,base,buy,rail HGR20,20x526x17.5,1.17,28,
 10,Y drive seat,base,bar,S275,96x528x10,3.979,,"flat bar 100 x 10, cast in"
-11,Leg left,base,bar,S275,80x120x280,6.4709,,"tube 120 x 80 x 8, ends milled square on the cell itself"
+11,Leg left,base,bar,S275,80x120x280,6.4709,,"tube 120 x 80 x 8, both ends milled square on the used mill of the workshop, both legs within 0.02 of the same length"
 12,Leg filling left,base,cast,mineral,64x104x280,3.9872,,
-13,Leg right,base,bar,S275,80x120x280,6.4709,,"tube 120 x 80 x 8, ends milled square on the cell itself"
+13,Leg right,base,bar,S275,80x120x280,6.4709,,"tube 120 x 80 x 8, both ends milled square on the used mill of the workshop, both legs within 0.02 of the same length"
 14,Leg filling right,base,cast,mineral,64x104x280,3.9872,,
-15,Beam,base,bar,S275,822x150x250,40.7752,,tube 250 x 150 x 8 with a welded plate of 12 mm at its left end. The rails are set on epoxy with the jig N13
+15,Beam,base,bar,S275,822x150x250,40.7752,,"tube 250 x 150 x 8 with a welded plate of 12 mm at its left end. The rails are set on epoxy on the granite plate: they lie on it with their upper faces, the beam lies on them"
 16,Beam filling,base,cast,mineral,810x134x234,57.916,,
-17,Tie rod,base,buy,tie rod M16,26x26x646,1.2,27.71,
-18,Tie rod 2,base,buy,tie rod M16,26x26x646,1.2,27.71,
-19,Tie rod 3,base,buy,tie rod M16,26x26x646,1.2,27.71,
-20,Tie rod 4,base,buy,tie rod M16,26x26x646,1.2,27.71,
+17,Tie rod,base,buy,tie rod M16,30x30x616,1.2,27.71,with a hard washer and a nut above
+18,Tie rod 2,base,buy,tie rod M16,30x30x616,1.2,27.71,with a hard washer and a nut above
+19,Tie rod 3,base,buy,tie rod M16,30x30x616,1.2,27.71,with a hard washer and a nut above
+20,Tie rod 4,base,buy,tie rod M16,30x30x616,1.2,27.71,with a hard washer and a nut above
 21,X rail,base,buy,rail HGR20,794x17.5x20,1.72,28,
 22,X rail 2,base,buy,rail HGR20,794x17.5x20,1.72,28,
 23,X drive block,base,mill,EN AW-6082,45x110x74,0.3727,,
@@ -291,7 +291,7 @@ no,name,group,make,material,size,kg,usd,note
 290,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
 291,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
 292,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-293,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,"cut an opening of 60 x 150 mm into its floor, with a rubber edge. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out"
+293,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
 294,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
 295,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
 296,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
@@ -398,3 +398,22 @@ no,name,group,make,material,size,kg,usd,note
 397,Housing splice left 2,base,bar,EN AW-6082,40x5x210,0.1134,,flat bar 5 mm
 398,Housing splice right,base,bar,EN AW-6082,56x5x300,0.2268,,flat bar 5 mm
 399,Housing splice right 2,base,bar,EN AW-6082,56x5x210,0.1588,,flat bar 5 mm
+400,Tie rod anchor,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
+401,Tie rod anchor 2,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
+402,Foot nut,base,buy,long nut M16,26x26x48,0.12,1.2,
+403,Foot nut 2,base,buy,long nut M16,26x26x48,0.12,1.2,
+404,Foot nut 3,base,buy,long nut M16,26x26x48,0.12,1.2,
+405,Foot nut 4,base,buy,long nut M16,26x26x48,0.12,1.2,
+406,Cabinet lid,base,sheet,S275,1.5x728x700,6.0005,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
+407,Cabinet seal,base,buy,sealing strip 9x3,1x704x676,0.02,3,
+408,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+409,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+410,Cabinet nut 3,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+411,Cabinet nut 4,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+412,Cabinet nut 5,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+413,Cabinet nut 6,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+414,Cabinet nut 7,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+415,Cabinet nut 8,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+416,Cabinet plate,base,sheet,S275,2x672x636,6.7101,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
+417,Cabinet strip,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
+418,Cabinet strip 2,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6

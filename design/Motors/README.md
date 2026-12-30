@@ -69,7 +69,8 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 
 - **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
 - **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
-- Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md).
+- Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
+- **One part comes late.** The maker of the load cell behind the winder names 36 weeks. The cell is built and wired without it, only winding and the torque test wait. The type for 25 lbf has the same body and can stand in for seven of our ten motors (`../Control/pull.py`).
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

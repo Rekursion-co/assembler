@@ -556,6 +556,7 @@ def cut_list(cell, G, page, kg):
 DO = (
     ('weld(?!ed nut)', 'weld on'),
     ('cast in|poured', 'pour in'),
+    ('pressed on by', 'set on'),
     ('glue', 'glue in'),
     ('press', 'press in'),
     ('solder', 'solder on'),
@@ -616,7 +617,13 @@ def sequence(cell, R, steps, page, fix):
             note.append(loose)
         if early:
             note.append(f"put these screws into their holes before {' and '.join(early)} is in place")
-        if 'first' not in s and s['way'] is None:
+        if 'mould' in s:
+            note.append('measure its place before anything is poured')
+        if 'poured' in s:
+            note.append('round the inserts of the steps before, all in one go. Then let it cure')
+        elif 'first' not in s and any(j.cast for j in s['joints']):
+            note.append('stand the open end up, fill it flush, and let it cure before the next step')
+        if 'first' not in s and 'poured' not in s and s['way'] is None:
             note.append(
                 'no straight way in along x, y or z: '
                 + ' and '.join(co.names(R, s['blocks'])[:4])
@@ -647,8 +654,9 @@ def sequence(cell, R, steps, page, fix):
                 step=i,
                 where='bench' if s['bench'] else 'cell',
                 do=(
-                    'lay down'
+                    'set in the mould' if 'mould' in s else 'lay down'
                     if 'first' in s
+                    else 'pour' if 'poured' in s
                     else (
                         'mount the group'
                         if others
@@ -952,7 +960,7 @@ def readme(cell, G, T, pages, page):
         f'- **{W["1"]} points stop the making or the assembly** (weight 1)'
         + (': ' + ', '.join(f'{k} ({n})' for k, n in kinds.most_common()) if kinds else '')
         + '.',
-        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).'
+        f'- {W["2"]} points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. {W["3"]} are worth a look (weight 3).'
         + (
             f' {asked} of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.'
             if asked
@@ -969,7 +977,8 @@ def readme(cell, G, T, pages, page):
             else '- Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.'
         ),
         '- Threads in bought parts are taken from the screws. Compare them with the maker\'s sheet before ordering.',
-        '- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, the shape of moulds, and whether a screw is strong enough.',
+        '- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, '
+        + ('and whether a screw is strong enough. The bed has a casting sheet of its own: [../bed](../bed/README.md).' if (H / cell.name / 'bed/casting.pdf').exists() else 'the shape of moulds, and whether a screw is strong enough.'),
         '- A competent person has to check and sign the sheets, the fits and the torque values.',
         '',
     ]
@@ -1006,6 +1015,7 @@ OURS = (
     'cell_questions',
     'cell_order',
     'cell_limits',
+    'cell_gates',
 )  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (
@@ -1084,16 +1094,17 @@ def one(name):
     pages = len(doc)
     doc.save(to / 'drawings.pdf', garbage=3, deflate=True, no_new_id=True)
     for s in steps:
-        if 'first' not in s and s['way'] is None:
+        if 'first' not in s and 'poured' not in s and s['way'] is None:
             points.append(dict(kind='no straight way in', parts=[R.P[s['head']].name], what='cannot move in along x, y or z: ' + ' and '.join(co.names(R, s['blocks'])[:4]) + ' in the way', do='Try it with the solids, tilted or turned. If it does not go, split one of the parts', weight=3, count=1, place=''))  # fmt: skip
     for m in cp.slides(cell):
         for o in m['near']:
             if -0.5 <= o['free'] < 1.0:
                 points.append(dict(kind='little room beside a slide', parts=[m['part'].name, o['part']], what=f"{'as drawn' if o['end'] == 'as drawn' else 'moved to the other stop'}, only {N(max(0, o['free']))} mm along {'xyz'[m['along']]} stay between the two, and they have to pass each other", do='Give it 2 mm: shorten the slot, or cut back one of the two', weight=2, count=1, place=''))  # fmt: skip
     points.sort(key=lambda q: (q['weight'], q['kind'], q['parts']))
+    cellfix.gates(cell, points, steps, R)
     T = {
         'open_points.csv': [
-            dict(no=f'{name[0]}{i:03d}', weight=q['weight'], kind=q['kind'], parts=' + '.join(q['parts']), count=q['count'], what=q['what'], proposal=q['do'], place=q.get('place', ''))
+            dict(no=f'{name[0]}{i:03d}', weight=q['weight'], kind=q['kind'], parts=' + '.join(q['parts']), count=q['count'], what=q['what'], proposal=q['do'], place=q.get('place', ''), gate=q['gate'], person=q['person'], fallback=q['fallback'])
             for i, q in enumerate(points, 1)
         ],
         'cut_list.csv': cut_list(cell, G, page, kg),
@@ -1108,7 +1119,7 @@ def one(name):
         if rows:
             (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
         elif f == 'open_points.csv':  # its page points at it: an empty list says more than no list
-            (to / f).write_text('no,weight,kind,parts,count,what,proposal,place\n', encoding='utf-8', newline='\n')
+            (to / f).write_text('no,weight,kind,parts,count,what,proposal,place,gate,person,fallback\n', encoding='utf-8', newline='\n')
         elif (to / f).exists():  # this cell has no weld, or no hole to mark
             (to / f).unlink()
     (to / 'README.md').write_text(readme(cell, G, T, pages, page), encoding='utf-8', newline='\n')

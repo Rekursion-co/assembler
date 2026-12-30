@@ -80,8 +80,8 @@ no,name,group,make,material,size,kg,usd,note
 79,Drawer handle,base,print,POM-C,40x19.3x12,0.0131,,black
 80,Cut Y base plate,base,mill,EN AW-6082,108x236x12,0.8258,,
 81,Cut Y motor,base,buy,M42P,42.3x44x42.3,0.16,10.2,
-82,Cut Y motor plate,base,mill,EN AW-6082,44.3x8x37.7,0.0277,,
-83,Cut Y coupling,base,buy,coupling,25x20x25,0.03,2.286,
+82,Cut Y motor plate,base,mill,EN AW-6082,44.3x8x37.7,0.0238,,
+83,Cut Y coupling,base,buy,coupling,26x23.5x26,0.03,2.286,
 84,Cut Y ball screw,base,buy,ball screw 1204,12x212x12,0.21,23,both ends turned to our drawing
 85,Cut Y bearing block,base,mill,EN AW-6082,44x16x31,0.0239,,
 86,Cut Y bearing,base,buy,bearing 6000,26x8x26,0.019,1.12,
@@ -100,8 +100,8 @@ no,name,group,make,material,size,kg,usd,note
 99,Cut head wall 2,base,mill,EN AW-6082,10x225x225,1.3669,,
 100,Cut X base plate,Cut bridge,mill,EN AW-6082,176x108x12,0.6159,,
 101,Cut X motor,Cut bridge,buy,M42P,44x42.3x42.3,0.16,10.2,
-102,Cut X motor plate,Cut bridge,mill,EN AW-6082,8x44.3x37.7,0.0277,,
-103,Cut X coupling,Cut bridge,buy,coupling,20x25x25,0.03,2.286,
+102,Cut X motor plate,Cut bridge,mill,EN AW-6082,8x44.3x37.7,0.0238,,
+103,Cut X coupling,Cut bridge,buy,coupling,23.5x26x26,0.03,2.286,
 104,Cut X ball screw,Cut bridge,buy,ball screw 1204,152x12x12,0.1566,23,both ends turned to our drawing
 105,Cut X bearing block,Cut bridge,mill,EN AW-6082,16x44x31,0.0239,,
 106,Cut X bearing,Cut bridge,buy,bearing 6000,8x26x26,0.019,1.12,
@@ -202,7 +202,7 @@ no,name,group,make,material,size,kg,usd,note
 201,Press Z base plate,base,mill,EN AW-6082,108x12x314,1.0987,,
 202,Press Z motor,base,buy,M57B,56.4x56.4x131,1.55,42.4,
 203,Press Z motor plate,base,mill,EN AW-6082,58.4x44.7x8,0.0326,,
-204,Press Z coupling,base,buy,coupling,25x25x20,0.03,2.286,
+204,Press Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 205,Press Z ball screw,base,buy,ball screw 1202,12x12x290,0.2795,46.47,both ends turned to our drawing
 206,Press Z bearing block,base,mill,EN AW-6082,44x34x16,0.0275,,
 207,Press Z bearing,base,buy,bearing 7000 AC,26x26x8,0.019,1.09,
@@ -286,8 +286,8 @@ no,name,group,make,material,size,kg,usd,note
 285,Grind deck,base,mill,EN AW-6082,190x500x12,3.078,,
 286,Grind Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
 287,Grind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-288,Grind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0277,,
-289,Grind Z coupling,base,buy,coupling,25x25x20,0.03,2.286,
+288,Grind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+289,Grind Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 290,Grind Z ball screw,base,buy,ball screw 1204,12x12x322,0.3079,23,both ends turned to our drawing
 291,Grind Z bearing block,base,mill,EN AW-6082,44x31x16,0.0239,,
 292,Grind Z bearing,base,buy,bearing 6000,26x26x8,0.019,1.12,
@@ -315,8 +315,8 @@ no,name,group,make,material,size,kg,usd,note
 314,Grind disc,Grind table,mill,C45,90x90x9,0.448,,
 315,Grind X base plate,Grind head,mill,EN AW-6082,152x12x108,0.5319,,
 316,Grind X motor,Grind head,buy,M42P,44x42.3x42.3,0.16,10.2,
-317,Grind X motor plate,Grind head,mill,EN AW-6082,8x37.6x44.3,0.0277,,
-318,Grind X coupling,Grind head,buy,coupling,20x25x25,0.03,2.286,
+317,Grind X motor plate,Grind head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
+318,Grind X coupling,Grind head,buy,coupling,23.5x26x26,0.03,2.286,
 319,Grind X ball screw,Grind head,buy,ball screw 1204,128x12x12,0.1353,23,both ends turned to our drawing
 320,Grind X bearing block,Grind head,mill,EN AW-6082,16x31x44,0.0239,,
 321,Grind X bearing,Grind head,buy,bearing 6000,8x26x26,0.019,1.12,
@@ -332,7 +332,7 @@ no,name,group,make,material,size,kg,usd,note
 331,Grind X nut housing,Grind tool,mill,EN AW-6082,30x28.5x42,0.0597,,
 332,Grind X nut,Grind tool,buy,nut 1204,40x29.6x40,0.13,12,
 333,Spindle back,Grind tool,mill,EN AW-6082,48x10x166,0.2151,,
-334,Spindle plate,Grind tool,mill,EN AW-6082,48x96x12,0.1374,,
+334,Spindle plate,Grind tool,mill,EN AW-6082,48x96x12,0.132,,"two motors fit under it: our M36 with two screws M3 x 12 (24 mm apart), and a bought one with a frame of 42 mm with four (31 mm apart) and a rim of 22 mm. Neither is centred: push the motor until the belt is tight, then turn its screws"
 335,Spindle housing,Grind tool,mill,EN AW-6082,34x34x44,0.0547,,
 336,Spindle bearing,Grind tool,buy,bearing 608,21.9x21.9x7,0.012,0.1489,
 337,Spindle bearing 2,Grind tool,buy,bearing 608,21.9x21.9x7,0.012,0.1489,
@@ -347,8 +347,8 @@ no,name,group,make,material,size,kg,usd,note
 346,Wind deck,base,mill,EN AW-6082,190x500x12,3.078,,
 347,Wind Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
 348,Wind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-349,Wind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0277,,
-350,Wind Z coupling,base,buy,coupling,25x25x20,0.03,2.286,
+349,Wind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+350,Wind Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 351,Wind Z ball screw,base,buy,ball screw 1204,12x12x322,0.3079,23,both ends turned to our drawing
 352,Wind Z bearing block,base,mill,EN AW-6082,44x31x16,0.0239,,
 353,Wind Z bearing,base,buy,bearing 6000,26x26x8,0.019,1.12,
@@ -376,8 +376,8 @@ no,name,group,make,material,size,kg,usd,note
 375,Wind disc,Wind table,mill,C45,90x90x9,0.448,,
 376,Wind X base plate,Wind head,mill,EN AW-6082,152x12x108,0.5319,,
 377,Wind X motor,Wind head,buy,M42P,44x42.3x42.3,0.16,10.2,
-378,Wind X motor plate,Wind head,mill,EN AW-6082,8x37.6x44.3,0.0277,,
-379,Wind X coupling,Wind head,buy,coupling,20x25x25,0.03,2.286,
+378,Wind X motor plate,Wind head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
+379,Wind X coupling,Wind head,buy,coupling,23.5x26x26,0.03,2.286,
 380,Wind X ball screw,Wind head,buy,ball screw 1204,128x12x12,0.1353,23,both ends turned to our drawing
 381,Wind X bearing block,Wind head,mill,EN AW-6082,16x31x44,0.0239,,
 382,Wind X bearing,Wind head,buy,bearing 6000,8x26x26,0.019,1.12,
@@ -452,8 +452,8 @@ no,name,group,make,material,size,kg,usd,note
 451,Join deck,base,mill,EN AW-6082,200x500x12,3.24,,
 452,Join Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
 453,Join Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-454,Join Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0277,,
-455,Join Z coupling,base,buy,coupling,25x25x20,0.03,2.286,
+454,Join Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+455,Join Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 456,Join Z ball screw,base,buy,ball screw 1202,12x12x322,0.3079,46.47,both ends turned to our drawing
 457,Join Z bearing block,base,mill,EN AW-6082,44x31x16,0.0239,,
 458,Join Z bearing,base,buy,bearing 6000,26x26x8,0.019,1.12,
@@ -481,8 +481,8 @@ no,name,group,make,material,size,kg,usd,note
 480,Join disc,Join table,mill,C45,90x90x9,0.448,,
 481,Join X base plate,Join head,mill,EN AW-6082,170x12x108,0.5949,,
 482,Join X motor,Join head,buy,M42P,44x42.3x42.3,0.16,10.2,
-483,Join X motor plate,Join head,mill,EN AW-6082,8x37.6x44.3,0.0277,,
-484,Join X coupling,Join head,buy,coupling,20x25x25,0.03,2.286,
+483,Join X motor plate,Join head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
+484,Join X coupling,Join head,buy,coupling,23.5x26x26,0.03,2.286,
 485,Join X ball screw,Join head,buy,ball screw 1204,146x12x12,0.1513,23,both ends turned to our drawing
 486,Join X bearing block,Join head,mill,EN AW-6082,16x31x44,0.0239,,
 487,Join X bearing,Join head,buy,bearing 6000,8x26x26,0.019,1.12,
@@ -520,22 +520,22 @@ no,name,group,make,material,size,kg,usd,note
 519,Force block washer,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
 520,Force block spring,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
 521,Force block washer 2,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-522,Force block sleeve,carrier block,bar,C45,10x10x16.9,0.0086,,all four alike within 0.02. The head slides on it
+522,Force block sleeve,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
 523,Force block cap,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
 524,Force block washer 3,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
 525,Force block spring 2,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
 526,Force block washer 4,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-527,Force block sleeve 2,carrier block,bar,C45,10x10x16.9,0.0086,,all four alike within 0.02. The head slides on it
+527,Force block sleeve 2,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
 528,Force block cap 2,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
 529,Force block washer 5,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
 530,Force block spring 3,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
 531,Force block washer 6,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-532,Force block sleeve 3,carrier block,bar,C45,10x10x16.9,0.0086,,all four alike within 0.02. The head slides on it
+532,Force block sleeve 3,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
 533,Force block cap 3,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
 534,Force block washer 7,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
 535,Force block spring 4,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
 536,Force block washer 8,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-537,Force block sleeve 4,carrier block,bar,C45,10x10x16.9,0.0086,,all four alike within 0.02. The head slides on it
+537,Force block sleeve 4,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
 538,Force block cap 4,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
 539,Force block washer 9,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
 540,Force block spring 5,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.7,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
@@ -585,8 +585,8 @@ no,name,group,make,material,size,kg,usd,note
 584,Runner roller 3,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
 585,Runner Z base plate,runner,mill,EN AW-6082,108x12x306,1.0708,,
 586,Runner Z motor,runner,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-587,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0277,,
-588,Runner Z coupling,runner,buy,coupling,25x25x20,0.03,2.286,
+587,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+588,Runner Z coupling,runner,buy,coupling,26x26x23.5,0.03,2.286,
 589,Runner Z ball screw,runner,buy,ball screw 1204,12x12x282,0.2723,23,both ends turned to our drawing
 590,Runner Z bearing block,runner,mill,EN AW-6082,44x31x16,0.0239,,
 591,Runner Z bearing,runner,buy,bearing 6000,26x26x8,0.019,1.12,
@@ -626,10 +626,10 @@ no,name,group,make,material,size,kg,usd,note
 625,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
 626,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
 627,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
-628,Cell cabinet,base,buy,cabinet 600x400x210,600x210x400,14.0,112,
+628,Cell cabinet,base,buy,cabinet 600x400x200,600x200x400,14.0,112,
 629,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
 630,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
-631,Filter box,base,buy,filter box,300x300x500,7.0,111.9,
+631,Filter box,base,buy,filter box,340x340x500,7.0,111.9,"room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter"
 632,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
 633,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
 634,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
@@ -650,6 +650,6 @@ no,name,group,make,material,size,kg,usd,note
 649,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
 650,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
 651,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
-652,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x81x50,0.2,8,from the duct to the filter box
+652,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
 653,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
 654,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,

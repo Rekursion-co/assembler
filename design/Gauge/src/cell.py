@@ -26,6 +26,7 @@ LONG, WIDE, THICK, HEAVY = 320.0, 160.0, 60.0, 4.0  # largest part, mm and kg
 LONG2, WIDE2, THICK2 = 492.0, 140.0, 40.0  # longer parts must be slimmer and lower
 TRAY_IN, TRAY_OUT, FLOOR = 4863.5, 5108.5, 1445.0  # middle of the trays, and where the parts lie
 HOSE_X, HOSE_Z = 4986.0, 1410.0  # the hose between both trays, and how high it lies under the first one
+HOSE = 20.0  # its radius outside
 XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter so that long parts pass over it
 XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
 XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
@@ -71,7 +72,7 @@ def bed(c):
     for i, x in enumerate((5385, 5490)):  # the plate alone would bend under the probe
         q = c.add('Tool plate rib', g, box(x, x + 10, 2190, y0 - 20, PLATE, PLATE + 32), 'bar', AL)
         for y in range(2215 + 12 * i, 2720, 98):
-            c.screw('M5', 25, (x + 5, y, z0), (0, 0, 1), [t, q], sink=5)
+            c.screw('M5', 25 if y < 2680 else 20, (x + 5, y, z0), (0, 0, 1), [t, q], sink=5)  # the last one ends below the hose
     for x, y in ((4780, 2845), (5170, 2845), (5530, 2845), (5890, 2845), (5250, 2215), (5880, 2215)):
         f = c.buy('Foot', g, [rod('z', x, y, 16, 1384, 1403), rod('z', x, y, 4, 1403, 1413)], 'rubber foot low')
         c.names[b if y > y0 else t]['cut'].append(rod('z', x, y, 4, z0 - 1, z0 + (7 if y > y0 else 11)))
@@ -94,8 +95,8 @@ def bed(c):
 
 def travel(c, b):
     """Carriage with its ball screw, and the column on it."""
-    g, m, z, y = 'base', 'X', 1521.0, SCREW
-    p = c.add('X motor plate', g, box(4704, 4716, y - 45, y + 45, 1440, 1552), 'mill', AL, cut=[rod('x', y, z, 19.2, 4703, 4717)])  # fmt: skip
+    g, m, z, y = 'base', 'X', 1524.0, SCREW  # the flange of the nut stays 1 mm above the bed
+    p = c.add('X motor plate', g, box(4704, 4716, y - 45, y + 45, 1440, 1555), 'mill', AL, cut=[rod('x', y, z, 19.2, 4703, 4717)])  # fmt: skip
     for a in (y - 33, y + 33):
         for d in (1455, 1485):
             c.screw('M6', 16, (4704, a, d), (1, 0, 0), [p, 'Bed web left'], sink=8)
@@ -103,17 +104,18 @@ def travel(c, b):
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 16, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=5)
-    q = c.buy('X coupling', g, rod('x', y, z, 12.5, 4718, 4740, 4.05), 'coupling')
+    q = c.buy('X coupling', g, rod('x', y, z, 13, 4712.5, 4736, 4.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
-    s = c.buy('X screw', g, [rod('x', y, z, 4, 4731, 4741), rod('x', y, z, 5, 4741, 4761.5), rod('x', y, z, 6, 4761.5, 5915), rod('x', y, z, 5, 5915, 5930)], 'ball screw 1210', kg=1.0,
+    # between thread and seat it is turned to 13 mm, below the ground of its grooves: a closed shoulder that touches the inner ring only
+    s = c.buy('X screw', g, [rod('x', y, z, 4, 4725, 4741), rod('x', y, z, 5, 4741, 4761.5), rod('x', y, z, 6.5, 4761.5, 4764), rod('x', y, z, 8, 4764, 5912), rod('x', y, z, 6.5, 5912, 5915), rod('x', y, z, 5, 5915, 5930)], 'ball screw 1610', kg=1.6,
               note=kit.ENDS)  # fmt: skip
     # The pair on the left takes the push both ways, between a step and a cover, and a nut holds it on the shoulder of the screw. The
     # one on the right sits between shoulder and ring and slides in its bore, because the screw gets longer when it is warm
     for n, x in enumerate((4742, 5912)):
         cut = [rod('x', y, z, 13, x + 3.5, x + 21) if n == 0 else rod('x', y, z, 13, x - 1, x + 12.5), rod('x', y, z, 11, x - 1, x + 21)]  # fmt: skip
-        h = c.add('X bearing block', g, box(x, x + 20, y - 31, y + 31, 1503, 1537), 'mill', AL, cut=cut)
+        h = c.add('X bearing block', g, box(x, x + 20, y - 31, y + 31, 1503, 1541), 'mill', AL, cut=cut)
         for a in (-26, 26):
-            c.screw('M4', 40, (x + 10, y + a, 1537), (0, 0, -1), [h, b], sink=0)
+            c.screw('M4', 40, (x + 10, y + a, 1541), (0, 0, -1), [h, b], sink=4)
         where = (x + 3.5, x + 19.5) if n == 0 else (x + 3, x + 11)
         r = bearing(c, 'X bearing', g, rod('x', y, z, 13, *where, 5), 'bearing 7000 pair' if n == 0 else 'bearing 6000', h, 'pressed in' if n == 0 else 'slides in its bore when the screw gets warm')  # fmt: skip
         c.hold(s, r, 'between its shoulder and the nut' if n == 0 else 'between its shoulder and a ring')
@@ -124,7 +126,7 @@ def travel(c, b):
         else:
             v = c.buy('X end ring', g, rod('x', y, z, 7.5, x + 11, x + 12, 4.8), 'retaining ring 10')
             c.hold(v, s, 'snaps into its groove')
-    k = c.add('Carriage', m, box(XC - 95, XC + 95, 2750, 2942, DECK, DECK + 14), 'mill', AL)
+    k = c.add('Carriage', m, box(XC - 95, XC + 95, 2750, 2942, DECK, DECK + 14), 'mill', AL, cut=[box(XC - 23, XC - 11, y - 25.5, y + 25.5, DECK - 1, DECK + 6)])  # fmt: skip
     for r, y1 in enumerate(RAILS):
         rail = 'Bed rail' + (' 2' if r else '')
         for d in (-60, 60):
@@ -133,15 +135,16 @@ def travel(c, b):
             for a in (-13, 13):
                 for e in (-13, 13):
                     c.screw('M4', 12, (XC + d + a, y1 + e, DECK + 14), (0, 0, -1), [k, q], sink=6)
-    h = c.add('X nut housing', m, box(XC - 12, XC + 30, y - 22, y + 22, 1507, DECK), 'mill', AL, cut=[rod('x', y, z, 11.1, XC - 13, XC + 31)])  # fmt: skip
-    for a in (-17, 17):
+    # the body of a nut 1610 is 35 to 57 mm long, depending on its maker. It may stand out at the back of the housing
+    h = c.add('X nut housing', m, box(XC - 12, XC + 28.5, y - 24.5, y + 24.5, 1507, DECK), 'mill', AL, cut=[rod('x', y, z, 14.1, XC - 13, XC + 30)])  # fmt: skip
+    for a in (-20, 20):
         for d in (-4, 22):
-            c.screw('M4', 20, (XC + d, y + a, DECK + 14), (0, 0, -1), [k, h], sink=6)
-    n = c.buy('X nut', m, [box(XC - 20, XC - 12, y - 20, y + 20, z - 14.8, z + 14.8), rod('x', y, z, 11, XC - 12, XC + 20)], 'nut 1210',
-              cut=rod('x', y, z, 6.2, XC - 21, XC + 21))  # fmt: skip
+            c.screw('M4', 16, (XC + d, y + a, DECK + 14), (0, 0, -1), [k, h], sink=6)
+    n = c.buy('X nut', m, [box(XC - 22, XC - 12, y - 24, y + 24, z - 20, z + 20), rod('x', y, z, 14, XC - 12, XC + 24)], 'nut 1610',
+              cut=rod('x', y, z, 8.2, XC - 23, XC + 25))  # fmt: skip
     c.hold(n, s, 'runs on it')
-    for a in (-15, 15):
-        c.screw('M4', 16, (XC - 20, y + a, z), (1, 0, 0), [n, h])
+    for a in (-19, 19):
+        c.screw('M5', 25, (XC - 22, y + a, z), (1, 0, 0), [n, h], sink=5)
     c.axis('X', m, g, 'slide', (1, 0, 0), (0, 0, 0), TRAY_IN - XC, XT - XC, 0, 'M57', 10, 'along the cell, glass scale at the bed', speed=120, accel=300)  # fmt: skip
     # SINO KA300: 25 x 34.5 mm, its head runs beside it. It lies on the bed under the carriage, where no chip and no long part comes
     x, y0 = (TRAY_IN + XT) / 2, 2790.0
@@ -484,10 +487,10 @@ def tools(c, t):
     m = c.buy('Cutter motor', g, [box(XE - 18, XE + 18, YP - 18, YP + 17.5, 1425, 1452), rod('z', XE, YP, 2.5, 1452, 1470)], 'M36')  # fmt: skip
     for a in (-12.5, 12.5):
         c.screw('M3', 10, (XE + a, YP - 12.5, 1460), (0, 0, -1), [h, m], sink=3)
-    q = c.buy('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484, 2.5), 'shaft collet')
-    c.hold(q, m, 'clamped on the shaft')
-    k = c.buy('Cutter', g, [rod('z', XE, YP, 2.5, 1470, 1498), rod('z', XE, YP, 4.4, 1498, 1500.6), rod('z', XE, YP, 3.6, 1500.6, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter')  # fmt: skip
-    c.hold(k, q, 'clamped')
+    q = c.add('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484), 'turn', HARD, cut=[rod('z', XE, YP, 2.5, 1460, 1470.5), rod('z', XE, YP, 4, 1470.5, 1485)], note='Ø5 H7 for the motor and Ø8 H7 for the cutter, bored in one clamping, in line within 0.01')  # fmt: skip
+    c.hold(q, m, 'clamped on the shaft by its set screw')
+    k = c.buy('Cutter', g, [rod('z', XE, YP, 4, 1470.5, 1501), rod('z', XE, YP, 3.6, 1501, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter', note='its shank of 8 mm cut to 34.5 mm in all with a diamond disc, and a flat of 6 mm for the set screw')  # fmt: skip
+    c.hold(k, q, 'clamped by its two set screws')
     v = c.add(
         'Ring holder', g, [rod('z', XE, YP, 13, 1455.5, 1462, 9), rod('z', XE, YP, 12.8, 1462, 1494, 9)], 'turn', AL
     )
@@ -499,14 +502,14 @@ def tools(c, t):
     s = c.add('Brush stand', g, box(XB - 25, XB + 25, YB - 25, YB + 25, PLATE, 1452), 'mill', AL, cut=[box(XB - 18.2, XB + 18.2, YB - 18.2, YB + 18.2, PLATE - 1, 1445), rod('z', XB, YB, 11, 1444, 1453), *(rod('z', XB + 17.5 * a, YB + 17.5 * d, 1.5, PLATE - 1, 1445) for a in (-1, 1) for d in (-1, 1))])  # fmt: skip
     for a, d in ((-21.4, -21.4), (21.4, 21.4)):
         c.screw('M4', 20, (XB + a, YB + d, 1403), (0, 0, 1), [t, s], sink=4)
-    m = c.buy('Brush motor', g, [box(XB - 18, XB + 18, YB - 18, YB + 18, 1418, 1445), rod('z', XB, YB, 2.5, 1445, 1468)], 'M36')  # fmt: skip
+    m = c.buy('Brush motor', g, [box(XB - 18, XB + 18, YB - 18, YB + 18, 1418, 1445), rod('z', XB, YB, 2.5, 1445, 1461)], 'M36', note='its shaft cut to 16 mm')  # fmt: skip
     for a in (-12.5, 12.5):
         for d in (-12.5, 12.5):
             c.screw('M3', 10, (XB + a, YB + d, 1452), (0, 0, -1), [s, m], sink=3)
-    q = c.buy('Brush collet', g, rod('z', XB, YB, 7, 1454, ZB[0], 2.5), 'shaft collet')
-    c.hold(q, m, 'clamped on the shaft')
-    b = c.buy('Brush', g, rod('z', XB, YB, RB, ZB[0], ZB[1], 0), 'nylon brush')
-    c.hold(b, q, 'screw from above')
+    q = c.add('Brush collet', g, rod('z', XB, YB, 7, 1454, ZB[0]), 'turn', HARD, cut=[rod('z', XB, YB, 2.5, 1453, 1461), rod('z', XB, YB, 3, 1461, ZB[0] + 1)], note='Ø5 H7 for the motor and Ø6 H7 for the shank of the brush, bored in one clamping')  # fmt: skip
+    c.hold(q, m, 'clamped on the shaft by its set screw')
+    b = c.buy('Brush', g, [rod('z', XB, YB, RB, ZB[0], ZB[1], 0), rod('z', XB, YB, 3, 1461.5, ZB[0])], 'nylon brush', note='the one in the shop is 75 mm wide: cut its hairs to 60 mm while it turns, and its shank of 6 mm to 9 mm')  # fmt: skip
+    c.hold(b, q, 'its shank clamped by a set screw')
 
 
 def lift(c, t, h):
@@ -624,7 +627,7 @@ def turner(c, t):
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 8, (xs + a, 2190, zs + d), (0, -1, 0), [n, mo], sink=3)
-    u = c.buy('Pad coupling', g, rod('y', xs, zs, 7, 2192, 2212, 2.5), 'coupling small')
+    u = c.buy('Pad coupling', g, rod('y', xs, zs, 9.5, 2192.5, 2211.75, 2.5), 'coupling small')
     c.hold(u, mo, 'clamped')
     c.axis('Pad', k, g, 'slide', (0, -1, 0), (0, 0, 0), 0, OPEN - 15, 0, 'M42P', 2, 'presses with 60 N, seen in the current of its motor', speed=50, accel=300, eff=0.35)  # fmt: skip
 
@@ -636,7 +639,7 @@ def supply(c, t):
     f = c.buy('Filter box', g, box(x0, x1, 2172, 2330, 1390, 1500), 'filter box', note='one cassette for aluminium, one for steel. A pin tells the control which one is in')  # fmt: skip
     a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 3, 2335, 2354), rod('y', x0 + 69, 1445, 18, 2354, 2381)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')
     c.hold(f, 'shelf', 'stands on it, slides out')
-    b = c.buy('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'control box', cut=box(x0 + 1.5, x1 - 1.5, 2386.5, 2713.5, 1391.5, 1501), note='input board and terminals, its lid is not drawn. The drives stand in the cells cabinet')  # fmt: skip
+    b = c.add('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'sheet', SHEET, cut=box(x0 + 1.5, x1 - 1.5, 2386.5, 2713.5, 1391.5, 1501), note='input board and terminals. The drives stand in the cells cabinet')  # fmt: skip
     c.hold(b, 'shelf', 'four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet')
     # the card lies flat. Its lower edge with the terminals of the probe looks along +x, its right edge with the others along +y
     x, y, z = x0 + 64, 2560, 1403.5
@@ -649,15 +652,20 @@ def supply(c, t):
     i = c.buy('Terminal rail', g, box(a, a + 7.5, *d, 1450, 1485), 'terminal rail', cut=[box(a + 1, a + 9, *d, 1455, 1480), *(box(a - 1, a + 6.5, *d, z, z + 4) for z in (1450, 1481))])  # fmt: skip
     c.rivets('Rivets terminal rail', g, b, i, 'x', [(y - 65, 1467.5), (y + 25, 1467.5)], x0, 1, 2.5)
     # from the nozzle along the back, down between both trays, and under the first one into the side of the filter box
-    way = [rod('x', 2700, 1461, 14, HOSE_X, 5588), rod('y', 5574, 1461, 14, 2470, 2700), rod('z', HOSE_X, 2700, 14, HOSE_Z, 1461)]
-    way += [rod('y', HOSE_X, HOSE_Z, 14, 2250, 2700), rod('x', 2250, HOSE_Z, 14, x1, HOSE_X)]
-    h = c.buy('Hose', g, way, 'hose 28 mm')
+    # 40 mm outside, the largest that one of 32 mm inside has. The rings of its clips are printed to the hose that is there
+    # its top stays at 1475: a part comes down to 1479 over it when the ball goes into a hole
+    r, up, xh, yh = HOSE, 1475 - HOSE, 5581, 2704
+    way = [rod('x', yh, up, r, HOSE_X, xh + r), rod('y', xh, up, r, 2470, yh), rod('y', xh, up, r, 2440, 2470, 16), rod('z', HOSE_X, yh, r, HOSE_Z, up)]
+    way += [rod('y', HOSE_X, HOSE_Z, r, 2250, yh), rod('x', 2250, HOSE_Z, r, x1, HOSE_X)]
+    h = c.buy('Hose', g, way, 'hose 32 mm')
     c.hold(h, f, 'plugged into its side, under the first tray')
     for i, x in enumerate((5385, 5490)):
-        q = c.add('Hose clip', g, [box(x, x + 10, 2670, 2686, 1447, 1455), box(x, x + 10, 2683, 2717, 1447, 1479)], 'print', 'PETG', cut=rod('x', 2700, 1461, 14.05, x - 1, x + 11))  # fmt: skip
-        c.screw('M3', 16, (x + 5, 2676.5, 1455), (0, 0, -1), [q, f'Tool plate rib{" 2" if i else ""}'], sink=0)
-        c.hold(h, q, 'pushed through its ring of 28.1 mm')
-    n = c.add('Nozzle', g, [box(XE + 15, XE + 22, YP - 20, YP + 20, 1470, 1496), box(5561, 5587, 2440, 2470, 1449, 1475), box(5561, 5587, 2412, 2440, 1436, 1475), box(5552, 5561, 2412, 2438.5, 1436, 1475), box(XE + 15, 5560, YP - 20, 2412, 1462, 1470)], 'print', 'PETG', note='beside the cutter, a second branch goes to the brush')  # fmt: skip
+        rib = f'Tool plate rib{" 2" if i else ""}'
+        c.names[rib]['cut'].append(box(x - 1, x + 11, 2680, 2726, 1432.5, 1448))  # the last 45 mm of the rib are lower, the hose lies there
+        q = c.add('Hose clip', g, [box(x, x + 10, 2660, 2681, 1447, 1455), box(x, x + 10, 2680, 2725, 1432.5, 1470), box(x, x + 10, 2725, 2728, 1440, 1470)], 'print', 'PETG', cut=rod('x', yh, up, r + 0.05, x - 1, x + 11), note='open above, the hose snaps into it')  # fmt: skip
+        c.screw('M3', 16, (x + 5, 2667.5, 1455), (0, 0, -1), [q, rib], sink=0)
+        c.hold(h, q, 'pressed into its open ring of 40.1 mm')
+    n = c.add('Nozzle', g, [box(XE + 15, XE + 22, YP - 20, YP + 20, 1470, 1496), rod('y', xh, up, 15.95, 2440, 2470), box(xh - 16, xh + 16, 2412, 2440, 1436, 1483.5), box(5552, xh - 16, 2412, 2438.5, 1436, 1475), box(XE + 15, 5560, YP - 20, 2412, 1462, 1470)], 'print', 'PETG', note='beside the cutter, a second branch goes to the brush')  # fmt: skip
     c.hold(n, h, 'plugged in')
     w = c.add('Brush nozzle', g, [box(5600, 5607, 2178, 2232, 1440, 1494), box(5560, 5600, 2190, 2220, 1418, 1444), box(5560, 5588, 2220, 2412, 1418, 1444)], 'print', 'PETG')  # fmt: skip
     c.hold(w, n, 'plugged in')
@@ -873,10 +881,34 @@ def hatches(c, g, front, doors):
 def hose_clip(c):
     """Holds the hose between both trays, on the side of the first dock."""
     x, y = TRAY_IN + 70, 2652
-    q = c.add('Hose clip low', 'base', [box(x, x + 8, y - 6, y + 6, 1385, 1431), box(x + 8, HOSE_X + 16, y - 6, y + 6, HOSE_Z - 8, HOSE_Z + 8), box(HOSE_X - 18, HOSE_X + 18, y - 6, y + 6, HOSE_Z - 18, HOSE_Z + 18)], 'print', 'PETG', cut=rod('y', HOSE_X, HOSE_Z, 14.05, y - 7, y + 7))  # fmt: skip
+    q = c.add('Hose clip low', 'base', [box(x, x + 8, y - 6, y + 6, 1385, 1431), box(x + 8, HOSE_X + 16, y - 6, y + 6, HOSE_Z - 8, HOSE_Z + 8), box(HOSE_X - 23, HOSE_X + 23, y - 6, y + 6, HOSE_Z - 23, HOSE_Z + 23)], 'print', 'PETG', cut=rod('y', HOSE_X, HOSE_Z, HOSE + 0.05, y - 7, y + 7))  # fmt: skip
     for z in (1390, 1426):
         c.screw('M3', 16, (x + 8, y, z), (-1, 0, 0), [q, 'Dock leg in 2'], sink=0)
-    c.hold('Hose', q, 'pushed through its ring of 28.1 mm')
+    c.hold('Hose', q, 'pushed through its ring of 40.1 mm')
+
+
+def last(c):
+    """Small parts drawn after all others, so that no other part got a new number: set screws of cutter and brush, lid of the control box."""
+    g = 'base'
+    for item, on, x, y, z, r in (
+        ('M3x4', 'Cutter collet', XE, YP, 1465.75, 2.5),
+        ('M3x3', 'Cutter collet', XE, YP, 1474.0, 4.0),
+        ('M3x3', 'Cutter collet', XE, YP, 1480.0, 4.0),
+        ('M3x4', 'Brush collet', XB, YB, 1457.5, 2.5),
+        ('M3x4', 'Brush collet', XB, YB, 1466.0, 3.0),
+    ):
+        long = float(item[3:])
+        s = c.buy('Collet screw', g, rod('x', y, z, 1.5, x + r, x + r + long), f'set screw {item}')
+        c.names[on]['cut'].append(rod('x', y, z, 1.5, x + r - 0.5, x + r + long))
+        c.hold(s, on, 'thread M3 in its side, 0.6 Nm, with thread lock of low strength')
+    x0, x1, y0, y1, z = 4626, 4764, 2385, 2715, 1500
+    v = c.add('Control box lid', g, [box(x0 - 1.5, x1 + 1.5, y0, y1, z, z + 1.5), box(x0 - 1.5, x0, y0, y1, z - 14, z), box(x1, x1 + 1.5, y0, y1, z - 14, z)], 'sheet', SHEET)  # fmt: skip
+    for x, w in ((x0, 1), (x1, -1)):
+        for y in (y0 + 20, y1 - 20):
+            n = c.buy('Control box nut', g, rod('x', y, z - 7, 3, *sorted((x, x + 11 * w))), 'rivet nut M4')
+            c.names['Control box']['cut'].append(rod('x', y, z - 7, 3, x - 2, x + 2))
+            c.hold(n, 'Control box', 'squeezed into its hole of 6 mm')
+            c.screw('M4', 8, (x - 1.5 * w, y, z - 7), (w, 0, 0), [v, n])
 
 
 def build():
@@ -892,6 +924,7 @@ def build():
     cable_entry(c, 'Housing back', Place((4664, 2951.5, 1606), '+x', '+z', '+y'), 60, 4, 1.5)
     hose_clip(c)  # these two last, so that no other part gets a new number
     c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3 into brass inserts of the printed box')
+    last(c)
     return c
 
 

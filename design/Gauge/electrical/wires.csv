@@ -245,7 +245,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 244,Stack light,red,M5,15,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 245,Stack light,yellow,M5,16,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
 246,Stack light,green,M6,9,W Stack light,core 4,0.5,4.0,24,0.2,0.26,no,"green, works"
-247,F1,6,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.48,0.08,no,24 V for sensors
+247,F1,6,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.46,0.08,no,24 V for sensors
 248,XsensorsC,1.2,K45,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 249,K45,14,M5,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 250,XsensorsC,2.1,K41,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed

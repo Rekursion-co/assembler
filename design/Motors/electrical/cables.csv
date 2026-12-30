@@ -1,20 +1,20 @@
 cable,from,to,cores,mm2,length_m,screen,use
-W controllers,F4,M5,3,1.0,5.1,,"temperature controllers, live with the stop pressed"
-W U7,FB15,U7,3,2.5,5.1,,mains of U7
+W controllers,F4,M5,3,1.0,5.2,,"temperature controllers, live with the stop pressed"
+W U7,FB15,U7,3,2.5,5.2,,mains of U7
 W laser,K14,Laser isolator,3,2.5,5.6,,mains of the laser source
 W laser 2,Laser isolator,Laser source,3,2.5,0.6,,mains of the laser source
 W Laser lamp,K14,Laser lamp,2,1.5,6.8,,lamp: the laser has mains
-W G3 out,G3,F3,2,4.0,5.1,,48 V of G3
+W G3 out,G3,F3,2,4.0,5.2,,48 V of G3
 WM Press Z motor,U1,Press Z motor,6,0.75,6.4,"yes, on earth at the drive","motor cable of Press Z motor, screened"
-WE Press Z motor,U1,Press Z motor encoder,6,0.14,2.4,"yes, on earth at the drive",encoder of Press Z motor
-W G2 out,G2,F2,2,2.5,5.1,,24 V of G2
-W Xbrakes,Xbrakes,KB,1,1.0,5.1,,"relay board, off in a stop"
-W KB,KB,X0,6,1.0,5.1,,relay board
-W U1,U1,KB,4,0.5,5.1,,the drive opens its brake itself
-W Press Z home,Xbrakes,Press Z home,2,0.34,2.4,,Press Z home
+WE Press Z motor,U1,Press Z motor encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Press Z motor
+W G2 out,G2,F2,2,2.5,5.2,,24 V of G2
+W Xbrakes,Xbrakes,KB,1,1.0,5.2,,"relay board, off in a stop"
+W KB,KB,X0,6,1.0,5.2,,relay board
+W U1,U1,KB,4,0.5,5.2,,the drive opens its brake itself
+W Press Z home,Xbrakes,Press Z home,2,0.34,2.3,,Press Z home
 WM Grind Z motor,U1,Grind Z motor,6,0.75,6.1,"yes, on earth at the drive","motor cable of Grind Z motor, screened"
-WE Grind Z motor,U1,Grind Z motor encoder,6,0.14,2.1,"yes, on earth at the drive",encoder of Grind Z motor
-W Grind Z home,Xbrakes,Grind Z home,2,0.34,2.1,,Grind Z home
+WE Grind Z motor,U1,Grind Z motor encoder,6,0.14,2.0,"yes, on earth at the drive",encoder of Grind Z motor
+W Grind Z home,Xbrakes,Grind Z home,2,0.34,2.0,,Grind Z home
 WM Wind Z motor,U1,Wind Z motor,6,0.75,5.7,"yes, on earth at the drive","motor cable of Wind Z motor, screened"
 WE Wind Z motor,U1,Wind Z motor encoder,6,0.14,2.2,"yes, on earth at the drive",encoder of Wind Z motor
 W Wind Z home,Xbrakes,Wind Z home,2,0.34,2.2,,Wind Z home
@@ -32,9 +32,9 @@ WE Door motor,U2,Door motor encoder,6,0.14,2.9,"yes, on earth at the drive",enco
 W Door home,Xbrakes,Door home,2,0.34,2.9,,Door home
 WM Runner Z motor,U2,Runner Z motor,6,0.75,7.1,"yes, on earth at the drive","motor cable of Runner Z motor, screened"
 WE Runner Z motor,U2,Runner Z motor encoder,6,0.14,3.0,"yes, on earth at the drive",encoder of Runner Z motor
-W U2,U2,KB,1,0.5,5.1,,the drive opens its brake itself
+W U2,U2,KB,1,0.5,5.2,,the drive opens its brake itself
 W Runner Z home,Xbrakes,Runner Z home,2,0.34,3.0,,Runner Z home
-W G1 out,G1,F1,2,2.5,5.1,,24 V of G1
+W G1 out,G1,F1,2,2.5,5.2,,24 V of G1
 WM Feed motor,U3,Feed motor,4,0.5,3.0,"yes, on earth at the drive","motor cable of Feed motor, screened"
 WE Feed motor,U3,Feed motor encoder,6,0.14,3.0,"yes, on earth at the drive",encoder of Feed motor
 WM Grind table motor,U3,Grind table motor,4,0.5,2.4,"yes, on earth at the drive","motor cable of Grind table motor, screened"
@@ -57,9 +57,9 @@ W test,U4,Motor under test,4,0.5,2.7,,to the motor that is tested
 WM Stacker motor,U5,Stacker motor,4,0.5,2.8,"yes, on earth at the drive","motor cable of Stacker motor, screened"
 WE Stacker motor,U5,Stacker motor encoder,6,0.14,2.8,"yes, on earth at the drive",encoder of Stacker motor
 W Stacker turn home,U5,Stacker turn home,3,0.34,2.8,,Stacker turn home
-WM Wind X motor,U5,Wind X motor,4,0.5,2.3,"yes, on earth at the drive","motor cable of Wind X motor, screened"
-WE Wind X motor,U5,Wind X motor encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Wind X motor
-W Wind X home,U5,Wind X home,2,0.34,2.3,,Wind X home
+WM Wind X motor,U5,Wind X motor,4,0.5,2.2,"yes, on earth at the drive","motor cable of Wind X motor, screened"
+WE Wind X motor,U5,Wind X motor encoder,6,0.14,2.2,"yes, on earth at the drive",encoder of Wind X motor
+W Wind X home,U5,Wind X home,2,0.34,2.2,,Wind X home
 WM Runner motor,U5,Runner motor,4,0.5,3.5,"yes, on earth at the drive","motor cable of Runner motor, screened"
 WE Runner motor,U5,Runner motor encoder,6,0.14,3.5,"yes, on earth at the drive",encoder of Runner motor
 W Runner X home,U5,Runner X home,2,0.34,3.5,,Runner X home
@@ -75,33 +75,33 @@ W Runner wrist home,U6,Runner wrist home,3,0.34,2.4,,Runner wrist home
 WM Air pump motor,U7,Air pump motor,4,0.75,1.8,"yes, on earth at the drive",motor cable of Air pump motor
 WE Air pump motor,U7,Air pump motor,1,cable,1.8,"yes, on earth at the drive",encoder cable of Air pump motor
 W Spring contacts,Motor under test,Spring contacts,6,0.75,0.8,,"the new motor in its nest, over the relays of the leak test"
-W Xmodules,F1,XmodulesC,2,0.75,5.1,,24 V for modules
-W bus,M3,M5,4,0.25,5.1,"yes, on earth at the drive","RS485 line 1, address 5"
-W Xsensors,F1,XsensorsC,2,0.75,5.1,,24 V for sensors
+W Xmodules,F1,XmodulesC,2,0.75,5.2,,24 V for modules
+W bus,M3,M5,4,0.25,5.2,"yes, on earth at the drive","RS485 line 1, address 5"
+W Xsensors,F1,XsensorsC,2,0.75,5.2,,24 V for sensors
 W Laser head,XsensorsC,Laser head,3,0.34,7.2,,"distance to the sheet, 0 to 10 V"
 W Stacker lift,Stacker lift,X1C,5,0.5,7.1,,"place, 4 to 20 mA"
-W Xvalves,F2,XvalvesC,2,0.75,5.1,,24 V for valves
+W Xvalves,F2,XvalvesC,2,0.75,5.2,,24 V for valves
 W Stacker magnet,M3,Stacker magnet,2,0.75,7.1,,hold
-W M3,M3,Stacker magnet diode,1,0.5,5.1,,takes the spark of the coil
-W Stacker magnet diode,Stacker magnet diode,X0C,1,0.5,5.1,,takes the spark of the coil
+W M3,M3,Stacker magnet diode,1,0.5,5.2,,takes the spark of the coil
+W Stacker magnet diode,Stacker magnet diode,X0C,1,0.5,5.2,,takes the spark of the coil
 W Camera,H4,Camera,1,cable,7.1,,picture
 W Press thermocouple,Press thermocouple,M5,2,0.22,2.6,,"C, cable of the same metals as the thermocouple"
 W Oven thermocouple,Oven thermocouple,M6,2,0.22,2.3,,"C, cable of the same metals as the thermocouple"
 WM Spindle motor,Spindle motor drive,Spindle motor,3,0.75,2.2,"yes, on earth at the drive",motor cable of Spindle motor
 WE Spindle motor,Spindle motor drive,Spindle motor,5,0.14,2.2,"yes, on earth at the drive",angle of Spindle motor
-WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.1,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
-W Wire brake drive,F2,Wire brake drive,3,0.75,5.1,,24 V of Wire brake drive
+WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.2,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
+W Wire brake drive,F2,Wire brake drive,3,0.75,5.2,,24 V of Wire brake drive
 W Wire brake,Wire limit resistor,Wire brake,2,0.75,5.6,,coil of Wire brake
 W Wire load cell,5 V converter,Wire load cell,3,0.34,5.7,,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
 W Cutter drive,Cutter drive,X1C,5,0.5,6.1,,"place, 4 to 20 mA"
 W Load cell,5 V converter,Load cell,3,0.34,5.6,,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 W Leak test,Spring contacts,Leak test,5,0.75,6.3,,"from B-, behind both windings"
-W F3,F3,M3,1,0.75,5.1,,puts 48 V over 100 kohm on the winding
+W F3,F3,M3,1,0.75,5.2,,puts 48 V over 100 kohm on the winding
 W Contact drive,Contact drive,X1C,5,0.5,6.2,,"place, 4 to 20 mA"
 W Hand drive,Hand drive,X1C,5,0.5,6.5,,"place, 4 to 20 mA"
 W laser signals,Laser source,X1C,5,0.34,5.6,"yes, on earth at the drive","power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
 W laser bus,M9,Laser source,2,0.25,5.6,,state
-W Filter fan drive,F2,Filter fan drive,2,0.75,5.1,,24 V of Filter fan drive
+W Filter fan drive,F2,Filter fan drive,2,0.75,5.2,,24 V of Filter fan drive
 WM Filter fan,Filter fan drive,Filter fan,3,0.75,4.4,"yes, on earth at the drive",motor cable of Filter fan
 WE Filter fan,Filter fan drive,Filter fan,5,0.14,4.4,"yes, on earth at the drive",angle of Filter fan
 W Air dryer and valves cutting air,XvalvesC,Air dryer and valves cutting air,2,0.5,4.4,,open
@@ -109,10 +109,10 @@ W Air dryer and valves powder air,XvalvesC,Air dryer and valves powder air,2,0.5
 W Air dryer and valves glue air,XvalvesC,Air dryer and valves glue air,2,0.5,4.4,,open
 W Powder air switch,XsensorsC,Powder air switch,2,0.34,4.3,,1 while the powder pot has more than 2 bar in front of its throttle
 W Glue air switch,XsensorsC,Glue air switch,2,0.34,4.2,,1 while the syringe of the glue has more than 2 bar
-W Xoutputs,F1,XoutputsC,2,0.75,5.1,,24 V for outputs
+W Xoutputs,F1,XoutputsC,2,0.75,5.2,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,7.3,,"red, stopped by a fault"
-W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.1,,C
-W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.1,,C
+W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.2,,C
+W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.2,,C
 W Strip sensor,XsensorsC,Strip sensor,3,0.34,7.5,,1 while there is strip under the sensor
 W Wire sensor,XsensorsC,Wire sensor,3,0.34,5.9,,pulses while the wire runs over its pulley
 W Press thermostat,Press thermostat,M7,2,0.75,6.7,,1 while cooler than 250 C
@@ -121,19 +121,19 @@ W Air pressure,XsensorsC,Air pressure,3,0.34,4.4,,"bar, 0 to 10"
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.7,,1 while the filter fan draws air
 W Press spring switch,XsensorsC,Press spring switch,3,0.34,6.7,,1 while the springs under the press give 2.6 kN or more
 W Join spring switch,XsensorsC,Join spring switch,3,0.34,6.0,,1 while the press pin pushes with 0.5 kN or more
-W48 Press,G4,Q1,3,4,5.1,,Press heaters
-W Press heater relay,Press heater relay,X48P,1,2.5,5.1,,"Press heaters, link"
+W48 Press,G4,Q1,3,4,5.2,,Press heaters
+W Press heater relay,Press heater relay,X48P,1,2.5,5.2,,"Press heaters, link"
 W Heater,X48P,Heater,2,1.5,2.4,,"Press heaters, silicone and glass, 250 C"
 W Heater 2,X48P,Heater 2,2,1.5,2.4,,"Press heaters, silicone and glass, 250 C"
 W Heater 3,X48P,Heater 3,2,1.5,2.6,,"Press heaters, silicone and glass, 250 C"
 W Heater 4,X48P,Heater 4,2,1.5,2.6,,"Press heaters, silicone and glass, 250 C"
-W Oven heater relay,Oven heater relay,X48O,1,2.5,5.1,,"Oven heaters, link"
+W Oven heater relay,Oven heater relay,X48O,1,2.5,5.2,,"Oven heaters, link"
 W Heater 5,X48O,Heater 5,2,1.5,2.3,,"Oven heaters, silicone and glass, 250 C"
 W Heater 6,X48O,Heater 6,2,1.5,2.4,,"Oven heaters, silicone and glass, 250 C"
 W Heater 7,X48O,Heater 7,2,1.5,2.4,,"Oven heaters, silicone and glass, 250 C"
 W Heater 8,X48O,Heater 8,2,1.5,2.3,,"Oven heaters, silicone and glass, 250 C"
-W48 Oven,X48Z,G4,1,4,5.1,,"Oven heaters, zero"
-W heat limit,M6,Heater contactor 1,1,0.75,5.1,,limits of the temperature controllers
+W48 Oven,X48Z,G4,1,4,5.2,,"Oven heaters, zero"
+W heat limit,M6,Heater contactor 1,1,0.75,5.2,,limits of the temperature controllers
 W heat limit 2,Oven thermostat,Heater contactor 2,1,0.75,6.4,,thermostats that a person resets
 WB Scrap drawer switch,XA,Scrap drawer switch,4,0.5,6.8,,"Scrap drawer switch, channel 1"
 WB Door leaf switch,XA,Door leaf switch,4,0.5,7.0,,"Door leaf switch, channel 1"
@@ -148,5 +148,5 @@ WPE Riser,Riser,PE,1,6,2.0,,earth
 WPE Riser 2,Riser 2,PE,1,6,2.3,,earth
 WPE Roof,Roof,PE,1,6,2.7,,earth
 WPE Smoke duct,Smoke duct,PE,1,6,1.6,,earth
-WPE cell,PE,PEC,1,10,5.1,,earth of the cell
-WN U1,PC4,U1,1,cable,5.1,"yes, on earth at the drive",EtherCAT from drive to drive
+WPE cell,PE,PEC,1,10,5.2,,earth of the cell
+WN U1,PC4,U1,1,cable,5.2,"yes, on earth at the drive",EtherCAT from drive to drive

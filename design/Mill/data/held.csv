@@ -1,31 +1,23 @@
 part,by,how
-Levelling foot,Bed,thread cast in
 Levelling foot,floor,stands on it
-Levelling foot 2,Bed,thread cast in
 Levelling foot 2,floor,stands on it
-Levelling foot 3,Bed,thread cast in
 Levelling foot 3,floor,stands on it
-Levelling foot 4,Bed,thread cast in
 Levelling foot 4,floor,stands on it
-Y rail seat,Bed,"cast in, two rows of anchors"
-Y rail seat 2,Bed,"cast in, two rows of anchors"
+Y rail seat,Bed,cast in
+Y rail seat 2,Bed,cast in
 Y drive seat,Bed,cast in
 Leg filling left,Leg left,cast in
 Leg left,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Leg filling right,Leg right,cast in
 Leg right,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Beam filling,Beam,cast in
-Tie rod,Bed,anchor plate cast in
-Beam,Tie rod,nut with 40 kN
+Beam,Tie rod,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
 Beam,Leg left,pressed on by the rods
-Tie rod 2,Bed,anchor plate cast in
-Beam,Tie rod 2,nut with 40 kN
+Beam,Tie rod 2,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
 Beam,Leg left,pressed on by the rods
-Tie rod 3,Bed,anchor plate cast in
-Beam,Tie rod 3,nut with 40 kN
+Beam,Tie rod 3,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
 Beam,Leg right,pressed on by the rods
-Tie rod 4,Bed,anchor plate cast in
-Beam,Tie rod 4,nut with 40 kN
+Beam,Tie rod 4,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
 Beam,Leg right,pressed on by the rods
 X coupling,X motor,clamped on the shaft
 X bearing,X drive block,pressed in
@@ -346,3 +338,32 @@ Housing right,Housing corner right,4 blind rivets 3.2 x 6
 Front nut 4,Housing front,squeezed into its hole of 6 mm
 Front nut 5,Housing front,squeezed into its hole of 6 mm
 Front nut 6,Housing front,squeezed into its hole of 6 mm
+Tie rod anchor,Bed,cast in
+Tie rod,Tie rod anchor,"thread M16, 25 mm deep"
+Tie rod 2,Tie rod anchor,"thread M16, 25 mm deep"
+Tie rod anchor 2,Bed,cast in
+Tie rod 3,Tie rod anchor 2,"thread M16, 25 mm deep"
+Tie rod 4,Tie rod anchor 2,"thread M16, 25 mm deep"
+Foot nut,Bed,cast in
+Levelling foot,Foot nut,"thread M16, 24 mm deep at least, and a lock nut below"
+Bed,Levelling foot,stands on it
+Foot nut 2,Bed,cast in
+Levelling foot 2,Foot nut 2,"thread M16, 24 mm deep at least, and a lock nut below"
+Bed,Levelling foot 2,stands on it
+Foot nut 3,Bed,cast in
+Levelling foot 3,Foot nut 3,"thread M16, 24 mm deep at least, and a lock nut below"
+Bed,Levelling foot 3,stands on it
+Foot nut 4,Bed,cast in
+Levelling foot 4,Foot nut 4,"thread M16, 24 mm deep at least, and a lock nut below"
+Bed,Levelling foot 4,stands on it
+Cabinet seal,Cabinet,"glued on its rim, pressed from 3 to 1 mm by the lid"
+Cabinet nut,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 2,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 3,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 4,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 5,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 6,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 7,Cabinet,squeezed into its hole of 6 mm
+Cabinet nut 8,Cabinet,squeezed into its hole of 6 mm
+Cabinet strip,Cabinet,welded
+Cabinet strip 2,Cabinet,welded

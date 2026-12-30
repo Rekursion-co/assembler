@@ -8,6 +8,7 @@ inputs/cell_fixings.csv sorts every fixing that stands in the cell in words only
            touch, so it is safe wherever the maker has put the holes
   none     no screw at all: a fit, a pin, glue, a magnet, a hook, a belt. The words of the cell say which, with their sizes, and they go on the sheets of both parts
 inputs/cell_questions.csv has what is left after that: questions that a maker, a trial or a signature has to answer.
+inputs/cell_gates.csv says what has to wait for each open point, who settles it, and what is done if the answer is bad.
 inputs/cell_sizes.csv has the sizes behind words such as "groove" or "blades", inputs/cell_welds.csv the seams. A row may name several parts with * and ?.
 """
 
@@ -531,6 +532,31 @@ def questions(cell):
             sys.exit(f"inputs/cell_questions.csv, {cell.name}, {r['parts']}: " + (f'no part {lost[0]}' if lost else 'something is missing'))  # fmt: skip
         out.append(dict(kind=f"question for a {r['kind']}", parts=P, what=r['question'].rstrip('.'), do=f"Ask: {r['whom']}. Until then: {r['until']}", weight=2, count=1, place=''))  # fmt: skip
     return out
+
+
+def gates(cell, points, steps, R):
+    """What waits for each open point of weight 1 and 2: the order or the making of a part, a step of the sequence, or a task of FirstLine/Plan/before.csv.
+    Only that waits, all the rest goes on. In the table * stands for the first part of the point."""
+    L = rows('cell_gates', cell.name)
+    at = {}
+    for i, s in enumerate(steps, 1):
+        for q in s['parts']:
+            at.setdefault(R.P[q].name, i)
+    for q in points:
+        q.update(gate='', person='', fallback='')
+        if q['weight'] > 2:
+            continue
+        both = ' + '.join(q['parts'])
+        r = next((r for r in L if fnmatch.fnmatchcase(q['kind'], r['kind']) and fnmatch.fnmatchcase(both, r['parts'])), None)
+        if not r:
+            continue
+        what, name = r['gate'].split(' ', 1)
+        known = [p for p in q['parts'] if p in cell.by]
+        if name == '*':
+            name = known[0]
+            if what == 'order' and len(known) > 1:
+                name += f" and {len(known) - 1} more"
+        q.update(gate=f'{what} {name}' + (f', step {at.get(name)}' if what == 'mount' else ''), person=r['person'], fallback=r['fallback'])
 
 
 def seam(a, b, sides):

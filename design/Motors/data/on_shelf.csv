@@ -80,8 +80,8 @@ Drawer magnet bar,4400.0,105.0,0.0138
 Drawer handle,4400.0,515.4,0.0131
 Cut Y base plate,4400.0,187.0,0.8258
 Cut Y motor,4400.0,67.0,0.16
-Cut Y motor plate,4400.0,73.0,0.0277
-Cut Y coupling,4400.0,88.0,0.03
+Cut Y motor plate,4400.0,73.0,0.0238
+Cut Y coupling,4400.0,86.8,0.03
 Cut Y ball screw,4400.0,197.0,0.21
 Cut Y bearing block,4400.0,107.0,0.0239
 Cut Y bearing,4400.0,106.0,0.019
@@ -100,8 +100,8 @@ Cut head wall,4351.0,192.5,1.3669
 Cut head wall 2,4449.0,192.5,1.3669
 Cut X base plate,4423.5,141.0,0.6159
 Cut X motor,4513.5,141.0,0.16
-Cut X motor plate,4507.5,141.0,0.0277
-Cut X coupling,4492.5,141.0,0.03
+Cut X motor plate,4507.5,141.0,0.0238
+Cut X coupling,4493.8,141.0,0.03
 Cut X ball screw,4413.5,141.0,0.1566
 Cut X bearing block,4473.5,141.0,0.0239
 Cut X bearing,4474.5,141.0,0.019
@@ -285,7 +285,7 @@ Carrier 4,5018.0,535.0,0.0705
 Grind deck,5212.0,310.0,3.078
 Grind Z base plate,5212.0,246.0,1.2107
 Grind Z motor,5212.0,267.5,0.55
-Grind Z motor plate,5212.0,270.8,0.0277
+Grind Z motor plate,5212.0,270.8,0.0238
 Grind Z coupling,5212.0,267.5,0.03
 Grind Z ball screw,5212.0,267.5,0.3079
 Grind Z bearing block,5212.0,267.5,0.0239
@@ -314,8 +314,8 @@ Grind thrust ring,5212.0,430.0,0.03
 Grind disc,5212.0,430.0,0.448
 Grind X base plate,5216.0,299.0,0.5319
 Grind X motor,5138.0,320.5,0.16
-Grind X motor plate,5144.0,323.8,0.0277
-Grind X coupling,5159.0,320.5,0.03
+Grind X motor plate,5144.0,323.8,0.0238
+Grind X coupling,5157.8,320.5,0.03
 Grind X ball screw,5226.0,320.5,0.1353
 Grind X bearing block,5178.0,320.5,0.0239
 Grind X bearing,5177.0,320.5,0.019
@@ -331,7 +331,7 @@ Grind X block 2,5212.0,331.0,0.034
 Grind X nut housing,5214.0,321.8,0.0597
 Grind X nut,5211.0,320.5,0.13
 Spindle back,5212.0,351.0,0.2151
-Spindle plate,5212.0,404.0,0.1374
+Spindle plate,5212.0,404.0,0.132
 Spindle housing,5212.0,430.0,0.0547
 Spindle bearing,5212.0,430.0,0.012
 Spindle bearing 2,5212.0,430.0,0.012
@@ -346,7 +346,7 @@ Grind hood leg,5271.0,430.0,0.0955
 Wind deck,5408.0,310.0,3.078
 Wind Z base plate,5408.0,246.0,1.2107
 Wind Z motor,5408.0,267.5,0.55
-Wind Z motor plate,5408.0,270.8,0.0277
+Wind Z motor plate,5408.0,270.8,0.0238
 Wind Z coupling,5408.0,267.5,0.03
 Wind Z ball screw,5408.0,267.5,0.3079
 Wind Z bearing block,5408.0,267.5,0.0239
@@ -375,8 +375,8 @@ Wind thrust ring,5408.0,430.0,0.03
 Wind disc,5408.0,430.0,0.448
 Wind X base plate,5412.0,299.0,0.5319
 Wind X motor,5334.0,320.5,0.16
-Wind X motor plate,5340.0,323.8,0.0277
-Wind X coupling,5355.0,320.5,0.03
+Wind X motor plate,5340.0,323.8,0.0238
+Wind X coupling,5353.8,320.5,0.03
 Wind X ball screw,5422.0,320.5,0.1353
 Wind X bearing block,5374.0,320.5,0.0239
 Wind X bearing,5373.0,320.5,0.019
@@ -451,7 +451,7 @@ Wire cutter,5473.5,430.0,0.0377
 Join deck,5610.0,310.0,3.24
 Join Z base plate,5610.0,246.0,1.2107
 Join Z motor,5610.0,267.5,0.55
-Join Z motor plate,5610.0,270.8,0.0277
+Join Z motor plate,5610.0,270.8,0.0238
 Join Z coupling,5610.0,267.5,0.03
 Join Z ball screw,5610.0,267.5,0.3079
 Join Z bearing block,5610.0,267.5,0.0239
@@ -480,8 +480,8 @@ Join thrust ring,5610.0,430.0,0.03
 Join disc,5610.0,430.0,0.448
 Join X base plate,5607.0,299.0,0.5949
 Join X motor,5520.0,320.5,0.16
-Join X motor plate,5526.0,323.8,0.0277
-Join X coupling,5541.0,320.5,0.03
+Join X motor plate,5526.0,323.8,0.0238
+Join X coupling,5539.8,320.5,0.03
 Join X ball screw,5617.0,320.5,0.1513
 Join X bearing block,5560.0,320.5,0.0239
 Join X bearing,5559.0,320.5,0.019
@@ -519,22 +519,22 @@ Force block head,5610.0,528.0,0.1916
 Force block washer,5594.0,512.0,0.0036
 Force block spring,5594.0,512.0,0.0117
 Force block washer 2,5594.0,512.0,0.0036
-Force block sleeve,5594.0,512.0,0.0086
+Force block sleeve,5594.0,512.0,0.0087
 Force block cap,5594.0,512.0,0.0004
 Force block washer 3,5594.0,544.0,0.0036
 Force block spring 2,5594.0,544.0,0.0117
 Force block washer 4,5594.0,544.0,0.0036
-Force block sleeve 2,5594.0,544.0,0.0086
+Force block sleeve 2,5594.0,544.0,0.0087
 Force block cap 2,5594.0,544.0,0.0004
 Force block washer 5,5626.0,512.0,0.0036
 Force block spring 3,5626.0,512.0,0.0117
 Force block washer 6,5626.0,512.0,0.0036
-Force block sleeve 3,5626.0,512.0,0.0086
+Force block sleeve 3,5626.0,512.0,0.0087
 Force block cap 3,5626.0,512.0,0.0004
 Force block washer 7,5626.0,544.0,0.0036
 Force block spring 4,5626.0,544.0,0.0117
 Force block washer 8,5626.0,544.0,0.0036
-Force block sleeve 4,5626.0,544.0,0.0086
+Force block sleeve 4,5626.0,544.0,0.0087
 Force block cap 4,5626.0,544.0,0.0004
 Force block washer 9,5610.0,528.0,0.0036
 Force block spring 5,5610.0,528.0,0.0117
@@ -584,7 +584,7 @@ Runner roller 2,4590.0,793.2,0.015
 Runner roller 3,5848.0,812.4,0.015
 Runner Z base plate,4720.0,858.0,1.0708
 Runner Z motor,4720.0,836.5,0.55
-Runner Z motor plate,4720.0,833.2,0.0277
+Runner Z motor plate,4720.0,833.2,0.0238
 Runner Z coupling,4720.0,836.5,0.03
 Runner Z ball screw,4720.0,836.5,0.2723
 Runner Z bearing block,4720.0,836.5,0.0239

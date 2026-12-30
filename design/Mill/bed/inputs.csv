@@ -1,0 +1,23 @@
+name,value,unit,basis,why
+plate_long_mm,1000,mm,order,"granite plate of the workshop, order line Surface plate, height gauge, indicators, gauges"
+plate_wide_mm,630,mm,order,the same plate
+plate_flat_mm,0.02,mm,usual,"grade 1 of this size: about 0.02 mm over its whole face. Read it off its certificate"
+wall_mm,18,mm,choice,"coated plywood, four walls as high as the bed"
+resin_share,0.08,,order,"8 % epoxy and 92 % dry quartz sand of 0.7 to 1.2 mm by mass, as priced in inputs/cell_metal.csv"
+grain_mm,1.2,mm,order,largest grain
+waste,0.05,,choice,the cut list buys as much more
+batch_kg,25,kg,usual,"one mix. A larger one gets hot in its bucket and sets in it. The sheet of the resin decides"
+pot_min,30,min,usual,"time from mixing to the last push, at 20 degrees. The sheet of the resin decides"
+layer_mm,40,mm,usual,"pour, push and shake in layers of this height"
+warm_C,18,°C,usual,"least warmth of room, sand and plate for a day before and a week after. Below it most resins stay soft"
+demould_h,24,h,usual,"earliest time out of the mould, at 20 degrees"
+load_days,7,days,usual,"earliest time with load, at 20 degrees"
+strong_MPa,60,MPa,usual,"pressure that a hand made casting with 8 % epoxy bears. Makers state 110 to 140 for theirs"
+stiff_MPa,30000,MPa,usual,"stiffness of the casting, 25,000 to 40,000 is usual. It decides how much of the leg stands on its filling"
+safety,2,,choice,least margin of the casting under the rods
+rough_mm,0.02,mm,choice,"feeler gauge that must not go below a seat when the bed lies on the plate again"
+torque_Nm,120,Nm,choice,"each nut of a tie rod, thread and washer oiled"
+mu_low,0.10,,usual,friction of an oiled thread and washer
+mu_high,0.16,,usual,the same
+torque_error,0.04,,usual,torque wrench with a click after ISO 6789
+proof_MPa,600,MPa,order,"rod of class 8.8, ISO 898-1, up to M16"

@@ -357,6 +357,42 @@ class Cell:
                 )
         return part
 
+    def cabinet(self, name, group, size, lid, holes=(), note=''):
+        """A flat cabinet folded from 1.5 mm steel sheet, because nobody sells one so flat. size: (x0, x1, y0, y1, z0, z1) with its lid. lid: +1 or -1, the side in x where it opens.
+        holes: openings for the cables. Its other parts come from cabinet_rest, which a cell calls at its end, so that no other part gets a new number."""
+        x0, x1, y0, y1, z0, z1 = size
+        t, f, end = 1.5, 21.5, x1 - x0 - 2.5  # sheet, inner edge of the rim, depth without lid and seal
+        at = lambda a, b, *q: box(*sorted((x0 + a, x0 + b) if lid > 0 else (x1 - a, x1 - b)), *q)  # noqa: E731
+        shapes = [at(0, t, y0, y1, z0, z1)]
+        shapes += [at(t, end, y, y + t, z0, z1) for y in (y0, y1 - t)]
+        shapes += [at(t, end, y0 + t, y1 - t, z, z + t) for z in (z0, z1 - t)]
+        shapes += [at(end - t, end, *q, z0 + f, z1 - f) for q in ((y0 + t, y0 + f), (y1 - f, y1 - t))]
+        shapes += [at(end - t, end, y0 + t, y1 - t, *q) for q in ((z0 + t, z0 + f), (z1 - f, z1 - t))]
+        return self.add(name, group, shapes, 'sheet', 'S275', cut=list(holes), note=note)
+
+    def cabinet_rest(self, name, group, size, lid, strips, notch=()):
+        """Lid, seal, strips, plate and nuts of a cabinet. strips: (y, y) where its two strips begin. notch: what is cut out of the plate."""
+        x0, x1, y0, y1, z0, z1 = size
+        end, way = x1 - x0 - 2.5, (-lid, 0, 0)
+        X = lambda a: x0 + a if lid > 0 else x1 - a  # noqa: E731
+        at = lambda a, b, *q: box(*sorted((X(a), X(b))), *q)  # noqa: E731
+        front = self.add(f'{name} lid', group, at(end + 1, end + 2.5, y0, y1, z0, z1), 'sheet', 'S275', note='1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate')  # fmt: skip
+        seal = self.buy(f'{name} seal', group, at(end, end + 1, y0 + 12, y1 - 12, z0 + 12, z1 - 12), 'sealing strip 9x3', cut=at(end - 1, end + 2, y0 + 21, y1 - 21, z0 + 21, z1 - 21), kg=0.02)  # fmt: skip
+        self.hold(seal, name, 'glued on its rim, pressed from 3 to 1 mm by the lid')
+        rim = [(y, z) for z in (z0 + 7, z1 - 7) for y in (y0 + 7, (y0 + y1) / 2, y1 - 7)] + [(y, (z0 + z1) / 2) for y in (y0 + 7, y1 - 7)]  # fmt: skip
+        for y, z in rim:
+            # its head is 1 mm high: the lid lies on the heads, and the seal is pressed to that height
+            n = self.buy(f'{name} nut', group, [rod('x', y, z, 3, *sorted((X(end - 11), X(end)))), rod('x', y, z, 4.5, *sorted((X(end), X(end + 1))))], 'rivet nut M4')  # fmt: skip
+            self.names[name]['cut'].append(rod('x', y, z, 3, *sorted((X(end - 2), X(end + 0.5)))))
+            self.hold(n, name, 'squeezed into its hole of 6 mm')
+            self.screw('M4', 10, (X(end + 2.5), y, z), way, [front, n])
+        plate = self.add(f'{name} plate', group, at(7.5, 9.5, y0 + 28, y1 - 28, z0 + 32, z1 - 32), 'sheet', 'S275', cut=list(notch), note='2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front')  # fmt: skip
+        for y in strips:
+            s = self.add(f'{name} strip', group, at(1.5, 7.5, y, y + 15, z0 + 40, z1 - 40), 'bar', 'S275', note='flat bar 15 x 6')  # fmt: skip
+            self.hold(s, name, 'welded')
+            for z in (z0 + 60, (z0 + z1) / 2, z1 - 60):
+                self.screw('M4', 8, (X(9.5), y + 7.5, z), way, [plate, s])
+
     def axis(
         self,
         name,
@@ -433,9 +469,10 @@ class Cell:
             p.box(um, um + 8, -size - 1, size + 1, 12, top),
             'mill',
             'EN AW-6082',
-            cut=p.rod('u', 0, mid, hole, um - 1, um + 9),
+            # the coupling is 23.5 long. Behind a small hole it needs a recess in the plate
+            cut=[p.rod('u', 0, mid, hole, um - 1, um + 9), *([] if big else [p.rod('u', 0, mid, 13.5, um + 5.5, um + 9)])],
         )
-        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 5.05), 'coupling')
+        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 13, um + 6, um + 29.5, 5.05), 'coupling')
         self.hold(self.parts[-1]['name'], m, 'clamped on the shaft')
         spindle = self.buy(
             T('ball screw'),

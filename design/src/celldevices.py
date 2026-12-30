@@ -23,7 +23,7 @@ DEAD = re.compile(
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
-    r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip '
+    r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip |sealing strip '
     r'|bevel gears|bevel wheel|rubber buffer|O-ring|pad board|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|micro switch$|pane \d|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
@@ -274,8 +274,8 @@ def build(name):
     used_motors = C.Counter(t[3] for t in todo if t[1]['kind'] == 'motor' and t[3])
     for name_, r, part, axis in todo:
         price = prices.get(r.get('item', ''))
-        # a drawn body of a device from cell_added.csv has no price in the parts list, so it still counts here
-        counted = part and 'near' not in r
+        # what the parts list pays for is not bought here again. The drawn body of a device from cell_added.csv mostly has no price there, then it still counts here
+        counted = part and ('near' not in r or float(part['usd'] or 0) > 0)
         d = dict(
             name=name_,
             kind=r['kind'],

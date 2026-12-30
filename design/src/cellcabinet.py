@@ -156,10 +156,13 @@ def plate(cell):
     n = next((n for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.box), None)
     if not n:
         return None  # all its devices stand in the cabinet of its set
-    lo, hi = cell.box[n]
+    (lo, hi), own = cell.box[n], 0
+    if n == 'Cabinet' and (lid := cell.box.get('Cabinet lid')):  # our own one: its lid closes it like the door of a bought one
+        lo, hi = [min(p) for p in zip(lo, lid[0])], [max(p) for p in zip(hi, lid[1])]
+        own = 1  # its plate stands 1 mm further in than the one of a bought cabinet
     a, b, c = (hi[i] - lo[i] for i in range(3))
     m = MARGIN if c > 200 else 5  # a small box: the boards stand on its floor
-    return n, max(a, b) - 2 * m, c - 2 * m, min(a, b) - WALL
+    return n, max(a, b) - 2 * m, c - 2 * m, min(a, b) - WALL - own
 
 
 def big(set_=cellsets.CELLS):

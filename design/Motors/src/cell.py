@@ -1333,9 +1333,16 @@ def grind(c):
         box(x - 24, x + 24, front + 10, Y + 22, 1288, 1300),
         'mill',
         AL,
-        cut=[rod('z', x, Y, 9, 1287, 1301), rod('z', x, 378, 6, 1287, 1301)],
+        # below: room for the rim of a motor with a frame of 42 mm, and its four holes. The first cell starts with a bought one
+        cut=[
+            rod('z', x, Y, 9, 1287, 1301),
+            rod('z', x, 378, 6, 1287, 1301),
+            rod('z', x, 378, 11.5, 1287, 1290.5),
+            *(rod('z', x + a, 378 + b, r, z, 1301) for a in (-15.5, 15.5) for b in (-15.5, 15.5) for r, z in ((1.7, 1287), (3.2, 1296))),
+        ],
+        note='two motors fit under it: our M36 with two screws M3 x 12 (24 mm apart), and a bought one with a frame of 42 mm with four (31 mm apart) and a rim of 22 mm. Neither is centred: push the motor until the belt is tight, then turn its screws',
     )
-    for dx in (-15, 15):
+    for dx in (-8, 8):  # between the holes of the larger motor
         c.screw('M4', 25, (x + dx, front, 1294), (0, 1, 0), [arm, top], sink=2)
     # both bearings lean on the ring between them
     seats = [rod('z', x, Y, 11, 1243, 1253), rod('z', x, Y, 11, 1278, 1289)]
@@ -1820,13 +1827,13 @@ def force_block(c, d):
             a, b = x + dx, y + dy
             c.names[head]['cut'] += [
                 rod('z', a, b, 10.5, z + 10, bore),
-                rod('z', a, b, 3.6, bore - 1, top),
+                rod('z', a, b, 3.7, bore - 1, top),
                 rod('z', a, b, 5.5, rest, top + 1),
             ]
             low = c.buy('Force block washer', g, rod('z', a, b, 10, z + 8, z + 10, 5.25), 'hard washer M10')
             q = c.buy('Force block spring', g, rod('z', a, b, 10, z + 10, bore - 2, 5.1), 'disc springs 20x10.2x0.8, 8 pieces', note='turned about one by one, a wide rim at both ends. A thin film of grease')  # fmt: skip
             up = c.buy('Force block washer', g, rod('z', a, b, 10, bore - 2, bore, 5.25), 'hard washer M10')
-            s = c.add('Force block sleeve', g, [rod('z', a, b, 5, z + 8, z + 19.2), rod('z', a, b, 3.5, z + 19.2, rest)], 'bar', 'C45', note='all four alike within 0.02. The head slides on it')  # fmt: skip
+            s = c.add('Force block sleeve', g, [rod('z', a, b, 5, z + 8, z + 19.2), rod('z', a, b, 3.6, z + 19.2, rest)], 'bar', 'C45', note='all four alike within 0.02. The head slides on it')  # fmt: skip
             c.hold(low, foot, 'lies on it')
             c.hold(q, low, 'lies on it')
             c.hold(up, q, 'lies on it')
@@ -2392,7 +2399,7 @@ def floor(c):
     c.hold(p, 'floor', 'on six rubber feet')
     # a source made for welding, set to 300 W. Its fans blow along y, so 100 mm stay free on both sides
     s = c.buy('Laser source', 'base', box(4850, 5138, 200, 457, 28, 157.5), 'fibre laser 800 W')
-    cab = c.buy('Cell cabinet', 'base', box(4830, 5430, 120, 330, 230, 630), 'cabinet 600x400x210')
+    cab = c.buy('Cell cabinet', 'base', box(4830, 5430, 120, 320, 230, 630), 'cabinet 600x400x200')
     for x0 in (4810, 5430):
         q = c.add('Cabinet frame', 'base', box(x0, x0 + 20, 110, 340, 28, 640), 'mill', AL)
         out = (x0 - 1, x0 + 6) if x0 < 5000 else (x0 + 14, x0 + 21)
@@ -2401,7 +2408,7 @@ def floor(c):
         for y in (130, 225, 320):  # from below, before the plate gets its feet
             c.screw('M5', 25, (x0 + 10, y, 20), (0, 0, 1), [p, q], sink=5)
     c.hold(s, p, 'four M5 from below')
-    f = c.buy('Filter box', 'base', box(5480, 5780, 120, 420, 28, 528), 'filter box')
+    f = c.buy('Filter box', 'base', box(5480, 5820, 100, 440, 28, 528), 'filter box', note='room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter')  # fmt: skip
     c.hold(f, p, 'four M5')
     fan = c.buy('Filter fan', 'base', box(5570, 5690, 210, 330, 528, 568), 'M36', note='M36F, printed wheel')
     c.hold(fan, f, 'four M4')
@@ -2522,7 +2529,7 @@ def floor(c):
     b = c.buy(
         'Smoke hose',
         'base',
-        [rod('x', 64, 481, 25, 4899, 5505, 23.5), rod('y', 5480 + 50, 481, 25, 39, 120, 23.5)],
+        [rod('x', 64, 481, 25, 4899, 5505, 23.5), rod('y', 5480 + 50, 481, 25, 39, 100, 23.5)],
         'aluminium pipe 50 mm, flexible',
         note='from the duct to the filter box',
     )

@@ -73,6 +73,10 @@ NEEDLE = 90.0  # degrees that the wire turns at the end of the needle
 ARM = 1.4  # N on the load cell for 1 N of pull: the wire goes up and down again, 47 mm from the hinge, and the cell stands 67 mm from it
 CELL_N = 44.5  # range of the load cell
 CELL_OFF = 0.01  # share of its range that it may show wrong once its zero is taken
+# The load cell takes the maker 36 weeks. FX293X-040B-0025-L has the same body, the same voltage and 25 lbf: until the right one is there it may stand in for these motors,
+# with 111.2 as its range in Control/cells. For the others it is too rough, and the types for 50 and 100 lbf are too rough for more of them. FX29K0 has a digital output
+# that no input of the cell reads, and FX292X gives millivolts that need an amplifier
+BRIDGE = 111.2, ('M42', 'M42P', 'M57', 'M60', 'M36', 'M60F', 'M60S')
 # The leaf: N at the pulley for each mm, first the soft strip, then both. From 3.4 N on it rests on the stiff strip, at 48 N on the stop screw.
 # Sizes and stress from design/Motors/src/cell.py
 LEAF = (0.45, 3.4), (4.7, 48.0)
@@ -389,6 +393,8 @@ def wrong(T):
         )
         r['pull_N'] * HIGH * ARM <= CELL_N * 1.02 or say('the load cell ends before the limit of the program')
         CELL_OFF * CELL_N / ARM <= (1 - LOW) * r['pull_N'] or say('the load cell is too rough for this wire')
+        fine = CELL_OFF * BRIDGE[0] / ARM <= (1 - LOW) * r['pull_N']
+        fine == (r['motor'] in BRIDGE[1]) or say(f"a load cell for {BRIDGE[0]:g} N is {'good enough' if fine else 'too rough'}, and BRIDGE says otherwise")  # fmt: skip
         r['least_N_mm2'] >= 0.6 * P['wire_N_mm2'] or say('pulled with much less than it wants')
     return out
 
@@ -429,6 +435,8 @@ def plants():
         ('a brake that is even from 60 turns a minute', 'BRAKE', BRAKE | dict(rpm=(20.0, 60.0)), 'M42', 'too slow'),
         ('the arm doubles the pull once more', 'ARM', 2.8, 'M60S', 'ends before'),
         ('a load cell for 445 N', 'CELL_N', 445.0, 'M20', 'too rough'),
+        ('a load cell for 445 N stands in for the right one', 'BRIDGE', (445.0, BRIDGE[1]), 'M42', 'BRIDGE'),
+        ('the load cell that stands in winds a thin wire too', 'BRIDGE', (111.2, (*BRIDGE[1], 'M20')), 'M20', 'BRIDGE'),
         ('the wire scrapes over eyes and needle', 'RUB', (0.15, 0.1, 0.45), 'M42', 'a jerk'),
         ('four eyes in place of two', 'EYES', (4, 40.0), 'M20', 'the maker'),
     ]

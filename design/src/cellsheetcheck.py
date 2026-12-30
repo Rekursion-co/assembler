@@ -1182,7 +1182,7 @@ def sequence(t, F, S, world):
         elif set(names) != group:
             say('the group is not what was put together before')
         on = r['fastened_to'].split(' + ') if r['fastened_to'] else []
-        if not on and r['do'] != 'lay down':
+        if not on and r['do'] not in ('lay down', 'set in the mould'):
             say('is fastened to nothing')
         for x in on:
             if x not in t.by:
@@ -1210,7 +1210,7 @@ def sequence(t, F, S, world):
             hit = p.name not in soft and road(world, names, group - set(names), r['comes_from'])
             if hit:
                 say(f"cannot come from {r['comes_from']}, {' and '.join(sorted(hit)[:4])} in the way")
-        elif r['do'] != 'lay down' and r['part'] not in shut:
+        elif r['do'] not in ('lay down', 'set in the mould', 'pour') and r['part'] not in shut:
             say('no way in is named, and open_points.csv does not say so')
         rows = [int(x) for x in r['screw_rows'].split()]
         screws.update(rows)
@@ -1267,10 +1267,41 @@ def sequence(t, F, S, world):
             bad.append(f'sequence.csv: {p.name} is never mounted')
         elif 'the line' not in team[p.name]:
             bad.append(f'sequence.csv: {p.name} never gets into the cell')
+    bad += castings(t, R)
     bad += [f'sequence.csv: screw {b.i} is put in {screws[b.i]} times' for b in t.bolts if screws[b.i] != 1]
     bad += [
         f"sequence.csv: nobody holds {r['part']} on {r['by']}" for r in t.held if not ties[r['part'], r['by'], r['how']]
     ]
+    return bad
+
+
+def castings(t, R):
+    """Inserts lie in the mould before it is poured. A tube is filled on the bench, after its seams: their heat burns the resin."""
+    J = [(r['part'], r['by'], 'cast' if re.match(r'cast in\b', r['how']) else 'weld') for r in t.held if re.match(r'cast in\b', r['how']) or re.search('weld(?!ed nut)', r['how'])]  # fmt: skip
+    if not any(k == 'cast' for *_, k in J):
+        return []
+    bad, met, team, does = [], {}, {}, {}
+    for n, r in enumerate(R):
+        g = {r['part'], *r['with_parts'].split(' + ')} - {''}
+        for x in [*g, *r['fastened_to'].split(' + ')]:
+            g |= team.get(x, set())
+        team.update(dict.fromkeys(g, g))
+        does.setdefault(r['part'], r)
+        for q in J:
+            if q[0] in g and q[1] in g:
+                met.setdefault(q, (n, r))
+    for q in [q for q in J if q[2] == 'cast' and q in met]:
+        a, b, _ = q
+        n, r = met[q]
+        if t.by[b].make == 'cast':
+            if does[a]['do'] != 'set in the mould' or r['part'] != b or r['do'] != 'pour':
+                bad.append(f'sequence.csv: {a} has to lie in the mould before {b} is poured')
+            continue
+        if r['do'] != 'pour in' or r['where'] != 'bench':
+            bad.append(f'sequence.csv: {a} is not poured into {b} on the bench')
+        if r['fastened_to'] != b:
+            bad.append(f"sequence.csv: {a} is poured into {r['fastened_to']}, not into {b}")
+        bad += [f'sequence.csv: {x} is welded to {y} after {a} was poured in' for x, y, k in met if k == 'weld' and b in (x, y) and met[x, y, k][0] > n]
     return bad
 
 
@@ -1331,6 +1362,42 @@ def inspection(t, F, S):
     return bad
 
 
+PEOPLE = 'buyer', 'assembler', 'machinist', 'electrician', 'laser safety officer', 'inspector for pressure vessels', 'engineer for structures', 'safety person for grinding machines'  # fmt: skip
+
+
+def gates(t, F):
+    """Each point that is not settled names what waits for it, who settles it, and what is done if the answer is bad."""
+    bad, used = [], set()
+    L = [r for r in table(H / 'inputs/cell_gates.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    tasks = {r['task'] for r in table(H / 'FirstLine/Plan/before.csv')}
+    for r in F['open_points.csv']:
+        if r['weight'] not in ('1', '2'):
+            continue
+        say = lambda x: bad.append(f"open_points.csv {r['no']} {r['parts'][:60]}: {x}")
+        m = re.fullmatch(r'(order|make|mount|task) (.+?)(?: and \d+ more)?(?:, step (\d+))?', r['gate'])
+        if not m or not r['fallback'] or r['person'] not in PEOPLE:
+            say('no gate: nothing waits for it, or nobody settles it, or no way out is named')
+            continue
+        row = next((n for n, q in enumerate(L) if fnmatch.fnmatchcase(r['kind'], q['kind']) and fnmatch.fnmatchcase(r['parts'], q['parts'])), None)  # fmt: skip
+        used.add(row)
+        if row is None or (L[row]['person'], L[row]['fallback']) != (r['person'], r['fallback']) or L[row]['gate'] not in (f'{m[1]} *', f'{m[1]} {m[2]}'):  # fmt: skip
+            say('its gate is not the one of inputs/cell_gates.csv')
+        what, name, step = m.groups()
+        if what == 'task':
+            if name not in tasks:
+                say(f'the plan has no task {name}')
+        elif name not in t.by:
+            say(f'its gate names {name}, which is no part of this cell')
+        elif (t.by[name].make == 'buy') != (what == 'order') and what != 'mount':
+            say(f"{name} is {'bought' if what == 'make' else 'made here'}, so its gate is not to {what} it")
+        elif what == 'mount':
+            at = next((q['step'] for q in F['sequence.csv'] if name in (q['part'], *q['with_parts'].split(' + '))), None)
+            if at != step:
+                say(f'{name} comes in step {at}, not {step}')
+    bad += [f"inputs/cell_gates.csv: no open point of {t.name} is meant by {q['kind']}, {q['parts']}" for n, q in enumerate(L) if n not in used and q['cell'] == t.name]  # fmt: skip
+    return bad
+
+
 def points(t, F):
     bad = []
     R = F['open_points.csv']
@@ -1342,6 +1409,7 @@ def points(t, F):
     n = sum(r['kind'].startswith('question for a') for r in R)
     if n != len(asks):
         bad.append(f'open_points.csv: {n} questions, the table has {len(asks)}')
+    bad += gates(t, F)
     L = [(r, set(r['parts'].split(' + '))) for r in R]
     listed = lambda kinds, names: any(re.search(kinds, r['kind']) and set(names) <= q for r, q in L)
     for r, q in L:
@@ -2341,6 +2409,23 @@ def list_faults(t, F):
             moved(R, i, j)
 
         yield 'on the bench a part is added too late', 'sequence', late
+    if any(r['weight'] == '2' for r in F['open_points.csv']):
+        two = lambda r: r['weight'] == '2'
+        yield 'an open point for which nothing waits', 'points', put('open_points.csv', two, gate='')
+        yield 'an open point that nobody settles', 'points', put('open_points.csv', two, person='somebody')
+        yield 'an open point without a way out', 'points', put('open_points.csv', two, fallback='')
+        yield 'a gate at a part that this cell has not', 'points', put('open_points.csv', two, gate='mount Moon, step 3')
+    if any(r['gate'].startswith('mount') for r in F['open_points.csv']):
+        yield 'a gate at a step after the part is mounted', 'points', put('open_points.csv', lambda r: r['gate'].startswith('mount'), gate=lambda r: r['gate'] + '9')  # fmt: skip
+    if any(r['gate'].startswith('task') for r in F['open_points.csv']):
+        yield 'a gate at a task that nobody planned', 'points', put('open_points.csv', lambda r: r['gate'].startswith('task'), gate='task Holiday')  # fmt: skip
+    cast = next((n for n, r in enumerate(R) if r['do'] == 'pour'), None)
+    if cast:
+        yield 'a bed is poured before its inserts lie in the mould', 'sequence', lambda F: moved(F['sequence.csv'], cast, next(n for n, r in enumerate(R) if r['do'] == 'set in the mould'))  # fmt: skip
+        yield 'the inserts are put into a bed that is poured already', 'sequence', put('sequence.csv', lambda r: r['do'] == 'set in the mould', do='pour in')  # fmt: skip
+    fill = next((n for n, r in enumerate(R) if r['do'] == 'pour in' and any(q['do'] == 'weld on' and q['fastened_to'] == r['fastened_to'] for q in R[:n])), None)  # fmt: skip
+    if fill:
+        yield 'a tube is filled before its seams are welded', 'sequence', lambda F: moved(F['sequence.csv'], fill, next(n for n, r in enumerate(R) if r['do'] == 'weld on' and r['fastened_to'] == R[fill]['fastened_to']))  # fmt: skip
     yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):
