@@ -8,7 +8,7 @@ It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 
 
 ## What it is worth
 
-**Little, as it is drawn today. Our advice is not to build it.** It saves about US$600 to 2,600 of pay in a later line, nothing in the first one, and costs about US$6,250 with its lift ([F160](../../planning/findings.csv)).
+**Little, as it is drawn today. Our advice is not to build it.** It saves about US$700 to 2,700 of pay in a later line, hardly anything in the first one, and costs about US$6,250 with its lift ([F160](../../planning/findings.csv)).
 
 For the first line, people need about 428 hours for the axes and drives of its machines. That is more than for any other work at the benches. We looked at it step by step, instead of guessing a share:
 
@@ -16,7 +16,7 @@ For the first line, people need about 428 hours for the axes and drives of its m
 |---|---:|
 | Everything at axes and drives | 428 |
 | Small bought sliders, turning drives and feeders. The cell takes none of them | 128 |
-| The rest: 300 hours at straight axes. Of these the cell takes | **55** |
+| The rest: 300 hours at straight axes. Of these the cell takes | **54** |
 | Work that comes new: filling nests and trays, plugging in, emptying, doing some again | 31 |
 | **Hours that really fall away** | **23** |
 
@@ -30,23 +30,23 @@ Nobody has measured these minutes. So there are three counts: a poor one, the ex
 |---|---:|---:|---:|---:|---|
 | Rail onto its bar | 27.3 | 15.6 | 19.0 | 21.2 | Lay both in the nest |
 | Make the rail straight | 21.0 | 3.4 | 5.9 | 8.4 | Set the bar straight in the machine |
-| Bought linear unit | 29.2 | 2.2 | 4.3 | 6.5 | Screw it to the machine, put on a motor that stands in line |
+| Bought linear unit | 29.2 | 2.1 | 4.2 | 6.4 | Screw it to the machine, put on a motor that stands in line |
 | Bracket onto the carriage | 18.7 | 2.3 | 3.9 | 5.4 | Screw it to the machine |
-| Pulleys | 10.4 | 2.3 | 3.7 | 4.8 | Lay the belt round them |
+| Pulleys | 10.4 | 2.2 | 3.6 | 4.7 | Lay the belt round them |
 | Carriage onto the rail | 7.3 | 2.4 | 3.5 | 4.7 | Check the seals |
-| Coupling | 9.7 | 1.6 | 2.6 | 4.2 | Glue the sleeve, set the gap |
-| Small screws | 4.3 | 1.4 | 2.0 | 2.7 | Stand them in their plate |
+| Coupling | 9.7 | 1.5 | 2.5 | 4.1 | Glue the sleeve, set the gap |
+| Small screws | 4.3 | 1.3 | 2.0 | 2.7 | Stand them in their plate |
 | Ball screw and nut | 19.3 | 1.1 | 1.9 | 2.7 | All of it at 42 of 58 axes |
 | Bearings of the screw | 7.7 | 1.1 | 1.6 | 1.9 | All of it at the same axes |
 | Motor plate | 11.5 | 1.1 | 1.5 | 1.9 | All of it where no tray has a ball screw |
 | Rack | 5.5 | 0.7 | 1.3 | 1.9 | Set it to the pinion |
 | Everything else | 128.0 | 1.8 | 3.4 | 5.1 | Bars, bodies, gluing, setting in the machine |
-| **Taken from people** | **300.0** | **36.6** | **54.6** | **71.5** | |
-| Parts, screws and shims into nests and plates | | 6.5 | 4.3 | 2.9 | |
-| 151 trays filled, carried, emptied, motors plugged in | | 34.6 | 23.9 | 15.8 | |
-| Axes that come back, done again by hand | | 8.3 | 3.1 | 1.3 | |
-| **Work round the cell** | | **49.4** | **31.3** | **19.9** | |
-| **Falls away in a line** | | **-12.8** | **23.2** | **51.5** | |
+| **Taken from people** | **300.0** | **36.5** | **54.3** | **71.1** | |
+| Parts, screws and shims into nests and plates | | 6.4 | 4.2 | 2.9 | |
+| 151 trays filled, carried, emptied, motors plugged in | | 34.4 | 23.8 | 15.7 | |
+| Axes that come back, done again by hand | | 8.3 | 3.1 | 1.2 | |
+| **Work round the cell** | | **49.1** | **31.1** | **19.8** | |
+| **Falls away in a line** | | **-12.6** | **23.2** | **51.3** | |
 | The first line only: somebody watches the first tray of each kind | | 29.6 | 17.8 | 9.5 | |
 
 All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons in [inputs/steps.csv](inputs/steps.csv), the minutes round the cell in [inputs/people.csv](inputs/people.csv).
@@ -109,7 +109,7 @@ Levers, pen and socket are loose parts with [their own sheets](bench/build/READM
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 44 hours, or 2.7 days with two shifts |
+| How long does it take for one line? | 30 hours, or 1.9 days with two shifts. All 71 kinds of trays are played with the simulated control program: 23.4 hours without a stop, 4 to 22 minutes for one tray |
 | Does anything collide? | No, in 1,025 moves with six trays |
 | How straight does a rail get? | Within 31 µm in the nest. 50 are allowed |
 | And after it was taken out? | Up to 73 µm. The bar under it is thin and bends. So people set the bar straight in the machine |
@@ -135,13 +135,13 @@ What a line pays for work, with the cheapest crew that is ready in 30 days in 19
 | | Without the gauge cell | With the [gauge cell](../Gauge/README.md) |
 |---|---:|---:|
 | By hand | 187,222, crew of 6, 28.6 days | 185,680, crew of 6, 28.7 days |
-| With the axis cell, first line | 187,100, crew of 6, 28.6 days | 185,594, crew of 6, 28.6 days |
-| With the axis cell, later lines | 184,588, crew of 5, 29.9 days | 185,002, crew of 6, 28.4 days |
-| With the axis cell, poor count, later lines | 188,207, crew of 6, 28.7 days | 186,405, crew of 6, 28.7 days |
-| **Saved at the first line, after bits and grease** | **52** | **16** |
-| **Saved at each later line** | **2,564** | **608** |
+| With the axis cell, first line | 187,061, crew of 6, 28.6 days | 185,452, crew of 6, 28.4 days |
+| With the axis cell, later lines | 184,493, crew of 5, 29.9 days | 184,918, crew of 6, 28.4 days |
+| With the axis cell, poor count, later lines | 188,050, crew of 6, 28.7 days | 186,468, crew of 6, 29.3 days |
+| **Saved at the first line, after bits and grease** | **91** | **158** |
+| **Saved at each later line** | **2,659** | **692** |
 
-**So it needs about 3 to 11 lines to pay for itself, and with the poor count it never does.** The better number needs a crew of five that is ready after 29.9 of 30 days, and 60 plans cannot tell that for certain. With the same crew on both sides a later line saves about US$600 to 1,600.
+**So it needs about 3 to 10 lines to pay for itself, and with the poor count it never does.** The better number needs a crew of five that is ready after 29.9 of 30 days, and 60 plans cannot tell that for certain. With the same crew on both sides a later line saves about US$500 to 1,700.
 
 **What would change that:** motors beside the screw and not in line with it, fewer kinds of rails, and two or three rails on one tray. None of it is drawn.
 
@@ -170,7 +170,6 @@ Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a 
 - **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F162). Trial P29 checks them by hand on one nest, trial P30 the limits of the run-in on good and bad axes.
 - **No competent person has signed a sheet.** [Drawings, cut list and order of assembly](build/README.md) of the cell and its [nests](build/nests.pdf) are there now.
 - **The lists of moves are only simulated (F163).** Each tray is played in both places of the table, beside a full tray in the other one. If the shapes of the cell change, all trays count as not played. Where two bodies are meant to touch, like a bit in its screw, [inputs/may_touch.csv](inputs/may_touch.csv) says how deep and in which moves, and more counts as a hit. The control program is there: `src/lists.py` makes tray and moves from the model of an axis, the camera looks for the holes, and `../Control/simaxis.py` plays every list on the simulated cell, faults too. Of 141 kinds of axes it does 80 as far as the plan above gives them to the cell, 44 in part and 17 not at all.
-- **A tray takes longer than planned.** A rail tray takes about 21 minutes in the simulation and not 13, the rack with 84 mm of stroke 6. MINUTES
 - Many prices are guesses. The [wiring](electrical/README.md) is planned: 68 devices and 55 cables. It needs US$247 more than the prices above count, and the lift and this cell share a [cabinet](../Electrical/AxisCabinet/README.md).
 - It is put together on a stand beside the line. Then four people or a stacker put it on the tunnel. Its four studs go into four holes of 9 mm in the plate there, which somebody has to drill.
 - It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
