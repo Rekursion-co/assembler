@@ -173,6 +173,8 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 **One product through the whole line:** the first product is the sensor board SB8, see `../Product/SB8/README.md`. *New product* at the top of the page starts its list of jobs (`../inputs/line.csv`, 18 steps). The program starts each machine when the step before is finished and good. Between two machines the page says what to carry, and waits for *Done*. N18 stands still at N16, N08 and N09 until each has finished. After a bad verdict, a dropped job or a new start of the program the step stops with *Do it again* or *A person has finished it*. Machines still need *Reset* and *Start* once. `python test_line.py` plays it through without hardware.
 
+**Without N18:** N18 cannot reach N16, N08 and N09 (finding F226). `python run.py --aisle` runs `../inputs/line_aisle.csv` instead. The board lies on a carrier with a handle, and you carry it. Each of the three machines comes to the aisle, stands still and asks for the carrier. Set it down, take your hand out, then press the button. When the machine is finished it comes back to the same place and asks you to take the carrier out. N16 and N09 stand 600 and 1,070 mm above the floor, for N08 you kneel. How much room there is stands in `../data/aisle.csv`.
+
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
 ## 8. The four cells beside the line, the axis cell, its tray lift and the long mill

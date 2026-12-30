@@ -7,13 +7,14 @@ import copy, csv, json, math, pathlib, random, sys, concurrent.futures as F
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import aims
+import aims, products
 from runtime import Plant
 from sim import SimBus
 
-CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
+CFG = products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8')))
 SEE = {(r['machine'], r['check']): r for r in csv.DictReader(open(H / 'sight.csv', encoding='utf-8'))}
 GOOD = 0.1  # mm: farthest the work may be from its place at the end
+PARTS = 18  # on the board SB8
 ERR = 0.5  # mm: how far work, tool and seat are away in each direction
 turned = lambda v, deg: aims.spin(v, math.radians(deg))
 
@@ -24,7 +25,11 @@ def ever(m, job='nominal'):
     for q in CFG['machines'][m]['moves'][job]:
         at = {**at, **q['to']}
         out.append(at)
-    return out, CFG['machines'][m]['names'][job]
+    N = CFG['machines'][m]['names']
+    if job in N:
+        return out, N[job]
+    # a product list of N08 has no names. A part is set down wherever the tip goes down away from the tapes, which begin at X 150
+    return out, ['Journal release' if p['N08/Z4'] < -1 and p['N08/X1'] < 100 else '' for p in out]
 
 
 class Cam:
@@ -63,6 +68,7 @@ class World:
         s.up = Cam(m, 'part turn', rng) if m == 'N08' else None
         s.A = aims.AIM[f'{m}|{s.chk}']['axes']
         s.at, s.high = {}, {}  # the places where the marks really can be seen, and the heights at which they are sharp
+        s.up_at = [s.look[12][n] for n in s.A] if m == 'N08' else None
         for T in ('looks', 'teach'):
             for k, L in CFG['machines'][m].get(T, {}).get('nominal', {}).items():
                 for o in L:
@@ -83,6 +89,10 @@ class World:
         s.grip = None
         s.err = []
 
+    def work(s, job):
+        """From here on the machine runs another list. The marks and the camera that looks up stay where they are."""
+        s.look, s.name = ever(s.m, job)
+
     def lies(s, P):
         """Displacement of the work at the place P of the camera."""
         c = s.at['looks', 1]
@@ -98,7 +108,7 @@ class World:
     def picture(s, o, now, teaching):
         a = [now[n] for n in s.A]
         if o['check'] == 'part turn':
-            P = [s.look[12][n] for n in s.A]
+            P = s.up_at
             v = turned(s.hang, now['N08/R5'])
             r = s.up.show([x - p - u + e + c for x, p, u, e, c in zip(a, P, s.tool, v, s.up.off)])
             t = s.up.turn(turned([1, 0], now['N08/R5'] + s.skew))
@@ -122,7 +132,7 @@ class World:
             d = [d[0] + s.bent, d[1]]
         return s.cam.show([p + e + c - x for p, e, c, x in zip(P, d, s.cam.off, a)])
 
-    def done(s, k, now):
+    def done(s, k, now, teaching=False):
         """After move k: how far is the work from its place?"""
         a = [now[n] for n in s.A]
         plan = [s.look[k][n] for n in s.A]
@@ -137,7 +147,11 @@ class World:
             P = [p + x for p, x in zip(plan, aims.arm(CFG['machines']['N08'], s.chk, aims.AIM['N08|board mark']))]
             s.dot = [g - u + h for g, u, h in zip(go, s.tool, v)]
             s.err.append(math.dist(s.dot, s.lies(P)))
-            s.err.append(abs(aims.half(now['N08/R5'] + s.skew - 90 - s.w)) * 0.1)  # one degree counts as 0.1 mm
+            s.err.append(
+                abs(aims.half(now['N08/R5'] + s.skew - s.look[k]['N08/R5'] - s.w)) * 0.1
+            )  # one degree counts as 0.1 mm
+            if not teaching:  # the next part hangs differently
+                s.hang, s.skew = [s.rng.uniform(-0.12, 0.12) for _ in 'xy'], s.rng.uniform(-5, 5)
         if s.m == 'N11' and ('Touch thread' in e or 'Drive' in e):
             s.dot = [g - u for g, u in zip(go, s.tool)]
             s.err.append(math.dist(s.dot, s.lies(plan)))
@@ -148,7 +162,7 @@ class World:
                 s.err.append(math.dist([g - h for g, h in zip(go, s.grip)], s.seat))
 
 
-def run(m, world, learned, places=None, cfg=None, teaching=False, limit=400000):
+def run(m, world, learned, places=None, cfg=None, teaching=False, limit=400000, job='nominal'):
     """One job with the real program. Gives (state, why it stopped)."""
     c = cfg or CFG['machines'][m]
     b = SimBus(dict(machines={m: c}, interlocks=[]))
@@ -174,15 +188,15 @@ def run(m, world, learned, places=None, cfg=None, teaching=False, limit=400000):
             P.tick()
             if x.state == st:
                 break
-    P.ask(m, 'nominal', teach=teaching)
+    P.ask(m, job, teach=teaching)
     k = 0
     for _ in range(limit):
         P.tick()
-        x.release = bool(x.serving or x.saying)
+        x.release = bool(x.serving or x.saying or x.at_wait)
         [b.turned(d) for a in c['axes'].values() if a['kind'] == 'hand' for d in a['drives'] if hasattr(b, 'turned')]
         if x.k != k and x.job:
             k = x.k
-            world.done(k - 1, {n: pos(n) for n in c['axes']})
+            world.done(k - 1, {n: pos(n) for n in c['axes']}, teaching)
         if not x.job or x.state in ('FAULT', 'NEED_PERSON'):
             break
     else:
@@ -226,7 +240,14 @@ def trial(a):
         w.new(bent=0.2)
     if case in ('camera and tool at the same place', 'good, board turned 0.2 degrees'):
         w.w = 0.2  # with this turn the good program must still pass, the planted fault must not
-    st, why = run(m, w, L, cfg=cfg)
+    job = next((j for j in ('SB8 aisle', 'SB8') if case.startswith(('good, ' + j, 'planted, ' + j))), 'nominal')
+    if job != 'nominal':
+        w.work(job)
+    if case.startswith('planted'):  # the numbers of the short list of the study: only the first part is corrected
+        [o.update(use=[13, 14, 15, 16]) for v in cfg['looks'][job].values() for o in v if 'use' in o]
+    st, why = run(m, w, L, cfg=cfg, job=job)
+    if job != 'nominal' and len(w.err) != 2 * PARTS:
+        return m, seed, case, 'STUCK', f'{len(w.err) / 2:g} parts instead of {PARTS}', 9.0
     return m, seed, case, st, why, max(w.err, default=None)
 
 
@@ -255,6 +276,8 @@ def main(N=8):
     M = ['N08', 'N11', 'N14', 'N16']
     J = [(m, i, 'good') for m in M for i in range(N)]
     J += [('N08', i, 'good, board turned 0.2 degrees') for i in range(2)]
+    J += [('N08', i, f'good, {j}, all parts of the board') for j in ('SB8', 'SB8 aisle') for i in range(2)]
+    J += [('N08', 0, f'planted, {j}: moves of the study') for j in ('SB8', 'SB8 aisle')]
     J += [(m, i, 'far') for m in M for i in range(2)] + [(m, i, 'bent') for m in ('N08', 'N16') for i in range(2)]
     J += [(m, 0, c) for m in ('N08', 'N11', 'N14') for c in ('offset not taught', 'offset taken as nothing')]
     J += [('N14', 0, 'shift counts for every step'), ('N08', 0, 'camera and tool at the same place')]

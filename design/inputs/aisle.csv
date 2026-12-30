@@ -1,0 +1,4 @@
+machine,line step,stands as in,parked,why
+N16,print,SPI datum,,the fork stands at its end stop towards the aisle and is lifted
+N08,place,Brake slide,bridge 0 -100 0|head -112 -100 0|z -112 -100 0|theta -112 -100 0,"the draw stands at its end stop towards the aisle. The head waits in the far corner, or its tip would be 35 mm above the lifted carrier"
+N09,solder,Pin clearance,,the fork stands out of the oven at its end stop and is lifted

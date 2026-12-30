@@ -1,0 +1,4 @@
+machine,step,side,x0,y0,z0,x1,y1,z1,lift_mm,free_height_mm,under,free_in_front_mm,above_floor_mm
+N16,print,south,556.0,486.5,1525.0,746.0,631.5,1554.0,35,45,SPI camera,184,602
+N08,place,south,401.0,456.5,1041.0,591.0,601.5,1070.0,30,45,fiducial camera,291,118
+N09,solder,north,785.0,2141.0,1994.0,975.0,2286.0,2024.0,20,286,Shelf panel,286,1071

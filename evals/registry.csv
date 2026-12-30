@@ -236,3 +236,5 @@ axisbits,standard,python,Axis/src/bits.py,mechanical,"Can each bit of the axis c
 axisbits_bad,standard,python,Axis/src/bits.py --test,mechanical,Does this check notice its 6 planted faults?,Only the mistakes that we thought of
 axisbench,quick,python,Axis/src/bench.py --check,making,"Do the tables of the levers, pen, socket and gauge of the axis cell belong to the newest shapes?",Only that they are the newest
 axisbench_bad,standard,python,Axis/src/bench.py --test,making,Does the player of both levers notice 6 planted faults?,Only the mistakes that we thought of
+aisle,quick,python,src/handover.py,loading,"Can a carrier go straight from the aisle into the printer, the placer and the oven, and out again?","Upright boxes, machines at rest. Nobody has tried it with a real carrier and handle"
+handover,quick,python,src/handover.py --line,loading,"Do two machines that hand over a piece hold it at the same place of the room?","Only the three hand-overs of N18 in the list of the line. Lifts and carts that a person moves are not in it"
