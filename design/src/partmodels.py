@@ -1,6 +1,7 @@
 """One STEP file for each made part of the first line and of its cells, for a workshop that programs its own machines. The files do not belong in git.
 
     python design/src/partmodels.py FOLDER            builds every solid and writes FOLDER/index.csv. Needs FreeCAD
+    python design/src/partmodels.py FOLDER --keep     the same with the solids of brackets, drives, holders, slides and units that are there already. Only to try this script
     python design/src/partmodels.py FOLDER --check    looks at a finished folder only: is every part there, once, with the size and the weight of the lists?
     python design/src/partmodels.py FOLDER --test     plants faults in a copy of the index, and each has to be noticed
 
@@ -39,12 +40,11 @@ def run(jobs):
         while jobs and len(busy) < N:
             q = [str(x) for x in jobs.pop(0)]
             log = tempfile.TemporaryFile()
-            busy.append((q, subprocess.Popen([FC, '-B', '-W', 'ignore', *q], stdout=log, stderr=log), log))
+            busy.append((q, subprocess.Popen([FC, '-B', '-W', 'ignore', *q], stdout=log, stderr=log, env=env), log))
         q, p, log = busy.pop(0)
         if p.wait():
             log.seek(0)
             sys.exit(f'{" ".join(q)}\n{log.read().decode("utf-8", "replace")[-1500:]}')
-    del env
 
 
 def cells(to):
@@ -109,6 +109,8 @@ def build(to):
         jobs += [(src / 'holdersolid.py', i, n, 'Stages') for i in range(n)] + [(src / 'stageparts.py', i, n) for i in range(n)]
         jobs += [(src / 'holdersolid.py', i, N, 'Holders') for i in range(N)] + [(src / 'slides.py', '--build', i, n) for i in range(n)]
         jobs += [(src / 'holdersolid.py', 0, 1, f) for f in OWN.values()] + [(src / 'units.py',), (src / 'feeds.py',), (src / 'slideown.py',)]
+        if '--keep' in sys.argv:
+            jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
         run(jobs)
         rows = []
         page, _ = listed()

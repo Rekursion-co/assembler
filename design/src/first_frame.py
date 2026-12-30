@@ -222,7 +222,8 @@ def openings(P):
             thin = int(np.argmin(q - p))
             if thin != 1:
                 continue
-            back = abs(q[1] - b[1]) < 12 and (a[1] + b[1]) / 2 > (lo[1] + hi[1]) / 2
+            # in the rear half of a cell that stands at the back. Not 'as far back as its furthest part': an arm or a handle sticks out past the wall
+            back = p[1] + q[1] > a[1] + b[1] > lo[1] + hi[1]
             H_.append((c, n, p, q, back))
     out, T = [], []
     post = [(a, b) for n, _, a, b in frame() if b[1] > hi[1] - 80 and a[1] > hi[1] - 80]
@@ -234,6 +235,8 @@ def openings(P):
     a, b = (np.array([q[k] for q in cell_boxes('Motors')]) for k in (1, 2))
     out.insert(0, inside('Motors', 'open front', np.array([FLOOR_END + REACH, b[:, 1].max(), 915.0]), b.max(0)))  # fmt: skip
     back = [r for r in table('inputs/guard_openings.csv') if r['side'] == 'back' and r['kind'] == 'mouth']
+    blind = {r['for'] for r in back if r['for'] in CELLS} - {t[0] for t in T}
+    assert not blind, f'the guard has a mouth for {blind}, but no hatch of it opens to the hall'
     for c, n, p, q in sorted(T, key=lambda t: t[2][0]):
         g = next((r for r in back if r['for'] == c and f(r['from']) < q[0] and f(r['to']) > p[0]), None)
         room = [p[0] - f(g['from']), f(g['to']) - q[0], p[2] - f(g['z0']), f(g['z1']) - q[2]] if g else [0] * 4
