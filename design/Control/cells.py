@@ -367,15 +367,19 @@ def ways(q, unit, name=''):
     return q['ways'][key]
 
 
-def ways_of(q, unit, name):
+def ways_of(q, unit, name, rooms):
     """The played ways of the list of a job. A list that is only made from played ones, like a turned part, brings its own."""
-    return ways(q, unit, name) if name in q['played'] or name == 'mill' or longbed.made(name) else Ways(*pieces(q, unit, [name]))  # fmt: skip
+    out = ways(q, unit, name) if name in q['played'] or name == 'mill' or longbed.made(name) else Ways(*pieces(q, unit, [name]))  # fmt: skip
+    out.rooms = out.boxes(rooms) if q['cell'] == 'Lathe' else []
+    return out
 
 
 def unplayed(q, unit, spec):
     """(moves of this job, '' or the first one that the machine would refuse because nobody has played its way). veto() of a unit says the same, but only when the job has come that far."""
-    L, on, rooms = make(q, unit, spec)['moves'], ways_of(q, unit, spec['list']), jobs.rooms(q, unit, spec)
+    L, rooms = make(q, unit, spec)['moves'], jobs.rooms(q, unit, spec)
+    on = ways_of(q, unit, spec['list'], rooms)
     at = dict.fromkeys(on.names, 0.0)
+    at |= {n: z for n, z in (spec.get('at') or {}).items() if n in at}
     tight = dict.fromkeys(at, TIGHT)
     for k, m in enumerate(L):
         b = at | {n: z for n, z in m['to'].items() if n in at}
@@ -1000,8 +1004,7 @@ class Unit(trays.Orders, R.Machine):
         s.end = q['end']
         L = spec['list']
         s.rooms = jobs.rooms(s.q, s.unit, spec)
-        s.ways = ways_of(s.q, s.unit, L)
-        s.ways.rooms = s.ways.boxes(s.rooms) if s.q['cell'] == 'Lathe' else []
+        s.ways = ways_of(s.q, s.unit, L, s.rooms)
         s.last = None
 
     def give(s, job, spec):
