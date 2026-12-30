@@ -24,12 +24,12 @@ L-Lot-gate_017,L-Lot-gate_017,L-Lot-gate,1,EN AW-6082-T6,C0709,632x236x10,Progra
 N01_005,N01_005,N01,1,EN AW-6082-T6,C1261,2436x100x60,Programs,first used mill,"with clamps on the table, each side in 3 clampings",too big,9,0.34,0.14,Machines/N01/drawings.pdf
 N01_007,N01_007,N01,1,EN AW-6082-T6,C1261,2436x100x60,Programs,first used mill,"with clamps on the table, each side in 3 clampings",too big,9,0.34,0.14,Machines/N01/drawings.pdf
 N01_011,N01_011,N01,1,EN AW-6082-T6,C1144,586x160x40,Programs,first used mill,with clamps on the table,too big,2,0.46,0.18,Machines/N01/drawings.pdf
-N01_040,N01_040,N01,1,EN AW-6082-T6,C1284,800x800x54,Outlines,first used mill,"with clamps on the table, each side in 2 clampings",too big,2,0.20,0.08,Machines/N01/drawings.pdf
-N01_041,N01_041,N01,1,S275JR,C1642,716.5x40x14,Outlines,first used mill,with clamps on the table,too big,1,0.21,0.08,Machines/N01/drawings.pdf
-N01_042,N01_042,N01,1,S275JR,C1641,668.5x40x14,Outlines,first used mill,with clamps on the table,too big,1,0.20,0.08,Machines/N01/drawings.pdf
+N01_040,N01_040,N01,1,EN AW-6082-T6,C1284,800x800x54,Outlines,first used mill,"with clamps on the table, each side in 2 clampings",too big,8,0.56,0.23,Machines/N01/drawings.pdf
+N01_041,N01_041,N01,1,S275JR,C1642,716.5x40x14,Outlines,first used mill,with clamps on the table,too big,4,0.36,0.14,Machines/N01/drawings.pdf
+N01_042,N01_042,N01,1,S275JR,C1641,668.5x40x14,Outlines,first used mill,with clamps on the table,too big,4,0.36,0.14,Machines/N01/drawings.pdf
 N01_045,N01_045,N01,1,S275JR,C1592,1210x40x10,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.23,0.09,Machines/N01/drawings.pdf
 N01_046,N01_046,N01,1,S275JR,C1592,1210x40x10,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.23,0.09,Machines/N01/drawings.pdf
-N01_089,N01_089,N01,1,EN AW-6082-T6,C0920,756x174x12,Outlines,first used mill,with clamps on the table,too big,1,0.10,0.04,Machines/N01/drawings.pdf
+N01_089,N01_089,N01,1,EN AW-6082-T6,C0920,756x174x12,Outlines,first used mill,with clamps on the table,too big,2,0.24,0.09,Machines/N01/drawings.pdf
 N03_001,N03_001,N03,1,EN AW-6082-T6,C0547*4 C0847,600x450x312,Programs,first used mill,with clamps on the table,too big,1,0.23,0.09,Parts/weldments.pdf
 N03_028,N03_028,N03,1,EN AW-6082-T6,C0744,612x462x10,Programs,first used mill,with clamps on the table,too big,1,0.12,0.05,Machines/N03/drawings.pdf
 N04_001,N04_001,N04,1,EN AW-6082-T6,C0664,760x600x8,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,6,0.39,0.16,Machines/N04/drawings.pdf
@@ -60,8 +60,8 @@ N17_001,N17_001,N17,1,EN AW-6082-T6,C0621,850x250x5,Programs,first used mill,wit
 N17_021,N17_021,N17,1,"polycarbonate, clear",C1797,850x370x5,Programs,first used mill,with clamps on the table,too big,1,0.12,0.05,Machines/N17/drawings.pdf
 N17_022,N17_022,N17,1,"polycarbonate, clear",C1797,850x370x5,Programs,first used mill,with clamps on the table,too big,1,0.14,0.06,Machines/N17/drawings.pdf
 N17_024,N17_024,N17,1,EN AW-6082-T6,C0714,862x262x10,Programs,first used mill,with clamps on the table,too big,2,0.28,0.11,Machines/N17/drawings.pdf
-N17_025,N17_025,N17,1,EN AW-6082-T6,C0838,850x250x5,Outlines,first used mill,with clamps on the table,too big,1,0.09,0.03,Machines/N17/drawings.pdf
-N17_026,N17_026,N17,1,S275JR,C1754,740x120x26,Outlines,first used mill,with clamps on the table,too big,1,0.37,0.15,Machines/N17/drawings.pdf
+N17_025,N17_025,N17,1,EN AW-6082-T6,C0838,850x250x5,Outlines,first used mill,with clamps on the table,too big,2,0.50,0.20,Machines/N17/drawings.pdf
+N17_026,N17_026,N17,1,S275JR,C1754,740x120x26,Outlines,first used mill,with clamps on the table,too big,4,0.69,0.28,Machines/N17/drawings.pdf
 feeds_N17_X1_bar_front,feeds_N17_X1_bar_front,N17,1,EN AW-6082-T6,C0403,765x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.21,0.08,Units/feeds.pdf
 feeds_N17_X1_bar_rear,feeds_N17_X1_bar_rear,N17,1,EN AW-6082-T6,C0403,765x25x19,Outlines,first used mill,with clamps on the table,too big,2,0.21,0.08,Units/feeds.pdf
 feeds_N17_X1_cover,feeds_N17_X1_cover,N17,1,EN AW-6082-T6,C1225,757x70x41,Outlines,first used mill,with clamps on the table,too big,2,0.81,0.32,Units/feeds.pdf
@@ -104,7 +104,7 @@ Frame_183,Frame_183,frame,1,EN AW-6082-T6,C0930,1630x440x20,Programs,first used 
 Frame_184,Frame_184,frame,1,EN AW-6082-T6,C0930,1630x440x20,Programs,first used mill,"with clamps on the table, each side in 2 clampings",too big,4,0.20,0.08,Frame/drawings.pdf
 A-Datum-press_001,A-Datum-press_001,A-Datum-press,1,EN AW-6082-T6,C0843,505x380x14,Programs,second used mill,with clamps on the table,too big,1,0.22,0.09,Machines/A-Datum-press/drawings.pdf
 A-Datum-press_002,A-Datum-press_002,A-Datum-press,1,EN AW-6082-T6,C0901,501x80x20,Programs,second used mill,with clamps on the table,too big,1,0.12,0.05,Machines/A-Datum-press/drawings.pdf
-A-Datum-press_003,A-Datum-press_003,A-Datum-press,1,EN AW-6082-T6,C1322,380x102x100,Outlines,second used mill,with clamps on the table,too big,2,1.44,0.58,Machines/A-Datum-press/drawings.pdf
+A-Datum-press_003,A-Datum-press_003,A-Datum-press,1,EN AW-6082-T6,C1322,380x102x100,Outlines,second used mill,with clamps on the table,too big,5,1.66,0.66,Machines/A-Datum-press/drawings.pdf
 A-Datum-press_005,A-Datum-press_005,A-Datum-press,1,S275JR,C1740,150x100x20,Programs,second used mill,with clamps on the table,too big,2,0.12,0.05,Machines/A-Datum-press/drawings.pdf
 A-Datum-press_006,A-Datum-press_006,A-Datum-press,1,EN AW-6082-T6,C1014,104x64x30,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/A-Datum-press/drawings.pdf
 A-Datum-press_007,A-Datum-press_007,A-Datum-press,1,EN AW-6082-T6,C1014,104x64x30,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/A-Datum-press/drawings.pdf
@@ -123,7 +123,7 @@ A-Lead-comb_039,A-Lead-comb_039,A-Lead-comb,1,EN AW-6082-T6,C0532,110x48x34,Prog
 A-Lead-comb_040,A-Lead-comb_040,A-Lead-comb,1,EN AW-6082-T6,C0532,110x48x34,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/A-Lead-comb/drawings.pdf
 A-Lead-comb_041,A-Lead-comb_041,A-Lead-comb,1,EN AW-6082-T6,C0577,110x48x44,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/A-Lead-comb/drawings.pdf
 A-Lead-comb_042,A-Lead-comb_042,A-Lead-comb,1,EN AW-6082-T6,C0577,110x48x44,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/A-Lead-comb/drawings.pdf
-A-Lead-comb_043,A-Lead-comb_043,A-Lead-comb,1,EN AW-6082-T6,C0451,284x32x15,Outlines,second used mill,with clamps on the table,too big,1,0.12,0.05,Machines/A-Lead-comb/drawings.pdf
+A-Lead-comb_043,A-Lead-comb_043,A-Lead-comb,1,EN AW-6082-T6,C0451,284x32x15,Outlines,second used mill,with clamps on the table,too big,6,0.37,0.15,Machines/A-Lead-comb/drawings.pdf
 J007,J007_A-Lead-comb_-1_Y_drive,A-Lead-comb,1,EN AW-6082-T6,C0601,28.9x20x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.06,0.02,Stages/brackets.pdf
 J009,J009_A-Lead-comb_1_Y_drive,A-Lead-comb,1,EN AW-6082-T6,C0601,28.9x20x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.06,0.02,Stages/brackets.pdf
 J012,J012_A-Lead-comb_braked_Z_servo,A-Lead-comb,1,EN AW-6082-T6,C0581,94x60x45,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,3,0.29,0.12,Stages/brackets.pdf
@@ -174,7 +174,7 @@ J075,J075_C-Passive-scanner_Servo_wedge_liftR,C-Passive-scanner,1,EN AW-6082-T6,
 E-Drive_018,E-Drive_018,E-Drive,1,"C45 ground, h6",C0131,90x90x12,Programs,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",its blank is round,1,0.04,0.02,Machines/E-Drive/drawings.pdf
 E-Drive_020,E-Drive_020,E-Drive,1,EN AW-6082-T6,C0334,132x20x15,Programs,second used mill,with clamps on the table,too big,2,0.09,0.03,Machines/E-Drive/drawings.pdf
 E-Drive_025,E-Drive_025,E-Drive,1,"polycarbonate, clear",C1800,400x286x6,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/E-Drive/drawings.pdf
-E-Drive_027,E-Drive_027,E-Drive,1,EN AW-6082-T6,C1186,130x88x45,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,1,0.09,0.04,Machines/E-Drive/drawings.pdf
+E-Drive_027,E-Drive_027,E-Drive,1,EN AW-6082-T6,C1186,130x88x45,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,3,0.22,0.09,Machines/E-Drive/drawings.pdf
 J098,J098_E-Drive_Brake_screw_stage,E-Drive,1,EN AW-6082-T6,C0553,113x42x40,Outlines,second used mill,with clamps on the table,too big,3,0.26,0.10,Stages/brackets.pdf
 E-Harness_001,E-Harness_001,E-Harness,1,EN AW-6082-T6,C0723,440x340x10,Programs,second used mill,with clamps on the table,too big,1,0.16,0.06,Machines/E-Harness/drawings.pdf
 E-Harness_003,E-Harness_003,E-Harness,1,CW004A half hard,C0136,10x6x2,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.04,0.02,Machines/E-Harness/drawings.pdf
@@ -187,10 +187,10 @@ E-Harness_031,E-Harness_031,E-Harness,1,EN AW-6082-T6,C0532,110x48x34,Programs,s
 E-Harness_032,E-Harness_032,E-Harness,1,EN AW-6082-T6,C0532,110x48x34,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/E-Harness/drawings.pdf
 E-Harness_033,E-Harness_033,E-Harness,1,EN AW-6082-T6,C0532,110x48x34,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/E-Harness/drawings.pdf
 E-Harness_034,E-Harness_034,E-Harness,1,EN AW-6082-T6,C0532,110x48x34,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/E-Harness/drawings.pdf
-E-Harness_035,E-Harness_035,E-Harness,1,EN AW-6082-T6,C0451,284x32x15,Outlines,second used mill,with clamps on the table,too big,1,0.12,0.05,Machines/E-Harness/drawings.pdf
+E-Harness_035,E-Harness_035,E-Harness,1,EN AW-6082-T6,C0451,284x32x15,Outlines,second used mill,with clamps on the table,too big,5,0.32,0.13,Machines/E-Harness/drawings.pdf
 J100,J100_E-Harness_-1telescopic_servo,E-Harness,1,EN AW-6082-T6,C0601,28.9x20x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.06,0.02,Stages/brackets.pdf
 J102,J102_E-Harness_1telescopic_servo,E-Harness,1,EN AW-6082-T6,C0601,28.9x20x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.06,0.02,Stages/brackets.pdf
-H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0686,520x90x10,Outlines,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/H-Assembly-jig/drawings.pdf
+H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0686,520x90x10,Outlines,second used mill,with clamps on the table,too big,2,0.27,0.11,Machines/H-Assembly-jig/drawings.pdf
 H-Assembly-jig_X1_end_guide_housing,H-Assembly-jig_X1_end_guide_housing,H-Assembly-jig,1,EN AW-6082-T6,C0888,56x40x11,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,5,0.95,0.38,Slides/drawings.pdf
 H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig_Y3_servo_guide-120_housing,H-Assembly-jig,1,EN AW-6082-T6,C0422,82x40x11,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,4,0.78,0.31,Slides/drawings.pdf
 H078,H078_H-Assembly-jig_load_cell-120,H-Assembly-jig,1,EN AW-6082-T6,C0297,28x12x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.27,0.11,Holders/holders.pdf
@@ -208,7 +208,7 @@ H-Form-press_003,H-Form-press_003,H-Form-press,1,EN AW-6082-T6,C1317,175x135x90,
 H-Form-press_005,H-Form-press_005,H-Form-press,1,S275JR,C1590,153x36x10,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/H-Form-press/drawings.pdf
 H-Form-press_007,H-Form-press_007,H-Form-press,1,S275JR,C1530,180x6x3,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Machines/H-Form-press/drawings.pdf
 H-Form-press_019,H-Form-press_019,H-Form-press,1,EN AW-6082-T6,C1192,550x160x45,Programs,second used mill,with clamps on the table,too big,2,0.23,0.09,Machines/H-Form-press/drawings.pdf
-H-Form-press_020,H-Form-press_020,H-Form-press,1,EN AW-6082-T6,C1140,142x91x40,Outlines,second used mill,with clamps on the table,too big,2,0.40,0.16,Machines/H-Form-press/drawings.pdf
+H-Form-press_020,H-Form-press_020,H-Form-press,1,EN AW-6082-T6,C1140,142x91x40,Outlines,second used mill,with clamps on the table,too big,4,0.57,0.23,Machines/H-Form-press/drawings.pdf
 H-Form-press_027,H-Form-press_027,H-Form-press,1,EN AW-6082-T6,C0462,125x50x25,Programs,second used mill,with clamps on the table,too big,2,0.12,0.05,Machines/H-Form-press/drawings.pdf
 H-Form-press_035,H-Form-press_035,H-Form-press,1,EN AW-6082-T6,C1036,180x140x30,Programs,second used mill,with clamps on the table,too big,2,0.23,0.09,Machines/H-Form-press/drawings.pdf
 H-Form-press_038,H-Form-press_038,H-Form-press,1,EN AW-6082-T6,C0588,116x48x47.6,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/H-Form-press/drawings.pdf
@@ -242,7 +242,7 @@ J218,J218_H-Stock-saw_Linear_motor_guide,H-Stock-saw,1,EN AW-6082-T6,C1316,471.5
 J220,J220_H-Stock-saw_Z_screw_column,H-Stock-saw,1,EN AW-6082-T6,C1307,170x85.75x71.5,Outlines,second used mill,with clamps on the table,too big,4,1.53,0.61,Stages/brackets.pdf
 H109,H109_L-Dispatch-station_Journal_controller,L-Dispatch-station,1,EN AW-6082-T6,C1188,134x90x45,Outlines,second used mill,with clamps on the table,too big,3,0.49,0.20,Holders/holders.pdf
 L-Dispatch-station_001,L-Dispatch-station_001,L-Dispatch-station,1,EN AW-6082-T6,C0411*4 C0703,338x246x184,Programs,second used mill,with clamps on the table,too big,1,0.22,0.09,Parts/weldments.pdf
-L-Dispatch-station_004,L-Dispatch-station_004,L-Dispatch-station,1,POM-C natural,C1447,150x144x108,Outlines,second used mill,with clamps on the table,too big,2,0.66,0.26,Machines/L-Dispatch-station/drawings.pdf
+L-Dispatch-station_004,L-Dispatch-station_004,L-Dispatch-station,1,POM-C natural,C1447,150x144x108,Outlines,second used mill,with clamps on the table,too big,6,0.95,0.38,Machines/L-Dispatch-station/drawings.pdf
 L-Dispatch-station_006,L-Dispatch-station_006,L-Dispatch-station,1,POM-C natural,C1394,128x20x8,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/L-Dispatch-station/drawings.pdf
 L-Dispatch-station_007,L-Dispatch-station_007,L-Dispatch-station,1,POM-C natural,C1394,128x20x8,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/L-Dispatch-station/drawings.pdf
 L-Dispatch-station_012,L-Dispatch-station_012,L-Dispatch-station,1,EN AW-6082-T6,C0629,335x120x6,Programs,second used mill,with clamps on the table,too big,2,0.15,0.06,Machines/L-Dispatch-station/drawings.pdf
@@ -256,7 +256,7 @@ J233,J233_L-Issue-rack_X_motor_guide-105,L-Issue-rack,1,EN AW-6082-T6,C0265,370x
 J239,J239_L-Issue-rack_Y_linear_motor_guide-350,L-Issue-rack,1,EN AW-6082-T6,C1255,138x84x48,Outlines,second used mill,with clamps on the table,too big,3,0.72,0.29,Stages/brackets.pdf
 J241,J241_L-Issue-rack_Y_linear_motor_guide310,L-Issue-rack,1,EN AW-6082-T6,C1313,94x90x66.5,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,1.04,0.42,Stages/brackets.pdf
 J244,J244_L-Issue-rack_braked_Z_track,L-Issue-rack,1,EN AW-6082-T6,C1248,87.55x74x47,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.45,0.18,Stages/brackets.pdf
-L-Issue-rack_005,L-Issue-rack_005,L-Issue-rack,1,EN AW-6082-T6,C0955,360x120x25,Outlines,second used mill,with clamps on the table,too big,1,0.57,0.23,Machines/L-Issue-rack/drawings.pdf
+L-Issue-rack_005,L-Issue-rack_005,L-Issue-rack,1,EN AW-6082-T6,C0955,360x120x25,Outlines,second used mill,with clamps on the table,too big,3,0.75,0.30,Machines/L-Issue-rack/drawings.pdf
 L-Issue-rack_014,L-Issue-rack_014,L-Issue-rack,1,EN AW-6082-T6,C0550,338x40x40,Programs,second used mill,with clamps on the table,too big,2,0.10,0.04,Machines/L-Issue-rack/drawings.pdf
 L-Issue-rack_015,L-Issue-rack_015,L-Issue-rack,1,EN AW-6082-T6,C0550,338x40x40,Programs,second used mill,with clamps on the table,too big,3,0.15,0.06,Machines/L-Issue-rack/drawings.pdf
 L-Issue-rack_016,L-Issue-rack_016,L-Issue-rack,1,EN AW-6082-T6,C0550,338x40x40,Programs,second used mill,with clamps on the table,too big,3,0.15,0.06,Machines/L-Issue-rack/drawings.pdf
@@ -301,7 +301,7 @@ J289,J289_N03_brakedZ_second_stage,N03,1,EN AW-6082-T6,C0574,62x42x39,Outlines,s
 N03_002,N03_002,N03,1,POM-C natural,C1446,200x160x100,Programs,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,1,0.17,0.07,Machines/N03/drawings.pdf
 N03_026,N03_026,N03,1,S275JR,C1639,117x28x25,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/N03/drawings.pdf
 N03_027,N03_027,N03,1,S275JR,C1651,118x36x28,Programs,second used mill,with clamps on the table,too big,3,0.17,0.07,Machines/N03/drawings.pdf
-N03_029,N03_029,N03,1,EN AW-6082-T6,C0555,334x45x40,Outlines,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/N03/drawings.pdf
+N03_029,N03_029,N03,1,EN AW-6082-T6,C0555,334x45x40,Outlines,second used mill,with clamps on the table,too big,6,0.37,0.15,Machines/N03/drawings.pdf
 J296,J296_N04_encoded_belt_brake,N04,1,EN AW-6082-T6,C0171,20x6x4,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Stages/brackets.pdf
 N04_002,N04_002,N04,1,EN AW-6082-T6,C1217,530x62x50,Programs,second used mill,with clamps on the table,too big,2,0.22,0.09,Machines/N04/drawings.pdf
 N04_008,N04_008,N04,1,POM-C natural,C1426,370x108x10,Programs,second used mill,with clamps on the table,too big,1,0.07,0.03,Machines/N04/drawings.pdf
@@ -320,8 +320,8 @@ N07_008,N07_008,N07,1,EN AW-6082-T6,C1028,230x100x28,Programs,second used mill,"
 N07_027,N07_027,N07,1,S275JR,C1658,137x44x36,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/N07/drawings.pdf
 N07_029,N07_029,N07,1,S275JR,C1658,137x44x36,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/N07/drawings.pdf
 N07_039,N07_039,N07,1,EN AW-6082-T6,C1224,342x70x46,Programs,second used mill,with clamps on the table,too big,2,0.12,0.05,Machines/N07/drawings.pdf
-N07_042,N07_042,N07,1,EN AW-6082-T6,C0567,148x60x30,Outlines,second used mill,with clamps on the table,too big,1,0.40,0.16,Machines/N07/drawings.pdf
-N07_043,N07_043,N07,1,"C45 ground, h6",C0074,54x54x2,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.14,0.06,Machines/N07/drawings.pdf
+N07_042,N07_042,N07,1,EN AW-6082-T6,C0567,148x60x30,Outlines,second used mill,with clamps on the table,too big,3,0.48,0.19,Machines/N07/drawings.pdf
+N07_043,N07_043,N07,1,"C45 ground, h6",C0074,54x54x2,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.18,0.07,Machines/N07/drawings.pdf
 N07_Y2_Y_servo_rail_second_stage_rail,N07_Y2_Y_servo_rail_second_stage_rail,N07,1,C45 bright,C0004,354.4x20x8,Outlines,second used mill,with clamps on the table,too big,2,0.23,0.09,Stages/drives.pdf
 N07_Z7_lift_servo-1_slider_lift,N07_Z7_lift_servo-1_slider_lift,N07,1,S235 bright flat,C1503,47.4x43.1x10.5,Outlines,second used mill,in the vice on parallels,both sides reach below the bars,3,0.56,0.23,Slides/drawings.pdf
 feeds_N07_F13_lever,feeds_N07_F13_lever,N07,1,S275JR,C1609,58x18x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.15,0.06,Units/feeds.pdf
@@ -383,7 +383,7 @@ N09_043,N09_043,N09,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill
 N09_044,N09_044,N09,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N09/drawings.pdf
 N09_045,N09_045,N09,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N09/drawings.pdf
 N09_046,N09_046,N09,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N09/drawings.pdf
-N09_049,N09_049,N09,1,EN AW-6082-T6,C0958,540x248x14,Outlines,second used mill,with clamps on the table,too big,1,0.14,0.05,Machines/N09/drawings.pdf
+N09_049,N09_049,N09,1,EN AW-6082-T6,C0958,540x248x14,Outlines,second used mill,with clamps on the table,too big,4,0.57,0.23,Machines/N09/drawings.pdf
 N09_Z3_Servo_wedge_liftL_rail,N09_Z3_Servo_wedge_liftL_rail,N09,1,EN AW-6082-T6,C0227,103.9x20x8,Outlines,second used mill,with clamps on the table,too big,2,0.13,0.05,Stages/drives.pdf
 feeds_N09_F4_coil_frame,feeds_N09_F4_coil_frame,N09,1,S275JR,C1756,132x83x24.4,Outlines,second used mill,with clamps on the table,too big,5,4.19,1.68,Units/feeds.pdf
 J366,J366_N10_servo_rail-1,N10,1,EN AW-6082-T6,C0819,50.8x34x6.6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.28,0.11,Stages/brackets.pdf
@@ -414,7 +414,7 @@ N11_009,N11_009,N11,1,S275JR,C1720,198x100x12,Programs,second used mill,"in the 
 N11_011,N11_011,N11,1,POM-C natural,C1409,12x10x4.6,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.04,0.02,Machines/N11/drawings.pdf
 N11_013,N11_013,N11,1,POM-C natural,C1409,12x10x4.6,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.04,0.02,Machines/N11/drawings.pdf
 N11_024,N11_024,N11,1,EN AW-6082-T6,C0728,432x377x10,Programs,second used mill,with clamps on the table,too big,1,0.12,0.05,Machines/N11/drawings.pdf
-N11_025,N11_025,N11,1,EN AW-6082-T6,C0507,68x44x20,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.22,0.09,Machines/N11/drawings.pdf
+N11_025,N11_025,N11,1,EN AW-6082-T6,C0507,68x44x20,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,4,0.41,0.17,Machines/N11/drawings.pdf
 feeds_N11_Y2_a_side_free,feeds_N11_Y2_a_side_free,N11,1,EN AW-6082-T6,C0323,260x42.075x4,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.14,0.06,Units/feeds.pdf
 feeds_N11_Y2_a_side_motor,feeds_N11_Y2_a_side_motor,N11,1,EN AW-6082-T6,C0323,260x42.075x4,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.11,0.04,Units/feeds.pdf
 feeds_N11_Y2_b_side_free,feeds_N11_Y2_b_side_free,N11,1,EN AW-6082-T6,C0323,260x42.075x4,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.11,0.04,Units/feeds.pdf
@@ -436,10 +436,10 @@ J390,J390_N14_-408_linear_motor,N14,1,EN AW-6082-T6,C1257,100x76x49,Outlines,sec
 J392,J392_N14_408_linear_motor,N14,1,EN AW-6082-T6,C1135,79x61x28,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,1.76,0.70,Stages/brackets.pdf
 J399,J399_N14_brake_drive,N14,1,EN AW-6082-T6,C1258,94x78.85x42,Outlines,second used mill,in the vice,too high with the metal that the bars need,5,1.22,0.49,Stages/brackets.pdf
 J402,J402_N14_brake_drive,N14,1,EN AW-6082-T6,C1009,59.73x46x21,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,2,0.44,0.18,Stages/brackets.pdf
-N14_001,N14_001,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,2,0.60,0.24,Machines/N14/drawings.pdf
-N14_002,N14_002,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,2,0.60,0.24,Machines/N14/drawings.pdf
-N14_003,N14_003,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,2,0.60,0.24,Machines/N14/drawings.pdf
-N14_004,N14_004,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,2,0.60,0.24,Machines/N14/drawings.pdf
+N14_001,N14_001,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,4,0.70,0.28,Machines/N14/drawings.pdf
+N14_002,N14_002,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,3,0.65,0.26,Machines/N14/drawings.pdf
+N14_003,N14_003,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,5,0.77,0.31,Machines/N14/drawings.pdf
+N14_004,N14_004,N14,1,EN AW-6082-T6,C1241,294x64x60,Outlines,second used mill,with clamps on the table,too big,4,0.71,0.28,Machines/N14/drawings.pdf
 N14_026,N14_026,N14,1,EN AW-6082-T6,C0289,106x40x10,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N14/drawings.pdf
 N14_031,N14_031,N14,1,EN AW-6082-T6,C0325,108x48x12,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/N14/drawings.pdf
 N14_032,N14_032,N14,1,EN AW-6082-T6,C0325,108x48x12,Programs,second used mill,with clamps on the table,too big,1,0.06,0.02,Machines/N14/drawings.pdf
@@ -483,7 +483,7 @@ N16_041,N16_041,N16,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill
 N16_042,N16_042,N16,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N16/drawings.pdf
 N16_043,N16_043,N16,1,EN AW-6082-T6,C0317,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N16/drawings.pdf
 N16_044,N16_044,N16,1,EN AW-6082-T6,C0658,540x320x8,Programs,second used mill,with clamps on the table,too big,2,0.21,0.09,Machines/N16/drawings.pdf
-N16_049,N16_049,N16,1,EN AW-6082-T6,C0957,540x230x14,Outlines,second used mill,with clamps on the table,too big,1,0.13,0.05,Machines/N16/drawings.pdf
+N16_049,N16_049,N16,1,EN AW-6082-T6,C0957,540x230x14,Outlines,second used mill,with clamps on the table,too big,4,0.56,0.22,Machines/N16/drawings.pdf
 N16_F8_Pressure_servo_housing,N16_F8_Pressure_servo_housing,N16,1,EN AW-6082-T6,C0576,100x48x45,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,3,0.64,0.26,Slides/drawings.pdf
 N16_Y3_Y_linear_motor_R_rail,N16_Y3_Y_linear_motor_R_rail,N16,1,C45 bright,C0011,501.8x32x8,Outlines,second used mill,with clamps on the table,too big,3,0.27,0.11,Stages/drives.pdf
 feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1470,174x15.3x11.129,Outlines,second used mill,with clamps on the table,too big,2,1.07,0.43,Units/feeds.pdf
@@ -551,7 +551,7 @@ J472,J472_N19_Cascade_0_0,N19,1,EN AW-6082-T6,C0492,115x32x30,Outlines,second us
 N19_001,N19_001,N19,1,EN AW-6082-T6,C0290 C0549*2,350x342x40,Programs,second used mill,with clamps on the table,too big,2,0.16,0.07,Parts/weldments.pdf
 N19_002,N19_002,N19,1,EN AW-6082-T6,C0290 C0549*2,350x342x40,Programs,second used mill,with clamps on the table,too big,2,0.15,0.06,Parts/weldments.pdf
 N19_003,N19_003,N19,1,POM-C natural,C1386,200x9x7,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Machines/N19/drawings.pdf
-N19_004,N19_004,N19,1,POM-C natural,C1388,200x13x8,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.07,0.03,Machines/N19/drawings.pdf
+N19_004,N19_004,N19,1,POM-C natural,C1388,200x13x8,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.12,0.05,Machines/N19/drawings.pdf
 N19_015,N19_015,N19,1,"C45 ground, h6",C0092,8x8x7,Programs,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",its blank is round,1,0.04,0.02,Machines/N19/drawings.pdf
 N19_037,N19_037,N19,1,EN AW-6082-T6,C0327,217x48x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N19/drawings.pdf
 N19_038,N19_038,N19,1,EN AW-6082-T6,C0327,217x48x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N19/drawings.pdf
