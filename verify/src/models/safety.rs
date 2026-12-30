@@ -140,7 +140,7 @@ fn wiring(d: &Design) -> Finding {
         bad.extend(open.map(|t| format!("button {s}, contact {t} not wired")));
     }
     for i in 1..=doors {
-        for (k, terminals) in [("B", &["11", "12", "21", "22", "R+", "S+", "0V"][..]), ("R", &["13", "14"][..])] {
+        for (k, terminals) in [("B", &["11", "12", "21", "22", "R+", "S+", "0V"][..]), ("SB", &["13", "14"][..])] {
             let s = format!("{k}{i}");
             let open = terminals.iter().filter(|t| !wired(&s, t));
             bad.extend(open.map(|t| format!("door {i}: {s}:{t} not wired")));

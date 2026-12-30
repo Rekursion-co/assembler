@@ -18,8 +18,8 @@ Extraction,extractor for fumes,1,piece,catalogue,Rikon,60-100,"1 HP, 1060 m3/h w
 Extraction,extractor for chips,1,piece,catalogue,Hafco,DC-2 (W332),"1 HP, 850 m3/h, one inlet of 100 mm, 240 V, 5 micrometre bag",https://www.machineryhouse.com.au/print?code=w332,search,
 Extraction,hose,45,m,standard,any,ISO 1307 suction hose,"100 mm inside, polyurethane with steel wire, conducts, with 24 clamps",,page,
 Extraction,gate,12,pieces,by need,any,,"blast gate for 100 mm hose, one for each place: 5 machines and 2 benches for fumes, 5 machines for chips",,page,"seven of them get the hole for the pressure switch, Papers/Fumes.md"
-"Rails, ducts and terminals of the three cabinets",mounting rail,22.5,m,standard,any,EN 60715 rail TH35-7.5,"steel, slotted, 35 x 7.5 mm, in lengths of 2 m",,page,
+"Rails, ducts and terminals of the three cabinets",mounting rail,8,m,standard,any,EN 60715 rail TH35-7.5,"steel, slotted, 35 x 7.5 mm, in lengths of 2 m",,page,
 "Rails, ducts and terminals of the three cabinets",wiring duct 40 x 60,16,m,standard,any,EN 50085-2-3 slotted duct,"grey PVC, 40 wide x 60 high, with cover, 8 lengths of 2 m",,page,
 "Rails, ducts and terminals of the three cabinets",wiring duct 60 x 80,6,m,standard,any,EN 50085-2-3 slotted duct,"grey PVC, 60 wide x 80 high, with cover, 3 lengths of 2 m",,page,
-"Rails, ducts and terminals of the three cabinets",rail terminals,414,pieces,standard,any,IEC 60947-7-1 rail terminal 2.5 mm2,"grey, 2 wires, 5.2 mm wide, places in Electrical/Cabinets/layout.csv",,page,
+"Rails, ducts and terminals of the three cabinets",rail terminals,460,pieces,standard,any,IEC 60947-7-1 rail terminal 2.5 mm2,"grey, 2 wires, 5.2 mm wide, places in Electrical/Cabinets/layout.csv",,page,
 "Rails, ducts and terminals of the three cabinets",end stops and tags,1,set,standard,any,EN 60715 end stop,30 end stops 8 mm wide and 450 printed tags,,page,

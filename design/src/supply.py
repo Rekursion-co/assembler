@@ -43,13 +43,16 @@ HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where bo
 )
 MAINS = ('N09',)  # rails whose temperature controllers take 230 V. All others take 24 V: their rails have no 230 V
 OVEN_W, OVEN_LEAK = 6, 0.25  # W and mA of such a controller: 6 VA by its data sheet, the leakage is an assumption
-CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut
-    ('Battery unit', 'the four feeds below and 1 A to charge', 5.75),
+HUB_W, HUB_LEAK = 28, 0.25  # W from the mains and mA for the supply of one USB hub, 12 V 2 A by its data sheet. The leakage is an assumption
+HEATER_BREAKER = 20.0  # A, direct current, for the heater of 15.6 A. A 16 A breaker carries only 15.3 A at 40 C (Chint, table of the NB1-63), and the supply gives 21 A at most
+CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut. The fans stand in a power cut
+    ('Battery unit', 'the three feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
     ('Door locks and lamps', 'three lamp towers, smoke alarms, input module, receivers in the three door locks', 1.15),
-    ('Computers and network', 'two computers, network switch, RS485 ports, input module', 1.9),
-    ('Cabinet fans', 'six fans', 1.5),
+    ('Computers and network', 'converter for two computers and the network switch, RS485 ports, input module', 1.9),
+    ('Cabinet fans', 'six fans of 0.35 A', 2.1),
 )
+SOCKET_M = 4.0  # of mains cable for each socket of a USB hub, in the tray over the line. Assumption: measure it
 FRAME_BAR = 23  # earth wires on one bar of 24 screws, beside the main bond
 WAYS = 12  # fuses in one block
 SAFE_M = 22 * 8  # field cables of the safety circuit, see Electrical/Safety/cables.csv: 8 m each on average, assumption
@@ -103,8 +106,16 @@ def cable_loops():
         return list(csv.DictReader(f))
 
 
-def plan(motors, rails, area):
-    """motors: rows of drives.csv, rails: rows of rails.csv, area(I, length, V, drop) gives the cable. Returns circuits, feeds, heaters."""
+def sockets(circuits, n):
+    """The circuit of the sockets for n USB hubs. Their supplies are plugs of 230 V with 12 V 2 A."""
+    for c in circuits:
+        if c['circuit'] == 'P-U1':
+            full = HUB_W * n
+            c.update(feeds=f'{n} sockets for the supplies of the USB hubs', full_W=full, input_A=round(full / 230, 2), leakage_mA=HUB_LEAK * n)  # fmt: skip
+
+
+def plan(motors, rails, area, hubs):
+    """motors: rows of drives.csv, rails: rows of rails.csv, area(I, length, V, drop) gives the cable, hubs: USB hubs with a supply of their own. Returns circuits, feeds, heaters."""
     circuits, feeds = [], []
 
     def circuit(name, what, cabinet, feeds_, full, leak, breaker, switched):
@@ -211,6 +222,8 @@ def plan(motors, rails, area):
         )
     circuit('P-H1', '48 V 1000 W', 'power', 'heaters', HEAT_W / 0.9, LEAK_SUPPLY, 'C10', True)
     circuit('P-O1', '230 V oven fan', 'power', 'fan in the oven N09, over its relay', 46, 0.5, 'C10', True)
+    circuit('P-U1', '230 V sockets', 'power', '', 0, 0, 'C10', False)
+    sockets(circuits, hubs)
     for r, a, b in zip(rails, logic, switched):
         length = float(r['supply_m'])
         feed(f"{r['rail']} logic", f'P-L{a}', 'rail ' + r['rail'], 'electronics', 24, float(r['logic_A']), length, 0.04)
@@ -226,13 +239,18 @@ def plan(motors, rails, area):
         )
     for (c, k, n), b in zip(boards, switched[len(rails) :]):
         feed(f'{c} brakes {k}', f'P-S{b}', f'relay board {k} in {c}', f'{n} brakes', 24, n * BRAKE_A, 5.0, 0.04)
+    left = C.Counter({i + 1: 0.0 for i in range(max(logic))})
+    for a, k in zip([float(r['logic_A']) for r in rails] + [CENTRAL[0][2]], logic):
+        left[k] += a
     for i, (name, what, amps) in enumerate(CENTRAL):
-        feed(name, 'battery unit' if i else f'P-L{logic[-1]}', 'power cabinet', what, 24, amps, 1.0, 0.04)
+        calm = min(left, key=left.get)  # the supply with the smallest load
+        start = f'P-L{logic[-1]}' if not i else f'P-L{calm}' if name == 'Cabinet fans' else 'battery unit'
+        feed(name, start, 'power cabinet', what, 24, amps, 1.0, 0.04)
     heaters = []
     for m, name, w, v, need, limit in HEATERS:
         length = next(float(r['supply_m']) for r in rails if r['rail'] == m)
         if v == 48:
-            feed(f'{m} {name}', 'P-H1', 'rail ' + m, 'heater', 48, w / v, length, 0.04, cut=16.0 if w > 300 else 6.0)
+            feed(f'{m} {name}', 'P-H1', 'rail ' + m, 'heater', 48, w / v, length, 0.04, cut=HEATER_BREAKER if w > 300 else 6.0)
         heaters.append(
             dict(
                 machine=m,
@@ -330,7 +348,7 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             sum(c['breaker'] == 'C10' for c in circuits),
             'any',
             'MCB C10 1P+N',
-            'one before each supply and one for the oven fan',
+            'one before each supply, one for the oven fan and one for the sockets of the USB hubs. 18 mm wide',
             power,
         ),
         (
@@ -357,7 +375,14 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'the few 230 V servos',
             power,
         ),
-        ('Main breaker C50, 3 pole + N', 1, 'any', 'MCB C50 3P+N', 'main breaker, behind the main switch', power),
+        (
+            'Main breaker C32, 3 pole + N',
+            1,
+            'any',
+            'MCB C32 3P+N',
+            'main breaker, behind the main switch. It protects the filter of 36 A, the residual current devices of 40 A and wire of 6 mm2. The electrician decides',
+            power,
+        ),
         (
             'Main switch, lockable, 63 A 3 pole + N',
             1,
@@ -402,14 +427,17 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             ', '.join(f'{n + math.ceil(n / 2)} x {a:g} A' for a, n in sorted(size.items())) + ', one spare for two',
             power,
         ),
-        (
-            'Heater breaker, DC',
-            pick('breaker'),
-            'any',
-            'DC breaker 16 A',
-            'where the 48 V heater cables start, 16 A and 6 A',
-            power,
-        ),
+        *(
+            (
+                f'Heater breaker, DC {a:g} A',
+                n,
+                'any',
+                f'DC breaker {a:g} A',
+                'where a 48 V heater cable starts. The electrician decides',
+                power,
+            )
+            for a, n in sorted(C.Counter(f['protection_A'] for f in feeds if f['protection'].startswith('breaker')).items(), reverse=True)
+        ),  # fmt: skip
         (
             'Temperature limit relay, third one',
             len(heaters) - 2,
@@ -476,6 +504,7 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             math.ceil(
                 (
                     sum(c['cabinet'] != 'power' for c in circuits) * 5
+                    + SOCKET_M * sum(int(c['feeds'].split()[0]) for c in circuits if c['supply'] == '230 V sockets')
                     + 2 * next(float(r['supply_m']) for r in rails if r['rail'] == 'N09')
                 )
                 * SPARE
@@ -483,7 +512,7 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'any',
             'mains cable 3 x 1.5 mm2',
             metre,
-            'power cabinet to D1 and D2, to the oven fan and to the controller of the oven',
+            'power cabinet to D1 and D2, to the oven fan, to the controller of the oven and to the sockets of the USB hubs',
         ),
         (
             'Wire 6 mm2 for the cabinets',
@@ -610,6 +639,14 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'YJ61-16',
             'shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf',
             'N09',
+        ),
+        (
+            'Socket for the supply of a USB hub',
+            sum(int(c['feeds'].split()[0]) for c in circuits if c['supply'] == '230 V sockets'),
+            'any',
+            'socket 10 A in a box for the wall',
+            'on the frame beside each hub, wired by the electrician',
+            'frame',
         ),
         ('Cable gland M20 with nut', 40, 'any', 'cable gland M20', 'mains and heater cables', 'cabinets'),
         (

@@ -13,6 +13,7 @@ import math
 import re
 
 import buying
+import first_cabinet
 import first_own
 import first_wire
 import joinparts
@@ -277,6 +278,7 @@ CORRECT = C.OrderedDict(
     whole='whole bars, whole pieces',
     cabinets='control parts counted again for the circuits of the first line',
     rounding='every line in cents: the price list has whole dollars',
+    wired='wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire',
     added='what no list of the study has: plugs and whole reels for the motor cables of 10 m',
 )
 
@@ -873,10 +875,10 @@ PLUGS, WAYS, SPARE = 2, 8, 1.1  # a motor and an encoder plug on each cable of 1
 
 def added(B, T):
     """Things that no list has. Findings F166 and F174."""
-    aud = next(f(r['price']) for r in table('inputs/prices.csv') if (r['group'], r['match']) == ('FX', 'AUD'))
+    fx = {r['match']: f(r['price']) for r in table('inputs/prices.csv') if r['group'] == 'FX'}
     M = C.defaultdict(list)
     for r in table('inputs/first_more.csv'):
-        M[r['use']].append(dict(r, usd=f(r['price']) * (aud if r['currency'] == 'AUD' else 1)))
+        M[r['use']].append(dict(r, usd=f(r['price']) * fx[r['currency']]))
 
     def line(r, n, who, why, group='control'):
         B.add('added', n, r['usd'], READY, who=who, why=why, group=group, item=r['item'], how='catalogue', maker=r['maker'], part_number=r['part_number'], source=r['link'], seen='page', note=r['basis'], price_is=r['price_is'], trial='')  # fmt: skip
@@ -904,6 +906,90 @@ def added(B, T):
     h, c = M['plug housing'][0], M['crimp'][0]
     line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{n} motor cables of 10 m, {PLUGS} each', 'plugs that no list had')
     line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{n} motor cables of 10 m, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
+    cabinet_stock(B, T, M)
+
+
+ENDS = 1.15  # ferrules: some are crimped badly
+
+
+def machine_ends(P):
+    """{size: ends} of the cores inside the machines, by the rule of supply.py. A motor cable has plugs."""
+    n = C.Counter()
+    for p in sorted(H.glob('Machines/*/wires*.csv')):
+        if P.rail(first_wire.rail_of(p)):
+            for r in table(str(p.relative_to(H))):
+                if not r['area_mm2'] or not f(r['cores']):  # a USB camera brings its own cable
+                    continue
+                q = first_cabinet.size(r['area_mm2'])
+                n[first_cabinet.PAIR.get(q, q)] += 2 * int(f(r['cores'])) * (r['cable'] != 'motor cable')
+    return n
+
+
+def cabinet_stock(B, T, M):
+    """Wire, ferrules, terminals, bridges, glands, labels and RS485 cable, counted wire by wire from the lists of the three cabinets. The rules of supply.py have three sizes of wire and no colours."""
+    need, three = first_cabinet.need(T), 'the three cabinets'
+    say_ = lambda n: say(math.ceil(n - 1e-6))
+
+    def exactly(name, q, why):
+        """The line of the study gets the quantity that the lists ask for."""
+        i = find('control', name)
+        r, l = B.rows['line', i], cost_lines()[i]
+        d = q - r['quantity']
+        r['rule'] = why
+        B.put('wired', ('line', i), d, d * f(l['each_USD']), factor(l), why)
+
+    def new(r, n, what, who=three, unit='pieces'):
+        B.add('wired', n, r['usd'], READY, who=who, why=what, group='control', item=r['item'], what=what, unit=unit, how='catalogue', maker=r['maker'], part_number=r['part_number'], source=r['link'], seen='page' if 'opened' in r['basis'] else 'search', note=r['basis'], price_is=r['price_is'], file='./Electrical/wires.csv')  # fmt: skip
+
+    for q in ('6', '2.5', '1'):
+        exactly(f'single wire {q} mm2', 0, 'rolls by colour stand in their own lines')
+    W = C.defaultdict(float)
+    for (kind, q, colour), n in need.items():
+        if kind in ('wire', 'earth wire') and q != '0.25':  # 0.25 is a rest of the control cable
+            W[q, colour] += n
+    for (q, colour), n in sorted(W.items(), key=lambda x: (f(x[0][0]), x[0][1])):
+        R = [r for r in M['cabinet wire'] if r['item'] == f'single wire {q} mm2 {colour}']
+        roll, metre = (next((r for r in R if (f(r['holds']) > 1) == big), None) for big in (True, False))
+        if not R:
+            raise SystemExit(f'inputs/first_more.csv: no price for single wire {q} mm2 {colour}, {n:.0f} m')
+        n *= SPARE
+        ways = [(0, math.ceil(n))] if metre else []
+        if roll:
+            h = f(roll['holds'])
+            ways += [(math.ceil(n / h), 0)] + ([(int(n // h), math.ceil(n % h))] if metre else [])
+        x, y = min(ways, key=lambda w: w[0] * (roll or metre)['usd'] + w[1] * (metre or roll)['usd'])
+        if x:
+            new(roll, x, f"rolls of {roll['holds']} m. {say_(n)} m are needed with 10 % spare")
+        if y:
+            new(metre, y, f'by the metre. {say_(n)} m are needed with 10 % spare', unit='m')
+    ends = machine_ends(B.P)
+    for (kind, q, _), n in need.items():
+        if kind == 'ferrule':
+            ends[q] += n
+    study_ = {l['name'] for l in cost_lines() if l['group'] == 'control'}
+    for q, n in sorted(ends.items(), key=lambda x: (x[0].startswith('twin'), f(x[0].split()[-1]))):
+        k = math.ceil(n * ENDS / 100 - 1e-9)
+        if not n:
+            continue
+        if f'ferrule {q} mm2' in study_:
+            exactly(f'ferrule {q} mm2', 100 * k, f'{say_(n)} wire ends in cabinets and machines, 15 % spare, bags of 100')
+            continue
+        r = next((r for r in M['cabinet ferrule'] if r['item'] == f'ferrule {q} mm2'), None)
+        if not r:
+            raise SystemExit(f'inputs/first_more.csv: no price for ferrule {q} mm2, {n} ends')
+        new(r, k, f'bags of 100. {say_(n)} wire ends in cabinets and machines, 15 % spare')
+    P_ = {r['item']: r for r in M['cabinet terminal']}
+    new(P_['rail terminal 10 mm2'], need['terminal', '10', ''] + 1, 'the mains strips X400 and X230N, one spare')
+    new(P_['bridge 2.5 mm2, 10 poles'], need['bridge', '2.5', ''] + 2, 'joins the terminals of a strip, cut to length, two spare')
+    new(P_['bridge 10 mm2, 5 poles'], need['bridge', '10', ''] + 1, 'joins the neutral X230N, cut to length, one spare')
+    new(M['cabinet gland'][0], need['gland', 'M32', ''], 'the supply of the building and the cable to the cells cabinet')
+    for r, n in zip(M['cabinet fuse'], (1, 2)):
+        new(r, n, 'in the plus lead of the batteries of G9')
+    m = math.ceil(need['bus', first_cabinet.BUS_CABLE, ''] * SPARE / 10) * 10
+    exactly(first_cabinet.BUS_CABLE, m, f"{len(T['bus'])} runs of Electrical/bus.csv, 10 % spare")
+    n = sum(int(r['pieces']) for r in T['labels'] if r['kind'] in ('wire', 'cable'))
+    r = M['cabinet label'][0]
+    new(r, math.ceil(n / f(r['holds'])), f'{n} labels for wires and cables', 'the three cabinets and all cables')
 
 
 KITS = ('Rails, ducts, terminals, labels', 'Rails, ducts and terminals of the three cabinets')
@@ -967,7 +1053,7 @@ def breakers():
     """The breakers of the cells by size: one for each circuit and one in front of each cell."""
     R = table('Electrical/Cells/circuits.csv')
     n = C.Counter(r['breaker'] for r in R) + C.Counter(b.split()[-1] for b in {r['behind'] for r in R} if b)
-    return [(f'NXB-63 1P+N {k}', v) for k, v in sorted(n.items())]
+    return [(f'MX9MN1{int(k[1:])}', v) for k, v in sorted(n.items())]  # C10 and C16 of the row that is 18 mm wide
 
 
 def order(P, T):

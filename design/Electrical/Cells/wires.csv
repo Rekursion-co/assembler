@@ -5,7 +5,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 4,power FC,4,XP,L2,W FC,core 2,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
 5,power Z1,L3',power FC,5,cabinet,black,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
 6,power FC,6,XP,L3,W FC,core 3,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
-7,power Z1,N',power FC,7,cabinet,light blue,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
+7,power X230N,N,power FC,7,cabinet,light blue,6,0.5,230,17.38,0.02,no,"from the filter, before the contactors of the line"
 8,power FC,8,XP,N,W FC,core 4,6,5.7,230,17.38,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
 9,power PE,cells,PEC,main,W FC,green-yellow,6,5.7,0,0.0,,no,"feed of the cells cabinet, cable 5 x 6 mm2"
 10,power PE,bond,PEC,main bond,WPE cells cabinet,green-yellow,10,5.7,0,0.0,,no,earth of the cells cabinet
@@ -75,4 +75,4 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 74,X24B,+,power K5,41,WK5,core 1,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 1"
 75,power K5,44,A10,19,WK5,core 2,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 1"
 76,power K2,14,A10,20,WK2,core 1,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 2"
-77,power X0,0,X0C,0,WK2,core 2,1.5,5.7,24,0.38,0.23,yes,"one zero for both controllers, on earth in the power cabinet only"
+77,power X0V,0,X0C,0,WK2,core 2,1.5,5.7,24,0.38,0.23,yes,"one zero for both controllers, on earth in the power cabinet only"

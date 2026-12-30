@@ -231,7 +231,7 @@ class Plant:
         x = n.get(p, frozenset())
         if '0' in x:
             return False
-        lone = '0' in n.get(('power X0', '0'), ())  # the signal of the line comes back over the common zero
+        lone = '0' in n.get(('power X0V', '0'), ())  # the signal of the line comes back over the common zero
         return any(k in PLUS and k not in s.fuse and (k != 'LINE24' or lone) or s.out.get(k) or s.hung('output', k) for k in x)  # fmt: skip
 
     def pulses(s, n, k):
@@ -598,7 +598,7 @@ def faults(c):
     F += [('broken', i) for i in range(len(c.wires))]
     strip = lambda d: d in ('XA', 'X0C') or d in PLUS or d in c.modules
     for i, w in enumerate(c.wires):
-        if c.cables[i] != 'cabinet' and 'power X0' not in w:
+        if c.cables[i] != 'cabinet' and 'power X0V' not in w:
             core = (w[2], w[3]) if strip(w[0]) else (w[0], w[1])
             F.append(('short', ((core, ('X0C', '0') if c.cables[i].startswith(SCREENED) else ('X24B', '+')),)))
     for k in sorted(set(c.cables) - {'cabinet'}):

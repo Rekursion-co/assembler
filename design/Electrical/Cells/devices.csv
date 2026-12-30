@@ -1,6 +1,6 @@
 name,what,volts,watts,amps,safety,item,part_number,usd,price_basis
 cells cabinet,steel cabinet 1200 x 800 x 300 mm with mounting plate,24,0.0,0.0,no,cells cabinet,775-5381,387.47,exact
-power FC,"in the power cabinet, between the filter and its contactors: feed of the cells cabinet",230,0.0,0.0,no,breaker C32 3P+N,NXB-63 3P+N C32,29.95,similar
+power FC,"in the power cabinet, between the filter and its contactors: feed of the cells cabinet",230,0.0,0.0,no,breaker C25 3P+N,NXB-63 3P+N C25,29.95,similar
 A10,safety controller of the four cells,24,3,0.13,yes,MOSAIC M1S,1100062 with memory card,403.66,exact
 A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,237.68,similar
 A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,237.68,similar

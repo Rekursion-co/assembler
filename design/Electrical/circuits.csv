@@ -20,3 +20,4 @@ P-S3,24 V 480 W,power,switched loads of 12 rails and brake boards,522,2.27,2.0,C
 P-S4,24 V 480 W,power,switched loads of 11 rails and brake boards,522,2.27,2.0,C10,behind both,L1,R4
 P-H1,48 V 1000 W,power,heaters,1111,4.83,2.0,C10,behind both,L2,R2
 P-O1,230 V oven fan,power,"fan in the oven N09, over its relay",46,0.2,0.5,C10,behind both,L1,R4
+P-U1,230 V sockets,power,7 sockets for the supplies of the USB hubs,196,0.85,1.75,C10,"none, stays on in a stop",L1,R1

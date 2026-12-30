@@ -44,7 +44,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
-| What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. In the first line its motors save US$5,700 of bought parts, so it pays for itself after about 1.6 lines. The goal was 1.5 |
+| What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. In the first line its motors save US$5,500 of bought parts, so it pays for itself after about 1.7 lines. The goal was 1.5 |
 | Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
@@ -54,6 +54,7 @@ The magnetic model is within 10 % of a published motor and within 6 % of a field
 - **Material:** sheet, wire, magnets, bearings, chips, powder, glue. Servo drives for the M60.
 - **The first 28 motors.** The cell cannot make the motors that it needs to start. It makes the 28 for the next cell.
 - **Two motors in sealed appliances:** the fan inside one power supply and the compressor of the fridge for solder paste.
+- **Eight fans of the cabinets and of the oven N09, for the first line.** The cabinets need filter, grille and a tested opening with each fan, and the oven fan runs on 230 V. Our M36F is a motor for 24 V without any of that, so the original fans are bought.
 - **The tools of the workshop** that builds the first line: mills, lathe, saw, welder, forklift.
 
 The list of every bought thing that names a motor, with its answer, is [hidden.csv](inputs/hidden.csv). A check fails if something with a motor joins a buying list and nobody answers for it.

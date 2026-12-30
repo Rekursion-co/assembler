@@ -181,7 +181,7 @@ LC1D09BD,,\d/[LT]\d|\d,bears,0,400,AC,,,search,poles for the mains
 LC1D09BD,,\d\d,bears,0,250,DC AC,,,search,contacts that tell its state
 55.34.9.024 with socket and diode,,.*,bears,0,30,DC,,,search,number 024: coil of 24 V DC
 200210,,.*,bears,0,250,AC,,,search,residual current breaker
-NXB-63 3P+N C32,,.*,bears,0,400,AC,,,search,breaker
+NXB-63 3P+N C25,,.*,bears,0,400,AC,,,search,breaker
 775-5381,,-,none,,,DC,,,own,steel cabinet
 item 3256810373303840,,(\d+ )?12 V \+,takes,11.4,12.6,DC,,,search,"small computer for 12 V, page of the shop read in a search result"
 UH400,,-,none,,,DC,,,search,takes its power from the computer

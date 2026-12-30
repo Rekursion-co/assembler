@@ -103,7 +103,7 @@ Reset button contact 13-14 always open,no,,when this part is used next
 "wire 74 broken, X24B:+ to power K5:41",no,,at the next start
 "wire 75 broken, power K5:44 to A10:19",no,,at the next start
 "wire 76 broken, power K2:14 to A10:20",no,,at the next start
-"wire 77 broken, power X0:0 to X0C:0",no,,at the next start
+"wire 77 broken, power X0V:0 to X0C:0",no,,at the next start
 "wire 656 broken, A15:9 to XA:11",no,,at the next start
 "wire 657 broken, XA:11 to Scrap drawer switch:11",no,,at the next start
 "wire 658 broken, Scrap drawer switch:12 to XA:12",no,,at the next start
@@ -199,7 +199,7 @@ Scrap drawer switch:11 touches Scrap drawer switch:22,no,,at the next start
 Scrap drawer switch:12 touches Scrap drawer switch:21,no,,at the next start
 Scrap drawer switch:12 touches Scrap drawer switch:22,no,,at the next start
 Scrap drawer switch:21 touches Scrap drawer switch:22,no,,when this part is used next
-power K2:14 touches power X0:0,no,,at the next start
+power K2:14 touches power X0V:0,no,,at the next start
 power K5:41 touches power K5:44,no,,when this part is used next
 Reset button:13 touches Reset button:14,no,,when this part is used next
 Gauge Stop button:11 touches Gauge Stop button:12,no,,only by the yearly test of every contact

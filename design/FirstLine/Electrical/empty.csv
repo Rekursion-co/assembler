@@ -3,8 +3,8 @@ D1,D1-24,CL57E-4A,plate,529,518.8,39,148,motors of N20
 D1,D1-25,A6-EC servo drive,plate,45,263.8,55,170,motors of H-Mill-drill
 D2,G:D2-F2,NDR-480,plate,135.5,984.8,85.5,125.2,D2-F1 feeds its drives
 D2,G:D2-F5,NDR-480,plate,407.0,984.8,85.5,125.2,D2-F4 feeds its drives
-D2,Q:D2-F2,DC breaker 16 A,plate,515.5,1004.9,18,85,D2-F1 feeds its drives
-D2,Q:D2-F5,DC breaker 16 A,plate,569.5,1004.9,18,85,D2-F4 feeds its drives
+D2,Q:D2-F2,DC breaker,plate,533.5,1004.4,36,86,D2-F1 feeds its drives
+D2,Q:D2-F5,DC breaker,plate,641.5,1004.4,36,86,D2-F4 feeds its drives
 D2,D2-04,CL57E-4A,plate,177,746.8,39,148,"motors of C-Dry-pattern-bench, C-Forge-verification"
 D2,D2-05,CL57E-4A,plate,221,746.8,39,148,"motors of C-Forge-verification, C-Offline-controls"
 D2,D2-06,CL57E-4A,plate,265,746.8,39,148,"motors of C-Receiver-adapter, E-Conversion"
@@ -17,8 +17,9 @@ D2,D2-19,CL57E-4A,plate,221,518.8,39,148,"motors of N05, N06"
 D2,D2-28,A6-EC servo drive,plate,45,238.8,55,170,motors of H-Turning
 D2,V:D2-F2,braking clamp,plate,285,273.8,60,100,D2-F1 feeds its drives
 D2,KB4,relay board 16,side wall,60,720,180,90,nothing hangs on it yet
-power,FB:D2-F2,breaker 1P+N,plate,423,1060.0,18,85,nothing hangs on it yet
-power,FB:D2-F5,breaker 1P+N,plate,477,1060.0,18,85,nothing hangs on it yet
+power,FB:D2-F2,breaker 1P+N,plate,418,1060.0,18,85,nothing hangs on it yet
+power,FB:D2-F5,breaker 1P+N,plate,472,1060.0,18,85,nothing hangs on it yet
+power,PC3,small computer,side wall,60,675,130,140,nothing hangs on it yet
 power,F1 way 2,blade fuse 1 A,in its block,,,,,"A-Regrip-cradle logic, rail A-Regrip-cradle"
 power,F1 way 5,blade fuse 2 A,in its block,,,,,"E-Distribution logic, rail E-Distribution"
 power,F1 way 7,blade fuse 1 A,in its block,,,,,"E-Linear logic, rail E-Linear"

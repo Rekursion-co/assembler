@@ -143,18 +143,18 @@ def wires(P, T, W):
         else:
             raise ValueError(f'no rule for the wire {w["wire"]} at {u} {t}')
         out.append(w)
-    xm = C.Counter()
+    xr = C.Counter()
     for r in rd('Electrical/Cabinets/connections.csv'):
         for d, t in (('from_device', 'from_terminal'), ('to_device', 'to_terminal')):
-            if r[d] == 'XM':
-                xm[r['cabinet']] = max(xm[r['cabinet']], int(r[t]))
+            if r[d] == 'X24R':
+                xr[r['cabinet']] = max(xr[r['cabinet']], int(r[t]))
     for i, (k, (block, way)) in enumerate(T['own_ways'].items()):
         c, no = k[:2], 5900 + 10 * (k[:2] == 'D2')
-        x, use = xm[c] + 1, f'cable 2 x 0.75 mm2, {k}'
-        new(no + 1, 'power', block, str(way), f'{c} XM', str(x), 0.75, 'blue', use)
-        new(no + 2, 'power', f'{c} XM', str(x + 1), block, f'zero {way}', 0.75, 'white-blue', use)
-        new(no + 3, c, 'XM', str(x), 'XK', at(0), 0.75, 'blue', 'electronics of our own drives, stays on in a stop')
-        new(no + 4, c, 'XM', str(x + 1), 'XZ', free[c][0], 0.75, 'white-blue', 'zero of the electronics of our own drives')  # fmt: skip
+        x, use = xr[c] + 1, f'cable 2 x 0.75 mm2, {k}'
+        new(no + 1, 'power', block, str(way), f'{c} X24R', str(x), 0.75, 'blue', use)
+        new(no + 2, 'power', f'{c} X24R', str(x + 1), block, f'zero {way}', 0.75, 'white-blue', use)
+        new(no + 3, c, 'X24R', str(x), 'XK', at(0), 1, 'blue', 'electronics of our own drives, stays on in a stop')
+        new(no + 4, c, 'X24R', str(x + 1), 'XZ', free[c][0], 1, 'white-blue', 'zero of the electronics of our own drives')  # fmt: skip
         new(no + 5, c, f"KB{T['comb'][c]}", '24V', 'XB', at(0), 1, 'blue', 'brakes and home switches of our own drives, off in a stop')  # fmt: skip
     for u in sorted(own):
         new(5000 + 10 * (all_.index(u) + 1), u[:2], 'XK', at(row[u]), u, 'SUPPLY 5', WIRE, 'blue', 'electronics of the drive, stays on in a stop')  # fmt: skip
@@ -174,13 +174,13 @@ def places(T, L):
     end = lambda R: max(f(r['x']) + f(r['width']) for r in R)
     for r in L:
         if T['make'].get(r['device']) == 'D4':
-            r |= KIND
+            r |= KIND | dict(y=f"{f(r['y']) + (f(r['height']) - f(KIND['height'])) / 2:g}")  # it is higher than the drive in whose place it stands: 4 mm stay to each duct
     for c in ('D1', 'D2'):
         if f'{c} own drives' not in T['own_ways']:
             continue
         n = math.ceil((len(T['own'][c]) + 1) / 2)
-        xm = max(int(r['device'][3:]) for r in L if r['cabinet'] == c and r['device'].startswith('XM:'))
-        for beside, names in (('XM:', [f'XM:{xm + 1}', f'XM:{xm + 2}']), ('XH:', [f'{s}:{i + 1}' for s in ('XB', 'XK') for i in range(n)])):  # fmt: skip
+        xr = max(int(r['device'][5:]) for r in L if r['cabinet'] == c and r['device'].startswith('X24R:'))
+        for beside, names in (('X24R:', [f'X24R:{xr + 1}', f'X24R:{xr + 2}']), ('XH:', [f'{s}:{i + 1}' for s in ('XB', 'XK') for i in range(n)])):  # fmt: skip
             like = next(r for r in L if r['cabinet'] == c and r['device'].startswith(beside))
             x = end([r for r in L if r['cabinet'] == c and r['y'] == like['y']]) + GAP
             for i, d in enumerate(names):

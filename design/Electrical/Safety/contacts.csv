@@ -13,29 +13,29 @@ S6,"emergency stop button, 2 NC",11,12,yes,S6
 S6,"emergency stop button, 2 NC",21,22,yes,S6
 B1,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B1
 B1,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B1
-R1,"reset button outside door, 1 NO, blue",13,14,no,R1
+SB1,"reset button outside door, 1 NO, blue",13,14,no,SB1
 OA1,"open button outside door, 1 NC and 1 NO",11,12,yes,OA1
 OA1,"open button outside door, 1 NC and 1 NO",13,14,no,OA1
 OI1,"open button inside door, 1 NC and 1 NO",11,12,yes,OI1
 OI1,"open button inside door, 1 NC and 1 NO",13,14,no,OI1
 B2,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B2
 B2,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B2
-R2,"reset button outside door, 1 NO, blue",13,14,no,R2
+SB2,"reset button outside door, 1 NO, blue",13,14,no,SB2
 OA2,"open button outside door, 1 NC and 1 NO",11,12,yes,OA2
 OA2,"open button outside door, 1 NC and 1 NO",13,14,no,OA2
 OI2,"open button inside door, 1 NC and 1 NO",11,12,yes,OI2
 OI2,"open button inside door, 1 NC and 1 NO",13,14,no,OI2
 B3,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B3
 B3,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B3
-R3,"reset button outside door, 1 NO, blue",13,14,no,R3
+SB3,"reset button outside door, 1 NO, blue",13,14,no,SB3
 OA3,"open button outside door, 1 NC and 1 NO",11,12,yes,OA3
 OA3,"open button outside door, 1 NC and 1 NO",13,14,no,OA3
 OI3,"open button inside door, 1 NC and 1 NO",11,12,yes,OI3
 OI3,"open button inside door, 1 NC and 1 NO",13,14,no,OI3
-F1,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F1
-F2,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F2
-F3,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F3
-F4,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F4
+BF1,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,BF1
+BF2,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,BF2
+BF3,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,BF3
+BF4,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,BF4
 K1,main contactor LC1D25BD,13,14,no,K1
 K1,main contactor LC1D25BD,21,22,yes,K1
 K2,main contactor LC1D25BD,13,14,no,K2

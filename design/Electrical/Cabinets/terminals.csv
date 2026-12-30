@@ -59,6 +59,7 @@ F6,5,N16 logic,3.0,P-L3,rail N16,0.75
 F6,6,N19 logic,1.0,P-L3,rail N19,0.75
 F6,7,N20 logic,1.0,P-L3,rail N20,0.75
 F6,8,S-Service-cassette logic,1.0,P-L3,rail S-Service-cassette,0.75
+F6,9,Cabinet fans,3.0,P-L3,power cabinet,0.75
 F7,1,C-Dry-pattern-bench switched,1.0,P-S1,rail C-Dry-pattern-bench,0.75
 F7,2,C-Offline-controls switched,1.0,P-S1,rail C-Offline-controls,0.75
 F7,3,H-Form-press switched,1.0,P-S1,rail H-Form-press,0.75
@@ -128,4 +129,3 @@ F12,11,D2 brakes 4,3.0,P-S4,relay board 4 in D2,0.75
 F13,1,Safety circuit,2.0,battery unit,power cabinet,0.75
 F13,2,Door locks and lamps,2.0,battery unit,power cabinet,0.75
 F13,3,Computers and network,3.0,battery unit,power cabinet,0.75
-F13,4,Cabinet fans,2.0,battery unit,power cabinet,0.75

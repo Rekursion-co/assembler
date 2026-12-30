@@ -67,7 +67,7 @@ def shared_devices(R, cells, prices, set_):
 
     add(big, 'cells cabinet', 'steel cabinet 1200 x 800 x 300 mm with mounting plate')
     if set_.line:
-        add('power FC', 'breaker C32 3P+N', f'in the power cabinet, between the filter and its contactors: feed of the {big}', 230)  # fmt: skip
+        add('power FC', 'breaker C25 3P+N', f'in the power cabinet, between the filter and its contactors: feed of the {big}', 230)  # fmt: skip
     else:
         add('Mains switch', 'isolator 2 pole 20 A lockable', f'outside on the {big}, between the plug and everything else', 230)  # fmt: skip
     for m, k in set_.modules:
@@ -119,7 +119,7 @@ def shared_wires(R, cells, at, setting, devices, needs, low, set_):
     top = max(needs)
     if set_.line:
         for i, x in enumerate(('L1', 'L2', 'L3', 'N'), 1):
-            p.w(('power Z1', f"{x}'"), ('power FC', str(2 * i - 1)), BL if x == 'N' else BK, 'from the filter, before the contactors of the line', 6, 230, top)  # fmt: skip
+            p.w(('power X230N', 'N') if x == 'N' else ('power Z1', f"{x}'"), ('power FC', str(2 * i - 1)), BL if x == 'N' else BK, 'from the filter, before the contactors of the line', 6, 230, top)  # fmt: skip
             p.w(('power FC', str(2 * i)), ('XP', x), BL if x == 'N' else BK, f'feed of the {big}, cable 5 x 6 mm2', 6, 230, top, cable='W FC')  # fmt: skip
         p.w(('power PE', 'cells'), ('PEC', 'main'), PE, f'feed of the {big}, cable 5 x 6 mm2', 6, 0, cable='W FC')
     else:

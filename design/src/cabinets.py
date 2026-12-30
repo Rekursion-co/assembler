@@ -1,9 +1,12 @@
 """The three cabinets: where every device sits, every wire with two named ends, numbers of the terminals, earth connections, heat, and the drawings made from these lists.
-Writes Electrical/Cabinets/layout.csv, connections.csv, leads.csv, terminals.csv, earth.csv, heat.csv and cabinets.pdf.
+Writes Electrical/Cabinets/layout.csv, ducts.csv, connections.csv, safety_clamps.csv, leads.csv, terminals.csv, earth.csv, heat.csv and cabinets.pdf.
 python cabinets.py --check reads the drawings back and compares them with the lists.
 
+Names: a name stands for one device in a cabinet, also together with Electrical/Safety/wiring.csv. A strip of terminals with mains has its voltage in its name, X400, X230 and
+X230N. Every other strip carries 48 V or less: X24S, X24L, X24C, X24F and X24R a plus of 24 V, X12 a plus of 12 V, XH, XZ, XB and XK those of the drives.
+
 Wires between a cabinet and a machine rail stand in feeds.csv and in cores.csv of the machine, those of the safety circuit in Electrical/Safety/wiring.csv.
-Order: electrical.py, safety.py, safetycircuit.py, cabinets.py.
+Order: electrical.py, safety.py, safetycircuit.py, cabinets.py. The feed of the cells cabinet comes from Electrical/Cells/wires.csv: after a change there cabinets.py runs once more.
 """
 
 import collections as C
@@ -38,6 +41,8 @@ ROOM_C, INSIDE_C, FAN_M3H, FANS = (
 )  # hottest room, hottest air inside (supplies carry full load to 50 C), air of one fan with its filter: order it by this figure
 TOGETHER = 0.7  # as in supply.py
 SMALLEST = 'C2'  # breaker of a circuit without a supply of its own, supply.py
+DOOR, EDGE = (800, 1200), 25  # mm, door of the cabinet. Its lower left corner stands so far outside that of the plate
+STRIPS = ('X0V', 'X24S', 'X24L', 'X24C')  # rows of terminals that the safety circuit uses too
 # width, height, depth, free above, free below, W of loss for each, source of the size
 SIZE = {
     'CL57E-4A': (39, 148, 94, 10, 10, None, 'manual 1.3'),
@@ -47,10 +52,14 @@ SIZE = {
     'relay board 16': (180, 90, 60, 5, 5, 8, 'assumption'),
     'braking clamp': (60, 100, 60, 15, 10, 5, 'assumption'),
     'braking resistor': (50, 70, 30, 40, 15, 8, 'usual size of a 100 W resistor in an aluminium housing'),
-    'DC breaker 16 A': (18, 85, 70, 5, 5, 2, 'usual size of a rail breaker'),
-    'breaker 1P+N': (18, 85, 70, 5, 5, 2, 'usual size of a rail breaker'),
-    'breaker C50 3P+N': (72, 85, 70, 5, 5, 10, 'usual size of a rail breaker'),
-    'main switch 63 A': (72, 85, 70, 5, 5, 6, 'usual size of a rail switch'),
+    'DC breaker': (36, 86, 78, 5, 5, 2, 'two poles, Chint data sheet of the NB1-63'),
+    'breaker 1P+N': (18, 85, 70, 5, 5, 2, 'Clipsal MAX9 MX9MN, width from the page of the shop. Other makers need 36 mm'),
+    'breaker C2 1P+N': (36, 81, 78, 5, 5, 2, 'Chint data sheet of the NXB-63'),
+    'breaker C32 3P+N': (72, 81, 78, 5, 5, 10, 'Chint data sheet of the NXB-63'),
+    'breaker C25 3P+N': (72, 81, 78, 5, 5, 8, 'Chint data sheet of the NXB-63'),
+    'main switch 63 A': (90, 102, 128, 5, 5, 6, 'Eaton P3-63/EA/SVB/N, built into the door'),
+    'filter fan': (150, 150, 70, 5, 5, 8, 'Leipole FK5522.024, page of the shop, opening 124 x 124. Depth is an assumption'),
+    'exhaust filter': (150, 150, 30, 5, 5, 0, 'the one that belongs to the fan, opening 124 x 124. Depth is an assumption'),
     'residual current breaker': (36, 85, 70, 5, 5, 3, 'usual size of a rail breaker'),
     'LC1D25BD': (45, 85, 130, 10, 10, 6, 'Schneider data sheet'),
     'MOSAIC M1S': (22.5, 99, 115, 10, 10, 3, 'manual, module 22.5 mm'),
@@ -80,12 +89,12 @@ class Cabinet:
         s.y -= high
         s.ducts.append((0, s.y, PLATE[0], high))
 
-    def row(s, things, gap=5, duct=DUCT[0]):
-        """things: [(name, kind)]. duct: height of the duct under the row."""
+    def row(s, things, gap=5, duct=DUCT[0], start=5):
+        """things: [(name, kind)]. duct: height of the duct under the row. start: mm from the duct at the left."""
         up = max(SIZE[k][3] for _, k in things)
         down = max(SIZE[k][4] for _, k in things)
         high = max(SIZE[k][1] for _, k in things)
-        x, mid = SIDE + 5, s.y - up - high / 2
+        x, mid = SIDE + start, s.y - up - high / 2
         for n, k in things:
             w, h, d = SIZE[k][:3]
             s.items.append(
@@ -104,7 +113,7 @@ class Cabinet:
             x += w + (
                 gap
                 if k
-                not in ('terminal', 'mains terminal', 'breaker 1P+N', 'residual current breaker', 'DC breaker 16 A')
+                not in ('terminal', 'mains terminal', 'breaker 1P+N', 'residual current breaker', 'DC breaker')
                 else 0
             )
         s.y -= up + high + down
@@ -120,6 +129,17 @@ class Cabinet:
             s.items.append(
                 dict(cabinet=s.name, device=n, kind=k, on='side wall', x=60, y=y, width=w, height=h, depth=d)
             )
+
+    def door(s, things):
+        """Devices in the door: (name, kind, x and y of the lower left corner of the part, from the lower left corner of the door seen from the front)."""
+        for n, k, x, y in things:
+            w, h, d = SIZE[k][:3]
+            s.items.append(dict(cabinet=s.name, device=n, kind=k, on='door', x=x, y=y, width=w, height=h, depth=d))
+
+    def air(s):
+        """Fans blow in at the bottom, filters let out at the top."""
+        for i, x in ((1, 150), (2, 500)):
+            s.door([(f'{s.name} fan {i}', 'filter fan', x, 60), (f'{s.name} outlet {i}', 'exhaust filter', x, 990)])
 
 
 class Strip:
@@ -143,10 +163,12 @@ def layout(W, fuse, strips, bars):
     own = lambda c, name: [
         (f'{name}:{i}', 'terminal') for i in sorted(int(t) for k, d, t in ends if k == c and d == name)
     ]
-    teeth = lambda c, v48=False: [
+    lone = ('X12', 'X12Z', 'X230N')  # these stand apart from the others
+    teeth = lambda c, which='': [
         (f'{s.name}:{i + 1}', 'terminal')
         for s in strips
-        if s.cab == c and (s.name[-1] in '+-') == v48
+        if s.cab == c
+        and (s.name in lone and s.name.startswith(which) if which in lone else s.name not in lone and (s.name[-1] in '+-') == bool(which))
         for i in range((s.n + 1) // 2)
     ]
     cabs = []
@@ -156,7 +178,7 @@ def layout(W, fuse, strips, bars):
         clamp = sorted(
             {r['breaker'] for r in drives if r['axis'] in back and r['drive'].startswith(c) and r['breaker'] in g}
         )
-        k.row([(f'G:{x}', 'NDR-480') for x in g] + [(f'Q:{x}', 'DC breaker 16 A') for x in g])
+        k.row([(f'G:{x}', 'NDR-480') for x in g] + [(f'Q:{x}', 'DC breaker') for x in g])
         step = [u for u, t in units.items() if u.startswith(c) and t == 'CL57E-4A']
         half = math.ceil(len(step) / 2)
         for part in (step[:half], step[half:]):
@@ -167,30 +189,28 @@ def layout(W, fuse, strips, bars):
             for u, _ in servo
             if any(r['drive'] == u and r['axis'] in back for r in drives)
         ]
-        k.row(servo + heat + [(f'V:{x}', 'braking clamp') for x in clamp] + own(c, 'XM') + teeth(c, True), duct=SMALL)
+        k.row(servo + heat + [(f'V:{x}', 'braking clamp') for x in clamp] + own(c, 'X230') + own(c, 'X24R') + teeth(c, '+-'), duct=SMALL)
         k.row(teeth(c), duct=SMALL)
         k.row([(b, 'bar with 24 screws') for b in bars[c]], duct=0)
         boards = sorted({d for w in W if w[0] == c for d in (w[1], w[3]) if d.startswith('KB')})
         k.wall([(b, 'relay board 16') for b in boards])
+        k.air()
         cabs.append(k)
     p = Cabinet('power')
     rcd = sorted({r['residual_device'] for r in circuits})
     p.row(
-        [('F0', 'breaker C50 3P+N')]
+        [('FB0', 'breaker C32 3P+N')]
         + [(r, 'residual current breaker') for r in rcd]
         + [(f"FB:{r['circuit']}", 'breaker 1P+N') for r in circuits if r['breaker'] != SMALLEST],
         0,
-        40,
+        SMALL,
+        0,
     )
-    p.row(  # the small breaker stands here, the row above is full
-        [(f"G:{r['circuit']}", 'NDR-480') for r in circuits if r['supply'] == '24 V 480 W']
-        + [(f"FB:{r['circuit']}", 'breaker 1P+N') for r in circuits if r['breaker'] == SMALLEST],
-        duct=SMALL,
-    )
+    p.row([(f"G:{r['circuit']}", 'NDR-480') for r in circuits if r['supply'] == '24 V 480 W'], duct=SMALL)
     warm = [f['feed'] for f in feeds if f['protection'].startswith('breaker')]
     p.row(
         [
-            ('Q0', 'main switch 63 A'),
+            *(('FC', 'breaker C25 3P+N') for _ in cells_feed()[:1]),
             ('K1', 'LC1D25BD'),
             ('K2', 'LC1D25BD'),
             ('A1', 'MOSAIC M1S'),
@@ -198,8 +218,7 @@ def layout(W, fuse, strips, bars):
             ('G9', 'battery unit'),
             ('A2', 'DIO8 module'),
             ('A3', 'RS485 port 8 lines'),
-            *((f'Q:{n}', 'DC breaker 16 A') for n in warm),
-            ('G12', 'DDR-60G-12'),
+            *((f'Q:{n}', 'DC breaker') for n in warm),
         ],
         duct=SMALL,
     )
@@ -209,21 +228,28 @@ def layout(W, fuse, strips, bars):
             for w in W
             if w[0] == 'power'
             for d, t in ((w[1], w[2]), (w[3], w[4]))
-            if re.fullmatch(r'F\d+', d) and d != 'F0' and t == '+'
+            if re.fullmatch(r'F\d+', d) and t == '+'
         },
         key=lambda b: int(b[0][1:]),
     )
     half = math.ceil(len(blocks) / 2)
-    for a in (0, half):
-        p.row([(b, 'fuse block 12') for b, _ in blocks[a : a + half]], duct=SMALL)
+    small = [(f"FB:{r['circuit']}", 'breaker C2 1P+N') for r in circuits if r['breaker'] == SMALLEST]
+    p.row([(b, 'fuse block 12') for b, _ in blocks[:half]], duct=SMALL)
+    p.row(
+        [(b, 'fuse block 12') for b, _ in blocks[half:]] + small + [('G12', 'DDR-60G-12')] + teeth('power', 'X12'),
+        duct=SMALL,
+    )
     xs = {r[e + '_terminal'] for r in rd('Safety/wiring.csv') for e in ('from', 'to') if r[e + '_device'] == 'XS'}
     p.row(
-        [(f'X0:{t}', 'mains terminal') for t in ('L1', 'L2', 'L3', 'N', 'PE')]
+        [(f'X400:{t}', 'mains terminal') for t in ('L1', 'L2', 'L3', 'N', 'PE')]
+        + [(n, 'mains terminal') for n, _ in teeth('power', 'X230N')]
         + [(f'XS:{i + 1}', 'terminal') for i in range(len(xs))]
         + teeth('power'),
         duct=SMALL,
     )
-    p.row([(b, 'bar with 24 screws') for b in bars['power']], duct=0)
+    p.row([(b, 'bar with 24 screws') for b in bars['power'][:2]], duct=0)
+    p.air()
+    p.door([('Q0', 'main switch 63 A', 355, 700)])
     p.wall(
         [
             ('PC1', 'small computer'),
@@ -249,51 +275,56 @@ def layout(W, fuse, strips, bars):
             depth=f[2],
         )
     )
+    a = SIZE['bar with 24 screws']
+    for i, b in enumerate(bars['power'][2:]):  # the row at the bottom has room for two
+        p.items.append(dict(cabinet='power', device=b, kind='bar with 24 screws', on='right wall', x=5, y=PLATE[1] - 360 - 60 * i, width=a[0], height=a[1], depth=a[2]))  # fmt: skip
     cabs.append(p)
     return cabs
 
 
-circuits_of = lambda R, c: [r for r in R if r['cabinet'] == c]
+LOOP = 'loop from breaker to breaker'
+
+
+def cells_feed():
+    """What the cells cabinet takes from the power cabinet: rows of Electrical/Cells/wires.csv, none if there are no cells."""
+    p = E / 'Cells/wires.csv'
+    R = rd('Cells/wires.csv') if p.exists() else []
+    return [r for r in R if r['from_device'].startswith('power ') or r['to_device'].startswith('power ')]
+
+
+def taps(R):
+    """Where each residual current device gets its phase. R: [(device, phase, a stop switches it off)]. A clamp takes two wires at most, so the third goes on from the first."""
+    seen, out = C.defaultdict(list), {}
+    for r, phase, off in R:
+        n = int(phase[1])
+        a = ('K2', f'{2 * n}/T{n}') if off else ('K1', f'{2 * n - 1}/{phase}')  # the line side of K1 stays live in a stop
+        room = 2 if off else 1
+        L = seen[a]
+        out[r] = a if len(L) < room else (L[len(L) - room], '1')
+        L.append(r)
+    return out
 
 
 def connections(fuse):
-    """[(cabinet, device, terminal, device, terminal, mm2, colour, use)]"""
+    """[(cabinet, device, terminal, device, terminal, mm2, colour, use)], places of the fuses, strips, bars, clamps of the safety circuit"""
     circuits, drives, feeds, homes = rd('circuits.csv'), rd('drives.csv'), rd('feeds.csv'), rd('home_sensors.csv')
     W = []
     w = lambda c, a, i, b, j, q, col, use: W.append((c, a, str(i), b, str(j), q, col, use))
     BK, BL, PE, DC, DZ = 'black', 'light blue', 'green-yellow', 'blue', 'white-blue'
     P = 'power'
+    wide = lambda q: f'{max(float(q), 1):g}'  # wires inside a cabinet have at least 1 mm2
     for n, x in enumerate(('L1', 'L2', 'L3', 'N')):
         col = BL if x == 'N' else BK
         a, b = 2 * n + 1, 2 * n + 2
-        w(P, 'X0', x, 'Q0', a, 10, col, 'mains in')
-        w(P, 'Q0', b, 'F0', a, 10, col, 'mains in')
-        w(P, 'F0', b, 'Z1', x, 10, col, 'mains in')
-    w(P, 'X0', 'PE', 'PE1', 1, 10, PE, 'earth of the building')
+        w(P, 'X400', x, 'Q0', a, 6, col, 'mains in')
+        w(P, 'Q0', b, 'FB0', a, 6, col, 'mains in')
+        w(P, 'FB0', b, 'Z1', x, 6, col, 'mains in')
+    w(P, 'X400', 'PE', 'PE1', 1, 10, PE, 'earth of the building')
     w(P, 'Z1', 'PE', 'PE1', 2, 10, PE, 'earth of the filter')
     for n, x in enumerate(('L1', 'L2', 'L3')):
         a, b = f'{2 * n + 1}/{x}', f'{2 * n + 2}/T{n + 1}'
         w(P, 'Z1', x + "'", 'K1', a, 6, BK, 'to everything that a stop switches off')
         w(P, 'K1', b, 'K2', a, 6, BK, 'both contactors in series')
-    for r in sorted({c['residual_device'] for c in circuits}):
-        c = next(c for c in circuits if c['residual_device'] == r)
-        n = int(c['phase'][1])
-        if c['contactors'].startswith('none'):
-            w(P, 'Z1', c['phase'] + "'", r, '1', 6, BK, 'stays on in a stop')
-        else:
-            w(P, 'K2', f'{2 * n}/T{n}', r, '1', 6, BK, 'behind both contactors')
-        w(P, 'Z1', "N'", r, 'N', 6, BL, 'neutral')
-        same = [c['circuit'] for c in circuits if c['residual_device'] == r]
-        assert len({c['phase'] for c in circuits if c['residual_device'] == r}) == 1, r
-        last = (r, '2', "N'")
-        for x in same:  # comb bar from breaker to breaker
-            if next(c['breaker'] for c in circuits if c['circuit'] == x) == SMALLEST:
-                for t, n, col in (('2', '1', BK), ("N'", 'N', BL)):
-                    w(P, r, t, f'FB:{x}', n, 2.5, col, 'to the breaker beside the supplies')
-                continue
-            w(P, last[0], last[1], f'FB:{x}', '1', 2.5, BK, 'comb bar')
-            w(P, last[0], last[2], f'FB:{x}', 'N', 2.5, BL, 'comb bar')
-            last = (f'FB:{x}', '1', 'N')
     pe = C.Counter(power=2)
     strips, bars = {}, C.defaultdict(list)
 
@@ -307,10 +338,36 @@ def connections(fuse):
         pe[cab] += 1
         return f'PE{(pe[cab] - 1) // 24 + 1}', (pe[cab] - 1) % 24 + 1
 
-    xm = C.Counter()
+    first = {c['residual_device']: c for c in reversed(circuits)}
+    tap = taps([(r, first[r]['phase'], not first[r]['contactors'].startswith('none')) for r in sorted(first)])
+    for r in sorted({c['residual_device'] for c in circuits}):
+        c = next(c for c in circuits if c['residual_device'] == r)
+        w(P, *tap[r], r, '1', 6, BK, 'stays on in a stop' if c['contactors'].startswith('none') else 'behind both contactors')  # fmt: skip
+        w(P, *comb(P, 'X230N'), r, 'N', 6, BL, 'neutral')
+        same = [c['circuit'] for c in circuits if c['residual_device'] == r]
+        assert len({c['phase'] for c in circuits if c['residual_device'] == r}) == 1, r
+        last = (r, '2', "N'")
+        for x in same:  # loops from breaker to breaker. They stand behind the main breaker only, so they have its size
+            if next(c['breaker'] for c in circuits if c['circuit'] == x) == SMALLEST:
+                for t, n, col in (('2', '1', BK), ("N'", 'N', BL)):
+                    w(P, r, t, f'FB:{x}', n, 6, col, 'to the breaker beside the fuse blocks')
+                continue
+            w(P, last[0], last[1], f'FB:{x}', '1', 6, BK, LOOP)
+            w(P, last[0], last[2], f'FB:{x}', 'N', 6, BL, LOOP)
+            last = (f'FB:{x}', '1', 'N')
+    xm, xr = C.Counter(), C.Counter()
     for c in circuits:
         k, x = c['cabinet'], c['circuit']
         if k == P:
+            if c['supply'] == '230 V sockets':
+                use, a = 'cable 3 x 1.5 mm2 to the sockets of the USB hubs, live with the stop pressed', f'FB:{x}'
+                for i in range(1, int(c['feeds'].split()[0]) + 1):
+                    s = f'socket {i}'
+                    w(P, a, '2' if i == 1 else 'L', s, 'L', 1.5, 'brown', use)
+                    w(P, a, "N'" if i == 1 else 'N', s, 'N', 1.5, BL, use)
+                    w(P, *(bar(P) if i == 1 else (a, 'PE')), s, 'PE', 1.5, PE, use)
+                    a = s
+                continue
             if c['supply'].startswith('230 V'):
                 on = c['contactors'] != 'behind both'
                 use = 'cable 3 x 1.5 mm2 to the ' + (
@@ -327,33 +384,34 @@ def connections(fuse):
         a = xm[k] + 1
         xm[k] += 3
         cable = f'cable 3 x 1.5 mm2 from the power cabinet, {x}'
-        w(k, f'power FB:{x}', '2', 'XM', a, 1.5, 'brown', cable)
-        w(k, f'power FB:{x}', "N'", 'XM', a + 1, 1.5, BL, cable)
-        w(k, 'power PE', x, 'XM', a + 2, 1.5, PE, cable)
-        w(k, 'XM', a + 2, *bar(k), 2.5, PE, 'earth of the cable')
+        w(k, f'power FB:{x}', '2', 'X230', a, 1.5, 'brown', cable)
+        w(k, f'power FB:{x}', "N'", 'X230', a + 1, 1.5, BL, cable)
+        b, screw = bar(P)
+        w(k, f'power {b}', screw, 'X230', a + 2, 1.5, PE, cable)
+        w(k, 'X230', a + 2, *bar(k), 2.5, PE, 'earth of the cable')
         if c['supply'].startswith('48'):
-            w(k, 'XM', a, f'G:{x}', 'L', 1.5, BK, 'supply 230 V')
-            w(k, 'XM', a + 1, f'G:{x}', 'N', 1.5, BL, 'supply 230 V')
+            w(k, 'X230', a, f'G:{x}', 'L', 2.5, BK, 'supply 230 V')
+            w(k, 'X230', a + 1, f'G:{x}', 'N', 2.5, BL, 'supply 230 V')
         else:
             mine = [d['drive'] for d in drives if d['breaker'] == x]
             for b, d in zip(['', *mine], mine):
                 w(
                     k,
-                    b or 'XM',
+                    b or 'X230',
                     'L1' if b else a,
                     d,
                     'L1',
-                    1.5,
+                    2.5,
                     BK,
                     'supply of the servo drives, loops from drive to drive',
                 )
                 w(
                     k,
-                    b or 'XM',
+                    b or 'X230',
                     'L3' if b else a + 1,
                     d,
                     'L3',
-                    1.5,
+                    2.5,
                     BL,
                     'supply of the servo drives, loops from drive to drive',
                 )
@@ -368,70 +426,83 @@ def connections(fuse):
             if n % 12 == 0:
                 b = f'F{len({k[0] for k in no.values()}) + 1}'
                 zero += 1
-                w(P, g, 'out +' if g == 'G9' else '+V', b, '+', 6, DC, f'24 V of {g}')
+                if n < 24:  # a supply has two clamps for its plus. The third block hangs on the first one
+                    w(P, g, 'out +' if g == 'G9' else '+V', b, '+', 6, DC, f'24 V of {g}')
+                else:
+                    w(P, f'F{int(b[1:]) - 2}', '+', b, '+', 6, DC, f'24 V of {g}')
                 w(P, b, '-', 'X0B', zero, 6, DZ, 'zero bar of the block')
             no[f['feed']] = (b, n % 12 + 1)
     zero += 1
     w(P, 'X0B', zero, *bar(P), 6, PE, 'zero of 24 V on earth, here and nowhere else')
     inside = {
         'Battery unit': ('G9', 'in +', 'in -'),
-        'Safety circuit': ('X24S', '+', None),
-        'Door locks and lamps': ('X24L', '+', None),
+        'Safety circuit': ('X24S', None, None),
+        'Door locks and lamps': ('X24L', None, None),
     }
     for f in fuse:
         (b_, i), q, to = no[f['feed']], f['cable_mm2'], f['goes_to']
         zz = b_, f'zero {i}'
         if f['feed'] in inside:
             d, a, b = inside[f['feed']]
-            w(P, b_, i, d, a, q, DC, f['carries'])
+            q = wide(q)
+            w(P, b_, i, *((d, a) if a else comb(P, d)), q, DC, f['carries'])
             if b:
                 w(P, d, b, *zz, q, DZ, f['carries'])
             continue
         if f['feed'] == 'Computers and network':
-            w(P, b_, i, *comb(P, 'X24C'), q, DC, f['carries'])
+            w(P, b_, i, *comb(P, 'X24C'), wide(q), DC, f['carries'])
             for d in ('PC1', 'PC2', 'SW1', 'A3'):
-                if d in ('PC1', 'PC2'):  # such boxes take 12 V
-                    w(P, 'G12', '+Vo', d, '+', 1, DC, '12 V, through the plug of its own supply')
-                    w(P, d, '-', 'G12', '-Vo', 1, DZ, '12 V, through the plug of its own supply')
+                if d != 'A3':  # such boxes take 12 V: TL-SG116 by its data sheet 12 V 1 A
+                    w(P, *comb(P, 'X12'), d, '+', 1, DC, '12 V, over the plug of its own supply')
+                    w(P, d, '-', *comb(P, 'X12Z'), 1, DZ, '12 V, over the plug of its own supply')
                     continue
                 w(P, *comb(P, 'X24C'), d, '+', 1, DC, 'supply')
                 w(P, d, '-', *Z(), 1, DZ, 'supply')
             continue
         if f['feed'] == 'Cabinet fans':
-            w(P, b_, i, *comb(P, 'X24F'), q, DC, f['carries'])
-            for c in (P, 'D1', 'D2'):
-                for n in (1, 2):
-                    w(P, *comb(P, 'X24F'), f'{c} fan {n}', '+', 1, DC, 'fan in the door')
-                    w(P, f'{c} fan {n}', '-', *Z(), 1, DZ, 'fan in the door')
+            w(P, b_, i, *comb(P, 'X24F'), wide(q), DC, f['carries'])
+            for n in (1, 2):
+                w(P, *comb(P, 'X24F'), f'power fan {n}', '+', 1, DC, 'fan in the door')
+                w(P, f'power fan {n}', '-', *Z(), 1, DZ, 'fan in the door')
+            for c in ('D1', 'D2'):
+                cable = f'cable 2 x 0.75 mm2, fans of {c}'
+                w(P, *comb(P, 'X24F'), f'{c} fan 1', '+', 0.75, DC, cable)
+                w(P, f'{c} fan 1', '-', *Z(), 0.75, DZ, cable)
+                w(c, f'{c} fan 1', '+', f'{c} fan 2', '+', 1, DC, 'fan in the door')
+                w(c, f'{c} fan 1', '-', f'{c} fan 2', '-', 1, DZ, 'fan in the door')
             continue
         if to.startswith('relay board'):
             b, c = re.match(r'relay board (\d+) in (D\d)', to).groups()
-            a = xm[c] + 1
-            xm[c] += 2
+            a = xr[c] + 1
+            xr[c] += 2
             cable = f'cable 2 x {q} mm2, {f["feed"]}'
-            w(P, b_, i, f'{c} XM', a, q, DC, cable)
-            w(P, f'{c} XM', a + 1, *zz, q, DZ, cable)
-            w(c, 'XM', a, f'KB{b}', '24V', q, DC, 'relay board and its common contacts, switched by a stop')
-            w(c, 'XM', a + 1, f'KB{b}', '0V', q, DZ, 'relay board')
+            w(P, b_, i, f'{c} X24R', a, q, DC, cable)
+            w(P, f'{c} X24R', a + 1, *zz, q, DZ, cable)
+            q = wide(q)
+            w(c, 'X24R', a, f'KB{b}', '24V', q, DC, 'relay board and its common contacts, switched by a stop')
+            w(c, 'X24R', a + 1, f'KB{b}', '0V', q, DZ, 'relay board')
             w(c, f'KB{b}', '24V', *comb(c, 'XH'), 1, DC, 'plus of the home switches') if b == '1' else None
             w(c, f'KB{b}', '0V', *comb(c, 'XZ'), q, DZ, 'zero of brakes and inputs')
             continue
         k = {'electronics': (1, 2)}.get(f['carries'], (3, 4))
         w(P, b_, i, to, f'X1:{k[0]}', q, DC, f['feed'])
         w(P, to, f'X1:{k[1]}', *zz, q, DZ, f['feed'])
-    # the single plus terminals of the safety wiring are the comb of these feeds, its zero is the zero bar
-    n = sum(r['from_device'] == 'X0' or r['to_device'] == 'X0' for r in rd('Safety/wiring.csv'))
-    for i in range(1, n + 1):  # safetycircuit.py calls every one of these X0:0
-        w(P, 'safety circuit', f'X0 no. {i}', *Z(), 1, DZ, 'zero of the safety circuit')
+    # each wire of the safety circuit that ends at one of these strips gets a clamp of its own there
+    safe = [
+        dict(wire=r['wire'], end=e, device=r[e + '_device'], clamp=comb(P, r[e + '_device'])[1])
+        for r in rd('Safety/wiring.csv')
+        for e in ('from', 'to')
+        if r[e + '_device'] in STRIPS
+    ]
     for i in range(math.ceil(strips[P, 'X0V'].n / 16)):
         zero += 1
         w(P, 'X0B', zero, *Z(), 2.5, DZ, 'bar to the comb, one link for eight terminals')
-    assert zero <= 25
+    assert zero <= 24, 'more wires than screws on the bar X0B'
     bars[P].append('X0B')
     for f in feeds:
         if f['protection'].startswith('breaker'):
             r = f['goes_to']
-            w(P, 'G:P-H1', '+V', f"Q:{f['feed']}", '1', 4, BK, '48 V for the heaters')
+            w(P, 'G:P-H1', '+V', f"Q:{f['feed']}", '1', 6, BK, '48 V for the heaters')
             w(P, f"Q:{f['feed']}", '2', r, 'X48:+', f['cable_mm2'], BK, f['feed'])
             w(P, r, 'X48:0V', 'G:P-H1', '-V', f['cable_mm2'], BK, f['feed'] + ', return')
     # EtherCAT from drive to drive, RS485 and network
@@ -447,7 +518,7 @@ def connections(fuse):
             P, 'N1' if n == 'PC1' else n, 'LAN' if n == 'PC1' else 'LAN1', 'SW1', i + 1, 'Cat 6', 'cable', 'network'
         )  # both ports of PC1 belong to the drives
     for t in 'AB':
-        w(P, 'A3', f'8{t}', 'A2', t, 0.25, 'white' if t == 'A' else 'brown', 'the safety state has a line of its own')
+        w(P, 'A3', f'8{t}', 'A2', t, 0.25, 'white' if t == 'A' else 'brown', 'RS485 line 8, first the module that reads the safety state')
         for n in range(1, 8):
             w(
                 P,
@@ -472,8 +543,8 @@ def connections(fuse):
         if '.' not in d['drive']:
             earth(c, u, 'PE')
             if d['axis'] in back:
-                w(c, u, 'P', f'V:{u}', '1', 1.5, BK, 'braking resistor of the servo drive, up to 410 V')
-                w(c, f'V:{u}', '2', u, 'C', 1.5, BK, 'braking resistor of the servo drive, up to 410 V')
+                w(c, u, 'P', f'V:{u}', '1', 2.5, BK, 'braking resistor of the servo drive, up to 410 V')
+                w(c, f'V:{u}', '2', u, 'C', 2.5, BK, 'braking resistor of the servo drive, up to 410 V')
                 earth(c, f'V:{u}', 'housing')
             w(c, u, 'U V W PE', 'motor ' + m, 'plug', 'cable', 'cable', f"motor cable {d['cable_m']} m")
             w(
@@ -490,9 +561,9 @@ def connections(fuse):
         g = d['breaker']
         if g not in group:
             group[g] = 0
-            w(c, f'G:{g}', '+V', f'Q:{g}', '1', 4, BK, '48 V')
-            w(c, f'Q:{g}', '2', *comb(c, f'{g}+'), 4, BK, '48 V')
-            w(c, f'G:{g}', '-V', *comb(c, f'{g}-'), 4, BK, 'zero of 48 V')
+            w(c, f'G:{g}', '+V', f'Q:{g}', '1', 2.5, BK, '48 V')
+            w(c, f'Q:{g}', '2', *comb(c, f'{g}+'), 2.5, BK, '48 V')
+            w(c, f'G:{g}', '-V', *comb(c, f'{g}-'), 2.5, BK, 'zero of 48 V')
             earth(c, f'G:{g}', 'PE')
             if g in clamps:
                 w(c, *comb(c, f'{g}+'), f'V:{g}', '+UB', 2.5, BK, 'braking clamp, set to 52 V')
@@ -525,10 +596,24 @@ def connections(fuse):
     w(P, 'PC1', 'USB2', 'N1', 'USB', 'USB', 'cable', 'network of the house')
     w(P, *comb(P, 'X24C'), 'G12', '+Vin', 1, DC, 'supply of the 12 V converter')
     w(P, 'G12', '-Vin', *Z(), 1, DZ, 'supply of the 12 V converter')
+    w(P, 'G12', '+Vo', *comb(P, 'X12'), 1, DC, '12 V')
+    w(P, *comb(P, 'X12Z'), 'G12', '-Vo', 1, DZ, 'zero of 12 V')
+    w(P, 'Z1', "N'", *comb(P, 'X230N'), 6, BL, 'neutral')
+    for t in 'AB':  # the last line starts at the module in this cabinet and goes on to the rails
+        w(P, 'A2', t, 'line 8', f'X:{t}', 0.25, 'white' if t == 'A' else 'brown', 'RS485 line 8, first rail of Control/address.csv')  # fmt: skip
+    # feed and signals of the cells cabinet, from its own list. The other end of each cable stands there
+    for r in cells_feed():
+        far = r['cable'] != 'cabinet'
+        ends = []
+        for d, t in ((r['from_device'], r['from_terminal']), (r['to_device'], r['to_terminal'])):
+            d, here = d.removeprefix('power '), d.startswith('power ')
+            ends += comb(P, d) if d in ('X230N', 'X0V') else bar(P) if d == 'PE' else (d if here else f'cells cabinet {d}', t)  # fmt: skip
+        q = r['mm2'] if r['mm2'] == 'cable' else float(r['mm2'])
+        w(P, *ends, q if q == 'cable' else f'{q:g}', q if q == 'cable' else r['colour'], f"{'cable ' + r['cable'] + ', ' if far else ''}{r['use']}. Cells wire {r['wire']}")  # fmt: skip
     for c in pe:
         bars[c] += [f'PE{i + 1}' for i in range(math.ceil(pe[c] / 24))]
     order = sorted(strips.values(), key=lambda s: (s.cab, s.name))
-    return W, no, order, bars
+    return W, no, order, bars, safe
 
 
 def earths(W):
@@ -571,6 +656,12 @@ def misfits(cabs):
                 and i['y'] < j['y'] + j['height']
                 and j['y'] < i['y'] + i['height']
             ]
+        for d in (i for i in c.items if i['on'] == 'door'):  # what stands in the door reaches over the plate
+            x, y = d['x'] - EDGE, d['y'] - EDGE
+            over = [i for i in P if i['x'] < x + d['width'] and x < i['x'] + i['width'] and i['y'] < y + d['height'] and y < i['y'] + i['height']]  # fmt: skip
+            bad += [f"{c.name} {d['device']} in the door touches {i['device']}" for i in over if d['depth'] + i['depth'] > DEEP]
+            if min(d['x'], d['y']) < 40 or d['x'] + d['width'] > DOOR[0] - 40 or d['y'] + d['height'] > DOOR[1] - 40:
+                bad.append(f"{c.name} {d['device']} is too near to the edge of the door")
         for on in ('side wall', 'right wall'):
             bad += [f"{c.name} {i['device']} is below the wall" for i in c.items if i['on'] == on and i['y'] < 0]
     return bad
@@ -703,7 +794,7 @@ def draw(cabs, W, no, heats, R):
                 '',
                 f"Loss {q['loss_W']} W. {q['fans']} fans of {FAN_M3H} m3/h with their filters: {q['inside_C_with_fans']} C inside at {ROOM_C} C in the room, limit {INSIDE_C} C.",
                 'Fans blow in at the bottom of the door, filter mats let out at the top.',
-                f'Ducts beside the drives {DUCT[0]} x {DUCT[1]} mm, all others {SMALL} x 60 mm. 230 V in the left duct, 24 and 48 V and signals in the right one.',
+                f'Ducts beside the drives {DUCT[0]} x {DUCT[1]} mm, all others {SMALL} x 60 mm. Mains in the left duct, 24 and 48 V and signals in the right one.',
                 '',
                 'Kinds:',
             ]
@@ -832,7 +923,7 @@ def main():
     fuse.sort(
         key=lambda f: ('~' if f['starts_at'] == 'battery unit' else '') + f['starts_at']
     )  # all feeds of a supply side by side
-    W, no, strips, bars = connections(fuse)
+    W, no, strips, bars, clamps = connections(fuse)
     cabs = layout(W, fuse, strips, bars)
     faults = misfits(cabs)
     R, frame = earths(W)
@@ -870,6 +961,9 @@ def main():
             for f in fuse
         ],
     )
+    save('safety_clamps.csv', clamps)
+    sides = lambda c: [*((SIDE, y, PLATE[0] - 2 * SIDE, h) for _, y, _, h in c.ducts), (0, 0, SIDE, PLATE[1]), (PLATE[0] - SIDE, 0, SIDE, PLATE[1])]
+    save('ducts.csv', [dict(cabinet=c.name, x=x, y=round(y, 1), width=w, height=h) for c in cabs for x, y, w, h in sides(c)])
     save('leads.csv', leads.table(rd('Cabinets/connections.csv'), rd('Cabinets/layout.csv')))
     save('earth.csv', [dict(part=p, to=b, mm2=q, how=h) for p, b, q, h in R])
     save('heat.csv', heats)
@@ -887,12 +981,14 @@ def main():
         'sheets',
         n,
     )
-    points = {(w[0], w[k], w[k + 1]) for w in W for k in (1, 3) if re.match(r'X(?!0B)|D\d-F\d[+-]', w[k])}
+    points = [i for c in cabs for i in c.items if i['kind'] == 'terminal']
     long = C.Counter({d: 2 * len(cabs) * PLATE[1] / 1000 for d in (SMALL,)})
     for c in cabs:
         for q in c.ducts:
             long[q[3]] += q[2] / 1000
-    rail = sum(len({i['y'] for i in c.items if i['on'] == 'plate'}) for c in cabs) * PLATE[0] / 1000
+    import first_cabinet  # it reads the lists of this script, so it comes late
+
+    rail = sum(r[2] for c in first_cabinet.CABS for r in first_cabinet.rails(dict(layout=rd('Cabinets/layout.csv')), c)) / 1000
     print(
         'to buy:',
         len(points),

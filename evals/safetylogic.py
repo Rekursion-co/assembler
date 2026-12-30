@@ -17,6 +17,7 @@ import collections as C
 import concurrent.futures as cf
 import copy
 import csv
+import functools
 import itertools
 import pathlib
 import sys
@@ -29,6 +30,7 @@ GONE_S = 2.0
 SCREENED = 'WY'  # cables of one core with an earthed screen: a hurt core touches zero before it can touch 24 V
 JOBS = 3
 PLUS = {'X24S', 'X24L', 'X24C'}
+ZERO = 'X0V'
 TEST = {'13', '14', '15', '16'}
 OUT = ('5', '6', '9', '10')
 
@@ -54,8 +56,8 @@ class Net:
                 up[top(a)] = top(b)
             have = C.defaultdict(set)
             for p in s.pins:
-                if p[0] in PLUS or p[0] == 'X0' or p[0] == 'A1' and p[1] in TEST | set(OUT):
-                    have[top(p)].add('0' if p[0] == 'X0' else p[0] if p[0] in PLUS else p[1])
+                if p[0] in PLUS or p[0] == ZERO or p[0] == 'A1' and p[1] in TEST | set(OUT):
+                    have[top(p)].add('0' if p[0] == ZERO else p[0] if p[0] in PLUS else p[1])
             s.memo[closed] = {p: frozenset(have.get(top(p), ())) for p in s.pins}
         return s.memo[closed]
 
@@ -276,7 +278,7 @@ def press(p, d, s=0.5):
 
 def start(p):
     for d in DOORS:
-        press(p, 'R' + d)
+        press(p, 'SB' + d)
     p.settle(p.t + 8)
 
 
@@ -330,7 +332,7 @@ def play(circuit, p, fault, demand):
         p.settle(p.t + 1)
     t1 = p.t
     for r in DOORS:  # somebody tries to start although the door is open or the button is in
-        press(p, 'R' + r)
+        press(p, 'SB' + r)
     p.settle(p.t + 8)
     if opened and (still or p.power) and any(x[1] for x in p.log if x[0] > t0 + GONE_S):
         out.append((4, 'power comes while it must not'))
@@ -367,20 +369,26 @@ def faults(circuit, cables):
     F += [('contact', ((d, a, b), v)) for d, a, b, rest, by in contacts for v in (True, False)]
     F += [('broken', i) for i in range(len(wires))]
     for i, w in enumerate(wires):  # a core that touches 24 V
-        if w[0] not in PLUS | {'X0'} and w[2] != 'X0' and cables[i] != 'cabinet':
+        if w[0] not in PLUS | {ZERO} and w[2] != ZERO and cables[i] != 'cabinet':
             core = (w[2], w[3]) if w[0] == 'XS' else (w[0], w[1])
-            F.append(('short', [(core, ('X0', '0') if cables[i].startswith(SCREENED) else ('X24S', '+'))]))
+            F.append(('short', [(core, (ZERO, '0') if cables[i].startswith(SCREENED) else ('X24S', '+'))]))
     for c in sorted(set(cables) - {'cabinet'}):
         ends = [w[2:4] if w[0] == 'XS' else w[0:2] for w, k in zip(wires, cables) if k == c]
         F += [('short', [(a, b)]) for a, b in itertools.combinations(ends, 2)]
     return F
 
 
+@functools.cache
+def numbers():
+    """The number on each wire, in the order of the list."""
+    return [r['wire'] for r in rd('Safety/wiring.csv')]
+
+
 def say(f, circuit, cables):
     k, w = f
     if k == 'broken':
         a = circuit[0][w]
-        return f'wire {w + 1} broken, {a[0]}:{a[1]} to {a[2]}:{a[3]}'
+        return f'wire {numbers()[w]} broken, {a[0]}:{a[1]} to {a[2]}:{a[3]}'
     if k == 'contact':
         return f"{w[0][0]} contact {w[0][1]}-{w[0][2]} {'always closed' if w[1] else 'always open'}"
     if k == 'stuck':
@@ -390,14 +398,14 @@ def say(f, circuit, cables):
     if k == 'short':
         a, b = w[0]
         return f'{a[0]}:{a[1]} touches {b[0]}:{b[1]}' + (
-            ' (24 V)' if b[0] == 'X24S' else ' (its earthed screen)' if b[0] == 'X0' else ''
+            ' (24 V)' if b[0] == 'X24S' else ' (its earthed screen)' if b[0] == ZERO else ''
         )
     return 'no fault'
 
 
 DEMANDS = (
     [('stop', f'S{i}') for i in range(1, 7)]
-    + [('smoke', f'F{i}') for i in range(1, 5)]
+    + [('smoke', f'BF{i}') for i in range(1, 5)]
     + [('force', d) for d in DOORS]
     + [('open', k + d) for d in DOORS for k in ('OA', 'OI')]
 )

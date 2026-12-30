@@ -17,7 +17,9 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 
+import first_cabinet
 import first_check
 import first_days
 import first_frame
@@ -27,6 +29,7 @@ import first_wire
 from first_places import CELLS, H, Places, f, say, table, there
 
 HOME = H / 'FirstLine'
+DRAWN = tuple(c + '.pdf' for c in first_cabinet.CABS)
 NOW = '../planning/price_plan.csv'
 STEPS = {  # step of first_order.py -> how its row in planning/price_plan.csv begins
     'all': 'Everything bought',
@@ -196,7 +199,7 @@ def build(P, out=HOME, days=True):
     X['order_plan.csv'] = G
     X['order_dates.csv'] = dates
     X['trial_order.csv'] = first_order.trial_order(R)
-    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'leads', 'cables', 'own_sensors', 'dark', 'empty_modules', 'heat', 'cells', 'phases'):  # fmt: skip
+    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'leads', 'cables', 'own_sensors', 'dark', 'empty_modules', 'heat', 'cells', 'phases', 'wires', 'bus', 'drilling', 'cutouts', 'labels'):  # fmt: skip
         v = T[k]
         if k == 'groups':
             v = [dict(group_of_the_study=a, breaker_now=b, what='stays' if a == b else 'its supply is left out, its drives hang on the other one') for a, b in v.items()]  # fmt: skip
@@ -295,11 +298,11 @@ def readme(P, X, fact, out):
         ('Build the motor cell first. It cannot make its own motors, so its first ones are bought. It needs the power cabinet with the safety controller of the line, because the doors of the guard stop it', here('Plan/before.csv', 'Plan/before.csv') + ', ' + cell_('Motors'), 'machinist, assembler, electrician', pre['Motors proof']['must_be_proven']),  # fmt: skip
         ('Build mill cell, lathe cell and gauge cell in this order, with motors from the motor cell', ', '.join(map(cell_, ('Mill', 'Lathe', 'Gauge'))) + ', ' + up('cabinet of the cells', 'design/Electrical/Cells/README.md'), 'the same', '; '.join(pre[k + ' proof']['must_be_proven'] for k in ('Mill', 'Lathe', 'Gauge'))),  # fmt: skip
         ('Make motors, screws and linear units. Test the boards', here('own_motors.csv', 'Making/own_motors.csv') + ', ' + here('own_units.csv', 'Making/own_units.csv') + ', ' + up('electronics', 'electronics/README.md'), 'assembler, technician', 'P15 for each kind of motor, P21 for the first unit, P23 and P32 for the nuts, the bench tests of each board. A board that fails is bought: `changes.csv` names the part'),  # fmt: skip
-        (f"Make {long_['pieces']} motor cables of 10 m, build and wire the three cabinets ({cab:.0f} hours)", here('cable_hours.csv', 'Plan/cable_hours.csv') + ', ' + here('cabinets.csv', 'Plan/cabinets.csv') + ', ' + here('layout.csv', 'Electrical/layout.csv') + ', ' + here('connections.csv', 'Electrical/connections.csv') + ', ' + here('leads.csv', 'Electrical/leads.csv'), 'assembler, electrician', 'Every wire is checked against the list, earth and insulation are measured and signed'),  # fmt: skip
+        (f"Make {long_['pieces']} motor cables of 10 m, build and wire the three cabinets ({cab:.0f} hours)", here('cable_hours.csv', 'Plan/cable_hours.csv') + ', ' + here('cabinets.csv', 'Plan/cabinets.csv') + ', drawings ' + ', '.join(here(p, 'Electrical/' + p) for p in DRAWN) + ', lists ' + ', '.join(here(p, 'Electrical/' + p) for p in ('wires.csv', 'layout.csv', 'drilling.csv', 'cutouts.csv', 'labels.csv', 'leads.csv')), 'assembler, electrician', 'Every wire is checked against the list, earth and insulation are measured and signed'),  # fmt: skip
         (f"Start the clock on {fact['first']}. Saw, mill and measure the parts of the machines, look at the level of the frame again", here('cut_list.csv', 'Making/cut_list.csv') + ', ' + here('parts.csv', 'Making/parts.csv') + ', ' + here('line.csv', 'Plan/line.csv'), f"crew of {fact['crew']}, machinist, helper", 'Each part passes its line of the inspection list'),  # fmt: skip
         (f"Build {len(X['Making/machines.csv']) - 1} kinds of machines and put them in their places. The cells stand still while somebody is inside the guard, and a panel that comes off for a machine goes back on. The other places stay empty", up('one assembly list for each machine', 'design/FirstLine/Assembly/README.md') + ', ' + here('machines.csv', 'Making/machines.csv') + ', ' + here('places.csv', 'Frame/places.csv'), 'assembler', 'Each machine has passed its test on the bench. Trial P10 hits the loaded frame with all machines in it'),  # fmt: skip
         ('Hoods and pipes for the fumes, then look at every panel of the guard again', up('Fumes', 'design/Papers/Fumes.md') + ', ' + up('guard.csv', 'design/Frame/guard.csv'), 'assembler', 'Line V6 of the validation plan once more'),  # fmt: skip
-        ('Pull the cables, connect the machines and the mains', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed Papers/Electrician/tests.csv of the first line'),  # fmt: skip
+        ('Pull the cables, connect the machines and the mains', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('bus.csv', 'Electrical/bus.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed Papers/Electrician/tests.csv of the first line'),  # fmt: skip
         ('Prove the safety functions, then move each machine slowly and alone', here('Validation plan', 'Papers/Validation_plan.md') + ', ' + here('Hazards to sign', 'Papers/Hazards_to_sign.md') + ', ' + here('test sheets', 'Papers/Tests/README.md'), 'safety consultant, technician', 'Every line of validation.csv is signed. Nobody runs the line before that'),  # fmt: skip
         ('Dry run without parts, then the first product SB8', up('Hand steps', 'design/Papers/Hand_steps_SB8.md'), 'technician', 'The board SB8 passes its test. When the line counts as finished: Papers/Finished.md'),  # fmt: skip
     ]
@@ -336,6 +339,7 @@ def readme(P, X, fact, out):
         f"- **Our own boards have other plugs than the bought ones.** {sum(r['kind'] == 'D4' for r in X['Electrical/layout.csv'])} drives are our D4: [connections.csv]({'Electrical/connections.csv'}) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.",  # fmt: skip
         f"- **The drives are on a ring.** The network goes from the computer over all {len({r['drive'].partition('.')[0] for r in drives})} drives and back to its second port, so one open cable stops nothing. [leads.csv](Electrical/leads.csv) has every lead with its length, its way and the number for both ends, [dark.csv](Electrical/dark.csv) says what one breaker or one drive takes away. `python ring.py` in `design/Control` is the test with a person.",  # fmt: skip
         f"- **{len(X['Electrical/empty_modules.csv'])} modules are not bought,** because no program reads them: [empty_modules.csv](Electrical/empty_modules.csv) names their places on the rails and the wires that nobody lays.",  # fmt: skip
+        f"- **The three cabinets.** Each has one drawing with plate, door, floor, holes and circuit diagram: {', '.join(here(p, 'Electrical/' + p) for p in DRAWN)}. {len(X['Electrical/wires.csv']):,} wires and cores stand in [wires.csv](Electrical/wires.csv) with length, colour, size, ferrule and label. A name with 230 or 400 in it carries mains, and no name means two devices. **Not checked by an electrician.** The main breaker of 32 A, the breaker of 25 A for the cells and both breakers of the heaters are proposals: the electrician decides.",  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
         '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.'),  # fmt: skip
         '- **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.',  # fmt: skip
@@ -343,6 +347,27 @@ def readme(P, X, fact, out):
         '',
     ]
     return '\n'.join(line)
+
+
+def said(folder):
+    """{drawing: text of each sheet}. The bytes of a PDF change with the program that writes it, its text does not."""
+    import pymupdf
+
+    out = {}
+    for p in DRAWN:
+        if (folder / p).exists():
+            with pymupdf.open(folder / p) as d:
+                out[p] = [s.get_text() for s in d]
+    return out
+
+
+def drawings(T, out):
+    """[faults]: the drawings of the cabinets, drawn once more beside those that are there."""
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        first_cabinet.draw(T, d)
+        a, b = said(d), said(out / 'Electrical')
+    return [f'Electrical/{p} is not up to date' for p in DRAWN if a[p] != b.get(p)]
 
 
 # These answered 403, 429 or nothing when they were asked by hand
@@ -404,12 +429,14 @@ def main():
             | {'Assembly/README.md'}
         )  # first_assembly.py writes them and checks what they say
         # first_papers.py writes and checks the folder Papers
-        bad += [f'{k}: nobody writes this file' for k in sorted(there - set(files) - lists) if not k.startswith('Papers/')]  # fmt: skip
+        bad += [f'{k}: nobody writes this file' for k in sorted(there - set(files) - lists - {'Electrical/' + p for p in DRAWN}) if not k.startswith('Papers/')]  # fmt: skip
         bad += [f'{k} is missing. Run src/first_assembly.py' for k in sorted(lists - there) if out == HOME]
+        bad += drawings(T, out)
     else:
         for k, t in files.items():
             (out / k).parent.mkdir(parents=True, exist_ok=True)
             (out / k).write_text(t, encoding='utf-8', newline='\n')
+        first_cabinet.draw(T, out / 'Electrical')
     print(f"first line{' with ' + ', '.join(extra) if extra else ''}: {len(files)} files, {len(X['order.csv'])} lines to order, US${B.total():,.0f}, {len(bad)} faults")  # fmt: skip
     [print('  ', b) for b in bad[:60]]
     return bool(bad)

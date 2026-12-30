@@ -67,7 +67,7 @@ def through(wires, circuits, open_=None):
         if re.match(r'(FB|Q):|R\d+$', d):
             net.join((d, '1'), (d, '2'))
             net.join((d, 'N'), (d, "N'"))
-        if d in ('Q0', 'F0'):
+        if d in ('Q0', 'FB0', 'FC'):
             for a in '1357':
                 net.join((d, a), (d, str(int(a) + 1)))
         if d == 'Z1':
@@ -76,13 +76,13 @@ def through(wires, circuits, open_=None):
         if d in ('K1', 'K2') and d != open_:
             for a, b in (('1/L1', '2/T1'), ('3/L2', '4/T2'), ('5/L3', '6/T3')):
                 net.join((d, a), (d, b))
-        if re.match(r'F\d+$', d) and d != 'F0':
+        if re.match(r'F\d+$', d):
             for t in S:
                 if t.isdigit():
                     net.join((d, '+'), (d, t))
     V = C.defaultdict(set)
     for a in ('L1', 'L2', 'L3'):
-        V[net.top(('X0', a))].add((230.0, 'AC', ''))
+        V[net.top(('X400', a))].add((230.0, 'AC', ''))
     for c in circuits:  # a supply works while its input has 230 V
         g = f"G:{c['circuit']}"
         if g in at and V.get(net.top((g, 'L'))):

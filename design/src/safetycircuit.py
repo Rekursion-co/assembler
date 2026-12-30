@@ -1,6 +1,9 @@
 """The safety circuit: every wire with two named ends, the logic of the controller as a table, its settings as a text for the maker's program, and the drawing.
 Writes Electrical/Safety/wiring.csv, contacts.csv, logic.csv, settings.md and circuit.pdf. evals/safetylogic.py reads the two tables and plays every single fault.
 
+Names and wire numbers are those of the power cabinet, so none of them stands there for something else too: the wires count from 6001, a reset button is SB and a smoke alarm BF
+(R and F are residual current devices and fuse blocks). X0V, X24S, X24L and X24C are rows of terminals joined by a bridge. cabinets.py gives every wire its own clamp there.
+
 Controller: ReeR MOSAIC M1S. Terminals and rules from its manual, 8540780 rev. 45 of 13/06/2025 (page 21 terminals, pages 150 to 153 outputs, page 243 delay):
 https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf
 Door lock: IDEM KLTM-RFID in the gate box UGB2-KLTM-RFID-RR (525002), 24 V to unlock, locks by a spring, escape release inside. Terminals from its manual, doc. 102540: R+ constant supply of the
@@ -9,6 +12,7 @@ Because 0V is shared, the lock can only be switched on the side of S+. That one 
 https://idemsafety.com/wp-content/uploads/2023/03/102540-KLT-RFID-Mar-21.pdf https://cdn.automationdirect.com/static/manuals/idemugb/102574.pdf
 """
 
+import collections
 import csv
 import math
 import pathlib
@@ -18,6 +22,7 @@ OUT = H / 'Electrical/Safety'
 DOORS, STOPS, SMOKES = 3, 6, 4
 WARN_S = 5.0  # horn before the contactors close
 COAST_S = 1.5  # the drives brake under control for this long, then the contactors open
+FIRST = 6001  # number of the first wire. The power cabinet counts from 1, the wires of our own drives from 5000
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 
 
@@ -35,10 +40,10 @@ def contacts():
         C += [(f'S{i}', '11', '12', 1, f'S{i}'), (f'S{i}', '21', '22', 1, f'S{i}')]
     for i in range(1, DOORS + 1):  # at rest: door closed and locked
         C += [(f'B{i}', '11', '12', 1, f'B{i}'), (f'B{i}', '21', '22', 1, f'B{i}')]
-        C.append((f'R{i}', '13', '14', 0, f'R{i}'))
+        C.append((f'SB{i}', '13', '14', 0, f'SB{i}'))
         for k in ('OA', 'OI'):  # button outside and inside
             C += [(f'{k}{i}', '11', '12', 1, f'{k}{i}'), (f'{k}{i}', '13', '14', 0, f'{k}{i}')]
-    C += [(f'F{i}', '11', '12', 1, f'F{i}') for i in range(1, SMOKES + 1)]
+    C += [(f'BF{i}', '11', '12', 1, f'BF{i}') for i in range(1, SMOKES + 1)]
     C += [
         ('K1', '13', '14', 0, 'K1'),
         ('K1', '21', '22', 1, 'K1'),
@@ -64,7 +69,13 @@ def wires():
     def w(a, b, use, cable=IN):
         W.append((*a, *b, cable, use))
 
-    P, Z = ('X24S', '+'), ('X0', '0')  # feed "Safety circuit"
+    far = {}  # a clamp takes two wires at most, so what feeds several places goes on from the last of them
+
+    def on(a, use, b):
+        w(far.get((a, use), a), b, use)
+        far[a, use] = b
+
+    P, Z = ('X24S', '+'), ('X0V', '0')  # feed "Safety circuit"
     L = ('X24L', '+')  # feed "Door locks and lamps"
     w(P, ('A1', '1'), 'supply of the controller')
     w(('A1', '4'), Z, 'supply of the controller')
@@ -101,7 +112,7 @@ def wires():
         w((k, 'A2'), Z, f'coil {k}')
     chain(
         P,
-        [(f'F{i}', '11', '12', f'WF{i}') for i in range(1, SMOKES + 1)]
+        [(f'BF{i}', '11', '12', f'WF{i}') for i in range(1, SMOKES + 1)]
         + [(f'{k}{i}', '11', '12', f'W{k}{i}') for i in range(1, DOORS + 1) for k in ('OA', 'OI')],
         ('K6', 'A1'),
         'smoke alarms and open buttons',
@@ -109,12 +120,18 @@ def wires():
     w(('K6', 'A2'), Z, 'coil K6')
     w(P, ('K3', '11'), 'reset, only while the door lock relay has dropped')
     for i, t in zip(range(1, DOORS + 1), ('8', '11', '12')):
-        chain(('K3', '12'), [(f'R{i}', '13', '14', f'WR{i}')], ('A1', t), f'reset at door {i}')
+        a, b, use = x(), x(), f'reset at door {i}'
+        w(far.get('reset', ('K3', '12')), a, use)
+        far['reset'] = a
+        w(a, (f'SB{i}', '13'), use, f'WR{i}')
+        w((f'SB{i}', '14'), b, use, f'WR{i}')
+        w(b, ('A1', t), use)
     for i in range(
         1, DOORS + 1
     ):  # button first, then the lock relay: a hurt cable of a button is only a pressed button
         a, b, c, d, e = x(), x(), x(), x(), x()
-        w(('K1', '22'), a, f'unlock door {i}')
+        w(far.get('unlock', ('K1', '22')), a, f'unlock door {i}')
+        far['unlock'] = a
         for k in ('OA', 'OI'):
             w(a, (k + str(i), '13'), f'unlock door {i}', f'W{k}{i}')
             w((k + str(i), '14'), b, f'unlock door {i}', f'W{k}{i}')
@@ -129,7 +146,7 @@ def wires():
     w(('K1', '14'), ('K2', '13'), 'power is on')
     w(('K2', '14'), ('K5', '11'), 'line may run')
     w(('K5', '14'), ('A2', 'DI1'), 'line may run: input 1 of the module that the line computer reads')
-    w(('K1', '22'), ('K5', '21'), 'horn, 5 s before power comes')
+    w(('K2', '21'), ('K5', '21'), 'horn, 5 s before power comes')
     w(L, ('K5', '31'), 'red lamp, stopped')
     w(L, ('K6', '31'), 'smoke or open request, for the screen')
     w(('K6', '34'), ('A2', 'DI2'), 'smoke or open request, for the screen')
@@ -138,12 +155,12 @@ def wires():
     w(('A2', 'COM'), Z, 'common of the inputs')
     for i in range(1, DOORS + 1):
         for start, t, use in (
-            (('K2', '14'), 'green', 'green lamp, power is on'),
+            (('K5', '11'), 'green', 'green lamp, power is on'),
             (('K5', '24'), 'horn', 'horn, 5 s before power comes'),
             (('K5', '32'), 'red', 'red lamp, stopped'),
         ):
             a = x()
-            w(start, a, use)
+            on(start, use, a)
             w(a, (f'H{i}', t), use, f'WH{i}')
         a = x()
         w((f'H{i}', '0'), a, 'lamps and horn', f'WH{i}')
@@ -151,8 +168,8 @@ def wires():
     for i in range(1, SMOKES + 1):
         a, b = x(), x()
         w(L, a, f'supply of smoke alarm {i}')
-        w(a, (f'F{i}', '+'), f'supply of smoke alarm {i}', f'WF{i}')
-        w((f'F{i}', '-'), b, f'supply of smoke alarm {i}', f'WF{i}')
+        w(a, (f'BF{i}', '+'), f'supply of smoke alarm {i}', f'WF{i}')
+        w((f'BF{i}', '-'), b, f'supply of smoke alarm {i}', f'WF{i}')
         w(b, Z, f'supply of smoke alarm {i}')
     return W
 
@@ -233,17 +250,17 @@ DEVICES = {
     'K6': 'relay for smoke and open request, 4 changeover, pulled in while all is well',
     'S': 'emergency stop button, 2 NC',
     'B': 'door switch with lock, receiver for its coded tag and escape release inside',
-    'R': 'reset button outside door, 1 NO, blue',
+    'SB': 'reset button outside door, 1 NO, blue',
     'OA': 'open button outside door, 1 NC and 1 NO',
     'OI': 'open button inside door, 1 NC and 1 NO',
-    'F': 'smoke alarm System Sensor 2012J, closed side of its changeover contact',
+    'BF': 'smoke alarm System Sensor 2012J, closed side of its changeover contact',
     'H': 'lamp tower at door: green, red, horn',
 }
 
 
 def colour(use, a, b):
     """IEC 60204-1, 13.2.4: blue for control circuits with direct current. White-blue for its zero."""
-    return 'white-blue' if 'X0' in (a, b) else 'blue'
+    return 'white-blue' if 'X0V' in (a, b) else 'blue'
 
 
 def draw(W, B):
@@ -295,7 +312,7 @@ def draw(W, B):
                     if line and (
                         line[-1][2:4] == w[:2]
                         or line[-1][2] == w[0]
-                        and line[-1][2] not in ('XS', 'X24L', 'X24S', 'X0')
+                        and line[-1][2] not in ('XS', 'X24L', 'X24S', 'X0V')
                     ):
                         line.append(w)
                     else:
@@ -370,7 +387,7 @@ def name(d):
         or DEVICES.get(k)
         or {
             'XS': 'strip of the safety circuit',
-            'X0': 'zero of 24 V',
+            'X0V': 'zero of 24 V',
             'X24S': 'feed "Safety circuit"',
             'X24L': 'feed "Door locks and lamps"',
             'X24C': 'feed "Computers and network"',
@@ -451,7 +468,10 @@ def settings(B, wait):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    W = [(*w, i) for i, w in enumerate(wires(), 1)]
+    W = [(*w, i) for i, w in enumerate(wires(), FIRST)]
+    # A terminal has two clamps. Where three or four wires meet, two of them share a twin ferrule, and that takes 0.5 mm2
+    meet = collections.Counter(e for w in W for e in ((w[0], w[1]), (w[2], w[3])) if e[0] == 'XS')
+    thin = lambda *E: any(meet[e] > 2 for e in E)
     wait = wait_s()
     B = logic(wait)
     with open(OUT / 'wiring.csv', 'w', newline='', encoding='utf-8') as f:
@@ -468,7 +488,7 @@ def main():
                     j,
                     cable,
                     colour(use, a, b) if inside else 'number on the core',
-                    1 if inside else FIELD.get(cable[:2], THIN)[0].split()[-2],
+                    ('0.5' if thin((a, i), (b, j)) else 1) if inside else FIELD.get(cable[:2], THIN)[0].split()[-2],
                     use,
                 ]
             )

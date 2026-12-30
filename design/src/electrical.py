@@ -950,6 +950,7 @@ def main():
                 'two for drives, one for power and safety',
             ),
             ('Cabinet fan with filter', 6, 'any', 'filter fan 120 mm, 24 V', 'two each', 'all cabinets'),
+            ('Exhaust filter with grille', 6, 'any', 'exhaust filter 120 mm', 'two each, above the fans in the same door', 'all cabinets'),  # fmt: skip
             (
                 'Brake relay board, 16 relays',
                 math.ceil(brk / 16),
@@ -1005,7 +1006,7 @@ def main():
                 1,
                 'Mean Well',
                 'DDR-60G-12',
-                'the line controller and the computer of the cameras take 12 V',
+                'the line controller, the computer of the cameras and the network switch take 12 V',
                 'power cabinet',
             ),
             (
@@ -1018,7 +1019,7 @@ def main():
             ),
         )
     ]
-    circuits, feeds, heaters = supply.plan(Z, cab, area)
+    circuits, feeds, heaters = supply.plan(Z, cab, area, math.ceil(ncam / 6))
     save('circuits.csv', circuits)
     save('feeds.csv', feeds)
     save('heaters.csv', heaters)

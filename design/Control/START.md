@@ -531,13 +531,21 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 
 ## Backup
 
-The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv`, `release.csv` with the signatures, `registers*.json`, `ring.json` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day, onto a disk that is not in this computer.
+Some files belong to this line alone, and nobody can make them again: the settings `site.json` and `cameras.csv`, the signatures in `release.csv`, the bench tests `bench_*.json`, the measurement `pace.json`, `ring.json`, `registers.json`, and the folders `learned/` and `records/`.
 
-**Putting it back**, for example on the spare computer. Try it once before you need it:
+- **Copy them after every bench test, after every signature and once a day:** `python run.py --backup FOLDER`. Each copy gets a folder with its date and time. FOLDER is on a stick or on another computer, not on this one.
+- **Bring them back,** for example on a new computer or after a wrong change:
 
-1. Do steps 1 to 9 of section 2. Take the same version of the files as before: `git -C /opt/assembler log -1` belongs on the box of the backup disk.
-2. Stop the program: `sudo systemctl stop factory`. Copy the newest folder of the backup over the program: `cp -a FOLDER/2027-05-31_180000/. /opt/assembler/design/Control/`
-3. Look at the names in `site.json`: another computer calls its network ports differently.
-4. `python run.py --check` must name nothing that was there before. `python release.py` must show the signatures. If it says that the list has changed, the files have another version than the signatures.
-5. Measure the computer with `run.py --pace`. This is the one thing that the backup does not hold, because it belongs to the computer.
-6. `python ring.py`, then start each machine alone and look at its first move before a real job.
+```sh
+git -C /opt/assembler log -1     # the same version as on the day of the copy: write it on the box of the disk
+sudo systemctl stop factory
+cd /opt/assembler/design/Control
+python3 -B run.py --restore FOLDER/2027-05-14_180000
+python3 -B run.py --check
+python3 -B release.py            # has to show the signatures. Says it that a list has changed, the version is another one
+```
+
+- What stands there now is copied first, into `FOLDER/before_restore`. Files that are younger than the copy stay, and the program names them.
+- On another computer look at the names in `site.json` first: it may call its network ports differently. Then `python ring.py`, and start each machine alone before a real job.
+- On another computer measure once more for an hour with `--pace`: the old measurement counts only for the computer that made it.
+- Try it once before the line works: copy, bring back into a second checkout, compare. `python test_backup.py` does the same with files that it makes up.
