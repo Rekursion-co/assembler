@@ -292,7 +292,6 @@ def tubes():
 
 
 TUBES = []
-ON_FRAME = 'Motors', 'Mill', 'Lathe', 'Gauge', 'Lift'  # cells with a part that stands right beside a tube
 
 
 def frame(c):
@@ -625,26 +624,27 @@ def test(name):
         r = next(r for r in T['held'] if r['part'] in at and r['by'] in at)
         r['by'] = max(at, key=lambda n: abs(at[n] - at[r['part']]))
 
-    def inside(T):  # a wall goes 10 mm to one side, into the tube that it stands beside
-        near = [t for t in tubes() if t.cut]
+    def inside(T):  # the part that comes nearest to the wall of a tube goes on until it stands 10 mm behind that face
+        best = None
         for r in T['shapes']:
             if r['what'] != 'add' or r['shape'] != 'box':
                 continue
             a, b = (np.array([float(r[f'{k}{e}']) for k in 'xyz']) for e in '01')
-            for t in near:
+            for t in tubes():
                 for k in range(3):
                     o = [v for v in range(3) if v != k]
-                    if (a[o] < t.hi[o] - 5).all() and (b[o] > t.lo[o] + 5).all():
+                    if t.cut and (a[o] < t.hi[o] - 5).all() and (b[o] > t.lo[o] + 5).all():
                         for gap, way in ((t.lo[k] - b[k], 1), (a[k] - t.hi[k], -1)):
-                            if -0.1 <= gap < 6:
-                                for e in '01':
-                                    r['xyz'[k] + e] = str(float(r['xyz'[k] + e]) + way * 10)
-                                return
+                            if gap > -0.1 and (best is None or gap < best[0]):
+                                best = gap, way, k, r
+        gap, way, k, r = best
+        for e in '01':
+            r['xyz'[k] + e] = str(float(r['xyz'[k] + e]) + way * (gap + 10))
 
     looks = standing, screws, loose, frame
     before = [set(f(Cell(name))) for f in looks]
     good = 0
-    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2, far=2) | (dict(inside=3) if name in ON_FRAME else {})
+    faults = dict(nudge=0, short=1, long=1, aside=1, cross=1, free=2, far=2) | (dict(inside=3) if name != 'LongMill' else {})
     for (what, k), change in zip(faults.items(), (nudge, short, long, aside, cross, free, far, inside), strict=False):
         ok = bool(set(looks[k](Cell(name, change))) - before[k])
         good += ok
