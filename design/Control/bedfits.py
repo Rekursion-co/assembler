@@ -74,6 +74,11 @@ class Bed:
         """'' or what is wrong with this blank beside these others."""
         if why := s.high(b):
             return why
+        boxes, clamps, may = s.way(b, others)
+        return s.bar(b, boxes, clamps, may) if s.ends else probing.enough(s.touches(b, others), 'v')
+
+    def way(s, b, others):
+        """What stands round this blank, and whether the probe comes to a touch between all that."""
         v, boxes = s.v, [s.body(o) for o in others]
         clamps = [(f"the clamps of {o['program']}", *c) for o in (b, *others) for c in o['clamps']]
 
@@ -82,8 +87,11 @@ class Bed:
             L = nb.levels([p[0], p[2]])
             return s.comes(p, s.room) and not nb.meets(L, 0.0, s.probe, boxes, v['free_side'], v['free_up']) and not nb.meets(L, 0.0, s.probe, clamps, v['bar_side'], v['bar_up'])  # fmt: skip
 
-        if s.ends:
-            return s.bar(b, boxes, clamps, may)
+        return boxes, clamps, may
+
+    def touches(s, b, others):
+        """The touches of a blank on the bed that the probe makes between these others, as probing.spots() gives them. design/src/cellpallets.py plays them."""
+        v, may = s.v, s.way(b, others)[2]
         f, up = b['program'], b.get('under', 0.0) + s.up
         row = dict(zip(FACES, s.touch[(f, 2) if b.get('half') == 2 else f].split(';')))
         X, Y, Z = s.size[f]
@@ -91,7 +99,7 @@ class Bed:
         to = lambda x, y: tuple(p + q for p, q in zip(at(x, y), (b['x'], b['y'])))  # noqa: E731
         lift = lambda n, t: may(n, (*t[:4], t[4] + up))  # noqa: E731
         got = probing.spots(row, (X, Y, Z), to, v['probe']['ball'], v['probe']['bar'], 'v', lift)
-        return probing.enough({n: t for n, t in got.items() if n != 'top' or lift(n, t)}, 'v')
+        return {n: t for n, t in got.items() if n != 'top' or lift(n, t)}
 
     def bar(s, b, boxes, clamps, may):
         v = s.v
