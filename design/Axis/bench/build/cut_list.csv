@@ -11,5 +11,13 @@ AX009,12,Motor lever weight 2,1,C45 bright,plate,16,28,40,"sawn to size, 0/+0.5"
 AX010,13,Motor lever sleeve,1,EN AW-6082-T6,round,10,,10,"sawn, 2 mm longer to turn",0.0006291,0.002121,bench lathe of the workshop,bench lathe of the workshop,round bar 10 mm
 AX011,14,Motor lever rest,1,POM-C,plate,5,50,70,"sawn to size, 0/+0.5",0.02467,0.02467,used mill of the workshop,used mill of the workshop,sheet 5 mm
 AX012,15,Card pen,1,C45 bright,round,8,,25.5,"sawn, 2 mm longer to turn",0.005976,0.01006,bench lathe of the workshop,lathe cell,"hexagon bar 1/4 inch, 6.35 across flats"
-AX013,17,Lock nut socket,2,C45+QT,round,20,,30,"sawn, 2 mm longer to turn",0.05395,0.148,bench lathe of the workshop,lathe cell,round bar 20
-AX014,19,Collar gauge,1,POM-C,round,20,,13,"sawn, 2 mm longer to turn",0.004241,0.005759,bench lathe of the workshop,bench lathe of the workshop,round bar 20 mm
+AX013,17,Lock nut socket,2,C45+QT,round,20,,40.8,"sawn, 2 mm longer to turn",0.03045,0.2012,bench lathe of the workshop,lathe cell,round bar 20
+AX014,19,Lock nut socket M6,2,C45+QT,round,16,,39,"sawn, 2 mm longer to turn",0.02128,0.1231,bench lathe of the workshop,lathe cell,round bar 16
+AX015,20,Long key,2,C45+QT,round,8,,21.7,"sawn, 2 mm longer to turn",0.006179,0.01712,bench lathe of the workshop,lathe cell,round bar 8
+AX016,22,Short key,2,C45+QT,round,8,,20,"sawn, 2 mm longer to turn",0.003593,0.01578,bench lathe of the workshop,lathe cell,round bar 8
+AX017,24,Screw guide 10,2,PETG,filament,,,,15 % for supports and waste (assumption),0.03322,0.07642,printer of the workshop,H-Polymer,printed
+AX018,25,Screw guide 8,2,PETG,filament,,,,15 % for supports and waste (assumption),0.02326,0.0535,printer of the workshop,H-Polymer,printed
+AX019,26,Screw rest 40,2,PETG,filament,,,,15 % for supports and waste (assumption),0.01183,0.0272,printer of the workshop,H-Polymer,printed
+AX020,27,Screw rest 31,2,PETG,filament,,,,15 % for supports and waste (assumption),0.007702,0.01772,printer of the workshop,H-Polymer,printed
+AX021,28,Screw rest 28,2,PETG,filament,,,,15 % for supports and waste (assumption),0.006358,0.01462,printer of the workshop,H-Polymer,printed
+AX022,29,Collar gauge,1,POM-C,round,20,,13,"sawn, 2 mm longer to turn",0.004241,0.005759,bench lathe of the workshop,bench lathe of the workshop,round bar 20 mm

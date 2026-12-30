@@ -52,31 +52,31 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 17,Card pen,cut,rod,60,60,1,60,60,20,1.65,0
 18,Card pen tip,add,rod,60,60,0,60,60,1.5,0.75,0
 18,Card pen tip,add,rod,60,60,1.5,60,60,16.5,1.65,0
-19,Lock nut socket,add,rod,-40,60,0,-40,60,6,10,0
-19,Lock nut socket,add,rod,-40,60,6,-40,60,38.8,6.5,0
+19,Lock nut socket,add,rod,-40,60,0,-40,60,7,10,0
+19,Lock nut socket,add,rod,-40,60,7,-40,60,38.8,6.5,0
 19,Lock nut socket,cut,rod,-40,60,-1,-40,60,6,7.563,0
 19,Lock nut socket,cut,rod,-40,60,5,-40,60,29.5,4.25,0
 19,Lock nut socket,cut,rod,-40,60,28.8,-40,60,39.8,2.1,0
-20,Lock nut socket key,add,rod,-40,60,29.6,-40,60,35.6,2.1,0
-20,Lock nut socket key,cut,rod,-40,60,32.6,-40,60,35.8,1.25,0
-21,Lock nut socket M6,add,rod,-75,60,0,-75,60,4.2,8,0
-21,Lock nut socket M6,add,rod,-75,60,4.2,-75,60,37,5.5,0
+20,Lock nut socket set screw,add,rod,-40,60,29.6,-40,60,35.6,2.1,0
+20,Lock nut socket set screw,cut,rod,-40,60,32.6,-40,60,35.8,1.25,0
+21,Lock nut socket M6,add,rod,-75,60,0,-75,60,5.2,8,0
+21,Lock nut socket M6,add,rod,-75,60,5.2,-75,60,37,5.5,0
 21,Lock nut socket M6,cut,rod,-75,60,-1,-75,60,4.2,5.831,0
 21,Lock nut socket M6,cut,rod,-75,60,3.2,-75,60,27.7,3.25,0
 21,Lock nut socket M6,cut,rod,-75,60,27,-75,60,38,2.1,0
-22,Lock nut socket M6 key,add,rod,-75,60,27.8,-75,60,33.8,2.1,0
-22,Lock nut socket M6 key,cut,rod,-75,60,30.8,-75,60,34,1.25,0
+22,Lock nut socket M6 set screw,add,rod,-75,60,27.8,-75,60,33.8,2.1,0
+22,Lock nut socket M6 set screw,cut,rod,-75,60,30.8,-75,60,34,1.25,0
 23,Long key,add,rod,-110,60,38.9,-110,60,58.6,4,0
 23,Long key,cut,rod,-110,60,46.1,-110,60,59.6,2.1,0
 23,Long key,cut,rod,-110,60,37.9,-110,60,46.2,1.15,0
-24,Long key screw,add,rod,-110,60,45.6,-110,60,51.6,2.1,0
-24,Long key screw,cut,rod,-110,60,48.6,-110,60,51.8,1.25,0
+24,Long key set screw,add,rod,-110,60,45.6,-110,60,51.6,2.1,0
+24,Long key set screw,cut,rod,-110,60,48.6,-110,60,51.8,1.25,0
 25,Long key tip,add,rod,-110,60,0,-110,60,45.6,1.15,0
 26,Short key,add,rod,-130,60,6,-130,60,24,3.4,0
 26,Short key,cut,rod,-130,60,11.5,-130,60,25,2.1,0
 26,Short key,cut,rod,-130,60,5,-130,60,11.6,1.15,0
-27,Short key screw,add,rod,-130,60,11,-130,60,17,2.1,0
-27,Short key screw,cut,rod,-130,60,14,-130,60,17.2,1.25,0
+27,Short key set screw,add,rod,-130,60,11,-130,60,17,2.1,0
+27,Short key set screw,cut,rod,-130,60,14,-130,60,17.2,1.25,0
 28,Short key tip,add,rod,-130,60,0,-130,60,11,1.15,0
 29,Screw guide 10,add,rod,-40,140,0,-40,140,30.5,16.45,0
 29,Screw guide 10,add,box,-45,135,30.5,-35,145,46.5,0,0
