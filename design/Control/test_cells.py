@@ -1,6 +1,6 @@
 """The program of the four cells, the axis cell and its lift against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
 
-python test_cells.py               the default, about two minutes with three processes
+python test_cells.py               the default, with three processes. The two mills alone took nine minutes on a busy computer
 python test_cells.py --long        every played list, every fault, 60 stops for each cell
 python test_cells.py Gauge         one cell, with one line for each fault
 
