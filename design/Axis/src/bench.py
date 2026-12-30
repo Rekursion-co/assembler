@@ -1,4 +1,4 @@
-"""Draws what a person needs beside the axis cell: the levers with weights that tell its torque rings and motors what a newton metre is, the pen for the camera card, the socket for the lock nut and the gauge for the collars of the bits.
+"""Draws what a person needs beside the axis cell: the levers with weights that tell its torque rings and motors what a newton metre is, the pen for the camera card, the sockets for the lock nuts, the keys, guides and rests for the drives, and the gauge for the collars of the bits.
 
 python design/Axis/src/bench.py [--check | --test]. Writes the tables in bench/data. Sizes: inputs/bench.csv. What of it is made, and how often: bench/inputs/make.csv.
 Drawn as it is used: the lever on the upright driver, with the first place of the table and its tray. x, y and z are those of the tray: x from its middle, y from the lift, z from its top.
@@ -186,13 +186,14 @@ def build():
     )
     c.hold(k, b, 'thread M4, thread lock of low strength')
     c.hold(b, 'floor', 'the magnet of the driver holds it in the hexagon, in place of a bit')
-    # socket for the lock nut
-    x, y, z = -40.0, 60.0, 0.0
-    k = c.add('Lock nut socket', g, rod('z', x, y, 10, 0, 28), 'turn', ST, cut=[rod('z', x, y, 7.55, -1, 6), rod('z', x, y, 4.25, 5, 18.7), rod('z', x, y, 2.1, 18, 29)],
-              note='its wide end is a hexagon of 13.1 across flats, 6 deep, with a hole of 2 mm in each corner, drawn round. Behind it 12 mm of the shaft have to go in')  # fmt: skip
-    s = c.buy('Lock nut socket key', g, rod('z', x, y, 2.1, 18.8, 24.8), 'set screw M5x6', cut=[rod('z', x, y, 1.25, 21.8, 25)], note='its hexagon of 2.5 takes the bit')  # fmt: skip
-    c.hold(s, k, 'thread M5, turned in until it stands 3.2 below the end of the socket, with retaining compound')
-    c.hold(k, 'floor', 'waits in its nest, the bit of the lying driver takes it along')
+    # what the drivers take up like a bit, and what a person lays beside a drive. The sizes are those of program.py
+    for size, x in ((10, -40.0), (8, -75.0)):
+        socket(c, g, x, 60.0, size)
+    keys(c, g)
+    for size, x in ((10, -40.0), (8, -90.0)):
+        guide(c, g, x, 140.0, size)
+    for b, size, x in ((20.0, 10, 20.0), (15.5, 8, 75.0), (14.0, 8, 125.0)):
+        rest(c, g, x, 100.0, b, size)
     # gauge for the collars
     x, y = -40.0, 100.0
     k = c.add(
@@ -205,6 +206,58 @@ def build():
     )
     c.hold(k, 'floor', 'stands on a flat plate')
     return c
+
+
+def grub(c, g, name, holder, x, y, z):
+    """A set screw M5x6 whose hexagon takes the bit, and the magnet of the bit holds its steel. z: its end with the hexagon, up."""
+    s = c.buy(name, g, rod('z', x, y, 2.1, z - 6, z), 'set screw M5x6', cut=[rod('z', x, y, 1.25, z - 3, z + 0.2)], note='its hexagon of 2.5 takes the bit')  # fmt: skip
+    c.hold(s, holder, 'thread M5, turned in until it stands 3.2 below the end, with retaining compound')
+
+
+def socket(c, g, x, y, size):
+    """The socket for one size of lock nut, on its wide end."""
+    q, d = pr.ENDS[size], pr.DEEP
+    nut, across, deep, (wide, slim) = (
+        {10: 'M8x1', 8: 'M6x0.75'}[size],
+        {10: 13.1, 8: 10.1}[size],
+        q['nh'] - 0.8,
+        q['body'],
+    )
+    name, top = 'Lock nut socket' + ('' if size == 10 else ' M6'), deep + d + 9.3
+    k = c.add(name, g, [rod('z', x, y, wide, 0, deep), rod('z', x, y, slim, deep, top)], 'turn', ST, cut=[rod('z', x, y, across / 2 / math.cos(math.pi / 6), -1, deep), rod('z', x, y, q['through'], deep - 1, deep + d), rod('z', x, y, 2.1, deep + d - 0.7, top + 1)],
+              note=f'for nuts {nut}. Its wide end is a hexagon of {across:g} across flats, {deep:g} deep, with a hole of 2 mm in each corner, drawn round. The nut stands 0.8 out of it. Behind it up to 22 mm of the screw have to go in')  # fmt: skip
+    grub(c, g, name + ' key', k, x, y, top - 3.2)
+    c.hold(k, 'floor', 'waits in its nest, the bit of the lying driver takes it along')
+
+
+def keys(c, g):
+    """The long key goes through the guide to the four screws in the housing of a coupling, the short one through its window."""
+    for name, x, wide, (body, out), why in (('Long key', -110.0, 4.0, pr.KEY, 'for the lying driver'), ('Short key', -130.0, 3.4, pr.SHORT, 'for the upright driver')):  # fmt: skip
+        y, top = 60.0, out + body + (9.7 if out > 20 else 8.0)
+        k = c.add(name, g, rod('z', x, y, wide, out, top), 'turn', ST, cut=[rod('z', x, y, 2.1, top - 12.5, top + 1), rod('z', x, y, 1.15, out - 1, top - 12.4)], note=f'{why}. In the lower hole sits a piece of a hexagon key of 2 mm')  # fmt: skip
+        grub(c, g, name + ' screw', k, x, y, top - 7.0)
+        s = c.buy(name + ' tip', g, rod('z', x, y, 1.15, 0, top - 13), 'hexagon key 2', note='cut from a long key of 2 mm across flats, both ends ground square. Drawn round')  # fmt: skip
+        c.hold(s, k, f'{top - 13 - out:.1f} mm deep in its hole, with retaining compound')
+        c.hold(k, 'floor', 'waits in its nest, the bit takes it along')
+
+
+def guide(c, g, x, y, size):
+    """The printed guide in the housing of a coupling holds the four screws in place and leads the long key to their heads."""
+    q, (near, far, stud) = pr.ENDS[size], pr.GUIDE
+    r, high = q['bore'] - 0.3, far - near
+    turn = [math.radians(45 + 90 * n + q['turned']) for n in range(4)]
+    cut = [rod('z', x + q['circle'] * math.cos(a), y + q['circle'] * math.sin(a), 1.6, -1, high + 1) for a in turn] + [rod('z', x, y, q['tip'] + 0.6, -1, 18 - near)]  # fmt: skip
+    k = c.add(f'Screw guide {size}', g, [rod('z', x, y, r, 0, high), box(x - 5, x + 5, y - 5, y + 5, high, high + stud - far)], 'print', 'PETG', cut=cut,
+              note=f'for the housing with a bore of {2 * q["bore"]:g}. The four holes open into funnels of 6 mm at the stud, 2 mm deep, so that a key which hangs a little finds them')  # fmt: skip
+    c.hold(k, 'floor', 'waits in the housing, the jaws pull it out')
+
+
+def rest(c, g, x, y, b, size):
+    """The loose rest under the end of a screw."""
+    v = [[float(q) for q in t.split()[1:7]] for t in pr.slide(0.0, 0.0, b, size / 2)]
+    low = min(q[2] for q in v)
+    k = c.add(f'Screw rest {2 * b:g}', g, [box(x + q[0], x + q[3], y + q[1], y + q[4], q[2] - low, q[5] - low) for q in v], 'print', 'PETG', note=f'slides on the bar under a drive with a block of {2 * b:g} mm')  # fmt: skip
+    c.hold(k, 'floor', 'stands on its two feet')
 
 
 SHAFT = cell.SHAFT - PALLET

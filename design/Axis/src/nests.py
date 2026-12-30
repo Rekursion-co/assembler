@@ -1,11 +1,12 @@
 """Draws the nests of the axis cell for a printer. Which trays there are, and what lies where on them, comes from lists.py alone.
 
-python design/Axis/src/nests.py                    draws every tray of data/trays.csv: data/nests.csv and build/nests.pdf. Plays the changed ones, a minute or two each
+python design/Axis/src/nests.py                    draws every tray of data/trays.csv: data/nests.csv and build/nests.pdf. Plays the changed ones, one to ten minutes each
 python design/Axis/src/nests.py --again            plays all, more than an hour
 python design/Axis/src/nests.py --check            says which drawing is old, missing, or has no tray any more. Half a minute
 python design/Axis/src/nests.py --test             planted faults
-python design/Axis/src/nests.py --stl "rail 472 mm" FOLDER    the nests of one tray for the printer
+python design/Axis/src/nests.py --stl "rails MGN9, three lanes" FOLDER    the nests of one set for the printer
 
+Trays that differ only in lengths stand on the same nests: the column set of data/trays.csv has one name for them. The longest one is drawn, and every other one is played on its nests.
 lists.py knows a nest as the blocks that carry the parts. A printer and a person need more: walls beside the parts, something under what would hang
 in the air, and a foot with dowels and screws in the holes of the tray. This program adds that, and plays the moves of the tray against it.
 What a tool or a part would hit is left out again. added() gives the additions of a tray to other programs.
@@ -34,6 +35,7 @@ WORKERS = int(os.environ.get('NEST_WORKERS', '3'))
 TABLE, SHEETS = HERE / 'data/nests.csv', HERE / 'build/nests.pdf'
 PRINT = 245.0  # longest print, mm
 LIP, PLAY = 2.0, 0.15  # wall beside a part, and its play
+SAME = 0.3  # nests of two trays that differ by less are the same ones: the motors of some drives stand a tenth of a millimetre further aside
 FOOT, THIN = 5.0, 3.0  # foot plate, and the thinner one where a part hangs low
 TALL = 8.0  # height of a wall over the seat of its part
 JAWS = 25.5  # and the most over the tray: the jaws come down to 28 mm
@@ -46,6 +48,7 @@ FILL, PETG = 0.45, 1.27e-3  # share of plastic in a print with three walls and a
 STEEL = {'straight edge': 7.85e-3, 'spring clips': 7.85e-3}  # these are not printed, g/mm3
 THINNER = 'half of the foot of'  # a tool comes down beside this part, its foot is 3 mm thick and not 5
 LOOSE = ('tray', 'tray beside', 'other axis in the tray')
+SLIDES = 'rest of the screw'  # a person sets it to the end of the screw, so no wall may hold it
 SIDES = {'left': (0, -1), 'right': (0, 1), 'lift': (1, -1), 'back': (1, 1)}
 COLUMNS = ['tray', 'nest', 'material', 'holds', 'open', 'x', 'y', 'thick', 'grams', 'pins', 'screws', 'blocks', 'added', 'feet', 'left_out', 'sign']  # fmt: skip
 
@@ -94,6 +97,7 @@ class Lies:
         s.parts = {n: B for n, B in P.items() if not held(n) and n not in LOOSE}
         s.other = P.get('other axis in the tray', [])
         s.all = [b for B in s.parts.values() for b in B]
+        s.way = [shape('box ' + ' '.join(f'{v:g}' for v in (*lo, *hi))) for _, lo, hi in lists.swept(p)]
         s.tools = heads(p)
 
     def on(s, b):
@@ -182,7 +186,7 @@ def walls(s, blocks):
         top = min(b[5] + TALL, JAWS) if b[5] + 2 < JAWS else b[5] + TALL
         for n, B in s.on(b):
             u = whole(B)
-            for side, (k, d) in SIDES.items():
+            for side, (k, d) in SIDES.items() if n != SLIDES else ():
                 face = u[k] if d < 0 else u[k + 3]
                 end = b[k] if d < 0 else b[k + 3]
                 if d * (face - end) > (REACH if k else 12.0) or d * (end - face) > 60:
@@ -198,7 +202,7 @@ def walls(s, blocks):
                     g = np.array([*w[:2], 0.0, *w[3:5], b[5]])
                     g[k if d > 0 else k + 3] = end
                     more.append(g)
-                if not any(min(shared(m, q)) > 0.01 for m in more for q in s.all + s.other) and not any(min(shared(w, q)) > 0.01 and q[5] > b[5] + 0.1 for _, q in s.nests):  # fmt: skip
+                if not any(min(shared(m, q)) > 0.01 for m in more for q in s.all + s.other + s.way) and not any(min(shared(w, q)) > 0.01 and q[5] > b[5] + 0.1 for _, q in s.nests):  # fmt: skip
                     out.append((n, side, more))
     return out
 
@@ -234,13 +238,13 @@ def grid(areas):
     return pins, bolts
 
 
-def screwed(areas, boxes, thick):
-    """The dowels and the screws of a foot. Over a screw nothing may stand: a driver of 9 mm goes there."""
+def screwed(areas, boxes, thick, every=False):
+    """The dowels and the screws of a foot, the outer ones or every screw. Over a screw nothing may stand: a driver of 9 mm goes there."""
     pins, bolts = grid(areas)
     clear = lambda x, y: not any(b[5] > thick + 0.01 and b[0] - 4.5 < x < b[3] + 4.5 and b[1] - 4.5 < y < b[4] + 4.5 for b in boxes)  # noqa: E731, E501  # fmt: skip
     bolts = [q for q in bolts if clear(*q)]
     ends = lambda Q: Q if len(Q) < 3 else [Q[0], Q[-1]]  # noqa: E731
-    return ends(pins), ends(bolts)
+    return ends(pins), bolts if every else ends(bolts)
 
 
 def firm(areas, boxes, thick):
@@ -298,17 +302,50 @@ def tongues(area, boxes, others, most, thick):
     return out
 
 
+def branches(area, boxes, others, most, thick):
+    """Feet of a straight edge: arms to every screw beside it, so that it cannot bend aside, and to two dowels far apart. Nothing if there is no way to them."""
+    (x0, x1, y0, y1), ways = area, []
+    for i, j in itertools.product(range(6), range(15)):
+        x, y = GRID[1] + GRID[0] * i, GRID[2] + GRID[0] * j
+        arm = [min(x0, x - 7), max(x1, x + 7), y - 7, y + 7]
+        path = [arm] if y0 <= arm[2] and arm[3] <= y1 else [[x0, x1, min(arm[2], y1), max(arm[3], y0)], arm]
+        long = max(arm[3], y1) - min(arm[2], y0)
+        if all(fits(u, others, most) for u in path) and long <= most and -50 < x - x1 and x - x0 < 75:
+            ways.append((sum((u[1] - u[0]) * (u[3] - u[2]) for u in path), (i + j) % 2, y, path))
+    far = [(a[0] + b[0], a[3] + b[3]) for a, b in itertools.combinations([w for w in ways if not w[1]], 2) if abs(a[2] - b[2]) > 0.6 * (y1 - y0)]  # fmt: skip
+    if not far:
+        return []
+    out = [area, *min(far, key=lambda q: q[0])[1]]
+    for _, odd, y, path in sorted(ways, key=lambda w: w[0]):
+        done = [q[1] for q in screwed(out, boxes, thick, True)[1]]
+        if (
+            odd
+            and y not in done
+            and (len(path) == 1 or not done)
+            and y in [q[1] for q in screwed([*out, *path], boxes, thick, True)[1]]
+        ):
+            out += path
+    return out if firm(out, boxes, thick) else []
+
+
 def settle(bodies, low):
     """Foot and thickness of each nest: [(rectangles, mm)]. What hangs close over the tray leaves room for a thin plate only."""
     feet = [[q['area']] for q in bodies]
     thin = [FOOT] * len(bodies)
-    for i, q in enumerate(bodies):
+    for i, q in sorted(
+        enumerate(bodies), key=lambda v: v[1]['piece'] != 'straight edge'
+    ):  # the edges first: they are what has to stand true
         most = min([THIN if q['thin'] else FOOT] + [b[5] for b in q['boxes'] if b[2] < 0.01])
         for thick in dict.fromkeys((most, min(most, THIN))):
             others = [u for j, F in enumerate(feet) if j != i for u in F] + [[b[0], b[3], b[1], b[4]] for b in low if b[2] < thick + 0.5]  # fmt: skip
             long = PRINT if q['material'] == 'PETG' else 600.0
-            one = foot(q['area'], q['boxes'], others, long, thick)
-            feet[i] = [one] if one else [q['area'], *tongues(q['area'], q['boxes'], others, long, thick)]
+            arms = (
+                branches(q['area'], q['boxes'], others, FAR - NEAR, thick) if q['piece'] == 'straight edge' else []
+            )  # its foot is sawn, not printed
+            one = foot(q['area'], q['boxes'], others, long, thick) if not arms else None
+            feet[i] = (
+                arms or [one] if arms or one else [q['area'], *tongues(q['area'], q['boxes'], others, long, thick)]
+            )
             thin[i] = thick
             if firm(feet[i], q['boxes'], thick):
                 break
@@ -399,7 +436,7 @@ def nests(s, left_out=()):
     out = []
     for q, u, thick in zip(bodies, feet, thin):
         plates = [np.round([v[0], v[2], 0.0, v[1], v[3], thick], 3) for v in u]
-        pins, bolts = screwed(u, q['boxes'], thick)
+        pins, bolts = screwed(u, q['boxes'], thick, q['piece'] == 'straight edge')
         on = dict.fromkeys(n for b in q['boxes'] for n, _ in s.on(b))
         weight = volume([*q['boxes'], *plates]) * (FILL * PETG if q['material'] == 'PETG' else STEEL['straight edge'])
         out.append(dict(q, holds=[*on] or [n for n in dict.fromkeys(q['piece'].split('  ')) if n], open={n: slides[n] for n in on if n in slides}, plates=plates, thick=thick, pins=pins, bolts=bolts, grams=weight))  # fmt: skip
@@ -410,15 +447,20 @@ def nests(s, left_out=()):
 
 
 def played(job):
-    """(name, nests of the tray, what was left out). Plays the tray, leaves out what something hits, and plays again."""
+    """(set, tray, what was left out, what lists.py --play would find too). Plays one tray on the nests of its set, leaves out what something hits, and plays again."""
     import cellclash
 
-    name, template, values = job
-    p = lists.make(name, template, values)
-    s, out = Lies(p), []
+    set_, drawn, mine, out = job
+    s, p = Lies(program(drawn)), program(mine)
+    me, out = Lies(p), sorted(out)
     old = [r for r in p.rows if r['piece'] == 'nest' or r['piece'] in lists.HOLDS][:2]
-    for _ in range(4):
+    names = lambda box: [m for m, _, B in everything(s) if any(np.array_equal(b, box) for b in B)]  # noqa: E731
+    for _ in range(5):
         N = nests(s, out)
+        new = [m for q in N for b in q['added'] if any(min(shared(b, v)) > 0.01 for v in me.all + me.way) for m in names(b)]  # fmt: skip
+        if new:
+            out = sorted({*out, *new})
+            continue
         bodies = {}
         for i, q in enumerate(N):
             bodies[f'foot {i + 1}'] = q['plates']
@@ -433,21 +475,34 @@ def played(job):
             sizes.append(dict(motor=p.name, piece=n, shape='bodies', bodies=text, kg='0.1'))
         q = cellclash.Play(lists.bare(), p.name, False, rows_, sizes)
         hits = [k for k in q.hits if 'foot ' in k or 'more ' in k]
-        rest = [f'{k} ({v})' for k, v in q.hits.items() if k not in hits]  # what lists.py --play would find too
+        rest = [f'{k} ({v})' for k, v in q.hits.items() if k not in hits]
         if not hits:
-            return name, out, rest
-        new = []
+            return set_, mine['name'], out, rest
         for k in hits:
             for n in (t for t in k.split(' hits ') if t.startswith('more ')):
                 i, j = (int(v) - 1 for v in n[5:].split('.'))
-                box = N[i]['added'][j]
-                new += [m for m, _, B in everything(s) if any(np.array_equal(b, box) for b in B)]
+                new += names(N[i]['added'][j])
             for n in (t for t in k.split(' hits ') if t.startswith('foot ')):
                 new += [f'{THINNER} {m}' for m in N[int(n[5:]) - 1]['holds'][:1]]
         if not set(new) - set(out):
-            return name, out, [f'{k} ({q.hits[k]})' for k in hits]
+            return set_, mine['name'], out, [f'{k} ({q.hits[k]})' for k in hits]
         out = sorted({*out, *new})
-    return name, out, ['after four rounds something still hits a wall']
+    return set_, mine['name'], out, ['after five rounds something still hits a wall']
+
+
+def settled(left, T, new):
+    """Plays every tray of the new sets until no tray hits the nests that are left: set -> what was left out. First the drawn tray alone, that is quicker."""
+    out, bad, go = {n: [] for n in new}, {}, {n: [T[n]] for n in new}
+    with cf.ProcessPoolExecutor(WORKERS) as ex:
+        while go:
+            todo = [(n, T[n], r, out[n]) for n, Q in go.items() for r in Q]
+            was, seen = {n: [*out[n]] for n in go}, {n: len(Q) for n, Q in go.items()}
+            for n, name, less, rest in ex.map(played, todo):
+                out[n] = sorted({*out[n], *less})
+                bad[n, name] = rest
+                print(n, '|', name, '| left out:', '; '.join(less) or 'nothing', '|', *rest[:2], flush=True)
+            go = {n: T[n]['many'] for n in go if len(T[n]['many']) > 1 and (seen[n] < len(T[n]['many']) or out[n] != was[n])}  # fmt: skip
+    return left | out, [f'{n}: {m}: {h}' for (n, m), H in bad.items() for h in H]
 
 
 def everything(s):
@@ -461,8 +516,28 @@ def everything(s):
 
 
 def trays():
-    """The trays that need nests, as lists.py wrote them: name -> row."""
-    return {r['name']: r for r in rows(HERE / 'data/trays.csv') if int(r['nests'])}
+    """The sets of nests: name -> row of the tray that is drawn, with all trays that stand on them. lists.py wrote them."""
+    by = collections.defaultdict(list)
+    for r in rows(HERE / 'data/trays.csv'):
+        if int(r['nests']):
+            by[r['set']].append(r)
+    out = {}
+    for n, Q in by.items():
+        if not any(r['for'] or r['template'] == 'card' for r in Q):  # no axis of the line lies on it: nobody prints it
+            continue
+        most = max(Q, key=lambda r: volume([b for B in Lies(program(r)).parts.values() for b in map(whole, [B])])) if len(Q) > 1 else Q[0]  # fmt: skip
+        out[n] = most | {
+            'many': Q,
+            'sign': joined(r['sign'] for r in Q),
+            'for': '; '.join(r['for'] for r in Q if r['for']),
+        }
+    return out
+
+
+def joined(signs):
+    """One tray keeps its sign, several have one together."""
+    signs = [*signs]
+    return signs[0] if len(signs) == 1 else hashlib.sha256(' '.join(sorted(signs)).encode()).hexdigest()[:12]
 
 
 def program(r):
@@ -479,12 +554,12 @@ def letters(i):
 
 def table(s, N, out):
     """The rows of one tray. The sign is the one of lists.py: it changes with every move, hole and nest of the tray."""
-    R = []
+    R, name = [], next((n for n, v in LIES.items() if v is s), s.name)
     for i, q in enumerate(N):
         a = [f(v[k] for v in q['plates']) for k, f in ((0, min), (3, max), (1, min), (4, max))]
-        R.append(dict(tray=s.name, nest=letters(i), material=q['material'], holds=' + '.join(q['holds']), open='; '.join(f'{n}: {" ".join(v)}' for n, v in q['open'].items()),
+        R.append(dict(tray=name, nest=letters(i), material=q['material'], holds=' + '.join(q['holds']), open='; '.join(f'{n}: {" ".join(v)}' for n, v in q['open'].items()),
                       x=f'{a[0]:g} {a[1]:g}', y=f'{a[2]:g} {a[3]:g}', thick=f'{q["thick"]:g}', grams=round(q['grams']), pins=numbers(q['pins']), screws=numbers(q['bolts']),
-                      blocks=numbers([b for b in q['boxes'] if not any(b is m for m in q['added'])]), added=numbers(q['added']), feet=numbers(q['plates']), left_out='; '.join(out) if not i else '', sign=s.sign))  # fmt: skip
+                      blocks=numbers([b for b in q['boxes'] if not any(b is m for m in q['added'])]), added=numbers(q['added']), feet=numbers(q['plates']), left_out='; '.join(out) if not i else '', sign=T_[name]['sign']))  # fmt: skip
     return R
 
 
@@ -502,7 +577,8 @@ def boxes(text_):
 
 def added(name):
     """Feet, walls and blocks of the nests of a tray, as bodies in the frame of the cell: for lists.py and its moves."""
-    B = [b for r in rows(TABLE) if r['tray'] == name for b in boxes(r['added']) + boxes(r['feet'])]
+    on = next((r['set'] for r in rows(HERE / 'data/trays.csv') if r['name'] == name), name)
+    B = [b for r in rows(TABLE) if r['tray'] == on for b in boxes(r['added']) + boxes(r['feet'])]
     return ['box ' + ' '.join(f'{v:g}' for v in (b[0] + XL, b[1], b[2] + PALLET, b[3] + XL, b[4], b[5] + PALLET)) for b in B]  # fmt: skip
 
 
@@ -537,27 +613,38 @@ def faults(R, T, signs):
         s = LIES[n]
         solid = [b for q in Q for b in boxes(q['blocks']) + boxes(q['added'])] + [b for _, b in s.nests]
         new = [b for q in Q for b in boxes(q['added']) + boxes(q['feet'])]
-        for m, B in s.parts.items():
-            if any(min(shared(a, b)) > 0.01 for a in new for b in B):
-                bad.append(f'{n}: a wall or a foot stands in the {m}')
-            low = min(b[2] for b in B)
-            rest = solid + [b for k, Q_ in s.parts.items() if k != m for b in Q_]
-            if low > 0.1 and hangs(B, rest) > 2:
-                bad.append(f'{n}: nothing carries the {m}')
+        bad += share(n, solid, new)
     return bad
 
 
-LIES = {}
+LIES, MEMBERS = {}, {}  # the drawn tray of each set, and every tray that stands on the same nests
 
 
 def now(T):
     """Every tray as lists.py makes it now: name -> sign."""
     signs = {}
     for n, r in T.items():
-        p = program(r)
-        LIES[n] = Lies(p)
-        signs[n] = LIES[n].sign
+        MEMBERS[n] = {q['name']: Lies(program(q)) for q in r['many']}
+        LIES[n] = MEMBERS[n][r['name']]
+        signs[n] = joined(s.sign for s in MEMBERS[n].values())
     return signs
+
+
+def share(n, blocks, new):
+    """Do all trays of a set stand on the nests that are drawn? blocks: everything that is printed or bought for it. new: walls and feet."""
+    bad, mine = [], [b for _, b in LIES[n].nests]
+    for m, s in MEMBERS[n].items():
+        off = [b for _, b in s.nests if not any(np.abs(b - q).max() < SAME for q in mine)]
+        if off or len(s.nests) != len(mine):
+            bad.append(f'{n}: {m} asks for other nests than those that are drawn')
+        for k, B in s.parts.items():
+            if any(min(shared(a, b)) > 0.01 for a in new for b in B):
+                bad.append(f'{n}: a wall or a foot stands in the {k} of {m}')
+            if min(b[2] for b in B) > 0.1 and hangs(B, blocks + [b for o, Q in s.parts.items() if o != k for b in Q]) > 2:  # fmt: skip
+                bad.append(f'{n}: nothing carries the {k} of {m}')
+        if any(min(shared(a, b)) > 0.01 for a in new for b in s.way):
+            bad.append(f'{n}: a wall or a foot stands in the way of the axis when {m} runs in')
+    return bad
 
 
 def draw(R, stamp):
@@ -670,17 +757,13 @@ def summary(R, bad):
 
 def main():
     T_.update(trays())
-    signs, R, bad = now(T_), [], []
-    old = {r['tray']: r for r in rows(TABLE)} if TABLE.exists() and 'sign' in rows(TABLE)[0] else {}
+    signs, R = now(T_), []
+    # what was left out stands with the first nest of a tray
+    old = {r['tray']: r for r in rows(TABLE) if r['nest'] == 'A'} if TABLE.exists() and 'sign' in rows(TABLE)[0] else {}
     left = {n: r['left_out'].split('; ') if r['left_out'] else [] for n, r in old.items() if r['sign'] == signs.get(n)}
     if '--again' in sys.argv:  # after a change of this program: play all
         left = {}
-    todo = [(n, r['template'], json.loads(r['values'])) for n, r in T_.items() if n not in left]
-    with cf.ProcessPoolExecutor(min(WORKERS, len(todo) or 1)) as ex:
-        for n, out, hits in ex.map(played, todo):
-            left[n] = out
-            bad += [f'{n}: {h}' for h in hits]
-            print(n, '| left out:', '; '.join(out) or 'nothing', '|', *hits[:2], flush=True)
+    left, bad = settled(left, T_, [n for n in T_ if n not in left])
     for n in T_:
         R += table(LIES[n], nests(LIES[n], left[n]), left[n])
     t = text(R)
@@ -700,7 +783,7 @@ def test():
     """Every kind of mistake is planted once and has to be noticed."""
     T_.update(trays())
     signs, R = now(T_), rows(TABLE)
-    seen, n = [], 'rail 472 mm'
+    seen, n = [], 'rail MGN12 373 mm'
     if start := faults(R, T_, signs):
         print('faults before anything was planted:', start[:3])
         return 1
@@ -718,7 +801,7 @@ def test():
         return Q
 
     # a tray in the list that is not the drawn one: its rail is 2 mm longer
-    other = lists.make(n, 'rail_unit', dict(long=474.0))
+    other = lists.make(n, 'rail_unit', json.loads(T_[n]['values']) | dict(long=375.0))
     plant('a tray of the list with a longer rail than the drawn one', faults(R, T_, signs | {n: lists.sign(other)}), 'older tray')  # fmt: skip
     plant('a new tray in the list that nobody drew', faults(R, T_ | {'rail 500 mm': T_[n]}, signs | {'rail 500 mm': signs[n]}), 'has no drawing')  # fmt: skip
     plant('a drawing whose tray has gone from the list', faults(R, {k: v for k, v in T_.items() if k != n}, signs), 'has no tray')  # fmt: skip
@@ -730,19 +813,35 @@ def test():
     plant('a wall that stands in the bar', faults(one(n, a['nest'], added='-79 300 0 -77 320 25'), T_, signs), 'stands in the bar')  # fmt: skip
     b = next(r for r in R if r['tray'] == n and r['nest'] != a['nest'] and r['material'] == 'PETG')
     plant('two feet in one place', faults(one(n, a['nest'], feet=b['feet']), T_, signs), 'foot of another nest')
-    s = LIES['screw drive 368 mm']
-    keep = {q['nest']: q['added'] for q in R if q['tray'] == s.name and 'cover' in q['holds']}
+    d = 'screw drive, block 40, motor 45 aside'
+    keep = {q['nest'] for q in R if q['tray'] == d and 'cover' in q['holds']}
     Q = copy()
     for r in Q:
-        if r['tray'] == s.name and r['nest'] in keep:
+        if r['tray'] == d and r['nest'] in keep:
             r['added'] = ''
     plant('a cover that hangs in the air', faults(Q, T_, signs), 'nothing carries the cover')
+    c = next(r for r in R if r['tray'] == d and r['added'] and r['nest'] not in keep)
+    plant('a wall in the way of the nut holder when the axis runs in', faults(one(d, c['nest'], added=c['added'] + '|20 450 0 24 454 40'), T_, signs), 'way of the axis')  # fmt: skip
+    # the shorter trays of a set
+    lanes = 'rails MGN9, three lanes'
+    for m in [q for q in MEMBERS[lanes] if q != T_[lanes]['name']][:1]:
+        s = MEMBERS[lanes][m]
+        keep, s.nests = s.nests, [(k, b + np.array([0, 2.0, 0, 0, 2.0, 0])) for k, b in s.nests]
+        plant(
+            'a short tray whose nests stand 2 mm beside those of the long one',
+            faults(R, T_, signs),
+            'asks for other nests',
+        )
+        s.nests, keep = keep, s.parts['bar 1']
+        s.parts['bar 1'] = [b + np.array([0, 0, 6.0, 0, 0, 6.0]) for b in keep]
+        plant('a short rail that nothing carries', faults(R, T_, signs), 'nothing carries the bar 1')
+        s.parts['bar 1'] = keep
     # a block in the way of the jaws, for the moves themselves
     global walls
     real = walls
     walls = lambda s, blocks: real(s, blocks) + [('bar', 'left', [np.array([-84.0, 440, 0, -80.15, 460, 60])])]  # noqa: E731, E501  # fmt: skip
     try:
-        plant('a wall 60 mm high beside a bar that the jaws hold', played((n, T_[n]['template'], json.loads(T_[n]['values'])))[1], 'wall left of bar')  # fmt: skip
+        plant('a wall 60 mm high beside a bar that the jaws hold', played((n, T_[n], T_[n], []))[2], 'wall left of bar')  # fmt: skip
     finally:
         walls = real
     print(f'planted faults noticed: {sum(seen)} of {len(seen)}')
