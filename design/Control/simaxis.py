@@ -10,6 +10,7 @@ import holes
 
 SPRING = 200.0  # N for each mm that a bit goes on after it has met a head
 NOBODY = 'no motor answers'
+GIVES = 1.5  # mm that the motor of an axis may turn on after its carriage has met its end, before something bends. Assumption
 BITE = 40.0  # degrees from the first torque until the wanted one: a short screw in metal
 WORDS = ('onto the shaft', 'onto both shafts', 'pushes it onto the rail', 'against block and motor', 'over the pulleys')
 
@@ -55,10 +56,18 @@ class Bench:
         s.trays = {1: False, 2: False}
         s.eye = EYE
         s.camera = {}  # what the picture shows besides: see holes.draw
+        s.moved = (
+            {}
+        )  # number of a hole -> mm by which it lies elsewhere along the rail, because another rail lies there. None: it has no hole near
         s.screw = s.key = None
         s.grip = None  # mm at which the jaws have met something
         s.hooked, s.held = False, None  # held: where the table stood when the hook went out
-        s.drag, s.play, s.mark, s.bow = 0.055, 0.006, 20.4, 0.02  # Nm, mm, mm from home mark to probe, mm
+        s.drag, s.play, s.off, s.bow = (
+            0.055,
+            0.006,
+            0.4,
+            0.02,
+        )  # Nm, mm, mm by which the home mark stands beside its drawn place, mm
         s.axis = None  # the axis in the tray: angle of its motor at the home mark, place of its carriage
         s.old, s.v, s.t = {}, {}, 0.0
         s.pics = {}
@@ -169,6 +178,9 @@ class Bench:
             q['push'] = SPRING * max(d - 1.6, 0.0) if q['kind'] != 'missing' else 0.0
             if q['at'] is None and q['push'] > 5:
                 q['at'] = a
+            if d < 0.5 or q['at'] is not None and a < q['most'] - 45:  # the bit turned back: the screw is loose again
+                q['at'], q['n'] = None if d < 0.5 else a, 0.0
+            q['most'] = a if q['at'] is None else max(q.get('most', a), a) if q['n'] else a
             q['n'] = max(q['n'], (a - q['at']) / 360) if q['at'] is not None else 0.0
             end = 0.25
         else:
@@ -203,12 +215,25 @@ class Bench:
             w.harm = w.harm or f"screw {r['nr']} got {q['top']:.1f} Nm instead of {want:g}"
 
     # --- the axis in the tray ---
+    def drawn(s, name):
+        """What the drawing of this tray says about its axis: stroke, place of the ball, and the ends of its way. Trays without a run-in have none."""
+        L = s.w.q['lists'].get((name or '').split(', place')[0], ())
+        return next((r[9]['run'] for r in L if len(r) > 9 and r[9] and 'run' in r[9]), dict(at=s.w.q['values']['home_at_mm'], stroke=100.0, room=[-6.0, 100.0]))  # fmt: skip
+
+    def mark(s, name):
+        """mm from the home mark of this axis to the place at which it meets the probe. name: of its list."""
+        return s.drawn(name)['at'] + s.off
+
+    def homes(s, work):
+        """What the cell knows when a person has looked at the first axis of each kind."""
+        return {w[1]: s.mark(w[1]) for w in work}
+
     def new_axis(s, m, place):
         lead = (m.spec or {}).get('par', {}).get('lead', 5.0)
         a = s.w.z(f'Axis/Tray motor {place}')
-        stroke = (m.spec or {}).get('par', {}).get('stroke', 100.0)
-        c = min(60.0, 0.6 * stroke)  # where its carriage stands when a person lays it in
-        s.axis = dict(place=place, lead=lead, zero=a - 360.0 * c / lead, c=c, stroke=stroke, v=0.0)
+        run = s.drawn((m.spec or {}).get('list'))
+        c = min(60.0, 0.6 * run['stroke'])  # where its carriage stands when a person lays it in
+        s.axis = dict(place=place, lead=lead, zero=a - 360.0 * c / lead, c=c, room=run['room'], v=0.0, mark=run['at'] + s.off)  # fmt: skip
 
     def run(s, dt):
         q, w = s.axis, s.w
@@ -226,8 +251,10 @@ class Bench:
         d = w.bus.d[w.axis[n]['drives'][0]]
         if (old > 0) != (q['c'] > 0) and 'mark' not in w.gone:
             d['met'] = (q['zero'] + 360.0 * (x - q['c']) / q['lead']) * d['per'] + d['e']
-        if x < -8.0 and d['on']:
-            w.harm = w.harm or 'the carriage of the axis ran against its end'
+        if d['on'] and x < q['room'][0] - GIVES:
+            w.harm = w.harm or 'the motor of the axis pushed its carriage hard against its end'
+        if d['on'] and q['c'] > q['room'][1] + 0.05:
+            w.harm = w.harm or 'the axis ran further than its tray has room for'
 
     def at_mark(s, place, angle):
         """The home switch of the axis in this place, at this very moment: a real drive asks it far more often than the cell takes a step."""
@@ -282,8 +309,7 @@ class Bench:
             q = s.axis
             if not q or int(n.split()[2]) != q['place'] or abs(q['v']) < 0.05:
                 return 0.0
-            end = q['c'] < -5 or q['c'] > q['stroke'] + 8
-            return 0.42 if end else s.drag + noise(-0.003, 0.003)
+            return 0.42 if q['x'] < q['room'][0] else s.drag + noise(-0.003, 0.003)
         if n == 'Probe body':
             return max(s.ball(), 0.0) + noise(-0.0005, 0.0005)
         raise KeyError(n)
@@ -301,7 +327,7 @@ class Bench:
             a, b = m.planned(m.job, k)['Axis/Y'], next(q['to']['Axis/Y'] for q in L[k + 1 :] if 'Axis/Y' in q['to'])
             return 0.0 if 'rail' in s.w.gone else s.z('X') - x + s.bow * math.sin(math.pi * (y - a) / (b - a))
         if was in ('touches the nut', 'touches the carriage') and s.axis:
-            return min(s.axis['c'] - s.mark, 1.5)
+            return min(s.axis['c'] - s.axis['mark'], 1.5)
         return 0.0
 
     def picture(s):
@@ -310,7 +336,8 @@ class Bench:
             return None
         k = m.job, m.k, repr(s.camera), s.lies
         if k not in s.pics:
-            s.pics = {k: holes.draw(s.eye, r['see'], s.lies, **s.camera)}
+            see = [[h, x, y + (s.moved.get(h) or 0.0), *more] for h, x, y, *more in r['see'] if s.moved.get(h, 0.0) is not None]  # fmt: skip
+            s.pics = {k: holes.draw(s.eye, see, s.lies, **s.camera)}
         return s.pics[k]
 
 
@@ -323,7 +350,7 @@ def takes(name):
     q = K['Axis'].q
     S = shop.shop(K['Axis'])
     S.care.rest()
-    S.unit().homes = {w[1]: B.w['Axis'].own.mark for w in q['work']}
+    S.unit().homes = B.w['Axis'].own.homes(q['work'])
     w = next(w for w in q['work'] if w[1] == name)
     for i in range(2):  # the second one also takes the first one out
         S.add(f'{i} {name}', dict(list=name, par=w[2]))

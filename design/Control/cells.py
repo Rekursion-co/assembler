@@ -650,11 +650,15 @@ class Maker:
             return [dict(do=d, what=X, say=s.say(r, q), most=9e9, **(dict(want=int(v)) if d == 'pass' else {}))]
         raise ValueError(f'unknown rule {d}')
 
+    def run_in(s, place):
+        """The axis in the tray. Its list says where its home mark, its ball and its ends are. Several axes may share a tray, so the stroke is that of this axis."""
+        q, p = s.own['run'], s.par
+        return dict(motor=f'Axis/Tray motor {place}', place=place, lead=p['lead'], kind=p['kind'], speed=s.val['run_mm_s'], stroke=min(p.get('stroke', q['stroke']), q['stroke']), at=q['at'], room=q['room'])  # fmt: skip
+
     def tray(s, r, d, X, v, lo, hi, most, say):
         """Orders of the axis cell, see trays.py."""
         out, own, p = dict(do=d, what=X, value=v or 0.0, most=9e9, say=say), s.own, s.par
         place = p.get('place', 1)
-        run = dict(motor=f'Axis/Tray motor {place}', place=place, lead=p['lead'], stroke=p['stroke'], kind=p['kind'], speed=s.val['run_mm_s'], at=s.val['home_at_mm'])  # fmt: skip
         if d == 'neighbour':
             return dict(do=d, what='', want=int(v), most=9e9)
         if d == 'lies':
@@ -662,9 +666,9 @@ class Maker:
         if d == 'camera':
             return out | dict(see=own['see'], first=own['first'], most=most)
         if d == 'runin':
-            return out | run | dict(times=int(s.val['runin_times']))
+            return out | s.run_in(place) | dict(times=int(s.val['runin_times']))
         if d == 'play':
-            return out | run | dict(low=lo, high=hi, home=s.val['home_mm'])
+            return out | s.run_in(place) | dict(low=lo, high=hi, home=s.val['home_mm'])
         if d not in ('seat', 'screw', 'tighten'):
             return out
         side = next(n for n in s.now[3] if n in ('Axis/Upright', 'Axis/Y'))
@@ -674,9 +678,9 @@ class Maker:
             return out | dict(load=X, low=lo, must='say' in r)
         out |= dict(load='Upright load' if side == 'Axis/Upright' else 'Y load', press=s.val['set_down_N'], touch=s.val['set_down_N'] / 2, nr=own['nr'], turns=own['turns'], hard=out['turn'].split('/')[1] + ' load', idle=s.val['idle_Nm'])  # fmt: skip
         if d == 'tighten':
-            return out
+            return out | {'to': b}
         n = min(out['turns'], abs(b - a) / lo)
-        return out | {'from': a, 'to': b} | dict(low=lo, high=hi, turns=round(n, 3), free=round(abs(b - a) - n * lo, 3), retry=int(s.val['retry']), beside=s.val['beside_mm'], side=['Axis/X', 'Axis/Y' if side == 'Axis/Upright' else 'Axis/Side'])  # fmt: skip
+        return out | {'from': a, 'to': b} | dict(low=lo, high=hi, turns=round(n, 3), free=round(abs(b - a) - n * lo, 3), retry=int(s.val['retry']), beside=s.val['beside_mm'], held=s.before == 'key to its screw', side=['Axis/X', 'Axis/Y' if side == 'Axis/Upright' else 'Axis/Side'])  # fmt: skip
 
     def put(s, r, k):
         s.orders[k] += s.expand(r)
@@ -692,7 +696,7 @@ class Maker:
         s.own = (len(row) > 9 and row[9]) or {}
         s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in s.own.items()}
         fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
-        s.now, s.on_ring = row, row[2].endswith('the ring')
+        s.before, s.now, s.on_ring = (getattr(s, 'now', None) or row)[2], row, row[2].endswith('the ring')
         cut = None
         if s.place:
             s.raised = s.own.get('raised', s.raised if row[2].startswith('along') else 0.0)

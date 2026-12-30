@@ -10,12 +10,12 @@ Tables for people, in cells/: axes.csv (which program unit moves an axis), signa
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
 
-import copy, csv, functools, importlib, io, json, math, pathlib, re, sys, tempfile, collections as C
+import copy, csv, functools, importlib.util, io, json, math, pathlib, re, sys, tempfile, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, turn
+import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, trays as tray, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -108,9 +108,36 @@ def screws(t):
                 t.wrong(f"{name} step {k}: the driver goes to hole {q['hole']}, which no picture has shown before")
 
 
+def rooms(t):
+    """The run-in of the control program goes no further than the way that the list keeps free on its tray."""
+    for r in t.moves:
+        if t.cell == 'Axis' and r['what'].startswith('probe before the ') and r['motor'] in t.more_rows:
+            run = t.more_rows[r['motor']].get(int(r['step']), {}).get('run')
+            if not run:
+                t.wrong(f"{r['motor']}: its list does not say how far its axis may go when it runs in")
+            elif why := tray.no_room(run):
+                t.wrong(f"{r['motor']}: {why}")
+
+
 def fixed():
     """The moves of the axis cell that go to a place on its table and not on a tray, so they stay where they are when a tray lies in the second place."""
     return ['home', *own('Axis', 'lists').pr.AT_RACK]
+
+
+DRIVE = 'screw drive 368 mm'  # the test plants its faults here
+
+
+def run_in(L, p):
+    """What the list says about the axis that runs in on this tray. stroke and at: mm from its home mark to its far end and to the ball. room: between these places nothing stands in its way.
+    rest: so far from the bearing block a person sets the rest under the end of the screw, 0 when there is none."""
+    low = lambda piece: min(
+        a[1] for r in p.sizes if r['piece'] == piece for a, _ in L.solids(r['bodies'])
+    )  # noqa: E731
+    out = []
+    for piece, stroke, at, on, end in p.ways:
+        rest = low('rest of the screw') - end if any(r['piece'] == 'rest of the screw' for r in p.sizes) else 0.0
+        out.append(dict(stroke=round(stroke, 2), at=round(at, 2), room=[round(at + end - low(piece), 2), round(at + on, 2)], rest=round(rest, 1)))  # fmt: skip
+    return out
 
 
 @functools.lru_cache(None)
@@ -121,7 +148,12 @@ def _trays():
         if r['template'] == 'card':  # only the bench test uses it
             continue
         p = L.fetch(int(r['name'][-1])) if r['template'] == 'tray' else L.make(r['name'], r['template'], json.loads(r['values']))  # fmt: skip
-        out.append((r['name'], r['places'] == '1 and 2', L.sign(p) == r['sign'], p.rows, {} if r['template'] == 'tray' else L.orders(p)))  # fmt: skip
+        more = {} if r['template'] == 'tray' else L.orders(p)
+        for run in run_in(L, p) if more else ():
+            for q in p.rows:
+                if q['what'].startswith(('probe before the ', 'touches the nut', 'touches the carriage')):
+                    more.setdefault(q['step'], {})['run'] = run
+        out.append((r['name'], r['places'] == '1 and 2', L.sign(p) == r['sign'], p.rows, more))
     return out
 
 
@@ -846,23 +878,57 @@ def turned(t):
 
 
 # --- all together ---
+def people_of_axes():
+    """Minutes of people round the axis cell for one line, counted by the program that writes them for the plan of the line, so that both have the same."""
+    f = D / 'Axis/src/work.py'
+    spec = importlib.util.spec_from_file_location('axis_work', f)
+    work = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(work)
+    return sum(sum(q.values()) for q in work.count('expected')['people'].values())
+
+
 def axes_of_line(t):
-    """One tray after the other for each axis of a line that the cell can do. A pair of rails is two trays.
+    """One job for each tray that goes into the lift for one line, with the axes that lie on it. A pair of rails is two lanes of one tray or of two.
     The minutes of the cell come from simaxis.py --minutes, and until it has run for a new tray from process.csv.
-    8 minutes of a person for each: 23 hours at nests and trays in design/Axis/README.md, shared by all trays."""
-    v, out = t.values, []
+    A person gets the same time for each tray: the hours that ../Axis/src/work.py counts, without watching the first of each kind.
+    """
+    v, out, p = t.values, [], D / 'Axis/data'
     f = H / 'cells/minutes.csv'
     took = {(r['list'], r['sign']): float(r['minutes']) for r in (rd(f) if f.exists() else ())}
-    n = {r['name']: r for r in rd(D / 'Axis/data/trays.csv')}
-    for r in rd(D / 'Axis/data/axes_on_trays.csv'):
-        for i, k in enumerate(q for q in r['trays'].split('; ') if q):
-            turns = [q['turns'] for q in t.more_rows[k].values() if 'turns' in q]
-            sec = v['tray_s'] + v['look_s'] * int(n[k]['pictures']) / 10 + sum(v['clamp_s'] if q == 1 else v['rail_screw_s'] for q in turns)  # fmt: skip
-            ran = k.startswith(('screw drive', 'linear unit'))
-            sec += v['runin_s'] if ran else v['map_s'] if k.startswith('rail') else 0
-            sec = 60 * took.get((k, n[k]['sign']), sec / 60)
-            t.guessed += [k] if (k, n[k]['sign']) not in took else []
-            out.append([f"{r['axis']} {r['item']}: {k}", k, dict(axis=r['axis'], **(dict(lead=float(r['lead']), stroke=float(r['stroke'])) if ran else {})), round(sec / 60, 1), 8.0])  # fmt: skip
+    n = {r['name']: r for r in rd(p / 'trays.csv')}
+    of = {(r['axis'], r['item']): r for r in rd(p / 'axes_on_trays.csv')}
+    runs = {r['motor'] for r in t.moves if r['what'].startswith('probe before the ')}  # their axis runs in with its own motor  # fmt: skip
+    on = C.defaultdict(list)
+    for r in rd(p / 'loads.csv'):
+        on[r['load']].append(r)
+    hand = people_of_axes() / len(on)
+    if abs(hand * len(on) / 60 - sum(float(r['expected']) for r in rd(p / 'people.csv') if not r['what'].startswith('first run'))) > 0.05:  # fmt: skip
+        t.wrong('people.csv of the axis cell is old: run design/Axis/src/work.py --quick')
+    for L in on.values():
+        k = L[0]['tray']
+        if k not in n or k not in t.more_rows:
+            t.wrong(f'loads.csv has the tray {k}, and trays.csv does not: run design/Axis/src/lists.py')
+            continue
+        own_ = of[L[0]['axis'], L[0]['item']]
+        turns = [q['turns'] for q in t.more_rows[k].values() if 'turns' in q]
+        sec = v['tray_s'] + v['look_s'] * int(n[k]['pictures']) / 10 + sum(v['clamp_s'] if q == 1 else v['rail_screw_s'] for q in turns)  # fmt: skip
+        sec += v['runin_s'] if k in runs else v['map_s'] if k.startswith('rail') else 0
+        sec = 60 * took.get((k, n[k]['sign']), sec / 60)
+        t.guessed += [k] if (k, n[k]['sign']) not in took else []
+        par = dict(axis=' + '.join(dict.fromkeys(r['axis'] for r in L)))
+        if k in runs:
+            run = next(q['run'] for q in t.more_rows[k].values() if 'run' in q)
+            par |= dict(lead=float(own_['lead']), stroke=float(own_['stroke']))
+            if len(L) > 1:
+                t.wrong(f'{k} carries {len(L)} axes, and only one of them can run in')
+            if par['stroke'] > run['stroke']:
+                t.wrong(f"{k} is drawn for a stroke of {run['stroke']:g} mm, and {par['axis']} has {par['stroke']:g}")
+            if run['rest']:
+                par['lay'] = f"Slide the loose rest under the end of the screw, {run['rest']:.0f} mm from the bearing block"  # fmt: skip
+        elif len(L) > 1:
+            par['lay'] = 'The rails lie in this order, and lane 3 is the one beside the brackets: ' + ', '.join(f"lane {r['lane']} {r['long']} mm of {r['axis']} {r['item']}" for r in L)  # fmt: skip
+        name = ' + '.join(dict.fromkeys(f"{r['axis']} {r['item']}" for r in L))
+        out.append([f'{name}: {k}', k, par, round(sec / 60, 1), round(hand, 1)])
     return out
 
 
@@ -1081,6 +1147,7 @@ def build(t):
         u.setdefault('coat', {})
     sig = signals(t)
     screws(t)
+    rooms(t)
     lists = played(t, u)
     W = work(t, u)
     if getattr(t, 'more', None):
@@ -1217,6 +1284,10 @@ def test():
         ('a tray that was changed after it was played', 'Axis', lambda t: trays(t, [(n, p, n != 'rack 84 mm', *q) for n, p, _, *q in _trays()])),
         ('a screw without its torque', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'nm' in q).pop('nm')),
         ('a hole that no picture shows', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'see' in q)['see'].clear()),
+        ('a run-in that goes further than its tray has room for', 'Axis', lambda t: next(q['run'] for q in t.more_rows[DRIVE].values() if 'run' in q)['room'].__setitem__(1, 280.0)),
+        ('a run-in whose list says nothing about its room', 'Axis', lambda t: [q.pop('run', 0) for q in t.more_rows[DRIVE].values()]),
+        ('an axis with a longer stroke than its tray', 'Axis', lambda t: [q['run'].update(stroke=20.0) for q in t.more_rows[DRIVE].values() if 'run' in q]),
+        ('a tray that is not in the list of trays', 'Axis', lambda t: t.more_rows.pop(DRIVE)),
         ('a torque ring that no rule looks at', 'Axis', lambda t: [t.signals.append(dict(row(t.signals, signal='Upright torque ring'), signal='Third torque ring'))]),
         ('the axis cell without the rule for its bearings', 'Axis', lambda t: [t.steps.remove(q) for q in [q for q in t.steps if q['name'] == 'Y load']]),
     ]  # fmt: skip

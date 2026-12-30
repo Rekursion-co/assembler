@@ -299,7 +299,7 @@ class Rig(Hard, test_cells.Rig):
         s.S = shop.shop(s.cell)
         s.S.care.rest()
         if cell == 'Axis':  # a person has looked at the first axis of each kind
-            s.S.unit().homes = {w[1]: s.w.own.mark for w in s.cell.q['work']}
+            s.S.unit().homes = s.w.own.homes(s.cell.q['work'])
         s.seen, s.last, s.used, s.moves = [], {}, [], []
         assert s.go_on() is True, s.bad()
 

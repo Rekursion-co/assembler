@@ -12,7 +12,7 @@ import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfil
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell
+import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell, trays
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
@@ -127,9 +127,7 @@ class Rig:
         s.S.care.rest()  # looks at fixed intervals have a test of their own
         if s.name == 'Axis':
             m = s.S.unit()
-            m.homes = {
-                w[1]: s.w.own.mark for w in s.cell.q['work']
-            }  # a person has looked at the first axis of each kind
+            m.homes = s.w.own.homes(s.cell.q['work'])  # a person has looked at the first axis of each kind
             if tray == 2:  # a finished tray lies in the first place and goes out when the next one has come
                 m.lying, s.w.own.trays[1] = {'1': [99, 'a finished tray']}, True
         s.seen, s.last, s.used, s.moves = [], {}, [], []
@@ -814,7 +812,6 @@ ALSO = {  # another signal shows it, or the axis itself is named
 }
 ONLY = {  # jobs that show only what no other job shows: the names of the faults that are planted there
     ('Motors', 'force block'): '.*force block.*|the springs under .*|(Press|Join) spring switch.*',
-    ('Axis', 'linear unit 200 mm'): '.*Tray motor 1.*',
     ('Gauge', 'plate with the master rings'): '(Puff|Cutter air) valve.*|Air pressure stuck at 1',
 }
 
@@ -1363,11 +1360,11 @@ def more_axis(film):
     out = []
     if at('screw') is not None:
         out += [
-            ('one screw is missing in the plate', bad('missing', 2), at('seat') - 1, ['No screw stood in its place']),
+            ('one screw is missing in the plate', bad('missing', 2), at('seat') - 1, ['No screw stood in its place', 'does not stand in its place']),
             ('one screw goes in crossed', bad('crossed', 2), when(2) - 20, ['crossed', 'thread']),
             ('one thread is stripped', bad('stripped', 2), when(2) - 20, ['gives way']),
             ('one screw is too long', bad('long', 2), when(2) - 20, ['too high']),
-            ('a hole lies 3 mm beside', bad('nowhere', 2), when(2) - 20, ['does not find its hole']),
+            ('a hole lies 3 mm beside', bad('nowhere', 2), when(2) - 20, ['does not find its hole', 'does not go into its thread']),
             ('three threads after each other are stripped', bad('stripped', 1, 2, 3), when(1) - 20, ['3 screws after each other']),
         ]  # fmt: skip
     if at('camera') is not None:
@@ -1390,7 +1387,35 @@ def more_axis(film):
             ('the axis is blocked', own(drag=0.45), t, ['blocked']),
             ('the coupling of the axis is loose', own(drag=0.0), t, ['next to no torque']),
             ('the nut of the axis has play', own(play=0.06), t, ['of play']),
-            ('the home switch of the axis sits 1 mm beside', own(mark=21.4), t, ['home mark']),
+            (
+                'the home mark of a new kind sits 5 mm beside',
+                lambda rig: (rig.S.unit().homes.clear(), rig.w.own.axis.update(mark=rig.w.own.axis['mark'] + 5.0)),
+                t,
+                ['look where its home switch sits'],
+            ),
+            (
+                'the ball does not move when the axis comes',
+                lambda rig: rig.w.gone.add('ball'),
+                t,
+                ['does not come to the probe'],
+            ),
+            (
+                'the tray has less room than its run-in needs',
+                lambda rig: [
+                    o.update(room=[o['room'][0], 5.0])
+                    for L in rig.S.unit().cfg['recipe'][rig.S.unit().job].values()
+                    for o in L
+                    if 'room' in o
+                ],
+                t,
+                ['room of the run-in', 'the tray leaves'],
+            ),
+            (
+                'the home switch of the axis sits 1 mm beside',
+                lambda rig: rig.w.own.axis.update(mark=rig.w.own.axis['mark'] + 1.0),
+                t,
+                ['home mark'],
+            ),
         ]
     if at('neighbour') is not None:
         out.append(('the program of the lift is not there', lambda rig: setattr(rig.cell, 'lift', None), at('neighbour') - 0.2, ['The program of the tray lift']))  # fmt: skip
@@ -1823,13 +1848,11 @@ class Both(Rig):
 
 def both(n, seed=5):
     """Four trays through both cells: first without a trouble, then a stop, an open door, a power cut or an open hatch in one of them at a random moment, and the way on."""
-    q = cells.load('Axis')
-    want = ['rack 84 mm', 'rail MGN9 54 mm', 'linear unit 200 mm', 'rail MGN9 60 mm']
+    want = RACK, RAILS, UNIT, INLINE
     rng, bad, end = random.Random(seed), [], None
     for i in range(n + 1):
         rig = Both(seed)
-        for name in want:
-            w = next(w for w in q['work'] if w[1] == name)
+        for w in want:
             rig.add(w[0], dict(list=w[1], par=w[2]))
         cell, how = rng.choice(('Axis', 'Lift')), ('stop', 'hatch', 'mains', 'hang', 'both')[i % 5]
         t = rng.uniform(10.0, end - 20.0) if i else 9e9
@@ -1876,7 +1899,7 @@ def both(n, seed=5):
 def finds(n=12):
     """A hole that lies a little beside is found, on every side, and none of its screws counts as bad."""
     bad = []
-    name, spec = 'rack 84 mm', next(w for w in cells.load('Axis')['work'] if w[1] == 'rack 84 mm')
+    name, spec = RACK[1], RACK
     for i in range(n):
         c = 2 * math.pi * i / n
         rig = Rig('Axis')
@@ -1886,6 +1909,51 @@ def finds(n=12):
         rig.S.going = True
         why = rig.run() or ('' if rig.S.count()['done'] == 1 else str(rig.S.L[0]['why']))
         bad += [f'Axis, holes {rig.w.own.aside} beside: {why}'] if why else []
+    return n, bad
+
+
+def swaps():
+    """Rails of several axes lie on one tray, each in its own lane. When two of them lie in each other's lane the camera has to see it before a screw is turned.
+    All rails begin at the same end of their lanes, so only the places of their holes and their number tell them apart.
+    """
+    q, bad, n, hard = cells.load('Axis'), [], 0, []
+    for name, rows in q['lists'].items():
+        if not name.startswith('rails') or name.endswith(', place 2'):
+            continue
+        longs = [float(v) for v in re.findall(r'(?<= )[\d.]+(?= [+m])', name)]
+        at, lanes = {}, {}
+        for r in rows:
+            at |= {k[-1]: v for k, v in r[3].items() if k in ('Axis/X', 'Axis/Y')}
+            if len(r) > 9 and r[9] and 'hole' in r[9]:
+                lanes.setdefault(at['X'], {})[r[9]['hole']] = at['Y']
+        lanes = [lanes[x] for x in sorted(lanes, reverse=True) if len(lanes[x]) != 2 or max(lanes[x].values()) - min(lanes[x].values()) > 15]  # fmt: skip
+        ends = {round(min(v.values()) - (long - max(v.values()) + min(v.values())) / 2, 2) for v, long in zip(lanes, longs)}  # fmt: skip
+        n += 1
+        if len(lanes) != len(longs) or len(ends) != 1:
+            bad.append(f'Axis, {name}: {len(lanes)} lanes, their rails begin at {sorted(ends)}')
+            continue
+        for a, b in ((0, 1), (0, 2), (1, 2)):
+            if b >= len(longs) or longs[a] == longs[b]:
+                continue
+            n, moved = n + 1, {}
+            for here, there in ((a, b), (b, a)):
+                for h, y in lanes[here].items():
+                    by = min((v - y for v in lanes[there].values()), key=abs)
+                    moved[h] = by if abs(by) < 3 else None
+            if not any(v is None or abs(v) > 2 * trays.FAR for v in moved.values()):
+                bad.append(f'Axis, {name}: nobody sees that rail {a + 1} and rail {b + 1} lie in each other\'s lane')
+            hard.append((all(v is None or abs(v) < 0.1 for v in moved.values()), -len(rows), name, a, b, moved))
+    if not hard:
+        return n, [*bad, 'Axis: no tray carries rails of different length']
+    for *_, name, a, b, moved in {k[0]: k for k in sorted(hard, key=lambda k: k[:2])}.values():  # one whose holes would all fit, and one whose holes lie beside  # fmt: skip
+        n += 1
+        rig = Rig('Axis')
+        rig.w.own.moved = moved
+        rig.S.going = True
+        turned = lambda: any(do == 'screw' for _, _, do, _, _ in rig.used)  # noqa: B023, E731
+        why = rig.add('x', dict(list=name, par={})) or rig.run(9000.0, until=turned)
+        if 'hole' not in why.lower() or turned():
+            bad.append(f"Axis, {name}, rails {a + 1} and {b + 1} in each other's lane: {why or 'a screw turned'}")
     return n, bad
 
 
@@ -2447,13 +2515,22 @@ def queue(cell):
 
 # --- all together ---
 LATHE = cells.load('Lathe')
-SCREW = next(w for w in cells.load('Axis')['work'] if w[1].startswith('screw drive 180'))
-UNIT = next(w for w in cells.load('Axis')['work'] if w[1] == 'linear unit 200 mm')
+
+
+def smallest(kind):
+    """The job of the axis cell with the shortest list of this kind of tray."""
+    q = cells.load('Axis')
+    return min((w for w in q['work'] if w[1].startswith(kind)), key=lambda w: (len(q['lists'][w[1]]), w[1]))
+
+
+SCREW, INLINE, UNIT, RACK, RAILS = map(smallest, ('screw drive', 'drive in line', 'linear unit', 'rack', 'rails'))
+ONLY['Axis', UNIT[1]] = '.*Tray motor 1.*'
 FILM = dict(
     Axis=[
-        ('short rail', dict(list='rail MGN9 60 mm', par={}), 1, 4.0),
+        ('three rails', dict(list=RAILS[1], par=RAILS[2]), 1, 4.0),
         ('screw drive, a finished tray goes out', dict(list=SCREW[1], par=SCREW[2]), 2, 4.0),
-        ('rack', dict(list='rack 84 mm', par={}), 1, 4.0),
+        ('drive with its motor in line', dict(list=INLINE[1], par=INLINE[2]), 1, 4.0),
+        ('rack', dict(list=RACK[1], par=RACK[2]), 1, 4.0),
         ('linear unit', dict(list=UNIT[1], par=UNIT[2]), 1, 4.0),
     ],
     Lift=[('both ways', dict(list='Axis lift', par=dict(trip='both')), 1, 2.0)],
@@ -2511,6 +2588,8 @@ def work(job):
         out['n'], out['bad'] = lying(what[6:])
     elif what == 'both':
         out['n'], out['bad'] = both(60 if long else 10)
+    elif what == 'swaps':
+        out['n'], out['bad'] = swaps()
     elif what == 'finds':
         out['n'], out['bad'] = finds(24 if long else 8)
     elif what == 'metals':
@@ -2534,6 +2613,12 @@ def work(job):
         film = Film(cell, spec() if callable(spec) else spec, FILM[cell][i][2], FILM[cell][i][3])
         slow = cell == 'Motors'  # the short test plants every fourth of its faults, --long all
         a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
+        pulls = [
+            (t + 1.0, t + 6.0) for t, _, d, *_ in film.used if d == 'tighten'
+        ]  # a stop while the bit pulls leaves it wedged in the head
+        if pulls:
+            a, more = a + 5, stops(film, 5, 70 + i, pulls)[1]
+            bad += more
         b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
         e, bad4 = edges(film, 1 if long or not slow else 9)
         w, bad5 = alone(film)
@@ -2571,7 +2656,7 @@ def main():
     J += [('Mill', k, long, bool(show)) for k in ('programs', 'finding')] * ('Mill' in names)
     J += [(c, 'clips', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]
     J += [('LongMill', 'metals', long, bool(show))] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
-    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -2601,6 +2686,10 @@ def main():
                 print(f"{r['cell']}: {r['n']} ways in which cutters stand in the disc, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'both':
                 print(f"Axis and Lift together: four trays {r['n']} times, {r['n'] - 1} times with a stop on the way, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'swaps':
+                print(
+                    f"Axis: {r['n']} looks at rails that lie in each other's lane, {len(r['bad'])} wrong ({r['s']:.0f} s)"
+                )
             elif r['what'] == 'finds':
                 print(
                     f"Axis: {r['n']} directions in which the holes lie beside, {len(r['bad'])} wrong ({r['s']:.0f} s)"

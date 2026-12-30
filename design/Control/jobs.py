@@ -53,9 +53,9 @@ def params(q, spec):
             kind=spec['list'].split(', place')[0],
         )
         p.setdefault('lead', 5.0)
-        p.setdefault('stroke', 100.0)
     if cell == 'Lift':
         p.setdefault('trip', 'both')
+        p['lay'] = '. ' + p['lay'] if p.get('lay') else ''  # what a person sets on this tray
         p.update(loaded=p['trip'] != 'down', empty=p['trip'] == 'down')
     if cell == 'Motors':
         p.setdefault('motor', spec['list'].split(',')[0])
