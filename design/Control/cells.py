@@ -132,6 +132,7 @@ def _load(cell, folder):
     return q
 
 
+tree = functools.lru_cache(1 << 14)(lambda t: ast.parse(t, mode='eval').body)
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 
 
@@ -147,11 +148,11 @@ def calc(t, values):
             return -f(e.operand)
         return OPS[type(e.op)](f(e.left), f(e.right))
 
-    return f(ast.parse(str(t), mode='eval').body)
+    return f(tree(str(t)))
 
 
 def fill(t, par):
-    return re.sub(r'\{(\w+)\}', lambda m: str(par[m[1]]), t)
+    return re.sub(r'\{(\w+)\}', lambda m: str(par[m[1]]), t) if '{' in t else t
 
 
 def config(names=CELLS, short=1.0, folder=None):
@@ -367,15 +368,19 @@ def ways(q, unit, name=''):
     return q['ways'][key]
 
 
-def ways_of(q, unit, name):
+def ways_of(q, unit, name, rooms):
     """The played ways of the list of a job. A list that is only made from played ones, like a turned part, brings its own."""
-    return ways(q, unit, name) if name in q['played'] or name == 'mill' or longbed.made(name) else Ways(*pieces(q, unit, [name]))  # fmt: skip
+    out = ways(q, unit, name) if name in q['played'] or name == 'mill' or longbed.made(name) else Ways(*pieces(q, unit, [name]))  # fmt: skip
+    out.rooms = out.boxes(rooms) if q['cell'] == 'Lathe' else []
+    return out
 
 
 def unplayed(q, unit, spec):
     """(moves of this job, '' or the first one that the machine would refuse because nobody has played its way). veto() of a unit says the same, but only when the job has come that far."""
-    L, on, rooms = make(q, unit, spec)['moves'], ways_of(q, unit, spec['list']), jobs.rooms(q, unit, spec)
+    L, rooms = make(q, unit, spec)['moves'], jobs.rooms(q, unit, spec)
+    on = ways_of(q, unit, spec['list'], rooms)
     at = dict.fromkeys(on.names, 0.0)
+    at |= {n: z for n, z in (spec.get('at') or {}).items() if n in at}
     tight = dict.fromkeys(at, TIGHT)
     for k, m in enumerate(L):
         b = at | {n: z for n, z in m['to'].items() if n in at}
@@ -451,6 +456,9 @@ class Maker:
         s.q, s.unit, s.name, s.par, s.base = q, unit, name, par, par
         s.sig, s.A = q['signals'], q['units'][unit]
         s.val = q['values'] | {k: v for k, v in par.items() if isinstance(v, (int, float))}
+        s.known = (
+            {}
+        )  # what fit() has found: a job begins while other units of its cell work, and the program may not stand still for that (run.py, ALIVE)
         s.rules = [
             r
             for r in q['rules']
@@ -508,13 +516,12 @@ class Maker:
         c = s.at['Gauge/C']
         return dict(h=s.spot('ball', s.at), n=[round(v, 3) + 0.0 for v in lie.turn(*d, -c)], c=c, hole=s.mid if row[2].endswith(('the hole', 'the ring')) else None)  # fmt: skip
 
-    def fit(s, r, row):
-        return (
-            re.fullmatch(r.get('station', '.*'), row[1])
-            and re.fullmatch(r.get('what', '.*'), row[2])
-            and re.fullmatch(r.get('act', '.*'), row[4])
-            and (not r.get('axis') or f"{s.unit}/{r['axis']}" in row[3])
-        )
+    def fit(s, row):
+        """The rules of steps.csv for this row."""
+        k = tuple(row[i] for i in (1, 2, 4))
+        if k not in s.known:
+            s.known[k] = [r for r in s.rules if r.get('station') not in ('start', 'end') and all(re.fullmatch(r.get(n, '.*'), t) for n, t in zip(('station', 'what', 'act'), k))]  # fmt: skip
+        return [r for r in s.known[k] if not r.get('axis') or f"{s.unit}/{r['axis']}" in row[3]]
 
     def say(s, r, q, on=1):
         return fill(r.get('say') or q.get('say' if on else 'say_off') or q.get('say') or '', s.par | dict(name=r.get('name', '')))  # fmt: skip
@@ -723,7 +730,7 @@ class Maker:
         """One played row: orders before it, the move, orders after it. ahead: the next ones. row[8]: a way of several pieces. row[9]: names that hold only for this row."""
         s.own = (len(row) > 9 and row[9]) or {}
         s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in s.own.items()}
-        fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
+        fit = s.fit(row)
         s.before, s.now, s.on_ring = (getattr(s, 'now', None) or row)[2], row, row[2].endswith('the ring')
         cut = None
         if s.place:
@@ -1000,8 +1007,7 @@ class Unit(trays.Orders, R.Machine):
         s.end = q['end']
         L = spec['list']
         s.rooms = jobs.rooms(s.q, s.unit, spec)
-        s.ways = ways_of(s.q, s.unit, L)
-        s.ways.rooms = s.ways.boxes(s.rooms) if s.q['cell'] == 'Lathe' else []
+        s.ways = ways_of(s.q, s.unit, L, s.rooms)
         s.last = None
 
     def give(s, job, spec):

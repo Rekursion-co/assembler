@@ -1,6 +1,6 @@
 """The program of the four cells, the axis cell and its lift against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
 
-python test_cells.py               the default, with three processes. The two mills alone took nine minutes on a busy computer
+python test_cells.py               the default, with three processes: 45 minutes on a busy computer
 python test_cells.py --long        every played list, every fault, 60 stops for each cell
 python test_cells.py Gauge         one cell, with one line for each fault
 
@@ -708,8 +708,7 @@ def over(film):
 def full(kind):
     """A motor of the first line in its real size: all sheets, all turns, the whole time of grinding. The other tests use small ones."""
     rig = Rig('Motors')
-    par = next(w[2] for w in rig.cell.q['work'] if w[1] == kind)
-    rig.add('full size', dict(list=kind, par=par))
+    rig.add('full size', next(spec for _, spec, _ in shop.first_line(rig.cell.q) if spec['list'] == kind))
     rig.S.going = True
     why = rig.run(40000.0) or ('' if rig.S.count()['done'] == 1 else str(rig.S.count()))
     return [f'{kind} in its real size: {why}'] if why else []
@@ -2714,27 +2713,89 @@ def queue(cell):
     out += [f'{cell}: a job of the first line cannot run: {w}' for w in sorted(odd)[:3]]
     if not rig.S.add('x', dict(list='never played', par={})):
         out.append(f'{cell}: takes a job that was never played')
-    if cell in (
-        'Mill',
-        'LongMill',
-    ):  # the programs of the line are held back (finding F04), so small ones go the same way from the plan to the machine
-        f, there = str(folder()), Rig(cell)
-        long = cell == 'LongMill'
-        par = {k: v for k, v in (blanks(f) if long else plates(f)).items() if k not in ('nc', 'name')} | dict(metal='alu', job=1)  # fmt: skip
-        there.cell.q = there.cell.q | dict(work=[['load 1' if long else 'pallet 1', 'bed at 60 mm' if long else 'mill', par, 5.0, 5.0]])  # fmt: skip
-        there.S.first_line(f)
-        out += [
-            f"{cell}: with the folder of its programs {r['name']} is refused: {r['why']}" for r in there.S.L if r['why']
-        ]
-        there.S.going = True
-        if why := there.run(2e4):
-            out.append(f'{cell}: a job from the plan does not run: {why}')
-        if there.S.count()['done'] != 1:
-            out.append(f'{cell}: a job from the plan is not done: {there.S.count()}')
     again = shop.shop(rig.cell, d)
     if [r['state'] for r in again.L] != [r['state'] for r in rig.S.L]:
         out.append(f'{cell}: the list on the disk is another one')
     return n, out
+
+
+def asked(q, L):
+    """(different jobs, their moves, what the machine would refuse on the way) of these jobs of a list."""
+    seen, n, bad = set(), 0, []
+    for r in L:
+        k = json.dumps({a: b for a, b in r['spec'].items() if a != 'nr'}, sort_keys=True)
+        if k in seen:
+            continue
+        seen.add(k)
+        one = [(next(iter(q['units'])), r['spec'])]
+        if q['cell'] == 'Motors':
+            one = [(c['unit'], shop.part(q, r['spec'], c)) for c in jobs.phases(q, r['spec']['list'])]
+        for unit, spec in one:
+            moves, why = cells.unplayed(q, unit, spec)
+            n += len(moves)
+            bad += [f"{r['name']}: {why}"] * bool(why)
+    return len(seen), n, bad
+
+
+def road(cell):
+    """The way of a job from the plan to the machine: run.py --list writes it on the disk, and the program of the cell reads it there. A test that fills in by hand what the plan forgets sees nothing (finding F214).
+    Every move of every job that may run is asked, the shortest job is played to its end, and a move that nobody has played has to be noticed.
+    """
+    import run
+
+    rig, f = Rig(cell), ''
+    if cell in (
+        'Mill',
+        'LongMill',
+    ):  # the programs of the line are held back (finding F04), so small ones go the same way
+        f, long = str(folder()), cell == 'LongMill'
+        par = {k: v for k, v in (blanks(f) if long else plates(f)).items() if k not in ('nc', 'name')} | dict(metal='alu', job=1)  # fmt: skip
+        rig.cell.q = rig.cell.q | dict(work=[['load 1' if long else 'pallet 1', 'bed at 60 mm' if long else 'mill', par, 5.0, 5.0]])  # fmt: skip
+    bad, path = [], folder() / f'{cell}.list'
+    fill = lambda: run.fill(rig.cell, path, f, some=cell == 'Gauge')[
+        0
+    ]  # noqa: E731  # most lists of that cell are not in the repository
+    why = fill()
+    if cell == 'Lift':
+        bad += [] if why else ['Lift: its trips stand on the list, and the axis cell orders them once more']
+        rig.S.first_line()
+    elif why:
+        return 0, 0, [f'{cell}: the list is not written: {why}']
+    else:
+        rig.S = shop.shop(rig.cell, path)
+        rig.S.care.rest()
+        if 'still stand' not in fill():
+            bad.append(f'{cell}: the work of a second line comes on a list that is not finished')
+    q, L = rig.cell.q, [r for r in rig.S.L if not r['why']]
+    if not L:
+        return 0, 0, [f'{cell}: no job of the plan may run']
+    n, moves, why = asked(q, L)
+    bad += [f'{cell}, from the plan: {w}' for w in why[:3]]
+    if cell != 'Motors':  # a motor in its real size takes long: full() plays them with --long
+        one = min(L, key=lambda r: (r['minutes'], r['nr']))
+        for r in rig.S.L:
+            rig.S.skip(r['nr']) if r is not one else None
+        rig.w.tray = jobs.params(q, one['spec']).get('code', 1)  # a person puts in the tray that the page asks for
+        rig.w.trays = [rig.w.tray] * 4
+        rig.S.going = True
+        why = rig.run(2e4)
+        if why or one['state'] != 'done':
+            bad.append(f"{cell}, {one['name']} from the plan: {why or one['state']}")
+    real = jobs.rows
+
+    def rows(*a):
+        out = copy.deepcopy(real(*a))
+        for r in [r for r in out if r[3]][1:2]:
+            r[3] = {n: z + math.copysign(1000.0, z) for n, z in r[3].items()}
+        return out
+
+    jobs.rows = rows
+    try:
+        if not asked(q, L[:1])[2]:
+            bad.append(f'{cell}: a move that nobody has played is not noticed')
+    finally:
+        jobs.rows = real
+    return n, moves, bad
 
 
 # --- all together ---
@@ -2837,6 +2898,8 @@ def work(job):
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
+    elif what == 'road':
+        out['n'], out['text'], out['bad'] = road(cell)
     else:
         i = int(what)
         spec = FILM[cell][i][1]
@@ -2886,7 +2949,7 @@ def main():
     J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
     J += [(c, k, long, bool(show)) for k in ('finding', 'clips') for c in ('Mill', 'LongMill') if c in names]
     J += [('LongMill', k, long, bool(show)) for k in ('metals', 'rods')] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
-    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'road', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -2938,6 +3001,8 @@ def main():
                 print(f"{r['cell']}: {r['n']} stops while the axes look for their home switches, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
+            elif r['what'] == 'road':
+                print(f"{r['cell']}: {r['n']} different jobs come from the plan with all that they need, {r['text']} moves, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             else:
                 if r['none'] is not None:
                     none[r['cell']].append(set(r['none']))
