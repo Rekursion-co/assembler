@@ -1,5 +1,7 @@
 # For the licensed electrician
 
+**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](../../FirstLine/Papers/README.md): use those for the first build.**
+
 Prepared from the design data. **Not checked by an electrician. Do not connect anything from this sheet alone.**
 
 - What it is: a line of 56 machines in one closed guard, about 205 motors in cabinets D1 and D2, 59 small terminal rails at the machines.

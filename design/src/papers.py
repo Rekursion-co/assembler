@@ -11,6 +11,9 @@ rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
 f = lambda v, d=0.0: float(v) if v not in ('', None) else d
 
 
+SECOND = '**For the whole line of 56 machines, the second line. The first line has its own papers in [FirstLine/Papers](%sFirstLine/Papers/README.md): use those for the first build.**'
+
+
 def wr(name, R, F=None):
     p = OUT / name
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -526,6 +529,8 @@ def electrician():
     w = sum(f(d['watts']) for d in D)
     t = f"""# For the licensed electrician
 
+{SECOND % '../../'}
+
 Prepared from the design data. **Not checked by an electrician. Do not connect anything from this sheet alone.**
 
 - What it is: a line of 56 machines in one closed guard, about {len(D)} motors in cabinets D1 and D2, {len(L)} small terminal rails at the machines.
@@ -604,7 +609,9 @@ def quotes():
     S.sort(key=lambda x: -x['expected_USD'])
     wr('Quotes/overview.csv', S)
     (OUT / 'Quotes/request.md').write_text(
-        """# Text for the quote requests
+        f"""# Text for the quote requests
+
+{SECOND % '../../'}
 
 **Not sent to anybody.** Our own expected prices stand only in [overview.csv](overview.csv): do not pass that file on.
 
@@ -1141,6 +1148,8 @@ def main():
     sheet = [
         '# Hazards, sheets for signature',
         '',
+        SECOND % '../',
+        '',
         'For the competent person. Each line is one entry of [hazards.csv](hazards.csv). Sign a line only after you have seen the evidence and the named tests have passed. '
         'An empty line means: not accepted. Nothing on these sheets is signed yet, and nobody may work on the line before all of them are.',
         '',
@@ -1170,6 +1179,8 @@ def main():
     (OUT / 'Risk_assessment.md').write_text(
         f"""# Risk assessment, draft for the consultant
 
+{SECOND % '../'}
+
 Method: ISO 12100, needed performance level by the risk graph of ISO 13849-1. Made from the design data. **Not reviewed, not signed. A competent person must check, complete and sign it before anybody works on the line.**
 
 - {len(R)} hazards: {', '.join(f'{k} {v}' for k, v in cnt.most_common())}. All in [hazards.csv](hazards.csv).
@@ -1196,6 +1207,8 @@ Method: ISO 12100, needed performance level by the risk graph of ISO 13849-1. Ma
     (OUT / 'Validation_plan.md').write_text(
         f"""# Validation plan, draft
 
+{SECOND % '../'}
+
 Done after wiring, before the first automatic run. Each line is signed in [validation.csv](validation.csv).
 
 {table([dict(no=a, function=b, how=c, passes_if=d) for a, b, c, d in VAL], ['no', 'function', 'how', 'passes_if'])}
@@ -1204,6 +1217,8 @@ Done after wiring, before the first automatic run. Each line is signed in [valid
     )
     (OUT / 'README.md').write_text(
         f"""# Papers
+
+{SECOND % '../'} Floor plan, fumes, hand steps, insulation test, inspection plan, trials and the test of the step drive serve both.
 
 Prepared for the people who must decide, sign, connect or measure. **Nothing here is signed, sent or measured yet.**
 

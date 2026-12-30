@@ -28,6 +28,7 @@ design/Gauge/lists/
 out/
 # made by cargo
 target/
+electronics/*/bin/
 
 # scratch data between build.py and draw.py
 design/Modules/*/src/look.json

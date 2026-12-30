@@ -16,15 +16,140 @@ Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s 
 
 ## 2. The control computer
 
-| Step | How |
+### From an empty computer, command by command
+
+**None of this has been tried on a real machine.** The names of the packages, the drivers and the tools were looked up in December 2026, and every Python package exists ready made for Python 3.13. No computer of the line has been bought. If a command answers something else than the text says, stop and find out why.
+
+| | Control computer PC1 | Vision computer PC2 | Computer of the cells |
+|---|---|---|---|
+| Name | `control` | `vision` | `cells` |
+| Address in the network of the line, proposed | 10.0.0.10 | 10.0.0.11, stands in `vision` of `site.json` | 10.0.0.12 |
+| Steps | all | 1, 2, 4 to 7, 10, 13 | all, with `factory@` in step 13 |
+
+Do the steps as your own user with `sudo`. In the commands `enp1s0` stands for the port LAN2, `enp2s0` for LAN1 and `enx00` for the adapter at the USB: put in the names that step 3 shows. The examples further down call LAN2 `eth1`.
+
+**1. System.** Install Debian 13 "trixie" for amd64 from the network image, without a desktop, with *SSH server* and *standard system utilities*. In the BIOS: start again by itself after a power cut, sleep states off, clock right.
+
+**2. Packages and, on PC1 and the computer of the cells, the real-time kernel:**
+
+```sh
+sudo apt update
+sudo apt install git python3-venv build-essential cmake usbutils linux-cpupower can-utils
+sudo apt install linux-image-rt-amd64 linux-headers-rt-amd64     # not on the vision computer
+sudo reboot
+uname -v                                                        # must say PREEMPT_RT
+```
+
+**3. Which port is which.** Plug one lead in at a time and look which name says `state UP`. Write the names on the housing.
+
+```sh
+ip -br link
+```
+
+**4. Network.** Put this into `/etc/network/interfaces`, with your names. The two ports of the drives get no address. Then `sudo systemctl restart networking`.
+
+```text
+auto enx00
+iface enx00 inet static
+    address 10.0.0.10/24
+
+auto enp1s0
+iface enp1s0 inet manual
+    up ip link set dev enp1s0 up
+    up sysctl -q -w net.ipv6.conf.enp1s0.disable_ipv6=1
+
+auto enp2s0
+iface enp2s0 inet manual
+    up ip link set dev enp2s0 up
+    up sysctl -q -w net.ipv6.conf.enp2s0.disable_ipv6=1
+```
+
+The computer needs the internet only for steps 1, 2 and 5 to 9. Give it none afterwards.
+
+**5. User and files.** The user `factory` runs the program. The groups give it the serial lines and the cameras.
+
+```sh
+sudo adduser --disabled-password --gecos '' factory
+sudo usermod -aG dialout,video factory
+sudo install -d -o factory -g factory /opt/assembler
+sudo -u factory git clone https://github.com/rekursion-co/assembler.git /opt/assembler
+sudo -u factory git -C /opt/assembler checkout <the version that was agreed>
+```
+
+**6. Python with its own packages.** Debian does not let `pip` change the Python of the system. So the program gets a folder of its own, and `factory.service` uses it.
+
+```sh
+sudo -u factory python3 -m venv --copies /opt/assembler/venv
+sudo -u factory /opt/assembler/venv/bin/python3 -m pip install -r /opt/assembler/requirements.txt pysoem==1.1.12 pyserial==3.5
+```
+
+**7. Right to use the network card**, only for the Python of this folder. Do it again after step 6 was done again.
+
+```sh
+for p in python python3; do sudo setcap cap_net_raw,cap_net_admin,cap_sys_nice=ep /opt/assembler/venv/bin/$p; done
+```
+
+**8. Serial lines.** `lsusb` must show the converter as `1a86:55d9`. If `ls /dev/ttyCH9344USB* /dev/ttyUSB*` shows nothing, the kernel has no driver for its chip CH348. Then build the one of its maker. Build it again after each new kernel.
+
+```sh
+git clone https://github.com/WCHSoftGroup/ch9344ser_linux && cd ch9344ser_linux/driver
+make && sudo make install
+sudo cp /opt/assembler/design/Control/99-assembler.rules /etc/udev/rules.d/
+sudo udevadm control --reload && sudo udevadm trigger
+ls -l /dev/assembler/                                           # line1 to line8
+```
+
+Then join a stick USB to RS485 with line 1 and send a word both ways, to see that line 1 is the pair of screws that you think.
+
+**9. Tool that writes the numbers of the drives** (section 4). `pysoem` does not bring it.
+
+```sh
+git clone --branch v1.4.0 https://github.com/OpenEtherCATsociety/SOEM && cd SOEM
+cmake -S . -B build && cmake --build build
+sudo cp build/test/linux/eepromtool/eepromtool /usr/local/bin/
+```
+
+If a warning stops the build, take the word `-Werror` out of its `CMakeLists.txt`.
+
+**10. Work as the user of the program.** All commands below start like this. `python` is then the one of step 6.
+
+```sh
+sudo -iu factory
+source /opt/assembler/venv/bin/activate
+cd /opt/assembler/design/Control
+python run.py --test                                            # must end with: wrong 0
+python run.py --templates                                       # writes site.json and cameras.csv
+```
+
+**11. Fill in `site.json`**: `ethercat_card` LAN2, `ethercat_back` LAN1, `lines` as `ls /dev/assembler` shows them. On the computer of the cells: for each cell its own network card, its lines and `can0`. CAN needs `sudo ip link set can0 up type can bitrate 1000000` after each start.
+
+**12. First answer of the hardware, motors without 48 V:** `python run.py --drives` lists the drives that should be there. Sections 3 and 4 give modules and drives their numbers. Then measure the computer for an hour, see below.
+
+**13. Start by itself.** Only after section 7, when the signatures are there:
+
+```sh
+cd /opt/assembler/design/Control
+sudo cp factory.service /etc/systemd/system/                    # control computer
+sudo cp vision.service /etc/systemd/system/                     # vision computer
+sudo cp factory@.service /etc/systemd/system/                   # computer of the cells
+sudo systemctl daemon-reload
+sudo systemctl enable --now factory                             # or vision, or factory@Motors factory@Mill factory@Lathe factory@Gauge
+journalctl -u factory -f                                        # what the program says
+```
+
+**14. The first motion** is section 5: one machine on the bench with `bench.py`, not on the line, with the stop button in reach and nothing under a hanging axis.
+
+### What has to be true
+
+| What | How |
 |---|---|
-| Operating system | Linux with a real-time kernel (PREEMPT_RT). Both network ports of the computer PC1 belong to the drives: LAN2 goes to the first one, LAN1 comes back from the last one. Everything else hangs on the network port N1 at its USB. `ip link` shows what Linux calls the ports: write LAN2 to `ethercat_card` and LAN1 to `ethercat_back` in `site.json` |
-| Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
-| Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
+| Operating system | Linux with a real-time kernel (PREEMPT_RT), step 2. Both network ports of the computer PC1 belong to the drives: LAN2 goes to the first one, LAN1 comes back from the last one. Everything else hangs on the network port N1 at its USB. `ip link` shows what Linux calls the ports: write LAN2 to `ethercat_card` and LAN1 to `ethercat_back` in `site.json` |
+| Packages | `pysoem==1.1.12`, `pyserial==3.5` and the ones from `requirements.txt`, in the environment of step 6 |
+| Right to use the network card | Step 7 for commands by hand. The service has the right by itself |
 | Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
 | Which machines are there | `installed` in `site.json`. It starts with the 33 machines of the first line. 17 others wait for the second line, and 6 are [options](../../docs/options.md), see [first_line.csv](../../planning/first_line.csv). Add a name when its machine stands in the line |
 | Code for the page | `site.json` holds a random `page_code`. The page asks for it before it takes an order. *Stop* works without it. If you empty it, the page answers only on this computer |
-| Start by itself | Copy `factory.service` to `/etc/systemd/system/`, set the folder and the user in it, `systemctl enable factory` |
+| Start by itself | Step 13. Another folder or user: change it in the three service files |
 
 A program that starts by itself does not move anything. Every machine waits for *Reset* and *Start* from a person.
 
@@ -56,7 +181,7 @@ The 100 ms are how the chips of this bus are delivered, not a value from the man
 
 ```sh
 sudo systemctl stop factory
-sudo systemd-run --pty --working-directory=/opt/assembler/design/Control -p User=factory -p AmbientCapabilities="CAP_NET_RAW CAP_NET_ADMIN CAP_SYS_NICE" -p LimitRTPRIO=80 -p CPUSchedulingPolicy=rr -p CPUSchedulingPriority=40 python3 -B run.py --pace
+sudo systemd-run --pty --working-directory=/opt/assembler/design/Control -p User=factory -p AmbientCapabilities="CAP_NET_RAW CAP_NET_ADMIN CAP_SYS_NICE" -p LimitRTPRIO=80 -p CPUSchedulingPolicy=rr -p CPUSchedulingPriority=40 /opt/assembler/venv/bin/python3 -B run.py --pace
 ```
 
 - For a cell put its name in between: `run.py Motors --pace`. Each computer is measured for itself.
@@ -105,7 +230,7 @@ Write rail and slot on the module. The load cell and temperature modules (LC3, T
 
 ## 4. Give every drive its place
 
-Each drive carries a number in its memory. `python run.py --drives` lists the drives in the order of the cable, with place, name, number, kind and machines. SOEM comes with a tool that writes the number:
+Each drive carries a number in its memory. `python run.py --drives` lists the drives in the order of the cable, with place, name, number, kind and machines. The tool of step 9 in section 2 writes the number:
 
 ```sh
 eepromtool eth1 1 -walias 1       # place on the cable, then the number from the list
@@ -402,4 +527,13 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 
 ## Backup
 
-The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day.
+The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv`, `release.csv` with the signatures, `registers*.json`, `ring.json` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day, onto a disk that is not in this computer.
+
+**Putting it back**, for example on the spare computer. Try it once before you need it:
+
+1. Do steps 1 to 9 of section 2. Take the same version of the files as before: `git -C /opt/assembler log -1` belongs on the box of the backup disk.
+2. Stop the program: `sudo systemctl stop factory`. Copy the newest folder of the backup over the program: `cp -a FOLDER/2027-05-31_180000/. /opt/assembler/design/Control/`
+3. Look at the names in `site.json`: another computer calls its network ports differently.
+4. `python run.py --check` must name nothing that was there before. `python release.py` must show the signatures. If it says that the list has changed, the files have another version than the signatures.
+5. Measure the computer with `run.py --pace`. This is the one thing that the backup does not hold, because it belongs to the computer.
+6. `python ring.py`, then start each machine alone and look at its first move before a real job.
