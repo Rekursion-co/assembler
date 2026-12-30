@@ -121,7 +121,7 @@ Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
 Lathe,clinch stud M4x12,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,clinch stud M6x16,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,collet nut ER40,3900-0649,,,the title says bearing type: ask whether the ring turns on balls
-Lathe,collets ER40 and ER20,er40d10 and its other sizes,,,"a set from 4 to 26 mm, and 28 and 30 mm as single pieces"
+Lathe,collets ER40 and ER20,er40d10 and its other sizes,,https://www.ebmia.pl/tuleje-er/39969-tuleja-zaciskowa-er40d10.html,"a set from 4 to 26 mm, and 28 and 30 mm as single pieces"
 Lathe,"coolant concentrate, 1 l",,,,"any shop: synthetic, for grinding, free of oil"
 Lathe,coolant filter,551-USWS-2510-20,,,the housing of 10 inch and the magnet 25x20x3 are bought with it. Drawn as 130 mm round and 300 mm high
 Lathe,coupling,CXGA-1-D26-d8-e10,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
@@ -205,8 +205,8 @@ Mill,chip bins,,,,"made here: bin 234 x 233 x 520 mm of part 203, twice, and a l
 Mill,class D fire extinguisher,ceasefire-class-d,,,the one of 6 kg. Ask for the Australian approval
 Mill,"contact glue, 30 ml",,,,any shop: any contact glue for felt and rubber
 Mill,"coolant with inhibitor, 1 l",,,,any shop: for aluminium and copper
-Mill,coupling,CXGA-1-D26-d8-e10,,,
-Mill,coupling small,CXGA-1-D19-d5-e8,,,
+Mill,coupling,CXGA-1-D26-d8-e10,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
+Mill,coupling small,CXGA-1-D19-d5-e8,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
 Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
 Mill,dowel pin 3x20,ISO 8734 3x20,,,
 Mill,dowel pin 5x24,ISO 8734 5x24,,,
@@ -252,7 +252,7 @@ Mill,spindle shaft,,,,"ask: Please quote one spindle shaft of C45 to our drawing
 Mill,strap loop,,,,"any shop: webbing 30 mm wide, 0.2 m, and two rivets"
 Mill,suction nozzle,KBE2807720K,,,
 Mill,tie rod M16,M20230.160.1000,,,"four rods of 1 m, cut to 616 mm"
-Mill,tool clip ISO 20,,,,"made here from a plate of POM-C of 12 mm: sheet in design/Mill/clip/build"
+Mill,tool clip ISO 20,,,,made here from a plate of POM-C of 12 mm: sheet in design/Mill/clip/build
 Mill,tool holder ISO 20 ER16,32678,,,
 Mill,pull stud ISO 20 M8,356531104987,,,
 Mill,tool setter,tool-setter,,,
@@ -291,7 +291,7 @@ Motors,ceramic fibre insulation,RCF-BLT-1260/MTR,,,"25 mm thick, one metre"
 Motors,clamp ring 8 mm,DIN 705 A 8,,,
 Motors,collimator of the laser cutting head,,,,with: laser cutting head
 Motors,"contact glue, 30 ml",,,,any shop: any contact glue for felt and rubber
-Motors,coupling,"CXGA-1-D26-d5-e10 for the M42, CXGA-1-D26-d8-e10 for the M57",,,
+Motors,coupling,"CXGA-1-D26-d5-e10 for the M42, CXGA-1-D26-d8-e10 for the M57",,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
 Motors,crossed roller ring RU42,RU42UUCC0P5,,,
 Motors,die spring 10x5x25 extra heavy,ISO 10243 10x5x25,,,"10 outside, 5 inside, 25 long, 36.8 N/mm. Price of JLCMC ATHB, sizes and rate of Lesjofors 4-10025-5381"
 Motors,"double-sided tape 10 mm, 5 m",,,,"any shop: thin, without foam"
