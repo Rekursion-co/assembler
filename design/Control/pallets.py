@@ -10,10 +10,11 @@ and never "nothing to do".
 
 The second look reads design/Mill/data/pallets.csv, clamps.csv and work.csv as they are and takes nothing from plan.py: does each blank stand on the pallet and beside no
 other one, do the axes reach all its places, and does the spindle with all that hangs on it pass its neighbours, the bars and the jaws?
+Does each blank lean on a bar, and is it held (leaning(), for the pallets of the long mill as well)?
 And it follows every piece from pallet to pallet through sheet.csv: is each side cut once, in an order that sides.csv allows, and has a person the time to turn it over between two of them?
 """
 
-import collections as C, inspect, os, pathlib, sys, zlib
+import collections as C, inspect, os, pathlib, re, sys, zlib
 
 H = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(H), str(H.parent / 'Mill/src')]
@@ -157,6 +158,82 @@ def look(rows, clamps, work, room=None):
     return bad
 
 
+def leaning(rows, clamps, work, thicker, what='pallet'):
+    """Does every blank lean on a bar or on the stop, with a jaw that reaches it, and does every bar find its groove and its threads? The same rule as in verify (milling.clamp_places), for the pallets of both mills.
+    A row that stands before no bar is pushed forwards into the air by its own clamps. That happened when all blanks in front of a row went to another machine and their bar went with them.
+    """
+    P_ = {r['name']: float(r['value']) for r in B.rd(D / 'Mill/inputs/pallet.csv')}
+    size, bad, bars = {r['program']: [float(r[k]) for k in 'xyz'] for r in work}, [], C.defaultdict(list)
+    whole = lambda v: abs(v - round(v)) < 1e-6  # noqa: E731
+    half = P_['jaw_wide'] / 2
+    for r in clamps:
+        bars[r['pallet']].append(r)
+    for r in rows:
+        name, own, stop = f"{what} {r['pallet']}", {}, P_['stop_deep']
+        for q in bars.pop(r['pallet'], ()):
+            row, front, screws = float(q['row']), float(q['bar']), [float(u) for u in q['screws'].split()]
+            if abs(row - stop) > 1e-6:
+                bad.append(f'{name}: the row at {row:g} leans on no bar')
+            stop = front
+            step = (front - P_['bar_deep'] / 2 - P_['hole_first_v']) / P_['raster']
+            C_ = [(u - P_['hole_first_u']) / P_['hole_each'] for u in screws]
+            if not whole(step) or step < 0 or front > P_['wide']:
+                bad.append(f'{name}: no groove for a bar at {front:g}')
+            elif len(C_) < 5 or not all(whole(c) and 0 <= c < P_['holes'] and round(c - step) % P_['families'] == 0 for c in C_):  # fmt: skip
+                bad.append(f'{name}: no threads for the bar at {front:g}')
+            jaws = [(int(i), float(u)) for i, u in (w.split(':') for w in q['clamps'].split())]
+            if len({u for _, u in jaws}) < len(jaws) or len(jaws) > P_['row_clamps']:
+                bad.append(f'{name}: {len(jaws)} clamps in the bar at {front:g}')
+            own[row] = front, jaws
+        blanks = []
+        for q in r['programs'].split('|'):
+            f, _, at = q.partition('@')
+            u, v, *turn = (float(w) for w in at.split(','))
+            x, y, z = size[f]
+            blanks.append((f, u, v, *((min(x, y), max(x, y)) if turn else (max(x, y), min(x, y))), z + thicker.get(f, 0.0)))  # fmt: skip
+        for i, (f, u, v, a, b, high) in enumerate(blanks, 1):
+            front, jaws = next((own[k] for k in own if abs(k - v) < 1e-6), (None, ()))
+            if front is None:
+                bad.append(f'{name}, {f}: stands behind no bar')
+                continue
+            if not P_['play'] - 1e-6 <= front - P_['bar_deep'] - v - b <= P_['stroke']:
+                bad.append(f'{name}, {f}: a jaw would have to stand out {front - P_["bar_deep"] - v - b:.1f} mm')
+            top = P_['board'] + high
+            if r['empty_above'] != '1' and (top > 100 or v < 32 and top > 72):
+                bad.append(f'{name}, {f}: is too high for the store')
+            mine = [c for k, c in jaws if k == i]
+            if not mine:
+                bad.append(f'{name}, {f}: no clamp holds it')
+            for c in mine:
+                k = (c - P_['clamp_first']) / P_['clamp_each']
+                on = u + half + 0.9 <= c <= u + a - half - 0.9 if a >= 2 * half + 2 else abs(c - u - a / 2) < 1.6
+                other = any(o[2] == v and j != i and c + half + 0.5 > o[1] and c - half - 0.5 < o[1] + o[3] for j, o in enumerate(blanks, 1))  # fmt: skip
+                if not whole(k) or not 0 <= k < P_['clamps'] or not on or other:
+                    bad.append(f'{name}, {f}: the clamp at {c:g} misses it')
+    return bad + [f'{what} {n} has bars and no blanks' for n in bars]
+
+
+def enough(rows, clamps):
+    """Are there bars for six pallets that follow each other, three in the cell and three that a person fills?"""
+    have = next(int(float(r['pieces'])) for r in B.rd(D / 'Mill/inputs/more.csv') if r['item'] == 'bars with clamps')
+    n = C.Counter(r['pallet'] for r in clamps)
+    L = [n[r['pallet']] for r in rows]
+    bad = [f"pallet {r['pallet']} has {n[r['pallet']]} bars, and pallets.csv says {r['bars']}" for r in rows if int(r['bars']) != n[r['pallet']]]  # fmt: skip
+    return bad + [f"from pallet {rows[i]['pallet']} on, six pallets need {sum(L[i : i + 6])} bars, and there are {have}" for i in range(len(L)) if sum(L[i : i + 6]) > have]  # fmt: skip
+
+
+def held():
+    """leaning() for the pallets of the mill cell and for those that go on the bed of the long mill."""
+    out = []
+    for cell in ('Mill', 'LongMill'):
+        p = D / cell / 'data'
+        T = [B.rd(p / f'{n}.csv') for n in ('pallets', 'clamps', 'work')]
+        f = p / 'flanks.csv'
+        thicker = {r['program']: float(r['thicker'] or 0) for r in (B.rd(f) if f.exists() else ())}
+        out += leaning(*T, thicker, 'pallet' if cell == 'Mill' else 'long mill, pallet')
+    return out + enough(*plan()[:2])
+
+
 def follow(rows, sheet, sides, work):
     """What is wrong with the ways of the pieces. sheet: which piece stands in which place of which pallet, sides: the order in which its sides have to be cut."""
     bad, way = [], C.defaultdict(list)
@@ -227,7 +304,7 @@ def times(rows, have):
 
 
 def check():
-    q, bad = cells.load('Mill'), look(*plan()) + follow(*ways())
+    q, bad = cells.load('Mill'), look(*plan()) + held() + follow(*ways())
     have = {r['name']: r for r in B.rd(OUT)} if OUT.exists() else {}
     want = marks(q)
     names = {f"pallet {r['pallet']}" for r in plan()[0]}
@@ -301,6 +378,29 @@ def test():
         got = look(*L)
         seen.append(len(got) > len(none))
         print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(none)} more")
+    # what holds the blanks
+    thicker = {r['program']: float(r['thicker'] or 0) for r in B.rd(D / 'Mill/data/flanks.csv')}
+    plain = held()
+    print(f'bars and clamps of both mills without a planted mistake: {len(plain)}', *plain[:3], sep='\n  ')
+    three = next(p for p, n in C.Counter(r['pallet'] for r in clamps).items() if n > 2)
+    bar = lambda L, k=1: [r for r in L[1] if r['pallet'] == three][k]  # noqa: E731
+    first = lambda text, by: re.sub(r':(\d+)', lambda m: f':{int(m[1]) + by}', text, count=1)  # noqa: E731
+    for what, change in {
+        'a bar taken away in front of a row': lambda L: L[1].remove(bar(L, 0)),
+        'a bar without clamps taken away in front of a row': lambda L: L[1].remove(next(r for r in L[1] if not r['clamps'])),  # fmt: skip
+        'a bar 2 mm beside its groove': lambda L: bar(L).update(bar=f"{float(bar(L)['bar']) + 2:g}"),
+        'a bar that has lost its clamps': lambda L: bar(L).update(clamps=''),
+        'the screws of a bar in the columns of another one': lambda L: bar(L).update(screws=' '.join(str(int(u) + 20) for u in bar(L)['screws'].split())),  # fmt: skip
+        'a clamp 10 mm beside its place': lambda L: bar(L).update(clamps=first(bar(L)['clamps'], 10)),
+        'six pallets with more bars than there are': lambda L: [L[1].append(dict(r, pallet=p)) for r in L[1][:3] for p in ('200', '201')],  # fmt: skip
+        'two clamps in one place': lambda L: bar(L).update(clamps=bar(L)['clamps'] + ' ' + bar(L)['clamps'].split()[0]),
+        'a blank that is 6 mm thinner than its row': lambda L: [r.update(y=str(float(r['y']) - 6), x=str(float(r['x']) - 6)) for r in L[2]],  # fmt: skip
+    }.items():
+        L = copy.deepcopy([rows, clamps, work])
+        change(L)
+        got = enough(*L[:2]) if what.startswith('six') else leaning(*L, thicker)
+        seen.append(len(got) > len(plain))
+        print(f"  {'yes' if seen[-1] else 'NO '} {what}: {len(got) - len(plain)} more")
     # pieces on their way from pallet to pallet
     L = ways()
     plain = follow(*L)

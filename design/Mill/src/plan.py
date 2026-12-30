@@ -89,6 +89,16 @@ def behind(deep):
     return math.ceil((deep + B['bar_deep'] + B['play']) / B['raster'] - 1e-9) * B['raster']
 
 
+def lone(rows):
+    """[(where the bar before it ends, its stop face)] of each bar that presses on nothing. --keep may take away all blanks in front of a row, and this row still leans on the bar behind them."""
+    out, at = [], B['stop_deep']
+    for row in sorted(rows, key=lambda row: row['v']):
+        if row['v'] > at + 1e-6:
+            out.append((at, row['v']))
+        at = row['v'] + behind(row['deep'])
+    return out
+
+
 def places(r):
     """How this blank can stand on a pallet: [(along u, along v, number of clamps, marks)], the best way first.
     Marks: ',90' if it is turned, because a tool would touch a bar beside its long side."""
@@ -228,10 +238,10 @@ def in_line(discs):
     return dict(zip((m for m in METALS if m in ways), best))
 
 
-def clash(p, q):
-    """Would the spindle hit blank q while it cuts blank p? Both lie on the same pallet."""
+def clash(p, q, loose=0.0):
+    """Would the spindle hit blank q while it cuts blank p? Both lie on the same pallet. loose: mm that do not count, because the places in pallets.csv are rounded."""
     for x0, y0, x1, y1 in space.shadows(CELL, p['program'], p['short'], p['turned'], UNDER, UNDER + q['high']):
-        if x0 < q['u'] + q['a'] - p['u'] and x1 > q['u'] - p['u'] and y0 < q['v'] + q['b'] - p['v'] and y1 > q['v'] - p['v']:  # fmt: skip
+        if x0 < q['u'] + q['a'] - p['u'] - loose and x1 - loose > q['u'] - p['u'] and y0 < q['v'] + q['b'] - p['v'] - loose and y1 - loose > q['v'] - p['v']:  # fmt: skip
             return True
     return False
 
@@ -239,14 +249,14 @@ def clash(p, q):
 _CLEAR = {}
 
 
-def alone(rows):
+def alone(rows, loose=0.0):
     """Does the spindle reach every blank of these rows without hitting another one? Pairs that were looked at before are not looked at again."""
     L = [s for row in rows for s in row['sides']]
     for i, p in enumerate(L):
         for q in L[i + 1 :]:
-            key = (p['program'], p['turned'], q['program'], q['turned'], round(q['u'] - p['u'], 2), round(q['v'] - p['v'], 2))  # fmt: skip
+            key = (p['program'], p['turned'], q['program'], q['turned'], round(q['u'] - p['u'], 2), round(q['v'] - p['v'], 2), loose)  # fmt: skip
             if key not in _CLEAR:
-                _CLEAR[key] = not clash(p, q) and not clash(q, p)
+                _CLEAR[key] = not clash(p, q, loose) and not clash(q, p, loose)
             if not _CLEAR[key]:
                 return False
     return True
@@ -573,7 +583,7 @@ def again(good):
 
     def weigh(p):
         L = [s for row in p.rows for s in row['sides']]
-        p.kg = OWN['pallet'] + OWN['bar'] * len(p.rows) + sum(s['kg'] for s in L)
+        p.kg = OWN['pallet'] + OWN['bar'] * (len(p.rows) + len(lone(p.rows))) + sum(s['kg'] for s in L)
         p.high, p.cut, p.pieces = max((s['high'] for s in L), default=0.0), set().union(*(s['cut'] for s in L)), {s['piece'] for s in L}  # fmt: skip
 
     for r in rows:
@@ -598,7 +608,7 @@ def again(good):
         weigh(p)
         p.may_be_high = not L or p.empty_above()
         # the probe may ask for more room than when this pallet was planned
-        if not alone(p.rows) or laid(p.rows) is None or any(not s['box'][0] - 1e-6 <= s['u'] <= s['box'][2] + 1e-6 for s in L):  # fmt: skip
+        if not alone(p.rows, 0.01) or laid(p.rows) is None or any(not s['box'][0] - 1e-6 <= s['u'] <= s['box'][2] + 1e-6 for s in L):  # fmt: skip
             crowded.append(p)
         if not jobs or jobs[-1][4] != int(r['job']):
             jobs.append((r['metal'], int(r['disc']) - 1, [], 0, int(r['job'])))
@@ -651,8 +661,9 @@ def again(good):
 
     def enough():
         """Are there bars for this many rows?"""
-        n = [len(p.rows) for _, p in line]
-        return max(sum(n[i : i + AT_ONCE]) for i in range(len(n))) <= BARS and all(sum(len(p.rows) for p in q[2]) <= BARS * 9 // 16 for q in jobs)  # fmt: skip
+        many = lambda p: len(p.rows) + len(lone(p.rows))  # noqa: E731
+        n = [many(p) for _, p in line]
+        return max(sum(n[i : i + AT_ONCE]) for i in range(len(n))) <= BARS and all(sum(many(p) for p in q[2]) <= BARS * 9 // 16 for q in jobs)  # fmt: skip
 
     def takes(p, s):
         old = p.rows, p.kg, p.high, p.cut, p.pieces
@@ -818,6 +829,9 @@ def main():
     save(jobs, wait, good, of, alone_, count, hours, gone)
 
 
+IDLE = 'without clamps: the blanks behind it lean on this bar, and nothing stands in front of it any more'
+
+
 def save(jobs, wait, good, of, alone_, count, hours, gone):
     first = {k: i for i, k in enumerate(dict.fromkeys(q[:2] for q in jobs), 1)}
     rows, bars, sheet, each = [], [], [], collections.defaultdict(lambda: [0.0, 0.0, 0, 0])
@@ -834,9 +848,10 @@ def save(jobs, wait, good, of, alone_, count, hours, gone):
         cut = sum(s['seconds'] for s in sides)
         fixed = P['swap_s'] + (len(p.cut) + 1) * P['change_s'] + len(sides) * P['probe_s']
         area = sum(s['a'] * s['b'] for s in sides) / (B['long'] * B['wide'])
-        rows.append(dict(pallet=i, job=of_job[i - 1], metal=metal, blanks=len(sides), bars=len(p.rows), clamps=sum(r['clamps'] for r in p.rows), disc=first[metal, k], cutters=' '.join(sorted(p.cut)),
+        idle = lone(p.rows)
+        rows.append(dict(pallet=i, job=of_job[i - 1], metal=metal, blanks=len(sides), bars=len(p.rows) + len(idle), clamps=sum(r['clamps'] for r in p.rows), disc=first[metal, k], cutters=' '.join(sorted(p.cut)),
                          high=max(s['high'] for s in sides), kg=round(p.kg, 1), empty_above=int(p.empty_above()), covered=round(area, 3), cut_s=round(cut), other_s=round(fixed),
-                         people_s=round(60 * (P['load_min'] + P['people_min'] * len(sides))),
+                         people_s=round(60 * (P['load_min'] + P['people_min'] * len(sides) + P['bar_min'] * len(idle))),
                          programs='|'.join(f'{s["program"]}@{s["u"]:g},{row["v"]:g}{s["marks"]}' for row in p.rows for s in row['sides'])))  # fmt: skip
         k = 0
         for row in p.rows:
@@ -847,11 +862,13 @@ def save(jobs, wait, good, of, alone_, count, hours, gone):
                 sheet.append(dict(pallet=i, place=k + j, piece=s['piece'], part=s['part'], up=turn[1] + ('+' if turn[2] == 'p' else '-') if turn else '', u=f'{s["u"]:g}', v=f'{row["v"]:g}', turned=int(s['turned']), blank=' x '.join(s['size']), takes_off=f'{s["face"]:g}', side=f'{L.index(i) + 1} of {len(L)}', next=L[L.index(i) + 1] if L[-1] != i else ''))  # fmt: skip
             k += len(row['sides'])
             front = row['v'] + behind(row['deep'])
-            bars.append(dict(pallet=i, row=row['v'], bar=front, screws=' '.join(f'{u:g}' for u in threads(front)), clamps=tight))  # fmt: skip
+            screws = lambda front: ' '.join(f'{u:g}' for u in threads(front))  # noqa: E731
+            bars += [dict(pallet=i, row=a, bar=b, screws=screws(b), clamps='', note=IDLE) for a, b in idle if b == row['v']]  # fmt: skip
+            bars.append(dict(pallet=i, row=row['v'], bar=front, screws=screws(front), clamps=tight, note=''))
         for s in sides:
             e = each[s['program'].split('/')[0], s['part']]
             e[0] += s['seconds'] + fixed / len(sides)
-            e[1] += P['people_min'] * 60 + P['load_min'] * 60 / len(sides)
+            e[1] += P['people_min'] * 60 + (P['load_min'] + P['bar_min'] * len(idle)) * 60 / len(sides)
             e[2] += 1
             e[3] += int(s['hand'])
     write('clamps.csv', bars)
