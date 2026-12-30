@@ -282,7 +282,7 @@ def electrician(S):
     filt = next(
         (r for r in O if re.search('EMC filter|FN3280', r['item'] + r['what']) and '36' in r['specification']), None
     ) or find('EMC filter')
-    feed = find('breaker C[0-9]+ 3P')
+    feed = next({'item': r['kind']} for r in S.rd(pf + 'layout.csv') if (r['cabinet'], r['device']) == ('power', 'FC'))  # not the main breaker, which looks alike on the order list
     kA = sorted(
         {
             m[1]
@@ -388,7 +388,7 @@ To fill in: [mains.csv](mains.csv). All currents are calculated for the state "{
 ## Say yes or no to these
 
 1. {top['phase']} carries {f(top['together_A']):g} A of the {top['breaker_of_the_building_A']} A that we assume. Is that enough for cables, filter and breaker in lasting use, or do you want a larger supply?
-2. The main breaker in our power cabinet is larger than the breaker of the building. It protects nothing that the building does not protect already. Which size do you want?
+2. The main breaker in our power cabinet is a C32. It protects our filter, our contactors and wires of 6 mm2. With a fuse or breaker of 32 A in the building both can open at a short circuit. Do you agree with C32, or do you want another size or a larger feed?
 3. The feed of the cells ({feed['item']}) and the breaker of the building can both open at a short in the cells. Do you want a smaller one here?
 4. Our breakers can switch off {' or '.join(kA)} kA. Nobody has calculated a short circuit. Is the measured fault current lower?
 5. Each residual device carries several supplies with filters, the worst one {most:g} mA. Is that low enough?

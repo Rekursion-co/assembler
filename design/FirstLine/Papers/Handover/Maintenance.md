@@ -53,38 +53,38 @@ What should lie on the shelf at the hand-over. The spare parts are **not** in th
 
 | Part | Used by | Keep | Unit | Lines of order.csv | Why | Basis |
 |---|---|---|---|---|---|---|
-| Toothed belts S3M, one of each length | line | one of each length |  | 41 42 43 44 45 46 47 541 542 543 544 545 614 615 616 | One torn belt stops a machine for as long as the shop needs to send one | assumption |
+| Toothed belts S3M, one of each length | line | one of each length |  | 41 42 43 44 45 46 47 544 545 546 547 548 617 618 619 | One torn belt stops a machine for as long as the shop needs to send one | assumption |
 | Open belt HTD5M, 25 mm | line, N01 and H-Polymer | 3 | m | 73 | The belt carries a load | assumption |
-| Belts of the conveyors T5 and flat belts | line | one of each length |  | 617 618 619 620 621 622 623 645 646 | Rubbing wear at the edges | assumption |
-| Belts GT3 of the cells | cells | one of each length |  | 848 923 1080 1096 1184 1236 | As above | assumption |
+| Belts of the conveyors T5 and flat belts | line | one of each length |  | 620 621 622 623 624 625 626 648 649 | Rubbing wear at the edges | assumption |
+| Belts GT3 of the cells | cells | one of each length |  | 845 920 1077 1093 1181 1233 | As above | assumption |
 | Suction cups | line | one set |  | 87 88 89 90 | A torn cup lets a part fall | assumption |
-| Suction nozzles | N08 | 1 | set | 562 | The tip wears and clogs | assumption |
-| Vacuum pump motors with head | line | 1 | piece | 748 749 750 751 752 753 953 1130 1238 | A pump that fails stops every machine on its tank | assumption |
-| Fuses, each size | line and cells | the spare ones on the order list |  | 218 219 220 221 222 223 | The order list has one spare for two | data |
+| Suction nozzles | N08 | 1 | set | 565 | The tip wears and clogs | assumption |
+| Vacuum pump motors with head | line | 1 | piece | 751 752 753 754 755 756 950 1127 1235 | A pump that fails stops every machine on its tank | assumption |
+| Fuses, each size | line and cells | the spare ones on the order list |  | 221 222 223 224 225 226 1686 | The order list has one spare for two | data |
 | Fan with filter mats | cabinets | 5 | mats of each size | 75 | A blocked mat makes the cabinet too warm | assumption |
-| Thermocouple | N09, H-Polymer | 2 | pieces | 226 | A broken one stops the oven | assumption |
+| Thermocouple | N09, H-Polymer | 2 | pieces | 230 | A broken one stops the oven | assumption |
 | Saw blade 140 mm | H-Stock-saw | 2 | pieces | 7 | Wears | assumption |
-| Crimp die and punch | N07 | 1 | set | 635 | A worn die makes bad crimps that look good | assumption |
-| Computer of the line | line and cameras | 1 | piece | 197 | The same one runs the line and the cameras. Set it up and try it with a backup before it goes on the shelf, design/Control/START.md. Without it a broken computer stops everything until one comes from China | assumption |
-| Battery unit | power cabinet | 1 | piece | 200 | Batteries age. The locks of the doors hang on it | assumption |
-| Contactor | power cabinet, cells cabinet | 1 | piece | 166 | The safety chain does not start with a bad one | assumption |
-| Safety controller with its memory card | line | 1 | piece | 1653 | Without it nothing starts. Its program has to be loaded and tested again | assumption |
-| Bought drives of the step motors | line | 1 | piece | 187 1303 1390 1504 | A long way to the maker | assumption |
-| Bought servo motors with drive | line | one of each size |  | 177 178 179 856 | A long way to the maker | assumption |
-| Own boards R1, D4, G1, T1 | line and cells | 1 | of each | 1603 1604 1605 1608 1609 1610 | A board house needs weeks. Load and test the spare one before it goes on the shelf | assumption |
-| Grinding wheel CBN | cell Motors | 1 | piece | 820 | Wears | assumption |
-| Winding needles | cell Motors | 1 | set | 822 | A bent needle breaks wire | assumption |
-| Felt discs and strips | cells | 1 | set | 769 825 831 961 1016 1288 | They dry out | assumption |
-| Lens window and nozzle of the laser head | cell Motors | 5 | windows | 789 791 | Spatter burns into the glass. Ask the maker of the head for its number | assumption |
-| Filters H13 of the filter boxes | cells Motors and Gauge | 1 | set each | 854 1121 | A full filter stops the work | assumption |
-| Disc springs of clamps and tools | cells | 1 | set | 808 837 930 1217 | A broken spring takes force from a clamp | assumption |
-| Cutters | cell Mill | the quantities of the order list |  | 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 and more | Counted with the hours of wear in Mill/inputs/process.csv | data |
-| Filter panel | cell Mill | 1 | piece | 962 | Fine dust | assumption |
-| Seals of the hatches, foam and felt | cells | 5 | m | 979 1146 1258 | Torn at the edges | assumption |
-| Large and small grinding wheels | cell Lathe | the quantities of the order list |  | 1277 1278 | A wheel is worn at 130 mm | data |
-| Diamond dresser | cell Lathe | 1 | piece | 1233 | Wears | assumption |
-| Coolant filter and concentrate | cell Lathe | 1 | of each | 1239 1293 | Bad coolant harms skin | assumption |
-| Cone cutter and brush | cell Gauge | 2 | of each | 1113 1114 | One cone is planned for 600 m of edge, trial P25 | data |
-| Spring contacts of the hatches | cell Gauge | 6 | pieces | 1138 | A bent tip stops the cell | assumption |
-| Key and body of a guard lock | cells | 1 | piece | 973 1251 | If a key breaks the cell must not run | assumption |
-| Relay with forced contacts | N22 | 1 | piece | 1637 | The lid does not work without it | assumption |
+| Crimp die and punch | N07 | 1 | set | 638 | A worn die makes bad crimps that look good | assumption |
+| Computer of the line | line and cameras | 1 | piece | 200 | The same one runs the line and the cameras. Set it up and try it with a backup before it goes on the shelf, design/Control/START.md. Without it a broken computer stops everything until one comes from China | assumption |
+| Battery unit | power cabinet | 1 | piece | 203 | Batteries age. The locks of the doors hang on it | assumption |
+| Contactor | power cabinet, cells cabinet | 1 | piece | 167 | The safety chain does not start with a bad one | assumption |
+| Safety controller with its memory card | line | 1 | piece | 1650 | Without it nothing starts. Its program has to be loaded and tested again | assumption |
+| Bought drives of the step motors | line | 1 | piece | 188 1300 1387 1501 | A long way to the maker | assumption |
+| Bought servo motors with drive | line | one of each size |  | 178 179 180 853 | A long way to the maker | assumption |
+| Own boards R1, D4, G1, T1 | line and cells | 1 | of each | 1600 1601 1602 1605 1606 1607 | A board house needs weeks. Load and test the spare one before it goes on the shelf | assumption |
+| Grinding wheel CBN | cell Motors | 1 | piece | 817 | Wears | assumption |
+| Winding needles | cell Motors | 1 | set | 819 | A bent needle breaks wire | assumption |
+| Felt discs and strips | cells | 1 | set | 766 822 828 958 1013 1285 | They dry out | assumption |
+| Lens window and nozzle of the laser head | cell Motors | 5 | windows | 786 788 | Spatter burns into the glass. Ask the maker of the head for its number | assumption |
+| Filters H13 of the filter boxes | cells Motors and Gauge | 1 | set each | 851 1118 | A full filter stops the work | assumption |
+| Disc springs of clamps and tools | cells | 1 | set | 805 834 927 1214 | A broken spring takes force from a clamp | assumption |
+| Cutters | cell Mill | the quantities of the order list |  | 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 and more | Counted with the hours of wear in Mill/inputs/process.csv | data |
+| Filter panel | cell Mill | 1 | piece | 959 | Fine dust | assumption |
+| Seals of the hatches, foam and felt | cells | 5 | m | 976 1143 1255 | Torn at the edges | assumption |
+| Large and small grinding wheels | cell Lathe | the quantities of the order list |  | 1274 1275 | A wheel is worn at 130 mm | data |
+| Diamond dresser | cell Lathe | 1 | piece | 1230 | Wears | assumption |
+| Coolant filter and concentrate | cell Lathe | 1 | of each | 1236 1290 | Bad coolant harms skin | assumption |
+| Cone cutter and brush | cell Gauge | 2 | of each | 1110 1111 | One cone is planned for 600 m of edge, trial P25 | data |
+| Spring contacts of the hatches | cell Gauge | 6 | pieces | 1135 | A bent tip stops the cell | assumption |
+| Key and body of a guard lock | cells | 1 | piece | 970 1248 | If a key breaks the cell must not run | assumption |
+| Relay with forced contacts | N22 | 1 | piece | 1634 | The lid does not work without it | assumption |

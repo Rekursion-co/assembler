@@ -30,11 +30,11 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
 | A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 16 |
-| B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 15 |
-| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 17 |
+| B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 16 |
+| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 20 |
 | D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 25 |
 | E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 15 |
-| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 14 |
+| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 15 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
 
@@ -64,17 +64,17 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 145,490 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Parts and material of line and cells, with freight, spares and reserve | 147,040 | first list, [order.csv](../design/FirstLine/order.csv) |
 | Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 64,189 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 1,946 hours | 93,358 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People before the clock: trials, cells, motors, cabinets, 1,948 hours | 93,502 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
 | People on the clock, 5 of them | 137,452 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
 | Hall of 350 m2 for 12 months | 58,765 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **539,520** | without your profit, tax and insurance |
+| **Together** | **541,214** | without your profit, tax and insurance |
 
-- 132 of 1,660 lines have no shop yet and need a quote. 373 lines rest on a guessed price, together US$10,366.
+- 132 of 1,687 lines have no shop yet and need a quote. 367 lines rest on a guessed price, together US$10,215.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
@@ -133,6 +133,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F206 | Nobody has tried the wire brake of the motor cell | technician | another brake, the arm takes both |
 | F217 | No tool holder has been held against our spindles | partner | bought spindle with its own holders |
 | F218 | Both mills pull the tool holder out sideways across its clip | technician | arms of the clip thinner or of another plastic |
+| F271 | Nobody could build the cabinets of the first line from the files | electrician | the cabinet builder draws them again from our wire lists |
 
 ### Gate C: before a cell gets power
 
@@ -155,6 +156,9 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F199 | The leak test of our own motors passed a motor that was never tested | technician | a person measures each motor |
 | F210 | The spark of two coils and nine brakes would wear their contacts | electrician | a contactor between relay and coil |
 | F260 | The grinding wheel of the motor cell has no lock and its run-down is not measured | technician and safety consultant | a bought cover round the wheel, or a shop grinds the rotors |
+| F268 | The cells cabinet had no feed in the power cabinet | electrician | the electrician changes breaker or cable before the cells get power |
+| F272 | The main breaker of 50 A protected nothing behind it | electrician | the electrician picks another breaker and thicker wire |
+| F273 | The batteries of the control supply had no fuse of their own | electrician | the electrician picks another fuse |
 
 ### Gate D: before a cell makes parts of the line
 
@@ -224,5 +228,6 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F104 | Nobody knows yet whether the oven is even enough | technician | a baffle or a second fan |
 | F117 | Nobody has measured how loud the mill cell is and how much it shakes the floor | safety person | the mill cell runs when nobody is beside it and the paste printer rests |
 | F130 | Our distance sensor T1 reads a new surface up to 56 µm wrong | technician | bought sensors HG-C1030 |
+| F274 | A backup of the line left out its signatures and its speed | technician | the files are copied by hand |
 
 Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221.

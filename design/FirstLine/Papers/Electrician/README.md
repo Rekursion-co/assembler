@@ -10,17 +10,18 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not checked by an el
 | Voltage between phase and N / two phases | 230 / 400 | V AC | measure |
 | Frequency | 50 | Hz | electrician |
 | Breaker of the building that the plan assumes | 32 | A, 3 phases | electrician |
-| Current on L1, line + cells | 13.7 + 14.4 = 28 | A, calculated | measure, CC-4 |
-| Current on L2, line + cells | 13.9 + 17.4 = 31.3 | A, calculated | measure, CC-4 |
-| Current on L3, line + cells | 11.9 + 16.2 = 28.1 | A, calculated | measure, CC-4 |
-| Left on the fullest phase, L2 | 0.7 | A | electrician |
-| Power that the three phases carry together | 20.1 | kVA, calculated | electrician |
-| In the power cabinet: F0 | breaker C50 3P+N |  | electrician |
+| Current on L1, line + cells | 15.3 + 14.4 = 29.6 | A, calculated | measure, CC-4 |
+| Current on L2, line + cells | 10.7 + 17.4 = 28.1 | A, calculated | measure, CC-4 |
+| Current on L3, line + cells | 13.9 + 16.2 = 30.1 | A, calculated | measure, CC-4 |
+| Left on the fullest phase, L3 | 1.9 | A | electrician |
+| Power that the three phases carry together | 20.2 | kVA, calculated | electrician |
+| In the power cabinet: FB0 | breaker C32 3P+N |  | electrician |
+| In the power cabinet: FC | breaker C25 3P+N |  | electrician |
 | In the power cabinet: Q0 | main switch 63 A |  | electrician |
 | In the power cabinet: Z1 | mains filter |  | electrician |
 | Rated current of the mains filter | Schaffner FN3280H-36-33, 36 A |  | electrician |
-| Feed to the cabinet of the cells | breaker C32 3P+N | stays live when the line stops | electrician |
-| Leakage to earth in normal work, all circuits | 63 | mA, calculated | measure |
+| Feed to the cabinet of the cells | breaker C25 3P+N | stays live when the line stops | electrician |
+| Leakage to earth in normal work, all circuits | 64 | mA, calculated | measure |
 | Most leakage behind one residual device of 30 mA | 10, R2 of the line | mA, calculated. It may trip from 15 mA | measure |
 | Breakers of our cabinets can switch off a short of | 6 | kA | electrician |
 | Prospective fault current at the main switch | to be measured | kA, has to be lower than the line above | measure |
@@ -35,9 +36,9 @@ To fill in: [mains.csv](mains.csv). All currents are calculated for the state "w
 
 ## Say yes or no to these
 
-1. L2 carries 31.3 A of the 32 A that we assume. Is that enough for cables, filter and breaker in lasting use, or do you want a larger supply?
-2. The main breaker in our power cabinet is larger than the breaker of the building. It protects nothing that the building does not protect already. Which size do you want?
-3. The feed of the cells (breaker C32 3P+N) and the breaker of the building can both open at a short in the cells. Do you want a smaller one here?
+1. L3 carries 30.1 A of the 32 A that we assume. Is that enough for cables, filter and breaker in lasting use, or do you want a larger supply?
+2. The main breaker in our power cabinet is a C32. It protects our filter, our contactors and wires of 6 mm2. With a fuse or breaker of 32 A in the building both can open at a short circuit. Do you agree with C32, or do you want another size or a larger feed?
+3. The feed of the cells (breaker C25 3P+N) and the breaker of the building can both open at a short in the cells. Do you want a smaller one here?
 4. Our breakers can switch off 6 kA. Nobody has calculated a short circuit. Is the measured fault current lower?
 5. Each residual device carries several supplies with filters, the worst one 10 mA. Is that low enough?
 
@@ -55,9 +56,9 @@ This table comes from general knowledge. The electrician corrects it. Until then
 
 ## The rest
 
-- 19 circuits in cabinets D1, D2 and power, 9 of them for motors, and 18 in the cabinet of the cells: [circuits.csv](circuits.csv).
+- 20 circuits in cabinets D1, D2 and power, 9 of them for motors, and 18 in the cabinet of the cells: [circuits.csv](circuits.csv).
 - What stays live when the stop is pressed: way 1 of the power cabinet (electronics, safety controller, computers, controller of the oven), the whole feed of the cells, and in the motor cell the two temperature controllers and fuse F4. All get the label "live with the stop pressed".
-- Warmth inside by calculation: D1 38.1 of 45 °C, D2 36.2 of 45 °C, power 42 of 45 °C, cells 39.1 of 45 °C, at 30 °C in the hall.
+- Warmth inside by calculation: D1 38.6 of 45 °C, D2 36.7 of 45 °C, power 42.3 of 45 °C, cells 39.1 of 45 °C, at 30 °C in the hall.
 - Cables of 24 and 48 V: [feeds.csv](../../../FirstLine/Electrical/feeds.csv). Earth: [earth.csv](../../../FirstLine/Electrical/earth.csv). Places in the cabinets: [layout.csv](../../../FirstLine/Electrical/layout.csv), every wire: [connections.csv](../../../FirstLine/Electrical/connections.csv), empty places: [empty.csv](../../../FirstLine/Electrical/empty.csv). Cells: [Electrical/Cells](../../../Electrical/Cells/README.md). Safety: [settings.md](../../../Electrical/Safety/settings.md).
 - Tests to do and sign: [tests.csv](tests.csv).
 

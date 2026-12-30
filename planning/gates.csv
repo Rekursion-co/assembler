@@ -121,3 +121,8 @@ F225,D,technician,one cell works at a time
 F226,A,owner,the line runs from the aisle without N18
 F260,C,technician and safety consultant,"a bought cover round the wheel, or a shop grinds the rotors"
 F264,E,technician,a print shop makes the holders from the solid models
+F268,C,electrician,the electrician changes breaker or cable before the cells get power
+F271,B,electrician,the cabinet builder draws them again from our wire lists
+F272,C,electrician,the electrician picks another breaker and thicker wire
+F273,C,electrician,the electrician picks another fuse
+F274,F,technician,the files are copied by hand

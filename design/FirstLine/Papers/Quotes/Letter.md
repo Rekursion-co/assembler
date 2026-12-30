@@ -5,16 +5,16 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 | List | Lines | With a question of their own |
 |---|---|---|
 | Air_and_vacuum | 34 | 6 |
-| Belts_bearings_guides | 281 | 5 |
+| Belts_bearings_guides | 282 | 5 |
 | Cables_and_wiring | 281 | 17 |
 | Contract_work | 20 | 9 |
-| Control_and_power | 178 | 1 |
+| Control_and_power | 210 | 1 |
 | Cutters_and_wheels | 40 | 34 |
 | First_fill | 20 | 0 |
 | Laser_and_optics | 4 | 2 |
 | Lenses_cameras_sensors | 51 | 4 |
 | Metal_and_stock | 32 | 0 |
-| Motors_and_drives | 126 | 2 |
+| Motors_and_drives | 120 | 2 |
 | Other_bought_parts | 417 | 24 |
 | Own_boards | 9 | 0 |
 | Screws_and_small_parts | 70 | 0 |
