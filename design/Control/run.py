@@ -5,6 +5,7 @@ python run.py --pace                 measures for an hour whether this computer 
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
 python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Axis, Lift, LongMill): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
+python run.py Gauge --list           writes the work of one line into the list of this cell, before its program starts. --some also when a part of it cannot run yet
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -729,6 +730,64 @@ def cell(names):
     return 0
 
 
+def waiting(path):
+    """How many jobs of this list are not finished. Only read: shop.py would judge a job that was cut off, and that belongs to the program of the cell."""
+    state = {}
+    for l in path.read_text(encoding='utf-8').splitlines() if path.exists() else ():
+        try:
+            r = json.loads(l)
+        except ValueError:
+            continue  # cut short by a power cut
+        if 'nr' in r:
+            state[r['nr']] = r.get('state', state.get(r['nr']))
+    return sum(s in ('waits', 'runs', 'look') for s in state.values())
+
+
+def fill(cell, path, nc='', some=False):
+    """Puts the work of one line onto the list that shop.py keeps on the disk. ('' or why not, what first_line() counted).
+    Not from the page: to look at all programs of a mill takes many minutes, and the program of a running cell may not stand still.
+    """
+    import shop
+
+    q = cell.q['cell']
+    if q == 'Lift':
+        return 'the axis cell orders the trips of its lift by itself', {}
+    if q in ('Mill', 'LongMill') and not (nc and pathlib.Path(nc).is_dir()):
+        return 'site.json has to name the folder of the milling programs, as nc of this cell (finding F04)', {}
+    if left := waiting(path):
+        return f'{left} jobs still stand on it. Finish or skip them first', {}
+    new = shop.shop(cell)
+    n = new.first_line(nc)
+    if n['cannot'] and not some:
+        return f"{n['cannot']} of {n['can'] + n['cannot']} jobs cannot run: " + '; '.join(n['why']), n
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = shop.shop(cell, path)
+    for r in new.L:
+        old.add(r['name'], r['spec'], r['minutes'], r['why'])
+    return '', n
+
+
+def lists(names):
+    """python run.py CELL --list"""
+    import simcell, socket
+
+    sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
+    bad = 0
+    for c in names:
+        site = sites.get('cells', {}).get(c, {})
+        with socket.socket() as s:
+            s.settimeout(1.0)
+            if site.get('page') and s.connect_ex(('127.0.0.1', int(site['page']))) == 0:
+                print(f'{c}: its program runs. End it first, it would not read the new list')
+                bad += 1
+                continue
+        # a simulated cell only lends its tables here
+        why, n = fill(simcell.world([c])[2][c], H / f'records/{c}.list', site.get('nc', ''), '--some' in sys.argv)
+        print(f'{c}: NOT WRITTEN, {why}' if why else f"{c}: {n['can']} jobs wait on the list, {n['cannot']} cannot run")
+        bad += bool(why)
+    return 1 if bad else 0
+
+
 def meet(F):
     """The axis cell and its lift know each other from now on. F: name -> Factory."""
     import shop, trays
@@ -766,7 +825,7 @@ def main():
     import cells
 
     if {*only} & {*cells.CELLS}:
-        return cell(only)
+        return lists(only) if '--list' in sys.argv else cell(only)
     if not (H / 'site.json').exists() or not (H / 'cameras.csv').exists():
         print('first: python run.py --templates, then fill in site.json and cameras.csv')
         return 1

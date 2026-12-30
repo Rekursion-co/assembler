@@ -2738,10 +2738,12 @@ def asked(q, L):
 
 
 def road(cell):
-    """The way of a job from the plan to the machine, as the button of the page sends it. A test that fills in by hand what the plan forgets sees nothing (finding F214).
+    """The way of a job from the plan to the machine: run.py --list writes it on the disk, and the program of the cell reads it there. A test that fills in by hand what the plan forgets sees nothing (finding F214).
     Every move of every job that may run is asked, the shortest job is played to its end, and a move that nobody has played has to be noticed.
     """
-    rig, f = Rig(cell), None
+    import run
+
+    rig, f = Rig(cell), ''
     if cell in (
         'Mill',
         'LongMill',
@@ -2749,12 +2751,26 @@ def road(cell):
         f, long = str(folder()), cell == 'LongMill'
         par = {k: v for k, v in (blanks(f) if long else plates(f)).items() if k not in ('nc', 'name')} | dict(metal='alu', job=1)  # fmt: skip
         rig.cell.q = rig.cell.q | dict(work=[['load 1' if long else 'pallet 1', 'bed at 60 mm' if long else 'mill', par, 5.0, 5.0]])  # fmt: skip
-    rig.S.first_line(f)
+    bad, path = [], folder() / f'{cell}.list'
+    fill = lambda: run.fill(rig.cell, path, f, some=cell == 'Gauge')[
+        0
+    ]  # noqa: E731  # most lists of that cell are not in the repository
+    why = fill()
+    if cell == 'Lift':
+        bad += [] if why else ['Lift: its trips stand on the list, and the axis cell orders them once more']
+        rig.S.first_line()
+    elif why:
+        return 0, 0, [f'{cell}: the list is not written: {why}']
+    else:
+        rig.S = shop.shop(rig.cell, path)
+        rig.S.care.rest()
+        if 'still stand' not in fill():
+            bad.append(f'{cell}: the work of a second line comes on a list that is not finished')
     q, L = rig.cell.q, [r for r in rig.S.L if not r['why']]
     if not L:
-        return 0, 0, [f'{cell}: no job of the plan may run: {rig.S.L[0]["why"]}']
+        return 0, 0, [f'{cell}: no job of the plan may run']
     n, moves, why = asked(q, L)
-    bad = [f'{cell}, from the plan: {w}' for w in why[:3]]
+    bad += [f'{cell}, from the plan: {w}' for w in why[:3]]
     if cell != 'Motors':  # a motor in its real size takes long: full() plays them with --long
         one = min(L, key=lambda r: (r['minutes'], r['nr']))
         for r in rig.S.L:

@@ -198,6 +198,14 @@ python bridge.py --check         # what the bridge of the long mill does when on
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
 
+**The list of work** is written before the program of the cell starts, and again when the work of one line is done:
+
+```sh
+python run.py Mill --list        # the work of one line. Also Motors, Lathe, Gauge, Axis and LongMill
+```
+
+It looks at every job first, as the cell does later. With the real programs of the mill cell that took 18 minutes on a busy computer, at the other cells about a minute. When one job cannot run it says why and writes nothing. With `--some` it writes the others too. It also writes nothing while the program of the cell runs, or while jobs still stand on the old list. The tray lift needs no list, because the axis cell orders its trips.
+
 | On the page | What it does |
 |---|---|
 | *Go*, *Pause the list* | The next job starts by itself, or not |
@@ -373,13 +381,13 @@ The first four parts have to be right before the others start. The beam of the l
 **Then stop the cell while its axes look for their home switches** (finding F222). In the simulation such a stop once left an axis up to 2 mm beside its mark. The bench test looks at the switches in its own way, so do this with the program that runs the cell, at the first cell that is built:
 
 1. Bring all axes home. Set a dial gauge against one of them so that you can read it through the window, and turn it to 0.
-2. Switch the mains of the cabinet off and on, press the blue button, put the first job into the list and press *Go*. The page says *homing*, and one axis after the other goes a few millimetres or degrees to and fro.
+2. Switch the mains of the cabinet off and on, press the blue button and press *Go*. The first job has to stand on the list for that, see [section 8](#8-the-four-cells-beside-the-line-the-axis-cell-its-tray-lift-and-the-long-mill). The page says *homing*, and one axis after the other goes a few millimetres or degrees to and fro.
 3. Stop the cell while the axis with the gauge moves: the first time with the stop button, the second time open the hatch, the third time use the mains switch. Bring the cell back and press *Go on*.
 4. As soon as the page no longer says *homing*, press the stop button again and read the gauge. It has to show 0, at most 0.05 mm beside.
 
 Do that at each axis with a home switch, and write what the gauge showed into the finding. With more than 0.05 mm the cell gets no job.
 
-**Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
+**Milling programs** are not in the repository (finding F04). Name their folder in `site.json`, as `nc` of this cell, before you write its list.
 
 ## After a stop
 
