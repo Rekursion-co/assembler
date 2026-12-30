@@ -182,7 +182,7 @@ The motor, mill, lathe and gauge cell, the axis cell, its tray lift and the long
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
 python simcell.py Mill --once    # the same without the page, prints what happens
-python test_cells.py             # about two minutes: jobs, stops, planted faults. --long takes about 45
+python test_cells.py             # jobs, stops, a power cut at any time, and 1,123 planted faults. About 45 minutes for all cells, or name one: test_cells.py Lift
 python cellbus.py --test         # every wire of the lists through made-up modules
 python simwire.py --test         # a short job of each cell with the real frames of drives, CAN line and modules, and faults of all of them
 python simwire.py --live         # the lathe cell in real time, started as on real hardware
@@ -267,7 +267,7 @@ If the power goes away while the hook holds a tray, the table does not look for 
 - **Holes in the ends of bars** are drilled by angle heads. They hang in the rack at the front of the bed, eight forks for the eight heads that are needed most. The page asks before each such load whether each head hangs in its fork, and which one has to be exchanged. **No sensor sees which head hangs where**, only whether the spindle holds one. Look at the letters on it. A head has a drill at each end, and one of the two turns backwards: the program knows that.
 - **Second strips** lie under low blanks and under all bars whose ends are drilled. The page says when to put them on and when to take them off. The probe notices when they are missing, because the blank lies too low.
 - **A bar that is longer than the bed comes twice.** The second time you turn it end for end, and the probe finds its new end. Holes in different halves are as far apart as the bar is long: when it was sawn 0.3 mm too long, that shows in the middle.
-- **Each load of the plan has run on the computer** with its real milling programs, from the probe to the last hole in the end of a bar (`python bedways.py FOLDER`). When the plan or a program changes, run it again: `python bedways.py --check` says which loads are missing.
+- **Each load of the plan has gone through this program on the computer** with its real milling programs, from the probe to the last hole in the end of a bar (`python bedways.py FOLDER`): 206 loads, 1,446 blanks, 762 pieces. That run reads every move and asks whether the machine would allow it. It does not turn a motor. When the plan or a program changes, run it again: `python bedways.py --check` says which loads are missing.
 - What it does not do: tall bases and blanks that need a vice. They go to a used mill ([finding F155](../../planning/findings.csv)), and `../LongMill/data/leaves.csv` names them.
 
 **The air comes from the motor cell.** Neither mill has a pump. When the pressure is too low they wait three minutes, then they stop and say so. The laser starts no cut below 7 bar.
