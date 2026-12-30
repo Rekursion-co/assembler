@@ -85,8 +85,11 @@ def ring(P, X, B):
         bad.append(f'connections.csv: the drives hang on {ends} of the computer, and not on both ports')
     other = [w['wire'] for w in E('connections') if w['use'] != leads.RING and any(w[a].endswith('PC1') and w[b].startswith('LAN') for a, b in (('from_device', 'from_terminal'), ('to_device', 'to_terminal')))]  # fmt: skip
     bad += [f'connections.csv: wire {n} takes a port of the computer that belongs to the drives' for n in other]
-    for d, volt in (('PC1', 'G12'), ('PC2', 'G12')):
-        if not any({w['from_device'], w['to_device']} == {d, volt} and '+Vo' in (w['from_terminal'], w['to_terminal']) for w in E('connections')):  # fmt: skip
+    pair = lambda w: {w['from_device'], w['to_device']}
+    if not any(pair(w) == {'G12', 'X12'} and '+Vo' in (w['from_terminal'], w['to_terminal']) for w in E('connections')):  # fmt: skip
+        bad.append('connections.csv: the strip X12 does not get its 12 V')
+    for d in ('PC1', 'PC2', 'SW1'):
+        if not any(pair(w) == {d, 'X12'} and '+' in (w['from_terminal'], w['to_terminal']) for w in E('connections')):
             bad.append(f'connections.csv: {d} does not get its 12 V')
     cat = {w['wire']: w for w in E('connections') if w['mm2'] == 'Cat 6'}
     have = {r['label_at_both_ends']: r for r in E('leads')}
@@ -161,7 +164,7 @@ def faults(put, drop):
         ('both ends of the ring at one port', lambda Y: put(Y, W, dict(to_terminal='LAN2'), to_device=back, use='^EtherCAT')),  # fmt: skip
         ('the ring leaves a drive out', lambda Y: put(Y, W, dict(from_device='D1-04'), from_device='^D1-05$', use='^EtherCAT')),  # fmt: skip
         ('the house hangs on a port of the drives', lambda Y: put(Y, W, dict(from_device='PC1', from_terminal='LAN1'), from_device='^N1$')),  # fmt: skip
-        ('24 V at a computer for 12 V', lambda Y: put(Y, W, dict(from_device='X24C', from_terminal='1.2'), from_device='^G12$', to_device='^PC1$')),  # fmt: skip
+        ('24 V at a computer for 12 V', lambda Y: put(Y, W, dict(from_device='X24C', from_terminal='1.2'), from_device='^X12$', to_device='^PC1$')),  # fmt: skip
         ('a lead of the ring is not on the list of leads', lambda Y: drop(Y, L, to_device=back)),
         ('a lead with the number of another', lambda Y: put(Y, L, dict(to_device='D1-09'), to_device='^D1-08$')),
         ('5 m for the way to the first cabinet', lambda Y: put(Y, L, dict(lead_m='5'), from_device=back)),

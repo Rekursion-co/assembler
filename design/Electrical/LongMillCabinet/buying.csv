@@ -65,7 +65,7 @@ all,relay 4 changeover,55.34.9.024 with socket and diode,3,pieces,15.61,46.83,si
 all,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",
 all,supply 24 V 120 W,NDR-120-24,1,pieces,30,30.0,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026",
 all,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
-all,breaker 1P+N,NXB-63 1P+N,7,pieces,5.76,40.32,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
+all,breaker 1P+N,MX9MN1,7,pieces,5.76,40.32,exact,"design/data/cost_lines.csv, 18 mm wide as in the cabinet. https://www.sparkydirect.com.au/p/clipsal-mx9mn110-max9-10a-mcb-6ka-1p-n-c-curve seen 31 December 2026",one for each circuit and one in front of each cell
 all,terminal,"terminal 2.5 mm2, two wires",97,pieces,0.6,58.2,guess,not looked up,
 all,fuse terminal,terminal for a blade fuse with its fuse,13,pieces,5,65.0,guess,not looked up,
 all,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,

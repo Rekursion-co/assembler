@@ -400,4 +400,18 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 
 ## Backup
 
-The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day.
+Some files belong to this line alone, and nobody can make them again: the settings `site.json` and `cameras.csv`, the signatures in `release.csv`, the bench tests `bench_*.json`, the measurement `pace.json`, `ring.json`, `registers.json`, and the folders `learned/` and `records/`.
+
+- **Copy them after every bench test, after every signature and once a day:** `python run.py --backup FOLDER`. Each copy gets a folder with its date and time. FOLDER is on a stick or on another computer, not on this one.
+- **Bring them back,** for example on a new computer or after a wrong change:
+
+```sh
+sudo systemctl stop factory
+cd /opt/assembler/design/Control
+python3 -B run.py --restore FOLDER/2027-05-14_180000
+python3 -B run.py --check
+```
+
+- What stands there now is copied first, into `FOLDER/before_restore`. Files that are younger than the copy stay, and the program names them.
+- On another computer measure once more for an hour with `--pace`: the old measurement counts only for the computer that made it.
+- Try it once before the line works: copy, bring back into a second checkout, compare. `python test_backup.py` does the same with files that it makes up.

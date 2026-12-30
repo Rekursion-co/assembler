@@ -1,191 +1,191 @@
 wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,use
-1,X24S,+,A1,1,cabinet,blue,1,supply of the controller
-2,A1,4,X0,0,cabinet,white-blue,1,supply of the controller
-3,A1,13,XS,1,cabinet,blue,1,"emergency stop, chain A"
-4,XS,1,S1,11,WS1,number on the core,0.22,"emergency stop, chain A"
-5,S1,12,XS,2,WS1,number on the core,0.22,"emergency stop, chain A"
-6,XS,2,S2,11,WS2,number on the core,0.22,"emergency stop, chain A"
-7,S2,12,XS,3,WS2,number on the core,0.22,"emergency stop, chain A"
-8,XS,3,S3,11,WS3,number on the core,0.22,"emergency stop, chain A"
-9,S3,12,XS,4,WS3,number on the core,0.22,"emergency stop, chain A"
-10,XS,4,S4,11,WS4,number on the core,0.22,"emergency stop, chain A"
-11,S4,12,XS,5,WS4,number on the core,0.22,"emergency stop, chain A"
-12,XS,5,S5,11,WS5,number on the core,0.22,"emergency stop, chain A"
-13,S5,12,XS,6,WS5,number on the core,0.22,"emergency stop, chain A"
-14,XS,6,S6,11,WS6,number on the core,0.22,"emergency stop, chain A"
-15,S6,12,XS,7,WS6,number on the core,0.22,"emergency stop, chain A"
-16,XS,7,K6,11,cabinet,blue,1,"emergency stop, chain A"
-17,K6,14,A1,17,cabinet,blue,1,"emergency stop, chain A"
-18,A1,14,XS,8,cabinet,blue,1,"emergency stop, chain B"
-19,XS,8,S1,21,WS1,number on the core,0.22,"emergency stop, chain B"
-20,S1,22,XS,9,WS1,number on the core,0.22,"emergency stop, chain B"
-21,XS,9,S2,21,WS2,number on the core,0.22,"emergency stop, chain B"
-22,S2,22,XS,10,WS2,number on the core,0.22,"emergency stop, chain B"
-23,XS,10,S3,21,WS3,number on the core,0.22,"emergency stop, chain B"
-24,S3,22,XS,11,WS3,number on the core,0.22,"emergency stop, chain B"
-25,XS,11,S4,21,WS4,number on the core,0.22,"emergency stop, chain B"
-26,S4,22,XS,12,WS4,number on the core,0.22,"emergency stop, chain B"
-27,XS,12,S5,21,WS5,number on the core,0.22,"emergency stop, chain B"
-28,S5,22,XS,13,WS5,number on the core,0.22,"emergency stop, chain B"
-29,XS,13,S6,21,WS6,number on the core,0.22,"emergency stop, chain B"
-30,S6,22,XS,14,WS6,number on the core,0.22,"emergency stop, chain B"
-31,XS,14,K6,21,cabinet,blue,1,"emergency stop, chain B"
-32,K6,24,A1,18,cabinet,blue,1,"emergency stop, chain B"
-33,A1,15,XS,15,cabinet,blue,1,"door 1, channel 1"
-34,XS,15,B1,11,WB1,number on the core,0.25,"door 1, channel 1"
-35,B1,12,XS,16,WB1,number on the core,0.25,"door 1, channel 1"
-36,XS,16,A1,19,cabinet,blue,1,"door 1, channel 1"
-37,A1,16,XS,17,cabinet,blue,1,"door 1, channel 2"
-38,XS,17,B1,21,WB1,number on the core,0.25,"door 1, channel 2"
-39,B1,22,XS,18,WB1,number on the core,0.25,"door 1, channel 2"
-40,XS,18,A1,20,cabinet,blue,1,"door 1, channel 2"
-41,A1,13,XS,19,cabinet,blue,1,"door 2, channel 1"
-42,XS,19,B2,11,WB2,number on the core,0.25,"door 2, channel 1"
-43,B2,12,XS,20,WB2,number on the core,0.25,"door 2, channel 1"
-44,XS,20,A1,21,cabinet,blue,1,"door 2, channel 1"
-45,A1,14,XS,21,cabinet,blue,1,"door 2, channel 2"
-46,XS,21,B2,21,WB2,number on the core,0.25,"door 2, channel 2"
-47,B2,22,XS,22,WB2,number on the core,0.25,"door 2, channel 2"
-48,XS,22,A1,22,cabinet,blue,1,"door 2, channel 2"
-49,A1,15,XS,23,cabinet,blue,1,"door 3, channel 1"
-50,XS,23,B3,11,WB3,number on the core,0.25,"door 3, channel 1"
-51,B3,12,XS,24,WB3,number on the core,0.25,"door 3, channel 1"
-52,XS,24,A1,23,cabinet,blue,1,"door 3, channel 1"
-53,A1,16,XS,25,cabinet,blue,1,"door 3, channel 2"
-54,XS,25,B3,21,WB3,number on the core,0.25,"door 3, channel 2"
-55,B3,22,XS,26,WB3,number on the core,0.25,"door 3, channel 2"
-56,XS,26,A1,24,cabinet,blue,1,"door 3, channel 2"
-57,X24S,+,K1,21,cabinet,blue,1,both main contactors open
-58,K1,22,K2,21,cabinet,blue,1,both main contactors open
-59,K2,22,A1,7,cabinet,blue,1,both main contactors open
-60,A1,5,K1,A1,cabinet,blue,1,coil K1
-61,K1,A2,X0,0,cabinet,white-blue,1,coil K1
-62,A1,6,K2,A1,cabinet,blue,1,coil K2
-63,K2,A2,X0,0,cabinet,white-blue,1,coil K2
-64,A1,9,K3,A1,cabinet,blue,1,coil K3
-65,K3,A2,X0,0,cabinet,white-blue,1,coil K3
-66,A1,10,K5,A1,cabinet,blue,1,coil K5
-67,K5,A2,X0,0,cabinet,white-blue,1,coil K5
-68,X24S,+,XS,27,cabinet,blue,1,smoke alarms and open buttons
-69,XS,27,F1,11,WF1,number on the core,0.22,smoke alarms and open buttons
-70,F1,12,XS,28,WF1,number on the core,0.22,smoke alarms and open buttons
-71,XS,28,F2,11,WF2,number on the core,0.22,smoke alarms and open buttons
-72,F2,12,XS,29,WF2,number on the core,0.22,smoke alarms and open buttons
-73,XS,29,F3,11,WF3,number on the core,0.22,smoke alarms and open buttons
-74,F3,12,XS,30,WF3,number on the core,0.22,smoke alarms and open buttons
-75,XS,30,F4,11,WF4,number on the core,0.22,smoke alarms and open buttons
-76,F4,12,XS,31,WF4,number on the core,0.22,smoke alarms and open buttons
-77,XS,31,OA1,11,WOA1,number on the core,0.22,smoke alarms and open buttons
-78,OA1,12,XS,32,WOA1,number on the core,0.22,smoke alarms and open buttons
-79,XS,32,OI1,11,WOI1,number on the core,0.22,smoke alarms and open buttons
-80,OI1,12,XS,33,WOI1,number on the core,0.22,smoke alarms and open buttons
-81,XS,33,OA2,11,WOA2,number on the core,0.22,smoke alarms and open buttons
-82,OA2,12,XS,34,WOA2,number on the core,0.22,smoke alarms and open buttons
-83,XS,34,OI2,11,WOI2,number on the core,0.22,smoke alarms and open buttons
-84,OI2,12,XS,35,WOI2,number on the core,0.22,smoke alarms and open buttons
-85,XS,35,OA3,11,WOA3,number on the core,0.22,smoke alarms and open buttons
-86,OA3,12,XS,36,WOA3,number on the core,0.22,smoke alarms and open buttons
-87,XS,36,OI3,11,WOI3,number on the core,0.22,smoke alarms and open buttons
-88,OI3,12,XS,37,WOI3,number on the core,0.22,smoke alarms and open buttons
-89,XS,37,K6,A1,cabinet,blue,1,smoke alarms and open buttons
-90,K6,A2,X0,0,cabinet,white-blue,1,coil K6
-91,X24S,+,K3,11,cabinet,blue,1,"reset, only while the door lock relay has dropped"
-92,K3,12,XS,38,cabinet,blue,1,reset at door 1
-93,XS,38,R1,13,WR1,number on the core,0.22,reset at door 1
-94,R1,14,XS,39,WR1,number on the core,0.22,reset at door 1
-95,XS,39,A1,8,cabinet,blue,1,reset at door 1
-96,K3,12,XS,40,cabinet,blue,1,reset at door 2
-97,XS,40,R2,13,WR2,number on the core,0.22,reset at door 2
-98,R2,14,XS,41,WR2,number on the core,0.22,reset at door 2
-99,XS,41,A1,11,cabinet,blue,1,reset at door 2
-100,K3,12,XS,42,cabinet,blue,1,reset at door 3
-101,XS,42,R3,13,WR3,number on the core,0.22,reset at door 3
-102,R3,14,XS,43,WR3,number on the core,0.22,reset at door 3
-103,XS,43,A1,12,cabinet,blue,1,reset at door 3
-104,K1,22,XS,44,cabinet,blue,1,unlock door 1
-105,XS,44,OA1,13,WOA1,number on the core,0.22,unlock door 1
-106,OA1,14,XS,45,WOA1,number on the core,0.22,unlock door 1
-107,XS,44,OI1,13,WOI1,number on the core,0.22,unlock door 1
-108,OI1,14,XS,45,WOI1,number on the core,0.22,unlock door 1
-109,XS,45,K3,21,cabinet,blue,1,unlock door 1
-110,K3,24,XS,46,cabinet,blue,1,unlock door 1
-111,XS,46,B1,S+,WY1,number on the core,0.25,"unlock door 1, alone in a cable with earthed screen"
-112,X24L,+,XS,47,cabinet,blue,1,supply of the receiver in lock 1
-113,XS,47,B1,R+,WB1,number on the core,0.25,supply of the receiver in lock 1
-114,B1,0V,XS,48,WB1,number on the core,0.25,supply of the receiver in lock 1
-115,XS,48,X0,0,cabinet,white-blue,1,supply of the receiver in lock 1
-116,K1,22,XS,49,cabinet,blue,1,unlock door 2
-117,XS,49,OA2,13,WOA2,number on the core,0.22,unlock door 2
-118,OA2,14,XS,50,WOA2,number on the core,0.22,unlock door 2
-119,XS,49,OI2,13,WOI2,number on the core,0.22,unlock door 2
-120,OI2,14,XS,50,WOI2,number on the core,0.22,unlock door 2
-121,XS,50,K3,31,cabinet,blue,1,unlock door 2
-122,K3,34,XS,51,cabinet,blue,1,unlock door 2
-123,XS,51,B2,S+,WY2,number on the core,0.25,"unlock door 2, alone in a cable with earthed screen"
-124,X24L,+,XS,52,cabinet,blue,1,supply of the receiver in lock 2
-125,XS,52,B2,R+,WB2,number on the core,0.25,supply of the receiver in lock 2
-126,B2,0V,XS,53,WB2,number on the core,0.25,supply of the receiver in lock 2
-127,XS,53,X0,0,cabinet,white-blue,1,supply of the receiver in lock 2
-128,K1,22,XS,54,cabinet,blue,1,unlock door 3
-129,XS,54,OA3,13,WOA3,number on the core,0.22,unlock door 3
-130,OA3,14,XS,55,WOA3,number on the core,0.22,unlock door 3
-131,XS,54,OI3,13,WOI3,number on the core,0.22,unlock door 3
-132,OI3,14,XS,55,WOI3,number on the core,0.22,unlock door 3
-133,XS,55,K3,41,cabinet,blue,1,unlock door 3
-134,K3,44,XS,56,cabinet,blue,1,unlock door 3
-135,XS,56,B3,S+,WY3,number on the core,0.25,"unlock door 3, alone in a cable with earthed screen"
-136,X24L,+,XS,57,cabinet,blue,1,supply of the receiver in lock 3
-137,XS,57,B3,R+,WB3,number on the core,0.25,supply of the receiver in lock 3
-138,B3,0V,XS,58,WB3,number on the core,0.25,supply of the receiver in lock 3
-139,XS,58,X0,0,cabinet,white-blue,1,supply of the receiver in lock 3
-140,X24L,+,K1,13,cabinet,blue,1,power is on
-141,K1,14,K2,13,cabinet,blue,1,power is on
-142,K2,14,K5,11,cabinet,blue,1,line may run
-143,K5,14,A2,DI1,cabinet,blue,1,line may run: input 1 of the module that the line computer reads
-144,K1,22,K5,21,cabinet,blue,1,"horn, 5 s before power comes"
-145,X24L,+,K5,31,cabinet,blue,1,"red lamp, stopped"
-146,X24L,+,K6,31,cabinet,blue,1,"smoke or open request, for the screen"
-147,K6,34,A2,DI2,cabinet,blue,1,"smoke or open request, for the screen"
-148,X24C,+,A2,+,cabinet,blue,1,supply of the input module
-149,A2,-,X0,0,cabinet,white-blue,1,supply of the input module
-150,A2,COM,X0,0,cabinet,white-blue,1,common of the inputs
-151,K2,14,XS,59,cabinet,blue,1,"green lamp, power is on"
-152,XS,59,H1,green,WH1,number on the core,0.22,"green lamp, power is on"
-153,K5,24,XS,60,cabinet,blue,1,"horn, 5 s before power comes"
-154,XS,60,H1,horn,WH1,number on the core,0.22,"horn, 5 s before power comes"
-155,K5,32,XS,61,cabinet,blue,1,"red lamp, stopped"
-156,XS,61,H1,red,WH1,number on the core,0.22,"red lamp, stopped"
-157,H1,0,XS,62,WH1,number on the core,0.22,lamps and horn
-158,XS,62,X0,0,cabinet,white-blue,1,lamps and horn
-159,K2,14,XS,63,cabinet,blue,1,"green lamp, power is on"
-160,XS,63,H2,green,WH2,number on the core,0.22,"green lamp, power is on"
-161,K5,24,XS,64,cabinet,blue,1,"horn, 5 s before power comes"
-162,XS,64,H2,horn,WH2,number on the core,0.22,"horn, 5 s before power comes"
-163,K5,32,XS,65,cabinet,blue,1,"red lamp, stopped"
-164,XS,65,H2,red,WH2,number on the core,0.22,"red lamp, stopped"
-165,H2,0,XS,66,WH2,number on the core,0.22,lamps and horn
-166,XS,66,X0,0,cabinet,white-blue,1,lamps and horn
-167,K2,14,XS,67,cabinet,blue,1,"green lamp, power is on"
-168,XS,67,H3,green,WH3,number on the core,0.22,"green lamp, power is on"
-169,K5,24,XS,68,cabinet,blue,1,"horn, 5 s before power comes"
-170,XS,68,H3,horn,WH3,number on the core,0.22,"horn, 5 s before power comes"
-171,K5,32,XS,69,cabinet,blue,1,"red lamp, stopped"
-172,XS,69,H3,red,WH3,number on the core,0.22,"red lamp, stopped"
-173,H3,0,XS,70,WH3,number on the core,0.22,lamps and horn
-174,XS,70,X0,0,cabinet,white-blue,1,lamps and horn
-175,X24L,+,XS,71,cabinet,blue,1,supply of smoke alarm 1
-176,XS,71,F1,+,WF1,number on the core,0.22,supply of smoke alarm 1
-177,F1,-,XS,72,WF1,number on the core,0.22,supply of smoke alarm 1
-178,XS,72,X0,0,cabinet,white-blue,1,supply of smoke alarm 1
-179,X24L,+,XS,73,cabinet,blue,1,supply of smoke alarm 2
-180,XS,73,F2,+,WF2,number on the core,0.22,supply of smoke alarm 2
-181,F2,-,XS,74,WF2,number on the core,0.22,supply of smoke alarm 2
-182,XS,74,X0,0,cabinet,white-blue,1,supply of smoke alarm 2
-183,X24L,+,XS,75,cabinet,blue,1,supply of smoke alarm 3
-184,XS,75,F3,+,WF3,number on the core,0.22,supply of smoke alarm 3
-185,F3,-,XS,76,WF3,number on the core,0.22,supply of smoke alarm 3
-186,XS,76,X0,0,cabinet,white-blue,1,supply of smoke alarm 3
-187,X24L,+,XS,77,cabinet,blue,1,supply of smoke alarm 4
-188,XS,77,F4,+,WF4,number on the core,0.22,supply of smoke alarm 4
-189,F4,-,XS,78,WF4,number on the core,0.22,supply of smoke alarm 4
-190,XS,78,X0,0,cabinet,white-blue,1,supply of smoke alarm 4
+6001,X24S,+,A1,1,cabinet,blue,1,supply of the controller
+6002,A1,4,X0V,0,cabinet,white-blue,1,supply of the controller
+6003,A1,13,XS,1,cabinet,blue,1,"emergency stop, chain A"
+6004,XS,1,S1,11,WS1,number on the core,0.22,"emergency stop, chain A"
+6005,S1,12,XS,2,WS1,number on the core,0.22,"emergency stop, chain A"
+6006,XS,2,S2,11,WS2,number on the core,0.22,"emergency stop, chain A"
+6007,S2,12,XS,3,WS2,number on the core,0.22,"emergency stop, chain A"
+6008,XS,3,S3,11,WS3,number on the core,0.22,"emergency stop, chain A"
+6009,S3,12,XS,4,WS3,number on the core,0.22,"emergency stop, chain A"
+6010,XS,4,S4,11,WS4,number on the core,0.22,"emergency stop, chain A"
+6011,S4,12,XS,5,WS4,number on the core,0.22,"emergency stop, chain A"
+6012,XS,5,S5,11,WS5,number on the core,0.22,"emergency stop, chain A"
+6013,S5,12,XS,6,WS5,number on the core,0.22,"emergency stop, chain A"
+6014,XS,6,S6,11,WS6,number on the core,0.22,"emergency stop, chain A"
+6015,S6,12,XS,7,WS6,number on the core,0.22,"emergency stop, chain A"
+6016,XS,7,K6,11,cabinet,blue,1,"emergency stop, chain A"
+6017,K6,14,A1,17,cabinet,blue,1,"emergency stop, chain A"
+6018,A1,14,XS,8,cabinet,blue,1,"emergency stop, chain B"
+6019,XS,8,S1,21,WS1,number on the core,0.22,"emergency stop, chain B"
+6020,S1,22,XS,9,WS1,number on the core,0.22,"emergency stop, chain B"
+6021,XS,9,S2,21,WS2,number on the core,0.22,"emergency stop, chain B"
+6022,S2,22,XS,10,WS2,number on the core,0.22,"emergency stop, chain B"
+6023,XS,10,S3,21,WS3,number on the core,0.22,"emergency stop, chain B"
+6024,S3,22,XS,11,WS3,number on the core,0.22,"emergency stop, chain B"
+6025,XS,11,S4,21,WS4,number on the core,0.22,"emergency stop, chain B"
+6026,S4,22,XS,12,WS4,number on the core,0.22,"emergency stop, chain B"
+6027,XS,12,S5,21,WS5,number on the core,0.22,"emergency stop, chain B"
+6028,S5,22,XS,13,WS5,number on the core,0.22,"emergency stop, chain B"
+6029,XS,13,S6,21,WS6,number on the core,0.22,"emergency stop, chain B"
+6030,S6,22,XS,14,WS6,number on the core,0.22,"emergency stop, chain B"
+6031,XS,14,K6,21,cabinet,blue,1,"emergency stop, chain B"
+6032,K6,24,A1,18,cabinet,blue,1,"emergency stop, chain B"
+6033,A1,15,XS,15,cabinet,blue,1,"door 1, channel 1"
+6034,XS,15,B1,11,WB1,number on the core,0.25,"door 1, channel 1"
+6035,B1,12,XS,16,WB1,number on the core,0.25,"door 1, channel 1"
+6036,XS,16,A1,19,cabinet,blue,1,"door 1, channel 1"
+6037,A1,16,XS,17,cabinet,blue,1,"door 1, channel 2"
+6038,XS,17,B1,21,WB1,number on the core,0.25,"door 1, channel 2"
+6039,B1,22,XS,18,WB1,number on the core,0.25,"door 1, channel 2"
+6040,XS,18,A1,20,cabinet,blue,1,"door 1, channel 2"
+6041,A1,13,XS,19,cabinet,blue,1,"door 2, channel 1"
+6042,XS,19,B2,11,WB2,number on the core,0.25,"door 2, channel 1"
+6043,B2,12,XS,20,WB2,number on the core,0.25,"door 2, channel 1"
+6044,XS,20,A1,21,cabinet,blue,1,"door 2, channel 1"
+6045,A1,14,XS,21,cabinet,blue,1,"door 2, channel 2"
+6046,XS,21,B2,21,WB2,number on the core,0.25,"door 2, channel 2"
+6047,B2,22,XS,22,WB2,number on the core,0.25,"door 2, channel 2"
+6048,XS,22,A1,22,cabinet,blue,1,"door 2, channel 2"
+6049,A1,15,XS,23,cabinet,blue,1,"door 3, channel 1"
+6050,XS,23,B3,11,WB3,number on the core,0.25,"door 3, channel 1"
+6051,B3,12,XS,24,WB3,number on the core,0.25,"door 3, channel 1"
+6052,XS,24,A1,23,cabinet,blue,1,"door 3, channel 1"
+6053,A1,16,XS,25,cabinet,blue,1,"door 3, channel 2"
+6054,XS,25,B3,21,WB3,number on the core,0.25,"door 3, channel 2"
+6055,B3,22,XS,26,WB3,number on the core,0.25,"door 3, channel 2"
+6056,XS,26,A1,24,cabinet,blue,1,"door 3, channel 2"
+6057,X24S,+,K1,21,cabinet,blue,1,both main contactors open
+6058,K1,22,K2,21,cabinet,blue,1,both main contactors open
+6059,K2,22,A1,7,cabinet,blue,1,both main contactors open
+6060,A1,5,K1,A1,cabinet,blue,1,coil K1
+6061,K1,A2,X0V,0,cabinet,white-blue,1,coil K1
+6062,A1,6,K2,A1,cabinet,blue,1,coil K2
+6063,K2,A2,X0V,0,cabinet,white-blue,1,coil K2
+6064,A1,9,K3,A1,cabinet,blue,1,coil K3
+6065,K3,A2,X0V,0,cabinet,white-blue,1,coil K3
+6066,A1,10,K5,A1,cabinet,blue,1,coil K5
+6067,K5,A2,X0V,0,cabinet,white-blue,1,coil K5
+6068,X24S,+,XS,27,cabinet,blue,1,smoke alarms and open buttons
+6069,XS,27,BF1,11,WF1,number on the core,0.22,smoke alarms and open buttons
+6070,BF1,12,XS,28,WF1,number on the core,0.22,smoke alarms and open buttons
+6071,XS,28,BF2,11,WF2,number on the core,0.22,smoke alarms and open buttons
+6072,BF2,12,XS,29,WF2,number on the core,0.22,smoke alarms and open buttons
+6073,XS,29,BF3,11,WF3,number on the core,0.22,smoke alarms and open buttons
+6074,BF3,12,XS,30,WF3,number on the core,0.22,smoke alarms and open buttons
+6075,XS,30,BF4,11,WF4,number on the core,0.22,smoke alarms and open buttons
+6076,BF4,12,XS,31,WF4,number on the core,0.22,smoke alarms and open buttons
+6077,XS,31,OA1,11,WOA1,number on the core,0.22,smoke alarms and open buttons
+6078,OA1,12,XS,32,WOA1,number on the core,0.22,smoke alarms and open buttons
+6079,XS,32,OI1,11,WOI1,number on the core,0.22,smoke alarms and open buttons
+6080,OI1,12,XS,33,WOI1,number on the core,0.22,smoke alarms and open buttons
+6081,XS,33,OA2,11,WOA2,number on the core,0.22,smoke alarms and open buttons
+6082,OA2,12,XS,34,WOA2,number on the core,0.22,smoke alarms and open buttons
+6083,XS,34,OI2,11,WOI2,number on the core,0.22,smoke alarms and open buttons
+6084,OI2,12,XS,35,WOI2,number on the core,0.22,smoke alarms and open buttons
+6085,XS,35,OA3,11,WOA3,number on the core,0.22,smoke alarms and open buttons
+6086,OA3,12,XS,36,WOA3,number on the core,0.22,smoke alarms and open buttons
+6087,XS,36,OI3,11,WOI3,number on the core,0.22,smoke alarms and open buttons
+6088,OI3,12,XS,37,WOI3,number on the core,0.22,smoke alarms and open buttons
+6089,XS,37,K6,A1,cabinet,blue,1,smoke alarms and open buttons
+6090,K6,A2,X0V,0,cabinet,white-blue,1,coil K6
+6091,X24S,+,K3,11,cabinet,blue,1,"reset, only while the door lock relay has dropped"
+6092,K3,12,XS,38,cabinet,blue,0.5,reset at door 1
+6093,XS,38,SB1,13,WR1,number on the core,0.22,reset at door 1
+6094,SB1,14,XS,39,WR1,number on the core,0.22,reset at door 1
+6095,XS,39,A1,8,cabinet,blue,1,reset at door 1
+6096,XS,38,XS,40,cabinet,blue,0.5,reset at door 2
+6097,XS,40,SB2,13,WR2,number on the core,0.22,reset at door 2
+6098,SB2,14,XS,41,WR2,number on the core,0.22,reset at door 2
+6099,XS,41,A1,11,cabinet,blue,1,reset at door 2
+6100,XS,40,XS,42,cabinet,blue,0.5,reset at door 3
+6101,XS,42,SB3,13,WR3,number on the core,0.22,reset at door 3
+6102,SB3,14,XS,43,WR3,number on the core,0.22,reset at door 3
+6103,XS,43,A1,12,cabinet,blue,1,reset at door 3
+6104,K1,22,XS,44,cabinet,blue,0.5,unlock door 1
+6105,XS,44,OA1,13,WOA1,number on the core,0.22,unlock door 1
+6106,OA1,14,XS,45,WOA1,number on the core,0.22,unlock door 1
+6107,XS,44,OI1,13,WOI1,number on the core,0.22,unlock door 1
+6108,OI1,14,XS,45,WOI1,number on the core,0.22,unlock door 1
+6109,XS,45,K3,21,cabinet,blue,0.5,unlock door 1
+6110,K3,24,XS,46,cabinet,blue,1,unlock door 1
+6111,XS,46,B1,S+,WY1,number on the core,0.25,"unlock door 1, alone in a cable with earthed screen"
+6112,X24L,+,XS,47,cabinet,blue,1,supply of the receiver in lock 1
+6113,XS,47,B1,R+,WB1,number on the core,0.25,supply of the receiver in lock 1
+6114,B1,0V,XS,48,WB1,number on the core,0.25,supply of the receiver in lock 1
+6115,XS,48,X0V,0,cabinet,white-blue,1,supply of the receiver in lock 1
+6116,XS,44,XS,49,cabinet,blue,0.5,unlock door 2
+6117,XS,49,OA2,13,WOA2,number on the core,0.22,unlock door 2
+6118,OA2,14,XS,50,WOA2,number on the core,0.22,unlock door 2
+6119,XS,49,OI2,13,WOI2,number on the core,0.22,unlock door 2
+6120,OI2,14,XS,50,WOI2,number on the core,0.22,unlock door 2
+6121,XS,50,K3,31,cabinet,blue,0.5,unlock door 2
+6122,K3,34,XS,51,cabinet,blue,1,unlock door 2
+6123,XS,51,B2,S+,WY2,number on the core,0.25,"unlock door 2, alone in a cable with earthed screen"
+6124,X24L,+,XS,52,cabinet,blue,1,supply of the receiver in lock 2
+6125,XS,52,B2,R+,WB2,number on the core,0.25,supply of the receiver in lock 2
+6126,B2,0V,XS,53,WB2,number on the core,0.25,supply of the receiver in lock 2
+6127,XS,53,X0V,0,cabinet,white-blue,1,supply of the receiver in lock 2
+6128,XS,49,XS,54,cabinet,blue,0.5,unlock door 3
+6129,XS,54,OA3,13,WOA3,number on the core,0.22,unlock door 3
+6130,OA3,14,XS,55,WOA3,number on the core,0.22,unlock door 3
+6131,XS,54,OI3,13,WOI3,number on the core,0.22,unlock door 3
+6132,OI3,14,XS,55,WOI3,number on the core,0.22,unlock door 3
+6133,XS,55,K3,41,cabinet,blue,0.5,unlock door 3
+6134,K3,44,XS,56,cabinet,blue,1,unlock door 3
+6135,XS,56,B3,S+,WY3,number on the core,0.25,"unlock door 3, alone in a cable with earthed screen"
+6136,X24L,+,XS,57,cabinet,blue,1,supply of the receiver in lock 3
+6137,XS,57,B3,R+,WB3,number on the core,0.25,supply of the receiver in lock 3
+6138,B3,0V,XS,58,WB3,number on the core,0.25,supply of the receiver in lock 3
+6139,XS,58,X0V,0,cabinet,white-blue,1,supply of the receiver in lock 3
+6140,X24L,+,K1,13,cabinet,blue,1,power is on
+6141,K1,14,K2,13,cabinet,blue,1,power is on
+6142,K2,14,K5,11,cabinet,blue,1,line may run
+6143,K5,14,A2,DI1,cabinet,blue,1,line may run: input 1 of the module that the line computer reads
+6144,K2,21,K5,21,cabinet,blue,1,"horn, 5 s before power comes"
+6145,X24L,+,K5,31,cabinet,blue,1,"red lamp, stopped"
+6146,X24L,+,K6,31,cabinet,blue,1,"smoke or open request, for the screen"
+6147,K6,34,A2,DI2,cabinet,blue,1,"smoke or open request, for the screen"
+6148,X24C,+,A2,+,cabinet,blue,1,supply of the input module
+6149,A2,-,X0V,0,cabinet,white-blue,1,supply of the input module
+6150,A2,COM,X0V,0,cabinet,white-blue,1,common of the inputs
+6151,K5,11,XS,59,cabinet,blue,0.5,"green lamp, power is on"
+6152,XS,59,H1,green,WH1,number on the core,0.22,"green lamp, power is on"
+6153,K5,24,XS,60,cabinet,blue,0.5,"horn, 5 s before power comes"
+6154,XS,60,H1,horn,WH1,number on the core,0.22,"horn, 5 s before power comes"
+6155,K5,32,XS,61,cabinet,blue,0.5,"red lamp, stopped"
+6156,XS,61,H1,red,WH1,number on the core,0.22,"red lamp, stopped"
+6157,H1,0,XS,62,WH1,number on the core,0.22,lamps and horn
+6158,XS,62,X0V,0,cabinet,white-blue,1,lamps and horn
+6159,XS,59,XS,63,cabinet,blue,0.5,"green lamp, power is on"
+6160,XS,63,H2,green,WH2,number on the core,0.22,"green lamp, power is on"
+6161,XS,60,XS,64,cabinet,blue,0.5,"horn, 5 s before power comes"
+6162,XS,64,H2,horn,WH2,number on the core,0.22,"horn, 5 s before power comes"
+6163,XS,61,XS,65,cabinet,blue,0.5,"red lamp, stopped"
+6164,XS,65,H2,red,WH2,number on the core,0.22,"red lamp, stopped"
+6165,H2,0,XS,66,WH2,number on the core,0.22,lamps and horn
+6166,XS,66,X0V,0,cabinet,white-blue,1,lamps and horn
+6167,XS,63,XS,67,cabinet,blue,0.5,"green lamp, power is on"
+6168,XS,67,H3,green,WH3,number on the core,0.22,"green lamp, power is on"
+6169,XS,64,XS,68,cabinet,blue,0.5,"horn, 5 s before power comes"
+6170,XS,68,H3,horn,WH3,number on the core,0.22,"horn, 5 s before power comes"
+6171,XS,65,XS,69,cabinet,blue,0.5,"red lamp, stopped"
+6172,XS,69,H3,red,WH3,number on the core,0.22,"red lamp, stopped"
+6173,H3,0,XS,70,WH3,number on the core,0.22,lamps and horn
+6174,XS,70,X0V,0,cabinet,white-blue,1,lamps and horn
+6175,X24L,+,XS,71,cabinet,blue,1,supply of smoke alarm 1
+6176,XS,71,BF1,+,WF1,number on the core,0.22,supply of smoke alarm 1
+6177,BF1,-,XS,72,WF1,number on the core,0.22,supply of smoke alarm 1
+6178,XS,72,X0V,0,cabinet,white-blue,1,supply of smoke alarm 1
+6179,X24L,+,XS,73,cabinet,blue,1,supply of smoke alarm 2
+6180,XS,73,BF2,+,WF2,number on the core,0.22,supply of smoke alarm 2
+6181,BF2,-,XS,74,WF2,number on the core,0.22,supply of smoke alarm 2
+6182,XS,74,X0V,0,cabinet,white-blue,1,supply of smoke alarm 2
+6183,X24L,+,XS,75,cabinet,blue,1,supply of smoke alarm 3
+6184,XS,75,BF3,+,WF3,number on the core,0.22,supply of smoke alarm 3
+6185,BF3,-,XS,76,WF3,number on the core,0.22,supply of smoke alarm 3
+6186,XS,76,X0V,0,cabinet,white-blue,1,supply of smoke alarm 3
+6187,X24L,+,XS,77,cabinet,blue,1,supply of smoke alarm 4
+6188,XS,77,BF4,+,WF4,number on the core,0.22,supply of smoke alarm 4
+6189,BF4,-,XS,78,WF4,number on the core,0.22,supply of smoke alarm 4
+6190,XS,78,X0V,0,cabinet,white-blue,1,supply of smoke alarm 4

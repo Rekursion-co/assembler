@@ -3,8 +3,9 @@
 The study wired every place, and its numbers stay: a drive, a terminal, a fuse or a wire has here the number that it has in design/Electrical. What nobody needs yet
 stays an empty place in the cabinet. So an option is wired later without touching what is there.
 Our own boards have other plugs than the bought ones of the study: first_own.py writes their wires.
-Besides that only two things change. Fewer 48 V supplies feed the drives, because three quarters of the motors are gone from some of them, and two groups of breakers go to
-another phase. The rules for that come from supply.py and cabinets.py."""
+Besides that three things change. Fewer 48 V supplies feed the drives, because three quarters of the motors are gone from some of them. A group of breakers goes to another phase
+where line and cells together need it. And a supply of the electronics with more on it than it gives hands a cable to the one with the most room.
+The rules for that come from supply.py and cabinets.py."""
 
 import collections as C
 import itertools
@@ -12,6 +13,7 @@ import re
 import types
 
 import cabinets
+import first_cabinet
 import first_own
 import first_ring
 import leads
@@ -90,8 +92,8 @@ def groups(P):
     return out
 
 
-def phases(circuits):
-    """{residual device: phase}. Every device with its breakers hangs on one phase. The fullest phase as empty as possible, and then as few changes as possible."""
+def phases(circuits, beside):
+    """{residual device: phase}. Every device with its breakers hangs on one phase. The fullest phase as empty as possible, together with the cells, and then as few changes as possible."""
     load, was = C.Counter(), {}
     for c in circuits:
         load[c['residual_device']] += c['input_A']
@@ -99,13 +101,45 @@ def phases(circuits):
     R = sorted(load)
     best = None
     for v in itertools.product(('L1', 'L2', 'L3'), repeat=len(R)):
-        s = C.Counter()
+        s = C.Counter(beside)
         for r, p in zip(R, v):
             s[p] += load[r]
         key = (round(max(s.values()), 1), sum(was[r] != p for r, p in zip(R, v)), v)
         if best is None or key < best:
             best = key
     return dict(zip(R, best[2]))
+
+
+SUPPLY_A = supply.SUPPLY_W / 24  # A of a 24 V supply of the electronics
+
+
+def relieve(T, feeds):
+    """All that hangs on a supply of the electronics has to fit without counting on parts that are off, because it runs day and night. While one has more, the cable
+    that helps most goes to the supply with the smallest load, behind the last fuse there. {(block, way of the study): (block, way, supply of the study)}"""
+    ways = {r['feed']: r for r in rd('Electrical/Cabinets/terminals.csv')}
+    last = C.Counter()
+    for r in ways.values():
+        last[r['in_from'], r['block']] = max(last[r['in_from'], r['block']], int(r['number']))
+    for k, (b, n) in T['own_ways'].items():
+        s = next(r['starts_at'] for r in feeds if r['feed'] == k)
+        last[s, b] = max(last[s, b], n)
+    out = {}
+    while True:
+        load = C.Counter()
+        for r in feeds:
+            if r['starts_at'].startswith('P-L'):
+                load[r['starts_at']] += f(r['load_A'])
+        full, calm = max(load, key=load.get), min(load, key=load.get)
+        free = next(((b, n + 1) for (s, b), n in sorted(last.items()) if s == calm and n < supply.WAYS), None)
+        if load[full] <= SUPPLY_A or not free:
+            return out
+        r = min((r for r in feeds if r['starts_at'] == full and r['goes_to'].startswith('rail ')), key=lambda r: max(load[full] - f(r['load_A']), load[calm] + f(r['load_A'])))  # fmt: skip
+        if load[calm] + f(r['load_A']) > SUPPLY_A:
+            return out
+        w = ways[r['feed']]
+        out[w['block'], w['number']] = (free[0], str(free[1]), full)
+        last[calm, free[0]] += 1
+        r['starts_at'] = calm
 
 
 def design(P):
@@ -151,12 +185,14 @@ def design(P):
         feeds.append(r)
     T = dict(drives=D, make=kind, own=first_own.units(P, kind))
     first_own.feeds(P, T, feeds)
+    supply.sockets(study := rd('Electrical/circuits.csv'), hubs(P))
+    T['moved'] = relieve(T, feeds)
     # circuits: what is left on each supply
     circuits = []
     on = C.defaultdict(list)
     for r in feeds:
         on[r['starts_at']].append(r)
-    for r in rd('Electrical/circuits.csv'):
+    for r in study:
         k, x = r['circuit'], r['supply']
         r |= dict(input_A=f(r['input_A']), leakage_mA=f(r['leakage_mA']))
         mine = [d for d in D if d['breaker'] == k]
@@ -187,8 +223,14 @@ def design(P):
             r['feeds'] = f"{what} of {m} rails{f' and {b} brake boards' if b else ''}{more}, {a:.1f} A"
         elif k in ('P-O1', 'P-C1') and 'N09' not in here:
             continue
+        elif k == 'P-U1' and not hubs(P):
+            continue
         circuits.append(r)
-    new_phase = phases(circuits)
+    T['cells'] = cells()
+    beside = C.Counter()
+    for r in T['cells']:
+        beside[r['phase']] += f(r['full_A'])
+    new_phase = phases(circuits, beside)
     for r in circuits:
         p = new_phase[r['residual_device']]
         r['phase_of_the_study'] = r['phase'] if p != r['phase'] else ''
@@ -203,15 +245,32 @@ def design(P):
     }
     alive = {r['feed'] for r in feeds}
     T['terminals'] = [r for r in rd('Electrical/Cabinets/terminals.csv') if r['feed'] in alive] + first_own.terminals(T)
+    start = {r['feed']: r['starts_at'] for r in feeds}
+    for r in T['terminals']:
+        if (r['block'], r['number']) in T['moved']:
+            r['block'], r['number'], _ = T['moved'][r['block'], r['number']]
+            r['in_from'] = start[r['feed']]
     T['ends'] = ends
     T['earth'] = earth(P, T)
     T['cables'] = cables(P, T)
     T['heat'] = heat(T)
     T['own_sensors'] = first_own.sensors(P)
     T |= first_ring.tables(T)
-    T['cells'] = cells()
     T['phases'] = sums(T)
-    return T
+    return first_cabinet.tables(T, P)
+
+
+def hubs(P):
+    """USB hubs of the cameras that work: six cameras on each."""
+    n = sum(r['part_number'] == 'IMX335-USB' and not P.waits(r['machine']) for r in table('Parts/choice.csv'))
+    return -(-n // 6)
+
+
+def spare_computers():
+    """Computers of the power cabinet that planning/swaps.csv leaves out: the places with the highest numbers stay empty."""
+    n = sum(f(r['pieces']) for r in table('../planning/swaps.csv') if r['state'] == 'planned' and r['name'].startswith('fanless ') and not f(r['new_USD']))  # fmt: skip
+    all_ = sorted(r['device'] for r in table('Electrical/Cabinets/layout.csv') if re.fullmatch(r'PC\d', r['device']))
+    return set(all_[len(all_) - int(n) :])
 
 
 def connections(P, T):
@@ -222,6 +281,7 @@ def connections(P, T):
     feeds = {r['feed'] for r in T['feeds']}
     rails = {'rail ' + r['rail'] for r in T['rails']}
     every = table('Electrical/drives.csv')
+    every_feed, spare = {r['feed'] for r in table('Electrical/feeds.csv')}, spare_computers()
     all_c = {r['circuit'] for r in table('Electrical/circuits.csv')}
     gone_motor = {'motor ' + r['motor_label'] for r in every if r['drive'] not in alive}
     gone_motor |= {'home switch ' + r['axis'] for r in every} - {'home switch ' + r['axis'] for r in T['drives']}
@@ -236,13 +296,13 @@ def connections(P, T):
     clamp = {r['breaker'] for r in T['drives'] if r['axis'] in back and '.' in r['drive']}
     W = rd('Electrical/Cabinets/connections.csv')
     # mains terminals of a supply that is not there
-    xm = {(w['cabinet'], w['to_terminal']) for w in W if w['to_device'] == 'XM' and w['use'].split(', ')[-1] in all_c - have}  # fmt: skip
+    xm = {(w['cabinet'], w['to_terminal']) for w in W if w['to_device'] == 'X230' and w['use'].split(', ')[-1] in all_c - have}  # fmt: skip
     out, late = [], []
     feed_of = {r['drive'].split('.')[0]: r['breaker'] for r in T['drives']}
     for w in W:
         a, b, use = w['from_device'], w['to_device'], w['use']
         w |= dict(changed='')
-        if use == 'EtherCAT from drive to drive' or 'loops from drive to drive' in use or use == 'comb bar':
+        if use == 'EtherCAT from drive to drive' or 'loops from drive to drive' in use or use == cabinets.LOOP:
             late.append(w)  # chains: a missing link is stepped over
             continue
         if use in ('48 V, one wire for each drive', 'zero of 48 V') and (a in units or b in units):
@@ -260,19 +320,23 @@ def connections(P, T):
                 continue
         if a in dead or b in dead:
             continue
-        if ('XM' in (a, b)) and any((w['cabinet'], w[t]) in xm for d, t in ((a, 'from_terminal'), (b, 'to_terminal')) if d == 'XM'):  # fmt: skip
+        if ('X230' in (a, b)) and any((w['cabinet'], w[t]) in xm for d, t in ((a, 'from_terminal'), (b, 'to_terminal')) if d == 'X230'):  # fmt: skip
             continue
         if use == 'the drive opens its brake itself':
             c = int(re.search(r' (\d)DO1', w['from_terminal'])[1])
             if f'{a}.{c}' not in T['relay'] or f'{a}.{c}' not in alive:
                 continue
+        if use.partition(' mm2, ')[2] in every_feed - feeds:  # a cable to a relay board that no drive uses
+            continue
+        if {a, b} & spare:
+            continue
+        if use.endswith('live with the stop pressed') and b.startswith('socket ') and int(b[7:]) > hubs(P):
+            continue
         m = re.fullmatch(r'cable 4 x 0\.\d+ mm2, (D\d-\d+\.\d)', use)
         if m and m[1] not in alive:
             continue
         m = re.fullmatch(r'KB(\d+)', a if a.startswith('KB') else b)
         if m and (w['cabinet'], int(m[1])) not in boards:
-            continue
-        if a == 'power PE' and b == 'XM' and w['from_terminal'] in all_c - have:
             continue
         out.append(w)
     # a supply that takes over a load with energy to give back gets the clamp of the one that is left out
@@ -301,23 +365,28 @@ def connections(P, T):
             if w[t] == '' and re.fullmatch(r'D\d-F\d[+-]', w[d]):
                 last[w[d]] += 1
                 w[t] = f"{(last[w[d]] + 1) // 2}.{2 - last[w[d]] % 2}"
+    for w in out:  # a cable that starts at another supply now
+        for d, t in side(w):
+            k = w[d], w[t].removeprefix('zero ')
+            if k in T['moved']:
+                block, way, was = T['moved'][k]
+                w |= {d: block, t: w[t].replace(k[1], way), 'changed': f'the study has it on {was}, {k[0]} way {k[1]}'}
     out += chains(late, T, units, have)
     ph = {r['residual_device']: r for r in T['circuits']}
+    tap = cabinets.taps([(k, r['phase'], not r['contactors'].startswith('none')) for k, r in sorted(ph.items())])
     for w in out:
         r = ph.get(w['to_device'])
-        if r and w['use'] == 'behind both contactors':
-            t = f"{2 * int(r['phase'][1])}/T{r['phase'][1]}"
-        elif r and w['use'] == 'stays on in a stop':
-            t = r['phase'] + "'"
-        else:
+        if not r or w['use'] not in ('behind both contactors', 'stays on in a stop'):
             continue
-        if w['from_terminal'] != t:
-            w |= dict(changed=f"the study has it on {r['phase_of_the_study']}", from_terminal=t)
+        d, t = tap[w['to_device']]
+        if (w['from_device'], w['from_terminal']) != (d, t):
+            was = r['phase_of_the_study']
+            w |= dict(changed=f'the study has it on {was}' if was else 'a clamp takes two wires at most', from_device=d, from_terminal=t)  # fmt: skip
     return sorted(out, key=lambda w: int(w['wire']))
 
 
 def chains(late, T, units, have):
-    """Wires that run from one device to the next: the comb bars of the breakers, the loops of the servo drives and the network of the drives."""
+    """Wires that run from one device to the next: the loops of the breakers, the loops of the servo drives and the network of the drives."""
     out = []
     servo = {r['drive'] for r in T['drives'] if '.' not in r['drive']}
     heads = C.OrderedDict()
@@ -345,6 +414,7 @@ def chains(late, T, units, have):
 def layout(P, T):
     """The places in the cabinets. (all devices with their state, only the empty ones with what would stand there)"""
     ends = {(w['cabinet'], w[d], w[t].split('.')[0]) for w in T['connections'] for d, t in (('from_device', 'from_terminal'), ('to_device', 'to_terminal'))}  # fmt: skip
+    ends |= {('power', r['device'], r['clamp'].split('.')[0]) for r in table('Electrical/Cabinets/safety_clamps.csv')}
     devs = {(c, d) for c, d, _ in ends}
     who = C.defaultdict(set)
     for r in table('Electrical/drives.csv'):
@@ -357,7 +427,7 @@ def layout(P, T):
         d, c = r['device'], r['cabinet']
         strip = r['kind'] in ('terminal', 'mains terminal')
         used = (c, *d.rsplit(':', 1)) in ends if strip else (c, d) in devs
-        used |= r['kind'] in ('main switch 63 A', 'mains filter', 'MOSAIC M1S', 'relay 4 changeover', 'battery unit') or c == 'power' and strip and d.startswith('XS')  # fmt: skip
+        used |= r['kind'] in ('main switch 63 A', 'mains filter', 'MOSAIC M1S', 'relay 4 changeover', 'battery unit', 'exhaust filter') or c == 'power' and strip and d.startswith('XS')  # fmt: skip
         r['state'] = 'in place' if used else 'empty'
         if not used and not strip:
             why = f"motors of {', '.join(sorted(who[d]))}" if d in who else ''
@@ -431,9 +501,14 @@ def cables(P, T):
             add(supply.cable_name('power', 2, f(r['cable_mm2'])), r['starts_at'], to, f(r['length_m']), r['carries'], who)  # fmt: skip
     for r in T['circuits']:
         if r['cabinet'] != 'power':
-            add('mains cable 3 x 1.5 mm2', f"power FB:{r['circuit']}", f"{r['cabinet']} XM", 5.0, f"230 V for {r['circuit']}", 'cabinets')  # fmt: skip
+            add('mains cable 3 x 1.5 mm2', f"power FB:{r['circuit']}", f"{r['cabinet']} X230", 5.0, f"230 V for {r['circuit']}", 'cabinets')  # fmt: skip
         elif r['circuit'] in ('P-O1', 'P-C1'):
             add('mains cable 3 x 1.5 mm2', f"power FB:{r['circuit']}", 'rail N09', next(f(x['supply_m']) for x in T['rails'] if x['rail'] == 'N09'), '230 V for the oven fan' if r['circuit'] == 'P-O1' else '230 V for the controller of the oven, live with the stop pressed', 'N09')  # fmt: skip
+        elif r['circuit'] == 'P-U1':
+            for i in range(1, hubs(P) + 1):
+                add('mains cable 3 x 1.5 mm2', f'socket {i - 1}' if i > 1 else 'power FB:P-U1', f'socket {i}', supply.SOCKET_M, '230 V for the supply of a USB hub, live with the stop pressed', 'cabinets', 'length assumed, as in supply.py')  # fmt: skip
+    for c in ('D1', 'D2'):
+        add('power cable 2 x 0.75 mm2', 'power X24F', f'{c} fan 1', 5.0, f'fans of {c}', 'cabinets', 'length assumed, as in supply.py')  # fmt: skip
     for r in table('Electrical/Safety/cables.csv'):
         add(r['take'], 'power cabinet', r['at'], 8.0, 'safety circuit ' + r['cable'], 'doors and buttons', 'length assumed, as in supply.py')  # fmt: skip
     return out

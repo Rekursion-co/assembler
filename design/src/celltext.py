@@ -1,6 +1,7 @@
 """Texts and small tables of the electric design of the four cells: README files, settings of the safety controller, earth, phases, what to buy. Called by cellwires.py."""
 
 import collections as C
+import re
 
 import celldevices
 import leads
@@ -187,7 +188,7 @@ def replaced(B):
 def doors():
     """Every way through the guard and what watches it. The tables of the line number the locks of its doors and name no side."""
     panels = [r for r in celldevices.rd('Frame/guard.csv') if r['kind'] in ('door', 'mouth')]
-    locks = sorted({r['device'] for r in celldevices.rd('Electrical/Safety/contacts.csv') if r['device'][0] == 'B'})
+    locks = sorted({r['device'] for r in celldevices.rd('Electrical/Safety/contacts.csv') if re.fullmatch(r'B\d+', r['device'])})
     gates = {r['item'] if 'item' in r else next(iter(r.values())) for r in celldevices.rd('Frame/guard_extra.csv')}
     order = {'front': 0, 'back': 1, 'left end': 2}
     out, left = [], list(locks)
@@ -457,8 +458,8 @@ def shared(B):
         ),
         f'- The program holds the laser at 300 W of light, about {laser["load_A"]:.1f} A. The wires, the breaker and the contactors stand the full 2.8 kW.',
         '- The filter FN3280H-36-33 of planning/swaps.csv is enough. The breaker of the building has to be 32 A, C curve, three phases with N.',
-        '- The feed to this cabinet has a breaker of its own, C32 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.',
-        '- C32 behind 32 A in the building does not sort faults: a short in this cabinet may open the breaker of the building. The electrician decides whether the feed gets C25.',
+        '- The feed to this cabinet has a breaker of its own, FC, C25 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.',
+        '- Proposed: C25 for this feed, behind C32 as the main breaker of the line. An overload opens the nearer breaker first. A short circuit may open both, and the breaker of the building with them. The electrician decides.',
         '',
         '## Safety controller',
         '',

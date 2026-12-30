@@ -45,6 +45,7 @@ Home sensor without contact,7,Autonics,PR08-2DP,"inductive, M8, PNP, normally op
 Home switch,193,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
 Wall cabinet,3,RS PRO,775-5381,1200 x 800 x 300 mm,"two for drives, one for power and safety"
 Cabinet fan with filter,6,any,"filter fan 120 mm, 24 V",two each,all cabinets
+Exhaust filter with grille,6,any,exhaust filter 120 mm,"two each, above the fans in the same door",all cabinets
 "Brake relay board, 16 relays",7,any,"16 channel relay board, 24 V",each brake output of a drive works one relay,cabinets D1 and D2
 "RS485 port, 8 lines",1,any,"USB to 8 x RS485, isolated",about eight rails on each line,power cabinet
 Line switch 16 ports,1,any,16 port gigabit switch,computers and instruments,power cabinet
@@ -53,7 +54,7 @@ Line switch 16 ports,1,any,16 port gigabit switch,computers and instruments,powe
 USB cable 3 m,41,any,"USB cable 3 m, thin",camera to hub,machines
 "Line controller, fanless PC with two network ports",3,any,"fanless N100, 2 x i226-V","one runs the line, one all USB cameras, one is the spare for both",power cabinet
 Network port at USB,2,TP-Link,UE306,"both ports of the line controller belong to the drives, so the network of the house hangs on this one. One is the spare",power cabinet
-24 to 12 V converter for the computers,1,Mean Well,DDR-60G-12,the line controller and the computer of the cameras take 12 V,power cabinet
+24 to 12 V converter for the computers,1,Mean Well,DDR-60G-12,"the line controller, the computer of the cameras and the network switch take 12 V",power cabinet
 Uninterruptible supply 24 V 10 A,1,any,DC UPS module with battery,controller keeps its records in a power cut,power cabinet
 Monitoring sensor,9,any,pressure switch 20-200 Pa,"on the rail of the machine, hose to the pipe behind its gate",machines
 Hose for a monitoring sensor,9,any,"hose 6 x 4 mm, 1 m, with hose end M5",from the switch on the rail to the tap in the pipe,machines
@@ -63,18 +64,19 @@ Braking resistor of a servo drive,1,any,braking resistor 100 W for the servo A6-
 Drive fuse 48 V 16 A,9,any,DC breaker 16 A,one for each motor group,cabinets D1 and D2
 24 V supply 480 W,7,Mean Well,NDR-480-24,"electronics and switched loads apart, see circuits.csv",power cabinet
 48 V supply 1000 W,1,Mean Well,RSP-1000-48,heaters,power cabinet
-"Supply breaker C10, 1 pole + N",18,any,MCB C10 1P+N,one before each supply and one for the oven fan,power cabinet
+"Supply breaker C10, 1 pole + N",19,any,MCB C10 1P+N,"one before each supply, one for the oven fan and one for the sockets of the USB hubs. 18 mm wide",power cabinet
 "Breaker C2, 1 pole + N",1,any,MCB C2 1P+N,"the temperature controller of the oven, 230 V that a stop leaves on",power cabinet
 Cover for the terminals of a controller,1,RS PRO,124-1083,"over the terminals of each controller that takes 230 V, with a label: live with the stop pressed",machine rails
 "Servo breaker C16, 1 pole + N",2,any,MCB C16 1P+N,the few 230 V servos,power cabinet
-"Main breaker C50, 3 pole + N",1,any,MCB C50 3P+N,"main breaker, behind the main switch",power cabinet
+"Main breaker C32, 3 pole + N",1,any,MCB C32 3P+N,"main breaker, behind the main switch. It protects the filter of 36 A, the residual current devices of 40 A and wire of 6 mm2. The electrician decides",power cabinet
 "Main switch, lockable, 63 A 3 pole + N",1,any,isolator 63 A,one place to lock everything off,power cabinet
 Mains filter 3 phase 50 A,1,any,EMC filter 50 A,,power cabinet
 "Residual current breaker, type A, 30 mA",6,Chint or equal,RCD 40 A 2P type A 30 mA,"for at most five supplies each, behind the contactors",power cabinet
 Main contactor,2,Schneider,LC1D25BD,"in series before everything that a stop switches off: 48 V, heaters, servos and the switched 24 V supplies. Mirror contacts are read back",power cabinet
 "Fuse block for 12 blade fuses, with lamps and zero bar",13,Jaycar,SZ2032,"130 cables start here, see Electrical/Cabinets/terminals.csv. Each supply has blocks of its own",power cabinet
-Blade fuses ATO,197,any,blade fuse ATO,"119 x 1 A, 26 x 2 A, 24 x 3 A, 8 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
-"Heater breaker, DC",2,any,DC breaker 16 A,"where the 48 V heater cables start, 16 A and 6 A",power cabinet
+Blade fuses ATO,197,any,blade fuse ATO,"119 x 1 A, 24 x 2 A, 26 x 3 A, 8 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
+"Heater breaker, DC 20 A",1,any,DC breaker 20 A,where a 48 V heater cable starts. The electrician decides,power cabinet
+"Heater breaker, DC 6 A",1,any,DC breaker 6 A,where a 48 V heater cable starts. The electrician decides,power cabinet
 "Temperature limit relay, third one",1,Omron,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,machine rails
 Thermocouple type K with ring,9,any,"thermocouple K, ring M4, 2 m",two for the controller of each heater and one for its limit relay. Their leads reach the rail uncut,at the heaters
 power cable 2 x 0.75 mm2,92,any,power cable 2 x 0.75 mm2,"metres, 10 % spare, 40 runs",machines and cable trays
@@ -98,7 +100,7 @@ signal cable 5 x 0.25 mm2,61,any,signal cable 5 x 0.25 mm2,"metres, 10 % spare, 
 signal cable 6 x 0.25 mm2,5,any,signal cable 6 x 0.25 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
 signal cable 8 x 0.25 mm2,8,any,signal cable 8 x 0.25 mm2,"metres, 10 % spare, 6 runs",machines and cable trays
 Feed cable 5 x 10 mm2 from the building,15,any,mains cable 5 x 10 mm2,metres. The electrician decides by the way to the board,to the power cabinet
-Mains cable 3 x 1.5 mm2,77,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","power cabinet to D1 and D2, to the oven fan and to the controller of the oven"
+Mains cable 3 x 1.5 mm2,108,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","power cabinet to D1 and D2, to the oven fan, to the controller of the oven and to the sockets of the USB hubs"
 Wire 6 mm2 for the cabinets,50,any,single wire 6 mm2,"metres, for 4 and 6 mm2, colours in Electrical/Cabinets",cabinets
 Wire 2.5 mm2 for the cabinets,200,any,single wire 2.5 mm2,"metres, colours in Electrical/Cabinets",cabinets
 Wire 1 mm2 for the cabinets,200,any,single wire 1 mm2,"metres, colours in Electrical/Cabinets",cabinets
@@ -120,6 +122,7 @@ Network lead 10 m,1,any,network lead Cat 6 10 m,"from drive to drive, in and bet
 Cable tray 100 mm,12,any,cable tray 100 mm,metres,over the line
 "Ferrules, 0.25 to 6 mm2",5500,any,ferrule,"4200 x 0.25 mm2, 1100 x 0.75 mm2, 100 x 1 mm2, 100 x 2.5 mm2, one on each wire end",everywhere
 "Oven fan, 230 V",1,Zhaoli or equal in size,YJ61-16,"shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf",N09
+Socket for the supply of a USB hub,7,any,socket 10 A in a box for the wall,"on the frame beside each hub, wired by the electrician",frame
 Cable gland M20 with nut,40,any,cable gland M20,mains and heater cables,cabinets
 Cable entry with brush and clamping comb,6,any,brush entry with comb,two in each cabinet for the motor and 24 V cables,cabinets
 Spiral wrap 12 mm,38,any,spiral wrap 12 mm,"metres, one bundle for each moving group, lengths in data/cable_loops.csv",moving groups

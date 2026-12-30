@@ -10,7 +10,7 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 
 | phase | line, A | cells at their limit, A | sum, A | sum with the cells at usual work, A |
 |---|---|---|---|---|
-| L1 | 16.1 | 14.4 | 30.5 | 26.9 |
+| L1 | 17.0 | 14.4 | 31.4 | 27.7 |
 | L2 | 13.9 | 17.4 | 31.3 | 26.4 |
 | L3 | 15.3 | 16.2 | 31.5 | 21.5 |
 
@@ -19,8 +19,8 @@ Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3
 - "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has 31.5 A. That is under the breaker of 32 A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.** The margin is only 0.5 A. The laser stands in it with its full 12.2 A, although a resistor holds it at about 4.6 A.
 - The program holds the laser at 300 W of light, about 4.6 A. The wires, the breaker and the contactors stand the full 2.8 kW.
 - The filter FN3280H-36-33 of planning/swaps.csv is enough. The breaker of the building has to be 32 A, C curve, three phases with N.
-- The feed to this cabinet has a breaker of its own, C32 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.
-- C32 behind 32 A in the building does not sort faults: a short in this cabinet may open the breaker of the building. The electrician decides whether the feed gets C25.
+- The feed to this cabinet has a breaker of its own, FC, C25 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.
+- Proposed: C25 for this feed, behind C32 as the main breaker of the line. An overload opens the nearer breaker first. A short circuit may open both, and the breaker of the building with them. The electrician decides.
 
 ## Safety controller
 

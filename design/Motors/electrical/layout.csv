@@ -9,7 +9,7 @@ Motors: Cell cabinet,U2,CL57E-4A,310,180.0,39,148,94
 Motors: Cell cabinet,12 V converter,converter,354,190.0,32,125,102
 Motors: Cell cabinet,5 V converter,converter,391,190.0,32,125,102
 Motors: Cell cabinet,Spindle motor drive,small drive,428,175.0,76,118,35
-Motors: Cell cabinet,Q1,DC breaker 16 A,509,175.0,18,85,70
+Motors: Cell cabinet,Q1,DC breaker 1P,509,175.0,18,86,78
 Motors: Cell cabinet,M5,temperature controller,30,77.0,48,48,90
 Motors: Cell cabinet,M6,temperature controller,83,77.0,48,48,90
 Motors: Cell cabinet,Wire limit resistor,limit resistor,136,82.0,12,30,15
@@ -102,7 +102,7 @@ cells cabinet,Motors Press heater relay,electronic relay,248,553.8,45,100,90
 cells cabinet,Motors Oven heater relay,electronic relay,298,553.8,45,100,90
 cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
 cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
-cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
+cells cabinet,Motors Q2,DC breaker 1P,423.0,764,18,86,78
 cells cabinet,Motors F4:1,fuse terminal 230 V,402.6,144,8.2,62,73
 cells cabinet,Motors F4:zero 1,terminal,410.8,144,5.2,45,45
 cells cabinet,Motors X1C:1,terminal,416.0,144,5.2,45,45

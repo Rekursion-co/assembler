@@ -2,7 +2,8 @@
 python run.py --templates            writes site.json and cameras.csv to be filled in once: network card, serial ports, vision computers, camera devices
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --pace                 measures for an hour whether this computer keeps time, see pace.py. Also with the name of a cell
-python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
+python run.py --backup FOLDER        copies settings, signatures, bench tests, the measurement of --pace, learned pictures and records
+python run.py --restore FOLDER       brings such a copy back, and first copies what stands here now
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
 python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge, Axis, Lift, LongMill): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
 python run.py Gauge --list           writes the work of one line into the list of this cell, before its program starts. --some also when a part of it cannot run yet
@@ -24,10 +25,10 @@ SITE = dict(
     ethercat_back='eth0',
     lines={str(i): f'/dev/serial/by-path/line{i}' for i in range(1, B.LINES + 1)},
     safety=dict(
-        line=1,
+        line=8,
         address=60,
         channel=1,
-        note='DIO8 module in the power cabinet, input 1: the output of the safety controller that drops at once, before the contactors open. Number it alone on the line with: python modbus.py --number PORT safety 1',
+        note='DIO8 module in the power cabinet, input 1: the output of the safety controller that drops at once, before the contactors open. It is the first module on line 8, see FirstLine/Electrical/bus.csv. Number it alone on the line with: python modbus.py --number PORT safety 1',
     ),
     turned=[],
     numbered=True,
@@ -417,31 +418,50 @@ def real(site, tab, D, line=None):
     return ethercat.Chain(m, D, line, site.get('turned', ())), lines
 
 
-def backup(to):
-    """Copies what this line has learned and cannot be made again from the files."""
+OURS = ('site.json', 'cameras.csv', 'release.csv', 'pace.json', 'pace_*.json', 'bench_*.json', 'learned/**/*', 'records/**/*', 'registers*.json', 'ring.json')  # fmt: skip
+
+
+def ours(folder):
+    """The files that belong to one line that somebody has built. Nobody can make them again from the repository."""
+    return sorted({f for g in OURS for f in folder.glob(g) if f.is_file() and f.name != 'bench_trials.json'})
+
+
+def copy(a, b):
+    """Copies these files from one folder into another and reads every copy back."""
     import shutil
 
-    to = pathlib.Path(to) / time.strftime('%Y-%m-%d_%H%M%S')
-    n = 0
-    for f in sorted(
-        f
-        for g in (
-            'site.json',
-            'cameras.csv',
-            'bench_*.json',
-            'learned/**/*',
-            'records/**/*',
-            'registers*.json',
-            'ring.json',
-        )
-        for f in H.glob(g)
-        if f.is_file() and f.name != 'bench_trials.json'
-    ):
-        z = to / f.relative_to(H)
-        z.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, z)
-        n += 1
-    print(f'{n} files copied to {to}')
+    F = [f.relative_to(a) for f in ours(a)]
+    for f in F:
+        (b / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(a / f, b / f)
+    if wrong := [str(f) for f in F if (a / f).read_bytes() != (b / f).read_bytes()]:
+        raise SystemExit(f'the copy differs from the original: {", ".join(wrong)}')
+    return len(F)
+
+
+def backup(to, here=H):
+    """Copies what this line has learned, its signatures and its settings. Returns the folder of the copy."""
+    to, day = pathlib.Path(to), time.strftime('%Y-%m-%d_%H%M%S')
+    z = next(p for p in (to / (day + x) for x in ('', *(f'_{i}' for i in range(2, 100)))) if not p.exists())
+    print(f'{copy(here, z)} files copied to {z}')
+    return z
+
+
+def restore(source, here=H):
+    """Brings a copy back. What stands here now is copied first, beside it, so nothing is lost. Files that only this folder has stay."""
+    source = pathlib.Path(source)
+    if not (source / 'site.json').is_file():
+        E = sorted(p.parent.name for p in source.glob('*/site.json'))
+        print(f'{source} is no copy made by --backup: site.json is missing.' + (f' Name one of its folders: {", ".join(E)}' if E else ''))  # fmt: skip
+        return 1
+    if ours(here):
+        print('first what stands here now:')
+        backup(source.parent / 'before_restore', here)
+    n, more = copy(source, here), [f for f in ours(here) if not (source / f.relative_to(here)).exists()]
+    print(f'{n} files brought back from {source}')
+    if more:
+        print(f'{len(more)} files are younger than this copy and stay: {", ".join(str(f.relative_to(here)) for f in more[:9])}')  # fmt: skip
+    print('now: python run.py --check. On another computer measure again with --pace')
     return 0
 
 
@@ -821,7 +841,10 @@ def main():
         [print(f'{p:4} {n} {a:4}  {k:10} {m}') for p, n, a, k, m in cable_list(site)]
         return 0
     if '--backup' in sys.argv:
-        return backup(sys.argv[sys.argv.index('--backup') + 1])
+        backup(sys.argv[sys.argv.index('--backup') + 1])
+        return 0
+    if '--restore' in sys.argv:
+        return restore(sys.argv[sys.argv.index('--restore') + 1])
     import cells
 
     if {*only} & {*cells.CELLS}:

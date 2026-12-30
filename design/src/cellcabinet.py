@@ -14,6 +14,8 @@ SIDE = 30  # mm for the duct at the side
 DUCT = 40  # height of a duct under a row
 # width, height, depth, free above, free below, W of loss, source
 SIZES = SIZE | {
+    'clamps of the feed': (72, 85, 70, 5, 5, 0, 'five terminals of 10 mm2 with their end stops'),
+    'DC breaker 1P': (18, 86, 78, 5, 5, 2, 'one pole in the plus wire, Chint data sheet of the NB1-63'),
     'NDR-120': (40, 125.2, 113.5, 40, 20, None, 'Mean Well data sheet'),
     'NDR-240': (63, 125.2, 113.5, 40, 20, None, 'Mean Well data sheet'),
     'UHP-500-48': (81, 233, 31, 10, 10, None, 'Mean Well brochure, upright'),
@@ -176,7 +178,7 @@ def arrange(cells, front, set_=cellsets.CELLS):
         ways = [k, k + ' lying'] if k + ' lying' in SIZES else [k]
         return any(s.put(n, w) for w in ways for s in ([*walls, big_] if flat else [big_, *walls]))
 
-    big_.put('XP', 'breaker C50 3P+N' if set_.line else 'breaker 1P+N')  # as large as the clamps of the feed
+    big_.put('XP', 'clamps of the feed' if set_.line else 'breaker 1P+N')
     big_.put('FB00', 'breaker 1P+N')
     big_.put('R0', 'residual current breaker')
     for n, c in zip(set_.numbers, cells):
@@ -220,7 +222,7 @@ def arrange(cells, front, set_=cellsets.CELLS):
         )  # 5 m is the most for USB, so the adapter lies beside the computer and the CAN cable goes to the drives
         things = [(d['name'], kind_of(d)) for d in cell.devices if d['name'] not in far]
         if any(d['kind'] == 'heater' for d in cell.devices):
-            things += [('Q1', 'DC breaker 16 A'), ('Q2', 'DC breaker 16 A')]
+            things += [('Q1', 'DC breaker 1P'), ('Q2', 'DC breaker 1P')]
         mains = lambda k: k and (k.startswith('NDR') or k == 'AF09')
         # first the drives and the 48 V supplies: their cables are the thick ones
         order = lambda t: (0 if t[1] in ('CL57E-4A', 'D4', 'A6-EC servo drive') else 1 if t[1].startswith(('UHP', 'ODrive')) else 2, -SIZES[t[1]][1] - SIZES[t[1]][3])  # fmt: skip

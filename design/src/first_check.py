@@ -235,7 +235,7 @@ def counted(P, X, B):
         r['drive'].partition('.')[0] for r in X['Electrical/drives.csv'] if r['board'] == 'D4'
     }  # cabinets.py knows only the bought drive: plugs() counts the wires of ours
     names = {f'{k} ' + r[c] for r in X['Electrical/drives.csv'] if r['drive'].partition('.')[0] in ours for k, c in (('motor', 'motor_label'), ('home switch', 'axis'))}  # fmt: skip
-    theirs = lambda a, b, use: not {a, b} & (ours | names | {'XB', 'XK'}) and 'own drives' not in use
+    theirs = lambda a, b, use: not {a, b} & (ours | names | first_wire.spare_computers() | {'XB', 'XK'}) and 'own drives' not in use
     if not hasattr(B, 'second'):
         B.second = bare(first_wire.kinds([w for w in first_wire.by_rule(B.T) if theirs(w[1], w[3], w[7])], False))
     here = bare(first_wire.kinds([w for w in X['Electrical/connections.csv'] if theirs(w['from_device'], w['to_device'], w['use'])]))  # fmt: skip

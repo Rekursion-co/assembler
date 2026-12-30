@@ -127,7 +127,7 @@ def design(cells, setting, set_=cellsets.CELLS):
         w('', plus('X24B'), ('power K5', '41'), 'the line may run, contact 1', 'WK5')
         w('', ('power K5', '44'), (line[0], str(line[1])), 'the line may run, contact 1', 'WK5')
         w('', ('power K2', '14'), (line[0], str(line[2])), 'the line may run, contact 2', 'WK2')
-        w('', ('power X0', '0'), ZERO, 'one zero for both controllers, on earth in the power cabinet only', 'WK2', 1.5)
+        w('', ('power X0V', '0'), ZERO, 'one zero for both controllers, on earth in the power cabinet only', 'WK2', 1.5)
         K[''] += [('power K5', '41', '44', 1, 'line'), ('power K2', '13', '14', 1, 'line')]
         q = [f'{line[0]}:{line[i]}' for i in (1, 2)]
         L[''] += [

@@ -772,7 +772,7 @@ fn cabinets(d: &Design) -> Finding {
     ends.iter().for_each(|e| *fuse.entry((e["block"].into(), e["number"].into())).or_default() += 1);
     bad.extend(fuse.iter().filter(|x| *x.1 > 1).map(|((b, n), _)| format!("{b}.{n} used twice")));
     // a clamping point of a rail terminal or a screw of a bar takes one wire
-    let single = re(r"^(PE\d|X0B|X0V|XH|XZ|X24[CF]|D\d-F\d[+-])$");
+    let single = re(r"^(PE\d|X0B|X0V|X12Z?|X230N|X400|XH|XZ|X24[CFLRS]|D\d-F\d[+-])$");
     let full = used.iter().filter(|(k, n)| **n > 1 && single.is_match(&k.1));
     bad.extend(full.map(|(k, n)| format!("{} {}:{} holds {n} wires", k.0, k.1, k.2)));
     let earth = d.rows("Electrical/Cabinets/earth.csv");

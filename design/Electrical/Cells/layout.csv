@@ -1,5 +1,5 @@
 cabinet,device,kind,x,y,width,height,depth
-cells cabinet,XP,breaker C50 3P+N,30,1060,72,85,70
+cells cabinet,XP,clamps of the feed,30,1060,72,85,70
 cells cabinet,FB00,breaker 1P+N,107,1060,18,85,70
 cells cabinet,R0,residual current breaker,125,1060,36,85,70
 cells cabinet,FB10,breaker 1P+N,161,1060,18,85,70
@@ -62,7 +62,7 @@ cells cabinet,Motors Press heater relay,electronic relay,248,553.8,45,100,90
 cells cabinet,Motors Oven heater relay,electronic relay,298,553.8,45,100,90
 cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
 cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
-cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
+cells cabinet,Motors Q2,DC breaker 1P,423.0,764,18,86,78
 cells cabinet,Mill G1,NDR-240,348,553.8,63,125.2,113.5
 cells cabinet,Mill G2,NDR-120,416,553.8,40,125.2,113.5
 cells cabinet,Lathe G1,NDR-240,461,553.8,63,125.2,113.5

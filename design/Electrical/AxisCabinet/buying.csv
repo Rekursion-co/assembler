@@ -68,7 +68,7 @@ all,residual current breaker,200210,2,pieces,19.38,38.76,exact,"2 poles, 40 A, 3
 all,small computer,item 3256810373303840,1,pieces,254.77,254.77,similar,"""Intel N150 N100 Mini PC Fanless 4x2.5G LAN"", four Intel i226-V, 8 GB DDR4 and 128 GB disk. Two offers of this kind at US$254.77 and US$247.29, the dearer one is taken. https://www.aliexpress.us/item/3256810373303840.html read in a search result, seen 28 December 2026. The Radxa X4 before it had one network port, needs two more parts and costs US$265.99",
 all,supply 24 V 120 W,NDR-120-24,1,pieces,30,30.0,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026",
 all,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
-all,breaker 1P+N,NXB-63 1P+N,9,pieces,5.76,51.84,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
+all,breaker 1P+N,MX9MN1,9,pieces,5.76,51.84,exact,"design/data/cost_lines.csv, 18 mm wide as in the cabinet. https://www.sparkydirect.com.au/p/clipsal-mx9mn110-max9-10a-mcb-6ka-1p-n-c-curve seen 31 December 2026",one for each circuit and one in front of each cell
 all,terminal,"terminal 2.5 mm2, two wires",95,pieces,0.6,57.0,guess,not looked up,
 all,fuse terminal,terminal for a blade fuse with its fuse,16,pieces,5,80.0,guess,not looked up,
 all,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,
