@@ -171,6 +171,17 @@ def paint():
     return out + small(finish.PAINTED)
 
 
+def harden():
+    """Made parts of tool steel that a shop hardens after milling: inputs/sheet_notes.csv says how."""
+    kg = {n: r for r in rd('Parts/cut_list.csv') for n in r['for'].split('; ')}
+    out = []
+    for r in rd('inputs/sheet_notes.csv'):
+        if r['text'].startswith('Harden'):
+            c = kg.get(r['part'])
+            out.append(dict(part=r['part'], pieces=1, steel=c['material'] if c else '', treatment=r['text'], hardness=re.search(r'[\d.]+ to [\d.]+ HRC', r['text'])[0], drawing='Units/feeds.pdf'))  # fmt: skip
+    return out
+
+
 def anodise():
     """Aluminium parts that slide or touch the product."""
     out = []
@@ -587,6 +598,7 @@ def main():
     A, PAINT = anodise(), paint()
     wr('Parts/anodise.csv', A)
     wr('Parts/paint.csv', PAINT)
+    wr('Parts/harden.csv', harden())
     R = rows()
     exists = lambda p: bool(glob.glob(str(H / p)))
     limits = rd('inputs/series_limits.csv')

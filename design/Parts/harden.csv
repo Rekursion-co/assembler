@@ -1,0 +1,7 @@
+part,pieces,steel,treatment,hardness,drawing
+feeds_N07_scorer_a_blade_left,1,tool steel strip 1.2842,"Harden from 790 to 820 degrees in oil, temper at 200 degrees: 58 to 60 HRC. Grind the edge after hardening.",58 to 60 HRC,Units/feeds.pdf
+feeds_N07_scorer_a_blade_right,1,tool steel strip 1.2842,"Harden from 790 to 820 degrees in oil, temper at 200 degrees: 58 to 60 HRC. Grind the edge after hardening.",58 to 60 HRC,Units/feeds.pdf
+feeds_N07_scorer_b_blade_left,1,tool steel strip 1.2842,"Harden from 790 to 820 degrees in oil, temper at 200 degrees: 58 to 60 HRC. Grind the edge after hardening.",58 to 60 HRC,Units/feeds.pdf
+feeds_N07_scorer_b_blade_right,1,tool steel strip 1.2842,"Harden from 790 to 820 degrees in oil, temper at 200 degrees: 58 to 60 HRC. Grind the edge after hardening.",58 to 60 HRC,Units/feeds.pdf
+feeds_N13_toggle_0_cam,1,"silver steel 1.2210, ground","Harden from 780 to 800 degrees in oil, temper at 180 degrees: 56 to 60 HRC. The bore and the running face are ground or lapped after that.",56 to 60 HRC,Units/feeds.pdf
+feeds_N13_toggle_1_cam,1,"silver steel 1.2210, ground","Harden from 780 to 800 degrees in oil, temper at 180 degrees: 56 to 60 HRC. The bore and the running face are ground or lapped after that.",56 to 60 HRC,Units/feeds.pdf

@@ -148,6 +148,7 @@ contract,Clear anodising,list,local anodiser,ISO 7599 clear anodising AA10,"10 m
 contract,Paint and oil.*,standard,any paint shop,AS/NZS 3750.19 metal primer,"3 cans of 20 L grey primer for two coats on 200 m2, brushes and rollers, and 5 L of machine oil ISO VG 32",,,page,,
 contract,Circuit boards,list,JLCPCB or any board maker,10 boards,"made files of ten board types, five of each",Boards/boards.pdf,,page,,
 contract,Bench and Winding stations.*,list,see list,stations,one row for each part,Stations/Bench/purchased.csv Stations/Winding/purchased.csv,,page,,
+contract,Hardening of small parts,list,any heat treatment shop,oil hardening of 1.2842 and 1.2210,"one row for each part with its steel, its temperatures and its hardness",Parts/harden.csv,,page,,
 contract,Wire cutting of the parts.*,list,a shop with wire erosion,wire cut parts,"one row for each part, with thickness, length of the cut and drawing",Mill/data/shop.csv,,page,,
 fill,First fill: solder paste.*,standard,"any, for example Chip Quik",IPC J-STD-005 SAC305 type 4,"500 g jar, no clean",,,page,,
 fill,First fill: stencil.*,list,JLCPCB or any board maker,stencil,steel stencil 0.12 mm for each board type,Boards/boards.pdf,,page,,
