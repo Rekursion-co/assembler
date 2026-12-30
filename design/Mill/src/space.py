@@ -22,6 +22,7 @@ import io
 import math
 import os
 import pathlib
+import re
 import sys
 import zlib
 
@@ -164,6 +165,13 @@ def bodies(cell, c):
 
 
 @functools.cache
+def over_pallet(cell, c):
+    """The same as a pallet sees them. In the long mill a pallet lies with its long side along the bed, a quarter turn from its place in the mill cell: its front is on the right."""
+    turn = lambda n, form, x0, y0, x1, y1, low: (n, form, y0, -x1, y1, -x0, low) if form == 'box' else (n, form, x0, y0, x1, y1, low)  # fmt: skip  # noqa: E731
+    return bodies(cell, c) if cell == 'Mill' else tuple(turn(*b) for b in bodies(cell, c))
+
+
+@functools.cache
 def room(cell='Mill'):
     """data/room.csv: {program: (thicker, {cutter: levels})}. A program that is not in it is a mistake, and nobody may take it for one without moves."""
     return {r['program']: (float(r['thicker']), ways(r)) for r in table(DESIGN / cell / 'data/room.csv')}
@@ -222,7 +230,7 @@ def shadows(cell, program, short, turned, under, top):
     """Rectangles beside the corner of this blank into which no other one with this top may reach. short: its size across. under: its underside over the board."""
     p, to, out = process(cell), on_pallet(short, turned), []
     for c, L in laid(cell, program, to):
-        out += nb.shadow(L, under, bodies(cell, c), top, p['free_side'], p['free_up'])
+        out += nb.shadow(L, under, over_pallet(cell, c), top, p['free_side'], p['free_up'])
     return [r for i, r in enumerate(out) if not any(k is not r and k[0] <= r[0] and k[1] <= r[1] and k[2] >= r[2] and k[3] >= r[3] and (k != r or j < i) for j, k in enumerate(out))]  # fmt: skip
 
 
@@ -255,7 +263,7 @@ def bars_meet(cell, program, short, turned, across):
     top = b['bar_high'] - b['board']
     S = [('the bar in front', -999.0, -50.0, 999.0, 0.0, top), ('the bar behind', -999.0, across, 999.0, across + 50.0, top)]  # fmt: skip
     for c, L in laid(cell, program, on_pallet(short, turned)):
-        if hit := nb.meets(L, 0.0, bodies(cell, c), S, probing.SIDE, b['clear']):
+        if hit := nb.meets(L, 0.0, over_pallet(cell, c), S, probing.SIDE, b['clear']):
             part, other, low = max(hit, key=lambda q: q[2])
             return f'{c}: the {part.lower()} comes {low:g} mm too low beside {other}'
     return ''
@@ -263,8 +271,19 @@ def bars_meet(cell, program, short, turned, across):
 
 @functools.cache
 def flies(cell, c):
-    """Height over the board of the tip of this cutter while the spindle travels, less the air that has to stay."""
-    return moves(cell).rooms[c][5] - process(cell)['free_up']
+    """Height over the board of the tip of this cutter while the spindle travels, less the air that has to stay. No more than the highest blank over which it was played."""
+    return min(moves(cell).rooms[c][5] - process(cell)['free_up'], played(cell).get(c, 9e9))
+
+
+@functools.cache
+def played(cell):
+    """{cutter: the highest blank over which it goes in data/moves.csv}, from names like `tools 1 at 107 mm`. The control program takes its ways from there. Empty if the lists name no height."""
+    out = {}
+    for r in table(DESIGN / cell / 'data/moves.csv'):
+        if r['act'] == 'gone' and r['piece'].startswith('tool ') and (k := re.fullmatch(r'tools \d+ at ([\d.]+) mm', r['motor'])):  # fmt: skip
+            c = r['piece'][5:]
+            out[c] = max(out.get(c, 0.0), float(k[1]))
+    return out
 
 
 def fits(cell, program, short, turned, under=0.0):
