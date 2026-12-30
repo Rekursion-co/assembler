@@ -57,7 +57,7 @@ rail MGN9 342 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""lon
 rack 90.5 mm,rack_unit,"{""xr"": -68.0, ""long"": 90.5, ""step"": 66.5, ""first"": 12.0}",110,3,3,4,N03/Z2,1 and 2,f2ac2e43ca0e,942b2434fb54
 rail MGN9 103 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 103.0, ""first"": 11.5, ""y0"": 200.0}",133,3,9,5,N03/Z2,1 and 2,0769c28b39cf,942b2434fb54
 rail MGN9 447 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 447.0, ""first"": 13.5, ""y0"": 200.0}",343,9,26,5,N04/Y3,1 and 2,0caad8355cee,942b2434fb54
-linear unit 150 mm,bought_unit,"{""long"": 150.0}",153,3,4,2,N05/Y3; N15/Y3; S-Service-cassette/Y2,1 and 2,6181925bb06e,942b2434fb54
+linear unit 150 mm,bought_unit,"{""long"": 150.0}",153,3,4,2,N05/Y3; S-Service-cassette/Y2,1 and 2,6181925bb06e,942b2434fb54
 rail MGN9 166 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 166.0, ""first"": 13.0, ""y0"": 200.0}",170,4,12,5,N06/Z3; N06/Z3,1 and 2,a5e76e1d7697,942b2434fb54
 "screw drive 209 mm, block 31, motor 43.1 aside",screw_drive,"{""long"": 209.0, ""b"": 15.5, ""apart"": 43.1}",242,1,2,3,N06/Z3; N06/Z3,1 and 2,eff84ab194d0,942b2434fb54
 rail MGN9 354 mm,rail_unit,"{""wide"": 9.0, ""high"": 6.5, ""step"": 20.0, ""long"": 354.0, ""first"": 7.0, ""y0"": 200.0}",293,7,22,5,N07/Y2,1 and 2,d3980fc0bcf5,942b2434fb54

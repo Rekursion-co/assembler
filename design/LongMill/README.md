@@ -61,7 +61,7 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 - **Pay hardly changes.** The machinist only comes by day, but more helpers load the machines. That is tight: the lathe alone runs for about 135 hours, and the same person sets up the mills.
 - **343 parts still come from a milling shop**, about 77 hours of work or US$5,800 for each line (guess: US$75 an hour). They are too wide, have slots that no cutter reaches, or leave no room for a clamp ([F158](../../planning/findings.csv)).
 - **The table still counts a used lathe.** The [lathe cell](../Lathe/README.md) is drawn to replace that one. With it a workshop would need no used machine tool any more.
-- **With gauge cell and axis cell as well**, pay falls to US$186,100, and six people are ready after 27.6 days. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
+- **With gauge cell and axis cell as well**, pay is US$189,000, and six people are ready after 27.8 days. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
 - **The first line keeps its used mills.** Somebody has to make the first long mill, and trials P26 to P28 must pass before anybody relies on it.
 
 ## What still comes from outside

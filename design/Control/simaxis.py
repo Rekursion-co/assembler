@@ -206,7 +206,9 @@ class Bench:
     def new_axis(s, m, place):
         lead = (m.spec or {}).get('par', {}).get('lead', 5.0)
         a = s.w.z(f'Axis/Tray motor {place}')
-        s.axis = dict(place=place, lead=lead, zero=a - 360.0 * 60.0 / lead, c=60.0, stroke=(m.spec or {}).get('par', {}).get('stroke', 100.0), v=0.0)  # fmt: skip
+        stroke = (m.spec or {}).get('par', {}).get('stroke', 100.0)
+        c = min(60.0, 0.6 * stroke)  # where its carriage stands when a person lays it in
+        s.axis = dict(place=place, lead=lead, zero=a - 360.0 * c / lead, c=c, stroke=stroke, v=0.0)
 
     def run(s, dt):
         q, w = s.axis, s.w

@@ -1,5 +1,5 @@
 step,by_hand_h,poor,expected,best
-linear unit,29.17,2.17,4.33,6.5
+linear unit,29.17,2.12,4.25,6.38
 rail,27.33,15.63,18.98,21.22
 straight rail,21.0,3.35,5.86,8.38
 ball screw and nut,19.33,1.07,1.87,2.67
@@ -8,8 +8,8 @@ straight linear unit,17.5,0.0,0.0,0.0
 bracket made unit,14.53,0.0,0.0,0.0
 motor plate,11.47,1.07,1.49,1.92
 bracket made rail,11.47,0.0,0.0,0.0
-pulley,10.42,2.27,3.68,4.82
-coupling,9.7,1.56,2.6,4.16
+pulley,10.42,2.2,3.58,4.67
+coupling,9.7,1.53,2.55,4.08
 bearing block,8.5,0.0,0.42,0.84
 rail bar,8.3,0.0,0.0,0.0
 screw bearing,7.73,1.07,1.6,1.92
@@ -20,7 +20,7 @@ bracket made fixed block,6.67,0.0,0.0,0.0
 gearbox,6.33,0.43,0.76,1.08
 rack,5.5,0.65,1.3,1.95
 bracket made nut,5.47,0.24,0.42,0.6
-small part,4.33,1.36,2.04,2.72
+small part,4.33,1.34,2.01,2.68
 bracket made rack,3.33,0.0,0.0,0.0
 bracket made motor,2.67,0.32,0.56,0.8
 bracket made free block,2.4,0.0,0.0,0.0

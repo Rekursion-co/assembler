@@ -91,3 +91,4 @@ idle_Nm,0.3,Nm,"so much do the motor and the gear of a driver need for themselve
 run_mm_s,60,mm/s,"speed of the run-in: with twenty times to and fro the longest axis takes 5 minutes"
 runin_times,20,pieces,to and fro
 home_at_mm,20,mm,"from the home mark of an axis to the place at which the probe meets its carriage. Assumption: at the first axis of each kind the cell measures it and a person looks at it"
+rail_long_mm,640,mm,longest rail or unit that fits in a tray

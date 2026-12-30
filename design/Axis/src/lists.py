@@ -187,6 +187,10 @@ def boxes(r):
     return out
 
 
+AT = float(next(r['value'] for r in rows(HOME / 'inputs/process.csv') if r['name'] == 'home_at_mm'))
+MEETS = AT + 4  # least stroke: the carriage goes on a little after it has met the probe
+
+
 def drive(r):
     """Ball screw with its motor beside it."""
     B = boxes(r)
@@ -212,6 +216,8 @@ def unit(r):
     long, folded = float(r['rail_mm']), 'folded' in r['arrangement']
     if r['motor'] != 'CS-42':
         return f'motor {r["motor"]}: no nest was made for it yet'
+    if float(r['stroke']) < MEETS:
+        return f'a stroke of {float(r["stroke"]):g} mm is too short: the probe meets a carriage {AT:g} mm behind its home mark'
     if long > (402 if folded else 470):
         return f'a unit with a rail of {long:.0f} mm is too long for the tray: {402 if folded else 470} is the most'
     return (f'linear unit {long:.0f} mm', 'bought_unit', dict(long=long)) if folded else (f'linear unit {long:.0f} mm, motor in line', 'inline_unit', dict(long=long))  # fmt: skip
@@ -234,7 +240,7 @@ def wanted(line=None):
     R = {(r['axis'], r['item']): r for r in rows(HOME.parent / 'data/stages.csv')}
     trays, out = {}, []
     if line is None:
-        line = [(k, R.get(k)) for k in ((r['axis'], r['item']) for r in rows(HOME / 'data/line_axes.csv') if r['whole'] == 'yes')]  # fmt: skip
+        line = [(k, R.get(k)) for k in ((r['axis'], r['item']) for r in rows(HOME / 'data/line_axes.csv'))]  # fmt: skip
     for key, r in line:
         if r is None:
             out.append(dict(axis=key[0], item=key[1], trays='', lead='', stroke='', people='this drive is no longer in the model of the machine'))  # fmt: skip
