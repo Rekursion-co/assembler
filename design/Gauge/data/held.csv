@@ -106,12 +106,12 @@ Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
 Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
 Stop screw,Stop foot,"thread M3, locked by the stop nut"
 Stop cover,Cutter holder,pressed in by hand until it is flush
-Cutter collet,Cutter motor,clamped on the shaft by its set screw
-Cutter,Cutter collet,clamped by its two set screws
+Cutter collet,Cutter motor,clamped on the shaft from one side
+Cutter,Cutter collet,clamped from one side
 Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
 Ring,Ring holder,pressed in
-Brush collet,Brush motor,clamped on the shaft by its set screw
-Brush,Brush collet,its shank clamped by a set screw
+Brush collet,Brush motor,clamped on the shaft from one side
+Brush,Brush collet,its shank clamped from one side
 Turner bearing,Turner block,pressed in
 Turner shaft,Turner bearing,between the sleeves
 Turner bearing 2,Turner block,pressed in

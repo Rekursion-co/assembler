@@ -488,9 +488,9 @@ def tools(c, t):
     for a in (-12.5, 12.5):
         c.screw('M3', 10, (XE + a, YP - 12.5, 1460), (0, 0, -1), [h, m], sink=3)
     q = c.add('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484), 'turn', HARD, cut=[rod('z', XE, YP, 2.5, 1460, 1470.5), rod('z', XE, YP, 4, 1470.5, 1485)], note='Ø5 H7 for the motor and Ø8 H7 for the cutter, bored in one clamping, in line within 0.01')  # fmt: skip
-    c.hold(q, m, 'clamped on the shaft by its set screw')
+    c.hold(q, m, 'clamped on the shaft from one side')
     k = c.buy('Cutter', g, [rod('z', XE, YP, 4, 1470.5, 1501), rod('z', XE, YP, 3.6, 1501, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter', note='its shank of 8 mm cut to 34.5 mm in all with a diamond disc, and a flat of 6 mm for the set screw')  # fmt: skip
-    c.hold(k, q, 'clamped by its two set screws')
+    c.hold(k, q, 'clamped from one side')
     v = c.add(
         'Ring holder', g, [rod('z', XE, YP, 13, 1455.5, 1462, 9), rod('z', XE, YP, 12.8, 1462, 1494, 9)], 'turn', AL
     )
@@ -507,9 +507,9 @@ def tools(c, t):
         for d in (-12.5, 12.5):
             c.screw('M3', 10, (XB + a, YB + d, 1452), (0, 0, -1), [s, m], sink=3)
     q = c.add('Brush collet', g, rod('z', XB, YB, 7, 1454, ZB[0]), 'turn', HARD, cut=[rod('z', XB, YB, 2.5, 1453, 1461), rod('z', XB, YB, 3, 1461, ZB[0] + 1)], note='Ø5 H7 for the motor and Ø6 H7 for the shank of the brush, bored in one clamping')  # fmt: skip
-    c.hold(q, m, 'clamped on the shaft by its set screw')
+    c.hold(q, m, 'clamped on the shaft from one side')
     b = c.buy('Brush', g, [rod('z', XB, YB, RB, ZB[0], ZB[1], 0), rod('z', XB, YB, 3, 1461.5, ZB[0])], 'nylon brush', note='the one in the shop is 75 mm wide: cut its hairs to 60 mm while it turns, and its shank of 6 mm to 9 mm')  # fmt: skip
-    c.hold(b, q, 'its shank clamped by a set screw')
+    c.hold(b, q, 'its shank clamped from one side')
 
 
 def lift(c, t, h):
@@ -881,7 +881,7 @@ def hatches(c, g, front, doors):
 def hose_clip(c):
     """Holds the hose between both trays, on the side of the first dock."""
     x, y = TRAY_IN + 70, 2652
-    q = c.add('Hose clip low', 'base', [box(x, x + 8, y - 6, y + 6, 1385, 1431), box(x + 8, HOSE_X + 16, y - 6, y + 6, HOSE_Z - 8, HOSE_Z + 8), box(HOSE_X - 23, HOSE_X + 23, y - 6, y + 6, HOSE_Z - 23, HOSE_Z + 23)], 'print', 'PETG', cut=rod('y', HOSE_X, HOSE_Z, HOSE + 0.05, y - 7, y + 7))  # fmt: skip
+    q = c.add('Hose clip low', 'base', [box(x, x + 8, y - 6, y + 6, 1385, 1431), box(x + 8, HOSE_X + 16, y - 6, y + 6, HOSE_Z - 8, HOSE_Z + 8), rod('y', HOSE_X, HOSE_Z, HOSE + 2.5, y - 6, y + 6)], 'print', 'PETG', cut=rod('y', HOSE_X, HOSE_Z, HOSE + 0.05, y - 7, y + 7))  # fmt: skip
     for z in (1390, 1426):
         c.screw('M3', 16, (x + 8, y, z), (-1, 0, 0), [q, 'Dock leg in 2'], sink=0)
     c.hold('Hose', q, 'pushed through its ring of 40.1 mm')
