@@ -8,9 +8,11 @@ The generator is that of the mill cell (design/Mill/src/work.py) with the limits
 1. A blank may be 2.4 m long. Bars that need holes in their ends stay on the bed: an angle head drills them from the side.
 2. A tall welded base stands in the pit under the last plate of the table.
 3. A blank that is too slim for the clamps of the pallets goes into a vice.
-4. The tubes and shelf panels of the light frame have no programs. They are made here from Frame/holes.csv.
+4. The tubes and shelf panels of the light frame have no programs. They are made here from Frame/holes.csv, on the real outside of each tube. Holes of a foot plate or lug are drilled
+   before it is welded on, so they are not work of this mill, and a hole in the far wall of a tube is drilled from that side.
 """
 
+import collections
 import concurrent.futures as cf
 import csv
 import importlib.util
@@ -210,37 +212,74 @@ def held(row):
     return row
 
 
+WALL = 0.6  # mm, as exact as the outside of a tube is written
+
+
+def corners(design):
+    """{light part: where its left front lower corner stands in the line}. Frame/holes.csv counts in the line and Frame/light_holes.csv from this corner, so each pair of rows votes."""
+    at, votes = collections.defaultdict(list), collections.defaultdict(collections.Counter)
+    for h in mill.table(design / 'Frame/light_holes.csv'):
+        at[h['no'], h['joint'], float(h['drill_mm'])].append([float(h[c]) for c in 'xyz'])
+    for h in mill.table(design / 'Frame/holes.csv'):
+        for p in at.get((h['item'], h['joint'], float(h['dia'])), ()):
+            votes[h['item']][tuple(round(float(h[c]) - v, 1) for c, v in zip('xyz', p))] += 1
+    return {no: v.most_common(1)[0][0] for no, v in votes.items()}
+
+
+def faces(hs, corner, size):
+    """The holes of a light part by the side from which they are drilled: {(axis, way of the drill): [(hole, its place from the corner)]}, and those of plates that are welded on: {the same: number}."""
+    out, plates = {}, collections.Counter()
+    for h in hs:
+        k, into, p = 'xyz'.index(h['axis']), int(float(h['into'])), [float(h[c]) - v for c, v in zip('xyz', corner)]
+        if any(not 0 < p[i] < size[i] for i in range(3) if i != k):
+            plates[h['axis'], into] += 1
+            continue
+        deep = size[k] - p[k] if into < 0 else p[k]  # mm below the side where the drill would come in
+        if deep > WALL:
+            if abs(deep + float(h['depth']) - size[k]) > WALL:
+                raise ValueError(f"{h['item']}: a hole {deep:g} mm below its side goes neither through the near wall nor through the far one")  # fmt: skip
+            into, p[k] = -into, size[k] - p[k]
+        out.setdefault((h['axis'], into), []).append((h, p))
+    return out, plates
+
+
 def frame(write=None):
     """One row for each side of a tube or panel of the light frame: its holes, in steel. Its program goes to the folder write, as those of all other holes."""
     design = HOME.parent
     sys.path.append(str(design / 'src'))
     import programs
 
-    ids, bodies = {r['no']: r['ids'].split() for r in mill.table(design / 'Frame/parts.csv')}, programs.frame_bodies()
-    light = {r['no'] for r in mill.table(design / 'Frame/light.csv')}
-    sides = {}
+    size = {r['no']: [float(v) for v in r['size'].split('x')] for r in mill.table(design / 'Frame/parts.csv')}  # along x, y and z of the line  # fmt: skip
+    own, corner, sides, plates = collections.defaultdict(list), corners(design), {}, 0
     for h in mill.table(design / 'Frame/holes.csv'):
-        if h['item'] in light:
-            sides.setdefault((h['item'], h['axis'], h['into']), []).append(h)
+        if h['item'] in corner:
+            own[h['item']].append(h)
+    for no, hs in own.items():
+        found, more = faces(hs, corner[no], size[no])
+        sides.update({(no, *key): q for key, q in found.items()})
+        plates += more.total()
     out = []
     for (no, axis, into), hs in sorted(sides.items()):
-        k, key = 'xyz'.index(axis), (axis, int(float(into)))
-        P = [bodies[i] for i in ids[no]]
-        lo, hi = ([f(p['centre'][i] + s * p['size'][i] / 2 for p in P) for i in range(3)] for f, s in ((min, -1), (max, 1)))  # fmt: skip
-        a, b = sorted((hi[i] - lo[i] for i in range(3) if i != k), reverse=True)
+        k, key = 'xyz'.index(axis), (axis, into)
+        lo, hi = [0.0] * 3, size[no]
+        a, b = sorted((hi[i] for i in range(3) if i != k), reverse=True)
         block = (round(a, 3), round(b, 3), round(hi[k] - lo[k], 3))
         tools = []
-        for h in hs:
-            x, y = programs.flat_xy([float(h[c]) for c in 'xyz'], key, lo, hi)
+        for h, p in hs:
+            x, y = programs.flat_xy(p, key, lo, hi)
             d, deep, thread = float(h['dia']), float(h['depth']), float(h['thread'] or 0)
+            if (
+                h['kind'] != 'tapped' or thread > 0.7 * deep
+            ):  # a thread in a wall goes through, one in a block ends far before its hole
+                deep += 0.3 * d + 0.2  # through its wall with the full width, so the point of the drill comes out below
             tools.append((('spot', 10.0), 0, [], [(x, y, 2.0, -1.0)]))
             tools.append((('drill', d), 0, [], [(x, y, 2.0, -deep)]))
             if h['kind'] == 'tapped':
-                tools.append((('tap', float(h['M'])), 0, [], [(x, y, 5.0, -min(deep, thread or deep))]))
+                tools.append((('tap', float(h['M'])), 0, [], [(x, y, 5.0, -(thread or deep))]))
             if float(h['cbore'] or 0) > d:
                 wide = float(h['cbore'])
                 tools.append((('mill', 4.0), 0, [], [(x, y, None, -float(h['cbore_depth'] or 1), (wide - 4.0) / 2)]))
-        name = f'Programs/Frame/{no}_{axis}{"n" if float(into) < 0 else "p"}.holes'
+        name = f'Programs/Frame/{no}_{axis}{"n" if into < 0 else "p"}.holes'
         at = where('holes', block)
         if not at and block[2] > OWN['length_holes'] and max(block[:2]) <= OWN['bar_wide']:
             at = 'hand'  # a drill jig on the end of a thick bar
@@ -263,6 +302,7 @@ def frame(write=None):
             if hand:
                 row['hand'] = f'{len(hand)} of {len(hs)}, {hand[0]}'
         out.append(row)
+    print(f'light frame: {len(out)} sides of {len(own)} parts, and {plates} holes in plates that are drilled before they are welded on')  # fmt: skip
     return out
 
 

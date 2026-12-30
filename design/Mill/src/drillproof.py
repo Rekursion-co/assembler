@@ -4,13 +4,15 @@ python design/Mill/src/drillproof.py [LongMill] [--check | --test]. work.py writ
 For each axis it notes which ring of metal every tool takes at every depth, in the program of the line and in that of the cell.
 The new one must not take more, and it may leave only what work.csv names as work by hand. Threads: size, pitch, hand and depth.
 Tools: how deep they reach, speed, torque and push of drills, no fast move through metal. --check: does the list fit work.csv?
-LongMill: the same for the long mill, with its angle heads. There the set-ups of a long part are one program, and the panels of the light frame have no program of the line to compare with.
+LongMill: the same for the long mill, with its angle heads. There the set-ups of a long part are one program. The tubes and panels of the light frame have no program of the line: it is made here
+from Frame/light_holes.csv, which counts from the corner of each part and not from that of the line as work.py does.
 --test plants faults in small programs that it makes itself, so it works everywhere. The real programs stay on this computer (F04), and where they are it plants the same faults in some of them too.
 """
 
 import collections
 import concurrent.futures as cf
 import csv
+import functools
 import io
 import math
 import pathlib
@@ -273,18 +275,55 @@ def faced(text, metal, high):
 
 
 def name_of(program):
-    return program.split('/', 1)[1].replace('/', '_')
+    return program.split('/', 1)[1].replace('/', '_').replace('.holes', '.nc')
 
 
 def wanted():
-    return [r for r in rows(HOME / 'data/work.csv') if r['kind'] == 'holes' and float(r['seconds']) and not r['program'].endswith('.holes')]  # fmt: skip
+    return [r for r in rows(HOME / 'data/work.csv') if r['kind'] == 'holes' and float(r['seconds'])]
 
 
 def of_line(program):
     """The programs of the line for this side: one for each set-up, but in the mill cell a part needs only one."""
+    if program.endswith('.holes'):
+        return [light()[program]]
     first = DESIGN / program
     more = sorted(first.parent.glob(f'{first.stem}_[2-9].nc')) if HOME != MILL else []
     return [p.read_text(encoding='ascii', errors='replace') for p in (first, *more)]
+
+
+@functools.cache
+def light():
+    """{side of a tube or panel of the light frame: its holes, written as the line writes a program}. A hole in a wall is drilled from outside, and one in a plate beside the tube before that is welded on."""
+    sys.path.append(str(DESIGN / 'src'))
+    import programs
+
+    size = {r['no']: [float(v) for v in r['size'].split('x')] for r in rows(DESIGN / 'Frame/parts.csv')}
+    deep = {(h['item'], h['joint'], float(h['dia'])): h for h in rows(DESIGN / 'Frame/holes.csv')}
+    out = collections.defaultdict(list)
+    for h in rows(DESIGN / 'Frame/light_holes.csv'):
+        k, at, L = 'xyz'.index(h['face'][1]), [float(h[a]) for a in 'xyz'], size[h['no']]
+        if any(at[i] <= 0 or at[i] >= L[i] for i in range(3) if i != k):
+            continue
+        d, more = float(h['drill_mm']), deep[h['no'], h['joint'], float(h['drill_mm'])]
+        up = at[k] > L[k] / 2  # in the upper wall, whichever side the list names
+        x, y = programs.flat_xy(at, (h['face'][1], -1 if up else 1), [0.0] * 3, L)
+        low = float(more['depth']) + (0.0 if ' x ' in h['how'].partition(',')[0] else 0.3 * d + 0.2)
+        L = [('SPOT', 10.0, 'G82', 1.0), ('DRILL', d, 'G81', low)]
+        if m := re.match(r'thread M([\d.]+)', h['how']):
+            L.append(('TAP', float(m[1]), 'G84', float(more['thread'] or more['depth'])))
+        if m := re.search(r'counterbore ([\d.]+) x ([\d.]+)', h['how']):
+            L.append(('MILL', 4.0, float(m[1]) / 2 - 2.0, float(m[2])))
+        out[f"Programs/Frame/{h['no']}_{h['face'][1]}{'n' if up else 'p'}.holes"].append((x, y, L))
+    text = {}
+    for n, holes in out.items():
+        tools, t = collections.defaultdict(list), []
+        for x, y, L in holes:
+            for kind, d, cycle, low in L:
+                tools[kind, d].append(f'{cycle} X{x:g} Y{y:g} Z-{low:g} R2. F119' if isinstance(cycle, str) else f'G0 X{x:g} Y{y:g}\nG0 Z2.\nG1 X{x + cycle:g} F398\nG1 Z-{low:g} F199\nG3 X{x + cycle:g} Y{y:g} I-{cycle:g} J0. F398\nG1 X{x:g}\nG0 Z10.')  # fmt: skip
+        for i, ((kind, d), L) in enumerate(tools.items(), 1):
+            t += [f'(T{i} {kind} {d:g})', f'T{i} M6', 'S2400 M3', 'G43 H1 Z10.', *L, 'G80', 'G0 Z50. M5']
+        text[n] = '\n'.join(t)
+    return text
 
 
 def one(r, change=None, texts=None):
@@ -396,7 +435,7 @@ def main():
         return bool(bad)
     if '--test' in sys.argv:
         own, missed = small(), []
-        real = [r for r in W[:: max(1, len(W) // 400)] if (HOME / 'drilling' / name_of(r['program'])).exists() and (DESIGN / r['program']).exists()]  # fmt: skip
+        real = [r for r in W[:: max(1, len(W) // 400)] if (HOME / 'drilling' / name_of(r['program'])).exists() and (r['program'].endswith('.holes') or (DESIGN / r['program']).exists())]  # fmt: skip
         good = [f"{r['program']}: {q['faults']}" for r, T in own if (q := one(r, None, T))['faults']]
         print(f'  {len(own)} small programs without a planted fault, {len(good)} with a fault', *good, sep='\n  ')
         for name, change in PLANTED.items():

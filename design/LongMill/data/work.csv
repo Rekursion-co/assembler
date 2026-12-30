@@ -1482,102 +1482,114 @@ Programs/Frame/022_zp.nc,Frame_022,1,soft,502.0,242.0,3.0,holes,bed,24,0,25.0,C1
 Programs/Frame/023_zn.nc,Frame_023,1,soft,502.0,242.0,3.0,holes,bed,6,0,75.1,C10:4.1 E2X:71.0,0,0,0,,0,0,clamps
 Programs/Frame/023_zp.nc,Frame_023,1,soft,502.0,242.0,3.0,holes,bed,24,0,25.0,C10:16.5 D4.5:8.5,0,0,0,,0,0,clamps
 Programs/Frame/024_zn.nc,Frame_024,1,soft,502.0,242.0,3.0,holes,bed,6,0,75.1,C10:4.1 E2X:71.0,0,0,0,,0,0,clamps
-Programs/Frame/025_yn.holes,Frame_025,1,steel,2760.0,32.0,32.0,holes,bed,12,0,596.0,C10:12.4 E4:583.7,0,0,0,,0,0,clamps
-Programs/Frame/025_yp.holes,Frame_025,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1631.8,C10:33.0 E6:1558.2 D6.5:33.6 D4.5:7.0,0,0,0,,0,0,clamps
-Programs/Frame/025_zn.holes,Frame_025,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/026_yn.holes,Frame_026,1,steel,2760.0,32.0,32.0,holes,bed,12,0,596.0,C10:12.4 E4:583.7,0,0,0,,0,0,clamps
-Programs/Frame/026_yp.holes,Frame_026,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1631.8,C10:33.0 E6:1558.2 D6.5:33.6 D4.5:7.0,0,0,0,,0,0,clamps
-Programs/Frame/026_zn.holes,Frame_026,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/027_yn.holes,Frame_027,1,steel,2760.0,32.0,32.0,holes,bed,12,0,596.0,C10:12.4 E4:583.7,0,0,0,,0,0,clamps
-Programs/Frame/027_yp.holes,Frame_027,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1631.8,C10:33.0 E6:1558.2 D6.5:33.6 D4.5:7.0,0,0,0,,0,0,clamps
-Programs/Frame/027_zn.holes,Frame_027,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/028_yn.holes,Frame_028,1,steel,2760.0,32.0,32.0,holes,bed,12,0,596.0,C10:12.4 E4:583.7,0,0,0,,0,0,clamps
-Programs/Frame/028_yp.holes,Frame_028,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1631.8,C10:33.0 E6:1558.2 D6.5:33.6 D4.5:7.0,0,0,0,,0,0,clamps
-Programs/Frame/028_zn.holes,Frame_028,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/029_yn.holes,Frame_029,1,steel,2760.0,32.0,32.0,holes,bed,6,0,298.0,C10:6.2 E4:291.8,0,0,0,,0,0,clamps
-Programs/Frame/029_yp.holes,Frame_029,1,steel,2760.0,32.0,32.0,holes,bed,28,0,1326.2,C10:28.8 E6:1264.5 D4.5:10.4 D6.5:22.4,0,0,0,,0,0,clamps
-Programs/Frame/029_zn.holes,Frame_029,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/030_yp.holes,Frame_030,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1469.3,C10:33.0 E6:1400.0 D4.5:13.9 D6.5:22.4,0,0,0,,0,0,clamps
-Programs/Frame/030_zn.holes,Frame_030,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/031_yn.holes,Frame_031,1,steel,2760.0,32.0,32.0,holes,bed,6,0,298.0,C10:6.2 E4:291.8,0,0,0,,0,0,clamps
-Programs/Frame/031_yp.holes,Frame_031,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1469.3,C10:33.0 E6:1400.0 D4.5:13.9 D6.5:22.4,0,0,0,,0,0,clamps
-Programs/Frame/031_zn.holes,Frame_031,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/032_yp.holes,Frame_032,1,steel,2760.0,32.0,32.0,holes,bed,24,0,1020.7,C10:24.7 E6:970.9 D4.5:13.9 D6.5:11.2,0,0,0,,0,0,clamps
-Programs/Frame/032_zn.holes,Frame_032,1,steel,32.0,32.0,2760.0,holes,end,6,0,382.3,HC:45.6 H4.2:38.5 HT6:298.2,0,0,0,"2 of 6, drill 11, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/033_yp.holes,Frame_033,1,steel,2760.0,32.0,32.0,holes,bed,32,0,1469.3,C10:33.0 E6:1400.0 D4.5:13.9 D6.5:22.4,0,0,0,,0,0,clamps
-Programs/Frame/033_zn.holes,Frame_033,1,steel,32.0,32.0,2760.0,holes,end,6,0,382.3,HC:45.6 H4.2:38.5 HT6:298.2,0,0,0,"2 of 6, drill 11, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/034_yn.holes,Frame_034,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/034_zn.holes,Frame_034,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/035_yn.holes,Frame_035,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/035_zn.holes,Frame_035,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/036_yn.holes,Frame_036,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/036_zn.holes,Frame_036,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/037_yn.holes,Frame_037,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/037_zn.holes,Frame_037,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/038_yn.holes,Frame_038,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/038_zn.holes,Frame_038,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/039_yn.holes,Frame_039,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/039_zn.holes,Frame_039,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/040_yn.holes,Frame_040,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/040_zn.holes,Frame_040,1,steel,32.0,32.0,2760.0,holes,end,4,0,367.1,HC:30.4 H4.2:38.5 HT6:298.2,0,0,0,,0,0,clamps
-Programs/Frame/041_yn.holes,Frame_041,1,steel,2760.0,32.0,32.0,holes,bed,24,0,644.0,C10:24.7 D4.5:13.9 E4:419.4 D6.5:11.2 E6:174.7,0,0,0,,0,0,clamps
-Programs/Frame/041_zn.holes,Frame_041,1,steel,32.0,32.0,2760.0,holes,end,6,0,382.3,HC:45.6 H4.2:38.5 HT6:298.2,0,0,0,"2 of 6, drill 11, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/042_yn.holes,Frame_042,1,steel,2760.0,32.0,32.0,holes,bed,32,0,838.1,C10:33.0 D4.5:13.9 E4:419.4 D6.5:22.4 E6:349.4,0,0,0,,0,0,clamps
-Programs/Frame/042_zn.holes,Frame_042,1,steel,32.0,32.0,2760.0,holes,end,6,0,382.3,HC:45.6 H4.2:38.5 HT6:298.2,0,0,0,"2 of 6, drill 11, 8 mm deep: by hand",0,0,clamps
+Programs/Frame/025_yn.holes,Frame_025,1,steel,2760.0,30.0,30.0,holes,bed,28,0,585.7,C10:28.8 D4.2:55.8 D6.5:27.3 E4:465.2 D4.5:8.6,0,0,0,,0,0,clamps
+Programs/Frame/025_yp.holes,Frame_025,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1575.4,C10:16.5 D4.2:32.8 D6.5:32.2 E6:1493.9,0,0,0,,0,0,clamps
+Programs/Frame/025_zn.holes,Frame_025,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/026_yn.holes,Frame_026,1,steel,2760.0,30.0,30.0,holes,bed,28,0,585.7,C10:28.8 D4.2:55.8 D6.5:27.3 E4:465.2 D4.5:8.6,0,0,0,,0,0,clamps
+Programs/Frame/026_yp.holes,Frame_026,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1575.4,C10:16.5 D4.2:32.8 D6.5:32.2 E6:1493.9,0,0,0,,0,0,clamps
+Programs/Frame/026_zn.holes,Frame_026,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/027_yn.holes,Frame_027,1,steel,2760.0,30.0,30.0,holes,bed,28,0,585.7,C10:28.8 D4.2:55.8 D6.5:27.3 E4:465.2 D4.5:8.6,0,0,0,,0,0,clamps
+Programs/Frame/027_yp.holes,Frame_027,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1575.4,C10:16.5 D4.2:32.8 D6.5:32.2 E6:1493.9,0,0,0,,0,0,clamps
+Programs/Frame/027_zn.holes,Frame_027,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/028_yn.holes,Frame_028,1,steel,2760.0,30.0,30.0,holes,bed,28,0,585.7,C10:28.8 D4.2:55.8 D6.5:27.3 E4:465.2 D4.5:8.6,0,0,0,,0,0,clamps
+Programs/Frame/028_yp.holes,Frame_028,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1575.4,C10:16.5 D4.2:32.8 D6.5:32.2 E6:1493.9,0,0,0,,0,0,clamps
+Programs/Frame/028_zn.holes,Frame_028,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/029_yn.holes,Frame_029,1,steel,2760.0,30.0,30.0,holes,bed,20,0,316.8,C10:20.6 D4.5:12.9 D4.2:32.5 D6.5:18.2 E4:232.6,0,0,0,,0,0,clamps
+Programs/Frame/029_yp.holes,Frame_029,1,steel,2760.0,30.0,30.0,holes,bed,14,0,1465.7,C10:14.4 E6:1408.0 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/029_zn.holes,Frame_029,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/030_yn.holes,Frame_030,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/030_yp.holes,Frame_030,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/030_zn.holes,Frame_030,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/031_yn.holes,Frame_031,1,steel,2760.0,30.0,30.0,holes,bed,22,0,323.1,C10:22.7 D4.5:17.2 D4.2:32.5 D6.5:18.2 E4:232.6,0,0,0,,0,0,clamps
+Programs/Frame/031_yp.holes,Frame_031,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/031_zn.holes,Frame_031,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/032_yn.holes,Frame_032,1,steel,2760.0,30.0,30.0,holes,bed,12,0,47.8,C10:12.4 D4.5:17.2 D4.2:9.2 D6.5:9.1,0,0,0,,0,0,clamps
+Programs/Frame/032_yp.holes,Frame_032,1,steel,2760.0,30.0,30.0,holes,bed,12,0,1356.0,C10:12.4 E6:1322.0 D4.2:10.9 D6.5:10.7,0,0,0,,0,0,clamps
+Programs/Frame/032_zn.holes,Frame_032,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/033_yn.holes,Frame_033,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/033_yp.holes,Frame_033,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/033_zn.holes,Frame_033,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/034_yn.holes,Frame_034,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/034_yp.holes,Frame_034,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/034_zn.holes,Frame_034,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/035_yn.holes,Frame_035,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/035_yp.holes,Frame_035,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/035_zn.holes,Frame_035,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/036_yn.holes,Frame_036,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/036_yp.holes,Frame_036,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/036_zn.holes,Frame_036,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/037_yn.holes,Frame_037,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/037_yp.holes,Frame_037,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/037_zn.holes,Frame_037,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/038_yn.holes,Frame_038,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/038_yp.holes,Frame_038,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/038_zn.holes,Frame_038,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/039_yn.holes,Frame_039,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/039_yp.holes,Frame_039,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/039_zn.holes,Frame_039,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/040_yn.holes,Frame_040,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/040_yp.holes,Frame_040,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/040_zn.holes,Frame_040,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/041_yn.holes,Frame_041,1,steel,2760.0,30.0,30.0,holes,bed,12,0,1356.0,C10:12.4 E6:1322.0 D4.2:10.9 D6.5:10.7,0,0,0,,0,0,clamps
+Programs/Frame/041_yp.holes,Frame_041,1,steel,2760.0,30.0,30.0,holes,bed,12,0,47.8,C10:12.4 D4.5:17.2 D4.2:9.2 D6.5:9.1,0,0,0,,0,0,clamps
+Programs/Frame/041_zn.holes,Frame_041,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
+Programs/Frame/042_yn.holes,Frame_042,1,steel,2760.0,30.0,30.0,holes,bed,16,0,1715.0,C10:16.5 E6:1655.2 D4.2:21.9 D6.5:21.5,0,0,0,,0,0,clamps
+Programs/Frame/042_yp.holes,Frame_042,1,steel,2760.0,30.0,30.0,holes,bed,16,0,70.3,C10:16.5 D4.5:17.2 D4.2:18.5 D6.5:18.2,0,0,0,,0,0,clamps
+Programs/Frame/042_zn.holes,Frame_042,1,steel,30.0,30.0,2760.0,holes,end,4,0,368.6,HC:30.4 H4.2:40.0 HT6:298.2,0,0,0,,0,0,clamps
 Programs/Frame/043_yp.holes,Frame_043,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/043_zn.holes,Frame_043,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/043_zn.holes,Frame_043,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/044_yp.holes,Frame_044,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/044_zn.holes,Frame_044,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/045_zn.holes,Frame_045,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/044_zn.holes,Frame_044,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/045_zn.holes,Frame_045,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/046_yp.holes,Frame_046,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/046_zn.holes,Frame_046,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/047_zn.holes,Frame_047,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/046_zn.holes,Frame_046,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/047_zn.holes,Frame_047,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/048_yp.holes,Frame_048,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/048_zn.holes,Frame_048,1,steel,828.0,410.0,22.0,holes,bed,4,0,194.7,C10:4.1 D4.5:30.8 E4:159.8,0,0,0,,0,0,clamps
-Programs/Frame/049_zn.holes,Frame_049,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/050_zn.holes,Frame_050,1,steel,828.0,410.0,22.0,holes,bed,4,0,194.7,C10:4.1 D4.5:30.8 E4:159.8,0,0,0,,0,0,clamps
+Programs/Frame/048_zn.holes,Frame_048,1,steel,828.0,410.0,22.0,holes,bed,4,0,196.6,C10:4.1 D4.5:32.7 E4:159.8,0,0,0,,0,0,clamps
+Programs/Frame/049_zn.holes,Frame_049,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/050_zn.holes,Frame_050,1,steel,828.0,410.0,22.0,holes,bed,4,0,196.6,C10:4.1 D4.5:32.7 E4:159.8,0,0,0,,0,0,clamps
 Programs/Frame/051_yp.holes,Frame_051,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/051_zn.holes,Frame_051,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/052_zn.holes,Frame_052,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/051_zn.holes,Frame_051,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/052_zn.holes,Frame_052,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/053_yp.holes,Frame_053,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/053_zn.holes,Frame_053,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/053_zn.holes,Frame_053,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/054_yp.holes,Frame_054,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/054_zn.holes,Frame_054,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/054_zn.holes,Frame_054,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/055_yn.holes,Frame_055,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
 Programs/Frame/055_yp.holes,Frame_055,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/055_zn.holes,Frame_055,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/055_zn.holes,Frame_055,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/056_yn.holes,Frame_056,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
-Programs/Frame/056_zn.holes,Frame_056,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/056_zn.holes,Frame_056,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/057_yn.holes,Frame_057,1,steel,196.0,22.0,828.0,holes,end,1,0,67.9,HC:7.6 H3.3:11.4 HT4:48.9,0,0,0,,0,0,clamps
 Programs/Frame/057_yp.holes,Frame_057,1,steel,196.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/057_zn.holes,Frame_057,1,steel,828.0,196.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/057_zn.holes,Frame_057,1,steel,828.0,196.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/058_yn.holes,Frame_058,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/058_zn.holes,Frame_058,1,steel,828.0,410.0,22.0,holes,bed,12,0,584.1,C10:12.4 D4.5:92.3 E4:479.4,0,0,0,,0,0,clamps
+Programs/Frame/058_zn.holes,Frame_058,1,steel,828.0,410.0,22.0,holes,bed,12,0,589.8,C10:12.4 D4.5:98.0 E4:479.4,0,0,0,,0,0,clamps
 Programs/Frame/059_yn.holes,Frame_059,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/059_zn.holes,Frame_059,1,steel,828.0,410.0,22.0,holes,bed,4,0,194.7,C10:4.1 D4.5:30.8 E4:159.8,0,0,0,,0,0,clamps
-Programs/Frame/060_zn.holes,Frame_060,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/059_zn.holes,Frame_059,1,steel,828.0,410.0,22.0,holes,bed,4,0,196.6,C10:4.1 D4.5:32.7 E4:159.8,0,0,0,,0,0,clamps
+Programs/Frame/060_zn.holes,Frame_060,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/061_yn.holes,Frame_061,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/061_zn.holes,Frame_061,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/062_zn.holes,Frame_062,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/061_zn.holes,Frame_061,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/062_zn.holes,Frame_062,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/063_yn.holes,Frame_063,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/063_zn.holes,Frame_063,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/064_zn.holes,Frame_064,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/065_zn.holes,Frame_065,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/063_zn.holes,Frame_063,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/064_zn.holes,Frame_064,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/065_zn.holes,Frame_065,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/066_yn.holes,Frame_066,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/066_zn.holes,Frame_066,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
-Programs/Frame/067_zn.holes,Frame_067,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/066_zn.holes,Frame_066,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/067_zn.holes,Frame_067,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/068_yn.holes,Frame_068,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/068_zn.holes,Frame_068,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/068_zn.holes,Frame_068,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/069_yn.holes,Frame_069,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
-Programs/Frame/069_zn.holes,Frame_069,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/069_zn.holes,Frame_069,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/070_yn.holes,Frame_070,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/070_yp.holes,Frame_070,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
-Programs/Frame/070_zn.holes,Frame_070,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/070_zn.holes,Frame_070,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/071_yp.holes,Frame_071,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
-Programs/Frame/071_zn.holes,Frame_071,1,steel,828.0,410.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/071_zn.holes,Frame_071,1,steel,828.0,410.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/072_yn.holes,Frame_072,1,steel,196.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/072_yp.holes,Frame_072,1,steel,196.0,22.0,828.0,holes,end,1,0,67.9,HC:7.6 H3.3:11.4 HT4:48.9,0,0,0,,0,0,clamps
-Programs/Frame/072_zn.holes,Frame_072,1,steel,828.0,196.0,22.0,holes,bed,8,0,389.4,C10:8.2 D4.5:61.5 E4:319.6,0,0,0,,0,0,clamps
+Programs/Frame/072_zn.holes,Frame_072,1,steel,828.0,196.0,22.0,holes,bed,8,0,393.2,C10:8.2 D4.5:65.3 E4:319.6,0,0,0,,0,0,clamps
 Programs/Frame/073_yp.holes,Frame_073,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/074_yp.holes,Frame_074,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/075_yn.holes,Frame_075,1,steel,410.0,22.0,828.0,holes,end,2,0,125.4,HC:15.2 H3.3:22.8 HT4:87.4,0,0,0,,0,0,clamps
@@ -1702,53 +1714,70 @@ Programs/Frame/148_yp.holes,Frame_148,1,steel,410.0,22.0,828.0,holes,end,4,0,271
 Programs/Frame/149_yp.holes,Frame_149,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
 Programs/Frame/150_yn.holes,Frame_150,1,steel,196.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/150_yp.holes,Frame_150,1,steel,196.0,22.0,828.0,holes,end,1,0,67.9,HC:7.6 H3.3:11.4 HT4:48.9,0,0,0,,0,0,clamps
-Programs/Frame/151_xn.holes,Frame_151,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/151_yn.holes,Frame_151,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/151_yp.holes,Frame_151,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/151_zn.holes,Frame_151,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/152_xn.holes,Frame_152,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/152_xp.holes,Frame_152,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/152_yn.holes,Frame_152,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/152_yp.holes,Frame_152,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/152_zn.holes,Frame_152,1,steel,2928.0,96.0,100.0,holes,bed,32,0,1580.8,C10:33.0 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:53.0 T4:710.4,0,0,0,,0,0,clamps
-Programs/Frame/153_xn.holes,Frame_153,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/153_xp.holes,Frame_153,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/153_yn.holes,Frame_153,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/153_yp.holes,Frame_153,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/153_zn.holes,Frame_153,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/154_xn.holes,Frame_154,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/154_xp.holes,Frame_154,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/154_yn.holes,Frame_154,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/154_yp.holes,Frame_154,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/154_zn.holes,Frame_154,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/155_xn.holes,Frame_155,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/155_xp.holes,Frame_155,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/155_yn.holes,Frame_155,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/155_yp.holes,Frame_155,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/155_zn.holes,Frame_155,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/156_xn.holes,Frame_156,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/156_xp.holes,Frame_156,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/156_yn.holes,Frame_156,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/156_yp.holes,Frame_156,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/156_zn.holes,Frame_156,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/157_xn.holes,Frame_157,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/157_xp.holes,Frame_157,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/157_yn.holes,Frame_157,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/157_yp.holes,Frame_157,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/157_zn.holes,Frame_157,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/158_xp.holes,Frame_158,1,steel,2928.0,100.0,96.0,holes,bed,8,0,1285.6,C10:8.2 D4.2:26.5 D6.5:26.0 E4:249.6 T8:975.2,0,0,0,,0,0,clamps
-Programs/Frame/158_yn.holes,Frame_158,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/158_yp.holes,Frame_158,1,steel,100.0,96.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
-Programs/Frame/158_zn.holes,Frame_158,1,steel,2928.0,96.0,100.0,holes,bed,24,0,1190.9,C10:24.7 D4.2:26.5 D6.5:26.0 D8S:21.8 E6:710.2 D3.3:26.5 T4:355.2,0,0,0,,0,0,clamps
-Programs/Frame/159_zn.holes,Frame_159,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/160_zn.holes,Frame_160,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/161_zn.holes,Frame_161,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/162_zn.holes,Frame_162,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/163_zn.holes,Frame_163,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/164_zn.holes,Frame_164,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/165_zn.holes,Frame_165,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/166_zn.holes,Frame_166,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
-Programs/Frame/167_zn.holes,Frame_167,1,steel,2992.0,32.0,40.0,holes,bed,16,0,567.7,C10:16.5 D5.5:16.3 E4:534.9,0,0,0,,0,0,clamps
+Programs/Frame/151_xn.holes,Frame_151,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/151_yn.holes,Frame_151,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/151_yp.holes,Frame_151,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/151_zn.holes,Frame_151,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/151_zp.holes,Frame_151,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/152_xn.holes,Frame_152,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/152_xp.holes,Frame_152,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/152_yn.holes,Frame_152,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/152_yp.holes,Frame_152,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/152_zn.holes,Frame_152,1,steel,2928.0,100.0,100.0,holes,bed,24,0,1870.1,C10:24.7 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:67.8 T4:710.4,0,0,0,,0,0,clamps
+Programs/Frame/152_zp.holes,Frame_152,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/153_xn.holes,Frame_153,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/153_xp.holes,Frame_153,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/153_yn.holes,Frame_153,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/153_yp.holes,Frame_153,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/153_zn.holes,Frame_153,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/153_zp.holes,Frame_153,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/154_xn.holes,Frame_154,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/154_xp.holes,Frame_154,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/154_yn.holes,Frame_154,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/154_yp.holes,Frame_154,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/154_zn.holes,Frame_154,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/154_zp.holes,Frame_154,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/155_xn.holes,Frame_155,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/155_xp.holes,Frame_155,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/155_yn.holes,Frame_155,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/155_yp.holes,Frame_155,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/155_zn.holes,Frame_155,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/155_zp.holes,Frame_155,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/156_xn.holes,Frame_156,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/156_xp.holes,Frame_156,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/156_yn.holes,Frame_156,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/156_yp.holes,Frame_156,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/156_zn.holes,Frame_156,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/156_zp.holes,Frame_156,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/157_xn.holes,Frame_157,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/157_xp.holes,Frame_157,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/157_yn.holes,Frame_157,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/157_yp.holes,Frame_157,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/157_zn.holes,Frame_157,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/157_zp.holes,Frame_157,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/158_xp.holes,Frame_158,1,steel,2928.0,100.0,100.0,holes,bed,8,0,1558.6,C10:8.2 D4.2:31.2 D6.5:30.6 E4X:513.4 T8:975.2,0,0,0,,0,0,clamps
+Programs/Frame/158_yn.holes,Frame_158,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/158_yp.holes,Frame_158,1,steel,100.0,100.0,2928.0,holes,hand,4,0,0,,0,0,0,"4 of 4, ends of a thick bar: by hand",0,0,clamps
+Programs/Frame/158_zn.holes,Frame_158,1,steel,2928.0,100.0,100.0,holes,bed,16,0,1472.8,C10:16.5 D4.2:39.3 D6.5:33.8 D8S:28.1 E6:966.0 D3.3:33.9 T4:355.2,0,0,0,,0,0,clamps
+Programs/Frame/158_zp.holes,Frame_158,1,steel,2928.0,100.0,100.0,holes,bed,8,0,69.8,C10:8.2 D4.2:31.0 D6.5:30.5,0,0,0,,0,0,clamps
+Programs/Frame/159_zn.holes,Frame_159,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/159_zp.holes,Frame_159,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/160_zn.holes,Frame_160,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/160_zp.holes,Frame_160,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/161_zn.holes,Frame_161,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/161_zp.holes,Frame_161,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/162_zn.holes,Frame_162,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/162_zp.holes,Frame_162,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/163_zn.holes,Frame_163,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/163_zp.holes,Frame_163,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/164_zn.holes,Frame_164,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/164_zp.holes,Frame_164,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/165_zn.holes,Frame_165,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/165_zp.holes,Frame_165,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/166_zn.holes,Frame_166,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/166_zp.holes,Frame_166,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
+Programs/Frame/167_zn.holes,Frame_167,1,steel,2992.0,40.0,40.0,holes,bed,8,0,586.5,C10:8.2 D4.2:21.2 D6.5:20.9 E6:536.1,0,0,0,,0,0,clamps
+Programs/Frame/167_zp.holes,Frame_167,1,steel,2992.0,40.0,40.0,holes,bed,8,0,29.3,C10:8.2 D5.5:21.1,0,0,0,,0,0,clamps
 Programs/Frame/168_yn.nc,Frame_168,1,steel,790.0,26.0,4.0,holes,bed,18,0,31.6,C10:12.4 D5.5:19.3,0,0,0,,0,0,clamps
 Programs/Frame/169_xp.nc,Frame_169,1,steel,1630.0,100.0,40.0,holes,bed,57,0,12252.4,C10:19.6 D5:75.3 T6:1146.7 H10:11010.8,0,0,0,,4,0,clamps
 Programs/Frame/169_zn.nc,Frame_169,1,steel,1630.0,36.0,100.0,holes,bed,54,0,1084.1,C10:18.5 D5:68.1 T6:997.5,0,0,0,,0,0,clamps
@@ -1769,449 +1798,393 @@ Programs/Frame/180_zn.nc,Frame_180,1,soft,1630.0,440.0,20.0,holes,bed,54,0,213.3
 Programs/Frame/181_zn.nc,Frame_181,1,soft,1630.0,440.0,20.0,holes,bed,54,0,213.3,C10:18.5 D6.5:67.8 E6:127.0,0,0,0,,0,0,clamps
 Programs/Frame/183_zn.nc,Frame_183,1,soft,1630.0,440.0,20.0,holes,bed,54,0,213.3,C10:18.5 D6.5:67.8 E6:127.0,0,0,0,,0,0,clamps
 Programs/Frame/184_zn.nc,Frame_184,1,soft,1630.0,440.0,20.0,holes,bed,57,0,225.2,C10:19.6 D6.5:71.5 E6:134.1,0,0,0,,0,0,clamps
-Programs/Frame/187_zn.holes,Frame_187,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/188_zn.holes,Frame_188,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/188_zp.holes,Frame_188,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/189_zn.holes,Frame_189,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/189_zp.holes,Frame_189,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/190_zn.holes,Frame_190,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/191_zn.holes,Frame_191,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/191_zp.holes,Frame_191,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/192_zn.holes,Frame_192,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/192_zp.holes,Frame_192,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/193_zn.holes,Frame_193,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/194_zn.holes,Frame_194,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/194_zp.holes,Frame_194,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/195_zn.holes,Frame_195,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/195_zp.holes,Frame_195,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/196_zn.holes,Frame_196,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/197_zn.holes,Frame_197,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/197_zp.holes,Frame_197,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/198_zn.holes,Frame_198,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/198_zp.holes,Frame_198,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/199_zn.holes,Frame_199,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/200_zn.holes,Frame_200,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/200_zp.holes,Frame_200,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/201_zn.holes,Frame_201,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/201_zp.holes,Frame_201,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/202_zn.holes,Frame_202,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/203_zn.holes,Frame_203,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/203_zp.holes,Frame_203,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/204_zn.holes,Frame_204,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/204_zp.holes,Frame_204,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/205_zn.holes,Frame_205,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/206_zn.holes,Frame_206,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/206_zp.holes,Frame_206,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/207_zn.holes,Frame_207,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/207_zp.holes,Frame_207,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/208_zn.holes,Frame_208,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/209_zn.holes,Frame_209,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/209_zp.holes,Frame_209,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/210_zn.holes,Frame_210,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/210_zp.holes,Frame_210,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/211_zn.holes,Frame_211,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/212_zn.holes,Frame_212,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/212_zp.holes,Frame_212,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/213_zn.holes,Frame_213,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/213_zp.holes,Frame_213,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/214_zn.holes,Frame_214,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/215_zn.holes,Frame_215,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/215_zp.holes,Frame_215,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/216_zn.holes,Frame_216,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/216_zp.holes,Frame_216,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/217_zn.holes,Frame_217,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/218_zn.holes,Frame_218,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/218_zp.holes,Frame_218,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/219_zn.holes,Frame_219,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/219_zp.holes,Frame_219,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/220_zn.holes,Frame_220,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/221_zn.holes,Frame_221,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/221_zp.holes,Frame_221,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/222_zn.holes,Frame_222,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/222_zp.holes,Frame_222,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/223_zn.holes,Frame_223,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/224_zn.holes,Frame_224,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/224_zp.holes,Frame_224,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/225_zn.holes,Frame_225,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/225_zp.holes,Frame_225,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/226_zn.holes,Frame_226,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/227_zn.holes,Frame_227,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/227_zp.holes,Frame_227,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/228_zn.holes,Frame_228,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/228_zp.holes,Frame_228,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/229_zn.holes,Frame_229,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/230_zn.holes,Frame_230,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/230_zp.holes,Frame_230,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/231_zn.holes,Frame_231,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/231_zp.holes,Frame_231,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/232_zn.holes,Frame_232,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/233_zn.holes,Frame_233,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/233_zp.holes,Frame_233,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/234_zn.holes,Frame_234,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/234_zp.holes,Frame_234,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/235_zn.holes,Frame_235,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/236_zn.holes,Frame_236,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/236_zp.holes,Frame_236,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/237_zn.holes,Frame_237,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/237_zp.holes,Frame_237,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/238_zn.holes,Frame_238,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/239_zn.holes,Frame_239,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/239_zp.holes,Frame_239,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/240_zn.holes,Frame_240,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/240_zp.holes,Frame_240,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/241_zn.holes,Frame_241,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/242_zn.holes,Frame_242,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/242_zp.holes,Frame_242,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/243_zn.holes,Frame_243,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/243_zp.holes,Frame_243,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/244_zn.holes,Frame_244,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/245_zn.holes,Frame_245,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/245_zp.holes,Frame_245,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/246_zn.holes,Frame_246,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/246_zp.holes,Frame_246,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/247_zn.holes,Frame_247,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/248_zn.holes,Frame_248,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/248_zp.holes,Frame_248,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/249_zn.holes,Frame_249,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/249_zp.holes,Frame_249,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/250_zn.holes,Frame_250,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/251_zn.holes,Frame_251,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/251_zp.holes,Frame_251,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/252_zn.holes,Frame_252,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/252_zp.holes,Frame_252,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/253_zn.holes,Frame_253,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/254_zn.holes,Frame_254,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/254_zp.holes,Frame_254,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/255_zn.holes,Frame_255,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/255_zp.holes,Frame_255,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/256_zn.holes,Frame_256,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/257_zn.holes,Frame_257,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/257_zp.holes,Frame_257,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/258_zn.holes,Frame_258,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/258_zp.holes,Frame_258,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/259_zn.holes,Frame_259,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/260_zn.holes,Frame_260,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/260_zp.holes,Frame_260,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/261_zn.holes,Frame_261,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/261_zp.holes,Frame_261,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/262_zn.holes,Frame_262,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/263_zn.holes,Frame_263,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/263_zp.holes,Frame_263,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/264_zn.holes,Frame_264,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/264_zp.holes,Frame_264,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/265_zn.holes,Frame_265,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/266_zn.holes,Frame_266,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/266_zp.holes,Frame_266,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/267_zn.holes,Frame_267,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/267_zp.holes,Frame_267,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/268_zn.holes,Frame_268,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/269_zn.holes,Frame_269,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/269_zp.holes,Frame_269,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/270_zn.holes,Frame_270,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/270_zp.holes,Frame_270,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/271_zn.holes,Frame_271,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/272_zn.holes,Frame_272,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/272_zp.holes,Frame_272,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/273_zn.holes,Frame_273,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/273_zp.holes,Frame_273,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/274_zn.holes,Frame_274,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/275_zn.holes,Frame_275,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/275_zp.holes,Frame_275,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/276_zn.holes,Frame_276,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/276_zp.holes,Frame_276,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/277_zn.holes,Frame_277,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/278_zn.holes,Frame_278,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/278_zp.holes,Frame_278,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/279_zn.holes,Frame_279,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/279_zp.holes,Frame_279,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/280_zn.holes,Frame_280,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/281_zn.holes,Frame_281,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/281_zp.holes,Frame_281,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/282_zn.holes,Frame_282,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/282_zp.holes,Frame_282,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/283_zn.holes,Frame_283,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/284_zn.holes,Frame_284,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/284_zp.holes,Frame_284,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/285_zn.holes,Frame_285,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/285_zp.holes,Frame_285,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/286_zn.holes,Frame_286,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/287_zn.holes,Frame_287,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/287_zp.holes,Frame_287,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/288_zn.holes,Frame_288,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/288_zp.holes,Frame_288,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/289_zn.holes,Frame_289,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/290_zn.holes,Frame_290,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/290_zp.holes,Frame_290,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/291_zn.holes,Frame_291,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/291_zp.holes,Frame_291,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/292_zn.holes,Frame_292,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/293_zn.holes,Frame_293,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/293_zp.holes,Frame_293,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/294_zn.holes,Frame_294,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/294_zp.holes,Frame_294,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/295_zn.holes,Frame_295,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/296_zn.holes,Frame_296,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/296_zp.holes,Frame_296,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/297_zn.holes,Frame_297,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/297_zp.holes,Frame_297,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/298_zn.holes,Frame_298,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/299_zn.holes,Frame_299,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/299_zp.holes,Frame_299,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/300_zn.holes,Frame_300,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/300_zp.holes,Frame_300,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/301_zn.holes,Frame_301,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/302_zn.holes,Frame_302,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/302_zp.holes,Frame_302,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/303_zn.holes,Frame_303,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/303_zp.holes,Frame_303,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/304_zn.holes,Frame_304,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/305_zn.holes,Frame_305,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/305_zp.holes,Frame_305,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/306_zn.holes,Frame_306,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/306_zp.holes,Frame_306,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/307_zn.holes,Frame_307,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/308_zn.holes,Frame_308,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/308_zp.holes,Frame_308,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/309_zn.holes,Frame_309,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/309_zp.holes,Frame_309,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/310_zn.holes,Frame_310,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/311_zn.holes,Frame_311,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/311_zp.holes,Frame_311,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/312_zn.holes,Frame_312,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/312_zp.holes,Frame_312,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/313_zn.holes,Frame_313,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/314_zn.holes,Frame_314,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/314_zp.holes,Frame_314,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/315_zn.holes,Frame_315,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/315_zp.holes,Frame_315,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/316_zn.holes,Frame_316,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/317_zn.holes,Frame_317,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/317_zp.holes,Frame_317,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/318_zn.holes,Frame_318,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/318_zp.holes,Frame_318,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/319_zn.holes,Frame_319,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/320_zn.holes,Frame_320,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/320_zp.holes,Frame_320,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/321_zn.holes,Frame_321,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/321_zp.holes,Frame_321,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/322_zn.holes,Frame_322,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/323_zn.holes,Frame_323,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/323_zp.holes,Frame_323,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/324_zn.holes,Frame_324,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/324_zp.holes,Frame_324,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/325_zn.holes,Frame_325,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/326_zn.holes,Frame_326,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/326_zp.holes,Frame_326,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/327_zn.holes,Frame_327,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/327_zp.holes,Frame_327,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/328_zn.holes,Frame_328,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/329_zn.holes,Frame_329,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/329_zp.holes,Frame_329,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/330_zn.holes,Frame_330,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/330_zp.holes,Frame_330,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/331_zn.holes,Frame_331,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/332_zn.holes,Frame_332,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/332_zp.holes,Frame_332,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/333_zn.holes,Frame_333,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/333_zp.holes,Frame_333,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/334_zn.holes,Frame_334,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/335_zn.holes,Frame_335,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/335_zp.holes,Frame_335,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/336_zn.holes,Frame_336,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/336_zp.holes,Frame_336,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/337_zn.holes,Frame_337,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/338_zn.holes,Frame_338,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/338_zp.holes,Frame_338,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/339_zn.holes,Frame_339,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/339_zp.holes,Frame_339,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/340_zn.holes,Frame_340,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/341_zn.holes,Frame_341,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/341_zp.holes,Frame_341,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/342_zn.holes,Frame_342,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/342_zp.holes,Frame_342,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/343_zn.holes,Frame_343,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/344_zn.holes,Frame_344,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/344_zp.holes,Frame_344,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/345_zn.holes,Frame_345,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/345_zp.holes,Frame_345,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/346_zn.holes,Frame_346,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/347_zn.holes,Frame_347,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/347_zp.holes,Frame_347,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/348_zn.holes,Frame_348,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/348_zp.holes,Frame_348,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/349_zn.holes,Frame_349,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/350_zn.holes,Frame_350,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/350_zp.holes,Frame_350,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/351_zn.holes,Frame_351,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/351_zp.holes,Frame_351,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/352_zn.holes,Frame_352,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/353_zn.holes,Frame_353,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/353_zp.holes,Frame_353,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/354_zn.holes,Frame_354,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/354_zp.holes,Frame_354,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/355_zn.holes,Frame_355,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/356_zn.holes,Frame_356,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/356_zp.holes,Frame_356,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/357_zn.holes,Frame_357,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/357_zp.holes,Frame_357,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/358_zn.holes,Frame_358,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/359_zn.holes,Frame_359,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/359_zp.holes,Frame_359,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/360_zn.holes,Frame_360,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/360_zp.holes,Frame_360,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/361_zn.holes,Frame_361,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/362_zn.holes,Frame_362,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/362_zp.holes,Frame_362,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/363_zn.holes,Frame_363,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/363_zp.holes,Frame_363,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/364_zn.holes,Frame_364,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/365_zn.holes,Frame_365,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/365_zp.holes,Frame_365,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/366_zn.holes,Frame_366,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/366_zp.holes,Frame_366,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/367_zn.holes,Frame_367,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/368_zn.holes,Frame_368,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/368_zp.holes,Frame_368,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/369_zn.holes,Frame_369,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/369_zp.holes,Frame_369,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/370_zn.holes,Frame_370,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/371_zn.holes,Frame_371,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/371_zp.holes,Frame_371,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/372_zn.holes,Frame_372,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/372_zp.holes,Frame_372,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/373_zn.holes,Frame_373,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/374_zn.holes,Frame_374,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/374_zp.holes,Frame_374,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/375_zn.holes,Frame_375,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/375_zp.holes,Frame_375,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/376_zn.holes,Frame_376,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/377_zn.holes,Frame_377,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/377_zp.holes,Frame_377,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/378_zn.holes,Frame_378,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/378_zp.holes,Frame_378,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/379_zn.holes,Frame_379,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/380_zn.holes,Frame_380,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/380_zp.holes,Frame_380,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/381_zn.holes,Frame_381,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/381_zp.holes,Frame_381,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/382_zn.holes,Frame_382,1,steel,440.0,430.0,16.0,holes,bed,6,0,22.3,C10:6.2 D5.5:16.1,0,0,0,,0,0,clamps
-Programs/Frame/383_zn.holes,Frame_383,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/383_zp.holes,Frame_383,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/384_zn.holes,Frame_384,1,steel,430.0,35.0,84.0,holes,bed,7,0,492.4,C10:7.2 E4:145.9 E6:135.4 E10:203.9,0,0,0,,0,0,clamps
-Programs/Frame/384_zp.holes,Frame_384,1,steel,430.0,35.0,84.0,holes,bed,2,0,149.5,C10:2.1 E10:147.5,0,0,0,,0,0,clamps
-Programs/Frame/393_yp.holes,Frame_393,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/393_zn.holes,Frame_393,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/394_yn.holes,Frame_394,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/394_zn.holes,Frame_394,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/395_yp.holes,Frame_395,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/395_zn.holes,Frame_395,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/396_yn.holes,Frame_396,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/396_zn.holes,Frame_396,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/397_yp.holes,Frame_397,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/397_zn.holes,Frame_397,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/398_yn.holes,Frame_398,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/398_zn.holes,Frame_398,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/399_yp.holes,Frame_399,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/399_zn.holes,Frame_399,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/400_yn.holes,Frame_400,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/400_zn.holes,Frame_400,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/401_yp.holes,Frame_401,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/401_zn.holes,Frame_401,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/402_yn.holes,Frame_402,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/402_zn.holes,Frame_402,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/403_yp.holes,Frame_403,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/403_zn.holes,Frame_403,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/404_yn.holes,Frame_404,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/404_zn.holes,Frame_404,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/405_yp.holes,Frame_405,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/405_zn.holes,Frame_405,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/406_yn.holes,Frame_406,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/406_zn.holes,Frame_406,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/407_yp.holes,Frame_407,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/407_zn.holes,Frame_407,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/408_yn.holes,Frame_408,1,steel,793.0,96.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/408_zn.holes,Frame_408,1,steel,96.0,40.0,793.0,holes,end,6,0,45.6,HC:45.6,0,0,0,"10 of 6, drill 5, 8 mm deep: by hand",0,0,clamps
-Programs/Frame/409_xn.holes,Frame_409,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/409_xp.holes,Frame_409,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/409_zn.holes,Frame_409,1,steel,664.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/410_xn.holes,Frame_410,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/410_xp.holes,Frame_410,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/410_zn.holes,Frame_410,1,steel,664.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/411_xn.holes,Frame_411,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/411_xp.holes,Frame_411,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/411_zn.holes,Frame_411,1,steel,554.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/412_xn.holes,Frame_412,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/412_xp.holes,Frame_412,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/412_zn.holes,Frame_412,1,steel,1194.0,40.0,95.0,holes,bed,12,0,488.0,C10:12.4 D3.3:30.3 T4:445.4,0,0,0,,0,0,clamps
-Programs/Frame/413_xn.holes,Frame_413,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/413_xp.holes,Frame_413,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/413_zn.holes,Frame_413,1,steel,674.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/414_xn.holes,Frame_414,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/414_xp.holes,Frame_414,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/414_zn.holes,Frame_414,1,steel,334.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/415_xn.holes,Frame_415,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/415_xp.holes,Frame_415,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/415_yp.holes,Frame_415,1,steel,1104.0,95.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/415_zn.holes,Frame_415,1,steel,1104.0,40.0,95.0,holes,bed,12,0,488.0,C10:12.4 D3.3:30.3 T4:445.4,0,0,0,,0,0,clamps
-Programs/Frame/416_xn.holes,Frame_416,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/416_xp.holes,Frame_416,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/417_xn.holes,Frame_417,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/417_xp.holes,Frame_417,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/418_xn.holes,Frame_418,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/418_xp.holes,Frame_418,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/418_zn.holes,Frame_418,1,steel,554.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/419_xn.holes,Frame_419,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/419_xp.holes,Frame_419,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/419_zn.holes,Frame_419,1,steel,1194.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/420_xn.holes,Frame_420,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/420_xp.holes,Frame_420,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/420_zn.holes,Frame_420,1,steel,674.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/421_xn.holes,Frame_421,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/421_xp.holes,Frame_421,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/422_xn.holes,Frame_422,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/422_xp.holes,Frame_422,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/422_zn.holes,Frame_422,1,steel,1104.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/423_xn.holes,Frame_423,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/423_xp.holes,Frame_423,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/423_zn.holes,Frame_423,1,steel,664.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/424_xn.holes,Frame_424,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/424_xp.holes,Frame_424,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/424_zn.holes,Frame_424,1,steel,664.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/425_xn.holes,Frame_425,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/425_xp.holes,Frame_425,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/425_zn.holes,Frame_425,1,steel,554.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/426_xn.holes,Frame_426,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/426_xp.holes,Frame_426,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/426_zn.holes,Frame_426,1,steel,1194.0,40.0,95.0,holes,bed,12,0,488.0,C10:12.4 D3.3:30.3 T4:445.4,0,0,0,,0,0,clamps
-Programs/Frame/427_xn.holes,Frame_427,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/427_xp.holes,Frame_427,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/427_zn.holes,Frame_427,1,steel,674.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/428_xn.holes,Frame_428,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/428_xp.holes,Frame_428,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/428_zn.holes,Frame_428,1,steel,334.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/429_xn.holes,Frame_429,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/429_xp.holes,Frame_429,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/429_zn.holes,Frame_429,1,steel,1104.0,40.0,95.0,holes,bed,12,0,488.0,C10:12.4 D3.3:30.3 T4:445.4,0,0,0,,0,0,clamps
-Programs/Frame/430_xn.holes,Frame_430,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/430_xp.holes,Frame_430,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/430_zn.holes,Frame_430,1,steel,664.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/431_xn.holes,Frame_431,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/431_xp.holes,Frame_431,1,steel,95.0,40.0,664.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/432_xn.holes,Frame_432,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/432_xp.holes,Frame_432,1,steel,95.0,40.0,554.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/432_zn.holes,Frame_432,1,steel,554.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/433_xn.holes,Frame_433,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/433_xp.holes,Frame_433,1,steel,95.0,40.0,1194.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/433_zn.holes,Frame_433,1,steel,1194.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
-Programs/Frame/434_xn.holes,Frame_434,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/434_xp.holes,Frame_434,1,steel,95.0,40.0,674.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/434_zn.holes,Frame_434,1,steel,674.0,40.0,95.0,holes,bed,4,0,162.7,C10:4.1 D3.3:10.1 T4:148.5,0,0,0,,0,0,clamps
-Programs/Frame/435_xn.holes,Frame_435,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/435_xp.holes,Frame_435,1,steel,95.0,40.0,334.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/436_xn.holes,Frame_436,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/436_xp.holes,Frame_436,1,steel,95.0,40.0,1104.0,holes,end,2,0,15.2,HC:15.2,0,0,0,"2 of 2, drill 9, 5 mm deep: by hand",0,0,clamps
-Programs/Frame/436_yn.holes,Frame_436,1,steel,1104.0,95.0,40.0,holes,bed,4,0,227.4,C10:4.1 D5:10.1 T6:213.2,0,0,0,,0,0,clamps
-Programs/Frame/436_zn.holes,Frame_436,1,steel,1104.0,40.0,95.0,holes,bed,8,0,325.3,C10:8.2 D3.3:20.2 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/187_zn.holes,Frame_187,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/188_zn.holes,Frame_188,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/188_zp.holes,Frame_188,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/189_zn.holes,Frame_189,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/189_zp.holes,Frame_189,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/190_zn.holes,Frame_190,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/191_zn.holes,Frame_191,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/191_zp.holes,Frame_191,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/192_zn.holes,Frame_192,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/192_zp.holes,Frame_192,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/193_zn.holes,Frame_193,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/194_zn.holes,Frame_194,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/194_zp.holes,Frame_194,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/195_zn.holes,Frame_195,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/195_zp.holes,Frame_195,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/196_zn.holes,Frame_196,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/197_zn.holes,Frame_197,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/197_zp.holes,Frame_197,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/198_zn.holes,Frame_198,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/198_zp.holes,Frame_198,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/199_zn.holes,Frame_199,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/200_zn.holes,Frame_200,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/200_zp.holes,Frame_200,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/201_zn.holes,Frame_201,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/201_zp.holes,Frame_201,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/202_zn.holes,Frame_202,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/203_zn.holes,Frame_203,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/203_zp.holes,Frame_203,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/204_zn.holes,Frame_204,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/204_zp.holes,Frame_204,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/205_zn.holes,Frame_205,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/206_zn.holes,Frame_206,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/206_zp.holes,Frame_206,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/207_zn.holes,Frame_207,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/207_zp.holes,Frame_207,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/208_zn.holes,Frame_208,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/209_zn.holes,Frame_209,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/209_zp.holes,Frame_209,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/210_zn.holes,Frame_210,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/210_zp.holes,Frame_210,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/211_zn.holes,Frame_211,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/212_zn.holes,Frame_212,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/212_zp.holes,Frame_212,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/213_zn.holes,Frame_213,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/213_zp.holes,Frame_213,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/214_zn.holes,Frame_214,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/215_zn.holes,Frame_215,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/215_zp.holes,Frame_215,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/216_zn.holes,Frame_216,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/216_zp.holes,Frame_216,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/217_zn.holes,Frame_217,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/218_zn.holes,Frame_218,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/218_zp.holes,Frame_218,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/219_zn.holes,Frame_219,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/219_zp.holes,Frame_219,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/220_zn.holes,Frame_220,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/221_zn.holes,Frame_221,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/221_zp.holes,Frame_221,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/222_zn.holes,Frame_222,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/222_zp.holes,Frame_222,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/223_zn.holes,Frame_223,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/224_zn.holes,Frame_224,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/224_zp.holes,Frame_224,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/225_zn.holes,Frame_225,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/225_zp.holes,Frame_225,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/226_zn.holes,Frame_226,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/227_zn.holes,Frame_227,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/227_zp.holes,Frame_227,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/228_zn.holes,Frame_228,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/228_zp.holes,Frame_228,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/229_zn.holes,Frame_229,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/230_zn.holes,Frame_230,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/230_zp.holes,Frame_230,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/231_zn.holes,Frame_231,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/231_zp.holes,Frame_231,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/232_zn.holes,Frame_232,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/233_zn.holes,Frame_233,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/233_zp.holes,Frame_233,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/234_zn.holes,Frame_234,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/234_zp.holes,Frame_234,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/235_zn.holes,Frame_235,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/236_zn.holes,Frame_236,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/236_zp.holes,Frame_236,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/237_zn.holes,Frame_237,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/237_zp.holes,Frame_237,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/238_zn.holes,Frame_238,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/239_zn.holes,Frame_239,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/239_zp.holes,Frame_239,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/240_zn.holes,Frame_240,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/240_zp.holes,Frame_240,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/241_zn.holes,Frame_241,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/242_zn.holes,Frame_242,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/242_zp.holes,Frame_242,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/243_zn.holes,Frame_243,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/243_zp.holes,Frame_243,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/244_zn.holes,Frame_244,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/245_zn.holes,Frame_245,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/245_zp.holes,Frame_245,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/246_zn.holes,Frame_246,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/246_zp.holes,Frame_246,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/247_zn.holes,Frame_247,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/248_zn.holes,Frame_248,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/248_zp.holes,Frame_248,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/249_zn.holes,Frame_249,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/249_zp.holes,Frame_249,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/250_zn.holes,Frame_250,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/251_zn.holes,Frame_251,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/251_zp.holes,Frame_251,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/252_zn.holes,Frame_252,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/252_zp.holes,Frame_252,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/253_zn.holes,Frame_253,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/254_zn.holes,Frame_254,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/254_zp.holes,Frame_254,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/255_zn.holes,Frame_255,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/255_zp.holes,Frame_255,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/256_zn.holes,Frame_256,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/257_zn.holes,Frame_257,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/257_zp.holes,Frame_257,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/258_zn.holes,Frame_258,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/258_zp.holes,Frame_258,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/259_zn.holes,Frame_259,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/260_zn.holes,Frame_260,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/260_zp.holes,Frame_260,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/261_zn.holes,Frame_261,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/261_zp.holes,Frame_261,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/262_zn.holes,Frame_262,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/263_zn.holes,Frame_263,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/263_zp.holes,Frame_263,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/264_zn.holes,Frame_264,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/264_zp.holes,Frame_264,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/265_zn.holes,Frame_265,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/266_zn.holes,Frame_266,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/266_zp.holes,Frame_266,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/267_zn.holes,Frame_267,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/267_zp.holes,Frame_267,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/268_zn.holes,Frame_268,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/269_zn.holes,Frame_269,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/269_zp.holes,Frame_269,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/270_zn.holes,Frame_270,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/270_zp.holes,Frame_270,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/271_zn.holes,Frame_271,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/272_zn.holes,Frame_272,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/272_zp.holes,Frame_272,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/273_zn.holes,Frame_273,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/273_zp.holes,Frame_273,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/274_zn.holes,Frame_274,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/275_zn.holes,Frame_275,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/275_zp.holes,Frame_275,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/276_zn.holes,Frame_276,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/276_zp.holes,Frame_276,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/277_zn.holes,Frame_277,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/278_zn.holes,Frame_278,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/278_zp.holes,Frame_278,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/279_zn.holes,Frame_279,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/279_zp.holes,Frame_279,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/280_zn.holes,Frame_280,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/281_zn.holes,Frame_281,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/281_zp.holes,Frame_281,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/282_zn.holes,Frame_282,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/282_zp.holes,Frame_282,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/283_zn.holes,Frame_283,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/284_zn.holes,Frame_284,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/284_zp.holes,Frame_284,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/285_zn.holes,Frame_285,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/285_zp.holes,Frame_285,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/286_zn.holes,Frame_286,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/287_zn.holes,Frame_287,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/287_zp.holes,Frame_287,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/288_zn.holes,Frame_288,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/288_zp.holes,Frame_288,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/289_zn.holes,Frame_289,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/290_zn.holes,Frame_290,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/290_zp.holes,Frame_290,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/291_zn.holes,Frame_291,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/291_zp.holes,Frame_291,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/292_zn.holes,Frame_292,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/293_zn.holes,Frame_293,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/293_zp.holes,Frame_293,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/294_zn.holes,Frame_294,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/294_zp.holes,Frame_294,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/295_zn.holes,Frame_295,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/296_zn.holes,Frame_296,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/296_zp.holes,Frame_296,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/297_zn.holes,Frame_297,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/297_zp.holes,Frame_297,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/298_zn.holes,Frame_298,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/299_zn.holes,Frame_299,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/299_zp.holes,Frame_299,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/300_zn.holes,Frame_300,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/300_zp.holes,Frame_300,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/301_zn.holes,Frame_301,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/302_zn.holes,Frame_302,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/302_zp.holes,Frame_302,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/303_zn.holes,Frame_303,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/303_zp.holes,Frame_303,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/304_zn.holes,Frame_304,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/305_zn.holes,Frame_305,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/305_zp.holes,Frame_305,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/306_zn.holes,Frame_306,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/306_zp.holes,Frame_306,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/307_zn.holes,Frame_307,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/308_zn.holes,Frame_308,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/308_zp.holes,Frame_308,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/309_zn.holes,Frame_309,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/309_zp.holes,Frame_309,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/310_zn.holes,Frame_310,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/311_zn.holes,Frame_311,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/311_zp.holes,Frame_311,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/312_zn.holes,Frame_312,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/312_zp.holes,Frame_312,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/313_zn.holes,Frame_313,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/314_zn.holes,Frame_314,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/314_zp.holes,Frame_314,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/315_zn.holes,Frame_315,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/315_zp.holes,Frame_315,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/316_zn.holes,Frame_316,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/317_zn.holes,Frame_317,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/317_zp.holes,Frame_317,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/318_zn.holes,Frame_318,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/318_zp.holes,Frame_318,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/319_zn.holes,Frame_319,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/320_zn.holes,Frame_320,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/320_zp.holes,Frame_320,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/321_zn.holes,Frame_321,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/321_zp.holes,Frame_321,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/322_zn.holes,Frame_322,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/323_zn.holes,Frame_323,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/323_zp.holes,Frame_323,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/324_zn.holes,Frame_324,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/324_zp.holes,Frame_324,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/325_zn.holes,Frame_325,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/326_zn.holes,Frame_326,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/326_zp.holes,Frame_326,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/327_zn.holes,Frame_327,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/327_zp.holes,Frame_327,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/328_zn.holes,Frame_328,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/329_zn.holes,Frame_329,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/329_zp.holes,Frame_329,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/330_zn.holes,Frame_330,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/330_zp.holes,Frame_330,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/331_zn.holes,Frame_331,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/332_zn.holes,Frame_332,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/332_zp.holes,Frame_332,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/333_zn.holes,Frame_333,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/333_zp.holes,Frame_333,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/334_zn.holes,Frame_334,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/335_zn.holes,Frame_335,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/335_zp.holes,Frame_335,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/336_zn.holes,Frame_336,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/336_zp.holes,Frame_336,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/337_zn.holes,Frame_337,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/338_zn.holes,Frame_338,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/338_zp.holes,Frame_338,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/339_zn.holes,Frame_339,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/339_zp.holes,Frame_339,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/340_zn.holes,Frame_340,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/341_zn.holes,Frame_341,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/341_zp.holes,Frame_341,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/342_zn.holes,Frame_342,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/342_zp.holes,Frame_342,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/343_zn.holes,Frame_343,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/344_zn.holes,Frame_344,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/344_zp.holes,Frame_344,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/345_zn.holes,Frame_345,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/345_zp.holes,Frame_345,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/346_zn.holes,Frame_346,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/347_zn.holes,Frame_347,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/347_zp.holes,Frame_347,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/348_zn.holes,Frame_348,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/348_zp.holes,Frame_348,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/349_zn.holes,Frame_349,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/350_zn.holes,Frame_350,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/350_zp.holes,Frame_350,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/351_zn.holes,Frame_351,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/351_zp.holes,Frame_351,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/352_zn.holes,Frame_352,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/353_zn.holes,Frame_353,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/353_zp.holes,Frame_353,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/354_zn.holes,Frame_354,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/354_zp.holes,Frame_354,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/355_zn.holes,Frame_355,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/356_zn.holes,Frame_356,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/356_zp.holes,Frame_356,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/357_zn.holes,Frame_357,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/357_zp.holes,Frame_357,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/358_zn.holes,Frame_358,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/359_zn.holes,Frame_359,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/359_zp.holes,Frame_359,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/360_zn.holes,Frame_360,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/360_zp.holes,Frame_360,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/361_zn.holes,Frame_361,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/362_zn.holes,Frame_362,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/362_zp.holes,Frame_362,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/363_zn.holes,Frame_363,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/363_zp.holes,Frame_363,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/364_zn.holes,Frame_364,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/365_zn.holes,Frame_365,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/365_zp.holes,Frame_365,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/366_zn.holes,Frame_366,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/366_zp.holes,Frame_366,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/367_zn.holes,Frame_367,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/368_zn.holes,Frame_368,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/368_zp.holes,Frame_368,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/369_zn.holes,Frame_369,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/369_zp.holes,Frame_369,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/370_zn.holes,Frame_370,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/371_zn.holes,Frame_371,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/371_zp.holes,Frame_371,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/372_zn.holes,Frame_372,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/372_zp.holes,Frame_372,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/373_zn.holes,Frame_373,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/374_zn.holes,Frame_374,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/374_zp.holes,Frame_374,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/375_zn.holes,Frame_375,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/375_zp.holes,Frame_375,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/376_zn.holes,Frame_376,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/377_zn.holes,Frame_377,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/377_zp.holes,Frame_377,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/378_zn.holes,Frame_378,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/378_zp.holes,Frame_378,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/379_zn.holes,Frame_379,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/380_zn.holes,Frame_380,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/380_zp.holes,Frame_380,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/381_zn.holes,Frame_381,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/381_zp.holes,Frame_381,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/382_zn.holes,Frame_382,1,steel,440.0,430.0,5.0,holes,bed,6,0,25.8,C10:6.2 D5.5:19.6,0,0,0,,0,0,clamps
+Programs/Frame/383_zn.holes,Frame_383,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/383_zp.holes,Frame_383,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/384_zn.holes,Frame_384,1,steel,430.0,50.0,75.0,holes,bed,5,0,662.5,C10:5.2 D4.2:7.0 E4:116.3 E10:534.0,0,0,0,,0,0,clamps
+Programs/Frame/384_zp.holes,Frame_384,1,steel,430.0,50.0,75.0,holes,bed,4,0,573.4,C10:4.1 E10:322.0 E6:247.2,0,0,0,,0,0,clamps
+Programs/Frame/393_yp.holes,Frame_393,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/393_zn.holes,Frame_393,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/394_yn.holes,Frame_394,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/394_zn.holes,Frame_394,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/395_yp.holes,Frame_395,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/395_zn.holes,Frame_395,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/396_yn.holes,Frame_396,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/396_zn.holes,Frame_396,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/397_yp.holes,Frame_397,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/397_zn.holes,Frame_397,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/398_yn.holes,Frame_398,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/398_zn.holes,Frame_398,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/399_yp.holes,Frame_399,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/399_zn.holes,Frame_399,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/400_yn.holes,Frame_400,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/400_zn.holes,Frame_400,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/401_yp.holes,Frame_401,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/401_zn.holes,Frame_401,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/402_yn.holes,Frame_402,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/402_zn.holes,Frame_402,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/403_yp.holes,Frame_403,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/403_zn.holes,Frame_403,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/404_yn.holes,Frame_404,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/404_zn.holes,Frame_404,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/405_yp.holes,Frame_405,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/405_zn.holes,Frame_405,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/406_yn.holes,Frame_406,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/406_zn.holes,Frame_406,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/407_yp.holes,Frame_407,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/407_zn.holes,Frame_407,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/408_yn.holes,Frame_408,1,steel,793.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/408_zn.holes,Frame_408,1,steel,100.0,50.0,793.0,holes,end,4,0,30.4,HC:30.4,0,0,0,"8 of 4, drill 5, 10 mm deep: by hand",0,0,clamps
+Programs/Frame/409_zn.holes,Frame_409,1,steel,660.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/410_zn.holes,Frame_410,1,steel,660.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/411_zn.holes,Frame_411,1,steel,550.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/412_zn.holes,Frame_412,1,steel,1190.0,50.0,100.0,holes,bed,12,0,491.8,C10:12.4 D3.3:34.0 T4:445.4,0,0,0,,0,0,clamps
+Programs/Frame/413_zn.holes,Frame_413,1,steel,670.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/414_zn.holes,Frame_414,1,steel,330.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/415_yp.holes,Frame_415,1,steel,1100.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/415_zn.holes,Frame_415,1,steel,1100.0,50.0,100.0,holes,bed,12,0,491.8,C10:12.4 D3.3:34.0 T4:445.4,0,0,0,,0,0,clamps
+Programs/Frame/418_zn.holes,Frame_418,1,steel,550.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/419_zn.holes,Frame_419,1,steel,1190.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/420_zn.holes,Frame_420,1,steel,670.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/422_zn.holes,Frame_422,1,steel,1100.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/423_zn.holes,Frame_423,1,steel,660.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/424_zn.holes,Frame_424,1,steel,660.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/425_zn.holes,Frame_425,1,steel,550.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/426_zn.holes,Frame_426,1,steel,1190.0,50.0,100.0,holes,bed,12,0,491.8,C10:12.4 D3.3:34.0 T4:445.4,0,0,0,,0,0,clamps
+Programs/Frame/427_zn.holes,Frame_427,1,steel,670.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/428_zn.holes,Frame_428,1,steel,330.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/429_zn.holes,Frame_429,1,steel,1100.0,50.0,100.0,holes,bed,12,0,491.8,C10:12.4 D3.3:34.0 T4:445.4,0,0,0,,0,0,clamps
+Programs/Frame/430_zn.holes,Frame_430,1,steel,660.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/432_zn.holes,Frame_432,1,steel,550.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/433_zn.holes,Frame_433,1,steel,1190.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
+Programs/Frame/434_zn.holes,Frame_434,1,steel,670.0,50.0,100.0,holes,bed,4,0,163.9,C10:4.1 D3.3:11.3 T4:148.5,0,0,0,,0,0,clamps
+Programs/Frame/436_yn.holes,Frame_436,1,steel,1100.0,100.0,50.0,holes,bed,4,0,229.2,C10:4.1 D5:11.9 T6:213.2,0,0,0,,0,0,clamps
+Programs/Frame/436_zn.holes,Frame_436,1,steel,1100.0,50.0,100.0,holes,bed,8,0,327.8,C10:8.2 D3.3:22.7 T4:296.9,0,0,0,,0,0,clamps
 Programs/Frame/684_yn.nc,Frame_684,1,steel,491.0,72.0,5.0,holes,bed,12,0,19.8,C10:8.2 D4.5:11.5,0,0,0,,0,0,clamps
 Programs/Frame/685_yn.nc,Frame_685,1,steel,491.0,72.0,5.0,holes,bed,12,0,19.8,C10:8.2 D4.5:11.5,0,0,0,,0,0,clamps
 Programs/Frame/686_yn.nc,Frame_686,1,steel,491.0,72.0,5.0,holes,bed,12,0,19.8,C10:8.2 D4.5:11.5,0,0,0,,0,0,clamps

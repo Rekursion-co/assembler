@@ -54,6 +54,7 @@ RESERVE = 0.7  # of the depth at which chatter begins, as in verify/src/models/c
 WIDEST = 0.9  # the same for the widest hundredth of a track
 SKIN = 0.3  # mm that a high-feed cutter leaves on the walls
 PLUNGE = 10.0  # mm/s straight down
+INTO = 4.0  # mm that the point of a drill may go into the board under a blank. The board is 5 mm thick, and the control program allows no more
 DONE = 'done from the other side'
 
 
@@ -723,6 +724,8 @@ def drilling(tools, metal, block):
                 q |= dict(x=here['at'][0], y=here['at'][1], start=start, kind=kind, d=d)
                 if q['way'] == 'drill':  # the points of all drills end where the drill of the old program ends
                     q['low'] = low if through or kind == 'drill' else low - 0.05
+                    if through:
+                        q['low'] = min(q['low'], block[2] + INTO)
                 elif q['way'] == 'rings':  # flat, so it stops where a drill would have its full width
                     q['low'] = block[2] + 0.2 if through else full
                 elif kind == 'spot':  # only a start for the drill, so the length of the edge is enough
