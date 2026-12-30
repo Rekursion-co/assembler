@@ -8,12 +8,12 @@ Every blank lies with its long side along the bed. plan.py asks seat() for each 
 programs, which are held back (finding F04), so data/near_sides.csv keeps only those stretches. python design/LongMill/src/bed.py DESIGN reads them again.
 """
 
+import concurrent.futures as cf
 import csv
 import importlib.util
-import json
 import math
+import os
 import pathlib
-import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -52,38 +52,46 @@ LOW = (
 # --- where the tools are
 
 
+def text_of(name):
+    """A milling program of this mill, or nothing. work.py keeps them flat in two folders, and the first cuts of a face bear the name of their part twice."""
+    name = name.replace('.holes', '.nc')  # the light frame has no program of the line, only a list of its holes
+    flat, last = name.partition('/')[2].replace('/', '_'), name.rpartition('/')[2]
+    for at in (f'proof/{last}', f'proof/{flat}', f'drilling/{flat}'):
+        if (PROGRAMS / 'LongMill' / at).exists():
+            return (PROGRAMS / 'LongMill' / at).read_text(encoding='ascii', errors='replace')
+
+
+def along_the_way(moves):
+    """Points at most 2 mm apart where a cutter goes below the top of the blank. A face or a groove passes a long side on its whole way, not only at its two ends."""
+    out, last = [], None
+    for m in moves:
+        now = m[1:4]
+        if last and min(now[2], last[2]) < 0:
+            n = max(1, math.ceil(math.dist(now, last) / 2))
+            out += [tuple(a + (b - a) * i / n for a, b in zip(last, now)) for i in range(n + 1)]
+        elif now[2] < 0:
+            out.append(now)
+        last = now
+    return [p for p in out if p[2] < 0]
+
+
 def holes_of(name, size):
-    """[(x, y, radius, height of its lowest point over the underside, is it a point)] of a drilling program or of a tube of the frame."""
-    out = []
-    if name.endswith('.holes'):
-        no, axis = re.match(r'Programs/Frame/(\d+)_(\w)', name).groups()
-        part = next(r for r in FRAME if r['no'] == no)
-        low = SOURCE[int(part['ids'].split()[0])][1:4]
-        k = 'xyz'.index(axis)
-        into = -1 if name.split('_')[-1][1] == 'n' else 1
-        for h in HOLES:
-            if (h['item'], h['axis'], int(float(h['into']))) == (no, axis, into):
-                at = [float(h[c]) - low[i] for i, c in enumerate('xyz') if i != k]
-                out.append((*at, float(h['dia']) / 2, size[2] - float(h['depth']), False))
-                out.append((*at, 2.5, size[2] - 2.5, True))
-                if float(h['cbore'] or 0):
-                    out.append((*at, float(h['cbore']) / 2, size[2] - float(h['cbore_depth'] or 1), False))
-        return out
-    file = PROGRAMS / name
-    if not file.exists():
+    """[(x, y, radius, height of its lowest point over the underside, is it a point)] of a drilling program."""
+    out, text = [], text_of(name)
+    if not text:
         return None
-    block, tools = mill.read(file.read_text(encoding='ascii', errors='replace'))
+    block, tools = mill.read(text)
     if any(abs(a - b) > 0.1 for a, b in zip(block, size)):
         return None
     for (kind, dia), _, moves, holes in tools:
         point = kind in ('spot', 'countersink')
         spots = [(h[0], h[1], h[3], h[4] if len(h) == 5 else 0.0) for h in holes]
-        spots += [(m[1], m[2], m[3], 0.0) for m in moves if m[3] < 0]
+        spots += [(*p, 0.0) for p in along_the_way(moves)]
         out += [(x, y, orbit + (flanks.POINT if point else dia) / 2, size[2] + z, point) for x, y, z, orbit in spots]
     return out
 
 
-def stretches(r, more):
+def stretches(r):
     """[(side, kind, from, to)] along the blank. side 0 and 1: the two long sides. below: a tool comes past this side lower than a block may stand.
     top: a tool is so near to this side that a finger would be in its way."""
     size = [float(r[k]) for k in 'xyz']
@@ -91,11 +99,10 @@ def stretches(r, more):
     wide = size[1 - along]
     out = []
     if r['kind'] == 'outline':
-        file = PROGRAMS / 'LongMill/proof' / r['program'].split('/')[-1]
-        low = (
-            flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size) if file.exists() else [8.0, 8.0]
-        )
-        if low[1 - along] + more < LOW:
+        text = text_of(r['program'])
+        if not text:
+            return None
+        if flanks.of_outline(text, size)[1 - along] < LOW:
             out += [(k, 'below', 0.0, size[along]) for k in (0, 1)]
         return out + [(k, 'top', 0.0, size[along]) for k in (0, 1)]
     spots = holes_of(r['program'], size)
@@ -106,7 +113,7 @@ def stretches(r, more):
         for side, free in ((0, v), (1, wide - v)):
             past = radius - free + flanks.OVER  # how far the tool reaches past the side
             up = z + (max(0.0, free - flanks.OVER) if point else 0.0)
-            if past > 0 and up + more < LOW:
+            if past > 0 and up < LOW:
                 out.append((side, 'below', u - radius, u + radius))
             if free - radius < S['finger_lip'] + S['finger_free']:
                 out.append((side, 'top', u - radius - S['finger_free'], u + radius + S['finger_free']))
@@ -124,44 +131,36 @@ def joined(q):
     return out
 
 
+def at_home(design):
+    global PROGRAMS
+    PROGRAMS = design
+
+
+def near_of(r):
+    """One row of data/near_sides.csv."""
+    size = [float(r[k]) for k in 'xyz']
+    q, low = [] if r['stands'] == 'end' else stretches(r), [FAR, FAR]
+    if q is not None and r['stands'] != 'end':
+        low = (flanks.of_outline if r['kind'] == 'outline' else flanks.of_holes)(text_of(r['program']), size) or low
+    w = size[0] >= size[1]
+    text = lambda side, kind: ' '.join(f'{a:g}:{b:g}' for k, n, a, b in joined(q or []) if (k, n) == (side, kind))  # fmt: skip  # noqa: E731
+    return dict(program=r['program'], long=f'{math.floor(min(FAR, low[w]) * 10) / 10:g}', short=f'{math.floor(min(FAR, low[not w]) * 10) / 10:g}',
+                read=int(q is not None), below_left=text(0, 'below'), below_right=text(1, 'below'), top_left=text(0, 'top'), top_right=text(1, 'top'))  # fmt: skip
+
+
 def read_programs(design):
     """Writes data/near_sides.csv: one row for each blank that comes on the bed, with the stretches of its long sides."""
-    global PROGRAMS, FRAME, HOLES, SOURCE
-    PROGRAMS = design
-    FRAME, HOLES = table(DESIGN / 'Frame/parts.csv'), table(DESIGN / 'Frame/holes.csv')
-    SOURCE = json.loads((DESIGN / 'data/frame_source.json').read_text())
-    notes = {r['key']: r['note'] for r in table(DESIGN / 'Outlines/index.csv')}
-    rows, unread = [], []
-    for r in table(HOME / 'data/work.csv'):
-        if r['stands'] not in ('bed', 'end') or float(r['seconds']) == 0:
-            continue
-        outline = r['kind'] == 'outline'
-        more = flanks.thicker(r['program'], notes.get(r['part'], '')) if outline else 0
-        size = [float(r[k]) for k in 'xyz']
-        q = [] if r['stands'] == 'end' else stretches(r, more)
-        low = [FAR, FAR]
-        if q is None:
-            unread.append(r['program'])
-        elif outline:
-            file = design / 'LongMill/proof' / r['program'].split('/')[-1]
-            low = (
-                flanks.of_outline(file.read_text(encoding='ascii', errors='replace'), size)
-                if file.exists()
-                else [8.0, 8.0]
-            )
-        elif not r['program'].endswith('.holes'):
-            low = flanks.of_holes((design / r['program']).read_text(encoding='ascii', errors='replace'), size) or low
-        w = size[0] >= size[1]
-        text = lambda side, kind: ' '.join(
-            f'{a:g}:{b:g}' for k, n, a, b in joined(q or []) if (k, n) == (side, kind)
-        )  # noqa: E731, B023
-        rows.append(dict(program=r['program'], thicker=more, long=f'{math.floor(min(FAR, low[w] + more) * 10) / 10:g}', short=f'{math.floor(min(FAR, low[not w] + more) * 10) / 10:g}',
-                         read=int(q is not None), below_left=text(0, 'below'), below_right=text(1, 'below'), top_left=text(0, 'top'), top_right=text(1, 'top')))  # fmt: skip
+    todo = [r for r in table(HOME / 'data/work.csv') if r['stands'] in ('bed', 'end') and float(r['seconds'])]
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 4)), initializer=at_home, initargs=(design,)) as ex:
+        rows = list(ex.map(near_of, todo, chunksize=16))
+    unread = [r['program'] for r in rows if not r['read']]
     with open(HOME / 'data/near_sides.csv', 'w', encoding='utf8', newline='') as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
     print(len(rows), 'programs,', len(unread), 'not at hand or of another issue:', ' '.join(unread[:4]))
+    if unread:  # nobody knows where a tool passes low beside these, so no clamp has a place there
+        sys.exit(1)
 
 
 # --- where the clamps are
@@ -186,7 +185,7 @@ def wants(r, end=False):
     """How a blank has to be held: (block or finger, number of strips with clamps), or the reason why it cannot be."""
     near = NEAR[r['program']]
     size = sorted((float(r['x']), float(r['y'])), reverse=True)
-    high = float(r['z']) + float(near['thicker'])
+    high = float(r['z'])
     if end:  # a bar on its wider side
         size, high = (float(r['z']), max(float(r['x']), float(r['y']))), min(float(r['x']), float(r['y']))
     long, wide = size
@@ -213,14 +212,15 @@ def strips(first):
 
 
 def usable(kind, near, at, long, first):
-    """Middles of the strips on which this blank can be held on both sides when it begins at `at`."""
+    """Middles of the strips on which this blank can be held on both sides when it begins at `at`. near['free']: mm that stay free of clamps in front and behind."""
     out, press = [], reach(kind)
     half = (S['block_wide'] if kind == 'block' else S['finger_wide']) / 2 + 0.5
     for c in strips(first):
         u = c - at
         # at an end where a tool comes lower than the blocks they may not stand out past it
         press_ = half if kind == 'block' and float(near.get('short', FAR)) < LOW else press
-        if u - press_ < 1 or u + press_ > long - 1:
+        front, behind = near.get('free', (0, 0))
+        if u - press_ < 1 or u + press_ > long - 1 or u - half < front or u + half > long - behind:
             continue
         if any(a < u + half and b > u - half for side in near['below' if kind == 'block' else 'top'] for a, b in side):
             continue

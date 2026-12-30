@@ -17,7 +17,7 @@ tray_use,0.7,share,of them that may be full before a person empties them
 tray_min,4,min,"stop, four trays out, emptied and in"
 chips_soft,8,x,room of loose aluminium chips over that of the solid metal (assumption)
 chips_steel,6,x,the same for steel (assumption)
-high,135,mm,"highest blank that is milled all round on the bed, on the low strips. The carriage passes 2 mm above it. Only short cutters fit over so high a one: see tall"
+high,130,mm,"highest blank that is milled all round on the bed. The carriage passes 132 mm above the board of its strips, and so does the ball of the probe. Only short cutters fit over so high a one: see tall"
 tall,217,mm,"height of the blank and length of the cutter below its holder: 537 - 288 - 30 - 2 mm, from design/LongMill/src/program.py"
 low_strip,5,mm,"more height for blanks that only get holes: they stand on strips of 20 mm instead of 25 mm"
 nose_low,73,mm,"lowest place of the nose over the underside of a blank on the low strips: 361 - 288 mm, from design/LongMill/src/program.py"
@@ -31,7 +31,9 @@ pit_high,400,mm,its height
 end_high,75,mm,highest bar whose ends are drilled. Above that long drills would come up against the carriage
 end_wide,560,mm,widest bar whose ends are drilled
 end_s,7,s,"one hole in an end: beside the hole, in, out and back, without the cut itself"
-head_s,36,s,"one angle head back into the rack and the next one out, from the played moves: see long_milling.handling"
+head_s,14,s,"one angle head: down, clamp, out of the fork, up, the last one back in, over to the next. Measured in the simulated control program"
+head_way_mm,230,mm,the bridge goes so far behind the end of a bar with an angle head
+heads_s,36,s,"once for each load with angle heads: from home to their rack and back"
 head_rpm,6000,rpm,most for the bevel gears of an angle head with grease
 head_Nm,0.7,Nm,"most at the drill of an angle head: its gears are 1:1, so what the spindle may give"
 head_N,450,N,"most push of a drill in an angle head. More would tip the head out of its cone, see long_milling.head_seat"
@@ -47,8 +49,13 @@ vice_floor,25,mm,"from the table to the floor between the jaws, on which a high 
 vice_high,60,mm,from the table to that step
 vice_in,8,mm,"from the place where blanks begin to the first vice, so that a step clamp still finds table beside it"
 pallet_s,75,s,"one finished pallet off the bed and the next one on, by a person, as swap_s of the mill cell"
-change_s,25,s,"one cutter back, the next one out and measured: the bridge must go to the front for that. From the played moves, see long_milling.handling"
-vices,2,pieces,"on the bed at a time, taken from the list of the workshop"
+change_s,41,s,"one cutter back, the next one out and measured before and after its work, in front at the rack. Measured in the simulated control program. The way of the bridge comes on top, see plan.py"
+bridge_mm_s,90,mm/s,"mean speed of the bridge on its way from a blank to the rack and back, from the simulated control program"
+probe_s,17,s,"the probe touches one blank on the bed, simulated"
+probe_ends_s,27,s,"the same for a bar with both ends drilled"
+probe_end_s,15,s,and with one end
+pits,0,pieces,"loads with a tall base in the opening below the last plate of the table. None: 51 of them would need a load each, a used mill makes them. 1 brings them back, the opening is there and shut by its plates"
+vices,0,pieces,"on the bed at a time. None: 48 parts would need one, a used mill makes them in fewer hours of a person. 2 brings them back, the table has the threads"
 bed_min,5,min,"a person sweeps the bed, takes the finished blanks off and starts the next load"
 turn_min,2,min,"a person clamps or turns one blank, as FACE in design/src/schedule.py"
 heavy_min,6,min,"the same for a blank above 20 kg, with the hoist"

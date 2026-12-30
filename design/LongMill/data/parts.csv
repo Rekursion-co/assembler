@@ -789,3 +789,4 @@ no,name,group,make,material,size,kg,usd,note
 788,Open button 3,base,buy,button box,68x53x68,0.15,0,
 789,Button nut 13,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
 790,Button nut 14,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+791,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.05,0,
