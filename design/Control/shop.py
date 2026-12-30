@@ -54,8 +54,8 @@ def first_line(q, nc=None):
     if q['cell'] == 'Mill':
         out = []
         for job in disc.in_jobs([w[2] | dict(name=w[0], minutes=w[3]) for w in W]):
-            own = [{k: v for k, v in one.items() if k not in ('metal', 'minutes')} for one in job]
-            par = dict(metal=job[0]['metal'], pallets=own, nc=str(nc) if nc else '')
+            own = [{k: v for k, v in one.items() if k not in ('metal', 'minutes')} | dict(nc=str(nc) if nc else '') for one in job]  # fmt: skip
+            par = dict(metal=job[0]['metal'], pallets=own)
             minutes = round(sum(one['minutes'] for one in job), 1)
             out.append((', '.join(one['name'] for one in job), dict(list='mill', pieces=len(job), par=par), minutes))
         return out

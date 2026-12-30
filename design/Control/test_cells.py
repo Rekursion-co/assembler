@@ -382,7 +382,8 @@ def kinds(cell, long):
             B = list(longbed.blocks(q, f'bed at {h} mm')['tool'])
             few = [B[i : i + 16] for i in range(0, len(B), 16)] if long else [B[:3]] if h == 120 else []
             out += [(f'{h} mm, {len(c)} cutters', dict(list=f'bed at {h} mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=c, programs=[])), 1) for c in few]  # fmt: skip
-        out.append(('from programs', dict(list='bed at 60 mm', par=blanks(d)), 1))
+        # at each height, because the bridge comes back to the disc in another way over high blanks
+        out += [(f'from programs at {h} mm', dict(list=f'bed at {h} mm', par=blanks(d)), 1) for h in longbed.heights(q)]
         out.append(('ends of bars', dict(list='ends at 130 mm', par=tips(d)), 1))
         return out
     if cell == 'Mill':
@@ -2713,6 +2714,23 @@ def queue(cell):
     out += [f'{cell}: a job of the first line cannot run: {w}' for w in sorted(odd)[:3]]
     if not rig.S.add('x', dict(list='never played', par={})):
         out.append(f'{cell}: takes a job that was never played')
+    if cell in (
+        'Mill',
+        'LongMill',
+    ):  # the programs of the line are held back (finding F04), so small ones go the same way from the plan to the machine
+        f, there = str(folder()), Rig(cell)
+        long = cell == 'LongMill'
+        par = {k: v for k, v in (blanks(f) if long else plates(f)).items() if k not in ('nc', 'name')} | dict(metal='alu', job=1)  # fmt: skip
+        there.cell.q = there.cell.q | dict(work=[['load 1' if long else 'pallet 1', 'bed at 60 mm' if long else 'mill', par, 5.0, 5.0]])  # fmt: skip
+        there.S.first_line(f)
+        out += [
+            f"{cell}: with the folder of its programs {r['name']} is refused: {r['why']}" for r in there.S.L if r['why']
+        ]
+        there.S.going = True
+        if why := there.run(2e4):
+            out.append(f'{cell}: a job from the plan does not run: {why}')
+        if there.S.count()['done'] != 1:
+            out.append(f'{cell}: a job from the plan is not done: {there.S.count()}')
     again = shop.shop(rig.cell, d)
     if [r['state'] for r in again.L] != [r['state'] for r in rig.S.L]:
         out.append(f'{cell}: the list on the disk is another one')
