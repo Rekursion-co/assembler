@@ -14,6 +14,7 @@ import first_order
 import first_plugs
 import first_ring
 import first_wire
+import lightframe
 from first_make import trace
 from first_places import CELLS, H, Places, f, owner, table
 
@@ -407,18 +408,66 @@ def days(P, X, B):
     return bad
 
 
+def frame_pieces(X, parts):
+    """The frame of the first line: as many pieces of each kind as frame_parts.csv keeps, steel on the order for exactly these, in one grade."""
+    bad, n = [], C.Counter()
+    study = {f"Frame_{r['no']}": r for r in table('Frame/parts.csv')}
+    names = {f"Frame_{r['no']}": r['name'] for r in X['Frame/loose.csv']}
+    for r in parts:
+        if r['place'] == 'frame' and r['part'] in study:
+            n[names.get(r['part']) or re.sub(r'\s+[\d.]+$', '', study[r['part']]['name']).strip()] += int(
+                f(r['pieces'])
+            )
+        if not r['cut'] and first_make.METAL.search(r['material']):
+            bad.append(f"parts.csv: nobody knows from which stock {r['part']} is cut")
+    made = {
+        names.get(k) or re.sub(r'\s+[\d.]+$', '', r['name']).strip() for k, r in study.items() if r['make'] == 'MAKE'
+    }
+    keep = {r['name']: int(f(r['stays'])) for r in X['Frame/frame_parts.csv'] if r['name'] in made}
+    for k in sorted(set(n) | set(keep)):
+        if n[k] != keep.get(k, 0):
+            bad.append(f'parts.csv: {n[k]} x {k} are made, and frame_parts.csv keeps {keep.get(k, 0)}')
+    need = C.defaultdict(list)
+    for r in X['Making/frame_cuts.csv']:
+        need[r['stock']] += [r] * int(f(r['pieces']))
+    order = {r['item'].removeprefix('frame: '): r for r in X['order.csv'] if r['item'].startswith('frame: ')}
+    bad += [f'order.csv: no line for the frame steel {k}' for k in need if k not in order]
+    for k, r in order.items():
+        L = need.get(k, [])
+        if not r['what'].startswith(f'{len(L)} piece'):
+            bad.append(f"order.csv: frame steel {k} is for \"{r['what']}\", and {len(L)} pieces are cut")
+        if {q['grade'] for q in L} != {r['part_number']}:
+            bad.append(f"order.csv: frame steel {k} is {r['part_number']}, its pieces ask for another grade")
+        wide = [f(q['width_mm']) / 1000 if q['width_mm'] else 1 for q in L]
+        least = sum(w * f(q['length_mm']) / 1000 for w, q in zip(wide, L))
+        bar = 0 if r['unit'] == 'm2' else 8 if k.startswith(('SHS', 'RHS')) else 6
+        if not least <= f(r['quantity']) + 0.006 or f(r['quantity']) > max(1.1 * least + 0.02, bar * lightframe.whole_bars([f(q['length_mm']) for q in L], bar * 1000) if bar else 0):  # fmt: skip
+            bad.append(f"order.csv: {r['quantity']} {r['unit']} of frame steel {k}, and {least:.2f} are cut")
+    return bad + [f"order.csv {r['item']}: its file is the cut list of the whole line" for r in X['order.csv'] if r['file'] in ('Parts/cut_list.csv', 'Frame/light_cuts.csv')]  # fmt: skip
+
+
 def making(P, X, B):
     """The workshop makes every part of the machines that work, each from a piece of the cut list."""
     bad = []
-    cut = {r['no']: r for r in X['Making/cut_list.csv']}
-    study = {r['no']: r for r in table('Parts/cut_list.csv')}
+    cut = {r['no']: r for n in ('cut_list', 'frame_cuts') for r in X[f'Making/{n}.csv']}
+    study = {r['no']: r for n in ('Parts/cut_list.csv', 'Frame/light_cuts.csv') for r in table(n)}
     parts = X['Making/parts.csv']
+    away = {
+        r['no'] for r in X['Frame/loose.csv'] if r['first_line'] != 'stays'
+    }  # sills, plates and posts under places that wait
     want = C.Counter()
     for r in study.values():
-        for n in r['for'].split('; '):
+        for n in r['for'].split('; ') if 'for' in r else ():
             place, k, _ = trace(n)
-            if place not in P.wait and place != 'Winding':
+            if place not in P.wait and place != 'Winding' and n.removeprefix('Frame ') not in away:
                 want[r['no']] += k * P.stations() // 32 if place == 'N02' else k
+        for n in r['parts'].split() if 'parts' in r else ():
+            want[r['no']] += int(n.partition('*')[2] or 1) if n.partition('*')[0] not in away else 0
+    want = +want
+    for no, r in cut.items():
+        if no in study and [r[k] for k in r if k not in ('pieces', 'kg', 'for', 'parts')] != [study[no][k] for k in r if k not in ('pieces', 'kg', 'for', 'parts')]:  # fmt: skip
+            bad.append(f'{no} is another piece in the cut list of the study')
+    bad += frame_pieces(X, parts)
     for no in sorted(set(want) | set(cut)):
         if int(f(cut[no]['pieces'])) if no in cut else 0 != want[no]:
             if no not in cut or int(f(cut[no]['pieces'])) != want[no]:
@@ -734,6 +783,15 @@ def plant(P, X, B, build):
         ('nobody builds a machine', lambda Y: [Y['Plan/line.csv'].remove(r) for r in list(Y['Plan/line.csv']) if r['place'] == 'N11']),  # fmt: skip
         ('too few pieces are sawn', lambda Y: put(Y, 'Making/cut_list.csv', dict(pieces='1'), pieces=r'^\d\d+')),
         ('a piece for nobody', lambda Y: Y['Making/cut_list.csv'].append(dict(Y['Making/cut_list.csv'][0], no='C9999'))),  # fmt: skip
+        ('all bed sills are sawn, also those that carry nobody', lambda Y: put(Y, 'Making/frame_cuts.csv', dict(pieces='132'), stock='^RHS 75x50x3')),  # fmt: skip
+        ('a nest plate that nobody stands on', lambda Y: Y['Making/parts.csv'].append(dict(row(Y, 'Making/parts.csv', cut='^FC008$'), part='Frame_187'))),  # fmt: skip
+        ('the floor slab is a part to make', lambda Y: Y['Making/parts.csv'].append(dict(row(Y, 'Making/parts.csv', cut='^FC008$'), part='Frame_829', cut='', material='S275JR'))),  # fmt: skip
+        ('a tube of the frame without its length', lambda Y: put(Y, 'Making/parts.csv', dict(cut=''), cut='^FC')),
+        ('the order counts the sills of the whole line', lambda Y: put(Y, 'order.csv', dict(what='132 pieces, 8 bars of 8 m'), item='^frame: RHS 75')),  # fmt: skip
+        ('too little sheet for the nests', lambda Y: put(Y, 'order.csv', dict(quantity='0.8'), item='^frame: sheet 5')),
+        ('frame steel of another grade', lambda Y: put(Y, 'order.csv', dict(part_number='EN 10025-2 S235JR'), item='^frame: sheet 2')),  # fmt: skip
+        ('the order points to the cut list of the whole line', lambda Y: put(Y, 'order.csv', dict(file='Parts/cut_list.csv'), item='^S275JR$')),  # fmt: skip
+        ('a piece in another thickness', lambda Y: put(Y, 'Making/cut_list.csv', dict(thickness_or_diameter_mm='77'), form='^sheet')),  # fmt: skip
         ('drawings of a machine are lost', lambda Y: drop(Y, 'Making/machines.csv', place='^N07$')),
         ('a sequence that is not there', lambda Y: put(Y, 'Making/machines.csv', dict(sequence='Machines/N07/nowhere.csv'), place='^N07$')),  # fmt: skip
         ('a milling program by its file', lambda Y: put(Y, 'Making/parts.csv', dict(programs='001_zn.nc'), programs='.')),  # fmt: skip

@@ -149,8 +149,9 @@ def build(P, out=HOME, days=True):
     G.sort(key=lambda g: g['order_on'])
     first, goods, ready, last = first_days.start_day(G, when, pre)
     earlier(R, G, pre, first_days.buying.dates(), first)
-    M = first_make.design(P, B)
     F = first_frame.design(P)
+    M = first_make.design(P, B, F)
+    first_order.frame_steel(R, M['bars'])
     dates = [dict(r) for r in when if r['needs']]
     task = {r['task']: r for r in pre}
     before = lambda t, n: task[t]['start'] - dt.timedelta(n)
@@ -197,7 +198,7 @@ def build(P, out=HOME, days=True):
     X['Plan/crews.csv'] = crews
     X['Plan/cabinets.csv'] = first_days.cabinet_work(T)
     X['Plan/cable_hours.csv'] = first_days.cable_work(T)
-    for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('used_mill', 'used_mill')):  # fmt: skip
+    for k, n in (('cut', 'cut_list'), ('bars', 'frame_cuts'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('used_mill', 'used_mill')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
     facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info))  # fmt: skip
@@ -283,7 +284,7 @@ def readme(P, X, fact, out):
         ('Build mill cell, lathe cell and gauge cell in this order, with motors from the motor cell', ', '.join(map(cell_, ('Mill', 'Lathe', 'Gauge'))) + ', ' + up('cabinet of the cells', 'design/Electrical/Cells/README.md'), 'the same', '; '.join(pre[k + ' proof']['must_be_proven'] for k in ('Mill', 'Lathe', 'Gauge'))),  # fmt: skip
         ('Make motors, screws and linear units. Test the boards', here('own_motors.csv', 'Making/own_motors.csv') + ', ' + here('own_units.csv', 'Making/own_units.csv') + ', ' + up('electronics', 'electronics/README.md'), 'assembler, technician', 'P15 for each kind of motor, P21 for the first unit, P23 and P32 for the nuts, the bench tests of each board'),  # fmt: skip
         (f"Make {long_['pieces']} motor cables of 10 m, build and wire the three cabinets ({cab:.0f} hours)", here('cable_hours.csv', 'Plan/cable_hours.csv') + ', ' + here('cabinets.csv', 'Plan/cabinets.csv') + ', ' + here('layout.csv', 'Electrical/layout.csv') + ', ' + here('connections.csv', 'Electrical/connections.csv') + ', ' + here('leads.csv', 'Electrical/leads.csv'), 'assembler, electrician', 'Every wire is checked against the list, earth and insulation are measured and signed'),  # fmt: skip
-        (f"Start the clock on {fact['first']}. Saw, mill and measure the parts, put up frame, floor and crane", here('cut_list.csv', 'Making/cut_list.csv') + ', ' + here('parts.csv', 'Making/parts.csv') + ', ' + here('line.csv', 'Plan/line.csv'), f"crew of {fact['crew']}, machinist, helper", 'Frame level and anchored, P10 on the loaded frame'),  # fmt: skip
+        (f"Start the clock on {fact['first']}. Saw, mill and measure the parts, put up frame, floor and crane", here('cut_list.csv', 'Making/cut_list.csv') + ', ' + here('frame_cuts.csv', 'Making/frame_cuts.csv') + ', ' + here('parts.csv', 'Making/parts.csv') + ', ' + here('line.csv', 'Plan/line.csv'), f"crew of {fact['crew']}, machinist, helper", 'Frame level and anchored, P10 on the loaded frame'),  # fmt: skip
         (f"Build {len(X['Making/machines.csv']) - 1} kinds of machines and put them in their places. The other places stay empty", here('machines.csv', 'Making/machines.csv') + ', ' + here('places.csv', 'Frame/places.csv'), 'assembler', 'Each machine has passed its test on the bench'),  # fmt: skip
         ('Build and close the guard: panels, doors, hoods, the mouth behind the mill cell, the steps to the aisle', up('guard.csv', 'design/Frame/guard.csv') + ', ' + up('guard_extra.csv', 'design/Frame/guard_extra.csv') + ', ' + here('openings.csv', 'Frame/openings.csv'), 'assembler', 'Line V6 of the validation plan'),  # fmt: skip
         ('Pull the cables, connect the machines and the mains', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed the tests in Papers/Electrician'),  # fmt: skip

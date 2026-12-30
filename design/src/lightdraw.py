@@ -6,6 +6,9 @@ import csv, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(H / 'src')]
+import lightframe  # noqa: E402
+
 F = H / 'Frame'
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8')))
 base = lambda n: re.sub(r'[-\d. ]+$', '', n)
@@ -13,7 +16,7 @@ WELD = {
     'Shelf panel': 'Lay the sheet face down, clamp the end bars and ribs flat. End bars: a3 fillets 30 long every 100 on both sides. Ribs: a2 stitches 20 long every 120, from the middle outwards, changing sides. Flat to 1 mm after welding, then drill and tap.',
     'Nest plate': 'No welding. Holes from the drawing; deburr.',
     'Bed sill': 'No welding. Two M10 rivet nuts in the lower wall for the levelling screws. The anchor nut sits on the lower wall, the spanner goes through the hole above it.',
-    'Edge standard': 'Plate 30x30x8 welded into the top end, ground flush, then tapped. Rivet nuts are set after painting. The holes in the outer wall let the driver through. The screw heads sit on the inner wall. Parts x = 5,316 mm: foot plate 120x30x8 on the lower end.',
+    'Edge standard': 'Plate 30x30x8 welded into the top end, ground flush, then tapped. Rivet nuts are set after painting. The holes in the outer wall let the driver through. The screw heads sit on the inner wall. Parts 032, 033, 041 and 042: foot plate 120x30x8 on the lower end.',
     'Deck beam': 'Plates 100x100x6 on both ends, a4 all round. Tap M4 and M6 straight in the wall after painting. The holes in the top wall over the screws to the feet are for the driver, closed with plastic plugs.',
     'Roof tie': 'No welding.',
     'Deck foot': 'Plate 96x50x8 on the upper end, a4 all round, square to 0.5 mm. The lower plate is 180x50x8 and has two holes of 11 mm for M10 anchors, 15 mm from its ends.',
@@ -114,7 +117,7 @@ def main():
                 c.drawString(X + 6, Y - 9, 'more in light_holes.csv')
                 break
         c.setFont('Helvetica', 8.5)
-        t = f'{WELD[n]}  Steel S250 or better, welds TIG or MAG. Sizes without tolerance to 1 mm, holes to 0.5 mm, measured from the lower left rear corner (x, y, z = 0). Primer and one coat. {L[no]["note"]}'
+        t = f'{WELD[n]}  {lightframe.SAID[0].upper() + lightframe.SAID[1:]}. Welds TIG or MAG. Sizes without tolerance to 1 mm, holes to 0.5 mm, measured from the lower left rear corner (x, y, z = 0). Primer and one coat. {L[no]["note"]}'
         Y = 78
         while t:
             i = len(t) if len(t) < 210 else t.rfind(' ', 0, 210)

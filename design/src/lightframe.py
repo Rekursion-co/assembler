@@ -1,5 +1,6 @@
 """Lighter parts for the shared frame, from stock steel instead of solid aluminium and solid steel. Same places, same outside size to 4 mm, same screw places at the ends.
-Every part is checked with the weight of the machines that really stand on it. Writes Frame/light.csv (one row per part) and Frame/light_cuts.csv (what to buy). The screws of these parts are in lightparts.py.
+Every part is checked with the weight of the machines that really stand on it. Writes Frame/light.csv (one row per part), Frame/light_cuts.csv (one row for each length and
+size to saw, with its parts) and Frame/light_stock.csv (what to buy). The screws of these parts are in lightparts.py. --check: do the saved pieces give every part? --test: does that look notice planted mistakes?
 
 Why: 108 shelf panels of 22 mm aluminium plate weighed 2.1 t to carry about 20 kg each. The study chose the plate, not a load.
 """
@@ -13,6 +14,7 @@ import numpy as np
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8')))
 base = lambda n: re.sub(r'[-\d. ]+$', '', n)
+num = lambda s: re.findall(r'\d+(?:\.\d+)?', s)
 E = 210e3
 FY = dict(flat=250.0, sheet=250.0, tube=350.0)
 G = 9.81
@@ -32,8 +34,104 @@ STOCK = {
     'plate 8': (62.8, 0, 188.4, 0, 0, 0),
     'angle 50x50x5': (3.77, 6.0, 9.8, 480, 1.1e5, 14.0),  # price assumed: 2.60 AUD per kg like the tubes
 }
+# One grade for each kind of stock, in Australia or in Europe: the same words in the drawings, in the lists and in the order. FY above is what the calculation needs of it
+TUBE, BAR = 'AS/NZS 1163 C350 or EN 10219 S355J2H', 'AS/NZS 3679.1 grade 300 or EN 10025-2 S275JR'
+GRADE = {'SHS': TUBE, 'RHS': TUBE, 'flat': BAR, 'angle': BAR, 'sheet': 'AS/NZS 1594 HA250 or EN 10025-2 S275JR', 'plate': 'AS/NZS 3678 grade 250 or EN 10025-2 S275JR'}  # fmt: skip
+SAID = 'steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR'  # for a part that is welded from several
 SHEET_KG = 3.0  # AUD per kg: whole sheets at 2.55 to 2.70 in the same shops, and 15 % left over between the pieces
 SHEET = f'sheet, bought cut to size, {SHEET_KG * AUD:.2f} USD per kg'
+
+
+def whole_bars(lengths, bar):
+    """How many bars of this length give the pieces: longest first into the bar with the least room left, 3 mm for each saw cut."""
+    left = []
+    for L in sorted(lengths, reverse=True):
+        j = min((j for j, r in enumerate(left) if r >= L + 3), key=lambda j: left[j], default=None)
+        if j is None:
+            left.append(bar - L - 3)
+        else:
+            left[j] -= L + 3
+    return len(left)
+
+
+def pieces(cuts):
+    """Rows of light_cuts.csv. cuts: {stock: [(width or None, length, number of the part)]}."""
+    out = []
+    for s, v in cuts.items():
+        same = C.defaultdict(C.Counter)
+        for w, L, no in v:
+            same[w or 0, L][no] += 1
+        for (w, L), who in sorted(same.items(), key=lambda q: (-q[0][1], -q[0][0])):
+            k, bar, *_ = STOCK[s]
+            n, kind = sum(who.values()), s.split()[0]
+            one = k * L / 1000 if bar else k * w * L / 1e6
+            out.append(dict(no=f'FC{len(out) + 1:03d}', stock=s, grade=GRADE[kind], thickness_mm=num(s)[-1], width_mm=f'{w:g}' if w else '', length_mm=f'{L:g}', pieces=n, kg=round(one * n, 3), parts=' '.join(p if q == 1 else f'{p}*{q}' for p, q in sorted(who.items()))))  # fmt: skip
+    return out
+
+
+def tables():
+    return rd('Frame/light_cuts.csv'), rd('Frame/light.csv'), rd('Frame/light_stock.csv'), rd('Frame/light_holes.csv')
+
+
+def look(cuts, light, stock, holes):
+    """Does the list of the pieces give every light part, with its weight, one grade for each stock and enough to buy?"""
+    bad, kg, n, grade, whole = [], C.Counter(), C.Counter(), {}, C.Counter()
+    for r in cuts:
+        many = [(w.partition('*')[0], int(w.partition('*')[2] or 1)) for w in r['parts'].split()]
+        if sum(q for _, q in many) != int(r['pieces']):
+            bad.append(f"{r['no']}: {r['pieces']} pieces, and its parts need {sum(q for _, q in many)}")
+        if grade.setdefault(r['stock'].split()[0], r['grade']) != r['grade'] or not r['grade']:
+            bad.append(f"{r['no']}: {r['stock']} has two grades")
+        k, bar, *_ = STOCK[r['stock']]
+        size = float(r['length_mm']) / 1000 * (1 if bar else float(r['width_mm'] or 0) / 1000)
+        whole[r['stock']] += size * int(r['pieces'])
+        for no, q in many:
+            kg[no] += k * size * q
+            n[no] += q
+    for r in light:
+        if abs(kg[r['no']] - float(r['kg'])) > 0.6 + 0.02 * float(
+            r['kg']
+        ):  # light.csv rounds the end plates and rivet nuts
+            bad.append(f"{r['no']} {r['name']}: its pieces weigh {kg[r['no']]:.1f} kg and the part {r['kg']}")
+    bad += [f'{no} is no light part' for no in kg if no not in {r['no'] for r in light}]
+    for r in stock:
+        if whole[r['stock']] > float(r['buy']) + 0.006:
+            bad.append(f"{r['stock']}: {whole[r['stock']]:.2f} {r['unit']} are sawn and {r['buy']} bought")
+    foot = {w for r in cuts if r['stock'] == 'plate 8' and r['length_mm'] == '120' for w in r['parts'].split()}
+    name = {r['no']: r['name'] for r in light}
+    floor = {
+        h['no'] for h in holes if h['how'].startswith('anchor') and name.get(h['no'], '').startswith('Edge standard')
+    }
+    return bad + [f'{no}: its foot plate and its anchor holes do not agree' for no in sorted(foot ^ floor)]
+
+
+def test():
+    """Does the look notice planted mistakes?"""
+    import copy
+
+    T = tables()
+    blind = [f'the lists themselves: {b}' for b in look(*T)]
+
+    def put(k, i, **new):
+        Y = copy.deepcopy(T)
+        Y[k][i].update(new)
+        return Y
+
+    at = lambda s: next(i for i, r in enumerate(T[0]) if r['stock'] == s)
+    F = (
+        ('a sill too short', put(0, at('RHS 75x50x3'), length_mm='100')),
+        ('a rib too few', put(0, at('flat 20x5'), pieces='3')),
+        ('two grades for one stock', put(0, at('sheet 2'), grade='EN 10025-2 S235JR')),
+        ('a bar too few', put(2, next(i for i, r in enumerate(T[2]) if r['unit'] == 'm'), buy='8')),
+        ('a part without its sheet', ([r for r in T[0] if r['stock'] != 'sheet 5'], *T[1:])),
+        (
+            'a foot plate is forgotten',
+            ([r for r in T[0] if (r['stock'], r['length_mm']) != ('plate 8', '120')], *T[1:]),
+        ),
+    )
+    blind += [what for what, Y in F if not look(*Y)]
+    print(f'{len(F)} planted mistakes, not noticed: {len(blind)}', *blind[:20], sep='\n   ')
+    return bool(blind)
 
 
 def ribbed(b, L, n, t=2.0, h=20.0, w=5.0):
@@ -138,11 +236,14 @@ def main():
                 note=note,
             )
         )
-        [cuts[k].append(v) for k, v in cut]
+        [cuts[k].append((*v, r['no']) if isinstance(v, tuple) else (None, v, r['no'])) for k, v in cut]
         if sf < 1.5 or sag > sag_lim:
             weak.append((r['name'], what, round(load), round(sag, 2), round(sig)))
 
     level = C.Counter()
+    feet = {
+        q[1] for q in fr.values() if base(q[0]) == 'Deck foot'
+    }  # every other edge standard is anchored to the floor itself, lightparts.py bolts it
     for i, q in fr.items():
         if i not in parts:
             continue
@@ -160,7 +261,7 @@ def main():
                 i,
                 f'2 mm sheet {a:g}x{b:g} on {m} ribs 20x5 and two end bars 40x20, welded',
                 a * b * 15.7e-6 + kg('flat 20x5', m * (b - 80)) + kg('flat 40x20', 2 * a),
-                [('sheet 2', a * b / 1e6), *[('flat 20x5', b - 80)] * m, *[('flat 40x20', a)] * 2],
+                [('sheet 2', (a, b)), *[('flat 20x5', b - 80)] * m, *[('flat 40x20', a)] * 2],
                 F,
                 sag,
                 sig,
@@ -176,7 +277,7 @@ def main():
                 i,
                 f'5 mm sheet {a:g}x{b:g}',
                 a * b * 39.25e-6,
-                [('sheet 5', a * b / 1e6)],
+                [('sheet 5', (a, b))],
                 F,
                 F * 375**3 / 48 / E / I,
                 F * 375 / 4 / I * 2.5,
@@ -216,7 +317,7 @@ def main():
                 i,
                 f'SHS 100x100x9, {b:g} long, caps on both ends',
                 kg('SHS 100x100x9', b) + 1.0,
-                [('SHS 100x100x9', b), *[('plate 6', 0.01)] * 2],
+                [('SHS 100x100x9', b), *[('plate 6', (100, 100))] * 2],
                 2 * Q + mid,
                 Q * aa * (3 * L * L - 4 * aa * aa) / 24 / E / I + mid * L**3 / 48 / E / I,
                 (Q * aa + mid * L / 4) / I * 50,
@@ -232,7 +333,7 @@ def main():
                 i,
                 f'RHS 100x50x6, {c - 16:g} long, 8 mm plates on both ends',
                 kg('RHS 100x50x6', c - 16) + 0.8,
-                [('RHS 100x50x6', c - 16), ('plate 8', 0.0048), ('plate 8', 0.009)],
+                [('RHS 100x50x6', c - 16), ('plate 8', (50, 96)), ('plate 8', (50, 180))],
                 F,
                 0,
                 F / 1530,
@@ -263,13 +364,13 @@ def main():
                 i,
                 f'SHS 30x30x3, {c:g} long',
                 kg('SHS 30x30x3', c),
-                [('SHS 30x30x3', c), ('plate 8', 0.0009)],
+                [('SHS 30x30x3', c), ('plate 8', (30, 30)), *[('plate 8', (30, 120))] * (x not in feet)],
                 F,
                 0,
                 F / 301,
                 min(350, math.pi**2 * E / lam**2),
                 9.0,
-                'held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8',
+                'held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8',
             )
         elif n == 'Roof tie':
             F = 500.0
@@ -294,45 +395,31 @@ def main():
             w.writerows(R)
 
     save('light.csv', out)
+    save('light_cuts.csv', pieces(cuts))
     buy = []
     for s, v in cuts.items():
         k, bar, price, *_ = STOCK[s]
-        if not bar:
-            buy.append(
-                dict(
-                    stock=s,
-                    pieces=len(v),
-                    needed=round(sum(v), 2),
-                    unit='m2',
-                    buy=round(sum(v), 2),
-                    kg=round(sum(v) * k),
-                    each_USD=round(k * SHEET_KG * AUD, 2),
-                    total_USD=round(sum(v) * k * SHEET_KG * AUD),
-                    basis=SHEET,
-                )
-            )
-            continue
-        left = []  # longest first into the bar with the least room left, 3 mm for each saw cut
-        for L in sorted(v, reverse=True):
-            j = min((j for j, r in enumerate(left) if r >= L + 3), key=lambda j: left[j], default=None)
-            if j is None:
-                left.append(bar * 1000 - L - 3)
-            else:
-                left[j] -= L + 3
+        if bar:
+            n = whole_bars([L for _, L, _ in v], bar * 1000)
+            need, amount, unit, each, basis = sum(L for _, L, _ in v) / 1000, n * bar, 'm', price * AUD, f'{n} bars of {bar:g} m'  # fmt: skip
+        else:
+            need = amount = sum(w * L for w, L, _ in v) / 1e6
+            unit, each, basis = 'm2', k * SHEET_KG * AUD, SHEET
         buy.append(
             dict(
                 stock=s,
                 pieces=len(v),
-                needed=round(sum(v) / 1000, 1),
-                unit='m',
-                buy=round(len(left) * bar, 1),
-                kg=round(len(left) * bar * k),
-                each_USD=round(price * AUD, 2),
-                total_USD=round(len(left) * bar * price * AUD),
-                basis=f'{len(left)} bars of {bar:g} m',
+                needed=round(need, 1 if bar else 2),
+                unit=unit,
+                buy=round(amount, 1 if bar else 2),
+                kg=round(amount * k),
+                each_USD=round(each, 2),
+                total_USD=round(amount * each),
+                basis=basis,
             )
         )
-    save('light_cuts.csv', buy)
+    save('light_stock.csv', buy)
+    [weak.append(('light_cuts.csv', w)) for w in look(*tables())]
     was, now = sum(float(r['was_kg']) for r in out), sum(r['kg'] for r in out)
     print(
         f"light frame: {len(out)} parts | {was:.0f} kg before, {now:.0f} kg now | buy {sum(r['total_USD'] for r in buy)} USD | heaviest shelf panel load {max(W.values()):.0f} kg | all machines on shelves {sum(W.values()):.0f} kg | largest sag of a panel {max(r['sag_mm'] for r in out if r['name'].startswith('Shelf'))} mm | lowest safety {min(r['safety'] for r in out)} | too weak {len(weak)} | machines not on a shelf {lost}"
@@ -343,4 +430,8 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    if '--check' in sys.argv:
+        faults = look(*tables())
+        print(f'pieces of the light frame: {len(faults)} faults', *faults[:20], sep='\n   ')
+        sys.exit(bool(faults))
+    sys.exit(test() if '--test' in sys.argv else main())

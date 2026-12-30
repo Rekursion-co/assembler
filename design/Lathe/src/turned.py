@@ -121,7 +121,7 @@ def fits(q, m, inner):
 
 def look(p):
     """Everything that rules a part out before anybody plans it."""
-    if p['form'] == 'plate':
+    if p['form'] in ('plate', 'sheet'):
         raise No('flat part, the laser of the mill cell or a shop cuts it')
     if p['d'] > P['slug_mm']:
         raise No(f"thicker than {P['slug_mm']:g} mm")

@@ -15,6 +15,7 @@ import re
 import buying
 import first_own
 import first_wire
+import lightframe
 import slidein
 import supply
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
@@ -26,6 +27,7 @@ BOUGHT = ('Bought parts of the machines', 'Motors, control and wiring')
 PARTS = BOUGHT + ('Material and fasteners', 'Contract-made parts')
 EARLY = 'Early delivery'
 TRIAL = 'trials'  # group of the pieces that only a trial needs
+BENCH = 'Stations/Bench/parts.csv'  # the few grams of the solder bench are on its own list
 OUTSIDE = {'fill': 'first fill of materials, not in the price plan', 'workshop-buy': 'workshop, not in the price plan'}
 MODULE = {
     'DIO8': '26244',
@@ -1127,9 +1129,28 @@ def rows(B):
             group='workshop-buy', item=t['item'], what=t['what'], quantity=n, unit=t['unit'], how='by need', maker=t['maker'], part_number=t['part_number'], specification=t['specification'],
             source=t['source'], seen=t['seen'], note=t['note'], price_is=t['price_is'], each_USD=f(t['each_USD']), line_USD=round(n * f(t['each_USD']), 2), in_the_plan=OUTSIDE['workshop-buy']))  # fmt: skip
     for r in out:
+        if r['file'] == 'Parts/cut_list.csv':  # that is the list of the whole line
+            r['file'] = BENCH if re.fullmatch(r'solder bench( [\d.]+)?', r['who']) else './Making/cut_list.csv'
         if answers().get(r['source']) in buying.DEAD:
             r['open'] = '; '.join(x for x in (r['open'], 'this page did not open: look for the part again') if x)
     return out
+
+
+def frame_steel(R, bars):
+    """The price plan counts the steel of the light frame for the whole line. The order names the pieces that the first line needs. bars: rows of first_make.frame_cuts."""
+    need = C.defaultdict(list)
+    for r in bars:
+        need[r['stock']] += [r] * int(r['pieces'])
+    for r in R:
+        L = need.get(r['item'].removeprefix('frame: ')) if r['group'] == 'material' and r['item'].startswith('frame: ') else None  # fmt: skip
+        if L:
+            n = f"{len(L)} piece{'s' * (len(L) > 1)}"
+            if m := re.search(r'bars of ([\d.]+) m', r['what']):
+                k = lightframe.whole_bars([f(q['length_mm']) for q in L], f(m[1]) * 1000)
+                r['what'] = f"{n}, {k} bar{'s' * (k > 1)} of {m[1]} m"
+            else:
+                r['what'] = re.sub(r'^\d+ pieces', n, r['what'])
+            r.update(file='./Making/frame_cuts.csv', part_number=L[0]['grade'])
 
 
 def cabinet_terminals(T):

@@ -130,10 +130,12 @@ def of_machines():
         where = {m: {q['id']: q for q in v['parts']} for m, v in json.load(f).items()}
     H = {}
     for r in rows('Parts/cut_list.csv'):
-        names = [n for n in r['for'].split('; ') if n not in done]
+        names = [
+            n for n in r['for'].split('; ') if n not in done and ' ' in n
+        ]  # a roller of a feed without steps at the lathe is no part of a machine list
         if 'round' not in r['form'] and 'tube' not in r['form'] or not names:
             continue
-        n = int(r['pieces']) - sum(1 for w in r['for'].split('; ') if w in done)
+        n = int(r['pieces']) - sum(1 for w in r['for'].split('; ') if w not in names)
         share = Counter()
         for i in range(n):
             share[names[i % len(names)]] += 1

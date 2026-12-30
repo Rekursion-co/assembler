@@ -1,0 +1,27 @@
+part,piece,thickness_mm,width_mm,length_mm,work,size,why
+feeds_N17_X1_cover,,1.5,149,836,"cut out the corners, fold 6 times",757x70x41,"two flanges 9, two walls 41, top 52, both ends 41"
+feeds_N17_outer_guide_0_channel,,1.5,45,370,fold twice,30x9x370,30 + 9 + 9
+feeds_N17_outer_guide_1_channel,,1.5,45,370,fold twice,30x9x370,30 + 9 + 9
+feeds_N17_inner_guide_0_channel,,1.5,45,370,fold twice,30x9x370,30 + 9 + 9
+feeds_N17_inner_guide_1_channel,,1.5,45,370,fold twice,30x9x370,30 + 9 + 9
+feeds_N17_leaf_leaf,,1,74.6,221.6,fold twice,5.6x221.6x70,70 + 3.3 + 3.3
+feeds_N09_F4_coil_frame,,1,129.8,132,fold twice,132x83x24.4,83 + 24.4 + 24.4
+feeds_N08_F6_motor_bracket,,3,54,102,fold twice,36x54x52,20 + 36 + 52
+feeds_H-Polymer_F7_bracket,,4,50,121,fold once,50x50x75,75 + 50
+feeds_H-Datum-fixture_strap_strap,,2,14,258.8,fold 4 times,14x80x77.4,18 + 65.4 + 64 + 77.4 + 42
+feeds_C-Receiver_matrix_angle_1,,2,14,30,fold once,16x16x14,16 + 16
+feeds_C-Receiver_matrix_angle_2,,2,14,30,fold once,16x16x14,16 + 16
+units_N08_R5_bracket,,1.8,21,122,"fold 4 times, weld the joint",21x24x40.5,twice 22.2 and twice 38.7 in the middle of the sheet
+feeds_N16_print_bar_blade,,0.2,28,172,"cut to length, it bends in its clamp",172x14.4x24.5,the strip of its drawing. Its solid is drawn 0.3 mm thick
+own_N07_Y3_link,1,3,24.5,119,"cut to size, weld the lug on",119x24.5x11.6,the plate
+own_N07_Y3_link,2,8,8.7,15.5,"lug, weld it on",119x24.5x11.6,11.6 high less the plate of 2.9
+own_N16_R7_strap_1,1,2,22,31,cut to size,31x22x4.2,the strap
+own_N16_R7_strap_1,2,2.5,8,22,"packer, ground down to 2.2",31x22x4.2,the packer
+own_N16_R7_strap_2,1,2,22,31,cut to size,31x22x4.2,the strap
+own_N16_R7_strap_2,2,2.5,8,22,"packer, ground down to 2.2",31x22x4.2,the packer
+units_N11_R4_angle,1,8,42,50.4,"weld, then mill and bore",60.7x50.4x33.5,plate under the gearhead
+units_N11_R4_angle,2,8,25.5,33.8,"weld on, mill to 6.95",60.7x50.4x33.5,foot on the slide
+units_A-Service-holder_R7_jaw-1_hanger,1,6,91,98.5,"weld, then mill and bore",91x98.5x41,plate of the two motors
+units_A-Service-holder_R7_jaw-1_hanger,2,4,35,84,weld under the plate,91x98.5x41,wall
+units_A-Service-holder_R7_jaw-1_hanger,3,4,8.5,27,weld on the wall,91x98.5x41,left foot
+units_A-Service-holder_R7_jaw-1_hanger,4,4,8.5,27,weld on the wall,91x98.5x41,right foot
