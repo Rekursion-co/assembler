@@ -4731,7 +4731,7 @@ Gauge: Key arm,S6272241,1,1,cell Gauge,S275JR,92x5x148,,"boxes, rods and holes o
 Gauge: Key carrier,Sfc2b921,1,1,cell Gauge,EN AW-6082-T6,39x37.8x16.2,,"boxes, rods and holes of its cell"
 Gauge: Cable bar,S4f1ae2e,1,1,cell Gauge,EN AW-6082-T6,68x20x10,,"boxes, rods and holes of its cell"
 Gauge: Cable bar 2,S4f1ae2e,1,1,cell Gauge,EN AW-6082-T6,68x20x10,,"boxes, rods and holes of its cell"
-Gauge: Hose clip low,S007d598,1,1,cell Gauge,PETG,75.5x12x48,,"boxes, rods and holes of its cell"
+Gauge: Hose clip low,S6647885,1,1,cell Gauge,PETG,75x12x47.5,,"boxes, rods and holes of its cell"
 Gauge: Fan shroud,S2b38d1b,1,1,cell Gauge,PETG,120x24x116,,"boxes, rods and holes of its cell"
 Linear: Base,S4e6e97a,1,1,cell Linear,S275JR,370x60x8,,"boxes, rods and holes of its cell"
 Linear: Way left,See55539,1,1,cell Linear,S275JR,284x7.5x10,,"boxes, rods and holes of its cell"
