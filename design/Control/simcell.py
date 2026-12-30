@@ -335,6 +335,7 @@ class World:
         s.tool = None
         s.disc = None  # what the person has put into the disc of a mill. None: what the program believes
         s.fresh = []  # cutters that came new into their holders
+        s.rack = dict(enumerate(jobs.longbed.racks(q), 1)) if name == 'LongMill' else {}  # angle heads in their forks
         s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
@@ -701,6 +702,7 @@ class World:
             elif free and s.tool is not None:
                 s.tool, s.filled[place] = None, True
         if s.name == 'LongMill':
+            s._rack(X, Z, free)
             return
         a, L = s.z('Mill/Arm'), abs(math.remainder(s.z('Mill/Lift'), 130))
         if a > 179:
@@ -733,22 +735,29 @@ class World:
             ),
             None,
         )
-        one = next((p for p in m.spec['par']['pallets'] if r and p['name'] == r['pallet']), None)
+        par = m.spec['par']
+        one = next((p for p in par.get('pallets') or [dict(par, name=par.get('load', m.spec['list']))] if r and p['name'] == r['pallet']), None)  # fmt: skip
         if one is None:
             return False
-        u, w, h = s.z(f'{s.name}/X') - v['corner_x'], v['corner_y'] - s.z(f'{s.name}/Y'), z - v['deck']
-        if id(one) not in s.table_:
-            s.table_ = {id(one): ([jobs.stands(s.q, one, i)[5] for i in range(len(one['programs']))], {(i, k): e for i, k, e in jobs.touching(s.q, one)})}  # fmt: skip
-        boxes, faces = s.table_[id(one)]
+        long = s.name == 'LongMill'  # there the blanks lie along the bed, and Y counts to the back
+        u, w, h = s.z(f'{s.name}/X') - v['corner_x'], v.get('y_way', -1) * (s.z(f'{s.name}/Y') - v['corner_y']), z - v['deck']  # fmt: skip
+        if (key := str(one)) not in s.table_:
+            stood, _, L = jobs.around(s.q, one, s.name)
+            s.table_ = {key: ([q[5] for q in stood], {(i, k): e for i, k, e in L})}
+        boxes, faces = s.table_[key]
         ball = v['probe']['ball']
         for i, (_, x0, y0, x1, y1, top) in enumerate(boxes):
             if (one['name'], i) in s.empty:
                 continue
             du, dw, dh, longer = s.beside.get((one['name'], i)) or aside(one['name'], i)
+            more = longer, 0.0
+            if long:  # it is laid in along Y, and lies as high as the strips below it
+                du, dw, more = dw, du, more[::-1]
+                dh += (s.raised or 0.0) - par.get('up', 0.0)
             at = lambda side, k, other: faces[i, side][1][k] if (i, side) in faces else other  # noqa: B023, E731
             # its faces may lie further in than its block
-            in_u = at('left', 0, x0 - ball) + du <= u <= at('right', 0, x1 + ball) + du + longer
-            in_w = at('front', 1, y0 - ball) + dw <= w <= at('behind', 1, y1 + ball) + dw
+            in_u = at('left', 0, x0 - ball) + du <= u <= at('right', 0, x1 + ball) + du + more[0]
+            in_w = at('front', 1, y0 - ball) + dw <= w <= at('behind', 1, y1 + ball) + dw + more[1]
             a = faces[i, 'top'][1]
             if math.dist((u, w), a[:2]) < 2:  # and its top may be a step
                 top = a[2]
@@ -759,8 +768,21 @@ class World:
             for _, x0, y0, x1, y1, top in one.get('bars', ())
         )
 
+    def _rack(s, X, Z, free):
+        """A fork gives its angle head to the spindle, and takes it back."""
+        for k, (take, _, _) in enumerate(jobs.longbed.racks(s.q).values(), 1):
+            at = {n[-1]: z for r in take if r[2] in ('over the head', 'down over the head') for n, z in r[3].items()}
+            if abs(X - at['X']) < 1 and abs(Z - at['Z']) < 1 and abs(s.z('LongMill/Y') - at['Y']) < 1:
+                if not free and s.tool is None and s.rack.get(k):
+                    s.tool, s.rack[k] = ('head', s.rack[k]), ''
+                elif free and isinstance(s.tool, tuple):
+                    s.harm = s.harm or ('two angle heads meet in one fork' if s.rack.get(k) else '')
+                    s.tool, s.rack[k] = None, s.tool[1]
+
     def stands(s):
         """The cutter that is really in the spindle."""
+        if isinstance(s.tool, tuple):
+            return s.tool[1]
         d = s.disc or s.m(f'{s.name}/Z').disc
         return d[s.tool] if d and s.tool is not None else ''
 
@@ -1142,6 +1164,10 @@ class Person:
 
     def reads(s, w, text):
         """Does in the cell what the sentence says."""
+        text, _, rack = text.partition('Then look at the rack')
+        for k, head in re.findall(r'place (\d+): (\w+(?:\.\d)?) in place of', rack):
+            if 'heads' not in w.gone:  # in a test somebody may forget it
+                w.rack[int(k)] = head
         L = re.findall(r'place (\d+): (\w+(?:\.\d)?)( new)?', text) if 'cutters in the disc' in text else []
         if L:
             w.disc = w.disc or [''] * 16
@@ -1154,9 +1180,9 @@ class Person:
             a, b = (int(k) - 1 for k, *_ in L[:2])
             w.disc[a], w.disc[b] = w.disc[b], w.disc[a]
         if m := re.search(r'screw the second strips of (\d+) mm', text):
-            w.raised = int(m[1])
+            w.raised = int(m[1]) if 'strips' not in w.gone else w.raised
         elif 'take every second strip off' in text:
-            w.raised = 0
+            w.raised = 0 if 'strips' not in w.gone else w.raised
         for i, metal in enumerate(('aluminium', 'steel'), 1):
             if f'the chip bin for {metal} in' in text:
                 w.trays = [t if f'tray {k}' in w.gone else i for k, t in enumerate(w.trays, 1)]
@@ -1169,7 +1195,7 @@ def by_hand(c):
 
 
 def aside(pallet, i):
-    """How a person has laid in this blank: mm to the right, away from its bar, too high as its plate is, too long as it was sawn."""
+    """How a person has laid in this blank: mm along (to the right, or to the back in the long mill), away from its bar or stop, too high as its plate is, too long as it was sawn."""
     c = zlib.crc32(f'{pallet} {i}'.encode())
     return c % 100 / 100 - 0.5, c // 100 % 100 / 400, c // 10000 % 100 / 250 - 0.2, c // 1000000 % 100 / 200
 

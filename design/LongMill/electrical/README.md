@@ -2,13 +2,13 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-82 devices, 364 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+83 devices, 368 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|
-| FB81 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | 1.16 | 0.72 | C10 | R8 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB81 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | 1.16 | 0.73 | C10 | R8 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB82 | NDR-120-24: brakes, valves and small motors, goes off in a stop | 0.58 | 0.1 | C10 | R8 | 1.5 mm², 0.8 m | K81 and K82 in series |
 | FB83 | UHP-500-48: step motors, goes off in a stop | 2.29 | 0.64 | C10 | R8 | 1.5 mm², 5.9 m | K81 and K82 in series |
 | FB84 | UHP-1500-48: Spindle motor, goes off in a stop | 6.86 | 6.37 | C16 | R8 | 2.5 mm², 5.9 m | K81 and K82 in series |
@@ -43,6 +43,7 @@ These signals are not part of the safety circuit. The program reads them before 
 | Suction switch | no cut | 1 while air flows through the filter, in |
 | Tool held | the spindle must not turn | 1 while the drawbar stands high and holds a tool, in |
 | Spindle water | the spindle stops | 1 while water flows, in |
+| Probe | the search for a blank ends 1.5 mm behind its place | 1 while the probe is touched, in |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
