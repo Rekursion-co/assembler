@@ -1,0 +1,198 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H176 of Beam -120,H176,1,Beam -120,,,,,,,,,,,,0.00,,Holders/shapes.json,H176,3.0,thread 1
+2,bench: sensors,sensor into its holder,holder H177 of Beam 106,H177,1,Beam 106,,,,,,,,,,,,0.00,,Holders/shapes.json,H177,3.0,thread 1
+3,bench: sensors,sensor into its holder,holder H178 of Inner leaf winch,H178,1,Inner leaf winch,,,,,,,,,,,,0.25,,Holders/holders.pdf,41,3.0,thread 6
+4,bench: sensors,sensor into its holder,holder H179 of Outer leaf winch,H179,1,Outer leaf winch,,,,,,,,,,,,0.25,,Holders/holders.pdf,42,3.0,thread 6
+5,bench: sensors,sensor into its holder,holder H180 of Seal reader,H180,1,Seal reader,,,,,,,,,,,,0.03,,Holders/shapes.json,H180,3.0,thread 2
+6,bench: drive Guided lift,lay down,whole actuator of Guided lift,Actuonix L12-30-210-12-I,2,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+7,bench: drive Guided lift,fit,own N17 Z4 spacer of Guided lift,own_N17_Z4_spacer,1,whole actuator of Guided lift,,,,,,,,,,,,0.11,,Slides/drawings.pdf,164,3.0,"Plain block in the place of the drawn lift. Carries the shoe, which now stands still and guides the ram from the side."
+8,bench: drive Guided lift,fit,own N17 Z4 hanger R of Guided lift,own_N17_Z4_hanger_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.03,,Slides/drawings.pdf,167,3.0,Carries the moving roller. M4 thread for its axle.
+9,bench: drive Guided lift,fit,own N17 Z4 hanger L of Guided lift,own_N17_Z4_hanger_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.03,,Slides/drawings.pdf,173,3.0,Carries the moving roller. M4 thread for its axle.
+10,bench: drive Guided lift,fit,own N17 Z4 belt end R of Guided lift,own_N17_Z4_belt_end_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.02,,Slides/drawings.pdf,166,3.0,Screwed on the M4 rod end with a lock nut. The belt goes round the 3 mm pin and back into its own teeth.
+11,bench: drive Guided lift,fit,own N17 Z4 pin R of Guided lift,own_N17_Z4_pin_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.02,,Slides/drawings.pdf,169,3.0,"Guide pin 8h6x44 with M4 thread in its lower end, screwed on from below."
+12,bench: drive Guided lift,fit,own N17 Z4 belt end L of Guided lift,own_N17_Z4_belt_end_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.02,,Slides/drawings.pdf,172,3.0,Screwed on the M4 rod end with a lock nut. The belt goes round the 3 mm pin and back into its own teeth.
+13,bench: drive Guided lift,fit,own N17 Z4 pin L of Guided lift,own_N17_Z4_pin_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.02,,Slides/drawings.pdf,175,3.0,"Guide pin 8h6x44 with M4 thread in its lower end, screwed on from below."
+14,bench: drive Guided lift,fit,own N17 Z4 bush R of Guided lift,own_N17_Z4_bush_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,170,3.0,Pressed or glued into the flank of the boom.
+15,bench: drive Guided lift,fit,own N17 Z4 bush L of Guided lift,own_N17_Z4_bush_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,176,3.0,Pressed or glued into the flank of the boom.
+16,bench: drive Guided lift,fit,own N17 Z4 anchor R of Guided lift,own_N17_Z4_anchor_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,168,3.0,"Holds the fixed end of the belt, round a 3 mm pin and back into its own teeth."
+17,bench: drive Guided lift,fit,own N17 Z4 anchor L of Guided lift,own_N17_Z4_anchor_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,174,3.0,"Holds the fixed end of the belt, round a 3 mm pin and back into its own teeth."
+18,bench: drive Guided lift,fit,own N17 Z4 saddle R of Guided lift,own_N17_Z4_saddle_R,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,165,3.0,"Carries the actuator, sits on the flank of the boom. Clamp the actuator with one M3 grub screw and a rubber pad."
+19,bench: drive Guided lift,fit,own N17 Z4 saddle L of Guided lift,own_N17_Z4_saddle_L,1,whole actuator of Guided lift,,,,,,,,,,,,0.01,,Slides/drawings.pdf,171,3.0,"Carries the actuator, sits on the flank of the boom. Clamp the actuator with one M3 grub screw and a rubber pad."
+20,bench: drive Guided lift,drive complete,drive Guided lift,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+21,bench: drive Inner leaf winch,lay down,whole drive of Inner leaf winch,24 V worm gearmotor,1,,,,,,,,,,,,,,,,,2.0,"part of the bought unit, see purchased.csv"
+22,bench: drive Inner leaf winch,drive complete,drive Inner leaf winch,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+23,bench: drive Outer leaf winch,lay down,whole drive of Outer leaf winch,24 V worm gearmotor,1,,,,,,,,,,,,,,,,,2.0,"part of the bought unit, see purchased.csv"
+24,bench: drive Outer leaf winch,drive complete,drive Outer leaf winch,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+25,bench: drive Roof servo guide,lay down,rail of Roof servo guide,MGN15 rail 765 mm,1,,,,,,,,,,,,,,,,,2.0,"stage 1: 765 mm, on 19 mm bars under the roof, carriages at the inner end of the middle slide"
+26,bench: drive Roof servo guide,fit,rail of Roof servo guide,MGN15 rail 755 mm,1,rail of Roof servo guide,,,,,,,,,,,,,,,,2.0,"stage 2: 755 mm, under both flanges of the middle slide, carriages at the inner end of the boom"
+27,bench: drive Roof servo guide,fit,carriage of Roof servo guide,MGN15H carriage,1,rail of Roof servo guide,,,,,,,,,,,,,,,,2.0,stage 1: two on each rail
+28,bench: drive Roof servo guide,fit,carriage of Roof servo guide,MGN15H carriage,1,rail of Roof servo guide,,,,,,,,,,,,,,,,2.0,stage 2: two on each rail
+29,bench: drive Roof servo guide,fit,gearbox of Roof servo guide,EG17-G5,1,rail of Roof servo guide,,,,,,,,,,,,,,,,2.0,5:1
+30,bench: drive Roof servo guide,fit,motor of Roof servo guide,CS-42 (42CME08-BZ),1,rail of Roof servo guide,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+31,bench: drive Roof servo guide,fit,idler pulley of Roof servo guide,CBTH-AH1-S3M100-20-d8 + 2x MR85ZZ,1,rail of Roof servo guide,,,,,,,,,,,,,,,,2.0,"stage 2: 20 teeth, on 5 mm pins in the brackets at both ends of the middle slide"
+32,bench: drive Roof servo guide,put the belt on,belt of Roof servo guide,CDTD-P2-B-S3M-100,1,rail of Roof servo guide,,,,,,,,,,,50 N in each run,,,,,2.0,"stage 2: loop round the middle slide, clamped to the roof on one run and to the boom on the other"
+33,bench: drive Roof servo guide,drive complete,drive Roof servo guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+34,bench: small parts of the actuators,lay down,bearing 4x10x4 (MR104),bearing 4x10x4 (MR104),8,,,,,,,,,,,,,,,,,2.0,
+35,bench: small parts of the actuators,put the belt on,"belt GT2 6 mm, 0.2 m","belt GT2 6 mm, 0.2 m",2,bearing 4x10x4 (MR104),,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+36,bench: small parts of the actuators,fit,dowel pin 3x12,dowel pin 3x12,4,bearing 4x10x4 (MR104),,,,,,,,,,,,,,,,2.0,
+37,bench: small parts of the actuators,fit,"shoulder screw 4x10 M3, or M4 stud with nut","shoulder screw 4x10 M3, or M4 stud with nut",4,bearing 4x10x4 (MR104),,,,,,,,,,,,,,,,2.0,
+38,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+39,bench: small parts of the actuators,screw together,M4x10,M4x10,6,bench: small parts of the actuators,,,6 x M4x10,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,2.1,
+40,bench: small parts of the actuators,screw together,M4x25,M4x25,4,bench: small parts of the actuators,,,4 x M4x25,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+41,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,4,bench: small parts of the actuators,,,4 x grub screw M3x4,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,1.4,
+42,bench: unit N17_F5_a,lay down,motor of Powered belt -86,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+43,bench: unit N17_F5_a,fit,bed,feeds_N17_F5_a_bed,1,motor of Powered belt -86,,,,,,,,,,,,0.31,,Units/feeds.pdf,88,3.0,
+44,bench: unit N17_F5_a,fit,side free,feeds_N17_F5_a_side_free,1,motor of Powered belt -86,,,,,,,,,,,,0.29,,Units/feeds.pdf,90,3.0,
+45,bench: unit N17_F5_a,fit,side motor,feeds_N17_F5_a_side_motor,1,motor of Powered belt -86,,,,,,,,,,,,0.29,,Units/feeds.pdf,89,3.0,
+46,bench: unit N17_F5_a,fit,foot 1,feeds_N17_F5_a_foot_1,1,motor of Powered belt -86,,,,,,,,,,,,0.03,,Units/feeds.pdf,91,3.0,
+47,bench: unit N17_F5_a,fit,foot 2,feeds_N17_F5_a_foot_2,1,motor of Powered belt -86,,,,,,,,,,,,0.02,,Units/feeds.pdf,92,3.0,
+48,bench: unit N17_F5_a,fit,foot 3,feeds_N17_F5_a_foot_3,1,motor of Powered belt -86,,,,,,,,,,,,0.02,,Units/feeds.pdf,93,3.0,
+49,bench: unit N17_F5_a,fit,tail axle,feeds_N17_F5_a_tail_axle,1,motor of Powered belt -86,,,,,,,,,,,,0.00,,Units/feeds.pdf,95,3.0,
+50,bench: unit N17_F5_a,fit,tail roller,feeds_N17_F5_a_tail_roller,1,motor of Powered belt -86,,,,,,,,,,,,0.00,,Units/feeds.pdf,94,3.0,
+51,bench: unit N17_F5_a,fit,bearing 686,bearing 686,2,motor of Powered belt -86,,,,,,,,,,,,,,,,2.0,
+52,bench: unit N17_F5_a,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of Powered belt -86,,,,,,,,,,,,,,,,2.0,
+53,bench: unit N17_F5_a,fit,dowel pin 5x20,dowel pin 5x20,1,motor of Powered belt -86,,,,,,,,,,,,,,,,2.0,
+54,bench: unit N17_F5_a,fit,"pulley T5 12T, belt 25 mm, bore 5","pulley T5 12T, belt 25 mm, bore 5",1,motor of Powered belt -86,,,,,,,,,,,,,,,,2.0,
+55,bench: unit N17_F5_a,fit,bearing 625,bearing 625,1,motor of Powered belt -86,,,,,,,,,,,,,,,,2.0,
+56,bench: unit N17_F5_a,put the belt on,"belt T5 endless, 25 mm wide, about 1040 mm","belt T5 endless, 25 mm wide, about 1040 mm",1,motor of Powered belt -86,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+57,bench: unit N17_F5_a,screw together,M4x10,M4x10,15,bench: unit N17_F5_a,,,15 x M4x10,15,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,5.2,
+58,bench: unit N17_F5_a,screw together,M3x10,M3x10,4,bench: unit N17_F5_a,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+59,bench: unit N17_F5_a,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N17_F5_a,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
+60,bench: unit N17_F5_a,unit complete,unit N17_F5_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+61,bench: unit N17_F5_b,lay down,motor of Powered belt 30,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+62,bench: unit N17_F5_b,fit,bed,feeds_N17_F5_b_bed,1,motor of Powered belt 30,,,,,,,,,,,,0.31,,Units/feeds.pdf,96,3.0,
+63,bench: unit N17_F5_b,fit,side free,feeds_N17_F5_b_side_free,1,motor of Powered belt 30,,,,,,,,,,,,0.29,,Units/feeds.pdf,97,3.0,
+64,bench: unit N17_F5_b,fit,side motor,feeds_N17_F5_b_side_motor,1,motor of Powered belt 30,,,,,,,,,,,,0.29,,Units/feeds.pdf,98,3.0,
+65,bench: unit N17_F5_b,fit,foot 3,feeds_N17_F5_b_foot_3,1,motor of Powered belt 30,,,,,,,,,,,,0.03,,Units/feeds.pdf,101,3.0,
+66,bench: unit N17_F5_b,fit,foot 2,feeds_N17_F5_b_foot_2,1,motor of Powered belt 30,,,,,,,,,,,,0.02,,Units/feeds.pdf,100,3.0,
+67,bench: unit N17_F5_b,fit,foot 1,feeds_N17_F5_b_foot_1,1,motor of Powered belt 30,,,,,,,,,,,,0.02,,Units/feeds.pdf,99,3.0,
+68,bench: unit N17_F5_b,fit,tail axle,feeds_N17_F5_b_tail_axle,1,motor of Powered belt 30,,,,,,,,,,,,0.00,,Units/feeds.pdf,103,3.0,
+69,bench: unit N17_F5_b,fit,tail roller,feeds_N17_F5_b_tail_roller,1,motor of Powered belt 30,,,,,,,,,,,,0.00,,Units/feeds.pdf,102,3.0,
+70,bench: unit N17_F5_b,fit,bearing 686,bearing 686,2,motor of Powered belt 30,,,,,,,,,,,,,,,,2.0,
+71,bench: unit N17_F5_b,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of Powered belt 30,,,,,,,,,,,,,,,,2.0,
+72,bench: unit N17_F5_b,fit,dowel pin 5x20,dowel pin 5x20,1,motor of Powered belt 30,,,,,,,,,,,,,,,,2.0,
+73,bench: unit N17_F5_b,fit,"pulley T5 12T, belt 25 mm, bore 5","pulley T5 12T, belt 25 mm, bore 5",1,motor of Powered belt 30,,,,,,,,,,,,,,,,2.0,
+74,bench: unit N17_F5_b,fit,bearing 625,bearing 625,1,motor of Powered belt 30,,,,,,,,,,,,,,,,2.0,
+75,bench: unit N17_F5_b,put the belt on,"belt T5 endless, 25 mm wide, about 1040 mm","belt T5 endless, 25 mm wide, about 1040 mm",1,motor of Powered belt 30,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+76,bench: unit N17_F5_b,screw together,M4x10,M4x10,15,bench: unit N17_F5_b,,,15 x M4x10,15,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,5.2,
+77,bench: unit N17_F5_b,screw together,M3x10,M3x10,4,bench: unit N17_F5_b,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+78,bench: unit N17_F5_b,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N17_F5_b,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
+79,bench: unit N17_F5_b,unit complete,unit N17_F5_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+80,bench: unit N17_X1,lay down,slide,feeds_N17_X1_slide,1,,,,,,,,,,,,,4.04,,Units/feeds.pdf,26,3.0,
+81,bench: unit N17_X1,fit,bar front,feeds_N17_X1_bar_front,1,slide,,,,,,,,,,,,0.98,,Units/feeds.pdf,19,3.0,
+82,bench: unit N17_X1,fit,bar rear,feeds_N17_X1_bar_rear,1,slide,,,,,,,,,,,,0.98,,Units/feeds.pdf,20,3.0,
+83,bench: unit N17_X1,fit,cross beam,feeds_N17_X1_cross_beam,1,slide,,,,,,,,,,,,0.94,,Units/feeds.pdf,25,3.0,
+84,bench: unit N17_X1,fit,post front 1,feeds_N17_X1_post_front_1,1,slide,,,,,,,,,,,,0.86,,Units/feeds.pdf,21,3.0,
+85,bench: unit N17_X1,fit,post rear 1,feeds_N17_X1_post_rear_1,1,slide,,,,,,,,,,,,0.86,,Units/feeds.pdf,22,3.0,
+86,bench: unit N17_X1,fit,post front 2,feeds_N17_X1_post_front_2,1,slide,,,,,,,,,,,,0.86,,Units/feeds.pdf,23,3.0,
+87,bench: unit N17_X1,fit,post rear 2,feeds_N17_X1_post_rear_2,1,slide,,,,,,,,,,,,0.86,,Units/feeds.pdf,24,3.0,
+88,bench: unit N17_X1,fit,cover,feeds_N17_X1_cover,1,slide,,,,,,,,,,,,0.45,,Units/feeds.pdf,47,3.0,
+89,bench: unit N17_X1,fit,roof arm,feeds_N17_X1_roof_arm,1,slide,,,,,,,,,,,,0.13,,Units/feeds.pdf,36,3.0,
+90,bench: unit N17_X1,fit,motor bracket,feeds_N17_X1_motor_bracket,1,slide,,,,,,,,,,,,0.07,,Units/feeds.pdf,41,3.0,
+91,bench: unit N17_X1,fit,idler bracket,feeds_N17_X1_idler_bracket,1,slide,,,,,,,,,,,,0.05,,Units/feeds.pdf,40,3.0,
+92,bench: unit N17_X1,fit,arm,feeds_N17_X1_arm,1,slide,,,,,,,,,,,,0.05,,Units/feeds.pdf,44,3.0,
+93,bench: unit N17_X1,fit,lug,feeds_N17_X1_lug,1,slide,,,,,,,,,,,,0.02,,Units/feeds.pdf,38,3.0,
+94,bench: unit N17_X1,fit,lug clamp,feeds_N17_X1_lug_clamp,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,39,3.0,
+95,bench: unit N17_X1,fit,head,feeds_N17_X1_head,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,45,3.0,
+96,bench: unit N17_X1,fit,roof clamp,feeds_N17_X1_roof_clamp,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,37,3.0,
+97,bench: unit N17_X1,fit,belt clamp,feeds_N17_X1_belt_clamp,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,46,3.0,
+98,bench: unit N17_X1,fit,roller 1 pin,feeds_N17_X1_roller_1_pin,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,31,3.0,
+99,bench: unit N17_X1,fit,roller 2 pin,feeds_N17_X1_roller_2_pin,1,slide,,,,,,,,,,,,0.01,,Units/feeds.pdf,35,3.0,
+100,bench: unit N17_X1,fit,roller 1,feeds_N17_X1_roller_1,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,28,3.0,
+101,bench: unit N17_X1,fit,roller 2,feeds_N17_X1_roller_2,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,32,3.0,
+102,bench: unit N17_X1,fit,idler,feeds_N17_X1_idler,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,42,3.0,
+103,bench: unit N17_X1,fit,roller 1 spacer 1,feeds_N17_X1_roller_1_spacer_1,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,29,3.0,
+104,bench: unit N17_X1,fit,roller 1 spacer 2,feeds_N17_X1_roller_1_spacer_2,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,30,3.0,
+105,bench: unit N17_X1,fit,roller 2 spacer 1,feeds_N17_X1_roller_2_spacer_1,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,33,3.0,
+106,bench: unit N17_X1,fit,roller 2 spacer 2,feeds_N17_X1_roller_2_spacer_2,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,34,3.0,
+107,bench: unit N17_X1,fit,idler spacer,feeds_N17_X1_idler_spacer,1,slide,,,,,,,,,,,,0.00,,Units/feeds.pdf,43,3.0,
+108,bench: unit N17_X1,fit,"rail MGN15, 765 mm","rail MGN15, 765 mm",2,slide,,,,,,,,,,,,,,,,2.0,
+109,bench: unit N17_X1,fit,"rail MGN15, 755 mm","rail MGN15, 755 mm",2,slide,,,,,,,,,,,,,,,,2.0,
+110,bench: unit N17_X1,fit,carriage MGN15H,carriage MGN15H,8,slide,,,,,,,,,,,,,,,,2.0,
+111,bench: unit N17_X1,fit,washer M4,washer M4,18,slide,,,,,,,,,,,,,,,,2.0,
+112,bench: unit N17_X1,fit,dowel pin 4x14,dowel pin 4x14,4,slide,,,,,,,,,,,,,,,,2.0,
+113,bench: unit N17_X1,fit,dowel pin 4x16,dowel pin 4x16,4,slide,,,,,,,,,,,,,,,,2.0,
+114,bench: unit N17_X1,fit,washer M3,washer M3,4,slide,,,,,,,,,,,,,,,,2.0,
+115,bench: unit N17_X1,fit,bearing MR115,bearing MR115,6,slide,,,,,,,,,,,,,,,,2.0,
+116,bench: unit N17_X1,put the belt on,"belt S3M open, 10 mm wide, 1.6 m","belt S3M open, 10 mm wide, 1.6 m",1,slide,,,,,,,,,,,50 N in each run,,,,,2.0,
+117,bench: unit N17_X1,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",1,slide,,,,,,,,,,,,,,,,2.0,
+118,bench: unit N17_X1,fit,nut M5,nut M5,1,slide,,,,,,,,,,,,,,,,2.0,
+119,bench: unit N17_X1,fit,washer M5,washer M5,1,slide,,,,,,,,,,,,,,,,2.0,
+120,bench: unit N17_X1,put the belt on,"belt S3M open, 10 mm wide, 1.5 m","belt S3M open, 10 mm wide, 1.5 m",1,slide,,,,,,,,,,,50 N in each run,,,,,2.0,
+121,bench: unit N17_X1,screw together,M3x10,M3x10,70,bench: unit N17_X1,,,70 x M3x10,70,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,24.5,
+122,bench: unit N17_X1,screw together,M5x12 countersunk,M5x12 countersunk,12,bench: unit N17_X1,,,12 x M5x12 countersunk,12,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,4.2,
+123,bench: unit N17_X1,screw together,M3x12,M3x12,68,bench: unit N17_X1,,,68 x M3x12,68,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,23.8,
+124,bench: unit N17_X1,screw together,M5x30 countersunk,M5x30 countersunk,8,bench: unit N17_X1,,,8 x M5x30 countersunk,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,2.8,
+125,bench: unit N17_X1,screw together,M5x16 countersunk,M5x16 countersunk,4,bench: unit N17_X1,,,4 x M5x16 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,1.4,
+126,bench: unit N17_X1,screw together,M5x35,M5x35,4,bench: unit N17_X1,,,4 x M5x35,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+127,bench: unit N17_X1,screw together,M5x30,M5x30,2,bench: unit N17_X1,,,2 x M5x30,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+128,bench: unit N17_X1,screw together,M4x12,M4x12,16,bench: unit N17_X1,,,16 x M4x12,16,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,5.6,
+129,bench: unit N17_X1,screw together,M3x6,M3x6,11,bench: unit N17_X1,,,11 x M3x6,11,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,3.8,
+130,bench: unit N17_X1,screw together,M3x10 countersunk,M3x10 countersunk,12,bench: unit N17_X1,,,12 x M3x10 countersunk,12,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,4.2,
+131,bench: unit N17_X1,screw together,M4x16,M4x16,2,bench: unit N17_X1,,,2 x M4x16,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+132,bench: unit N17_X1,screw together,M4x10,M4x10,6,bench: unit N17_X1,,,6 x M4x10,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,2.1,
+133,bench: unit N17_X1,screw together,M4x10 countersunk,M4x10 countersunk,6,bench: unit N17_X1,,,6 x M4x10 countersunk,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,2.1,
+134,bench: unit N17_X1,screw together,M5x35 countersunk,M5x35 countersunk,1,bench: unit N17_X1,,,1 x M5x35 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.3,
+135,bench: unit N17_X1,unit complete,unit N17_X1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+136,bench: unit N17_cup,lay down,pad,feeds_N17_cup_pad,4,,,,,,,,,,,,,0.01,,Units/feeds.pdf,335,3.0,
+137,bench: unit N17_cup,unit complete,unit N17_cup,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+138,bench: unit N17_inner_guide_0,lay down,channel,feeds_N17_inner_guide_0_channel,1,,,,,,,,,,,,,0.07,,Units/feeds.pdf,332,3.0,
+139,bench: unit N17_inner_guide_0,fit,nut M4,nut M4,3,channel,,,,,,,,,,,,,,,,2.0,
+140,bench: unit N17_inner_guide_0,screw together,M4x10 countersunk,M4x10 countersunk,3,bench: unit N17_inner_guide_0,,,3 x M4x10 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
+141,bench: unit N17_inner_guide_0,unit complete,unit N17_inner_guide_0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+142,bench: unit N17_inner_guide_1,lay down,channel,feeds_N17_inner_guide_1_channel,1,,,,,,,,,,,,,0.07,,Units/feeds.pdf,333,3.0,
+143,bench: unit N17_inner_guide_1,fit,nut M4,nut M4,3,channel,,,,,,,,,,,,,,,,2.0,
+144,bench: unit N17_inner_guide_1,screw together,M4x10 countersunk,M4x10 countersunk,3,bench: unit N17_inner_guide_1,,,3 x M4x10 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
+145,bench: unit N17_inner_guide_1,unit complete,unit N17_inner_guide_1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+146,bench: unit N17_leaf,lay down,leaf,feeds_N17_leaf_leaf,10,,,,,,,,,,,,,0.04,,Units/feeds.pdf,334,3.0,
+147,bench: unit N17_leaf,fit,"PTFE tape 10 mm, 5 m","PTFE tape 10 mm, 5 m",1,leaf,,,,,,,,,,,,,,,,2.0,
+148,bench: unit N17_leaf,unit complete,unit N17_leaf,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+149,bench: unit N17_outer_guide_0,lay down,channel,feeds_N17_outer_guide_0_channel,1,,,,,,,,,,,,,0.07,,Units/feeds.pdf,330,3.0,
+150,bench: unit N17_outer_guide_0,fit,nut M4,nut M4,3,channel,,,,,,,,,,,,,,,,2.0,
+151,bench: unit N17_outer_guide_0,screw together,M4x10 countersunk,M4x10 countersunk,3,bench: unit N17_outer_guide_0,,,3 x M4x10 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
+152,bench: unit N17_outer_guide_0,unit complete,unit N17_outer_guide_0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+153,bench: unit N17_outer_guide_1,lay down,channel,feeds_N17_outer_guide_1_channel,1,,,,,,,,,,,,,0.07,,Units/feeds.pdf,331,3.0,
+154,bench: unit N17_outer_guide_1,fit,nut M4,nut M4,3,channel,,,,,,,,,,,,,,,,2.0,
+155,bench: unit N17_outer_guide_1,screw together,M4x10 countersunk,M4x10 countersunk,3,bench: unit N17_outer_guide_1,,,3 x M4x10 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
+156,bench: unit N17_outer_guide_1,unit complete,unit N17_outer_guide_1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+157,bench: unit N17_scale,lay down,deck,feeds_N17_scale_deck,1,,,,,,,,,,,,,2.69,,Units/feeds.pdf,207,3.0,
+158,bench: unit N17_scale,fit,puck 1,feeds_N17_scale_puck_1,1,deck,,,,,,,,,,,,0.03,,Units/feeds.pdf,208,3.0,
+159,bench: unit N17_scale,fit,puck 2,feeds_N17_scale_puck_2,1,deck,,,,,,,,,,,,0.03,,Units/feeds.pdf,209,3.0,
+160,bench: unit N17_scale,fit,puck 3,feeds_N17_scale_puck_3,1,deck,,,,,,,,,,,,0.03,,Units/feeds.pdf,210,3.0,
+161,bench: unit N17_scale,fit,puck 4,feeds_N17_scale_puck_4,1,deck,,,,,,,,,,,,0.03,,Units/feeds.pdf,211,3.0,
+162,bench: unit N17_scale,fit,guide pin 1,feeds_N17_scale_guide_pin_1,1,deck,,,,,,,,,,,,0.01,,Units/feeds.pdf,212,3.0,
+163,bench: unit N17_scale,fit,guide pin 2,feeds_N17_scale_guide_pin_2,1,deck,,,,,,,,,,,,0.01,,Units/feeds.pdf,213,3.0,
+164,bench: unit N17_scale,fit,bush POM 6x10x10,bush POM 6x10x10,2,deck,,,,,,,,,,,,,,,,2.0,
+165,bench: unit N17_scale,fit,"nut M6, low","nut M6, low",4,deck,,,,,,,,,,,,,,,,2.0,
+166,bench: unit N17_scale,screw together,"set screw M6x12, flat end","set screw M6x12, flat end",4,bench: unit N17_scale,,,"4 x set screw M6x12, flat end",4,small parts,,"torque wrench, hex bit 3 mm",4.9,243 (medium),,,,,,,1.4,
+167,bench: unit N17_scale,screw together,M4x8,M4x8,4,bench: unit N17_scale,,,4 x M4x8,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+168,bench: unit N17_scale,screw together,M4x10 countersunk,M4x10 countersunk,2,bench: unit N17_scale,,,2 x M4x10 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
+169,bench: unit N17_scale,unit complete,unit N17_scale,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+170,bench: unit belt_clamp,lay down,flat plate,feeds_belt_clamp_flat_plate,14,,,,,,,,,,,,,0.02,,Units/feeds.pdf,343,3.0,
+171,bench: unit belt_clamp,fit,toothed plate,feeds_belt_clamp_toothed_plate,14,flat plate,,,,,,,,,,,,0.01,,Units/feeds.pdf,342,3.0,
+172,bench: unit belt_clamp,screw together,M4x12,M4x12,28,bench: unit belt_clamp,,,28 x M4x12,28,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,9.8,
+173,bench: unit belt_clamp,unit complete,unit belt_clamp,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+174,machine,lay down,Synchronous extension body 2,N17_026,1,,,,,,,,,,,,,17.20,two people or crane,Machines/N17/drawings.pdf,11,5.0,
+175,machine,put in place,Guided lift,,,Synchronous extension body 2,,the front,,,,,,,,,,0.28,,,,3.0,
+176,machine,put in place,Intermediate lift shoe,N17_016,1,Guided lift,,the front,,,,,,,,,,0.05,,Machines/N17/drawings.pdf,5,3.0,
+177,machine,take from the bench,unit N17_X1,,,,,,,,,,,,,,,9.15,,,,5.0,
+178,machine,put in place,N17_X1 belt_clamp,,,unit N17_X1,,above,,,,,,,,,,5.39,,,,5.0,
+179,machine,put in place,N17_X1 lug_clamp,,,unit N17_X1,,above,,,,,,,,,,0.39,,,,3.0,
+180,machine,lay down,Sole plate,N17_024,1,,,,,,,,,,,,,6.10,,Machines/N17/drawings.pdf,8,5.0,
+181,machine,screw on,Pan,N17_001,1,Sole plate,,above,22 x M5x12,22,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,2.87,,Machines/N17/drawings.pdf,1,8.7,
+182,machine,lay down,Vacuum manifold,N17_014,1,,,,,,,,,,,,,0.67,,Machines/N17/drawings.pdf,3,3.0,
+183,machine,screw on,Short slide ram,N17_015,1,Vacuum manifold,,above,2 x M4x8,2,brackets 2,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.11,,Machines/N17/drawings.pdf,4,1.7,
+184,machine,lay down,Guard 120,N17_022,1,,,,,,,,,,,,,3.93,,Machines/N17/drawings.pdf,7,3.0,
+185,machine,screw on,Seal reader,IMX335-USB,1,Guard 120,,above,2 x M4x10,2,brackets 3,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.07,,,,1.7,
+186,machine,lay down,Guard -125,N17_021,1,,,,,,,,,,,,,3.93,,Machines/N17/drawings.pdf,6,3.0,
+187,machine,screw on,Beam -120,EX-19B-PN,0,Guard -125,,above,1 x M4x10,1,brackets 4,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.01,,,,1.4,
+188,machine,screw on,Beam 106,EX-19B-PN,0,Guard 120,,above,1 x M4x10,1,brackets 5,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.01,,,,1.4,
+189,machine,lay down,Roof body 2,N17_025,1,,,,,,,,,,,,,2.76,,Machines/N17/drawings.pdf,9,3.0,
+190,machine,screw on,Outer leaf winch,RM-ASMO-05Y,1,Roof body 2,,the front,6 x M4x10,6,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,,,,0.71,,,,3.1,
+191,machine,screw on,Inner leaf winch,RM-ASMO-05Y,1,Roof body 2,,the front,6 x M4x10,6,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,,,,0.71,,,,3.1,
+192,machine,fit after its drawing,outer leaf 0,TO OUR DRAWING,1,,,,,,,,,,,,,1.36,,,,3.0,
+193,machine,fit after its drawing,inner leaf 0,TO OUR DRAWING,1,,,,,,,,,,,,,1.36,,,,3.0,
+194,machine,more screws,Intermediate lift shoe,,,Guided lift,,,2 x M2.5x8,2,not in brackets.csv 0,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,1.0,brackets.csv has no row for these screws
+195,machine,more screws,Synchronous extension body 1,,,Guided lift,,,2 x M4x8,2,not in brackets.csv 1,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+196,tools and test pieces,lay in,Locked F240,N17_009,1,,,,,,,,,,,,,10.83,,Machines/N17/drawings.pdf,2,5.0,not fastened to the machine
+197,wiring,run and connect the wires,N17,,,,,,,,,,,,,,,,,Machines/N17/schematic.pdf,1,0,wire by wire after Machines/N17/wires.csv. Pull and prove each one

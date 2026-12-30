@@ -2,7 +2,7 @@
 
 Digital detail is complete: 30 items (20 made, 10 bought), 28 screwed joints, lowest screw safety factor 2.16, 29 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · **[To assemble it, follow this list](../../FirstLine/Assembly/C-Board-production.csv)** · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 

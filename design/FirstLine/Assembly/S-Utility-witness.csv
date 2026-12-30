@@ -1,0 +1,72 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H206 of Base peak integrator,H206,1,Base peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,49,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H207 of Dry state recorder,H207,1,Dry state recorder,,,,,,,,,,,,0.58,,Holders/holders.pdf,50,3.0,bore 2
+3,bench: sensors,sensor into its holder,holder H208 of Journal RTC,H208,1,Journal RTC,,,,,,,,,,,,0.66,,Holders/holders.pdf,51,3.0,bore 2
+4,bench: sensors,sensor into its holder,holder H209 of Luminance eye,H209,1,Luminance eye,,,,,,,,,,,,0.00,,Holders/shapes.json,H209,3.0,bond 1
+5,bench: sensors,sensor into its holder,holder H210 of Process peak integrator,H210,1,Process peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,52,3.0,bore 2
+6,bench: sensors,sensor into its holder,holder H211 of Service peak integrator,H211,1,Service peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,53,3.0,bore 2
+7,bench: sensors,sensor into its holder,holder H212 of Vacuum gauge and flow meter,H212,1,Vacuum gauge and flow meter,,,,,,,,,,,,0.31,,Holders/shapes.json,H212,3.0,bore 2
+8,bench: drive Encoder belt axis,lay down,linear unit of Encoder belt axis,"own unit 10 x 5, 200 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+9,bench: drive Encoder belt axis,fit,motor plate of Encoder belt axis,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Encoder belt axis,,,,,,,,,,,,,,,,2.0,name this flange in the order
+10,bench: drive Encoder belt axis,fit,motor of Encoder belt axis,CS-42 (42CME08-BZ),1,linear unit of Encoder belt axis,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+11,bench: drive Encoder belt axis,fit,coupling of Encoder belt axis,CXJH-C-D25-d5-e8,1,linear unit of Encoder belt axis,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+12,bench: drive Encoder belt axis,drive complete,drive Encoder belt axis,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+13,machine,lay down,Reader,Boards/,1,,,,,,,,,,,,,0.24,,,,3.0,
+14,machine,solder,Data probe,P19-0121,1,Reader,,above,,,joint S-Utility-witness-E024,,,,,,,,,,,4.0,
+15,machine,solder,Sense probe,P19-0121,1,Reader,,above,,,joint S-Utility-witness-E023,,,,,,,,,,,4.0,
+16,machine,glue,Optical seat,S-Utility-witness_030,1,Reader,,above,,,joint S-Utility-witness-E022,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/S-Utility-witness/drawings.pdf,11,4.0,
+17,machine,lay down,Telemetry manifold,S-Utility-witness_002,1,,,,,,,,,,,,,2.31,,Machines/S-Utility-witness/drawings.pdf,2,3.0,
+18,machine,put in place,Vacuum gauge and flow meter,PSE541-M5,2,Telemetry manifold,,above,,,,,,,,,,0.63,,,,3.0,
+19,machine,put in place,Service peak integrator,T201DCH,1,Telemetry manifold,,above,,,,,,,,,,0.98,,,,3.0,
+20,machine,glue,Service optical link,S-Utility-witness_019,1,Service peak integrator,,above,,,joint S-Utility-witness-E016,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/S-Utility-witness/drawings.pdf,8,5.0,
+21,machine,put in place,Process peak integrator,T201DCH,1,Telemetry manifold,,above,,,,,,,,,,0.98,,,,3.0,
+22,machine,glue,Process optical link,S-Utility-witness_018,1,Process peak integrator,,above,,,joint S-Utility-witness-E015,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/S-Utility-witness/drawings.pdf,8,5.0,
+23,machine,put in place,Base peak integrator,T201DCH,1,Telemetry manifold,,above,,,,,,,,,,0.98,,,,3.0,
+24,machine,glue,Base optical link,S-Utility-witness_017,1,Base peak integrator,,above,,,joint S-Utility-witness-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/S-Utility-witness/drawings.pdf,8,5.0,
+25,machine,put in place,Journal RTC,SC1176,1,Telemetry manifold,,above,,,,,,,,,,0.98,,,,3.0,
+26,machine,put in place,Luminance eye,1601-1112-1000-000,1,Journal RTC,,above,,,,,,,,,,0.03,,,,3.0,
+27,machine,put in place,Dry state recorder,SC1176,1,Telemetry manifold,,above,,,,,,,,,,0.86,,,,3.0,
+28,machine,take from the bench,drive Encoder belt axis,,,,,,,,,,,,,,,2.95,,,,3.0,
+29,machine,put in place,motor of Encoder belt axis,,,drive Encoder belt axis,,above,,,,,,,,,,0.98,,,,3.0,
+30,machine,lay down,Bridge,S-Utility-witness_021,1,,,,,,,,,,,,,0.74,,Machines/S-Utility-witness/drawings.pdf,9,3.0,
+31,machine,screw on,Belt dog,S-Utility-witness_014,1,Bridge,,the front,4 x M4x16,4,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.20,,Machines/S-Utility-witness/drawings.pdf,6,2.4,
+32,machine,lay down,Sole plate,S-Utility-witness_033,1,,,,,,,,,,,,,7.35,,Machines/S-Utility-witness/drawings.pdf,13,5.0,
+33,machine,screw on,Footplate,S-Utility-witness_001,1,Sole plate,,above,12 x M4x16,12,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,3.13,,Machines/S-Utility-witness/drawings.pdf,1,5.2,
+34,machine,screw on,Riser 45,S-Utility-witness_004,1,Footplate,,above,2 x M3x16,2,brackets 3,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.93,,Machines/S-Utility-witness/drawings.pdf,4,1.7,
+35,machine,screw on,Riser -61,S-Utility-witness_003,1,Footplate,,above,2 x M3x16,2,brackets 4,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.93,,Machines/S-Utility-witness/drawings.pdf,3,1.7,
+36,machine,screw on,bracket J495 (carriage of Encoder belt axis),J495,1,carriage of Encoder belt axis,,above,4 x M5x16 with washers 1 mm,4,brackets 5,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.14,,Stages/brackets.pdf,503,2.4,threads of the bought part
+37,machine,screw on,Bridge,,,bracket J495 (carriage of Encoder belt axis),Belt dog,above,2 x M5x20,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.94,,,,1.7,
+38,machine,screw on,bracket J496 (unit of Encoder belt axis),J496,1,unit of Encoder belt axis,,the front,2 x M5x10,2,brackets 7,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.16,,Stages/brackets.pdf,504,1.7,threads of the bought part
+39,machine,screw on,bracket J496 (unit of Encoder belt axis),,,Riser -61,"Belt dog, Bridge, bracket J495 (carriage of Encoder belt axis), drive Encoder belt axis",above,2 x M5x20,2,brackets 8,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,5.17,,,,3.7,
+40,machine,screw on,bracket J497 (unit of Encoder belt axis),J497,1,unit of Encoder belt axis,,the back,2 x M5x10,2,brackets 9,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.15,,Stages/brackets.pdf,505,1.7,threads of the bought part
+41,machine,more screws,Riser -61,,,J497,,,4 x M5x16,4,brackets 10,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+42,machine,hold in place,Land 24 F240 clamped reference U01,S-Utility-witness_035,1,Sole plate,,above,,,,,,,,,,0.71,,Machines/S-Utility-witness/drawings.pdf,14,3.0,
+43,machine,hold in place,Land 24 F240 clamped reference U01,S-Utility-witness_037,1,Sole plate,,above,,,,,,,,,,0.71,,Machines/S-Utility-witness/drawings.pdf,14,3.0,
+44,machine,hold in place,Land 24 F240 clamped reference U01,S-Utility-witness_036,1,Sole plate,,above,,,,,,,,,,0.71,,Machines/S-Utility-witness/drawings.pdf,14,3.0,
+45,machine,screw on,Land 24 F240 clamped reference U01,S-Utility-witness_034,1,Sole plate,,above,8 x M4x20,8,brackets 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.71,,Machines/S-Utility-witness/drawings.pdf,14,3.8,
+46,machine,screw on,Telemetry manifold,,,Footplate,"Base optical link, Base peak integrator, Dry state recorder, Journal RTC, Luminance eye, Process optical link, Process peak integrator, Service optical link, Service peak integrator, Vacuum gauge and flow meter",above,12 x M4x30,12,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,7.83,,,,7.2,
+47,machine,screw on,Reader,,,Bridge,"Data probe, Optical seat, Sense probe",above,3 x M4x20,3,brackets 13,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.25,,,,2.0,
+48,machine,screw on,Guide 45,S-Utility-witness_007,1,Riser 45,,the right,2 x M4x16,2,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.36,,Machines/S-Utility-witness/drawings.pdf,5,1.7,
+49,machine,solder,ID probe,P19-0121,1,Reader,,above,,,joint S-Utility-witness-E026,,,,,,,,,,,4.0,
+50,machine,screw on,Guide -61,S-Utility-witness_006,1,Riser -61,,the left,2 x M4x16,2,brackets 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.36,,Machines/S-Utility-witness/drawings.pdf,5,1.7,
+51,machine,solder,Return probe,P19-0121,1,Reader,,above,,,joint S-Utility-witness-E025,,,,,,,,,,,4.0,
+52,machine,screw on,Truck 45,S-Utility-witness_016,1,Bridge,,the right,2 x M4x16,2,brackets 16,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.73,243 (medium),,,0.02,,Machines/S-Utility-witness/drawings.pdf,7,1.7,
+53,machine,screw on,Truck -61,S-Utility-witness_015,1,Bridge,,the left,2 x M4x16,2,brackets 17,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.73,243 (medium),,,0.02,,Machines/S-Utility-witness/drawings.pdf,7,1.7,
+54,machine,more screws,Telemetry manifold,,,Base peak integrator,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+55,machine,more screws,Belt dog,,,Bridge,,,2 x M4x12,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+56,machine,more screws,Telemetry manifold,,,Dry state recorder,,,2 x M4x10,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+57,machine,more screws,Journal RTC,,,Luminance eye,,,2 x M4x8,2,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+58,machine,more screws,Telemetry manifold,,,Journal RTC,,,2 x M4x10,2,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+59,machine,more screws,Telemetry manifold,,,Process peak integrator,,,2 x M4x10,2,not in brackets.csv 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+60,machine,more screws,Telemetry manifold,,,Service peak integrator,,,2 x M4x10,2,not in brackets.csv 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+61,machine,more screws,Telemetry manifold,,,Vacuum gauge and flow meter,,,2 x M4x10,2,not in brackets.csv 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+62,tools and test pieces,lay in,Return land,S-Utility-witness_026,1,,,,,,,,,,,,,0.00,,Machines/S-Utility-witness/drawings.pdf,10,3.0,not fastened to the machine
+63,tools and test pieces,lay in,Sense land,S-Utility-witness_027,1,,,,,,,,,,,,,0.00,,Machines/S-Utility-witness/drawings.pdf,10,3.0,not fastened to the machine
+64,tools and test pieces,lay in,Data land,S-Utility-witness_028,1,,,,,,,,,,,,,0.00,,Machines/S-Utility-witness/drawings.pdf,10,3.0,not fastened to the machine
+65,tools and test pieces,lay in,ID land,S-Utility-witness_029,1,,,,,,,,,,,,,0.00,,Machines/S-Utility-witness/drawings.pdf,10,3.0,not fastened to the machine
+66,tools and test pieces,lay in,F240 clamped reference U01,S-Utility-witness_032,1,,,,,,,,,,,,,2.65,,Machines/S-Utility-witness/drawings.pdf,12,3.0,not fastened to the machine
+67,tools and test pieces,screw together,Data land,,,F240 clamped reference U01,,,1 x M2.5x8,1,not in brackets.csv 2,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+68,tools and test pieces,screw together,ID land,,,F240 clamped reference U01,,,1 x M2.5x8,1,not in brackets.csv 4,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+69,tools and test pieces,screw together,Return land,,,F240 clamped reference U01,,,1 x M2.5x8,1,not in brackets.csv 5,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+70,tools and test pieces,screw together,Sense land,,,F240 clamped reference U01,,,1 x M2.5x8,1,not in brackets.csv 6,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
+71,wiring,run and connect the wires,S-Utility-witness,,,,,,,,,,,,,,,,,Machines/S-Utility-witness/schematic.pdf,1,0,wire by wire after Machines/S-Utility-witness/wires.csv. Pull and prove each one

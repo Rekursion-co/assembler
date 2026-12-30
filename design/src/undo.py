@@ -3,7 +3,7 @@ attached (moving groups may be pushed to any recorded place). What comes loose i
 Knows the screws of the brackets (Stages/fixings.csv) and of the machine parts (Machines/*/holes.csv). Links inside a bought stage and inside a unit of Units/ count as free to open.
 python undo.py [-v] [machine ...]   exit code 1 if anything stays shut."""
 
-import csv, functools, json, pathlib, re, sys, collections as C, concurrent.futures as cf
+import csv, functools, json, pathlib, re, sys, types, collections as C, concurrent.futures as cf
 
 sys.dont_write_bytecode = True
 import numpy as np
@@ -15,7 +15,8 @@ HEAD = {2.0: 3.8, 2.5: 4.5, 3.0: 5.5, 4.0: 7.0, 5.0: 8.5, 6.0: 10.0, 8.0: 13.0}
 KEY = 45.0
 
 
-def machine(m):
+def model(m):
+    """Everything about one machine that decides what can be reached: its bodies, its screws, its links and the places it moves to. first_assembly.py builds the order of the first line with it."""
     G, new = stagecheck.build([m], units=True)
     q = G.get(m) or json.loads((H / 'data/source.json').read_text())[m]
     name = C.defaultdict(list)
@@ -120,6 +121,12 @@ def machine(m):
     for v in by.values():
         v = sorted(v)
         free |= {(v[0], x) for x in v[1:]}
+    return types.SimpleNamespace(q=q, new=new, B=B, f=f, one=one, nodes=nodes, J=J, free=free, lost=lost, grp=grp)
+
+
+def machine(m):
+    X = model(m)
+    q, B, f, nodes, J, free, lost, grp = X.q, X.B, X.f, X.nodes, X.J, X.free, X.lost, X.grp
     N = [f(b[0]) for b in B]
     lo, hi = np.array([b[2] for b in B]), np.array([b[3] for b in B])
     gr = np.array([b[1] for b in B])

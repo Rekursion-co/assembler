@@ -1,0 +1,338 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H174 of Registration scope,H174,1,Registration scope,,,,,,,,,,,,0.00,,Holders/shapes.json,H174,3.0,glued to Cassette hanger R
+2,bench: sensors,sensor into its holder,holder H175 of SPI camera,H175,1,SPI camera,,,,,,,,,,,,0.70,,Holders/shapes.json,H175,3.0,thread 2
+3,bench: drive Backup jack,lay down,whole actuator of Backup jack,Actuonix L12-10-210-12-P,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+4,bench: drive Backup jack,fit,control board of Backup jack,LAC,1,whole actuator of Backup jack,,,,,,,,,,,,,,,,2.0,"4 to 20 mA setpoint on X6 pin 4, 12 V on pin 2, actuator on X2"
+5,bench: drive Backup jack,fit,own N16 Z5 housing of Backup jack,own_N16_Z5_housing,1,whole actuator of Backup jack,,,,,,,,,,,,0.27,,Slides/drawings.pdf,200,3.0,"Housing, in one piece with the drawn well. Milled from above and below in two clampings."
+6,bench: drive Backup jack,fit,own N16 Z5 shaft a of Backup jack,own_N16_Z5_shaft_a,1,whole actuator of Backup jack,,,,,,,,,,,,0.02,,Slides/drawings.pdf,205,3.0,"Shaft. Arms fixed with 2 mm spring pins, drilled through together."
+7,bench: drive Backup jack,fit,own N16 Z5 shaft b of Backup jack,own_N16_Z5_shaft_b,1,whole actuator of Backup jack,,,,,,,,,,,,0.02,,Slides/drawings.pdf,210,3.0,"Shaft. Arms fixed with 2 mm spring pins, drilled through together."
+8,bench: drive Backup jack,fit,own N16 Z5 post -6 of Backup jack,own_N16_Z5_post_-6,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,202,3.0,"Guide post 8h6x39, M5 thread in its upper end."
+9,bench: drive Backup jack,fit,own N16 Z5 post 32 of Backup jack,own_N16_Z5_post_32,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,204,3.0,"Guide post 8h6x39, M5 thread in its upper end."
+10,bench: drive Backup jack,fit,own N16 Z5 bush -6 of Backup jack,own_N16_Z5_bush_-6,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,201,3.0,"Two of 18 mm, one above the other, glued in."
+11,bench: drive Backup jack,fit,own N16 Z5 bush 32 of Backup jack,own_N16_Z5_bush_32,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,203,3.0,"Two of 18 mm, one above the other, glued in."
+12,bench: drive Backup jack,fit,own N16 Z5 arm aL of Backup jack,own_N16_Z5_arm_aL,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,208,3.0,"Arm, 28 mm from hole to hole."
+13,bench: drive Backup jack,fit,own N16 Z5 arm aR of Backup jack,own_N16_Z5_arm_aR,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,209,3.0,"Arm, 28 mm from hole to hole."
+14,bench: drive Backup jack,fit,own N16 Z5 arm bL of Backup jack,own_N16_Z5_arm_bL,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,213,3.0,"Arm, 28 mm from hole to hole."
+15,bench: drive Backup jack,fit,own N16 Z5 arm bR of Backup jack,own_N16_Z5_arm_bR,1,whole actuator of Backup jack,,,,,,,,,,,,0.01,,Slides/drawings.pdf,214,3.0,"Arm, 28 mm from hole to hole."
+16,bench: drive Backup jack,fit,own N16 Z5 coupling L of Backup jack,own_N16_Z5_coupling_L,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,215,3.0,Couples the two shafts.
+17,bench: drive Backup jack,fit,own N16 Z5 coupling R of Backup jack,own_N16_Z5_coupling_R,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,216,3.0,Couples the two shafts.
+18,bench: drive Backup jack,fit,own N16 Z5 crank L of Backup jack,own_N16_Z5_crank_L,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,217,3.0,"Crank for the actuator, 7.26 mm from hole to hole."
+19,bench: drive Backup jack,fit,own N16 Z5 crank R of Backup jack,own_N16_Z5_crank_R,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,218,3.0,"Crank for the actuator, 7.26 mm from hole to hole."
+20,bench: drive Backup jack,fit,own N16 Z5 bearing a0 of Backup jack,own_N16_Z5_bearing_a0,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,206,3.0,pressed in
+21,bench: drive Backup jack,fit,own N16 Z5 bearing a1 of Backup jack,own_N16_Z5_bearing_a1,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,207,3.0,pressed in
+22,bench: drive Backup jack,fit,own N16 Z5 bearing b0 of Backup jack,own_N16_Z5_bearing_b0,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,211,3.0,pressed in
+23,bench: drive Backup jack,fit,own N16 Z5 bearing b1 of Backup jack,own_N16_Z5_bearing_b1,1,whole actuator of Backup jack,,,,,,,,,,,,0.00,,Slides/drawings.pdf,212,3.0,pressed in
+24,bench: drive Backup jack,drive complete,drive Backup jack,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+25,bench: drive Lift stage L,lay down,rail bar of Lift stage L,N16_Z6_Lift_stage_L_rail,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,432,3.0,"aluminium 6082, 4 threads M3 every 20 mm for the rail, first at 5.0 mm"
+26,bench: drive Lift stage L,fit,rail of Lift stage L,MGN9 rail 75 mm,1,rail bar of Lift stage L,,,,,,,,,,,,,,,,2.0,75 mm
+27,bench: drive Lift stage L,fit,carriage of Lift stage L,MGN9H carriage,1,rail bar of Lift stage L,,,,,,,,,,,,,,,,2.0,
+28,bench: drive Lift stage L,fit,gearbox of Lift stage L,MGL17-G5,1,rail bar of Lift stage L,,,,,,,,,,,,,,,,2.0,5:1
+29,bench: drive Lift stage L,fit,gearhead ring of Lift stage L,N16_Z6_Lift_stage_L_gearhead_ring_13,1,rail bar of Lift stage L,,,,,,,,,,,,0.12,,Stages/drives.pdf,430,3.0,"aluminium 6082, bore 42.2 mm, slit 2 mm"
+30,bench: drive Lift stage L,fit,motor of Lift stage L,CS-42 (42CME08-BZ),1,rail bar of Lift stage L,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+31,bench: drive Lift stage L,fit,rack of Lift stage L,N16_Z6_Lift_stage_L_rack,1,rail bar of Lift stage L,,,,,,,,,,,,0.05,,Stages/drives.pdf,431,3.0,"module 1 rack, cut to length, mounting holes drilled"
+32,bench: drive Lift stage L,fit,rack of Lift stage L,CALB-C2-JQ-1.0-500-GA,1,rail bar of Lift stage L,,,,,,,,,,,,,,,,2.0,"module 1, cut to 51 mm, own mounting holes"
+33,bench: drive Lift stage L,fit,pinion of Lift stage L,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Lift stage L,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
+34,bench: drive Lift stage L,screw together,rail bar of Lift stage L,,,bench: drive Lift stage L,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+35,bench: drive Lift stage L,drive complete,drive Lift stage L,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+36,bench: drive Lift stage R,lay down,rail bar of Lift stage R,N16_Z6_Lift_stage_R_rail,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,435,3.0,"aluminium 6082, 4 threads M3 every 20 mm for the rail, first at 5.0 mm"
+37,bench: drive Lift stage R,fit,rail of Lift stage R,MGN9 rail 75 mm,1,rail bar of Lift stage R,,,,,,,,,,,,,,,,2.0,75 mm
+38,bench: drive Lift stage R,fit,carriage of Lift stage R,MGN9H carriage,1,rail bar of Lift stage R,,,,,,,,,,,,,,,,2.0,
+39,bench: drive Lift stage R,fit,gearbox of Lift stage R,MGL17-G5,1,rail bar of Lift stage R,,,,,,,,,,,,,,,,2.0,5:1
+40,bench: drive Lift stage R,fit,gearhead ring of Lift stage R,N16_Z6_Lift_stage_R_gearhead_ring_14,1,rail bar of Lift stage R,,,,,,,,,,,,0.12,,Stages/drives.pdf,433,3.0,"aluminium 6082, bore 42.2 mm, slit 2 mm"
+41,bench: drive Lift stage R,fit,motor of Lift stage R,CS-42 (42CME08-BZ),1,rail bar of Lift stage R,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+42,bench: drive Lift stage R,fit,rack of Lift stage R,N16_Z6_Lift_stage_R_rack,1,rail bar of Lift stage R,,,,,,,,,,,,0.05,,Stages/drives.pdf,434,3.0,"module 1 rack, cut to length, mounting holes drilled"
+43,bench: drive Lift stage R,fit,rack of Lift stage R,CALB-C2-JQ-1.0-500-GA,1,rail bar of Lift stage R,,,,,,,,,,,,,,,,2.0,"module 1, cut to 51 mm, own mounting holes"
+44,bench: drive Lift stage R,fit,pinion of Lift stage R,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Lift stage R,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
+45,bench: drive Lift stage R,screw together,rail bar of Lift stage R,,,bench: drive Lift stage R,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+46,bench: drive Lift stage R,drive complete,drive Lift stage R,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+47,bench: drive Pressure servo,lay down,whole actuator of Pressure servo,Actuonix L12-30-210-12-I,2,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+48,bench: drive Pressure servo,fit,housing of Pressure servo,N16_F8_Pressure_servo_housing,1,whole actuator of Pressure servo,,,,,,,,,,,,0.36,,Slides/drawings.pdf,143,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+49,bench: drive Pressure servo,fit,slider head of Pressure servo,N16_F8_Pressure_servo_slider_head,1,whole actuator of Pressure servo,,,,,,,,,,,,0.09,,Slides/drawings.pdf,144,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+50,bench: drive Pressure servo,drive complete,drive Pressure servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+51,bench: drive Print rail,lay down,rail bar of Print rail,N16_Y4_Print_rail_rail,1,,,,,,,,,,,,,0.08,,Stages/drives.pdf,429,3.0,"aluminium 6082, 9 threads M3 every 20 mm for the rail, first at 10.9 mm"
+52,bench: drive Print rail,fit,rail of Print rail,MGN9 rail 182 mm,1,rail bar of Print rail,,,,,,,,,,,,,,,,2.0,182 mm
+53,bench: drive Print rail,fit,carriage of Print rail,MGN9C carriage,1,rail bar of Print rail,,,,,,,,,,,,,,,,2.0,
+54,bench: drive Print rail,fit,fixed block of Print rail,N16_Y4_Print_rail_fixed_block,1,rail bar of Print rail,,,,,,,,,,,,0.04,,Stages/drives.pdf,426,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 20 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
+55,bench: drive Print rail,press in,screw bearing of Print rail,BCUC-706-DF,2,rail bar of Print rail,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+56,bench: drive Print rail,fit,ball screw and nut of Print rail,"own screw S44, 8 x 5, 219 mm",1,rail bar of Print rail,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+57,bench: drive Print rail,fit,nut of Print rail,N16_Y4_Print_rail_nut,1,rail bar of Print rail,,,,,,,,,,,,0.03,,Stages/drives.pdf,428,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 20 degrees from the corners"
+58,bench: drive Print rail,fit,free block of Print rail,N16_Y4_Print_rail_free_block,1,rail bar of Print rail,,,,,,,,,,,,0.02,,Stages/drives.pdf,427,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+59,bench: drive Print rail,press in,free screw bearing of Print rail,606ZZ,1,rail bar of Print rail,,,,,,,,,,,,,,,,4.0,6 mm journal
+60,bench: drive Print rail,fit,centring ring of Print rail,N16_Y4_Print_rail_centring_ring,1,rail bar of Print rail,,,,,,,,,,,,0.00,,Stages/drives.pdf,424,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+61,bench: drive Print rail,fit,coupling housing of Print rail,N16_Y4_Print_rail_coupling_housing,1,rail bar of Print rail,,,,,,,,,,,,0.11,,Stages/drives.pdf,425,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+62,bench: drive Print rail,fit,motor of Print rail,CS-42 (42CME06),1,rail bar of Print rail,,,,,,,,,,,,,,Motors/README.md,,2.0,
+63,bench: drive Print rail,fit,coupling of Print rail,CXJH-C-D19-d5-e5,1,rail bar of Print rail,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+64,bench: drive Print rail,fit,small part of Print rail: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of Print rail,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+65,bench: drive Print rail,fit,small part of Print rail: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Print rail,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+66,bench: drive Print rail,screw together,small part of Print rail: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Print rail,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+67,bench: drive Print rail,screw together,small part of Print rail: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Print rail,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+68,bench: drive Print rail,screw together,nut of Print rail,,,bench: drive Print rail,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+69,bench: drive Print rail,screw together,rail bar of Print rail,,,bench: drive Print rail,,,9 x M3,9,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,3.1,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+70,bench: drive Print rail,drive complete,drive Print rail,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+71,bench: drive Theta table,lay down,whole actuator of Theta table,Actuonix L12-30-210-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+72,bench: drive Theta table,fit,own N16 R7 plate of Theta table,own_N16_R7_plate,1,whole actuator of Theta table,,,,,,,,,,,,4.21,,Slides/drawings.pdf,219,3.0,"Table. Upper face flat within 0.05, covered with self-adhesive PTFE film 0.13 mm. Pivot bore 8H7 in the middle."
+73,bench: drive Theta table,fit,own N16 R7 wedge of Theta table,own_N16_R7_wedge,1,whole actuator of Theta table,,,,,,,,,,,,0.02,,Slides/drawings.pdf,220,3.0,"Wedge 1 to 10. Both long faces drawn smooth, greased. M4 thread for the rod end, with lock nut."
+74,bench: drive Theta table,fit,own N16 R7 strap 1 of Theta table,own_N16_R7_strap_1,1,whole actuator of Theta table,,,,,,,,,,,,0.01,,Slides/drawings.pdf,221,3.0,"Carries the actuator from below, foam tape between."
+75,bench: drive Theta table,fit,own N16 R7 strap 2 of Theta table,own_N16_R7_strap_2,1,whole actuator of Theta table,,,,,,,,,,,,0.01,,Slides/drawings.pdf,222,3.0,"Carries the actuator from below, foam tape between."
+76,bench: drive Theta table,fit,own N16 R7 pivot of Theta table,own_N16_R7_pivot,1,whole actuator of Theta table,,,,,,,,,,,,0.01,,Slides/drawings.pdf,223,3.0,"Pivot pin 8h6x21, pressed into the table."
+77,bench: drive Theta table,fit,own N16 R7 pivot bush of Theta table,own_N16_R7_pivot_bush,1,whole actuator of Theta table,,,,,,,,,,,,0.00,,Slides/drawings.pdf,224,3.0,pressed into the turn plate
+78,bench: drive Theta table,drive complete,drive Theta table,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+79,bench: drive Wipe drive,lay down,linear unit of Wipe drive,"own unit 10 x 5, 400 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+80,bench: drive Wipe drive,fit,motor plate of Wipe drive,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Wipe drive,,,,,,,,,,,,,,,,2.0,name this flange in the order
+81,bench: drive Wipe drive,fit,motor of Wipe drive,CS-42 (42CME06),1,linear unit of Wipe drive,,,,,,,,,,,,,,Motors/README.md,,2.0,
+82,bench: drive Wipe drive,fit,coupling of Wipe drive,CXJH-C-D25-d5-e8,1,linear unit of Wipe drive,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+83,bench: drive Wipe drive,drive complete,drive Wipe drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+84,bench: drive X drive L,lay down,rail bar of X drive L,N16_X1_X_drive_L_rail,1,,,,,,,,,,,,,0.48,,Stages/drives.pdf,414,3.0,"drawn steel, 19 threads M3 every 20 mm for the rail, first at 5.0 mm"
+85,bench: drive X drive L,fit,rail of X drive L,MGN9 rail 387 mm,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,387 mm
+86,bench: drive X drive L,fit,carriage of X drive L,MGN9C carriage,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,
+87,bench: drive X drive L,fit,fixed block of X drive L,N16_X1_X_drive_L_fixed_block,1,rail bar of X drive L,,,,,,,,,,,,0.06,,Stages/drives.pdf,411,3.0,"aluminium 6082, pocket 22 H6 x 14 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 27.4 mm circle, turned 0 degrees from the corners. Four holes 3.5 mm right through for the key to the motor screws. A mounting screw crosses a hole for the key: put the motor on before this block is screwed down"
+88,bench: drive X drive L,press in,screw bearing of X drive L,BCUC-708-DB,2,rail bar of X drive L,,,,,,,,,,,,,,,,4.0,"matched pair, back to back on the 8 mm journal at the motor"
+89,bench: drive X drive L,fit,ball screw and nut of X drive L,BPGF-C5-10-10,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,"ordered cut for 350.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+90,bench: drive X drive L,fit,nut of X drive L,N16_X1_X_drive_L_nut,1,rail bar of X drive L,,,,,,,,,,,,0.05,,Stages/drives.pdf,413,3.0,"aluminium 7075, bore 24.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M4 x 8 on a 32.4 mm circle, turned 0 degrees from the corners"
+91,bench: drive X drive L,fit,free block of X drive L,N16_X1_X_drive_L_free_block,1,rail bar of X drive L,,,,,,,,,,,,0.03,,Stages/drives.pdf,412,3.0,"aluminium 6082, bore 22 H6 x 7 mm on the outside for one 708 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+92,bench: drive X drive L,press in,free screw bearing of X drive L,BCUC-708-DB,1,rail bar of X drive L,,,,,,,,,,,,,,,,4.0,8 mm journal
+93,bench: drive X drive L,fit,centring ring of X drive L,N16_X1_X_drive_L_centring_ring,1,rail bar of X drive L,,,,,,,,,,,,0.01,,Stages/drives.pdf,409,3.0,"aluminium ring 35.5 x 22 H7 x 3 mm, centres the motor in its housing"
+94,bench: drive X drive L,fit,coupling housing of X drive L,N16_X1_X_drive_L_coupling_housing,1,rail bar of X drive L,,,,,,,,,,,,0.09,,Stages/drives.pdf,410,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+95,bench: drive X drive L,fit,motor of X drive L,CS-42 (42CME08-BZ),1,rail bar of X drive L,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+96,bench: drive X drive L,fit,coupling of X drive L,CXJH-C-D19-d5-e6,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 6 mm
+97,bench: drive X drive L,fit,small part of X drive L: retaining ring 8 DIN 471,retaining ring 8 DIN 471,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+98,bench: drive X drive L,fit,small part of X drive L: nut M8x1 DIN 934,nut M8x1 DIN 934,1,rail bar of X drive L,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+99,bench: drive X drive L,screw together,small part of X drive L: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive X drive L,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+100,bench: drive X drive L,screw together,small part of X drive L: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive X drive L,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+101,bench: drive X drive L,screw together,nut of X drive L,,,bench: drive X drive L,,,4 x M4,4,no list has them,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+102,bench: drive X drive L,screw together,rail bar of X drive L,,,bench: drive X drive L,,,19 x M3,19,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,6.6,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+103,bench: drive X drive L,drive complete,drive X drive L,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+104,bench: drive X drive R,lay down,rail bar of X drive R,N16_X1_X_drive_R_rail,1,,,,,,,,,,,,,0.48,,Stages/drives.pdf,420,3.0,"drawn steel, 19 threads M3 every 20 mm for the rail, first at 5.0 mm"
+105,bench: drive X drive R,fit,rail of X drive R,MGN9 rail 387 mm,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,387 mm
+106,bench: drive X drive R,fit,carriage of X drive R,MGN9C carriage,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,
+107,bench: drive X drive R,fit,fixed block of X drive R,N16_X1_X_drive_R_fixed_block,1,rail bar of X drive R,,,,,,,,,,,,0.06,,Stages/drives.pdf,416,3.0,"aluminium 6082, pocket 22 H6 x 14 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 27.4 mm circle, turned 0 degrees from the corners"
+108,bench: drive X drive R,press in,screw bearing of X drive R,BCUC-708-DB,2,rail bar of X drive R,,,,,,,,,,,,,,,,4.0,"matched pair, back to back on the 8 mm journal at the motor"
+109,bench: drive X drive R,fit,ball screw and nut of X drive R,BPGF-C5-10-10,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,"ordered cut for 350.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+110,bench: drive X drive R,fit,nut of X drive R,N16_X1_X_drive_R_nut,1,rail bar of X drive R,,,,,,,,,,,,0.05,,Stages/drives.pdf,419,3.0,"aluminium 7075, bore 24.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M4 x 8 on a 32.4 mm circle, turned 15 degrees from the corners"
+111,bench: drive X drive R,fit,free block of X drive R,N16_X1_X_drive_R_free_block,1,rail bar of X drive R,,,,,,,,,,,,0.03,,Stages/drives.pdf,417,3.0,"aluminium 6082, bore 22 H6 x 7 mm on the outside for one 708 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+112,bench: drive X drive R,press in,free screw bearing of X drive R,BCUC-708-DB,1,rail bar of X drive R,,,,,,,,,,,,,,,,4.0,8 mm journal
+113,bench: drive X drive R,fit,motor plate of X drive R,N16_X1_X_drive_R_motor_plate,1,rail bar of X drive R,,,,,,,,,,,,0.05,,Stages/drives.pdf,418,3.0,"aluminium 8 mm, closes the bearing pocket: hole 18.5 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+114,bench: drive X drive R,fit,motor of X drive R,CS-42 (42CME08-BZ),1,rail bar of X drive R,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+115,bench: drive X drive R,fit,pulley of X drive R,CBTH-AH1-S3M100-20-d5,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+116,bench: drive X drive R,fit,pulley of X drive R,CBTH-AH1-S3M100-20-d6,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 6 mm bore, on the screw"
+117,bench: drive X drive R,put the belt on,belt of X drive R,CDTC-P1-S3M-100-150,1,rail bar of X drive R,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 45 mm, the model has 45.0 mm"
+118,bench: drive X drive R,fit,small part of X drive R: retaining ring 8 DIN 471,retaining ring 8 DIN 471,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+119,bench: drive X drive R,fit,small part of X drive R: nut M8x1 DIN 934,nut M8x1 DIN 934,1,rail bar of X drive R,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+120,bench: drive X drive R,fit,belt cover of X drive R,N16_X1_X_drive_R_belt_cover,1,rail bar of X drive R,,,,,,,,,,,,0.02,,Stages/drives.pdf,415,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+121,bench: drive X drive R,screw together,small part of X drive R: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive X drive R,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+122,bench: drive X drive R,screw together,small part of X drive R: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive X drive R,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+123,bench: drive X drive R,screw together,small part of X drive R: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive X drive R,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+124,bench: drive X drive R,screw together,nut of X drive R,,,bench: drive X drive R,,,4 x M4,4,no list has them,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+125,bench: drive X drive R,screw together,rail bar of X drive R,,,bench: drive X drive R,,,19 x M3,19,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,6.6,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+126,bench: drive X drive R,drive complete,drive X drive R,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+127,bench: drive Y linear motor L,lay down,rail bar of Y linear motor L,N16_Y3_Y_linear_motor_L_rail,1,,,,,,,,,,,,,0.58,,Stages/drives.pdf,421,3.0,"drawn steel, 24 threads M3 every 20 mm for the rail, first at 5.0 mm"
+128,bench: drive Y linear motor L,fit,rail of Y linear motor L,MGN9 rail 472 mm,1,rail bar of Y linear motor L,,,,,,,,,,,,,,,,2.0,472 mm
+129,bench: drive Y linear motor L,fit,carriage of Y linear motor L,MGN9C carriage,1,rail bar of Y linear motor L,,,,,,,,,,,,,,,,2.0,
+130,bench: drive Y linear motor L,screw together,rail bar of Y linear motor L,,,bench: drive Y linear motor L,,,24 x M3,24,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,8.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+131,bench: drive Y linear motor L,drive complete,drive Y linear motor L,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+132,bench: drive Y linear motor R,lay down,rail bar of Y linear motor R,N16_Y3_Y_linear_motor_R_rail,1,,,,,,,,,,,,,1.00,,Stages/drives.pdf,423,3.0,"drawn steel, 13 threads M3 every 40 mm for the rail, first at 7.5 mm"
+133,bench: drive Y linear motor R,fit,rail of Y linear motor R,MGN15 rail 502 mm,1,rail bar of Y linear motor R,,,,,,,,,,,,,,,,2.0,502 mm
+134,bench: drive Y linear motor R,fit,carriage of Y linear motor R,MGN15H carriage,1,rail bar of Y linear motor R,,,,,,,,,,,,,,,,2.0,
+135,bench: drive Y linear motor R,fit,gearbox of Y linear motor R,TG40-G5,1,rail bar of Y linear motor R,,,,,,,,,,,,,,,,2.0,5:1
+136,bench: drive Y linear motor R,fit,motor of Y linear motor R,A6-100W (A6-EC100L2A1-M17),1,rail bar of Y linear motor R,,,,,,,,,,,,,,Motors/README.md,,2.0,
+137,bench: drive Y linear motor R,fit,rack of Y linear motor R,N16_Y3_Y_linear_motor_R_rack,1,rail bar of Y linear motor R,,,,,,,,,,,,0.43,,Stages/drives.pdf,422,3.0,"module 1 rack, cut to length, mounting holes drilled"
+138,bench: drive Y linear motor R,fit,rack of Y linear motor R,CALB-C2-JQ-1.0-500-GA,1,rail bar of Y linear motor R,,,,,,,,,,,,,,,,2.0,"module 1, cut to 459 mm, own mounting holes"
+139,bench: drive Y linear motor R,fit,pinion of Y linear motor R,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of Y linear motor R,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+140,bench: drive Y linear motor R,screw together,rail bar of Y linear motor R,,,bench: drive Y linear motor R,,,13 x M3,13,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,4.5,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+141,bench: drive Y linear motor R,drive complete,drive Y linear motor R,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+142,bench: small parts of the actuators,lay down,bearing 3x8x3 (MR83),bearing 3x8x3 (MR83),8,,,,,,,,,,,,,,,,,2.0,
+143,bench: small parts of the actuators,fit,bearing 4x13x5 (624),bearing 4x13x5 (624),1,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+144,bench: small parts of the actuators,fit,"compression spring 7x0.9x45, about 2 N/mm","compression spring 7x0.9x45, about 2 N/mm",1,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+145,bench: small parts of the actuators,fit,dowel pin 3x14,dowel pin 3x14,4,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+146,bench: small parts of the actuators,fit,dowel pin 4x16,dowel pin 4x16,3,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+147,bench: small parts of the actuators,fit,dowel pin 5x16,dowel pin 5x16,1,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+148,bench: small parts of the actuators,fit,extension spring 4x0.4x20,extension spring 4x0.4x20,2,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+149,bench: small parts of the actuators,fit,nut M4,nut M4,1,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+150,bench: small parts of the actuators,fit,"shoulder screw 6x10 M5, low head, with wave washer","shoulder screw 6x10 M5, low head, with wave washer",4,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+151,bench: small parts of the actuators,fit,spring pin 2x10,spring pin 2x10,6,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+152,bench: small parts of the actuators,fit,bush 6x10x10,bush 6x10x10,4,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+153,bench: small parts of the actuators,fit,pin 6h6x29,pin 6h6x29,2,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
+154,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+155,bench: small parts of the actuators,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: small parts of the actuators,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
+156,bench: unit N16_print_bar,lay down,bar,feeds_N16_print_bar_bar,1,,,,,,,,,,,,,0.20,,Units/feeds.pdf,322,3.0,
+157,bench: unit N16_print_bar,fit,clamp strip,feeds_N16_print_bar_clamp_strip,1,bar,,,,,,,,,,,,0.07,,Units/feeds.pdf,324,3.0,
+158,bench: unit N16_print_bar,fit,blade,feeds_N16_print_bar_blade,1,bar,,,,,,,,,,,,0.01,,Units/feeds.pdf,323,3.0,
+159,bench: unit N16_print_bar,fit,end left,feeds_N16_print_bar_end_left,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,325,3.0,
+160,bench: unit N16_print_bar,fit,end right,feeds_N16_print_bar_end_right,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,326,3.0,
+161,bench: unit N16_print_bar,screw together,M3x10 countersunk,M3x10 countersunk,5,bench: unit N16_print_bar,,,5 x M3x10 countersunk,5,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.8,
+162,bench: unit N16_print_bar,screw together,M3x8,M3x8,2,bench: unit N16_print_bar,,,2 x M3x8,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+163,bench: unit N16_print_bar,screw together,M5x20,M5x20,2,bench: unit N16_print_bar,,,2 x M5x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+164,bench: unit N16_print_bar,unit complete,unit N16_print_bar,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+165,bench: unit N16_projector,lay down,housing,feeds_N16_projector_housing,1,,,,,,,,,,,,,0.49,,Units/feeds.pdf,327,3.0,
+166,bench: unit N16_projector,fit,lid,feeds_N16_projector_lid,1,housing,,,,,,,,,,,,0.08,,Units/feeds.pdf,329,3.0,
+167,bench: unit N16_projector,fit,film frame,feeds_N16_projector_film_frame,1,housing,,,,,,,,,,,,0.01,,Units/feeds.pdf,328,3.0,
+168,bench: unit N16_projector,fit,lens M12 16 mm,lens M12 16 mm,1,housing,,,,,,,,,,,,,,,,2.0,
+169,bench: unit N16_projector,fit,LED 10 W white on star board,LED 10 W white on star board,1,housing,,,,,,,,,,,,,,,,2.0,
+170,bench: unit N16_projector,fit,"condenser lens 25 mm, f 25 mm","condenser lens 25 mm, f 25 mm",1,housing,,,,,,,,,,,,,,,,2.0,
+171,bench: unit N16_projector,fit,"stripe film 20 lines per mm, on order","stripe film 20 lines per mm, on order",1,housing,,,,,,,,,,,,,,,,2.0,
+172,bench: unit N16_projector,fit,insert M3x5.7 for heat,insert M3x5.7 for heat,4,housing,,,,,,,,,,,,,,,,2.0,
+173,bench: unit N16_projector,screw together,M3x10,M3x10,4,bench: unit N16_projector,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+174,bench: unit N16_projector,screw together,M5x16,M5x16,4,bench: unit N16_projector,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+175,bench: unit N16_projector,unit complete,unit N16_projector,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+176,bench: unit N16_wiper,lay down,bar,feeds_N16_wiper_bar,1,,,,,,,,,,,,,0.10,,Units/feeds.pdf,321,3.0,
+177,bench: unit N16_wiper,fit,"foam strip 3x26 mm, self-adhesive, 0.2 m","foam strip 3x26 mm, self-adhesive, 0.2 m",1,bar,,,,,,,,,,,,,,,,2.0,
+178,bench: unit N16_wiper,fit,"microfibre fleece 26x200 mm, self-adhesive","microfibre fleece 26x200 mm, self-adhesive",20,bar,,,,,,,,,,,,,,,,2.0,
+179,bench: unit N16_wiper,unit complete,unit N16_wiper,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+180,machine,take from the bench,drive X drive R,,,,,,,,,,,,,,,2.72,,,,3.0,
+181,machine,put in place,rail of X drive R,,,drive X drive R,,above,,,,,,,,,,0.49,,,,3.0,
+182,machine,take from the bench,drive X drive L,,,,,,,,,,,,,,,2.72,,,,3.0,
+183,machine,put in place,rail of X drive L,,,drive X drive L,,above,,,,,,,,,,0.49,,,,3.0,
+184,machine,lay down,Registration scope,IMX335-USB,1,,,,,,,,,,,,,0.34,,,,3.0,
+185,machine,glue,Scope arm,N16_026,1,Registration scope,,above,,,joint N16-E035,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.15,,Machines/N16/drawings.pdf,11,5.0,
+186,machine,lay down,Lift plate body 1,N16_049,1,,,,,,,,,,,,,4.39,,Machines/N16/drawings.pdf,24,3.0,
+187,machine,put in place,Backup jack,,,Lift plate body 1,,above,,,,,,,,,,0.40,,,,3.0,
+188,machine,lay down,Cassette hanger R,N16_029,1,,,,,,,,,,,,,2.33,,Machines/N16/drawings.pdf,15,3.0,
+189,machine,glue,Foil (drawn in Stencils/),N16_022,1,Cassette hanger R,,the front,,,joint N16-E030,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Machines/N16/drawings.pdf,10,5.0,
+190,machine,put in place,motor of X drive L,,,drive X drive L,,above,,,,,,,,,,0.09,,,,3.0,
+191,machine,take from the bench,drive Wipe drive,,,,,,,,,,,,,,,5.04,,,,5.0,
+192,machine,put in place,motor of Wipe drive,,,drive Wipe drive,,above,,,,,,,,,,0.75,,,,3.0,
+193,machine,take from the bench,drive Print rail,,,,,,,,,,,,,,,0.12,,,,3.0,
+194,machine,put in place,rail of Print rail,,,drive Print rail,,above,,,,,,,,,,0.09,,,,3.0,
+195,machine,put in place,cover of X drive R,,,drive X drive R,,above,,,,,,,,,,0.02,,,,3.0,
+196,machine,take from the bench,drive Y linear motor R,,,,,,,,,,,,,,,1.16,,,,3.0,
+197,machine,put in place,band of Y linear motor R,,,drive Y linear motor R,,around it,,,,,,,,,,0.01,,,,3.0,
+198,machine,put in place,rail of Y linear motor R,,,drive Y linear motor R,,the front,,,,,,,,,,1.05,,,,3.0,
+199,machine,put in place,rack of Y linear motor R,,,drive Y linear motor R,,above,,,,,,,,,,0.43,,,,3.0,
+200,machine,take from the bench,drive Lift stage R,,,,,,,,,,,,,,,0.15,,,,3.0,
+201,machine,put in place,band of Lift stage R,,,drive Lift stage R,,around it,,,,,,,,,,0.03,,,,3.0,
+202,machine,put in place,rail of Lift stage R,,,drive Lift stage R,,above,,,,,,,,,,0.05,,,,3.0,
+203,machine,put in place,rack of Lift stage R,,,drive Lift stage R,,above,,,,,,,,,,0.05,,,,3.0,
+204,machine,join,bracket J438 (carriage of Lift stage R),J438,1,drive Lift stage R,,above,,,brackets 7,,,,,,,0.02,,Stages/brackets.pdf,444,3.0,"two M3 carry the load. The turning moment goes into two ears that hold the carriage on both sides: a pair of forces 29 mm apart on 6 x 12 mm of aluminium at 60 MPa allowed. Mill the pocket 0.02 mm wider than the carriage, set it with paste"
+205,machine,lay down,bracket J436 (motor of Lift stage L),J436,1,,,,,,,,,,,,,0.18,,Stages/brackets.pdf,442,3.0,
+206,machine,join,pinion of Lift stage L,,,bracket J436 (motor of Lift stage L),,above,,,brackets 4,,,,,,,0.15,,,,3.0,"worm drive band clamp 12 mm, for 73 to 89 mm diameter, round the gearhead and through the slots of the bracket"
+207,machine,put in place,band of Lift stage L,,,drive Lift stage L,,around it,,,,,,,,,,0.03,,,,3.0,
+208,machine,put in place,rail of Lift stage L,,,drive Lift stage L,,above,,,,,,,,,,0.05,,,,3.0,
+209,machine,join,bracket J504 (carriage of Lift stage L),J504,1,drive Lift stage L,,above,,,brackets 6,,,,,,,0.02,,Stages/brackets.pdf,440,3.0,"two M3 carry the load. The turning moment goes into two ears that hold the carriage on both sides: a pair of forces 29 mm apart on 6 x 12 mm of aluminium at 60 MPa allowed. Mill the pocket 0.02 mm wider than the carriage, set it with paste"
+210,machine,lay down,bracket J428 (rack of Y linear motor R),J428,1,,,,,,,,,,,,,1.53,,Stages/brackets.pdf,433,3.0,
+211,machine,lay down,bracket J429 (rail of Y linear motor R),J429,1,,,,,,,,,,,,,0.09,,Stages/brackets.pdf,434,3.0,
+212,machine,glue,Fork clamp L,N16_011,1,bracket J428 (rack of Y linear motor R),,above,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.49,,Machines/N16/drawings.pdf,3,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 6x12 mm. Leave it overnight"
+213,machine,join,bracket J426 (motor of Y linear motor R),J426,1,drive Y linear motor R,,the right,,,brackets 2,,,,,,,0.15,,Stages/brackets.pdf,431,3.0,"2 stainless ball lock ties 7.9 mm, at least 236 mm long, pulled with the tension tool, round the gearhead and through the slots of the bracket"
+214,machine,glue,bracket J425 (tie to Fork tie of Y linear motor L),J425,1,Fork clamp L,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Stages/brackets.pdf,429,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x26 mm. Leave it overnight"
+215,machine,screw on,bracket J415 (nut of X drive L),J415,1,nut of X drive L,,above,2 x M4x12,2,brackets 8,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.06,,Stages/brackets.pdf,419,1.7,
+216,machine,screw on,bracket J418 (nut of X drive R),J418,1,nut of X drive R,,above,1 x M4x16,1,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.06,,Stages/brackets.pdf,422,1.4,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+217,machine,more screws,J418,,,nut of X drive R,,,1 x M4x12,1,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+218,machine,screw on,bracket J422 (unit of Wipe drive),J422,1,unit of Wipe drive,,above,2 x M5x10,2,brackets 12,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.23,,Stages/brackets.pdf,426,1.7,threads of the bought part
+219,machine,screw on,bracket J431 (carriage of Print rail),J431,1,carriage of Print rail,,the front,4 x M3x12,4,brackets 13,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,436,2.4,threads of the bought part
+220,machine,put in place,screw line of Print rail,,,drive Print rail,,the front,,,,,,,,,,0.85,,,,3.0,
+221,machine,screw on,bracket J432 (fixed block of Print rail),J432,1,fixed block of Print rail,,above,4 x M4x16,4,brackets 14,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.15,,Stages/brackets.pdf,437,2.4,
+222,machine,screw on,bracket J433 (free block of Print rail),J433,1,free block of Print rail,,above,2 x M4x16,2,brackets 15,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.16,,Stages/brackets.pdf,438,1.7,
+223,machine,screw on,bracket J414 (carriage of X drive L),J414,1,carriage of X drive L,,above,4 x M3x12,4,brackets 17,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,Stages/brackets.pdf,418,1.4,threads of the bought part
+224,machine,take from the bench,Theta table,,,,,,,,,,,,,,,6.34,,,,5.0,
+225,machine,screw on,bracket J415 (nut of X drive L),,,Theta table,"bracket J414 (carriage of X drive L), drive X drive L",the front,4 x M4x12,4,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,3.37,,,,2.4,
+226,machine,screw on,bracket J416 (rail of X drive L),J416,1,rail of X drive L,,the left,4 x M5x12,4,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.02,,Stages/brackets.pdf,420,2.4,
+227,machine,screw on,bracket J417 (carriage of X drive R),J417,1,carriage of X drive R,,above,4 x M3x12,4,brackets 21,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,Stages/brackets.pdf,421,1.4,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+228,machine,screw on,bracket J418 (nut of X drive R),,,Theta table,"bracket J417 (carriage of X drive R), drive X drive R",the left,2 x M5x16,2,brackets 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,3.29,,,,1.7,"after step 9 of brackets.csv, or a part would stand in the way"
+229,machine,more screws,J418,,,Theta table,,,1 x M5x20,1,brackets 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"after step 9 of brackets.csv, or a part would stand in the way"
+230,machine,lay down,Skid body 1,N16_027,1,,,,,,,,,,,,,14.47,,Parts/weldments.pdf,34,5.0,
+231,machine,screw on,free block of X drive L,,,Skid body 1,"Theta table, bracket J414 (carriage of X drive L), bracket J415 (nut of X drive L), bracket J416 (rail of X drive L), bracket J417 (carriage of X drive R), bracket J418 (nut of X drive R), drive X drive R",above,2 x M3x12,2,brackets 9,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,13.01,,,,3.7,
+232,machine,more screws,Skid body 1,,,free block of X drive R,,,2 x M3x12,2,brackets 11,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+233,machine,screw on,Bridge,N16_033,1,Skid body 1,,above,4 x M5x25,4,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,16.24,two people or crane,Machines/N16/drawings.pdf,16,4.4,
+234,machine,more screws,fixed block of X drive L,,,Skid body 1,,,2 x M3x16,2,brackets 20,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
+235,machine,screw on,bracket J419 (rail of X drive R),J419,1,rail of X drive R,,"the left, the last 25 mm from the front",4 x M5x12,4,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.02,,Stages/brackets.pdf,423,2.4,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+236,machine,more screws,fixed block of X drive R,,,Skid body 1,,,2 x M3x12,2,brackets 24,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+237,machine,fix the first rail,X drive R,,,X drive L,,,,,brackets 25,,,,,,,,,,,15,pair N16/X1: only X drive L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+238,machine,run the travel,X drive R,,,X drive L,,,,,brackets 26,,,,,,,,,,,15,"pair N16/X1: drives without power, a lift held from below. X drive R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. X drive R finds its own place"
+239,machine,tighten the second rail,X drive R,,,X drive L,,,,,brackets 27,,,,,,,,,,,15,"pair N16/X1: stop the driven part at each screw place of X drive R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+240,machine,shim,X drive R,,,X drive L,,,,,brackets 28,,,,,,,,,,,15,"pair N16/X1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under X drive R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of X drive L"
+241,machine,glue,X drive R,,,X drive L,,,,,brackets 29,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N16/X1: last of all: a bead of toughened epoxy along the edges of X drive R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+242,machine,put in place,motor of X drive R,,,drive X drive R,,the front,,,,,,,,,,0.05,,,,3.0,
+243,machine,screw on,bracket J420 (carriage of Wipe drive),J420,1,carriage of Wipe drive,,above,4 x M5x16 with washers 1 mm,4,brackets 30,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.08,,Stages/brackets.pdf,424,2.4,threads of the bought part
+244,machine,screw on,N16_wiper bar,,,bracket J420 (carriage of Wipe drive),,the front,2 x M3x12,2,brackets 31,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.17,,,,1.7,
+245,machine,screw on,bracket J421 (unit of Wipe drive),J421,1,unit of Wipe drive,,above,2 x M5x10,2,brackets 32,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.25,,Stages/brackets.pdf,425,1.7,threads of the bought part
+246,machine,screw on,Cassette hanger L,N16_028,1,bracket J421 (unit of Wipe drive),,above,1 x M5x20,1,brackets 33,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.33,,Machines/N16/drawings.pdf,14,1.4,
+247,machine,more screws,J421,,,Cassette hanger L,,,1 x M5x16,1,brackets 33,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+248,machine,screw on,Cassette hanger R,,,bracket J422 (unit of Wipe drive),Foil (drawn in Stencils/),the right,2 x M4x16,2,brackets 34,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.39,,,,1.7,
+249,machine,more screws,J422,,,Cassette hanger R,,,2 x M4x12,2,brackets 34,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+250,machine,take from the bench,drive Y linear motor L,,,,,,,,,,,,,,,0.60,,,,3.0,
+251,machine,screw on,bracket J423 (carriage of Y linear motor L),J423,1,carriage of Y linear motor L,,above,2 x M3x12,2,brackets 35,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,427,1.7,threads of the bought part
+252,machine,screw on,bracket J424 (rail of Y linear motor L),J424,1,rail of Y linear motor L,,the front,2 x M5x16,2,brackets 36,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.04,,Stages/brackets.pdf,428,1.7,
+253,machine,screw on,Fork tie,N16_048,1,bracket J425 (tie to Fork tie of Y linear motor L),,above,2 x M5x20,2,brackets 37,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.20,,Machines/N16/drawings.pdf,23,1.7,
+254,machine,screw on,bracket J503 (carriage of Y linear motor R),J503,1,carriage of Y linear motor R,,the front,2 x M3x10 with washers 0.5 mm,2,brackets 38,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.01,,Stages/brackets.pdf,430,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+255,machine,screw on,bracket J503 (carriage of Y linear motor R),,,Lift plate body 1,"bracket J426 (motor of Y linear motor R), drive Y linear motor R",above,2 x M3x12,2,brackets 39,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,2.81,,,,1.7,
+256,machine,more screws,J426,,,Lift plate body 2,,,1 x M4x16,1,brackets 40,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+257,machine,more screws,J426,,,Lift plate body 2,,,1 x M4x12,1,brackets 40,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+258,machine,screw on,bracket J427 (rack of Y linear motor R),J427,1,rack of Y linear motor R,,above,1 x M5x20,1,brackets 41,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.04,,Stages/brackets.pdf,432,1.4,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+259,machine,more screws,J427,,,rack of Y linear motor R,,,1 x M5x16,1,brackets 41,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+260,machine,screw on,Fork clamp R,N16_012,1,bracket J427 (rack of Y linear motor R),,the front,1 x M5x16,1,brackets 42,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.49,,Machines/N16/drawings.pdf,4,1.4,
+261,machine,more screws,J427,,,Fork clamp R,,,1 x M5x20,1,brackets 42,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+262,machine,screw on,bracket J428 (rack of Y linear motor R),,,rack of Y linear motor R,"Fork clamp L, Fork tie, bracket J425 (tie to Fork tie of Y linear motor L)",the left,2 x M5x12,2,brackets 43,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,2.36,,,,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+263,machine,more screws,J429,,,rail of Y linear motor R,,,1 x M5x12,1,brackets 44,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+264,machine,more screws,J429,,,rail of Y linear motor R,,,1 x M5x16,1,brackets 44,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+265,machine,screw on,bracket J430 (rail of Y linear motor R),J430,1,rail of Y linear motor R,,the right,2 x M4x16,2,brackets 45,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.10,,Stages/brackets.pdf,435,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+266,machine,more screws,Fork clamp R,,,J430,,,2 x M5x20,2,brackets 46,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+267,machine,screw on,Pressure servo,,,bracket J431 (carriage of Print rail),,above,4 x M3x12,4,brackets 47,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.45,,,,2.4,
+268,machine,more screws,Pressure servo,,,nut of Print rail,,,1 x M5x16,1,brackets 48,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+269,machine,more screws,Pressure servo,,,nut of Print rail,,,1 x M5x20,1,brackets 48,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+270,machine,screw on,Scope arm,,,rail of Print rail,Registration scope,above,2 x M5x16,2,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.49,,,,1.7,
+271,machine,screw on,bracket J432 (fixed block of Print rail),,,Cassette hanger L,"Pressure servo, Registration scope, Scope arm, bracket J431 (carriage of Print rail), bracket J433 (free block of Print rail), drive Print rail",above,4 x M4x12,4,brackets 50,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.38,,,,2.4,
+272,machine,more screws,J433,,,J421+J422,,,2 x M4x16,2,brackets 51,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+273,machine,screw on,bracket J434 (tie to Registration scope of Print rail),J434,1,Registration scope,,above,2 x M5x20,2,brackets 52,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.05,,Stages/brackets.pdf,439,1.7,
+274,machine,more screws,J434,,,Cassette hanger L,,,2 x M3x12,2,brackets 53,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
+275,machine,screw on,bracket J504 (carriage of Lift stage L),,,Lift plate body 1,"bracket J436 (motor of Lift stage L), drive Lift stage L",above,3 x M3x16,3,brackets 54,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.43,,,,2.0,
+276,machine,take from the bench,drive Lift stage L,,,,,,,,,,,,,,,0.05,,,,3.0,
+277,machine,screw on,bracket J435 (rack of Lift stage L),J435,1,rack of Lift stage L,,above,2 x M3x16,2,brackets 55,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.02,,Stages/brackets.pdf,441,1.7,
+278,machine,screw on,bracket J435 (rack of Lift stage L),,,rail of Y linear motor L,drive Lift stage L,above,2 x M4x12,2,brackets 56,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.07,,,,1.7,
+279,machine,fix the first rail,Y linear motor R,,,Y linear motor L,,,,,brackets 57,,,,,,,,,,,15,pair N16/Y3: only Y linear motor L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+280,machine,run the travel,Y linear motor R,,,Y linear motor L,,,,,brackets 58,,,,,,,,,,,15,"pair N16/Y3: drives without power, a lift held from below. Y linear motor R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor R finds its own place"
+281,machine,tighten the second rail,Y linear motor R,,,Y linear motor L,,,,,brackets 59,,,,,,,,,,,15,"pair N16/Y3: stop the driven part at each screw place of Y linear motor R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+282,machine,shim,Y linear motor R,,,Y linear motor L,,,,,brackets 60,,,,,,,,,,,15,"pair N16/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor L"
+283,machine,glue,Y linear motor R,,,Y linear motor L,,,,,brackets 61,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N16/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+284,machine,screw on,Turn plate,N16_044,1,bracket J436 (motor of Lift stage L),,the front,2 x M4x12,2,brackets 62,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,3.73,,Machines/N16/drawings.pdf,21,1.7,
+285,machine,put in place,rack of Lift stage L,,,drive Lift stage L,"bracket J423 (carriage of Y linear motor L), bracket J424 (rail of Y linear motor L), bracket J435 (rack of Lift stage L), drive Y linear motor L",the back,,,,,,,,,,0.77,,,,3.0,
+286,machine,screw on,bracket J437 (rail of Lift stage L),J437,1,rail of Lift stage L,,the front,2 x M4x16,2,brackets 63,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,Stages/brackets.pdf,443,0.7,
+287,machine,screw on,bracket J438 (carriage of Lift stage R),,,Lift plate body 1,drive Lift stage R,the right,3 x M3x16,3,brackets 64,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.30,,,,2.0,
+288,machine,screw on,bracket J439 (rack of Lift stage R),J439,1,rack of Lift stage R,,the back,2 x M3x12,2,brackets 65,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.04,,Stages/brackets.pdf,445,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/Z6"
+289,machine,more screws,J439,,,Lift plate body 2,,,2 x M5x20,2,brackets 66,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+290,machine,join,bracket J440 (motor of Lift stage R),J440,1,drive Lift stage R,,the right,,,brackets 5,,,,,,,0.17,,Stages/brackets.pdf,446,3.0,"worm drive band clamp 12 mm, for 73 to 89 mm diameter, round the gearhead and through the slots of the bracket"
+291,machine,more screws,Turn plate,,,J440,,,4 x M5x12,4,brackets 67,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,1.4,
+292,machine,screw on,bracket J441 (rail of Lift stage R),J441,1,rail of Lift stage R,,the right,2 x M4x16,2,brackets 68,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,Stages/brackets.pdf,447,0.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/Z6"
+293,machine,fix the first rail,Lift stage R,,,Lift stage L,,,,,brackets 69,,,,,,,,,,,15,pair N16/Z6: only Lift stage L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+294,machine,run the travel,Lift stage R,,,Lift stage L,,,,,brackets 70,,,,,,,,,,,15,"pair N16/Z6: drives without power, a lift held from below. Lift stage R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lift stage R finds its own place"
+295,machine,tighten the second rail,Lift stage R,,,Lift stage L,,,,,brackets 71,,,,,,,,,,,15,"pair N16/Z6: stop the driven part at each screw place of Lift stage R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+296,machine,shim,Lift stage R,,,Lift stage L,,,,,brackets 72,,,,,,,,,,,15,"pair N16/Z6: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Lift stage R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lift stage L"
+297,machine,glue,Lift stage R,,,Lift stage L,,,,,brackets 73,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N16/Z6: last of all: a bead of toughened epoxy along the edges of Lift stage R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+298,machine,screw on,Sole plate,N16_035,1,Skid body 1,,the front,16 x M5x16,16,brackets 74,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.3,,,,18.74,two people or crane,Machines/N16/drawings.pdf,18,8.6,
+299,machine,hold in place,Land 7 Skid L,N16_037,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N16/drawings.pdf,19,3.0,
+300,machine,screw on,Land 7 Skid L,N16_036,1,Sole plate,,above,4 x M4x20,4,brackets 75,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N16/drawings.pdf,19,2.4,
+301,machine,hold in place,Land 20 Brace R,N16_043,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N16/drawings.pdf,20,3.0,
+302,machine,screw on,Land 20 Brace R,N16_042,1,Sole plate,,above,4 x M4x20,4,brackets 76,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N16/drawings.pdf,20,2.4,
+303,machine,hold in place,Land 18 Skid R,N16_039,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N16/drawings.pdf,19,3.0,
+304,machine,screw on,Land 18 Skid R,N16_038,1,Sole plate,,above,4 x M4x20,4,brackets 77,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N16/drawings.pdf,19,2.4,
+305,machine,hold in place,Land 9 Brace L,N16_040,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N16/drawings.pdf,20,3.0,
+306,machine,screw on,Land 9 Brace L,N16_041,1,Sole plate,,above,4 x M4x20,4,brackets 78,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N16/drawings.pdf,20,2.4,
+307,machine,more screws,Rear column L,,,Bridge,,,4 x M6x25,4,brackets 79,from below,"torque wrench, hex bit 5 mm",6.5,,,,,,,,1.4,
+308,machine,screw on,Cassette hanger R,,,Bridge,"Cassette hanger L, Foil (drawn in Stencils/), Pressure servo, Registration scope, Scope arm, bracket J420 (carriage of Wipe drive), bracket J421 (unit of Wipe drive), bracket J422 (unit of Wipe drive), bracket J431 (carriage of Print rail), bracket J432 (fixed block of Print rail), bracket J433 (free block of Print rail), bracket J434 (tie to Registration scope of Print rail), drive Print rail, drive Wipe drive, unit N16_wiper",the front,2 x M4x20,2,brackets 80,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,13.68,,,,3.7,
+309,machine,more screws,Cassette hanger L,,,Bridge,,,2 x M4x20,2,brackets 81,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+310,machine,screw on,SPI camera,IMX708-M12,1,Bridge,,the front,2 x M4x16,2,brackets 82,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,1.39,,,,1.7,
+311,machine,screw on,Service block,N16_034,1,Bridge,,above,2 x M4x20,2,brackets 83,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.69,,Machines/N16/drawings.pdf,17,1.7,
+312,machine,lay down,Pin plate,N16_006,1,,,,,,,,,,,,,0.34,,Machines/N16/drawings.pdf,1,3.0,
+313,machine,screw on,Support R-1,N16_009,1,Pin plate,,above,1 x M2.5x12,1,brackets 84,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N16/drawings.pdf,2,0.5,
+314,machine,screw on,Support R1,N16_010,1,Pin plate,,above,1 x M2.5x12,1,brackets 85,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N16/drawings.pdf,2,0.5,
+315,machine,screw on,Support L1,N16_008,1,Pin plate,,above,1 x M2.5x12,1,brackets 86,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N16/drawings.pdf,2,0.5,
+316,machine,screw on,Support L-1,N16_007,1,Pin plate,,above,1 x M2.5x12,1,brackets 87,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N16/drawings.pdf,2,0.5,
+317,machine,fit after its drawing,Backup jack well,N16_047,1,,,,,,,,,,,,,0.28,,Machines/N16/drawings.pdf,22,3.0,
+318,machine,fit after its drawing,Spacer N16-LA4-A3a,N16_S01,1,,,,,,,,,,,,,,,Machines/N16/parts.csv,,2.0,
+319,machine,fit after its drawing,Spacer N16-LA5-A3b,N16_S02,1,,,,,,,,,,,,,,,Machines/N16/parts.csv,,2.0,
+320,machine,more screws,Lift plate body 1,,,Backup jack,,,3 x M4x10,3,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
+321,tools and test pieces,lay in,Brace L,N16_013,1,,,,,,,,,,,,,0.08,,Machines/N16/drawings.pdf,5,3.0,not fastened to the machine
+322,tools and test pieces,lay in,Brace R,N16_014,1,,,,,,,,,,,,,0.08,,Machines/N16/drawings.pdf,5,3.0,not fastened to the machine
+323,tools and test pieces,lay in,Lug L,N16_015,1,,,,,,,,,,,,,0.14,,Machines/N16/drawings.pdf,6,3.0,not fastened to the machine
+324,tools and test pieces,lay in,Lug R,N16_016,1,,,,,,,,,,,,,0.14,,Machines/N16/drawings.pdf,7,3.0,not fastened to the machine
+325,tools and test pieces,lay in,Skid L,N16_017,1,,,,,,,,,,,,,0.13,,Machines/N16/drawings.pdf,8,3.0,not fastened to the machine
+326,tools and test pieces,lay in,Skid R,N16_018,1,,,,,,,,,,,,,0.13,,Machines/N16/drawings.pdf,9,3.0,not fastened to the machine
+327,tools and test pieces,lay in,Board,WORK PIECE,1,,,,,,,,,,,,,0.07,,,,3.0,not fastened to the machine
+328,tools and test pieces,lay in,jig J20,Jigs_J20,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+329,tools and test pieces,screw together,Skid L,,,Board,,,2 x M2.5x6,2,not in brackets.csv 1,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+330,tools and test pieces,screw together,Skid R,,,Board,,,2 x M2.5x6,2,not in brackets.csv 2,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+331,tools and test pieces,screw together,Brace L,,,Skid L,,,1 x M4x16,1,not in brackets.csv 3,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+332,tools and test pieces,screw together,Brace L,,,Skid R,,,1 x M4x16,1,not in brackets.csv 4,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+333,tools and test pieces,screw together,Brace R,,,Skid L,,,1 x M4x16,1,not in brackets.csv 5,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+334,tools and test pieces,screw together,Brace R,,,Skid R,,,1 x M4x16,1,not in brackets.csv 6,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+335,tools and test pieces,screw together,Lug L,,,Skid L,,,3 x M3x12,3,not in brackets.csv 7,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+336,tools and test pieces,screw together,Lug R,,,Skid R,,,3 x M3x12,3,not in brackets.csv 8,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+337,wiring,run and connect the wires,N16,,,,,,,,,,,,,,,,,Machines/N16/schematic.pdf,1,0,wire by wire after Machines/N16/wires.csv. Pull and prove each one

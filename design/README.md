@@ -30,7 +30,9 @@ Drawings, tables, programs and the scripts that make them. **Digital only. Not r
 
 ## A machine folder
 
-Open `README.md` first. `drawings.pdf` has one sheet per made part. `parts.csv` lists everything, `joints.csv` what holds it, `sequence.csv` and `brackets.csv` the order of assembly, `wires.csv` and `schematic.pdf` the wiring, `moves.csv` the motion.
+Open `README.md` first. `drawings.pdf` has one sheet per made part. `parts.csv` lists everything, `joints.csv` what holds it, `brackets.csv` the order of all screws, `sequence.csv` the order in which the drawn units are placed, `wires.csv` and `schematic.pdf` the wiring, `moves.csv` the motion.
+
+Whoever assembles a machine follows one list only: [FirstLine/Assembly](FirstLine/Assembly/README.md). It is made from these files and has part, screws, tool, torque, glue, weight and drawing page in one order.
 
 Coordinates are in mm in the space of the machine: x along the aisle, y into the depth, z up.
 

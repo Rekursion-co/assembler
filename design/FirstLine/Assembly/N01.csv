@@ -1,0 +1,352 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H121 of Part eye,H121,1,Part eye,,,,,,,,,,,,0.01,,Holders/shapes.json,H121,3.0,bore 2 thread 2
+2,bench: sensors,sensor into its holder,holder H122 of Second lift brake,H122,1,Second lift brake,,,,,,,,,,,,,,Holders/shapes.json,H122,2.0,"ring plate for the brake flange, its own holes"
+3,bench: sensors,sensor into its holder,holder H123 of belt column-1,H123,1,belt column-1,,,,,,,,,,,,,,Holders/shapes.json,H123,2.0,
+4,bench: sensors,sensor into its holder,holder H124 of belt column1,H124,1,belt column1,,,,,,,,,,,,,,Holders/shapes.json,H124,2.0,
+5,bench: drive braked servo,lay down,shaft bearing of braked servo,6002-2RS,4,,,,,,,,,,,,,,,,,2.0,"two on each line shaft, in the cheeks"
+6,bench: drive braked servo,fit,line shaft of braked servo,N01_Z6_braked_servo_line_shaft_4,1,shaft bearing of braked servo,,,,,,,,,,,,0.26,,Stages/drives.pdf,308,3.0,"ground steel C45, 15 h6, flat for the set screw, length cut at the machine (drawn 190 mm)"
+7,bench: drive braked servo,fit,gearbox of braked servo,NMRV040-15-B14,1,shaft bearing of braked servo,,,,,,,,,,,,,,,,2.0,worm gearbox 15:1 with an 18 mm shaft out of both sides
+8,bench: drive braked servo,fit,motor of braked servo,A6-400W (A6-EC400H2B1-M17),1,shaft bearing of braked servo,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+9,bench: drive braked servo,fit,second brake of braked servo,RS 194-6347,1,shaft bearing of braked servo,,,,,,,,,,,,,,,,2.0,"16 Nm, 24 V, on the gearbox shaft: holds the load alone"
+10,bench: drive braked servo,fit,coupling of braked servo,CXHG-C-D40-d15-e18,2,shaft bearing of braked servo,,,,,,,,,,,,,,,,2.0,"jaw coupling, gearbox to each line shaft"
+11,bench: drive braked servo,press in,idler bearing of braked servo,6001-2RS,4,shaft bearing of braked servo,,,,,,,,,,,,,,,,4.0,two in each idler
+12,bench: drive braked servo,fit,idler pulley of braked servo,HTD 20-5M-25,2,shaft bearing of braked servo,,,,,,,,,,,,,,,,2.0,"at the foot, on two 6001 bearings"
+13,bench: drive braked servo,fit,pulley of braked servo,HTD 20-5M-25,2,shaft bearing of braked servo,,,,,,,,,,,,,,,,2.0,"20 teeth, 25 mm belt, bored to 14 mm, two set screws and a key"
+14,bench: drive braked servo,put the belt on,belt of braked servo,HTD5M 25 mm PU steel,11,shaft bearing of braked servo,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,"metres, two closed loops of 5.07 m, joined in the clamp. One belt can carry everything"
+15,bench: drive braked servo,drive complete,drive braked servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+16,bench: drive jaw drive-1,lay down,rail bar of jaw drive-1,N01_X2_jaw_drive-1_rail,1,,,,,,,,,,,,,0.07,,Stages/drives.pdf,289,3.0,"aluminium 6082, 8 threads M3 every 20 mm for the rail, first at 5.0 mm"
+17,bench: drive jaw drive-1,fit,rail of jaw drive-1,MGN9 rail 170 mm,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,170 mm
+18,bench: drive jaw drive-1,fit,carriage of jaw drive-1,MGN9H carriage,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,
+19,bench: drive jaw drive-1,fit,fixed block of jaw drive-1,N01_X2_jaw_drive-1_fixed_block,1,rail bar of jaw drive-1,,,,,,,,,,,,0.04,,Stages/drives.pdf,285,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 55 degrees from the corners"
+20,bench: drive jaw drive-1,press in,screw bearing of jaw drive-1,BCUC-706-DF,2,rail bar of jaw drive-1,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+21,bench: drive jaw drive-1,fit,ball screw and nut of jaw drive-1,"own screw S42, 8 x 5, 207 mm",1,rail bar of jaw drive-1,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+22,bench: drive jaw drive-1,fit,nut of jaw drive-1,N01_X2_jaw_drive-1_nut,1,rail bar of jaw drive-1,,,,,,,,,,,,0.03,,Stages/drives.pdf,288,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 30 degrees from the corners"
+23,bench: drive jaw drive-1,fit,free block of jaw drive-1,N01_X2_jaw_drive-1_free_block,1,rail bar of jaw drive-1,,,,,,,,,,,,0.02,,Stages/drives.pdf,286,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+24,bench: drive jaw drive-1,press in,free screw bearing of jaw drive-1,606ZZ,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,4.0,6 mm journal
+25,bench: drive jaw drive-1,fit,motor plate of jaw drive-1,N01_X2_jaw_drive-1_motor_plate,1,rail bar of jaw drive-1,,,,,,,,,,,,0.05,,Stages/drives.pdf,287,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+26,bench: drive jaw drive-1,fit,motor of jaw drive-1,CS-42 (42CME08-BZ),1,rail bar of jaw drive-1,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+27,bench: drive jaw drive-1,fit,pulley of jaw drive-1,CBTH-AH1-S3M100-20-d5,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+28,bench: drive jaw drive-1,fit,pulley of jaw drive-1,CBTH-AH1-S3M100-20-d5,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
+29,bench: drive jaw drive-1,put the belt on,belt of jaw drive-1,CDTC-P1-S3M-100-141,1,rail bar of jaw drive-1,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.0 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 40.5 mm, the model has 40.5 mm"
+30,bench: drive jaw drive-1,fit,small part of jaw drive-1: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+31,bench: drive jaw drive-1,fit,small part of jaw drive-1: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of jaw drive-1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+32,bench: drive jaw drive-1,fit,belt cover of jaw drive-1,N01_X2_jaw_drive-1_belt_cover,1,rail bar of jaw drive-1,,,,,,,,,,,,0.01,,Stages/drives.pdf,284,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+33,bench: drive jaw drive-1,screw together,small part of jaw drive-1: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive jaw drive-1,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+34,bench: drive jaw drive-1,screw together,small part of jaw drive-1: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive jaw drive-1,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+35,bench: drive jaw drive-1,screw together,small part of jaw drive-1: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive jaw drive-1,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+36,bench: drive jaw drive-1,screw together,nut of jaw drive-1,,,bench: drive jaw drive-1,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+37,bench: drive jaw drive-1,screw together,rail bar of jaw drive-1,,,bench: drive jaw drive-1,,,8 x M3,8,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,2.8,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+38,bench: drive jaw drive-1,drive complete,drive jaw drive-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+39,bench: drive jaw drive1,lay down,rail bar of jaw drive1,N01_X3_jaw_drive1_rail,1,,,,,,,,,,,,,0.07,,Stages/drives.pdf,295,3.0,"aluminium 6082, 8 threads M3 every 20 mm for the rail, first at 5.0 mm"
+40,bench: drive jaw drive1,fit,rail of jaw drive1,MGN9 rail 170 mm,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,2.0,170 mm
+41,bench: drive jaw drive1,fit,carriage of jaw drive1,MGN9H carriage,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,2.0,
+42,bench: drive jaw drive1,fit,fixed block of jaw drive1,N01_X3_jaw_drive1_fixed_block,1,rail bar of jaw drive1,,,,,,,,,,,,0.04,,Stages/drives.pdf,292,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 25 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
+43,bench: drive jaw drive1,press in,screw bearing of jaw drive1,BCUC-706-DF,2,rail bar of jaw drive1,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+44,bench: drive jaw drive1,fit,ball screw and nut of jaw drive1,"own screw S40, 8 x 5, 196 mm",1,rail bar of jaw drive1,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+45,bench: drive jaw drive1,fit,nut of jaw drive1,N01_X3_jaw_drive1_nut,1,rail bar of jaw drive1,,,,,,,,,,,,0.03,,Stages/drives.pdf,294,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 0 degrees from the corners"
+46,bench: drive jaw drive1,fit,free block of jaw drive1,N01_X3_jaw_drive1_free_block,1,rail bar of jaw drive1,,,,,,,,,,,,0.02,,Stages/drives.pdf,293,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+47,bench: drive jaw drive1,press in,free screw bearing of jaw drive1,606ZZ,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,4.0,6 mm journal
+48,bench: drive jaw drive1,fit,centring ring of jaw drive1,N01_X3_jaw_drive1_centring_ring,1,rail bar of jaw drive1,,,,,,,,,,,,0.00,,Stages/drives.pdf,290,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+49,bench: drive jaw drive1,fit,coupling housing of jaw drive1,N01_X3_jaw_drive1_coupling_housing,1,rail bar of jaw drive1,,,,,,,,,,,,0.11,,Stages/drives.pdf,291,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+50,bench: drive jaw drive1,fit,motor of jaw drive1,CS-42 (42CME08-BZ),1,rail bar of jaw drive1,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+51,bench: drive jaw drive1,fit,coupling of jaw drive1,CXJH-C-D19-d5-e5,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+52,bench: drive jaw drive1,fit,small part of jaw drive1: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+53,bench: drive jaw drive1,fit,small part of jaw drive1: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of jaw drive1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+54,bench: drive jaw drive1,screw together,small part of jaw drive1: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive jaw drive1,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+55,bench: drive jaw drive1,screw together,small part of jaw drive1: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive jaw drive1,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+56,bench: drive jaw drive1,screw together,nut of jaw drive1,,,bench: drive jaw drive1,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+57,bench: drive jaw drive1,screw together,rail bar of jaw drive1,,,bench: drive jaw drive1,,,8 x M3,8,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,2.8,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+58,bench: drive jaw drive1,drive complete,drive jaw drive1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+59,bench: drive linear motor-1,lay down,rail bar of linear motor-1,N01_Y5_linear_motor-1_rail,1,,,,,,,,,,,,,0.44,,Stages/drives.pdf,301,3.0,"drawn steel, 18 threads M3 every 20 mm for the rail, first at 5.0 mm"
+60,bench: drive linear motor-1,fit,rail of linear motor-1,MGN9 rail 353 mm,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,353 mm
+61,bench: drive linear motor-1,fit,carriage of linear motor-1,MGN9H carriage,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,
+62,bench: drive linear motor-1,fit,fixed block of linear motor-1,N01_Y5_linear_motor-1_fixed_block,1,rail bar of linear motor-1,,,,,,,,,,,,0.04,,Stages/drives.pdf,298,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
+63,bench: drive linear motor-1,press in,screw bearing of linear motor-1,BCUC-706-DF,2,rail bar of linear motor-1,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+64,bench: drive linear motor-1,fit,ball screw and nut of linear motor-1,BPGF-C5-08-10,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,"ordered cut for 305.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+65,bench: drive linear motor-1,fit,nut of linear motor-1,N01_Y5_linear_motor-1_nut,1,rail bar of linear motor-1,,,,,,,,,,,,0.03,,Stages/drives.pdf,300,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 0 degrees from the corners"
+66,bench: drive linear motor-1,fit,free block of linear motor-1,N01_Y5_linear_motor-1_free_block,1,rail bar of linear motor-1,,,,,,,,,,,,0.02,,Stages/drives.pdf,299,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+67,bench: drive linear motor-1,press in,free screw bearing of linear motor-1,606ZZ,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,4.0,6 mm journal
+68,bench: drive linear motor-1,fit,centring ring of linear motor-1,N01_Y5_linear_motor-1_centring_ring,1,rail bar of linear motor-1,,,,,,,,,,,,0.00,,Stages/drives.pdf,296,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+69,bench: drive linear motor-1,fit,coupling housing of linear motor-1,N01_Y5_linear_motor-1_coupling_housing,1,rail bar of linear motor-1,,,,,,,,,,,,0.11,,Stages/drives.pdf,297,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+70,bench: drive linear motor-1,fit,motor of linear motor-1,CS-42 (42CME08-BZ),1,rail bar of linear motor-1,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+71,bench: drive linear motor-1,fit,coupling of linear motor-1,CXJH-C-D19-d5-e5,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+72,bench: drive linear motor-1,fit,small part of linear motor-1: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+73,bench: drive linear motor-1,fit,small part of linear motor-1: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of linear motor-1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+74,bench: drive linear motor-1,screw together,small part of linear motor-1: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive linear motor-1,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+75,bench: drive linear motor-1,screw together,small part of linear motor-1: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive linear motor-1,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+76,bench: drive linear motor-1,screw together,nut of linear motor-1,,,bench: drive linear motor-1,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+77,bench: drive linear motor-1,screw together,rail bar of linear motor-1,,,bench: drive linear motor-1,,,18 x M3,18,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,6.3,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+78,bench: drive linear motor-1,drive complete,drive linear motor-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+79,bench: drive linear motor1,lay down,rail bar of linear motor1,N01_Y5_linear_motor1_rail,1,,,,,,,,,,,,,0.42,,Stages/drives.pdf,307,3.0,"drawn steel, 17 threads M3 every 20 mm for the rail, first at 8.0 mm"
+80,bench: drive linear motor1,fit,rail of linear motor1,MGN9 rail 342 mm,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,342 mm
+81,bench: drive linear motor1,fit,carriage of linear motor1,MGN9C carriage,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,
+82,bench: drive linear motor1,fit,fixed block of linear motor1,N01_Y5_linear_motor1_fixed_block,1,rail bar of linear motor1,,,,,,,,,,,,0.04,,Stages/drives.pdf,304,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
+83,bench: drive linear motor1,press in,screw bearing of linear motor1,BCUC-706-DF,2,rail bar of linear motor1,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+84,bench: drive linear motor1,fit,ball screw and nut of linear motor1,BPGF-C5-08-10,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,"ordered cut for 305.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+85,bench: drive linear motor1,fit,nut of linear motor1,N01_Y5_linear_motor1_nut,1,rail bar of linear motor1,,,,,,,,,,,,0.03,,Stages/drives.pdf,306,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 35 degrees from the corners"
+86,bench: drive linear motor1,fit,free block of linear motor1,N01_Y5_linear_motor1_free_block,1,rail bar of linear motor1,,,,,,,,,,,,0.02,,Stages/drives.pdf,305,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+87,bench: drive linear motor1,press in,free screw bearing of linear motor1,606ZZ,1,rail bar of linear motor1,,,,,,,,,,,,,,,,4.0,6 mm journal
+88,bench: drive linear motor1,fit,centring ring of linear motor1,N01_Y5_linear_motor1_centring_ring,1,rail bar of linear motor1,,,,,,,,,,,,0.00,,Stages/drives.pdf,302,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+89,bench: drive linear motor1,fit,coupling housing of linear motor1,N01_Y5_linear_motor1_coupling_housing,1,rail bar of linear motor1,,,,,,,,,,,,0.11,,Stages/drives.pdf,303,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+90,bench: drive linear motor1,fit,motor of linear motor1,CS-42 (42CME08-BZ),1,rail bar of linear motor1,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+91,bench: drive linear motor1,fit,coupling of linear motor1,CXJH-C-D19-d5-e5,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+92,bench: drive linear motor1,fit,small part of linear motor1: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+93,bench: drive linear motor1,fit,small part of linear motor1: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of linear motor1,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+94,bench: drive linear motor1,screw together,small part of linear motor1: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive linear motor1,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+95,bench: drive linear motor1,screw together,small part of linear motor1: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive linear motor1,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+96,bench: drive linear motor1,screw together,nut of linear motor1,,,bench: drive linear motor1,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+97,bench: drive linear motor1,screw together,rail bar of linear motor1,,,bench: drive linear motor1,,,17 x M3,17,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,5.9,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+98,bench: drive linear motor1,drive complete,drive linear motor1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+99,bench: drive travel servo,lay down,gearbox of travel servo,EG23-G20-D8,1,,,,,,,,,,,,,,,,,2.0,20:1
+100,bench: drive travel servo,fit,motor of travel servo,CS-57 (57 mm 2 Nm with brake),1,gearbox of travel servo,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+101,bench: drive travel servo,drive complete,drive travel servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+102,bench: unit N01_F4_a,lay down,motor of transfer belt-1,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+103,bench: unit N01_F4_a,fit,drive roller,feeds_N01_F4_a_drive_roller,1,motor of transfer belt-1,,,,,,,,,,,,0.06,,Units/feeds.pdf,199,3.0,
+104,bench: unit N01_F4_a,fit,plate outer,feeds_N01_F4_a_plate_outer,1,motor of transfer belt-1,,,,,,,,,,,,0.04,,Units/feeds.pdf,198,3.0,
+105,bench: unit N01_F4_a,fit,plate inner,feeds_N01_F4_a_plate_inner,1,motor of transfer belt-1,,,,,,,,,,,,0.04,,Units/feeds.pdf,197,3.0,
+106,bench: unit N01_F4_a,fit,tip roller,feeds_N01_F4_a_tip_roller,1,motor of transfer belt-1,,,,,,,,,,,,0.02,,Units/feeds.pdf,200,3.0,
+107,bench: unit N01_F4_a,fit,snub roller,feeds_N01_F4_a_snub_roller,1,motor of transfer belt-1,,,,,,,,,,,,0.00,,Units/feeds.pdf,201,3.0,
+108,bench: unit N01_F4_a,fit,dowel pin 5x20,dowel pin 5x20,1,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+109,bench: unit N01_F4_a,fit,bearing 625,bearing 625,1,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+110,bench: unit N01_F4_a,fit,bearing MR84,bearing MR84,2,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+111,bench: unit N01_F4_a,fit,dowel pin 4x40,dowel pin 4x40,1,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+112,bench: unit N01_F4_a,fit,"UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m","UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m",1,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+113,bench: unit N01_F4_a,fit,dowel pin 4x50,dowel pin 4x50,1,motor of transfer belt-1,,,,,,,,,,,,,,,,2.0,
+114,bench: unit N01_F4_a,put the belt on,"flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm","flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm",1,motor of transfer belt-1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+115,bench: unit N01_F4_a,screw together,M4x10,M4x10,4,bench: unit N01_F4_a,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+116,bench: unit N01_F4_a,screw together,grub screw M3x4,grub screw M3x4,2,bench: unit N01_F4_a,,,2 x grub screw M3x4,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.7,
+117,bench: unit N01_F4_a,screw together,M3x10,M3x10,4,bench: unit N01_F4_a,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+118,bench: unit N01_F4_a,unit complete,unit N01_F4_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+119,bench: unit N01_F4_b,lay down,motor of transfer belt1,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+120,bench: unit N01_F4_b,fit,drive roller,feeds_N01_F4_b_drive_roller,1,motor of transfer belt1,,,,,,,,,,,,0.06,,Units/feeds.pdf,204,3.0,
+121,bench: unit N01_F4_b,fit,plate outer,feeds_N01_F4_b_plate_outer,1,motor of transfer belt1,,,,,,,,,,,,0.04,,Units/feeds.pdf,203,3.0,
+122,bench: unit N01_F4_b,fit,plate inner,feeds_N01_F4_b_plate_inner,1,motor of transfer belt1,,,,,,,,,,,,0.04,,Units/feeds.pdf,202,3.0,
+123,bench: unit N01_F4_b,fit,tip roller,feeds_N01_F4_b_tip_roller,1,motor of transfer belt1,,,,,,,,,,,,0.02,,Units/feeds.pdf,205,3.0,
+124,bench: unit N01_F4_b,fit,snub roller,feeds_N01_F4_b_snub_roller,1,motor of transfer belt1,,,,,,,,,,,,0.00,,Units/feeds.pdf,206,3.0,
+125,bench: unit N01_F4_b,fit,dowel pin 5x20,dowel pin 5x20,1,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+126,bench: unit N01_F4_b,fit,bearing 625,bearing 625,1,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+127,bench: unit N01_F4_b,fit,bearing MR84,bearing MR84,2,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+128,bench: unit N01_F4_b,fit,dowel pin 4x40,dowel pin 4x40,1,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+129,bench: unit N01_F4_b,fit,"UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m","UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m",1,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+130,bench: unit N01_F4_b,fit,dowel pin 4x50,dowel pin 4x50,1,motor of transfer belt1,,,,,,,,,,,,,,,,2.0,
+131,bench: unit N01_F4_b,put the belt on,"flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm","flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm",1,motor of transfer belt1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+132,bench: unit N01_F4_b,screw together,M4x10,M4x10,4,bench: unit N01_F4_b,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+133,bench: unit N01_F4_b,screw together,grub screw M3x4,grub screw M3x4,2,bench: unit N01_F4_b,,,2 x grub screw M3x4,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.7,
+134,bench: unit N01_F4_b,screw together,M3x10,M3x10,4,bench: unit N01_F4_b,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+135,bench: unit N01_F4_b,unit complete,unit N01_F4_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+136,bench: unit N01_brake_plate,lay down,flange,feeds_N01_brake_plate_flange,1,,,,,,,,,,,,,0.72,,Units/feeds.pdf,14,3.0,
+137,bench: unit N01_brake_plate,screw together,M5x16 countersunk,M5x16 countersunk,4,bench: unit N01_brake_plate,,,4 x M5x16 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,1.4,
+138,bench: unit N01_brake_plate,unit complete,unit N01_brake_plate,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+139,bench: unit N01_floor_rails,screw together,M6x30,M6x30,40,bench: unit N01_floor_rails,,,40 x M6x30,40,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,14.0,
+140,bench: unit N01_floor_rails,screw together,M6x55,M6x55,16,bench: unit N01_floor_rails,,,16 x M6x55,16,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,5.6,
+141,bench: unit N01_floor_rails,screw together,M6x25,M6x25,8,bench: unit N01_floor_rails,,,8 x M6x25,8,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,2.8,
+142,bench: unit N01_floor_rails,unit complete,unit N01_floor_rails,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+143,bench: unit N01_gearbox,screw together,M6x25,M6x25,4,bench: unit N01_gearbox,,,4 x M6x25,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
+144,bench: unit N01_gearbox,screw together,M6x16,M6x16,4,bench: unit N01_gearbox,,,4 x M6x16,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
+145,bench: unit N01_gearbox,screw together,M5x16,M5x16,4,bench: unit N01_gearbox,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+146,bench: unit N01_gearbox,unit complete,unit N01_gearbox,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+147,bench: unit N01_jaw_rails,screw together,M3x10,M3x10,14,bench: unit N01_jaw_rails,,,14 x M3x10,14,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,4.9,
+148,bench: unit N01_jaw_rails,screw together,M3x8,M3x8,8,bench: unit N01_jaw_rails,,,8 x M3x8,8,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,2.8,
+149,bench: unit N01_jaw_rails,unit complete,unit N01_jaw_rails,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+150,bench: unit N01_mast_rails,screw together,M4x16,M4x16,70,bench: unit N01_mast_rails,,,70 x M4x16,70,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,24.5,
+151,bench: unit N01_mast_rails,screw together,M4x12,M4x12,16,bench: unit N01_mast_rails,,,16 x M4x12,16,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,5.6,
+152,bench: unit N01_mast_rails,unit complete,unit N01_mast_rails,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+153,bench: unit N01_stub_shaft,lay down,stub shaft,feeds_N01_stub_shaft_stub_shaft,1,,,,,,,,,,,,,0.33,,Units/feeds.pdf,338,3.0,
+154,bench: unit N01_stub_shaft,fit,bearing plate,feeds_N01_stub_shaft_bearing_plate,1,stub shaft,,,,,,,,,,,,0.08,,Units/feeds.pdf,340,3.0,
+155,bench: unit N01_stub_shaft,fit,distance ring,feeds_N01_stub_shaft_distance_ring,1,stub shaft,,,,,,,,,,,,0.01,,Units/feeds.pdf,339,3.0,
+156,bench: unit N01_stub_shaft,fit,key 6x6x18,key 6x6x18,1,stub shaft,,,,,,,,,,,,,,,,2.0,
+157,bench: unit N01_stub_shaft,fit,bearing 6004,bearing 6004,1,stub shaft,,,,,,,,,,,,,,,,2.0,
+158,bench: unit N01_stub_shaft,screw together,M6x25,M6x25,1,bench: unit N01_stub_shaft,,,1 x M6x25,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
+159,bench: unit N01_stub_shaft,screw together,M5x12,M5x12,4,bench: unit N01_stub_shaft,,,4 x M5x12,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+160,bench: unit N01_stub_shaft,unit complete,unit N01_stub_shaft,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+161,machine,take from the bench,drive linear motor1,,,,,,,,,,,,,,,1.44,,,,3.0,
+162,machine,put in place,rail of linear motor1,,,drive linear motor1,,above,,,,,,,,,,0.43,,,,3.0,
+163,machine,take from the bench,drive linear motor-1,,,,,,,,,,,,,,,1.44,,,,3.0,
+164,machine,put in place,rail of linear motor-1,,,drive linear motor-1,,above,,,,,,,,,,0.45,,,,3.0,
+165,machine,take from the bench,drive jaw drive-1,,,,,,,,,,,,,,,0.77,,,,3.0,
+166,machine,put in place,rail of jaw drive-1,,,drive jaw drive-1,,above,,,,,,,,,,0.09,,,,3.0,
+167,machine,lay down,belt column1,HTD5M-25,5,,,,,,,,,,,,,3.56,,,,3.0,
+168,machine,put in place,Line shaft1,N01_064,1,belt column1,,above,,,,,,,,,,0.38,,Machines/N01/drawings.pdf,35,3.0,
+169,machine,press in,Bearing cheek1 inner,N01_063,1,Line shaft1,,above,,,joint N01-LA52-A51,,,,,,,0.25,,Machines/N01/drawings.pdf,34,5.0,6002-2RS
+170,machine,press in,Bearing cheek1 outer,N01_062,1,Line shaft1,,above,,,joint N01-LA52-A50,,,,,,,0.25,,Machines/N01/drawings.pdf,34,5.0,6002-2RS
+171,machine,lay down,belt column-1,HTD5M-25,5,,,,,,,,,,,,,3.56,,,,3.0,
+172,machine,put in place,Line shaft-1,N01_056,1,belt column-1,,above,,,,,,,,,,0.38,,Machines/N01/drawings.pdf,30,3.0,
+173,machine,press in,Bearing cheek-1 inner,N01_055,1,Line shaft-1,,above,,,joint N01-LA40-A39,,,,,,,0.25,,Machines/N01/drawings.pdf,29,5.0,6002-2RS
+174,machine,press in,Bearing cheek-1 outer,N01_054,1,Line shaft-1,,above,,,joint N01-LA40-A38,,,,,,,0.25,,Machines/N01/drawings.pdf,28,5.0,6002-2RS
+175,machine,lay down,Jaw arm1,N01_075,1,,,,,,,,,,,,,0.15,,Machines/N01/drawings.pdf,40,3.0,
+176,machine,glue,grip1,N01_031,1,Jaw arm1,,above,,,joint N01-L45-A34,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/N01/drawings.pdf,13,4.0,
+177,machine,lay down,guided catch1,N01_034,1,,,,,,,,,,,,,0.72,,Machines/N01/drawings.pdf,16,3.0,
+178,machine,put in place,Part eye,EX-14A-PN,1,guided catch1,,above,,,,,,,,,,0.03,,,,3.0,
+179,machine,lay down,Jaw arm-1,N01_072,1,,,,,,,,,,,,,0.15,,Machines/N01/drawings.pdf,38,3.0,
+180,machine,glue,grip-1,N01_030,1,Jaw arm-1,,above,,,joint N01-L19-A30,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/N01/drawings.pdf,13,4.0,
+181,machine,put in place,motor of linear motor1,,,drive linear motor1,,above,,,,,,,,,,0.12,,,,3.0,
+182,machine,put in place,motor of linear motor-1,,,drive linear motor-1,,above,,,,,,,,,,0.12,,,,3.0,
+183,machine,take from the bench,drive jaw drive1,,,,,,,,,,,,,,,0.12,,,,3.0,
+184,machine,put in place,rail of jaw drive1,,,drive jaw drive1,,above,,,,,,,,,,0.09,,,,3.0,
+185,machine,put in place,motor of jaw drive-1,,,drive jaw drive-1,,above,,,,,,,,,,0.05,,,,3.0,
+186,machine,put in place,cover of jaw drive-1,,,drive jaw drive-1,,above,,,,,,,,,,0.01,,,,3.0,
+187,machine,screw on,bracket J255 (carriage of jaw drive-1),J255,1,carriage of jaw drive-1,,above,4 x M3x12,4,brackets 1,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,258,2.4,threads of the bought part
+188,machine,screw on,bracket J258 (rail of jaw drive-1),J258,1,rail of jaw drive-1,,the left,2 x M4x12,2,brackets 2,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.13,,Stages/brackets.pdf,260,1.7,
+189,machine,lay down,crosshead,N01_011,1,,,,,,,,,,,,,10.13,,Machines/N01/drawings.pdf,3,5.0,
+190,machine,screw on,bracket J258 (rail of jaw drive-1),,,crosshead,"bracket J255 (carriage of jaw drive-1), drive jaw drive-1",above,4 x M4x12,4,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.12,,,,2.4,
+191,machine,screw on,bracket J261 (carriage of jaw drive1),J261,1,carriage of jaw drive1,,above,4 x M3x12,4,brackets 4,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,263,2.4,threads of the bought part
+192,machine,screw on,bracket J269 (rail of linear motor-1),J269,1,rail of linear motor-1,,the left,1 x M5x16,1,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.36,,Stages/brackets.pdf,271,1.4,
+193,machine,with it,bracket J270 (rail of linear motor-1),J270,1,,,,,,,,,,,,,0.23,,Stages/brackets.pdf,272,3.0,
+194,machine,with it,bracket J272 (free block of linear motor-1),J272,1,,,,,,,,,,,,,0.06,,Stages/brackets.pdf,274,3.0,
+195,machine,more screws,J269,,,rail of linear motor-1,,,1 x M5x12,1,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+196,machine,screw on,Jaw arm foot-1,N01_071,1,Jaw arm-1,,the front,2 x M4x20,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.04,,Machines/N01/drawings.pdf,37,1.7,
+197,machine,screw on,Jaw arm-1,,,bracket J255 (carriage of jaw drive-1),"Jaw arm foot-1, grip-1",the front,2 x M3x10,2,brackets 7,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.20,,,,1.7,
+198,machine,screw on,bracket J256 (nut of jaw drive-1),J256,1,nut of jaw drive-1,,above,1 x M5x16,1,brackets 8,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,Stages/brackets.pdf,259,1.4,
+199,machine,more screws,J256,,,nut of jaw drive-1,,,1 x M5x20,1,brackets 8,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+200,machine,more screws,J256,,,Jaw arm-1,,,1 x M5x20,1,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+201,machine,more screws,J256,,,Jaw arm-1,,,1 x M5x16,1,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+202,machine,screw on,guided catch-1,N01_033,1,rail of jaw drive-1,,above,2 x M4x16,2,brackets 10,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.72,,Machines/N01/drawings.pdf,15,1.7,
+203,machine,screw on,bracket J259 (fixed block of jaw drive-1),J259,1,fixed block of jaw drive-1,,the front,2 x M4x16,2,brackets 11,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.02,,Stages/brackets.pdf,261,1.7,
+204,machine,more screws,J259,,,crosshead,,,2 x M4x12,2,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+205,machine,screw on,bracket J260 (free block of jaw drive-1),J260,1,free block of jaw drive-1,,above,1 x M5x16,1,brackets 13,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.08,,Stages/brackets.pdf,262,1.4,
+206,machine,more screws,J260,,,free block of jaw drive-1,,,1 x M5x20,1,brackets 13,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+207,machine,more screws,J260,,,guided catch-1,,,4 x M3x12,4,brackets 14,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,1.4,
+208,machine,screw on,Jaw arm1,,,bracket J261 (carriage of jaw drive1),grip1,above,2 x M3x10,2,brackets 15,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.15,,,,1.7,
+209,machine,screw on,Jaw arm foot1,N01_074,1,Jaw arm1,,the front,2 x M4x20,2,brackets 64,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.04,,Machines/N01/drawings.pdf,39,1.7,"before step 16 of brackets.csv, or a part would stand in the way"
+210,machine,put in place,screw line of jaw drive1,,,drive jaw drive1,,above,,,,,,,,,,0.77,,,,3.0,
+211,machine,screw on,bracket J262 (nut of jaw drive1),J262,1,nut of jaw drive1,,the front,2 x M4x16,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,Stages/brackets.pdf,264,0.7,
+212,machine,screw on,bracket J263 (rail of jaw drive1),J263,1,rail of jaw drive1,,the left,2 x M4x12,2,brackets 17,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.13,,Stages/brackets.pdf,265,1.7,
+213,machine,screw on,bracket J263 (rail of jaw drive1),,,crosshead,"Jaw arm foot1, Jaw arm1, bracket J261 (carriage of jaw drive1), bracket J262 (nut of jaw drive1), drive jaw drive1, grip1",above,4 x M4x12,4,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.39,,,,2.4,
+214,machine,screw on,bracket J264 (rail of jaw drive1),J264,1,rail of jaw drive1,,the right,1 x M4x12,1,brackets 19,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.08,,Stages/brackets.pdf,266,1.4,
+215,machine,more screws,J264,,,rail of jaw drive1,,,1 x M4x16,1,brackets 19,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+216,machine,screw on,guided catch1,,,bracket J264 (rail of jaw drive1),Part eye,above,4 x M4x12,4,brackets 20,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.75,,,,2.4,
+217,machine,screw on,bracket J265 (fixed block of jaw drive1),J265,1,fixed block of jaw drive1,,above,1 x M5x16 with washers 1 mm,1,brackets 21,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.28,,Stages/brackets.pdf,267,1.4,
+218,machine,with it,bracket J275 (fixed block of linear motor1),J275,1,,,,,,,,,,,,,0.13,,Stages/brackets.pdf,277,3.0,
+219,machine,more screws,J265,,,fixed block of jaw drive1,,,1 x M5x16,1,brackets 21,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+220,machine,more screws,J265,,,crosshead,,,2 x M4x12,2,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+221,machine,screw on,bracket J266 (free block of jaw drive1),J266,1,free block of jaw drive1,,above,2 x M3x12,2,brackets 23,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.05,,Stages/brackets.pdf,268,1.7,
+222,machine,more screws,J266,,,guided catch1,,,2 x M5x16,2,brackets 24,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+223,machine,more screws,J266,,,guided catch1,,,1 x M5x20,1,brackets 24,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+224,machine,screw on,bracket J267 (carriage of linear motor-1),J267,1,carriage of linear motor-1,,above,2 x M3x12,2,brackets 25,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,269,1.7,threads of the bought part
+225,machine,screw on,bracket J268 (nut of linear motor-1),J268,1,nut of linear motor-1,,above,2 x M4x16,2,brackets 26,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.23,,Stages/brackets.pdf,270,1.7,
+226,machine,screw on,bracket J269 (rail of linear motor-1),,,bracket J258 (rail of jaw drive-1),"bracket J267 (carriage of linear motor-1), bracket J268 (nut of linear motor-1), drive linear motor-1","the back, the last 10 mm from above",2 x M3x12,2,brackets 27,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,2.66,,,,1.7,
+227,machine,more screws,J270,,,rail of linear motor-1,,,2 x M4x16,2,brackets 28,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+228,machine,screw on,bracket J271 (fixed block of linear motor-1),J271,1,fixed block of linear motor-1,,below,1 x M5x20,1,brackets 29,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.13,,Stages/brackets.pdf,273,1.4,
+229,machine,more screws,J271,,,fixed block of linear motor-1,,,1 x M5x16,1,brackets 29,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+230,machine,more screws,J271,,,J259,,,2 x M3x12,2,brackets 30,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+231,machine,more screws,J272,,,free block of linear motor-1,,,1 x M5x20,1,brackets 31,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+232,machine,more screws,J272,,,free block of linear motor-1,,,1 x M5x16,1,brackets 31,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+233,machine,screw on,bracket J273 (carriage of linear motor1),J273,1,carriage of linear motor1,,above,4 x M3x12,4,brackets 32,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.09,,Stages/brackets.pdf,275,2.4,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+234,machine,screw on,bracket J274 (nut of linear motor1),J274,1,nut of linear motor1,,the left,1 x M5x20,1,brackets 33,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.08,,Stages/brackets.pdf,276,1.4,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+235,machine,more screws,J274,,,nut of linear motor1,,,1 x M5x12,1,brackets 33,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+236,machine,more screws,J274,,,J273,,,2 x M3x12,2,brackets 34,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+237,machine,screw on,fixed block of linear motor1,,,bracket J275 (fixed block of linear motor1),"bracket J273 (carriage of linear motor1), bracket J274 (nut of linear motor1)",the front,1 x M5x20,1,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,2.16,,,,1.4,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+238,machine,more screws,J275,,,fixed block of linear motor1,,,1 x M5x16,1,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+239,machine,screw on,bracket J276 (free block of linear motor1),J276,1,free block of linear motor1,,the back,2 x M5x20,2,brackets 36,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.39,,Stages/brackets.pdf,278,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+240,machine,screw on,bracket J277 (rail of linear motor1),J277,1,rail of linear motor1,,the back,4 x M4x12,4,brackets 37,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.07,,Stages/brackets.pdf,279,2.4,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+241,machine,more screws,J277,,,J276,,,2 x M5x20,2,brackets 38,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+242,machine,screw on,bracket J278 (rail of linear motor1),J278,1,rail of linear motor1,,the right,4 x M4x16,4,brackets 39,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.13,,Stages/brackets.pdf,280,2.4,"finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+243,machine,fix the first rail,linear motor1,,,linear motor-1,,,,,brackets 40,,,,,,,,,,,15,pair N01/Y5: only linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+244,machine,run the travel,linear motor1,,,linear motor-1,,,,,brackets 41,,,,,,,,,,,15,"pair N01/Y5: drives without power, a lift held from below. linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. linear motor1 finds its own place"
+245,machine,tighten the second rail,linear motor1,,,linear motor-1,,,,,brackets 42,,,,,,,,,,,15,"pair N01/Y5: stop the driven part at each screw place of linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+246,machine,shim,linear motor1,,,linear motor-1,,,,,brackets 43,,,,,,,,,,,15,"pair N01/Y5: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of linear motor-1"
+247,machine,glue,linear motor1,,,linear motor-1,,,,,brackets 44,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N01/Y5: last of all: a bead of toughened epoxy along the edges of linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+248,machine,more screws,J278,,,J276,,,2 x M3x12,2,brackets 45,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+249,machine,lay down,truck body 1,N01_040,1,,,,,,,,,,,,,92.89,crane,Machines/N01/drawings.pdf,20,12.0,
+250,machine,screw on,mast-1,N01_005,1,truck body 1,,above,4 x M6x30,4,brackets 46,from above,"torque wrench, hex bit 5 mm",6.5,243 (medium),,,39.46,crane,Machines/N01/drawings.pdf,1,11.4,
+251,machine,screw on,mast1,N01_007,1,truck body 1,,above,4 x M6x30,4,brackets 47,from above,"torque wrench, hex bit 5 mm",6.5,243 (medium),,,39.46,crane,Machines/N01/drawings.pdf,2,11.4,
+252,machine,screw on,Stop lug,N01_048,1,truck body 1,,the front,2 x M4x16,2,brackets 48,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.45,,Machines/N01/drawings.pdf,24,1.7,
+253,machine,screw on,Head beam body 2 body 1,N01_089,1,mast-1,,above,2 x M4x16,2,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,9.84,,Machines/N01/drawings.pdf,43,3.7,
+254,machine,more screws,Head beam body 2 body 3,,,mast1,,,2 x M4x16,2,brackets 50,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.7,
+255,machine,screw on,Gearbox pad,N01_050,1,Head beam body 2 body 1,,above,2 x M4x12,2,brackets 51,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.13,,Machines/N01/drawings.pdf,26,1.7,
+256,machine,screw on,Bearing cheek-1 outer,,,Head beam body 2 body 1,"Bearing cheek-1 inner, Line shaft-1, belt column-1",above,1 x M4x20,1,brackets 52,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
+257,machine,more screws,Head beam body 2 body 1,,,Bearing cheek-1 inner,,,1 x M4x20,1,brackets 53,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+258,machine,screw on,Idler cheek-1 outer,N01_057,1,truck body 1,,the left,2 x M4x20,2,brackets 54,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+259,machine,screw on,Idler cheek-1 inner,N01_058,1,truck body 1,,the right,2 x M4x20,2,brackets 55,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+260,machine,screw on,Clamp packer-1,N01_061,1,crosshead,,above,4 x M4x55,4,brackets 56,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
+261,machine,screw on,Belt clamp-1,N01_060,1,Clamp packer-1,,above,2 x M4x16,2,brackets 57,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,32,1.7,
+262,machine,screw on,Bearing cheek1 outer,,,Head beam body 2 body 1,"Bearing cheek1 inner, Line shaft1, belt column1",above,1 x M4x20,1,brackets 58,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,5.74,,,,3.4,
+263,machine,more screws,Head beam body 2 body 1,,,Bearing cheek1 inner,,,1 x M4x20,1,brackets 59,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+264,machine,screw on,Idler cheek1 outer,N01_065,1,truck body 1,,the right,2 x M4x20,2,brackets 60,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+265,machine,screw on,Idler cheek1 inner,N01_066,1,truck body 1,,the back,2 x M4x20,2,brackets 61,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N01/drawings.pdf,31,1.7,
+266,machine,screw on,Clamp packer1,N01_069,1,crosshead,,above,4 x M4x55,4,brackets 62,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,243 (medium),,,0.05,,Machines/N01/drawings.pdf,33,2.4,
+267,machine,screw on,Belt clamp1,N01_068,1,Clamp packer1,,above,2 x M4x16,2,brackets 63,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.15,,Machines/N01/drawings.pdf,36,1.7,
+268,machine,more screws,crosshead,,,guided catch-1,,,3 x M4x50,3,brackets 65,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,1.0,
+269,machine,more screws,crosshead,,,guided catch1,,,1 x M4x50,1,brackets 66,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,
+270,machine,fit after its drawing,rail shoe-1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+271,machine,fit after its drawing,rail shoe1-1,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+272,machine,fit after its drawing,rail shoe-11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+273,machine,fit after its drawing,rail shoe11,HGH25CA,1,,,,,,,,,,,,,0.31,,,,3.0,
+274,machine,fit after its drawing,load shoe-1,N01_017,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,5,3.0,
+275,machine,fit after its drawing,load shoe1,N01_018,1,,,,,,,,,,,,,0.78,,Machines/N01/drawings.pdf,6,3.0,
+276,machine,fit after its drawing,blade-1 body 3,N01_041,1,,,,,,,,,,,,,2.59,,Machines/N01/drawings.pdf,21,3.0,
+277,machine,fit after its drawing,blade1 body 3,N01_042,1,,,,,,,,,,,,,2.41,,Machines/N01/drawings.pdf,22,3.0,
+278,machine,fit after its drawing,Floor rail 1,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
+279,machine,fit after its drawing,Floor rail 2,HGR-25-R1260-C,1,,,,,,,,,,,,,0.46,,,,3.0,
+280,machine,fit after its drawing,Travel rack,CALP-2.0-1000,1,,,,,,,,,,,,,1.74,,,,3.0,
+281,machine,fit after its drawing,Fork drive plate,N01_049,1,,,,,,,,,,,,,0.27,,Machines/N01/drawings.pdf,25,3.0,
+282,machine,fit after its drawing,Lift worm gearbox,NMRV040-15-B14,1,,,,,,,,,,,,,3.50,,,,3.0,
+283,machine,fit after its drawing,Lift motor adapter,N01_052,1,,,,,,,,,,,,,0.32,,Machines/N01/drawings.pdf,27,3.0,
+284,machine,fit after its drawing,Second lift brake,RS 194-6347,1,,,,,,,,,,,,,1.56,,,,3.0,
+285,machine,fit after its drawing,Mast rail-1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
+286,machine,fit after its drawing,Mast rail1,HGR15 rail 2100 mm,1,,,,,,,,,,,,,1.60,,,,3.0,
+287,machine,fit after its drawing,Jaw rail-1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
+288,machine,fit after its drawing,Jaw rail1,MGN-R12-R300-HM,1,,,,,,,,,,,,,0.07,,,,3.0,
+289,machine,fit after its drawing,Spacer N01-A21-Bearing_cheek-1_inner,N01_S01,1,,,,,,,,,,,,,,,Machines/N01/parts.csv,,2.0,
+290,machine,more screws,Line shaft-1,,,Lift pulley-1,,,2 x M3x8,2,not in brackets.csv 12,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
+291,machine,more screws,Line shaft1,,,Lift pulley1,,,2 x M3x8,2,not in brackets.csv 13,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
+292,machine,more screws,Part eye,,,guided catch1,,,2 x M4x10,2,not in brackets.csv 14,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+293,tools and test pieces,lay in,keeper toe-11,N01_019,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,7,3.0,not fastened to the machine
+294,tools and test pieces,lay in,keeper toe11,N01_020,1,,,,,,,,,,,,,0.05,,Machines/N01/drawings.pdf,8,3.0,not fastened to the machine
+295,tools and test pieces,lay in,kept foot,N01_023,1,,,,,,,,,,,,,1.20,,Machines/N01/drawings.pdf,9,3.0,not fastened to the machine
+296,tools and test pieces,lay in,locator cheek-1-1,N01_024,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+297,tools and test pieces,lay in,locator cheek1-1,N01_025,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+298,tools and test pieces,lay in,locator cheek-11,N01_026,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+299,tools and test pieces,lay in,keeper lip-11,N01_027,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,11,3.0,not fastened to the machine
+300,tools and test pieces,lay in,locator cheek11,N01_028,1,,,,,,,,,,,,,0.16,,Machines/N01/drawings.pdf,10,3.0,not fastened to the machine
+301,tools and test pieces,lay in,keeper lip11,N01_029,1,,,,,,,,,,,,,0.06,,Machines/N01/drawings.pdf,12,3.0,not fastened to the machine
+302,tools and test pieces,lay in,deck,N01_032,1,,,,,,,,,,,,,2.07,,Machines/N01/drawings.pdf,14,3.0,not fastened to the machine
+303,tools and test pieces,lay in,Sole plate,N01_035,1,,,,,,,,,,,,,36.02,crane,Machines/N01/drawings.pdf,17,12.0,not fastened to the machine
+304,tools and test pieces,lay in,Land 34 keeper toe-11,N01_036,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+305,tools and test pieces,lay in,Land 34 keeper toe-11,N01_037,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+306,tools and test pieces,lay in,Land 39 keeper toe11,N01_038,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+307,tools and test pieces,lay in,Land 39 keeper toe11,N01_039,1,,,,,,,,,,,,,0.24,,Machines/N01/drawings.pdf,19,3.0,not fastened to the machine
+308,tools and test pieces,lay in,Rail bar 1,N01_045,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
+309,tools and test pieces,lay in,Rail bar 2,N01_046,1,,,,,,,,,,,,,3.80,,Machines/N01/drawings.pdf,23,3.0,not fastened to the machine
+310,tools and test pieces,lay in,Travel stop 1,N01_076,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
+311,tools and test pieces,lay in,Travel stop 2,N01_077,1,,,,,,,,,,,,,0.68,,Machines/N01/drawings.pdf,41,3.0,not fastened to the machine
+312,tools and test pieces,lay in,Floor packer 1,N01_078,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+313,tools and test pieces,lay in,Floor packer 2,N01_079,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+314,tools and test pieces,lay in,Floor packer 3,N01_080,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+315,tools and test pieces,lay in,Floor packer 4,N01_081,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+316,tools and test pieces,lay in,Floor packer 5,N01_082,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+317,tools and test pieces,lay in,Floor packer 6,N01_083,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+318,tools and test pieces,lay in,Floor packer 7,N01_084,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+319,tools and test pieces,lay in,Floor packer 8,N01_085,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+320,tools and test pieces,lay in,Floor packer 9,N01_086,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+321,tools and test pieces,lay in,Floor packer 10,N01_087,1,,,,,,,,,,,,,0.65,,Machines/N01/drawings.pdf,42,3.0,not fastened to the machine
+322,tools and test pieces,lay in,jig J11,Jigs_J11,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+323,tools and test pieces,lay in,jig J12,Jigs_J12,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+324,tools and test pieces,screw together,Floor packer 1,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+325,tools and test pieces,screw together,Floor packer 10,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+326,tools and test pieces,screw together,Floor packer 2,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+327,tools and test pieces,screw together,Floor packer 3,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+328,tools and test pieces,screw together,Floor packer 4,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+329,tools and test pieces,screw together,Floor packer 5,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+330,tools and test pieces,screw together,Floor packer 6,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+331,tools and test pieces,screw together,Floor packer 7,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+332,tools and test pieces,screw together,Floor packer 8,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+333,tools and test pieces,screw together,Floor packer 9,,,Sole plate,,,2 x M4x12,2,not in brackets.csv 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+334,tools and test pieces,screw together,Sole plate,,,Land 34 keeper toe-11,,,4 x M4x12,4,not in brackets.csv 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+335,tools and test pieces,screw together,Sole plate,,,Land 39 keeper toe11,,,4 x M4x12,4,not in brackets.csv 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+336,tools and test pieces,screw together,Rail bar 1,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+337,tools and test pieces,screw together,Rail bar 2,,,Sole plate,,,4 x M4x12,4,not in brackets.csv 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+338,tools and test pieces,screw together,Travel stop 1,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+339,tools and test pieces,screw together,Travel stop 2,,,Sole plate,,,2 x M4x10,2,not in brackets.csv 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+340,tools and test pieces,screw together,keeper lip-11,,,deck,,,2 x M3x8,2,not in brackets.csv 19,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+341,tools and test pieces,screw together,keeper lip11,,,deck,,,2 x M3x8,2,not in brackets.csv 20,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+342,tools and test pieces,screw together,kept foot,,,deck,,,4 x M4x10,4,not in brackets.csv 21,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
+343,tools and test pieces,screw together,locator cheek-1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+344,tools and test pieces,screw together,locator cheek-11,,,deck,,,2 x M4x10,2,not in brackets.csv 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+345,tools and test pieces,screw together,locator cheek1-1,,,deck,,,2 x M4x10,2,not in brackets.csv 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+346,tools and test pieces,screw together,locator cheek11,,,deck,,,2 x M4x10,2,not in brackets.csv 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+347,tools and test pieces,screw together,kept foot,,,keeper lip-11,,,2 x M4x10,2,not in brackets.csv 26,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+348,tools and test pieces,screw together,kept foot,,,keeper lip11,,,2 x M4x10,2,not in brackets.csv 27,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+349,tools and test pieces,screw together,keeper toe-11,,,kept foot,,,2 x M3x10,2,not in brackets.csv 28,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+350,tools and test pieces,screw together,keeper toe11,,,kept foot,,,7 x M3x10,7,not in brackets.csv 29,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,2.4,"tool or test piece, not in the order of the machine"
+351,wiring,run and connect the wires,N01,,,,,,,,,,,,,,,,,Machines/N01/schematic.pdf,1,0,wire by wire after Machines/N01/wires.csv. Pull and prove each one
