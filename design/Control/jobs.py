@@ -524,6 +524,8 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     over = min(top, touch + v['deck'] + tall + v['free_up'] - min(0.0, *(b[6] for b in body)))
     for i, (f, block, tools, to, up, _) in enumerate(stood):
         deck, own = v['deck'] + up, len(P)
+        # clamps of the long mill hold a blank from above. From hole to hole the cutter goes over them, and not only over the blank
+        plane = max([PLANE] + [b[5] + v['free_up'] - up - block[2] for b in one.get('bars', ())])
         for k, b in enumerate(tools):
             if cutter not in (b['name'], b['tool']) if blocks is None else (i, k) not in blocks:
                 continue
@@ -532,8 +534,8 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
             deep = max(
                 deck + block[2] - b['face'] - v['reach'][kind], deck - v['spoil'] + 1
             )  # not deeper than the flutes, never into the pallet
-            for x, y, z_, feed in b['way']:
-                x, y = to(x, y)
+            way = [(*to(x, y), plane if z_ == PLANE else z_, feed) for x, y, z_, feed in b['way']]
+            for x, y, z_, feed in way:
                 tip = deck + block[2] + z_
                 p = (lo0(v, 'x') + x, lo0(v, 'y') + back * y, min(touch + tip, top))
                 if tip < deep - 0.01 or any(not lo[n] - 0.01 <= w <= hi[n] + 0.01 for n, w in zip(names[:2], p)):
@@ -552,10 +554,14 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
                 P.append(p)
                 whose.append([i, along])
                 F.append(feed)
-            L = nb.levels([(*to(x, y), up + block[2] + z) for x, y, z, _ in b['way']])
+            way = [(x, y, up + block[2] + z) for x, y, z, _ in way]
             others = [q[5] for j, q in enumerate(stood) if j != i]
-            hit = nb.meets(L, 0.0, body, others, v['free_side'], v['free_up'])
-            hit += nb.meets(L, 0.0, body, [tuple(q) for q in one.get('bars', ())], v['bar_side'], v['bar_up'])
+            for look in (nb.levels, nb.fine):  # what the quick look finds is looked at again, move by move
+                L = look(way)
+                hit = nb.meets(L, 0.0, body, others, v['free_side'], v['free_up'])
+                hit += nb.meets(L, 0.0, body, [tuple(q) for q in one.get('bars', ())], v['bar_side'], v['bar_up'])
+                if not hit:
+                    break
             if hit:
                 a, other, low = max(hit, key=lambda h: h[2])
                 raise ValueError(f"{one['name']}, {f}: while {cutter} cuts, the {a.lower()} comes {low:g} mm too low beside {other}. The blanks do not go together on one table")  # fmt: skip
@@ -598,6 +604,7 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
 
 
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
+PLANE = 10.0  # mm over the blank on which all programs go from hole to hole
 ZERO = 2.0  # mm that a cutter may be longer or shorter than the table says, the setter measures it
 
 

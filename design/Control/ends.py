@@ -2,7 +2,7 @@
 
 design/LongMill/src/work.py writes these programs like all others: X and Y in the end face, the longer side of the face along X, Z out of the metal. Here they are laid on the bed:
 the bar lies on its wider side, on second strips, because the head has to come below the holes. Of two ends the one whose program ends in n lies in front, the other one behind.
-A single end always lies behind: there the drill at the front of the head works, and the spindle turns the usual way round. Both drills of a head sit on one shaft, so the one at its back
+A single end lies behind: there the drill at the front of the head works, and the spindle turns the usual way round. Only a bar that is too long for that has it in front. Both drills of a head sit on one shaft, so the one at its back
 needs the spindle the other way round. Each end of a bar is a way of its own. After a stop the head goes straight out of the metal, and this end is drilled once more from its beginning.
 """
 
@@ -70,14 +70,25 @@ def back(key, dims):
     return to
 
 
-def lay(names, dims):
+def behind(q, far, unit='LongMill'):
+    """Does the longest angle head come to an end that lies so far back (mm along the bed)? A single end of a longer bar lies in front."""
+    v = q['values']
+    return (
+        v['corner_y'] + far + CLEAR + v['angle_nut'] + max(h[0] for h in v['angle'].values())
+        <= q['units'][unit][f'{unit}/Y']['limits'][1]
+    )
+
+
+def lay(names, dims, front=False):
     """Which end lies where: {name: ('front' or 'behind', function from a point of the program to (mm from the left side of the lying bar, mm over its underside))}.
-    dims: of the part along both other axes, in their order."""
+    dims: of the part along both other axes, in their order. front: a single end lies there."""
     keys = {n: axes(n) for n in names}
     if len({k[0] for k in keys.values()}) > 1:
         raise ValueError(f"{' and '.join(names)}: these are not the two ends of one bar")
     if len(set(keys.values())) < len(names):
         raise ValueError(f"{' and '.join(names)}: twice the same end")
+    if len(names) == 1 and front:
+        return {names[0]: ('front', lambda x, y: (x, y))}
     if len(names) == 1:  # seen from behind, the left side of the bed is on the right
         return {names[0]: ('behind', lambda x, y: (max(dims) - x, y))}
     front, rear = (next(n for n in names if keys[n][1] == s) for s in 'np')
@@ -85,27 +96,33 @@ def lay(names, dims):
     return {front: ('front', lambda x, y: (x, y)), rear: ('behind', lambda x, y: b(*a(x, y)))}
 
 
-def bars(q, one, found, gcode):
-    """The bars of a load: [dict(f: names, box: (name, x0, y0, x1, y1, top) over the board, up, ends: [(program, front or behind, function, blocks of the heads, size of the end)])]. found, gcode: of jobs.py."""
+def bars(q, one, found, gcode, read_=None):
+    """The bars of a load: [dict(f: names, box: (name, x0, y0, x1, y1, top) over the board, up, ends: [(program, front or behind, function, blocks of the heads, size of the end)])]. found, gcode: of jobs.py.
+    read_: gives (size, blocks, does the program lie turned) of a program from holes(), for a planner that has no milling programs.
+    """
     out = []
     for name in one['programs']:
         f, _, at = name.partition('@')
         x0, y0, wide, long = (float(v) for v in at.split(',')[:4])
         names, read, dims = f.split('+'), {}, None
         for n in names:
-            path = found(one['nc'], n)
-            read[n] = gcode(path, q['values']['angle'])
+            if read_:
+                *read[n], turned = read_(n)
+            else:
+                path = found(one['nc'], n)
+                read[n] = gcode(path, q['values']['angle'])
+                turned = ' TURNED, BLOCK ' in path.read_text(encoding='ascii', errors='replace')
             x, y, _ = read[n][0]
             if (
                 abs(x - wide) > 0.05 or x < y - 0.05
             ):  # an underside of 0.1 mm less than the side would still lie, but nobody would see how
                 raise ValueError(f"{one['name']}, {n}: the end of this bar is {x:g} x {y:g} mm, and in the list it lies {wide:g} mm wide")  # fmt: skip
-            d = (y, x) if ' TURNED, BLOCK ' in path.read_text(encoding='ascii', errors='replace') else (x, y)
+            d = (y, x) if turned else (x, y)
             if dims and max(abs(a - b) for a, b in zip(dims, d)) > 0.05:
                 raise ValueError(f"{one['name']}: {f} are not the ends of the same bar")
             dims = d
         up, high = one.get('up', 0), read[names[0]][0][1]
-        own = [(n, *w, read[n][1], read[n][0]) for n, w in lay(names, dims).items()]
+        own = [(n, *w, read[n][1], read[n][0]) for n, w in lay(names, dims, not behind(q, y0 + long)).items()]
         out.append(dict(f=f, box=(f, x0, y0, x0 + wide, y0 + long, up + high), up=up, ends=own))
     return out
 
@@ -168,6 +185,26 @@ def bodies(head, heads):
     ]
 
 
+def strikes(v, bars, stood, i, head, P):
+    """'' or what this head would hit on its places P at an end of bar i, in words that follow after the name of its program. bars: the clamps of the load."""
+    hang, L = bodies(v['angle'][head], v['heads']), nb.levels(P)
+    hit = nb.meets(L, 0.0, hang, [o['box'] for j, o in enumerate(stood) if j != i], v['free_side'], v['free_up'])
+    hit += nb.meets(L, 0.0, hang, bars, v['bar_side'], v['bar_up'])
+    hit += nb.meets(L, 0.0, [b for b in hang if b[0] != 'drill'], [stood[i]['box']], KEEP - 0.01, v['free_up'])
+    if hit:
+        what, other, low = max(hit, key=lambda h: h[2])
+        return f'while {head} drills, the {what.lower()} comes {low:g} mm too low beside {other}'
+    low = min(p[2] for p in P) + min(b[6] for b in hang) - v['free_up'] + v['spoil']
+    return '' if low >= 0 else f'{head} comes {-low:.1f} mm too low over the strips. This bar needs second strips'
+
+
+def place(v, bar, side, to, p, long):
+    """Where the nose of the spindle stands with a head of this length while its tip is at the point p of the program. side: front or behind. Its height is that of the axis of the head, as the bodies of a head count from there."""
+    (a, h), _, x0, y0, _, y1, _ = to(*p[:2]), *bar['box']
+    face, s = (y1, 1) if side == 'behind' else (y0, -1)
+    return x0 + a, face + s * (min(p[2], CLEAR) + long), bar['up'] + h + v['angle_axis']
+
+
 def ways(q, one, unit, head, stood, nodes, quick):
     """The ways of one angle head at all ends of bars of this load: [(way, rpm, program)]. Those behind come first, then the spindle turns the other way round once.
     stood: of bars(). nodes: places over the bed (x, y) where the spindle stood with a head when the list was played. To the first one it came from the rack, from the last one it went back,
@@ -197,25 +234,14 @@ def ways(q, one, unit, head, stood, nodes, quick):
                     raise ValueError(
                         f'{load}, {f}: {head} goes {-z:.1f} mm deep and reaches {min(reach, out_ - KEEP):g}'
                     )
-                side_, h = to(x, y)
-                at = (x0 + side_, face + s * (min(z, CLEAR) + long), bar['up'] + h + v['angle_axis'])
+                at = place(v, bar, side, to, (x, y, z), long)
                 if not P or math.dist(at, P[-1]) > 1e-6:
                     P.append(at)
                     F.append(feed)
         if len(speeds) > 1 or not v['spindle_rpm_min'] - 1 <= max(speeds) <= v['head_rpm'] + 1:
             raise ValueError(f"{load}, {f}: {head} turns with {sorted(speeds)}, and an angle head may do {v['head_rpm']:g} at most")  # fmt: skip
-        hang, L = bodies(v['angle'][head], v['heads']), nb.levels(P)
-        others = [o['box'] for j, o in enumerate(stood) if j != i]
-        hit = nb.meets(L, 0.0, hang, others, v['free_side'], v['free_up'])
-        hit += nb.meets(L, 0.0, hang, [tuple(b) for b in one.get('bars', ())], v['bar_side'], v['bar_up'])
-        hit += nb.meets(L, 0.0, [b for b in hang if b[0] != 'drill'], [bar['box']], KEEP - 0.01, v['free_up'])
-        if hit:
-            what, other, low = max(hit, key=lambda h: h[2])
-            raise ValueError(
-                f'{load}, {f}: while {head} drills, the {what.lower()} comes {low:g} mm too low beside {other}'
-            )
-        if (low := min(p[2] for p in P) + min(b[6] for b in hang)) < v['free_up'] - v['spoil']:
-            raise ValueError(f'{load}, {f}: {head} comes {v["free_up"] - v["spoil"] - low:.1f} mm too low over the strips. This bar needs second strips')  # fmt: skip
+        if why := strikes(v, [tuple(b) for b in one.get('bars', ())], stood, i, head, P):
+            raise ValueError(f'{load}, {f}: {why}')
         Z = v['angle_Z'] - v['angle_axis']
         U = [(v['corner_x'] + x, v['corner_y'] + y, z + Z) for x, y, z in P]
         off = v['corner_y'] + face + s * (CLEAR + long)
@@ -245,6 +271,31 @@ def ways(q, one, unit, head, stood, nodes, quick):
     return out
 
 
+# --- the same for the planner of the bed, which has a table and no milling programs ---
+def holes(path, angle, gcode):
+    """One row of end_holes.csv: what the heads do at this end of a bar."""
+    (x, y, _), tools = gcode(path, angle)
+    text = path.read_text(encoding='ascii', errors='replace')
+    does = ' '.join(f"{b['tool']}:{-min(p[2] for p in b['way']):g}:" + ','.join(f'{a:g}/{b_:g}' for a, b_ in dict.fromkeys(tuple(p[:2]) for p in b['spots'] or b['way'][:1])) for b in tools)  # fmt: skip
+    return dict(x=x, y=y, turned=int(' TURNED, BLOCK ' in text), heads=does)
+
+
+def reader(rows):
+    """read_ of bars() from the rows of end_holes.csv."""
+    of = {r['program']: r for r in rows}
+
+    def read(name):
+        r, tools = of[name], []
+        for text in r['heads'].split():
+            head, deep, at = text.split(':')
+            spots = [tuple(float(v) for v in p.split('/')) for p in at.split(',')]
+            way = [(*p, z, 0.0) for p in spots for z in (CLEAR, -float(deep), CLEAR)]
+            tools.append(dict(tool=head, speed=0.0, spots=spots, way=way))
+        return (float(r['x']), float(r['y']), 0.0), tools, r['turned'] == '1'
+
+    return read
+
+
 # --- the proof, against the program of the line that wrote where each hole is ---
 def rigid(seen):
     """Can one turn of the bar bring all these points of the part to their places on the bed? seen: [(point of the part, place on the bed)]. A mirror is no turn."""
@@ -267,12 +318,12 @@ def test():
 
     R, seen = random.Random(3), []
 
-    def way(names, size, one_turn=None):
+    def way(names, size, one_turn=None, front=False):
         """Points of both ends of a bar, once in the drawing and once where they lie. The bar may be one of a long one: along runs from the front end to the one behind."""
         k = 'xyz'.index(axes(names[0])[0])
         others, out = [i for i in range(3) if i != k], []
         dims = [size[i] for i in others]
-        for n, (where, to) in lay(names, dims).items():
+        for n, (where, to) in lay(names, dims, front).items():
             key = axes(n)[0], 1 if axes(n)[1] == 'p' else -1
             for _ in range(4):
                 p = [R.uniform(0, v) for v in size]
@@ -295,7 +346,14 @@ def test():
     seen.append(('VIEW is that of the programs of the line', {(a, -1 if s == 'n' else 1): v for (a, s), v in VIEW.items()} == programs.VIEW))  # fmt: skip
     good = [rigid(way(N, shape(k, q))) for k, N in enumerate(both) for q in sizes for _ in range(20)]
     seen.append((f'{len(good)} bars: both ends belong to one bar that was only turned', all(good)))
-    one = [rigid(way([n], shape(k, q))) for k, N in enumerate(both) for n in N for q in sizes for _ in range(20)]
+    one = [
+        rigid(way([n], shape(k, q), front=f))
+        for k, N in enumerate(both)
+        for n in N
+        for q in sizes
+        for f in (False, True)
+        for _ in range(10)
+    ]
     seen.append((f'{len(one)} bars with holes in one end', all(one)))
     inside = [0 <= h <= 40.0 and 0 <= a <= 80.0 for k, N in enumerate(both) for q in sizes for _, (a, _, h) in way(N, shape(k, q))]  # fmt: skip
     seen.append(('they lie on their wider side', all(inside)))

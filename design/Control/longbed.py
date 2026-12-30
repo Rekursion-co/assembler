@@ -116,15 +116,29 @@ def blocks(q, name):
             out['tool'].setdefault(t, B)
             y += [r[3][k] for r in B if r[1] == 'mill' for k in r[3] if k.endswith('/Y')]
     unit = out['front'][7]
-    out['span'] = min(y), max(
-        y
-    )  # the bed looks the same from its front to its back: only some cutters were played along all of it
+    out['span'] = min(y), max(y)  # the bed looks the same from its front to its back: only some cutters were played along all of it  # fmt: skip
+    out['low'] = 0
+    stands, _, high, _ = name.split()
+    if lower := [k for k in heights(q) if k < int(high)]:
+        # the highest blanks were only played further back. In front of them the axes went to the same places in the list of lower blanks, and for those too_near() asks
+        less = blocks(q, f'{stands} at {lower[-1]} mm')['span']
+        out['low'], out['bare'] = lower[-1], round(out['span'][0] - less[0], 1)
+        out['span'] = min(out['span'][0], less[0]), max(out['span'][1], less[1])
     first = next(B for B in out['tool'].values())
     out['first'] = next(r[3] for r in first if f'{unit}/Disc' in r[3])
     begin = out['first'][f'{unit}/Disc']
     out['place'] = [round((begin - ANGLE * k) % 360.0, 3) for k in range(FULL)]
     q[key] = out
     return out
+
+
+def too_near(q, name, boxes):
+    """'' or which of these (name, x0, y0, x1, y1, top) is too high for the front of the bed, where the carriage comes low while a short cutter is measured. The list of its height was only played further back."""
+    B = blocks(q, name)
+    for what, _, y0, _, _, top in boxes:
+        if top > B['low'] + 0.01 and y0 < B.get('bare', 0.0) - 0.01:
+            return f"{what} is {top:g} mm high and begins {y0:g} mm behind the front of the bed. Over {B['low']} mm it has to begin at least {B['bare']:g} mm behind it"
+    return ''
 
 
 def racks(q):
@@ -171,9 +185,16 @@ def lies(name, f, at, block, thick):
         )
     if turned:  # end for end: its right side is on the left now
         return (lambda x, y: (x0 + y, y0 + b - x)), 0.0
-    if abs(a - block[0]) > 0.05:
+    if block[0] >= block[1]:  # its longer side lies along the bed, and a square one lies like that too
         return (lambda x, y: (x0 + block[1] - y, y0 + x)), 0.0
     return (lambda x, y: (x0 + x, y0 + y)), 0.0
+
+
+def turned(f, at, block):
+    """By how many degrees this blank lies turned on the bed, against the clock from above. The sheet for the person says the same number."""
+    to = lies('', f, at, block, 0.0)[0]
+    (x0, y0), (x1, y1) = to(0.0, 0.0), to(1.0, 0.0)
+    return {(1, 0): 0, (0, 1): 90, (-1, 0): 180, (0, -1): 270}[round(x1 - x0), round(y1 - y0)]
 
 
 def half(at):
@@ -240,6 +261,8 @@ def rows(q, unit, spec):
         raise ValueError(why)
     p = params(q, spec, dict(spec['par']))
     B, one = blocks(q, name), p | dict(name=p['load'])
+    if not p.get('dry') and (why := too_near(q, name, [s[5] for s in jobs.all_stand(q, one, unit)] + [tuple(b) for b in one.get('bars', ())])):  # fmt: skip
+        raise ValueError(f"{p['load']}: {why}")
     look = [0, 'load', 'trays looked at', {}, '', '', '', unit]
     front, home = B['front'][:8], jobs.home(q, unit, 'loading')
     out = []
