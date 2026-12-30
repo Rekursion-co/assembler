@@ -2,6 +2,8 @@
 does the probe find the blank and each of its neighbours, and do the angle heads pass what stands beside a bar? Whether the cutters of the disc pass is asked by the planner itself.
 
 python bedfits.py --table FOLDER   writes design/LongMill/data/end_holes.csv from the drilling programs: what the heads do at the ends of bars. FOLDER: with drilling/ in it
+python bedfits.py --check          asks for every blank of the finished plan, and whether end_holes.csv knows every end
+python bedfits.py --test           plants mistakes in the plan, and each has to be noticed
 
     bed = bedfits.Bed('end', up=30)
     why = bed.refuses(blank)     '' or a reason that begins with one of WHY. blank: dict(program, x, y, wide, long, high, clamps, turn, under, half)
@@ -14,7 +16,7 @@ turn: 0, 90, 180 or 270 as in sheet.csv, not used for ends. under: mm by which i
 half: 2 for the second half of a bar that comes twice.
 """
 
-import csv, functools, pathlib, sys
+import collections as C, copy, csv, functools, pathlib, sys
 
 import build_cells as B, cells, disc, ends, jobs, longbed, neighbours as nb, probing
 
@@ -136,5 +138,104 @@ def table(folder):
     print(f'end_holes.csv: {len(rows)} ends of bars')
 
 
+def plan():
+    return {n: B.rd(D / f'{n}.csv') for n in ('loads_of_the_bed', 'bed_clamps', 'pallets', 'work')}
+
+
+def blanks(T, load, size):
+    """The blanks of one load as refuses() wants them."""
+    pallets, out = {r['pallet']: r['programs'].split('|') for r in T['pallets']}, []
+    for r in T['bed_clamps']:
+        if r['load'] != load['load']:
+            continue
+        box = [tuple(float(v) for v in b.split(':')) for b in (r['boxes'] or '').split()]
+        x, y, wide, long = (float(r[k]) for k in ('x', 'y', 'wide', 'long'))
+        spot, f = f'{x},{y},{wide},{long}', r['what']
+        if f.startswith('pallet '):
+            for q in pallets[f.removeprefix('pallet ')]:
+                a, _, at = q.partition('@')
+                at, X = f'{at}@{spot}', size[a]
+                to, up = longbed.lies('', a, at, X, B.pallet_high())
+                (x0, x1), (y0, y1) = (sorted(v) for v in zip(to(0.0, 0.0), to(*X[:2])))
+                out.append(dict(program=a, x=x0, y=y0, wide=x1 - x0, long=y1 - y0, turn=longbed.turned(a, at, X), high=X[2], under=up, clamps=box))  # fmt: skip
+                box = []
+            continue
+        half = int(r['half'] or 0)
+        turn = 0 if load['stands'] == 'end' else longbed.turned(f, spot + (f',{half}' if half else ''), size[f])
+        out.append(dict(program=f, x=x, y=y, wide=wide, long=long, turn=turn, high=float(r['high']), half=half, clamps=box))  # fmt: skip
+    return out
+
+
+def look(T):
+    """Every blank of the plan that the probe does not find, that a head does not reach, or that is too high for its place."""
+    size, bad, n = {r['program']: tuple(float(r[k]) for k in 'xyz') for r in T['work']}, [], 0
+    for r in T['loads_of_the_bed']:
+        bed = Bed('end' if r['stands'] == 'end' else 'bed', float(r['up'] or 0))
+        bed.blanks = blanks(T, r, size)
+        n += len(bed.blanks)
+        bad += [f"load {r['load']}, {b['program']}: {why}" for b in bed.blanks if (why := bed.reason(b, bed.near(b, bed.blanks)))]  # fmt: skip
+    ends_, have = {r['program'] for r in T['work'] if r['stands'] == 'end' and float(r['seconds'])}, B.rd(D / 'end_holes.csv')  # fmt: skip
+    if ends_ != {r['program'] for r in have}:
+        bad.append('end_holes.csv knows other ends of bars than work.csv: run bedfits.py --table')
+    return n, bad
+
+
+def test():
+    T = plan()
+    n, none = look(T)
+    print(f'bedfits.py: {n} blanks, {len(none)} without a place before anything is planted', *none[:4], sep='\n  ')
+    kind = {r['load']: r['stands'] for r in T['loads_of_the_bed']}
+
+    def pair(L, stands):
+        """Two blanks beside each other in one load, none longer than 2 m."""
+        many = C.defaultdict(list)
+        for r in L['bed_clamps']:
+            if kind[r['load']] == stands and not r['what'].startswith('pallet ') and not r['half'] and float(r['long']) < 2000:  # fmt: skip
+                many[r['load']].append(r)
+        for M in many.values():
+            for a in M:
+                for b in M:
+                    if a is not b and 0 < float(b['x']) - float(a['x']) - float(a['wide']) < 30 and abs(float(a['y']) - float(b['y'])) < 5:  # fmt: skip
+                        yield a, b
+
+    def beside(L):  # its neighbour is much higher than in the plan
+        a, b = min((p for p in pair(L, 'bed') if float(p[0]['high']) + float(p[0]['up'] or 0) < 45), key=lambda p: float(p[1]['x']) - float(p[0]['x']))
+        b.update(high=str(119 - float(b['up'] or 0)))
+
+    def end(L):  # the longer bar beside it reaches past its end, where the head comes down
+        a, b = next(pair(L, 'end'))
+        b.update(high='85', long=str(float(a['long']) + 100))
+
+    def front(L):
+        next(r for r in L['bed_clamps'] if float(r['high']) + float(r['up'] or 0) > 121).update(y='0')
+
+    seen = []
+    for what, change in {
+        'a high blank right beside a low one': beside,
+        'a high bar beside the end of a low one': end,
+        'more than 120 mm at the front of the bed': front,
+        'an end of a bar without a row': lambda L: L['work'].append(dict(next(r for r in L['work'] if r['stands'] == 'end' and float(r['seconds'])), program='Programs/other_zn.nc')),  # fmt: skip
+    }.items():
+        L = copy.deepcopy(T)
+        change(L)
+        got = [w for w in look(L)[1] if w not in none]
+        seen.append(bool(got))
+        print(f"  {'yes' if got else 'NO '} {what}: {got[0] if got else ''}")
+    print(f'bedfits.py: {sum(seen)} of {len(seen)} planted mistakes noticed')
+    return bool(none) or not all(seen)
+
+
+def main():
+    if '--table' in sys.argv:
+        return table(pathlib.Path(sys.argv[sys.argv.index('--table') + 1]))
+    if '--test' in sys.argv:
+        return test()
+    if '--check' not in sys.argv:
+        return print(__doc__)
+    n, bad = look(plan())
+    print(f'bedfits.py: {n} blanks, {len(bad)} faults', *bad[:8], sep='\n  ')
+    return bool(bad)
+
+
 if __name__ == '__main__':
-    table(pathlib.Path(sys.argv[sys.argv.index('--table') + 1]))
+    sys.exit(main())
