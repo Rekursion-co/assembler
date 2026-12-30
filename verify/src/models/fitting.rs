@@ -723,12 +723,30 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
     let mut out: BTreeMap<String, Hours> = BTreeMap::new();
     let mut kinds = BTreeSet::new();
     let mut straight = BTreeSet::new();
+    // trays with the same nests count as one kind
+    let nest: BTreeMap<String, String> = d
+        .rows("Axis/data/trays.csv")
+        .iter()
+        .map(|r| (r["name"].to_string(), r.get("set").unwrap_or_default().to_string()))
+        .collect();
+    let nest = |t: &str| nest.get(t).filter(|s| !s.is_empty()).cloned().unwrap_or_else(|| t.to_string());
+    // pieces of a step that stay with people, because no driver of this tray reaches them
+    let less = |k: &(String, String), role: &str| {
+        let of = |t: &(String, f64)| {
+            does.iter()
+                .find(|r| shape.get(&t.0).is_some_and(|s| &r["tray"] == s) && &r["step"] == role)
+                .map(|r| or(r.f("less")))
+        };
+        trays.get(k).map_or(0.0, |t| t.iter().filter_map(of).fold(f64::NAN, f64::min).max(0.0))
+    };
     let mut see = |k: (String, String), role: String, n: f64, long: f64, minutes: f64| {
         let Some(s) = steps.iter().find(|s| s["role"] == role) else { return };
         let share = s.f(case);
         if share <= 0.0 || !on_tray(&k, &role) {
             return;
         }
+        let left = (n - less(&k, &role)).max(0.0);
+        let (n, minutes) = (left, minutes * left / n);
         let h = out.entry(k.0.split('/').next().unwrap_or_default().to_string()).or_default();
         h.takes += minutes * share / 60.0;
         let bracket = role.starts_with("bracket");
@@ -736,7 +754,7 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
             h.people += if role == "small part" { n * man("screw") } else { n * man("lay") } / 60.0;
             if !bracket {
                 h.axes.insert(k.clone());
-                kinds.extend(trays[&k].iter().map(|t| t.0.clone()));
+                kinds.extend(trays[&k].iter().map(|t| nest(&t.0)));
             }
         }
         let screws = match &s["screws"] {

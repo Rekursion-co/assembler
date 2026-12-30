@@ -109,7 +109,7 @@ Levers, pen and socket are loose parts with [their own sheets](bench/build/READM
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 30 hours, or 1.9 days with two shifts. All 71 kinds of trays are played with the simulated control program: 23.4 hours without a stop, 4 to 22 minutes for one tray |
+| How long does it take for one line? | 30 hours, or 1.9 days with two shifts. All 71 kinds of trays are played with the simulated control program: 23.4 hours without a stop, 4 to 22 minutes for one tray. The trays with a ball screw had no room for the way of the nut and are drawn again, so this number will change |
 | Does anything collide? | No, in 1,025 moves with six trays |
 | How straight does a rail get? | Within 31 µm in the nest. 50 are allowed |
 | And after it was taken out? | Up to 73 µm. The bar under it is thin and bends. So people set the bar straight in the machine |

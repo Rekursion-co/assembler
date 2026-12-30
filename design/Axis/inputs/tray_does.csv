@@ -1,28 +1,28 @@
-tray,step,how
-rail_unit,rail,jaws press it against its edge and the driver turns every screw
-rail_unit,straight rail,the probe runs along it
-rail_unit,carriage,pushed onto the rail
-rail_unit,bracket made carriage,laid on the block and screwed
-rail_unit,bracket plain carriage,laid on the block and screwed
-rail_unit,small part,its screws
-screw_drive,ball screw and nut,held in the nest while the bearings go on
-screw_drive,screw bearing,pressed into the block
-screw_drive,bearing block,held in the nest
-screw_drive,motor plate,pushed against block and motor and screwed
-screw_drive,pulley,the pair with its belt is pushed on
-screw_drive,belt cover,pushed on
-screw_drive,bracket made nut,held while the nut is run in
-screw_drive,bracket made motor,the screws at the motor
-screw_drive,small part,its screws
-bought_unit,linear unit,run in and measured
-bought_unit,coupling,both clamp screws
-bought_unit,pulley,the pair with its belt is pushed on
-bought_unit,small part,screws of the motor plate. A person lays the plate itself
-inline_unit,linear unit,run in and measured. A person has put motor and unit together
-inline_unit,coupling,both clamp screws through the window
-rack_unit,rack,pressed against its edge and screwed
-rack_unit,straight rack,the edge of the nest
-rack_unit,pinion,pushed on and clamped
-rack_unit,gearbox,the screws from the side
-rack_unit,bracket made motor,the screws at the motor
-rack_unit,small part,its screws
+tray,step,less,how
+rail_unit,rail,,jaws press it against its edge and the driver turns every screw
+rail_unit,straight rail,,the probe runs along it
+rail_unit,carriage,,pushed onto the rail
+rail_unit,bracket made carriage,,laid on the block and screwed
+rail_unit,bracket plain carriage,,laid on the block and screwed
+rail_unit,small part,,its screws
+screw_drive,ball screw and nut,,held in the nest while the bearings go on
+screw_drive,screw bearing,,pressed into the block
+screw_drive,bearing block,,held in the nest
+screw_drive,motor plate,,pushed against block and motor and screwed
+screw_drive,pulley,,the pair with its belt is pushed on
+screw_drive,belt cover,,pushed on
+screw_drive,bracket made nut,,held while the nut is run in
+screw_drive,bracket made motor,,the screws at the motor
+screw_drive,small part,,its screws
+bought_unit,linear unit,,run in and measured
+bought_unit,coupling,,both clamp screws
+bought_unit,pulley,,the pair with its belt is pushed on
+bought_unit,small part,,screws of the motor plate. A person lays the plate itself
+inline_unit,linear unit,,run in and measured. A person has put motor and unit together
+inline_unit,coupling,,both clamp screws through the window
+rack_unit,rack,,pressed against its edge and screwed
+rack_unit,straight rack,,the edge of the nest
+rack_unit,pinion,,pushed on and clamped
+rack_unit,gearbox,,the screws from the side
+rack_unit,bracket made motor,,the screws at the motor
+rack_unit,small part,,its screws

@@ -39,8 +39,10 @@ MAN = {r['name']: r for r in rows('Axis/inputs/people.csv')}
 P = {r['name']: float(r['value']) for r in rows('Axis/inputs/process.csv')}
 DOES, RUNS_IN = defaultdict(set), ('screw_drive', 'bought_unit', 'inline_unit', 'inline_drive')  # steps of each kind of tray, and the kinds whose motor runs
 STAYS = ('rail_lanes',)  # the nests of this tray serve every length, so nobody changes them
+LESS = {}  # pieces of a step that stay with people, because no driver reaches them
 for _r in rows('Axis/inputs/tray_does.csv'):
     DOES[_r['tray']].add(_r['step'])
+    LESS[_r['tray'], _r['step']] = num(_r['less'])
 
 
 def trays():
@@ -101,6 +103,8 @@ def count(case):
         share = num(s[case]) if s else 0.0
         if not share or role not in does.get(key, ()):
             continue
+        less = min((LESS[kind[q], role] for q, _ in on[key] if role in DOES[kind[q]]), default=0.0)
+        n, minutes = max(n - less, 0.0), minutes * max(1 - less / n, 0.0)
         taken[role] += minutes * share
         cell[key] += minutes * share
         if not role.startswith('straight'):
@@ -117,6 +121,7 @@ def count(case):
         else:
             sec[key] += n * num(s['screws']) * P['screw_s']
         sec[key] += n * (num(s['pushes']) * P['push_s'] + num(s['clamps']) * P['clamp_s'])
+    nests = {r['name']: r.get('set') for r in rows('Axis/data/trays.csv')}  # trays with the same nests count as one kind
     kinds, fill = {}, lambda q: man['tray_same' if kind[q] in STAYS else 'tray']
     for key in sorted({*cell}):
         q = people[key]
@@ -129,7 +134,7 @@ def count(case):
             q['axis taken out, record read'] = n * man['out']
             q['done again by hand'] = man['again'] * man['again_min']
             sec[key] += sum((P['tray_s'] + P['bits'] * P['bit_s']) / m + P['look_s'] for _, m in on[key]) + runs * P['runin_s']  # fmt: skip
-            kinds.update({(key, t): t for t, _ in on[key]})
+            kinds.update({(key, t): nests.get(t) or t for t, _ in on[key]})
     return dict(by_role=by_role, taken=taken, cell=cell, people=people, sec=sec, kinds=kinds, done=done, first=len(set(kinds.values())) * man['first'])  # fmt: skip
 
 
