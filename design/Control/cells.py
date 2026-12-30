@@ -367,6 +367,31 @@ def ways(q, unit, name=''):
     return q['ways'][key]
 
 
+def ways_of(q, unit, name):
+    """The played ways of the list of a job. A list that is only made from played ones, like a turned part, brings its own."""
+    return ways(q, unit, name) if name in q['played'] or name == 'mill' or longbed.made(name) else Ways(*pieces(q, unit, [name]))  # fmt: skip
+
+
+def unplayed(q, unit, spec):
+    """(moves of this job, '' or the first one that the machine would refuse because nobody has played its way). veto() of a unit says the same, but only when the job has come that far."""
+    L, on, rooms = make(q, unit, spec)['moves'], ways_of(q, unit, spec['list']), jobs.rooms(q, unit, spec)
+    at = dict.fromkeys(on.names, 0.0)
+    tight = dict.fromkeys(at, TIGHT)
+    for k, m in enumerate(L):
+        b = at | {n: z for n, z in m['to'].items() if n in at}
+        if 'kept' in m:
+            good = True
+        elif 'way' in m and 'cuts' not in m:
+            box = [m['way']['room']] if 'room' in m['way'] else rooms
+            good = box and all(inside(p, box) for p in (at, b))
+        else:
+            good = 'cuts' in m or on.free(at, b, tight)
+        if not good:
+            return L, f"step {k}, {m['what']}: nobody has played the way from {at} to {b}"
+        at = b | {n: z for n, z in m.get('drawn', {}).items() if n in b}
+    return L, ''
+
+
 def between(q, name):
     """Is every place of this list between the places of played lists with the same steps? '' or why not."""
     L = q['lists'][name]
@@ -975,11 +1000,7 @@ class Unit(trays.Orders, R.Machine):
         s.end = q['end']
         L = spec['list']
         s.rooms = jobs.rooms(s.q, s.unit, spec)
-        s.ways = (
-            ways(s.q, s.unit, L)
-            if L in s.q['played'] or L == 'mill' or longbed.made(L)
-            else Ways(*pieces(s.q, s.unit, [L]))
-        )
+        s.ways = ways_of(s.q, s.unit, L)
         s.ways.rooms = s.ways.boxes(s.rooms) if s.q['cell'] == 'Lathe' else []
         s.last = None
 

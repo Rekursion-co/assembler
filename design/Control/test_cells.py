@@ -1,6 +1,6 @@
 """The program of the four cells, the axis cell and its lift against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
 
-python test_cells.py               the default, about two minutes with three processes
+python test_cells.py               the default, with three processes. The two mills alone took nine minutes on a busy computer
 python test_cells.py --long        every played list, every fault, 60 stops for each cell
 python test_cells.py Gauge         one cell, with one line for each fault
 
@@ -109,7 +109,10 @@ def same(m, a, b, wide=0.0, slots=1):
             continue
         d = z - b[n]
         whole = 360.0 / slots if n == 'wind/Wind C' else 360.0
-        if abs(math.remainder(d, whole) if q.get('round') or whole < 360 else d) > q['creep'] + 0.06 + wide:
+        near = max(
+            q['creep'], q['inpos'] if q['kind'] == 'small' else 0.0
+        )  # a small actuator that loses its power this near counts as in place, and nobody moves it again
+        if abs(math.remainder(d, whole) if q.get('round') or whole < 360 else d) > near + 0.06 + wide:
             return False
     return True
 
@@ -379,7 +382,8 @@ def kinds(cell, long):
             B = list(longbed.blocks(q, f'bed at {h} mm')['tool'])
             few = [B[i : i + 16] for i in range(0, len(B), 16)] if long else [B[:3]] if h == 120 else []
             out += [(f'{h} mm, {len(c)} cutters', dict(list=f'bed at {h} mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=c, programs=[])), 1) for c in few]  # fmt: skip
-        out.append(('from programs', dict(list='bed at 60 mm', par=blanks(d)), 1))
+        # at each height, because the bridge comes back to the disc in another way over high blanks
+        out += [(f'from programs at {h} mm', dict(list=f'bed at {h} mm', par=blanks(d)), 1) for h in longbed.heights(q)]
         out.append(('ends of bars', dict(list='ends at 130 mm', par=tips(d)), 1))
         return out
     if cell == 'Mill':
@@ -1887,7 +1891,20 @@ def both(n, seed=5):
         up, m = rig.K['Lift'], next(iter(rig.K['Lift'].m.values()))
         # a hang is the worst in the second in which the lift has its power back and still waits for its neighbour
         ripe = lambda: (up.handing or {}).get('back') is not None and m.state in ('READY', 'RUN')  # noqa: B023
-        done = lambda: ripe() if i == 3 else rig.B.now >= t and (how != 'hang' or ripe())  # noqa: B023
+        # a stop in the middle of a screw or a measurement gives that axis to a person. The jobs that are played alone look at that
+        own = rig.B.w['Axis'].own
+        busy = lambda: (own.order() or {}).get('do') in (
+            'seat',
+            'screw',
+            'tighten',
+            'trace',
+            'straight',
+            'runin',
+            'play',
+        ) or own.row()[1].startswith(
+            ('probe', 'touches', 'along', 'back')
+        )  # noqa: B023, E731
+        done = lambda: ripe() if i == 3 else rig.B.now >= t and (ripe() if how == 'hang' else not busy())  # noqa: B023
         why = rig.run(9000.0, done)
         name = f'{how} in {cell} at {t:.0f} s' if i else 'without a trouble'
         if i and not why:
@@ -2697,6 +2714,23 @@ def queue(cell):
     out += [f'{cell}: a job of the first line cannot run: {w}' for w in sorted(odd)[:3]]
     if not rig.S.add('x', dict(list='never played', par={})):
         out.append(f'{cell}: takes a job that was never played')
+    if cell in (
+        'Mill',
+        'LongMill',
+    ):  # the programs of the line are held back (finding F04), so small ones go the same way from the plan to the machine
+        f, there = str(folder()), Rig(cell)
+        long = cell == 'LongMill'
+        par = {k: v for k, v in (blanks(f) if long else plates(f)).items() if k not in ('nc', 'name')} | dict(metal='alu', job=1)  # fmt: skip
+        there.cell.q = there.cell.q | dict(work=[['load 1' if long else 'pallet 1', 'bed at 60 mm' if long else 'mill', par, 5.0, 5.0]])  # fmt: skip
+        there.S.first_line(f)
+        out += [
+            f"{cell}: with the folder of its programs {r['name']} is refused: {r['why']}" for r in there.S.L if r['why']
+        ]
+        there.S.going = True
+        if why := there.run(2e4):
+            out.append(f'{cell}: a job from the plan does not run: {why}')
+        if there.S.count()['done'] != 1:
+            out.append(f'{cell}: a job from the plan is not done: {there.S.count()}')
     again = shop.shop(rig.cell, d)
     if [r['state'] for r in again.L] != [r['state'] for r in rig.S.L]:
         out.append(f'{cell}: the list on the disk is another one')
