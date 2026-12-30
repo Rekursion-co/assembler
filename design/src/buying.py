@@ -120,11 +120,16 @@ def split(name, what, quantity):
     return R
 
 
+def real(r):
+    """Not a joint or screw whose drawn part gave way to a bought drive. A bracket's number in this column means that the screw holds the bracket, so it is real."""
+    return r.get('replaced') != 'yes'
+
+
 def screws():
     """All screws by standard and size, with the washers."""
     N = C.Counter()
     for p in [*sorted(glob.glob(str(H / 'Machines/*/screws.csv'))), str(H / 'Frame/screws.csv')]:
-        for r in rd(p):
+        for r in filter(real, rd(p)):
             N[f"{STYLE[r['style']]} M{r['M']}x{r['L']}"] += 32 if 'N02' in p else 1
     for r in rd('Stages/fixings.csv'):
         N[f"ISO 4762 M{r['M']}x{r['length']}"] += 1
@@ -141,7 +146,7 @@ def anodise():
     for p in sorted(glob.glob(str(H / 'Machines/*/joints.csv'))):
         d = pathlib.Path(p).parent
         parts = {r['no']: r for r in rd(d / 'parts.csv')}
-        no = {j[k] for j in rd(p) if j['type'] in KIND for k in 'ab'}
+        no = {j[k] for j in rd(p) if j['type'] in KIND and real(j) for k in 'ab'}
         for k in sorted(no & set(parts)):
             r = parts[k]
             s = sorted((float(v) for v in re.findall(r'[\d.]+', r['size'])[:3]), reverse=True)

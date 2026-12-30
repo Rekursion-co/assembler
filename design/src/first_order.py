@@ -166,7 +166,7 @@ def uses():
         n, k = metal(g, a)
         take('material', n, r['machine'], (math.prod(a) - math.prod(b)) * (2.7e-6 if g.startswith('EN AW') else 7.85e-6) * k)  # fmt: skip
     for p in glob('Machines/*/screws.csv'):
-        for r in table(p):
+        for r in filter(buying.real, table(p)):
             take('material', f"{buying.STYLE[r['style']]} M{r['M']}x{r['L']}", p.split('/')[1], 1)
     for r in table('Stages/fixings.csv'):
         take('material', f"ISO 4762 M{r['M']}x{r['length']}", r['machine'], 1)
