@@ -57,6 +57,8 @@ def cells(to):
         cell = cp.Cell(name)
         for Q in cs.family(cell, cellfix.Fixings(cell)):
             r = by.pop(Q[0].name, None)
+            if r is None and Q[0].make == 'buy':
+                continue  # a bought screw whose ends a shop turns after our sheet
             if r is None:
                 sys.exit(f'{name}: {Q[0].name} is not in its cut list. Make the sheets again: python design/src/cellsheets.py {name}')
             todo[r['no']] = Q[0].solid
