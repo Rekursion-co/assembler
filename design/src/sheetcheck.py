@@ -324,9 +324,10 @@ def compare(sheet, solid, says):
             bad.append(f"curved face {f['t']} in {f['box']} is not on the sheet")
     # every corner can be measured from numbers on the sheet
     lone = []
+    level = lambda p, k: min((abs(p[k] - v) for v in sheet['faces'][k]), default=9) < 0.021
     for p in solid['corners']:
         for k in range(3):
-            if min((abs(p[k] - v) for v in sheet['faces'][k]), default=9) < 0.021:
+            if level(p, k):
                 continue
             ok = False
             for r in rows.values():
@@ -346,9 +347,13 @@ def compare(sheet, solid, says):
                     ok = near(p, r, r['k'])
                 if ok:
                     break
+            # where two round or slanted faces meet, the corner follows from both, and so it does where a slanted face ends at a flat one
+            slant = [r for r in rows.values() if r['k'] not in (None, k) and r['what'].startswith('slanted')]
             if (
-                not ok and sum(touches(p, r) for r in rows.values()) < 2
-            ):  # where two round or slanted faces meet, the corner follows from both
+                not ok
+                and sum(touches(p, r) for r in rows.values()) < 2
+                and not any(touches(p, r) and level(p, 3 - k - r['k']) for r in slant)
+            ):
                 lone.append((p, 'xyz'[k]))
     if lone:
         bad.append(f'{len(lone)} corners cannot be measured from the sheet, first {lone[0][1]} of {lone[0][0]}')

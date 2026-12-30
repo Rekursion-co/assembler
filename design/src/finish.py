@@ -123,10 +123,15 @@ NOTES = [
 ]
 
 
-def lines(n):
-    """The notes cut into lines of n characters: [(heading or text, bold)]."""
+UNSEEN = ' In this set no program has compared the corners with the parts beside them: before you leave a radius, look whether a neighbour sits in the corner.'
+
+
+def lines(n, seen=True):
+    """The notes cut into lines of n characters: [(heading or text, bold)]. seen: corners.py has looked at the inside corners of this set."""
     out = []
     for head, text in NOTES:
+        if head == 'Corners and edges' and not seen:
+            text += UNSEEN
         for t, bold in ((head, True), (text, False)):
             row = ''
             for w in t.split():
@@ -140,13 +145,13 @@ def lines(n):
     return out
 
 
-def page(doc):
+def page(doc, seen=True):
     """The notes as the last page of a set that is drawn with fitz."""
     p = doc.new_page(width=1190.6, height=841.9)
     sh = p.new_shape()
     sh.insert_text((40, 44), TITLE, fontsize=14, fontname='hebo')
     y = 72
-    for t, bold in lines(150):
+    for t, bold in lines(150, seen):
         if t:
             sh.insert_text((40, y), t, fontsize=10, fontname='hebo' if bold else 'helv')
         y += 14.5 if t else 7

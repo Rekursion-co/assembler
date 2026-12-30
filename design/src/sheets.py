@@ -1058,7 +1058,7 @@ def book(job):
                 lathe_steps=len(S),
             )
         )
-    finish.page(doc)
+    finish.page(doc, f in ('Stages/brackets', 'Holders/holders'))
     doc.set_metadata(dict(title=f, creationDate='', modDate=''))
     (out / f).parent.mkdir(parents=True, exist_ok=True)
     doc.save(out / (f + '.pdf'), garbage=3, deflate=True, no_new_id=True)

@@ -16,6 +16,7 @@ H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 SETS = ('Stages/brackets.pdf', 'Stages/drives.pdf', 'Holders/holders.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf')  # fmt: skip
 OTHER = ('Parts/weldments.pdf', 'Programs/jigs.pdf', 'Linear/build/lengths.pdf', '../electronics/T1/holders/holders.pdf', '../electronics/G1/holders/holders.pdf')  # fmt: skip
+UNSEEN = {'Stages/drives.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf'}  # corners.py has no boxes for these
 MOVES = {'plain slide', 'moving contact', 'work rests here', 'contact land'}
 SEAM = 360 / (math.sqrt(3) * 0.8 * 1.25)  # N/mm2 that a seam on S235 may carry, EN 1993-1-8
 FORBID = [
@@ -72,6 +73,8 @@ def load():
         T = texts(H / s)
         X['last'][s] = T[-1] if T else ''
         X['words'][s] = '\n'.join(T[:-1])
+    for p in sorted(H.glob('**/build/drawings.pdf')):  # the cells: only their notes, cellsheetcheck.py reads the rest
+        X['last'][p.relative_to(H).as_posix()] = (texts(p) or [''])[-1]
     for name in ('anodise', 'paint', 'lathe'):
         X[name] = rd(f'Parts/{name}.csv')
     X['small'] = {k.replace('_', ' '): v for s in SETS for k, v in KEYS()[s].items()}
@@ -162,6 +165,8 @@ def check(X):
             if w not in re.sub(r'\s+', ' ', t):
                 say(s, f'its last page does not say {w!r}')
                 break
+        if (s in UNSEEN or '/build/drawings' in s) != ('look whether a neighbour sits in the corner' in re.sub(r'\s+', ' ', t)):
+            say(s, 'its notes and corners.py do not agree which corners were looked at')
     # folds, welds, hardness, lathe
     note = C.defaultdict(list)
     [note[r['part']].append(r) for r in X['notes']]
@@ -199,10 +204,12 @@ def check(X):
         if m == 'Frame' and 'S250' in r['grade'] and no not in X['light']:
             say('Frame/light_drawings.pdf', no, 'is on no sheet')
     # the first line: every made part on the drawing that its list names
+    listed = {(s, v) for s in SETS for n in KEYS()[s] for v in (n, n.split('_')[0])}  # brackets and holders stand there with their number only
+    drawn = {(q[0], v) for q in X['sheet'] if q[0] in SETS for v in (q[1], q[1].split(' ')[0])}
     for r in X['made']:
         d, k = r['drawing'], r['part']
         if d in SETS:
-            ok = any(n == k or n.startswith(k + '_') for n in KEYS()[d]) and any(q[0] == d and (q[1] + ' ').startswith(k.replace('_', ' ') + ' ') for q in X['sheet'])  # fmt: skip
+            ok = (d, k) in listed and (d, k.replace('_', ' ')) in drawn
         elif d.startswith(('Machines/', 'Frame/')):
             m = d.split('/')[1] if d.startswith('M') else 'Frame'
             no = k.rsplit('_', 1)[1]
@@ -272,6 +279,7 @@ def test(X):
     plant('T651 on a sheet', words('N16/drawings.pdf', 'EN AW-6082-T6', 'EN AW-6082-T651'))
     plant('a holder in nylon', lambda Y: Y['holders'][0].update(material='nylon PA12, printed'))
     plant('a set without general notes', lambda Y: Y['last'].__setitem__('Units/feeds.pdf', X['words']['Units/feeds.pdf'][-900:]))  # fmt: skip
+    plant('R3 in corners that nobody looked at', lambda Y: Y['last'].__setitem__('Slides/drawings.pdf', X['last']['Stages/brackets.pdf']))  # fmt: skip
     plant('notes without a class for the welds', lambda Y: Y['last'].__setitem__('Parts/weldments.pdf', X['last']['Parts/weldments.pdf'].replace('5817-C', '5817')))  # fmt: skip
     plant('a folded part without its flat size', page('feeds_N17_leaf_leaf', 'Flat size', 'Size'))
     plant('a wrong flat size', lambda Y: next(r for r in Y['notes'] if r['part'] == 'feeds_N17_leaf_leaf').update(middle_mm='174.6'))  # fmt: skip

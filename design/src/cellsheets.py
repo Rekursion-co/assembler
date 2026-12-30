@@ -1108,7 +1108,7 @@ def one(name):
             page[q.name], kg[q.name] = n, d['kg']
         for t in p.lost:
             points.append(dict(kind='hole lost', parts=[p.name], what=f'{t} lies where the part has no metal', do='Look at the shape or at the screw', weight=1, count=1, place=''))  # fmt: skip
-    sheets.finish.page(doc)
+    sheets.finish.page(doc, seen=False)
     doc.set_metadata(dict(title=f'{cp.UNITS.get(name, name + " cell")}, made parts', creationDate='', modDate=''))
     pages = len(doc)
     doc.save(to / 'drawings.pdf', garbage=3, deflate=True, no_new_id=True)
