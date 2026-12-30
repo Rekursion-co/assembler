@@ -71,7 +71,7 @@ for no in list(S)[i::n]:
     for v, x, y, z, k, d, M, pen, hd, t in s['holes']:
         if v == 'bond':
             continue
-        if v == 'pin':
+        if v in ('pin', 'tube'):
             b = b.cut(cyl((x, y, z), int(k), int(d), M / 2 + 0.01, -1, pen))
             continue
         b = b.cut(

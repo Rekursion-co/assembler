@@ -135,6 +135,15 @@ SPARE = {
 }
 
 
+# a box that joins.py does not know of, and the plain holes in it: axis, item, body -> box, holes as kind, place on the face, axis, direction out of the metal, diameter, depth
+FIXED = {
+    # the motor plate is one piece with the bracket beside it. joins.py left 5 mm between them, and nothing tests the metal there. This makes it 21 mm wide, 1 mm clear of the filament tube
+    ('H-Polymer/X1', 'X stage', 'motor'): ([957.5, 2219.5, 847.5, 978.85, 2230.5, 856.5], []),
+    # guide for the filament tube right above the barrel (F241). It keeps the tube upright, or it leans against the motor plate: filamentway.py
+    ('H-Polymer/X1', 'X stage', 'rack'): ([992.0, 2228.0, 807.0, 1018.0, 2250.0, 831.0], [['tube', 1000.0, 2240.0, 831.0, 2, 1, 5.0, 24.0, 0.0, 0.0]]),
+}  # fmt: skip
+
+
 def pins(AD, SH):
     """The two idlers of a belt loop fill their whole room: no screw passes beside them. Each one turns on a 5 mm pin in its bracket. Puts the hole there, and metal round it where there is too little."""
     ST = json.loads((H / 'data/stages.json').read_text())
@@ -226,6 +235,12 @@ def settle(AD, SH):
             r.update(to=name, _t=repr(k), joint='new holes')
         out.append(r)
     pins(out, SH)
+    for k, (w, holes) in FIXED.items():
+        near = [r['no'] for r in out if (r['axis'], r['item'], r['role']) == k and r['no'] in SH and any(all(min(b[i + 3], w[i + 3]) - max(b[i], w[i]) > 5 for i in range(3)) for b in SH[r['no']]['add'] if b != w)]  # fmt: skip
+        assert len(near) == 1, ('FIXED no longer fits', k, near)
+        q = SH[near[0]]
+        q['add'] = [b for b in q['add'] if b != w] + [list(w)]
+        q['holes'] = [h for h in q['holes'] if h[0] != 'tube'] + [list(h) for h in holes]
     return out
 
 

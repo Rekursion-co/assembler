@@ -400,6 +400,19 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 | The machine is jammed | *Drop this job*, *Hand mode*, *Reset*, *Start*. Then *One step back* until everything is home, or move one axis by 0.1, 1 or 10 mm. *End hand mode* |
 | The machine holds a piece | Put a hand or a support under it. *Hand mode*, *Let go of the piece* |
 
+## Change the filament of the printer
+
+The spool of H-Polymer stands in a cartridge on the shelf behind the aisle, a little above knee height. Change it only when it is empty or when another plastic is needed.
+
+1. End the job and let the nozzle cool below 170 °C. Then stop the line, open the door of the aisle and hang your own padlock in the door switch.
+2. If the spool is not empty, turn the thumb screw of the extruder loose and pull the filament back until it is out of the extruder.
+3. Take the cartridge by its handle and pull it straight out, 25 cm. It weighs about 2 kg. Hold it with both hands: there are only 45 cm between the shelf and the tunnel.
+4. On the bench put a new spool and a dry bag of drying agent in and close the lid with its four screws. Lead the filament out at the back, cut it at a slant and let 5 cm stand out.
+5. Push the cartridge in with its narrow side first, handle towards you, until it clicks.
+6. Close the door, start the line and let the extruder feed slowly until plastic comes out of the nozzle. The new filament pushes the old rest out.
+
+Nobody has tried this yet. Trial P36 does it twenty times on a bench.
+
 ## Backup
 
 The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day.

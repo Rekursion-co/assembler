@@ -674,7 +674,7 @@ def machine(only):
                 if kind == 'thread'
                 else (
                     ((M / 2, -1.0, deep),)
-                    if kind == 'pin'
+                    if kind in ('pin', 'tube')
                     else ((M / 2 + 0.25, -1.0, under), (head / 2 + 0.3, under, 400.0))
                 )
             ):
