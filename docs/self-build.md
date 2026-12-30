@@ -11,7 +11,7 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 
 ## What stands in the way
 
-- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. The same is true for the [long mill](../design/LongMill/README.md), which takes parts up to 2.4 m. Together they would make 98 % of the milled and drilled pieces. An outside mill makes them today.
+- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. The same is true for the [long mill](../design/LongMill/README.md), which takes parts up to 2.4 m. Together they would make 80 % of the milled and drilled pieces. An outside mill makes them today.
 - **It cannot turn shafts yet.** H-Turning only parts short spacers. A [lathe cell](../design/Lathe/README.md) that turns and grinds is part of the first line, but it exists only as files and in the simulation.
 - **It cannot weld, lift or wire itself.** People do that.
 - **It buys its electronics.** Drives, input boxes and converters come from a few makers. The added module [N21](../design/Modules/N21/README.md) and two [boards of our own](../electronics/README.md) are drawn to change that.

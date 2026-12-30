@@ -31026,7 +31026,7 @@ Most made parts begin at a mill. Today that means used mills of several tonnes f
 - The **[mill cell](design/Mill/README.md)** stands inside the line and mills parts up to 468 x 236 x 100 mm.
 - The **[long mill](design/LongMill/README.md)** stands beside it. It has the same head on a bridge, for parts up to 2.4 m and bars up to 3 m.
 
-In the simulation the two make 98 % of the milled and drilled pieces. They do not save money: a line needs two of each, and those cost more than the used mills. Neither has been built. Nobody who may judge it has signed the [safety circuit](SECURITY.md) of the mill cell, and the long mill has none yet.
+In the simulation the two make 80 % of the milled and drilled pieces. The mill cell saves one of three used mills. The long mill does not pay for itself: the cheapest mixture is the mill cell with two used mills. Neither has been built. Nobody who may judge it has signed the [safety circuit](SECURITY.md) of the mill cell, and the long mill has none yet.
 
 The first line does not need every machine. [17 of the 56 kinds wait](planning/first_line.csv) for the second line, because a cell or another machine does their job, or because nothing uses them yet. Six more are [options](docs/options.md): each does a job that only other products need, and you can add it to your line with one command.
 
