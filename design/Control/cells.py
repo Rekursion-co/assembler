@@ -541,7 +541,10 @@ class Maker:
                 still = [dict(do='within', what=X, low=-60.0, high=60.0, most=40.0, say=q['say_off'])] if own else []
                 return [*free, dict(do='dial', what=X, value=0.0), *on, *still, *s.proofs(X, 0, r)]
             rest = [] if old else s.proofs(X, 0, r)
-            speed = [dict(do='within', what=X, low=0.96 * v, high=1.04 * v, most=q.get('most_s', 15.0), say=q['say']), dict(do='guard', what=X, low=0.8 * v, high=1.12 * v, say=q['say'])] if own else []  # fmt: skip
+            band = lambda a, b: dict(
+                zip(('low', 'high'), sorted((a * v, b * v)))
+            )  # an angle head turns the other way round for its drill at the back
+            speed = [dict(do='within', what=X, **band(0.96, 1.04), most=q.get('most_s', 15.0), say=q['say']), dict(do='guard', what=X, **band(0.8, 1.12), say=q['say'])] if own else []  # fmt: skip
             return [*free, *rest, dict(do='dial', what=X, value=v), *on, *speed, *s.proofs(X, 1, r)]
         if d == 'prove':
             return [dict(do=d, what=X, want=int(v), most=most, say=s.say(r, q, v))]
@@ -1071,19 +1074,19 @@ class Unit(trays.Orders, R.Machine):
         m = L[s.trail[1]] if s.trail and s.trail[1] < len(L) else {}
         room = m['way']['room'] if 'room' in m.get('way', ()) else None
         cut = [(*m['way']['room'], at | m['way'].get('leave', dict(zip(m['way']['names'], m['way']['points'][0]))))] if 'room' in m.get('way', ()) else []  # fmt: skip
+        out = 0  # so many moves stay in the room of the cutter, which was played as a box and not as lines
         if 'out' in m.get('way', ()) and inside(at, cut):  # a turning tool: out of the bore or off the work, then back
             p = at
-            for to in m['way']['out']:
+            for to in s.outs(m['way']):
                 go += [p | to] if any(abs(p[n] - z) > 0.004 for n, z in to.items()) else []
                 p = p | to
-            cut = []
-        for lo, hi, node in [*cut, *s.rooms]:  # out of the work first, then to the place where the played list came in
-            if off and inside(at, [(lo, hi)]):
-                go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
-                break
-        out = (
-            len(go) if room and cut and go else 0
-        )  # so many moves stay in the room of the cutter, which was played as a box and not as lines
+            out = len(go) if 'whole' in m['way'] else 0  # an angle head was never played at this bar
+        else:  # out of the work first, then to the place where the played list came in
+            for lo, hi, node in [*cut, *s.rooms]:
+                if off and inside(at, [(lo, hi)]):
+                    go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
+                    break
+            out = len(go) if room and cut else 0
         L = s.ways.route(go[-1] if go else s.ways.snap(at, s.slack), dict.fromkeys(at, 0.0))
         if L is None:
             return None
@@ -1091,6 +1094,17 @@ class Unit(trays.Orders, R.Machine):
         table = {n: 360.0 * round(z / 360) for n, z in s.goal.items() if A[n].get('turns') == 'whole' and n not in at}  # it may turn anywhere, so it is in no way  # fmt: skip
         L = [*L, table] if any(abs(z - s.goal[n]) > 0.1 for n, z in table.items()) else L
         return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()}, **(dict(room=[*room, out]) if out else {}))  # fmt: skip
+
+    def outs(s, w):
+        """How the tool leaves the work in the middle of this way. A thread cutter of an angle head goes to the middle of its hole first."""
+        h = w.get('holes')
+        if not h or h['way'] * (s.goal[h['axis']] - h['start']) < 0.01:
+            return w['out']
+        by = (s.seats.get('on') or {}).get(str(h['blank']), (0.0, 0.0, 0.0))
+        X, _, Z = w['names']
+        at = [(x + by[0], z + by[2]) for x, z in h['at']]
+        x, z = min(at, key=lambda q: math.dist(q, (s.goal[X], s.goal[Z])))
+        return [{X: x, Z: z}, *w['out']]
 
     @property
     def slack(s):
@@ -1377,9 +1391,8 @@ class Unit(trays.Orders, R.Machine):
         if why:
             s.latch = f"Blank {r['blank'] + 1} of {r['of']} ({r['program']}) {why}"
             return False
-        s.seats['on'] = s.seats['on'] | {
-            i: [by[0], -by[1], by[2]]
-        }  # the table brings the blanks, so Y runs the other way
+        back = s.q['values'].get('y_way', -1)  # in the mill cell the table brings the blanks, so Y runs the other way
+        s.seats['on'] = s.seats['on'] | {i: [by[0], back * by[1], by[2]]}
         return True
 
     def _holder(s, r, new):
@@ -2098,17 +2111,18 @@ class Unit(trays.Orders, R.Machine):
         slow = [p for p in proof if s.sig[p['what']]['kind'] == 'spindle']
         for p in slow:  # not only fast enough to be allowed: at its speed
             if p['do'] == 'within':
-                p.update(low=0.96 * dial.get(p['what'], 0), high=1.04 * dial.get(p['what'], 0))
+                lo, hi = sorted(k * dial.get(p['what'], 0) for k in (0.96, 1.04))
+                p.update(low=lo, high=hi)
         L = s.cfg['moves'].get(s.job) or []
         m = L[s.k] if s.k < len(L) else {}
         off, back = [], []
-        if 'spin' in m.get(
+        if 'spin' in m.get('way', ()) or 'whole' in m.get(
             'way', ()
-        ):  # nobody starts a bar with the tool in it: out of the work, and the whole way once more
+        ):  # nobody starts a bar with the tool in it: out of the work, and the whole way once more. The drill of an angle head leaves its hole along itself
             start = dict(zip(m['way']['names'], m['way']['points'][0]))
             s.tau = 0.0
             if any(abs(s.goal[n] - z) > 0.004 for n, z in start.items()):
-                off = [dict(do='join', what='', to=p) for p in m['way']['out']]
+                off = [dict(do='join', what='', to=p) for p in s.outs(m['way'])]
             return [*first, *off, *put, *turn, *proof, *watch] or None
         inside = s.tau > 0 or any(abs(s.goal[n] - s.planned(s.job, s.k)[n]) > 0.004 for n in m.get('to', ()))
         if m.get('lift') and dial and inside:

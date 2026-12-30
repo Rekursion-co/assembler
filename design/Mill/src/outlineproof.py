@@ -3,6 +3,7 @@
 python design/Mill/src/outlineproof.py [DESIGN] [NAME ... | --new]  plays the programs of proof/ (of all, of these names, or those whose row is old) and writes data/proof.csv
 python design/Mill/src/outlineproof.py --against [DESIGN]   plays them and compares with the rows that `verify mill proof` has written (reader: verify)
 python design/Mill/src/outlineproof.py --check | --test     without programs: does the table fit work.csv? | plants faults in small programs
+LongMill: the same for the long mill, with its own cutters and depths.
 
 DESIGN: a design folder with the programs, which are held back (finding F04). work.py writes those of the cell. This reader shares no code with it and none with `verify`.
 It takes the metal away on a grid. The end of a cut has to be what the program of the line leaves, seen as columns of metal: a second side may leave out what the first side has cut
@@ -21,7 +22,9 @@ import sys
 
 import numpy as np
 
-HOME = pathlib.Path(__file__).resolve().parents[1]
+MILL = pathlib.Path(__file__).resolve().parents[1]
+CELL = 'LongMill' if 'LongMill' in sys.argv[1:] or os.environ.get('CELL') == 'LongMill' else 'Mill'
+HOME = MILL.parent / CELL
 RESERVE = 0.7  # of the depth at which chatter begins, as in verify/src/models/chatter.rs
 NAME = 'outlineproof.py'  # stands beside each row that this program has judged
 WORD = re.compile(r'([A-Z])(-?\d*\.?\d+)')
@@ -32,7 +35,7 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-CUTTERS = {r['id']: r for r in rows(HOME / 'inputs/cutters.csv')}
+CUTTERS = {r['id']: r for h in dict.fromkeys((MILL, HOME)) for r in rows(h / 'inputs/cutters.csv')}
 DEPTHS = {(r['cutter'], r['metal']): RESERVE * float(r['d3']) for r in rows(HOME / 'data/depths.csv')}
 FAST = next(float(r['value']) for r in rows(HOME / 'inputs/process.csv') if r['name'] == 'fast')
 
@@ -190,7 +193,7 @@ def one(job):
 def on_grid(job, grid):
     folder, r, above = job
     folder, name = pathlib.Path(folder), r['program'].split('/')[-1]
-    text = (folder / 'Mill/proof' / name).read_text(encoding='ascii', errors='replace')
+    text = (folder / CELL / 'proof' / name).read_text(encoding='ascii', errors='replace')
     if (
         '_f_' in name
     ):  # a clamping that only takes the rest off: the line has no program for it, and what stays is a flat block
@@ -298,9 +301,9 @@ def judged(new, line, metal='steel', above=0.0, size=(60.0, 40.0, 20.0), other='
 
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
-        (d / 'Mill/proof').mkdir(parents=True)
+        (d / CELL / 'proof').mkdir(parents=True)
         (d / 'Outlines').mkdir()
-        (d / 'Mill/proof/part_o_zn.nc').write_text(new)
+        (d / CELL / 'proof/part_o_zn.nc').write_text(new)
         (d / 'Outlines/part_o_zn.nc').write_text(line)
         (d / 'Outlines/part_o_zp.nc').write_text(other or line)
         r = dict(program='Outlines/part_o_zn.nc', metal=metal, seconds='1', **dict(zip('xyz', map(str, size))))
@@ -341,7 +344,7 @@ def test():
 
 def main():
     flags = {a for a in sys.argv[1:] if a.startswith('--')}
-    words = [a for a in sys.argv[1:] if not a.startswith('--')]
+    words = [a for a in sys.argv[1:] if not a.startswith('--') and a != 'LongMill']
     if '--test' in flags:
         return test()
     path = HOME / 'data/proof.csv'

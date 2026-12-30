@@ -804,6 +804,9 @@ def wrong():
         ('one contact of the shutter does not count', 'Lift', closed('Shutter switch')),
         ('the axis cell does not ask the way to the lift', 'Axis', logic('A_OK', inputs='ES A_HATCH A11:20')),
         ('the axis cell only asks the shutter', 'Axis', logic('A_WAY', inputs='T_SHUTTER')),
+        ('its own hatch counts as the way to the lift', 'Axis', logic('A_WAY', inputs='T_SHUTTER A_HATCH')),
+        ('the way to the lift needs no blue button', 'Axis', both(logic('A_OK', inputs='ES A_HATCH A11:20'), logic('A_RUN', inputs='A_RST ES A_WAY'))),  # fmt: skip
+        ('the lock of the axis cell opens while a motor may still turn', 'Axis', logic('A_STILL', value='0.5')),
         ('the axis cell believes that the door of the lift is always shut', 'Axis', closed('Axis lift door lock')),
         ('the axis cell goes on with an open hatch', 'Axis', closed('Hatch lock')),
         ('no feedback of the contactors of the axis cell', 'Axis', logic('A_KF', value='999')),

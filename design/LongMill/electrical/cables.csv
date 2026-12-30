@@ -46,6 +46,7 @@ W Bin code 2,Xsensors,Bin code 2,2,0.34,1.3,,1 when the bin for steel stands in
 W Tool released,Xsensors,Tool released,3,0.34,2.8,,1 while the drawbar is pushed down
 W Tool held,Xsensors,Tool held,3,0.34,2.8,,1 while the drawbar stands high and holds a tool
 W Spindle water,Xsensors,Spindle water,2,0.34,1.1,,1 while water flows
+W Probe,Xsensors,Probe,3,0.34,2.6,,1 while the probe is touched
 W Work light,Xoutputs,Work light,2,0.5,4.2,,light
 W Tray 1 code 1,Xsensors,Tray 1 code 1,2,0.34,2.9,,1 when the tray for aluminium lies in place 1
 W Tray 1 code 2,Xsensors,Tray 1 code 2,2,0.34,2.9,,1 when the tray for steel lies in place 1
