@@ -109,7 +109,10 @@ def same(m, a, b, wide=0.0, slots=1):
             continue
         d = z - b[n]
         whole = 360.0 / slots if n == 'wind/Wind C' else 360.0
-        if abs(math.remainder(d, whole) if q.get('round') or whole < 360 else d) > q['creep'] + 0.06 + wide:
+        near = max(
+            q['creep'], q['inpos'] if q['kind'] == 'small' else 0.0
+        )  # a small actuator that loses its power this near counts as in place, and nobody moves it again
+        if abs(math.remainder(d, whole) if q.get('round') or whole < 360 else d) > near + 0.06 + wide:
             return False
     return True
 
@@ -1887,7 +1890,20 @@ def both(n, seed=5):
         up, m = rig.K['Lift'], next(iter(rig.K['Lift'].m.values()))
         # a hang is the worst in the second in which the lift has its power back and still waits for its neighbour
         ripe = lambda: (up.handing or {}).get('back') is not None and m.state in ('READY', 'RUN')  # noqa: B023
-        done = lambda: ripe() if i == 3 else rig.B.now >= t and (how != 'hang' or ripe())  # noqa: B023
+        # a stop in the middle of a screw or a measurement gives that axis to a person. The jobs that are played alone look at that
+        own = rig.B.w['Axis'].own
+        busy = lambda: (own.order() or {}).get('do') in (
+            'seat',
+            'screw',
+            'tighten',
+            'trace',
+            'straight',
+            'runin',
+            'play',
+        ) or own.row()[1].startswith(
+            ('probe', 'touches', 'along', 'back')
+        )  # noqa: B023, E731
+        done = lambda: ripe() if i == 3 else rig.B.now >= t and (ripe() if how == 'hang' else not busy())  # noqa: B023
         why = rig.run(9000.0, done)
         name = f'{how} in {cell} at {t:.0f} s' if i else 'without a trouble'
         if i and not why:
