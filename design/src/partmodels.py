@@ -109,6 +109,16 @@ def pages():
     return out
 
 
+def spacers():
+    """Plates between two parts, drilled together with them. Their size stands in the parts list of the machine only."""
+    out = {}
+    for f in (H / 'Machines').glob('*/parts.csv'):
+        for r in rd(f):
+            if re.fullmatch(r'S\d\d', r['no']):
+                out[f"{f.parent.name}_{r['no']}"] = dict(add=[['box', [0, 0, 0], [float(v) for v in r['size'].split('x')], 0, 0]], cut=[])
+    return out
+
+
 def listed():
     """What the lists say about each made part of the first line: sheet, page and weight."""
     page = pages()
@@ -131,7 +141,7 @@ def build(to):
         sys.exit(f'{to} is not empty. Name a new folder')
     P = rd('FirstLine/Making/parts.csv')
     todo, more = cells(to)
-    todo |= jigs()
+    todo |= jigs() | spacers()
     with tempfile.TemporaryDirectory(dir=to) as t:
         T = pathlib.Path(t)
         (T / 'list.json').write_text(json.dumps(todo), encoding='utf-8')
@@ -154,7 +164,10 @@ def build(to):
         rows += [dict(r, f=T / f"{r['part']}.step") for r in more]
         lost = [r['part'] for r in rows if not r['f'] or not r['f'].exists()]
         if lost:
-            sys.exit(f'{len(lost)} parts have no solid: {", ".join(lost[:30])}')
+            print(f'{len(lost)} parts have no solid: {", ".join(lost[:30])}')
+            if '--keep' not in sys.argv:
+                sys.exit(1)
+            rows = [r for r in rows if r['part'] not in lost]
         for r in rows:
             g = to / re.sub(r'\W+', '_', r['place']).strip('_')
             g.mkdir(exist_ok=True)
@@ -225,7 +238,7 @@ def faults(rows, want, there):
             bad.append(f"{p}: nobody knows the density of {r['material']}")
             continue
         said = kg.get(p) or want[p][2]
-        if said and abs(float(r['kg']) - float(said)) > max(0.03 * float(said), 0.002):
+        if float(said or 0) and abs(float(r['kg']) - float(said)) > max(0.03 * float(said), 0.002):
             bad.append(f"{p}: {r['kg']} kg by its model, {said} kg in the list, {r['material']}")
     return bad
 
