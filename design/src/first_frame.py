@@ -168,7 +168,7 @@ def loose(P):
 
 def stock_price():
     """US$ for a kg of each kind of frame part, from the lists that the price uses."""
-    cuts = {r['stock']: f(r['total_USD']) / f(r['kg']) for r in table('Frame/light_cuts.csv')}
+    cuts = {r['stock']: f(r['total_USD']) / f(r['kg']) for r in table('Frame/light_stock.csv')}
     bar = next(f(r['each_USD']) for r in table('data/cost_lines.csv') if r['name'] == 'aluminium bar')
     return {'Nest plate': cuts['sheet 5'], 'Bed sill': cuts['RHS 75x50x3']}, bar
 

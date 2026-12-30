@@ -150,10 +150,10 @@ fill,First fill: stencil.*,list,JLCPCB or any board maker,stencil,steel stencil 
 fill,First fill: magnet wire.*,standard,any,"IEC 60317-0-1 magnet wire, class 180","enamelled copper, 0.5 to 1.0 mm, 1 kg spools",,,page,,
 fill,First fill: crimp terminals.*,list,see list,terminals,"type of the harness, see the sheet of N07",Machines/N07/README.md,,page,,
 fill,First fill: filament.*,standard,any,ISO/ASTM 52900 filament 1.75 mm,"PETG and ASA, 1 kg spools, dry",,,page,,
-material,frame: (SHS|RHS) (\S+),standard,steel merchant,AS/NZS 1163 C350 hollow section,"\1 \2 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
-material,frame: flat (40x20),standard,steel merchant,AS/NZS 3679.1 grade 300 flat bar,"\1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,"If the merchant has none, take 50x20: same height and same price. Cut the ribs of these panels 20 mm shorter then. A panel gets 1.6 kg heavier for each metre of its two long sides"
-material,frame: flat (\S+),standard,steel merchant,AS/NZS 3679.1 grade 300 flat bar,"\1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
-material,frame: sheet (\S+),standard,steel merchant,AS/NZS 1594 HA250 or EN 10025-2 S235 sheet,"\1 mm thick, cut to size, sizes in the list",Frame/light_cuts.csv,,page,,
+material,frame: (SHS|RHS) (\S+),standard,steel merchant,AS/NZS 1163 C350 or EN 10219 S355J2H,"hollow section \1 \2 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
+material,frame: flat (40x20),standard,steel merchant,AS/NZS 3679.1 grade 300 or EN 10025-2 S275JR,"flat bar \1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,"If the merchant has none, take 50x20: same height and same price. Cut the ribs of these panels 20 mm shorter then. A panel gets 1.6 kg heavier for each metre of its two long sides"
+material,frame: flat (\S+),standard,steel merchant,AS/NZS 3679.1 grade 300 or EN 10025-2 S275JR,"flat bar \1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
+material,frame: sheet (\S+),standard,steel merchant,AS/NZS 1594 HA250 or EN 10025-2 S275JR,"sheet \1 mm thick, cut to size, sizes in the list",Frame/light_cuts.csv,,page,,
 material,(aluminium cut to size),list,aluminium merchant,EN 485-2 EN AW-6082-T6 plate,"sawn blanks, thickness, width, length and pieces in the list, plate rows",Parts/cut_list.csv,,page,,
 material,(aluminium bar),list,aluminium merchant,EN 755-2 EN AW-6082-T6 bar,"flat and round bar, sizes and pieces in the list, bar rows",Parts/cut_list.csv,,page,,
 material,S275JR,list,steel merchant,EN 10025-2 S275JR,sizes and pieces in the list,Parts/cut_list.csv,,page,,
@@ -322,8 +322,8 @@ fill,Tool for products: force gauge.*,by need,any,,"force gauge 100 N with hook,
 fill,Frame that holds the stencil on N16,list,see list,stencil frame,"flat bars, screws and springs with their sizes",Stencils/frame.csv,,page,,
 fill,Trial board for the paste printer.*,list,JLCPCB or any board maker,trial board P03,"board 160 x 120 mm, files in the folder",Stencils/P03-trial/board.txt,,page,,
 central,Shim foil.*,standard,any,EN 10151 1.4310 spring strip,"sheets of 100 x 100 mm in 0.01, 0.02, 0.03, 0.05 and 0.1 mm",,,page,,
-material,frame: plate (\d+),standard,steel merchant,AS/NZS 3678 grade 250 plate,"\1 mm thick, cut to size, sizes in the list",Frame/light_cuts.csv,,page,,
-material,frame: angle (\S+),standard,steel merchant,AS/NZS 3679.1 grade 300 angle,"\1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
+material,frame: plate (\d+),standard,steel merchant,AS/NZS 3678 grade 250 or EN 10025-2 S275JR,"plate \1 mm thick, cut to size, sizes in the list",Frame/light_cuts.csv,,page,,
+material,frame: angle (\S+),standard,steel merchant,AS/NZS 3679.1 grade 300 or EN 10025-2 S275JR,"angle \1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
 order,M2508ZH02,catalogue,Arducam,M2508ZH02,"M12 lens 8 mm, 1/2.5 inch, M12 x 0.5",,https://www.arducam.com/product/m2508zh02-2/,search,https://welectron.com/Arducam-LN002-1-25-M12-Mount-8mm-Focal-Length-Camera-Lens-M2508ZH02,10.00 euro without tax at Welectron
 order,M2025ZH01,catalogue,Arducam,M2025ZH01,"M12 lens 25 mm, 1/2 inch, M12 x 0.5",,https://www.arducam.com/product/m2025zh01-m12-mount-25mm-focal-length-camera-lens-mtv2520b-for-raspberry-pi-camera/,search,,"no price was found, the price of the 16 mm lens is taken"
 control,braking resistor 100 W for the servo A6-400EC,catalogue,Bourns (Riedon),BRS100-100RJ8,"braking resistor 100 ohm, 100 W, metal housing, for up to 410 V DC. Before ordering, check the lowest value in the braking section of the A6-EC manual: 100 ohm must not be below it",,https://www.digikey.com.au/en/products/detail/riedon-products-by-bourns/BRS100-100RJ8/10064433,search,https://www.digikey.com.au/en/products/detail/te-connectivity-passive-product/HSC10050RJ/5399839,"the manual could not be read automatically. 100 ohm draws 4 A at 410 V and can take up 1.6 kW for a moment, the lift gives back at most about 0.2 kW"

@@ -131,7 +131,7 @@ def main():
         if alu:
             g = 'aluminium cut to size' if d[1] > 40 and (d[0] <= 25 or d[0] <= 35 and d[1] > 250) else 'aluminium bar'
         K[g] += (32 if x['machine'] == 'N02' else 1) * (math.prod(b) - math.prod(f)) * (2.7e-6 if alu else 7.85e-6)
-    for x in rd('Frame/light_cuts.csv'):
+    for x in rd('Frame/light_stock.csv'):
         L.append(
             dict(
                 part='Material and fasteners',

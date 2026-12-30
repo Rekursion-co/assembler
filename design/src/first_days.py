@@ -333,7 +333,7 @@ def before(P, B, T, G, R, info, held=()):
     g = lambda *k: sum(b.get(x, 0) for x in k)
     steel = lambda r: r['item'].startswith('frame: ')
     fence = lambda r: r['item'].startswith(('Closed guard', 'Door switches'))
-    put('Frame saw', 'Saw and cut the pieces of frame and guard, break their edges', 'machinist', 2, g('SAWB', 'SAWP', 'SAW', 'REGRIP', 'GATE', 'FINISH'), ['W1'], steel, book='./Making/cut_list.csv Frame/light_cuts.csv')  # fmt: skip
+    put('Frame saw', 'Saw and cut the pieces of frame and guard, break their edges', 'machinist', 2, g('SAWB', 'SAWP', 'SAW', 'REGRIP', 'GATE', 'FINISH'), ['W1'], steel, book='./Making/frame_cuts.csv')  # fmt: skip
     put('Frame weld', 'Weld frame and guard', 'welder', 2, g('WELD'), ['Frame saw'], proof='every seam looked at by the welder in charge, the diagonals of each bay measured', book='Frame/light_joints.csv')  # fmt: skip
     put('Frame mill', 'Mill, drill and measure the seats of the frame after welding', 'machinist', 2, g('MILL', 'BEAMFIT', 'INSPECT', 'POLYMER'), ['Frame weld'], proof='inspection list of the frame', book='Parts/inspection.csv')  # fmt: skip
     put('Frame up', 'Put up the frame, level it and anchor it', 'assembler', 2, g('erect', 'TRANSFER'), ['Frame mill'], proof='level and anchored, and a competent person has signed steps and railing (F182)', book='./Frame/frame_parts.csv')  # fmt: skip

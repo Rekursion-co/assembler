@@ -60,8 +60,8 @@ def light():
 
 def trace(name):
     """(place, pieces in the whole line, drawing) of one name of the cut list."""
-    if name in known():
-        return known()[name]
+    if (whole := name.split('/')[0]) in known():  # a box, a welded part or a roller with rubber has several pieces
+        return known()[whole]
     m = re.fullmatch(r'(\S+) \w+(/\w+)?', name)
     if not m:
         raise KeyError(f'{name}: nobody knows this part')
@@ -74,28 +74,49 @@ def trace(name):
     )
 
 
-def share(P, place, n):
-    """Pieces that the places need which work."""
+def left_out(F):
+    """Numbers of the frame parts that nobody needs now: they carry only places that wait, or nobody. F: the tables of first_frame.py, or the files Frame/*.csv."""
+    return frozenset(r['no'] for r in F['loose'] if r['first_line'] == 'can be left out')
+
+
+def made_frame(r):
+    """A row of Frame/parts.csv that somebody makes. The floor slab belongs to the building."""
+    return r['make'] == 'MAKE' and f(r['kg']) > 0
+
+
+def share(P, place, n, name='', out=()):
+    """Pieces that the places need which work. out: frame parts that the first line leaves out."""
     if place == 'frame':
-        return n
+        return 0 if key(name).removeprefix('Frame_') in out else n
     if place == 'N02':
         return n * P.stations() // STATIONS
     return 0 if place in P.wait or place == 'Winding' else n
 
 
-def cut_list(P):
+def cut_list(P, away=()):
     """The cut list of the study without the pieces of places that wait. The numbers stay as they are."""
     out, gone = [], []
     for r in table('Parts/cut_list.csv'):
         N = [(n, *trace(n)) for n in r['for'].split('; ')]
         if sum(n[2] for n in N) != int(r['pieces']):
             raise ValueError(f"{r['no']}: the names do not give the {r['pieces']} pieces")
-        keep = [(n, share(P, pl, k)) for n, pl, k, _ in N]
+        keep = [(n, share(P, pl, k, n, away)) for n, pl, k, _ in N]
         n = sum(k for _, k in keep)
         gone += [(r['no'], a, pl, k - b) for (a, pl, k, _), (_, b) in zip(N, keep) if k > b]
         if n:
             out.append({**r, 'pieces': n, 'kg': round(f(r['kg']) * n / int(r['pieces']), 3), 'for': '; '.join(a for a, k in keep if k)})  # fmt: skip
     return out, gone
+
+
+def frame_cuts(away=()):
+    """Tubes, bars and sheets of the light frame, one line for each length, for the frame parts that the first line has. The numbers stay as in Frame/light_cuts.csv."""
+    out = []
+    for r in table('Frame/light_cuts.csv'):
+        keep = [w for w in r['parts'].split() if w.partition('*')[0] not in away]
+        n = sum(int(w.partition('*')[2] or 1) for w in keep)
+        if n:
+            out.append({**r, 'pieces': n, 'kg': round(f(r['kg']) * n / int(r['pieces']), 3), 'parts': ' '.join(keep)})
+    return out
 
 
 def key(name):
@@ -135,7 +156,7 @@ def others():
             if r['make'] == 'MAKE':
                 yield f"{m} {r['no']}", r['grade']
     for r in table('Frame/parts.csv'):
-        if r['make'] == 'MAKE':
+        if made_frame(r):
             yield f"Frame {r['no']}", r['grade']
     old = {r['instead_of'] for r in heads().values()}
     for r in table('Holders/holders.csv'):
@@ -150,13 +171,13 @@ def others():
             yield r['name'], r['material']
 
 
-def parts(P, cut):
-    """Every part with its place, its piece of the cut list and its way through the workshop."""
+def parts(P, cut, bars=(), away=()):
+    """Every part with its place, its piece of the cut list and its way through the workshop. bars: the pieces of the light frame."""
     G = C.OrderedDict()
 
     def put(n, no, material):
         place, k, d = trace(n)
-        k = share(P, place, k)
+        k = share(P, place, k, n, away)
         if k:
             g = G.setdefault(key(n), dict(part=key(n), place=place, pieces=k, material=material, cut=C.Counter(), drawing=d))  # fmt: skip
             if no:
@@ -168,6 +189,10 @@ def parts(P, cut):
     for n, material in others():
         if key(n) not in G:
             put(n, '', material)
+    for r in bars:
+        for w in r['parts'].split():
+            no, _, n = w.partition('*')
+            G[f'Frame_{no}']['cut'][r['no']] += int(n or 1)
     out = []
     for k, g in G.items():
         q = routes().get(k, {})
@@ -238,14 +263,20 @@ def wire_shop(P, made):
     return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
 
 
-def used_mill(P, made):
+def flat_blank(cut, cuts):
+    """Length x width x thickness of the sheets that a folded or welded part begins with, '' if it begins as one block."""
+    L = [cuts[no] for no in (w.partition('*')[0] for w in cut.split()) if no in cuts]
+    return ' + '.join(f"{r['length_mm']}x{r['width_mm']}x{r['thickness_or_diameter_mm']}" for r in L) if L and all(r['form'] == 'sheet' for r in L) else ''  # fmt: skip
+
+
+def used_mill(P, made, cuts):
     """What the used mills make, because the mill cell cannot hold it or does not reach it. A person clamps it there, and its hours are in the plan of the line."""
     M, out = {r['part']: r for r in made}, []
     for r in table(LEFT):
         m = M.get(bare(r['part']))
         if m and r['who'] != 'a shop with a wire':
             many = int(m['pieces']) / int(r['pieces'])
-            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['blank'].replace(' ', ''), programs=r['source'], made_by=r['who'], held=r['held'], why=r['why'], clampings=round(int(r['clampings']) * many), mill_h=f"{f(r['mill_h']) * many:.2f}", people_h=f"{f(r['people_h']) * many:.2f}", drawing=m['drawing']))  # fmt: skip
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=flat_blank(m['cut'], cuts) or r['blank'].replace(' ', ''), programs=r['source'], made_by=r['who'], held=r['held'], why=r['why'], clampings=round(int(r['clampings']) * many), mill_h=f"{f(r['mill_h']) * many:.2f}", people_h=f"{f(r['people_h']) * many:.2f}", drawing=m['drawing']))  # fmt: skip
     return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
 
 
@@ -261,7 +292,9 @@ def jigs(P):
     return out
 
 
-def design(P, B):
-    cut, gone = cut_list(P)
-    made = parts(P, cut)
-    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made))  # fmt: skip
+def design(P, B, F):
+    away = left_out(F)
+    cut, gone = cut_list(P, away)
+    bars = frame_cuts(away)
+    made = parts(P, cut, bars, away)
+    return dict(cut=cut, bars=bars, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made, {r['no']: r for r in cut}))  # fmt: skip

@@ -305,24 +305,24 @@ id,no,name,was,was_kg,now,kg,load_N,sag_mm,stress_MPa,safety,note
 381,382,Nest plate,430x440x16 EN AW,8.1734,5 mm sheet 430x440,7.43,400,0.47,20.9,11.9,"three M5 rivet nuts in each sill, levelled with the sill screws"
 382,383,Bed sill,430x35x84 EN AW,3.4133,"RHS 75x50x3, 430 long, on two M10 levelling screws",2.53,4100,0.06,29.5,11.9,"top at 95 mm, set with a level. Anchors through both walls with a spacer tube"
 383,384,Bed sill,430x35x84 EN AW,3.4133,"RHS 75x50x3, 430 long, on two M10 levelling screws",2.53,4100,0.06,29.5,11.9,"top at 95 mm, set with a level. Anchors through both walls with a spacer tube"
-24,025,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-25,026,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-26,027,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-27,028,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-28,029,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-29,030,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-30,031,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-31,032,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-32,033,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-33,034,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-34,035,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-35,036,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-36,037,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-37,038,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-38,039,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-39,040,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-40,041,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
-41,042,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Two of 18 stand on a foot plate 120x30x8
+24,025,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+25,026,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+26,027,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+27,028,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+28,029,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+29,030,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+30,031,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+31,032,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+32,033,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+33,034,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+34,035,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+35,036,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+36,037,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+37,038,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+38,039,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+39,040,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+40,041,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
+41,042,Edge standard,32x32x2760 S275JR,22.186,"SHS 30x30x3, 2760 long",6.51,9804,0,32.6,9.3,held sideways at every shelf. M5 rivet nuts. Those that no deck foot holds stand on a foot plate 120x30x8
 150,151,Deck beam,96x2928x100 S275JR,220.6541,"SHS 100x100x9, 2928 long, caps on both ends",69.81,6542,3.16,40.0,8.8,"Threads M6 straight in the 9 mm wall. The machines are levelled after loading, so only changes count: a person in the aisle moves the shelf front by about 0.7 mm, and nobody is there while it runs. 2 mm wider on each side than the solid beam"
 151,152,Deck beam,96x2928x100 S275JR,220.6541,"SHS 100x100x9, 2928 long, caps on both ends",69.81,6542,3.16,40.0,8.8,"Threads M6 straight in the 9 mm wall. The machines are levelled after loading, so only changes count: a person in the aisle moves the shelf front by about 0.7 mm, and nobody is there while it runs. 2 mm wider on each side than the solid beam"
 152,153,Deck beam,96x2928x100 S275JR,220.6541,"SHS 100x100x9, 2928 long, caps on both ends",69.81,6542,3.16,40.0,8.8,"Threads M6 straight in the 9 mm wall. The machines are levelled after loading, so only changes count: a person in the aisle moves the shelf front by about 0.7 mm, and nobody is there while it runs. 2 mm wider on each side than the solid beam"

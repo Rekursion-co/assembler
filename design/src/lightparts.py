@@ -13,6 +13,9 @@ import csv, itertools, json, math, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(H / 'src')]
+import lightframe  # noqa: E402
+
 F, SOLID = H / 'Frame', H / 'data/frame_solid'
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8')))
 base = lambda n: re.sub(r'[-\d. ]+$', '', n)
@@ -494,7 +497,7 @@ def write(s, solid, old):
         if no in s.light:
             q = s.light[no]
             r = r | dict(
-                grade='steel, S250 sheet and S350 tube',
+                grade=lightframe.SAID,
                 size='x'.join(f'{v:g}' for v in s.box[r['ids'].split()[0]][1]),
                 kg=q['kg'],
                 finish='primer and one coat',
@@ -611,7 +614,8 @@ def write(s, solid, old):
         '| Order of assembly | [sequence.csv](sequence.csv) |',
         '| Sheets of the light parts, holes from the corner of each part | [light_drawings.pdf](light_drawings.pdf), [light_holes.csv](light_holes.csv) |',
         '| Sheets of all other parts | [drawings.pdf](drawings.pdf) |',
-        '| Steel to order for the light parts | [light_cuts.csv](light_cuts.csv) |',
+        '| Steel to saw for the light parts: every length with its pieces, its parts and its grade | [light_cuts.csv](light_cuts.csv) |',
+        '| Steel to buy for them | [light_stock.csv](light_stock.csv) |',
         '| Why a light part is strong enough | [light.csv](light.csv), [light_joints.csv](light_joints.csv) |',
         '| Panels of the guard round the line | [guard.csv](guard.csv), [guard_extra.csv](guard_extra.csv) with hoods, steps and cabinet stands, [guard_buy.csv](guard_buy.csv) |',
         '',

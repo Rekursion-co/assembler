@@ -23,149 +23,149 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 022,Nest spacer,21,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
 023,Nest spacer,22,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
 024,Nest spacer,23,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
-025,Edge standard,24,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,48
-026,Edge standard,25,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,48
-027,Edge standard,26,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,48
-028,Edge standard,27,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,48
-029,Edge standard,28,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,38
-030,Edge standard,29,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-031,Edge standard,30,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,42
-032,Edge standard,31,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,30
-033,Edge standard,32,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,38
-034,Edge standard,33,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-035,Edge standard,34,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-036,Edge standard,35,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-037,Edge standard,36,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-038,Edge standard,37,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-039,Edge standard,38,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-040,Edge standard,39,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,36
-041,Edge standard,40,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,30
-042,Edge standard,41,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9800,38
-043,Shelf panel,42,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,523,10
-044,Shelf panel,43,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,542,10
-045,Shelf panel,44,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,502,8
-046,Shelf panel,45,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,481,10
-047,Shelf panel,46,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,449,8
-048,Shelf panel,47,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,531,6
-049,Shelf panel,48,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,8
-050,Shelf panel,49,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,500,4
-051,Shelf panel,50,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,360,10
-052,Shelf panel,51,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,540,8
-053,Shelf panel,52,MAKE,"steel, S250 sheet and S350 tube",410x828x22,14.0,primer and one coat,mechanical,976,10
-054,Shelf panel,53,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,557,10
-055,Shelf panel,54,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,581,14
-056,Shelf panel,55,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,528,12
-057,Shelf panel,56,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
-058,Shelf panel,57,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,338,14
-059,Shelf panel,58,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,349,6
-060,Shelf panel,59,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,473,8
-061,Shelf panel,60,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,505,10
-062,Shelf panel,61,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,497,8
-063,Shelf panel,62,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,423,10
-064,Shelf panel,63,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,8
-065,Shelf panel,64,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,8
-066,Shelf panel,65,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,527,10
-067,Shelf panel,66,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,534,8
-068,Shelf panel,67,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,548,10
-069,Shelf panel,68,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,10
-070,Shelf panel,69,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,14
-071,Shelf panel,70,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,12
-072,Shelf panel,71,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
-073,Shelf panel,72,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,621,2
-074,Shelf panel,73,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,644,2
-075,Shelf panel,74,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,481,2
-076,Shelf panel,75,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,2
-077,Shelf panel,76,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,0
-078,Shelf panel,77,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,488,4
-079,Shelf panel,78,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,458,4
-080,Shelf panel,79,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,2
-081,Shelf panel,80,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,448,6
-082,Shelf panel,81,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,653,4
-083,Shelf panel,82,MAKE,"steel, S250 sheet and S350 tube",410x828x22,14.0,primer and one coat,mechanical,975,5
-084,Shelf panel,83,MAKE,"steel, S250 sheet and S350 tube",410x828x22,14.0,primer and one coat,mechanical,977,3
-085,Shelf panel,84,MAKE,"steel, S250 sheet and S350 tube",410x828x22,14.0,primer and one coat,mechanical,1071,4
-086,Shelf panel,85,MAKE,"steel, S250 sheet and S350 tube",410x828x22,14.0,primer and one coat,mechanical,1161,4
-087,Shelf panel,86,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
-088,Shelf panel,87,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,401,6
-089,Shelf panel,88,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,425,4
-090,Shelf panel,89,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,467,2
-091,Shelf panel,90,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,545,5
-092,Shelf panel,91,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,497,4
-093,Shelf panel,92,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,394,3
-094,Shelf panel,93,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,560,4
-095,Shelf panel,94,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,868,2
-096,Shelf panel,95,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,606,4
-097,Shelf panel,96,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,464,6
-098,Shelf panel,97,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-099,Shelf panel,98,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,532,3
-100,Shelf panel,99,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,603,4
-101,Shelf panel,100,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,312,4
-102,Shelf panel,101,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,457,3
-103,Shelf panel,102,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,799,10
-104,Shelf panel,103,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,596,4
-105,Shelf panel,104,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,619,4
-106,Shelf panel,105,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,616,4
-107,Shelf panel,106,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-108,Shelf panel,107,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-109,Shelf panel,108,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
-110,Shelf panel,109,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-111,Shelf panel,110,MAKE,"steel, S250 sheet and S350 tube",408x828x22,12.19,primer and one coat,mechanical,300,5
-112,Shelf panel,111,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,802,14
-113,Shelf panel,112,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,595,6
-114,Shelf panel,113,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,499,3
-115,Shelf panel,114,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,5
-116,Shelf panel,115,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,4
-117,Shelf panel,116,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,511,6
-118,Shelf panel,117,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,504,1
-119,Shelf panel,118,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,420,6
-120,Shelf panel,119,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,443,5
-121,Shelf panel,120,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,522,4
-122,Shelf panel,121,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-123,Shelf panel,122,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-124,Shelf panel,123,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-125,Shelf panel,124,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
-126,Shelf panel,125,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
-127,Shelf panel,126,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,799,10
-128,Shelf panel,127,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,651,2
-129,Shelf panel,128,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,515,4
-130,Shelf panel,129,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
-131,Shelf panel,130,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-132,Shelf panel,131,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
-133,Shelf panel,132,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
-134,Shelf panel,133,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-135,Shelf panel,134,MAKE,"steel, S250 sheet and S350 tube",408x828x22,12.19,primer and one coat,mechanical,300,5
-136,Shelf panel,135,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,802,14
-137,Shelf panel,136,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,494,6
-138,Shelf panel,137,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,2
-139,Shelf panel,138,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,391,6
-140,Shelf panel,139,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,417,4
-141,Shelf panel,140,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,417,4
-142,Shelf panel,141,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,422,4
-143,Shelf panel,142,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,400,2
-144,Shelf panel,143,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,420,6
-145,Shelf panel,144,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,607,4
-146,Shelf panel,145,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-147,Shelf panel,146,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,3
-148,Shelf panel,147,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
-149,Shelf panel,148,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
-150,Shelf panel,149,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
-151,Deck beam,150,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,40
-152,Deck beam,151,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,56
-153,Deck beam,152,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,48
-154,Deck beam,153,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,48
-155,Deck beam,154,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,48
-156,Deck beam,155,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,48
-157,Deck beam,156,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,48
-158,Deck beam,157,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6537,40
-159,Roof tie,158,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-160,Roof tie,159,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-161,Roof tie,160,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-162,Roof tie,161,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-163,Roof tie,162,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-164,Roof tie,163,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-165,Roof tie,164,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-166,Roof tie,165,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
-167,Roof tie,166,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+025,Edge standard,24,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,48
+026,Edge standard,25,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,48
+027,Edge standard,26,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,48
+028,Edge standard,27,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,48
+029,Edge standard,28,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,38
+030,Edge standard,29,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+031,Edge standard,30,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,42
+032,Edge standard,31,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,30
+033,Edge standard,32,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,38
+034,Edge standard,33,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+035,Edge standard,34,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+036,Edge standard,35,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+037,Edge standard,36,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+038,Edge standard,37,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+039,Edge standard,38,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+040,Edge standard,39,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,36
+041,Edge standard,40,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,30
+042,Edge standard,41,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,primer and one coat,mechanical,9800,38
+043,Shelf panel,42,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,523,10
+044,Shelf panel,43,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,542,10
+045,Shelf panel,44,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,502,8
+046,Shelf panel,45,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,481,10
+047,Shelf panel,46,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,449,8
+048,Shelf panel,47,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,531,6
+049,Shelf panel,48,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,384,8
+050,Shelf panel,49,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,500,4
+051,Shelf panel,50,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,360,10
+052,Shelf panel,51,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,540,8
+053,Shelf panel,52,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,14.0,primer and one coat,mechanical,976,10
+054,Shelf panel,53,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,557,10
+055,Shelf panel,54,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,581,14
+056,Shelf panel,55,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,528,12
+057,Shelf panel,56,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,300,11
+058,Shelf panel,57,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,338,14
+059,Shelf panel,58,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,349,6
+060,Shelf panel,59,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,473,8
+061,Shelf panel,60,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,505,10
+062,Shelf panel,61,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,497,8
+063,Shelf panel,62,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,423,10
+064,Shelf panel,63,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,8
+065,Shelf panel,64,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,404,8
+066,Shelf panel,65,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,527,10
+067,Shelf panel,66,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,534,8
+068,Shelf panel,67,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,548,10
+069,Shelf panel,68,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,10
+070,Shelf panel,69,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,14
+071,Shelf panel,70,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,12
+072,Shelf panel,71,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,300,11
+073,Shelf panel,72,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,621,2
+074,Shelf panel,73,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,644,2
+075,Shelf panel,74,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,481,2
+076,Shelf panel,75,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,384,2
+077,Shelf panel,76,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,0
+078,Shelf panel,77,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,488,4
+079,Shelf panel,78,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,458,4
+080,Shelf panel,79,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,2
+081,Shelf panel,80,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,448,6
+082,Shelf panel,81,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,653,4
+083,Shelf panel,82,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,14.0,primer and one coat,mechanical,975,5
+084,Shelf panel,83,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,14.0,primer and one coat,mechanical,977,3
+085,Shelf panel,84,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,14.0,primer and one coat,mechanical,1071,4
+086,Shelf panel,85,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,14.0,primer and one coat,mechanical,1161,4
+087,Shelf panel,86,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,300,3
+088,Shelf panel,87,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,401,6
+089,Shelf panel,88,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,425,4
+090,Shelf panel,89,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,467,2
+091,Shelf panel,90,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,545,5
+092,Shelf panel,91,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,497,4
+093,Shelf panel,92,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,394,3
+094,Shelf panel,93,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,560,4
+095,Shelf panel,94,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,868,2
+096,Shelf panel,95,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,606,4
+097,Shelf panel,96,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,464,6
+098,Shelf panel,97,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+099,Shelf panel,98,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,532,3
+100,Shelf panel,99,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,603,4
+101,Shelf panel,100,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,312,4
+102,Shelf panel,101,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,457,3
+103,Shelf panel,102,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,799,10
+104,Shelf panel,103,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,596,4
+105,Shelf panel,104,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,619,4
+106,Shelf panel,105,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,616,4
+107,Shelf panel,106,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+108,Shelf panel,107,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+109,Shelf panel,108,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,4
+110,Shelf panel,109,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+111,Shelf panel,110,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",408x828x22,12.19,primer and one coat,mechanical,300,5
+112,Shelf panel,111,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,802,14
+113,Shelf panel,112,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,595,6
+114,Shelf panel,113,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,499,3
+115,Shelf panel,114,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,404,5
+116,Shelf panel,115,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,404,4
+117,Shelf panel,116,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,511,6
+118,Shelf panel,117,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,504,1
+119,Shelf panel,118,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,420,6
+120,Shelf panel,119,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,443,5
+121,Shelf panel,120,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,522,4
+122,Shelf panel,121,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+123,Shelf panel,122,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+124,Shelf panel,123,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+125,Shelf panel,124,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,4
+126,Shelf panel,125,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,300,3
+127,Shelf panel,126,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,799,10
+128,Shelf panel,127,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,651,2
+129,Shelf panel,128,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,515,4
+130,Shelf panel,129,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,4
+131,Shelf panel,130,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+132,Shelf panel,131,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,5
+133,Shelf panel,132,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,4
+134,Shelf panel,133,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+135,Shelf panel,134,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",408x828x22,12.19,primer and one coat,mechanical,300,5
+136,Shelf panel,135,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,802,14
+137,Shelf panel,136,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,494,6
+138,Shelf panel,137,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,384,2
+139,Shelf panel,138,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,391,6
+140,Shelf panel,139,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,417,4
+141,Shelf panel,140,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,417,4
+142,Shelf panel,141,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,422,4
+143,Shelf panel,142,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,400,2
+144,Shelf panel,143,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,420,6
+145,Shelf panel,144,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,primer and one coat,mechanical,607,4
+146,Shelf panel,145,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+147,Shelf panel,146,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,3
+148,Shelf panel,147,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,6
+149,Shelf panel,148,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,primer and one coat,mechanical,300,4
+150,Shelf panel,149,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",196x828x22,6.18,primer and one coat,mechanical,300,3
+151,Deck beam,150,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,40
+152,Deck beam,151,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,56
+153,Deck beam,152,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,48
+154,Deck beam,153,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,48
+155,Deck beam,154,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,48
+156,Deck beam,155,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,48
+157,Deck beam,156,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,48
+158,Deck beam,157,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x2928x100,69.81,primer and one coat,mechanical,6537,40
+159,Roof tie,158,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+160,Roof tie,159,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+161,Roof tie,160,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+162,Roof tie,161,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+163,Roof tie,162,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+164,Roof tie,163,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+165,Roof tie,164,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+166,Roof tie,165,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
+167,Roof tie,166,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,9.87,primer and one coat,mechanical,500,16
 168,Rear anchor,167,MAKE,S275JR,26x4x790,0.645,zinc phosphate and oil,mechanical,400.0,6
 169,Bearer cheek,168,MAKE,S275JR,36x1630x100,46.0638,zinc phosphate and oil,mechanical,4100.0,37
 170,Tunnel bearer,169,MAKE,S275JR,26x1630x100,33.2683,zinc phosphate and oil,mechanical,4100.0,23
@@ -185,204 +185,204 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 184,Tunnel divider,183,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,19
 185,Mast dock,184,MAKE,S275JR,1190x40x50,18.683,zinc phosphate and oil,mechanical,4100.0,0
 186,Mast dock,185,MAKE,S275JR,1190x40x50,18.683,zinc phosphate and oil,mechanical,4100.0,0
-187,Nest plate,186,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-188,Bed sill,187,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-189,Bed sill,188,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-190,Nest plate,189,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-191,Bed sill,190,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-192,Bed sill,191,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-193,Nest plate,192,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-194,Bed sill,193,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-195,Bed sill,194,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-196,Nest plate,195,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-197,Bed sill,196,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-198,Bed sill,197,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-199,Nest plate,198,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-200,Bed sill,199,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-201,Bed sill,200,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-202,Nest plate,201,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-203,Bed sill,202,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-204,Bed sill,203,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-205,Nest plate,204,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-206,Bed sill,205,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-207,Bed sill,206,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-208,Nest plate,207,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-209,Bed sill,208,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-210,Bed sill,209,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-211,Nest plate,210,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-212,Bed sill,211,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-213,Bed sill,212,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-214,Nest plate,213,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-215,Bed sill,214,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-216,Bed sill,215,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-217,Nest plate,216,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-218,Bed sill,217,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-219,Bed sill,218,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-220,Nest plate,219,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-221,Bed sill,220,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-222,Bed sill,221,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-223,Nest plate,222,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-224,Bed sill,223,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-225,Bed sill,224,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-226,Nest plate,225,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-227,Bed sill,226,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-228,Bed sill,227,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-229,Nest plate,228,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-230,Bed sill,229,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-231,Bed sill,230,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-232,Nest plate,231,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-233,Bed sill,232,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-234,Bed sill,233,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-235,Nest plate,234,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-236,Bed sill,235,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-237,Bed sill,236,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-238,Nest plate,237,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-239,Bed sill,238,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-240,Bed sill,239,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-241,Nest plate,240,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-242,Bed sill,241,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-243,Bed sill,242,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-244,Nest plate,243,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-245,Bed sill,244,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-246,Bed sill,245,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-247,Nest plate,246,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-248,Bed sill,247,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-249,Bed sill,248,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-250,Nest plate,249,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-251,Bed sill,250,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-252,Bed sill,251,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-253,Nest plate,252,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-254,Bed sill,253,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-255,Bed sill,254,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-256,Nest plate,255,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-257,Bed sill,256,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-258,Bed sill,257,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-259,Nest plate,258,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-260,Bed sill,259,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-261,Bed sill,260,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-262,Nest plate,261,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-263,Bed sill,262,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-264,Bed sill,263,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-265,Nest plate,264,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-266,Bed sill,265,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-267,Bed sill,266,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-268,Nest plate,267,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-269,Bed sill,268,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-270,Bed sill,269,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-271,Nest plate,270,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-272,Bed sill,271,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-273,Bed sill,272,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-274,Nest plate,273,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-275,Bed sill,274,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-276,Bed sill,275,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-277,Nest plate,276,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-278,Bed sill,277,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-279,Bed sill,278,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-280,Nest plate,279,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-281,Bed sill,280,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-282,Bed sill,281,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-283,Nest plate,282,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-284,Bed sill,283,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-285,Bed sill,284,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-286,Nest plate,285,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-287,Bed sill,286,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-288,Bed sill,287,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-289,Nest plate,288,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-290,Bed sill,289,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-291,Bed sill,290,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-292,Nest plate,291,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-293,Bed sill,292,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-294,Bed sill,293,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-295,Nest plate,294,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-296,Bed sill,295,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-297,Bed sill,296,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-298,Nest plate,297,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-299,Bed sill,298,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-300,Bed sill,299,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-301,Nest plate,300,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-302,Bed sill,301,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-303,Bed sill,302,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-304,Nest plate,303,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-305,Bed sill,304,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-306,Bed sill,305,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-307,Nest plate,306,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-308,Bed sill,307,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-309,Bed sill,308,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-310,Nest plate,309,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-311,Bed sill,310,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-312,Bed sill,311,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-313,Nest plate,312,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-314,Bed sill,313,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-315,Bed sill,314,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-316,Nest plate,315,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-317,Bed sill,316,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-318,Bed sill,317,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-319,Nest plate,318,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-320,Bed sill,319,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-321,Bed sill,320,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-322,Nest plate,321,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-323,Bed sill,322,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-324,Bed sill,323,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-325,Nest plate,324,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-326,Bed sill,325,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-327,Bed sill,326,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-328,Nest plate,327,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-329,Bed sill,328,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-330,Bed sill,329,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-331,Nest plate,330,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-332,Bed sill,331,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-333,Bed sill,332,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-334,Nest plate,333,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-335,Bed sill,334,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-336,Bed sill,335,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-337,Nest plate,336,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-338,Bed sill,337,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-339,Bed sill,338,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-340,Nest plate,339,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-341,Bed sill,340,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-342,Bed sill,341,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-343,Nest plate,342,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-344,Bed sill,343,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-345,Bed sill,344,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-346,Nest plate,345,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-347,Bed sill,346,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-348,Bed sill,347,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-349,Nest plate,348,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-350,Bed sill,349,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-351,Bed sill,350,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-352,Nest plate,351,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-353,Bed sill,352,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-354,Bed sill,353,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-355,Nest plate,354,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-356,Bed sill,355,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-357,Bed sill,356,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-358,Nest plate,357,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-359,Bed sill,358,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-360,Bed sill,359,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-361,Nest plate,360,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-362,Bed sill,361,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-363,Bed sill,362,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-364,Nest plate,363,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-365,Bed sill,364,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-366,Bed sill,365,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-367,Nest plate,366,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-368,Bed sill,367,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-369,Bed sill,368,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-370,Nest plate,369,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-371,Bed sill,370,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-372,Bed sill,371,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-373,Nest plate,372,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-374,Bed sill,373,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-375,Bed sill,374,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-376,Nest plate,375,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-377,Bed sill,376,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-378,Bed sill,377,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-379,Nest plate,378,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-380,Bed sill,379,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-381,Bed sill,380,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-382,Nest plate,381,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
-383,Bed sill,382,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
-384,Bed sill,383,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+187,Nest plate,186,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+188,Bed sill,187,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+189,Bed sill,188,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+190,Nest plate,189,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+191,Bed sill,190,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+192,Bed sill,191,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+193,Nest plate,192,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+194,Bed sill,193,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+195,Bed sill,194,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+196,Nest plate,195,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+197,Bed sill,196,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+198,Bed sill,197,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+199,Nest plate,198,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+200,Bed sill,199,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+201,Bed sill,200,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+202,Nest plate,201,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+203,Bed sill,202,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+204,Bed sill,203,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+205,Nest plate,204,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+206,Bed sill,205,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+207,Bed sill,206,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+208,Nest plate,207,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+209,Bed sill,208,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+210,Bed sill,209,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+211,Nest plate,210,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+212,Bed sill,211,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+213,Bed sill,212,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+214,Nest plate,213,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+215,Bed sill,214,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+216,Bed sill,215,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+217,Nest plate,216,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+218,Bed sill,217,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+219,Bed sill,218,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+220,Nest plate,219,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+221,Bed sill,220,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+222,Bed sill,221,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+223,Nest plate,222,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+224,Bed sill,223,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+225,Bed sill,224,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+226,Nest plate,225,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+227,Bed sill,226,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+228,Bed sill,227,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+229,Nest plate,228,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+230,Bed sill,229,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+231,Bed sill,230,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+232,Nest plate,231,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+233,Bed sill,232,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+234,Bed sill,233,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+235,Nest plate,234,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+236,Bed sill,235,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+237,Bed sill,236,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+238,Nest plate,237,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+239,Bed sill,238,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+240,Bed sill,239,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+241,Nest plate,240,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+242,Bed sill,241,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+243,Bed sill,242,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+244,Nest plate,243,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+245,Bed sill,244,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+246,Bed sill,245,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+247,Nest plate,246,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+248,Bed sill,247,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+249,Bed sill,248,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+250,Nest plate,249,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+251,Bed sill,250,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+252,Bed sill,251,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+253,Nest plate,252,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+254,Bed sill,253,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+255,Bed sill,254,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+256,Nest plate,255,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+257,Bed sill,256,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+258,Bed sill,257,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+259,Nest plate,258,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+260,Bed sill,259,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+261,Bed sill,260,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+262,Nest plate,261,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+263,Bed sill,262,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+264,Bed sill,263,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+265,Nest plate,264,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+266,Bed sill,265,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+267,Bed sill,266,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+268,Nest plate,267,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+269,Bed sill,268,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+270,Bed sill,269,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+271,Nest plate,270,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+272,Bed sill,271,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+273,Bed sill,272,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+274,Nest plate,273,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+275,Bed sill,274,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+276,Bed sill,275,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+277,Nest plate,276,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+278,Bed sill,277,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+279,Bed sill,278,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+280,Nest plate,279,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+281,Bed sill,280,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+282,Bed sill,281,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+283,Nest plate,282,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+284,Bed sill,283,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+285,Bed sill,284,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+286,Nest plate,285,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+287,Bed sill,286,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+288,Bed sill,287,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+289,Nest plate,288,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+290,Bed sill,289,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+291,Bed sill,290,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+292,Nest plate,291,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+293,Bed sill,292,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+294,Bed sill,293,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+295,Nest plate,294,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+296,Bed sill,295,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+297,Bed sill,296,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+298,Nest plate,297,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+299,Bed sill,298,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+300,Bed sill,299,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+301,Nest plate,300,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+302,Bed sill,301,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+303,Bed sill,302,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+304,Nest plate,303,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+305,Bed sill,304,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+306,Bed sill,305,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+307,Nest plate,306,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+308,Bed sill,307,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+309,Bed sill,308,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+310,Nest plate,309,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+311,Bed sill,310,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+312,Bed sill,311,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+313,Nest plate,312,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+314,Bed sill,313,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+315,Bed sill,314,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+316,Nest plate,315,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+317,Bed sill,316,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+318,Bed sill,317,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+319,Nest plate,318,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+320,Bed sill,319,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+321,Bed sill,320,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+322,Nest plate,321,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+323,Bed sill,322,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+324,Bed sill,323,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+325,Nest plate,324,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+326,Bed sill,325,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+327,Bed sill,326,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+328,Nest plate,327,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+329,Bed sill,328,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+330,Bed sill,329,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+331,Nest plate,330,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+332,Bed sill,331,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+333,Bed sill,332,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+334,Nest plate,333,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+335,Bed sill,334,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+336,Bed sill,335,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+337,Nest plate,336,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+338,Bed sill,337,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+339,Bed sill,338,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+340,Nest plate,339,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+341,Bed sill,340,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+342,Bed sill,341,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+343,Nest plate,342,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+344,Bed sill,343,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+345,Bed sill,344,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+346,Nest plate,345,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+347,Bed sill,346,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+348,Bed sill,347,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+349,Nest plate,348,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+350,Bed sill,349,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+351,Bed sill,350,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+352,Nest plate,351,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+353,Bed sill,352,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+354,Bed sill,353,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+355,Nest plate,354,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+356,Bed sill,355,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+357,Bed sill,356,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+358,Nest plate,357,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+359,Bed sill,358,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+360,Bed sill,359,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+361,Nest plate,360,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+362,Bed sill,361,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+363,Bed sill,362,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+364,Nest plate,363,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+365,Bed sill,364,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+366,Bed sill,365,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+367,Nest plate,366,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+368,Bed sill,367,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+369,Bed sill,368,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+370,Nest plate,369,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+371,Bed sill,370,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+372,Bed sill,371,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+373,Nest plate,372,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+374,Bed sill,373,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+375,Bed sill,374,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+376,Nest plate,375,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+377,Bed sill,376,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+378,Bed sill,377,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+379,Nest plate,378,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+380,Bed sill,379,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+381,Bed sill,380,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+382,Nest plate,381,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,7.43,primer and one coat,mechanical,400,6
+383,Bed sill,382,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
+384,Bed sill,383,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,2.53,primer and one coat,mechanical,4100,9
 385,Tunnel riser,451,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
 386,Tunnel riser,452,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
 387,Tunnel riser,453,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
@@ -391,50 +391,50 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 390,Tunnel riser,456,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
 391,Tunnel riser,457,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
 392,Tunnel riser,458,MAKE,S275JR,76x6x466,1.6681,zinc phosphate and oil,mechanical,4100.0,0
-393,Deck foot,459,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-394,Deck foot,460,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-395,Deck foot,461,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-396,Deck foot,462,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-397,Deck foot,463,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-398,Deck foot,464,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-399,Deck foot,465,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-400,Deck foot,466,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-401,Deck foot,467,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-402,Deck foot,468,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-403,Deck foot,469,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-404,Deck foot,470,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-405,Deck foot,471,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-406,Deck foot,472,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-407,Deck foot,473,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-408,Deck foot,474,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,9412,10
-409,Sill,475,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
-410,Sill,476,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
-411,Sill,477,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
-412,Sill,478,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,16
-413,Sill,479,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,12
-414,Sill,480,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,8
-415,Sill,481,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,20
-416,Sill,482,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
-417,Sill,483,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
-418,Sill,484,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
-419,Sill,485,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,8
-420,Sill,486,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,8
-421,Sill,487,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,4
-422,Sill,488,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,12
-423,Sill,489,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,8
-424,Sill,490,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
-425,Sill,491,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,12
-426,Sill,492,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,16
-427,Sill,493,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,12
-428,Sill,494,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,8
-429,Sill,495,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,16
-430,Sill,496,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,8
-431,Sill,497,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
-432,Sill,498,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
-433,Sill,499,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,12
-434,Sill,500,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,8
-435,Sill,501,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,4
-436,Sill,502,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,16
+393,Deck foot,459,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+394,Deck foot,460,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+395,Deck foot,461,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+396,Deck foot,462,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+397,Deck foot,463,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+398,Deck foot,464,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+399,Deck foot,465,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+400,Deck foot,466,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+401,Deck foot,467,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+402,Deck foot,468,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+403,Deck foot,469,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+404,Deck foot,470,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+405,Deck foot,471,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+406,Deck foot,472,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+407,Deck foot,473,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+408,Deck foot,474,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,10.12,primer and one coat,mechanical,9412,10
+409,Sill,475,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,12
+410,Sill,476,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,12
+411,Sill,477,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",550x50x100,7.1,primer and one coat,mechanical,4100,8
+412,Sill,478,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1190x50x100,14.78,primer and one coat,mechanical,4100,16
+413,Sill,479,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",670x50x100,8.54,primer and one coat,mechanical,4100,12
+414,Sill,480,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",330x50x100,4.46,primer and one coat,mechanical,4100,8
+415,Sill,481,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1100x50x100,13.7,primer and one coat,mechanical,4100,20
+416,Sill,482,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,4
+417,Sill,483,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,4
+418,Sill,484,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",550x50x100,7.1,primer and one coat,mechanical,4100,8
+419,Sill,485,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1190x50x100,14.78,primer and one coat,mechanical,4100,8
+420,Sill,486,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",670x50x100,8.54,primer and one coat,mechanical,4100,8
+421,Sill,487,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",330x50x100,4.46,primer and one coat,mechanical,4100,4
+422,Sill,488,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1100x50x100,13.7,primer and one coat,mechanical,4100,12
+423,Sill,489,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,8
+424,Sill,490,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,12
+425,Sill,491,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",550x50x100,7.1,primer and one coat,mechanical,4100,12
+426,Sill,492,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1190x50x100,14.78,primer and one coat,mechanical,4100,16
+427,Sill,493,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",670x50x100,8.54,primer and one coat,mechanical,4100,12
+428,Sill,494,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",330x50x100,4.46,primer and one coat,mechanical,4100,8
+429,Sill,495,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1100x50x100,13.7,primer and one coat,mechanical,4100,16
+430,Sill,496,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,8
+431,Sill,497,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",660x50x100,8.42,primer and one coat,mechanical,4100,4
+432,Sill,498,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",550x50x100,7.1,primer and one coat,mechanical,4100,8
+433,Sill,499,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1190x50x100,14.78,primer and one coat,mechanical,4100,12
+434,Sill,500,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",670x50x100,8.54,primer and one coat,mechanical,4100,8
+435,Sill,501,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",330x50x100,4.46,primer and one coat,mechanical,4100,4
+436,Sill,502,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",1100x50x100,13.7,primer and one coat,mechanical,4100,16
 437,Shelf tie,503,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
 438,Shelf tie,504,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
 439,Shelf tie,505,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
