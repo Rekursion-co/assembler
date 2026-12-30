@@ -25,7 +25,7 @@ import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet', 'Mill/clip', 'LongMill/bed', 'LongMill/head'
+CELLS = *cellsets.DRAWN, 'Linear', 'Mill/pallet', 'Mill/clip', 'LongMill/bed', 'LongMill/head', 'Axis/bench'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
 SOME = 'marked.csv', 'welds.csv', 'patterns.csv'  # a cell without a weld has no such file
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9, 10: 11}  # ISO 273, medium
