@@ -182,7 +182,7 @@ The motor, mill, lathe and gauge cell, the axis cell, its tray lift and the long
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
 python simcell.py Mill --once    # the same without the page, prints what happens
-python test_cells.py             # jobs, stops, a power cut at any time, and 1,123 planted faults. The two mills alone take about nine minutes: test_cells.py Mill LongMill
+python test_cells.py             # jobs, stops, a power cut at any time, and 1,123 planted faults. 45 minutes for all cells on a busy computer, or name some: test_cells.py Mill LongMill
 python cellbus.py --test         # every wire of the lists through made-up modules
 python simwire.py --test         # a short job of each cell with the real frames of drives, CAN line and modules, and faults of all of them
 python simwire.py --live         # the lathe cell in real time, started as on real hardware
