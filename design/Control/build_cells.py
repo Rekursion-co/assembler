@@ -124,9 +124,6 @@ def fixed():
     return ['home', *own('Axis', 'lists').pr.AT_RACK]
 
 
-DRIVE = 'screw drive 368 mm'  # the test plants its faults here
-
-
 def run_in(L, p):
     """What the list says about the axis that runs in on this tray. stroke and at: mm from its home mark to its far end and to the ball. room: between these places nothing stands in its way.
     rest: so far from the bearing block a person sets the rest under the end of the screw, 0 when there is none."""
@@ -1231,6 +1228,7 @@ def test():
     """Mistakes in the tables, one after the other. Each has to be named."""
     row = lambda L, **k: next(r for r in L if all(r[a] == b for a, b in k.items()))
     drop = lambda L, **k: L.remove(row(L, **k))
+    drive = next(r['tray'] for r in rd(D / 'Axis/data/loads.csv') if r['tray'].startswith('screw drive'))
     F = [
         ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
         ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.coming.append(dict(t.listed[0]))),
@@ -1284,10 +1282,10 @@ def test():
         ('a tray that was changed after it was played', 'Axis', lambda t: trays(t, [(n, p, n != 'rack 84 mm', *q) for n, p, _, *q in _trays()])),
         ('a screw without its torque', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'nm' in q).pop('nm')),
         ('a hole that no picture shows', 'Axis', lambda t: next(q for q in t.more_rows['rack 84 mm'].values() if 'see' in q)['see'].clear()),
-        ('a run-in that goes further than its tray has room for', 'Axis', lambda t: next(q['run'] for q in t.more_rows[DRIVE].values() if 'run' in q)['room'].__setitem__(1, 280.0)),
-        ('a run-in whose list says nothing about its room', 'Axis', lambda t: [q.pop('run', 0) for q in t.more_rows[DRIVE].values()]),
-        ('an axis with a longer stroke than its tray', 'Axis', lambda t: [q['run'].update(stroke=20.0) for q in t.more_rows[DRIVE].values() if 'run' in q]),
-        ('a tray that is not in the list of trays', 'Axis', lambda t: t.more_rows.pop(DRIVE)),
+        ('a run-in that goes further than its tray has room for', 'Axis', lambda t: next(q['run'] for q in t.more_rows[drive].values() if 'run' in q)['room'].__setitem__(1, 8.0)),
+        ('a run-in whose list says nothing about its room', 'Axis', lambda t: [q.pop('run', 0) for q in t.more_rows[drive].values()]),
+        ('an axis with a longer stroke than its tray', 'Axis', lambda t: [q['run'].update(stroke=5.0) for q in t.more_rows[drive].values() if 'run' in q]),
+        ('a tray that is not in the list of trays', 'Axis', lambda t: t.more_rows.pop(drive)),
         ('a torque ring that no rule looks at', 'Axis', lambda t: [t.signals.append(dict(row(t.signals, signal='Upright torque ring'), signal='Third torque ring'))]),
         ('the axis cell without the rule for its bearings', 'Axis', lambda t: [t.steps.remove(q) for q in [q for q in t.steps if q['name'] == 'Y load']]),
     ]  # fmt: skip
