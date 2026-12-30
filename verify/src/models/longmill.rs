@@ -234,7 +234,9 @@ fn handling(c: &Cell, d: &Design) -> Finding {
     let across = c.takes("Disc=180", &mut c.home());
     let stop = 2.0 * own(d, "speed_up_s") + 1.0;
     let (cutter, head) = (sum["cutter"].0 / sum["cutter"].1 + across + stop, sum["head"].0 / sum["head"].1 + stop);
-    let (a, b) = (cutter / own(d, "change_s"), head / own(d, "head_s"));
+    // one head alone in a load: the plan adds the way to their rack and back once for each load
+    let alone = own(d, "head_s") + own(d, "heads_s");
+    let (a, b) = (cutter / own(d, "change_s"), head / alone);
     most(
         "long_milling.handling",
         "Played time of a change of cutter or angle head over the time in the plan",
@@ -243,9 +245,8 @@ fn handling(c: &Cell, d: &Design) -> Finding {
         1.0,
     )
     .worst(format!(
-        "cutter {cutter:.1} s of {} s, angle head {head:.1} s of {} s",
-        own(d, "change_s"),
-        own(d, "head_s")
+        "cutter {cutter:.1} s of {} s, angle head {head:.1} s of {alone} s",
+        own(d, "change_s")
     ))
     .basis("data/moves.csv with speed and acceleration of data/axes.csv")
 }
@@ -398,8 +399,41 @@ fn loads(c: &Cell, d: &Design) -> Vec<Finding> {
             bad.push(format!("{load}: {tools:.0} cutters for 15 places"));
         }
         let still = r.f("still_s");
-        busy +=
-            r.f("cut_s") + (tools + 1.0) * v("change_s") + angle * v("head_s") + r.f("blanks") * v("probe_s") + still;
+        // rack and setter stand in front: for each cutter and head the bridge goes there from the farthest blank and back
+        let ends: Vec<(&str, f64)> = r["programs"]
+            .split('|')
+            .filter_map(|q| q.split_once('@'))
+            .map(|(names, at)| (names, numbers(at, &[',']).get(1..4).map_or(0.0, |n| n[0] + n[2])))
+            .collect();
+        let way = |mm: f64| 2.0 * mm / v("bridge_mm_s");
+        let far = |tool: &str| {
+            let uses = |name: &str| {
+                let w = by.get(name)?;
+                w["cutters"].split_whitespace().any(|c| c == tool || c.split(':').next() == Some(tool)).then_some(())
+            };
+            let own = ends.iter().filter(|e| e.0.split('+').any(|n| uses(n).is_some())).map(|e| e.1);
+            own.fold(f64::NAN, f64::max)
+        };
+        let last = ends.iter().map(|e| e.1).fold(0.0, f64::max);
+        let or_last = |mm: f64| if mm.is_nan() { last } else { mm };
+        let mut fixed = v("change_s") + way(last);
+        for tool in r["cutters"].split_whitespace() {
+            fixed += v("change_s") + way(or_last(far(tool)));
+        }
+        for head in r["heads"].split_whitespace() {
+            fixed += v("head_s") + way(or_last(far(head)) + v("head_way_mm"));
+        }
+        if angle > 0.0 {
+            fixed += v("heads_s");
+        }
+        for (names, _) in &ends {
+            fixed += v(match (stands, names.contains('+')) {
+                ("end", true) => "probe_ends_s",
+                ("end", false) => "probe_end_s",
+                _ => "probe_s",
+            });
+        }
+        busy += r.f("cut_s") + fixed + still;
         people += r.f("people_s") / 3600.0;
         stands_still += still / 3600.0;
         heavy.see(r.f("kg"), load.clone());

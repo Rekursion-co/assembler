@@ -792,6 +792,13 @@ def move(s, d):
     return tuple(v)
 
 
+def receiver(c):
+    """Takes the infrared light of the touch probe. Seen from the front wall nothing comes between them, wherever the bridge stands, see design/src/cellsight.py. Its size is an assumption."""
+    x, y, z = 150.0, HOUSE[2], 720.0
+    i = c.buy('Probe', 'base', box(x - 25, x + 25, y, y + 31, z - 25, z + 25), 'receiver of the infrared touch probe')
+    c.hold(i, 'Housing front', 'glued with contact glue')
+
+
 def build():
     kit.HOME = MILL  # the functions of the mill cell read its tables
     c = Cell()
@@ -815,6 +822,7 @@ def build():
     homes(c)
     bin_code(c)
     housing(c)
+    receiver(c)  # last, so that no other part gets a new number
     kit.HOME = HOME
     d = (0.0, -FRONT, DOWN)  # down to the floor
     for p in c.parts:

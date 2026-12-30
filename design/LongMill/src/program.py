@@ -16,11 +16,12 @@ CHANGE, PICK, POCKETS, RING, TAKE, DISC, NOSE = (m.head.CHANGE, m.head.PICK, m.h
 ZUP, ZLOW = 537.0, 361.0  # nose at the top and at the bottom
 HOLDER = 30.0
 WORK = list(m.WORK)
-# highest blank above the plane: the carriage is 132 mm above it. On the low strips a blank may be 5 mm higher
+# highest blank above the plane: the carriage is 132 mm above it, and so is the ball of the probe
 HIGH = 130.0
 # a higher one stands BEHIND further back, or the carriage would touch it while a short cutter is measured
 USUAL = 120.0
 BEHIND = 60.0
+SHORT = 107.0  # the highest blank that D8, E10U and H10U pass. plan.py only lays a blank under a cutter that is played at its height or higher
 BAR = 95.0  # highest bar whose ends are drilled, played
 NUT = 54.0  # from the axis of an angle head to the front of its collet nut
 AXIS = 48.0  # from the nose down to the drills of an angle head
@@ -28,13 +29,23 @@ RISE = 30.0  # a second strip below a blank whose ends are drilled: the head mus
 BARS = (1370.0, 3524.0)  # where blanks may stand whose ends are drilled
 OUT = 70.0  # way out of the rack: then the drills rise in front of its comb
 # the thickest, longest and shortest cutters go round the whole bed
-ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B'), ())
+ROUND = (('E10', 'E10X', 'E2X'), ('H10X', 'D8', 'B', 'P'), ())
+BESIDE = 1.1  # the programs go round a blank 1 mm beside its face
+PROBE = 5.1  # the probe comes down 3 mm before a face, and its ball has a radius of 1.5
+
+
+def longest():
+    """Where the longest blank ends, one that only gets holes from above: the probe touches that end too."""
+    import csv
+
+    with open(HOME / 'inputs/process.csv', encoding='utf-8', newline='') as f:
+        return m.WORK[2] + float(next(r['value'] for r in csv.DictReader(f) if r['name'] == 'length_holes'))
 
 
 def cutters():
     out = []
     for r in cutter_table():
-        out.append((r['id'], HOLDER + float(r['out']), float(r['reach']), float(r['dia']) / 2, float(r['shank']) / 2, r['kind'] in ('mill', 'feed', 'chamfer')))  # fmt: skip
+        out.append((r['id'], HOLDER + float(r['out']), float(r['reach']), float(r['dia']) / 2, float(r['shank']) / 2, r['kind'] in ('mill', 'feed', 'chamfer', 'probe')))  # fmt: skip
     return out
 
 
@@ -111,7 +122,7 @@ class Program:
         self.do('touches it', s, self.z(310 + long))
         self.do('up', s, self.z(ZUP))
 
-    def mill(self, long, reach, r, side, high, all_round):
+    def mill(self, name, long, reach, r, side, high, all_round):
         """Round the largest blank and across it. The tip goes as deep as the cutter reaches, or down to its lower side.
         all_round: along the whole bed. It looks the same everywhere between its ends, so most cutters only go to the front.
         """
@@ -120,7 +131,8 @@ class Program:
         over = min(top + 2 + long, ZUP)
         low = max(PLANE + 1 + long, top - reach + long, ZLOW)
         x0, x1, y0, y1 = WORK
-        e = r + 0.6 if side else 0.0
+        e = PROBE if name == 'P' else r + BESIDE if side else 0.0
+        y1 = longest() if name == 'P' or not side else y1  # drills go over the longest blank as well
         # beside a blank of the full width only a cutter that reaches there: it ends at 310
         spots = [(x0 - e, y0 - e), (x1 + e, y0 - e), (x1 + e, y1 + e), (x0 - e, y1 + e), (x0 - e, y0 - e)]
         self.do('to the corner', s, self.x(spots[0][0]) | self.y(spots[0][1]))
@@ -204,7 +216,7 @@ def main():
     # every cutter round the largest blank, and over a low one for the short cutters
     # there are more than two discs full of them, so those in between have a disc of their own
     for part, chosen in enumerate((tools[:POCKETS], tools[-POCKETS:], tools[POCKETS:-POCKETS]), 1):
-        for high in (HIGH, USUAL, 60.0):
+        for high in (HIGH, USUAL, SHORT, 60.0):
             WORK[2] = m.WORK[2] + (BEHIND if high > USUAL else 0.0)
             middle = (WORK[2] + WORK[3]) / 2
             name = f'tools {part} at {high:g} mm'
@@ -222,7 +234,7 @@ def main():
                 aside = CHANGE - long < PLANE + high + 2
                 p.tool(i, t, aside=aside)
                 p.measure(long)
-                p.mill(long, reach, r, side, high, t in ROUND[part - 1])
+                p.mill(t, long, reach, r, side, high, t in ROUND[part - 1])
                 p.tool(i, t, back=True, aside=aside)
             p.do('bridge to the front', 'load', p.y(SETTER[1]))  # from there it always goes home
             rows += p.rows

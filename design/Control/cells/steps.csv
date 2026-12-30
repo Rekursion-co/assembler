@@ -204,6 +204,7 @@ LongMill,,,start,,,,,,prove,Blow air switch,1,,,,No air blows into the cone of t
 LongMill,,,start,,,,,,off,Air valves cone air,,,,,
 LongMill,,,start,,,,,,on,Air valves seal air,,,,,
 LongMill,,,start,,,,,,spin,Suction motor,9000,,,,
+LongMill,,,load|change|measure|rack|ends|home,.*,,Y,,,pace,,90,,,,
 LongMill,,,load,bridge to the back,,,,before,free,Bin code 1,,,,,
 LongMill,,,load,bridge to the back,,,,before,free,Bin code 2,,,,,
 LongMill,,,load,bridge to the back,,,,before,free,Tray 1 code 1,,,,,
@@ -250,32 +251,44 @@ LongMill,,,load,trays looked at,,,,before,guard,Tray 4 code {other},0,,,,
 LongMill,,,load,trays looked at,,,,before,guard,Bin code {code},1,,,,
 LongMill,,,load,trays looked at,,,,before,guard,Bin code {other},0,,,,
 LongMill,,,load,cutters changed,,,,before,filled,,,,,,
-LongMill,,,change,down over the tool,,,,before,prove,Air pressure,1,,,,
-LongMill,,,change,down over the tool,,,,before,on,Air valves drawbar,,,,,
-LongMill,,,change,down over the tool,,,,before,prove,Tool held,0,,,,
-LongMill,,,change,down over the tool,,,,before,on,Air valves cone air,,,,,
-LongMill,,,change,down over the tool,,,,after,off,Air valves cone air,,,,,
-LongMill,,,change,down over the tool,,,,before,off,Water pump,,,,,
-LongMill,,,change,spindle clamps,gone,,,before,off,Air valves drawbar,,,,,
-LongMill,,,change,spindle clamps,gone,,,after,on,Water pump,,,,,
+LongMill,,,load,heads looked at,,,,before,ask,,,,,,"Look at the rack at the front: {rack}. Does each head hang in its place, is no drill broken, and does each stand out to its mark? Then press Done. No sensor sees a head in a wrong place, and it would drill the wrong hole"
+LongMill,,,change|rack,down over the (tool|head),,,,before,prove,Air pressure,1,,,,
+LongMill,,,change|rack,down over the (tool|head),,,,before,on,Air valves drawbar,,,,,
+LongMill,,,change|rack,down over the (tool|head),,,,before,prove,Tool held,0,,,,
+LongMill,,,change|rack,down over the (tool|head),,,,before,on,Air valves cone air,,,,,
+LongMill,,,change|rack,down over the (tool|head),,,,after,off,Air valves cone air,,,,,
+LongMill,,,change|rack,down over the (tool|head),,,,before,off,Water pump,,,,,
+LongMill,,,change|rack,spindle clamps,gone,,,before,off,Air valves drawbar,,,,,
+LongMill,,,change|rack,spindle clamps,gone,,,after,on,Water pump,,,,,
 LongMill,,,change,spindle clamps,gone,,,before,prove,Tool held,1,,,,
-LongMill,,,change,spindle clamps,gone,,,before,guard,Tool held,1,,,,The tool in the spindle is loose: keep doors and hatch shut until the spindle stands
-LongMill,,,measure,touches it.*,,,,,short,,1,,,,
+LongMill,,,rack,spindle clamps,gone,,,before,prove,Tool held,1,,,,"The spindle holds no angle head: its fork is empty, or the head hangs askew. Look at the rack at the front"
+LongMill,,,change|rack,spindle clamps,gone,,,before,guard,Tool held,1,,,,The tool in the spindle is loose: keep doors and hatch shut until the spindle stands
+LongMill,,,measure,touches it( again)?,,,,,short,,1,,,,
 LongMill,,,measure,touches it.*,,,,before,prove,Tool setter,0,,,,
-LongMill,,,measure,touches it.*,,,,after,length,Tool setter,2.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Look at the blanks near it
+LongMill,,,measure,touches it( again)?,,,,after,length,Tool setter,2.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Look at the blanks near it
 LongMill,,,measure,touches it again,,,,after,same,,0.05,,,,Cutter {cutter} got shorter while it worked: a tooth is broken. Look at the last blanks and change it
-LongMill,,,measure,touches it.*,,,,after,holder,{cutter},0.1,,,,"Cutter {cutter} has another length than the last time. Look through the window: is it the right one, or did somebody put a new cutter into its holder? Then press Done. If another cutter stands in its place press Stop and drop this job."
+LongMill,,,measure,touches it( again)?,,,,after,holder,{cutter},0.1,,,,"Cutter {cutter} has another length than the last time. Look through the window: is it the right one, or did somebody put a new cutter into its holder? Then press Done. If another cutter stands in its place press Stop and drop this job."
+LongMill,,,measure,touches it with the probe,,,,,short,,3,,,,
+LongMill,,,measure,touches it with the probe,,,,before,prove,Probe,0,,,,
+LongMill,,,measure,touches it with the probe,,,,after,meet,Probe,,,,,
+LongMill,,,probe,.*,,,,before,prove,Probe,0,,,,
+LongMill,,,probe,.*,,,,before,guard,Probe,0,,,,The probe touches something on its way: look whether a blank or a bar stands where it should not
+LongMill,,,probe,.*,,,,after,free,Probe,,,,,
+LongMill,,,probe,touches .*,,,,after,meet,Probe,,,,,
+LongMill,,,ends,drills,,,,before,spin,Spindle motor,{rpm},,,,
+LongMill,,,ends,drills,,,steel,before,on,Oil mist unit,,,,,
+LongMill,,,ends,to the end of a bar,,,,before,off,Oil mist unit,,,,,
 LongMill,,,mill,to the corner|cuts,,,,before,spin,Spindle motor,{rpm},,,,
 LongMill,,,mill,to the corner|cuts,,,steel,before,on,Oil mist unit,,,,,
 LongMill,,,mill,cuts,,,,before,lift,Z,5,,,,
 LongMill,,,mill,cuts,,,,after,wear,{cutter},,,,,
-LongMill,,,change|store|load|measure,.*,,,,before,off,Oil mist unit,,,,,
-LongMill,,,change|store|load|measure,.*,,,,before,spin,Spindle motor,0,,,,
-LongMill,,,change,out of the clip|into the clip,,,,before,feed,,10,,,,
-LongMill,,,change,spindle lets go,gone,,,before,free,Tool held,,,,,
-LongMill,,,change,spindle lets go,gone,,,before,prove,Air pressure,1,,,,
-LongMill,,,change,spindle lets go,gone,,,before,on,Air valves drawbar,,,,,
-LongMill,,,change,spindle lets go,gone,,,before,prove,Tool held,0,,,,The spindle does not let the tool go: look at the drawbar
+LongMill,,,change|store|load|measure|probe|rack,.*,,,,before,off,Oil mist unit,,,,,
+LongMill,,,change|store|load|measure|probe|rack,.*,,,,before,spin,Spindle motor,0,,,,
+LongMill,,,change|rack,out of the (clip|fork)|into the (clip|fork),,,,before,feed,,10,,,,
+LongMill,,,change|rack,spindle lets go,gone,,,before,free,Tool held,,,,,
+LongMill,,,change|rack,spindle lets go,gone,,,before,prove,Air pressure,1,,,,
+LongMill,,,change|rack,spindle lets go,gone,,,before,on,Air valves drawbar,,,,,
+LongMill,,,change|rack,spindle lets go,gone,,,before,prove,Tool held,0,,,,The spindle does not let the tool go: look at the drawbar
 LongMill,,,end,,,,,,off,Air valves drawbar,,,,,
 LongMill,,,end,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
 LongMill,,,end,,,,,,spin,Suction motor,0,,,,

@@ -67,6 +67,7 @@ CELL, UNDER = (
     'Mill',
     0.0,
 )  # the long mill sets its own name and the mm by which a pallet lifts a blank there, and uses pack()
+FINDS = None  # the long mill also asks its control program whether the probe finds every blank of these rows
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
 DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
@@ -331,7 +332,7 @@ class Pallet:
                 rows = laid([*others, dict(row, clamps=row['clamps'] + n, sides=[*row['sides'], one])])
                 if rows is None:
                     break
-                if alone(rows) and (self.may_be_high or not self.empty_above(rows)):
+                if alone(rows) and (self.may_be_high or not self.empty_above(rows)) and not (CELL == 'LongMill' and dark(rows)) and (not FINDS or FINDS(rows)):  # fmt: skip
                     self.rows = rows
                     self.kg += s['kg'] + (OWN['bar'] if i is None else 0)
                     self.high = max(self.high, s['high'])
@@ -340,6 +341,18 @@ class Pallet:
                     return True
                 start = at[0] + 15
         return False
+
+
+def hides(front, back):
+    """Does a high blank keep the light of the probe from its receiver while it touches a lower one? The receiver of the long mill looks along the bed from the front wall. Boxes: x0, y0, x1, y1, top, y along the bed.
+    The probe shines 34 mm or less over the upper face of a blank while it touches one of its sides, and the way of the light goes up by a tenth or more. design/src/cellsight.py looks at the exact ways afterwards."""
+    return front[1] < back[1] and front[0] < back[2] + 27 and back[0] - 27 < front[2] and front[4] > back[4] + 22 + 0.1 * max(0.0, back[1] - front[3])  # fmt: skip
+
+
+def dark(rows):
+    """Does one blank of a pallet hide another one? In the long mill its long side lies along the bed."""
+    B = [(row['v'], q['u'], row['v'] + q['b'], q['u'] + q['a'], q['high']) for row in rows for q in row['sides']]
+    return any(hides(a, b) for a in B for b in B)
 
 
 class Shop:
