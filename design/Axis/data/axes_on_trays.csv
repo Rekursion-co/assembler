@@ -1,142 +1,142 @@
 axis,item,trays,lead,stroke,people
-A-Datum-press/Y2,Linear motor,rail MGN9 472 mm,10,435.0,a screw of 517 mm is too long for the tray: 438 is the most
-A-Datum-press/Z3,Brake servo press,,2,11.0,a screw of 81 mm is too short: its nut holder and both ends do not find room
-A-Lead-comb/Y1,-1 Y drive,"rail MGN9 346 mm; screw drive 363 mm, block 31, motor 41.1 aside",5,280.0,
-A-Lead-comb/Y1,1 Y drive,"rail MGN9 346 mm; screw drive 363 mm, block 31, motor 41.1 aside",5,280.0,
+A-Datum-press/Y2,Linear motor,rails MGN9 472 + 346 + 346 mm,10,435.0,a screw of 495 mm is too long for the tray: 416 from the face of its block are the most
+A-Datum-press/Z3,Brake servo press,"screw drive 86 mm, block 28, motor 40.5 aside",2,11.0,
+A-Lead-comb/Y1,-1 Y drive,"rails MGN9 472 + 346 + 346 mm; screw drive 368 mm, block 31, motor 41.1 aside",5,280.0,
+A-Lead-comb/Y1,1 Y drive,"rails MGN9 472 + 346 + 346 mm; screw drive 368 mm, block 31, motor 41.1 aside",5,280.0,
 A-Lead-comb/Z3,braked Z servo,linear unit 300 mm,5.0,150.0,
 A-Regrip-cradle/Y4,Y belt servo,"linear unit 400 mm, motor in line",5.0,260.0,
-A-Regrip-cradle/Z6,Z braked screw,rail MGN9 159 mm; rail MGN9 159 mm,2,72.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+A-Regrip-cradle/Z6,Z braked screw,"drive in line 136 mm, block 28, motor 169, stroke 72; rails MGN9 159 + 159 + 92 mm; rails MGN9 159 + 159 + 92 mm",2,72.0,"the four screws of its motor, they are reached from the other side of the block only"
 A-Service-holder/Y2,braked Y feed,"linear unit 400 mm, motor in line",5.0,220.0,
-A-Service-holder/Z5,Z electric slide,rail MGN9 92 mm,10,55.0,its motor plate is wider than the jaws open
+A-Service-holder/Z5,Z electric slide,"rails MGN9 159 + 159 + 92 mm; screw drive 142 mm, block 40, motor 49.2 aside",10,55.0,
 C-Board-production/X1,X guide motor,"linear unit 300 mm, motor in line",5.0,140.0,
-C-Board-production/Z3,Brake lift stage-1,rail MGN9 54 mm,10,17.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-C-Board-production/Z3,Brake lift stage1,rail MGN9 54 mm,10,17.0,a screw of 93 mm is too short: its nut holder and both ends do not find room
-C-Dry-pattern-bench/X1,linear stage,"rail MGN9 137 mm; screw drive 180 mm, block 31, motor 40.5 aside",5,100.0,
+C-Board-production/Z3,Brake lift stage-1,"drive in line 93 mm, block 40, motor 169, stroke 17; rails MGN9 54 + 54 + 137 mm",10,17.0,"the four screws of its motor, they are reached from the other side of the block only"
+C-Board-production/Z3,Brake lift stage1,"rails MGN9 54 + 54 + 137 mm; screw drive 98 mm, block 31, motor 43.2 aside",10,17.0,
+C-Dry-pattern-bench/X1,linear stage,"rails MGN9 54 + 54 + 137 mm; screw drive 185 mm, block 31, motor 40.5 aside",5,100.0,
 C-Forge-verification/X1,X linear motor,linear unit 300 mm,5.0,162.0,
-C-Forge-verification/Y2,Y servo -145,"rail MGN9 151 mm; screw drive 194 mm, block 31, motor 43.1 aside",5,114.0,
-C-Forge-verification/Y2,Y servo 115,"rail MGN9 151 mm; screw drive 194 mm, block 31, motor 43.1 aside",5,114.0,
+C-Forge-verification/Y2,Y servo -145,"rails MGN9 151 + 151 + 63 mm; screw drive 199 mm, block 31, motor 43.1 aside",5,114.0,
+C-Forge-verification/Y2,Y servo 115,"rails MGN9 151 + 151 + 63 mm; screw drive 199 mm, block 31, motor 43.1 aside",5,114.0,
 C-Offline-controls/Y1,Brake belt axis0,,5.0,320.0,a unit with a rail of 500 mm is too long for the tray: 402 is the most
-C-Offline-controls/Y1,Brake belt axis1,rail MGN9 357 mm,5,320.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-C-Offline-controls/Z2,Braked vertical guide,"rail MGN9 137 mm; screw drive 180 mm, block 31, motor 43.2 aside",5,100.0,
-C-Passive-scanner/Z2,Servo wedge liftL,rail MGN9 60 mm,2,23.0,a screw of 93 mm is too short: its nut holder and both ends do not find room
-C-Passive-scanner/Z2,Servo wedge liftR,rail MGN9 60 mm,2,23.0,a screw of 93 mm is too short: its nut holder and both ends do not find room
+C-Offline-controls/Y1,Brake belt axis1,"drive in line 394 mm, block 31, motor 169, stroke 320; rails MGN9 357 + 137 + 97 mm",5,320.0,"the four screws of its motor, they are reached from the other side of the block only"
+C-Offline-controls/Z2,Braked vertical guide,"rails MGN9 357 + 137 + 97 mm; screw drive 185 mm, block 31, motor 43.2 aside",5,100.0,
+C-Passive-scanner/Z2,Servo wedge liftL,"rails MGN9 60 + 60 + 197 mm; screw drive 98 mm, block 28, motor 40.5 aside",2,23.0,
+C-Passive-scanner/Z2,Servo wedge liftR,"rails MGN9 60 + 60 + 197 mm; screw drive 98 mm, block 28, motor 40.5 aside",2,23.0,
 C-Receiver-adapter/Y1,linear motor-1,linear unit 400 mm,10.0,300.0,
 C-Receiver-adapter/Y1,linear motor1,linear unit 400 mm,10.0,300.0,
-C-Receiver-adapter/Z2,linear forcer,rail MGN9 63 mm,2,26.0,a screw of 96 mm is too short: its nut holder and both ends do not find room
+C-Receiver-adapter/Z2,linear forcer,"rails MGN9 151 + 151 + 63 mm; screw drive 101 mm, block 28, motor 40.5 aside",2,26.0,
 E-Distribution/Y1,Servo guide -135,"linear unit 400 mm, motor in line",5.0,210.0,
 E-Distribution/Y1,Servo guide 105,"linear unit 400 mm, motor in line",5.0,210.0,
-E-Distribution/Z2,Braked guided ram,rail MGN9 97 mm; rack 84 mm,12.57,60.0,
-E-Drive/Y1,Brake screw stage,rail MGN9 197 mm,5,160.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-E-Harness/Y1,-1telescopic servo,"rail MGN9 351 mm; screw drive 368 mm, block 31, motor 41.1 aside",5,285.0,
-E-Harness/Y1,1telescopic servo,"rail MGN9 351 mm; screw drive 368 mm, block 31, motor 41.1 aside",5,285.0,
+E-Distribution/Z2,Braked guided ram,rails MGN9 357 + 137 + 97 mm; rack 84 mm,12.57,60.0,
+E-Drive/Y1,Brake screw stage,"rails MGN9 60 + 60 + 197 mm; drive in line 234 mm, block 31, motor 137, stroke 160",5,160.0,"the four screws of its motor, they are reached from the other side of the block only"
+E-Harness/Y1,-1telescopic servo,"rails MGN9 351 + 351 + 99 mm; screw drive 373 mm, block 31, motor 41.1 aside",5,285.0,
+E-Harness/Y1,1telescopic servo,"rails MGN9 351 + 351 + 99 mm; screw drive 373 mm, block 31, motor 41.1 aside",5,285.0,
 E-Harness/Z3,mast,linear unit 300 mm,5.0,150.0,
 E-Linear/X1,F240 X motor rail,linear unit 200 mm,5.0,60.0,
 E-Linear/Y2,Y servo guide,linear unit 400 mm,5.0,230.0,
-E-Linear/Z3,braked Z slide,"rail MGN9 99 mm; screw drive 142 mm, block 31, motor 40.5 aside",5,62.5,
+E-Linear/Z3,braked Z slide,"rails MGN9 351 + 351 + 99 mm; screw drive 148 mm, block 31, motor 40.5 aside",5,62.5,
 E-Metrology/Y1,Y servo rail,"linear unit 300 mm, motor in line",5.0,205.0,
-E-Metrology/Z2,guided Z drive-46,rail MGN9 55 mm,2,18.0,a screw of 88 mm is too short: its nut holder and both ends do not find room
-E-Metrology/Z2,guided Z drive18,rail MGN9 55 mm,,18.0,
+E-Metrology/Z2,guided Z drive-46,"rails MGN9 55 + 55 + 107 mm; screw drive 93 mm, block 28, motor 41.7 aside",2,18.0,
+E-Metrology/Z2,guided Z drive18,rails MGN9 55 + 55 + 107 mm,,18.0,
 E-Rotary/Y1,feed motor,"linear unit 300 mm, motor in line",5.0,205.0,
-E-Rotary/Z2,braked Z guide-40,rail MGN9 66 mm,2,18.0,a screw of 88 mm is too short: its nut holder and both ends do not find room
-E-Rotary/Z2,braked Z guide16,rail MGN9 66 mm,,18.0,
+E-Rotary/Z2,braked Z guide-40,"rails MGN9 66 + 66 + 108 mm; screw drive 93 mm, block 28, motor 41.7 aside",2,18.0,
+E-Rotary/Z2,braked Z guide16,rails MGN9 66 + 66 + 108 mm,,18.0,
 E-Storage/Y2,Servo Y,"linear unit 400 mm, motor in line",10.0,300.0,
-E-Storage/Z3,Braked screw Z,rail MGN9 107 mm,5,70.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+E-Storage/Z3,Braked screw Z,"rails MGN9 55 + 55 + 107 mm; drive in line 144 mm, block 31, motor 169, stroke 70",5,70.0,"the four screws of its motor, they are reached from the other side of the block only"
 E-Winder/Y2,Linear motor,"linear unit 400 mm, motor in line",5.0,290.0,
-H-Assembly-jig/Y2,linear motor,rail MGN9 137 mm; rack 124 mm,12.57,100.0,
-H-Assembly-jig/Z5,Z servo,rail MGN9 65 mm,12.57,17.0,a rack of 41 mm is too short for two feet of a nest
-H-Datum-fixture/Z2,Brake ram,rail MGN9 108 mm; rack 84 mm,12.57,60.0,
-H-Finishing/X1,X screw stage,rail MGN9 214 mm,5,166.0,motor CS-57: its plate is wider than the jaws open
+H-Assembly-jig/Y2,linear motor,rack 124 mm; rails MGN9 137 + 65 + 214 mm,12.57,100.0,
+H-Assembly-jig/Z5,Z servo,rails MGN9 137 + 65 + 214 mm,12.57,17.0,a rack of 41 mm is too short for two feet of a nest
+H-Datum-fixture/Z2,Brake ram,rails MGN9 66 + 66 + 108 mm; rack 84 mm,12.57,60.0,
+H-Finishing/X1,X screw stage,rails MGN9 137 + 65 + 214 mm,5,166.0,motor CS-57: its plate is wider than the jaws open
 H-Finishing/Y2,Servo way-1,"linear unit 400 mm, motor in line",5.0,253.0,
 H-Finishing/Y2,Servo way1,"linear unit 400 mm, motor in line",5.0,253.0,
 H-Form-press/Z2,Brake cylinder,,2,30.0,motor CS-57: its plate is wider than the jaws open
-H-Mill-drill/X1,X servo way-1,rail MGN9 121 mm,5,84.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-H-Mill-drill/X1,X servo way1,rail MGN9 121 mm,5,84.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-H-Mill-drill/X2,Clamp drive,rail MGN9 56 mm,2,8.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-H-Mill-drill/Y3,Y servo way-1,rail MGN9 107 mm,2,70.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-H-Mill-drill/Y3,Y servo way1,rail MGN9 107 mm,,70.0,
-H-Mill-drill/Z4,Braked servo Z,rail MGN9 122 mm; rail MGN9 122 mm,2,35.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+H-Mill-drill/X1,X servo way-1,"drive in line 158 mm, block 31, motor 137, stroke 84; rails MGN9 121 + 121 + 56 mm",5,84.0,"the four screws of its motor, they are reached from the other side of the block only"
+H-Mill-drill/X1,X servo way1,"rails MGN9 121 + 121 + 56 mm; drive in line 158 mm, block 31, motor 137, stroke 84",5,84.0,"the four screws of its motor, they are reached from the other side of the block only"
+H-Mill-drill/X2,Clamp drive,"rails MGN9 121 + 121 + 56 mm; drive in line 72 mm, block 28, motor 169, stroke 8",2,8.0,"the four screws of its motor, they are reached from the other side of the block only"
+H-Mill-drill/Y3,Y servo way-1,"drive in line 134 mm, block 28, motor 137, stroke 70; rails MGN9 107 + 107 + 122 mm",2,70.0,"the four screws of its motor, they are reached from the other side of the block only"
+H-Mill-drill/Y3,Y servo way1,rails MGN9 107 + 107 + 122 mm,,70.0,
+H-Mill-drill/Z4,Braked servo Z,"rails MGN9 107 + 107 + 122 mm; drive in line 99 mm, block 28, motor 169, stroke 35; rails MGN9 122 + 147 + 147 mm",2,35.0,"the four screws of its motor, they are reached from the other side of the block only"
 H-Polymer/X1,X stage,rack 150 mm,12.57,126.0,rail MGN15: its carriage is 32 mm wide and no nest was made for it yet
 H-Polymer/Y2,transfer drive-1,linear unit 400 mm,10.0,295.0,
-H-Polymer/Y2,transfer drive-1 second stage,rail MGN9 332 mm,10.0,295.0,its belt loop: people lay it round its rolls
+H-Polymer/Y2,transfer drive-1 second stage,rails MGN9 332 + 332 + 109 mm,10.0,295.0,its belt loop: people lay it round its rolls
 H-Polymer/Y2,transfer drive1,linear unit 400 mm,10.0,295.0,
-H-Polymer/Y2,transfer drive1 second stage,rail MGN9 332 mm,10.0,295.0,its belt loop: people lay it round its rolls
+H-Polymer/Y2,transfer drive1 second stage,rails MGN9 332 + 332 + 109 mm,10.0,295.0,its belt loop: people lay it round its rolls
 H-Polymer/Y3,Y linear motor-1,"linear unit 200 mm, motor in line",5.0,78.0,
 H-Polymer/Y3,Y linear motor1,"linear unit 200 mm, motor in line",5.0,78.0,
-H-Polymer/Z5,Z screw module,"rail MGN9 109 mm; screw drive 152 mm, block 31, motor 40.5 aside",5,71.8,
-H-Stock-saw/Y2,Lock screw-177,rail MGN12 57 mm,5,4.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-H-Stock-saw/Y2,Lock screw-234,rail MGN12 57 mm,5,4.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+H-Polymer/Z5,Z screw module,"rails MGN9 332 + 332 + 109 mm; screw drive 157 mm, block 31, motor 40.5 aside",5,71.8,
+H-Stock-saw/Y2,Lock screw-177,rail MGN12 57 mm,5,4.0,a stroke of 4 mm is too short: the probe meets the nut holder 4 mm behind its home mark at the least
+H-Stock-saw/Y2,Lock screw-234,rail MGN12 57 mm,5,4.0,a stroke of 4 mm is too short: the probe meets the nut holder 4 mm behind its home mark at the least
 H-Stock-saw/Y3,Linear motor guide,"linear unit 400 mm, motor in line",5.0,300.0,
 H-Stock-saw/Z5,Z screw column,,5.0,56.0,motor CS-57: no nest was made for it yet
-H-Turning/X1,Feed motor,,2,14.1,a screw of 84 mm is too short: its nut holder and both ends do not find room
-H-Turning/Z4,Guided electric lift,rail MGN9 147 mm; rail MGN9 147 mm,2,60.0,motor CS-57: its plate is wider than the jaws open
+H-Turning/X1,Feed motor,"screw drive 89 mm, block 28, motor 40.5 aside",2,14.1,
+H-Turning/Z4,Guided electric lift,rails MGN9 122 + 147 + 147 mm; rails MGN9 122 + 147 + 147 mm,2,60.0,motor CS-57: its plate is wider than the jaws open
 L-Dispatch-station/Y1,Belt servo axis,"linear unit 300 mm, motor in line",5.0,195.0,
 L-Issue-rack/X1,X motor guide-105,"linear unit 300 mm, motor in line",5.0,120.0,
 L-Issue-rack/X1,X motor guide-185,"linear unit 300 mm, motor in line",5.0,120.0,
 L-Issue-rack/Y2,Y linear motor guide-350,"linear unit 400 mm, motor in line",10.0,300.0,
 L-Issue-rack/Y2,Y linear motor guide310,"linear unit 400 mm, motor in line",10.0,300.0,
-L-Issue-rack/Z3,braked Z track,"rail MGN9 97 mm; screw drive 140 mm, block 31, motor 40.5 aside",5,60.0,
+L-Issue-rack/Z3,braked Z track,"rails MGN9 97 + 166 + 166 mm; screw drive 145 mm, block 31, motor 40.5 aside",5,60.0,
 L-Lot-gate/Y1,Servo linear guide,"linear unit 300 mm, motor in line",5.0,166.0,
 L-Recovery-bench/X1,X belt axis,"linear unit 300 mm, motor in line",5.0,190.0,
 L-Recovery-bench/Z3,Braked rack drive,linear unit 200 mm,5.0,62.0,
-N01/X2,jaw drive-1,"rail MGN9 170 mm; screw drive 202 mm, block 31, motor 40.5 aside",5,122.0,
-N01/X3,jaw drive1,rail MGN9 170 mm,5,122.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-N01/Y5,linear motor-1,rail MGN9 353 mm,10,305.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-N01/Y5,linear motor1,rail MGN9 342 mm,10,305.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+N01/X2,jaw drive-1,"rails MGN9 170 + 170 + 353 mm; screw drive 207 mm, block 31, motor 40.5 aside",5,122.0,
+N01/X3,jaw drive1,"rails MGN9 170 + 170 + 353 mm; drive in line 196 mm, block 31, motor 169, stroke 122",5,122.0,"the four screws of its motor, they are reached from the other side of the block only"
+N01/Y5,linear motor-1,"rails MGN9 170 + 170 + 353 mm; drive in line 375 mm, block 31, motor 169, stroke 305",10,305.0,"the four screws of its motor, they are reached from the other side of the block only"
+N01/Y5,linear motor1,"drive in line 375 mm, block 31, motor 169, stroke 305; rails MGN9 342 + 72 + 61 mm",10,305.0,"the four screws of its motor, they are reached from the other side of the block only"
 N03/Y1,beltGuide-1,"linear unit 400 mm, motor in line",10.0,280.0,
 N03/Y1,beltGuide1,"linear unit 400 mm, motor in line",10.0,280.0,
 N03/Z2,brakedZ,rack 90.5 mm,12.57,66.5,
-N03/Z2,brakedZ second stage,rail MGN9 103 mm,12.57,66.5,its belt loop: people lay it round its rolls
+N03/Z2,brakedZ second stage,rails MGN9 103 + 447 + 354 mm,12.57,66.5,its belt loop: people lay it round its rolls
 N04/X1,cross guide,"linear unit 300 mm, motor in line",5.0,200.0,
-N04/Y3,encoded belt brake,rail MGN9 447 mm,10,410.0,a screw of 492 mm is too long for the tray: 438 is the most
+N04/Y3,encoded belt brake,rails MGN9 103 + 447 + 354 mm,10,410.0,a screw of 470 mm is too long for the tray: 416 from the face of its block are the most
 N05/X2,linear drive,"linear unit 200 mm, motor in line",5.0,100.0,
 N05/Y3,Y servo way,linear unit 150 mm,10.0,50.0,
 N06/Y2,Y belt way-1,,12.57,570.0,rail MGN15: its carriage is 32 mm wide and no nest was made for it yet; a rack of 594 mm is too long for the tray: 552 is the most
 N06/Y2,Y belt way1,,12.57,570.0,rail MGN15: its carriage is 32 mm wide and no nest was made for it yet; a rack of 594 mm is too long for the tray: 552 is the most
-N06/Z3,Lift screw-1,"rail MGN9 166 mm; screw drive 209 mm, block 31, motor 43.1 aside",5,129.0,
-N06/Z3,Lift screw1,"rail MGN9 166 mm; screw drive 209 mm, block 31, motor 43.1 aside",5,129.0,
+N06/Z3,Lift screw-1,"rails MGN9 97 + 166 + 166 mm; screw drive 214 mm, block 31, motor 43.1 aside",5,129.0,
+N06/Z3,Lift screw1,"rails MGN9 97 + 166 + 166 mm; screw drive 214 mm, block 31, motor 43.1 aside",5,129.0,
 N07/Y2,Y servo rail,,5.0,317.5,a unit with a rail of 500 mm is too long for the tray: 470 is the most
-N07/Y2,Y servo rail second stage,rail MGN9 354 mm,5.0,317.5,its belt loop: people lay it round its rolls
+N07/Y2,Y servo rail second stage,rails MGN9 103 + 447 + 354 mm,5.0,317.5,its belt loop: people lay it round its rolls
 N07/Z5,-1servo,,,,this drive is no longer in the model of the machine
 N07/Z6,1servo,,,,this drive is no longer in the model of the machine
 N07/Z8,shear drive,,5.0,29.0,motor CS-57: no nest was made for it yet
 N08/X1,X linear motor,,10.0,432.0,a unit with a rail of 600 mm is too long for the tray: 470 is the most
 N08/Y3,Y linear motor-1,"linear unit 300 mm, motor in line",5.0,125.0,
 N08/Y3,Y linear motor1,"linear unit 300 mm, motor in line",5.0,125.0,
-N09/Y1,Linear motor trackL,rail MGN9 472 mm; rack 459 mm,12.57,435.0,
-N09/Y1,Linear motor trackR,rail MGN9 472 mm; rack 459 mm,12.57,435.0,
+N09/Y1,Linear motor trackL,rack 459 mm; rails MGN9 472 + 472 + 104 mm,12.57,435.0,
+N09/Y1,Linear motor trackR,rails MGN9 472 + 472 + 104 mm; rack 459 mm,12.57,435.0,
 N09/Z2,Gate servo,rack 124 mm,12.57,100.0,
-N09/Z3,Servo wedge liftL,rail MGN9 104 mm; rail MGN9 104 mm,12.57,17.0,a rack of 41 mm is too short for two feet of a nest
+N09/Z3,Servo wedge liftL,rails MGN9 472 + 472 + 104 mm; rails MGN9 104 + 121 + 94 mm,12.57,17.0,a rack of 41 mm is too short for two feet of a nest
 N09/Z3,Servo wedge liftR,,12.57,17.0,"rail MGN5C: its screws are M2, and no bit for them is planned; a rack of 41 mm is too short for two feet of a nest"
-N10/Z5,nest lift,rail MGN9 121 mm; rack 108 mm,12.57,84.0,
+N10/Z5,nest lift,rails MGN9 104 + 121 + 94 mm; rack 108 mm,12.57,84.0,
 N10/Z6,guided lift-1,"linear unit 200 mm, motor in line",5.0,64.0,
 N10/Z6,guided lift1,linear unit 200 mm,5.0,64.0,
 N11/X1,X servo rail,linear unit 300 mm,5.0,146.0,
-N11/Z3,Z servo guide,"rail MGN9 94 mm; screw drive 137 mm, block 31, motor 43.2 aside",5,57.0,
+N11/Z3,Z servo guide,"rails MGN9 104 + 121 + 94 mm; screw drive 142 mm, block 31, motor 43.2 aside",5,57.0,
 N14/X1,X motor,linear unit 400 mm,5.0,240.0,
 N14/Y2,-408 linear motor,rack 534 mm,12.57,510.0,a rail of 633 mm is too long: the camera does not reach its first hole. 572 from there to its end are the most; a rail of 633 mm is too long: the camera does not reach its first hole. 572 from there to its end are the most
 N14/Y2,408 linear motor,rack 534 mm,12.57,510.0,a rail of 597 mm is too long: the camera does not reach its first hole. 572 from there to its end are the most; a rail of 597 mm is too long: the camera does not reach its first hole. 572 from there to its end are the most
-N14/Z3,brake drive,rail MGN9 271 mm; rack 258 mm,12.57,234.0,
-N15/Y2,belt axis,rail MGN12 373 mm,10,320.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-N15/Y3,guided cam drive,,5.0,9.0,a stroke of 9 mm is too short: the probe meets a carriage 20 mm behind its home mark
-N16/X1,X drive L,rail MGN9 387 mm,10,350.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-N16/X1,X drive R,"rail MGN9 387 mm; screw drive 432 mm, block 40, motor 45 aside",10,350.0,
+N14/Z3,brake drive,rack 258 mm; rails MGN9 271 + 69 mm,12.57,234.0,
+N15/Y2,belt axis,"drive in line 396 mm, block 40, motor 169, stroke 320; rail MGN12 373 mm",10,320.0,"the four screws of its motor, they are reached from the other side of the block only"
+N15/Y3,guided cam drive,"linear unit 150 mm, stroke 9",5.0,9.0,
+N16/X1,X drive L,"drive in line 426 mm, block 40, motor 169, stroke 350; rails MGN9 387 + 387 + 472 mm",10,350.0,"the four screws of its motor, they are reached from the other side of the block only"
+N16/X1,X drive R,"rails MGN9 387 + 387 + 472 mm; screw drive 437 mm, block 40, motor 45 aside",10,350.0,
 N16/X2,Wipe drive,"linear unit 400 mm, motor in line",5.0,275.0,
-N16/Y3,Y linear motor L,rail MGN9 472 mm,,435.0,
+N16/Y3,Y linear motor L,rails MGN9 387 + 387 + 472 mm,,435.0,
 N16/Y3,Y linear motor R,rack 459 mm,12.57,435.0,rail MGN15: its carriage is 32 mm wide and no nest was made for it yet
-N16/Y4,Print rail,rail MGN9 182 mm,5,145.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
-N16/Z6,Lift stage L,rail MGN9 75 mm,12.57,27.0,a rack of 51 mm is too short for two feet of a nest
-N16/Z6,Lift stage R,rail MGN9 75 mm,12.57,27.0,a rack of 51 mm is too short for two feet of a nest
+N16/Y4,Print rail,"drive in line 219 mm, block 31, motor 137, stroke 145; rails MGN9 182 + 75 + 75 mm",5,145.0,"the four screws of its motor, they are reached from the other side of the block only"
+N16/Z6,Lift stage L,rails MGN9 182 + 75 + 75 mm,12.57,27.0,a rack of 51 mm is too short for two feet of a nest
+N16/Z6,Lift stage R,rails MGN9 182 + 75 + 75 mm,12.57,27.0,a rack of 51 mm is too short for two feet of a nest
 N18/Z2,Lift drive inner,"linear unit 400 mm, motor in line",5.0,250.0,
 N18/Z3,Lift drive outer,"linear unit 400 mm, motor in line",5.0,250.0,
-N18/Z4,Cross wedge-1,,5,24.0,"rail MGN5C: its screws are M2, and no bit for them is planned; its motor stands in line with the screw: people put motor, coupling and bearings together"
-N18/Z4,Cross wedge1,,5,24.0,"rail MGN5C: its screws are M2, and no bit for them is planned; its motor stands in line with the screw: people put motor, coupling and bearings together"
-N18/Z5,Origin wedge-1,rail MGN9 72 mm,5,24.0,a screw of 104 mm is too short: its nut holder and both ends do not find room
-N18/Z5,Origin wedge1,rail MGN9 61 mm,5,24.0,a screw of 104 mm is too short: its nut holder and both ends do not find room
+N18/Z4,Cross wedge-1,"drive in line 98 mm, block 31, motor 169, stroke 24",5,24.0,"rail MGN5C: its screws are M2, and no bit for them is planned; the four screws of its motor, they are reached from the other side of the block only"
+N18/Z4,Cross wedge1,"drive in line 98 mm, block 31, motor 169, stroke 24",5,24.0,"rail MGN5C: its screws are M2, and no bit for them is planned; the four screws of its motor, they are reached from the other side of the block only"
+N18/Z5,Origin wedge-1,"rails MGN9 342 + 72 + 61 mm; screw drive 109 mm, block 31, motor 43.1 aside",5,24.0,
+N18/Z5,Origin wedge1,"rails MGN9 342 + 72 + 61 mm; screw drive 109 mm, block 31, motor 43.1 aside",5,24.0,
 N19/Y2,Servo rail-355,"linear unit 400 mm, motor in line",5.0,243.0,
 N19/Y2,Servo rail315,"linear unit 400 mm, motor in line",5.0,243.0,
 S-Dry-exchange/X1,entry slide,linear unit 300 mm,5.0,170.0,
 S-Dry-exchange/X2,exit slide,linear unit 300 mm,5.0,170.0,
 S-Dry-exchange/Y3,Brake linear motor Y,,10.0,400.0,a unit with a rail of 500 mm is too long for the tray: 402 is the most
 S-Service-cassette/Y2,PlugDrive,linear unit 150 mm,5.0,26.0,
-S-Service-cassette/Z3,BrakeLift,rail MGN9 69 mm,10,32.0,"its motor stands in line with the screw: people put motor, coupling and bearings together"
+S-Service-cassette/Z3,BrakeLift,"rails MGN9 271 + 69 mm; drive in line 108 mm, block 40, motor 169, stroke 32",10,32.0,"the four screws of its motor, they are reached from the other side of the block only"
 S-Utility-witness/Y1,Encoder belt axis,"linear unit 200 mm, motor in line",5.0,80.0,

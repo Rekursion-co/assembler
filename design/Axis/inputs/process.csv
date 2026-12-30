@@ -86,6 +86,8 @@ cover_Nm,0.4,Nm,"screw M3 through a printed cover. More crushes the plastic. Ass
 M3_mm,0.5,mm,pitch of the thread
 M4_mm,0.7,mm,pitch of the thread
 M8_mm,1,mm,pitch of the fine thread of the lock nut
+small_nut_Nm,1.1,Nm,"lock nut M6x0.75 at the bearings of a ball screw 8 mm: the same stress in its thread as in M8x1 at 2.5 Nm. Assumption, trial P29"
+M6_mm,0.75,mm,pitch of its thread
 bit_in_mm,2,mm,"so far does a bit go on until it stands in the head of its screw. Assumption"
 idle_Nm,0.3,Nm,"so much do the motor and the gear of a driver need for themselves, seen at the bit, at most. Assumption: the bench test measures it"
 run_mm_s,60,mm/s,"speed of the run-in: with twenty times to and fro the longest axis takes 5 minutes"
