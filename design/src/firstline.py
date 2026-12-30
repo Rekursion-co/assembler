@@ -115,6 +115,9 @@ def earlier(R, G, pre, D, clock):
         g['spare_days'] = (g['latest_order'] - g['order_on']).days
     here = {(g['supplier'], str(g['order_on'])): g['arrives'] for g in G}
     for r in R:
+        if r['order_on']:
+            there = here[r['supplier'], str(r['order_on'])]
+            r.update(there_on=there, delivery_days=(there - r['order_on']).days)
         if r['order_on'] and r['latest_order'] < r['order_on']:
             r['open'] = '; '.join(x for x in (f"{first_order.LATE}, on {here[r['supplier'], str(r['order_on'])]}: buy it only from the stock of a dealer", r['open']) if x)  # fmt: skip
 
@@ -247,7 +250,7 @@ def readme(P, X, fact, out):
         r for r in X['Electrical/circuits.csv'] if r['supply'].startswith('48 V 480')
     ]
     slow = [r for r in O if first_order.LATE in r['open']]
-    late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127)."] if slow else []  # fmt: skip
+    late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer. Without one the machine runs, and what the cell measures waits."] if slow else []  # fmt: skip
     wire, vice = X['Making/wire_shop.csv'], X['Making/used_mill.csv']
     far = sum(r['made_by'].startswith('a shop') for r in vice)
     far = (

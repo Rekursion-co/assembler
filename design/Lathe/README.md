@@ -66,7 +66,7 @@ What would help: `python design/Lathe/src/turned.py --what-if` counts it. With h
 
 **It does not make the line faster.** The people at the lathe were not what the line waited for. They stand at the cell for 59 % of the time that it turns, because they load, measure, saw between the sides and cut the threads by hand.
 
-The cell is part of the first line and is made before the other cells, because it turns their shafts. It raises the price of the parts there ([price_plan.csv](../../planning/price_plan.csv)): bought lead screws take the place of the longest ball screws, and 17 kinds of machines wait, so fewer bought units fall away. The used lathe that the workshop would need instead costs more than that.
+The cell is part of the first line and is built after the motor cell and the mill cell. The bench lathe of the workshop turns the shafts of all four cells. It raises the price of the parts there ([price_plan.csv](../../planning/price_plan.csv)): bought lead screws take the place of the longest ball screws, and 17 kinds of machines wait, so fewer bought units fall away. The used lathe that the workshop would need instead costs more than that.
 
 ## What still comes from outside
 
