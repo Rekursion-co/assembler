@@ -32,6 +32,18 @@ What it brings is some independence: fewer used machines to look for, and long b
 
 The last two plates of the table lift out, and there is room for a frame of 845 x 640 x 400 mm in the pit below. The plan does not use it.
 
+### A turntable in the pit
+
+A table with a drive and a control of its own can stand there and turn a part under the cutter, for round seats, rings of holes and discs with lobes. We have not designed such a table. The mill is ready for one ([F237](../../planning/findings.csv)):
+
+| At the socket beside the pit | From | Means |
+|---|---|---|
+| `go` | mill | 1: the cutter is all the way up, and the table may turn. 0: the table keeps doing what it does |
+| `ready` | table | 1: it stands at its angle or turns evenly. It has to go to 0 when the table begins to move, within 10 seconds, and back to 1 within 5 minutes |
+| 24 V behind both contactors | mill | Without it the table has to cut its own motor. A stop and an open door take it away |
+
+In a milling program `M21` says that the part has to turn now. Each cutter begins with it, because a person may have been at the table between two cutters. The blank of such a program is the box round everything that turns, and the probe looks for it like for any other blank. `python design/Control/test_cells.py LongMill` plays such a load with stops, a missing table and wrong wires. A wire of these 24 V that touches another live one shows only in the yearly test of every contact, so the table needs a stop button of its own. **All of this is simulated. Whoever builds a table has to show that it stops when the 24 V go away.**
+
 ## What the simulation shows
 
 | Question | Answer |

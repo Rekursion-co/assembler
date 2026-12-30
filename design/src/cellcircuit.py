@@ -38,6 +38,10 @@ def on_board(cable, wire):
 
 
 PLUG = 0.5  # mm2, the thickest wire for the contacts of our own drive D4: Molex 43030-0001
+BEHIND = {  # what hangs behind both contactors without an output of its own
+    'Air vent': 'open while both contactors are in, vents in a stop',
+    'Turntable enable': 'tells the table that it may turn its motor, off in a stop',
+}
 
 
 def area(amps, length, volts, drop, fuse=0.0):
@@ -493,10 +497,10 @@ def signals(p):
     for d in D:
         for m, typ, k, kind, text in use.get(d['name'], ()):
             wire_signal(p, d, m, typ, k, kind, text)
-    for d in D:
-        if d['name'] == 'Air vent':
-            p.w(p.plus('valves', 'cabinet'), (d['name'], '+'), '', 'open while both contactors are in, vents in a stop', 0.5, 24, num(d['amps']), safety='yes')  # fmt: skip
-            p.w((d['name'], '-'), p.tooth('X0', 'cabinet'), '', 'open while both contactors are in, vents in a stop', 0.5, 24, num(d['amps']), safety='yes')  # fmt: skip
+    for d in D:  # no output switches these: they have current as long as both contactors are in
+        if use_ := BEHIND.get(d['name']):
+            p.w(p.plus('valves', 'cabinet'), (d['name'], '+'), '', use_, 0.5, 24, num(d['amps']), safety='yes')
+            p.w((d['name'], '-'), p.tooth('X0', 'cabinet'), '', use_, 0.5, 24, num(d['amps']), safety='yes')
 
 
 def two(p, d, end, text):

@@ -39,7 +39,9 @@
 "Tray 3 code 1":{"kind":"di","at":["LongMill","M5",3],"most_s":2.0,"say":"Chip tray 3 for aluminium is missing: put it in. The trays of steel stay outside","say_off":"Chip tray 3 for aluminium shows although steel is on the list: take it out, clean its place and put in the one for steel. If it is out the switch is broken"},
 "Tray 3 code 2":{"kind":"di","at":["LongMill","M5",4],"most_s":2.0,"say":"Chip tray 3 for steel is missing: put it in. The trays of aluminium stay outside","say_off":"Chip tray 3 for steel shows although aluminium is on the list: take it out, clean its place and put in the one for aluminium. If it is out the switch is broken"},
 "Tray 4 code 1":{"kind":"di","at":["LongMill","M5",5],"most_s":2.0,"say":"Chip tray 4 for aluminium is missing: put it in. The trays of steel stay outside","say_off":"Chip tray 4 for aluminium shows although steel is on the list: take it out, clean its place and put in the one for steel. If it is out the switch is broken"},
-"Tray 4 code 2":{"kind":"di","at":["LongMill","M5",6],"most_s":2.0,"say":"Chip tray 4 for steel is missing: put it in. The trays of aluminium stay outside","say_off":"Chip tray 4 for steel shows although aluminium is on the list: take it out, clean its place and put in the one for aluminium. If it is out the switch is broken"}
+"Tray 4 code 2":{"kind":"di","at":["LongMill","M5",6],"most_s":2.0,"say":"Chip tray 4 for steel is missing: put it in. The trays of aluminium stay outside","say_off":"Chip tray 4 for steel shows although aluminium is on the list: take it out, clean its place and put in the one for aluminium. If it is out the switch is broken"},
+"Turntable ready":{"kind":"di","at":["LongMill","M5",7],"most_s":60.0,"say":"The turntable is not ready: look at its own control and at its plug beside the pit","say_off":"The turntable does not say that it moves. Turntable go does not reach it or its ready hangs: look at its plug beside the pit and at its own control"},
+"Turntable go":{"kind":"do","at":["LongMill","M4",11],"stop":"off"}
 },
 "heaters":{
 
@@ -273,6 +275,13 @@
 {"station":"mill","what":"to the corner|cuts","if":"steel","when":"before","do":"on","name":"Oil mist unit"},
 {"station":"mill","what":"cuts","when":"before","do":"lift","name":"Z","value":"5"},
 {"station":"mill","what":"cuts","when":"after","do":"wear","name":"{cutter}"},
+{"station":"turn","what":"lets the table turn","when":"before","do":"free","name":"Turntable ready"},
+{"station":"turn","what":"lets the table turn","when":"before","do":"on","name":"Turntable go"},
+{"station":"turn","what":"lets the table turn","when":"before","do":"prove","name":"Turntable ready","value":"0","most_s":"10"},
+{"station":"turn","what":"waits for the table","when":"before","do":"prove","name":"Turntable ready","value":"1","most_s":"300"},
+{"station":"turn","what":"waits for the table","when":"before","do":"off","name":"Turntable go"},
+{"station":"turn","what":"waits for the table","when":"before","do":"guard","name":"Turntable ready","value":"1","say":"The turntable has stopped or slipped while the cutter was in the part: look at both before you go on"},
+{"station":"change","what":"spindle to the disc","when":"before","do":"free","name":"Turntable ready"},
 {"station":"change|store|load|measure|probe|rack","what":".*","when":"before","do":"off","name":"Oil mist unit"},
 {"station":"change|store|load|measure|probe|rack","what":".*","when":"before","do":"spin","name":"Spindle motor","value":"0"},
 {"station":"change|rack","what":"out of the (clip|fork)|into the (clip|fork)","when":"before","do":"feed","value":"10"},

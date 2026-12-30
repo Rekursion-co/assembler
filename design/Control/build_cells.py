@@ -1012,7 +1012,7 @@ def rules(t, sig, units, lists):
             t.wrong(f"rule {r['station']} | {r['what']}: no unit {r['unit']}")
         if r['job'] and not any(re.fullmatch(r['job'], n) for n in lists):
             t.wrong(f"rule {r['station']} | {r['what']}: no list {r['job']}")
-        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again', *longbed.OWN):
+        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again', *longbed.OWN, *longbed.TABLE):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
                 for L in (
