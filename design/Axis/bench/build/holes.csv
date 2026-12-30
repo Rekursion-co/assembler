@@ -33,7 +33,24 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 32,14,Motor lever weight 2,12,make,32,0,14,+y,3.3,13.4,no,thread,M4,12,,5,Motor lever weight and Motor lever
 33,15,Motor lever sleeve,13,make,4,0,4,+y,5,8,yes,bore,,,,,
 34,17,Card pen,15,make,4,4,0,+z,3.3,18.5,no,bore,M4,18.5,,,Card pen tip
-35,19,Lock nut socket,17,make,10,10,0,+z,15.1,6,no,bore,,,,,
-36,19,Lock nut socket,17,make,10,10,6,+z,8.5,12.7,no,bore,,,,,
-37,19,Lock nut socket,17,make,10,10,18.7,+z,4.2,9.3,no,bore,M5,9.3,,,Lock nut socket key
-38,21,Collar gauge,19,make,10,10,0,+z,7.2,11,yes,bore,,,,,
+35,19,Lock nut socket,17,make,10,10,0,+z,15.13,6,no,bore,,,,,
+36,19,Lock nut socket,17,make,10,10,6,+z,8.5,23.5,no,bore,,,,,
+37,19,Lock nut socket,17,make,10,10,29.5,+z,4.2,9.3,no,bore,M5,9.3,,,Lock nut socket set screw
+38,21,Lock nut socket M6,19,make,8,8,0,+z,11.66,4.2,no,bore,,,,,
+39,21,Lock nut socket M6,19,make,8,8,4.2,+z,6.5,23.5,no,bore,,,,,
+40,21,Lock nut socket M6,19,make,8,8,27.7,+z,4.2,9.3,no,bore,M5,9.3,,,Lock nut socket M6 set screw
+41,23,Long key,20,make,4,4,0,+z,2.3,7.2,no,bore,,,H7,,Long key tip
+42,23,Long key,20,make,4,4,7.2,+z,4.2,12.5,no,bore,M5,12.5,,,Long key set screw
+43,26,Short key,22,make,3.4,3.4,0,+z,2.3,5.5,no,bore,,,H7,,Short key tip
+44,26,Short key,22,make,3.4,3.4,5.5,+z,4.2,12.5,no,bore,M5,12.5,,,Short key set screw
+45,29,Screw guide 10,24,make,6.76,6.76,0,+z,3.2,30.5,no,bore,,,,,
+46,29,Screw guide 10,24,make,6.76,26.14,0,+z,3.2,30.5,no,bore,,,,,
+47,29,Screw guide 10,24,make,16.45,16.45,0,+z,7.2,9.5,no,bore,,,,,
+48,29,Screw guide 10,24,make,26.14,6.76,0,+z,3.2,30.5,no,bore,,,,,
+49,29,Screw guide 10,24,make,26.14,26.14,0,+z,3.2,30.5,no,bore,,,,,
+50,30,Screw guide 8,25,make,3.55,18.43,0,+z,3.2,30.5,no,bore,,,,,
+51,30,Screw guide 8,25,make,8.97,3.55,0,+z,3.2,30.5,no,bore,,,,,
+52,30,Screw guide 8,25,make,13.7,13.7,0,+z,6.2,9.5,no,bore,,,,,
+53,30,Screw guide 8,25,make,18.43,23.85,0,+z,3.2,30.5,no,bore,,,,,
+54,30,Screw guide 8,25,make,23.85,8.97,0,+z,3.2,30.5,no,bore,,,,,
+55,34,Collar gauge,29,make,10,10,0,+z,7.2,11,yes,bore,,,,,

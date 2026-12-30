@@ -17,13 +17,10 @@ Card pen,base,1,C45 bright,"hexagon bar 1/4 inch, 6.35 across flats",
 Card pen tip,base,1,"spring plunger M4 with a pin of 1.5 mm",,"bought. Order two"
 Lock nut socket,base,2,"C45+QT","round bar 20",for M8 x 1. One as a spare
 Lock nut socket M6,base,2,"C45+QT","round bar 16",for M6 x 0.75. One as a spare
-Lock nut socket key,base,2,"set screw ISO 4026 M5 x 6, 45H",,"bought, its hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less"
-Lock nut socket M6 key,base,2,"set screw ISO 4026 M5 x 6, 45H",,"bought, the same"
+* set screw,base,8,"set screw ISO 4026 M5 x 6, 45H",,"bought, two for each socket and each key. The hexagon of 2.5 has to be 3 mm deep or more: measure it, short screws may have less"
 Long key,base,2,"C45+QT","round bar 8",one as a spare
-Long key screw,base,2,"set screw ISO 4026 M5 x 6, 45H",,"bought, the same"
 Long key tip,base,2,"hexagon key ISO 2936, 2 mm, long",,"bought, one long key gives a long and a short tip"
 Short key,base,2,"C45+QT","round bar 8",one as a spare
-Short key screw,base,2,"set screw ISO 4026 M5 x 6, 45H",,"bought, the same"
 Short key tip,base,2,"hexagon key ISO 2936, 2 mm, long",,from the same long key
 Screw guide 10,base,2,PETG,printed,"for drives with a block of 40 mm, one on each tray that waits"
 Screw guide 8,base,2,PETG,printed,"for drives with a block of 28 or 31 mm"

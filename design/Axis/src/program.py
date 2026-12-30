@@ -684,7 +684,7 @@ def socket(a, y0, z, q):
     """The socket as bench.py draws it, its length counted from the nut: a hole that leads the bit, the hexagon of the set screw, room for the end of the shaft, the nut. The nut stands out of it a little."""
     ring = lambda y1, y2, r, u: plate(a - u, a + u, y0 + y1, y0 + y2, z - u, z + u, [(a, z, r)])  # noqa: E731
     d, (wide, slim) = DEEP, q['body']
-    return [*ring(-d - 9.3, -d - 6.1, 2.1, slim), *ring(-d - 6.1, -d - 3.1, 1.3, slim), rod('y', a, z, slim, y0 - d - 3.1, y0 - d), *ring(-d, 0, q['through'], slim), *ring(0, q['nh'] - 0.8, q['hex'], wide)]  # fmt: skip
+    return [*ring(-d - 9.3, -d - 6.1, 2.1, slim), *ring(-d - 6.1, -d - 3.1, 1.3, slim), rod('y', a, z, slim, y0 - d - 3.1, y0 - d), *ring(-d, -WEB, q['through'], slim), *ring(-WEB, 0, q['through'], wide), *ring(0, q['nh'] - 0.8, q['hex'], wide)]  # fmt: skip
 
 
 def nut_waits(p, a, y0, z, q):
@@ -726,6 +726,7 @@ def lock_nut(p, h, x, f, xn, y0, z, q):
 # the end of a drive at its motor, radii in mm after design/src/motorend.py: bearings, their width together, journal, hole for the nut, bore of the housing, circle of its four screws and how far they are turned. nh, hex: height of the lock nut and the round of its hexagon. through, body: hole and outside of its socket, at the nut and behind it
 # so far a screw comes out of its block, with a pulley and with a coupling: its end and its thread in Stages/ball_screws.csv
 STICKS, STICKS_IN_LINE = 27.0, 16.0
+WEB = 1.0  # behind the nut the wide end of the socket goes on so far. The hexagon is wider than the slim part, and without this ring the two would not hang together. With 2.5 the head meets it on the shortest screw drive
 DEEP = 23.5  # so far the end of the longest screw comes through its nut (22 mm), and room
 ENDS = {
     8: dict(

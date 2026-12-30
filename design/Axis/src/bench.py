@@ -218,15 +218,15 @@ def socket(c, g, x, y, size):
     """The socket for one size of lock nut, on its wide end."""
     q, d = pr.ENDS[size], pr.DEEP
     nut, across, deep, (wide, slim) = (
-        {10: 'M8x1', 8: 'M6x0.75'}[size],
+        {10: 'of 8 mm with a fine thread of 1 mm', 8: 'of 6 mm with a fine thread of 0.75 mm'}[size],
         {10: 13.1, 8: 10.1}[size],
         q['nh'] - 0.8,
         q['body'],
     )
     name, top = 'Lock nut socket' + ('' if size == 10 else ' M6'), deep + d + 9.3
-    k = c.add(name, g, [rod('z', x, y, wide, 0, deep), rod('z', x, y, slim, deep, top)], 'turn', ST, cut=[rod('z', x, y, across / 2 / math.cos(math.pi / 6), -1, deep), rod('z', x, y, q['through'], deep - 1, deep + d), rod('z', x, y, 2.1, deep + d - 0.7, top + 1)],
-              note=f'for nuts {nut}. Its wide end is a hexagon of {across:g} across flats, {deep:g} deep, with a hole of 2 mm in each corner, drawn round. The nut stands 0.8 out of it. Behind it up to 22 mm of the screw have to go in')  # fmt: skip
-    grub(c, g, name + ' key', k, x, y, top - 3.2)
+    k = c.add(name, g, [rod('z', x, y, wide, 0, deep + pr.WEB), rod('z', x, y, slim, deep + pr.WEB, top)], 'turn', ST, cut=[rod('z', x, y, across / 2 / math.cos(math.pi / 6), -1, deep), rod('z', x, y, q['through'], deep - 1, deep + d), rod('z', x, y, 2.1, deep + d - 0.7, top + 1)],
+              note=f'for lock nuts {nut}. Its wide end is a hexagon of {across:g} across flats, {deep:g} deep, with a hole of 2 mm in each corner, drawn round. The nut stands 0.8 out of it. Behind it up to 22 mm of the screw have to go in')  # fmt: skip
+    grub(c, g, name + ' set screw', k, x, y, top - 3.2)
     c.hold(k, 'floor', 'waits in its nest, the bit of the lying driver takes it along')
 
 
@@ -235,7 +235,7 @@ def keys(c, g):
     for name, x, wide, (body, out), why in (('Long key', -110.0, 4.0, pr.KEY, 'for the lying driver'), ('Short key', -130.0, 3.4, pr.SHORT, 'for the upright driver')):  # fmt: skip
         y, top = 60.0, out + body + (9.7 if out > 20 else 8.0)
         k = c.add(name, g, rod('z', x, y, wide, out, top), 'turn', ST, cut=[rod('z', x, y, 2.1, top - 12.5, top + 1), rod('z', x, y, 1.15, out - 1, top - 12.4)], note=f'{why}. In the lower hole sits a piece of a hexagon key of 2 mm')  # fmt: skip
-        grub(c, g, name + ' screw', k, x, y, top - 7.0)
+        grub(c, g, name + ' set screw', k, x, y, top - 7.0)
         s = c.buy(name + ' tip', g, rod('z', x, y, 1.15, 0, top - 13), 'hexagon key 2', note='cut from a long key of 2 mm across flats, both ends ground square. Drawn round')  # fmt: skip
         c.hold(s, k, f'{top - 13 - out:.1f} mm deep in its hole, with retaining compound')
         c.hold(k, 'floor', 'waits in its nest, the bit takes it along')
