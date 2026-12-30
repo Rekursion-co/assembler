@@ -78,7 +78,8 @@ def counted():
     asked = {r['no']: r for r in rows('Parts/inspection.csv')}
     reach, sizes, sums = [], [], Counter()
     people = P['people_s'] + P['people_batch_s'] / P['batch']
-    for r in rows('Gauge/data/jobs.csv'):
+    # the plan has no work for the drill jigs, so they come last and take no job from a part of the line
+    for r in sorted(rows('Gauge/data/jobs.csv'), key=lambda r: r['part'].startswith('Jigs_')):
         if r['place'].startswith('cell'):
             continue
         ids, n = study.get(r['part'], []), int(r['line'])

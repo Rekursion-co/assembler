@@ -310,9 +310,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 309,Xsensors,8.2,Pallet seated,1,W Pallet seated,core 1,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
 310,Pallet seated,2,X1,12,W Pallet seated,core 2,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
 311,X1,12,M4,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the pallet touches the end of the lips
-312,Xsensors,9.1,Probe,+,W Probe,core 1,0.34,1.9,24,0.02,0.02,no,1 while the probe is touched
-313,Probe,-,X0,12.1,W Probe,core 2,0.34,1.9,24,0.02,0.02,no,1 while the probe is touched
-314,Probe,out,X1,13,W Probe,core 3,0.34,1.9,24,0.02,0.02,no,1 while the probe is touched
+312,Xsensors,9.1,Probe,+,W Probe,core 1,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
+313,Probe,-,X0,12.1,W Probe,core 2,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
+314,Probe,out,X1,13,W Probe,core 3,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
 315,X1,13,M4,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the probe is touched
 316,Xsensors,9.2,Spindle water,1,W Spindle water,core 1,0.34,1.1,24,0.02,0.01,no,1 while water flows
 317,Spindle water,2,X1,14,W Spindle water,core 2,0.34,1.1,24,0.02,0.01,no,1 while water flows
