@@ -75,6 +75,7 @@
 "clamp_mm":5.0,
 "people_min":2.0,
 "load_min":4.0,
+"bar_min":1.0,
 "disc_open_min":2.0,
 "disc_each_min":0.3,
 "holder_min":3.0,
