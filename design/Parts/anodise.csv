@@ -1,220 +1,279 @@
 machine,no,name,pieces,size,grade,m2
-A-Datum-press,001,Foot,1,380x505x14,EN AW-6082-T651,0.4086
-A-Datum-press,003,Bolster,1,100x380x102,EN AW-6082-T651,0.1739
-A-Lead-comb,037,Land 7 harness insert,1,48x34x110,EN AW-6082-T651,0.0213
-A-Lead-comb,039,Land 7 harness insert,1,48x34x110,EN AW-6082-T651,0.0213
-A-Lead-comb,043,comb backplate web 3,1,284x32x14,EN AW-6082-T651,0.027
-A-Regrip-cradle,001,Bed,1,420x580x350,EN AW-6082-T651,1.1872
-A-Regrip-cradle,022,Index arm,1,56x117x28,EN AW-6082-T651,0.0228
-A-Regrip-cradle,038,Hook beam,1,20x152x16,EN AW-6082-T651,0.0116
-A-Service-holder,002,fingernew-1,1,10x18x38,EN AW-6082-T651,0.0025
-A-Service-holder,004,fingernew1,1,10x18x38,EN AW-6082-T651,0.0025
-A-Service-holder,006,fingerold-1,1,10x18x38,EN AW-6082-T651,0.0025
-A-Service-holder,008,fingerold1,1,10x18x38,EN AW-6082-T651,0.0025
-A-Service-holder,010,tray insert,1,110x170x16,EN AW-6082-T651,0.0464
-A-Service-holder,024,jaw-1,1,10x29x10,EN AW-6082-T651,0.0014
-A-Service-holder,025,jaw1,1,10x29x10,EN AW-6082-T651,0.0014
-A-Service-holder,037,Land 8 tray insert,1,37.4x48x116,EN AW-6082-T651,0.0234
-A-Service-holder,039,Land 8 tray insert,1,37.4x48x116,EN AW-6082-T651,0.0234
-C-Board-production,012,Skid-1,1,12x145x27,EN AW-6082-T651,0.012
-C-Dry-pattern-bench,001,tool plate,1,350x440x228,EN AW-6082-T651,0.6682
-C-Dry-pattern-bench,007,vacuum platen,1,190x210x10,EN AW-6082-T651,0.0878
-C-Dry-pattern-bench,011,strip,1,160x205x0.05,EN AW-6082-T651,0.0656
-C-Passive-scanner,009,SkidL,1,12x145x27,EN AW-6082-T651,0.012
-C-Receiver-adapter,023,crosshead,1,240x60x14,EN AW-6082-T651,0.0372
-E-Conversion,001,Foot,1,291x385x329,EN AW-6082-T651,0.6689
-E-Conversion,022,Front wing,1,46x60x12,EN AW-6082-T651,0.0081
-E-Conversion,033,Extension beam,1,60x272x20,EN AW-6082-T651,0.0459
-E-Distribution,001,Adapter,1,320x530x325,EN AW-6082-T651,0.8917
-E-Drive,001,Bed,1,460x500x10,EN AW-6082-T651,0.4792
-E-Drive,009,Keyed pallet,1,216x160x10,EN AW-6082-T651,0.0766
-E-Drive,027,Header support body 1,1,130x42x88,EN AW-6082-T651,0.0412
-E-Drive,036,Corner block Lid Shield37 1,1,20x40x20,EN AW-6082-T651,0.004
-E-Drive,037,Corner block Lid Shield37 2,1,20x40x20,EN AW-6082-T651,0.004
-E-Harness,031,Land 7 slot insert,1,48x34x110,EN AW-6082-T651,0.0213
-E-Harness,032,Land 7 slot insert,1,48x34x110,EN AW-6082-T651,0.0213
-E-Harness,035,beam web 3,1,284x32x14,EN AW-6082-T651,0.027
-E-Metrology,001,bed,1,248x440x340,EN AW-6082-T651,0.6861
-E-Metrology,016,outrigger-80,1,20x58x82,EN AW-6082-T651,0.0151
-E-Metrology,018,outrigger60,1,20x58x22,EN AW-6082-T651,0.0058
-E-Metrology,023,boom,1,144x332x20,EN AW-6082-T651,0.1147
-E-Rotary,001,foot,1,240x480x340,EN AW-6082-T651,0.72
-E-Winder,001,Bed,1,560x460x10,EN AW-6082-T651,0.5356
-E-Winder,008,Cassette,1,120x120x8,EN AW-6082-T651,0.0326
-E-Winder,014,Nozzle bracket,1,41x40x15,EN AW-6082-T651,0.0057
-E-Winder,027,Slide,1,45x30x40,EN AW-6082-T651,0.0087
-H-Assembly-jig,020,coupon-120,1,480x80x16,EN AW-6082-T651,0.0947
-H-Assembly-jig,031,beam,1,76x56x16,EN AW-6082-T651,0.0127
-H-Assembly-jig,035,sole body 1,1,520x90x10,EN AW-6082-T651,0.1058
-H-Datum-fixture,012,Pallet,1,374x150x16,EN AW-6082-T651,0.129
-H-Datum-fixture,024,Gripper,1,390x100x10,EN AW-6082-T651,0.0878
-H-Datum-fixture,027,Driven extension,1,72x220x20,EN AW-6082-T651,0.0434
-H-Finger-jig,004,cassette,1,144x72x16,EN AW-6082-T651,0.0276
-H-Finger-jig,022,blank-1,1,10x18x38,EN AW-6082-T651,0.0025
-H-Finger-jig,023,blank1,1,10x18x38,EN AW-6082-T651,0.0025
-H-Finishing,001,Base,1,390x540x195,EN AW-6082-T651,0.7839
-H-Finishing,002,Catcher liner,1,204x166x9,EN AW-6082-T651,0.0744
-H-Form-press,002,Gear stand,1,55x110x79,EN AW-6082-T651,0.0382
-H-Form-press,006,Web,1,180x140x1,EN AW-6082-T651,0.051
-H-Form-press,019,Axis pedestal,1,45x550x160,EN AW-6082-T651,0.2399
-H-Form-press,020,Vacuum platen,1,91x142x31,EN AW-6082-T651,0.0403
-H-Form-press,027,Bridge,1,125x50x25,EN AW-6082-T651,0.0213
-H-Mill-drill,001,Bed,1,900x580x12,EN AW-6082-T651,1.0795
-H-Mill-drill,008,Table,1,266x168x20,EN AW-6082-T651,0.1067
-H-Mill-drill,014,Pallet rib1,1,12x130x10,EN AW-6082-T651,0.006
-H-Mill-drill,015,Pallet rib2,1,12x130x10,EN AW-6082-T651,0.006
-H-Mill-drill,016,Pallet rib3,1,12x130x10,EN AW-6082-T651,0.006
-H-Mill-drill,017,Pallet rib4,1,12x130x10,EN AW-6082-T651,0.006
-H-Mill-drill,018,Pallet rib5,1,12x130x10,EN AW-6082-T651,0.006
-H-Mill-drill,019,Keyed edge-1,1,200x10x10,EN AW-6082-T651,0.0082
-H-Mill-drill,020,Keyed edge1,1,200x10x10,EN AW-6082-T651,0.0082
-H-Mill-drill,027,Column web-1,1,8x70x388,EN AW-6082-T651,0.0616
-H-Mill-drill,028,Column web1,1,8x70x388,EN AW-6082-T651,0.0616
-H-Mill-drill,031,Ram,1,72x152x101,EN AW-6082-T651,0.0671
-H-Mill-drill,032,Drill spindle housing,1,40x40x33,EN AW-6082-T651,0.0085
-H-Polymer,001,frame,1,610x580x398,EN AW-6082-T651,1.6548
-H-Polymer,004,heated chuck,1,214x160x18,EN AW-6082-T651,0.0819
-H-Stock-saw,004,Way160,1,42x260x106,EN AW-6082-T651,0.0859
-H-Stock-saw,005,Cassette,1,478x150x14,EN AW-6082-T651,0.161
-H-Stock-saw,017,Blank,1,400x20x20,EN AW-6082-T651,0.0328
-H-Stock-saw,018,Tail,1,38x20x20,EN AW-6082-T651,0.0038
-H-Turning,001,Column,1,350x270x365,EN AW-6082-T651,0.6416
-H-Turning,006,Photogate collar,1,50x50x2,EN AW-6082-T651,0.0054
-H-Turning,007,Spacer,1,20x20x16,EN AW-6082-T651,0.0021
-H-Turning,008,Slide riser,1,110x56x128,EN AW-6082-T651,0.0548
-H-Turning,024,Head,1,100x172x25,EN AW-6082-T651,0.048
-L-Dispatch-station,001,Base,1,184x338x246,EN AW-6082-T651,0.3812
-L-Dispatch-station,012,Rail bed,1,120x335x6,EN AW-6082-T651,0.0859
-L-Dispatch-station,014,Beam -80,1,20x335x20,EN AW-6082-T651,0.0276
-L-Issue-rack,001,plate,1,760x500x7,EN AW-6082-T651,0.7776
-L-Issue-rack,005,pan,1,360x120x23,EN AW-6082-T651,0.1085
-L-Issue-rack,010,vacuum manifold,1,60x40x18,EN AW-6082-T651,0.0084
-L-Issue-rack,014,post-350_-305,1,40x40x338,EN AW-6082-T651,0.0573
-L-Lot-gate,007,Tie,1,140x50x6,EN AW-6082-T651,0.0163
-L-Lot-gate,011,Top rail -90,1,20x380x24,EN AW-6082-T651,0.0344
-N01,005,mast-1,1,60x100x2436,EN AW-6082-T651,0.7915
-N01,007,mast1,1,60x100x2436,EN AW-6082-T651,0.7915
-N01,011,crosshead,1,586x160x40,EN AW-6082-T651,0.2472
-N01,023,kept foot,1,86x184x28,EN AW-6082-T651,0.0468
-N01,033,guided catch-1,1,12x148x150,EN AW-6082-T651,0.0516
-N01,034,guided catch1,1,12x148x150,EN AW-6082-T651,0.0516
-N01,035,Sole plate,1,1216x1097x10,EN AW-6082-T651,2.7142
-N01,036,Land 34 keeper toe-11,1,29.24x12x250,EN AW-6082-T651,0.0213
-N01,037,Land 34 keeper toe-11,1,29.24x12x250,EN AW-6082-T651,0.0213
-N01,038,Land 39 keeper toe11,1,29.24x12x250,EN AW-6082-T651,0.0213
-N01,039,Land 39 keeper toe11,1,29.24x12x250,EN AW-6082-T651,0.0213
-N01,040,truck body 1,1,800x800x54,EN AW-6082-T651,1.4528
-N01,049,Fork drive plate,1,100x100x10,EN AW-6082-T651,0.024
-N01,050,Gearbox pad,1,96x100x5,EN AW-6082-T651,0.0212
-N01,052,Lift motor adapter,1,100x12x100,EN AW-6082-T651,0.0248
-N01,055,Bearing cheek-1 inner,1,12x96x81,EN AW-6082-T651,0.0198
-N01,057,Idler cheek-1 outer,1,10x34x34,EN AW-6082-T651,0.0037
-N01,065,Idler cheek1 outer,1,10x34x34,EN AW-6082-T651,0.0037
-N01,071,Jaw arm foot-1,1,45x46x8,EN AW-6082-T651,0.0056
-N01,074,Jaw arm foot1,1,45x46x8,EN AW-6082-T651,0.0056
-N03,004,remaining19,1,180x140x19,EN AW-6082-T651,0.0626
-N03,005,sheet,1,180x140x1,EN AW-6082-T651,0.051
-N03,017,platen,1,140x114x8,EN AW-6082-T651,0.036
-N04,012,sheet,1,180x140x1,EN AW-6082-T651,0.051
-N05,001,base,1,420x200x12,EN AW-6082-T651,0.1829
-N05,039,Deck extension,1,1170x230x12,EN AW-6082-T651,0.5718
-N05,041,Feed slide,1,150x102x4,EN AW-6082-T651,0.0326
-N05,043,Feed ram,1,390x30x10,EN AW-6082-T651,0.0318
-N05,046,Feed motor plate,1,60x60x8,EN AW-6082-T651,0.0091
-N06,004,Bin floor-1,1,99x120x100,EN AW-6082-T651,0.0676
-N06,005,Bin floor1,1,99x120x100,EN AW-6082-T651,0.0676
-N06,012,Coupon,1,160x120x10,EN AW-6082-T651,0.044
-N07,001,bed,1,810x570x8,EN AW-6082-T651,0.9455
-N07,002,-1lower arm,1,86x44x44,EN AW-6082-T651,0.019
-N07,003,1lower arm,1,86x44x44,EN AW-6082-T651,0.019
-N08,001,ground plate,1,880x600x8,EN AW-6082-T651,1.0797
-N08,003,feeder shelf,1,192x176x75,EN AW-6082-T651,0.1228
-N08,049,column-1-215,1,40x40x310,EN AW-6082-T651,0.0528
-N09,001,Bed,1,640x600x339,EN AW-6082-T651,1.6087
-N09,015,SkidL,1,12x145x27,EN AW-6082-T651,0.012
-N10,001,rear column,1,340x550x405,EN AW-6082-T651,1.0949
-N10,020,sled-1,1,22x64x5,EN AW-6082-T651,0.0037
-N10,021,sled1,1,22x64x5,EN AW-6082-T651,0.0037
-N10,025,sled0,1,22x64x5,EN AW-6082-T651,0.0037
-N11,001,bed,1,420x360x290,EN AW-6082-T651,0.7548
-N11,002,plinth-1 (drawn in Units/),1,20x260x48,EN AW-6082-T651,0.0373
-N11,003,plinth1 (drawn in Units/),1,20x260x48,EN AW-6082-T651,0.0373
-N11,010,fixture,1,200x130x12,EN AW-6082-T651,0.0599
-N11,025,Z slide body 3,1,44x20x68,EN AW-6082-T651,0.0105
-N11,029,Carrier riser 3,1,20x20x24,EN AW-6082-T651,0.0027
-N11,030,Carrier riser 4,1,20x20x24,EN AW-6082-T651,0.0027
-N12,002,LAnchor,1,36x55x40,EN AW-6082-T651,0.0112
-N12,004,RAnchor,1,36x55x40,EN AW-6082-T651,0.0112
-N12,005,Bed,1,760x300x6,EN AW-6082-T651,0.4687
-N12,006,LFoot,1,56x105x16,EN AW-6082-T651,0.0169
-N12,007,RFoot,1,56x105x16,EN AW-6082-T651,0.0169
-N12,022,Bridge,1,740x120x15,EN AW-6082-T651,0.2034
-N12,024,RGuideShoe,1,50x20x40,EN AW-6082-T651,0.0076
-N13,001,Adapter insert,1,920x620x10,EN AW-6082-T651,1.1716
-N13,002,Cassette,1,280x140x6,EN AW-6082-T651,0.0834
-N13,003,right heel,1,230x80x5,EN AW-6082-T651,0.0399
-N13,004,right web,1,260x80x11,EN AW-6082-T651,0.0491
-N13,005,left heel,1,230x80x5,EN AW-6082-T651,0.0399
-N13,006,Master,1,520x120x30,EN AW-6082-T651,0.1632
-N13,007,Rail,1,480x50x32,EN AW-6082-T651,0.0819
-N13,026,Index pillar,1,40x70x76,EN AW-6082-T651,0.0223
-N13,030,Vacuum beam,1,192x36x18,EN AW-6082-T651,0.022
-N14,001,-408 post -272,1,60x56x294,EN AW-6082-T651,0.0749
-N14,002,-408 post 252,1,60x56x294,EN AW-6082-T651,0.0749
-N14,004,408 post 252,1,60x56x294,EN AW-6082-T651,0.0749
-N14,009,left,1,240x80x16,EN AW-6082-T651,0.0486
-N14,010,right,1,240x80x16,EN AW-6082-T651,0.0486
-N14,015,plenum,1,186x68x6,EN AW-6082-T651,0.0283
-N14,023,cap 336,1,860x40x5,EN AW-6082-T651,0.0778
-N15,001,sole,1,400x560x375,EN AW-6082-T651,1.168
-N15,004,scale,1,194x150x18,EN AW-6082-T651,0.0706
-N15,019,floating plate,1,130x20x50,EN AW-6082-T651,0.0202
-N15,024,lifting rim,1,190x190x10,EN AW-6082-T651,0.0798
-N15,035,"lintel(-1, -260)",1,175x28x18,EN AW-6082-T651,0.0171
-N15,036,"lintel(-1, 185)",1,175x28x18,EN AW-6082-T651,0.0171
-N15,037,"lintel(1, -260)",1,175x28x18,EN AW-6082-T651,0.0171
-N15,038,"lintel(1, 185)",1,175x28x18,EN AW-6082-T651,0.0171
-N16,006,Pin plate,1,120x104x10,EN AW-6082-T651,0.0294
-N16,017,Skid L,1,12x145x27,EN AW-6082-T651,0.012
-N16,028,Cassette hanger L,1,20x240x179.9,EN AW-6082-T651,0.1031
-N16,033,Bridge,1,770x434x18,EN AW-6082-T651,0.7117
-N16,044,Turn plate,1,320x540x8,EN AW-6082-T651,0.3594
-N16,047,Backup jack well,1,98x82x13,EN AW-6082-T651,0.0208
-N17,001,Pan,1,850x250x5,EN AW-6082-T651,0.436
-N17,014,Vacuum manifold,1,200x156x8,EN AW-6082-T651,0.0681
-N17,025,Roof body 2,1,850x250x5,EN AW-6082-T651,0.436
-N18,001,Shelf,1,540x620x8,EN AW-6082-T651,0.6882
-N18,002,Tunnel floor,1,620x1055x8,EN AW-6082-T651,1.335
-N18,005,Cross saddle,1,540x220x16,EN AW-6082-T651,0.2619
-N18,008,Lift guide-1,1,12x120x58,EN AW-6082-T651,0.0182
-N18,009,Lift guide1,1,12x120x58,EN AW-6082-T651,0.0182
-N18,010,Side slide-1,1,16x220x40,EN AW-6082-T651,0.0259
-N18,011,Side slide1,1,16x220x40,EN AW-6082-T651,0.0259
-N18,025,P480,1,480x200x8,EN AW-6082-T651,0.2029
-N18,034,Sill outer,1,580x20x76,EN AW-6082-T651,0.1144
-N18,036,Sill inner,1,580x20x76,EN AW-6082-T651,0.1144
-N18,046,Skid1,1,12x145x27,EN AW-6082-T651,0.012
-N18,049,Door inner,1,580x12x244,EN AW-6082-T651,0.3028
-N18,050,Door outer,1,580x12x244,EN AW-6082-T651,0.3028
-N18,056,Sole plate,1,1601x2147x10,EN AW-6082-T651,6.9497
-N19,002,Upright315-295,1,40x350x342,EN AW-6082-T651,0.2948
-N19,046,Label head plate,1,102x8x42,EN AW-6082-T651,0.0109
-N20,001,Tray mount-1,1,10x15x12,EN AW-6082-T651,0.0009
-N20,002,Tray mount1,1,10x15x12,EN AW-6082-T651,0.0009
-N20,003,Rear curb,1,420x52x55,EN AW-6082-T651,0.0956
-N20,013,Bridge,1,350x76x2,EN AW-6082-T651,0.0549
-N20,020,Crossbar,1,524x10x4,EN AW-6082-T651,0.0148
-N20,023,Sole plate,1,536x618x10,EN AW-6082-T651,0.6856
-N20,024,Land 5 Covered drag belt-1 (drawn in Units/),1,32.64x21x12,EN AW-6082-T651,0.0027
-N20,025,Land 5 Covered drag belt-1 (drawn in Units/),1,32.64x21x12,EN AW-6082-T651,0.0027
-N20,026,Land 15 Covered drag belt1 (drawn in Units/),1,32.64x21x12,EN AW-6082-T651,0.0027
-N20,027,Land 15 Covered drag belt1 (drawn in Units/),1,32.64x21x12,EN AW-6082-T651,0.0027
-S-Dry-exchange,001,Mount,1,440x580x240,EN AW-6082-T651,1.0
-S-Dry-exchange,003,Magnet carriage,1,72x80x10,EN AW-6082-T651,0.0146
-S-Reference-witness,001,Bed,1,480x260x250,EN AW-6082-T651,0.6196
-S-Reference-witness,012,Saddle,1,240x160x10,EN AW-6082-T651,0.0848
-S-Reference-witness,016,Master pallet,1,240x140x12,EN AW-6082-T651,0.0763
-S-Service-cassette,001,Bed,1,420x600x300,EN AW-6082-T651,1.116
-S-Service-cassette,019,Cross,1,300x120x20,EN AW-6082-T651,0.0888
-S-Service-cassette,021,LRib,1,30x360x25,EN AW-6082-T651,0.0411
-S-Service-cassette,022,RRib,1,30x360x25,EN AW-6082-T651,0.0411
+A-Datum-press,001,Foot,1,380x505x14,EN AW-6082-T6,0.4086
+A-Datum-press,003,Bolster,1,100x380x102,EN AW-6082-T6,0.1739
+A-Lead-comb,037,Land 7 harness insert,1,48x34x110,EN AW-6082-T6,0.0213
+A-Lead-comb,039,Land 7 harness insert,1,48x34x110,EN AW-6082-T6,0.0213
+A-Lead-comb,043,comb backplate web 3,1,284x32x14,EN AW-6082-T6,0.027
+A-Regrip-cradle,001,Bed,1,420x580x350,EN AW-6082-T6,1.1872
+A-Regrip-cradle,022,Index arm,1,56x117x28,EN AW-6082-T6,0.0228
+A-Regrip-cradle,038,Hook beam,1,20x152x16,EN AW-6082-T6,0.0116
+A-Service-holder,002,fingernew-1,1,10x18x38,EN AW-6082-T6,0.0025
+A-Service-holder,004,fingernew1,1,10x18x38,EN AW-6082-T6,0.0025
+A-Service-holder,006,fingerold-1,1,10x18x38,EN AW-6082-T6,0.0025
+A-Service-holder,008,fingerold1,1,10x18x38,EN AW-6082-T6,0.0025
+A-Service-holder,010,tray insert,1,110x170x16,EN AW-6082-T6,0.0464
+A-Service-holder,024,jaw-1,1,10x29x10,EN AW-6082-T6,0.0014
+A-Service-holder,025,jaw1,1,10x29x10,EN AW-6082-T6,0.0014
+A-Service-holder,037,Land 8 tray insert,1,37.4x48x116,EN AW-6082-T6,0.0234
+A-Service-holder,039,Land 8 tray insert,1,37.4x48x116,EN AW-6082-T6,0.0234
+C-Board-production,012,Skid-1,1,12x145x27,EN AW-6082-T6,0.012
+C-Dry-pattern-bench,001,tool plate,1,350x440x228,EN AW-6082-T6,0.6682
+C-Dry-pattern-bench,007,vacuum platen,1,190x210x10,EN AW-6082-T6,0.0878
+C-Dry-pattern-bench,011,strip,1,160x205x0.05,EN AW-6082-T6,0.0656
+C-Passive-scanner,009,SkidL,1,12x145x27,EN AW-6082-T6,0.012
+C-Receiver-adapter,023,crosshead,1,240x60x14,EN AW-6082-T6,0.0372
+E-Conversion,001,Foot,1,291x385x329,EN AW-6082-T6,0.6689
+E-Conversion,022,Front wing,1,46x60x12,EN AW-6082-T6,0.0081
+E-Conversion,033,Extension beam,1,60x272x20,EN AW-6082-T6,0.0459
+E-Distribution,001,Adapter,1,320x530x325,EN AW-6082-T6,0.8917
+E-Drive,001,Bed,1,460x500x10,EN AW-6082-T6,0.4792
+E-Drive,009,Keyed pallet,1,216x160x10,EN AW-6082-T6,0.0766
+E-Drive,027,Header support body 1,1,130x42x88,EN AW-6082-T6,0.0412
+E-Drive,036,Corner block Lid Shield37 1,1,20x40x20,EN AW-6082-T6,0.004
+E-Drive,037,Corner block Lid Shield37 2,1,20x40x20,EN AW-6082-T6,0.004
+E-Harness,031,Land 7 slot insert,1,48x34x110,EN AW-6082-T6,0.0213
+E-Harness,032,Land 7 slot insert,1,48x34x110,EN AW-6082-T6,0.0213
+E-Harness,035,beam web 3,1,284x32x14,EN AW-6082-T6,0.027
+E-Metrology,001,bed,1,248x440x340,EN AW-6082-T6,0.6861
+E-Metrology,016,outrigger-80,1,20x58x82,EN AW-6082-T6,0.0151
+E-Metrology,018,outrigger60,1,20x58x22,EN AW-6082-T6,0.0058
+E-Metrology,023,boom,1,144x332x20,EN AW-6082-T6,0.1147
+E-Rotary,001,foot,1,240x480x340,EN AW-6082-T6,0.72
+E-Winder,001,Bed,1,560x460x10,EN AW-6082-T6,0.5356
+E-Winder,008,Cassette,1,120x120x8,EN AW-6082-T6,0.0326
+E-Winder,014,Nozzle bracket,1,41x40x15,EN AW-6082-T6,0.0057
+E-Winder,027,Slide,1,45x30x40,EN AW-6082-T6,0.0087
+H-Assembly-jig,020,coupon-120,1,480x80x16,EN AW-6082-T6,0.0947
+H-Assembly-jig,031,beam,1,76x56x16,EN AW-6082-T6,0.0127
+H-Assembly-jig,035,sole body 1,1,520x90x10,EN AW-6082-T6,0.1058
+H-Datum-fixture,012,Pallet,1,374x150x16,EN AW-6082-T6,0.129
+H-Datum-fixture,024,Gripper,1,390x100x10,EN AW-6082-T6,0.0878
+H-Datum-fixture,027,Driven extension,1,72x220x20,EN AW-6082-T6,0.0434
+H-Finger-jig,004,cassette,1,144x72x16,EN AW-6082-T6,0.0276
+H-Finger-jig,022,blank-1,1,10x18x38,EN AW-6082-T6,0.0025
+H-Finger-jig,023,blank1,1,10x18x38,EN AW-6082-T6,0.0025
+H-Finishing,001,Base,1,390x540x195,EN AW-6082-T6,0.7839
+H-Finishing,002,Catcher liner,1,204x166x9,EN AW-6082-T6,0.0744
+H-Form-press,002,Gear stand,1,55x110x79,EN AW-6082-T6,0.0382
+H-Form-press,006,Web,1,180x140x1,EN AW-6082-T6,0.051
+H-Form-press,019,Axis pedestal,1,45x550x160,EN AW-6082-T6,0.2399
+H-Form-press,020,Vacuum platen,1,91x142x31,EN AW-6082-T6,0.0403
+H-Form-press,027,Bridge,1,125x50x25,EN AW-6082-T6,0.0213
+H-Mill-drill,001,Bed,1,900x580x12,EN AW-6082-T6,1.0795
+H-Mill-drill,008,Table,1,266x168x20,EN AW-6082-T6,0.1067
+H-Mill-drill,014,Pallet rib1,1,12x130x10,EN AW-6082-T6,0.006
+H-Mill-drill,015,Pallet rib2,1,12x130x10,EN AW-6082-T6,0.006
+H-Mill-drill,016,Pallet rib3,1,12x130x10,EN AW-6082-T6,0.006
+H-Mill-drill,017,Pallet rib4,1,12x130x10,EN AW-6082-T6,0.006
+H-Mill-drill,018,Pallet rib5,1,12x130x10,EN AW-6082-T6,0.006
+H-Mill-drill,019,Keyed edge-1,1,200x10x10,EN AW-6082-T6,0.0082
+H-Mill-drill,020,Keyed edge1,1,200x10x10,EN AW-6082-T6,0.0082
+H-Mill-drill,027,Column web-1,1,8x70x388,EN AW-6082-T6,0.0616
+H-Mill-drill,028,Column web1,1,8x70x388,EN AW-6082-T6,0.0616
+H-Mill-drill,031,Ram,1,72x152x101,EN AW-6082-T6,0.0671
+H-Mill-drill,032,Drill spindle housing,1,40x40x33,EN AW-6082-T6,0.0085
+H-Polymer,001,frame,1,610x580x398,EN AW-6082-T6,1.6548
+H-Polymer,004,heated chuck,1,214x160x18,EN AW-6082-T6,0.0819
+H-Stock-saw,004,Way160,1,42x260x106,EN AW-6082-T6,0.0859
+H-Stock-saw,005,Cassette,1,478x150x14,EN AW-6082-T6,0.161
+H-Stock-saw,017,Blank,1,400x20x20,EN AW-6082-T6,0.0328
+H-Stock-saw,018,Tail,1,38x20x20,EN AW-6082-T6,0.0038
+H-Turning,001,Column,1,350x270x365,EN AW-6082-T6,0.6416
+H-Turning,006,Photogate collar,1,50x50x2,EN AW-6082-T6,0.0054
+H-Turning,007,Spacer,1,20x20x16,EN AW-6082-T6,0.0021
+H-Turning,008,Slide riser,1,110x56x128,EN AW-6082-T6,0.0548
+H-Turning,024,Head,1,100x172x25,EN AW-6082-T6,0.048
+L-Dispatch-station,001,Base,1,184x338x246,EN AW-6082-T6,0.3812
+L-Dispatch-station,012,Rail bed,1,120x335x6,EN AW-6082-T6,0.0859
+L-Dispatch-station,014,Beam -80,1,20x335x20,EN AW-6082-T6,0.0276
+L-Issue-rack,001,plate,1,760x500x7,EN AW-6082-T6,0.7776
+L-Issue-rack,005,pan,1,360x120x23,EN AW-6082-T6,0.1085
+L-Issue-rack,010,vacuum manifold,1,60x40x18,EN AW-6082-T6,0.0084
+L-Issue-rack,014,post-350_-305,1,40x40x338,EN AW-6082-T6,0.0573
+L-Lot-gate,007,Tie,1,140x50x6,EN AW-6082-T6,0.0163
+L-Lot-gate,011,Top rail -90,1,20x380x24,EN AW-6082-T6,0.0344
+N01,005,mast-1,1,60x100x2436,EN AW-6082-T6,0.7915
+N01,007,mast1,1,60x100x2436,EN AW-6082-T6,0.7915
+N01,011,crosshead,1,586x160x40,EN AW-6082-T6,0.2472
+N01,023,kept foot,1,86x184x28,EN AW-6082-T6,0.0468
+N01,033,guided catch-1,1,12x148x150,EN AW-6082-T6,0.0516
+N01,034,guided catch1,1,12x148x150,EN AW-6082-T6,0.0516
+N01,035,Sole plate,1,1216x1097x10,EN AW-6082-T6,2.7142
+N01,036,Land 34 keeper toe-11,1,29.24x12x250,EN AW-6082-T6,0.0213
+N01,037,Land 34 keeper toe-11,1,29.24x12x250,EN AW-6082-T6,0.0213
+N01,038,Land 39 keeper toe11,1,29.24x12x250,EN AW-6082-T6,0.0213
+N01,039,Land 39 keeper toe11,1,29.24x12x250,EN AW-6082-T6,0.0213
+N01,040,truck body 1,1,800x800x54,EN AW-6082-T6,1.4528
+N01,049,Fork drive plate,1,100x100x10,EN AW-6082-T6,0.024
+N01,050,Gearbox pad,1,96x100x5,EN AW-6082-T6,0.0212
+N01,052,Lift motor adapter,1,100x12x100,EN AW-6082-T6,0.0248
+N01,055,Bearing cheek-1 inner,1,12x96x81,EN AW-6082-T6,0.0198
+N01,057,Idler cheek-1 outer,1,10x34x34,EN AW-6082-T6,0.0037
+N01,065,Idler cheek1 outer,1,10x34x34,EN AW-6082-T6,0.0037
+N01,071,Jaw arm foot-1,1,45x46x8,EN AW-6082-T6,0.0056
+N01,074,Jaw arm foot1,1,45x46x8,EN AW-6082-T6,0.0056
+N03,004,remaining19,1,180x140x19,EN AW-6082-T6,0.0626
+N03,005,sheet,1,180x140x1,EN AW-6082-T6,0.051
+N03,017,platen,1,140x114x8,EN AW-6082-T6,0.036
+N04,012,sheet,1,180x140x1,EN AW-6082-T6,0.051
+N05,001,base,1,420x200x12,EN AW-6082-T6,0.1829
+N05,039,Deck extension,1,1170x230x12,EN AW-6082-T6,0.5718
+N05,041,Feed slide,1,150x102x4,EN AW-6082-T6,0.0326
+N05,043,Feed ram,1,390x30x10,EN AW-6082-T6,0.0318
+N05,046,Feed motor plate,1,60x60x8,EN AW-6082-T6,0.0091
+N06,004,Bin floor-1,1,99x120x100,EN AW-6082-T6,0.0676
+N06,005,Bin floor1,1,99x120x100,EN AW-6082-T6,0.0676
+N06,012,Coupon,1,160x120x10,EN AW-6082-T6,0.044
+N07,001,bed,1,810x570x8,EN AW-6082-T6,0.9455
+N07,002,-1lower arm,1,86x44x44,EN AW-6082-T6,0.019
+N07,003,1lower arm,1,86x44x44,EN AW-6082-T6,0.019
+N08,001,ground plate,1,880x600x8,EN AW-6082-T6,1.0797
+N08,003,feeder shelf,1,192x176x75,EN AW-6082-T6,0.1228
+N08,049,column-1-215,1,40x40x310,EN AW-6082-T6,0.0528
+N09,001,Bed,1,640x600x339,EN AW-6082-T6,1.6087
+N09,015,SkidL,1,12x145x27,EN AW-6082-T6,0.012
+N10,001,rear column,1,340x550x405,EN AW-6082-T6,1.0949
+N10,020,sled-1,1,22x64x5,EN AW-6082-T6,0.0037
+N10,021,sled1,1,22x64x5,EN AW-6082-T6,0.0037
+N10,025,sled0,1,22x64x5,EN AW-6082-T6,0.0037
+N11,001,bed,1,420x360x290,EN AW-6082-T6,0.7548
+N11,010,fixture,1,200x130x12,EN AW-6082-T6,0.0599
+N11,025,Z slide body 3,1,44x20x68,EN AW-6082-T6,0.0105
+N11,029,Carrier riser 3,1,20x20x24,EN AW-6082-T6,0.0027
+N11,030,Carrier riser 4,1,20x20x24,EN AW-6082-T6,0.0027
+N12,002,LAnchor,1,36x55x40,EN AW-6082-T6,0.0112
+N12,004,RAnchor,1,36x55x40,EN AW-6082-T6,0.0112
+N12,005,Bed,1,760x300x6,EN AW-6082-T6,0.4687
+N12,006,LFoot,1,56x105x16,EN AW-6082-T6,0.0169
+N12,007,RFoot,1,56x105x16,EN AW-6082-T6,0.0169
+N12,022,Bridge,1,740x120x15,EN AW-6082-T6,0.2034
+N12,024,RGuideShoe,1,50x20x40,EN AW-6082-T6,0.0076
+N13,001,Adapter insert,1,920x620x10,EN AW-6082-T6,1.1716
+N13,002,Cassette,1,280x140x6,EN AW-6082-T6,0.0834
+N13,003,right heel,1,230x80x5,EN AW-6082-T6,0.0399
+N13,004,right web,1,260x80x11,EN AW-6082-T6,0.0491
+N13,005,left heel,1,230x80x5,EN AW-6082-T6,0.0399
+N13,006,Master,1,520x120x30,EN AW-6082-T6,0.1632
+N13,007,Rail,1,480x50x32,EN AW-6082-T6,0.0819
+N13,026,Index pillar,1,40x70x76,EN AW-6082-T6,0.0223
+N13,030,Vacuum beam,1,192x36x18,EN AW-6082-T6,0.022
+N14,001,-408 post -272,1,60x56x294,EN AW-6082-T6,0.0749
+N14,002,-408 post 252,1,60x56x294,EN AW-6082-T6,0.0749
+N14,004,408 post 252,1,60x56x294,EN AW-6082-T6,0.0749
+N14,009,left,1,240x80x16,EN AW-6082-T6,0.0486
+N14,010,right,1,240x80x16,EN AW-6082-T6,0.0486
+N14,015,plenum,1,186x68x6,EN AW-6082-T6,0.0283
+N14,023,cap 336,1,860x40x5,EN AW-6082-T6,0.0778
+N15,001,sole,1,400x560x375,EN AW-6082-T6,1.168
+N15,004,scale,1,194x150x18,EN AW-6082-T6,0.0706
+N15,019,floating plate,1,130x20x50,EN AW-6082-T6,0.0202
+N15,024,lifting rim,1,190x190x10,EN AW-6082-T6,0.0798
+N15,035,"lintel(-1, -260)",1,175x28x18,EN AW-6082-T6,0.0171
+N15,036,"lintel(-1, 185)",1,175x28x18,EN AW-6082-T6,0.0171
+N15,037,"lintel(1, -260)",1,175x28x18,EN AW-6082-T6,0.0171
+N15,038,"lintel(1, 185)",1,175x28x18,EN AW-6082-T6,0.0171
+N16,006,Pin plate,1,120x104x10,EN AW-6082-T6,0.0294
+N16,017,Skid L,1,12x145x27,EN AW-6082-T6,0.012
+N16,028,Cassette hanger L,1,20x240x179.9,EN AW-6082-T6,0.1031
+N16,033,Bridge,1,770x434x18,EN AW-6082-T6,0.7117
+N16,044,Turn plate,1,320x540x8,EN AW-6082-T6,0.3594
+N16,047,Backup jack well,1,98x82x13,EN AW-6082-T6,0.0208
+N17,001,Pan,1,850x250x5,EN AW-6082-T6,0.436
+N17,014,Vacuum manifold,1,200x156x8,EN AW-6082-T6,0.0681
+N17,025,Roof body 2,1,850x250x5,EN AW-6082-T6,0.436
+N18,001,Shelf,1,540x620x8,EN AW-6082-T6,0.6882
+N18,002,Tunnel floor,1,620x1055x8,EN AW-6082-T6,1.335
+N18,005,Cross saddle,1,540x220x16,EN AW-6082-T6,0.2619
+N18,008,Lift guide-1,1,12x120x58,EN AW-6082-T6,0.0182
+N18,009,Lift guide1,1,12x120x58,EN AW-6082-T6,0.0182
+N18,010,Side slide-1,1,16x220x40,EN AW-6082-T6,0.0259
+N18,011,Side slide1,1,16x220x40,EN AW-6082-T6,0.0259
+N18,025,P480,1,480x200x8,EN AW-6082-T6,0.2029
+N18,034,Sill outer,1,580x20x76,EN AW-6082-T6,0.1144
+N18,036,Sill inner,1,580x20x76,EN AW-6082-T6,0.1144
+N18,046,Skid1,1,12x145x27,EN AW-6082-T6,0.012
+N18,049,Door inner,1,580x12x244,EN AW-6082-T6,0.3028
+N18,050,Door outer,1,580x12x244,EN AW-6082-T6,0.3028
+N18,056,Sole plate,1,1601x2147x10,EN AW-6082-T6,6.9497
+N19,002,Upright315-295,1,40x350x342,EN AW-6082-T6,0.2948
+N19,046,Label head plate,1,102x8x42,EN AW-6082-T6,0.0109
+N20,001,Tray mount-1,1,10x15x12,EN AW-6082-T6,0.0009
+N20,002,Tray mount1,1,10x15x12,EN AW-6082-T6,0.0009
+N20,003,Rear curb,1,420x52x55,EN AW-6082-T6,0.0956
+N20,013,Bridge,1,350x76x2,EN AW-6082-T6,0.0549
+N20,020,Crossbar,1,524x10x4,EN AW-6082-T6,0.0148
+N20,023,Sole plate,1,536x618x10,EN AW-6082-T6,0.6856
+S-Dry-exchange,001,Mount,1,440x580x240,EN AW-6082-T6,1.0
+S-Dry-exchange,003,Magnet carriage,1,72x80x10,EN AW-6082-T6,0.0146
+S-Reference-witness,001,Bed,1,480x260x250,EN AW-6082-T6,0.6196
+S-Reference-witness,012,Saddle,1,240x160x10,EN AW-6082-T6,0.0848
+S-Reference-witness,016,Master pallet,1,240x140x12,EN AW-6082-T6,0.0763
+S-Service-cassette,001,Bed,1,420x600x300,EN AW-6082-T6,1.116
+S-Service-cassette,019,Cross,1,300x120x20,EN AW-6082-T6,0.0888
+S-Service-cassette,021,LRib,1,30x360x25,EN AW-6082-T6,0.0411
+S-Service-cassette,022,RRib,1,30x360x25,EN AW-6082-T6,0.0411
+A-Service-holder,units_A-Service-holder_R7_jaw-1_body,"A-Service-holder, nutrunner-1, axis A-Service-holder/R7",1,14.0x15.8x51.0,EN AW-6082,0.0035
+A-Service-holder,units_A-Service-holder_R7_jaw1_body,"A-Service-holder, nutrunner1, axis A-Service-holder/R7",1,14.0x15.8x51.0,EN AW-6082,0.0035
+N17,feeds_N17_F5_a_bed,"N17, Powered belt -86, axis N17/F5",1,446.0x26.0x10.0,"EN AW-6082, flat bar",0.0326
+N17,feeds_N17_F5_b_bed,"N17, Powered belt 30, axis N17/F5",1,446.0x26.0x10.0,"EN AW-6082, flat bar",0.0326
+N18,feeds_N18_F6_0a_bed,"N18, Powered track0-1, axis N18/F6",1,26.0x736.0x10.0,"EN AW-6082, flat bar",0.0535
+N18,feeds_N18_F6_0b_bed,"N18, Powered track01, axis N18/F6",1,26.0x736.0x10.0,"EN AW-6082, flat bar",0.0535
+N18,feeds_N18_F6_1a_bed,"N18, Powered track1-1, axis N18/F6",1,26.0x505.9x10.0,"EN AW-6082, flat bar",0.0369
+N18,feeds_N18_F6_1b_bed,"N18, Powered track11, axis N18/F6",1,26.0x505.9x10.0,"EN AW-6082, flat bar",0.0369
+N18,feeds_N18_F6_2a_bed,"N18, Powered track2-1, axis N18/F6",1,26.0x170.9x10.0,"EN AW-6082, flat bar",0.0128
+N18,feeds_N18_F6_2b_bed,"N18, Powered track21, axis N18/F6",1,26.0x170.9x10.0,"EN AW-6082, flat bar",0.0128
+N18,feeds_N18_F7_a_bed,"N18, Receiver belt-1, axis N18/F7",1,26.0x145.9x10.0,"EN AW-6082, flat bar",0.011
+N18,feeds_N18_F7_c_bed,"N18, Pickup belt-1, axis N18/F7",1,26.0x82.5x10.0,"EN AW-6082, flat bar",0.0065
+N18,feeds_N18_F7_b_bed,"N18, Receiver belt1, axis N18/F7",1,26.0x145.9x10.0,"EN AW-6082, flat bar",0.011
+N18,feeds_N18_F7_d_bed,"N18, Pickup belt1, axis N18/F7",1,26.0x82.5x10.0,"EN AW-6082, flat bar",0.0065
+N11,feeds_N11_Y2_a_bed,"N11, powered conveyor-1, axis N11/Y2",1,17.0x189.2x8.0,"EN AW-6082, flat bar",0.0097
+N11,feeds_N11_Y2_b_bed,"N11, powered conveyor1, axis N11/Y2",1,17.0x189.2x8.0,"EN AW-6082, flat bar",0.0097
+N20,feeds_N20_X1_a_bed,"N20, Covered drag belt-1, axis N20/X1",1,114.0x26.0x10.0,"EN AW-6082, flat bar",0.0087
+N20,feeds_N20_X1_b_bed,"N20, Covered drag belt1, axis N20/X1",1,114.0x26.0x10.0,"EN AW-6082, flat bar",0.0087
+N07,feeds_N07_F12_a_table,"N07, -1strip indexer, axis N07/F12",1,26.0x78.0x23.8,"EN AW-6082, flat bar",0.009
+N07,feeds_N07_F12_b_table,"N07, 1strip indexer, axis N07/F12",1,26.0x78.0x23.8,"EN AW-6082, flat bar",0.009
+A-Datum-press,A-Datum-press_X1_Linear_servo-1_housing,"A-Datum-press, Linear servo-1, axis A-Datum-press/X1",1,64.0x40.2x16.0,"EN AW-6060, sawn block",0.0085
+C-Passive-scanner,C-Passive-scanner_Z6_Load_servo3_housing,"C-Passive-scanner, Load servo3, axis C-Passive-scanner/Z6",1,18.0x18.0x58.0,"EN AW-6060, sawn block",0.0048
+N06,N06_X1_Closing_slide-1_housing,"N06, Closing slide-1, axis N06/X1",1,15.0x54.0x45.0,"EN AW-6060, sawn block",0.0078
+A-Datum-press,A-Datum-press_X1_Linear_servo1_housing,"A-Datum-press, Linear servo1, axis A-Datum-press/X1",1,64.0x40.2x16.0,"EN AW-6060, sawn block",0.0085
+E-Storage,E-Storage_X1_Insulation_slide_housing,"E-Storage, Insulation slide, axis E-Storage/X1",1,65.0x50.0x48.0,"EN AW-6060, sawn block",0.0175
+N06,N06_X1_Closing_slide1_housing,"N06, Closing slide1, axis N06/X1",1,15.0x54.0x45.0,"EN AW-6060, sawn block",0.0078
+A-Regrip-cradle,A-Regrip-cradle_X1_Hook_actuator-1_housing,"A-Regrip-cradle, Hook actuator-1, axis A-Regrip-cradle/X1",1,15.0x82.0x18.0,"EN AW-6060, sawn block",0.006
+E-Winder,E-Winder_Y5_Shear_body_housing,"E-Winder, Shear body, axis E-Winder/Y5",1,24.0x15.0x16.0,"EN AW-6060, sawn block",0.002
+N07,N07_X1_-1strip_slide_housing,"N07, -1strip slide, axis N07/X1",1,85.0x50.0x68.0,"EN AW-6060, sawn block",0.0269
+A-Regrip-cradle,A-Regrip-cradle_X2_Hook_actuator1_housing,"A-Regrip-cradle, Hook actuator1, axis A-Regrip-cradle/X2",1,15.0x82.0x18.0,"EN AW-6060, sawn block",0.006
+E-Winder,E-Winder_Z6_Servo_Z_rail_housing,"E-Winder, Servo Z rail, axis E-Winder/Z6",1,45.0x15.0x80.0,"EN AW-6060, sawn block",0.0109
+N07,N07_X1_1strip_slide_housing,"N07, 1strip slide, axis N07/X1",1,85.0x50.0x68.0,"EN AW-6060, sawn block",0.0269
+A-Regrip-cradle,A-Regrip-cradle_X3_Dock_screwnest-1_housing,"A-Regrip-cradle, Dock screwnest-1, axis A-Regrip-cradle/X3",1,72.0x94.2x20.0,"EN AW-6060, sawn block",0.0202
+H-Assembly-jig,H-Assembly-jig_X1_end_guide_housing,"H-Assembly-jig, end guide, axis H-Assembly-jig/X1",1,56.0x40.0x11.0,"EN AW-6060, sawn block",0.0066
+N07,N07_Z7_lift_servo-1_housing,"N07, lift servo-1, axis N07/Z7",1,8.0x38.0x92.0,"EN AW-6060, sawn block",0.0091
+A-Regrip-cradle,A-Regrip-cradle_X3_Dock_screwnest1_housing,"A-Regrip-cradle, Dock screwnest1, axis A-Regrip-cradle/X3",1,72.0x94.2x20.0,"EN AW-6060, sawn block",0.0202
+H-Assembly-jig,H-Assembly-jig_Y3_servo_guide-120_housing,"H-Assembly-jig, servo guide-120, axis H-Assembly-jig/Y3",1,40.0x82.0x11.0,"EN AW-6060, sawn block",0.0092
+N07,N07_Z7_lift_servo1_housing,"N07, lift servo1, axis N07/Z7",1,11.5x38.0x92.0,"EN AW-6060, sawn block",0.01
+A-Service-holder,A-Service-holder_X1_parallel_servo_housing,"A-Service-holder, parallel servo, axis A-Service-holder/X1",1,62.0x13.1x34.0,"EN AW-6060, sawn block",0.0067
+H-Assembly-jig,H-Assembly-jig_Y4_servo_guide120_housing,"H-Assembly-jig, servo guide120, axis H-Assembly-jig/Y4",1,40.0x82.0x11.0,"EN AW-6060, sawn block",0.0092
+N08,N08_Z4_Z_servo_housing,"N08, Z servo, axis N08/Z4",1,60.0x50.0x110.0,"EN AW-6060, sawn block",0.0302
+C-Dry-pattern-bench,C-Dry-pattern-bench_Z2_clamp_slide-110_housing,"C-Dry-pattern-bench, clamp slide-110, axis C-Dry-pattern-bench/Z2",1,10.0x18.0x150.0,"EN AW-6060, sawn block",0.0088
+H-Finger-jig,H-Finger-jig_X1_return_actuator-1_housing,"H-Finger-jig, return actuator-1, axis H-Finger-jig/X1",1,34.0x18.0x45.0,"EN AW-6060, sawn block",0.0059
+N10,N10_X1_force_gripper_housing,"N10, force gripper, axis N10/X1",1,138.0x62.2x20.0,"EN AW-6060, sawn block",0.0252
+C-Dry-pattern-bench,C-Dry-pattern-bench_Z2_clamp_slide100_housing,"C-Dry-pattern-bench, clamp slide100, axis C-Dry-pattern-bench/Z2",1,10.0x18.0x150.0,"EN AW-6060, sawn block",0.0088
+H-Finger-jig,H-Finger-jig_X2_return_actuator1_housing,"H-Finger-jig, return actuator1, axis H-Finger-jig/X2",1,34.0x18.0x45.0,"EN AW-6060, sawn block",0.0059
+N10,N10_Z7_braked_shoe_cylinder_housing,"N10, braked shoe cylinder, axis N10/Z7",1,44.0x120.0x130.0,"EN AW-6060, sawn block",0.0532
+C-Dry-pattern-bench,C-Dry-pattern-bench_Z3_depth_servo_housing,"C-Dry-pattern-bench, depth servo, axis C-Dry-pattern-bench/Z3",1,30.0x26.0x36.0,"EN AW-6060, sawn block",0.0056
+H-Finger-jig,H-Finger-jig_Y4_servo_rail_housing,"H-Finger-jig, servo rail, axis H-Finger-jig/Y4",1,10.0x20.0x22.0,"EN AW-6060, sawn block",0.0017
+N13,N13_X1_Index_actuator_housing,"N13, Index actuator, axis N13/X1",1,56.0x25.4x40.0,"EN AW-6060, sawn block",0.0094
+C-Forge-verification,C-Forge-verification_Z3_Z_guided_drive_housing,"C-Forge-verification, Z guided drive, axis C-Forge-verification/Z3",1,22.0x17.0x47.0,"EN AW-6060, sawn block",0.0044
+H-Form-press,H-Form-press_Z3_Z_drive_housing,"H-Form-press, Z drive, axis H-Form-press/Z3",1,55.0x44.0x45.0,"EN AW-6060, sawn block",0.0138
+N15,N15_X1_locking_gripper_housing,"N15, locking gripper, axis N15/X1",1,258.0x52.2x20.0,"EN AW-6060, sawn block",0.0393
+C-Passive-scanner,C-Passive-scanner_Z3_Load_servo0_housing,"C-Passive-scanner, Load servo0, axis C-Passive-scanner/Z3",1,18.0x18.0x58.0,"EN AW-6060, sawn block",0.0048
+H-Stock-saw,H-Stock-saw_X1_Index_motor_housing,"H-Stock-saw, Index motor, axis H-Stock-saw/X1",1,43.8x78.0x12.0,"EN AW-6060, sawn block",0.0098
+N16,N16_F8_Pressure_servo_housing,"N16, Pressure servo, axis N16/F8",1,48.0x44.0x100.0,"EN AW-6060, sawn block",0.0226
+C-Passive-scanner,C-Passive-scanner_Z4_Load_servo1_housing,"C-Passive-scanner, Load servo1, axis C-Passive-scanner/Z4",1,18.0x18.0x58.0,"EN AW-6060, sawn block",0.0048
+N04,N04_X2_X_cam_box_housing,"N04, X cam box, axis N04/X2",1,24.0x37.1x94.0,"EN AW-6060, sawn block",0.0133
+N20,N20_Z3_Lift_slide-1_housing,"N20, Lift slide-1, axis N20/Z3",1,16.0x20.0x7.0,"EN AW-6060, sawn block",0.0011
+C-Passive-scanner,C-Passive-scanner_Z5_Load_servo2_housing,"C-Passive-scanner, Load servo2, axis C-Passive-scanner/Z5",1,18.0x18.0x58.0,"EN AW-6060, sawn block",0.0048
+N04,N04_Y5_Y_cam_box_housing,"N04, Y cam box, axis N04/Y5",1,41.1x28.0x94.0,"EN AW-6060, sawn block",0.0153
+N20,N20_Z3_Lift_slide1_housing,"N20, Lift slide1, axis N20/Z3",1,16.0x20.0x7.0,"EN AW-6060, sawn block",0.0011
+H-Polymer,own_H-Polymer_Z6_1_housing,"H-Polymer, braked lift1, axis H-Polymer/Z6",1,30.0x90.0x45.0,"EN AW-6060, sawn block",0.0162
+H-Polymer,own_H-Polymer_Z6_-1_housing,"H-Polymer, braked lift-1, axis H-Polymer/Z6",1,30.0x90.0x45.0,"EN AW-6060, sawn block",0.0162
+N16,own_N16_Z5_housing,"N16, Backup jack, axis N16/Z5",1,120.0x104.0x37.0,"EN AW-6060, sawn block 125x110x40",0.0415

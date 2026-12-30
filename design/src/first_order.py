@@ -245,7 +245,7 @@ def more(V):
     bar = C.Counter()
     for r in table('Holders/holders.csv'):
         cm = f(r['volume_cm3']) * f(r['quantity'])
-        if r['material'].startswith('nylon'):
+        if 'printed' in r['material']:
             at('printed holders', HOLDERS, 'material')[r['machine']] += cm * 1.27
         elif r['material'].startswith('alum'):
             bar[r['machine']] += cm * 0.0027

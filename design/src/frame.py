@@ -308,6 +308,7 @@ if __name__ == '__main__':
                 n=2 * q,
                 M=M_,
                 L=12,
+                Fv=round(0.6 * 450 * As),
                 SF=round(q * each / j['load'], 1),
                 fit=f'steel plate {L_:.0f}x80x4 under both edges, {q}x M{M_} each side, match drilled',
             )

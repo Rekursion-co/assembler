@@ -1,6 +1,6 @@
 """Write the Build32 detail pack for every machine: Machines/<name>/*.csv, drawings.pdf, plus machines.csv and parts_all.csv."""
 
-import sys
+import os, sys, textwrap
 
 sys.dont_write_bytecode = True
 from finalise import *
@@ -14,7 +14,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 OUT = HERE / 'Machines'
 DRAW = '--draw' in sys.argv
 GRADE = dict(
-    aluminium='EN AW-6082-T651',
+    aluminium='EN AW-6082-T6',
     acetal='POM-C natural',
     g10='G10/FR-4 glass laminate',
     pc='polycarbonate sheet',
@@ -50,10 +50,12 @@ def grade(p):
 
 
 from devices import classify, CLASS
-import slidein
+import corners, finish, slidein
 
 SRC = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'data/source.json').read_text())
 WELDED = {(x_['machine'], x_['part']) for x_ in csv.DictReader(open(HERE / 'data/welds.csv', encoding='utf-8'))}
+MARKS = corners.marks()
+SHAPES = json.loads((HERE / 'Stages/shapes.json').read_text(encoding='utf-8'))
 AX = collections.defaultdict(list)
 for x_ in csv.DictReader(open(HERE / 'data/axes.csv', encoding='utf-8')):
     AX[x_['machine']].append(x_)
@@ -139,6 +141,25 @@ def wcsv(p, rows, head=None):
         w = csv.DictWriter(f, head, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
+
+
+def spacers(m, r):
+    """The spacers that are really needed: a joint that turned out to slide has none, and where a bracket of Stages/ stands in the gap, the bracket carries."""
+    P, J, out = r['parts'], {j['key']: j for j in r['joints']}, []
+    B = [q for s in SHAPES.values() for q in s['add']]
+    for s in r['spacers']:
+        j = J.get(s['key'])
+        if not j or j['joint']['type'] not in ('screw', 'bond'):
+            continue
+        a, b = P[j['a']], P[j['b']]
+        lo, hi = [max(u, v) for u, v in zip(a.lo, b.lo)], [min(u, v) for u, v in zip(a.hi, b.hi)]
+        k = 'xyz'.index(s['axis']) if isinstance(s['axis'], str) else s['axis']
+        lo[k], hi[k] = sorted((lo[k], hi[k]))  # the gap between both
+        size = [h - l for l, h in zip(lo, hi)]
+        part = lambda q: math.prod(max(0, min(h, q[i + 3]) - max(l, q[i])) for i, (l, h) in enumerate(zip(lo, hi)))
+        if max(map(part, B)) < 0.01 * math.prod(size):  # both cannot be in one place
+            out.append(s)
+    return out
 
 
 def sheet(pdf, m, no, item, qty):
@@ -253,13 +274,15 @@ def sheet(pdf, m, no, item, qty):
                 'Hole position dia 0.2 to datum corner (0,0,0)',
                 'Mating faces flat within 0.05, Ra 3.2',
                 'Dowels H7, reamed at assembly',
-                'Remove burrs, break edges 0.3',
+                'Remove burrs, break edges 0.2 to 0.5, general notes on the last page',
                 'Coordinates from the lower left front corner',
                 'Issue A, checked by calculation only',
-                'Where a size is not shown, assembly.step governs',
+                'This sheet governs for size, depth, fit, thread and finish,',
+                'the STEP model of this part for the shape (src/partmodels.py)',
                 'NOT RELEASED until signed by a competent person',
             ]
             + [n[:80] for n in p.note]
+            + textwrap.wrap(item.get('marks', ''), 80)
         ),
         fontsize=6.5,
         va='bottom',
@@ -396,11 +419,7 @@ def make(args, r=None, d=None):
             grade=('' if big.family == 'slide plate' else big.family) or grade(big),
             size='x'.join(f'{h - l:.4g}' for l, h in zip(lo, hi)),
             kg=round(sum(p.kg for p in ps), 4),
-            finish=(
-                'none'
-                if big.mat in ('acetal', 'rubber', 'glass', 'copper', 'bought', 'pcb', 'g10', 'pc')
-                else 'clear anodise 10 um, mask bores' if big.mat == 'aluminium' else 'zinc phosphate and oil'
-            ),
+            finish='none',
             role=k,
             load=round(max(load[p.id] for p in ps), 1),
             holes=sum(len(p.holes) for p in ps),
@@ -418,18 +437,24 @@ def make(args, r=None, d=None):
         for p in ps:
             owner[p.id] = it
         I.append(it)
+    touch = [j for j in r['joints'] if j['joint']['type'] in finish.TOUCH] + [q for q in r['freed'] if q['why'] in finish.TOUCH]
+    slide = {owner[j[k]]['no'] for j in touch if m != 'FRAME' for k in 'ab'}
+    for it in I:
+        if it['make'] == 'MAKE' and it['name'] != 'Floor slab':
+            it['finish'] = finish.of(it['grade'], it['no'] in slide)
+            it['marks'] = MARKS.get(f"{m}_{it['no']}", '')
     extra = []
-    for n, s in enumerate(r['spacers'], 1):
+    for n, s in enumerate(spacers(m, r), 1):
         extra.append(
             dict(
                 no=f'S{n:02d}',
                 name='Spacer ' + s['key'],
                 ids='',
                 make='MAKE',
-                grade=s['material'],
+                grade=GRADE.get(s['material'], s['material']),
                 size='x'.join(f'{v:.4g}' for v in s['size']),
-                kg=0,
-                finish='none',
+                kg=round(math.prod(s['size']) * 2.7e-6, 4),
+                finish=finish.of(GRADE.get(s['material'], s['material'])),
                 role='spacer',
                 load='',
                 holes='match drill',
@@ -704,6 +729,8 @@ def make(args, r=None, d=None):
             lo = [min(p.lo[i] for p in x['parts']) for i in range(3)]
             sig = (
                 x['grade'],
+                x['finish'],
+                x['marks'],
                 tuple(
                     sorted(
                         (p.shape, *[round(v, 2) for v in p.size], *[round(a - b, 2) for a, b in zip(p.c, lo)])
@@ -728,6 +755,7 @@ def make(args, r=None, d=None):
             same.setdefault(sig, []).append(x)
         for v in same.values():
             sheet(pdf, m, v[0]['no'], dict(v[0], same=[x['no'] for x in v[1:]]), len(v))
+        finish.figure(pdf)
     return summary(r, m, P, d, I, extra, io, T)
 
 
@@ -765,7 +793,7 @@ def summary(r, m, P, d, I, extra, io, T):
         one_piece=c['one piece'],
         bonds=c['bond'],
         added_parts=added,
-        spacers=len(r['spacers']),
+        spacers=len(extra),
         min_screw_SF=round(min(sf), 2),
         steps=len(r['steps']),
         unplaced=len(r['open']),
@@ -822,7 +850,7 @@ def summary(r, m, P, d, I, extra, io, T):
     )
     for u, why in r['open'].items():
         print('   without a joint:', m, '|', ', '.join(P[i].name for i in r['units'][u]), '|', why)
-    (d / 'README.md').write_text('\n'.join(note) + '\n', encoding='utf-8')
+    (d / 'README.md').write_text('\n'.join(note) + '\n', encoding='utf-8', newline='\n')
     return row
 
 
@@ -831,7 +859,7 @@ if __name__ == '__main__':
 
     t = time.time()
     g, force, proc = load_inputs()
-    with cf.ProcessPoolExecutor(10) as ex:
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 10))) as ex:
         rows = list(ex.map(make, [(n, g[n], force, proc) for n in g]))
     wcsv(HERE / 'data/machines.csv', rows)
     s = collections.Counter()

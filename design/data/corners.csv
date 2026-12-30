@@ -1,0 +1,548 @@
+part,along,x,y,z,from,to,radius,beside
+A-Datum-press_003,x,,230,82,76,96,0.5,Dowel anvil
+A-Datum-press_003,x,,230,82,4,24,0.5,Dowel anvil
+A-Datum-press_013,y,36,,16,0,24,0.5,Linear servo-1
+A-Datum-press_015,y,4,,16,0,24,0.5,Linear servo1
+A-Lead-comb_002,x,,79,2,190,200,0.5,"(1, -1) source peg"
+A-Lead-comb_002,x,,79,2,70,80,0.5,"(-1, -1) source peg"
+A-Lead-comb_002,x,,81,2,190,200,0.5,"(1, 1) source peg"
+A-Lead-comb_002,x,,81,2,70,80,0.5,"(-1, 1) source peg"
+C-Receiver-adapter_007,y,106,,6,56,58,1,socket1
+C-Receiver-adapter_007,y,106,,6,66,68,1,socket1
+C-Receiver-adapter_007,y,8,,6,16,18,1,socket0
+C-Receiver-adapter_007,y,8,,6,26,28,1,socket0
+E-Harness_002,x,,19,2,190,200,0.5,"(1, -1, -435)spring peg"
+E-Harness_002,x,,19,2,70,80,0.5,"(-1, -1, -435)spring peg"
+E-Harness_002,x,,21,2,190,200,0.5,"(1, 1, -435)spring peg"
+E-Harness_002,x,,21,2,70,80,0.5,"(-1, 1, -435)spring peg"
+E-Harness_002,x,,79,2,190,200,0.5,"(1, -1, -375)spring peg"
+E-Harness_002,x,,79,2,70,80,0.5,"(-1, -1, -375)spring peg"
+E-Harness_002,x,,81,2,190,200,0.5,"(1, 1, -375)spring peg"
+E-Harness_002,x,,81,2,70,80,0.5,"(-1, 1, -375)spring peg"
+H-Datum-fixture_001,y,475,,16,175,275,0.5,Pin pedestal1
+H-Datum-fixture_001,y,45,,16,175,275,0.5,Pin pedestal-1
+H-Finishing_002,x,,5,2,5,199,2,Fill switch
+H-Finishing_002,x,,161,2,5,199,1,Vacuum switch
+H-Finishing_002,y,199,,2,5,161,2,Fill switch
+H-Form-press_020,x,,98,20,55,75,0.5,Cup-35_32
+H-Mill-drill_013,y,170,,10,5,125,0.5,Edge clip1
+H-Mill-drill_013,y,10,,10,5,125,0.5,Edge clip-1
+H-Polymer_001,y,476,,8,4,16,0.5,shutter
+H-Polymer_001,y,482,,8,16,580,0.5,back
+H-Polymer_001,y,122,,8,0,580,0.5,Corner block wall-1 frame 1
+H-Polymer_001,y,128,,8,16,580,0.5,back
+H-Polymer_001,y,134,,8,4,16,0.5,shutter
+H-Turning_001,x,,252,15,125,225,0.5,Rear
+L-Dispatch-station_004,y,136,,88,0,150,0.5,Stop -510
+L-Dispatch-station_004,y,8,,88,0,150,0.5,Stop -510
+L-Issue-rack_005,x,,8,6,241,357,2,sealed kit2
+L-Issue-rack_005,x,,8,6,3,119,2,sealed kit0
+L-Issue-rack_005,x,,8,6,121,239,2,sealed kit1
+L-Issue-rack_005,x,,112,6,241,357,2,sealed kit2
+L-Issue-rack_005,x,,112,6,3,119,2,sealed kit0
+L-Issue-rack_005,x,,112,6,121,239,2,sealed kit1
+N03_029,z,185,21,,0,45,1,N03_table table_base
+N03_029,z,143,21,,0,45,1,N03_table table_base
+N16_049,z,164,228,,0,14,0.5,Backup jack well
+N16_049,z,164,310,,0,14,0.5,Backup jack well
+N16_049,z,66,228,,0,14,0.5,Backup jack well
+N16_049,z,66,310,,0,14,0.5,Backup jack well
+N20_003,x,,49,12,188,232,0.5,Scoop
+S-Reference-witness_001,x,,5,12,215,265,1,Screen-130
+S-Reference-witness_001,x,,225,12,215,265,0.5,Vibration pickup
+S-Reference-witness_001,x,,255,12,215,265,1,Screen126
+J011,x,,6,80.25,14.75,46.75,0.5,bridge
+J014,y,22,,34,18,50,0.5,Y belt servo unit
+J015,y,71.75,,38.4,108.2,128,0.5,Post160_210
+J015,z,28,96,,26,58,2,Y belt servo unit
+J018,x,,20,36,6,32,1.5,J017 Z braked screw fixed block
+J018,z,6,20,,8,36,2.5,Z braked screw motor
+J021,y,22,,34,28,66,0.5,braked Y feed unit
+J025,y,70,,30,0,28,0.5,Z electric slide cover
+J027,x,,60,60,10,50,0.5,X guide motor unit
+J028,x,,50,32,106,113,2.5,X guide motor motor
+J028,x,,50,78,95,111,1,X guide motor motor
+J028,y,95,,78,50,76,1,X guide motor unit
+J031,y,60,,8,28.45,38,0.5,Y motor guide-1 unit
+J032,z,28,46,,0,32,2.5,Y motor guide-1 cover
+J042,x,,32,36,0,22,2.5,linear stage motor
+J042,y,22,,36,14,32,1.5,linear stage cover
+J044,x,,19,78,20,49,1.5,X linear motor unit
+J045,x,,60,60,18,54,0.5,X linear motor unit
+J046,y,10,,1,0,28.9,0.5,riser -145
+J047,z,10,38,,13,37,1,Y servo -145 screw line
+J048,y,14,,8,18,50,1,Y servo -145 screw line
+J051,z,38,38,,13,37,1,Y servo 115 screw line
+J052,x,,10,13,10,36,2,F240 service insert
+J055,y,8,,30,34,46,0.5,Brake belt axis0 unit
+J055,z,8,46,,8,30,0.5,Brake belt axis0 cover
+J061,x,,77,9.5,1,26,1,Post1_186
+J066,z,14,4,,0,32,1.5,J064 Braked vertical guide rail
+J069,y,26,,15.4,22,38,0.5,Linear motor trackL unit
+J071,x,,6,14,0,30,0.5,Servo wedge liftL cover
+J072,y,54,,15.4,25.95,41.95,0.5,Linear motor trackR unit
+J084,y,6,,30,0,30,0.5,linear forcer cover
+J086,y,22,,34,18,50,0.5,Servo guide -135 unit
+J087,y,22,,34,48,80,0.5,Servo guide -135 unit
+J089,y,44.5,,34,22,46,0.5,Servo guide 105 unit
+J090,y,44.5,,34,48,80,0.5,Servo guide 105 unit
+J094,y,28,,12,0,28,0.5,J092 Braked guided ram rack
+J098,x,,22,36,12,28,0.5,Brake screw stage motor
+J104,x,,6,80,15,47,1,bridge
+J106,x,,47,23,32,58,0.5,keyed sled
+J106,y,58,,23,31,47,1,keyed sled
+J106,z,58,47,,23,37,1,keyed sled
+J110,z,34,6,,1.55,16,0.5,braked Z slide screw line
+J112,z,6,8,,0,26,2,J111 braked Z slide rail
+J114,y,30,,40,37,69,0.5,Y servo rail unit
+J115,y,30,,48,93,125,0.5,Y servo rail unit
+J120,y,22,,44.5,18,50,0.5,feed motor unit
+J122,x,,38,21.05,0,26,2,J124 braked Z guide16 rail
+J123,x,,38,30,0,26,0.5,braked Z guide-40 cover
+J124,z,16,6,,20,52,2,J122 braked Z guide-40 rail
+J127,x,,94,28,38,64,0.5,Servo Y unit
+J127,x,,155.5,28,34,52,1,Tower1
+J129,x,,12,14,20,26,0.5,J130 Braked screw Z fixed block
+J129,y,20,,14,12,20,0.5,Braked screw Z rail
+J130,x,,24,8,10,34,1.5,Braked screw Z rail
+J135,y,10,,20.85,8,40,1,band of linear motor
+J135,y,24,,20.85,8,40,1,band of linear motor
+J138,x,,65,26.85,48,56,1,band of Z servo
+J138,x,,79,26.85,48,56,1,band of Z servo
+J138,z,48,65,,26.85,44,1,band of Z servo
+J138,z,48,79,,26.85,44,1,band of Z servo
+J144,x,,10,38.67,0,28,0.5,Brake ram rack
+J148,y,14,,17,2,30,0.5,Beam-1
+J149,y,6,,20,18,36,0.5,X screw stage rail
+J150,z,20,14,,2,32,1,X screw stage cover
+J150,z,48,14,,0,32,1,X screw stage cover
+J152,y,22,,34,34,66,0.5,Servo way-1 unit
+J153,y,22,,34,18,50,0.5,Servo way-1 unit
+J157,z,26,37,,28,56,0.5,Braked plunge screw line
+J161,y,22,,34,18,50,0.5,Servo track unit
+J162,y,22,,34,18,50,0.5,Servo track unit
+J164,y,12,,72,4,30,0.5,Brake cylinder screw line
+J168,x,,2,20,8,40,0.5,Table
+J174,x,,25,10,11,20,0.5,Clamp drive rail
+J178,y,12,,16,0,24,0.5,Pan lip-1
+J183,x,,23,39.45,97.5,126.5,1.5,X stage rail
+J186,z,20,56.5,,0,10,0.5,band of X stage
+J187,z,8,72.95,,0,24,0.5,transfer drive-1 second stage rail
+J189,x,,19.5,40,6,30,0.5,J190 transfer drive-1 second stage carriage
+J189,y,6,,31,19.5,27.5,0.5,transfer drive-1 second stage rail
+J191,x,,22,28,0,32,1,transfer drive-1 second stage belt loop
+J193,z,20,72.95,,0,24,0.5,transfer drive1 second stage rail
+J195,y,24,,31,19.5,27.5,0.5,transfer drive1 second stage rail
+J196,z,24,24,,30,50,2,braked lift1 wall 1
+J197,x,,22,28,0,32,1,transfer drive1 second stage belt loop
+J199,x,,36,3.45,5,21,0.5,truck-1
+J202,x,,36,3.45,7,23,0.5,truck1
+J209,y,32,,30,40,68,1.5,Z screw module cover
+J210,y,16,,26,12,40,0.5,Lock screw-177 rail
+J210,z,32,36.02,,11.5,23.5,1,J211 Lock screw-177 nut
+J213,x,,36,10,19,47,1.5,J211 Lock screw-177 nut
+J213,z,19,36,,10,36,0.5,Lock screw-177 screw line
+J214,y,19,,30,10,36.02,0.5,Lock screw-234 rail
+J217,y,6,,60,10,58,0.5,Linear motor guide unit
+J220,y,32,,65,19.75,51.75,1.5,Z screw column cover
+J223,z,21,8,,10,58,1,Guided electric lift rail
+J229,y,22,,26,18,50,1.5,Belt servo axis unit
+J229,y,22,,72,18,50,0.5,Belt servo axis unit
+J230,x,,94,8,10,42,0.5,Belt servo axis unit
+J230,x,,94,52.5,10,42,0.5,Belt servo axis unit
+J237,x,,23,15.2,31,42,1,bridge
+J241,y,22,,34,18,50,0.5,Y linear motor guide310 unit
+J242,z,22,94,,14,46,0.5,Y linear motor guide310 unit
+J245,z,28,16,,0,32,1.5,J244 braked Z track rail
+J246,y,96,,16,1,16,1,Top rail 70
+J247,y,60,,74,20,49,1.5,Servo linear guide unit
+J249,x,,60,44.5,14,46,0.5,X belt axis unit
+J251,y,18,,60,18,50,0.5,Y guided belt unit
+J253,z,28,22,,18,40,0.5,Braked rack drive unit
+J254,y,8,,12,4,30,0.5,J253 Braked rack drive unit
+J255,z,20,14,,11,28,0.5,Jaw arm-1
+J256,y,24,,2.5,0,28,2.5,grip-1
+J261,x,,14,6,15,21,0.5,jaw drive1 rail
+J261,z,21,14,,6,34,0.5,Jaw arm1
+J267,y,13.5,,18,85.25,117.2,1,N01_F4_a belt
+J271,y,16,,31,6,34,1,J259 jaw drive-1 fixed block
+J276,x,,162,9,16.5,48.5,1,crosshead
+J279,y,37.5,,12,31.25,50,0.5,boom-1
+J286,z,30,28,,8,40,0.5,secondSlide
+J289,x,,28,9.75,24,48,0.5,firstSlide
+J289,z,24,28,,9.75,39,0.5,brakedZ second stage belt loop
+J291,y,34,,4.5,22,60,0.5,cross guide unit
+J299,y,36,,26,106,130,0.5,probe slide motor
+J301,x,,24,38,18,50,0.5,linear drive unit
+J302,x,,24,38,24,56,0.5,linear drive unit
+J304,y,8,,38,0,32,2,Y servo way unit
+J305,y,8,,38,25,57,2,Y servo way unit
+J309,x,,8,27,14,41,1,band of Y belt way-1
+J312,y,28,,32,4,52,0.5,Runner1
+J313,z,30,50,,8,28,1.5,J316 Y belt way1 rail
+J314,y,12,,8,18,50,1,J317 Y belt way1 rail
+J314,y,28,,8,50,58,1,J317 Y belt way1 rail
+J314,z,28,50,,8,18,1,J317 Y belt way1 rail
+J315,x,,8,15,0,27,1,band of Y belt way1
+J317,z,28,20,,0,16,1,J314 Y belt way1 rack
+J321,x,,22,51.73,8,24,0.5,Lift screw-1 rail
+J323,z,14,6,,0,32,0.5,Closing slide1
+J326,z,24,36,,69.73,93.73,0.5,Lift screw1 cover
+J331,x,,30,28,0,28,0.5,Y servo rail second stage belt clamp
+J333,y,22,,24,0,22,0.5,Y servo rail second stage belt loop
+J333,y,36,,40,2,22,0.5,J330 Y servo rail second stage belt clamp
+J334,y,22.15,,30,60,80.1,0.5,guillotine
+J334,z,16,60,,4,26,0.5,shear drive unit
+J335,x,,22.6,87,5.5,8.5,0.5,N07_F13 motor
+J335,y,5.5,,87,9.6,22.6,0.5,N07_F13 post_2
+J335,y,8.5,,87,22.6,60,0.5,N07_F13 motor
+J335,z,8.5,22.6,,0,87,1.5,N07_F13 motor
+J335,z,14.35,60,,0,107,0.5,shear drive unit
+J337,y,28.25,,60,10,58,0.5,draw carriage
+J338,y,49.25,,29,76.45,108.4,0.5,draw servo unit
+J357,z,18,23,,8,40,1,band of Gate servo
+J360,z,18,17,,4,36,1,band of Servo wedge liftL
+J364,z,20,13,,4,36,1,band of Servo wedge liftR
+J364,z,20,27,,4,36,1,band of Servo wedge liftR
+J365,y,26,,23.5,0,18,0.5,Servo wedge liftR rail
+J367,x,,94,42.1,10,42,0.5,servo rail-1 unit
+J369,y,99.2,,34,0,28,2,servo rail1 unit
+J372,y,60,,27,0,32,0.5,servo rail0 unit
+J373,y,21.2,,28,68,100,0.5,servo rail0 unit
+J376,x,,28,8,0,25,1,band of nest lift
+J379,z,12,22.7,,0,30,1,latching magnet1
+J381,x,,14,5.5,20,58,0.5,X truck
+J383,x,,21.5,32,0,36,1.5,J385 Z servo guide fixed block
+J385,y,6,,18,0,26,0.5,Z servo guide cover
+J387,x,,38,28,18,50,0.5,X motor unit
+J387,y,68,,20,84.5,98,0.5,J388 X motor unit
+J387,z,67.5,84.5,,12,20,1.5,J388 X motor unit
+J388,x,,46,16,0,72,0.5,J387 X motor unit
+J390,x,,50,21,0,32,0.5,cap 336
+J392,x,,38,23,14,32,0.5,cap 336
+J397,z,14,28,,18,50,1,brake drive rack
+J399,y,23,,70.85,51.85,68,1,band of brake drive
+J399,y,37,,70.85,51.85,68,1,band of brake drive
+J399,z,23,51.85,,70.85,78.85,1,band of brake drive
+J399,z,37,51.85,,70.85,78.85,1,band of brake drive
+J400,x,,41.05,50,0,64,0.5,J402 brake drive tie to the new piece
+J400,z,15,20.1,,26.27,35.27,0.5,camera bracket
+J402,y,5,,41.73,8,28,1,J400 brake drive rail
+J402,z,5,28,,41.73,59.73,1,J400 brake drive rail
+J402,z,5,36,,11.86,36,1,J400 brake drive rail
+J405,x,,16,20,4,20.75,0.5,belt axis rail
+J405,x,,116.8,29,18.5,36,1,"lintel(-1, 185)"
+J406,x,,32.5,46,29,42,1,"lintel(1, -260)"
+J410,x,,16,8,14,46,1.5,J409 guided cam drive unit
+J412,x,,36,8,0,18,0.5,lift drive rack
+J413,z,8,18,,2,34,1,band of lift drive
+J413,z,8,32,,2,34,1,band of lift drive
+J418,x,,26,18,8,40,1,Theta table
+J421,x,,22,60,26,58,0.5,Wipe drive unit
+J422,x,,22,60,18,50,0.5,Wipe drive unit
+J426,x,,24,95,5,27,0.5,band of Y linear motor R
+J426,y,5,,16,16,38,0.5,Y linear motor R rail
+J504,z,5.9,10,,3.5,13.5,0.5,Lift stage L rail
+J504,z,5.9,30,,3.5,13.5,0.5,Lift stage L rail
+J504,z,6,10,,0,3.5,0.5,Lift stage L rail
+J504,z,6,30,,0,3.5,0.5,Lift stage L rail
+J436,y,16,,45.33,14,46,1,band of Lift stage L
+J436,y,30,,45.33,14,46,1,band of Lift stage L
+J438,y,5.6,,13.5,0,10,2,Y linear motor R rail
+J438,y,5.6,,13.5,30,40,2,Y linear motor R rail
+J438,z,4.8,10,,0,3.55,0.5,Lift stage R rail
+J438,z,4.8,30,,0,3.55,0.5,Lift stage R rail
+J438,z,4.9,10,,3.55,13.5,0.5,Lift stage R rail
+J438,z,4.9,30,,3.55,13.5,0.5,Lift stage R rail
+J439,y,6,,14,16,38,1.5,Y linear motor R rail
+J440,y,2,,45.33,14,46,1,band of Lift stage R
+J440,y,16,,45.33,14,46,1,band of Lift stage R
+J442,z,68,1.15,,102.5,121.5,0.5,Door hanger inner
+J445,z,68,1.15,,102.5,121.5,0.5,Door hanger outer
+J450,x,,38,8,12,36,0.5,Cross wedge-1 rail
+J454,x,,38,8,12,36,0.5,Cross wedge1 rail
+J456,z,1,34,,2,4,2.5,J457 Origin wedge-1 nut
+J456,z,9,34,,2,36,0.5,Origin wedge-1 rail
+J471,z,3,30,,0,32,1,J470 Cascade 0 0 rail
+J473,x,,20,1.85,0,36,0.5,entry hanger
+J474,y,30,,23.65,34,66,0.5,entry slide unit
+J475,y,123.5,,78,34,63,1.5,entry slide cover
+J477,y,30,,23.65,34,66,0.5,exit slide unit
+J478,y,123.5,,78,34,63,1.5,exit slide cover
+J492,z,16,27,,0,32,0.5,J491 BrakeLift carriage
+H011,x,,2.3,6.65,6.3,12,0.5,the bought part
+H011,x,,21.7,6.65,6.3,12,0.5,the bought part
+H011,y,6.3,,6.65,2.3,21.7,0.5,the bought part
+H011,z,6.3,2.3,,0,6.65,0.5,the bought part
+H011,z,6.3,21.7,,0,6.65,0.5,the bought part
+H012,x,,2.3,6.65,6.3,12,0.5,the bought part
+H012,x,,21.7,6.65,6.3,12,0.5,the bought part
+H012,y,6.3,,6.65,2.3,21.7,0.5,the bought part
+H012,z,6.3,2.3,,0,6.65,0.5,the bought part
+H012,z,6.3,21.7,,0,6.65,0.5,the bought part
+H032,x,,9.8,3.7,9.8,18,0.5,the bought part
+H032,x,,18.2,3.7,9.8,18,0.5,the bought part
+H032,y,9.8,,3.7,9.8,18.2,0.5,the bought part
+H032,z,9.8,9.8,,0,3.7,0.5,the bought part
+H032,z,9.8,18.2,,0,3.7,0.5,the bought part
+H033,x,,16.3,10.8,28.8,90,0.5,the bought part
+H033,x,,16.3,29.2,28.8,90,0.5,the bought part
+H033,x,,31.7,10.8,28.8,90,0.5,the bought part
+H033,x,,31.7,29.2,28.8,90,0.5,the bought part
+H033,y,28.8,,10.8,16.3,31.7,0.5,the bought part
+H033,y,28.8,,29.2,16.3,31.7,0.5,the bought part
+H033,z,28.8,16.3,,10.8,29.2,0.5,the bought part
+H033,z,28.8,31.7,,10.8,29.2,0.5,the bought part
+H034,x,,16.3,10.8,28.8,90,0.5,the bought part
+H034,x,,16.3,29.2,28.8,90,0.5,the bought part
+H034,x,,31.7,10.8,28.8,90,0.5,the bought part
+H034,x,,31.7,29.2,28.8,90,0.5,the bought part
+H034,y,28.8,,10.8,16.3,31.7,0.5,the bought part
+H034,y,28.8,,29.2,16.3,31.7,0.5,the bought part
+H034,z,28.8,16.3,,10.8,29.2,0.5,the bought part
+H034,z,28.8,31.7,,10.8,29.2,0.5,the bought part
+H043,x,,14.95,2.33,50.1,70,0.5,the bought part
+H043,x,,14.95,7.67,50.1,70,0.5,the bought part
+H043,x,,35.05,2.33,50.1,70,0.5,the bought part
+H043,x,,35.05,7.67,50.1,70,0.5,the bought part
+H043,y,50.1,,2.33,14.95,35.05,0.5,the bought part
+H043,y,50.1,,7.67,14.95,35.05,0.5,the bought part
+H043,z,50.1,14.95,,2.325,7.675,0.5,the bought part
+H043,z,50.1,35.05,,2.325,7.675,0.5,the bought part
+H051,x,,63.7,2.04,9.422,48.3,0.5,the bought part
+H051,x,,63.7,66.97,9.422,48.3,0.5,the bought part
+H051,y,9.42,,2.04,0,63.7,0.5,the bought part
+H051,y,9.42,,66.97,0,63.7,0.5,the bought part
+H051,y,48.3,,2.04,0,63.7,0.5,the bought part
+H051,y,48.3,,66.97,0,63.7,0.5,the bought part
+H051,z,9.42,63.7,,2.035,66.97,0.5,the bought part
+H051,z,48.3,63.7,,2.035,66.97,0.5,the bought part
+H052,x,,63.7,2.04,9.422,48.3,0.5,the bought part
+H052,x,,63.7,66.97,9.422,48.3,0.5,the bought part
+H052,y,9.42,,2.04,0,63.7,0.5,the bought part
+H052,y,9.42,,66.97,0,63.7,0.5,the bought part
+H052,y,48.3,,2.04,0,63.7,0.5,the bought part
+H052,y,48.3,,66.97,0,63.7,0.5,the bought part
+H052,z,9.42,63.7,,2.035,66.97,0.5,the bought part
+H052,z,48.3,63.7,,2.035,66.97,0.5,the bought part
+H064,x,,31.3,15.8,31.3,72.7,0.5,the bought part
+H064,x,,72.7,15.8,31.3,72.7,0.5,the bought part
+H064,y,72.7,,15.8,31.3,72.7,0.5,the bought part
+H064,y,31.3,,15.8,31.3,72.7,0.5,the bought part
+H064,z,72.7,31.3,,15.8,24,0.5,the bought part
+H064,z,72.7,72.7,,15.8,24,0.5,the bought part
+H064,z,31.3,31.3,,15.8,24,0.5,the bought part
+H064,z,31.3,72.7,,15.8,24,0.5,the bought part
+H067,x,,31.3,15.8,31.3,72.7,0.5,the bought part
+H067,x,,72.7,15.8,31.3,72.7,0.5,the bought part
+H067,y,72.7,,15.8,31.3,72.7,0.5,the bought part
+H067,y,31.3,,15.8,31.3,72.7,0.5,the bought part
+H067,z,72.7,31.3,,15.8,24,0.5,the bought part
+H067,z,72.7,72.7,,15.8,24,0.5,the bought part
+H067,z,31.3,31.3,,15.8,24,0.5,the bought part
+H067,z,31.3,72.7,,15.8,24,0.5,the bought part
+H078,x,,4.65,3.8,9.8,18.2,0.5,the bought part
+H078,y,9.8,,3.8,0,4.65,0.5,the bought part
+H078,y,18.2,,3.8,0,4.65,0.5,the bought part
+H078,z,9.8,4.65,,3.8,12,0.5,the bought part
+H078,z,18.2,4.65,,3.8,12,0.5,the bought part
+H079,x,,4.65,3.8,9.8,18.2,0.5,the bought part
+H079,y,9.8,,3.8,0,4.65,0.5,the bought part
+H079,y,18.2,,3.8,0,4.65,0.5,the bought part
+H079,z,9.8,4.65,,3.8,12,0.5,the bought part
+H079,z,18.2,4.65,,3.8,12,0.5,the bought part
+H087,x,,16.1,23.95,15.33,20.67,0.5,the bought part
+H087,x,,16.1,44.05,15.33,20.67,0.5,the bought part
+H087,y,15.33,,23.95,16.1,36,0.5,the bought part
+H087,y,15.33,,44.05,16.1,36,0.5,the bought part
+H087,y,20.67,,23.95,16.1,36,0.5,the bought part
+H087,y,20.67,,44.05,16.1,36,0.5,the bought part
+H087,z,15.33,16.1,,23.95,44.05,0.5,the bought part
+H087,z,20.67,16.1,,23.95,44.05,0.5,the bought part
+H088,x,,16.1,23.95,15.33,20.67,0.5,the bought part
+H088,x,,16.1,44.05,15.33,20.67,0.5,the bought part
+H088,y,15.33,,23.95,16.1,36,0.5,the bought part
+H088,y,15.33,,44.05,16.1,36,0.5,the bought part
+H088,y,20.67,,23.95,16.1,36,0.5,the bought part
+H088,y,20.67,,44.05,16.1,36,0.5,the bought part
+H088,z,15.33,16.1,,23.95,44.05,0.5,the bought part
+H088,z,20.67,16.1,,23.95,44.05,0.5,the bought part
+H089,x,,16.1,23.95,15.33,20.67,0.5,the bought part
+H089,x,,16.1,44.05,15.33,20.67,0.5,the bought part
+H089,y,20.67,,23.95,16.1,36,0.5,the bought part
+H089,y,20.67,,44.05,16.1,36,0.5,the bought part
+H089,y,15.33,,23.95,16.1,36,0.5,the bought part
+H089,y,15.33,,44.05,16.1,36,0.5,the bought part
+H089,z,20.67,16.1,,23.95,44.05,0.5,the bought part
+H089,z,15.33,16.1,,23.95,44.05,0.5,the bought part
+H097,x,,50.95,2.33,18.1,38,0.5,the bought part
+H097,x,,50.95,7.67,18.1,38,0.5,the bought part
+H097,x,,71.05,2.33,18.1,38,0.5,the bought part
+H097,x,,71.05,7.67,18.1,38,0.5,the bought part
+H097,y,18.1,,2.33,50.95,71.05,0.5,the bought part
+H097,y,18.1,,7.67,50.95,71.05,0.5,the bought part
+H097,z,18.1,50.95,,2.325,7.675,0.5,the bought part
+H097,z,18.1,71.05,,2.325,7.675,0.5,the bought part
+H103,y,9.8,,20.7,0,20,0.5,the bought part
+H109,x,,53.8,4.8,33.8,56.2,0.5,the bought part
+H109,x,,53.8,39.2,33.8,56.2,0.5,the bought part
+H109,y,56.2,,4.8,53.8,134,0.5,the bought part
+H109,y,56.2,,39.2,53.8,134,0.5,the bought part
+H109,y,33.8,,4.8,53.8,134,0.5,the bought part
+H109,y,33.8,,39.2,53.8,134,0.5,the bought part
+H109,z,56.2,53.8,,4.8,39.2,0.5,the bought part
+H109,z,33.8,53.8,,4.8,39.2,0.5,the bought part
+H112,z,129.11,100.1,,0,20,0.5,the bought part
+H112,z,149.21,100.1,,0,20,0.5,the bought part
+H114,x,,59.8,15.3,20.8,43.2,0.5,the bought part
+H114,x,,59.8,49.7,20.8,43.2,0.5,the bought part
+H114,y,20.8,,15.3,59.8,140,0.5,the bought part
+H114,y,20.8,,49.7,59.8,140,0.5,the bought part
+H114,y,43.2,,15.3,59.8,140,0.5,the bought part
+H114,y,43.2,,49.7,59.8,140,0.5,the bought part
+H114,z,20.8,59.8,,15.3,49.7,0.5,the bought part
+H114,z,43.2,59.8,,15.3,49.7,0.5,the bought part
+H115,x,,84.1,20.25,37.44,42.79,0.5,the bought part
+H115,x,,84.1,79.75,37.44,42.79,0.5,the bought part
+H115,y,37.44,,20.25,84.1,104,0.5,the bought part
+H115,y,37.44,,79.75,84.1,104,0.5,the bought part
+H115,y,42.79,,20.25,84.1,104,0.5,the bought part
+H115,y,42.79,,79.75,84.1,104,0.5,the bought part
+H115,z,37.44,84.1,,20.25,79.75,0.5,the bought part
+H115,z,42.79,84.1,,20.25,79.75,0.5,the bought part
+H118,x,,84.1,20.25,37.44,42.79,0.5,the bought part
+H118,x,,84.1,79.75,37.44,42.79,0.5,the bought part
+H118,y,37.44,,20.25,84.1,104,0.5,the bought part
+H118,y,37.44,,79.75,84.1,104,0.5,the bought part
+H118,y,42.79,,20.25,84.1,104,0.5,the bought part
+H118,y,42.79,,79.75,84.1,104,0.5,the bought part
+H118,z,37.44,84.1,,20.25,79.75,0.5,the bought part
+H118,z,42.79,84.1,,20.25,79.75,0.5,the bought part
+H120,x,,84.1,20.25,37.44,42.79,0.5,the bought part
+H120,x,,84.1,79.75,37.44,42.79,0.5,the bought part
+H120,y,37.44,,20.25,84.1,104,0.5,the bought part
+H120,y,37.44,,79.75,84.1,104,0.5,the bought part
+H120,y,42.79,,20.25,84.1,104,0.5,the bought part
+H120,y,42.79,,79.75,84.1,104,0.5,the bought part
+H120,z,37.44,84.1,,20.25,79.75,0.5,the bought part
+H120,z,42.79,84.1,,20.25,79.75,0.5,the bought part
+H134,x,,7.95,1.33,0,19.9,0.5,the bought part
+H134,x,,7.95,6.67,0,19.9,0.5,the bought part
+H134,x,,28.05,1.33,0,19.9,0.5,the bought part
+H134,x,,28.05,6.67,0,19.9,0.5,the bought part
+H134,y,19.9,,1.33,7.95,28.05,0.5,the bought part
+H134,y,19.9,,6.67,7.95,28.05,0.5,the bought part
+H134,z,19.9,7.95,,1.325,6.675,0.5,the bought part
+H134,z,19.9,28.05,,1.325,6.675,0.5,the bought part
+H145,x,,95.1,2.32,29.95,50.05,0.5,the bought part
+H145,x,,95.1,7.68,29.95,50.05,0.5,the bought part
+H145,y,29.95,,2.32,95.1,115,0.5,the bought part
+H145,y,29.95,,7.68,95.1,115,0.5,the bought part
+H145,y,50.05,,2.32,95.1,115,0.5,the bought part
+H145,y,50.05,,7.68,95.1,115,0.5,the bought part
+H145,z,29.95,95.1,,2.325,7.675,0.5,the bought part
+H145,z,50.05,95.1,,2.325,7.675,0.5,the bought part
+H146,x,,95.1,2.32,29.95,50.05,0.5,the bought part
+H146,x,,95.1,7.68,29.95,50.05,0.5,the bought part
+H146,y,29.95,,2.32,95.1,115,0.5,the bought part
+H146,y,29.95,,7.68,95.1,115,0.5,the bought part
+H146,y,50.05,,2.32,95.1,115,0.5,the bought part
+H146,y,50.05,,7.68,95.1,115,0.5,the bought part
+H146,z,29.95,95.1,,2.325,7.675,0.5,the bought part
+H146,z,50.05,95.1,,2.325,7.675,0.5,the bought part
+H152,y,34.4,,1.8,0,60,0.5,the bought part
+H152,y,34.4,,62.2,0,60,0.5,the bought part
+H169,x,,8.1,2.33,9.95,30.05,0.5,the bought part
+H169,x,,8.1,7.67,9.95,30.05,0.5,the bought part
+H169,y,30.05,,2.33,8.1,28,0.5,the bought part
+H169,y,30.05,,7.67,8.1,28,0.5,the bought part
+H169,y,9.95,,2.33,8.1,28,0.5,the bought part
+H169,y,9.95,,7.67,8.1,28,0.5,the bought part
+H169,z,30.05,8.1,,2.325,7.675,0.5,the bought part
+H169,z,9.95,8.1,,2.325,7.675,0.5,the bought part
+H170,x,,11.3,39.8,7.8,28,0.5,the bought part
+H170,x,,11.3,140.2,7.8,28,0.5,the bought part
+H170,x,,36.7,39.8,7.8,28,0.5,the bought part
+H170,x,,36.7,140.2,7.8,28,0.5,the bought part
+H170,y,7.8,,39.8,11.3,36.7,0.5,the bought part
+H170,y,7.8,,140.2,11.3,36.7,0.5,the bought part
+H170,z,7.8,11.3,,39.8,140.2,0.5,the bought part
+H170,z,7.8,36.7,,39.8,140.2,0.5,the bought part
+H171,x,,34.95,16.25,84.85,90,0.5,the bought part
+H171,x,,34.95,75.75,84.85,90,0.5,the bought part
+H171,x,,55.05,16.25,84.85,90,0.5,the bought part
+H171,x,,55.05,75.75,84.85,90,0.5,the bought part
+H171,y,84.85,,16.25,34.95,55.05,0.5,the bought part
+H171,y,84.85,,75.75,34.95,55.05,0.5,the bought part
+H171,z,84.85,34.95,,16.25,75.75,0.5,the bought part
+H171,z,84.85,55.05,,16.25,75.75,0.5,the bought part
+H172,x,,11.3,39.8,7.8,28,0.5,the bought part
+H172,x,,11.3,140.2,7.8,28,0.5,the bought part
+H172,x,,36.7,39.8,7.8,28,0.5,the bought part
+H172,x,,36.7,140.2,7.8,28,0.5,the bought part
+H172,y,7.8,,39.8,11.3,36.7,0.5,the bought part
+H172,y,7.8,,140.2,11.3,36.7,0.5,the bought part
+H172,z,7.8,11.3,,39.8,140.2,0.5,the bought part
+H172,z,7.8,36.7,,39.8,140.2,0.5,the bought part
+H178,x,,2.8,25.2,21.4,98.6,0.5,the bought part
+H178,x,,35.2,25.2,21.4,98.6,0.5,the bought part
+H178,y,21.4,,25.2,2.8,35.2,0.5,the bought part
+H178,y,98.6,,25.2,2.8,35.2,0.5,the bought part
+H178,z,21.4,2.8,,0,25.2,0.5,the bought part
+H178,z,21.4,35.2,,0,25.2,0.5,the bought part
+H178,z,98.6,2.8,,0,25.2,0.5,the bought part
+H178,z,98.6,35.2,,0,25.2,0.5,the bought part
+H179,x,,2.8,25.2,21.4,98.6,0.5,the bought part
+H179,x,,35.2,25.2,21.4,98.6,0.5,the bought part
+H179,y,21.4,,25.2,2.8,35.2,0.5,the bought part
+H179,y,98.6,,25.2,2.8,35.2,0.5,the bought part
+H179,z,21.4,2.8,,0,25.2,0.5,the bought part
+H179,z,21.4,35.2,,0,25.2,0.5,the bought part
+H179,z,98.6,2.8,,0,25.2,0.5,the bought part
+H179,z,98.6,35.2,,0,25.2,0.5,the bought part
+H202,x,,9.8,1.8,59.8,100,0.5,the bought part
+H202,x,,9.8,22.2,59.8,100,0.5,the bought part
+H202,x,,70.2,1.8,59.8,100,0.5,the bought part
+H202,x,,70.2,22.2,59.8,100,0.5,the bought part
+H202,y,59.8,,1.8,9.8,70.2,0.5,the bought part
+H202,y,59.8,,22.2,9.8,70.2,0.5,the bought part
+H202,z,59.8,9.8,,1.8,22.2,0.5,the bought part
+H202,z,59.8,70.2,,1.8,22.2,0.5,the bought part
+H203,x,,21.88,1.9,0,20,0.5,the bought part
+H203,x,,41.97,1.9,0,20,0.5,the bought part
+H204,x,,21.88,1.9,0,20,0.5,the bought part
+H204,x,,41.97,1.9,0,20,0.5,the bought part
+H206,x,,11.3,13.8,30.8,61,0.5,the bought part
+H206,x,,11.3,68.2,30.8,61,0.5,the bought part
+H206,x,,52.7,13.8,30.8,61,0.5,the bought part
+H206,x,,52.7,68.2,30.8,61,0.5,the bought part
+H206,y,30.8,,13.8,11.3,52.7,0.5,the bought part
+H206,y,30.8,,68.2,11.3,52.7,0.5,the bought part
+H206,z,30.8,11.3,,13.8,68.2,0.5,the bought part
+H206,z,30.8,52.7,,13.8,68.2,0.5,the bought part
+H207,x,,14.8,80.7,31.8,54,0.5,the bought part
+H207,x,,49.2,80.7,31.8,54,0.5,the bought part
+H207,y,31.8,,80.7,14.8,49.2,0.5,the bought part
+H207,z,31.8,14.8,,0,80.7,0.5,the bought part
+H207,z,31.8,49.2,,0,80.7,0.5,the bought part
+H208,x,,14.8,80.7,37.8,60,0.5,the bought part
+H208,x,,49.2,80.7,37.8,60,0.5,the bought part
+H208,y,37.8,,80.7,14.8,49.2,0.5,the bought part
+H208,z,37.8,14.8,,0,80.7,0.5,the bought part
+H208,z,37.8,49.2,,0,80.7,0.5,the bought part
+H210,x,,11.3,13.8,30.8,61,0.5,the bought part
+H210,x,,11.3,68.2,30.8,61,0.5,the bought part
+H210,x,,52.7,13.8,30.8,61,0.5,the bought part
+H210,x,,52.7,68.2,30.8,61,0.5,the bought part
+H210,y,30.8,,13.8,11.3,52.7,0.5,the bought part
+H210,y,30.8,,68.2,11.3,52.7,0.5,the bought part
+H210,z,30.8,11.3,,13.8,68.2,0.5,the bought part
+H210,z,30.8,52.7,,13.8,68.2,0.5,the bought part
+H211,x,,11.3,13.8,30.8,61,0.5,the bought part
+H211,x,,11.3,68.2,30.8,61,0.5,the bought part
+H211,x,,52.7,13.8,30.8,61,0.5,the bought part
+H211,x,,52.7,68.2,30.8,61,0.5,the bought part
+H211,y,30.8,,13.8,11.3,52.7,0.5,the bought part
+H211,y,30.8,,68.2,11.3,52.7,0.5,the bought part
+H211,z,30.8,11.3,,13.8,68.2,0.5,the bought part
+H211,z,30.8,52.7,,13.8,68.2,0.5,the bought part

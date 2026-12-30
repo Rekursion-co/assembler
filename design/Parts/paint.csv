@@ -1,0 +1,948 @@
+machine,no,name,pieces,size,grade,m2
+A-Datum-press,005,Dowel anvil,1,100x150x20,S275JR,0.04
+A-Datum-press,011,Sled,1,100x120x16,S275JR,0.031
+A-Datum-press,013,Jaw carriage-1,1,40x24x24,S275JR,0.005
+A-Datum-press,015,Jaw carriage1,1,40x24x24,S275JR,0.005
+A-Datum-press,021,Driven slide,1,36x36x30,S275JR,0.0069
+A-Datum-press,025,Bridge,1,370x76x32,S275JR,0.0848
+A-Lead-comb,028,-1 runner,1,30x270x27,S275JR,0.0324
+A-Lead-comb,029,1 runner,1,30x270x27,S275JR,0.0324
+A-Regrip-cradle,004,hook-1,1,48x22x58,S275JR,0.0102
+A-Regrip-cradle,005,hook1,1,48x22x58,S275JR,0.0102
+A-Regrip-cradle,009,nest-1-1,1,12x10x28,S275JR,0.0015
+A-Regrip-cradle,010,nest-11,1,12x10x28,S275JR,0.0015
+A-Regrip-cradle,011,nest1-1,1,12x10x28,S275JR,0.0015
+A-Regrip-cradle,012,nest11,1,12x10x28,S275JR,0.0015
+A-Regrip-cradle,014,nest-1 lip-1,1,22x10x6,S275JR,0.0008
+A-Regrip-cradle,015,nest-1 lip1,1,22x10x6,S275JR,0.0008
+A-Regrip-cradle,016,nest1 lip-1,1,22x10x6,S275JR,0.0008
+A-Regrip-cradle,017,nest1 lip1,1,22x10x6,S275JR,0.0008
+A-Regrip-cradle,021,Lift saddle,1,56x18x94,S275JR,0.0159
+A-Regrip-cradle,026,Block-190,1,30x80x10,S275JR,0.007
+A-Regrip-cradle,027,Block160,1,30x80x10,S275JR,0.007
+A-Service-holder,015,force master,1,10x20x14,S275JR,0.0012
+C-Board-production,006,Blade-1,1,16x326x12,S275JR,0.0186
+C-Board-production,007,Tie,1,232x356x12,S275JR,0.1793
+C-Board-production,010,Lug-1,1,17x116x9,S275JR,0.0063
+C-Board-production,011,Lug1,1,17x116x9,S275JR,0.0063
+C-Dry-pattern-bench,015,datum beam,1,200x16x12,S275JR,0.0116
+C-Dry-pattern-bench,021,blade cartridge,1,20x20x19,S275JR,0.0023
+C-Dry-pattern-bench,030,X saddle,1,68x50x13,S275JR,0.0099
+C-Forge-verification,005,leaf X,1,8x30x3,S275JR,0.0007
+C-Forge-verification,006,leaf Y,1,30x8x3,S275JR,0.0007
+C-Forge-verification,021,slide,1,20x12x30,S275JR,0.0024
+C-Forge-verification,027,encoder shoe,1,36x36x13,S275JR,0.0045
+C-Offline-controls,010,Keeper,1,70x50x4,S275JR,0.008
+C-Offline-controls,015,Z truck,1,50x20x30,S275JR,0.0062
+C-Offline-controls,020,Runner0,1,24x80x12,S275JR,0.0063
+C-Offline-controls,021,Runner1,1,24x80x12,S275JR,0.0063
+C-Passive-scanner,004,Tie,1,232x356x12,S275JR,0.1793
+C-Passive-scanner,007,LugL,1,17x116x9,S275JR,0.0063
+C-Passive-scanner,008,LugR,1,17x116x9,S275JR,0.0063
+C-Receiver-adapter,004,magnetic runner-1,1,20x152x12,S275JR,0.0102
+C-Receiver-adapter,005,magnetic runner1,1,20x152x12,S275JR,0.0102
+C-Receiver-adapter,021,vertical guide-1,1,16x30x59,S275JR,0.0064
+C-Receiver-adapter,022,vertical guide1,1,16x30x59,S275JR,0.0064
+E-Distribution,049,Truck -135,1,30x90x15,S275JR,0.009
+E-Distribution,050,Truck 105,1,30x90x15,S275JR,0.009
+E-Drive,002,Rail-92,1,20x360x24,S275JR,0.0326
+E-Drive,003,Rail72,1,20x360x24,S275JR,0.0326
+E-Drive,005,Runner-92,1,20x112x14,S275JR,0.0082
+E-Drive,006,Runner72,1,20x112x14,S275JR,0.0082
+E-Harness,022,-1runner,1,30x210x27,S275JR,0.0256
+E-Harness,023,1runner,1,30x210x27,S275JR,0.0256
+E-Linear,004,back iron,1,40x32x5,S275JR,0.0033
+E-Linear,008,pole,1,20x20x12,S275JR,0.0018
+E-Linear,009,return0,1,8x32x22,S275JR,0.0023
+E-Linear,010,return1,1,8x32x22,S275JR,0.0023
+E-Linear,014,pinned dummy,1,20x24x13.27,S275JR,0.0021
+E-Metrology,022,gauge spine,1,164x12x34,S275JR,0.0159
+E-Rotary,036,saddle,1,160x120x25,S275JR,0.0524
+E-Storage,013,Moving rail,1,86x20x10,S275JR,0.0056
+E-Storage,014,Rail cleat,1,8x20x12,S275JR,0.001
+E-Storage,018,Keeper-1,1,40x60x6,S275JR,0.006
+E-Storage,019,Keeper1,1,40x60x6,S275JR,0.006
+E-Storage,024,Z carriage,1,20x50x65,S275JR,0.0111
+E-Winder,005,Way-56,1,20x360x16,S275JR,0.0266
+E-Winder,006,Way36,1,20x360x16,S275JR,0.0266
+E-Winder,007,Tow shoe,1,50x205x12,S275JR,0.0266
+E-Winder,017,Clip actuator,1,12x4x6,S275JR,0.0003
+E-Winder,020,Knife,1,1x6x5,S275JR,0.0001
+H-Assembly-jig,009,jaw-120,1,32x42x12,S275JR,0.0045
+H-Assembly-jig,011,jaw120,1,32x42x12,S275JR,0.0045
+H-Assembly-jig,013,end ram,1,44x24x12,S275JR,0.0037
+H-Assembly-jig,014,datum-180,1,20x5x14,S275JR,0.0009
+H-Assembly-jig,015,datum-60,1,20x5x14,S275JR,0.0009
+H-Assembly-jig,016,datum60,1,20x5x14,S275JR,0.0009
+H-Assembly-jig,017,datum180,1,20x5x14,S275JR,0.0009
+H-Assembly-jig,018,end stop,1,15x30x14,S275JR,0.0022
+H-Assembly-jig,022,keyed splice,1,84x36x4,S275JR,0.007
+H-Datum-fixture,013,Seat lug-1,1,23x20x16,S275JR,0.0023
+H-Datum-fixture,014,Seat lug1,1,23x20x16,S275JR,0.0023
+H-Finger-jig,006,reaction fence-1,1,5x18x27,S275JR,0.0014
+H-Finger-jig,007,reaction fence1,1,5x18x27,S275JR,0.0014
+H-Finger-jig,008,pull stem,1,6x12x10,S275JR,0.0005
+H-Finger-jig,009,expander,1,8x8x10,S275JR,0.0004
+H-Finger-jig,010,shoe-1,1,1x8x10,S275JR,0.0002
+H-Finger-jig,011,shoe1,1,1x8x10,S275JR,0.0002
+H-Finger-jig,014,end-13-1,1,10x4x22,S275JR,0.0007
+H-Finger-jig,015,end9-1,1,10x4x22,S275JR,0.0007
+H-Finger-jig,016,end-131,1,10x4x22,S275JR,0.0007
+H-Finger-jig,017,end91,1,10x4x22,S275JR,0.0007
+H-Finger-jig,026,hook-1,1,15x8x5,S275JR,0.0005
+H-Finger-jig,027,hook1,1,15x8x5,S275JR,0.0005
+H-Finishing,008,Radial flexure,1,20x40x31,S275JR,0.0053
+H-Finishing,014,Saddle,1,36x36x20,S275JR,0.0055
+H-Form-press,004,Die bed,1,160x175x16,S275JR,0.0667
+H-Form-press,005,Folding leaf,1,36x153x10,S275JR,0.0148
+H-Form-press,007,Side datum,1,6x180x3,S275JR,0.0033
+H-Form-press,010,Cheek,1,42x8x19,S275JR,0.0026
+H-Form-press,012,Clamp,1,46x144x21,S275JR,0.0212
+H-Form-press,023,Z guide,1,5x30x16,S275JR,0.0014
+H-Form-press,024,Z slide,1,35x24x31,S275JR,0.0053
+H-Form-press,028,Ram,1,35x110x53,S275JR,0.0231
+H-Form-press,031,Piston,1,24x80x44,S275JR,0.013
+H-Form-press,032,Barrel,1,4x84x40,S275JR,0.0077
+H-Form-press,033,Barrel right,1,4x84x40,S275JR,0.0077
+H-Mill-drill,009,Rear key,1,35x7x9,S275JR,0.0012
+H-Mill-drill,010,Datum,1,10x130x10,S275JR,0.0054
+H-Mill-drill,011,Spring clamp,1,12x148x10,S275JR,0.0068
+H-Mill-drill,021,Edge clip-1,1,8x100x9,S275JR,0.0035
+H-Mill-drill,022,Edge clip1,1,8x100x9,S275JR,0.0035
+H-Polymer,006,flux clamp-1,1,12x72x1.6,S275JR,0.002
+H-Polymer,007,flux clamp1,1,12x72x1.6,S275JR,0.002
+H-Polymer,010,stem-1,1,10x60x55,S275JR,0.0089
+H-Polymer,011,stem1,1,10x60x55,S275JR,0.0089
+H-Polymer,019,sliding barrel,1,18x18x120,S275JR,0.0093
+H-Polymer,030,Shutter tape clamp,1,40x2x15,S275JR,0.0014
+H-Stock-saw,006,Tow beam,1,30x320x22,S275JR,0.0346
+H-Stock-saw,008,Strike,1,50x8x10,S275JR,0.002
+H-Stock-saw,011,Jaw-234,1,20x5x18,S275JR,0.0011
+H-Stock-saw,012,Jaw-177,1,20x5x18,S275JR,0.0011
+H-Stock-saw,013,Fence-234,1,49x8x19,S275JR,0.0029
+H-Stock-saw,014,Fence-177,1,397x8x19,S275JR,0.0217
+H-Stock-saw,019,Index bracket,1,20x19x35.5,S275JR,0.0035
+H-Stock-saw,020,Index finger,1,6x18x21.5,S275JR,0.0012
+H-Turning,003,Ram,1,32x32x81,S275JR,0.0124
+H-Turning,014,Carriage,1,56x40x40,S275JR,0.0122
+H-Turning,016,Split shoe -1,1,14x14x35,S275JR,0.0024
+H-Turning,017,Split shoe 1,1,14x14x35,S275JR,0.0024
+L-Dispatch-station,017,Truck,1,48x60x8,S275JR,0.0075
+L-Recovery-bench,023,Y saddle,1,70x76x20,S275JR,0.0165
+L-Recovery-bench,024,Vertical rack,1,20x44x118,S275JR,0.0169
+L-Recovery-bench,026,X saddle,1,110x76x25,S275JR,0.026
+N01,019,keeper toe-11,1,86x8x9,S275JR,0.0031
+N01,020,keeper toe11,1,86x8x9,S275JR,0.0031
+N01,027,keeper lip-11,1,86x8x11,S275JR,0.0034
+N01,029,keeper lip11,1,86x8x11,S275JR,0.0034
+N01,041,blade-1 body 3,1,40x716.5x14,S275JR,0.0785
+N01,042,blade1 body 3,1,40x668.5x14,S275JR,0.0733
+N01,045,Rail bar 1,1,1210x40x10,S275JR,0.1218
+N01,046,Rail bar 2,1,1210x40x10,S275JR,0.1218
+N01,048,Stop lug,1,30x60x32,S275JR,0.0094
+N01,076,Travel stop 1,1,40x60x36,S275JR,0.012
+N01,077,Travel stop 2,1,40x60x36,S275JR,0.012
+N02,027,Latch arm,32,16x6x73,S275JR,0.1089
+N02,028,Keeper tongue,32,16x7x6,S275JR,0.016
+N03,021,shoe1,1,40x32x12,S275JR,0.0043
+N03,026,secondSlide,1,28x22x117,S275JR,0.0129
+N03,027,firstSlide,1,36x28x118,S275JR,0.0171
+N04,006,Y magnetic follower,1,12x12x13,S275JR,0.0009
+N04,007,X magnetic follower,1,12x12x13,S275JR,0.0009
+N04,010,truck,1,44x70x12,S275JR,0.0089
+N04,015,drawbar,1,40x155x10,S275JR,0.0163
+N04,017,keeper,1,36x3x10,S275JR,0.001
+N04,018,datum-70,1,8x6x4,S275JR,0.0002
+N04,019,datum70,1,8x6x4,S275JR,0.0002
+N04,020,short datum,1,6x10x4,S275JR,0.0002
+N05,016,leaf-50_-13,1,5x34x6,S275JR,0.0008
+N05,017,leaf-50_8,1,5x34x6,S275JR,0.0008
+N05,018,leaf0_-13,1,5x34x6,S275JR,0.0008
+N05,019,leaf0_8,1,5x34x6,S275JR,0.0008
+N05,020,leaf50_-13,1,5x34x6,S275JR,0.0008
+N05,021,leaf50_8,1,5x34x6,S275JR,0.0008
+N05,023,jaw0_-13,1,34x5x6,S275JR,0.0008
+N05,024,jaw0_8,1,34x5x6,S275JR,0.0008
+N05,025,jaw1_-13,1,34x5x6,S275JR,0.0008
+N05,026,jaw1_8,1,34x5x6,S275JR,0.0008
+N05,027,jaw2_-13,1,34x5x6,S275JR,0.0008
+N05,028,jaw2_8,1,34x5x6,S275JR,0.0008
+N06,010,Runner-1,1,40x175x20,S275JR,0.0226
+N06,011,Runner1,1,40x175x20,S275JR,0.0226
+N06,013,Brush stand-1,1,7x30x135,S275JR,0.0104
+N06,014,Brush stand1,1,7x30x135,S275JR,0.0104
+N06,017,Cheek-1,1,10x56x8,S275JR,0.0022
+N06,019,Cheek1,1,10x56x8,S275JR,0.0022
+N07,009,guillotine,1,2x16x20,S275JR,0.0008
+N07,027,-1spine,1,36x44x137,S275JR,0.0251
+N07,029,1spine,1,36x44x137,S275JR,0.0251
+N07,032,-1upper arm,1,92x44x36,S275JR,0.0179
+N07,033,1upper arm,1,92x44x36,S275JR,0.0179
+N07,034,quill,1,20x20x70,S275JR,0.0064
+N08,006,draw carriage,1,48x125x24,S275JR,0.0203
+N08,009,reel stand 0,1,2x32x100,S275JR,0.0069
+N08,010,reel stand 1,1,2x32x100,S275JR,0.0069
+N08,011,reel stand 2,1,2x32x100,S275JR,0.0069
+N08,012,reel stand 3,1,2x32x100,S275JR,0.0069
+N08,013,reel stand 4,1,2x32x100,S275JR,0.0069
+N08,014,reel stand 5,1,2x32x100,S275JR,0.0069
+N08,015,reel stand 6,1,2x32x100,S275JR,0.0069
+N08,016,reel stand 7,1,2x32x100,S275JR,0.0069
+N08,017,cantilever,1,48x220x9,S275JR,0.0259
+N08,023,lug-1,1,17x116x9,S275JR,0.0063
+N08,024,lug1,1,17x116x9,S275JR,0.0063
+N09,010,Tie,1,232x356x12,S275JR,0.1793
+N09,013,LugL,1,17x116x9,S275JR,0.0063
+N09,014,LugR,1,17x116x9,S275JR,0.0063
+N09,036,Header,1,344x25x15,S275JR,0.0283
+N10,008,crown ram,1,16x100x20,S275JR,0.0078
+N11,009,datum,1,198x12x100,S275JR,0.0468
+N11,012,jaw-1,1,15x20x12,S275JR,0.0014
+N11,014,jaw1,1,10x20x12,S275JR,0.0011
+N12,008,Lever,1,10x35x10,S275JR,0.0016
+N12,020,LForcePad,1,52x52x10,S275JR,0.0075
+N12,021,RForcePad,1,52x52x10,S275JR,0.0075
+N12,027,Ballast,1,600x150x77,S275JR,0.2955
+N12,030,LRail,1,36x15x335,S275JR,0.0352
+N12,031,RRail,1,36x15x335,S275JR,0.0352
+N13,010,Splice,1,60x80x5,S275JR,0.011
+N13,014,Anchor-195,1,32x21x46,S275JR,0.0062
+N13,015,Anchor175,1,32x21x46,S275JR,0.0062
+N13,027,Index pad,1,20x40x26,S275JR,0.0047
+N15,011,follower,1,20x4.5x20,S275JR,0.0012
+N15,022,feed hook,1,12x38x12,S275JR,0.0021
+N15,023,return hook,1,12x38x12,S275JR,0.0021
+N15,025,feed jaw,1,14x38x27,S275JR,0.0039
+N15,026,return jaw,1,14x38x27,S275JR,0.0039
+N15,028,lift ram,1,30x30x20,S275JR,0.0042
+N15,029,guide-1,1,20x80x52.5,S275JR,0.0137
+N15,030,guide1,1,20x70x24,S275JR,0.0071
+N15,033,guided truck,1,104x121.5x16,S275JR,0.0325
+N16,011,Fork clamp L,1,16x326x12,S275JR,0.0186
+N16,012,Fork clamp R,1,16x326x12,S275JR,0.0186
+N16,015,Lug L,1,17x116x9,S275JR,0.0063
+N16,016,Lug R,1,17x116x9,S275JR,0.0063
+N17,015,Short slide ram,1,28x40x13,S275JR,0.004
+N17,016,Intermediate lift shoe,1,12x40x13,S275JR,0.0023
+N17,026,Synchronous extension body 2,1,740x120x26,S275JR,0.2223
+N18,016,Origin guide-1,1,6x200x85,S275JR,0.0374
+N18,017,Origin guide1,1,6x200x85,S275JR,0.0374
+N18,018,Origin slide-1,1,3x200x35,S275JR,0.0154
+N18,019,Origin slide1,1,3x200x35,S275JR,0.0154
+N18,032,Wall-1,1,20x1055x320,S275JR,0.7302
+N18,033,Wall1,1,20x1055x320,S275JR,0.7302
+N18,035,Ceiling1120,1,620x245x8,S275JR,0.3176
+N18,043,Lug-1,1,17x116x9,S275JR,0.0063
+N18,044,Lug1,1,17x116x9,S275JR,0.0063
+N18,051,Ceiling310,1,620x190x8,S275JR,0.2486
+N18,052,Ceiling520,1,620x580x8,S275JR,0.7384
+N19,045,Key beam body 2,1,15x236.5x47,S275JR,0.0307
+S-Dry-exchange,005,Keeper,1,110x120x4,S275JR,0.0282
+S-Dry-exchange,013,Witness,1,40x30x1,S275JR,0.0025
+S-Dry-exchange,024,entry hanger,1,162x12x5,S275JR,0.0056
+S-Dry-exchange,025,exit hanger,1,162x12x5,S275JR,0.0056
+S-Reference-witness,017,Step20,1,30x40x20,S275JR,0.0052
+S-Reference-witness,018,Step40,1,30x40x40,S275JR,0.008
+S-Service-cassette,012,Keeper,1,102x90x6,S275JR,0.0207
+S-Service-cassette,023,Rack,1,12x495x12,S275JR,0.024
+S-Utility-witness,006,Guide -61,1,16x240x12,S275JR,0.0138
+S-Utility-witness,007,Guide 45,1,16x240x12,S275JR,0.0138
+S-Utility-witness,014,Belt dog,1,32x50x16,S275JR,0.0058
+Frame,025,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,026,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,027,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,028,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,029,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,030,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,031,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,032,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,033,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,034,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,035,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,036,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,037,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,038,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,039,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,040,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,041,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,042,Edge standard,1,30x30x2760,"steel, S250 sheet and S350 tube",0.333
+Frame,043,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,044,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,045,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,046,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,047,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,048,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,049,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,050,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,051,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,052,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,053,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,054,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,055,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,056,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,057,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,058,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,059,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,060,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,061,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,062,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,063,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,064,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,065,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,066,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,067,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,068,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,069,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,070,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,071,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,072,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,073,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,074,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,075,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,076,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,077,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,078,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,079,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,080,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,081,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,082,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,083,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,084,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,085,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,086,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,087,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,088,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,089,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,090,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,091,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,092,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,093,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,094,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,095,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,096,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,097,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,098,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,099,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,100,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,101,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,102,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,103,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,104,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,105,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,106,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,107,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,108,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,109,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,110,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,111,Shelf panel,1,408x828x22,"steel, S250 sheet and S350 tube",0.73
+Frame,112,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,113,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,114,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,115,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,116,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,117,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,118,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,119,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,120,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,121,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,122,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,123,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,124,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,125,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,126,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,127,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,128,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,129,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,130,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,131,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,132,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,133,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,134,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,135,Shelf panel,1,408x828x22,"steel, S250 sheet and S350 tube",0.73
+Frame,136,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,137,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,138,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,139,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,140,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,141,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,142,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,143,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,144,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,145,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,146,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,147,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,148,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,149,Shelf panel,1,410x828x22,"steel, S250 sheet and S350 tube",0.7334
+Frame,150,Shelf panel,1,196x828x22,"steel, S250 sheet and S350 tube",0.3696
+Frame,151,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,152,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,153,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,154,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,155,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,156,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,157,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,158,Deck beam,1,100x2928x100,"steel, S250 sheet and S350 tube",1.1912
+Frame,159,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,160,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,161,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,162,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,163,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,164,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,165,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,166,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,167,Roof tie,1,40x2992x40,"steel, S250 sheet and S350 tube",0.4819
+Frame,168,Rear anchor,1,26x4x790,S275JR,0.0476
+Frame,169,Bearer cheek,1,36x1630x100,S275JR,0.4506
+Frame,170,Tunnel bearer,1,26x1630x100,S275JR,0.416
+Frame,171,Rear anchor,1,26x4x790,S275JR,0.0476
+Frame,172,Bearer cheek,1,36x1630x100,S275JR,0.4506
+Frame,173,Tunnel bearer,1,26x1630x100,S275JR,0.416
+Frame,174,Rear anchor,1,26x4x790,S275JR,0.0476
+Frame,175,Bearer cheek,1,36x1630x100,S275JR,0.4506
+Frame,176,Tunnel bearer,1,26x1630x100,S275JR,0.416
+Frame,177,Rear anchor,1,26x4x790,S275JR,0.0476
+Frame,178,Bearer cheek,1,36x1630x100,S275JR,0.4506
+Frame,179,Tunnel bearer,1,26x1630x100,S275JR,0.416
+Frame,185,Mast dock,1,1190x40x50,S275JR,0.2182
+Frame,186,Mast dock,1,1190x40x50,S275JR,0.2182
+Frame,187,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,188,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,189,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,190,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,191,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,192,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,193,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,194,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,195,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,196,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,197,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,198,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,199,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,200,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,201,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,202,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,203,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,204,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,205,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,206,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,207,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,208,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,209,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,210,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,211,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,212,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,213,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,214,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,215,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,216,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,217,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,218,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,219,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,220,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,221,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,222,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,223,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,224,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,225,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,226,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,227,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,228,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,229,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,230,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,231,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,232,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,233,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,234,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,235,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,236,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,237,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,238,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,239,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,240,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,241,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,242,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,243,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,244,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,245,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,246,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,247,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,248,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,249,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,250,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,251,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,252,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,253,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,254,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,255,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,256,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,257,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,258,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,259,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,260,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,261,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,262,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,263,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,264,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,265,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,266,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,267,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,268,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,269,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,270,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,271,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,272,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,273,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,274,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,275,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,276,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,277,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,278,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,279,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,280,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,281,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,282,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,283,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,284,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,285,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,286,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,287,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,288,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,289,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,290,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,291,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,292,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,293,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,294,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,295,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,296,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,297,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,298,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,299,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,300,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,301,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,302,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,303,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,304,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,305,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,306,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,307,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,308,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,309,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,310,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,311,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,312,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,313,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,314,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,315,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,316,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,317,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,318,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,319,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,320,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,321,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,322,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,323,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,324,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,325,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,326,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,327,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,328,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,329,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,330,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,331,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,332,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,333,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,334,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,335,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,336,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,337,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,338,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,339,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,340,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,341,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,342,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,343,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,344,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,345,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,346,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,347,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,348,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,349,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,350,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,351,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,352,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,353,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,354,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,355,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,356,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,357,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,358,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,359,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,360,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,361,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,362,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,363,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,364,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,365,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,366,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,367,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,368,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,369,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,370,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,371,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,372,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,373,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,374,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,375,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,376,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,377,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,378,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,379,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,380,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,381,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,382,Nest plate,1,430x440x5,"steel, S250 sheet and S350 tube",0.3871
+Frame,383,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,384,Bed sill,1,430x50x75,"steel, S250 sheet and S350 tube",0.115
+Frame,385,Tunnel riser,1,60x4x466,S275JR,0.0601
+Frame,386,Tunnel riser,1,120x6x466,S275JR,0.1189
+Frame,387,Tunnel riser,1,60x4x466,S275JR,0.0601
+Frame,388,Tunnel riser,1,120x6x466,S275JR,0.1189
+Frame,389,Tunnel riser,1,60x4x466,S275JR,0.0601
+Frame,390,Tunnel riser,1,120x6x466,S275JR,0.1189
+Frame,391,Tunnel riser,1,60x4x466,S275JR,0.0601
+Frame,392,Tunnel riser,1,76x6x466,S275JR,0.0773
+Frame,393,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,394,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,395,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,396,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,397,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,398,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,399,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,400,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,401,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,402,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,403,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,404,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,405,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,406,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,407,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,408,Deck foot,1,100x50x793,"steel, S250 sheet and S350 tube",0.2479
+Frame,409,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,410,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,411,Sill,1,550x50x100,"steel, S250 sheet and S350 tube",0.175
+Frame,412,Sill,1,1190x50x100,"steel, S250 sheet and S350 tube",0.367
+Frame,413,Sill,1,670x50x100,"steel, S250 sheet and S350 tube",0.211
+Frame,414,Sill,1,330x50x100,"steel, S250 sheet and S350 tube",0.109
+Frame,415,Sill,1,1100x50x100,"steel, S250 sheet and S350 tube",0.34
+Frame,416,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,417,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,418,Sill,1,550x50x100,"steel, S250 sheet and S350 tube",0.175
+Frame,419,Sill,1,1190x50x100,"steel, S250 sheet and S350 tube",0.367
+Frame,420,Sill,1,670x50x100,"steel, S250 sheet and S350 tube",0.211
+Frame,421,Sill,1,330x50x100,"steel, S250 sheet and S350 tube",0.109
+Frame,422,Sill,1,1100x50x100,"steel, S250 sheet and S350 tube",0.34
+Frame,423,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,424,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,425,Sill,1,550x50x100,"steel, S250 sheet and S350 tube",0.175
+Frame,426,Sill,1,1190x50x100,"steel, S250 sheet and S350 tube",0.367
+Frame,427,Sill,1,670x50x100,"steel, S250 sheet and S350 tube",0.211
+Frame,428,Sill,1,330x50x100,"steel, S250 sheet and S350 tube",0.109
+Frame,429,Sill,1,1100x50x100,"steel, S250 sheet and S350 tube",0.34
+Frame,430,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,431,Sill,1,660x50x100,"steel, S250 sheet and S350 tube",0.208
+Frame,432,Sill,1,550x50x100,"steel, S250 sheet and S350 tube",0.175
+Frame,433,Sill,1,1190x50x100,"steel, S250 sheet and S350 tube",0.367
+Frame,434,Sill,1,670x50x100,"steel, S250 sheet and S350 tube",0.211
+Frame,435,Sill,1,330x50x100,"steel, S250 sheet and S350 tube",0.109
+Frame,436,Sill,1,1100x50x100,"steel, S250 sheet and S350 tube",0.34
+Frame,437,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,438,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,439,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,440,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,441,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,442,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,443,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,444,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,445,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,446,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,447,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,448,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,449,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,450,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,451,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,452,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,453,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,454,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,455,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,456,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,457,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,458,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,459,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,460,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,461,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,462,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,463,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,464,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,465,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,466,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,467,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,468,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,469,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,470,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,471,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,472,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,473,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,474,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,475,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,476,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,477,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,478,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,479,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,480,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,481,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,482,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,483,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,484,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,485,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,486,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,487,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,488,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,489,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,490,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,491,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,492,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,493,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,494,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,495,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,496,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,497,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,498,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,499,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,500,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,501,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,502,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,503,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,504,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,505,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,506,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,507,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,508,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,509,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,510,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,511,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,512,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,513,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,514,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,515,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,516,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,517,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,518,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,519,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,520,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,521,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,522,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,523,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,524,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,525,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,526,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,527,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,528,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,529,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,530,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,531,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,532,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,533,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,534,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,535,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,536,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,537,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,538,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,539,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,540,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,541,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,542,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,543,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,544,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,545,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,546,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,547,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,548,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,549,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,550,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,551,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,552,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,553,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,554,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,555,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,556,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,557,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,558,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,559,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,560,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,561,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,562,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,563,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,564,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,565,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,566,Shelf tie,1,72x4x447,S275JR,0.0685
+Frame,663,Nose web 558.0,1,120x6x491,S275JR,0.1252
+Frame,664,Nose web 559.0,1,120x6x491,S275JR,0.1252
+Frame,665,Nose web 560.0,1,120x6x491,S275JR,0.1252
+Frame,666,Nose web 561.0,1,120x6x491,S275JR,0.1252
+Frame,667,Nose web 562.0,1,120x6x491,S275JR,0.1252
+Frame,668,Nose web 563.0,1,120x6x491,S275JR,0.1252
+Frame,669,Nose web 564.0,1,120x6x491,S275JR,0.1252
+Frame,670,Nose web 565.0,1,120x6x491,S275JR,0.1252
+Frame,671,Nose web 566.0,1,120x6x491,S275JR,0.1252
+Frame,672,Nose web 567.0,1,120x6x491,S275JR,0.1252
+Frame,673,Nose web 568.0,1,72x5x491,S275JR,0.0763
+Frame,674,Nose web 569.0,1,72x5x491,S275JR,0.0763
+Frame,675,Nose web 570.0,1,72x5x491,S275JR,0.0763
+Frame,676,Nose web 571.0,1,72x5x491,S275JR,0.0763
+Frame,677,Nose web 572.0,1,72x5x491,S275JR,0.0763
+Frame,678,Nose web 573.0,1,72x5x491,S275JR,0.0763
+Frame,679,Nose web 574.0,1,72x5x491,S275JR,0.0763
+Frame,680,Nose web 575.0,1,72x5x491,S275JR,0.0763
+Frame,681,Nose web 576.0,1,72x5x491,S275JR,0.0763
+Frame,682,Nose web 577.0,1,72x5x491,S275JR,0.0763
+Frame,683,Nose web 578.0,1,72x5x491,S275JR,0.0763
+Frame,684,Nose web 579.0,1,72x5x491,S275JR,0.0763
+Frame,685,Nose web 580.0,1,72x5x491,S275JR,0.0763
+Frame,686,Nose web 581.0,1,72x5x491,S275JR,0.0763
+Frame,687,Nose web 582.0,1,72x5x491,S275JR,0.0763
+Frame,688,Nose web 583.0,1,72x5x491,S275JR,0.0763
+Frame,689,Nose web 584.0,1,72x5x491,S275JR,0.0763
+Frame,690,Nose web 585.0,1,72x5x491,S275JR,0.0763
+Frame,691,Nose web 586.0,1,72x5x491,S275JR,0.0763
+Frame,692,Nose web 587.0,1,72x5x491,S275JR,0.0763
+Frame,693,Nose web 588.0,1,72x5x491,S275JR,0.0763
+Frame,694,Nose web 589.0,1,72x5x491,S275JR,0.0763
+Frame,695,Nose web 590.0,1,72x5x491,S275JR,0.0763
+Frame,696,Nose web 591.0,1,72x5x491,S275JR,0.0763
+Frame,697,Nose web 592.0,1,72x5x491,S275JR,0.0763
+Frame,698,Nose web 593.0,1,72x5x491,S275JR,0.0763
+Frame,699,Nose web 594.0,1,72x5x491,S275JR,0.0763
+Frame,700,Nose web 595.0,1,72x5x491,S275JR,0.0763
+Frame,701,Nose web 596.0,1,72x5x491,S275JR,0.0763
+Frame,702,Nose web 597.0,1,72x5x491,S275JR,0.0763
+Frame,703,Nose web 598.0,1,72x5x491,S275JR,0.0763
+Frame,704,Nose web 599.0,1,72x5x491,S275JR,0.0763
+Frame,705,Nose web 600.0,1,72x5x491,S275JR,0.0763
+Frame,706,Nose web 601.0,1,72x5x491,S275JR,0.0763
+Frame,707,Nose web 602.0,1,72x5x491,S275JR,0.0763
+Frame,708,Nose web 603.0,1,72x5x491,S275JR,0.0763
+Frame,709,Nose web 604.0,1,72x5x491,S275JR,0.0763
+Frame,710,Nose web 605.0,1,72x5x491,S275JR,0.0763
+Frame,711,Nose web 606.0,1,72x5x491,S275JR,0.0763
+Frame,712,Nose web 607.0,1,72x5x491,S275JR,0.0763
+Frame,713,Nose web 568.1,1,72x5x469,S275JR,0.0729
+Frame,714,Nose web 569.1,1,72x5x469,S275JR,0.0729
+Frame,715,Nose web 570.1,1,72x5x469,S275JR,0.0729
+Frame,716,Nose web 571.1,1,72x5x469,S275JR,0.0729
+Frame,717,Nose web 572.1,1,72x5x469,S275JR,0.0729
+Frame,718,Nose web 573.1,1,72x5x469,S275JR,0.0729
+Frame,719,Nose web 574.1,1,72x5x469,S275JR,0.0729
+Frame,720,Nose web 575.1,1,72x5x469,S275JR,0.0729
+Frame,721,Nose web 576.1,1,72x5x469,S275JR,0.0729
+Frame,722,Nose web 577.1,1,72x5x469,S275JR,0.0729
+Frame,723,Nose web 578.1,1,72x5x469,S275JR,0.0729
+Frame,724,Nose web 579.1,1,72x5x469,S275JR,0.0729
+Frame,725,Nose web 580.1,1,72x5x469,S275JR,0.0729
+Frame,726,Nose web 581.1,1,72x5x469,S275JR,0.0729
+Frame,727,Nose web 582.1,1,72x5x469,S275JR,0.0729
+Frame,728,Nose web 583.1,1,72x5x469,S275JR,0.0729
+Frame,729,Nose web 584.1,1,72x5x469,S275JR,0.0729
+Frame,730,Nose web 585.1,1,72x5x469,S275JR,0.0729
+Frame,731,Nose web 586.1,1,72x5x469,S275JR,0.0729
+Frame,732,Nose web 587.1,1,72x5x469,S275JR,0.0729
+Frame,733,Nose web 588.1,1,72x5x469,S275JR,0.0729
+Frame,734,Nose web 589.1,1,72x5x469,S275JR,0.0729
+Frame,735,Nose web 590.1,1,72x5x469,S275JR,0.0729
+Frame,736,Nose web 591.1,1,72x5x469,S275JR,0.0729
+Frame,737,Nose web 592.1,1,72x5x469,S275JR,0.0729
+Frame,738,Nose web 593.1,1,72x5x469,S275JR,0.0729
+Frame,739,Nose web 594.1,1,72x5x469,S275JR,0.0729
+Frame,740,Nose web 595.1,1,72x5x469,S275JR,0.0729
+Frame,741,Nose web 596.1,1,72x5x469,S275JR,0.0729
+Frame,742,Nose web 597.1,1,72x5x469,S275JR,0.0729
+Frame,743,Nose web 598.1,1,72x5x469,S275JR,0.0729
+Frame,744,Nose web 599.1,1,72x5x469,S275JR,0.0729
+Frame,745,Nose web 600.1,1,72x5x469,S275JR,0.0729
+Frame,746,Nose web 601.1,1,72x5x469,S275JR,0.0729
+Frame,747,Nose web 602.1,1,72x5x469,S275JR,0.0729
+Frame,748,Nose web 603.1,1,72x5x469,S275JR,0.0729
+Frame,749,Nose web 604.1,1,72x5x469,S275JR,0.0729
+Frame,750,Nose web 605.1,1,72x5x469,S275JR,0.0729
+Frame,751,Nose web 606.1,1,72x5x469,S275JR,0.0729
+Frame,752,Nose web 607.1,1,72x5x469,S275JR,0.0729
+Frame,753,Nose web 568.2,1,72x5x469,S275JR,0.0729
+Frame,754,Nose web 569.2,1,72x5x469,S275JR,0.0729
+Frame,755,Nose web 570.2,1,72x5x469,S275JR,0.0729
+Frame,756,Nose web 571.2,1,72x5x469,S275JR,0.0729
+Frame,757,Nose web 572.2,1,72x5x469,S275JR,0.0729
+Frame,758,Nose web 573.2,1,72x5x469,S275JR,0.0729
+Frame,759,Nose web 574.2,1,72x5x469,S275JR,0.0729
+Frame,760,Nose web 575.2,1,72x5x469,S275JR,0.0729
+Frame,761,Nose web 576.2,1,72x5x469,S275JR,0.0729
+Frame,762,Nose web 577.2,1,72x5x469,S275JR,0.0729
+Frame,763,Nose web 578.2,1,72x5x469,S275JR,0.0729
+Frame,764,Nose web 579.2,1,72x5x469,S275JR,0.0729
+Frame,765,Nose web 580.2,1,72x5x469,S275JR,0.0729
+Frame,766,Nose web 581.2,1,72x5x469,S275JR,0.0729
+Frame,767,Nose web 582.2,1,72x5x469,S275JR,0.0729
+Frame,768,Nose web 583.2,1,72x5x469,S275JR,0.0729
+Frame,769,Nose web 584.2,1,72x5x469,S275JR,0.0729
+Frame,770,Nose web 585.2,1,72x5x469,S275JR,0.0729
+Frame,771,Nose web 586.2,1,72x5x469,S275JR,0.0729
+Frame,772,Nose web 587.2,1,72x5x469,S275JR,0.0729
+Frame,773,Nose web 588.2,1,72x5x469,S275JR,0.0729
+Frame,774,Nose web 589.2,1,72x5x469,S275JR,0.0729
+Frame,775,Nose web 590.2,1,72x5x469,S275JR,0.0729
+Frame,776,Nose web 591.2,1,72x5x469,S275JR,0.0729
+Frame,777,Nose web 592.2,1,72x5x469,S275JR,0.0729
+Frame,778,Nose web 593.2,1,72x5x469,S275JR,0.0729
+Frame,779,Nose web 594.2,1,72x5x469,S275JR,0.0729
+Frame,780,Nose web 595.2,1,72x5x469,S275JR,0.0729
+Frame,781,Nose web 596.2,1,72x5x469,S275JR,0.0729
+Frame,782,Nose web 597.2,1,72x5x469,S275JR,0.0729
+Frame,783,Nose web 598.2,1,72x5x469,S275JR,0.0729
+Frame,784,Nose web 599.2,1,72x5x469,S275JR,0.0729
+Frame,785,Nose web 600.2,1,72x5x469,S275JR,0.0729
+Frame,786,Nose web 601.2,1,72x5x469,S275JR,0.0729
+Frame,787,Nose web 602.2,1,72x5x469,S275JR,0.0729
+Frame,788,Nose web 603.2,1,72x5x469,S275JR,0.0729
+Frame,789,Nose web 604.2,1,72x5x469,S275JR,0.0729
+Frame,790,Nose web 605.2,1,72x5x469,S275JR,0.0729
+Frame,791,Nose web 606.2,1,72x5x469,S275JR,0.0729
+Frame,792,Nose web 607.2,1,72x5x469,S275JR,0.0729
+H-Turning,J227_H-Turning_Guided_electric_lift,"H-Turning, Guided electric lift, axis H-Turning/Z4. Carries: rail on the piece before",1,18x22x68,S275JR,0.0062
+N01,J259_N01_jaw_drive-1,"N01, jaw drive-1, axis N01/X2. Carries: fixed block on crosshead",1,58x62x130,S275JR,0.0384
+N01,J265_N01_jaw_drive1,"N01, jaw drive1, axis N01/X3. Carries: fixed block on crosshead",1,40x106x136,S275JR,0.0482
+N07,J334_N07_shear_drive,"N07, shear drive, axis N07/Z8. Carries: carriage on guillotine",1,29x82x62,S275JR,0.0185
+N16,J428_N16_Y_linear_motor_R,"N16, Y linear motor R, axis N16/Y3. Carries: rack on Fork clamp L",1,218x146x58,S275JR,0.1059
+E-Rotary,units_E-Rotary_R3_angle_left,"E-Rotary, encoder servo, axis E-Rotary/R3",1,29.0x25.7x38.0,"steel, milled from flat bar 30x40",0.0056
+E-Rotary,units_E-Rotary_R3_angle_right,"E-Rotary, encoder servo, axis E-Rotary/R3",1,29.0x25.7x38.0,"steel, milled from flat bar 30x40",0.0056
+A-Service-holder,units_A-Service-holder_R7_jaw-1_hanger,"A-Service-holder, nutrunner-1, axis A-Service-holder/R7",1,91.0x98.5x41.0,"steel S235, 6 and 4 mm sheet, welded",0.0335
+H-Form-press,units_H-Form-press_R4_plate,"H-Form-press, Brake servo, axis H-Form-press/R4",1,60.0x8.0x105.0,"steel S235, 8 mm",0.0152
+H-Stock-saw,units_H-Stock-saw_R6_plate,"H-Stock-saw, Head, axis H-Stock-saw/R6",1,8.0x127.0x62.0,"steel S235, 8 mm",0.0188
+H-Turning,units_H-Turning_R5_plate,"H-Turning, Servo spindle, axis H-Turning/R5",1,174.1x134.7x8.0,"steel S235, 8 mm",0.0518
+N08,units_N08_R5_bracket,"N08, theta drive, axis N08/R5",1,21.0x24.0x40.5,"steel sheet 1.8 mm, bent and closed by a weld",0.0047
+N11,units_N11_R4_nose,"N11, torque spindle, axis N11/R4",1,20.0x20.0x44.8,"steel S235, 20x20",0.0044
+N11,units_N11_R4_angle,"N11, torque spindle, axis N11/R4",1,60.7x50.4x33.5,"steel S235, 8 mm, welded",0.0136
+S-Reference-witness,feeds_S-Reference-witness_X1_plate_front1,"S-Reference-witness, Rail-50, axis S-Reference-witness/X1b",1,30.0x22.0x4.0,steel 4 mm,0.0017
+S-Reference-witness,feeds_S-Reference-witness_X1_plate_front2,"S-Reference-witness, Rail-50, axis S-Reference-witness/X1b",1,30.0x22.0x4.0,steel 4 mm,0.0017
+S-Reference-witness,feeds_S-Reference-witness_X1_plate_rear1,"S-Reference-witness, Rail-50, axis S-Reference-witness/X1b",1,30.0x22.0x4.0,steel 4 mm,0.0017
+S-Reference-witness,feeds_S-Reference-witness_X1_plate_rear2,"S-Reference-witness, Rail-50, axis S-Reference-witness/X1b",1,30.0x22.0x4.0,steel 4 mm,0.0017
+N01,feeds_N01_brake_plate_flange,"N01, Second lift brake, axis ",1,8.0x123.0x105.0,steel plate 8 mm,0.0295
+N08,feeds_N08_F6_motor_bracket,"N08, index peel and waste cassette 7, axis N08/F6",1,36.0x54.0x52.0,"steel 3 mm, bent",0.0132
+H-Polymer,feeds_H-Polymer_F7_bracket,"H-Polymer, dry feed encoder, axis H-Polymer/F7",1,50.0x50.0x75.0,"steel 4 mm, bent",0.02
+N07,feeds_N07_press_a_head,"N07, -1servo, axis N07/Z5",1,102.0x60.0x24.0,"steel S235, flat bar 60x25",0.02
+N07,feeds_N07_press_a_die_holder,"N07, -1servo, axis N07/Z5",1,38.0x40.0x70.0,"steel S235, flat bar 40x40",0.014
+N07,feeds_N07_press_b_head,"N07, 1servo, axis N07/Z5",1,102.0x60.0x24.0,"steel S235, flat bar 60x25",0.02
+N07,feeds_N07_press_b_die_holder,"N07, 1servo, axis N07/Z5",1,38.0x40.0x70.0,"steel S235, flat bar 40x40",0.014
+N07,feeds_N07_F13_lever,"N07, drive base, axis N07/F13",1,58.0x18.0x6.0,"steel S235, plate 6 mm",0.003
+N19,feeds_N19_F8_cheek_left,"N19, Peel and print cassette, axis N19/F8",1,2.0x45.5x39.0,"steel 2 mm, laser cut",0.0039
+N19,feeds_N19_F8_cheek_right,"N19, Peel and print cassette, axis N19/F8",1,2.0x45.5x39.0,"steel 2 mm, laser cut",0.0039
+C-Receiver-adapter,feeds_C-Receiver_matrix_angle_1,"C-Receiver-adapter, matrix, axis ",1,16.0x16.0x14.0,steel angle 2 mm,0.0014
+C-Receiver-adapter,feeds_C-Receiver_matrix_angle_2,"C-Receiver-adapter, matrix, axis ",1,16.0x16.0x14.0,steel angle 2 mm,0.0014
+N17,feeds_belt_clamp_flat_plate,"N17, Roof servo guide, axis ",14,25.0x22.0x4.0,steel 4 mm,0.0207

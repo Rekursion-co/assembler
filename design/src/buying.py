@@ -9,7 +9,10 @@ kit = the rows of inputs/kits_to_buy.csv with this name
 seen: page or sheet = read there      search = seen in a search result only, the shop refuses programs
 """
 
-import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, functools, joinparts, watches
+import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, functools
+
+sys.dont_write_bytecode = True
+import finish, joinparts, sheets, watches
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
@@ -141,17 +144,44 @@ def screws():
 # ---------------------------------------------------------------- the order list
 
 
+def surface(size):
+    """m2 of the block round a part."""
+    s = [float(v) for v in re.findall(r'[\d.]+', size)[:3]]
+    return 2 * (s[0] * s[1] + s[1] * s[2] + s[0] * s[2]) / 1e6 if len(s) == 3 else 0.0
+
+
+def small(want):
+    """Brackets, drives, slides, units and feeds with this finish."""
+    out = []
+    for p in sheets.parts():
+        if finish.part(p['file'], p['key'], p['mat'], p['text']) == want:
+            out.append(dict(machine=re.split('[,/]', p['use'])[0], no=p['key'], name=p['use'], pieces=p['qty'], size=p['size'], grade=p['mat'], m2=round(p['qty'] * surface(p['size']), 4)))  # fmt: skip
+    return out
+
+
+def paint():
+    """Steel that gets primer and one coat, with its surface: what the paint of the order has to cover."""
+    out = []
+    for p in [*sorted(glob.glob(str(H / 'Machines/*/parts.csv'))), str(H / 'Frame/parts.csv')]:
+        m = pathlib.Path(p).parent.name
+        for r in rd(p):
+            if r['make'] == 'MAKE' and r['name'] != 'Floor slab' and finish.of(r['grade']) == finish.PAINTED:
+                n = 32 if m == 'N02' else 1
+                out.append(dict(machine=m, no=r['no'], name=r['name'], pieces=n, size=r['size'], grade=r['grade'], m2=round(n * surface(r['size']), 4)))  # fmt: skip
+    return out + small(finish.PAINTED)
+
+
 def anodise():
     """Aluminium parts that slide or touch the product."""
     out = []
     for p in sorted(glob.glob(str(H / 'Machines/*/joints.csv'))):
         d = pathlib.Path(p).parent
         parts = {r['no']: r for r in rd(d / 'parts.csv')}
-        no = {j[k] for j in rd(p) if j['type'] in KIND and real(j) for k in 'ab'}
+        no = finish.touched([j for j in rd(p) if real(j)])
         for k in sorted(no & set(parts)):
             r = parts[k]
             s = sorted((float(v) for v in re.findall(r'[\d.]+', r['size'])[:3]), reverse=True)
-            if r['grade'].startswith('EN AW') and len(s) == 3:
+            if r['make'] == 'MAKE' and finish.of(r['grade'], True) == finish.ANODISED and len(s) == 3:
                 n = 32 if d.name == 'N02' else 1
                 m2 = 2 * n * (s[0] * s[1] + s[1] * s[2] + s[0] * s[2]) / 1e6
                 out.append(
@@ -165,10 +195,7 @@ def anodise():
                         m2=round(m2, 4),
                     )
                 )
-    return out
-
-
-KIND = ('plain slide', 'moving contact', 'work rests here', 'contact land')
+    return out + small(finish.ANODISED)
 
 
 def rows():
@@ -557,8 +584,9 @@ def plan(R, D, suppliers, trials):
 def main():
     import slidein
 
-    A = anodise()
+    A, PAINT = anodise(), paint()
     wr('Parts/anodise.csv', A)
+    wr('Parts/paint.csv', PAINT)
     R = rows()
     exists = lambda p: bool(glob.glob(str(H / p)))
     limits = rd('inputs/series_limits.csv')
@@ -580,6 +608,8 @@ def main():
     )
     m2 = sum(a['m2'] for a in A)
     paid = next(float(r['quantity']) for r in R if r['item'] == 'Clear anodising')
+    m2p = sum(a['m2'] for a in PAINT)
+    cans = next(float(m[1]) for r in R if r['item'].startswith('Paint and oil') if (m := re.search(r'on ([\d.]+) m2', r['specification'])))  # fmt: skip
     n, blind = selftest(R, limits, links, exists, mech, order)
     # T1 to T20 belong to the whole line. P12 to P35 are trials of the cells, which only design/FirstLine buys
     tried = [t for t in rd('inputs/trial_parts.csv') if t['trial'].startswith('T')]
@@ -601,11 +631,13 @@ def main():
     [print('  bought item without a part:', x) for x in nameless]
     [print('  no delivery time, or a trial without its part:', x) for x in lost]
     [print('  ordered too late:', x) for x in late]
+    if m2p > cans:
+        print(f'  paint: {m2p:.1f} m2 in the list, the order covers {cans:g} m2')
     if m2 > paid:
         print(f'  anodising: {m2:.1f} m2 in the list, {paid:g} m2 paid')
     print(f'faulty copies found {n - len(blind)} of {n}', blind or '')
     print('dates:', ' | '.join(f"{m['date']} {m['what'][:46]}" for m in M))
-    return bool(bad or lack or nameless or lost or late or blind or m2 > paid)
+    return bool(bad or lack or nameless or lost or late or blind or m2 > paid or m2p > cans)
 
 
 if __name__ == '__main__':

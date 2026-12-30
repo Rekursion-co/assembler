@@ -11,6 +11,8 @@ joint holds twice its load, the new outsides touch no other part, and every part
 
 import csv, itertools, json, math, pathlib, re, sys, collections as C
 
+import finish
+
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(H / 'src')]
@@ -500,7 +502,7 @@ def write(s, solid, old):
                 grade=lightframe.SAID,
                 size='x'.join(f'{v:g}' for v in s.box[r['ids'].split()[0]][1]),
                 kg=q['kg'],
-                finish='primer and one coat',
+                finish=finish.PAINTED,
                 load=q['load_N'],
             )
         parts.append(r | dict(holes=n[no]))

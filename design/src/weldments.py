@@ -13,7 +13,7 @@ No oven: at the 200 degrees and more that take the stress out, 6082-T6 loses its
 import collections as C, csv, json, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import cutlist, programs as P
+import cutlist, finish, programs as P
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
@@ -506,7 +506,7 @@ def route(w, minutes):
             + '. Measure their height over the datum when the part goes on and lay shims under it, to 0.05',
             SHIM * sum(len(e['spots']) for e in shim),
         )
-    add('FINISH', 'Break the edges, blow out the threads, wash. ' + (w['finish'] or 'Bare'), 5)
+    add('FINISH', 'Break the edges, blow out the threads, wash. Finish: ' + w['finish'] + '.', 5)
     add('INSPECT', 'Measure after the inspection plan. Write the movement of the first part into the test record', 5)
     return R
 
@@ -616,7 +616,7 @@ def draw(doc, w, R):
         f"Material {al}. Quantity 1. Finished size {' x '.join(f(v) for v in L)} mm, {w['kg']:.2f} kg. Datum: the milled side {'xyz'[w['datum'][0]]} = {f(L[w['datum'][0]]) if w['datum'][1] > 0 else 0}"
     )
     say(
-        'All seams: fillet all round, throat as given. Welded parts ISO 13920-AE before milling, ISO 2768-mK after. Milled faces flat within 0.05, Ra 3.2. Holes within 0.2 of the datum.'
+        'All seams: fillet all round, throat as given, quality level C: ISO 5817-C for steel, ISO 10042-C for aluminium. General notes: last page. Welded parts ISO 13920-AE before milling, ISO 2768-mK after. Milled faces flat within 0.05, Ra 3.2. Holes within 0.2 of the datum.'
     )
     say('Issue B. Not released: checked by calculation only, to be signed by a competent person.')
     y += 3
@@ -719,6 +719,7 @@ def make():
         for w in W
         for p in w['pieces']
     ]
+    finish.page(doc)
     doc.set_metadata(dict(title='Welded parts', creationDate='', modDate=''))
     doc.save(H / 'Parts/weldments.pdf', garbage=3, deflate=True, no_new_id=True)
     for name, X in (
@@ -743,7 +744,8 @@ def load():
     T = C.defaultdict(str)
     for page in fitz.open(H / 'Parts/weldments.pdf'):
         t = page.get_text()
-        T[tuple(re.search(r'^(\S+) (\S+) .*, welded', t, re.M).groups())] += t
+        if m := re.search(r'^(\S+) (\S+) .*, welded', t, re.M):  # the last page has the general notes
+            T[m.groups()] += t
     R = C.defaultdict(list)
     [R[r['machine'], r['part']].append(r) for r in rd('Parts/weld_route.csv')]
     N = {

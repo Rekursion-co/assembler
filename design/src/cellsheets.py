@@ -456,6 +456,33 @@ def hollow(p):
     return None, None
 
 
+LETTERS = {  # begin the part numbers of a set. The number stands on the piece, so no two sets have the same ones
+    'Motors': 'MO',
+    'Mill': 'MI',
+    'Mill/pallet': 'PA',
+    'Mill/clip': 'CL',
+    'Lathe': 'LA',
+    'Gauge': 'GA',
+    'Lift': 'TL',
+    'Linear': 'LI',
+    'Axis': 'AX',
+    'Axis/bench': 'AB',
+    'LongMill': 'LO',
+    'LongMill/bed': 'LB',
+    'LongMill/head': 'LH',
+}
+
+
+def letters(name):
+    """The letters of one set. A set without letters, or with those of another one, stops here."""
+    if name not in LETTERS:
+        raise SystemExit(f'cellsheets: {name} has no letters for its part numbers, give it two of its own in LETTERS')
+    same = [n for n, v in LETTERS.items() if v == LETTERS[name] and n != name]
+    if same:
+        raise SystemExit(f"cellsheets: {name} and {' and '.join(same)} both number their parts {LETTERS[name]}001 and on")
+    return LETTERS[name]
+
+
 def cut_list(cell, G, page, kg):
     out = []
     for Q in G:
@@ -550,7 +577,7 @@ def cut_list(cell, G, page, kg):
                 finished_kg=f'{kg[p.name]:.4g}', buy_kg=f'{buy * n:.4g}', first_line=first, later_lines=later, note=more,
             )
         )  # fmt: skip
-    return [dict(no=f'{cell.name[0:2].upper()}{i:03d}', **r) for i, r in enumerate(out, 1)]
+    return [dict(no=f'{letters(cell.name)}{i:03d}', **r) for i, r in enumerate(out, 1)]
 
 
 DO = (
@@ -1023,6 +1050,7 @@ CODE = (
     'cellparts',
     'cellfix',
     'cellfold',
+    'finish',
     'cellmakers',
     'cellorder',
     'cellpattern',
@@ -1090,6 +1118,7 @@ def one(name):
             page[q.name], kg[q.name] = n, d['kg']
         for t in p.lost:
             points.append(dict(kind='hole lost', parts=[p.name], what=f'{t} lies where the part has no metal', do='Look at the shape or at the screw', weight=1, count=1, place=''))  # fmt: skip
+    sheets.finish.page(doc, seen=False)
     doc.set_metadata(dict(title=f'{cp.UNITS.get(name, name + " cell")}, made parts', creationDate='', modDate=''))
     pages = len(doc)
     doc.save(to / 'drawings.pdf', garbage=3, deflate=True, no_new_id=True)
@@ -1147,6 +1176,7 @@ def main():
             old += bad
             print(f'{name}: ' + ('up to date' if not bad else 'changed since it was made: ' + ', '.join(bad)))
         return bool(old)
+    [letters(name) for name in todo]
     with cf.ProcessPoolExecutor(min(WORKERS, len(todo))) as ex:
         [print(t, flush=True) for t in ex.map(one, todo)]
     return 0

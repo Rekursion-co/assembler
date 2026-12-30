@@ -1,6 +1,6 @@
 # H-Mill-drill: Build32 detail
 
-Digital detail is complete: 34 items (26 made, 8 bought), 35 screwed joints, lowest screw safety factor 2.12, 34 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 33 items (25 made, 8 bought), 35 screwed joints, lowest screw safety factor 2.12, 34 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 

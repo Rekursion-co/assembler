@@ -296,7 +296,7 @@ def main():
                 4100 * a / 4 / 0.56e6 * 37.5,
                 FY['tube'],
                 1.0,
-                'top at 95 mm, set with a level. Anchors through both walls with a spacer tube',
+                'top at 95 mm, set with a level. The nut of each anchor sits on the lower wall, the spanner goes through the 18 mm hole above it',
             )
     deck = sum(v for (z, y), v in level.items() if True)
     nb = sum(base(q[0]) == 'Deck beam' for i, q in fr.items() if i in parts)

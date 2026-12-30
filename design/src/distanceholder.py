@@ -197,7 +197,7 @@ def main(check):
         if got:
             h, s = got
             shapes[f'T{n}'] = s
-            rows.append(dict(no=f'T{n}', instead_of=was[k], machine=k[0], item=k[1], variant=h['kind'], result='head with a plate', size=h['size'], fixing=h['fixing'], hold=h['hold'], material='nylon PA12 black, printed', quantity=1, light=h['light']))  # fmt: skip
+            rows.append(dict(no=f'T{n}', instead_of=was[k], machine=k[0], item=k[1], variant=h['kind'], result='head with a plate', size=h['size'], fixing=h['fixing'], hold=h['hold'], material='PETG black, printed', quantity=1, light=h['light']))  # fmt: skip
     f = io.StringIO()
     if rows:
         w = csv.DictWriter(f, rows[0], lineterminator='\n')

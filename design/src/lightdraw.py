@@ -2,9 +2,11 @@
 that is really made. Returns True if a hole of the list is on no sheet.
 """
 
-import csv, pathlib, re, sys, collections as C
+import csv, pathlib, re, sys, textwrap, collections as C
 
 sys.dont_write_bytecode = True
+import finish
+
 H = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(H / 'src')]
 import lightframe  # noqa: E402
@@ -117,7 +119,7 @@ def main():
                 c.drawString(X + 6, Y - 9, 'more in light_holes.csv')
                 break
         c.setFont('Helvetica', 8.5)
-        t = f'{WELD[n]}  {lightframe.SAID[0].upper() + lightframe.SAID[1:]}. Welds TIG or MAG. Sizes without tolerance to 1 mm, holes to 0.5 mm, measured from the lower left rear corner (x, y, z = 0). Primer and one coat. {L[no]["note"]}'
+        t = f'{WELD[n]}  {lightframe.SAID[0].upper() + lightframe.SAID[1:]}. Welds TIG or MAG. Sizes without tolerance to 1 mm, holes to 0.5 mm, measured from the lower left rear corner (x, y, z = 0). Finish: {finish.PAINTED}. General notes: last page. {L[no]["note"][:1].upper() + L[no]["note"][1:]}'
         Y = 78
         while t:
             i = len(t) if len(t) < 210 else t.rfind(' ', 0, 210)
@@ -125,9 +127,19 @@ def main():
             t = t[i:].strip()
             Y -= 11
         c.setFont('Helvetica', 7)
-        c.drawString(30, 18, ('Part numbers: ' + ' '.join(nos))[:260])
+        W = textwrap.wrap('Part numbers: ' + ' '.join(nos), 290)
+        for i, w in enumerate(W):
+            c.drawString(30, 18 + 9 * (len(W) - 1 - i), w)
         c.drawRightString(PW - 30, 18, 'Build32, light frame. Not signed.')
         c.showPage()
+    c.setFont('Helvetica-Bold', 15)
+    c.drawString(30, PH - 36, finish.TITLE)
+    Y = PH - 62
+    for t, bold in finish.lines(150):
+        c.setFont('Helvetica-Bold' if bold else 'Helvetica', 10)
+        c.drawString(30, Y, t)
+        Y -= 14.5 if t else 7
+    c.showPage()
     c.save()
     lost = {r['no'] for r in out} - {no for nos in T.values() for no in nos}
     print(
