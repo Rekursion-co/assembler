@@ -7,6 +7,7 @@
 The folder does not belong in git. Milling programs are held back until a machinist has read them (finding F04): the packer stops when it finds one.
 """
 
+import collections
 import csv
 import hashlib
 import pathlib
@@ -82,14 +83,26 @@ def check(to):
     for r in index:
         if f'Models/{r["model"]}' not in here:
             bad.append(f'{r["part"]}: its model is missing')
+        if not r['drawing']:
+            if not r['note'].startswith('printed'):
+                bad.append(f'{r["part"]}: no drawing')
+            continue
         if (to / 'design' / r['drawing']).resolve().relative_to(to.resolve()).as_posix() not in here:
             bad.append(f'{r["part"]}: its drawing {r["drawing"]} is missing')
         if r['drawing'].endswith('.pdf') and not re.fullmatch(r'\d+', r['page']):
             bad.append(f'{r["part"]}: no page in {r["drawing"]}')
     made = {r['part'] for r in csv.DictReader(open(to / 'design/FirstLine/Making/parts.csv', encoding='utf-8-sig'))}
     bad += [f'{k} has no model' for k in sorted(made - {r['part'] for r in index})]
+    cells = {r['no'] for f in (to / 'design').glob('*/**/build/cut_list.csv') for r in csv.DictReader(open(f, encoding='utf-8-sig'))}
+    bad += [f"{r['part']} has a model, but no list of the first line asks for it" for r in index if r['part'] not in made | cells]
+    twice = [k for k, n in collections.Counter(r['part'] for r in index).items() if n > 1]
+    bad += [f'{k} is the number of two different parts' for k in twice]
     size = sum(p.stat().st_size for p in here.values()) / 1e6
-    print(*bad[:40], sep='\n')
+    kinds = collections.defaultdict(list)
+    for b in bad:  # the same fault of many parts is one line
+        kinds[re.sub(r'\d+', '#', b)].append(b)
+    for L in kinds.values():
+        print(L[0], f'and {len(L) - 1} more like this' if len(L) > 1 else '')
     print(f'{len(here)} files, {size:,.0f} MB, {len(index)} kinds of made parts, wrong {len(bad)}')
     return bad
 

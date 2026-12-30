@@ -1,0 +1,135 @@
+part,place,pieces,material,holds,size_mm,full_g,threads_to_cut,sheet
+A-Datum-press_X1_Linear_servo-1_saddle,A-Datum-press,1,"PETG, printed",,,,,Slides/drawings.pdf
+A-Datum-press_X1_Linear_servo1_saddle,A-Datum-press,1,"PETG, printed",,,,,Slides/drawings.pdf
+H001,A-Datum-press,1,"nylon PA12, printed",Depth readhead,4x25x35,4.2,,
+H002,A-Datum-press,1,"nylon PA12, printed",Latching magnet,18x16x16,5.0,,
+H004,A-Datum-press,1,"nylon PA12, printed",Seat switch,12x24x26,8.7,,
+H007,A-Lead-comb,1,"nylon PA12, printed",inspection line camera,113x25x25,11.4,,
+A-Service-holder_X1_parallel_servo_saddle,A-Service-holder,1,"PETG, printed",,,,,Slides/drawings.pdf
+H013,A-Service-holder,1,"nylon PA12, printed",camera-1,74x24x76,10.2,,
+H014,A-Service-holder,1,"nylon PA12, printed",camera1,24x26x72,14.3,,
+H015,A-Service-holder,1,"nylon PA12, printed",load stopnew-1,10x6x26,1.0,,
+H016,A-Service-holder,1,"nylon PA12, printed",load stopnew1,10x6x26,1.0,,
+H017,A-Service-holder,1,"nylon PA12, printed",load stopold-1,10x6x26,1.0,,
+H018,A-Service-holder,1,"nylon PA12, printed",load stopold1,10x6x26,1.0,,
+H023,C-Board-production,1,"nylon PA12, printed",Camera,36x36x35,42.0,,
+H024,C-Board-production,1,"nylon PA12, printed",Seat optical switch-1,5x30x13,1.5,2 x M2,
+H025,C-Board-production,1,"nylon PA12, printed",Seat optical switch1,5x30x13,1.5,2 x M2,
+H026,C-Board-production,1,"nylon PA12, printed",Strobe,40x40x8,4.3,,
+C-Passive-scanner_Z3_Load_servo0_saddle,C-Passive-scanner,1,"PETG, printed",,,,,Slides/drawings.pdf
+C-Passive-scanner_Z4_Load_servo1_saddle,C-Passive-scanner,1,"PETG, printed",,,,,Slides/drawings.pdf
+C-Passive-scanner_Z5_Load_servo2_saddle,C-Passive-scanner,1,"PETG, printed",,,,,Slides/drawings.pdf
+C-Passive-scanner_Z6_Load_servo3_saddle,C-Passive-scanner,1,"PETG, printed",,,,,Slides/drawings.pdf
+H042,C-Passive-scanner,1,"nylon PA12, printed",Camera,40x419x95,46.7,,
+H054,E-Drive,1,"nylon PA12, printed",Index head,44x18x10,7.1,,
+H055,E-Drive,1,"nylon PA12, printed",Park sensor,18x9x46,5.4,,
+H056,E-Drive,1,"nylon PA12, printed",Seat sensor,18x20x46,17.7,,
+H059,E-Harness,1,"nylon PA12, printed",line camera,,,,
+H-Assembly-jig_X1_end_guide_saddle,H-Assembly-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H-Assembly-jig_Y3_servo_guide-120_saddle,H-Assembly-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H-Assembly-jig_Y4_servo_guide120_saddle,H-Assembly-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H080,H-Assembly-jig,1,"nylon PA12, printed",magnetic holder-25,20x22x68,27.3,1 x M4,
+H081,H-Assembly-jig,1,"nylon PA12, printed",magnetic holder25,20x22x68,27.3,1 x M4,
+T1-T1,H-Assembly-jig,1,"nylon PA12 black, printed",,,,,../electronics/T1/holders/holders.pdf
+T1-T2,H-Assembly-jig,1,"nylon PA12 black, printed",,,,,../electronics/T1/holders/holders.pdf
+H-Finger-jig_X1_return_actuator-1_saddle,H-Finger-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H-Finger-jig_X2_return_actuator1_saddle,H-Finger-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H-Finger-jig_Y4_servo_rail_saddle,H-Finger-jig,1,"PETG, printed",,,,,Slides/drawings.pdf
+H090,H-Finger-jig,1,"nylon PA12, printed",lock sensor-1,6x6x18,0.4,,
+H091,H-Finger-jig,1,"nylon PA12, printed",lock sensor1,6x6x18,0.4,,
+H092,H-Finger-jig,1,"nylon PA12, printed",profile camera-1,25x75x52,17.0,,
+H093,H-Finger-jig,1,"nylon PA12, printed",profile camera1,24x75x52,16.9,,
+H095,H-Form-press,1,"nylon PA12, printed",Angle camera,82x180x136,85.4,2 x M4,
+H096,H-Form-press,1,"nylon PA12, printed",Datum probe,14x30x3,1.4,,
+T1-T3,H-Form-press,1,"nylon PA12 black, printed",,,,,../electronics/T1/holders/holders.pdf
+H100,H-Polymer,1,"nylon PA12, printed",IR and profile,24x24x19,13.2,,
+H101,H-Polymer,1,"nylon PA12, printed",Shutter hoist motor,85x41x40,125.7,2 x M4,
+H102,H-Polymer,1,"nylon PA12, printed",heater,26x24x22,11.5,,
+own_H-Polymer_Z6_-1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
+own_H-Polymer_Z6_1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
+H-Stock-saw_X1_Index_motor_saddle,H-Stock-saw,1,"PETG, printed",,,,,Slides/drawings.pdf
+H104,H-Stock-saw,1,"nylon PA12, printed",Encoded stop,11x29x26,7.0,,
+H105,H-Stock-saw,1,"nylon PA12, printed",Lot and length camera,87x30x60,77.2,2 x M4,
+H107,L-Dispatch-station,1,"nylon PA12, printed",Home switch,40x15x10,6.8,,
+H108,L-Dispatch-station,1,"nylon PA12, printed",Imager,,,,
+H110,L-Dispatch-station,1,"nylon PA12, printed",Strobe,4x8x28,1.2,,
+H111,L-Issue-rack,1,"nylon PA12, printed",code imager,32x25x66,10.3,,
+H113,L-Lot-gate,1,"nylon PA12, printed",Reader,28x54x31,28.0,2 x M4,
+H121,N01,1,"nylon PA12, printed",Part eye,14x36x20,10.9,2 x M2,
+H123,N01,1,"nylon PA12, printed",belt column-1,,,,
+H124,N01,1,"nylon PA12, printed",belt column1,,,,
+G1-G1,N02,24,"nylon PA12 black, printed",,,,,../electronics/G1/holders/holders.pdf
+G1-G2,N02,24,"nylon PA12 black, printed",,,,,../electronics/G1/holders/holders.pdf
+G1-G3,N02,24,"nylon PA12 black, printed",,,,,../electronics/G1/holders/holders.pdf
+H127,N02,24,"nylon PA12, printed",Dock code,28x6x24,3.1,,
+H128,N02,24,"nylon PA12, printed",Left seat switch,20x16x5,1.6,1 x M3,
+H129,N02,24,"nylon PA12, printed",Lock prox,10x6x30,1.5,,
+H130,N02,24,"nylon PA12, printed",Rear seat switch,20x16x5,1.6,1 x M3,
+H131,N02,24,"nylon PA12, printed",Release prox,10x6x30,1.5,,
+H132,N02,24,"nylon PA12, printed",Right seat switch,20x16x5,1.6,1 x M3,
+H133,N02,24,"nylon PA12, printed",Spring return push solenoid,36x44x30,22.0,,
+H135,N03,1,"nylon PA12, printed",stackProbe,18x18x8,2.0,,
+H136,N04,1,"nylon PA12, printed",probe0,8x8x12,0.7,1 x M2.5,
+H137,N04,1,"nylon PA12, printed",probe1,8x8x12,0.7,1 x M2.5,
+H138,N04,1,"nylon PA12, printed",probe2,8x8x12,0.7,1 x M2.5,
+H139,N04,1,"nylon PA12, printed",strobed camera,112x68x254,101.0,2 x M4,
+H147,N07,1,"nylon PA12, printed",-1vision,39x32x135,70.0,,
+H148,N07,1,"nylon PA12, printed",1vision,39x32x135,70.0,,
+N07_Z7_lift_servo-1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
+N07_Z7_lift_servo1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
+feeds_N07_F12_a_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N07_F12_b_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N07_scorer_a_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N07_scorer_b_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+own_N07_Y3_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
+H149,N08,1,"nylon PA12, printed",electropermanent coupler with seat sensor,48x27x13,15.3,,
+H150,N08,1,"nylon PA12, printed",fiducial camera,25x24x41,30.0,,
+H151,N08,1,"nylon PA12, printed",uplook,25x24x10,7.2,,
+N08_Z4_Z_servo_saddle,N08,1,"PETG, printed",,,,,Slides/drawings.pdf
+feeds_N08_F6_spool_0,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_1,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_2,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_3,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_4,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_5,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_6,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N08_F6_spool_7,N08,1,"PETG, printed",,,,,Units/feeds.pdf
+units_N08_R5_elbow,N08,1,"PETG, printed",,,,,Units/units.pdf
+H153,N09,1,"nylon PA12, printed",Inspection objectiveL,30x30x38,16.9,,
+H154,N09,1,"nylon PA12, printed",Inspection objectiveR,30x30x38,16.9,,
+H155,N09,1,"nylon PA12, printed",Part eye,40x24x110,35.9,2 x M2,
+H156,N10,1,"nylon PA12, printed",Part eye,40x166x24,51.1,2 x M2 + 2 x M4,
+H157,N10,1,"nylon PA12, printed",latching magnet-1,12x70x18,6.5,,
+H158,N10,1,"nylon PA12, printed",latching magnet1,12x70x18,6.5,,
+H159,N10,1,"nylon PA12, printed",vision IR,20x36x20,10.9,1 x M4,
+N10_X1_force_gripper_saddle,N10,1,"PETG, printed",,,,,Slides/drawings.pdf
+H160,N11,1,"nylon PA12, printed",camera,38x55x59,20.2,2 x M2,
+H161,N11,1,"nylon PA12, printed",tray sensor,40x15x20,14.3,2 x M4,
+H162,N12,1,"nylon PA12, printed",LPinSwitch,10x14x16,2.4,,
+H163,N12,1,"nylon PA12, printed",LScaleHead,,,,
+H164,N12,1,"nylon PA12, printed",RPinSwitch,10x14x16,2.4,,
+H165,N12,1,"nylon PA12, printed",RScaleHead,,,,
+H166,N13,1,"nylon PA12, printed",Gap eye0,20x16x32,10.6,,
+H167,N13,1,"nylon PA12, printed",Gap eye1,20x16x32,10.6,,
+H168,N14,1,"nylon PA12, printed",camera,24x25x2,1.4,,
+H174,N16,1,"nylon PA12, printed",Registration scope,3x37x46,6.2,,
+H175,N16,1,"nylon PA12, printed",SPI camera,80x100x139,877.1,2 x M4,
+feeds_N16_projector_film_frame,N16,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N16_projector_housing,N16,1,"PETG, printed black",,,,,Units/feeds.pdf
+H176,N17,1,"nylon PA12, printed",Beam -120,14x14x20,4.2,1 x M4,
+H177,N17,1,"nylon PA12, printed",Beam 106,14x14x20,4.2,1 x M4,
+H180,N17,1,"nylon PA12, printed",Seal reader,30x44x76,43.2,2 x M4,
+own_N17_Z4_saddle_L,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
+own_N17_Z4_saddle_R,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
+H181,N18,1,"nylon PA12, printed",Clear beam inner,24x14x145,44.7,,
+H182,N18,1,"nylon PA12, printed",Clear beam outer,24x14x145,44.7,3 x M4,
+H183,N18,1,"nylon PA12, printed",End sensor-1,18x24x96,41.1,,
+H184,N18,1,"nylon PA12, printed",End sensor1,18x24x96,41.1,,
+H185,N18,1,"nylon PA12, printed",Pressure switch,42x42x40,37.4,,
+H186,N19,1,"nylon PA12, printed",Corner imager,40x40x40,63.9,1 x M4,
+H197,S-Reference-witness,1,"nylon PA12, printed",Climate recorder,36x26x112,63.0,1 x M4,
+H199,S-Reference-witness,1,"nylon PA12, printed",Readhead,25x35x4,4.3,,
+H200,S-Reference-witness,1,"nylon PA12, printed",Vibration pickup,,,,
+T1-T4,S-Reference-witness,1,"nylon PA12 black, printed",,,,,../electronics/T1/holders/holders.pdf
+H209,S-Utility-witness,1,"nylon PA12, printed",Luminance eye,2x27x18,1.4,,
+H212,S-Utility-witness,1,"nylon PA12, printed",Vacuum gauge and flow meter,61x64x82,387.3,,

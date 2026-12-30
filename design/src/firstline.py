@@ -98,6 +98,9 @@ def earlier(R, G, pre, D, clock):
         c = g[5:] if g.startswith('cell ') else ''
         need = start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
         wait = goods_in
+        early = next((t for k, t in EARLY.items() if r['item'].startswith(k)), None)
+        if early:
+            need = start[early]
         if g == 'wiring of the cells':
             c = r['who'].removesuffix(' cell')
             need = start['Cabinet cells' if c in ('Motors', 'all four cells') else c + ' wiring']
@@ -120,6 +123,10 @@ def earlier(R, G, pre, D, clock):
             r.update(there_on=there, delivery_days=(there - r['order_on']).days)
         if r['order_on'] and r['latest_order'] < r['order_on']:
             r['open'] = '; '.join(x for x in (f"{first_order.LATE}, on {here[r['supplier'], str(r['order_on'])]}: buy it only from the stock of a dealer", r['open']) if x)  # fmt: skip
+
+
+# what is worked on before the clock, although it stands in the groups of the line
+EARLY = {'frame: ': 'Frame saw', 'Closed guard': 'Guard', 'Door switches': 'Guard', 'printed holders': 'Printed parts', 'Printer for the holders': 'Printed parts'}  # fmt: skip
 
 
 def line_days(P, out):
@@ -148,12 +155,13 @@ def build(P, out=HOME, days=True):
     crews = line_days(P, out) or (first_days.cases(P) if days else [])
     crew = min((r for r in crews), key=lambda r: f(r['pay_USD']))['crew'] if crews else 6
     r_, L, info = first_days.line(P, int(crew))
+    F = first_frame.design(P)
+    M = first_make.design(P, B, F)
+    info['printed'] = {r['part']: f(r['pieces']) for r in M['parts'] if 'printed' in r['material']}
     pre = first_days.before(P, B, T, G, R, info, held)
     G.sort(key=lambda g: g['order_on'])
     first, goods, ready, last = first_days.start_day(G, when, pre)
     earlier(R, G, pre, first_days.buying.dates(), first)
-    F = first_frame.design(P)
-    M = first_make.design(P, B, F)
     first_order.frame_steel(R, M['bars'])
     dates = [dict(r) for r in when if r['needs']]
     task = {r['task']: r for r in pre}

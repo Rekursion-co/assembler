@@ -1,0 +1,10 @@
+setting,PETG,ASA,why,basis
+Dry the filament before use,"65 °C, 6 h","80 °C, 4 h",Damp plastic makes bubbles and weak layers,shop custom
+Nozzle 0.4 mm,240 °C,250 °C,the label of the spool counts more,shop custom
+Bed,80 °C,100 °C,,shop custom
+Chamber,open or shut,"shut, about 50 °C, suction on",ASA bends and splits in a draught. Its fumes are bad to breathe,shop custom
+Layer,0.2 mm,0.2 mm,,assumption
+Walls,4 lines,4 lines,screws press on the walls and not on the filling,assumption
+Bottom and top,5 layers,5 layers,,assumption
+Filling,"40 %, gyroid","40 %, gyroid",the calculated weight is for a full part: the real one is lighter,assumption
+Colour,black,black,"light gates, cameras and distance sensors see less stray light. The order may be of one colour",assumption

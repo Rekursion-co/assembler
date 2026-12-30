@@ -18,7 +18,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 | Other_bought_parts | 417 | 24 |
 | Own_boards | 9 | 0 |
 | Screws_and_small_parts | 70 | 0 |
-| Workshop_machines | 22 | 0 |
+| Workshop_machines | 21 | 0 |
 | Nothing_to_ask | 76 | 0 |
 
 Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of these lists. [Nothing_to_ask.csv](Nothing_to_ask.csv) holds what is made here or comes with another line: no letter. 104 lines have a question of their own in the column question, 28 more lines that said "ask" need none, see [questions.csv](questions.csv).
@@ -56,7 +56,7 @@ Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of
 >
 > Please answer by <date>. <Name, company, telephone>
 
-List for this letter: [drawn_parts.csv](drawn_parts.csv), 3506 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
+List for this letter: [drawn_parts.csv](drawn_parts.csv), 3300 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
 
 **Milling programs are not part of any request (F04).** A shop that asks for them gets the drawings.
 

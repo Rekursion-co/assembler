@@ -12,6 +12,7 @@ Nothing here is signed, sent, measured or tested.
 import collections as C
 import csv
 import io
+import json
 import pathlib
 import re
 import sys
@@ -744,6 +745,53 @@ A page for each fault that the screen can show, with photos. It can only be writ
     return files, spares
 
 
+def printing(S):
+    """What the workshop prints, and how. The solid model is the drawing of these parts."""
+    shapes, size = json.loads((H / 'Holders/shapes.json').read_text(encoding='utf-8')), {r['no']: r for r in S.rd('Holders/holders.csv')}
+    rows = []
+    for r in S.rd('FirstLine/Making/parts.csv'):
+        if 'printed' not in r['material']:
+            continue
+        cut = C.Counter(f'M{q[6]:g}' for q in shapes.get(r['part'], {}).get('holes', []) if q[0] == 'thread')
+        h = size.get(r['part'], {})
+        cm3 = f(h.get('volume_cm3'))
+        dens = 1.07 if r['material'].startswith('ASA') else 1.27
+        rows.append(dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], holds=h.get('item', ''), size_mm=h.get('size', ''), full_g=round(cm3 * dens, 1) if cm3 else '', threads_to_cut=' + '.join(f'{n} x {k}' for k, n in sorted(cut.items())), sheet='' if r['part'][1:].isdigit() else r['drawing']))  # fmt: skip
+    kinds = C.Counter(r['material'] for r in rows)
+    n = sum(int(f(r['pieces'])) for r in rows)
+    threads = sum(int(k.split(' x ')[0]) * int(f(r['pieces'])) for r in rows for k in r['threads_to_cut'].split(' + ') if k)
+    grams = sum(f(r['quantity']) for r in S.rd('FirstLine/order.csv') if r['item'] == 'printed holders')
+    return {
+        'Printing.csv': text(rows),
+        'Printing.md': f"""# Printed parts
+
+{MADE} {NO} The settings are assumptions until the test piece below has passed.
+
+{n} pieces of {len(rows)} kinds: {', '.join(f'{v} x {k}' for k, v in kinds.most_common())}. All in [Printing.csv](Printing.csv). About {grams / 1000:.1f} kg of plastic by calculation. They are printed before the clock of the line starts, on the printer that stands on the order list.
+
+**The solid model is the drawing.** Print from the STEP file with the number of the part. It lies in the folder that `python tools/package.py` makes for the partner, and `python design/src/partmodels.py FOLDER` makes it from this repository. Parts with a sheet have it named in the last column.
+
+## Settings
+
+{table(S.rd('inputs/printing.csv'), ['setting', 'PETG', 'ASA', 'why', 'basis'], ['Setting', 'PETG', 'ASA', 'Why', 'Basis'])}
+
+## Rules
+
+1. **First a test piece:** one holder with a thread and a pocket, five times (trial P08). Ten sizes within 0.3 mm. If not, change flow and shrinkage in the program of the printer and print again. Only then the others.
+2. The largest flat face lies on the bed. An arm lies flat, so that its load does not pull the layers apart.
+3. Holes for screws come out too small: drill them to size by hand.
+4. {threads} threads are printed as plain holes with the core size. Cut them by hand with a tap, slowly and dry. In plastic a screw is tight when its head touches and a quarter of a turn is done. The torques of the machine lists are for metal and do not count here.
+5. No support in pockets for sensors. If the printer needs one, take it out and try the sensor before the part goes to its machine.
+6. Try each part with the sensor that it holds. The sensors come from many makers, and nobody has held one yet.
+7. Write the number of the part on it with a paint pen.
+
+## Safety
+
+The nozzle has 250 °C, the bed up to 100 °C. ASA only with the chamber shut and the suction on. Do not leave the printer alone without a smoke alarm in the room.
+""",
+    }
+
+
 def build(S, P):
     kg, heavy = weights(S)
     heavy = [r for r in heavy if r['where'] in P.work or r['where'] in CELLS or r['where'].lower() == 'frame']
@@ -758,6 +806,7 @@ def build(S, P):
     F |= q
     h, spares = handover(S, P, kg, heavy, R)
     F |= h
+    F |= printing(S)
     cnt = C.Counter(r['hazard'] for r in R)
     left = C.Counter(r['risk_left'] for r in R)
     hi = [r for r in R if r['needed_PL'] in 'de']

@@ -17,9 +17,11 @@ We do not advise a fixed price for the whole today. A first paid step can be fix
 | Step | What it holds | Ends at gate |
 |---|---|---|
 | 1 | Quotes for every line, review of drawings and papers by the people who will sign, the trials on the bench, corrections, a frozen revision | A and B |
-| 2 | Workshop, then the cells one after another: motor cell, mill cell, lathe cell, gauge cell | C and D |
-| 3 | Parts of the line, frame, machines, cabinets, guard, wiring | E |
+| 2 | Workshop, frame and guard, power cabinet with the safety controller, then the cells one after another: motor cell, mill cell, lathe cell, gauge cell | C and D |
+| 3 | Parts of the line, machines, cabinets, wiring | E |
 | 4 | First moves, safety validation, first products, acceptance, papers, training | F |
+
+Frame and guard come before the first cell. The cells stand in the frame, and no cell may run while the guard is open or somebody is inside ([F261](../planning/findings.csv)).
 
 Order and make parts only from a revision with a tag, and write that tag into every order. A drawing counts when the person named in step 1 has signed it.
 
@@ -29,17 +31,28 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 |---|---|---|---:|
 | A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 16 |
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 15 |
-| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 16 |
+| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 17 |
 | D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 25 |
-| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 14 |
+| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 15 |
 | F | Before the handover | The line has made real products, and each machine has passed its test sheet | 14 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
 
+## Where to find what
+
+| You want to | Start here |
+|---|---|
+| Quote | [order.csv](../design/FirstLine/order.csv), [letters and lists for each shop](../design/FirstLine/Papers/Quotes/Letter.md), [every made part](../design/FirstLine/Making/parts.csv) |
+| Plan the work | [the steps from an empty hall to a running line](../design/FirstLine/README.md), [the tasks before the clock](../design/FirstLine/Plan/before.csv), [the line day by day](../design/FirstLine/Plan/line.csv) |
+| Make parts | [frame](../design/FirstLine/Making/frame_cuts.csv), [cut list](../design/FirstLine/Making/cut_list.csv), [printed parts](../design/FirstLine/Papers/Printing.md), and the `build` folder of each cell |
+| Prove that it is safe | [risk assessment](../design/FirstLine/Papers/Risk_assessment.md), [hazards to sign](../design/FirstLine/Papers/Hazards_to_sign.md), [validation plan](../design/FirstLine/Papers/Validation_plan.md), [electrician](../design/FirstLine/Papers/Electrician/README.md) |
+| Test the machines | [test sheets](../design/FirstLine/Papers/Tests/README.md) |
+| Hand it over | [when it counts as finished](../design/FirstLine/Papers/Finished.md), [papers that have to exist](../design/FirstLine/Papers/Handover/Documents.md), [operating](../design/FirstLine/Papers/Handover/Operating.md), [maintenance](../design/FirstLine/Papers/Handover/Maintenance.md), [lifting](../design/FirstLine/Papers/Handover/Lifting.md) |
+
 ## Which file is right when two differ
 
 1. The signed drawing: sizes, depths, fits, threads, finish.
-2. The solid model of the part: shape. `python design/src/partmodels.py FOLDER` makes a STEP file for each made part. They are not in git.
+2. The solid model of the part: shape. A printed part has no sheet, so there its model is the drawing. `python design/src/partmodels.py FOLDER` makes a STEP file for each made part. They are not in git.
 3. The lists in [design/FirstLine](../design/FirstLine/README.md): what, how many, from whom, in which order.
 4. All other lists in `design`. They describe the study of the whole line with 56 machines.
 
@@ -52,22 +65,22 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 | What | US$ | From |
 |---|---:|---|
 | Parts and material of line and cells, with freight, spares and reserve | 145,490 | first list, [order.csv](../design/FirstLine/order.csv) |
-| Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 74,562 | same list, group workshop-buy. It stays usable afterwards |
+| Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 64,189 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 1,827 hours | 87,894 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
-| People on the clock, 5 of them | 139,459 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
+| People before the clock: trials, cells, motors, cabinets, 1,946 hours | 93,358 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People on the clock, 5 of them | 137,452 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
-| Hall of 350 m2 for 12 months | 58,827 | cost_lines.csv has 3 months, the plan needs more |
+| Hall of 350 m2 for 12 months | 58,765 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **546,498** | without your profit, tax and insurance |
+| **Together** | **539,520** | without your profit, tax and insurance |
 
-- 132 of 1,661 lines have no shop yet and need a quote. 373 lines rest on a guessed price, together US$10,366.
+- 132 of 1,660 lines have no shop yet and need a quote. 373 lines rest on a guessed price, together US$10,366.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
 ## How long it takes
 
-By calculation the work before the clock takes 51 weeks from the first trial, and the line then stands in 24.3 days in 19 of 20 simulated runs with 5 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-02-01. If you start later, all of them move.
+By calculation the work before the clock takes 51 weeks from the first trial, and the line then stands in 23.9 days in 19 of 20 simulated runs with 5 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-02-01. If you start later, all of them move.
 
 ## What only people can settle
 
@@ -141,6 +154,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F196 | Nobody has tried with a test finger what a hand reaches in the four cells | safety person | a cover more, before the cell gets power |
 | F199 | The leak test of our own motors passed a motor that was never tested | technician | a person measures each motor |
 | F210 | The spark of two coils and nine brakes would wear their contacts | electrician | a contactor between relay and coil |
+| F260 | The grinding wheel of the motor cell has no lock and its run-down is not measured | technician and safety consultant | a bought cover round the wheel, or a shop grinds the rotors |
 
 ### Gate D: before a cell makes parts of the line
 
@@ -190,6 +204,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F182 | The door to the aisle opened against its own steps | safety person | a bought step with railing |
 | F189 | A late round of the program stopped sound machines | technician | a second computer for the cameras |
 | F190 | Nobody has pulled a cable of the drives on the real line | technician | none: the way back of the ring is changed until it passes |
+| F264 | Nobody has said how the printed parts are printed | technician | a print shop makes the holders from the solid models |
 
 ### Gate F: before the handover
 

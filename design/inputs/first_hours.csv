@@ -27,6 +27,8 @@ long_cable_min,13.3,min,"finding F166: about 18 hours for 81 cables of 10 m, cut
 drive_end_min,4,min,assumption: plugs of the drive on one bought cable of 3 or 5 m
 pull_cable_min,8,min,"assumption: lay one cable from a cabinet to its place, two people"
 unit_h,1,h,"trial P21 measures it: one person puts one linear unit together, design/Linear/README.md"
+print_min,15,min,"assumption: one kind of printed part: start the printer, clean the part, drill, cut the threads, try it with its sensor"
+print_g_h,20,g/h,"assumption: one printer with a nozzle of 0.4 mm, day and night"
 board_min,10,min,assumption: look at one board and test it on the bench before it goes in
 bench_n22_h,24,h,assumption: build the calibrating bench N22 and compare it with its references
 frame_again_h,2,h,"assumption: look at level, anchors and guard once more on the first day of the clock"

@@ -328,6 +328,8 @@ def before(P, B, T, G, R, info, held=()):
 
     shop = lambda r: r['group'] == 'workshop-buy'
     put('W1', 'Set up the used mills, saw and welder, make one test part on each', 'machinist', 2, 40, [], shop, proof='the test part measures as drawn', book='./order.csv')  # fmt: skip
+    grams = sum(r['quantity'] for r in R if r['item'] == 'printed holders')
+    put('Printed parts', f"Print {sum(info['printed'].values()):.0f} holders and covers and cut their threads", 'assembler', 1, len(info['printed']) * h['print_min'] / 60, [], lambda r: r['item'] == 'Printer for the holders', days=grams / h['print_g_h'] / 24 * 7 / h['days_a_week'], proof='five test pieces, ten sizes within 0.3 mm', book='./Papers/Printing.csv')  # fmt: skip
     # Frame and guard. The mill cell is screwed to the frame, and the motor cell has an open front: only the closed guard keeps people away from it
     b = frame_hours(tuple(P.extra))
     g = lambda *k: sum(b.get(x, 0) for x in k)

@@ -111,6 +111,12 @@ def pages():
                     no = [head[1], *three(also[1] if also else '')] if head else []
                 for k in no:
                     out.setdefault(f'{name}_{k}', i)
+    # sheets of the holders. The printed ones have none: their solid is the drawing, FirstLine/Papers/Printing.md
+    for f, find in ((H / 'Holders/holders.pdf', r'\b(H\d{3})\b'), (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '), (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), ')):
+        with fitz.open(f) as d:
+            for i, q in enumerate(d, 1):
+                for k in re.findall(find, q.get_text(), re.M):
+                    out.setdefault(k if k[0] == 'H' else f'{k[0]}1-{k}', i)
     return out
 
 
@@ -184,6 +190,9 @@ def lines():
     """The rows of the index for the parts of the line, still without the measured columns."""
     page = pages()
     rows = [dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(name_in(r), ''), note='') for r in rd('FirstLine/Making/parts.csv')]
+    for r in rows:
+        if not r['page'] and 'printed' in r['material']:
+            r.update(drawing='', note='printed: this solid is the drawing, FirstLine/Papers/Printing.md')
     return [dict(r, model=model(r)) for r in rows]
 
 

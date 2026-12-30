@@ -4,74 +4,74 @@ no,item,quantity,unit,specification,why
 186,CS-10MB,27,pieces,"10 m of shielded motor cable with 4 wires for 2.5 A, 6 wires if the motor has a brake, about 7 mm round, and 10 m of shielded encoder cable with 4 pairs, about 6 mm round. The plugs of motor and drive are fitted here",made here
 290,Extraction: water bath,1,piece,"steel drum of 60 L, inlet pipe 100 mm ends 50 mm below the water, outlet 100 mm in the lid: for fine aluminium dust",made here
 297,Test benches: clear hood,3,piece,"polycarbonate 3 mm, 900 x 500 x 500 mm on aluminium angle 20 x 20 x 2, hinged at the back, switch SS-01GL at the front",made here
-469,printed holders,4470.1,g,printed here; weights of all pieces in the list,made here
-473,printed holders,712.536,g,printed here; weights of all pieces in the list,made here
-560,"spacer M3 x 16, 6 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 6 mm across, 16 mm long, thread or hole for M3, ends square within 0.05 mm",made here
-561,"spacer M4 x 15, 8 mm",3,pieces,"round or hexagon bar EN AW-6082 or steel, 8 mm across, 15 mm long, thread or hole for M4, ends square within 0.05 mm",made here
-562,"spacer M5 x 24, 10 mm",2,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 24 mm long, thread or hole for M5, ends square within 0.05 mm",made here
-634,"coupling 30x39, 12 to 14 mm, for 9 Nm",2,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
-635,"coupling rigid 14x25, 6 to 8 mm",1,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
-666,rigid clamp coupling 12 mm to the shaft of the jack,2,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
-680,"spacer M4 x 22, 10 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 22 mm long, thread or hole for M4, ends square within 0.05 mm",made here
-681,"spacer M4 x 87, 10 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 87 mm long, thread or hole for M4, ends square within 0.05 mm",made here
-682,"spacer M6 x 48, 12 mm",8,pieces,"round or hexagon bar EN AW-6082 or steel, 12 mm across, 48 mm long, thread or hole for M6, ends square within 0.05 mm",made here
-767,strip coil,2,pieces,see inputs/material.csv,comes with another line: with: the line of the strip
-777,inductive sensor M8,3,pieces,"part 60 of design/Motors/data/parts.csv, 15x15x30 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-781,coded magnetic switch,3,pieces,"part 76 of design/Motors/data/parts.csv, 36x13x26 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-782,coded magnet,3,pieces,"part 77 of design/Motors/data/parts.csv, 36x13x26 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-792,collimator of the laser cutting head,1,pieces,"Part of the laser cutting head, which comes in two modules that are screwed together. Ask the maker for the two apart and for a plate with an M4 pattern on each. Quantity 0",comes with another line: with: laser cutting head
-793,beam delivery,1,pieces,The fibre with QBH plug is part of the source. Quantity 0. https://www.wavetopsign.com/products/wavetopsign-max-mfsc-300w-single-module-cw-fiber-laser-source-220v-fiber-laser-module-for-3d-printing-laser-marking-machine seen 28 December 2026,comes with another line: with: fibre laser 800 W
-814,powder,1,pieces,epoxy powder,comes with another line: with: first wire and powder
-825,wire spool,2,pieces,DIN 80,comes with another line: with: the line of the wire
-838,"disc springs 20x10.2x0.8, 6 pieces",1,pieces,the rest of the same two packs,The rest of the same two packs of disc springs. Order them once.
-846,resistors of the leak test,1,pieces,"part 562 of design/Motors/data/parts.csv, 15x26x40 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-862,pressure switch G1/4,2,pieces,"part 644 of design/Motors/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-876,first coil of strip,1,set,17 kg on the machine,comes with another line: with the strip of the motors
-880,small tools,1,set,"Ten nozzles of 0.5 mm for the laser cutting head at about US$3 (Cloudray, 2.00 to 3.50, read in a search result). Wheels, needles and hex keys stand in inputs/prices.csv: they were counted twice here, US$112.10",comes with another line: with the question for the laser cutting head: its nozzles have to fit
-914,nut 1610,2,pieces,In the price of the screw set. One alone US$10 (product/1181). https://www.robotdigg.com/product/984 seen 28 December 2026,comes with another line: in the price of the screw
-921,nut 1204,3,pieces,In the price of the screw set. One alone US$12 (product/219). https://www.robotdigg.com/product/614 seen 28 December 2026,comes with another line: in the price of the screw
-928,magnet,1,pieces,"part 78 of design/Mill/data/parts.csv, 26.7x26.7x45 mm",comes with another line: part of our own motor M60: in the price of its material
-938,worm of the set,3,pieces,In the price of the worm sets (US$5.05 of each). https://jlcmc.com/product/s/C06/CALH/worm seen 28 December 2026,comes with another line: in the price of the worm set
-944,tool clip ISO 20,16,pieces,"material only: a blank of POM-C, 40 x 45 x 12 mm, 30.5 g at US$21.55 a kg (design/inputs/cell_metal.csv), two more blanks than clips. The used mill makes them in about 14 hours (assumption). Drawn in clip/. A bought fork of US$6 was never shown to fit into the disc",made here
-949,valve 3/2 G1/4 24 V,1,pieces,"part 244 of design/Mill/data/parts.csv, 22x120x62 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-953,PETG,1,pieces,"part 257 of design/Mill/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
-957,pressure switch G1/4,1,pieces,"part 261 of design/Mill/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-964,PT1000 4x30,1,pieces,"part 282 of design/Mill/data/parts.csv, 30x4x4 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-972,S275,2,pieces,"part 311 of design/Mill/data/parts.csv, 120x2x13.5 mm","A strip of 120 x 2 x 13.5 mm under the hinge, cut from the steel sheet that is already on the list. No quote."
-974,guard lock body,2,pieces,"part 321 of design/Mill/data/parts.csv, 192x42x44 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-981,receiver of the infrared touch probe,1,pieces,comes with the probe: row P of cutters.csv. RobotDigg 2090. Its page names no size and no weight: 31 x 50 x 50 mm and 80 g are assumptions. https://www.robotdigg.com/product/2090,Comes in the box of the touch probe.
-1002,pallets,6,pieces,"8.1 kg of aluminium plate for US$42, front stop of steel, 11 screws. The cell can cut grooves and threads itself. Three stand in the cell, three outside. Sizes in pallet.csv",made here
-1003,bars with clamps,32,pieces,"similar: material only: 0.6 kg of steel at US$1.36 (plate price, not C45) and US$2 for tempering kept from the list, no price found. Sizes in inputs/pallet.csv. https://camasteel.com/?p=8077 seen 28 December 2026",made here
-1008,chip bins,2,pieces,"similar: material only: the steel for a second bin as drawn (part 203 in data/parts.csv, 4.2 kg) and for two lids of about 0.75 kg. No bin of a shop fits into 234 x 233 x 520 mm. The lid is not drawn yet",made here
-1073,nut 1210,1,pieces,"comes with the screw line, set price of the 1610 taken there. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026",comes with another line: in the price of the screw
-1075,reading head,2,pieces,comes with the line glass scale 370. https://www.walmart.com/ip/High-PrecisionLinear-Scale-5micron-Linear-Encoder-400mm-Optical-Linear-Ruler/6862164406 seen 28 December 2026,comes with another line: in the price of the glass scale 370
-1092,worm of the set,1,pieces,counted in the line worm set 40:1. https://www.zoro.com/khk-usa-ground-and-machined-steel-worms-sw1-r1/i/G304671507 seen 28 December 2026,comes with another line: in the price of the worm set
-1105,board of the probe,1,pieces,"own part, electronics/C1/gauge/parts/board.dxf. Laminate FR-4 of 1.6 mm with copper on one side, cut by the mill cell like the bridge boards",made here
-1106,strip of the probe,1,pieces,"comes out of the sheet of the star, electronics/C1/gauge/parts/strip.dxf",Comes out of the same sheet.
-1125,card C1,1,pieces,electronics/C1 with the program of electronics/C1/gauge. Its price stands in more.csv as input board,The order of the own boards holds this card.
-1132,valve 24 V 5 mm hose,2,pieces,"part 224 of design/Gauge/data/parts.csv, 15x45x50 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1133,acceleration sensor on a board,1,pieces,"part 226 of design/Gauge/data/parts.csv, 24x24x10 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1137,bridge board,4,pieces,"own board, design/Gauge/bridge. One piece of laminate FR-4 100 x 70 mm for all eight, cut by the mill cell, then a tin bath. A board house asks about US$2 for five and US$5 for the gold",made here
-1140,contact board,4,pieces,"own board, design/Gauge/bridge, out of the same piece",made here
-1148,PETG,1,pieces,"part 343 of design/Gauge/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
-1160,narrow jaws,1,pieces,"second pair, own part",made here
-1161,second tray set,1,pieces,"four more trays with mats, so that parts wait outside. Own parts",made here
-1194,nut 1610,1,pieces,"comes with the screw line, set price. Alone US$10.00, RobotDigg 1610ABN. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026",comes with another line: in the price of the screw
-1196,reading head,1,pieces,comes with the glass scale,comes with another line: in the price of the glass scale
-1207,worm of the set,2,pieces,counted in the line worm set 40:1. https://www.zoro.com/khk-usa-ground-and-machined-steel-worms-sw1-r1/i/G304671507 seen 28 December 2026,comes with another line: in the price of the worm set
-1210,own nut M20 x 1,1,pieces,"own part, 25 mm across, 6 mm wide, turned on the lathe cell, two holes of 3 mm for the key. Material only, assumption","Turned here on the lathe cell or on the bench lathe, see the drawings of the lathe cell. No quote."
-1212,magnet,1,pieces,"part 102 of design/Lathe/data/parts.csv, 45x26.7x26.7 mm",comes with another line: part of our own motor M60: in the price of its material
-1214,inductive sensor M8,2,pieces,"Its price stands with the wiring, design/inputs/cell_prices.csv, US$21.87. Autonics PR08-2DP, PNP, 2 mm, M8 x 1, body 30 mm long in the lists of dealers, price of design/data/cost_lines.csv. Its weight with 2 m of cable is an assumption",comes with another line: with the wiring of the cells: line inductive sensor for safe speed 1 kHz
-1215,coded magnetic switch,1,pieces,"part 111 of design/Lathe/data/parts.csv, 13x26x36 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1247,valve 24 V 5 mm hose,1,pieces,"part 191 of design/Lathe/data/parts.csv, 40x38x55 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1248,pressure switch G1/4,1,pieces,"part 192 of design/Lathe/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1252,guard lock body,3,pieces,"part 214 of design/Lathe/data/parts.csv, 192x42x44 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
-1260,PETG,1,pieces,"part 266 of design/Lathe/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
-1281,second tray,1,pieces,"one tray for grinding steel, one for turning aluminium. The two never mix",made here
-1378,strap 20 x 2 mm,1.5,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
-1445,strap 20 x 2 mm,0.6,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
-1498,strap 20 x 2 mm,0.6,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
-1553,strap 20 x 2 mm,0.4,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
-1592,six blanks and a plate of 300 x 200 x 25 mm with threads M5,1,set,"blanks 40, 60 and 100 mm long, aluminium and steel, sawn and milled on a used mill; metal of the workshop",made here
-1600,"six plates of aluminium and six of steel, about 100 x 60 x 10 mm",1,set,sawn and milled on a used mill; metal of the workshop,made here
-1601,twenty different blanks,1,set,rests of the saw; metal of the workshop,made here
+468,printed holders,4470.1,g,printed here; weights of all pieces in the list,made here
+472,printed holders,712.536,g,printed here; weights of all pieces in the list,made here
+559,"spacer M3 x 16, 6 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 6 mm across, 16 mm long, thread or hole for M3, ends square within 0.05 mm",made here
+560,"spacer M4 x 15, 8 mm",3,pieces,"round or hexagon bar EN AW-6082 or steel, 8 mm across, 15 mm long, thread or hole for M4, ends square within 0.05 mm",made here
+561,"spacer M5 x 24, 10 mm",2,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 24 mm long, thread or hole for M5, ends square within 0.05 mm",made here
+633,"coupling 30x39, 12 to 14 mm, for 9 Nm",2,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
+634,"coupling rigid 14x25, 6 to 8 mm",1,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
+665,rigid clamp coupling 12 mm to the shaft of the jack,2,pieces,"turned from EN AW-7075-T6 or C45, outside and length as in the name, both bores H7, slit 1.5 mm, two M3 or M4 clamping screws",made here
+679,"spacer M4 x 22, 10 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 22 mm long, thread or hole for M4, ends square within 0.05 mm",made here
+680,"spacer M4 x 87, 10 mm",4,pieces,"round or hexagon bar EN AW-6082 or steel, 10 mm across, 87 mm long, thread or hole for M4, ends square within 0.05 mm",made here
+681,"spacer M6 x 48, 12 mm",8,pieces,"round or hexagon bar EN AW-6082 or steel, 12 mm across, 48 mm long, thread or hole for M6, ends square within 0.05 mm",made here
+766,strip coil,2,pieces,see inputs/material.csv,comes with another line: with: the line of the strip
+776,inductive sensor M8,3,pieces,"part 60 of design/Motors/data/parts.csv, 15x15x30 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+780,coded magnetic switch,3,pieces,"part 76 of design/Motors/data/parts.csv, 36x13x26 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+781,coded magnet,3,pieces,"part 77 of design/Motors/data/parts.csv, 36x13x26 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+791,collimator of the laser cutting head,1,pieces,"Part of the laser cutting head, which comes in two modules that are screwed together. Ask the maker for the two apart and for a plate with an M4 pattern on each. Quantity 0",comes with another line: with: laser cutting head
+792,beam delivery,1,pieces,The fibre with QBH plug is part of the source. Quantity 0. https://www.wavetopsign.com/products/wavetopsign-max-mfsc-300w-single-module-cw-fiber-laser-source-220v-fiber-laser-module-for-3d-printing-laser-marking-machine seen 28 December 2026,comes with another line: with: fibre laser 800 W
+813,powder,1,pieces,epoxy powder,comes with another line: with: first wire and powder
+824,wire spool,2,pieces,DIN 80,comes with another line: with: the line of the wire
+837,"disc springs 20x10.2x0.8, 6 pieces",1,pieces,the rest of the same two packs,The rest of the same two packs of disc springs. Order them once.
+845,resistors of the leak test,1,pieces,"part 562 of design/Motors/data/parts.csv, 15x26x40 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+861,pressure switch G1/4,2,pieces,"part 644 of design/Motors/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+875,first coil of strip,1,set,17 kg on the machine,comes with another line: with the strip of the motors
+879,small tools,1,set,"Ten nozzles of 0.5 mm for the laser cutting head at about US$3 (Cloudray, 2.00 to 3.50, read in a search result). Wheels, needles and hex keys stand in inputs/prices.csv: they were counted twice here, US$112.10",comes with another line: with the question for the laser cutting head: its nozzles have to fit
+913,nut 1610,2,pieces,In the price of the screw set. One alone US$10 (product/1181). https://www.robotdigg.com/product/984 seen 28 December 2026,comes with another line: in the price of the screw
+920,nut 1204,3,pieces,In the price of the screw set. One alone US$12 (product/219). https://www.robotdigg.com/product/614 seen 28 December 2026,comes with another line: in the price of the screw
+927,magnet,1,pieces,"part 78 of design/Mill/data/parts.csv, 26.7x26.7x45 mm",comes with another line: part of our own motor M60: in the price of its material
+937,worm of the set,3,pieces,In the price of the worm sets (US$5.05 of each). https://jlcmc.com/product/s/C06/CALH/worm seen 28 December 2026,comes with another line: in the price of the worm set
+943,tool clip ISO 20,16,pieces,"material only: a blank of POM-C, 40 x 45 x 12 mm, 30.5 g at US$21.55 a kg (design/inputs/cell_metal.csv), two more blanks than clips. The used mill makes them in about 14 hours (assumption). Drawn in clip/. A bought fork of US$6 was never shown to fit into the disc",made here
+948,valve 3/2 G1/4 24 V,1,pieces,"part 244 of design/Mill/data/parts.csv, 22x120x62 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+952,PETG,1,pieces,"part 257 of design/Mill/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
+956,pressure switch G1/4,1,pieces,"part 261 of design/Mill/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+963,PT1000 4x30,1,pieces,"part 282 of design/Mill/data/parts.csv, 30x4x4 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+971,S275,2,pieces,"part 311 of design/Mill/data/parts.csv, 120x2x13.5 mm","A strip of 120 x 2 x 13.5 mm under the hinge, cut from the steel sheet that is already on the list. No quote."
+973,guard lock body,2,pieces,"part 321 of design/Mill/data/parts.csv, 192x42x44 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+980,receiver of the infrared touch probe,1,pieces,comes with the probe: row P of cutters.csv. RobotDigg 2090. Its page names no size and no weight: 31 x 50 x 50 mm and 80 g are assumptions. https://www.robotdigg.com/product/2090,Comes in the box of the touch probe.
+1001,pallets,6,pieces,"8.1 kg of aluminium plate for US$42, front stop of steel, 11 screws. The cell can cut grooves and threads itself. Three stand in the cell, three outside. Sizes in pallet.csv",made here
+1002,bars with clamps,32,pieces,"similar: material only: 0.6 kg of steel at US$1.36 (plate price, not C45) and US$2 for tempering kept from the list, no price found. Sizes in inputs/pallet.csv. https://camasteel.com/?p=8077 seen 28 December 2026",made here
+1007,chip bins,2,pieces,"similar: material only: the steel for a second bin as drawn (part 203 in data/parts.csv, 4.2 kg) and for two lids of about 0.75 kg. No bin of a shop fits into 234 x 233 x 520 mm. The lid is not drawn yet",made here
+1072,nut 1210,1,pieces,"comes with the screw line, set price of the 1610 taken there. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026",comes with another line: in the price of the screw
+1074,reading head,2,pieces,comes with the line glass scale 370. https://www.walmart.com/ip/High-PrecisionLinear-Scale-5micron-Linear-Encoder-400mm-Optical-Linear-Ruler/6862164406 seen 28 December 2026,comes with another line: in the price of the glass scale 370
+1091,worm of the set,1,pieces,counted in the line worm set 40:1. https://www.zoro.com/khk-usa-ground-and-machined-steel-worms-sw1-r1/i/G304671507 seen 28 December 2026,comes with another line: in the price of the worm set
+1104,board of the probe,1,pieces,"own part, electronics/C1/gauge/parts/board.dxf. Laminate FR-4 of 1.6 mm with copper on one side, cut by the mill cell like the bridge boards",made here
+1105,strip of the probe,1,pieces,"comes out of the sheet of the star, electronics/C1/gauge/parts/strip.dxf",Comes out of the same sheet.
+1124,card C1,1,pieces,electronics/C1 with the program of electronics/C1/gauge. Its price stands in more.csv as input board,The order of the own boards holds this card.
+1131,valve 24 V 5 mm hose,2,pieces,"part 224 of design/Gauge/data/parts.csv, 15x45x50 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1132,acceleration sensor on a board,1,pieces,"part 226 of design/Gauge/data/parts.csv, 24x24x10 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1136,bridge board,4,pieces,"own board, design/Gauge/bridge. One piece of laminate FR-4 100 x 70 mm for all eight, cut by the mill cell, then a tin bath. A board house asks about US$2 for five and US$5 for the gold",made here
+1139,contact board,4,pieces,"own board, design/Gauge/bridge, out of the same piece",made here
+1147,PETG,1,pieces,"part 343 of design/Gauge/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
+1159,narrow jaws,1,pieces,"second pair, own part",made here
+1160,second tray set,1,pieces,"four more trays with mats, so that parts wait outside. Own parts",made here
+1193,nut 1610,1,pieces,"comes with the screw line, set price. Alone US$10.00, RobotDigg 1610ABN. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026",comes with another line: in the price of the screw
+1195,reading head,1,pieces,comes with the glass scale,comes with another line: in the price of the glass scale
+1206,worm of the set,2,pieces,counted in the line worm set 40:1. https://www.zoro.com/khk-usa-ground-and-machined-steel-worms-sw1-r1/i/G304671507 seen 28 December 2026,comes with another line: in the price of the worm set
+1209,own nut M20 x 1,1,pieces,"own part, 25 mm across, 6 mm wide, turned on the lathe cell, two holes of 3 mm for the key. Material only, assumption","Turned here on the lathe cell or on the bench lathe, see the drawings of the lathe cell. No quote."
+1211,magnet,1,pieces,"part 102 of design/Lathe/data/parts.csv, 45x26.7x26.7 mm",comes with another line: part of our own motor M60: in the price of its material
+1213,inductive sensor M8,2,pieces,"Its price stands with the wiring, design/inputs/cell_prices.csv, US$21.87. Autonics PR08-2DP, PNP, 2 mm, M8 x 1, body 30 mm long in the lists of dealers, price of design/data/cost_lines.csv. Its weight with 2 m of cable is an assumption",comes with another line: with the wiring of the cells: line inductive sensor for safe speed 1 kHz
+1214,coded magnetic switch,1,pieces,"part 111 of design/Lathe/data/parts.csv, 13x26x36 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1246,valve 24 V 5 mm hose,1,pieces,"part 191 of design/Lathe/data/parts.csv, 40x38x55 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1247,pressure switch G1/4,1,pieces,"part 192 of design/Lathe/data/parts.csv, 27x27x65 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1251,guard lock body,3,pieces,"part 214 of design/Lathe/data/parts.csv, 192x42x44 mm","Bought once, with the wiring of its cell. This line only holds its place in the drawing."
+1259,PETG,1,pieces,"part 266 of design/Lathe/data/parts.csv, 108x12x108 mm","Printed here from the drawing of the motor M36F, 100 % filled. No quote."
+1280,second tray,1,pieces,"one tray for grinding steel, one for turning aluminium. The two never mix",made here
+1377,strap 20 x 2 mm,1.5,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
+1444,strap 20 x 2 mm,0.6,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
+1497,strap 20 x 2 mm,0.6,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
+1552,strap 20 x 2 mm,0.4,m,"EN AW-5754, 20 x 2 mm, bent here. cut from sheet by the mill cell, holes for M4","Cut from the sheet EN AW-5754 of 2 mm that is already on the list, drilled and bent here. No quote."
+1591,six blanks and a plate of 300 x 200 x 25 mm with threads M5,1,set,"blanks 40, 60 and 100 mm long, aluminium and steel, sawn and milled on a used mill; metal of the workshop",made here
+1599,"six plates of aluminium and six of steel, about 100 x 60 x 10 mm",1,set,sawn and milled on a used mill; metal of the workshop,made here
+1600,twenty different blanks,1,set,rests of the saw; metal of the workshop,made here
