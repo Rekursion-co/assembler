@@ -1,0 +1,48 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H113 of Reader,H113,1,Reader,,,,,,,,,,,,0.02,,Holders/shapes.json,H113,3.0,thread 2
+2,bench: sensors,sensor into its holder,holder H114 of Receipt controller,H114,1,Receipt controller,,,,,,,,,,,,1.36,,Holders/holders.pdf,29,3.0,bore 6
+3,bench: drive Servo linear guide,lay down,linear unit of Servo linear guide,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+4,bench: drive Servo linear guide,fit,motor plate of Servo linear guide,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo linear guide,,,,,,,,,,,,,,,,2.0,name this flange in the order
+5,bench: drive Servo linear guide,fit,motor of Servo linear guide,CS-42 (42CME06),1,linear unit of Servo linear guide,,,,,,,,,,,,,,Motors/README.md,,2.0,
+6,bench: drive Servo linear guide,fit,coupling of Servo linear guide,CXJH-C-D25-d5-e8,1,linear unit of Servo linear guide,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+7,bench: drive Servo linear guide,drive complete,drive Servo linear guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+8,machine,lay down,Land 22 Strain bridge 111 -390,L-Lot-gate_021,1,,,,,,,,,,,,,0.01,,Machines/L-Lot-gate/drawings.pdf,9,3.0,
+9,machine,glue,Strain bridge 111 -390,1-VY41-3/350,1,Land 22 Strain bridge 111 -390,,above,,,joint L-Lot-gate-PARK-B005-22,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+10,machine,lay down,Land 21 Strain bridge 111 -520,L-Lot-gate_020,1,,,,,,,,,,,,,0.01,,Machines/L-Lot-gate/drawings.pdf,9,3.0,
+11,machine,glue,Strain bridge 111 -520,1-VY41-3/350,1,Land 21 Strain bridge 111 -520,,above,,,joint L-Lot-gate-PARK-B004-21,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+12,machine,lay down,Land 20 Strain bridge -112 -390,L-Lot-gate_019,1,,,,,,,,,,,,,0.01,,Machines/L-Lot-gate/drawings.pdf,9,3.0,
+13,machine,glue,Strain bridge -112 -390,1-VY41-3/350,1,Land 20 Strain bridge -112 -390,,above,,,joint L-Lot-gate-PARK-B003-20,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+14,machine,lay down,Land 19 Strain bridge -112 -520,L-Lot-gate_018,1,,,,,,,,,,,,,0.01,,Machines/L-Lot-gate/drawings.pdf,9,3.0,
+15,machine,glue,Strain bridge -112 -520,1-VY41-3/350,1,Land 19 Strain bridge -112 -520,,above,,,joint L-Lot-gate-PARK-B002-19,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+16,machine,lay down,Reader,IMX335-USB,1,,,,,,,,,,,,,0.02,,,,3.0,
+17,machine,glue,Light,PART OF ANOTHER ITEM,1,Reader,,the front,,,joint L-Lot-gate-E021,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+18,machine,put in place,Lens,PART OF ANOTHER ITEM,1,Reader,,the front,,,,,,,,,,0.01,,,,3.0,
+19,machine,take from the bench,drive Servo linear guide,,,,,,,,,,,,,,,3.99,,,,3.0,
+20,machine,screw on,bracket J248 (unit of Servo linear guide),J248,1,unit of Servo linear guide,,above,2 x M5x12,2,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.22,,Stages/brackets.pdf,251,1.7,threads of the bought part
+21,machine,lay down,Foot,L-Lot-gate_001,1,,,,,,,,,,,,,3.46,,Parts/weldments.pdf,24,3.0,
+22,machine,screw on,Top rail 70,L-Lot-gate_012,1,Foot,,above,2 x M4x20,2,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.49,,Machines/L-Lot-gate/drawings.pdf,5,1.7,
+23,machine,screw on,bracket J246 (carriage of Servo linear guide),J246,1,carriage of Servo linear guide,,the front,1 x M5x16 with washers 1 mm,1,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.18,,Stages/brackets.pdf,249,1.4,threads of the bought part
+24,machine,more screws,J246,,,carriage of Servo linear guide,,,1 x M5x12,1,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
+25,machine,screw on,bracket J247 (unit of Servo linear guide),J247,1,unit of Servo linear guide,,the front,2 x M5x10,2,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.22,,Stages/brackets.pdf,250,1.7,threads of the bought part
+26,machine,screw on,bracket J247 (unit of Servo linear guide),,,Top rail 70,"bracket J246 (carriage of Servo linear guide), bracket J248 (unit of Servo linear guide), drive Servo linear guide",above,4 x M3x12,4,brackets 5,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,4.62,,,,2.4,
+27,machine,more screws,J247,,,J248,,,2 x M3x12,2,brackets 6,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
+28,machine,screw on,Sole plate,L-Lot-gate_017,1,Foot,,the front,24 x M4x10,24,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,4.03,,Machines/L-Lot-gate/drawings.pdf,8,9.4,
+29,machine,put in place,Receipt controller,SC1176,1,Foot,,the front,,,,,,,,,,1.94,,,,3.0,
+30,machine,screw on,Land 20 Strain bridge -112 -390,,,Sole plate,Strain bridge -112 -390,above,1 x M4x12,1,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,
+31,machine,screw on,Land 22 Strain bridge 111 -390,,,Sole plate,Strain bridge 111 -390,above,1 x M4x12,1,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,
+32,machine,screw on,Land 21 Strain bridge 111 -520,,,Sole plate,Strain bridge 111 -520,above,1 x M4x12,1,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,
+33,machine,screw on,Land 19 Strain bridge -112 -520,,,Sole plate,Strain bridge -112 -520,above,1 x M4x12,1,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,
+34,machine,screw on,Top rail -90,L-Lot-gate_011,1,Foot,,above,2 x M4x20,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.49,,Machines/L-Lot-gate/drawings.pdf,4,1.7,
+35,machine,screw on,Guide support,L-Lot-gate_008,1,Top rail 70,,the front,2 x M2.5x12,2,brackets 13,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.56,,Machines/L-Lot-gate/drawings.pdf,3,2.0,
+36,machine,more screws,Column 70 45,,,Top rail 70,,,1 x M4x20,1,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,
+37,machine,put in place,motor of Servo linear guide,,,drive Servo linear guide,,above,,,,,,,,,,0.75,,,,3.0,
+38,machine,screw on,Tie,L-Lot-gate_007,1,Guide support,,the back,2 x M2.5x12,2,brackets 15,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.11,,Machines/L-Lot-gate/drawings.pdf,2,2.0,
+39,machine,more screws,Column -90 -285,,,Top rail -90,,,2 x M4x20,2,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+40,machine,more screws,Tie,,,Top rail 70,,,2 x M2.5x12,2,brackets 17,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,1.0,
+41,machine,lay down,Scanner boom,L-Lot-gate_016,1,,,,,,,,,,,,,0.25,,Machines/L-Lot-gate/drawings.pdf,7,3.0,
+42,machine,screw on,Camera bracket,L-Lot-gate_015,1,Scanner boom,,the front,2 x M4x12,2,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.03,,Machines/L-Lot-gate/drawings.pdf,6,1.7,
+43,machine,screw on,Reader,,,Camera bracket,"Lens, Light",the front,2 x M4x10,2,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.4,243 (medium),,,0.05,,,,1.7,
+44,machine,more screws,Foot,,,Receipt controller,,,6 x M4x10,6,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.1,brackets.csv has no row for these screws
+45,machine,more screws,Lens,,,Light,,,2 x M2.5x8,2,not in brackets.csv 1,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,1.0,brackets.csv has no row for these screws
+46,machine,more screws,Lens,,,Reader,,,1 x M4x8,1,not in brackets.csv 2,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.3,brackets.csv has no row for these screws
+47,wiring,run and connect the wires,L-Lot-gate,,,,,,,,,,,,,,,,,Machines/L-Lot-gate/schematic.pdf,1,0,wire by wire after Machines/L-Lot-gate/wires.csv. Pull and prove each one

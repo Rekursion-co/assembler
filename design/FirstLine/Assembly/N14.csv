@@ -1,0 +1,158 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H168 of camera,H168,1,camera,,,,,,,,,,,,0.00,,Holders/shapes.json,H168,3.0,bond 2
+2,bench: sensors,sensor into its holder,holder H169 of force cell,H169,1,force cell,,,,,,,,,,,,0.02,,Holders/holders.pdf,37,3.0,thread 2
+3,bench: drive -408 linear motor,lay down,rail bar of -408 linear motor,N14_Y2_-408_linear_motor_rail,1,,,,,,,,,,,,,1.06,,Stages/drives.pdf,390,3.0,"drawn steel, 25 threads M3 every 25 mm for the rail, first at 5.0 mm"
+4,bench: drive -408 linear motor,fit,rail of -408 linear motor,MGN12 rail 634 mm,1,rail bar of -408 linear motor,,,,,,,,,,,,,,,,2.0,634 mm
+5,bench: drive -408 linear motor,fit,carriage of -408 linear motor,MGN12H carriage,2,rail bar of -408 linear motor,,,,,,,,,,,,,,,,2.0,two on one plate
+6,bench: drive -408 linear motor,fit,gearbox of -408 linear motor,EG17-G5,1,rail bar of -408 linear motor,,,,,,,,,,,,,,,,2.0,5:1
+7,bench: drive -408 linear motor,glue in,reducing bush of -408 linear motor,N14_Y2_-408_linear_motor_reducing_bush_11,1,rail bar of -408 linear motor,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,391,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
+8,bench: drive -408 linear motor,fit,motor of -408 linear motor,CS-42 (42CME08-BZ),1,rail bar of -408 linear motor,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+9,bench: drive -408 linear motor,fit,rack of -408 linear motor,N14_Y2_-408_linear_motor_rack,1,rail bar of -408 linear motor,,,,,,,,,,,,0.49,,Stages/drives.pdf,389,3.0,"module 1 rack, cut to length, mounting holes drilled"
+10,bench: drive -408 linear motor,fit,rack of -408 linear motor,CALB-C2-JQ-1.0-500-GA,1,rail bar of -408 linear motor,,,,,,,,,,,,,,,,2.0,"module 1, cut to 534 mm, own mounting holes"
+11,bench: drive -408 linear motor,fit,pinion of -408 linear motor,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of -408 linear motor,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+12,bench: drive -408 linear motor,screw together,rail bar of -408 linear motor,,,bench: drive -408 linear motor,,,25 x M3,25,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,8.8,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+13,bench: drive -408 linear motor,drive complete,drive -408 linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+14,bench: drive 408 linear motor,lay down,rail bar of 408 linear motor,N14_Y2_408_linear_motor_rail,1,,,,,,,,,,,,,0.73,,Stages/drives.pdf,393,3.0,"drawn steel, 30 threads M3 every 20 mm for the rail, first at 5.0 mm"
+15,bench: drive 408 linear motor,fit,rail of 408 linear motor,MGN9 rail 597 mm,1,rail bar of 408 linear motor,,,,,,,,,,,,,,,,2.0,597 mm
+16,bench: drive 408 linear motor,fit,carriage of 408 linear motor,MGN9C carriage,2,rail bar of 408 linear motor,,,,,,,,,,,,,,,,2.0,two on one plate
+17,bench: drive 408 linear motor,fit,gearbox of 408 linear motor,EG17-G5,1,rail bar of 408 linear motor,,,,,,,,,,,,,,,,2.0,5:1
+18,bench: drive 408 linear motor,glue in,reducing bush of 408 linear motor,N14_Y2_408_linear_motor_reducing_bush_12,1,rail bar of 408 linear motor,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,394,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
+19,bench: drive 408 linear motor,fit,motor of 408 linear motor,CS-42 (42CME08-BZ),1,rail bar of 408 linear motor,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+20,bench: drive 408 linear motor,fit,rack of 408 linear motor,N14_Y2_408_linear_motor_rack,1,rail bar of 408 linear motor,,,,,,,,,,,,0.49,,Stages/drives.pdf,392,3.0,"module 1 rack, cut to length, mounting holes drilled"
+21,bench: drive 408 linear motor,fit,rack of 408 linear motor,CALB-C2-JQ-1.0-500-GA,1,rail bar of 408 linear motor,,,,,,,,,,,,,,,,2.0,"module 1, cut to 534 mm, own mounting holes"
+22,bench: drive 408 linear motor,fit,pinion of 408 linear motor,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of 408 linear motor,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+23,bench: drive 408 linear motor,screw together,rail bar of 408 linear motor,,,bench: drive 408 linear motor,,,30 x M3,30,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,10.5,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+24,bench: drive 408 linear motor,drive complete,drive 408 linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+25,bench: drive X motor,lay down,linear unit of X motor,JKK60-5-C-400-A1-F0,1,,,,,,,,,,,,,,,,,2.0,"400.0 mm rail, 310.0 mm stroke, 5.0 mm lead"
+26,bench: drive X motor,fit,motor plate of X motor,N14_X1_X_motor_motor_plate,1,linear unit of X motor,,,,,,,,,,,,0.07,,Stages/drives.pdf,387,3.0,"aluminium 8 mm, bore 28 H7 for the bearing sleeve, four holes for M4x10 on a 40 mm circle, 45 degrees from the base. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+27,bench: drive X motor,glue in,bearing sleeve of X motor,N14_X1_X_motor_bearing_sleeve,1,linear unit of X motor,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.02,,Stages/drives.pdf,385,5.0,"aluminium, turned: 28 h6 for the motor plate, 28 g6 for the housing of the unit, bore 16 H7 x 14.2 mm for two 688 bearings with a 4.2 mm ring between them. Glued in"
+28,bench: drive X motor,press in,pulley bearing of X motor,688ZZ,2,linear unit of X motor,,,,,,,,,,,,,,,,4.0,"8x16x5 mm, for the pulley shaft"
+29,bench: drive X motor,fit,pulley shaft of X motor,N14_X1_X_motor_pulley_shaft,1,linear unit of X motor,,,,,,,,,,,,0.02,,Stages/drives.pdf,388,3.0,"steel, ground rod 8 h6, both ends chamfered. Carries the pulley"
+30,bench: drive X motor,fit,motor of X motor,CS-42 (42CME08-BZ),1,linear unit of X motor,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+31,bench: drive X motor,fit,coupling of X motor,CXJH-C-D19-d8-e8,1,linear unit of X motor,,,,,,,,,,,,,,,,2.0,pulley shaft 8 mm to screw 8 mm
+32,bench: drive X motor,fit,pulley of X motor,CBTH-AH1-S3M100-20-d5,1,linear unit of X motor,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+33,bench: drive X motor,fit,pulley of X motor,CBTH-AH1-S3M100-20-d8,1,linear unit of X motor,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the pulley shaft"
+34,bench: drive X motor,put the belt on,belt of X motor,CDTC-P1-S3M-100-168,1,linear unit of X motor,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.4 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 54 mm, the model has 54.0 mm"
+35,bench: drive X motor,fit,belt cover of X motor,N14_X1_X_motor_belt_cover,1,linear unit of X motor,,,,,,,,,,,,0.02,,Stages/drives.pdf,386,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+36,bench: drive X motor,screw together,small part of X motor: screw M4x10 ISO 4762,screw M4x10 ISO 4762,4,bench: drive X motor,,,4 x M4x10 ISO 4762,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,standard part of the motor end
+37,bench: drive X motor,screw together,small part of X motor: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive X motor,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+38,bench: drive X motor,screw together,small part of X motor: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive X motor,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+39,bench: drive X motor,drive complete,drive X motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+40,bench: drive brake drive,lay down,rail bar of brake drive,N14_Z3_brake_drive_rail,1,,,,,,,,,,,,,0.12,,Stages/drives.pdf,396,3.0,"aluminium 6082, 14 threads M3 every 20 mm for the rail, first at 5.0 mm"
+41,bench: drive brake drive,fit,rail of brake drive,MGN9 rail 271 mm,1,rail bar of brake drive,,,,,,,,,,,,,,,,2.0,271 mm
+42,bench: drive brake drive,fit,carriage of brake drive,MGN9C carriage,1,rail bar of brake drive,,,,,,,,,,,,,,,,2.0,
+43,bench: drive brake drive,fit,gearbox of brake drive,MGL17-G5,1,rail bar of brake drive,,,,,,,,,,,,,,,,2.0,5:1
+44,bench: drive brake drive,fit,motor of brake drive,CS-42 (42CME08-BZ),1,rail bar of brake drive,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+45,bench: drive brake drive,fit,rack of brake drive,N14_Z3_brake_drive_rack,1,rail bar of brake drive,,,,,,,,,,,,0.24,,Stages/drives.pdf,395,3.0,"module 1 rack, cut to length, mounting holes drilled"
+46,bench: drive brake drive,fit,rack of brake drive,CALB-C2-JQ-1.0-500-GA,1,rail bar of brake drive,,,,,,,,,,,,,,,,2.0,"module 1, cut to 258 mm, own mounting holes"
+47,bench: drive brake drive,fit,pinion of brake drive,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of brake drive,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
+48,bench: drive brake drive,screw together,rail bar of brake drive,,,bench: drive brake drive,,,14 x M3,14,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,4.9,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+49,bench: drive brake drive,drive complete,drive brake drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+50,bench: unit N14_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",4,,,,,,,,,,,,,,,,,2.0,
+51,bench: unit N14_cups,fit,sealing washer G1/8,sealing washer G1/8,4,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
+52,bench: unit N14_cups,unit complete,unit N14_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+53,machine,take from the bench,drive 408 linear motor,,,,,,,,,,,,,,,0.77,,,,3.0,
+54,machine,put in place,rack of 408 linear motor,,,drive 408 linear motor,,the front,,,,,,,,,,0.49,,,,3.0,
+55,machine,take from the bench,drive -408 linear motor,,,,,,,,,,,,,,,1.14,,,,3.0,
+56,machine,put in place,rack of -408 linear motor,,,drive -408 linear motor,,above,,,,,,,,,,0.49,,,,3.0,
+57,machine,put in place,pinion of 408 linear motor,,,drive 408 linear motor,,the front,,,,,,,,,,0.03,,,,3.0,
+58,machine,put in place,pinion of -408 linear motor,,,drive -408 linear motor,,above,,,,,,,,,,0.03,,,,3.0,
+59,machine,take from the bench,drive X motor,,,,,,,,,,,,,,,5.04,,,,5.0,
+60,machine,put in place,motor of X motor,,,drive X motor,,above,,,,,,,,,,0.11,,,,3.0,
+61,machine,put in place,cover of X motor,,,drive X motor,,above,,,,,,,,,,0.02,,,,3.0,
+62,machine,take from the bench,drive brake drive,,,,,,,,,,,,,,,1.52,,,,3.0,
+63,machine,put in place,band of brake drive,,,drive brake drive,,around it,,,,,,,,,,0.03,,,,3.0,
+64,machine,put in place,rail of brake drive,,,drive brake drive,,above,,,,,,,,,,0.13,,,,3.0,
+65,machine,put in place,rack of brake drive,,,drive brake drive,,above,,,,,,,,,,0.24,,,,3.0,
+66,machine,lay down,bracket J402 (tie to the new piece of brake drive),J402,1,,,,,,,,,,,,,0.09,,Stages/brackets.pdf,406,3.0,
+67,machine,glue,pressure switch 74,DPS-301,1,bracket J402 (tie to the new piece of brake drive),,the front,,,brackets 6,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 8x8 mm. Leave it overnight"
+68,machine,join,bracket J399 (motor of brake drive),J399,1,drive brake drive,,the front,,,brackets 5,,,,,,,0.29,,Stages/brackets.pdf,403,3.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+69,machine,lay down,bracket J396 (carriage of brake drive),J396,1,,,,,,,,,,,,,0.20,,Stages/brackets.pdf,400,3.0,
+70,machine,glue,arm 22,N14_026,1,bracket J396 (carriage of brake drive),,above,,,brackets 4,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,Machines/N14/drawings.pdf,11,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x24 mm. Leave it overnight"
+71,machine,"drill, ream and press in the dowels",J396,dowel pin 3 mm,2,arm 22,,,,,brackets 4,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+72,machine,glue,bracket J393 (motor of 408 linear motor),J393,1,drive 408 linear motor,,above,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.15,,Stages/brackets.pdf,397,5.0,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 20x29 mm. Leave it overnight"
+73,machine,glue,bracket J391 (motor of -408 linear motor),J391,1,drive -408 linear motor,,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.22,,Stages/brackets.pdf,395,5.0,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 29x30 mm. Leave it overnight"
+74,machine,glue,bracket J389 (tie to unit of X motor of X motor),J389,1,drive X motor,,above,,,brackets 8,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,393,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 18x32 mm. Leave it overnight"
+75,machine,screw on,bracket J388 (unit of X motor),J388,1,unit of X motor,,the front,2 x M5x12,2,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.19,,Stages/brackets.pdf,392,1.7,threads of the bought part
+76,machine,glue,arm 22,,,bracket J389 (tie to unit of X motor of X motor),bracket J396 (carriage of brake drive),above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.32,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x28 mm. Leave it overnight"
+77,machine,"drill, ream and press in the dowels",J389,dowel pin 3 mm,2,arm 22,,,,,brackets 1,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+78,machine,screw on,bracket J390 (carriage of -408 linear motor),J390,1,carriage of -408 linear motor,,above,4 x M3x10,4,brackets 9,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.23,,Stages/brackets.pdf,394,2.4,threads of the bought part
+79,machine,more screws,J390,,,carriage of -408 linear motor,,,4 x M3x12,4,brackets 9,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,1.4,threads of the bought part
+80,machine,screw on,bracket J400 (rail of brake drive),J400,1,rail of brake drive,,above,2 x M4x12,2,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.37,,Stages/brackets.pdf,404,1.7,
+81,machine,with it,bracket J401 (rail of brake drive),J401,1,,,,,,,,,,,,,0.16,,Stages/brackets.pdf,405,3.0,
+82,machine,lay down,Sole plate,N14_030,1,,,,,,,,,,,,,19.47,two people or crane,Machines/N14/drawings.pdf,14,5.0,
+83,machine,screw on,Land 6 right pocket 1,N14_034,1,Sole plate,,above,2 x M4x20,2,brackets 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N14/drawings.pdf,15,1.7,
+84,machine,screw on,Land 5 right pocket -1,N14_033,1,Sole plate,,above,2 x M4x20,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N14/drawings.pdf,15,1.7,
+85,machine,screw on,Land 2 left pocket -1,N14_031,1,Sole plate,,above,2 x M4x20,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N14/drawings.pdf,15,1.7,
+86,machine,screw on,Land 3 left pocket 1,N14_032,1,Sole plate,,above,2 x M4x20,2,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N14/drawings.pdf,15,1.7,
+87,machine,screw on,bracket J386 (carriage of X motor),J386,1,carriage of X motor,,above,1 x M5x12,1,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.42,,Stages/brackets.pdf,390,1.4,threads of the bought part
+88,machine,more screws,J386,,,carriage of X motor,,,2 x M5x16,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,threads of the bought part
+89,machine,screw on,bracket J387 (unit of X motor),J387,1,unit of X motor,,the left,2 x M5x10,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.55,,Stages/brackets.pdf,391,1.7,threads of the bought part
+90,machine,screw on,arm -22,N14_025,1,bracket J387 (unit of X motor),,above,3 x M5x16,3,brackets 17,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.11,,Machines/N14/drawings.pdf,10,2.0,
+91,machine,more screws,J387,,,arm -22,,,1 x M5x20,1,brackets 17,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+92,machine,more screws,J387,,,J388,,,2 x M5x12,2,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+93,machine,screw on,cap 336,N14_023,1,bracket J390 (carriage of -408 linear motor),,above,4 x M5x12,4,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.46,,Machines/N14/drawings.pdf,9,2.4,
+94,machine,glue,web,N14_027,1,cap 336,,above,,,joint N14-E019,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.58,,Machines/N14/drawings.pdf,12,5.0,
+95,machine,screw on,Land 11 -408 Y track,N14_039,1,rack of -408 linear motor,,the front,4 x M5x20,4,brackets 20,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,1.22,,Machines/N14/drawings.pdf,17,2.4,
+96,machine,screw on,-408 post -272,N14_001,1,rack of -408 linear motor,,the front,2 x M5x20,2,brackets 21,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.01,,Machines/N14/drawings.pdf,1,1.7,
+97,machine,more screws,J391,,,J390,,,2 x M3x12,2,brackets 22,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+98,machine,more screws,rail of -408 linear motor,,,Land 11 -408 Y track,,,4 x M5x16,4,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+99,machine,screw on,bracket J392 (carriage of 408 linear motor),J392,1,carriage of 408 linear motor,,above,6 x M3x10,6,brackets 24,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.13,,Stages/brackets.pdf,396,3.1,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+100,machine,more screws,J392,,,carriage of 408 linear motor,,,2 x M3x12,2,brackets 24,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+101,machine,screw on,Land 17 408 Y track,N14_041,1,rack of 408 linear motor,,above,4 x M5x20,4,brackets 25,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,1.22,,Machines/N14/drawings.pdf,18,2.4,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+102,machine,screw on,408 post -272,N14_003,1,rack of 408 linear motor,,the front,2 x M5x20,2,brackets 26,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.01,,Machines/N14/drawings.pdf,3,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+103,machine,more screws,J393,,,J392,,,2 x M3x12,2,brackets 27,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+104,machine,screw on,bracket J394 (rail of 408 linear motor),J394,1,rail of 408 linear motor,,the front,3 x M5x12,3,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.08,,Stages/brackets.pdf,398,2.0,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+105,machine,more screws,rail of 408 linear motor,,,J394,,,1 x M5x16,1,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+106,machine,more screws,J394,,,408 post -272,,,3 x M5x16,3,brackets 29,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.0,
+107,machine,more screws,J394,,,408 post -272,,,1 x M5x20,1,brackets 29,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+108,machine,screw on,bracket J395 (rail of 408 linear motor),J395,1,rail of 408 linear motor,,the left,2 x M5x12,2,brackets 30,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.08,,Stages/brackets.pdf,399,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+109,machine,more screws,rail of 408 linear motor,,,J395,,,2 x M5x16,2,brackets 30,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,"finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+110,machine,fix the first rail,408 linear motor,,,-408 linear motor,,,,,brackets 31,,,,,,,,,,,15,pair N14/Y2: only -408 linear motor: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.009 mm in 100 mm
+111,machine,run the travel,408 linear motor,,,-408 linear motor,,,,,brackets 32,,,,,,,,,,,15,"pair N14/Y2: drives without power, a lift held from below. 408 linear motor is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. 408 linear motor finds its own place"
+112,machine,tighten the second rail,408 linear motor,,,-408 linear motor,,,,,brackets 33,,,,,,,,,,,15,"pair N14/Y2: stop the driven part at each screw place of 408 linear motor and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+113,machine,shim,408 linear motor,,,-408 linear motor,,,,,brackets 34,,,,,,,,,,,15,"pair N14/Y2: dial gauge on the driven part: error over the travel at most 0.009 mm. Fill what is left under 408 linear motor with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of -408 linear motor"
+114,machine,glue,408 linear motor,,,-408 linear motor,,,,,brackets 35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N14/Y2: last of all: a bead of toughened epoxy along the edges of 408 linear motor and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+115,machine,screw on,408 post 252,N14_004,1,bracket J395 (rail of 408 linear motor),,the right,3 x M5x16,3,brackets 36,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.01,,Machines/N14/drawings.pdf,4,2.0,
+116,machine,more screws,408 post 252,,,J395,,,1 x M5x20,1,brackets 36,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+117,machine,screw on,carriage of brake drive,,,bracket J396 (carriage of brake drive),"bracket J399 (motor of brake drive), bracket J400 (rail of brake drive)",above,2 x M3x10,2,brackets 37,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,2.58,,,,1.7,threads of the bought part
+118,machine,more screws,J396,,,carriage of brake drive,,,2 x M3x12,2,brackets 37,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,threads of the bought part
+119,machine,screw on,bracket J397 (rack of brake drive),J397,1,rack of brake drive,,above,2 x M5x16,2,brackets 38,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,401,1.7,
+120,machine,more screws,J397,,,J396,,,2 x M4x16,2,brackets 39,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+121,machine,screw on,bracket J398 (rack of brake drive),J398,1,rack of brake drive,,the front,2 x M3x12,2,brackets 40,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,402,1.7,
+122,machine,more screws,J398,,,J397,,,2 x M4x16,2,brackets 41,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+123,machine,screw on,plenum,N14_015,1,bracket J399 (motor of brake drive),,the front,2 x M4x12,2,brackets 42,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.20,,Machines/N14/drawings.pdf,7,1.7,
+124,machine,more screws,J401,,,rail of brake drive,,,2 x M4x16,2,brackets 43,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+125,machine,screw on,bracket J402 (tie to the new piece of brake drive),,,rail of brake drive,pressure switch 74,the right,1 x M5x20,1,brackets 44,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,,,1.4,
+126,machine,more screws,J402,,,rail of brake drive,,,1 x M5x12,1,brackets 44,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+127,machine,hold in place,Land 17 408 Y track,N14_042,1,Sole plate,,above,,,,,,,,,,1.22,,Machines/N14/drawings.pdf,18,3.0,
+128,machine,screw on,Land 17 408 Y track,,,Sole plate,"408 post -272, 408 post 252, bracket J392 (carriage of 408 linear motor), bracket J393 (motor of 408 linear motor), bracket J394 (rail of 408 linear motor), bracket J395 (rail of 408 linear motor), drive 408 linear motor",above,4 x M4x12,4,brackets 45,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,6.99,,,,4.4,
+129,machine,hold in place,Land 11 -408 Y track,N14_040,1,Sole plate,,above,,,,,,,,,,1.22,,Machines/N14/drawings.pdf,17,3.0,
+130,machine,screw on,Land 11 -408 Y track,,,Sole plate,"-408 post -272, bracket J390 (carriage of -408 linear motor), bracket J391 (motor of -408 linear motor), cap 336, drive -408 linear motor, web",above,4 x M4x12,4,brackets 46,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,6.38,,,,4.4,
+131,machine,hold in place,Land 4 right,N14_038,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/N14/drawings.pdf,16,3.0,
+132,machine,screw on,Land 4 right,N14_037,1,Sole plate,,above,4 x M4x20,4,brackets 47,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.72,,Machines/N14/drawings.pdf,16,2.4,
+133,machine,hold in place,Land 1 left,N14_036,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/N14/drawings.pdf,16,3.0,
+134,machine,screw on,Land 1 left,N14_035,1,Sole plate,,above,4 x M4x20,4,brackets 48,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.72,,Machines/N14/drawings.pdf,16,2.4,
+135,machine,more screws,Sole plate,,,408 pad 252,,,2 x M4x10,2,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+136,machine,screw on,-408 post 252,N14_002,1,Sole plate,,the left,2 x M4x10,2,brackets 50,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.01,,Machines/N14/drawings.pdf,2,1.7,
+137,machine,screw on,left pocket 1,N14_006,1,Land 3 left pocket 1,,above,2 x M2.5x12,2,brackets 51,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.01,,Machines/N14/drawings.pdf,5,2.0,
+138,machine,screw on,left pocket -1,N14_005,1,Land 2 left pocket -1,,above,2 x M2.5x12,2,brackets 52,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.01,,Machines/N14/drawings.pdf,5,2.0,
+139,machine,screw on,right pocket 1,N14_008,1,Land 6 right pocket 1,,above,2 x M2.5x12,2,brackets 53,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.01,,Machines/N14/drawings.pdf,5,2.0,
+140,machine,screw on,right pocket -1,N14_007,1,Land 5 right pocket -1,,above,2 x M2.5x12,2,brackets 54,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.01,,Machines/N14/drawings.pdf,5,2.0,
+141,machine,more screws,Sole plate,,,408 pad -272,,,2 x M4x10,2,brackets 55,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+142,machine,more screws,Sole plate,,,-408 pad -272,,,2 x M4x10,2,brackets 56,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+143,machine,screw on,cap 391,N14_028,1,web,,above,9 x M2x8,9,brackets 57,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.22,222 (low),,,0.46,,Machines/N14/drawings.pdf,13,5.7,
+144,machine,screw on,force cell,FX293X-100A-0050-L,1,plenum,,the front,2 x M4x10,2,brackets 58,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.4,243 (medium),,,0.04,,,,1.7,
+145,machine,lay down,camera,IMX335-USB,1,,,,,,,,,,,,,0.02,,,,3.0,
+146,machine,screw on,camera bracket,N14_022,1,camera,,above,2 x M4x10,2,brackets 59,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,243 (medium),,,0.02,,Machines/N14/drawings.pdf,8,1.7,
+147,machine,fit after its drawing,cup -74 -20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
+148,machine,fit after its drawing,cup -74 20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
+149,machine,fit after its drawing,cup 74 -20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
+150,machine,fit after its drawing,cup 74 20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
+151,machine,fit after its drawing,pressure switch -74,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
+152,machine,fit after its drawing,-408 Y track,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,0.41,,,,3.0,
+153,machine,fit after its drawing,408 Y track,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,0.41,,,,3.0,
+154,machine,fit after its drawing,X track,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,0.17,,,,3.0,
+155,tools and test pieces,lay in,left,N14_009,1,,,,,,,,,,,,,0.83,,Machines/N14/drawings.pdf,6,3.0,not fastened to the machine
+156,tools and test pieces,lay in,right,N14_010,1,,,,,,,,,,,,,0.83,,Machines/N14/drawings.pdf,6,3.0,not fastened to the machine
+157,wiring,run and connect the wires,N14,,,,,,,,,,,,,,,,,Machines/N14/schematic.pdf,1,0,wire by wire after Machines/N14/wires.csv. Pull and prove each one

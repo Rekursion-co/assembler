@@ -1,0 +1,130 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H136 of probe0,H136,1,probe0,,,,,,,,,,,,0.00,,Holders/shapes.json,H136,3.0,thread 1
+2,bench: sensors,sensor into its holder,holder H137 of probe1,H137,1,probe1,,,,,,,,,,,,0.00,,Holders/shapes.json,H137,3.0,thread 1
+3,bench: sensors,sensor into its holder,holder H138 of probe2,H138,1,probe2,,,,,,,,,,,,0.00,,Holders/shapes.json,H138,3.0,thread 1
+4,bench: sensors,sensor into its holder,holder H139 of strobed camera,H139,1,strobed camera,,,,,,,,,,,,0.08,,Holders/shapes.json,H139,3.0,thread 2
+5,bench: drive X cam box,lay down,whole actuator of X cam box,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+6,bench: drive X cam box,fit,housing of X cam box,N04_X2_X_cam_box_housing,1,whole actuator of X cam box,,,,,,,,,,,,0.19,,Slides/drawings.pdf,148,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+7,bench: drive X cam box,fit,slider camX of X cam box,N04_X2_X_cam_box_slider_camX,1,whole actuator of X cam box,,,,,,,,,,,,0.02,,Slides/drawings.pdf,151,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+8,bench: drive X cam box,fit,keeper camX 2 of X cam box,N04_X2_X_cam_box_keeper_camX_2,1,whole actuator of X cam box,,,,,,,,,,,,0.00,,Slides/drawings.pdf,150,3.0,Keeper strip. Shim with foil until the slider runs without play.
+9,bench: drive X cam box,fit,keeper camX 1 of X cam box,N04_X2_X_cam_box_keeper_camX_1,1,whole actuator of X cam box,,,,,,,,,,,,0.00,,Slides/drawings.pdf,149,3.0,Keeper strip. Shim with foil until the slider runs without play.
+10,bench: drive X cam box,drive complete,drive X cam box,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+11,bench: drive Y cam box,lay down,whole actuator of Y cam box,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+12,bench: drive Y cam box,fit,housing of Y cam box,N04_Y5_Y_cam_box_housing,1,whole actuator of Y cam box,,,,,,,,,,,,0.25,,Slides/drawings.pdf,158,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+13,bench: drive Y cam box,fit,slider camY of Y cam box,N04_Y5_Y_cam_box_slider_camY,1,whole actuator of Y cam box,,,,,,,,,,,,0.02,,Slides/drawings.pdf,160,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+14,bench: drive Y cam box,fit,keeper camY 2 of Y cam box,N04_Y5_Y_cam_box_keeper_camY_2,1,whole actuator of Y cam box,,,,,,,,,,,,0.01,,Slides/drawings.pdf,159,3.0,Keeper strip. Shim with foil until the slider runs without play.
+15,bench: drive Y cam box,drive complete,drive Y cam box,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+16,bench: drive cross guide,lay down,linear unit of cross guide,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+17,bench: drive cross guide,fit,motor plate of cross guide,"flange for a 42 mm step motor, comes with the unit",1,linear unit of cross guide,,,,,,,,,,,,,,,,2.0,name this flange in the order
+18,bench: drive cross guide,fit,motor of cross guide,CS-42 (42CME06),1,linear unit of cross guide,,,,,,,,,,,,,,Motors/README.md,,2.0,
+19,bench: drive cross guide,fit,coupling of cross guide,CXJH-C-D25-d5-e8,1,linear unit of cross guide,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+20,bench: drive cross guide,drive complete,drive cross guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+21,bench: drive encoded belt brake,lay down,rail bar of encoded belt brake,N04_Y3_encoded_belt_brake_rail,1,,,,,,,,,,,,,0.56,,Stages/drives.pdf,318,3.0,"drawn steel, 22 threads M3 every 20 mm for the rail, first at 5.0 mm"
+22,bench: drive encoded belt brake,fit,rail of encoded belt brake,MGN9 rail 447 mm,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,447 mm
+23,bench: drive encoded belt brake,fit,carriage of encoded belt brake,MGN9C carriage,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,
+24,bench: drive encoded belt brake,fit,fixed block of encoded belt brake,N04_Y3_encoded_belt_brake_fixed_block,1,rail bar of encoded belt brake,,,,,,,,,,,,0.07,,Stages/drives.pdf,314,3.0,"aluminium 6082, pocket 22 H6 x 14 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 27.4 mm circle, turned 0 degrees from the corners"
+25,bench: drive encoded belt brake,press in,screw bearing of encoded belt brake,BCUC-708-DB,2,rail bar of encoded belt brake,,,,,,,,,,,,,,,,4.0,"matched pair, back to back on the 8 mm journal at the motor"
+26,bench: drive encoded belt brake,fit,ball screw and nut of encoded belt brake,BPGF-C5-10-10,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,"ordered cut for 410.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+27,bench: drive encoded belt brake,fit,nut of encoded belt brake,N04_Y3_encoded_belt_brake_nut,1,rail bar of encoded belt brake,,,,,,,,,,,,0.05,,Stages/drives.pdf,317,3.0,"aluminium 7075, bore 24.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M4 x 8 on a 32.4 mm circle, turned 20 degrees from the corners"
+28,bench: drive encoded belt brake,fit,free block of encoded belt brake,N04_Y3_encoded_belt_brake_free_block,1,rail bar of encoded belt brake,,,,,,,,,,,,0.03,,Stages/drives.pdf,315,3.0,"aluminium 6082, bore 22 H6 x 7 mm on the outside for one 708 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+29,bench: drive encoded belt brake,press in,free screw bearing of encoded belt brake,BCUC-708-DB,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,4.0,8 mm journal
+30,bench: drive encoded belt brake,fit,motor plate of encoded belt brake,N04_Y3_encoded_belt_brake_motor_plate,1,rail bar of encoded belt brake,,,,,,,,,,,,0.06,,Stages/drives.pdf,316,3.0,"aluminium 8 mm, closes the bearing pocket: hole 18.5 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+31,bench: drive encoded belt brake,fit,motor of encoded belt brake,CS-42 (42CME08-BZ),1,rail bar of encoded belt brake,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+32,bench: drive encoded belt brake,fit,pulley of encoded belt brake,CBTH-AH1-S3M100-20-d5,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+33,bench: drive encoded belt brake,fit,pulley of encoded belt brake,CBTH-AH1-S3M100-20-d6,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 6 mm bore, on the screw"
+34,bench: drive encoded belt brake,put the belt on,belt of encoded belt brake,CDTC-P1-S3M-100-156,1,rail bar of encoded belt brake,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.2 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 48 mm, the model has 48.0 mm"
+35,bench: drive encoded belt brake,fit,small part of encoded belt brake: retaining ring 8 DIN 471,retaining ring 8 DIN 471,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+36,bench: drive encoded belt brake,fit,small part of encoded belt brake: nut M8x1 DIN 934,nut M8x1 DIN 934,1,rail bar of encoded belt brake,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+37,bench: drive encoded belt brake,fit,belt cover of encoded belt brake,N04_Y3_encoded_belt_brake_belt_cover,1,rail bar of encoded belt brake,,,,,,,,,,,,0.02,,Stages/drives.pdf,313,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+38,bench: drive encoded belt brake,screw together,small part of encoded belt brake: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive encoded belt brake,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+39,bench: drive encoded belt brake,screw together,small part of encoded belt brake: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive encoded belt brake,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+40,bench: drive encoded belt brake,screw together,small part of encoded belt brake: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive encoded belt brake,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+41,bench: drive encoded belt brake,screw together,nut of encoded belt brake,,,bench: drive encoded belt brake,,,4 x M4,4,no list has them,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+42,bench: drive encoded belt brake,screw together,rail bar of encoded belt brake,,,bench: drive encoded belt brake,,,22 x M3,22,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,7.7,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+43,bench: drive encoded belt brake,drive complete,drive encoded belt brake,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+44,bench: drive probe slide,lay down,rail bar of probe slide,N04_Z7_probe_slide_rail,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,323,3.0,"aluminium 6082, 3 threads M3 every 20 mm for the rail, first at 5.0 mm"
+45,bench: drive probe slide,fit,rail of probe slide,MGN9 rail 62 mm,1,rail bar of probe slide,,,,,,,,,,,,,,,,2.0,62 mm
+46,bench: drive probe slide,fit,carriage of probe slide,MGN9C carriage,1,rail bar of probe slide,,,,,,,,,,,,,,,,2.0,
+47,bench: drive probe slide,fit,fixed block of probe slide,N04_Z7_probe_slide_fixed_block,1,rail bar of probe slide,,,,,,,,,,,,0.03,,Stages/drives.pdf,321,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 25 degrees from the corners"
+48,bench: drive probe slide,press in,screw bearing of probe slide,BCUC-706-DF,2,rail bar of probe slide,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+49,bench: drive probe slide,fit,ball screw and nut of probe slide,"own screw S15, 8 x 2, 89 mm",1,rail bar of probe slide,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+50,bench: drive probe slide,fit,nut of probe slide,N04_Z7_probe_slide_nut,1,rail bar of probe slide,,,,,,,,,,,,0.03,,Stages/drives.pdf,322,3.0,"aluminium 7075, bore 16.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 21.4 mm circle, turned 0 degrees from the corners"
+51,bench: drive probe slide,fit,centring ring of probe slide,N04_Z7_probe_slide_centring_ring,1,rail bar of probe slide,,,,,,,,,,,,0.00,,Stages/drives.pdf,319,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+52,bench: drive probe slide,fit,coupling housing of probe slide,N04_Z7_probe_slide_coupling_housing,1,rail bar of probe slide,,,,,,,,,,,,0.11,,Stages/drives.pdf,320,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+53,bench: drive probe slide,fit,motor of probe slide,CS-42 (42CME08-BZ),1,rail bar of probe slide,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+54,bench: drive probe slide,fit,coupling of probe slide,CXJH-C-D19-d5-e5,1,rail bar of probe slide,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+55,bench: drive probe slide,fit,small part of probe slide: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of probe slide,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+56,bench: drive probe slide,screw together,small part of probe slide: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive probe slide,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+57,bench: drive probe slide,screw together,small part of probe slide: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive probe slide,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+58,bench: drive probe slide,screw together,nut of probe slide,,,bench: drive probe slide,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+59,bench: drive probe slide,screw together,rail bar of probe slide,,,bench: drive probe slide,,,3 x M3,3,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.0,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+60,bench: drive probe slide,drive complete,drive probe slide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+61,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,6,bench: small parts of the actuators,,,6 x M3x8 countersunk,6,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,2.1,
+62,machine,take from the bench,drive probe slide,,,,,,,,,,,,,,,0.28,,,,3.0,
+63,machine,put in place,rail of probe slide,,,drive probe slide,,above,,,,,,,,,,0.04,,,,3.0,
+64,machine,take from the bench,drive encoded belt brake,,,,,,,,,,,,,,,3.10,,,,3.0,
+65,machine,put in place,rail of encoded belt brake,,,drive encoded belt brake,,above,,,,,,,,,,0.57,,,,3.0,
+66,machine,lay down,drawbar,N04_015,1,,,,,,,,,,,,,0.49,,Machines/N04/drawings.pdf,10,3.0,
+67,machine,glue,switch magnet,1266205,1,drawbar,,above,,,joint N04-E013,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+68,machine,lay down,base,N04_001,1,,,,,,,,,,,,,9.85,,Machines/N04/drawings.pdf,1,5.0,
+69,machine,put in place,X cam box,,,base,,above,,,,,,,,,,0.21,,,,3.0,
+70,machine,put in place,Y cam box,,,base,,above,,,,,,,,,,0.28,,,,3.0,
+71,machine,put in place,motor of probe slide,,,drive probe slide,,above,,,,,,,,,,0.12,,,,3.0,
+72,machine,put in place,motor of encoded belt brake,,,drive encoded belt brake,,the front,,,,,,,,,,0.06,,,,3.0,
+73,machine,take from the bench,drive cross guide,,,,,,,,,,,,,,,3.99,,,,3.0,
+74,machine,put in place,motor of cross guide,,,drive cross guide,,above,,,,,,,,,,0.75,,,,3.0,
+75,machine,put in place,cover of encoded belt brake,,,drive encoded belt brake,,above,,,,,,,,,,0.02,,,,3.0,
+76,machine,screw on,bracket J298 (carriage of probe slide),J298,1,carriage of probe slide,,above,4 x M3x12,4,brackets 2,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,300,2.4,threads of the bought part
+77,machine,screw on,bracket J293 (carriage of encoded belt brake),J293,1,carriage of encoded belt brake,,above,4 x M3x12,4,brackets 4,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,295,2.4,threads of the bought part
+78,machine,screw on,column,N04_026,1,base,,above,2 x M5x16,2,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,2.27,,Machines/N04/drawings.pdf,15,1.7,
+79,machine,screw on,tower,N04_027,1,base,,above,2 x M4x10,2,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.53,,Machines/N04/drawings.pdf,16,1.7,
+80,machine,screw on,bracket J299 (fixed block of probe slide),J299,1,rail of probe slide,,the right,2 x M3x12,2,brackets 19,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.24,,Stages/brackets.pdf,301,1.7,"before step 7 of brackets.csv, or a part would stand in the way"
+81,machine,screw on,bracket J291 (unit of cross guide),J291,1,unit of cross guide,,above,2 x M5x10,2,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.21,,Stages/brackets.pdf,293,1.7,threads of the bought part
+82,machine,screw on,bracket J291 (unit of cross guide),,,column,drive cross guide,above,1 x M4x12,1,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,4.95,,,,1.4,
+83,machine,more screws,J291,,,column,,,2 x M4x16,2,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+84,machine,more screws,J291,,,column,,,1 x M4x20,1,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+85,machine,screw on,bracket J292 (carriage of cross guide),J292,1,carriage of cross guide,,the front,1 x M5x16 with washers 1 mm,1,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,Stages/brackets.pdf,294,1.4,threads of the bought part
+86,machine,more screws,J292,,,carriage of cross guide,,,1 x M5x16,1,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
+87,machine,screw on,bracket J299 (fixed block of probe slide),,,bracket J292 (carriage of cross guide),"bracket J298 (carriage of probe slide), drive probe slide",the back,2 x M3x12,2,brackets 10,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.74,,,,1.7,
+88,machine,screw on,truck,N04_010,1,bracket J293 (carriage of encoded belt brake),,above,1 x M4x12,1,brackets 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.29,,Machines/N04/drawings.pdf,5,1.4,
+89,machine,more screws,J293,,,truck,,,2 x M4x16,2,brackets 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+90,machine,screw on,bracket J294 (nut of encoded belt brake),J294,1,nut of encoded belt brake,,above,1 x M5x16,1,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.08,,Stages/brackets.pdf,296,1.4,
+91,machine,more screws,J294,,,nut of encoded belt brake,,,1 x M5x20,1,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+92,machine,screw on,drawbar,,,bracket J294 (nut of encoded belt brake),switch magnet,above,1 x M4x12,1,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.49,,,,1.4,
+93,machine,more screws,J294,,,drawbar,,,1 x M4x16,1,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+94,machine,screw on,bracket J295 (rail of encoded belt brake),J295,1,rail of encoded belt brake,,the front,2 x M3x25,2,brackets 14,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.19,,Stages/brackets.pdf,297,1.7,
+95,machine,with it,bracket J297 (free block of encoded belt brake),J297,1,,,,,,,,,,,,,0.06,,Stages/brackets.pdf,299,3.0,
+96,machine,screw on,bracket J296 (fixed block of encoded belt brake),J296,1,fixed block of encoded belt brake,,the front,2 x M3x12,2,brackets 15,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,Stages/brackets.pdf,298,0.7,
+97,machine,more screws,J297,,,free block of encoded belt brake,,,2 x M5x20,2,brackets 16,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+98,machine,more screws,drawbar,,,truck,,,4 x M5x16,4,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,1.4,
+99,machine,more screws,J299,,,fixed block of probe slide,,,2 x M4x16,2,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+100,machine,screw on,Sole plate,N04_030,1,base,,the front,20 x M5x16,20,brackets 20,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,12.76,,Machines/N04/drawings.pdf,18,10.0,
+101,machine,lay down,arm,N04_029,1,,,,,,,,,,,,,0.38,,Machines/N04/drawings.pdf,17,3.0,
+102,machine,screw on,Camera arm return,N04_031,1,arm,,above,2 x M4x20,2,brackets 21,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/N04/drawings.pdf,19,1.7,
+103,machine,screw on,Camera arm return,,,tower,arm,above,2 x M4x16,2,brackets 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.41,,,,1.7,
+104,machine,screw on,drive pedestal,N04_002,1,base,,the front,4 x M4x20,4,brackets 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,4.44,,Machines/N04/drawings.pdf,2,2.4,
+105,machine,screw on,track-85,N04_008,1,base,,the front,5 x M4x20,5,brackets 24,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.56,,Machines/N04/drawings.pdf,4,2.8,
+106,machine,screw on,track75,N04_009,1,base,,the front,5 x M4x20,5,brackets 25,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.56,,Machines/N04/drawings.pdf,4,2.8,
+107,machine,more screws,truck,,,drawbar,,,2 x M4x10,2,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.7,
+108,machine,screw on,strobed camera,IMX335-USB,1,arm,,the front,2 x M4x12,2,brackets 27,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,,,,0.26,,,,1.7,
+109,machine,lay down,insert,N04_011,1,,,,,,,,,,,,,0.36,,Machines/N04/drawings.pdf,6,3.0,
+110,machine,screw on,keeper,N04_017,1,insert,,above,2 x M2.5x8,2,brackets 28,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.17,222 (low),,,0.01,,Machines/N04/drawings.pdf,11,2.0,
+111,machine,screw on,short datum,N04_020,1,insert,,above,1 x M2.5x10,1,brackets 29,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,,,Machines/N04/drawings.pdf,13,0.5,
+112,machine,screw on,datum-70,N04_018,1,insert,,above,1 x M2.5x10,1,brackets 30,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,,,Machines/N04/drawings.pdf,12,0.5,
+113,machine,screw on,datum70,N04_019,1,insert,,above,1 x M2.5x10,1,brackets 31,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,,,Machines/N04/drawings.pdf,12,0.5,
+114,machine,lay down,platen,N04_024,1,,,,,,,,,,,,,1.02,,Machines/N04/drawings.pdf,14,3.0,
+115,machine,screw on,probe1,D2MQ-1,1,platen,,the front,1 x M2.5x10,1,brackets 32,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.34,222 (low),,,,,,,0.5,
+116,machine,screw on,probe2,D2MQ-1,1,platen,,the front,1 x M2.5x10,1,brackets 33,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.34,222 (low),,,,,,,0.5,
+117,machine,screw on,probe0,D2MQ-1,1,platen,,the front,1 x M2.5x10,1,brackets 34,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.34,222 (low),,,,,,,0.5,
+118,machine,glue,bracket J298 (carriage of probe slide),,,platen,"Camera arm return, Sole plate, X cam box, Y cam box, arm, base, bracket J291 (unit of cross guide), bracket J292 (carriage of cross guide), bracket J299 (fixed block of probe slide), column, drive cross guide, drive pedestal, drive probe slide, strobed camera, tower, track-85, track75",the left,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,39.93,crane,,,14.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x28 mm. Leave it overnight"
+119,machine,"drill, ream and press in the dowels",nut of probe slide,dowel pin 3 mm,2,platen,,,,,brackets 1,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+120,machine,glue,J298,,,platen,,,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x38 mm. Leave it overnight"
+121,machine,"drill, ream and press in the dowels",J298,dowel pin 3 mm,2,platen,,,,,brackets 3,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+122,machine,screw on,Y magnetic follower,N04_006,1,Y cam box,,above,1 x M4x16,1,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
+123,machine,screw on,X magnetic follower,N04_007,1,X cam box,,above,1 x M4x16,1,brackets 36,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,Machines/N04/drawings.pdf,3,1.4,
+124,machine,fit after its drawing,long shoe,N04_013,1,,,,,,,,,,,,,0.01,,Machines/N04/drawings.pdf,8,3.0,
+125,machine,fit after its drawing,short shoe,N04_014,1,,,,,,,,,,,,,0.00,,Machines/N04/drawings.pdf,9,3.0,
+126,machine,more screws,base,,,X cam box,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+127,machine,more screws,base,,,Y cam box,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+128,tools and test pieces,lay in,sheet,N04_012,1,,,,,,,,,,,,,0.07,,Machines/N04/drawings.pdf,7,3.0,not fastened to the machine
+129,wiring,run and connect the wires,N04,,,,,,,,,,,,,,,,,Machines/N04/schematic.pdf,1,0,wire by wire after Machines/N04/wires.csv. Pull and prove each one

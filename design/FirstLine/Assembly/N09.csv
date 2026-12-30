@@ -1,0 +1,233 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H152 of Filtered cooling inlet,H152,1,Filtered cooling inlet,,,,,,,,,,,,0.37,,Holders/holders.pdf,36,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H153 of Inspection objectiveL,H153,1,Inspection objectiveL,,,,,,,,,,,,0.01,,Holders/shapes.json,H153,3.0,bonded or clamped with its part
+3,bench: sensors,sensor into its holder,holder H154 of Inspection objectiveR,H154,1,Inspection objectiveR,,,,,,,,,,,,0.01,,Holders/shapes.json,H154,3.0,bonded or clamped with its part
+4,bench: sensors,sensor into its holder,holder H155 of Part eye,H155,1,Part eye,,,,,,,,,,,,0.03,,Holders/shapes.json,H155,3.0,bore 2 thread 2
+5,bench: drive Gate servo,lay down,gearbox of Gate servo,MGL17-G5,1,,,,,,,,,,,,,,,,,2.0,5:1
+6,bench: drive Gate servo,glue in,reducing bush of Gate servo,N09_Z2_Gate_servo_reducing_bush_10,1,gearbox of Gate servo,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,361,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
+7,bench: drive Gate servo,fit,motor of Gate servo,CS-42 (42CME08-BZ),1,gearbox of Gate servo,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+8,bench: drive Gate servo,fit,rack of Gate servo,N09_Z2_Gate_servo_rack,1,gearbox of Gate servo,,,,,,,,,,,,0.11,,Stages/drives.pdf,360,3.0,"module 1 rack, cut to length, mounting holes drilled"
+9,bench: drive Gate servo,fit,rack of Gate servo,CALB-C2-JQ-1.0-500-GA,1,gearbox of Gate servo,,,,,,,,,,,,,,,,2.0,"module 1, cut to 124 mm, own mounting holes"
+10,bench: drive Gate servo,fit,pinion of Gate servo,CCLD-S1W-DF-1.0-20-B10-B10,1,gearbox of Gate servo,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+11,bench: drive Gate servo,drive complete,drive Gate servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+12,bench: drive Linear motor trackL,lay down,rail bar of Linear motor trackL,N09_Y1_Linear_motor_trackL_rail,1,,,,,,,,,,,,,0.59,,Stages/drives.pdf,355,3.0,"drawn steel, 24 threads M3 every 20 mm for the rail, first at 5.0 mm"
+13,bench: drive Linear motor trackL,fit,rail of Linear motor trackL,MGN9 rail 472 mm,1,rail bar of Linear motor trackL,,,,,,,,,,,,,,,,2.0,472 mm
+14,bench: drive Linear motor trackL,fit,carriage of Linear motor trackL,MGN9C carriage,1,rail bar of Linear motor trackL,,,,,,,,,,,,,,,,2.0,
+15,bench: drive Linear motor trackL,fit,gearbox of Linear motor trackL,MGL17-G5,1,rail bar of Linear motor trackL,,,,,,,,,,,,,,,,2.0,5:1
+16,bench: drive Linear motor trackL,glue in,reducing bush of Linear motor trackL,N09_Y1_Linear_motor_trackL_reducing_bush_8,1,rail bar of Linear motor trackL,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,356,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
+17,bench: drive Linear motor trackL,fit,motor of Linear motor trackL,CS-42 (42CME08-BZ),1,rail bar of Linear motor trackL,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+18,bench: drive Linear motor trackL,fit,rack of Linear motor trackL,N09_Y1_Linear_motor_trackL_rack,1,rail bar of Linear motor trackL,,,,,,,,,,,,0.42,,Stages/drives.pdf,354,3.0,"module 1 rack, cut to length, mounting holes drilled"
+19,bench: drive Linear motor trackL,fit,rack of Linear motor trackL,CALB-C2-JQ-1.0-500-GA,1,rail bar of Linear motor trackL,,,,,,,,,,,,,,,,2.0,"module 1, cut to 459 mm, own mounting holes"
+20,bench: drive Linear motor trackL,fit,pinion of Linear motor trackL,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of Linear motor trackL,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+21,bench: drive Linear motor trackL,screw together,rail bar of Linear motor trackL,,,bench: drive Linear motor trackL,,,24 x M3,24,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,8.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+22,bench: drive Linear motor trackL,drive complete,drive Linear motor trackL,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+23,bench: drive Linear motor trackR,lay down,rail bar of Linear motor trackR,N09_Y1_Linear_motor_trackR_rail,1,,,,,,,,,,,,,0.59,,Stages/drives.pdf,358,3.0,"drawn steel, 24 threads M3 every 20 mm for the rail, first at 5.0 mm"
+24,bench: drive Linear motor trackR,fit,rail of Linear motor trackR,MGN9 rail 472 mm,1,rail bar of Linear motor trackR,,,,,,,,,,,,,,,,2.0,472 mm
+25,bench: drive Linear motor trackR,fit,carriage of Linear motor trackR,MGN9C carriage,1,rail bar of Linear motor trackR,,,,,,,,,,,,,,,,2.0,
+26,bench: drive Linear motor trackR,fit,gearbox of Linear motor trackR,MGL17-G5,1,rail bar of Linear motor trackR,,,,,,,,,,,,,,,,2.0,5:1
+27,bench: drive Linear motor trackR,glue in,reducing bush of Linear motor trackR,N09_Y1_Linear_motor_trackR_reducing_bush_9,1,rail bar of Linear motor trackR,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,359,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
+28,bench: drive Linear motor trackR,fit,motor of Linear motor trackR,CS-42 (42CME08-BZ),1,rail bar of Linear motor trackR,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+29,bench: drive Linear motor trackR,fit,rack of Linear motor trackR,N09_Y1_Linear_motor_trackR_rack,1,rail bar of Linear motor trackR,,,,,,,,,,,,0.42,,Stages/drives.pdf,357,3.0,"module 1 rack, cut to length, mounting holes drilled"
+30,bench: drive Linear motor trackR,fit,rack of Linear motor trackR,CALB-C2-JQ-1.0-500-GA,1,rail bar of Linear motor trackR,,,,,,,,,,,,,,,,2.0,"module 1, cut to 459 mm, own mounting holes"
+31,bench: drive Linear motor trackR,fit,pinion of Linear motor trackR,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of Linear motor trackR,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
+32,bench: drive Linear motor trackR,screw together,rail bar of Linear motor trackR,,,bench: drive Linear motor trackR,,,24 x M3,24,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,8.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+33,bench: drive Linear motor trackR,drive complete,drive Linear motor trackR,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+34,bench: drive Servo wedge liftL,lay down,rail bar of Servo wedge liftL,N09_Z3_Servo_wedge_liftL_rail,1,,,,,,,,,,,,,0.04,,Stages/drives.pdf,363,3.0,"aluminium 6082, 5 threads M3 every 20 mm for the rail, first at 5.0 mm"
+35,bench: drive Servo wedge liftL,fit,rail of Servo wedge liftL,MGN9 rail 104 mm,1,rail bar of Servo wedge liftL,,,,,,,,,,,,,,,,2.0,104 mm
+36,bench: drive Servo wedge liftL,fit,carriage of Servo wedge liftL,MGN9C carriage,2,rail bar of Servo wedge liftL,,,,,,,,,,,,,,,,2.0,two on one plate
+37,bench: drive Servo wedge liftL,fit,gearbox of Servo wedge liftL,MGL17-G5,1,rail bar of Servo wedge liftL,,,,,,,,,,,,,,,,2.0,5:1
+38,bench: drive Servo wedge liftL,fit,motor of Servo wedge liftL,CS-42 (42CME08-BZ),1,rail bar of Servo wedge liftL,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+39,bench: drive Servo wedge liftL,fit,rack of Servo wedge liftL,N09_Z3_Servo_wedge_liftL_rack,1,rail bar of Servo wedge liftL,,,,,,,,,,,,0.04,,Stages/drives.pdf,362,3.0,"module 1 rack, cut to length, mounting holes drilled"
+40,bench: drive Servo wedge liftL,fit,rack of Servo wedge liftL,CALB-C2-JQ-1.0-500-GA,1,rail bar of Servo wedge liftL,,,,,,,,,,,,,,,,2.0,"module 1, cut to 41 mm, own mounting holes"
+41,bench: drive Servo wedge liftL,fit,pinion of Servo wedge liftL,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Servo wedge liftL,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
+42,bench: drive Servo wedge liftL,screw together,rail bar of Servo wedge liftL,,,bench: drive Servo wedge liftL,,,5 x M3,5,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.8,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+43,bench: drive Servo wedge liftL,drive complete,drive Servo wedge liftL,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+44,bench: drive Servo wedge liftR,lay down,rail bar of Servo wedge liftR,N09_Z3_Servo_wedge_liftR_rail,1,,,,,,,,,,,,,0.01,,Stages/drives.pdf,365,3.0,"aluminium 6082, 2 threads M2 every 15 mm for the rail, first at 5.0 mm, 1 left out beside a mounting screw"
+45,bench: drive Servo wedge liftR,fit,rail of Servo wedge liftR,MGN5 rail 41 mm,1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,,,2.0,41 mm
+46,bench: drive Servo wedge liftR,fit,carriage of Servo wedge liftR,MGN5C carriage,1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,,,2.0,
+47,bench: drive Servo wedge liftR,fit,gearbox of Servo wedge liftR,MGL17-G5,1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,,,2.0,5:1
+48,bench: drive Servo wedge liftR,fit,motor of Servo wedge liftR,CS-42 (42CME08-BZ),1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+49,bench: drive Servo wedge liftR,fit,rack of Servo wedge liftR,N09_Z3_Servo_wedge_liftR_rack,1,rail bar of Servo wedge liftR,,,,,,,,,,,,0.04,,Stages/drives.pdf,364,3.0,"module 1 rack, cut to length, mounting holes drilled"
+50,bench: drive Servo wedge liftR,fit,rack of Servo wedge liftR,CALB-C2-JQ-1.0-500-GA,1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,,,2.0,"module 1, cut to 41 mm, own mounting holes"
+51,bench: drive Servo wedge liftR,fit,pinion of Servo wedge liftR,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Servo wedge liftR,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
+52,bench: drive Servo wedge liftR,screw together,rail bar of Servo wedge liftR,,,bench: drive Servo wedge liftR,,,2 x M2,2,no list has them,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.21,222 (low),,,,,,,1.0,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+53,bench: drive Servo wedge liftR,drive complete,drive Servo wedge liftR,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+54,bench: unit N09_F4,lay down,coil frame,feeds_N09_F4_coil_frame,1,,,,,,,,,,,,,0.13,,Units/feeds.pdf,220,3.0,
+55,bench: unit N09_F4,fit,plate,feeds_N09_F4_plate,1,coil frame,,,,,,,,,,,,0.12,,Units/feeds.pdf,217,3.0,
+56,bench: unit N09_F4,fit,washer frame,feeds_N09_F4_washer_frame,1,coil frame,,,,,,,,,,,,0.05,,Units/feeds.pdf,219,3.0,
+57,bench: unit N09_F4,fit,well,feeds_N09_F4_well,1,coil frame,,,,,,,,,,,,0.05,,Units/feeds.pdf,218,3.0,
+58,bench: unit N09_F4,fit,"ceramic fibre seal 1 mm, cut to plate","ceramic fibre seal 1 mm, cut to plate",1,coil frame,,,,,,,,,,,,,,,,2.0,
+59,bench: unit N09_F4,fit,"Kanthal A1 wire 0.81 mm, 2.15 m, wound on 7 mm","Kanthal A1 wire 0.81 mm, 2.15 m, wound on 7 mm",2,coil frame,,,,,,,,,,,,,,,,2.0,
+60,bench: unit N09_F4,fit,ceramic bead 12x5x4,ceramic bead 12x5x4,8,coil frame,,,,,,,,,,,,,,,,2.0,
+61,bench: unit N09_F4,screw together,"M4x35 with nut, stainless","M4x35 with nut, stainless",4,bench: unit N09_F4,,,"4 x M4x35 with nut, stainless",4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+62,bench: unit N09_F4,screw together,"M4x8, stainless","M4x8, stainless",2,bench: unit N09_F4,,,"2 x M4x8, stainless",2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+63,bench: unit N09_F4,unit complete,unit N09_F4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+64,bench: unit N09_gate,lay down,front L,feeds_N09_gate_front_L,1,,,,,,,,,,,,,0.11,,Units/feeds.pdf,296,3.0,
+65,bench: unit N09_gate,fit,front R,feeds_N09_gate_front_R,1,front L,,,,,,,,,,,,0.11,,Units/feeds.pdf,299,3.0,
+66,bench: unit N09_gate,fit,back L,feeds_N09_gate_back_L,1,front L,,,,,,,,,,,,0.05,,Units/feeds.pdf,297,3.0,
+67,bench: unit N09_gate,fit,back R,feeds_N09_gate_back_R,1,front L,,,,,,,,,,,,0.05,,Units/feeds.pdf,300,3.0,
+68,bench: unit N09_gate,fit,packer L,feeds_N09_gate_packer_L,1,front L,,,,,,,,,,,,0.03,,Units/feeds.pdf,295,3.0,
+69,bench: unit N09_gate,fit,packer R,feeds_N09_gate_packer_R,1,front L,,,,,,,,,,,,0.03,,Units/feeds.pdf,298,3.0,
+70,bench: unit N09_gate,fit,"stainless foil 0.1 mm, self-adhesive, 0.5 m","stainless foil 0.1 mm, self-adhesive, 0.5 m",1,front L,,,,,,,,,,,,,,,,2.0,
+71,bench: unit N09_gate,screw together,M3x10 countersunk,M3x10 countersunk,12,bench: unit N09_gate,,,12 x M3x10 countersunk,12,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,4.2,
+72,bench: unit N09_gate,unit complete,unit N09_gate,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+73,machine,take from the bench,drive Linear motor trackR,,,,,,,,,,,,,,,0.60,,,,3.0,
+74,machine,put in place,rack of Linear motor trackR,,,drive Linear motor trackR,,above,,,,,,,,,,0.42,,,,3.0,
+75,machine,take from the bench,drive Linear motor trackL,,,,,,,,,,,,,,,0.60,,,,3.0,
+76,machine,put in place,rack of Linear motor trackL,,,drive Linear motor trackL,,above,,,,,,,,,,0.42,,,,3.0,
+77,machine,put in place,pinion of Linear motor trackR,,,drive Linear motor trackR,,above,,,,,,,,,,0.03,,,,3.0,
+78,machine,lay down,Bed,N09_001,1,,,,,,,,,,,,,8.70,,Parts/weldments.pdf,29,5.0,
+79,machine,put in place,Part eye,EX-14A-PN,1,Bed,,above,,,,,,,,,,0.06,,,,3.0,
+80,machine,lay down,Roof1,CASI-25,0,,,,,,,,,,,,,0.67,,,,3.0,
+81,machine,put in place,Web2,CASI-25,0,Roof1,,above,,,,,,,,,,0.06,,,,3.0,
+82,machine,lay down,Shutter,CASI-25,0,,,,,,,,,,,,,1.44,,,,3.0,
+83,machine,put in place,Filtered cooling inlet,614NHH,1,Shutter,,above,,,,,,,,,,0.60,,,,3.0,
+84,machine,glue,Quartz windowR,N09_024,1,Roof1,,above,,,joint N09-L24-35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N09/drawings.pdf,12,5.0,
+85,machine,glue,Quartz windowR,,,Web2,,,,,joint N09-E032,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+86,machine,put in place,Insulated wallR,CASI-25,0,Roof1,,the front,,,,,,,,,,0.45,,,,3.0,
+87,machine,put in place,Web0,CASI-25,0,Roof1,,above,,,,,,,,,,0.06,,,,3.0,
+88,machine,glue,Quartz windowL,N09_023,1,Roof1,,above,,,joint N09-L12-35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N09/drawings.pdf,12,5.0,
+89,machine,glue,Quartz windowL,,,Web0,,,,,joint N09-E028,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+90,machine,put in place,Corner block Rear baffle Roof1 2,N09_051,1,Roof1,,the front,,,,,,,,,,0.04,,Machines/N09/drawings.pdf,21,3.0,
+91,machine,put in place,Corner block Rear baffle Roof1 1,N09_050,1,Roof1,,the front,,,,,,,,,,0.04,,Machines/N09/drawings.pdf,21,3.0,
+92,machine,put in place,Web1,CASI-25,0,Roof1,,above,,,,,,,,,,0.07,,,,3.0,
+93,machine,glue,Inspection objectiveR,IMX708-M12,1,Quartz windowR,,above,,,joint N09-E034,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,,,5.0,
+94,machine,glue,Inspection objectiveL,IMX708-M12,1,Quartz windowL,,above,,,joint N09-E033,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,,,5.0,
+95,machine,take from the bench,drive Servo wedge liftL,,,,,,,,,,,,,,,1.52,,,,3.0,
+96,machine,put in place,band of Servo wedge liftL,,,drive Servo wedge liftL,,around it,,,,,,,,,,0.03,,,,3.0,
+97,machine,put in place,rail of Servo wedge liftL,,,drive Servo wedge liftL,,above,,,,,,,,,,0.08,,,,3.0,
+98,machine,lay down,bracket J363 (rack of Servo wedge liftR),J363,1,,,,,,,,,,,,,0.60,,Stages/brackets.pdf,366,3.0,
+99,machine,glue,rack of Servo wedge liftR,,,bracket J363 (rack of Servo wedge liftR),,above,,,brackets 8,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.04,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x10 mm. Leave it overnight"
+100,machine,"drill, ream and press in the dowels",J363,dowel pin 3 mm,2,rack of Servo wedge liftR,,,,,brackets 8,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+101,machine,put in place,band of Servo wedge liftR,,,drive Servo wedge liftR,,around it,,,,,,,,,,0.03,,,,3.0,
+102,machine,put in place,rail of Servo wedge liftR,,,drive Servo wedge liftR,,above,,,,,,,,,,0.01,,,,3.0,
+103,machine,lay down,bracket J355 (rack of Gate servo),J355,1,,,,,,,,,,,,,0.07,,Stages/brackets.pdf,358,3.0,
+104,machine,lay down,bracket J356 (rack of Gate servo),J356,1,,,,,,,,,,,,,0.07,,Stages/brackets.pdf,359,3.0,
+105,machine,glue,rack of Gate servo,,,bracket J355 (rack of Gate servo),,above,,,brackets 3,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x11 mm. Leave it overnight"
+106,machine,"drill, ream and press in the dowels",J355,dowel pin 3 mm,2,rack of Gate servo,,,,,brackets 3,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+107,machine,put in place,band of Gate servo,,,drive Gate servo,,around it,,,,,,,,,,0.03,,,,3.0,
+108,machine,put in place,pinion of Gate servo,,,drive Gate servo,,the front,,,,,,,,,,0.03,,,,3.0,
+109,machine,join,bracket J357 (motor of Gate servo),J357,1,drive Gate servo,,above,,,brackets 4,,,,,,,0.11,,Stages/brackets.pdf,360,3.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+110,machine,glue,bracket J353 (motor of Linear motor trackR),J353,1,drive Linear motor trackR,,the front,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.16,,Stages/brackets.pdf,356,5.0,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 28x29 mm. Leave it overnight"
+111,machine,screw on,bracket J346 (carriage of Linear motor trackL),J346,1,carriage of Linear motor trackL,,above,2 x M3x10,2,brackets 10,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.10,,Stages/brackets.pdf,349,1.7,threads of the bought part
+112,machine,more screws,J346,,,carriage of Linear motor trackL,,,2 x M3x12,2,brackets 10,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,threads of the bought part
+113,machine,screw on,Fork post,N09_047,1,carriage of Linear motor trackR,,above,4 x M3x12,4,brackets 11,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Machines/N09/drawings.pdf,18,2.4,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+114,machine,lay down,Lift frame body 1,N09_049,1,,,,,,,,,,,,,4.68,,Machines/N09/drawings.pdf,19,3.0,
+115,machine,screw on,bracket J362 (carriage of Servo wedge liftR),J362,1,Lift frame body 1,,above,2 x M5x20,2,brackets 12,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.04,,Stages/brackets.pdf,365,1.7,
+116,machine,lay down,Sole plate,N09_038,1,,,,,,,,,,,,,14.43,,Machines/N09/drawings.pdf,15,5.0,
+117,machine,screw on,Bed,,,Sole plate,Part eye,above,16 x M5x16,16,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,9.34,,,,8.6,
+118,machine,screw on,bracket J347 (rack of Linear motor trackL),J347,1,rack of Linear motor trackL,,the front,2 x M5x16,2,brackets 14,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,350,1.7,
+119,machine,more screws,J347,,,J346,,,2 x M4x16,2,brackets 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+120,machine,screw on,bracket J348 (rack of Linear motor trackL),J348,1,rack of Linear motor trackL,,above,1 x M5x20,1,brackets 16,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,Stages/brackets.pdf,351,1.4,
+121,machine,more screws,rack of Linear motor trackL,,,J348,,,1 x M5x16,1,brackets 16,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+122,machine,lay down,Tie,N09_010,1,,,,,,,,,,,,,1.64,,Parts/weldments.pdf,30,3.0,
+123,machine,screw on,bracket J348 (rack of Linear motor trackL),,,Tie,"bracket J346 (carriage of Linear motor trackL), bracket J347 (rack of Linear motor trackL), drive Linear motor trackL",the front,2 x M5x20,2,brackets 17,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.24,,,,1.7,
+124,machine,screw on,bracket J349 (motor of Linear motor trackL),J349,1,Lift frame body 1,,above,2 x M5x20,2,brackets 18,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.16,,Stages/brackets.pdf,352,1.7,
+125,machine,screw on,bracket J350 (rail of Linear motor trackL),J350,1,rail of Linear motor trackL,,the front,4 x M4x20,4,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.20,,Stages/brackets.pdf,353,2.4,
+126,machine,screw on,bracket J351 (rack of Linear motor trackR),J351,1,rack of Linear motor trackR,,above,2 x M5x16,2,brackets 20,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.08,,Stages/brackets.pdf,354,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+127,machine,more screws,J351,,,Fork post,,,2 x M4x16,2,brackets 21,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+128,machine,screw on,bracket J352 (rack of Linear motor trackR),J352,1,rack of Linear motor trackR,,above,1 x M5x20,1,brackets 22,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,Stages/brackets.pdf,355,1.4,"finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+129,machine,more screws,rack of Linear motor trackR,,,J352,,,1 x M5x16,1,brackets 22,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,"finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+130,machine,screw on,bracket J352 (rack of Linear motor trackR),,,Tie,"Fork post, bracket J351 (rack of Linear motor trackR), bracket J353 (motor of Linear motor trackR), drive Linear motor trackR",the front,2 x M5x16,2,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.46,,,,1.7,
+131,machine,screw on,bracket J353 (motor of Linear motor trackR),,,Lift frame body 1,"Fork post, Tie, bracket J346 (carriage of Linear motor trackL), bracket J347 (rack of Linear motor trackL), bracket J348 (rack of Linear motor trackL), bracket J350 (rail of Linear motor trackL), bracket J351 (rack of Linear motor trackR), bracket J352 (rack of Linear motor trackR), drive Linear motor trackL, drive Linear motor trackR",above,2 x M5x20,2,brackets 24,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,5.12,,,,3.7,
+132,machine,screw on,bracket J354 (rail of Linear motor trackR),J354,1,rail of Linear motor trackR,,the front,4 x M4x20,4,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.20,,Stages/brackets.pdf,357,2.4,"finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+133,machine,fix the first rail,Linear motor trackR,,,Linear motor trackL,,,,,brackets 26,,,,,,,,,,,15,pair N09/Y1: only Linear motor trackL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+134,machine,run the travel,Linear motor trackR,,,Linear motor trackL,,,,,brackets 27,,,,,,,,,,,15,"pair N09/Y1: drives without power, a lift held from below. Linear motor trackR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Linear motor trackR finds its own place"
+135,machine,tighten the second rail,Linear motor trackR,,,Linear motor trackL,,,,,brackets 28,,,,,,,,,,,15,"pair N09/Y1: stop the driven part at each screw place of Linear motor trackR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+136,machine,shim,Linear motor trackR,,,Linear motor trackL,,,,,brackets 29,,,,,,,,,,,15,"pair N09/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Linear motor trackR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Linear motor trackL"
+137,machine,glue,Linear motor trackR,,,Linear motor trackL,,,,,brackets 30,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N09/Y1: last of all: a bead of toughened epoxy along the edges of Linear motor trackR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+138,machine,lay down,Header,N09_036,1,,,,,,,,,,,,,1.01,,Machines/N09/drawings.pdf,14,3.0,
+139,machine,screw on,bracket J355 (rack of Gate servo),,,Header,"bracket J357 (motor of Gate servo), drive Gate servo",the front,3 x M5x16,3,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.43,,,,2.0,
+140,machine,more screws,J355,,,Header,,,1 x M5x12,1,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+141,machine,more screws,J356,,,rack of Gate servo,,,2 x M5x20,2,brackets 32,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+142,machine,screw on,bracket J357 (motor of Gate servo),,,Shutter,"Header, bracket J355 (rack of Gate servo), drive Gate servo",above,1 x M5x20,1,brackets 33,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.44,,,,1.4,
+143,machine,more screws,J357,,,Shutter,,,2 x M5x16,2,brackets 33,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+144,machine,screw on,bracket J358 (carriage of Servo wedge liftL),J358,1,carriage of Servo wedge liftL,,above,4 x M3x12,4,brackets 34,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.09,,Stages/brackets.pdf,361,2.4,threads of the bought part
+145,machine,more screws,J358,,,carriage of Servo wedge liftL,,,4 x M3x10,4,brackets 34,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,1.4,threads of the bought part
+146,machine,lay down,bracket J359 (rack of Servo wedge liftL),J359,1,,,,,,,,,,,,,0.09,,Stages/brackets.pdf,362,3.0,
+147,machine,screw on,rack of Servo wedge liftL,,,bracket J359 (rack of Servo wedge liftL),,above,1 x M5x20,1,brackets 35,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.04,,,,1.4,
+148,machine,more screws,J359,,,rack of Servo wedge liftL,,,1 x M5x16,1,brackets 35,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+149,machine,screw on,bracket J359 (rack of Servo wedge liftL),,,Bed,drive Servo wedge liftL,above,2 x M5x12,2,brackets 36,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.13,,,,1.7,
+150,machine,more screws,J359,,,Bed,,,1 x M5x16,1,brackets 36,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+151,machine,screw on,bracket J360 (motor of Servo wedge liftL),J360,1,Lift frame body 1,,above,1 x M5x20,1,brackets 37,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.11,,Stages/brackets.pdf,363,1.4,
+152,machine,more screws,J360,,,Lift frame body 1,,,1 x M5x16,1,brackets 37,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+153,machine,screw on,bracket J361 (rail of Servo wedge liftL),J361,1,rail of Servo wedge liftL,,the left,2 x M4x25,2,brackets 38,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,Stages/brackets.pdf,364,0.7,
+154,machine,put in place,rack of Servo wedge liftL,,,drive Servo wedge liftL,"Bed, Part eye, Sole plate, bracket J359 (rack of Servo wedge liftL)",the front,,,,,,,,,,23.89,two people or crane,,,12.0,
+155,machine,screw on,bracket J364 (motor of Servo wedge liftR),J364,1,bracket J362 (carriage of Servo wedge liftR),,above,2 x M3x12,2,brackets 39,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,367,1.7,
+156,machine,screw on,bracket J365 (rail of Servo wedge liftR),J365,1,rail of Servo wedge liftR,,the front,2 x M4x12,2,brackets 40,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.04,,Stages/brackets.pdf,368,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N09/Z3"
+157,machine,fix the first rail,Servo wedge liftR,,,Servo wedge liftL,,,,,brackets 41,,,,,,,,,,,15,pair N09/Z3: only Servo wedge liftL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+158,machine,run the travel,Servo wedge liftR,,,Servo wedge liftL,,,,,brackets 42,,,,,,,,,,,15,"pair N09/Z3: drives without power, a lift held from below. Servo wedge liftR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo wedge liftR finds its own place"
+159,machine,tighten the second rail,Servo wedge liftR,,,Servo wedge liftL,,,,,brackets 43,,,,,,,,,,,15,"pair N09/Z3: stop the driven part at each screw place of Servo wedge liftR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+160,machine,shim,Servo wedge liftR,,,Servo wedge liftL,,,,,brackets 44,,,,,,,,,,,15,"pair N09/Z3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo wedge liftR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo wedge liftL"
+161,machine,glue,Servo wedge liftR,,,Servo wedge liftL,,,,,brackets 45,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N09/Z3: last of all: a bead of toughened epoxy along the edges of Servo wedge liftR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+162,machine,put in place,pinion of Servo wedge liftR,,,drive Servo wedge liftR,,above,,,,,,,,,,1.52,,,,3.0,
+163,machine,screw on,bracket J365 (rail of Servo wedge liftR),,,Bed,"bracket J363 (rack of Servo wedge liftR), drive Servo wedge liftR",above,2 x M4x12,2,brackets 46,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.24,,,,1.7,
+164,machine,take from the bench,drive Linear motor trackL,,,,,,,,,,,,,,,0.03,,,,3.0,
+165,machine,put in place,bracket J349 (motor of Linear motor trackL),,,drive Linear motor trackL,"Fork post, Lift frame body 1, Tie, bracket J346 (carriage of Linear motor trackL), bracket J347 (rack of Linear motor trackL), bracket J348 (rack of Linear motor trackL), bracket J350 (rail of Linear motor trackL), bracket J351 (rack of Linear motor trackR), bracket J352 (rack of Linear motor trackR), bracket J353 (motor of Linear motor trackR), bracket J354 (rail of Linear motor trackR), bracket J360 (motor of Servo wedge liftL), bracket J362 (carriage of Servo wedge liftR), bracket J364 (motor of Servo wedge liftR), drive Linear motor trackL, drive Linear motor trackR",the right,,,,,,,,,,14.40,,,,5.0,
+166,machine,glue,J349,,,motor of Linear motor trackL,,,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 28x29 mm. Leave it overnight"
+167,machine,put in place,rail of Linear motor trackL,,,drive Linear motor trackL,"Fork post, Lift frame body 1, Tie, bracket J346 (carriage of Linear motor trackL), bracket J347 (rack of Linear motor trackL), bracket J348 (rack of Linear motor trackL), bracket J349 (motor of Linear motor trackL), bracket J350 (rail of Linear motor trackL), bracket J351 (rack of Linear motor trackR), bracket J352 (rack of Linear motor trackR), bracket J353 (motor of Linear motor trackR), bracket J354 (rail of Linear motor trackR), bracket J360 (motor of Servo wedge liftL), bracket J362 (carriage of Servo wedge liftR), bracket J364 (motor of Servo wedge liftR), drive Linear motor trackR",the right,,,,,,,,,,14.37,,,,5.0,
+168,machine,hold in place,Land 6 SkidL,N09_040,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N09/drawings.pdf,16,3.0,
+169,machine,screw on,Land 6 SkidL,N09_039,1,Sole plate,,above,4 x M4x20,4,brackets 47,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N09/drawings.pdf,16,2.4,
+170,machine,hold in place,Land 18 SkidR,N09_041,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N09/drawings.pdf,16,3.0,
+171,machine,screw on,Land 18 SkidR,N09_042,1,Sole plate,,above,4 x M4x20,4,brackets 48,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N09/drawings.pdf,16,2.4,
+172,machine,hold in place,Land 13 End braceL,N09_043,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N09/drawings.pdf,17,3.0,
+173,machine,screw on,Land 13 End braceL,N09_044,1,Sole plate,,above,4 x M4x20,4,brackets 49,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N09/drawings.pdf,17,2.4,
+174,machine,hold in place,Land 25 End braceR,N09_046,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N09/drawings.pdf,17,3.0,
+175,machine,screw on,Land 25 End braceR,N09_045,1,Sole plate,,above,4 x M4x20,4,brackets 50,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N09/drawings.pdf,17,2.4,
+176,machine,screw on,Header,,,Bed,"Filtered cooling inlet, Shutter, bracket J355 (rack of Gate servo), bracket J357 (motor of Gate servo), drive Gate servo",above,2 x M4x20,2,brackets 51,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,6.53,,,,3.7,
+177,machine,"drill, ream and press in the dowels",Gate guideL,dowel pin 4 mm,2,Header,,,,,brackets 51,,"drill, reamer 4 H7",,,,,,,,,6,"through both parts, after the screws have their torque. No list has the length: take it from the two drawings"
+178,machine,screw on,Gate guideR,N09_035,1,Header,,the right,2 x M4x20,2,brackets 52,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.30,,Machines/N09/drawings.pdf,13,1.7,
+179,machine,screw on,Jamb supportR,N09_008,1,Bed,,the right,4 x M4x20,4,brackets 53,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.25,,Machines/N09/drawings.pdf,4,2.4,
+180,machine,put in place,Insulated wallR,,,Jamb supportR,"Corner block Rear baffle Roof1 1, Corner block Rear baffle Roof1 2, Inspection objectiveL, Inspection objectiveR, Quartz windowL, Quartz windowR, Roof1, Web0, Web1, Web2",the right,,,,,,,,,,1.59,,,,3.0,
+181,machine,screw on,Jamb supportL,N09_007,1,Bed,,the left,4 x M4x20,4,brackets 54,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.25,,Machines/N09/drawings.pdf,4,2.4,
+182,machine,put in place,Insulated wallL,CASI-25,0,Jamb supportL,,the left,,,,,,,,,,0.45,,,,3.0,
+183,machine,screw on,Floor pedestal,N09_006,1,Bed,,"the back, the last 60 mm from above",4 x M4x20,4,brackets 55,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.77,,Machines/N09/drawings.pdf,3,2.4,
+184,machine,put in place,Insulated hearth,CASI-25,0,Floor pedestal,,the back,,,,,,,,,,0.40,,,,3.0,
+185,machine,more screws,Fork post,,,BladeR,,,2 x M4x16,2,brackets 56,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.7,
+186,machine,screw on,Rear baffle,CASI-25,0,Corner block Rear baffle Roof1 1,,above,2 x M4x16,2,brackets 57,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.20,,,,1.7,
+187,machine,more screws,Rear baffle,,,Corner block Rear baffle Roof1 2,,,2 x M4x16,2,brackets 58,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,
+188,bench: small joints,glue,J358,,,Lift frame body 1,,,,,brackets 5,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x38 mm. Leave it overnight"
+189,bench: small joints,"drill, ream and press in the dowels",J358,dowel pin 3 mm,2,Lift frame body 1,,,,,brackets 5,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
+190,bench: small joints,join,J360,,,motor of Servo wedge liftL,,,,,brackets 6,,,,,,,,,,,2.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+191,bench: small joints,glue,J362,,,carriage of Servo wedge liftR,,,,,brackets 7,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 12x16 mm. Leave it overnight"
+192,bench: small joints,join,J364,,,motor of Servo wedge liftR,,,,,brackets 9,,,,,,,,,,,2.0,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+193,machine,fit after its drawing,Extract flow monitor,EE575,1,,,,,,,,,,,,,0.23,,,,3.0,
+194,machine,fit after its drawing,Heater fan,K8AK-TH11S 24VAC/DC,1,,,,,,,,,,,,,0.71,,,,3.0,
+195,machine,more screws,Part eye,,,Bed,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+196,machine,more screws,Roof1,,,Corner block Rear baffle Roof1 1,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+197,machine,more screws,Roof1,,,Corner block Rear baffle Roof1 2,,,2 x M4x10,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
+198,machine,more screws,Roof0,,,Filtered cooling inlet,,,2 x M4x8,2,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+199,machine,more screws,Floor pedestal,,,Insulated hearth,,,6 x M4x10,6,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.1,brackets.csv has no row for these screws
+200,machine,more screws,Jamb supportL,,,Insulated wallL,,,8 x M4x10,8,not in brackets.csv 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.8,brackets.csv has no row for these screws
+201,machine,more screws,Insulated wallL,,,Roof1,,,2 x M4x8,2,not in brackets.csv 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+202,machine,more screws,Insulated wallL,,,Web0,,,2 x M4x8,2,not in brackets.csv 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+203,machine,more screws,Jamb supportR,,,Insulated wallR,,,8 x M4x10,8,not in brackets.csv 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.8,brackets.csv has no row for these screws
+204,machine,more screws,Insulated wallR,,,Roof0,,,2 x M4x8,2,not in brackets.csv 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+205,machine,more screws,Insulated wallR,,,Roof1,,,2 x M4x8,2,not in brackets.csv 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+206,machine,more screws,Insulated wallR,,,Web2,,,2 x M4x8,2,not in brackets.csv 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+207,machine,more screws,Roof1,,,Web0,,,2 x M4x8,2,not in brackets.csv 20,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+208,machine,more screws,Roof1,,,Web1,,,2 x M4x8,2,not in brackets.csv 21,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+209,machine,more screws,Roof1,,,Web2,,,2 x M4x8,2,not in brackets.csv 22,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+210,tools and test pieces,lay in,End braceL,N09_011,1,,,,,,,,,,,,,0.08,,Machines/N09/drawings.pdf,6,3.0,not fastened to the machine
+211,tools and test pieces,lay in,End braceR,N09_012,1,,,,,,,,,,,,,0.08,,Machines/N09/drawings.pdf,6,3.0,not fastened to the machine
+212,tools and test pieces,lay in,LugL,N09_013,1,,,,,,,,,,,,,0.14,,Machines/N09/drawings.pdf,7,3.0,not fastened to the machine
+213,tools and test pieces,lay in,LugR,N09_014,1,,,,,,,,,,,,,0.14,,Machines/N09/drawings.pdf,8,3.0,not fastened to the machine
+214,tools and test pieces,lay in,SkidL,N09_015,1,,,,,,,,,,,,,0.13,,Machines/N09/drawings.pdf,9,3.0,not fastened to the machine
+215,tools and test pieces,lay in,SkidR,N09_016,1,,,,,,,,,,,,,0.13,,Machines/N09/drawings.pdf,10,3.0,not fastened to the machine
+216,tools and test pieces,lay in,PCB,WORK PIECE,1,,,,,,,,,,,,,0.07,,,,3.0,not fastened to the machine
+217,tools and test pieces,lay in,Centre witness,N09_018,1,,,,,,,,,,,,,0.00,,Machines/N09/drawings.pdf,11,3.0,not fastened to the machine
+218,tools and test pieces,lay in,Edge witness,N09_019,1,,,,,,,,,,,,,0.00,,Machines/N09/drawings.pdf,11,3.0,not fastened to the machine
+219,tools and test pieces,lay in,jig J13,Jigs_J13,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+220,tools and test pieces,lay in,jig J14,Jigs_J14,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+221,tools and test pieces,lay in,jig J15,Jigs_J15,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
+222,tools and test pieces,glue,PCB,,,Centre witness,,,,,joint N09-E021,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+223,tools and test pieces,glue,PCB,,,Edge witness,,,,,joint N09-E022,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+224,tools and test pieces,screw together,End braceL,,,SkidL,,,1 x M4x16,1,not in brackets.csv 3,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+225,tools and test pieces,screw together,End braceL,,,SkidR,,,1 x M4x16,1,not in brackets.csv 4,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+226,tools and test pieces,screw together,End braceR,,,SkidL,,,1 x M4x16,1,not in brackets.csv 5,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+227,tools and test pieces,screw together,End braceR,,,SkidR,,,1 x M4x16,1,not in brackets.csv 6,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
+228,tools and test pieces,screw together,LugL,,,SkidL,,,3 x M3x12,3,not in brackets.csv 16,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+229,tools and test pieces,screw together,LugR,,,SkidR,,,3 x M3x12,3,not in brackets.csv 17,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+230,tools and test pieces,screw together,SkidL,,,PCB,,,2 x M2.5x6,2,not in brackets.csv 18,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+231,tools and test pieces,screw together,SkidR,,,PCB,,,2 x M2.5x6,2,not in brackets.csv 19,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
+232,wiring,run and connect the wires,N09,,,,,,,,,,,,,,,,,Machines/N09/schematic.pdf,1,0,wire by wire after Machines/N09/wires.csv. Pull and prove each one

@@ -1,0 +1,62 @@
+step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
+1,bench: sensors,sensor into its holder,holder H107 of Home switch,H107,1,Home switch,,,,,,,,,,,,0.01,,Holders/shapes.json,H107,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H108 of Imager,H108,1,Imager,,,,,,,,,,,,,,Holders/shapes.json,H108,2.0,1 mm mounting tape to Arm
+3,bench: sensors,sensor into its holder,holder H109 of Journal controller,H109,1,Journal controller,,,,,,,,,,,,1.24,,Holders/holders.pdf,27,3.0,bore 6
+4,bench: sensors,sensor into its holder,holder H110 of Strobe,H110,1,Strobe,,,,,,,,,,,,0.00,,Holders/shapes.json,H110,3.0,bond 2
+5,bench: drive Belt servo axis,lay down,linear unit of Belt servo axis,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+6,bench: drive Belt servo axis,fit,motor plate of Belt servo axis,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Belt servo axis,,,,,,,,,,,,,,,,2.0,name this flange in the order
+7,bench: drive Belt servo axis,fit,motor of Belt servo axis,CS-42 (42CME06),1,linear unit of Belt servo axis,,,,,,,,,,,,,,Motors/README.md,,2.0,
+8,bench: drive Belt servo axis,fit,coupling of Belt servo axis,CXJH-C-D25-d5-e8,1,linear unit of Belt servo axis,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+9,bench: drive Belt servo axis,drive complete,drive Belt servo axis,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+10,machine,lay down,Imager,IMX335-USB,1,,,,,,,,,,,,,0.01,,,,3.0,
+11,machine,put in place,Strobe,LED-BAR-28,1,Imager,,above,,,,,,,,,,0.01,,,,3.0,
+12,machine,glue,Macro lens,PART OF ANOTHER ITEM,1,Imager,,the front,,,joint L-Dispatch-station-E028,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+13,machine,take from the bench,drive Belt servo axis,,,,,,,,,,,,,,,3.99,,,,3.0,
+14,machine,put in place,motor of Belt servo axis,,,drive Belt servo axis,,above,,,,,,,,,,0.75,,,,3.0,
+15,machine,glue,bracket J231 (tie to Home switch of Belt servo axis),J231,1,drive Belt servo axis,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,234,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 21x28 mm. Leave it overnight"
+16,machine,screw on,bracket J229 (unit of Belt servo axis),J229,1,unit of Belt servo axis,,the front,2 x M5x10,2,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.28,,Stages/brackets.pdf,232,1.7,threads of the bought part
+17,machine,screw on,bracket J230 (unit of Belt servo axis),J230,1,unit of Belt servo axis,,the left,2 x M5x10,2,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.24,,Stages/brackets.pdf,233,1.7,threads of the bought part
+18,machine,lay down,Base,L-Dispatch-station_001,1,,,,,,,,,,,,,2.78,,Parts/weldments.pdf,22,3.0,
+19,machine,screw on,Beam -80,L-Dispatch-station_014,1,Base,,above,2 x M4x20,2,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.36,,Machines/L-Dispatch-station/drawings.pdf,7,1.7,
+20,machine,more screws,Post -80 -295,,,Beam -80,,,2 x M4x20,2,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+21,machine,screw on,bracket J228 (carriage of Belt servo axis),J228,1,carriage of Belt servo axis,,the front,2 x M5x20,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.10,,Stages/brackets.pdf,231,1.7,threads of the bought part
+22,machine,screw on,Beam -80,,,bracket J229 (unit of Belt servo axis),Base,the front,1 x M4x16,1,brackets 7,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,5.24,,,,3.4,
+23,machine,more screws,J229,,,Beam -80,,,2 x M4x12,2,brackets 7,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+24,machine,more screws,J230,,,Beam -80,,,2 x M3x12,2,brackets 8,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
+25,machine,screw on,Home switch,E2S-W15 1M,1,bracket J231 (tie to Home switch of Belt servo axis),,above,2 x M4x16,2,brackets 9,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.01,,,,1.7,
+26,machine,screw on,Sole plate,L-Dispatch-station_022,1,Base,,the front,15 x M4x10,15,brackets 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.99,,Machines/L-Dispatch-station/drawings.pdf,11,6.2,
+27,machine,put in place,Journal controller,SC1176,1,Base,,the front,,,,,,,,,,1.77,,,,3.0,
+28,machine,hold in place,Land 17 Raised insert,L-Dispatch-station_023,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/L-Dispatch-station/drawings.pdf,12,3.0,
+29,machine,hold in place,Land 17 Raised insert,L-Dispatch-station_024,1,Sole plate,,the left,,,,,,,,,,0.72,,Machines/L-Dispatch-station/drawings.pdf,12,3.0,
+30,machine,hold in place,Land 17 Raised insert,L-Dispatch-station_025,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/L-Dispatch-station/drawings.pdf,12,3.0,
+31,machine,screw on,Land 17 Raised insert,L-Dispatch-station_026,1,Sole plate,,above,8 x M4x20,8,brackets 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.72,,Machines/L-Dispatch-station/drawings.pdf,12,3.8,
+32,machine,lay down,Arm,L-Dispatch-station_021,1,,,,,,,,,,,,,0.40,,Machines/L-Dispatch-station/drawings.pdf,10,3.0,
+33,machine,screw on,Truck,L-Dispatch-station_017,1,Arm,,the front,2 x M4x8,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.18,,Machines/L-Dispatch-station/drawings.pdf,9,1.7,
+34,machine,screw on,Beam 60,L-Dispatch-station_015,1,Base,,above,2 x M4x20,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.36,,Machines/L-Dispatch-station/drawings.pdf,8,1.7,
+35,machine,more screws,Post 60 -14,,,Beam 60,,,2 x M4x20,2,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
+36,machine,screw on,Rail bed,L-Dispatch-station_012,1,Beam 60,,the front,2 x M2.5x12,2,brackets 15,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.65,,Machines/L-Dispatch-station/drawings.pdf,6,2.0,
+37,machine,screw on,Imager,,,Arm,"Macro lens, Strobe",the front,2 x M4x8,2,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.02,,,,1.7,
+38,machine,more screws,Strobe,,,Arm,,,2 x M3x8,2,brackets 17,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.65,243 (medium),,,,,,,0.7,
+39,machine,more screws,Base,,,Journal controller,,,6 x M4x10,6,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.1,brackets.csv has no row for these screws
+40,machine,more screws,Imager,,,Strobe,,,2 x M4x8,2,not in brackets.csv 1,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
+41,tools and test pieces,lay in,Raised insert,L-Dispatch-station_003,1,,,,,,,,,,,,,0.24,,Machines/L-Dispatch-station/drawings.pdf,2,3.0,not fastened to the machine
+42,tools and test pieces,lay in,Shelf,L-Dispatch-station_004,1,,,,,,,,,,,,,0.51,,Machines/L-Dispatch-station/drawings.pdf,3,3.0,not fastened to the machine
+43,tools and test pieces,lay in,Serial unit,WORK PIECE,1,,,,,,,,,,,,,0.51,,,,3.0,not fastened to the machine
+44,tools and test pieces,lay in,Stop -510,L-Dispatch-station_006,1,,,,,,,,,,,,,0.03,,Machines/L-Dispatch-station/drawings.pdf,4,3.0,not fastened to the machine
+45,tools and test pieces,lay in,Stop -368,L-Dispatch-station_007,1,,,,,,,,,,,,,0.03,,Machines/L-Dispatch-station/drawings.pdf,4,3.0,not fastened to the machine
+46,tools and test pieces,lay in,Captive pad -58 -496,L-Dispatch-station_008,1,,,,,,,,,,,,,0.00,,Machines/L-Dispatch-station/drawings.pdf,5,3.0,not fastened to the machine
+47,tools and test pieces,lay in,Captive pad -58 -391,L-Dispatch-station_009,1,,,,,,,,,,,,,0.00,,Machines/L-Dispatch-station/drawings.pdf,5,3.0,not fastened to the machine
+48,tools and test pieces,lay in,Captive pad 46 -496,L-Dispatch-station_010,1,,,,,,,,,,,,,0.00,,Machines/L-Dispatch-station/drawings.pdf,5,3.0,not fastened to the machine
+49,tools and test pieces,lay in,Captive pad 46 -391,L-Dispatch-station_011,1,,,,,,,,,,,,,0.00,,Machines/L-Dispatch-station/drawings.pdf,5,3.0,not fastened to the machine
+50,tools and test pieces,glue,Serial unit,,,Captive pad -58 -496,,,,,joint L-Dispatch-station-E017,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+51,tools and test pieces,glue,Serial unit,,,Captive pad -58 -391,,,,,joint L-Dispatch-station-E015,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+52,tools and test pieces,glue,Serial unit,,,Captive pad 46 -391,,,,,joint L-Dispatch-station-E016,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+53,tools and test pieces,glue,Serial unit,,,Captive pad 46 -496,,,,,joint L-Dispatch-station-E018,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+54,tools and test pieces,screw together,Raised insert,,,Web -72,,,3 x M2.5x12,3,not in brackets.csv 2,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.6,"tool or test piece, not in the order of the machine"
+55,tools and test pieces,screw together,Raised insert,,,Web 58,,,3 x M2.5x12,3,not in brackets.csv 3,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.6,"tool or test piece, not in the order of the machine"
+56,tools and test pieces,screw together,Shelf,,,Serial unit,,,9 x M3x16,9,not in brackets.csv 4,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.33,,,,,,,,3.1,"tool or test piece, not in the order of the machine"
+57,tools and test pieces,screw together,Side -72,,,Stop -368,,,2 x M3x12,2,not in brackets.csv 5,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.33,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+58,tools and test pieces,screw together,Side -72,,,Stop -510,,,2 x M3x12,2,not in brackets.csv 6,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.33,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+59,tools and test pieces,screw together,Side 58,,,Stop -368,,,2 x M3x12,2,not in brackets.csv 7,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.33,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+60,tools and test pieces,screw together,Side 58,,,Stop -510,,,2 x M3x12,2,not in brackets.csv 8,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.33,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
+61,wiring,run and connect the wires,L-Dispatch-station,,,,,,,,,,,,,,,,,Machines/L-Dispatch-station/schematic.pdf,1,0,wire by wire after Machines/L-Dispatch-station/wires.csv. Pull and prove each one
