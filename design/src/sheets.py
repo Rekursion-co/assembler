@@ -10,7 +10,7 @@ finished sheets back and compares them with the solids. It shares no code with t
 import collections as C, concurrent.futures as cf, csv, hashlib, json, math, os, pathlib, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
-import fits
+import corners, finish, fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 FC = os.environ.get('FREECAD_PYTHON', r'C:/Program Files/FreeCAD 26.3/bin/python.exe')
@@ -84,9 +84,11 @@ ISSUE = 'Issue B. Not released: checked by calculation only, to be signed by a c
 def parts():
     """Every made part outside the machine folders: its solid, its material, what the tables say about it."""
     out = []
+    said, mark = extra(), corners.marks()
 
     def add(file, key, step, mat, qty, use, text, **k):
-        out.append(dict(file=file, key=key, step=step, mat=mat, qty=int(float(qty or 1)), use=use, text=text, **k))
+        more = said.get(key, []) + [mark[n] for n in [re.sub(r'^([JH]\d{3})_.*', r'\1', key)] if n in mark]
+        out.append(dict(file=file, key=key, step=step, mat=mat, qty=int(float(qty or 1)), use=use, text=text, more=more, **k))  # fmt: skip
 
     screws = C.defaultdict(C.Counter)
     for r in rd('Stages/fixings.csv'):
@@ -116,6 +118,7 @@ def parts():
                 f"{r['machine']}, {r['item']}, axis {r['axis']}. Carries: {r['role']} on {r['to']}",
                 t,
                 kind='bracket',
+                size=r['size'],
             )
     for r in rd('Stages/stageparts.csv'):
         first, _, rest = r['note'].partition(',')
@@ -139,19 +142,21 @@ def parts():
             f"{r['axis']}, {r['item']}, {r['role']}",
             r['note'],
             kind=r['role'],
+            size=r['size'],
         )
     for r in rd('Holders/holders.csv'):
-        if r['material'].startswith('alum') or 'steel' in r['material']:
+        if not r['solid'].startswith('no file'):  # taped, or a unit of its own
             for q in (H / 'Holders').glob(r['no'] + '_*.step'):
                 add(
                     'Holders/holders',
                     q.stem,
                     f'Holders/{q.name}',
-                    'EN AW-6082-T6',
+                    'EN AW-6082-T6' if r['material'].startswith('alum') else r['material'],
                     r['quantity'],
                     f"{r['machine']}, holder of {r['item']} {r['part_number']}",
                     r['fixing'],
                     kind='holder',
+                    size=r['size'],
                 )
     why = {}
     for f in ('Units/units.json', 'Units/feeds.json', 'Slides/own.json'):
@@ -174,8 +179,19 @@ def parts():
                 f"{r['machine']}, {r['item']}, axis {r['axis']}",
                 r['note'],
                 kind='unit',
+                size=r['size'],
                 unit=unit,
             )
+    return out
+
+
+def extra():
+    """What inputs/sheet_notes.csv adds to a sheet: folds with their flat size, weld sizes, hardness. {part: [sentence]}"""
+    out = C.defaultdict(list)
+    for r in rd('inputs/sheet_notes.csv'):
+        if r['middle_mm']:
+            out[r['part']].append(finish.fold_note(float(r['sheet_mm']), float(r['middle_mm']), int(r['folds']), float(r['long_mm'])))  # fmt: skip
+        out[r['part']] += [r['text']] if r['text'] else []
     return out
 
 
@@ -613,7 +629,7 @@ def lathe(F, R, p):
     k = turned(F, p['mat'])
     if (
         k is None
-        or any(w in p['mat'] for w in ('printed', 'sheet'))
+        or any(w in p['mat'] for w in ('printed', 'sheet', 'rolled', 'folded', 'bent'))
         or 'rubber' in p['mat']
         and 'turned' not in p['mat']
     ):
@@ -926,10 +942,11 @@ def sheet(doc, p, F, R, S):
     T = [('b', p['key'].replace('_', ' '))]
     T += [('n', t) for t in wrap(f"{p['mat']}. {p['qty']} off. {p['use']}", 98)]
     T += [('n', t) for t in wrap(p['text'], 98)] if p['text'] else []
+    T += [('n', w) for t in p.get('more', []) for w in wrap(t, 98)]
     for t in p.get('unit', []):
         T += [('g', w) for w in wrap('Unit: ' + t, 98)] if t else []
     T += [
-        ('n', f'Finish: {finish(p)}'),
+        ('n', f"Finish: {finish.part(p['file'], p['key'], p['mat'], p['text'])}"),
         ('n', f'Scale {said}, sheet A3. View from above over view from the front (third angle)'),
         ('c', ''),
         ('c', f"Size {N(L[0])} x {N(L[1])} x {N(L[2])}"),
@@ -987,29 +1004,10 @@ def sheet(doc, p, F, R, S):
 def foot(sh, p):
     sh.insert_text(
         (28, 826),
-        'mm, from the lowest corner of the part. General tolerance ISO 2768-mK, threads 6H, faces Ra 3.2, seats with a fit Ra 0.8, edges broken 0.3. '
+        'mm, from the lowest corner of the part. General tolerance ISO 2768-mK, threads 6H, faces Ra 3.2, seats with a fit Ra 0.8, edges broken 0.2 to 0.5. General notes: last page. '
         + ISSUE,
         fontsize=6.3,
         color=(0.35, 0.35, 0.35),
-    )
-
-
-def finish(p):
-    m = p['mat']
-    if 'printed' in m:
-        return 'as printed, holes cleared with a drill'
-    if m[:2] == 'EN' or 'alu' in m:
-        return (
-            'clear anodise 10 um, mask bores with a fit'
-            if re.search('slider|housing|table|plate for the product', p['key']) and p['file'].startswith('Slides')
-            else 'as machined'
-        )
-    if re.search(r'h\d|ground|hardened|bearing|bush|C45|bright|spring|shim', m) or re.search(r'\d ?[hg]\d', p['text']):
-        return 'oil, no paint'
-    return (
-        'primer and paint, bores, threads and contact faces bare and oiled'
-        if m[0] == 'S' or 'steel' in m
-        else 'as machined'
     )
 
 
@@ -1060,6 +1058,7 @@ def book(job):
                 lathe_steps=len(S),
             )
         )
+    finish.page(doc)
     doc.set_metadata(dict(title=f, creationDate='', modDate=''))
     (out / f).parent.mkdir(parents=True, exist_ok=True)
     doc.save(out / (f + '.pdf'), garbage=3, deflate=True, no_new_id=True)

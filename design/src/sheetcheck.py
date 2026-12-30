@@ -151,6 +151,8 @@ def read(pdf):
         off = [t[2] for t in T if t[5][0] < W.x0 or t[5][2] > W.x1 or t[5][1] < W.y0 or t[5][3] > W.y1]
         heads = [t for t in T if 'Bold' in t[4] and t[1] < 40 and t[3] > 6]
         more = [t for t in heads if t[2].endswith(', continued')]
+        if any(t[2] == 'General notes' for t in heads):  # finishcheck.py reads this page
+            continue
         if not more:
             h = max((t for t in heads if t[0] > 700), key=lambda t: t[3])
             cur = out[h[2].strip()] = dict(
@@ -388,7 +390,7 @@ def compare(sheet, solid, says):
         if (
             O
             and (like or 'turned' in says)
-            and not re.search('printed|sheet' + ('' if 'turned' in says else '|rubber'), says)
+            and not re.search('printed|sheet|, rolled|, folded|, bent' + ('' if 'turned' in says else '|rubber'), says)
         ):
             if not sheet['lathe']:
                 bad.append('turned part without steps for the lathe')
@@ -474,9 +476,8 @@ def wanted():
         for r in rd('Stages/stageparts.csv')
     ]
     W += [
-        (p.stem, p, 'Holders/holders.pdf', '')
+        (p.stem, p, 'Holders/holders.pdf', r['material'] if 'printed' in r['material'] else '')
         for r in rd('Holders/holders.csv')
-        if 'printed' not in r['material']
         for p in (H / 'Holders').glob(r['no'] + '_*.step')
     ]
     for f, d in (

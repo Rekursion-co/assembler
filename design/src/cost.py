@@ -168,13 +168,13 @@ def main():
     for n, q in sorted(buying.screws().items()):
         add('Material and fasteners', 'material', n, 'screws of the frame, the machines and the stages', q)
     h = rd('Holders/holders.csv')
-    cm = lambda k: sum(float(x['volume_cm3'] or 0) * float(x['quantity']) for x in h if x['material'].startswith(k))
+    cm = lambda k: sum(float(x['volume_cm3'] or 0) * float(x['quantity']) for x in h if k in x['material'])
     add(
         'Material and fasteners',
         'material',
         'printed holders',
         'sensor holders, printed here in PETG and ASA',
-        cm('nylon') * 1.27,
+        cm('printed') * 1.27,
         'g',
     )
     add(

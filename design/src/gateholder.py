@@ -90,7 +90,7 @@ def main(check):
             holes=s['holes'],
             body=[round(float(v), 3) for v in (*board[0], *board[1])],
         )
-        rows.append(dict(no=no, instead_of=was, machine=MACHINE, item=name, variant=kind, result='head with an open pocket', size='x'.join(f'{v:g}' for v in np.round(hi - lo, 1)), fixing=f"{r['fixing']}, as {was}", hold='tape under the board and two cable ties 2.5 mm', material='nylon PA12 black, printed', quantity=r['quantity'], light_y=round(y, 2), light_z=round(z, 2)))  # fmt: skip
+        rows.append(dict(no=no, instead_of=was, machine=MACHINE, item=name, variant=kind, result='head with an open pocket', size='x'.join(f'{v:g}' for v in np.round(hi - lo, 1)), fixing=f"{r['fixing']}, as {was}", hold='tape under the board and two cable ties 2.5 mm', material='PETG black, printed', quantity=r['quantity'], light_y=round(y, 2), light_z=round(z, 2)))  # fmt: skip
     if len(light) == 2:
         (y0, z0), (y1, z1) = light.values()
         if abs(y0 - y1) > 0.05 or abs(z0 - z1) > 0.05:

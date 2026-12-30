@@ -429,13 +429,13 @@ def run(D, cfg, seed=0, log=None):
     came = C.Counter()
     kind = {
         (y['machine'], y['item']): y for y in rd(H / 'Holders/holders.csv')
-    }  # printed nylon holders arrive with the bought parts, taped parts need none
+    }  # printed holders arrive with the bought parts, taped parts need none
     for y in rd(H / 'Parts/choice.csv'):
         q = kind.get((y['machine'], y['item']))
         k = int(y['made_pieces'] or 0)
         if cfg['holders'] == 'print' and q and q['result'] == 'taped on':
             continue
-        (came if cfg['holders'] == 'print' and q and q['material'].startswith('nylon') else held)[y['machine']] += k
+        (came if cfg['holders'] == 'print' and q and 'printed' in q['material'] else held)[y['machine']] += k
     for y in rd(H / 'Electrical/vacuum.csv'):
         held[y['machine']] += 1  # vacuum tank
     for m, x in mach.items():

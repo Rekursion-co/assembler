@@ -1547,7 +1547,7 @@ def scorer():
         m.add(
             f'blade_{n}',
             cut(vb, *(hx(2.2, y + s * 8.6, z, 900, 915) for z in (578.5, 587.5))),
-            'tool steel 1 mm, hardened',
+            'tool steel 1.2842, 1 mm, hardened',
             'V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.',
             group=g,
         )
@@ -2117,7 +2117,7 @@ def wiper_drive():
     m.add(
         'guide_post',
         cut(hz(6, 800, 2230, 544, 582), hz(3.3, 800, 2230, 543, 555)),
-        'steel, 6h6 rod, hardened',
+        'steel Cf53, 6h6 rod, hardened',
         'M4 thread, 9 deep, in the lower end.',
         group='travel',
     )
@@ -3080,7 +3080,7 @@ def boom():
             ),
             *(hz(3.4, *p, 839, 843) for p in ct),
         ),
-        AL + ', sheet 1.5 mm, folded',
+        'EN AW-5754-H22, sheet 1.5 mm, folded',
         'Covers the belt, so that nobody can reach into it. Open at the motor.',
     )
     [rh(m, 'Roof', (*p, 840.0), 2.5, 5, 'M3 thread, through, cover of the belt') for p in ct]
@@ -3448,7 +3448,7 @@ def small_items():
         m.add(
             'cam',
             cut(hx(14, 2052, 525.1, x - 9, x + 9), hx(6.02, 2052, 527, x - 10, x + 10), hz(4.2, x, 2052, 529, 540)),
-            'silver steel, turned',
+            'silver steel 1.2210, turned',
             'Bore 1.9 mm off centre. M5 thread for the lever. Harden it.',
         )
         m.add(
@@ -3725,7 +3725,7 @@ def small_items():
                     ),
                     *(hy(4.5, x0 + 15, z, y0 - 1, y1 + 1) for z in (485, 650, 815)),
                 ),
-                AL + ', sheet 1.5 mm, folded',
+                'EN AW-5754-H22, sheet 1.5 mm, folded',
                 'PTFE tape inside.',
             )
             m.screws.update({'M4x10 countersunk': 3, 'nut M4': 3})
@@ -3761,7 +3761,7 @@ def small_items():
             ),
             *(box(570, 590, y - 5, y + 5, 465, 473) for y in (2150, 2330)),
         ),
-        AL + ', sheet 1 mm, folded',
+        'EN AW-5754-H22, sheet 1 mm, folded',
         'Five for each screen. Fold both edges the opposite way by 3 mm: they hook into the next leaf.',
         n=10,
     )
@@ -3887,7 +3887,7 @@ def small_items():
             *(hy(3.4, 905, z, 2240, 2260) for z in (594, 600)),
             Part.makeCylinder(1.1, 12, V(899, 2252.6, 574), AX['x']),
         ),
-        'steel 2 mm, hardened',
+        'EN 1.4310 spring strip 2 mm',
         'Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.',
         n=8,
     )

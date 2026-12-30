@@ -7,6 +7,7 @@ import collections as C
 import functools
 import re
 
+import lightdraw
 from first_places import GROUP, STATIONS, f, owner, say, table, there
 
 SHARED = {  # drawings of parts that do not stand on the sheets of their machine
@@ -49,7 +50,7 @@ def known():
         K[r['name']] = r['axis'].split('/')[0], 1, 'Stages/drives.pdf'
     for r in table('Programs/index.csv'):  # a drill jig goes to the place whose part it guides the drill for
         if m := re.match(r'drill jig for (\S+) (\S+)', r['name']):
-            K[f"Jigs {r['part']}"] = 'frame' if m[1] == 'Frame' else m[1], 1, 'Programs/by_hand.csv'
+            K[f"Jigs {r['part']}"] = 'frame' if m[1] == 'Frame' else m[1], 1, 'Programs/jigs.pdf'
     return K
 
 
@@ -119,8 +120,14 @@ def routes():
         R[r['part']]['turned'] = ['yes']
     for r in table('Parts/weld_route.csv'):
         R[f"{r['machine']}_{r['part']}"]['welded'] = ['yes']
-    for r in table('Parts/anodise.csv'):
-        R[f"{r['machine']}_{r['no']}"]['anodised'] = ['yes']
+    for r in table('Frame/light.csv'):
+        if not lightdraw.WELD[lightdraw.base(r['name'])].startswith('No welding'):
+            R[f"Frame_{r['no']}"]['welded'] = ['yes']
+    for r in table('inputs/sheet_notes.csv'):
+        if r['throat_mm']:
+            R[r['part']]['welded'] = ['yes']
+    for r in table('Parts/anodise.csv'):  # what is not in a machine folder stands there with its whole name
+        R[f"{r['machine']}_{r['no']}" if r['no'].isdigit() else re.sub(r'^([JH]\d{3})_.*', r'\1', r['no'])]['anodised'] = ['yes']  # fmt: skip
     for r in table('Programs/by_hand.csv'):
         R[f"{r['machine']}_{r['part']}"]['holes_by_hand'].append('1')
     for r in table('Parts/inspection.csv'):
@@ -139,7 +146,7 @@ def others():
             yield f"Frame {r['no']}", r['grade']
     old = {r['instead_of'] for r in heads().values()}
     for r in table('Holders/holders.csv'):
-        if r['no'] not in old:
+        if r['no'] not in old and not r['solid'].startswith('no file'):  # taped, or a unit of its own
             yield f"holder {r['no']}", r['material']
     for no, r in heads().items():
         yield f'head {no}', r['material']
@@ -200,14 +207,29 @@ def machines(P, made):
 
 
 def own_units(B):
-    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/README.md' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
+    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/build/drawings.pdf Linear/build/lengths.pdf' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
+
+
+MORE = dict(B=' with brake', P=' with pump head', F=' with fan wheel', G=' with worm gear')
+MOTOR = dict(  # motor of Motors/inputs -> what it is
+    M42='step motor 42 mm',
+    M57='step motor 57 mm',
+    M20='magnet motor 20 mm, hollow shaft, with drive board',
+    M36='magnet motor 36 mm',
+    M15='actuator 15 x 18 mm: magnet motor M15, screw M3, drive board, end switches',
+    M15L='actuator 15 x 18 mm: longer magnet motor M15L, screw M3, drive board, end switches',
+)
 
 
 def own_motors(B):
-    D = {r['motor']: r for r in table('Motors/data/motors.csv')}
+    """There is no shop drawing of a motor: all sizes of its sheets, shaft and caps stand in the table that the motor cell reads."""
     out = []
     for mk, n in B.motors.items():
-        out.append(dict(motor=mk, pieces=say(n), kind=D.get(mk.replace('A15', 'M15'), {}).get('kind', '')))
+        m = mk.replace('A15', 'M15')
+        core = m if m in MOTOR else m[:-1]
+        kind = 'gripper: actuator A15 with a rack to each side and two jaws' if mk == 'A15G' else MOTOR[core] + ('' if core == m else MORE[m[-1]])  # fmt: skip
+        file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
+        out.append(dict(motor=mk, pieces=say(n), kind=kind, sizes_of=core, drawing=file))
     return sorted(out, key=lambda r: r['motor'])
 
 

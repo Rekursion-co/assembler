@@ -11,6 +11,7 @@ sequence    each part, screw and fixing once, nothing that comes later is needed
 inspection  each fit has a line with the limits of ISO 286                       points    problems found again in another way have to be on the list
 fixings     every fixing in words is a screw of the cell, a hole that is drawn, a line in marked.csv or a text on the sheet. The room behind each marked hole is measured again, and
             each seam in welds.csv
+numbers     no part number stands for two different parts, over all sets that have a build folder, also when only one cell is asked for
 patterns    rows of equal pieces that share one line: the places are worked out again from the words on the sheet, from the table of the cell and from the list, and all three have to
             agree. Each piece is on the drawing, each section shows its edges, and each limit of cell_limits.csv is on a sheet and in the measuring list
 """
@@ -469,6 +470,8 @@ def pages(doc):
     out = []
     for p in doc:
         q = Page(p)
+        if q.title == 'General notes':  # the last page of every set, finishcheck.py reads it
+            continue
         if q.title.endswith(', continued') and out and out[-1].title == q.title[: -len(', continued')]:
             out[-1].rows += q.rows
             out[-1].other += q.other
@@ -2059,6 +2062,41 @@ def check(name):
     return G
 
 
+def cut_lists():
+    """The cut list of every set on the disk, also of one that no table of ours names."""
+    return {p.parents[1].relative_to(H).as_posix(): table(p) for p in sorted(H.glob('**/build/cut_list.csv'))}
+
+
+def numbers(L):
+    """Part numbers that stand for two different parts, in one set or in two."""
+    owner, bad = {}, []
+    for name, rows in L.items():
+        for r in rows:
+            who = f"{r['parts']} of {name}"
+            if not re.fullmatch(r'[A-Z]{2}\d{3}', r['no']):
+                bad.append(f"{who}: {r['no']!r} is no part number")
+            elif owner.setdefault(r['no'], who) != who:
+                bad.append(f"{r['no']} is {owner[r['no']]} and also {who}")
+    return bad
+
+
+def number_faults(L):
+    """(what, faults that numbers() finds) for lists with a planted fault."""
+    a, b = [n for n, rows in L.items() if rows][:2]
+    was = L[a][0]['no'][:2]
+    out = []
+    for what, name, change in (
+        ('two sets number their parts with the same letters', b, lambda i, r: was + r['no'][2:]),
+        ('one number twice in one set', a, lambda i, r: L[a][0]['no'] if i == 1 else r['no']),
+        ('a part without a number', a, lambda i, r: '' if i == 0 else r['no']),
+    ):
+        new = {n: [dict(r) for r in rows] for n, rows in L.items()}
+        for i, r in enumerate(new[name]):
+            r['no'] = change(i, r)
+        out.append((what, sorted(set(numbers(new)) - set(numbers(L)))))
+    return out
+
+
 # ---------------------------------------------------------------- planted faults
 
 
@@ -2574,7 +2612,7 @@ def test(name):
         out.append((what, sorted(bad)))
     doc = fitz.open(stream=pdf, filetype='pdf')
     more = [', continued' in q.get_text() for q in doc] + [False]
-    alone = [i for i in range(min(3, len(doc) - 1), len(doc)) if not more[i] and not more[i + 1]]
+    alone = [i for i in range(min(3, len(doc) - 2), len(doc) - 1) if not more[i] and not more[i + 1]]  # the last page has the notes
     doc.delete_page(alone[0])
     again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
     for q in again:
@@ -2626,6 +2664,9 @@ def main():
                 for what, b in L:
                     print(f"    {'yes' if b else 'NO '} {what}" + (f'  ->  {b[0][:150]}' if b else ''), flush=True)
                 good, total = good + sum(bool(b) for _, b in L), total + len(L)
+        L = number_faults(cut_lists())
+        [print(f"    {'yes' if b else 'NO '} {what}" + (f'  ->  {b[0][:150]}' if b else '')) for what, b in L]
+        good, total = good + sum(bool(b) for _, b in L), total + len(L)
         print(f'planted faults noticed: {good} of {total}')
         return good != total
     n = 0
@@ -2637,7 +2678,10 @@ def main():
         for L in G.values():
             for x in L[:40]:
                 print('   ', x)
-    return n > 0
+    bad = numbers(L := cut_lists())
+    print(f'part numbers: {sum(map(len, L.values()))} in {len(L)} sets, {len(bad)} faults')
+    [print('   ', x) for x in bad[:40]]
+    return n + len(bad) > 0
 
 
 if __name__ == '__main__':

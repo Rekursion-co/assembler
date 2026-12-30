@@ -2,7 +2,7 @@
 stands beside the block. Everything is axis-parallel boxes and round holes, checked against the machine in every pose. Writes Holders/holders.csv
 and Holders/shapes.json; holdersolid.py turns the shapes into one STEP file each."""
 
-import csv, itertools, json, pathlib, re, sys, collections as C, concurrent.futures as cf
+import csv, itertools, json, os, pathlib, re, sys, collections as C, concurrent.futures as cf
 
 sys.dont_write_bytecode = True
 import numpy as np
@@ -85,12 +85,13 @@ OWN = {
     ('S-Reference-witness', 'Runner'): 'plate 29 x 16 x 4 mm under the carriage, screws into its own M3 threads',
     ('S-Service-cassette', 'RShoe'): 'plate under the carriage, screws into its own M3 threads',
     ('H-Turning', 'Cross guide'): 'plate under the slide, its own holes',
-    ('N01', 'Second lift brake'): 'ring plate for the brake flange, its own holes',
+    ('N01', 'Second lift brake'): 'unit N01_brake_plate: flange, Units/feeds.pdf',
     ('A-Datum-press', 'Driven slide'): 'plate under the slide, its own holes',
     ('N20', 'Level eye'): 'glued flat on the outside of End1 over a 10 mm hole, drilled at assembly',
     ('A-Datum-press', 'Load cell'): 'unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf',
     ('N12', 'LWorm'): 'plate under the gearbox feet, its own holes',
 }
+HOT = ('N09', 'H-Polymer')  # places with a heater of supply.py above 80 degrees: PETG would get soft there
 # Holders drawn by hand: centre of the part they are drawn for, blocks (low corner, high corner), what they are glued to
 HAND = {
     ('E-Metrology', 'face laser'): (
@@ -742,12 +743,12 @@ def jobs():
 
 def main():
     todo, R = jobs()
-    with cf.ProcessPoolExecutor(8) as ex:
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 8))) as ex:
         out = [v for r in ex.map(job, sorted(todo, key=lambda j: -len(j[2]))) for v in r]
     out = [(r, s) for r, s in out]
     load = {(m, y['name']): y for m in R for y in rd(H / 'Machines' / m / 'purchased.csv')}
     qty = {(x['machine'], x['item']): x for v in R.values() for x in v}
-    for r, _ in out:
+    for r, s in out:
         x = qty[r['machine'], r['item']]
         r['load_N'] = load.get((r['machine'], r['item']), {}).get('mount_load_N', '')
         r['quantity'] = 32 if r['machine'] == 'N02' else 1
@@ -760,7 +761,7 @@ def main():
                 or r['result'] == 'screwed angle'
                 or r['result'][:4] == 'flat'
                 or x['type'] in ('M10', 'M14', 'L1', 'L2', 'L3', 'L4', 'H20')
-                else 'nylon PA12, printed'
+                else 'none, nothing to make' if not s else 'ASA, printed' if r['machine'] in HOT else 'PETG, printed'
             )
         )
     D = H / 'Holders'
