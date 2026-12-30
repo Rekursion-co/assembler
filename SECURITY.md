@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169, F173, F182, F196 and F199 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F161, which is still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F153, F154, F161, F169, F173, F182, F196 and F199 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each. What is missing is a person who may judge it, or a test with real parts. F153, F154, F161 and F169 belong to machines that the first line does not have:
 
 | Finding | What is missing |
 |---|---|

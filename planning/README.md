@@ -7,7 +7,7 @@ The [project board](https://github.com/orgs/rekursion-co/projects/1) is made fro
 | [machines.csv](machines.csv) | 56 machines and the first proof for each | `type: machine` |
 | [systems.csv](systems.csv) | 9 things that all machines share, and the two added modules | `type: system` |
 | [findings.csv](findings.csv) | Faults that reviews found | `type: finding` |
-| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 28 process trials and 21 part trials | `type: trial` |
+| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 35 process trials and 21 part trials | `type: trial` |
 | [self_build.csv](self_build.csv) | The long list until the factory can make itself | `type: self-build` |
 | [sourced.csv](sourced.csv) | Everything that is still bought, in 26 families, with the price and what it would take to make it. From `python tools/sourced.py` | |
 | [module_choice.csv](module_choice.csv) | Modules that we compared before [N21](../design/Modules/N21/README.md) (round 1) and [N22](../design/Modules/N22/README.md) (round 2) were drawn, the [lathe cell](../design/Lathe/README.md) and the [long mill](../design/LongMill/README.md) (round 3), the [gauge cell](../design/Gauge/README.md) (round 4) and the [axis cell](../design/Axis/README.md) (round 5). Two that lost were [worked out further](studies/README.md) | |
@@ -39,7 +39,7 @@ A finding is closed when the sentence in `done_when` is true. If `check` names a
 
 ## Trials
 
-A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P32 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
+A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P35 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
 
 ## Machines
 
