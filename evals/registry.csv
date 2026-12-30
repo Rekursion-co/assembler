@@ -38,6 +38,7 @@ frameparts,quick,python,src/lightparts.py --check,making,"Do the tubes and ribbe
 framesway,standard,python,src/framemodes.py --check,structure,"Does the beam model of the shared frame belong to the frame of today, and does its solver meet a textbook case?",Joint stiffness and damping are assumed until the bump test on the real frame
 loading,standard,python,src/openings.py --check,structure,Can machines be brought in and do the shelves hold?,
 milling,standard,release,src/programs.py --check,making,Do drilling programs drill every hole and nothing else?,Clamping was not tested. Model making.grip now does that
+cutlist,quick,python,src/cutlist.py --check,making,Does the saved cut list belong to the parts and the milling plan?,Only that it is the newest. Whether each blank is large enough is asked by Mill/src/sides.py
 stencil,quick,python,src/stencil.py --test,process,"Are the openings of the stencil printable, is its window where the camera looks and does its frame fit into the printer?",Nobody has printed yet (trial P03)
 sight,standard,python,src/sight.py,vision,Is the target of each of the 52 camera checks in the picture at every step? Is it sharp and in free sight?,Boxes around parts. Lens distances are assumed to 1 mm
 sighttest,standard,python,src/sight.py --test,vision,"Does the check of the cameras notice 200 planted faults, among them the old places?",
