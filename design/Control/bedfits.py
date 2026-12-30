@@ -22,7 +22,9 @@ import build_cells as B, cells, disc, ends, jobs, longbed, neighbours as nb, pro
 
 D = B.D / 'LongMill/data'
 WHY = 'no flat spot on top', 'no flat face at its ends', 'an angle head', 'too high'
-FAR = 130.0  # mm, nothing that hangs on the spindle reaches further to the side
+FAR = dict(
+    bed=170.0, end=260.0
+)  # mm, nothing on the spindle reaches further to the side. Beside the end of a bar it stands in front of it by the length of an angle head
 FACES = 'x0', 'x1', 'y0', 'y1', 'top'
 
 
@@ -50,7 +52,8 @@ class Bed:
         return b['program'], b['x'], b['y'], b['x'] + b['wide'], b['y'] + b['long'], s.up + b.get('under', 0.0) + b['high']  # fmt: skip
 
     def near(s, b, others):
-        x0, y0, x1, y1 = b['x'] - FAR, b['y'] - FAR, b['x'] + b['wide'] + FAR, b['y'] + b['long'] + FAR
+        far = FAR['end' if s.ends else 'bed']
+        x0, y0, x1, y1 = b['x'] - far, b['y'] - far, b['x'] + b['wide'] + far, b['y'] + b['long'] + far
         return [o for o in others if o is not b and o['x'] < x1 and o['x'] + o['wide'] > x0 and o['y'] < y1 and o['y'] + o['long'] > y0]  # fmt: skip
 
     def comes(s, places, room, spare=0.0):
@@ -199,7 +202,10 @@ def test():
                         yield a, b
 
     def beside(L):  # its neighbour is much higher than in the plan
-        a, b = min((p for p in pair(L, 'bed') if float(p[0]['high']) + float(p[0]['up'] or 0) < 45), key=lambda p: float(p[1]['x']) - float(p[0]['x']))
+        a, b = min(
+            (p for p in pair(L, 'bed') if float(p[0]['high']) + float(p[0]['up'] or 0) < 45),
+            key=lambda p: float(p[1]['x']) - float(p[0]['x']),
+        )
         b.update(high=str(119 - float(b['up'] or 0)))
 
     def end(L):  # the longer bar beside it reaches past its end, where the head comes down

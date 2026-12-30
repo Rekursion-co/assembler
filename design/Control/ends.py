@@ -276,8 +276,13 @@ def holes(path, angle, gcode):
     """One row of end_holes.csv: what the heads do at this end of a bar."""
     (x, y, _), tools = gcode(path, angle)
     text = path.read_text(encoding='ascii', errors='replace')
-    does = ' '.join(f"{b['tool']}:{-min(p[2] for p in b['way']):g}:" + ','.join(f'{a:g}/{b_:g}' for a, b_ in dict.fromkeys(tuple(p[:2]) for p in b['spots'] or b['way'][:1])) for b in tools)  # fmt: skip
-    return dict(x=x, y=y, turned=int(' TURNED, BLOCK ' in text), heads=does)
+    does = []
+    for b in tools:
+        spots = list(dict.fromkeys(tuple(p[:2]) for p in b['spots'] or b['way'][:1]))
+        wide = max(min(math.dist(p[:2], s) for s in spots) for p in b['way'])  # a thread is cut on a small circle
+        at = ','.join(f'{u:g}/{w:g}' for u, w in spots)
+        does.append(f"{b['tool']}:{-min(p[2] for p in b['way']):g}:{round(wide, 2):g}:{at}")
+    return dict(x=x, y=y, turned=int(' TURNED, BLOCK ' in text), heads=' '.join(does))
 
 
 def reader(rows):
@@ -287,9 +292,16 @@ def reader(rows):
     def read(name):
         r, tools = of[name], []
         for text in r['heads'].split():
-            head, deep, at = text.split(':')
+            head, deep, wide, at = text.split(':')
+            c = float(wide)
             spots = [tuple(float(v) for v in p.split('/')) for p in at.split(',')]
-            way = [(*p, z, 0.0) for p in spots for z in (CLEAR, -float(deep), CLEAR)]
+            way = []
+            for x, y in spots:
+                way += [(x, y, CLEAR, 0.0)]
+                way += [
+                    (x + a, y + b, -float(deep), 0.0) for a, b in ((0, 0), (c, 0), (0, c), (-c, 0), (0, -c), (0, 0))
+                ]
+                way += [(x, y, CLEAR, 0.0)]
             tools.append(dict(tool=head, speed=0.0, spots=spots, way=way))
         return (float(r['x']), float(r['y']), 0.0), tools, r['turned'] == '1'
 

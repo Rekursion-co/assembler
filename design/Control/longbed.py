@@ -179,7 +179,9 @@ def lies(name, f, at, block, thick):
         # its long side lies along the bed, and its zero corner is the one on the right in front
         return (lambda x, y: (lambda u, v: (x1 + wide - v, y1 + u))(*on(x, y))), thick
     x0, y0, a, b = (float(v) for v in mine.split(',')[:4])
-    if sorted((a, b)) != sorted(round(v, 1) for v in block[:2]):
+    if any(
+        abs(p - r) > 0.06 for p, r in zip(sorted((a, b)), sorted(block[:2]))
+    ):  # one table has one decimal, the other one two
         raise ValueError(
             f'{name}, {f}: the blank of the program is {block[0]:g} x {block[1]:g} mm, and the list of loads has {a:g} x {b:g}'
         )
