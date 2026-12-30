@@ -10,6 +10,8 @@ thicker: the blank reaches so much further down than the program knows, see flan
 
 --check: is there a row for every program of data/work.csv, with all its cutters? The computer of the office has the programs: call it with their folder and --check, and each one is read again.
 plan.py asks here how far a blank has to stay away from a higher one, and what the axes reach.
+Bars that are longer than the bed of the long mill come twice, the second time turned end for end. For each half LongMill/data/halves.csv says which holes it has: their number, the
+blocks of its cutters, and from where to where along the bar they reach, counted from the end that lies in front. A half without holes is not loaded.
 """
 
 import collections
@@ -308,6 +310,33 @@ def files(cell):
     return out
 
 
+def chain(tools):
+    """The cutters of a program one after the other, behind < those that have to be done before."""
+    return ' '.join(b['name'] + ('<' + ','.join(map(str, sorted(b['after']))) if b['after'] else '') for b in tools)
+
+
+def halves(cell, name, block, tools):
+    """Rows of halves.csv for a bar that is longer than the bed."""
+    if cell != 'LongMill' or max(block[:2]) <= process(cell)['length_holes']:
+        return []
+    import longbed
+
+    out = []
+    for k in (1, 2):
+        L = longbed.halved(name, block, tools, k)
+        S = [(x - r, x + r) if k == 1 else (block[0] - x - r, block[0] - x + r) for b in L for x, _, r in b['spots']]
+        ends = [f'{v:.1f}' for v in (min(q[0] for q in S), max(q[1] for q in S))] if S else ['', '']
+        out.append(
+            dict(
+                zip(
+                    HALF,
+                    (name, k, len({(round(s[0], 1), round(s[1], 1)) for b in L for s in b['spots']}), chain(L), *ends),
+                )
+            )
+        )
+    return out
+
+
 def read(job):
     """A row of the table from one program, or words why there is none."""
     import jobs
@@ -330,7 +359,7 @@ def read(job):
             sec[b['tool']] += lasts(cell, b['way'])
         by[b['tool']] += nb.levels([(x, y, z + block[2] + r['thicker']) for x, y, z, _ in b['way']])
     text = ' '.join(c + ':' + ';'.join(','.join(f'{v:g}' for v in (rounded(q))) for q in L) for c, L in by.items())
-    return r['program'], dict(program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', blocks=' '.join(b['name'] + ('<' + ','.join(map(str, sorted(b['after']))) if b['after'] else '') for b in tools), levels=text, seconds=' '.join(f'{c}:{s:.1f}' for c, s in sec.items()))  # fmt: skip
+    return r['program'], dict(halves=halves(cell, r['program'], block, tools), program=r['program'], thicker=f'{r["thicker"]:g}', crc=f'{zlib.crc32(path.read_bytes().replace(b"\r", b"")):08x}', blocks=chain(tools), levels=text, seconds=' '.join(f'{c}:{s:.1f}' for c, s in sec.items()))  # fmt: skip
 
 
 AWAY, LIFT = (
@@ -356,9 +385,12 @@ def rounded(q):
     return [math.floor(v * 10) / 10 for v in q[:3]] + [math.ceil(v * 10) / 10 for v in q[3:]]
 
 
-def written(rows):
+HALF = 'program', 'half', 'holes', 'blocks', 'from', 'to'
+
+
+def written(rows, names=('program', 'thicker', 'crc', 'blocks', 'levels', 'seconds')):
     s = io.StringIO()
-    w = csv.DictWriter(s, ('program', 'thicker', 'crc', 'blocks', 'levels', 'seconds'), lineterminator='\n')
+    w = csv.DictWriter(s, names, lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
     return s.getvalue()
@@ -376,7 +408,11 @@ def wrong(cell, rows):
             out.append(f'{n} has other cutters than the plan')
         elif float(have[n]['thicker']) != r['thicker']:
             out.append(f'{n} has another thickness of its blank')
-        elif any(len(q) != 5 or q[1] > q[3] or q[2] > q[4] or not -5 <= q[0] <= float(r['z']) + r['thicker'] + 15 for K in L.values() for q in K):
+        elif any(
+            len(q) != 5 or q[1] > q[3] or q[2] > q[4] or not -5 <= q[0] <= float(r['z']) + r['thicker'] + 15
+            for K in L.values()
+            for q in K
+        ):
             out.append(f'{n} has levels that cannot be')
         elif {q.split(':')[0] for q in have[n]['seconds'].split() if float(q.split(':')[1]) > 0} != set(L):
             out.append(f'{n} has no time for each of its cutters')
@@ -397,12 +433,19 @@ def main():
             got = list(ex.map(read, [(cell, folder, r) for r in files(cell).values()], chunksize=40))
         lost = [f'{n}: {q}' for n, q in got if isinstance(q, str)]
         rows = sorted((q for _, q in got if not isinstance(q, str)), key=lambda r: r['program'])
+        parts = [q for r in rows for q in r.pop('halves')]
+        new = {path: written(rows)} | (
+            {path.with_name('halves.csv'): written(parts, HALF)} if cell == 'LongMill' else {}
+        )
         if '--check' not in sys.argv:
-            path.write_text(written(rows), encoding='utf-8', newline='')
-        old = written(rows) != path.read_text(encoding='utf-8')
+            for p, text in new.items():
+                p.write_text(text, encoding='utf-8', newline='')
+        old = any(not p.exists() or text != p.read_text(encoding='utf-8') for p, text in new.items())
         print(f'space.py: {len(rows)} programs read, {len(lost)} not', *lost[:8], sep='\n  ')
+        if parts:
+            print(f'  {len(parts) // 2} bars come twice, {sum(not q["holes"] for q in parts)} halves have no hole')
         if old:
-            print('  data/room.csv is old')
+            print('  data/room.csv is old, or halves.csv')
         return bool(lost or old)
     if '--check' not in sys.argv:
         return print(__doc__)
