@@ -19,7 +19,7 @@ N = int(os.environ.get('MODEL_WORKERS', '3'))
 CELLS = {'Motors': 'motor cell', 'Mill': 'mill cell', 'Lathe': 'lathe cell', 'Gauge': 'gauge cell', 'Linear': 'own linear unit', 'Mill/pallet': 'pallets of the mill cell', 'Mill/clip': 'tool clip of the mill cell'}  # fmt: skip
 OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders'}
 # g/cm3 by the first word of the material that fits, in this order
-DENSITY = [('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
+DENSITY = [('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
 INDEX = ['part', 'place', 'pieces', 'material', 'drawing', 'page', 'model', 'size_mm', 'cm3', 'kg', 'solids', 'valid', 'note']
 
 
@@ -79,16 +79,48 @@ def jigs():
     return out
 
 
+def pages():
+    """{part: page of its drawing}. data/sheets.csv has the parts between the machines. The sheets of machines, frame and welded parts say themselves for which numbers they are."""
+    import fitz
+
+    out = {}
+    for r in rd('data/sheets.csv'):
+        out[r['part']] = out[r['part'].split('_')[0]] = r['page']
+    three = lambda s: re.findall(r'\d{3}', s)
+    for f in [*(H / 'Machines').glob('*/drawings.pdf'), *(H / 'Frame').glob('*drawings.pdf'), H / 'Parts/weldments.pdf']:
+        with fitz.open(f) as d:
+            for i, q in enumerate(d, 1):
+                t = q.get_text()
+                name = 'Frame' if f.parent.name == 'Frame' else f.parent.name
+                if f.name == 'weldments.pdf':
+                    found = re.search(r'Machines/([\w-]+)/drawings', t), re.search(r'/(\d{3})_', t)
+                    name, no = (found[0][1], [found[1][1]]) if all(found) else ('', [])
+                    name += '/weld'
+                elif f.name == 'light_drawings.pdf':
+                    no = three(t.split('Part numbers:')[1].split('Build32')[0]) if 'Part numbers:' in t else []
+                else:
+                    head = re.search(r'^\S+ / (\d{3})  ', t, re.M)
+                    also = re.search(r'^Also for items ([\d\s]+)$', t, re.M)
+                    no = [head[1], *three(also[1] if also else '')] if head else []
+                for k in no:
+                    out.setdefault(f'{name}_{k}', i)
+    return out
+
+
 def listed():
     """What the lists say about each made part of the first line: sheet, page and weight."""
-    page = {}
-    for r in rd('data/sheets.csv'):
-        page[r['name' if 'name' in r else 'part']] = r['page']
+    page = pages()
     kg = {}
     for m in [p.parent.name for p in (H / 'Machines').glob('*/parts.csv')]:
         kg |= {f"{m}_{r['no']}": r['kg'] for r in rd(f'Machines/{m}/parts.csv')}
     kg |= {f"Frame_{r['no']}": r['kg'] for r in rd('Frame/parts.csv')}
     return page, kg
+
+
+def name_in(r):
+    """The name of a part in pages(): a welded one has the sheet for its blanks and seams, the others the sheet of the machine."""
+    m, _, no = r['part'].rpartition('_')
+    return f'{m}/weld_{no}' if r['drawing'] == 'Parts/weldments.pdf' else r['part']
 
 
 def build(to):
@@ -116,7 +148,7 @@ def build(to):
         page, _ = listed()
         for r in P:
             f = find(r['part'], T)
-            rows.append(dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(r['part'], ''), note='', f=f))
+            rows.append(dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(name_in(r), ''), note='', f=f))
         rows += [dict(r, f=T / f"{r['part']}.step") for r in more]
         lost = [r['part'] for r in rows if not r['f'] or not r['f'].exists()]
         if lost:
