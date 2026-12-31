@@ -5,8 +5,8 @@ F3:2,F3,blade fuse,5.0,4.0,48 V of U2,G3
 F1:1,F1,blade fuse,2.0,0.3,drives (stay on),G1
 F3:3,F3,blade fuse,5.0,4.0,48 V of U3,G3
 F1:2,F1,blade fuse,2.0,0.35,modules (stay on),G1
-F1:3,F1,blade fuse,2.0,0.6,sensors (stay on),G1
-F1:4,F1,blade fuse,2.0,1.4,Radiator fan drive,G1
-F1:5,F1,blade fuse,2.0,1.6,Water pump drive,G1
+F1:3,F1,blade fuse,2.0,0.62,sensors (stay on),G1
+F1:4,F1,blade fuse,2.0,1.19,outputs (stay on),G1
+F1:5,F1,blade fuse,2.0,1.4,Radiator fan,G1
+F1:6,F1,blade fuse,2.0,1.6,Water pump,G1
 F2:2,F2,blade fuse,2.0,0.7,valves (off in a stop),G2
-F1:6,F1,blade fuse,2.0,1.15,outputs (stay on),G1

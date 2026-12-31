@@ -8,7 +8,7 @@ Its place is an assumption: middle at x 2030, y -235, z 1350 mm. Cable lengths f
 
 ## Why it does not hang on the cells cabinet
 
-- The breaker of the building has hardly 1 A to spare when the line and its cells take all they can ([cells cabinet](../Cells/README.md)). So this cabinet has a **plug of its own**: 230 V, 10 A. Everything at its limit takes 6.9 A, 1.2 A at usual work.
+- The breaker of the building has hardly 1 A to spare when the line and its cells take all they can ([cells cabinet](../Cells/README.md)). So this cabinet has a **plug of its own**: 230 V, 10 A. Everything at its limit takes 6.9 A, 1.3 A at usual work.
 - The safety controller of the four cells is full, and its checked program stays as it is.
 - The socket must hang on a breaker of its own, not on the one of the line. It comes down from the ceiling over the cabinet, so no cable crosses the floor before the lift or a door of the guard. Behind it stands the main switch, which takes a padlock.
 - The line does not stop these machines, and they do not stop the line. They stand outside the guard or above it and have housings, locks and stop buttons of their own. **The person who signs has to agree to this**, and the plates of the stop buttons have to say which machine they stop.
@@ -27,9 +27,11 @@ MOSAIC M1S, MI8O2, US$641. It uses 12 inputs. Free: 4 inputs, 0 double outputs, 
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| axis cabinet | 132 | 1 | 34.7 | 45 |
+| axis cabinet | 134 | 1 | 34.7 | 45 |
 
 The axis cabinet has 1 fan(s) of 55 m³/h.
+
+Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
 
 ## What it costs
 

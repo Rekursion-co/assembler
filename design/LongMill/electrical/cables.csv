@@ -26,10 +26,9 @@ W USB CAN,axis cabinet PC5,M1,1,cable,0.6,,CAN adapter
 W bus,axis cabinet A20,M2,2,0.25,13.6,"yes, on earth at the drive","RS485 line 8, address 2"
 W CAN,M1,U3,3,0.25,13.6,"yes, on earth at the drive",speed
 W Tool setter,Xsensors,Tool setter,2,0.34,3.4,,touched
-WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,1.2,"yes, on earth at the drive",motor cable of Radiator fan
-WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,1.2,"yes, on earth at the drive",angle of Radiator fan
-WM Water pump,Water pump drive,Water pump,3,0.75,1.1,"yes, on earth at the drive",motor cable of Water pump
-WE Water pump,Water pump drive,Water pump,5,0.14,1.1,"yes, on earth at the drive",angle of Water pump
+WM Radiator fan,KM,Radiator fan,2,0.75,1.2,"yes, on earth at the drive",24 V of Radiator fan
+WS Radiator fan,Radiator fan,M2,1,0.14,1.2,,turns
+WM Water pump,KM,Water pump,2,0.75,1.1,"yes, on earth at the drive",24 V of Water pump
 W Air valves drawbar,Xvalves,Air valves drawbar,2,0.5,1.5,,let the tool go
 W Air valves cone air,Xvalves,Air valves cone air,2,0.5,1.5,,open
 W Air valves seal air,Xvalves,Air valves seal air,2,0.5,1.5,,open

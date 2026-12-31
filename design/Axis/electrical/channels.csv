@@ -3,8 +3,8 @@ M1,LC3,RS485 line 7,1,1,in,br,Upright torque ring,Nm
 M1,LC3,RS485 line 7,1,2,in,br,Side torque ring,Nm
 M2,AO8,RS485 line 7,2,1,out,ao,Probe actuator,"place, 4 to 20 mA"
 M2,AO8,RS485 line 7,2,2,out,ao,Hook actuator,"place, 4 to 20 mA"
-M3,AI8,RS485 line 7,3,1,in,ai,Probe actuator,"place, 4 to 20 mA"
-M3,AI8,RS485 line 7,3,2,in,ai,Hook actuator,"place, 4 to 20 mA"
+M3,AI8,RS485 line 7,3,1,in,ai,Probe actuator,"place, 0 to 3.3 V"
+M3,AI8,RS485 line 7,3,2,in,ai,Hook actuator,"place, 0 to 3.3 V"
 M4,IB,RS485 line 7,4,1,in,own,Probe body,"three directions, um"
 M5,USB,USB,5,1,in,usb,Camera,picture
 M6,DIO8,RS485 line 7,6,1,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"

@@ -23,8 +23,9 @@ W X home,U2,X home,2,0.34,1.6,,X home
 WM Work motor,U3,Work motor,3,1.5,1.1,"yes, on earth at the drive","motor cable of Work motor, screened"
 WM Spindle motor,U4,Spindle motor,3,6,1.5,"yes, on earth at the drive","motor cable of Spindle motor, screened"
 W USB CAN,PC4,M1,1,cable,5.0,,CAN adapter
+W bus,A20,M2,4,0.25,5.0,"yes, on earth at the drive","RS485 line 3, address 2"
 W Xmodules,F1,XmodulesC,2,0.75,5.0,,24 V for modules
-W Glass scale,M2,Glass scale,5,0.14,4.0,,um
+W Glass scale,M2,Glass scale,5,0.14,1.6,,um
 W Xvalves,F2,XvalvesC,2,0.75,5.0,,24 V for valves
 W Turret lock,M3,Turret lock,2,0.75,4.6,,pin out
 W M3,M3,Turret lock diode,1,0.5,5.0,,takes the spark of the coil
@@ -32,14 +33,13 @@ W Turret lock diode,Turret lock diode,X0C,1,0.5,5.0,,takes the spark of the coil
 W Xsensors,F1,XsensorsC,2,0.75,5.0,,24 V for sensors
 W Touch probe,XsensorsC,Touch probe,2,0.34,4.5,,touched
 W Gauge,XsensorsC,Gauge,3,0.34,4.2,,"diameter against the master, um"
-WM Coolant pump,Coolant pump drive,Coolant pump,3,0.75,2.3,"yes, on earth at the drive",motor cable of Coolant pump
-WE Coolant pump,Coolant pump drive,Coolant pump,5,0.14,2.3,"yes, on earth at the drive",angle of Coolant pump
-WS Coolant pump drive,Coolant pump drive,M3,2,0.5,5.0,,turns
-W Radiator fan drive,F1,Radiator fan drive,2,0.75,5.0,,24 V of Radiator fan drive
-WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,3.1,"yes, on earth at the drive",motor cable of Radiator fan
-WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,3.1,"yes, on earth at the drive",angle of Radiator fan
-W Seal air switch,XsensorsC,Seal air switch,2,0.34,4.6,,1 while the seal air is there in front of its throttle
 W Xoutputs,F1,XoutputsC,2,0.75,5.0,,24 V for outputs
+W F1,F1,KM,2,0.75,5.0,,24 V of Coolant pump
+WM Coolant pump,KM,Coolant pump,2,0.75,3.3,"yes, on earth at the drive",24 V of Coolant pump
+WS Coolant pump,Coolant pump,M3,1,0.14,3.3,,turns
+WM Radiator fan,KM,Radiator fan,2,0.75,3.1,"yes, on earth at the drive",24 V of Radiator fan
+WS Radiator fan,Radiator fan,M3,1,0.14,3.1,,turns
+W Seal air switch,XsensorsC,Seal air switch,2,0.34,4.6,,1 while the seal air is there in front of its throttle
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.0,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.0,,C

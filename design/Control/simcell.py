@@ -256,7 +256,7 @@ class CellBus:
         if q.get('range') == 'button':
             return ZERO.get(n, 500.0) + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
-            return v / full * 5000 if q['range'] == 'volt' else v * 1000
+            return v / full * {'volt': 5000, 'place': cells.PLACE}[q['range']] if q['range'] != 'mA' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
 
     def temp(s, a):

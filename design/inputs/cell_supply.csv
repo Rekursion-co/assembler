@@ -91,6 +91,14 @@ M36F,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
 M36F,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
 M36A,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
 M36A,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+M36,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"
+M36F,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"
+M36A,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"
+M36,,RUN,bears,0,26,DC,,,own,electronics/M36: 0 to 5 V are the speed
+M36,,TURNS,bears,0,26,DC,,,own,electronics/M36: one pulse of 24 V for each turn
+M36F,,TURNS,bears,0,26,DC,,,own,electronics/M36: one pulse of 24 V for each turn
+M36A,,TURNS,bears,0,26,DC,,,own,electronics/M36: one pulse of 24 V for each turn
+3272496008359,,COM\d+,bears,0,30,DC,,,assumed,the usual relay of such a board: 10 A at 30 V DC
 A15,,\+,takes,11,13,DC,,,search,"Actuonix L12-I with 12 V, design/inputs/analog.csv"
 in the motor,encoder,5 V,takes,4.5,5.5,DC,,,own,"design/Motors, chip on its board"
 in the motor,encoder,[AB][+-],bears,0,5.5,DC,,,own,signals

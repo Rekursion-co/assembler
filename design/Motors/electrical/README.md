@@ -9,7 +9,7 @@
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
 | FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.49 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
-| FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.84 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
+| FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 1.03 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
 | FB15 | servo drive of Air pump motor | L2 | 2.4 | 1.63 | C16 | R1 | 2.5 mm², 5.2 m | K11 and K12 in series |

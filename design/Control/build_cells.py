@@ -270,6 +270,8 @@ def span(c):
     s = c['signal']
     if '0.5 to 4.5 V' in s:
         return 'button'  # in: a force button. Outside of these volts its wire is broken
+    if '0 to 3.3 V' in s:
+        return 'place'  # in: our own actuator says where its rod stands. A broken wire shows 0
     if re.search(r'\b0 to \d+ V\b', s):
         return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'

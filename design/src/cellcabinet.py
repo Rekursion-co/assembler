@@ -92,7 +92,7 @@ def kind_of(d):
         return 'current source' if i.startswith('current source') else 'small drive' if n.endswith(' drive') else i
     if d['kind'] == 'module':
         return {'IB': 'input board', 'TC1': 'temperature controller', 'BUS': 'bus terminal', 'USB': None}.get(i, 'module')  # fmt: skip
-    if n == 'KB':
+    if n in ('KB', 'KM'):  # brakes, and the motors M36 with a board of their own
         return 'relay board 4' if d['item'].endswith('4 relays') else 'relay board 16'
     if n.startswith('Heater contactor'):
         return 'AF09'

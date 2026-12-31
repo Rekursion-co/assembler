@@ -7,15 +7,15 @@ Mill: Cabinet,G3,UHP-500-48,175,130.0,81,233,31
 Mill: Cabinet,G5,UHP-500-48,261,130.0,81,233,31
 Mill: Cabinet,U4,ODrive Pro,324,505.0,70,100,45
 Mill: Cabinet,Spindle brake resistor,brake resistor,399,505.0,50,100,30
-Mill: Cabinet,Radiator fan drive,small drive,454,495.0,76,118,35
-Mill: Cabinet,Water pump drive,small drive,535,495.0,76,118,35
-Mill: Cabinet,M1,module,347,125.0,71,91,60
-Mill: Cabinet,M2,module,423,125.0,71,91,60
-Mill: Cabinet,M3,module,499,125.0,71,91,60
-Mill: Cabinet,M4,module,575,125.0,71,91,60
-Mill: Cabinet,Z motor brake arrester,coil diode,616,495.0,12,30,15
-Mill: Cabinet,Lift motor brake arrester,coil diode,633,495.0,12,30,15
-Mill: Cabinet,Lift motor 2 brake arrester,coil diode,650,495.0,12,30,15
+Mill: Cabinet,M1,module,454,495.0,71,91,60
+Mill: Cabinet,M2,module,530,495.0,71,91,60
+Mill: Cabinet,M3,module,347,125.0,71,91,60
+Mill: Cabinet,M4,module,423,125.0,71,91,60
+Mill: Cabinet,KM,relay board 4,499,125.0,75,90,60
+Mill: Cabinet,KB,relay board 4,579,125.0,75,90,60
+Mill: Cabinet,Z motor brake arrester,coil diode,606,495.0,12,30,15
+Mill: Cabinet,Lift motor brake arrester,coil diode,623,495.0,12,30,15
+Mill: Cabinet,Lift motor 2 brake arrester,coil diode,640,495.0,12,30,15
 Mill: Cabinet,F1:1,fuse terminal,30,4,8.2,62,57
 Mill: Cabinet,F1:2,fuse terminal,38.2,4,8.2,62,57
 Mill: Cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57
@@ -67,18 +67,18 @@ Mill: Cabinet,Xmodules:1,terminal,307.4,4,5.2,45,45
 Mill: Cabinet,Xmodules:2,terminal,312.6,4,5.2,45,45
 Mill: Cabinet,Xoutputs:1,terminal,317.8,4,5.2,45,45
 Mill: Cabinet,Xoutputs:2,terminal,323.0,4,5.2,45,45
-Mill: Cabinet,Xsensors:1,terminal,328.2,4,5.2,45,45
-Mill: Cabinet,Xsensors:2,terminal,333.4,4,5.2,45,45
-Mill: Cabinet,Xsensors:3,terminal,338.6,4,5.2,45,45
-Mill: Cabinet,Xsensors:4,terminal,343.8,4,5.2,45,45
-Mill: Cabinet,Xsensors:5,terminal,349.0,4,5.2,45,45
-Mill: Cabinet,Xsensors:6,terminal,354.2,4,5.2,45,45
-Mill: Cabinet,Xsensors:7,terminal,359.4,4,5.2,45,45
-Mill: Cabinet,Xsensors:8,terminal,364.6,4,5.2,45,45
-Mill: Cabinet,Xsensors:9,terminal,369.8,4,5.2,45,45
-Mill: Cabinet,Xvalves:1,terminal,375.0,4,5.2,45,45
-Mill: Cabinet,Xvalves:2,terminal,380.2,4,5.2,45,45
-Mill: Cabinet,Xvalves:3,terminal,385.4,4,5.2,45,45
+Mill: Cabinet,Xoutputs:3,terminal,328.2,4,5.2,45,45
+Mill: Cabinet,Xsensors:1,terminal,333.4,4,5.2,45,45
+Mill: Cabinet,Xsensors:2,terminal,338.6,4,5.2,45,45
+Mill: Cabinet,Xsensors:3,terminal,343.8,4,5.2,45,45
+Mill: Cabinet,Xsensors:4,terminal,349.0,4,5.2,45,45
+Mill: Cabinet,Xsensors:5,terminal,354.2,4,5.2,45,45
+Mill: Cabinet,Xsensors:6,terminal,359.4,4,5.2,45,45
+Mill: Cabinet,Xsensors:7,terminal,364.6,4,5.2,45,45
+Mill: Cabinet,Xsensors:8,terminal,369.8,4,5.2,45,45
+Mill: Cabinet,Xsensors:9,terminal,375.0,4,5.2,45,45
+Mill: Cabinet,Xvalves:1,terminal,380.2,4,5.2,45,45
+Mill: Cabinet,Xvalves:2,terminal,385.4,4,5.2,45,45
+Mill: Cabinet,Xvalves:3,terminal,390.6,4,5.2,45,45
 cells cabinet,Mill G1,NDR-240,348,553.8,63,125.2,113.5
 cells cabinet,Mill G2,NDR-120,416,553.8,40,125.2,113.5
-"cells cabinet, right wall",Mill KB,relay board 4,106,928,75,90,60

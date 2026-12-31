@@ -419,6 +419,7 @@ def between(q, name):
 
 
 # --- from played rows to moves and orders ---
+PLACE = 3300.0  # mV that our own actuator A15 gives with its rod fully out, electronics/A15
 CHANGE = ('feed', 'pace', 'time', 'turns', 'lift', 'short', 'skip', 'kept')
 
 
@@ -1184,6 +1185,8 @@ class Unit(trays.Orders, R.Machine):
         ):  # a force button with its own amplifier: 0.5 V without a load, 4.5 V at its full range
             zero = getattr(s.bus, 'cal', {}).get('zero', {}).get(n, 500.0)  # each button has its own, 300 to 700 mV
             return (u - zero) / 4000 * full if 150 <= u <= 4900 else None
+        if q.get('range') == 'place':  # mV, see PLACE. A broken wire shows 0, so it shows with the next move
+            return u / PLACE * full if u < 1.1 * PLACE else None
         if q.get('range') == 'mA':
             return u / 1000  # mV at the resistor of 1 kohm
         if not WIRE[0] <= u <= WIRE[1]:

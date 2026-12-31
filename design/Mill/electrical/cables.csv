@@ -2,20 +2,17 @@ cable,from,to,cores,mm2,length_m,screen,use
 W G3,FB23,G3,3,1.5,5.2,,mains of G3
 W G4,FB24,G4,3,2.5,5.2,,mains of G4
 W G5,FB25,G5,3,1.5,5.2,,mains of G5
-WM Z motor,U1,Z motor,6,0.75,4.0,"yes, on earth at the drive","motor cable of Z motor, screened"
+WM Z motor,U1,Z motor,6,0.75,1.9,"yes, on earth at the drive","motor cable of Z motor, screened"
 WE Z motor,U1,Z motor encoder,6,0.14,1.9,"yes, on earth at the drive",encoder of Z motor
 W G2 out,G2,F2,2,2.5,5.2,,24 V of G2
-W Xbrakes,Xbrakes,KB,1,1.0,5.2,,"relay board, off in a stop"
-W KB,KB,X0,4,1.0,5.2,,relay board
-W U1,U1,KB,3,0.5,5.2,,the drive opens its brake itself
 W Z home,Xbrakes,Z home,2,0.34,1.9,,Z home
 WM Arm motor,U1,Arm motor,4,0.75,1.7,"yes, on earth at the drive","motor cable of Arm motor, screened"
 WE Arm motor,U1,Arm motor encoder,6,0.14,1.7,"yes, on earth at the drive",encoder of Arm motor
 W Arm home,Xbrakes,Arm home,3,0.34,1.7,,Arm home
-WM Lift motor,U1,Lift motor,6,0.75,4.7,"yes, on earth at the drive","motor cable of Lift motor, screened"
+WM Lift motor,U1,Lift motor,6,0.75,1.6,"yes, on earth at the drive","motor cable of Lift motor, screened"
 WE Lift motor,U1,Lift motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Lift motor
 W Lift home 1,Xbrakes,Lift home 1,2,0.34,1.6,,Lift home 1
-WM Lift motor 2,U1,Lift motor 2,6,0.75,4.0,"yes, on earth at the drive","motor cable of Lift motor 2, screened"
+WM Lift motor 2,U1,Lift motor 2,6,0.75,2.3,"yes, on earth at the drive","motor cable of Lift motor 2, screened"
 WE Lift motor 2,U1,Lift motor 2 encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Lift motor 2
 W Lift home 2,Xbrakes,Lift home 2,2,0.34,2.3,,Lift home 2
 W G1 out,G1,F1,2,2.5,5.2,,24 V of G1
@@ -40,10 +37,9 @@ WM Suction motor,U5,Suction motor,3,1.5,1.3,"yes, on earth at the drive","motor 
 W USB CAN,PC4,M1,1,cable,5.2,,CAN adapter
 W bus,A20,M2,2,0.25,5.2,"yes, on earth at the drive","RS485 line 2, address 2"
 W Tool setter,Xsensors,Tool setter,2,0.34,1.4,,touched
-WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,1.2,"yes, on earth at the drive",motor cable of Radiator fan
-WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,1.2,"yes, on earth at the drive",angle of Radiator fan
-WM Water pump,Water pump drive,Water pump,3,0.75,1.1,"yes, on earth at the drive",motor cable of Water pump
-WE Water pump,Water pump drive,Water pump,5,0.14,1.1,"yes, on earth at the drive",angle of Water pump
+WM Radiator fan,KM,Radiator fan,2,0.75,1.2,"yes, on earth at the drive",24 V of Radiator fan
+WS Radiator fan,Radiator fan,M2,1,0.14,1.2,,turns
+WM Water pump,KM,Water pump,2,0.75,1.1,"yes, on earth at the drive",24 V of Water pump
 W Air valves drawbar,Xvalves,Air valves drawbar,2,0.5,1.5,,let the tool go
 W Air valves cone air,Xvalves,Air valves cone air,2,0.5,1.5,,open
 W Air valves seal air,Xvalves,Air valves seal air,2,0.5,1.5,,open
