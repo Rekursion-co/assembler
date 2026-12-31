@@ -390,6 +390,7 @@ fn flag(b: &mut Bench<Whole>, law: &Law, field: &[f64], gap: f64, rpm: f64, roun
 }
 
 /// The flag of a turning axis of the first line, electronics/I1/holders/flags.csv: half a disc, in mm.
+#[derive(Clone, Copy)]
 struct Half {
     /// from the shaft to the middle of the coil
     at: f64,
@@ -401,6 +402,8 @@ struct Half {
     hub: f64,
     /// from the board to the face
     gap: f64,
+    /// how much wider the gap gets by 10 degrees: bracket and shaft grow
+    grows: f64,
 }
 
 impl Half {
@@ -412,6 +415,7 @@ impl Half {
             step: r.f("step_mm"),
             hub: r.f("metal_behind_to_mm"),
             gap: r.f("gap_mm"),
+            grows: r.f("grows_mm"),
         }
     }
 
@@ -432,11 +436,11 @@ impl Half {
                     // turned back by a: the edge of the disc lies on the line v = 0
                     let (u, v) = ((self.at + x) * c - y * s, (self.at + x) * s + y * c);
                     let r = u.hypot(v);
-                    if v > 0.0 && r > self.from && r < self.to {
-                        disc += w;
-                    } else if r < self.hub {
-                        behind += w;
-                    }
+                    // a spot on an edge counts with the part of it that lies inside, else a whole row of them would jump over the edge at once
+                    let soft = |far: f64| (far / STEP + 0.5).clamp(0.0, 1.0);
+                    let on = soft(v) * soft(r - self.from) * soft(self.to - r);
+                    disc += w * on;
+                    behind += w * (1.0 - on) * soft(self.hub - r);
                 }
                 (disc / whole, behind / whole)
             })
@@ -555,7 +559,7 @@ fn own(d: &Design) -> Vec<Finding> {
         (Worst::most(), Worst::most(), Worst::least(), Worst::least(), Worst::most(), Worst::most());
     let mut refused = vec![];
     let mut noise = f64::NAN;
-    let mut turn = Worst::most();
+    let (mut turn, mut middle) = (Worst::most(), Worst::most());
     let e = Eyes::new(d);
     let coupled = beside(&e.upper, 20e-3) / e.upper.air();
     if let (Some(base), true) = (&list[0], dead.is_empty()) {
@@ -629,7 +633,18 @@ fn own(d: &Design) -> Vec<Finding> {
                 for ((name, _), law) in names.iter().zip(list).take(5).skip(1) {
                     let law = law.as_ref().unwrap();
                     b.piece.switch.chip.law = law.clone();
-                    let q = turning(&mut b, law, &h, &views, 5.0, 3.0);
+                    let warm = if name.starts_with("35") {
+                        h.grows
+                    } else if name.starts_with("15") {
+                        -h.grows
+                    } else {
+                        0.0
+                    };
+                    let q = turning(&mut b, law, &Half { gap: h.gap + warm, ..h }, &views, 5.0, 3.0);
+                    middle.see(
+                        (0..2).map(|i| q.goes[i].0 - slow.goes[i].0).sum::<f64>().abs() / 2.0 + shake / 2f64.sqrt(),
+                        &r["unit"],
+                    );
                     for i in 0..2 {
                         let off = (q.goes[i].0 - slow.goes[i].0).abs() + shake;
                         turn.see(
@@ -691,7 +706,8 @@ fn own(d: &Design) -> Vec<Finding> {
         most("metal_switch.edge", "Change of the place at which the flag is seen, 15 to 35 °C and supply 1 % off", edge.value(), "mm", 0.5).worst(edge.at).basis("on the rim of 22 mm. Limit: 0.5 mm is good enough, Electrical/home_switches.csv"),
         most("metal_switch.turn", "Change of the angle at which a turning axis finds its home, 15 to 35 °C, supply 1 % off, and noise", turn.value(), "degrees", 0.5)
             .worst(turn.at)
-            .basis("half a disc of electronics/I1/holders/flags.csv turned by hand, real program. Three times the noise. Limit: SLIP of design/Control/ethercat.py, beyond it the program says that the axis has lost steps"),
+            .basis("half a disc of electronics/I1/holders/flags.csv turned by hand, real program, the gap changes as bracket and shaft grow. Three times the noise. Limit: SLIP of design/Control/ethercat.py, beyond it the program says that the axis has lost steps")
+            .note(format!("the middle between on and off moves by {:.2} degrees only: warmth, supply and gap move both ends of the arc against each other", middle.value().unwrap_or(f64::NAN))),
         most("metal_switch.heat", "Regulator at 30 V and 35 °C", hot, "°C", 125.0).worst(format!("{:.2} W, {:.1} mA", watts, need(d))).basis("strongest transistors of the amplifier, 120 K/W for SOT-89 on this board assumed"),
         least("metal_switch.output", "Voltage at the output with 50 mA and the lowest supply of 19.2 V", left, "V", 15.0).basis("diode 0.45 V, 10 ohm, 1 V for the PNP with 2.3 mA at its base. Limit: input of type 1, IEC 61131-2"),
         none("metal_switch.tests", "Limits of tests.csv that a good board does not pass, or that let a dead coil pass", "limits", &stand(d, list), 4).basis("coils without metal at 15 and 35 °C. Capacitors, copper and transistors 6 % off"),
@@ -766,6 +782,19 @@ pub fn faults() -> Vec<Fault> {
     p.plant("less between on and off than the noise", "setting.csv", limits("1.85", "1.86"), "noise");
     p.plant("a flag ten times faster", "Electrical/home_sensors.csv", every(times("turns_per_min", 10.0)), "flag_on");
     p.plant("a drive that needs 60 ms", "Electrical/home_sensors.csv", every(set("drive_needs_ms", "60")), "flag_off");
+    p.plant(
+        "coils half as far from the shaft",
+        "../electronics/I1/holders/flags.csv",
+        every(times("coil_at_mm", 0.5)),
+        "turn",
+    );
+    p.plant(
+        "brackets that grow five times as much",
+        "../electronics/I1/holders/flags.csv",
+        every(times("grows_mm", 5.0)),
+        "turn",
+    );
+    p.plant("half discs twice as far away", "../electronics/I1/holders/flags.csv", every(times("gap_mm", 2.0)), "turn");
     p.plant("47 ohm at the lamp", "parts.csv", part("R1K", "47 ohm"), "heat");
     p.plant("100 ohm where 10 ohm belong", "parts.csv", part("R10", "100 ohm"), "output");
     p.plant(
