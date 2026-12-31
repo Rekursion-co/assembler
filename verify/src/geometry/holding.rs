@@ -15,13 +15,13 @@ const SOFT: [&str; 6] = ["contact land", "plain slide", "work rests here", "work
 const ACROSS: [&str; 4] = ["ball bearing", "shaft fit", "screw", "probe seat"];
 
 /// Things that are joined, by name. Whatever is tied together has the same root.
-#[derive(Default)]
-struct Ties {
+#[derive(Default, Clone)]
+pub(super) struct Ties {
     up: HashMap<String, String>,
 }
 
 impl Ties {
-    fn root(&self, x: &str) -> String {
+    pub(super) fn root(&self, x: &str) -> String {
         let mut x = x;
         while let Some(y) = self.up.get(x) {
             x = y;
@@ -29,7 +29,7 @@ impl Ties {
         x.to_string()
     }
 
-    fn tie(&mut self, a: &str, b: &str) {
+    pub(super) fn tie(&mut self, a: &str, b: &str) {
         let (a, b) = (self.root(a), self.root(b));
         if a != b {
             self.up.insert(a, b);

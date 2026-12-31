@@ -279,7 +279,7 @@ no,name,group,make,material,size,kg,usd,note
 278,Cabinet foot,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
 279,Cabinet foot 2,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
 280,Tail quill,Tail,turn,C45,104x17.9x17.9,0.1541,,"slides 6 mm in the snout against a spring with 60 N. Cone MT1 in front, bored and ground in line with the outside within 0.005"
-281,Cabinet lid,base,sheet,S275,1.5x700x400,3.297,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
+281,Cabinet lid,base,sheet,S275,1.5x700x400,2.932,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate. Openings of 124 x 124 for our own fan M36C and of 125 x 125 for our exhaust filter V120, four holes round each"
 282,Cabinet seal,base,buy,sealing strip 9x3,1x676x376,0.02,3,
 283,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
 284,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,

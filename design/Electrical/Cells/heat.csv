@@ -1,6 +1,6 @@
 cabinet,loss_W,walls_W_K,fans,air_m3_h,inside_C,limit_C
-cells cabinet,440,9.7,2,110,39.3,45
-Motors: Cell cabinet,65,3.0,1,55,33.0,45
-Mill: Cabinet,234,4.2,1,55,40.2,45
+cells cabinet,435,9.7,2,110,39.2,45
+Motors: Cell cabinet,63,3.0,1,55,32.9,45
+Mill: Cabinet,232,4.2,1,55,40.1,45
 Lathe: Cabinet,66,2.5,1,55,33.1,45
 Gauge: Control box,3,0.8,0,0,33.9,45

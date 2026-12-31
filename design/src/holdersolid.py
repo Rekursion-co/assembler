@@ -18,6 +18,21 @@ R = {
     r['no']: r for r in csv.DictReader(open(H / ('adapters.csv' if F == 'Stages' else 'holders.csv'), encoding='utf-8'))
 }
 out = []
+ONE = {}  # brackets that are one part: the part takes the bodies and holes of all, the others get no solid
+if F == 'Stages' and (H / 'one_piece.json').exists():
+    TO = {a: b for a, b, *_ in json.loads((H / 'one_piece.json').read_text())}
+    for a in TO:
+        b = a
+        while b in TO:
+            b = TO[b]
+        ONE.setdefault(b, []).append(a)
+    for b, L in ONE.items():
+        S[b]['bodies'] = [S[q]['body'] for q in (b, *L) if 'body' in S[q]]
+        S[b]['cut'] = [c for q in (b, *L) for c in S[q]['cut']]
+        S[b]['holes'] = [h for q in (b, *L) for h in S[q]['holes']]
+        S[b]['add'] = S[b]['add'] + [x for q in L for x in S[q]['add']]
+        for a in L:
+            del S[a]
 
 
 def bx(b):
@@ -91,7 +106,7 @@ for no in list(S)[i::n]:
         if v != 'thread':
             b = b.cut(cyl((x, y, z), int(k), int(d), hd / 2 + 0.3, t - (0.6 * M if v == 'sunk' else 0), top))
     weak = []
-    for tapped, k, d, M, p, t, sk, th, alone in SCREW.get(no, []):
+    for tapped, k, d, M, p, t, sk, th, alone in [w for q in (no, *ONE.get(no, [])) for w in SCREW.get(q, [])]:
         if tapped:
             core = cyl(p, k, d, M / 2 + 0.6, 0, th)
             if alone and b.common(core).Volume < 0.75 * core.Volume:
@@ -113,7 +128,7 @@ for no in list(S)[i::n]:
         b = so[0]
         if not b.isValid():
             bad.append('invalid')
-        if 'body' in s and b.common(bx(s['body'])).Volume > 0.5:
+        if any(b.common(bx(q)).Volume > 0.5 for q in s.get('bodies') or ([s['body']] if 'body' in s else [])):
             bad.append('real part does not go in')
         bb = b.BoundBox
         m = b.copy()

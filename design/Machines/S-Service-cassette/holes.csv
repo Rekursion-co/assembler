@@ -56,10 +56,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 001,S-Service-cassette-BR007,10,R250,1150.0,2509.5,754.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
 001,S-Service-cassette-BR008,10,R250,1150.0,2494.5,754.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
 001,S-Service-cassette-BR009,10,R250,1150.0,2509.5,735.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
-019,S-Service-cassette-E030,18,Cross,967.9,2203.0,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
-019,S-Service-cassette-E030,18,Cross,967.9,2277.0,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
-019,S-Service-cassette-L21-18,18,Cross,982.8,2207.9,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
-019,S-Service-cassette-L21-18,18,Cross,1017.2,2207.9,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
 019,S-Service-cassette-E033,18,Cross,1150.0,2198.2,815.0,x,-1,3.3,10.0,tapped,4,,0,0,8.0
 019,S-Service-cassette-E033,18,Cross,1150.0,2253.2,815.0,x,-1,3.3,10.0,tapped,4,,0,0,8.0
 019,S-Service-cassette-E028,18,Cross,850.0,2185.0,815.0,x,1,3.3,10.0,tapped,4,,0,0,8.0

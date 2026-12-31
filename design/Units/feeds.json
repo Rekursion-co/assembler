@@ -23050,12 +23050,12 @@
       640.45
      ],
      [
-      1009.85,
+      1034.0,
       2302.35,
       645.4
      ]
     ],
-    "round": "z",
+    "round": "",
     "cells": [
      [
       [
@@ -23064,7 +23064,7 @@
        640.45
       ],
       [
-       1009.85,
+       1034.0,
        2302.35,
        645.4
       ]
@@ -23116,12 +23116,12 @@
     "box": [
      [
       986.0,
-      2278.5,
+      2278.41,
       635.2
      ],
      [
       1014.0,
-      2306.5,
+      2306.59,
       638.4
      ]
     ],
@@ -23130,12 +23130,12 @@
      [
       [
        986.0,
-       2278.5,
+       2278.41,
        635.2
       ],
       [
        1014.0,
-       2306.5,
+       2306.59,
        638.4
       ]
      ]
@@ -23143,7 +23143,7 @@
    }
   ],
   "small": {
-   "M3x16 countersunk": 3
+   "M2.5x16 countersunk": 3
   },
   "notes": []
  },
@@ -29746,7 +29746,7 @@
   "item": "Peel and print cassette",
   "group": "seal",
   "free": false,
-  "why": "No printer in the machine: rolls of 50 numbered labels are printed beside it. The camera reads the number after the label is on.",
+  "why": "No printer in the machine: rolls of 50 numbered labels are printed beside it. The camera reads the number after the label is on. Motor, roller and right cheek are our own M20F.",
   "replaces": [
    "Peel and print cassette"
   ],
@@ -29828,14 +29828,14 @@
     "name": "cheek_right",
     "group": "seal",
     "turns": false,
-    "buy": false,
-    "mat": "steel 2 mm, laser cut",
+    "buy": true,
+    "mat": "bought",
     "n": 1,
     "box": [
      [
       968.0,
       2267.5,
-      808.0
+      807.81
      ],
      [
       970.0,
@@ -29849,7 +29849,7 @@
       [
        968.0,
        2267.5,
-       808.0
+       807.81
       ],
       [
        970.0,
@@ -29968,17 +29968,17 @@
     "name": "drive_roller",
     "group": "seal",
     "turns": true,
-    "buy": false,
-    "mat": "steel with 1.5 mm rubber",
+    "buy": true,
+    "mat": "bought",
     "n": 1,
     "box": [
      [
-      933.0,
+      929.5,
       2276.8,
       816.3
      ],
      [
-      957.0,
+      965.5,
       2286.2,
       825.7
      ]
@@ -29987,12 +29987,12 @@
     "cells": [
      [
       [
-       933.0,
+       929.5,
        2276.8,
        816.3
       ],
       [
-       957.0,
+       965.5,
        2286.2,
        825.7
       ]
@@ -30008,28 +30008,133 @@
     "n": 1,
     "box": [
      [
-      958.0,
-      2275.5,
-      815.0
+      970.0,
+      2271.5,
+      811.0
      ],
      [
-      990.0,
-      2287.5,
-      827.0
+      999.0,
+      2291.5,
+      831.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       970.0,
+       2271.5,
+       811.0
+      ],
+      [
+       999.0,
+       2291.5,
+       831.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "screw_head_1",
+    "group": "seal",
+    "turns": false,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      966.0,
+      2271.6,
+      811.1
+     ],
+     [
+      968.0,
+      2275.4,
+      814.9
      ]
     ],
     "round": "x",
     "cells": [
      [
       [
-       958.0,
-       2275.5,
-       815.0
+       966.0,
+       2271.6,
+       811.1
       ],
       [
-       990.0,
-       2287.5,
-       827.0
+       968.0,
+       2275.4,
+       814.9
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "screw_head_2",
+    "group": "seal",
+    "turns": false,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      966.0,
+      2287.6,
+      827.1
+     ],
+     [
+      968.0,
+      2291.4,
+      830.9
+     ]
+    ],
+    "round": "x",
+    "cells": [
+     [
+      [
+       966.0,
+       2287.6,
+       827.1
+      ],
+      [
+       968.0,
+       2291.4,
+       830.9
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "screw_head_3",
+    "group": "seal",
+    "turns": false,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      966.0,
+      2271.6,
+      827.1
+     ],
+     [
+      968.0,
+      2275.4,
+      830.9
+     ]
+    ],
+    "round": "x",
+    "cells": [
+     [
+      [
+       966.0,
+       2271.6,
+       827.1
+      ],
+      [
+       968.0,
+       2275.4,
+       830.9
       ]
      ]
     ]
@@ -30072,10 +30177,10 @@
   ],
   "small": {
    "M3x12": 2,
-   "M3x6": 4,
+   "M3x6": 2,
    "M2x5 countersunk": 2,
    "roll of 50 numbered labels, 25 mm, 8 mm core": 1,
-   "geared motor N20, 100:1, 12 V": 1
+   "label roll motor": 1
   },
   "notes": []
  },
@@ -32656,7 +32761,7 @@
      [
       910.0,
       2252.0,
-      603.0
+      604.0
      ]
     ],
     "round": "",
@@ -32670,15 +32775,13 @@
       [
        910.0,
        2252.0,
-       603.0
+       604.0
       ]
      ]
     ]
    }
   ],
-  "small": {
-   "M3x6": 16
-  },
+  "small": {},
   "notes": []
  },
  {

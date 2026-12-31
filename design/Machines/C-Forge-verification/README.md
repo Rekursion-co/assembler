@@ -1,12 +1,13 @@
 # C-Forge-verification: Build32 detail
 
-Digital detail is complete: 29 items (12 made, 17 bought), 15 screwed joints, lowest screw safety factor 4.85, 27 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 29 items (12 made, 17 bought), 9 screwed joints, lowest screw safety factor 6.47, 27 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 
 - Z guided drive + slide: purchased matched linear guide set
+- 6 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 32 joints between touching parts of the same material become single machined pieces.
 
 ## Still needs physical or vendor evidence

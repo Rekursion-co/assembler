@@ -148,6 +148,8 @@ oil mist unit,,\+,takes,21.6,26.4,DC,,,assumed,its valve is ordered for 24 V DC
 lock solenoid,,\+,takes,21.6,26.4,DC,,,assumed,ordered for 24 V DC
 V114-5G,,\+,takes,21.6,26.4,DC,,,search,"SMC, number 5 in the name: 24 V DC"
 "3V210-08-NC, 24 V DC, thread G",,\+,takes,21.6,26.4,DC,,,search,ordered for 24 V DC
+Motors/made/M36C.pdf,,\+,takes,21.6,26.4,DC,,,assumed,"our own fan: its motor has the board M36 for 24 V, line board M36 of design/Motors/inputs/own_bought.csv. The board has to stand 24 V and 10 % more or less"
+Motors/made/M36D.pdf,,\+,takes,21.6,26.4,DC,,,assumed,"our own fan: its motor has the board M36 for 24 V, line board M36 of design/Motors/inputs/own_bought.csv. The board has to stand 24 V and 10 % more or less"
 FK5522.024,,\+,takes,21.6,26.4,DC,,,search,number 024: 24 V DC
 LBL500 24 WW O 300,,\+,takes,21.6,26.4,DC,,,search,24 V DC
 1148-3795,,\+,takes,21.6,26.4,DC,,,search,"24 V DC, inputs/cell_prices.csv"

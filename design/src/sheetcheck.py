@@ -10,6 +10,7 @@ thread named in the part tables is printed, a turned part has lathe steps for ev
 Not covered: whether the part is the right one, and whether a tolerance is needed where none is named."""
 
 import collections as C, copy, csv, hashlib, json, math, os, pathlib, re, subprocess, sys, tempfile
+import bodies
 
 H = pathlib.Path(__file__).resolve().parents[1]
 FC = os.environ.get('FREECAD_PYTHON', r'C:/Program Files/FreeCAD 26.3/bin/python.exe')
@@ -460,12 +461,20 @@ def _line(c, p, q):
     return math.dist(c, (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
 
 
+PART = {q: no for no, L in bodies.blocks().items() for q in L}  # brackets that are one part share a sheet
+
+
+def names(t):
+    """The brackets in the name of one side of a joint, by the number of their part."""
+    return list(dict.fromkeys(PART.get(q, q) for q in re.findall(r'\bJ\d+\b', t.split(' of ')[0])))
+
+
 def wanted():
     """Every part that needs a sheet: name, solid, PDF, what the tables say. From the tables and not from the list of sheets."""
     W = []
     F = C.defaultdict(C.Counter)
     for r in rd('Stages/fixings.csv'):
-        w = re.findall(r'\bJ\d+\b', r['thread_part'].split(' of ')[0])
+        w = names(r['thread_part'])
         if ' with ' in r['thread_part']:
             continue  # a spacer plate: the screw passes it, the thread is in the part behind
         if len(w) == 1:  # with two names the thread is in one of the two: shared() looks at both sheets together
@@ -503,7 +512,7 @@ def shared(A):
     B = {k.split(' ')[0]: s for k, s in A.get('Stages/brackets.pdf', {}).items()}
     want, own = C.defaultdict(C.Counter), C.defaultdict(C.Counter)
     for r in rd('Stages/fixings.csv'):
-        w = re.findall(r'\bJ\d+\b', r['thread_part'].split(' of ')[0])
+        w = names(r['thread_part'])
         if ' with ' in r['thread_part']:
             continue
         (want[tuple(w)] if len(w) > 1 else own[w[0]] if w else C.Counter())[float(r['M'])] += 1

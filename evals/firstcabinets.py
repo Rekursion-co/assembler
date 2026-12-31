@@ -56,7 +56,7 @@ def f(s):
 
 def load():
     D = {k: rd(f'{E}{k}.csv') for k in ('layout', 'wires', 'connections', 'circuits', 'feeds', 'terminals', 'bus', 'rails', 'phases', 'drilling', 'cutouts', 'labels', 'drives', 'cables', 'leads', 'earth')}  # fmt: skip
-    D |= dict(order=rd('FirstLine/order.csv'), address=rd('Control/address.csv'), own=rd('Motors/inputs/replaces.csv'), ducts=rd('Electrical/Cabinets/ducts.csv'), safety=rd('Electrical/Safety/wiring.csv'), cells=rd('Electrical/Cells/wires.csv'), boards=rd('../electronics/R1/boards.csv'))  # fmt: skip
+    D |= dict(order=rd('FirstLine/order.csv'), address=rd('Control/address.csv'), own=rd('Motors/inputs/replaces.csv'), air=rd('Motors/inputs/cabinet_air.csv'), ducts=rd('Electrical/Cabinets/ducts.csv'), safety=rd('Electrical/Safety/wiring.csv'), cells=rd('Electrical/Cells/wires.csv'), boards=rd('../electronics/R1/boards.csv'))  # fmt: skip
     D['machines'] = [r for p in sorted(H.glob('Machines/*/wires*.csv')) for r in ({'rail': rail_of(p)} | q for q in rd(p.relative_to(H)))]
     site = (H / 'Control/run.py').read_text(encoding='utf-8')
     D['safety_line'] = re.search(r'safety=dict\(\s*line=(\d+),\s*address=(\d+)', site).groups()
@@ -205,15 +205,20 @@ def room(D):
             x0, y0, x1, y1 = box(r)
             if r['cabinet'] == c and r['on'] == 'plate' and r['device'] not in held and not any(y0 < y < y1 for _, y in rows):
                 yield f"nothing holds {r['device']} in {c}"
-    # our own fan M36C is held by four screws at 66 mm to all sides of the middle of its opening, in the cells cabinet as well
-    P = [(r['cabinet'], r['what'], f(r['x']), f(r['y']), f(r['width'])) for r in D['cutouts'] if r['on'] == 'door' and ' fan ' in r['what']]
-    if (n := sum(c == 'cells cabinet' and ' hole ' not in a for c, a, *_ in P)) != 2:
-        yield f'{n} openings for the two fans of the cells cabinet'
+    # our own fan M36C and our own exhaust filter V120 are held by four screws at 66 mm to all sides of the middle of their openings, in the cells cabinet as well
+    P = [(r['cabinet'], r['what'], f(r['x']), f(r['y']), f(r['width'])) for r in D['cutouts'] if r['on'] == 'door' and re.search(' (fan|outlet) ', r['what'])]
+    for q in D['air']:
+        for what, n in (('fan', q['fans']), ('outlet', q['filters'])):
+            X = [(x, y, w) for c, a, x, y, w in P if c == q['cabinet'] and f' {what} ' in a and ' hole ' not in a]
+            if q['cabinet'] in (*CABS, 'cells cabinet') and len(X) != f(n):
+                yield f"{len(X)} openings for the {n} x {what} of {q['cabinet']}"
+            if any(w != (124 if what == 'fan' else 125) for *_, w in X):
+                yield f"an opening for the {what} of {q['cabinet']} has another size than our own fan or filter"
     for c, a, x, y, _ in P:
         if ' hole ' not in a:
             got = {(round(u - x, 1), round(v - y, 1)) for k, b, u, v, w in P if k == c and b.startswith(a + ' hole ') and 4.3 <= w <= 5}
             if got != {(i, j) for i in (-66.0, 66.0) for j in (-66.0, 66.0)}:
-                yield f'the holes of the fan M36C do not stand round {a} of {c}'
+                yield f'the holes of our own fan or filter do not stand round {a} of {c}'
 
 
 def lines(D):
@@ -355,8 +360,14 @@ def bought(D):
         if r['item'].startswith('A6-EC') and not r['group'].startswith('cell '):  # a cell brings its own cabinet
             n['A6-EC'] += f(r['quantity'])
     L = C.Counter(r['kind'] for r in here(D))
-    # our own fan M36C takes the place of a bought one, if its filter mat is on the order list
-    n['filter fan 120 mm, 24 V'] += min(sum(f(r['pieces']) for r in D['own'] if r['made'] == 'M36C' and r['first_line'] != 'buy'), n['filter mat G3, one piece'])
+    # our own fan M36C and our own exhaust filter V120 take the places of the bought ones, if there is a mat for each of all cabinets. The M36D of the mill cell has two
+    A = [r for r in D['air'] if r['area'] == 'Cabinets']
+    mats = sum(f(r['fans']) * (1 + (r['fan'] == 'M36D')) + f(r['filters']) for r in D['air'])
+    if n['filter mat G3, one piece'] >= mats:
+        n['filter fan 120 mm, 24 V'] += min(sum(f(r['fans']) for r in A), sum(f(r['pieces']) for r in D['own'] if r['made'] == 'M36C' and r['kind'] == 'fan' and r['first_line'] != 'buy'))
+        n['exhaust filter 120 mm'] += sum(f(r['filters']) for r in A)
+    elif mats:
+        yield f"{mats:g} filter mats for our own fans and exhaust filters, {n['filter mat G3, one piece']:g} on the order list"
     for kind, (item, k) in BUY.items():
         have = sum(n[x] for x in item.split(' + '))
         spare = {'mains terminal': 2, '16 channel relay board, 24 V': 0}.get(kind, 0)
@@ -520,6 +531,10 @@ def plant(D):
         ('one breaker too few', 'bought', lambda D: put(item(D, 'MCB C10'), quantity='15')),
         ('the old main breaker', 'bought', lambda D: put(item(D, 'MCB C32'), item='MCB C50 3P+N')),
         ('fans of our own motors without a filter', 'bought', lambda D: D.update(order=[r for r in D['order'] if r['item'] not in ('filter fan 120 mm, 24 V', 'filter mat G3, one piece')])),
+        ('mats for the fans and none for the exhaust filters', 'bought', lambda D: [put(r, quantity='12') for r in D['order'] if r['item'] == 'filter mat G3, one piece']),
+        ('exhaust filters bought and made', 'bought', lambda D: D['order'].append(dict(D['order'][0], item='exhaust filter 120 mm', quantity='6', group='control'))),
+        ('the outlets of the cells cabinet are missing in the door', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if 'cells cabinet outlet' not in r['what']])),
+        ('an outlet without its holes', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if not r['what'].startswith('power outlet 2 hole')])),
         ('one own fan too few', 'bought', lambda D: put(next(r for r in D['own'] if r['made'] == 'M36C'), pieces='5')),
         ('90 m of RS485 cable', 'bought', lambda D: put(item(D, 'bus cable'), quantity='90')),
         ('no ferrules for 6 mm2', 'bought', lambda D: put(item(D, 'ferrule 6'), quantity='0')),

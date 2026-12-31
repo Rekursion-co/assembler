@@ -8,7 +8,7 @@ step,fit,units,members,route,path,joints,minutes
 6,006 Web,1,44,"[[2, 1, 0]]",-z,H-Form-press-E016:workpiece,1
 7,006 Web,1,45,"[[2, 1, 0]]",-z,H-Form-press-E017:workpiece,1
 8,006 Web,1,46,"[[2, 1, 0]]",-z,H-Form-press-E018:workpiece,1
-9,006 Web (start a bench sub-assembly),1,39,,place in bench vice or on datum plate,,2
+9,"006 Web (work piece, ready)",1,39,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 10,001 Foot,1,1 21,"[[2, 1, 0]]",-z,H-Form-press-B001-1:screw 12xM5x12 3.8 Nm,7.2
 11,035 Crown (start a bench sub-assembly),1,22,,place in bench vice or on datum plate,,2
 12,032 Barrel,1,27,"[[1, -1, 0]]",+y,H-Form-press-E038:bond,5
@@ -24,11 +24,11 @@ step,fit,units,members,route,path,joints,minutes
 22,007 Side datum,1,4,"[[2, 1, 0]]",-z,H-Form-press-E005:screw 2xM2.5x6 0.46 Nm,2.0
 23,008 Datum probe,1,5,"[[2, 1, 0]]",-z,H-Form-press-E006:bond; H-Form-press-L4-5:bond,9
 24,010 Cheek,1,37,"[[2, 1, 0]]",-z,H-Form-press-E007:screw 2xM4x8 1.9 Nm,1.7
-25,009 Shaft (drawn in Units/),1,36,"[[2, 1, 0]]",-z,H-Form-press-E008:screw 1xM3x12 0.81 Nm,1.4
-26,011 Brake servo,1,35,"[[2, 1, 0]]",-z,H-Form-press-E009:screw 6xM4x10 1.9 Nm,3.1
+25,009 Shaft (drawn in Units/),1,36,"[[2, 1, 0]]",-z,"H-Form-press-E008:screw 1xM3x12 0.81 Nm (gone, see brackets.csv)",1
+26,011 Brake servo,1,35,"[[2, 1, 0]]",-z,"H-Form-press-E009:screw 6xM4x10 1.9 Nm (gone, see brackets.csv)",1
 27,019 Axis pedestal,1,6,"[[2, 1, 0]]",-z,H-Form-press-E010:screw 4xM5x60 3.8 Nm,4.4
-28,022 Servo track,1,7 8,"[[2, 1, 0]]",-z,H-Form-press-E019:screw 14xM4x10 1.9 Nm,13.9
-29,026 Reach,1,9,"[[2, 1, 0]]",-z,H-Form-press-E021:screw 2xM5x20 2.7 Nm,4.7
+28,022 Servo track,1,7 8,"[[2, 1, 0]]",-z,"H-Form-press-E019:screw 14xM4x10 1.9 Nm (gone, see brackets.csv)",9
+29,026 Reach,1,9,"[[2, 1, 0]]",-z,"H-Form-press-E021:screw 2xM5x20 2.7 Nm (gone, see brackets.csv)",4
 30,027 Bridge,1,10,"[[2, 1, 0]]",-z,H-Form-press-E022:screw 2xM4x25 1.9 Nm,1.7
 31,024 Z slide,1,13,"[[1, -1, 0]]",+y,H-Form-press-E024:plain slide,3
 32,020 Vacuum platen,1,14 A1 A2,"[[1, -1, 0]]",+y,H-Form-press-E025:bond,5
@@ -48,4 +48,4 @@ step,fit,units,members,route,path,joints,minutes
 46,029 Guide 16,1,24,"[[1, -1, 0]]",+y,H-Form-press-E036:screw 9xM2x10 0.088 Nm,5.7
 47,033 Barrel right,1,28,"[[1, -1, 0]]",+y,H-Form-press-E037:bond,5
 48,034 Z drive,1,11,"[[2, 1, 0]]",-z,H-Form-press-E033:screw 2xM4x10 1.9 Nm,1.7
-49,036 Brake cylinder,1,23,"[[2, 1, 0]]",-z,H-Form-press-E045:screw 2xM4x10 1.9 Nm,1.7
+49,036 Brake cylinder,1,23,"[[2, 1, 0]]",-z,"H-Form-press-E045:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1

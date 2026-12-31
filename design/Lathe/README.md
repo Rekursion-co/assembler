@@ -96,7 +96,7 @@ The cell is part of the first line and is built after the motor cell and the mil
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | The largest moves with a screw, a base and a turned part |
 | `src/turned.py`, `src/features.py` | One list of moves for each round part of the line, from its shape and its fits, and why the others are not possible |
-| `src/work.py` | What the cell has to make for one line, how long it takes, and 60 plans of the line with and without it |
+| `src/work.py` | What the cell has to make for one line, how long it takes, and 240 plans of the line with and without it |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |
 

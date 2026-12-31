@@ -5,12 +5,12 @@ step,fit,units,members,route,path,joints,minutes
 3,028 Data land,1,29,"[[2, 1, 0]]",-z,S-Utility-witness-E029:screw 1xM2.5x8 0.19 Nm,1.5
 4,027 Sense land,1,27,"[[2, 1, 0]]",-z,S-Utility-witness-E028:screw 1xM2.5x8 0.19 Nm,1.5
 5,026 Return land,1,25,"[[2, 1, 0]]",-z,S-Utility-witness-E030:screw 1xM2.5x8 0.19 Nm,1.5
-6,032 F240 clamped reference U01 (start a bench sub-assembly),1,24,,place in bench vice or on datum plate,,2
+6,"032 F240 clamped reference U01 (work piece, ready)",1,24,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 7,001 Footplate,1,1,"[[2, 1, 0]]",-z,S-Utility-witness-B001-1:screw 12xM4x16 1.9 Nm,5.2
 8,002 Telemetry manifold,1,2,"[[2, 1, 0]]",-z,S-Utility-witness-E001:screw 12xM4x30 1.9 Nm,5.2
 9,004 Riser 45,1,16,"[[2, 1, 0]]",-z,S-Utility-witness-E003:screw 2xM3x16 0.81 Nm,1.7
 10,003 Riser -61,1,13,"[[2, 1, 0]]",-z,S-Utility-witness-E002:screw 2xM3x16 0.81 Nm,1.7
-11,005 Encoder belt axis,1,19,"[[2, 1, 0]]",-z,S-Utility-witness-E004:screw 8xM4x10 1.9 Nm,3.8
+11,005 Encoder belt axis,1,19,"[[2, 1, 0]]",-z,"S-Utility-witness-E004:screw 8xM4x10 1.9 Nm (gone, see brackets.csv)",1
 12,007 Guide 45,1,17,"[[2, 1, 0]]",-z,S-Utility-witness-E006:screw 2xM4x16 1.9 Nm,1.7
 13,006 Guide -61,1,14,"[[2, 1, 0]]",-z,S-Utility-witness-E005:screw 2xM4x16 1.9 Nm,1.7
 14,011 Vacuum gauge and flow meter,1,9,"[[2, 1, 0]]",-z,S-Utility-witness-E010:screw 2xM4x10 1.9 Nm,1.7
@@ -23,7 +23,7 @@ step,fit,units,members,route,path,joints,minutes
 21,036 Land 24 F240 clamped reference U01,1,B004,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B004:screw 2xM4x20 1.9 Nm,1.7
 22,035 Land 24 F240 clamped reference U01,1,B003,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B003:screw 2xM4x20 1.9 Nm,1.7
 23,034 Land 24 F240 clamped reference U01,1,B002,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B002:screw 2xM4x20 1.9 Nm,1.7
-24,014 Belt dog,1,20,"[[2, 1, 0]]",-z,S-Utility-witness-E013:screw 4xM4x16 1.5 Nm,2.4
+24,014 Belt dog,1,20,"[[2, 1, 0]]",-z,"S-Utility-witness-E013:screw 4xM4x16 1.5 Nm (gone, see brackets.csv)",1
 25,021 Bridge,1,21,"[[2, 1, 0]]",-z,S-Utility-witness-E018:screw 2xM4x12 1.9 Nm,1.7
 26,016 Truck 45,1,18,"[[0, 1, 0]]",-x,S-Utility-witness-E020:screw 2xM4x16 0.73 Nm,1.7
 27,015 Truck -61,1,15,"[[0, -1, 0]]",+x,S-Utility-witness-E019:screw 2xM4x16 0.73 Nm,1.7

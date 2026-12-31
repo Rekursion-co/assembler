@@ -1,0 +1,13 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+007,L-Lot-gate-E015,8,Tie,970.0,2495.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+007,L-Lot-gate-E015,8,Tie,1030.0,2530.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2170.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2248.75,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2327.5,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2406.25,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2485.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2170.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2248.75,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2327.5,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2406.25,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2485.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0

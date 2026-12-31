@@ -296,7 +296,7 @@ no,name,group,make,material,size,kg,usd,note
 295,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
 296,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
 297,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-298,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
+298,Cabinet,base,sheet,S275,109.5x728x700,9.8755,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested. Two openings and eight holes in its narrow end for our own fan M36D"
 299,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
 300,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
 301,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
@@ -343,7 +343,7 @@ no,name,group,make,material,size,kg,usd,note
 342,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
 343,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 344,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-345,Cabinet door,base,sheet,S275,114x2x735,1.3155,,
+345,Cabinet door,base,sheet,S275,114x2x735,0.9121,,"Two openings for the grilles of our own fan M36D, eight holes of 6 mm for rivet nuts M4"
 346,Door tongue,base,sheet,S275,20x6x40,0.0105,,
 347,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
 348,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,

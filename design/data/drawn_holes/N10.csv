@@ -1,0 +1,9 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,N10-E012,3,lintel,993.0,2610.75,845.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E012,3,lintel,993.0,2610.75,859.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E012,3,lintel,1007.0,2610.75,845.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E012,3,lintel,1007.0,2610.75,859.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E014,3,lintel,1091.0,2610.75,800.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E014,3,lintel,1091.0,2610.75,814.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E014,3,lintel,1105.0,2610.75,800.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,N10-E014,3,lintel,1105.0,2610.75,814.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0

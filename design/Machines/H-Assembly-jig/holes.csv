@@ -1,12 +1,4 @@
 item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
-001,H-Assembly-jig-E019,1,bed,969.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,969.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,969.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,969.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,1031.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,1031.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,1031.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,H-Assembly-jig-E019,1,bed,1031.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 001,H-Assembly-jig-E007,1,bed,880.0,2307.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 001,H-Assembly-jig-E008,1,bed,1120.0,2307.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 001,H-Assembly-jig-E005,1,bed,865.0,2340.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
@@ -101,16 +93,10 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 017,H-Assembly-jig-E017,14,datum180,1183.9,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
 018,H-Assembly-jig-E018,19,end stop,752.5,2245.0,494.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
 018,H-Assembly-jig-E018,19,end stop,752.5,2265.0,494.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
-021,H-Assembly-jig-E023,23,truck,971.0,2050.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-021,H-Assembly-jig-E023,23,truck,1029.0,2096.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-021,H-Assembly-jig-E022,23,truck,971.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
-021,H-Assembly-jig-E022,23,truck,971.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
-021,H-Assembly-jig-E022,23,truck,1029.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
-021,H-Assembly-jig-E022,23,truck,1029.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
 021,H-Assembly-jig-BR001,23,truck,966.0,2043.9,497.9,x,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
 021,H-Assembly-jig-BR002,23,truck,966.0,2075.9,504.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
 021,H-Assembly-jig-BR003,23,truck,1034.0,2043.0,504.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
-021,H-Assembly-jig-BR004,23,truck,1034.0,2092.0,504.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+021,H-Assembly-jig-BR004,23,truck,1034.0,2099.0,504.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
 021,H-Assembly-jig-BR015,23,truck,982.35,2103.0,499.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 021,H-Assembly-jig-BR016,23,truck,1021.35,2103.0,503.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 031,H-Assembly-jig-E028,26,beam,975.0,2134.0,596.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
@@ -127,8 +113,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 031,H-Assembly-jig-BR014,26,beam,962.0,2134.5,590.5,x,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
 032,H-Assembly-jig-E025,25,lift carriage,986.5,2113.0,588.0,y,-1,3.3,11.0,tapped,4,,0,0,9.0
 032,H-Assembly-jig-E025,25,lift carriage,1013.5,2113.0,588.0,y,-1,3.3,11.0,tapped,4,,0,0,9.0
-032,H-Assembly-jig-E024,25,lift carriage,973.0,2113.0,537.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-032,H-Assembly-jig-E024,25,lift carriage,1027.0,2113.0,597.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
 034,H-Assembly-jig-B001-1,B001,Sole plate,685.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
 034,H-Assembly-jig-B001-1,B001,Sole plate,685.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
 034,H-Assembly-jig-B001-1,B001,Sole plate,775.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3

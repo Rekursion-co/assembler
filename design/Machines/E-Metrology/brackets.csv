@@ -1,28 +1,40 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J119,stalk60,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 17x18 mm. Leave it overnight"
-2,screw on,E-Metrology_R3 housing,carriage of guided Z drive-46,4 x M3x8,1.0,from the back (towards -y),"(953.5, 2180.0, 697.0) (968.5, 2180.0, 697.0) (953.5, 2180.0, 707.0) (968.5, 2180.0, 707.0)",threads of the bought part
-3,glue in the machine,J116,E-Metrology_R3 housing,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 7x14 mm. Leave it overnight"
-4,screw on,outrigger-80,J118,2 x M4x16,2.4,from the front (towards +y),"(925.0, 2204.0, 731.0) (935.0, 2204.0, 732.0)",
-5,screw on,J113,carriage of Y servo rail,4 x M5x16,4.8,from below,"(933.0, 2385.5, 795.5) (963.0, 2385.5, 795.5) (933.0, 2415.5, 795.5) (963.0, 2415.5, 795.5)",threads of the bought part
-6,screw on,unit of Y servo rail,J114,2 x M5x10,4.8,from below,"(933.0, 2198.0, 840.0) (963.0, 2198.0, 840.0)",threads of the bought part
-7,screw on,unit of Y servo rail,J115,2 x M5x10,4.8,from below,"(933.0, 2298.0, 840.0) (963.0, 2298.0, 840.0)",threads of the bought part
-8,screw on,J116,nut of guided Z drive-46,2 x M4x16,2.4,from the right (towards -x),"(964.0, 2227.0, 693.0) (964.0, 2242.0, 701.0)",
-9,screw on,J117,rail of guided Z drive-46,"1 x M4x12, 1 x M4x16",2.4,from the left (towards +x),"(951.0, 2166.0, 677.0) (951.0, 2166.0, 707.0)",
-10,screw on,J117,outrigger-80,3 x M3x12,1.0,from below,"(926.9, 2173.9, 720.0) (936.9, 2153.9, 720.0) (936.9, 2173.9, 720.0)",
-11,screw on,J118,fixed block of guided Z drive-46,"2 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(936.0, 2226.0, 710.0) (936.0, 2246.0, 722.0) (936.0, 2246.0, 710.0) (936.0, 2226.0, 721.0)",
-12,screw on,E-Metrology_R3 housing,carriage of guided Z drive18,4 x M3x10,1.0,from the front (towards +y),"(1031.5, 2166.0, 697.0) (1046.5, 2166.0, 697.0) (1031.5, 2166.0, 707.0) (1046.5, 2166.0, 707.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Metrology/Z2"
-13,screw on,J119,rail of guided Z drive18,2 x M4x16,2.4,from the back (towards -y),"(1040.0, 2184.0, 708.0) (1045.0, 2184.0, 716.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Metrology/Z2"
-14,fix the first rail,guided Z drive18,guided Z drive-46,,,,,pair E-Metrology/Z2: only guided Z drive-46: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-15,run the travel,guided Z drive18,guided Z drive-46,,,,,"pair E-Metrology/Z2: drives without power, a lift held from below. guided Z drive18 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. guided Z drive18 finds its own place"
-16,tighten the second rail,guided Z drive18,guided Z drive-46,,,,,"pair E-Metrology/Z2: stop the driven part at each screw place of guided Z drive18 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-17,shim,guided Z drive18,guided Z drive-46,,,,,"pair E-Metrology/Z2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under guided Z drive18 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of guided Z drive-46"
-18,glue,guided Z drive18,guided Z drive-46,,,,,"pair E-Metrology/Z2: last of all: a bead of toughened epoxy along the edges of guided Z drive18 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-19,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
-20,screws of the machine parts,Sole plate,Land 22 lower centre and braked bearings,,,,,see joints.csv and screws.csv
-21,screws of the machine parts,outrigger-80,gauge spine,,,,,see joints.csv and screws.csv
-22,screws of the machine parts,outrigger60,gauge spine,,,,,see joints.csv and screws.csv
-23,screws of the machine parts,stalk60,outrigger60,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,gauge spine,Corner block gauge spine boom 1,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,boom,Corner block gauge spine boom 1,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,gauge spine,Corner block gauge spine boom 2,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,boom,Corner block gauge spine boom 2,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J119,stalk60,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 17x18 mm. Leave it overnight"
+2,screw on,E-Metrology_R3 housing,carriage of guided Z drive-46,4 x M3x8,1.0,from the back (towards -y),screwdriver,"(953.5, 2180.0, 697.0) (968.5, 2180.0, 697.0) (953.5, 2180.0, 707.0) (968.5, 2180.0, 707.0)",threads of the bought part
+3,put the drive together,guided Z drive-46,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+4,glue in the machine,J116,E-Metrology_R3 housing,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 7x14 mm. Leave it overnight"
+5,screw on,J113,carriage of Y servo rail,4 x M5x16,4.8,from below,screwdriver,"(933.0, 2385.5, 795.5) (963.0, 2385.5, 795.5) (933.0, 2415.5, 795.5) (963.0, 2415.5, 795.5)",threads of the bought part
+6,screw on,boom,J113,7 x M4x10,1.8,from above,screwdriver,"(933.0, 2323.0, 779.0) (1000.0, 2323.0, 779.0) (1000.0, 2374.0, 779.0) (1000.0, 2425.0, 779.0) (1067.0, 2323.0, 779.0) (1067.0, 2374.0, 779.0) (1067.0, 2425.0, 779.0)","parts of the machine: joints.csv, screws.csv"
+7,put the drive together,Y servo rail,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+8,screw on,unit of Y servo rail,J114,2 x M5x10,4.8,from below,hand key,"(933.0, 2198.0, 840.0) (963.0, 2198.0, 840.0)",threads of the bought part
+9,screw on,stalk60,outrigger60,2 x M3x16,0.81,from below,"hand key for 1 of 2, screwdriver for the rest","(1063.75, 2187.75, 660.0) (1076.25, 2198.25, 660.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,pitch plate,nest,4 x M4x10,1.9,from above,screwdriver,"(973.181, 1974.59, 614.0) (973.181, 2001.41, 614.0) (1026.82, 1974.59, 614.0) (1026.82, 2001.41, 614.0)","a carrier or a piece of the work, on a bench of its own"
+11,screw on,nest,lower pack,2 x M4x10,1.9,from above,screwdriver,"(973.181, 1961.18, 632.0) (1026.82, 2014.82, 632.0)","a carrier or a piece of the work, on a bench of its own"
+12,screw on,lower pack,shaft journal,2 x M3x6,0.65,from above,screwdriver,"(995.265, 1983.265, 638.0) (1004.735, 1992.735, 638.0)","a carrier or a piece of the work, on a bench of its own"
+13,screw on,gauge spine,Corner block gauge spine boom 2,2 x M4x16,1.9,from the back (towards -y),screwdriver,"(1032.75, 2162.0, 746.0) (1052.75, 2162.0, 746.0)","parts of the machine: joints.csv, screws.csv"
+14,screw on,J117,outrigger-80,3 x M3x12,1.0,from below,screwdriver,"(926.9, 2173.9, 720.0) (936.9, 2153.9, 720.0) (936.9, 2173.9, 720.0)",
+15,screw on,outrigger-80,J118,2 x M4x16,2.4,from the front (towards +y),screwdriver,"(925.0, 2204.0, 731.0) (935.0, 2204.0, 732.0)",
+16,screw on,Sole plate,Land 22 lower centre and braked bearings,4 x M4x20,1.9,from above,screwdriver,"(980.0, 1978.0, 576.0) (980.0, 1998.0, 576.0) (1020.0, 1978.0, 576.0) (1020.0, 1998.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,shaft journal,upper pack,1 x M4x8,1.9,from above,screwdriver,"(1000.0, 1988.0, 656.0)","a carrier or a piece of the work, on a bench of its own"
+18,screw on,radial laser-80,stalk-80,1 x M4x10,1.9,from below,screwdriver,"(930.0, 2193.0, 647.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,radial laser60,stalk60,1 x M4x10,1.9,from below,screwdriver,"(1070.0, 2193.0, 647.0)","parts of the machine: joints.csv, screws.csv"
+20,screw on,boom,Corner block gauge spine boom 1,1 x M4x20,1.9,from below,screwdriver,"(957.25, 2154.0, 738.0)","parts of the machine: joints.csv, screws.csv"
+21,screw on,boom,Corner block gauge spine boom 2,1 x M4x20,1.9,from below,screwdriver,"(1042.75, 2154.0, 738.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,unit of Y servo rail,J115,2 x M5x10,4.8,from below,screwdriver,"(933.0, 2298.0, 840.0) (963.0, 2298.0, 840.0)",threads of the bought part; J115 is one part with J114
+23,screw on,J116,nut of guided Z drive-46,2 x M4x16,2.4,from the right (towards -x),screwdriver,"(964.0, 2227.0, 693.0) (964.0, 2242.0, 701.0)",
+24,screw on,J117,rail of guided Z drive-46,"1 x M4x12, 1 x M4x16",2.4,from the left (towards +x),screwdriver,"(951.0, 2166.0, 677.0) (951.0, 2166.0, 707.0)",
+25,screw on,J118,fixed block of guided Z drive-46,"2 x M4x16, 2 x M4x12",2.4,from the left (towards +x),screwdriver,"(936.0, 2226.0, 710.0) (936.0, 2246.0, 722.0) (936.0, 2246.0, 710.0) (936.0, 2226.0, 721.0)",
+26,screw on,E-Metrology_R3 housing,carriage of guided Z drive18,4 x M3x10,1.0,from the front (towards +y),screwdriver,"(1031.5, 2166.0, 697.0) (1046.5, 2166.0, 697.0) (1031.5, 2166.0, 707.0) (1046.5, 2166.0, 707.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Metrology/Z2"
+27,screw on,J119,rail of guided Z drive18,2 x M4x16,2.4,from the back (towards -y),screwdriver,"(1040.0, 2184.0, 708.0) (1045.0, 2184.0, 716.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Metrology/Z2"
+28,fix the first rail,guided Z drive18,guided Z drive-46,,,,,,pair E-Metrology/Z2: only guided Z drive-46: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+29,run the travel,guided Z drive18,guided Z drive-46,,,,,,"pair E-Metrology/Z2: drives without power, a lift held from below. guided Z drive18 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. guided Z drive18 finds its own place"
+30,tighten the second rail,guided Z drive18,guided Z drive-46,,,,,,"pair E-Metrology/Z2: stop the driven part at each screw place of guided Z drive18 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+31,shim,guided Z drive18,guided Z drive-46,,,,,,"pair E-Metrology/Z2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under guided Z drive18 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of guided Z drive-46"
+32,glue,guided Z drive18,guided Z drive-46,,,,,,"pair E-Metrology/Z2: last of all: a bead of toughened epoxy along the edges of guided Z drive18 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+33,screw on,Sole plate,bed,24 x M5x16,3.8,from below,screwdriver,"(882.25, 2119.25, 450.0) (882.25, 2204.75, 450.0) (882.25, 2290.25, 450.0) (882.25, 2375.75, 450.0) (882.25, 2461.25, 450.0) (882.25, 2546.75, 450.0) (960.75, 2119.25, 450.0) (960.75, 2204.75, 450.0) (960.75, 2290.25, 450.0) (960.75, 2375.75, 450.0) (960.75, 2461.25, 450.0) (960.75, 2546.75, 450.0) (1039.25, 2119.25, 450.0) (1039.25, 2204.75, 450.0) (1039.25, 2290.25, 450.0) (1039.25, 2375.75, 450.0) (1039.25, 2461.25, 450.0) (1039.25, 2546.75, 450.0) (1117.75, 2119.25, 450.0) (1117.75, 2204.75, 450.0) (1117.75, 2290.25, 450.0) (1117.75, 2375.75, 450.0) (1117.75, 2461.25, 450.0) (1117.75, 2546.75, 450.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,column-120,J114,6 x M4x10,1.8,from above,screwdriver,"(905.0, 2140.0, 805.0) (905.0, 2156.4, 805.0) (905.0, 2172.8, 805.0) (905.0, 2189.2, 805.0) (905.0, 2205.6, 805.0) (905.0, 2222.0, 805.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,outrigger-80,gauge spine,2 x M4x16,1.9,from the front (towards +y),screwdriver,"(930.0, 2134.0, 725.0) (930.0, 2134.0, 737.0)","parts of the machine: joints.csv, screws.csv"
+36,screw on,outrigger60,gauge spine,2 x M4x16,1.9,from the front (towards +y),screwdriver,"(1070.0, 2134.0, 725.0) (1070.0, 2134.0, 737.0)","parts of the machine: joints.csv, screws.csv"
+37,screw on,upper pack,centred shaft flange,2 x M4x10,1.4,from above,screwdriver,"(988.737, 1976.737, 662.0) (1011.263, 1999.263, 662.0)","a carrier or a piece of the work, on a bench of its own"
+38,screw on,lower centre and braked bearings,Land 22 lower centre and braked bearings,2 x M4x10,1.9,from above,screwdriver,"(980.0, 1968.0, 600.0) (1020.0, 2008.0, 600.0)","parts of the machine: joints.csv, screws.csv"
+39,screw on,gauge spine,Corner block gauge spine boom 1,2 x M4x16,1.9,from the front (towards +y),screwdriver,"(947.25, 2134.0, 746.0) (967.25, 2134.0, 746.0)","parts of the machine: joints.csv, screws.csv"

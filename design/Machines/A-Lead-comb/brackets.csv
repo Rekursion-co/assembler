@@ -1,32 +1,38 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screws of the machine parts,Sole plate,Land 7 harness insert,,,,,see joints.csv and screws.csv
-2,screws of the machine parts,Sole plate,Land 8 receiver card,,,,,see joints.csv and screws.csv
-3,screw on,-1 runner with J007,carriage of -1 Y drive,4 x M3x12,1.0,from below,"(832.5, 2476.0, 636.0) (847.5, 2476.0, 636.0) (832.5, 2486.0, 636.0) (847.5, 2486.0, 636.0)",threads of the bought part
-4,screw on,J008,nut of -1 Y drive,2 x M4x16,2.4,from below,"(860.0, 2463.0, 637.0) (877.0, 2471.0, 637.0)",
-5,screw on,J008,-1 runner,"1 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(855.0, 2447.0, 613.0) (855.0, 2456.0, 631.0)",
-6,screw on,rail of -1 Y drive,bridge,2 x M5x20,4.8,from below,"(837.5, 2395.5, 668.0) (842.5, 2406.5, 668.0)",
-7,screw on,fixed block of -1 Y drive,rail of -1 Y drive,2 x M3x12,1.0,from the right (towards -x),"(850.0, 2152.9, 664.9) (850.0, 2166.9, 662.9)",
-8,screw on,rail of -1 Y drive,free block of -1 Y drive,2 x M4x16,2.4,from the left (towards +x),"(850.0, 2485.0, 651.0) (850.0, 2487.0, 663.0)",
-9,screw on,1 runner with J009,carriage of 1 Y drive,4 x M3x12,1.0,from below,"(1152.5, 2476.0, 636.0) (1167.5, 2476.0, 636.0) (1152.5, 2486.0, 636.0) (1167.5, 2486.0, 636.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
-10,screw on,J010,nut of 1 Y drive,2 x M4x16,2.4,from below,"(1123.0, 2463.0, 637.0) (1140.0, 2471.0, 637.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
-11,screw on,J010,1 runner,2 x M4x12,2.4,from the left (towards +x),"(1145.0, 2447.0, 613.0) (1145.0, 2447.0, 631.0)",
-12,screw on,rail of 1 Y drive,bridge,2 x M5x20,4.8,from below,"(1157.5, 2395.5, 668.0) (1162.5, 2406.5, 668.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
-13,screw on,fixed block of 1 Y drive,rail of 1 Y drive,2 x M3x12,1.0,from the left (towards +x),"(1150.0, 2152.9, 664.9) (1150.0, 2166.9, 662.9)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
-14,screw on,rail of 1 Y drive,free block of 1 Y drive,2 x M4x16,2.4,from the right (towards -x),"(1150.0, 2485.0, 651.0) (1150.0, 2487.0, 663.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
-15,fix the first rail,1 Y drive,-1 Y drive,,,,,pair A-Lead-comb/Y1: only -1 Y drive: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-16,run the travel,1 Y drive,-1 Y drive,,,,,"pair A-Lead-comb/Y1: drives without power, a lift held from below. 1 Y drive is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. 1 Y drive finds its own place"
-17,tighten the second rail,1 Y drive,-1 Y drive,,,,,"pair A-Lead-comb/Y1: stop the driven part at each screw place of 1 Y drive and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-18,shim,1 Y drive,-1 Y drive,,,,,"pair A-Lead-comb/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under 1 Y drive with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of -1 Y drive"
-19,glue,1 Y drive,-1 Y drive,,,,,"pair A-Lead-comb/Y1: last of all: a bead of toughened epoxy along the edges of 1 Y drive and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-20,screw on,J011,carriage of braked Z servo,2 x M5x16 with washers 1 mm,4.8,from the front (towards +y),"(975.0, 2441.0, 595.0) (1005.0, 2441.0, 595.0)",threads of the bought part
-21,screw on,unit of braked Z servo,J012,2 x M5x10,4.8,from the front (towards +y),"(975.0, 2485.5, 555.0) (1005.0, 2485.5, 555.0)",threads of the bought part
-22,screw on,J012,foot,"3 x M4x12, 1 x M4x16",2.4,from above,"(970.0, 2515.5, 470.0) (1010.0, 2497.5, 470.0) (1010.0, 2515.5, 470.0) (979.0, 2497.5, 470.0)",
-23,screws of the machine parts,Sole plate,foot,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,Land 7 harness insert,harness insert,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,Land 8 receiver card,receiver card,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,-1 runner,-1 ear,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,1 runner,1 ear,,,,,see joints.csv and screws.csv
-28,screws of the machine parts,comb backplate web 0,-1 ear,,,,,see joints.csv and screws.csv
-29,screws of the machine parts,comb backplate web 4,1 ear,,,,,see joints.csv and screws.csv
-30,screws of the machine parts,harness insert,1 source land,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,harness insert,-1 source land,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,fixed block of 1 Y drive,rail of 1 Y drive,2 x M3x12,1.0,from the left (towards +x),screwdriver,"(1150.0, 2152.9, 664.9) (1150.0, 2166.9, 662.9)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
+2,put the drive together,1 Y drive,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+3,screw on,fixed block of -1 Y drive,rail of -1 Y drive,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(850.0, 2152.9, 664.9) (850.0, 2166.9, 662.9)",
+4,put the drive together,-1 Y drive,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+5,screw on,J012,foot,4 x M4x12,2.4,from above,screwdriver,"(970.0, 2497.5, 470.0) (1010.0, 2515.5, 470.0) (970.0, 2515.5, 470.0) (1010.0, 2497.5, 470.0)",
+6,screw on,Sole plate,Land 7 harness insert,12 x M4x20,1.9,from above,screwdriver,"(900.0, 2090.0, 570.0) (900.0, 2102.0, 570.0) (938.0, 2090.0, 570.0) (938.0, 2102.0, 570.0) (900.0, 2024.0, 570.0) (938.0, 2048.0, 570.0) (1062.0, 2090.0, 570.0) (1062.0, 2102.0, 570.0) (1100.0, 2090.0, 570.0) (1100.0, 2102.0, 570.0) (1062.0, 2024.0, 570.0) (1100.0, 2048.0, 570.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,Sole plate,Land 8 receiver card,8 x M4x20,1.9,from above,screwdriver,"(1062.0, 1972.5, 570.0) (1062.0, 1989.5, 570.0) (1100.0, 1972.5, 570.0) (1100.0, 1989.5, 570.0) (900.0, 1972.5, 570.0) (900.0, 1989.5, 570.0) (938.0, 1972.5, 570.0) (938.0, 1989.5, 570.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,-1 runner,-1 ear,2 x M4x8,1.9,from the right (towards -x),screwdriver,"(858.0, 2250.0, 613.0) (858.0, 2272.0, 630.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,1 runner,1 ear,2 x M4x8,1.9,from the left (towards +x),screwdriver,"(1142.0, 2250.0, 613.0) (1142.0, 2272.0, 630.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,-1 runner with J007,carriage of -1 Y drive,4 x M3x12,1.0,from below,screwdriver,"(832.5, 2476.0, 636.0) (847.5, 2476.0, 636.0) (832.5, 2486.0, 636.0) (847.5, 2486.0, 636.0)",threads of the bought part
+11,screw on,J008,nut of -1 Y drive,2 x M4x16,2.4,from below,screwdriver,"(860.0, 2463.0, 637.0) (877.0, 2471.0, 637.0)",
+12,screw on,J008,-1 runner,"1 x M4x12, 1 x M4x16",2.4,from the right (towards -x),screwdriver,"(855.0, 2447.0, 613.0) (855.0, 2456.0, 631.0)",
+13,screw on,rail of -1 Y drive,bridge,2 x M5x20,4.8,from below,screwdriver,"(835.5, 2395.5, 668.0) (844.5, 2406.5, 668.0)",
+14,screw on,rail of -1 Y drive,free block of -1 Y drive,2 x M4x16,2.4,from the left (towards +x),screwdriver,"(850.0, 2485.0, 651.0) (850.0, 2487.0, 663.0)",
+15,screw on,1 runner with J009,carriage of 1 Y drive,4 x M3x12,1.0,from below,screwdriver,"(1152.5, 2476.0, 636.0) (1167.5, 2476.0, 636.0) (1152.5, 2486.0, 636.0) (1167.5, 2486.0, 636.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
+16,screw on,J010,nut of 1 Y drive,2 x M4x16,2.4,from below,screwdriver,"(1123.0, 2463.0, 637.0) (1140.0, 2471.0, 637.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
+17,screw on,J010,1 runner,2 x M4x12,2.4,from the left (towards +x),screwdriver,"(1145.0, 2447.0, 613.0) (1145.0, 2447.0, 631.0)",
+18,screw on,rail of 1 Y drive,bridge,2 x M5x20,4.8,from below,screwdriver,"(1155.5, 2395.5, 668.0) (1164.5, 2406.5, 668.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
+19,screw on,rail of 1 Y drive,free block of 1 Y drive,2 x M4x16,2.4,from the right (towards -x),screwdriver,"(1150.0, 2485.0, 651.0) (1150.0, 2487.0, 663.0)","finger tight only: torque comes with ""tighten the second rail"" of A-Lead-comb/Y1"
+20,fix the first rail,1 Y drive,-1 Y drive,,,,,,pair A-Lead-comb/Y1: only -1 Y drive: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+21,run the travel,1 Y drive,-1 Y drive,,,,,,"pair A-Lead-comb/Y1: drives without power, a lift held from below. 1 Y drive is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. 1 Y drive finds its own place"
+22,tighten the second rail,1 Y drive,-1 Y drive,,,,,,"pair A-Lead-comb/Y1: stop the driven part at each screw place of 1 Y drive and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+23,shim,1 Y drive,-1 Y drive,,,,,,"pair A-Lead-comb/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under 1 Y drive with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of -1 Y drive"
+24,glue,1 Y drive,-1 Y drive,,,,,,"pair A-Lead-comb/Y1: last of all: a bead of toughened epoxy along the edges of 1 Y drive and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+25,screw on,J011,carriage of braked Z servo,2 x M5x16 with washers 1 mm,4.8,from the front (towards +y),screwdriver,"(975.0, 2441.0, 595.0) (1005.0, 2441.0, 595.0)",threads of the bought part
+26,screw on,unit of braked Z servo,J012,2 x M5x10,4.8,from the front (towards +y),screwdriver,"(975.0, 2485.5, 555.0) (1005.0, 2485.5, 555.0)",threads of the bought part
+27,screw on,Sole plate,foot,12 x M4x12,1.9,from above,screwdriver,"(795.0, 2186.0, 470.0) (795.0, 2516.0, 470.0) (877.0, 2186.0, 470.0) (877.0, 2516.0, 470.0) (959.0, 2186.0, 470.0) (959.0, 2516.0, 470.0) (1041.0, 2186.0, 470.0) (1041.0, 2516.0, 470.0) (1123.0, 2186.0, 470.0) (1123.0, 2516.0, 470.0) (1205.0, 2186.0, 470.0) (1205.0, 2516.0, 470.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,Land 7 harness insert,harness insert,4 x M2.5x6,0.19,from above,screwdriver,"(897.45, 2081.45, 572.0) (940.55, 2110.55, 572.0) (1059.45, 2081.45, 572.0) (1102.55, 2110.55, 572.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,Land 8 receiver card,receiver card,4 x M4x12,0.79,from above,screwdriver,"(900.0, 1964.0, 576.0) (938.0, 1998.0, 576.0) (1062.0, 1964.0, 576.0) (1100.0, 1998.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,bridge,J011,4 x M5x20,2.9,from the front (towards +y),screwdriver,"(966.25, 2391.0, 674.25) (966.25, 2391.0, 695.75) (1033.75, 2391.0, 674.25) (1033.75, 2391.0, 695.75)","parts of the machine: joints.csv, screws.csv"
+31,screw on,comb backplate web 0,-1 ear,2 x M4x10,1.9,from the left (towards +x),screwdriver,"(855.0, 2250.0, 601.0) (855.0, 2272.0, 601.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,comb backplate web 4,1 ear,2 x M4x10,1.9,from the right (towards -x),screwdriver,"(1145.0, 2250.0, 601.0) (1145.0, 2272.0, 601.0)","parts of the machine: joints.csv, screws.csv"
+33,screw on,comb backplate web 3,inspection line camera,2 x M4x10,1.9,from the front (towards +y),screwdriver,"(991.0, 2227.0, 602.0) (1009.0, 2227.0, 602.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,harness insert,1 source land,1 x M2.5x4,0.079,from above,screwdriver,"(1122.0, 2096.0, 574.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,harness insert,-1 source land,1 x M2.5x4,0.079,from above,screwdriver,"(878.0, 2096.0, 574.0)","parts of the machine: joints.csv, screws.csv"
+36,screw on,Electric gripper L,comb backplate web 1 L,2 x M2.5x8,0.46,from above,screwdriver,"(905.45, 2247.75, 688.0) (914.55, 2247.75, 688.0)","parts of the machine: joints.csv, screws.csv"
+37,screw on,Electric gripper R,comb backplate web 1 R,2 x M2.5x8,0.46,from above,screwdriver,"(1085.45, 2247.75, 688.0) (1094.55, 2247.75, 688.0)","parts of the machine: joints.csv, screws.csv"

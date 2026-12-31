@@ -843,10 +843,13 @@ def attempt(a, first):
                     dict(
                         add=[[round(float(v), 2) for v in [*b[0], *b[1]]] for b in add],
                         cut=[],
-                        holes=[
-                            [h[0], *[round(float(v), 2) for v in h[1]], h[2], h[3], h[4], h[5], h[6], 5.0]
-                            for h in (pad[1] if pad else [])
-                        ],
+                        holes=bodies.reachable(
+                            row['machine'],
+                            [
+                                [h[0], *[round(float(v), 2) for v in h[1]], h[2], h[3], h[4], h[5], h[6], 5.0]
+                                for h in (pad[1] if pad else [])
+                            ],
+                        ),
                         body=[*map(float, B[0]), *map(float, B[1])],
                     ),
                 )
@@ -1156,7 +1159,8 @@ def main(only=()):
             m,
             g[m],
             L,
-            rd(H / 'Machines' / m / 'holes.csv'),
+            rd(H / 'Machines' / m / 'holes.csv')
+            + rd(H / f'data/drawn_holes/{m}.csv'),  # also the patterns of drawn drives: a bracket may take one over
             rd(H / 'Machines' / m / 'screws.csv'),
             rails.outside(W, fr, m),
             bodies.reserved(m),

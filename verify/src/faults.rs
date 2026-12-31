@@ -2446,6 +2446,36 @@ fn shapes() -> Vec<Fault> {
             rows(every(set("how", "bolted"))),
             "bolts",
         ),
+        fault(
+            "the build list upside down",
+            "Machines/N15/brackets.csv",
+            rows(Arc::new(|t| t.reverse())),
+            "build_order",
+        ),
+        fault(
+            "a joint is lost from the build list",
+            "Machines/S-Utility-witness/brackets.csv",
+            rows(keep(|r| &r["onto"] != "Bridge")),
+            "build_order",
+        ),
+        fault(
+            "nobody says when a drive goes together",
+            "Machines/N18/brackets.csv",
+            rows(keep(|r| &r["do"] != "put the drive together")),
+            "build_order",
+        ),
+        fault(
+            "the build list wants a screwdriver everywhere",
+            "Machines/H-Turning/brackets.csv",
+            rows(every(set("tool", "screwdriver"))),
+            "build_order",
+        ),
+        fault(
+            "holes for drives that are gone",
+            "Machines/L-Issue-rack/joints.csv",
+            rows(every(set("replaced", "yes"))),
+            "build_order",
+        ),
     ]
 }
 
