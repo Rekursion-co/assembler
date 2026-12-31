@@ -4,6 +4,8 @@ Each switch has one part that it shall see, SEES below. The coil goes 1.2 mm in 
 The board lies in the printed tray of electronics/I1/holder.pdf. The tray hangs with two countersunk screws M2.5 on a bridge, the cable leaves under the bridge, and an arm
 goes from the bridge to the foot that the study drew. Checked against every pose of the machine: no part meets tray or arm, no metal comes within 8 mm behind the coil,
 the part is seen in the pose where it has to be seen and is far enough away in another one.
+The switches of the turning axes look at a flag, half a disc that turns with the shaft and is drawn in src/units.py. Their brackets are drawn by hand, AXES below, and get the same looks:
+the whole circle of the flag is free in every pose, the coil sees the flag for half a turn and nothing for the other half, and the screws of the foot find their threads.
 --check writes nothing, --test plants faults. Then, for the solids: "$FREECAD_PYTHON" -B src/holdersolid.py 0 1 ../electronics/I1/holders
 """
 
@@ -13,7 +15,7 @@ import csv, io, itertools, json, pathlib, re, sys
 sys.dont_write_bytecode = True
 import numpy as np
 
-import holders
+import bodies, holders
 from brackets import box, swept
 
 D = pathlib.Path(__file__).resolve().parents[1]
@@ -45,6 +47,22 @@ COVERED = 5.0  # the part covers the coil by so much to each side at least: a st
 AWAY = 4.0  # in another pose the part is at least so far away, or it does not lie in front of the coil. The switch lets go at 2.2 mm
 GROOVE, BRIDGE = 3.2, 7.2  # half of the way for the cable under the bridge, and its height above the board's lower side
 PLASTIC = ('pc', 'acetal', 'rubber', 'glass', 'pcb', 'petg', 'pom', 'felt', 'foam')
+# Turning axes. up: 1 where the bracket stands on its plate and the switch looks down, -1 where it hangs and looks up. unit: the drive in Units/units.json whose piece "home_flag" the switch sees. coil: from the axis to the middle of the coil, along: which way the wires leave. foot: on this piece
+# of that unit. The three numbers after the wires: from which radius on the disc is whole, how far the metal behind its missing half lies, and how large that is (hub or pulley). screws: M3 from the side that looks away from it, through so many mm of plastic. add: boxes of the bracket. The bridge over each tray is added by the program
+AXES = [
+    dict(no='I7', up=-1, machine='A-Service-holder', item='R7', foot=('A-Service-holder_R7_jaw-1', 'hanger'), screws=[(991.0, 2052.2), (1017.0, 2052.2)], thick=6.0,
+         sees=[('A-Service-holder_R7_jaw-1', 8.5, '-y', 0.0, 4.0, 8.5), ('A-Service-holder_R7_jaw1', 8.5, '-y', 0.0, 4.0, 8.5)],
+         add=[(987.0, 2047.5, 775.0, 1021.0, 2056.3, 781.0), (1000.0, 2032.0, 750.0, 1008.0, 2056.3, 781.0), (1000.0, 2011.3, 750.0, 1008.0, 2040.0, 765.0)]),
+    dict(no='I8', up=1, machine='E-Drive', item='R2', foot=('E-Drive_R2', 'plate'), screws=[(986.5, 2086.0), (1004.0, 2086.0)], thick=5.0,
+         sees=[('E-Drive_R2', 16.5, '-y', 6.0, 4.0, 11.5)],
+         add=[(981.0, 2078.2, 541.0, 1017.5, 2094.5, 546.0), (1009.5, 2049.3, 541.0, 1017.5, 2088.0, 606.0), (1009.5, 2049.3, 606.0, 1017.5, 2061.3, 618.4)]),
+    dict(no='I9', up=1, machine='H-Assembly-jig', item='R7', foot=('H-Assembly-jig_R7_-25', 'plate'), screws=[(988.0, 2172.4), (1012.0, 2172.4)], thick=5.0,
+         sees=[('H-Assembly-jig_R7_-25', 8.0, '+y', 4.3, 4.0, 7.0), ('H-Assembly-jig_R7_25', 8.0, '+y', 4.3, 4.0, 7.0)],
+         add=[(984.0, 2168.2, 620.0, 1016.0, 2180.0, 625.0), (996.0, 2168.2, 620.0, 1004.0, 2212.2, 639.4)]),
+    dict(no='I10', up=-1, machine='N11', item='R4', foot=('N11_R4', 'angle'), screws=[(1081.0, 2162.1), (1111.0, 2162.1)], thick=6.0,
+         sees=[('N11_R4', 8.0, '-y', 0.0, 5.0, 11.2)],
+         add=[(1076.0, 2146.0, 744.5, 1116.0, 2166.2, 750.5), (1106.0, 2121.7, 719.6, 1112.0, 2156.0, 750.5)]),
+]  # fmt: skip
 GLUE = 150.0  # mm2 of a glued foot, as in src/holders.py
 TRIES = 300  # places where an arm is looked for
 STEP = 4.0  # mm between two places that are tried
@@ -267,8 +285,153 @@ def table(sees=SEES, todo=None):
         if got:
             h, s = got
             shapes[f'I{n}'] = s
-            rows.append(dict(no=f'I{n}', instead_of=was.get((m, item), ''), machine=m, item=item, variant='I1', result='bridge with an arm', size=h['size'], fixing=h['fixing'], hold='tray of electronics/I1/holder.pdf, 2 countersunk screws M2.5 x 10 from the side of the metal', material='PETG black, printed', quantity=1, sees=h['sees'], gap_mm=h['gap'], away_mm=h['away'], spot=h['spot'], looks=h['looks'], wires=h['wires']))  # fmt: skip
+            rows.append(dict(no=f'I{n}', instead_of=was.get((m, item), ''), machine=m, item=item, variant='I1', result='bridge with an arm', size=h['size'], fixing=h['fixing'], hold='tray of electronics/I1/holder.pdf, 2 countersunk screws M2.5 x 10 from the side of the metal', material='PETG black, printed', quantity=1, boards=1, sees=h['sees'], gap_mm=h['gap'], away_mm=h['away'], spot=h['spot'], looks=h['looks'], wires=h['wires']))  # fmt: skip
     return rows, shapes, bad
+
+
+def units():
+    return {e['name']: {b['name']: b for b in e['boxes']} for e in json.loads((D / 'Units/units.json').read_text(encoding='utf-8'))}
+
+
+def flag(U, name, side):
+    """The flag of a unit: middle of its shaft, radius, the face that the coil looks at, and its height there. side: +1 if the coil stands above it."""
+    b = U[name]['home_flag']
+    lo, hi = (np.array(v) for v in b['box'])
+    c = next(np.array(b['box']).mean(0) for n, b in U[name].items() if n in ('spindle', 'motor_shaft') and np.all(np.abs(np.array(b['box']).mean(0) - (lo + hi) / 2)[:2] < 13))
+    return c[:2], float((hi - lo)[1] / 2), float(hi[2] if side > 0 else lo[2]), float(hi[2] - lo[2]), float(np.sign(((lo + hi) / 2 - np.array([*c[:2], 0]))[0]))
+
+
+def trays(a, U):
+    """Where the boards of one bracket lie: [(Lie, unit)]"""
+    out = []
+    for name, off, w, *_ in a['sees']:
+        up = float(a['up'])
+        c, _, z, _, _ = flag(U, name, up)
+        y = np.array([0.0, 1.0 if w[0] == '-' else -1.0, 0.0])
+        out.append((Lie(np.array([c[0], c[1] - y[1] * off, z]), np.array([0.0, 0.0, up]), y), name))
+    return out
+
+
+def turning(which=AXES, U=None):
+    """The brackets of the turning axes: rows and shapes in the form of table()."""
+    U = U or units()
+    rows, shapes = [], {}
+    flat = lambda b: [round(float(v), 3) for v in (*b[0], *b[1])]
+    for a in which:
+        T = trays(a, U)
+        up = T[0][0].n[2]
+        add, cut, body, holes = [list(map(float, b)) for b in a['add']], [], [], []
+        wall = np.array(a['add'][-1])
+        for L, _ in T:
+            lo, hi = L.box(-HALF, HALF, *FOOT, BRIDGE, BRIDGE + 3.0)
+            lo[0], hi[0] = min(lo[0], wall[0]), max(hi[0], wall[3])  # as far as the wall
+            add += [flat((lo, hi)), *(flat(L.box(*u, *FOOT, TOP - 2.3, BRIDGE + 0.5)) for u in ((GROOVE, HALF), (-HALF, -GROOVE)))]
+            cut += [flat(L.box(-HALF - 0.3, HALF + 0.3, FOOT[0] - 0.3, END + 0.3, -COVER - 0.3, 2.2)), flat(L.box(-GROOVE, GROOVE, FOOT[0] - 30, FOOT[1] + 1, -COVER, BRIDGE)),
+                    flat(L.box(-HALF - 0.3, HALF + 0.3, FOOT[1] + 0.2, END + 0.3, -COVER - 0.3, TOP + 0.5))]  # fmt: skip
+            body.append(flat(L.box(-HALF, HALF, *FOOT, -COVER, 2.2)))
+            for e in (5.0, -5.0):
+                p = L.o + L.x * e + L.y * (FOOT[1] - 8.5) + L.n * 2.2
+                holes.append(['thread', *map(float, np.round(p, 3)), 2, int(up), 2.5, 7.0, 0.0, 0.0])
+        z = a['add'][0][2] if up > 0 else a['add'][0][5]
+        holes = [['bore', *p, z, 2, int(up), 3.0, 0.0, 5.5, a['thick']] for p in a['screws']] + holes
+        no, n = a['no'], len(T)
+        shapes[no] = dict(add=add, cut=cut, holes=holes, body=body[0], **({'bodies': body} if n > 1 else {}))
+        rows.append(dict(no=no, instead_of='', machine=a['machine'], item=a['item'], variant='I1', result=f"bracket for {n} switch{'es' if n > 1 else ''}",
+                         size='x'.join(f'{v:.0f}' for v in np.ptp(np.array(add).reshape(-1, 3), 0)), fixing=f"2 screws M3 x {'12' if a['thick'] > 5.5 or a['machine'] == 'E-Drive' else '10'} into the {a['foot'][1]} of the drive",
+                         hold=f"{n} x tray of electronics/I1/holder.pdf, 2 countersunk screws M2.5 x 10 each from the side of the metal", material='PETG black, printed', quantity=1, boards=n,
+                         sees='home_flag of ' + ' and '.join(u for _, u in T), gap_mm=GAP, away_mm=round(min(flag(U, u, up)[3] for _, u in T) + GAP, 1),
+                         spot=' and '.join(' '.join(f'{v:.1f}' for v in L.spot) for L, _ in T), looks='-z' if up > 0 else '+z', wires=a['sees'][0][2]))  # fmt: skip
+    return rows, shapes
+
+
+def flags(which=AXES, U=None):
+    """What the coil sees of each flag: for src/homeswitch.py and for the simulation in verify/src/models/metal_switch.rs."""
+    U = U or units()
+    out = []
+    for a in which:
+        for (L, u), (_, off, _, inner, step, hub) in zip(trays(a, U), a['sees']):
+            out.append(dict(head=a['no'], axis=f"{a['machine']}/{a['item']}", unit=u, coil_at_mm=off, flag_from_mm=inner, flag_to_mm=round(flag(U, u, L.n[2])[1], 1), step_mm=step, metal_behind_to_mm=hub, gap_mm=GAP))  # fmt: skip
+    return out
+
+
+def of_axes(rows, shapes, todo, which=AXES, U=None):
+    """The brackets of the turning axes against every pose of their machine."""
+    U = U or units()
+    bad = []
+    for a in which:
+        m, s, no = a['machine'], shapes[a['no']], a['no']
+        r = next(r for r in rows if r['no'] == no)
+        q, had = todo[m][1], todo[m][5]
+        plate = U[a['foot'][0]][a['foot'][1]]
+        g = plate['group']
+        gone = bodies.replaced().get(m, set())
+        ob = [(p.get('name', 'motor or holder'), p.get('material') or 'bought', lo, hi) for p in q['parts'] + had if p.get('id') not in gone or not p.get('id') for lo, hi in swept(q, p, g)]
+        T = trays(a, U)
+        say = lambda t: bad.append(f'{no} {m} {a["item"]}: {t}')
+        own = {f'{u} home_flag' for _, u in T}
+        parts = [np.array(b) for b in s['add']] + [np.concatenate(L.tray()) for L, _ in T] + [np.concatenate(L.box(-GROOVE, GROOVE, FOOT[0] - 15, FOOT[0], -COVER, BRIDGE)) for L, _ in T]
+        hit = {n for b in parts for n, _, lo, hi in ob if n not in own and np.all(b[:3] + 0.35 < hi) and np.all(b[3:] - 0.35 > lo)}
+        [say(f'runs into {n}') for n in sorted(hit)]
+        for v in rd(D / 'data/cable_loops.csv'):  # the room of the cables that move with the group of the bracket
+            if v['machine'] == m and g in (v['group'], v['carried_by']) and v['centre'] and v['room_mm']:
+                c, w = np.array(v['centre'].split(), float), np.array(v['room_mm'].split('x'), float) / 2
+                if any(np.all(b[:3] + 0.35 < c + w) and np.all(b[3:] - 0.35 > c - w) for b in parts[: -len(T)]):
+                    say(f"stands in the loop of the cables from {v['carried_by']} to {v['group']}")
+        left, one = [np.array(b) for b in s['add'][1:]], [np.array(s['add'][0])]
+        while near_ := [b for b in left if any(np.all(b[:3] <= o[3:] + 0.01) and np.all(b[3:] >= o[:3] - 0.01) for o in one)]:
+            one += near_
+            left = [b for b in left if not any(b is n for n in near_)]
+        if left:
+            say('is not one piece')
+        rings = []
+        for i, (L, u) in enumerate(T):
+            c, R, face, high, side = flag(U, u, L.n[2])
+            lo, hi = U[u]['home_flag']['box']
+            f = np.array([lo, hi], float)
+            low, top = (face - 4.0, face) if L.n[2] > 0 else (face, face + 4.0)  # its disc
+            rings.append((c, R, low, top))
+            for b in [np.array(b) for b in s['add']] + [np.concatenate(k.tray()) for k, _ in T]:
+                if b[2] < top + 0.5 and b[5] > low - 0.5 and np.hypot(*np.maximum(0, np.maximum(b[:2] - c, c - b[3:5]))) < R + 0.8:
+                    if not (min(b[5], top) - max(b[2], low) < 0 and abs(b[2] - top if L.n[2] > 0 else low - b[5]) > 0.8):
+                        say(f'the flag of {u} meets the bracket')
+            for n, _, x, y in ob:
+                # what turns on the same shaft, and the plate of the drive with its bore for the flag, stay away from the disc itself
+                if n in own or x[2] >= top - 0.05 or y[2] <= low + 0.05 or n.split(' ')[-1] in ('spindle', 'motor_shaft') or n == 'Spindle':
+                    continue
+                if np.hypot(*np.maximum(0, np.maximum(x[:2] - c, c - y[:2]))) < R + 0.5:
+                    say(f'the flag of {u} meets {n} as it turns')
+            for b, e in [(b, e) for k, (b, e, *_) in enumerate(rings[:-1])]:
+                if np.hypot(*(b - c)) < e + R + 0.8:
+                    say('two flags meet')
+            at = L.spot[:2] - c
+            d = float(np.hypot(*at))
+            if abs(GAP - (L.o - L.spot)[2] * L.n[2]) > 1e-6 or abs(L.spot[2] - face) > 0.05 or not 0.4 <= GAP - COVER <= 1.4:
+                say(f'the coil does not stand in front of the flag of {u}')
+            if d < COVERED - 0.8 or d + 4.0 > R:  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
+                say(f'the flag of {u} does not cover the coil')
+            if side == 0 or high < 3.9:
+                say(f'the flag of {u} is no half disc of 4 mm')
+            lo, hi = L.behind()
+            for n, mt, x, y in ob:
+                if mt not in PLASTIC and n not in own and np.all(lo + 0.05 < y) and np.all(hi - 0.05 > x):
+                    say(f'metal behind the coil: {n}')
+        up = T[0][0].n[2]
+        z = a['add'][0][2] if up > 0 else a['add'][0][5]
+        if not any(abs(c[1 if up > 0 else 0][2] - z) < 0.05 for c in plate['cells']):
+            say(f"its foot does not lie on the {a['foot'][1]}")
+        for x, y in a['screws']:
+            f = a['add'][0]
+            if not (f[0] + 2.9 < x < f[3] - 2.9 and f[1] + 2.9 < y < f[4] - 2.9):
+                say(f'a screw at {x:g} {y:g} has no room in its foot')
+            round_it = [(x + 2.5 * i, y + 2.5 * j) for i in (-1, 1) for j in (-1, 1)]
+            if not all(any(lo[0] - 0.05 <= u <= hi[0] + 0.05 and lo[1] - 0.05 <= v <= hi[1] + 0.05 and lo[2] - 0.1 <= z <= hi[2] + 0.1 for lo, hi in plate['cells']) for u, v in round_it):
+                say(f"no metal for the screw at {x:g} {y:g} in the {a['foot'][1]}")
+            for b in s['add'][1:]:  # the key comes straight from the side that looks away from the plate
+                if b[0] - 3.05 < x < b[3] + 3.05 and b[1] - 3.05 < y < b[4] + 3.05 and (b[5] > z + a['thick'] + 0.1 if up > 0 else b[2] < z - a['thick'] - 0.1):
+                    say(f'the key does not get to the screw at {x:g} {y:g}')
+        if len(T) != r['hold'].count(' x tray') and not r['hold'].startswith(f'{len(T)} x'):
+            say('wrong number of trays')
+    return sorted(set(bad))
 
 
 def prove(rows, shapes, todo):
@@ -314,6 +477,8 @@ def test():
     todo = {j[0]: j for j in jobs}
     rows, shapes, bad = table(todo=jobs)
     bad += prove(rows, shapes, todo)
+    r7, s7 = turning()
+    bad += of_axes(r7, s7, todo)
     first = {r['no']: r for r in rows}
     done = [('the heads as they are', not bad)]
     look = lambda name, R, S: done.append((name, bool(prove(R, S, todo))))
@@ -330,6 +495,38 @@ def test():
         look(f'{no} shall see a part that is not there', [r | dict(sees='no such part')], shapes)
     for k, v in (('a finger of 10 mm', ('A-Service-holder', 'load stopnew-1')), ('a hook of 8 x 5 mm', ('H-Finger-jig', 'lock sensor-1'))):
         done.append((k + ' is too small', bool(table({v: SMALL[v]}, jobs)[2])))
+    # the brackets of the turning axes
+    import copy
+
+    U = units()
+    drawn = {a['no']: a for a in AXES}
+
+    def plant(name, no, change, way=None):
+        a, V = copy.deepcopy(drawn[no]), copy.deepcopy(U)
+        change(a, V)
+        r, s = turning([a], V)
+        done.append((f'{no}: {name}', bool(of_axes(r, way(s) if way else s, todo, [a], V))))
+
+    def coil(a, V, d):
+        a['sees'] = [(u, d, *v) for u, _, *v in a['sees']]
+
+    def disc(a, V, d):
+        b = V[a['sees'][0][0]]['home_flag']['box']
+        b[0], b[1] = [b[0][0] - d, b[0][1] - d, b[0][2]], [b[1][0] + d, b[1][1] + d, b[1][2]]
+
+    def lift(a, V, d):
+        for u, *_ in a['sees']:
+            for k in (0, 1):
+                V[u]['home_flag']['box'][k][2] += d
+
+    for no in drawn:
+        plant('a screw beside the foot', no, lambda a, V: a.update(screws=[(0.0, 0.0), *a['screws'][1:]]))
+        plant('the coil looks past the rim of the disc', no, lambda a, V: coil(a, V, 26.0))
+        plant('the coil looks at the shaft', no, lambda a, V: coil(a, V, 2.0))
+        plant('the disc is 60 mm larger', no, lambda a, V: disc(a, V, 60.0))
+        plant('the foot ends 3 mm before its plate', no, lambda a, V: a['add'].__setitem__(0, tuple(v - 3.0 * a['up'] * (i % 3 == 2) for i, v in enumerate(a['add'][0]))))
+        plant('the flag stands 40 mm nearer', no, lambda a, V: lift(a, V, 40.0 * a['up']))
+        plant('the wall is 60 mm deeper', no, lambda a, V: a['add'].append((a['add'][-1][0], a['add'][-1][1] - 60.0, a['add'][-1][2], a['add'][-1][3], a['add'][-1][4] + 60.0, a['add'][-1][5])))  # fmt: skip
     for name, ok in done:
         if not ok:
             print('  not noticed:', name)
@@ -341,20 +538,27 @@ def main(check):
     jobs = holders.jobs()[0]
     rows, shapes, bad = table(todo=jobs)
     bad += prove(rows, shapes, {j[0]: j for j in jobs})
+    more, new = turning()
+    bad += of_axes(more, new, {j[0]: j for j in jobs})
+    rows, shapes = rows + more, shapes | new
     f = io.StringIO()
     if rows:
         w = csv.DictWriter(f, rows[0], lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
     out = E / 'holders'
-    for file, text in (('holders.csv', f.getvalue()), ('shapes.json', json.dumps(shapes, indent=1) + '\n')):
+    g = io.StringIO()
+    w = csv.DictWriter(g, list(flags()[0]), lineterminator='\n')
+    w.writeheader()
+    w.writerows(flags())
+    for file, text in (('holders.csv', f.getvalue()), ('flags.csv', g.getvalue()), ('shapes.json', json.dumps(shapes, indent=1) + '\n')):
         if check:
             if not (out / file).exists() or (out / file).read_text(encoding='utf-8') != text:
                 bad.append(f'{file} is old, run src/switchholder.py')
         else:
             out.mkdir(exist_ok=True)
             (out / file).write_text(text, encoding='utf-8', newline='\n')
-    print(f'{len(rows)} heads for I1 of {len(SEES)} places | faults {len(bad)}', *bad, sep='\n' if bad else ' ')
+    print(f'{len(rows)} heads for I1 of {len(SEES) + len(AXES)} places | faults {len(bad)}', *bad, sep='\n' if bad else ' ')
     return bad
 
 

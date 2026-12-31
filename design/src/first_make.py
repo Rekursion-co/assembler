@@ -32,7 +32,7 @@ def heads():
             if (r['machine'], pair.get((r['machine'], r['item']), r['item'])) in ours:
                 out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/holders.pdf'}
                 if k == 'I1':  # its board lies in a tray, one drawing for all places
-                    out[f"I1-tray-{r['no']}"] = {**r, 'instead_of': '', 'result': 'tray for the board', 'file': '../electronics/I1/holder.pdf'}  # fmt: skip
+                    out[f"I1-tray-{r['no']}"] = {**r, 'instead_of': '', 'result': 'tray for the board', 'quantity': r['boards'], 'file': '../electronics/I1/holder.pdf'}  # fmt: skip
     return out
 
 

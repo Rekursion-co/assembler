@@ -873,6 +873,53 @@ def more_pumps(c, tray):
     c.hold(h, p, 'pushed on its hose tail')
 
 
+def jets():
+    """The two jets of the tool nozzle: (place of the mouth, way, half of the bore, what it has to meet). The tip of a turning tool and the front of the drill sleeve
+    always stand at the same place from the turret. The water comes with 1.9 m/s, so it falls on its way: src/jets.py follows both down."""
+    x, y = PX + TOOL_X, PY + TOOL_Y
+    a, b = math.radians(25), math.radians(12)
+    turn = ((x - 23, y + 42 + 9 * math.tan(a), ZC + 81), (0, math.sin(a), -math.cos(a)), 1.65, (x - 23, y + REACH, ZC))
+    drill = ((x - 41.5, y + DRILL, ZC + 64.5), (-math.sin(b), 0, -math.cos(b)), 1.6, (x - 54, y + DRILL, ZC))
+    return dict(turn=turn, drill=drill)
+
+
+def tool_nozzle(c):
+    """The end of the hose of the tool pump: one printed part behind the front plate of the turret reaches over the disc. One bore looks at the tip of a turning tool in its working place,
+    the other one comes down in front of the disc and looks at drills and boring bars. Both stand outside of everything that turns with the disc."""
+    m = 'X'
+    x, y = PX + TOOL_X, PY + TOOL_Y
+    zb = ZC + 90  # middle of the channel
+    bores = []
+    for (p, w, r, _), up in zip(jets().values(), (9 / math.cos(math.radians(25)), 25)):
+        bores.append(('rod', *(p[i] - w[i] * up for i in range(3)), *(p[i] + w[i] * 3 for i in range(3)), r, 0))
+    q = c.add(
+        'Tool nozzle',
+        m,
+        [
+            box(PX - 110, PX - 102, y + 28.3, y + 45, ZC - 18, ZC + 37.5),  # foot behind the front plate
+            box(PX - 116, PX - 102, y + 28.3, y + 45, ZC + 37.5, ZC + 81),  # it stands on the edge of the plate too
+            box(x - 46, PX - 96, y + 33, y + 51, ZC + 81, ZC + 99),  # arm over the disc
+            box(PX - 116, PX - 96, y + 14, y + 33, ZC + 81, ZC + 99),  # socket of the hose
+            box(x - 46, x - 30, y + 44, y + 56, ZC + 64.5, ZC + 99),  # down in front of the disc, above the front plate of the head: the carriage passes it when a short unit is ground
+        ],
+        'print',
+        'PETG',
+        cut=[
+            rod('x', y + 42, zb, 2.75, x - 39.5, PX - 106),
+            rod('y', PX - 106, zb, 2.75, y + 29, y + 44.7),
+            rod('y', PX - 106, zb, 4.1, y + 13, y + 30),
+            rod('y', x - 37, zb, 2.5, y + 42, y + 52),
+            *bores,
+        ],
+        note='two bores share the 1.5 litres a minute of the tool pump, 3.3 mm for turning and threads, 3.2 mm for drills and boring bars. Clear both with a drill after the print. Never bend or turn it: its place is the aim',
+    )
+    for z in (-10, 12):
+        c.screw('M4', 10, (PX - 102, y + 36.5, ZC + z), (-1, 0, 0), [q, 'Turret front plate'], sink=4)
+    way = [(PX - 106, y + 29.5, zb), (PX - 106, y - 12, zb), (PX - 101, y - 42, zb - 2), (PX - 78, y - 66, zb - 5), (PX + 55, y - 72, zb - 8), (PX + 87, y - 82, zb - 24), (PX + 100, y - 89, zb - 48)]  # inside of the circle of the cable arm  # fmt: skip
+    h = c.buy('Tool hose', m, [('rod', *a, *b, 4, 0) for a, b in zip(way, way[1:])], 'PU hose 8 x 5.5', kg=0.02, note='its last 300 mm, over the lock and the motors to the strap of the loop. It goes 15 mm deep into the socket, with silicone round it and a cable tie over both')  # fmt: skip
+    c.hold(h, q, 'pushed into its socket, silicone round it, almost no pressure in it')
+
+
 def build():
     c = Cell()
     tray, _, con, end, cap = bed(c)
@@ -897,6 +944,7 @@ def build():
         c.opening('Cabinet lid', kind, 'x', (FOLDED[3] - x, FOLDED[4] + y), FOLDED[0], 1.5)
     c.names['Cabinet lid']['note'] += '. Openings of 124 x 124 for our own fan M36C and of 125 x 125 for our exhaust filter V120, four holes round each'
     more_pumps(c, tray)
+    tool_nozzle(c)
     return c
 
 

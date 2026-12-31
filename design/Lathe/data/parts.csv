@@ -301,3 +301,5 @@ no,name,group,make,material,size,kg,usd,note
 300,Tool pump stud 2,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
 301,Tool pump nut 2,base,buy,nut M4,8x8x3.2,0.001,0.05,
 302,Suction hose 3,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
+303,Tool nozzle,X,print,PETG,90x42x117,0.0724,,"two bores share the 1.5 litres a minute of the tool pump, 3.3 mm for turning and threads, 3.2 mm for drills and boring bars. Clear both with a drill after the print. Never bend or turn it: its place is the aim"
+304,Tool hose,X,buy,PU hose 8 x 5.5,206x78x32,0.02,3.42,"its last 300 mm, over the lock and the motors to the strap of the loop. It goes 15 mm deep into the socket, with silicone round it and a cable tie over both"

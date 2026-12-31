@@ -64,11 +64,11 @@ The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 3,428 | 1,528 | 1,900 |
+| Motors | 3,420 | 1,528 | 1,892 |
 | Mill | 2,289 | 1,554 | 735 |
 | Lathe | 2,202 | 1,438 | 764 |
 | Gauge | 1,529 | 631 | 898 |
 | all four | 4,498 | 0 | 4,498 |
-| **sum** | **13,946** | 5,151 | **8,795** |
+| **sum** | **13,939** | 5,151 | **8,788** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

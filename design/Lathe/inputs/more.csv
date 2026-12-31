@@ -25,3 +25,5 @@ Y piece for hose 6 mm,1,1.5,cell,"guess: plastic, three tails. No price seen, as
 "coolant concentrate, 1 l",1,18,cell,"guess: synthetic, 4 % in water: 0.32 l for one filling. No price seen, assumption"
 spring of the tail centre,1,0.5,cell,"guess: 60 N pressed by 6 mm, on a shank of 12 mm. No price seen, assumption"
 bearing 688 pair of the tail idler,1,0.6,cell,similar: the price of the bearing 688 pair in inputs/prices.csv
+"PU hose 12 x 8, 5 m",1,7.98,cell,"exact: IT-009970, 12 mm outside, 8 mm inside, EUR 7.00 with tax. The wheel needs 2.5 m. https://it-tronics.de/en/compressed-air-hose-pu-i-8-12mm-i-5m-i-polyurethane-i-flexible-abrasion-resistant-i-mechanical-engineering-pneumatic-systems-workshop-automation read in a search result, seen 31 December 2026"
+hose tail G1/4 for 8 mm,1,2,cell,"guess: brass, outside thread G1/4, tail for a hose of 8 mm inside, with a clamp. No price seen, assumption"

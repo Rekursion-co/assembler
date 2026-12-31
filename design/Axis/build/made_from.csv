@@ -23,7 +23,7 @@ script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
 script,src/cutlist.py,3b550c15fa4a7afa8382e6d4a14581d5
 script,src/inspection.py,b8bf9e4799d9b703bc8d5c3e4eb3d2f9
 script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
-script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
+script,src/release.py,f3010d6a991703be7e4340dfae429470
 made,Axis/build/open_points.csv,d78cf44c1a81cede7f0b28731f65a2f5
 made,Axis/build/cut_list.csv,25a92d72f1c27b984abc7db9fe6544ef
 made,Axis/build/drawings.pdf,45f0e681e09fa3b4f8f80a8d76d92941

@@ -54,7 +54,7 @@ Lathe,"thread lock 222, low strength, 10 ml",0.65,ml,Motors,1,"Z nut ring, X nut
 Lathe,"thread lock 270, high strength, 10 ml",0.2,ml,Motors,1,Idler pin
 Lathe,"epoxy with steel, 283 g",240,g,Lathe,1,"Bed, Spindle motor, Spindle magnets, Turret pads, Snout"
 Lathe,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Turret slip ring
-Lathe,"silicone, 300 ml",180,ml,Lathe,1,"Housing left, Housing right, Housing back"
+Lathe,"silicone, 300 ml",190,ml,Lathe,1,"Housing left, Housing right, Housing back, Tool hose"
 Lathe,"felt strip 14 x 2, self adhesive, 5 m",2.7,m,Lathe,1,Housing roof
 Lathe,wave spring 32,1,pieces,Lathe,1,Spindle rear bearing
 Lathe,key 5 x 5 x 12,2,pieces,Lathe,2,"Tilt wheel, Turret wheel"
@@ -92,6 +92,9 @@ Mill,"black silicone for 260 °C, 95 ml",6,ml,Motors,1,"Cylinder wall, Cylinder 
 Lathe,"coolant concentrate, 1 l",0.32,l,Lathe,1,Coolant tank
 Lathe,spring of the tail centre,1,pieces,Lathe,1,Tail quill
 Lathe,bearing 688 pair of the tail idler,1,pieces,Lathe,1,Tail idler
+Lathe,"PU hose 12 x 8, 5 m",2.5,m,Lathe,1,Nozzle holder
+Lathe,hose tail G1/4 for 8 mm,1,pieces,Lathe,1,Nozzle holder
+Lathe,"cable ties 2.5 x 100, 100 pieces",1,pieces,Motors,1,Tool hose
 Gauge,plain bush of the wrist worm,1,pieces,Gauge,1,Wrist worm
 Gauge,set screw M5x16,1,pieces,Gauge,1,Lock bar knob
 Lift,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Axis lift ball

@@ -7,7 +7,7 @@ import csv, itertools, json, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 import numpy as np
 import bodies, sweep
-from homeswitch import FAST, LEVER, NEAR, PLUNGER, SENSOR
+from homeswitch import FAST, LEVER, PLUNGER, SENSOR, near
 from control import trace
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'Control'))
@@ -184,7 +184,7 @@ def main(seed=False):
                         unit=a['unit'],
                         free=('NO: ' + str(hit[0])) if hit else w,
                         mount=(
-                            NEAR
+                            near(n)
                             if n in FAST
                             else f"micro switch {'SS-01, with a pin and no lever,' if abs(a['edge']) < 1 else 'SS-01GL'} on the bearing block at the home end, 3 mm steel flag on the moving part; slotted flag on the output shaft for a turning axis, its edge at least 10 mm from the centre. The bench test measures the exact place, so 0.5 mm is good enough"
                         )

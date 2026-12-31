@@ -8,7 +8,7 @@ Mill,Chip nozzle,oil mist,6,30,PU hose 6 x 4
 Mill,Chip nozzle,suction of the chips,46,60,"PU hose with a wire in its wall, 40 mm inside. Smallest bend after usual tables, to be compared with the sheet of the bought hose"
 Lathe,Spindle cap,seal air,4,20,PU hose 4 x 2.5
 Lathe,Nozzle holder,coolant for the wheel,12,50,PU hose 12 x 8
-Lathe,Turret lock,coolant for the tools,8,40,PU hose 8 x 5.5
+Lathe,Tool nozzle,coolant for the tools,8,40,PU hose 8 x 5.5
 LongMill,Spindle connections,water in,8,40,"PU hose 8 x 5.5, as in the mill cell"
 LongMill,Spindle connections,water out,8,40,PU hose 8 x 5.5
 LongMill,Cylinder lid,air that lets the tool go,6,30,PU hose 6 x 4

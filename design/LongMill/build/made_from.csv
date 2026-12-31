@@ -22,7 +22,7 @@ script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
 script,src/cutlist.py,3b550c15fa4a7afa8382e6d4a14581d5
 script,src/inspection.py,b8bf9e4799d9b703bc8d5c3e4eb3d2f9
 script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
-script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
+script,src/release.py,f3010d6a991703be7e4340dfae429470
 made,LongMill/build/open_points.csv,78717f7d5fc360767c0f8a9e389fd975
 made,LongMill/build/cut_list.csv,fa20da102b82f66f984b2898017e9c79
 made,LongMill/build/drawings.pdf,ba8cdb3eda7c1afadb2508888bc45448
