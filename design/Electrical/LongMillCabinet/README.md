@@ -36,8 +36,8 @@ The long mill cabinet has 1 fan(s) of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| LongMill | 2,451 | 2,033 | 418 |
+| LongMill | 2,451 | 2,033 | 419 |
 | all | 1,612 | 0 | 1,612 |
-| **sum** | **4,063** | 2,033 | **2,031** |
+| **sum** | **4,064** | 2,033 | **2,031** |
 
 [buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

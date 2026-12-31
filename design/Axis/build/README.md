@@ -11,7 +11,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | 1 | [open_points.csv](open_points.csv) | 14 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 157 made parts, 82 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 126 sheets for 163 parts, equal parts share one (128 pages). 6 of them are bought screws with ends of our own: send the page with the order |
-| 4 | [holes.csv](holes.csv) | The 1,150 holes and bores to make, and 334 that the bought parts must have |
+| 4 | [holes.csv](holes.csv) | The 1,154 holes and bores to make, and 334 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 1 line of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 49 seams with size, length, filler, order, and what is milled afterwards |
 | 4 | [patterns.csv](patterns.csv) | 90 places of holes, pockets and grooves that stand in rows. A sheet has one line for a whole row, a program for a machine can read the places from here |
@@ -36,7 +36,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 9 points have to be settled before parts are ordered (weight 2), 5 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 9 points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. 5 are worth a look (weight 3). 5 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - 4 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

@@ -36,8 +36,8 @@ WM Brush motor,Brush motor drive,Brush motor,3,0.75,3.0,"yes, on earth at the dr
 WE Brush motor,Brush motor drive,Brush motor,5,0.14,3.0,"yes, on earth at the drive",angle of Brush motor
 WM Fan,Fan drive,Fan,3,0.75,4.3,"yes, on earth at the drive",motor cable of Fan
 WE Fan,Fan drive,Fan,5,0.14,4.3,"yes, on earth at the drive",angle of Fan
-WM Air pump motor,Air pump motor drive,Air pump motor,3,0.75,3.9,"yes, on earth at the drive",motor cable of Air pump motor
-WE Air pump motor,Air pump motor drive,Air pump motor,5,0.14,3.9,"yes, on earth at the drive",angle of Air pump motor
+WM Air pump,Air pump drive,Air pump,3,0.75,3.9,"yes, on earth at the drive",motor cable of Air pump
+WE Air pump,Air pump drive,Air pump,5,0.14,3.9,"yes, on earth at the drive",angle of Air pump
 W Puff valve,XvalvesC,Puff valve,2,0.5,3.9,,open
 W Cutter air valve,XvalvesC,Cutter air valve,2,0.5,3.9,,open
 W Shake sensor,M3,Shake sensor,4,0.14,1.5,,mm/s2
@@ -63,9 +63,9 @@ WY Lock,XA,Lock,1,0.5,3.4,"yes, and it is on earth in the cells cabinet: a hurt 
 WR,XA,Reset button,2,0.5,4.0,,reset
 WPE cell frame,cell frame,PE,1,6,1.2,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.5,,earth
-WPE Housing back,Housing back,PE,1,6,1.9,,earth
-WPE Housing front,Housing front,PE,1,6,1.8,,earth
+WPE Housing back,Housing back,PE,1,6,1.8,,earth
+WPE Housing front,Housing front,PE,1,6,1.9,,earth
 WPE Housing left,Housing left,PE,1,6,0.9,,earth
-WPE Housing right,Housing right,PE,1,6,2.1,,earth
+WPE Housing right,Housing right,PE,1,6,2.2,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
 WPE cell,PE,PEC,1,10,4.5,,earth of the cell

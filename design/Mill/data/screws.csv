@@ -121,10 +121,10 @@ M5,30,5592.0,2442.0,620.0,0 1 0,5,Z slide + Z nut bracket
 M5,30,5620.0,2442.0,620.0,0 1 0,5,Z slide + Z nut bracket
 M4,16,5590.0,2476.0,643.0,0 0 -1,0,Z nut + Z nut bracket
 M4,16,5622.0,2476.0,643.0,0 0 -1,0,Z nut + Z nut bracket
-M3,20,5590.5,2534.5,770.0,0 0 1,0,X carriage top + Z motor
-M3,20,5590.5,2565.5,770.0,0 0 1,0,X carriage top + Z motor
-M3,20,5621.5,2534.5,770.0,0 0 1,0,X carriage top + Z motor
-M3,20,5621.5,2565.5,770.0,0 0 1,0,X carriage top + Z motor
+M3,16,5590.5,2534.5,770.0,0 0 1,0,X carriage top + Z motor
+M3,16,5590.5,2565.5,770.0,0 0 1,0,X carriage top + Z motor
+M3,16,5621.5,2534.5,770.0,0 0 1,0,X carriage top + Z motor
+M3,16,5621.5,2565.5,770.0,0 0 1,0,X carriage top + Z motor
 M6,80,5561.0,2372.0,517.5,0 1 0,0,Spindle clamp + Z slide
 M6,80,5651.0,2372.0,517.5,0 1 0,0,Spindle clamp + Z slide
 M5,16,5618.0,2336.0,509.0,-1 0 0,5,Spindle clamp
@@ -203,10 +203,10 @@ M5,40,5580.0,2470.0,180.0,0 0 1,0,Table plate + Arm bridge
 M5,40,5580.0,2381.0,180.0,0 0 1,0,Table plate + Arm bridge
 M5,40,5632.0,2470.0,180.0,0 0 1,0,Table plate + Arm bridge
 M5,40,5632.0,2381.0,180.0,0 0 1,0,Table plate + Arm bridge
-M3,12,5572.0,2392.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
-M3,12,5572.0,2392.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
-M3,12,5572.0,2423.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
-M3,12,5572.0,2423.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
+M3,10,5572.0,2392.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
+M3,10,5572.0,2392.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
+M3,10,5572.0,2423.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
+M3,10,5572.0,2423.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
 M4,30,5565.0,2380.5,180.0,0 0 1,5,Table plate + Arm motor plate
 M4,30,5565.0,2436.0,180.0,0 0 1,5,Table plate + Arm motor plate
 M4,20,5619.0,2450.5,269.0,-1 0 0,4,Arm
@@ -264,10 +264,10 @@ M5,30,5274.0,2782.0,670.0,0 0 -1,0,Lift motor bracket + Lift bracket rib
 M4,12,5332.0,2823.5,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
 M4,12,5308.0,2823.5,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
 M4,12,5293.0,2802.0,674.0,0 0 -1,0,Lift motor stand + Lift motor bracket
-M3,10,5304.5,2774.5,696.0,0 0 1,0,Lift motor stand + Lift motor
-M3,10,5304.5,2805.5,696.0,0 0 1,0,Lift motor stand + Lift motor
-M3,10,5335.5,2774.5,696.0,0 0 1,0,Lift motor stand + Lift motor
-M3,10,5335.5,2805.5,696.0,0 0 1,0,Lift motor stand + Lift motor
+M3,10,5304.5,2774.5,702.5,0 0 1,0,Lift motor stand + Lift motor
+M3,10,5304.5,2805.5,702.5,0 0 1,0,Lift motor stand + Lift motor
+M3,10,5335.5,2774.5,702.5,0 0 1,0,Lift motor stand + Lift motor
+M3,10,5335.5,2805.5,702.5,0 0 1,0,Lift motor stand + Lift motor
 M5,70,5923.0,2757.0,572.0,0 -1 0,0,Store post 2 + Post spacer 2 + Beam
 M5,70,5923.0,2757.0,600.0,0 -1 0,0,Store post 2 + Post spacer 2 + Beam
 M4,16,5883.0,2732.0,60.0,1 0 0,5.3,Store rail 2 + Store post 2
@@ -307,10 +307,10 @@ M5,30,5938.0,2782.0,670.0,0 0 -1,0,Lift motor bracket 2 + Lift bracket rib 2
 M4,12,5880.0,2823.5,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2
 M4,12,5904.0,2823.5,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2
 M4,12,5919.0,2802.0,674.0,0 0 -1,0,Lift motor stand 2 + Lift motor bracket 2
-M3,10,5876.5,2774.5,696.0,0 0 1,0,Lift motor stand 2 + Lift motor 2
-M3,10,5876.5,2805.5,696.0,0 0 1,0,Lift motor stand 2 + Lift motor 2
-M3,10,5907.5,2774.5,696.0,0 0 1,0,Lift motor stand 2 + Lift motor 2
-M3,10,5907.5,2805.5,696.0,0 0 1,0,Lift motor stand 2 + Lift motor 2
+M3,10,5876.5,2774.5,702.5,0 0 1,0,Lift motor stand 2 + Lift motor 2
+M3,10,5876.5,2805.5,702.5,0 0 1,0,Lift motor stand 2 + Lift motor 2
+M3,10,5907.5,2774.5,702.5,0 0 1,0,Lift motor stand 2 + Lift motor 2
+M3,10,5907.5,2805.5,702.5,0 0 1,0,Lift motor stand 2 + Lift motor 2
 M5,25,5348.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5348.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5864.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side 2
@@ -327,14 +327,21 @@ M4,8,4929.5,2402.0,20.0,0 1 0,0.0,Radiator bracket + Tank insert 5
 M3,8,4929.5,2402.0,73.5,0 1 0,0.0,Radiator bracket + Radiator
 M4,8,5034.5,2402.0,20.0,0 1 0,0.0,Radiator bracket 2 + Tank insert 6
 M3,8,5034.5,2402.0,73.5,0 1 0,0.0,Radiator bracket 2 + Radiator
-M3,10,4929.5,2436.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,4929.5,2436.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,5034.5,2436.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,5034.5,2436.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,8,4982.0,2458.0,140.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,4982.0,2458.0,112.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,4996.0,2458.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,4968.0,2458.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,10,4929.5,2436.0,73.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,4929.5,2436.0,178.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,5034.5,2436.0,73.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,5034.5,2436.0,178.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,8,4994.0,2454.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,4970.0,2454.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,4982.0,2454.0,138.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,4982.0,2454.0,114.0,0 1 0,0.0,Fan shroud + Radiator fan
+M4,12,4930.5,2525.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4930.5,2545.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4961.5,2525.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4961.5,2545.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,8,4934.0,2507.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 7
+M4,8,4984.0,2507.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 8
+M4,8,4984.0,2546.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 9
 M5,16,4936.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut
 M5,16,4936.0,2700.0,730.0,0 1 0,0.0,Chip rack + Suction nut 2
 M5,16,5138.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut 3
@@ -343,10 +350,10 @@ M4,10,4920.0,2809.0,596.0,1 0 0,0.0,Suction case + Suction motor plate
 M4,10,4920.0,2809.0,716.0,1 0 0,0.0,Suction case + Suction motor plate
 M4,10,5154.0,2809.0,596.0,-1 0 0,0.0,Suction case + Suction motor plate
 M4,10,5154.0,2809.0,716.0,-1 0 0,0.0,Suction case + Suction motor plate
-M4,12,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,5052.6,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,5052.6,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M5,16,5037.0,2834.0,656.0,0 -1 0,0.0,Suction washer + Suction motor
 M4,10,5391.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar
 M4,10,5481.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar

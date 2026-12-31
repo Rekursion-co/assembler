@@ -32,9 +32,9 @@ W Turret lock diode,Turret lock diode,X0C,1,0.5,5.0,,takes the spark of the coil
 W Xsensors,F1,XsensorsC,2,0.75,5.0,,24 V for sensors
 W Touch probe,XsensorsC,Touch probe,2,0.34,4.5,,touched
 W Gauge,XsensorsC,Gauge,3,0.34,4.2,,"diameter against the master, um"
-WM Pump motor,Pump motor drive,Pump motor,3,0.75,2.4,"yes, on earth at the drive",motor cable of Pump motor
-WE Pump motor,Pump motor drive,Pump motor,5,0.14,2.4,"yes, on earth at the drive",angle of Pump motor
-WS Pump motor drive,Pump motor drive,M3,2,0.5,5.0,,turns
+WM Coolant pump,Coolant pump drive,Coolant pump,3,0.75,2.3,"yes, on earth at the drive",motor cable of Coolant pump
+WE Coolant pump,Coolant pump drive,Coolant pump,5,0.14,2.3,"yes, on earth at the drive",angle of Coolant pump
+WS Coolant pump drive,Coolant pump drive,M3,2,0.5,5.0,,turns
 W Radiator fan drive,F1,Radiator fan drive,2,0.75,5.0,,24 V of Radiator fan drive
 WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,3.1,"yes, on earth at the drive",motor cable of Radiator fan
 WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,3.1,"yes, on earth at the drive",angle of Radiator fan

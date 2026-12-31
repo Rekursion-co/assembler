@@ -71,7 +71,6 @@ Mill,Arm,Arm shaft,none,key,,,,,,,
 *Mill,Hub set screw*,Disc hub,none,thread,,,,,,,
 *Mill,Suction lid,Suction case,none,snap,,,,,,,
 *Mill,Suction wheel,Suction motor,none,glue,,,,,,,
-*Mill,Water pump,Water tank,marked,insert,2,M4,,,,,"no hum in the tank with the pump running, no drop under it after an hour"
 *Mill,Oil mist unit,Supply tray,marked,thread,2,M4,,,,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",stands upright within 2 mm over its height
 *Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws end 1 mm above it,the ball valve turns its full quarter without touching anything
 *Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
@@ -256,4 +255,6 @@ Motors,Back channel,shelf,holes,frame,4,M4,,,,the wall of the line. The screws e
 Motors,Air dryer and valves,Dryer foot*,marked,thread,2,M4,,,,,no valve hums or shakes when it switches
 Lathe,Cabinet foot*,shelf,holes,shelf,2,M6,,,,,the cabinet stands level within 1 mm
 Lathe,Radiator nut*,Radiator stud*,none,thread,,,,,,,
+Lathe,Pump nut*,Pump stud*,none,thread,,,,,,,
+Gauge,Air pump silencer,Air pump,none,thread,,,,,,,
 Gauge,Fan shroud,Filter box,marked,insert,4,M3,Filter box,,,,"no paper slips under the ring with the fan running, the wheel turns free"
