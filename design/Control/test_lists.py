@@ -12,6 +12,7 @@ H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import cellbench, cells, lie, partlists, shop, simcell
 import test_cells as T
+import workers
 
 NAME = 'Smadeupa'
 HEAD = 'motor,step,station,what,to,act,piece,by,feed,size,raised'.split(',')
@@ -753,7 +754,7 @@ def main():
         ] + [('ways', True, 6)] * long
     bad, n = [], 0
     with multiprocessing.get_context('spawn').Pool(3) as pool:
-        for what, k, b, said, s in pool.imap_unordered(work, J):
+        for what, k, b, said, s in workers.results(pool, work, J):
             print(f'{what}: {k} looks, {len(b)} wrong ({s:.0f} s) {said}', flush=True)
             bad += [f'{what}, {x}' for x in b]
             n += k

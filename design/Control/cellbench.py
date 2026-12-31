@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import bench, cellbus, cells, ethercat
+import workers
 
 GATES = 'Cell may run', 'Power is on'
 OPEN = 'Heaters are cut'  # a contact that shuts when the contactors open
@@ -1712,7 +1713,7 @@ def test(names):
     J.sort(key=lambda j: (j[1] is not None, j[0] != 'Motors'))  # the long ones first
     count, found = dict.fromkeys(names, 0), {}
     with multiprocessing.get_context('spawn').Pool(3) as pool:
-        for c, name, wrong, sec, asked, has in pool.imap_unordered(one, J):
+        for c, name, wrong, sec, asked, has in workers.results(pool, one, J):
             bad += [f'{c}: {w}' for w in wrong]
             count[c] += name != 'sound'
             n += name != 'sound'

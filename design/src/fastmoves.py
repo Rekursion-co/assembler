@@ -134,7 +134,9 @@ def main():
     only = [a for a in sys.argv[1:] if not a.startswith('-')]
     P = sorted(p for p in (H / 'Outlines').glob('*_o_*.nc') if not only or any(o in p.name for o in only))
     with mp.Pool(6) as pool:
-        got = [q for q in pool.imap_unordered(one, P, 8) if q[1]]
+        all_ = list(pool.imap_unordered(one, P, 8))
+    assert len(all_) == len(P), f'{len(P) - len(all_)} programs ended without a result'
+    got = [q for q in all_ if q[1]]
     for n, b in sorted(got):
         print(f'  {n}: {len(b)} | {b[0]}')
     print(f'fast moves: {len(P)} programs played, {len(got)} with a fast move into metal')

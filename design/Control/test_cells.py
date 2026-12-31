@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell, torque, trays
+import workers
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
@@ -3124,7 +3125,7 @@ def main():
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
-        for r in pool.imap_unordered(whole, J):
+        for r in workers.results(pool, whole, J):
             bad += r['bad']
             if r['what'].startswith('runs'):
                 print(

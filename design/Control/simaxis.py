@@ -7,6 +7,7 @@ Stiffness and friction are chosen near what design/Axis/inputs/process.csv says.
 import math
 
 import holes
+import workers
 
 SPRING = 200.0  # N for each mm that a bit goes on after it has met a head
 NOBODY = 'no motor answers'
@@ -376,7 +377,7 @@ def main():
     signs = {n: build_cells.stamp(rows, more) for n, _, _, rows, more in build_cells._trays()}
     names = sorted({w[1] for w in cells.load('Axis')['work']})
     with multiprocessing.get_context('spawn').Pool(3) as pool:
-        R = sorted(pool.imap_unordered(takes, names))
+        R = sorted(workers.results(pool, takes, names))
     bad = [f'{n}: {b[0]}' for n, _, b in R if b]
     if not bad:
         with open(here / 'cells/minutes.csv', 'w', encoding='utf-8', newline='') as f:

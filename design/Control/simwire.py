@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import cellbus, cells, ethercat, modbus, odrive, shop, simcell, simhw, test_cells
+import workers
 
 RING = -3100.0, 81230.0  # counts of a load cell module: without a load, and for each Nm. Made up
 DROPS = 0.04  # s until the contactors have fallen
@@ -821,7 +822,7 @@ def main():
         R = map(both, J)
     else:
         pool = multiprocessing.get_context('spawn').Pool(3)
-        R = pool.imap_unordered(both, J)
+        R = workers.results(pool, both, J)
     for c, k, b, cell_s, own in R:
         bad, n = bad + b, n + k
         print(f'{c}: {k} faults of wires, drives and modules, wrong {len(b)}, {cell_s:.0f} s of the cell in {own:.0f} s', flush=True)  # fmt: skip
