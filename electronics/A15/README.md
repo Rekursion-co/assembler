@@ -78,7 +78,7 @@ Four Hall sensors along the rod see two magnets on the nut, and two at the shaft
 ## How it is made
 
 1. Panel through N16, N08 and N09. N08 places all parts.
-2. N21 loads and tests all eight at once: [tests.csv](tests.csv), made from [steps.csv](steps.csv), with [loader.json](loader.json), [programs.csv](programs.csv) and [the load card for panels](../panel_card.csv).
+2. N21 loads and tests all eight at once: [tests_1_2_3_4_5_6.csv](tests_1_2_3_4_5_6.csv), on panel 7 with the label roller [tests_7.csv](tests_7.csv), made from [steps.csv](steps.csv), with [loader.json](loader.json), [programs.csv](programs.csv) and [the load card for panels](../panel_card.csv).
 3. A board house needs the files of [made](made) and the lists in [board_house](../board_house/README.md). **The smallest gap is 0.154 mm**, and our own rule allows 0.15.
 
 `python ../tools_drive/make.py A15` makes all files anew and checks them.
