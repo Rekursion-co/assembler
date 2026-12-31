@@ -462,7 +462,7 @@ class Flow(Shop):
         s.took = {}  # (list, chunk, leg) -> (s, does it end with a step for a person), timed on the motors before
         s.legs = {}  # (nr, chunk) -> [leg, since when, does it wait for a person now]
         s.told = None  # when words() looked for the next visit, and what it found
-        s.cell.together, s.cell.calls = True, lambda: s.now - s.now_ > s.CALM
+        s.cell.together, s.cell.calls = True, s.calm  # a method and no lambda: a copy of the list has to ask its own clock
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
@@ -543,16 +543,24 @@ class Flow(Shop):
         lies = moved[0] is not None and moved[1] != 'done'
         return lies, (s.now - s.begun.get((r['nr'], i), s.now)) / s.cell.m['cool'].short if r['chunks'].get(str(i)) else 0.0  # fmt: skip
 
+    def times(s, r):
+        """The numbers of this motor. If its own time on the block is too short the machine says so when that piece begins, and until then the time of its kind counts."""
+        try:
+            return jobs.params(s.cell.q, r['spec'])
+        except ValueError:
+            par = {k: v for k, v in r['spec']['par'].items() if k not in ('cool_s', 'hot_s')}
+            return jobs.params(s.cell.q, r['spec'] | dict(par=par))
+
     def hot(s):
         """Does a stator from the oven stand on the block that is still too hot to touch? Then nobody is asked to open the cell."""
         for r in s.run():
             lies, t = s.cooling(r)
-            if lies and 'cooled' not in r and t < jobs.params(s.cell.q, r['spec'])['hot_s']:
+            if lies and 'cooled' not in r and t < s.times(r)['hot_s']:
                 return True
         # that of a dropped job lies there until a person takes it out
         r = s.L[s.home['nr']] if s.home and not s.home['asked'] else None
         lies, t = s.cooling(r) if r else (False, 0.0)
-        return lies and 0.0 < t < jobs.params(s.cell.q, r['spec'])['hot_s']
+        return lies and 0.0 < t < s.times(r)['hot_s']
 
     def stays(s, m):
         return s.must() is not None if m.unit == 'hand' else m.unit in s.claims()
@@ -561,6 +569,10 @@ class Flow(Shop):
         """Stations into which the hand reaches now."""
         h = s.cell.m['hand']
         return set(h.spec.get('near', ())) if h.job and h.spec else set()
+
+    def calm(s):
+        """Nothing began or ended in the last moment: so nothing else can go on."""
+        return s.now - s.now_ > s.CALM
 
     def near(s):
         """Is somebody here, or can nothing else go on? Only then the hand goes to the port and waits there for a person, because the other stations need it too."""
@@ -608,7 +620,7 @@ class Flow(Shop):
 
         def left(r):
             """Seconds that this motor still needs on its hot way, on the block, and on the grinding table."""
-            p, name = jobs.params(q, r['spec']), r['spec']['list']
+            p, name = s.times(r), r['spec']['list']
             hot = dict(press=p['bond_s'], coat=p['cure_s'], cool=p['cool_s'], grind=p.get('grind_bore', 0) + p.get('grind_rotor', 0))  # fmt: skip
             for i, c in enumerate(jobs.phases(q, name)):
                 if c['unit'] in hot and c['cooks']:
@@ -639,7 +651,8 @@ class Flow(Shop):
         leg = s.legs.setdefault((r['nr'], int(k)), [0, s.now, False])
         asks = not over and s.cell.asking(m)
         if over or asks and not leg[2]:
-            s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
+            if m.unit != 'cut' or r['spec'].get('par', {}).get('only') != 'rotor':  # it cuts fewer sheets for a rotor alone
+                s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
             leg[2] = asks
         elif leg[2] and not asks:
             leg[:] = leg[0] + 1, s.now, False

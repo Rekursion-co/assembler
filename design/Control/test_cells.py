@@ -2852,8 +2852,12 @@ def queue(cell):
     rig.S.care.rest()
     n = rig.S.first_line()
     q = rig.cell.q
-    if n['can'] + n['cannot'] != len(q['work']):
-        out.append(f'{cell}: {n} of {len(q["work"])} jobs')
+    alone = {r['spec']['par']['motor'] for r in rig.S.L if r['spec'].get('par', {}).get('only') == 'rotor'}
+    joins = {
+        name.split(',')[0].removesuffix('B') for name, L in q['lists'].items() if any(r[2] == 'driver over a screw' for r in L)
+    }
+    if n['can'] + n['cannot'] != len(q['work']) + len(alone) or cell == 'Motors' and {m.removesuffix('B') for m in alone} != {m for m in joins if any(w[1].split(',')[0].removesuffix('B') == m for w in q['work'])}:  # fmt: skip
+        out.append(f'{cell}: {n} of {len(q["work"])} jobs, and {len(alone)} rotors that are made first')
     odd = {r['why'] for r in rig.S.L if r['why'] and not any(w in r['why'] for w in REFUSED.get(cell, ()))}
     out += [f'{cell}: a job of the first line cannot run: {w}' for w in sorted(odd)[:3]]
     if not rig.S.add('x', dict(list='never played', par={})):
