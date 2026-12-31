@@ -550,8 +550,9 @@ Programs/H-Polymer/H-Polymer_002_f_xp.nc,H-Polymer_002,0,,0,5.0,0,90:85:85:t,,,
 Programs/H-Polymer/002_zn.nc,H-Polymer_002,4,,0,0,0,,,,
 Programs/H-Polymer/006_zp.nc,H-Polymer_006,0,,0,0.4,0,,,,
 Programs/H-Polymer/007_zp.nc,H-Polymer_007,0,,0,0.4,0,,,,
-Programs/H-Polymer/019_yn.nc,H-Polymer_019,0,,0,2.0,0,,,,
+Programs/H-Polymer/019_xn.nc,H-Polymer_019,0,,0,2.0,0,,,,
 Programs/H-Polymer/019_xp.nc,H-Polymer_019,4,,0,0,0,,,,
+Programs/H-Polymer/019_zn.nc,H-Polymer_019,4,,0,0,0,,,,
 Programs/H-Polymer/019_zp.nc,H-Polymer_019,4,,0,0,0,,,,
 Programs/H-Polymer/025_yn.nc,H-Polymer_025,4,,0,0,0,,,,
 Programs/H-Polymer/027_zn.nc,H-Polymer_027,4,,0,0,0,,,,
@@ -912,6 +913,9 @@ Outlines/J182_H-Mill-drill_Braked_servo_Z_f_zp.nc,J182_H-Mill-drill_Braked_servo
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_xp.nc,J182_H-Mill-drill_Braked_servo_Z,3,,0,0,0,,21,21,needs more metal along two axes
 Outlines/J182_H-Mill-drill_Braked_servo_Z_h_xn.nc,J182_H-Mill-drill_Braked_servo_Z,4,,0,0,0,,,,needs more metal along two axes
 Outlines/J182_H-Mill-drill_Braked_servo_Z_h_yp.nc,J182_H-Mill-drill_Braked_servo_Z,4,,0,0,0,,,,needs more metal along two axes
+Outlines/J186_H-Polymer_X_stage_o_zp.nc,J186_H-Polymer_X_stage,1,,0,0,11.0,,29,29,
+Outlines/J186_H-Polymer_X_stage_f_zn.nc,J186_H-Polymer_X_stage,2,Outlines/J186_H-Polymer_X_stage_o_zp.nc,0,11.0,0,82:51:29:t,,,
+Outlines/J186_H-Polymer_X_stage_h_yp.nc,J186_H-Polymer_X_stage,4,,0,0,0,,,,
 Outlines/J187_H-Polymer_transfer_drive-1_o_xn.nc,J187_H-Polymer_transfer_drive-1,1,,0,0,12.0,,28,28,
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,J187_H-Polymer_transfer_drive-1,2,Outlines/J187_H-Polymer_transfer_drive-1_o_xn.nc,0,12.0,0,93.5:74:28,,,
 Outlines/J187_H-Polymer_transfer_drive-1_h_yn.nc,J187_H-Polymer_transfer_drive-1,4,,0,0,0,,,,
@@ -944,7 +948,7 @@ Outlines/J199_H-Polymer_Y_linear_motor-1_h_zn.nc,J199_H-Polymer_Y_linear_motor-1
 Outlines/J202_H-Polymer_Y_linear_motor1_o_zn.nc,J202_H-Polymer_Y_linear_motor1,1,,0,0,8,,6,6,too thin to be turned over
 Outlines/J202_H-Polymer_Y_linear_motor1_h_zp.nc,J202_H-Polymer_Y_linear_motor1,2,Outlines/J202_H-Polymer_Y_linear_motor1_o_zn.nc,0,8,0,,,,too thin to be turned over
 Outlines/J202_H-Polymer_Y_linear_motor1_h_zn.nc,J202_H-Polymer_Y_linear_motor1,4,,0,0,0,,,,too thin to be turned over
-Outlines/J207_H-Polymer_Z_screw_module_h_yn.nc,J207_H-Polymer_Z_screw_module,4,,0,0,0,,,,
+Outlines/J207_H-Polymer_Z_screw_module_h_xn.nc,J207_H-Polymer_Z_screw_module,0,,0,0.9,0,,,,
 Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xn.nc,J218_H-Stock-saw_Linear_motor_guide,1,,0,0,16.75,,73.25,73.25,
 Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xp.nc,J218_H-Stock-saw_Linear_motor_guide,2,Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xn.nc,1,16.75,0,,29.75,29.75,
 Outlines/J218_H-Stock-saw_Linear_motor_guide_h_xp.nc,J218_H-Stock-saw_Linear_motor_guide,4,,0,0,0,,,,
@@ -1903,6 +1907,15 @@ Outlines/feeds_E-Conversion_Y1_belt_clamp_h_xp.nc,feeds_E-Conversion_Y1_belt_cla
 Outlines/feeds_E-Winder_coupler_sleeve_h_yn.nc,feeds_E-Winder_coupler_sleeve,4,,0,0,0,,,,
 Outlines/feeds_E-Winder_coupler_sleeve_h_yp.nc,feeds_E-Winder_coupler_sleeve,4,,0,0,0,,,,
 Outlines/feeds_E-Winder_coupler_sleeve_h_zp.nc,feeds_E-Winder_coupler_sleeve,4,,0,0,0,,,,
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,,0,0,15.0,,65,61,
+Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,2,Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,0,15.0,0,,,,
+Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,0,,0,2.1,0,,0,0,
+Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,4,,0,0,0,,,,
+Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,4,,0,0,0,,,,
+Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,0,,0,0.5,0,,,,
+Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,4,,0,0,0,,,,
+Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,feeds_H-Polymer_head_cooling_plate,3,,0,0,0,,0,0,
+Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,4,,0,0,0,,,,
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,feeds_N01_F4_a_plate_inner,1,,0,0,8,,6,6,too thin to be turned over
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,feeds_N01_F4_a_plate_inner,2,Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,0,8,0,,,,too thin to be turned over
 Outlines/feeds_N01_F4_a_plate_outer_o_xp.nc,feeds_N01_F4_a_plate_outer,1,,0,0,8,,6,6,too thin to be turned over

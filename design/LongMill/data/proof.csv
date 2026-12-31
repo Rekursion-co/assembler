@@ -241,6 +241,8 @@ Outlines/J174_H-Mill-drill_Clamp_drive_o_zn.nc,soft,28346,0.0,23.2,376,517.2,,ve
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_xp.nc,soft,12990,0.0,0.0,98,143.8,,verify,42.0
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_yn.nc,soft,31889,0.0,33.9,570,766.7,,verify,42.0
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_zn.nc,soft,31630,0.0,40.3,542,736.7,,verify,38.0
+Outlines/J186_H-Polymer_X_stage_f_zn.nc,soft,0,0.0,0.0,89,98.2,,outlineproof.py,40.0
+Outlines/J186_H-Polymer_X_stage_o_zp.nc,soft,73782,0.0,0.0,1486,1937.6,,outlineproof.py,40.0
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,soft,0,0.0,0.0,139,152.2,,outlineproof.py,40.0
 Outlines/J187_H-Polymer_transfer_drive-1_o_xn.nc,soft,161900,0.0,4.9,619,772.2,,outlineproof.py,40.0
 Outlines/J190_H-Polymer_transfer_drive-1_second_stage_o_xn.nc,soft,78010,0.0,14.2,785,968.3,,verify,32.0
@@ -544,6 +546,9 @@ Programs/S-Utility-witness/S-Utility-witness_036_f_yp.nc,soft,0,0.0,0.0,32,35.1,
 Programs/S-Utility-witness/S-Utility-witness_037_f_yp.nc,soft,0,0.0,0.0,32,35.1,,outlineproof.py,50.0
 Outlines/feeds_E-Conversion_Y1_belt_clamp_o_xn.nc,soft,27,0.0,0.0,7,13.8,,verify,5.0
 Outlines/feeds_E-Conversion_Y1_belt_clamp_o_xp.nc,soft,810,0.0,0.0,7,10.0,,verify,5.0
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,steel,2805588,0.0,0.0,124880,131964.5,,outlineproof.py,80.0
+Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,soft,578,0.0,45.0,9,13.1,,outlineproof.py,25.0
+Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,soft,31,0.0,0.0,8,16.6,,verify,3.0
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,soft,9534,0.0,0.0,83,144.9,,verify,6.0
 Outlines/feeds_N01_F4_a_plate_outer_o_xp.nc,soft,7197,0.0,0.0,72,128.1,,verify,6.0
 Outlines/feeds_N01_F4_b_plate_inner_o_xp.nc,soft,9534,0.0,0.0,83,144.9,,verify,6.0

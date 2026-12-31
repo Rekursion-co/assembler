@@ -1,8 +1,8 @@
 case,mills,cell,long,without_program,runs,days_mid,days_p95,parts_day,machinist_h,helper_h,pay_usd,mill_days,cell_days,long_days,ordered_parts,ordered_h,ordered_usd,machines_usd,sum_usd
-"three used mills, as planned",3,0,0,0,60,27.7,28.7,20.8,512,1349,201499,17.1,0.0,0.0,0,0.0,0,49900,251400
-mill cell and two used mills,2,1,0,1,60,26.8,27.8,19.5,482,1442,198708,16.6,14.9,0.0,0,0.0,0,48100,246800
-"mill cell, long mill and one used mill, timed programs only",1,1,1,0,60,36.8,37.9,30.4,742,1236,243571,28.0,13.9,9.7,0,0.0,0,59400,302900
-"mill cell, long mill and one used mill",1,1,1,1,60,30.3,31.5,23.0,564,1477,221563,20.7,18.5,14.2,0,0.0,0,59400,280900
-"mill cell, long mill and two used mills",2,1,1,1,60,25.6,26.6,17.7,434,1522,193202,14.2,12.9,11.8,0,0.0,0,74000,267200
-"mill cell, long mill, no used mill",0,1,1,1,60,35.7,37.4,28.6,232,1627,213634,0.0,20.7,22.4,1073,312.0,23403,38900,275900
-"two mill cells, two long mills, no used mill",0,2,2,1,60,25.5,26.7,16.2,133,1687,183601,0.0,10.3,11.1,1073,312.0,23403,77700,284700
+"three used mills, as planned",3,0,0,0,60,27.6,28.7,20.8,510,1349,201105,17.2,0.0,0.0,0,0.0,0,49900,251000
+mill cell and two used mills,2,1,0,1,60,26.9,28.3,19.6,481,1427,199051,16.6,14.9,0.0,0,0.0,0,48100,247200
+"mill cell, long mill and one used mill, timed programs only",1,1,1,0,60,36.9,38.4,30.5,744,1240,244056,28.0,13.9,11.6,0,0.0,0,59400,303400
+"mill cell, long mill and one used mill",1,1,1,1,60,30.4,31.5,23.1,568,1449,221240,20.6,18.4,15.9,0,0.0,0,59400,280600
+"mill cell, long mill and two used mills",2,1,1,1,60,25.6,26.6,17.9,440,1496,192152,14.3,13.0,12.6,0,0.0,0,74100,266200
+"mill cell, long mill, no used mill",0,1,1,1,60,35.6,37.3,28.5,232,1626,213792,0.0,20.7,24.2,1073,312.3,23421,38900,276100
+"two mill cells, two long mills, no used mill",0,2,2,1,60,25.6,26.5,16.2,134,1684,183876,0.0,10.4,12.1,1073,312.3,23421,77800,285100

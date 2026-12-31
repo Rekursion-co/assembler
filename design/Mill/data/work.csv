@@ -686,6 +686,7 @@ Outlines/H-Polymer_Z5_Z_screw_module_fixed_block_h_zp.nc,H-Polymer_Z5_Z_screw_mo
 Outlines/H-Polymer_Z5_Z_screw_module_motor_plate_h_zn.nc,H-Polymer_Z5_Z_screw_module_motor_plate,1,soft,76.0,40.0,8.0,holes,11,0,64.8,C10:5.0 D2.5:2.2 E4:44.6 T3:13.2,0,0,0,,0,0
 Outlines/H-Polymer_Z5_Z_screw_module_motor_plate_h_zp.nc,H-Polymer_Z5_Z_screw_module_motor_plate,1,soft,76.0,40.0,8.0,holes,8,0,8.1,C10:4.0 D3.3:4.2,0,0,0,,0,0
 Outlines/H-Polymer_Z5_Z_screw_module_motor_plate_o_zn.nc,H-Polymer_Z5_Z_screw_module_motor_plate,1,soft,76.0,40.0,8.0,outline,0,6383,304.0,E10:34.9 E6:24.5 E4:21.2 E3X:223.4,177,0,0,,0,0
+Outlines/H-Polymer_Z5_Z_screw_module_nut_h_xn.nc,H-Polymer_Z5_Z_screw_module_nut,1,soft,31.0,16.0,31.0,holes,6,0,25.1,C10:2.0 D3.3:2.6 T4:20.6,0,0,0,,0,0
 Outlines/H-Polymer_Z5_Z_screw_module_nut_h_zp.nc,H-Polymer_Z5_Z_screw_module_nut,1,soft,31.0,31.0,16.0,holes,12,0,42.8,C10:4.0 D2.5:4.6 T3:34.3,0,0,0,,0,0
 Outlines/H-Polymer_Z5_Z_screw_module_nut_o_zp.nc,H-Polymer_Z5_Z_screw_module_nut,1,soft,31.0,31.0,16.0,outline,0,4132,18.1,E10:18.1,12,0,0,,0,0
 Outlines/H-Polymer_Z5_Z_screw_module_rail_h_yn.nc,H-Polymer_Z5_Z_screw_module_rail,1,soft,108.7,20.0,8.0,holes,21,0,90.5,C10:6.9 D2.5:6.0 D3.3:4.0 T3:46.8 T4:26.8,0,0,0,,0,0
@@ -1581,18 +1582,22 @@ Outlines/J182_H-Mill-drill_Braked_servo_Z_h_yp.nc,J182_H-Mill-drill_Braked_servo
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_xp.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,38.0,42.0,outline,0,12870,100.3,E10:79.8 E6X:20.5,43,0,0,,0,0
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_yn.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,38.0,42.0,outline,0,31509,396.0,E10:131.6 E10L:264.4,145,154,0,,0,0
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_zn.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,42.0,38.0,outline,0,31389,372.9,E10:123.9 H10L:155.5 E10L:93.5,152,134,0,,0,0
-Outlines/J183_H-Polymer_X_stage_h_zn.nc,J183_H-Polymer_X_stage,1,soft,146.5,136.5,50.45,holes,4,0,2.8,D3.3:2.8,0,0,0,,0,0
-Outlines/J183_H-Polymer_X_stage_h_zp.nc,J183_H-Polymer_X_stage,1,soft,146.5,136.5,50.45,holes,4,0,4.4,C10:2.0 D5.5:2.4,0,0,0,,0,0
-Outlines/J183_H-Polymer_X_stage_o_zn.nc,J183_H-Polymer_X_stage,1,soft,146.5,136.5,60.0,outline,0,747928,4694.6,E10:1095.2 H10L:1843.4 E10L:452.3 H10M:847.1 E10M:178.2 E6:92.7 E6X:158.8 E4:26.8,585,1295,0,,0,9.55
-Outlines/J183_H-Polymer_X_stage_o_zp.nc,J183_H-Polymer_X_stage,1,soft,146.5,136.5,60.0,outline,0,664347,2689.6,E10:1249.7 H10L:1259.8 E10L:174.8 E6:5.3,250,0,0,,9.55,0
-Outlines/J184_H-Polymer_X_stage_h_zn.nc,J184_H-Polymer_X_stage,1,soft,58.0,32.0,24.1,holes,8,0,36.9,C10:4.0 D5.5:2.8 D8:8.6 E6X:21.6,0,0,0,,0,0
-Outlines/J184_H-Polymer_X_stage_h_zp.nc,J184_H-Polymer_X_stage,1,soft,58.0,32.0,24.1,holes,4,0,5.3,C10:2.0 D5.5:3.3,0,0,0,,0,0
-Outlines/J184_H-Polymer_X_stage_o_zp.nc,J184_H-Polymer_X_stage,1,soft,58.0,32.0,25.0,outline,0,15456,78.9,E10:78.9,25,0,0,,0.9,0
-Outlines/J185_H-Polymer_X_stage_f_zp.nc,J185_H-Polymer_X_stage,1,soft,68.0,59.0,45.0,outline,0,0,12.8,E10:12.8,1,0,0,,1,0
-Outlines/J185_H-Polymer_X_stage_h_yp.nc,J185_H-Polymer_X_stage,1,soft,68.0,44.0,51.0,holes,6,0,21.4,C10:2.0 D2.5:2.3 T3:17.1,0,0,0,,0,0
-Outlines/J185_H-Polymer_X_stage_h_zn.nc,J185_H-Polymer_X_stage,1,soft,68.0,51.0,44.0,holes,4,0,3.1,D5.5:3.1,0,0,0,,0,0
-Outlines/J185_H-Polymer_X_stage_o_yn.nc,J185_H-Polymer_X_stage,1,soft,68.0,44.0,59.0,outline,0,66728,1239.9,E10:238.8 H10L:471.9 E10L:212.7 E10M:208.9 E6:41.9 E6X:65.7,302,125,0,,0,8
-Outlines/J185_H-Polymer_X_stage_o_yp.nc,J185_H-Polymer_X_stage,1,soft,68.0,44.0,59.0,outline,0,16304,139.4,E10:132.7 E6:6.7,29,0,0,,8,0
+Outlines/J183_H-Polymer_X_stage_h_yn.nc,J183_H-Polymer_X_stage,1,soft,146.5,50.45,63.5,holes,4,0,2.8,D3.3:2.8,0,0,0,,0,0
+Outlines/J183_H-Polymer_X_stage_h_yp.nc,J183_H-Polymer_X_stage,1,soft,146.5,50.45,63.5,holes,4,0,14.1,D6.5:14.1,0,0,0,,0,0
+Outlines/J183_H-Polymer_X_stage_h_zn.nc,J183_H-Polymer_X_stage,1,soft,146.5,63.5,50.45,holes,4,0,2.8,D3.3:2.8,0,0,0,,0,0
+Outlines/J183_H-Polymer_X_stage_h_zp.nc,J183_H-Polymer_X_stage,1,soft,146.5,63.5,50.45,holes,4,0,4.4,C10:2.0 D5.5:2.4,0,0,0,,0,0
+Outlines/J183_H-Polymer_X_stage_o_zn.nc,J183_H-Polymer_X_stage,1,soft,146.5,63.5,60.0,outline,0,305547,2173.6,E10:565.0 H10L:902.3 E10L:239.3 E10M:334.7 E6:42.5 E6X:89.7,442,1,0,,0,9.55
+Outlines/J183_H-Polymer_X_stage_o_zp.nc,J183_H-Polymer_X_stage,1,soft,146.5,63.5,60.0,outline,0,228547,1270.8,E10:553.3 H10L:586.1 E10L:126.2 E6:5.3,199,0,0,,9.55,0
+Outlines/J184_H-Polymer_X_stage_h_xp.nc,J184_H-Polymer_X_stage,1,soft,76.0,48.0,68.0,holes,8,0,21.7,D4.5:3.2 D8:18.5,0,0,0,,0,0
+Outlines/J184_H-Polymer_X_stage_h_zn.nc,J184_H-Polymer_X_stage,1,soft,76.0,68.0,48.0,holes,7,0,16.1,C10:1.0 E3X:11.1 D5.5:3.1 R:0.9,0,0,0,,0,0
+Outlines/J184_H-Polymer_X_stage_o_zn.nc,J184_H-Polymer_X_stage,1,soft,76.0,68.0,60.0,outline,0,108355,788.7,E10:286.7 E10L:423.4 E10M:67.8 E6X:10.8,204,178,0,,0,12
+Outlines/J184_H-Polymer_X_stage_o_zp.nc,J184_H-Polymer_X_stage,1,soft,76.0,68.0,60.0,outline,0,63620,473.0,E10:335.6 H10L:43.0 E10L:14.4 E6:41.5 E6X:38.5,111,0,0,,12,0
+Outlines/J185_H-Polymer_X_stage_h_zn.nc,J185_H-Polymer_X_stage,1,soft,58.0,32.0,24.1,holes,8,0,36.9,C10:4.0 D5.5:2.8 D8:8.6 E6X:21.6,0,0,0,,0,0
+Outlines/J185_H-Polymer_X_stage_h_zp.nc,J185_H-Polymer_X_stage,1,soft,58.0,32.0,24.1,holes,4,0,5.3,C10:2.0 D5.5:3.3,0,0,0,,0,0
+Outlines/J185_H-Polymer_X_stage_o_zp.nc,J185_H-Polymer_X_stage,1,soft,58.0,32.0,25.0,outline,0,15456,78.9,E10:78.9,25,0,0,,0.9,0
+Outlines/J186_H-Polymer_X_stage_f_zn.nc,J186_H-Polymer_X_stage,1,soft,82.0,51.0,40.0,outline,0,0,103.2,E10:103.2,8,0,0,,11,0
+Outlines/J186_H-Polymer_X_stage_h_yp.nc,J186_H-Polymer_X_stage,1,soft,51.0,29.0,82.0,holes,6,0,21.4,C10:2.0 D2.5:2.3 T3:17.1,0,0,0,,0,0
+Outlines/J186_H-Polymer_X_stage_o_zp.nc,J186_H-Polymer_X_stage,1,soft,82.0,51.0,40.0,outline,0,72630,795.4,E10:269.1 E10L:222.3 E6:15.1 E6X:149.8 E4:8.5 E4X:130.6,301,379,0,,0,11
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,J187_H-Polymer_transfer_drive-1,1,soft,93.5,74.0,40.0,outline,0,0,179.7,E10:179.7,9,0,0,,12,0
 Outlines/J187_H-Polymer_transfer_drive-1_h_yn.nc,J187_H-Polymer_transfer_drive-1,1,soft,74.0,28.0,93.5,holes,8,0,10.1,C10:2.0 D4.5:3.3 D8:4.8,0,0,0,,0,0
 Outlines/J187_H-Polymer_transfer_drive-1_h_zp.nc,J187_H-Polymer_transfer_drive-1,1,soft,93.5,28.0,74.0,holes,6,0,21.4,C10:2.0 D2.5:2.3 T3:17.1,0,0,0,,0,0
@@ -1656,12 +1661,13 @@ Outlines/J206_H-Polymer_Z_screw_module_h_xn.nc,J206_H-Polymer_Z_screw_module,1,s
 Outlines/J206_H-Polymer_Z_screw_module_h_xp.nc,J206_H-Polymer_Z_screw_module,1,soft,40.0,12.0,20.0,holes,2,0,3.1,C10:1.0 D6.5:2.1,0,0,0,,0,0
 Outlines/J206_H-Polymer_Z_screw_module_h_yp.nc,J206_H-Polymer_Z_screw_module,1,soft,40.0,20.0,20.0,holes,8,0,30.5,C10:4.0 D3.3:6.8 E10:19.7,0,0,0,,8,0
 Outlines/J206_H-Polymer_Z_screw_module_o_yn.nc,J206_H-Polymer_Z_screw_module,1,soft,40.0,20.0,20.0,outline,0,2318,64.0,E10:26.3 E6:37.7,31,0,0,,0,8
-Outlines/J207_H-Polymer_Z_screw_module_h_yn.nc,J207_H-Polymer_Z_screw_module,1,soft,16.0,14.0,3.0,holes,4,0,4.0,C10:2.0 D3.3:2.0,0,0,0,,0,0
+Outlines/J207_H-Polymer_Z_screw_module_h_xn.nc,J207_H-Polymer_Z_screw_module,1,soft,27.0,16.0,5.0,holes,4,0,6.9,C10:2.0 D4.5:2.2 E10:2.7,0,0,0,,0.9,0
+Outlines/J208_H-Polymer_Z_screw_module_h_xn.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,32.0,48.0,holes,6,0,2.8,D3.3:2.8,0,0,0,"2 of 6, thread M4, 15 mm deep: by hand",0,0
 Outlines/J208_H-Polymer_Z_screw_module_h_xp.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,32.0,48.0,holes,6,0,2.4,D2.5:2.4,0,0,0,"2 of 6, thread M3, 14 mm deep: by hand",0,0
-Outlines/J208_H-Polymer_Z_screw_module_h_yn.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,48.0,40.0,holes,12,0,59.9,C10:5.9 D3.3:2.6 D4.5:5.8 E10:45.6,0,0,0,,8,0
+Outlines/J208_H-Polymer_Z_screw_module_h_yn.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,48.0,40.0,holes,8,0,55.4,C10:4.0 D4.5:5.8 E10:45.6,0,0,0,,8,0
 Outlines/J208_H-Polymer_Z_screw_module_h_yp.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,48.0,32.0,holes,4,0,10.5,D8:10.5,0,0,0,,0,0
 Outlines/J208_H-Polymer_Z_screw_module_h_zn.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,32.0,48.0,holes,8,0,9.4,C10:4.0 D4.5:5.4,0,0,0,,0,0
-Outlines/J208_H-Polymer_Z_screw_module_o_yp.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,48.0,40.0,outline,0,40981,557.5,E10:154.4 E10L:155.6 E6:96.9 E6X:150.7,289,34,0,,0,8
+Outlines/J208_H-Polymer_Z_screw_module_o_yp.nc,J208_H-Polymer_Z_screw_module,1,soft,48.0,48.0,40.0,outline,0,39516,309.2,E10:115.7 E10L:127.0 E6:29.0 E6X:37.5,94,36,0,,0,8
 Outlines/J209_H-Polymer_Z_screw_module_h_xn.nc,J209_H-Polymer_Z_screw_module,1,soft,74.0,52.0,38.0,holes,8,0,8.0,C10:2.0 D3.3:2.8 D5.5:3.3,0,0,0,,0,0
 Outlines/J209_H-Polymer_Z_screw_module_h_xp.nc,J209_H-Polymer_Z_screw_module,1,soft,74.0,52.0,38.0,holes,8,0,62.1,C10:3.0 D6.5:7.6 D8:15.6 E6X:36.0,0,0,0,,0,0
 Outlines/J209_H-Polymer_Z_screw_module_h_zn.nc,J209_H-Polymer_Z_screw_module,1,soft,74.0,38.0,52.0,holes,6,0,46.4,C10:2.0 D4.2:3.2 T6:41.2,0,0,0,,0,0
@@ -3329,9 +3335,20 @@ Outlines/feeds_E-Winder_coupler_sleeve_o_xp.nc,feeds_E-Winder_coupler_sleeve,1,s
 Outlines/feeds_H-Datum-fixture_strap_strap_f_xn.nc,feeds_H-Datum-fixture_strap_strap,1,steel,80.0,77.4,25.0,outline,0,0,1359.0,H10:1359.0,57,0,0,,11,0
 Outlines/feeds_H-Datum-fixture_strap_strap_h_zp.nc,feeds_H-Datum-fixture_strap_strap,1,steel,80.0,14.0,77.4,holes,10,0,8.2,C10:1.0 D2.5:3.5 D4.5:3.7,0,0,0,"2 of 10, thread M3, 14 mm deep: by hand",0,0
 Outlines/feeds_H-Datum-fixture_strap_strap_o_xp.nc,feeds_H-Datum-fixture_strap_strap,1,steel,80.0,77.4,25.0,outline,0,79038,2791.6,H10:1948.1 E10:428.9 E6:368.5 E6X:46.2,344,9,0,,0,11
-Outlines/feeds_H-Polymer_F7_bracket_h_yp.nc,feeds_H-Polymer_F7_bracket,1,steel,75.0,50.0,54.0,holes,8,0,359.4,C10:4.0 D3.3:8.9 H10:346.5,0,0,0,,4,0
-Outlines/feeds_H-Polymer_F7_bracket_h_zp.nc,feeds_H-Polymer_F7_bracket,1,steel,50.0,50.0,75.0,holes,4,0,6.6,C10:2.0 D4.5:4.6,0,0,0,,0,0
-Outlines/feeds_H-Polymer_F7_bracket_o_yn.nc,feeds_H-Polymer_F7_bracket,1,steel,75.0,50.0,54.0,outline,0,164407,6317.5,H10:2103.7 E10:95.9 H10L:3290.2 E10L:179.5 H10M:547.0 E10M:101.2,863,0,0,,0,4
+Outlines/feeds_H-Polymer_F7_bracket_h_yp.nc,feeds_H-Polymer_F7_bracket,1,steel,61.0,57.0,50.0,holes,8,0,543.7,C10:4.0 D3.3:8.9 H10:530.8,0,0,0,,6.5,0
+Outlines/feeds_H-Polymer_F7_bracket_h_zp.nc,feeds_H-Polymer_F7_bracket,1,steel,61.0,43.5,57.0,holes,4,0,6.6,C10:2.0 D4.5:4.6,0,0,0,,0,0
+Outlines/feeds_H-Polymer_F7_bracket_o_yn.nc,feeds_H-Polymer_F7_bracket,1,steel,61.0,57.0,50.0,outline,0,128364,4500.9,H10:1916.2 E10:111.4 H10L:2280.2 E10L:193.1,772,0,0,,0,6.5
+Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,steel,135.0,65.0,342.0,holes,0,0,0,,0,0,0,too big,0,0
+Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,65.0,135.0,holes,0,0,0,,0,0,0,too big,0,0
+Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,135.0,80.0,holes,14,0,12574.3,C10:5.9 D3.3:4.4 D5.5:11.4 T4:48.1 H10:12504.4,0,0,0,,15,0
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,135.0,80.0,outline,0,2814179,124575.3,H10:22281.1 E10:289.7 H10L:32594.5 E10L:841.9 H10M:52338.6 E10M:5299.7 H10X:8075.1 E10X:2854.7,2326,0,0,,0,15
+Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,3,0,13.6,C10:1.0 D2.5:1.9 T3:10.7,0,0,0,,0,0
+Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,6,0,34.0,C10:2.0 D2.5:4.7 T3:27.4,0,0,0,,0,0
+Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,25.0,outline,0,519,10.1,E10:10.1,5,30,0,,2.1,0
+Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,1,soft,26.0,19.5,24.0,holes,11,0,37.1,C10:4.0 D3.3:3.7 T4:29.4,0,0,0,"1 of 11, hole 6.05 mm, 23 mm deep: no cutter is so slim and so long",0,0
+Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,1,soft,26.0,24.0,20.0,holes,6,0,20.3,C10:2.0 D2.5:1.9 D5:3.3 T3:9.9 E10:3.2,0,0,0,"1 of 6, thread M6, 22 mm deep: by hand",0.5,0
+Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,holes,4,0,3.5,C10:2.0 D3.3:1.5,0,0,0,,0,0
+Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,outline,0,30,11.8,E3X:11.8,14,0,0,,0,0
 Outlines/feeds_H-Turning_holder_holder_h_xn.nc,feeds_H-Turning_holder_holder,1,steel,26.0,15.0,40.0,holes,4,0,12.2,C10:2.0 D3.3:10.2,0,0,0,,0,0
 Outlines/feeds_H-Turning_holder_holder_h_xp.nc,feeds_H-Turning_holder_holder,1,steel,26.0,15.0,40.0,holes,4,0,41.3,C10:2.0 D4.2:20.4 D6.5:19.0,0,0,0,,0,0
 Outlines/feeds_H-Turning_holder_holder_h_zn.nc,feeds_H-Turning_holder_holder,1,steel,40.0,26.0,15.0,holes,4,0,7.7,C10:1.0 D3.3:2.2 D4.2:2.3 D6.5:2.3,0,0,0,,0,0
@@ -5035,14 +5052,15 @@ Programs/H-Polymer/007_zp.nc,H-Polymer_007,1,steel,72.0,12.0,2.0,holes,4,0,17.8,
 Programs/H-Polymer/008_yp.nc,H-Polymer_008,1,soft,342.0,130.0,4.0,holes,4,0,86.5,C10:2.0 E2X:84.6,0,0,0,,0,0
 Programs/H-Polymer/010_zp.nc,H-Polymer_010,1,steel,60.0,10.0,55.0,holes,6,0,65.2,C10:2.0 D3.3:5.7 T4:57.5,0,0,0,,0,0
 Programs/H-Polymer/011_zp.nc,H-Polymer_011,1,steel,60.0,10.0,55.0,holes,6,0,65.2,C10:2.0 D3.3:5.7 T4:57.5,0,0,0,,0,0
-Programs/H-Polymer/019_xp.nc,H-Polymer_019,1,steel,120.0,18.0,18.0,holes,6,0,54.5,C10:2.0 D2.5:5.2 T3:47.3,0,0,0,,0,0
-Programs/H-Polymer/019_yn.nc,H-Polymer_019,1,steel,120.0,18.0,20.0,holes,6,0,169.4,C10:2.0 D2.5:5.4 T3:49.4 H10:112.6,0,0,0,,2,0
-Programs/H-Polymer/019_zp.nc,H-Polymer_019,1,steel,18.0,18.0,120.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/H-Polymer/019_xn.nc,H-Polymer_019,1,soft,123.6,18.0,20.0,holes,6,0,37.4,C10:2.0 D2.5:2.3 T3:17.4 E10:15.7,0,0,0,,2,0
+Programs/H-Polymer/019_xp.nc,H-Polymer_019,1,soft,123.6,18.0,18.0,holes,12,0,35.6,C10:4.0 D2:2.1 D2.5:2.2 T2:12.1 T3:15.2,0,0,0,,0,0
+Programs/H-Polymer/019_zn.nc,H-Polymer_019,1,soft,18.0,18.0,123.6,holes,0,0,0,,0,0,0,too big,0,0
+Programs/H-Polymer/019_zp.nc,H-Polymer_019,1,soft,18.0,18.0,123.6,holes,0,0,0,,0,0,0,too big,0,0
 Programs/H-Polymer/025_yn.nc,H-Polymer_025,1,soft,390.0,354.0,6.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/H-Polymer/026_yp.nc,H-Polymer_026,1,soft,342.0,130.0,4.0,holes,8,0,8.4,C10:4.0 D4.5:4.4,0,0,0,,0,0
-Programs/H-Polymer/027_zn.nc,H-Polymer_027,1,soft,580.0,360.0,6.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/H-Polymer/028_zn.nc,H-Polymer_028,1,soft,622.0,592.0,10.0,holes,0,0,0,,0,0,0,too big,0,0
-Programs/H-Polymer/028_zn_2.nc,H-Polymer_028,1,soft,622.0,592.0,10.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/H-Polymer/027_zn.nc,H-Polymer_027,1,soft,622.0,592.0,10.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/H-Polymer/027_zn_2.nc,H-Polymer_027,1,soft,622.0,592.0,10.0,holes,0,0,0,,0,0,0,too big,0,0
+Programs/H-Polymer/028_zn.nc,H-Polymer_028,1,soft,580.0,360.0,6.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/H-Polymer/030_yp.nc,H-Polymer_030,1,steel,40.0,15.0,2.0,holes,6,0,28.6,C10:2.0 D2:3.7 T2:22.9,0,0,0,,0,0
 Programs/H-Polymer/031_yn.nc,H-Polymer_031,1,soft,40.0,20.0,20.0,holes,6,0,23.0,C10:2.0 D3.3:2.7 T4:18.4,0,0,0,,0,0
 Programs/H-Polymer/031_zn.nc,H-Polymer_031,1,soft,40.0,20.0,20.0,holes,6,0,20.7,C10:2.0 D4.5:6.9 E4:11.8,0,0,0,,0,0
