@@ -113,7 +113,7 @@ def base(c):
     for x, y in rods:
         r = c.buy('Tie rod', g, [rod('z', x, y, 8, ANCHOR[0], HIGH + 20), rod('z', x, y, 15, HIGH, HIGH + 3), rod('z', x, y, 13, HIGH + 3, HIGH + 17)], 'tie rod M16', note='with a hard washer and a nut above')  # fmt: skip
         c.names[b]['cut'].append(rod('z', x, y, 9, ANCHOR[1], 151))
-        c.hold(beam, r, 'nut M16 with 120 Nm, thread and washer oiled: 40 kN')
+        c.hold(beam, r, 'its nut with 120 Nm, oiled above and below: 43 kN')
         c.hold(beam, legs[0] if x < XP else legs[1], 'pressed on by the rods')
     for z in (LOW + 22, HIGH - 22):
         r = c.buy(

@@ -38,6 +38,8 @@ Mill,thread lock of middle,"thread lock 243, middle strength, 10 ml",0.5,ml,10,M
 Mill,filled epoxy levels|rails are set on epoxy,"epoxy with steel, 283 g",130,g,283,,"1 mm thick, 2 g a cm3 assumed, twice what the joint holds"
 Mill,^Spindle (motor|magnets|sensor):.*(glued|epoxy),"epoxy with steel, 283 g",8,g,283,,
 Mill,^Chip bin felt:.*glued,"contact glue, 30 ml",3,ml,30,,
+Mill,^Cabinet seal:.*glued,"contact glue, 30 ml",0.5,ml,30,,"the strip has glue of its own, this is for its two ends"
+Mill,^Levelling foot.*lock nut below,nut M16,1,pieces,1,,
 Mill,heat paste|film of paste,"heat paste, 10 g",0.7,g,10,Motors,
 Mill,felt between,"felt strip 14 x 2, self adhesive, 10 m",0.8,m,10,,
 Mill,felt edge,"felt strip 14 x 2, self adhesive, 10 m",1.8,m,10,,
@@ -70,6 +72,7 @@ Lathe,^Filter nut.*with a washer,washer M6,1,pieces,1,,
 Lathe,^Radiator nut.*with a washer,washer M4,1,pieces,1,,
 Lathe,on foam rubber,"foam rubber 3 mm, 200 x 300",0.3,sheets,1,,
 Lathe,with contact glue,"contact glue, 30 ml",3,ml,30,Motors,
+Lathe,^Cabinet seal:.*glued,"contact glue, 30 ml",0.5,ml,30,Motors,"the strip has glue of its own, this is for its two ends"
 Lathe,wound round,"glass fibre roving, 20 m",2.5,m,20,Mill,
 Gauge,retaining compound,"retaining compound 638, 10 ml",0.2,ml,10,Motors,
 Gauge,thread lock of low,"thread lock 222, low strength, 10 ml",0.05,ml,10,Motors,

@@ -90,6 +90,7 @@ Gauge,second tray set,,,,made here
 Gauge,set screw M5x16,ISO 4026 M5x16,,,
 Gauge,set screw M3x4,ISO 4026 M3x4,,,
 Gauge,set screw M3x3,ISO 4026 M3x3,,,
+Gauge,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2 mm"
 Gauge,shim ring 3x6x0.5,DIN 988 3x6x0.5,,,
 Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
@@ -160,6 +161,7 @@ Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Lathe,reading head,,,,in the price of the glass scale
 Lathe,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2 mm"
+Lathe,sealing strip 9x3,,,,"any shop: EPDM foam 9 x 3 mm, self adhesive, 2.8 m"
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
@@ -222,6 +224,7 @@ Mill,key 5 x 5 x 10,DIN 6885 A 5x5x10,,,
 Mill,key 5 x 5 x 12,DIN 6885 A 5x5x12,,,
 Mill,levelling foot M16,DABC,,,
 Mill,long nut M16,DIN 6334 M16x48,,,
+Mill,mould for the bed,,,,"any timber shop: coated plywood 18 mm and small parts, list in design/Mill/bed/README.md"
 Mill,lifting table at the hatch,DJYYSJPTCCS4IXENHV0,,,the rollers on it are not chosen
 Mill,lock nut M3,ISO 7040 M3,,,
 Mill,magnet,,,,part of our own motor M60: in the price of its material
@@ -229,6 +232,9 @@ Mill,needle bearing HK1612,HK1612,,,
 Mill,nut 1204,product/614,,,in the price of the screw
 Mill,nut 1610,product/984,,,in the price of the screw
 Mill,nut M12,ISO 7042 M12,,,
+Mill,nut M16,ISO 4032 M16,,,
+Mill,hard washer M16,ISO 7089 M16 300 HV,,,
+Mill,anchor screws M6x40 in the bed,DIN 933 M6x40,,,
 Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
 Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
 Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
@@ -244,6 +250,7 @@ Mill,rivet nut M5,,,,"any shop: steel, small head, hole 7 mm, for sheets up to 2
 Mill,rubber foot 20 x 10 mm,,,,any shop
 Mill,"rubber strip 20 x 3, 10 m",,,,any shop: EPDM
 Mill,rubber washer M4,,,,any shop
+Mill,sealing strip 9x3,,,,"any shop: EPDM foam 9 x 3 mm, self adhesive, 2.8 m"
 Mill,screw M3x16,ISO 7380 M3x16,,,
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
 Mill,screws of the bars,ISO 4762 M5x20 12.9,,,a box of 200

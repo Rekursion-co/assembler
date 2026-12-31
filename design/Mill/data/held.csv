@@ -11,13 +11,13 @@ Leg left,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Leg filling right,Leg right,cast in
 Leg right,Bed,"pressed on by its two tie rods, a layer of filled epoxy levels it"
 Beam filling,Beam,cast in
-Beam,Tie rod,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
+Beam,Tie rod,"its nut with 120 Nm, oiled above and below: 43 kN"
 Beam,Leg left,pressed on by the rods
-Beam,Tie rod 2,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
+Beam,Tie rod 2,"its nut with 120 Nm, oiled above and below: 43 kN"
 Beam,Leg left,pressed on by the rods
-Beam,Tie rod 3,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
+Beam,Tie rod 3,"its nut with 120 Nm, oiled above and below: 43 kN"
 Beam,Leg right,pressed on by the rods
-Beam,Tie rod 4,"nut M16 with 120 Nm, thread and washer oiled: 40 kN"
+Beam,Tie rod 4,"its nut with 120 Nm, oiled above and below: 43 kN"
 Beam,Leg right,pressed on by the rods
 X coupling,X motor,clamped on the shaft
 X bearing,X drive block,pressed in

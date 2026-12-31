@@ -546,8 +546,9 @@ def order(cell):
             # pressed, glued and welded joints are opened last, so they are made first. Resin burns beside a seam: a tube is welded, then
             # filled, and only then anything else is fixed to it. What is cast in belongs together from the first day
             ties = [lambda j: j.firm or j.cast, lambda j: False]
-            if any(j.cast for j in live):
-                ties[1:1] = [lambda j: j.cast or j.weld, lambda j: j.weld]
+            full = {i for j in live if j.cast for i in j.parts}  # only seams on what is filled wait for each other, all other welds are opened as before
+            if full:
+                ties[1:1] = [lambda j: j.cast or j.weld and full & {*j.parts}, lambda j: j.weld and full & {*j.parts}]
             for level, tied in enumerate(ties):
                 if level > 1 and tries:  # nobody takes a casting apart to get round a corner
                     break

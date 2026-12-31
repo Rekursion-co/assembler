@@ -23,6 +23,7 @@ wave spring 35,1,3.39,cell,"exact: Huyett WW3M-0035, 35 outside, 27.2 inside, 0.
 "epoxy with steel, 283 g",2,19.99,cell,"exact: J-B Weld 8281, 10 oz, US$19.99. Layers of 1 mm under the two legs and the rails of the beam, and as much again that runs out. https://www.jbweld.com/product/j-b-weld-professional-size seen 28 December 2026"
 mould for the bed,1,45,cell,"guess: 1.2 m2 of coated plywood of 18 mm, polyester film of 0.1 mm for the granite plate, mould wax, modelling clay, four turned plugs of 18 mm. Used once. No price seen, assumption"
 hard washer M16,4,0.4,cell,"guess: ISO 7089, 300 HV, below the nuts of the tie rods. No price seen, assumption"
+nut M16,4,0.4,cell,"guess: ISO 4032 class 8, lock nuts of the levelling feet. No price seen, assumption"
 anchor screws M6x40 in the bed,42,0.08,cell,"guess: DIN 933 M6x40, zinc plated, in blind threads below the two rail seats and the drive seat. No price seen, assumption"
 "felt strip 14 x 2, self adhesive, 10 m",1,8,cell,"guess: No price seen, assumption"
 "rubber strip 20 x 3, 10 m",1,14,cell,"guess: between housing and frame. No price seen, assumption"
