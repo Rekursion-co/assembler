@@ -2756,7 +2756,7 @@ def test_hub(c, k, x, y, z, group, by):
     cut += [rod('z', x, y + s * HUB_PINS, 2.5, z - 1, top + 1) for s in (-1, 1)]
     p = c.add(f'Test hub {k}', group, rod('z', x, y, 15, z, top), 'bar', AL, cut=cut, note=f'bore Ø{2 * r:g} H7 for the shaft of the {HUBS[k]}. Bore first, then the screw, the slit last')  # fmt: skip
     c.screw('M3', 12, (x + 9.8, y - 5, z + HUB_HIGH / 2), (0, 1, 0), [p])
-    c.hold(p, by, 'lies on it, the two pins turn it' if by == 'Load hub' else 'lies on it and keeps the foils flat')
+    c.hold(p, by, ('lies on it, two pins Ø4 turn it' if by == 'Load hub' else 'lies on it, its weight keeps the foils flat') + '. Its screw is loose until it is clamped on the shaft of a motor')
     return p
 
 
@@ -2864,7 +2864,7 @@ def loose(c):
     for (k, n), dx in zip(FOILS.items(), (165, 215)):
         r, d = ownparts.MOTORS[k]['rotor'] + 0.5, frame(k)['shaft'] + 0.4
         for i in range(n):
-            q = c.add(f'Cup foil {k}', 'base', rod('z', x0 + dx, y0 + 350, r, z + i * FOIL, z + (i + 1) * FOIL, d / 2), 'sheet', 'PTFE', note='foil of 0.1 mm, no thicker. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears')  # fmt: skip
+            q = c.buy(f'Cup foil {k}', 'base', rod('z', x0 + dx, y0 + 350, r, z + i * FOIL, z + (i + 1) * FOIL, d / 2), 'PTFE foil 0.1 mm, disc', note=f'Ø{2 * r:g} with a hole of {d:g}, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears')  # fmt: skip
             c.hold(q, last if i else b, 'lies on it' if i else 'lies in it')
             last = q
     for i, k in enumerate(GROUND[1:]):  # the winder has a ring for each size too

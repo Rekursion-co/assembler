@@ -254,6 +254,12 @@ Mill,Housing right,Housing corner right,holes,rivet,4,,,,,,
 Mill,Air valves,Valve foot*,marked,thread,2,M4,,,,,no valve hums or shakes when it switches
 Motors,Back channel,shelf,holes,frame,4,M4,,,,the wall of the line. The screws end 1 mm behind the tie,no draught at its edges with the fan running
 Motors,Air dryer and valves,Dryer foot*,marked,thread,2,M4,,,,,no valve hums or shakes when it switches
+Motors,Arbor screw*,Grind stub*,none,thread,,,,,,,
+Motors,Grind stub M42,Grind disc,none,pin,,,,,,,
+Motors,Join riser M42,Join disc,none,pin,,,,,,,
+Motors,Test plate M42,Test nest,none,pin,,,,,,,
+Motors,Test hub M42,Load hub,none,pin,,,,,,,
+Motors,Test hub*,Cup foil*,none,weight,,,,,,,
 Lathe,Cabinet foot*,shelf,holes,shelf,2,M6,,,,,the cabinet stands level within 1 mm
 Lathe,Radiator nut*,Radiator stud*,none,thread,,,,,,,
 Gauge,Fan shroud,Filter box,marked,insert,4,M3,Filter box,,,,"no paper slips under the ring with the fan running, the wheel turns free"

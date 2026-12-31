@@ -19,6 +19,7 @@ Motors,question for a trial,Wind riser + Wind riser magnet,task Motors proof,ass
 Motors,question for a trial,Wire brake + Wire load cell,task Mill motors,assembler,"less pull and slower turns back, both are numbers in design/Control/pull.py. The thinnest wire is wound last"
 Motors,question for a trial,Wrist hub + Arm end,task Line motors,assembler,"the coil of seven wires becomes a spare part that is changed after half the turns it lasted"
 Motors,hole breaks out,Spindle plate,make *,machinist,"no harm: the wall is missing only over the 2.5 mm of the recess, the head holds on the 8 mm above it. Drill the two holes before the recess is milled, or the drill runs off"
+Motors,thread in plastic,Port rest + Port tray,mount Port rest,assembler,"no harm: the rest lies on the tray by its weight, and nobody takes it off again. If a thread turns through: a brass insert M4"
 Mill,question for a maker,Pallet lock key + Chip lock key,mount *,electrician,"the holes are marked from the part. If the hatch is too tight for its radius: the straight key of the same lock and a hatch that slides 30 mm first"
 Lathe,question for a maker,Hatch lock key*,mount *,electrician,"the holes are marked from the part. If the hatch is too tight for its radius: the straight key of the same lock and a hatch that slides 30 mm first"
 Gauge,question for a maker,Lock key,mount *,electrician,"the holes are marked from the part. If the hatch is too tight for its radius: the straight key of the same lock and a hatch that slides 30 mm first"
