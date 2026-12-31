@@ -752,8 +752,8 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 751,139,Gripper body,66,make,48,5,52,+x,3.3,8,yes,thread,M4,8,,200,Gripper slide
 752,139,Gripper body,66,make,48,39,18,+x,3.3,8,yes,thread,M4,8,,201,Gripper slide
 753,139,Gripper body,66,make,48,39,52,+x,3.3,8,yes,thread,M4,8,,202,Gripper slide
-754,139,Gripper body,66,make,156,8,4,-x,3.3,16.4,no,thread,M4,15,,211,Grip motor plate and Jaw screw bush
-755,139,Gripper body,66,make,156,36,4,-x,3.3,16.4,no,thread,M4,15,,212,Grip motor plate and Jaw screw bush
+754,139,Gripper body,66,make,156,8,4,-x,3.3,13.9,no,thread,M4,12.5,,211,Grip motor plate and Jaw screw bush
+755,139,Gripper body,66,make,156,36,4,-x,3.3,13.9,no,thread,M4,12.5,,212,Grip motor plate and Jaw screw bush
 756,139,Gripper body,66,make,15.5,22,0,+z,2.5,8,yes,thread,M3,8,,203,Jaw rail
 757,139,Gripper body,66,make,40.5,22,0,+z,2.5,8,yes,thread,M3,8,,204,Jaw rail
 758,139,Gripper body,66,make,65.5,22,0,+z,2.5,8,yes,thread,M3,8,,205,Jaw rail
@@ -783,21 +783,21 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 782,146,Jaw screw bush,69,make,0,20,11,+x,8,4,yes,bore,,,H7,,Jaw screw
 783,146,Jaw screw bush,69,make,4,6,38,-x,4.5,4,yes,clearance,,,,211,Grip motor plate and Gripper body
 784,146,Jaw screw bush,69,make,4,34,38,-x,4.5,4,yes,clearance,,,,212,Grip motor plate and Gripper body
-785,147,Grip motor plate,70,make,18,6.5,5.5,+x,6.5,1,no,counterbore,,,,213,Grip motor
-786,147,Grip motor plate,70,make,19,6.5,5.5,+x,3.4,3,yes,clearance,,,,213,Grip motor
-787,147,Grip motor plate,70,make,18,6.5,36.5,+x,6.5,1,no,counterbore,,,,214,Grip motor
-788,147,Grip motor plate,70,make,19,6.5,36.5,+x,3.4,3,yes,clearance,,,,214,Grip motor
-789,147,Grip motor plate,70,make,18,37.5,5.5,+x,6.5,1,no,counterbore,,,,215,Grip motor
-790,147,Grip motor plate,70,make,19,37.5,5.5,+x,3.4,3,yes,clearance,,,,215,Grip motor
-791,147,Grip motor plate,70,make,18,37.5,36.5,+x,6.5,1,no,counterbore,,,,216,Grip motor
-792,147,Grip motor plate,70,make,19,37.5,36.5,+x,3.4,3,yes,clearance,,,,216,Grip motor
-793,147,Grip motor plate,70,make,18,22,21,+x,22.4,4,no,bore,,,,,the collar of Grip motor goes in
-794,147,Grip motor plate,70,make,22,8,48,-x,4.5,22,yes,clearance,,,,211,Jaw screw bush and Gripper body
-795,147,Grip motor plate,70,make,22,36,48,-x,4.5,22,yes,clearance,,,,212,Jaw screw bush and Gripper body
-796,148,Grip motor,,"bought, must have it",14,5.65,5.65,+x,2.5,3,no,thread,M3,3,,213,Grip motor plate
-797,148,Grip motor,,"bought, must have it",14,5.65,36.65,+x,2.5,3,no,thread,M3,3,,214,Grip motor plate
-798,148,Grip motor,,"bought, must have it",14,36.65,5.65,+x,2.5,3,no,thread,M3,3,,215,Grip motor plate
-799,148,Grip motor,,"bought, must have it",14,36.65,36.65,+x,2.5,3,no,thread,M3,3,,216,Grip motor plate
+785,147,Grip motor plate,70,make,15.5,6.5,5.5,+x,6.5,1,no,counterbore,,,,213,Grip motor
+786,147,Grip motor plate,70,make,16.5,6.5,5.5,+x,3.4,3,yes,clearance,,,,213,Grip motor
+787,147,Grip motor plate,70,make,15.5,6.5,36.5,+x,6.5,1,no,counterbore,,,,214,Grip motor
+788,147,Grip motor plate,70,make,16.5,6.5,36.5,+x,3.4,3,yes,clearance,,,,214,Grip motor
+789,147,Grip motor plate,70,make,15.5,37.5,5.5,+x,6.5,1,no,counterbore,,,,215,Grip motor
+790,147,Grip motor plate,70,make,16.5,37.5,5.5,+x,3.4,3,yes,clearance,,,,215,Grip motor
+791,147,Grip motor plate,70,make,15.5,37.5,36.5,+x,6.5,1,no,counterbore,,,,216,Grip motor
+792,147,Grip motor plate,70,make,16.5,37.5,36.5,+x,3.4,3,yes,clearance,,,,216,Grip motor
+793,147,Grip motor plate,70,make,15.5,22,21,+x,22.4,4,no,bore,,,,,the collar of Grip motor goes in
+794,147,Grip motor plate,70,make,19.5,8,48,-x,4.5,19.5,yes,clearance,,,,211,Jaw screw bush and Gripper body
+795,147,Grip motor plate,70,make,19.5,36,48,-x,4.5,19.5,yes,clearance,,,,212,Jaw screw bush and Gripper body
+796,148,Grip motor,,"bought, must have it",11.5,5.65,5.65,+x,2.5,3,no,thread,M3,3,,213,Grip motor plate
+797,148,Grip motor,,"bought, must have it",11.5,5.65,36.65,+x,2.5,3,no,thread,M3,3,,214,Grip motor plate
+798,148,Grip motor,,"bought, must have it",11.5,36.65,5.65,+x,2.5,3,no,thread,M3,3,,215,Grip motor plate
+799,148,Grip motor,,"bought, must have it",11.5,36.65,36.65,+x,2.5,3,no,thread,M3,3,,216,Grip motor plate
 800,150,Jaw block,,"bought, must have it",9.85,3.5,0,+z,2.5,3,no,thread,M3,3,,217,Jaw
 801,150,Jaw block,,"bought, must have it",9.85,23.5,0,+z,2.5,3,no,thread,M3,3,,218,Jaw
 802,150,Jaw block,,"bought, must have it",24.85,3.5,0,+z,2.5,3,no,thread,M3,3,,219,Jaw
