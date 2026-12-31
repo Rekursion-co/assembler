@@ -72,7 +72,8 @@ EYES = (
 NEEDLE = 90.0  # degrees that the wire turns at the end of the needle
 ARM = 1.4  # N on the load cell for 1 N of pull: the wire goes up and down again, 47 mm from the hinge, and the cell stands 67 mm from it
 # Range of the load cell in N, and the share of it that it may show wrong once its zero is taken. Our own force button is calculated with 0.4 % after its calibration on
-# the bench N22 and 0.5 % for 20 degrees, electronics/F1/README.md. Nobody has built one. The way back is the button of TE: it goes into the same pocket, but takes 36 weeks
+# the bench N22 and 0.5 % for 20 degrees, electronics/F1/README.md. Nobody has built one. The way back is a button of TE in the same pocket:
+# the one for 44.5 N takes 36 weeks, the one for 111 N is in stock at several dealers (seen 1 January 2027), but too rough for the wires of M20, M15 and M15L
 CELLS = {'force button F1 44 N': (44.0, 0.009), 'load cell FX293X-040B-0010-L': (44.5, 0.01)}
 CELL = 'force button F1 44 N'  # what the motor cell buys, design/Motors/data/parts.csv
 CELL_N = CELLS[CELL][0]
@@ -436,6 +437,7 @@ def plants():
         ('a brake that is even from 60 turns a minute', 'BRAKE', BRAKE | dict(rpm=(20.0, 60.0)), 'M42', 'too slow'),
         ('the arm doubles the pull once more', 'ARM', 2.8, 'M60S', 'ends before'),
         ('a force button for 890 N', 'CELLS', {CELL: (890.0, 0.009)}, 'M20', 'too rough'),
+        ('the bigger button of TE winds the thinnest wire', 'CELLS', {CELL: (111.2, 0.01)}, 'M20', 'too rough'),
         ('a force button that has lost its calibration', 'CELLS', {CELL: (44.0, 0.05)}, 'M20', 'too rough'),
         ('a load cell for 20 N', 'CELLS', {CELL: (20.0, 0.009)}, 'M60S', 'ends before'),
         ('the motor cell buys another load cell than this file says', 'CELL', 'load cell FX293X-040B-0010-L', 'M20', 'another load cell'),
