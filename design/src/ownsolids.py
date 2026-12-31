@@ -37,6 +37,18 @@ def shape(o):
         P, a, b = v
         P = [V(x, a, z) for x, z in P]
         return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(0, b - a, 0))
+    if kind == 'fan':  # blades of a wheel round z, each twisted from the hub to its tip: number, radii, middle in z, (long, degrees from the plane of the wheel) at both ends, thickness
+        n, r0, r1, z, foot, tip, thick = v
+        W = []
+        for r, (long, deg) in ((r0, foot), (r1, tip)):
+            c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+            Q = [(a * long / 2, b * thick / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            Q = [V(r, a * c - b * s, z + a * s + b * c) for a, b in Q]
+            W.append(Part.makePolygon(Q + Q[:1]))
+        B = [Part.makeLoft(W, True, True) for _ in range(int(n))]
+        for i, b in enumerate(B):
+            b.rotate(V(0, 0, 0), V(0, 0, 1), 360 * i / n)
+        return B[0].multiFuse(B[1:]).common(Part.makeCylinder(r1 - 0.05, 200, V(0, 0, z - 100)))
     if kind in ('turnx', 'turnz'):  # (radius, place along the axis) turned round an axis along x at (y, z), or along z at (x, y)
         P, p, q = v
         if kind == 'turnx':
@@ -86,7 +98,7 @@ def one(m, folder):
             # a soft part is drawn as it is cut, and stands bent in its place
             flat = m.get('flat', {}).get(k)
             (solid(flat) if flat else s).exportStep(f"{folder}/{m['kind']}_{k}.step")
-        out['cut'][k] = [half(s, a, 60.0) for a in m['angles']]
+        out['cut'][k] = [half(s, a, m.get('far', 60.0)) for a in m['angles']]
     K = list(S)
     ghost = set(m.get('ghost', ()))  # parts of the motor behind the head: they were looked at with their own kind
     for i, a in enumerate(K):
