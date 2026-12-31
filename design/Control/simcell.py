@@ -339,7 +339,10 @@ class World:
         s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
-        s.turns = 'lost', -9.0  # the turntable in the pit of the long mill: lost, there, moves or done, and since when. It has a control of its own
+        s.turns = (
+            'lost',
+            -9.0,
+        )  # the turntable in the pit of the long mill: lost, there, moves or done, and since when. It has a control of its own
         s.turned, s.left = 0, None  # how often it has moved, and where the cutter stood when it began
         s.beside, s.empty = (
             {},

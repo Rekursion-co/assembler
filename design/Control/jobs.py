@@ -731,7 +731,17 @@ def _gcode(path, ids):
                 )
             name = tool + (f'{float(size):g}' if tool in disc.SIZED else '')
             out.append(
-                dict(tool=tool, name=name, wide=float(size), speed=0.0, face=face, way=[], spots=[], after=set(), turns=set())
+                dict(
+                    tool=tool,
+                    name=name,
+                    wide=float(size),
+                    speed=0.0,
+                    face=face,
+                    way=[],
+                    spots=[],
+                    after=set(),
+                    turns=set(),
+                )
             )
             mode = 0
         if 91 in G or 28 in G:
@@ -784,7 +794,9 @@ def _gcode(path, ids):
     touch = lambda a, b: not a or not b or any(math.dist(p[:2], q[:2]) < p[2] + q[2] + 0.1 for p in a for q in b)
     for k, b in enumerate(out):
         b['after'] = {j for j in range(k) if '(OUTLINE' in text or b['turns'] or touch(out[j]['spots'], b['spots'])}
-    if any(b['turns'] for b in out):  # between two cutters a person may have been at the table, and then nobody knows where it stands
+    if any(
+        b['turns'] for b in out
+    ):  # between two cutters a person may have been at the table, and then nobody knows where it stands
         for b in out:
             first = min(b['turns'], default=len(b['way']))
             if any(p[2] < PLANE for p in b['way'][:first]):

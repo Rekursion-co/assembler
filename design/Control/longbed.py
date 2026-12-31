@@ -340,7 +340,10 @@ def rows(q, unit, spec):
             else:
                 way, more = jobs.cutting(q, one, c, T[at[0] : at[-1] + 1], unit, B['span'], own)
                 if way:
-                    cuts = [[T[at[0]][0], 'mill', 'cuts', w['to'], '', '', '', unit, w] for w in jobs.parted(q['units'][unit], way)]
+                    cuts = [
+                        [T[at[0]][0], 'mill', 'cuts', w['to'], '', '', '', unit, w]
+                        for w in jobs.parted(q['units'][unit], way)
+                    ]
                     table = [[T[at[0]][0], 'turn', w, {}, '', '', '', unit] for w in TABLE]
                     T[at[0] + 1 : at[-1] + 1] = [r for n, c_ in enumerate(cuts) for r in ([*table, c_] if n else [c_])]
                 if p.get('check_again', True):
