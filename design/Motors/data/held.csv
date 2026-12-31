@@ -368,3 +368,62 @@ Smoke hose,Smoke duct,"pushed into its hole of 50 mm, aluminium tape round the j
 Smoke hose 2,Filter box,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the duct"
 Air dryer and valves,Dryer foot,two M4 into the bar
 Air dryer and valves,Dryer foot 2,two M4 into the bar
+Grind ring pin,Grind disc,"pressed in, 7 mm deep"
+Grind ring pin 2,Grind disc,"pressed in, 7 mm deep"
+Join ring pin,Join disc,"pressed in, 7 mm deep"
+Join ring pin 2,Join disc,"pressed in, 7 mm deep"
+Ring magnet,Grind stub M42,"epoxy, 0.1 mm below its face"
+Ring magnet 2,Grind stub M42,"epoxy, 0.1 mm below its face"
+Grind stub M42,Grind disc,"on two pins Ø4, held down by its two magnets"
+Arbor screw,Grind stub M42,"thread M4, turned in only when an arbor stands in the ring"
+Ring magnet 3,Join riser M42,"epoxy, 0.1 mm below its face"
+Ring magnet 4,Join riser M42,"epoxy, 0.1 mm below its face"
+Join riser M42,Join disc,"on two pins Ø4, held down by its two magnets"
+Riser stop M42,Join riser M42,"pressed in, 6 mm deep"
+Riser stop M42 2,Join riser M42,"pressed in, 6 mm deep"
+Contact pads,Pad block,"through its holes, a nut and a solder tag behind each"
+Test lead,Contact pads,soldered to the six solder tags
+Change box,Floor plate,double-sided tape
+Ring magnet 5,Grind stub M57,"epoxy, 0.1 mm below its face"
+Ring magnet 6,Grind stub M57,"epoxy, 0.1 mm below its face"
+Grind stub M57,Change box,lies on it
+Arbor screw 2,Grind stub M57,"thread M4, turned in only when an arbor stands in the ring"
+Ring magnet 7,Join riser M57,"epoxy, 0.1 mm below its face"
+Ring magnet 8,Join riser M57,"epoxy, 0.1 mm below its face"
+Join riser M57,Grind stub M57,lies on it
+Riser stop M57,Join riser M57,"pressed in, 6 mm deep"
+Riser stop M57 2,Join riser M57,"pressed in, 6 mm deep"
+Ring magnet 9,Grind stub M60,"epoxy, 0.1 mm below its face"
+Ring magnet 10,Grind stub M60,"epoxy, 0.1 mm below its face"
+Grind stub M60,Change box,lies on it
+Ring magnet 11,Join riser M60,"epoxy, 0.1 mm below its face"
+Ring magnet 12,Join riser M60,"epoxy, 0.1 mm below its face"
+Join riser M60,Grind stub M60,lies on it
+Riser stop M60,Join riser M60,"pressed in, 6 mm deep"
+Riser stop M60 2,Join riser M60,"pressed in, 6 mm deep"
+Ring magnet 13,Grind stub M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 14,Grind stub M60F,"epoxy, 0.1 mm below its face"
+Grind stub M60F,Change box,lies on it
+Ring magnet 15,Join riser M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 16,Join riser M60F,"epoxy, 0.1 mm below its face"
+Join riser M60F,Grind stub M60F,lies on it
+Riser stop M60F,Join riser M60F,"pressed in, 6 mm deep"
+Riser stop M60F 2,Join riser M60F,"pressed in, 6 mm deep"
+Ring magnet 17,Grind stub M15,"epoxy, 0.1 mm below its face"
+Ring magnet 18,Grind stub M15,"epoxy, 0.1 mm below its face"
+Grind stub M15,Change box,lies on it
+Test ring,Change box,lies in it
+Centring plug M42,Change box,lies in it
+Centring plug M57,Change box,lies in it
+Centring plug M60,Change box,lies in it
+Centring plug M60F,Change box,lies in it
+Centring plug M15,Change box,lies in it
+Rotor arbor M42,Change box,lies in it
+Rotor arbor M42 2,Change box,lies in it
+Rotor arbor M42 3,Change box,lies in it
+Rotor arbor M42P,Change box,lies in it
+Rotor arbor M57,Change box,lies in it
+Cup pin M42,Change box,lies in it
+Cup pin M42P,Change box,lies in it
+Cup pin M57,Change box,lies in it
+Claw set,Change box,lies in it

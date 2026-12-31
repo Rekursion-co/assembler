@@ -1005,3 +1005,7 @@ M5,25,5760.0,467.0,20.0,0 0 1,5,Floor plate + Dryer foot
 M5,25,5840.0,467.0,20.0,0 0 1,5,Floor plate + Dryer foot
 M5,25,5760.0,543.0,20.0,0 0 1,5,Floor plate + Dryer foot 2
 M5,25,5840.0,543.0,20.0,0 0 1,5,Floor plate + Dryer foot 2
+M4,35,4498.0,690.0,966.0,0 0 -1,5,Port rest + Port tray
+M4,35,4546.0,690.0,966.0,0 0 -1,5,Port rest + Port tray
+M3,12,5774.0,391.5,1056.0,0 0 -1,0.0,Pad block + Test nest
+M3,12,5800.0,391.5,1056.0,0 0 -1,0.0,Pad block + Test nest

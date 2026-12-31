@@ -4,8 +4,12 @@ python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, 
 """
 
 import math
+import sys
 
-from kit import Cell, Place, box, raster, rod, table
+from kit import HOME, Cell, Place, box, raster, rod, table
+
+sys.path.append(str(HOME.parent / 'src'))
+import ownparts
 
 Y = 430.0  # every work piece stands on this line
 FLOOR = 915.0  # top of the shelf
@@ -13,6 +17,11 @@ DECK = 927.0  # top of the base plates
 SMOKE = 1233.0  # height of the pipe for the smoke of the laser: over the back channel, and below the bend of the fibre
 WIND = 1016.0  # here the stator stands while it is wound, the needle passes below it
 NEST = 1000.0  # where the work pieces stand
+RISER = 40.0  # a motor stands so much higher on the joining table, on a ring with room for its shaft: the longest one reaches 38 mm out
+STUB = 14.0  # the ring that carries a stator on the grinding table, the wheel runs out below the bore
+ARBOR = 17.0  # so high over the table begins a rotor on its arbor, the wheel runs out below it and stays over the ring
+PADS = 384.0  # y of the six pads of the test station that the spring pins meet
+TESTS = 1050.0  # upper side of the test nest
 FEED_ACCEL = 3000.0  # degrees/s2 of the feed roll, that is 0.5 m/s2 of the strip
 TOP = 1355.0  # the next shelf begins at 1362
 ARM = 380.0  # mm, length of the runner's arm
@@ -1987,7 +1996,7 @@ def test(c):
         'mill',
         AL,
         cut=rod('z', x, Y, 19.5, 1041, 1051),
-        note='exchange plates for 36 mm and less',
+        note='the Test ring lies on it below the M60 and the M60F. Nothing is drawn for frames of 20 mm and less',
     )
     for sx in (-39, 39):
         for sy in (-20, 20):
@@ -2536,6 +2545,163 @@ def floor(c):
     c.hold(b, f, 'pushed into its hole of 50 mm, aluminium tape round the joint, the same in the duct')
 
 
+JOINED = ('M42', 'M57', 'M60', 'M60F')  # frames with a riser of their own. M42P stands on the one of the M42
+GROUND = ('M42', 'M57', 'M60', 'M60F', 'M15')  # one for each bore. M36 and M20 are bought in the first line
+ARBORS = dict(M42=3, M42P=1, M57=1)  # rotors that are ground, and how many arbors: the glue of a rotor needs two hours on one
+CUP_PINS = dict(M42=20.0, M42P=8.0, M57=45.0)  # length of the pin that holds the loose cups in line under the press, shorter than they are high
+
+
+def frame(k):
+    """The sizes of a motor that its loose parts need, from its own tables."""
+    m, step = ownparts.MOTORS[k], k in ownparts.STEP
+    q = ownparts.FRONT.get(k) or dict(pilot=None, shaft=0.0)
+    return dict(
+        half=m['half'],
+        bore=m['rotor'] + m['gap'] if step else m['bore'],
+        pocket=round(m['half'] - m['yoke'] + 0.6, 2),  # inside of the rim on which the caps sit
+        stack=m['units'] * (2 * m['cap'] + m['apart']) if step else m['stack'],
+        shaft=m['shaft'],
+        out=float(q['shaft']),
+        pilot=q['pilot'],
+    )
+
+
+def exchange(c, disc, name, where):
+    """Two pins in the disc of a table and the way in which each ring sits on them."""
+    x, y, z = where
+    for s in (-1, 1):
+        q = c.buy(f'{name} pin', disc.replace('disc', 'table'), rod('z', x + s * 24.75, y + s * 24.75, 2, z - 7, z + 5), 'dowel pin 4x12')  # fmt: skip
+        c.names[disc]['cut'].append(rod('z', x + s * 24.75, y + s * 24.75, 2, z - 7, z + 1))
+        c.hold(q, disc, 'pressed in, 7 mm deep')
+
+
+def ring_for(c, name, group, x, y, z, high, inner, by, **more):
+    """A ring of 88 mm that a person sets on the two pins of a table. Two magnets hold it down."""
+    p = c.add(name, group, rod('z', x, y, 44, z, z + high), 'mill', cut=inner, **more)
+    for s in (-1, 1):
+        a, b = s * 24.75, -s * 24.75
+        c.names[p]['cut'].append(rod('z', x - b, y + a, 2.05, z - 1, z + 6))
+        q = c.buy('Ring magnet', group, rod('z', x + a, y + b, 6, z, z + 5), 'magnet 12x5')
+        c.names[p]['cut'].append(rod('z', x + a, y + b, 6.1, z - 1, z + 5))
+        c.hold(q, p, 'epoxy, 0.1 mm below its face')
+    c.hold(p, by, 'on two pins Ø4, held down by its two magnets' if 'disc' in by else 'lies on it')
+    return p
+
+
+def grind_stub(c, k, x, y, z, group, by):
+    """Carries a stator by its rim only, so the wheel can run out below the bore. The same bore of the ring centres plug and arbor."""
+    f = frame(k)
+    a = f['half'] + 4
+    cut = [rod('z', x, y, f['pocket'], z - 1, z + STUB + 1)]
+    cut += [rod('z', x, y + s * a, 1.65, z - 1, z + STUB + 1) for s in (-1, 1)]
+    note = f"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to {2 * f['pocket']:g} H7, so it runs true. Two threads M4 through it for the claws"
+    if k in ARBORS:  # a set screw from the side holds the arbor
+        cut += [rod('x', y, z + 7, 2, x + f['pocket'] - 1, x + f['pocket'] + 13), rod('x', y, z + 7, 2.25, x + f['pocket'] + 13, x + 45)]  # fmt: skip
+        note += '. The thread M4 from the side is 13 long and takes the set screw that holds the arbor'
+    p = ring_for(c, f'Grind stub {k}', group, x, y, z, STUB, cut, by, material='C45', note=note)
+    if k in ARBORS:
+        s = c.buy('Arbor screw', group, rod('x', y, z + 7, 2, x + f['pocket'] + 0.5, x + f['pocket'] + 12.5), 'set screw M4x12')  # fmt: skip
+        c.hold(s, p, 'thread M4, turned in only when an arbor stands in the ring')
+    return p
+
+
+def riser(c, k, x, y, z, group, by):
+    """Carries a motor with its shaft down. The rim of the front cap centres it, two pins beside its flat sides hold it against the screwdriver."""
+    f = frame(k)
+    r, deep = f['pilot'][0] / 2 + 0.05, f['pilot'][1] + 0.7
+    top = z + RISER
+    p = ring_for(c, f'Join riser {k}', group, x, y, z, RISER, [rod('z', x, y, r - 3, z - 1, top + 1), rod('z', x, y, r, top - deep, top + 1)], by, material=AL, note='a person changes it with the size of the motor. The front cap of the motor sits in it with its rim')  # fmt: skip
+    for s in (-1, 1):
+        a, b = x + s * 10, y + s * (f['half'] + 2.1)
+        q = c.buy(f'Riser stop {k}', group, rod('z', a, b, 2, top - 6, top + 6), 'dowel pin 4x12')
+        c.names[p]['cut'].append(rod('z', a, b, 2, top - 6, top + 1))
+        c.hold(q, p, 'pressed in, 6 mm deep')
+    return p
+
+
+def loose(c):
+    """What a person changes with the size of the motor, and the box below the shelf in which it lies."""
+    xg, xj, xt = AT['grind'], AT['join'], AT['test']
+    exchange(c, 'Grind disc', 'Grind ring', (xg, Y, NEST))
+    exchange(c, 'Join disc', 'Join ring', (xj, Y, NEST))
+    grind_stub(c, 'M42', xg, Y, NEST, 'Grind table', 'Grind disc')
+    riser(c, 'M42', xj, Y, NEST, 'Join table', 'Join disc')
+    # the force block stands on the riser too, so the two stops of the smallest one need room in its foot
+    s = frame('M42')['half'] + 2.1
+    x, y, z = BLOCK
+    c.names['Force block foot']['cut'] += [rod('z', x + k * 10, y + k * s, 3, z - 1, z + 6.5) for k in (-1, 1)]
+
+    # the port: caps and pressed cups stand here for the hand
+    r = c.add('Port rest', 'base', box(4492, 4552, 660, 720, 940, 966), 'mill', AL, note='caps wait on it, and rotor cups that come hot from the press. It takes their heat, the tray below is plastic')  # fmt: skip
+    for dx in (-24, 24):
+        c.screw('M4', 35, (4522 + dx, 690, 966), (0, 0, -1), [r, 'Port tray'], sink=5)
+
+    # the test station: six pads that never move, and a lead from them to the plug of the motor
+    b = c.add(
+        'Pad block',
+        'base',
+        [box(xt - 9, xt + 9, PADS + 1.5, PADS + 9, TESTS, 1097), box(xt - 17, xt + 17, PADS + 1.5, PADS + 13.5, TESTS, TESTS + 6)],
+        'print',
+        'POM-C',
+        cut=[rod('y', xt + dx, z, 1.1, PADS, PADS + 10) for dx in (-5, 5) for z in (1081.5, 1087, 1092.5)],
+        note='six holes 2.2 in the pattern of the spring pins',
+    )
+    for dx in (-13, 13):
+        c.screw('M3', 12, (xt + dx, PADS + 7.5, TESTS + 6), (0, 0, -1), [b, 'Test nest'])
+    q = c.buy(
+        'Contact pads',
+        'base',
+        [s for dx in (-5, 5) for z in (1081.5, 1087, 1092.5) for s in (rod('y', xt + dx, z, 1.9, PADS, PADS + 1.5), rod('y', xt + dx, z, 1, PADS + 1.5, PADS + 12))],
+        'brass screws M2x12, 6 pieces',
+        note='the spring pins press on the six heads. Turn off the slots until they are flat',
+    )
+    c.hold(q, b, 'through its holes, a nut and a solder tag behind each')
+    w = c.buy(
+        'Test lead',
+        'base',
+        [box(xt + 6.1, xt + 36, PADS + 9.5, PADS + 13, 1085, 1089), box(xt + 32, xt + 36, PADS + 9.5, PADS + 13, TESTS, 1085), box(xt + 32, xt + 36, PADS + 13, 462, TESTS, TESTS + 3), box(xt + 31, xt + 44, 462, 474.5, TESTS, TESTS + 12)],
+        'test lead set',
+        note='socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B',
+    )
+    c.hold(w, 'Contact pads', 'soldered to the six solder tags')
+
+    # the box: it stands on the floor plate below the winder, where a person reaches it from the walkway
+    x0, y0, z0 = 5145.0, 385.0, 28.0
+    b = c.buy('Change box', 'base', box(x0, x0 + 300, y0, y0 + 400, z0, z0 + 120), 'box 400x300x120', cut=box(x0 + 4, x0 + 296, y0 + 4, y0 + 396, z0 + 4, z0 + 121), note='open above. Everything in it carries the name of its motor, scratched or written')  # fmt: skip
+    c.hold(b, 'Floor plate', 'double-sided tape')
+    z = z0 + 4
+    for i, k in enumerate(GROUND[1:]):
+        x, y = x0 + 52 + 97 * (i % 3), y0 + 51 + 93 * (i // 3)
+        s = grind_stub(c, k, x, y, z, 'base', b)
+        if k in JOINED:
+            riser(c, k, x, y, z + STUB, 'base', s)
+    t = c.add('Test ring', 'base', rod('z', x0 + 149, y0 + 144, 44, z, z + 10), 'mill', AL, cut=[rod('z', x0 + 149, y0 + 144, 18, z - 1, z + 11), rod('z', x0 + 149, y0 + 144, 25.05, z + 6.5, z + 11)],
+              note='goes on the test nest below the M60 and the M60F: their shafts are longer, and the rim of the M60 is wider than the hole of the nest')  # fmt: skip
+    c.hold(t, b, 'lies in it')
+    for k, (dx, dy) in dict(M42=(28, 285), M57=(28, 225), M60=(88, 225), M60F=(146, 225), M15=(262, 285)).items():
+        f = frame(k)
+        x, y, g = x0 + dx, y0 + dy, f['bore'] - 0.05
+        top = z + STUB + f['stack'] + 12
+        p = c.add(f'Centring plug {k}', 'base', [rod('z', x, y, f['pocket'] - 0.01, z, z + 13), rod('z', x, y, g - 0.01, z + 13, z + STUB + 10), rod('z', x, y, g - 0.5, z + STUB + 10, top)], 'bar', 'C45',
+                  note=f"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes")  # fmt: skip
+        c.hold(p, b, 'lies in it')
+    at = [(k, i) for k, n in ARBORS.items() for i in range(n)]
+    for (k, _), (dx, dy) in zip(at, ((72, 285), (116, 285), (160, 285), (204, 285), (206, 225))):
+        f = frame(k)
+        x, y, r = x0 + dx, y0 + dy, f['shaft'] / 2
+        M = {5: 4, 8: 6}[f['shaft']]
+        end = z + ARBOR + f['stack']
+        p = c.add(f'Rotor arbor {k}', 'base', [rod('z', x, y, f['pocket'] - 0.01, z, z + 13), rod('z', x, y, r + 2.5, z + 13, z + ARBOR), rod('z', x, y, r - 0.01, z + ARBOR, end - 1), rod('z', x, y, M / 2, end - 1, end + 8)], 'bar', 'C45',
+                  note=f"turned in one go, the long step runs true to the lowest one within 0.01. Thread M{M} on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor")  # fmt: skip
+        c.hold(p, b, 'lies in it')
+    for i, (k, long) in enumerate(CUP_PINS.items()):
+        d = frame(k)['shaft']
+        q = c.buy(f'Cup pin {k}', 'base', rod('z', x0 + 240 + 14 * i, y0 + 245, d / 2, z, z + long), f'parallel pin {d:g}x{long:g}')  # fmt: skip
+        c.hold(q, b, 'lies in it')
+    q = c.buy('Claw set', 'base', box(x0 + 60, x0 + 120, y0 + 320, y0 + 370, z, z + 15), 'claw set M4', note='two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57. A wide washer under each head')  # fmt: skip
+    c.hold(q, b, 'lies in it')
+
+
 def build():
     c = Cell()
     for part in (cut, press, coat, grind, wind, join, test, runner, port, floor):
@@ -2546,6 +2712,7 @@ def build():
         for x in (5760, 5840):
             c.screw('M5', 25, (x, y, 20), (0, 0, 1), ['Floor plate', q], sink=5)
         c.hold('Air dryer and valves', q, 'two M4 into the bar')
+    loose(c)
     return c
 
 

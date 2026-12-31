@@ -554,7 +554,7 @@ no,name,group,make,material,size,kg,usd,note
 553,Torque sleeve 3,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
 554,Torque sleeve 4,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
 555,Load coupling,load,buy,load coupling set,20x20x25,0.05,5.349,
-556,Test nest,base,mill,EN AW-6082,90x90x8,0.1492,,exchange plates for 36 mm and less
+556,Test nest,base,mill,EN AW-6082,90x90x8,0.1492,,the Test ring lies on it below the M60 and the M60F. Nothing is drawn for frames of 20 mm and less
 557,Contact post,base,mill,EN AW-6082,30x62x169,0.377,,
 558,Load seat,base,mill,C45,13.8x81.5x26.5,0.1234,,"floor of the round pocket flat within 0.01. Its lip stops the arm after 0.6 mm, before the button gets more than 75 N"
 559,Load cell,base,buy,load cell FX293X-040B-0010-L,5.4x19.7x19.7,0.003,20.45,"button for 44.5 N, measures the torque of the motor on the nest. Its flat wire of 40 mm lies in the slot towards the post, its plug is tied to the post"
@@ -653,3 +653,64 @@ no,name,group,make,material,size,kg,usd,note
 652,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
 653,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
 654,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,
+655,Grind ring pin,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+656,Grind ring pin 2,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+657,Join ring pin,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+658,Join ring pin 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+659,Grind stub M42,Grind table,mill,C45,88x88x14,0.5397,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 37.9 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+660,Ring magnet,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+661,Ring magnet 2,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+662,Arbor screw,Grind table,buy,set screw M4x12,12x4x4,0.0008,0.05,
+663,Join riser M42,Join table,mill,EN AW-6082,88x88x40,0.6321,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+664,Ring magnet 3,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+665,Ring magnet 4,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+666,Riser stop M42,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+667,Riser stop M42 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+668,Port rest,base,mill,EN AW-6082,60x60x26,0.2527,,"caps wait on it, and rotor cups that come hot from the press. It takes their heat, the tray below is plastic"
+669,Pad block,base,print,POM-C,34x12x47,0.0121,,six holes 2.2 in the pattern of the spring pins
+670,Contact pads,base,buy,"brass screws M2x12, 6 pieces",13.8x12x14.8,0.002,1,the spring pins press on the six heads. Turn off the slots until they are flat
+671,Test lead,base,buy,test lead set,37.9x81x39,0.06,6,"socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B"
+672,Change box,base,buy,box 400x300x120,300x400x120,1.2,12,"open above. Everything in it carries the name of its motor, scratched or written"
+673,Grind stub M57,base,mill,C45,88x88x14,0.4452,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 50.4 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+674,Ring magnet 5,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+675,Ring magnet 6,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+676,Arbor screw 2,base,buy,set screw M4x12,12x4x4,0.0008,0.05,
+677,Join riser M57,base,mill,EN AW-6082,88x88x40,0.5618,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+678,Ring magnet 7,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+679,Ring magnet 8,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+680,Riser stop M57,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+681,Riser stop M57 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+682,Grind stub M60,base,mill,C45,88x88x14,0.4149,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 54 H7, so it runs true. Two threads M4 through it for the claws"
+683,Ring magnet 9,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+684,Ring magnet 10,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+685,Join riser M60,base,mill,EN AW-6082,88x88x40,0.4722,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+686,Ring magnet 11,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+687,Ring magnet 12,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+688,Riser stop M60,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+689,Riser stop M60 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+690,Grind stub M60F,base,mill,C45,88x88x14,0.471,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 47.6 H7, so it runs true. Two threads M4 through it for the claws"
+691,Ring magnet 13,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+692,Ring magnet 14,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+693,Join riser M60F,base,mill,EN AW-6082,88x88x40,0.6311,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+694,Ring magnet 15,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+695,Ring magnet 16,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+696,Riser stop M60F,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+697,Riser stop M60F 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+698,Grind stub M15,base,mill,C45,88x88x14,0.6515,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 13.2 H7, so it runs true. Two threads M4 through it for the claws"
+699,Ring magnet 17,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+700,Ring magnet 18,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+701,Test ring,base,mill,EN AW-6082,88x88x10,0.1181,,"goes on the test nest below the M60 and the M60F: their shafts are longer, and the rim of the M60 is wider than the hole of the nest"
+702,Centring plug M42,base,bar,C45,37.9x37.9x53.2,0.2711,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+703,Centring plug M57,base,bar,C45,50.4x50.4x78.4,0.732,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+704,Centring plug M60,base,bar,C45,54x54x71,0.5926,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+705,Centring plug M60F,base,bar,C45,47.6x47.6x71,0.4636,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+706,Centring plug M15,base,bar,C45,13.2x13.2x51,0.0261,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+707,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+708,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+709,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+710,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+711,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+712,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
+713,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
+714,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,
+715,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57. A wide washer under each head"
