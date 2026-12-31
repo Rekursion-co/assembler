@@ -667,6 +667,8 @@ def build(m, src, force, proc):
         for p in parts.values():
             if mod == m and nm in p.name:
                 if kind == 'mat':
+                    if p.mat in RHO and val in RHO:  # the weight of the list follows the material
+                        p.kg *= RHO[val] / RHO[p.mat]
                     p.mat = val
                 else:
                     p.fit = val

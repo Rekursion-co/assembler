@@ -53,6 +53,7 @@ from devices import classify, CLASS
 import corners, finish, slidein
 
 SRC = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'data/source.json').read_text())
+CARRIED = {(x_['machine'], x_['part']): float(x_['kg']) for x_ in csv.DictReader(open(HERE / 'inputs/carried.csv', encoding='utf-8'))}  # fmt: skip
 WELDED = {(x_['machine'], x_['part']) for x_ in csv.DictReader(open(HERE / 'data/welds.csv', encoding='utf-8'))}
 MARKS = corners.marks()
 SHAPES = json.loads((HERE / 'Stages/shapes.json').read_text(encoding='utf-8'))
@@ -424,7 +425,7 @@ def make(args, r=None, d=None):
             make='BUY' if buy else 'MAKE',
             grade=('' if big.family == 'slide plate' else big.family) or grade(big),
             size='x'.join(f'{h - l:.4g}' for l, h in zip(lo, hi)),
-            kg=round(sum(p.kg for p in ps) + ends, 4),
+            kg=round(sum(p.kg - CARRIED.get((m, p.name), 0) for p in ps) + ends, 4),
             finish='none',
             role=k,
             load=round(max(load[p.id] for p in ps), 1),
