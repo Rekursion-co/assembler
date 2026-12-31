@@ -145,7 +145,7 @@ no,name,group,make,material,size,kg,usd,note
 144,Stacker lever post,Stacker,mill,EN AW-6082,16x16x45,0.0226,,
 145,Stacker lever,Stacker lever,mill,EN AW-6082,3.6x80x36,0.0122,,"3.6 thick, so that it goes free between the cheeks of the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease"
 146,Lever bearing,Stacker lever,buy,bearing 693,4x8x8,0.0008,0.2,
-147,Stacker rod fork,Stacker pull,mill,EN AW-6082,10x25x10,0.0048,,"M4 for the rod of the actuator, 8 deep, with thread lock"
+147,Stacker rod fork,Stacker pull,mill,EN AW-6082,10x25x10,0.0048,,"M4 for the rod of the actuator, 8 deep, thread lock 222"
 148,Lever roller,Stacker pull,buy,bearing 693,4x8x8,0.0008,0.2,
 149,Stacker link,Stacker lift,mill,EN AW-6082,5.6x30x41,0.0061,,
 150,Lever roller 2,Stacker lift,buy,bearing 693,4x8x8,0.0008,0.2,
@@ -631,7 +631,7 @@ no,name,group,make,material,size,kg,usd,note
 630,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
 631,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
 632,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
-633,Hand rack,finger 1,mill,C45,68x40x14,0.0268,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, with thread lock: set it so that the fingers are shut 0.1 before the rod is in"
+633,Hand rack,finger 1,mill,C45,68x40x14,0.0268,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in"
 634,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
 635,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
 636,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,

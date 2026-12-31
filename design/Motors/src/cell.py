@@ -835,7 +835,7 @@ def stacker_lever(c, bar, foot, px, ym):
     c.screw('M3', 16, (px + 20, y, z), (-1, 0, 0), [b, post])
     fork = c.add('Stacker rod fork', 'Stacker pull', box(px + 13, px + 23, pin - 20, pin + 5, 1102.5, 1112.5), 'mill', AL,
                  cut=[box(px + 15.95, px + 20.05, pin - 11, pin + 6, 1102, 1113), rod('y', x, 1107.5, 1.65, pin - 21, pin - 11)],
-                 note='M4 for the rod of the actuator, 8 deep, with thread lock')  # fmt: skip
+                 note='M4 for the rod of the actuator, 8 deep, thread lock 222')  # fmt: skip
     c.hold(fork, q, 'turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever')
     roll = c.buy('Lever roller', 'Stacker pull', rod('x', pin, 1107.5, 4, px + 16, px + 20), 'bearing 693')
     c.screw('M3', 10, (px + 23, pin, 1107.5), (-1, 0, 0), [fork, roll, fork])
@@ -2496,7 +2496,7 @@ def runner(c):
             ],
             'mill', 'C45',
             cut=rod('x', PIVOT + 19.5, h - 18.5, 1.65, tip - 58, tip - 52) if i == 1 else (),
-            note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, with thread lock: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
+            note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
         )  # fmt: skip
         for y_ in (PIVOT - 7, PIVOT + 5):
             c.screw('M3', 8, (tip + s * 47.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
