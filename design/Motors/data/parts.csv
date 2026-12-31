@@ -143,7 +143,7 @@ no,name,group,make,material,size,kg,usd,note
 142,Stacker drive foot,Stacker,mill,EN AW-6082,38x28x10,0.0287,,
 143,Stacker lift,Stacker,buy,A15,15x82x18,0.06,15.8,
 144,Stacker lever post,Stacker,mill,EN AW-6082,16x16x45,0.0188,,
-145,Stacker lever,Stacker lever,mill,EN AW-6082,3.6x80x36,0.0122,,"3.6 thick, so that it goes free beside the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease"
+145,Stacker lever,Stacker lever,mill,EN AW-6082,4.6x80x36,0.011,,"3.6 thick beside the fork, 4.6 round the bearing. The bearing is pressed into Ø8 N7 against the rim of 0.8. A roller of 8 runs in each long hole, 8.04 wide: smooth. Grease"
 146,Lever bearing,Stacker lever,buy,bearing 693,4x8x8,0.0008,0.2,
 147,Stacker rod fork,Stacker pull,mill,C45,13.1x25x10,0.0162,,"M4 for the rod of the actuator, 8 deep, thread lock 222"
 148,Lever roller,Stacker pull,buy,bearing 693,4x8x8,0.0008,0.2,
@@ -457,7 +457,7 @@ no,name,group,make,material,size,kg,usd,note
 456,Wire eye 4,base,buy,ceramic wire eye,7x3.6x7,0.001,1,
 457,Cutter post,base,mill,EN AW-6082,29x53x196,0.289,,
 458,Cutter blade,base,mill,C45,42.5x34x9.5,0.0375,,"the edge on the side of the lever is hardened to 58 HRC over 12 mm from its free end, then ground. The ring of 0.3 round the pivot lets the outer ring of the bearing go free"
-459,Cutter lever,base,mill,C45,65.3x17x3.6,0.0193,,"the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 P7, the slot is 8.04 wide and smooth: a roller of 8 runs in it. Grease"
+459,Cutter lever,base,mill,C45,65.3x17x3.6,0.0182,,"the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 N7, with a drop of retaining compound. A roller of 8 runs in the long hole, 8.04 wide: smooth. Grease"
 460,Lever bearing 2,base,buy,bearing 693,8x8x4,0.0008,0.2,
 461,Cutter pad,base,buy,rubber block NBR 11x6x3.5,11x6x3.5,0.0003,0.1,its front is cut parallel to the closed lever
 462,Cutter drive,base,buy,A15,15x82x18,0.06,15.8,
@@ -631,157 +631,158 @@ no,name,group,make,material,size,kg,usd,note
 630,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
 631,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
 632,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,saw 4 mm off the thread M4 of its rod
-633,Pinion post,hand,turn,C45,7x7x15,0.0035,,
-634,Hand pinion,hand,turn,bronze,8x8x4.8,0.0016,,"module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø4 F7, grease. Turned and milled tooth by tooth"
-635,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-636,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
-637,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
-638,Hand rack,finger 1,mill,C45,68x40x14,0.0268,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in"
-639,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-640,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
-641,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
-642,Hand rack 2,finger 2,mill,C45,62x37.5x9,0.0182,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. Set it with the first one so that both fingers meet in the middle within 0.1"
-643,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
-644,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
-645,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
-646,Cell cabinet,base,buy,cabinet 600x400x200,600x200x400,14.0,112,
-647,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
-648,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
-649,Filter box,base,buy,filter box,340x340x500,7.0,111.9,"room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter"
-650,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
-651,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
-652,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
-653,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
-654,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
-655,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
-656,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-657,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
-658,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-659,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
-660,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
-661,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
-662,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-663,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-664,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
-665,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-666,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-667,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
-668,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
-669,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
-670,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
-671,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
-672,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,
-673,Grind ring pin,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-674,Grind ring pin 2,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-675,Join ring pin,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-676,Join ring pin 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-677,Grind stub M42,Grind table,mill,C45,88x88x14,0.5397,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 37.9 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
-678,Ring magnet,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
-679,Ring magnet 2,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
-680,Arbor screw,Grind table,buy,set screw M4x12,12x4x4,0.0008,0.05,
-681,Join riser M42,Join table,mill,EN AW-6082,88x88x40,0.6321,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
-682,Ring magnet 3,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
-683,Ring magnet 4,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
-684,Riser stop M42,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-685,Riser stop M42 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-686,Port rest,base,mill,EN AW-6082,60x60x26,0.2527,,"caps wait on it, and rotor cups that come hot from the press. It takes their heat, the tray below is plastic"
-687,Pad block,base,print,POM-C,34x12x47,0.0121,,six holes 2.2 in the pattern of the spring pins
-688,Contact pads,base,buy,"brass screws M2x12, 6 pieces",13.8x12x14.8,0.002,1,the spring pins press on the six heads. Turn off the slots until they are flat
-689,Test lead,base,buy,test lead set,40.9x81x39,0.06,6,"socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B"
-690,Change box,base,buy,box 400x300x120,300x400x120,1.2,12,"open above. Everything in it carries the name of its motor, scratched or written"
-691,Grind stub M57,base,mill,C45,88x88x14,0.4452,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 50.4 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
-692,Ring magnet 5,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-693,Ring magnet 6,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-694,Arbor screw 2,base,buy,set screw M4x12,12x4x4,0.0008,0.05,
-695,Join riser M57,base,mill,EN AW-6082,88x88x40,0.5618,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
-696,Ring magnet 7,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-697,Ring magnet 8,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-698,Riser stop M57,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-699,Riser stop M57 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-700,Grind stub M60,base,mill,C45,88x88x14,0.4149,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 54 H7, so it runs true. Two threads M4 through it for the claws"
-701,Ring magnet 9,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-702,Ring magnet 10,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-703,Join riser M60,base,mill,EN AW-6082,88x88x40,0.4722,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
-704,Ring magnet 11,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-705,Ring magnet 12,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-706,Riser stop M60,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-707,Riser stop M60 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-708,Grind stub M60F,base,mill,C45,88x88x14,0.471,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 47.6 H7, so it runs true. Two threads M4 through it for the claws"
-709,Ring magnet 13,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-710,Ring magnet 14,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-711,Join riser M60F,base,mill,EN AW-6082,88x88x40,0.6311,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
-712,Ring magnet 15,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-713,Ring magnet 16,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-714,Riser stop M60F,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-715,Riser stop M60F 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-716,Grind stub M15,base,mill,C45,88x88x14,0.6515,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 13.2 H7, so it runs true. Two threads M4 through it for the claws"
-717,Ring magnet 17,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-718,Ring magnet 18,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-719,Grind stub M36,base,mill,C45,88x88x14,0.5691,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 33.6 H7, so it runs true. Two threads M4 through it for the claws"
-720,Ring magnet 19,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-721,Ring magnet 20,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-722,Grind stub M20,base,mill,C45,88x88x14,0.636,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 18.8 H7, so it runs true. Two threads M4 through it for the claws"
-723,Ring magnet 21,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-724,Ring magnet 22,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-725,Test nest pin,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-726,Test nest pin 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-727,Test plate M42,base,mill,EN AW-6082,64.6x64.6x13,0.0764,,"for the M42 and the M42P. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-728,Test plate M57,base,mill,EN AW-6082,64.6x64.6x13,0.0629,,"for the M57. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-729,Test plate M60,base,mill,EN AW-6082,64.6x64.6x17,0.0866,,"for the M60. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-730,Test plate M60F,base,mill,EN AW-6082,64.6x64.6x17,0.106,,"for the M60F. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-731,Test plate M36,base,mill,EN AW-6082,64.6x64.6x13,0.0828,,"for the M36. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-732,Test plate M20,base,mill,EN AW-6082,64.6x64.6x9,0.0538,,"for the M20. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
-733,Centring plug M42,base,bar,C45,37.9x37.9x53.2,0.2711,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-734,Centring plug M57,base,bar,C45,50.4x50.4x78.4,0.732,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-735,Centring plug M60,base,bar,C45,54x54x71,0.5926,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-736,Centring plug M60F,base,bar,C45,47.6x47.6x71,0.4636,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-737,Centring plug M15,base,bar,C45,13.2x13.2x51,0.0261,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-738,Centring plug M36,base,bar,C45,33.6x33.6x38,0.1433,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-739,Centring plug M20,base,bar,C45,18.8x18.8x42,0.0479,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-740,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
-741,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
-742,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
-743,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
-744,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
-745,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
-746,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
-747,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,
-748,Cup foil M42,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-749,Cup foil M42 2,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-750,Cup foil M42 3,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-751,Cup foil M42 4,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-752,Cup foil M42 5,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-753,Cup foil M42 6,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-754,Cup foil M57,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-755,Cup foil M57 2,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-756,Cup foil M57 3,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-757,Cup foil M57 4,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-758,Cup foil M57 5,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-759,Cup foil M57 6,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
-760,Wind riser M57,base,mill,EN AW-6082,88x88x16,0.1766,,"holds the stator by its rim, so that the needle can pass below it"
-761,Ring magnet 23,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-762,Ring magnet 24,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-763,Wind riser M60,base,mill,EN AW-6082,88x88x16,0.1638,,"holds the stator by its rim, so that the needle can pass below it"
-764,Ring magnet 25,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-765,Ring magnet 26,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-766,Wind riser M60F,base,mill,EN AW-6082,88x88x16,0.1859,,"holds the stator by its rim, so that the needle can pass below it"
-767,Ring magnet 27,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-768,Ring magnet 28,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-769,Wind riser M15,base,mill,EN AW-6082,88x88x16,0.2568,,"holds the stator by its rim, so that the needle can pass below it"
-770,Ring magnet 29,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-771,Ring magnet 30,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-772,Wind riser M36,base,mill,EN AW-6082,88x88x16,0.2244,,"holds the stator by its rim, so that the needle can pass below it"
-773,Ring magnet 31,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-774,Ring magnet 32,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-775,Wind riser M20,base,mill,EN AW-6082,88x88x16,0.2508,,"holds the stator by its rim, so that the needle can pass below it"
-776,Ring magnet 33,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-777,Ring magnet 34,base,buy,magnet 12x5,12x12x5,0.004,0.5,
-778,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head"
-779,Load hub pin,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-780,Load hub pin 2,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-781,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
-782,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
-783,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"
-784,Cooling block,base,mill,EN AW-6082,100x90x51,1.2393,,"both large faces flat within 0.05 and bare. Label ""hot surface"" on its front: a stator with 200 °C stands on it"
-785,Cabinet fan grille,base,buy,grille of the M36C,148x18x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
-786,Cabinet outlet grille,base,buy,grille of the V120,148x18x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+633,Pinion post,hand,turn,C45,7x7x14.5,0.0037,,
+634,Hand pinion,hand,turn,bronze,8x8x4.3,0.0011,,"module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø5 F7, grease. Turned and milled tooth by tooth"
+635,Pinion washer,hand,buy,washer M3,7x7x0.5,0.0001,0.0016,
+636,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+637,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
+638,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
+639,Hand rack,finger 1,mill,C45,68x40x14,0.0268,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in"
+640,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+641,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
+642,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
+643,Hand rack 2,finger 2,mill,C45,62x37.5x9,0.0182,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. Set it with the first one so that both fingers meet in the middle within 0.1"
+644,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
+645,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
+646,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
+647,Cell cabinet,base,buy,cabinet 600x400x200,600x200x400,14.0,112,
+648,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
+649,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
+650,Filter box,base,buy,filter box,340x340x500,7.0,111.9,"room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter"
+651,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
+652,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
+653,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
+654,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
+655,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
+656,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
+657,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+658,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
+659,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+660,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
+661,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
+662,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
+663,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+664,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+665,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
+666,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+667,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+668,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
+669,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
+670,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
+671,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
+672,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
+673,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,
+674,Grind ring pin,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+675,Grind ring pin 2,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+676,Join ring pin,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+677,Join ring pin 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+678,Grind stub M42,Grind table,mill,C45,88x88x14,0.5397,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 37.9 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+679,Ring magnet,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+680,Ring magnet 2,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+681,Arbor screw,Grind table,buy,set screw M4x12,12x4x4,0.0008,0.05,
+682,Join riser M42,Join table,mill,EN AW-6082,88x88x40,0.6321,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+683,Ring magnet 3,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+684,Ring magnet 4,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+685,Riser stop M42,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+686,Riser stop M42 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+687,Port rest,base,mill,EN AW-6082,60x60x26,0.2527,,"caps wait on it, and rotor cups that come hot from the press. It takes their heat, the tray below is plastic"
+688,Pad block,base,print,POM-C,34x12x47,0.0121,,six holes 2.2 in the pattern of the spring pins
+689,Contact pads,base,buy,"brass screws M2x12, 6 pieces",13.8x12x14.8,0.002,1,the spring pins press on the six heads. Turn off the slots until they are flat
+690,Test lead,base,buy,test lead set,40.9x81x39,0.06,6,"socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B"
+691,Change box,base,buy,box 400x300x120,300x400x120,1.2,12,"open above. Everything in it carries the name of its motor, scratched or written"
+692,Grind stub M57,base,mill,C45,88x88x14,0.4452,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 50.4 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+693,Ring magnet 5,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+694,Ring magnet 6,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+695,Arbor screw 2,base,buy,set screw M4x12,12x4x4,0.0008,0.05,
+696,Join riser M57,base,mill,EN AW-6082,88x88x40,0.5618,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+697,Ring magnet 7,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+698,Ring magnet 8,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+699,Riser stop M57,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+700,Riser stop M57 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+701,Grind stub M60,base,mill,C45,88x88x14,0.4149,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 54 H7, so it runs true. Two threads M4 through it for the claws"
+702,Ring magnet 9,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+703,Ring magnet 10,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+704,Join riser M60,base,mill,EN AW-6082,88x88x40,0.4722,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+705,Ring magnet 11,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+706,Ring magnet 12,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+707,Riser stop M60,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+708,Riser stop M60 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+709,Grind stub M60F,base,mill,C45,88x88x14,0.471,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 47.6 H7, so it runs true. Two threads M4 through it for the claws"
+710,Ring magnet 13,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+711,Ring magnet 14,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+712,Join riser M60F,base,mill,EN AW-6082,88x88x40,0.6311,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+713,Ring magnet 15,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+714,Ring magnet 16,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+715,Riser stop M60F,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+716,Riser stop M60F 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+717,Grind stub M15,base,mill,C45,88x88x14,0.6515,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 13.2 H7, so it runs true. Two threads M4 through it for the claws"
+718,Ring magnet 17,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+719,Ring magnet 18,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+720,Grind stub M36,base,mill,C45,88x88x14,0.5691,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 33.6 H7, so it runs true. Two threads M4 through it for the claws"
+721,Ring magnet 19,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+722,Ring magnet 20,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+723,Grind stub M20,base,mill,C45,88x88x14,0.636,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 18.8 H7, so it runs true. Two threads M4 through it for the claws"
+724,Ring magnet 21,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+725,Ring magnet 22,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+726,Test nest pin,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+727,Test nest pin 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+728,Test plate M42,base,mill,EN AW-6082,64.6x64.6x13,0.0764,,"for the M42 and the M42P. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+729,Test plate M57,base,mill,EN AW-6082,64.6x64.6x13,0.0629,,"for the M57. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+730,Test plate M60,base,mill,EN AW-6082,64.6x64.6x17,0.0866,,"for the M60. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+731,Test plate M60F,base,mill,EN AW-6082,64.6x64.6x17,0.106,,"for the M60F. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+732,Test plate M36,base,mill,EN AW-6082,64.6x64.6x13,0.0828,,"for the M36. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+733,Test plate M20,base,mill,EN AW-6082,64.6x64.6x9,0.0538,,"for the M20. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+734,Centring plug M42,base,bar,C45,37.9x37.9x53.2,0.2711,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+735,Centring plug M57,base,bar,C45,50.4x50.4x78.4,0.732,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+736,Centring plug M60,base,bar,C45,54x54x71,0.5926,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+737,Centring plug M60F,base,bar,C45,47.6x47.6x71,0.4636,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+738,Centring plug M15,base,bar,C45,13.2x13.2x51,0.0261,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+739,Centring plug M36,base,bar,C45,33.6x33.6x38,0.1433,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+740,Centring plug M20,base,bar,C45,18.8x18.8x42,0.0479,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+741,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+742,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+743,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+744,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+745,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+746,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
+747,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
+748,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,
+749,Cup foil M42,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+750,Cup foil M42 2,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+751,Cup foil M42 3,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+752,Cup foil M42 4,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+753,Cup foil M42 5,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+754,Cup foil M42 6,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+755,Cup foil M57,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+756,Cup foil M57 2,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+757,Cup foil M57 3,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+758,Cup foil M57 4,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+759,Cup foil M57 5,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+760,Cup foil M57 6,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+761,Wind riser M57,base,mill,EN AW-6082,88x88x16,0.1766,,"holds the stator by its rim, so that the needle can pass below it"
+762,Ring magnet 23,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+763,Ring magnet 24,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+764,Wind riser M60,base,mill,EN AW-6082,88x88x16,0.1638,,"holds the stator by its rim, so that the needle can pass below it"
+765,Ring magnet 25,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+766,Ring magnet 26,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+767,Wind riser M60F,base,mill,EN AW-6082,88x88x16,0.1859,,"holds the stator by its rim, so that the needle can pass below it"
+768,Ring magnet 27,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+769,Ring magnet 28,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+770,Wind riser M15,base,mill,EN AW-6082,88x88x16,0.2568,,"holds the stator by its rim, so that the needle can pass below it"
+771,Ring magnet 29,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+772,Ring magnet 30,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+773,Wind riser M36,base,mill,EN AW-6082,88x88x16,0.2244,,"holds the stator by its rim, so that the needle can pass below it"
+774,Ring magnet 31,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+775,Ring magnet 32,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+776,Wind riser M20,base,mill,EN AW-6082,88x88x16,0.2508,,"holds the stator by its rim, so that the needle can pass below it"
+777,Ring magnet 33,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+778,Ring magnet 34,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+779,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head"
+780,Load hub pin,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+781,Load hub pin 2,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+782,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
+783,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
+784,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"
+785,Cooling block,base,mill,EN AW-6082,100x90x51,1.2393,,"both large faces flat within 0.05 and bare. Label ""hot surface"" on its front: a stator with 200 °C stands on it"
+786,Cabinet fan grille,base,buy,grille of the M36C,148x18x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+787,Cabinet outlet grille,base,buy,grille of the V120,148x18x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"

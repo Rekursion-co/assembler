@@ -804,6 +804,19 @@ def lever_at(ym):
     return ym - 17 - LEVER[0], 1126.5, 1155.0
 
 
+def long_hole(k, a, b, one, two, r=4.02):
+    """A long hole with round ends for a roller of 8, along the axis k from a to b. one, two: where it begins and ends."""
+    v = 0 if one[1] == two[1] else 1  # the direction in which it is long
+    ends = [list(one), list(two)]
+    ends[0][v] += r
+    ends[1][v] -= r
+    lo, hi = list(ends[0]), list(ends[1])
+    lo[1 - v] -= r
+    hi[1 - v] += r
+    middle = box(a, b, lo[0], hi[0], lo[1], hi[1]) if k == 'x' else box(lo[0], hi[0], lo[1], hi[1], a, b)
+    return [*(rod(k, *e, r, a, b) for e in ends), middle]
+
+
 def lever_turn(down):
     """Degrees of the lever when the magnet is so many mm down. 0: its long arm lies level."""
     return math.degrees(math.atan((1155.0 - 1126.5 - down) / LEVER[0]))
@@ -825,10 +838,10 @@ def stacker_lever(c, bar, foot, px, ym):
         c.screw('M3', 16, (px + 6, y + d, 1082), (0, 0, 1), [bar, post], sink=2)
     q = c.add(
         'Stacker lever', 'Stacker lever',
-        [box(px + 16.2, px + 19.8, y - 8, y + 72, z - 7, z + 7), box(px + 16.2, px + 19.8, y - 7, y + 7, z - 29, z)],
+        [box(px + 16.2, px + 19.8, y - 8, y + 72, z - 7, z + 7), box(px + 16.2, px + 19.8, y - 7, y + 7, z - 29, z), box(px + 19.8, px + 20.8, y - 7, y + 7, z - 7, z + 7)],
         'mill', AL,
-        cut=[rod('x', y, z, 4, px + 15, px + 21), box(px + 15, px + 21, y + 52.5, y + 68.5, z - 4.02, z + 4.02), box(px + 15, px + 21, y - 4.02, y + 4.02, z - 26, z - 14.5)],
-        note='3.6 thick, so that it goes free beside the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
+        cut=[rod('x', y, z, 4, px + 15, px + 20), rod('x', y, z, 3.1, px + 19, px + 21), *long_hole('x', px + 15, px + 21, (y + 52.5, z), (y + 68.5, z)), *long_hole('x', px + 15, px + 21, (y, z - 26), (y, z - 14.5))],
+        note='3.6 thick beside the fork, 4.6 round the bearing. The bearing is pressed into Ø8 N7 against the rim of 0.8. A roller of 8 runs in each long hole, 8.04 wide: smooth. Grease',
     )  # fmt: skip
     b = c.buy('Lever bearing', 'Stacker lever', rod('x', y, z, 4, px + 16, px + 20), 'bearing 693')
     c.hold(b, q, 'pressed into the lever')
@@ -1577,8 +1590,8 @@ def wire_cutter(c, d, x):
     for v in (12, 22):  # their heads stand 1.5 mm beside the lever
         c.screw('M4', 16, (x + 75, Y + v, z), (0, 0, -1), [blade, post])
     lever = c.add('Cutter lever', 'base', [bar(px - 6, px + 8, -10, 7, z, z + 3.6), bar(x + 38, px - 6, -10, -3, z, z + 3.6), bar(px + 8, rx + 14, -7, 7, z, z + 3.6)], 'mill', 'C45',
-                  cut=[rod('z', px, Y, 4, z - 1, z + 5), bar(rx - 4.5, rx + 13, -4.02, 4.02, z - 1, z + 5)],
-                  note='the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 P7, the slot is 8.04 wide and smooth: a roller of 8 runs in it. Grease')  # fmt: skip
+                  cut=[rod('z', px, Y, 4, z - 1, z + 5), *long_hole('z', z - 1, z + 5, (rx - 4.5, Y), (rx + 13, Y))],
+                  note='the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 N7, with a drop of retaining compound. A roller of 8 runs in the long hole, 8.04 wide: smooth. Grease')  # fmt: skip
     b = c.buy('Lever bearing', 'base', rod('z', px, Y, 4, z, z + 4), 'bearing 693')
     c.hold(b, lever, 'pressed into the lever')
     c.screw('M3', 10, (px, Y, z + 4), (0, 0, -1), [b, blade])
@@ -2483,11 +2496,12 @@ def runner(c):
     act = c.buy('Hand drive', 'hand', box(tip - 29, tip + 53, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15', note='saw 4 mm off the thread M4 of its rod')  # so its rear end passes the magnet of the door, and its rod stays inside the laser box
     c.screw('M3', 12, (tip - 18, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
     c.screw('M3', 12, (tip + 42, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
-    post = c.add('Pinion post', 'hand', [rod('z', tip, PIVOT - 19, 3.5, h - 17.8, h - 8), rod('z', tip, PIVOT - 19, 2, h - 23, h - 17.8)], 'turn', 'C45')  # fmt: skip
-    pinion = c.add('Hand pinion', 'hand', rod('z', tip, PIVOT - 19, 4, h - 22.8, h - 18), 'turn', 'bronze', cut=rod('z', tip, PIVOT - 19, 2.02, h - 24, h - 17),
-                   note='module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø4 F7, grease. Turned and milled tooth by tooth')  # fmt: skip
+    post = c.add('Pinion post', 'hand', [rod('z', tip, PIVOT - 19, 3.5, h - 17.8, h - 8), rod('z', tip, PIVOT - 19, 2.5, h - 22.5, h - 17.8)], 'turn', 'C45')  # fmt: skip
+    pinion = c.add('Hand pinion', 'hand', rod('z', tip, PIVOT - 19, 4, h - 22.3, h - 18), 'turn', 'bronze', cut=rod('z', tip, PIVOT - 19, 2.52, h - 24, h - 17),
+                   note='module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø5 F7, grease. Turned and milled tooth by tooth')  # fmt: skip
     c.hold(pinion, post, 'turns on it')
-    c.screw('M3', 20, (tip, PIVOT - 19, h - 23), (0, 0, 1), [post, palm])
+    ring = c.buy('Pinion washer', 'hand', rod('z', tip, PIVOT - 19, 3.5, h - 23, h - 22.5), 'washer M3')  # the head alone would hardly reach over the bore
+    c.screw('M3', 20, (tip, PIVOT - 19, h - 23), (0, 0, 1), [ring, post, palm])
     for i, s in enumerate((-1, 1), 1):
         inner = 24.0  # half of the opening as drawn
         fx = sorted((tip + s * inner, tip + s * (inner + 8)))

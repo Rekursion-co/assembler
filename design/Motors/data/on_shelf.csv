@@ -142,7 +142,7 @@ Stacker rod,4485.0,455.3,0.066
 Stacker drive foot,4492.0,329.0,0.0287
 Stacker lift,4503.0,305.5,0.06
 Stacker lever post,4493.0,381.3,0.0188
-Stacker lever,4503.0,413.3,0.0122
+Stacker lever,4503.5,413.3,0.011
 Lever bearing,4503.0,381.3,0.0008
 Stacker rod fork,4501.4,383.3,0.0162
 Lever roller,4503.0,390.8,0.0008
@@ -456,7 +456,7 @@ Wire pulley 2,5309.0,207.0,0.008
 Wire eye 4,5309.0,226.8,0.001
 Cutter post,5490.5,458.5,0.289
 Cutter blade,5468.2,441.0,0.0375
-Cutter lever,5478.7,428.5,0.0193
+Cutter lever,5478.7,428.5,0.0182
 Lever bearing 2,5464.0,430.0,0.0008
 Cutter pad,5452.5,437.0,0.0003
 Cutter drive,5497.3,491.0,0.06
@@ -630,8 +630,9 @@ Palm,5100.0,772.0,0.1154
 Wrist hub,5100.0,770.0,0.0018
 Hand rail,5100.0,770.0,0.04
 Hand drive,5112.0,789.5,0.06
-Pinion post,5100.0,751.0,0.0035
-Hand pinion,5100.0,751.0,0.0016
+Pinion post,5100.0,751.0,0.0037
+Hand pinion,5100.0,751.0,0.0011
+Pinion washer,5100.0,751.0,0.0001
 Hand block,5063.6,770.0,0.016
 Finger foot,5063.6,770.0,0.0131
 Finger,5072.0,770.0,0.0264

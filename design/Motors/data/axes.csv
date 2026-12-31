@@ -3,9 +3,9 @@ Coil,coil,base,turn,1 0 0,0 690 1190,-360,360,0,none,360,120,400,1.0,no,0.9,"pul
 Cut feed,rolls,base,turn,1 0 0,0 520 1030.1,-1000000.0,1000000.0,0,M42,360,1200,3000.0,1.0,no,0.9,one turn feeds 59.7 mm of strip. A slow start: the coil of 24 kg hangs on it,0.176
 Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,5.292
 Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.733
-Stacker turn,Stacker,base,turn,0 0 1,4485 300 0,-40,40,-33.18,M42,360,240,1200,1.0,no,1.0,+33.2 degrees: over the strip. 0: rotors. -33.2: stators,0.77
+Stacker turn,Stacker,base,turn,0 0 1,4485 300 0,-40,40,-33.18,M42,360,240,1200,1.0,no,1.0,+33.2 degrees: over the strip. 0: rotors. -33.2: stators,0.769
 Stacker lift,Stacker lift,Stacker,slide,0 0 -1,0 0 0,0,58,0,A15,1.2,42,1000,1.0,no,0.2,"downwards. A lever makes 3 mm of 1 mm of the rod, so one turn of the screw M2 x 0.4 moves it by 1.2",0.476
-Stacker lever,Stacker lever,Stacker,turn,1 0 0,0 381.322 1126.5,-28,27,26.565,none,360,200,5000,1.0,no,0.9,turned by the rod of the lift,0.013
+Stacker lever,Stacker lever,Stacker,turn,1 0 0,0 381.322 1126.5,-28,27,26.565,none,360,200,5000,1.0,no,0.9,turned by the rod of the lift,0.012
 Stacker pull,Stacker pull,Stacker,slide,0 -1 0,0 0 0,0,19.333,0,none,1,14.0,333.3333333333333,1.0,no,0.9,rod of the lift,0.017
 Door,door,base,slide,0 0 1,0 0 0,0,160,0,M20,25.1,150,500,1.0,no,0.8,"cord on a drum of 7.5 mm. The leaf hangs on a motor of 20 mm, so the drum is small",0.233
 Press Z,Press head,base,slide,0 0 -1,0 0 0,-0.0,158.0,0,M57B,2.0,40,300,1.0,yes,0.9,bonds with 2.6 kN,2.559

@@ -92,6 +92,7 @@ compression spring 1.1x10x10,0.15,0.001,guess,"wire 1.1, 10 outside, 10 long, 2.
 felt disc 20x2,0.1,0.0003,guess,"wool felt, cut from a sheet. No price seen, assumption"
 felt disc 40x3,0.3,0.0008,guess,"wool felt with a hole of 16, cut from a sheet. No price seen, assumption"
 felt 5x5x67,0.3,0.0005,guess,"wool felt, black, cut from a sheet 5 mm thick. No price seen, assumption"
+washer M3,0.0016,0.0001,exact,"JLCMC EPDA-S1W-B-3, ISO 7089, 7 x 3.2 x 0.5. https://jlcmc.com/product/s/E06/EPDA/flat-washer-level-a seen 2026-12-28"
 hard washer M5,0.02,0.0004,guess,"ISO 7089, 10 x 5.3 x 1, 300 HV, sold in bags. No price seen, assumption"
 set screw M6x25,0.06,0.004,guess,"ISO 4026, sold in bags. No price seen, assumption"
 nut M6,0.03,0.0025,guess,"ISO 4032, sold in bags. No price seen, assumption"
