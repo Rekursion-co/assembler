@@ -32,7 +32,7 @@ Openings in the door of the bought cabinet, seen from outside, mm from its lower
 | [M36C](../../Motors/made/M36C.pdf) | air in | 485 / 115 | 124 x 124 | four of 4.5, 66 to both sides, 66 up and down |
 | [V120](../../Motors/made/V120.pdf) | air out | 180 / 285 | 125 x 125 | four of 4.5, 66 to both sides, 66 up and down |
 
-Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles let no straight wire through, but water from a hose.
+Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.
 
 These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Press heater relay, Q2, Wire brake drive.
 

@@ -27,7 +27,7 @@ Openings in the lid, seen from outside, mm from its lower left corner:
 | [M36C](../../Motors/made/M36C.pdf) | air in | 575 / 127 | 124 x 124 | four of 4.5, 66 to both sides, 66 up and down |
 | [V120](../../Motors/made/V120.pdf) | air out | 115 / 300 | 125 x 125 | four of 4.5, 66 to both sides, 66 up and down |
 
-They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles let no straight wire through, but water from a hose.
+They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles keep every straight wire out, but not water from a hose.
 
 These found no room there and stand in the cells cabinet: G1, G2, G3, M2, M3, M4, M5, Radiator fan drive.
 
