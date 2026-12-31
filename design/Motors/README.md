@@ -1,6 +1,6 @@
 # The motor cell
 
-A cell inside the Assembler that makes the motors of the Assembler: 373 of them, from sheet steel, copper wire, magnets, bearings and chips. That includes the motors of the [mill cell](../Mill/README.md), of the [lathe cell](../Lathe/README.md), of the [gauge cell](../Gauge/README.md), of the [axis cell](../Axis/README.md) with its [lift](../Lift/README.md), of the [extractors](../Extractor/README.md) and of the next motor cell. **It has only been simulated. Nothing has been built, and no motor has turned yet.** Do not order parts from these files.
+A cell inside the Assembler that makes the motors of the Assembler: 371 of them, from sheet steel, copper wire, magnets, bearings and chips. That includes the motors of the [mill cell](../Mill/README.md), of the [lathe cell](../Lathe/README.md), of the [gauge cell](../Gauge/README.md), of the [axis cell](../Axis/README.md) with its [lift](../Lift/README.md), of the [extractors](../Extractor/README.md) and of the next motor cell. **It has only been simulated. Nothing has been built, and no motor has turned yet.** Do not order parts from these files.
 
 ![Computer drawing of the motor cell without its roof and front walls](../../docs/media/motor-cell.jpg)
 
@@ -25,12 +25,12 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | M42, M42B with brake | step motors of 42 mm | 0.47 Nm | 217 |
 | M42P, 24 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
 | M57, M57B with brake | step motors of 57 mm | 1.49 Nm | 19 |
-| M60, M60B with brake | servos of 100 and 400 W | 1.42 Nm | 7 |
+| M60, M60B with brake | servos of 100 and 400 W | 1.42 Nm | 6 |
 | M60F, up to 12,000 rpm | motors inside bought extractors | 0.79 Nm | 4 |
 | M60S, up to 24,000 rpm | motor inside a bought spindle | 0.77 Nm | 2 |
-| M36 | pumps, fans and worm gear motors | 0.080 Nm | 38 |
-| M20 | hollow shaft motor, label roll, slides of the winding station | 0.019 Nm | 6 |
-| M15, M15L | motors in 57 small actuators and 4 grippers | 0.018 and 0.032 Nm | 63 |
+| M36 | pumps and fans | 0.080 Nm | 34 |
+| M20 | worm gear motors, hollow shaft motor, label roll, slides of the winding station | 0.019 Nm | 10 |
+| M15, M15L | motors in 58 small actuators and 4 grippers | 0.018 and 0.032 Nm | 62 |
 
 "Unlucky" means a wider air gap, weaker magnets, more losses, and a model that is 10 % too good. All curves: [made.csv](data/made.csv) and [motors.csv](data/motors.csv).
 
@@ -88,13 +88,32 @@ The magnetic model is within 10 % of a published motor and within 6 % of a field
 
 - **Material:** sheet, wire, magnets, bearings, chips, powder, glue. Servo drives for the M60.
 - **The first 28 motors.** The cell cannot make the motors that it needs to start. It makes the 28 for the next cell.
-- **Two motors in sealed appliances:** the fan inside one power supply and the compressor of the fridge for solder paste.
-- **Eight fans of the cabinets and of the oven N09, for the first line.** The cabinets need filter, grille and a tested opening with each fan, and the oven fan runs on 230 V. Our M36F is a motor for 24 V without any of that, so the original fans are bought.
+- **The motors in the table below,** for the first line.
 - **The tools of the workshop** that builds the first line: mills, lathe, saw, welder, forklift.
+
+### What stays bought in the first line, and the number that is the reason
+
+All numbers of our own motors are calculated.
+
+| Bought piece | Where | Pieces | Ours | Why we buy it | What would change that |
+|---|---|---|---|---|---|
+| Servo A6-EC100, 100 W | N16/Y3 | 1 | M60 | Ours costs US$562 with its drive, US$512 of it for the drive. The bought kit costs US$112 with drive and cables | A drive of our own for 48 V and 400 W |
+| Servo A6-EC400, 400 W | H-Stock-saw/R6 | 1 | M60 | US$562 against US$113 | the same |
+| Servo A6-EC400 with brake | N01/Z6 | 1 | M60B | US$570 against US$134 | the same |
+| Motor with a hollow shaft, 8HY0001-7SK | N08/R5 | 1 | M20A | The placing head needs its angle within 0.2°. Hall sensors beside a hollow shaft do not reach that | A ring with many poles or an optical disc, and a trial that measures the angle |
+| Inlet fan 614NHH, 24 V | oven N09 | 1 | M36B | Ours gives 15 to 17 m³/h through its mat, the oven wants 20 to 40. The motor shuts a third of the hole of 60 mm | A hole of 120 mm and the wheel of 108 |
+| Hot air fan YJ61-16 | oven N09 | 1 | M36H | The circuit P-O1 gives it 230 V. Ours needs 24 V and 2 A, and 230 V would destroy it | A new circuit for this fan |
+| Fan with filter FK5522, 24 V | cells cabinet | 2 | M36C | Not the fan: ours fits, and the door has its holes. But the buying list of the cells does not know own fans yet. US$42 against US$24 and 14 hours of a printer | One change in that list |
+| The same | cabinets of the motor, mill, lathe and gauge cell | 4 | M36C | Nobody has drawn an opening in their lids. The box of the gauge cell is 131 mm high inside and the fan 148, so none fits there | Openings in three lids, and no fan for the gauge cell: its box has 3 W of heat |
+| Step motor 17HS19 | press of the bench N22 | 1 | M42 | US$18.75. The bench is built before the cell has made its first motor | nothing, it can stay |
+| Fan inside the supply RSP-1000-48 | heaters | 1 | none | It sits in a sealed supply | The UHP-1000-48 has no fan and costs US$3 more. It has another shape |
+| Compressor of the fridge | solder paste | 1 | none | sealed cooling circuit of a household fridge, US$100 | nothing |
+
+The motors that the motor cell needs for its own start are bought too, see above.
 
 The list of every bought thing that names a motor, with its answer, is [hidden.csv](inputs/hidden.csv). A check fails if something with a motor joins a buying list and nobody answers for it.
 
-The M60 is dearer than the bought servo: about US$300 with its drive against US$113 for the whole kit. Buy it if money matters more than independence.
+The M60 is dearer than the bought servo, see the table. Make it only if independence matters more than money.
 
 ## Why not printed in metal?
 

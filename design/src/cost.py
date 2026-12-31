@@ -197,7 +197,6 @@ def main():
     add('Bought parts of the machines', 'slides', 'bush', 'bronze bushes of the small mechanisms', G['bush'])
     [add('Bought parts of the machines', 'slides', k, 'small mechanisms', v) for k, v in (slidein.small() + joinparts.total()[1]).items()]
     for k, w, n in (
-        ('label roll motor', 'N19: small geared motor with roller that pulls the label liner', 1),
         ('extra input and output module', 'safety state for run.py', 1),
         ('strain gauge', 'N01: four on the root of each fork blade measure the load', 8),
         ('spring plunger M6', 'A-Lead-comb: load pins', 2),

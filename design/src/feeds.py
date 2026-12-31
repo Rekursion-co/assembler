@@ -1603,15 +1603,30 @@ def scorer():
     return twin(m, 1025.0, {'-1vacuum scorer': '1vacuum scorer', 'strip-1': 'strip1'})
 
 
+def own_shapes(kind, at):
+    """The parts of one of our own motors as solids, from the list that its papers are made of (ownparts.py), so that both drawings stay the same.
+    Its shaft lies along x here: x, y and z of the motor are y, z and x of the room. at: where its front face and its axis lie."""
+    import ownparts, ownsolids
+
+    turn = FreeCAD.Matrix(0, 0, 1, at[0], 1, 0, 0, at[1], 0, 1, 0, at[2])
+    out = {}
+    for p in ownparts.build(kind).parts:
+        if p['ops']:
+            out[p['key']] = ownsolids.solid(p['ops'])
+            out[p['key']].transformShape(turn)
+    return out
+
+
 def label_head():
-    """N19: labels printed in advance on a small roll. A rubber roller pulls the backing round an edge, the label slides under the suction shoe."""
+    """N19: labels printed in advance on a small roll. A rubber roller pulls the backing round an edge, the label slides under the suction shoe.
+    Motor, roller and right cheek are our own M20F: design/Motors/made/M20F.pdf."""
     m = unit(
         'N19_F8',
         'N19',
         'N19/F8',
         'Peel and print cassette',
         'seal',
-        'No printer in the machine: rolls of 50 numbered labels are printed beside it. The camera reads the number after the label is on.',
+        'No printer in the machine: rolls of 50 numbered labels are printed beside it. The camera reads the number after the label is on. Motor, roller and right cheek are our own M20F.',
         [],
         ['turns'],
     )
@@ -1634,20 +1649,23 @@ def label_head():
         for a in (938.0, 962.0)
     ]
     m.hole('Label head plate', 'y', (950.0, 2321.5, 811.0), 6, 8, 'opening, through: air duct')
-    for n, a, b in (('left', 930.0, 932.0), ('right', 968.0, 970.0)):
-        m.add(
-            f'cheek_{n}',
-            cut(
-                box(a, b, 2267.5, 2313, 808, 847),
-                *(hx(3.4, c, 811, a - 1, b + 1) for c in (2282, 2305)),
-                hx(5.05, 2296, 833, a - 1, b + 1),
-                hx(4.05, 2272.6, 824.5, a - 1, b + 1),
-                *([hx(12.2, 2281.5, 821, a - 1, b + 1)] if n == 'right' else [hx(4.05, 2281.5, 821, a - 1, b + 1)]),
-            ),
-            'steel 2 mm, laser cut',
-            '',
-        )
-        m.screws['M3x6'] += 2
+    import ownparts
+
+    own = own_shapes('M20F', (970.0, 2281.5, 821.0))
+    long = ownparts.build('M20').said['long']
+    m.add(
+        'cheek_left',
+        cut(
+            box(930, 932, 2267.5, 2313, 808, 847),
+            *(hx(3.4, c, 811, 929, 933) for c in (2282, 2305)),
+            hx(5.05, 2296, 833, 929, 933),
+            *(hx(4.05, c, z, 929, 933) for c, z in ((2272.6, 824.5), (2281.5, 821))),
+        ),
+        'steel 2 mm, laser cut',
+        '',
+    )
+    m.screws['M3x6'] += 2
+    m.add('cheek_right', own['cheek'], BU, 'Comes with the motor M20F, and so do its two screws DIN 965 M3 x 6. It goes on the block before the motor, which covers their heads, and the left cheek goes on last.', buy=True)
     m.add(
         'peel_edge',
         box(934, 966, 2275.2, 2276.8, 806, 816),
@@ -1658,15 +1676,10 @@ def label_head():
     m.add('roll_pin', hx(5, 2296, 833, 930, 970), 'steel, 5h9 rod', 'Pull it out to change the roll.')
     m.add('label_roll', cut(hx(24, 2296, 833, 936, 964), hx(8, 2296, 833, 930, 970)), BU, '', buy=True, group='turns')
     m.screws['roll of 50 numbered labels, 25 mm, 8 mm core'] += 1
-    m.add(
-        'drive_roller',
-        cut(hx(9.4, 2281.5, 821, 933, 957), hx(3, 2281.5, 821, 943, 958)),
-        'steel with 1.5 mm rubber',
-        'On the shaft of the small geared motor, journal 4 mm on the left.',
-        group='turns',
-    )
-    m.add('small_motor', hx(12, 2281.5, 821, 958, 990), BU, '', buy=True)
-    m.screws['geared motor N20, 100:1, 12 V'] += 1
+    m.add('drive_roller', own['roller'].fuse(own['tyre']).removeSplitter(), BU, 'Comes with the motor M20F.', buy=True, group='turns')
+    m.add('small_motor', box(970, 970 + long, 2271.5, 2291.5, 811, 831), BU, 'M20F, see design/Motors/made/M20F.pdf', buy=True)
+    for i, s in enumerate(own['motor_screws'].common(box(960, 968, 2260, 2300, 800, 840)).Solids, 1):
+        m.add(f'screw_head_{i}', s, BU, 'head of a screw that holds the motor on its cheek', buy=True)
     m.add(
         'press_roller',
         hx(9.4, 2272.6, 824.5, 934, 957),
@@ -1674,6 +1687,7 @@ def label_head():
         'Pressed on by a rubber ring at both ends.',
         group='turns',
     )
+    m.screws['label roll motor'] += 1  # Motors/inputs/replaces.csv: our own M20F takes its place
     m.may |= {('press_roller', 'drive_roller')}
     return [m]
 
@@ -3885,15 +3899,15 @@ def small_items():
     m.add(
         'finger',
         cut(
-            box(900, 910, 2250, 2252, 570, 603),
+            box(900, 910, 2250, 2252, 570, 604),
             *(hy(3.4, 905, z, 2240, 2260) for z in (594, 600)),
+            *(Part.makeCone(1.7, 2.9, 1.2, V(905, 2250.81, z), V(0, 1, 0)) for z in (594, 600)),
             Part.makeCylinder(1.1, 12, V(899, 2252.6, 574), AX['x']),
         ),
         'EN 1.4310 spring strip 2 mm',
-        'Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.',
+        'All eight are the same. The two countersinks are on the side of the notch and no wider than 5.8, because the holes are 6 apart: use a countersink of carbide. The screws DIN 965 M3 x 6 come with our own gripper A15G, their heads must not stand out.',
         n=8,
     )
-    m.screws.update({'M3x6': 16})
     L.append(m)
     m = one(
         'belt_clamp',

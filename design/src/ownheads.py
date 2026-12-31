@@ -371,6 +371,7 @@ def roller(kind, Motor, screws, base):
         minutes=(6, 1), who='mill cell', stock=('S235 flat 50x2', 42), work='Laser and mill', steps=['Cut the outline and all holes with the laser, or drill them', 'Countersink the two holes Ø3.4 to Ø6.4, on the side of the motor', 'Take the burr off'],
     )  # fmt: skip
     M.add('motor_screws', 'Screws into the motor', 3, 'buy', 'DIN 912 M2x4', ops=[(1, o) for p in three for o in (('cyl', 0.98, face, 2, *p), ('cyl', 1.9, face - 2, face, *p))], torque=0.25)  # fmt: skip
+    M.add('block_screws', 'Screws of the cheek into the block of the label head, before the motor goes on', 2, 'buy', 'DIN 965 M3x6', torque=0.6)
     a, b = -37.0, -4.5  # the roller from end to end, without its journal
     M.add(
         'roller', 'Core of the roller', 1, 'make', 'steel C45, turned',
