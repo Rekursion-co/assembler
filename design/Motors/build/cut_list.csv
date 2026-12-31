@@ -93,7 +93,7 @@ MO091,94,Door guide,1,POM-C,flat,8,10,352,"sawn to size, 0/+0.5",0.02972,0.03971
 MO092,95,Door guide 2,1,POM-C,flat,8,10,352,"sawn to size, 0/+0.5",0.02866,0.03971,used mill of the workshop,used mill of the workshop,
 MO093,96,Door sill,1,EN AW-6082-T6,flat,8,15,256,"sawn to size, 0/+0.5, finished size 7 x 15 x 256",0.05364,0.08294,used mill of the workshop,mill cell,
 MO094,97,Door drum,1,EN AW-6082-T6,round,12,,11,"sawn, 2 mm longer to turn",0.0009685,0.003359,bench lathe of the workshop,bench lathe of the workshop,
-MO095,98,Door motor clamp,1,EN AW-6082-T6,flat,25,24.5,39,"sawn to size, 0/+0.5, finished size 21 x 24.5 x 39",0.02976,0.0645,used mill of the workshop,mill cell,
+MO095,98,Door motor clamp,1,EN AW-6082-T6,flat,25,24.5,39,"sawn to size, 0/+0.5, finished size 21 x 24.5 x 39",0.02941,0.0645,used mill of the workshop,mill cell,
 MO096,99,Camera foot,1,EN AW-6082-T6,flat,8,34,56,"sawn to size, 0/+0.5",0.04091,0.04113,used mill of the workshop,mill cell,
 MO097,100,Door switch foot,1,EN AW-6082-T6,plate,12,34,38,"sawn to size, 0/+0.5",0.04053,0.04186,used mill of the workshop,mill cell,
 MO098,101,Door magnet bar,1,EN AW-6082-T6,plate,25,30.5,38,"sawn to size, 0/+0.5, finished size 23 x 30.5 x 38",0.03262,0.07823,used mill of the workshop,mill cell,

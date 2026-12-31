@@ -701,10 +701,12 @@ def cut(c):
     q = c.add('Door drum', 'base', [rod('x', 621, 1343, 3.75, 4670, 4679), rod('x', 621, 1343, 6, 4670, 4671), rod('x', 621, 1343, 6, 4678, 4679)], 'turn', AL,
               cut=[rod('x', 621, 1343, 2.5, 4669, 4680)], note='takes seven turns of a braided cord of 0.5 mm in one layer, so one turn lifts 25.1 mm. The cord is knotted through a hole of 0.8 mm in the rim')  # fmt: skip
     c.hold(q, dm, 'glued on the shaft with retaining compound, 250 °C take it off')
-    q = c.add('Door motor clamp', 'base', box(4645, 4666, 604, 643, 1331.5, 1356), 'mill', AL, cut=[box(4644, 4667, 610.95, 631.05, 1332.95, 1353.05), box(4644, 4667, 630, 644, 1342.5, 1343.5)], note='drill the four corners of the square hole 3 mm wide first')  # fmt: skip
-    c.hold(dm, q, 'clamped in its square hole of 20.1')
+    # the holes in its four corners take the radius that a cutter would leave, 0.95 of wall stays under them
+    corner = [rod('x', b, z, 1.5, 4644, 4667) for b in (611.95, 630.05) for z in (1333.95, 1352.05)]
+    q = c.add('Door motor clamp', 'base', box(4645, 4666, 604, 643, 1331.5, 1356), 'mill', AL, cut=[box(4644, 4667, 610.95, 631.05, 1332.95, 1353.05), box(4644, 4667, 630, 644, 1342.5, 1343.5), *corner], note='drill the four corners of the square hole first')  # fmt: skip
+    c.hold(dm, q, 'clamped in its square hole of 20.1, 0.1 of play before the screw is tight')
     c.screw('M3', 20, (4655.5, 637, 1356), (0, 0, -1), [q], sink=3)  # closes the slit
-    for px_, z in ((4650, 1334.5), (4661, 1351)):
+    for px_, z in ((4650, 1338), (4661, 1348)):
         c.screw('M3', 6, (px_, 602.5, z), (0, 1, 0), [w9, q])
     c.axis(
         'Door',

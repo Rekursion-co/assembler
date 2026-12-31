@@ -615,6 +615,10 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 189,Door motor clamp,add,box,4645,604,1331.5,4666,643,1356,0,0
 189,Door motor clamp,cut,box,4644,610.95,1332.95,4667,631.05,1353.05,0,0
 189,Door motor clamp,cut,box,4644,630,1342.5,4667,644,1343.5,0,0
+189,Door motor clamp,cut,rod,4644,611.95,1333.95,4667,611.95,1333.95,1.5,0
+189,Door motor clamp,cut,rod,4644,611.95,1352.05,4667,611.95,1352.05,1.5,0
+189,Door motor clamp,cut,rod,4644,630.05,1333.95,4667,630.05,1333.95,1.5,0
+189,Door motor clamp,cut,rod,4644,630.05,1352.05,4667,630.05,1352.05,1.5,0
 190,Camera,add,box,4600,300,1300,4630,330,1340,0,0
 191,Camera foot,add,box,4630,298,1286,4638,332,1342,0,0
 192,Door switch foot,add,box,4660,604,983,4698,638,995,0,0

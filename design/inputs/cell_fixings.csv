@@ -259,6 +259,7 @@ Motors,Join riser M42,Join disc,none,pin,,,,,,,
 Motors,Test plate M42,Test nest,none,pin,,,,,,,
 Motors,Test hub M42,Load hub,none,pin,,,,,,,
 Motors,Test hub*,Cup foil*,none,weight,,,,,,,
+Motors,Door motor,Door motor clamp,none,fit,,,,,,,
 Lathe,Cabinet foot*,shelf,holes,shelf,2,M6,,,,,the cabinet stands level within 1 mm
 Lathe,Radiator nut*,Radiator stud*,none,thread,,,,,,,
 Lathe,Pump nut*,Pump stud*,none,thread,,,,,,,

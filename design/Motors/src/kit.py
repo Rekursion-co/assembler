@@ -563,7 +563,7 @@ class Cell:
         k = next(i for i, c in enumerate(p.way('u')) if c)
         self.fronts[m] = k, p.point(um, 0, 0)[k], float(r['screw_in'])
         # length and how deep the head is sunk, so that as much thread carries as the motor has
-        long_, sunk = (12, 3) if big else (12, 0) if float(r['screw_in']) >= 4 else (10, 1)
+        long_, sunk = (12, 3) if big else (12, 0.0) if float(r['screw_in']) >= 4 else (10, 1)
         top = mid + size + 1
         hole = 19.2 if big else 11.1
         plate = self.add(
