@@ -66,7 +66,9 @@ def load():
         for t in T[:-1]:
             f = re.search(r'^Finish: (.*)$', t, re.M)
             if f:
-                cur = next(l for l in t.split('\n') if ' ' in l and l in X_KEYS(s))
+                cur = next((l for l in t.split('\n') if ' ' in l and l in X_KEYS(s)), None)
+                if cur is None:  # the part is gone and its sheet is still there
+                    sys.exit(f"{s} is old: a sheet belongs to no part, {re.sub(chr(10), ' ', t)[-160:]!r}. Make it again: python src/sheets.py")
                 X['sheet'][s, cur] = f[1].strip()
             X['page'][s, cur] = X['page'].get((s, cur), '') + t
     for s in OTHER:

@@ -785,7 +785,7 @@ def plant(P, X, B, build):
         ('a page that nobody has opened', lambda Y: put(Y, 'order.csv', dict(source='https://example.com/part'), how='^catalogue')),  # fmt: skip
         ('nobody uses a line', lambda Y: put(Y, 'order.csv', dict(who=''), how='^catalogue', in_the_plan='yes')),
         ('a drawing that is not there', lambda Y: put(Y, 'order.csv', dict(file='Stages/nowhere.pdf'), how='^list')),
-        ('nobody says that a line comes too late', lambda Y: put(Y, 'order.csv', dict(open=''), open='^' + first_order.LATE)),  # fmt: skip
+        ('nobody says that a line comes too late', lambda Y: put(Y, 'order.csv', dict(order_on='2027-12-01', open='ask: do you have it in stock?'), how='^catalogue')),  # fmt: skip
         ('a line is ordered too late', lambda Y: put(Y, 'order.csv', dict(order_on='2027-12-01'), how='^catalogue')),
         ('a wrong price', lambda Y: put(Y, 'order.csv', dict(line_USD='9999'), how='^catalogue', line_USD=r'^\d{2,}')),
         ('a line costs more than the sum knows', lambda Y: put(Y, 'order.csv', dict(with_freight_and_reserve_USD='9999'), how='^catalogue')),  # fmt: skip

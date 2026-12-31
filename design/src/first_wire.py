@@ -113,9 +113,10 @@ def phases(circuits, beside):
 SUPPLY_A = supply.SUPPLY_W / 24  # A of a 24 V supply of the electronics
 
 
-def relieve(T, feeds):
+def relieve(T, feeds, extra=()):
     """All that hangs on a supply of the electronics has to fit without counting on parts that are off, because it runs day and night. While one has more, the cable
-    that helps most goes to the supply with the smallest load, behind the last fuse there. {(block, way of the study): (block, way, supply of the study)}"""
+    that helps most goes to the supply with the smallest load, behind the last fuse there. {(block, way of the study): (block, way, supply of the study)}
+    extra: options that come later. The line without them is settled first, and then their own cables move before any that hangs there already."""
     ways = {r['feed']: r for r in rd('Electrical/Cabinets/terminals.csv')}
     last = C.Counter()
     for r in ways.values():
@@ -123,23 +124,27 @@ def relieve(T, feeds):
     for k, (b, n) in T['own_ways'].items():
         s = next(r['starts_at'] for r in feeds if r['feed'] == k)
         last[s, b] = max(last[s, b], n)
+    new = [r for r in feeds if r['goes_to'].startswith('rail ') and owner(r['goes_to'][5:]) in extra]
     out = {}
-    while True:
-        load = C.Counter()
-        for r in feeds:
-            if r['starts_at'].startswith('P-L'):
-                load[r['starts_at']] += f(r['load_A'])
-        full, calm = max(load, key=load.get), min(load, key=load.get)
-        free = next(((b, n + 1) for (s, b), n in sorted(last.items()) if s == calm and n < supply.WAYS), None)
-        if load[full] <= SUPPLY_A or not free:
-            return out
-        r = min((r for r in feeds if r['starts_at'] == full and r['goes_to'].startswith('rail ')), key=lambda r: max(load[full] - f(r['load_A']), load[calm] + f(r['load_A'])))  # fmt: skip
-        if load[calm] + f(r['load_A']) > SUPPLY_A:
-            return out
-        w = ways[r['feed']]
-        out[w['block'], w['number']] = (free[0], str(free[1]), full)
-        last[calm, free[0]] += 1
-        r['starts_at'] = calm
+    for here in ([r for r in feeds if r not in new], feeds) if new else (feeds,):
+        while True:
+            load = C.Counter()
+            for r in here:
+                if r['starts_at'].startswith('P-L'):
+                    load[r['starts_at']] += f(r['load_A'])
+            full, calm = max(load, key=load.get), min(load, key=load.get)
+            free = next(((b, n + 1) for (s, b), n in sorted(last.items()) if s == calm and n < supply.WAYS), None)
+            if load[full] <= SUPPLY_A or not free:
+                break
+            can = [r for r in here if r['starts_at'] == full and r['goes_to'].startswith('rail ') and load[calm] + f(r['load_A']) <= SUPPLY_A]  # fmt: skip
+            if not can:
+                break
+            r = min(can, key=lambda r: (here is feeds and r not in new, max(load[full] - f(r['load_A']), load[calm] + f(r['load_A']))))  # fmt: skip
+            w = ways[r['feed']]
+            out[w['block'], w['number']] = (free[0], str(free[1]), full)
+            last[calm, free[0]] += 1
+            r['starts_at'] = calm
+    return out
 
 
 def design(P):
@@ -188,7 +193,7 @@ def design(P):
     T = dict(drives=D, make=kind, own=first_own.units(P, kind))
     first_own.feeds(P, T, feeds)
     supply.sockets(study := rd('Electrical/circuits.csv'), hubs(P))
-    T['moved'] = relieve(T, feeds)
+    T['moved'] = relieve(T, feeds, P.extra)
     # circuits: what is left on each supply
     circuits = []
     on = C.defaultdict(list)
