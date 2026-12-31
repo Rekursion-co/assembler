@@ -216,6 +216,17 @@ def motor_days():
     return days / n
 
 
+def glue_days(kinds, glued):
+    """Days that the motor cell stands because the glue of the first rotors has to hold, before a rotor of each kind is in hand. glued: the kinds that had their day already, the new ones are added.
+    It stands a day for each kind that it joins itself. Small motors a person puts together on the bench: the cell goes on, and their first rotors wait side by side, one day for all."""
+    here = {r['motor'] for r in table('Motors/data/moves.csv') if r['what'] == 'driver over a screw'}
+    day = next(f(r['value']) for r in table('Motors/inputs/process.csv') if r['name'] == 'rotor_glue_h') / 24
+    new = {k for k in kinds if k not in glued}
+    glued |= new
+    mine = {k for k in new if here & {k, k + 'B'}}
+    return (len(mine) + bool(new - mine)) * day
+
+
 def lathe_hours(own, P):
     """(hours of the lathe cell, hours of people) for the units and screws of the places that work."""
     ways = {r['axis'] for r in own}
@@ -376,7 +387,7 @@ def before(P, B, T, G, R, info, held=()):
     for t in trials:
         here = max(((r['arrives'], r['supplier']) for r in pieces if r['arrives'] and t['trial'] in r['trials'].split()), default=None)  # fmt: skip
         put(t['trial'], f"Trial: {title[t['trial']][0].lower()}{title[t['trial']][1:]}", 'assembler', 1, f(t['hand_hours']), t['after'].split(), here, days=f(t['days']), proof='passes_if in planning/trials.csv', book='./trial_order.csv')  # fmt: skip
-    per = motor_days()
+    per, glued = motor_days(), set()
     order = ('Motors', 'Mill', 'Lathe', 'Gauge')
     proofs = dict(Motors='a motor from the cell passes trial P15 again, laser safety signed (F107)', Mill='trials P17 and P18, hatch lock and stop circuit signed (F113)', Lathe='a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)', Gauge='a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)')  # fmt: skip
     prev = {'machinist': 'W1', 'cell': None}
@@ -415,7 +426,7 @@ def before(P, B, T, G, R, info, held=()):
         need = [last_part, 'Frame up'] + ([] if c == 'Motors' else [c + ' motors'])
         if c != 'Motors':
             k = sum(of_cell[c].values())
-            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, motor_hours(of_cell[c])[0]), ['First fans', 'Motor parts'], lambda r: r['group'] == 'own motors', days=k * per * 7 / h['days_a_week'] * h['cells_rest'], book='Motors/README.md')  # fmt: skip
+            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, motor_hours(of_cell[c])[0]), ['First fans', 'Motor parts'], lambda r: r['group'] == 'own motors', days=k * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(of_cell[c], glued), book='Motors/README.md')  # fmt: skip
         if c == 'Mill':
             put('Spindle', 'Put the own spindle together and run it in a closed steel box: 28,800 rpm for the rotor, then eight hours in steps', 'assembler', 1, h['spindle_h'], [last_part, 'Mill motors'], lambda r: r['group'] == 'cell Mill' and r['item'] == 'spindle shaft', days=2, proof='the first half of trial P20', book='../planning/trials.csv')  # fmt: skip
         if prev['cell']:
@@ -428,7 +439,7 @@ def before(P, B, T, G, R, info, held=()):
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         if c == 'Motors':
-            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=sum(fans.values()) * per * 7 / h['days_a_week'] * h['cells_rest'], proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
+            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=sum(fans.values()) * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(fans, glued), proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
@@ -437,7 +448,7 @@ def before(P, B, T, G, R, info, held=()):
     # the mill cell and the lathe cell run only after the first motors are needed, so the workshop makes these parts
     put('Motor parts', f'Make shafts, caps and brake parts for {say(sum(count.values()))} own motors on a used mill and the bench lathe', 'machinist', 2, motor_hours(count)[1], [last_part], lambda r: r['group'] == 'own motors', proof='the first piece of each sheet measured as drawn', book='Motors/made/parts.csv')  # fmt: skip
     m = sum(line.values())
-    put('Line motors', f'Motor cell makes {say(m)} motors of the line', 'assembler', 2, motor_hours(line)[0], ['First fans', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
+    put('Line motors', f'Motor cell makes {say(m)} motors of the line', 'assembler', 2, motor_hours(line)[0], ['First fans', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(line, glued), proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
     put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
     boards = [r for r in R if r['group'] == 'own boards' and r['how'] == 'board']

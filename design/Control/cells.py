@@ -846,7 +846,10 @@ def make(q, unit, spec):
     ):  # before the first move: later the part would hang in the jaws and nobody could finish it
         m.orders[0].insert(0, dict(do='height', what='ring over the ball'))
     edges and m.edge('end')
-    return m.done()
+    out = m.done()
+    if q['cell'] == 'Motors':
+        jobs.cold(out, m.par)
+    return out
 
 
 # --- one unit of a cell ---
@@ -1027,7 +1030,12 @@ class Unit(trays.Orders, R.Machine):
         if not spec.get('home') and (longbed.made(spec['list']) or 'pallets' in spec.get('par', {})):
             # the records know what lay on the bed last and what stands in the disc, the list of jobs does not
             spec = spec | dict(par=spec['par'] | dict(was=s.lay, raised=s.raised, disc=s.disc, worn=s.worn))
-        s.fit(job, spec)
+        old = s.spec
+        try:
+            s.fit(job, spec)
+        except ValueError as e:  # a job that must not run: its sentence says why
+            s.spec = old
+            return str(e)
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
         s.guards, s.regs, s.marks, s.results, s.peak = {}, {}, [], [], {}
@@ -2624,8 +2632,8 @@ class Cell:
         return any(m.doing == QUIET for m in s.m.values() if m.job)
 
     def quiet(s, m):
-        """Nobody else in the cell has work in his hands."""
-        return all(o is m or not o.job or s.staying(o) or s.held(o) for o in s.m.values())
+        """Nobody else in the cell has work in his hands. Two units may want a person at the same moment: they stand, and the one gets him after the other."""
+        return all(o is m or not o.job or s.staying(o) or s.held(o) or s.staying(o, 'person') and not o.moving for o in s.m.values())  # fmt: skip
 
     @staticmethod
     def held(o):
@@ -2633,9 +2641,9 @@ class Cell:
         return bool(o.hold) and o.state == 'READY' and not o.moving
 
     @staticmethod
-    def staying(o):
+    def staying(o, do='stay'):
         L = o.cfg['recipe'].get(o.job, {}).get(str(o.k), ())
-        return o.cooked[1] < len(L) and L[o.cooked[1]]['do'] == 'stay'
+        return o.cooked[1] < len(L) and L[o.cooked[1]]['do'] == do
 
     # --- a person opens a hatch because the job asks for it ---
     def visited(s, m, r):

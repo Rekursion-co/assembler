@@ -1,6 +1,6 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
 C,C,base,turn,1 0 0,0 560 1660,-1000000.0,1000000.0,0,M60F,90.0,18000,36000,4.0,no,0.9,"work, up to 3000 rpm, and an axis for threads",3.64
-Z,Z,base,slide,1 0 0,0 0 0,-200,490,0,M57,10.0,150,300,1.0,no,0.9,"carriage along the work, read by a glass scale",41.743
+Z,Z,base,slide,1 0 0,0 0 0,-200,490,0,M57,10.0,150,300,1.0,no,0.9,"carriage along the work, read by a glass scale",41.742
 X,X,Z,slide,0 1 0,0 0 0,-100,120,0,M42,4.0,100,300,1.0,no,0.9,wheel and turret towards the work,17.562
 B,B,X,turn,0 1 0,5000 0 1660,-90,3,0,M42,9.0,30,60,1.0,no,0.35,"tilts the spindle: lead angle of a thread, upright for the ways of a unit",6.697
 Turret,Turret,X,turn,1 0 0,0 395 1660,-185,125,0,M42,9.0,60,120,1.0,no,0.35,six places. The free one faces the work while the wheel is at work. A slip ring takes the wires of the probe,2.605

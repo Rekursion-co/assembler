@@ -372,7 +372,8 @@ Motors,coat,,coat,cures,,,,before,guard,Oven thermocouple,,bond_C-30,bond_C+20,,
 Motors,coat,,coat,cures,,,,before,wait,the powder cures,{cure_s},,,,
 Motors,grind,,start,,,,,,prove,Suction switch,1,,,,
 Motors,grind,,start,,,,,,guard,Suction switch,1,,,,
-Motors,grind,,grind,stator stands true,,,,before,person,,,,,,"Let the stack on the grinding table cool until a hand can hold it. Scrape the epoxy off both rims, bare steel where the caps sit, and drill the screw holes free with 3.2 if it has some. Push the centring plug of {motor} through the bore into the ring, tighten the two claws, then pull the plug out. Then shut the cell"
+Motors,grind,,grind,stator cools,,,,before,wait,the stator cools,cool_s,,,,
+Motors,grind,,grind,stator stands true,,,,before,person,,,,,,"Hold a hand on the stack on the grinding table: it has to be as cold as the table. If it is warmer, wait. Scrape the epoxy off both rims, bare steel where the caps sit, and drill the screw holes free with 3.2 if it has some. Push the centring plug of {motor} through the bore into the ring, tighten the two claws, then pull the plug out. Then shut the cell"
 Motors,grind,M42.*|M57.*,grind,stator goes to the winding table,gone,,,before,person,,,,,,Take the claws off and stand the ground stator on the winding table. Put a glued rotor of {motor} on its arbor into the ring of the grinder and tighten the screw at its side. Then shut the cell
 Motors,grind,M[136].*|M20,grind,stator goes to the winding table,gone,,,before,person,,,,,,Take the claws off and stand the ground stator on the winding table. Then shut the cell
 Motors,grind,,grind,wheel in|wheel beside the rotor,,,,before,spin,Spindle motor speed,18000,,,,

@@ -1,7 +1,8 @@
 """Can the motor cell build our own motors? The loose parts, the played moves and the stops of the cell against the papers of the motors.
 
 ownmotorcheck.py asks it. It reads the tables of the cell, not the programs that wrote them, and the motors from their sheets and from the tables of the magnetic calculation.
-Six questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test with its plates and its voltage, the epoxy on the rims, and the seats of the two force buttons.
+Nine questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test with its plates and its voltage, the epoxy on the rims, the seats of the two force buttons,
+the time in which a stator cools before the wheel comes, how far the strip moves on between two sheets, and the places in the cells, the machines and the extractor where our motors stand.
 """
 
 import collections as C, csv, json, math, pathlib, re, sys
@@ -9,6 +10,16 @@ import collections as C, csv, json, math, pathlib, re, sys
 H = pathlib.Path(__file__).resolve().parents[1]
 f = lambda v: float(v or 0)
 SHARES = {'M42P': 'M42', 'M60S': 'M60F', 'M15L': 'M15'}  # these stand on the ring of another frame with the same bore
+PLACED = (
+    'M42',
+    'M42B',
+    'M42P',
+    'M57',
+    'M57B',
+    'M60',
+    'M60B',
+    'M60F',
+)  # square motors that a cell or the extractor screws on by their front
 STOCK = 0.05  # mm on the radius that the grinder takes
 BUTTON, TALL = (
     'force button F1 44 N',
@@ -43,9 +54,48 @@ def read():
         work={w[2]['motor']: w[2] for w in q['work'] if not w[1].startswith('test ')},
         torque={r['motor']: r for r in rd('Control/cells/torque.csv')},
         values=q['values'],
+        cools=q['cools'],
+        strip_wide=f(re.search(r"'(\d+) mm wide", (H / 'src/first_order.py').read_text(encoding='utf-8'))[1]),
         sheets_of_the_cell=(H / 'Motors/build/cut_list.csv').read_text(encoding='utf-8-sig'),
         pieces={(r['motor'], r['piece']): r for r in rd('Motors/data/pieces.csv')},
+        cooling={r['motor']: r for r in rd('Motors/data/cooling.csv')},
+        process={
+            r['name']: f(r['value']) for r in rd('Motors/inputs/process.csv') if re.fullmatch(r'[\d.]+', r['value'])
+        },
+        stations=rd('Motors/inputs/stations.csv'),
+        slot=[float(v) for v in re.search(r'f\.bx\(-([\d.]+), \1, -30, 30, ([\d.]+), ([\d.]+)\)', (H / 'src/units.py').read_text(encoding='utf-8')).groups()],  # fmt: skip
+        places=standing(),
     )
+
+
+def standing():
+    """Every motor of ours in the drawings of the cells and of the extractor: {(cell, name): (kind, shapes, screws, shapes of all others)}."""
+    out = {}
+    for d in sorted(H.glob('*/data/shapes.csv')):
+        c = d.parents[1].name
+        P = {r['name']: r['material'] for r in rd(f'{c}/data/parts.csv')}
+        if not {*PLACED} & {*P.values()}:
+            continue
+        S = C.defaultdict(list)
+        for r in rd(f'{c}/data/shapes.csv'):
+            S[r['name']].append(r)
+        V = C.defaultdict(list)
+        for r in rd(f'{c}/data/screws.csv'):
+            V[r['parts'].split(' + ')[-1]].append(r)
+        for n, k in P.items():
+            if k in PLACED:
+                out[c, n] = k, S[n], V[n], S
+    return out
+
+
+def edge(r):
+    """Lowest and highest corner of one line of shapes.csv."""
+    lo, hi = [min(f(r[a + '0']), f(r[a + '1'])) for a in 'xyz'], [max(f(r[a + '0']), f(r[a + '1'])) for a in 'xyz']
+    if r['shape'] == 'rod':
+        k = max(range(3), key=lambda i: hi[i] - lo[i])
+        for i in {0, 1, 2} - {k}:
+            lo[i], hi[i] = lo[i] - f(r['r']), hi[i] + f(r['r'])
+    return lo, hi
 
 
 def bar(X, name, what='add'):
@@ -92,6 +142,8 @@ def cells(X, say):
                 say(c, 'nobody is told to scrape the epoxy off the rims')
             if 'centring plug' not in t:
                 say(c, 'nobody is told to set the stator true')
+        cold(X, say, c, at, stop)
+        strip(X, say, c, m, L)
         # 2 the joining table and 4 the test
         if at('driver over a screw') is not None:
             riser(X, say, c, k, m, L, at, join, stop)
@@ -101,6 +153,7 @@ def cells(X, say):
         if not any(r[1] == 'turns fast' for n in (k, f'test {k}') for r in W.get(n, ())):
             say(k, 'the cell never tests it')
     pads(X, say)
+    places(X, say)
     store(X, say)
     buttons(X, say)
     # 5 the steps of every kind that gets caps
@@ -116,6 +169,97 @@ def cells(X, say):
         n = [r['with'] for r in S[a:b] if 'claws M4' in r['with']]
         if not (n and 4 <= f(re.search(r'M4 x (\d+)', n[0])[1]) - f(X['pieces'][X['core'](k), 'stator']['high']) - 1 <= 14):  # fmt: skip
             say(k, 'the claws do not hold the stator on its ring')
+
+
+def cold(X, say, c, at, stop):
+    """7 the stator comes from the oven with 200 °C, and hot its bore is wider. It waits on the grinding table."""
+    i, j, k = at('cures'), at('stator cools'), at('stator stands true')
+    if i is None or j is None or k is None or not i < j < k:
+        return say(c, 'the stator does not cool between the oven and the wheel')
+    need = f(X['cooling'].get(c, {}).get('seconds'))
+    if not need:
+        return say(c, 'nobody has calculated how long its stator cools')
+    if 'cold' not in stop(c, 'grind', 'stator stands true'):
+        say(c, 'nobody is told to feel whether the stator is cold')
+    if not any(r['what'] == 'stator cools' and r['do'] == 'wait' and r['value'] == 'cool_s' for r in X['rules']):
+        say(c, 'the control program does not wait for the stator to cool')
+    got = f(X['cools'].get(c))
+    if got < need - 0.5:
+        say(c, f'the control program lets the stator cool {got:g} s, and it needs {need:g}')
+    # a rough count, without the program that wrote the table: one lump of steel, 16 W/(m2 K) for still air and radiation, and 40 % off for a doubt
+    p, q = X['process'], X['pieces'][c, 'stator']
+    wide, high = 2 * f(q['half']), f(q['high'])
+    skin = (0.6 * wide**2 + 4 * wide * high) * 1e-6
+    least = 0.6 * f(q['kg']) * 460 / (16 * skin) * math.log((200 - p['cell_C']) / (p['grind_C'] - p['cell_C']))
+    if need < least:
+        say(c, f'{need:g} s are too short for its stator, a rough count gives {least:.0f} at least')
+
+
+def strip(X, say, c, m, L):
+    """8 how far the feed roll moves the strip on: a sheet that lies over the hole of the one before is not whole, and a long way is waste."""
+    roll = 2 * max(r['r'] for r in X['cellshapes']['Feed roll'] if r['what'] == 'add')
+    way = lambda deg: math.pi * roll * deg / 360
+    half, core = m['half'], m['rotor'] if 'rotor' in m else m['flat']
+    for r in L:
+        if r[1] == 'strip moves on' and not 1.5 < way(r[2]['Cut feed']) - half - core < 4:
+            say(
+                c,
+                f"the strip moves on {way(r[2]['Cut feed']):.1f} mm, its sheets of stator and rotor need {half + core + 2:.1f}",
+            )
+    for k, p in X['work'].items():
+        if X['core'](k) == c and not 1.5 < way(p['feed_same']) - 2 * half < 4:
+            say(k, f"the strip moves on {way(p['feed_same']):.1f} mm, two sheets of its stator need {2 * half + 2:.1f}")
+    if (
+        f(next(r for r in X['cellparts'].values() if r['name'] == 'Coil hub')['size'].split('x')[0])
+        < X['strip_wide'] - 0.1
+    ):
+        say(c, 'the strip on the order is wider than the hub of its coil')
+
+
+def places(X, say):
+    """9 where our motors stand: drawn as large as they are, screws that end before the winding, nothing else in their place, and the room at the places that no cell draws."""
+    F = {r['motor']: r for r in X['front']}
+    for (c, n), (kind, S, V, others) in X['places'].items():
+        q, who = F[kind], f'{c}: {n}'
+        body = next((edge(r) for r in S if r['what'] == 'add' and r['shape'] == 'box'), None)
+        if body is None:
+            say(kind, f'{who} is drawn round')
+            continue
+        L = [b - a for a, b in zip(*body)]
+        k = min(range(3), key=lambda i: abs(L[i] - f(q['long'])))
+        if abs(L[k] - f(q['long'])) > 0.15 or any(abs(L[i] - f(q['wide'])) > 0.2 for i in range(3) if i != k):
+            say(kind, f'{who} is drawn as {" x ".join(f"{v:g}" for v in L)}, the motor has {q["wide"]} x {q["wide"]} x {q["long"]}')  # fmt: skip
+        for s in V:
+            way = [f(v) for v in s['way'].split()]
+            if way[k]:
+                tip = f(s['xyz'[k]]) + way[k] * (f(s['long']) + f(s['sink']))
+                deep = tip - body[0][k] if way[k] > 0 else body[1][k] - tip
+                if deep > f(q['screw_in']) + 0.05:
+                    say(kind, f'{who}: a screw goes {deep:.1f} into the cap, {q["screw_in"]} are allowed')
+        own = [edge(r) for r in S if r['what'] == 'cut']
+        for m, R in others.items():
+            if m == n:
+                continue
+            holes = own + [edge(r) for r in R if r['what'] == 'cut']
+            for r in R:
+                if r['what'] != 'add' or f(r['inner']):
+                    continue
+                lo, hi = edge(r)
+                a, b = [max(u, v) + 0.06 for u, v in zip(lo, body[0])], [min(u, v) - 0.06 for u, v in zip(hi, body[1])]
+                if all(u < v for u, v in zip(a, b)) and not any(all(p <= u and v <= t for p, t, u, v in zip(*h, a, b)) for h in holes):  # fmt: skip
+                    say(kind, f'{who} and {m} are in the same place')
+                    break
+    # the heads of two machines: a slot that is open at two sides
+    half, low, high = X['slot']
+    for r in X['replaces']:
+        q = F.get(r['made'])
+        if r['bought'].startswith('17HS08') and (f(q['long']) > high - low - 0.5 or f(q['wide']) > 2 * half - 0.5):
+            say(r['made'], f"does not go into the slot of the two heads, {2 * half:.1f} x {high - low:.1f}")
+        for s in X['stations']:
+            if s['kind'] == r['kind'] and r['made'] in PLACED:
+                left = f(s['room_mm']) - f(s['extra_mm']) - f(q['long'])
+                if left < 1:
+                    say(r['made'], f"{s['kind']}: {left:.1f} mm are left behind the motor, 1 at least")
 
 
 def cups(X, say, c, m, L, at, stop):
@@ -516,6 +660,38 @@ def plants(plant):
     plant('a pad 0.5 mm above the button', shape('Wire pad', 1, z0=0.5), 'pad does not lie')
     plant('a lip 0.5 mm farther away', shape('Load seat', 1, x1=-0.5), 'more than 66 N')
     plant('a lip that the arm always meets', shape('Load seat', 1, x1=0.3), 'more than 66 N')
+    # 7 the hot stator
+    plant(
+        'a stator that comes hot to the wheel',
+        way('M42', lambda r: None, named('stator cools')),
+        'does not cool between',
+    )
+    plant('a wait after the wheel', way('M57', lambda r: (r[0], 'stator stands true', *r[2:]) if r[1] == 'stator cools' else (r[0], 'stator cools', *r[2:]), named('stator cools', 'stator stands true')), 'does not cool between')  # fmt: skip
+    plant('half the time to cool', lambda Y: Y['cools'].update(M57=Y['cools']['M57'] / 2), 'lets the stator cool')
+    plant('a table that says a third', lambda Y: [Y['cools'].update(M42=1460), Y['cooling']['M42'].update(seconds='1460')], 'too short for its stator')  # fmt: skip
+    plant('a control program that does not wait', lambda Y: Y.update(rules=[r for r in Y['rules'] if r['what'] != 'stator cools']), 'does not wait for the stator')  # fmt: skip
+    plant(
+        'nobody feels whether it is cold', unsaid('stator stands true', '(?i)cold', 'clean'), 'feel whether the stator'
+    )
+    # 8 the strip
+    plant('one feed for all motors', way('M57', lambda r: (*r[:2], {'Cut feed': 260.0}, *r[3:]), named('strip moves on')), 'the strip moves on')  # fmt: skip
+    plant('two sheets of the stator too close', par('M60', feed_same=300.0), 'two sheets of its stator')
+    plant('a strip wider than its coil', lambda Y: Y.update(strip_wide=72.0), 'wider than the hub')
+
+    # 9 the places of our motors
+    def there(c, n, **d):
+        def go(Y):
+            next(r for r in Y['places'][c, n][1] if r['shape'] == 'box' and r['what'] == 'add').update(d)
+
+        return go
+
+    plant('the extractor with a round motor', there('Extractor', 'Fan motor', shape='rod', r='29.8'), 'is drawn round')
+    plant('a motor of 77 mm in the extractor', there('Extractor', 'Fan motor', z1='683'), 'is drawn as')
+    plant('screws of 14 mm in its cap', lambda Y: [r.update(long='14') for r in Y['places']['Extractor', 'Fan motor'][2]], 'into the cap')  # fmt: skip
+    plant('no pocket under the motor of the rest', lambda Y: [r.update(what='') for r in Y['places']['Lathe', 'Rest motor'][3]['Rest arm'] if r['what'] == 'cut'], 'in the same place')  # fmt: skip
+    plant('no pocket under the motor of the jaws', lambda Y: [r.update(what='') for r in Y['places']['Gauge', 'Grip motor'][3]['Gripper plate'] if r['z0'] == '1678.5'], 'in the same place')  # fmt: skip
+    plant('a slot of 26 mm in the two heads', lambda Y: Y.update(slot=[21.6, 692.2, 718.2]), 'slot of the two heads')
+    plant('22 mm for the board of the station', lambda Y: [r.update(extra_mm='22') for r in Y['stations'] if r['kind'] == 'station turner'], 'left behind the motor')  # fmt: skip
     # 5 the epoxy on the rims
     plant('nobody scrapes the epoxy', step('M42', '(?i)scrape', 'look at'), 'takes the epoxy off')
     plant('no stop between oven and wheel', way('M57', lambda r: None, named('stator stands true')), 'between the oven and the wheel')  # fmt: skip

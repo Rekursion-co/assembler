@@ -11,7 +11,7 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. Its fibre stands still, and three mirrors guide the beam to the moving head. A magnet lifts each sheet onto its stack. Scrap falls into a drawer that a person pulls out at the front.
 2. **Press.** Two hot plates bond the stack with 2.6 kN at 225 °C. The sheet comes with a varnish that glues.
 3. **Coat.** The hot stator dips into epoxy powder, which becomes the insulation of the slots. The oven cures it for 30 minutes.
-4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person scrapes the epoxy off both rims first and sets the stator true with a plug.
+4. **Cool and grind.** The stator comes from the oven with 200 °C and stands on the grinding table until it has 30 °C: 73 minutes for the M42, 19 to 101 for the others. The cell works on other motors meanwhile. Then a small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person feels that the stator is cold, scrapes the epoxy off both rims and sets it true with a plug before the wheel comes.
 5. **Wind.** A hollow needle lays the wire from slot to slot.
 6. **Join.** A person puts in the rotor with its magnets, the bearings and the caps. The cell turns the four screws. The motor stands on a riser with its shaft down.
 7. **Test.** The cell looks for a leak between winding and stack. Then a second motor turns the new one at two speeds, and the cell reads the voltage that it gives. A motor with a fifth less torque gives a fifth less voltage. A force button shows how hard it turns. A loose lead joins the plug of the motor to the six pins of the station.
@@ -60,14 +60,15 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 What a builder should know first:
 
 - **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 12 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
-- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
+- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits a day for its rotor. The plan counts that day.
 - **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates and half couplings for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
 - **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. The sheets show the pocket for the board, the magnets on the nut and where the boards of the gear, the gripper and the label roller lie.
+- **A hot stator must not meet the wheel.** At 200 °C its bore is 0.03 to 0.04 mm wider on the radius for the larger motors, and the air gap is 0.06. No sensor feels its temperature: the program waits the calculated time, and a person holds a hand on it.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
-- **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30.5 with its drive board and not 27. The cells draw them in their real size. Still to look at: the extractor (M60F) and three places of the M42P in the machines.
+- **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30.5 with its drive board and not 27. The cells draw them in their real size. The extractor does too. The M42P goes into the slot of the two machine heads with 0.9 mm to spare. The winding station leaves 20 mm behind it for a drive board that nobody has drawn yet.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
 
 ## What the simulation shows
@@ -76,8 +77,8 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 7,427 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
-| How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
+| Does anything in the cell collide? | No, in 7,440 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
+| How long does one set take? | 23.6 days with 8 % scrap. The goal is 27 days. The first set of a new cell takes 31, because the glue of the first rotor of each kind needs a day. The grinding table sets the pace, because the stators cool on it: it is busy for 94 % of the time |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. Its motors save up to US$4,900 of bought parts in a line, counted from the parts lists in made/, so it pays for itself after about 1.9 lines. The goal was 1.5 |
@@ -135,6 +136,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | [inputs/](inputs) | Change these: motors, what they replace, process values, prices |
 | `src/cell.py`, `src/kit.py` | Parts, screws and axes of the cell |
 | `src/program.py` | Every move for each motor |
+| `src/cooling.py` | How long a stator cools on the grinding table: [cooling.csv](data/cooling.csv) |
 | `src/around.py` | What stands beside the cell |
 | `src/draw.py` | The picture above |
 | [made/](made) | Drawings, parts and steps of the motors. Generated, do not change |
@@ -147,6 +149,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 
 ```sh
 python design/Motors/src/program.py --check            # writes parts and moves again
+python design/Motors/src/cooling.py --test             # plants mistakes in the cooling and looks whether they are noticed
 python design/src/ownduty.py                           # what pumps, gears, fans and grippers give
 python design/src/cabinetwarm.py                       # how warm the cabinets get
 python design/src/ownmotors.py                         # draws the motors, needs FreeCAD, about 8 minutes
