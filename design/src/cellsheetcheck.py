@@ -595,6 +595,11 @@ def sheet(t, s):
             + [(c, c.inner) for c in q.plus if c.round and c.inner]
             + [(c, -c.r) for c in q.plus if c.round]
         )
+        # small bars of a printed part may stand in one line with their number: they come out of the STEP file
+        free = p.make == 'print' and next((m for x in s.other if (m := re.match(r'(\d+) small bars make its free shape', x['what']))), None)
+        small = sum(c.round and c.r < 2.5 for c in q.plus)
+        if free and int(free[1]) != small:
+            say(f'{free[1]} small bars on the sheet, the cell has {small}')
         for c, r in rounds:
             if c.axis is None:
                 P = c.a + np.outer(np.linspace(0, c.len, 50), c.v) + (abs(r) + 0.1) * np.cross(c.v, np.eye(3)[int(np.argmin(abs(c.v)))]) / np.linalg.norm(np.cross(c.v, np.eye(3)[int(np.argmin(abs(c.v)))]))  # fmt: skip
@@ -630,7 +635,7 @@ def sheet(t, s):
                     P[:, i], P[:, j] = c.a[i] + (r - 0.05) * np.cos(g), c.a[j] + (r - 0.05) * np.sin(g)
                     on &= ~q.metal(P)
                 seen |= on.mean() > 0.55
-            if seen and not fit:
+            if seen and not fit and not (free and -2.5 < r < 0):
                 say(f"no line for the {'bore' if r > 0 else 'round'} Ø{2 * abs(r):g} along {'xyz'[c.axis]}")
         for c in q.lone:
             if c.round:
@@ -2287,6 +2292,10 @@ def drawn_faults(S, t):
     yield 'a hole without a cross on the drawing', s2, lambda d: rewrite(
         d, s2.number - 1, d[s2.number - 1].read_contents().replace(b'.72 0 0 RG S', b'.45 .45 .45 RG S')
     )
+    s9 = next((s for s in S if re.search(r'\d+ small bars make', ' '.join(x['what'] for x in s.other))), None)
+    if s9:
+        n = re.search(r'(\d+) small bars make', ' '.join(x['what'] for x in s9.other))[1]
+        yield 'a printed wheel with one bar too few', s9, lambda d: swap(d, s9.number - 1, f'{n} small bars', f'{int(n) - 1} small bars')  # fmt: skip
     # not one whose number stands at the end of a line, alone
     some = [s for s in S if len(s.group) > 1 and any(one_more(s)[0] in x for x, _ in s.spans)]
     s3 = (some or S)[0]

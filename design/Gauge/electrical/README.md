@@ -20,7 +20,7 @@ In front of them stands FB40, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 Control box: 3 W of heat, 33.9 °C inside at 30 °C in the room with 0 fan(s). Limit 45 °C.
 
-These found no room there and stand in the cells cabinet: Air pump motor drive, Brush motor drive, Cutter motor drive, Fan drive, G1, G2, G3, M1, M4, M5, M6, M7, U1, U2.
+These found no room there and stand in the cells cabinet: Air pump drive, Brush motor drive, Cutter motor drive, Fan drive, G1, G2, G3, M1, M4, M5, M6, M7, U1, U2.
 
 ## Safety circuit
 

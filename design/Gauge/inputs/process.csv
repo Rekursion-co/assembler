@@ -83,7 +83,7 @@ spread,6,x,"tolerance over one sigma of the parts that are made: 6 means that 27
 taken_again,0.12,share,"a size is given to the cell only if fewer good parts than this come back to a person"
 ball_least_mm,3.5,mm,smallest bore for the ball
 deep_mm,40,mm,longest way of the stem into a bore
-suction_m3h,40,m3/h,at the two nozzles
+suction_m3h,25,m3/h,"at the two nozzles with a loaded filter: what the own wheel of 108 mm pulls through a hose of 32 mm, Motors/inputs/air.csv, duty gauge"
 dust_limit,7.5,g/m3,a quarter of the lowest amount of aluminium dust in air that can burn (30 g/m3)
 brush_mm3,2,mm3,what the brush takes off at one corner
 lead_mm,2,mm,lead of the screw of the jaws

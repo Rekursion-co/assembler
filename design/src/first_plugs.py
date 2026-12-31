@@ -12,7 +12,8 @@ from first_places import f, owner, table
 THICK = 0.5  # mm2, the thickest wire for the contacts of D4 and R1: Molex 43030-0001
 SENSOR = (0.13, 0.33)  # mm2, spring terminals of T1 and G1
 MODULAR = {'1': 'T+', '2': 'T-', '3': 'R+', '6': 'R-'}  # network socket of a bought drive
-ANALOG = {'T1': '0 to 5 V', 'G1': 'OUT'}
+SHINE = ('Gap eye0',)  # the half of a pair that only shines, by its head in electronics/G1/holders/holders.csv
+ANALOG = {'T1': '0 to 5 V', 'G1': 'OUT', 'I1': 'S', 'F1': 'OUT'}
 
 
 @functools.cache
@@ -170,7 +171,7 @@ def rails(P, X):
 
 
 def sensors(P, X):
-    """T1 and G1: the terminal of the sensor against what the board reads there, and as many as the order buys."""
+    """T1, G1, I1 and F1: the terminal of the sensor against what the board reads there, and as many as the order buys."""
     bad = []
     S = X['Electrical/own_sensors.csv']
     use = {(r['rail'], r['board'], r['socket'], r['pin']): r for r in table('../electronics/R1/use.csv')}
@@ -184,7 +185,7 @@ def sensors(P, X):
             continue
         have[r['ours']].add((r['rail'], r['sensor']))
         net = n.get((r['plug'], r['pin']), '')
-        want = '24 V' if net.startswith('L24') else '0 V' if net == 'GND' else 'none' if 'sender' in r['sensor'] else ANALOG[r['ours']]  # fmt: skip
+        want = '24 V' if net.startswith('L24') else '5 V' if net.startswith('V5') else '0 V' if net == 'GND' else 'none' if 'sender' in r['sensor'] or r['sensor'] in SHINE else ANALOG[r['ours']]  # fmt: skip
         if t != want:
             bad.append(f'{where} ends at {t} and has to end at {want}')
         thick = wire_of(r['rail'], r['wire'])
@@ -243,6 +244,7 @@ def faults(put, drop):
         ('a gap sensor at its 4 to 20 mA', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='4 to 20 mA'), ours='^T1$', core='^3$')),  # fmt: skip
         ('a gate with 24 V and zero interchanged', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='0 V'), ours='^G1$', core='^1$')),  # fmt: skip
         ('a core of a sender on its missing output', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='OUT'), sensor_terminal='^none$')),  # fmt: skip
+        ('an input on the gate of N13 that only shines', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='OUT'), sensor='^Gap eye0$', core='^3$')),  # fmt: skip
         ('a gate that nobody connects', lambda Y: [drop(Y, E + 'own_sensors.csv', sensor='^N02-41 Beam sender$') for _ in range(3)]),  # fmt: skip
         ('one own sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='3'), part_number='^T1$')),
     ]

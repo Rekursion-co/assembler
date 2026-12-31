@@ -233,10 +233,10 @@ def table(c, plate, end):
     p = c.add('X motor plate', g, box(1752, 1760, y - 33, y + 33, 2341, 2424), 'mill', AL, cut=[rod('x', y, z, 19.2, 1751, 1761)])  # fmt: skip
     for d in (-24, 24):
         c.screw('M6', 20, (1760, y + d, 2351), (-1, 0, 0), [p, end])
-    m2 = c.buy('X motor', g, [box(1760, 1835, y - 28.2, y + 28.2, z - 28.2, z + 28.2), rod('x', y, z, 4, 1739, 1760)], 'M57')  # fmt: skip
+    m2 = c.motor('X motor', g, 'M57', 'x', (y, z), 1760, -1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
-            c.screw('M5', 12, (1752, y + a, z + d), (1, 0, 0), [p, m2], sink=5)
+            c.screw('M5', 10, (1752, y + a, z + d), (1, 0, 0), [p, m2], sink=5)
     q = c.buy('X coupling', g, rod('x', y, z, 12.5, 1726, 1751, 4.05), 'coupling')
     c.hold(q, m2, 'clamped on the shaft')
     c.axis('X', m, g, 'slide', (1, 0, 0), (0, 0, 0), -599, 28, 0, 'M57', 10, 'table with the trays. It starts gently, so that the frame and the gauge cell on it stay quiet', speed=100, accel=100)  # fmt: skip
@@ -346,7 +346,7 @@ def carriage(c, beam):
     q = c.add('Y motor plate', g, box(850, 943, 54, 60, 2672, 2728), 'mill', AL, cut=[rod('y', xm, z, 11.2, 53, 61)])
     for d in (-20, 20):
         c.screw('M5', 16, (922, 54, z + d), (0, 1, 0), [q, 'Beam plug south'])
-    o = c.buy('Y motor', g, [box(xm - 21.15, xm + 21.15, 60, 111.2, z - 21.15, z + 21.15), rod('y', xm, z, 2.5, 44, 60)], 'M42')  # fmt: skip
+    o = c.motor('Y motor', g, 'M42', 'y', (xm, z), 60, -1, shaft=16)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 10, (xm + a, 54, z + d), (0, 1, 0), [q, o], sink=0)
@@ -411,10 +411,10 @@ def slide(c, plate, shelf, group, y, name, note):
         v,
         'pushed on it with 0.1 mm of play. Hold the pulley down on it while the pulley is tightened',
     )
-    o = c.buy(T('lift motor'), m, [box(938.9, 981.1, ys - 21.15, ys + 21.15, 2754, 2778), rod('z', 960, ys, 2.5, 2778, 2794)], 'M42P')  # fmt: skip
+    o = c.motor(T('lift motor'), m, 'M42P', 'z', (960, ys), 2778, 1, shaft=16)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 8, (960 + a, ys + d, 2784), (0, 0, -1), [shelf, o], sink=2)
+            c.screw('M3', 8, (960 + a, ys + d, 2784), (0, 0, -1), [shelf, o], sink=1)
     a = c.buy(T('pulley'), m, rod('z', xs, ys, 6.8, 2786, 2794, 2.5), 'pulley GT3 20')
     c.hold(a, v, 'clamped')
     e = c.buy(T('motor pulley'), m, rod('z', 960, ys, 6.8, 2786, 2794, 2.5), 'pulley GT3 20')
@@ -461,10 +461,10 @@ def gripper(c, s, y):
     q = c.add('Grip motor plate', g, [box(XT + 82, XT + 104, y - 22, y + 22, 2578, 2586), box(XT + 100, XT + 104, y - 22, y + 22, 2534, 2578)], 'mill', AL, cut=[rod('x', y, z, 11.2, XT + 99, XT + 105)])  # fmt: skip
     for d in (-14, 14):
         c.screw('M4', 40, (XT + 104, y + d, 2582), (-1, 0, 0), [q, bush, b])
-    o = c.buy('Grip motor', g, [box(XT + 104, XT + 128, y - 21.15, y + 21.15, z - 21.1, z + 21.1), rod('x', y, z, 2.5, XT + 90, XT + 104)], 'M42P')  # fmt: skip
+    o = c.motor('Grip motor', g, 'M42P', 'x', (y, z), XT + 104, -1, shaft=14)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 8, (XT + 100, y + a, z + d), (1, 0, 0), [q, o])
+            c.screw('M3', 6, (XT + 100, y + a, z + d), (1, 0, 0), [q, o], sink=1)
     k = c.buy('Grip coupling', g, rod('x', y, z, 7, XT + 83, XT + 99, 4.05), 'coupling small')
     c.hold(k, o, 'clamped')
     for i, (n, d) in enumerate((('Jaw A', 1), ('Jaw B', -1))):
@@ -502,7 +502,7 @@ def driver(c, s, g, y, name):
         c.screw('M3', 10, (XT + a, y + d, low), (0, 0, 1), [b, r], sink=3.4)
     i = c.buy(T('torque ring'), g, rod('z', XT, y, 13.4, ring + 6, 2580, 12.8), 'torque ring')
     c.hold(i, r, 'four foil gauges glued on the thin tube at 45 degrees, wired as a full bridge')
-    o = c.buy(T('motor'), g, box(XT - 21, XT + 21, y - 21, y + 21, 2625, 2676.2), 'M42')
+    o = c.motor(T('motor'), g, 'M42', 'z', (XT, y), 2625, -1, shaft=0)
     c.hold(o, q, 'four long M3')
     return q, b
 
@@ -658,7 +658,7 @@ def puller(c, tubes):
     q = c.add('Pull motor plate', g, box(1160, 1218, 812, 856, 2574, 2580), 'mill', AL, cut=[rod('z', XL, 834, 11.2, 2573, 2581)])  # fmt: skip
     for y in (822, 846):
         c.screw('M4', 16, (1166, y, 2580), (0, 0, -1), [q, f])
-    o = c.buy('Pull motor', g, [box(XL - 21.15, XL + 21.15, 834 - 21.15, 834 + 21.15, 2580, 2631.2), rod('z', XL, 834, 2.5, 2562, 2580)], 'M42')  # fmt: skip
+    o = c.motor('Pull motor', g, 'M42', 'z', (XL, 834), 2580, -1, shaft=18)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 10, (XL + a, 834 + d, 2574), (0, 0, 1), [q, o])
@@ -698,7 +698,7 @@ def shutter(c, front):
     x, y = WHEEL
     b = c.add('Shutter bracket', g, box(1370, 1421, 50, 96, 2524.5, 2530), 'mill', AL, cut=[rod('z', x, y, 11.2, 2523, 2531)])  # fmt: skip
     c.hold(b, 'Puller post south', 'welded')
-    o = c.buy('Shutter motor', g, [box(x - 21.1, x + 21.1, y - 21.15, y + 21.15, 2530, 2581.2), rod('z', x, y, 2.5, 2510, 2530)], 'M42')  # fmt: skip
+    o = c.motor('Shutter motor', g, 'M42', 'z', (x, y), 2530, -1, shaft=20)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 6, (x + a, y + d, 2524.5), (0, 0, 1), [b, o], sink=2.9)

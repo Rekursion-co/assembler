@@ -1,0 +1,262 @@
+"""What each place asks of our own pumps, gears, fans, grippers and rollers, and what the drawn thing gives by calculation. Nothing here has been measured.
+
+python src/ownduty.py           writes Motors/made/duty.csv
+python src/ownduty.py --check   says whether the saved file belongs to the newest sizes, and whether inputs/drive_times.csv has the speeds of the drawn gear and gripper
+
+The needs stand in Motors/inputs/own_duty.csv with the file that they come from. The sizes come from ownheads.py, the torque from Motors/data/motors.csv (the unlucky motor)."""
+
+import csv, functools, io, math, pathlib, sys
+
+sys.dont_write_bytecode = True
+import ownheads as h, ownparts
+
+H = pathlib.Path(__file__).resolve().parents[1]
+rd = ownparts.rd
+f = float
+AIR, GAS, WARM, HEAT = 101325.0, 287.0, 305.0, 1.4  # Pa, J/kg K, K, cp/cv
+WATER, THICK = 1000.0, 1e-3  # kg/m3, Pa s
+GIVE = 0.88  # part of the swept room that is left when the rubber gives way: assumption
+OUT = H / 'Motors/made/duty.csv'
+
+
+def torque(motor, rpm):
+    """Nm of the unlucky motor at this speed. Beyond the last point of its curve: nothing."""
+    P = [tuple(map(f, p.split(':'))) for p in next(r for r in rd('Motors/data/motors.csv') if r['motor'] == motor)['curve_unlucky'].split()]  # fmt: skip
+    for (a, x), (b, y) in zip(P, P[1:]):
+        if a <= rpm <= b:
+            return x + (y - x) * (rpm - a) / (b - a)
+    return 0.0
+
+
+# ---------------------------------------------------------------- pump
+
+
+def hole(p, q, size):
+    """kg/s of air through a hole from p to q."""
+    r = max(q / p, 0.528)
+    return 0.62 * size * p * math.sqrt(2 * HEAT / ((HEAT - 1) * GAS * WARM) * max(0.0, r ** (2 / HEAT) - r ** ((HEAT + 1) / HEAT)))  # fmt: skip
+
+
+@functools.lru_cache(None)
+def air(kind, rpm, low, high):
+    """L/min of free air and the highest torque on the shaft, for a pump between two pressures (Pa). Time steps over six turns, the last one counts."""
+    q, A = h.PUMP[kind], h.area() * 1e-6
+    e, room, size, n = q['throw'] * 1e-3, h.dead(kind) * 1e-9, 4 * math.pi * (h.HEAD['hole'] * 1e-3) ** 2, 1.2
+    w, N = rpm / 60 * 2 * math.pi, 1500
+    dt, p, a = 2 * math.pi / w / N, low, 0.0
+    for turn in range(6):
+        out, most = 0.0, 0.0
+        for _ in range(N):
+            v, dv = room + A * e * (1 - math.cos(a)), A * e * math.sin(a) * w
+            i = o = 0.0
+            if low - p > 300:  # a tongue opens at 3 mbar and stands wide open at 9
+                i = hole(low, p, size * min(1.0, (low - p - 300) / 600 + 0.15))
+            elif p > low:
+                i = -hole(p, low, 0.02e-6)
+            if p - high > 300:
+                o = hole(p, high, size * min(1.0, (p - high - 300) / 600 + 0.15))
+            elif high > p:
+                o = -hole(high, p, 0.02e-6)
+            p = max(500.0, p + (n * GAS * WARM * (i - o) - n * p * dv) / v * dt)
+            a += w * dt
+            out += o * dt
+            most = max(most, -(p - AIR) * A * e * math.sin(a))
+    return out * rpm / (AIR / (GAS * 293)) * 1000 * GIVE, most
+
+
+def stalls(kind):
+    """bar over the room at which the motor cannot turn the shaft any more, when the outlet is shut. Water stops it in the middle of a stroke.
+    Air gives way until the rod is nearly up, where the pin has the better lever: so it stops later, and the higher of the two counts."""
+    e, A, T = h.PUMP[kind]['throw'] * 1e-3, h.area() * 1e-6, torque('M36', 0)
+    wet = T / (A * e) / 1e5
+    dry = next(b / 20 for b in range(10, 120) if air(kind, 600, AIR, AIR + b * 5e3)[1] >= T)
+    return max(wet, dry)
+
+
+def water(kind, rpm, before, behind, load, soft=0.3):
+    """L/min and highest torque with water: hoses as moving masses, soft hose as a spring. before, behind: metres of hose of 6 mm. load: Pa at Q in L/min."""
+    e, A = h.PUMP[kind]['throw'] * 1e-3, h.area() * 1e-6
+    size, d = 4 * math.pi * (h.HEAD['hole'] * 1e-3) ** 2, 6e-3
+    a, w, dt = math.pi * d * d / 4, rpm * 2 * math.pi / 60, 4e-6
+    k = 1.5
+    give = lambda m: 2 * math.pi * 9e-6 * m / 2.5e6 * ((k * k + 1) / (k * k - 1) + 0.5)  # m3/Pa of silicone hose 6 x 9
+
+    def rub(Q, m):
+        v = Q / a
+        if abs(v) < 1e-9:
+            return 0.0
+        re = abs(v) * d * WATER / THICK
+        return (64 / re if re < 2300 else 0.3164 / re**0.25) * m / d * 0.5 * WATER * v * abs(v)
+
+    p = ps = pd = Qs = Ql = th = 0.0
+    N, got, most, low = int(1.0 / dt), 0.0, 0.0, 0.0
+    for i in range(N):
+        qi = 0.62 * size * math.sqrt(2 * (ps - p) / WATER) if ps > p else 0.0
+        qo = 0.62 * size * math.sqrt(2 * (p - pd) / WATER) if p > pd else 0.0
+        p = max(-97e3, p + (qi - qo - A * e * math.sin(th) * w) / 3e-12 * dt)
+        Qs += (-ps - rub(Qs, before)) / (WATER * before / a) * dt
+        ps = max(-97e3, ps + (Qs - qi) / give(before) * dt)
+        Ql += (pd - rub(Ql, behind) - load(Ql * 6e4)) / (WATER * behind / a) * dt
+        pd += (qo - Ql) / give(soft) * dt
+        th += w * dt
+        if i > N * 2 // 3:
+            got += Ql * 6e4
+            most, low = max(most, -p * A * e * math.sin(th)), min(low, p)
+    return got / (N - N * 2 // 3 - 1) * GIVE, most, low / 1e5
+
+
+def bearing_hours(kind, rpm, newton):
+    """Hours that nine of ten front bearings MR115 of the motor stand, with the pull of the rod outside of them. C = 713 N as in lists of makers."""
+    k = ownparts.build('M36')
+    front, rear = (sum(k[n]['ops'][0][1][3:5]) / 2 for n in ('front_bearing', 'rear_bearing'))
+    arm = -h.HEAD['mid']
+    load = newton * (rear + arm) / (rear - front) * 0.6  # the push swells and falls in each turn
+    return (713 / load) ** 3 * 1e6 / 60 / rpm
+
+
+# ---------------------------------------------------------------- the others
+
+
+def worm(motor_rpm):
+    """Torque at the wheel, speed of the wheel, and the angle of the thread against the angle of friction."""
+    q = h.WORM
+    steep = math.atan(q['pitch'] / (math.pi * q['mid']))
+    rho = lambda mu: math.atan(mu / math.cos(math.radians(30)))
+    eta = math.tan(steep) / math.tan(steep + rho(0.12))
+    return torque('M20', motor_rpm) * q['teeth'] * eta, motor_rpm / q['teeth'], rho(0.08) / steep
+
+
+def grip(newton):
+    """Nm that the motor M15 needs for this force at the end of each finger, with the friction of pins, slots and thread (0.12)."""
+    q, mu = h.GRIP, 0.12
+    down, up, base = q['guide'] - q['tip'], q['cross'] - q['guide'], q['bore'] * 2 / 3
+    side = newton * (1 + 2 * mu * down / base) / (1 - 2 * mu * up / base)
+    along = 2 * side * math.tan(math.atan(q['travel'] / q['wedge']) + math.atan(mu))
+    thread = math.atan(0.5 / (math.pi * 2.675)) + math.atan(mu / math.cos(math.radians(30)))
+    return along * 1.3375e-3 * math.tan(thread) + along * mu * 0.1 * 2e-3
+
+
+def grip_locks():
+    """Angle of friction over the angle of the thread M3 x 0.5, with little friction (0.08). Over 1 it holds without current."""
+    return math.atan(0.08 / math.cos(math.radians(30))) / math.atan(0.5 / (math.pi * 2.675))
+
+
+def fan(kind, rpm, m3h):
+    """Pa that a small printed fan gives at this flow. Two numbers of common small axial fans, taken down by a third to a half for the flat wheel and its gap."""
+    q = h.FAN[kind]
+    tip = math.pi * q['round'] * 1e-3 * rpm / 60
+    a = math.pi / 4 * (q['round'] ** 2 - q['hub'] ** 2) * 1e-6
+    phi = m3h / 3600 / (a * tip)
+    return 0.17 * 0.6 * tip**2 * max(0.0, 1 - (phi / 0.20) ** 1.5)
+
+
+def filter_loss(m3h, side, mats, open_mm2):
+    """Pa through mats of G3 with half their dust, and through the smallest opening behind them."""
+    v = m3h / 3600 / (side * 1e-3) ** 2
+    w = m3h / 3600 / (open_mm2 * 1e-6)
+    return mats * 18.0 * v + 1.5 * 0.6 * w * w
+
+
+def flows(kind, rpm, side, mats, open_mm2):
+    """m3/h where fan and filter agree."""
+    a, b = 1.0, 400.0
+    for _ in range(50):
+        m = (a + b) / 2
+        a, b = (m, b) if fan(kind, rpm, m) > filter_loss(m, side, mats, open_mm2) else (a, m)
+    return a
+
+
+def given():
+    """{key of own_duty.csv: value}: what the drawn thing gives."""
+    g = {}
+    V, L, W = h.PUMP['M36P']['rpm'], h.PUMP['M36A']['rpm'], h.PUMP['M36A']['water']
+    vac = lambda kPa: air('M36P', V, AIR - kPa * 1e3, AIR)
+    g['vacuum_flow'], g['vacuum_deep'] = vac(58)[0], next(v for v in range(90, 40, -1) if vac(v)[0] > 0.2)
+    g['vacuum_torque'] = torque('M36', V) / max(vac(v)[1] for v in (58, 70, 80))
+    g['vacuum_amps'] = 1.2 / ((sum(vac(58)[1:]) * 0.4 * V * 2 * math.pi / 60 / 0.6 + 4) / 24)
+    g['vacuum_bearing'] = bearing_hours('M36P', V, 58e3 * h.area() * 1e-6)
+    jacket = lambda Q: 0.10e5 * Q * abs(Q)
+    a, t, low = water('M36A', W, 0.1, 3.0, jacket)
+    g['water_flow'], g['water_torque'] = a, torque('M36', W) / t
+    a, t, low = water('M36A', W, 0.1, 2.0, lambda Q: 0.25e5 * Q * abs(Q))
+    g['coolant_flow'] = a
+    q, t = air('M36A', L, AIR, AIR + 1.5e5)
+    g['air_flow'], g['air_torque'] = q, torque('M36', L) / t
+    g['air_bearing'] = bearing_hours('M36A', L, 1.5e5 * h.area() * 1e-6)
+    g['shut_pressure'] = 4.0 / stalls('M36A')
+    T, n, lock = worm(2400)
+    g['winch_torque'], g['peel_torque'], g['winch_speed'], g['winch_lock'] = T, T, n, lock
+    g['grip_force'] = next(v / 10 for v in range(300, 0, -1) if grip(v / 10) < torque('M15', 0) / 1.3)
+    g['grip_way'], g['grip_lock'], g['grip_long'] = h.GRIP['travel'], grip_locks(), ownparts.build('A15G').said['long']
+    turns = h.GRIP['wedge'] / 0.5
+    g['grip_time'] = turns / (2400 / 60) + 0.05
+    g['cabinet_flow'] = flows('M36C', 5000, 116, 2, math.pi / 4 * (108**2 - 34**2))
+    g['inlet_flow'] = flows('M36B', 7500, 56, 1, 56.4**2 - 36**2)
+    g['fan_torque'] = torque('M36', 7500) / (g['inlet_flow'] / 3600 * fan('M36B', 7500, g['inlet_flow']) / 0.25 / (7500 * 2 * math.pi / 60))  # fmt: skip
+    g['oven_round'] = 2 * max(p[1][1][1][0] for p in [M for M in ownparts.build('M36H')['wheel']['ops'] if M[1][0] == 'poly'])
+    g['oven_heat'] = hot_end()
+    g['label_pull'] = torque('M20', 60) / 4.7e-3
+    g['tip_torque'] = torque('M20', 60)
+    g['tip_shaft'] = 2.4 + 0.0 + ownparts.build('M20A')['shaft']['ops'][0][1][3] - ownparts.build('M20A').said['long'] - 2.4
+    return g
+
+
+def hot_end(oven=257.0, room=40.0):
+    """°C at the front of the motor over the oven: heat that comes up the steel shaft, and what the fins and the stand give to the air."""
+    shaft = 16.0 * math.pi * 9e-6 / 0.030  # W/K from the hot air to the sleeve, 30 mm of steel shaft in the roof
+    fins = 25.0 * 4 * 2 * math.pi * (0.020**2 - 0.007**2)  # W/K, wind of the turning fins
+    up = 16.0 * math.pi * 6.25e-6 / 0.007 + 0.02  # W/K on the way to the motor, with the air round it
+    motor = 0.12  # W/K from motor and stand to the air
+    a = shaft * oven + fins * room
+    b = shaft + fins
+    s = 1 / (1 / up + 1 / motor)
+    sleeve = (a + s * room) / (b + s)
+    return room + (sleeve - room) * s / motor + 1.5 / motor  # and its own 1.5 W
+
+
+def table():
+    g, out = given(), []
+    for r in rd('Motors/inputs/own_duty.csv'):
+        need, has = f(r['need']), g[r['key']]
+        ok = has >= need if r['rule'] == 'least' else has <= need
+        out.append(dict(kind=r['kind'], key=r['key'], place=r['place'], what=r['what'], rule=r['rule'], need=r['need'], gives=f'{has:.3g}' if has < 1000 else f'{has:.0f}', unit=r['unit'], margin=f"{(has / need if r['rule'] == 'least' else need / has):.2f}", met='yes' if ok else 'NO', need_is=r['need_is'], source=r['source'], how=r['how']))  # fmt: skip
+    return out
+
+
+def times(g):
+    """inputs/drive_times.csv, the times of the program of the line, against what the drawn things give. A shutter may be up to 3 % faster than its line says, but not slower."""
+    bad = []
+    for r in rd('inputs/drive_times.csv'):
+        if r['drive'] == 'M20G':
+            has, start = g['winch_speed'] / 60 * math.pi * f(r['drum_mm']), 0.2
+        else:
+            has, start = h.GRIP['travel'] / (g['grip_time'] - 0.05), 0.05
+        if not 0.97 * has <= f(r['mm_s']) <= has + 0.05 or f(r['start_s']) < start:
+            bad.append(f"{r['axis']}: the table says {r['mm_s']} mm/s, {r['drive']} gives {has:.1f}")
+    return bad
+
+
+def main():
+    R = table()
+    slow = times(given())
+    s = io.StringIO()
+    w = csv.DictWriter(s, R[0], lineterminator='\n')
+    w.writeheader()
+    w.writerows(R)
+    bad = [r for r in R if r['met'] != 'yes']
+    still = {r['made'] for r in rd('Motors/inputs/replaces.csv') if r['first_line'] == 'buy'}
+    wrong = [r for r in bad if r['kind'] not in still]  # what misses a need may not take the place of the bought thing
+    if '--check' in sys.argv:
+        old = OUT.read_text(encoding='utf-8') if OUT.exists() else ''
+        print(f"duty of our own pumps, gears and fans: {len(R)} needs, {len(bad)} not met, {len(wrong)} of them in a kind that the first line makes, {len(slow)} times of the program that do not fit" + ('' if old == s.getvalue() else ', the saved table is old'))  # fmt: skip
+        print(*slow, sep='\n', end='\n' * bool(slow))
+        return bool(wrong or slow) or old != s.getvalue()
+    OUT.write_text(s.getvalue(), encoding='utf-8', newline='\n')
+    for r in R:
+        print(f"{r['kind']:5} {r['what'][:60]:60} {r['rule']} {r['need']:>7} has {r['gives']:>7} {r['unit']:6} x{r['margin']} {r['met']}")
+    print(*slow, sep='\n', end='\n' * bool(slow))
+    return bool(wrong or slow)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

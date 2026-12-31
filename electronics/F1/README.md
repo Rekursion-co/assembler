@@ -35,7 +35,8 @@ The error of a bought FX29 without a tare is larger: its zero may lie anywhere f
 ## How it is fitted
 
 - **The force goes from the button through the cap into its foot ring, never through the board.** The ring of 16 to 19.05 mm stands 0.25 mm below the board. It needs a hard flat seat, not plastic, flat to 0.02 mm.
-- Outside it has the diameter of the FX29 and 4.95 mm of height. The neck of the board leaves the ring on one side through a slot of 6.4 mm and carries a tail with the wires. **The holders of today have no room for it: all places need new ones.** Nobody has drawn them. [fit.csv](fit.csv) tells what each place needs.
+- Outside it has the diameter of the FX29 and 4.95 mm of height. The neck of the board leaves the ring on one side through a slot of 6.4 mm and carries a tail with the wires. The holders of the study have no room for it. [fit.csv](fit.csv) tells what each place needs.
+- **The first line uses three:** one for 890 N under A-Datum-press, whose seat is drawn (`cell_seat` in `design/src/feeds.py`), and two for 44 N in the motor cell, for the pull of the wire and for the torque test. The bought TE FX29 fits the same seats and is the way back, but its maker names 36 weeks for the one of 44 N. In all other machines of the first line no program reads a load cell, so none is fitted ([F183](../../planning/findings.csv)). For later machines nobody has drawn the seats.
 - In H003, H043, H097, H134, H145, H146 and H169 the holder of today goes past the cell and takes a part of the load, with the bought cell too.
 - H203 and H204 carry two cells on top of each other in 9.9 mm.
 - At 890 N the ball of a press leaves a dent in the button. Put a hard flat disc of 5 mm between both.

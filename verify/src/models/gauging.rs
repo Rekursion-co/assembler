@@ -794,7 +794,7 @@ fn forces(c: &Cell, d: &Design) -> Vec<Finding> {
             .basis("masses of data/parts.csv with 4 kg in the jaws, curves of design/Motors/data/motors.csv"),
         least("gauging.dust", "Limit for dust in the hose over what the cutter and the brush make", dust.value().map(|v| round(v, 0)), "x", 10.0)
             .worst(dust.at)
-            .basis("a quarter of the lowest amount of aluminium dust that can burn, 40 m3/h")
+            .basis(format!("a quarter of the lowest amount of aluminium dust that can burn, {:.0} m3/h", g("suction_m3h")))
             .note("Aluminium and steel have a filter cassette and a brush of their own, a pin tells the control which one is in"),
     ]
 }

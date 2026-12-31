@@ -12,6 +12,7 @@ evals/firstcabinets.py reads all of it back, the drawings too.
 """
 
 import collections as C
+import functools
 import math
 import pathlib
 import re
@@ -258,7 +259,8 @@ def first_free(T):
 ON_RAIL = ('NDR-480', 'DC breaker', 'residual current breaker', 'LC1D25BD', 'MOSAIC M1S', 'relay 4 changeover', 'DIO8 module', 'battery unit', 'RS485 port 8 lines', 'DDR-60G-12')  # fmt: skip
 on_rail = lambda k: k in ON_RAIL or k in STRIPS or k.startswith('breaker')
 BY_PART = 'mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line'
-FAN_CUT, OUT_CUT = 124, 125  # mm square: Leipole FK5522, STEGO EF 118
+FAN_CUT, OUT_CUT = 124, 125  # mm square: our own M36C and the bought Leipole FK5522, STEGO EF 118
+CELLS = 'cells cabinet'  # the fourth big cabinet. Its plate is drawn with the cells, its door here
 BRUSH_CUT = (112, 36)  # KEL-BES 24
 GLAND = {'M20': 20.5, 'M32': 32.5}  # mm, hole
 PITCH = 40  # mm between glands
@@ -349,6 +351,11 @@ def cutouts(T):
     """Rows of cutouts.csv: openings in door and floor, middle of each from the lower left corner seen from outside."""
     out = []
     add = lambda c, on, x, y, w, h, what, how: out.append(dict(cabinet=c, on=on, x=say(x), y=say(y), width=say(w), height=say(h), what=what, how=how))  # fmt: skip
+
+    def screws(c, fan, x, y):
+        for i, (a, b) in enumerate(cabinets.fan_holes(x, y), 1):
+            add(c, 'door', a, b, cabinets.FAN_HOLE, cabinets.FAN_HOLE, f'{fan} hole {i}', f'round, screw M4 x 12 of our own fan M36C. The four stand on a square of {cabinets.FAN_SQUARE} round the middle of the opening')  # fmt: skip
+
     for r in T['layout']:
         if r['on'] != 'door':
             continue
@@ -358,6 +365,13 @@ def cutouts(T):
         else:
             q = FAN_CUT if r['kind'] == 'filter fan' else OUT_CUT
             add(r['cabinet'], 'door', x, y, q, q, r['device'], 'square, corners at most 3 mm round, paint the edge')
+            if r['kind'] == 'filter fan':
+                screws(r['cabinet'], r['device'], x, y)
+    for i, x in cabinets.FAN_AT:  # the same door as D1 and D2, without outlets: nobody has ordered them
+        w, h = cabinets.SIZE['filter fan'][:2]
+        x, y = x + w / 2, cabinets.FAN_Y + h / 2
+        add(CELLS, 'door', x, y, FAN_CUT, FAN_CUT, f'{CELLS} fan {i}', 'square, corners at most 3 mm round, paint the edge')
+        screws(CELLS, f'{CELLS} fan {i}', x, y)
     G = glands(T)
     for c in CABS:
         for i, x in enumerate((130, 290)):
@@ -655,6 +669,13 @@ INK = {'light blue': (0.1, 0.6, 0.9), 'blue': (0, 0.2, 0.7), 'white-blue': (0, 0
 NOTE = 'Drawn by design/src/first_cabinet.py from the lists in design/FirstLine/Electrical. Calculated, nothing is built. Not checked by an electrician, not released.'  # fmt: skip
 
 
+@functools.lru_cache(maxsize=None)
+def width(text, font, size):
+    import pymupdf
+
+    return pymupdf.get_text_length(text, font, size)
+
+
 class Sheet:
     """A page of size A3 in mm, y upwards. It keeps what to draw, and Book.save draws it in one stream: a page with a thousand texts is slow otherwise."""
 
@@ -678,7 +699,7 @@ class Sheet:
         s.todo.append(('draw_circle', (s.at(x, y), r * MM), dict(color=(0, 0, 0), width=w, fill=fill)))
 
     def wide(s, t, size, bold=False):
-        return s.m.get_text_length(t, 'hebo' if bold else 'helv', size) / MM
+        return width(t, 'hebo' if bold else 'helv', size) / MM
 
     def text(s, x, y, t, size=6, mid=False, bold=False, room=None, col=(0, 0, 0), turn=False):
         """room: mm that it may take. A text that is too long gets smaller, down to 60 %, then it is cut in two lines."""
@@ -781,22 +802,29 @@ def plate_sheet(book, T, c):
 
 
 def door_sheet(book, T, c):
-    q = book.sheet('door seen from outside and side walls seen from inside, scale 1 : 5, mm from the lower left corner')
+    what = 'door seen from outside and side walls seen from inside' if c != CELLS else 'door of the cells cabinet, a cabinet of its own, seen from outside'
+    q = book.sheet(f'{what}, scale 1 : 5, mm from the lower left corner')
     k, X, Y = 0.2, 15, 28
     q.box(X, Y, DOOR[0] * k, DOOR[1] * k, 1)
     q.text(X, Y - 5, f'Door {DOOR[0]} x {DOOR[1]}. The plate stands {EDGE} mm behind each edge.', 6)
+    q.text(X, Y - 9, f'Round each fan four holes Ø{cabinets.FAN_HOLE:g} on a square of {cabinets.FAN_SQUARE}, middle as the opening: screws M4 x 12 of our own fan M36C.', 6)  # fmt: skip
     for r in T['cutouts']:
         if r['cabinet'] != c or r['on'] != 'door':
             continue
         x, y, w, h = (f(r[n]) for n in ('x', 'y', 'width', 'height'))
-        part = next(d for d in frames(T, c) if d['device'] == r['what'])
-        pw, ph = f(part['width']), f(part['height'])
+        if ' hole ' in r['what']:
+            q.ring(X + x * k, Y + y * k, w / 2 * k)
+            continue
+        part = next((d for d in frames(T, c) if d['device'] == r['what']), None)
+        pw, ph = (f(part['width']), f(part['height'])) if part else cabinets.SIZE['filter fan'][:2]
         q.box(X + (x - pw / 2) * k, Y + (y - ph / 2) * k, pw * k, ph * k, 0.4, dash='[2 1]')
         if w:
             q.box(X + (x - w / 2) * k, Y + (y - h / 2) * k, w * k, h * k, 0.8)
         q.line(X + (x - 12) * k, Y + y * k, X + (x + 12) * k, Y + y * k, 0.3)
         q.line(X + x * k, Y + (y - 12) * k, X + x * k, Y + (y + 12) * k, 0.3)
         q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}, middle at {x:g} / {y:g}", 5, mid=True)  # fmt: skip
+    if c == CELLS:
+        return  # design/Electrical/Cells/layout.csv has what stands on its walls
     for n, (wall, x0) in enumerate((('side wall', 195), ('right wall', 280))):
         q.box(x0, Y, FLOOR[1] * k, DOOR[1] * k, 1)
         q.text(x0, Y - 5, ('Left' if not n else 'Right') + ' side wall, x counts from the door', 6)
@@ -1004,6 +1032,8 @@ def draw(T, folder):
             raise ValueError('the sheets before the circuit diagram are not as many as FRONT says')
         circuit_sheets(book, T, c, S[c], node, L, seen)
         lists(book, T, c, seen)
+        if c == 'power':
+            door_sheet(book, T, CELLS)
         for i, (_, title) in enumerate(book.pages, 1):
             q.text(20 + 195 * ((i - 1) // 40), 268 - 5.5 * ((i - 1) % 40), f'{i}   {title}', 7.5)
         T_ = [w for w in T['wires'] if w['cabinet'] == c]

@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 SETS = ('Stages/brackets.pdf', 'Stages/drives.pdf', 'Holders/holders.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf')  # fmt: skip
-OTHER = ('Parts/weldments.pdf', 'Programs/jigs.pdf', 'Linear/build/lengths.pdf', '../electronics/T1/holders/holders.pdf', '../electronics/G1/holders/holders.pdf')  # fmt: skip
+OTHER = ('Parts/weldments.pdf', 'Programs/jigs.pdf', 'Linear/build/lengths.pdf', '../electronics/T1/holders/holders.pdf', '../electronics/G1/holders/holders.pdf', '../electronics/I1/holders/holders.pdf')  # fmt: skip
 UNSEEN = {'Stages/drives.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf'}  # corners.py has no boxes for these
 MOVES = {'plain slide', 'moving contact', 'work rests here', 'contact land'}
 SEAM = 360 / (math.sqrt(3) * 0.8 * 1.25)  # N/mm2 that a seam on S235 may carry, EN 1993-1-8

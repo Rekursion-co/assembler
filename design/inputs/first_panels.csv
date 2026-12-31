@@ -1,0 +1,4 @@
+kind,per_panel,piece_USD,side_USD,spare_sides,what_side,price_is,basis
+I1,16,8.26,1.38,2,tray and 1 m of cable,similar,"parts 2.38, bare board 0.13, soldering 5.75 for one panel: board('I1', 1) in electronics/tools_coil/lists.py. With two panels the soldering is 2.97"
+F1,12,10.87,8.50,2,milled cap,similar,"parts 2.94, bare board 0.17, soldering 7.76 for one panel: board('F1', 1) in electronics/tools_coil/lists.py. The cap: 8.00 for the milling is a guess, 0.50 for the blank as well"
+G1,28,4.36,0.74,2,tape and wire,similar,"parts 2.86, bare board 0.07, soldering 1.43 with three panels: electronics/G1/savings.csv"

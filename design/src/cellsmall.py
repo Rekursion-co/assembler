@@ -176,7 +176,7 @@ def test(X):
         ('one lock nut is missing', lambda Y: Y['Lathe', 'bought'].update({'nut M10': (8, 'order')})),
         (
             'a new joint needs an O-ring that no line has',
-            lambda Y: say(Y, 'Lathe', 'Pump head: pushed into the tray, one O-ring'),
+            lambda Y: say(Y, 'Lathe', 'Coolant pump: pushed into the tray, one O-ring'),
         ),
         (
             'a new step needs a key that no line has',

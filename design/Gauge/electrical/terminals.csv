@@ -2,7 +2,7 @@ strip,terminal,stands_in,what,wires,use
 F1,1,cells cabinet,fuses of 24 V that stays on,98,24 V for drives
 F1,2,cells cabinet,fuses of 24 V that stays on,138 143,24 V for modules
 F1,3,cells cabinet,fuses of 24 V that stays on,209,24 V of Fan drive
-F1,4,cells cabinet,fuses of 24 V that stays on,221,24 V of Air pump motor drive
+F1,4,cells cabinet,fuses of 24 V that stays on,221,24 V of Air pump drive
 F1,5,cells cabinet,fuses of 24 V that stays on,242 280,24 V for outputs
 F1,6,cells cabinet,fuses of 24 V that stays on,247,24 V for sensors
 F1,bar,cells cabinet,fuses of 24 V that stays on,96,24 V of G1

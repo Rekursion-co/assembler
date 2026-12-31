@@ -90,6 +90,7 @@ GRADES = (  # what the material text says, family, what is ordered. The first li
     ('cw0|copper', 'copper', 'CW004A half hard'),
     ('(en aw-|aluminium )7075', 'aluminium', 'EN AW-7075-T6'),
     ('en aw-5083', 'aluminium', 'EN AW-5083 milled plate'),
+    ('en aw-5754', 'aluminium', 'EN AW-5754-H22'),  # it can be folded, 6082-T6 breaks
     ('en aw-6060', 'aluminium', 'EN AW-6060-T66'),
     ('en aw-6082|^alumin', 'aluminium', 'EN AW-6082-T6'),
     ('dowel pin', 'steel', 'dowel pin ISO 8734'),
@@ -495,6 +496,7 @@ OWN = (  # the look at the finished list has its own words: what the text of a p
     ('borosilicate', 'borosilicate', 2.3),
     ('7075', '7075', 2.7),
     ('5083', '5083', 2.7),
+    ('5754', '5754', 2.7),
     ('6060', '6060', 2.7),
     ('^alu.* tube', 'tube', 0),
     ('^en aw|^alu', '6082', 2.7),

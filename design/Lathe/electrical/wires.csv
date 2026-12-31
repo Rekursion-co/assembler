@@ -178,18 +178,18 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 177,Gauge,-,X0C,5.2,W Gauge,core 2,0.34,4.2,24,0.05,0.1,no,"diameter against the master, um"
 178,Gauge,out,X1C,2,W Gauge,core 3,0.34,4.2,24,0.02,0.04,no,"diameter against the master, um"
 179,X1C,2,M4,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"diameter against the master, um"
-180,F1,4,Pump motor drive,+,cabinet,blue,0.75,0.5,24,1.6,0.17,no,24 V of Pump motor drive
-181,Pump motor drive,-,X0,4.2,cabinet,white-blue,0.75,0.5,24,1.6,0.17,no,"24 V of Pump motor drive, zero"
-182,Pump motor drive,U,Pump motor,U,WM Pump motor,core 1,0.75,2.4,24,1.6,0.83,no,motor cable of Pump motor
-183,Pump motor drive,V,Pump motor,V,WM Pump motor,core 2,0.75,2.4,24,1.6,0.83,no,motor cable of Pump motor
-184,Pump motor drive,W,Pump motor,W,WM Pump motor,core 3,0.75,2.4,24,1.6,0.83,no,motor cable of Pump motor
-185,Pump motor drive,5 V,Pump motor,5 V,WE Pump motor,core 1,0.14,2.4,5,0.02,0.27,no,angle of Pump motor
-186,Pump motor drive,0 V,Pump motor,0 V,WE Pump motor,core 2,0.14,2.4,5,0.02,0.27,no,angle of Pump motor
-187,Pump motor drive,H1,Pump motor,H1,WE Pump motor,core 3,0.14,2.4,5,0.02,0.27,no,angle of Pump motor
-188,Pump motor drive,H2,Pump motor,H2,WE Pump motor,core 4,0.14,2.4,5,0.02,0.27,no,angle of Pump motor
-189,Pump motor drive,H3,Pump motor,H3,WE Pump motor,core 5,0.14,2.4,5,0.02,0.27,no,angle of Pump motor
-190,Pump motor drive,PG,M3,10,WS Pump motor drive,core 1,0.5,5.0,24,0.02,0.03,no,turns
-191,M5,9,Pump motor drive,EN,WS Pump motor drive,core 2,0.5,5.0,24,0.02,0.03,no,run
+180,F1,4,Coolant pump drive,+,cabinet,blue,0.75,0.5,24,1.6,0.17,no,24 V of Coolant pump drive
+181,Coolant pump drive,-,X0,4.2,cabinet,white-blue,0.75,0.5,24,1.6,0.17,no,"24 V of Coolant pump drive, zero"
+182,Coolant pump drive,U,Coolant pump,U,WM Coolant pump,core 1,0.75,2.3,24,1.6,0.8,no,motor cable of Coolant pump
+183,Coolant pump drive,V,Coolant pump,V,WM Coolant pump,core 2,0.75,2.3,24,1.6,0.8,no,motor cable of Coolant pump
+184,Coolant pump drive,W,Coolant pump,W,WM Coolant pump,core 3,0.75,2.3,24,1.6,0.8,no,motor cable of Coolant pump
+185,Coolant pump drive,5 V,Coolant pump,5 V,WE Coolant pump,core 1,0.14,2.3,5,0.02,0.26,no,angle of Coolant pump
+186,Coolant pump drive,0 V,Coolant pump,0 V,WE Coolant pump,core 2,0.14,2.3,5,0.02,0.26,no,angle of Coolant pump
+187,Coolant pump drive,H1,Coolant pump,H1,WE Coolant pump,core 3,0.14,2.3,5,0.02,0.26,no,angle of Coolant pump
+188,Coolant pump drive,H2,Coolant pump,H2,WE Coolant pump,core 4,0.14,2.3,5,0.02,0.26,no,angle of Coolant pump
+189,Coolant pump drive,H3,Coolant pump,H3,WE Coolant pump,core 5,0.14,2.3,5,0.02,0.26,no,angle of Coolant pump
+190,Coolant pump drive,PG,M3,10,WS Coolant pump drive,core 1,0.5,5.0,24,0.02,0.03,no,turns
+191,M5,9,Coolant pump drive,EN,WS Coolant pump drive,core 2,0.5,5.0,24,0.02,0.03,no,run
 192,F1,5,Radiator fan drive,+,W Radiator fan drive,core 1,0.75,5.0,24,1.4,1.52,no,24 V of Radiator fan drive
 193,Radiator fan drive,-,X0,5.1,W Radiator fan drive,core 2,0.75,5.0,24,1.4,1.52,no,"24 V of Radiator fan drive, zero"
 194,Radiator fan drive,U,Radiator fan,U,WM Radiator fan,core 1,0.75,3.1,24,1.4,0.94,no,motor cable of Radiator fan

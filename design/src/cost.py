@@ -10,7 +10,6 @@ import buying, joinparts
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
 STATIONS = ('Stations/Bench', 'Stations/Winding')
-STAGE_KG = 140.0  # brackets 69 kg, blocks, plates and housings about as much again
 SPREAD = dict(exact=(0.85, 1.2), similar=(0.65, 1.5), guess=(0.5, 2.0))
 
 
@@ -177,14 +176,9 @@ def main():
         cm('printed') * 1.27,
         'g',
     )
-    add(
-        'Material and fasteners',
-        'material',
-        'aluminium bar',
-        'sensor holders, brackets and made stage parts, cut from solid',
-        (cm('alum') * 0.0027 + STAGE_KG) * 2,
-        'kg',
-    )
+    blanks = sum(buying.stage_metal().values(), C.Counter())
+    for k in ('aluminium bar', 'steel'):
+        add('Material and fasteners', 'material', k, 'sensor holders, brackets and made stage parts, cut from solid', blanks[k], 'kg')
     import slidein
 
     G = slidein.parts()[1]
@@ -203,7 +197,6 @@ def main():
     add('Bought parts of the machines', 'slides', 'bush', 'bronze bushes of the small mechanisms', G['bush'])
     [add('Bought parts of the machines', 'slides', k, 'small mechanisms', v) for k, v in (slidein.small() + joinparts.total()[1]).items()]
     for k, w, n in (
-        ('label roll motor', 'N19: small geared motor with roller that pulls the label liner', 1),
         ('extra input and output module', 'safety state for run.py', 1),
         ('strain gauge', 'N01: four on the root of each fork blade measure the load', 8),
         ('spring plunger M6', 'A-Lead-comb: load pins', 2),

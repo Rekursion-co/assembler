@@ -544,7 +544,7 @@ class World:
                 'at top': a.v >= a.far - 0.5,
                 'at bottom': a.v <= 0.5,
                 'ready': True,
-                'in position': a.on >= 0 and s.t - a.on > 0.15,
+                'in position': a.on >= 0 and s.t - a.on > (max(map(abs, s.per[d]['limits'])) / s.per[d]['rate'] if 'rate' in s.per[d] else 0.15),  # fmt: skip
             }[key]
         x = s.sens[k].get(i)
         return bool(x) and x[0] is not None and x[2] not in s.dead and abs(s.place(x[0])) > abs(x[1])
@@ -595,7 +595,7 @@ class World:
                     a.x += max(-v * dt, min(v * dt, z - a.x))
             elif w['how'] == 'winch' and o['brake']:
                 assert not (o['up'] and o['down'])
-                a.v = min(max(a.v + (o['up'] - o['down']) * 100 * dt, 0.0), a.far)
+                a.v = min(max(a.v + (o['up'] - o['down']) * s.per[d].get('rate', 100.0) * dt, 0.0), a.far)
             elif w['how'] == 'grip':
                 a.on = (a.on if a.on >= 0 else s.t) if o['start'] else -1.0
             elif w['how'] == 'pulse':
