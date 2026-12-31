@@ -383,7 +383,7 @@ def motors(B):
             n -= sum(f(l['quantity']) - left(B, i) for i, l in enumerate(L) if l['name'] == pl)
         if r['first_line'] == 'buy' or n <= 0:
             continue
-        need[mk, kind, pl] = n
+        need[mk, kind, pl] = need.get((mk, kind, pl), 0) + n  # two places may take the same motor for the same reason
         if kind == 'L12':  # two lengths of stroke stand in two and in four lines with one price
             for i in act:
                 q = min(n, left(B, i)) if ('L12-50-50' in L[i]['name']) == (mk == 'A15L') else 0

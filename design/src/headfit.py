@@ -130,9 +130,13 @@ def air(X, P, say):
                 have[r['made']] += int(f(r['pieces']))
         if want != have:
             say('replaces.csv', f'{kind}: {dict(have)} fans for cabinets, cabinet_air.csv has {dict(want)}')
-    for k in {r[c] for r in X['air'] for c in ('fan', 'filter')} - {''}:
-        if k not in P:
-            say('cabinet_air.csv', f'{k} has no papers')
+    for a, b in (('fan', 'fans'), ('filter', 'filters')):
+        for k in sorted({r[a] for r in X['air']} - {''}):
+            n = sum(int(f(r[b])) for r in X['air'] if r[a] == k)
+            if k not in P:
+                say('cabinet_air.csv', f'{k} has no papers')
+            if X['count'].get(k, 0) != n:
+                say('own_motors.csv', f"{X['count'].get(k, 0)} x {k} are to be made, the cabinets take {n}")
     openings(X, A, say)
     for k, S in X['roofs'].items():
         if (w := sees_through(S)) > 0.01:
@@ -431,6 +435,7 @@ def plants(plant, X, tools):
     plant('three fans in a cabinet of the table, two in heat.csv', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'D1').update(fans='3'), 'in heat.csv')
     plant('a cabinet with a way in and no way out', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'cells cabinet').update(filters='0'), 'ways out')
     plant('the fan of the lathe cell is not on the list of motors', lambda Y: Y.update(replaces=[r for r in Y['replaces'] if (r['kind'], r['made']) != ('lathe cell', 'M36C')]), 'fans for cabinets')
+    plant('one fan fewer to make than the cabinets take', lambda Y: Y['count'].update(M36C=Y['count']['M36C'] - 1), 'the cabinets take')
     plant('a cabinet without its fan', lambda Y: Y['heat']['Mill: Cabinet'].update(fans='0', inside_C='85.5'), 'warm')
     plant('an old temperature in the reason', lambda Y: Y['heat']['D2'].update(inside_C_with_fans='43.1'), 'another temperature')
     shape = lambda Y, cell, part, i: [r for r in Y['shapes'][cell] if r['name'] == part and r['what'] == 'cut' and (f(r['r']) == 0) == (i < 2)]
