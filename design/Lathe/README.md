@@ -28,6 +28,8 @@ An earlier comparison rejected precision motion, because it needs hardened track
 4. **Grind the ways.** The spindle stands upright and a small wheel with a groove grinds both ways of a base without taking it off. That keeps them parallel.
 5. **Measure.** Two probes measure the diameter against a master pin. A glass scale reads the carriage.
 
+**Three pumps carry the coolant.** They are all of the kind M36A, which the motor cell makes. Two feed the wheel side by side: one alone gave only 1.4 l/min, and steel burns without enough of it. The third feeds the tools. Each has its own switch that says whether coolant flows, and the cell stops when one of them runs dry. The jet leaves its nozzle of 5 mm with 2 m/s. That gets through the layer of air around the wheel, but it is far from the speed of the wheel, which the books would like best: this would take pumps for more than 1 bar. If trial P22 finds burnt steel, grind the ways with 0.06 m/s instead of 0.10. That needs 40 % less coolant and costs about 2 minutes for each unit.
+
 The large wheel is dressed to one narrow rib. The same rib grinds the thread, the bearing seats and the grooves for rings. A wide wheel would cut into the thread beside a seat.
 
 ![The same cell while it grinds the two ways of a base](../../docs/media/lathe-ways.jpg)
@@ -43,6 +45,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
 | How exact is a screw? | 25 µm over 300 mm, 50 are allowed |
 | Does grinding soften the hard steel? | No. The heat does as much as one hour at 173 °C, 250 are allowed |
+| Is there enough coolant? | Just enough. The hardest pass, over the ways of a unit, wants 2.27 l/min and gets 2.31. The tools want 1.04 l/min and get 1.53. The rule is the generous one of the books, 7.6 l/min for each horsepower at the wheel |
 | Does it chatter? | Not in the model. Steel stays calm up to 0.54 mm of depth, the cell takes 0.36 mm |
 | Does a burst wheel stay inside? | The wall takes 4 times its energy by a textbook formula. That is no proof, see below |
 | Does the shelf hold it? | Yes, with twice as many ribs in the panels below its feet |
@@ -52,7 +55,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 8,500 |
+| The cell, with freight and 20 % reserve | 8,700 |
 | Bought units and screws that fall away in one line | 8,580, and 4,250 in the first one |
 | Material for our own units and screws | 1,510, and 940 in the first one |
 | 81 turned parts of the first line that the cell cannot make, from a workshop | 4,830. The price of US$45 for each is a guess |

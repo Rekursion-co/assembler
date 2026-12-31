@@ -28,6 +28,7 @@ anchor screws M6x40 in the bed,42,0.08,cell,"guess: DIN 933 M6x40, zinc plated, 
 "felt strip 14 x 2, self adhesive, 10 m",1,8,cell,"guess: No price seen, assumption"
 "rubber strip 20 x 3, 10 m",1,14,cell,"guess: between housing and frame. No price seen, assumption"
 rubber foot 20 x 10 mm,4,0.4,cell,"guess: with a hole for M4. No price seen, assumption"
+screw ISO 10642 M2.5 x 10,4,0.08,cell,"similar: countersunk, holds the two switches of the chip bin. design/data/cost_lines.csv, seen for M3 to M6 by the box"
 "glass fibre roving, 20 m",1,5,cell,"guess: 0.3 mm, wound round the magnets of the spindles of mill and lathe. No price seen, assumption"
 "contact glue, 30 ml",1,5,cell,"guess: any contact glue for felt and rubber on metal. No price seen, assumption"
 nut M12,1,0.1,cell,"guess: ISO 7042, class 10, on the disc springs. No price seen, assumption"

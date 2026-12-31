@@ -30,7 +30,7 @@ Milling is also the step that every other step needs: brackets, housings, motor 
 3. **Mill.** A spindle with up to 1.4 kW at the cutter takes its cutters from a disc with 16 places. A switch measures the length of each cutter. A touch probe finds each blank before anything cuts.
 4. **Turn over.** A person turns the blanks for the next side.
 
-Each pallet holds only one metal, because chips of steel and aluminium must not mix.
+Each pallet holds only one metal, because chips of steel and aluminium must not mix. So there are two bins for the chips. A small steel tab sits at another place on each of them and stands in front of one of two [metal switches of our own](../../electronics/I1/README.md). The spindle does not start with the wrong bin, without a bin, or when both switches say yes. The tab stands 0.8 mm in front of its switch, and the switch sees it from 0.4 to 1.4 mm.
 
 The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, where a used mill of five tonnes has perhaps ten times as much. A heavy cut would make it chatter. That is why it takes many thin layers and works through the night. `verify` calculates the safe depth for every cutter, and the programs use 70 % of it.
 

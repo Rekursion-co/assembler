@@ -25,7 +25,7 @@ Motors,rubber plug for a hole of 10 mm,13,pieces,Motors,13,"Riser (2), Smoke duc
 Motors,"shim rings 10 x 16 and shim sheet, a set",0.55,sets,Motors,1,"Press spring sleeve (4), Cut deck, Press deck, Coat deck, Grind deck, Wind deck, Join deck, Test deck"
 Motors,sealing washer M6,4,pieces,Motors,4,Cell cabinet
 Motors,dowel pin 4x12,10,pieces,Motors,10,"Wind riser, Force block foot, Coil disc (2)"
-Mill,"contact glue, 30 ml",4.5,ml,Mill,1,"Probe, Chip bin felt, Cabinet seal"
+Mill,"contact glue, 30 ml",5.5,ml,Mill,1,"Probe, Chip bin felt, Cabinet seal, Chip hatch pad (2)"
 Mill,"felt strip 14 x 2, self adhesive, 10 m",10,m,Mill,1,"Probe, Suction lid, Housing front, Housing left, Housing right, Housing roof, Housing low roof"
 Mill,"retaining compound 638, 10 ml",1.05,ml,Motors,1,"Clamp worm wheel (2), Arm lower bearing, Arm worm wheel, Arm upper bearing, Radiator fan wheel, Suction wheel"
 Mill,"thread lock 222, low strength, 10 ml",1.15,ml,Motors,1,"X nut ring, Z nut ring, Y nut ring, Hub set screw (2), Clip screws (16), Lift nut ring (2)"
@@ -44,6 +44,8 @@ Mill,dowel pin 3x20,4,pieces,Mill,4,Clamp cam (4)
 Mill,dowel pin 5x24,4,pieces,Mill,4,Clamp bar (2)
 Mill,rubber foot 20 x 10 mm,4,pieces,Mill,4,"Supply tray, Oil mist unit"
 Mill,silicone hose 6 x 9,0,pieces,Mill,1,Water pump
+Mill,"cable ties 2.5 x 100, 100 pieces",2,pieces,Motors,1,Bin code (2)
+Mill,screw ISO 10642 M2.5 x 10,4,pieces,Mill,4,Bin code (2)
 Mill,"glass fibre roving, 20 m",5,m,Mill,1,Spindle magnets
 Mill,nut M12,1,pieces,Mill,1,Drawbar
 Lathe,"retaining compound 638, 10 ml",2.1,ml,Motors,1,"Work pulley, Tilt wheel, Turret wheel, Rest coupling, Rest screw, Radiator fan wheel"
@@ -57,8 +59,9 @@ Lathe,wave spring 32,1,pieces,Lathe,1,Spindle rear bearing
 Lathe,key 5 x 5 x 12,2,pieces,Lathe,2,"Tilt wheel, Turret wheel"
 Lathe,nut M10,9,pieces,Lathe,9,"Bed, Console"
 Lathe,washer M6,2,pieces,Lathe,2,Filter nut (2)
-Lathe,washer M4,4,pieces,Lathe,4,"Radiator nut (2), Pump nut (2)"
-Lathe,silicone hose 6 x 9,0,pieces,Lathe,1,Coolant pump
+Lathe,washer M4,6,pieces,Lathe,6,"Radiator nut (2), Pump nut (2), Tool pump nut (2)"
+Lathe,Y piece for hose 6 mm,1,pieces,Lathe,1,Coolant pump
+Lathe,silicone hose 6 x 9,0,pieces,Lathe,3,"Coolant pump, Tool coolant pump"
 Lathe,"foam rubber 3 mm, 200 x 300",0.3,sheets,Lathe,1,Radiator
 Lathe,"contact glue, 30 ml",0.5,ml,Motors,1,Cabinet seal
 Lathe,"glass fibre roving, 20 m",2.5,m,Mill,1,Spindle magnets

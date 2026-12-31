@@ -13,27 +13,30 @@ Lathe: Cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57
 Lathe: Cabinet,F1:4,fuse terminal,54.6,4,8.2,62,57
 Lathe: Cabinet,F1:5,fuse terminal,62.8,4,8.2,62,57
 Lathe: Cabinet,F1:6,fuse terminal,71.0,4,8.2,62,57
-Lathe: Cabinet,F2:1,fuse terminal,79.2,4,8.2,62,57
-Lathe: Cabinet,F2:2,fuse terminal,87.4,4,8.2,62,57
-Lathe: Cabinet,F3:1,fuse terminal,95.6,4,8.2,62,57
-Lathe: Cabinet,F3:2,fuse terminal,103.8,4,8.2,62,57
-Lathe: Cabinet,F3:3,fuse terminal,112.0,4,8.2,62,57
-Lathe: Cabinet,F3:4,fuse terminal,120.2,4,8.2,62,57
-Lathe: Cabinet,F3:zero 1,terminal,128.4,4,5.2,45,45
-Lathe: Cabinet,F3:zero 2,terminal,133.6,4,5.2,45,45
-Lathe: Cabinet,F3:zero 3,terminal,138.8,4,5.2,45,45
-Lathe: Cabinet,F3:zero 4,terminal,144.0,4,5.2,45,45
-Lathe: Cabinet,X0:1,terminal,149.2,4,5.2,45,45
-Lathe: Cabinet,X0:2,terminal,154.4,4,5.2,45,45
-Lathe: Cabinet,X0:3,terminal,159.6,4,5.2,45,45
-Lathe: Cabinet,X0:4,terminal,164.8,4,5.2,45,45
-Lathe: Cabinet,X0:5,terminal,170.0,4,5.2,45,45
-Lathe: Cabinet,X0:6,terminal,175.2,4,5.2,45,45
-Lathe: Cabinet,Xbrakes:1,terminal,180.4,4,5.2,45,45
-Lathe: Cabinet,Xbrakes:2,terminal,185.6,4,5.2,45,45
-Lathe: Cabinet,Xdrives:1,terminal,190.8,4,5.2,45,45
-Lathe: Cabinet,Xdrives:2,terminal,196.0,4,5.2,45,45
-Lathe: Cabinet,Xoutputs:1,terminal,201.2,4,5.2,45,45
+Lathe: Cabinet,F1:7,fuse terminal,79.2,4,8.2,62,57
+Lathe: Cabinet,F1:8,fuse terminal,87.4,4,8.2,62,57
+Lathe: Cabinet,F2:1,fuse terminal,95.6,4,8.2,62,57
+Lathe: Cabinet,F2:2,fuse terminal,103.8,4,8.2,62,57
+Lathe: Cabinet,F3:1,fuse terminal,112.0,4,8.2,62,57
+Lathe: Cabinet,F3:2,fuse terminal,120.2,4,8.2,62,57
+Lathe: Cabinet,F3:3,fuse terminal,128.4,4,8.2,62,57
+Lathe: Cabinet,F3:4,fuse terminal,136.6,4,8.2,62,57
+Lathe: Cabinet,F3:zero 1,terminal,144.8,4,5.2,45,45
+Lathe: Cabinet,F3:zero 2,terminal,150.0,4,5.2,45,45
+Lathe: Cabinet,F3:zero 3,terminal,155.2,4,5.2,45,45
+Lathe: Cabinet,F3:zero 4,terminal,160.4,4,5.2,45,45
+Lathe: Cabinet,X0:1,terminal,165.6,4,5.2,45,45
+Lathe: Cabinet,X0:2,terminal,170.8,4,5.2,45,45
+Lathe: Cabinet,X0:3,terminal,176.0,4,5.2,45,45
+Lathe: Cabinet,X0:4,terminal,181.2,4,5.2,45,45
+Lathe: Cabinet,X0:5,terminal,186.4,4,5.2,45,45
+Lathe: Cabinet,X0:6,terminal,191.6,4,5.2,45,45
+Lathe: Cabinet,X0:7,terminal,196.8,4,5.2,45,45
+Lathe: Cabinet,Xbrakes:1,terminal,202.0,4,5.2,45,45
+Lathe: Cabinet,Xbrakes:2,terminal,207.2,4,5.2,45,45
+Lathe: Cabinet,Xdrives:1,terminal,212.4,4,5.2,45,45
+Lathe: Cabinet,Xdrives:2,terminal,217.6,4,5.2,45,45
+Lathe: Cabinet,Xoutputs:1,terminal,222.8,4,5.2,45,45
 cells cabinet,Lathe G1,NDR-240,461,553.8,63,125.2,113.5
 cells cabinet,Lathe G2,NDR-120,529,553.8,40,125.2,113.5
 cells cabinet,Lathe X1C:1,terminal,288.2,144,5.2,45,45
@@ -45,22 +48,27 @@ cells cabinet,Lathe X1C:6,terminal,314.2,144,5.2,45,45
 cells cabinet,Lathe X1C:7,terminal,319.4,144,5.2,45,45
 cells cabinet,Lathe X1C:8,terminal,324.6,144,5.2,45,45
 cells cabinet,Lathe X1C:9,terminal,329.8,144,5.2,45,45
-cells cabinet,Lathe XmodulesC:1,terminal,335.0,144,5.2,45,45
-cells cabinet,Lathe XmodulesC:2,terminal,340.2,144,5.2,45,45
-cells cabinet,Lathe XmodulesC:3,terminal,345.4,144,5.2,45,45
-cells cabinet,Lathe XoutputsC:1,terminal,350.6,144,5.2,45,45
-cells cabinet,Lathe XoutputsC:2,terminal,355.8,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:1,terminal,361.0,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:2,terminal,366.2,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:3,terminal,371.4,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:4,terminal,376.6,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:5,terminal,381.8,144,5.2,45,45
-cells cabinet,Lathe XsensorsC:6,terminal,387.0,144,5.2,45,45
-cells cabinet,Lathe XvalvesC:1,terminal,392.2,144,5.2,45,45
-cells cabinet,Lathe XvalvesC:2,terminal,397.4,144,5.2,45,45
-"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,523,115,240,41
-"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,365,76,118,35
-"cells cabinet, right wall",Lathe M2,module,111,365,71,91,60
-"cells cabinet, right wall",Lathe M3,module,30,239,71,91,60
-"cells cabinet, right wall",Lathe M4,module,106,239,71,91,60
-"cells cabinet, right wall",Lathe M5,module,30,113,71,91,60
+cells cabinet,Lathe X1C:10,terminal,335.0,144,5.2,45,45
+cells cabinet,Lathe X1C:11,terminal,340.2,144,5.2,45,45
+cells cabinet,Lathe XmodulesC:1,terminal,345.4,144,5.2,45,45
+cells cabinet,Lathe XmodulesC:2,terminal,350.6,144,5.2,45,45
+cells cabinet,Lathe XmodulesC:3,terminal,355.8,144,5.2,45,45
+cells cabinet,Lathe XoutputsC:1,terminal,361.0,144,5.2,45,45
+cells cabinet,Lathe XoutputsC:2,terminal,366.2,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:1,terminal,371.4,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:2,terminal,376.6,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:3,terminal,381.8,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:4,terminal,387.0,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:5,terminal,392.2,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:6,terminal,397.4,144,5.2,45,45
+cells cabinet,Lathe XsensorsC:7,terminal,402.6,144,5.2,45,45
+cells cabinet,Lathe XvalvesC:1,terminal,407.8,144,5.2,45,45
+cells cabinet,Lathe XvalvesC:2,terminal,413.0,144,5.2,45,45
+"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,649,115,240,41
+"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,491,76,118,35
+"cells cabinet, right wall",Lathe Coolant pump 2 drive,small drive,111,491,76,118,35
+"cells cabinet, right wall",Lathe Tool coolant pump drive,small drive,30,338,76,118,35
+"cells cabinet, right wall",Lathe M2,module,111,338,71,91,60
+"cells cabinet, right wall",Lathe M3,module,30,212,71,91,60
+"cells cabinet, right wall",Lathe M4,module,106,212,71,91,60
+"cells cabinet, right wall",Lathe M5,module,30,86,71,91,60

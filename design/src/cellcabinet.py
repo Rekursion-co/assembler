@@ -129,13 +129,27 @@ class Shelves:
         row = next((r for r in s.rows if need <= r['high'] and r['x'] + w <= s.width - s.side), None)
         if not row:
             if w > s.width - 2 * s.side or s.y - need < s.keep:
-                return False
+                return s.above(name, kind)
             row = dict(x=s.side, top=s.y, high=need)
             s.rows.append(row)
             s.y -= need + s.duct
         s.items.append(dict(cabinet=s.name, device=name, kind=kind, x=round(row['x'], 1), y=round(row['top'] - row['high'] + down, 1), width=w, height=h, depth=d))  # fmt: skip
         row['x'] += w + gap
         return True
+
+    def above(s, name, kind, wires=20):
+        """The last way: over a low thing that stands beside a tall one in the same row. wires: mm for the wires between the two."""
+        w, h, d, up, down = SIZES[kind][:5]
+        for i in s.items:
+            row = next((r for r in s.rows if r['top'] - r['high'] <= i['y'] < r['top']), None)
+            x, y = i['x'], i['y'] + i['height'] + max(wires, down)
+            if not row or y + h + up > row['top'] or x + w > s.width - s.side:
+                continue
+            if any(x < j['x'] + j['width'] + 5 and j['x'] < x + w + 5 and y < j['y'] + j['height'] and j['y'] < y + h + up for j in s.items):
+                continue
+            s.items.append(dict(cabinet=s.name, device=name, kind=kind, x=x, y=round(y, 1), width=w, height=h, depth=d))
+            return True
+        return False
 
     def terminals(s, names):
         """Terminals and fuse terminals, [(name, kind)], on rows of 70 mm at the bottom. Returns how many found no room."""

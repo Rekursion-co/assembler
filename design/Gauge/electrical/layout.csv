@@ -57,4 +57,4 @@ cells cabinet,Gauge XsensorsC:4,terminal,267.4,144,5.2,45,45
 cells cabinet,Gauge XsensorsC:5,terminal,272.6,144,5.2,45,45
 cells cabinet,Gauge XvalvesC:1,terminal,277.8,144,5.2,45,45
 cells cabinet,Gauge XvalvesC:2,terminal,283.0,144,5.2,45,45
-"cells cabinet, right wall",Gauge M1,module,106,113,71,91,60
+"cells cabinet, right wall",Gauge M1,module,106,86,71,91,60

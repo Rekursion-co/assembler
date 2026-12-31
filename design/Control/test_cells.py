@@ -1030,6 +1030,8 @@ GONE = dict(
     Lathe=[
         ('the work is missing', 'part', 'Tail motor current', ['work', 'Tail']),
         ('the hose of the coolant is off', 'hose', 'Coolant flow', ['Coolant']),
+        ('the hose of the second pump is off', 'hose', 'Coolant flow 2', ['Coolant']),
+        ('the hose of the coolant of the tools is off', 'hose', 'Tool coolant flow', ['Tool coolant']),
         ('no coolant in the tank', 'coolant', 0.0, ['Coolant']),
     ],
     Mill=[
@@ -1306,14 +1308,14 @@ def shaken(rig):
 
 def more_lathe(film):
     out = tray('Tray code')(film)
-    t = next((t for t, _, do, x, r in film.used if x == 'Coolant flow' and do == 'prove' and r['want']), None)
+    t, x = next(((t, x) for t, _, do, x, r in film.used if x in ('Coolant flow', 'Tool coolant flow') and do == 'prove' and r['want']), (None, None))
     if t is not None:
 
         def dry(rig):
             rig.w.stuck['Coolant level'] = True
             rig.w.gone.add('coolant')
 
-        out.append(('no coolant, and its level switch stuck at 1', dry, t, ['Coolant flow']))
+        out.append(('no coolant, and its level switch stuck at 1', dry, t, [x]))
     t = [t for t, _, do, x, r in film.used if do == 'typed' and not r['judge']]
     if not t:
         return out
@@ -1346,7 +1348,7 @@ def more_lathe(film):
     return out + [
         ('the person reads 0.05 mm too much', misread, 0.0, ['good is']),
         ('the last cut is corrected the wrong way', other_way, 0.0, ['good is']),
-        ('the list forgets the pump', recipe(lambda r: r['what'] not in ('Coolant pump run', 'Coolant pump turns', 'Coolant flow')), 0.0, ['cuts without coolant']),  # fmt: skip
+        ('the list forgets the pump', recipe(lambda r: r['what'] not in ('Tool coolant pump', 'Tool coolant flow')), 0.0, ['cuts without coolant']),  # fmt: skip
         ('the list takes the measured size for nothing', recipe(lambda r: r['do'] != 'typed' or r['judge']), 0.0, ['good is']),  # fmt: skip
         ('the program forgets to turn the bar', still, 0.0, ['the bar does not turn']),
     ]

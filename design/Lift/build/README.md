@@ -33,7 +33,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 4 points have to be settled before parts are ordered (weight 2), 1 are worth a look (weight 3). 4 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 4 points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. 1 are worth a look (weight 3). 4 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

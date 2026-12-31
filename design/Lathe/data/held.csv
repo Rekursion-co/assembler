@@ -225,3 +225,10 @@ Cabinet nut 7,Cabinet,squeezed into its hole of 6 mm
 Cabinet nut 8,Cabinet,squeezed into its hole of 6 mm
 Cabinet strip,Cabinet,welded
 Cabinet strip 2,Cabinet,welded
+Suction hose 2,Coolant pump 2,pushed on its hose tail
+Tool pump stud,Tray,"pressed in from below, its head flush and sealed"
+Tool pump nut,Tool pump stud,"thread M4, with a washer"
+Tool pump stud 2,Tray,"pressed in from below, its head flush and sealed"
+Tool pump nut 2,Tool pump stud 2,"thread M4, with a washer"
+Tool pump bracket,Tray,"stands on it, its two studs pull it down"
+Suction hose 3,Tool coolant pump,pushed on its hose tail

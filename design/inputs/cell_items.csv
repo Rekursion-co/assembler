@@ -42,3 +42,5 @@ name:Axis lift door,lock,lock,24,6.7,0.28,lock,"locked by a spring without curre
 torque ring,,probe,5,0.07,0.014,"br:Nm","",no,"own ring with a full bridge of 350 ohm. The price of the ring has an amplifier board in it that this module makes needless"
 contact block,,other,,,,none,"",no,"spring contacts between table and tray. The wires of the tray motors end here"
 name:Water pump,,pump,24,35,1.6,do:run,"no current",no,"M36 with our own pump head. Its turns need no wire: a flow switch behind it shows the water itself (finding F216: this input of the module is for the probe)"
+name:Coolant pump 2,,pump,24,35,1.6,do:run,"no current",no,"M36 with our own pump head, the second one for the wheel. Its turns need no wire: a flow switch behind it shows the coolant itself"
+name:Tool coolant pump,,pump,24,35,1.6,do:run,"no current",no,"M36 with our own pump head, for the tools of the turret alone. Its turns need no wire: a flow switch behind it shows the coolant itself"

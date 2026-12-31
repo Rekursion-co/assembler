@@ -39,6 +39,12 @@ W Radiator fan drive,F1,Radiator fan drive,2,0.75,5.0,,24 V of Radiator fan driv
 WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,3.1,"yes, on earth at the drive",motor cable of Radiator fan
 WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,3.1,"yes, on earth at the drive",angle of Radiator fan
 W Seal air switch,XsensorsC,Seal air switch,2,0.34,4.6,,1 while the seal air is there in front of its throttle
+W Coolant pump 2 drive,F1,Coolant pump 2 drive,2,0.75,5.0,,24 V of Coolant pump 2 drive
+WM Coolant pump 2,Coolant pump 2 drive,Coolant pump 2,3,0.75,3.4,"yes, on earth at the drive",motor cable of Coolant pump 2
+WE Coolant pump 2,Coolant pump 2 drive,Coolant pump 2,5,0.14,3.4,"yes, on earth at the drive",angle of Coolant pump 2
+W Tool coolant pump drive,F1,Tool coolant pump drive,2,0.75,5.0,,24 V of Tool coolant pump drive
+WM Tool coolant pump,Tool coolant pump drive,Tool coolant pump,3,0.75,4.2,"yes, on earth at the drive",motor cable of Tool coolant pump
+WE Tool coolant pump,Tool coolant pump drive,Tool coolant pump,5,0.14,4.2,"yes, on earth at the drive",angle of Tool coolant pump
 W Xoutputs,F1,XoutputsC,2,0.75,5.0,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.0,,C
@@ -46,10 +52,12 @@ W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.0,,C
 W Tray code 1,XsensorsC,Tray code 1,2,0.34,3.9,,1 when the tray for grinding steel stands in
 W Tray code 2,XsensorsC,Tray code 2,2,0.34,3.9,,1 when the tray for turning aluminium stands in
 W Coolant flow,XsensorsC,Coolant flow,2,0.34,3.3,,1 while coolant flows
+W Coolant flow 2,XsensorsC,Coolant flow 2,2,0.34,3.4,,1 while coolant flows
+W Tool coolant flow,XsensorsC,Tool coolant flow,2,0.34,4.2,,1 while coolant flows
 W Coolant level,XsensorsC,Coolant level,2,0.34,3.7,,1 while there is enough coolant
 W Turret pin sensor,XsensorsC,Turret pin sensor,3,0.34,4.6,,1 when the pin stands in its hole
 W Seal air,XvalvesC,Seal air,2,0.5,4.5,,open
-W Work light,XoutputsC,Work light,2,0.5,4.3,,light
+W Work light,M3,Work light,2,0.75,4.3,,light
 WB Hatch lock,XA,Hatch lock,5,0.5,4.0,,"Hatch lock, channel 1"
 WB Hatch 2 lock,XA,Hatch 2 lock,5,0.5,3.8,,"Hatch 2 lock, channel 1"
 WB Hatch 3 lock,XA,Hatch 3 lock,5,0.5,3.5,,"Hatch 3 lock, channel 1"

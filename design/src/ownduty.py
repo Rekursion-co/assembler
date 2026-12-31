@@ -105,6 +105,27 @@ def water(kind, rpm, before, behind, load, soft=0.3):
     return got / (N - N * 2 // 3 - 1) * GIVE, most, low / 1e5
 
 
+def coolant():
+    """Both lines of the lathe cell: L/min at the wheel, L/min at the tools of the turret, and the highest torque of a pump of the wheel. The pumps of the wheel are counted in step with each
+    other: the worst case, because then the whole push goes through filter and nozzle at once."""
+    P = {r['name']: f(r['value']) for r in rd('Lathe/inputs/process.csv')}
+    n, W = P['coolant_pumps'], h.PUMP['M36A']['water']
+
+    def way(Q, d, m):  # Pa in m metres of hose of d mm, Q in L/min
+        v = Q / 6e4 / (math.pi * (d * 1e-3) ** 2 / 4)
+        re = max(1.0, v * d * 1e-3 * WATER / THICK)
+        return (64 / re if re < 2300 else 0.3164 / re**0.25) * m / (d * 1e-3) * 0.5 * WATER * v * v
+
+    out = lambda Q, d: 0.5 * WATER * (Q / 6e4 / (math.pi * (d * 1e-3) ** 2 / 4) / 0.8) ** 2  # the nozzle lets 0.8 of its bore through
+    up = 9.81 * P['coolant_lift_mm']
+    wheel = lambda Q: P['coolant_filter_bar'] * 1e5 * Q + P['coolant_radiator_bar'] * 1e5 * Q * Q + way(Q, 8, P['coolant_hose_m']) + out(Q, P['coolant_nozzle_mm'])
+    tools = lambda Q: way(Q, 5.5, P['coolant_hose_m']) + out(Q, P['coolant_tool_mm'])
+    push = lambda F, k: lambda Q: math.copysign(F(abs(k * Q)), Q) + up
+    a, t, _ = water('M36A', W, 0.1, 0.4, push(wheel, n))
+    b, _, _ = water('M36A', W, 0.1, 0.4, push(tools, 1))
+    return n * a, a, b, t
+
+
 def bearing_hours(kind, rpm, newton):
     """Hours that nine of ten front bearings MR115 of the motor stand, with the pull of the rod outside of them. C = 713 N as in lists of makers."""
     k = ownparts.build('M36')
@@ -208,8 +229,8 @@ def given():
     jacket = lambda Q: 0.10e5 * Q * abs(Q)
     a, t, low = water('M36A', W, 0.1, 3.0, jacket)
     g['water_flow'], g['water_torque'] = a, torque('M36', W) / t
-    a, t, low = water('M36A', W, 0.1, 2.0, lambda Q: 0.25e5 * Q * abs(Q))
-    g['coolant_flow'] = a
+    g['coolant_flow'], g['coolant_each'], g['coolant_tools'], t = coolant()
+    g['coolant_torque'] = torque('M36', W) / t
     q, t = air('M36A', L, AIR, AIR + 1.5e5)
     g['air_flow'], g['air_torque'] = q, torque('M36', L) / t
     g['air_bearing'] = bearing_hours('M36A', L, 1.5e5 * h.area() * 1e-6)

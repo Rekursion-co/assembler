@@ -470,12 +470,12 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 469,M2,2,Spindle motor drive,SV,WS Spindle motor drive,core 1,0.5,5.2,24,0.02,0.03,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 470,Spindle motor drive,PG,M3,9,WS Spindle motor drive,core 2,0.5,5.2,24,0.02,0.03,no,"pulses, 1 for each turn"
 471,M7,9,Spindle motor drive,EN,WS Spindle motor drive,core 3,0.5,5.2,24,0.02,0.03,no,run
-472,F2,4,Wire brake drive,+,W Wire brake drive,core 1,0.75,5.2,24,0.35,0.39,no,24 V of Wire brake drive
-473,Wire brake drive,-,X0,13.2,W Wire brake drive,core 2,0.75,5.2,24,0.35,0.39,no,"24 V of Wire brake drive, zero"
-474,Wire brake drive,coil +,Wire limit resistor,1,W Wire brake drive,core 3,0.75,5.2,24,0.35,0.39,no,coil of Wire brake
+472,F2,4,Wire brake drive,+,cabinet,blue,0.75,0.5,24,0.35,0.04,no,24 V of Wire brake drive
+473,Wire brake drive,-,X0,13.2,cabinet,white-blue,0.75,0.5,24,0.35,0.04,no,"24 V of Wire brake drive, zero"
+474,Wire brake drive,coil +,Wire limit resistor,1,cabinet,,0.75,0.5,24,0.35,0.04,no,coil of Wire brake
 475,Wire limit resistor,2,Wire brake,+,W Wire brake,core 1,0.75,2.1,24,0.35,0.16,no,coil of Wire brake
-476,Wire brake drive,coil -,Wire brake,-,W Wire brake,core 2,0.75,5.6,24,0.35,0.42,no,coil of Wire brake
-477,M2,3,Wire brake drive,dim,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pull, falls from 4.2 to 0.13 V, over 249 ohm: 20 mA give 5 V"
+476,Wire brake drive,coil -,Wire brake,-,W Wire brake,core 2,0.75,2.1,24,0.35,0.16,no,coil of Wire brake
+477,M2,3,Wire brake drive,dim,WS Wire brake drive,core 1,0.5,5.2,24,0.02,0.03,no,"pull, falls from 4.2 to 0.13 V, over 249 ohm: 20 mA give 5 V"
 478,5 V converter,out +,Wire load cell,+,W Wire load cell,core 1,0.34,2.1,5,0.02,0.1,no,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
 479,5 V converter,out -,Wire load cell,-,W Wire load cell,core 2,0.34,2.1,5,0.02,0.1,no,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
 480,Wire load cell,out,X1C,4,W Wire load cell,core 3,0.34,5.7,24,0.02,0.05,no,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"

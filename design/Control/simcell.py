@@ -495,7 +495,7 @@ class World:
         way, t = L[m.k]['way'], w.now
         i = max(bisect.bisect_right(w.t, t) - 1, 0)
         if i < len(w.leg) and w.leg[i][1] < 0.9 * turn.RAPID and w.rate == 1.0 and max(1.0, w.UP) < t < w.seconds - 1.0:
-            s.dry_s = 0.0 if s.shown('Coolant flow') else s.dry_s + dt
+            s.dry_s = 0.0 if s.shown('Tool coolant flow') else s.dry_s + dt
             if s.dry_s > 0.3:
                 s.harm = s.harm or f"{L[m.k]['what']}: cuts without coolant"
             s.slow_s = s.slow_s + dt if abs(C - was) < 0.8 * w.fast * dt else 0.0
@@ -984,8 +984,8 @@ class World:
     def _Lathe(s, n):
         if n == 'Turret pin sensor':
             return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
-        if n == 'Coolant flow':
-            return s.on('Coolant pump run', 1.0) and not {'hose', 'coolant'} & s.gone
+        if n in ('Coolant flow', 'Coolant flow 2', 'Tool coolant flow'):  # three pumps, each with a flow switch of its own
+            return s.on('Coolant pump run' if n == 'Coolant flow' else n.replace('flow', 'pump'), 1.0) and not {'hose', 'coolant'} & s.gone
         if n == 'Seal air switch':
             return s.on('Seal air', 0.1) and s.air() > 2.0
         if n == 'Coolant level':

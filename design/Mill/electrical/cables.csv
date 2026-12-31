@@ -2,20 +2,17 @@ cable,from,to,cores,mm2,length_m,screen,use
 W G3,FB23,G3,3,1.5,5.2,,mains of G3
 W G4,FB24,G4,3,2.5,5.2,,mains of G4
 W G5,FB25,G5,3,1.5,5.2,,mains of G5
-WM Z motor,U1,Z motor,6,0.75,4.0,"yes, on earth at the drive","motor cable of Z motor, screened"
+WM Z motor,U1,Z motor,6,0.75,1.9,"yes, on earth at the drive","motor cable of Z motor, screened"
 WE Z motor,U1,Z motor encoder,6,0.14,1.9,"yes, on earth at the drive",encoder of Z motor
 W G2 out,G2,F2,2,2.5,5.2,,24 V of G2
-W Xbrakes,Xbrakes,KB,1,1.0,5.2,,"relay board, off in a stop"
-W KB,KB,X0,4,1.0,5.2,,relay board
-W U1,U1,KB,3,0.5,5.2,,the drive opens its brake itself
 W Z home,Xbrakes,Z home,2,0.34,1.9,,Z home
 WM Arm motor,U1,Arm motor,4,0.75,1.7,"yes, on earth at the drive","motor cable of Arm motor, screened"
 WE Arm motor,U1,Arm motor encoder,6,0.14,1.7,"yes, on earth at the drive",encoder of Arm motor
 W Arm home,Xbrakes,Arm home,3,0.34,1.7,,Arm home
-WM Lift motor,U1,Lift motor,6,0.75,4.7,"yes, on earth at the drive","motor cable of Lift motor, screened"
+WM Lift motor,U1,Lift motor,6,0.75,1.6,"yes, on earth at the drive","motor cable of Lift motor, screened"
 WE Lift motor,U1,Lift motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Lift motor
 W Lift home 1,Xbrakes,Lift home 1,2,0.34,1.6,,Lift home 1
-WM Lift motor 2,U1,Lift motor 2,6,0.75,4.0,"yes, on earth at the drive","motor cable of Lift motor 2, screened"
+WM Lift motor 2,U1,Lift motor 2,6,0.75,2.3,"yes, on earth at the drive","motor cable of Lift motor 2, screened"
 WE Lift motor 2,U1,Lift motor 2 encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Lift motor 2
 W Lift home 2,Xbrakes,Lift home 2,2,0.34,2.3,,Lift home 2
 W G1 out,G1,F1,2,2.5,5.2,,24 V of G1
@@ -55,8 +52,8 @@ W state,Xsensors,K25,4,0.5,5.2,,"1 while the safety controller lets the cell run
 W Air pressure,Xsensors,Air pressure,2,0.34,1.5,,1 above 6 bar on the side of the mill
 W Suction switch,Xsensors,Suction switch,2,0.34,1.4,,1 while air flows through the filter
 W Filter thermostat,Xsensors,Filter thermostat,2,0.34,1.4,,1 while the filter is cooler than 70 C
-W Bin code 1,Xsensors,Bin code 1,2,0.34,1.3,,1 when the bin for aluminium stands in
-W Bin code 2,Xsensors,Bin code 2,2,0.34,1.3,,1 when the bin for steel stands in
+W Bin code 1,Xsensors,Bin code 1,3,0.34,1.1,,1 when the bin for aluminium stands in
+W Bin code 2,Xsensors,Bin code 2,3,0.34,1.2,,1 when the bin for steel stands in
 W Tool released,Xsensors,Tool released,3,0.34,1.9,,1 while the drawbar is pushed down
 W Tool held,Xsensors,Tool held,3,0.34,1.9,,1 while the drawbar stands high and holds a tool
 W Pallet sensor,Xsensors,Pallet sensor,3,0.34,1.9,,1 while a pallet lies on the level in front of the arm

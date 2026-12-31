@@ -445,3 +445,5 @@ M4,8,4809.5,2307.5,720.0,-1 0 0,0.0,Cabinet plate + Cabinet strip
 M4,8,4809.5,2780.5,140.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2
 M4,8,4809.5,2780.5,430.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2
 M4,8,4809.5,2780.5,720.0,-1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,20,4972.5,2686.0,256.8,0 1 0,0.0,Bin code holder + Chip rack
+M4,20,5077.5,2686.0,256.8,0 1 0,0.0,Bin code holder + Chip rack

@@ -566,7 +566,8 @@ def wire_signal(p, d, m, typ, k, kind, text):
             p.w(p.plus(side, where), (n, '+'), DC, text, 0.5, 24, a)
         return p.w((n, t), end, DC, text, 0.5, 24, a)
     if kind == 'rl':
-        f = p.plus('valves' if n != 'Leak test' else 'leak test', where) if n != 'Leak test' else p.test48()
+        # a lamp on a relay stays on in a stop, as on any other output
+        f = p.test48() if n == 'Leak test' else p.plus('outputs' if celldevices_steady(d) else 'valves', where)
         p.w(f, (m, f'{k} COM'), DC, text, 0.75, 48 if n == 'Leak test' else 24, a)
         p.w((m, f'{k} NO'), (n, '+'), DC, text, 0.75, 48 if n == 'Leak test' else 24, a)
         if n == 'Leak test':

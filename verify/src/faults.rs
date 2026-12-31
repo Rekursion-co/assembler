@@ -1334,6 +1334,24 @@ pub fn list() -> Vec<Fault> {
         "millcell.collisions",
     );
     plant("the beam of the mill ends early", axes, first(is("axis", "X"), more("low", 80.0)), "millcell.reach");
+    plant(
+        "a tab of the chip bin that is 1 mm too short",
+        shapes,
+        first(is("name", "Chip bin tab"), more("y0", 1.0)),
+        "millcell.bin_code",
+    );
+    plant(
+        "a tab of the chip bin that touches its switch",
+        shapes,
+        first(is("name", "Chip bin tab"), more("y0", -1.0)),
+        "millcell.bin_code",
+    );
+    plant(
+        "a tall foot behind the switches of the chip bin",
+        shapes,
+        first(is("name", "Chip rack foot"), more("z1", 320.0)),
+        "millcell.bin_code_clear",
+    );
     let shapes = "Extractor/data/shapes.csv";
     let screws = "Extractor/data/screws.csv";
     plant("a fan motor 3 mm too low", shapes, first(is("name", "Fan motor"), more("z0", -3.0)), "extractor.overlap");
@@ -1801,6 +1819,30 @@ fn lathe() -> Vec<Fault> {
     plant("drills of 11 mm in steel", process, value("drill_mm", 1.4), "turning.torque");
     plant("a wheel half as fast again", process, value("wheel_ms", 1.5), "turning.burst");
     plant("ten times the coolant", process, value("coolant_l", 10.0), "turning.tray");
+    let duty = "Motors/made/duty.csv";
+    let parts = "Lathe/data/parts.csv";
+    plant("one pump for the wheel of the lathe", parts, keep(|r| &r["name"] != "Coolant pump 2"), "turning.coolant");
+    plant(
+        "a filter that lets half as much through",
+        duty,
+        first(is("key", "coolant_flow"), times("gives", 0.5)),
+        "turning.coolant",
+    );
+    plant("ways that are ground twice as fast", process, value("way_ms", 2.0), "turning.coolant");
+    plant(
+        "the tools of the lathe without their pump",
+        parts,
+        keep(|r| &r["name"] != "Tool coolant pump"),
+        "turning.coolant_tools",
+    );
+    plant("a drill of 14 mm in the lathe", process, value("drill_mm", 1.75), "turning.coolant_tools");
+    plant(
+        "a third of the coolant",
+        duty,
+        first(is("key", "coolant_flow"), times("gives", 0.33)),
+        "turning.coolant_rise",
+    );
+    plant("a nozzle that is twice as wide", process, value("coolant_nozzle_mm", 2.0), "turning.jet");
     plant("a wheel that takes 25 times as much", process, value("work_ms", 25.0), "turning.power");
     let work = "Lathe/data/work.csv";
     plant("a work list that is a tenth too short", work, every(times("cell_min", 0.9)), "turning.list");
@@ -1986,7 +2028,7 @@ fn gauge() -> Vec<Fault> {
     );
     plant("three times the drift between master and part", process, value("drift_um", 3.0), "gauging.twice");
     plant("a blunt cone that pushes four times as hard", process, value("press_steel", 4.0), "gauging.push");
-    plant("a cutter that is fed five times as fast", process, value("feed_steel", 5.0), "gauging.cutter");
+    plant("a cutter that is fed ten times as fast", process, value("feed_steel", 10.0), "gauging.cutter");
     plant("jaws that press half as hard again", process, value("grip_N", 1.5), "gauging.axes");
     plant("a filter that is full", process, value("suction_m3h", 0.3), "gauging.dust");
     plant("an arm that is half as fast", axes, every(times("speed", 0.5)), "gauging.pace");

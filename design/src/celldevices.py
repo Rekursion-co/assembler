@@ -68,7 +68,7 @@ OWNER = {  # motors that have another name than their axis
     },
     'LongMill': {'Y motor left': 'Y', 'Y motor right': 'Y'},
 }
-NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|(Water|Coolant|Air) pump$', re.I)
+NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|(Water|Coolant|Air) pump( \d)?$', re.I)
 # axes that may run against nothing: they need no home place
 ENDLESS = {'Motors': {'Cut feed', 'Test load', 'Join driver', 'Grind spindle'}, 'Lathe': {'C'}, 'Axis': {'Upright turn', 'Side turn'}}  # fmt: skip
 # motors that a person plugs in, with their encoder, brake and home switch: the axis that is tested
@@ -410,6 +410,7 @@ def steady(d):
         or d['kind'] == 'motor'
         or d['name'] == 'Turret lock'
         or d['name'] == 'Wire brake'
+        or re.match('(Coolant pump 2|Tool coolant pump)( drive)?$', d['name'])  # the first pump goes on cooling while the wheel runs out
     )
 
 

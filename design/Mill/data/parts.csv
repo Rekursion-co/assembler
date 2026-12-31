@@ -422,3 +422,9 @@ no,name,group,make,material,size,kg,usd,note
 421,Cabinet plate,base,sheet,S275,2x672x636,6.7101,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
 422,Cabinet strip,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
 423,Cabinet strip 2,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
+424,Bin code holder,base,print,PETG,118x15.3x12,0.0123,,"carries both switches. Its small holes of 2.1 mm are for screws M2.5, which cut their own thread"
+425,Bin code 1,base,buy,metal switch I1,17.6x4.8x56.5,0.006,6.68,"on while the bin for aluminium stands in. Its coil lies behind the middle of the window, its cable leaves downwards"
+426,Bin code 2,base,buy,metal switch I1,17.6x4.8x56.5,0.006,6.68,"on while the bin for steel stands in. Its coil lies behind the middle of the window, its cable leaves downwards"
+427,Chip bin tab,base,sheet,S275,30x10x40,0.0201,,folded from 1.5 mm. Drawn on the bin for aluminium. The bin for steel has it 70 mm further to the right. Make two
+428,Chip hatch pad,base,buy,foam strip 25x20,30x14x25,0.004,0.6,"30 mm of the strip, 20 high and pressed to 14 when the hatch is shut: it holds the bin at the tube"
+429,Chip hatch pad 2,base,buy,foam strip 25x20,30x14x25,0.004,0.6,"30 mm of the strip, 20 high and pressed to 14 when the hatch is shut: it holds the bin at the tube"
