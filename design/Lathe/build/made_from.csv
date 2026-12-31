@@ -6,7 +6,7 @@ table,Lathe/data/held.csv,b30d4d4e6471046f0af8b7d999d4e8a6
 table,Lathe/data/around.csv,09f095100ed7262cc5a5613be65f83a1
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
-script,src/cellsheets.py,8a2836d9f7d96d82ade7895f75cec4df
+script,src/cellsheets.py,2451d3251c90725efeaf500b5cffd0d2
 script,src/cellparts.py,90f80dd768c495b653b6f8dfa39ca313
 script,src/cellfix.py,1119376023ff72059f89254c34bebbc7
 script,src/cellfold.py,0fadbec997fc06a090fa6f81b153a415
@@ -25,12 +25,12 @@ script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,29d4df02f679310454140a94970dc701
 made,Lathe/build/open_points.csv,b084f066b7a3e560952c743b0e11a727
 made,Lathe/build/cut_list.csv,ec782f5ba7988fbb184300f2df5835c5
-made,Lathe/build/drawings.pdf,ea7d0e4d50bb7fe8d45d44f67b5a848e
+made,Lathe/build/drawings.pdf,04c03a75d5f8e7f6417cb93ef97e6f2f
 made,Lathe/build/holes.csv,4c80c425b5db1f11953b10d7d753367f
 made,Lathe/build/marked.csv,485cc93c70e52b2dfff8b921ea49c39e
 made,Lathe/build/welds.csv,718a1a85377ff24d37ad012db753df25
 made,Lathe/build/patterns.csv,missing
-made,Lathe/build/inspection.csv,5a3e7b43f09374bd06f261c4ec415cd8
+made,Lathe/build/inspection.csv,492af14652bb488495d88ed18021f0ba
 made,Lathe/build/sequence.csv,e802a5874d6da76fa694217010d61c4b
 made,Lathe/build/README.md,7d1c0da465455451ae50b9aac35e1db4
 table,inputs/cell_fixings.csv,502d55735210f8e8776520c19da14bf3

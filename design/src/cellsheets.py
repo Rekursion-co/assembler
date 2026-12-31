@@ -224,12 +224,13 @@ def lines(p, F):
                 + (', open at the side' if r['kind'] == 'open hole' else '')
             )
     p.lost = [size(h) for h in known if id(h) not in found]
-    if p.make == 'print' and len(R) > MANY:  # the blades of a fan wheel: nobody sets a printer by such lines
+    bars = sum(0 < q.r < 2.5 for q in p.add)
+    if p.make == 'print' and len(R) > MANY < bars:  # the blades of a fan wheel: nobody sets a printer by such lines
         keep = [r for r in R if 'by' in r and (r['by'].kind != 'pin' or r['by'].d >= 5)]
-        rest, R = len(R) - len(keep), keep
+        R = keep
         for i, r in enumerate(R, 1):
             r['n'] = i
-        R.append(dict(n=len(R) + 1, kind='free', what=f'{rest} more faces, all of them free shapes: print it from its STEP file, `python design/src/partmodels.py`'))
+        R.append(dict(n=len(R) + 1, kind='free', what=f'{bars} small bars make its free shape: print it from its STEP file, `python design/src/partmodels.py`'))
     for e in p.leans:
         q = next(
             (
