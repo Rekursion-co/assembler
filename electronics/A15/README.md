@@ -10,7 +10,7 @@ A strip that lies inside our own small actuator, in place of the bought one with
 |---|---|
 | Needed for the first line | 31 A15, 5 A15L, 4 A15G, 4 M20G and one A15G for the label roller. Made as 7 panels with 35, 7, 7 and 7, see [use.csv](use.csv) |
 | Size | 75.5 x 14 x 3.85 mm. **Asked were 70 x 14 x 2.3**: our boards are 2.0 mm thick and the highest part has 1.8 mm. See *Fitting* |
-| Price of one board | US$6.04 from a board house, US$3.76 made here |
+| Price of one board | US$6.07 from a board house, US$3.79 made here |
 | Main parts | processor STM32G031G8U6, driver EG3033, three pairs of transistors JMTQ170C04D, two Hall sensors DRV5055A1 for the shaft, four MT9101 for the rod |
 
 Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The circuit, the program and the simulation are shared with the M36: [drive](../drive/README.md).
@@ -19,7 +19,7 @@ Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The 
 
 | | A15, A15L | A15G gripper | M20G gear motor |
 |---|---|---|---|
-| Supply | 12 V. A15: 0.33 A with 10 N, 1.3 A with 30 N. A15L: 0.33 A with 15 N, 1.5 A with 45 N | 24 V, 1.2 A for less than a second | 24 V in either polarity, 0.19 A |
+| Supply | 12 V. A15: 0.26 A with 10 N, 0.81 A with 30 N. A15L: 0.33 A with 20 N, 0.88 A with 45 N | 24 V, 1.2 A for less than a second | 24 V in either polarity, 0.19 A |
 | It is told | place: 4 to 20 mA over 120 Ω | *direction* first (24 V is shut), then *start* | by the polarity: changed over it turns the other way |
 | It says | place: 0 to 3.3 V | *ready* and *in position*, 24 V each | nothing |
 | After power on | knows its place, waits for an order | stays as it is, shut stays shut | starts |

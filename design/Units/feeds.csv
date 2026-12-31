@@ -233,7 +233,18 @@ feeds_N08_F6_spool_6,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",
 feeds_N08_F6_spool_7,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
 feeds_N08_F6_cheek_left,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, plate 6 mm",6.0x43.0x46.0,7.7,11.9,Bearing seat 16H7.,1
 feeds_N08_F6_cheek_right,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, plate 6 mm",6.0x43.0x46.0,7.7,11.9,Bearing seat 16H7.,1
-feeds_N08_F6_motor_bracket,N08,N08/F6,index peel and waste cassette 7,"steel 3 mm, bent",36.0x54.0x52.0,12.91,101.1,Shares the two screws of the right cheek. Mark the holes of the motor from the motor that was delivered.,1
+feeds_N08_F6_motor_bracket,N08,N08/F6,index peel and waste cassette 7,"steel 3 mm, bent",36.0x54.0x52.0,12.91,101.1,Shares the two screws of the right cheek. The four holes fit the threads in the face of our gear motor M20G.,1
+feeds_H-Polymer_Z4_bracket,H-Polymer,H-Polymer/Z4,Shutter hoist motor,"EN AW-6082, angle 40x40x4",24.0x31.8x32.5,6.12,24.8,"Holds the gear motor by the four threads M3 in its face. Cut the angle to size, then drill all holes in one clamping.",1
+feeds_H-Polymer_Z4_drum,H-Polymer,H-Polymer/Z4,Shutter hoist motor,"EN AW-6082, turned",12.5x16.0x16.0,1.22,3.2,Bore 6H7. M3 set screw on the flat of the shaft. The screw M2 on the other side holds the end of the tape. Room for a tape of 10 mm.,1
+feeds_N17_Z2_bracket,N17,N17/Z2,Outer leaf winch,"EN AW-6082, angle 40x40x4",31.2x23.0x31.0,5.76,22.2,"Holds the gear motor by the four threads M3 in its face. Cut the angle to size, then drill all holes in one clamping.",1
+feeds_N17_Z2_drum,N17,N17/Z2,Outer leaf winch,"EN AW-6082, turned",16.0x12.5x16.0,1.22,3.2,Bore 6H7. M3 set screw on the flat of the shaft. The screw M2 on the other side holds the end of the tape. Room for a tape of 10 mm.,1
+feeds_N17_Z2_lug,N17,N17/Z2,Outer leaf winch,"EN AW-6082, bar",12.5x9.6x16.0,1.8,1.9,"On leaf 4: glued with epoxy and held by one screw M3 x 16 from the other side, which goes through leaf and lug into the tape strip.",1
+feeds_N17_Z2_tape_strip,N17,N17/Z2,Outer leaf winch,steel strip 1.5 mm,1.5x10.0x16.0,0.23,0.2,M3 thread. Presses the end of the tape on the lug.,1
+feeds_N17_Z3_bracket,N17,N17/Z3,Inner leaf winch,"EN AW-6082, angle 40x40x4",49.6x14.0x39.5,9.05,27.4,"Holds the gear motor by the four threads M3 in its face. Cut the angle to size, then drill all holes in one clamping.",1
+feeds_N17_Z3_drum,N17,N17/Z3,Inner leaf winch,"EN AW-6082, turned",16.0x12.5x16.0,1.22,3.2,Bore 6H7. M3 set screw on the flat of the shaft. The screw M2 on the other side holds the end of the tape. Room for a tape of 10 mm.,1
+feeds_N17_Z3_roller,N17,N17/Z3,Inner leaf winch,"POM, turned",8.0x12.0x8.0,0.44,0.8,"Turns on the pin. Edges round, so that the tape does not catch.",1
+feeds_N17_Z3_lug,N17,N17/Z3,Inner leaf winch,"EN AW-6082, bar",2.5x9.6x16.0,0.35,0.4,"On leaf 4, on the side of leaf 3, whose upper hook has a gap for it. Glued with epoxy and held by one screw M3 x 5 from the other side.",1
+feeds_N17_Z3_tape_strip,N17,N17/Z3,Inner leaf winch,steel strip 1.5 mm,1.5x10.0x16.0,0.22,0.2,M3 thread. Presses the end of the tape on the lug.,1
 feeds_H-Datum-fixture_strap_strap,H-Datum-fixture,,Gripper,"steel 2 mm, bent",14.0x80.0x77.4,7.16,86.7,"Bend it 0.3 mm lower than the gearhead is high. Push it on from the end of the shaft before the pinion is fitted. Bracket holes: 2 M3 thread, Gripper.",1
 feeds_H-Polymer_F7_dry_box,H-Polymer,H-Polymer/F7,dry feed encoder,"acrylic 4 mm, laser cut and glued",94.0x220.0x220.0,503.65,4549.6,"Five panels. Rough the edges, glue with acrylic cement. The spool stands on two rollers.",1
 feeds_H-Polymer_F7_lid,H-Polymer,H-Polymer/F7,dry feed encoder,"acrylic 4 mm, laser cut",3.9x220.0x220.0,188.21,188.8,Foam seal 1 mm all round. Four thumb screws.,1
@@ -326,9 +337,9 @@ feeds_N16_projector_film_frame,N16,,SPI projector,"PETG, printed",27.6x67.8x2.9,
 feeds_N16_projector_lid,N16,,SPI projector,"EN AW-6082, plate 4 mm",80.0x100.0x4.0,31.47,32.0,Cools the lamp. Hangs under the bridge on four M5 screws.,1
 feeds_N17_outer_guide_0_channel,N17,,outer cable guide -120,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
 feeds_N17_outer_guide_1_channel,N17,,outer cable guide 111,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_inner_guide_0_channel,N17,,inner cable guide -120,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_inner_guide_0_channel,N17,,inner cable guide -120,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.77,99.9,PTFE tape inside. The tape of the hoist N17_Z3 passes through the notch at the top.,1
 feeds_N17_inner_guide_1_channel,N17,,inner cable guide 111,"EN AW-5754-H22, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
-feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-5754-H22, sheet 1 mm, folded",5.6x221.6x70.0,16.43,86.9,Five for each screen. Fold both edges the opposite way by 3 mm: they hook into the next leaf.,10
+feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-5754-H22, sheet 1 mm, folded",8.2x235.0x70.0,17.97,134.9,"Five for each screen. Fold the lower edge by 3.2 mm to one side and the upper by 4 mm to the other: they hook into the next leaf. The gap in the upper hook lets lug and tape pass. The hole is for the lug of the hoist N17_Z2 or N17_Z3, only leaf 4 of each screen needs one. The ends stand out by 8.5 mm and run in the channels.",10
 feeds_N17_cup_pad,N17,,Cup -720 -48,"closed-cell sponge rubber EPDM, 10 mm",60.0x60.0x10.0,8.64,36.0,Cut with a sharp tube or a printed template. Glue it to the manifold.,4
 feeds_E-Drive_spring_array_block,E-Drive,,Spring array,glass-epoxy G10,60.0x21.0x15.0,18.04,18.9,Drill the ten holes in one setting. Press the sleeves in until they stand flush.,1
 feeds_E-Harness_test_block_block,E-Harness,,test module,POM,15.0x30.0x14.0,5.92,6.3,,1

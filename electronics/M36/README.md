@@ -40,7 +40,7 @@ The wires of the machine stay as they are. Relay RL8 of R1 gives 24 V and at mos
 
 ## When the supply comes
 
-The board has 44 µF. Empty, they are a short circuit for a moment: **38 A through the contact of a relay, and an output of R1 lets go again and again.** Contacts weld from that. So transistor Q4 behind the diode opens slowly, within 14 ms, calculated with [inrush.py](../drive/inrush.py):
+The board has six capacitors of 10 µF. Empty, they are a short circuit for a moment: **38 A through the contact of a relay, and an output of R1 lets go again and again.** Contacts weld from that. So transistor Q4 behind the diode opens slowly, within 14 ms, calculated with [inrush.py](../drive/inrush.py):
 
 | | Calculated | Limit |
 |---|---:|---:|
