@@ -450,7 +450,7 @@ def add_brake(M, k, top, wide, corner, d):
     h = k['hub'] / 2
     M.add('hub', 'Hub of the brake', 1, 'make', 'steel C45, square bar', f"Bore Ø{d:g} H7, glued on the shaft with retaining compound 638. The disc slides on the square {k['hub']:g} 0/-0.05: 0.1 of play, the motor can turn by {math.degrees(0.1 / k['hub'] * 1.4):.1f} degrees against the closed brake.", [(1, ('box', -h, h, -h, h, P + 0.1, D + 1.0)), (-1, cyl(d / 2, P - 1, D + 2))], minutes=(3, 0.5), who='lathe cell', stock=(f"C45 square {k['hub']:g}", k['lined'] + 1.5 + 3), steps=[f"Square bar {k['hub']:g} in a square collet or the four-jaw chuck, true within 0.02", f'Face it, centre, drill, ream line 1: Ø{d:g} H7', 'Cut it off, face the other end, break the edges'])  # fmt: skip
     g = h + 0.05
-    M.add('disc', 'Disc of the brake', 1, 'make', 'steel S235, 1 mm, with linings on both sides', f"Lining Ø{2 * k['disc']:g} / Ø{2 * k['lining']:g}, {(k['lined'] - 1) / 2:g} thick, glued with DP420 and pressed flat for 24 hours. Together {k['lined']:g} within 0.05. The disc moves freely on the square of the hub. No oil on the linings.", [(1, cyl(k['disc'], P, D)), (-1, ('box', -g, g, -g, g, P, D)), (-1, cyl(k['lining'], P, P + (k['lined'] - 1) / 2)), (-1, cyl(k['lining'], D - (k['lined'] - 1) / 2, D))], minutes=(3, 3), who='mill cell', stock=('S235 sheet 1 mm', 2 * k['disc'] + 3), steps=[f"Mill the disc of 1 mm sheet, Ø{2 * k['disc']:g}, with the square hole {2 * g:g}, corners R0.5 at most", f"Cut two rings of the friction sheet, Ø{2 * k['disc']:g} / Ø{2 * k['lining']:g}", 'Roughen, degrease and glue both rings on, press them flat between two plates for 24 hours', f"Face both linings on a mandrel until the disc is {k['lined']:g} thick within 0.05"])  # fmt: skip
+    M.add('disc', 'Disc of the brake', 1, 'make', 'steel S235, 1 mm, with linings on both sides', f"Lining Ø{2 * k['disc']:g} / Ø{2 * k['lining']:g}, {(k['lined'] - 1) / 2:g} thick, glued with DP420 and pressed flat for 24 hours. Together {k['lined']:g} within 0.05. The disc moves freely on the square of the hub. No oil on the linings.", [(1, cyl(k['disc'], P, D)), (-1, ('box', -g, g, -g, g, P, D)), (-1, cyl(k['lining'], P, P + (k['lined'] - 1) / 2)), (-1, cyl(k['lining'], D - (k['lined'] - 1) / 2, D))], minutes=(3, 3), who='mill cell', stock=('S235 sheet 1 mm', 2 * k['disc'] + 3), work='Work', steps=[f"Mill the disc of 1 mm sheet, Ø{2 * k['disc']:g}, with the square hole {2 * g:g}, corners R0.5 at most", f"Cut two rings of the friction sheet, Ø{2 * k['disc']:g} / Ø{2 * k['lining']:g}", 'Roughen, degrease and glue both rings on, press them flat between two plates for 24 hours', f"Face both linings on a mandrel until the disc is {k['lined']:g} thick within 0.05"])  # fmt: skip
     M.add('lining', 'Lining, ring', 2, 'buy', f"lining {(k['lined'] - 1) / 2:g} mm")
     M.add('sleeve', 'Spacer sleeve', 4, 'make', 'steel C45, turned', f"All four of one motor the same length within 0.01: they set the gap of {k['gap']:g}. The armature slides on them.", [(1, op) for p in k['at'] for op in [cyl(sleeve, P, body, *p)]] + [(-1, cyl(pass_, P, body, *p)) for p in k['at']], minutes=(6, 0.5), who='lathe cell', stock=(f'C45 round {2 * sleeve:g}', 4 * (body - P + 3)))  # fmt: skip
     M.add('armature', 'Armature of the brake', 1, 'make', 'steel S235, turned', 'Both faces ground or turned flat within 0.02, side of the disc Ra 1.6. It must slide on the four sleeves by its own weight. Oil is only for the store: wipe it dry with alcohol before the brake goes together.', [(1, cyl(k['half'], D, A)), (-1, cyl(h + 3.5, D, A)), *[(-1, cyl(sleeve + 0.15, D, A, *p)) for p in k['at']]], minutes=(5, 1), who='lathe cell', stock=(f"S235 round {bar(2 * k['half'])}", k['armature'] + 4))  # fmt: skip
@@ -460,7 +460,7 @@ def add_brake(M, k, top, wide, corner, d):
     seat = top + k['tip'] + k['screw']
     hole = 10.3
     M.add('magnet_body', 'Magnet body of the brake', 1, 'make', 'steel 11SMn30, turned', f"Pocket of the coil Ø{2 * k['inner']:g} to Ø{2 * k['coil']:g}, {k['deep']:g} deep. Pole faces in one plane within 0.02. Six holes Ø4.6 for the springs, 8 deep.", [(1, cyl(k['half'], body, back)), (-1, cyl(k['hole'], body, back)), (-1, ring(k['inner'], k['coil'], body, body + k['deep'])), *[(-1, cyl(2.3, body, body + 8, *p)) for p in a45], *[(-1, cyl(pass_, body, back, *p)) for p in k['at']], *[(-1, cyl(HEADS[k['M']][0] / 2, seat, back, *p)) for p in k['at']], *[(-1, cyl(CORE[2] / 2, back - 4.4, back, *p)) for p in ((-hole, 0.0), (hole, 0.0), (k['cover'], k['cover']), (-k['cover'], -k['cover']))]], minutes=(14, 1.5), who='lathe cell', stock=(f"11SMn30 round {bar(2 * k['half'])}", back - body + 4))  # fmt: skip
-    M.add('coil', f"Coil of the brake, {k['turns']} turns, wire {k['wire']:g} mm", 1, 'make', f"enamelled copper wire {k['wire']:g} mm, class 155", f"{k['ohm']:.0f} ohm at 20 degrees within 8 %, {k['amps']:.2f} A at 24 V. Wound on a mandrel Ø{2 * k['inner'] + 0.8:g}, {k['deep'] - 1:g} wide, wrapped in polyimide tape, cast into the body with epoxy.", [(1, ring(k['inner'] + 0.3, k['coil'] - 0.3, body + 0.5, body + k['deep'] - 0.3))], minutes=(0, 6), who='by hand', wire=(k['wire'], k['grams']), steps=[f"Mandrel Ø{2 * k['inner'] + 0.8:g}, {k['deep'] - 1:g} between its cheeks, with release film", f"Wind {k['turns']} turns of {k['wire']:g} mm, layer on layer, with 1 N of pull at most. Lead wires 0.14 mm2, soldered and taped", 'Wrap it in polyimide tape, measure the resistance', 'Set it into the magnet body, cast it in with epoxy that stands 130 °C, 0.3 below the pole faces', '500 V to the body for a minute'])  # fmt: skip
+    M.add('coil', f"Coil of the brake, {k['turns']} turns, wire {k['wire']:g} mm", 1, 'make', f"enamelled copper wire {k['wire']:g} mm, class 155", f"{k['ohm']:.0f} ohm at 20 degrees within 8 %, {k['amps']:.2f} A at 24 V. Wound on a mandrel Ø{2 * k['inner'] + 0.8:g}, {k['deep'] - 1:g} wide, wrapped in polyimide tape, cast into the body with epoxy.", [(1, ring(k['inner'] + 0.3, k['coil'] - 0.3, body + 0.5, body + k['deep'] - 0.3))], minutes=(0, 6), who='by hand', wire=(k['wire'], k['grams']), work='Winding', steps=[f"Mandrel Ø{2 * k['inner'] + 0.8:g}, {k['deep'] - 1:g} between its cheeks, with release film", f"Wind {k['turns']} turns of {k['wire']:g} mm, layer on layer, with 1 N of pull at most. Lead wires 0.14 mm2, soldered and taped", 'Wrap it in polyimide tape, measure the resistance', 'Set it into the magnet body, cast it in with epoxy that stands 130 °C, 0.3 below the pole faces', '500 V to the body for a minute'])  # fmt: skip
     M.add('springs', f"Compression spring, {k['each']} N each", 6, 'buy', 'spring 0.5x4x12' if k['each'] < 15 else 'spring 0.7x4x12', ops=[(1, cyl(2.0, A, body + 8, *p)) for p in a45])  # fmt: skip
     screws(M, 'brake_screws', 'Screws of the brake', k['M'], k['screw'], k['at'], seat, -1, torque=0.4 if k['M'] < 3 else 0.8)  # fmt: skip
 
@@ -528,10 +528,16 @@ def servo(kind):
     holes = [(-1, cyl(tap, 0, deep, *p)) for p in at]
     if not same or size != q['thread']:
         holes += [(-1, cyl(CORE[size] / 2, F - (F - deep) if same else 1.0, F, *p)) for p in places]
+    # a small pilot leaves room for the shaft only: the floor of the seat is cut free around the inner ring
+    neck = (
+        [(-1, cyl(land / 2, -ph, z0))]
+        if not pd or land < pd - 3
+        else [(-1, cyl(land / 2, z0 - 0.8, z0)), (-1, cyl(d / 2 + 1.5, -ph, z0))]
+    )
     M.add(
         'front_cap', 'Front cap', 1, 'make', ALU,
         f"Seat of the bearing {q['fronts']} Ø{fb[1]} N7, the ring is pressed in." + (f' Pilot Ø{pd:g} h7, true to the seat within 0.05.' if pd else '') + f" Seat square to the face of the stack within 0.02. Four threads M{q['thread']} for the machine, {deep:.1f} deep. Four threads M{size:g} for the motor itself from behind.",
-        [(1, ('poly', square(a / 2, q['corner']), 0, F)), *([(1, cyl(pd / 2, -ph, 0))] if pd else []), (-1, cyl(low, F - 0.3, F)), (-1, ring(high, low, F - lie, F)), (-1, cyl(fb[1] / 2, z0, F)), (-1, cyl(land / 2, -ph, z0)), *holes],
+        [(1, ('poly', square(a / 2, q['corner']), 0, F)), *([(1, cyl(pd / 2, -ph, 0))] if pd else []), (-1, cyl(low, F - 0.3, F)), (-1, ring(high, low, F - lie, F)), (-1, cyl(fb[1] / 2, z0, F)), *neck, *holes],
         minutes=(13, 1.5), who='mill cell', stock=(f"{ALU} flat {flat(a)}x{next(v for v in (10, 12, 15, 20) if v >= F + ph + 0.8)}", a + 3),
     )  # fmt: skip
     bearing(M, 'front_bearing', 'Ball bearing, front', q['fronts'], z0)
@@ -567,8 +573,8 @@ def servo(kind):
         stock = (f"{'C45' if k == 'M60F' else '1.4305'} round 16", q['shaft'] + end + 4)
     elif k == 'M20':
         end = top + 0.0
-        ops, mat = [(1, cyl(2.5, -q['shaft'], end)), (-1, cyl(1.25, -q['shaft'], end))], '1.4305, turned'
-        text, stock = 'Hollow, Ø5 h6 outside, Ø2.5 inside: air goes through it. Run-out 0.01.', (
+        ops, mat = [(1, cyl(2.5, -q['shaft'], end)), (-1, cyl(1.3, -q['shaft'], end))], '1.4305, turned'
+        text, stock = 'Hollow, Ø5 h6 outside, Ø2.6 inside: air goes through it. Run-out 0.01.', (
             '1.4305 round 6',
             q['shaft'] + end + 4,
         )
@@ -619,7 +625,7 @@ def spindle(kind='M60S'):
     p = M['rotor']
     M.add('band', 'Band round the rotor', 1, 'make', 'glass fibre with epoxy', f"{m['band']:g} thick, wound wet with 20 N of pull over the magnets, cured, then balanced with the shaft of the spindle. Outside at most Ø{2 * (m['flat'] ** 2 + (m['block'] / 2) ** 2) ** 0.5 + 2 * m['band']:.1f}.", [(1, ring(math.hypot(m['flat'], m['block'] / 2), math.hypot(m['flat'], m['block'] / 2) + m['band'], F, F + S))], minutes=(0, 15), who='by hand')  # fmt: skip
     lip = m['bore'] + m['tip']
-    M.add('casting', 'Casting of the winding heads', 1, 'make', 'epoxy, filled', f'Cast in a printed mould with a PTFE plug Ø{2 * m["bore"]:g} in the bore, 10 high at both ends. Cured as its data sheet says.', [(1, ring(16.0, 28.5, 0, F)), (1, ring(16.0, 28.5, F + S, F + S + 10)), (-1, ring(lip + 0.2, m['half'] - m['yoke'] - 0.2, F - head, F)), (-1, ring(lip + 0.2, m['half'] - m['yoke'] - 0.2, F + S, F + S + head))], minutes=(0, 20), who='by hand')  # fmt: skip
+    M.add('casting', 'Casting of the winding heads', 1, 'make', 'epoxy, filled', f'Cast in a printed mould with a PTFE plug Ø{2 * m["bore"]:g} in the bore and a collar Ø32 on each side, 10 high at both ends. One ring at each end. Cured as its data sheet says.', [(1, ring(16.0, 28.5, 0, F)), (1, ring(16.0, 28.5, F + S, F + S + 10)), (-1, ring(lip + 0.2, m['half'] - m['yoke'] - 0.2, F - head, F)), (-1, ring(lip + 0.2, m['half'] - m['yoke'] - 0.2, F + S, F + S + head))], minutes=(0, 20), who='by hand', work='Casting', steps=['Print the mould in PETG, wax it', 'Warm the wound stack to 50 °C, set the plug and both halves of the mould', 'Stir the epoxy slowly, pour it from one side, let the bubbles rise for 10 minutes', 'Cure it as its data sheet says, then pull the plug', '500 V from the winding to the stack for a minute'])  # fmt: skip
     M.said = dict(front=F, stack=S, rear=10.0, brake=0, encoder=0, long=S + 20, table=S + 20, sheets=n)
     return M
 
@@ -658,9 +664,10 @@ def actuator(kind):
     end = top + 0.2
     M.add(
         'shaft', 'Screw and shaft in one piece', 1, 'make', '1.4305, turned and ground',
-        f'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front M3-6g, turned or rolled, 0.5 pitch, {start - far + 8:g} long, Ra 0.8 on its flanks, run-out 0.03.',
+        f'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front M3-6g, turned or rolled, 0.5 pitch, {start - far - 1:g} long from the front end, Ra 0.8 on its flanks, run-out 0.03.',
         [(1, cyl(1.5, far + 1, F - 0.2)), (1, cyl(1.0, F - 0.2, end))],
         minutes=(10, 1), who='lathe cell', stock=('1.4305 round 4', end - far + 6),
+        steps=['Saw round bar Ø4, face both ends, centre the end z = 0', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', f'Turn Ø3 h6 with the centre in the end, to 0.01 over from z = {start - far - 1:g} on, the front to 2.98', f'Roll or whirl the thread M3-6g from 0 to {start - far - 1:g}', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled. The bearing passes over the thread'],
     )  # fmt: skip
     M.add('nut', 'Nut', 1, 'make', 'bronze CuSn8', 'Thread M3-6H, tapped in one go with the bore Ø6 H7 for the rod. 10.15 0/-0.03 wide: it slides in the channel of the body and keeps the rod from turning. Grease before assembly.', [(1, ('box', -5.07, 5.07, -4.0, 4.0, start - nut, start)), (-1, cyl(1.25, start - nut, start)), (-1, cyl(3.0, start - nut, start - nut + 3.5))], minutes=(6, 0.5), who='mill cell', stock=('CuSn8 flat 12x10', nut + 3))  # fmt: skip
     tip = -10.0

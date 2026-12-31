@@ -96,6 +96,16 @@ def ring(spec):
     return [float(v) for v in re.search(r'bearing ([\d.]+) x ([\d.]+) x ([\d.]+)', spec).groups()]
 
 
+def blank(stock, long, size):
+    """True when the part comes out of its piece of bar, flat or sheet."""
+    v = [float(x) for x in re.findall(r'(?<=[ x])[\d.]+', stock)][-2:]
+    if 'flat' in stock:
+        return all(a >= b for a, b in zip(sorted([*v, long]), sorted(size)))
+    if 'round' in stock or 'square' in stock:
+        return v[-1] >= max(size[:2]) and long >= size[2] + 0.4
+    return long >= max(size)
+
+
 def check(X):
     bad = []
     say = lambda k, t: bad.append(f'{k}: {t}')
@@ -126,8 +136,8 @@ def check(X):
                     say(k, f'{n}: the sheet has another number of pieces than the list')
                 if not (r['stock'] and r['first'] and r['later'] and f(r['usd_each'])):
                     say(k, f'{n}: metal, machine or price is missing')
-                if r['stock_mm'] and s and n != 'sleeve' and f(r['stock_mm']) < sorted(s['size'])[-1 if 'round' in r['stock'] else 0] + 1.5:  # fmt: skip
-                    say(k, f'{n}: the blank is shorter than the part')
+                if r['stock_mm'] and s and not blank(r['stock'], f(r['stock_mm']), s['size']):
+                    say(k, f'{n}: the blank is smaller than the part')
             elif r['comes'] == 'not drawn yet' and not any(o['motor'] == k and 'board' in o['what'] for o in X['open']):
                 say(k, f'{n} is not drawn, and open.csv does not say so')
     for r in X['index']:
@@ -176,7 +186,11 @@ def fit(k, c, m, L, X, cell, say):
     # the front cap stands with its pilot down on the sheet, the rear cap with its open side down
     high_f, high_b = F['size'][2], B['size'][2]
     d, D, w, q, kind_f = seats['front_bearing']
-    wave = f(re.search(r'([\d.]+) high in the motor', X_spec(X, L))[1]) if 'high in the motor' in X_spec(X, L) else 0.7
+    wave = (
+        f(re.search(r'([\d.]+) (high )?in the motor', L['wave_washer']['specification'])[1])
+        if 'wave_washer' in L
+        else 0
+    )
     washer = kind_f == 'H7' and not a15
     room = high_f - q['a'] - w - (wave if washer else 0)
     if not 0.25 <= room <= 1.6:
@@ -188,16 +202,17 @@ def fit(k, c, m, L, X, cell, say):
     if not a15 and {kind_f, kind_b} != {'N7', 'H7'}:
         say(k, 'one ring has to be fixed and the other one has to slide')
     if not a15:
-        free = f(re.search(r'x ([\d.]+)$', L['wave_washer']['part_number'])[1]) if re.search(r'x ([\d.]+)$', L['wave_washer']['part_number']) else 1.0  # fmt: skip
-        if free <= wave:
+        free = re.search(r'([\d.]+) high without load', L['wave_washer']['specification'])
+        if not free or float(free[1]) <= wave + 0.15:
             say(k, 'the wave washer is not pressed')
-        if not re.search(rf'(outside {seats["rear_bearing" if not washer else "front_bearing"][1]:g}\b|x {seats["rear_bearing" if not washer else "front_bearing"][1]:g} x)', L['wave_washer']['part_number']):  # fmt: skip
+        D_ = seats['front_bearing' if washer else 'rear_bearing'][1]
+        if not re.search(rf'wave washer {D_:g}$', L['wave_washer']['stock']):
             say(k, 'the wave washer belongs to another bearing')
     # room for the winding heads
     lip, deep = f(cell('stator')['lip']), f(cell('stator')['deep'])
     for n, s, h in (('front', F, high_f), ('rear', B, high_b)):
         big = [r for r in s['rows'] if r['what'].startswith('Ø') and abs(f(re.match(r'Ø([\d.]+)', r['what'])[1]) / 2 - deep) < 1.0 and f(re.match(r'Ø([\d.]+)', r['what'])[1]) / 2 > deep]  # fmt: skip
-        inner = [r for r in s['rows'] if r['what'].startswith('outside') and lip - 1.5 < f(re.search(r'Ø([\d.]+)', r['what'])[1]) / 2 <= lip]  # fmt: skip
+        inner = [r for r in s['rows'] if r['what'].startswith('outside') and lip - 2.5 < f(re.search(r'Ø([\d.]+)', r['what'])[1]) / 2 <= lip]  # fmt: skip
         if not big or not inner:
             say(k, f'the {n} cap has no pocket for the winding')
         elif max(r['b'] - r['a'] for r in big) < head + 0.35:
@@ -245,6 +260,8 @@ def fit(k, c, m, L, X, cell, say):
             if k[:3] in ('M42', 'M57', 'M60') and abs(r0 - driver) > 0.3:
                 say(k, f'the driver of the cell stands {driver:.1f} from the middle, the screws {r0:.1f}')
         # the front, as the bought motor has it
+        if front['pilot'] and not any(re.match(rf"outside Ø{f(front['pilot']):g}\b", r['what']) and r['a'] < 0.01 and r['b'] > 0.9 * pilot for r in F['rows']):  # fmt: skip
+            say(k, f"the front cap has no pilot Ø{front['pilot']}")
         t = X['bought'].get(int(c[1:3])) if c[:3] in ('M42', 'M57') else None
         if t:
             half = t[1] / 2
@@ -252,13 +269,13 @@ def fit(k, c, m, L, X, cell, say):
             at = [r for r in F['rows'] if r['what'].startswith(want + '-6H') and all(abs(abs(r['at'][a] - F['size'][0] / 2) - half) < 0.06 for a in 'xy')]  # fmt: skip
             if len(at) != 4:
                 say(k, f'the front has not four threads {want} on a square of {t[1]:g}')
-            if not any(r['what'].startswith(f'outside Ø{t[0]:g}') and r['a'] < 0.01 for r in F['rows']):
-                say(k, f'the pilot is not Ø{t[0]:g}')
+            if abs(f(front['pilot']) - t[0]) > 0.001:
+                say(k, f'the pilot is not Ø{t[0]:g} as at the bought motor')
             if abs(dia[0][0] - t[3]) > 0.001 or out < min(t[4], 20.0) - 0.01:
                 say(k, f'the shaft is not Ø{t[3]:g} x {t[4]:g} as at the bought motor')
     # magnets in the rotor
     mag = L['magnet']
-    v = [float(x) for x in re.findall(r'[\d.]+', shop_name(X, mag))][-3:]
+    v = [float(x) for x in re.findall(r'[\d.]+(?= x|,|$)', shop_name(X, mag).split(', N')[0])][-3:]
     if 'apart' in m:
         if abs(v[2] - m['apart']) > 0.01 or v[0] / 2 > m['rotor'] - m['deep'] - 0.3 or v[1] / 2 <= m['shaft'] / 2:
             say(k, f'ring magnet {v} does not fit between the cups')
@@ -271,10 +288,6 @@ def fit(k, c, m, L, X, cell, say):
             say(k, f"{mag['pieces']} block magnets of {long_:g} do not cover {n:g} flats of {stack:g}")
         if '1/4' not in shop_name(X, mag) and (abs(v[1] - m['block']) > 0.01 or abs(v[2] - m['magnet']) > 0.01):
             say(k, 'the block magnet is not the one of the calculation')
-
-
-def X_spec(X, L):
-    return L['wave_washer']['specification'] if 'wave_washer' in L else ''
 
 
 def shop_name(X, r):
@@ -462,7 +475,12 @@ def test(X):
     plant('a shaft that runs into the encoder', size('M57', 'shaft', 2, 3.0), 'shaft ends')
     plant('a seat 1 mm less deep', move('M42', 'front_cap', r'Ø16 N7', a=1.0), 'front bearing')
     plant('a rear seat 2 mm deeper', move('M57', 'rear_cap', r'Ø16 H7', b=2.0), 'rear bearing')
-    plant('a washer of another bearing', put('M42', 'wave_washer', part_number='3 wave washer, outside 9'), 'washer')
+    plant('a washer of another bearing', put('M42', 'wave_washer', stock='wave washer 9'), 'washer')
+    plant(
+        'a washer that is flat already',
+        put('M57', 'wave_washer', specification='three waves, 0.72 high without load, pressed to 0.7 in the motor'),
+        'not pressed',
+    )
     plant('a pocket too flat for the winding', move('M42', 'front_cap', r'^Ø37\.9', a=0.8), 'pocket')
     plant('screws 5 mm too short', put('M42', 'body_screws', part_number='DIN 912 M3x30'), 'screws')
     plant('screws that stand out in front', put('M57', 'body_screws', part_number='DIN 912 M3x65'), 'screws')

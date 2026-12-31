@@ -120,14 +120,14 @@ def pieces():
     if (H / 'FirstLine/Making/own_motors.csv').exists():
         line = {r['motor']: int(f(r['pieces'])) for r in rd('FirstLine/Making/own_motors.csv')}
     R = rd('Motors/inputs/replaces.csv')
-    cells = ('mill cell', 'lathe cell', 'gauge cell', 'axis cell', 'tray lift', 'motor cell', 'shop')
+    cells = ('mill cell', 'lathe cell', 'gauge cell', 'axis cell', 'tray lift', 'station slide', 'motor cell', 'shop')
     made = {r['made'] for r in R if r['kind'] not in cells and r['first_line'] != 'buy'}
     line = {k: n for k, n in line.items() if k in made}
     for r in R:
         k = part.get(r['made'], r['made'])
         if r['first_line'] == 'buy':
             out[k][2] += int(f(r['pieces']))
-        elif r['kind'] in cells and r['kind'] != 'motor cell':
+        elif r['kind'] in cells and r['kind'] not in ('motor cell', 'station slide'):
             out[k][1] += int(f(r['pieces']))
     for k, n in line.items():
         out[part.get(k, k)][0] += n
@@ -150,7 +150,7 @@ def words(M):
         w['poles'] = 'The north faces of the two magnets look at each other' if m['units'] > 1 else 'One magnet between two cups, any way round'  # fmt: skip
         front = k == 'M42P'
         w |= dict(frontwave=', the wave washer first' if front else '', rearwave='' if front else 'wave washer into its seat, ')  # fmt: skip
-        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), air=g(ownparts.GAP), brakepins=', 7 and 8 brake' if hasattr(M, 'said_brake') else '')  # fmt: skip
+        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), brakepins=', 7 and 8 brake' if hasattr(M, 'said_brake') else '')  # fmt: skip
     else:
         r = math.hypot(m['flat'], m['block'] / 2) + m.get('band', 0)
         rows = M['magnet']['n'] / (m['poles'] * m['split'])
@@ -158,6 +158,7 @@ def words(M):
         w |= dict(stroke=g(s.get('stroke', 0)), push={'A15': 30, 'A15L': 45}.get(k, ''))
     if q:
         w['reach'] = g(math.hypot(q['wide'] / 2, q['wide'] / 2 - q['corner']), 1)
+    w['air'] = g(ownparts.GAP)
     if hasattr(M, 'said_brake'):
         b = M.said_brake
         w |= dict(hub='0.1', brake_ohm=f"{b['ohm']:.0f}", brake_M=g(b['M']), brake_screw=g(b['screw']), brake_torque=g(M['brake_screws']['torque']), gap=g(b['gap']), need=g(b['need']))  # fmt: skip
@@ -494,7 +495,7 @@ def steps_page(doc, k, S, O):
         head = ('',) * 7
         y -= 10
     y += 22
-    T = [('What does not fit yet, or waits for an answer', True)]
+    T = [('What does not fit yet, or waits for an answer', True)] if O else []
     for r in O:
         T.append((f"{r['what']}. {r['why']}. {r['proposal']}.", False))
     for t, bold in T:
@@ -554,7 +555,8 @@ def turn(p, S):
     m = re.search(r' round ([\d.]+)$', p.get('stock', ('',))[0])
     if m and S:
         S[0] = re.sub(r'round bar Ø[\d.]+', f'round bar Ø{m[1]}', S[0])
-        S = [re.sub(r'^Line (\d+): (.*) stays as the bar comes$', r'Turn line \1 to 0.2 mm over: \2. Then grind it, or finish it with light cuts', t) for t in S]  # fmt: skip
+        own = [float(v) for v in re.findall(r'Ø([\d.]+)', ' '.join(t for t in S if 'stays as' in t))]
+        S = S if own and max(own) >= float(m[1]) else [re.sub(r'^Line (\d+): (.*) stays as the bar comes$', r'Turn line \1 to 0.2 mm over: \2. Then grind it, or finish it with light cuts', t) for t in S]  # fmt: skip
         if any('mm over' in t for t in S) and p['key'] == 'shaft':
             S.append('Measure it only after it has cooled. Hold a magnet to it: it must not stick' if 'C45' not in p['what'] else 'Measure it only after it has cooled')  # fmt: skip
     return S
@@ -570,7 +572,7 @@ def book(M, folder, cut, T, n_of):
     for p in M.parts:
         if p['how'] == 'make' and p['ops']:
             each = math.ceil((a + b) * 1.08) * p['n']
-            P.append(dict(key=f"{k}_{p['key']}", kind='motor', mat=p['what'] + ('' if 'ground' in p['what'] or 'turned' in p['what'] or 'print' in p['what'] or p['who'] != 'lathe cell' else ', turned'), qty=f"{p['n']} for each motor, {each}" if each else f"{p['n']} for each motor. The first line buys this motor: 0", use=use(M, p), text=p['text'], file=f'Motors/made/{k}', step=pathlib.Path(folder) / f"{k}_{p['key']}.step"))  # fmt: skip
+            P.append(dict(key=f"{k}_{p['key']}", kind='motor', mat=p['what'] + ('' if 'ground' in p['what'] or 'turned' in p['what'] or 'print' in p['what'] or p['who'] != 'lathe cell' else ', turned'), qty=f"{p['n']} for each motor, {each}" if each else f"{p['n']} for each motor. The first line buys this motor: 0", use=use(M, p), text=p['text'], work=p.get('work', 'Lathe'), file=f'Motors/made/{k}', step=pathlib.Path(folder) / f"{k}_{p['key']}.step"))  # fmt: skip
     G = sheets.geometry(P)
     doc, page = fitz.open(), {}
     cut_page(doc, M, cut, n_of)

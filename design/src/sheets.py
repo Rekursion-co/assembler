@@ -966,7 +966,7 @@ def sheet(doc, p, F, R, S):
         T.append(('c', h + w[0]))
         T += [('c', ' ' * len(h) + '| ' + t) for t in w[1:]]
     if S:
-        T += [('c', ''), ('h', 'Lathe')]
+        T += [('c', ''), ('h', p.get('work', 'Lathe'))]
         for n, s in enumerate(S, 1):
             w = wrap(s, 92)
             T.append(('n', f'{n}. {w[0]}'))

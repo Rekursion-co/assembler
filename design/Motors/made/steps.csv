@@ -145,7 +145,9 @@ M60,60,cell: wind,"Wind the coils, 24 turns each",wire 0.67 with the brake of th
 M60,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø31.48,8
 M60,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M60,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.61 of air at the magnets, shaft free",10
-M60,110,hand,"Sensor, wires, plug, cover",,,shaft turns freely,10
+M60,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
+M60,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60B,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60B,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
@@ -157,7 +159,9 @@ M60B,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with th
 M60B,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M60B,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.61 of air at the magnets, shaft free",10
 M60B,100,hand,"Brake: counter plate, hub, disc, sleeves, armature, springs, magnet body",screws M3 x 40,0.8 Nm,"gap 0.25 within 0.03, holds 1.6 Nm",15
-M60B,110,hand,"Sensor, wires, plug, cover",,,shaft turns freely,10
+M60B,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
+M60B,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60B,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60B,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60F,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60F,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
@@ -168,7 +172,9 @@ M60F,60,cell: wind,"Wind the coils, 36 turns each",wire 0.71 with the brake of t
 M60F,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø27.71,8
 M60F,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M60F,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.7 of air at the magnets, shaft free",10
-M60F,110,hand,"Sensor, wires, plug, cover",,,shaft turns freely,10
+M60F,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
+M60F,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60F,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60F,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M36,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,33 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M36,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 12 +0.1/-0.2,0
@@ -179,7 +185,7 @@ M36,60,cell: wind,"Wind the coils, 26 turns each",wire 0.5 with the brake of the
 M36,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø18.2,8
 M36,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M36,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.4 Nm crosswise","0.55 of air at the magnets, shaft free",10
-M36,110,hand,"Sensor, wires, plug, cover",,,shaft turns freely,10
+M36,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
 M36,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M20,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,44 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M20,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 16 +0.1/-0.2,0
@@ -190,7 +196,7 @@ M20,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of th
 M20,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
 M20,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M20,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.25 Nm crosswise","0.41 of air at the magnets, shaft free",10
-M20,110,hand,"Sensor, wires, plug, cover",,,shaft turns freely,10
+M20,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
 M20,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60S,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60S,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
