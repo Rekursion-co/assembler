@@ -1,0 +1,9 @@
+material,kg_per_dm3,usd_per_kg,price_is,source
+EN AW-6082-T6,2.7,5.2,similar,"cut to size, AUD 8.1 a kg, as in design/inputs/cell_metal.csv"
+1.4305,7.9,22,similar,"drawn bar of 303 stainless, 5 mm: GBP 2.73 a metre without tax at Metals4U and 3.00 at The Metal Store, 8 mm: GBP 4.90 at Aluminium Warehouse, read in search results 31 December 2026. The dearest of them for each kg. h9 or h11 as sold"
+C45,7.85,2.6,similar,"bright bar in short pieces, as in design/inputs/cell_metal.csv"
+S235,7.85,2.6,similar,"flat, round and sheet in small cut pieces, taken as S275 of design/inputs/cell_metal.csv"
+11SMn30,7.85,2.6,similar,"bright bar in short pieces, taken as C45 of design/inputs/cell_metal.csv. No price seen"
+POM-C,1.41,21.55,exact,"AUD 33.24 a kg for rod, as in design/inputs/cell_metal.csv"
+CuSn8,8.8,20,guess,"a few grams, as bronze in design/inputs/cell_metal.csv"
+PETG,1.27,14,similar,"PETG at AUD 21 a kg, as in design/inputs/cell_metal.csv"

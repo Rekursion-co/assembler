@@ -58,7 +58,13 @@ def work(P):
     ops, info, drill, mach, graph = with_frame(P)
     gone = frame_jobs(info)
     mach = mach | dict(FRAME=mach['FRAME'] | dict(mech_h=str(hours()['frame_again_h']), guard=[], look=0, weld_s=[]))
-    return {j: v for j, v in ops.items() if j not in gone}, {j: v for j, v in info.items() if j not in gone}, drill, mach, graph
+    return (
+        {j: v for j, v in ops.items() if j not in gone},
+        {j: v for j, v in info.items() if j not in gone},
+        drill,
+        mach,
+        graph,
+    )
 
 
 @functools.lru_cache(maxsize=None)
@@ -76,7 +82,9 @@ def frame_hours(extra):
         if j in gone or st in ('Local-frames', 'Guard'):
             out[k] += (e - a) / 3600
     n = len(D[3]['FRAME']['guard'])
-    return dict(out) | dict(erect=f(D[3]['FRAME']['mech_h']), panels=n * schedule.GUARD_BUILD, close=n * schedule.GUARD_STAND)
+    return dict(out) | dict(
+        erect=f(D[3]['FRAME']['mech_h']), panels=n * schedule.GUARD_BUILD, close=n * schedule.GUARD_STAND
+    )
 
 
 def with_frame(P):
@@ -96,7 +104,9 @@ def with_frame(P):
     return (
         {j: ops[j] for j in keep},
         {j: info[j] for j in keep},
-        {k: v for k, v in drill.items() if not off(k[0], k[0])},  # or run() makes a job of its own of every hole whose place has no job here
+        {
+            k: v for k, v in drill.items() if not off(k[0], k[0])
+        },  # or run() makes a job of its own of every hole whose place has no job here
         {k: v for k, v in mach.items() if k not in P.wait},
         [q for q in graph if not off(q['station'], q['module'])],
     )
@@ -304,6 +314,15 @@ def small_motor(kind):
     return {'A15': 'M15', 'A15G': 'M15', 'A15L': 'M15L'}.get(kind, kind)
 
 
+def motor_hours(count):
+    """Hours for so many motors of each kind: at the bench, and on mill and lathe for shafts, caps and brakes. From the steps in Motors/made."""
+    W = {r['motor']: r for r in table('Motors/made/work.csv')}
+    n = lambda *c: sum(q * f(W[k][x]) for k, q in count.items() if k in W for x in c) / 60
+    return n('hand_min_assembly') + 0.1 * sum(q for k, q in count.items() if k not in W), n(
+        'machine_min', 'hand_min_parts'
+    )
+
+
 def pallet_hours(h):
     """How many pallets and bars, and the hours for their grooves, threads and pockets on a used mill."""
     n = {
@@ -359,6 +378,10 @@ def before(P, B, T, G, R, info, held=()):
     proofs = dict(Motors='a motor from the cell passes trial P15 again, laser safety signed (F107)', Mill='trials P17 and P18, hatch lock and stop circuit signed (F113)', Lathe='a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)', Gauge='a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)')  # fmt: skip
     prev = {'machinist': 'W1', 'cell': None}
     last_part = 'W1'
+    of_cell = {c: C.Counter() for c in order}
+    for r in table('Motors/inputs/replaces.csv'):
+        if r['kind'][:-5].capitalize() in of_cell and r['kind'].endswith(' cell') and r['kind'] != 'motor cell':
+            of_cell[r['kind'][:-5].capitalize()][r['made']] += int(f(r['pieces']))
     for c in order:
         L = table(f'{c}/data/parts.csv')
         turned = [n for r in table(f'{c}/build/cut_list.csv') if re.search('turning|bench lathe', r['first_line']) for n in r['parts'].split(' + ')]  # fmt: skip
@@ -379,8 +402,8 @@ def before(P, B, T, G, R, info, held=()):
         # motors that the motor cell makes for this cell
         need = [last_part, 'Frame up'] + ([] if c == 'Motors' else [c + ' motors'])
         if c != 'Motors':
-            k = sum(f(r['pieces']) for r in table('Motors/inputs/replaces.csv') if r['kind'] == f'{c.lower()} cell')
-            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, k * 0.25), ['Motors proof'], lambda r: r['group'] == 'own motors', days=k * per * 7 / h['days_a_week'] * h['cells_rest'], book='Motors/README.md')  # fmt: skip
+            k = sum(of_cell[c].values())
+            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, motor_hours(of_cell[c])[0]), ['Motors proof', 'Motor parts'], lambda r: r['group'] == 'own motors', days=k * per * 7 / h['days_a_week'] * h['cells_rest'], book='Motors/README.md')  # fmt: skip
         else:
             need += []
         if c == 'Mill':
@@ -397,13 +420,17 @@ def before(P, B, T, G, R, info, held=()):
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
+    count = C.Counter(B.motors) + sum(of_cell.values(), C.Counter())
+    # the mill cell and the lathe cell run only after the first motors are needed, so the workshop makes these parts
+    put('Motor parts', f'Make shafts, caps and brake parts for {say(sum(count.values()))} own motors on a used mill and the bench lathe', 'machinist', 2, motor_hours(count)[1], [last_part], lambda r: r['group'] == 'own motors', proof='the first piece of each sheet measured as drawn', book='Motors/made/parts.csv')  # fmt: skip
     kinds = {k for r in table('inputs/first_late.csv') for k in r['kinds'].split()}
     # an actuator A15 has the motor M15 in it
-    small = sum(n for k, n in B.motors.items() if small_motor(k) in kinds)
+    late = {k: n for k, n in B.motors.items() if small_motor(k) in kinds}
+    small = sum(late.values())
     m = sum(B.motors.values()) - small
     if small:
-        put('Small motors', f'Change the load cells of the motor cell, then make {say(small)} small motors: their thin wire needs the finer one', 'assembler', 1, 2 + small * 0.1, ['Line motors'], first_order.late, days=small * per * 7 / h['days_a_week'] * h['cells_rest'], proof='1 kg on the wire shows 13.7 N, then trial P15 for each kind', book='./Making/own_motors.csv')  # fmt: skip
-    put('Line motors', f'Motor cell makes {say(m)} motors, pumps, fans and small drives of the line', 'assembler', 1, m * 0.1, ['Motors proof', 'Gauge motors'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
+        put('Small motors', f'Change the load cells of the motor cell, then make {say(small)} small motors: their thin wire needs the finer one', 'assembler', 1, 2 + motor_hours(late)[0], ['Line motors'], first_order.late, days=small * per * 7 / h['days_a_week'] * h['cells_rest'], proof='1 kg on the wire shows 13.7 N, then trial P15 for each kind', book='./Making/own_motors.csv')  # fmt: skip
+    put('Line motors', f'Motor cell makes {say(m)} motors of the line', 'assembler', 2, motor_hours({k: n for k, n in B.motors.items() if k not in late})[0], ['Motors proof', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
     put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
     boards = [r for r in R if r['group'] == 'own boards' and r['how'] == 'board']

@@ -219,7 +219,7 @@ slides,screw jack LMK2\.5.*,catalogue,Kelston Actuation,"mini cubic screw jack 2
 slides,collet chuck C10-ER11.*,standard,any,ISO 15488 collet chuck ER11,"straight shank 10 mm, 100 mm long, with 5 mm collet",,,page,,
 slides,extruder BMG.*,catalogue,3D Printer Gear,dual gear Bondtech style extruder,"1.75 mm, right hand",,https://www.3dprintergear.com.au/dual-gear-bondtech-style-extruder,page,,
 slides,geared motor N20.*,catalogue,Pololu,3485,"metal gearmotor N20 size, 100:1, 12 V",,https://www.pololu.com/category/60/micro-metal-gearmotors,search,"any N20 motor 100:1, 12 V",
-slides,label roll motor,catalogue,Pololu,3485,"metal gearmotor N20 size, 100:1, 12 V; the roller on its shaft is printed here",Units/feeds.pdf,https://www.pololu.com/category/60/micro-metal-gearmotors,search,,
+slides,label roll motor,catalogue,Pololu,3485,"metal gearmotor 10 x 12 mm, 100:1, 12 V; the roller on its shaft is printed here",Units/feeds.pdf,https://www.pololu.com/category/60/micro-metal-gearmotors,search,,
 slides,extra input and output module,catalogue,Waveshare,26244,Modbus RTU IO 8CH,,https://www.waveshare.com/modbus-rtu-io-8ch.htm,page,,
 slides,strain gauge,standard,"any, for example BF120-3AA",OIML R 62 foil strain gauge 120 ohm,"grid 3 mm, gauge factor about 2.1, for steel, with leads",,,page,,
 slides,toughened epoxy,catalogue,3M,Scotch-Weld DP420,"toughened two part epoxy, 50 mL twin cartridge, with mixing nozzles",,https://www.3m.com.au/3M/en_AU/p/d/b40066439/,search,,

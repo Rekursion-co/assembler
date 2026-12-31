@@ -28,7 +28,14 @@ P14,central,Insulation tester .*,1
 P14,cell Motors,wire brake,1
 P14,wiring of the cells,current source 350 mA,1
 P14,wiring of the cells,resistor 39 ohm 5 W,1
-P15,own motors,(bearings|magnets|shaft|caps|electronics|other) for motor M42,2
+P15,own motors,ball bearing 625ZZ,4
+P15,own motors,ring magnet 22 x 6 x 1.6,4
+P15,own motors,wave washer for a bearing of 16 mm|encoder (magnet 6 x 2.5|board MT6835 .*)|loose wires of a motor,2
+P15,own motors,screw DIN 912 M3 x 35,8
+P15,own motors,screw DIN 965 M2 x (8|12)|plug housing 8 ways.*,4
+P15,own motors,pin for the plug housing,16
+P15,own motors,"(EN AW-6082-T6 flat 45x10|1.4305 round 6|PETG), stock for own motors",1
+P15,own motors,retaining compound .*|activator .*|epoxy DP420.*|thread lock .*|PTFE foil .*|PET film .*|USB to SPI adapter|hand crimp tool .*,1
 P15,bench N22,17HS19-2004-ME1K,1
 P15,control,CL57E-4A|NDR-480-48,1
 P16,cell Mill,bars with clamps,2
