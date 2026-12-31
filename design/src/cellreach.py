@@ -15,6 +15,7 @@ not close a gap here.
 --check says whether the saved files are old. --test opens gaps that a hand gets through, each has to be noticed.
 """
 
+import concurrent.futures as cf
 import csv
 import fnmatch
 import io
@@ -237,13 +238,20 @@ def ways(housing, wall, danger, size, deep):
     return out
 
 
-def look(c):
-    for case, (housing, wall, danger) in c.cases().items():
-        for r in OPENINGS:
-            deep = r['slot_mm']
-            for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
-                far = way <= deep
-                yield dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')  # fmt: skip
+def one(a):
+    """One size of opening at one case of a cell."""
+    case, (housing, wall, danger), r = a
+    deep, out = r['slot_mm'], []
+    for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
+        far = way <= deep
+        out.append(dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')  # fmt: skip)
+    return out
+
+
+def look(c, over=map):
+    """over: how the independent sizes are worked through, one after the other or side by side."""
+    for L in over(one, [(case, q, r) for case, q in c.cases().items() for r in OPENINGS]):
+        yield from L
 
 
 def test(name):
@@ -361,8 +369,9 @@ def main():
         print(f'planted openings noticed: {sum(g for g, _ in got)} of {sum(n for _, n in got)}')
         return any(g < n for g, n in got)
     bad = 0
+    pool = cf.ProcessPoolExecutor(4)
     for n in names:
-        R = list(look(Cell(n)))
+        R = list(look(Cell(n), pool.map))
         p = HOME / n / 'data/hand_reach.csv'
         old = not p.exists() or p.read_text(encoding='utf-8') != text(R)
         if '--check' not in sys.argv:
