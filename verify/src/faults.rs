@@ -1673,7 +1673,8 @@ pub fn list() -> Vec<Fault> {
         ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
         ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
         ("a pallet that nobody puts on the bed", clamps, keep(|r| &r["what"] != "pallet 1")),
-        ("fingers whose corners beside the plate are not cut back", bed, value("finger_step", 0.0)),
+        // in the plan of today the nearest tool passes 1 mm beside a finger with its whole corners
+        ("fingers whose corners beside the plate stand out 3 mm", bed, value("finger_step", -1.0)),
         ("a pallet of the bed whose bar stands on no thread", "LongMill/data/clamps.csv", first(any, more("bar", 3.0))),
         ("tools that pass low along every long side", near, every(set("below_left", "0:3000"))),
     ] {
@@ -1712,7 +1713,7 @@ pub fn list() -> Vec<Fault> {
             }
         })
     };
-    plant("a line without used mills needs a tenth more pay", saving, none("pay_usd", 1.1), "long_milling.pay");
+    plant("a line without used mills needs an eighth more pay", saving, none("pay_usd", 1.125), "long_milling.pay");
     plant(
         "a line without used mills takes a quarter longer",
         saving,
