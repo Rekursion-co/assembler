@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,rear column,1 2 3,MAKE,EN AW-6082-T651,340x550x405,13.6877,"clear anodise 10 um, mask bores",mechanical,2025.3,35
+001,rear column,1 2 3,MAKE,EN AW-6082-T651,340x550x405,13.6877,"clear anodise 10 um, mask bores",mechanical,2025.3,27
 002,tab-1,22,MAKE,EN 1.4310 spring strip,15x155x0.4,0.0073,zinc phosphate and oil,loose tool or test piece,0,0
 003,flex-1,23,MAKE,EN 1.4310 spring strip,70x155x0.4,0.0341,zinc phosphate and oil,loose tool or test piece,0,0
 004,tab1,59,MAKE,EN 1.4310 spring strip,15x155x0.4,0.0073,zinc phosphate and oil,loose tool or test piece,0,0

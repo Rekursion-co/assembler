@@ -47,7 +47,7 @@ flowchart TD
 | Where do brackets and screws go? | `joins.py`, `fixings.py`, `brackets.py` |
 | How are small guides made? | `slides.py`, `slideown.py` |
 | How are rotary heads and feeds made? | `units.py`, `feeds.py`, `unitplace.py` |
-| Can it be put together? | `undo.py` takes each machine apart on paper |
+| Can it be put together, and with which tool? | `undo.py` takes each machine apart on paper, `bracketsteps.py` turns that into the list for the build, and `build_order` in `verify/` builds it again from the list |
 | How are drawings made? | `release.py`, `frame.py`, `lightdraw.py`. Brackets, drive parts, holders, units, feeds and small mechanisms: `sheets.py`, read back by `sheetcheck.py` |
 | Welded parts and their route? | `weldments.py` |
 | What is measured, and with what? | `inspection.py` |

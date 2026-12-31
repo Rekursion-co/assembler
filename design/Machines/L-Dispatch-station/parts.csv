@@ -10,7 +10,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 009,Captive pad -58 -391,27,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
 010,Captive pad 46 -496,28,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
 011,Captive pad 46 -391,29,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
-012,Rail bed,8,MAKE,EN AW-6082-T651,120x335x6,0.6512,"clear anodise 10 um, mask bores",mechanical,119.4,12
+012,Rail bed,8,MAKE,EN AW-6082-T651,120x335x6,0.6512,"clear anodise 10 um, mask bores",mechanical,119.4,2
 013,Macro lens,13,BUY,optical unit,18x20x4,0.0036,none,mechanical,10.0,0
 014,Beam -80,4,MAKE,EN AW-6082-T651,20x335x20,0.3618,"clear anodise 10 um, mask bores",mechanical,121.1,9
 015,Beam 60,7,MAKE,EN AW-6082-T651,20x335x20,0.3618,"clear anodise 10 um, mask bores",mechanical,120.3,6

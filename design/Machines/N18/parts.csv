@@ -3,15 +3,15 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 002,Tunnel floor,44,MAKE,EN AW-6082-T651,620x1055x8,14.1286,"clear anodise 10 um, mask bores",mechanical,2991.6,44
 003,Motor guide-1,22,BUY,purchased,1540x40x32,1.9712,none,axis N18/X1,231.3,0
 004,Motor guide1,41,BUY,purchased,1540x40x32,1.9712,none,axis N18/X1,212.6,0
-005,Cross saddle,42,MAKE,EN AW-6082-T651,540x220x16,5.1322,"clear anodise 10 um, mask bores",mechanical,225.3,60
+005,Cross saddle,42,MAKE,EN AW-6082-T651,540x220x16,5.1322,"clear anodise 10 um, mask bores",mechanical,225.3,44
 006,Cross wedge-1,17,BUY,purchased,58x220x20,0.2552,none,axis N18/Z4,110.0,0
 007,Cross wedge1,36,BUY,purchased,58x220x20,0.2552,none,axis N18/Z4,110.0,0
 008,Lift guide-1,19,MAKE,EN AW-6082-T651,12x120x58,0.2255,"clear anodise 10 um, mask bores",mechanical,113.5,3
 009,Lift guide1,38,MAKE,EN AW-6082-T651,12x120x58,0.2255,"clear anodise 10 um, mask bores",mechanical,225.3,3
 010,Side slide-1,20,MAKE,EN AW-6082-T651,16x220x40,0.3802,"clear anodise 10 um, mask bores",mechanical,13.0,5
 011,Side slide1,39,MAKE,EN AW-6082-T651,16x220x40,0.3802,"clear anodise 10 um, mask bores",mechanical,35.3,5
-012,Lift base-1,9,MAKE,EN AW-6082-T651,82x210x8,0.372,"clear anodise 10 um, mask bores",mechanical,156.0,20
-013,Lift base1,28,MAKE,EN AW-6082-T651,82x210x8,0.372,"clear anodise 10 um, mask bores",mechanical,155.8,18
+012,Lift base-1,9,MAKE,EN AW-6082-T651,82x210x8,0.372,"clear anodise 10 um, mask bores",mechanical,156.0,12
+013,Lift base1,28,MAKE,EN AW-6082-T651,82x210x8,0.372,"clear anodise 10 um, mask bores",mechanical,155.8,10
 014,Origin wedge-1,10 13,BUY,purchased,58x210x100,1.218,none,axis N18/Z5,148.8,0
 015,Origin wedge1,29 32,BUY,purchased,58x210x100,1.218,none,axis N18/Z5,149.2,0
 016,Origin guide-1,11,MAKE,S275JR,6x200x85,0.8007,zinc phosphate and oil,mechanical,110.0,4
@@ -31,7 +31,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 030,End sensor1,40,BUY,purchased,18x24x96,0.0415,none,switch,10.0,0
 031,Clear beam outer,58,BUY,purchased,24x14x145,0.0487,none,switch,35.0,0
 032,Wall-1,45,MAKE,S275JR,20x1055x320,53.0032,zinc phosphate and oil,mechanical,1108.4,20
-033,Wall1,46,MAKE,S275JR,20x1055x320,53.0032,zinc phosphate and oil,mechanical,1194.3,36
+033,Wall1,46,MAKE,S275JR,20x1055x320,53.0032,zinc phosphate and oil,mechanical,1194.3,16
 034,Sill outer,55,MAKE,EN AW-6082-T651,580x20x76,2.3803,"clear anodise 10 um, mask bores",mechanical,343.4,6
 035,Ceiling1120,49,MAKE,S275JR,620x245x8,9.5393,zinc phosphate and oil,mechanical,226.3,4
 036,Sill inner,51,MAKE,EN AW-6082-T651,580x20x76,2.3803,"clear anodise 10 um, mask bores",mechanical,342.2,6
@@ -55,8 +55,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 054,Lift drive inner,53,BUY,purchased,24x40x610,0.5856,none,axis N18/Z2,110.0,0
 055,Lift drive outer,57,BUY,purchased,24x40x610,0.5856,none,axis N18/Z3,110.0,0
 056,Sole plate,B001,MAKE,EN AW-6082-T651,1601x2147x10,92.8084,"clear anodise 10 um, mask bores",mechanical,2991.6,95
-057,Land 53 Lift drive inner,B002,MAKE,EN AW-6082-T651,21.92x35.2x8,0.0167,"clear anodise 10 um, mask bores",mechanical,35.0,4
-058,Land 57 Lift drive outer,B003,MAKE,EN AW-6082-T651,21.92x35.2x8,0.0167,"clear anodise 10 um, mask bores",mechanical,35.0,4
+057,Land 53 Lift drive inner,B002,MAKE,EN AW-6082-T651,21.92x35.2x8,0.0167,"clear anodise 10 um, mask bores",mechanical,35.0,2
+058,Land 57 Lift drive outer,B003,MAKE,EN AW-6082-T651,21.92x35.2x8,0.0167,"clear anodise 10 um, mask bores",mechanical,35.0,2
 059,Land 2 Foot,B004,MAKE,EN AW-6082-T651,29.24x48x80,0.3032,"clear anodise 10 um, mask bores",mechanical,112.5,2
 060,Land 2 Foot,B005,MAKE,EN AW-6082-T651,29.24x48x80,0.3032,"clear anodise 10 um, mask bores",mechanical,110.3,2
 061,Land 2 Foot,B006,MAKE,EN AW-6082-T651,29.24x48x80,0.3032,"clear anodise 10 um, mask bores",mechanical,115.3,2

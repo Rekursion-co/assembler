@@ -1,10 +1,10 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 29,MAKE,EN AW-6082-T651,700x510x250,10.1833,"clear anodise 10 um, mask bores",mechanical,792.9,52
+001,Bed,1 29,MAKE,EN AW-6082-T651,700x510x250,10.1833,"clear anodise 10 um, mask bores",mechanical,792.9,51
 002,Linear motor guide,4 7,BUY,purchased,42x470x106,2.0807,none,axis H-Stock-saw/Y3,428.3,0
 003,Way-212,2,MAKE,EN AW-6082-T651,42x260x106,3.1253,"clear anodise 10 um, mask bores",mechanical,442.2,8
 004,Way160,3,MAKE,EN AW-6082-T651,42x260x106,3.1253,"clear anodise 10 um, mask bores",mechanical,683.8,8
-005,Cassette,8,MAKE,EN AW-6082-T651,478x150x14,2.7103,"clear anodise 10 um, mask bores",mechanical,614.0,23
-006,Tow beam,5,MAKE,S275JR,30x320x22,1.6579,zinc phosphate and oil,mechanical,176.4,6
+005,Cassette,8,MAKE,EN AW-6082-T651,478x150x14,2.7103,"clear anodise 10 um, mask bores",mechanical,614.0,19
+006,Tow beam,5,MAKE,S275JR,30x320x22,1.6579,zinc phosphate and oil,mechanical,176.4,4
 007,EPM coupler,6,BUY,purchased,50x20x22,0.022,none,magnet,98.6,0
 008,Strike,9,MAKE,S275JR,50x8x10,0.0314,zinc phosphate and oil,mechanical,98.6,2
 009,Insert-234,10,MAKE,POM-C natural,49x38x14,0.0368,none,mechanical,98.6,8

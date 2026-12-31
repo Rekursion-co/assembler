@@ -12,7 +12,6 @@ H-Form-press_Z3_Z_drive_housing,H-Form-press,yes,1,aluminium or plastic: see the
 J027_C-Board-production_X_guide_motor,C-Board-production,yes,1,aluminium or plastic: see the cut list,90x82x82,outline and solid J027_C-Board-production_X_guide_motor,"thread or hole at an awkward place: mill, then tap by hand",9
 J048_C-Forge-verification_Y_servo_-145,C-Forge-verification,no,1,aluminium or plastic: see the cut list,34x64x21,outline and solid J048_C-Forge-verification_Y_servo_-145,corner that no cutter fills: wire,19
 J066_C-Offline-controls_Braked_vertical_guide,C-Offline-controls,no,1,aluminium or plastic: see the cut list,44x32x32,outline and solid J066_C-Offline-controls_Braked_vertical_guide,corner that no cutter fills: wire,0
-J071_C-Passive-scanner_Servo_wedge_liftL,C-Passive-scanner,yes,1,aluminium or plastic: see the cut list,32x41x44,outline and solid J071_C-Passive-scanner_Servo_wedge_liftL,corner that no cutter fills: wire,0
 J152_H-Finishing_Servo_way-1,H-Finishing,no,1,aluminium or plastic: see the cut list,77.5x84x94,outline and solid J152_H-Finishing_Servo_way-1,deep narrow hole or slot: start hole and wire,15
 J191_H-Polymer_transfer_drive-1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J191_H-Polymer_transfer_drive-1_second_stage,deep narrow hole or slot: start hole and wire,0
 J197_H-Polymer_transfer_drive1_second_stage,H-Polymer,yes,1,aluminium or plastic: see the cut list,32x58x37,outline and solid J197_H-Polymer_transfer_drive1_second_stage,deep narrow hole or slot: start hole and wire,0

@@ -1,11 +1,11 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 10 20,MAKE,EN AW-6082-T651,500x580x285,10.8,"clear anodise 10 um, mask bores",mechanical,354.2,51
+001,Bed,1 10 20,MAKE,EN AW-6082-T651,500x580x285,10.8,"clear anodise 10 um, mask bores",mechanical,354.2,48
 002,Brake lift stage-1,2 3 4,BUY,purchased,48x540x108,1.6617,none,axis C-Board-production/Z3,214.6,0
 003,Brake lift stage1,12 13,BUY,purchased,48x540x66,1.5703,none,axis C-Board-production/Z3,136.8,0
 004,Seat optical switch-1,11,BUY,purchased,5x30x13,0.0019,none,switch,10.0,0
 005,Seat optical switch1,21,BUY,purchased,5x30x13,0.0019,none,switch,10.0,0
-006,Blade-1,5,MAKE,S275JR,16x326x12,0.4913,zinc phosphate and oil,mechanical,164.9,7
-007,Tie,15 22,MAKE,S275JR,232x356x12,1.147,zinc phosphate and oil,mechanical,238.8,7
+006,Blade-1,5,MAKE,S275JR,16x326x12,0.4913,zinc phosphate and oil,mechanical,164.9,5
+007,Tie,15 22,MAKE,S275JR,232x356x12,1.147,zinc phosphate and oil,mechanical,238.8,5
 008,Brace-1,8,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
 009,Brace1,18,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
 010,Lug-1,7,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3

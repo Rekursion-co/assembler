@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Footplate,1,MAKE,EN AW-6082-T651,460x360x7,3.1298,"clear anodise 10 um, mask bores",mechanical,256.0,36
+001,Footplate,1,MAKE,EN AW-6082-T651,460x360x7,3.1298,"clear anodise 10 um, mask bores",mechanical,256.0,28
 002,Telemetry manifold,2,MAKE,EN AW-6082-T651,420x85x24,2.3134,"clear anodise 10 um, mask bores",mechanical,139.2,24
 003,Riser -61,13,MAKE,EN AW-6082-T651,16x240x90,0.9331,"clear anodise 10 um, mask bores",mechanical,120.0,10
 004,Riser 45,16,MAKE,EN AW-6082-T651,16x240x90,0.9331,"clear anodise 10 um, mask bores",mechanical,120.2,4
@@ -12,7 +12,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 011,Vacuum gauge and flow meter,9,BUY,purchased,61x64x82,0.3201,none,analog2,10.0,0
 012,Dry state recorder,10,BUY,purchased,54x64x82,0.2834,none,computer,110.0,0
 013,Journal RTC,11,BUY,purchased,60x64x82,0.3149,none,computer,110.0,0
-014,Belt dog,20,MAKE,S275JR,32x50x16,0.201,zinc phosphate and oil,mechanical,157.9,10
+014,Belt dog,20,MAKE,S275JR,32x50x16,0.201,zinc phosphate and oil,mechanical,157.9,6
 015,Truck -61,15,MAKE,POM-C natural,16x64x16,0.0233,none,mechanical,35.0,2
 016,Truck 45,18,MAKE,POM-C natural,16x64x16,0.0233,none,mechanical,35.0,2
 017,Base optical link,4,MAKE,"borosilicate, ground edge",32x22x14,0.0246,none,mechanical,10.0,0

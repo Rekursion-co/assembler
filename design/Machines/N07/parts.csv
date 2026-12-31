@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,bed,1,MAKE,EN AW-6082-T651,810x570x8,9.9727,"clear anodise 10 um, mask bores",mechanical,1105.0,56
+001,bed,1,MAKE,EN AW-6082-T651,810x570x8,9.9727,"clear anodise 10 um, mask bores",mechanical,1105.0,54
 002,-1lower arm,16,MAKE,EN AW-6082-T651,86x44x44,0.4495,"clear anodise 10 um, mask bores",mechanical,182.2,8
 003,1lower arm,27,MAKE,EN AW-6082-T651,86x44x44,0.4495,"clear anodise 10 um, mask bores",mechanical,184.7,8
 004,-1strip slide,13 14,BUY,purchased,85x50x116,0.3293,none,axis N07/X1,10.0,0
@@ -38,7 +38,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 037,-1servo,19,BUY,purchased,40x36x82,0.1181,none,axis N07/Z5,35.0,0
 038,1servo,30,BUY,purchased,40x36x82,0.1181,none,axis N07/Z6,35.0,0
 039,tower,35,MAKE,EN AW-6082-T651,46x70x342,2.9733,"clear anodise 10 um, mask bores",mechanical,1105.0,8
-040,cross support,36,MAKE,EN AW-6082-T651,316x70x38,2.2695,"clear anodise 10 um, mask bores",mechanical,1019.1,8
+040,cross support,36,MAKE,EN AW-6082-T651,316x70x38,2.2695,"clear anodise 10 um, mask bores",mechanical,1019.1,6
 041,Sole plate,B001,MAKE,EN AW-6082-T651,822x585x10,12.9835,"clear anodise 10 um, mask bores",mechanical,526.3,20
 042,payoff pedestal body 1,2a 2b 2c 2d,MAKE,EN AW-6082-T651,60x30x148,0.6726,"clear anodise 10 um, mask bores",mechanical,295.3,3
 043,mandrel body 1,3a 3b 3c 3d,MAKE,"C45 ground, h6",54x2x54,0.0289,zinc phosphate and oil,mechanical,102.8,1

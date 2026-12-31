@@ -1,6 +1,6 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
 001,Foot,1,MAKE,EN AW-6082-T651,380x505x14,7.2538,"clear anodise 10 um, mask bores",mechanical,601.0,27
-002,Y spine,23,MAKE,EN AW-6082-T651,20x501x80,2.1643,"clear anodise 10 um, mask bores",mechanical,159.2,13
+002,Y spine,23,MAKE,EN AW-6082-T651,20x501x80,2.1643,"clear anodise 10 um, mask bores",mechanical,159.2,6
 003,Bolster,2 5 11,MAKE,EN AW-6082-T651,100x380x102,5.8547,"clear anodise 10 um, mask bores",mechanical,195.2,17
 004,Linear motor,24 25,BUY,purchased,20x501x38,0.1845,none,axis A-Datum-press/Y2,131.0,0
 005,Dowel anvil,3,MAKE,S275JR,100x150x20,2.355,zinc phosphate and oil,mechanical,156.6,7
@@ -23,6 +23,6 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 022,Post-1,4,MAKE,"C45 ground, h6",36x36x236,1.8857,zinc phosphate and oil,mechanical,263.5,3
 023,Post1,10,MAKE,"C45 ground, h6",36x36x236,1.8857,zinc phosphate and oil,mechanical,263.5,2
 024,Guide,18,BUY,purchased,44x18x84,0.0665,none,mechanical,51.6,0
-025,Bridge,16,MAKE,S275JR,370x76x32,7.0637,zinc phosphate and oil,mechanical,160.7,11
+025,Bridge,16,MAKE,S275JR,370x76x32,7.0637,zinc phosphate and oil,mechanical,160.7,9
 026,Brake servo press,17,BUY,purchased,72x68x130,0.6365,none,axis A-Datum-press/Z3,110.0,0
 027,Sole plate,B001,MAKE,EN AW-6082-T651,392x517x10,5.4719,"clear anodise 10 um, mask bores",mechanical,601.0,12

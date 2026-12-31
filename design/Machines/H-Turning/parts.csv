@@ -1,7 +1,7 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Column,1 2,MAKE,EN AW-6082-T651,350x270x365,8.0798,"clear anodise 10 um, mask bores",mechanical,714.1,64
+001,Column,1 2,MAKE,EN AW-6082-T651,350x270x365,8.0798,"clear anodise 10 um, mask bores",mechanical,714.1,60
 002,Guided electric lift,9,BUY,purchased,72x72x75,0.1954,none,axis H-Turning/Z4,366.5,0
-003,Ram,10,MAKE,S275JR,32x32x81,0.6511,zinc phosphate and oil,mechanical,364.5,7
+003,Ram,10,MAKE,S275JR,32x32x81,0.6511,zinc phosphate and oil,mechanical,364.5,6
 004,Cassette seat,11,MAKE,EN AW-6082-T651,50x50x10,0.0675,"clear anodise 10 um, mask bores",mechanical,98.6,6
 005,Catch cup,12,MAKE,POM-C natural,50x50x9,0.0159,none,mechanical,98.6,8
 006,Photogate collar,13,MAKE,EN AW-6082-T651,50x50x2,0.0025,"clear anodise 10 um, mask bores",mechanical,98.6,4

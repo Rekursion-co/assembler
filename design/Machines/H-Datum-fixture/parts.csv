@@ -22,10 +22,10 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 021,Comparator0,32,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
 022,Comparator1,36,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
 023,Comparator2,40,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
-024,Gripper,13,MAKE,EN AW-6082-T651,390x100x10,1.053,"clear anodise 10 um, mask bores",mechanical,113.2,23
+024,Gripper,13,MAKE,EN AW-6082-T651,390x100x10,1.053,"clear anodise 10 um, mask bores",mechanical,113.2,21
 025,Vacuum reserve,29,MAKE,EN AW-6082-T651,80x30x32,0.2074,"clear anodise 10 um, mask bores",mechanical,110.0,2
 026,Guided quill,12 8 9 10 11,BUY,rod of the purchased braked ram,60x60x134,1.0051,none,axis H-Datum-fixture/Z2,112.3,0
-027,Driven extension,7,MAKE,EN AW-6082-T651,72x220x20,0.8554,"clear anodise 10 um, mask bores",mechanical,113.3,8
+027,Driven extension,7,MAKE,EN AW-6082-T651,72x220x20,0.8554,"clear anodise 10 um, mask bores",mechanical,113.3,4
 028,Servo rail,6 5,BUY,purchased,80x400x45,1.408,none,axis H-Datum-fixture/Y1,155.1,0
-029,Bridge,4,MAKE,EN AW-6082-T651,490x100x30,3.969,"clear anodise 10 um, mask bores",mechanical,170.4,10
+029,Bridge,4,MAKE,EN AW-6082-T651,490x100x30,3.969,"clear anodise 10 um, mask bores",mechanical,170.4,8
 030,Sole plate,B001,MAKE,EN AW-6082-T651,532x482x10,6.9234,"clear anodise 10 um, mask bores",mechanical,486.8,14

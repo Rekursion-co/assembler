@@ -35,26 +35,17 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 003,N05-E009,22,pillar15,415.0,2264.0,580.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 003,N05-E003,22,pillar15,409.75,2258.75,580.0,z,-1,3.4,108.0,clearance,3,counterbore,6.5,99.0,0
 003,N05-E003,22,pillar15,420.25,2269.25,580.0,z,-1,3.4,108.0,clearance,3,counterbore,6.5,99.0,0
-004,N05-E006,25,web-1,1710.0,2140.0,582.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-004,N05-E006,25,web-1,1750.0,2140.0,582.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 004,N05-E004,25,web-1,1682.5,2140.0,582.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
 004,N05-E004,25,web-1,1727.5,2140.0,582.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
 004,N05-BR011,25,web-1,1755.0,2137.5,515.7,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 004,N05-BR012,25,web-1,1755.0,2142.5,533.7,x,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
 005,N05-A10-web1,26,web1,1685.0,2340.0,582.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-005,N05-L26-27,26,web1,1710.0,2340.0,582.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-005,N05-L26-27,26,web1,1750.0,2340.0,582.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 005,N05-W1-web1,26,web1,1660.0,2333.0,563.0,y,1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
 005,N05-W1-web1,26,web1,1680.0,2333.0,563.0,y,1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
 005,N05-E005,26,web1,1694.2,2340.0,582.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
 005,N05-E005,26,web1,1739.2,2340.0,582.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
 005,N05-BR013,26,web1,1755.0,2337.5,515.7,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 005,N05-BR014,26,web1,1755.0,2342.5,533.7,x,-1,4.2,10.8,tapped,5,,0.0,0.0,9.2
-009,N05-E018,2,post,260.0,2289.0,608.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-009,N05-E018,2,post,337.5,2289.0,608.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-009,N05-E018,2,post,415.0,2289.0,608.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-009,N05-E018,2,post,492.5,2289.0,608.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-009,N05-E018,2,post,570.0,2289.0,608.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 009,N05-E011,2,post,297.2,2289.0,608.0,z,-1,4.5,136.0,clearance,4,counterbore,8.0,110,0
 009,N05-E011,2,post,452.2,2289.0,608.0,z,-1,4.5,136.0,clearance,4,counterbore,8.0,110,0
 009,N05-BR001,2,post,305.5,2296.0,588.5,y,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
@@ -90,9 +81,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 031,N05-E025,4,magazine,475.5,2260.0,627.0,y,1,1.6,5.0,tapped,2,,0,0,4.0
 031,N05-E024,4,magazine,354.5,2260.0,627.0,y,1,1.6,5.0,tapped,2,,0,0,4.0
 031,N05-E022,4,magazine,375.5,2260.0,627.0,y,1,1.6,5.0,tapped,2,,0,0,4.0
-031,N05-E019,4,magazine,340.0,2260.0,626.0,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-031,N05-E019,4,magazine,415.0,2260.0,626.0,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-031,N05-E019,4,magazine,490.0,2260.0,626.0,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
 032,N05-E028,34,comb,1743.0,2229.5,627.0,x,-1,2.9,38.0,clearance,2.5,counterbore,5.0,30.5,0
 032,N05-E029,34,comb,1743.0,2250.5,627.0,x,-1,2.9,38.0,clearance,2.5,counterbore,5.0,30.5,0
 032,N05-E030,34,comb,1743.0,2279.5,627.0,x,-1,2.9,38.0,clearance,2.5,counterbore,5.0,30.5,0
@@ -164,12 +152,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 040,N05-B001-E1,B001,Sole plate,1790.0,2240.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
 041,N05-A7-Feed_slide,A1,Feed slide,1807.0,2304.0,596.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
 041,N05-A7-Feed_slide,A1,Feed slide,1837.0,2304.0,596.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
-041,N05-A1-Y_servo_way,A1,Feed slide,1710.0,2215.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
-041,N05-A1-Y_servo_way,A1,Feed slide,1710.0,2261.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
-041,N05-A1-Y_servo_way,A1,Feed slide,1710.0,2307.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
-041,N05-A1-Y_servo_way,A1,Feed slide,1790.0,2215.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
-041,N05-A1-Y_servo_way,A1,Feed slide,1790.0,2261.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
-041,N05-A1-Y_servo_way,A1,Feed slide,1790.0,2307.0,596.0,z,1,3.3,4.0,tapped,4,,0,0,4.0
 041,N05-SL01,A1,Feed slide,1720.0,2232.5,596.0,z,1,3.4,4.0,clearance,3,countersunk,6,0,0
 041,N05-SL02,A1,Feed slide,1720.0,2247.5,596.0,z,1,3.4,4.0,clearance,3,countersunk,6,0,0
 041,N05-SL03,A1,Feed slide,1730.0,2232.5,596.0,z,1,3.4,4.0,clearance,3,countersunk,6,0,0

@@ -1,8 +1,8 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1,MAKE,EN AW-6082-T651,640x600x8,8.2944,"clear anodise 10 um, mask bores",mechanical,345.9,62
+001,Bed,1,MAKE,EN AW-6082-T651,640x600x8,8.2944,"clear anodise 10 um, mask bores",mechanical,345.9,34
 002,Servo wedge liftL,2 3 4,BUY,purchased,48x540x110,1.7136,none,axis C-Passive-scanner/Z2,224.9,0
 003,Servo wedge liftR,15 16,BUY,purchased,48x540x68,1.6222,none,axis C-Passive-scanner/Z2,138.0,0
-004,Tie,5 18 28,MAKE,S275JR,232x356x12,1.6383,zinc phosphate and oil,mechanical,228.4,12
+004,Tie,5 18 28,MAKE,S275JR,232x356x12,1.6383,zinc phosphate and oil,mechanical,228.4,8
 005,End braceL,8,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
 006,End braceR,21,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
 007,LugL,7,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3

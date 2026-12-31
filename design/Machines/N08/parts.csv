@@ -4,7 +4,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 003,feeder shelf,32,MAKE,EN AW-6082-T651,192x176x75,6.8429,"clear anodise 10 um, mask bores",mechanical,230.4,16
 004,draw servo,12,BUY,purchased,52x565x89,2.6148,none,axis N08/Y2,165.8,0
 005,uplook mount,30,MAKE,EN AW-6082-T651,26x36x91,0.23,"clear anodise 10 um, mask bores",mechanical,110.0,3
-006,draw carriage,13,MAKE,S275JR,48x125x24,1.1304,zinc phosphate and oil,mechanical,135.5,13
+006,draw carriage,13,MAKE,S275JR,48x125x24,1.1304,zinc phosphate and oil,mechanical,135.5,10
 007,runner base-1,2,MAKE,EN AW-6082-T651,14x450x114,1.9391,"clear anodise 10 um, mask bores",mechanical,127.8,8
 008,runner base1,7,MAKE,EN AW-6082-T651,14x450x114,1.9391,"clear anodise 10 um, mask bores",mechanical,128.9,8
 009,reel stand 0,35,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
@@ -47,10 +47,10 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 046,supply reel 7,57,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
 047,vacuum tip (drawn in Units/),29,UNIT,EN 1.4310 spring strip,0.9x0.9x20,0.0001,,mechanical,35.0,0
 048,fiducial camera,26,BUY,optical unit,24x24x60,0.0864,none,camera,10.0,0
-049,column-1-215,4,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,228.0,7
-050,column-1185,5,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,200.7,4
-051,column1-215,9,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,165.8,7
-052,column1185,10,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,164.7,4
+049,column-1-215,4,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,228.0,5
+050,column-1185,5,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,200.7,2
+051,column1-215,9,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,165.8,5
+052,column1185,10,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,164.7,2
 053,X linear motor,6 25 24,BUY,purchased,780x520x150,2.8676,none,axis N08/X1,171.4,3
 054,Y linear motor1,11,BUY,purchased,40x520x32,0.6656,none,axis N08/Y3,125.7,0
 055,Sole plate,B001,MAKE,EN AW-6082-T651,892x819.5x10,19.7368,"clear anodise 10 um, mask bores",mechanical,817.0,38

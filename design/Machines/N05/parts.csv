@@ -2,12 +2,12 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 001,base,1,MAKE,EN AW-6082-T651,420x200x12,2.7216,"clear anodise 10 um, mask bores",mechanical,180.9,30
 002,pillar-55,20,MAKE,EN AW-6082-T651,18x18x108,0.0945,"clear anodise 10 um, mask bores",mechanical,35.0,3
 003,pillar15,22,MAKE,EN AW-6082-T651,18x18x108,0.0945,"clear anodise 10 um, mask bores",mechanical,35.0,3
-004,web-1,25,MAKE,EN AW-6082-T651,100x14x110,0.4158,"clear anodise 10 um, mask bores",mechanical,114.1,6
-005,web1,26,MAKE,EN AW-6082-T651,100x14x110,0.4158,"clear anodise 10 um, mask bores",mechanical,114.1,9
+004,web-1,25,MAKE,EN AW-6082-T651,100x14x110,0.4158,"clear anodise 10 um, mask bores",mechanical,114.1,4
+005,web1,26,MAKE,EN AW-6082-T651,100x14x110,0.4158,"clear anodise 10 um, mask bores",mechanical,114.1,7
 006,Y servo way,27,BUY,purchased,90x230x14,0.2898,none,axis N05/Y3,110.0,0
 007,laser-55,21,BUY,purchased,18x18x24,0.0078,none,camera,10.0,0
 008,laser15,23,BUY,purchased,18x18x24,0.0078,none,light,10.0,0
-009,post,2,MAKE,EN AW-6082-T651,320x14x136,1.6451,"clear anodise 10 um, mask bores",mechanical,174.2,13
+009,post,2,MAKE,EN AW-6082-T651,320x14x136,1.6451,"clear anodise 10 um, mask bores",mechanical,174.2,8
 010,stock-50collet,7 6,MAKE,"C45 ground, h6",14x14x40,0.023,zinc phosphate and oil,loose tool or test piece,10.0,1
 011,stock0collet,12 11,MAKE,"C45 ground, h6",14x14x40,0.0247,zinc phosphate and oil,loose tool or test piece,10.0,1
 012,stock50bit,17,MAKE,"C45 ground, h6",6.6x6.6x24,0.0064,zinc phosphate and oil,loose tool or test piece,10.0,1
@@ -29,7 +29,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 028,jaw2_8,47,MAKE,S275JR,34x5x6,0.008,zinc phosphate and oil,mechanical,35.0,1
 029,N05sparecollet,49,MAKE,"C45 ground, h6",14x14x16,0.0193,zinc phosphate and oil,loose tool or test piece,10.0,2
 030,linear drive,3,BUY,purchased,330x24x24,0.1901,none,axis N05/X2,151.4,0
-031,magazine,4,MAKE,EN AW-6082-T651,160x12x16,0.0829,"clear anodise 10 um, mask bores",mechanical,52.6,9
+031,magazine,4,MAKE,EN AW-6082-T651,160x12x16,0.0829,"clear anodise 10 um, mask bores",mechanical,52.6,6
 032,comb,34,MAKE,EN AW-6082-T651,38x136x16,0.2233,"clear anodise 10 um, mask bores",mechanical,110.0,8
 033,stock-50flange,5,MAKE,"C45 ground, h6",26x26x10,0.0417,zinc phosphate and oil,loose tool or test piece,10.0,1
 034,stock0flange,10,MAKE,"C45 ground, h6",26x26x10,0.0417,zinc phosphate and oil,loose tool or test piece,10.0,1
@@ -39,7 +39,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 038,dummy,24,BUY,purchased,40x40x70,0.088,none,loose tool or test piece,10.0,0
 039,Deck extension,E1,MAKE,EN AW-6082-T651,1170x230x12,8.7188,"clear anodise 10 um, mask bores",mechanical,273.7,18
 040,Sole plate,B001,MAKE,EN AW-6082-T651,1602x242x10,10.4675,"clear anodise 10 um, mask bores",mechanical,273.7,38
-041,Feed slide,A1,MAKE,EN AW-6082-T651,150x102x4,0.1652,"clear anodise 10 um, mask bores",mechanical,10.0,20
+041,Feed slide,A1,MAKE,EN AW-6082-T651,150x102x4,0.1652,"clear anodise 10 um, mask bores",mechanical,10.0,14
 042,Feed rail,A2 A3 A4,BUY,profile rail,390x20x10,0.0806,none,mechanical,35.0,0
 043,Feed ram,A5,MAKE,EN AW-6082-T651,390x30x10,0.3159,"clear anodise 10 um, mask bores",mechanical,110.0,27
 044,Feed rack,A6,BUY,gear rack,390x12x10,0.1404,none,mechanical,35.0,0

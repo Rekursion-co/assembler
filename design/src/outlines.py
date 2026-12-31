@@ -12,7 +12,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import csv, glob, json, math, os, pickle, re, shutil, tempfile, time, collections as C
 import numpy as np, shapely, shapely.geometry as G, shapely.ops as SO
-import drawsolid as D, fastmoves, programs as P
+import bodies, drawsolid as D, fastmoves, programs as P
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Outlines'
@@ -841,6 +841,7 @@ def cached(job):
 def jobs():
     A = {r['no']: r for r in rd(H / 'Stages/adapters.csv') if r['no']}
     sh = json.load(open(H / 'Stages/shapes.json'))
+    ONE = bodies.blocks()
     ap = lambda q: [[*q[:3]], [b - a for a, b in zip(q[:3], q[3:])]]
     J = []
     for p in sorted((H / 'Stages').glob('J*.step')):
@@ -851,7 +852,8 @@ def jobs():
                 f'Stages/{p.name}',
                 'S275J' if A[n]['material'] == 'steel' else 'EN AW',
                 None,
-                [ap(q) for q in sh[n]['add']] + ([ap(sh[n]['body'])] if sh[n].get('body') else []),
+                [ap(q) for w in ONE.get(n, [n]) for q in sh[w]['add']]
+                + [ap(sh[w]['body']) for w in ONE.get(n, [n]) if sh[w].get('body')],
             )
         )
     for r in rd(H / 'Stages/stageparts.csv'):
