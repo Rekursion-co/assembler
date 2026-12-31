@@ -17,6 +17,8 @@ from cell import (
     CARRIERS,
     EDGE,
     HEAD_Y,
+    HUB,
+    HUB_HIGH,
     JOINED,
     NEST,
     PADS,
@@ -317,6 +319,9 @@ class Program:
         if hole < a:
             shapes += rim(hole, a, TESTS if seat > 0 else TESTS - 5, TESTS + seat)
         self.do('plate of this motor', act='fit', piece='Test plate M42', by='|'.join(shapes))
+        r, top = ownparts.MOTORS[k]['shaft'] / 2, HUB + HUB_HIGH
+        if r != 2.5:  # those of 5 mm take the one that is drawn
+            self.do('hub of this motor', act='fit', piece='Test hub M42', by='|'.join(ring(x, Y, HUB, top, r, 15.0)))
 
     def tools(self, bore, bottom, wheel, needle):
         """Wheel, quill and needle of this motor. A person changes them together with the wire.

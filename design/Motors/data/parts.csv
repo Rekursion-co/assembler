@@ -542,7 +542,7 @@ no,name,group,make,material,size,kg,usd,note
 541,Force block spring 5,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.7,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
 542,Force block plunger,carrier block,bar,C45,20x20x24,0.0316,,ends 0.05 to 0.1 mm below the upper face of the head
 543,Test deck,base,mill,EN AW-6082,120x500x12,1.944,,
-544,Load motor,base,buy,M57,56.4x56.4x89.3,1.17,31.9,hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate
+544,Load motor,base,buy,M57,56.4x56.4x89.3,1.17,31.9,"hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate. Cut its shaft to 14.3 mm from the front face, a longer one meets the shaft of an M60F"
 545,Load plate,base,mill,EN AW-6082,90x90x8,0.1499,,
 546,Test wall,base,mill,EN AW-6082,12x90x77,0.2245,,
 547,Test upper wall,base,mill,EN AW-6082,12x90x30,0.0875,,
@@ -554,7 +554,7 @@ no,name,group,make,material,size,kg,usd,note
 553,Torque sleeve 2,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
 554,Torque sleeve 3,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
 555,Torque sleeve 4,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
-556,Load coupling,load,buy,load coupling set,20x20x25,0.05,5.349,
+556,Load hub,load,bar,EN AW-6082,30x30x28,0.0244,,"its small bore Ø8 H7, 11.5 mm long, goes on the shaft of the load motor. The wide one leaves room for the end of a long shaft"
 557,Test nest,base,mill,EN AW-6082,90x90x8,0.1492,,"carries the Test plate of the motor that is tested, two pins hold the plate"
 558,Contact post,base,mill,EN AW-6082,30x62x169,0.377,,
 559,Load seat,base,mill,C45,14.1x81.5x26.5,0.1108,,"floor of the round pocket flat within 0.02: the ring of the force button stands on it. Its lip stops the arm after 0.25 mm, before the button gets more than 63 N"
@@ -760,3 +760,8 @@ no,name,group,make,material,size,kg,usd,note
 759,Ring magnet 33,base,buy,magnet 12x5,12x12x5,0.004,0.5,
 760,Ring magnet 34,base,buy,magnet 12x5,12x12x5,0.004,0.5,
 761,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head"
+762,Load hub pin,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+763,Load hub pin 2,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+764,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
+765,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
+766,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"

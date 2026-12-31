@@ -2817,7 +2817,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 2816,551,Torque disc,216,make,6.43,48.43,21,-z,10,3,no,counterbore,,,,816,Torque sleeve and Load motor
 2817,551,Torque disc,216,make,6.43,95.57,18,-z,5.5,5,yes,clearance,,,,817,Torque sleeve 2 and Load motor
 2818,551,Torque disc,216,make,6.43,95.57,21,-z,10,3,no,counterbore,,,,817,Torque sleeve 2 and Load motor
-2819,551,Torque disc,216,make,30,72,13,+z,22,8,no,bore,,,,,"free for Load coupling, 2 play"
+2819,551,Torque disc,216,make,30,72,13,+z,22,8,no,bore,,,,,"free for Load hub, 2 play"
 2820,551,Torque disc,216,make,53.57,48.43,18,-z,5.5,5,yes,clearance,,,,818,Torque sleeve 3 and Load motor
 2821,551,Torque disc,216,make,53.57,48.43,21,-z,10,3,no,counterbore,,,,818,Torque sleeve 3 and Load motor
 2822,551,Torque disc,216,make,53.57,95.57,18,-z,5.5,5,yes,clearance,,,,819,Torque sleeve 4 and Load motor
@@ -2826,811 +2826,830 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 2825,553,Torque sleeve 2,217,make,4,4,12.3,-z,5.5,12.3,yes,clearance,,,,817,Torque disc and Load motor
 2826,554,Torque sleeve 3,217,make,4,4,12.3,-z,5.5,12.3,yes,clearance,,,,818,Torque disc and Load motor
 2827,555,Torque sleeve 4,217,make,4,4,12.3,-z,5.5,12.3,yes,clearance,,,,819,Torque disc and Load motor
-2828,557,Test nest,218,make,6,25,4,-z,4.5,4,yes,clearance,,,,820,Test upper wall
-2829,557,Test nest,218,make,6,25,8,-z,8,4,no,counterbore,,,,820,Test upper wall
-2830,557,Test nest,218,make,6,65,4,-z,4.5,4,yes,clearance,,,,821,Test upper wall
-2831,557,Test nest,218,make,6,65,8,-z,8,4,no,counterbore,,,,821,Test upper wall
-2832,557,Test nest,218,make,32,6.5,8,-z,2.5,8,yes,thread,M3,8,,1009,Pad block
-2833,557,Test nest,218,make,45,19,0,+z,4,8,yes,bore,,,N7,,Test nest pin
-2834,557,Test nest,218,make,45,45,0,+z,39,8,yes,bore,,,H7,,Test plate M42
-2835,557,Test nest,218,make,45,71,0,+z,4,8,yes,bore,,,N7,,Test nest pin 2
-2836,557,Test nest,218,make,58,6.5,8,-z,2.5,8,yes,thread,M3,8,,1010,Pad block
-2837,557,Test nest,218,make,84,25,4,-z,4.5,4,yes,clearance,,,,822,Test upper wall 2
-2838,557,Test nest,218,make,84,25,8,-z,8,4,no,counterbore,,,,822,Test upper wall 2
-2839,557,Test nest,218,make,84,65,4,-z,4.5,4,yes,clearance,,,,823,Test upper wall 2
-2840,557,Test nest,218,make,84,65,8,-z,8,4,no,counterbore,,,,823,Test upper wall 2
-2841,558,Contact post,219,make,2.5,7,160,+x,6.5,3,no,counterbore,,,,830,Contact drive
-2842,558,Contact post,219,make,5.5,7,160,+x,3.4,5,yes,clearance,,,,830,Contact drive
-2843,558,Contact post,219,make,2.5,23,160,+x,6.5,3,no,counterbore,,,,831,Contact drive
-2844,558,Contact post,219,make,5.5,23,160,+x,3.4,5,yes,clearance,,,,831,Contact drive
-2845,558,Contact post,219,make,10,40,83,-x,4.2,10,yes,thread,M5,10,,824,Load seat
-2846,558,Contact post,219,make,10,54,83,-x,4.2,10,yes,thread,M5,10,,825,Load seat
-2847,558,Contact post,219,make,30,15,78,-x,2.5,10,no,thread,M3,9,,828,Leak test
-2848,558,Contact post,219,make,30,15,108,-x,2.5,10,no,thread,M3,9,,829,Leak test
-2849,558,Contact post,219,make,12,15,0,+z,4.2,20.6,no,thread,M5,19,,826,Test deck
-2850,558,Contact post,219,make,24,15,0,+z,4.2,20.6,no,thread,M5,19,,827,Test deck
-2851,559,Load seat,220,make,5,69,12,+x,19.86,3,no,bore,,,,,"free for Load cell, 0.8 play"
-2852,559,Load seat,220,make,5,8,12.5,-x,5.5,5,yes,clearance,,,,824,Contact post
-2853,559,Load seat,220,make,8,8,12.5,-x,10,3,no,counterbore,,,,824,Contact post
-2854,559,Load seat,220,make,5,22,12.5,-x,5.5,5,yes,clearance,,,,825,Contact post
-2855,559,Load seat,220,make,8,22,12.5,-x,10,3,no,counterbore,,,,825,Contact post
-2856,561,Load pad,221,make,0,4,4,+x,4.25,0.5,no,bore,,,,,"free for Load cell, 0.24 play"
-2857,561,Load pad,221,make,2.5,4,4,+x,3.4,1,no,bore,,,,,"free for Load plunger, 0.2 play"
-2858,563,Leak test,,"bought, must have it",12,13,5,-x,3.4,12,yes,clearance,,,,828,Contact post
-2859,563,Leak test,,"bought, must have it",15,13,5,-x,6.5,3,no,counterbore,,,,828,Contact post
-2860,563,Leak test,,"bought, must have it",12,13,35,-x,3.4,12,yes,clearance,,,,829,Contact post
-2861,563,Leak test,,"bought, must have it",15,13,35,-x,6.5,3,no,counterbore,,,,829,Contact post
-2862,564,Contact drive,,"bought, must have it",0,7,9,+x,2.5,3,no,thread,M3,3,,830,Contact post
-2863,564,Contact drive,,"bought, must have it",0,23,9,+x,2.5,3,no,thread,M3,3,,831,Contact post
-2864,565,Contact block,222,make,3,3,3.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2865,565,Contact block,222,make,3,3,9,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2866,565,Contact block,222,make,3,3,14.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2867,565,Contact block,222,make,13,3,3.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2868,565,Contact block,222,make,13,3,9,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2869,565,Contact block,222,make,13,3,14.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
-2870,565,Contact block,222,make,8,5,0,+z,6,4,no,bore,,,H7,,Contact nut
-2871,565,Contact block,222,make,8,5,18,-z,3.4,14,yes,clearance,,,,832,Contact tail and Contact nut
-2872,567,Contact tail,223,make,8,43,1.5,-z,3.4,1.5,yes,clearance,,,,832,Contact block and Contact nut
-2873,568,Contact nut,,"bought, must have it",3,3,4,-z,2.5,4,no,thread,M3,4,,832,Contact tail and Contact block
-2874,569,Runner beam,224,make,0,7,10,+x,4.2,27.6,no,thread,M5,26,,879,Runner idler plate
-2875,569,Runner beam,224,make,0,35,10,+x,4.2,27.6,no,thread,M5,26,,880,Runner idler plate
-2876,569,Runner beam,224,make,1260,7,15,-x,4.2,22.6,no,thread,M5,21,,873,Runner motor plate
-2877,569,Runner beam,224,make,1260,53,15,-x,4.2,22.6,no,thread,M5,21,,874,Runner motor plate
-2878,569,Runner beam,224,make,5,48,30,-z,2.5,10.5,no,thread,M3,9.5,,844,Runner rail 2
-2879,569,Runner beam,224,make,16,12,30,-z,2.5,10.5,no,thread,M3,9.5,,833,Runner rail
-2880,569,Runner beam,224,make,30,26,0,+z,6.6,20,no,bore,,,,,
-2881,569,Runner beam,224,make,30,26,20,+z,11,10,no,bore,,,,,
-2882,569,Runner beam,224,make,130,48,30,-z,2.5,10.5,no,thread,M3,9.5,,845,Runner rail 2
-2883,569,Runner beam,224,make,141,12,30,-z,2.5,10.5,no,thread,M3,9.5,,834,Runner rail
-2884,569,Runner beam,224,make,230,26,0,+z,6.6,20,no,bore,,,,,
-2885,569,Runner beam,224,make,230,26,20,+z,11,10,no,bore,,,,,
-2886,569,Runner beam,224,make,255,48,30,-z,2.5,10.5,no,thread,M3,9.5,,846,Runner rail 2
-2887,569,Runner beam,224,make,266,12,30,-z,2.5,10.5,no,thread,M3,9.5,,835,Runner rail
-2888,569,Runner beam,224,make,366,12,30,-z,2.5,10.5,no,thread,M3,9.5,,836,Runner rail
-2889,569,Runner beam,224,make,380,48,30,-z,2.5,10.5,no,thread,M3,9.5,,847,Runner rail 2
-2890,569,Runner beam,224,make,430,26,0,+z,6.6,20,no,bore,,,,,
-2891,569,Runner beam,224,make,430,26,20,+z,11,10,no,bore,,,,,
-2892,569,Runner beam,224,make,491,12,30,-z,2.5,10.5,no,thread,M3,9.5,,837,Runner rail
-2893,569,Runner beam,224,make,505,48,30,-z,2.5,10.5,no,thread,M3,9.5,,848,Runner rail 2
-2894,569,Runner beam,224,make,616,12,30,-z,2.5,10.5,no,thread,M3,9.5,,838,Runner rail
-2895,569,Runner beam,224,make,630,26,0,+z,6.6,20,no,bore,,,,,
-2896,569,Runner beam,224,make,630,26,20,+z,11,10,no,bore,,,,,
-2897,569,Runner beam,224,make,630,48,30,-z,2.5,10.5,no,thread,M3,9.5,,849,Runner rail 2
-2898,569,Runner beam,224,make,741,12,30,-z,2.5,10.5,no,thread,M3,9.5,,839,Runner rail
-2899,569,Runner beam,224,make,755,48,30,-z,2.5,10.5,no,thread,M3,9.5,,850,Runner rail 2
-2900,569,Runner beam,224,make,830,26,0,+z,6.6,20,no,bore,,,,,
-2901,569,Runner beam,224,make,830,26,20,+z,11,10,no,bore,,,,,
-2902,569,Runner beam,224,make,866,12,30,-z,2.5,10.5,no,thread,M3,9.5,,840,Runner rail
-2903,569,Runner beam,224,make,880,48,30,-z,2.5,10.5,no,thread,M3,9.5,,851,Runner rail 2
-2904,569,Runner beam,224,make,966,12,30,-z,2.5,10.5,no,thread,M3,9.5,,841,Runner rail
-2905,569,Runner beam,224,make,1005,48,30,-z,2.5,10.5,no,thread,M3,9.5,,852,Runner rail 2
-2906,569,Runner beam,224,make,1030,26,0,+z,6.6,20,no,bore,,,,,
-2907,569,Runner beam,224,make,1030,26,20,+z,11,10,no,bore,,,,,
-2908,569,Runner beam,224,make,1091,12,30,-z,2.5,10.5,no,thread,M3,9.5,,842,Runner rail
-2909,569,Runner beam,224,make,1130,48,30,-z,2.5,10.5,no,thread,M3,9.5,,853,Runner rail 2
-2910,569,Runner beam,224,make,1215,26,0,+z,6.6,20,no,bore,,,,,
-2911,569,Runner beam,224,make,1215,26,20,+z,11,10,no,bore,,,,,
-2912,569,Runner beam,224,make,1216,12,30,-z,2.5,10.5,no,thread,M3,9.5,,843,Runner rail
-2913,569,Runner beam,224,make,1248,22.36,30,-z,4.2,14.6,no,thread,M5,13,,883,Runner roller 3
-2914,569,Runner beam,224,make,1255,48,30,-z,2.5,10.5,no,thread,M3,9.5,,854,Runner rail 2
-2915,570,Runner rail,,"bought, must have it",16,6,3.5,-z,3.4,3.5,yes,clearance,,,,833,Runner beam
-2916,570,Runner rail,,"bought, must have it",16,6,8,-z,6.5,4.5,no,counterbore,,,,833,Runner beam
-2917,570,Runner rail,,"bought, must have it",141,6,3.5,-z,3.4,3.5,yes,clearance,,,,834,Runner beam
-2918,570,Runner rail,,"bought, must have it",141,6,8,-z,6.5,4.5,no,counterbore,,,,834,Runner beam
-2919,570,Runner rail,,"bought, must have it",266,6,3.5,-z,3.4,3.5,yes,clearance,,,,835,Runner beam
-2920,570,Runner rail,,"bought, must have it",266,6,8,-z,6.5,4.5,no,counterbore,,,,835,Runner beam
-2921,570,Runner rail,,"bought, must have it",366,6,3.5,-z,3.4,3.5,yes,clearance,,,,836,Runner beam
-2922,570,Runner rail,,"bought, must have it",366,6,8,-z,6.5,4.5,no,counterbore,,,,836,Runner beam
-2923,570,Runner rail,,"bought, must have it",491,6,3.5,-z,3.4,3.5,yes,clearance,,,,837,Runner beam
-2924,570,Runner rail,,"bought, must have it",491,6,8,-z,6.5,4.5,no,counterbore,,,,837,Runner beam
-2925,570,Runner rail,,"bought, must have it",616,6,3.5,-z,3.4,3.5,yes,clearance,,,,838,Runner beam
-2926,570,Runner rail,,"bought, must have it",616,6,8,-z,6.5,4.5,no,counterbore,,,,838,Runner beam
-2927,570,Runner rail,,"bought, must have it",741,6,3.5,-z,3.4,3.5,yes,clearance,,,,839,Runner beam
-2928,570,Runner rail,,"bought, must have it",741,6,8,-z,6.5,4.5,no,counterbore,,,,839,Runner beam
-2929,570,Runner rail,,"bought, must have it",866,6,3.5,-z,3.4,3.5,yes,clearance,,,,840,Runner beam
-2930,570,Runner rail,,"bought, must have it",866,6,8,-z,6.5,4.5,no,counterbore,,,,840,Runner beam
-2931,570,Runner rail,,"bought, must have it",966,6,3.5,-z,3.4,3.5,yes,clearance,,,,841,Runner beam
-2932,570,Runner rail,,"bought, must have it",966,6,8,-z,6.5,4.5,no,counterbore,,,,841,Runner beam
-2933,570,Runner rail,,"bought, must have it",1091,6,3.5,-z,3.4,3.5,yes,clearance,,,,842,Runner beam
-2934,570,Runner rail,,"bought, must have it",1091,6,8,-z,6.5,4.5,no,counterbore,,,,842,Runner beam
-2935,570,Runner rail,,"bought, must have it",1216,6,3.5,-z,3.4,3.5,yes,clearance,,,,843,Runner beam
-2936,570,Runner rail,,"bought, must have it",1216,6,8,-z,6.5,4.5,no,counterbore,,,,843,Runner beam
-2937,571,Runner rail 2,,"bought, must have it",5,6,3.5,-z,3.4,3.5,yes,clearance,,,,844,Runner beam
-2938,571,Runner rail 2,,"bought, must have it",5,6,8,-z,6.5,4.5,no,counterbore,,,,844,Runner beam
-2939,571,Runner rail 2,,"bought, must have it",130,6,3.5,-z,3.4,3.5,yes,clearance,,,,845,Runner beam
-2940,571,Runner rail 2,,"bought, must have it",130,6,8,-z,6.5,4.5,no,counterbore,,,,845,Runner beam
-2941,571,Runner rail 2,,"bought, must have it",255,6,3.5,-z,3.4,3.5,yes,clearance,,,,846,Runner beam
-2942,571,Runner rail 2,,"bought, must have it",255,6,8,-z,6.5,4.5,no,counterbore,,,,846,Runner beam
-2943,571,Runner rail 2,,"bought, must have it",380,6,3.5,-z,3.4,3.5,yes,clearance,,,,847,Runner beam
-2944,571,Runner rail 2,,"bought, must have it",380,6,8,-z,6.5,4.5,no,counterbore,,,,847,Runner beam
-2945,571,Runner rail 2,,"bought, must have it",505,6,3.5,-z,3.4,3.5,yes,clearance,,,,848,Runner beam
-2946,571,Runner rail 2,,"bought, must have it",505,6,8,-z,6.5,4.5,no,counterbore,,,,848,Runner beam
-2947,571,Runner rail 2,,"bought, must have it",630,6,3.5,-z,3.4,3.5,yes,clearance,,,,849,Runner beam
-2948,571,Runner rail 2,,"bought, must have it",630,6,8,-z,6.5,4.5,no,counterbore,,,,849,Runner beam
-2949,571,Runner rail 2,,"bought, must have it",755,6,3.5,-z,3.4,3.5,yes,clearance,,,,850,Runner beam
-2950,571,Runner rail 2,,"bought, must have it",755,6,8,-z,6.5,4.5,no,counterbore,,,,850,Runner beam
-2951,571,Runner rail 2,,"bought, must have it",880,6,3.5,-z,3.4,3.5,yes,clearance,,,,851,Runner beam
-2952,571,Runner rail 2,,"bought, must have it",880,6,8,-z,6.5,4.5,no,counterbore,,,,851,Runner beam
-2953,571,Runner rail 2,,"bought, must have it",1005,6,3.5,-z,3.4,3.5,yes,clearance,,,,852,Runner beam
-2954,571,Runner rail 2,,"bought, must have it",1005,6,8,-z,6.5,4.5,no,counterbore,,,,852,Runner beam
-2955,571,Runner rail 2,,"bought, must have it",1130,6,3.5,-z,3.4,3.5,yes,clearance,,,,853,Runner beam
-2956,571,Runner rail 2,,"bought, must have it",1130,6,8,-z,6.5,4.5,no,counterbore,,,,853,Runner beam
-2957,571,Runner rail 2,,"bought, must have it",1255,6,3.5,-z,3.4,3.5,yes,clearance,,,,854,Runner beam
-2958,571,Runner rail 2,,"bought, must have it",1255,6,8,-z,6.5,4.5,no,counterbore,,,,854,Runner beam
-2959,572,Runner plate,225,make,4,48,0,+z,6.5,3,no,counterbore,,,,933,Runner gusset
-2960,572,Runner plate,225,make,4,48,3,+z,3.4,7,yes,clearance,,,,933,Runner gusset
-2961,572,Runner plate,225,make,4,82,0,+z,6.5,3,no,counterbore,,,,934,Runner gusset
-2962,572,Runner plate,225,make,4,82,3,+z,3.4,7,yes,clearance,,,,934,Runner gusset
-2963,572,Runner plate,225,make,13.2,20,6.6,-z,3.4,6.6,yes,clearance,,,,855,Runner block
-2964,572,Runner plate,225,make,13.2,20,10,-z,6.5,3.4,no,counterbore,,,,855,Runner block
-2965,572,Runner plate,225,make,13.2,40,6.6,-z,3.4,6.6,yes,clearance,,,,856,Runner block
-2966,572,Runner plate,225,make,13.2,40,10,-z,6.5,3.4,no,counterbore,,,,856,Runner block
-2967,572,Runner plate,225,make,13.2,56,6.6,-z,3.4,6.6,yes,clearance,,,,863,Runner block 3
-2968,572,Runner plate,225,make,13.2,56,10,-z,6.5,3.4,no,counterbore,,,,863,Runner block 3
-2969,572,Runner plate,225,make,13.2,76,6.6,-z,3.4,6.6,yes,clearance,,,,864,Runner block 3
-2970,572,Runner plate,225,make,13.2,76,10,-z,6.5,3.4,no,counterbore,,,,864,Runner block 3
-2971,572,Runner plate,225,make,17,86,0,+z,8,4,no,counterbore,,,,930,Runner Z base plate
-2972,572,Runner plate,225,make,17,86,4,+z,4.5,6,yes,clearance,,,,930,Runner Z base plate
-2973,572,Runner plate,225,make,33.2,20,6.6,-z,3.4,6.6,yes,clearance,,,,857,Runner block
-2974,572,Runner plate,225,make,33.2,20,10,-z,6.5,3.4,no,counterbore,,,,857,Runner block
-2975,572,Runner plate,225,make,33.2,40,6.6,-z,3.4,6.6,yes,clearance,,,,858,Runner block
-2976,572,Runner plate,225,make,33.2,40,10,-z,6.5,3.4,no,counterbore,,,,858,Runner block
-2977,572,Runner plate,225,make,33.2,56,6.6,-z,3.4,6.6,yes,clearance,,,,865,Runner block 3
-2978,572,Runner plate,225,make,33.2,56,10,-z,6.5,3.4,no,counterbore,,,,865,Runner block 3
-2979,572,Runner plate,225,make,33.2,76,6.6,-z,3.4,6.6,yes,clearance,,,,866,Runner block 3
-2980,572,Runner plate,225,make,33.2,76,10,-z,6.5,3.4,no,counterbore,,,,866,Runner block 3
-2981,572,Runner plate,225,make,54,43.8,6.6,-z,3.4,6.6,yes,clearance,,,,871,Runner belt clamp
-2982,572,Runner plate,225,make,54,43.8,10,-z,6.5,3.4,no,counterbore,,,,871,Runner belt clamp
-2983,572,Runner plate,225,make,62,86,0,+z,8,4,no,counterbore,,,,931,Runner Z base plate
-2984,572,Runner plate,225,make,62,86,4,+z,4.5,6,yes,clearance,,,,931,Runner Z base plate
-2985,572,Runner plate,225,make,70,53.2,6.6,-z,3.4,6.6,yes,clearance,,,,872,Runner belt clamp
-2986,572,Runner plate,225,make,70,53.2,10,-z,6.5,3.4,no,counterbore,,,,872,Runner belt clamp
-2987,572,Runner plate,225,make,90.8,20,6.6,-z,3.4,6.6,yes,clearance,,,,859,Runner block 2
-2988,572,Runner plate,225,make,90.8,20,10,-z,6.5,3.4,no,counterbore,,,,859,Runner block 2
-2989,572,Runner plate,225,make,90.8,40,6.6,-z,3.4,6.6,yes,clearance,,,,860,Runner block 2
-2990,572,Runner plate,225,make,90.8,40,10,-z,6.5,3.4,no,counterbore,,,,860,Runner block 2
-2991,572,Runner plate,225,make,90.8,56,6.6,-z,3.4,6.6,yes,clearance,,,,867,Runner block 4
-2992,572,Runner plate,225,make,90.8,56,10,-z,6.5,3.4,no,counterbore,,,,867,Runner block 4
-2993,572,Runner plate,225,make,90.8,76,6.6,-z,3.4,6.6,yes,clearance,,,,868,Runner block 4
-2994,572,Runner plate,225,make,90.8,76,10,-z,6.5,3.4,no,counterbore,,,,868,Runner block 4
-2995,572,Runner plate,225,make,107,86,0,+z,8,4,no,counterbore,,,,932,Runner Z base plate
-2996,572,Runner plate,225,make,107,86,4,+z,4.5,6,yes,clearance,,,,932,Runner Z base plate
-2997,572,Runner plate,225,make,110.8,20,6.6,-z,3.4,6.6,yes,clearance,,,,861,Runner block 2
-2998,572,Runner plate,225,make,110.8,20,10,-z,6.5,3.4,no,counterbore,,,,861,Runner block 2
-2999,572,Runner plate,225,make,110.8,40,6.6,-z,3.4,6.6,yes,clearance,,,,862,Runner block 2
-3000,572,Runner plate,225,make,110.8,40,10,-z,6.5,3.4,no,counterbore,,,,862,Runner block 2
-3001,572,Runner plate,225,make,110.8,56,6.6,-z,3.4,6.6,yes,clearance,,,,869,Runner block 4
-3002,572,Runner plate,225,make,110.8,56,10,-z,6.5,3.4,no,counterbore,,,,869,Runner block 4
-3003,572,Runner plate,225,make,110.8,76,6.6,-z,3.4,6.6,yes,clearance,,,,870,Runner block 4
-3004,572,Runner plate,225,make,110.8,76,10,-z,6.5,3.4,no,counterbore,,,,870,Runner block 4
-3005,572,Runner plate,225,make,120,48,0,+z,6.5,3,no,counterbore,,,,938,Runner gusset 2
-3006,572,Runner plate,225,make,120,48,3,+z,3.4,7,yes,clearance,,,,938,Runner gusset 2
-3007,572,Runner plate,225,make,120,82,0,+z,6.5,3,no,counterbore,,,,939,Runner gusset 2
-3008,572,Runner plate,225,make,120,82,3,+z,3.4,7,yes,clearance,,,,939,Runner gusset 2
-3009,573,Runner block,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,855,Runner plate
-3010,573,Runner block,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,856,Runner plate
-3011,573,Runner block,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,857,Runner plate
-3012,573,Runner block,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,858,Runner plate
-3013,574,Runner block 2,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,859,Runner plate
-3014,574,Runner block 2,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,860,Runner plate
-3015,574,Runner block 2,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,861,Runner plate
-3016,574,Runner block 2,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,862,Runner plate
-3017,575,Runner block 3,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,863,Runner plate
-3018,575,Runner block 3,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,864,Runner plate
-3019,575,Runner block 3,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,865,Runner plate
-3020,575,Runner block 3,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,866,Runner plate
-3021,576,Runner block 4,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,867,Runner plate
-3022,576,Runner block 4,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,868,Runner plate
-3023,576,Runner block 4,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,869,Runner plate
-3024,576,Runner block 4,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,870,Runner plate
-3025,578,Runner belt clamp,226,make,6.5,2.8,11.5,-z,2.5,11.5,yes,thread,M3,11.5,,871,Runner plate
-3026,578,Runner belt clamp,226,make,22.5,12.2,11.5,-z,2.5,11.5,yes,thread,M3,11.5,,872,Runner plate
-3027,579,Runner motor plate,227,make,5,23.85,15,-x,5.5,5,yes,clearance,,,,873,Runner beam
-3028,579,Runner motor plate,227,make,10,23.85,15,-x,10,5,no,counterbore,,,,873,Runner beam
-3029,579,Runner motor plate,227,make,5,69.85,15,-x,5.5,5,yes,clearance,,,,874,Runner beam
-3030,579,Runner motor plate,227,make,10,69.85,15,-x,10,5,no,counterbore,,,,874,Runner beam
-3031,579,Runner motor plate,227,make,16.5,6.5,45,+z,6.5,2,no,counterbore,,,,875,Runner motor
-3032,579,Runner motor plate,227,make,16.5,6.5,47,+z,3.4,6,yes,clearance,,,,875,Runner motor
-3033,579,Runner motor plate,227,make,16.5,37.5,45,+z,6.5,2,no,counterbore,,,,876,Runner motor
-3034,579,Runner motor plate,227,make,16.5,37.5,47,+z,3.4,6,yes,clearance,,,,876,Runner motor
-3035,579,Runner motor plate,227,make,32,22,45,+z,22.2,8,no,bore,,,,,the collar of Runner motor goes in
-3036,579,Runner motor plate,227,make,47.5,6.5,45,+z,6.5,2,no,counterbore,,,,877,Runner motor
-3037,579,Runner motor plate,227,make,47.5,6.5,47,+z,3.4,6,yes,clearance,,,,877,Runner motor
-3038,579,Runner motor plate,227,make,47.5,37.5,45,+z,6.5,2,no,counterbore,,,,878,Runner motor
-3039,579,Runner motor plate,227,make,47.5,37.5,47,+z,3.4,6,yes,clearance,,,,878,Runner motor
-3040,580,Runner motor,,"bought, must have it",5.65,5.65,22,+z,2.5,6,no,thread,M3,6,,875,Runner motor plate
-3041,580,Runner motor,,"bought, must have it",5.65,36.65,22,+z,2.5,6,no,thread,M3,6,,876,Runner motor plate
-3042,580,Runner motor,,"bought, must have it",36.65,5.65,22,+z,2.5,6,no,thread,M3,6,,877,Runner motor plate
-3043,580,Runner motor,,"bought, must have it",36.65,36.65,22,+z,2.5,6,no,thread,M3,6,,878,Runner motor plate
-3044,582,Runner idler plate,228,make,0,15,10,+x,10,5,no,counterbore,,,,879,Runner beam
-3045,582,Runner idler plate,228,make,5,15,10,+x,5.5,15,yes,clearance,,,,879,Runner beam
-3046,582,Runner idler plate,228,make,0,43,10,+x,10,5,no,counterbore,,,,880,Runner beam
-3047,582,Runner idler plate,228,make,5,43,10,+x,5.5,15,yes,clearance,,,,880,Runner beam
-3048,582,Runner idler plate,228,make,10,11.24,30,-z,4.2,14.6,no,thread,M5,13,,882,Runner roller 2
-3049,582,Runner idler plate,228,make,10,30.36,30,-z,4.2,14.6,no,thread,M5,13,,881,Runner roller
-3050,583,Runner roller,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,881,Runner idler plate
-3051,584,Runner roller 2,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,882,Runner idler plate
-3052,585,Runner roller 3,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,883,Runner beam
-3053,586,Runner Z base plate,229,make,0,6,32.2,+x,3.3,10.4,no,thread,M4,9,,935,Runner gusset
-3054,586,Runner Z base plate,229,make,0,6,57.2,+x,3.3,10.4,no,thread,M4,9,,936,Runner gusset
-3055,586,Runner Z base plate,229,make,0,6,82.2,+x,3.3,10.4,no,thread,M4,9,,937,Runner gusset
-3056,586,Runner Z base plate,229,make,108,6,32.2,-x,3.3,10.4,no,thread,M4,9,,940,Runner gusset 2
-3057,586,Runner Z base plate,229,make,108,6,57.2,-x,3.3,10.4,no,thread,M4,9,,941,Runner gusset 2
-3058,586,Runner Z base plate,229,make,108,6,82.2,-x,3.3,10.4,no,thread,M4,9,,942,Runner gusset 2
-3059,586,Runner Z base plate,229,make,16,8,23,-y,4.5,8,yes,clearance,,,,899,Runner Z rail bar
-3060,586,Runner Z base plate,229,make,16,12,23,-y,8,4,no,counterbore,,,,899,Runner Z rail bar
-3061,586,Runner Z base plate,229,make,16,8,98,-y,4.5,8,yes,clearance,,,,897,Runner Z rail bar
-3062,586,Runner Z base plate,229,make,16,12,98,-y,8,4,no,counterbore,,,,897,Runner Z rail bar
-3063,586,Runner Z base plate,229,make,16,8,173,-y,4.5,8,yes,clearance,,,,895,Runner Z rail bar
-3064,586,Runner Z base plate,229,make,16,12,173,-y,8,4,no,counterbore,,,,895,Runner Z rail bar
-3065,586,Runner Z base plate,229,make,16,8,236,-y,4.5,8,yes,clearance,,,,893,Runner Z rail bar
-3066,586,Runner Z base plate,229,make,16,12,236,-y,8,4,no,counterbore,,,,893,Runner Z rail bar
-3067,586,Runner Z base plate,229,make,37.5,7,7,-y,5.5,7,yes,clearance,,,,886,Runner Z bearing block 2
-3068,586,Runner Z base plate,229,make,37.5,12,7,-y,10,5,no,counterbore,,,,886,Runner Z bearing block 2
-3069,586,Runner Z base plate,229,make,37.5,7,268,-y,5.5,7,yes,clearance,,,,884,Runner Z bearing block
-3070,586,Runner Z base plate,229,make,37.5,12,268,-y,10,5,no,counterbore,,,,884,Runner Z bearing block
-3071,586,Runner Z base plate,229,make,37.85,8,301.4,-y,4.5,8,yes,clearance,,,,888,Runner Z motor plate
-3072,586,Runner Z base plate,229,make,37.85,12,301.4,-y,8,4,no,counterbore,,,,888,Runner Z motor plate
-3073,586,Runner Z base plate,229,make,70.15,8,301.4,-y,4.5,8,yes,clearance,,,,889,Runner Z motor plate
-3074,586,Runner Z base plate,229,make,70.15,12,301.4,-y,8,4,no,counterbore,,,,889,Runner Z motor plate
-3075,586,Runner Z base plate,229,make,70.5,7,7,-y,5.5,7,yes,clearance,,,,887,Runner Z bearing block 2
-3076,586,Runner Z base plate,229,make,70.5,12,7,-y,10,5,no,counterbore,,,,887,Runner Z bearing block 2
-3077,586,Runner Z base plate,229,make,70.5,7,268,-y,5.5,7,yes,clearance,,,,885,Runner Z bearing block
-3078,586,Runner Z base plate,229,make,70.5,12,268,-y,10,5,no,counterbore,,,,885,Runner Z bearing block
-3079,586,Runner Z base plate,229,make,92,8,23,-y,4.5,8,yes,clearance,,,,915,Runner Z rail bar 2
-3080,586,Runner Z base plate,229,make,92,12,23,-y,8,4,no,counterbore,,,,915,Runner Z rail bar 2
-3081,586,Runner Z base plate,229,make,92,8,98,-y,4.5,8,yes,clearance,,,,913,Runner Z rail bar 2
-3082,586,Runner Z base plate,229,make,92,12,98,-y,8,4,no,counterbore,,,,913,Runner Z rail bar 2
-3083,586,Runner Z base plate,229,make,92,8,173,-y,4.5,8,yes,clearance,,,,911,Runner Z rail bar 2
-3084,586,Runner Z base plate,229,make,92,12,173,-y,8,4,no,counterbore,,,,911,Runner Z rail bar 2
-3085,586,Runner Z base plate,229,make,92,8,236,-y,4.5,8,yes,clearance,,,,909,Runner Z rail bar 2
-3086,586,Runner Z base plate,229,make,92,12,236,-y,8,4,no,counterbore,,,,909,Runner Z rail bar 2
-3087,586,Runner Z base plate,229,make,9,6,0,+z,3.3,21.6,no,thread,M4,20.2,,930,Runner plate
-3088,586,Runner Z base plate,229,make,54,6,0,+z,3.3,21.6,no,thread,M4,20.2,,931,Runner plate
-3089,586,Runner Z base plate,229,make,99,6,0,+z,3.3,21.6,no,thread,M4,20.2,,932,Runner plate
-3090,587,Runner Z motor,,"bought, must have it",5.65,5.65,20,+z,2.5,4,no,thread,M3,4,,890,Runner Z motor plate
-3091,587,Runner Z motor,,"bought, must have it",36.65,5.65,20,+z,2.5,4,no,thread,M3,4,,891,Runner Z motor plate
-3092,588,Runner Z motor plate,230,make,6,37.65,3.4,-y,3.3,14.4,no,thread,M4,13,,888,Runner Z base plate
-3093,588,Runner Z motor plate,230,make,38.3,37.65,3.4,-y,3.3,14.4,no,thread,M4,13,,889,Runner Z base plate
-3094,588,Runner Z motor plate,230,make,6.65,6.65,0,+z,3.4,8,yes,clearance,,,,890,Runner Z motor
-3095,588,Runner Z motor plate,230,make,22.15,22.15,0,+z,27,2.5,no,bore,,,,,"free for Runner Z coupling, 1 play"
-3096,588,Runner Z motor plate,230,make,22.15,22.15,2.5,+z,22.2,5.5,no,bore,,,,,the collar of Runner Z motor goes in
-3097,588,Runner Z motor plate,230,make,37.65,6.65,0,+z,3.4,8,yes,clearance,,,,891,Runner Z motor
-3098,591,Runner Z bearing block,232,make,5.5,31,8,-y,4.2,20.6,no,thread,M5,19,,884,Runner Z base plate
-3099,591,Runner Z bearing block,232,make,38.5,31,8,-y,4.2,20.6,no,thread,M5,19,,885,Runner Z base plate
-3100,591,Runner Z bearing block,232,make,22,15.5,0,+z,26,13,no,bore,,,N7,,Runner Z bearing
-3101,591,Runner Z bearing block,232,make,22,15.5,13,+z,22,3,no,bore,,,,,
-3102,593,Runner Z bearing block 2,233,make,5.5,30,7,-y,4.2,20.6,no,thread,M5,19,,886,Runner Z base plate
-3103,593,Runner Z bearing block 2,233,make,38.5,30,7,-y,4.2,20.6,no,thread,M5,19,,887,Runner Z base plate
-3104,593,Runner Z bearing block 2,233,make,22,14.5,0,+z,22,2,no,bore,,,,,
-3105,593,Runner Z bearing block 2,233,make,22,14.5,2,+z,26,12,no,bore,,,N7,,Runner Z bearing 2
-3106,595,Runner Z carriage,234,make,6,0,13,+y,6.5,3.4,no,counterbore,,,,906,Runner Z block 2
-3107,595,Runner Z carriage,234,make,6,3.4,13,+y,3.4,6.6,yes,clearance,,,,906,Runner Z block 2
-3108,595,Runner Z carriage,234,make,6,0,33,+y,6.5,3.4,no,counterbore,,,,904,Runner Z block 2
-3109,595,Runner Z carriage,234,make,6,3.4,33,+y,3.4,6.6,yes,clearance,,,,904,Runner Z block 2
-3110,595,Runner Z carriage,234,make,6,0,59,+y,6.5,3.4,no,counterbore,,,,902,Runner Z block
-3111,595,Runner Z carriage,234,make,6,3.4,59,+y,3.4,6.6,yes,clearance,,,,902,Runner Z block
-3112,595,Runner Z carriage,234,make,6,0,79,+y,6.5,3.4,no,counterbore,,,,900,Runner Z block
-3113,595,Runner Z carriage,234,make,6,3.4,79,+y,3.4,6.6,yes,clearance,,,,900,Runner Z block
-3114,595,Runner Z carriage,234,make,16,0,23,+y,4.2,10,yes,thread,M5,10,,944,Shoulder back
-3115,595,Runner Z carriage,234,make,16,0,69,+y,4.2,10,yes,thread,M5,10,,943,Shoulder back
-3116,595,Runner Z carriage,234,make,26,0,13,+y,6.5,3.4,no,counterbore,,,,907,Runner Z block 2
-3117,595,Runner Z carriage,234,make,26,3.4,13,+y,3.4,6.6,yes,clearance,,,,907,Runner Z block 2
-3118,595,Runner Z carriage,234,make,26,0,33,+y,6.5,3.4,no,counterbore,,,,905,Runner Z block 2
-3119,595,Runner Z carriage,234,make,26,3.4,33,+y,3.4,6.6,yes,clearance,,,,905,Runner Z block 2
-3120,595,Runner Z carriage,234,make,26,0,59,+y,6.5,3.4,no,counterbore,,,,903,Runner Z block
-3121,595,Runner Z carriage,234,make,26,3.4,59,+y,3.4,6.6,yes,clearance,,,,903,Runner Z block
-3122,595,Runner Z carriage,234,make,26,0,79,+y,6.5,3.4,no,counterbore,,,,901,Runner Z block
-3123,595,Runner Z carriage,234,make,26,3.4,79,+y,3.4,6.6,yes,clearance,,,,901,Runner Z block
-3124,595,Runner Z carriage,234,make,38,0,35,+y,8,4,no,counterbore,,,,926,Runner Z nut housing
-3125,595,Runner Z carriage,234,make,38,4,35,+y,4.5,6,yes,clearance,,,,926,Runner Z nut housing
-3126,595,Runner Z carriage,234,make,38,0,53,+y,8,4,no,counterbore,,,,925,Runner Z nut housing
-3127,595,Runner Z carriage,234,make,38,4,53,+y,4.5,6,yes,clearance,,,,925,Runner Z nut housing
-3128,595,Runner Z carriage,234,make,70,0,35,+y,8,4,no,counterbore,,,,929,Runner Z nut housing
-3129,595,Runner Z carriage,234,make,70,4,35,+y,4.5,6,yes,clearance,,,,929,Runner Z nut housing
-3130,595,Runner Z carriage,234,make,70,0,53,+y,8,4,no,counterbore,,,,928,Runner Z nut housing
-3131,595,Runner Z carriage,234,make,70,4,53,+y,4.5,6,yes,clearance,,,,928,Runner Z nut housing
-3132,595,Runner Z carriage,234,make,82,0,13,+y,6.5,3.4,no,counterbore,,,,922,Runner Z block 4
-3133,595,Runner Z carriage,234,make,82,3.4,13,+y,3.4,6.6,yes,clearance,,,,922,Runner Z block 4
-3134,595,Runner Z carriage,234,make,82,0,33,+y,6.5,3.4,no,counterbore,,,,920,Runner Z block 4
-3135,595,Runner Z carriage,234,make,82,3.4,33,+y,3.4,6.6,yes,clearance,,,,920,Runner Z block 4
-3136,595,Runner Z carriage,234,make,82,0,59,+y,6.5,3.4,no,counterbore,,,,918,Runner Z block 3
-3137,595,Runner Z carriage,234,make,82,3.4,59,+y,3.4,6.6,yes,clearance,,,,918,Runner Z block 3
-3138,595,Runner Z carriage,234,make,82,0,79,+y,6.5,3.4,no,counterbore,,,,916,Runner Z block 3
-3139,595,Runner Z carriage,234,make,82,3.4,79,+y,3.4,6.6,yes,clearance,,,,916,Runner Z block 3
-3140,595,Runner Z carriage,234,make,92,0,23,+y,4.2,10,yes,thread,M5,10,,946,Shoulder back
-3141,595,Runner Z carriage,234,make,92,0,69,+y,4.2,10,yes,thread,M5,10,,945,Shoulder back
-3142,595,Runner Z carriage,234,make,102,0,13,+y,6.5,3.4,no,counterbore,,,,923,Runner Z block 4
-3143,595,Runner Z carriage,234,make,102,3.4,13,+y,3.4,6.6,yes,clearance,,,,923,Runner Z block 4
-3144,595,Runner Z carriage,234,make,102,0,33,+y,6.5,3.4,no,counterbore,,,,921,Runner Z block 4
-3145,595,Runner Z carriage,234,make,102,3.4,33,+y,3.4,6.6,yes,clearance,,,,921,Runner Z block 4
-3146,595,Runner Z carriage,234,make,102,0,59,+y,6.5,3.4,no,counterbore,,,,919,Runner Z block 3
-3147,595,Runner Z carriage,234,make,102,3.4,59,+y,3.4,6.6,yes,clearance,,,,919,Runner Z block 3
-3148,595,Runner Z carriage,234,make,102,0,79,+y,6.5,3.4,no,counterbore,,,,917,Runner Z block 3
-3149,595,Runner Z carriage,234,make,102,3.4,79,+y,3.4,6.6,yes,clearance,,,,917,Runner Z block 3
-3150,596,Runner Z rail bar,235,make,8,0,17,+y,2.5,8.5,no,thread,M3,7.5,,898,Runner Z rail
-3151,596,Runner Z rail bar,235,make,8,0,92,+y,2.5,8.5,no,thread,M3,7.5,,896,Runner Z rail
-3152,596,Runner Z rail bar,235,make,8,0,167,+y,2.5,8.5,no,thread,M3,7.5,,894,Runner Z rail
-3153,596,Runner Z rail bar,235,make,8,0,242,+y,2.5,8.5,no,thread,M3,7.5,,892,Runner Z rail
-3154,596,Runner Z rail bar,235,make,8,18,23,-y,3.3,14.4,no,thread,M4,13,,899,Runner Z base plate
-3155,596,Runner Z rail bar,235,make,8,18,98,-y,3.3,14.4,no,thread,M4,13,,897,Runner Z base plate
-3156,596,Runner Z rail bar,235,make,8,18,173,-y,3.3,14.4,no,thread,M4,13,,895,Runner Z base plate
-3157,596,Runner Z rail bar,235,make,8,18,236,-y,3.3,14.4,no,thread,M4,13,,893,Runner Z base plate
-3158,597,Runner Z rail,,"bought, must have it",6,0,17,+y,6.5,4.5,no,counterbore,,,,898,Runner Z rail bar
-3159,597,Runner Z rail,,"bought, must have it",6,4.5,17,+y,3.4,3.5,yes,clearance,,,,898,Runner Z rail bar
-3160,597,Runner Z rail,,"bought, must have it",6,0,92,+y,6.5,4.5,no,counterbore,,,,896,Runner Z rail bar
-3161,597,Runner Z rail,,"bought, must have it",6,4.5,92,+y,3.4,3.5,yes,clearance,,,,896,Runner Z rail bar
-3162,597,Runner Z rail,,"bought, must have it",6,0,167,+y,6.5,4.5,no,counterbore,,,,894,Runner Z rail bar
-3163,597,Runner Z rail,,"bought, must have it",6,4.5,167,+y,3.4,3.5,yes,clearance,,,,894,Runner Z rail bar
-3164,597,Runner Z rail,,"bought, must have it",6,0,242,+y,6.5,4.5,no,counterbore,,,,892,Runner Z rail bar
-3165,597,Runner Z rail,,"bought, must have it",6,4.5,242,+y,3.4,3.5,yes,clearance,,,,892,Runner Z rail bar
-3166,598,Runner Z block,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,902,Runner Z carriage
-3167,598,Runner Z block,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,900,Runner Z carriage
-3168,598,Runner Z block,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,903,Runner Z carriage
-3169,598,Runner Z block,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,901,Runner Z carriage
-3170,599,Runner Z block 2,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,906,Runner Z carriage
-3171,599,Runner Z block 2,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,904,Runner Z carriage
-3172,599,Runner Z block 2,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,907,Runner Z carriage
-3173,599,Runner Z block 2,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,905,Runner Z carriage
-3174,600,Runner Z rail bar 2,235,make,8,0,17,+y,2.5,8.5,no,thread,M3,7.5,,914,Runner Z rail 2
-3175,600,Runner Z rail bar 2,235,make,8,0,92,+y,2.5,8.5,no,thread,M3,7.5,,912,Runner Z rail 2
-3176,600,Runner Z rail bar 2,235,make,8,0,167,+y,2.5,8.5,no,thread,M3,7.5,,910,Runner Z rail 2
-3177,600,Runner Z rail bar 2,235,make,8,0,242,+y,2.5,8.5,no,thread,M3,7.5,,908,Runner Z rail 2
-3178,600,Runner Z rail bar 2,235,make,8,18,23,-y,3.3,14.4,no,thread,M4,13,,915,Runner Z base plate
-3179,600,Runner Z rail bar 2,235,make,8,18,98,-y,3.3,14.4,no,thread,M4,13,,913,Runner Z base plate
-3180,600,Runner Z rail bar 2,235,make,8,18,173,-y,3.3,14.4,no,thread,M4,13,,911,Runner Z base plate
-3181,600,Runner Z rail bar 2,235,make,8,18,236,-y,3.3,14.4,no,thread,M4,13,,909,Runner Z base plate
-3182,601,Runner Z rail 2,,"bought, must have it",6,0,17,+y,6.5,4.5,no,counterbore,,,,914,Runner Z rail bar 2
-3183,601,Runner Z rail 2,,"bought, must have it",6,4.5,17,+y,3.4,3.5,yes,clearance,,,,914,Runner Z rail bar 2
-3184,601,Runner Z rail 2,,"bought, must have it",6,0,92,+y,6.5,4.5,no,counterbore,,,,912,Runner Z rail bar 2
-3185,601,Runner Z rail 2,,"bought, must have it",6,4.5,92,+y,3.4,3.5,yes,clearance,,,,912,Runner Z rail bar 2
-3186,601,Runner Z rail 2,,"bought, must have it",6,0,167,+y,6.5,4.5,no,counterbore,,,,910,Runner Z rail bar 2
-3187,601,Runner Z rail 2,,"bought, must have it",6,4.5,167,+y,3.4,3.5,yes,clearance,,,,910,Runner Z rail bar 2
-3188,601,Runner Z rail 2,,"bought, must have it",6,0,242,+y,6.5,4.5,no,counterbore,,,,908,Runner Z rail bar 2
-3189,601,Runner Z rail 2,,"bought, must have it",6,4.5,242,+y,3.4,3.5,yes,clearance,,,,908,Runner Z rail bar 2
-3190,602,Runner Z block 3,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,918,Runner Z carriage
-3191,602,Runner Z block 3,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,916,Runner Z carriage
-3192,602,Runner Z block 3,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,919,Runner Z carriage
-3193,602,Runner Z block 3,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,917,Runner Z carriage
-3194,603,Runner Z block 4,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,922,Runner Z carriage
-3195,603,Runner Z block 4,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,920,Runner Z carriage
-3196,603,Runner Z block 4,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,923,Runner Z carriage
-3197,603,Runner Z block 4,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,921,Runner Z carriage
-3198,604,Runner Z nut housing,236,make,5,0,6,+y,3.3,12.4,no,thread,M4,11,,926,Runner Z carriage
-3199,604,Runner Z nut housing,236,make,5,0,24,+y,3.3,12.4,no,thread,M4,11,,925,Runner Z carriage
-3200,604,Runner Z nut housing,236,make,37,0,6,+y,3.3,12.4,no,thread,M4,11,,929,Runner Z carriage
-3201,604,Runner Z nut housing,236,make,37,0,24,+y,3.3,12.4,no,thread,M4,11,,928,Runner Z carriage
-3202,604,Runner Z nut housing,236,make,5,15.5,30,-z,3.3,10.4,no,thread,M4,9,,924,Runner Z nut
-3203,604,Runner Z nut housing,236,make,21,15.5,0,+z,24.2,30,yes,bore,,,,,"free for Runner Z nut, 0.2 play"
-3204,604,Runner Z nut housing,236,make,37,15.5,30,-z,3.3,10.4,no,thread,M4,9,,927,Runner Z nut
-3205,605,Runner Z nut,,"bought, must have it",4,14.8,40,-z,4.5,8,yes,clearance,,,,924,Runner Z nut housing
-3206,605,Runner Z nut,,"bought, must have it",36,14.8,40,-z,4.5,8,yes,clearance,,,,927,Runner Z nut housing
-3207,606,Runner gusset,237,make,0,78,32,+x,8,4,no,counterbore,,,,935,Runner Z base plate
-3208,606,Runner gusset,237,make,4,78,32,+x,4.5,4,yes,clearance,,,,935,Runner Z base plate
-3209,606,Runner gusset,237,make,0,78,57,+x,8,4,no,counterbore,,,,936,Runner Z base plate
-3210,606,Runner gusset,237,make,4,78,57,+x,4.5,4,yes,clearance,,,,936,Runner Z base plate
-3211,606,Runner gusset,237,make,0,78,82,+x,8,4,no,counterbore,,,,937,Runner Z base plate
-3212,606,Runner gusset,237,make,4,78,82,+x,4.5,4,yes,clearance,,,,937,Runner Z base plate
-3213,606,Runner gusset,237,make,4,40,0,+z,2.5,15,no,thread,M3,14,,933,Runner plate
-3214,606,Runner gusset,237,make,4,74,0,+z,2.5,15,no,thread,M3,14,,934,Runner plate
-3215,607,Runner gusset 2,238,make,4,78,32,-x,4.5,4,yes,clearance,,,,940,Runner Z base plate
-3216,607,Runner gusset 2,238,make,8,78,32,-x,8,4,no,counterbore,,,,940,Runner Z base plate
-3217,607,Runner gusset 2,238,make,4,78,57,-x,4.5,4,yes,clearance,,,,941,Runner Z base plate
-3218,607,Runner gusset 2,238,make,8,78,57,-x,8,4,no,counterbore,,,,941,Runner Z base plate
-3219,607,Runner gusset 2,238,make,4,78,82,-x,4.5,4,yes,clearance,,,,942,Runner Z base plate
-3220,607,Runner gusset 2,238,make,8,78,82,-x,8,4,no,counterbore,,,,942,Runner Z base plate
-3221,607,Runner gusset 2,238,make,4,40,0,+z,2.5,15,no,thread,M3,14,,938,Runner plate
-3222,607,Runner gusset 2,238,make,4,74,0,+z,2.5,15,no,thread,M3,14,,939,Runner plate
-3223,608,Shoulder back,239,make,8,0,20.8,+y,10,5,no,counterbore,,,,944,Runner Z carriage
-3224,608,Shoulder back,239,make,8,5,20.8,+y,5.5,5,yes,clearance,,,,944,Runner Z carriage
-3225,608,Shoulder back,239,make,8,0,66.8,+y,10,5,no,counterbore,,,,943,Runner Z carriage
-3226,608,Shoulder back,239,make,8,5,66.8,+y,5.5,5,yes,clearance,,,,943,Runner Z carriage
-3227,608,Shoulder back,239,make,24,6,122,-y,4.5,6,yes,clearance,,,,947,Shoulder plate
-3228,608,Shoulder back,239,make,24,10,122,-y,8,4,no,counterbore,,,,947,Shoulder plate
-3229,608,Shoulder back,239,make,68,6,122,-y,4.5,6,yes,clearance,,,,948,Shoulder plate
-3230,608,Shoulder back,239,make,68,10,122,-y,8,4,no,counterbore,,,,948,Shoulder plate
-3231,608,Shoulder back,239,make,84,0,20.8,+y,10,5,no,counterbore,,,,946,Runner Z carriage
-3232,608,Shoulder back,239,make,84,5,20.8,+y,5.5,5,yes,clearance,,,,946,Runner Z carriage
-3233,608,Shoulder back,239,make,84,0,66.8,+y,10,5,no,counterbore,,,,945,Runner Z carriage
-3234,608,Shoulder back,239,make,84,5,66.8,+y,5.5,5,yes,clearance,,,,945,Runner Z carriage
-3235,608,Shoulder back,239,make,46,-31,104,+z,71.2,13,no,bore,,,,,"free for Shoulder bearing, 1.2 play"
-3236,609,Shoulder plate,240,make,15,68,5,-y,3.3,21.4,no,thread,M4,20,,947,Shoulder back
-3237,609,Shoulder plate,240,make,59,68,5,-y,3.3,21.4,no,thread,M4,20,,948,Shoulder back
-3238,609,Shoulder plate,240,make,8.5,37,0,+z,2.5,10,yes,thread,M3,10,,952,Shoulder bearing
-3239,609,Shoulder plate,240,make,22.75,12.32,0,+z,2.5,10,yes,thread,M3,10,,953,Shoulder bearing
-3240,609,Shoulder plate,240,make,22.75,61.68,0,+z,2.5,10,yes,thread,M3,10,,951,Shoulder bearing
-3241,609,Shoulder plate,240,make,37,23,0,+z,6.5,3,no,counterbore,,,,955,Shoulder gearbox
-3242,609,Shoulder plate,240,make,37,23,3,+z,3.4,7,yes,clearance,,,,955,Shoulder gearbox
-3243,609,Shoulder plate,240,make,37,37,0,+z,18,7,no,bore,,,,,the collar of Shoulder gearbox goes in
-3244,609,Shoulder plate,240,make,37,37,7,+z,22.2,3,no,bore,,,,,the collar of Shoulder gearbox goes in
-3245,609,Shoulder plate,240,make,37,51,0,+z,6.5,3,no,counterbore,,,,956,Shoulder gearbox
-3246,609,Shoulder plate,240,make,37,51,3,+z,3.4,7,yes,clearance,,,,956,Shoulder gearbox
-3247,609,Shoulder plate,240,make,51.25,12.32,0,+z,2.5,10,yes,thread,M3,10,,954,Shoulder bearing
-3248,609,Shoulder plate,240,make,51.25,61.68,0,+z,2.5,10,yes,thread,M3,10,,950,Shoulder bearing
-3249,609,Shoulder plate,240,make,65.5,37,0,+z,2.5,10,yes,thread,M3,10,,949,Shoulder bearing
-3250,610,Shoulder bearing,,"bought, must have it",6.5,35,0,+z,6.5,3.3,no,counterbore,,,,952,Shoulder plate
-3251,610,Shoulder bearing,,"bought, must have it",6.5,35,3.3,+z,3.4,8.7,yes,clearance,,,,952,Shoulder plate
-3252,610,Shoulder bearing,,"bought, must have it",20.75,10.32,0,+z,6.5,3.3,no,counterbore,,,,953,Shoulder plate
-3253,610,Shoulder bearing,,"bought, must have it",20.75,10.32,3.3,+z,3.4,8.7,yes,clearance,,,,953,Shoulder plate
-3254,610,Shoulder bearing,,"bought, must have it",20.75,59.68,0,+z,6.5,3.3,no,counterbore,,,,951,Shoulder plate
-3255,610,Shoulder bearing,,"bought, must have it",20.75,59.68,3.3,+z,3.4,8.7,yes,clearance,,,,951,Shoulder plate
-3256,610,Shoulder bearing,,"bought, must have it",21,35,0,+z,2.5,6,no,thread,M3,6,,960,Arm
-3257,610,Shoulder bearing,,"bought, must have it",28,22.88,0,+z,2.5,6,no,thread,M3,6,,961,Arm
-3258,610,Shoulder bearing,,"bought, must have it",28,47.12,0,+z,2.5,6,no,thread,M3,6,,959,Arm
-3259,610,Shoulder bearing,,"bought, must have it",42,22.88,0,+z,2.5,6,no,thread,M3,6,,962,Arm
-3260,610,Shoulder bearing,,"bought, must have it",42,47.12,0,+z,2.5,6,no,thread,M3,6,,958,Arm
-3261,610,Shoulder bearing,,"bought, must have it",49,35,0,+z,2.5,6,no,thread,M3,6,,957,Arm
-3262,610,Shoulder bearing,,"bought, must have it",49.25,10.32,0,+z,6.5,3.3,no,counterbore,,,,954,Shoulder plate
-3263,610,Shoulder bearing,,"bought, must have it",49.25,10.32,3.3,+z,3.4,8.7,yes,clearance,,,,954,Shoulder plate
-3264,610,Shoulder bearing,,"bought, must have it",49.25,59.68,0,+z,6.5,3.3,no,counterbore,,,,950,Shoulder plate
-3265,610,Shoulder bearing,,"bought, must have it",49.25,59.68,3.3,+z,3.4,8.7,yes,clearance,,,,950,Shoulder plate
-3266,610,Shoulder bearing,,"bought, must have it",63.5,35,0,+z,6.5,3.3,no,counterbore,,,,949,Shoulder plate
-3267,610,Shoulder bearing,,"bought, must have it",63.5,35,3.3,+z,3.4,8.7,yes,clearance,,,,949,Shoulder plate
-3268,611,Shoulder gearbox,,"bought, must have it",21,7,25,+z,2.5,5,no,thread,M3,5,,955,Shoulder plate
-3269,611,Shoulder gearbox,,"bought, must have it",21,35,25,+z,2.5,5,no,thread,M3,5,,956,Shoulder plate
-3270,613,Arm,241,make,4.4,18.4,0,+z,6.5,20,no,counterbore,,,,960,Shoulder bearing
-3271,613,Arm,241,make,4.4,18.4,20,+z,3.4,10,yes,clearance,,,,960,Shoulder bearing
-3272,613,Arm,241,make,11.4,6.28,0,+z,6.5,20,no,counterbore,,,,961,Shoulder bearing
-3273,613,Arm,241,make,11.4,6.28,20,+z,3.4,10,yes,clearance,,,,961,Shoulder bearing
-3274,613,Arm,241,make,11.4,30.52,0,+z,6.5,20,no,counterbore,,,,959,Shoulder bearing
-3275,613,Arm,241,make,11.4,30.52,20,+z,3.4,10,yes,clearance,,,,959,Shoulder bearing
-3276,613,Arm,241,make,18.4,18.4,26,+z,8,14,no,bore,,,H7,,Shoulder gearbox
-3277,613,Arm,241,make,25.4,6.28,0,+z,6.5,20,no,counterbore,,,,962,Shoulder bearing
-3278,613,Arm,241,make,25.4,6.28,20,+z,3.4,10,yes,clearance,,,,962,Shoulder bearing
-3279,613,Arm,241,make,25.4,30.52,0,+z,6.5,20,no,counterbore,,,,958,Shoulder bearing
-3280,613,Arm,241,make,25.4,30.52,20,+z,3.4,10,yes,clearance,,,,958,Shoulder bearing
-3281,613,Arm,241,make,32.4,18.4,0,+z,6.5,20,no,counterbore,,,,957,Shoulder bearing
-3282,613,Arm,241,make,32.4,18.4,20,+z,3.4,10,yes,clearance,,,,957,Shoulder bearing
-3283,613,Arm,241,make,320.4,13.4,0,+z,3,4,no,bore,,,,,
-3284,613,Arm,241,make,320.4,23.4,0,+z,3,4,no,bore,,,,,
-3285,613,Arm,241,make,358.4,9.4,0,+z,3.3,12.4,no,thread,M4,11,,963,Arm end
-3286,613,Arm,241,make,358.4,27.4,0,+z,3.3,12.4,no,thread,M4,11,,965,Arm end
-3287,613,Arm,241,make,368.4,9.4,0,+z,3.3,12.4,no,thread,M4,11,,964,Arm end
-3288,613,Arm,241,make,368.4,27.4,0,+z,3.3,12.4,no,thread,M4,11,,966,Arm end
-3289,614,Arm end,242,make,8,13,0,+z,8,2,no,counterbore,,,,963,Arm
-3290,614,Arm end,242,make,8,13,2,+z,4.5,6,yes,clearance,,,,963,Arm
-3291,614,Arm end,242,make,8,31,0,+z,8,2,no,counterbore,,,,965,Arm
-3292,614,Arm end,242,make,8,31,2,+z,4.5,6,yes,clearance,,,,965,Arm
-3293,614,Arm end,242,make,18,13,0,+z,8,2,no,counterbore,,,,964,Arm
-3294,614,Arm end,242,make,18,13,2,+z,4.5,6,yes,clearance,,,,964,Arm
-3295,614,Arm end,242,make,18,31,0,+z,8,2,no,counterbore,,,,966,Arm
-3296,614,Arm end,242,make,18,31,2,+z,4.5,6,yes,clearance,,,,966,Arm
-3297,614,Arm end,242,make,32.5,6.5,0,+z,6.5,3,no,counterbore,,,,967,Wrist motor
-3298,614,Arm end,242,make,32.5,6.5,3,+z,3.4,5,yes,clearance,,,,967,Wrist motor
-3299,614,Arm end,242,make,32.5,37.5,0,+z,6.5,3,no,counterbore,,,,968,Wrist motor
-3300,614,Arm end,242,make,32.5,37.5,3,+z,3.4,5,yes,clearance,,,,968,Wrist motor
-3301,614,Arm end,242,make,48,22,0,+z,35,3.6,no,bore,,,,,the collar of Wrist motor goes in
-3302,614,Arm end,242,make,48,22,3.6,+z,35,2.1,no,bore,,,,,the collar of Wrist motor goes in
-3303,614,Arm end,242,make,48,22,5.7,+z,22.2,2.3,no,bore,,,,,the collar of Wrist motor goes in
-3304,614,Arm end,242,make,63.5,6.5,0,+z,6.5,3,no,counterbore,,,,969,Wrist motor
-3305,614,Arm end,242,make,63.5,6.5,3,+z,3.4,5,yes,clearance,,,,969,Wrist motor
-3306,614,Arm end,242,make,63.5,37.5,0,+z,6.5,3,no,counterbore,,,,970,Wrist motor
-3307,614,Arm end,242,make,63.5,37.5,3,+z,3.4,5,yes,clearance,,,,970,Wrist motor
-3308,615,Wrist motor,,"bought, must have it",5.65,5.65,18,+z,2.5,5,no,thread,M3,5,,967,Arm end
-3309,615,Wrist motor,,"bought, must have it",5.65,36.65,18,+z,2.5,5,no,thread,M3,5,,968,Arm end
-3310,615,Wrist motor,,"bought, must have it",36.65,5.65,18,+z,2.5,5,no,thread,M3,5,,969,Arm end
-3311,615,Wrist motor,,"bought, must have it",36.65,36.65,18,+z,2.5,5,no,thread,M3,5,,970,Arm end
-3312,616,Palm,243,make,7,12,0,+z,2.5,8,yes,thread,M3,8,,971,Hand rail
-3313,616,Palm,243,make,22,31,6,-z,3.4,6,yes,clearance,,,,975,Hand drive
-3314,616,Palm,243,make,22,31,8,-z,6.5,2,no,counterbore,,,,975,Hand drive
-3315,616,Palm,243,make,32,12,0,+z,2.5,8,yes,thread,M3,8,,972,Hand rail
-3316,616,Palm,243,make,52,12,0,+z,5,8,yes,bore,,,H7,,Wrist motor
-3317,616,Palm,243,make,52,20.2,3.8,+z,3.6,4.2,no,bore,,,,,
-3318,616,Palm,243,make,72,12,0,+z,2.5,8,yes,thread,M3,8,,973,Hand rail
-3319,616,Palm,243,make,82,31,6,-z,3.4,6,yes,clearance,,,,976,Hand drive
-3320,616,Palm,243,make,82,31,8,-z,6.5,2,no,counterbore,,,,976,Hand drive
-3321,616,Palm,243,make,97,12,0,+z,2.5,8,yes,thread,M3,8,,974,Hand rail
-3322,617,Wrist hub,244,make,6,6,0,+z,5,7.2,yes,bore,,,G7,,Wrist motor
-3323,618,Hand rail,,"bought, must have it",7,4.5,0,+z,6.5,3.5,no,counterbore,,,,971,Palm
-3324,618,Hand rail,,"bought, must have it",7,4.5,3.5,+z,3.4,3,yes,clearance,,,,971,Palm
-3325,618,Hand rail,,"bought, must have it",32,4.5,0,+z,6.5,3.5,no,counterbore,,,,972,Palm
-3326,618,Hand rail,,"bought, must have it",32,4.5,3.5,+z,3.4,3,yes,clearance,,,,972,Palm
-3327,618,Hand rail,,"bought, must have it",72,4.5,0,+z,6.5,3.5,no,counterbore,,,,973,Palm
-3328,618,Hand rail,,"bought, must have it",72,4.5,3.5,+z,3.4,3,yes,clearance,,,,973,Palm
-3329,618,Hand rail,,"bought, must have it",97,4.5,0,+z,6.5,3.5,no,counterbore,,,,974,Palm
-3330,618,Hand rail,,"bought, must have it",97,4.5,3.5,+z,3.4,3,yes,clearance,,,,974,Palm
-3331,619,Hand drive,,"bought, must have it",11,7,18,-z,2.5,6,no,thread,M3,6,,975,Palm
-3332,619,Hand drive,,"bought, must have it",71,7,18,-z,2.5,6,no,thread,M3,6,,976,Palm
-3333,620,Hand block,,"bought, must have it",9.45,2.5,0,+z,2.5,3,no,thread,M3,3,,977,Finger foot
-3334,620,Hand block,,"bought, must have it",9.45,17.5,0,+z,2.5,3,no,thread,M3,3,,978,Finger foot
-3335,620,Hand block,,"bought, must have it",19.45,2.5,0,+z,2.5,3,no,thread,M3,3,,979,Finger foot
-3336,620,Hand block,,"bought, must have it",19.45,17.5,0,+z,2.5,3,no,thread,M3,3,,980,Finger foot
-3337,621,Finger foot,245,make,12.9,11.5,4,+x,6.5,2,no,counterbore,,,,982,Finger
-3338,621,Finger foot,245,make,14.9,11.5,4,+x,3.4,4,yes,clearance,,,,982,Finger
-3339,621,Finger foot,245,make,12.9,11.5,12,+x,6.5,2,no,counterbore,,,,981,Finger
-3340,621,Finger foot,245,make,14.9,11.5,12,+x,3.4,4,yes,clearance,,,,981,Finger
-3341,621,Finger foot,245,make,9.45,4,18,+z,6.5,3,no,counterbore,,,,977,Hand block
-3342,621,Finger foot,245,make,9.45,4,21,+z,3.4,3,yes,clearance,,,,977,Hand block
-3343,621,Finger foot,245,make,9.45,19,18,+z,6.5,3,no,counterbore,,,,978,Hand block
-3344,621,Finger foot,245,make,9.45,19,21,+z,3.4,3,yes,clearance,,,,978,Hand block
-3345,621,Finger foot,245,make,19.45,4,18,+z,6.5,3,no,counterbore,,,,979,Hand block
-3346,621,Finger foot,245,make,19.45,4,21,+z,3.4,3,yes,clearance,,,,979,Hand block
-3347,621,Finger foot,245,make,19.45,19,18,+z,6.5,3,no,counterbore,,,,980,Hand block
-3348,621,Finger foot,245,make,19.45,19,21,+z,3.4,3,yes,clearance,,,,980,Hand block
-3349,622,Finger,246,make,0,10,47,+x,2.5,8,yes,thread,M3,8,,982,Finger foot
-3350,622,Finger,246,make,0,10,55,+x,2.5,8,yes,thread,M3,8,,981,Finger foot
-3351,623,Hand block 2,,"bought, must have it",9.45,2.5,0,+z,2.5,3,no,thread,M3,3,,983,Finger foot 2
-3352,623,Hand block 2,,"bought, must have it",9.45,17.5,0,+z,2.5,3,no,thread,M3,3,,984,Finger foot 2
-3353,623,Hand block 2,,"bought, must have it",19.45,2.5,0,+z,2.5,3,no,thread,M3,3,,985,Finger foot 2
-3354,623,Hand block 2,,"bought, must have it",19.45,17.5,0,+z,2.5,3,no,thread,M3,3,,986,Finger foot 2
-3355,624,Finger foot 2,247,make,14,11.5,4,-x,3.4,4,yes,clearance,,,,988,Finger 2
-3356,624,Finger foot 2,247,make,16,11.5,4,-x,6.5,2,no,counterbore,,,,988,Finger 2
-3357,624,Finger foot 2,247,make,14,11.5,12,-x,3.4,4,yes,clearance,,,,987,Finger 2
-3358,624,Finger foot 2,247,make,16,11.5,12,-x,6.5,2,no,counterbore,,,,987,Finger 2
-3359,624,Finger foot 2,247,make,9.45,4,18,+z,6.5,3,no,counterbore,,,,983,Hand block 2
-3360,624,Finger foot 2,247,make,9.45,4,21,+z,3.4,3,yes,clearance,,,,983,Hand block 2
-3361,624,Finger foot 2,247,make,9.45,19,18,+z,6.5,3,no,counterbore,,,,984,Hand block 2
-3362,624,Finger foot 2,247,make,9.45,19,21,+z,3.4,3,yes,clearance,,,,984,Hand block 2
-3363,624,Finger foot 2,247,make,19.45,4,18,+z,6.5,3,no,counterbore,,,,985,Hand block 2
-3364,624,Finger foot 2,247,make,19.45,4,21,+z,3.4,3,yes,clearance,,,,985,Hand block 2
-3365,624,Finger foot 2,247,make,19.45,19,18,+z,6.5,3,no,counterbore,,,,986,Hand block 2
-3366,624,Finger foot 2,247,make,19.45,19,21,+z,3.4,3,yes,clearance,,,,986,Hand block 2
-3367,625,Finger 2,246,make,8,10,47,-x,2.5,8,yes,thread,M3,8,,988,Finger foot 2
-3368,625,Finger 2,246,make,8,10,55,-x,2.5,8,yes,thread,M3,8,,987,Finger foot 2
-3369,626,Port tray,248,make,11,186,0,+z,5.5,6,no,bore,,,,,
-3370,626,Port tray,248,make,11,186,6,+z,10,19,no,bore,,,,,
-3371,626,Port tray,248,make,28,40,25,-z,3.3,16.4,no,thread,M4,15,,1007,Port rest
-3372,626,Port tray,248,make,76,40,25,-z,3.3,16.4,no,thread,M4,15,,1008,Port rest
-3373,626,Port tray,248,make,95,14,0,+z,5.5,6,no,bore,,,,,
-3374,626,Port tray,248,make,95,14,6,+z,10,19,no,bore,,,,,
-3375,627,Floor plate,249,make,14,40,0,+z,10,5,no,counterbore,,,,989,Cabinet frame
-3376,627,Floor plate,249,make,14,40,5,+z,5.5,3,yes,clearance,,,,989,Cabinet frame
-3377,627,Floor plate,249,make,14,135,0,+z,10,5,no,counterbore,,,,990,Cabinet frame
-3378,627,Floor plate,249,make,14,135,5,+z,5.5,3,yes,clearance,,,,990,Cabinet frame
-3379,627,Floor plate,249,make,14,230,0,+z,10,5,no,counterbore,,,,991,Cabinet frame
-3380,627,Floor plate,249,make,14,230,5,+z,5.5,3,yes,clearance,,,,991,Cabinet frame
-3381,627,Floor plate,249,make,634,40,0,+z,10,5,no,counterbore,,,,992,Cabinet frame 2
-3382,627,Floor plate,249,make,634,40,5,+z,5.5,3,yes,clearance,,,,992,Cabinet frame 2
-3383,627,Floor plate,249,make,634,135,0,+z,10,5,no,counterbore,,,,993,Cabinet frame 2
-3384,627,Floor plate,249,make,634,135,5,+z,5.5,3,yes,clearance,,,,993,Cabinet frame 2
-3385,627,Floor plate,249,make,634,230,0,+z,10,5,no,counterbore,,,,994,Cabinet frame 2
-3386,627,Floor plate,249,make,634,230,5,+z,5.5,3,yes,clearance,,,,994,Cabinet frame 2
-3387,627,Floor plate,249,make,718.5,522,0,+z,10,5,no,counterbore,,,,995,Tank saddle
-3388,627,Floor plate,249,make,718.5,522,5,+z,5.5,3,yes,clearance,,,,995,Tank saddle
-3389,627,Floor plate,249,make,718.5,678,0,+z,10,5,no,counterbore,,,,996,Tank saddle
-3390,627,Floor plate,249,make,718.5,678,5,+z,5.5,3,yes,clearance,,,,996,Tank saddle
-3391,627,Floor plate,249,make,954,377,0,+z,10,5,no,counterbore,,,,1003,Dryer foot
-3392,627,Floor plate,249,make,954,377,5,+z,5.5,3,yes,clearance,,,,1003,Dryer foot
-3393,627,Floor plate,249,make,954,453,0,+z,10,5,no,counterbore,,,,1005,Dryer foot 2
-3394,627,Floor plate,249,make,954,453,5,+z,5.5,3,yes,clearance,,,,1005,Dryer foot 2
-3395,627,Floor plate,249,make,1034,377,0,+z,10,5,no,counterbore,,,,1004,Dryer foot
-3396,627,Floor plate,249,make,1034,377,5,+z,5.5,3,yes,clearance,,,,1004,Dryer foot
-3397,627,Floor plate,249,make,1034,453,0,+z,10,5,no,counterbore,,,,1006,Dryer foot 2
-3398,627,Floor plate,249,make,1034,453,5,+z,5.5,3,yes,clearance,,,,1006,Dryer foot 2
-3399,627,Floor plate,249,make,1034.5,522,0,+z,10,5,no,counterbore,,,,999,Tank saddle 2
-3400,627,Floor plate,249,make,1034.5,522,5,+z,5.5,3,yes,clearance,,,,999,Tank saddle 2
-3401,627,Floor plate,249,make,1034.5,678,0,+z,10,5,no,counterbore,,,,1000,Tank saddle 2
-3402,627,Floor plate,249,make,1034.5,678,5,+z,5.5,3,yes,clearance,,,,1000,Tank saddle 2
-3403,630,Cabinet frame,250,make,0,35,242,+x,11,6,no,bore,,,,,
-3404,630,Cabinet frame,250,make,0,35,562,+x,11,6,no,bore,,,,,
-3405,630,Cabinet frame,250,make,0,195,242,+x,11,6,no,bore,,,,,
-3406,630,Cabinet frame,250,make,0,195,562,+x,11,6,no,bore,,,,,
-3407,630,Cabinet frame,250,make,6,35,242,+x,6.6,14,no,bore,,,,,
-3408,630,Cabinet frame,250,make,6,35,562,+x,6.6,14,no,bore,,,,,
-3409,630,Cabinet frame,250,make,6,195,242,+x,6.6,14,no,bore,,,,,
-3410,630,Cabinet frame,250,make,6,195,562,+x,6.6,14,no,bore,,,,,
-3411,630,Cabinet frame,250,make,10,20,0,+z,4.2,24.6,no,thread,M5,23,,989,Floor plate
-3412,630,Cabinet frame,250,make,10,115,0,+z,4.2,24.6,no,thread,M5,23,,990,Floor plate
-3413,630,Cabinet frame,250,make,10,210,0,+z,4.2,24.6,no,thread,M5,23,,991,Floor plate
-3414,631,Cabinet frame 2,251,make,0,35,242,+x,6.6,14,no,bore,,,,,
-3415,631,Cabinet frame 2,251,make,0,35,562,+x,6.6,14,no,bore,,,,,
-3416,631,Cabinet frame 2,251,make,0,195,242,+x,6.6,14,no,bore,,,,,
-3417,631,Cabinet frame 2,251,make,0,195,562,+x,6.6,14,no,bore,,,,,
-3418,631,Cabinet frame 2,251,make,14,35,242,+x,11,6,no,bore,,,,,
-3419,631,Cabinet frame 2,251,make,14,35,562,+x,11,6,no,bore,,,,,
-3420,631,Cabinet frame 2,251,make,14,195,242,+x,11,6,no,bore,,,,,
-3421,631,Cabinet frame 2,251,make,14,195,562,+x,11,6,no,bore,,,,,
-3422,631,Cabinet frame 2,251,make,10,20,0,+z,4.2,24.6,no,thread,M5,23,,992,Floor plate
-3423,631,Cabinet frame 2,251,make,10,115,0,+z,4.2,24.6,no,thread,M5,23,,993,Floor plate
-3424,631,Cabinet frame 2,251,make,10,210,0,+z,4.2,24.6,no,thread,M5,23,,994,Floor plate
-3425,638,Tank saddle,253,make,0,100,104,+x,200.1,25,yes,bore,,,,,Air tank
-3426,638,Tank saddle,253,make,12.5,0,16,+y,4.2,17,no,thread,M5,15.4,,997,Tank strap
-3427,638,Tank saddle,253,make,12.5,200,16,-y,4.2,17,no,thread,M5,15.4,,998,Tank strap
-3428,638,Tank saddle,253,make,12.5,22,0,+z,4.2,24.6,no,thread,M5,23,,995,Floor plate
-3429,638,Tank saddle,253,make,12.5,178,0,+z,4.2,24.6,no,thread,M5,23,,996,Floor plate
-3430,639,Tank strap,254,make,0,101.6,98,+x,200.2,20,yes,bore,,,,,"free for Air tank, 0.2 play"
-3431,639,Tank strap,254,make,10,0,10,+y,5.5,1.5,yes,clearance,,,,997,Tank saddle
-3432,639,Tank strap,254,make,10,203.2,10,-y,5.5,1.5,yes,clearance,,,,998,Tank saddle
-3433,640,Tank saddle 2,253,make,0,100,104,+x,200.1,25,yes,bore,,,,,Air tank
-3434,640,Tank saddle 2,253,make,12.5,0,16,+y,4.2,17,no,thread,M5,15.4,,1001,Tank strap 2
-3435,640,Tank saddle 2,253,make,12.5,200,16,-y,4.2,17,no,thread,M5,15.4,,1002,Tank strap 2
-3436,640,Tank saddle 2,253,make,12.5,22,0,+z,4.2,24.6,no,thread,M5,23,,999,Floor plate
-3437,640,Tank saddle 2,253,make,12.5,178,0,+z,4.2,24.6,no,thread,M5,23,,1000,Floor plate
-3438,641,Tank strap 2,254,make,0,101.6,98,+x,200.2,20,yes,bore,,,,,"free for Air tank, 0.2 play"
-3439,641,Tank strap 2,254,make,10,0,10,+y,5.5,1.5,yes,clearance,,,,1001,Tank saddle 2
-3440,641,Tank strap 2,254,make,10,203.2,10,-y,5.5,1.5,yes,clearance,,,,1002,Tank saddle 2
-3441,648,Riser,255,make,20,0,264,+y,10,1,no,bore,,,,,
-3442,648,Riser,255,make,20,29,264,+y,4.5,1,no,bore,,,,,
-3443,648,Riser,255,make,84,0,264,+y,10,1,no,bore,,,,,
-3444,648,Riser,255,make,84,29,264,+y,4.5,1,no,bore,,,,,
-3445,648,Riser,255,make,148,0,264,+y,10,1,no,bore,,,,,
-3446,648,Riser,255,make,148,29,264,+y,4.5,1,no,bore,,,,,
-3447,649,Riser 2,256,make,26,0,264,+y,10,1,no,bore,,,,,
-3448,649,Riser 2,256,make,26,29,264,+y,4.5,1,no,bore,,,,,
-3449,649,Riser 2,256,make,50,0,264,+y,10,1,no,bore,,,,,
-3450,649,Riser 2,256,make,50,29,264,+y,4.5,1,no,bore,,,,,
-3451,649,Riser 2,256,make,74,0,264,+y,10,1,no,bore,,,,,
-3452,649,Riser 2,256,make,74,29,264,+y,4.5,1,no,bore,,,,,
-3453,650,Back channel,257,make,81,0,140,+y,4.5,1,no,bore,,,,,
-3454,650,Back channel,257,make,81,15,140,+y,10,1,no,bore,,,,,
-3455,650,Back channel,257,make,571,0,140,+y,4.5,1,no,bore,,,,,
-3456,650,Back channel,257,make,571,15,140,+y,10,1,no,bore,,,,,
-3457,650,Back channel,257,make,816,0,140,+y,4.5,1,no,bore,,,,,
-3458,650,Back channel,257,make,816,15,140,+y,10,1,no,bore,,,,,
-3459,650,Back channel,257,make,1061,0,140,+y,4.5,1,no,bore,,,,,
-3460,650,Back channel,257,make,1061,15,140,+y,10,1,no,bore,,,,,
-3461,651,Smoke duct,258,make,0,72,779,+x,50,1,no,bore,,,H7,,Smoke hose
-3462,651,Smoke duct,258,make,99,58,27,+x,50,1,no,bore,,,H7,,Smoke hose 2
-3463,651,Smoke duct,258,make,15,0,450,+y,10,1,no,bore,,,,,
-3464,651,Smoke duct,258,make,15,29,450,+y,4.5,1,no,bore,,,,,
-3465,651,Smoke duct,258,make,50,0,450,+y,10,1,no,bore,,,,,
-3466,651,Smoke duct,258,make,50,29,450,+y,4.5,1,no,bore,,,,,
-3467,651,Smoke duct,258,make,85,0,450,+y,10,1,no,bore,,,,,
-3468,651,Smoke duct,258,make,85,29,450,+y,4.5,1,no,bore,,,,,
-3469,654,Dryer foot,259,make,20,8,0,+z,4.2,24.6,no,thread,M5,23,,1003,Floor plate
-3470,654,Dryer foot,259,make,100,8,0,+z,4.2,24.6,no,thread,M5,23,,1004,Floor plate
-3471,655,Dryer foot 2,259,make,20,8,0,+z,4.2,24.6,no,thread,M5,23,,1005,Floor plate
-3472,655,Dryer foot 2,259,make,100,8,0,+z,4.2,24.6,no,thread,M5,23,,1006,Floor plate
-3473,660,Grind stub M42,260,make,62.95,44,7,+x,4,13,no,bore,M4,13,,,Arbor screw
-3474,660,Grind stub M42,260,make,75.95,44,7,+x,4.5,12.05,no,bore,,,,,
-3475,660,Grind stub M42,260,make,19.25,19.25,0,+z,4,6,no,bore,,,H7,,Grind ring pin
-3476,660,Grind stub M42,260,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet, 0.2 play"
-3477,660,Grind stub M42,260,make,44,18.85,0,+z,3.3,14,yes,bore,,,,,
-3478,660,Grind stub M42,260,make,44,44,0,+z,37.9,5,no,bore,,,,,
-3479,660,Grind stub M42,260,make,44,44,5,+z,37.9,4,no,bore,,,,,
-3480,660,Grind stub M42,260,make,44,44,9,+z,37.9,5,no,bore,,,,,
-3481,660,Grind stub M42,260,make,44,69.15,0,+z,3.3,14,yes,bore,,,,,
-3482,660,Grind stub M42,260,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 2, 0.2 play"
-3483,660,Grind stub M42,260,make,68.75,68.75,0,+z,4,6,no,bore,,,H7,,Grind ring pin 2
-3484,664,Join riser M42,261,make,19.25,19.25,0,+z,4,6,no,bore,,,H7,,Join ring pin
-3485,664,Join riser M42,261,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 3, 0.2 play"
-3486,664,Join riser M42,261,make,34,20.75,34,+z,4,6,no,bore,,,N7,,Riser stop M42
-3487,664,Join riser M42,261,make,44,44,0,+z,16.1,37.3,no,bore,,,,,
-3488,664,Join riser M42,261,make,44,44,37.3,+z,22.1,2.7,no,bore,,,,,
-3489,664,Join riser M42,261,make,54,67.25,34,+z,4,6,no,bore,,,N7,,Riser stop M42 2
-3490,664,Join riser M42,261,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 4, 0.2 play"
-3491,664,Join riser M42,261,make,68.75,68.75,0,+z,4,6,no,bore,,,H7,,Join ring pin 2
-3492,669,Port rest,262,make,6,30,21,-z,4.5,21,yes,clearance,,,,1007,Port tray
-3493,669,Port rest,262,make,6,30,26,-z,8,5,no,counterbore,,,,1007,Port tray
-3494,669,Port rest,262,make,54,30,21,-z,4.5,21,yes,clearance,,,,1008,Port tray
-3495,669,Port rest,262,make,54,30,26,-z,8,5,no,counterbore,,,,1008,Port tray
-3496,670,Pad block,263,make,12,0,31.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3497,670,Pad block,263,make,12,0,37,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3498,670,Pad block,263,make,12,0,42.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3499,670,Pad block,263,make,22,0,31.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3500,670,Pad block,263,make,22,0,37,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3501,670,Pad block,263,make,22,0,42.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
-3502,670,Pad block,263,make,4,6,6,-z,3.4,6,yes,clearance,,,,1009,Test nest
-3503,670,Pad block,263,make,30,6,6,-z,3.4,6,yes,clearance,,,,1010,Test nest
-3504,674,Grind stub M57,264,make,69.2,44,7,+x,4,13,no,bore,M4,13,,,Arbor screw 2
-3505,674,Grind stub M57,264,make,82.2,44,7,+x,4.5,5.8,no,bore,,,,,
-3506,674,Grind stub M57,264,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3507,674,Grind stub M57,264,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 5, 0.2 play"
-3508,674,Grind stub M57,264,make,44,11.8,0,+z,3.3,14,yes,bore,,,,,
-3509,674,Grind stub M57,264,make,44,44,0,+z,50.4,6,no,bore,,,,,
-3510,674,Grind stub M57,264,make,44,44,6,+z,50.4,3,no,bore,,,,,
-3511,674,Grind stub M57,264,make,44,44,9,+z,50.4,5,no,bore,,,,,
-3512,674,Grind stub M57,264,make,44,76.2,0,+z,3.3,14,yes,bore,,,,,
-3513,674,Grind stub M57,264,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 6, 0.2 play"
-3514,674,Grind stub M57,264,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3515,678,Join riser M57,265,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3516,678,Join riser M57,265,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 7, 0.2 play"
-3517,678,Join riser M57,265,make,34,13.7,34,+z,4,6,no,bore,,,N7,,Riser stop M57
-3518,678,Join riser M57,265,make,44,44,0,+z,32.2,37.7,no,bore,,,,,
-3519,678,Join riser M57,265,make,44,44,37.7,+z,38.2,2.3,no,bore,,,,,
-3520,678,Join riser M57,265,make,54,74.3,34,+z,4,6,no,bore,,,N7,,Riser stop M57 2
-3521,678,Join riser M57,265,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 8, 0.2 play"
-3522,678,Join riser M57,265,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3523,683,Grind stub M60,266,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3524,683,Grind stub M60,266,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 9, 0.2 play"
-3525,683,Grind stub M60,266,make,44,10.2,0,+z,3.3,14,yes,bore,,,,,
-3526,683,Grind stub M60,266,make,44,44,0,+z,54,14,yes,bore,,,,,
-3527,683,Grind stub M60,266,make,44,77.8,0,+z,3.3,14,yes,bore,,,,,
-3528,683,Grind stub M60,266,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 10, 0.2 play"
-3529,683,Grind stub M60,266,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3530,686,Join riser M60,267,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3531,686,Join riser M60,267,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 11, 0.2 play"
-3532,686,Join riser M60,267,make,34,12.1,34,+z,4,6,no,bore,,,N7,,Riser stop M60
-3533,686,Join riser M60,267,make,44,44,0,+z,44.1,36.3,no,bore,,,,,
-3534,686,Join riser M60,267,make,44,44,36.3,+z,50.1,3.7,no,bore,,,,,
-3535,686,Join riser M60,267,make,54,75.9,34,+z,4,6,no,bore,,,N7,,Riser stop M60 2
-3536,686,Join riser M60,267,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 12, 0.2 play"
-3537,686,Join riser M60,267,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3538,691,Grind stub M60F,268,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3539,691,Grind stub M60F,268,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 13, 0.2 play"
-3540,691,Grind stub M60F,268,make,44,10.2,0,+z,3.3,14,yes,bore,,,,,
-3541,691,Grind stub M60F,268,make,44,44,0,+z,47.6,14,yes,bore,,,,,
-3542,691,Grind stub M60F,268,make,44,77.8,0,+z,3.3,14,yes,bore,,,,,
-3543,691,Grind stub M60F,268,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 14, 0.2 play"
-3544,691,Grind stub M60F,268,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3545,694,Join riser M60F,269,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3546,694,Join riser M60F,269,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 15, 0.2 play"
-3547,694,Join riser M60F,269,make,34,12.1,34,+z,4,6,no,bore,,,N7,,Riser stop M60F
-3548,694,Join riser M60F,269,make,44,44,0,+z,16.1,36.3,no,bore,,,,,
-3549,694,Join riser M60F,269,make,44,44,36.3,+z,22.1,3.7,no,bore,,,,,
-3550,694,Join riser M60F,269,make,54,75.9,34,+z,4,6,no,bore,,,N7,,Riser stop M60F 2
-3551,694,Join riser M60F,269,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 16, 0.2 play"
-3552,694,Join riser M60F,269,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3553,699,Grind stub M15,270,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3554,699,Grind stub M15,270,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 17, 0.2 play"
-3555,699,Grind stub M15,270,make,44,32.8,0,+z,3.3,14,yes,bore,,,,,
-3556,699,Grind stub M15,270,make,44,44,0,+z,13.2,14,yes,bore,,,,,
-3557,699,Grind stub M15,270,make,44,55.2,0,+z,3.3,14,yes,bore,,,,,
-3558,699,Grind stub M15,270,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 18, 0.2 play"
-3559,699,Grind stub M15,270,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3560,702,Grind stub M36,271,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3561,702,Grind stub M36,271,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 19, 0.2 play"
-3562,702,Grind stub M36,271,make,44,22,0,+z,3.3,14,yes,bore,,,,,
-3563,702,Grind stub M36,271,make,44,44,0,+z,33.6,14,yes,bore,,,,,
-3564,702,Grind stub M36,271,make,44,66,0,+z,3.3,14,yes,bore,,,,,
-3565,702,Grind stub M36,271,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 20, 0.2 play"
-3566,702,Grind stub M36,271,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3567,705,Grind stub M20,272,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
-3568,705,Grind stub M20,272,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 21, 0.2 play"
-3569,705,Grind stub M20,272,make,44,30.1,0,+z,3.3,14,yes,bore,,,,,
-3570,705,Grind stub M20,272,make,44,44,0,+z,18.8,14,yes,bore,,,,,
-3571,705,Grind stub M20,272,make,44,57.9,0,+z,3.3,14,yes,bore,,,,,
-3572,705,Grind stub M20,272,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 22, 0.2 play"
-3573,705,Grind stub M20,272,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
-3574,710,Test plate M42,273,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,"free for Test nest pin, 0.2 play"
-3575,710,Test plate M42,273,make,32.3,32.3,0,+z,24,11,no,bore,,,,,
-3576,710,Test plate M42,273,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,"free for Test nest pin 2, 0.2 play"
-3577,711,Test plate M57,274,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
-3578,711,Test plate M57,274,make,32.3,32.3,0,+z,24,8.9,no,bore,,,,,
-3579,711,Test plate M57,274,make,32.3,32.3,8.9,+z,38.4,2.1,no,bore,,,,,
-3580,711,Test plate M57,274,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
-3581,712,Test plate M60,275,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
-3582,712,Test plate M60,275,make,32.3,32.3,0,+z,24,11.5,no,bore,,,,,
-3583,712,Test plate M60,275,make,32.3,32.3,11.5,+z,50.3,3.5,no,bore,,,,,
-3584,712,Test plate M60,275,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
-3585,713,Test plate M60F,276,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
-3586,713,Test plate M60F,276,make,32.3,32.3,0,+z,24,15,no,bore,,,,,
-3587,713,Test plate M60F,276,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
-3588,714,Test plate M36,277,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
-3589,714,Test plate M36,277,make,32.3,32.3,0,+z,24,11,no,bore,,,,,
-3590,714,Test plate M36,277,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
-3591,715,Test plate M20,278,make,32.3,6.3,5,+z,4.2,4,no,bore,,,,,
-3592,715,Test plate M20,278,make,32.3,32.3,0,+z,9,4,no,bore,,,,,
-3593,715,Test plate M20,278,make,32.3,58.3,5,+z,4.2,4,no,bore,,,,,
-3594,731,Cup foil M42,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3595,732,Cup foil M42 2,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3596,733,Cup foil M42 3,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3597,734,Cup foil M42 4,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3598,735,Cup foil M42 5,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3599,736,Cup foil M42 6,289,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
-3600,737,Cup foil M57,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3601,738,Cup foil M57 2,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3602,739,Cup foil M57 3,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3603,740,Cup foil M57 4,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3604,741,Cup foil M57 5,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3605,742,Cup foil M57 6,290,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
-3606,743,Wind riser M57,291,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3607,743,Wind riser M57,291,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 24, 0.2 play"
-3608,743,Wind riser M57,291,make,44,44,0,+z,50.4,16,yes,bore,,,,,
-3609,743,Wind riser M57,291,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 23, 0.2 play"
-3610,743,Wind riser M57,291,make,79,44,0,+z,4.1,6,no,bore,,,,,
-3611,746,Wind riser M60,292,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3612,746,Wind riser M60,292,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 26, 0.2 play"
-3613,746,Wind riser M60,292,make,44,44,0,+z,54,16,yes,bore,,,,,
-3614,746,Wind riser M60,292,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 25, 0.2 play"
-3615,746,Wind riser M60,292,make,79,44,0,+z,4.1,6,no,bore,,,,,
-3616,749,Wind riser M60F,293,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3617,749,Wind riser M60F,293,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 28, 0.2 play"
-3618,749,Wind riser M60F,293,make,44,44,0,+z,47.6,16,yes,bore,,,,,
-3619,749,Wind riser M60F,293,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 27, 0.2 play"
-3620,749,Wind riser M60F,293,make,79,44,0,+z,4.1,6,no,bore,,,,,
-3621,752,Wind riser M15,294,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3622,752,Wind riser M15,294,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 30, 0.2 play"
-3623,752,Wind riser M15,294,make,44,44,0,+z,13.2,16,yes,bore,,,,,
-3624,752,Wind riser M15,294,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 29, 0.2 play"
-3625,752,Wind riser M15,294,make,79,44,0,+z,4.1,6,no,bore,,,,,
-3626,755,Wind riser M36,295,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3627,755,Wind riser M36,295,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 32, 0.2 play"
-3628,755,Wind riser M36,295,make,44,44,0,+z,33.6,16,yes,bore,,,,,
-3629,755,Wind riser M36,295,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 31, 0.2 play"
-3630,755,Wind riser M36,295,make,79,44,0,+z,4.1,6,no,bore,,,,,
-3631,758,Wind riser M20,296,make,9,44,0,+z,4.1,6,no,bore,,,,,
-3632,758,Wind riser M20,296,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 34, 0.2 play"
-3633,758,Wind riser M20,296,make,44,44,0,+z,18.8,16,yes,bore,,,,,
-3634,758,Wind riser M20,296,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 33, 0.2 play"
-3635,758,Wind riser M20,296,make,79,44,0,+z,4.1,6,no,bore,,,,,
+2828,556,Load hub,218,make,15,4,21.5,+z,4,6.5,no,bore,,,N7,,Load hub pin
+2829,556,Load hub,218,make,15,15,0,+z,8,13.5,no,bore,,,H7,,Load motor
+2830,556,Load hub,218,make,15,15,13.5,+z,15,14.5,no,bore,,,,,
+2831,556,Load hub,218,make,15,26,21.5,+z,4,6.5,no,bore,,,N7,,Load hub pin 2
+2832,557,Test nest,219,make,6,25,4,-z,4.5,4,yes,clearance,,,,820,Test upper wall
+2833,557,Test nest,219,make,6,25,8,-z,8,4,no,counterbore,,,,820,Test upper wall
+2834,557,Test nest,219,make,6,65,4,-z,4.5,4,yes,clearance,,,,821,Test upper wall
+2835,557,Test nest,219,make,6,65,8,-z,8,4,no,counterbore,,,,821,Test upper wall
+2836,557,Test nest,219,make,32,6.5,8,-z,2.5,8,yes,thread,M3,8,,1009,Pad block
+2837,557,Test nest,219,make,45,19,0,+z,4,8,yes,bore,,,N7,,Test nest pin
+2838,557,Test nest,219,make,45,45,0,+z,39,8,yes,bore,,,H7,,Test plate M42
+2839,557,Test nest,219,make,45,71,0,+z,4,8,yes,bore,,,N7,,Test nest pin 2
+2840,557,Test nest,219,make,58,6.5,8,-z,2.5,8,yes,thread,M3,8,,1010,Pad block
+2841,557,Test nest,219,make,84,25,4,-z,4.5,4,yes,clearance,,,,822,Test upper wall 2
+2842,557,Test nest,219,make,84,25,8,-z,8,4,no,counterbore,,,,822,Test upper wall 2
+2843,557,Test nest,219,make,84,65,4,-z,4.5,4,yes,clearance,,,,823,Test upper wall 2
+2844,557,Test nest,219,make,84,65,8,-z,8,4,no,counterbore,,,,823,Test upper wall 2
+2845,558,Contact post,220,make,2.5,7,160,+x,6.5,3,no,counterbore,,,,830,Contact drive
+2846,558,Contact post,220,make,5.5,7,160,+x,3.4,5,yes,clearance,,,,830,Contact drive
+2847,558,Contact post,220,make,2.5,23,160,+x,6.5,3,no,counterbore,,,,831,Contact drive
+2848,558,Contact post,220,make,5.5,23,160,+x,3.4,5,yes,clearance,,,,831,Contact drive
+2849,558,Contact post,220,make,10,40,83,-x,4.2,10,yes,thread,M5,10,,824,Load seat
+2850,558,Contact post,220,make,10,54,83,-x,4.2,10,yes,thread,M5,10,,825,Load seat
+2851,558,Contact post,220,make,30,15,78,-x,2.5,10,no,thread,M3,9,,828,Leak test
+2852,558,Contact post,220,make,30,15,108,-x,2.5,10,no,thread,M3,9,,829,Leak test
+2853,558,Contact post,220,make,12,15,0,+z,4.2,20.6,no,thread,M5,19,,826,Test deck
+2854,558,Contact post,220,make,24,15,0,+z,4.2,20.6,no,thread,M5,19,,827,Test deck
+2855,559,Load seat,221,make,5,69,12,+x,19.86,3,no,bore,,,,,"free for Load cell, 0.8 play"
+2856,559,Load seat,221,make,5,8,12.5,-x,5.5,5,yes,clearance,,,,824,Contact post
+2857,559,Load seat,221,make,8,8,12.5,-x,10,3,no,counterbore,,,,824,Contact post
+2858,559,Load seat,221,make,5,22,12.5,-x,5.5,5,yes,clearance,,,,825,Contact post
+2859,559,Load seat,221,make,8,22,12.5,-x,10,3,no,counterbore,,,,825,Contact post
+2860,561,Load pad,222,make,0,4,4,+x,4.25,0.5,no,bore,,,,,"free for Load cell, 0.24 play"
+2861,561,Load pad,222,make,2.5,4,4,+x,3.4,1,no,bore,,,,,"free for Load plunger, 0.2 play"
+2862,563,Leak test,,"bought, must have it",12,13,5,-x,3.4,12,yes,clearance,,,,828,Contact post
+2863,563,Leak test,,"bought, must have it",15,13,5,-x,6.5,3,no,counterbore,,,,828,Contact post
+2864,563,Leak test,,"bought, must have it",12,13,35,-x,3.4,12,yes,clearance,,,,829,Contact post
+2865,563,Leak test,,"bought, must have it",15,13,35,-x,6.5,3,no,counterbore,,,,829,Contact post
+2866,564,Contact drive,,"bought, must have it",0,7,9,+x,2.5,3,no,thread,M3,3,,830,Contact post
+2867,564,Contact drive,,"bought, must have it",0,23,9,+x,2.5,3,no,thread,M3,3,,831,Contact post
+2868,565,Contact block,223,make,3,3,3.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2869,565,Contact block,223,make,3,3,9,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2870,565,Contact block,223,make,3,3,14.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2871,565,Contact block,223,make,13,3,3.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2872,565,Contact block,223,make,13,3,9,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2873,565,Contact block,223,make,13,3,14.5,+y,1.8,7,no,bore,,,N7,,Spring contacts
+2874,565,Contact block,223,make,8,5,0,+z,6,4,no,bore,,,H7,,Contact nut
+2875,565,Contact block,223,make,8,5,18,-z,3.4,14,yes,clearance,,,,832,Contact tail and Contact nut
+2876,567,Contact tail,224,make,8,43,1.5,-z,3.4,1.5,yes,clearance,,,,832,Contact block and Contact nut
+2877,568,Contact nut,,"bought, must have it",3,3,4,-z,2.5,4,no,thread,M3,4,,832,Contact tail and Contact block
+2878,569,Runner beam,225,make,0,7,10,+x,4.2,27.6,no,thread,M5,26,,879,Runner idler plate
+2879,569,Runner beam,225,make,0,35,10,+x,4.2,27.6,no,thread,M5,26,,880,Runner idler plate
+2880,569,Runner beam,225,make,1260,7,15,-x,4.2,22.6,no,thread,M5,21,,873,Runner motor plate
+2881,569,Runner beam,225,make,1260,53,15,-x,4.2,22.6,no,thread,M5,21,,874,Runner motor plate
+2882,569,Runner beam,225,make,5,48,30,-z,2.5,10.5,no,thread,M3,9.5,,844,Runner rail 2
+2883,569,Runner beam,225,make,16,12,30,-z,2.5,10.5,no,thread,M3,9.5,,833,Runner rail
+2884,569,Runner beam,225,make,30,26,0,+z,6.6,20,no,bore,,,,,
+2885,569,Runner beam,225,make,30,26,20,+z,11,10,no,bore,,,,,
+2886,569,Runner beam,225,make,130,48,30,-z,2.5,10.5,no,thread,M3,9.5,,845,Runner rail 2
+2887,569,Runner beam,225,make,141,12,30,-z,2.5,10.5,no,thread,M3,9.5,,834,Runner rail
+2888,569,Runner beam,225,make,230,26,0,+z,6.6,20,no,bore,,,,,
+2889,569,Runner beam,225,make,230,26,20,+z,11,10,no,bore,,,,,
+2890,569,Runner beam,225,make,255,48,30,-z,2.5,10.5,no,thread,M3,9.5,,846,Runner rail 2
+2891,569,Runner beam,225,make,266,12,30,-z,2.5,10.5,no,thread,M3,9.5,,835,Runner rail
+2892,569,Runner beam,225,make,366,12,30,-z,2.5,10.5,no,thread,M3,9.5,,836,Runner rail
+2893,569,Runner beam,225,make,380,48,30,-z,2.5,10.5,no,thread,M3,9.5,,847,Runner rail 2
+2894,569,Runner beam,225,make,430,26,0,+z,6.6,20,no,bore,,,,,
+2895,569,Runner beam,225,make,430,26,20,+z,11,10,no,bore,,,,,
+2896,569,Runner beam,225,make,491,12,30,-z,2.5,10.5,no,thread,M3,9.5,,837,Runner rail
+2897,569,Runner beam,225,make,505,48,30,-z,2.5,10.5,no,thread,M3,9.5,,848,Runner rail 2
+2898,569,Runner beam,225,make,616,12,30,-z,2.5,10.5,no,thread,M3,9.5,,838,Runner rail
+2899,569,Runner beam,225,make,630,26,0,+z,6.6,20,no,bore,,,,,
+2900,569,Runner beam,225,make,630,26,20,+z,11,10,no,bore,,,,,
+2901,569,Runner beam,225,make,630,48,30,-z,2.5,10.5,no,thread,M3,9.5,,849,Runner rail 2
+2902,569,Runner beam,225,make,741,12,30,-z,2.5,10.5,no,thread,M3,9.5,,839,Runner rail
+2903,569,Runner beam,225,make,755,48,30,-z,2.5,10.5,no,thread,M3,9.5,,850,Runner rail 2
+2904,569,Runner beam,225,make,830,26,0,+z,6.6,20,no,bore,,,,,
+2905,569,Runner beam,225,make,830,26,20,+z,11,10,no,bore,,,,,
+2906,569,Runner beam,225,make,866,12,30,-z,2.5,10.5,no,thread,M3,9.5,,840,Runner rail
+2907,569,Runner beam,225,make,880,48,30,-z,2.5,10.5,no,thread,M3,9.5,,851,Runner rail 2
+2908,569,Runner beam,225,make,966,12,30,-z,2.5,10.5,no,thread,M3,9.5,,841,Runner rail
+2909,569,Runner beam,225,make,1005,48,30,-z,2.5,10.5,no,thread,M3,9.5,,852,Runner rail 2
+2910,569,Runner beam,225,make,1030,26,0,+z,6.6,20,no,bore,,,,,
+2911,569,Runner beam,225,make,1030,26,20,+z,11,10,no,bore,,,,,
+2912,569,Runner beam,225,make,1091,12,30,-z,2.5,10.5,no,thread,M3,9.5,,842,Runner rail
+2913,569,Runner beam,225,make,1130,48,30,-z,2.5,10.5,no,thread,M3,9.5,,853,Runner rail 2
+2914,569,Runner beam,225,make,1215,26,0,+z,6.6,20,no,bore,,,,,
+2915,569,Runner beam,225,make,1215,26,20,+z,11,10,no,bore,,,,,
+2916,569,Runner beam,225,make,1216,12,30,-z,2.5,10.5,no,thread,M3,9.5,,843,Runner rail
+2917,569,Runner beam,225,make,1248,22.36,30,-z,4.2,14.6,no,thread,M5,13,,883,Runner roller 3
+2918,569,Runner beam,225,make,1255,48,30,-z,2.5,10.5,no,thread,M3,9.5,,854,Runner rail 2
+2919,570,Runner rail,,"bought, must have it",16,6,3.5,-z,3.4,3.5,yes,clearance,,,,833,Runner beam
+2920,570,Runner rail,,"bought, must have it",16,6,8,-z,6.5,4.5,no,counterbore,,,,833,Runner beam
+2921,570,Runner rail,,"bought, must have it",141,6,3.5,-z,3.4,3.5,yes,clearance,,,,834,Runner beam
+2922,570,Runner rail,,"bought, must have it",141,6,8,-z,6.5,4.5,no,counterbore,,,,834,Runner beam
+2923,570,Runner rail,,"bought, must have it",266,6,3.5,-z,3.4,3.5,yes,clearance,,,,835,Runner beam
+2924,570,Runner rail,,"bought, must have it",266,6,8,-z,6.5,4.5,no,counterbore,,,,835,Runner beam
+2925,570,Runner rail,,"bought, must have it",366,6,3.5,-z,3.4,3.5,yes,clearance,,,,836,Runner beam
+2926,570,Runner rail,,"bought, must have it",366,6,8,-z,6.5,4.5,no,counterbore,,,,836,Runner beam
+2927,570,Runner rail,,"bought, must have it",491,6,3.5,-z,3.4,3.5,yes,clearance,,,,837,Runner beam
+2928,570,Runner rail,,"bought, must have it",491,6,8,-z,6.5,4.5,no,counterbore,,,,837,Runner beam
+2929,570,Runner rail,,"bought, must have it",616,6,3.5,-z,3.4,3.5,yes,clearance,,,,838,Runner beam
+2930,570,Runner rail,,"bought, must have it",616,6,8,-z,6.5,4.5,no,counterbore,,,,838,Runner beam
+2931,570,Runner rail,,"bought, must have it",741,6,3.5,-z,3.4,3.5,yes,clearance,,,,839,Runner beam
+2932,570,Runner rail,,"bought, must have it",741,6,8,-z,6.5,4.5,no,counterbore,,,,839,Runner beam
+2933,570,Runner rail,,"bought, must have it",866,6,3.5,-z,3.4,3.5,yes,clearance,,,,840,Runner beam
+2934,570,Runner rail,,"bought, must have it",866,6,8,-z,6.5,4.5,no,counterbore,,,,840,Runner beam
+2935,570,Runner rail,,"bought, must have it",966,6,3.5,-z,3.4,3.5,yes,clearance,,,,841,Runner beam
+2936,570,Runner rail,,"bought, must have it",966,6,8,-z,6.5,4.5,no,counterbore,,,,841,Runner beam
+2937,570,Runner rail,,"bought, must have it",1091,6,3.5,-z,3.4,3.5,yes,clearance,,,,842,Runner beam
+2938,570,Runner rail,,"bought, must have it",1091,6,8,-z,6.5,4.5,no,counterbore,,,,842,Runner beam
+2939,570,Runner rail,,"bought, must have it",1216,6,3.5,-z,3.4,3.5,yes,clearance,,,,843,Runner beam
+2940,570,Runner rail,,"bought, must have it",1216,6,8,-z,6.5,4.5,no,counterbore,,,,843,Runner beam
+2941,571,Runner rail 2,,"bought, must have it",5,6,3.5,-z,3.4,3.5,yes,clearance,,,,844,Runner beam
+2942,571,Runner rail 2,,"bought, must have it",5,6,8,-z,6.5,4.5,no,counterbore,,,,844,Runner beam
+2943,571,Runner rail 2,,"bought, must have it",130,6,3.5,-z,3.4,3.5,yes,clearance,,,,845,Runner beam
+2944,571,Runner rail 2,,"bought, must have it",130,6,8,-z,6.5,4.5,no,counterbore,,,,845,Runner beam
+2945,571,Runner rail 2,,"bought, must have it",255,6,3.5,-z,3.4,3.5,yes,clearance,,,,846,Runner beam
+2946,571,Runner rail 2,,"bought, must have it",255,6,8,-z,6.5,4.5,no,counterbore,,,,846,Runner beam
+2947,571,Runner rail 2,,"bought, must have it",380,6,3.5,-z,3.4,3.5,yes,clearance,,,,847,Runner beam
+2948,571,Runner rail 2,,"bought, must have it",380,6,8,-z,6.5,4.5,no,counterbore,,,,847,Runner beam
+2949,571,Runner rail 2,,"bought, must have it",505,6,3.5,-z,3.4,3.5,yes,clearance,,,,848,Runner beam
+2950,571,Runner rail 2,,"bought, must have it",505,6,8,-z,6.5,4.5,no,counterbore,,,,848,Runner beam
+2951,571,Runner rail 2,,"bought, must have it",630,6,3.5,-z,3.4,3.5,yes,clearance,,,,849,Runner beam
+2952,571,Runner rail 2,,"bought, must have it",630,6,8,-z,6.5,4.5,no,counterbore,,,,849,Runner beam
+2953,571,Runner rail 2,,"bought, must have it",755,6,3.5,-z,3.4,3.5,yes,clearance,,,,850,Runner beam
+2954,571,Runner rail 2,,"bought, must have it",755,6,8,-z,6.5,4.5,no,counterbore,,,,850,Runner beam
+2955,571,Runner rail 2,,"bought, must have it",880,6,3.5,-z,3.4,3.5,yes,clearance,,,,851,Runner beam
+2956,571,Runner rail 2,,"bought, must have it",880,6,8,-z,6.5,4.5,no,counterbore,,,,851,Runner beam
+2957,571,Runner rail 2,,"bought, must have it",1005,6,3.5,-z,3.4,3.5,yes,clearance,,,,852,Runner beam
+2958,571,Runner rail 2,,"bought, must have it",1005,6,8,-z,6.5,4.5,no,counterbore,,,,852,Runner beam
+2959,571,Runner rail 2,,"bought, must have it",1130,6,3.5,-z,3.4,3.5,yes,clearance,,,,853,Runner beam
+2960,571,Runner rail 2,,"bought, must have it",1130,6,8,-z,6.5,4.5,no,counterbore,,,,853,Runner beam
+2961,571,Runner rail 2,,"bought, must have it",1255,6,3.5,-z,3.4,3.5,yes,clearance,,,,854,Runner beam
+2962,571,Runner rail 2,,"bought, must have it",1255,6,8,-z,6.5,4.5,no,counterbore,,,,854,Runner beam
+2963,572,Runner plate,226,make,4,48,0,+z,6.5,3,no,counterbore,,,,933,Runner gusset
+2964,572,Runner plate,226,make,4,48,3,+z,3.4,7,yes,clearance,,,,933,Runner gusset
+2965,572,Runner plate,226,make,4,82,0,+z,6.5,3,no,counterbore,,,,934,Runner gusset
+2966,572,Runner plate,226,make,4,82,3,+z,3.4,7,yes,clearance,,,,934,Runner gusset
+2967,572,Runner plate,226,make,13.2,20,6.6,-z,3.4,6.6,yes,clearance,,,,855,Runner block
+2968,572,Runner plate,226,make,13.2,20,10,-z,6.5,3.4,no,counterbore,,,,855,Runner block
+2969,572,Runner plate,226,make,13.2,40,6.6,-z,3.4,6.6,yes,clearance,,,,856,Runner block
+2970,572,Runner plate,226,make,13.2,40,10,-z,6.5,3.4,no,counterbore,,,,856,Runner block
+2971,572,Runner plate,226,make,13.2,56,6.6,-z,3.4,6.6,yes,clearance,,,,863,Runner block 3
+2972,572,Runner plate,226,make,13.2,56,10,-z,6.5,3.4,no,counterbore,,,,863,Runner block 3
+2973,572,Runner plate,226,make,13.2,76,6.6,-z,3.4,6.6,yes,clearance,,,,864,Runner block 3
+2974,572,Runner plate,226,make,13.2,76,10,-z,6.5,3.4,no,counterbore,,,,864,Runner block 3
+2975,572,Runner plate,226,make,17,86,0,+z,8,4,no,counterbore,,,,930,Runner Z base plate
+2976,572,Runner plate,226,make,17,86,4,+z,4.5,6,yes,clearance,,,,930,Runner Z base plate
+2977,572,Runner plate,226,make,33.2,20,6.6,-z,3.4,6.6,yes,clearance,,,,857,Runner block
+2978,572,Runner plate,226,make,33.2,20,10,-z,6.5,3.4,no,counterbore,,,,857,Runner block
+2979,572,Runner plate,226,make,33.2,40,6.6,-z,3.4,6.6,yes,clearance,,,,858,Runner block
+2980,572,Runner plate,226,make,33.2,40,10,-z,6.5,3.4,no,counterbore,,,,858,Runner block
+2981,572,Runner plate,226,make,33.2,56,6.6,-z,3.4,6.6,yes,clearance,,,,865,Runner block 3
+2982,572,Runner plate,226,make,33.2,56,10,-z,6.5,3.4,no,counterbore,,,,865,Runner block 3
+2983,572,Runner plate,226,make,33.2,76,6.6,-z,3.4,6.6,yes,clearance,,,,866,Runner block 3
+2984,572,Runner plate,226,make,33.2,76,10,-z,6.5,3.4,no,counterbore,,,,866,Runner block 3
+2985,572,Runner plate,226,make,54,43.8,6.6,-z,3.4,6.6,yes,clearance,,,,871,Runner belt clamp
+2986,572,Runner plate,226,make,54,43.8,10,-z,6.5,3.4,no,counterbore,,,,871,Runner belt clamp
+2987,572,Runner plate,226,make,62,86,0,+z,8,4,no,counterbore,,,,931,Runner Z base plate
+2988,572,Runner plate,226,make,62,86,4,+z,4.5,6,yes,clearance,,,,931,Runner Z base plate
+2989,572,Runner plate,226,make,70,53.2,6.6,-z,3.4,6.6,yes,clearance,,,,872,Runner belt clamp
+2990,572,Runner plate,226,make,70,53.2,10,-z,6.5,3.4,no,counterbore,,,,872,Runner belt clamp
+2991,572,Runner plate,226,make,90.8,20,6.6,-z,3.4,6.6,yes,clearance,,,,859,Runner block 2
+2992,572,Runner plate,226,make,90.8,20,10,-z,6.5,3.4,no,counterbore,,,,859,Runner block 2
+2993,572,Runner plate,226,make,90.8,40,6.6,-z,3.4,6.6,yes,clearance,,,,860,Runner block 2
+2994,572,Runner plate,226,make,90.8,40,10,-z,6.5,3.4,no,counterbore,,,,860,Runner block 2
+2995,572,Runner plate,226,make,90.8,56,6.6,-z,3.4,6.6,yes,clearance,,,,867,Runner block 4
+2996,572,Runner plate,226,make,90.8,56,10,-z,6.5,3.4,no,counterbore,,,,867,Runner block 4
+2997,572,Runner plate,226,make,90.8,76,6.6,-z,3.4,6.6,yes,clearance,,,,868,Runner block 4
+2998,572,Runner plate,226,make,90.8,76,10,-z,6.5,3.4,no,counterbore,,,,868,Runner block 4
+2999,572,Runner plate,226,make,107,86,0,+z,8,4,no,counterbore,,,,932,Runner Z base plate
+3000,572,Runner plate,226,make,107,86,4,+z,4.5,6,yes,clearance,,,,932,Runner Z base plate
+3001,572,Runner plate,226,make,110.8,20,6.6,-z,3.4,6.6,yes,clearance,,,,861,Runner block 2
+3002,572,Runner plate,226,make,110.8,20,10,-z,6.5,3.4,no,counterbore,,,,861,Runner block 2
+3003,572,Runner plate,226,make,110.8,40,6.6,-z,3.4,6.6,yes,clearance,,,,862,Runner block 2
+3004,572,Runner plate,226,make,110.8,40,10,-z,6.5,3.4,no,counterbore,,,,862,Runner block 2
+3005,572,Runner plate,226,make,110.8,56,6.6,-z,3.4,6.6,yes,clearance,,,,869,Runner block 4
+3006,572,Runner plate,226,make,110.8,56,10,-z,6.5,3.4,no,counterbore,,,,869,Runner block 4
+3007,572,Runner plate,226,make,110.8,76,6.6,-z,3.4,6.6,yes,clearance,,,,870,Runner block 4
+3008,572,Runner plate,226,make,110.8,76,10,-z,6.5,3.4,no,counterbore,,,,870,Runner block 4
+3009,572,Runner plate,226,make,120,48,0,+z,6.5,3,no,counterbore,,,,938,Runner gusset 2
+3010,572,Runner plate,226,make,120,48,3,+z,3.4,7,yes,clearance,,,,938,Runner gusset 2
+3011,572,Runner plate,226,make,120,82,0,+z,6.5,3,no,counterbore,,,,939,Runner gusset 2
+3012,572,Runner plate,226,make,120,82,3,+z,3.4,7,yes,clearance,,,,939,Runner gusset 2
+3013,573,Runner block,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,855,Runner plate
+3014,573,Runner block,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,856,Runner plate
+3015,573,Runner block,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,857,Runner plate
+3016,573,Runner block,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,858,Runner plate
+3017,574,Runner block 2,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,859,Runner plate
+3018,574,Runner block 2,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,860,Runner plate
+3019,574,Runner block 2,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,861,Runner plate
+3020,574,Runner block 2,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,862,Runner plate
+3021,575,Runner block 3,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,863,Runner plate
+3022,575,Runner block 3,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,864,Runner plate
+3023,575,Runner block 3,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,865,Runner plate
+3024,575,Runner block 3,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,866,Runner plate
+3025,576,Runner block 4,,"bought, must have it",12.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,867,Runner plate
+3026,576,Runner block 4,,"bought, must have it",12.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,868,Runner plate
+3027,576,Runner block 4,,"bought, must have it",32.7,3.5,10,-z,2.5,3.4,no,thread,M3,3.4,,869,Runner plate
+3028,576,Runner block 4,,"bought, must have it",32.7,23.5,10,-z,2.5,3.4,no,thread,M3,3.4,,870,Runner plate
+3029,578,Runner belt clamp,227,make,6.5,2.8,11.5,-z,2.5,11.5,yes,thread,M3,11.5,,871,Runner plate
+3030,578,Runner belt clamp,227,make,22.5,12.2,11.5,-z,2.5,11.5,yes,thread,M3,11.5,,872,Runner plate
+3031,579,Runner motor plate,228,make,5,23.85,15,-x,5.5,5,yes,clearance,,,,873,Runner beam
+3032,579,Runner motor plate,228,make,10,23.85,15,-x,10,5,no,counterbore,,,,873,Runner beam
+3033,579,Runner motor plate,228,make,5,69.85,15,-x,5.5,5,yes,clearance,,,,874,Runner beam
+3034,579,Runner motor plate,228,make,10,69.85,15,-x,10,5,no,counterbore,,,,874,Runner beam
+3035,579,Runner motor plate,228,make,16.5,6.5,45,+z,6.5,2,no,counterbore,,,,875,Runner motor
+3036,579,Runner motor plate,228,make,16.5,6.5,47,+z,3.4,6,yes,clearance,,,,875,Runner motor
+3037,579,Runner motor plate,228,make,16.5,37.5,45,+z,6.5,2,no,counterbore,,,,876,Runner motor
+3038,579,Runner motor plate,228,make,16.5,37.5,47,+z,3.4,6,yes,clearance,,,,876,Runner motor
+3039,579,Runner motor plate,228,make,32,22,45,+z,22.2,8,no,bore,,,,,the collar of Runner motor goes in
+3040,579,Runner motor plate,228,make,47.5,6.5,45,+z,6.5,2,no,counterbore,,,,877,Runner motor
+3041,579,Runner motor plate,228,make,47.5,6.5,47,+z,3.4,6,yes,clearance,,,,877,Runner motor
+3042,579,Runner motor plate,228,make,47.5,37.5,45,+z,6.5,2,no,counterbore,,,,878,Runner motor
+3043,579,Runner motor plate,228,make,47.5,37.5,47,+z,3.4,6,yes,clearance,,,,878,Runner motor
+3044,580,Runner motor,,"bought, must have it",5.65,5.65,22,+z,2.5,6,no,thread,M3,6,,875,Runner motor plate
+3045,580,Runner motor,,"bought, must have it",5.65,36.65,22,+z,2.5,6,no,thread,M3,6,,876,Runner motor plate
+3046,580,Runner motor,,"bought, must have it",36.65,5.65,22,+z,2.5,6,no,thread,M3,6,,877,Runner motor plate
+3047,580,Runner motor,,"bought, must have it",36.65,36.65,22,+z,2.5,6,no,thread,M3,6,,878,Runner motor plate
+3048,582,Runner idler plate,229,make,0,15,10,+x,10,5,no,counterbore,,,,879,Runner beam
+3049,582,Runner idler plate,229,make,5,15,10,+x,5.5,15,yes,clearance,,,,879,Runner beam
+3050,582,Runner idler plate,229,make,0,43,10,+x,10,5,no,counterbore,,,,880,Runner beam
+3051,582,Runner idler plate,229,make,5,43,10,+x,5.5,15,yes,clearance,,,,880,Runner beam
+3052,582,Runner idler plate,229,make,10,11.24,30,-z,4.2,14.6,no,thread,M5,13,,882,Runner roller 2
+3053,582,Runner idler plate,229,make,10,30.36,30,-z,4.2,14.6,no,thread,M5,13,,881,Runner roller
+3054,583,Runner roller,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,881,Runner idler plate
+3055,584,Runner roller 2,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,882,Runner idler plate
+3056,585,Runner roller 3,,"bought, must have it",7.24,7.24,13,-z,5.5,13,yes,clearance,,,,883,Runner beam
+3057,586,Runner Z base plate,230,make,0,6,32.2,+x,3.3,10.4,no,thread,M4,9,,935,Runner gusset
+3058,586,Runner Z base plate,230,make,0,6,57.2,+x,3.3,10.4,no,thread,M4,9,,936,Runner gusset
+3059,586,Runner Z base plate,230,make,0,6,82.2,+x,3.3,10.4,no,thread,M4,9,,937,Runner gusset
+3060,586,Runner Z base plate,230,make,108,6,32.2,-x,3.3,10.4,no,thread,M4,9,,940,Runner gusset 2
+3061,586,Runner Z base plate,230,make,108,6,57.2,-x,3.3,10.4,no,thread,M4,9,,941,Runner gusset 2
+3062,586,Runner Z base plate,230,make,108,6,82.2,-x,3.3,10.4,no,thread,M4,9,,942,Runner gusset 2
+3063,586,Runner Z base plate,230,make,16,8,23,-y,4.5,8,yes,clearance,,,,899,Runner Z rail bar
+3064,586,Runner Z base plate,230,make,16,12,23,-y,8,4,no,counterbore,,,,899,Runner Z rail bar
+3065,586,Runner Z base plate,230,make,16,8,98,-y,4.5,8,yes,clearance,,,,897,Runner Z rail bar
+3066,586,Runner Z base plate,230,make,16,12,98,-y,8,4,no,counterbore,,,,897,Runner Z rail bar
+3067,586,Runner Z base plate,230,make,16,8,173,-y,4.5,8,yes,clearance,,,,895,Runner Z rail bar
+3068,586,Runner Z base plate,230,make,16,12,173,-y,8,4,no,counterbore,,,,895,Runner Z rail bar
+3069,586,Runner Z base plate,230,make,16,8,236,-y,4.5,8,yes,clearance,,,,893,Runner Z rail bar
+3070,586,Runner Z base plate,230,make,16,12,236,-y,8,4,no,counterbore,,,,893,Runner Z rail bar
+3071,586,Runner Z base plate,230,make,37.5,7,7,-y,5.5,7,yes,clearance,,,,886,Runner Z bearing block 2
+3072,586,Runner Z base plate,230,make,37.5,12,7,-y,10,5,no,counterbore,,,,886,Runner Z bearing block 2
+3073,586,Runner Z base plate,230,make,37.5,7,268,-y,5.5,7,yes,clearance,,,,884,Runner Z bearing block
+3074,586,Runner Z base plate,230,make,37.5,12,268,-y,10,5,no,counterbore,,,,884,Runner Z bearing block
+3075,586,Runner Z base plate,230,make,37.85,8,301.4,-y,4.5,8,yes,clearance,,,,888,Runner Z motor plate
+3076,586,Runner Z base plate,230,make,37.85,12,301.4,-y,8,4,no,counterbore,,,,888,Runner Z motor plate
+3077,586,Runner Z base plate,230,make,70.15,8,301.4,-y,4.5,8,yes,clearance,,,,889,Runner Z motor plate
+3078,586,Runner Z base plate,230,make,70.15,12,301.4,-y,8,4,no,counterbore,,,,889,Runner Z motor plate
+3079,586,Runner Z base plate,230,make,70.5,7,7,-y,5.5,7,yes,clearance,,,,887,Runner Z bearing block 2
+3080,586,Runner Z base plate,230,make,70.5,12,7,-y,10,5,no,counterbore,,,,887,Runner Z bearing block 2
+3081,586,Runner Z base plate,230,make,70.5,7,268,-y,5.5,7,yes,clearance,,,,885,Runner Z bearing block
+3082,586,Runner Z base plate,230,make,70.5,12,268,-y,10,5,no,counterbore,,,,885,Runner Z bearing block
+3083,586,Runner Z base plate,230,make,92,8,23,-y,4.5,8,yes,clearance,,,,915,Runner Z rail bar 2
+3084,586,Runner Z base plate,230,make,92,12,23,-y,8,4,no,counterbore,,,,915,Runner Z rail bar 2
+3085,586,Runner Z base plate,230,make,92,8,98,-y,4.5,8,yes,clearance,,,,913,Runner Z rail bar 2
+3086,586,Runner Z base plate,230,make,92,12,98,-y,8,4,no,counterbore,,,,913,Runner Z rail bar 2
+3087,586,Runner Z base plate,230,make,92,8,173,-y,4.5,8,yes,clearance,,,,911,Runner Z rail bar 2
+3088,586,Runner Z base plate,230,make,92,12,173,-y,8,4,no,counterbore,,,,911,Runner Z rail bar 2
+3089,586,Runner Z base plate,230,make,92,8,236,-y,4.5,8,yes,clearance,,,,909,Runner Z rail bar 2
+3090,586,Runner Z base plate,230,make,92,12,236,-y,8,4,no,counterbore,,,,909,Runner Z rail bar 2
+3091,586,Runner Z base plate,230,make,9,6,0,+z,3.3,21.6,no,thread,M4,20.2,,930,Runner plate
+3092,586,Runner Z base plate,230,make,54,6,0,+z,3.3,21.6,no,thread,M4,20.2,,931,Runner plate
+3093,586,Runner Z base plate,230,make,99,6,0,+z,3.3,21.6,no,thread,M4,20.2,,932,Runner plate
+3094,587,Runner Z motor,,"bought, must have it",5.65,5.65,20,+z,2.5,4,no,thread,M3,4,,890,Runner Z motor plate
+3095,587,Runner Z motor,,"bought, must have it",36.65,5.65,20,+z,2.5,4,no,thread,M3,4,,891,Runner Z motor plate
+3096,588,Runner Z motor plate,231,make,6,37.65,3.4,-y,3.3,14.4,no,thread,M4,13,,888,Runner Z base plate
+3097,588,Runner Z motor plate,231,make,38.3,37.65,3.4,-y,3.3,14.4,no,thread,M4,13,,889,Runner Z base plate
+3098,588,Runner Z motor plate,231,make,6.65,6.65,0,+z,3.4,8,yes,clearance,,,,890,Runner Z motor
+3099,588,Runner Z motor plate,231,make,22.15,22.15,0,+z,27,2.5,no,bore,,,,,"free for Runner Z coupling, 1 play"
+3100,588,Runner Z motor plate,231,make,22.15,22.15,2.5,+z,22.2,5.5,no,bore,,,,,the collar of Runner Z motor goes in
+3101,588,Runner Z motor plate,231,make,37.65,6.65,0,+z,3.4,8,yes,clearance,,,,891,Runner Z motor
+3102,591,Runner Z bearing block,233,make,5.5,31,8,-y,4.2,20.6,no,thread,M5,19,,884,Runner Z base plate
+3103,591,Runner Z bearing block,233,make,38.5,31,8,-y,4.2,20.6,no,thread,M5,19,,885,Runner Z base plate
+3104,591,Runner Z bearing block,233,make,22,15.5,0,+z,26,13,no,bore,,,N7,,Runner Z bearing
+3105,591,Runner Z bearing block,233,make,22,15.5,13,+z,22,3,no,bore,,,,,
+3106,593,Runner Z bearing block 2,234,make,5.5,30,7,-y,4.2,20.6,no,thread,M5,19,,886,Runner Z base plate
+3107,593,Runner Z bearing block 2,234,make,38.5,30,7,-y,4.2,20.6,no,thread,M5,19,,887,Runner Z base plate
+3108,593,Runner Z bearing block 2,234,make,22,14.5,0,+z,22,2,no,bore,,,,,
+3109,593,Runner Z bearing block 2,234,make,22,14.5,2,+z,26,12,no,bore,,,N7,,Runner Z bearing 2
+3110,595,Runner Z carriage,235,make,6,0,13,+y,6.5,3.4,no,counterbore,,,,906,Runner Z block 2
+3111,595,Runner Z carriage,235,make,6,3.4,13,+y,3.4,6.6,yes,clearance,,,,906,Runner Z block 2
+3112,595,Runner Z carriage,235,make,6,0,33,+y,6.5,3.4,no,counterbore,,,,904,Runner Z block 2
+3113,595,Runner Z carriage,235,make,6,3.4,33,+y,3.4,6.6,yes,clearance,,,,904,Runner Z block 2
+3114,595,Runner Z carriage,235,make,6,0,59,+y,6.5,3.4,no,counterbore,,,,902,Runner Z block
+3115,595,Runner Z carriage,235,make,6,3.4,59,+y,3.4,6.6,yes,clearance,,,,902,Runner Z block
+3116,595,Runner Z carriage,235,make,6,0,79,+y,6.5,3.4,no,counterbore,,,,900,Runner Z block
+3117,595,Runner Z carriage,235,make,6,3.4,79,+y,3.4,6.6,yes,clearance,,,,900,Runner Z block
+3118,595,Runner Z carriage,235,make,16,0,23,+y,4.2,10,yes,thread,M5,10,,944,Shoulder back
+3119,595,Runner Z carriage,235,make,16,0,69,+y,4.2,10,yes,thread,M5,10,,943,Shoulder back
+3120,595,Runner Z carriage,235,make,26,0,13,+y,6.5,3.4,no,counterbore,,,,907,Runner Z block 2
+3121,595,Runner Z carriage,235,make,26,3.4,13,+y,3.4,6.6,yes,clearance,,,,907,Runner Z block 2
+3122,595,Runner Z carriage,235,make,26,0,33,+y,6.5,3.4,no,counterbore,,,,905,Runner Z block 2
+3123,595,Runner Z carriage,235,make,26,3.4,33,+y,3.4,6.6,yes,clearance,,,,905,Runner Z block 2
+3124,595,Runner Z carriage,235,make,26,0,59,+y,6.5,3.4,no,counterbore,,,,903,Runner Z block
+3125,595,Runner Z carriage,235,make,26,3.4,59,+y,3.4,6.6,yes,clearance,,,,903,Runner Z block
+3126,595,Runner Z carriage,235,make,26,0,79,+y,6.5,3.4,no,counterbore,,,,901,Runner Z block
+3127,595,Runner Z carriage,235,make,26,3.4,79,+y,3.4,6.6,yes,clearance,,,,901,Runner Z block
+3128,595,Runner Z carriage,235,make,38,0,35,+y,8,4,no,counterbore,,,,926,Runner Z nut housing
+3129,595,Runner Z carriage,235,make,38,4,35,+y,4.5,6,yes,clearance,,,,926,Runner Z nut housing
+3130,595,Runner Z carriage,235,make,38,0,53,+y,8,4,no,counterbore,,,,925,Runner Z nut housing
+3131,595,Runner Z carriage,235,make,38,4,53,+y,4.5,6,yes,clearance,,,,925,Runner Z nut housing
+3132,595,Runner Z carriage,235,make,70,0,35,+y,8,4,no,counterbore,,,,929,Runner Z nut housing
+3133,595,Runner Z carriage,235,make,70,4,35,+y,4.5,6,yes,clearance,,,,929,Runner Z nut housing
+3134,595,Runner Z carriage,235,make,70,0,53,+y,8,4,no,counterbore,,,,928,Runner Z nut housing
+3135,595,Runner Z carriage,235,make,70,4,53,+y,4.5,6,yes,clearance,,,,928,Runner Z nut housing
+3136,595,Runner Z carriage,235,make,82,0,13,+y,6.5,3.4,no,counterbore,,,,922,Runner Z block 4
+3137,595,Runner Z carriage,235,make,82,3.4,13,+y,3.4,6.6,yes,clearance,,,,922,Runner Z block 4
+3138,595,Runner Z carriage,235,make,82,0,33,+y,6.5,3.4,no,counterbore,,,,920,Runner Z block 4
+3139,595,Runner Z carriage,235,make,82,3.4,33,+y,3.4,6.6,yes,clearance,,,,920,Runner Z block 4
+3140,595,Runner Z carriage,235,make,82,0,59,+y,6.5,3.4,no,counterbore,,,,918,Runner Z block 3
+3141,595,Runner Z carriage,235,make,82,3.4,59,+y,3.4,6.6,yes,clearance,,,,918,Runner Z block 3
+3142,595,Runner Z carriage,235,make,82,0,79,+y,6.5,3.4,no,counterbore,,,,916,Runner Z block 3
+3143,595,Runner Z carriage,235,make,82,3.4,79,+y,3.4,6.6,yes,clearance,,,,916,Runner Z block 3
+3144,595,Runner Z carriage,235,make,92,0,23,+y,4.2,10,yes,thread,M5,10,,946,Shoulder back
+3145,595,Runner Z carriage,235,make,92,0,69,+y,4.2,10,yes,thread,M5,10,,945,Shoulder back
+3146,595,Runner Z carriage,235,make,102,0,13,+y,6.5,3.4,no,counterbore,,,,923,Runner Z block 4
+3147,595,Runner Z carriage,235,make,102,3.4,13,+y,3.4,6.6,yes,clearance,,,,923,Runner Z block 4
+3148,595,Runner Z carriage,235,make,102,0,33,+y,6.5,3.4,no,counterbore,,,,921,Runner Z block 4
+3149,595,Runner Z carriage,235,make,102,3.4,33,+y,3.4,6.6,yes,clearance,,,,921,Runner Z block 4
+3150,595,Runner Z carriage,235,make,102,0,59,+y,6.5,3.4,no,counterbore,,,,919,Runner Z block 3
+3151,595,Runner Z carriage,235,make,102,3.4,59,+y,3.4,6.6,yes,clearance,,,,919,Runner Z block 3
+3152,595,Runner Z carriage,235,make,102,0,79,+y,6.5,3.4,no,counterbore,,,,917,Runner Z block 3
+3153,595,Runner Z carriage,235,make,102,3.4,79,+y,3.4,6.6,yes,clearance,,,,917,Runner Z block 3
+3154,596,Runner Z rail bar,236,make,8,0,17,+y,2.5,8.5,no,thread,M3,7.5,,898,Runner Z rail
+3155,596,Runner Z rail bar,236,make,8,0,92,+y,2.5,8.5,no,thread,M3,7.5,,896,Runner Z rail
+3156,596,Runner Z rail bar,236,make,8,0,167,+y,2.5,8.5,no,thread,M3,7.5,,894,Runner Z rail
+3157,596,Runner Z rail bar,236,make,8,0,242,+y,2.5,8.5,no,thread,M3,7.5,,892,Runner Z rail
+3158,596,Runner Z rail bar,236,make,8,18,23,-y,3.3,14.4,no,thread,M4,13,,899,Runner Z base plate
+3159,596,Runner Z rail bar,236,make,8,18,98,-y,3.3,14.4,no,thread,M4,13,,897,Runner Z base plate
+3160,596,Runner Z rail bar,236,make,8,18,173,-y,3.3,14.4,no,thread,M4,13,,895,Runner Z base plate
+3161,596,Runner Z rail bar,236,make,8,18,236,-y,3.3,14.4,no,thread,M4,13,,893,Runner Z base plate
+3162,597,Runner Z rail,,"bought, must have it",6,0,17,+y,6.5,4.5,no,counterbore,,,,898,Runner Z rail bar
+3163,597,Runner Z rail,,"bought, must have it",6,4.5,17,+y,3.4,3.5,yes,clearance,,,,898,Runner Z rail bar
+3164,597,Runner Z rail,,"bought, must have it",6,0,92,+y,6.5,4.5,no,counterbore,,,,896,Runner Z rail bar
+3165,597,Runner Z rail,,"bought, must have it",6,4.5,92,+y,3.4,3.5,yes,clearance,,,,896,Runner Z rail bar
+3166,597,Runner Z rail,,"bought, must have it",6,0,167,+y,6.5,4.5,no,counterbore,,,,894,Runner Z rail bar
+3167,597,Runner Z rail,,"bought, must have it",6,4.5,167,+y,3.4,3.5,yes,clearance,,,,894,Runner Z rail bar
+3168,597,Runner Z rail,,"bought, must have it",6,0,242,+y,6.5,4.5,no,counterbore,,,,892,Runner Z rail bar
+3169,597,Runner Z rail,,"bought, must have it",6,4.5,242,+y,3.4,3.5,yes,clearance,,,,892,Runner Z rail bar
+3170,598,Runner Z block,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,902,Runner Z carriage
+3171,598,Runner Z block,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,900,Runner Z carriage
+3172,598,Runner Z block,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,903,Runner Z carriage
+3173,598,Runner Z block,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,901,Runner Z carriage
+3174,599,Runner Z block 2,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,906,Runner Z carriage
+3175,599,Runner Z block 2,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,904,Runner Z carriage
+3176,599,Runner Z block 2,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,907,Runner Z carriage
+3177,599,Runner Z block 2,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,905,Runner Z carriage
+3178,600,Runner Z rail bar 2,236,make,8,0,17,+y,2.5,8.5,no,thread,M3,7.5,,914,Runner Z rail 2
+3179,600,Runner Z rail bar 2,236,make,8,0,92,+y,2.5,8.5,no,thread,M3,7.5,,912,Runner Z rail 2
+3180,600,Runner Z rail bar 2,236,make,8,0,167,+y,2.5,8.5,no,thread,M3,7.5,,910,Runner Z rail 2
+3181,600,Runner Z rail bar 2,236,make,8,0,242,+y,2.5,8.5,no,thread,M3,7.5,,908,Runner Z rail 2
+3182,600,Runner Z rail bar 2,236,make,8,18,23,-y,3.3,14.4,no,thread,M4,13,,915,Runner Z base plate
+3183,600,Runner Z rail bar 2,236,make,8,18,98,-y,3.3,14.4,no,thread,M4,13,,913,Runner Z base plate
+3184,600,Runner Z rail bar 2,236,make,8,18,173,-y,3.3,14.4,no,thread,M4,13,,911,Runner Z base plate
+3185,600,Runner Z rail bar 2,236,make,8,18,236,-y,3.3,14.4,no,thread,M4,13,,909,Runner Z base plate
+3186,601,Runner Z rail 2,,"bought, must have it",6,0,17,+y,6.5,4.5,no,counterbore,,,,914,Runner Z rail bar 2
+3187,601,Runner Z rail 2,,"bought, must have it",6,4.5,17,+y,3.4,3.5,yes,clearance,,,,914,Runner Z rail bar 2
+3188,601,Runner Z rail 2,,"bought, must have it",6,0,92,+y,6.5,4.5,no,counterbore,,,,912,Runner Z rail bar 2
+3189,601,Runner Z rail 2,,"bought, must have it",6,4.5,92,+y,3.4,3.5,yes,clearance,,,,912,Runner Z rail bar 2
+3190,601,Runner Z rail 2,,"bought, must have it",6,0,167,+y,6.5,4.5,no,counterbore,,,,910,Runner Z rail bar 2
+3191,601,Runner Z rail 2,,"bought, must have it",6,4.5,167,+y,3.4,3.5,yes,clearance,,,,910,Runner Z rail bar 2
+3192,601,Runner Z rail 2,,"bought, must have it",6,0,242,+y,6.5,4.5,no,counterbore,,,,908,Runner Z rail bar 2
+3193,601,Runner Z rail 2,,"bought, must have it",6,4.5,242,+y,3.4,3.5,yes,clearance,,,,908,Runner Z rail bar 2
+3194,602,Runner Z block 3,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,918,Runner Z carriage
+3195,602,Runner Z block 3,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,916,Runner Z carriage
+3196,602,Runner Z block 3,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,919,Runner Z carriage
+3197,602,Runner Z block 3,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,917,Runner Z carriage
+3198,603,Runner Z block 4,,"bought, must have it",3.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,922,Runner Z carriage
+3199,603,Runner Z block 4,,"bought, must have it",3.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,920,Runner Z carriage
+3200,603,Runner Z block 4,,"bought, must have it",23.5,0,12.7,+y,2.5,3.4,no,thread,M3,3.4,,923,Runner Z carriage
+3201,603,Runner Z block 4,,"bought, must have it",23.5,0,32.7,+y,2.5,3.4,no,thread,M3,3.4,,921,Runner Z carriage
+3202,604,Runner Z nut housing,237,make,5,0,6,+y,3.3,12.4,no,thread,M4,11,,926,Runner Z carriage
+3203,604,Runner Z nut housing,237,make,5,0,24,+y,3.3,12.4,no,thread,M4,11,,925,Runner Z carriage
+3204,604,Runner Z nut housing,237,make,37,0,6,+y,3.3,12.4,no,thread,M4,11,,929,Runner Z carriage
+3205,604,Runner Z nut housing,237,make,37,0,24,+y,3.3,12.4,no,thread,M4,11,,928,Runner Z carriage
+3206,604,Runner Z nut housing,237,make,5,15.5,30,-z,3.3,10.4,no,thread,M4,9,,924,Runner Z nut
+3207,604,Runner Z nut housing,237,make,21,15.5,0,+z,24.2,30,yes,bore,,,,,"free for Runner Z nut, 0.2 play"
+3208,604,Runner Z nut housing,237,make,37,15.5,30,-z,3.3,10.4,no,thread,M4,9,,927,Runner Z nut
+3209,605,Runner Z nut,,"bought, must have it",4,14.8,40,-z,4.5,8,yes,clearance,,,,924,Runner Z nut housing
+3210,605,Runner Z nut,,"bought, must have it",36,14.8,40,-z,4.5,8,yes,clearance,,,,927,Runner Z nut housing
+3211,606,Runner gusset,238,make,0,78,32,+x,8,4,no,counterbore,,,,935,Runner Z base plate
+3212,606,Runner gusset,238,make,4,78,32,+x,4.5,4,yes,clearance,,,,935,Runner Z base plate
+3213,606,Runner gusset,238,make,0,78,57,+x,8,4,no,counterbore,,,,936,Runner Z base plate
+3214,606,Runner gusset,238,make,4,78,57,+x,4.5,4,yes,clearance,,,,936,Runner Z base plate
+3215,606,Runner gusset,238,make,0,78,82,+x,8,4,no,counterbore,,,,937,Runner Z base plate
+3216,606,Runner gusset,238,make,4,78,82,+x,4.5,4,yes,clearance,,,,937,Runner Z base plate
+3217,606,Runner gusset,238,make,4,40,0,+z,2.5,15,no,thread,M3,14,,933,Runner plate
+3218,606,Runner gusset,238,make,4,74,0,+z,2.5,15,no,thread,M3,14,,934,Runner plate
+3219,607,Runner gusset 2,239,make,4,78,32,-x,4.5,4,yes,clearance,,,,940,Runner Z base plate
+3220,607,Runner gusset 2,239,make,8,78,32,-x,8,4,no,counterbore,,,,940,Runner Z base plate
+3221,607,Runner gusset 2,239,make,4,78,57,-x,4.5,4,yes,clearance,,,,941,Runner Z base plate
+3222,607,Runner gusset 2,239,make,8,78,57,-x,8,4,no,counterbore,,,,941,Runner Z base plate
+3223,607,Runner gusset 2,239,make,4,78,82,-x,4.5,4,yes,clearance,,,,942,Runner Z base plate
+3224,607,Runner gusset 2,239,make,8,78,82,-x,8,4,no,counterbore,,,,942,Runner Z base plate
+3225,607,Runner gusset 2,239,make,4,40,0,+z,2.5,15,no,thread,M3,14,,938,Runner plate
+3226,607,Runner gusset 2,239,make,4,74,0,+z,2.5,15,no,thread,M3,14,,939,Runner plate
+3227,608,Shoulder back,240,make,8,0,20.8,+y,10,5,no,counterbore,,,,944,Runner Z carriage
+3228,608,Shoulder back,240,make,8,5,20.8,+y,5.5,5,yes,clearance,,,,944,Runner Z carriage
+3229,608,Shoulder back,240,make,8,0,66.8,+y,10,5,no,counterbore,,,,943,Runner Z carriage
+3230,608,Shoulder back,240,make,8,5,66.8,+y,5.5,5,yes,clearance,,,,943,Runner Z carriage
+3231,608,Shoulder back,240,make,24,6,122,-y,4.5,6,yes,clearance,,,,947,Shoulder plate
+3232,608,Shoulder back,240,make,24,10,122,-y,8,4,no,counterbore,,,,947,Shoulder plate
+3233,608,Shoulder back,240,make,68,6,122,-y,4.5,6,yes,clearance,,,,948,Shoulder plate
+3234,608,Shoulder back,240,make,68,10,122,-y,8,4,no,counterbore,,,,948,Shoulder plate
+3235,608,Shoulder back,240,make,84,0,20.8,+y,10,5,no,counterbore,,,,946,Runner Z carriage
+3236,608,Shoulder back,240,make,84,5,20.8,+y,5.5,5,yes,clearance,,,,946,Runner Z carriage
+3237,608,Shoulder back,240,make,84,0,66.8,+y,10,5,no,counterbore,,,,945,Runner Z carriage
+3238,608,Shoulder back,240,make,84,5,66.8,+y,5.5,5,yes,clearance,,,,945,Runner Z carriage
+3239,608,Shoulder back,240,make,46,-31,104,+z,71.2,13,no,bore,,,,,"free for Shoulder bearing, 1.2 play"
+3240,609,Shoulder plate,241,make,15,68,5,-y,3.3,21.4,no,thread,M4,20,,947,Shoulder back
+3241,609,Shoulder plate,241,make,59,68,5,-y,3.3,21.4,no,thread,M4,20,,948,Shoulder back
+3242,609,Shoulder plate,241,make,8.5,37,0,+z,2.5,10,yes,thread,M3,10,,952,Shoulder bearing
+3243,609,Shoulder plate,241,make,22.75,12.32,0,+z,2.5,10,yes,thread,M3,10,,953,Shoulder bearing
+3244,609,Shoulder plate,241,make,22.75,61.68,0,+z,2.5,10,yes,thread,M3,10,,951,Shoulder bearing
+3245,609,Shoulder plate,241,make,37,23,0,+z,6.5,3,no,counterbore,,,,955,Shoulder gearbox
+3246,609,Shoulder plate,241,make,37,23,3,+z,3.4,7,yes,clearance,,,,955,Shoulder gearbox
+3247,609,Shoulder plate,241,make,37,37,0,+z,18,7,no,bore,,,,,the collar of Shoulder gearbox goes in
+3248,609,Shoulder plate,241,make,37,37,7,+z,22.2,3,no,bore,,,,,the collar of Shoulder gearbox goes in
+3249,609,Shoulder plate,241,make,37,51,0,+z,6.5,3,no,counterbore,,,,956,Shoulder gearbox
+3250,609,Shoulder plate,241,make,37,51,3,+z,3.4,7,yes,clearance,,,,956,Shoulder gearbox
+3251,609,Shoulder plate,241,make,51.25,12.32,0,+z,2.5,10,yes,thread,M3,10,,954,Shoulder bearing
+3252,609,Shoulder plate,241,make,51.25,61.68,0,+z,2.5,10,yes,thread,M3,10,,950,Shoulder bearing
+3253,609,Shoulder plate,241,make,65.5,37,0,+z,2.5,10,yes,thread,M3,10,,949,Shoulder bearing
+3254,610,Shoulder bearing,,"bought, must have it",6.5,35,0,+z,6.5,3.3,no,counterbore,,,,952,Shoulder plate
+3255,610,Shoulder bearing,,"bought, must have it",6.5,35,3.3,+z,3.4,8.7,yes,clearance,,,,952,Shoulder plate
+3256,610,Shoulder bearing,,"bought, must have it",20.75,10.32,0,+z,6.5,3.3,no,counterbore,,,,953,Shoulder plate
+3257,610,Shoulder bearing,,"bought, must have it",20.75,10.32,3.3,+z,3.4,8.7,yes,clearance,,,,953,Shoulder plate
+3258,610,Shoulder bearing,,"bought, must have it",20.75,59.68,0,+z,6.5,3.3,no,counterbore,,,,951,Shoulder plate
+3259,610,Shoulder bearing,,"bought, must have it",20.75,59.68,3.3,+z,3.4,8.7,yes,clearance,,,,951,Shoulder plate
+3260,610,Shoulder bearing,,"bought, must have it",21,35,0,+z,2.5,6,no,thread,M3,6,,960,Arm
+3261,610,Shoulder bearing,,"bought, must have it",28,22.88,0,+z,2.5,6,no,thread,M3,6,,961,Arm
+3262,610,Shoulder bearing,,"bought, must have it",28,47.12,0,+z,2.5,6,no,thread,M3,6,,959,Arm
+3263,610,Shoulder bearing,,"bought, must have it",42,22.88,0,+z,2.5,6,no,thread,M3,6,,962,Arm
+3264,610,Shoulder bearing,,"bought, must have it",42,47.12,0,+z,2.5,6,no,thread,M3,6,,958,Arm
+3265,610,Shoulder bearing,,"bought, must have it",49,35,0,+z,2.5,6,no,thread,M3,6,,957,Arm
+3266,610,Shoulder bearing,,"bought, must have it",49.25,10.32,0,+z,6.5,3.3,no,counterbore,,,,954,Shoulder plate
+3267,610,Shoulder bearing,,"bought, must have it",49.25,10.32,3.3,+z,3.4,8.7,yes,clearance,,,,954,Shoulder plate
+3268,610,Shoulder bearing,,"bought, must have it",49.25,59.68,0,+z,6.5,3.3,no,counterbore,,,,950,Shoulder plate
+3269,610,Shoulder bearing,,"bought, must have it",49.25,59.68,3.3,+z,3.4,8.7,yes,clearance,,,,950,Shoulder plate
+3270,610,Shoulder bearing,,"bought, must have it",63.5,35,0,+z,6.5,3.3,no,counterbore,,,,949,Shoulder plate
+3271,610,Shoulder bearing,,"bought, must have it",63.5,35,3.3,+z,3.4,8.7,yes,clearance,,,,949,Shoulder plate
+3272,611,Shoulder gearbox,,"bought, must have it",21,7,25,+z,2.5,5,no,thread,M3,5,,955,Shoulder plate
+3273,611,Shoulder gearbox,,"bought, must have it",21,35,25,+z,2.5,5,no,thread,M3,5,,956,Shoulder plate
+3274,613,Arm,242,make,4.4,18.4,0,+z,6.5,20,no,counterbore,,,,960,Shoulder bearing
+3275,613,Arm,242,make,4.4,18.4,20,+z,3.4,10,yes,clearance,,,,960,Shoulder bearing
+3276,613,Arm,242,make,11.4,6.28,0,+z,6.5,20,no,counterbore,,,,961,Shoulder bearing
+3277,613,Arm,242,make,11.4,6.28,20,+z,3.4,10,yes,clearance,,,,961,Shoulder bearing
+3278,613,Arm,242,make,11.4,30.52,0,+z,6.5,20,no,counterbore,,,,959,Shoulder bearing
+3279,613,Arm,242,make,11.4,30.52,20,+z,3.4,10,yes,clearance,,,,959,Shoulder bearing
+3280,613,Arm,242,make,18.4,18.4,26,+z,8,14,no,bore,,,H7,,Shoulder gearbox
+3281,613,Arm,242,make,25.4,6.28,0,+z,6.5,20,no,counterbore,,,,962,Shoulder bearing
+3282,613,Arm,242,make,25.4,6.28,20,+z,3.4,10,yes,clearance,,,,962,Shoulder bearing
+3283,613,Arm,242,make,25.4,30.52,0,+z,6.5,20,no,counterbore,,,,958,Shoulder bearing
+3284,613,Arm,242,make,25.4,30.52,20,+z,3.4,10,yes,clearance,,,,958,Shoulder bearing
+3285,613,Arm,242,make,32.4,18.4,0,+z,6.5,20,no,counterbore,,,,957,Shoulder bearing
+3286,613,Arm,242,make,32.4,18.4,20,+z,3.4,10,yes,clearance,,,,957,Shoulder bearing
+3287,613,Arm,242,make,320.4,13.4,0,+z,3,4,no,bore,,,,,
+3288,613,Arm,242,make,320.4,23.4,0,+z,3,4,no,bore,,,,,
+3289,613,Arm,242,make,358.4,9.4,0,+z,3.3,12.4,no,thread,M4,11,,963,Arm end
+3290,613,Arm,242,make,358.4,27.4,0,+z,3.3,12.4,no,thread,M4,11,,965,Arm end
+3291,613,Arm,242,make,368.4,9.4,0,+z,3.3,12.4,no,thread,M4,11,,964,Arm end
+3292,613,Arm,242,make,368.4,27.4,0,+z,3.3,12.4,no,thread,M4,11,,966,Arm end
+3293,614,Arm end,243,make,8,13,0,+z,8,2,no,counterbore,,,,963,Arm
+3294,614,Arm end,243,make,8,13,2,+z,4.5,6,yes,clearance,,,,963,Arm
+3295,614,Arm end,243,make,8,31,0,+z,8,2,no,counterbore,,,,965,Arm
+3296,614,Arm end,243,make,8,31,2,+z,4.5,6,yes,clearance,,,,965,Arm
+3297,614,Arm end,243,make,18,13,0,+z,8,2,no,counterbore,,,,964,Arm
+3298,614,Arm end,243,make,18,13,2,+z,4.5,6,yes,clearance,,,,964,Arm
+3299,614,Arm end,243,make,18,31,0,+z,8,2,no,counterbore,,,,966,Arm
+3300,614,Arm end,243,make,18,31,2,+z,4.5,6,yes,clearance,,,,966,Arm
+3301,614,Arm end,243,make,32.5,6.5,0,+z,6.5,3,no,counterbore,,,,967,Wrist motor
+3302,614,Arm end,243,make,32.5,6.5,3,+z,3.4,5,yes,clearance,,,,967,Wrist motor
+3303,614,Arm end,243,make,32.5,37.5,0,+z,6.5,3,no,counterbore,,,,968,Wrist motor
+3304,614,Arm end,243,make,32.5,37.5,3,+z,3.4,5,yes,clearance,,,,968,Wrist motor
+3305,614,Arm end,243,make,48,22,0,+z,35,3.6,no,bore,,,,,the collar of Wrist motor goes in
+3306,614,Arm end,243,make,48,22,3.6,+z,35,2.1,no,bore,,,,,the collar of Wrist motor goes in
+3307,614,Arm end,243,make,48,22,5.7,+z,22.2,2.3,no,bore,,,,,the collar of Wrist motor goes in
+3308,614,Arm end,243,make,63.5,6.5,0,+z,6.5,3,no,counterbore,,,,969,Wrist motor
+3309,614,Arm end,243,make,63.5,6.5,3,+z,3.4,5,yes,clearance,,,,969,Wrist motor
+3310,614,Arm end,243,make,63.5,37.5,0,+z,6.5,3,no,counterbore,,,,970,Wrist motor
+3311,614,Arm end,243,make,63.5,37.5,3,+z,3.4,5,yes,clearance,,,,970,Wrist motor
+3312,615,Wrist motor,,"bought, must have it",5.65,5.65,18,+z,2.5,5,no,thread,M3,5,,967,Arm end
+3313,615,Wrist motor,,"bought, must have it",5.65,36.65,18,+z,2.5,5,no,thread,M3,5,,968,Arm end
+3314,615,Wrist motor,,"bought, must have it",36.65,5.65,18,+z,2.5,5,no,thread,M3,5,,969,Arm end
+3315,615,Wrist motor,,"bought, must have it",36.65,36.65,18,+z,2.5,5,no,thread,M3,5,,970,Arm end
+3316,616,Palm,244,make,7,12,0,+z,2.5,8,yes,thread,M3,8,,971,Hand rail
+3317,616,Palm,244,make,22,31,6,-z,3.4,6,yes,clearance,,,,975,Hand drive
+3318,616,Palm,244,make,22,31,8,-z,6.5,2,no,counterbore,,,,975,Hand drive
+3319,616,Palm,244,make,32,12,0,+z,2.5,8,yes,thread,M3,8,,972,Hand rail
+3320,616,Palm,244,make,52,12,0,+z,5,8,yes,bore,,,H7,,Wrist motor
+3321,616,Palm,244,make,52,20.2,3.8,+z,3.6,4.2,no,bore,,,,,
+3322,616,Palm,244,make,72,12,0,+z,2.5,8,yes,thread,M3,8,,973,Hand rail
+3323,616,Palm,244,make,82,31,6,-z,3.4,6,yes,clearance,,,,976,Hand drive
+3324,616,Palm,244,make,82,31,8,-z,6.5,2,no,counterbore,,,,976,Hand drive
+3325,616,Palm,244,make,97,12,0,+z,2.5,8,yes,thread,M3,8,,974,Hand rail
+3326,617,Wrist hub,245,make,6,6,0,+z,5,7.2,yes,bore,,,G7,,Wrist motor
+3327,618,Hand rail,,"bought, must have it",7,4.5,0,+z,6.5,3.5,no,counterbore,,,,971,Palm
+3328,618,Hand rail,,"bought, must have it",7,4.5,3.5,+z,3.4,3,yes,clearance,,,,971,Palm
+3329,618,Hand rail,,"bought, must have it",32,4.5,0,+z,6.5,3.5,no,counterbore,,,,972,Palm
+3330,618,Hand rail,,"bought, must have it",32,4.5,3.5,+z,3.4,3,yes,clearance,,,,972,Palm
+3331,618,Hand rail,,"bought, must have it",72,4.5,0,+z,6.5,3.5,no,counterbore,,,,973,Palm
+3332,618,Hand rail,,"bought, must have it",72,4.5,3.5,+z,3.4,3,yes,clearance,,,,973,Palm
+3333,618,Hand rail,,"bought, must have it",97,4.5,0,+z,6.5,3.5,no,counterbore,,,,974,Palm
+3334,618,Hand rail,,"bought, must have it",97,4.5,3.5,+z,3.4,3,yes,clearance,,,,974,Palm
+3335,619,Hand drive,,"bought, must have it",11,7,18,-z,2.5,6,no,thread,M3,6,,975,Palm
+3336,619,Hand drive,,"bought, must have it",71,7,18,-z,2.5,6,no,thread,M3,6,,976,Palm
+3337,620,Hand block,,"bought, must have it",9.45,2.5,0,+z,2.5,3,no,thread,M3,3,,977,Finger foot
+3338,620,Hand block,,"bought, must have it",9.45,17.5,0,+z,2.5,3,no,thread,M3,3,,978,Finger foot
+3339,620,Hand block,,"bought, must have it",19.45,2.5,0,+z,2.5,3,no,thread,M3,3,,979,Finger foot
+3340,620,Hand block,,"bought, must have it",19.45,17.5,0,+z,2.5,3,no,thread,M3,3,,980,Finger foot
+3341,621,Finger foot,246,make,12.9,11.5,4,+x,6.5,2,no,counterbore,,,,982,Finger
+3342,621,Finger foot,246,make,14.9,11.5,4,+x,3.4,4,yes,clearance,,,,982,Finger
+3343,621,Finger foot,246,make,12.9,11.5,12,+x,6.5,2,no,counterbore,,,,981,Finger
+3344,621,Finger foot,246,make,14.9,11.5,12,+x,3.4,4,yes,clearance,,,,981,Finger
+3345,621,Finger foot,246,make,9.45,4,18,+z,6.5,3,no,counterbore,,,,977,Hand block
+3346,621,Finger foot,246,make,9.45,4,21,+z,3.4,3,yes,clearance,,,,977,Hand block
+3347,621,Finger foot,246,make,9.45,19,18,+z,6.5,3,no,counterbore,,,,978,Hand block
+3348,621,Finger foot,246,make,9.45,19,21,+z,3.4,3,yes,clearance,,,,978,Hand block
+3349,621,Finger foot,246,make,19.45,4,18,+z,6.5,3,no,counterbore,,,,979,Hand block
+3350,621,Finger foot,246,make,19.45,4,21,+z,3.4,3,yes,clearance,,,,979,Hand block
+3351,621,Finger foot,246,make,19.45,19,18,+z,6.5,3,no,counterbore,,,,980,Hand block
+3352,621,Finger foot,246,make,19.45,19,21,+z,3.4,3,yes,clearance,,,,980,Hand block
+3353,622,Finger,247,make,0,10,47,+x,2.5,8,yes,thread,M3,8,,982,Finger foot
+3354,622,Finger,247,make,0,10,55,+x,2.5,8,yes,thread,M3,8,,981,Finger foot
+3355,623,Hand block 2,,"bought, must have it",9.45,2.5,0,+z,2.5,3,no,thread,M3,3,,983,Finger foot 2
+3356,623,Hand block 2,,"bought, must have it",9.45,17.5,0,+z,2.5,3,no,thread,M3,3,,984,Finger foot 2
+3357,623,Hand block 2,,"bought, must have it",19.45,2.5,0,+z,2.5,3,no,thread,M3,3,,985,Finger foot 2
+3358,623,Hand block 2,,"bought, must have it",19.45,17.5,0,+z,2.5,3,no,thread,M3,3,,986,Finger foot 2
+3359,624,Finger foot 2,248,make,14,11.5,4,-x,3.4,4,yes,clearance,,,,988,Finger 2
+3360,624,Finger foot 2,248,make,16,11.5,4,-x,6.5,2,no,counterbore,,,,988,Finger 2
+3361,624,Finger foot 2,248,make,14,11.5,12,-x,3.4,4,yes,clearance,,,,987,Finger 2
+3362,624,Finger foot 2,248,make,16,11.5,12,-x,6.5,2,no,counterbore,,,,987,Finger 2
+3363,624,Finger foot 2,248,make,9.45,4,18,+z,6.5,3,no,counterbore,,,,983,Hand block 2
+3364,624,Finger foot 2,248,make,9.45,4,21,+z,3.4,3,yes,clearance,,,,983,Hand block 2
+3365,624,Finger foot 2,248,make,9.45,19,18,+z,6.5,3,no,counterbore,,,,984,Hand block 2
+3366,624,Finger foot 2,248,make,9.45,19,21,+z,3.4,3,yes,clearance,,,,984,Hand block 2
+3367,624,Finger foot 2,248,make,19.45,4,18,+z,6.5,3,no,counterbore,,,,985,Hand block 2
+3368,624,Finger foot 2,248,make,19.45,4,21,+z,3.4,3,yes,clearance,,,,985,Hand block 2
+3369,624,Finger foot 2,248,make,19.45,19,18,+z,6.5,3,no,counterbore,,,,986,Hand block 2
+3370,624,Finger foot 2,248,make,19.45,19,21,+z,3.4,3,yes,clearance,,,,986,Hand block 2
+3371,625,Finger 2,247,make,8,10,47,-x,2.5,8,yes,thread,M3,8,,988,Finger foot 2
+3372,625,Finger 2,247,make,8,10,55,-x,2.5,8,yes,thread,M3,8,,987,Finger foot 2
+3373,626,Port tray,249,make,11,186,0,+z,5.5,6,no,bore,,,,,
+3374,626,Port tray,249,make,11,186,6,+z,10,19,no,bore,,,,,
+3375,626,Port tray,249,make,28,40,25,-z,3.3,16.4,no,thread,M4,15,,1007,Port rest
+3376,626,Port tray,249,make,76,40,25,-z,3.3,16.4,no,thread,M4,15,,1008,Port rest
+3377,626,Port tray,249,make,95,14,0,+z,5.5,6,no,bore,,,,,
+3378,626,Port tray,249,make,95,14,6,+z,10,19,no,bore,,,,,
+3379,627,Floor plate,250,make,14,40,0,+z,10,5,no,counterbore,,,,989,Cabinet frame
+3380,627,Floor plate,250,make,14,40,5,+z,5.5,3,yes,clearance,,,,989,Cabinet frame
+3381,627,Floor plate,250,make,14,135,0,+z,10,5,no,counterbore,,,,990,Cabinet frame
+3382,627,Floor plate,250,make,14,135,5,+z,5.5,3,yes,clearance,,,,990,Cabinet frame
+3383,627,Floor plate,250,make,14,230,0,+z,10,5,no,counterbore,,,,991,Cabinet frame
+3384,627,Floor plate,250,make,14,230,5,+z,5.5,3,yes,clearance,,,,991,Cabinet frame
+3385,627,Floor plate,250,make,634,40,0,+z,10,5,no,counterbore,,,,992,Cabinet frame 2
+3386,627,Floor plate,250,make,634,40,5,+z,5.5,3,yes,clearance,,,,992,Cabinet frame 2
+3387,627,Floor plate,250,make,634,135,0,+z,10,5,no,counterbore,,,,993,Cabinet frame 2
+3388,627,Floor plate,250,make,634,135,5,+z,5.5,3,yes,clearance,,,,993,Cabinet frame 2
+3389,627,Floor plate,250,make,634,230,0,+z,10,5,no,counterbore,,,,994,Cabinet frame 2
+3390,627,Floor plate,250,make,634,230,5,+z,5.5,3,yes,clearance,,,,994,Cabinet frame 2
+3391,627,Floor plate,250,make,718.5,522,0,+z,10,5,no,counterbore,,,,995,Tank saddle
+3392,627,Floor plate,250,make,718.5,522,5,+z,5.5,3,yes,clearance,,,,995,Tank saddle
+3393,627,Floor plate,250,make,718.5,678,0,+z,10,5,no,counterbore,,,,996,Tank saddle
+3394,627,Floor plate,250,make,718.5,678,5,+z,5.5,3,yes,clearance,,,,996,Tank saddle
+3395,627,Floor plate,250,make,954,377,0,+z,10,5,no,counterbore,,,,1003,Dryer foot
+3396,627,Floor plate,250,make,954,377,5,+z,5.5,3,yes,clearance,,,,1003,Dryer foot
+3397,627,Floor plate,250,make,954,453,0,+z,10,5,no,counterbore,,,,1005,Dryer foot 2
+3398,627,Floor plate,250,make,954,453,5,+z,5.5,3,yes,clearance,,,,1005,Dryer foot 2
+3399,627,Floor plate,250,make,1034,377,0,+z,10,5,no,counterbore,,,,1004,Dryer foot
+3400,627,Floor plate,250,make,1034,377,5,+z,5.5,3,yes,clearance,,,,1004,Dryer foot
+3401,627,Floor plate,250,make,1034,453,0,+z,10,5,no,counterbore,,,,1006,Dryer foot 2
+3402,627,Floor plate,250,make,1034,453,5,+z,5.5,3,yes,clearance,,,,1006,Dryer foot 2
+3403,627,Floor plate,250,make,1034.5,522,0,+z,10,5,no,counterbore,,,,999,Tank saddle 2
+3404,627,Floor plate,250,make,1034.5,522,5,+z,5.5,3,yes,clearance,,,,999,Tank saddle 2
+3405,627,Floor plate,250,make,1034.5,678,0,+z,10,5,no,counterbore,,,,1000,Tank saddle 2
+3406,627,Floor plate,250,make,1034.5,678,5,+z,5.5,3,yes,clearance,,,,1000,Tank saddle 2
+3407,630,Cabinet frame,251,make,0,35,242,+x,11,6,no,bore,,,,,
+3408,630,Cabinet frame,251,make,0,35,562,+x,11,6,no,bore,,,,,
+3409,630,Cabinet frame,251,make,0,195,242,+x,11,6,no,bore,,,,,
+3410,630,Cabinet frame,251,make,0,195,562,+x,11,6,no,bore,,,,,
+3411,630,Cabinet frame,251,make,6,35,242,+x,6.6,14,no,bore,,,,,
+3412,630,Cabinet frame,251,make,6,35,562,+x,6.6,14,no,bore,,,,,
+3413,630,Cabinet frame,251,make,6,195,242,+x,6.6,14,no,bore,,,,,
+3414,630,Cabinet frame,251,make,6,195,562,+x,6.6,14,no,bore,,,,,
+3415,630,Cabinet frame,251,make,10,20,0,+z,4.2,24.6,no,thread,M5,23,,989,Floor plate
+3416,630,Cabinet frame,251,make,10,115,0,+z,4.2,24.6,no,thread,M5,23,,990,Floor plate
+3417,630,Cabinet frame,251,make,10,210,0,+z,4.2,24.6,no,thread,M5,23,,991,Floor plate
+3418,631,Cabinet frame 2,252,make,0,35,242,+x,6.6,14,no,bore,,,,,
+3419,631,Cabinet frame 2,252,make,0,35,562,+x,6.6,14,no,bore,,,,,
+3420,631,Cabinet frame 2,252,make,0,195,242,+x,6.6,14,no,bore,,,,,
+3421,631,Cabinet frame 2,252,make,0,195,562,+x,6.6,14,no,bore,,,,,
+3422,631,Cabinet frame 2,252,make,14,35,242,+x,11,6,no,bore,,,,,
+3423,631,Cabinet frame 2,252,make,14,35,562,+x,11,6,no,bore,,,,,
+3424,631,Cabinet frame 2,252,make,14,195,242,+x,11,6,no,bore,,,,,
+3425,631,Cabinet frame 2,252,make,14,195,562,+x,11,6,no,bore,,,,,
+3426,631,Cabinet frame 2,252,make,10,20,0,+z,4.2,24.6,no,thread,M5,23,,992,Floor plate
+3427,631,Cabinet frame 2,252,make,10,115,0,+z,4.2,24.6,no,thread,M5,23,,993,Floor plate
+3428,631,Cabinet frame 2,252,make,10,210,0,+z,4.2,24.6,no,thread,M5,23,,994,Floor plate
+3429,638,Tank saddle,254,make,0,100,104,+x,200.1,25,yes,bore,,,,,Air tank
+3430,638,Tank saddle,254,make,12.5,0,16,+y,4.2,17,no,thread,M5,15.4,,997,Tank strap
+3431,638,Tank saddle,254,make,12.5,200,16,-y,4.2,17,no,thread,M5,15.4,,998,Tank strap
+3432,638,Tank saddle,254,make,12.5,22,0,+z,4.2,24.6,no,thread,M5,23,,995,Floor plate
+3433,638,Tank saddle,254,make,12.5,178,0,+z,4.2,24.6,no,thread,M5,23,,996,Floor plate
+3434,639,Tank strap,255,make,0,101.6,98,+x,200.2,20,yes,bore,,,,,"free for Air tank, 0.2 play"
+3435,639,Tank strap,255,make,10,0,10,+y,5.5,1.5,yes,clearance,,,,997,Tank saddle
+3436,639,Tank strap,255,make,10,203.2,10,-y,5.5,1.5,yes,clearance,,,,998,Tank saddle
+3437,640,Tank saddle 2,254,make,0,100,104,+x,200.1,25,yes,bore,,,,,Air tank
+3438,640,Tank saddle 2,254,make,12.5,0,16,+y,4.2,17,no,thread,M5,15.4,,1001,Tank strap 2
+3439,640,Tank saddle 2,254,make,12.5,200,16,-y,4.2,17,no,thread,M5,15.4,,1002,Tank strap 2
+3440,640,Tank saddle 2,254,make,12.5,22,0,+z,4.2,24.6,no,thread,M5,23,,999,Floor plate
+3441,640,Tank saddle 2,254,make,12.5,178,0,+z,4.2,24.6,no,thread,M5,23,,1000,Floor plate
+3442,641,Tank strap 2,255,make,0,101.6,98,+x,200.2,20,yes,bore,,,,,"free for Air tank, 0.2 play"
+3443,641,Tank strap 2,255,make,10,0,10,+y,5.5,1.5,yes,clearance,,,,1001,Tank saddle 2
+3444,641,Tank strap 2,255,make,10,203.2,10,-y,5.5,1.5,yes,clearance,,,,1002,Tank saddle 2
+3445,648,Riser,256,make,20,0,264,+y,10,1,no,bore,,,,,
+3446,648,Riser,256,make,20,29,264,+y,4.5,1,no,bore,,,,,
+3447,648,Riser,256,make,84,0,264,+y,10,1,no,bore,,,,,
+3448,648,Riser,256,make,84,29,264,+y,4.5,1,no,bore,,,,,
+3449,648,Riser,256,make,148,0,264,+y,10,1,no,bore,,,,,
+3450,648,Riser,256,make,148,29,264,+y,4.5,1,no,bore,,,,,
+3451,649,Riser 2,257,make,26,0,264,+y,10,1,no,bore,,,,,
+3452,649,Riser 2,257,make,26,29,264,+y,4.5,1,no,bore,,,,,
+3453,649,Riser 2,257,make,50,0,264,+y,10,1,no,bore,,,,,
+3454,649,Riser 2,257,make,50,29,264,+y,4.5,1,no,bore,,,,,
+3455,649,Riser 2,257,make,74,0,264,+y,10,1,no,bore,,,,,
+3456,649,Riser 2,257,make,74,29,264,+y,4.5,1,no,bore,,,,,
+3457,650,Back channel,258,make,81,0,140,+y,4.5,1,no,bore,,,,,
+3458,650,Back channel,258,make,81,15,140,+y,10,1,no,bore,,,,,
+3459,650,Back channel,258,make,571,0,140,+y,4.5,1,no,bore,,,,,
+3460,650,Back channel,258,make,571,15,140,+y,10,1,no,bore,,,,,
+3461,650,Back channel,258,make,816,0,140,+y,4.5,1,no,bore,,,,,
+3462,650,Back channel,258,make,816,15,140,+y,10,1,no,bore,,,,,
+3463,650,Back channel,258,make,1061,0,140,+y,4.5,1,no,bore,,,,,
+3464,650,Back channel,258,make,1061,15,140,+y,10,1,no,bore,,,,,
+3465,651,Smoke duct,259,make,0,72,779,+x,50,1,no,bore,,,H7,,Smoke hose
+3466,651,Smoke duct,259,make,99,58,27,+x,50,1,no,bore,,,H7,,Smoke hose 2
+3467,651,Smoke duct,259,make,15,0,450,+y,10,1,no,bore,,,,,
+3468,651,Smoke duct,259,make,15,29,450,+y,4.5,1,no,bore,,,,,
+3469,651,Smoke duct,259,make,50,0,450,+y,10,1,no,bore,,,,,
+3470,651,Smoke duct,259,make,50,29,450,+y,4.5,1,no,bore,,,,,
+3471,651,Smoke duct,259,make,85,0,450,+y,10,1,no,bore,,,,,
+3472,651,Smoke duct,259,make,85,29,450,+y,4.5,1,no,bore,,,,,
+3473,654,Dryer foot,260,make,20,8,0,+z,4.2,24.6,no,thread,M5,23,,1003,Floor plate
+3474,654,Dryer foot,260,make,100,8,0,+z,4.2,24.6,no,thread,M5,23,,1004,Floor plate
+3475,655,Dryer foot 2,260,make,20,8,0,+z,4.2,24.6,no,thread,M5,23,,1005,Floor plate
+3476,655,Dryer foot 2,260,make,100,8,0,+z,4.2,24.6,no,thread,M5,23,,1006,Floor plate
+3477,660,Grind stub M42,261,make,62.95,44,7,+x,4,13,no,bore,M4,13,,,Arbor screw
+3478,660,Grind stub M42,261,make,75.95,44,7,+x,4.5,12.05,no,bore,,,,,
+3479,660,Grind stub M42,261,make,19.25,19.25,0,+z,4,6,no,bore,,,H7,,Grind ring pin
+3480,660,Grind stub M42,261,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet, 0.2 play"
+3481,660,Grind stub M42,261,make,44,18.85,0,+z,3.3,14,yes,bore,,,,,
+3482,660,Grind stub M42,261,make,44,44,0,+z,37.9,5,no,bore,,,,,
+3483,660,Grind stub M42,261,make,44,44,5,+z,37.9,4,no,bore,,,,,
+3484,660,Grind stub M42,261,make,44,44,9,+z,37.9,5,no,bore,,,,,
+3485,660,Grind stub M42,261,make,44,69.15,0,+z,3.3,14,yes,bore,,,,,
+3486,660,Grind stub M42,261,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 2, 0.2 play"
+3487,660,Grind stub M42,261,make,68.75,68.75,0,+z,4,6,no,bore,,,H7,,Grind ring pin 2
+3488,664,Join riser M42,262,make,19.25,19.25,0,+z,4,6,no,bore,,,H7,,Join ring pin
+3489,664,Join riser M42,262,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 3, 0.2 play"
+3490,664,Join riser M42,262,make,34,20.75,34,+z,4,6,no,bore,,,N7,,Riser stop M42
+3491,664,Join riser M42,262,make,44,44,0,+z,16.1,37.3,no,bore,,,,,
+3492,664,Join riser M42,262,make,44,44,37.3,+z,22.1,2.7,no,bore,,,,,
+3493,664,Join riser M42,262,make,54,67.25,34,+z,4,6,no,bore,,,N7,,Riser stop M42 2
+3494,664,Join riser M42,262,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 4, 0.2 play"
+3495,664,Join riser M42,262,make,68.75,68.75,0,+z,4,6,no,bore,,,H7,,Join ring pin 2
+3496,669,Port rest,263,make,6,30,21,-z,4.5,21,yes,clearance,,,,1007,Port tray
+3497,669,Port rest,263,make,6,30,26,-z,8,5,no,counterbore,,,,1007,Port tray
+3498,669,Port rest,263,make,54,30,21,-z,4.5,21,yes,clearance,,,,1008,Port tray
+3499,669,Port rest,263,make,54,30,26,-z,8,5,no,counterbore,,,,1008,Port tray
+3500,670,Pad block,264,make,12,0,31.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3501,670,Pad block,264,make,12,0,37,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3502,670,Pad block,264,make,12,0,42.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3503,670,Pad block,264,make,22,0,31.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3504,670,Pad block,264,make,22,0,37,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3505,670,Pad block,264,make,22,0,42.5,+y,2.2,7.5,no,bore,,,,,"free for Contact pads, 0.2 play"
+3506,670,Pad block,264,make,4,6,6,-z,3.4,6,yes,clearance,,,,1009,Test nest
+3507,670,Pad block,264,make,30,6,6,-z,3.4,6,yes,clearance,,,,1010,Test nest
+3508,674,Grind stub M57,265,make,69.2,44,7,+x,4,13,no,bore,M4,13,,,Arbor screw 2
+3509,674,Grind stub M57,265,make,82.2,44,7,+x,4.5,5.8,no,bore,,,,,
+3510,674,Grind stub M57,265,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3511,674,Grind stub M57,265,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 5, 0.2 play"
+3512,674,Grind stub M57,265,make,44,11.8,0,+z,3.3,14,yes,bore,,,,,
+3513,674,Grind stub M57,265,make,44,44,0,+z,50.4,6,no,bore,,,,,
+3514,674,Grind stub M57,265,make,44,44,6,+z,50.4,3,no,bore,,,,,
+3515,674,Grind stub M57,265,make,44,44,9,+z,50.4,5,no,bore,,,,,
+3516,674,Grind stub M57,265,make,44,76.2,0,+z,3.3,14,yes,bore,,,,,
+3517,674,Grind stub M57,265,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 6, 0.2 play"
+3518,674,Grind stub M57,265,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3519,678,Join riser M57,266,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3520,678,Join riser M57,266,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 7, 0.2 play"
+3521,678,Join riser M57,266,make,34,13.7,34,+z,4,6,no,bore,,,N7,,Riser stop M57
+3522,678,Join riser M57,266,make,44,44,0,+z,32.2,37.7,no,bore,,,,,
+3523,678,Join riser M57,266,make,44,44,37.7,+z,38.2,2.3,no,bore,,,,,
+3524,678,Join riser M57,266,make,54,74.3,34,+z,4,6,no,bore,,,N7,,Riser stop M57 2
+3525,678,Join riser M57,266,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 8, 0.2 play"
+3526,678,Join riser M57,266,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3527,683,Grind stub M60,267,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3528,683,Grind stub M60,267,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 9, 0.2 play"
+3529,683,Grind stub M60,267,make,44,10.2,0,+z,3.3,14,yes,bore,,,,,
+3530,683,Grind stub M60,267,make,44,44,0,+z,54,14,yes,bore,,,,,
+3531,683,Grind stub M60,267,make,44,77.8,0,+z,3.3,14,yes,bore,,,,,
+3532,683,Grind stub M60,267,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 10, 0.2 play"
+3533,683,Grind stub M60,267,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3534,686,Join riser M60,268,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3535,686,Join riser M60,268,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 11, 0.2 play"
+3536,686,Join riser M60,268,make,34,12.1,34,+z,4,6,no,bore,,,N7,,Riser stop M60
+3537,686,Join riser M60,268,make,44,44,0,+z,44.1,36.3,no,bore,,,,,
+3538,686,Join riser M60,268,make,44,44,36.3,+z,50.1,3.7,no,bore,,,,,
+3539,686,Join riser M60,268,make,54,75.9,34,+z,4,6,no,bore,,,N7,,Riser stop M60 2
+3540,686,Join riser M60,268,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 12, 0.2 play"
+3541,686,Join riser M60,268,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3542,691,Grind stub M60F,269,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3543,691,Grind stub M60F,269,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 13, 0.2 play"
+3544,691,Grind stub M60F,269,make,44,10.2,0,+z,3.3,14,yes,bore,,,,,
+3545,691,Grind stub M60F,269,make,44,44,0,+z,47.6,14,yes,bore,,,,,
+3546,691,Grind stub M60F,269,make,44,77.8,0,+z,3.3,14,yes,bore,,,,,
+3547,691,Grind stub M60F,269,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 14, 0.2 play"
+3548,691,Grind stub M60F,269,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3549,694,Join riser M60F,270,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3550,694,Join riser M60F,270,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 15, 0.2 play"
+3551,694,Join riser M60F,270,make,34,12.1,34,+z,4,6,no,bore,,,N7,,Riser stop M60F
+3552,694,Join riser M60F,270,make,44,44,0,+z,16.1,36.3,no,bore,,,,,
+3553,694,Join riser M60F,270,make,44,44,36.3,+z,22.1,3.7,no,bore,,,,,
+3554,694,Join riser M60F,270,make,54,75.9,34,+z,4,6,no,bore,,,N7,,Riser stop M60F 2
+3555,694,Join riser M60F,270,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 16, 0.2 play"
+3556,694,Join riser M60F,270,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3557,699,Grind stub M15,271,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3558,699,Grind stub M15,271,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 17, 0.2 play"
+3559,699,Grind stub M15,271,make,44,32.8,0,+z,3.3,14,yes,bore,,,,,
+3560,699,Grind stub M15,271,make,44,44,0,+z,13.2,14,yes,bore,,,,,
+3561,699,Grind stub M15,271,make,44,55.2,0,+z,3.3,14,yes,bore,,,,,
+3562,699,Grind stub M15,271,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 18, 0.2 play"
+3563,699,Grind stub M15,271,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3564,702,Grind stub M36,272,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3565,702,Grind stub M36,272,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 19, 0.2 play"
+3566,702,Grind stub M36,272,make,44,22,0,+z,3.3,14,yes,bore,,,,,
+3567,702,Grind stub M36,272,make,44,44,0,+z,33.6,14,yes,bore,,,,,
+3568,702,Grind stub M36,272,make,44,66,0,+z,3.3,14,yes,bore,,,,,
+3569,702,Grind stub M36,272,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 20, 0.2 play"
+3570,702,Grind stub M36,272,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3571,705,Grind stub M20,273,make,19.25,19.25,0,+z,4.1,6,no,bore,,,,,
+3572,705,Grind stub M20,273,make,19.25,68.75,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 21, 0.2 play"
+3573,705,Grind stub M20,273,make,44,30.1,0,+z,3.3,14,yes,bore,,,,,
+3574,705,Grind stub M20,273,make,44,44,0,+z,18.8,14,yes,bore,,,,,
+3575,705,Grind stub M20,273,make,44,57.9,0,+z,3.3,14,yes,bore,,,,,
+3576,705,Grind stub M20,273,make,68.75,19.25,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 22, 0.2 play"
+3577,705,Grind stub M20,273,make,68.75,68.75,0,+z,4.1,6,no,bore,,,,,
+3578,710,Test plate M42,274,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,"free for Test nest pin, 0.2 play"
+3579,710,Test plate M42,274,make,32.3,32.3,0,+z,24,11,no,bore,,,,,
+3580,710,Test plate M42,274,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,"free for Test nest pin 2, 0.2 play"
+3581,711,Test plate M57,275,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
+3582,711,Test plate M57,275,make,32.3,32.3,0,+z,24,8.9,no,bore,,,,,
+3583,711,Test plate M57,275,make,32.3,32.3,8.9,+z,38.4,2.1,no,bore,,,,,
+3584,711,Test plate M57,275,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
+3585,712,Test plate M60,276,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
+3586,712,Test plate M60,276,make,32.3,32.3,0,+z,24,11.5,no,bore,,,,,
+3587,712,Test plate M60,276,make,32.3,32.3,11.5,+z,50.3,3.5,no,bore,,,,,
+3588,712,Test plate M60,276,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
+3589,713,Test plate M60F,277,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
+3590,713,Test plate M60F,277,make,32.3,32.3,0,+z,24,15,no,bore,,,,,
+3591,713,Test plate M60F,277,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
+3592,714,Test plate M36,278,make,32.3,6.3,5,+z,4.2,4.5,no,bore,,,,,
+3593,714,Test plate M36,278,make,32.3,32.3,0,+z,24,11,no,bore,,,,,
+3594,714,Test plate M36,278,make,32.3,58.3,5,+z,4.2,4.5,no,bore,,,,,
+3595,715,Test plate M20,279,make,32.3,6.3,5,+z,4.2,4,no,bore,,,,,
+3596,715,Test plate M20,279,make,32.3,32.3,0,+z,9,4,no,bore,,,,,
+3597,715,Test plate M20,279,make,32.3,58.3,5,+z,4.2,4,no,bore,,,,,
+3598,731,Cup foil M42,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3599,732,Cup foil M42 2,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3600,733,Cup foil M42 3,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3601,734,Cup foil M42 4,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3602,735,Cup foil M42 5,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3603,736,Cup foil M42 6,290,make,13.4,13.4,0,+z,5.4,0.1,yes,bore,,,,,
+3604,737,Cup foil M57,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3605,738,Cup foil M57 2,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3606,739,Cup foil M57 3,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3607,740,Cup foil M57 4,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3608,741,Cup foil M57 5,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3609,742,Cup foil M57 6,291,make,19,19,0,+z,8.4,0.1,yes,bore,,,,,
+3610,743,Wind riser M57,292,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3611,743,Wind riser M57,292,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 24, 0.2 play"
+3612,743,Wind riser M57,292,make,44,44,0,+z,50.4,16,yes,bore,,,,,
+3613,743,Wind riser M57,292,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 23, 0.2 play"
+3614,743,Wind riser M57,292,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3615,746,Wind riser M60,293,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3616,746,Wind riser M60,293,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 26, 0.2 play"
+3617,746,Wind riser M60,293,make,44,44,0,+z,54,16,yes,bore,,,,,
+3618,746,Wind riser M60,293,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 25, 0.2 play"
+3619,746,Wind riser M60,293,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3620,749,Wind riser M60F,294,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3621,749,Wind riser M60F,294,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 28, 0.2 play"
+3622,749,Wind riser M60F,294,make,44,44,0,+z,47.6,16,yes,bore,,,,,
+3623,749,Wind riser M60F,294,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 27, 0.2 play"
+3624,749,Wind riser M60F,294,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3625,752,Wind riser M15,295,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3626,752,Wind riser M15,295,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 30, 0.2 play"
+3627,752,Wind riser M15,295,make,44,44,0,+z,13.2,16,yes,bore,,,,,
+3628,752,Wind riser M15,295,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 29, 0.2 play"
+3629,752,Wind riser M15,295,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3630,755,Wind riser M36,296,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3631,755,Wind riser M36,296,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 32, 0.2 play"
+3632,755,Wind riser M36,296,make,44,44,0,+z,33.6,16,yes,bore,,,,,
+3633,755,Wind riser M36,296,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 31, 0.2 play"
+3634,755,Wind riser M36,296,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3635,758,Wind riser M20,297,make,9,44,0,+z,4.1,6,no,bore,,,,,
+3636,758,Wind riser M20,297,make,44,9,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 34, 0.2 play"
+3637,758,Wind riser M20,297,make,44,44,0,+z,18.8,16,yes,bore,,,,,
+3638,758,Wind riser M20,297,make,44,79,0,+z,12.2,5,no,bore,,,,,"free for Ring magnet 33, 0.2 play"
+3639,758,Wind riser M20,297,make,79,44,0,+z,4.1,6,no,bore,,,,,
+3640,764,Test hub M42,298,make,24.8,10,4.25,+y,3.4,4.25,yes,clearance,,,,1011,
+3641,764,Test hub M42,298,make,24.8,15.75,4.25,+y,2.5,8.25,no,thread,M3,7.25,,1011,
+3642,764,Test hub M42,298,make,15,4,0,+z,5,8.5,yes,bore,,,,,"free for Load hub pin, 1 play"
+3643,764,Test hub M42,298,make,15,15,0,+z,5,8.5,yes,bore,,,,,
+3644,764,Test hub M42,298,make,15,26,0,+z,5,8.5,yes,bore,,,,,"free for Load hub pin 2, 1 play"
+3645,765,Test hub M57,299,make,24.8,10,4.25,+y,3.4,4.25,yes,clearance,,,,1012,
+3646,765,Test hub M57,299,make,24.8,15.75,4.25,+y,2.5,8.25,no,thread,M3,7.25,,1012,
+3647,765,Test hub M57,299,make,15,4,0,+z,5,8.5,yes,bore,,,,,
+3648,765,Test hub M57,299,make,15,15,0,+z,8,8.5,yes,bore,,,,,
+3649,765,Test hub M57,299,make,15,26,0,+z,5,8.5,yes,bore,,,,,
+3650,766,Test hub M60,300,make,24.8,10,4.25,+y,3.4,4.25,yes,clearance,,,,1013,
+3651,766,Test hub M60,300,make,24.8,15.75,4.25,+y,2.5,8.25,no,thread,M3,7.25,,1013,
+3652,766,Test hub M60,300,make,15,4,0,+z,5,8.5,yes,bore,,,,,
+3653,766,Test hub M60,300,make,15,15,0,+z,14,8.5,yes,bore,,,,,
+3654,766,Test hub M60,300,make,15,26,0,+z,5,8.5,yes,bore,,,,,

@@ -1,5 +1,5 @@
 cell,item,needed,unit,bought_by,bought,used_at
-Motors,"retaining compound 638, 10 ml",1.2,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Arm, Palm, Wrist hub"
+Motors,"retaining compound 638, 10 ml",1.35,ml,Motors,1,"Stacker hub, Door drum, Grind disc, Wind disc, Join disc, Load hub, Arm, Palm, Wrist hub"
 Motors,"thread lock 222, low strength, 10 ml",0.2,ml,Motors,1,"Quill nut, Runner roller (3)"
 Motors,"thread lock 243, middle strength, 10 ml",0.2,ml,Motors,1,"Wire guide, Arm screw, Leaf stop, Wire pulley"
 Motors,"epoxy with steel, 283 g",46.8,g,Motors,1,"Door magnet bar, Wind riser magnet (2), Wire eye (4), Wire pad, Load pad, Ring magnet (34)"
@@ -25,7 +25,7 @@ Motors,"rubber sheet 0.5 mm, 100 x 500",0.8,sheets,Motors,1,Tank strap (2)
 Motors,rubber plug for a hole of 10 mm,13,pieces,Motors,13,"Riser (2), Smoke duct, Back channel"
 Motors,"shim rings 10 x 16 and shim sheet, a set",0.55,sets,Motors,1,"Press spring sleeve (4), Cut deck, Press deck, Coat deck, Grind deck, Wind deck, Join deck, Test deck"
 Motors,sealing washer M6,4,pieces,Motors,4,Cell cabinet
-Motors,dowel pin 4x12,14,pieces,Motors,24,"Wind riser, Force block foot, Grind stub M42, Join riser M42, Coil disc (2)"
+Motors,dowel pin 4x12,14,pieces,Motors,26,"Wind riser, Force block foot, Grind stub M42, Join riser M42, Coil disc (2)"
 Mill,"contact glue, 30 ml",4.5,ml,Mill,1,"Probe, Chip bin felt, Cabinet seal"
 Mill,"felt strip 14 x 2, self adhesive, 10 m",10,m,Mill,1,"Probe, Suction lid, Housing front, Housing left, Housing right, Housing roof, Housing low roof"
 Mill,"retaining compound 638, 10 ml",1.05,ml,Motors,1,"Clamp worm wheel (2), Arm lower bearing, Arm worm wheel, Arm upper bearing, Radiator fan wheel, Suction wheel"

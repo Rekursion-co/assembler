@@ -309,7 +309,7 @@ Force block foot,Force block post,stands on two pins Ø4
 Test deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Torque ring,Load plate,lies on it
 Torque disc,Torque ring,"lies on it, the weight of the motor holds it down"
-Load coupling,Load motor,clamped on the shaft
+Load hub,Load motor,glued on the shaft with retaining compound 638
 Load cell,Load seat,"stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail"
 Load pad,Load cell,"its recess sits on the button, a thin drop of epoxy. The ball of the plunger stands in its centre and does not dent the button"
 Load plunger,Torque disc,"thread M10, turned in until the arm touches the button and a strip of 0.25 mm just goes between arm and lip"
@@ -473,3 +473,8 @@ Ring magnet 33,Wind riser M20,"epoxy, 0.1 mm below its face"
 Ring magnet 34,Wind riser M20,"epoxy, 0.1 mm below its face"
 Wind riser M20,Wind riser M36,lies on it
 Claw set,Change box,lies in it
+Load hub pin,Load hub,"pressed in, 6 mm deep"
+Load hub pin 2,Load hub,"pressed in, 6 mm deep"
+Test hub M42,Load hub,"lies on it, the two pins turn it"
+Test hub M57,Cup foil M42 6,lies on it and keeps the foils flat
+Test hub M60,Cup foil M57 6,lies on it and keeps the foils flat

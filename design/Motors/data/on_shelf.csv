@@ -553,7 +553,7 @@ Torque sleeve,5763.4,406.4,0.0017
 Torque sleeve 2,5763.4,453.6,0.0017
 Torque sleeve 3,5810.6,406.4,0.0017
 Torque sleeve 4,5810.6,453.6,0.0017
-Load coupling,5787.0,430.0,0.05
+Load hub,5787.0,430.0,0.0244
 Test nest,5787.0,430.0,0.1492
 Contact post,5784.0,301.0,0.377
 Load seat,5786.1,342.8,0.1108
@@ -646,3 +646,6 @@ Test lead,5813.6,434.0,0.06
 Test nest pin,5787.0,404.0,0.0012
 Test nest pin 2,5787.0,456.0,0.0012
 Test plate M42,5787.0,430.0,0.0764
+Load hub pin,5787.0,419.0,0.0012
+Load hub pin 2,5787.0,441.0,0.0012
+Test hub M42,5787.0,430.0,0.0121

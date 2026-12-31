@@ -14,7 +14,9 @@ BUTTON, TALL = (
     'force button F1 44 N',
     4.95,
 )  # electronics/F1: its name in the shop list, and mm from its foot to its top
-LOOSE = r'(Grind stub|Join riser|Wind riser|Centring plug|Rotor arbor|Cup pin|Cup foil|Test plate|Claw set)\b.*'
+LOOSE = (
+    r'(Grind stub|Join riser|Wind riser|Centring plug|Rotor arbor|Cup pin|Cup foil|Test plate|Test hub|Claw set)\b.*'
+)
 
 
 def rd(p):
@@ -34,6 +36,7 @@ def read():
     return dict(
         shapes=dict(shapes),
         cellparts={r['name']: r for r in rd('Motors/data/parts.csv')},
+        screws=rd('Motors/data/screws.csv'),
         way=dict(way),
         stops=[r for r in rules if r['do'] in ('person', 'ask', 'count')],
         rules=rules,
@@ -266,9 +269,7 @@ def test(X, say, c, L, at, stop, job):
             say(c, 'no two pins hold its plate against turning')
         if abs(made['motor'][2] - face - (seat['z0'] - body['z0'])) > 0.01:
             say(c, 'its motor stands in the air at the test')
-        j, end = X['shapes']['Load coupling'][0], max(r['z1'] for r in X['shapes']['Load motor'])
-        if not end + 1 <= made['shaft'][2] <= j['z1'] - 7:
-            say(c, 'its shaft does not reach the coupling of the test, or it runs into the load motor')
+        coupling(X, say, c, f(front['shaft']), made['shaft'][2], face - (spigot['z1'] - spigot['z0']), hole)
     # the voltage at two speeds
     order = [at(w) for w in ('contacts', 'turns slowly', 'turns fast', 'contacts back')]
     rule = lambda what, do: [r for r in X['rules'] if r['do'] == do and re.fullmatch(r['what'] or '.*', what) and re.fullmatch(r['job'] or '.*', job)]  # fmt: skip
@@ -284,6 +285,36 @@ def test(X, say, c, L, at, stop, job):
             say(n, 'the test has no limits for its voltage')
         elif not max(f(q['less_torque_V']), f(q['weak_magnet_V'])) * (1 + f(q['error_pct']) / 100) < p['rise_low'] < f(q['rise_V']) < p['rise_high']:  # fmt: skip
             say(n, 'the test lets a motor pass that has a fifth less torque')
+
+
+def coupling(X, say, c, d, end, spigot, hole):
+    """Load motor, load hub, test hub, shaft of the motor. end: of the shaft of the motor under test, spigot: the lower end of its plate, hole: radius of the hole of the nest."""
+    S = X['shapes']
+    hubs = {n: middle(X, n) for n in S if n.startswith('Test hub')}
+    fits = [n for n, L in hubs.items() if L and abs(2 * L[0][4] - d) < 0.02]
+    if not fits or 'Load hub' not in S:
+        return say(c, 'no half coupling fits its shaft at the test')
+    cut = lambda n: [r for r in S[n] if r['what'] == 'cut']
+    solid = lambda n: [r for r in S[n] if r['what'] == 'add']
+    at, own = solid('Test hub M42')[0], solid(fits[0])[0]  # that one is drawn at its place, the others lie in the box
+    low, top = at['z0'], at['z0'] + own['z1'] - own['z0']
+    if not (end <= low + 0.6 and 0.5 <= spigot - top <= 2 and own['r'] < hole - 0.5):
+        say(c, 'its half coupling does not sit on its shaft, or it meets the plate or the nest')
+    if not any(r['shape'] == 'box' and r['x1'] - r['x0'] > own['r'] for r in cut(fits[0])) or not any(p['parts'] == fits[0] and p['size'] == 'M3' for p in X['screws']):  # fmt: skip
+        say(c, 'nothing clamps its half coupling on its shaft')
+    mid = solid('Load hub')[0]
+    bores = sorted((r for r in cut('Load hub') if abs(r['y0'] - mid['y0']) < 0.01), key=lambda r: r['r'])
+    load = [r for r in solid('Load motor') if r['shape'] == 'rod'][0]
+    if load['z1'] + 1 > end or abs(bores[0]['r'] - load['r']) > 0.01 or load['z1'] - max(bores[0]['z0'], min(r['z0'] for r in solid('Load hub'))) < 10:  # fmt: skip
+        say(c, 'the load hub does not hold on the load motor, or the two shafts meet')
+    if end < low - 0.05 and (bores[-1]['r'] < d / 2 + 0.3 or bores[-1]['z0'] > end - 0.5):
+        say(c, 'its shaft does not pass the load hub')
+    pins = [r for n in ('Load hub pin', 'Load hub pin 2') for r in S.get(n, [])]
+    holes = [r for r in cut(fits[0]) if r['shape'] == 'rod' and abs(r['y0'] - own['y0']) > 1]
+    if len(pins) != 2 or any(q['z1'] - low < 3 or not any(abs(abs(q['y0'] - mid['y0']) - abs(r['y0'] - own['y0'])) < 0.02 and 0.2 < r['r'] - q['r'] < 0.8 for r in holes) for q in pins):  # fmt: skip
+        say(c, 'no two pins turn its half coupling')
+    if not all('clamp the test hub' in r['say'].lower() for r in X['stops'] if r['what'] in ('motor goes to the test nest', 'motor comes from the bench')):  # fmt: skip
+        say(c, 'nobody is told to clamp the half coupling on its shaft')
 
 
 def buttons(X, say):
@@ -358,7 +389,10 @@ def store(X, say):
             continue
         inside = all(a[0] - 0.01 <= b[0] and b[1] <= a[1] + 0.01 for a, b in zip(box, side(n)))
         if (
-            re.fullmatch(LOOSE, n) and not inside and r['group'] == 'base' and n != 'Test plate M42'
+            re.fullmatch(LOOSE, n)
+            and not inside
+            and r['group'] == 'base'
+            and n not in ('Test plate M42', 'Test hub M42')
         ):  # that one lies on the nest
             say('box', f'{n} lies outside of the box')
         if r['make'] == 'buy' and not any(p['item'] == r['material'] and p['source'] for p in X['prices']):
@@ -461,6 +495,12 @@ def plants(plant):
     plant('a plate that is 1 mm too wide inside', shape('Test plate M57', 1, 'cut', x0=-1.0, x1=1.0), 'in the middle of the test')  # fmt: skip
     plant('a plate for another nest', shape('Test plate M60', r=0.2), 'hole of the test nest')
     plant('a plate that lies loose', gone('Test nest pin 2'), 'against turning')
+    plant('no half coupling of 14 mm', gone('Test hub M60'), 'no half coupling')
+    plant('a half coupling without its screw', lambda Y: Y.update(screws=[r for r in Y['screws'] if r['parts'] != 'Test hub M57']), 'nothing clamps')  # fmt: skip
+    plant('a half coupling that is 2 mm too high', shape('Test hub M57', z1=2.0), 'meets the plate')
+    plant('a load hub without its pins', gone('Load hub pin'), 'no two pins turn')
+    plant('a load motor with its whole shaft', shape('Load motor', 1, z1=6.7), 'two shafts meet')
+    plant('nobody puts the half coupling on', unsaid('motor comes from the bench', '(?i)test hub', 'coupling'), 'clamp the half coupling')  # fmt: skip
     plant('a motor that floats over its plate', shape('Test plate M20', 1, 'cut', z0=-1.0), 'stands in the air')
     plant('the M20 is never tested', lambda Y: Y['way'].pop('test M20'), 'never tests it')
     plant('nobody turns the shaft first', unsaid('motor comes from the bench', '(?i)turn its shaft by hand', 'look at it'), 'shaft by hand')  # fmt: skip

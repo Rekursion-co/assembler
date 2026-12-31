@@ -60,7 +60,7 @@ What a builder should know first:
 
 - **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 15 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
 - **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
-- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
+- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates and half couplings for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
@@ -75,7 +75,7 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 7,422 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
+| Does anything in the cell collide? | No, in 7,427 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |

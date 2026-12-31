@@ -1978,7 +1978,7 @@ def test(c):
         'base',
         [box(x - 28.2, x + 28.2, Y - 28.2, Y + 28.2, 928.7, 1003.7), rod('z', x, Y, 4, 1003.7, 1018)],
         'M57',
-        note='hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate',
+        note='hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate. Cut its shaft to 14.3 mm from the front face, a longer one meets the shaft of an M60F',
     )
     pl = c.add(
         'Load plate',
@@ -2014,8 +2014,17 @@ def test(c):
             c.names[pl]['cut'].append(rod('z', x + sx, Y + sy, 6, 1003, 1013))
             q = c.add('Torque sleeve', 'base', rod('z', x + sx, Y + sy, 4, 1003.7, 1016), 'bar', AL, note='all four alike within 0.02')  # fmt: skip
             c.screw('M5', 25, (x + sx, Y + sy, 1024), (0, 0, -1), [td, q, m], sink=3)
-    k = c.buy('Load coupling', 'load', rod('z', x, Y, 10, 1019, 1044), 'load coupling set')
-    c.hold(k, m, 'clamped on the shaft')
+    # a person clamps the upper half on the shaft of the motor outside of the cell, and it drops on the two pins of the lower one. So a motor needs no key in here, and a half millimetre beside the axis does no harm
+    k = c.add(
+        'Load hub',
+        'load',
+        [rod('z', x, Y, 10, 1006.5, 1025.5), rod('z', x, Y, 15, 1025.5, HUB - 1)],
+        'bar',
+        AL,
+        cut=[rod('z', x, Y, 4, 1005, 1021), rod('z', x, Y, 7.5, 1020, HUB)],
+        note='its small bore Ø8 H7, 11.5 mm long, goes on the shaft of the load motor. The wide one leaves room for the end of a long shaft',
+    )
+    c.hold(k, m, 'glued on the shaft with retaining compound 638')
     c.axis(
         'Test load',
         'load',
@@ -2636,7 +2645,13 @@ FOILS = dict(M42=6, M57=6)  # two sets each, those of the M42 fit the M42P
 CUP_PINS = dict(
     M42=20.0, M42P=8.0, M57=45.0
 )  # length of the pin that holds the loose cups in line under the press, shorter than they are high
-# mm that the front face of a motor stands over the test nest. Its shaft has to end between 1022 and 1037: the shaft of the load motor ends at 1018 and the coupling at 1044
+HUB, HUB_HIGH, HUB_PINS = (
+    1035.5,
+    8.5,
+    11.0,
+)  # mm: lower face and height of the half coupling on the shaft of a motor at the test, and its two holes beside the axis
+HUBS = dict(M42='M42, M42P, M36 and M20', M57='M57', M60='M60 and M60F')  # one for each shaft: 5, 8 and 14 mm
+# mm that the front face of a motor stands over the test nest. Its shaft has to end between 1020 and 1035.5: there the bore of the load hub ends, and the half coupling begins
 SEATS = dict(M42=6.0, M57=6.0, M60=10.0, M60F=10.0, M36=6.0, M20=-1.0)  # the M42P stands on the plate of the M42
 EDGE = 32.3  # mm from the middle of a test plate to its sides: the pad block begins at 32.5
 WALL = 2.0  # mm that the edge round a motor stands up. It centres the motor and holds it against its own drag
@@ -2725,6 +2740,23 @@ def test_plate(c, k, x, y, z, group, by):
     p = c.add(f'Test plate {k}', group, [rod('z', x, y, 19.45, z - 5, z), box(x - EDGE, x + EDGE, y - EDGE, y + EDGE, z, z + top)], 'mill', AL, cut=cut,
               note=f"for the {k}{' and the M42P' if k == 'M42' else ''}. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping")  # fmt: skip
     c.hold(p, by, 'its spigot sits in the hole, two pins Ø4 hold it' if by == 'Test nest' else 'lies on it')
+    return p
+
+
+def test_hub(c, k, x, y, z, group, by):
+    """The upper half of the coupling at the test. A screw across its slit clamps it on the shaft of a motor without a mark. z: its lower face."""
+    r, top = frame(k)['shaft'] / 2, z + HUB_HIGH
+    # the slit goes beyond the bore, so that the rest behind it bends
+    beyond = 5.0 if r < 5 else 3.0
+    cut = [
+        rod('z', x, y, r, z - 1, top + 1),
+        box(x - r - beyond, x + 16, y - 0.75, y + 0.75, z - 1, top + 1),
+        box(x + 6.3, x + 16, y - 16, y - 5, z - 1, top + 1),
+    ]
+    cut += [rod('z', x, y + s * HUB_PINS, 2.5, z - 1, top + 1) for s in (-1, 1)]
+    p = c.add(f'Test hub {k}', group, rod('z', x, y, 15, z, top), 'bar', AL, cut=cut, note=f'bore Ø{2 * r:g} H7 for the shaft of the {HUBS[k]}. Bore first, then the screw, the slit last')  # fmt: skip
+    c.screw('M3', 12, (x + 9.8, y - 5, z + HUB_HIGH / 2), (0, 1, 0), [p])
+    c.hold(p, by, 'lies on it, the two pins turn it' if by == 'Load hub' else 'lies on it and keeps the foils flat')
     return p
 
 
@@ -2840,6 +2872,14 @@ def loose(c):
         w = ring_for(c, f'Wind riser {k}', 'base', x, y, z + i * h, h, rod('z', x, y, frame(k)['pocket'], z + i * h - 1, z + i * h + h + 1), w if i else b, pins=(35, 0), material=AL, note='holds the stator by its rim, so that the needle can pass below it')  # fmt: skip
     q = c.buy('Claw set', 'base', box(x0 + 60, x0 + 120, y0 + 320, y0 + 370, z, z + 15), 'claw set M4', note='two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head')  # fmt: skip
     c.hold(q, b, 'lies in it')
+    # the coupling of the test, its two spare halves on the two piles of foils
+    for sy in (-HUB_PINS, HUB_PINS):
+        q = c.buy('Load hub pin', 'load', rod('z', xt, Y + sy, 2, HUB - 7, HUB + 5), 'dowel pin 4x12')
+        c.names['Load hub']['cut'].append(rod('z', xt, Y + sy, 2, HUB - 7.5, HUB))
+        c.hold(q, 'Load hub', 'pressed in, 6 mm deep')
+    test_hub(c, 'M42', xt, Y, HUB, 'load', 'Load hub')
+    test_hub(c, 'M57', x0 + 165, y0 + 350, z + FOILS['M42'] * FOIL, 'base', f"Cup foil M42 {FOILS['M42']}")
+    test_hub(c, 'M60', x0 + 215, y0 + 350, z + FOILS['M57'] * FOIL, 'base', f"Cup foil M57 {FOILS['M57']}")
 
 
 def build():
