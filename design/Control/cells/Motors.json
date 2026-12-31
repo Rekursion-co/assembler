@@ -805,7 +805,7 @@
 "hand/Runner Z":[0.0,26.0],
 "hand/Runner arm":[-10.6,26.0],
 "hand/Runner wrist":[-26.0,26.0],
-"hand/Runner finger 1":[-4.0,7.8]
+"hand/Runner finger 1":[-22.0,7.8]
 },
 "block":{
 "Press spring switch":["press/Press Z",164.0],

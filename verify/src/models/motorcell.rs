@@ -1223,7 +1223,7 @@ pub fn process(d: &Design, name: &str) -> f64 {
 /// Torque that the hardest move of each axis needs over what an unlucky motor of our own gives.
 fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
     let extra: HashMap<&str, f64> = // process force in N, or torque in Nm at the axis
-        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.203), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
+        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.203)].into(); // the small actuators have a check of their own, design/src/motorfit.py
     let heaviest = d.rows("Motors/data/pieces.csv").iter().map(|r| r.f("kg")).fold(0.0, f64::max);
     let mut slip = Worst::least();
     let low = margins(c, d, &|a| {
@@ -1231,10 +1231,18 @@ fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
         let kg = if hand { heaviest } else { 0.0 };
         (extra.get(a.name.as_str()).copied().unwrap_or(0.0), kg, None)
     });
-    // fingers: friction of the grip against weight and the fastest stop
-    let grip = 34.0;
+    // fingers: friction of the grip against weight and the fastest stop. One small actuator pushes the first rack, and a pinion gives half of it to the second one
+    let small = d.rows("Motors/inputs/small_limits.csv");
+    let push = small.iter().find(|r| &r["actuator"] == "A15").expect("an A15").f("force_N");
+    let grip = (push - 1.0) * 0.9 / 2.0; // 1 N rubs in the rail, the teeth give 0.9. Assumption
+    let moves = d.rows("Motors/data/moves.csv");
+    let pieces = d.rows("Motors/data/pieces.csv");
+    let heaviest = (moves.iter().filter(|r| &r["act"] == "take" && &r["by"] == "hand"))
+        .flat_map(|r| pieces.iter().filter(move |q| q["motor"] == r["motor"] && q["piece"] == r["piece"]))
+        .map(|r| r.f("kg"))
+        .fold(0.0, f64::max);
     let stop = (9.81f64.powi(2) + 1.5f64.powi(2)).sqrt();
-    slip.see(2.0 * 0.25 * grip / (heaviest * stop), format!("{heaviest:.2} kg, {grip} N"));
+    slip.see(2.0 * 0.25 * grip / (heaviest * stop), format!("{heaviest:.2} kg, {grip:.0} N at each finger"));
     vec![
         least(
             "motorcell.torque",
@@ -1247,14 +1255,14 @@ fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
         .basis("masses of data/parts.csv, speeds of data/axes.csv, curves of data/motors.csv"),
         least(
             "motorcell.grip_force",
-            "Friction of the fingers over the weight of the heaviest motor",
+            "Friction of the fingers over the weight of the heaviest piece that the hand carries",
             slip.value(),
             "x",
             1.05,
         )
         .worst(slip.at)
         .basis("friction 0.25 of rubber pads on steel, both fingers")
-        .note("The fingers also reach under the flange of motors with a brake"),
+        .note("The push of the actuator comes from a simulation. Nobody has tried it, and the reserve is small"),
     ]
 }
 

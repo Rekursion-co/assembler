@@ -1337,7 +1337,7 @@ def coat(c):
     # carriers: plugs that keep the bore free of powder, with a handle that stays above the pot
     ledges = [box(x - 55, 5030, y0, y1, DECK, 989) for y0, y1 in ((489.5, 497.5), (572.5, 580.5))]
     notches = [rod('y', a, 989, 2.1, 488, 582) for a in CARRIERS]
-    rack = c.add('Carrier rack', 'base', [box(x - 55, 5030, 497.5, 572.5, DECK, 939), *ledges], 'mill', 'POM-C', cut=[*holes, *notches], note='each carrier hangs with its cross rod in two notches')  # fmt: skip
+    rack = c.add('Carrier rack', 'base', [box(x - 55, 5030, 497.5, 572.5, DECK, 939), *ledges], 'mill', AL, cut=[*holes, *notches], note='each carrier hangs with its cross rod in two notches. It comes hot from the oven')  # fmt: skip
     for dx in (4918.0, 4998.0):  # from above, so that the thread lies in the deck and not in plastic
         for y in (517, 553):
             c.screw('M4', 16, (dx, y, 939), (0, 0, -1), [rack, d], sink=4)
@@ -1362,8 +1362,8 @@ def coat(c):
                 rod('y', a, 989, 2, RACK_Y - 46, RACK_Y + 46),
             ],
             'bar',
-            'PTFE',
-            note='one for each bore',
+            AL,  # rubber slides on PTFE, and the fingers hold a stack of 0.72 kg by this head
+            note='one for each bore. Head knurled. Spray the lower 60 mm with PTFE, again as soon as powder sticks to it',
         )
         c.hold(k, rack, 'its cross rod lies in two notches of 4.2 mm')
 
@@ -2453,9 +2453,9 @@ def runner(c):
     rail = c.buy('Hand rail', 'hand', box(tip - 52, tip + 52, PIVOT - 4.5, PIVOT + 4.5, h - 14.5, h - 8), 'rail MGN9')
     for dx in (-45, -20, 20, 45):
         c.screw('M3', 10, (tip + dx, PIVOT, h - 14.5), (0, 0, 1), [rail, palm], sink=3.5)
-    act = c.buy('Hand drive', 'hand', box(tip - 31, tip + 51, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15')
-    c.screw('M3', 12, (tip - 20, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
-    c.screw('M3', 12, (tip + 40, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    act = c.buy('Hand drive', 'hand', box(tip - 29, tip + 53, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15', note='saw 4 mm off the thread M4 of its rod')  # so its rear end passes the magnet of the door, and its rod stays inside the laser box
+    c.screw('M3', 12, (tip - 18, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    c.screw('M3', 12, (tip + 42, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
     post = c.add('Pinion post', 'hand', [rod('z', tip, PIVOT - 19, 3.5, h - 17.8, h - 8), rod('z', tip, PIVOT - 19, 2, h - 23, h - 17.8)], 'turn', 'C45')  # fmt: skip
     pinion = c.add('Hand pinion', 'hand', rod('z', tip, PIVOT - 19, 4, h - 22.8, h - 18), 'turn', 'bronze', cut=rod('z', tip, PIVOT - 19, 2.02, h - 24, h - 17),
                    note='module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø4 F7, grease. Turned and milled tooth by tooth')  # fmt: skip
@@ -2489,14 +2489,14 @@ def runner(c):
         rk = c.add(
             'Hand rack', f'finger {i}',
             [
-                box(*sorted((tip + s * 39, tip + s * (61 if i == 1 else 51))), PIVOT + teeth[0], PIVOT + 11.5, h - 27, h - 24),
+                box(*sorted((tip + s * 39, tip + s * (57 if i == 1 else 51))), PIVOT + teeth[0], PIVOT + 11.5, h - 27, h - 24),
                 box(*sorted((tip + s * 51, tip - s * 11)), PIVOT + teeth[0], PIVOT + teeth[1], h - 23, h - 18),
                 box(*sorted((tip + s * 39, tip + s * 51)), PIVOT + teeth[0], PIVOT + teeth[1], h - 24, h - 23),
-                *([box(tip - 61, tip - 57, PIVOT + 6, PIVOT + 25, h - 27, h - 13)] if i == 1 else []),
+                *([box(tip - 57, tip - 53, PIVOT + 6, PIVOT + 25, h - 27, h - 13)] if i == 1 else []),
             ],
             'mill', 'C45',
-            cut=rod('x', PIVOT + 19.5, h - 18.5, 2.15, tip - 62, tip - 56) if i == 1 else (),
-            note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive ends in its upright lug with a nut M4 on each side: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
+            cut=rod('x', PIVOT + 19.5, h - 18.5, 1.65, tip - 58, tip - 52) if i == 1 else (),
+            note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, with thread lock: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
         )  # fmt: skip
         for y_ in (PIVOT - 7, PIVOT + 5):
             c.screw('M3', 8, (tip + s * 47.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)

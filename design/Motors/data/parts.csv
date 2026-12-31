@@ -285,12 +285,12 @@ no,name,group,make,material,size,kg,usd,note
 284,Heater 7,base,buy,heater cartridge,9.9x9.9x60,0.03,1.5,
 285,Heater 8,base,buy,heater cartridge,9.9x9.9x60,0.03,1.5,
 286,Oven thermocouple,base,buy,thermocouple,3x3x64,0.01,2.4,
-287,Carrier rack,base,mill,POM-C,155x91x62,0.2675,,each carrier hangs with its cross rod in two notches
+287,Carrier rack,base,mill,EN AW-6082,155x91x62,0.5122,,each carrier hangs with its cross rod in two notches. It comes hot from the oven
 288,Strip nest,base,mill,C45,64x62x58,1.8066,,magnets hold a stack while its plug goes in or out
-289,Carrier,carrier 1,bar,PTFE,28x92x100,0.0705,,one for each bore
-290,Carrier 2,carrier 2,bar,PTFE,28x92x100,0.0705,,one for each bore
-291,Carrier 3,carrier 3,bar,PTFE,28x92x100,0.0705,,one for each bore
-292,Carrier 4,carrier 4,bar,PTFE,28x92x100,0.0705,,one for each bore
+289,Carrier,carrier 1,bar,EN AW-6082,28x92x100,0.0865,,"one for each bore. Head knurled. Spray the lower 60 mm with PTFE, again as soon as powder sticks to it"
+290,Carrier 2,carrier 2,bar,EN AW-6082,28x92x100,0.0865,,"one for each bore. Head knurled. Spray the lower 60 mm with PTFE, again as soon as powder sticks to it"
+291,Carrier 3,carrier 3,bar,EN AW-6082,28x92x100,0.0865,,"one for each bore. Head knurled. Spray the lower 60 mm with PTFE, again as soon as powder sticks to it"
+292,Carrier 4,carrier 4,bar,EN AW-6082,28x92x100,0.0865,,"one for each bore. Head knurled. Spray the lower 60 mm with PTFE, again as soon as powder sticks to it"
 293,Grind deck,base,mill,EN AW-6082,190x500x12,3.078,,
 294,Grind Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
 295,Grind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,its shaft cut to 20 mm
@@ -625,13 +625,13 @@ no,name,group,make,material,size,kg,usd,note
 624,Palm,hand,mill,EN AW-6082,104x52x8,0.1154,,"the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires"
 625,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
 626,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
-627,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,
+627,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,saw 4 mm off the thread M4 of its rod
 628,Pinion post,hand,turn,C45,7x7x15,0.0035,,
 629,Hand pinion,hand,turn,bronze,8x8x4.8,0.0016,,"module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø4 F7, grease. Turned and milled tooth by tooth"
 630,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
 631,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
 632,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
-633,Hand rack,finger 1,mill,C45,72x40x14,0.0291,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive ends in its upright lug with a nut M4 on each side: set it so that the fingers are shut 0.1 before the rod is in"
+633,Hand rack,finger 1,mill,C45,68x40x14,0.0268,,"teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, with thread lock: set it so that the fingers are shut 0.1 before the rod is in"
 634,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
 635,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
 636,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
