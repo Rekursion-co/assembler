@@ -71,10 +71,10 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.4 days |
+| How long does it take for one line? | 130 hours, or 6.6 days, day and night. The line is planned for 28.4 days |
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
-| How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
-| Does anything collide? | No. 1,725 lists for real parts with 716,089 moves were checked. A second program played ten of the hardest again |
+| How much of the measuring does it take over? | 238 of 1,091 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
+| Does anything collide? | No. 1,724 lists for real parts with 706,331 moves were checked. A second program played ten of the hardest again |
 | Does the camera find a part? | In 29 of 36 drawn trays, at most 0.04 mm and 0.1 degrees off. It gave the other 7 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
@@ -89,14 +89,14 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | | US$ |
 |---|---:|
 | The cell, with freight and 20 % reserve | 4,960 |
-| Pay that one line saves | 880, give or take 330 |
+| Pay that one line saves | 1,660, give or take 350 |
 | Cutters, brushes and filters for one line | 550 |
 
-**So it does not pay for itself with the first line. It needs about 15 lines.** The line is ready at the same time, after 28.4 days in 19 of 20 plans. Earlier plans of the line gave a saving of US$1,190 to 2,190. So this number moves more with each change of the plan than the scatter of its own runs shows, and nobody should count on it. An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
+**So it does not pay for itself with the first line. It needs about five lines.** The line is ready at the same time, after 28.3 days in 19 of 20 plans. Earlier plans of the line gave a saving of US$880 to 2,190. So this number moves more with each change of the plan than the scatter of its own runs shows, and nobody should count on it. An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
 
 What it is still good for:
 
-- **873 pieces that nobody has to file alone.** Without the cell a person needs about 44 hours for them and for 226 measurements. With it, 12 hours of loading and finishing stay.
+- **884 pieces that nobody has to file alone.** Without the cell a person needs about 45 hours for them and for 238 measurements. With it, 12 hours of loading and finishing stay.
 - **Measuring to a few micrometres**, without a person who has learned it.
 - **The same chamfer every time**, also at night.
 

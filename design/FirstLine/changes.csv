@@ -11,8 +11,10 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,CRBH258AUUT1,-2,-60.00,-82.08,"only for E-Metrology, E-Rotary"
 "19 places wait whose job a cell does, or that nothing uses",order,ITS-LS2924B-D-24VDC,-8,-95.44,-130.56,only for N02-D
 "19 places wait whose job a cell does, or that nothing uses",order,606ZZ,-9,-1.71,-2.34,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
-"19 places wait whose job a cell does, or that nothing uses",order,BCUC-706-DF,-38,-98.42,-134.64,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06"
+"19 places wait whose job a cell does, or that nothing uses",order,BCUC-706-DF,-46,-119.14,-162.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,BCUC-708-DB,-5,-26.35,-36.05,"only for N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-98,-2,-67.42,-92.23,only for N18
+"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-109,-2,-67.42,-92.23,only for N18
 "19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-148,-1,-33.71,-46.12,only for E-Linear
 "19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-158,-2,-67.42,-92.23,only for H-Mill-drill
 "19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-185,-1,-33.71,-46.12,only for C-Offline-controls
@@ -28,19 +30,19 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L136,-1,-46.33,-63.38,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-500-GA,-0.363,-3.38,-4.63,"only for H-Datum-fixture, N15"
 "19 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-1000-GA,-1.207,-22.52,-30.80,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d5,-34,-64.94,-88.84,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d5,-38,-72.58,-99.29,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d8,-14,-21.56,-29.49,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, N05, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CCLD-S1W-DF-1.0-20-B10-B10,-3,-6.72,-9.19,"only for N05, N06"
 "19 places wait whose job a cell does, or that nothing uses",order,CCLU-C2-C-1.0-20-B8-B-P8,-2,-11.35,-15.53,"only for H-Datum-fixture, N15"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-141,-5,-1.80,-2.46,"only for E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-144,-5,-1.80,-2.46,"only for C-Forge-verification, C-Offline-controls, N06"
+"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-144,-7,-2.52,-3.45,"only for C-Forge-verification, C-Offline-controls, N06, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-156,-7,-2.52,-3.45,"only for C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-168,-5,-1.80,-2.46,"only for E-Linear, N05, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-174,-2,-0.72,-0.98,"only for C-Forge-verification, N15"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e5,-7,-19.11,-26.14,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill"
+"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e5,-9,-24.57,-33.61,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e6,-2,-5.46,-7.47,"only for N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d8-e8,-12,-32.76,-44.82,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D25-d5-e8,-7,-21.76,-29.77,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Finishing, N05"
+"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D25-d5-e8,-9,-27.98,-38.28,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Finishing, N05, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-150-A1-F0,-1,-55.00,-75.24,only for N05
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-500-A1-F0,-1,-81.52,-111.52,only for S-Dry-exchange
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-600-A1-F0,-2,-184.30,-252.12,"only for H-Datum-fixture, S-Service-cassette"
@@ -50,7 +52,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F0,-3,-198.09,-270.99,"only for C-Forge-verification, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F5,-2,-132.06,-180.66,"only for E-Metrology, E-Rotary"
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F0,-1,-71.56,-97.89,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F5,-4,-286.24,-391.58,"only for A-Regrip-cradle, E-Winder, H-Finishing"
+"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F5,-6,-429.36,-587.36,"only for A-Regrip-cradle, E-Winder, H-Finishing, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-500-A1-F0,-1,-81.52,-111.52,only for C-Offline-controls
 "19 places wait whose job a cell does, or that nothing uses",order,SR1-500,-0.78,-44.30,-60.60,only for N05
 "19 places wait whose job a cell does, or that nothing uses",order,1266240,-7,-122.53,-167.62,"only for C-Offline-controls, S-Service-cassette"
@@ -58,11 +60,11 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,ILD1220-10,-3,-1506.71,-2061.18,only for E-Metrology
 "19 places wait whose job a cell does, or that nothing uses",order,0906-0-15-20-76-14-11-0,-8,-4.67,-6.39,only for C-Forge-verification
 "19 places wait whose job a cell does, or that nothing uses",order,D2MQ-1,-74,-203.50,-278.39,"only for N02-D, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,E2S-W15 1M,-5,-136.76,-187.09,"only for A-Regrip-cradle, N15"
+"19 places wait whose job a cell does, or that nothing uses",order,E2S-W15 1M,-7,-191.46,-261.92,"only for A-Regrip-cradle, N15, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,F03-16PE,-1,-25.79,-35.28,only for N15
 "19 places wait whose job a cell does, or that nothing uses",order,DEV-16771,-2,-68.65,-93.92,only for C-Forge-verification
 "19 places wait whose job a cell does, or that nothing uses",order,EX-14A-PN,-5,-103.70,-141.86,"only for C-Offline-controls, H-Mill-drill, N05, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,EX-19B-PN,-8.5,-220.42,-301.54,"only for N02-D, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,EX-19B-PN,-9.5,-246.35,-337.01,"only for N02-D, N18, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,HG-C1030-P,-5,-1256.80,-1719.30,"only for C-Forge-verification, H-Datum-fixture, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",order,RADXA-X4,-1,-142.63,-195.11,only for C-Offline-controls
 "19 places wait whose job a cell does, or that nothing uses",order,SC1111,-1,-105.15,-143.85,only for C-Offline-controls
@@ -70,7 +72,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,7001 CDGA/P4A,-2,-9.08,-12.42,only for H-Mill-drill
 "19 places wait whose job a cell does, or that nothing uses",order,7008 CDGA/P4A,-2,-65.48,-89.57,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",order,10.01.01.00158,-4,-26.04,-35.62,only for H-Datum-fixture
-"19 places wait whose job a cell does, or that nothing uses",order,EG17-G5,-4,-117.04,-160.11,"only for E-Winder, N05, N06"
+"19 places wait whose job a cell does, or that nothing uses",order,EG17-G5,-5,-146.30,-200.14,"only for E-Winder, N05, N06, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,MGL17-G5,-2,-26.00,-35.57,"only for H-Datum-fixture, N15"
 "19 places wait whose job a cell does, or that nothing uses",order,FX293X-040B-0010-L,-1,-20.45,-27.98,only for E-Winder
 "19 places wait whose job a cell does, or that nothing uses",order,FX293X-100A-0050-L,-10,-204.50,-279.76,"only for E-Linear, N06, N15, S-Service-cassette"
@@ -78,23 +80,25 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,DRV5055A4QLPG,-4,-2.66,-3.63,"only for C-Offline-controls, E-Linear, E-Rotary"
 "19 places wait whose job a cell does, or that nothing uses",order,NAT6.0AM,-2,-44.07,-60.29,only for N15
 "19 places wait whose job a cell does, or that nothing uses",order,IMX335-USB,-11,-538.67,-736.90,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,DPS-301,-2,-40.00,-54.72,only for H-Finishing
+"19 places wait whose job a cell does, or that nothing uses",order,DPS-301,-3,-60.00,-82.08,"only for H-Finishing, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,688ZZ,-24,-3.36,-4.60,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,nut M6x0.75 DIN 934,-19,-6.23,-8.52,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06"
+"19 places wait whose job a cell does, or that nothing uses",order,nut M6x0.75 DIN 934,-23,-7.54,-10.31,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,nut M8x1 DIN 934,-2,-1.24,-1.70,"only for N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,retaining ring 6 DIN 471,-9,-0.13,-0.17,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
 "19 places wait whose job a cell does, or that nothing uses",order,retaining ring 8 DIN 471,-1,-0.01,-0.02,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 10642,-36,-2.80,-3.83,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 4762,-48,-3.73,-5.11,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning, N06"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x12 ISO 4762,-88,-6.85,-9.37,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x25 ISO 10642,-24,-1.87,-2.55,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x8 ISO 4762,-36,-2.80,-3.83,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 10642,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 4762,-56,-4.36,-5.96,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning, N06, N18"
+"19 places wait whose job a cell does, or that nothing uses",order,screw M3x12 ISO 4762,-96,-7.47,-10.22,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,screw M3x25 ISO 10642,-26,-2.02,-2.77,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,screw M3x8 ISO 4762,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,screw M4x10 ISO 4762,-48,-3.73,-5.11,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",order,screw M5x16 ISO 4762,-8,-0.62,-0.85,"only for H-Finishing, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",order,MGN12 rail 374 mm,-1,-9.22,-12.61,only for N15
 "19 places wait whose job a cell does, or that nothing uses",order,MGN12H carriage,-1,-0.80,-1.09,only for N15
 "19 places wait whose job a cell does, or that nothing uses",order,MGN15 rail 637 mm,-2,-30.32,-41.48,only for N06
 "19 places wait whose job a cell does, or that nothing uses",order,MGN15H carriage,-2,-0.00,-0.00,only for N06
+"19 places wait whose job a cell does, or that nothing uses",order,MGN5 rail 48 mm,-2,-7.17,-9.81,only for N18
+"19 places wait whose job a cell does, or that nothing uses",order,MGN5C carriage,-2,-0.00,-0.00,only for N18
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 100 mm,-1,-4.66,-6.37,only for E-Linear
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 107 mm,-2,-9.51,-13.01,only for H-Mill-drill
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 108 mm,-1,-5.21,-7.13,only for H-Datum-fixture
@@ -111,10 +115,12 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 52 mm,-1,-4.02,-5.50,only for H-Finishing
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 55 mm,-2,-8.11,-11.10,only for E-Metrology
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 56 mm,-1,-4.51,-6.17,only for H-Mill-drill
+"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 61 mm,-1,-4.14,-5.66,only for N18
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 66 mm,-2,-9.29,-12.71,only for E-Rotary
 "19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 69 mm,-1,-4.24,-5.80,only for S-Service-cassette
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9C carriage,-22,-5.33,-7.29,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, H-Finishing, H-Mill-drill, H-Turning, N06, N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9H carriage,-5,-0.00,-0.00,"only for E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill"
+"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 72 mm,-1,-4.73,-6.47,only for N18
+"19 places wait whose job a cell does, or that nothing uses",order,MGN9C carriage,-23,-5.57,-7.62,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, H-Finishing, H-Mill-drill, H-Turning, N06, N15, N18, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",order,MGN9H carriage,-6,-0.00,-0.00,"only for E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N18"
 "19 places wait whose job a cell does, or that nothing uses",order,MGMN200-G,-1,-7.95,-10.88,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",order,LED-BAR-28,-3,-17.50,-23.95,"only for N05, N20"
 "19 places wait whose job a cell does, or that nothing uses",order,Q-20-20-10-N,-1,-6.19,-8.46,only for E-Linear
@@ -122,9 +128,9 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,DDR-15G-5,-8,-150.04,-205.26,"only for C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, N06, N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,25821,-14,-349.86,-478.61,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Turning, N06, N15, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,26211,-6,-113.82,-155.71,"only for A-Regrip-cradle, C-Forge-verification, E-Winder, N06, N15, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,RS485 terminal block,-18,-38.47,-52.63,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,26244,-23,-525.91,-719.44,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,"feed terminal pair, 24 V lamp",-18,-38.47,-52.63,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,RS485 terminal block,-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,26244,-24,-548.77,-750.72,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,"feed terminal pair, 24 V lamp",-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,"4-channel load cell transmitter, RS485",-1,-57.95,-79.28,only for C-Forge-verification
 "19 places wait whose job a cell does, or that nothing uses",control,"unmanaged 8 port switch, 24 V",-3,-33.06,-45.23,"only for C-Forge-verification, C-Offline-controls, N05"
 "19 places wait whose job a cell does, or that nothing uses",control,Modbus RTU Relay (D),-5,-166.45,-227.70,"only for C-Offline-controls, H-Datum-fixture, H-Finishing, N02-D, S-Service-cassette"
@@ -134,37 +140,37 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,drawing in README,-2,-26.26,-35.93,"only for H-Datum-fixture, H-Finishing"
 "19 places wait whose job a cell does, or that nothing uses",control,VT307V-5G1-01,-2,-64.24,-87.88,"only for H-Datum-fixture, H-Finishing"
 "19 places wait whose job a cell does, or that nothing uses",control,17HS08-1004-ME1K,-2,-36.00,-49.25,"only for E-Metrology, E-Rotary"
-"19 places wait whose job a cell does, or that nothing uses",control,17HS19-2004-ME1K,-8,-150.00,-205.20,"only for A-Regrip-cradle, E-Winder, N06, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,17HS19-2004-ME1K,-18,-337.50,-461.70,"only for A-Regrip-cradle, E-Winder, N06, N18, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,42CME06,-22,-491.92,-672.95,"only for C-Forge-verification, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N20, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,42CME08-BZ,-23,-1221.76,-1671.37,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,42CME08-BZ,-30,-1593.60,-2180.04,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm,-1,-38.77,-53.04,only for H-Finishing
 "19 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm with brake,-1,-90.00,-123.12,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2A1-M17,-1,-112.94,-154.51,only for H-Mill-drill
 "19 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2B1-M17,-1,-134.42,-183.88,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",control,CS-3MB,-2,-27.62,-37.78,"only for A-Regrip-cradle, N15"
 "19 places wait whose job a cell does, or that nothing uses",control,A6-5M,-1,-16.24,-22.22,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",control,CS-5M,-15,-168.15,-230.03,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,CS-5MB,-12,-220.08,-301.08,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, H-Mill-drill, N15, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",control,CS-10M,-18,-206.01,-281.82,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N20, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-5M,-19,-212.99,-291.37,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N18, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-5MB,-14,-256.77,-351.26,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, H-Mill-drill, N15, N18, S-Dry-exchange"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-10M,-24,-274.68,-375.76,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,A6-10MB,-1,-27.62,-37.79,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-10,-145.41,-198.92,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-7,-795.13,-1087.74,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-15,-218.12,-298.39,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-10,-1135.90,-1553.91,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N18, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,PR08-2DP,-1,-21.87,-29.92,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-55,-119.73,-163.79,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-62,-134.97,-184.64,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,"USB cable 3 m, thin",-11,-33.61,-45.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,pressure switch 20-200 Pa,-5,-144.00,-196.99,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,power cable 4 x 0.75 mm2,-98.56,-92.59,-126.66,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,earth wire 6 mm2,-156.09,-185.40,-253.63,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,ring lug M6 6 mm2,-100,-22.31,-30.52,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-40.194,-12.44,-17.02,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-18,-303.40,-415.05,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.238,-263.41,-360.35,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
-"19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-13.083,-169.64,-203.56,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,pressure switch 20-200 Pa,-6,-172.80,-236.39,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
+"19 places wait whose job a cell does, or that nothing uses",control,power cable 4 x 0.75 mm2,-108.02,-101.47,-138.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,earth wire 6 mm2,-167.2,-198.60,-271.69,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,ring lug M6 6 mm2,-104,-23.20,-31.74,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-43.505,-13.47,-18.43,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-19,-320.26,-438.11,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.286,-316.09,-432.42,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
+"19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-24.181,-313.54,-376.24,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
 "19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-295.822,-1553.42,-1864.10,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-196.37,-942.07,-1130.48,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,S275JR,-24.225,-46.49,-55.78,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-443.243,-2327.56,-2793.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-203.522,-976.38,-1171.65,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,S275JR,-208.895,-400.87,-481.04,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,POM-C natural,-7.794,-167.96,-201.56,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Winder, H-Turning, N02-D, N15, N20, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.438,-54.36,-65.23,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
 "19 places wait whose job a cell does, or that nothing uses",material,G10/FR-4 glass laminate,-0.168,-56.57,-67.88,"only for C-Forge-verification, E-Linear, E-Rotary, E-Winder"
@@ -174,7 +180,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,polycarbonate sheet,-6.577,-63.66,-76.39,"only for H-Turning, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x10,-4,-0.31,-0.37,only for E-Linear
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x5,-16,-1.24,-1.49,"only for E-Rotary, N06, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x6,-8,-0.62,-0.75,only for N20
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x6,-12,-0.93,-1.12,"only for N18, N20"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x8,-10,-0.78,-0.93,"only for H-Turning, N20"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2x5,-4,-0.31,-0.37,only for N20
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x10,-7,-0.54,-0.65,only for C-Forge-verification
@@ -185,10 +191,12 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x16,-8,-0.62,-0.75,"only for E-Winder, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x20,-48,-3.73,-4.48,only for N02-D
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x25,-2,-0.16,-0.19,only for A-Regrip-cradle
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x35,-2,-0.16,-0.19,only for N18
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x8,-7,-0.54,-0.65,"only for C-Offline-controls, E-Linear, E-Winder, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M5x16,-32,-2.49,-2.99,"only for N02-D, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M5x16,-56,-4.36,-5.23,"only for N02-D, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M6x16,-16,-1.24,-1.49,only for N18
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x10,-10,-0.78,-0.93,"only for H-Mill-drill, N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x12,-27,-2.10,-2.52,"only for A-Regrip-cradle, H-Mill-drill, N02-D, N20"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x12,-31,-2.41,-2.89,"only for A-Regrip-cradle, H-Mill-drill, N02-D, N18, N20"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x30,-4,-0.31,-0.37,only for N06
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x5,-2,-0.16,-0.19,only for E-Rotary
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x6,-56,-4.36,-5.23,"only for E-Rotary, H-Mill-drill, N02-D"
@@ -198,33 +206,35 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x6,-2,-0.16,-0.19,only for N15
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x8,-20,-1.56,-1.87,"only for H-Mill-drill, N05"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-42,-3.27,-3.92,"only for E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N15"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-145,-11.28,-13.54,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-171,-13.30,-15.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x16,-33,-2.57,-3.08,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x25,-3,-0.23,-0.28,only for N18
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x6,-2,-0.16,-0.19,only for E-Metrology
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-9,-0.70,-0.84,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-388,-30.19,-36.22,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-125,-9.72,-11.67,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-309,-24.04,-28.85,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-195,-15.17,-18.21,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N20, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-462,-35.94,-43.13,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-132,-10.27,-12.32,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-323,-25.13,-30.16,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-241,-18.75,-22.50,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-3,-0.23,-0.28,"only for A-Regrip-cradle, N15"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-65,-5.06,-6.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-69,-5.37,-6.44,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-96,-7.47,-8.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-74,-5.76,-6.91,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-156,-12.14,-14.56,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x120,-2,-0.16,-0.19,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-304,-23.65,-28.38,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-335,-26.06,-31.28,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-148,-11.51,-13.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x55,-4,-0.31,-0.37,only for H-Mill-drill
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x8,-1,-0.08,-0.09,only for N18
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M6x25,-2,-0.16,-0.19,only for S-Service-cassette
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M3x10,-8,-0.62,-0.75,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x12,-14,-1.09,-1.31,"only for H-Turning, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M5x16,-10,-0.78,-0.93,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,S275JR,-0.282,-0.54,-0.65,"only for H-Turning, N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-122.727,-588.77,-706.52,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-134.195,-643.79,-772.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,steel,-5.821,-26.64,-31.97,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 6 options that only other products need are left out,order,Actuonix L12-30-50-12-I,-4,-320.00,-437.76,"only for C-Dry-pattern-bench, E-Storage"
 6 options that only other products need are left out,order,CA2-B0-34-650-322-C,-2,-37.60,-51.44,only for E-Distribution
@@ -341,8 +351,8 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 6 options that only other products need are left out,material,aluminium bar,-40.518,-194.38,-233.26,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,steel,-0.15,-0.69,-0.82,"only for C-Receiver-adapter, E-Distribution, L-Recovery-bench"
 "Motor cell, and the motors that it makes",control,42CME06,-28,-626.08,-830.18,the motor cell makes M42
-"Motor cell, and the motors that it makes",control,42CME08-BZ,-63,-3346.56,-4437.54,the motor cell makes M42B
-"Motor cell, and the motors that it makes",control,17HS19-2004-ME1K,-28,-525.00,-696.15,the motor cell makes M42
+"Motor cell, and the motors that it makes",control,42CME08-BZ,-56,-2974.72,-3944.48,the motor cell makes M42B
+"Motor cell, and the motors that it makes",control,17HS19-2004-ME1K,-18,-337.50,-447.52,the motor cell makes M42
 "Motor cell, and the motors that it makes",control,57 mm 2 Nm with brake,-4,-360.00,-477.36,the motor cell makes M57B
 "Motor cell, and the motors that it makes",control,23HS30-5004-ME1K,-5,-120.70,-160.05,the motor cell makes M57
 "Motor cell, and the motors that it makes",control,NEMA 8 hollow shaft,-1,-39.50,-52.38,the motor cell makes M20
@@ -361,21 +371,21 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",order,614NHH,-1,-51.45,-68.22,the motor cell makes M36F
 "Motor cell, and the motors that it makes",control,YJ61-16,-1,-22.69,-30.09,the motor cell makes M36F
 "Motor cell, and the motors that it makes",order,EPG02,-4,-511.12,-677.75,the motor cell makes A15G
-"Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",193.881,853.08,1131.18,
-"Motor cell, and the motors that it makes",own motors,enamelled copper wire,5.215,108.47,143.83,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M42,60.48,12.70,16.84,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M42,60.48,117.33,155.58,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M42,60.48,32.66,43.31,
-"Motor cell, and the motors that it makes",own motors,caps for motor M42,60.48,42.34,56.14,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M42,60.48,275.79,365.70,
-"Motor cell, and the motors that it makes",own motors,other for motor M42,60.48,36.29,48.12,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M42B,68.04,14.29,18.95,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M42B,68.04,132.00,175.03,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M42B,68.04,36.74,48.72,
-"Motor cell, and the motors that it makes",own motors,caps for motor M42B,68.04,68.04,90.22,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M42B,68.04,310.26,411.41,
-"Motor cell, and the motors that it makes",own motors,brake for motor M42B,68.04,265.36,351.86,
-"Motor cell, and the motors that it makes",own motors,other for motor M42B,68.04,47.63,63.15,
+"Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",174.179,766.39,1016.23,
+"Motor cell, and the motors that it makes",own motors,enamelled copper wire,4.664,97.01,128.63,
+"Motor cell, and the motors that it makes",own motors,bearings for motor M42,49.68,10.43,13.83,
+"Motor cell, and the motors that it makes",own motors,magnets for motor M42,49.68,96.38,127.80,
+"Motor cell, and the motors that it makes",own motors,shaft for motor M42,49.68,26.83,35.57,
+"Motor cell, and the motors that it makes",own motors,caps for motor M42,49.68,34.78,46.11,
+"Motor cell, and the motors that it makes",own motors,electronics for motor M42,49.68,226.54,300.39,
+"Motor cell, and the motors that it makes",own motors,other for motor M42,49.68,29.81,39.53,
+"Motor cell, and the motors that it makes",own motors,bearings for motor M42B,60.48,12.70,16.84,
+"Motor cell, and the motors that it makes",own motors,magnets for motor M42B,60.48,117.33,155.58,
+"Motor cell, and the motors that it makes",own motors,shaft for motor M42B,60.48,32.66,43.31,
+"Motor cell, and the motors that it makes",own motors,caps for motor M42B,60.48,60.48,80.20,
+"Motor cell, and the motors that it makes",own motors,electronics for motor M42B,60.48,275.79,365.70,
+"Motor cell, and the motors that it makes",own motors,brake for motor M42B,60.48,235.87,312.77,
+"Motor cell, and the motors that it makes",own motors,other for motor M42B,60.48,42.34,56.14,
 "Motor cell, and the motors that it makes",own motors,bearings for motor M57B,4.32,1.30,1.72,
 "Motor cell, and the motors that it makes",own motors,magnets for motor M57B,4.32,32.66,43.31,
 "Motor cell, and the motors that it makes",own motors,shaft for motor M57B,4.32,2.51,3.32,
@@ -1029,10 +1039,6 @@ Lathe cell with our own linear units and screws,order,JKK60-5-C-300-A1-F0,-1,-66
 Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-142,-1,-33.71,-44.70,the lathe cell makes it for N11/Z3
 Lathe cell with our own linear units and screws,order,JKK60-5-C-400-A1-F5,-1,-71.56,-94.89,the lathe cell makes it for N16/X2
 Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-219,-1,-33.71,-44.70,the lathe cell makes it for N16/Y4
-Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-98,-1,-33.71,-44.70,the lathe cell makes it for N18/Z4
-Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-98,-1,-33.71,-44.70,the lathe cell makes it for N18/Z4
-Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-109,-1,-33.71,-44.70,the lathe cell makes it for N18/Z5
-Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-109,-1,-33.71,-44.70,the lathe cell makes it for N18/Z5
 Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-179,-1,-33.71,-44.70,the lathe cell makes it for N19/Z3
 Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-158,-1,-33.71,-44.70,the lathe cell makes it for N19/Z4
 Lathe cell with our own linear units and screws,order,BPGF-C5-08-5-134,-1,-33.71,-44.70,the lathe cell makes it for S-Reference-witness/X1
@@ -1040,7 +1046,7 @@ Lathe cell with our own linear units and screws,order,JKK60-5-C-200-A1-F5,-1,-58
 Lathe cell with our own linear units and screws,own units,bearing MR106,256,153.60,203.67,
 Lathe cell with our own linear units and screws,own units,bearing 688,96,43.20,57.28,
 Lathe cell with our own linear units and screws,own units,retaining ring 8,64,3.20,4.24,
-Lathe cell with our own linear units and screws,own units,"steel, aluminium, plastic and screws for 32 linear units and 22 ground screws",1,510.81,677.33,
+Lathe cell with our own linear units and screws,own units,"steel, aluminium, plastic and screws for 32 linear units and 18 ground screws",1,501.59,665.11,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,control and safety,-1,-717.30,-951.14,"module, two door switches, stop relay and supply: each of them stands in the new list"
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,cables,-1,-97.24,-128.94,every cable stands in the new list
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Mill,control and safety,-1,-393.40,-521.65,"module, stop relay, stop button and supply"
@@ -1349,23 +1355,23 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 10 mm2,6.3,23.94,31.74,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 6 mm2,6.3,68.04,90.22,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,network lead 10 m,1,15.09,20.00,
-Rail boards R1,control,26244,-55,-1257.60,-1720.40,on the board R1
+Rail boards R1,control,26244,-54,-1234.74,-1689.12,on the board R1
 Rail boards R1,control,25821,-22,-549.78,-752.10,on the board R1
 Rail boards R1,control,26211,-15,-284.55,-389.26,on the board R1
 Rail boards R1,control,Modbus RTU Relay (D),-21,-699.09,-956.36,on the board R1
 Rail boards R1,control,DDR-60G-12,-15,-479.12,-655.44,on the board R1
 Rail boards R1,control,DDR-15G-5,-6,-112.53,-153.94,on the board R1
-Rail boards R1,control,RS485 terminal block,-34,-72.66,-99.41,on the board R1
-Rail boards R1,control,"feed terminal pair, 24 V lamp",-30,-64.12,-87.71,on the board R1
+Rail boards R1,control,RS485 terminal block,-33,-70.53,-96.48,on the board R1
+Rail boards R1,control,"feed terminal pair, 24 V lamp",-29,-61.98,-84.79,on the board R1
 Rail boards R1,control,PSE541-M5,-9,-618.48,-846.08,on the board R1
 Rail boards R1,central,"Rails, ducts, terminals, labels",0,-367.20,-502.33,"terminals sit on the board, rail and duct stay"
-Rail boards R1,own boards,rail board R1-M,23,438.38,599.70,
+Rail boards R1,own boards,rail board R1-M,22,419.32,573.63,
 Rail boards R1,own boards,rail board R1-MV,9,279.81,382.78,
 Rail boards R1,own boards,rail board R1-N,9,170.10,232.70,
-Rail boards R1,own boards,crimped terminals and plugs for the boards R1,0.612,32.71,44.74,
+Rail boards R1,own boards,crimped terminals and plugs for the boards R1,0.597,31.91,43.65,
 Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boards R1",1,89.00,121.75,
-"Step drives D4 where no axis can fall, 17 of 41",control,CL57E-4A,-17,-1931.03,-2641.65,"our own drive D4: D1-05, D1-06, D1-11, D1-14, D1-16, D1-18, D1-19, D1-22, D2-07, D2-15, D2-16, D2-17, D2-20, D2-24, D2-25, D2-26, D2-27"
-"Step drives D4 where no axis can fall, 17 of 41",own boards,step drive D4,18,756.96,1035.51,
+"Step drives D4 where no axis can fall, 17 of 41",control,CL57E-4A,-16,-1817.44,-2486.26,"our own drive D4: D1-05, D1-06, D1-11, D1-14, D1-16, D1-21, D1-22, D2-07, D2-15, D2-16, D2-17, D2-20, D2-24, D2-25, D2-26, D2-27"
+"Step drives D4 where no axis can fall, 17 of 41",own boards,step drive D4,17,714.90,977.99,
 "Our own sensors, and N22 that calibrates them",order,HG-C1030-P,-3,-754.08,-1031.58,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
@@ -1413,8 +1419,8 @@ Bought lead screws with our own cast nuts take the place of nine long ball screw
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,goBILDA 3501,6,90.00,123.12,
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,10 x 10 ball screw to drawing,-3,-450.00,-615.60,"the same screw, with blocks for 8 mm in place of 10 mm. N04/Y3 keeps its ball screw, because its nut would wear out too soon"
 Bought lead screws with our own cast nuts take the place of nine long ball screws,order,goBILDA 3501,3,45.00,61.56,
-Wires of the motor brakes from the reel,control,CS-5MB,-38,-696.94,-953.41,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre
-Wires of the motor brakes from the reel,control,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,38,484.88,663.32,
+Wires of the motor brakes from the reel,control,CS-5MB,-36,-660.25,-903.23,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre
+Wires of the motor brakes from the reel,control,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,36,459.36,628.40,
 Wires of the motor brakes from the reel,control,CS-3MB,-2,-27.62,-37.78,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre
 Wires of the motor brakes from the reel,control,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,2,20.92,28.62,
 "Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",control,NDR-480-48,-2,-203.89,-278.92,left out until the second line
@@ -1436,8 +1442,8 @@ Load cell electronics that no program reads,order,1-VY41-3/350,-4,-25.93,-35.47,
 Plates and sills on the floor on which nobody stands,material,frame: sheet 5,-11.1,-847.37,-1016.85,left out
 Plates and sills on the floor on which nobody stands,material,frame: RHS 75x50x3,-56,-611.52,-733.82,left out
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,42CME06,0,0,-26.30,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",control,42CME08-BZ,0,0,-140.56,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",control,17HS19-2004-ME1K,0,0,-22.05,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,42CME08-BZ,0,0,-124.94,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,17HS19-2004-ME1K,0,0,-14.18,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,57 mm 2 Nm with brake,0,0,-15.12,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,23HS30-5004-ME1K,0,0,-5.07,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,NEMA 8 hollow shaft,0,0,-1.66,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
@@ -1501,15 +1507,11 @@ Plates and sills on the floor on which nobody stands,material,frame: RHS 75x50x3
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-142,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,JKK60-5-C-400-A1-F5,0,0,-3.01,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-219,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-98,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-98,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-109,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-109,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-179,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-158,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-08-5-134,0,0,-1.42,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,JKK60-5-C-200-A1-F5,0,0,-2.46,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-correction: terminals of the rails that wait taken away twice,central,"Rails, ducts, terminals, labels",0,149.37,204.34,R1 saves the terminals of 24 rails that are not there: they went with their machines
+correction: terminals of the rails that wait taken away twice,central,"Rails, ducts, terminals, labels",0,155.59,212.85,R1 saves the terminals of 25 rails that are not there: they went with their machines
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,M2016ZH01,-5,-39.95,-54.65,"only for C-Dry-pattern-bench, C-Forge-verification, E-Metrology, H-Datum-fixture"
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,M2508ZH02,-7,-55.93,-76.51,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Storage, H-Finishing, N05, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,M2512ZH03,-1,-12.99,-17.77,only for N06
@@ -1528,17 +1530,17 @@ correction: terminals of the rails that wait taken away twice,central,"Rails, du
 correction: control parts counted again for the circuits of the first line,control,"16 channel relay board, 24 V",-1,-5.71,-7.81,supply.py gives 6 for the places that work
 correction: control parts counted again for the circuits of the first line,control,"USB hub 7 ports, 12 V",-3,-95.48,-130.61,supply.py gives 4 for the places that work
 correction: control parts counted again for the circuits of the first line,control,USB active extension 5 m,-3,-30.17,-41.27,supply.py gives 4 for the places that work
-correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-1,-141.33,-193.34,"supply.py gives 2 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
+correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-2,-282.66,-386.68,"supply.py gives 1 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
 correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-2,-17.78,-24.32,supply.py gives 7 for the places that work: one for each motor group
 correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,supply.py gives 16 for the places that work: one before each supply and one for the oven fan
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-56,-14.66,-20.05,supply.py gives 63 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-59,-15.44,-21.12,supply.py gives 60 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-6,-2.05,-2.81,supply.py gives 20 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 5 A,-1,-0.34,-0.47,supply.py gives 11 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 7.5 A,-2,-0.74,-1.01,supply.py gives 6 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-13,-9.49,-12.99,"supply.py gives 79 for the places that work: metres, 10 % spare, 32 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 2 x 2.5 mm2,-9,-15.26,-20.87,"supply.py gives 41 for the places that work: metres, 10 % spare, 6 runs"
-correction: control parts counted again for the circuits of the first line,control,power cable 4 x 0.75 mm2,-3.11,-2.92,-4.00,"supply.py gives 218 for the places that work: metres, 10 % spare, 46 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 4 x 0.75 mm2,-2.65,-2.49,-3.41,"supply.py gives 209 for the places that work: metres, 10 % spare, 45 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 4 x 1 mm2,-7,-26.00,-35.57,"supply.py gives 7 for the places that work: metres, 10 % spare, 1 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 5 x 0.75 mm2,-6,-20.36,-27.86,"supply.py gives 15 for the places that work: metres, 10 % spare, 12 runs"
 correction: control parts counted again for the circuits of the first line,control,shielded signal cable 4 x 0.25 mm2,-28,-35.40,-48.42,"supply.py gives 29 for the places that work: metres, 10 % spare, 28 runs"
@@ -1546,41 +1548,41 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,shielded signal cable 6 x 0.25 mm2,-1,-1.26,-1.73,"supply.py gives 8 for the places that work: metres, 10 % spare, 7 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 12 x 0.25 mm2,-4,-18.10,-24.76,"supply.py gives 2 for the places that work: metres, 10 % spare, 1 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 18 x 0.25 mm2,-2,-11.95,-16.35,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 2 x 0.25 mm2,-16,-5.06,-6.92,"supply.py gives 11 for the places that work: metres, 10 % spare, 11 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 3 x 0.25 mm2,-94,-56.06,-76.69,"supply.py gives 293 for the places that work: metres, 10 % spare, 205 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 2 x 0.25 mm2,-18,-5.69,-7.79,"supply.py gives 9 for the places that work: metres, 10 % spare, 10 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 3 x 0.25 mm2,-107,-63.81,-87.30,"supply.py gives 280 for the places that work: metres, 10 % spare, 200 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 4 x 0.25 mm2,-4,-1.26,-1.73,"supply.py gives 10 for the places that work: metres, 10 % spare, 9 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 5 x 0.25 mm2,-15,-13.46,-18.41,"supply.py gives 46 for the places that work: metres, 10 % spare, 35 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 6 x 0.25 mm2,-4,-10.22,-13.98,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
 correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-11,-20.48,-28.02,"supply.py gives 66 for the places that work: metres, 10 % spare"
-correction: control parts counted again for the circuits of the first line,control,control cable 4 x 0.22 mm2,-400,-79.08,-108.18,"supply.py gives 900 for the places that work: metres in rolls of 100 m, 123 runs beside the motor cables and 22 runs of the safety circuit"
-correction: control parts counted again for the circuits of the first line,control,earth wire 6 mm2,0.32,0.38,0.52,"supply.py gives 325 for the places that work: metres, every machine frame, rail and cabinet to the main earth bar"
+correction: control parts counted again for the circuits of the first line,control,control cable 4 x 0.22 mm2,-500,-98.85,-135.23,"supply.py gives 800 for the places that work: metres in rolls of 100 m, 106 runs beside the motor cables and 22 runs of the safety circuit"
+correction: control parts counted again for the circuits of the first line,control,earth wire 6 mm2,0.43,0.51,0.70,"supply.py gives 314 for the places that work: metres, every machine frame, rail and cabinet to the main earth bar"
 correction: control parts counted again for the circuits of the first line,control,earth bar 24 screws,-1,-11.63,-15.91,"supply.py gives 9 for the places that work: two in each cabinet, 3 on the frame, see Electrical/Cabinets/earth.csv"
-correction: control parts counted again for the circuits of the first line,control,bus cable 2 x 2 x 0.25 mm2,1.859,0.58,0.79,"supply.py gives 90 for the places that work: metres, RS485 from rail to rail"
-correction: control parts counted again for the circuits of the first line,control,network lead Cat 6 0.5 m,-13,-24.36,-33.32,"supply.py gives 38 for the places that work: from drive to drive, in and between the cabinets: Cabinets/leads.csv"
+correction: control parts counted again for the circuits of the first line,control,bus cable 2 x 2 x 0.25 mm2,-4.83,-1.50,-2.05,"supply.py gives 80 for the places that work: metres, RS485 from rail to rail"
+correction: control parts counted again for the circuits of the first line,control,network lead Cat 6 0.5 m,-16,-29.98,-41.01,"supply.py gives 35 for the places that work: from drive to drive, in and between the cabinets: Cabinets/leads.csv"
 correction: control parts counted again for the circuits of the first line,control,network lead Cat 6 1.5 m,1,2.43,3.33,"supply.py gives 7 for the places that work: from drive to drive, in and between the cabinets: Cabinets/leads.csv"
 correction: control parts counted again for the circuits of the first line,control,network lead Cat 6 5 m,-10,-47.26,-64.65,"supply.py gives 10 for the places that work: from drive to drive, in and between the cabinets: Cabinets/leads.csv, and from the switch to rails and devices"
-correction: control parts counted again for the circuits of the first line,control,ferrule 0.25 mm2,-1300,-14.04,-19.21,supply.py gives 2900 for the places that work: one on each wire end
+correction: control parts counted again for the circuits of the first line,control,ferrule 0.25 mm2,-1400,-15.12,-20.68,supply.py gives 2800 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.75 mm2,-300,-3.36,-4.60,supply.py gives 800 for the places that work: one on each wire end
-correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-12,-7.47,-10.22,"supply.py gives 26 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
-correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 4 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
-correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 7 for the places that work: one at each end of a flat cable, on the clamp block"
-correction: control parts counted again for the circuits of the first line,control,P-clip 12 mm,-80,-43.52,-59.54,"supply.py gives 152 for the places that work: one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-14,-8.71,-11.92,"supply.py gives 24 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 6 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 11 for the places that work: one at each end of a flat cable, on the clamp block"
+correction: control parts counted again for the circuits of the first line,control,P-clip 12 mm,-86,-46.78,-64.00,"supply.py gives 144 for the places that work: one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium cut to size,-22.447,-117.87,-141.45,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,acetal,-0.05,-0.88,-1.06,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-1.33,-6.09,-7.31,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,ceramic,-0.027,-2.59,-3.11,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,copper,-4.269,-160.42,-192.50,only for Winding
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2377.57,-37.09,-44.51,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2586.61,-40.35,-48.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-31.522,-151.22,-181.47,"only for A-Regrip-cradle, C-Forge-verification, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, L-Recovery-bench, N06, N15, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-15.88,-76.18,-91.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.899,-113.96,-136.75,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-33.029,-158.45,-190.14,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N18, N20, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.993,-114.39,-137.27,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N18, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-94.564,-1.48,-1.77,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Winder, N06, N15, N20"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,plastic,-0.115,-2.05,-2.46,"only for C-Receiver-adapter, E-Conversion, E-Linear, E-Rotary, E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,plastic,-0.221,-3.93,-4.72,"only for C-Receiver-adapter, E-Conversion, E-Linear, E-Rotary, E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M2x6,-4,-0.31,-0.43,only for N06
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M2x8,-8,-0.62,-0.85,only for N06
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M2x8 countersunk,-12,-0.93,-1.28,"only for C-Forge-verification, N15"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M3 threaded rod, 46 mm",-1,-0.08,-0.11,only for C-Dry-pattern-bench
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x10,-157,-12.21,-16.71,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Winder, N06, N15, N20, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x10,-273,-21.24,-29.06,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Winder, N06, N15, N18, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x12,-35,-2.72,-3.73,"only for C-Dry-pattern-bench, E-Linear, E-Winder, H-Turning, N06, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x8 countersunk,-47,-3.66,-5.00,"only for A-Regrip-cradle, C-Dry-pattern-bench, E-Metrology, E-Rotary, E-Storage, E-Winder, N15, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x16 countersunk,-12,-0.93,-1.28,"only for E-Conversion, H-Mill-drill, N06, N20"
@@ -1595,9 +1597,9 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,spring 5x0.6x30,-1,-0.09,-0.13,only for C-Forge-verification
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M3,-1,-0.00,-0.00,only for C-Dry-pattern-bench
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x10 countersunk,-10,-0.78,-1.06,"only for E-Rotary, N20"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x10,-12,-0.93,-1.28,"only for E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x10,-72,-5.60,-7.66,"only for E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x25,-17,-1.32,-1.81,"only for C-Dry-pattern-bench, E-Conversion, E-Winder, H-Mill-drill"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x16 countersunk,-6,-0.47,-0.64,"only for C-Dry-pattern-bench, E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x16 countersunk,-34,-2.65,-3.62,"only for C-Dry-pattern-bench, E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x12 countersunk,-16,-1.24,-1.70,"only for E-Conversion, E-Winder, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x16,-4,-0.31,-0.43,only for A-Regrip-cradle
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x18,-4,-0.31,-0.43,only for N06
@@ -1606,9 +1608,10 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x30 countersunk,-4,-0.31,-0.43,only for N06
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x6 countersunk,-16,-1.24,-1.70,"only for E-Rotary, N05"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M3x6 countersunk, low",-3,-0.23,-0.32,only for A-Regrip-cradle
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x12 countersunk,-8,-0.62,-0.85,"only for E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x10 countersunk,-2,-0.16,-0.21,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x12 countersunk,-12,-0.93,-1.28,"only for E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x35,-10,-0.78,-1.06,"only for A-Regrip-cradle, N20"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x8 countersunk,-4,-0.31,-0.43,"only for E-Metrology, E-Rotary"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x8 countersunk,-10,-0.78,-1.06,"only for E-Metrology, E-Rotary, N18"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x16,-4,-0.31,-0.43,only for H-Mill-drill
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x20,-8,-0.62,-0.85,"only for A-Regrip-cradle, H-Turning"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M6x12 countersunk, low",-2,-0.16,-0.21,only for N06
@@ -1619,7 +1622,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 6800,-2,-0.24,-0.33,"only for E-Metrology, E-Rotary"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 6801,-2,-0.33,-0.45,only for E-Winder
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 6802,-4,-0.70,-0.96,only for N06
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 686,-6,-0.73,-1.00,"only for E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 686,-26,-3.17,-4.33,"only for E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 688,-2,-0.28,-0.38,only for E-Winder
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 6900,-2,-0.26,-0.35,only for H-Mill-drill
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,belt HTD5M 425x9,-1,-0.92,-1.26,only for H-Turning
@@ -1636,6 +1639,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley HTD5M 20T, belt 15 mm, bore 14",-1,-19.45,-26.61,only for H-Turning
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley HTD5M 60T, belt 15 mm, bore 30",-1,-8.15,-11.14,only for H-Turning
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley S3M 20T, belt 10 mm, bore 5",-8,-46.68,-63.85,"only for A-Regrip-cradle, C-Dry-pattern-bench, E-Conversion, E-Winder, N06, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley S3M 20T, belt 10 mm, bore 8",-1,-5.83,-7.98,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley S3M 30T, belt 10 mm, bore 10",-1,-1.48,-2.02,only for H-Mill-drill
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley S3M 30T, belt 10 mm, bore 14",-1,-1.86,-2.55,only for H-Mill-drill
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley S3M 40T, belt 10 mm, bore 15",-2,-4.18,-5.72,only for N06
@@ -1651,36 +1655,45 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M2.5x8,-2,-0.16,-0.21,only for E-Winder
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x10 ,-4,-0.31,-0.43,only for E-Conversion
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x12 with nut,-2,-0.16,-0.21,only for C-Receiver-adapter
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x16 countersunk,-2,-0.16,-0.21,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x25 countersunk,-8,-0.62,-0.85,"only for E-Storage, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x8,-71,-5.52,-7.56,"only for A-Regrip-cradle, E-Conversion, H-Turning, N05, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x12,-8,-0.62,-0.85,only for E-Conversion
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x14 countersunk,-4,-0.31,-0.43,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x16,-10,-0.78,-1.06,"only for E-Conversion, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x14 countersunk,-24,-1.87,-2.55,"only for N18, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x16,-18,-1.40,-1.92,"only for E-Conversion, N18, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M4x16 countersunk, cut to 15",-2,-0.16,-0.21,only for E-Winder
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x20,-14,-1.09,-1.49,only for S-Service-cassette
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x30,-6,-0.47,-0.64,only for N05
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x40,-4,-0.31,-0.43,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x8,-4,-0.31,-0.43,"only for C-Receiver-adapter, H-Datum-fixture"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x12,-16,-1.24,-1.70,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x20 countersunk,-8,-0.62,-0.85,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x12,-72,-5.60,-7.66,"only for N18, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x20 countersunk,-24,-1.87,-2.55,"only for N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x30 countersunk,-1,-0.08,-0.11,only for E-Conversion
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x35 countersunk,-4,-0.31,-0.43,"only for E-Storage, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x35 countersunk,-5,-0.39,-0.53,"only for E-Storage, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,O-ring 10x2,-1,-0.02,-0.02,only for N15
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,O-ring 14x2,-1,-0.03,-0.04,only for N15
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 625,-2,-0.23,-0.31,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing MR115,-6,-2.04,-2.78,"only for E-Conversion, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing 625,-12,-1.36,-1.86,"only for N18, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,bearing MR115,-8,-2.71,-3.71,"only for E-Conversion, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt S3M open, 10 mm wide, 0.8 m",-3,-3.86,-5.28,"only for E-Conversion, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt S3M open, 10 mm wide, 3.3 m",-1,-4.42,-6.05,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 1160 mm",-2,-77.80,-106.42,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 1620 mm",-2,-77.80,-106.42,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 310 mm",-2,-77.80,-106.42,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 375 mm",-2,-77.80,-106.42,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 440 mm",-2,-77.80,-106.42,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"belt T5 endless, 25 mm wide, about 490 mm",-2,-77.80,-106.42,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,bushing 6x8x10,-2,-0.17,-0.23,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,carriage MGN12H,-7,-10.15,-13.88,"only for A-Regrip-cradle, E-Conversion, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,carriage MGN12H,-11,-15.94,-21.81,"only for A-Regrip-cradle, E-Conversion, N18, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,carriage MGN9H,-2,-0.00,-0.00,only for N20
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"cleat, polyurethane 24x13x4 mm, welded on the belt by the supplier",-6,-15.56,-21.28,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,dowel pin 5x20,-2,-0.91,-1.24,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,dowel pin 5x20,-12,-5.44,-7.44,"only for N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,hose fitting M12x1 for 6 mm hose,-1,-6.65,-9.10,only for N15
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,hose fitting M12x1 for 9 mm hose,-1,-6.65,-9.10,only for N15
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,nut M12x1,-2,-0.16,-0.21,only for N15
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,nut M5,-3,-0.23,-0.32,"only for E-Conversion, N20"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley T5 12T, belt 25 mm, bore 5",-2,-4.03,-5.51,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,nut M5,-4,-0.31,-0.43,"only for E-Conversion, N18, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"pulley T5 12T, belt 25 mm, bore 5",-12,-24.17,-33.06,"only for N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"push-in fitting G1/8 female, 6 mm hose",-4,-0.78,-1.07,only for H-Datum-fixture
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"rail MGN12, 1500 mm",-2,-48.65,-66.55,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"rail MGN12, 300 mm",-2,-16.45,-22.50,only for E-Conversion
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"rail MGN12, 570 mm",-1,-11.85,-16.21,only for A-Regrip-cradle
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"rail MGN12, 590 mm",-2,-24.23,-33.15,only for S-Service-cassette
@@ -1688,30 +1701,32 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,roller table VRU2110,-1,-66.00,-90.29,only for H-Turning
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,sealing washer G1/8,-4,-0.06,-0.09,only for H-Datum-fixture
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,set screw M3x6,-1,-0.01,-0.01,only for E-Linear
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,shim 6x8 between bearing and side plate,-4,-1.01,-1.38,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,shim 6x8 between bearing and side plate,-24,-6.06,-8.30,"only for N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"spacer M4 x 20, 8 mm",-8,-9.30,-12.72,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-3,-0.01,-0.01,"only for E-Conversion, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,"spacer M4 x 22, 10 mm",-4,-4.84,-6.63,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M4,-4,-0.01,-0.01,only for N18
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-4,-0.01,-0.02,"only for E-Conversion, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,band clamp 12 mm,-3,-14.82,-20.27,"only for N06, N15"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.4,-147.90,-202.33,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-24.89,-34.06,60 rail terminals fewer in the cabinets
-correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,124,51.45,70.38,
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.6,-156.60,-214.23,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-31.53,-43.14,76 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,120,49.79,68.11,
 "correction: whole bars, whole pieces",order,MGNR-09-R1200-H-M,0.46,7.06,9.66,whole pieces
 "correction: whole bars, whole pieces",order,SR1-500,0.78,44.30,60.60,whole pieces
 "correction: whole bars, whole pieces",order,EX-19B-PN,0.5,12.97,17.74,whole pieces
-"correction: whole bars, whole pieces",slides,toughened epoxy,0.4,17.40,23.80,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42,0.52,0.11,0.14,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42,0.52,1.01,1.34,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42,0.52,0.28,0.37,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42,0.52,0.36,0.48,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42,0.52,2.37,3.14,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42,0.52,0.31,0.41,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42B,0.96,0.20,0.27,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42B,0.96,1.86,2.47,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42B,0.96,0.52,0.69,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42B,0.96,0.96,1.27,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42B,0.96,4.38,5.80,whole pieces
-"correction: whole bars, whole pieces",own motors,brake for motor M42B,0.96,3.74,4.96,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42B,0.96,0.67,0.89,whole pieces
+"correction: whole bars, whole pieces",slides,toughened epoxy,0.6,26.10,35.70,whole pieces
+"correction: whole bars, whole pieces",own motors,bearings for motor M42,0.32,0.07,0.09,whole pieces
+"correction: whole bars, whole pieces",own motors,magnets for motor M42,0.32,0.62,0.82,whole pieces
+"correction: whole bars, whole pieces",own motors,shaft for motor M42,0.32,0.17,0.23,whole pieces
+"correction: whole bars, whole pieces",own motors,caps for motor M42,0.32,0.22,0.30,whole pieces
+"correction: whole bars, whole pieces",own motors,electronics for motor M42,0.32,1.46,1.93,whole pieces
+"correction: whole bars, whole pieces",own motors,other for motor M42,0.32,0.19,0.25,whole pieces
+"correction: whole bars, whole pieces",own motors,bearings for motor M42B,0.52,0.11,0.14,whole pieces
+"correction: whole bars, whole pieces",own motors,magnets for motor M42B,0.52,1.01,1.34,whole pieces
+"correction: whole bars, whole pieces",own motors,shaft for motor M42B,0.52,0.28,0.37,whole pieces
+"correction: whole bars, whole pieces",own motors,caps for motor M42B,0.52,0.52,0.69,whole pieces
+"correction: whole bars, whole pieces",own motors,electronics for motor M42B,0.52,2.37,3.14,whole pieces
+"correction: whole bars, whole pieces",own motors,brake for motor M42B,0.52,2.03,2.69,whole pieces
+"correction: whole bars, whole pieces",own motors,other for motor M42B,0.52,0.36,0.48,whole pieces
 "correction: whole bars, whole pieces",own motors,bearings for motor M57B,0.68,0.20,0.27,whole pieces
 "correction: whole bars, whole pieces",own motors,magnets for motor M57B,0.68,5.14,6.82,whole pieces
 "correction: whole bars, whole pieces",own motors,shaft for motor M57B,0.68,0.39,0.52,whole pieces
@@ -1801,8 +1816,8 @@ correction: every line in cents: the price list has whole dollars,order,606ZZ,0,
 correction: every line in cents: the price list has whole dollars,order,BCUC-708-DB,0,-0.33,-0.45,cents
 correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-10-98,0,-0.29,-0.40,cents
 correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-80,0,0.42,0.57,cents
-correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-98,0,0.42,0.57,cents
-correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-109,0,0.42,0.57,cents
+correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-98,0,0.42,0.58,cents
+correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-109,0,0.42,0.58,cents
 correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-134,0,-0.29,-0.40,cents
 correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-142,0,-0.29,-0.40,cents
 correction: every line in cents: the price list has whole dollars,order,BPGF-C5-08-5-144,0,-0.29,-0.39,cents
@@ -1917,8 +1932,6 @@ correction: every line in cents: the price list has whole dollars,order,10.01.01
 correction: every line in cents: the price list has whole dollars,order,10.01.01.00159,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,order,10.01.06.00089,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,order,T201DCH,0,0.50,0.68,cents
-correction: every line in cents: the price list has whole dollars,order,ACC02HTR41740,0,-0.30,-0.40,cents
-correction: every line in cents: the price list has whole dollars,order,ACC02THR41733,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G10,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G20,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G5,0,0.34,0.47,cents
@@ -2139,9 +2152,9 @@ correction: every line in cents: the price list has whole dollars,control,YJ61-1
 correction: every line in cents: the price list has whole dollars,control,cable gland M20,0,0.34,0.47,cents
 correction: every line in cents: the price list has whole dollars,control,brush entry with comb,0,0.46,0.63,cents
 correction: every line in cents: the price list has whole dollars,control,spiral wrap 12 mm,0,-0.35,-0.48,cents
-correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,-0.34,-0.46,cents
-correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.10,0.13,cents
-correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.21,0.28,cents
+correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,0.33,0.45,cents
+correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.12,0.17,cents
+correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,central,Test benches,0,0.40,0.54,cents
@@ -2180,15 +2193,15 @@ correction: every line in cents: the price list has whole dollars,material,frame
 correction: every line in cents: the price list has whole dollars,material,frame: plate 6,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,frame: angle 50x50x5,0,0.10,0.12,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium cut to size,0,-0.26,-0.31,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.08,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.14,0.17,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.12,-0.14,cents
+correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.37,0.45,cents
 correction: every line in cents: the price list has whole dollars,material,POM-C natural,0,-0.32,-0.38,cents
 correction: every line in cents: the price list has whole dollars,material,"C45 ground, h6",0,-0.22,-0.26,cents
 correction: every line in cents: the price list has whole dollars,material,G10/FR-4 glass laminate,0,0.46,0.55,cents
 correction: every line in cents: the price list has whole dollars,material,CW004A half hard,0,0.00,0.00,cents
 correction: every line in cents: the price list has whole dollars,material,NBR 70 Shore A,0,0.12,0.14,cents
 correction: every line in cents: the price list has whole dollars,material,"borosilicate, ground edge",0,0.00,0.00,cents
-correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.32,0.38,cents
+correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.42,0.50,cents
 correction: every line in cents: the price list has whole dollars,material,EN 1.4310 spring strip,0,0.15,0.18,cents
 correction: every line in cents: the price list has whole dollars,material,acetal,0,-0.18,-0.22,cents
 correction: every line in cents: the price list has whole dollars,material,film,0,0.02,0.02,cents
@@ -2229,22 +2242,22 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x30,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x5,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x6,0,0.22,0.27,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.33,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.48,0.58,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x10,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x5,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x6,0,-0.07,-0.08,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x8,0,0.49,0.59,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x10,0,-0.49,-0.58,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x12,0,-0.16,-0.19,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x12,0,-0.31,-0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x16,0,0.32,0.39,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x20,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x25,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x30,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x6,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x8,0,-0.37,-0.44,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.33,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.48,0.58,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x12,0,0.09,0.11,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.48,0.57,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,-0.37,-0.44,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,-0.20,-0.24,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x25,0,-0.02,-0.02,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.23,0.28,cents
@@ -2253,7 +2266,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x50,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x55,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x65,0,-0.38,-0.45,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.40,0.49,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.17,0.21,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x80,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x10,0,0.10,0.13,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x12,0,-0.31,-0.37,cents
@@ -2281,15 +2294,15 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x6,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.18,-0.21,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.37,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.17,-0.20,cents
 correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.23,0.28,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.18,-0.21,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.03,0.03,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,-0.12,-0.14,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.41,-0.49,cents
-correction: every line in cents: the price list has whole dollars,material,plastic,0,0.02,0.02,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.36,-0.43,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,-0.13,-0.15,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,0.39,0.47,cents
+correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.20,-0.24,cents
 correction: every line in cents: the price list has whole dollars,slides,bush,0,0.13,0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x6,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x8,0,-0.38,-0.52,cents
@@ -2297,15 +2310,15 @@ correction: every line in cents: the price list has whole dollars,slides,M2x8 co
 correction: every line in cents: the price list has whole dollars,slides,"M3 threaded rod, 46 mm",0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12,0,-0.28,-0.38,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x6,0,-0.12,-0.17,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,-0.44,-0.60,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x6,0,0.19,0.26,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,-0.29,-0.39,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4 threaded rod, 46 mm",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x16 countersunk,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x34,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x74,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,brake cable 1.5 mm with housing 0.4 m,0,0.42,0.57,cents
 correction: every line in cents: the price list has whole dollars,slides,bush 6x10x10,0,-0.39,-0.53,cents
-correction: every line in cents: the price list has whole dollars,slides,grub screw M3x4,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,grub screw M3x4,0,-0.03,-0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M3,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M4,0,0.32,0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,pin 6h6x29,0,-0.13,-0.17,cents
@@ -2317,8 +2330,8 @@ correction: every line in cents: the price list has whole dollars,slides,shim wa
 correction: every line in cents: the price list has whole dollars,slides,shoulder screw 5x4 M4,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,spring 5x0.6x30,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M3,0,0.01,0.01,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.50,-0.68,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x10,0,-0.42,-0.57,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.34,-0.47,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x10,0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x25,0,-0.13,-0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x16 countersunk,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 3x8x3 (MR83),0,-0.47,-0.64,cents
@@ -2435,19 +2448,22 @@ correction: every line in cents: the price list has whole dollars,slides,M3x35,0
 correction: every line in cents: the price list has whole dollars,slides,M3x6 low head,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8,0,0.26,0.35,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8 low head,0,0.31,0.43,cents
+correction: every line in cents: the price list has whole dollars,slides,"M4 rivet nut, steel",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x100 countersunk,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x12,0,-0.31,-0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x14 countersunk,0,0.49,0.67,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.25,0.34,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.40,0.55,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x16 countersunk, cut to 15",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x20,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x30,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x35 with nut, stainless",0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x40,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.30,-0.41,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x6,0,0.23,0.32,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.14,-0.20,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x8, stainless",0,0.16,0.21,cents
-correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.16,0.22,cents
+correction: every line in cents: the price list has whole dollars,slides,"M5 rivet nut, steel",0,0.16,0.21,cents
+correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x12 countersunk,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x20 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x30,0,0.16,0.21,cents
@@ -2464,7 +2480,7 @@ correction: every line in cents: the price list has whole dollars,slides,O-ring 
 correction: every line in cents: the price list has whole dollars,slides,O-ring 14x1.5,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 14x2,0,0.03,0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 6x2,0,0.04,0.05,cents
-correction: every line in cents: the price list has whole dollars,slides,"PTFE tape 10 mm, 5 m",0,0.11,0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,"PTFE tape 10 mm, 5 m",0,0.22,0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,"PTFE tube 2x4 mm, 1 m, with two push fittings",0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,"UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,ball nut SFU1605,0,-0.02,-0.03,cents
@@ -2516,12 +2532,15 @@ correction: every line in cents: the price list has whole dollars,slides,"flat b
 correction: every line in cents: the price list has whole dollars,slides,"foam seal 1x6 mm, self-adhesive, 1 m",0,0.30,0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,"foam strip 3x26 mm, self-adhesive, 0.2 m",0,-0.46,-0.63,cents
 correction: every line in cents: the price list has whole dollars,slides,"geared motor N20, 100:1, 12 V",0,-0.05,-0.07,cents
+correction: every line in cents: the price list has whole dollars,slides,"heat break M7/M6 for filament of 1.75 mm, titanium",0,0.47,0.64,cents
+correction: every line in cents: the price list has whole dollars,slides,"heater cartridge 24 V 50 W, 6 mm",0,-0.30,-0.40,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 6 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 9 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,insert M3x5.7 for heat,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,key 6x6x18,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,lever M5x45 with ball,0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,lock nut M12x1,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,"long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm",0,0.21,0.29,cents
 correction: every line in cents: the price list has whole dollars,slides,"microfibre fleece 26x200 mm, self-adhesive",0,0.14,0.19,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M12x1,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M5,0,0.39,0.53,cents
@@ -2529,6 +2548,7 @@ correction: every line in cents: the price list has whole dollars,slides,"nut M6
 correction: every line in cents: the price list has whole dollars,slides,"nut M8, high",0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley T5 10T, belt 16 mm, bore 5",0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley T5 12T, belt 25 mm, bore 5",0,0.19,0.27,cents
+correction: every line in cents: the price list has whole dollars,slides,"push-in coupling to press into 8 mm bore, for tube of 4 mm",0,-0.32,-0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,"push-in fitting G1/8 female, 6 mm hose",0,-0.49,-0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,"rail MGN12, 1500 mm",0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,"rail MGN12, 300 mm",0,0.45,0.62,cents
@@ -2541,7 +2561,6 @@ correction: every line in cents: the price list has whole dollars,slides,"rail M
 correction: every line in cents: the price list has whole dollars,slides,rigid clamp coupling 12 mm to the shaft of the jack,0,0.33,0.46,cents
 correction: every line in cents: the price list has whole dollars,slides,"roll of 50 numbered labels, 25 mm, 8 mm core",0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,sealing washer G1/8,0,0.28,0.38,cents
-correction: every line in cents: the price list has whole dollars,slides,sealing washer M4,0,0.45,0.61,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x3,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x6,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M4x5,0,0.01,0.01,cents
@@ -2555,13 +2574,14 @@ correction: every line in cents: the price list has whole dollars,slides,"spacer
 correction: every line in cents: the price list has whole dollars,slides,"spacer M4 x 87, 10 mm",0,-0.39,-0.53,cents
 correction: every line in cents: the price list has whole dollars,slides,"spacer M6 x 48, 12 mm",0,0.37,0.51,cents
 correction: every line in cents: the price list has whole dollars,slides,spring 0.4x4.6x25,0,0.19,0.26,cents
+correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,-0.32,-0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,"stainless foil 0.1 mm, self-adhesive, 0.5 m",0,-0.48,-0.66,cents
 correction: every line in cents: the price list has whole dollars,slides,"stripe film 20 lines per mm, on order",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,"threaded rod M8, 8.8, 339 mm",0,-0.50,-0.68,cents
 correction: every line in cents: the price list has whole dollars,slides,thumb screw M3x8,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,"valve 24 V, 5 mm hose",0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M4,0,0.05,0.07,cents
-correction: every line in cents: the price list has whole dollars,slides,washer M5,0,0.02,0.02,cents
+correction: every line in cents: the price list has whole dollars,slides,washer M5,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,"washer M8, hardened",0,0.29,0.40,cents
 correction: every line in cents: the price list has whole dollars,slides,label roll motor,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,extra input and output module,0,-0.31,-0.42,cents
@@ -2569,10 +2589,10 @@ correction: every line in cents: the price list has whole dollars,slides,strain 
 correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,slides,band clamp 12 mm,0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,toughened epoxy,0,0.50,0.68,cents
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-263.24,-360.11,made here from the reels below
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-392.62,-537.10,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-194.56,-266.16,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-319.91,-437.63,made here from the reels below
 correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,encoder cable Cat5e FTP stranded 305 m,2,450.83,616.73,whole reels
 correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",2,175.04,239.46,whole reels
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"plug housing 3.0 mm, 8 pins, motor end",110,5.91,8.08,plugs that no list had
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"crimp terminal for the plug, 0.2 to 0.5 mm2",900,10.62,14.53,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",1,32.41,44.34,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"plug housing 3.0 mm, 8 pins, motor end",86,4.62,6.32,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"crimp terminal for the plug, 0.2 to 0.5 mm2",700,8.26,11.30,plugs that no list had

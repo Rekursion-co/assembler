@@ -1369,7 +1369,7 @@ feeds_H-Polymer_F7_axle_-1,Units/feeds.pdf,240,unit,"steel, 8 mm rod",1,1,0,0,0,
 feeds_H-Polymer_F7_axle_1,Units/feeds.pdf,241,unit,"steel, 8 mm rod",1,1,0,0,0,4
 feeds_H-Polymer_F7_nipple,Units/feeds.pdf,242,unit,"POM, turned",1,3,1,0,0,6
 feeds_H-Polymer_F7_handle,Units/feeds.pdf,243,unit,"PETG, printed",1,2,2,2,0,0
-feeds_H-Polymer_F7_dock,Units/feeds.pdf,244,unit,"steel sheet 4 mm, bent",1,10,10,3,0,0
+feeds_H-Polymer_F7_dock,Units/feeds.pdf,244,unit,EN AW-6082,1,10,10,3,0,0
 feeds_H-Polymer_F7_funnel,Units/feeds.pdf,245,unit,POM,1,5,4,3,0,0
 feeds_H-Polymer_F7_bracket,Units/feeds.pdf,246,unit,"steel sheet 4 mm, bent",1,7,7,0,0,0
 feeds_H-Polymer_F7_tube_guide,Units/feeds.pdf,247,unit,"PETG, printed",1,9,3,0,0,0

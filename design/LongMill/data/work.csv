@@ -980,10 +980,10 @@ Outlines/feeds_E-Winder_coupler_sleeve_h_yn.nc,feeds_E-Winder_coupler_sleeve,1,s
 Outlines/feeds_E-Winder_coupler_sleeve_h_yp.nc,feeds_E-Winder_coupler_sleeve,1,steel,40.0,12.0,10.0,holes,bed,6,0,37.2,C10:2.1 D2:4.6 T2:30.5,0,0,0,,0,0,clamps
 Outlines/feeds_E-Winder_coupler_sleeve_h_zp.nc,feeds_E-Winder_coupler_sleeve,1,steel,40.0,10.0,12.0,holes,bed,6,0,43.9,C10:2.1 D3.3:4.0 T4:37.8,0,0,0,,0,0,clamps
 Outlines/feeds_E-Winder_coupler_sleeve_o_xp.nc,feeds_E-Winder_coupler_sleeve,1,steel,12.0,10.0,40.0,outline,bed,0,0,0,,0,0,0,no cutter reaches it,0,0,
-Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,steel,135.0,65.0,342.0,holes,end,4,0,0,,0,0,0,"2 of 4, drill 3.4, 94 mm deep: by hand",0,0,clamps
-Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,65.0,135.0,holes,end,3,0,0,,0,0,0,"2 of 3, drill 5, 18 mm deep: by hand",0,0,clamps
-Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,135.0,80.0,holes,bed,14,0,11551.0,C10:6.2 D3.3:4.5 D5.5:11.6 T4:48.2 H10:11480.6,0,0,0,,15,0,clamps
-Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,135.0,80.0,outline,bed,0,2814179,131964.5,H10:20051.7 E10:253.6 H10L:35203.2 E10L:869.8 H10M:57501.0 E10M:5801.2 H10X:8896.7 E10X:3387.3,2097,0,0,,0,15,clamps
+Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,soft,135.0,65.0,342.0,holes,end,4,0,0,,0,0,0,"2 of 4, drill 3.4, 94 mm deep: by hand",0,0,clamps
+Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,65.0,135.0,holes,end,3,0,0,,0,0,0,"2 of 3, drill 5, 18 mm deep: by hand",0,0,clamps
+Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,holes,bed,14,0,1108.7,C10:6.2 D3.3:2.1 D5.5:4.3 T4:12.2 E10:1083.9,0,0,0,,15,0,clamps
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,outline,bed,0,2814179,21197.2,E10:2806.4 H10L:7567.2 E10L:112.3 E10M:8162.1 H10X:1851.8 E10X:697.4,515,0,0,,0,15,clamps
 Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,3,0,13.7,C10:1.0 D2.5:2.0 T3:10.7,0,0,0,,0,0,clamps
 Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,6,0,34.2,C10:2.1 D2.5:4.7 T3:27.4,0,0,0,,0,0,clamps
 Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,25.0,outline,bed,0,519,13.1,E10:13.1,5,30,0,,2.1,0,clamps
@@ -1648,9 +1648,9 @@ Programs/Frame/089_yp.holes,Frame_089,1,steel,410.0,22.0,828.0,holes,end,2,0,135
 Programs/Frame/090_yp.holes,Frame_090,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/091_yn.holes,Frame_091,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/091_yp.holes,Frame_091,1,steel,410.0,22.0,828.0,holes,end,3,0,203.6,HC:22.8 H3.3:34.2 HT4:146.7,0,0,0,,0,0,clamps
-Programs/Frame/091_zn.holes,Frame_091,1,steel,828.0,410.0,22.0,holes,bed,5,0,611.2,C10:5.2 D4.2:7.2 T6:97.4 E4:139.9 E10:361.6,0,0,0,,0,0,clamps
+Programs/Frame/091_zn.holes,Frame_091,1,steel,828.0,410.0,22.0,holes,bed,5,0,612.4,C10:5.2 D4.2:8.4 T6:97.4 E4:139.9 E10:361.6,0,0,0,,0,0,clamps
 Programs/Frame/092_yp.holes,Frame_092,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps
-Programs/Frame/092_zn.holes,Frame_092,1,steel,828.0,410.0,22.0,holes,bed,2,0,139.5,C10:2.1 D4.2:7.2 T6:97.4 E4:32.9,0,0,0,,0,0,clamps
+Programs/Frame/092_zn.holes,Frame_092,1,steel,828.0,410.0,22.0,holes,bed,2,0,140.7,C10:2.1 D4.2:8.4 T6:97.4 E4:32.9,0,0,0,,0,0,clamps
 Programs/Frame/093_yn.holes,Frame_093,1,steel,410.0,22.0,828.0,holes,end,2,0,135.8,HC:15.2 H3.3:22.8 HT4:97.8,0,0,0,,0,0,clamps
 Programs/Frame/093_yp.holes,Frame_093,1,steel,410.0,22.0,828.0,holes,end,1,0,67.9,HC:7.6 H3.3:11.4 HT4:48.9,0,0,0,,0,0,clamps
 Programs/Frame/094_yp.holes,Frame_094,1,steel,410.0,22.0,828.0,holes,end,4,0,271.5,HC:30.4 H3.3:45.6 HT4:195.5,0,0,0,,0,0,clamps

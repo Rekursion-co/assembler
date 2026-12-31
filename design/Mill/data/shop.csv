@@ -24,6 +24,7 @@ N13_X1_Index_actuator_housing,N13,yes,1,aluminium or plastic: see the cut list,5
 N15_Y2_belt_axis_coupling_housing,N15,no,1,aluminium or plastic: see the cut list,42.3x40x42.3,outline and solid N15_Y2_belt_axis_coupling_housing,deep narrow hole or slot: start hole and wire,174
 S-Service-cassette_Z3_BrakeLift_coupling_housing,S-Service-cassette,no,1,aluminium or plastic: see the cut list,42.3x42.3x40,outline and solid S-Service-cassette_Z3_BrakeLift_coupling_housing,deep narrow hole or slot: start hole and wire,175
 feeds_E-Winder_coupler_sleeve,E-Winder,no,1,steel,40x10x12,outline and solid feeds_E-Winder_coupler_sleeve,narrow slot: wire,0
+feeds_H-Polymer_F7_funnel,H-Polymer,yes,1,aluminium or plastic: see the cut list,22.9x30x24,outline and solid feeds_H-Polymer_F7_funnel,corner that no cutter fills: wire,699
 feeds_N12_jacks_tube_L,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_L,corner that no cutter fills: wire,0
 feeds_N12_jacks_tube_R,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_R,corner that no cutter fills: wire,0
 feeds_N13_toggle_0_body,N13,yes,1,steel,30x50x64.1,outline and solid feeds_N13_toggle_0_body,deep narrow hole or slot: start hole and wire,892

@@ -25483,7 +25483,7 @@
     "group": "fixed",
     "turns": false,
     "buy": false,
-    "mat": "steel sheet 4 mm, bent",
+    "mat": "EN AW-6082",
     "n": 1,
     "box": [
      [

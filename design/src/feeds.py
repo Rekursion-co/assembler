@@ -1055,7 +1055,7 @@ def filament():
         'Bow handle. Two M4 screws from inside the cartridge cut their threads into it.',
     )
     m.screws['M4x16'] += 2
-    # the dock: one sheet, its stop is a tongue bent up out of the middle, its guides are the bent edges
+    # the dock: one block of aluminium. Of steel sheet it would be bent, but the mills cut every such part from a block, and in steel that took 40 hours
     s0, z1 = W.SHELF, W.SHELF + 4
     m.add(
         'dock',
@@ -1075,8 +1075,8 @@ def filament():
             *(hz(5.5, x, y, s0 - 1, z1 + 1) for x, y in ((705, 1760), (705, 1883), (950, 1767), (950, 1875))),
             *(hz(3.3, x, 1880, s0 - 1, z1 + 1) for x in (970, 1022)),
         ),
-        'steel sheet 4 mm, bent',
-        'Bend the two guides and the stop. Two M4 threads for the bracket of the extruder, one M6 thread in the guide for the spring plunger. Two strips of PTFE tape on the floor let the cartridge slide.',
+        'EN AW-6082',
+        'Mill it from one block, the two guides and the stop stay standing on a floor of 4 mm. Two M4 threads for the bracket of the extruder, one M6 thread in the guide for the spring plunger. Two strips of PTFE tape on the floor let the cartridge slide.',
     )
     m.screws['M5x12'] += 4
     m.screws['M5 rivet nut, steel'] += 2

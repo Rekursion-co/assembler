@@ -334,10 +334,10 @@ Programs,H-Polymer_001,yes,1,610 x 580 x 398,too big,first used mill,long mill,"
 Programs,H-Polymer_002,yes,1,90 x 85 x 85,cutter too long over so high a blank,second used mill,long mill,"in the vice, with a longer holder",1,0.00,0.07,0.03
 Programs,H-Polymer_006,yes,1,72 x 12 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Programs,H-Polymer_007,yes,1,72 x 12 x 2,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
-Programs,H-Polymer_019,yes,1,120 x 18 x 18,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.20,0.08
+Programs,H-Polymer_019,yes,1,123.6 x 20 x 18,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.20,0.08
 Programs,H-Polymer_025,yes,1,390 x 354 x 6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.06,0.02
-Programs,H-Polymer_027,yes,1,580 x 360 x 6,too big,second used mill,long mill,with clamps on the table,2,0.00,0.18,0.07
-Programs,H-Polymer_028,yes,1,622 x 592 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",2,0.17,0.14,0.06
+Programs,H-Polymer_027,yes,1,622 x 592 x 10,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.18,0.07
+Programs,H-Polymer_028,yes,1,580 x 360 x 6,too big,second used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
 Outlines,H-Polymer_Y2_transfer_drive-1_second_stage_rail,yes,1,331.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
 Outlines,H-Polymer_Y2_transfer_drive1_second_stage_rail,yes,1,331.9 x 20 x 8,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
 Programs,H-Stock-saw_001,yes,1,700 x 510 x 250,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.41,0.16
@@ -442,7 +442,7 @@ Outlines,J195_H-Polymer_transfer_drive1_second_stage,yes,1,64 x 63 x 50,needs mo
 Outlines,J197_H-Polymer_transfer_drive1_second_stage,yes,1,58 x 40 x 37,metal stays behind,a shop with a wire,a shop with a wire,deep narrow hole or slot: start hole and wire,2,0.00,0.00,0.00
 Outlines,J199_H-Polymer_Y_linear_motor-1,yes,1,64 x 28 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
 Outlines,J202_H-Polymer_Y_linear_motor1,yes,1,64 x 28 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
-Outlines,J207_H-Polymer_Z_screw_module,yes,1,16 x 14 x 3,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J207_H-Polymer_Z_screw_module,yes,1,27 x 16 x 5,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Outlines,J218_H-Stock-saw_Linear_motor_guide,yes,1,471.5 x 105 x 73.25,too big,second used mill,second used mill,with clamps on the table,3,0.00,2.32,0.93
 Outlines,J220_H-Stock-saw_Z_screw_column,yes,1,170 x 85.75 x 71.5,too big,second used mill,second used mill,with clamps on the table,4,0.00,1.53,0.61
 Outlines,J227_H-Turning_Guided_electric_lift,no,1,68 x 22 x 20,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.18,0.07
@@ -868,6 +868,8 @@ Programs,S-Utility-witness_037,yes,1,116 x 48 x 46.92,too big,second used mill,s
 Outlines,feeds_A-Regrip-cradle_Y4_bar,no,1,580 x 30 x 15,too big,second used mill,long mill,with clamps on the table,2,0.00,0.32,0.13
 Outlines,feeds_E-Conversion_Y1_belt_clamp,no,1,40 x 22.5 x 5,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.39,0.16
 Outlines,feeds_E-Winder_coupler_sleeve,no,1,40 x 12 x 10,no cutter reaches it,a shop with a wire,a shop with a wire,narrow slot: wire,4,0.00,0.00,0.00
+Outlines,feeds_H-Polymer_F7_dock,yes,1,342 x 135 x 65,too big,second used mill,long mill,with clamps on the table,4,0.00,1.73,0.69
+Outlines,feeds_H-Polymer_F7_funnel,yes,1,30 x 24 x 22.9,metal stays behind,a shop with a wire,a shop with a wire,corner that no cutter fills: wire,2,0.00,0.00,0.00
 Outlines,feeds_N01_F4_a_plate_inner,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11
 Outlines,feeds_N01_F4_a_plate_outer,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.29,0.11
 Outlines,feeds_N01_F4_b_plate_inner,yes,1,93.2 x 42 x 6,too thin to be turned over,second used mill,second used mill,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11

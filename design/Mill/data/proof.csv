@@ -1292,7 +1292,7 @@ Outlines/feeds_E-Conversion_Y1_truck_o_zn.nc,soft,68,0.0,0.0,3,7.2,,verify,10.0
 Outlines/feeds_H-Datum-fixture_strap_strap_f_xn.nc,steel,0,0.0,0.0,1324,1359.0,,outlineproof.py,25.0
 Outlines/feeds_H-Datum-fixture_strap_strap_o_xp.nc,steel,79509,0.0,34.0,2451,2791.6,,outlineproof.py,25.0
 Outlines/feeds_H-Polymer_F7_bracket_o_yn.nc,steel,129246,0.0,0.0,4057,4500.9,,outlineproof.py,50.0
-Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,steel,2805588,0.0,0.0,119404,124575.3,,outlineproof.py,80.0
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,soft,2805588,0.0,0.0,13181,14714.2,,outlineproof.py,80.0
 Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,soft,578,0.0,45.0,8,10.1,,outlineproof.py,25.0
 Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,soft,31,0.0,0.0,6,11.8,,verify,3.0
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,soft,9534,0.0,0.0,74,119.4,,verify,6.0

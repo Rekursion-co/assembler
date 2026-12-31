@@ -2,7 +2,7 @@
 
 A small milling machine inside the Assembler that makes most of the Assembler's own milled parts. **It has only been simulated. Nothing has been built, and it has not cut anything yet.** Do not order parts from these files.
 
-**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The final plan has 451 pallets, made anew after the last change of the brackets ([F239](../../planning/findings.csv)). The control program runs all of them in the simulation, and a second look, which takes nothing from the planner, finds no hit. The honest price of that: the cell needs 11.5 days for one line and saves about US$11,600, where the old plan promised US$17,600.
+**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The final plan has 444 pallets, made anew after the print head and the filament way of H-Polymer were drawn ([F242](../../planning/findings.csv)). The control program runs all of them in the simulation, and a second look, which takes nothing from the planner, finds no hit. The honest price of that: the cell needs 11.4 days for one line and saves about US$11,600, where the old plan promised US$17,600.
 
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
@@ -39,8 +39,8 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | Question | Answer |
 |---|---|
 | How many parts can it make? | 1,641 of 2,630 milled or drilled pieces, 62 %. 593 are too big for it, and 396 leave it for another reason ([list](data/elsewhere.csv) with a machine for each) |
-| How long does it take for one line? | 11.5 days, day and night. 185 hours of that are cutting |
-| Does anything collide? | No, in 2,968 moves with every cutter and the largest blanks, and on none of the 451 pallets with their real blanks and milling programs: the spindle passes neighbours, bars and jaws (`Control/pallets.py`). The plan before this one was also played with each blank 0.9 mm beside its place, this one not yet |
+| How long does it take for one line? | 11.4 days, day and night. 183 hours of that are cutting |
+| Does anything collide? | No, in 2,968 moves with every cutter and the largest blanks, and on none of the 444 pallets with their real blanks and milling programs: the spindle passes neighbours, bars and jaws (`Control/pallets.py`). A second program played all 444 as well, with each blank in its place and 0.9 mm beside it (`src/cellpallets.py`). It knows the ways of the cutters from a table, as rectangles |
 | Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,646 drilling programs with 31,278 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,539 holes stay for a person, and each program names them |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
@@ -49,7 +49,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | What does it save? | About US$10,700 for the first line: one used mill (US$10,400), and US$300 of pay by calculation. That is less than the scatter of the runs |
 | Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.7 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
 
-**It does not replace the people.** They still clamp and turn 3,890 sides of 1,641 blanks, about 160 hours for one line, and change cutters, about 16 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
+**It does not replace the people.** They still clamp and turn 3,900 sides of 1,644 blanks, about 160 hours for one line, and change cutters, about 17 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **What it brings is independence, and only a little money.** The cell costs about US$14,000 with its wires. The used mill that it saves in the first line is worth about US$10,400, and it saves hardly any pay ([F220](../../planning/findings.csv)). The limit of US$150,000 leaves out workshop and pay, and those are the two places where it saves. It also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, which would cost about US$6,400, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
@@ -72,7 +72,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 3,890 sides of 1,641 pieces on 451 pallets, with 1,382 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into eleven fillings of the disc, and people come 80 times to change cutters |
+| Does every blank find a place? | Yes, 3,900 sides of 1,644 pieces on 444 pallets, with 1,363 rows. A side comes only after a person has turned the piece, at least two loads after the side before it. The pallets are sorted into ten fillings of the disc, and people come 80 times to change cutters |
 | Does a tool leave its clip straight? | Yes. The disc turns with the spindle for the first 24 mm, and clip and holder stand 0.7 mm in each other at most: so far each lip gives way. If the disc or the axis hangs, the unit stops with the holder 0.65 mm beside its clip, and a person looks at the clip. We make the clips ourselves, and trial P34 bends one 2,000 times |
 | What if a blank lies askew? | The probe touches it from three sides and from above, and the program moves with it. Up to 0.9 mm beside its place is allowed. More, or a silent probe, stops the mill and a person looks. Trial P35 measures how exact that is |
 | Does the spindle pass every neighbour? | Yes. Its nose is 80 mm wide and hangs low over a thin blank, so a higher one beside it needs room. One table says how low nose, nut and nozzle come in each program, and the plan, the control program and a check read it |
@@ -85,7 +85,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save about 50 hours for a line, but we do not count it before trial P31 has measured it.
 
-Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. 42 pallets with high blanks need an empty place above them in the store.
+Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. 39 pallets with high blanks need an empty place above them in the store.
 
 ## What still comes from outside
 
