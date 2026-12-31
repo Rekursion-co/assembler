@@ -481,6 +481,8 @@ def drive(B, step, cell, n, why):
 
 def cell_line(B, step, cell, item, n, usd, R, pr):
     """Bought parts of a cell that are the same: one line."""
+    if re.fullmatch(r'((grille|outlet) of the )?(M36[CD]|V120)', item):
+        return  # our own fans and exhaust filters in the cabinets: motors() orders their parts, from Motors/inputs/cabinet_air.csv
     q = pr.get(item) or next((r for r in pr.values() if f(r['usd']) == usd and usd), {})
     name = q.get('item', item) or item
     own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36A', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip

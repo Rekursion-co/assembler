@@ -5,7 +5,7 @@ no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_de
 4,381,Air vent,yes,Air vent foot,2,M4,,thread,3.3,7.9,6.5,26,metal,2.4,across z at 26,x 4 to 26; y 0 to 80,2,"air leaves it within a second after the stop, no hiss while it is on"
 5,375,Oil mist unit,yes,Supply tray,2,M4,,thread,3.3,through,through,4,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",2.8,across z at 4,x 132 to 242; y 260 to 400,0,stands upright within 2 mm over its height
 6,21,Chip rack foot,no,floor slab,2,M8,,anchor,8,60,,100,"concrete, 100 mm at least (assumption)",ask,x 4945 y 2675; x 5129 y 2675,,,the bin slides in and out by itself
-7,453,Suction drive,yes,Suction motor plate,4,M3,,thread,2.5,6.5,5.5,8,metal,1.0,across y at 0,x 6.5 to 56.5; z 32 to 98,0,a film of paste all over the plate of the drive when it is taken off once
+7,457,Suction drive,yes,Suction motor plate,4,M3,,thread,2.5,6.5,5.5,8,metal,1.0,across y at 0,x 6.5 to 56.5; z 32 to 98,0,a film of paste all over the plate of the drive when it is taken off once
 8,165,Cabinet foot,no,floor slab,4,M8,,anchor,8,60,,100,"concrete, 100 mm at least (assumption)",ask,x 4822 y 2215; x 4822 y 2873; x 4890 y 2215; x 4890 y 2873,,,the cabinet rolls out and in without a push at its end
 9,383,Air valves,yes,Valve foot,2,M4,,thread,3.3,7.9,6.5,46,metal,2.4,across z at 46,x 0 to 40; y 0 to 24,1,no valve hums or shakes when it switches
 10,383,Air valves,yes,Valve foot 2,2,M4,,thread,3.3,7.9,6.5,46,metal,2.4,across z at 46,x 0 to 40; y 0 to 24,1,no valve hums or shakes when it switches

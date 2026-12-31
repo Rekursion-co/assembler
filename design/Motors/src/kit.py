@@ -335,10 +335,10 @@ class Cell:
             q['kg'] -= 2 * u * (high - low) * abs(thick) * DENSITY[q['material']] * 1e-6
         q['cut'] += [rod(axis, a + i, b + j, hole, *ends) for i in (-x, x) for j in (-y, y)]
 
-    def cabinet_fan(self, group, cabinet, sheet, kind, place, what='fan'):
+    def cabinet_fan(self, group, cabinet, sheet, kind, place, what='fan', inside=True):
         """One of our own fans or exhaust filters where it stands in the door, lid or end wall of a cabinet, sizes from src/ownheads.py. sheet: the part with its opening.
         place: its origin is the middle of the opening on the outer face of that sheet, u across, v up, w into the cabinet. The grille outside is one part, with its mat and the
-        heads of its screws. Its slats are drawn as one block, no finger gets between them. What stands inside is the other one. Screws and nuts are in the parts list of the fan."""
+        heads of its screws. Its slats are drawn as one block, no finger gets between them. What stands inside is the other one, unless the cabinet is a bought one that is drawn as a block. Screws and nuts are in the parts list of the fan."""
         q, own = ownheads.GRILLE[kind], f'Motors/made/{kind}.pdf'
         w, h = (v / 2 + 0.5 + ownheads.WALL for v in q['mat'][:2])
         x, y = q['holes']
@@ -356,7 +356,7 @@ class Cell:
             f = ownheads.FAN[kind]
             return [place.box(-half, half, -half, half, face, face + long), place.box(-BOARD[0], BOARD[0], -BOARD[0], BOARD[0], face + long, face + long + BOARD[1]), place.rod('w', 0, 0, R, face + f['z'], face + f['z'] + f['deep'])]
 
-        if kind == 'M36C':  # the frame lies inside on the door
+        if kind == 'M36C' and inside:  # the frame lies on the door
             t, face = q['thick'], 28.0
             s = [*rim(place, (74, 74), (R + 1.5, R + 1.5), t, t + 4), place.rod('w', 0, 0, R + 4.5, t, face, R + 1.5)]
             s += [place.box(-58, 58, -5, 5, face - 4, face), place.box(-5, 5, -58, 58, face - 4, face), *drive(face)]
@@ -374,7 +374,6 @@ class Cell:
                 s += [place.box(-47, 47, -7, 7, face - 4, face), place.box(-5, 5, -47, 47, face - 4, face), *drive(face)]
             i = self.buy(f'Cabinet {what}', group, s, kind if what == 'fan' else f'outlet of the {kind}', note=f'part of the {kind}: printed box between the cabinet and the door, ' + ('with the fan' if what == 'fan' else 'the way out for the air') + '. Foam of 3 mm on the door closes its edge')
             self.hold(i, cabinet, f'its own four screws from the inside of the cabinet, see {own}')
-            self.hold(i, sheet, 'its edge presses 1 mm into the foam on the door')
 
     def pump_screws(self, pump, place, under, long, thick, sink=0.0):
         """Four M4 from below through the part under a pump and its rubber washers. thick: of that part. The brass inserts in the pump are 8 deep."""
