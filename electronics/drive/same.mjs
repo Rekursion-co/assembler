@@ -10,13 +10,13 @@ const count = (v) => Math.min(4095, Math.max(0, Math.round(v)));
 for (const [c, d] of [[4000, 0], [0, 4000], [-3999, 1], [-3000, -3000], [123, -4001], [4096, 4095]]) out.push(`a ${c} ${d} ${angle(c, d)}`);
 
 export const KEYS = 'kind run_wire brake hold rods pp lead_um stroke_um near_um again_um speed ramp i_max_mA i_shut_mA i_in_mA v_min_mV kp_i ki_i kp_w ki_w stall_ms pause_ms i_learn_mA'.split(' ');
-for (const name of ['a15', 'a15g', 'm20g', 'm36_water']) {
+for (const name of ['a15', 'a15g', 'm20g', 'm36_water', 'm20f']) {
   const set = { ...sets[name], pause_ms: 20, stall_ms: 30 }; // short, so that much happens
   out.push(`n ${name} ${KEYS.map((k) => set[k]).join(' ')}`);
   const cal = plain();
-  Object.assign(cal, { ha0: 2050, hb0: 2041, m: [8700, 20, -19, 8705], home: 749, turns: set.lead_um ? Math.floor(set.stroke_um / set.lead_um) + 1 : 0, swap: set.pp === 2 ? 1 : 0 });
+  Object.assign(cal, { ha0: 2050, hb0: 2041, m: [8700, 20, -19, 8705], home: 749, label: set.kind === 3 ? 21000 : 0, turns: set.lead_um ? Math.floor(set.stroke_um / set.lead_um) + 1 : 0, swap: set.pp === 2 ? 1 : 0 });
   cal.tab = cal.tab.map((_, n) => [31, 23, 15, 7].map((x) => { const s = 34 - n / 2 - x; return Math.round(2048 + 9000 * s * Math.exp(-s * s / 12) / 6); }));
-  out.push(`s ${[cal.ha0, cal.hb0, ...cal.m, cal.home, cal.turns, cal.swap].join(' ')}`);
+  out.push(`s ${[cal.ha0, cal.hb0, ...cal.m, cal.home, cal.turns, cal.swap, cal.label].join(' ')}`);
   cal.tab.forEach((t) => out.push(`t ${t.join(' ')}`));
   let q = new Drive(set, cal), at = 5.3, speed = 0, vm = set.v_min_mV + 3000;
   const halls = () => { const k = Math.floor((((at % 1) + 1) % 1) * 1024); return [count(2050 + (4096 * 1024 / 8700 / 16384) * SIN[(k + 256) & 1023] + rnd(5) - 2), count(2041 + (4096 * 1024 / 8700 / 16384) * SIN[k] + rnd(5) - 2)]; };
@@ -36,7 +36,7 @@ for (const name of ['a15', 'a15g', 'm20g', 'm36_water']) {
     const line = [];
     for (let k = 0; k < 2; k++) {
       at += speed / 64;
-      if (set.lead_um) at = Math.min(Math.max(at, 0.1), cal.turns);
+      if (set.lead_um && set.kind !== 3) at = Math.min(Math.max(at, 0.1), cal.turns);
       const [ha, hb] = ms > 390 && ms < 470 ? [0, 2041] : halls();
       const ca = count(1489 + q.iqr * 0.2 + rnd(9) - 4), cb = count(1489 - q.iqr * 0.1 + rnd(9) - 4), cv = count((cut ? 6000 : vm) / 16.919);
       q.fast(ca, cb, ha, hb, cv);

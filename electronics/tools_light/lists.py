@@ -90,7 +90,7 @@ def write(name, here, circuit, p, least, drill, pad):
     programs = iter(circuit.PROGRAMS)
     if circuit.PROGRAMS:
         kit.table(here / 'programs.csv', ['panel', 'sensor', 'swdio_pad', 'program', 'becomes'], [
-            [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
+            [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else getattr(circuit, 'OTHER', {}).get((n + 1, k + 1)) or circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
         ])  # fmt: skip
     n = len(placed)
     kit.table(here / 'made/checks.csv', ['what', 'value', 'unit'], named(circuit, [

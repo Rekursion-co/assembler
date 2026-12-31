@@ -1,10 +1,10 @@
 //! Registers of the STM32G031G8 on the drive boards A15 and M36. Never run on a chip.
 //!
-//! | Pin | A15, A15L | A15G | M20G | M36 |
+//! | Pin | A15, A15L | A15G, M20F | M20G | M36 |
 //! |---|---|---|---|---|
 //! | PA0, PA1 | currents of two phases, 0.2 V for 1 A around 1.2 V | same | same | same |
 //! | PA2, PA3 | Hall sensors of the shaft | same | same | same |
-//! | PA4 to PA6, PB7 | Hall sensors of the rod | PA4 ready, PA5 in position, PA6 direction | PA6 polarity | PA4 to PA6 solder bridges |
+//! | PA4 to PA6, PB7 | Hall sensors of the rod | PA4 ready, PA5 in position, PA6 direction (M20F: 0.1 mm only) | PA6 polarity | PA4 to PA6 solder bridges |
 //! | PA11 | place wanted | start | | RUN |
 //! | PA12 | voltage of the bridges, 1/21 | same | same | same |
 //! | PB4 | place back, pulses | | | one pulse each turn |
@@ -30,6 +30,10 @@ const EACH: u32 = 16;
 /// The bench writes this number into the last value (loader.json) when the motor may turn and the rod may run to both of its stops.
 const LEARN: u32 = 0x4C45_4152;
 const ORDER: *mut u32 = 0x2000_00FC as *mut u32;
+/// Label roller: um from one label to the next. The bench writes it before the order. 0 is the length of settings.csv.
+const LABEL: *mut u32 = 0x2000_00F8 as *mut u32;
+/// Shorter and longer ones do not go through the head.
+const LABELS: core::ops::RangeInclusive<u32> = 5_000..=60_000;
 
 /// What stands at one of the pins that differ.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -312,14 +316,14 @@ mod place {
 mod kept {
     use super::*;
 
-    const WORDS: usize = 9 + 2 * TURNS;
+    const WORDS: usize = 10 + 2 * TURNS;
 
     pub fn read() -> Option<Cal> {
         let w = store::read::<WORDS>()?;
         let i = |k: usize| w[k] as i32;
-        let mut cal = Cal { ha0: i(0), hb0: i(1), m: [i(2), i(3), i(4), i(5)], home: i(6), turns: i(7), swap: w[8] != 0, ..Cal::PLAIN };
+        let mut cal = Cal { ha0: i(0), hb0: i(1), m: [i(2), i(3), i(4), i(5)], home: i(6), turns: i(7), swap: w[8] != 0, label: i(9), ..Cal::PLAIN };
         for (n, row) in cal.tab.iter_mut().enumerate() {
-            let (a, b) = (w[9 + 2 * n], w[10 + 2 * n]);
+            let (a, b) = (w[10 + 2 * n], w[11 + 2 * n]);
             *row = [a as i16, (a >> 16) as i16, b as i16, (b >> 16) as i16];
         }
         Some(cal)
@@ -327,11 +331,11 @@ mod kept {
 
     pub fn write(p: &Peripherals, c: &Cal) -> bool {
         let mut w = [0; WORDS];
-        let head = [c.ha0, c.hb0, c.m[0], c.m[1], c.m[2], c.m[3], c.home, c.turns, i32::from(c.swap)];
+        let head = [c.ha0, c.hb0, c.m[0], c.m[1], c.m[2], c.m[3], c.home, c.turns, i32::from(c.swap), c.label];
         w.iter_mut().zip(head).for_each(|(a, b)| *a = b as u32);
         for (n, r) in c.tab.iter().enumerate() {
             let pair = |a: i16, b: i16| u32::from(a as u16) | u32::from(b as u16) << 16;
-            (w[9 + 2 * n], w[10 + 2 * n]) = (pair(r[0], r[1]), pair(r[2], r[3]));
+            (w[10 + 2 * n], w[11 + 2 * n]) = (pair(r[0], r[1]), pair(r[2], r[3]));
         }
         store::write(p, &w)
     }
@@ -407,9 +411,12 @@ pub fn work(name: Option<&str>) -> ! {
     let p = unsafe { Peripherals::steal() };
     let mut core = cortex_m::Peripherals::take().unwrap();
     (0..7).for_each(|k| put(k, 0));
-    unsafe { write_volatile(ORDER, 0) };
+    unsafe {
+        write_volatile(ORDER, 0);
+        write_volatile(LABEL, 0);
+    }
     let kind = match name {
-        Some("a15g") => Wires::Grip,
+        Some("a15g" | "m20f") => Wires::Grip,
         Some("m20g") => Wires::Gear,
         Some(_) => Wires::Place,
         None => Wires::Fan,
@@ -441,8 +448,10 @@ pub fn work(name: Option<&str>) -> ! {
             let got = if matches!(got, Err(drive_core::Fault::Wires)) { learn(&set, &mut stand, true, zero) } else { got };
             bridges(&p, false);
             alive(&p);
+            let long = unsafe { read_volatile(LABEL) };
+            let label = if set.kind == 3 && LABELS.contains(&long) { long as i32 } else { 0 };
             match got {
-                Ok(cal) if kept::write(&p, &cal) => put(4, 1),
+                Ok(cal) if kept::write(&p, &Cal { label, ..cal }) => put(4, 1),
                 Ok(_) => put(4, 16),
                 Err(e) => put(4, 16 + e as u32),
             }

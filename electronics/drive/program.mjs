@@ -26,8 +26,8 @@ export function angle(c, d) {
   return a >>> 0;
 }
 
-/** What a board learns on the bench. m: from the two Hall sensors to cos and sin. tab: what the four sensors of the rod say at the begin of each turn. */
-export const plain = () => ({ ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: 0, tab: Array.from({ length: 72 }, () => [0, 0, 0, 0]) });
+/** What a board learns on the bench. m: from the two Hall sensors to cos and sin. label: um from one label to the next, 0 is the length of settings.csv. tab: what the four sensors of the rod say at the begin of each turn. */
+export const plain = () => ({ ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: 0, label: 0, tab: Array.from({ length: 72 }, () => [0, 0, 0, 0]) });
 
 export class Drive {
   constructor(set, cal = plain(), flaw = {}) {
@@ -113,7 +113,8 @@ export class Drive {
     this.known = true;
     const was = (kept - (this.est >>> 16) + 32768) >> 16;
     const near = abs(kept - (was * 65536 + (this.est >>> 16))) < 16384; // the motor stops within an eighth of a turn, and the screw does not turn by itself
-    if (set.kind === 2) { // the gripper has no sensors along its nut: without a kept place it learns the place when it opens
+    if (set.kind === 3) this.done = 1; // nothing is asked for yet
+    else if (set.kind === 2) { // the gripper has no sensors along its nut: without a kept place it learns the place when it opens
       this.known = kept >= 0 && near;
       if (this.known) this.turn = was;
     } else if (set.rods) {
@@ -138,7 +139,7 @@ export class Drive {
   // ------------------------------------------------------------ 1,000 times a second
   /** vm in mV. ua: current at IN in uA, or the voltage at RUN in mV. warm: degrees of the chip. trip: the comparator has switched the bridges off. rods: counts of the four sensors of the rod. flip: the two wires of the supply are changed over, or at the gripper: direction is shut. */
   slow(vm, ua, warm, trip, rods, flip) {
-    const { set, flaw } = this;
+    const { set, flaw, cal } = this;
     this.kv = div(FULL * 65536, max(vm, 4000));
     this.lim = mul(vm, 118) >> 8; // 0.46 of the supply: the lower transistors of the bridges then stay on long enough to measure the currents
     if (!this.known && this.state === GO && set.rods) this.find(rods);
@@ -166,7 +167,9 @@ export class Drive {
       this.timer = flaw.pause ? 20 : stop === SUPPLY ? 100 : set.pause_ms;
     } else if ((this.state === PAUSE || this.state === OFF) && this.timer === 0 && this.low === 0 && stop === FINE) {
       if (this.why === PLACE) this.find(rods);
-      this.state = REST; this.why = FINE; this.goal = this.place();
+      if (set.kind !== 3 || this.state === OFF || this.why === SENSOR) this.goal = this.place(); // the label roller goes on with the label that it has begun
+      if (set.kind === 3 && this.why === SENSOR && !this.done) { this.done = 1; this.held = 0; } // nobody knows how far this one is out
+      this.state = REST; this.why = FINE;
     }
     // ---- where to, or how fast
     let want, per = 1000, go, cap = set.i_max_mA;
@@ -179,6 +182,19 @@ export class Drive {
       go = abs(err) > set.again_um;
       this.arrived = this.state === GO && abs(err) <= set.near_um ? this.arrived + 1 : 0;
       if (this.arrived >= 20 && !set.hold) this.state = REST;
+    } else if (set.kind === 3) { // one label for each pulse at start, as long as the kept length. It is added to the place that was wanted before, so what one label misses the next one makes good
+      const start = ua > 12000 ? 1 : 0;
+      if (start && !this.was && (this.done || flaw.twice) && this.state !== OFF) { // with 24 V at direction it is a step only, to put the next label right
+        this.goal = (flaw.adds ? place : this.goal) + (flip ? set.again_um : cal.label || set.stroke_um); this.done = 0; this.held = 1; this.stalled = 0; this.arrived = 0;
+      }
+      this.was = start;
+      const err = this.goal - place;
+      per = set.lead_um;
+      want = clip(clip(err, -60000, 60000) * 40, -set.speed, set.speed);
+      this.arrived = this.state === GO && abs(err) <= set.near_um ? this.arrived + 1 : 0;
+      if (this.arrived >= 20 || flaw.early && this.state === GO) { this.state = REST; this.done = 1; }
+      go = !this.done;
+      if (this.done && this.turn >= 64 && !flaw.turns) { this.turn -= 64; this.goal -= 64 * set.lead_um; } // a roll never ends, 32 bits do
     } else if (set.kind === 2) { // an order comes when start gets 24 V. After power on nothing moves: it stays shut
       const start = ua > 12000 ? 1 : 0;
       if (start && !this.was) { this.order = flip ? -1 : 1; this.done = 0; this.begin = place; this.stalled = 0; if (this.state === GO) this.vref = 0; }
@@ -206,7 +222,7 @@ export class Drive {
     if (this.state !== GO) { this.rest(); return; }
     want = mul(want, this.pace) >> 8;
     // ---- the speed grows and falls evenly. Near the goal it may fall faster
-    const down = set.kind === 0 && abs(want) < abs(this.vref) ? 8 * set.ramp : set.ramp;
+    const down = (set.kind === 0 || set.kind === 3) && abs(want) < abs(this.vref) ? 8 * set.ramp : set.ramp;
     this.vref = clip(want, this.vref - down, this.vref + down);
     const wref = Math.trunc((this.vref * 262144) / (per * 1000)) | 0; // 64 bits
     // ---- current from the supply: when it gets too high, the board goes slower and keeps its force
@@ -219,15 +235,15 @@ export class Drive {
     this.iqr = clip((mul(ew, set.kp_w) + this.iw) >> 8, lo, hi);
     this.idr = 0; this.on = true;
     // ---- much current and no way
-    const slowly = abs(w) * 20 < div(set.speed * 256, per);
+    const slowly = abs(w) * 20 < max(div(set.speed * 256, per), 4000); // a twentieth of its speed, or 0.8 turns a second: below that the Hall sensors make too much noise
     this.stalled = abs(this.iqr) * 10 >= cap * 8 && slowly ? this.stalled + 1 : max(this.stalled - 2, 0);
     this.tell(place);
   }
 
   rest() { this.on = false; this.iqr = 0; this.idr = 0; this.iw = 0; this.vref = 0; this.stalled = 0; this.amps = 0; this.pace = 256; this.tell(this.place()); }
 
-  /** Steps of 4,095 at the wire OUT. At the gripper 1 is ready (no fault, and not shut without a lead) and 2 is in position. */
-  tell(place) { this.out = this.set.kind === 2 ? (this.why === FINE && this.state !== OFF && this.held ? 1 : 0) + (this.done ? 2 : 0) : this.set.kind === 0 ? clip(div(place * 4095, this.set.stroke_um), 0, 4095) : 0; }
+  /** Steps of 4,095 at the wire OUT. At the gripper and at the label roller 1 is ready (no fault, and not shut without a lead) and 2 is in position. */
+  tell(place) { this.out = this.set.kind >= 2 ? (this.why === FINE && this.state !== OFF && this.held ? 1 : 0) + (this.done ? 2 : 0) : this.set.kind === 0 ? clip(div(place * 4095, this.set.stroke_um), 0, 4095) : 0; }
 }
 
 // ---------------------------------------------------------------- once, on the test bench
@@ -255,7 +271,7 @@ export function learn(set, bench, swap = 0) {
   const det = a1 * b2 - a2 * b1; // 64 bits
   if (abs(det) < 4096 * 2500) return [cal, 'sensor'];
   cal.m = [b2, -a2, -b1, a1].map((v) => Math.trunc((v * 4096 * 1024 * 64) / det) | 0); // 64 bits
-  if (!set.lead_um || set.kind === 0 && !set.rods) return [cal, ''];
+  if (!set.lead_um || set.kind === 3 || set.kind === 0 && !set.rods) return [cal, ''];
   // in to the stop, then out to the other one, with a part of the current
   q = new Drive(set, cal);
   q.wake(...bench.halls(), bench.rods());

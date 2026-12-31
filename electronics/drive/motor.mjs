@@ -47,10 +47,10 @@ class Plant {
     const hold = ((this.fric + this.press * 1.04e-3 + this.crank * Math.max(Math.sin(this.theta), 0)) * DT) / this.J;
     this.om = Math.abs(w) <= hold ? 0 : w - Math.sign(w) * hold;
     this.theta += this.om * DT; this.moved += Math.abs(this.om) * DT;
-    if (this.lead) {
+    if (this.locked) { this.om = 0; this.theta = this.theta0; } else if (this.lead) {
       const x = this.place(), end = x > this.high && this.om > 0 ? this.high : x < this.low && this.om < 0 ? this.low : null;
       if (end !== null) { this.om = 0; this.theta = (end / this.lead) * TAU; }
-    } else if (this.locked) { this.om = 0; this.theta = this.theta0; }
+    }
   }
   count(v) { return Math.min(4095, Math.max(0, Math.round(v))); }
   volt() { return this.count((this.vm * 1000) / 16.919); } // 20 and 1 kOhm
@@ -85,7 +85,7 @@ function work(c, cal) {
     while (todo.length && todo[0][0] <= ms) {
       const [, name, v] = todo.shift();
       if (name === 'mark') out.marks.push({ ms, x: p.lead ? p.place() : p.theta / TAU, out: (q.out / 4095) * set.stroke_um / 1000, state: q.state, io: q.out, moved: p.theta / TAU, went, press: p.press, heat: p.heat });
-      else if (name in inp) inp[name] = v; else p[name] = v;
+      else if (name in inp) inp[name] = v; else { p[name] = v; if (name === 'locked') p.theta0 = p.theta; }
     }
     if (awake) for (let k = 0; k < 16 && awake; k++) {
       p.step(q.duty, q.on && !inp.trip); q.fast(...p.amps(), ...p.halls(), p.volt());
@@ -107,7 +107,7 @@ function work(c, cal) {
     if (ms >= (c.quiet ?? 1e9)) out.quiet = Math.max(out.quiet ?? 0, Math.hypot(p.id, p.iq));
     if (c.log && ms % c.log === 0) out.log.push([ms, +(p.lead ? p.place() : (p.om / TAU)).toFixed(4), q.state, q.why, q.iqr, +p.vm.toFixed(2), +p.supply.toFixed(3), q.place(), q.vref]);
   }
-  return { ...out, first, x: p.lead ? p.place() : p.theta / TAU, om: p.om, state: q.state, why: q.why, known: q.known, heat: p.heat, supply_max: p.supply_max, over: p.over, top: p.top, pace: q.pace };
+  return { ...out, first, x: p.lead ? p.place() : p.theta / TAU, om: p.om, state: q.state, why: q.why, known: q.known, heat: p.heat, supply_max: p.supply_max, over: p.over, top: p.top, pace: q.pace, turn: q.turn };
 }
 
 const { field, bench, cases, finds } = JSON.parse(readFileSync(process.argv[2], 'utf8'));

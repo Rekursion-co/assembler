@@ -35,7 +35,7 @@ fn the_same_numbers_as_the_simulation() {
             "a" => same(vec![angle(n(0), n(1)).into()], &v[2..]),
             "n" => s = Some(set(&v)),
             "s" => {
-                cal = Cal { ha0: n(0), hb0: n(1), m: [n(2), n(3), n(4), n(5)], home: n(6), turns: n(7), swap: n(8) != 0, ..Cal::PLAIN };
+                cal = Cal { ha0: n(0), hb0: n(1), m: [n(2), n(3), n(4), n(5)], home: n(6), turns: n(7), swap: n(8) != 0, label: n(9), ..Cal::PLAIN };
                 row = 0;
             }
             "t" => {

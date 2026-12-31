@@ -23,7 +23,7 @@ pub const TURNS: usize = 72;
 /// What a board drives. The lines come from settings.csv, written by `python ../sim.py`.
 #[derive(Clone, Copy, Debug)]
 pub struct Set {
-    /// 0 goes to a place, 1 turns with a speed, 2 is the gripper.
+    /// 0 goes to a place, 1 turns with a speed, 2 is the gripper, 3 the label roller.
     pub kind: i32,
     pub run_wire: bool,
     pub brake: bool,
@@ -92,13 +92,15 @@ pub struct Cal {
     pub turns: i32,
     /// Two wires of the motor are changed over.
     pub swap: bool,
+    /// um from one label to the next. 0: the length of the settings.
+    pub label: i32,
     /// What the four sensors of the rod say at the begin of each turn.
     pub tab: [[i16; 4]; TURNS],
 }
 
 impl Cal {
     pub const PLAIN: Cal =
-        Cal { ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: false, tab: [[0; 4]; TURNS] };
+        Cal { ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: false, label: 0, tab: [[0; 4]; TURNS] };
 
     fn vector(&self, ha: i32, hb: i32) -> (i32, i32) {
         let (x, y) = (ha - self.ha0, hb - self.hb0);
@@ -322,7 +324,7 @@ pub struct Input {
 pub struct Slow {
     pub state: State,
     pub why: Why,
-    /// Wire OUT: 4,095 is the whole stroke. At the gripper 1 is ready (no fault, and not shut without a lead) and 2 is in position.
+    /// Wire OUT: 4,095 is the whole stroke. At the gripper and at the label roller 1 is ready (no fault, and not shut without a lead) and 2 is in position.
     pub out: i32,
     pub goal: i32,
     pub known: bool,
@@ -371,7 +373,9 @@ impl Slow {
         // the motor stops within an eighth of a turn, and the screw does not turn by itself
         let low = (f.est >> 16) as i32;
         let was = kept.map(|k| (k, (k - low + 32_768) >> 16)).filter(|(k, was)| (k - (was * 65_536 + low)).abs() < 16_384).map(|q| q.1);
-        if set.kind == 2 {
+        if set.kind == 3 {
+            self.done = true; // nothing is asked for yet
+        } else if set.kind == 2 {
             // the gripper has no sensors along its nut: without a kept place it learns the place when it opens
             self.known = was.is_some();
             f.turn = was.unwrap_or(0);
@@ -434,11 +438,18 @@ impl Slow {
                 let (n, _, sure) = cal.find(set, &i.rods, f.est);
                 (turn, self.known) = (n, sure);
             }
+            let blind = self.why == Why::Sensor;
+            if set.kind != 3 || self.state == State::Off || blind {
+                self.goal = cal.place(set, turn, f.est); // the label roller goes on with the label that it has begun
+            }
+            if set.kind == 3 && blind && !self.done {
+                (self.done, self.held) = (true, false); // nobody knows how far this one is out
+            }
             (self.state, self.why) = (State::Rest, Why::Fine);
-            self.goal = cal.place(set, turn, f.est);
         }
         if self.state != State::Dead {
-            self.drive(f, set, i, ua, w, place, &mut turn, &mut o);
+            let label = if cal.label > 0 { cal.label } else { set.stroke_um };
+            self.drive(f, set, i, ua, w, place, label, &mut turn, &mut o);
         }
         if !o.on {
             // it rests
@@ -453,7 +464,7 @@ impl Slow {
 
     /// Where to, how fast and with what current.
     #[allow(clippy::too_many_arguments)]
-    fn drive(&mut self, f: &Fast, set: &Set, i: &Input, ua: i32, w: i32, place: i32, turn: &mut i32, o: &mut Order) {
+    fn drive(&mut self, f: &Fast, set: &Set, i: &Input, ua: i32, w: i32, place: i32, label: i32, turn: &mut i32, o: &mut Order) {
         let (mut per, mut cap) = (1000, set.i_max_mA);
         let (mut want, go);
         match set.kind {
@@ -508,6 +519,28 @@ impl Slow {
                 }
                 go = self.order != 0 && !self.done;
             }
+            3 => {
+                // one label for each pulse at start, as long as the kept length. It is added to the place that was wanted before, so what one label misses the next one makes good
+                let start = ua > 12_000;
+                if start && !self.was && self.done && self.state != State::Off {
+                    // with 24 V at direction it is a step only, to put the next label right
+                    self.goal += if i.flip { set.again_um } else { label };
+                    (self.done, self.held, self.stalled, self.arrived) = (false, true, 0, 0);
+                }
+                self.was = start;
+                let err = self.goal - place;
+                per = set.lead_um;
+                want = (err.clamp(-60_000, 60_000) * 40).clamp(-set.speed, set.speed);
+                self.arrived = if self.state == State::Go && err.abs() <= set.near_um { self.arrived + 1 } else { 0 };
+                if self.arrived >= 20 {
+                    (self.state, self.done) = (State::Rest, true);
+                }
+                go = !self.done;
+                if self.done && *turn >= 64 {
+                    *turn -= 64; // a roll never ends, 32 bits do
+                    self.goal -= 64 * set.lead_um;
+                }
+            }
             _ => {
                 let run = !set.run_wire || ua > 400;
                 // 0 to 5 V set the speed, 24 V are full speed
@@ -529,7 +562,7 @@ impl Slow {
         }
         want = (want * self.pace) >> 8;
         // the speed grows and falls evenly. Near the goal it may fall faster
-        let down = if set.kind == 0 && want.abs() < self.vref.abs() { 8 * set.ramp } else { set.ramp };
+        let down = if matches!(set.kind, 0 | 3) && want.abs() < self.vref.abs() { 8 * set.ramp } else { set.ramp };
         self.vref = want.clamp(self.vref - down, self.vref + down);
         let wref = div(i64::from(self.vref) * 262_144, i64::from(per) * 1000);
         // current from the supply: when it gets too high, the board goes slower and keeps its force
@@ -543,14 +576,15 @@ impl Slow {
         o.iqr = ((ew * set.kp_w + self.iw) >> 8).clamp(lo, hi);
         o.on = true;
         // much current and no way
-        let slowly = w.abs() * 20 < set.speed * 256 / per;
+        // a twentieth of its speed, or 0.8 turns a second: below that the Hall sensors make too much noise
+        let slowly = w.abs() * 20 < (set.speed * 256 / per).max(4000);
         self.stalled = if o.iqr.abs() * 10 >= cap * 8 && slowly { self.stalled + 1 } else { (self.stalled - 2).max(0) };
     }
 
     fn tell(&mut self, set: &Set, place: i32) {
         self.out = match set.kind {
             0 => (place * 4095 / set.stroke_um).clamp(0, 4095),
-            2 => i32::from(self.why == Why::Fine && self.state != State::Off && self.held) + 2 * i32::from(self.done),
+            2 | 3 => i32::from(self.why == Why::Fine && self.state != State::Off && self.held) + 2 * i32::from(self.done),
             _ => 0,
         };
     }

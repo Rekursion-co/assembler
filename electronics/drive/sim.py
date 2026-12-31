@@ -20,6 +20,17 @@ HERE = pathlib.Path(__file__).resolve().parent
 WARM = 45.0  # degrees around the motor inside a machine, assumed
 TOP = 110.0  # degrees that a winding may have for ever. Its wire is made for 155
 CASE = {'A15': (18.0, 8.0), 'A15L': (15.0, 6.0), 'M36': (12.0, 3.0), 'M20': (28.0, 8.0)}  # K for 1 W: case to air (10 W/m2K on its skin), winding to case. Assumed
+# Fuse F1 to F9 of R1, SMD1812B110TF/33: what it holds at 50 degrees, and A -> s until it opens at 23 degrees, read off curve I of the data sheet (10-Aug-17, page 6, the faster one of the two lines H and I). At 50 degrees its currents are taken smaller, as what it holds: 0.83 against 1.10 A
+HOLDS = 0.83
+OPENS = [(a * HOLDS / 1.10, s) for a, s in ((1.80, 98.9), (1.97, 42.0), (3.0, 4.29), (4.05, 1.32), (10.1, 0.119))]
+
+
+def lasts(amps):
+    """Seconds until the fuse opens at 50 degrees. None: longer than the 99 s with which its curve ends."""
+    if amps < OPENS[0][0]:
+        return None
+    x, y = zip(*((math.log(a), math.log(s)) for a, s in OPENS))
+    return math.exp(float(np.interp(math.log(amps), x, y)))
 
 
 def settings():
@@ -55,6 +66,8 @@ def plant(name, newton=0.0, at=0.0, mu=0.15, **more):
         v |= dict(lead=q['lead_um'] / 1000, fric=1.5e-3, low=-0.8, high=6.2, touch=0.0, J=m['J'] + 2e-8, theta=2 * math.pi * at / 0.5)
     elif name == 'm20a':
         v |= dict(fric=1e-3, J=m['J'] + 5e-7, theta=2 * math.pi * at)
+    elif name == 'm20f':  # 2 N at the tape, 0.5 N more or less within a turn, bearings, roller and a full roll of labels. x is mm of tape
+        v |= dict(lead=q['lead_um'] / 1000, fric=0.0094 + 0.0015, crank=0.0024, J=m['J'] + 1.5e-6, theta=2 * math.pi * at)
     elif name == 'm20g':  # half of its torque goes into the thread of the worm
         v |= dict(fric=0.009, J=m['J'] + 1e-7, theta=at)
     else:
@@ -64,11 +77,12 @@ def plant(name, newton=0.0, at=0.0, mu=0.15, **more):
 
 
 def bench():
-    out = [dict(name=k, what=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20a', 'm36_vacuum', 'a15g', 'm20g')]
+    out = [dict(name=k, what=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20a', 'm36_vacuum', 'a15g', 'm20g', 'm20f')]
     out[2]['jig'] = 1
     for k in (3, 5):
         out[k]['plant'] |= dict(fric=0.001, crank=0)  # without a load
     out[4]['plant'] |= dict(theta=30.0, touch=None)  # without fingers
+    out[6]['plant'] |= dict(fric=0.0015, crank=0)  # without a tape
     out.append(dict(name='', what='wires', set=SET['a15'], plant=plant('a15', at=12.0, swap=1)))
     out.append(dict(name='', what='sensor', set=SET['a15'], plant=plant('a15', at=12.0, dead_a=1)))
     out.append(dict(name='', what='stroke', set=SET['a15'], plant=plant('a15', at=12.0, high=20.0)))
@@ -136,6 +150,20 @@ def cases():
         add('blind', f'{kind}: Hall sensor breaks', base, 1300, [(900, 'dead_a', 1)], plant=plant(kind), at=900, why=3)
         add('blind', f'{kind}: comparator trips', base, 1300, [(900, 'trip', 1), (902, 'trip', 0)], plant=plant(kind), at=900, why=2)
         add('blind', f'{kind}: chip at 110 degrees', base, 1300, [(900, 'warm', 110)], plant=plant(kind), at=900, why=6)
+    # ---- label roller: a hundred pulses, then short runs from other angles. A pulse is 60 ms long
+    pulse = lambda ms, way=0: [(ms - 1, 'flip', way), (ms, 'ua', 24000), (ms + 60, 'ua', 0)]  # noqa: E731
+    roll = lambda n, first=300, each=700: [q for i in range(n) for q in (mark(first + each * i - 5), *pulse(first + each * i))] + [mark(first + each * n - 5)]  # noqa: E731
+    add('label', 'a hundred labels', 'm20f', 300 + 700 * 100 + 10, roll(100), plant=plant('m20f', at=0.13), pitch=25.0)
+    for i in range(8):
+        add('label', f'six labels from {45 * i} degrees', 'm20f', 300 + 700 * 6 + 10, roll(6), plant=plant('m20f', at=i / 8), seed=i, pitch=25.0)
+    add('label', 'kept length of 31.4 mm', 'm20f', 300 + 700 * 12 + 10, roll(12), plant=plant('m20f', at=0.4), cal=dict(label=31400), pitch=31.4)
+    add('label', 'sensors drifted by 0.4 mT, 3 N', 'm20f', 300 + 700 * 12 + 10, roll(12), plant=plant('m20f', at=0.7, drift_a=30, drift_b=-30) | dict(fric=0.0141 + 0.0015), pitch=25.0)
+    add('label step', 'twenty steps with 24 V at direction', 'm20f', 300 + 300 * 20 + 10, [q for i in range(20) for q in pulse(300 + 300 * i, 1)] + [mark(290), mark(300 + 300 * 20)], plant=plant('m20f', at=0.2), way=2.0)
+    add('label twice', 'a second pulse while the label moves', 'm20f', 1300, [mark(290), *pulse(300), *pulse(420), mark(1290)], plant=plant('m20f', at=0.2), way=25.0)
+    add('label stands', 'tape held for 2 s, then free', 'm20f', 7000, [mark(290), *pulse(300), (450, 'locked', 1), mark(1600), (2450, 'locked', 0), mark(6990)], plant=plant('m20f', at=0.2), way=25.0)
+    add('label blind', 'Hall sensor breaks on the way and comes back', 'm20f', 7000, [mark(290), *pulse(300), (450, 'dead_a', 1), mark(700), (1500, 'dead_a', 0), mark(6900)], plant=plant('m20f', at=0.2), at=450, why=3)
+    add('label rests', '24 V for the first time, start is high', 'm20f', 1500, [(0, 'ua', 24000), mark(150), mark(1490)], plant=plant('m20f', at=0.2))
+    add('stall', 'm20f held for ever', 'm20f', 2500, [*pulse(150)], plant=plant('m20f', at=0.2) | dict(locked=1))
     # ---- the M20 as a suction tip: a quarter of a turn and back
     for name, d in (('cold', 0), ('drift', 37)):
         for i in range(4):
@@ -184,6 +212,7 @@ def judge(todo, benches, got):
             say(group, f'{name}: speed of the whole stroke, with start and end', min(SET[name]['stroke_um'] / (r['marks'][1]['went'] - 2701) for _, r in L), 'mm/s', low=9.0 if name == 'a15l' else 14.0)
             say(group, f'{name}: place back against the place of the rod', max(abs(m['out'] - m['x']) for _, r in L for m in r['marks']), 'mm', high=0.1)
             say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=0.42)
+            say(group, f'{name}: two of them on one fuse of R1 while they move', 2 * max(r['supply_max'] for _, r in L), 'A', high=0.75 if name == 'a15l' else 0.8)
             say(group, f'{name}: highest voltage when it stops', max(r['over'] for _, r in L), 'V', high=20)
             say(group, f'{name}: heat of the winding for one stroke out and back', max(r['heat'] for _, r in L), 'J')
         elif group == 'steps':
@@ -213,6 +242,12 @@ def judge(todo, benches, got):
                 say(group, f"{c['name']}: winding after hours, tries and pauses go on", WARM + watt * (shell + inside), 'degrees C', high=TOP)
                 say(group, f"{c['name']}: heat of the winding, mean of hours", watt, 'W')
                 say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=0.8 if 'a15' in name else 2.2)
+                if name in ('a15', 'a15l') and f:  # the fuse of R1 feeds two. In the pause it cools down
+                    both, on = 2 * r['supply_max'], (f['ms'] - begin) / 1000
+                    say(group, f"{c['name']}, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.25)
+                    say(group, f"{c['name']}, two on one fuse: current that heats as much, mean of tries and pauses", both * math.sqrt(on / (on + f['timer'] / 1000)), 'A', high=HOLDS)
+                    if name == 'a15l':
+                        say(group, f"{c['name']}, two on one fuse: less than it holds for ever at 50 degrees", both, 'A', high=HOLDS)
         elif group == 'grip':
             for c, r in L:
                 a, b, d = r['marks'][1:4]
@@ -223,6 +258,35 @@ def judge(todo, benches, got):
                     say(group, f"{c['name']}: force of each finger", b['press'], 'N', low=6, high=14)
         elif group == 'grip rests':
             say(group, f'{name}: nut moves without an order, or when the supply goes', max(abs(r['marks'][1]['x'] - r['marks'][0]['x']) for _, r in L), 'mm', high=0.02)
+        elif group == 'label':
+            for c, r in L:
+                x = [m['x'] for m in r['marks']]
+                far = [v - x[0] - c['pitch'] * i for i, v in enumerate(x)]
+                say(group, f"{c['name']}: farthest from its place after any of {len(x) - 1} labels", max(map(abs, far)), 'mm', high=0.8 if 'drifted' in c['name'] else 0.15)
+                say(group, f"{c['name']}: farther at the end than after the first label", far[-1] - far[1], 'mm', low=-0.2, high=0.2)
+                say(group, f"{c['name']}: longest time for a label, with 20 ms at rest", max(m['went'] - 295 - 700 * i for i, m in enumerate(r['marks'][1:])), 'ms', high=600)
+                say(group, f"{c['name']}: answers ready and in position after each label", ' '.join(sorted({str(m['io']) for m in r['marks'][1:]})), '3 both', only='3')
+            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=1.2)
+            say(group, f'{name}: highest voltage when it stops', max(r['over'] for _, r in L), 'V', high=26)
+            hot = max((r for _, r in L), key=lambda r: len(r['marks']))
+            say(group, f'{name}: turns that the board counts after a hundred labels', hot['turn'], '', high=66)
+            say(group, f'{name}: winding when a label comes every 0.7 s for ever', WARM + hot['heat'] / 70 * (shell + inside), 'degrees C', high=TOP)
+        elif group in ('label step', 'label twice', 'label stands'):
+            for c, r in L:
+                m = r['marks']
+                say(group, f"{c['name']}: way of the tape against {c['way']:g} mm", m[-1]['x'] - m[0]['x'] - c['way'], 'mm', low=-0.25, high=0.25)
+                say(group, f"{c['name']}: answers at the end", str(m[-1]['io']), '3 both', only='3')
+                if len(m) > 2:
+                    say(group, f"{c['name']}: says in position while it is held", str(m[1]['io'] >> 1), '', only='0')
+                    say(group, f"{c['name']}: fault that it finds", str(r['first'] and r['first']['why']), '1 it stands', only='1')
+        elif group == 'label blind':
+            for c, r in L:
+                m = r['marks']
+                right = bool(r['first']) and r['first']['why'] == c['why']
+                say(group, f"{c['name']}: bridges off after", max(r['first']['ms'] - c['at'], 0) if right else 9999, 'ms', high=12)
+                say(group, f"{c['name']}: answers when it is well again, until the next pulse", str(m[-1]['io']), '2 in position, not ready', only='2')
+        elif group == 'label rests':
+            say(group, f'{name}: tape that moves without a new pulse', max(abs(r['marks'][1]['x'] - r['marks'][0]['x']) for _, r in L), 'mm', high=0.02)
         elif group in ('start', 'half'):
             say(group, f'{name}: starts that reach the speed' + (' at 2.5 V' if group == 'half' else ', every second one with its wires changed over' if name == 'm20g' else ''), sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}', low=len(L))
             if group == 'start':
@@ -286,6 +350,11 @@ FAULTS = [
     ('gripper says ready with nothing between its fingers', 'grip', flaw('empty')),
     ('gripper comes loose with a quarter of its force only', 'grip', flaw('gentle')),
     ('gripper moves with a tenth of its force', 'grip', setting('a15g', i_shut_mA=400)),
+    ('label roller says in position before the label is out', 'label', flaw('early')),
+    ('label roller begins each label where the last one stopped', 'label', flaw('adds')),
+    ('label roller never takes whole turns off', 'label', flaw('turns')),
+    ('label roller takes a pulse while a label moves', 'label twice', flaw('twice')),
+    ('setting: roller of 9.5 mm instead of 9.4', 'label', setting('m20f', lead_um=29845)),
     ('setting: two pairs of poles instead of four', 'start', setting('m36', pp=2)),
     ('setting: rests 0.3 mm beside the place', 'stroke', setting('a15', near_um=300)),
     ('setting: pitch of the screw 0.45 instead of 0.5', 'stroke', setting('a15', lead_um=450)),

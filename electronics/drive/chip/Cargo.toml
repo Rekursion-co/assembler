@@ -33,6 +33,10 @@ name = "m20g"
 test = false
 
 [[bin]]
+name = "m20f"
+test = false
+
+[[bin]]
 name = "m36"
 test = false
 

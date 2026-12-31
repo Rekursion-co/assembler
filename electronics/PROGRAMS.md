@@ -32,7 +32,7 @@ build D4 thumbv7em-none-eabihf  d4 d4test
 build G1 thumbv6m-none-eabi     g1_s g1_r g1_x g1test
 build T1 thumbv6m-none-eabi     t1_30 t1_25 t1_60 t1_100 t1test
 build C1 thumbv6m-none-eabi     c1 c1gauge c1test
-build drive thumbv6m-none-eabi  a15 a15l a15g m20g m36 drivetest   # then copy drive/bin to A15/bin and M36/bin
+build drive thumbv6m-none-eabi  a15 a15l a15g m20g m20f m36 drivetest   # then copy drive/bin to A15/bin and M36/bin
 ```
 
 Write the version (`git log -1 --format=%h`) on the bag of each board that gets a program.
@@ -62,7 +62,7 @@ OpenOCD 0.12 comes with Debian 13: `sudo apt install openocd`. The table says wh
 | D4 | `stm32g4x` | `d4test` | `d4` |
 | G1 | `stm32g0x` | `g1test` | `g1_s` sender, `g1_r` receiver, `g1_x` for a surface, as [G1/programs.csv](G1/programs.csv) says |
 | T1 | `stm32g0x` | `t1test` | `t1_30`, `t1_25`, `t1_60` or `t1_100`, as [T1/programs.csv](T1/programs.csv) says |
-| A15 | `stm32g0x` | `drivetest` | `a15`, `a15l`, `a15g` or `m20g`, as [A15/programs.csv](A15/programs.csv) says |
+| A15 | `stm32g0x` | `drivetest` | `a15`, `a15l`, `a15g`, `m20g` or `m20f`, as [A15/programs.csv](A15/programs.csv) says |
 | M36 | `stm32g0x` | `drivetest` | `m36`, the same for all: solder bridges say what it drives |
 | C1 for N22 | `stm32g0x` | `c1test` | `c1` |
 | C1 for the probe of the gauge cell | `stm32g0x` | `c1test` | `c1gauge` |

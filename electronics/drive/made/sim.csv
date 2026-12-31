@@ -3,6 +3,7 @@ stroke,"a15: farthest from the place wanted, whole stroke out and back against t
 stroke,"a15: speed of the whole stroke, with start and end",15.4,mm/s,at least 14,yes
 stroke,a15: place back against the place of the rod,0.00584,mm,at most 0.1,yes
 stroke,"a15: current from the supply, mean of 20 ms",0.375,A,at most 0.42,yes
+stroke,a15: two of them on one fuse of R1 while they move,0.749,A,at most 0.8,yes
 stroke,a15: highest voltage when it stops,11.6,V,at most 20,yes
 stroke,a15: heat of the winding for one stroke out and back,3.12,J,only told,yes
 steps,"a15: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0355,mm,at most 0.1,yes
@@ -14,30 +15,36 @@ hold,"a15: creeps in a second without current, friction 0.10",0,mm,at most 0.02,
 stall,"a15 blocked at half way: winding after hours, tries and pauses go on",55,degrees C,at most 110,yes
 stall,"a15 blocked at half way: heat of the winding, mean of hours",0.386,W,only told,yes
 stall,"a15 blocked at half way: current from the supply, mean of 20 ms",0.468,A,at most 0.8,yes
+stall,"a15 blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.00903,,at most 0.25,yes
+stall,"a15 blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",0.364,A,at most 0.83,yes
 orders,"a15: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
 beyond,a15: farthest from the end of the stroke at 24 mA,0.00631,mm,at most 0.05,yes
 blind,a15 Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
 weak,a15: moves below its least voltage,0,turns,at most 0.02,yes
-stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0272,mm,at most 0.1,yes
-stroke,"a15l: speed of the whole stroke, with start and end",13,mm/s,at least 9,yes
-stroke,a15l: place back against the place of the rod,0.00175,mm,at most 0.1,yes
-stroke,"a15l: current from the supply, mean of 20 ms",0.415,A,at most 0.42,yes
+stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0274,mm,at most 0.1,yes
+stroke,"a15l: speed of the whole stroke, with start and end",11.8,mm/s,at least 9,yes
+stroke,a15l: place back against the place of the rod,0.0013,mm,at most 0.1,yes
+stroke,"a15l: current from the supply, mean of 20 ms",0.366,A,at most 0.42,yes
+stroke,a15l: two of them on one fuse of R1 while they move,0.732,A,at most 0.75,yes
 stroke,a15l: highest voltage when it stops,11.6,V,at most 20,yes
-stroke,a15l: heat of the winding for one stroke out and back,1.2,J,only told,yes
+stroke,a15l: heat of the winding for one stroke out and back,1.42,J,only told,yes
 steps,"a15l: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0321,mm,at most 0.1,yes
-cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0237,mm,at most 0.1,yes
-cut,a15l: time to write the place down when the supply goes,1.69,ms,at least 1,yes
-lost,a15l: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0259,mm,at most 0.1,yes
+cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0234,mm,at most 0.1,yes
+cut,a15l: time to write the place down when the supply goes,1.81,ms,at least 1,yes
+lost,a15l: farthest from the place wanted when the kept place is lost or wrong by three turns,0.026,mm,at most 0.1,yes
 lost,a15l: runs that end without knowing the turn,0,runs,at most 0,yes
 hold,"a15l: creeps in a second without current, friction 0.10",0,mm,at most 0.02,yes
-stall,"a15l blocked at half way: winding after hours, tries and pauses go on",56.6,degrees C,at most 110,yes
-stall,"a15l blocked at half way: heat of the winding, mean of hours",0.551,W,only told,yes
-stall,"a15l blocked at half way: current from the supply, mean of 20 ms",0.643,A,at most 0.8,yes
+stall,"a15l blocked at half way: winding after hours, tries and pauses go on",50.8,degrees C,at most 110,yes
+stall,"a15l blocked at half way: heat of the winding, mean of hours",0.276,W,only told,yes
+stall,"a15l blocked at half way: current from the supply, mean of 20 ms",0.344,A,at most 0.8,yes
+stall,"a15l blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.00718,,at most 0.25,yes
+stall,"a15l blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",0.243,A,at most 0.83,yes
+stall,"a15l blocked at half way, two on one fuse: less than it holds for ever at 50 degrees",0.688,A,at most 0.83,yes
 orders,"a15l: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-beyond,a15l: farthest from the end of the stroke at 24 mA,0.00671,mm,at most 0.05,yes
-blind,a15l Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
+beyond,a15l: farthest from the end of the stroke at 24 mA,0.00648,mm,at most 0.05,yes
+blind,a15l Hall sensor of the shaft breaks: bridges off after,6,ms,at most 12,yes
 blind,a15l Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
 weak,a15l: moves below its least voltage,0,turns,at most 0.02,yes
@@ -97,6 +104,68 @@ stall,"m20g locked: current from the supply, mean of 20 ms",0.164,A,at most 2.2,
 blind,m20g: Hall sensor breaks: bridges off after,9,ms,at most 12,yes
 blind,m20g: comparator trips: bridges off after,0,ms,at most 12,yes
 blind,m20g: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
+label,a hundred labels: farthest from its place after any of 100 labels,0.0582,mm,at most 0.15,yes
+label,a hundred labels: farther at the end than after the first label,0.0322,mm,-0.2 to 0.2,yes
+label,"a hundred labels: longest time for a label, with 20 ms at rest",470,ms,at most 600,yes
+label,a hundred labels: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 0 degrees: farthest from its place after any of 6 labels,0.0422,mm,at most 0.15,yes
+label,six labels from 0 degrees: farther at the end than after the first label,0.0177,mm,-0.2 to 0.2,yes
+label,"six labels from 0 degrees: longest time for a label, with 20 ms at rest",457,ms,at most 600,yes
+label,six labels from 0 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 45 degrees: farthest from its place after any of 6 labels,0.0439,mm,at most 0.15,yes
+label,six labels from 45 degrees: farther at the end than after the first label,0.0103,mm,-0.2 to 0.2,yes
+label,"six labels from 45 degrees: longest time for a label, with 20 ms at rest",461,ms,at most 600,yes
+label,six labels from 45 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 90 degrees: farthest from its place after any of 6 labels,0.0436,mm,at most 0.15,yes
+label,six labels from 90 degrees: farther at the end than after the first label,-0.012,mm,-0.2 to 0.2,yes
+label,"six labels from 90 degrees: longest time for a label, with 20 ms at rest",454,ms,at most 600,yes
+label,six labels from 90 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 135 degrees: farthest from its place after any of 6 labels,0.0182,mm,at most 0.15,yes
+label,six labels from 135 degrees: farther at the end than after the first label,0.0332,mm,-0.2 to 0.2,yes
+label,"six labels from 135 degrees: longest time for a label, with 20 ms at rest",447,ms,at most 600,yes
+label,six labels from 135 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 180 degrees: farthest from its place after any of 6 labels,0.0726,mm,at most 0.15,yes
+label,six labels from 180 degrees: farther at the end than after the first label,-0.0121,mm,-0.2 to 0.2,yes
+label,"six labels from 180 degrees: longest time for a label, with 20 ms at rest",447,ms,at most 600,yes
+label,six labels from 180 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 225 degrees: farthest from its place after any of 6 labels,0.0421,mm,at most 0.15,yes
+label,six labels from 225 degrees: farther at the end than after the first label,-0.0228,mm,-0.2 to 0.2,yes
+label,"six labels from 225 degrees: longest time for a label, with 20 ms at rest",457,ms,at most 600,yes
+label,six labels from 225 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 270 degrees: farthest from its place after any of 6 labels,0.0312,mm,at most 0.15,yes
+label,six labels from 270 degrees: farther at the end than after the first label,0.0191,mm,-0.2 to 0.2,yes
+label,"six labels from 270 degrees: longest time for a label, with 20 ms at rest",459,ms,at most 600,yes
+label,six labels from 270 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,six labels from 315 degrees: farthest from its place after any of 6 labels,0.0534,mm,at most 0.15,yes
+label,six labels from 315 degrees: farther at the end than after the first label,-0.0447,mm,-0.2 to 0.2,yes
+label,"six labels from 315 degrees: longest time for a label, with 20 ms at rest",459,ms,at most 600,yes
+label,six labels from 315 degrees: answers ready and in position after each label,3,3 both,3,yes
+label,kept length of 31.4 mm: farthest from its place after any of 12 labels,0.0277,mm,at most 0.15,yes
+label,kept length of 31.4 mm: farther at the end than after the first label,-0.0309,mm,-0.2 to 0.2,yes
+label,"kept length of 31.4 mm: longest time for a label, with 20 ms at rest",527,ms,at most 600,yes
+label,kept length of 31.4 mm: answers ready and in position after each label,3,3 both,3,yes
+label,"sensors drifted by 0.4 mT, 3 N: farthest from its place after any of 12 labels",0.576,mm,at most 0.8,yes
+label,"sensors drifted by 0.4 mT, 3 N: farther at the end than after the first label",0.188,mm,-0.2 to 0.2,yes
+label,"sensors drifted by 0.4 mT, 3 N: longest time for a label, with 20 ms at rest",466,ms,at most 600,yes
+label,"sensors drifted by 0.4 mT, 3 N: answers ready and in position after each label",3,3 both,3,yes
+label,"m20f: current from the supply, mean of 20 ms",0.144,A,at most 1.2,yes
+label,m20f: highest voltage when it stops,23.6,V,at most 26,yes
+label,m20f: turns that the board counts after a hundred labels,21,,at most 66,yes
+label,m20f: winding when a label comes every 0.7 s for ever,64.3,degrees C,at most 110,yes
+label step,twenty steps with 24 V at direction: way of the tape against 2 mm,-0.019,mm,-0.25 to 0.25,yes
+label step,twenty steps with 24 V at direction: answers at the end,3,3 both,3,yes
+label twice,a second pulse while the label moves: way of the tape against 25 mm,0.00265,mm,-0.25 to 0.25,yes
+label twice,a second pulse while the label moves: answers at the end,3,3 both,3,yes
+label stands,"tape held for 2 s, then free: way of the tape against 25 mm",0.00275,mm,-0.25 to 0.25,yes
+label stands,"tape held for 2 s, then free: answers at the end",3,3 both,3,yes
+label stands,"tape held for 2 s, then free: says in position while it is held",0,,0,yes
+label stands,"tape held for 2 s, then free: fault that it finds",1,1 it stands,1,yes
+label blind,Hall sensor breaks on the way and comes back: bridges off after,9,ms,at most 12,yes
+label blind,"Hall sensor breaks on the way and comes back: answers when it is well again, until the next pulse",2,"2 in position, not ready",2,yes
+label rests,m20f: tape that moves without a new pulse,0,mm,at most 0.02,yes
+stall,"m20f held for ever: winding after hours, tries and pauses go on",61.1,degrees C,at most 110,yes
+stall,"m20f held for ever: heat of the winding, mean of hours",0.446,W,only told,yes
+stall,"m20f held for ever: current from the supply, mean of 20 ms",0.165,A,at most 2.2,yes
 tip,"m20a: farthest from the angle wanted, sensors as on the bench",0.376,degrees,at most 0.5,yes
 "tip, drift","m20a: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.21,degrees,only told,yes
 learn,a15: learned without a fault,1,,at least 1,yes
@@ -111,6 +180,8 @@ learn,a15g: learned without a fault,1,,at least 1,yes
 learn,a15g: time on the bench,3.66,s,at most 12,yes
 learn,m20g: learned without a fault,1,,at least 1,yes
 learn,m20g: time on the bench,2.25,s,at most 12,yes
+learn,m20f: learned without a fault,1,,at least 1,yes
+learn,m20f: time on the bench,2.25,s,at most 12,yes
 learn,wrong wires found on the bench,1,,at least 1,yes
 learn,wrong sensor found on the bench,1,,at least 1,yes
 learn,wrong stroke found on the bench,1,,at least 1,yes

@@ -60,7 +60,7 @@ pub fn learn(set: &Set, bench: &mut impl Bench, swap: bool, zero: (i32, i32)) ->
         return Err(Fault::Sensor);
     }
     cal.m = [b2, -a2, -b1, a1].map(|v| (v * 4096 * 1024 * 64 / det) as i32);
-    if set.lead_um == 0 || set.kind == 0 && set.rods == 0 {
+    if set.lead_um == 0 || set.kind == 3 || set.kind == 0 && set.rods == 0 {
         return Ok(cal);
     }
     // in to the stop, then out to the other one, with a part of the current

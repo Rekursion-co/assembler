@@ -1,5 +1,5 @@
 name,value,unit,what,source
-boards.factory,44,boards,fitted in one factory,use.csv
+boards.factory,45,boards,fitted in one factory,use.csv
 boards.all,56,boards,"made for it: 7 panels, the rest are spares",panel.csv
 board.parts_USD,3.45,USD,"electronic parts, mean of one board",parts.csv
 board.bare_USD,0.26,USD,"share of the panel, mean of one board",parts.csv

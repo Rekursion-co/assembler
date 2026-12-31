@@ -272,7 +272,7 @@ jobs:
         run: |
           mkdir -p ../../A15/bin ../../M36/bin
           tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
-          for p in a15 a15l a15g m20g drivetest; do
+          for p in a15 a15l a15g m20g m20f drivetest; do
             "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../../A15/bin/$p.bin
           done
           for p in m36 drivetest; do

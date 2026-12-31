@@ -1,6 +1,6 @@
 //! What the board learns on the bench, with a motor that follows its field and with one that does not. The real motor with its screw is in ../sim.py.
 
-use drive_core::{Bench, Cal, Counts, Fast, Fault, SETS, Set, learn, sin};
+use drive_core::{Bench, Cal, Counts, Fast, Fault, Input, SETS, Set, Slow, State, learn, sin};
 
 /// A shaft without mass that stands where the field pulls it, on a magnet that lies turned by `off` and has these strengths.
 struct Still {
@@ -63,4 +63,21 @@ fn a_dead_sensor_is_found() {
         let got = learn(&set("m36_vacuum"), &mut Still { at: 0, off: 0, size }, false, (1489, 1489));
         assert_eq!(got.unwrap_err(), Fault::Sensor);
     }
+}
+
+#[test]
+fn a_roll_of_labels_never_ends() {
+    let set = set("m20f");
+    let (mut f, mut d) = (Fast::default(), Slow::default());
+    d.wake(&mut f, &Cal::PLAIN, &set, 3000, 2048, &[0; 4], None);
+    f.turn = 70;
+    f.size = 4096;
+    for _ in 0..150 {
+        let o = d.step(&f, &Cal::PLAIN, &set, &Input { vm: 24_000, warm: 40, ..Input::default() });
+        f.take(&o);
+        assert!(!o.on);
+    }
+    // 64 turns less, and the place that is wanted is still the one where it stands
+    assert_eq!((f.turn, d.state, d.out), (6, State::Rest, 3));
+    assert_eq!(d.goal, Cal::PLAIN.place(&set, f.turn, f.est));
 }

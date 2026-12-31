@@ -3,11 +3,12 @@
 use crate::Set;
 
 #[rustfmt::skip]
-pub const SETS: [(&str, Set); 10] = [
+pub const SETS: [(&str, Set); 11] = [
     ("a15", Set { kind: 0, run_wire: false, brake: true, hold: false, rods: 15, pp: 2, lead_um: 500, stroke_um: 30000, near_um: 10, again_um: 30, speed: 17000, ramp: 400, i_max_mA: 1700, i_shut_mA: 0, i_in_mA: 380, v_min_mV: 9500, kp_i: 59, ki_i: 72, kp_w: 16, ki_w: 2, stall_ms: 500, pause_ms: 5000, i_learn_mA: 1700 }),
-    ("a15l", Set { kind: 0, run_wire: false, brake: true, hold: false, rods: 12, pp: 2, lead_um: 500, stroke_um: 10000, near_um: 10, again_um: 30, speed: 17000, ramp: 400, i_max_mA: 2400, i_shut_mA: 0, i_in_mA: 380, v_min_mV: 9500, kp_i: 44, ki_i: 50, kp_w: 16, ki_w: 2, stall_ms: 500, pause_ms: 5000, i_learn_mA: 2400 }),
+    ("a15l", Set { kind: 0, run_wire: false, brake: true, hold: false, rods: 12, pp: 2, lead_um: 500, stroke_um: 10000, near_um: 10, again_um: 30, speed: 15000, ramp: 400, i_max_mA: 1700, i_shut_mA: 0, i_in_mA: 330, v_min_mV: 9500, kp_i: 44, ki_i: 50, kp_w: 16, ki_w: 2, stall_ms: 500, pause_ms: 5000, i_learn_mA: 2400 }),
     ("a15g", Set { kind: 2, run_wire: false, brake: true, hold: false, rods: 0, pp: 2, lead_um: 500, stroke_um: 7000, near_um: 600, again_um: 0, speed: 20000, ramp: 400, i_max_mA: 1700, i_shut_mA: 1300, i_in_mA: 300, v_min_mV: 16000, kp_i: 59, ki_i: 72, kp_w: 16, ki_w: 2, stall_ms: 1000, pause_ms: 5000, i_learn_mA: 1700 }),
     ("m20g", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 40000, ramp: 200, i_max_mA: 700, i_shut_mA: 0, i_in_mA: 450, v_min_mV: 16000, kp_i: 493, ki_i: 295, kp_w: 60, ki_w: 1, stall_ms: 1000, pause_ms: 3000, i_learn_mA: 700 }),
+    ("m20f", Set { kind: 3, run_wire: false, brake: true, hold: false, rods: 0, pp: 4, lead_um: 29531, stroke_um: 25000, near_um: 40, again_um: 100, speed: 90000, ramp: 1000, i_max_mA: 700, i_shut_mA: 0, i_in_mA: 450, v_min_mV: 16000, kp_i: 493, ki_i: 295, kp_w: 60, ki_w: 20, stall_ms: 500, pause_ms: 3000, i_learn_mA: 700 }),
     ("m36_vacuum", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 73333, ramp: 100, i_max_mA: 3300, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 60, ki_w: 1, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_water", Set { kind: 1, run_wire: true, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 23333, ramp: 50, i_max_mA: 3300, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 60, ki_w: 1, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_air", Set { kind: 1, run_wire: true, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 60000, ramp: 100, i_max_mA: 3300, i_shut_mA: 0, i_in_mA: 1500, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 60, ki_w: 1, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
@@ -17,7 +18,7 @@ pub const SETS: [(&str, Set); 10] = [
 ];
 
 /// Line of SETS for the solder bridges of the M36: bridge 1 counts 1, bridge 2 counts 2, bridge 3 counts 4. The others stand still.
-pub const BRIDGES: [Option<u8>; 8] = [Some(4), Some(5), Some(6), Some(7), Some(8), Some(9), None, None];
+pub const BRIDGES: [Option<u8>; 8] = [Some(5), Some(6), Some(7), Some(8), Some(9), Some(10), None, None];
 
 #[rustfmt::skip]
 pub(crate) const ATAN: [u32; 16] = [
