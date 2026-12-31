@@ -126,6 +126,23 @@ def heights(circuit, u, shop):
     return bad, least
 
 
+def shape(circuit, u, shop):
+    """Every part as a block on the board, for the drawings of the motors: design/src/ownparts.py puts them into its motors and looks for clashes."""
+    out = []
+    for kind, left in circuit.STUFF.items():
+        out.append([kind, 'board', u.cut if kind in u.short else 0.0, u.w, 0.0, u.d, -2.0, 0.0])
+        if kind in u.short:
+            out.append([kind, 'front board', 0.0, u.cut, 0.0, u.d, -2.0, 0.0])
+        for p in u.parts:
+            if p['ref'] in left:
+                continue
+            bx, by = kit.LAND[p['shape']][1]
+            if p['turn'] % 180:
+                bx, by = by, bx
+            out.append([kind, p['ref'], *(round(v, 2) for v in (p['x'] - bx / 2, p['x'] + bx / 2, p['y'] - by / 2, p['y'] + by / 2)), 0.0, float(shop[p['kind']]['height_mm'])])
+    return out
+
+
 def planted(circuit, u, shop):
     """Spoils the strip in ways that only the checks for current and room can see. Each has to be noticed."""
     amp, lines, vias, fill = circuit.AMPS['VF'], u.lines, u.vias, dict(u.fill)
@@ -143,7 +160,7 @@ def planted(circuit, u, shop):
 
     def height():
         old = u5['x'], u5['y']
-        u5['x'], u5['y'] = 33.0, 1.9
+        u5['x'], u5['y'] = 60.0, 7.0
         bad = heights(circuit, u, shop)[0]
         u5['x'], u5['y'] = old
         return bad
@@ -162,7 +179,7 @@ def planted(circuit, u, shop):
         ('all supply tracks are 0.1 wide', True, spoilt(lambda: current(circuit, u)[0], lines=[(n, q, (*sh[:5], 0.05)) if n in ('P24', 'VF') else (n, q, sh) for n, q, sh in lines])),
         ('a slot goes across the area of the bridges', True, spoilt(way_of, lines=outer, fill=fill | {2: slot(middle)})),
         ('the area of the bridges hangs on 0.1 mm over 8 mm', True, spoilt(way_of, lines=beside, fill=fill | {2: neck})),
-        ('the regulator sits over the wall beside the nut', True, height()),
+        ('a chip sits over the highest line of the stator', True, height()),
     ]
     for text, want, bad in tries:
         print('ok    ' if bool(bad) == want else 'MISSED', text, '->', bad[0] if bad else 'no fault')
@@ -212,6 +229,8 @@ def main():
         more, free = heights(circuit, u, shop)
         bad += more
         table += [[f'least room below a part in the {k}', '', f'{v[1]}', round(v[0], 2), 'yes' if v[0] >= 0.1 else 'no'] for k, v in free.items()]
+    if name != 'E1':
+        kit.table(here / 'shape.csv', ['kind', 'part', 'x0_mm', 'x1_mm', 'y0_mm', 'y1_mm', 'z0_mm', 'z1_mm'], shape(circuit, u, shop))
     drill, n = p.files(here / 'made')
     bad += lists.write(name, here, circuit, p, least, drill, pad)
     kit.table(here / 'made/current.csv', ['net', 'needed_A', 'narrowest_mm', 'may_carry_A', 'ok'], table)

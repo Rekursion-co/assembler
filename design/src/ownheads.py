@@ -219,6 +219,9 @@ GRIP = dict(
 )
 
 
+CUT15, AXIS15 = 27.0, 72.7  # mm: here the strip A15 breaks into its two pieces, and here its two Hall sensors stand: CUT and AXIS of electronics/A15/circuit.py
+
+
 def gripper(kind, Motor, screws, base):
     """A15G: the motor of the A15 with its screw. The nut is a wedge with two slanting slots, and each slot draws one jaw to the middle. Drawn closed."""
     import ownparts as P
@@ -236,13 +239,16 @@ def gripper(kind, Motor, screws, base):
     z0 = F - 0.3 - fb[2]
     pins = (-7.5, 7.5)
     x0, z5, zc = q['place'], q['guide'], q['cross']
+    s0, place = P.in_actuator(top)  # the longer piece of the drive board lies as in the A15, the front piece is folded over onto its back
+    fold = s0 + 2 * CUT15
     M.add(
         'body', 'Body', 1, 'make', AL,
-        'Seat of the bearing 693ZZ Ø8 H7, glued in with 638. All rooms for wedge and jaws open to the face z = 0, milled in one clamping with the bore. Two bores Ø3 H7 across for the guide pins, parallel within 0.02. Two threads M3 in each side face, 6 deep, for the holder of the machine. Four threads M1.6 at the rear, 5 deep.',
+        'Seat of the bearing 693ZZ Ø8 H7, glued in with 638. All rooms for wedge and jaws open to the face z = 0, milled in one clamping with the bore. Two bores Ø3 H7 across for the guide pins, parallel within 0.02. Two threads M3 in each side face for the holder of the machine, 6 deep on the side of the lower ones, 4.8 beside the pocket. Four threads M1.6 at the rear, 5 deep, two of them lower. For the drive board a pocket 14.2 wide from behind, open to one long side: 22.7 above the other side for the parts of the board, 0.2 less deep in the middle over the bearing.',
         [(1, box(-12, 12, -16, 16, 0, F)), (-1, cyl(4, z0, F)), (-1, cyl(3.0, z0 - 1.2, z0)), (-1, cyl(2.0, 30, z0)), (-1, cyl(5.2, 0, 32.2)), (-1, box(-2.3, 2.3, -11.6, 11.6, -0.1, 24.4)), (-1, box(-10.2, 10.2, -12.8, 12.8, -0.1, 17.4)),
-         *[(-1, cyly(1.5, -16, 16, x, z5)) for x in pins], *[(-1, cylx(1.25, a, b, y, 38.0)) for a, b in ((-12, -6), (6, 12)) for y in (-8, 8)],
-         (-1, cyl(low, F - 0.3, F)), (-1, ring(lip, low, F - lie, F)), *[(-1, cyl(0.625, F - 5, F, *c)) for c in C4]],
-        minutes=(38, 3), who='mill cell', stock=(f'{AL} flat 35x25', F + 3),
+         *[(-1, cyly(1.5, -16, 16, x, z5)) for x in pins], *[(-1, cylx(1.25, a, b, y, 38.0)) for y, t in ((-8, 6), (8, 7.2)) for a, b in ((-12, -t), (t, 12))],
+         (-1, cyl(low, F - 0.3, F)), (-1, ring(lip, low, F - lie, F)), *[(-1, cyl(0.625, F - 5, F, *c)) for c in C4],
+         (-1, box(-7.1, 7.1, 6.7, 16.1, s0 + CUT15 - 1.4, F + 0.1)), (1, box(-3.2, 3.2, 6.7, 6.9, 43.5, F - lie))],
+        minutes=(44, 3), who='mill cell', stock=(f'{AL} flat 35x25', F + 3),
     )  # fmt: skip
     P.bearing(M, 'front_bearing', 'Ball bearing of the screw, takes the thrust', '693ZZ', z0)
     end = top + 0.2
@@ -281,17 +287,25 @@ def gripper(kind, Motor, screws, base):
     M.add('cross_pins', 'Pin in the slot of the wedge', 2, 'buy', 'DIN 6325 2.5x16', ops=[(1, cylx(1.25, -8, 8, y, zc)) for y in (-5.0, 5.0)])  # fmt: skip
     y0 = F + S + 0.2
     M.add(
-        'rear_cap', 'Rear cap', 1, 'make', AL, 'Seat of the bearing MR52ZZ Ø5 H7. The ring slides.',
-        [(1, box(-7.5, 7.5, -7.5, 10.5, F + S, top)), (-1, cyl(low, F + S, F + S + 0.2)), (-1, ring(lip, low, F + S, F + S + lie)), (-1, cyl(2.5, F + S, y0 + rb[2])), (-1, cyl(1.8, y0 + rb[2], top)), *[(-1, cyl(0.85, F + S, top, *c)) for c in C4]],
-        minutes=(8, 1), who='mill cell', stock=(f'{AL} flat 20x20', B + 3),
+        'rear_cap', 'Rear cap', 1, 'make', AL, 'Seat of the bearing MR52ZZ Ø5 H7. The ring slides. The drive board lies on both sides of its upper face, the middle is 1.4 deeper for the Hall sensors. The two upper holes stand lower than the others. The same cap as in the A15.',
+        [*P.low_cap(F + S, top)[0], (-1, cyl(low, F + S, F + S + 0.2)), (-1, ring(lip, low, F + S, F + S + lie)), (-1, cyl(2.5, F + S, y0 + rb[2])), (-1, cyl(1.8, y0 + rb[2], top)), *[(-1, cyl(0.85, F + S, top, *c)) for c in C4], *P.low_cap(F + S, top)[1]],
+        minutes=(9, 1), who='mill cell', stock=(f'{AL} flat 20x20', B + 3),
     )  # fmt: skip
     P.bearing(M, 'rear_bearing', 'Ball bearing, rear', 'MR52ZZ', y0)
     M.add('body_screws', 'Tie rod M1.6 with nut', 4, 'buy', 'rod M1.6', ops=[(1, cyl(0.78, F - 4, top + 1.3, *c)) for c in C4])  # fmt: skip
     M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 4x2', ops=[(1, cyl(2.0, end, end + 2.0))])
-    M.add('board', 'Drive board with angle sensor', 1, 'open', 'board A15')
-    M.add('cover', 'Cover over board and sensor', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again.', [(1, box(-7.5, 7.5, -7.5, 10.5, top, top + E)), (-1, box(-6.5, 6.5, -6.5, 9.5, top, top + E - 1)), *[(-1, cyl(1.7, top, top + 1.6, *c)) for c in C4]], minutes=(8, 0.5), who='printer')  # fmt: skip
+    back = P.STRIP['face'] + 2.0 + 0.5  # behind the longer piece a foam tape of 0.5
+    board = P.board_ops('A15', 'A15G', place, 'back') + P.board_ops('A15', 'A15G', lambda x, y, z: (P.STRIP['half'] - y, back + 2.0 + z, fold - x), 'front')
+    M.add('board', 'Drive board in two pieces, with angle sensor', 1, 'buy', 'board A15', ops=board)
+    M.add('cover', 'Cover over sensor and wires', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again. The same cover as in the A15.', P.strip_cover(top, E, C4), minutes=(8, 0.5), who='printer')  # fmt: skip
+    M.add(
+        'lid', 'Lid over the front piece of the drive board', 1, 'make', 'PETG, printed',
+        'Its tongue closes the pocket of the body, its box stands over the front piece and the wires to the rear. Glued on with silicone. The cable leaves through the notch behind.',
+        [(1, box(-8.1, 8.1, 8.5, 15.9, F + 0.1, top + E)), (-1, box(-7.1, 7.1, 8.4, 14.9, F, top + E - 1)), (1, box(-6.9, 6.9, 14.9, 15.9, s0 + CUT15 - 1.2, F + 0.2)), (-1, box(-7.6, 7.6, 8.4, 10.6, top - 0.1, top + E + 0.1)), (-1, box(-3, 3, 10, 13.5, top + E - 1.1, top + E + 0.1))],
+        minutes=(12, 1), who='printer',
+    )  # fmt: skip
     M.add('finger_screws', 'Screws of the fingers', 4, 'buy', 'DIN 965 M3x6', torque=0.6)
-    M.add('leads', 'Cable with 5 wires, 300 mm', 1, 'buy', 'lead set')
+    M.add('leads', 'Cable with 6 wires, 300 mm', 1, 'buy', 'cable 6')
     M.said = dict(front=F, stack=S, rear=B, brake=0, encoder=E, long=top + E, table=82.0, sheets=n, stroke=q['travel'])
     return M
 
@@ -348,6 +362,18 @@ def worm(kind, Motor, screws, base):
         steps=['Saw ground bar Ø6, face both ends, break the edges', 'In a V-block: both flats 0.5 deep in one clamping', 'Take the burr off, the bushes have to slide over it'],
     )  # fmt: skip
     M.add('bushes', 'Bush 6x10x10, cut to 8', 2, 'buy', 'bush 6x10x10', ops=[(1, cylx(5.0, -12.5, -4.5, a, z)), (1, cylx(5.0, 4.5, 12.5, a, z)), (-1, cylx(3.0, -13, 13, a, z))])  # fmt: skip
+    import ownparts as P
+
+    mid = 24.0 + P.RING20[3] - P.RING20[2] / 2  # middle of the ring magnet: the two Hall sensors stand over it
+    face, z0 = -13.4, mid - AXIS15
+    M.strip = P.board_ops('A15', 'M20G', lambda x, y, w: (y - P.STRIP['half'], face + w, z0 + x), 'back')
+    M.strip += P.board_ops('A15', 'M20G', lambda x, y, w: (P.STRIP['half'] - y, 12.2 + w, CUT15 + 0.3 - x), 'front')
+    M.add(
+        'tray', 'Frame below the drive board', 1, 'make', 'PETG, printed',
+        'The longer piece of the drive board lies on its rim with the parts into the frame, so that its two Hall sensors stand over the ring magnet of the motor. 3.4 high: 0.3 more or less changes nothing, because the board learns its sensors. Glued to motor and case with silicone.',
+        [(1, box(-7.5, 7.5, face, -10.0, z0 + CUT15, 24.0)), (-1, box(-6.45, 6.45, face - 0.1, -9.9, z0 + CUT15 + 2.6, 24.1))],
+        minutes=(9, 0.5), who='printer',
+    )  # fmt: skip
     M.said = dict(long=-lo, ratio=q['teeth'])
     return M
 
@@ -385,6 +411,20 @@ def roller(kind, Motor, screws, base):
         [(1, ('cyl', 4.7, a + 0.5, b - 8.5, 0, 0)), (-1, ('cyl', 3.2, a, b, 0, 0))],
         minutes=(0, 12), who='by hand', stock=('PUR 70A cast', 0), work='Casting', steps=['Print the mould once: bore Ø10.4, split, with the core standing in both ends', 'Sand the core, clean it with alcohol, primer for metal', 'Mix 5 g, take the air out in the vacuum of the workshop, pour from below', 'Leave it 24 hours, open the mould', 'Turn it to Ø9.4 with a razor blade or grind it with grain 120'],
     )  # fmt: skip
+    import ownparts as P
+
+    # the drive board stands over the motor and looks away from the label head, because rolls and cheeks fill the other side
+    mid = 24.0 + P.RING20[3] - P.RING20[2] / 2
+    low, end = 13.4, mid + AXIS15  # height of the side with the parts, z of the end x = 0 of the whole strip
+    M.strip = P.board_ops('A15', 'A15G', lambda x, y, w: (y - P.STRIP['half'], low - w, end - x), 'back')
+    M.strip += P.board_ops('A15', 'A15G', lambda x, y, w: (y - P.STRIP['half'], low + 7.2 + w, end - 2 * CUT15 + x), 'front')
+    M.add(
+        'arm', 'Arm for the drive board', 1, 'make', 'PETG, printed',
+        'Its foot is glued on both caps of the motor, with a cable tie round motor and foot. The longer piece of the drive board is glued below the arm with its parts down, its two Hall sensors over the ring magnet. The front piece lies on the arm, five short wires go round the end.',
+        [(1, box(-7.5, 7.5, 10.0, 18.5, 0.5, 23.2)), (1, box(-7.5, 7.5, low + 2.0, 18.5, 0.5, end - CUT15 + 0.5)), (-1, box(-7.6, 7.6, 12.0, 14.0, 10.0, 13.0))],
+        minutes=(24, 1), who='printer',
+    )  # fmt: skip
+    M.add('leads', 'Cable with 6 wires, 300 mm', 1, 'buy', 'cable 6')
     M.said = dict(long=-(a - 3.5))
     return M
 

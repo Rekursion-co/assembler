@@ -93,19 +93,32 @@ def unit(places=None):
 NEAR = [*core.NEAR, ('D1', '1', 'C3', '1', 4), ('F1', '2', 'D1', '2', 2), ('R19', '1', 'R20', '1', 1), ('C11', '1', 'U1', '18', 2), ('R21', '1', 'U1', '24', 1), ('D3', '1', 'D1', '1', 1), ('R23', '1', 'C11', '1', 1), ('R27', '1', 'R26', '2', 1)]
 
 
+FACE, FLOOR, SEAT, BESIDE = 8.4, 6.7, 7.0, 6.9  # y in the actuator: the side of the board with the parts, floor of the pocket, floor in the rear cap, floor over the bearing
+RODS_AT = (6.4, 5.2, 0.78)  # beside the middle, height and radius of the two upper tie rods
+
+
 def room(kind, x, y):
-    """mm from the board down to the next thing in the actuator, at one point of the board. The pocket of the body and the lowered rear cap are part of it: see README.md."""
+    """mm from the board down to the next thing in the actuator, at one point of the board. The numbers are those of actuator() in design/src/ownparts.py, and design/src/stripfit.py compares the two."""
     d = abs(y - MID)
     z = x + (5.5 if kind == 'A15' else 25.5)
-    stack = 25.0 if kind == 'A15' else 45.0
     F = 49.0
-    if z > F + stack:
-        return 4.0 if z > F + stack + 3.0 else 1.5  # behind the rear cap, or over it: its top is lowered to y = 6.9
+    S = F + (25.0 if kind == 'A15' else 45.0)
+    side, up, r = RODS_AT
+    free = 9.0
+    if F <= z <= S + 4.3 and abs(d - side) < (r if z <= S + 3.0 else 1.7):
+        q = r if z <= S + 3.0 else 1.7  # a rod, or the nut on its end
+        free = FACE - up - (q * q - (d - side) ** 2) ** 0.5
+    if z > S + 3.0:
+        return min(free, 4.0)  # behind the rear cap
+    if z > S:
+        return FACE - SEAT if d < 5.0 else 0.0  # over the rear cap. Beside the middle the board lies on it
     if z > F:
-        return 8.4 - (max(0.0, 7.2**2 - d**2)) ** 0.5  # over the stator, 14.4 mm across
+        return min(free, FACE - (max(0.0, 7.2**2 - d**2)) ** 0.5)  # over the stator, 14.4 mm across
     if z > 43.5:
-        return 3.0  # over the front bearing
-    return 2.5 if d < 3.4 else 4.1 if d < 5.0 else 1.5  # over the nut with its magnets, beside them, over the wall of the channel
+        return FACE - (BESIDE if d < 3.2 else FLOOR)  # over the front bearing
+    if d > 5.0 and x < 3.4:
+        return 0.0  # here the front end of the board lies on the body
+    return 2.5 if d < 3.4 else 4.1 if d < 5.0 else FACE - FLOOR  # over the nut with its magnets, beside them, over the wall of the channel
 
 
 PANELS = 7
@@ -119,6 +132,7 @@ PROGRAMS = {
     'A15G': ('a15g.bin', 'gripper'),
     'M20G': ('m20g.bin', 'gear motor'),
 }
+OTHER = {(PANELS, 7): ('m20f.bin', 'label roller')}  # panel and place: the one label roller of the line takes a strip that is stuffed for the gripper
 SHOP, DAY, WORD = core.SHOP, core.DAY, core.WORD
 AMPS = {'P24': 0.65, 'VF': 0.65, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 2.4, 'SB': 2.4, 'V5': 0.08, 'V33': 0.07}  # A
 CARRY = {'P24': [('W4.1', 'W16.1', 'F1.1'), ('D4.1', 'D5.1', 'W11.1')]}  # what has to hang together by tracks that are wide enough. The others of this net feed the test and the outputs

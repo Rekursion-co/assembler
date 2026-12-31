@@ -17,7 +17,7 @@ M42,120,hand,"Rear bearing on the shaft, wave washer into its seat, rear cap on"
 M42,130,hand,"Find the middle for the rear cap: push it until the rotor touches on one side and on the other, set it half way, twice at 90 degrees",dial gauge 0.002 on the shaft,both ways 0.12 apart,shaft turns freely with less than 0.02 Nm beyond the clicks of the magnets,5
 M42,140,cell or hand,Four screws M3 x 35 crosswise,"driver of the join table, a riser tube below the cap","0.4 Nm, then 0.8 Nm, thread lock 243","shaft still free, axial play none, run-out at the shaft end 0.03",1
 M42,190,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M42,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M42,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M42,210,hand,Cover on,screws M2 or silicone,,,1
 M42,220,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead from the plug to the six pins,90 s,"at least 80 % of the torque of the bought motor, below 110 °C (P15 on the first two of each kind)",1
 M42B,10,cell: cut,Cut the sheets of stator and rotor and lay them on two stacks,laser 300 W,75 sheets for the stator. The rotor gets 4 cups of 16 sheets,"P12: teeth within 0.02, burr below 0.03",0
@@ -42,7 +42,7 @@ M42B,160,hand,"Coil into the magnet body, cast it in",epoxy that stands 130 °C,
 M42B,170,hand,"Disc, four sleeves, armature, six springs, magnet body, four screws",screws M2.5 x 30,0.4 Nm,"gap 0.25 within 0.03 all round, with a feeler",4
 M42B,180,hand,Try the brake with a lever and a weight,"24 V, 1 A","holds 0.45 Nm without current. Opens at 20 V, warm too","friction 0.35 is an assumption: rub it in with 50 turns, then measure every brake",4
 M42B,190,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M42B,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+, 7 and 8 brake. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M42B,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+, 7 and 8 brake. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M42B,210,hand,Cover on,screws M2 or silicone,,,1
 M42B,220,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead from the plug to the six pins,90 s,"at least 80 % of the torque of the bought motor, below 110 °C (P15 on the first two of each kind)",1
 M42P,10,cell: cut,Cut the sheets of stator and rotor and lay them on two stacks,laser 300 W,27 sheets for the stator. The rotor gets 2 cups of 12 sheets,"P12: teeth within 0.02, burr below 0.03",0
@@ -63,7 +63,7 @@ M42P,120,hand,"Rear bearing on the shaft, rear cap on",retaining compound 638,"n
 M42P,130,hand,"Find the middle for the rear cap: push it until the rotor touches on one side and on the other, set it half way, twice at 90 degrees",dial gauge 0.002 on the shaft,both ways 0.12 apart,shaft turns freely with less than 0.02 Nm beyond the clicks of the magnets,5
 M42P,140,cell or hand,Four screws M3 x 16 crosswise,"driver of the join table, a riser tube below the cap","0.4 Nm, then 0.8 Nm, thread lock 243","shaft still free, axial play none, run-out at the shaft end 0.03",1
 M42P,190,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M42P,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M42P,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M42P,210,hand,Cover on,screws M2 or silicone,,,1
 M42P,220,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead from the plug to the six pins,90 s,"at least 80 % of the torque of the bought motor, below 110 °C (P15 on the first two of each kind)",1
 M57,10,cell: cut,Cut the sheets of stator and rotor and lay them on two stacks,laser 300 W,144 sheets for the stator. The rotor gets 4 cups of 33 sheets,"P12: teeth within 0.02, burr below 0.03",0
@@ -84,7 +84,7 @@ M57,120,hand,"Rear bearing on the shaft, wave washer into its seat, rear cap on"
 M57,130,hand,"Find the middle for the rear cap: push it until the rotor touches on one side and on the other, set it half way, twice at 90 degrees",dial gauge 0.002 on the shaft,both ways 0.14 apart,shaft turns freely with less than 0.02 Nm beyond the clicks of the magnets,5
 M57,140,cell or hand,Four screws M3 x 60 crosswise,"driver of the join table, a riser tube below the cap","0.4 Nm, then 0.8 Nm, thread lock 243","shaft still free, axial play none, run-out at the shaft end 0.03",1
 M57,190,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M57,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M57,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M57,210,hand,Cover on,screws M2 or silicone,,,1
 M57,220,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead from the plug to the six pins,90 s,"at least 80 % of the torque of the bought motor, below 110 °C (P15 on the first two of each kind)",1
 M57B,10,cell: cut,Cut the sheets of stator and rotor and lay them on two stacks,laser 300 W,144 sheets for the stator. The rotor gets 4 cups of 33 sheets,"P12: teeth within 0.02, burr below 0.03",0
@@ -109,7 +109,7 @@ M57B,160,hand,"Coil into the magnet body, cast it in",epoxy that stands 130 °C,
 M57B,170,hand,"Disc, four sleeves, armature, six springs, magnet body, four screws",screws M3 x 30,0.8 Nm,"gap 0.25 within 0.03 all round, with a feeler",4
 M57B,180,hand,Try the brake with a lever and a weight,"24 V, 1 A","holds 2.2 Nm without current. Opens at 20 V, warm too","friction 0.35 is an assumption: rub it in with 50 turns, then measure every brake",4
 M57B,190,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M57B,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+, 7 and 8 brake. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M57B,200,hand,"Join the coils to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","MOTOR: 1 B-, 2 B+, 3 A-, 4 A+, 7 and 8 brake. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M57B,210,hand,Cover on,screws M2 or silicone,,,1
 M57B,220,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead from the plug to the six pins,90 s,"at least 80 % of the torque of the bought motor, below 110 °C (P15 on the first two of each kind)",1
 A15,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,69 sheets each,"P12: teeth within 0.02, burr below 0.03",0
@@ -120,9 +120,9 @@ A15,50,cell: wind,"Wind six coils, 14 turns each",wire 0.2 with the brake of the
 A15,60,hand,"Glue the block magnets on the core, 3 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
 A15,70,hand,Glue the core on the screw,retaining compound 638 with activator,24 hours at 20 °C,run-out 0.03,2
 A15,80,hand,"Bush into the body, bearing 693ZZ on the screw and into its seat","arbor press, sleeves","200 N at most, compound 638 under the inner ring",screw turns freely,2
-A15,90,hand,"Nut and rod together, grease, onto the screw from the front",grease NLGI 2,"rod out by 30, then in",slides without jamming when the screw is turned by hand,3
-A15,100,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
-A15,110,hand,"Magnet of the sensor, drive board, cable, cover",,nobody has drawn the board: this step waits for it,"place in 4 to 20 mA, place back 0 to 3.3 V",6
+A15,90,hand,"Two block magnets on top of the nut, 4.8 from middle to middle: north up on the one towards the front, south up on the other. Then nut and rod together, grease, onto the screw from the front","epoxy DP420, another magnet with its north face marked; grease NLGI 2","rod out by 30, then in","slides without jamming when the screw is turned by hand, and the magnets touch nothing",5
+A15,100,hand,"Stator, rear bearing, rear cap, four tie rods: the two upper ones stand lower, on the side where the drive board will lie",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
+A15,110,hand,"Magnet of the sensor on the end of the screw. Wires of the motor and cable onto the drive board, the board into its pocket with the parts to the motor, a drop of silicone at both ends, then the cover. Let it learn before the silicone is hard","epoxy DP420, neutral silicone, STLINK-V3MINIE for the program and for learning","electronics/A15/README.md, Fitting","the board stands nowhere out of the body. Place in 4 to 20 mA, place back 0 to 3.3 V",8
 A15,120,hand,"Run it in and test it: push with 30 N, full way, 50 times",scale or weight,0.25 for the place,"current below 1.7 A, stands still against 30 N without current",4
 A15L,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 A15L,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
@@ -132,9 +132,9 @@ A15L,50,cell: wind,"Wind six coils, 9 turns each",wire 0.25 with the brake of th
 A15L,60,hand,"Glue the block magnets on the core, 7 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
 A15L,70,hand,Glue the core on the screw,retaining compound 638 with activator,24 hours at 20 °C,run-out 0.03,2
 A15L,80,hand,"Bush into the body, bearing 693ZZ on the screw and into its seat","arbor press, sleeves","200 N at most, compound 638 under the inner ring",screw turns freely,2
-A15L,90,hand,"Nut and rod together, grease, onto the screw from the front",grease NLGI 2,"rod out by 10, then in",slides without jamming when the screw is turned by hand,3
-A15L,100,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
-A15L,110,hand,"Magnet of the sensor, drive board, cable, cover",,nobody has drawn the board: this step waits for it,"place in 4 to 20 mA, place back 0 to 3.3 V",6
+A15L,90,hand,"Two block magnets on top of the nut, 4.8 from middle to middle: north up on the one towards the front, south up on the other. Then nut and rod together, grease, onto the screw from the front","epoxy DP420, another magnet with its north face marked; grease NLGI 2","rod out by 10, then in","slides without jamming when the screw is turned by hand, and the magnets touch nothing",5
+A15L,100,hand,"Stator, rear bearing, rear cap, four tie rods: the two upper ones stand lower, on the side where the drive board will lie",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
+A15L,110,hand,"Magnet of the sensor on the end of the screw. Wires of the motor and cable onto the drive board, the board into its pocket with the parts to the motor, a drop of silicone at both ends, then the cover. Let it learn before the silicone is hard","epoxy DP420, neutral silicone, STLINK-V3MINIE for the program and for learning","electronics/A15/README.md, Fitting","the board stands nowhere out of the body. Place in 4 to 20 mA, place back 0 to 3.3 V",8
 A15L,120,hand,"Run it in and test it: push with 45 N, full way, 50 times",scale or weight,0.25 for the place,"current below 1.7 A, stands still against 45 N without current",4
 M60,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
@@ -146,7 +146,7 @@ M60,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the
 M60,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M60,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.61 of air at the magnets, shaft free",10
 M60,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M60,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M60,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60B,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
@@ -160,7 +160,7 @@ M60B,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24
 M60B,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.61 of air at the magnets, shaft free",10
 M60B,100,hand,"Brake: counter plate, hub, disc, sleeves, armature, springs, magnet body",screws M3 x 40,0.8 Nm,"gap 0.25 within 0.03, holds 1.6 Nm",15
 M60B,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M60B,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60B,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M60B,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60B,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60F,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
@@ -173,7 +173,7 @@ M60F,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with th
 M60F,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M60F,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 1.5 Nm crosswise","0.7 of air at the magnets, shaft free",10
 M60F,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip 0.8 over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
-M60F,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
+M60F,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A+, 3 B+, 5 0 V, 6 A-, 7 B-",pull every wire with 20 N,6
 M60F,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
 M60F,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M36,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,33 sheets each,"P12: teeth within 0.02, burr below 0.03",0
@@ -185,7 +185,8 @@ M36,60,cell: wind,"Wind the coils, 26 turns each",wire 0.5 with the brake of the
 M36,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø18.2,8
 M36,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M36,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.4 Nm crosswise","0.55 of air at the magnets, shaft free",10
-M36,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M36,100,hand,"Magnet of the sensor on the end of the shaft, frame on the rear cap","epoxy DP420, neutral silicone",middle within 0.2,the magnet does not touch the frame,2
+M36,110,hand,"Join the three phases to the drive board, loose wires on the board, let it learn before the load is on. At the M36 the board stands on its frame with the parts outwards",,electronics/M36/README.md and electronics/A15/README.md,shaft turns freely,6
 M36,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M20,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,44 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M20,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 16 +0.1/-0.2,0
@@ -196,7 +197,8 @@ M20,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of th
 M20,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
 M20,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M20,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.25 Nm crosswise","0.41 of air at the magnets, shaft free",10
-M20,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M20,100,hand,Ring magnet of the sensor on the end of the shaft behind the rear cap,retaining compound 638 with activator,0.3 of air to the cap,shaft turns freely,2
+M20,110,hand,"Join the three phases to the drive board, loose wires on the board, let it learn before the load is on. At the M36 the board stands on its frame with the parts outwards",,electronics/M36/README.md and electronics/A15/README.md,shaft turns freely,6
 M20,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M60S,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60S,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
@@ -214,7 +216,8 @@ M20A,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of t
 M20A,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
 M20A,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
 M20A,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.25 Nm crosswise","0.41 of air at the magnets, shaft free",10
-M20A,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M20A,100,hand,Ring magnet of the sensor on the end of the shaft behind the rear cap,retaining compound 638 with activator,0.3 of air to the cap,shaft turns freely,2
+M20A,110,hand,"Join the three phases to the drive board, loose wires on the board, let it learn before the load is on. At the M36 the board stands on its frame with the parts outwards",,electronics/M36/README.md and electronics/A15/README.md,shaft turns freely,6
 M20A,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
 M36P,10,hand,Look at the finished motor: it has passed its test,papers of the M36,shaft turns freely,no play that can be felt,1
 M36P,20,hand,"Inserts into the case, nuts into their slots",soldering iron 240 °C,flush +0/-0.2,a screw M4 goes in by hand,3
@@ -246,8 +249,8 @@ A15G,70,hand,Glue the core on the screw,retaining compound 638 with activator,24
 A15G,80,hand,Bearing 693ZZ on the screw and into the body,"arbor press, sleeves","200 N at most, compound 638 under the inner ring",screw turns freely,2
 A15G,90,hand,"Pins into both jaws, wedge between them, all three from below into the body: turn the screw until the wedge has taken it",grease NLGI 2,the slots of the wedge on the pins of both jaws,"both jaws move the same way, within 0.1",4
 A15G,100,hand,"Two guide pins through body and jaws, a drop of 638 at their ends only",light hammer,flush,jaws slide without jamming when the screw is turned by hand,3
-A15G,110,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
-A15G,120,hand,"Magnet of the sensor, drive board, cable, cover",board of the A15 with the program for the gripper,,it closes and opens on command and says when it holds,6
+A15G,110,hand,"Stator, rear bearing, rear cap, four tie rods: the two upper ones stand lower, on the side of the pocket",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
+A15G,120,hand,"Magnet of the sensor on the end of the screw. Break the front piece off the drive board, join both pieces with five wires of 12 mm, wires of the motor and cable onto it. The longer piece into the pocket with its parts to the motor, let it learn, then fold the front piece over onto its back and put cover and lid on","epoxy DP420, foam tape 0.5, neutral silicone, STLINK-V3MINIE with the program a15g","electronics/A15/README.md, Fitting",it closes and opens on command and says when it holds,12
 A15G,130,hand,"Fingers on the jaws, two countersunk screws each",thread lock 243,0.6 Nm,"faces parallel within 0.1, they meet over their whole length",3
 A15G,140,hand,"Test: open and close 50 times, then hold a wire of 1.2 mm and pull at it, then cut the 24 V",spring balance,8 N at each finger,"the wire holds 6 N, before and after the 24 V are cut",4
 M20G,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,no play that can be felt,1
@@ -255,12 +258,14 @@ M20G,20,hand,"Bearing on the worm, worm into the case from the side of the motor
 M20G,30,hand,"Motor on the case, the spigot of the worm glued into its hollow shaft, two screws",retaining compound 638 with activator,"0.25 Nm, turn the shaft while the screws are tightened",it turns freely after 24 hours,3
 M20G,40,hand,"Cut both bushes to 8, press them into case and lid",vice,flush,the shaft slides through both,2
 M20G,50,hand,"Wheel on its shaft, both into the case, grease on the teeth, lid, three screws","grease for plastic, NLGI 2",1.0 Nm,the shaft can be moved 0.1 to 0.3 along itself,3
-M20G,60,hand,"Run it in for 10 minutes each way, then hang 1.7 kg on a drum of 12 mm","scale, drum","0.1 Nm, 60 rpm","it lifts, and it stands still for 10 minutes without current",5
+M20G,60,hand,"Frame of the drive board on motor and case. Break the strip, join both pieces with three wires of 60 mm. The longer piece on the frame with its parts inwards, its end over the ring magnet; the other piece on the opposite face of the motor","neutral silicone, foam tape, STLINK-V3MINIE with the program m20g","electronics/A15/README.md, Fitting","it turns both ways, as the two wires are changed over",8
+M20G,70,hand,"Run it in for 10 minutes each way, then hang 1.7 kg on a drum of 12 mm","scale, drum","0.1 Nm, 60 rpm","it lifts, and it stands still for 10 minutes without current",5
 M20F,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,,1
 M20F,20,hand,"Cheek on the block of the label head, two countersunk screws from the side where the motor will stand",,0.6 Nm,"heads flush, because the motor covers them. The left cheek of the label head is still off",1
 M20F,30,hand,"Motor on the cheek, three screws from the side of the roller",thread lock 243,0.25 Nm,the shaft stands in the middle of its hole,2
 M20F,40,hand,"Core with its rubber glued on the shaft, 2.5 from the cheek",retaining compound 638 with activator,24 hours,rubber runs true within 0.05,2
-M20F,50,hand,Put the left cheek over the journal of the roller and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
+M20F,50,hand,"Arm for the drive board on the motor, with a cable tie. Break the strip, join both pieces with five wires of 12 mm. The longer piece below the arm with its parts down, its end over the ring magnet, the front piece on the arm. Cable onto it, let it learn before the roller has paper","epoxy DP420, foam tape, STLINK-V3MINIE with the program m20f","electronics/A15/README.md, Fitting",one pulse on start turns it by one label,10
+M20F,60,hand,Put the left cheek over the journal of the roller and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
 M36F,10,hand,"Nut into the hub, wheel on the shaft of the motor, set screw",key 1.5,0.5 Nm,the wheel runs true within 0.5,2
 M36F,20,hand,"Balance the wheel, then run it for 5 minutes behind a cover",two edges,"5,000 rpm",no shaking that can be felt,3
 M36C,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2

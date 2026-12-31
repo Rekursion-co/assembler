@@ -10,5 +10,5 @@ V5,0.08,0.2,0.23,yes
 V33,0.07,0.2,0.23,yes
 way of VM through the areas,0.65,,"11.5 mV, hottest mm2 0.99 mW at 61.7/12.3",yes
 way of GND through the areas,0.65,,"2.6 mV, hottest mm2 0.58 mW at 72/6.3",yes
-least room below a part in the A15,,U3,0.15,yes
-least room below a part in the A15L,,Q2,0.3,yes
+least room below a part in the A15,,U5,0.2,yes
+least room below a part in the A15L,,U6,0.23,yes

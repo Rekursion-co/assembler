@@ -61,10 +61,10 @@ What a builder should know first:
 - **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 15 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
-- **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. It still needs a pocket for the board and two magnets on its nut, and both are missing in the sheets (F288).
+- **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. The sheets show the pocket for the board, the magnets on the nut and where the boards of the gear, the gripper and the label roller lie.
 - **The cell presses the rotor of a step motor as one stack.** It needs separate cups with ring magnets between them. Foils between the cups are the proposal. The program has to stop for them, and today it does not.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
-- **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
+- **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30.5 with its drive board and not 27.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
 
 ## What the simulation shows

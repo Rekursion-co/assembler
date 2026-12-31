@@ -28,7 +28,18 @@ All pads for wires are on the lower side. In the motor this side looks away from
 A ninth pad alone at the opposite edge is PWM, for the gauge cell.
 
 - **It gives pairs without a driver chip.** The MT6835 can put the opposites of A, B and Z on three of its own legs. That is one bit in its memory. The board D4 reads pairs or single wires. The maker of the bought drive CL57E-4A does not say in a paper we could find what it reads. Pairs fit both.
-- **The motors have only four thin wires today: 5 V, 0 V, A and B.** That works with D4. Over 10 m of cable beside a motor pairs are safer. They need two wires more in the lead set, A- and B-. The plug has room for them.
+- **Six of them go through the motor cable:** 5 V, 0 V, A+, A-, B+ and B-. Z stays on the board. The plug ENC of the motor has the numbers of the drive D4, so one motor fits both drives and only the far end of the cable differs:
+
+| Wire | Plug ENC of motor and D4 | Bought cable, by the sheet of a motor of the same maker | Cable from the reel, four pairs |
+|---|---:|---|---|
+| 5 V | 1 | red | orange, and brown beside it |
+| 0 V | 5 | white | white-orange, and white-brown beside it |
+| A+ | 2 | black | white-blue |
+| A- | 6 | blue | blue |
+| B+ | 3 | yellow | white-green |
+| B- | 7 | green | green |
+
+  Measure each colour of a bought cable before 5 V go on it. **Its plug at the motor end does not fit our motor**: that sheet shows 15 pins for the encoder and a square plug of 4 for the phases. Cut both off and put the plugs of the D4 on.
 - 100 Ω in each line keeps the chip cool when a wire touches 0 V. A diode takes peaks on the 5 V. **24 V on any wire destroys it.** The plugs ENC and MOTOR of D4 look the same, so mark them.
 
 ## Setting
@@ -55,7 +66,7 @@ Its wrist sensor AS5048A is read by one wire with pulses: 4,119 parts in 1 ms, t
 ## Fitting
 
 1. Side with the parts towards the magnet, 0.8 mm of air between chip and magnet, the middle within 0.3 mm. The data sheet allows 3 mm of air, and says that its error grows with the offset.
-2. The holder in the drawings of the motors is made for a board of 22 x 22 x 1.6 mm. This one is 18 x 18 x 2.0 mm: the window of 15 x 15 mm stays, a rim of 1.5 mm carries the glue, and **0.4 mm more height is needed**. A board house can also make it 1.6 mm thick from the same files. Our own line only makes 2.0 mm.
+2. The holder in the drawings of the motors is made for it: a window of 15 x 15 mm and a rim of 1.5 mm that carries the glue. In the M42P it has to be 1.6 mm thick, which a board house makes from the same files. Our own line only makes 2.0 mm.
 3. It has no processor and no program. Hall effects of the motor field on the chip are not calculated.
 
 `python ../tools_drive/make.py E1` makes all files anew and checks them. Lists for a board house: [board_house](../board_house/README.md).

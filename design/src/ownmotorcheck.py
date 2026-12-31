@@ -4,14 +4,14 @@ python src/ownmotorcheck.py                    looks at Motors/made and FirstLin
 python src/ownmotorcheck.py --order <folder>   takes order.csv and own_motors.csv from a trial run of firstline.py --out <folder>
 python src/ownmotorcheck.py --test             plants faults, each has to be noticed
 
-headfit.py asks the same of pump head, worm gear, fans, gripper and feed roller.
+headfit.py asks the same of pump head, worm gear, fans, gripper and feed roller, stripfit.py of the drive boards and of the plugs.
 It takes sizes from the text of the PDF and from the DXF, not from ownparts.py that drew them. The cell, the magnets and the bought motors come from their own tables.
 """
 
 import ast, collections as C, copy, csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import fits, headfit
+import fits, headfit, stripfit
 
 H = pathlib.Path(__file__).resolve().parents[1]
 MADE = H / 'Motors/made'
@@ -76,7 +76,7 @@ def read(order=None):
     X = {n: rd(MADE / f'{n}.csv') for n in ('parts', 'steps', 'open', 'front', 'work', 'brakes', 'cost', 'index')}
     I = H / 'Motors/inputs'
     X |= {n: rd(I / f'{n}.csv') for n in ('own_bought', 'own_glue', 'motor_parts', 'replaces')}
-    X |= headfit.read()
+    X |= headfit.read() | stripfit.read()
     X['magnetic'] = {r['motor']: r for n in ('step', 'magnet') for r in rd(I / f'{n}_motors.csv')}
     X['cell'] = {(r['motor'], r['piece']): r for r in rd(H / 'Motors/data/pieces.csv')}
     X['motors'] = {r['motor']: r for r in rd(H / 'Motors/data/motors.csv')}
@@ -157,6 +157,7 @@ def check(X):
         lamination(k, c, m, P[k], X, say)
         work(k, c, P[k], X, say)
     headfit.heads(X, P, say)
+    stripfit.look(X, P, say)
     order(P, X, say)
     return bad
 
@@ -236,6 +237,9 @@ def fit(k, c, m, L, X, cell, say):
         if k == 'M20A':  # its shaft goes on into the elbow of a hose behind the motor
             if not 3.2 <= long - out - f(front['long']) <= 3.6:
                 say(k, f'the shaft stands {long - out - f(front["long"]):.1f} out behind, the elbow is 3.2 deep')
+        elif k == 'M20':  # it goes on for the ring magnet of its drive board
+            if not 3.9 <= -end <= 4.5:
+                say(k, f'the shaft stands {-end:.1f} out behind, the ring magnet is 4 high')
         elif not -1.7 <= end <= 0.1:
             say(k, f'the shaft ends {-end:.2f} before the rear face')
         rear_room = f(front['long']) - body - extra
@@ -536,6 +540,7 @@ def test(X):
     plant('a kind that nobody has drawn', lambda Y: Y['count'].update(M99=3) or Y['replaces'].append(dict(Y['replaces'][0], made='M99')), 'nobody has drawn')  # fmt: skip
     plant('another price in the sum of the line', lambda Y: Y['motor_parts'][0].update(magnets='1.00'), 'by its parts')
     headfit.plants(plant, X, (put, word, move, size))
+    stripfit.plants(plant, put)
     print(f'ownmotorcheck --test: {tried} planted faults, {tried - len(missed)} noticed' + ('; missed: ' + '; '.join(missed) if missed else ''))  # fmt: skip
     return bool(missed)
 

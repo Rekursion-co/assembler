@@ -572,7 +572,7 @@ def solids(B, folder):
         if k in ('M20G', 'A15G'):  # wheel and jaws stand along y
             a = [math.pi / 2 if k == 'M20G' else a[0], -math.pi / 2]
         G = [dict(key=f"m:{p['key']}", ops=p['ops']) for p in B_all()[base(M)].parts if p['ops']] if base(M) else []
-        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
+        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + ([dict(key='m:strip', ops=M.strip)] if M.strip else []) + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
     folder = pathlib.Path(folder)
     n = max(1, min(sheets.WORKERS, 2, len(L)))
     J = []

@@ -156,6 +156,8 @@ def body_places(kind):
         return [(round(x, 2), round(y, 2)) for x, y in P]
     p = {'M36': 13.9, 'M15': 6.4, 'M15L': 6.4}.get(k) or FRONT[k]['at']
     p = 24.75 if k == 'M60F' else p
+    if k in ('M15', 'M15L'):  # the drive board lies above the two upper rods. They stand 0.27 beside the stator, and a person tightens them, not the cell
+        return [(p, STRIP['rods']), (-p, STRIP['rods']), (-p, -p), (p, -p)]
     return [(p, p), (-p, p), (-p, -p), (p, -p)]
 
 
@@ -171,6 +173,7 @@ class Motor:
 
     def __init__(s, kind):
         s.kind, s.parts, s.said = kind, [], {}
+        s.strip = []  # the drive board of a finished motor, where it lies on the gear or beside the label head
 
     def add(s, key, name, n, how, what, text='', ops=(), **k):
         assert not any(p['key'] == key for p in s.parts), key
@@ -178,6 +181,51 @@ class Motor:
 
     def __getitem__(s, key):
         return next(p for p in s.parts if p['key'] == key)
+
+
+# the strip A15 of electronics/: y of the side with its parts in the actuator, floors below it, height of the two upper tie rods, its length, how far it stands out behind the rear cap
+STRIP = dict(face=8.4, floor=6.7, over=6.9, seat=7.0, rods=5.2, long=75.5, out=4.0, half=7.0)
+
+
+def board_ops(board, kind, place, only=None):
+    """A drive board as blocks, from the file that its own program writes: electronics/<board>/shape.csv. place: x, y, z of the board -> x, y, z of the motor. only: 'front' for the piece that breaks off, 'back' for the other one."""
+    R = [r for r in csv.DictReader(open(H.parent / f'electronics/{board}/shape.csv', encoding='utf-8')) if r['kind'] == kind]
+    cut = max((float(r['x1_mm']) for r in R if r['part'] == 'front board'), default=0.0)
+    out = []
+    for r in sorted(R, key=lambda r: 'board' not in r['part']):
+        a, b = ([float(r[f'{c}{i}_mm']) for c in 'xyz'] for i in (0, 1))
+        if only and (only == 'front') != (b[0] <= cut):
+            continue
+        out.append((1, ('box', *(round(v, 3) for u, w in zip(place(*a), place(*b)) for v in sorted((u, w))))))
+    return out
+
+
+def in_actuator(top):
+    """Where the strip lies in the body of the A15 and of the gripper: its parts look down to the motor, its rear end stands 4 mm behind the rear cap."""
+    z0 = top + STRIP['out'] - STRIP['long']
+    return z0, lambda x, y, z: (STRIP['half'] - y, STRIP['face'] - z, z0 + x)
+
+
+def pocket(z0, F, wide):
+    """What the strip takes out of a body: a floor on which its front end lies, a deeper one below its parts, a little less deep over the bearing."""
+    q, top = STRIP, 30.0
+    box = lambda x0, x1, y, a, b: (-1, ('box', x0, x1, y, top, a, b))
+    return [box(-wide, wide, q['face'], z0 - 0.2, F + 0.1), box(3.2, wide, q['floor'], z0 + 3.4, F + 0.1), box(-wide, -3.2, q['floor'], z0 + 3.4, F + 0.1), box(-3.3, 3.3, q['over'], max(43.4, z0 + 3.4), F + 0.1)]
+
+
+def low_cap(a, b):
+    """The rear cap below the strip: it lies on both sides, its Hall sensors stand in the middle."""
+    q = STRIP
+    return [(1, ('box', -7.5, 7.5, -7.5, q['face'], a, b))], [(-1, ('box', -5.0, 5.0, q['seat'], 20.0, a - 0.1, b + 0.1))]
+
+
+def strip_cover(top, E, P):
+    """The cover behind the rear cap. The strip closes it above, the cable leaves behind."""
+    q = STRIP
+    return [
+        (1, ('box', -7.5, 7.5, -7.5, 10.5, top, top + E)), (-1, ('box', -6.5, 6.5, -6.5, 9.5, top, top + E - 1)), (-1, ('box', -7.6, 7.6, q['face'], 20.0, top - 0.1, top + q['out'] + 0.1)),
+        (-1, cyl(2.0, top + E - 1.1, top + E + 0.1, 0.0, 3.0)), *[(-1, cyl(1.8, top, top + 1.6, *p)) for p in P],
+    ]  # fmt: skip
 
 
 cyl = lambda r, a, b, x=0.0, y=0.0: ('cyl', r, a, b, x, y)
@@ -203,10 +251,10 @@ def screws(M, key, name, size, long, places, seat, way=1, head=True, style='DIN 
 
 
 def tail(M, brake=False):
-    """Loose wires with the other half of the plug that the 10 m cables of the line have. A person crimps them."""
-    M.add('leads', 'Loose wires, 300 mm: phases 4 x 0.5 mm2, encoder 4 x 0.14 mm2' + (', brake 2 x 0.5 mm2' if brake else ''), 1, 'buy', 'lead set' + (' with brake' if brake else ''))  # fmt: skip
+    """Loose wires with the other half of the plugs MOTOR and ENC of the board D4. A person crimps them. The encoder sends pairs: A and its opposite, B and its opposite."""
+    M.add('leads', 'Loose wires, 300 mm: phases 4 x 0.5 mm2, encoder 6 x 0.14 mm2' + (', brake 2 x 0.5 mm2' if brake else ''), 1, 'buy', 'lead set' + (' with brake' if brake else ''))  # fmt: skip
     M.add('plugs', 'Plug housing, 8 ways, for the motor and for the encoder', 2, 'buy', '43020-0801')
-    M.add('pins', 'Pin for the plug', 10 if brake else 8, 'buy', '43031-0001')
+    M.add('pins', 'Pin for the plug', (4 if core(M.kind) in STEP else 3) + 6 + 2 * brake, 'buy', '43031-0001')
 
 
 def encoder(M, top, end, long, places, wide, corner):
@@ -502,6 +550,9 @@ def round_core(M, kind, F):
     return S, n
 
 
+RING20 = (10.0, 5.0, 4.0, 4.3)  # the magnet behind the M20: outside, inside, long, and where it ends behind the rear cap
+
+
 def servo(kind):
     """M60, M60B, M60F, M36 and M20: a round stack between two square caps, held by four screws outside the stack."""
     M, k, brake = Motor(kind), core(kind), kind.endswith('B')
@@ -574,7 +625,7 @@ def servo(kind):
         text = 'Ø14 h6 at the front and in the rotor, Ø15 m6 for the front bearing, Ø12 h6 for the rear one. The rotor comes from behind up to the collar.'
         stock = (f"{'C45' if k == 'M60F' else '1.4305'} round 16", q['shaft'] + end + 4)
     elif k == 'M20':
-        end = top + (m['encoder'] + 3.4 if kind == 'M20A' else 0.0)
+        end = top + (m['encoder'] + 3.4 if kind == 'M20A' else RING20[3])  # a ring magnet for the Hall sensors sits on it
         ops, mat = [(1, cyl(2.5, -q['shaft'], end)), (-1, cyl(1.3, -q['shaft'], end))], '1.4305, turned'
         text, stock = 'Hollow, Ø5 h6 outside, Ø2.6 inside: air goes through it. Run-out 0.01.', (
             '1.4305 round 6',
@@ -599,9 +650,20 @@ def servo(kind):
         )
         tail(M, brake)
     else:
-        M.add('board', {'M36': 'Drive board with three phases, 24 V', 'M20': 'Drive board, step and direction'}[k], 1, 'buy', f'board {k}')  # fmt: skip
+        if k == 'M36':  # the board stands over the end of the shaft, with its parts on the far side: 1.2 from the middle of the magnet to its lower face
+            up = end + 0.75 + 1.2
+            M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 6x1.5', ops=[(1, cyl(3.0, end, end + 1.5))])
+            M.add('seat', 'Frame below the drive board', 1, 'make', 'PETG, printed', f'{up - top:.2f} high: it keeps the board {up - end - 1.5:.2f} over the magnet. Glued to cap and board with silicone. The six round pads below the board stay free.', [(1, ('box', -17, 17, -13, 13, top, up)), (-1, ('box', -14.5, 14.5, -10.5, 10.5, top, up)), (-1, ('box', -3, 3, -13.1, -10, top, up)), *[(-1, cyl(2.8, top, up, *p)) for p in places]], minutes=(8, 0.5), who='printer')  # fmt: skip
+            ops = board_ops('M36', 'M36', lambda x, y, z: (x - 17.0, y - 13.0, up + 2.0 + z))
+            M.add('board', 'Drive board with three phases, 24 V', 1, 'buy', 'board M36', ops=ops)
+            behind = max(o[6] for _, o in ops) - top
+        else:
+            a, b = top + RING20[3] - RING20[2], top + RING20[3]
+            M.add('sensor_magnet', 'Ring magnet of the angle sensor', 1, 'buy', 'ring 10x5x4', ops=[(1, ring(RING20[1] / 2, RING20[0] / 2, a, b))])  # fmt: skip
+            M.add('board', 'Drive board, two pieces of the strip A15: it lies on the gear or on the label head, see there', 1, 'buy', 'board M20')  # fmt: skip
+            behind = m['encoder']
         M.add('leads', 'Loose wires, 300 mm', 1, 'buy', 'lead set')
-    M.said = dict(front=F, stack=S, rear=B, brake=extra, encoder=m['encoder'], long=top + extra + m['encoder'], table=m['front'] + S + B + extra + m['encoder'], sheets=n)  # fmt: skip
+    M.said = dict(front=F, stack=S, rear=B, brake=extra, encoder=m['encoder'], long=round(top + extra + (m['encoder'] if big else behind), 2), table=m['front'] + S + B + extra + m['encoder'], sheets=n)  # fmt: skip
     return M
 
 
@@ -655,11 +717,13 @@ def actuator(kind):
     start = z0 - 1.2  # the nut stands here when the rod is in
     far = start - nut - 30.0  # and its front face here when the rod is out by 30
     box = lambda a, b: ('box', -7.5, 7.5, -7.5, 10.5, a, b)
+    s0, place = in_actuator(top)
     M.add(
         'body', 'Body', 1, 'make', ALU,
-        'Seat of the bearing 693ZZ and bore for the bush Ø8 H7, both true to each other within 0.03. The bearing is glued in with 638. The channel guides the nut: 10.2 +0.05/0 wide, sides Ra 1.6. Four threads M1.6 at the rear, 5 deep.',
-        [(1, box(0, F)), (-1, cyl(4, z0, F)), (-1, cyl(3.0, z0 - 1.2, z0)), (-1, ('box', -5.1, 5.1, -4.1, 10.5, far - 0.5, start)), (-1, cyl(4, 0, far)), (-1, cyl(low, F - 0.3, F)), (-1, ring(lip, low, F - lie, F)), *[(-1, cyl(0.625, F - 5, F, *p)) for p in P]],
-        minutes=(24, 2), who='mill cell', stock=(f'{ALU} flat 20x20', F + 3),
+        'Seat of the bearing 693ZZ and bore for the bush Ø8 H7, both true to each other within 0.03. The bearing is glued in with 638. The channel guides the nut: 10.2 +0.05/0 wide, sides Ra 1.6. Four threads M1.6 at the rear, 5 deep: the two upper ones stand lower than the others. '
+        'For the drive board the body is lower towards the rear, over its whole width: first a floor 15.9 above the lower face, on which the front end of the board lies, then 14.2 below its parts and 14.4 in the middle over the bearing.',
+        [(1, box(0, F)), (-1, cyl(4, z0, F)), (-1, cyl(3.0, z0 - 1.2, z0)), (-1, ('box', -5.1, 5.1, -4.1, 10.5, far - 0.5, start)), (-1, cyl(4, 0, far)), (-1, cyl(low, F - 0.3, F)), (-1, ring(lip, low, F - lie, F)), *[(-1, cyl(0.625, F - 5, F, *p)) for p in P], *pocket(s0, F, 7.6)],
+        minutes=(28, 2), who='mill cell', stock=(f'{ALU} flat 20x20', F + 3),
     )  # fmt: skip
     M.add('bush', 'Bush of the rod', 1, 'make', 'POM, turned', f'Outside Ø8 n6, pressed into the body, bore Ø6 F7 after pressing.', [(1, ring(3.0, 4.0, 0, far))], minutes=(3, 0.3), who='lathe cell', stock=('POM-C round 10', far + 3))  # fmt: skip
     bearing(M, 'front_bearing', 'Ball bearing of the screw, takes the thrust', '693ZZ', z0)
@@ -672,20 +736,22 @@ def actuator(kind):
         steps=['Saw round bar Ø4, face both ends, centre the end z = 0', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', f'Turn Ø3 h6 with the centre in the end, to 0.01 over from z = {start - far - 1:g} on, the front to 2.98', f'Roll or whirl the thread M3-6g from 0 to {start - far - 1:g}', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled. The bearing passes over the thread'],
     )  # fmt: skip
     M.add('nut', 'Nut', 1, 'make', 'bronze CuSn8', 'Thread M3-6H, tapped in one go with the bore Ø6 H7 for the rod. 10.15 0/-0.03 wide: it slides in the channel of the body and keeps the rod from turning. Grease before assembly.', [(1, ('box', -5.07, 5.07, -4.0, 4.0, start - nut, start)), (-1, cyl(1.25, start - nut, start)), (-1, cyl(3.0, start - nut, start - nut + 3.5))], minutes=(6, 0.5), who='mill cell', stock=('CuSn8 flat 12x10', nut + 3))  # fmt: skip
+    mid, high = start - nut / 2, 4.0
+    M.add('nut_magnets', 'Magnets on the nut, for the place of the rod', 2, 'buy', 'block 6.35x3.18x1.59', ops=[(1, ('box', -3.175, 3.175, high, high + 1.588, mid + s * 2.4 - 1.587, mid + s * 2.4 + 1.587)) for s in (-1, 1)])  # fmt: skip
     tip = -10.0
     M.add('rod', 'Rod', 1, 'make', '1.4305, ground', 'Outside Ø6 h8, bore 3.5 for the screw. Glued into the nut with retaining compound 638. In front a thread M4 for the rod end of the bought actuator.', [(1, cyl(3.0, tip + 8, start - nut + 3.5)), (1, cyl(2.0, tip, tip + 8)), (-1, cyl(1.75, tip + 12, start - nut + 3.5))], minutes=(9, 0.5), who='lathe cell', stock=('1.4305 round 6 h8', start - nut - tip + 6))  # fmt: skip
     y0 = F + S + 0.2
     M.add(
-        'rear_cap', 'Rear cap', 1, 'make', ALU, 'Seat of the bearing MR52ZZ Ø5 H7. The ring slides.',
-        [(1, ('box', -7.5, 7.5, -7.5, 10.5, F + S, top)), (-1, cyl(low, F + S, F + S + 0.2)), (-1, ring(lip, low, F + S, F + S + lie)), (-1, cyl(2.5, F + S, y0 + rb[2])), (-1, cyl(1.8, y0 + rb[2], top)), *[(-1, cyl(0.85, F + S, top, *p)) for p in P]],
-        minutes=(8, 1), who='mill cell', stock=(f'{ALU} flat 20x20', B + 3),
+        'rear_cap', 'Rear cap', 1, 'make', ALU, 'Seat of the bearing MR52ZZ Ø5 H7. The ring slides. 2.1 lower than the body: the drive board lies on both sides of its upper face, the middle is 1.4 deeper for the Hall sensors. The two upper holes stand lower than the others.',
+        [*low_cap(F + S, top)[0], (-1, cyl(low, F + S, F + S + 0.2)), (-1, ring(lip, low, F + S, F + S + lie)), (-1, cyl(2.5, F + S, y0 + rb[2])), (-1, cyl(1.8, y0 + rb[2], top)), *[(-1, cyl(0.85, F + S, top, *p)) for p in P], *low_cap(F + S, top)[1]],
+        minutes=(9, 1), who='mill cell', stock=(f'{ALU} flat 20x20', B + 3),
     )  # fmt: skip
     bearing(M, 'rear_bearing', 'Ball bearing, rear', 'MR52ZZ', y0)
     M.add('body_screws', 'Tie rod M1.6 with nut', 4, 'buy', 'rod M1.6', ops=[(1, cyl(0.78, F - 4, top + 1.3, *p)) for p in P])  # fmt: skip
     M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 4x2', ops=[(1, cyl(2.0, end, end + 2.0))])
-    M.add('board', 'Drive board with angle sensor', 1, 'buy', 'board A15')
-    M.add('cover', 'Cover over board and sensor', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again.', [(1, ('box', -7.5, 7.5, -7.5, 10.5, top, top + E)), (-1, ('box', -6.5, 6.5, -6.5, 9.5, top, top + E - 1)), *[(-1, cyl(1.7, top, top + 1.6, *p)) for p in P]], minutes=(8, 0.5), who='printer')  # fmt: skip
-    M.add('leads', 'Cable with 5 wires, 300 mm', 1, 'buy', 'lead set')
+    M.add('board', 'Drive board with the sensors of angle and place', 1, 'buy', 'board A15', ops=board_ops('A15', kind, place))
+    M.add('cover', 'Cover over sensor and wires', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again. The rear end of the drive board closes it above.', strip_cover(top, E, P), minutes=(8, 0.5), who='printer')  # fmt: skip
+    M.add('leads', 'Cable with 4 wires, 300 mm', 1, 'buy', 'cable 4')
     M.said = dict(front=F, stack=S, rear=B, brake=0, encoder=E, long=top + E, table={'A15': 82.0, 'A15L': 102.0}[kind], sheets=n, stroke=stroke)  # fmt: skip
     return M
 

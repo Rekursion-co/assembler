@@ -55,7 +55,7 @@ The load of pumps and fans is taken from their sheets in [design/Motors](../../d
 
 ## Fitting
 
-1. **The middle of the board stands over the shaft**, whose magnet lies below the board. Two Hall sensors stand 3.8 mm beside it on the side with the parts, so the board of 2 mm lies between them and the magnet. The simulation has this distance in its field.
+1. **The middle of the board stands over the shaft**, on a printed frame of 1.15 mm. A magnet of 6 x 1.5 mm is glued on the end of the shaft, 0.45 mm below the board. Two Hall sensors stand 3.8 mm beside it on the side with the parts, so the board of 2 mm lies between them and the magnet. The simulation has this distance in its field.
 2. The parts look away from the motor. Put a film between the lower side and the motor: the pads for the test are there.
 3. Solder the wires of the motor and of the supply, close the bridges of the use.
 4. **Let it learn before the pump head or the wheel is on**, because the shaft has to follow the field: see [drive](../drive/README.md). The six round pads for that are in [nest.csv](nest.csv).
