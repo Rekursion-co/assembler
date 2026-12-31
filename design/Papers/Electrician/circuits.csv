@@ -1,5 +1,5 @@
 circuit,cabinet,feeds,volts,running_W,phase,breaker,residual_device,earth_leakage,contactors,done,tested
-D1-F1,D1,"20 step motors, 491 W","48 DC, supply on 230 AC",491,L2,C10,R2,30 mA,behind both,,
+D1-F1,D1,"20 step motors, 496 W","48 DC, supply on 230 AC",496,L2,C10,R2,30 mA,behind both,,
 D1-F2,D1,"24 step motors, 517 W","48 DC, supply on 230 AC",517,L2,C10,R2,30 mA,behind both,,
 D1-F3,D1,"24 step motors, 527 W","48 DC, supply on 230 AC",527,L2,C10,R2,30 mA,behind both,,
 D1-F4,D1,"26 step motors, 302 W","48 DC, supply on 230 AC",302,L2,C10,R2,30 mA,behind both,,

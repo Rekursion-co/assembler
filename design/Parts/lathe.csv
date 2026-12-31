@@ -1157,14 +1157,20 @@ feeds_N09_F4_well,3,Line 1: Ø80 from 0 to 26 stays as the bar comes
 feeds_N09_F4_well,4,Drill and bore line 2: Ø78 from 0 to 26
 feeds_N09_F4_well,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
 feeds_N08_F6_shaft,1,"Ground rod Ø8. Cut 216 long, face both ends to 215, chamfer 0.5. Do not turn the outside: line 1"
-feeds_H-Polymer_F7_axle_-1,1,"Saw round bar Ø8, 101 long. steel"
-feeds_H-Polymer_F7_axle_-1,2,Clamp with the end x = 98 outwards. Face it
-feeds_H-Polymer_F7_axle_-1,3,Line 1: Ø8 from 0 to 98 stays as the bar comes
-feeds_H-Polymer_F7_axle_-1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 98"
-feeds_H-Polymer_F7_axle_1,1,"Saw round bar Ø8, 101 long. steel"
-feeds_H-Polymer_F7_axle_1,2,Clamp with the end x = 98 outwards. Face it
-feeds_H-Polymer_F7_axle_1,3,Line 1: Ø8 from 0 to 98 stays as the bar comes
-feeds_H-Polymer_F7_axle_1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 98"
+feeds_H-Polymer_F7_axle_-1,1,"Saw round bar Ø8, 97 long. steel"
+feeds_H-Polymer_F7_axle_-1,2,Clamp with the end y = 94 outwards. Face it
+feeds_H-Polymer_F7_axle_-1,3,Line 1: Ø8 from 0 to 94 stays as the bar comes
+feeds_H-Polymer_F7_axle_-1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 94"
+feeds_H-Polymer_F7_axle_1,1,"Saw round bar Ø8, 97 long. steel"
+feeds_H-Polymer_F7_axle_1,2,Clamp with the end y = 94 outwards. Face it
+feeds_H-Polymer_F7_axle_1,3,Line 1: Ø8 from 0 to 94 stays as the bar comes
+feeds_H-Polymer_F7_axle_1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 94"
+feeds_H-Polymer_F7_nipple,1,"Saw round bar Ø16, 16.4 long. POM"
+feeds_H-Polymer_F7_nipple,2,Clamp with the end x = 13.4 outwards. Face it
+feeds_H-Polymer_F7_nipple,3,Line 1: Ø16 from 0 to 2.3 stays as the bar comes
+feeds_H-Polymer_F7_nipple,4,"Turn line 2: Ø9.8 from 2.3 to 13.4, about 2000 rpm"
+feeds_H-Polymer_F7_nipple,5,Drill line 3: Ø2.4 for M2 from 0 to 13.4
+feeds_H-Polymer_F7_nipple,6,"Turn the part round, soft jaws on Ø9.8, run-out 0.02 at most. Face to 13.4"
 feeds_N07_press_a_ram,1,"Ground rod Ø48. Cut 110 long, face both ends to 109, chamfer 0.5. Do not turn the outside: line 2"
 feeds_N07_press_a_ram,2,Turn line 1: Ø25 h6 (0/-0.013) from 0 to 101
 feeds_N07_press_a_ram,3,"Centre, then line 7: Ø10 H7 (+0.015/0) from 0 to 16"

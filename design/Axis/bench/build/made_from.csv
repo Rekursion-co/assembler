@@ -21,8 +21,8 @@ script,src/sheets.py,19bb17d8f73ab3e542473e31c9f0b585
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
 script,src/cutlist.py,fc232461e772dd80aa47be9ef072f0f8
 script,src/inspection.py,f7bb6e9aef8bdee7fc4ba3c31ef689f3
-script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
-script,src/release.py,74b2656a735c7389868c3d2d88f6d097
+script,src/fixings.py,06c40292bc4db75ab7d42f3b60bff834
+script,src/release.py,ddd85a123116648317c3af68c93d72a2
 made,Axis/bench/build/open_points.csv,ff8b3512f06769efb8e66187d638931f
 made,Axis/bench/build/cut_list.csv,c7c7366395b84a3ad4bdbf04ab43d34a
 made,Axis/bench/build/drawings.pdf,de95c714b880fe00adc9d10fa14a2ea5

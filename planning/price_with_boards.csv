@@ -1,7 +1,7 @@
 what,parts_USD,less_USD,less_pct,note
-"As it stands, everything bought",158461,0,0.0,design/data/cost_parts_only.csv
-"With our own boards R1 and D4, assembled by a board house",145834,12627,8.0,no new machine is needed for this
-"The same, with our own sensors, and N22 on a bench to calibrate them",141158,17303,10.9,boards of the sensors from a board house too. N22 counts in full
-"The same, and N21 added to the line",143186,15275,9.6,from then on the line makes such boards and sensors itself
-"The next factory, boards and sensors made by the first one",138430,20031,12.6,without a second N21 and N22
-The next factory with its own N21 and N22,141334,17127,10.8,
+"As it stands, everything bought",158717,0,0.0,design/data/cost_parts_only.csv
+"With our own boards R1 and D4, assembled by a board house",146090,12627,8.0,no new machine is needed for this
+"The same, with our own sensors, and N22 on a bench to calibrate them",141414,17303,10.9,boards of the sensors from a board house too. N22 counts in full
+"The same, and N21 added to the line",143442,15275,9.6,from then on the line makes such boards and sensors itself
+"The next factory, boards and sensors made by the first one",138686,20031,12.6,without a second N21 and N22
+The next factory with its own N21 and N22,141590,17127,10.8,

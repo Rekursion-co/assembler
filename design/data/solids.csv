@@ -18,14 +18,14 @@ E-Metrology,29,17,119,0
 E-Rotary,40,18,118,0
 E-Storage,34,24,128,0
 E-Winder,31,15,118,0
-Frame,828,671,5072,0
+Frame,828,671,5079,0
 H-Assembly-jig,39,17,155,0
 H-Datum-fixture,35,14,95,1
 H-Finger-jig,39,9,56,0
 H-Finishing,22,13,86,0
 H-Form-press,42,26,181,1
 H-Mill-drill,33,27,253,1
-H-Polymer,55,29,195,0
+H-Polymer,55,31,197,1
 H-Stock-saw,29,17,154,0
 H-Turning,34,22,192,0
 L-Dispatch-station,26,25,137,0

@@ -2,7 +2,7 @@
 
 Method: ISO 12100, needed performance level by the risk graph of ISO 13849-1. Made from the design data. **Not reviewed, not signed. A competent person must check, complete and sign it before anybody works on the line.**
 
-- 143 hazards: Crushing 56, Falling axis 25, Cutting or stabbing 11, Part drops 11, Magnet 9, Light 7, Fumes or skin contact 5, Burn 5, Electric shock 1, Somebody is locked in 1, Fire 1, Reaching over or through the guard 1, Noise 1, Trolley runs into a person or tips 1, Lifting 1, Machine tools 1, Welding 1, Glue and dust 1, Fume at the solder and glue bench 1, Static charge 1, Door does not open 1, Unexpected start 1. All in [hazards.csv](hazards.csv).
+- 144 hazards: Crushing 56, Falling axis 25, Cutting or stabbing 11, Part drops 11, Magnet 9, Light 7, Fumes or skin contact 5, Burn 5, Electric shock 1, Somebody is locked in 1, Fire 1, Reaching over or through the guard 1, Noise 1, Trolley runs into a person or tips 1, Lifting 1, Machine tools 1, Welding 1, Glue and dust 1, Fume at the solder and glue bench 1, Static charge 1, Door does not open 1, Unexpected start 1, Changing the filament 1. All in [hazards.csv](hazards.csv).
 - 38 need performance level d. None needs e, because nobody enters while something can move.
 - People enter for changing material and tools, cleaning and repair. Setting with the door open is not intended. If you want it, it needs an enabling switch and reduced speed, which are **not** designed.
 

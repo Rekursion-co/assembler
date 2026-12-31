@@ -1092,8 +1092,8 @@ def filament():
             hx(2.5, y0, zf, 950, 970),
             *(hx(2.5, y0 + a, zf, 939, 950) for a in (-11.5, 11.5)),
         ),
-        'POM, turned',
-        'Milled block with a turned funnel. It leads the loose end of the filament into the extruder.',
+        'POM',
+        'Milled block with a funnel. It leads the loose end of the filament into the extruder.',
     )
     m.screws['M3x10 countersunk'] += 2
     # the motor is on the side of the guide, the filament passes 23 mm in front of its face and 4.25 mm above its shaft, as the maker of the extruder draws it
@@ -1160,7 +1160,7 @@ def filament():
         ('plunger', 'dock'),
         ('plunger', 'lid'),
         ('tube_above_the_head', '# sliding barrel'),
-        ('tube_above_the_head', '# J184 X stage rack'),  # through a hole of its own: FIXED in extend.py
+        *(('tube_above_the_head', f'# {no} {item} {role}') for no, item, role, q in W.guides() if any(map(W.good, q))),  # through a hole of its own: FIXED in extend.py
         ('tube_guide', '# neighbour'),  # through the shelf: inputs/shelf_holes.csv, filamentway.py looks at the hole and the ribs
     }
     return [m]
@@ -1222,13 +1222,14 @@ def print_head():
     m.screws['grub screw M3x4'] += 1
     m.screws['M4x6'] += 3
     m.screws['long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm'] += 1
+    m.screws['heater cartridge 24 V 50 W, 6 mm'] += 1  # its three thermocouples are in supply.py, like those of every heater
     m.screws['heat break M7/M6 for filament of 1.75 mm, titanium'] += 1
     m.screws['push-in coupling to press into 8 mm bore, for tube of 4 mm'] += 1
     b = 'sliding barrel'
     m.hole(b, 'z', (x, y, 800.0), 4.2, 130, 'through, filament tube, ream it smooth')
     m.hole(b, 'z', (x, y, 800.0), 8.0, 6, '8H7, push-in coupling pressed in')
     [m.hole(b, 'x', (x + 9, y + a, z), 2.5, 6, 'M3 thread, 5 deep, cooling plate') for a, z in ((-5.5, 700), (5.5, 716))]
-    m.hole(b, 'z', (x, y, 676.4), 6.0, 19, 'M7x1 thread, 17 deep, heat break')
+    m.hole(b, 'z', (x, y, 676.4), 6.0, 19, 'M7 thread, 17 deep, heat break')
     m.may |= {('nozzle', 'block'), ('heat_break', 'block'), ('cartridge_heater', 'block')}
     return [m]
 

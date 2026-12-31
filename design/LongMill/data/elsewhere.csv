@@ -163,7 +163,7 @@ Programs,H-Mill-drill_018,1,130 x 12 x 10,only a vice holds it,second used mill,
 Outlines,H-Mill-drill_031,1,152 x 101 x 80,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",4,0.00,0.39,0.16
 Programs,H-Polymer_006,1,72 x 12 x 2,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Programs,H-Polymer_007,1,72 x 12 x 2,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
-Programs,H-Polymer_019,1,120 x 18 x 18,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.13,0.05
+Programs,H-Polymer_019,1,120 x 18 x 18,only a vice holds it,second used mill,a milling shop,in the vice,4,0.00,0.20,0.08
 Programs,H-Turning_001,1,365 x 350 x 270,only the pit holds it,second used mill,a milling shop,"on blocks on the table, clamped at its lower frame",3,0.00,0.52,0.21
 Outlines,H019_A-Service-holder_spring_locknew-1,1,26 x 14.1 x 10,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
 Outlines,H020_A-Service-holder_spring_locknew1,1,26 x 14.1 x 10,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
@@ -171,12 +171,12 @@ Outlines,H021_A-Service-holder_spring_lockold-1,1,26 x 14.1 x 10,no place for th
 Outlines,H022_A-Service-holder_spring_lockold1,1,26 x 14.1 x 10,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
 Outlines,H078_H-Assembly-jig_load_cell-120,1,28 x 12 x 6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.27,0.11
 Outlines,H079_H-Assembly-jig_load_cell120,1,28 x 12 x 6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.27,0.11
-Outlines,H109_L-Dispatch-station_Journal_controller,1,134 x 90 x 45,cutter too long over so high a blank,second used mill,a milling shop,"in the vice, with a longer holder",3,0.00,0.49,0.20
-Outlines,H114_L-Lot-gate_Receipt_controller,1,140 x 70 x 65,too big,second used mill,a milling shop,with clamps on the table,3,0.00,0.50,0.20
-Outlines,H145_N06_Load_cell-1,1,115 x 80 x 10,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.23,0.09
-Outlines,H146_N06_Load_cell1,1,115 x 80 x 10,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.23,0.09
-Outlines,H170_N15_feed_NC_valve,1,180 x 48 x 28,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",3,0.00,0.38,0.15
-Outlines,H172_N15_return_NC_valve,1,180 x 48 x 28,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",3,0.00,0.38,0.15
+Outlines,H109_L-Dispatch-station_Journal_controller,1,134 x 90 x 45,cutter too long over so high a blank,second used mill,a milling shop,"in the vice, with a longer holder",0,0.00,0.00,0.00
+Outlines,H114_L-Lot-gate_Receipt_controller,1,140 x 70 x 65,too big,second used mill,a milling shop,with clamps on the table,0,0.00,0.00,0.00
+Outlines,H145_N06_Load_cell-1,1,115 x 80 x 10,only a vice holds it,second used mill,a milling shop,in the vice,0,0.00,0.00,0.00
+Outlines,H146_N06_Load_cell1,1,115 x 80 x 10,only a vice holds it,second used mill,a milling shop,in the vice,0,0.00,0.00,0.00
+Outlines,H170_N15_feed_NC_valve,1,180 x 48 x 28,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",0,0.00,0.00,0.00
+Outlines,H172_N15_return_NC_valve,1,180 x 48 x 28,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",0,0.00,0.00,0.00
 Outlines,J007_A-Lead-comb_-1_Y_drive,1,28.9 x 20 x 1,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
 Outlines,J009_A-Lead-comb_1_Y_drive,1,28.9 x 20 x 1,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.06,0.02
 Outlines,J014_A-Regrip-cradle_Y_belt_servo,1,94 x 86 x 66.5,needs more metal along two axes,second used mill,a milling shop,"in the vice, turned over twice",3,0.00,1.02,0.41
@@ -522,6 +522,34 @@ Outlines,own_N17_Z4_anchor_L,1,18 x 18 x 14,no place for the clamps,second used 
 Outlines,own_N17_Z4_anchor_R,1,18 x 18 x 14,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.14,0.06
 Outlines,units_A-Service-holder_R7_jaw-1_body,1,51 x 23.8 x 15,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.27,0.11
 Outlines,units_A-Service-holder_R7_jaw1_body,1,51 x 23.8 x 15,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.27,0.11
+Outlines,H102_H-Stock-saw_EPM_coupler,1,50 x 22 x 20,newer than the plan of the mills,second used mill,a milling shop,in the vice,1,0.00,0.15,0.06
+Outlines,H108_L-Dispatch-station_Journal_controller,1,134 x 90 x 44,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.49,0.20
+Outlines,H111_L-Issue-rack_scale,1,360 x 120 x 20,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.22,0.09
+Outlines,H113_L-Lot-gate_Receipt_controller,1,140 x 65 x 64,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.50,0.20
+Outlines,H114_L-Recovery-bench_6061_scale,1,104 x 104 x 100,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.34,0.14
+Outlines,H117_L-Recovery-bench_Grade_scale,1,104 x 104 x 100,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.34,0.14
+Outlines,H119_L-Recovery-bench_Reuse_scale,1,104 x 104 x 100,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.34,0.14
+Outlines,H133_N03_loadCell,1,36 x 28 x 8,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.48,0.19
+Outlines,H144_N06_Load_cell-1,1,115 x 80 x 10,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.23,0.09
+Outlines,H145_N06_Load_cell1,1,115 x 80 x 10,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.23,0.09
+Outlines,H151_N09_Filtered_cooling_inlet,1,64 x 60 x 60,newer than the plan of the mills,second used mill,a milling shop,in the vice,1,0.00,0.09,0.04
+Outlines,H168_N14_force_cell,1,40 x 28 x 10,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.15,0.06
+Outlines,H169_N15_feed_NC_valve,1,180 x 48 x 28,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.38,0.15
+Outlines,H170_N15_load_button,1,92 x 90 x 90,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.46,0.18
+Outlines,H171_N15_return_NC_valve,1,180 x 48 x 28,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.38,0.15
+Outlines,H177_N17_Inner_leaf_winch,1,120 x 38 x 34,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.37,0.15
+Outlines,H178_N17_Outer_leaf_winch,1,120 x 38 x 34,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.37,0.15
+Outlines,H193_S-Reference-witness_Balance-100,1,20 x 20 x 14.85,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.10,0.04
+Outlines,H194_S-Reference-witness_Balance0,1,20 x 20 x 14.85,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.10,0.04
+Outlines,H195_S-Reference-witness_Balance100,1,20 x 20 x 14.85,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.10,0.04
+Outlines,H201_S-Service-cassette_FluxLatch,1,100 x 80 x 24,newer than the plan of the mills,second used mill,a milling shop,in the vice,1,0.00,0.38,0.15
+Outlines,H202_S-Service-cassette_LLoad,1,108 x 20 x 12,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.14,0.05
+Outlines,H203_S-Service-cassette_RLoad,1,108 x 20 x 12,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.14,0.05
+Outlines,H205_S-Utility-witness_Base_peak_integrator,1,82 x 64 x 61,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.44,0.18
+Outlines,H206_S-Utility-witness_Dry_state_recorder,1,82 x 64 x 54,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.36,0.14
+Outlines,H207_S-Utility-witness_Journal_RTC,1,82 x 64 x 60,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.36,0.14
+Outlines,H209_S-Utility-witness_Process_peak_integrator,1,82 x 64 x 61,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.44,0.18
+Outlines,H210_S-Utility-witness_Service_peak_integrator,1,82 x 64 x 61,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.44,0.18
 Outlines,J021_A-Service-holder_braked_Y_feed,1,166 x 94 x 82.5,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,1.56,0.62
 Outlines,J064_C-Offline-controls_Braked_vertical_guide,1,146.45 x 30 x 26,newer than the plan of the mills,second used mill,a milling shop,in the vice,6,0.00,0.90,0.36
 Outlines,J070_C-Passive-scanner_Servo_wedge_liftL,1,81 x 60.5 x 48,newer than the plan of the mills,second used mill,a milling shop,in the vice,5,0.00,1.31,0.53
@@ -531,7 +559,6 @@ Outlines,J129_E-Storage_Braked_screw_Z,1,214 x 70 x 47,newer than the plan of th
 Outlines,J133_H-Assembly-jig_linear_motor,1,75 x 44 x 34,newer than the plan of the mills,second used mill,a milling shop,in the vice,5,0.00,0.86,0.34
 Outlines,J146_H-Finishing_X_screw_stage,1,78 x 54 x 28,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.49,0.20
 Outlines,J156_H-Finishing_Braked_plunge,1,71 x 68 x 51,newer than the plan of the mills,second used mill,a milling shop,in the vice,4,0.00,1.45,0.58
-Outlines,J183_H-Polymer_X_stage,1,146.5 x 136.5 x 50.45,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,1.78,0.71
 Outlines,J195_H-Polymer_transfer_drive1_second_stage,1,64 x 63 x 50,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.94,0.37
 Outlines,J214_H-Stock-saw_Lock_screw-234,1,59 x 57.5 x 45,newer than the plan of the mills,second used mill,a milling shop,in the vice,4,0.00,1.32,0.53
 Outlines,J232_L-Issue-rack_X_motor_guide-105,1,118 x 113.25 x 68,newer than the plan of the mills,second used mill,a milling shop,in the vice,5,0.00,2.75,1.10
@@ -547,3 +574,7 @@ Outlines,J389_N14_X_motor,1,32 x 28 x 24.25,newer than the plan of the mills,sec
 Outlines,J400_N14_brake_drive,1,152.54 x 72 x 49.05,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,0.56,0.22
 Outlines,J428_N16_Y_linear_motor_R,1,235.9 x 161.79 x 81,newer than the plan of the mills,second used mill,a milling shop,in the vice,4,0.00,20.71,8.29
 Outlines,J467_N19_Cascade_1_0,1,160 x 76 x 33,newer than the plan of the mills,second used mill,a milling shop,in the vice,3,0.00,1.04,0.42
+Outlines,feeds_H-Polymer_F7_dock,1,342 x 135 x 65,newer than the plan of the mills,second used mill,a milling shop,in the vice,4,0.00,5.28,2.11
+Outlines,feeds_H-Polymer_F7_funnel,1,30 x 24 x 22.9,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.22,0.09
+Outlines,feeds_H-Polymer_head_block,1,26 x 24 x 19.5,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.14,0.06
+Outlines,feeds_H-Polymer_head_cooling_plate,1,118 x 69 x 3,newer than the plan of the mills,second used mill,a milling shop,in the vice,2,0.00,0.24,0.09

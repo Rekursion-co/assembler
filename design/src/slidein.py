@@ -169,6 +169,13 @@ def replaced(machine):
     return {i for e in units() if e['machine'] == machine for i in e['replaces']}
 
 
+def bought(machine):
+    """Items that are still bought, but stand in a unit of our own now: the nozzle in our heater block."""
+    return {
+        b['name'] for e in units() if e['machine'] == machine for b in e['boxes'] if b['buy'] and b['name'] in e['replaces']
+    }
+
+
 def places():
     R = rd('data/motor_space.csv')
     X = {x['axis']: x for x in rd('data/axes.csv')}

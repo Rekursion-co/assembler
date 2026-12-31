@@ -17,7 +17,7 @@ D1-04.3,H-Mill-drill,H-Mill-drill/X1,H-Mill-drill/X1b X servo way1,CS-42,42CME06
 D1-04.4,H-Mill-drill,H-Mill-drill/X2,H-Mill-drill/X2 Clamp drive,CS-42,42CME08-BZ,yes,D1-F1,3.24,5.0,37.8
 D1-05.1,H-Mill-drill,H-Mill-drill/Y3,H-Mill-drill/Y3 Y servo way-1,CS-42,42CME06,no,D1-F1,3.34,5.0,51.6
 D1-05.2,H-Mill-drill,H-Mill-drill/Z4,H-Mill-drill/Z4 Braked servo Z,CS-42,42CME08-BZ,yes,D1-F1,3.73,5.0,43.9
-D1-05.3,H-Polymer,H-Polymer/F7,H-Polymer/F7 dry feed encoder,CS-42S,17HS19-2004-ME1K,no,D1-F1,2.75,3.0,5.7
+D1-05.3,H-Polymer,H-Polymer/F7,H-Polymer/F7 dry feed encoder,CS-42S,17HS19-2004-ME1K,no,D1-F1,2.75,3.0,10.6
 D1-05.4,H-Polymer,H-Polymer/X1,H-Polymer/X1 X stage,CS-42,42CME06,no,D1-F1,2.58,3.0,16.8
 D1-06.1,H-Polymer,H-Polymer/Y2,H-Polymer/Y2a transfer drive-1,CS-42,42CME06,no,D1-F2,2.89,3.0,20.0
 D1-06.2,H-Polymer,H-Polymer/Y2,H-Polymer/Y2b transfer drive1,CS-42,42CME06,no,D1-F2,2.52,3.0,20.0

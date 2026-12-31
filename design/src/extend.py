@@ -30,7 +30,7 @@ S = H / 'Stages'
 LOAD, BODY = functools.cache(X.load), functools.cache(bodies.load)
 key = lambda r: (r['axis'], r['item'], r['role'], r['group'])
 # places found by hand where the search finds none, tried first and proven the same way: key: boxes
-LIMIT = next((float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0)  # seconds for one joint
+LIMIT = next((float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0)  # seconds of the processor for one joint: a busy computer must not leave a joint open
 HAND = {
     ('E-Distribution/Z2', 'Braked guided ram', 'motor', 'reach'): [
         [[1028.15, 2131, 704, 1036.15, 2163, 746]],
@@ -546,7 +546,7 @@ def solve(m):
         near = key(x)[:2]
         now = len(judge(m, ext, False, near)[0])
         allnow = len(judge(m, ext, False)[0])
-        t0 = time.time()
+        t0 = time.process_time()
         isj = lambda n: 'J' == n[:1] or 'NEW' == n[:3]
         own = A if isj(x['an']) else B[:1] if ' with J' in x['bn'] or isj(x['bn']) else []
         if not len(A) or not len(B):
@@ -629,7 +629,7 @@ def solve(m):
                 continue
             seen.append(sig)
             n += 1
-            if n > 2000 or time.time() - t0 > LIMIT:
+            if n > 2000 or time.process_time() - t0 > LIMIT:
                 break
             v = [[round(float(q), 2) for q in e.ravel()] for e in E]
             t = {**ext, key(x): [*ext.get(key(x), []), *v]}
@@ -650,7 +650,7 @@ def solve(m):
             break
         if '-v' in sys.argv:
             print(
-                '   ', m, *key(x)[1:3], 'candidates', len(C_), 'tried', n, round(time.time() - t0, 1), 's', flush=True
+                '   ', m, *key(x)[1:3], 'candidates', len(C_), 'tried', n, round(time.process_time() - t0, 1), 's', flush=True
             )
         log.append(
             (

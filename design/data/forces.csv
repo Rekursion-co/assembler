@@ -3,7 +3,7 @@ E-Winder/Y5,Shear body,39,40.0,70,1.8,0.5 mm copper wire at 200 N/mm2,raise the 
 H-Finishing/X1,X screw stage,170,200.0,327,1.9,"0.3 mm x 45 degree chamfer in steel: 1893 N/mm2 x 0.045 mm2, doubled for a worn cutter",raise the current limit in steps from 30% and record the force where the job is done
 H-Finishing/Y2,"Servo way-1, Servo way1",170,200.0,422,2.5,as the X axis,raise the current limit in steps from 30% and record the force where the job is done
 H-Finishing/Z3,Braked plunge,85,100.0,506,5.9,half the cutting force pushes the cutter away,raise the current limit in steps from 30% and record the force where the job is done
-H-Polymer/F7,dry feed encoder,30,40.0,266,8.9,"filament push. Not found in a published source: 40 N fitted, measure on the first cartridge",raise the current limit in steps from 30% and record the force where the job is done
+H-Polymer/F7,dry feed encoder,81,90.0,266,3.3,"30 N at the nozzle, assumed, and the friction of a dirty tube with 380 degrees of bends: filamentway.py. Trial P36 measures it",raise the current limit in steps from 30% and record the force where the job is done
 H-Turning/Z4,Guided electric lift,593,600.0,2448,4.1,"parting force 125 N (2 mm wide, 0.04 mm/rev), grip 1670 N for twice that torque at friction 0.15, 8 degree collet, 20% over the spring preload",raise the current limit in steps from 30% and record the force where the job is done
 N01/X2,jaw drive-1,60,100.0,207,3.5,12 kg tray stopped at 5 m/s2 between two rubber faces at friction 0.5,raise the current limit in steps from 30% and record the force where the job is done
 N01/X3,jaw drive1,60,100.0,207,3.5,as the other jaw,raise the current limit in steps from 30% and record the force where the job is done

@@ -2351,11 +2351,24 @@ def main():
             **LOCK.get(m, {}),
             **({'slide': ['cart', 1, 0.5]} if m == 'N07' else {}),
         }  # [axis, fixed offset], or [group it follows, axis, share]
-    extra = H / 'data/brackets.json'
+    extra = H / 'data/brackets.json'  # the blocks know a part by the number it had before a recess was cut into it
+
+    def whole(P, l):
+        """The link of a block. If its part has bodies now, the one that the block lies on."""
+        have = {p['id']: p for p in P}
+        gone = [i for i in l['parts'] if i not in have]
+        if not gone:
+            return l
+        k = have[next(i for i in l['parts'] if i in have)]
+        over = lambda w: sorted(min(w['centre'][i] + w['size'][i] / 2, k['centre'][i] + k['size'][i] / 2) - max(w['centre'][i] - w['size'][i] / 2, k['centre'][i] - k['size'][i] / 2) for i in range(3))  # fmt: skip
+        on = [w for w in P if w['id'][:-1] == gone[0] and ' body ' in w['name'] and over(w)[0] > -0.05 and over(w)[1] > 5]
+        assert len(on) == 1, ('a corner block lies on no body of its part, or on two', l, [w['name'] for w in on])
+        return dict(l, parts=sorted([on[0]['id'], k['id']]))
+
     if extra.exists() and '--bare' not in sys.argv:
         for m, x in json.loads(extra.read_text()).items():
             src[m]['parts'] += x['parts']
-            src[m]['links'] += x['links']
+            src[m]['links'] += [whole(src[m]['parts'], l) for l in x['links']]
             log += [dict(machine=m, part=n, change='bracket added', reason=w) for n, w in x['why']]
     KG = {
         ('A-Regrip-cradle', 'Quarter stop rotary drive'): 1.0,

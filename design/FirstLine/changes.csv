@@ -206,24 +206,24 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x6,-2,-0.16,-0.19,only for N15
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x8,-20,-1.56,-1.87,"only for H-Mill-drill, N05"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-42,-3.27,-3.92,"only for E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N15"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-145,-11.28,-13.54,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-171,-13.30,-15.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x16,-33,-2.57,-3.08,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x25,-3,-0.23,-0.28,only for N18
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x6,-2,-0.16,-0.19,only for E-Metrology
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-9,-0.70,-0.84,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-388,-30.19,-36.22,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-125,-9.72,-11.67,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-309,-24.04,-28.85,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-195,-15.17,-18.21,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N20, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-462,-35.94,-43.13,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-132,-10.27,-12.32,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-323,-25.13,-30.16,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-241,-18.75,-22.50,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-3,-0.23,-0.28,"only for A-Regrip-cradle, N15"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-65,-5.06,-6.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-69,-5.37,-6.44,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-96,-7.47,-8.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-74,-5.76,-6.91,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-156,-12.14,-14.56,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x120,-2,-0.16,-0.19,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-304,-23.65,-28.38,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-335,-26.06,-31.28,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-148,-11.51,-13.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x55,-4,-0.31,-0.37,only for H-Mill-drill
@@ -1558,18 +1558,18 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.25 mm2,-1400,-15.12,-20.68,supply.py gives 2800 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.75 mm2,-300,-3.36,-4.60,supply.py gives 800 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-14,-8.71,-11.92,"supply.py gives 24 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
-correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 4 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
-correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 7 for the places that work: one at each end of a flat cable, on the clamp block"
-correction: control parts counted again for the circuits of the first line,control,P-clip 12 mm,-86,-46.78,-64.00,"supply.py gives 146 for the places that work: one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 6 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 11 for the places that work: one at each end of a flat cable, on the clamp block"
+correction: control parts counted again for the circuits of the first line,control,P-clip 12 mm,-86,-46.78,-64.00,"supply.py gives 144 for the places that work: one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium cut to size,-22.447,-117.87,-141.45,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,acetal,-0.05,-0.88,-1.06,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-1.33,-6.09,-7.31,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,ceramic,-0.027,-2.59,-3.11,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,copper,-4.269,-160.42,-192.50,only for Winding
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2377.57,-37.09,-44.51,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-139.662,-670.02,-804.02,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-15.88,-76.18,-91.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.899,-113.96,-136.75,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2586.61,-40.35,-48.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-150.002,-719.62,-863.55,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-33.029,-158.45,-190.14,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N18, N20, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.993,-114.39,-137.27,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N18, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-94.564,-1.48,-1.77,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Winder, N06, N15, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,plastic,-0.221,-3.93,-4.72,"only for C-Receiver-adapter, E-Conversion, E-Linear, E-Rotary, E-Winder, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M2x6,-4,-0.31,-0.43,only for N06
@@ -1701,26 +1701,26 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M4,-4,-0.01,-0.01,only for N18
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-4,-0.01,-0.02,"only for E-Conversion, N18, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,band clamp 12 mm,-3,-14.82,-20.27,"only for N06, N15"
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.4,-147.90,-202.33,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-24.89,-34.06,60 rail terminals fewer in the cabinets
-correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,124,51.45,70.38,
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.6,-156.60,-214.23,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-31.53,-43.14,76 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,120,49.79,68.11,
 "correction: whole bars, whole pieces",order,MGNR-09-R1200-H-M,0.46,7.06,9.66,whole pieces
 "correction: whole bars, whole pieces",order,SR1-500,0.78,44.30,60.60,whole pieces
 "correction: whole bars, whole pieces",order,EX-19B-PN,0.5,12.97,17.74,whole pieces
-"correction: whole bars, whole pieces",slides,toughened epoxy,0.4,17.40,23.80,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42,0.52,0.11,0.14,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42,0.52,1.01,1.34,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42,0.52,0.28,0.37,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42,0.52,0.36,0.48,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42,0.52,2.37,3.14,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42,0.52,0.31,0.41,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42B,0.96,0.20,0.27,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42B,0.96,1.86,2.47,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42B,0.96,0.52,0.69,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42B,0.96,0.96,1.27,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42B,0.96,4.38,5.80,whole pieces
-"correction: whole bars, whole pieces",own motors,brake for motor M42B,0.96,3.74,4.96,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42B,0.96,0.67,0.89,whole pieces
+"correction: whole bars, whole pieces",slides,toughened epoxy,0.6,26.10,35.70,whole pieces
+"correction: whole bars, whole pieces",own motors,bearings for motor M42,0.32,0.07,0.09,whole pieces
+"correction: whole bars, whole pieces",own motors,magnets for motor M42,0.32,0.62,0.82,whole pieces
+"correction: whole bars, whole pieces",own motors,shaft for motor M42,0.32,0.17,0.23,whole pieces
+"correction: whole bars, whole pieces",own motors,caps for motor M42,0.32,0.22,0.30,whole pieces
+"correction: whole bars, whole pieces",own motors,electronics for motor M42,0.32,1.46,1.93,whole pieces
+"correction: whole bars, whole pieces",own motors,other for motor M42,0.32,0.19,0.25,whole pieces
+"correction: whole bars, whole pieces",own motors,bearings for motor M42B,0.52,0.11,0.14,whole pieces
+"correction: whole bars, whole pieces",own motors,magnets for motor M42B,0.52,1.01,1.34,whole pieces
+"correction: whole bars, whole pieces",own motors,shaft for motor M42B,0.52,0.28,0.37,whole pieces
+"correction: whole bars, whole pieces",own motors,caps for motor M42B,0.52,0.52,0.69,whole pieces
+"correction: whole bars, whole pieces",own motors,electronics for motor M42B,0.52,2.37,3.14,whole pieces
+"correction: whole bars, whole pieces",own motors,brake for motor M42B,0.52,2.03,2.69,whole pieces
+"correction: whole bars, whole pieces",own motors,other for motor M42B,0.52,0.36,0.48,whole pieces
 "correction: whole bars, whole pieces",own motors,bearings for motor M57B,0.68,0.20,0.27,whole pieces
 "correction: whole bars, whole pieces",own motors,magnets for motor M57B,0.68,5.14,6.82,whole pieces
 "correction: whole bars, whole pieces",own motors,shaft for motor M57B,0.68,0.39,0.52,whole pieces
@@ -1926,8 +1926,6 @@ correction: every line in cents: the price list has whole dollars,order,10.01.01
 correction: every line in cents: the price list has whole dollars,order,10.01.01.00159,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,order,10.01.06.00089,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,order,T201DCH,0,0.50,0.68,cents
-correction: every line in cents: the price list has whole dollars,order,ACC02HTR41740,0,-0.30,-0.40,cents
-correction: every line in cents: the price list has whole dollars,order,ACC02THR41733,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G10,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G20,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G5,0,0.34,0.47,cents
@@ -2148,9 +2146,9 @@ correction: every line in cents: the price list has whole dollars,control,YJ61-1
 correction: every line in cents: the price list has whole dollars,control,cable gland M20,0,0.34,0.47,cents
 correction: every line in cents: the price list has whole dollars,control,brush entry with comb,0,0.46,0.63,cents
 correction: every line in cents: the price list has whole dollars,control,spiral wrap 12 mm,0,-0.35,-0.48,cents
-correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,-0.34,-0.46,cents
-correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.10,0.13,cents
-correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.21,0.28,cents
+correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,0.33,0.45,cents
+correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.12,0.17,cents
+correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,central,Test benches,0,0.40,0.54,cents
@@ -2189,15 +2187,15 @@ correction: every line in cents: the price list has whole dollars,material,frame
 correction: every line in cents: the price list has whole dollars,material,frame: plate 6,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,frame: angle 50x50x5,0,0.10,0.12,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium cut to size,0,-0.26,-0.31,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.08,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.14,0.17,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.12,-0.14,cents
+correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.37,0.45,cents
 correction: every line in cents: the price list has whole dollars,material,POM-C natural,0,-0.32,-0.38,cents
 correction: every line in cents: the price list has whole dollars,material,"C45 ground, h6",0,-0.22,-0.26,cents
 correction: every line in cents: the price list has whole dollars,material,G10/FR-4 glass laminate,0,0.46,0.55,cents
 correction: every line in cents: the price list has whole dollars,material,CW004A half hard,0,0.00,0.00,cents
 correction: every line in cents: the price list has whole dollars,material,NBR 70 Shore A,0,0.12,0.14,cents
 correction: every line in cents: the price list has whole dollars,material,"borosilicate, ground edge",0,0.00,0.00,cents
-correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.32,0.38,cents
+correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.42,0.50,cents
 correction: every line in cents: the price list has whole dollars,material,EN 1.4310 spring strip,0,0.15,0.18,cents
 correction: every line in cents: the price list has whole dollars,material,acetal,0,-0.18,-0.22,cents
 correction: every line in cents: the price list has whole dollars,material,film,0,0.02,0.02,cents
@@ -2238,22 +2236,22 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x30,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x5,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x6,0,0.22,0.27,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.33,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.48,0.58,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x10,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x5,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x6,0,-0.07,-0.08,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x8,0,0.49,0.59,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x10,0,-0.49,-0.58,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x12,0,-0.16,-0.19,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x12,0,-0.31,-0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x16,0,0.32,0.39,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x20,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x25,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x30,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x6,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x8,0,-0.37,-0.44,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.33,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.48,0.58,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x12,0,0.09,0.11,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.48,0.57,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,-0.37,-0.44,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,-0.20,-0.24,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x25,0,-0.02,-0.02,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.23,0.28,cents
@@ -2262,7 +2260,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x50,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x55,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x65,0,-0.38,-0.45,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.40,0.49,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.17,0.21,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x80,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x10,0,0.10,0.13,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x12,0,-0.31,-0.37,cents
@@ -2290,12 +2288,12 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x6,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.18,-0.21,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.37,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.10,0.12,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.41,-0.49,cents
-correction: every line in cents: the price list has whole dollars,material,plastic,0,0.02,0.02,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.36,-0.43,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,-0.13,-0.15,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,0.39,0.47,cents
+correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.20,-0.24,cents
 correction: every line in cents: the price list has whole dollars,slides,bush,0,0.13,0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x6,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x8,0,-0.38,-0.52,cents
@@ -2303,15 +2301,15 @@ correction: every line in cents: the price list has whole dollars,slides,M2x8 co
 correction: every line in cents: the price list has whole dollars,slides,"M3 threaded rod, 46 mm",0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12,0,-0.28,-0.38,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x6,0,-0.12,-0.17,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,-0.44,-0.60,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x6,0,0.19,0.26,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,-0.29,-0.39,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4 threaded rod, 46 mm",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x16 countersunk,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x34,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x74,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,brake cable 1.5 mm with housing 0.4 m,0,0.42,0.57,cents
 correction: every line in cents: the price list has whole dollars,slides,bush 6x10x10,0,-0.39,-0.53,cents
-correction: every line in cents: the price list has whole dollars,slides,grub screw M3x4,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,grub screw M3x4,0,-0.03,-0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M3,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M4,0,0.32,0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,pin 6h6x29,0,-0.13,-0.17,cents
@@ -2323,8 +2321,8 @@ correction: every line in cents: the price list has whole dollars,slides,shim wa
 correction: every line in cents: the price list has whole dollars,slides,shoulder screw 5x4 M4,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,spring 5x0.6x30,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M3,0,0.01,0.01,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.50,-0.68,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x10,0,-0.42,-0.57,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.34,-0.47,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x10,0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x25,0,-0.13,-0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x16 countersunk,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 3x8x3 (MR83),0,-0.47,-0.64,cents
@@ -2441,19 +2439,22 @@ correction: every line in cents: the price list has whole dollars,slides,M3x35,0
 correction: every line in cents: the price list has whole dollars,slides,M3x6 low head,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8,0,0.26,0.35,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8 low head,0,0.31,0.43,cents
+correction: every line in cents: the price list has whole dollars,slides,"M4 rivet nut, steel",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x100 countersunk,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x12,0,-0.31,-0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x14 countersunk,0,0.49,0.67,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.25,0.34,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.40,0.55,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x16 countersunk, cut to 15",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x20,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x30,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x35 with nut, stainless",0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x40,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.30,-0.41,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x6,0,0.23,0.32,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.14,-0.20,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x8, stainless",0,0.16,0.21,cents
-correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.16,0.22,cents
+correction: every line in cents: the price list has whole dollars,slides,"M5 rivet nut, steel",0,0.16,0.21,cents
+correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x12 countersunk,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x20 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x30,0,0.16,0.21,cents
@@ -2470,7 +2471,7 @@ correction: every line in cents: the price list has whole dollars,slides,O-ring 
 correction: every line in cents: the price list has whole dollars,slides,O-ring 14x1.5,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 14x2,0,0.03,0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 6x2,0,0.04,0.05,cents
-correction: every line in cents: the price list has whole dollars,slides,"PTFE tape 10 mm, 5 m",0,0.11,0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,"PTFE tape 10 mm, 5 m",0,0.22,0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,"PTFE tube 2x4 mm, 1 m, with two push fittings",0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,"UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,ball nut SFU1605,0,-0.02,-0.03,cents
@@ -2522,12 +2523,15 @@ correction: every line in cents: the price list has whole dollars,slides,"flat b
 correction: every line in cents: the price list has whole dollars,slides,"foam seal 1x6 mm, self-adhesive, 1 m",0,0.30,0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,"foam strip 3x26 mm, self-adhesive, 0.2 m",0,-0.46,-0.63,cents
 correction: every line in cents: the price list has whole dollars,slides,"geared motor N20, 100:1, 12 V",0,-0.05,-0.07,cents
+correction: every line in cents: the price list has whole dollars,slides,"heat break M7/M6 for filament of 1.75 mm, titanium",0,0.47,0.64,cents
+correction: every line in cents: the price list has whole dollars,slides,"heater cartridge 24 V 50 W, 6 mm",0,-0.30,-0.40,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 6 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 9 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,insert M3x5.7 for heat,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,key 6x6x18,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,lever M5x45 with ball,0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,lock nut M12x1,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,"long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm",0,0.21,0.29,cents
 correction: every line in cents: the price list has whole dollars,slides,"microfibre fleece 26x200 mm, self-adhesive",0,0.14,0.19,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M12x1,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,nut M5,0,0.39,0.53,cents
@@ -2535,6 +2539,7 @@ correction: every line in cents: the price list has whole dollars,slides,"nut M6
 correction: every line in cents: the price list has whole dollars,slides,"nut M8, high",0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley T5 10T, belt 16 mm, bore 5",0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley T5 12T, belt 25 mm, bore 5",0,0.19,0.27,cents
+correction: every line in cents: the price list has whole dollars,slides,"push-in coupling to press into 8 mm bore, for tube of 4 mm",0,-0.32,-0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,"push-in fitting G1/8 female, 6 mm hose",0,-0.49,-0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,"rail MGN12, 1500 mm",0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,"rail MGN12, 300 mm",0,0.45,0.62,cents
@@ -2547,7 +2552,6 @@ correction: every line in cents: the price list has whole dollars,slides,"rail M
 correction: every line in cents: the price list has whole dollars,slides,rigid clamp coupling 12 mm to the shaft of the jack,0,0.33,0.46,cents
 correction: every line in cents: the price list has whole dollars,slides,"roll of 50 numbered labels, 25 mm, 8 mm core",0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,sealing washer G1/8,0,0.28,0.38,cents
-correction: every line in cents: the price list has whole dollars,slides,sealing washer M4,0,0.45,0.61,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x3,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x6,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M4x5,0,0.01,0.01,cents
@@ -2561,6 +2565,7 @@ correction: every line in cents: the price list has whole dollars,slides,"spacer
 correction: every line in cents: the price list has whole dollars,slides,"spacer M4 x 87, 10 mm",0,-0.39,-0.53,cents
 correction: every line in cents: the price list has whole dollars,slides,"spacer M6 x 48, 12 mm",0,0.37,0.51,cents
 correction: every line in cents: the price list has whole dollars,slides,spring 0.4x4.6x25,0,0.19,0.26,cents
+correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,-0.32,-0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,"stainless foil 0.1 mm, self-adhesive, 0.5 m",0,-0.48,-0.66,cents
 correction: every line in cents: the price list has whole dollars,slides,"stripe film 20 lines per mm, on order",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,"threaded rod M8, 8.8, 339 mm",0,-0.50,-0.68,cents

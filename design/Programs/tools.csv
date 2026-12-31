@@ -81,38 +81,39 @@ T,kind,dia_mm,length
 80,bore,22.0,
 81,drill,3.3,extra long 265
 82,drill,4.2,long
-83,drill,6.6,normal
-84,drill,2.9,long
-85,drill,11.0,normal
-86,flat drill,11.0,normal
-87,bore,50.0,
-88,bore,32.0,
-89,drill,9.3,normal
-90,reamer,9.6,
-91,drill,2.9,extra long
-92,drill,5.0,extra long
-93,flat drill,5.0,extra long
-94,drill,2.9,extra long 190
-95,drill,9.0,extra long
-96,bore,28.0,
-97,drill,3.3,extra long
-98,drill,4.4,long
-99,flat drill,4.4,long
-100,drill,2.4,extra long
-101,drill,12.5,normal
-102,drill,2.7,normal
-103,reamer,3.0,
-104,drill,10.0,extra long
-105,flat drill,10.0,extra long
-106,drill,12.2,normal
-107,drill,9.7,normal
-108,flat drill,3.7,normal
-109,flat drill,4.7,normal
-110,reamer,10.0,
-111,drill,10.7,normal
-112,reamer,11.0,
-113,drill,5.0,long
-114,flat drill,5.0,long
-115,bore,25.0,
-116,drill,6.0,normal
-117,drill,6.6,long
+83,drill,6.0,normal
+84,tap,7.0,
+85,drill,6.6,normal
+86,drill,2.9,long
+87,drill,11.0,normal
+88,flat drill,11.0,normal
+89,bore,50.0,
+90,bore,32.0,
+91,drill,9.3,normal
+92,reamer,9.6,
+93,drill,2.9,extra long
+94,drill,5.0,extra long
+95,flat drill,5.0,extra long
+96,drill,2.9,extra long 190
+97,drill,9.0,extra long
+98,bore,28.0,
+99,drill,3.3,extra long
+100,drill,4.4,long
+101,flat drill,4.4,long
+102,drill,2.4,extra long
+103,drill,12.5,normal
+104,drill,2.7,normal
+105,reamer,3.0,
+106,drill,10.0,extra long
+107,flat drill,10.0,extra long
+108,drill,12.2,normal
+109,drill,9.7,normal
+110,flat drill,3.7,normal
+111,flat drill,4.7,normal
+112,reamer,10.0,
+113,drill,10.7,normal
+114,reamer,11.0,
+115,drill,5.0,long
+116,flat drill,5.0,long
+117,bore,25.0,
+118,drill,6.6,long

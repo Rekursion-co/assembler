@@ -1042,9 +1042,16 @@ no,name,joint,face,x,y,z,drill_mm,how
 090,Shelf panel,FRAME-89-758,-y,244.5,0.0,10,3.3,thread M4 x 7
 091,Shelf panel,FRAME-35-90,+y,307.5,828,10,3.3,thread M4 x 7
 091,Shelf panel,FRAME-35-90,+y,320.5,828,10,3.3,thread M4 x 7
+091,Shelf panel,UNIT-H-Polymer_F7,+z,250.0,454.0,22.0,22.0,"opening, break the edge"
+091,Shelf panel,UNIT-H-Polymer_F7,+z,231.0,440.0,22.0,6.0,rivet nut M4
+091,Shelf panel,UNIT-H-Polymer_F7,+z,269.0,468.0,22.0,6.0,rivet nut M4
+091,Shelf panel,UNIT-H-Polymer_F7,+z,363.0,265.0,22.0,7.0,rivet nut M5
+091,Shelf panel,UNIT-H-Polymer_F7,+z,355.0,20.0,22.0,4.2,thread M5 x 12
 091,Shelf panel,FRAME-90-759,-y,18.5,0.0,10,3.3,thread M4 x 7
 091,Shelf panel,FRAME-90-759,-y,79.5,0.0,10,3.3,thread M4 x 7
 091,Shelf panel,FRAME-90-760,-y,263.5,0.0,10,3.3,thread M4 x 7
+092,Shelf panel,UNIT-H-Polymer_F7,+z,61.0,265.0,22.0,7.0,rivet nut M5
+092,Shelf panel,UNIT-H-Polymer_F7,+z,68.0,20.0,22.0,4.2,thread M5 x 12
 092,Shelf panel,FRAME-91-761,-y,92.5,0.0,10,3.3,thread M4 x 7
 092,Shelf panel,FRAME-91-761,-y,153.5,0.0,10,3.3,thread M4 x 7
 092,Shelf panel,FRAME-91-762,-y,343.5,0.0,10,3.3,thread M4 x 7

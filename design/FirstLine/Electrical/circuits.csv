@@ -1,5 +1,5 @@
 circuit,supply,cabinet,feeds,full_W,input_A,leakage_mA,breaker,contactors,phase,residual_device,phase_of_the_study
-D1-F1,48 V 480 W,D1,"15 step motors, 265 W",522,2.27,2,C10,behind both,L2,R2,
+D1-F1,48 V 480 W,D1,"15 step motors, 270 W",522,2.27,2,C10,behind both,L2,R2,
 D1-F2,48 V 480 W,D1,"19 step motors, 416 W",522,2.27,2,C10,behind both,L2,R2,
 D1-F3,48 V 480 W,D1,"22 step motors, 514 W",522,2.27,2,C10,behind both,L2,R2,
 D1-F4,48 V 480 W,D1,"7 step motors, 92 W",522,2.27,2,C10,behind both,L2,R2,

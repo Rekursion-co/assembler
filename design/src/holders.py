@@ -90,7 +90,15 @@ OWN = {
     ('N20', 'Level eye'): 'glued flat on the outside of End1 over a 10 mm hole, drilled at assembly',
     ('A-Datum-press', 'Load cell'): 'unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf',
     ('N12', 'LWorm'): 'plate under the gearbox feet, its own holes',
+    ('H-Polymer', 'heater'): 'unit H-Polymer_head: copper block, Units/feeds.pdf',
 }
+
+
+def in_unit(m, item):
+    """Does a unit of our own hold this item? Then its line stays in the list without a holder, so that no other holder gets a new number."""
+    return any(a == m and item.startswith(b) and v.startswith('unit ') for (a, b), v in OWN.items())
+
+
 # Holders drawn by hand: centre of the part they are drawn for, blocks (low corner, high corner), what they are glued to
 HAND = {
     ('E-Metrology', 'face laser'): (
@@ -695,7 +703,8 @@ def jobs():
     ms = rd(H / 'data/motor_space.csv')
     allr = rd(H / 'Parts/choice.csv')
     for x in allr:
-        if int(x['made_pieces'] or 0) and x['how'] in ('in', 'beside') and not x['item'].startswith('Vision computer'):
+        made = int(x['made_pieces'] or 0) and x['how'] in ('in', 'beside')
+        if (made or in_unit(x['machine'], x['item'])) and not x['item'].startswith('Vision computer'):
             R[x['machine']].append(x)
     todo = []
     import bodies

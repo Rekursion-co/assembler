@@ -175,14 +175,24 @@ def meets(P, r, B, dx=0.0, dy=0.0, dz=0.0, skip=()):
     return out
 
 
+def good(h):
+    """Is this a hole that holds the tube upright above the barrel?"""
+    return h[0] == 'tube' and math.dist(h[1:3], HEAD) < 0.1 and TOP - 3 <= h[3] <= TOP and 4.5 <= h[6] <= 5.5 and h[7] >= 15
+
+
+def guides():
+    """The brackets of the X stage with holes for the tube, as (number, item, role, holes). The numbers change when a joint is added anywhere before them."""
+    S = json.loads((H / 'Stages/shapes.json').read_text(encoding='utf-8'))
+    A = csv.DictReader(open(H / 'Stages/adapters.csv', encoding='utf-8'))
+    L = [(r, [h for h in S[r['no']]['holes'] if h[0] == 'tube']) for r in A if r['axis'] == 'H-Polymer/X1' and r['no'] in S]
+    return [(r['no'], r['item'], r['role'], q) for r, q in L if q]
+
+
 def upright(guide=None):
     """The bracket above the barrel holds the tube upright up to TOP. Without this hole the tube leans over much lower down, and all that follows is wrong."""
     if guide is None:
-        S = json.loads((H / 'Stages/shapes.json').read_text(encoding='utf-8'))
-        A = csv.DictReader(open(H / 'Stages/adapters.csv', encoding='utf-8'))
-        guide = [h for r in A if r['axis'] == 'H-Polymer/X1' and r['no'] in S for h in S[r['no']]['holes'] if h[0] == 'tube']
-    ok = [h for h in guide if math.dist(h[1:3], HEAD) < 0.1 and TOP - 3 <= h[3] <= TOP and 4.5 <= h[6] <= 5.5 and h[7] >= 15]
-    return [] if ok else ['no bracket guides the tube above the barrel']
+        guide = [h for *_, q in guides() for h in q]
+    return [] if any(good(h) for h in guide) else ['no bracket guides the tube above the barrel']
 
 
 def through_the_shelf(B, hole=None):
