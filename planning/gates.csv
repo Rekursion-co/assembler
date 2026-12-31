@@ -119,6 +119,9 @@ F221,not in v1,nobody,"axis cell, not built"
 F222,D,technician,a person looks at every axis before the first home run
 F225,D,technician,one cell works at a time
 F226,A,owner,the line runs from the aisle without N18
+F232,F,technician,"a flat ratchet with a torque setting, or the hand key and a mark on each of these screws"
+F238,A,buyer,"the order list counts the weights of the cut list already, only the price plan is lower"
+F239,D,machinist,the second used mill makes the parts whose shape is newer than the plan
 F260,C,technician and safety consultant,"a bought cover round the wheel, or a shop grinds the rotors"
 F264,E,technician,a print shop makes the holders from the solid models
 F268,C,electrician,the electrician changes breaker or cable before the cells get power

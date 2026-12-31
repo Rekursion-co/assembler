@@ -29,12 +29,12 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
-| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 17 |
+| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 18 |
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 16 |
 | C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 20 |
-| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 25 |
+| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 26 |
 | E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 15 |
-| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 15 |
+| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 16 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
 
@@ -64,23 +64,23 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 147,040 | first list, [order.csv](../design/FirstLine/order.csv) |
-| Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 64,189 | same list, group workshop-buy. It stays usable afterwards |
+| Parts and material of line and cells, with freight, spares and reserve | 145,490 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 74,562 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 1,948 hours | 93,502 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
-| People on the clock, 5 of them | 137,452 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
+| People before the clock: trials, cells, motors, cabinets, 1,828 hours | 87,988 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People on the clock, 4 of them | 140,263 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
-| Hall of 350 m2 for 12 months | 58,765 | cost_lines.csv has 3 months, the plan needs more |
+| Hall of 350 m2 for 12 months | 59,076 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **541,214** | without your profit, tax and insurance |
+| **Together** | **547,644** | without your profit, tax and insurance |
 
-- 132 of 1,687 lines have no shop yet and need a quote. 367 lines rest on a guessed price, together US$10,215.
+- 132 of 1,661 lines have no shop yet and need a quote. 373 lines rest on a guessed price, together US$10,366.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
 ## How long it takes
 
-By calculation the work before the clock takes 51 weeks from the first trial, and the line then stands in 23.9 days in 19 of 20 simulated runs with 5 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-02-01. If you start later, all of them move.
+By calculation the work before the clock takes 50 weeks from the first trial, and the line then stands in 26.9 days in 19 of 20 simulated runs with 4 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-02-01. If you start later, all of them move.
 
 ## What only people can settle
 
@@ -113,6 +113,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F201 | Bearings of screws and shafts were held only in words | partner | bought screws with ends from the maker |
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
 | F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
+| F238 | The price counts too little metal for brackets | buyer | the order list counts the weights of the cut list already, only the price plan is lower |
 | F281 | The maker of a load cell in the motor cell needs 36 weeks | buyer | nothing of the first line waits: the small motors are bought |
 
 ### Gate B: before the parts of a cell are ordered
@@ -190,6 +191,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F216 | Nobody has measured how well the probe of the mill cell finds a blank | technician | a person touches off each blank |
 | F222 | An axis could count as home beside its home mark | technician | a person looks at every axis before the first home run |
 | F225 | Nobody could give the cells their work | technician | one cell works at a time |
+| F239 | The plans of both mills are older than the parts | machinist | the second used mill makes the parts whose shape is newer than the plan |
 
 ### Gate E: before the line gets power
 
@@ -229,6 +231,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F104 | Nobody knows yet whether the oven is even enough | technician | a baffle or a second fan |
 | F117 | Nobody has measured how loud the mill cell is and how much it shakes the floor | safety person | the mill cell runs when nobody is beside it and the paste printer rests |
 | F130 | Our distance sensor T1 reads a new surface up to 56 µm wrong | technician | bought sensors HG-C1030 |
+| F232 | 284 screws at 154 joints have room for a short hand key only | technician | a flat ratchet with a torque setting, or the hand key and a mark on each of these screws |
 | F274 | A backup of the line left out its signatures and its speed | technician | the files are copied by hand |
 
 Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221.
