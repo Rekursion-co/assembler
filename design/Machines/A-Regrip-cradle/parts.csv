@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 2 3 6 7,MAKE,EN AW-6082-T651,420x580x350,9.882,"clear anodise 10 um, mask bores",mechanical,557.4,19
+001,Bed,1 2 3 6 7,MAKE,EN AW-6082-T651,420x580x350,9.882,"clear anodise 10 um, mask bores",mechanical,557.4,17
 002,Dock screwnest-1,21,BUY,purchased,72x84x20,0.121,none,axis A-Regrip-cradle/X3,122.6,0
 003,Dock screwnest1,31,BUY,purchased,72x84x20,0.121,none,axis A-Regrip-cradle/X3,120.4,0
 004,hook-1,28 29 27,MAKE,S275JR,48x22x58,0.3075,zinc phosphate and oil,mechanical,98.6,10
@@ -19,7 +19,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 018,hook-1 probe,30,BUY,purchased,10x10x20,0.002,none,switch,10.0,0
 019,hook1 probe,40,BUY,purchased,10x10x20,0.002,none,switch,10.0,0
 020,Quarter stop rotary drive,16,BUY,purchased,60x60x24,1.0,none,axis A-Regrip-cradle/R7,440.9,0
-021,Lift saddle,14 14g,MAKE,S275JR,56x18x94,0.3586,zinc phosphate and oil,mechanical,412.7,12
+021,Lift saddle,14 14g,MAKE,S275JR,56x18x94,0.3586,zinc phosphate and oil,mechanical,412.7,10
 022,Index arm,15,MAKE,EN AW-6082-T651,56x117x28,0.4953,"clear anodise 10 um, mask bores",mechanical,440.9,6
 023,Z braked screw,13,BUY,purchased,56x44x156,0.3844,none,axis A-Regrip-cradle/Z6,437.1,0
 024,Runner-190,4,BUY,purchased,30x580x28,0.4872,none,mechanical,589.3,0

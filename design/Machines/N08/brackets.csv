@@ -1,42 +1,62 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J340,unit of X linear motor,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x39 mm. Leave it overnight"
-2,glue on the bench,J343,unit of X linear motor,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x37 mm. Leave it overnight"
-3,screws of the machine parts,ground plate,column-1185,,,,,see joints.csv and screws.csv
-4,screws of the machine parts,ground plate,column1-215,,,,,see joints.csv and screws.csv
-5,screws of the machine parts,ground plate,column1185,,,,,see joints.csv and screws.csv
-6,screws of the machine parts,Sole plate,ground plate,,,,,see joints.csv and screws.csv
-7,screws of the machine parts,ground plate,runner base1,,,,,see joints.csv and screws.csv
-8,screws of the machine parts,ground plate,runner base-1,,,,,see joints.csv and screws.csv
-9,screw on,J336,carriage of X linear motor,2 x M5x16 with washers 1 mm,4.8,from below,"(911.0, 2328.75, 810.0) (911.0, 2358.75, 810.0)",threads of the bought part
-10,screw on,J336,Z servo,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(970.0, 2324.25, 776.5) (970.0, 2363.25, 776.5) (970.0, 2333.25, 796.5)",
-11,screw on,J337,carriage of draw servo,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the left (towards +x),"(977.75, 2281.2, 512.0) (977.75, 2281.2, 542.0) (977.75, 2311.2, 512.0) (977.75, 2311.2, 542.0)",threads of the bought part
-12,screw on,J337,draw carriage,"2 x M4x12, 1 x M4x16",2.4,from the left (towards +x),"(976.0, 2276.2, 571.0) (976.0, 2307.2, 561.0) (976.0, 2276.2, 561.0)",
-13,screw on,unit of draw servo,J338,2 x M5x10,4.8,from the left (towards +x),"(1022.25, 2196.2, 512.0) (1022.25, 2196.2, 542.0)",threads of the bought part
-14,screw on,unit of draw servo,J339,2 x M5x10,4.8,from the left (towards +x),"(1022.25, 2596.2, 512.0) (1022.25, 2596.2, 542.0)",threads of the bought part
-15,screw on,J339,ground plate,"2 x M4x16, 2 x M4x12",2.4,from above,"(1035.25, 2639.2, 468.0) (1056.25, 2625.2, 468.0) (1056.25, 2639.2, 468.0) (1035.25, 2626.2, 468.0)",
-16,screw on,J340,carriage of Y linear motor-1,2 x M5x16 with washers 1 mm,4.8,from above,"(665.0, 2278.7, 808.6) (695.0, 2278.7, 808.6)",threads of the bought part
-17,screw on,unit of Y linear motor-1,J341,"1 x M5x12, 1 x M5x10",4.8,from above,"(665.0, 2126.2, 764.1) (695.0, 2126.2, 764.1)",threads of the bought part
-18,screw on,J341,column-1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(650.0, 2134.25, 750.6) (650.0, 2150.25, 730.6) (650.0, 2133.25, 730.6)",
-19,screw on,unit of Y linear motor-1,J342,2 x M5x12,4.8,from above,"(665.0, 2226.2, 764.1) (695.0, 2226.2, 764.1)",threads of the bought part
-20,screw on,J341,J342,2 x M3x12,1.0,from the front (towards +y),"(655.9, 2165.2, 760.0) (703.9, 2165.2, 760.0)",
-21,screw on,J343,carriage of Y linear motor1,2 x M5x16 with washers 1 mm,4.8,from above,"(1405.0, 2278.7, 808.6) (1435.0, 2278.7, 808.6)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-22,screw on,unit of Y linear motor1,J344,"1 x M5x12, 1 x M5x10",4.8,from above,"(1405.0, 2126.2, 764.1) (1435.0, 2126.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-23,screw on,J344,column1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(1390.0, 2134.25, 750.6) (1390.0, 2150.25, 730.6) (1390.0, 2133.25, 730.6)",
-24,screw on,unit of Y linear motor1,J345,2 x M5x12,4.8,from above,"(1405.0, 2226.2, 764.1) (1435.0, 2226.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-25,fix the first rail,Y linear motor1,Y linear motor-1,,,,,pair N08/Y3: only Y linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-26,run the travel,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: drives without power, a lift held from below. Y linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor1 finds its own place"
-27,tighten the second rail,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: stop the driven part at each screw place of Y linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-28,shim,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor-1"
-29,glue,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-30,screw on,J344,J345,2 x M3x12,1.0,from the front (towards +y),"(1395.9, 2165.2, 760.0) (1443.9, 2165.2, 760.0)",
-31,screws of the machine parts,Sole plate,Land 16 skid-1,,,,,see joints.csv and screws.csv
-32,screws of the machine parts,Sole plate,Land 19 skid1,,,,,see joints.csv and screws.csv
-33,screws of the machine parts,Sole plate,Land 18 brace-1,,,,,see joints.csv and screws.csv
-34,screws of the machine parts,Sole plate,Land 21 brace1,,,,,see joints.csv and screws.csv
-35,screws of the machine parts,ground plate,feeder shelf,,,,,see joints.csv and screws.csv
-36,screws of the machine parts,ground plate,reel rack,,,,,see joints.csv and screws.csv
-37,screws of the machine parts,draw carriage,cantilever,,,,,see joints.csv and screws.csv
-38,screws of the machine parts,reel rack,feeder shelf,,,,,see joints.csv and screws.csv
-39,screws of the machine parts,ground plate,uplook mount,,,,,see joints.csv and screws.csv
-40,screws of the machine parts,runner base1,slide1,,,,,see joints.csv and screws.csv
-41,screws of the machine parts,runner base-1,slide-1,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J340,unit of X linear motor,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x39 mm. Leave it overnight"
+2,glue on the bench,J343,unit of X linear motor,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x37 mm. Leave it overnight"
+3,screw on,reel rack,feeder shelf,2 x M4x80,1.9,from the front (towards +y),screwdriver,"(1190.5, 2213.75, 475.5) (1281.5, 2213.75, 475.5)","parts of the machine: joints.csv, screws.csv"
+4,screw on,ground plate,reel rack,16 x M4x16,1.9,from above,screwdriver,"(1145.0, 2394.75, 483.0) (1145.0, 2461.75, 483.0) (1145.0, 2528.75, 483.0) (1145.0, 2595.75, 483.0) (1205.667, 2394.75, 483.0) (1205.667, 2461.75, 483.0) (1205.667, 2528.75, 483.0) (1205.667, 2595.75, 483.0) (1266.333, 2394.75, 483.0) (1266.333, 2461.75, 483.0) (1266.333, 2528.75, 483.0) (1266.333, 2595.75, 483.0) (1327.0, 2394.75, 483.0) (1327.0, 2461.75, 483.0) (1327.0, 2528.75, 483.0) (1327.0, 2595.75, 483.0)","parts of the machine: joints.csv, screws.csv"
+5,screw on,ground plate,column-1185,2 x M4x10,1.9,from below,screwdriver,"(615.0, 2533.75, 460.0) (645.0, 2563.75, 460.0)","parts of the machine: joints.csv, screws.csv"
+6,screw on,ground plate,column1-215,2 x M4x10,1.9,from below,screwdriver,"(1355.0, 2133.75, 460.0) (1385.0, 2163.75, 460.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,ground plate,column1185,2 x M4x10,1.9,from below,screwdriver,"(1355.0, 2533.75, 460.0) (1385.0, 2563.75, 460.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,Sole plate,ground plate,22 x M5x16,3.8,from above,screwdriver,"(566.25, 2050.0, 468.0) (566.25, 2637.5, 468.0) (653.0, 2050.0, 468.0) (653.0, 2637.5, 468.0) (739.75, 2050.0, 468.0) (739.75, 2637.5, 468.0) (826.5, 2050.0, 468.0) (826.5, 2637.5, 468.0) (913.25, 2050.0, 468.0) (913.25, 2637.5, 468.0) (1000.0, 2050.0, 468.0) (1000.0, 2637.5, 468.0) (1086.75, 2050.0, 468.0) (1086.75, 2637.5, 468.0) (1173.5, 2050.0, 468.0) (1173.5, 2637.5, 468.0) (1260.25, 2050.0, 468.0) (1260.25, 2637.5, 468.0) (1347.0, 2050.0, 468.0) (1347.0, 2637.5, 468.0) (1433.75, 2050.0, 468.0) (1433.75, 2637.5, 468.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,ground plate,J338,16 x M4x10,1.8,from above,screwdriver,"(979.0, 2058.75, 473.0) (979.0, 2138.036, 473.0) (979.0, 2217.321, 473.0) (979.0, 2296.607, 473.0) (979.0, 2375.893, 473.0) (979.0, 2455.179, 473.0) (979.0, 2534.464, 473.0) (979.0, 2613.75, 473.0) (1021.0, 2058.75, 473.0) (1021.0, 2138.036, 473.0) (1021.0, 2217.321, 473.0) (1021.0, 2296.607, 473.0) (1021.0, 2375.893, 473.0) (1021.0, 2455.179, 473.0) (1021.0, 2534.464, 473.0) (1021.0, 2613.75, 473.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,unit of draw servo,J338,2 x M5x10,4.8,from the left (towards +x),screwdriver,"(1022.25, 2196.2, 512.0) (1022.25, 2196.2, 542.0)",threads of the bought part
+11,screw on,J336,Z servo,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),screwdriver,"(970.0, 2324.25, 776.5) (970.0, 2363.25, 776.5) (970.0, 2333.25, 796.5)",
+12,screw on,J341,J342,2 x M3x12,1.0,from the front (towards +y),screwdriver,"(655.9, 2165.2, 760.0) (703.9, 2165.2, 760.0)",
+13,screw on,J344,J345,2 x M3x12,1.0,from the front (towards +y),screwdriver,"(1395.9, 2165.2, 760.0) (1443.9, 2165.2, 760.0)",
+14,screw on,ground plate,runner base1,2 x M4x20,1.9,from above,screwdriver,"(1086.0, 2158.75, 582.0) (1086.0, 2378.75, 582.0)","parts of the machine: joints.csv, screws.csv"
+15,screw on,ground plate,runner base-1,2 x M4x20,1.9,from above,screwdriver,"(914.0, 2158.75, 582.0) (914.0, 2378.75, 582.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,lug-1,skid-1,3 x M3x12,0.81,from the right (towards -x),screwdriver,"(934.0, 1854.5, 596.5) (934.0, 1908.75, 596.5) (934.0, 1963.0, 596.5)","a carrier or a piece of the work, on a bench of its own"
+17,screw on,lug1,skid1,3 x M3x12,0.81,from the left (towards +x),screwdriver,"(1066.0, 1854.5, 596.5) (1066.0, 1908.75, 596.5) (1066.0, 1963.0, 596.5)","a carrier or a piece of the work, on a bench of its own"
+18,screw on,ground plate,uplook mount,2 x M4x20,1.9,from above,screwdriver,"(1112.0, 2312.75, 559.0) (1128.0, 2338.75, 559.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,J336,carriage of X linear motor,2 x M5x16 with washers 1 mm,4.8,from below,screwdriver,"(911.0, 2328.75, 810.0) (911.0, 2358.75, 810.0)",threads of the bought part
+20,screw on,J337,carriage of draw servo,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the left (towards +x),screwdriver,"(977.75, 2281.2, 512.0) (977.75, 2281.2, 542.0) (977.75, 2311.2, 512.0) (977.75, 2311.2, 542.0)",threads of the bought part
+21,screw on,J337,draw carriage,4 x M4x12,2.4,from the left (towards +x),screwdriver,"(976.0, 2276.2, 561.0) (976.0, 2316.2, 571.0) (976.0, 2276.2, 571.0) (976.0, 2316.2, 561.0)",
+22,screw on,unit of draw servo,J339,2 x M5x10,4.8,from the left (towards +x),screwdriver,"(1022.25, 2596.2, 512.0) (1022.25, 2596.2, 542.0)",threads of the bought part
+23,screw on,J339,ground plate,"2 x M4x16, 2 x M4x12",2.4,from above,screwdriver,"(1035.25, 2639.2, 468.0) (1056.25, 2625.2, 468.0) (1056.25, 2639.2, 468.0) (1035.25, 2626.2, 468.0)",
+24,screw on,J340,carriage of Y linear motor-1,2 x M5x16 with washers 1 mm,4.8,from above,screwdriver,"(665.0, 2278.7, 808.6) (695.0, 2278.7, 808.6)",threads of the bought part
+25,screw on,unit of Y linear motor-1,J341,"1 x M5x12, 1 x M5x10",4.8,from above,screwdriver,"(665.0, 2126.2, 764.1) (695.0, 2126.2, 764.1)",threads of the bought part
+26,screw on,J341,column-1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),screwdriver,"(650.0, 2134.25, 750.6) (650.0, 2150.25, 730.6) (650.0, 2133.25, 730.6)",
+27,screw on,unit of Y linear motor-1,J342,2 x M5x12,4.8,from above,screwdriver,"(665.0, 2226.2, 764.1) (695.0, 2226.2, 764.1)",threads of the bought part
+28,screw on,J343,carriage of Y linear motor1,2 x M5x16 with washers 1 mm,4.8,from above,screwdriver,"(1405.0, 2278.7, 808.6) (1435.0, 2278.7, 808.6)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+29,screw on,unit of Y linear motor1,J344,"1 x M5x12, 1 x M5x10",4.8,from above,screwdriver,"(1405.0, 2126.2, 764.1) (1435.0, 2126.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+30,screw on,J344,column1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),screwdriver,"(1390.0, 2134.25, 750.6) (1390.0, 2150.25, 730.6) (1390.0, 2133.25, 730.6)",
+31,screw on,unit of Y linear motor1,J345,2 x M5x12,4.8,from above,screwdriver,"(1405.0, 2226.2, 764.1) (1435.0, 2226.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+32,fix the first rail,Y linear motor1,Y linear motor-1,,,,,,pair N08/Y3: only Y linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+33,run the travel,Y linear motor1,Y linear motor-1,,,,,,"pair N08/Y3: drives without power, a lift held from below. Y linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor1 finds its own place"
+34,tighten the second rail,Y linear motor1,Y linear motor-1,,,,,,"pair N08/Y3: stop the driven part at each screw place of Y linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+35,shim,Y linear motor1,Y linear motor-1,,,,,,"pair N08/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor-1"
+36,glue,Y linear motor1,Y linear motor-1,,,,,,"pair N08/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+37,screw on,Sole plate,Land 16 skid-1,4 x M4x20,1.9,from above,screwdriver,"(928.0, 1933.25, 576.0) (928.0, 1971.25, 576.0) (928.0, 1846.25, 576.0) (928.0, 1884.25, 576.0)","parts of the machine: joints.csv, screws.csv"
+38,screw on,Sole plate,Land 19 skid1,4 x M4x20,1.9,from above,screwdriver,"(1072.0, 1846.25, 576.0) (1072.0, 1884.25, 576.0) (1072.0, 1933.25, 576.0) (1072.0, 1971.25, 576.0)","parts of the machine: joints.csv, screws.csv"
+39,screw on,Sole plate,Land 18 brace-1,4 x M4x20,1.9,from above,screwdriver,"(1016.757, 1842.75, 579.0) (1037.507, 1842.75, 579.0) (962.493, 1842.75, 579.0) (983.243, 1842.75, 579.0)","parts of the machine: joints.csv, screws.csv"
+40,screw on,Sole plate,Land 21 brace1,4 x M4x20,1.9,from above,screwdriver,"(962.493, 1974.75, 579.0) (983.243, 1974.75, 579.0) (1016.757, 1974.75, 579.0) (1037.507, 1974.75, 579.0)","parts of the machine: joints.csv, screws.csv"
+41,screw on,ground plate,feeder shelf,8 x M4x20,1.9,from above,screwdriver,"(1145.0, 2260.25, 543.0) (1145.0, 2343.25, 543.0) (1205.667, 2260.25, 543.0) (1205.667, 2343.25, 543.0) (1266.333, 2260.25, 543.0) (1266.333, 2343.25, 543.0) (1327.0, 2260.25, 543.0) (1327.0, 2343.25, 543.0)","parts of the machine: joints.csv, screws.csv"
+42,screw on,draw carriage,cantilever,6 x M4x10,1.9,from above,screwdriver,"(981.0, 2233.75, 590.0) (981.0, 2291.25, 590.0) (981.0, 2348.75, 590.0) (1019.0, 2233.75, 590.0) (1019.0, 2291.25, 590.0) (1019.0, 2348.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+43,screw on,reel rack,supply reel 0,3 x M4x10,1.9,from above,screwdriver,"(1152.0, 2451.35, 661.0) (1152.0, 2499.75, 661.0) (1152.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+44,screw on,reel rack,supply reel 1,3 x M4x10,1.9,from above,screwdriver,"(1176.0, 2451.35, 661.0) (1176.0, 2499.75, 661.0) (1176.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+45,screw on,reel rack,supply reel 7,3 x M4x10,1.9,from above,screwdriver,"(1320.0, 2451.35, 661.0) (1320.0, 2499.75, 661.0) (1320.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+46,screw on,reel rack,supply reel 2,3 x M4x10,1.9,from above,screwdriver,"(1200.0, 2451.35, 661.0) (1200.0, 2499.75, 661.0) (1200.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+47,screw on,reel rack,supply reel 6,3 x M4x10,1.9,from above,screwdriver,"(1296.0, 2451.35, 661.0) (1296.0, 2499.75, 661.0) (1296.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+48,screw on,reel rack,supply reel 3,3 x M4x10,1.9,from above,screwdriver,"(1224.0, 2451.35, 661.0) (1224.0, 2499.75, 661.0) (1224.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+49,screw on,reel rack,supply reel 4,3 x M4x10,1.9,from above,screwdriver,"(1248.0, 2451.35, 661.0) (1248.0, 2499.75, 661.0) (1248.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+50,screw on,reel rack,supply reel 5,3 x M4x10,1.9,from above,screwdriver,"(1272.0, 2451.35, 661.0) (1272.0, 2499.75, 661.0) (1272.0, 2548.15, 661.0)","parts of the machine: joints.csv, screws.csv"
+51,screw on,cantilever,electropermanent coupler with seat sensor,2 x M4x8,1.9,from above,screwdriver,"(981.0, 2141.25, 603.0) (1019.0, 2158.25, 603.0)","parts of the machine: joints.csv, screws.csv"
+52,screw on,skid1,pasted PCB,2 x M2.5x6,0.19,from above,screwdriver,"(1072.0, 1879.975, 605.0) (1072.0, 1937.525, 605.0)","a carrier or a piece of the work, on a bench of its own"
+53,screw on,skid-1,pasted PCB,2 x M2.5x6,0.19,from above,screwdriver,"(928.0, 1879.975, 605.0) (928.0, 1937.525, 605.0)","a carrier or a piece of the work, on a bench of its own"
+54,screw on,fiducial camera,Z servo,2 x M4x8,1.4,from the left (towards +x),screwdriver,"(970.0, 2336.75, 705.0) (970.0, 2350.75, 721.0)","parts of the machine: joints.csv, screws.csv"
+55,screw on,brace-1,skid1,1 x M4x16,1.9,from the right (towards -x),screwdriver,"(1078.0, 1842.75, 588.0)","a carrier or a piece of the work, on a bench of its own"
+56,screw on,brace1,skid-1,1 x M4x16,1.9,from the left (towards +x),screwdriver,"(922.0, 1974.75, 588.0)","a carrier or a piece of the work, on a bench of its own"
+57,screw on,brace1,skid1,1 x M4x16,1.9,from the right (towards -x),screwdriver,"(1078.0, 1974.75, 588.0)","a carrier or a piece of the work, on a bench of its own"
+58,screw on,brace-1,skid-1,1 x M4x16,1.9,from the left (towards +x),screwdriver,"(922.0, 1842.75, 588.0)","a carrier or a piece of the work, on a bench of its own"
+59,screw on,runner base1,slide1,6 x M4x12,0.79,from above,screwdriver,"(1086.0, 2048.75, 592.0) (1086.0, 2136.75, 592.0) (1086.0, 2224.75, 592.0) (1086.0, 2312.75, 592.0) (1086.0, 2400.75, 592.0) (1086.0, 2488.75, 592.0)","parts of the machine: joints.csv, screws.csv"
+60,screw on,runner base-1,slide-1,6 x M4x12,0.79,from above,screwdriver,"(914.0, 2048.75, 592.0) (914.0, 2136.75, 592.0) (914.0, 2224.75, 592.0) (914.0, 2312.75, 592.0) (914.0, 2400.75, 592.0) (914.0, 2488.75, 592.0)","parts of the machine: joints.csv, screws.csv"
+61,screw on,uplook mount,uplook,1 x M4x10,1.9,from above,screwdriver,"(1120.0, 2325.75, 590.0)","parts of the machine: joints.csv, screws.csv"

@@ -38,9 +38,9 @@ struct Body {
 struct Screw {
     names: (String, String),
     nodes: (Vec<String>, Vec<String>),
-    /// The place as the list writes it, and the outer face of the clamped part.
+    /// The place as the list writes it, and the seat of the head: the bottom of its counterbore.
     at: P3,
-    face: P3,
+    seat: P3,
     along: usize,
     into: f64,
     size: f64,
@@ -68,6 +68,12 @@ fn node_of(p: &Part) -> String {
     }
 }
 
+/// How far a point lies outside a body.
+fn gap(b: &Body, p: &P3) -> f64 {
+    let far = [0, 1, 2].map(|k| (b.lo[k] - p[k]).max(p[k] - b.hi[k]).max(0.0));
+    far.iter().map(|v| v * v).sum::<f64>().sqrt()
+}
+
 /// The bodies on one side of a screw. A part and its plate go together, but of several brackets it goes into one: the nearest.
 fn through<'a>(there: &[Body], name: &str, nodes: &'a [String], s: &Screw, off: f64) -> Vec<&'a String> {
     if name.contains(" with ") || nodes.len() < 2 {
@@ -75,11 +81,7 @@ fn through<'a>(there: &[Body], name: &str, nodes: &'a [String], s: &Screw, off: 
     }
     let mut p = s.at;
     p[s.along] += off * s.into;
-    let gap = |b: &Body| {
-        let far = [0, 1, 2].map(|k| (b.lo[k] - p[k]).max(p[k] - b.hi[k]).max(0.0));
-        far.iter().map(|v| v * v).sum::<f64>().sqrt()
-    };
-    let near = |n: &String| there.iter().filter(|b| b.node == *n).map(gap).fold(f64::INFINITY, f64::min);
+    let near = |n: &String| there.iter().filter(|b| b.node == *n).map(|b| gap(b, &p)).fold(f64::INFINITY, f64::min);
     nodes.iter().min_by_key(|n| (near(n) * 100.0).round() as u64).into_iter().collect()
 }
 
@@ -247,7 +249,11 @@ pub fn run(d: &Design) -> Answer {
                     .filter(|b| t.root(&b.node) == root)
                     .map(|b| (b, mine.contains(&solid.root(&b.node))))
                     .collect();
-                let own = there.iter().find(|b| b.node == s.nodes.0[0]).map_or("fixed", |b| b.group.as_str());
+                // a belt has two clamps with one name, one on each side: the nearer one counts
+                let mine = there.iter().filter(|b| b.node == s.nodes.0[0]);
+                let own = mine
+                    .min_by(|a, b| gap(a, &s.seat).total_cmp(&gap(b, &s.seat)))
+                    .map_or("fixed", |b| b.group.as_str());
                 if !poses.iter().any(|p| driver(s, &here, own, p)) {
                     by_hand += 1;
                     if !poses.iter().any(|p| key(s, &here, own, p)) {
@@ -300,8 +306,8 @@ fn wanted(
     let mut out = vec![];
     for r in d.rows("Stages/fixings.csv").iter().filter(|r| &r["machine"] == m) {
         let (along, into) = (axis(&r["along"]), r.f("into"));
-        let mut face = r.xyz();
-        face[along] -= into * r.f("clear_mm");
+        let mut seat = r.xyz();
+        seat[along] -= into * r.f("clear_mm");
         let two = (nodes(&r["clear_part"]), nodes(&r["thread_part"]));
         if two.0.is_empty() || two.1.is_empty() {
             bad.push(format!("{m} | {} on {} | no body has this name", &r["clear_part"], &r["thread_part"]));
@@ -311,7 +317,7 @@ fn wanted(
             names: (r["clear_part"].into(), r["thread_part"].into()),
             nodes: two,
             at: r.xyz(),
-            face,
+            seat,
             along,
             into,
             size: r.f("M"),
@@ -333,22 +339,26 @@ fn wanted(
         let Some(j) = named.get(&r["joint"]) else { continue };
         let (a, b) = (side(j, "a", old), side(j, "b", old));
         let (head, thread) = if r["head_part"] == j["part_a"] { (&a.0, &b.0) } else { (&b.0, &a.0) };
+        let (along, into) = (axis(&r["axis"]), -r.f("driver_side"));
+        let sunk = deep.get(&(&r["joint"], &r["head_part"])).copied().unwrap_or(0.0);
+        let mut seat = r.xyz();
+        seat[along] += into * sunk;
         out.push(Screw {
             nodes: (vec![head.clone()], vec![thread.clone()]),
             names: (a.1, b.1),
             at: r.xyz(),
-            face: r.xyz(),
-            along: axis(&r["axis"]),
-            into: -r.f("driver_side"),
+            seat,
+            along,
+            into,
             size: r.f("M"),
-            sunk: deep.get(&(&r["joint"], &r["head_part"])).copied().unwrap_or(0.0),
+            sunk,
             listed: false,
         });
     }
     out
 }
 
-/// Is a square rod free that begins `from` before the outer face and ends at `to`?
+/// Is a square rod free that begins `from` before the seat of the head and ends at `to`?
 fn free(
     s: &Screw,
     here: &[(&Body, bool)],
@@ -360,8 +370,8 @@ fn free(
 ) -> bool {
     let place = |g: &str| pose.get(g).copied().unwrap_or([0.0; 3]);
     let mine = place(own);
-    let (mut lo, mut hi) = (s.face.map(|v| v - half), s.face.map(|v| v + half));
-    let (a, b) = (s.face[s.along] - s.into * from, s.face[s.along] - s.into * to);
+    let (mut lo, mut hi) = (s.seat.map(|v| v - half), s.seat.map(|v| v + half));
+    let (a, b) = (s.seat[s.along] - s.into * from, s.seat[s.along] - s.into * to);
     (lo[s.along], hi[s.along]) = (a.min(b), a.max(b));
     !here.iter().filter(|(_, is_own)| own_too || !is_own).any(|(b, _)| {
         let at = place(&b.group);
@@ -371,7 +381,7 @@ fn free(
 
 fn driver(s: &Screw, here: &[(&Body, bool)], own: &str, pose: &HashMap<&str, P3>) -> bool {
     BITS.iter().any(|bit| {
-        let out = s.sunk + s.size + bit;
+        let out = s.size + bit; // the bit begins on the head, however deep that sits
         free(s, here, own, pose, BIT, (0.0, out), false) && free(s, here, own, pose, BODY.0, (out, out + BODY.1), true)
     }) && key(s, here, own, pose)
 }

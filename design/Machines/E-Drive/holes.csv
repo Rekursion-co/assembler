@@ -4,16 +4,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 001,E-Drive-L1-23,1,Bed,900.75,2015.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
 001,E-Drive-L1-23,1,Bed,911.25,2015.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
 001,E-Drive-L1-22,1,Bed,1101.0,2368.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,980.0,2025.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,980.0,2112.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,980.0,2200.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,980.0,2287.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,980.0,2375.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,1020.0,2025.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,1020.0,2112.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,1020.0,2200.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,1020.0,2287.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-001,E-Drive-E011,1,Bed,1020.0,2375.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 001,E-Drive-E009,1,Bed,918.0,2025.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
 001,E-Drive-E009,1,Bed,918.0,2112.5,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
 001,E-Drive-E009,1,Bed,918.0,2200.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
@@ -49,7 +39,7 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 001,E-Drive-B001-1,1,Bed,1223.75,1996.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
 001,E-Drive-B001-1,1,Bed,1223.75,2483.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
 001,E-Drive-BR006,1,Bed,1018.5,2157.57,470.0,z,-1,4.2,10.0,tapped,5,,0.0,0.0,10.0
-001,E-Drive-BR007,1,Bed,1018.5,2194.57,470.0,z,-1,4.2,10.0,tapped,5,,0.0,0.0,10.0
+001,E-Drive-BR007,1,Bed,1018.5,2196.57,470.0,z,-1,4.2,10.0,tapped,5,,0.0,0.0,10.0
 001,E-Drive-BR008,1,Bed,1000.5,2166.57,470.0,z,-1,4.2,10.0,tapped,5,,0.0,0.0,10.0
 002,E-Drive-E009,2,Rail-92,918.0,2025.0,494.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
 002,E-Drive-E009,2,Rail-92,918.0,2112.5,494.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
@@ -79,8 +69,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 009,E-Drive-E016,8,Keyed pallet,918.0,2165.0,518.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
 009,E-Drive-E017,8,Keyed pallet,1082.0,2063.0,518.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
 009,E-Drive-E017,8,Keyed pallet,1082.0,2165.0,518.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
-009,E-Drive-E015,8,Keyed pallet,981.0,2090.0,518.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
-009,E-Drive-E015,8,Keyed pallet,1019.0,2140.0,518.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
 009,E-Drive-SL01,8,Keyed pallet,1030.0,2085.0,518.0,z,-1,3.3,10.0,tapped,4,,0,0,8.8
 009,E-Drive-BR001,8,Keyed pallet,967.5,2043.0,518.0,z,-1,3.4,10.0,clearance,3,,0.0,0.0,0
 009,E-Drive-BR002,8,Keyed pallet,982.5,2043.0,518.0,z,-1,3.4,10.0,clearance,3,,0.0,0.0,0
@@ -98,7 +86,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 015,E-Drive-E018,15,Motor plug,1000.0,2190.0,553.0,z,-1,4.5,35.0,clearance,4,counterbore,8.0,23.0,0
 015,E-Drive-E018,15,Motor plug,1047.0,2170.0,553.0,z,-1,4.5,35.0,clearance,4,counterbore,8.0,23.0,0
 015,E-Drive-E018,15,Motor plug,1047.0,2190.0,553.0,z,-1,4.5,35.0,clearance,4,counterbore,8.0,23.0,0
-017,E-Drive-E026,10,Spindle,1000.0,2115.0,600.0,z,-1,4,6.0,stud,4,,0,0,0
 018,E-Drive-OH01,11,Inertia reference,1000.0,2115.0,632.0,z,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0.0
 020,E-Drive-E030,13,Tach post,1072.0,2115.0,645.0,x,1,3.3,8.0,tapped,4,,0,0,6.0
 020,E-Drive-E029,13,Tach post,1079.0,2108.75,650.0,z,-1,3.4,132.0,clearance,3,counterbore,6.5,110,0
@@ -141,8 +128,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 026,E-Drive-B001-1,B001,Sole plate,1223.75,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
 027,E-Drive-E021,18a,Header support body 1,940.0,2385.0,558.0,z,-1,4.5,88.0,clearance,4,counterbore,8.0,76.0,0
 027,E-Drive-E021,18a,Header support body 1,980.0,2417.0,558.0,z,-1,4.5,88.0,clearance,4,counterbore,8.0,76.0,0
-027,E-Drive-L6-18,18a,Header support body 1,980.0,2380.0,475.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
-027,E-Drive-L6-18,18a,Header support body 1,980.0,2380.0,495.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
 027,E-Drive-SL02,18a,Header support body 1,973.5,2380.0,529.0,y,1,2.5,11.0,tapped,3,,0,0,6.6
 027,E-Drive-SL03,18c,Header support body 3,1026.5,2380.0,538.0,y,1,2.5,11.0,tapped,3,,0,0,6.6
 027,E-Drive-BR009,18c,Header support body 3,1050.5,2380.0,553.5,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5

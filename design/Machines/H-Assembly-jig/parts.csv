@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,bed,1,MAKE,EN AW-6082-T651,640x490x10,8.4672,"clear anodise 10 um, mask bores",mechanical,293.6,66
+001,bed,1,MAKE,EN AW-6082-T651,640x490x10,8.4672,"clear anodise 10 um, mask bores",mechanical,293.6,58
 002,servo guide-120,8,BUY,purchased,40x82x11,0.0361,none,axis H-Assembly-jig/Y3,35.0,0
 003,servo guide120,15,BUY,purchased,40x82x11,0.0361,none,axis H-Assembly-jig/Y4,35.0,0
 004,end guide,20,BUY,purchased,56x40x11,0.0246,none,axis H-Assembly-jig/X1,35.0,0
@@ -19,7 +19,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 018,end stop,19,MAKE,S275JR,15x30x14,0.0495,zinc phosphate and oil,mechanical,35.0,2
 019,linear motor,22,BUY,purchased,72x208x24,0.3594,none,axis H-Assembly-jig/Y2,134.0,0
 020,coupon-120,5 12,MAKE,EN AW-6082-T651,480x80x16,1.6589,"clear anodise 10 um, mask bores",loose tool or test piece,65.4,0
-021,truck,23,MAKE,EN AW-6082-T651,68x64x14,0.1645,"clear anodise 10 um, mask bores",mechanical,134.7,12
+021,truck,23,MAKE,EN AW-6082-T651,68x64x14,0.1645,"clear anodise 10 um, mask bores",mechanical,134.7,6
 022,keyed splice,27,MAKE,S275JR,84x36x4,0.095,zinc phosphate and oil,loose tool or test piece,10.0,0
 023,captive M3 head-25,33,MAKE,"C45 ground, h6",5.5x5.5x3,0.0006,zinc phosphate and oil,loose tool or test piece,10.0,0
 024,captive M3 head25,39,MAKE,"C45 ground, h6",5.5x5.5x3,0.0006,zinc phosphate and oil,loose tool or test piece,0,0
@@ -30,7 +30,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 029,magnetic holder25,34,BUY,purchased,20x22x68,0.019,none,magnet,35.0,0
 030,feed spindle25,35,BUY,purchased,18x18x42,0.55,none,axis H-Assembly-jig/R7,110.0,0
 031,beam,26,MAKE,EN AW-6082-T651,76x56x16,0.1839,"clear anodise 10 um, mask bores",mechanical,110.6,12
-032,lift carriage,25,MAKE,EN AW-6082-T651,64x12x70,0.1452,"clear anodise 10 um, mask bores",mechanical,55.3,4
+032,lift carriage,25,MAKE,EN AW-6082-T651,64x12x70,0.1452,"clear anodise 10 um, mask bores",mechanical,55.3,2
 033,Z servo,24,BUY,purchased,68x56x105,0.3998,none,axis H-Assembly-jig/Z5,134.7,0
 034,Sole plate,B001,MAKE,EN AW-6082-T651,652x502x10,8.8372,"clear anodise 10 um, mask bores",mechanical,293.6,16
 035,sole body 1,2a 2b 2c 2d,MAKE,EN AW-6082-T651,520x90x10,1.2605,"clear anodise 10 um, mask bores",mechanical,141.6,25

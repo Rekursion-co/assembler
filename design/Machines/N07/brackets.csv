@@ -1,28 +1,34 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J330,unit of Y servo rail,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 26x48 mm. Leave it overnight"
-2,join on the bench,J332,pulley block of Y servo rail second stage,,,,,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
-3,join on the bench,J333,pulley block of Y servo rail second stage,,,,,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
-4,join on the bench,J334,guillotine,,,,,"the blade stands on a ledge of the bracket (2 x 16 mm, 60 MPa allowed), which takes the cutting force. Two countersunk M3 x 8 through holes ground in the 2 mm blade only hold it flat; heads flush"
-5,screw on,J329,carriage of Y servo rail second stage,"1 x M3x10, 1 x M3x12",1.0,from below,"(989.5, 2405.75, 735.0) (1004.5, 2405.75, 735.0)",threads of the bought part
-6,screw on,J329,lift servo-1,"1 x M4x12, 1 x M4x16",2.4,from the front (towards +y),"(1011.0, 2412.5, 701.0) (1011.0, 2412.5, 729.0)",
-7,screw on,bed,J335,4 x M5x16,4.8,from below,"(851.0, 2428.4, 468.0) (873.0, 2461.4, 468.0) (851.0, 2461.4, 468.0) (873.0, 2428.4, 468.0)",
-8,screws of the machine parts,bed,tower,,,,,see joints.csv and screws.csv
-9,screws of the machine parts,payoff pedestal body 3,bed,,,,,see joints.csv and screws.csv
-10,screw on,unit of Y servo rail,J501,2 x M5x10,4.8,from below,"(1002.0, 2131.5, 810.0) (1032.0, 2131.5, 810.0)",threads of the bought part
-11,screw on,J501,cross support,2 x M4x12,2.4,from the back (towards -y),"(1004.0, 2067.5, 820.0) (1012.0, 2067.5, 820.0)",
-12,screw on,rail of Y servo rail second stage with J328,carriage of Y servo rail,2 x M5x20,4.8,from below,"(1002.0, 2375.25, 765.5) (1002.0, 2405.25, 765.5)",threads of the bought part
-13,screw on,J330,belt clamp of Y servo rail second stage,2 x M4x16,2.4,from the left (towards +x),"(973.0, 2086.75, 739.0) (973.0, 2098.75, 739.0)",
-14,screw on,J331,belt clamp of Y servo rail second stage,2 x M3x12,1.0,from below,"(975.9, 2403.15, 703.0) (983.9, 2410.15, 703.0)",
-15,screw on,J331,J329,2 x M4x16,2.4,from below,"(997.0, 2388.75, 707.0) (1003.0, 2395.75, 707.0)",
-16,screw on,J332,J328,2 x M3x12,1.0,from the back (towards -y),"(990.9, 2429.2, 755.9) (1000.9, 2429.2, 758.9)",
-17,screw on,J333,rail of Y servo rail second stage,2 x M4x16,2.4,from the front (towards +y),"(991.0, 2074.8, 749.0) (1000.0, 2074.8, 749.0)",
-18,screw on,J334,carriage of shear drive,4 x M5x16 with washers 1 mm,4.8,from the right (towards -x),"(896.85, 2378.9, 553.0) (896.85, 2408.9, 553.0) (896.85, 2378.9, 583.0) (896.85, 2408.9, 583.0)",threads of the bought part
-19,screw on,unit of shear drive,J335,3 x M5x12,4.8,from the right (towards -x),"(852.35, 2378.9, 532.5) (852.35, 2378.9, 632.5) (852.35, 2408.9, 632.5)",threads of the bought part
-20,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
-21,screws of the machine parts,tower,cross support,,,,,see joints.csv and screws.csv
-22,screws of the machine parts,mandrel body 1,payoff pedestal body 1,,,,,see joints.csv and screws.csv
-23,screws of the machine parts,bed,-1lower arm,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,bed,1lower arm,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,bed,trough base,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,grip beam,quill,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,lift servo-1,quill,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J330,unit of Y servo rail,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 26x48 mm. Leave it overnight"
+2,join on the bench,J332,pulley block of Y servo rail second stage,,,,,,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+3,join on the bench,J333,pulley block of Y servo rail second stage,,,,,,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+4,join on the bench,J334,guillotine,,,,,,"the blade stands on a ledge of the bracket (2 x 16 mm, 60 MPa allowed), which takes the cutting force. Two countersunk M3 x 8 through holes ground in the 2 mm blade only hold it flat; heads flush"
+5,screw on,J329,carriage of Y servo rail second stage,"1 x M3x10, 1 x M3x12",1.0,from below,screwdriver,"(989.5, 2405.75, 735.0) (1004.5, 2405.75, 735.0)",threads of the bought part
+6,put the drive together,Y servo rail second stage,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+7,screw on,J501,cross support,2 x M4x12,2.4,from the back (towards -y),screwdriver,"(1004.0, 2067.5, 820.0) (1012.0, 2067.5, 820.0)",
+8,screw on,J329,lift servo-1,"1 x M4x12, 1 x M4x16",2.4,from the front (towards +y),screwdriver,"(1011.0, 2412.5, 701.0) (1011.0, 2412.5, 729.0)",
+9,screw on,J334,carriage of shear drive,4 x M5x16 with washers 1 mm,4.8,from the right (towards -x),screwdriver,"(896.85, 2378.9, 553.0) (896.85, 2408.9, 553.0) (896.85, 2378.9, 583.0) (896.85, 2408.9, 583.0)",threads of the bought part
+10,screw on,bed,trough base,8 x M4x20,1.9,from above,screwdriver,"(915.0, 2422.5, 568.0) (915.0, 2440.5, 568.0) (988.333, 2422.5, 568.0) (988.333, 2440.5, 568.0) (1061.667, 2422.5, 568.0) (1061.667, 2440.5, 568.0) (1135.0, 2422.5, 568.0) (1135.0, 2440.5, 568.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,bed,-1strip slide,2 x M4x10,1.9,from above,screwdriver,"(840.0, 2316.5, 536.0) (915.0, 2356.5, 536.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,-1strip slide,-1vision,2 x M4x8,1.4,from above,screwdriver,"(865.0, 2324.5, 616.0) (865.0, 2346.5, 616.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,unit of Y servo rail,J501,2 x M5x10,4.8,from below,screwdriver,"(1002.0, 2131.5, 810.0) (1032.0, 2131.5, 810.0)",threads of the bought part
+14,screw on,J331,belt clamp of Y servo rail second stage,2 x M3x12,1.0,from below,screwdriver,"(975.9, 2403.15, 703.0) (983.9, 2410.15, 703.0)",
+15,screw on,unit of shear drive,J335,3 x M5x12,4.8,from the right (towards -x),screwdriver,"(852.35, 2378.9, 532.5) (852.35, 2378.9, 632.5) (852.35, 2408.9, 632.5)",threads of the bought part
+16,screw on,bed,J335,4 x M5x16,4.8,from below,screwdriver,"(851.0, 2428.4, 468.0) (873.0, 2461.4, 468.0) (851.0, 2461.4, 468.0) (873.0, 2428.4, 468.0)",
+17,screw on,bed,tower,4 x M6x20,6.5,from below,screwdriver,"(1277.5, 2005.0, 460.0) (1277.5, 2060.0, 460.0) (1308.5, 2005.0, 460.0) (1308.5, 2060.0, 460.0)","parts of the machine: joints.csv, screws.csv"
+18,screw on,payoff pedestal body 3,bed,2 x M4x10,1.9,from below,screwdriver,"(683.0, 2324.5, 460.0) (697.0, 2344.5, 460.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,lift servo-1,quill,2 x M3x12,0.59,from the right (towards -x),screwdriver,"(1035.0, 2425.25, 661.75) (1035.0, 2437.75, 683.25)","parts of the machine: joints.csv, screws.csv"
+20,screw on,rail of Y servo rail second stage with J328,carriage of Y servo rail,2 x M5x20,4.8,from below,screwdriver,"(1002.0, 2375.25, 765.5) (1002.0, 2405.25, 765.5)",threads of the bought part
+21,screw on,J330,belt clamp of Y servo rail second stage,2 x M4x16,2.4,from the left (towards +x),screwdriver,"(973.0, 2086.75, 739.0) (973.0, 2098.75, 739.0)",
+22,screw on,J331,J329,2 x M4x16,2.4,from below,screwdriver,"(997.0, 2388.75, 707.0) (1003.0, 2395.75, 707.0)",
+23,screw on,J332,J328,2 x M3x12,1.0,from the back (towards -y),screwdriver,"(990.9, 2429.2, 755.9) (1000.9, 2429.2, 758.9)",
+24,screw on,J333,rail of Y servo rail second stage,2 x M4x16,2.4,from the front (towards +y),screwdriver,"(991.0, 2074.8, 749.0) (1000.0, 2074.8, 749.0)",
+25,screw on,Sole plate,bed,20 x M5x16,3.8,from above,screwdriver,"(601.25, 1962.75, 468.0) (601.25, 2520.25, 468.0) (689.861, 1962.75, 468.0) (689.861, 2520.25, 468.0) (778.472, 1962.75, 468.0) (778.472, 2520.25, 468.0) (867.083, 1962.75, 468.0) (867.083, 2520.25, 468.0) (955.694, 1962.75, 468.0) (955.694, 2520.25, 468.0) (1044.306, 1962.75, 468.0) (1044.306, 2520.25, 468.0) (1132.917, 1962.75, 468.0) (1132.917, 2520.25, 468.0) (1221.528, 1962.75, 468.0) (1221.528, 2520.25, 468.0) (1310.139, 1962.75, 468.0) (1310.139, 2520.25, 468.0) (1398.75, 1962.75, 468.0) (1398.75, 2520.25, 468.0)","parts of the machine: joints.csv, screws.csv"
+26,screw on,tower,cross support,4 x M6x30,6.5,from above,screwdriver,"(1277.5, 2005.0, 848.0) (1277.5, 2060.0, 848.0) (1308.5, 2005.0, 848.0) (1308.5, 2060.0, 848.0)","parts of the machine: joints.csv, screws.csv"
+27,screw on,mandrel body 1,payoff pedestal body 1,1 x M4x8,1.9,from the back (towards -y),screwdriver,"(670.5, 2351.5, 585.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,bed,-1lower arm,2 x M4x20,1.9,from above,screwdriver,"(859.0, 2231.5, 512.0) (897.0, 2231.5, 512.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,bed,1lower arm,2 x M4x20,1.9,from above,screwdriver,"(1153.0, 2231.5, 512.0) (1191.0, 2231.5, 512.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,bed,1strip slide,2 x M4x10,1.9,from above,screwdriver,"(1135.0, 2316.5, 536.0) (1210.0, 2356.5, 536.0)","parts of the machine: joints.csv, screws.csv"
+31,screw on,grip beam,quill,1 x M4x80,1.9,from above,screwdriver,"(1023.0, 2431.5, 687.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,1strip slide,1vision,2 x M4x8,1.4,from above,screwdriver,"(1185.0, 2324.5, 616.0) (1185.0, 2346.5, 616.0)","parts of the machine: joints.csv, screws.csv"
+33,screw on,quill,lift servo1,2 x M4x8,1.9,from the right (towards -x),screwdriver,"(1043.0, 2431.5, 663.0) (1043.0, 2431.5, 682.0)","parts of the machine: joints.csv, screws.csv"

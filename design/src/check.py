@@ -935,13 +935,19 @@ def mechanics(axes, mech, stages, mom, ad, errs):
     solids = any((H / 'Stages').glob('*.step'))  # STEP files are not in git, see design/README.md
     if not solids:
         print('no STEP files here: whether each adapter piece has one was not checked')
+    import bodies
+
+    part = {a: b for b, L in bodies.blocks().items() for a in L}
     for r in ad:
         if r['joint'] == 'NO WAY':
             errs.append((r['axis'], r['item'], r['role'] + ' has no bracket'))
         if r['bend_mm'] and float(r['bend_mm']) > 0.1:
             errs.append((r['axis'], r['item'], r['role'] + f" bracket bends {r['bend_mm']} mm"))
-        if r['no'] and (r['solid'] != 'clean' or solids and not list((H / 'Stages').glob(r['no'] + '_*.step'))):
+        whole = part.get(r['no'], r['no'])  # brackets that are milled from one block have one solid, with the number of the part
+        if whole != r['no'] and r['solid'] != f'one part with {whole}' or whole == r['no'] and r['no'] and r['solid'] != 'clean':
             errs.append((r['no'], r['item'], 'adapter piece is not one clean solid'))
+        elif r['no'] and solids and not list((H / 'Stages').glob(whole + '_*.step')):
+            errs.append((r['no'], r['item'], 'adapter piece has no STEP file'))
     return len(mech), len(S), len(ad)
 
 
@@ -1258,6 +1264,9 @@ def main():
     b4 = [copy.deepcopy(v) for v in me]
     b4[4] = [r for r in b4[4] if r['item'] != b4[4][0]['item']]
     trial('stage without a bracket', lambda e: mechanics(*b4, e))
+    b5 = [copy.deepcopy(v) for v in me]
+    next(r for r in b5[4] if r['solid'].startswith('one part with')).update(solid='one part with J999')
+    trial('bracket in no block', lambda e: mechanics(*b5, e))
     print('seeded faults caught', caught)
     ok = not errs and not drift and all(caught.values())
     print('PASS' if ok else 'FAIL')

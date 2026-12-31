@@ -8,6 +8,9 @@ The hours at a used mill are the minutes of the programs of the line and FACE se
 import csv, io, math, pathlib, re, sys
 
 D = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(D / 'src'))
+import bodies
+
 F, G = 'Mill/data/shop.csv', 'Mill/data/elsewhere.csv'
 LONG = 'LongMill/data/elsewhere.csv'
 AWAY = 'a milling shop'  # makes these parts for a line without a used mill, as LongMill/src/saving.py counts them
@@ -24,6 +27,7 @@ MOST = 4  # clampings of one side: a long blank is moved along the table, a wide
 SEAT = 10.0  # min to mill a round seat into soft jaws, for each side of a round blank. Assumption
 MOVE = 10.0  # min to find the zero again after a move, with a dial in two holes. Assumption, and not in the plan of the line
 OUTSIDE = 'a shop with a mill of more travel'
+NEWER = 'newer than the plan of the mills'
 SHAPE = 'no cutter reaches it', 'metal stays behind'  # only a wire or a spark makes these corners
 HELD = (  # words of plan.py, how a used mill holds such a part
     ('too thin', 'on a flat plate with double sided tape or under fingers'),
@@ -38,6 +42,7 @@ HELD = (  # words of plan.py, how a used mill holds such a part
     ('axis ends', 'in the vice'),
     ('mm below the blank', 'in the vice, free below the hole'),
     ('no flat face at its ends', 'under fingers on a flat plate, a person finds its edge'),
+    (NEWER, 'in the vice'),
     ('no flat spot on top', 'in the vice, a person finds its height'),
     ('too big', 'with clamps on the table'),
     ('blank is round', 'in the vice, in soft jaws: a person mills the round seat into them first'),
@@ -62,7 +67,24 @@ def rd(p):
 def tables():
     """Everything that this script reads."""
     names = ('Mill/data/parts_in_reach.csv', 'LongMill/data/parts_in_reach.csv', 'Mill/data/leaves.csv', 'LongMill/data/leaves.csv', 'Mill/data/work.csv', 'LongMill/data/work.csv', 'Outlines/index.csv', 'Programs/index.csv', '../planning/first_line.csv', '../planning/machines.csv')  # fmt: skip
-    return {n: rd(n) for n in names}
+    X = {n: rd(n) for n in names}
+    # brackets that are one part with another one since the mills were planned: the plans know neither the part nor its new shape (finding F239)
+    old = {no for L in bodies.blocks().values() for no in L}
+    for n in names:
+        if n.startswith(('Mill', 'LongMill')):
+            X[n] = [r for r in X[n] if r['part'].split('_')[0] not in old]
+    return X
+
+
+def newer(X):
+    """Outlined parts that the plan of the mill cell has never seen. A used mill makes them until the cell is planned again."""
+    known = {r['part'] for r in X['Mill/data/work.csv']}
+    out = []
+    for r in X['Outlines/index.csv']:
+        if r['programs'] and r['key'] not in known:
+            blank = sorted((float(v) for v in r['block'].split('x')), reverse=True)
+            out.append(dict(source='Outlines', part=r['key'], pieces='1', blank=' x '.join(f'{v:g}' for v in blank), why=NEWER))
+    return out
 
 
 def used_mill(blank):
@@ -105,7 +127,7 @@ def made(X):
     of = {r['part']: r for r in X['Mill/data/work.csv']}
     line = {r['key']: r for r in X['Outlines/index.csv']}
     time, out, shop, seen = minutes(X), [], [], set()
-    for r in X['Mill/data/leaves.csv']:
+    for r in X['Mill/data/leaves.csv'] + newer(X):
         k, blank = (r['source'], r['part']), [float(v) for v in r['blank'].split(' x ')]
         first, times = 'no' if place(k[1]) in waits else 'yes', 1
         seen.add(k)
@@ -148,7 +170,7 @@ def left_by_long(X):
     for r in X['LongMill/data/work.csv']:
         if r['part'] not in long | leaves:
             bad.append(f"{r['part']}: the long mill neither makes it nor leaves it")
-    for r in X['LongMill/data/leaves.csv']:
+    for r in X['LongMill/data/leaves.csv'] + newer(X):
         k, blank = (r['source'], r['part']), [float(v) for v in r['blank'].split(' x ')]
         if k[1] in long:
             bad.append(f'{k[1]}: the long mill makes it, and it leaves the long mill too')

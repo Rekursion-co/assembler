@@ -1,6 +1,6 @@
 program,machine,part,name,side,block,holes,minutes,set_up,travel_mm,height_mm,note
 A-Datum-press/001_zn.nc,A-Datum-press,001,Foot,z-,380x505x14,27,8.6,1 of 1,371x368,14,
-A-Datum-press/002_zn.nc,A-Datum-press,002,Y spine,z-,20x501x80,13,5.9,1 of 1,491x11,80,
+A-Datum-press/002_zn.nc,A-Datum-press,002,Y spine,z-,20x501x80,6,4.3,1 of 1,462x11,80,
 A-Datum-press/003_yn.nc,A-Datum-press,003,Bolster,y-,100x380x102,1,1.6,1 of 1,0x0,380,stepped block: outline first
 A-Datum-press/003_yp.nc,A-Datum-press,003,Bolster,y+,100x380x102,2,1.6,1 of 1,0x10,380,stepped block: outline first
 A-Datum-press/003_zn.nc,A-Datum-press,003,Bolster,z-,100x380x102,14,11.1,1 of 1,370x90,102,stepped block: outline first
@@ -22,10 +22,10 @@ A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,
 A-Datum-press/022_zn.nc,A-Datum-press,022,Post-1,z-,36x36x236,3,8.4,1 of 1,15x15,236,
 A-Datum-press/023_zn.nc,A-Datum-press,023,Post1,z-,36x36x236,2,2.0,1 of 1,15x15,236,
 A-Datum-press/025_yn.nc,A-Datum-press,025,Bridge,y-,370x76x32,2,2.2,1 of 1,24x0,76,
-A-Datum-press/025_zn.nc,A-Datum-press,025,Bridge,z-,370x76x32,6,5.5,1 of 1,345x58,32,
+A-Datum-press/025_zn.nc,A-Datum-press,025,Bridge,z-,370x76x32,4,4.3,1 of 1,345x15,32,
 A-Datum-press/025_zp.nc,A-Datum-press,025,Bridge,z+,370x76x32,3,2.4,1 of 1,39x23,32,
 A-Datum-press/027_zn.nc,A-Datum-press,027,Sole plate,z-,392x517x10,12,3.4,1 of 1,246x368,10,
-A-Lead-comb/001_zn.nc,A-Lead-comb,001,foot,z-,420x340x10,20,5.5,1 of 1,410x330,10,
+A-Lead-comb/001_zn.nc,A-Lead-comb,001,foot,z-,420x340x10,16,4.4,1 of 1,410x330,10,
 A-Lead-comb/002_zn.nc,A-Lead-comb,002,harness insert,z-,270x100x6,10,4.6,1 of 1,244x29,6,stepped block: outline first
 A-Lead-comb/003_zn.nc,A-Lead-comb,003,-1 source land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 A-Lead-comb/004_zn.nc,A-Lead-comb,004,1 source land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
@@ -34,16 +34,15 @@ A-Lead-comb/004_zn.nc,A-Lead-comb,004,1 source land,z-,10x6x2,1,1.5,1 of 1,0x0,2
 ,A-Lead-comb,015,"(1, -1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 ,A-Lead-comb,016,"(1, 1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 A-Lead-comb/028_xn.nc,A-Lead-comb,028,-1 runner,x-,30x270x27,4,2.6,1 of 1,206x18,30,
-A-Lead-comb/028_zp.nc,A-Lead-comb,028,-1 runner,z+,30x270x27,12,9.7,1 of 1,260x20,27,
+A-Lead-comb/028_zp.nc,A-Lead-comb,028,-1 runner,z+,30x270x27,4,4.1,1 of 1,10x15,27,
 A-Lead-comb/029_xp.nc,A-Lead-comb,029,1 runner,x+,30x270x27,4,2.5,1 of 1,197x18,30,
-A-Lead-comb/029_zp.nc,A-Lead-comb,029,1 runner,z+,30x270x27,12,9.7,1 of 1,260x20,27,
+A-Lead-comb/029_zp.nc,A-Lead-comb,029,1 runner,z+,30x270x27,4,4.1,1 of 1,10x15,27,
 A-Lead-comb/030_xn.nc,A-Lead-comb,030,-1 ear,x-,3x32x41,2,1.6,1 of 1,17x22,3,
 A-Lead-comb/030_xp.nc,A-Lead-comb,030,-1 ear,x+,3x32x41,2,1.6,1 of 1,0x22,3,
 A-Lead-comb/031_xn.nc,A-Lead-comb,031,1 ear,x-,3x32x41,2,1.6,1 of 1,0x22,3,
 A-Lead-comb/031_xp.nc,A-Lead-comb,031,1 ear,x+,3x32x41,2,1.6,1 of 1,17x22,3,
 A-Lead-comb/034_yp.nc,A-Lead-comb,034,bridge,y+,380x20x34,4,2.5,1 of 1,68x22,20,
-A-Lead-comb/034_zn.nc,A-Lead-comb,034,bridge,z-,380x20x34,4,2.7,1 of 1,338x0,34,
-A-Lead-comb/034_zp.nc,A-Lead-comb,034,bridge,z+,380x20x34,4,2.0,1 of 1,325x11,34,
+A-Lead-comb/034_zp.nc,A-Lead-comb,034,bridge,z+,380x20x34,4,2.0,1 of 1,329x11,34,
 A-Lead-comb/036_zn.nc,A-Lead-comb,036,Sole plate,z-,432x574x10,32,7.8,1 of 1,544x410,10,
 A-Lead-comb/037_zn.nc,A-Lead-comb,037,Land 7 harness insert,z-,48x34x110,2,3.5,1 of 1,38x24,110,
 A-Lead-comb/038_zn.nc,A-Lead-comb,038,Land 7 harness insert,z-,48x34x110,6,6.5,1 of 1,43x29,110,
@@ -56,7 +55,7 @@ A-Lead-comb/043_xp.nc,A-Lead-comb,043,comb backplate web 3,x+,284x32x14,2,1.7,1 
 A-Lead-comb/043_yp.nc,A-Lead-comb,043,comb backplate web 3,y+,284x32x14,2,1.6,1 of 1,18x0,32,stepped block: outline first
 A-Lead-comb/043_zn.nc,A-Lead-comb,043,comb backplate web 3,z-,284x32x14,4,2.0,1 of 1,189x0,14,stepped block: outline first
 A-Lead-comb/043_zp.nc,A-Lead-comb,043,comb backplate web 3,z+,284x32x14,2,1.6,1 of 1,248x0,14,stepped block: outline first
-A-Regrip-cradle/001_zn.nc,A-Regrip-cradle,001,"Bed, after welding",z-,420x580x350,16,8.3,1 of 1,568x408,350,drill after welding; no spot drill beside the tall block: start with three short pecks
+A-Regrip-cradle/001_zn.nc,A-Regrip-cradle,001,"Bed, after welding",z-,420x580x350,14,7.8,1 of 1,568x408,350,drill after welding; no spot drill beside the tall block: start with three short pecks
 ,A-Regrip-cradle,001,"Bed, after welding by hand",,420x580x350,3,12.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 A-Regrip-cradle/004_yp.nc,A-Regrip-cradle,004,hook-1,y+,48x22x58,4,4.4,1 of 1,26x34,22,stepped block: outline first
 A-Regrip-cradle/004_zp.nc,A-Regrip-cradle,004,hook-1,z+,48x22x58,2,4.3,1 of 1,15x0,58,stepped block: outline first
@@ -75,8 +74,8 @@ A-Regrip-cradle/014_zn.nc,A-Regrip-cradle,014,nest-1 lip-1,z-,22x10x6,1,1.7,1 of
 A-Regrip-cradle/015_zn.nc,A-Regrip-cradle,015,nest-1 lip1,z-,22x10x6,1,1.7,1 of 1,0x0,6,
 A-Regrip-cradle/016_zn.nc,A-Regrip-cradle,016,nest1 lip-1,z-,22x10x6,1,1.7,1 of 1,0x0,6,
 A-Regrip-cradle/017_zn.nc,A-Regrip-cradle,017,nest1 lip1,z-,22x10x6,1,1.7,1 of 1,0x0,6,
-A-Regrip-cradle/021_xp.nc,A-Regrip-cradle,021,Lift saddle,x+,56x18x94,2,1.9,1 of 1,0x10,56,stepped block: outline first
-A-Regrip-cradle/021_yp.nc,A-Regrip-cradle,021,Lift saddle,y+,56x18x94,10,6.3,1 of 1,78x44,18,stepped block: outline first
+A-Regrip-cradle/021_xp.nc,A-Regrip-cradle,021,Lift saddle,x+,56x18x94,2,1.9,1 of 1,17x10,56,stepped block: outline first
+A-Regrip-cradle/021_yp.nc,A-Regrip-cradle,021,Lift saddle,y+,56x18x94,8,4.6,1 of 1,78x18,18,stepped block: outline first
 A-Regrip-cradle/022_yp.nc,A-Regrip-cradle,022,Index arm,y+,56x117x28,2,3.5,1 of 1,0x16,117,
 A-Regrip-cradle/022_zn.nc,A-Regrip-cradle,022,Index arm,z-,56x117x28,4,3.2,1 of 1,32x32,28,
 A-Regrip-cradle/026_zn.nc,A-Regrip-cradle,026,Block-190,z-,30x80x10,8,4.7,1 of 1,68x20,10,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
@@ -104,7 +103,6 @@ A-Service-holder/004_xn.nc,A-Service-holder,004,fingernew1,x-,10x18x38,1,1.4,1 o
 A-Service-holder/006_xp.nc,A-Service-holder,006,fingerold-1,x+,10x18x38,1,1.4,1 of 1,0x0,10,
 A-Service-holder/008_xn.nc,A-Service-holder,008,fingerold1,x-,10x18x38,1,1.4,1 of 1,0x0,10,
 A-Service-holder/009_xp.nc,A-Service-holder,009,"column, after welding",x+,220x440x302,3,1.9,1 of 1,18x24,220,drill after welding
-A-Service-holder/009_zn.nc,A-Service-holder,009,"column, after welding",z-,220x440x302,6,2.7,1 of 1,108x88,302,drill after welding
 A-Service-holder/009_zp.nc,A-Service-holder,009,"column, after welding",z+,220x440x302,24,5.4,1 of 1,428x208,302,drill after welding
 A-Service-holder/010_zn.nc,A-Service-holder,010,tray insert,z-,110x170x16,9,3.9,1 of 1,130x93,16,
 A-Service-holder/010_zp.nc,A-Service-holder,010,tray insert,z+,110x170x16,4,2.4,1 of 1,60x30,16,
@@ -112,9 +110,9 @@ A-Service-holder/015_zn.nc,A-Service-holder,015,force master,z-,10x20x14,1,1.7,1
 A-Service-holder/024_zp.nc,A-Service-holder,024,jaw-1,z+,10x29x10,3,2.2,1 of 1,22x5,10,
 A-Service-holder/025_zp.nc,A-Service-holder,025,jaw1,z+,10x29x10,3,2.2,1 of 1,22x5,10,
 A-Service-holder/031_xn.nc,A-Service-holder,031,receiver,x-,86x10x58,2,1.6,1 of 1,7x4,86,
-A-Service-holder/031_yp.nc,A-Service-holder,031,receiver,y+,86x10x58,8,3.1,1 of 1,74x29,10,
+A-Service-holder/031_yp.nc,A-Service-holder,031,receiver,y+,86x10x58,6,2.4,1 of 1,74x24,10,
 A-Service-holder/031_zn.nc,A-Service-holder,031,receiver,z-,86x10x58,4,2.3,1 of 1,74x0,58,
-A-Service-holder/034_zn.nc,A-Service-holder,034,ram,z-,90x500x30,8,3.8,1 of 1,200x80,30,
+A-Service-holder/034_zn.nc,A-Service-holder,034,ram,z-,90x500x30,6,3.2,1 of 1,170x80,30,
 A-Service-holder/034_zp.nc,A-Service-holder,034,ram,z+,90x500x30,2,1.6,1 of 1,15x7,30,
 A-Service-holder/035_zn.nc,A-Service-holder,035,Sole plate,z-,232x757x10,12,4.0,1 of 1,130x93,10,
 A-Service-holder/035_zp.nc,A-Service-holder,035,Sole plate,z+,232x757x10,24,6.9,1 of 1,428x208,10,
@@ -122,14 +120,14 @@ A-Service-holder/036_zn.nc,A-Service-holder,036,Land 8 tray insert,z-,37.4x48x11
 A-Service-holder/037_zn.nc,A-Service-holder,037,Land 8 tray insert,z-,37.4x48x116,2,3.6,1 of 1,38x27,116,
 A-Service-holder/038_zn.nc,A-Service-holder,038,Land 8 tray insert,z-,37.4x48x116,6,6.8,1 of 1,38x27,116,
 A-Service-holder/039_zn.nc,A-Service-holder,039,Land 8 tray insert,z-,37.4x48x116,2,3.6,1 of 1,38x27,116,
-C-Board-production/001_zn.nc,C-Board-production,001,"Bed, after welding",z-,500x580x285,24,10.2,1 of 2,568x244,285,drill after welding
-C-Board-production/001_zn_2.nc,C-Board-production,001,"Bed, after welding",z-,500x580x285,22,10.5,2 of 2,568x244,285,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
+C-Board-production/001_zn.nc,C-Board-production,001,"Bed, after welding",z-,500x580x285,22,9.9,1 of 2,568x244,285,drill after welding
+C-Board-production/001_zn_2.nc,C-Board-production,001,"Bed, after welding",z-,500x580x285,19,9.4,2 of 2,568x244,285,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 ,C-Board-production,001,"Bed, after welding by hand",,500x580x285,3,12.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 C-Board-production/006_xp.nc,C-Board-production,006,Blade-1,x+,16x326x12,2,1.9,1 of 1,40x4,16,
 C-Board-production/006_yn.nc,C-Board-production,006,Blade-1,y-,16x326x12,1,1.6,1 of 1,0x0,326,
-C-Board-production/006_zn.nc,C-Board-production,006,Blade-1,z-,16x326x12,4,3.3,1 of 1,235x6,12,
+C-Board-production/006_zn.nc,C-Board-production,006,Blade-1,z-,16x326x12,2,2.0,1 of 1,26x0,12,
 C-Board-production/007_yn.nc,C-Board-production,007,"Tie, after welding",y-,232x356x12,1,2.1,1 of 1,0x0,356,drill after welding
-C-Board-production/007_zn.nc,C-Board-production,007,"Tie, after welding",z-,232x356x12,4,3.3,1 of 1,276x193,12,drill after welding
+C-Board-production/007_zn.nc,C-Board-production,007,"Tie, after welding",z-,232x356x12,2,2.0,1 of 1,26x0,12,drill after welding
 C-Board-production/007_zp.nc,C-Board-production,007,"Tie, after welding",z+,232x356x12,2,1.9,1 of 1,40x7,12,drill after welding
 C-Board-production/008_xn.nc,C-Board-production,008,Brace-1,x-,132x12x18,1,1.5,1 of 1,0x0,132,
 C-Board-production/008_xp.nc,C-Board-production,008,Brace-1,x+,132x12x18,1,1.5,1 of 1,0x0,132,
@@ -158,7 +156,7 @@ C-Board-production/028_zn.nc,C-Board-production,028,Land 8 Brace-1,z-,30.75x12x1
 C-Board-production/029_zn.nc,C-Board-production,029,Land 18 Brace1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 C-Board-production/030_zn.nc,C-Board-production,030,Land 18 Brace1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 C-Dry-pattern-bench/001_xn.nc,C-Dry-pattern-bench,001,"tool plate, after welding",x-,350x440x228,14,7.4,1 of 1,177x158,350,drill after welding
-C-Dry-pattern-bench/001_xp.nc,C-Dry-pattern-bench,001,"tool plate, after welding",x+,350x440x228,7,4.4,1 of 1,110x83,350,drill after welding
+C-Dry-pattern-bench/001_xp.nc,C-Dry-pattern-bench,001,"tool plate, after welding",x+,350x440x228,5,3.6,1 of 1,26x64,350,drill after welding
 C-Dry-pattern-bench/001_zn.nc,C-Dry-pattern-bench,001,"tool plate, after welding",z-,350x440x228,19,8.1,1 of 1,430x340,228,drill after welding
 C-Dry-pattern-bench/002_xp.nc,C-Dry-pattern-bench,002,PET journal-100,x+,20x12x12,1,2.2,1 of 1,0x0,20,
 C-Dry-pattern-bench/003_xn.nc,C-Dry-pattern-bench,003,PET journal80,x-,20x12x12,1,2.2,1 of 1,0x0,20,
@@ -176,25 +174,23 @@ C-Dry-pattern-bench/023_xn.nc,C-Dry-pattern-bench,023,foil journal80,x-,20x12x12
 C-Dry-pattern-bench/027_xn.nc,C-Dry-pattern-bench,027,foil,x-,160x60x60,1,1.5,1 of 1,0x0,160,
 C-Dry-pattern-bench/027_xp.nc,C-Dry-pattern-bench,027,foil,x+,160x60x60,1,1.5,1 of 1,0x0,160,
 C-Dry-pattern-bench/030_zn.nc,C-Dry-pattern-bench,030,X saddle,z-,68x50x13,2,2.0,1 of 1,9x5,13,
-C-Dry-pattern-bench/030_zp.nc,C-Dry-pattern-bench,030,X saddle,z+,68x50x13,8,5.2,1 of 1,58x42,13,
+C-Dry-pattern-bench/030_zp.nc,C-Dry-pattern-bench,030,X saddle,z+,68x50x13,6,3.9,1 of 1,20x15,13,
 C-Dry-pattern-bench/032_zn.nc,C-Dry-pattern-bench,032,Sole plate,z-,362x452x10,10,2.9,1 of 1,430x340,10,
 C-Dry-pattern-bench/033_xn.nc,C-Dry-pattern-bench,033,Reader standoff,x-,7x18x16,3,2.2,1 of 1,10x0,7,
-C-Forge-verification/001_zn.nc,C-Forge-verification,001,bed,z-,330x340x12,54,12.4,1 of 1,330x320,12,
+C-Forge-verification/001_zn.nc,C-Forge-verification,001,bed,z-,330x340x12,38,9.8,1 of 1,330x320,12,
 C-Forge-verification/001_zp.nc,C-Forge-verification,001,bed,z+,330x340x12,4,2.0,1 of 1,39x25,12,
 C-Forge-verification/002_zn.nc,C-Forge-verification,002,F240 service insert,z-,210x170x12,19,5.5,1 of 1,200x160,12,
 C-Forge-verification/005_zn.nc,C-Forge-verification,005,leaf X,z-,8x30x3,2,1.9,1 of 1,22x0,3,
 C-Forge-verification/006_zn.nc,C-Forge-verification,006,leaf Y,z-,30x8x3,2,1.9,1 of 1,22x0,3,
 C-Forge-verification/021_yp.nc,C-Forge-verification,021,slide,y+,20x12x30,1,1.7,1 of 1,0x0,12,
-C-Forge-verification/025_yp.nc,C-Forge-verification,025,riser -145,y+,30x40x80,3,1.7,1 of 1,23x16,40,
-C-Forge-verification/025_zn.nc,C-Forge-verification,025,riser -145,z-,30x40x80,6,5.5,1 of 1,30x20,80,
+C-Forge-verification/025_xn.nc,C-Forge-verification,025,riser -145,x-,30x40x80,2,1.6,1 of 1,1x20,30,
+C-Forge-verification/025_yp.nc,C-Forge-verification,025,riser -145,y+,30x40x80,3,1.8,1 of 1,23x16,40,
 C-Forge-verification/026_xp.nc,C-Forge-verification,026,riser 115,x+,30x40x80,2,1.6,1 of 1,2x29,30,
 C-Forge-verification/026_yn.nc,C-Forge-verification,026,riser 115,y-,30x40x80,2,1.6,1 of 1,0x21,40,
-C-Forge-verification/026_zn.nc,C-Forge-verification,026,riser 115,z-,30x40x80,2,1.6,1 of 1,30x20,80,
-C-Forge-verification/027_zp.nc,C-Forge-verification,027,encoder shoe,z+,36x36x13,2,2.1,1 of 1,26x26,13,
 C-Forge-verification/029_zn.nc,C-Forge-verification,029,Sole plate,z-,342x352x10,10,3.5,1 of 1,330x320,10,
-C-Offline-controls/001_xn.nc,C-Offline-controls,001,"Deck, after welding",x-,380x520x300,3,1.9,1 of 1,17x12,380,drill after welding
+C-Offline-controls/001_xn.nc,C-Offline-controls,001,"Deck, after welding",x-,380x520x300,4,2.1,1 of 1,17x12,380,drill after welding
 C-Offline-controls/001_xp.nc,C-Offline-controls,001,"Deck, after welding",x+,380x520x300,3,2.0,1 of 1,17x20,380,drill after welding
-C-Offline-controls/001_zn.nc,C-Offline-controls,001,"Deck, after welding",z-,380x520x300,40,16.1,1 of 1,510x370,300,drill after welding; no spot drill beside the tall block: start with three short pecks
+C-Offline-controls/001_zn.nc,C-Offline-controls,001,"Deck, after welding",z-,380x520x300,34,15.1,1 of 1,510x370,300,drill after welding; no spot drill beside the tall block: start with three short pecks
 ,C-Offline-controls,001,"Deck, after welding by hand",,380x520x300,4,16.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 C-Offline-controls/004_zn.nc,C-Offline-controls,004,Pedestal,z-,80x70x100,6,6.2,1 of 1,70x60,100,
 C-Offline-controls/007_zn.nc,C-Offline-controls,007,Key-49,z-,8x40x20,2,1.9,1 of 1,32x0,20,
@@ -203,15 +199,13 @@ C-Offline-controls/009_zn.nc,C-Offline-controls,009,Card case,z-,80x60x36,2,1.7,
 C-Offline-controls/010_zn.nc,C-Offline-controls,010,Keeper,z-,70x50x4,2,2.1,1 of 1,60x40,4,
 C-Offline-controls/014_yp.nc,C-Offline-controls,014,Offset,y+,50x40x20,4,3.8,1 of 1,20x6,40,
 C-Offline-controls/014_zn.nc,C-Offline-controls,014,Offset,z-,50x40x20,2,1.8,1 of 1,40x30,20,
-C-Offline-controls/015_yn.nc,C-Offline-controls,015,Z truck,y-,50x20x30,2,1.9,1 of 1,40x20,20,
-C-Offline-controls/015_yp.nc,C-Offline-controls,015,Z truck,y+,50x20x30,6,5.0,1 of 1,30x9,20,
-C-Offline-controls/016_xn.nc,C-Offline-controls,016,Bracket,x-,3x16x20,1,1.4,1 of 1,0x0,3,
-C-Offline-controls/016_xp.nc,C-Offline-controls,016,Bracket,x+,3x16x20,4,1.4,1 of 1,14x10,3,
-C-Offline-controls/020_zn.nc,C-Offline-controls,020,Runner0,z-,24x80x12,6,3.7,1 of 1,70x14,12,
+C-Offline-controls/015_yp.nc,C-Offline-controls,015,Z truck,y+,50x20x30,6,5.0,1 of 1,30x10,20,
+C-Offline-controls/016_xp.nc,C-Offline-controls,016,Bracket,x+,3x16x20,2,1.2,1 of 1,11x7,3,
+C-Offline-controls/020_zn.nc,C-Offline-controls,020,Runner0,z-,24x80x12,4,2.5,1 of 1,35x14,12,
 C-Offline-controls/021_zn.nc,C-Offline-controls,021,Runner1,z-,24x80x12,4,2.5,1 of 1,35x14,12,
 C-Offline-controls/022_zn.nc,C-Offline-controls,022,Cross slide,z-,196x80x8,16,5.0,1 of 1,186x70,8,
 C-Offline-controls/022_zp.nc,C-Offline-controls,022,Cross slide,z+,196x80x8,3,1.8,1 of 1,18x15,8,
-C-Offline-controls/023_zn.nc,C-Offline-controls,023,Nose,z-,196x50x10,6,2.9,1 of 1,172x40,10,
+C-Offline-controls/023_zn.nc,C-Offline-controls,023,Nose,z-,196x50x10,4,2.2,1 of 1,172x40,10,
 C-Offline-controls/023_zp.nc,C-Offline-controls,023,Nose,z+,196x50x10,2,1.6,1 of 1,2x21,10,
 C-Offline-controls/024_zn.nc,C-Offline-controls,024,Web0,z-,18x260x30,6,3.8,1 of 1,250x4,30,
 C-Offline-controls/024_zp.nc,C-Offline-controls,024,Web0,z+,18x260x30,2,1.6,1 of 1,21x3,30,
@@ -220,9 +214,9 @@ C-Offline-controls/025_zn.nc,C-Offline-controls,025,Web1,z-,18x260x30,6,3.8,1 of
 C-Offline-controls/026_zn.nc,C-Offline-controls,026,Sole plate,z-,392x532x10,12,3.3,1 of 1,510x370,10,
 C-Offline-controls/027_zn.nc,C-Offline-controls,027,Pedestal 26 Key-49,z-,8x40x100,4,4.5,1 of 1,32x0,100,
 C-Offline-controls/028_zn.nc,C-Offline-controls,028,Pedestal 27 Key41,z-,8x40x100,4,4.5,1 of 1,32x0,100,
-C-Passive-scanner/001_zn.nc,C-Passive-scanner,001,Bed,z-,640x600x8,34,8.7,1 of 2,628x270,8,"drill dia 2.5 ground flat, 0.5 mm left under the hole"
-C-Passive-scanner/001_zn_2.nc,C-Passive-scanner,001,Bed,z-,640x600x8,28,7.5,2 of 2,628x319,8,"drill dia 2.5 ground flat, 0.5 mm left under the hole; zero in a hole of an earlier set-up, part turned by 180 degrees"
-C-Passive-scanner/004_zn.nc,C-Passive-scanner,004,"Tie, after welding",z-,232x356x12,12,5.2,1 of 1,58x188,12,drill after welding
+C-Passive-scanner/001_zn.nc,C-Passive-scanner,001,Bed,z-,640x600x8,22,6.0,1 of 2,628x270,8,
+C-Passive-scanner/001_zn_2.nc,C-Passive-scanner,001,Bed,z-,640x600x8,12,4.0,2 of 2,628x319,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+C-Passive-scanner/004_zn.nc,C-Passive-scanner,004,"Tie, after welding",z-,232x356x12,8,3.3,1 of 1,16x188,12,drill after welding
 C-Passive-scanner/005_xn.nc,C-Passive-scanner,005,End braceL,x-,132x12x18,1,1.5,1 of 1,0x0,132,
 C-Passive-scanner/005_xp.nc,C-Passive-scanner,005,End braceL,x+,132x12x18,1,1.5,1 of 1,0x0,132,
 C-Passive-scanner/006_xn.nc,C-Passive-scanner,006,End braceR,x-,132x12x18,1,1.5,1 of 1,0x0,132,
@@ -250,7 +244,7 @@ C-Passive-scanner/043_zn.nc,C-Passive-scanner,043,Land 21 End braceR,z-,30.75x12
 C-Passive-scanner/044_zn.nc,C-Passive-scanner,044,Land 21 End braceR,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 C-Receiver-adapter/001_xp.nc,C-Receiver-adapter,001,"foot, after welding",x+,280x270x270,2,2.0,1 of 1,18x20,280,drill after welding
 C-Receiver-adapter/001_yn.nc,C-Receiver-adapter,001,"foot, after welding",y-,280x270x270,2,2.9,1 of 1,4x8,270,drill after welding
-C-Receiver-adapter/001_zn.nc,C-Receiver-adapter,001,"foot, after welding",z-,280x270x270,36,13.1,1 of 1,270x260,270,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
+C-Receiver-adapter/001_zn.nc,C-Receiver-adapter,001,"foot, after welding",z-,280x270x270,32,12.1,1 of 1,270x260,270,drill after welding; no spot drill beside the tall block: start with three short pecks
 C-Receiver-adapter/004_zn.nc,C-Receiver-adapter,004,magnetic runner-1,z-,20x152x12,6,4.1,1 of 1,98x12,12,
 C-Receiver-adapter/005_zn.nc,C-Receiver-adapter,005,magnetic runner1,z-,20x152x12,4,3.4,1 of 1,96x4,12,
 C-Receiver-adapter/006_zn.nc,C-Receiver-adapter,006,cassette,z-,172x108x10,12,4.5,1 of 1,152x98,10,
@@ -261,7 +255,7 @@ C-Receiver-adapter/019_yp.nc,C-Receiver-adapter,019,ram,y+,128x78x20,2,1.6,1 of 
 C-Receiver-adapter/019_zn.nc,C-Receiver-adapter,019,ram,z-,128x78x20,3,1.8,1 of 1,39x14,20,
 C-Receiver-adapter/021_zn.nc,C-Receiver-adapter,021,vertical guide-1,z-,16x30x59,2,2.0,1 of 1,20x0,59,
 C-Receiver-adapter/022_zn.nc,C-Receiver-adapter,022,vertical guide1,z-,16x30x59,2,2.0,1 of 1,20x0,59,
-C-Receiver-adapter/023_zn.nc,C-Receiver-adapter,023,crosshead,z-,240x60x14,12,4.3,1 of 1,228x50,14,
+C-Receiver-adapter/023_zn.nc,C-Receiver-adapter,023,crosshead,z-,240x60x14,10,3.9,1 of 1,228x50,14,
 C-Receiver-adapter/023_zp.nc,C-Receiver-adapter,023,crosshead,z+,240x60x14,3,1.8,1 of 1,29x15,14,
 C-Receiver-adapter/025_zn.nc,C-Receiver-adapter,025,Sole plate,z-,292x282x10,16,4.0,1 of 1,270x260,10,
 E-Conversion/001_xp.nc,E-Conversion,001,"Foot, after welding",x+,291x385x329,2,1.8,1 of 1,25x0,291,drill after welding
@@ -290,7 +284,7 @@ E-Conversion/037_zn.nc,E-Conversion,037,Land 22 Keyed pallet,z-,43.52x29.24x116,
 E-Conversion/038_zn.nc,E-Conversion,038,Land 22 Keyed pallet,z-,43.52x29.24x116,2,3.6,1 of 1,34x19,116,
 E-Distribution/001_xn.nc,E-Distribution,001,"Adapter, after welding",x-,320x530x325,6,2.4,1 of 1,401x24,320,drill after welding
 E-Distribution/001_xp.nc,E-Distribution,001,"Adapter, after welding",x+,320x530x325,6,2.4,1 of 1,397x24,320,drill after welding
-E-Distribution/001_zn.nc,E-Distribution,001,"Adapter, after welding",z-,320x530x325,20,8.8,1 of 1,518x308,325,drill after welding; no spot drill beside the tall block: start with three short pecks
+E-Distribution/001_zn.nc,E-Distribution,001,"Adapter, after welding",z-,320x530x325,14,7.8,1 of 1,518x308,325,drill after welding; no spot drill beside the tall block: start with three short pecks
 E-Distribution/006_zn.nc,E-Distribution,006,Key block 0,z-,32x66x20,4,2.2,1 of 1,50x16,20,
 E-Distribution/006_zp.nc,E-Distribution,006,Key block 0,z+,32x66x20,4,2.1,1 of 1,28x22,20,
 E-Distribution/007_zn.nc,E-Distribution,007,Key block 1,z-,32x66x20,4,2.2,1 of 1,50x16,20,
@@ -315,9 +309,8 @@ E-Distribution/023_zn.nc,E-Distribution,023,Pad 12,z-,10x10x2,1,1.5,1 of 1,0x0,2
 E-Distribution/024_zn.nc,E-Distribution,024,Pad 14,z-,10x10x2,1,1.5,1 of 1,0x0,2,
 E-Distribution/025_zn.nc,E-Distribution,025,Pad 13,z-,10x10x2,1,1.5,1 of 1,0x0,2,
 E-Distribution/026_zn.nc,E-Distribution,026,Pad 15,z-,10x10x2,1,1.5,1 of 1,0x0,2,
-E-Distribution/043_zn.nc,E-Distribution,043,Die,z-,188x66x12,5,2.6,1 of 1,58x34,12,
+E-Distribution/043_zn.nc,E-Distribution,043,Die,z-,188x66x12,3,1.8,1 of 1,18x26,12,
 E-Distribution/043_zp.nc,E-Distribution,043,Die,z+,188x66x12,16,5.0,1 of 1,136x50,12,
-E-Distribution/049_zn.nc,E-Distribution,049,Truck -135,z-,30x90x15,2,1.9,1 of 1,78x18,15,
 E-Distribution/050_zn.nc,E-Distribution,050,Truck 105,z-,30x90x15,2,1.9,1 of 1,80x20,15,
 E-Distribution/050_zp.nc,E-Distribution,050,Truck 105,z+,30x90x15,3,2.2,1 of 1,15x14,15,
 E-Distribution/051_zn.nc,E-Distribution,051,Crossbeam,z-,270x50x12,10,3.8,1 of 1,260x40,12,
@@ -328,12 +321,12 @@ E-Distribution/055_zn.nc,E-Distribution,055,Land 21 Panel,z-,48x27.2x116,2,3.6,1
 E-Distribution/056_zn.nc,E-Distribution,056,Land 21 Panel,z-,48x27.2x116,2,3.6,1 of 1,38x17,116,
 E-Distribution/057_zn.nc,E-Distribution,057,Land 21 Panel,z-,48x27.2x116,2,3.6,1 of 1,38x17,116,
 E-Distribution/058_zn.nc,E-Distribution,058,Land 21 Panel,z-,48x27.2x116,2,3.6,1 of 1,38x17,116,
-E-Drive/001_zn.nc,E-Drive,001,Bed,z-,460x500x10,52,13.5,1 of 1,488x448,10,
+E-Drive/001_zn.nc,E-Drive,001,Bed,z-,460x500x10,42,11.9,1 of 1,488x448,10,
 E-Drive/002_zn.nc,E-Drive,002,Rail-92,z-,20x360x24,5,4.8,1 of 1,350x0,24,
 E-Drive/003_zn.nc,E-Drive,003,Rail72,z-,20x360x24,5,4.8,1 of 1,350x0,24,
 E-Drive/005_zn.nc,E-Drive,005,Runner-92,z-,20x112x14,3,2.2,1 of 1,102x0,14,
 E-Drive/006_zn.nc,E-Drive,006,Runner72,z-,20x112x14,2,1.9,1 of 1,102x0,14,
-E-Drive/009_zn.nc,E-Drive,009,Keyed pallet,z-,216x160x10,18,5.8,1 of 1,164x147,10,"drill dia 2.5 ground flat, 0.5 mm left under the hole"
+E-Drive/009_zn.nc,E-Drive,009,Keyed pallet,z-,216x160x10,16,5.5,1 of 1,164x147,10,"drill dia 2.5 ground flat, 0.5 mm left under the hole"
 E-Drive/011_yp.nc,E-Drive,011,Polarizing rib,y+,6x12x15,2,1.8,1 of 1,10x0,12,
 E-Drive/012_yp.nc,E-Drive,012,Pad bank,y+,60x4x15,2,1.7,1 of 1,50x0,4,
 E-Drive/015_yp.nc,E-Drive,015,Motor plug,y+,104x30x35,4,3.3,1 of 1,63x10,30,
@@ -347,7 +340,7 @@ E-Drive/023_xn.nc,E-Drive,023,Shield37,x-,6x400x212,8,2.1,1 of 1,330x192,6,
 E-Drive/024_yp.nc,E-Drive,024,Front,y+,274x6x212,4,1.6,1 of 1,196x0,6,
 E-Drive/025_zn.nc,E-Drive,025,Lid,z-,286x400x6,4,1.6,1 of 1,330x0,6,
 E-Drive/026_zn.nc,E-Drive,026,Sole plate,z-,472x512x10,12,3.4,1 of 1,488x448,10,
-E-Drive/027_yp.nc,E-Drive,027,Header support body 1,y+,130x42x88,7,2.9,1 of 1,87x78,42,stepped block: outline first
+E-Drive/027_yp.nc,E-Drive,027,Header support body 1,y+,130x42x88,5,2.6,1 of 1,87x24,42,stepped block: outline first
 E-Drive/027_zn.nc,E-Drive,027,Header support body 1,z-,130x42x88,2,3.1,1 of 1,40x32,88,stepped block: outline first
 E-Drive/028_xn.nc,E-Drive,028,Corner block Shield wall-143 Bed 1,x-,20x40x20,2,1.6,1 of 1,30x0,20,
 E-Drive/028_zn.nc,E-Drive,028,Corner block Shield wall-143 Bed 1,z-,20x40x20,2,1.8,1 of 1,15x0,20,
@@ -369,7 +362,7 @@ E-Drive/035_zn.nc,E-Drive,035,Corner block Lid Shield wall-143 2,z-,20x40x20,2,1
 E-Drive/036_xn.nc,E-Drive,036,Corner block Lid Shield37 1,x-,20x40x20,2,1.6,1 of 1,30x0,20,
 E-Drive/036_zp.nc,E-Drive,036,Corner block Lid Shield37 1,z+,20x40x20,4,1.9,1 of 1,22x8,20,
 E-Drive/037_xn.nc,E-Drive,037,Corner block Lid Shield37 2,x-,20x40x20,2,1.6,1 of 1,30x0,20,
-E-Harness/001_zn.nc,E-Harness,001,base,z-,440x340x10,18,5.2,1 of 1,430x330,10,
+E-Harness/001_zn.nc,E-Harness,001,base,z-,440x340x10,16,4.4,1 of 1,430x330,10,
 E-Harness/002_zn.nc,E-Harness,002,slot insert,z-,270x100x6,18,6.5,1 of 1,244x89,6,stepped block: outline first
 E-Harness/003_zn.nc,E-Harness,003,-1sense pad,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 E-Harness/004_zn.nc,E-Harness,004,-1land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
@@ -384,15 +377,14 @@ E-Harness/006_zn.nc,E-Harness,006,1land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 ,E-Harness,016,"(1, -1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 ,E-Harness,017,"(1, 1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 E-Harness/022_xn.nc,E-Harness,022,-1runner,x-,30x210x27,4,2.6,1 of 1,144x18,30,
-E-Harness/022_zp.nc,E-Harness,022,-1runner,z+,30x210x27,12,9.7,1 of 1,200x20,27,
+E-Harness/022_zp.nc,E-Harness,022,-1runner,z+,30x210x27,4,4.1,1 of 1,10x15,27,
 E-Harness/023_xp.nc,E-Harness,023,1runner,x+,30x210x27,4,2.5,1 of 1,136x18,30,
-E-Harness/023_zp.nc,E-Harness,023,1runner,z+,30x210x27,12,9.7,1 of 1,200x20,27,
+E-Harness/023_zp.nc,E-Harness,023,1runner,z+,30x210x27,4,4.1,1 of 1,10x15,27,
 E-Harness/024_xn.nc,E-Harness,024,-1ear,x-,3x32x41,2,1.6,1 of 1,17x22,3,
 E-Harness/024_xp.nc,E-Harness,024,-1ear,x+,3x32x41,2,1.6,1 of 1,0x22,3,
 E-Harness/025_xn.nc,E-Harness,025,1ear,x-,3x32x41,2,1.6,1 of 1,0x22,3,
 E-Harness/025_xp.nc,E-Harness,025,1ear,x+,3x32x41,2,1.6,1 of 1,17x22,3,
 E-Harness/028_yn.nc,E-Harness,028,bridge,y-,380x20x34,2,1.6,1 of 1,70x24,20,
-E-Harness/028_zn.nc,E-Harness,028,bridge,z-,380x20x34,4,2.7,1 of 1,340x0,34,
 E-Harness/028_zp.nc,E-Harness,028,bridge,z+,380x20x34,4,2.0,1 of 1,329x11,34,
 E-Harness/030_zn.nc,E-Harness,030,Sole plate,z-,452x517x10,24,6.0,1 of 1,492x430,10,
 E-Harness/031_zn.nc,E-Harness,031,Land 7 slot insert,z-,48x34x110,2,3.5,1 of 1,38x24,110,
@@ -403,8 +395,7 @@ E-Harness/035_xn.nc,E-Harness,035,beam web 3,x-,284x32x14,2,1.7,1 of 1,22x0,284,
 E-Harness/035_xp.nc,E-Harness,035,beam web 3,x+,284x32x14,2,1.7,1 of 1,22x0,284,stepped block: outline first
 E-Harness/035_yp.nc,E-Harness,035,beam web 3,y+,284x32x14,2,1.6,1 of 1,18x0,32,stepped block: outline first
 E-Harness/035_zn.nc,E-Harness,035,beam web 3,z-,284x32x14,4,2.0,1 of 1,189x0,14,stepped block: outline first
-E-Linear/001_yn.nc,E-Linear,001,"mast, after welding",y-,300x280x310,2,1.7,1 of 1,0x28,280,drill after welding
-E-Linear/001_zn.nc,E-Linear,001,"mast, after welding",z-,300x280x310,6,2.7,1 of 1,108x48,310,drill after welding
+E-Linear/001_yn.nc,E-Linear,001,"mast, after welding",y-,300x280x310,2,1.7,1 of 1,0x40,280,drill after welding
 E-Linear/001_zp.nc,E-Linear,001,"mast, after welding",z+,300x280x310,20,4.7,1 of 1,288x268,310,drill after welding
 E-Linear/003_zn.nc,E-Linear,003,keyed sled,z-,56x46x8,4,2.4,1 of 1,46x36,8,
 E-Linear/004_zn.nc,E-Linear,004,back iron,z-,40x32x5,6,3.7,1 of 1,32x24,5,"drill dia 2.5 ground flat, 0.5 mm left under the hole"
@@ -416,20 +407,19 @@ E-Linear/010_xn.nc,E-Linear,010,return1,x-,8x32x22,2,2.1,1 of 1,8x0,8,
 E-Linear/010_zn.nc,E-Linear,010,return1,z-,8x32x22,2,2.6,1 of 1,24x0,22,
 E-Linear/013_zp.nc,E-Linear,013,insulating shoe,z+,28x26x3.73,2,1.9,1 of 1,0x14,4,
 E-Linear/014_zp.nc,E-Linear,014,pinned dummy,z+,20x24x13.27,3,2.7,1 of 1,14x0,13,
-E-Linear/016_xn.nc,E-Linear,016,crossarm,x-,71x30x15,2,1.6,1 of 1,20x0,71,
-E-Linear/016_zp.nc,E-Linear,016,crossarm,z+,71x30x15,4,2.4,1 of 1,50x19,15,
+E-Linear/016_zp.nc,E-Linear,016,crossarm,z+,71x30x15,5,2.6,1 of 1,50x19,15,
 E-Linear/020_xp.nc,E-Linear,020,offset bracket,x+,65x80x25,2,1.7,1 of 1,70x15,65,
 E-Linear/020_zn.nc,E-Linear,020,offset bracket,z-,65x80x25,2,2.0,1 of 1,50x40,25,
 E-Linear/021_xn.nc,E-Linear,021,inspection arm,x-,50x60x25,2,1.7,1 of 1,50x15,50,
 E-Linear/021_zn.nc,E-Linear,021,inspection arm,z-,50x60x25,2,2.0,1 of 1,30x0,25,
 E-Linear/022_xn.nc,E-Linear,022,reach,x-,110x195x30,2,3.5,1 of 1,50x15,110,
 E-Linear/022_xp.nc,E-Linear,022,reach,x+,110x195x30,2,3.5,1 of 1,70x15,110,
-E-Linear/022_zn.nc,E-Linear,022,reach,z-,110x195x30,10,5.3,1 of 1,112x100,30,
+E-Linear/022_zn.nc,E-Linear,022,reach,z-,110x195x30,4,2.6,1 of 1,30x30,30,
 E-Linear/023_zn.nc,E-Linear,023,Sole plate,z-,312x468x10,12,4.2,1 of 1,118x189,10,
 E-Linear/023_zp.nc,E-Linear,023,Sole plate,z+,312x468x10,20,5.9,1 of 1,268x288,10,
-E-Linear/024_zn.nc,E-Linear,024,Land 20 F240 X motor rail,z-,48x48x116,6,6.7,1 of 1,38x38,116,
-E-Linear/025_zn.nc,E-Linear,025,Land 20 F240 X motor rail,z-,48x48x116,6,6.7,1 of 1,38x38,116,
-E-Metrology/001_zn.nc,E-Metrology,001,"bed, after welding",z-,248x440x340,12,3.3,1 of 1,82x190,340,drill after welding
+E-Linear/024_zn.nc,E-Linear,024,Land 20 F240 X motor rail,z-,48x48x116,4,5.8,1 of 1,38x19,116,
+E-Linear/025_zn.nc,E-Linear,025,Land 20 F240 X motor rail,z-,48x48x116,4,5.8,1 of 1,38x19,116,
+E-Metrology/001_zn.nc,E-Metrology,001,"bed, after welding",z-,248x440x340,6,2.3,1 of 1,82x0,340,drill after welding
 E-Metrology/001_zp.nc,E-Metrology,001,"bed, after welding",z+,248x440x340,24,6.9,1 of 1,428x236,340,drill after welding
 E-Metrology/003_zn.nc,E-Metrology,003,pitch plate,z-,122x122x8,4,2.8,1 of 1,54x27,8,
 E-Metrology/004_zn.nc,E-Metrology,004,nest,z-,90x90x6,6,2.7,1 of 1,54x54,6,
@@ -443,7 +433,7 @@ E-Metrology/018_zp.nc,E-Metrology,018,outrigger60,z+,20x58x22,2,1.7,1 of 1,10x12
 E-Metrology/021_zp.nc,E-Metrology,021,quill,z+,32x32x31,2,2.1,1 of 1,13x13,31,
 E-Metrology/022_yn.nc,E-Metrology,022,gauge spine,y-,164x12x34,2,1.9,1 of 1,20x0,12,
 E-Metrology/022_yp.nc,E-Metrology,022,gauge spine,y+,164x12x34,6,3.8,1 of 1,140x21,12,
-E-Metrology/023_zn.nc,E-Metrology,023,boom,z-,144x332x20,9,2.8,1 of 1,102x134,20,
+E-Metrology/023_zn.nc,E-Metrology,023,boom,z-,144x332x20,7,2.4,1 of 1,102x134,20,
 E-Metrology/023_zp.nc,E-Metrology,023,boom,z+,144x332x20,2,1.7,1 of 1,0x86,20,
 E-Metrology/025_zn.nc,E-Metrology,025,Sole plate,z-,260x638x10,4,2.2,1 of 1,20x40,10,
 E-Metrology/025_zp.nc,E-Metrology,025,Sole plate,z+,260x638x10,24,6.9,1 of 1,428x236,10,
@@ -452,7 +442,7 @@ E-Metrology/027_yp.nc,E-Metrology,027,Corner block gauge spine boom 1,y+,30x16x1
 E-Metrology/027_zp.nc,E-Metrology,027,Corner block gauge spine boom 1,z+,30x16x16,1,1.5,1 of 1,0x0,16,
 E-Metrology/028_yn.nc,E-Metrology,028,Corner block gauge spine boom 2,y-,30x16x16,2,1.7,1 of 1,20x0,16,
 E-Metrology/028_zp.nc,E-Metrology,028,Corner block gauge spine boom 2,z+,30x16x16,1,1.5,1 of 1,0x0,16,
-E-Rotary/001_zn.nc,E-Rotary,001,"foot, after welding",z-,240x480x340,18,8.2,1 of 1,468x228,340,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
+E-Rotary/001_zn.nc,E-Rotary,001,"foot, after welding",z-,240x480x340,10,6.3,1 of 1,468x228,340,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
 E-Rotary/003_zn.nc,E-Rotary,003,indexed pitch plate,z-,122x122x8,2,2.0,1 of 1,54x54,8,
 E-Rotary/004_zn.nc,E-Rotary,004,removable keyed nest,z-,90x90x6,6,2.7,1 of 1,54x54,6,
 E-Rotary/005_zn.nc,E-Rotary,005,back iron0,z-,108x108x6,16,9.4,1 of 1,71x71,6,"drill dia 2.05 ground flat, 0.75 mm left under the hole"
@@ -462,13 +452,12 @@ E-Rotary/016_zn.nc,E-Rotary,016,G10 skin1,z-,108x108x2,18,5.8,1 of 1,71x71,2,
 E-Rotary/025_zn.nc,E-Rotary,025,back iron1,z-,108x108x6,6,3.8,1 of 1,47x47,6,
 E-Rotary/026_zn.nc,E-Rotary,026,retaining flange,z-,46x46x6,2,2.5,1 of 1,23x23,6,
 E-Rotary/030_zp.nc,E-Rotary,030,probe arm,z+,40x12x12,1,1.5,1 of 1,0x0,12,
-E-Rotary/034_zn.nc,E-Rotary,034,guided quill,z-,32x32x32,1,1.8,1 of 1,0x0,32,
 E-Rotary/034_zp.nc,E-Rotary,034,guided quill,z+,32x32x32,2,2.1,1 of 1,13x13,32,
-E-Rotary/035_zp.nc,E-Rotary,035,cantilever,z+,148x350x63,17,6.5,1 of 1,270x138,63,stepped block: outline first
+E-Rotary/035_zp.nc,E-Rotary,035,cantilever,z+,148x350x63,15,6.1,1 of 1,248x138,63,stepped block: outline first
 E-Rotary/036_zp.nc,E-Rotary,036,saddle,z+,160x120x25,11,5.9,1 of 1,138x110,25,
 E-Rotary/039_zn.nc,E-Rotary,039,Sole plate,z-,252x678x10,12,4.0,1 of 1,609x228,10,
 E-Rotary/040_zn.nc,E-Rotary,040,Land 17 braked bearing cassette,z-,50x50x116,6,6.7,1 of 1,40x40,116,
-E-Storage/001_zn.nc,E-Storage,001,"Bed, after welding",z-,420x530x328,30,14.2,1 of 1,518x408,328,drill after welding; no spot drill beside the tall block: start with three short pecks
+E-Storage/001_zn.nc,E-Storage,001,"Bed, after welding",z-,420x530x328,28,13.9,1 of 1,518x408,328,drill after welding; no spot drill beside the tall block: start with three short pecks
 E-Storage/002_zn.nc,E-Storage,002,Nest riser,z-,130x80x96,12,8.5,1 of 1,120x70,96,
 E-Storage/004_zn.nc,E-Storage,004,Carrier,z-,150x100x8,6,2.5,1 of 1,134x80,8,
 E-Storage/006_zn.nc,E-Storage,006,Stop-1,z-,130x10x12,2,1.7,1 of 1,30x0,12,
@@ -495,13 +484,12 @@ E-Storage/031_zn.nc,E-Storage,031,Land 22 Carrier,z-,48x34x116,2,3.6,1 of 1,38x2
 E-Storage/032_zn.nc,E-Storage,032,Land 22 Carrier,z-,48x34x116,2,3.6,1 of 1,38x24,116,
 E-Storage/033_zn.nc,E-Storage,033,Pedestal 5 Stop-1,z-,40x10x106,4,4.5,1 of 1,30x0,106,
 E-Storage/034_zn.nc,E-Storage,034,Pedestal 8 Stop1,z-,40x10x106,4,4.5,1 of 1,30x0,106,
-E-Winder/001_zn.nc,E-Winder,001,Bed,z-,560x460x10,36,9.7,1 of 1,548x449,10,
+E-Winder/001_zn.nc,E-Winder,001,Bed,z-,560x460x10,26,8.0,1 of 1,548x448,10,
 E-Winder/002_xn.nc,E-Winder,002,Riser-56,x-,20x360x90,6,2.4,1 of 1,300x30,20,
 E-Winder/002_zn.nc,E-Winder,002,Riser-56,z-,20x360x90,7,4.9,1 of 1,350x0,90,
 E-Winder/003_zn.nc,E-Winder,003,Riser36,z-,20x360x90,7,4.9,1 of 1,350x0,90,
 E-Winder/005_zn.nc,E-Winder,005,Way-56,z-,20x360x16,5,3.6,1 of 1,350x0,16,
 E-Winder/006_zn.nc,E-Winder,006,Way36,z-,20x360x16,5,3.6,1 of 1,350x0,16,
-E-Winder/007_zn.nc,E-Winder,007,Tow shoe,z-,50x205x12,4,3.0,1 of 1,62x40,12,
 E-Winder/007_zp.nc,E-Winder,007,Tow shoe,z+,50x205x12,4,3.3,1 of 1,112x25,12,
 E-Winder/008_zn.nc,E-Winder,008,Cassette,z-,120x120x8,4,2.1,1 of 1,76x76,8,
 E-Winder/014_xp.nc,E-Winder,014,Nozzle bracket,x+,41x40x15,2,2.4,1 of 1,16x0,41,
@@ -515,7 +503,7 @@ E-Winder/027_yp.nc,E-Winder,027,Slide,y+,45x30x40,4,2.6,1 of 1,18x15,30,
 E-Winder/030_yn.nc,E-Winder,030,Column,y-,45x60x220,2,2.7,1 of 1,70x35,60,
 E-Winder/030_zn.nc,E-Winder,030,Column,z-,45x60x220,2,4.5,1 of 1,48x0,220,
 E-Winder/031_zn.nc,E-Winder,031,Sole plate,z-,572x472x10,16,4.2,1 of 1,548x448,10,
-H-Assembly-jig/001_zn.nc,H-Assembly-jig,001,bed,z-,640x490x10,62,13.3,1 of 1,630x480,10,
+H-Assembly-jig/001_zn.nc,H-Assembly-jig,001,bed,z-,640x490x10,54,12.0,1 of 1,630x480,10,
 H-Assembly-jig/001_zp.nc,H-Assembly-jig,001,bed,z+,640x490x10,4,1.5,1 of 1,39x39,10,
 H-Assembly-jig/005_zn.nc,H-Assembly-jig,005,kit ledge-140,z-,30x140x15,6,2.6,1 of 1,130x20,15,
 H-Assembly-jig/006_zn.nc,H-Assembly-jig,006,kit ledge110,z-,30x140x15,6,2.6,1 of 1,130x20,15,
@@ -529,14 +517,13 @@ H-Assembly-jig/015_zn.nc,H-Assembly-jig,015,datum-60,z-,20x5x14,2,2.1,1 of 1,8x0
 H-Assembly-jig/016_zn.nc,H-Assembly-jig,016,datum60,z-,20x5x14,2,2.1,1 of 1,8x0,14,
 H-Assembly-jig/017_zn.nc,H-Assembly-jig,017,datum180,z-,20x5x14,2,2.1,1 of 1,8x0,14,
 H-Assembly-jig/018_zn.nc,H-Assembly-jig,018,end stop,z-,15x30x14,2,2.2,1 of 1,20x0,14,
-H-Assembly-jig/021_xn.nc,H-Assembly-jig,021,truck,x-,68x64x14,2,1.6,1 of 1,49x0,68,
+H-Assembly-jig/021_xn.nc,H-Assembly-jig,021,truck,x-,68x64x14,2,1.6,1 of 1,56x0,68,
 H-Assembly-jig/021_xp.nc,H-Assembly-jig,021,truck,x+,68x64x14,2,1.6,1 of 1,32x7,68,
 H-Assembly-jig/021_yn.nc,H-Assembly-jig,021,truck,y-,68x64x14,2,1.6,1 of 1,39x4,64,
-H-Assembly-jig/021_zn.nc,H-Assembly-jig,021,truck,z-,68x64x14,6,2.9,1 of 1,58x46,14,
 H-Assembly-jig/031_xp.nc,H-Assembly-jig,031,beam,x+,76x56x16,2,1.6,1 of 1,17x6,76,
 H-Assembly-jig/031_yn.nc,H-Assembly-jig,031,beam,y-,76x56x16,2,2.1,1 of 1,27x0,56,
 H-Assembly-jig/031_zn.nc,H-Assembly-jig,031,beam,z-,76x56x16,8,3.8,1 of 1,50x43,16,
-H-Assembly-jig/032_yn.nc,H-Assembly-jig,032,lift carriage,y-,64x12x70,4,2.5,1 of 1,60x54,12,"drill dia 3.3 ground flat, 1 mm left under the hole"
+H-Assembly-jig/032_yn.nc,H-Assembly-jig,032,lift carriage,y-,64x12x70,2,1.7,1 of 1,0x27,12,"drill dia 3.3 ground flat, 1 mm left under the hole"
 H-Assembly-jig/034_zn.nc,H-Assembly-jig,034,Sole plate,z-,652x502x10,16,4.0,1 of 1,630x480,10,
 H-Assembly-jig/035_zn.nc,H-Assembly-jig,035,sole body 1,z-,520x90x10,24,6.6,1 of 1,504x62,10,stepped block: outline first
 H-Datum-fixture/001_zn.nc,H-Datum-fixture,001,"Master, after welding",z-,520x450x355,26,12.6,1 of 1,508x438,355,drill after welding; no spot drill beside the tall block: start with three short pecks
@@ -549,12 +536,12 @@ H-Datum-fixture/007_zn.nc,H-Datum-fixture,007,Gauge pad0,z-,20x20x16,1,1.9,1 of 
 H-Datum-fixture/008_zn.nc,H-Datum-fixture,008,Gauge pad1,z-,20x20x16,1,1.9,1 of 1,0x0,16,
 H-Datum-fixture/009_zn.nc,H-Datum-fixture,009,Gauge pad2,z-,20x20x16,1,2.2,1 of 1,0x0,16,
 H-Datum-fixture/010_zn.nc,H-Datum-fixture,010,Round,z-,11.98x11.98x17,1,2.0,1 of 1,0x0,17,
-H-Datum-fixture/024_zn.nc,H-Datum-fixture,024,Gripper,z-,390x100x10,22,8.7,1 of 1,350x80,10,
+H-Datum-fixture/024_zn.nc,H-Datum-fixture,024,Gripper,z-,390x100x10,20,8.4,1 of 1,350x80,10,
 H-Datum-fixture/024_zp.nc,H-Datum-fixture,024,Gripper,z+,390x100x10,5,2.3,1 of 1,74x84,10,
 H-Datum-fixture/025_zn.nc,H-Datum-fixture,025,Vacuum reserve,z-,80x30x32,2,2.1,1 of 1,70x20,32,
-H-Datum-fixture/027_zp.nc,H-Datum-fixture,027,Driven extension,z+,72x220x20,8,3.1,1 of 1,85x57,20,
+H-Datum-fixture/027_zp.nc,H-Datum-fixture,027,Driven extension,z+,72x220x20,4,1.9,1 of 1,40x27,20,
 H-Datum-fixture/029_yp.nc,H-Datum-fixture,029,Bridge,y+,490x100x30,4,1.9,1 of 1,40x17,100,
-H-Datum-fixture/029_zn.nc,H-Datum-fixture,029,Bridge,z-,490x100x30,6,3.2,1 of 1,480x90,30,
+H-Datum-fixture/029_zn.nc,H-Datum-fixture,029,Bridge,z-,490x100x30,4,2.6,1 of 1,480x90,30,
 H-Datum-fixture/030_zn.nc,H-Datum-fixture,030,Sole plate,z-,532x482x10,14,3.9,1 of 1,508x438,10,
 H-Finger-jig/001_zn.nc,H-Finger-jig,001,base,z-,220x170x10,16,4.7,1 of 1,210x160,10,
 H-Finger-jig/002_zn.nc,H-Finger-jig,002,riser-68,z-,20x70x106,4,4.5,1 of 1,60x0,106,
@@ -571,16 +558,14 @@ H-Finger-jig/023_zp.nc,H-Finger-jig,023,blank1,z+,10x18x38,1,1.5,1 of 1,0x0,38,
 ,H-Finger-jig,025,mount stud1,z-,4x4x5,0,0.0,1 of 1,0x0,5,spigot dia 4 by hand or on the lathe
 H-Finger-jig/030_zn.nc,H-Finger-jig,030,Sole plate,z-,232x182x10,12,3.3,1 of 1,210x160,10,
 H-Finishing/001_xp.nc,H-Finishing,001,"Base, after welding",x+,390x540x195,6,2.5,1 of 1,266x24,390,drill after welding
-H-Finishing/001_zn.nc,H-Finishing,001,"Base, after welding",z-,390x540x195,26,9.2,1 of 1,528x378,195,drill after welding
+H-Finishing/001_zn.nc,H-Finishing,001,"Base, after welding",z-,390x540x195,12,5.5,1 of 1,528x378,195,drill after welding
 ,H-Finishing,001,"Base, after welding by hand",,390x540x195,6,24.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 H-Finishing/008_xn.nc,H-Finishing,008,Radial flexure,x-,20x40x31,2,2.5,1 of 1,16x1,20,stepped block: outline first
-H-Finishing/008_zn.nc,H-Finishing,008,Radial flexure,z-,20x40x31,1,1.6,1 of 1,0x0,31,stepped block: outline first
 H-Finishing/011_xp.nc,H-Finishing,011,Camera mount,x+,23x24x8,1,1.5,1 of 1,0x0,23,
 H-Finishing/011_zp.nc,H-Finishing,011,Camera mount,z+,23x24x8,2,1.7,1 of 1,14x12,8,
 H-Finishing/014_xp.nc,H-Finishing,014,Saddle,x+,36x36x20,1,2.4,1 of 1,0x0,36,
-H-Finishing/014_yp.nc,H-Finishing,014,Saddle,y+,36x36x20,2,2.0,1 of 1,6x8,36,
-H-Finishing/014_zp.nc,H-Finishing,014,Saddle,z+,36x36x20,4,3.6,1 of 1,20x24,20,
-H-Finishing/016_xp.nc,H-Finishing,016,Beam-1,x+,36x500x36,4,2.7,1 of 1,28x18,36,
+H-Finishing/014_yp.nc,H-Finishing,014,Saddle,y+,36x36x20,4,2.6,1 of 1,18x11,36,
+H-Finishing/014_zp.nc,H-Finishing,014,Saddle,z+,36x36x20,2,1.9,1 of 1,20x20,20,
 H-Finishing/016_zn.nc,H-Finishing,016,Beam-1,z-,36x500x36,16,6.9,1 of 1,488x27,36,
 H-Finishing/017_xn.nc,H-Finishing,017,Beam1,x-,36x500x36,2,2.1,1 of 1,28x18,36,
 H-Finishing/017_xp.nc,H-Finishing,017,Beam1,x+,36x500x36,4,1.9,1 of 1,10x19,36,
@@ -599,13 +584,12 @@ H-Form-press/007_zn.nc,H-Form-press,007,Side datum,z-,6x180x3,2,1.9,1 of 1,80x0,
 H-Form-press/010_yn.nc,H-Form-press,010,Cheek,y-,42x8x19,2,2.0,1 of 1,26x0,8,
 H-Form-press/013_zn.nc,H-Form-press,013,Rear fence,z-,65x6x43,2,1.8,1 of 1,60x0,43,
 H-Form-press/019_xp.nc,H-Form-press,019,Axis pedestal,x+,45x550x160,6,2.3,1 of 1,414x24,45,
-H-Form-press/019_zn.nc,H-Form-press,019,Axis pedestal,z-,45x550x160,18,9.3,1 of 1,540x35,160,
+H-Form-press/019_zn.nc,H-Form-press,019,Axis pedestal,z-,45x550x160,4,6.4,1 of 1,269x32,160,
 H-Form-press/020_yp.nc,H-Form-press,020,Vacuum platen,y+,91x142x31,1,1.5,1 of 1,0x0,142,stepped block: outline first
 H-Form-press/020_zn.nc,H-Form-press,020,Vacuum platen,z-,91x142x31,14,6.9,1 of 1,117x60,31,stepped block: outline first
 H-Form-press/023_zn.nc,H-Form-press,023,Z guide,z-,5x30x16,2,1.9,1 of 1,13x0,16,
 H-Form-press/024_zn.nc,H-Form-press,024,Z slide,z-,35x24x31,2,2.1,1 of 1,22x0,31,
 H-Form-press/026_xn.nc,H-Form-press,026,Reach,x-,25x285x25,4,3.0,1 of 1,190x0,25,
-H-Form-press/026_zn.nc,H-Form-press,026,Reach,z-,25x285x25,2,2.0,1 of 1,32x0,25,
 H-Form-press/027_xn.nc,H-Form-press,027,Bridge,x-,125x50x25,2,3.8,1 of 1,40x0,125,
 H-Form-press/027_zn.nc,H-Form-press,027,Bridge,z-,125x50x25,6,3.7,1 of 1,45x30,25,
 H-Form-press/028_zp.nc,H-Form-press,028,Ram,z+,35x110x53,2,3.9,1 of 1,70x14,53,
@@ -614,7 +598,7 @@ H-Form-press/030_zn.nc,H-Form-press,030,Guide 55,z-,10x120x74,3,1.9,1 of 1,110x0
 H-Form-press/031_yp.nc,H-Form-press,031,Piston,y+,24x80x44,2,2.1,1 of 1,20x1,80,
 H-Form-press/031_zp.nc,H-Form-press,031,Piston,z+,24x80x44,2,1.9,1 of 1,70x14,44,
 H-Form-press/035_yp.nc,H-Form-press,035,Crown,y+,180x140x30,4,1.9,1 of 1,12x20,140,
-H-Form-press/035_zn.nc,H-Form-press,035,Crown,z-,180x140x30,20,10.0,1 of 1,171x128,30,
+H-Form-press/035_zn.nc,H-Form-press,035,Crown,z-,180x140x30,18,9.0,1 of 1,171x128,30,
 H-Form-press/037_zn.nc,H-Form-press,037,Sole plate,z-,422x812x10,20,5.7,1 of 1,785x398,10,
 H-Form-press/038_zn.nc,H-Form-press,038,Land 39 Web,z-,48x47.6x116,2,3.6,1 of 1,38x38,116,
 H-Form-press/039_zn.nc,H-Form-press,039,Land 39 Web,z-,48x47.6x116,2,3.6,1 of 1,38x38,116,
@@ -623,14 +607,13 @@ H-Form-press/041_zn.nc,H-Form-press,041,Land 39 Web,z-,84x47.6x116,2,3.6,1 of 1,
 H-Mill-drill/001_zn.nc,H-Mill-drill,001,Bed,z-,900x580x12,12,4.2,1 of 2,888x91,12,"one hole of 5 mm more than on the drawing, for the pin"
 H-Mill-drill/001_zn_2.nc,H-Mill-drill,001,Bed,z-,900x580x12,11,3.9,2 of 2,888x477,12,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 H-Mill-drill/001_zp.nc,H-Mill-drill,001,Bed,z+,900x580x12,18,5.4,1 of 1,486x371,12,
-H-Mill-drill/002_zn.nc,H-Mill-drill,002,"Captive pan, after welding",z-,490x375x30,28,6.2,1 of 1,229x305,30,drill after welding
 H-Mill-drill/002_zp.nc,H-Mill-drill,002,"Captive pan, after welding",z+,490x375x30,18,4.1,1 of 1,486x371,30,drill after welding
 H-Mill-drill/005_yn.nc,H-Mill-drill,005,Saddle,y-,430x168x12,4,1.9,1 of 1,167x4,168,
 H-Mill-drill/005_yp.nc,H-Mill-drill,005,Saddle,y+,430x168x12,4,1.9,1 of 1,132x4,168,
-H-Mill-drill/005_zn.nc,H-Mill-drill,005,Saddle,z-,430x168x12,34,9.3,1 of 1,418x156,12,
+H-Mill-drill/005_zn.nc,H-Mill-drill,005,Saddle,z-,430x168x12,19,5.3,1 of 1,306x135,12,
 H-Mill-drill/008_yn.nc,H-Mill-drill,008,Table,y-,266x168x20,4,1.9,1 of 1,40x12,168,
-H-Mill-drill/008_zn.nc,H-Mill-drill,008,Table,z-,266x168x20,24,8.8,1 of 1,257x160,20,
-H-Mill-drill/008_zp.nc,H-Mill-drill,008,Table,z+,266x168x20,2,1.9,1 of 1,0x18,20,
+H-Mill-drill/008_zn.nc,H-Mill-drill,008,Table,z-,266x168x20,17,6.2,1 of 1,254x158,20,
+H-Mill-drill/008_zp.nc,H-Mill-drill,008,Table,z+,266x168x20,2,1.9,1 of 1,0x24,20,
 H-Mill-drill/009_zn.nc,H-Mill-drill,009,Rear key,z-,35x7x9,2,1.9,1 of 1,15x0,9,
 H-Mill-drill/010_zn.nc,H-Mill-drill,010,Datum,z-,10x130x10,3,2.4,1 of 1,120x0,10,
 H-Mill-drill/011_zp.nc,H-Mill-drill,011,Spring clamp,z+,12x148x10,2,1.5,1 of 1,29x3,10,
@@ -659,12 +642,13 @@ H-Mill-drill/024_yp.nc,H-Mill-drill,024,Mist free air jet,y+,10x10x20,1,1.5,1 of
 H-Mill-drill/027_xp.nc,H-Mill-drill,027,Column web-1,x+,8x70x388,2,1.6,1 of 1,29x0,8,
 H-Mill-drill/027_yn.nc,H-Mill-drill,027,Column web-1,y-,8x70x388,6,5.9,1 of 1,380x0,70,
 H-Mill-drill/028_yn.nc,H-Mill-drill,028,Column web1,y-,8x70x388,6,5.9,1 of 1,380x0,70,
-H-Mill-drill/029_yn.nc,H-Mill-drill,029,Column face,y-,100x10x388,20,6.3,1 of 1,380x92,10,
+H-Mill-drill/029_yn.nc,H-Mill-drill,029,Column face,y-,100x10x388,12,4.0,1 of 1,380x92,10,
 H-Mill-drill/029_yp.nc,H-Mill-drill,029,Column face,y+,100x10x388,4,1.9,1 of 1,112x11,10,
 H-Mill-drill/030_zn.nc,H-Mill-drill,030,Sole plate,z-,912x592x10,12,3.6,1 of 2,888x111,10,"one hole of 5 mm more than on the drawing, for the pin"
 H-Mill-drill/030_zn_2.nc,H-Mill-drill,030,Sole plate,z-,912x592x10,11,3.4,2 of 2,888x457,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Mill-drill/031_xn.nc,H-Mill-drill,031,Ram,x-,72x152x101,2,2.8,1 of 1,4x8,72,stepped block: outline first
 H-Mill-drill/031_yn.nc,H-Mill-drill,031,Ram,y-,72x152x101,4,2.0,1 of 1,37x46,152,stepped block: outline first
-H-Mill-drill/031_yp.nc,H-Mill-drill,031,Ram,y+,72x152x101,7,7.9,1 of 1,34x53,152,stepped block: outline first
+H-Mill-drill/031_yp.nc,H-Mill-drill,031,Ram,y+,72x152x101,3,2.3,1 of 1,34x29,152,stepped block: outline first
 H-Mill-drill/032_zn.nc,H-Mill-drill,032,Drill spindle housing,z-,40x40x33,6,4.9,1 of 1,30x30,33,
 H-Mill-drill/032_zp.nc,H-Mill-drill,032,Drill spindle housing,z+,40x40x33,2,2.4,1 of 1,0x0,33,
 H-Polymer/001_zn.nc,H-Polymer,001,"frame, after welding",z-,610x580x398,16,8.3,1 of 2,598x265,398,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
@@ -681,9 +665,6 @@ H-Polymer/011_zp.nc,H-Polymer,011,stem1,z+,10x60x55,2,1.9,1 of 1,50x0,55,
 H-Polymer/019_xp.nc,H-Polymer,019,sliding barrel,x+,18x18x120,2,2.0,1 of 1,10x3,18,
 H-Polymer/019_yn.nc,H-Polymer,019,sliding barrel,y-,18x18x120,2,2.0,1 of 1,8x7,18,
 H-Polymer/019_zp.nc,H-Polymer,019,sliding barrel,z+,18x18x120,1,1.6,1 of 1,0x0,120,
-H-Polymer/022_zn.nc,H-Polymer,022,truck-1,z-,28x44x12,2,1.6,1 of 1,28x18,12,
-H-Polymer/022_zp.nc,H-Polymer,022,truck-1,z+,28x44x12,4,1.9,1 of 1,17x18,12,
-H-Polymer/023_zn.nc,H-Polymer,023,truck1,z-,28x44x12,2,1.6,1 of 1,28x18,12,
 H-Polymer/025_yn.nc,H-Polymer,025,back,y-,354x6x390,4,1.6,1 of 1,0x292,6,
 H-Polymer/026_yp.nc,H-Polymer,026,header,y+,342x4x130,4,1.6,1 of 1,279x0,4,
 H-Polymer/027_zn.nc,H-Polymer,027,lid,z-,360x580x6,12,2.7,1 of 1,519x334,6,
@@ -715,13 +696,12 @@ H-Polymer/041_zn.nc,H-Polymer,041,Corner block header lid 1,z-,24x12x12,1,1.4,1 
 H-Polymer/042_yp.nc,H-Polymer,042,Corner block header lid 2,y+,24x12x12,2,1.6,1 of 1,14x0,12,
 H-Polymer/042_zn.nc,H-Polymer,042,Corner block header lid 2,z-,24x12x12,1,1.4,1 of 1,0x0,12,
 H-Stock-saw/001_zn.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,35,14.4,1 of 2,688x248,250,drill after welding; no spot drill beside the tall block: start with three short pecks
-H-Stock-saw/001_zn_2.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,15,7.3,2 of 2,688x259,250,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Stock-saw/001_zn_2.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,14,6.9,2 of 2,688x259,250,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 H-Stock-saw/003_zn.nc,H-Stock-saw,003,Way-212,z-,42x260x106,8,8.9,1 of 1,248x30,106,
 H-Stock-saw/004_zn.nc,H-Stock-saw,004,Way160,z-,42x260x106,8,8.9,1 of 1,248x30,106,
-H-Stock-saw/005_zn.nc,H-Stock-saw,005,Cassette,z-,478x150x14,22,6.3,1 of 1,462x143,14,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
+H-Stock-saw/005_zn.nc,H-Stock-saw,005,Cassette,z-,478x150x14,18,5.6,1 of 1,462x143,14,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
 H-Stock-saw/005_zp.nc,H-Stock-saw,005,Cassette,z+,478x150x14,1,1.5,1 of 1,0x0,14,
-H-Stock-saw/006_xn.nc,H-Stock-saw,006,Tow beam,x-,30x320x22,4,2.6,1 of 1,40x14,30,
-H-Stock-saw/006_zp.nc,H-Stock-saw,006,Tow beam,z+,30x320x22,2,1.9,1 of 1,22x20,22,
+H-Stock-saw/006_xn.nc,H-Stock-saw,006,Tow beam,x-,30x320x22,4,2.8,1 of 1,21x13,30,
 H-Stock-saw/008_zn.nc,H-Stock-saw,008,Strike,z-,50x8x10,2,2.0,1 of 1,42x0,10,
 H-Stock-saw/009_zn.nc,H-Stock-saw,009,Insert-234,z-,49x38x14,8,3.4,1 of 1,42x24,14,
 H-Stock-saw/010_zn.nc,H-Stock-saw,010,Insert-177,z-,397x38x14,15,5.1,1 of 1,390x13,14,
@@ -735,11 +715,10 @@ H-Stock-saw/020_zn.nc,H-Stock-saw,020,Index finger,z-,6x18x21.5,2,1.9,1 of 1,13x
 H-Stock-saw/027_zn.nc,H-Stock-saw,027,Sole plate,z-,712x602x10,10,3.2,1 of 2,688x38,10,"one hole of 5 mm more than on the drawing, for the pin"
 H-Stock-saw/027_zn_2.nc,H-Stock-saw,027,Sole plate,z-,712x602x10,9,2.9,2 of 2,688x460,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 H-Turning/001_yn.nc,H-Turning,001,"Column, after welding",y-,350x270x365,10,3.7,1 of 1,328x88,270,drill after welding
-H-Turning/001_zn.nc,H-Turning,001,"Column, after welding",z-,350x270x365,48,23.9,1 of 1,338x258,365,"drill after welding; drill dia 4.2 ground flat, 1.5 mm left under the hole; no spot drill beside the tall block: start with three short pecks; slim chuck extension"
+H-Turning/001_zn.nc,H-Turning,001,"Column, after welding",z-,350x270x365,44,21.8,1 of 1,338x258,365,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
 H-Turning/001_zp.nc,H-Turning,001,"Column, after welding",z+,350x270x365,6,3.0,1 of 1,39x38,365,drill after welding
 H-Turning/003_xn.nc,H-Turning,003,Ram,x-,32x32x81,4,4.2,1 of 1,39x21,32,
 H-Turning/003_zn.nc,H-Turning,003,Ram,z-,32x32x81,2,1.9,1 of 1,22x22,81,
-H-Turning/003_zp.nc,H-Turning,003,Ram,z+,32x32x81,1,1.7,1 of 1,0x0,81,
 H-Turning/004_zn.nc,H-Turning,004,Cassette seat,z-,50x50x10,6,2.7,1 of 1,40x40,10,"drill dia 3.3 ground flat, 1 mm left under the hole"
 H-Turning/005_zn.nc,H-Turning,005,Catch cup,z-,50x50x9,8,3.2,1 of 1,40x40,9,
 H-Turning/006_zn.nc,H-Turning,006,Photogate collar,z-,50x50x2,4,1.8,1 of 1,28x28,2,
@@ -779,7 +758,6 @@ L-Dispatch-station/006_xp.nc,L-Dispatch-station,006,Stop -510,x+,128x8x20,2,1.7,
 L-Dispatch-station/007_xn.nc,L-Dispatch-station,007,Stop -368,x-,128x8x20,2,1.7,1 of 1,12x0,128,
 L-Dispatch-station/007_xp.nc,L-Dispatch-station,007,Stop -368,x+,128x8x20,2,1.7,1 of 1,12x0,128,
 L-Dispatch-station/012_xn.nc,L-Dispatch-station,012,Rail bed,x-,120x335x6,2,1.7,1 of 1,165x0,120,
-L-Dispatch-station/012_zn.nc,L-Dispatch-station,012,Rail bed,z-,120x335x6,10,3.0,1 of 1,315x42,6,
 L-Dispatch-station/014_xp.nc,L-Dispatch-station,014,Beam -80,x+,20x335x20,3,1.7,1 of 1,31x11,20,
 L-Dispatch-station/014_zn.nc,L-Dispatch-station,014,Beam -80,z-,20x335x20,6,3.1,1 of 1,322x9,20,
 L-Dispatch-station/015_xn.nc,L-Dispatch-station,015,Beam 60,x-,20x335x20,2,2.0,1 of 1,165x0,20,
@@ -791,8 +769,8 @@ L-Dispatch-station/023_zn.nc,L-Dispatch-station,023,Land 17 Raised insert,z-,48x
 L-Dispatch-station/024_zn.nc,L-Dispatch-station,024,Land 17 Raised insert,z-,48x48x116,2,3.6,1 of 1,38x38,116,
 L-Dispatch-station/025_zn.nc,L-Dispatch-station,025,Land 17 Raised insert,z-,48x48x116,2,3.6,1 of 1,38x38,116,
 L-Dispatch-station/026_zn.nc,L-Dispatch-station,026,Land 17 Raised insert,z-,48x48x116,2,3.6,1 of 1,38x38,116,
-L-Issue-rack/001_zn.nc,L-Issue-rack,001,plate,z-,760x500x7,38,8.8,1 of 2,748x204,7,
-L-Issue-rack/001_zn_2.nc,L-Issue-rack,001,plate,z-,760x500x7,10,3.1,2 of 2,748x284,7,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+L-Issue-rack/001_zn.nc,L-Issue-rack,001,plate,z-,760x500x7,22,5.6,1 of 2,748x199,7,
+L-Issue-rack/001_zn_2.nc,L-Issue-rack,001,plate,z-,760x500x7,10,3.1,2 of 2,748x289,7,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 L-Issue-rack/001_zp.nc,L-Issue-rack,001,plate,z+,760x500x7,4,2.0,1 of 2,690x30,7,
 L-Issue-rack/001_zp_2.nc,L-Issue-rack,001,plate,z+,760x500x7,2,1.6,2 of 2,30x460,7,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 L-Issue-rack/005_yn.nc,L-Issue-rack,005,pan,y-,360x120x23,2,1.6,1 of 1,42x0,120,stepped block: outline first
@@ -800,15 +778,11 @@ L-Issue-rack/005_zp.nc,L-Issue-rack,005,pan,z+,360x120x23,15,3.7,1 of 1,350x110,
 L-Issue-rack/010_xn.nc,L-Issue-rack,010,vacuum manifold,x-,60x40x18,2,1.6,1 of 1,30x0,60,
 L-Issue-rack/010_yp.nc,L-Issue-rack,010,vacuum manifold,y+,60x40x18,1,1.4,1 of 1,0x0,40,
 L-Issue-rack/014_xn.nc,L-Issue-rack,014,post-350_-305,x-,40x40x338,3,1.8,1 of 1,17x15,40,
-L-Issue-rack/014_zn.nc,L-Issue-rack,014,post-350_-305,z-,40x40x338,2,1.6,1 of 1,30x30,338,
 L-Issue-rack/015_yp.nc,L-Issue-rack,015,post-350_155,y+,40x40x338,3,1.8,1 of 1,39x15,40,
-L-Issue-rack/015_zn.nc,L-Issue-rack,015,post-350_155,z-,40x40x338,2,1.6,1 of 1,30x30,338,
 L-Issue-rack/015_zp.nc,L-Issue-rack,015,post-350_155,z+,40x40x338,2,1.7,1 of 1,30x30,338,
 L-Issue-rack/016_xp.nc,L-Issue-rack,016,post310_-305,x+,40x40x338,3,1.8,1 of 1,24x17,40,
-L-Issue-rack/016_zn.nc,L-Issue-rack,016,post310_-305,z-,40x40x338,2,1.6,1 of 1,30x30,338,
 L-Issue-rack/016_zp.nc,L-Issue-rack,016,post310_-305,z+,40x40x338,2,1.7,1 of 1,30x30,338,
 L-Issue-rack/017_xp.nc,L-Issue-rack,017,post310_155,x+,40x40x338,3,1.7,1 of 1,19x21,40,
-L-Issue-rack/017_zn.nc,L-Issue-rack,017,post310_155,z-,40x40x338,2,1.6,1 of 1,30x30,338,
 L-Issue-rack/017_zp.nc,L-Issue-rack,017,post310_155,z+,40x40x338,2,1.7,1 of 1,30x30,338,
 L-Issue-rack/020_zn.nc,L-Issue-rack,020,"bridge, after welding",z-,700x231x62,6,4.1,1 of 1,431x221,62,drill after welding
 L-Issue-rack/020_zp.nc,L-Issue-rack,020,"bridge, after welding",z+,700x231x62,3,1.9,1 of 1,18x17,62,drill after welding
@@ -817,10 +791,8 @@ L-Issue-rack/021_zn_2.nc,L-Issue-rack,021,Sole plate,z-,772x512x10,10,3.2,2 of 2
 L-Lot-gate/001_zn.nc,L-Lot-gate,001,"Foot, after welding",z-,220x400x248,37,13.2,1 of 1,390x210,248,drill after welding; no spot drill beside the tall block: start with three short pecks
 L-Lot-gate/007_xn.nc,L-Lot-gate,007,Tie,x-,140x50x6,2,1.7,1 of 1,23x0,140,
 L-Lot-gate/007_yn.nc,L-Lot-gate,007,Tie,y-,140x50x6,2,2.7,1 of 1,50x0,50,
-L-Lot-gate/007_zn.nc,L-Lot-gate,007,Tie,z-,140x50x6,2,1.6,1 of 1,60x35,6,
 L-Lot-gate/008_xn.nc,L-Lot-gate,008,Guide support,x-,105x330x6,2,1.7,1 of 1,163x0,105,
 L-Lot-gate/008_yn.nc,L-Lot-gate,008,Guide support,y-,105x330x6,2,1.7,1 of 1,50x0,330,
-L-Lot-gate/008_zn.nc,L-Lot-gate,008,Guide support,z-,105x330x6,10,3.0,1 of 1,315x60,6,
 L-Lot-gate/011_zn.nc,L-Lot-gate,011,Top rail -90,z-,20x380x24,4,2.5,1 of 1,350x0,24,
 L-Lot-gate/012_xn.nc,L-Lot-gate,012,Top rail 70,x-,20x380x24,8,3.7,1 of 1,363x17,20,
 L-Lot-gate/012_zn.nc,L-Lot-gate,012,Top rail 70,z-,20x380x24,3,2.2,1 of 1,340x0,24,
@@ -834,7 +806,7 @@ L-Lot-gate/020_zp.nc,L-Lot-gate,020,Land 21 Strain bridge 111 -520,z+,12x18x22,1
 L-Lot-gate/021_zp.nc,L-Lot-gate,021,Land 22 Strain bridge 111 -390,z+,12x18x22,1,1.4,1 of 1,0x0,22,
 L-Recovery-bench/001_zn.nc,L-Recovery-bench,001,"Deck, after welding",z-,690x600x377,9,5.2,1 of 3,678x0,377,drill after welding
 L-Recovery-bench/001_zn_2.nc,L-Recovery-bench,001,"Deck, after welding",z-,690x600x377,29,14.4,2 of 3,474x463,377,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
-L-Recovery-bench/001_zn_3.nc,L-Recovery-bench,001,"Deck, after welding",z-,690x600x377,15,7.2,3 of 3,678x197,377,"drill after welding; no spot drill beside the tall block: start with three short pecks; zero in a hole of an earlier set-up, part turned by 180 degrees"
+L-Recovery-bench/001_zn_3.nc,L-Recovery-bench,001,"Deck, after welding",z-,690x600x377,11,5.9,3 of 3,678x125,377,"drill after welding; no spot drill beside the tall block: start with three short pecks; zero in a hole of an earlier set-up, part turned by 180 degrees"
 L-Recovery-bench/005_zn.nc,L-Recovery-bench,005,Grade liner,z-,120x120x8,16,4.9,1 of 1,94x92,8,
 L-Recovery-bench/006_zn.nc,L-Recovery-bench,006,Reuse liner,z-,120x120x8,16,4.9,1 of 1,94x92,8,
 L-Recovery-bench/007_zn.nc,L-Recovery-bench,007,6061 liner,z-,120x120x8,14,4.4,1 of 1,94x92,8,
@@ -852,12 +824,11 @@ L-Recovery-bench/020_xn.nc,L-Recovery-bench,020,Reach,x-,56x244x20,4,3.6,1 of 1,
 L-Recovery-bench/020_xp.nc,L-Recovery-bench,020,Reach,x+,56x244x20,1,2.0,1 of 1,0x0,56,
 L-Recovery-bench/020_zp.nc,L-Recovery-bench,020,Reach,z+,56x244x20,2,1.9,1 of 1,60x44,20,
 L-Recovery-bench/021_xp.nc,L-Recovery-bench,021,Drive bridge,x+,72x12x20,1,1.5,1 of 1,0x0,72,
-L-Recovery-bench/021_yn.nc,L-Recovery-bench,021,Drive bridge,y-,72x12x20,2,1.6,1 of 1,24x0,12,
 L-Recovery-bench/021_zp.nc,L-Recovery-bench,021,Drive bridge,z+,72x12x20,2,1.6,1 of 1,9x6,20,
-L-Recovery-bench/023_zp.nc,L-Recovery-bench,023,Y saddle,z+,70x76x20,6,5.0,1 of 1,60x58,20,
-L-Recovery-bench/024_xp.nc,L-Recovery-bench,024,Vertical rack,x+,20x44x118,8,7.4,1 of 1,49x34,20,
+L-Recovery-bench/023_zp.nc,L-Recovery-bench,023,Y saddle,z+,70x76x20,2,1.9,1 of 1,60x44,20,
+L-Recovery-bench/024_xp.nc,L-Recovery-bench,024,Vertical rack,x+,20x44x118,4,4.8,1 of 1,30x30,20,
 L-Recovery-bench/024_zp.nc,L-Recovery-bench,024,Vertical rack,z+,20x44x118,2,1.9,1 of 1,34x0,118,
-L-Recovery-bench/026_zp.nc,L-Recovery-bench,026,X saddle,z+,110x76x25,12,10.4,1 of 1,98x64,25,
+L-Recovery-bench/026_zp.nc,L-Recovery-bench,026,X saddle,z+,110x76x25,6,4.4,1 of 1,64x41,25,
 L-Recovery-bench/028_zn.nc,L-Recovery-bench,028,Sole plate,z-,702x617x10,10,3.2,1 of 2,678x111,10,"one hole of 5 mm more than on the drawing, for the pin"
 L-Recovery-bench/028_zn_2.nc,L-Recovery-bench,028,Sole plate,z-,702x617x10,9,2.9,2 of 2,678x476,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N01/005_xn.nc,N01,005,mast-1,x-,60x100x2436,17,5.1,1 of 3,960x0,60,
@@ -867,11 +838,7 @@ N01/007_xp.nc,N01,007,mast1,x+,60x100x2436,17,5.1,1 of 3,960x0,60,
 N01/007_xp_2.nc,N01,007,mast1,x+,60x100x2436,16,4.9,2 of 3,960x0,60,zero in a hole of an earlier set-up
 N01/007_xp_3.nc,N01,007,mast1,x+,60x100x2436,2,1.7,3 of 3,120x0,60,zero in a hole of an earlier set-up
 N01/011_yp.nc,N01,011,crosshead,y+,586x160x40,8,12.0,1 of 1,574x15,160,
-N01/011_zn.nc,N01,011,crosshead,z-,586x160x40,48,11.7,1 of 1,552x152,40,
-N01/017_xp.nc,N01,017,load shoe-1,x+,40x200x36,2,2.3,1 of 1,45x0,40,
-N01/017_zn.nc,N01,017,load shoe-1,z-,40x200x36,6,3.8,1 of 1,192x31,36,
-N01/018_xn.nc,N01,018,load shoe1,x-,40x200x36,2,2.3,1 of 1,45x0,40,
-N01/018_zn.nc,N01,018,load shoe1,z-,40x200x36,6,3.8,1 of 1,192x31,36,
+N01/011_zn.nc,N01,011,crosshead,z-,586x160x40,36,8.7,1 of 1,552x152,40,
 N01/019_yp.nc,N01,019,keeper toe-11,y+,86x8x9,2,1.9,1 of 1,78x0,8,
 N01/020_yn.nc,N01,020,keeper toe11,y-,86x8x9,7,3.6,1 of 1,78x0,8,
 N01/023_yn.nc,N01,023,kept foot,y-,86x184x28,9,3.5,1 of 1,78x18,184,
@@ -889,7 +856,7 @@ N01/032_zn.nc,N01,032,deck,z-,480x200x8,16,4.4,1 of 1,230x192,8,
 N01/033_xn.nc,N01,033,guided catch-1,x-,12x148x150,12,4.0,1 of 1,112x76,12,
 N01/033_xp.nc,N01,033,guided catch-1,x+,12x148x150,2,1.3,1 of 1,0x12,12,
 N01/033_zn.nc,N01,033,guided catch-1,z-,12x148x150,3,5.3,1 of 1,138x0,150,
-N01/034_xp.nc,N01,034,guided catch1,x+,12x148x150,18,5.5,1 of 1,136x134,12,
+N01/034_xp.nc,N01,034,guided catch1,x+,12x148x150,17,5.3,1 of 1,136x134,12,
 N01/034_zn.nc,N01,034,guided catch1,z-,12x148x150,1,2.7,1 of 1,0x0,150,
 N01/036_zp.nc,N01,036,Land 34 keeper toe-11,z+,29.24x12x250,2,1.6,1 of 1,19x0,250,
 N01/037_zp.nc,N01,037,Land 34 keeper toe-11,z+,29.24x12x250,2,1.6,1 of 1,19x0,250,
@@ -909,7 +876,6 @@ N01/045_zn_2.nc,N01,045,Rail bar 1,z-,1210x40x10,6,3.4,2 of 2,270x30,10,zero in 
 N01/046_zn.nc,N01,046,Rail bar 2,z-,1210x40x10,18,6.3,1 of 2,930x30,10,
 N01/046_zn_2.nc,N01,046,Rail bar 2,z-,1210x40x10,6,3.4,2 of 2,270x30,10,zero in a hole of an earlier set-up
 N01/048_zn.nc,N01,048,Stop lug,z-,30x60x32,2,1.9,1 of 1,50x20,32,
-N01/049_xn.nc,N01,049,Fork drive plate,x-,100x100x10,2,1.7,1 of 1,45x0,100,
 N01/049_xp.nc,N01,049,Fork drive plate,x+,100x100x10,2,1.7,1 of 1,45x0,100,
 N01/050_zn.nc,N01,050,Gearbox pad,z-,96x100x5,6,2.4,1 of 1,90x86,5,
 N01/052_yp.nc,N01,052,Lift motor adapter,y+,100x12x100,11,11.3,1 of 1,70x70,12,
@@ -935,11 +901,9 @@ N01/066_zp.nc,N01,066,Idler cheek1 inner,z+,10x34x34,2,1.7,1 of 1,24x0,34,
 N01/068_yn.nc,N01,068,Belt clamp1,y-,116x12x40,2,1.7,1 of 1,42x30,12,
 N01/069_yn.nc,N01,069,Clamp packer1,y-,52x8.5x40,2,1.7,1 of 1,42x30,8,
 N01/069_yp.nc,N01,069,Clamp packer1,y+,52x8.5x40,4,2.1,1 of 1,42x15,8,
-N01/071_yn.nc,N01,071,Jaw arm foot-1,y-,45x46x8,2,1.6,1 of 1,40x0,46,
 N01/071_zn.nc,N01,071,Jaw arm foot-1,z-,45x46x8,6,2.8,1 of 1,35x20,8,
 N01/072_xn.nc,N01,072,Jaw arm-1,x-,12x60x79,2,1.6,1 of 1,10x0,12,
 N01/072_zn.nc,N01,072,Jaw arm-1,z-,12x60x79,4,3.9,1 of 1,48x3,79,
-N01/074_yn.nc,N01,074,Jaw arm foot1,y-,45x46x8,2,1.6,1 of 1,40x0,46,
 N01/074_zn.nc,N01,074,Jaw arm foot1,z-,45x46x8,6,2.8,1 of 1,35x20,8,
 N01/075_xp.nc,N01,075,Jaw arm1,x+,12x60x79,2,1.6,1 of 1,24x0,12,
 N01/075_zn.nc,N01,075,Jaw arm1,z-,12x60x79,4,3.9,1 of 1,34x2,79,
@@ -981,7 +945,7 @@ N02/027_yn.nc,N02,027,Latch arm,y-,16x6x73,1,1.5,1 of 1,0x0,6,
 N02/027_yp.nc,N02,027,Latch arm,y+,16x6x73,1,1.6,1 of 1,0x0,6,"drill dia 2.05 ground flat, 0.95 mm left under the hole"
 N02/028_yp.nc,N02,028,Keeper tongue,y+,16x7x6,1,1.5,1 of 1,0x0,7,
 N02/029_zn.nc,N02,029,Sole plate,z-,502x242x10,14,3.6,1 of 1,480x220,10,
-N03/001_zn.nc,N03,001,"bed, after welding",z-,450x600x312,28,12.3,1 of 1,588x438,312,drill after welding; no spot drill beside the tall block: start with three short pecks
+N03/001_zn.nc,N03,001,"bed, after welding",z-,450x600x312,20,10.5,1 of 1,588x438,312,drill after welding; no spot drill beside the tall block: start with three short pecks
 ,N03,001,"bed, after welding by hand",,450x600x312,12,48.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 N03/002_zn.nc,N03,002,riser,z-,200x160x100,20,11.3,1 of 1,190x150,100,
 N03/003_zn.nc,N03,003,cassette,z-,212x170x6,31,8.1,1 of 1,190x150,6,
@@ -1011,18 +975,18 @@ N03/029_xn.nc,N03,029,bridge body 2,x-,334x38x45,2,1.7,1 of 1,35x28,334,stepped 
 N03/029_xp.nc,N03,029,bridge body 2,x+,334x38x45,2,1.7,1 of 1,32x26,334,stepped block: outline first
 N03/029_yp.nc,N03,029,bridge body 2,y+,334x38x45,4,2.2,1 of 1,30x15,38,stepped block: outline first
 N03/029_zn.nc,N03,029,bridge body 2,z-,334x38x45,4,3.2,1 of 1,35x14,45,stepped block: outline first
-N03/029_zp.nc,N03,029,bridge body 2,z+,334x38x45,7,3.4,1 of 1,142x25,45,stepped block: outline first
+N03/029_zp.nc,N03,029,bridge body 2,z+,334x38x45,5,2.6,1 of 1,142x13,45,stepped block: outline first
 N04/001_zn.nc,N04,001,base,z-,760x600x8,22,6.1,1 of 2,748x280,8,
 N04/001_zn_2.nc,N04,001,base,z-,760x600x8,16,4.8,2 of 2,748x309,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N04/001_zp.nc,N04,001,base,z+,760x600x8,4,2.4,1 of 1,394x394,8,
-N04/002_xp.nc,N04,002,drive pedestal,x+,50x530x62,2,1.6,1 of 1,10x0,50,
-N04/002_zn.nc,N04,002,drive pedestal,z-,50x530x62,20,7.6,1 of 1,520x40,62,
+N04/002_xp.nc,N04,002,drive pedestal,x+,50x530x62,2,1.6,1 of 1,14x0,50,
+N04/002_zn.nc,N04,002,drive pedestal,z-,50x530x62,6,4.9,1 of 1,389x40,62,
 N04/006_zn.nc,N04,006,Y magnetic follower,z-,12x12x13,1,1.7,1 of 1,0x0,13,
 N04/007_zn.nc,N04,007,X magnetic follower,z-,12x12x13,1,1.7,1 of 1,0x0,13,
 N04/008_zn.nc,N04,008,track-85,z-,10x370x108,5,5.9,1 of 1,360x0,108,
 N04/009_zn.nc,N04,009,track75,z-,10x370x108,5,5.9,1 of 1,360x0,108,
-N04/010_zn.nc,N04,010,truck,z-,44x70x12,10,5.7,1 of 1,61x34,12,
-N04/010_zp.nc,N04,010,truck,z+,44x70x12,3,2.3,1 of 1,11x19,12,
+N04/010_zn.nc,N04,010,truck,z-,44x70x12,6,3.6,1 of 1,61x31,12,
+N04/010_zp.nc,N04,010,truck,z+,44x70x12,4,2.6,1 of 1,11x19,12,
 N04/011_yn.nc,N04,011,insert,y-,230x183x6,2,1.7,1 of 1,16x0,183,
 N04/011_zn.nc,N04,011,insert,z-,230x183x6,3,2.0,1 of 1,163x73,6,
 N04/015_xp.nc,N04,015,drawbar,x+,40x155x10,2,1.9,1 of 1,13x2,40,
@@ -1031,9 +995,8 @@ N04/017_yn.nc,N04,017,keeper,y-,36x3x10,2,1.9,1 of 1,16x0,3,
 N04/018_zn.nc,N04,018,datum-70,z-,8x6x4,1,1.6,1 of 1,0x0,4,
 N04/019_zn.nc,N04,019,datum70,z-,8x6x4,1,1.6,1 of 1,0x0,4,
 N04/020_zn.nc,N04,020,short datum,z-,6x10x4,1,1.6,1 of 1,0x0,4,
-N04/024_zn.nc,N04,024,platen,z-,225x84x20,5,3.1,1 of 1,195x60,20,
-N04/026_xp.nc,N04,026,column,x+,35x100x240,2,2.1,1 of 1,26x0,35,
-N04/026_zn.nc,N04,026,column,z-,35x100x240,4,1.9,1 of 1,16x26,240,
+N04/024_zn.nc,N04,024,platen,z-,225x84x20,3,2.2,1 of 1,150x60,20,
+N04/026_zn.nc,N04,026,column,z-,35x100x240,4,2.0,1 of 1,16x26,240,
 N04/026_zp.nc,N04,026,column,z+,35x100x240,2,1.6,1 of 1,88x22,240,
 N04/027_zn.nc,N04,027,tower,z-,60x40x390,2,1.7,1 of 1,0x20,390,
 N04/027_zp.nc,N04,027,tower,z+,60x40x390,2,1.6,1 of 1,50x30,390,
@@ -1047,12 +1010,12 @@ N05/001_zn.nc,N05,001,base,z-,420x200x12,30,8.6,1 of 1,410x190,12,"drill dia 3.3
 N05/002_zn.nc,N05,002,pillar-55,z-,18x18x108,3,4.4,1 of 1,10x10,108,
 N05/003_zn.nc,N05,003,pillar15,z-,18x18x108,3,4.4,1 of 1,10x10,108,
 N05/004_xn.nc,N05,004,web-1,x-,100x14x110,2,1.6,1 of 1,18x5,100,
-N05/004_zn.nc,N05,004,web-1,z-,100x14x110,4,4.4,1 of 1,68x0,110,
+N05/004_zn.nc,N05,004,web-1,z-,100x14x110,2,3.5,1 of 1,45x0,110,
 N05/005_xn.nc,N05,005,web1,x-,100x14x110,2,1.6,1 of 1,18x5,100,
 N05/005_yp.nc,N05,005,web1,y+,100x14x110,2,1.7,1 of 1,0x20,14,
-N05/005_zn.nc,N05,005,web1,z-,100x14x110,5,4.6,1 of 1,65x0,110,
+N05/005_zn.nc,N05,005,web1,z-,100x14x110,3,4.3,1 of 1,54x0,110,
 N05/009_yn.nc,N05,009,post,y-,320x14x136,6,2.7,1 of 1,180x28,14,
-N05/009_zn.nc,N05,009,post,z-,320x14x136,7,5.3,1 of 1,310x0,136,
+N05/009_zn.nc,N05,009,post,z-,320x14x136,2,3.9,1 of 1,155x0,136,
 N05/010_zn.nc,N05,010,stock-50collet,z-,14x14x40,1,1.6,1 of 1,0x0,40,stepped block: outline first
 N05/011_zn.nc,N05,011,stock0collet,z-,14x14x40,1,1.6,1 of 1,0x0,40,stepped block: outline first
 N05/012_zp.nc,N05,012,stock50bit,z+,6.6x6.6x24,1,2.5,1 of 1,0x0,24,
@@ -1074,7 +1037,7 @@ N05/027_xn.nc,N05,027,jaw2_-13,x-,34x5x6,1,1.6,1 of 1,0x0,34,
 N05/028_xn.nc,N05,028,jaw2_8,x-,34x5x6,1,1.6,1 of 1,0x0,34,
 N05/029_zn.nc,N05,029,N05sparecollet,z-,14x14x16,1,1.6,1 of 1,0x0,16,
 N05/029_zp.nc,N05,029,N05sparecollet,z+,14x14x16,1,1.6,1 of 1,0x0,16,
-N05/031_yp.nc,N05,031,magazine,y+,160x12x16,9,3.6,1 of 1,150x1,12,
+N05/031_yp.nc,N05,031,magazine,y+,160x12x16,6,2.6,1 of 1,121x0,12,
 N05/032_xn.nc,N05,032,comb,x-,38x136x16,6,4.3,1 of 1,121x0,38,
 N05/032_zn.nc,N05,032,comb,z-,38x136x16,2,1.7,1 of 1,0x28,16,
 N05/033_zn.nc,N05,033,stock-50flange,z-,26x26x10,1,1.8,1 of 1,0x0,10,
@@ -1087,25 +1050,25 @@ N05/039_zn_2.nc,N05,039,Deck extension,z-,1170x230x12,7,3.2,2 of 2,268x200,12,ze
 N05/040_zn.nc,N05,040,Sole plate,z-,1602x242x10,31,8.3,1 of 2,955x190,10,
 N05/040_zn_2.nc,N05,040,Sole plate,z-,1602x242x10,7,2.9,2 of 2,625x0,10,zero in a hole of an earlier set-up
 N05/041_zn.nc,N05,041,Feed slide,z-,150x102x4,4,1.4,1 of 1,30x30,4,
-N05/041_zp.nc,N05,041,Feed slide,z+,150x102x4,16,4.3,1 of 1,127x92,4,
+N05/041_zp.nc,N05,041,Feed slide,z+,150x102x4,10,3.0,1 of 1,117x72,4,
 N05/043_yp.nc,N05,043,Feed ram,y+,390x30x10,6,3.2,1 of 1,357x0,30,
 N05/043_zn.nc,N05,043,Feed ram,z-,390x30x10,2,1.7,1 of 1,28x0,10,
 N05/043_zp.nc,N05,043,Feed ram,z+,390x30x10,19,5.7,1 of 1,360x0,10,"drill dia 2.5 ground flat, 1 mm left under the hole"
 N05/045_zn.nc,N05,045,Feed post,z-,40x12x24,2,1.6,1 of 1,30x0,24,
 N05/045_zp.nc,N05,045,Feed post,z+,40x12x24,2,1.6,1 of 1,30x0,24,
 N05/046_zn.nc,N05,046,Feed motor plate,z-,60x60x8,2,1.6,1 of 1,30x0,8,
-N06/001_zn.nc,N06,001,Bed,z-,470x600x10,76,16.7,1 of 1,589x458,10,
+N06/001_zn.nc,N06,001,Bed,z-,470x600x10,44,11.4,1 of 1,589x458,10,
 N06/004_zn.nc,N06,004,"Bin floor-1, after welding",z-,99x120x100,4,2.1,1 of 1,55x75,100,drill after welding
 N06/005_zn.nc,N06,005,"Bin floor1, after welding",z-,99x120x100,4,2.1,1 of 1,55x75,100,drill after welding
 N06/008_zn.nc,N06,008,Optical pedestal,z-,44x60x50,6,4.4,1 of 1,50x34,50,
 N06/010_xn.nc,N06,010,Runner-1,x-,40x175x20,2,2.0,1 of 1,20x9,40,
 N06/010_xp.nc,N06,010,Runner-1,x+,40x175x20,2,2.0,1 of 1,16x7,40,
-N06/010_zn.nc,N06,010,Runner-1,z-,40x175x20,5,3.4,1 of 1,50x28,20,
+N06/010_zn.nc,N06,010,Runner-1,z-,40x175x20,3,2.4,1 of 1,28x20,20,
 N06/010_zp.nc,N06,010,Runner-1,z+,40x175x20,2,2.0,1 of 1,42x0,20,
 N06/011_xn.nc,N06,011,Runner1,x-,40x175x20,2,2.0,1 of 1,16x7,40,
 N06/011_xp.nc,N06,011,Runner1,x+,40x175x20,4,2.5,1 of 1,40x10,40,
 N06/011_yp.nc,N06,011,Runner1,y+,40x175x20,2,2.0,1 of 1,6x6,175,
-N06/011_zn.nc,N06,011,Runner1,z-,40x175x20,5,3.4,1 of 1,50x28,20,
+N06/011_zn.nc,N06,011,Runner1,z-,40x175x20,3,2.4,1 of 1,29x20,20,
 N06/013_zn.nc,N06,013,Brush stand-1,z-,7x30x135,3,8.5,1 of 1,13x0,135,
 N06/014_zn.nc,N06,014,Brush stand1,z-,7x30x135,3,8.5,1 of 1,13x0,135,
 N06/015_zn.nc,N06,015,Brush spine,z-,218x12x10,2,1.6,1 of 1,211x0,10,
@@ -1117,7 +1080,7 @@ N06/025_zn.nc,N06,025,Land 38 Coupon,z-,48x40.8x116,2,3.6,1 of 1,38x31,116,
 N06/026_zn.nc,N06,026,Land 38 Coupon,z-,48x40.8x116,2,3.6,1 of 1,38x31,116,
 N06/027_zn.nc,N06,027,Land 38 Coupon,z-,48x40.8x116,2,3.6,1 of 1,38x31,116,
 N07/001_zn.nc,N07,001,bed,z-,810x570x8,18,5.3,1 of 2,798x269,8,
-N07/001_zn_2.nc,N07,001,bed,z-,810x570x8,28,7.3,2 of 2,798x289,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+N07/001_zn_2.nc,N07,001,bed,z-,810x570x8,26,6.9,2 of 2,798x289,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N07/001_zp.nc,N07,001,bed,z+,810x570x8,10,3.6,1 of 1,626x456,8,
 N07/002_zn.nc,N07,002,-1lower arm,z-,86x44x44,8,5.0,1 of 1,73x30,44,
 N07/003_zn.nc,N07,003,1lower arm,z-,86x44x44,8,5.0,1 of 1,73x30,44,
@@ -1131,7 +1094,7 @@ N07/034_zn.nc,N07,034,quill,z-,20x20x70,1,2.4,1 of 1,0x0,70,
 N07/039_zn.nc,N07,039,tower,z-,46x70x342,4,2.2,1 of 1,55x31,342,
 N07/039_zp.nc,N07,039,tower,z+,46x70x342,4,2.2,1 of 1,55x31,342,
 N07/040_yn.nc,N07,040,cross support,y-,316x70x38,2,1.6,1 of 1,8x0,70,
-N07/040_zn.nc,N07,040,cross support,z-,316x70x38,6,4.0,1 of 1,299x58,38,
+N07/040_zn.nc,N07,040,cross support,z-,316x70x38,4,2.8,1 of 1,31x55,38,
 N07/041_zn.nc,N07,041,Sole plate,z-,822x585x10,11,3.4,1 of 2,798x82,10,"one hole of 5 mm more than on the drawing, for the pin"
 N07/041_zn_2.nc,N07,041,Sole plate,z-,822x585x10,10,3.1,2 of 2,798x475,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N07/042_yn.nc,N07,042,payoff pedestal body 1,y-,60x30x148,1,1.4,1 of 1,0x0,30,stepped block: outline first
@@ -1145,8 +1108,8 @@ N08/002_zn.nc,N08,002,reel rack,z-,192x211x15,40,9.3,1 of 1,201x182,15,
 N08/003_yp.nc,N08,003,feeder shelf,y+,192x176x75,2,4.2,1 of 1,91x0,176,
 N08/003_zn.nc,N08,003,feeder shelf,z-,192x176x75,14,9.2,1 of 1,182x128,75,
 N08/005_zn.nc,N08,005,uplook mount,z-,26x36x91,3,4.0,1 of 1,26x16,91,
-N08/006_xp.nc,N08,006,draw carriage,x+,48x125x24,3,2.2,1 of 1,31x10,48,
-N08/006_zn.nc,N08,006,draw carriage,z-,48x125x24,10,6.5,1 of 1,115x38,24,
+N08/006_xp.nc,N08,006,draw carriage,x+,48x125x24,4,2.5,1 of 1,40x10,48,
+N08/006_zn.nc,N08,006,draw carriage,z-,48x125x24,6,3.2,1 of 1,115x38,24,
 N08/007_zn.nc,N08,007,runner base-1,z-,14x450x114,8,5.2,1 of 1,440x0,114,
 N08/008_zn.nc,N08,008,runner base1,z-,14x450x114,8,5.2,1 of 1,440x0,114,
 N08/017_zn.nc,N08,017,cantilever,z-,48x220x9,8,4.5,1 of 1,208x38,9,
@@ -1165,14 +1128,10 @@ N08/027_xn.nc,N08,027,skid1,x-,12x145x27,2,1.7,1 of 1,132x0,12,
 N08/027_xp.nc,N08,027,skid1,x+,12x145x27,3,1.9,1 of 1,108x0,12,
 N08/027_zn.nc,N08,027,skid1,z-,12x145x27,2,1.6,1 of 1,58x0,27,
 N08/049_xn.nc,N08,049,column-1-215,x-,40x40x310,3,1.8,1 of 1,20x17,40,
-N08/049_zn.nc,N08,049,column-1-215,z-,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/049_zp.nc,N08,049,column-1-215,z+,40x40x310,2,1.7,1 of 1,30x30,310,
-N08/050_zn.nc,N08,050,column-1185,z-,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/050_zp.nc,N08,050,column-1185,z+,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/051_xn.nc,N08,051,column1-215,x-,40x40x310,3,1.8,1 of 1,20x17,40,
-N08/051_zn.nc,N08,051,column1-215,z-,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/051_zp.nc,N08,051,column1-215,z+,40x40x310,2,1.6,1 of 1,30x30,310,
-N08/052_zn.nc,N08,052,column1185,z-,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/052_zp.nc,N08,052,column1185,z+,40x40x310,2,1.6,1 of 1,30x30,310,
 N08/055_zn.nc,N08,055,Sole plate,z-,892x819.5x10,28,7.6,1 of 2,868x329,10,"one hole of 5 mm more than on the drawing, for the pin"
 N08/055_zn_2.nc,N08,055,Sole plate,z-,892x819.5x10,11,3.3,2 of 2,868x466,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
@@ -1184,14 +1143,14 @@ N08/060_zn.nc,N08,060,Land 18 brace-1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N08/061_zn.nc,N08,061,Land 18 brace-1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N08/062_zn.nc,N08,062,Land 21 brace1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N08/063_zn.nc,N08,063,Land 21 brace1,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
-N09/001_zn.nc,N09,001,"Bed, after welding",z-,640x600x339,35,16.4,1 of 2,628x256,339,drill after welding; no spot drill beside the tall block: start with three short pecks
-N09/001_zn_2.nc,N09,001,"Bed, after welding",z-,640x600x339,30,14.4,2 of 2,628x344,339,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
+N09/001_zn.nc,N09,001,"Bed, after welding",z-,640x600x339,29,13.8,1 of 2,628x256,339,drill after welding
+N09/001_zn_2.nc,N09,001,"Bed, after welding",z-,640x600x339,22,11.0,2 of 2,628x344,339,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 N09/001_zp.nc,N09,001,"Bed, after welding",z+,640x600x339,2,1.6,1 of 1,0x12,339,drill after welding
 N09/006_zn.nc,N09,006,Floor pedestal,z-,50x160x82,10,6.2,1 of 1,150x40,82,
 N09/007_zn.nc,N09,007,Jamb supportL,z-,24x210x92,12,6.9,1 of 1,200x14,92,
 N09/008_zn.nc,N09,008,Jamb supportR,z-,24x210x92,12,6.9,1 of 1,200x14,92,
 N09/010_xp.nc,N09,010,"Tie, after welding",x+,232x356x12,2,2.0,1 of 1,10x0,232,drill after welding
-N09/010_zn.nc,N09,010,"Tie, after welding",z-,232x356x12,8,4.8,1 of 1,346x208,12,drill after welding
+N09/010_zn.nc,N09,010,"Tie, after welding",z-,232x356x12,6,3.9,1 of 1,316x192,12,drill after welding
 N09/011_xn.nc,N09,011,End braceL,x-,132x12x18,1,1.5,1 of 1,0x0,132,
 N09/011_xp.nc,N09,011,End braceL,x+,132x12x18,1,1.5,1 of 1,0x0,132,
 N09/012_xn.nc,N09,012,End braceR,x-,132x12x18,1,1.5,1 of 1,0x0,132,
@@ -1207,8 +1166,8 @@ N09/016_zn.nc,N09,016,SkidR,z-,12x145x27,2,1.6,1 of 1,58x0,27,
 N09/035_yn.nc,N09,035,Gate guideR,y-,18x25x245,2,1.7,1 of 1,92x0,25,
 N09/035_yp.nc,N09,035,Gate guideR,y+,18x25x245,4,2.2,1 of 1,195x0,25,
 N09/035_zn.nc,N09,035,Gate guideR,z-,18x25x245,2,1.7,1 of 1,15x0,245,
-N09/036_zn.nc,N09,036,Header,z-,344x25x15,6,4.1,1 of 1,326x15,15,
-N09/036_zp.nc,N09,036,Header,z+,344x25x15,4,2.7,1 of 1,39x16,15,
+N09/036_zn.nc,N09,036,Header,z-,344x25x15,4,3.1,1 of 1,326x15,15,
+N09/036_zp.nc,N09,036,Header,z+,344x25x15,4,2.8,1 of 1,39x16,15,
 N09/038_zn.nc,N09,038,Sole plate,z-,652x819.5x10,16,5.0,1 of 2,795x297,10,
 N09/038_zn_2.nc,N09,038,Sole plate,z-,652x819.5x10,16,5.0,2 of 2,795x331,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N09/039_zn.nc,N09,039,Land 6 SkidL,z-,12x48x116,2,3.6,1 of 1,38x0,116,
@@ -1223,7 +1182,7 @@ N09/047_xn.nc,N09,047,Fork post,x-,20x29x42,2,1.6,1 of 1,2x11,20,
 N09/047_zn.nc,N09,047,Fork post,z-,20x29x42,6,4.4,1 of 1,19x15,42,
 N09/049_xn.nc,N09,049,Lift frame body 1,x-,248x540x14,2,1.6,1 of 1,17x2,248,stepped block: outline first
 N09/049_xp.nc,N09,049,Lift frame body 1,x+,248x540x14,2,1.6,1 of 1,17x2,248,stepped block: outline first
-N09/049_zn.nc,N09,049,Lift frame body 1,z-,248x540x14,44,9.5,1 of 1,530x238,14,stepped block: outline first
+N09/049_zn.nc,N09,049,Lift frame body 1,z-,248x540x14,8,2.7,1 of 1,470x191,14,stepped block: outline first
 N09/050_yp.nc,N09,050,Corner block Rear baffle Roof1 1,y+,40x20x20,2,1.8,1 of 1,30x0,20,
 N09/050_zn.nc,N09,050,Corner block Rear baffle Roof1 1,z-,40x20x20,2,1.6,1 of 1,15x0,20,
 N09/051_yp.nc,N09,051,Corner block Rear baffle Roof1 2,y+,40x20x20,2,1.8,1 of 1,30x0,20,
@@ -1244,7 +1203,7 @@ N10/030_zn.nc,N10,030,Land 59 tab1,z-,15x48x116,2,3.6,1 of 1,38x0,116,
 N10/031_zn.nc,N10,031,Land 59 tab1,z-,15x48x116,2,3.6,1 of 1,38x0,116,
 N10/032_zn.nc,N10,032,Land 62 sheet centre,z-,40x48x116,2,3.6,1 of 1,38x30,116,
 N10/033_zn.nc,N10,033,Land 62 sheet centre,z-,40x48x116,2,3.6,1 of 1,38x30,116,
-N11/001_zn.nc,N11,001,"bed, after welding",z-,420x360x290,26,11.5,1 of 1,408x348,290,drill after welding; no spot drill beside the tall block: start with three short pecks
+N11/001_zn.nc,N11,001,"bed, after welding",z-,420x360x290,22,10.9,1 of 1,408x348,290,drill after welding; no spot drill beside the tall block: start with three short pecks
 ,N11,001,"bed, after welding by hand",,420x360x290,2,8.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 N11/007_zn.nc,N11,007,edge guide-1,z-,10x240x100,2,3.1,1 of 1,230x0,100,
 N11/008_zn.nc,N11,008,edge guide1,z-,10x240x100,2,3.1,1 of 1,230x0,100,
@@ -1255,10 +1214,10 @@ N11/011_zn.nc,N11,011,slot-1,z-,4.6x10x12,1,1.5,1 of 1,0x0,12,
 N11/012_zn.nc,N11,012,jaw-1,z-,15x20x12,1,1.7,1 of 1,0x0,12,stepped block: outline first
 N11/013_zn.nc,N11,013,slot1,z-,4.6x10x12,1,1.5,1 of 1,0x0,12,
 N11/014_zn.nc,N11,014,jaw1,z-,10x20x12,1,1.7,1 of 1,0x0,12,
-N11/022_yp.nc,N11,022,X truck,y+,68x8x60,8,3.5,1 of 1,58x51,8,
+N11/022_yp.nc,N11,022,X truck,y+,68x8x60,2,1.6,1 of 1,3x51,8,
 N11/022_zn.nc,N11,022,X truck,z-,68x8x60,2,1.6,1 of 1,28x0,60,
 N11/024_zn.nc,N11,024,Sole plate,z-,432x377x10,12,3.5,1 of 1,408x348,10,
-N11/025_yp.nc,N11,025,Z slide body 3,y+,44x20x68,6,3.1,1 of 1,28x26,20,stepped block: outline first
+N11/025_yp.nc,N11,025,Z slide body 3,y+,44x20x68,4,2.2,1 of 1,13x18,20,stepped block: outline first
 N11/025_zn.nc,N11,025,Z slide body 3,z-,44x20x68,2,3.1,1 of 1,0x8,68,stepped block: outline first
 N11/025_zp.nc,N11,025,Z slide body 3,z+,44x20x68,5,2.2,1 of 1,15x15,68,stepped block: outline first
 N11/026_zn.nc,N11,026,Belt carrier plate,z-,236x130x12,6,3.0,1 of 1,182x111,12,
@@ -1331,7 +1290,7 @@ N14/001_zn.nc,N14,001,-408 post -272,z-,60x56x294,2,1.9,1 of 1,50x46,294,no spot
 N14/002_zn.nc,N14,002,-408 post 252,z-,60x56x294,2,1.9,1 of 1,50x46,294,no spot drill beside the tall block: start with three short pecks; slim chuck extension; stepped block: outline first
 N14/003_xp.nc,N14,003,408 post -272,x+,60x56x294,2,1.6,1 of 1,1x23,60,stepped block: outline first
 N14/003_yn.nc,N14,003,408 post -272,y-,60x56x294,4,2.0,1 of 1,28x15,56,stepped block: outline first
-N14/003_zn.nc,N14,003,408 post -272,z-,60x56x294,4,2.8,1 of 1,50x46,294,no spot drill beside the tall block: start with three short pecks; slim chuck extension; stepped block: outline first
+N14/003_zn.nc,N14,003,408 post -272,z-,60x56x294,2,1.9,1 of 1,50x46,294,no spot drill beside the tall block: start with three short pecks; slim chuck extension; stepped block: outline first
 N14/004_xn.nc,N14,004,408 post 252,x-,60x56x294,4,2.6,1 of 1,26x16,60,stepped block: outline first
 N14/004_zn.nc,N14,004,408 post 252,z-,60x56x294,2,1.9,1 of 1,50x46,294,no spot drill beside the tall block: start with three short pecks; slim chuck extension; stepped block: outline first
 N14/005_zn.nc,N14,005,left pocket -1,z-,6x65x16,2,1.7,1 of 1,43x0,16,
@@ -1343,9 +1302,9 @@ N14/015_zp.nc,N14,015,plenum,z+,186x68x6,2,1.6,1 of 1,30x18,6,
 N14/022_xp.nc,N14,022,camera bracket,x+,92x18x5,2,1.6,1 of 1,13x0,92,
 N14/022_zn.nc,N14,022,camera bracket,z-,92x18x5,2,1.6,1 of 1,13x0,5,
 N14/023_zn.nc,N14,023,cap 336,z-,860x40x5,4,1.4,1 of 1,12x31,5,
-N14/023_zp.nc,N14,023,cap 336,z+,860x40x5,2,1.6,1 of 1,35x30,5,
+N14/023_zp.nc,N14,023,cap 336,z+,860x40x5,2,1.6,1 of 1,25x30,5,
 N14/025_xp.nc,N14,025,arm -22,x+,10x106x40,4,2.0,1 of 1,64x23,10,
-N14/026_yp.nc,N14,026,arm 22,y+,10x106x40,2,3.4,1 of 1,30x0,106,
+N14/026_zp.nc,N14,026,arm 22,z+,10x106x40,4,2.4,1 of 1,60x2,40,
 N14/027_yn.nc,N14,027,web,y-,860x5x50,12,3.3,1 of 1,370x26,5,
 N14/027_zn.nc,N14,027,web,z-,860x5x50,9,2.8,1 of 1,856x0,50,
 N14/028_zn.nc,N14,028,cap 391,z-,860x40x5,9,2.5,1 of 1,856x0,5,
@@ -1362,18 +1321,16 @@ N14/036_zn.nc,N14,036,Land 1 left,z-,48x48x116,2,3.6,1 of 1,38x38,116,
 N14/037_zn.nc,N14,037,Land 4 right,z-,48x48x116,2,3.6,1 of 1,38x38,116,
 N14/038_zn.nc,N14,038,Land 4 right,z-,48x48x116,2,3.6,1 of 1,38x38,116,
 N14/039_xn.nc,N14,039,Land 11 -408 Y track,x-,32x48x294,2,1.6,1 of 1,1x39,32,
-N14/039_zn.nc,N14,039,Land 11 -408 Y track,z-,32x48x294,4,2.4,1 of 1,38x22,294,
+N14/039_zn.nc,N14,039,Land 11 -408 Y track,z-,32x48x294,2,1.6,1 of 1,39x3,294,
 N14/039_zp.nc,N14,039,Land 11 -408 Y track,z+,32x48x294,2,1.6,1 of 1,38x22,294,
 N14/040_xn.nc,N14,040,Land 11 -408 Y track,x-,32x48x294,2,1.6,1 of 1,1x39,32,
-N14/040_zn.nc,N14,040,Land 11 -408 Y track,z-,32x48x294,4,2.4,1 of 1,38x22,294,
+N14/040_zn.nc,N14,040,Land 11 -408 Y track,z-,32x48x294,2,1.6,1 of 1,39x3,294,
 N14/040_zp.nc,N14,040,Land 11 -408 Y track,z+,32x48x294,2,1.6,1 of 1,38x22,294,
 N14/041_xp.nc,N14,041,Land 17 408 Y track,x+,32x48x294,2,1.6,1 of 1,1x39,32,
-N14/041_zn.nc,N14,041,Land 17 408 Y track,z-,32x48x294,2,1.6,1 of 1,38x22,294,
 N14/041_zp.nc,N14,041,Land 17 408 Y track,z+,32x48x294,2,1.6,1 of 1,38x22,294,
 N14/042_xp.nc,N14,042,Land 17 408 Y track,x+,32x48x294,2,1.6,1 of 1,1x39,32,
-N14/042_zn.nc,N14,042,Land 17 408 Y track,z-,32x48x294,2,1.6,1 of 1,38x22,294,
 N14/042_zp.nc,N14,042,Land 17 408 Y track,z+,32x48x294,2,1.6,1 of 1,38x22,294,
-N15/001_zn.nc,N15,001,"sole, after welding",z-,400x560x375,28,12.6,1 of 1,548x388,375,drill after welding; no spot drill beside the tall block: start with three short pecks
+N15/001_zn.nc,N15,001,"sole, after welding",z-,400x560x375,26,11.7,1 of 1,548x388,375,drill after welding; no spot drill beside the tall block: start with three short pecks
 N15/004_zn.nc,N15,004,scale,z-,194x150x18,2,1.8,1 of 1,80x80,18,
 ,N15,005,feed hose,,10x161x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
 ,N15,006,return hose,,10x161x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
@@ -1390,19 +1347,19 @@ N15/025_xp.nc,N15,025,feed jaw,x+,14x38x27,2,2.2,1 of 1,28x0,14,
 N15/025_zn.nc,N15,025,feed jaw,z-,14x38x27,2,1.9,1 of 1,28x0,27,
 N15/026_xn.nc,N15,026,return jaw,x-,14x38x27,2,2.2,1 of 1,28x0,14,
 N15/026_zn.nc,N15,026,return jaw,z-,14x38x27,2,1.9,1 of 1,28x0,27,
-N15/028_zp.nc,N15,028,lift ram,z+,30x30x20,4,3.5,1 of 1,20x20,20,
+N15/028_zp.nc,N15,028,lift ram,z+,30x30x20,2,1.9,1 of 1,20x20,20,
 N15/029_xn.nc,N15,029,guide-1,x-,20x80x52.5,2,2.0,1 of 1,2x37,20,
 N15/029_xp.nc,N15,029,guide-1,x+,20x80x52.5,2,1.9,1 of 1,9x24,20,
 N15/029_zp.nc,N15,029,guide-1,z+,20x80x52.5,2,3.9,1 of 1,61x0,52,
 N15/030_zp.nc,N15,030,guide1,z+,20x70x24,2,2.7,1 of 1,60x0,24,
 N15/032_xn.nc,N15,032,box boom,x-,56x310x30,2,1.6,1 of 1,5x20,56,
-N15/032_zp.nc,N15,032,box boom,z+,56x310x30,14,5.3,1 of 1,300x46,30,
-N15/033_zp.nc,N15,033,guided truck,z+,104x121.5x16,14,7.7,1 of 1,110x92,16,
-N15/035_zn.nc,N15,035,"lintel(-1, -260)",z-,175x28x18,4,2.3,1 of 1,154x18,18,
-N15/035_zp.nc,N15,035,"lintel(-1, -260)",z+,175x28x18,3,1.8,1 of 1,16x19,18,
+N15/032_zp.nc,N15,032,box boom,z+,56x310x30,10,4.7,1 of 1,300x46,30,
+N15/033_zp.nc,N15,033,guided truck,z+,104x121.5x16,10,5.5,1 of 1,110x80,16,
+N15/035_zn.nc,N15,035,"lintel(-1, -260)",z-,175x28x18,2,1.8,1 of 1,18x18,18,
+N15/035_zp.nc,N15,035,"lintel(-1, -260)",z+,175x28x18,4,1.9,1 of 1,16x19,18,
 N15/036_zn.nc,N15,036,"lintel(-1, 185)",z-,175x28x18,4,2.3,1 of 1,154x18,18,
 N15/037_zn.nc,N15,037,"lintel(1, -260)",z-,175x28x18,4,2.3,1 of 1,154x18,18,
-N15/038_zn.nc,N15,038,"lintel(1, 185)",z-,175x28x18,4,2.3,1 of 1,154x18,18,
+N15/038_zn.nc,N15,038,"lintel(1, 185)",z-,175x28x18,2,1.8,1 of 1,18x18,18,
 N15/039_zn.nc,N15,039,Sole plate,z-,412x609x10,12,3.4,1 of 1,548x388,10,
 N16/006_zn.nc,N16,006,Pin plate,z-,120x104x10,6,2.9,1 of 1,88x72,10,
 N16/007_zn.nc,N16,007,Support L-1,z-,10x10x18,1,1.5,1 of 1,0x0,18,
@@ -1410,7 +1367,8 @@ N16/008_zn.nc,N16,008,Support L1,z-,10x10x18,1,1.5,1 of 1,0x0,18,
 N16/009_zn.nc,N16,009,Support R-1,z-,10x10x18,1,1.5,1 of 1,0x0,18,
 N16/010_zn.nc,N16,010,Support R1,z-,10x10x18,1,1.5,1 of 1,0x0,18,
 N16/011_zn.nc,N16,011,Fork clamp L,z-,16x326x12,2,2.1,1 of 1,28x0,12,
-N16/012_zn.nc,N16,012,Fork clamp R,z-,16x326x12,6,4.1,1 of 1,110x7,12,
+N16/012_zn.nc,N16,012,Fork clamp R,z-,16x326x12,2,2.1,1 of 1,26x6,12,
+N16/012_zp.nc,N16,012,Fork clamp R,z+,16x326x12,2,1.9,1 of 1,2x8,12,
 N16/013_xn.nc,N16,013,Brace L,x-,132x12x18,1,1.5,1 of 1,0x0,132,
 N16/013_xp.nc,N16,013,Brace L,x+,132x12x18,1,1.5,1 of 1,0x0,132,
 N16/014_xn.nc,N16,014,Brace R,x-,132x12x18,1,1.5,1 of 1,0x0,132,
@@ -1423,20 +1381,20 @@ N16/017_zn.nc,N16,017,Skid L,z-,12x145x27,2,1.6,1 of 1,58x0,27,
 N16/018_xn.nc,N16,018,Skid R,x-,12x145x27,2,1.7,1 of 1,132x0,12,
 N16/018_xp.nc,N16,018,Skid R,x+,12x145x27,3,1.9,1 of 1,108x0,12,
 N16/018_zn.nc,N16,018,Skid R,z-,12x145x27,2,1.6,1 of 1,58x0,27,
-N16/026_xn.nc,N16,026,Scope arm,x-,75x48x15,2,1.6,1 of 1,38x0,75,
-N16/026_zp.nc,N16,026,Scope arm,z+,75x48x15,2,1.6,1 of 1,5x29,15,
-N16/027_zn.nc,N16,027,"Skid body 1, after welding",z-,840x590x350,20,10.2,1 of 2,470x106,350,drill after welding
-N16/027_zn_2.nc,N16,027,"Skid body 1, after welding",z-,840x590x350,28,12.2,2 of 2,742x464,350,"drill after welding; no spot drill beside the tall block: start with three short pecks; zero in a hole of an earlier set-up, part turned by 180 degrees"
+N16/026_zp.nc,N16,026,Scope arm,z+,75x48x15,2,1.6,1 of 1,5x39,15,
+N16/027_zn.nc,N16,027,"Skid body 1, after welding",z-,840x590x350,6,4.2,1 of 3,344x79,350,drill after welding
+N16/027_zn_2.nc,N16,027,"Skid body 1, after welding",z-,840x590x350,12,5.2,2 of 3,742x479,350,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
+N16/027_zn_3.nc,N16,027,"Skid body 1, after welding",z-,840x590x350,2,2.2,3 of 3,11x111,350,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 N16/027_zp.nc,N16,027,"Skid body 1, after welding",z+,840x590x350,11,3.2,1 of 2,566x267,350,"drill after welding; one hole of 5 mm more than on the drawing, for the pin"
 N16/027_zp_2.nc,N16,027,"Skid body 1, after welding",z+,840x590x350,10,2.9,2 of 2,566x317,350,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 N16/028_xn.nc,N16,028,Cassette hanger L,x-,20x240x179.9,6,2.6,1 of 1,68x59,20,
 N16/028_xp.nc,N16,028,Cassette hanger L,x+,20x240x179.9,6,3.2,1 of 1,225x0,20,
-N16/028_yp.nc,N16,028,Cassette hanger L,y+,20x240x179.9,4,2.4,1 of 1,85x11,240,
+N16/028_yp.nc,N16,028,Cassette hanger L,y+,20x240x179.9,2,1.6,1 of 1,24x11,240,
 N16/028_zn.nc,N16,028,Cassette hanger L,z-,20x240x179.9,2,1.7,1 of 1,230x0,180,
 N16/029_xn.nc,N16,029,Cassette hanger R,x-,20x240x179.9,6,3.4,1 of 1,225x0,20,
 N16/029_yp.nc,N16,029,Cassette hanger R,y+,20x240x179.9,4,1.9,1 of 1,24x12,240,
 N16/029_zn.nc,N16,029,Cassette hanger R,z-,20x240x179.9,2,1.7,1 of 1,230x0,180,
-N16/033_zn.nc,N16,033,Bridge,z-,770x434x18,34,11.3,1 of 1,755x416,18,
+N16/033_zn.nc,N16,033,Bridge,z-,770x434x18,16,6.7,1 of 1,746x388,18,
 N16/033_zp.nc,N16,033,Bridge,z+,770x434x18,4,2.2,1 of 1,56x56,18,
 N16/034_zn.nc,N16,034,Service block,z-,80x100x32,2,2.1,1 of 1,90x70,32,
 N16/035_zn.nc,N16,035,Sole plate,z-,852x814.5x10,16,4.9,1 of 1,144x132,10,
@@ -1450,13 +1408,12 @@ N16/040_zn.nc,N16,040,Land 9 Brace L,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N16/041_zn.nc,N16,041,Land 9 Brace L,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N16/042_zn.nc,N16,042,Land 20 Brace R,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
 N16/043_zn.nc,N16,043,Land 20 Brace R,z-,30.75x12x119,2,3.7,1 of 1,21x0,119,
-N16/044_zn.nc,N16,044,Turn plate,z-,320x540x8,10,3.3,1 of 1,190x306,8,
+N16/044_zn.nc,N16,044,Turn plate,z-,320x540x8,6,2.4,1 of 1,190x269,8,
 N16/044_zp.nc,N16,044,Turn plate,z+,320x540x8,11,5.4,1 of 1,504x248,8,"drill dia 3.7 ground flat, 0.5 mm left under the hole; drill dia 4.2 ground flat, 0.5 mm left under the hole; drill dia 4.7 ground flat, 0.5 mm left under the hole"
 N16/048_yp.nc,N16,048,Fork tie,y+,220x28x12,2,1.6,1 of 1,15x3,28,
-N16/048_zn.nc,N16,048,Fork tie,z-,220x28x12,4,2.1,1 of 1,210x18,12,
-N16/049_xn.nc,N16,049,Lift plate body 1,x-,230x540x14,9,3.7,1 of 1,414x7,230,stepped block: outline first
-N16/049_xp.nc,N16,049,Lift plate body 1,x+,230x540x14,5,2.6,1 of 1,122x7,230,stepped block: outline first
-N16/049_zn.nc,N16,049,Lift plate body 1,z-,230x540x14,33,7.1,1 of 1,530x218,14,stepped block: outline first
+N16/049_xn.nc,N16,049,Lift plate body 1,x-,230x540x14,6,2.7,1 of 1,423x6,230,stepped block: outline first
+N16/049_xp.nc,N16,049,Lift plate body 1,x+,230x540x14,2,1.6,1 of 1,31x4,230,stepped block: outline first
+N16/049_zn.nc,N16,049,Lift plate body 1,z-,230x540x14,5,2.5,1 of 1,462x56,14,stepped block: outline first
 N17/001_zn.nc,N17,001,Pan,z-,850x250x5,40,8.6,1 of 1,838x231,5,
 N17/014_zn.nc,N17,014,Vacuum manifold,z-,200x156x8,4,1.9,1 of 1,38x136,8,"drill dia 3.3 ground flat, 1 mm left under the hole"
 N17/014_zp.nc,N17,014,Vacuum manifold,z+,200x156x8,4,2.0,1 of 1,38x103,8,
@@ -1474,14 +1431,14 @@ N18/001_zn.nc,N18,001,Shelf,z-,540x620x8,12,3.5,1 of 2,359x264,8,
 N18/001_zn_2.nc,N18,001,Shelf,z-,540x620x8,10,3.1,2 of 2,359x264,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N18/002_zn.nc,N18,002,Tunnel floor,z-,620x1055x8,20,6.0,1 of 2,900x259,8,
 N18/002_zn_2.nc,N18,002,Tunnel floor,z-,620x1055x8,24,6.8,2 of 2,900x346,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
-N18/005_zn.nc,N18,005,Cross saddle,z-,540x220x16,52,13.0,1 of 1,504x210,16,
+N18/005_zn.nc,N18,005,Cross saddle,z-,540x220x16,36,10.3,1 of 1,504x186,16,
 N18/005_zp.nc,N18,005,Cross saddle,z+,540x220x16,8,3.5,1 of 1,528x18,16,
 N18/008_zn.nc,N18,008,Lift guide-1,z-,12x120x58,3,3.2,1 of 1,110x0,58,
 N18/009_zn.nc,N18,009,Lift guide1,z-,12x120x58,3,3.2,1 of 1,110x0,58,
 N18/010_xp.nc,N18,010,Side slide-1,x+,16x220x40,5,2.7,1 of 1,158x6,16,
 N18/011_xn.nc,N18,011,Side slide1,x-,16x220x40,5,2.7,1 of 1,158x6,16,
-N18/012_zn.nc,N18,012,Lift base-1,z-,82x210x8,20,6.3,1 of 1,200x74,8,
-N18/013_zn.nc,N18,013,Lift base1,z-,82x210x8,18,5.5,1 of 1,200x74,8,
+N18/012_zn.nc,N18,012,Lift base-1,z-,82x210x8,12,4.2,1 of 1,200x74,8,
+N18/013_zn.nc,N18,013,Lift base1,z-,82x210x8,10,3.5,1 of 1,200x74,8,
 N18/016_yn.nc,N18,016,Origin guide-1,y-,6x200x85,2,1.9,1 of 1,29x0,200,
 N18/016_zn.nc,N18,016,Origin guide-1,z-,6x200x85,2,5.6,1 of 1,98x0,85,
 N18/017_xn.nc,N18,017,Origin guide1,x-,6x200x85,4,2.7,1 of 1,18x30,6,
@@ -1497,7 +1454,7 @@ N18/025_zn.nc,N18,025,P480,z-,480x200x8,16,4.5,1 of 1,230x190,8,
 N18/032_xp.nc,N18,032,Wall-1,x+,20x1055x320,7,5.5,1 of 1,621x135,20,
 N18/032_zn.nc,N18,032,Wall-1,z-,20x1055x320,12,5.9,1 of 2,810x0,320,
 N18/032_zn_2.nc,N18,032,Wall-1,z-,20x1055x320,1,1.6,2 of 2,235x0,320,zero in a hole of an earlier set-up
-N18/033_xn.nc,N18,033,Wall1,x-,20x1055x320,30,12.7,1 of 1,688x310,20,
+N18/033_xn.nc,N18,033,Wall1,x-,20x1055x320,10,6.4,1 of 1,673x248,20,
 N18/033_zn.nc,N18,033,Wall1,z-,20x1055x320,6,3.6,1 of 1,941x0,320,
 N18/034_zn.nc,N18,034,Sill outer,z-,580x20x76,2,2.9,1 of 1,285x0,76,
 N18/035_zn.nc,N18,035,Ceiling1120,z-,620x245x8,4,2.7,1 of 1,600x235,8,
@@ -1519,9 +1476,7 @@ N18/050_zn.nc,N18,050,Door outer,z-,580x12x244,2,1.7,1 of 1,52x0,244,
 N18/051_zn.nc,N18,051,Ceiling310,z-,620x190x8,8,4.6,1 of 1,606x180,8,
 N18/052_zn.nc,N18,052,Ceiling520,z-,620x580x8,6,4.3,1 of 2,600x279,8,
 N18/052_zn_2.nc,N18,052,Ceiling520,z-,620x580x8,9,5.8,2 of 2,606x289,8,"zero in a hole of an earlier set-up, part turned by 180 degrees"
-N18/057_zn.nc,N18,057,Land 53 Lift drive inner,z-,21.92x35.2x8,2,1.7,1 of 1,25x0,8,
 N18/057_zp.nc,N18,057,Land 53 Lift drive inner,z+,21.92x35.2x8,2,1.7,1 of 1,13x0,8,
-N18/058_zn.nc,N18,058,Land 57 Lift drive outer,z-,21.92x35.2x8,2,1.7,1 of 1,25x0,8,
 N18/058_zp.nc,N18,058,Land 57 Lift drive outer,z+,21.92x35.2x8,2,1.7,1 of 1,13x0,8,
 N18/059_zn.nc,N18,059,Land 2 Foot,z-,29.24x48x80,2,3.0,1 of 1,38x19,80,
 N18/060_zn.nc,N18,060,Land 2 Foot,z-,29.24x48x80,2,3.0,1 of 1,38x19,80,
@@ -1539,10 +1494,8 @@ N18/071_yn.nc,N18,071,Door hanger inner,y-,80x12x40,4,2.0,1 of 1,59x22,12,
 N18/071_zn.nc,N18,071,Door hanger inner,z-,80x12x40,2,2.3,1 of 1,52x0,40,
 N18/072_yn.nc,N18,072,Door hanger outer,y-,80x12x40,4,2.0,1 of 1,59x22,12,
 N18/072_zn.nc,N18,072,Door hanger outer,z-,80x12x40,2,2.3,1 of 1,52x0,40,
-N19/001_zn.nc,N19,001,"Upright-355-295, after welding",z-,40x350x342,4,1.9,1 of 1,330x30,342,drill after welding
 N19/001_zp.nc,N19,001,"Upright-355-295, after welding",z+,40x350x342,10,2.9,1 of 1,338x28,342,drill after welding
 ,N19,001,"Upright-355-295, after welding by hand",,40x350x342,2,8.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
-N19/002_zn.nc,N19,002,"Upright315-295, after welding",z-,40x350x342,2,1.6,1 of 1,30x30,342,drill after welding
 N19/002_zp.nc,N19,002,"Upright315-295, after welding",z+,40x350x342,10,2.9,1 of 1,338x28,342,drill after welding
 ,N19,002,"Upright315-295, after welding by hand",,40x350x342,2,8.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 N19/003_zn.nc,N19,003,Rim-120,z-,7x200x9,2,1.8,1 of 1,192x0,9,
@@ -1552,7 +1505,7 @@ N19/010_zn.nc,N19,010,"Pivot plinth(-120, -339)",z-,7x6x10,1,1.4,1 of 1,0x0,10,
 N19/011_zn.nc,N19,011,"Pivot plinth(113, -531)",z-,7x6x10,1,1.4,1 of 1,0x0,10,
 N19/012_zn.nc,N19,012,"Pivot plinth(113, -339)",z-,7x6x10,1,1.4,1 of 1,0x0,10,
 N19/015_zn.nc,N19,015,Eccentric socket,z-,7x8x8,1,1.8,1 of 1,0x0,8,
-N19/035_zn.nc,N19,035,Bridge,z-,710x206x18,26,8.4,1 of 1,700x196,18,
+N19/035_zn.nc,N19,035,Bridge,z-,710x206x18,10,4.4,1 of 1,680x106,18,
 N19/036_zp.nc,N19,036,Sole plate,z+,722x597x10,16,5.0,1 of 2,698x253,10,
 N19/036_zp_2.nc,N19,036,Sole plate,z+,722x597x10,20,5.2,2 of 2,698x314,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 N19/037_zp.nc,N19,037,Land 45 Rim-120,z+,12x48x217,2,1.6,1 of 1,38x0,217,
@@ -1594,7 +1547,7 @@ N20/031_zn.nc,N20,031,Land 24 Bridge,z-,48x48x76,6,5.3,1 of 1,43x43,76,
 N20/032_zn.nc,N20,032,Land 25 Fall0,z-,50x5x70,2,1.6,1 of 1,46x0,70,
 N20/032_zp.nc,N20,032,Land 25 Fall0,z+,50x5x70,2,1.7,1 of 1,45x0,70,
 N20/033_yp.nc,N20,033,Suction pipe,y+,44x40x266,6,3.7,1 of 1,28x39,40,
-S-Dry-exchange/001_zn.nc,S-Dry-exchange,001,"Mount, after welding",z-,440x580x240,26,9.2,1 of 1,570x428,240,drill after welding
+S-Dry-exchange/001_zn.nc,S-Dry-exchange,001,"Mount, after welding",z-,440x580x240,24,8.8,1 of 1,570x428,240,drill after welding
 S-Dry-exchange/001_zp.nc,S-Dry-exchange,001,"Mount, after welding",z+,440x580x240,16,3.9,1 of 1,546x70,240,drill after welding
 S-Dry-exchange/003_zn.nc,S-Dry-exchange,003,Magnet carriage,z-,72x80x10,4,1.5,1 of 1,30x30,10,
 S-Dry-exchange/004_zn.nc,S-Dry-exchange,004,Continuous slip sheet,z-,170x580x4,8,2.4,1 of 1,570x0,4,
@@ -1609,13 +1562,13 @@ S-Dry-exchange/020_zn.nc,S-Dry-exchange,020,"Fence (75, -92)",z-,10x184x94,3,1.9
 S-Dry-exchange/021_xp.nc,S-Dry-exchange,021,"Fence (75, 108)",x+,10x182x94,2,1.6,1 of 1,20x24,10,
 S-Dry-exchange/022_zn.nc,S-Dry-exchange,022,entry shutter,z-,162x12x94,2,1.7,1 of 1,76x0,94,
 S-Dry-exchange/023_zn.nc,S-Dry-exchange,023,exit shutter,z-,162x12x94,2,1.7,1 of 1,76x0,94,
-S-Dry-exchange/024_zn.nc,S-Dry-exchange,024,entry hanger,z-,162x12x5,5,3.4,1 of 1,152x0,5,
-S-Dry-exchange/025_zn.nc,S-Dry-exchange,025,exit hanger,z-,162x12x5,5,3.4,1 of 1,152x0,5,
+S-Dry-exchange/024_zn.nc,S-Dry-exchange,024,entry hanger,z-,162x12x5,2,2.1,1 of 1,76x0,5,
+S-Dry-exchange/025_zn.nc,S-Dry-exchange,025,exit hanger,z-,162x12x5,2,2.1,1 of 1,76x0,5,
 S-Dry-exchange/026_zn.nc,S-Dry-exchange,026,Lid bridge,z-,170x184x5,6,1.8,1 of 1,174x160,5,
 S-Dry-exchange/026_zp.nc,S-Dry-exchange,026,Lid bridge,z+,170x184x5,2,1.3,1 of 1,60x62,5,
 S-Dry-exchange/030_zn.nc,S-Dry-exchange,030,Sole plate,z-,452x592x10,12,3.6,1 of 1,568x428,10,
 S-Reference-witness/001_yn.nc,S-Reference-witness,001,"Bed, after welding",y-,480x260x250,2,2.0,1 of 1,15x0,260,drill after welding
-S-Reference-witness/001_zn.nc,S-Reference-witness,001,"Bed, after welding",z-,480x260x250,36,13.7,1 of 1,392x232,250,drill after welding
+S-Reference-witness/001_zn.nc,S-Reference-witness,001,"Bed, after welding",z-,480x260x250,24,9.8,1 of 1,392x232,250,drill after welding
 S-Reference-witness/001_zp.nc,S-Reference-witness,001,"Bed, after welding",z+,480x260x250,14,4.4,1 of 1,468x248,250,drill after welding
 ,S-Reference-witness,001,"Bed, after welding by hand",,480x260x250,2,8.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 S-Reference-witness/011_zn.nc,S-Reference-witness,011,Forcer,z-,80x36x15,6,2.9,1 of 1,70x20,15,
@@ -1657,13 +1610,12 @@ S-Service-cassette/008_yp.nc,S-Service-cassette,008,Pogo,y+,60x25x40,1,1.8,1 of 
 S-Service-cassette/012_zn.nc,S-Service-cassette,012,Keeper,z-,102x90x6,6,3.7,1 of 1,92x80,6,
 S-Service-cassette/019_xn.nc,S-Service-cassette,019,Cross,x-,300x120x20,2,1.7,1 of 1,55x0,300,
 S-Service-cassette/019_xp.nc,S-Service-cassette,019,Cross,x+,300x120x20,3,1.9,1 of 1,110x0,300,
-S-Service-cassette/019_zn.nc,S-Service-cassette,019,Cross,z-,300x120x20,4,2.4,1 of 1,49x74,20,
 S-Service-cassette/019_zp.nc,S-Service-cassette,019,Cross,z+,300x120x20,6,2.6,1 of 1,151x40,20,
 S-Service-cassette/021_xp.nc,S-Service-cassette,021,LRib,x+,30x360x25,3,2.3,1 of 1,110x0,30,
 S-Service-cassette/022_xn.nc,S-Service-cassette,022,RRib,x-,30x360x25,2,2.1,1 of 1,55x0,30,
 S-Service-cassette/023_zn.nc,S-Service-cassette,023,Rack,z-,12x495x12,2,1.6,1 of 1,73x0,12,
 S-Service-cassette/024_zn.nc,S-Service-cassette,024,Sole plate,z-,432x612x10,12,3.5,1 of 1,588x408,10,
-S-Utility-witness/001_zn.nc,S-Utility-witness,001,Footplate,z-,460x360x7,36,8.5,1 of 1,450x350,7,
+S-Utility-witness/001_zn.nc,S-Utility-witness,001,Footplate,z-,460x360x7,28,7.1,1 of 1,450x350,7,
 S-Utility-witness/002_zn.nc,S-Utility-witness,002,Telemetry manifold,z-,420x85x24,24,7.0,1 of 1,410x75,24,
 S-Utility-witness/003_xp.nc,S-Utility-witness,003,Riser -61,x+,16x240x90,4,2.4,1 of 1,39x31,16,
 S-Utility-witness/003_yp.nc,S-Utility-witness,003,Riser -61,y+,16x240x90,2,1.6,1 of 1,13x5,240,
@@ -1671,12 +1623,12 @@ S-Utility-witness/003_zn.nc,S-Utility-witness,003,Riser -61,z-,16x240x90,4,4.3,1
 S-Utility-witness/004_zn.nc,S-Utility-witness,004,Riser 45,z-,16x240x90,4,4.3,1 of 1,230x0,90,
 S-Utility-witness/006_zn.nc,S-Utility-witness,006,Guide -61,z-,16x240x12,2,2.1,1 of 1,230x0,12,
 S-Utility-witness/007_zn.nc,S-Utility-witness,007,Guide 45,z-,16x240x12,2,2.1,1 of 1,230x0,12,
-S-Utility-witness/014_zn.nc,S-Utility-witness,014,Belt dog,z-,32x50x16,6,4.1,1 of 1,40x22,16,
-S-Utility-witness/014_zp.nc,S-Utility-witness,014,Belt dog,z+,32x50x16,4,3.3,1 of 1,38x22,16,
+S-Utility-witness/014_zn.nc,S-Utility-witness,014,Belt dog,z-,32x50x16,2,1.9,1 of 1,40x22,16,
+S-Utility-witness/014_zp.nc,S-Utility-witness,014,Belt dog,z+,32x50x16,4,3.8,1 of 1,37x21,16,
 S-Utility-witness/015_zn.nc,S-Utility-witness,015,Truck -61,z-,16x64x16,2,1.7,1 of 1,54x0,16,
 S-Utility-witness/016_zn.nc,S-Utility-witness,016,Truck 45,z-,16x64x16,2,1.7,1 of 1,54x0,16,
 S-Utility-witness/021_zn.nc,S-Utility-witness,021,Bridge,z-,144x159x12,9,3.6,1 of 1,140x124,12,
-S-Utility-witness/021_zp.nc,S-Utility-witness,021,Bridge,z+,144x159x12,6,2.8,1 of 1,44x48,12,
+S-Utility-witness/021_zp.nc,S-Utility-witness,021,Bridge,z+,144x159x12,6,2.7,1 of 1,43x48,12,
 S-Utility-witness/026_yn.nc,S-Utility-witness,026,Return land,y-,14x2x18,1,1.5,1 of 1,0x0,2,
 S-Utility-witness/027_yn.nc,S-Utility-witness,027,Sense land,y-,14x2x18,1,1.5,1 of 1,0x0,2,
 S-Utility-witness/028_yn.nc,S-Utility-witness,028,Data land,y-,14x2x18,1,1.5,1 of 1,0x0,2,
@@ -2082,26 +2034,26 @@ Frame/815_zn.nc,Frame,815,Interface: sole plate of lock unit under nest 23,z-,24
 Frame/815_zp.nc,Frame,815,Interface: sole plate of lock unit under nest 23,z+,242x502x10,10,3.5,1 of 1,496x234,10,"drill dia 3.3 ground flat, 1 mm left under the hole"
 Frame/816_zn.nc,Frame,816,Interface: sole plate of lock unit under nest 24,z-,242x502x10,2,1.7,1 of 1,496x0,10,
 Frame/816_zp.nc,Frame,816,Interface: sole plate of lock unit under nest 24,z+,242x502x10,10,3.5,1 of 1,496x234,10,"drill dia 3.3 ground flat, 1 mm left under the hole"
-Jigs/J01_zn.nc,Jigs,J01,"drill jig for C-Board-production 001 side y-, flush at x 0 y 0 of by_hand.csv",z-,86x60x20,2,1.8,1 of 1,18x7,20,
+Jigs/J01_zn.nc,Jigs,J01,"drill jig for C-Board-production 001 side y-, flush at x 0 y 0 of by_hand.csv",z-,87x60x20,4,2.6,1 of 1,20x9,20,
 Jigs/J02_zn.nc,Jigs,J02,"drill jig for E-Storage 001 side x-, flush at x 0 y 328 of by_hand.csv",z-,98x60x20,3,2.1,1 of 1,18x20,20,
 Jigs/J03_zn.nc,Jigs,J03,drill jig for H-Assembly-jig 035 side x-,z-,90x10x20,1,1.4,1 of 1,0x0,20,
 Jigs/J04_zn.nc,Jigs,J04,"drill jig for H-Datum-fixture 001 side x-, flush at x 0 y 0 of by_hand.csv",z-,240x89x20,2,1.8,1 of 1,0x35,20,
 Jigs/J05_zn.nc,Jigs,J05,"drill jig for H-Datum-fixture 001 side x+, flush at x 0 y 355 of by_hand.csv",z-,240x106x20,2,1.8,1 of 1,0x70,20,
 Jigs/J06_zn.nc,Jigs,J06,"drill jig for H-Form-press 001 side x-, flush at x 600 y 275 of by_hand.csv",z-,330x104x20,2,1.8,1 of 1,40x30,20,
 Jigs/J07_zn.nc,Jigs,J07,drill jig for H-Mill-drill 002 side x+,z-,375x30x20,2,1.8,1 of 1,12x8,20,
-Jigs/J08_zn.nc,Jigs,J08,"drill jig for H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",z-,525x240x20,42,16.4,1 of 1,480x215,20,
-Jigs/J09_zn.nc,Jigs,J09,"drill jig for H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",z-,545x360x20,44,17.1,1 of 1,500x327,20,
+Jigs/J08_zn.nc,Jigs,J08,"drill jig for H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",z-,425x240x20,18,7.9,1 of 1,352x215,20,
+Jigs/J09_zn.nc,Jigs,J09,"drill jig for H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",z-,545x305x20,20,8.4,1 of 1,480x271,20,
 Jigs/J10_zn.nc,Jigs,J10,"drill jig for H-Stock-saw 001 side x-, flush at x 0 y 250 of by_hand.csv",z-,203x60x20,2,1.8,1 of 1,18x14,20,
 Jigs/J11_zn.nc,Jigs,J11,drill jig for N01 005 side z-,z-,100x60x20,2,1.8,1 of 1,90x34,20,
 Jigs/J12_zn.nc,Jigs,J12,drill jig for N01 005 side z+,z-,100x60x20,4,2.5,1 of 1,85x45,20,
 Jigs/J13_zn.nc,Jigs,J13,"drill jig for N09 001 side y-, flush at x 0 y 0 of by_hand.csv",z-,172x124x20,2,1.8,1 of 1,0x92,20,
 Jigs/J14_zn.nc,Jigs,J14,"drill jig for N09 001 side y+, flush at x 0 y 339 of by_hand.csv",z-,172x239x20,4,2.6,1 of 1,195x0,20,
 Jigs/J15_zn.nc,Jigs,J15,drill jig for N09 049 side y+,z-,248x14x20,4,2.5,1 of 1,133x5,20,
-Jigs/J16_zn.nc,Jigs,J16,"drill jig for N10 001 side y-, flush at x 0 y 340 of by_hand.csv",z-,207x290x20,15,6.4,1 of 1,232x186,20,
+Jigs/J16_zn.nc,Jigs,J16,"drill jig for N10 001 side y-, flush at x 0 y 340 of by_hand.csv",z-,207x200x20,7,3.5,1 of 1,141x142,20,
 Jigs/J17_zn.nc,Jigs,J17,"drill jig for N10 001 side y+, flush at x 405 y 0 of by_hand.csv",z-,60x125x20,4,2.5,1 of 1,40x12,20,
 Jigs/J18_zn.nc,Jigs,J18,drill jig for N10 001 side z-,z-,550x340x20,16,7.0,1 of 1,538x328,20,
 Jigs/J19_zn.nc,Jigs,J19,drill jig for N13 006 side x+,z-,120x30x20,4,2.5,1 of 1,30x20,20,
-Jigs/J20_zn.nc,Jigs,J20,drill jig for N16 049 side y+,z-,230x14x20,2,1.8,1 of 1,9x8,20,
+Jigs/J20_zn.nc,Jigs,J20,drill jig for N16 049 side y+,z-,230x14x20,2,1.8,1 of 1,7x6,20,
 Jigs/J21_zn.nc,Jigs,J21,drill jig for N18 034 side x-,z-,76x20x20,2,1.8,1 of 1,66x0,20,
 Jigs/J22_zn.nc,Jigs,J22,"drill jig for S-Dry-exchange 001 side x-, flush at x 0 y 240 of by_hand.csv",z-,407x66x20,4,2.5,1 of 1,204x14,20,
 Jigs/J23_zn.nc,Jigs,J23,"drill jig for S-Dry-exchange 001 side x+, flush at x 0 y 0 of by_hand.csv",z-,405x63x20,2,1.8,1 of 1,200x0,20,

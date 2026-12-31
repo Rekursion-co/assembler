@@ -1,8 +1,8 @@
 # N01: Build32 detail
 
-Digital detail is complete: 90 items (65 made, 23 bought), 67 screwed joints, lowest screw safety factor 2.1, 91 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 89 items (64 made, 23 bought), 58 screwed joints, lowest screw safety factor 2.1, 91 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 
@@ -24,6 +24,7 @@ Digital detail is complete: 90 items (65 made, 23 bought), 67 screwed joints, lo
 - Belt back strand1 + Lift pulley1: one purchased item
 - Belt back strand1 + Idler pulley1: one purchased item
 - Travel pinion + travel servo: one purchased item
+- 13 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 32 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 
 ## Still needs physical or vendor evidence

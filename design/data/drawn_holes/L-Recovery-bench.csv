@@ -1,0 +1,21 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+021,L-Recovery-bench-E033,9,Drive bridge,1071.0,2264.5,746.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,L-Recovery-bench-E033,9,Drive bridge,1095.0,2264.5,746.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,L-Recovery-bench-E030,7,Y saddle,971.25,2446.625,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,971.25,2478.375,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,1028.75,2446.625,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,1028.75,2478.375,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2275.5,694.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2275.5,732.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2309.5,694.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2309.5,732.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+001,L-Recovery-bench-E026,2,Post-1,681.25,2433.75,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-E026,2,Post-1,698.75,2491.25,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-E027,3,Post1,1301.25,2433.75,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-E027,3,Post1,1318.75,2491.25,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+026,L-Recovery-bench-E028,5,X saddle,951.25,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,951.25,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1000.0,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1000.0,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1048.75,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1048.75,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0

@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,tool plate,1 4 7 2 5,MAKE,EN AW-6082-T651,350x440x228,6.2451,"clear anodise 10 um, mask bores",mechanical,324.9,37
+001,tool plate,1 4 7 2 5,MAKE,EN AW-6082-T651,350x440x228,6.2451,"clear anodise 10 um, mask bores",mechanical,324.9,35
 002,PET journal-100,11,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
 003,PET journal80,12,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
 004,drive journal-100,17,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,mechanical,35.0,0
@@ -28,7 +28,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 027,foil,13,MAKE,EN AW-6082-T651,160x60x60,1.2215,"clear anodise 10 um, mask bores",loose tool or test piece,43.1,2
 028,depth servo,28,BUY,purchased,30x26x36,0.0281,none,axis C-Dry-pattern-bench/Z3,35.0,0
 029,vision,32,BUY,purchased,24x22x41,0.0216,none,camera,10.0,0
-030,X saddle,27,MAKE,S275JR,68x50x13,0.347,zinc phosphate and oil,mechanical,110.0,10
+030,X saddle,27,MAKE,S275JR,68x50x13,0.347,zinc phosphate and oil,mechanical,110.0,8
 031,linear stage,26,BUY,purchased,200x50x28,0.28,none,axis C-Dry-pattern-bench/X1,110.0,0
 032,Sole plate,B001,MAKE,EN AW-6082-T651,362x452x10,4.4178,"clear anodise 10 um, mask bores",mechanical,286.1,10
 033,Reader standoff,B002,MAKE,EN AW-6082-T651,7x18x16,0.0054,"clear anodise 10 um, mask bores",mechanical,10.0,3

@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,foot,1 2 6,MAKE,EN AW-6082-T651,280x270x270,4.793,"clear anodise 10 um, mask bores",mechanical,253.7,40
+001,foot,1 2 6,MAKE,EN AW-6082-T651,280x270x270,4.793,"clear anodise 10 um, mask bores",mechanical,253.7,36
 002,linear motor-1,3 4,BUY,purchased,22x240x94,0.4916,none,axis C-Receiver-adapter/Y1,160.0,0
 003,linear motor1,7 8,BUY,purchased,22x240x94,0.4916,none,axis C-Receiver-adapter/Y1,114.9,0
 004,magnetic runner-1,5,MAKE,S275JR,20x152x12,0.2864,zinc phosphate and oil,mechanical,149.3,6
@@ -21,7 +21,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 020,linear forcer,19 20,BUY,purchased,48x50x59,0.1205,none,axis C-Receiver-adapter/Z2,99.1,0
 021,vertical guide-1,14,MAKE,S275JR,16x30x59,0.2223,zinc phosphate and oil,mechanical,110.0,2
 022,vertical guide1,16,MAKE,S275JR,16x30x59,0.2223,zinc phosphate and oil,mechanical,110.0,2
-023,crosshead,12,MAKE,EN AW-6082-T651,240x60x14,0.5443,"clear anodise 10 um, mask bores",mechanical,114.2,15
+023,crosshead,12,MAKE,EN AW-6082-T651,240x60x14,0.5443,"clear anodise 10 um, mask bores",mechanical,114.2,13
 024,matrix,84,BUY,FR-4 assembly,96x5x50,0.0456,none,mechanical,10.0,0
 025,Sole plate,B001,MAKE,EN AW-6082-T651,292x282x10,2.2233,"clear anodise 10 um, mask bores",mechanical,253.7,16
 026,Contact board 0,A1,BUY,FR-4 assembly,84x8x1,0.0013,none,mechanical,10.0,2

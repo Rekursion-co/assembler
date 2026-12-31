@@ -1,8 +1,8 @@
 # N16: Build32 detail
 
-Digital detail is complete: 51 items (35 made, 16 bought), 45 screwed joints, lowest screw safety factor 3.66, 50 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 49 items (33 made, 16 bought), 29 screwed joints, lowest screw safety factor 3.66, 50 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 
@@ -20,6 +20,7 @@ Digital detail is complete: 51 items (35 made, 16 bought), 45 screwed joints, lo
 - Column plate R + Skid body 2: one purchased item
 - Column rib R + Rear column R: one purchased item
 - Column rib R + Skid body 2: one purchased item
+- 21 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 7 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 
 ## Still needs physical or vendor evidence

@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1,MAKE,EN AW-6082-T651,470x600x10,7.614,"clear anodise 10 um, mask bores",mechanical,373.3,76
+001,Bed,1,MAKE,EN AW-6082-T651,470x600x10,7.614,"clear anodise 10 um, mask bores",mechanical,373.3,44
 002,Load cell-1,12,BUY,purchased,80x115x10,0.092,none,analog,35.0,0
 003,Load cell1,28,BUY,purchased,80x115x10,0.092,none,analog,35.0,0
 004,Bin floor-1,13 14 15 16 17,MAKE,EN AW-6082-T651,99x120x100,0.2917,"clear anodise 10 um, mask bores",mechanical,35.0,4
@@ -8,8 +8,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 007,Y belt way1,18 19,BUY,purchased,60x590x65,1.3585,none,axis N06/Y2,246.9,0
 008,Optical pedestal,36,MAKE,EN AW-6082-T651,44x60x50,0.3564,"clear anodise 10 um, mask bores",mechanical,10.0,6
 009,Grazing inspection,37,BUY,purchased,44x60x30,0.0792,none,camera,10.0,0
-010,Runner-1,4,MAKE,S275JR,40x175x20,1.099,zinc phosphate and oil,mechanical,138.4,11
-011,Runner1,20,MAKE,S275JR,40x175x20,1.099,zinc phosphate and oil,mechanical,155.8,13
+010,Runner-1,4,MAKE,S275JR,40x175x20,1.099,zinc phosphate and oil,mechanical,138.4,9
+011,Runner1,20,MAKE,S275JR,40x175x20,1.099,zinc phosphate and oil,mechanical,155.8,11
 012,Coupon,38,MAKE,EN AW-6082-T651,160x120x10,0.5184,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
 013,Brush stand-1,11,MAKE,S275JR,7x30x135,0.2225,zinc phosphate and oil,mechanical,110.0,3
 014,Brush stand1,27,MAKE,S275JR,7x30x135,0.2225,zinc phosphate and oil,mechanical,110.0,3

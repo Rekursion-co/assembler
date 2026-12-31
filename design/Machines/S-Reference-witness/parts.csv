@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 20 21,MAKE,EN AW-6082-T651,480x260x250,5.9713,"clear anodise 10 um, mask bores",mechanical,332.6,60
+001,Bed,1 20 21,MAKE,EN AW-6082-T651,480x260x250,5.9713,"clear anodise 10 um, mask bores",mechanical,332.6,48
 002,Vibration pickup,26,BUY,purchased,25x15x16,0.006,none,analog,35.0,0
 003,Linear motor track,2,BUY,purchased,380x36x18,0.2462,none,axis S-Reference-witness/X1,110.0,0
 004,Encoder scale,3,BUY,linear encoder scale,380x10x18,0.171,none,mechanical,10.0,0

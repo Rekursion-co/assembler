@@ -1,6 +1,6 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Upright-355-295,1 2 3,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,313.2,16
-002,Upright315-295,6 7 8,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,310.2,14
+001,Upright-355-295,1 2 3,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,313.2,12
+002,Upright315-295,6 7 8,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,310.2,12
 003,Rim-120,45,MAKE,POM-C natural,7x200x9,0.0178,none,loose tool or test piece,10.0,2
 004,Rim113,52 57,MAKE,POM-C natural,7x200x13,0.0181,none,loose tool or test piece,10.0,3
 005,Seat gasket-120,50,MAKE,NBR 70 Shore A,7x80x8,0.0054,none,loose tool or test piece,10.0,0
@@ -33,7 +33,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 032,Peel and print cassette,21,BUY,purchased,40x46x40,0.0736,none,axis N19/F8,10.0,0
 033,Corner imager,12,BUY,purchased,40x38x40,0.0608,none,camera,10.0,0
 034,Cascade 1 0,16,BUY,purchased,15x60x45,0.0405,none,axis N19/Z3,52.4,0
-035,Bridge,11,MAKE,EN AW-6082-T651,710x206x18,7.1082,"clear anodise 10 um, mask bores",mechanical,203.5,26
+035,Bridge,11,MAKE,EN AW-6082-T651,710x206x18,7.1082,"clear anodise 10 um, mask bores",mechanical,203.5,10
 036,Sole plate,B001,MAKE,EN AW-6082-T651,722x597x10,11.6379,"clear anodise 10 um, mask bores",mechanical,313.2,36
 037,Land 45 Rim-120,B002,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2
 038,Land 45 Rim-120,B003,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2

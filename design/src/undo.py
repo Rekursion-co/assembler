@@ -88,10 +88,15 @@ def machine(m, plant=None):
             out += name.get(x) or ([x] if x in known else [])
         return out
 
+    away = lambda b, p: round(float(np.linalg.norm(np.maximum(np.maximum(b[2] - p, p - b[3]), 0))), 2)
+
     def hit(v, p):
         """Of several brackets that hold one body, the one that this screw goes into."""
-        gap = lambda n: min(np.linalg.norm(np.maximum(np.maximum(b[2] - p, p - b[3]), 0)) for b in B if b[0] == n)
-        return min(v, key=lambda n: (round(gap(n), 2), v.index(n)))
+        return min(v, key=lambda n: (min(away(b, p) for b in B if b[0] == n), v.index(n)))
+
+    def near(n, p):
+        """The group with which the clamped part moves. A belt has two clamps with one name, one on each side."""
+        return min((b for b in B if b[0] == n), key=lambda b: away(b, p))[1]
 
     J = C.defaultdict(list)
     held = C.defaultdict(dict)  # joint: every body that its screws hold together. A part and its spacer plate go together
@@ -112,7 +117,7 @@ def machine(m, plant=None):
         key_ = next((j for j in J if j[2:] == (r['clear_part'], r['thread_part'])), (two[0][0], two[1][0], r['clear_part'], r['thread_part']))
         held[key_].update(dict.fromkeys(two[0] + two[1]))
         J[key_].append(
-            (p, k, d, HEAD[float(r['M'])] / 2 + 0.3, float(r['sunk_mm']) + float(r['M']) + KEY, tuple(a))
+            (p, k, d, HEAD[float(r['M'])] / 2 + 0.3, float(r['sunk_mm']) + float(r['M']) + KEY, tuple(a), float(r['M']))
         )
     hl = C.defaultdict(list)
     [hl[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv') if r['replaced'] != 'yes']
@@ -135,7 +140,7 @@ def machine(m, plant=None):
             p[k] += d * s
             own = a if r['head_part'] == j['part_a'] else b
             held[a, b, name_a, name_b].update({a: None, b: None})
-            J[a, b, name_a, name_b].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, (own,)))
+            J[a, b, name_a, name_b].append((p, k, d, max(HEAD.get(M, 2 * M), 0) / 2 + 0.2, s + M + KEY, (own,), M))
         if not hl[j['key']]:
             drive.append((a, b, ('glued' if j['type'] in GLUED else 'fit', j['key'], '')))
     by = C.defaultdict(set)
@@ -163,11 +168,10 @@ def machine(m, plant=None):
 
     def driven(s, own, alive):
         """Is there a pose of the machine and a bit with which the screwdriver stands on this screw? Its body has to stay clear of the clamped part too."""
-        p, k, d, _, L, mine = s
+        p, k, d, _, _, mine, M = s  # p: the seat of the head. The bit begins on the head, at the bottom of a counterbore
         mine = {f(x) for x in mine}
-        sunk = L - KEY
         for n in BITS:
-            ends = sorted((p[k], p[k] - d * (sunk + n))), sorted((p[k] - d * (sunk + n), p[k] - d * (sunk + n + BODY[1])))
+            ends = sorted((p[k], p[k] - d * (M + n))), sorted((p[k] - d * (M + n), p[k] - d * (M + n + BODY[1])))
             box = []
             for r, e in zip((BIT, BODY[0]), ends):
                 a, b = p - r, p + r
@@ -187,7 +191,7 @@ def machine(m, plant=None):
 
     def blockers(s, own, alive):
         """Names in the way of one screw, in the best pose."""
-        p, k, d, R, L, _ = s
+        p, k, d, R, L, *_ = s
         a = p - R
         b = p + R
         a[k], b[k] = sorted((p[k], p[k] - d * L))
@@ -237,13 +241,14 @@ def machine(m, plant=None):
     why = {}
     # what holds without a screw: the parts of a drive, and what is glued or clamped on the bench
     links_ = [
-        (f(a[0]), f(b[0]), n)
+        (f(a[0]), f(x), n)
         for a, b, n in (
             (nodes(r['part_a']), nodes(r['part_b']), (r['part_a'], r['part_b']))
             for r in rd('Stages/glued.csv')
             if r['machine'] == m
         )
         if a and b
+        for x in dict.fromkeys(a[1:] + b)  # a part and its spacer plate go together
     ] + [(f(a), f(b), n) for a, b, n in drive]
     rounds = []
 
@@ -283,7 +288,7 @@ def machine(m, plant=None):
 
     def look(j, alive):
         if (j, alive) not in ways:
-            of = lambda s: grp[s[5][0]] if s[5][0] in grp else grp.get(j[0], 'fixed')
+            of = lambda s: near(s[5][0], s[0])
             hit = set().union(*(blockers(s, of(s), alive) for s in J[j]))
             ways[j, alive] = hit, None if hit else [driven(s, of(s), alive) for s in J[j]]
         return ways[j, alive]

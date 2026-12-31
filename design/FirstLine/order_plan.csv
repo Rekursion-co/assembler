@@ -85,23 +85,23 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-03-11,2027-11-09,,2027-04-08,243,"Rails, HIWIN or equal",China,P21 P22,,2,20,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12
 2027-03-11,2027-11-18,,2027-03-30,252,StepperOnline and OYO,China,P21 P22,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
 2027-03-11,2027-03-31,,2027-03-27,20,Metal merchant,Australia,P21 P22,,9,1198,14,2,"assumed, ask in the quote","steel, aluminium, plastic and screws for; S275JR, stock; EN AW-5754-H22, stock"
-2027-03-11,2027-12-01,,2027-03-26,265,Waveshare,China,P21 P22,,3,81,5,10,"assumed, ask in the quote",RL8; AI8; DIO8
-2027-03-11,2027-11-25,,2027-04-01,259,Shops in China,China,P21 P22,,2,108,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
-2027-03-11,2027-11-15,,2027-04-11,249,Makers in Europe,Europe,P21 P22,,4,265,21,10,"assumed, ask in the quote",coded magnetic switch 2 NC; inductive sensor PR08-2DP; inductive sensor for safe speed 1 kHz
-2027-03-11,2027-11-29,,2027-03-28,263,Dealers in the USA and Canada,USA,P21 P22,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
-2027-03-25,2027-12-10,,2027-04-11,260,Shops in Europe,Europe,P24 P25,,21,1154,7,10,"assumed, ask in the quote",glass scale 1 m; ground bar; guard lock
+2027-03-11,2027-11-30,,2027-03-26,264,Waveshare,China,P21 P22,,3,81,5,10,"assumed, ask in the quote",RL8; AI8; DIO8
+2027-03-11,2027-11-24,,2027-04-01,258,Shops in China,China,P21 P22,,2,108,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
+2027-03-11,2027-11-14,,2027-04-11,248,Makers in Europe,Europe,P21 P22,,4,265,21,10,"assumed, ask in the quote",coded magnetic switch 2 NC; inductive sensor PR08-2DP; inductive sensor for safe speed 1 kHz
+2027-03-11,2027-11-28,,2027-03-28,262,Dealers in the USA and Canada,USA,P21 P22,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
+2027-03-25,2027-12-07,,2027-04-11,257,Shops in Europe,Europe,P24 P25,,21,1154,7,10,"assumed, ask in the quote",glass scale 1 m; ground bar; guard lock
 2027-03-25,2027-03-31,,2027-04-16,6,Small parts of our own motors,China,P24 P25,,7,197,10,12,assumed. Single numbers are not chosen yet,material for our own motor M36; material for our own motor M57; material for our own motor M42P
-2027-03-25,2027-12-06,,2027-04-15,256,RobotDigg,China,P24 P25,,15,309,5,16,"assumed, ask in the quote",block HGH15CA; ball screw 1210; block MGN12C
-2027-03-25,2027-12-05,,2027-04-16,255,JLCMC,China,P24 P25,,1,2,12,10,"assumed, ask in the quote",bearing 7000 pair
+2027-03-25,2027-12-03,,2027-04-15,253,RobotDigg,China,P24 P25,,15,309,5,16,"assumed, ask in the quote",block HGH15CA; ball screw 1210; block MGN12C
+2027-03-25,2027-12-02,,2027-04-16,252,JLCMC,China,P24 P25,,1,2,12,10,"assumed, ask in the quote",bearing 7000 pair
 2027-03-25,2027-04-14,,2027-04-02,20,Shops in Australia,Australia,P24 P25,,62,1090,5,3,"assumed, ask in the quote",supply 48 V 500 W; Housing back: cutting and folding; Housing front: cutting and folding
-2027-03-25,2027-12-10,,2027-04-11,260,Shops in the USA,USA,P24 P25,,7,241,7,10,"assumed, ask in the quote",air bottle and valves; PT1000 with transmitter 4 to 20 mA; acceleration sensor on a board
-2027-03-25,2027-11-29,,2027-04-22,249,"Rails, HIWIN or equal",China,P24 P25,,3,110,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12; rail MGN12 long
-2027-03-25,2027-12-12,,2027-04-09,262,Waveshare,China,P24 P25,,4,149,5,10,"assumed, ask in the quote",camera with ring light; DIO8; AI8
-2027-03-25,2027-12-01,,2027-04-20,251,No shop chosen,Australia,P24 P25,,16,43,21,5,"assumed: a week to find a shop, then its time","magnets under the control box; rubber mat 1.5 mm, 400 x 500; rivet nuts M4 and felt"
+2027-03-25,2027-12-07,,2027-04-11,257,Shops in the USA,USA,P24 P25,,7,241,7,10,"assumed, ask in the quote",air bottle and valves; PT1000 with transmitter 4 to 20 mA; acceleration sensor on a board
+2027-03-25,2027-11-26,,2027-04-22,246,"Rails, HIWIN or equal",China,P24 P25,,3,110,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12; rail MGN12 long
+2027-03-25,2027-12-09,,2027-04-09,259,Waveshare,China,P24 P25,,4,149,5,10,"assumed, ask in the quote",camera with ring light; DIO8; AI8
+2027-03-25,2027-11-28,,2027-04-20,248,No shop chosen,Australia,P24 P25,,16,43,21,5,"assumed: a week to find a shop, then its time","magnets under the control box; rubber mat 1.5 mm, 400 x 500; rivet nuts M4 and felt"
 2027-03-25,2027-04-05,,2027-04-11,11,Boards from a board maker,China,P24 P25,,2,8,10,7,"assumed, ask in the quote",bridge board; contact board
 2027-03-25,2027-04-06,,2027-04-10,12,Metal merchant,Australia,P24 P25,,9,475,14,2,"assumed, ask in the quote","EN AW-6082-T6, stock; EN AW-5754-H22, stock; second tray set"
-2027-03-25,2027-12-17,,2027-04-14,267,Leadshine and Lichuan,China,P24 P25,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
-2027-03-25,2027-12-16,,2027-04-15,266,Shops in China,China,P24 P25,,2,140,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
-2027-03-25,2027-12-06,,2027-04-25,256,Makers in Europe,Europe,P24 P25,,2,85,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
-2027-03-25,2027-12-20,,2027-04-11,270,Dealers in the USA and Canada,USA,P24 P25,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
+2027-03-25,2027-12-16,,2027-04-14,266,Leadshine and Lichuan,China,P24 P25,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
+2027-03-25,2027-12-15,,2027-04-15,265,Shops in China,China,P24 P25,,2,140,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
+2027-03-25,2027-12-05,,2027-04-25,255,Makers in Europe,Europe,P24 P25,,2,85,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
+2027-03-25,2027-12-19,,2027-04-11,269,Dealers in the USA and Canada,USA,P24 P25,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
 2027-03-30,2028-01-09,,2027-04-07,285,Shops in Australia,Australia,P32,,2,135,5,3,"assumed, ask in the quote",goBILDA 3501; goBILDA 3501
