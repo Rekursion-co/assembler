@@ -971,6 +971,7 @@ def make(m, X=None):
                     glue=g,
                     note=r['note'],
                     src=f"brackets {r['n']}",
+                    early=r['do'].endswith('on the bench'),
                 )
             )
     have = {frozenset((w['part'], w['onto'])) for w in work}
@@ -994,6 +995,8 @@ def make(m, X=None):
         w['ok'] = bool(w['a'] and w['b'] and w['a'] in bodies and w['b'] in bodies)
         if w['ok']:
             glue.append((w['a'], w['b'], ''))
+            if w.get('early'):  # before the drive of the bracket is put together
+                s.bench[frozenset((s.g(w['a']), s.g(w['b'])))] = s.f(w['a']), s.f(w['b'])
     ev, steps, bad, moved = first_shape.settle(s, events, glue)
 
     rows, when = [], {}
@@ -1011,13 +1014,7 @@ def make(m, X=None):
     for r in table(f'Machines/{m}/parts.csv', 'ids', 'name'):
         for i in r['ids'].split():
             name.setdefault('p' + i, r['name'])
-    half = {
-        s.g(
-            h
-        ): f"{('fixed half', 'moving half', 'screw or belt')[0 if i == 0 else 1 if h.split(' of ')[0] in first_shape.MOVING else 2]} of drive {a}"
-        for a, v in s.halves.items()
-        for i, h in enumerate(v)
-    }
+    half = {s.g(h): f"{h.split(' of ')[0]} of drive {a}" for a, v in s.halves.items() for h in v}
     drive_of = lambda n: next(
         (f"drive {n.split(' of ', 1)[1]}" for _ in (0,) if ' of ' in n), f'unit {s.unit(n)}' if s.unit(n) else ''
     )
