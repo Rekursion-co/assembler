@@ -119,7 +119,7 @@ Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterpl
 
 ## Before anybody builds it
 
-- **It can hurt people.** The arm pushes harder than 100 N and the cone turns with 9,000 rpm. One lock with a bar holds all four hatches, and springs at each hatch tell whether it is shut. The [circuit](electrical/README.md) stops the cell with every single fault that we played. The boards and springs are our own and have no approval, so a safety person has to accept them. If not, bought switches take their place, about US$87 each ([F148](../../planning/findings.csv)).
+- **It can hurt people.** The arm pushes harder than 100 N and the cone turns with 6,500 rpm. One lock with a bar holds all four hatches, and springs at each hatch tell whether it is shut. The [circuit](electrical/README.md) stops the cell with every single fault that we played. The boards and springs are our own and have no approval, so a safety person has to accept them. If not, bought switches take their place, about US$87 each ([F148](../../planning/findings.csv)).
 - **It can burn.** Fine aluminium with steel dust burns very hot. Cassettes and brushes are separate, and a pin tells which cassette is in. Nobody who may judge it has looked at that (F149).
 - **It may measure worse than calculated.** The probe is our own. It is drawn down to its board and its program, but nobody has built one (F187). Its error, the friction of the pads and the tilt of the arm are assumptions (F150).
 - **The lists of moves are only as good as the drawings.** In them each part is exactly as drawn, and nothing bends or slips. The planner and its proof have the same author. The first piece of each kind needs a person beside the stop button.

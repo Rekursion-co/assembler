@@ -12,7 +12,7 @@ import math
 import kit
 
 RULE = kit.RULE
-DAY = '2026-12-26'
+DAY = '2026-12-26'  # a circuit with prices of another day says so: circuit.DAY
 LANES = [(1, 12), (2, 16), (3, 16), (4, 24), (5, 24), (6, 44)]  # design/Modules/N21/lanes.csv
 HOUSE = 'https://jlcpcb.com/help/article/pcb-assembly-price'
 BARE = 'https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs'
@@ -21,6 +21,12 @@ BARE = 'https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs'
 def rows(path):
     with open(path, encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
+
+
+def named(circuit, rows):
+    """The lists speak of sensors. A panel with something else says its word."""
+    word = getattr(circuit, 'WORD', 'sensor')
+    return [[v.replace('sensor', word) if isinstance(v, str) else v for v in r] for r in rows]
 
 
 def loads(shop, u, bad):
@@ -51,7 +57,7 @@ def loads(shop, u, bad):
 
 def write(name, here, circuit, p, least, drill, pad):
     bad = []
-    u, shop = p.u, {r['kind']: r for r in rows(here / 'shop.csv')}
+    u, shop = p.u, {r['kind']: r for r in rows(getattr(circuit, 'SHOP', here / 'shop.csv'))}
     where = loads(shop, u, bad)
     placed = list(p.parts())
     kit.table(
@@ -68,25 +74,29 @@ def write(name, here, circuit, p, least, drill, pad):
         if where[k][0] == 'N21':
             a, b = kit.LAND[q['shape']][1]
             big.append([ref, shop[k]['maker_number'], round(x, 3), round(y, 3), round(turn, 3), max(a, b), min(a, b), shop[k]['height_mm'], shop[k]['mass_g'], 505, where[k][1], where[k][2], circuit.FEED[k][0], circuit.FEED[k][1]])  # fmt: skip
-    kit.table(here / 'big.csv', 'ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies'.split(','), sorted(big, key=lambda r: (r[10], r[11], r[0])))  # fmt: skip
-    what = {'GND': '0 V', 'P24': '24 V of all sensors on the panel, switched on last', 'SWCLK': 'clock of all sensors', 'TYPE': f'resistor of {circuit.TYPE} kOhm to 0 V'}  # fmt: skip
+    if big:
+        kit.table(here / 'big.csv', 'ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies'.split(','), sorted(big, key=lambda r: (r[10], r[11], r[0])))  # fmt: skip
+    else:  # N21 has nothing to place on such a board
+        (here / 'big.csv').unlink(missing_ok=True)
+    what = {'GND': '0 V', 'P24': '24 V of all sensors on the panel, switched on last', 'SWCLK': 'clock of all sensors', 'TYPE': f'resistor of {circuit.TYPE} kOhm to 0 V'} | getattr(circuit, 'FIELD', {})  # fmt: skip
     out = []
     for n, net in sorted(p.field.items()):
-        k = int(net[5:]) if net.startswith('SWDIO') else 0
-        note = f'data of sensor {k}, {p.places[k - 1][3] or "empty place"}' if k else what[net]
+        k = int(net[len(p.own) :]) if net.startswith(p.own) else 0
+        note = f'{"data" if p.own == "SWDIO" else p.own} of sensor {k}, {p.places[k - 1][3] or "empty place"}' if k else what[net]
         out.append([n, net, note, *(round(v, 3) for v in kit.r1.c.field(n))])
-    kit.table(here / 'field.csv', ['pad', 'net', 'what', 'x_mm', 'y_mm'], out)
-    kit.table(here / 'panel.csv', ['sensor', 'variant', 'x_mm', 'y_mm', 'turn_deg', 'swdio_pad'], [[k + 1, q[3], *q[:3], pad(k) if q[3] else ''] for k, q in enumerate(p.places)])  # fmt: skip
+    kit.table(here / 'field.csv', ['pad', 'net', 'what', 'x_mm', 'y_mm'], named(circuit, out))
+    kit.table(here / 'panel.csv', ['sensor', 'variant', 'x_mm', 'y_mm', 'turn_deg', f'{p.own.lower()}_pad'], [[k + 1, q[3], *q[:3], pad(k) if q[3] else ''] for k, q in enumerate(p.places)])  # fmt: skip
     kit.table(here / 'nest.csv', ['variant', 'what', 'x_mm', 'y_mm', 'z_mm', 'note'], circuit.nest())
     programs = iter(circuit.PROGRAMS)
-    kit.table(here / 'programs.csv', ['panel', 'sensor', 'swdio_pad', 'program', 'becomes'], [
-        [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
-    ])  # fmt: skip
+    if circuit.PROGRAMS:
+        kit.table(here / 'programs.csv', ['panel', 'sensor', 'swdio_pad', 'program', 'becomes'], [
+            [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else getattr(circuit, 'OTHER', {}).get((n + 1, k + 1)) or circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
+        ])  # fmt: skip
     n = len(placed)
-    kit.table(here / 'made/checks.csv', ['what', 'value', 'unit'], [
+    kit.table(here / 'made/checks.csv', ['what', 'value', 'unit'], named(circuit, [
         ['smallest gap between two nets', round(least, 3), 'mm'], ['sensors on a panel', len(p.places), ''], ['of them with parts', sum(1 for q in p.places if q[3]), ''],
         ['parts on a panel', n, ''], *[[f'holes of {d} mm', c, ''] for d, c in sorted(drill.items())],
-    ])  # fmt: skip
+    ]))  # fmt: skip
     money(name, here, circuit, p, shop)
     return bad
 
@@ -118,7 +128,7 @@ def money(name, here, circuit, p, shop):
         cost = n * price
         total[group] += cost
         total['basis ' + r['basis']] += cost
-        out.append([group, r['kind'], r['what'], r.get('maker', ''), r.get('maker_number', ''), r.get('shop_number', ''), *[round(n_each[v], 4) for v in kinds], n, f'{price:.4f}', 'USD', f'{cost:.2f}', r['basis'], r.get('url', ''), DAY, stock, enough, *[r.get(k, '') for k in ('tape_mm', 'tape_source', 'height_mm', 'height_source', 'mass_g', 'oven_C', 'oven_source')], refs])  # fmt: skip
+        out.append([group, r['kind'], r['what'], r.get('maker', ''), r.get('maker_number', ''), r.get('shop_number', ''), *[round(n_each[v], 4) for v in kinds], n, f'{price:.4f}', 'USD', f'{cost:.2f}', r['basis'], r.get('url', ''), getattr(circuit, 'DAY', DAY), stock, enough, *[r.get(k, '') for k in ('tape_mm', 'tape_source', 'height_mm', 'height_source', 'mass_g', 'oven_C', 'oven_source')], refs])  # fmt: skip
 
     for k in sorted(shop):
         if k in {q['kind'] for q in p.u.parts}:
@@ -135,7 +145,7 @@ def money(name, here, circuit, p, shop):
     old = collections.OrderedDict()
     price = {r['name']: r for r in rows(kit.ELEC / '../design/data/cost_lines.csv')}
     for r in use:
-        if r['use'] == 'yes':
+        if r['use'] == 'yes' and r['old']:
             old[r['old']] = old.get(r['old'], 0) + int(r['quantity'])
     save = []
     say = lambda *a: save.append([a[0], round(a[1], 2) if isinstance(a[1], float) else a[1], *a[2:]])  # noqa: E731
@@ -144,7 +154,8 @@ def money(name, here, circuit, p, shop):
         c = price[k]
         gone += n * float(c['each_USD'])
         say(f'old.{k}', n * float(c['each_USD']), 'USD', f'{n} of {float(c["quantity"]):g} x {float(c["each_USD"]):.4f}, bought today, basis {c["basis"]}', 'design/data/cost_lines.csv')  # fmt: skip
-    say('bought.replaced_USD', gone, 'USD', 'what the sensors that are replaced cost today', 'sum')
+    if old:
+        say('bought.replaced_USD', gone, 'USD', 'what the sensors that are replaced cost today', 'sum')
     n = sum(circuit.count(needed, v) for v in kinds)
     say('boards.factory', n, 'sensors', 'fitted in one factory', 'use.csv')
     say('boards.all', pieces, 'sensors', f'made for it: {panels} panels, the rest are spares', 'panel.csv')
@@ -158,8 +169,9 @@ def money(name, here, circuit, p, shop):
     low = name.lower()
     say(f'{low}.first_factory_USD', first, 'USD', f'{pieces} sensors, boards from a board house', 'sum')
     say(f'{low}.made_here_USD', here_USD, 'USD', f'{pieces} sensors made here', 'sum')
-    say('saving.first_factory_USD', gone - first, 'USD', 'saving of one factory, boards from a board house. Without N21, N22 and the hours of people', 'difference')  # fmt: skip
-    say('saving.made_here_USD', gone - here_USD, 'USD', 'saving of one factory, boards made here. Without N21, N22 and the hours of people', 'difference')  # fmt: skip
+    if old:
+        say('saving.first_factory_USD', gone - first, 'USD', 'saving of one factory, boards from a board house. Without N21, N22 and the hours of people', 'difference')  # fmt: skip
+        say('saving.made_here_USD', gone - here_USD, 'USD', 'saving of one factory, boards made here. Without N21, N22 and the hours of people', 'difference')  # fmt: skip
     for b in ('exact', 'similar', 'guess'):
         say(f'share.{b}', round(100 * total[f'basis {b}'] / first, 1), '%', f'of the money for {name} (first factory) rests on prices of the kind: {b}', 'parts.csv')  # fmt: skip
-    kit.table(here / 'savings.csv', ['name', 'value', 'unit', 'what', 'source'], save)
+    kit.table(here / 'savings.csv', ['name', 'value', 'unit', 'what', 'source'], named(circuit, save))

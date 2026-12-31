@@ -191,13 +191,15 @@ def drive_of(cell, d):
 
 
 def names(t):
-    """Name of each channel: the device, and one word of the signal where a device has more than one."""
+    """Name of each channel: the device, and one word of the signal where a device has more than one. A place that goes out and comes back: what comes back has the short name, in
+    whatever order the modules stand."""
     n = C.Counter(r['device'] for r in t.channels)
+    name = lambda r: r['device'] if n[r['device']] == 1 else f"{r['device']} {re.split(r'[ ,]', r['signal'])[0]}"
+    back = {name(r) for r in t.channels if r['direction'] == 'in'}
     out = {}
     for r in t.channels:
-        word = re.split(r'[ ,]', r['signal'])[0]
-        k = r['device'] if n[r['device']] == 1 else f"{r['device']} {word}"
-        if k in out:
+        k = name(r)
+        if k in out or r['direction'] == 'out' and k in back:
             k += ' ' + r['direction']
         out[k] = r
     return out
@@ -276,6 +278,8 @@ def span(c):
     s = c['signal']
     if '0.5 to 4.5 V' in s:
         return 'button'  # in: a force button. Outside of these volts its wire is broken
+    if '0 to 3.3 V' in s:
+        return 'place'  # in: our own actuator says where its rod stands. A broken wire shows 0
     if re.search(r'\b0 to \d+ V\b', s):
         return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'

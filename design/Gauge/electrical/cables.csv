@@ -24,29 +24,31 @@ W Grip home,U2,Grip home,2,0.34,3.9,,Grip home
 WM Pad motor,U2,Pad motor,4,0.5,2.7,"yes, on earth at the drive","motor cable of Pad motor, screened"
 WE Pad motor,U2,Pad motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Pad motor
 W Pad home,U2,Pad home,2,0.34,2.7,,Pad home
-W Xmodules,F1,Xmodules,2,0.75,4.5,,24 V for modules
-W bus,M1,M3,4,0.25,4.5,"yes, on earth at the drive","RS485 line 4, address 3"
 W X scale,M1,X scale,5,0.14,4.1,,um
 W Y scale,M1,Y scale,5,0.14,3.8,,um
 W Camera,H4,Camera,1,cable,4.0,,picture
-W Probe body,M3,Probe body,6,0.14,1.5,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
-WM Cutter motor,Cutter motor drive,Cutter motor,3,0.75,3.4,"yes, on earth at the drive",motor cable of Cutter motor
-WE Cutter motor,Cutter motor drive,Cutter motor,5,0.14,3.4,"yes, on earth at the drive",angle of Cutter motor
-WM Brush motor,Brush motor drive,Brush motor,3,0.75,3.0,"yes, on earth at the drive",motor cable of Brush motor
-WE Brush motor,Brush motor drive,Brush motor,5,0.14,3.0,"yes, on earth at the drive",angle of Brush motor
-WM Fan,Fan drive,Fan,3,0.75,4.3,"yes, on earth at the drive",motor cable of Fan
-WE Fan,Fan drive,Fan,5,0.14,4.3,"yes, on earth at the drive",angle of Fan
-WM Air pump,Air pump drive,Air pump,3,0.75,3.9,"yes, on earth at the drive",motor cable of Air pump
-WE Air pump,Air pump drive,Air pump,5,0.14,3.9,"yes, on earth at the drive",angle of Air pump
+W Probe body,M3,Probe body,6,0.14,3.6,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
+W Xoutputs,F1,Xoutputs,2,0.75,4.5,,24 V for outputs
+W F2,F2,KM,2,0.75,4.5,,24 V of Cutter motor
+WM Cutter motor,KM,Cutter motor,2,0.75,3.4,"yes, on earth at the drive",24 V of Cutter motor
+WS Cutter motor,M4,Cutter motor,2,0.14,3.4,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
+W KM,KM,M5,4,0.5,4.5,,run
+WM Brush motor,KM,Brush motor,2,0.75,3.0,"yes, on earth at the drive",24 V of Brush motor
+WS Brush motor,M4,Brush motor,2,0.14,3.0,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
+W F1,F1,KM,2,0.75,4.5,,24 V of Fan
+WM Fan,KM,Fan,2,0.75,4.3,"yes, on earth at the drive",24 V of Fan
+WS Fan,Fan,M5,1,0.14,4.3,,turns
+WM Air pump,KM,Air pump,2,0.75,3.9,"yes, on earth at the drive",24 V of Air pump
+WS Air pump,Air pump,M5,1,0.14,3.9,,turns
 W Puff valve,XvalvesC,Puff valve,2,0.5,3.9,,open
 W Cutter air valve,XvalvesC,Cutter air valve,2,0.5,3.9,,open
-W Shake sensor,M3,Shake sensor,4,0.14,1.5,,mm/s2
+W Shake sensor,M3,Shake sensor,4,0.14,3.6,,mm/s2
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W Air pressure,XsensorsC,Air pressure,2,0.34,3.9,,1 above 1.5 bar
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.1,,1 while the fan draws air through the cassette
 W Cassette code 1,XsensorsC,Cassette code 1,2,0.34,4.1,,1 when the cassette for aluminium is in
 W Cassette code 2,XsensorsC,Cassette code 2,2,0.34,4.1,,1 when the cassette for steel is in
-W Wrist angle sensor,M3,Wrist angle sensor,4,0.14,1.6,,"turn of the wrist, deg"
+W Wrist angle sensor,M3,Wrist angle sensor,4,0.14,4.0,,"turn of the wrist, deg"
 W Part thermometer,XsensorsC,Part thermometer,2,0.34,4.1,,C
 W Master thermometer,XsensorsC,Master thermometer,2,0.34,3.6,,C
 W Work light,XoutputsC,Work light,2,0.5,4.2,,light

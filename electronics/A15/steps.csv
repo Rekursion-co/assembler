@@ -1,0 +1,22 @@
+step,kind,what,low,high,sensors
+24 V on,on,logic,,,once
+wait for the supplies,wait,0.2,,,once
+resistor that says A15,volts,3,0.33,0.366,once
+test program,load,drivetest.bin,,,each
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4,each
+voltage at the bridges,ask,bridge_V,22.8,24.7,each
+temperature of the chip,ask,warm_C,10,70,each
+"no current, first amplifier",ask,zero_a,1429,1549,each
+"no current, second amplifier",ask,zero_b,1429,1549,each
+"Hall sensors of the shaft without a magnet, first",ask,hall_a,1890,2210,each
+second,ask,hall_b,1890,2210,each
+Hall sensor 1 of the rod without a magnet,ask,rod_a,1890,2210,A15
+Hall sensor 2 of the rod without a magnet,ask,rod_b,1890,2210,A15
+Hall sensor 3 of the rod without a magnet,ask,rod_c,1890,2210,A15 A15L
+Hall sensor 4 of the rod without a magnet,ask,rod_d,1890,2210,A15 A15L
+the wire of the comparator is high,ask,trip_high,1,1,each
+each bridge up and down: the comparator says nothing,ask,trips,0,0,each
+"and no current flows, in counts of 4 mA",ask,most,0,60,each
+program for work,load,work,,,each
+it runs,ask,ready,1,1,each
+24 V off,off,logic,,,once

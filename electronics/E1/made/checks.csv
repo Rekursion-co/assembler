@@ -1,0 +1,7 @@
+what,value,unit
+smallest gap between two nets,0.183,mm
+boards on a panel,26,
+of them with parts,26,
+parts on a panel,339,
+holes of 0.3 mm,1203,
+holes of 0.5 mm,208,

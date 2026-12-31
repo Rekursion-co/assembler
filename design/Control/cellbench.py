@@ -36,7 +36,7 @@ LIFT = 20.0  # degrees by which a motor lifts a weight that hangs on a lever fro
 
 
 class CellBench(bench.Bench):
-    span = 4000.0, 20000.0  # uA
+    span = 0.0, cells.PLACE  # mV
     slack = 0.35  # our own actuators are as long as the way of their axis, and nobody finds the mark better than that
     think = 0.1  # the simulated person is quick
     warm = 120.0  # s that a heater may need for WARM. Then twice a quarter of it: its heat comes through, and nothing goes on
@@ -1436,9 +1436,9 @@ def planted(cell):
             'small',
             lambda r, b, h: answer(r, lambda v: 0),
             short(n),
-            'impossible',
+            'moved',
         )
-        add(f'{n} answers for a longer stroke', 'small', lambda r, b, h: answer(r, lambda v: 4000 + 0.6 * (v - 4000)), short(n))  # fmt: skip
+        add(f'{n} answers for a longer stroke', 'small', lambda r, b, h: answer(r, lambda v: 0.6 * v), short(n))  # fmt: skip
 
     # a person inside: each part in which somebody reaches into the cell
     def lazy(r, b, h):
@@ -1553,7 +1553,7 @@ def planted(cell):
             see(f"{n} gives {low:.0%} of what it should", lambda r, b, h, n=n, low=low: h.shown.update({n: low}))
             back = n.removesuffix(' out')
             if back != n:
-                see(f'{back} does not follow', lambda r, b, h, n=back: r.w.wire.update({n: 4000}), back)
+                see(f'{back} does not follow', lambda r, b, h, n=back: r.w.wire.update({n: 0}), back)
             continue
         see(f'{n} turns backwards', lambda r, b, h, n=n: h.backward.add(n))
         if s['kind'] == 'dial':

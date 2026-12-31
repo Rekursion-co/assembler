@@ -29,6 +29,9 @@ BOARDS = {  # name: folder, list of places, column with the number of parts in p
     'T1-panel': ('T1', 'place', ''),
     'I1-panel': ('I1', 'place', ''),
     'F1-panel': ('F1', 'place', ''),
+    'A15-panel': ('A15', 'place', ''),
+    'M36-panel': ('M36', 'place', ''),
+    'E1-panel': ('E1', 'place', ''),
 }
 SIZE = (80.0, 60.0)  # half of the board
 PACKAGE = {  # name of the shape in circuit.py -> usual name
@@ -63,6 +66,10 @@ def text(R):
 def shapes(folder):
     """Function (designator, kind) -> name of the shape, read from the circuit of the board."""
     t = (E / folder / 'circuit.py').read_text(encoding='utf-8')
+    shop = E / 'tools_drive/shop.csv' if 'core.SHOP' in t else E / folder / 'shop.csv'  # the drive boards share one list of parts
+    if shop.exists() and 'package' in (R := rd(shop))[0]:
+        K = {r['kind']: r['package'] for r in R}
+        return lambda ref, kind: K.get(kind, '')
     body = re.search(r'^KIND = \{(.+?)^\}', t, re.S | re.M)
     if body:
         a, b = (1, 2) if folder != 'R1' else (1, 3)
@@ -175,7 +182,7 @@ Made by `python electronics/positions.py`. Do not edit. **No board house has see
 
 The first line needs these boards. How many: [order.csv](../../design/FirstLine/order.csv), group *own boards*. The letter: [Letter.md](../../design/FirstLine/Papers/Quotes/Letter.md).
 
-- Four layers, 160 x 120 mm, 2.0 mm thick. All parts are on top. G1, T1, I1 and F1 are panels with many small boards.
+- Four layers, 160 x 120 mm, 2.0 mm thick. All parts are on top. G1, T1, I1, F1, A15, M36 and E1 are panels with many small boards.
 - F1: the metal caps are not on the list of the board house. They are soldered on here, see [F1](../F1/README.md).
 - x and y are mm from the middle of the board, like in the Gerber and drill files. Rotation is anticlockwise, seen from the side with the parts.
 - **The turn of a part with a mark has to be checked.** Each board house counts from the way in which the part lies in its tape. The list of parts says *look at the mark* for each of them. Ask for the picture that the house makes before it starts, and compare it with the white print and with `made/netlist.csv`.

@@ -74,7 +74,7 @@ class Hard:
             s.dr[d].push = lambda d=d: s.press[d]
         for d, a in s.per.items():
             if a['kind'] == 'small':
-                s.act[d] = 4000 + 16000 * cellbus.fitted(a)['zero'] / a['stroke']  # uA of its answer
+                s.act[d] = cells.PLACE * cellbus.fitted(a)['zero'] / a['stroke']  # mV of its answer
             if a.get('loose'):  # its motor and its home switch come with the tray
                 n = int(s.axis[d][-1])
                 s.dr[d].here = lambda n=n: s.w.own.trays[n] and 'plug' not in s.w.gone
@@ -167,7 +167,7 @@ class Hard:
         if q.get('range') == 'button':
             return simcell.ZERO.get(n, 500.0) + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
-            return v / full * 5000 if q['range'] == 'volt' else v * 1000
+            return v / full * {'volt': 5000, 'place': cells.PLACE}[q['range']] if q['range'] != 'mA' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
 
     def board(s):
@@ -225,7 +225,7 @@ class Hard:
                 if stop:
                     z = min(z, stop[0]) if stop[1] > 0 else max(z, stop[0])
             y['p'], y['plan'] = z * a['per_mm'], s.bus.state[d]['plan']
-            s.act[d] = 4000 + 16000 * (z * sg + home) / a['stroke']
+            s.act[d] = cells.PLACE * (z * sg + home) / a['stroke']
         for (k, c), (n, q) in s.sig.items():
             if q['kind'] == 'do':
                 m = s.M[k]

@@ -332,7 +332,7 @@ def order(count, good):
         more = {}
         if r['how'] == 'ask':
             more['open'] = (
-                'nobody has drawn this board yet. Draw it, or buy the finished actuators: design/Motors/made/open.csv'
+                'nobody has drawn this part yet: design/Motors/made/open.csv'
             )
         seen = 'search' if 'search result' in r['note'] else 'page' if r['source'] else ''
         out.append((r['pieces'], f(r['usd']), dict(item=r['item'], unit='pieces', what='for the motors that we make', who=', '.join(r['who']), how=r['how'], maker=r['maker'], part_number=r['part_number'], specification=r['specification'], source=r['source'], seen=seen, file='Motors/made/parts.csv', price_is=r['price_is'], note=r['note'], **more)))  # fmt: skip
@@ -585,7 +585,7 @@ def solids(B, folder):
         if k in ownheads.GRILLE:  # the slats show in a cut beside the rib in their middle
             a = [math.radians(76), math.radians(-104)]
         G = [dict(key=f"m:{p['key']}", ops=p['ops']) for p in B_all()[base(M)].parts if p['ops']] if base(M) else []
-        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) or plain(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
+        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) or plain(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + ([dict(key='m:strip', ops=M.strip)] if M.strip else []) + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
     folder = pathlib.Path(folder)
     n = max(1, min(sheets.WORKERS, 2, len(L)))
     J = []

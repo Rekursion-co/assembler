@@ -1,0 +1,2 @@
+group,kind,what,maker,maker_number,shop_number,variants,each,unit_USD,stock,basis,url,tape_source
+print,LABEL,"film 0.05 mm over the round pads, after the motor has learned its sensors",,,,all,1,0.02,,guess,,

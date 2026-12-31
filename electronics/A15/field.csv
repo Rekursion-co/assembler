@@ -1,0 +1,17 @@
+pad,net,what,x_mm,y_mm
+3,GND,0 V,-73.27,-34.29
+4,GND,0 V,-73.27,-31.75
+5,GND,0 V,-73.27,-29.21
+6,GND,0 V,-73.27,-26.67
+7,P24,"24 V of all boards on the panel, switched on last",-73.27,-24.13
+8,P24,"24 V of all boards on the panel, switched on last",-73.27,-21.59
+16,SWCLK,clock of all boards,-73.27,-1.27
+19,TYPE,resistor of 0.75 kOhm to 0 V,-73.27,6.35
+33,SWDIO1,"data of board 1, A15",-70.73,-39.37
+34,SWDIO2,"data of board 2, A15",-70.73,-36.83
+35,SWDIO3,"data of board 3, A15",-70.73,-34.29
+36,SWDIO4,"data of board 4, A15",-70.73,-31.75
+37,SWDIO5,"data of board 5, A15",-70.73,-29.21
+38,SWDIO6,"data of board 6, A15L",-70.73,-26.67
+39,SWDIO7,"data of board 7, A15G",-70.73,-24.13
+40,SWDIO8,"data of board 8, M20G",-70.73,-21.59

@@ -95,7 +95,7 @@ def fitted(a):
     """A small drive as the drawing has it: its rod comes out along the longer side of its way, and the way fills its stroke. The bench test finds the real numbers."""
     lo, hi = a['limits']
     out = hi > -lo
-    return dict(zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=4000.0, hi=20000.0)
+    return dict(zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=0.0, hi=cells.PLACE)
 
 
 class Drives:
@@ -491,9 +491,10 @@ def walk(cell, table=channels):
         elif s['kind'] == 'ai':
             volt = s['range'] in ('volt', 'button')  # both show half of their range at 2.5 V
             volt_mA = s['range'] == 'mA'  # mV at 1 kohm
-            m.a[c - 1] = 2500 if volt else 1000 if volt_mA else 14000
+            place = s['range'] == 'place'
+            m.a[c - 1] = 2500 if volt else 1000 if volt_mA else round(cells.PLACE / 2) if place else 14000
             turn(4)
-            want = 0.5 * s['full'] if volt else 1.0 if m.a[c - 1] == 1000 else 0.25 * s['full'] if s.get('low', 0) <= -0.2 * s['full'] else 0.625 * s['full']  # fmt: skip
+            want = 0.5 * s['full'] if volt or place else 1.0 if m.a[c - 1] == 1000 else 0.25 * s['full'] if s.get('low', 0) <= -0.2 * s['full'] else 0.625 * s['full']  # fmt: skip
             v = u.sees(k)
             m.a[c - 1] = 12000
             v is not None and abs(v - want) < 0.01 * s['full'] or bad.append(f'{k}: shows {v} and not {want}')
@@ -505,12 +506,12 @@ def walk(cell, table=channels):
         out = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'out')
         back = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'in')
         mo, mi = sim[cell, out['module']], sim[cell, back['module']]
-        mi.a[int(back['channel']) - 1] = round(4000 + 16000 * fitted(a)['zero'] / a['stroke'])  # it stands at home
+        mi.a[int(back['channel']) - 1] = round(cells.PLACE * fitted(a)['zero'] / a['stroke'])  # it stands at home
         turn(20)
         for far in (0.9 * z for z in a['limits'] if abs(z) > 1):
             b.move(d, far * a['per_mm'], 0.5, 0.0)
             for _ in range(400):
-                mi.a[int(back['channel']) - 1] = max(mo.hold[int(out['channel']) - 1], 4000)
+                mi.a[int(back['channel']) - 1] = round(cells.PLACE * max(mo.hold[int(out['channel']) - 1] - 4000, 0) / 16000)
                 b.step(0.02, 8)
             x = b.position(d) / a['per_mm']
             abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip
@@ -604,7 +605,7 @@ def test():
 
     def shift(T):
         for r in T:
-            if r['module'] == 'M1' and r['type'] == 'AI8' and 'place' in r['signal']:
+            if r['type'] == 'AI8' and r['signal'].startswith('place'):
                 r['channel'] = str(int(r['channel']) + 1)
 
     P = [

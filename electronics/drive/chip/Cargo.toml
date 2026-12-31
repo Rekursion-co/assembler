@@ -1,0 +1,57 @@
+[package]
+name = "drive-chip"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Programs of the processor on the drive boards A15 and M36: one for each kind and one for the test stand"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+drive-core = { path = "../core" }
+g031 = { path = "../../tools_light/g031" }
+cortex-m = { version = "=0.7.10", features = ["critical-section-single-core"] }
+cortex-m-rt = "=0.7.7"
+
+[lib]
+test = false
+
+[[bin]]
+name = "a15"
+test = false
+
+[[bin]]
+name = "a15l"
+test = false
+
+[[bin]]
+name = "a15g"
+test = false
+
+[[bin]]
+name = "m20g"
+test = false
+
+[[bin]]
+name = "m20f"
+test = false
+
+[[bin]]
+name = "m36"
+test = false
+
+[[bin]]
+name = "drivetest"
+test = false
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = 1
+panic = "abort"
+
+[profile.dev]
+panic = "abort"

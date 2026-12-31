@@ -41,9 +41,9 @@ X12C,2,axis cabinet,12 V,280,12 V of the small actuators
 X12ZC,1,axis cabinet,zero of 12 V,278 279,12 V of the small actuators
 X12ZC,2,axis cabinet,zero of 12 V,281,12 V of the small actuators
 X1C,1,axis cabinet,signals from the field,232 233,"place, 4 to 20 mA"
-X1C,2,axis cabinet,signals from the field,236 237,"place, 4 to 20 mA"
+X1C,2,axis cabinet,signals from the field,236 237,"place, 0 to 3.3 V"
 X1C,3,axis cabinet,signals from the field,245 246,"place, 4 to 20 mA"
-X1C,4,axis cabinet,signals from the field,248 249,"place, 4 to 20 mA"
+X1C,4,axis cabinet,signals from the field,248 249,"place, 0 to 3.3 V"
 X1C,5,axis cabinet,signals from the field,262 263,1 while a tray lies against the stop of the first place
 X1C,6,axis cabinet,signals from the field,265 266,1 while a tray lies against the stop of the second place
 X1C,7,axis cabinet,signals from the field,268 269,1 while the shutter is shut

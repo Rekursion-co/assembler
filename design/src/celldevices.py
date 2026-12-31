@@ -271,6 +271,7 @@ def build(name):
         D.append(base)
         return base
 
+    relays = []
     used_motors = C.Counter(t[3] for t in todo if t[1]['kind'] == 'motor' and t[3])
     for name_, r, part, axis in todo:
         price = prices.get(r.get('item', ''))
@@ -372,6 +373,10 @@ def build(name):
                 text.append(f'{t}, {"in" if k in IN else "out"} ({put[-1]})')
             d.update(driven_by=', '.join(put), signal='; '.join(text))
         small = next((v for k, v in SMALL.items() if d['item'].startswith(k)), None)
+        if d['item'].startswith('M36') and cell.name not in BOUGHT:  # its own board M36 sits on its back: a relay gives it 24 V, and nothing else is needed
+            small = None
+            relays.append(name_)
+            d['driven_by'] = f'KM relay {len(relays)}, ' + d['driven_by']
         if small:
             d['driven_by'] = f'{name_} drive, ' + d['driven_by']
         add(**d)
@@ -383,6 +388,12 @@ def build(name):
     )
     if missing:
         raise SystemExit(f'{name}: axes without a motor in parts.csv: {sorted(missing)}')
+    if relays:
+        it = 'relay board for brakes, 4 relays'
+        if len(relays) > 4:
+            raise SystemExit(f'{name}: {len(relays)} motors M36 for the 4 relays of KM')
+        p = prices[it]
+        add(name='KM', kind='other', volts=24, watts=0, amps=0.02 * len(relays), signal='none', driven_by='the outputs that let the motors run, each pulls one input to zero', safe_state='motors without current', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note='gives 24 V to ' + ', '.join(relays))  # fmt: skip
     boxes(cell, D, mods, drives, prices, add)
     cell.devices, cell.modules, cell.drives = D, mods, drives
     return cell
@@ -399,7 +410,8 @@ def boxed(cell, D, u, kind):
     return own[0] if fits else ''
 
 
-# what cannot hang on 24 V as it is: motors without brushes need a drive each, and a module gives 20 mA where the brake wants 350
+# what cannot hang on 24 V as it is: the bought motors without brushes with which the motor cell starts need a drive each, and a module gives 20 mA where the brake wants 350
+BOUGHT = ('Motors',)  # it cannot make its own first ones
 SMALL = {'M36': 'small drive for a motor without brushes', 'wire brake': 'current source 350 mA'}
 
 

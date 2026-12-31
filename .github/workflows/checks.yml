@@ -257,6 +257,35 @@ jobs:
           name: light-gate-programs
           path: electronics/G1/bin/*.bin
           if-no-files-found: error
+  drive-boards:
+    # The only place where the programs of the drive boards A15 and M36 are built for their chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/drive/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The files that the module N21 loads
+        run: |
+          mkdir -p ../../A15/bin ../../M36/bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in a15 a15l a15g m20g m20f drivetest; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../../A15/bin/$p.bin
+          done
+          for p in m36 drivetest; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../../M36/bin/$p.bin
+          done
+          ls -l ../../A15/bin ../../M36/bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: drive-board-programs
+          path: |
+            electronics/A15/bin/*.bin
+            electronics/M36/bin/*.bin
+          if-no-files-found: error
   coil-sensors:
     # The only place where the programs of the metal switch I1 and the force button F1 are built for their chip. Nobody has run them on a chip yet
     runs-on: ubuntu-latest

@@ -7,16 +7,15 @@ Mill: Cabinet,G3,UHP-500-48,175,130.0,81,233,31
 Mill: Cabinet,G5,UHP-500-48,261,130.0,81,233,31
 Mill: Cabinet,U4,ODrive Pro,324,505.0,70,100,45
 Mill: Cabinet,Spindle brake resistor,brake resistor,399,505.0,50,100,30
-Mill: Cabinet,Radiator fan drive,small drive,454,495.0,76,118,35
-Mill: Cabinet,Water pump drive,small drive,535,495.0,76,118,35
-Mill: Cabinet,M1,module,347,125.0,71,91,60
-Mill: Cabinet,M2,module,423,125.0,71,91,60
-Mill: Cabinet,M3,module,499,125.0,71,91,60
-Mill: Cabinet,M4,module,575,125.0,71,91,60
-Mill: Cabinet,KB,relay board 4,347,236.0,75,90,60
-Mill: Cabinet,Z motor brake arrester,coil diode,616,495.0,12,30,15
-Mill: Cabinet,Lift motor brake arrester,coil diode,633,495.0,12,30,15
-Mill: Cabinet,Lift motor 2 brake arrester,coil diode,650,495.0,12,30,15
+Mill: Cabinet,M1,module,454,495.0,71,91,60
+Mill: Cabinet,M2,module,530,495.0,71,91,60
+Mill: Cabinet,M3,module,347,125.0,71,91,60
+Mill: Cabinet,M4,module,423,125.0,71,91,60
+Mill: Cabinet,KM,relay board 4,499,125.0,75,90,60
+Mill: Cabinet,KB,relay board 4,579,125.0,75,90,60
+Mill: Cabinet,Z motor brake arrester,coil diode,606,495.0,12,30,15
+Mill: Cabinet,Lift motor brake arrester,coil diode,623,495.0,12,30,15
+Mill: Cabinet,Lift motor 2 brake arrester,coil diode,640,495.0,12,30,15
 Mill: Cabinet,F1:1,fuse terminal,30,4,8.2,62,57
 Mill: Cabinet,F1:2,fuse terminal,38.2,4,8.2,62,57
 Mill: Cabinet,F1:3,fuse terminal,46.4,4,8.2,62,57
@@ -44,31 +43,31 @@ Mill: Cabinet,X0:10,terminal,182.6,4,5.2,45,45
 Mill: Cabinet,X0:11,terminal,187.8,4,5.2,45,45
 Mill: Cabinet,X0:12,terminal,193.0,4,5.2,45,45
 Mill: Cabinet,X0:13,terminal,198.2,4,5.2,45,45
-Mill: Cabinet,X0:14,terminal,203.4,4,5.2,45,45
-Mill: Cabinet,X1:1,terminal,208.6,4,5.2,45,45
-Mill: Cabinet,X1:2,terminal,213.8,4,5.2,45,45
-Mill: Cabinet,X1:3,terminal,219.0,4,5.2,45,45
-Mill: Cabinet,X1:4,terminal,224.2,4,5.2,45,45
-Mill: Cabinet,X1:5,terminal,229.4,4,5.2,45,45
-Mill: Cabinet,X1:6,terminal,234.6,4,5.2,45,45
-Mill: Cabinet,X1:7,terminal,239.8,4,5.2,45,45
-Mill: Cabinet,X1:8,terminal,245.0,4,5.2,45,45
-Mill: Cabinet,X1:9,terminal,250.2,4,5.2,45,45
-Mill: Cabinet,X1:10,terminal,255.4,4,5.2,45,45
-Mill: Cabinet,X1:11,terminal,260.6,4,5.2,45,45
-Mill: Cabinet,X1:12,terminal,265.8,4,5.2,45,45
-Mill: Cabinet,X1:13,terminal,271.0,4,5.2,45,45
-Mill: Cabinet,X1:14,terminal,276.2,4,5.2,45,45
-Mill: Cabinet,Xbrakes:1,terminal,281.4,4,5.2,45,45
-Mill: Cabinet,Xbrakes:2,terminal,286.6,4,5.2,45,45
-Mill: Cabinet,Xbrakes:3,terminal,291.8,4,5.2,45,45
-Mill: Cabinet,Xbrakes:4,terminal,297.0,4,5.2,45,45
-Mill: Cabinet,Xdrives:1,terminal,302.2,4,5.2,45,45
-Mill: Cabinet,Xdrives:2,terminal,307.4,4,5.2,45,45
-Mill: Cabinet,Xmodules:1,terminal,312.6,4,5.2,45,45
-Mill: Cabinet,Xmodules:2,terminal,317.8,4,5.2,45,45
-Mill: Cabinet,Xoutputs:1,terminal,323.0,4,5.2,45,45
-Mill: Cabinet,Xoutputs:2,terminal,328.2,4,5.2,45,45
+Mill: Cabinet,X1:1,terminal,203.4,4,5.2,45,45
+Mill: Cabinet,X1:2,terminal,208.6,4,5.2,45,45
+Mill: Cabinet,X1:3,terminal,213.8,4,5.2,45,45
+Mill: Cabinet,X1:4,terminal,219.0,4,5.2,45,45
+Mill: Cabinet,X1:5,terminal,224.2,4,5.2,45,45
+Mill: Cabinet,X1:6,terminal,229.4,4,5.2,45,45
+Mill: Cabinet,X1:7,terminal,234.6,4,5.2,45,45
+Mill: Cabinet,X1:8,terminal,239.8,4,5.2,45,45
+Mill: Cabinet,X1:9,terminal,245.0,4,5.2,45,45
+Mill: Cabinet,X1:10,terminal,250.2,4,5.2,45,45
+Mill: Cabinet,X1:11,terminal,255.4,4,5.2,45,45
+Mill: Cabinet,X1:12,terminal,260.6,4,5.2,45,45
+Mill: Cabinet,X1:13,terminal,265.8,4,5.2,45,45
+Mill: Cabinet,X1:14,terminal,271.0,4,5.2,45,45
+Mill: Cabinet,Xbrakes:1,terminal,276.2,4,5.2,45,45
+Mill: Cabinet,Xbrakes:2,terminal,281.4,4,5.2,45,45
+Mill: Cabinet,Xbrakes:3,terminal,286.6,4,5.2,45,45
+Mill: Cabinet,Xbrakes:4,terminal,291.8,4,5.2,45,45
+Mill: Cabinet,Xdrives:1,terminal,297.0,4,5.2,45,45
+Mill: Cabinet,Xdrives:2,terminal,302.2,4,5.2,45,45
+Mill: Cabinet,Xmodules:1,terminal,307.4,4,5.2,45,45
+Mill: Cabinet,Xmodules:2,terminal,312.6,4,5.2,45,45
+Mill: Cabinet,Xoutputs:1,terminal,317.8,4,5.2,45,45
+Mill: Cabinet,Xoutputs:2,terminal,323.0,4,5.2,45,45
+Mill: Cabinet,Xoutputs:3,terminal,328.2,4,5.2,45,45
 Mill: Cabinet,Xsensors:1,terminal,333.4,4,5.2,45,45
 Mill: Cabinet,Xsensors:2,terminal,338.6,4,5.2,45,45
 Mill: Cabinet,Xsensors:3,terminal,343.8,4,5.2,45,45

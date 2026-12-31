@@ -106,8 +106,8 @@ For the program MOSAIC Safety Designer (free from the maker). Type it in once, c
 230 V in the motors cell, for its temperature controllers. Three places need the label "live with the stop pressed":
 
 1. The fuse F4 in the cells cabinet, behind the breaker FB11.
-2. The controller M5, in the own cabinet of that cell, with a cover over its terminals.
-3. The controller M6, in the own cabinet of that cell, with a cover over its terminals.
+2. The controller M6, in the own cabinet of that cell, with a cover over its terminals.
+3. The controller M7, in the own cabinet of that cell, with a cover over its terminals.
 
 Before somebody opens a cover: main switch off, padlock on, measure. FB10 takes this cell away alone. The heaters themselves go off in a stop, by their contactors.
 

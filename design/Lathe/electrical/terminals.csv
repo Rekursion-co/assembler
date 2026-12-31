@@ -1,15 +1,13 @@
 strip,terminal,stands_in,what,wires,use
 F1,1,cabinet,fuses of 24 V that stays on,33,24 V for drives
-F1,2,cabinet,fuses of 24 V that stays on,135,24 V for modules
-F1,3,cabinet,fuses of 24 V that stays on,171,24 V for sensors
-F1,4,cabinet,fuses of 24 V that stays on,180,24 V of Coolant pump drive
-F1,5,cabinet,fuses of 24 V that stays on,192,24 V of Radiator fan drive
-F1,6,cabinet,fuses of 24 V that stays on,207,24 V of Coolant pump 2 drive
-F1,7,cabinet,fuses of 24 V that stays on,218,24 V of Tool coolant pump drive
-F1,8,cabinet,fuses of 24 V that stays on,229 270,24 V for outputs
+F1,2,cabinet,fuses of 24 V that stays on,135 140,24 V for modules
+F1,3,cabinet,fuses of 24 V that stays on,172,24 V for sensors
+F1,4,cabinet,fuses of 24 V that stays on,181 230,24 V for outputs
+F1,5,cabinet,fuses of 24 V that stays on,185,24 V of Coolant pump
+F1,6,cabinet,fuses of 24 V that stays on,190,24 V of Radiator fan
 F1,bar,cabinet,fuses of 24 V that stays on,31,24 V of G1
 F2,1,cabinet,fuses of 24 V that a stop cuts,37,24 V for brakes
-F2,2,cabinet,fuses of 24 V that a stop cuts,164,24 V for valves
+F2,2,cabinet,fuses of 24 V that a stop cuts,165,24 V for valves
 F2,bar,cabinet,fuses of 24 V that a stop cuts,35,24 V of G2
 F3,1,cabinet,fuses of 48 V,26 28,48 V of U1
 F3,2,cabinet,fuses of 48 V,90 92,48 V of U2
@@ -23,92 +21,87 @@ F3,zero 4,cabinet,fuses of 48 V,128,"48 V of U4, zero"
 F3,zero bar,cabinet,fuses of 48 V,25,zero of G3
 PE,1,cabinet,earth bar in the cabinet of the cell,30,earth
 PE,2,cabinet,earth bar in the cabinet of the cell,94,earth
-PE,3,cabinet,earth bar in the cabinet of the cell,359,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,360,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,361,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,362,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,363,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,364,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,365,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,366,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,367,earth of the cell
+PE,3,cabinet,earth bar in the cabinet of the cell,319,earth
+PE,4,cabinet,earth bar in the cabinet of the cell,320,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,321,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,322,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,323,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,324,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,325,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,326,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,327,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
-PEC,main 3,cells cabinet,earth bar in the cells cabinet,367,earth of the cell
+PEC,main 3,cells cabinet,earth bar in the cells cabinet,327,earth of the cell
 X0,1,cabinet,zero of 24 V,32 36,zero of G1
 X0,2,cabinet,zero of 24 V,39 97,zero of 24 V
-X0,3,cabinet,zero of 24 V,136 165,zero for modules
-X0,4,cabinet,zero of 24 V,172 181,zero for sensors
-X0,5,cabinet,zero of 24 V,193 208,"24 V of Radiator fan drive, zero"
-X0,6,cabinet,zero of 24 V,219 230,"24 V of Tool coolant pump drive, zero"
-X0,7,cabinet,zero of 24 V,272,"fan of the cabinet, always on"
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,320 322 327 329 340 346 352 354,coil K31
-X0C,1,cells cabinet,zero of 24 V in the cells cabinet,136 138,zero for modules
-X0C,2,cells cabinet,zero of 24 V in the cells cabinet,142 146,supply of M3
-X0C,3,cells cabinet,zero of 24 V in the cells cabinet,150 165,supply of M5
-X0C,4,cells cabinet,zero of 24 V in the cells cabinet,169 170,takes the spark of the coil
-X0C,5,cells cabinet,zero of 24 V in the cells cabinet,172 177,zero for sensors
-X0C,6,cells cabinet,zero of 24 V in the cells cabinet,230 262,zero for outputs
-X0C,7,cells cabinet,zero of 24 V in the cells cabinet,269,light
-X1C,1,cells cabinet,signals from the field,174 175,touched
-X1C,2,cells cabinet,signals from the field,178 179,"diameter against the master, um"
-X1C,3,cells cabinet,signals from the field,205 206,1 while the seal air is there in front of its throttle
-X1C,4,cells cabinet,signals from the field,241 242,C
-X1C,5,cells cabinet,signals from the field,244 245,1 when the tray for grinding steel stands in
-X1C,6,cells cabinet,signals from the field,247 248,1 when the tray for turning aluminium stands in
-X1C,7,cells cabinet,signals from the field,250 251,1 while coolant flows
-X1C,8,cells cabinet,signals from the field,253 254,1 while coolant flows
-X1C,9,cells cabinet,signals from the field,256 257,1 while coolant flows
-X1C,10,cells cabinet,signals from the field,259 260,1 while there is enough coolant
-X1C,11,cells cabinet,signals from the field,263 264,1 when the pin stands in its hole
-XA,44,cells cabinet,strip of the safety circuit,273 274,"Hatch lock, channel 1"
-XA,45,cells cabinet,strip of the safety circuit,275 276,"Hatch lock, channel 1"
-XA,46,cells cabinet,strip of the safety circuit,277 278,"Hatch lock, channel 2"
-XA,47,cells cabinet,strip of the safety circuit,279 280,"Hatch lock, channel 2"
-XA,48,cells cabinet,strip of the safety circuit,281 282,"Hatch 2 lock, channel 1"
-XA,49,cells cabinet,strip of the safety circuit,283 284,"Hatch 2 lock, channel 1"
-XA,50,cells cabinet,strip of the safety circuit,285 286,"Hatch 2 lock, channel 2"
-XA,51,cells cabinet,strip of the safety circuit,287 288,"Hatch 2 lock, channel 2"
-XA,52,cells cabinet,strip of the safety circuit,289 290,"Hatch 3 lock, channel 1"
-XA,53,cells cabinet,strip of the safety circuit,291 292,"Hatch 3 lock, channel 1"
-XA,54,cells cabinet,strip of the safety circuit,293 294,"Hatch 3 lock, channel 2"
-XA,55,cells cabinet,strip of the safety circuit,295 296,"Hatch 3 lock, channel 2"
-XA,56,cells cabinet,strip of the safety circuit,297 298,"Small wheel switch, channel 1"
-XA,57,cells cabinet,strip of the safety circuit,299 300,"Small wheel switch, channel 1"
-XA,58,cells cabinet,strip of the safety circuit,301 302,"Small wheel switch, channel 2"
-XA,59,cells cabinet,strip of the safety circuit,303 304,"Small wheel switch, channel 2"
-XA,60,cells cabinet,strip of the safety circuit,311 312,open button not pressed
-XA,61,cells cabinet,strip of the safety circuit,313 314,open button not pressed
-XA,62,cells cabinet,strip of the safety circuit,315 316,open button not pressed
-XA,63,cells cabinet,strip of the safety circuit,317 318,open button not pressed
-XA,64,cells cabinet,strip of the safety circuit,335 336 341,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,65,cells cabinet,strip of the safety circuit,337 338,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,66,cells cabinet,strip of the safety circuit,339 340,"solenoid of Hatch lock, zero"
-XA,67,cells cabinet,strip of the safety circuit,341 342 347,jumper between two terminals
-XA,68,cells cabinet,strip of the safety circuit,343 344,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,69,cells cabinet,strip of the safety circuit,345 346,"solenoid of Hatch 2 lock, zero"
-XA,70,cells cabinet,strip of the safety circuit,347 348,jumper between two terminals
-XA,71,cells cabinet,strip of the safety circuit,349 350,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,72,cells cabinet,strip of the safety circuit,351 352,"solenoid of Hatch 3 lock, zero"
-XA,73,cells cabinet,strip of the safety circuit,355 356,reset
-XA,74,cells cabinet,strip of the safety circuit,357 358,reset
+X0,3,cabinet,zero of 24 V,137 141,supply of M2
+X0,4,cabinet,zero of 24 V,166 173,zero for valves
+X0,5,cabinet,zero of 24 V,182 187,zero for outputs
+X0,6,cabinet,zero of 24 V,192 232,"24 V of Radiator fan, zero"
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,280 282 287 289 300 306 312 314,coil K31
+X0C,1,cells cabinet,zero of 24 V in the cells cabinet,141 143,zero for modules
+X0C,2,cells cabinet,zero of 24 V in the cells cabinet,147 151,supply of M4
+X0C,3,cells cabinet,zero of 24 V in the cells cabinet,166 170,zero for valves
+X0C,4,cells cabinet,zero of 24 V in the cells cabinet,171 173,pin out
+X0C,5,cells cabinet,zero of 24 V in the cells cabinet,178 182,"diameter against the master, um"
+X0C,6,cells cabinet,zero of 24 V in the cells cabinet,184 223,coils of the relays for the motors
+X1C,1,cells cabinet,signals from the field,175 176,touched
+X1C,2,cells cabinet,signals from the field,179 180,"diameter against the master, um"
+X1C,3,cells cabinet,signals from the field,196 197,1 while the seal air is there in front of its throttle
+X1C,4,cells cabinet,signals from the field,208 209,C
+X1C,5,cells cabinet,signals from the field,211 212,1 when the tray for grinding steel stands in
+X1C,6,cells cabinet,signals from the field,214 215,1 when the tray for turning aluminium stands in
+X1C,7,cells cabinet,signals from the field,217 218,1 while coolant flows
+X1C,8,cells cabinet,signals from the field,220 221,1 while there is enough coolant
+X1C,9,cells cabinet,signals from the field,224 225,1 when the pin stands in its hole
+XA,44,cells cabinet,strip of the safety circuit,233 234,"Hatch lock, channel 1"
+XA,45,cells cabinet,strip of the safety circuit,235 236,"Hatch lock, channel 1"
+XA,46,cells cabinet,strip of the safety circuit,237 238,"Hatch lock, channel 2"
+XA,47,cells cabinet,strip of the safety circuit,239 240,"Hatch lock, channel 2"
+XA,48,cells cabinet,strip of the safety circuit,241 242,"Hatch 2 lock, channel 1"
+XA,49,cells cabinet,strip of the safety circuit,243 244,"Hatch 2 lock, channel 1"
+XA,50,cells cabinet,strip of the safety circuit,245 246,"Hatch 2 lock, channel 2"
+XA,51,cells cabinet,strip of the safety circuit,247 248,"Hatch 2 lock, channel 2"
+XA,52,cells cabinet,strip of the safety circuit,249 250,"Hatch 3 lock, channel 1"
+XA,53,cells cabinet,strip of the safety circuit,251 252,"Hatch 3 lock, channel 1"
+XA,54,cells cabinet,strip of the safety circuit,253 254,"Hatch 3 lock, channel 2"
+XA,55,cells cabinet,strip of the safety circuit,255 256,"Hatch 3 lock, channel 2"
+XA,56,cells cabinet,strip of the safety circuit,257 258,"Small wheel switch, channel 1"
+XA,57,cells cabinet,strip of the safety circuit,259 260,"Small wheel switch, channel 1"
+XA,58,cells cabinet,strip of the safety circuit,261 262,"Small wheel switch, channel 2"
+XA,59,cells cabinet,strip of the safety circuit,263 264,"Small wheel switch, channel 2"
+XA,60,cells cabinet,strip of the safety circuit,271 272,open button not pressed
+XA,61,cells cabinet,strip of the safety circuit,273 274,open button not pressed
+XA,62,cells cabinet,strip of the safety circuit,275 276,open button not pressed
+XA,63,cells cabinet,strip of the safety circuit,277 278,open button not pressed
+XA,64,cells cabinet,strip of the safety circuit,295 296 301,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,65,cells cabinet,strip of the safety circuit,297 298,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,66,cells cabinet,strip of the safety circuit,299 300,"solenoid of Hatch lock, zero"
+XA,67,cells cabinet,strip of the safety circuit,301 302 307,jumper between two terminals
+XA,68,cells cabinet,strip of the safety circuit,303 304,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,69,cells cabinet,strip of the safety circuit,305 306,"solenoid of Hatch 2 lock, zero"
+XA,70,cells cabinet,strip of the safety circuit,307 308,jumper between two terminals
+XA,71,cells cabinet,strip of the safety circuit,309 310,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,72,cells cabinet,strip of the safety circuit,311 312,"solenoid of Hatch 3 lock, zero"
+XA,73,cells cabinet,strip of the safety circuit,315 316,reset
+XA,74,cells cabinet,strip of the safety circuit,317 318,reset
 Xbrakes,1,cabinet,"24 V, group brakes",37 38,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",96,"brakes and home switches, off in a stop"
 Xdrives,1,cabinet,"24 V, group drives",33 34,24 V for drives
 Xdrives,2,cabinet,"24 V, group drives",95,"electronics of the drive, stays on"
-XmodulesC,1,cells cabinet,"24 V, group modules",135 137,24 V for modules
-XmodulesC,2,cells cabinet,"24 V, group modules",141 145,supply of M3
-XmodulesC,3,cells cabinet,"24 V, group modules",149,supply of M5
-Xoutputs,1,cabinet,"24 V, group outputs",270 271,24 V for outputs
-XoutputsC,1,cells cabinet,"24 V, group outputs",229 231,24 V for outputs
-XoutputsC,2,cells cabinet,"24 V, group outputs",267,light
-XsensorsC,1,cells cabinet,"24 V, group sensors",171 173,24 V for sensors
-XsensorsC,2,cells cabinet,"24 V, group sensors",176 204,"diameter against the master, um"
-XsensorsC,3,cells cabinet,"24 V, group sensors",235 237,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
-XsensorsC,4,cells cabinet,"24 V, group sensors",240 243,C
-XsensorsC,5,cells cabinet,"24 V, group sensors",246 249,1 when the tray for turning aluminium stands in
-XsensorsC,6,cells cabinet,"24 V, group sensors",252 255,1 while coolant flows
-XsensorsC,7,cells cabinet,"24 V, group sensors",258 261,1 while there is enough coolant
-XvalvesC,1,cells cabinet,"24 V, group valves",164 166,24 V for valves
-XvalvesC,2,cells cabinet,"24 V, group valves",265,open
+Xmodules,1,cabinet,"24 V, group modules",135 136,24 V for modules
+XmodulesC,1,cells cabinet,"24 V, group modules",140 142,24 V for modules
+XmodulesC,2,cells cabinet,"24 V, group modules",146 150,supply of M4
+Xoutputs,1,cabinet,"24 V, group outputs",230 231,24 V for outputs
+XoutputsC,1,cells cabinet,"24 V, group outputs",181 183,24 V for outputs
+XoutputsC,2,cells cabinet,"24 V, group outputs",198 228,"red, stopped by a fault"
+XsensorsC,1,cells cabinet,"24 V, group sensors",172 174,24 V for sensors
+XsensorsC,2,cells cabinet,"24 V, group sensors",177 195,"diameter against the master, um"
+XsensorsC,3,cells cabinet,"24 V, group sensors",202 204,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
+XsensorsC,4,cells cabinet,"24 V, group sensors",207 210,C
+XsensorsC,5,cells cabinet,"24 V, group sensors",213 216,1 when the tray for turning aluminium stands in
+XsensorsC,6,cells cabinet,"24 V, group sensors",219 222,1 while there is enough coolant
+XvalvesC,1,cells cabinet,"24 V, group valves",165 167,24 V for valves
+XvalvesC,2,cells cabinet,"24 V, group valves",226,open
