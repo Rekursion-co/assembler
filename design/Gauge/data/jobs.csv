@@ -903,8 +903,6 @@ A-Lead-comb_040,Sd6333d0a,-x +z +y,A-Lead-comb,1,1,48x34x110,partly,226 mm of ri
 A-Lead-comb_041,S2b9778fa,-x +z +y,A-Lead-comb,1,1,48x44x110,partly,234 mm of rims of holes in its sides,1042,234,0,0,,370,124.8,28.1
 A-Lead-comb_042,S2b9778fa,-x +z +y,A-Lead-comb,1,1,48x44x110,partly,234 mm of rims of holes in its sides,1042,234,0,0,,370,136.8,30.8
 A-Lead-comb_043,S4e04296a,-y +x +z,A-Lead-comb,1,1,284x32x14,partly,"62 mm of rims of holes in its sides, 8 mm of edges in corners, slots and beside steps",1719,70,0,0,,612,90.0,3.7
-A-Lead-comb_S01,,,A-Lead-comb,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-A-Lead-comb_S02,,,A-Lead-comb,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 A-Lead-comb_Y1_-1_Y_drive_belt_cover,,,A-Lead-comb,1,1,42x24x77,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 A-Lead-comb_Y1_-1_Y_drive_fixed_block,,,A-Lead-comb,1,1,31x20x31,no,a sloped face,,,2,2,,,90.0,
 A-Lead-comb_Y1_-1_Y_drive_free_block,S85199b4a,-x +z +y,A-Lead-comb,1,1,31x10x31,partly,"21 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",438,59,1,0,I0005,390,90.0,12.1
@@ -978,7 +976,6 @@ H021,,,A-Service-holder,1,1,10x14x26,no,no two flat sides for the jaws,,,0,0,,,9
 H022,,,A-Service-holder,1,1,10x14x26,no,no two flat sides for the jaws,,,0,0,,,90.0,
 J020,,,A-Service-holder,1,1,106x182x60,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 J021,,,A-Service-holder,1,1,82x166x94,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-J022,,,A-Service-holder,1,1,"sawn to size, 0/+0.5, finished size 28x78x98, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J023,,,A-Service-holder,1,1,10x10x16,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
 J024,S79fa441a,-x +z +y,A-Service-holder,1,1,38x28x62,partly,"231 mm of rims of holes in its sides, 8 mm of edges in corners, slots and beside steps, 30 mm of upright corners",799,269,0,0,,381,90.0,30.3
 J025,S2504822a,+z +x +y,A-Service-holder,1,1,72x28x36,partly,"190 mm of rims of holes in its sides, 3 mm of edges in corners, slots and beside steps, 70 mm of upright corners",818,263,0,0,,405,90.0,29.0
@@ -1098,7 +1095,6 @@ J067,S1773e46a,-y +x +z,C-Passive-scanner,1,1,56x34x12,partly,"47 mm of edges in
 J068,S781ac36a,-y +x +z,C-Passive-scanner,1,1,60x34x12,partly,"65 mm of edges in corners, slots and beside steps, 30 mm of upright corners",643,95,0,0,,441,90.0,13.3
 J069,S03729dfa,-x +z +y,C-Passive-scanner,1,1,80x51x40,partly,"53 mm of rims of holes in its sides, 231 mm of edges in corners, slots and beside steps, 130 mm of upright corners",1122,414,0,0,,521,90.0,33.2
 J070,,,C-Passive-scanner,1,1,48x81x60,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-J071,,,C-Passive-scanner,1,1,"sawn to size, 0/+0.5, finished size 32x41x44, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J072,Sf274c80a,+x +y +z,C-Passive-scanner,1,1,112x74x40,partly,"126 mm of rims of holes in its sides, 462 mm of edges in corners, slots and beside steps, 155 mm of upright corners, no flat ends for the pads, so only one side",1242,744,0,0,,264,90.0,53.9
 J073,S0b65be0a,-z +y +x,C-Passive-scanner,1,1,7x28x14,yes,,263,0,0,0,,369,90.0,0
 J074,Sa16a78ca,-z +y +x,C-Passive-scanner,1,1,48x48x36,partly,"220 mm of rims of holes in its sides, 51 mm of edges in corners, slots and beside steps, 16 mm of upright corners",876,287,0,0,,449,90.0,29.5
@@ -1253,7 +1249,6 @@ J135,S5aa3b4ca,-x +z +y,H-Assembly-jig,1,1,48x48x29,partly,"106 mm of rims of ho
 J136,Sb48f178a,+x +y +z,H-Assembly-jig,1,1,20x137x6,yes,,790,0,0,0,,428,90.0,0
 J137,Sf289ceda,+y +z +x,H-Assembly-jig,1,1,34x38x50,partly,"106 mm of rims of holes in its sides, 139 mm of edges in corners, slots and beside steps, 30 mm of upright corners",812,274,0,0,,500,90.0,30.4
 J138,Seb0b54da,+y +z +x,H-Assembly-jig,1,1,56x89x66,partly,"69 mm of rims of holes in its sides, 555 mm of edges in corners, slots and beside steps, 148 mm of upright corners, no flat ends for the pads, so only one side",1300,773,0,0,,317,90.0,53.5
-J139,,,H-Assembly-jig,1,1,"sawn to size, 0/+0.5, finished size 28x32x47, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 Jigs_J03,,,H-Assembly-jig,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
 T1-T1,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 T1-T2,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
@@ -1412,7 +1407,6 @@ H102,,,H-Polymer,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J183,Sfcb0c51a,+x +y +z,H-Polymer,1,1,146x136x50,partly,"1102 mm of edges in corners, slots and beside steps, 225 mm of upright corners, no flat ends for the pads, so only one side",2137,1326,0,0,,426,90.0,55.9
 J184,Sca27c8fa,+x +y +z,H-Polymer,1,1,58x32x24,partly,"131 mm of edges in corners, slots and beside steps",721,131,0,0,,483,90.0,16.3
 J185,S8993ff2a,+x +y +z,H-Polymer,1,1,68x51x44,partly,"16 mm of rims of holes in its sides, 178 mm of edges in corners, slots and beside steps, 72 mm of upright corners",1046,266,0,0,,585,90.0,22.9
-J186,,,H-Polymer,1,1,"sawn to size, 0/+0.5, finished size 10x28x82, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J187,S44b1e2da,+y +z +x,H-Polymer,1,1,28x94x74,partly,"122 mm of rims of holes in its sides, 380 mm of edges in corners, slots and beside steps, 40 mm of upright corners, no flat ends for the pads, so only one side",957,542,0,0,,258,90.0,51.0
 J188,S9e6ebaca,+x +y +z,H-Polymer,1,1,8x20x9,yes,,189,0,0,0,,359,90.0,0
 J189,S03cc054a,-z +y +x,H-Polymer,1,1,30x28x46,partly,"58 mm of rims of holes in its sides, 88 mm of edges in corners, slots and beside steps, 36 mm of upright corners",637,183,0,0,,448,90.0,25.9
@@ -1422,7 +1416,6 @@ J192,Sd27845ba,-x +z +y,H-Polymer,1,1,27x53x18,partly,"16 mm of rims of holes in
 J193,Sdfbba17a,-z +y +x,H-Polymer,1,1,28x94x74,partly,"122 mm of rims of holes in its sides, 54 mm of edges in corners, slots and beside steps, 20 mm of upright corners",957,197,0,0,,454,90.0,18.5
 J194,S9e6ebaca,+x +y +z,H-Polymer,1,1,8x20x9,yes,,189,0,0,0,,359,90.0,0
 J195,S2a84b92a,+y +z +x,H-Polymer,1,1,50x63x64,partly,"636 mm of edges in corners, slots and beside steps, 154 mm of upright corners, no flat ends for the pads, so only one side",1242,790,0,0,,376,90.0,57.3
-J196,,,H-Polymer,1,1,"sawn to size, 0/+0.5, finished size 32x52x60, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J197,S1a64b42a,-y +x +z,H-Polymer,1,1,32x58x37,partly,"200 mm of edges in corners, slots and beside steps",735,200,0,0,,526,90.0,24.5
 J198,S5e1149ea,+x +y +z,H-Polymer,1,1,27x53x18,partly,"84 mm of rims of holes in its sides, 75 mm of edges in corners, slots and beside steps, 37 mm of upright corners",543,196,0,0,,391,90.0,32.4
 J199,S053c5bca,+x +y +z,H-Polymer,1,1,28x64x6,partly,"50 mm of edges in corners, slots and beside steps, 21 mm of upright corners",507,70,0,0,,537,90.0,12.5
@@ -1501,7 +1494,6 @@ J211,S1ea056da,-z +y +x,H-Stock-saw,1,1,36x40x48,partly,"132 mm of rims of holes
 J212,Se8e6171a,-z +y +x,H-Stock-saw,1,1,48x36x58,partly,"167 mm of rims of holes in its sides, 73 mm of edges in corners, slots and beside steps, 96 mm of upright corners",922,336,0,0,,464,90.0,32.8
 J213,Sd59a3e4a,-z +y +x,H-Stock-saw,1,1,47x92x40,partly,"213 mm of edges in corners, slots and beside steps, 130 mm of upright corners",1157,343,0,0,,498,90.0,26.7
 J214,S9b3b756a,+y +z +x,H-Stock-saw,1,1,59x45x58,partly,"10 mm of rims of holes in its sides, 608 mm of edges in corners, slots and beside steps, 82 mm of upright corners",1388,701,0,0,,552,90.0,45.5
-J215,,,H-Stock-saw,1,1,"sawn to size, 0/+0.5",no,no solid,,,0,0,,,90.0,
 J216,S6a5c2f7a,-y +x +z,H-Stock-saw,1,1,34x26x28,partly,"72 mm of edges in corners, slots and beside steps",508,72,0,0,,424,90.0,12.8
 J217,Sd12302fa,+y +z +x,H-Stock-saw,1,1,34x68x90,partly,"227 mm of edges in corners, slots and beside steps, 116 mm of upright corners",1502,343,0,0,,607,90.0,20.5
 J218,,,H-Stock-saw,1,1,73x472x105,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
@@ -1548,7 +1540,6 @@ H111,,,L-Issue-rack,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H112,S2a8900aa,-y +x +z,L-Issue-rack,1,1,360x120x20,partly,"214 mm of edges in corners, slots and beside steps, 40 mm of upright corners",2901,254,0,0,,895,90.0,7.9
 J232,,,L-Issue-rack,1,1,68x118x113,no,a sloped face,,,0,0,,,90.0,
 J233,Sb714f2ea,-y +x +z,L-Issue-rack,1,1,370x60x7,yes,,1954,0,0,0,,523,90.0,0
-J234,,,L-Issue-rack,1,1,"sawn to size, 0/+0.5",no,no solid,,,0,0,,,90.0,
 J235,S6b522f8a,-y +x +z,L-Issue-rack,1,1,68x38x60,partly,"40 mm of rims of holes in its sides, 261 mm of edges in corners, slots and beside steps, 31 mm of upright corners",1063,332,0,0,,535,90.0,28.1
 J236,S912c9dfa,-y +x +z,L-Issue-rack,1,1,68x38x60,partly,"40 mm of rims of holes in its sides, 261 mm of edges in corners, slots and beside steps, 31 mm of upright corners",1063,332,0,0,,535,90.0,28.1
 J237,S9d5ea40a,+x +y +z,L-Issue-rack,1,1,101x95x24,partly,"77 mm of edges in corners, slots and beside steps, 32 mm of upright corners",1104,109,0,0,,548,90.0,8.9
@@ -1613,12 +1604,9 @@ J266,S4398e8ca,-x +z +y,N01,1,1,17x36x48,partly,"135 mm of rims of holes in its 
 J267,Scbcdba2a,+x +y +z,N01,1,1,16x202x19,partly,"144 mm of edges in corners, slots and beside steps, 76 mm of upright corners",1206,220,0,0,,468,90.0,16.4
 J268,Sf3d6c36a,-z +y +x,N01,1,1,30x138x32,partly,"107 mm of rims of holes in its sides, 78 mm of edges in corners, slots and beside steps, 10 mm of upright corners",1222,195,0,0,,577,90.0,14.4
 J269,S1f6ef99a,-z +y +x,N01,1,1,48x172x48,partly,"195 mm of rims of holes in its sides, 811 mm of edges in corners, slots and beside steps, 184 mm of upright corners, no flat ends for the pads, so only one side",1919,1190,0,0,,384,90.0,55.8
-J270,,,N01,1,1,"sawn to size, 0/+0.5, finished size 28x34x98, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J271,S96b71e3a,-y +x +z,N01,1,1,46x38x40,partly,"260 mm of edges in corners, slots and beside steps, 78 mm of upright corners",968,338,0,0,,539,90.0,31.4
-J272,,,N01,1,1,"sawn to size, 0/+0.5, finished size 28x30x32, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J273,S6044e24a,+x +y +z,N01,1,1,20x204x38,partly,"671 mm of edges in corners, slots and beside steps, 196 mm of upright corners, no flat ends for the pads, so only one side",1514,867,0,0,,343,90.0,51.5
 J274,S3c72c51a,-y +x +z,N01,1,1,46x32x28,partly,"113 mm of edges in corners, slots and beside steps",669,113,0,0,,496,90.0,15.2
-J275,,,N01,1,1,"sawn to size, 0/+0.5, finished size 38x40x44, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J276,S5d00e5da,+x +y +z,N01,1,1,48x309x18,partly,"42 mm of rims of holes in its sides, 178 mm of edges in corners, slots and beside steps, 28 mm of upright corners",2060,248,0,0,,716,90.0,10.8
 J277,S2706bcfa,-y +x +z,N01,1,1,26x68x28,partly,"132 mm of rims of holes in its sides, 54 mm of edges in corners, slots and beside steps",782,186,0,0,,512,90.0,21.4
 J278,S68a538aa,+x +y +z,N01,1,1,34x66x28,partly,"84 mm of rims of holes in its sides, 201 mm of edges in corners, slots and beside steps, 36 mm of upright corners",985,320,0,0,,526,90.0,29.3
@@ -1688,7 +1676,6 @@ N01_085,S26f742da,-y +x +z,N01,1,1,80x60x50,yes,,781,0,0,0,,429,90.0,0
 N01_086,S26f742da,-y +x +z,N01,1,1,80x60x50,yes,,781,0,0,0,,429,90.0,0
 N01_087,S26f742da,-y +x +z,N01,1,1,80x60x50,yes,,781,0,0,0,,429,90.0,0
 N01_089,,,N01,1,1,756x174x12,no,longer than 492 mm,,,0,0,,,90.0,
-N01_S01,,,N01,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 N01_X2_jaw_drive-1_belt_cover,,,N01,1,1,24x40x76,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 N01_X2_jaw_drive-1_fixed_block,S904ef79a,+y +z +x,N01,1,1,20x31x31,partly,"21 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",509,59,2,0,I0084 I0763,448,90.0,10.4
 N01_X2_jaw_drive-1_free_block,S81e07d2a,+y +z +x,N01,1,1,10x31x31,partly,"26 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",443,64,1,0,I0085,397,90.0,13.0
@@ -1769,7 +1756,6 @@ J284,S4307f33a,-y +x +z,N03,1,1,60x68x38,partly,"135 mm of rims of holes in its 
 J285,S5aab000a,-y +x +z,N03,1,1,44x40x25,partly,"265 mm of edges in corners, slots and beside steps, 42 mm of upright corners",736,307,0,0,,434,90.0,37.5
 J286,Sf33cc35a,+z +x +y,N03,1,1,76x50x48,partly,"390 mm of edges in corners, slots and beside steps, 124 mm of upright corners",1376,514,0,0,,631,90.0,33.6
 J287,Sb156cf1a,+x +y +z,N03,1,1,36x36x51,partly,"82 mm of rims of holes in its sides, 131 mm of edges in corners, slots and beside steps, 20 mm of upright corners",754,232,0,0,,449,90.0,27.7
-J288,,,N03,1,1,"sawn to size, 0/+0.5, finished size 28x32x32, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J289,S7939f67a,-y +x +z,N03,1,1,62x42x39,partly,"16 mm of rims of holes in its sides, 296 mm of edges in corners, slots and beside steps, 121 mm of upright corners",963,433,0,0,,486,90.0,40.4
 J290,S73b9de5a,+z +x +y,N03,1,1,24x18x32,partly,"16 mm of rims of holes in its sides, 60 mm of edges in corners, slots and beside steps, 48 mm of upright corners",398,124,0,0,,381,90.0,28.1
 N03_001,,,N03,1,1,450x600x312,no,"welded, its pieces are pulled by the seams",,,0,0,,,273.6,
@@ -1806,7 +1792,6 @@ J293,Sba0728fa,+y +z +x,N04,1,1,28x42x26,partly,"163 mm of rims of holes in its 
 J294,S06b7767a,-y +x +z,N04,1,1,49x44x28,partly,"82 mm of rims of holes in its sides, 44 mm of edges in corners, slots and beside steps, 76 mm of upright corners",754,202,0,0,,653,90.0,24.1
 J295,,,N04,1,1,28x475x34,no,it does not pass the tools high up,,,0,0,,,90.0,
 J296,,,N04,1,1,4x20x6,no,slimmer than 8 mm,,,0,0,,,90.0,
-J297,,,N04,1,1,"sawn to size, 0/+0.5, finished size 28x29x34, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J298,S906a514a,-z +y +x,N04,1,1,38x26x32,partly,"118 mm of edges in corners, slots and beside steps, 20 mm of upright corners",688,138,0,0,,441,90.0,18.1
 J299,Sc15d0bfa,+x +y +z,N04,1,1,60x132x36,partly,"122 mm of rims of holes in its sides, 208 mm of edges in corners, slots and beside steps, 103 mm of upright corners",1385,433,0,0,,493,90.0,28.2
 N04_001,,,N04,1,1,760x600x8,no,longer than 492 mm,,,0,0,,,391.3,
@@ -2049,7 +2034,6 @@ J352,S2df616fa,-x +z +y,N09,1,1,30x50x53,partly,"92 mm of rims of holes in its s
 J353,S67651cea,-z +y +x,N09,1,1,33x46x74,partly,"217 mm of edges in corners, slots and beside steps, 32 mm of upright corners",947,249,0,0,,506,90.0,23.7
 J354,S24e3e3fa,+x +y +z,N09,1,1,20x472x8,yes,,2112,0,0,0,,532,90.0,0
 J355,S3d44071a,+y +z +x,N09,1,1,48x50x107,partly,"138 mm of rims of holes in its sides, 494 mm of edges in corners, slots and beside steps, 132 mm of upright corners, no flat ends for the pads, so only one side",1286,765,0,0,,307,90.0,53.5
-J356,,,N09,1,1,"sawn to size, 0/+0.5, finished size 19x20x77, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J357,S3ffcc96a,+x +y +z,N09,1,1,48x47x44,partly,"135 mm of rims of holes in its sides, 96 mm of edges in corners, slots and beside steps, 126 mm of upright corners",939,357,0,0,,402,90.0,34.2
 J358,S6c8976fa,+y +z +x,N09,1,1,38x28x78,partly,"199 mm of edges in corners, slots and beside steps, 28 mm of upright corners",1036,227,0,0,,628,90.0,19.7
 J359,S121322ba,-y +x +z,N09,1,1,38x48x48,partly,"100 mm of rims of holes in its sides, 285 mm of edges in corners, slots and beside steps, 64 mm of upright corners",946,450,0,0,,561,90.0,42.9
@@ -2321,7 +2305,6 @@ J397,Sb700135a,+z +x +y,N14,1,1,61x32x68,partly,"128 mm of rims of holes in its 
 J398,S2176901a,-z +y +x,N14,1,1,28x22x77,partly,"107 mm of rims of holes in its sides, 22 mm of edges in corners, slots and beside steps",725,129,0,0,,430,90.0,16.0
 J399,Se9bb066a,+y +z +x,N14,1,1,42x94x79,partly,"56 mm of rims of holes in its sides, 62 mm of edges in corners, slots and beside steps, 125 mm of upright corners",1211,244,0,0,,492,90.0,18.1
 J400,,,N14,1,1,72x49x153,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-J401,,,N14,1,1,"sawn to size, 0/+0.5, finished size 24x30x85, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J402,S78b6065a,+y +z +x,N14,1,1,21x46x60,partly,"382 mm of edges in corners, slots and beside steps, 71 mm of upright corners, no flat ends for the pads, so only one side",812,453,0,0,,269,90.0,50.2
 N14_001,S5044d82a,-x +z +y,N14,1,1,60x56x294,partly,"133 mm of rims of holes in its sides, 52 mm of edges in corners, slots and beside steps, 138 mm of upright corners",1901,323,0,0,,461,132.7,22.6
 N14_002,Sd3d858ba,-x +z +y,N14,1,1,60x56x294,partly,"107 mm of rims of holes in its sides, 52 mm of edges in corners, slots and beside steps, 138 mm of upright corners",1875,297,0,0,,461,125.8,19.9
@@ -2382,7 +2365,6 @@ J425,S8940d9ca,-x +z +y,N16,1,1,26x28x32,partly,"34 mm of edges in corners, slot
 J426,S44e411aa,-x +z +y,N16,1,1,27x46x124,partly,"56 mm of rims of holes in its sides, 154 mm of edges in corners, slots and beside steps, 55 mm of upright corners",1007,266,0,0,,487,90.0,23.8
 J427,S80ba232a,-y +x +z,N16,1,1,24x58x17,partly,"100 mm of rims of holes in its sides, 105 mm of edges in corners, slots and beside steps, 17 mm of upright corners",664,223,0,0,,431,90.0,30.2
 J428,,,N16,1,1,236x162x81,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-J429,,,N16,1,1,"sawn to size, 0/+0.5, finished size 32x41x48, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J430,S3366f61a,-y +x +z,N16,1,1,36x38x51,partly,"107 mm of rims of holes in its sides, 158 mm of edges in corners, slots and beside steps, 37 mm of upright corners",797,302,0,0,,449,90.0,34.1
 J431,S2acdd1aa,-y +x +z,N16,1,1,26x40x38,partly,"106 mm of rims of holes in its sides, 119 mm of edges in corners, slots and beside steps, 48 mm of upright corners",854,273,0,0,,493,90.0,28.8
 J432,S257ad37a,+z +x +y,N16,1,1,62x46x46,partly,"327 mm of rims of holes in its sides, 52 mm of edges in corners, slots and beside steps, 92 mm of upright corners",1063,471,0,0,,380,90.0,39.9
@@ -2433,8 +2415,6 @@ N16_048,S4436ac4a,+z +x +y,N16,1,1,220x28x12,yes,,1066,0,0,0,,433,90.0,0
 N16_049,,,N16,1,1,230x540x14,no,longer than 492 mm,,,0,0,,,90.0,
 N16_F8_Pressure_servo_housing,,,N16,1,1,48.0x44.0x100.0,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
 N16_F8_Pressure_servo_slider_head,Se63295es,-y +x +z,N16,1,1,42.1x36.1x8.5,partly,"82 mm of edges in corners, slots and beside steps, 2 mm of upright corners",574,84,0,0,,482,90.0,13.2
-N16_S01,,,N16,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-N16_S02,,,N16,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 N16_X1_X_drive_L_centring_ring,,,N16,1,1,3x35x35,no,no two flat sides for the jaws,,,1,1,,,90.0,
 N16_X1_X_drive_L_coupling_housing,,,N16,1,1,40x42x42,no,a cone that is no countersink,,,0,0,,,90.0,
 N16_X1_X_drive_L_fixed_block,S57285e7a,+y +z +x,N16,1,1,20x40x40,partly,"82 mm of rims of holes in its sides, 53 mm of edges in corners, slots and beside steps",778,136,2,0,I0116 I0780,518,90.0,15.7
@@ -2761,7 +2741,6 @@ J464,Se5c8f22a,+y +z +x,N19,1,1,26x8x40,partly,"86 mm of rims of holes in its si
 J465,Sc4324d8a,-y +x +z,N19,1,1,24x62x25,partly,"154 mm of edges in corners, slots and beside steps, 71 mm of upright corners",813,225,0,0,,500,90.0,24.9
 J466,S9b29f61a,-x +z +y,N19,1,1,32x28x46,partly,"36 mm of rims of holes in its sides, 53 mm of edges in corners, slots and beside steps",623,89,0,0,,497,90.0,12.9
 J467,Sd3c43d8a,+y +z +x,N19,1,1,33x76x160,partly,"294 mm of edges in corners, slots and beside steps, 99 mm of upright corners",1763,394,0,0,,597,90.0,20.1
-J468,,,N19,1,1,"sawn to size, 0/+0.5, finished size 28x32x40, more to hold it, faced off last",no,no solid,,,0,0,,,90.0,
 J469,Sf3752a2a,+z +x +y,N19,1,1,26x38x32,partly,"63 mm of rims of holes in its sides, 118 mm of edges in corners, slots and beside steps, 20 mm of upright corners",752,202,0,0,,441,90.0,24.1
 J470,Se4b1085a,-y +x +z,N19,1,1,32x68x59,partly,"26 mm of rims of holes in its sides, 169 mm of edges in corners, slots and beside steps, 40 mm of upright corners",929,235,0,0,,456,90.0,22.8
 J471,Sc46baefa,-y +x +z,N19,1,1,30x46x32,partly,"239 mm of rims of holes in its sides, 24 mm of edges in corners, slots and beside steps, 129 mm of upright corners",899,392,0,0,,412,90.0,39.3
@@ -2938,7 +2917,6 @@ J061,S4408006a,-y +x +z,C-Offline-controls,0,1,29x119x38,partly,"100 mm of rims 
 J062,S296aa98a,+z +x +y,C-Offline-controls,0,1,26x38x32,partly,"118 mm of edges in corners, slots and beside steps, 20 mm of upright corners",688,138,0,0,,447,90.0,18.1
 J063,S46b14eaa,+x +y +z,C-Offline-controls,0,1,48x40x22,partly,"121 mm of edges in corners, slots and beside steps, 14 mm of upright corners",705,135,0,0,,478,90.0,17.2
 J064,,,C-Offline-controls,0,1,30x26x146,no,a sloped face,,,0,0,,,90.0,
-J065,,,C-Offline-controls,0,1,,no,no solid,,,0,0,,,90.0,
 J066,Se1f0cfea,-x +z +y,C-Offline-controls,0,1,44x32x32,partly,"135 mm of edges in corners, slots and beside steps",709,135,0,0,,510,90.0,17.1
 J076,Sbc9c4a0a,+x +y +z,C-Receiver-adapter,0,1,20x82x5,yes,,499,0,0,0,,382,90.0,0
 J077,Sd797c92a,+x +y +z,C-Receiver-adapter,0,1,60x316x44,partly,"1356 mm of edges in corners, slots and beside steps, 180 mm of upright corners, no flat ends for the pads, so only one side",2539,1536,0,0,,434,90.0,54.5
@@ -2966,10 +2944,8 @@ J109,Sf829164a,+x +y +z,E-Linear,0,1,55x82x6,yes,,708,0,0,0,,413,90.0,0
 J498,,,E-Linear,0,1,48x14x8,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
 J110,Seea1e9da,+z +x +y,E-Linear,0,1,36x28x26,partly,"201 mm of rims of holes in its sides, 194 mm of edges in corners, slots and beside steps, 84 mm of upright corners, no flat ends for the pads, so only one side",766,478,0,0,,274,90.0,56.2
 J111,,,E-Linear,0,1,67x78x100,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-J112,,,E-Linear,0,1,,no,no solid,,,0,0,,,90.0,
 J113,S1df7e87a,-y +x +z,E-Metrology,0,1,155x118x22,partly,"1561 mm of edges in corners, slots and beside steps, 54 mm of upright corners, no flat ends for the pads, so only one side",2392,1615,0,0,,401,90.0,60.8
 J114,,,E-Metrology,0,1,90x237x76,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-J115,,,E-Metrology,0,1,,no,no solid,,,0,0,,,90.0,
 J116,S3b920eea,+y +z +x,E-Metrology,0,1,28x28x32,partly,"64 mm of edges in corners, slots and beside steps",491,64,0,0,,419,90.0,11.8
 J117,S2441d4ea,+y +z +x,E-Metrology,0,1,30x32x47,partly,"125 mm of rims of holes in its sides, 57 mm of edges in corners, slots and beside steps, 32 mm of upright corners",727,214,0,0,,487,90.0,26.6
 J118,S8a80404a,+y +z +x,E-Metrology,0,1,28x46x40,partly,"42 mm of rims of holes in its sides, 101 mm of edges in corners, slots and beside steps",744,143,0,0,,498,90.0,17.3
@@ -2984,7 +2960,6 @@ J126,S3a56f9ea,-y +x +z,E-Storage,0,1,65x68x38,partly,"135 mm of rims of holes i
 J127,S0c45d1ba,+x +y +z,E-Storage,0,1,116x208x44,partly,"979 mm of edges in corners, slots and beside steps, 236 mm of upright corners, no flat ends for the pads, so only one side",2068,1215,0,0,,512,90.0,52.9
 J128,S5f742c2a,+z +x +y,E-Storage,0,1,26x28x40,partly,"56 mm of rims of holes in its sides, 52 mm of edges in corners, slots and beside steps, 28 mm of upright corners",693,136,0,0,,447,90.0,17.7
 J129,,,E-Storage,0,1,47x70x214,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-J130,,,E-Storage,0,1,,no,no solid,,,0,0,,,90.0,
 J131,S074af1ea,-z +y +x,E-Winder,0,1,20x68x62,partly,"84 mm of rims of holes in its sides, 103 mm of edges in corners, slots and beside steps, 81 mm of upright corners",985,267,0,0,,497,90.0,24.4
 J132,S747ac04a,-z +y +x,E-Winder,0,1,6x360x58,yes,,1902,0,0,0,,513,90.0,0
 J140,S7c68d3aa,-z +y +x,H-Datum-fixture,0,1,4x82x30,yes,,533,1,0,0,,405,90.0,0
@@ -3005,8 +2980,6 @@ J499,Sa16ee6ba,-z +y +x,H-Finishing,0,1,50x78x35,partly,"138 mm of rims of holes
 J154,S01962bca,+x +y +z,H-Finishing,0,1,61x68x38,partly,"135 mm of rims of holes in its sides, 72 mm of edges in corners, slots and beside steps, 80 mm of upright corners",1016,287,0,0,,499,90.0,25.4
 J155,Sf5213f1a,+x +y +z,H-Finishing,0,1,61x68x38,partly,"135 mm of rims of holes in its sides, 72 mm of edges in corners, slots and beside steps, 80 mm of upright corners",1016,287,0,0,,499,90.0,25.4
 J156,,,H-Finishing,0,1,51x71x68,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
-J157,,,H-Finishing,0,1,,no,no solid,,,0,0,,,90.0,
-J158,,,H-Finishing,0,1,,no,no solid,,,0,0,,,90.0,
 J159,Sf8b4472a,+x +y +z,H-Finishing,0,1,32x89x50,partly,"138 mm of rims of holes in its sides, 464 mm of edges in corners, slots and beside steps, 92 mm of upright corners, no flat ends for the pads, so only one side",1097,694,0,0,,354,90.0,56.9
 J165,,,H-Mill-drill,0,1,121x20x2,no,thinner than 3 mm,,,0,0,,,90.0,
 J166,S585a453a,+x +y +z,H-Mill-drill,0,1,38x30x28,partly,"82 mm of rims of holes in its sides, 91 mm of edges in corners, slots and beside steps, 28 mm of upright corners",735,201,0,0,,487,90.0,24.6
@@ -3048,7 +3021,6 @@ J306,Se4f93cea,+y +z +x,N06,0,1,24x56x32,partly,"84 mm of rims of holes in its s
 J307,S4bb13a9a,-y +x +z,N06,0,1,44x110x33,partly,"69 mm of rims of holes in its sides, 510 mm of edges in corners, slots and beside steps, 77 mm of upright corners, no flat ends for the pads, so only one side",1137,657,0,0,,318,90.0,52.0
 J308,Sdcc3c42a,-z +y +x,N06,0,1,38x68x26,partly,"69 mm of rims of holes in its sides, 133 mm of edges in corners, slots and beside steps, 20 mm of upright corners",806,222,0,0,,489,90.0,24.8
 J309,Sbf6e491a,-x +z +y,N06,0,1,41x38x62,partly,"100 mm of rims of holes in its sides, 120 mm of edges in corners, slots and beside steps, 34 mm of upright corners",873,255,0,0,,469,90.0,26.3
-J310,,,N06,0,1,,no,no solid,,,0,0,,,90.0,
 J311,S511cdf1a,+y +z +x,N06,0,1,48x60x33,partly,"245 mm of rims of holes in its sides, 55 mm of edges in corners, slots and beside steps, 152 mm of upright corners",1049,452,0,0,,454,90.0,38.8
 J312,S04c1c58a,+y +z +x,N06,0,1,32x56x50,partly,"469 mm of edges in corners, slots and beside steps, 113 mm of upright corners",1187,582,0,0,,517,90.0,44.1
 J313,S4dee6b4a,-z +y +x,N06,0,1,48x68x28,partly,"132 mm of rims of holes in its sides, 181 mm of edges in corners, slots and beside steps, 60 mm of upright corners",1000,373,0,0,,500,90.0,33.6
@@ -3058,13 +3030,10 @@ J316,S078171ea,+y +z +x,N06,0,1,28x68x28,partly,"56 mm of rims of holes in its s
 J317,S8e86bada,+y +z +x,N06,0,1,44x70x24,partly,"56 mm of rims of holes in its sides, 104 mm of edges in corners, slots and beside steps, 97 mm of upright corners",919,257,0,0,,492,90.0,25.2
 J318,S43c590da,+z +x +y,N06,0,1,19x6x38,partly,"16 mm of rims of holes in its sides, 18 mm of upright corners",316,35,0,0,,332,90.0,9.9
 J319,S664f5f5a,+y +z +x,N06,0,1,58x56x115,partly,"364 mm of rims of holes in its sides, 205 mm of edges in corners, slots and beside steps, 184 mm of upright corners",1701,753,0,0,,562,90.0,39.9
-J320,,,N06,0,1,,no,no solid,,,0,0,,,90.0,
 J321,,,N06,0,1,32x46x68,no,a sloped face,,,0,0,,,90.0,
 J322,Sfa9ecbaa,-z +y +x,N06,0,1,30x38x32,partly,"107 mm of rims of holes in its sides, 104 mm of edges in corners, slots and beside steps, 4 mm of upright corners",669,215,0,0,,446,90.0,29.0
 J323,Sa1f802aa,+z +x +y,N06,0,1,44x34x40,partly,"186 mm of edges in corners, slots and beside steps, 16 mm of upright corners",909,202,0,0,,521,90.0,20.0
 J324,,,N06,0,1,116x78x208,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-J325,,,N06,0,1,,no,no solid,,,0,0,,,90.0,
-J326,,,N06,0,1,,no,no solid,,,0,0,,,90.0,
 J327,Se259b90a,+z +x +y,N06,0,1,42x28x32,partly,"84 mm of rims of holes in its sides, 73 mm of edges in corners, slots and beside steps, 4 mm of upright corners",641,161,0,0,,418,90.0,22.6
 J403,Sc9db262a,+y +z +x,N15,0,1,8x16x30,yes,,285,0,0,0,,371,90.0,0
 J404,S7116b74a,+x +y +z,N15,0,1,27x28x9,yes,,394,0,0,0,,399,90.0,0

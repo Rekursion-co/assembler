@@ -1,3 +1,3 @@
 case,runs,days_p95,machinist_h,helper_h,pay_usd,cell_days,saves_usd,plus_minus_usd
 "by hand, as planned",240,28.7,511,1353,201152,0.0,,
-gauge cell,240,28.5,509,1306,199401,6.5,1751,316
+gauge cell,240,28.5,507,1309,199020,6.5,2132,313
