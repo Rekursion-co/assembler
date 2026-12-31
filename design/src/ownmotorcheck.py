@@ -561,6 +561,10 @@ def main():
     bad = check(X)
     for b in bad[:40]:
         print('  ' + b)
+    waits = []
+    motorfit.small(X, lambda *_: None, waits)
+    for w in waits:
+        print(f"  waits, {motorfit.WAITS[w.split(':')[0]]}: {w}")
     n = sum(len(v) for v in X['pdf'].values())
     print(f"ownmotorcheck: {len(X['pdf'])} kinds, {len(X['parts'])} parts, {n} sheets read back, {len(X['steps'])} steps, {len(bad)} faults")  # fmt: skip
     return bool(bad)

@@ -59,6 +59,8 @@ Motors,hand,Runner X,drive,no,0,,,
 Motors,hand,Runner finger 1,drive,no,2,,,closes until the actuator falls behind
 Motors,hand,Runner finger 2,Runner finger 1,no,2,,,both fingers on one drive with a pinion
 Motors,cut,Coil,none,no,0,,,pulled by the strip
+Motors,cut,Stacker lever,none,no,0,,,turned by the rod of the stacker lift
+Motors,cut,Stacker pull,none,no,0,,,the rod of the stacker lift itself
 Motors,grind,Grind spindle,none,no,0,,,a spindle: its speed counts and not its place
 Axis,Axis,Gripper,drive,no,0.5,,,lifts first when the axes look for home
 Axis,Axis,Upright,drive,no,3,,,the bit goes on until it feels the screw

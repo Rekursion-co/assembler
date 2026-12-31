@@ -506,13 +506,10 @@ def cut(c):
     bar = c.add('Stacker arm', 'Stacker', box(px - 12, px + 12, py - 14, py + r + 12, 1082, 1090), 'mill', AL)
     for dx, dy in ((-7, -7), (7, -7), (-7, 7), (7, 7)):
         c.screw('M3', 16, (px + dx, py + dy, 1090), (0, 0, -1), [bar, hub], sink=2)
-    a = c.buy('Stacker lift', 'Stacker', box(px - 9, px + 9, py + r - 47, py + r - 32, 1090, 1172), 'A15')
     clamp = c.add(
-        'Stacker lift clamp', 'Stacker', box(px - 12, px + 12, py + r - 32, py + r - 24, 1090, 1150), 'mill', AL
+        'Stacker lift clamp', 'Stacker', box(px - 12, px + 12, py + r - 32, py + r - 24, 1090, 1130), 'mill', AL
     )
     c.screw('M3', 16, (px, py + r - 28, 1082), (0, 0, 1), [bar, clamp])
-    for z in (1134, 1146):
-        c.screw('M3', 8, (px, py + r - 24, z), (0, -1, 0), [clamp, a], sink=3)  # the slide rail runs over the heads
     f = py + r - 14  # the rail lies on this side of the foot, the seat of its block is 10 mm away from it
     rail = c.buy('Stacker slide rail', 'Stacker lift', box(px - 4.5, px + 4.5, f - 6.5, f, 1097, 1190), 'rail MGN9')
     sb = c.buy(
@@ -530,6 +527,7 @@ def cut(c):
     c.screw('M3', 12, (px, f - 6.5, 1186), (0, 1, 0), [rail, foot], sink=3.5)
     rodm = c.add('Stacker rod', 'Stacker lift', rod('z', px, py + r, 5, 1075, 1182), 'bar', 'C45')
     c.screw('M4', 16, (px, py + r, 1190), (0, 0, -1), [foot, rodm])
+    stacker_lever(c, bar, foot, px, py + r)
     c.names['Stacker arm']['cut'] += [
         rod('z', px, py + r, 6, 1081, 1091),
         box(px - 5, px + 5, py + r - 21.5, py + r - 13, 1081, 1091),
@@ -564,12 +562,15 @@ def cut(c):
         58,
         0,
         'A15',
-        2.0,
-        'downwards, with a steep screw',
-        speed=60,
+        round(0.4 * LEVER[0] / LEVER[1], 3),
+        'downwards. A lever makes 3 mm of 1 mm of the rod, so one turn of the screw M2 x 0.4 moves it by 1.2',
+        speed=42,
         accel=1000,
-        eff=0.5,
+        eff=0.2,
     )
+    y, z, _ = lever_at(py + r)
+    c.axis('Stacker lever', 'Stacker lever', 'Stacker', 'turn', (1, 0, 0), (0, y, z), -28, 27, round(lever_turn(0), 3), 'none', 360, 'turned by the rod of the lift', speed=200, accel=5000)  # fmt: skip
+    c.axis('Stacker pull', 'Stacker pull', 'Stacker', 'slide', (0, -1, 0), (0, 0, 0), 0, round(58 * LEVER[1] / LEVER[0], 3), 0, 'none', 1, 'rod of the lift', speed=42 * LEVER[1] / LEVER[0], accel=1000 * LEVER[1] / LEVER[0])  # fmt: skip
     # nests
     for name, nx, ny, r0 in (('Rotor nest', AT['rotor'], 455.0, 22.0), ('Stator nest', AT['stator'], Y, 40.0)):
         n = c.add(name, 'base', rod('z', nx, ny, r0, DECK, NEST + 5), 'mill', AL)
@@ -793,6 +794,56 @@ def coil_brake(c, x, s, hub, cheek):
 
 
 PINS = (0.0, 1.0), (-0.866, -0.5), (0.866, -0.5)
+
+
+LEVER = (57.0, 19.0)  # mm from the pivot to the roller at the magnet and to the roller at the rod, both square to their ways: so 1 mm of the rod is always 3 mm of the magnet
+
+
+def lever_at(ym):
+    """y and z of the pivot, and z of the roller at the magnet when the lift is up. ym: middle of the magnet."""
+    return ym - 17 - LEVER[0], 1126.5, 1155.0
+
+
+def lever_turn(down):
+    """Degrees of the lever when the magnet is so many mm down. 0: its long arm lies level."""
+    return math.degrees(math.atan((1155.0 - 1126.5 - down) / LEVER[0]))
+
+
+def stacker_lever(c, bar, foot, px, ym):
+    """The small actuator has 30 mm of stroke and 15 mm/s, the magnet goes down by 57. So the actuator lies on the arm, close to where it turns, and pulls the short end of a lever."""
+    y, z, top = lever_at(ym)
+    x, long, short = px + 18, *LEVER
+    pad = c.add('Stacker drive foot', 'Stacker', box(px - 12, px + 26, 315, 343, 1090, 1100), 'mill', AL)
+    for dx, y_ in ((-8, 320), (-8, 338), (5, 329)):
+        c.screw('M3', 12, (px + dx, y_, 1082), (0, 0, 1), [bar, pad], sink=2)
+    pin = y + short * (top - z) / long  # the roller in the fork, when the lift is up and the rod is out
+    a = c.buy('Stacker lift', 'Stacker', box(x - 7.5, x + 7.5, 264.5, 346.5, 1100, 1118), 'A15')
+    for y_ in (320, 338):
+        c.screw('M3', 10, (x, y_, 1090), (0, 0, 1), [pad, a], sink=3)
+    post = c.add('Stacker lever post', 'Stacker', [box(px, px + 11.5, y - 8, y + 8, 1090, 1135), rod('x', y, z, 2.6, px + 11.5, px + 16)], 'mill', AL)  # fmt: skip
+    for d in (-4.5, 4.5):
+        c.screw('M3', 16, (px + 6, y + d, 1082), (0, 0, 1), [bar, post], sink=2)
+    q = c.add(
+        'Stacker lever', 'Stacker lever',
+        [box(px + 16.2, px + 19.8, y - 8, y + 72, z - 7, z + 7), box(px + 16.2, px + 19.8, y - 7, y + 7, z - 29, z)],
+        'mill', AL,
+        cut=[rod('x', y, z, 4, px + 15, px + 21), box(px + 15, px + 21, y + 52.5, y + 68.5, z - 4.02, z + 4.02), box(px + 15, px + 21, y - 4.02, y + 4.02, z - 26, z - 14.5)],
+        note='3.6 thick, so that it goes free between the cheeks of the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
+    )  # fmt: skip
+    b = c.buy('Lever bearing', 'Stacker lever', rod('x', y, z, 4, px + 16, px + 20), 'bearing 693')
+    c.hold(b, q, 'pressed into the lever')
+    c.screw('M3', 16, (px + 20, y, z), (-1, 0, 0), [b, post])
+    fork = c.add('Stacker rod fork', 'Stacker pull', box(px + 13, px + 23, pin - 20, pin + 5, 1102.5, 1112.5), 'mill', AL,
+                 cut=[box(px + 15.95, px + 20.05, pin - 11, pin + 6, 1102, 1113), rod('y', x, 1107.5, 1.65, pin - 21, pin - 11)],
+                 note='M4 for the rod of the actuator, 8 deep, with thread lock')  # fmt: skip
+    c.hold(fork, q, 'turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever')
+    roll = c.buy('Lever roller', 'Stacker pull', rod('x', pin, 1107.5, 4, px + 16, px + 20), 'bearing 693')
+    c.screw('M3', 10, (px + 23, pin, 1107.5), (-1, 0, 0), [fork, roll, fork])
+    link = c.add('Stacker link', 'Stacker lift', [box(px + 10.4, px + 15, ym - 22, ym - 12, 1149, 1181.9), box(px + 12, px + 15, ym - 22, ym + 8, 1181.9, 1190), rod('x', ym - 17, top, 2.6, px + 15, px + 16)], 'mill', AL)  # fmt: skip
+    for y_ in (ym - 9, ym + 4.5):
+        c.screw('M3', 8, (px + 15, y_, 1186), (-1, 0, 0), [link, foot])
+    roll = c.buy('Lever roller', 'Stacker lift', rod('x', ym - 17, top, 4, px + 16, px + 20), 'bearing 693')
+    c.screw('M3', 10, (px + 20, ym - 17, top), (-1, 0, 0), [roll, link])
 
 
 def feed_sums():
@@ -2133,7 +2184,7 @@ def test(c):
         (0, 1, 0),
         (0, 0, 0),
         0,
-        46,
+        28,
         0,
         'A15',
         0.4,
@@ -2362,7 +2413,7 @@ def runner(c):
     palm = c.add(
         'Palm',
         'hand',
-        box(tip - 52, tip + 52, PIVOT - 12, PIVOT + 28, h - 8, h),
+        box(tip - 52, tip + 52, PIVOT - 24, PIVOT + 28, h - 8, h),
         'mill',
         AL,
         cut=[
@@ -2402,9 +2453,14 @@ def runner(c):
     rail = c.buy('Hand rail', 'hand', box(tip - 52, tip + 52, PIVOT - 4.5, PIVOT + 4.5, h - 14.5, h - 8), 'rail MGN9')
     for dx in (-45, -20, 20, 45):
         c.screw('M3', 10, (tip + dx, PIVOT, h - 14.5), (0, 0, 1), [rail, palm], sink=3.5)
-    act = c.buy('Hand drive', 'hand', box(tip - 41, tip + 41, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15')
-    c.screw('M3', 12, (tip - 30, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
-    c.screw('M3', 12, (tip + 30, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    act = c.buy('Hand drive', 'hand', box(tip - 31, tip + 51, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15')
+    c.screw('M3', 12, (tip - 20, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    c.screw('M3', 12, (tip + 40, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    post = c.add('Pinion post', 'hand', [rod('z', tip, PIVOT - 19, 3.5, h - 17.8, h - 8), rod('z', tip, PIVOT - 19, 2, h - 23, h - 17.8)], 'turn', 'C45')  # fmt: skip
+    pinion = c.add('Hand pinion', 'hand', rod('z', tip, PIVOT - 19, 4, h - 22.8, h - 18), 'turn', 'bronze', cut=rod('z', tip, PIVOT - 19, 2.02, h - 24, h - 17),
+                   note='module 0.5, 16 teeth, 20 degrees, Ø9 outside, drawn as its pitch circle. Bore Ø4 F7, grease. Turned and milled tooth by tooth')  # fmt: skip
+    c.hold(pinion, post, 'turns on it')
+    c.screw('M3', 20, (tip, PIVOT - 19, h - 23), (0, 0, 1), [post, palm])
     for i, s in enumerate((-1, 1), 1):
         inner = 24.0  # half of the opening as drawn
         fx = sorted((tip + s * inner, tip + s * (inner + 8)))
@@ -2428,6 +2484,23 @@ def runner(c):
         fin = c.add('Finger', f'finger {i}', box(*fx, PIVOT - 10, PIVOT + 10, h - 85, h - 24), 'mill', AL)
         for z in (h - 30, h - 38):
             c.screw('M3', 10, (tip + s * (inner + 14), PIVOT, z), (-s, 0, 0), [foot, fin], sink=2)
+        # two racks and a pinion between them join the fingers, the rod of the drive moves the first one
+        teeth = ((-15, -12), (-26, -23))[i - 1]
+        rk = c.add(
+            'Hand rack', f'finger {i}',
+            [
+                box(*sorted((tip + s * 39, tip + s * (61 if i == 1 else 51))), PIVOT + teeth[0], PIVOT + 11.5, h - 27, h - 24),
+                box(*sorted((tip + s * 51, tip - s * 11)), PIVOT + teeth[0], PIVOT + teeth[1], h - 23, h - 18),
+                box(*sorted((tip + s * 39, tip + s * 51)), PIVOT + teeth[0], PIVOT + teeth[1], h - 24, h - 23),
+                *([box(tip - 61, tip - 57, PIVOT + 6, PIVOT + 25, h - 27, h - 13)] if i == 1 else []),
+            ],
+            'mill', 'C45',
+            cut=rod('x', PIVOT + 19.5, h - 18.5, 2.15, tip - 62, tip - 56) if i == 1 else (),
+            note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive ends in its upright lug with a nut M4 on each side: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
+        )  # fmt: skip
+        for y_ in (PIVOT - 7, PIVOT + 5):
+            c.screw('M3', 8, (tip + s * 47.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
+        c.hold(pinion, rk, 'teeth in mesh')
         c.axis(
             f'Runner finger {i}',
             f'finger {i}',
@@ -2436,12 +2509,12 @@ def runner(c):
             (s, 0, 0),
             (0, 0, 0),
             -22,
-            12,
+            7.8,
             0,
             'A15',
             0.4,
-            'both fingers on one drive with a pinion',
-            speed=16,
+            'both fingers on one drive with two racks and a pinion',
+            speed=14,
             accel=200,
             eff=0.25,
         )
