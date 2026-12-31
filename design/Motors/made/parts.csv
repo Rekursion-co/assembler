@@ -271,7 +271,7 @@ M20A,13,leads,"Loose wires, 300 mm",1,bought,,lead set,,any,PTFE or silicone wir
 M36P,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
 M36P,2,clamp_ring,Ring under the screws of the motor,1,made,"steel S235, plate",S235 flat 40x3,38,,,,,0.093,similar,Motors/made/M36P.pdf,2,used mill of the workshop,mill cell,4,0.5
 M36P,3,case,Case of the pump,1,made,"ASA, printed",ASA,,,,,,0.729,similar,Motors/made/M36P.pdf,3,printer,printer,150,3
-M36P,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E07/EMLZ,0.06,guess,,,,,,
+M36P,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E04/EMLZ/heat-set-threaded-inserts-brass,0.06,guess,,,,,,
 M36P,5,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x10,,any,DIN 965 M3x10,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
 M36P,6,eccentric,"Pin beside the shaft, with its counterweight",1,made,"steel C45, turned",C45 round 30,20.6,,,,,0.297,similar,Motors/made/M36P.pdf,4,bench lathe of the workshop,lathe cell,14,3
 M36P,7,set_screws,Set screw on the shaft,2,bought,,DIN 913 M3x8,,JLCMC,EDLR M3x8,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,similar,,,,,,
@@ -298,7 +298,7 @@ M36P,27,feet,Rubber washer under the case,4,bought,,rubber washer M4,,any,"12 x 
 M36A,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
 M36A,2,clamp_ring,Ring under the screws of the motor,1,made,"steel S235, plate",S235 flat 40x3,38,,,,,0.093,similar,Motors/made/M36A.pdf,2,used mill of the workshop,mill cell,4,0.5
 M36A,3,case,Case of the pump,1,made,"ASA, printed",ASA,,,,,,0.729,similar,Motors/made/M36A.pdf,3,printer,printer,150,3
-M36A,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E07/EMLZ,0.06,guess,,,,,,
+M36A,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E04/EMLZ/heat-set-threaded-inserts-brass,0.06,guess,,,,,,
 M36A,5,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x10,,any,DIN 965 M3x10,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
 M36A,6,eccentric,"Pin beside the shaft, with its counterweight",1,made,"steel C45, turned",C45 round 30,20.6,,,,,0.297,similar,Motors/made/M36A.pdf,4,bench lathe of the workshop,lathe cell,14,3
 M36A,7,set_screws,Set screw on the shaft,2,bought,,DIN 913 M3x8,,JLCMC,EDLR M3x8,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,similar,,,,,,
