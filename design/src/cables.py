@@ -597,7 +597,7 @@ KEYS = 'machine group carried_by carries bundle_mm what result shape axis travel
 
 
 def main():
-    import bodies, rails, slidein, stagecheck
+    import bodies, rails, slidein, stagecheck, switchholder
 
     only = [a for a in sys.argv[1:] if a[:2] != '--']
     g = json.loads((H / 'data/source.json').read_text())
@@ -646,6 +646,20 @@ def main():
                     id='',
                     name=r['item'],
                     role='placed motor',
+                )
+            )
+    U = switchholder.units()
+    shapes = switchholder.turning(U=U)[1]
+    for a in switchholder.AXES:  # the brackets with our own home switches ride on the plate of their drive
+        for b in shapes[a['no']]['add']:
+            BOD.setdefault(a['machine'], []).append(
+                dict(
+                    centre=[(u + v) / 2 for u, v in zip(b[:3], b[3:])],
+                    size=[v - u for u, v in zip(b[:3], b[3:])],
+                    group=U[a['foot'][0]][a['foot'][1]]['group'],
+                    id='',
+                    name=f"bracket {a['no']} of the home switch",
+                    role='holder',
                 )
             )
     W, fr = rails.world(), rails.frame()

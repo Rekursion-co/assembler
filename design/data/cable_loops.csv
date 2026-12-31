@@ -7,7 +7,7 @@ A-Regrip-cradle,slide,fixed,8,21.0,"A-Regrip-cradle_R7 motor, Hook actuator-1 mo
 A-Regrip-cradle,lift,slide,6,18.0,"A-Regrip-cradle_R7 motor, Hook actuator-1 motor, Hook actuator1 motor, Quarter stop rotary drive motor",free,U loop,z,72.0,45.0,237,931.0 2307.8 767.0,22x112x158,931.0 2262.8 698.0,931.0 2352.8 734.0,2.0,56.3
 A-Regrip-cradle,head,lift,4,2.0,"Hook actuator-1 motor, Hook actuator1 motor, hook-1 probe, hook1 probe",free,"free bow, flat cable",z,90.0,10.0,129,1000.0 2179.0 690.5,130x77x15,1000.0 2183.5 690.5,1000.0 2213.5 690.5,1.0,8.0
 A-Service-holder,Y,fixed,8,25.0,"A-Service-holder_R7_jaw-1 motor, A-Service-holder_R7_jaw1 motor, Z electric slide motor, camera-1",free,U loop,y,220.0,45.0,311,891.5 2293.1 817.0,119x310x29,936.5 2368.3 817.0,846.5 2258.3 817.0,4.0,51.0
-A-Service-holder,head,Y,7,22.0,"A-Service-holder_R7_jaw-1 motor, A-Service-holder_R7_jaw1 motor, camera-1, camera1",free,U loop,z,55.0,45.0,229,1116.0 2106.5 716.5,26x116x143,1116.0 2151.5 710.0,1116.0 2061.5 682.5,10.0,28.7
+A-Service-holder,head,Y,7,22.0,"A-Service-holder_R7_jaw-1 motor, A-Service-holder_R7_jaw1 motor, camera-1, camera1",free,U loop,z,55.0,45.0,229,1116.0 2109.8 648.5,26x116x143,1116.0 2154.8 710.0,1116.0 2064.8 682.5,10.0,25.4
 C-Board-production,fork,lift,2,8.0,"Seat optical switch-1, Seat optical switch1",free,U loop,y,435.0,30.0,372,1123.0 2354.2 608.8,72x501x12,1093.0 2594.8 608.8,1153.0 2377.2 608.8,12.8,24.0
 C-Board-production,eye,fixed,2,8.0,"Camera, Strobe",free,U loop,x,140.0,30.0,224,1010.0 2269.8 692.0,206x12x72,987.0 2269.8 662.0,987.0 2269.8 722.0,31.0,29.0
 C-Board-production,lift,fixed,4,16.0,"Seat optical switch-1, Seat optical switch1, Y motor guide-1 motor, Y motor guide1 motor",free,U loop,z,17.0,45.0,210,1096.0 1828.2 523.5,110x20x102,1141.0 1828.2 547.5,1051.0 1828.2 556.0,4.0,15.5
@@ -21,7 +21,7 @@ C-Passive-scanner,lift,fixed,2,15.0,"Linear motor trackL motor, Linear motor tra
 C-Receiver-adapter,ram,fixed,2,12.0,"force cell, linear forcer motor",free,U loop,z,26.0,45.0,214,856.9 2292.3 534.5,16x106x109,856.9 2247.3 579.0,856.9 2337.3 566.0,15.1,44.5
 E-Conversion,scan,fixed,3,9.0,"Darkfield-1, Darkfield1, RGB depth camera",free,U loop,y,200.0,30.0,254,957.0 2068.8 751.5,73x266x13,987.0 2192.0 751.5,927.0 2092.0 751.5,2.0,75.0
 E-Distribution,reach,fixed,3,13.0,"Braked guided ram motor, Code reader, Seat laser",free,U loop,y,210.0,45.0,306,858.5 2084.2 868.4,107x294x17,903.5 2221.0 868.4,813.5 2116.0 868.4,17.9,56.9
-E-Drive,drawer,fixed,3,16.0,"E-Drive_R2 motor, Index head, M017 servo motor",free,U loop,y,160.0,45.0,281,1037.0 2165.1 672.0,110x245x20,1082.0 2117.6 672.0,992.0 2197.6 672.0,12.0,0.0
+E-Drive,drawer,fixed,3,16.0,"E-Drive_R2 motor, Index head, M017 servo motor",free,U loop,y,160.0,45.0,281,1118.0 2206.1 555.0,20x245x110,1118.0 2093.6 600.0,1118.0 2173.6 510.0,8.0,9.0
 E-Harness,head,lift,1,8.0,line camera,free,U loop,y,285.0,30.0,439,933.0 2139.0 696.0,72x351x12,903.0 2304.5 696.0,963.0 2304.5 696.0,2.0,60.0
 E-Harness,lift,fixed,3,16.0,"-1telescopic servo motor, 1telescopic servo motor, line camera",free,U loop,z,150.0,45.0,276,1108.0 2448.0 687.5,20x110x235,1108.0 2493.0 645.0,1108.0 2403.0 720.0,35.0,45.4
 E-Linear,head,fixed,3,13.0,"braked Z slide motor, force bridge, optical gap and Hall head",free,U loop,y,230.0,45.0,316,927.5 2113.2 754.8,17x314x107,927.5 2260.0 709.8,927.5 2145.0 799.8,2.0,4.0
@@ -34,8 +34,8 @@ E-Storage,Y,fixed,4,14.0,"Braked screw Z motor, Latching magnet-1, Latching magn
 E-Storage,head,Y,3,9.0,"Latching magnet-1, Latching magnet1, Telemetry imager",free,U loop,z,70.0,30.0,189,1093.5 2170.5 734.2,73x13x136,1063.5 2170.5 746.0,1123.5 2170.5 711.0,40.0,8.0
 E-Winder,cart,fixed,2,15.0,"E-Winder_R7 motor, Servo bearing pair motor",free,U loop,y,290.0,45.0,346,779.8 2024.2 540.5,19x374x109,779.8 2137.0 585.5,779.8 1992.0 495.5,16.0,44.8
 E-Winder,feed,fixed,4,16.0,"Capstan drive motor, E-Winder_R9 motor, Load eye, Shear body motor",free,U loop,z,17.7,45.0,210,1063.0 2183.8 554.4,110x20x103,1018.0 2183.8 584.0,1108.0 2183.8 586.9,36.0,60.0
-H-Assembly-jig,advance,fixed,7,24.0,"H-Assembly-jig_R7_-25 motor, H-Assembly-jig_R7_25 motor, Z servo motor, feed spindle-25 motor",free,U loop,y,100.0,45.0,251,1071.0 2411.5 502.0,118x189x28,1026.0 2327.0 502.0,1116.0 2377.0 502.0,17.9,3.0
-H-Assembly-jig,plunge,advance,6,22.0,"H-Assembly-jig_R7_-25 motor, H-Assembly-jig_R7_25 motor, feed spindle-25 motor, feed spindle25 motor",free,U loop,z,12.0,45.0,207,966.3 2237.0 570.0,26x116x100,966.3 2192.0 542.0,966.3 2282.0 536.0,15.0,54.6
+H-Assembly-jig,advance,fixed,7,24.0,"H-Assembly-jig_R7_-25 motor, H-Assembly-jig_R7_25 motor, Z servo motor, feed spindle-25 motor",free,U loop,y,100.0,45.0,251,1083.0 2423.5 502.0,118x189x28,1038.0 2339.0 502.0,1128.0 2389.0 502.0,5.9,3.0
+H-Assembly-jig,plunge,advance,6,22.0,"H-Assembly-jig_R7_-25 motor, H-Assembly-jig_R7_25 motor, feed spindle-25 motor, feed spindle25 motor",free,U loop,z,12.0,45.0,207,993.3 2120.0 678.0,116x26x100,1038.3 2120.0 650.0,948.3 2120.0 644.0,12.8,66.5
 H-Assembly-jig,jaw-120,fixed,1,8.0,load cell-120,free,U loop,y,6.0,30.0,157,869.8 2149.7 503.0,72x72x12,899.8 2169.7 503.0,839.8 2172.7 503.0,16.0,21.0
 H-Assembly-jig,jaw120,fixed,1,8.0,load cell120,free,U loop,y,6.0,30.0,157,1164.0 2173.7 503.0,72x72x12,1134.0 2193.7 503.0,1194.0 2196.7 503.0,16.0,27.0
 H-Datum-fixture,slide,fixed,6,15.0,"Brake ram motor, Comparator0, Comparator1, Comparator2",free,U loop,y,435.0,45.0,419,1009.5 2154.8 802.8,109x520x19,964.5 2340.0 802.8,1054.5 2122.5 802.8,35.3,3.3
@@ -95,7 +95,7 @@ N10,head,y0,1,8.0,force gripper motor,free,U loop,z,84.0,30.0,196,991.0 2427.8 7
 N10,z-1,y-1,1,8.0,latching magnet-1,free,U loop,z,64.0,30.0,187,833.5 2353.8 669.2,73x12x130,863.0 2353.8 678.2,803.0 2353.8 646.2,6.0,50.0
 N10,z1,y1,1,8.0,latching magnet1,free,U loop,z,64.0,30.0,187,1181.5 2337.1 634.2,13x72x130,1182.0 2307.1 689.2,1181.5 2367.1 657.2,27.0,20.0
 N11,X,fixed,5,19.0,"N11_R4 motor, Z servo guide motor, camera, torque spindle motor",free,U loop,x,146.0,45.0,347,960.1 2104.3 672.0,232x23x113,973.8 2104.3 717.0,853.8 2104.3 627.0,41.0,56.7
-N11,Z,X,4,16.0,"N11_R4 motor, camera, torque spindle motor, vacuum switch",free,U loop,z,57.0,45.0,230,1102.5 2143.1 708.2,110x20x142,1147.5 2143.1 769.2,1057.5 2143.1 740.7,37.0,5.3
+N11,Z,X,4,16.0,"N11_R4 motor, camera, torque spindle motor, vacuum switch",free,U loop,z,57.0,45.0,258,1099.5 2260.7 881.2,20x110x142,1099.5 2215.7 877.2,1099.5 2305.7 820.2,19.3,40.7
 N14,Y,fixed,8,23.0,"-408 linear motor motor, 408 linear motor motor, X motor motor, brake drive motor",free,U loop,y,510.0,45.0,456,668.5 2331.2 526.0,27x598x117,668.5 2552.0 571.0,668.5 2297.0 481.0,4.9,7.5
 N14,X,Y,6,18.0,"X motor motor, brake drive motor, camera, force cell",free,U loop,x,240.0,45.0,321,977.0 2585.0 732.0,326x22x112,944.0 2585.0 687.0,944.0 2585.0 777.0,61.5,8.0
 N14,head,X,5,14.0,"brake drive motor, camera, force cell, pressure switch -74",free,U loop,z,234.0,45.0,318,812.5 2491.0 775.0,108x18x318,857.5 2491.0 860.0,767.5 2491.0 743.0,8.8,20.5
