@@ -16,7 +16,8 @@ const ROOM_C: f64 = 25.0;
 const DRIVE_LOSS: f64 = 0.10; // share of motor power lost in step drives, typical
 const SUPPLY_LOSS: f64 = 0.08; // NDR-480-48 has 92.5 % efficiency
 const TOGETHER: f64 = 0.7; // share of the motors at full load at one moment, assumption of the design
-const FAN_M3_H: f64 = 50.0; // a 120 mm fan behind a filter mat, two in each cabinet. Assumption: the fan has no maker yet
+const FAN_M3_H: f64 = 55.0; // our fan M36C behind its mat, two in each cabinet: calculated in design/src/ownduty.py, not measured
+const WALLS_W_K: f64 = 10.6; // painted walls of a cabinet of 1200 x 800 x 300, without its back
 const ALUMINIUM: f64 = 23.1e-6;
 const STEEL: f64 = 12.0e-6;
 const WARM: f64 = 10.0; // K between setting up in the morning and a hot afternoon
@@ -116,10 +117,10 @@ fn cabinets(d: &Design) -> Finding {
     let mut worst = Worst::most();
     watts.into_iter().for_each(|(c, w)| worst.see(w, c));
     let q = "Warming of the air in the fuller drive cabinet with two fans";
-    most("heat.cabinet_rise", q, worst.value().map(|w| 3.1 * w / (2.0 * FAN_M3_H)), "K", 15.0)
+    most("heat.cabinet_rise", q, worst.value().map(|w| w / (2.0 * 0.34 * FAN_M3_H + WALLS_W_K)), "K", 10.0)
         .worst(format!("{}, {:.0} W", worst.at, worst.v))
-        .basis("ΔT = 3.1·P/V, V in m³/h")
-        .note("Losses and air flow are typical values. The fans have no maker yet and must keep running when a stop takes 24 V away.")
+        .basis("ΔT = P/(0.34·V + 10.6 W/K of the walls), V in m³/h")
+        .note("Losses are typical values, the air is calculated. The braking clamps take 40 °C, the room has 30. The fans must keep running when a stop takes 24 V away.")
 }
 
 /// Aluminium beds on a steel frame grow by the difference of both materials.
