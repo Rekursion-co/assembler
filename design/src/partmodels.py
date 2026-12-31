@@ -106,7 +106,7 @@ def pages():
                 elif f.name == 'light_drawings.pdf':
                     no = three(t.split('Part numbers:')[1].split('Build32')[0]) if 'Part numbers:' in t else []
                 else:
-                    head = re.search(r'^\S+ / (\d{3})  ', t, re.M)
+                    head = re.search(r'^\S+ / (\d{3}|S\d\d)  ', t, re.M)
                     also = re.search(r'^Also for items ([\d\s]+)$', t, re.M)
                     no = [head[1], *three(also[1] if also else '')] if head else []
                 for k in no:
@@ -120,13 +120,24 @@ def pages():
     return out
 
 
+def drilled(size, joint):
+    """The hole through a spacer: through the middle, along its long way, wide enough for the screw of its joint."""
+    M = float(re.match(r'M([\d.]+)', joint['screw'])[1])
+    k = size.index(max(size))
+    a, b = [v / 2 for v in size], [v / 2 for v in size]
+    a[k], b[k] = -1.0, size[k] + 1.0
+    return ['cyl', a, b, {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6}[M] / 2, 0]
+
+
 def spacers():
-    """Plates between two parts, drilled together with them. Their size stands in the parts list of the machine only."""
+    """Blocks between two parts, with the hole for the screw that goes through both."""
     out = {}
     for f in (H / 'Machines').glob('*/parts.csv'):
         for r in rd(f):
             if re.fullmatch(r'S\d\d', r['no']):
-                out[f"{f.parent.name}_{r['no']}"] = dict(add=[['box', [0, 0, 0], [float(v) for v in r['size'].split('x')], 0, 0]], cut=[])
+                size = [float(v) for v in r['size'].split('x')]
+                rows = [q for q in rd(f.parent / 'joints.csv') if 'Spacer ' + q['key'] == r['name']]
+                out[f"{f.parent.name}_{r['no']}"] = dict(add=[['box', [0, 0, 0], size, 0, 0]], cut=[drilled(size, rows[0])])
     return out
 
 

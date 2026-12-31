@@ -214,6 +214,11 @@ RES = (
 )  # holes that the units made here (Units/, Slides/own) need in a part of the machine: {part id: holes}. No other screw may cross them
 
 
+def rod_end(p, k):
+    """Is a joint along k on the rod end of a small actuator? That end has one thread M4 and no flange."""
+    return p.mat == 'bought' and 'actuator' in p.name and p.size[k] == max(p.size)
+
+
 def screw_options(a, b, info, load, nonstruct, others):
     """All geometrically valid screw joints for the pair, strongest first. others = list of parts, for proud-head clash."""
     _, k, sg, gap, o, r, span = info
@@ -231,6 +236,8 @@ def screw_options(a, b, info, load, nonstruct, others):
         if min(sp) <= 0:
             continue
         th, tt = head.size[k], thr.size[k]
+        if rod_end(head, k):
+            continue
         inner = (
             (head.hi[k] - thr.hi[k] if s > 0 else thr.lo[k] - head.lo[k])
             if thr.ax >= 0 and thr.ax != k and thr.mat == 'steel' and head.shape == 'box'
@@ -240,6 +247,8 @@ def screw_options(a, b, info, load, nonstruct, others):
             th = inner  # a pin inside its bore: the head sits between the outer face and the pin
         for d in (8, 6, 5, 4, 3, 2.5, 2):
             As, clr, tap, hd, hh, cb = SCREW[d]
+            if rod_end(thr, k) and d != 4:
+                continue
             if d >= 8 and load < 2000 and max(sp) < 120:
                 continue
             if d >= 6 and min(th, tt) < 5:
@@ -1344,6 +1353,8 @@ def solve_once(args, whole=()):
                         if not sl
                         else [b for v in rest + sub for i in units[v] if i not in sl for b in parts[i].boxes()]
                     )
+                    if rod_end(parts[c['thread']], c['axis']):  # its group is driven to where the screw is free: a hook turns with its head
+                        ar = [b for v in rest + sub for i in units[v] if parts[i].group == parts[c['thread']].group for b in parts[i].boxes()]
                     if not clash(inflate(tool_boxes(c, plist), 0.1), ar):
                         q = c
                         break

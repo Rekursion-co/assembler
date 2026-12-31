@@ -47,7 +47,7 @@ def load():
         X['last'][f'{m}/drawings.pdf'] = T[-1] if T else ''
         X['words'][f'{m}/drawings.pdf'] = '\n'.join(T[:-1])
         for t in T[:-1]:
-            h, f = re.search(r'^\S+ / (\d+)  ', t, re.M), re.search(r'^Finish (.*)$', t, re.M)
+            h, f = re.search(r'^\S+ / (S?\d+)  ', t, re.M), re.search(r'^Finish (.*)$', t, re.M)
             if h and f:
                 same = re.search(r'^Also for items ((?:\w+ ?|\n(?=[\d ]+$))+)', t, re.M)
                 for no in [h[1], *re.findall(r'\b\d{3}\b', same[1] if same else '')]:
@@ -126,7 +126,7 @@ def check(X):
     anod = {(r['machine'], r['no']) for r in X['anodise']}
     paint = {(r['machine'], r['no']) for r in X['paint']}
     for k, r in X['parts'].items():
-        if r['make'] != 'MAKE' or r['name'] == 'Floor slab' or k[1][0] == 'S':
+        if r['make'] != 'MAKE' or r['name'] == 'Floor slab':
             continue
         f, sheet = r['finish'], X['sheet'].get(k)
         if sheet is None and k not in {(p['machine'], p['no']) for p in X.get('loose', [])}:
@@ -205,10 +205,10 @@ def check(X):
                 stress = F * e / (L_ * a * a / 6) + F / (L_ * a)  # the whole load bends one seam over its throat
                 if stress > SEAM / 2:
                     say(k, f'seam a{a:g}: {stress:.0f} N/mm2, only {SEAM:.0f} are allowed')
-    # the frame: every light part on a sheet, with its whole number
+    # every made part of a machine and of the frame on a sheet, with its whole number. The slab is the floor of the hall
     for (m, no), r in X['parts'].items():
-        if m == 'Frame' and 'S250' in r['grade'] and no not in X['light']:
-            say('Frame/light_drawings.pdf', no, 'is on no sheet')
+        if r['make'] == 'MAKE' and r['name'] != 'Floor slab' and (m, no) not in X['sheet']:
+            say(f'{m} {no}', r['name'], 'is on no sheet')
     # the first line: every made part on the drawing that its list names
     listed = {(s, v) for s in SETS for n in KEYS()[s] for v in (n, n.split('_')[0])}  # brackets and holders stand there with their number only
     drawn = {(q[0], v) for q in X['sheet'] if q[0] in SETS for v in (q[1], q[1].split(' ')[0])}
@@ -294,7 +294,8 @@ def test(X):
     plant('hardened steel without a grade', lambda Y: Y['index']['feeds_N07_scorer_a_blade_left'].update(material='tool steel 1 mm, hardened'))  # fmt: skip
     plant('a welded part without a seam', page('units_N11_R4_angle', 'V seam', 'Seam'))
     plant('a seam that is too thin', lambda Y: next(r for r in Y['notes'] if r['part'] == 'units_N11_R4_angle').update(throat_mm='1.5'))  # fmt: skip
-    plant('a number of the frame cut off', lambda Y: Y['light'].remove(max(Y['light'])))
+    plant('a number of the frame cut off', lambda Y: Y['sheet'].pop(('Frame', max(Y['light']))))
+    plant('a part of a machine without a sheet', lambda Y: Y['sheet'].pop(steel))
     plant('a printed holder without a sheet', lambda Y: Y['sheet'].pop(next(k for k in Y['sheet'] if k[0] == 'Holders/holders.pdf' and X['index'][next(p for p in X['index'] if p.replace('_', ' ') == k[1])]['material'] == 'PETG, printed')))  # fmt: skip
     plant('a drill jig without a sheet', words('Programs/jigs.pdf', r'J\d+ drill jig', 'jig'))
     plant('a linear unit of a length that nobody describes', lambda Y: next(r for r in Y['units'] if r['kind'] == 'linear unit').update(long_mm='350'))  # fmt: skip

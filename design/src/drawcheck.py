@@ -267,7 +267,10 @@ def main():
                     for a, b in zip(s[0], [v + w for v, w in zip(it['size'], proud(it)[0])])
                 )
             ]
-            if not z:
+            if it['no'][0] == 'S':  # a spacer is not in the assembly model: its size stands in the list
+                if r['size'] != 'x'.join(f'{v:.4g}' for v in it['size']):
+                    f.append(f"size {it['size']} on the sheet, {r['size']} on the list")
+            elif not z:
                 f.append(f"no solid has the size {it['size']}")
             else:
                 best = min((fits(it, s) for s in z), key=lambda q: len(q[0]) + len(q[1]))
@@ -291,7 +294,6 @@ def main():
             if (
                 r['make'] == 'MAKE'
                 and q not in drawn
-                and q[0] != 'S'
                 and r['name'] != 'Floor slab'
                 and not (m.name == 'Frame' and q in light)
             ):
