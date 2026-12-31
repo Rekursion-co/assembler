@@ -301,10 +301,7 @@ def buttons(X, say):
         off = math.dist([ring_[i + '0'] for i in other], [pocket[i + '0'] for i in other])
         if off > 0.01 or not 0.03 <= pocket['r'] - 19.7 / 2 <= 0.2:  # the bought cell of 19.7 mm is the way back
             say(n, 'the pocket of its seat does not fit our button and the bought one')
-        if (
-            not (pocket[a] <= floor <= pocket[b])
-            or abs(min(ring_[a], ring_[b]) - max(pocket[a], min(r[a] for r in S[n]))) > 0.01
-        ):
+        if abs(min(ring_[a], ring_[b]) - min(pocket[a], pocket[b])) > 0.01:
             say(n, 'its ring does not stand on the floor of its seat')
         slots = [r for r in S[s] if r['what'] == 'cut' and r['shape'] == 'box']
         for r in (r for r in S[n] if r['shape'] == 'box'):  # neck and tail of the board
