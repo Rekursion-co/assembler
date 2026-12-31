@@ -102,9 +102,9 @@ These signals are not part of the safety circuit. The program reads them before 
 | Join tool | Join head | 3 | loop in spiral wrap | 51.1 | 252 | 6 mm of strap, side +y at 5584 343 1246 | 123 mm of strap, side -y at 5616 319 1292 |
 | Press head | base | 2 | loop in spiral wrap | 41.8 | 270 | 2 mm of strap, side +x at 4717 339 1190 | 2 mm of strap, side +x at 4717 258 1115 |
 | Stacker | base | 2 | bow in spiral wrap | 46.8 | 218 | 3 mm of strap, side +z at 4485 357 1080 | 20 mm of strap, side +y at 4485 259 1072 |
-| Stacker lift | Stacker | 1 | loop in spiral wrap | 14.0 | 147 | 6 mm of strap, side -x at 4500 455 1186 | 6 mm of strap, side -x at 4500 427 1140 |
+| Stacker lift | Stacker | 1 | loop in spiral wrap | 14.0 | 133 | 43 mm of strap, side -x at 4507 439 1102 | 22 mm of strap, side -y at 4510 457 1086 |
 | Wind head | base | 4 | loop in spiral wrap | 51.1 | 312 | 6 mm of strap, side +y at 5480 290 1184 | 10 mm of strap, side -x at 5467 177 1092 |
-| Wind tool | Wind head | 1 | loop in spiral wrap | 14.0 | 115 | 4 mm of strap, side +y at 5410 344 1244 | 12 mm of strap, side -z at 5421 309 1232 |
+| Wind tool | Wind head | 1 | loop in spiral wrap | 14.0 | 124 | 4 mm of strap, side +y at 5424 344 1244 | 12 mm of strap, side -z at 5446 309 1232 |
 | arm | runner lift | 4 | bow in spiral wrap | 18.0 | 109 | 59 mm of strap, side +z at 4732 779 1182 | 29 mm of strap, side +x at 4713 780 1146 |
 | contacts | base | 2 | loop in spiral wrap | 20.0 | 157 | 30 mm of strap, side -x at 5795 326 1117 | 8 mm of strap, side -x at 5799 338 1084 |
 | runner | base | 10 | chain 25 x 38, bend 75 | 75.0 | 760 | 18 mm of strap, side +y at 4761 763 963 | 17 mm of strap, side -z at 5198 582 922 |

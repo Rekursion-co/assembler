@@ -61,7 +61,7 @@ Motors,cable 2 x 1 mm2,cable 2 x 1 mm2,5.7,m,1.0,5.72,guess,"0.30 a metre and 0.
 Motors,cable 4 x 0.5 mm2,cable 4 x 0.5 mm2,80.6,m,1.0,80.63,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 0.75 mm2,cable 3 x 0.75 mm2,8.0,m,1.09,8.75,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 2.5 mm2,cable 1 x 2.5 mm2,11.4,m,1.18,13.5,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 5 x 0.5 mm2,cable 5 x 0.5 mm2,27.4,m,1.18,32.32,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 5 x 0.5 mm2,cable 5 x 0.5 mm2,27.3,m,1.18,32.19,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 1.5 mm2,cable 2 x 1.5 mm2,28.8,m,1.35,38.91,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 1 mm2,cable 3 x 1 mm2,5.7,m,1.35,7.72,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 4 x 0.75 mm2,cable 4 x 0.75 mm2,11.4,m,1.35,15.44,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
@@ -79,7 +79,7 @@ Motors,network lead 0.5 m,network lead Cat 6 0.5 m,6,pieces,1.8736,11.24,similar
 Motors,network lead 10 m,network lead Cat 6 10 m,1,pieces,15.0859,15.09,exact,AUD 23.27 without tax. https://core-electronics.com.au/cat6-10m-patch-cable-rj45.html seen 29 December 2026,
 Motors,energy chain 25 mm high inside,nylon chain 25 mm high inside with two ends,1,pieces of 1 m,29.4,29.4,similar,"25 x 50 with two ends: AUD 49.89 with 10 % tax for 1 m. https://www.makerstore.com.au/product/hard-dragchain-25x50/, read in a search result, seen 28 December 2026","runner: 25 x 38 mm inside, bend 75 mm, 760 mm long"
 Motors,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
-Motors,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",1.5,m,1.5,2.31,guess,"cut from sheet by the mill cell, holes for M4","30 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
+Motors,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",1.6,m,1.5,2.39,guess,"cut from sheet by the mill cell, holes for M4","30 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Spring contacts: six soft silicone wires of 0.08 mm2: the four of the motor, and two of the leak test. They carry signals of a test"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.8,m,4,3.2,guess,not looked up,"W Hand drive: seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv"

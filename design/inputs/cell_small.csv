@@ -8,7 +8,7 @@ Motors,stands on a felt disc,felt disc 40x3,1,pieces,1,,
 Motors,^Coil disc.*felt,felt disc 20x2,1,pieces,1,,
 Motors,^Slit .*(Groove for the felt|felt 5 x 5|wool felt),felt 5x5x67,0,pieces,1,,drawn as parts
 Motors,^Drawer .*felt,felt 5x2x75,0,pieces,1,,drawn as a part
-Motors,felt.*: glued|^Brake felt.*glued,"contact glue, 30 ml",1,ml,30,,
+Motors,felt.*: glued|^Brake felt.*glued|^Cutter pad.*glued,"contact glue, 30 ml",1,ml,30,,
 Motors,Black silicone in each corner,"black silicone for 260 °C, 95 ml",8,ml,95,,"a bead of 2.5 mm, about 1.6 m for each wall"
 Motors,silicone for 250|silicone under it|drop of silicone,"black silicone for 260 °C, 95 ml",1,ml,95,,cures before anything is wound or coated
 Motors,while the silicone is wet,"black silicone for 260 °C, 95 ml",0,ml,95,,the same drop

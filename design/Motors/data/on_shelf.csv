@@ -454,9 +454,14 @@ Wire pulley pin,5297.0,195.0,0.0011
 Wire pulley post,5320.8,205.0,0.0231
 Wire pulley 2,5309.0,207.0,0.008
 Wire eye 4,5309.0,226.8,0.001
-Cutter post,5477.5,448.0,0.1099
-Cutter drive,5473.5,480.0,0.06
-Wire cutter,5473.5,430.0,0.0377
+Cutter post,5490.5,458.5,0.2985
+Cutter blade,5468.5,438.0,0.0353
+Cutter lever,5478.7,428.5,0.0193
+Lever bearing 2,5464.0,430.0,0.0008
+Cutter pad,5452.5,437.0,0.0003
+Cutter drive,5497.3,491.0,0.06
+Cutter rod fork,5497.3,437.5,0.0147
+Lever roller 3,5497.3,430.0,0.0008
 Join deck,5610.0,310.0,3.24
 Join Z base plate,5610.0,246.0,1.2107
 Join Z motor,5610.0,267.5,0.55

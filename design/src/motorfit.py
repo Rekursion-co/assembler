@@ -791,6 +791,8 @@ def plants(plant):
     asks = lambda a, **d: lambda Y: Y['small']['axes']['Motors', a].update(d)  # noqa: E731
     plant('58 mm for a small actuator without a lever', lambda Y: [Y['small']['loads']['Motors', 'Stacker lift'].update(lever='1', by=''), asks('Stacker lift', per_turn='0.4')(Y)], 'mm of way')  # fmt: skip
     plant('a lever that nobody has drawn', lambda Y: Y['small']['parts'].pop(('Motors', 'Stacker lever')), 'has no Stacker lever')  # fmt: skip
+    plant('a knife for the wire without its lever', lambda Y: Y['small']['loads']['Motors', 'Cutter drive'].update(lever='1', by=''), 'N of force')  # fmt: skip
+    plant('a lever of the knife that nobody has drawn', lambda Y: Y['small']['parts'].pop(('Motors', 'Cutter lever')), 'has no Cutter lever')  # fmt: skip
     plant('60 mm/s for the lift of the sheets', asks('Stacker lift', speed='60'), 'mm/s of speed')
     plant('a screw of 2 mm that is not in the actuator', asks('Stacker lift', per_turn='2.0'), 'screw and lever make')
     plant('fingers that open by 12 mm', asks('Runner finger 1', high='12'), 'mm of way')

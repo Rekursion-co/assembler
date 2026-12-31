@@ -5,6 +5,7 @@ with the scripts that wrote them. It asks the same questions as the model motorc
 cannot run that program: two bodies collide if a point of a fine grid in the space that two of their shapes share lies more than
 0.12 mm inside both. In inputs/may_touch.csv a name also stands for all names that begin with it: Jaw pad for Jaw pad 2. With = before it, it
 stands for this one body: =Cutter is the cone, not the motor of the cutter. --still leaves the moves out. --test plants faults, each of them has to be noticed.
+The cables and hoses of data/loops.csv bend while the cell plays its moves, and they are looked at like bodies.
 """
 
 import csv
@@ -384,6 +385,16 @@ def piece(name, r, p):
     return Body(name, '', add, cut)
 
 
+def bundles(name):
+    """The cables and hoses that bend beside a moving group: Control/loops.py gives their boxes for every place."""
+    if str(HOME / 'Control') not in sys.path:
+        sys.path.append(str(HOME / 'Control'))
+    from loops import Loop
+
+    at = {r['group']: three(r['at']) for r in rows(name, 'data/axes.csv') if r['kind'] == 'turn'}
+    return [Loop(r, at.get(r['group'])) for r in rows(name, 'data/loops.csv')]
+
+
 def far_out(c, a):
     """Largest distance of a body from the line round which its axis turns, with a piece in the hand."""
     groups = [a.group]
@@ -403,8 +414,9 @@ def far_out(c, a):
 class Play:
     """Plays the moves of one program. busy: the tools of the other stations stand where they are most in the way."""
 
-    def __init__(s, c, motor, busy, moves=None, sizes=None):
-        """moves, sizes: rows that are not in the files of the cell, for programs that somebody has just made."""
+    def __init__(s, c, motor, busy, moves=None, sizes=None, loops=None):
+        """moves, sizes, loops: rows that are not in the files of the cell, for programs that somebody has just made."""
+        s.loops, s.bent = bundles(c.name) if loops is None else loops, {}
         s.moves = rows(c.name, 'data/moves.csv') if moves is None else moves
         s.sizes = rows(c.name, 'data/pieces.csv') if sizes is None else sizes
         s.c, s.motor, s.bodies, s.pieces = c, motor, {b.name: b for b in c.parts}, {}
@@ -510,7 +522,34 @@ class Play:
                 p = s.meet(s.all[A[i]][0], place(A[i]), s.around[j], (I3, np.zeros(3)), (turn[s.all[A[i]][1]], int(j)))
                 if p is not None:
                     s.hit(s.all[A[i]][0].name, s.around[j].name, p, when)
+        s.bend(at, pose, goes, place, first, when)
         s.last = pose
+
+    def bend(s, at, pose, goes, place, first, when):
+        """Looks at the cables that bend, and at those that stand still beside something that moves."""
+        known, now = dict(pose), []
+        for n, q in enumerate(s.loops):
+            own, on = s.c.pose(q.group, at, known), s.c.pose(q.on, at, known)
+            key = n, *np.round(on[0].T @ own[0], 4).ravel(), *np.round(on[0].T @ (own[1] - on[1]), 2)
+            if key not in s.bent:
+                s.bent[key] = Body(q.name, q.on, [Shape('box', a, b) for a, b in q.boxes(own, on)], [])
+            b = s.bent[key]
+            now.append((key, on, b, *bounds(on, b.lo, b.hi)))
+        was, s.were = {} if first else s.were, {w[0][0]: (w[0], w[1]) for w in now}
+        for n, (key, on, b, lo, hi) in enumerate(now):
+            same = lambda w: w is not None and w[0] == key and all(map(np.array_equal, w[1], on))
+            moved = not same(was.get(n))
+            near = (np.minimum(s.whi, hi) - np.maximum(s.wlo, lo) > 2 * TIGHT).all(1) & (moved | goes)
+            other = [(s.all[i][0], place(i)) for i in np.flatnonzero(near)]
+            if moved:
+                far = (np.minimum(s.ahi, hi) - np.maximum(s.alo, lo) > 2 * TIGHT).all(1)
+                other += [(s.around[i], (I3, np.zeros(3))) for i in np.flatnonzero(far)]
+                other += [(w[2], w[1]) for w in now if w[0][0] != n and (np.minimum(w[4], hi) - np.maximum(w[3], lo) > 2 * TIGHT).all()]  # fmt: skip
+            for a, there in other:
+                if not s.fine(a.name, b.name):
+                    p = clash(a, there, b, on)
+                    if p is not None:
+                        s.hit(a.name, b.name, p, when)
 
     def fine(s, a, b):
         if (a, b) not in s.may:
@@ -666,7 +705,20 @@ def test(name):
         ok = bool(kin) and all(c.allowed(p[1:], q) for p, q in exact) and not any(c.allowed(a, q) for a, q in kin)
         good += ok
         print(f'  {"yes" if ok else "NO "} {name}: {len(kin)} neighbours of a body that may touch')
-    return good, len(faults) + bool(exact)
+    hang = bundles(name)
+    if hang:  # all cables 60 mm lower, clamps and bends, over the first moves of one program
+        moves = rows(name, 'data/moves.csv')[:150]
+        c, down = Cell(name), np.array([0.0, 0.0, 60.0])
+        play = lambda L: set(Play(c, moves[0]['motor'], False, moves=moves, loops=L).hits)
+        low = bundles(name)
+        for q in low:
+            q.moving, q.still = q.moving - down, q.still - down
+            if q.kind == 'bow' and q.k == 2:
+                q.v[3] -= 60.0
+        ok = bool(play(low) - play(hang))
+        good += ok
+        print(f'  {"yes" if ok else "NO "} {name}: the cables hang 60 mm lower')
+    return good, len(faults) + bool(exact) + bool(hang)
 
 
 def thin():

@@ -69,6 +69,6 @@ The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x
 | Lathe | 2,127 | 1,438 | 689 |
 | Gauge | 1,472 | 631 | 841 |
 | all four | 4,498 | 0 | 4,498 |
-| **sum** | **13,786** | 5,151 | **8,635** |
+| **sum** | **13,786** | 5,151 | **8,634** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.
