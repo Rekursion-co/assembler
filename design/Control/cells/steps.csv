@@ -437,7 +437,7 @@ Motors,test,,test,turns fast,,,,before,watch,Load cell,,-0.6,{drag_N},,"The moto
 Motors,test,,test,turns fast,,,,after,rise,Leak test volts,,{rise_low},{rise_high},,"The motor gives another voltage than a good one when it is turned, so its torque is wrong as well. Too little: weak magnets, a gap that is too wide, missing turns, or a phase without contact. Too much: turns or wire of another motor"
 Motors,test,,test,contacts back,,,,after,within,Contact drive lag,,-0.05,0.1,,The contacts hang behind: look for something in their way
 Motors,test,,test,motor leaves the test nest,gone,,,before,person,,,,,,"Take the clips and the plug off and the motor out of the test nest, then shut the cell"
-Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.5,0.3,,,
+Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.2,0.3,,,
 Motors,hand,,,grip,,Runner finger 1,,after,guard,Hand drive lag,,0.12,,,The piece has slipped out of the hand: take it out by hand
 Motors,hand,,,open,,Runner finger 1,,before,free,Hand drive lag,,,,,
 Motors,hand,,,open,,Runner finger 1,,after,within,Hand drive lag,,-0.05,0.1,,The fingers hang behind although they are open: look for something that is stuck

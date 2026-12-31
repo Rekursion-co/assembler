@@ -21,6 +21,7 @@ from cell import (
     HUB,
     HUB_HIGH,
     JOINED,
+    LEVER,
     NEST,
     PADS,
     PIVOT,
@@ -34,12 +35,14 @@ from cell import (
     WIND,
     Y,
     frame,
+    lever_turn,
 )
 import cooling
 from kit import table, write
 import ownparts
 
 AISLE = 700.0  # the hand travels on this line
+MOST_OPEN = 31.8  # mm from the middle to an open finger: the small actuator has 30 mm of stroke, and shut they stand at 2
 HAND = 95.0  # from the lower side of the arm to the finger tips
 HIGH = 1211.0  # lower side of the arm at the top
 PLUG = 171.0  # from the lower side of the arm to the end of the plug, when the fingers hold its handle
@@ -67,6 +70,11 @@ def driven(kind):
     if r < DRIVER:
         return None
     return round(r - DRIVER, 3), sorted(round(-math.degrees(math.atan2(y, x)) % 360, 1) for x, y in P)
+
+
+def lift(down):
+    """The magnet of the stacker so many mm down. A lever joins it to the rod of its small actuator."""
+    return {'Stacker lift': down, 'Stacker lever': lever_turn(down), 'Stacker pull': down * LEVER[1] / LEVER[0]}
 
 
 def feeds(half, rotor):
@@ -158,7 +166,7 @@ class Program:
             self.do(what, self.tip(self.x, y0 + (y - y0) * k / n, low))
 
     def fingers(self, open_, what, **more):
-        v = open_ - 24.0
+        v = min(open_, MOST_OPEN) - 24.0
         self.do(what, {'Runner finger 1': v, 'Runner finger 2': v}, **more)
 
     def visit(self, station, x, y, low, half, piece, act, up=16.0, by='', across=False, beside=0.0):
@@ -195,11 +203,11 @@ class Program:
                 self.do('cuts', {'Cut X': x, 'Cut Y': y}, station='contour')
             self.do('head away', {'Cut X': 0, 'Cut Y': 0}, station=s)
             self.do('stacker over the strip', {'Stacker turn': 33.18}, station=s)
-            self.do('magnet down', {'Stacker lift': 21.9}, station=s)
-            self.do('magnet up', {'Stacker lift': 0}, station=s)
+            self.do('magnet down', lift(21.9), station=s)
+            self.do('magnet up', lift(0), station=s)
             self.do(f'over the {name}', {'Stacker turn': turn}, station=s)
-            self.do(f'sheet down on the {name}', {'Stacker lift': 56.9}, station=s)
-            self.do('magnet up', {'Stacker lift': 0}, station=s)
+            self.do(f'sheet down on the {name}', lift(56.9), station=s)
+            self.do('magnet up', lift(0), station=s)
             self.do('strip moves on', {'Cut feed': feeds(self.half, self.rotor_r)[1]}, station=s)
         self.do('stator stack is complete', act='make', piece='stator', by=f'{AT["stator"]:g} {Y:g} {h:g}', station=s)
         self.do('rotor stack is complete', act='make', piece=self.core, by=f'{AT["rotor"]:g} 455 {h:g}', station=s)

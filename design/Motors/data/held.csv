@@ -81,6 +81,8 @@ Collimator,Collimator seat,clamped by its cap
 Laser fibre,Collimator,plug of the maker
 Stacker hub,Stacker motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Stacker slide rail,Stacker slide block,slides in the block
+Lever bearing,Stacker lever,pressed into the lever
+Stacker rod fork,Stacker lever,"turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever"
 Rivets,Back wall,closed in its holes
 Back wall,West wall,5 blind rivets 3.2 x 6
 Rivets 2,Back wall,closed in its holes
@@ -340,8 +342,11 @@ Arm,Shoulder gearbox,"its shaft glued in the hub, 14 mm deep, with retaining com
 Palm,Wrist motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Wrist hub,Wrist motor,"glued on the shaft with retaining compound together with the palm. Coil the wires with the wrist in the middle of its turn (-45 degrees), half full: 1.6 turns from the hole of the palm to the way out of the pocket. Then turn by hand to both ends before closing"
 Wrist hub,Palm,lies on it
+Hand pinion,Pinion post,turns on it
 Hand block,Hand rail,runs on it
+Hand pinion,Hand rack,teeth in mesh
 Hand block 2,Hand rail,runs on it
+Hand pinion,Hand rack 2,teeth in mesh
 Port tray,shelf,two M5 into the shelf panel
 Floor plate,floor,on six rubber feet
 Cell cabinet,Cabinet frame,four M6 from the side

@@ -183,14 +183,24 @@ M3,16,4492.0,293.0,1090.0,0 0 -1,2,Stacker arm + Stacker hub
 M3,16,4478.0,307.0,1090.0,0 0 -1,2,Stacker arm + Stacker hub
 M3,16,4492.0,307.0,1090.0,0 0 -1,2,Stacker arm + Stacker hub
 M3,16,4485.0,427.322,1082.0,0 0 1,0.0,Stacker arm + Stacker lift clamp
-M3,8,4485.0,431.322,1134.0,0 -1 0,3,Stacker lift clamp + Stacker lift
-M3,8,4485.0,431.322,1146.0,0 -1 0,3,Stacker lift clamp + Stacker lift
 M3,8,4477.5,423.322,1107.45,0 1 0,3,Stacker lift clamp + Stacker slide block
 M3,8,4477.5,423.322,1117.45,0 1 0,3,Stacker lift clamp + Stacker slide block
 M3,8,4492.5,423.322,1107.45,0 1 0,3,Stacker lift clamp + Stacker slide block
 M3,8,4492.5,423.322,1117.45,0 1 0,3,Stacker lift clamp + Stacker slide block
 M3,12,4485.0,434.822,1186.0,0 1 0,3.5,Stacker slide rail + Stacker foot
 M4,16,4485.0,455.322,1190.0,0 0 -1,0.0,Stacker foot + Stacker rod
+M3,12,4477.0,320.0,1082.0,0 0 1,2,Stacker arm + Stacker drive foot
+M3,12,4477.0,338.0,1082.0,0 0 1,2,Stacker arm + Stacker drive foot
+M3,12,4490.0,329.0,1082.0,0 0 1,2,Stacker arm + Stacker drive foot
+M3,10,4503.0,320.0,1090.0,0 0 1,3,Stacker drive foot + Stacker lift
+M3,10,4503.0,338.0,1090.0,0 0 1,3,Stacker drive foot + Stacker lift
+M3,16,4491.0,376.822,1082.0,0 0 1,2,Stacker arm + Stacker lever post
+M3,16,4491.0,385.822,1082.0,0 0 1,2,Stacker arm + Stacker lever post
+M3,16,4505.0,381.322,1126.5,-1 0 0,0.0,Lever bearing + Stacker lever post
+M3,10,4508.0,390.822,1107.5,-1 0 0,0.0,Stacker rod fork + Lever roller + Stacker rod fork
+M3,8,4500.0,446.322,1186.0,-1 0 0,0.0,Stacker link + Stacker foot
+M3,8,4500.0,459.822,1186.0,-1 0 0,0.0,Stacker link + Stacker foot
+M3,10,4505.0,438.322,1155.0,-1 0 0,0.0,Lever roller 2 + Stacker link
 M4,25,4485.0,455.322,1062.0,0 0 1,4,Stacker magnet + Stacker rod
 M5,25,4471.8,455.0,915.0,0 0 1,5,Cut deck + Rotor nest
 M5,25,4498.2,455.0,915.0,0 0 1,5,Cut deck + Rotor nest
@@ -973,20 +983,25 @@ M3,10,5055.0,770.0,1186.5,0 0 1,3.5,Hand rail + Palm
 M3,10,5080.0,770.0,1186.5,0 0 1,3.5,Hand rail + Palm
 M3,10,5120.0,770.0,1186.5,0 0 1,3.5,Hand rail + Palm
 M3,10,5145.0,770.0,1186.5,0 0 1,3.5,Hand rail + Palm
-M3,12,5070.0,789.0,1201.0,0 0 -1,2,Palm + Hand drive
-M3,12,5130.0,789.0,1201.0,0 0 -1,2,Palm + Hand drive
+M3,12,5080.0,789.0,1201.0,0 0 -1,2,Palm + Hand drive
+M3,12,5140.0,789.0,1201.0,0 0 -1,2,Palm + Hand drive
+M3,20,5100.0,751.0,1178.0,0 0 1,0.0,Pinion post + Palm
 M3,6,5058.55,762.5,1177.0,0 0 1,3,Finger foot + Hand block
 M3,6,5058.55,777.5,1177.0,0 0 1,3,Finger foot + Hand block
 M3,6,5068.55,762.5,1177.0,0 0 1,3,Finger foot + Hand block
 M3,6,5068.55,777.5,1177.0,0 0 1,3,Finger foot + Hand block
 M3,10,5062.0,770.0,1171.0,1 0 0,2,Finger foot + Finger
 M3,10,5062.0,770.0,1163.0,1 0 0,2,Finger foot + Finger
+M3,8,5052.5,763.0,1174.0,0 0 1,1,Hand rack + Finger foot
+M3,8,5052.5,775.0,1174.0,0 0 1,1,Hand rack + Finger foot
 M3,6,5131.45,762.5,1177.0,0 0 1,3,Finger foot 2 + Hand block 2
 M3,6,5131.45,777.5,1177.0,0 0 1,3,Finger foot 2 + Hand block 2
 M3,6,5141.45,762.5,1177.0,0 0 1,3,Finger foot 2 + Hand block 2
 M3,6,5141.45,777.5,1177.0,0 0 1,3,Finger foot 2 + Hand block 2
 M3,10,5138.0,770.0,1171.0,-1 0 0,2,Finger foot 2 + Finger 2
 M3,10,5138.0,770.0,1163.0,-1 0 0,2,Finger foot 2 + Finger 2
+M3,8,5147.5,763.0,1174.0,0 0 1,1,Hand rack 2 + Finger foot 2
+M3,8,5147.5,775.0,1174.0,0 0 1,1,Hand rack 2 + Finger foot 2
 M5,25,4820.0,130.0,20.0,0 0 1,5,Floor plate + Cabinet frame
 M5,25,4820.0,225.0,20.0,0 0 1,5,Floor plate + Cabinet frame
 M5,25,4820.0,320.0,20.0,0 0 1,5,Floor plate + Cabinet frame

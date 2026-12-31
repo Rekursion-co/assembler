@@ -1,0 +1,3 @@
+actuator,stroke_mm,lead_mm,speed_mm_s,force_N,source
+A15,30,0.4,15,41,"Stroke and screw M2 x 0.4 from its drawing, src/ownparts.py. Speed 15.4 with 30 N and the most force at a friction of 0.20 from the simulation of its board, electronics/drive. Nobody has measured one"
+A15L,10,0.4,11.9,57,"the same, with the longer motor M15L"

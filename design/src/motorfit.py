@@ -1,11 +1,13 @@
 """Can the motor cell build our own motors? The loose parts, the played moves and the stops of the cell against the papers of the motors.
 
 ownmotorcheck.py asks it. It reads the tables of the cell, not the programs that wrote them, and the motors from their sheets and from the tables of the magnetic calculation.
-Nine questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test with its plates and its voltage, the epoxy on the rims, the seats of the two force buttons,
-the time in which a stator cools before the wheel comes, how far the strip moves on between two sheets, and the places in the cells, the machines and the extractor where our motors stand.
+Ten questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test with its plates and its voltage, the epoxy on the rims, the seats of the two force buttons,
+the time in which a stator cools before the wheel comes, how far the strip moves on between two sheets, and the places in the cells, the machines and the extractor where our motors stand,
+and whether every small actuator of the cells has the stroke, the speed and the force that its axis asks for.
 """
 
 import collections as C, csv, json, math, pathlib, re, sys
+import ownparts
 
 H = pathlib.Path(__file__).resolve().parents[1]
 f = lambda v: float(v or 0)
@@ -66,7 +68,79 @@ def read():
         stations=rd('Motors/inputs/stations.csv'),
         slot=[float(v) for v in re.search(r'f\.bx\(-([\d.]+), \1, -30, 30, ([\d.]+), ([\d.]+)\)', (H / 'src/units.py').read_text(encoding='utf-8')).groups()],  # fmt: skip
         places=standing(),
+        small=little(),
     )
+
+
+WAITS = {'Axis': 'the axis cell is not in v1'}  # its small actuators wait for their own drawing
+
+
+def little():
+    """Every small actuator of the cells, what it can do and what its place asks for."""
+    cells = sorted(p.parents[1].name for p in H.glob('*/data/axes.csv'))
+    limits = {r['actuator']: r for r in rd('Motors/inputs/small_limits.csv')}
+    return dict(
+        limits=limits,
+        loads={(r['cell'], r['part']): r for r in rd('Motors/inputs/small_loads.csv')},
+        axes={(c, r['axis']): r for c in cells for r in rd(f'{c}/data/axes.csv')},
+        parts={(c, r['name']): r['material'] for c in cells for r in rd(f'{c}/data/parts.csv')},
+        drawn={k: ownparts.build(k).said['stroke'] for k in limits},
+        used=used(),
+        creep=max(f(r['value']) for r in rd('Control/cells/steps.csv') if (r['cell'], r['do'], r['axis']) == ('Motors', 'squeeze', 'Runner finger 1')),
+    )  # fmt: skip
+
+
+def used():
+    """Axis -> the ends of what the motor cell plays."""
+    out = {}
+    for r in rd('Motors/data/moves.csv'):
+        for n, v in (p.split('=') for p in r['to'].split(';') if p):
+            a, b = out.get(n, (0.0, 0.0))
+            out[n] = min(a, f(v)), max(b, f(v))
+    return out
+
+
+def small(X, say, waits=None):
+    """10 a small actuator has a short stroke, one speed and little force. What its axis asks for is counted at its rod, behind the lever if there is one."""
+    Q = X['small']
+    for k, r in Q['limits'].items():
+        if abs(f(r['stroke_mm']) - Q['drawn'][k]) > 0.01:
+            say(k, f"is drawn with {Q['drawn'][k]:g} mm of stroke, and small_limits.csv says {r['stroke_mm']}")
+    heavy = max(f(X['pieces'][c, r[4]]['kg']) for c, L in X['way'].items() for r in L if r[5] == 'hand' and (c, r[4]) in X['pieces'])  # fmt: skip
+    for (c, n), kind in Q['parts'].items():
+        if kind not in Q['limits']:
+            continue
+        r, who, can = Q['loads'].get((c, n)), f'{c}: {n}', Q['limits'][kind]
+        tell = say if c not in WAITS else (lambda w, t: waits.append(f'{w} {t}') if waits is not None else None)
+        if r is None:
+            on = [a for (d, _), a in Q['axes'].items() if d == c and a['motor'] == kind]
+            tell(who, f"nobody has said what it moves. {kind}: {can['stroke_mm']} mm, {can['speed_mm_s']} mm/s, asked are " + ', '.join(f"{a['axis']} {f(a['high']) - f(a['low']):g} mm with {a['speed']} mm/s" for a in on))  # fmt: skip
+            continue
+        by, a = f(r['lever']), Q['axes'].get((c, r['axis']))
+        if r['by'] and (c, r['by']) not in Q['parts']:
+            tell(who, f"has no {r['by']}, and it cannot move its axis without")
+        force, way, speed = f(r['force_N']), f(r['way_mm']), 0.0
+        if a:
+            way, speed = f(a['high']) - f(a['low']), f(a['speed'])
+            if a['motor'] != kind:
+                tell(who, f"{a['axis']} is moved by {a['motor']} in axes.csv")
+            if abs(f(a['per_turn']) - by * f(can['lead_mm'])) > 0.002:
+                tell(who, f"{a['axis']} moves {a['per_turn']} mm for one turn, screw and lever make {by * f(can['lead_mm']):g}")  # fmt: skip
+            if abs(f(a['way'].split()[2])) > 0.5:
+                force += f(a['moved_kg']) * (9.81 + f(a['accel']) / 1000)
+            low, high = Q['used'].get(r['axis'], (0.0, 0.0)) if c == 'Motors' else (0.0, 0.0)
+            low -= Q['creep'] if r['axis'].startswith('Runner finger') else 0.0  # it closes on until it feels the piece
+            if low < f(a['low']) - 0.001 or high > f(a['high']) + 0.001:
+                tell(who, f"the programs ask {a['axis']} to go from {low:g} to {high:g}, it goes from {a['low']} to {a['high']}")  # fmt: skip
+            if r['axis'].startswith('Runner finger') and force < 2 * 1.05 * heavy * math.hypot(9.81, 1.5) / (2 * 0.25) - 0.1:  # fmt: skip
+                tell(who, f'presses with {force:g} N in all, and a piece of {heavy:g} kg slips out')
+        force = (force + f(r['rub_N'])) * by / (0.9 if r['by'] or by != 1 else 1.0)
+        for what, asks, has, unit in (('way', way / by, can['stroke_mm'], 'mm'), ('speed', speed / by, can['speed_mm_s'], 'mm/s'), ('force', force, can['force_N'], 'N')):  # fmt: skip
+            if asks > f(has) + 0.001:
+                tell(who, f'its rod is asked for {asks:.1f} {unit} of {what}, {kind} has {has}')
+    for (c, n), r in Q['loads'].items():
+        if (c, n) not in Q['parts'] or Q['parts'][c, n] not in Q['limits']:
+            say(f'{c}: {n}', 'stands in small_loads.csv, and the cell has no such actuator')
 
 
 def standing():
@@ -155,6 +229,7 @@ def cells(X, say):
             say(k, 'the cell never tests it')
     pads(X, say)
     places(X, say)
+    small(X, say)
     store(X, say)
     buttons(X, say)
     # 5 the steps of every kind that gets caps
@@ -712,6 +787,21 @@ def plants(plant):
     plant('no pocket under the motor of the jaws', lambda Y: [r.update(what='') for r in Y['places']['Gauge', 'Grip motor'][3]['Gripper plate'] if r['z0'] == '1678.5'], 'in the same place')  # fmt: skip
     plant('a slot of 26 mm in the two heads', lambda Y: Y.update(slot=[21.6, 692.2, 718.2]), 'slot of the two heads')
     plant('22 mm for the board of the station', lambda Y: [r.update(extra_mm='22') for r in Y['stations'] if r['kind'] == 'station turner'], 'left behind the motor')  # fmt: skip
+    # 10 the small actuators
+    asks = lambda a, **d: lambda Y: Y['small']['axes']['Motors', a].update(d)  # noqa: E731
+    plant('58 mm for a small actuator without a lever', lambda Y: [Y['small']['loads']['Motors', 'Stacker lift'].update(lever='1', by=''), asks('Stacker lift', per_turn='0.4')(Y)], 'mm of way')  # fmt: skip
+    plant('a lever that nobody has drawn', lambda Y: Y['small']['parts'].pop(('Motors', 'Stacker lever')), 'has no Stacker lever')  # fmt: skip
+    plant('60 mm/s for the lift of the sheets', asks('Stacker lift', speed='60'), 'mm/s of speed')
+    plant('a screw of 2 mm that is not in the actuator', asks('Stacker lift', per_turn='2.0'), 'screw and lever make')
+    plant('fingers that open by 12 mm', asks('Runner finger 1', high='12'), 'mm of way')
+    plant('contacts with 46 mm of way', asks('Test contacts', high='46'), 'mm of way')
+    plant('programs that open the fingers wider than they go', lambda Y: Y['small']['used'].update({'Runner finger 1': (-20.8, 11.8)}), 'the programs ask')  # fmt: skip
+    plant('no way left to feel a small piece', lambda Y: Y['small'].update(creep=1.5), 'the programs ask')
+    plant('a magnet of 2 kg', asks('Stacker lift', moved_kg='2.0'), 'N of force')
+    plant('a piece of 1.2 kg in the hand', lambda Y: Y['pieces']['M57', 'wound'].update(kg='1.2'), 'slips out')
+    plant('an actuator with half its force', lambda Y: Y['small']['limits']['A15'].update(force_N='20'), 'N of force')
+    plant('a table that gives it 50 mm of stroke', lambda Y: Y['small']['limits']['A15'].update(stroke_mm='50'), 'is drawn with')  # fmt: skip
+    plant('a small actuator that nobody has looked at', lambda Y: Y['small']['parts'].update({('Mill', 'Hatch drive'): 'A15'}), 'nobody has said what it moves')  # fmt: skip
     # 5 the epoxy on the rims
     plant('nobody scrapes the epoxy', step('M42', '(?i)scrape', 'look at'), 'takes the epoxy off')
     plant('no stop between oven and wheel', way('M57', lambda r: None, named('stator stands true')), 'between the oven and the wheel')  # fmt: skip

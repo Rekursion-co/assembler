@@ -1,0 +1,5 @@
+cell,part,axis,lever,by,way_mm,force_N,rub_N,source
+Motors,Stacker lift,Stacker lift,3,Stacker lever,,0,1,"it lifts the magnet with one sheet, its weight comes from data/axes.csv. Friction of the slide: assumption"
+Motors,Contact drive,Test contacts,1,,,15,0.5,"six spring pins, 2.5 N each: assumption, as in verify/src/models/motorcell.rs"
+Motors,Hand drive,Runner finger 1,1,Hand rack,,35,1,"both fingers hang on one rod by racks and a pinion. Each presses with 17.5 N: friction 0.25 of rubber on steel holds 0.84 kg, the wound M57, also when the hand stops with 1.5 m/s2, with 5 % to spare"
+Motors,Cutter drive,,0.3,,8,100,1,"shears one copper wire of 0.8 mm: 0.50 mm2 with 200 N/mm2, assumption. So the blade needs a lever of 10 to 3, and nobody has drawn it yet: Motors/inputs/own_open.csv"

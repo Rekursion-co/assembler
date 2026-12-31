@@ -181,6 +181,9 @@ def to(text):
 
 
 # --- drives and channels ---
+LITTLE = {r['actuator']: r for r in rd(D / 'Motors/inputs/small_limits.csv')}  # what our own small actuators can do
+
+
 def drive_of(cell, d):
     """'U2.2 D4' becomes the name of a drive on the bus. A small actuator hangs on two analog channels."""
     a = d['driven_by'].split()
@@ -250,7 +253,11 @@ def axes(t):
         if r['follow']:  # it may lag less than the other axes
             c['follow'] = float(r['follow'])
         if kind == 'small':
-            c.update(stroke=z(hi - lo), speed=c['v'], inpos=0.35)
+            can = LITTLE.get(a['motor'])  # the whole stroke of its rod, in mm of the axis: this is what 4 to 20 mA stand for
+            all_ = float(can['stroke_mm']) * float(a['per_turn']) / float(can['lead_mm']) if can else hi - lo
+            if hi - lo > all_ + 0.001:
+                t.wrong(f"axis {r['axis']} goes {hi - lo:g} mm, and its small actuator reaches {all_:g}")
+            c.update(stroke=z(max(all_, hi - lo)), speed=c['v'], inpos=0.35)
         switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)
         if r['round'] == 'yes':
             c['round'] = True
