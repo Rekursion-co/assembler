@@ -38,7 +38,6 @@ LAST = {r['part_number']: r for r in rd(H / 'Parts/last_parts.csv')}
 CAT = {r['part_number']: r for r in A + B + D + list(LAST.values())}
 KHK = 'https://catalog.khkgears.us/item/racks/steel-racks-sr/sr1-500'
 PIN = 'https://www.khkgears.us/catalog/product/SSA1-20J8'
-src = lambda pn: CAT[pn]['source_url'] if pn in CAT else ''
 BELTR = CAT['GBN[length]3GT-90']
 # The shop answers 404 when the last part of an address is missing. Low-cost parts of Build32. Prices are in prices.csv. JLCMC sells its own copies of the HIWIN, MISUMI and KHK sizes: check one of each before ordering the rest.
 JL = 'https://jlcmc.com/product/s/'

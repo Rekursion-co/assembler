@@ -13,6 +13,7 @@ Then the steps that need the program say LATER, the Python checks run without it
 """
 
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -187,13 +188,30 @@ def planning():
     return bad
 
 
+def twice(tree):
+    """[(name, lines)] of names that a file gives twice at its top, while a function uses them: the function sees only the last one."""
+    given = {}
+    for x in tree.body:
+        if isinstance(x, ast.Assign):
+            for y in (z for t in x.targets for z in (t.elts if isinstance(t, ast.Tuple) else [t])):
+                if isinstance(y, ast.Name) and y.id not in {z.id for z in ast.walk(x.value) if isinstance(z, ast.Name)}:
+                    given.setdefault(y.id, []).append(x.lineno)
+        elif isinstance(x, (ast.FunctionDef, ast.ClassDef)):
+            given.setdefault(x.name, []).append(x.lineno)
+    inside = [y for x in ast.walk(tree) if isinstance(x, ast.FunctionDef) for y in ast.walk(x)]
+    used = {y.id for y in inside if isinstance(y, ast.Name) and isinstance(y.ctx, ast.Load)}
+    return [(n, L) for n, L in given.items() if len(L) > 1 and n in used]
+
+
 def code():
-    """Code compiles, and is formatted when black is installed."""
+    """Code compiles, no name is given twice, and it is formatted when black is installed."""
     bad = []
     py = [f for f in files() if f.endswith('.py')]
     for f in py:
         try:
-            compile((ROOT / f).read_text(encoding='utf-8-sig'), f, 'exec')
+            text = (ROOT / f).read_text(encoding='utf-8-sig')
+            compile(text, f, 'exec')
+            bad += [f'{f}: {n} is given in the lines {L}, a function sees only the last' for n, L in twice(ast.parse(text))]
         except SyntaxError as e:
             bad.append(f'{f}: line {e.lineno}: {e.msg}')
     ours = [f for f in py if f.startswith(('design/src/', 'design/Control/', 'physics/', 'evals/', 'tools/'))]

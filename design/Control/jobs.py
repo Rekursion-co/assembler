@@ -880,7 +880,7 @@ def pose(q, name, row):
 
 
 # here the hand waits until a person has cleared the port
-CLEARS, OUT = ('caps come from the port', 'port is empty for the stator'), 'pressed rotor is out of the port'
+CLEARS, ROTOR_OUT = ('caps come from the port', 'port is empty for the stator'), 'pressed rotor is out of the port'
 
 
 def phases(q, name):
@@ -892,7 +892,7 @@ def phases(q, name):
         return q['phases'][name]
     L, cut, holds = q['lists'][name], [], set()
     for i, r in enumerate(L):
-        trip = r[2] in CLEARS or r[2] == 'lift' and r[1] != L[i - 1][1] and L[i - 1][2] not in (*CLEARS, OUT)
+        trip = r[2] in CLEARS or r[2] == 'lift' and r[1] != L[i - 1][1] and L[i - 1][2] not in (*CLEARS, ROTOR_OUT)
         if not cut or cut[-1]['unit'] != r[7] or r[7] == 'hand' and not holds and trip:
             cut.append(dict(unit=r[7], a=i, at=set()))
         cut[-1]['b'] = i + 1

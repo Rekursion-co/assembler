@@ -679,7 +679,7 @@ REGROUP = [('N01', 'fork drive', 'fork')]
 HK = 'The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.'
 NF = 'The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine.'
 LW = 'The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own.'
-CR = 'The reader rode on the fork and looked at a telescopic segment that is gone. It now stands still beside the home position of the fork and reads the neck of the tool that goes in next.'
+READER = 'The reader rode on the fork and looked at a telescopic segment that is gone. It now stands still beside the home position of the fork and reads the neck of the tool that goes in next.'
 RG = 'A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing.'
 DROP = {
     'L-Issue-rack': [(r'^X slider-?105$', RG), (r'^Y mover-?310$', RG)],
@@ -687,7 +687,7 @@ DROP = {
         (r'^Guide$', RG),
         (r'^Brake truck$', 'The carriage of the bought Y axis carries the arm itself, and its motor has the brake.'),
     ],
-    'N05': [(r'^feed\d', NF), (r'^code reader$', CR)],
+    'N05': [(r'^feed\d', NF), (r'^code reader$', READER)],
     'A-Regrip-cradle': [(r'^Self locking cross screw', HK)],
     'N01': [
         (
