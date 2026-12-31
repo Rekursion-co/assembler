@@ -27,7 +27,7 @@ STUFF = {  # what each kind leaves out
     'M20G': {*RODS_ALL, 'R19', 'R21', 'R22', 'C12', 'C13', *GRIP},
 }
 AT = {
-    'U2': (55.0, MID, 0), 'C1': (54.6, 1.65, 0), 'C2': (54.6, 12.35, 0), 'C3': (49.6, 12.35, 0),
+    'U1': (47.0, MID, 0), 'U2': (55.0, MID, 0), 'C1': (54.6, 1.65, 0), 'C2': (54.6, 12.35, 0), 'C3': (49.6, 12.35, 0),
 }  # fmt: skip
 
 
@@ -48,8 +48,8 @@ def unit(places=None):
     for y, h, net in ((1.3, 0.75, 'P24'), (6.2, 0.55, 'GND'), (7.8, 0.55, 'IN'), (12.7, 0.75, 'OUT')):
         u.bare.append((net, 0, ('r', 73.5, y, 1.4, h)))
     u.bare += [('IN2', 0, ('r', 28.6, 1.4, 1.0, 0.75)), ('OUT2', 0, ('r', 28.6, 12.6, 1.0, 0.75))]
-    u.nest = [(29.0 + 2.54 * i, MID, n) for i, n in enumerate(('P24', 'GND', 'IN', 'OUT', 'SWDIO', 'SWCLK'))]
-    u.add('F1', 'FUSE', '1206', p1='P24', p2='VF')
+    u.nest = [(x, y, n) for (x, y), n in zip([(29.4 + 2.54 * i, MID + 4.6 * k) for k in (1, 0, -1) for i in (0, 1)], ('SWDIO', 'SWCLK', 'OUT', 'IN', 'GND', 'P24'))]
+    u.add('F1', 'FUSE2', '1206', p1='P24', p2='VF')
     u.add('D1', 'SCH', 'SOD-323', p1='VM', p2='VF')  # pin 1 is the cathode
     u.add('D3', 'TVS', 'SOD-123FL', p1='VM', p2='GND')
     put = lambda ref, a, b, kind, shape='0402', at=(None, None, 0): core.two(u, ref, a, b, kind, shape, at)  # noqa: E731
@@ -63,8 +63,8 @@ def unit(places=None):
     core.out24(u, 'T2', 'R25', 'HR2', 'OUT2')
     for ref, a, b in (('D4', 'VF', 'IN'), ('D5', 'VF', 'OUT'), ('D6', 'IN', 'GND'), ('D7', 'OUT', 'GND')):
         u.add(ref, 'SCH', 'SOD-323', p1=a, p2=b)
-    put('R21', 'OUTM', 'OUTF', 'R470')
-    put('R22', 'OUTF', 'OUT', 'R470')
+    put('R21', 'OUTM', 'OUTF', 'R1K')
+    put('R22', 'OUTF', 'OUT', 'R1K')
     put('C12', 'OUTF', 'GND', 'C1U')
     put('C13', 'OUT', 'GND', 'C1U')
     put('C14', 'V33', 'GND', 'C100N', at=(69.6, 4.8, 90))
@@ -95,15 +95,27 @@ def room(kind, x, y):
         return 3.0  # over the front bearing
     return 2.5 if d < 3.4 else 4.1 if d < 5.0 else 1.5  # over the nut with its magnets, beside them, over the wall of the channel
 
-PANELS = 6
-STUFF_OF = ('A15', 'A15L', 'M20')
-PANEL = ('A15',) * 6 + ('A15L',) + ('M20',)
+
+
+PANELS = 7
+STUFF_OF = ('A15', 'A15L', 'A15G', 'M20G')
+PANEL = ('A15',) * 5 + ('A15L', 'A15G', 'M20G')
 PADS = (33, 34, 35, 36, 37, 38, 39, 40)  # of the test field, one data wire for each board
 TYPE = 0.75  # kOhm
-PROGRAMS = {'A15': ('a15.bin', 'actuator, 30 mm'), 'A15L': ('a15l.bin', 'actuator, 10 mm'), 'M20': ('m20.bin', 'motor M20')}
-AMPS = {'P24': 0.5, 'VF': 0.5, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 0.1, 'SB': 0.1, 'V5': 0.08, 'V33': 0.07}  # A: PA to PC are copper areas, SA and SB only feel
+PROGRAMS = {
+    'A15': ('a15.bin', 'actuator, 30 mm'),
+    'A15L': ('a15l.bin', 'actuator, 10 mm'),
+    'A15G': ('a15g.bin', 'gripper'),
+    'M20G': ('m20g.bin', 'gear motor'),
+}
+SHOP, DAY, WORD = core.SHOP, core.DAY, core.WORD
+AMPS = {'P24': 0.5, 'VF': 0.5, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 2.4, 'SB': 2.4, 'V5': 0.08, 'V33': 0.07}  # A
 FEED = {}
 
 
 def count(needed, v):
     return needed[v]
+
+
+def nest():
+    return core.nest(unit(pathlib.Path(__file__).with_name('places.csv')), STUFF_OF, 3.85)

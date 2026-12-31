@@ -25,7 +25,7 @@ pub enum Fault {
 }
 
 fn power(f: &mut Fast, vm: i32) {
-    (f.kv, f.lim) = (crate::FULL * 65_536 / vm.max(4000), (vm * 141) >> 8);
+    (f.kv, f.lim) = (crate::FULL * 65_536 / vm.max(4000), (vm * 118) >> 8);
 }
 
 /// The board turns the field of its motor by itself, four turns each way. An actuator and a gripper then go to both of their stops.

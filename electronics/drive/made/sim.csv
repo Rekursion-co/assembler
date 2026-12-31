@@ -1,33 +1,33 @@
 group,what,value,unit,limit,ok
-stroke,"a15: farthest from the place wanted, whole stroke out and back against the load",0.0303,mm,at most 0.1,yes
+stroke,"a15: farthest from the place wanted, whole stroke out and back against the load",0.0304,mm,at most 0.1,yes
 stroke,"a15: speed of the whole stroke, with start and end",15.4,mm/s,at least 14,yes
-stroke,a15: place back against the place of the rod,0.00543,mm,at most 0.1,yes
+stroke,a15: place back against the place of the rod,0.00584,mm,at most 0.1,yes
 stroke,"a15: current from the supply, mean of 20 ms",0.375,A,at most 0.42,yes
 stroke,a15: highest voltage when it stops,11.6,V,at most 20,yes
 stroke,a15: heat of the winding for one stroke out and back,3.12,J,only told,yes
-steps,"a15: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0352,mm,at most 0.1,yes
-cut,a15: farthest from the place wanted after a cut of the supply on its way,0.0294,mm,at most 0.1,yes
+steps,"a15: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0355,mm,at most 0.1,yes
+cut,a15: farthest from the place wanted after a cut of the supply on its way,0.029,mm,at most 0.1,yes
 cut,a15: time to write the place down when the supply goes,1.75,ms,at least 1,yes
-lost,a15: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0299,mm,at most 0.1,yes
+lost,a15: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0302,mm,at most 0.1,yes
 lost,a15: runs that end without knowing the turn,0,runs,at most 0,yes
 hold,"a15: creeps in a second without current, friction 0.10",0,mm,at most 0.02,yes
 stall,"a15 blocked at half way: winding after hours, tries and pauses go on",55,degrees C,at most 110,yes
 stall,"a15 blocked at half way: heat of the winding, mean of hours",0.386,W,only told,yes
 stall,"a15 blocked at half way: current from the supply, mean of 20 ms",0.468,A,at most 0.8,yes
 orders,"a15: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-beyond,a15: farthest from the end of the stroke at 24 mA,0.00616,mm,at most 0.05,yes
+beyond,a15: farthest from the end of the stroke at 24 mA,0.00631,mm,at most 0.05,yes
 blind,a15 Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
 weak,a15: moves below its least voltage,0,turns,at most 0.02,yes
-stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0273,mm,at most 0.1,yes
+stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0272,mm,at most 0.1,yes
 stroke,"a15l: speed of the whole stroke, with start and end",13,mm/s,at least 9,yes
-stroke,a15l: place back against the place of the rod,0.00131,mm,at most 0.1,yes
-stroke,"a15l: current from the supply, mean of 20 ms",0.416,A,at most 0.42,yes
+stroke,a15l: place back against the place of the rod,0.00175,mm,at most 0.1,yes
+stroke,"a15l: current from the supply, mean of 20 ms",0.415,A,at most 0.42,yes
 stroke,a15l: highest voltage when it stops,11.6,V,at most 20,yes
 stroke,a15l: heat of the winding for one stroke out and back,1.2,J,only told,yes
 steps,"a15l: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0321,mm,at most 0.1,yes
-cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0235,mm,at most 0.1,yes
+cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0237,mm,at most 0.1,yes
 cut,a15l: time to write the place down when the supply goes,1.69,ms,at least 1,yes
 lost,a15l: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0259,mm,at most 0.1,yes
 lost,a15l: runs that end without knowing the turn,0,runs,at most 0,yes
@@ -36,7 +36,7 @@ stall,"a15l blocked at half way: winding after hours, tries and pauses go on",56
 stall,"a15l blocked at half way: heat of the winding, mean of hours",0.551,W,only told,yes
 stall,"a15l blocked at half way: current from the supply, mean of 20 ms",0.643,A,at most 0.8,yes
 orders,"a15l: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-beyond,a15l: farthest from the end of the stroke at 24 mA,0.00681,mm,at most 0.05,yes
+beyond,a15l: farthest from the end of the stroke at 24 mA,0.00671,mm,at most 0.05,yes
 blind,a15l Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
@@ -61,7 +61,7 @@ stall,"gripper cannot open: heat of the winding, mean of hours",0.0894,W,only to
 stall,"gripper cannot open: current from the supply, mean of 20 ms",0.211,A,at most 0.8,yes
 start,m36_vacuum: starts that reach the speed,24,of 24,at least 24,yes
 start,m36_vacuum: winding when it runs for ever at this load,53.1,degrees C,at most 110,yes
-start,"m36_vacuum: current from the supply, mean of 20 ms",0.623,A,at most 1.2,yes
+start,"m36_vacuum: current from the supply, mean of 20 ms",0.622,A,at most 1.2,yes
 open,m36_vacuum: starts that reach the speed when the board has no sensor and turns the field by itself,0,of 8,only told,yes
 start,m36_water: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_water: winding when it runs for ever at this load,47.2,degrees C,at most 110,yes
@@ -71,14 +71,14 @@ start,m36_air: winding when it runs for ever at this load,51.6,degrees C,at most
 start,"m36_air: current from the supply, mean of 20 ms",0.478,A,at most 2.2,yes
 start,m36_cabinet: starts that reach the speed,24,of 24,at least 24,yes
 start,m36_cabinet: winding when it runs for ever at this load,47.9,degrees C,at most 110,yes
-start,"m36_cabinet: current from the supply, mean of 20 ms",0.488,A,at most 1.2,yes
-open,m36_cabinet: starts that reach the speed when the board has no sensor and turns the field by itself,4,of 8,only told,yes
+start,"m36_cabinet: current from the supply, mean of 20 ms",0.477,A,at most 1.2,yes
+open,m36_cabinet: starts that reach the speed when the board has no sensor and turns the field by itself,0,of 8,only told,yes
 start,m36_oven: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_oven: winding when it runs for ever at this load,48.3,degrees C,at most 110,yes
-start,"m36_oven: current from the supply, mean of 20 ms",0.277,A,at most 1.2,yes
+start,"m36_oven: current from the supply, mean of 20 ms",0.276,A,at most 1.2,yes
 start,m36_wire: starts that reach the speed,8,of 8,at least 8,yes
-start,m36_wire: winding when it runs for ever at this load,81.1,degrees C,at most 110,yes
-start,"m36_wire: current from the supply, mean of 20 ms",1.56,A,at most 2.2,yes
+start,m36_wire: winding when it runs for ever at this load,75.3,degrees C,at most 110,yes
+start,"m36_wire: current from the supply, mean of 20 ms",1.36,A,at most 2.2,yes
 start,"m20g: starts that reach the speed, every second one with its wires changed over",24,of 24,at least 24,yes
 start,m20g: winding when it runs for ever at this load,65.6,degrees C,at most 110,yes
 start,"m20g: current from the supply, mean of 20 ms",0.155,A,at most 1.2,yes
@@ -97,8 +97,8 @@ stall,"m20g locked: current from the supply, mean of 20 ms",0.164,A,at most 2.2,
 blind,m20g: Hall sensor breaks: bridges off after,9,ms,at most 12,yes
 blind,m20g: comparator trips: bridges off after,0,ms,at most 12,yes
 blind,m20g: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
-tip,"m20a: farthest from the angle wanted, sensors as on the bench",0.295,degrees,at most 0.5,yes
-"tip, drift","m20a: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.22,degrees,only told,yes
+tip,"m20a: farthest from the angle wanted, sensors as on the bench",0.376,degrees,at most 0.5,yes
+"tip, drift","m20a: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.21,degrees,only told,yes
 learn,a15: learned without a fault,1,,at least 1,yes
 learn,a15: time on the bench,5.47,s,at most 12,yes
 learn,a15l: learned without a fault,1,,at least 1,yes

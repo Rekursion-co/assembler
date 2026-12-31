@@ -5,7 +5,7 @@ The inputs of the stand take 0 to 5 V and load what they measure with 94 kOhm. I
 T1, G1, I1 and F1 are panels of many boards with one processor each. All share clock and supply, and each has a data line SWDIO of its own.
 So one load card serves all four, ../panel_card.csv. It has three switches with 16 ways that join the one line of the loader with one pad from 20 to 64.
 `what@3` in tests.csv means piece 3 of the panel, and `places` in loader.json gives its pad. Modules/N21/src/loader.py sets the switches.
-For T1 and G1 this file only spreads steps.csv, written by hand for one sensor, over all pieces with the programs of programs.csv.
+For T1, G1 and the drive boards A15 and M36 this file only spreads steps.csv, written by hand for one sensor, over all pieces with the programs of programs.csv.
 """
 
 import csv
@@ -177,6 +177,8 @@ if __name__ == '__main__':
     panel_card()
     light('T1')
     light('G1')
+    light('A15')
+    light('M36')
     metal_switch()
     force_button()
     calibrator()

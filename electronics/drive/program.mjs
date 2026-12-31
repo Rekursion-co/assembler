@@ -66,7 +66,7 @@ export class Drive {
     this.id = (mul(ia, C) + mul(be, S)) >> 14;
     this.iq = (mul(be, C) - mul(ia, S)) >> 14;
     // the supply goes away: the capacitors last for 2 ms if the bridges are off at once. The board writes its place into its flash
-    if (mul(cv, 9075) >> 10 < set.v_min_mV) {
+    if (mul(cv, 17326) >> 10 < set.v_min_mV) {
       this.on = this.on && !!this.forced;
       if (this.known && this.saved < 0 && set.lead_um && this.state !== OFF) this.saved = this.turn * 65536 + (this.est >>> 16);
     }
@@ -83,7 +83,7 @@ export class Drive {
     let b = -(a >> 1) + h, g = -(a >> 1) - h;
     if (cal.swap) [b, g] = [g, b];
     const mid = (max(a, b, g) + min(a, b, g)) >> 1;
-    const f = (v) => clip(FULL / 2 + (mul(v - mid, this.kv) >> 16), 20, 930);
+    const f = (v) => clip(FULL / 2 + (mul(v - mid, this.kv) >> 16), 20, 900);
     this.duty = [f(a), f(b), f(g)];
   }
 
@@ -140,7 +140,7 @@ export class Drive {
   slow(vm, ua, warm, trip, rods, flip) {
     const { set, flaw } = this;
     this.kv = div(FULL * 65536, max(vm, 4000));
-    this.lim = mul(vm, 141) >> 8; // 0.55 of the supply
+    this.lim = mul(vm, 118) >> 8; // 0.46 of the supply: the lower transistors of the bridges then stay on long enough to measure the currents
     if (!this.known && this.state === GO && set.rods) this.find(rods);
     this.uin += (ua * 256 - this.uin) >> 4;
     const raw = ua;
@@ -236,7 +236,7 @@ export class Drive {
 export function learn(set, bench, swap = 0) {
   const cal = plain(); cal.swap = swap;
   let q = new Drive(set, cal);
-  const power = () => { const vm = bench.vm(); q.kv = div(FULL * 65536, max(vm, 4000)); q.lim = mul(vm, 141) >> 8; };
+  const power = () => { const vm = bench.vm(); q.kv = div(FULL * 65536, max(vm, 4000)); q.lim = mul(vm, 118) >> 8; };
   power();
   q.forced = true; q.on = true;
   const sums = [0, 0, 0, 0, 0, 0], step = div(4 * 2 ** 28, 1000) ; // 4 turns a second, 16 steps in a ms

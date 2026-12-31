@@ -249,7 +249,7 @@ impl Fast {
         self.id = (ia * c_ + be * s) >> 14;
         self.iq = (be * c_ - ia * s) >> 14;
         // the supply goes away: the capacitors last for 2 ms if the bridges are off at once
-        if (c.supply * 9075) >> 10 < set.v_min_mV {
+        if (c.supply * 17326) >> 10 < set.v_min_mV {
             self.on &= self.forced;
             if self.known && self.live && set.lead_um != 0 && self.saved.is_none() {
                 self.saved = Some(self.turn * 65_536 + (self.est >> 16) as i32);
@@ -273,7 +273,7 @@ impl Fast {
             (b, g) = (g, b);
         }
         let mid = (a.max(b).max(g) + a.min(b).min(g)) >> 1;
-        [a, b, g].map(|v| (FULL / 2 + (((v - mid) * self.kv) >> 16)).clamp(20, 930))
+        [a, b, g].map(|v| (FULL / 2 + (((v - mid) * self.kv) >> 16)).clamp(20, 900))
     }
 
     /// Takes what `Slow` has decided. On the chip without an interrupt in between.
@@ -393,7 +393,7 @@ impl Slow {
     /// `f`: a copy of the fast part, taken without an interrupt in between.
     pub fn step(&mut self, f: &Fast, cal: &Cal, set: &Set, i: &Input) -> Order {
         let strong = i.vm.max(4000);
-        let mut o = Order { kv: FULL * 65_536 / strong, lim: (i.vm * 141) >> 8, ..Order::default() }; // 0.55 of the supply
+        let mut o = Order { kv: FULL * 65_536 / strong, lim: (i.vm * 118) >> 8, ..Order::default() }; // 0.46 of the supply: the lower transistors then stay on long enough to measure the currents
         let mut turn = f.turn;
         if !self.known && self.state == State::Go && set.rods != 0 {
             let (n, _, sure) = cal.find(set, &i.rods, f.est);

@@ -38,7 +38,7 @@ for (const name of ['a15', 'a15g', 'm20g', 'm36_water']) {
       at += speed / 64;
       if (set.lead_um) at = Math.min(Math.max(at, 0.1), cal.turns);
       const [ha, hb] = ms > 390 && ms < 470 ? [0, 2041] : halls();
-      const ca = count(1489 + q.iqr * 0.2 + rnd(9) - 4), cb = count(1489 - q.iqr * 0.1 + rnd(9) - 4), cv = count((cut ? 6000 : vm) / 8.8623);
+      const ca = count(1489 + q.iqr * 0.2 + rnd(9) - 4), cb = count(1489 - q.iqr * 0.1 + rnd(9) - 4), cv = count((cut ? 6000 : vm) / 16.919);
       q.fast(ca, cb, ha, hb, cv);
       line.push(ca, cb, ha, hb, cv);
     }

@@ -53,7 +53,7 @@ class Plant {
     } else if (this.locked) { this.om = 0; this.theta = this.theta0; }
   }
   count(v) { return Math.min(4095, Math.max(0, Math.round(v))); }
-  volt() { return this.count((this.vm * 1000) / 8.8623); } // 100 and 10 kOhm
+  volt() { return this.count((this.vm * 1000) / 16.919); } // 20 and 1 kOhm
   amps() {
     const el = this.pp * this.theta, C = Math.cos(el), S = Math.sin(el), al = this.id * C - this.iq * S, be = this.id * S + this.iq * C;
     return [this.count(1489 + al * AMP + this.n()), this.count(1489 + (-al / 2 + be * 0.8660254 * (this.swap ? -1 : 1)) * AMP + this.n())];
@@ -101,7 +101,7 @@ function work(c, cal) {
       speed = Math.min(speed + set.ramp / 1000, set.speed / 1000); turn += speed / 1000;
       q.slow(24000, 0, 40, 0, p.rods(), 0);
       q.forced = true; q.on = true; q.idr = set.i_max_mA; q.iqr = 0; q.elf = Math.floor(turn * set.pp * 65536) & 0xffff;
-    } else if (awake) q.slow((p.volt() * 9075) >> 10, inp.ua, inp.warm, inp.trip, p.rods(), inp.flip);
+    } else if (awake) q.slow((p.volt() * 17326) >> 10, inp.ua, inp.warm, inp.trip, p.rods(), inp.flip);
     if (first === null && q.why !== 0 && ms > 20) { first = { ms, why: q.why, heat: p.heat, x: p.place(), timer: q.timer }; }
     if (q.state === GO) went = ms;
     if (ms >= (c.quiet ?? 1e9)) out.quiet = Math.max(out.quiet ?? 0, Math.hypot(p.id, p.iq));

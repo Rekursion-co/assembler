@@ -32,14 +32,15 @@ def pair33():
 
 kit.LAND |= {'QFN-16': (qfn16(), (3.0, 3.0)), 'PDFN-8': (pair33(), (3.1, 3.3))}
 
+SHOP = HERE / 'shop.csv'  # one list of parts and prices for both boards
+DAY, WORD = '2026-12-31', 'board'
 FET = 4.4  # mm from one half bridge to the next
 VALUE = {
     'R1': 'SHUNT', 'R2': 'SHUNT',
-    **{f'R{i}': 'R1K' for i in (3, 4, 5, 6, 13)}, **{f'R{i}': 'R10K' for i in (7, 8, 9, 10, 14, 17)},
-    'R11': 'R1K', 'R12': 'R750', 'R16': 'R100K',
-    'C1': 'CBULK', 'C2': 'CBULK', 'C3': 'CBULK', 'C4': 'C10U', 'C5': 'C10U', 'C6': 'C100N', 'C7': 'C100N', 'C8': 'C100N', 'C9': 'C100N', 'C10': 'C1N',
+    **{f'R{i}': 'R1K' for i in (3, 4, 5, 6, 11, 13, 17)}, **{f'R{i}': 'R10K' for i in (7, 8, 9, 10, 14, 16, 18)}, 'R12': 'R750',
+    'C1': 'CBULK', 'C2': 'CBULK', 'C3': 'CBULK', 'C4': 'C1U', 'C5': 'C1U', 'C6': 'C100N', 'C7': 'C100N', 'C8': 'C100N', 'C9': 'C100N',
 }  # fmt: skip
-SHAPE = {'R1': '1206', 'R2': '1206', 'C1': '1206', 'C2': '1206', 'C3': '1206', 'C4': '0603', 'C5': '0603'}
+SHAPE = {'R1': '1206', 'R2': '1206', 'C1': '1206', 'C2': '1206', 'C3': '1206'}
 NAMES = 'ABC'
 
 
@@ -62,7 +63,7 @@ def power(u, x, ys):
         u.pours.append((f'P{n}', 0, ('r', x + 2.1, y, 2.6, 1.3)))
         u.pours.append(('VM', 0, ('r', x - 2.825, y - 0.325, 1.675, 0.225)))
         u.keep.append(kit.G.box(x - 9.4, y - 1.2, x - 2, y + 0.55))  # the way of the two gate wires
-        u.stitch += [('VM', x - 4.1, y - 0.325), ('VM', x - 3.2, y - 0.325)]
+        u.stitch += [('VM', x - 4.1, y - 0.35), ('VM', x - 3.2, y - 0.35)]
         if i < 2:
             two(u, f'R{i + 1}', source, 'GND', 'SHUNT', '1206', (x - 5.1, y + 1.55, 180))
             u.pours.append((source, 0, ('r', x - 2.6, y + 1.425, 1.45, 0.625)))
@@ -90,9 +91,9 @@ def common(u, at, pins, ys, x):
         'R3': ('SA', 'PLA'), 'R4': ('GND', 'NA'), 'R5': ('SB', 'PLB'), 'R6': ('GND', 'NB'),
         'R7': ('PLA', 'VREF'), 'R8': ('NA', 'IA'), 'R9': ('PLB', 'VREF'), 'R10': ('NB', 'IB'),
         'R11': ('V33', 'TRIP'), 'R12': ('TRIP', 'VREF'), 'R13': ('VREF', 'GND'),
-        'R14': ('MOST', 'GND'), 'R16': ('VM', 'VMM'), 'R17': ('VMM', 'GND'),
+        'R14': ('MOST', 'GND'), 'R16': ('VM', 'VMA'), 'R18': ('VMA', 'VMM'), 'R17': ('VMM', 'GND'),  # 1/21, fast enough for the converter without a capacitor
         'C1': ('VM', 'GND'), 'C2': ('VM', 'GND'), 'C3': ('VM', 'GND'), 'C4': ('V5', 'GND'), 'C5': ('V33', 'GND'),
-        'C6': ('V33', 'GND'), 'C7': ('V33', 'GND'), 'C8': ('VM', 'GND'), 'C9': ('VREF', 'GND'), 'C10': ('VMM', 'GND'),
+        'C6': ('V33', 'GND'), 'C7': ('V33', 'GND'), 'C8': ('VM', 'GND'), 'C9': ('VREF', 'GND'),
     }  # fmt: skip
     for ref, (a, b) in nets.items():
         two(u, ref, a, b, VALUE[ref], SHAPE.get(ref, '0402'), spot(ref))
@@ -103,12 +104,22 @@ NEAR = [
     ('U4', '1', 'U1', '6', 0.5), ('U4', '7', 'U1', '7', 0.5),
     ('C6', '1', 'U1', '3', 3), ('C6', '2', 'U1', '4', 3), ('C7', '1', 'U4', '8', 2), ('C8', '1', 'U2', '7', 3), ('C4', '1', 'U2', '5', 2), ('C5', '1', 'U3', '2', 2),
     ('R3', '1', 'R1', '1', 2), ('R4', '1', 'R1', '2', 2), ('R5', '1', 'R2', '1', 2), ('R6', '1', 'R2', '2', 2), ('R8', '1', 'U4', '2', 1), ('R10', '1', 'U4', '6', 1),
-    ('C9', '1', 'R13', '1', 1), ('C10', '1', 'U1', '19', 1),
+    ('C9', '1', 'R13', '1', 1), ('R17', '1', 'U1', '19', 1),
 ]  # fmt: skip
 WIDE = {'V33': 0.3, 'V5': 0.4, 'P24': 0.8, 'VF': 0.8, **{f'{a}O{n}': 0.25 for a in 'HL' for n in NAMES}, **{f'P{n}': 1.2 for n in NAMES}, 'SA': 0.3, 'SB': 0.3}
 
 
-def keep(u, more=0.15):
+def keep(u, more=0.2):
     """Where no loose part may stand: copper areas and pads for wires."""
     u.keep += [kit.r1.poly(sh).buffer(more, join_style=2) for _, q, sh in [*u.pours, *u.bare] if q == 0]
     u.keep += [kit.G.Point(x, y).buffer(0.45) for _, x, y in u.stitch]
+
+
+def nest(u, variants, high):
+    """Places for the fixture in which a motor learns its Hall sensors: the round pads below the board, seen from above."""
+    out = []
+    for v in variants:
+        out += [[v, f'pad {n}', round(x, 2), round(y, 2), 0, 'round pad of 1.6 mm on the lower side, frame of circuit.py'] for x, y, n in u.nest]
+        x = u.cut if v in u.short else 0
+        out += [[v, 'corner_low', x, 0, 0, 'corner of the board'], [v, 'corner_high', u.w, u.d, high, 'the corner across, top of the highest part']]
+    return out

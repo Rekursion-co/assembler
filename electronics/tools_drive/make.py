@@ -47,9 +47,15 @@ def amps(width, q, heat=HEAT):
 
 
 def current(circuit, u):
-    """The narrowest track of each net that carries current, against what flows there."""
+    """The narrowest track of each net that carries current, against what flows there. Where copper areas alone join wire, transistors, shunt, fuse and diode, the tracks of the net only feel or feed the test."""
     bad, out = [], []
     for net, need in circuit.AMPS.items():
+        mine = [dict(id=n, net=m, layers=[q], shape=sh) for n, m, q, sh in u.pads() if m == net and q == 0]
+        strong = [p['id'] for p in mine if p['id'][0] in 'WQFD' or p['id'][:3] in ('R1.', 'R2.')]
+        group, _ = u.held(mine)
+        if len(strong) > 1 and len({group[n] for n in strong}) == 1:
+            out.append([net, need, 'copper areas join ' + ' '.join(strong), '', 'yes'])
+            continue
         tracks = [(2 * sh[5], q) for n, q, sh in u.lines if n == net]
         if not tracks:
             out.append([net, need, 'copper areas only', '', 'yes'])
@@ -111,7 +117,8 @@ def main():
     bad, least = p.check()
     more, table = current(circuit, u)
     bad += more
-    shop = {r['kind']: r for r in lists.rows(here / 'shop.csv')}
+    shop = {r['kind']: r for r in lists.rows(circuit.SHOP)}
+    bad += [f'{q["ref"]}: shop.csv says {shop[q["kind"]]["package"]}, the circuit {q["shape"]}' for q in u.parts if shop[q['kind']]['package'] != q['shape']]
     if name == 'A15':
         more, free = heights(circuit, u, shop)
         bad += more

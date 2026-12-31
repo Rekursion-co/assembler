@@ -1,0 +1,8 @@
+machine,item,old,quantity,sensors,use,why
+first line,M36P vacuum pumps,,13,M36,yes,"own pumps, design/FirstLine/Making/own_motors.csv. No solder bridge"
+cells,M36A pumps for water and coolant,,2,M36,yes,mill cell and lathe cell: solder bridge 1
+cells,M36A air pump,,1,M36,yes,gauge cell: solder bridge 2
+cabinets,M36C filter fans,,6,M36,yes,solder bridges 1 and 2
+N09,M36H oven fan,,1,M36,yes,solder bridge 3. The first line buys the fan as long as the oven gives it 230 V
+cells,"M36F fans of radiators and suction, motor cell",,5,M36,later,solder bridges 1 and 3. Seven boards are left over on three panels
+gauge cell,M36 cutter and brush,,2,M36,later,solder bridges 1 and 3
