@@ -9,12 +9,12 @@ Lid seal,Drum,lies on the rim
 Lid,Drum,clamping ring of the drum
 Filter cartridge,Filter plate,pulled up by two rods M6
 Filter seal,Filter cartridge,glued
-Filter arm,Filter plate,welded
+Filter plate,Filter arm,welded
 Filter rod,Lid,"thread in the lid, 8 mm deep"
-Filter plate,Filter rod,nut under the arm
-Filter arm 2,Filter plate,welded
+Filter arm,Filter rod,nut under the arm
+Filter plate,Filter arm 2,welded
 Filter rod 2,Lid,"thread in the lid, 8 mm deep"
-Filter plate,Filter rod 2,nut under the arm
+Filter arm 2,Filter rod 2,nut under the arm
 Box wall left,Lid,"four rivets on an angle, sealed"
 Box wall back,Lid,"four rivets on an angle, sealed"
 Box wall front,Lid,"four rivets on an angle, sealed"

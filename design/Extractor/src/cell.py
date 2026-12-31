@@ -55,10 +55,10 @@ def filter_(c, lid):
     for x in (-118, 118):
         arm = c.add('Filter arm', g, box(min(x, x * 0.66), max(x, x * 0.66), -10, 10, 181, 187), 'bar', ST,
                     cut=rod('z', x, 0, 3.3, 180, 188))  # fmt: skip
-        c.hold(arm, b, 'welded')
+        c.hold(b, arm, 'welded')
         r = c.add('Filter rod', g, rod('z', x, 0, 3, 170, 510), 'bar', ST, note='threaded rod M6 with a nut below')
         c.hold(r, lid, 'thread in the lid, 8 mm deep')
-        c.hold(b, r, 'nut under the arm')
+        c.hold(arm, r, 'nut under the arm')
 
 
 def fan(c, lid):
