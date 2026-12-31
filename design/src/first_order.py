@@ -16,6 +16,7 @@ import buying
 import first_own
 import first_wire
 import slidein
+import stagemetal
 import supply
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
@@ -42,7 +43,6 @@ MODULE = {
     'TC1 230 V': 'temperature controller 48x48, RS485',
     'PSU5': 'DDR-15G-5',
 }
-STAGE_KG = 140.0  # brackets, blocks and housings of the stages, as in cost.py
 HOLDERS, SMALLS = 'sensor holders', 'housings, sliders'
 nums = lambda s: [float(v) for v in re.findall(r'\d+(?:\.\d+)?', s)]
 glob = lambda p: [str(q.relative_to(H)).replace('\\', '/') for q in sorted(H.glob(p))]
@@ -163,6 +163,8 @@ def uses():
         a, b, g = nums(r['blank']), nums(r['finished']), grade[r['machine'], r['part']]
         n, k = metal(g, a)
         take('material', n, r['machine'], (math.prod(a) - math.prod(b)) * (2.7e-6 if g.startswith('EN AW') else 7.85e-6) * k)  # fmt: skip
+    for r in table(stagemetal.TABLE):
+        U[find('material', r['line'], stagemetal.WHAT)][r['place']] += f(r['kg']) * stagemetal.SAWN
     for p in glob('Machines/*/screws.csv'):
         for r in table(p):
             take('material', f"{buying.STYLE[r['style']]} M{r['M']}x{r['L']}", p.split('/')[1], 1)
@@ -233,18 +235,12 @@ def more(V):
                 m = r['material']
                 n = 'aluminium cut to size' if m.startswith(('EN AW', 'alu')) else 'S275JR' if m[:1] == 'S' and 'x' not in m else m  # fmt: skip
                 V[first[n]][who] += f(r['kg_each']) * (f(r['quantity']) or 1) * (1.08 if 'cut to' in n else 1.25)
-    share = C.Counter()
-    for r in table('Stages/adapters.csv'):
-        share[r['machine']] += f(r['volume_cm3'])
-    bar = C.Counter()
     for r in table('Holders/holders.csv'):
         cm = f(r['volume_cm3']) * f(r['quantity'])
         if r['material'].startswith('nylon'):
             at('printed holders', HOLDERS, 'material')[r['machine']] += cm * 1.27
         elif r['material'].startswith('alum'):
-            bar[r['machine']] += cm * 0.0027
-    for m in {*share, *bar}:
-        at('aluminium bar', HOLDERS, 'material')[m] += 2 * (bar[m] + STAGE_KG * share[m] / sum(share.values()))
+            at('aluminium bar', HOLDERS, 'material')[r['machine']] += 2 * cm * 0.0027
 
 
 def small_parts():

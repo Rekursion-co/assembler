@@ -476,6 +476,24 @@ pub fn list() -> Vec<Fault> {
         "cost.sourced",
     );
     plant(
+        "somebody types in the weight of the brackets",
+        "data/cost_lines.csv",
+        first(|r| r["what"].starts_with("brackets and made parts"), set("quantity", "140")),
+        "cost.stage_metal",
+    );
+    plant(
+        "a bracket gets four times the metal",
+        "Parts/cut_list.csv",
+        first(|r| r["for"].starts_with("bracket ") && r.f("kg") > 1.0, times("kg", 4.0)),
+        "cost.stage_metal",
+    );
+    plant(
+        "a place that waits still pays for its brackets",
+        "Parts/stage_metal.csv",
+        keep(|r| &r["place"] != "S-Dry-exchange"),
+        "cost.plan_table",
+    );
+    plant(
         "a price changed after the review",
         "data/cost_lines.csv",
         first(|r| r["name"].starts_with("CL57E"), times("mid_USD", 1.2)),

@@ -21,7 +21,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,640,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; Trial board for the paste printer, 5 pie"
 2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,11,2482,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
 2027-01-11,2027-01-22,,2027-01-28,11,Shops in Europe,Europe,,,2,488,7,10,"assumed, ask in the quote",the same ReeR MOSAIC M1S for EUR 337.04 ; SINO KA200-220 1 um TTL
-2027-01-11,2027-03-20,,2027-01-27,68,"Steel, aluminium and plastic",Australia,,,32,21938,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
+2027-01-11,2027-03-20,,2027-01-27,68,"Steel, aluminium and plastic",Australia,,,35,22389,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1319,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,3,195,14,2,"assumed, ask in the quote","relay for the oven fan, spacers and scre; plate and bar of the bench N22; crimped terminals and plugs for the boar"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"

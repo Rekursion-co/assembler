@@ -42,6 +42,7 @@ framesway,standard,python,src/framemodes.py --check,structure,"Does the beam mod
 loading,standard,python,src/openings.py --check,structure,Can machines be brought in and do the shelves hold?,
 milling,standard,release,src/programs.py --check,making,Do drilling programs drill every hole and nothing else?,Clamping was not tested. Model making.grip now does that
 cutlist,quick,python,src/cutlist.py --check,making,Does the saved cut list belong to the parts and the milling plan?,Only that it is the newest. Whether each blank is large enough is asked by Mill/src/sides.py
+stagemetal,quick,python,src/stagemetal.py --check,cost,Does the price know the metal of the brackets as the cut list has it?,"Only the weight. 2.5 kg of 7075 count at the price of 6061"
 stencil,quick,python,src/stencil.py --test,process,"Are the openings of the stencil printable, is its window where the camera looks and does its frame fit into the printer?",Nobody has printed yet (trial P03)
 sight,standard,python,src/sight.py,vision,Is the target of each of the 52 camera checks in the picture at every step? Is it sharp and in free sight?,Boxes around parts. Lens distances are assumed to 1 mm
 sighttest,standard,python,src/sight.py --test,vision,"Does the check of the cameras notice 200 planted faults, among them the old places?",

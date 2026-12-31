@@ -44,6 +44,9 @@ const SPARE: f64 = 1.1;
 const ANODISE: f64 = 1.07;
 /// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 45 m of hose at 17.27, of 1,704.
 const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
+/// Brackets and made parts of the stages: how their lines begin in the price list, and what the saw takes on top of their blanks.
+pub const STAGES: &str = "brackets and made parts of the stages";
+pub const SAWN: f64 = 1.08;
 /// Own circuit boards of a single machine, design/Boards.
 const BOARDS: [(&str, &str); 2] =
     [("C-Forge-verification", "C-Forge-golden-bridge"), ("C-Offline-controls", "C-Offline-spring-connector")];
@@ -92,6 +95,9 @@ fn uses(d: &Design) -> Vec<Use> {
         // bars stand on several lines. The one by weight belongs to the machines
         if &l["group"] != "material" || l["what"].contains("net weight") || l["what"].starts_with("screws") {
             known.entry((&l["group"], &l["name"])).or_insert(i);
+        }
+        if l["what"].starts_with(STAGES) {
+            known.insert(("stages", &l["name"]), i);
         }
     }
     let mut take = |group: &str, name: &str, place: &str, n: f64| {
@@ -225,6 +231,10 @@ fn uses(d: &Design) -> Vec<Use> {
         let heavy = if g.starts_with("EN AW") { 2.7e-6 } else { 7.85e-6 };
         let gone = raw.iter().product::<f64>() - done.iter().product::<f64>();
         take("material", &name, &r["machine"], gone * heavy * more);
+    }
+
+    for r in d.rows("Parts/stage_metal.csv").iter() {
+        take("stages", &r["line"], &r["place"], r.f("kg") * SAWN);
     }
 
     // screws, earth wires, thin 24 V cables, anodising, hoods with their switches and own circuit boards
