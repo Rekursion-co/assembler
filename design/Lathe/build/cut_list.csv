@@ -47,7 +47,7 @@ LA045,47,Spindle cap,1,EN AW-6082-T6,round,65,,8.5,"sawn, 2 mm longer to turn",0
 LA046,48,Cable arm,1,EN AW-6082-T6,flat,12,24,185,"sawn to size, 0/+0.5",0.09824,0.1439,used mill of the workshop,mill cell,
 LA047,49,Turret housing,1,EN AW-6082-T6,plate,70,67.5,70,"sawn to size, 0/+0.5, finished size 63 x 67.5 x 70",0.2461,0.893,used mill of the workshop,mill cell,
 LA048,50,Turret bearing seat,1,EN AW-6082-T6,round,50,,17,"sawn, 2 mm longer to turn",0.02104,0.09012,bench lathe of the workshop,bench lathe of the workshop,
-LA049,51,Turret front plate,1,S275JR,plate,6,67.5,90,"sawn to size, 0/+0.5",0.2157,0.2861,used mill of the workshop,mill cell,
+LA049,51,Turret front plate,1,S275JR,plate,6,67.5,90,"sawn to size, 0/+0.5",0.2149,0.2861,used mill of the workshop,mill cell,
 LA050,52,Turret disc,1,S275JR,round,120,,42,"sawn, 2 mm longer to turn",3.05,3.729,bench lathe of the workshop,bench lathe of the workshop,
 LA051,53,Turret shaft,1,C45 bright,round,45,,84.4,"sawn, 2 mm longer to turn",0.2292,1.054,bench lathe of the workshop,bench lathe of the workshop,
 LA052,54,Slip ring tab,1,EN AW-6082-T6,flat,20,34,60,"sawn to size, 0/+0.5, finished size 17 x 34 x 60",0.02163,0.1102,used mill of the workshop,mill cell,
@@ -99,3 +99,4 @@ LA097,99,Cabinet lid,1,S275JR,sheet,1.5,400,700,cut to size,2.929,3.297,"dealer 
 LA098,100,Cabinet plate,1,S275JR,sheet,2,336,644,cut to size,3.324,3.397,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 LA099,101,Cabinet strip + Cabinet strip 2,2,S275JR,flat,6,15,320,"sawn to size, 0/+0.5",0.2249,0.4522,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Cabinet: welded
 LA100,102,Tool pump bracket,1,EN AW-6082-T6,sheet,2,42,110,"flat size, to be corrected for the bend radius. 1 piece of 42 x 110 mm, 4 folds of 42 mm",0.02382,0.02495,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
+LA101,103,Tool nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.06906,0.07942,printer of the workshop,printer of the workshop,

@@ -8,14 +8,14 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 23 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 125 made parts, 241 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 101 sheets for 127 parts, equal parts share one (102 pages). 2 of them are bought screws with ends of our own: send the page with the order |
-| 4 | [holes.csv](holes.csv) | The 949 holes and bores to make, and 305 that the bought parts must have |
+| 1 | [open_points.csv](open_points.csv) | 24 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 127 made parts, 241 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 103 sheets for 129 parts, equal parts share one (104 pages). 2 of them are bought screws with ends of our own: send the page with the order |
+| 4 | [holes.csv](holes.csv) | The 991 holes and bores to make, and 313 that the bought parts must have |
 | 4 | [marked.csv](marked.csv) | 5 lines of holes that nobody can draw before the bought part is there: put it in its place, mark, drill. With the room behind each |
 | 4 | [welds.csv](welds.csv) | 16 seams with size, length, filler, order, and what is milled afterwards |
-| 5 | [inspection.csv](inspection.csv) | 107 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 323 steps to put 293 parts together, with screws, torque and key |
+| 5 | [inspection.csv](inspection.csv) | 109 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 336 steps to put 304 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -32,7 +32,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 
 ## Still open
 
-- **0 points stop the making or the assembly** (weight 1).
+- **1 points stop the making or the assembly** (weight 1): hole lost (1).
 - 4 points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. 19 are worth a look (weight 3). 4 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
