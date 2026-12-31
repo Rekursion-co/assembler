@@ -52,7 +52,6 @@ W Wrist angle sensor,M3,Wrist angle sensor,4,0.14,1.6,,"turn of the wrist, deg"
 W Part thermometer,XsensorsC,Part thermometer,2,0.34,4.1,,C
 W Master thermometer,XsensorsC,Master thermometer,2,0.34,3.6,,C
 W Work light,XoutputsC,Work light,2,0.5,4.2,,light
-W Xoutputs,F1,Xoutputs,2,0.75,4.5,,24 V for outputs
 WB Lock,XA,Lock,5,0.5,3.4,,"Lock, channel 1"
 WB Contact board,XA,Contact board,4,0.5,3.8,,"four hatches, channel 1"
 WB Contact board 2,XA,Contact board 2,4,0.5,3.5,,"four hatches, channel 1"

@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, Place, block, box, cable_entry, hatch_lock, rod, table, write  # noqa: E402
+from kit import Cell, Place, block, box, cabinet_air, cable_entry, hatch_lock, rod, table, write  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'rubber': 1.2, 'polycarbonate': 1.2})
@@ -868,6 +868,10 @@ def build():
     c.hold(q, 'Snout', 'slides in it')
     c.hold('Tail centre', q, 'its cone MT1, pushed in by hand and by the work')
     c.cabinet_rest('Cabinet', 'base', FOLDED, -1, (210, 640), [box(4430, 4445, 87, 140, 1680, 1769)])
+    # its lid lies outside of the housing: the air comes from the dry side
+    for kind, x, y in cabinet_air('Lathe: Cabinet'):
+        c.opening('Cabinet lid', kind, 'x', (FOLDED[3] - x, FOLDED[4] + y), FOLDED[0], 1.5)
+    c.names['Cabinet lid']['note'] += '. Openings of 124 x 124 for our own fan M36C and of 125 x 125 for our exhaust filter V120, four holes round each'
     return c
 
 

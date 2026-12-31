@@ -113,8 +113,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 112,F3,2,U2,SUPPLY 4,cabinet,black,0.5,0.5,48,2.0,0.16,no,48 V of U2
 113,F3,zero 2,U2,SUPPLY 7,cabinet,black,0.5,0.5,48,2.0,0.16,no,"48 V of U2, zero"
 114,U2,housing,PE,2,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
-115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,6.08,2.06,no,24 V of G1
-116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,6.08,2.06,no,zero of G1
+115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.96,2.01,no,24 V of G1
+116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,5.96,2.01,no,zero of G1
 117,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
 118,Xdrives,1.2,U2,SUPPLY 5,cabinet,blue,0.5,0.5,24,0.15,0.02,no,"electronics of the drive, stays on"
 119,Xbrakes,4.1,U2,SUPPLY 2,cabinet,blue,0.5,0.5,24,0.3,0.05,no,"brakes and home switches, off in a stop"
@@ -268,7 +268,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 267,U4,CANH,U5,CANH,cabinet,blue,0.25,0.5,5,0.0,,no,speed
 268,U4,CANL,U5,CANL,cabinet,blue,0.25,0.5,5,0.0,,no,speed
 269,U4,GND,U5,GND,cabinet,blue,0.25,0.5,5,0.0,,no,speed
-270,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.15,0.12,no,24 V for outputs
+270,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.05,0.11,no,24 V for outputs
 271,Xoutputs,1.2,Stack light,+,W Stack light,core 1,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
 272,Stack light,red,M2,15,W Stack light,core 2,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
 273,Stack light,yellow,M2,16,W Stack light,core 3,0.5,2.0,24,0.2,0.13,no,"yellow, wants a person"
@@ -321,8 +321,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 320,Work light,-,M4,10,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
 321,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
 322,Air vent,-,X0,12.2,W Air vent,core 2,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
-323,Xoutputs,2.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
-324,Cabinet fan,-,X0,13.1,cabinet,white-blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
+323,Xoutputs,2.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
+324,Cabinet fan,-,X0,13.1,cabinet,white-blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
 325,A11,13,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
 326,XA,25,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
 327,Pallet hatch lock,door 2,XA,26,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
