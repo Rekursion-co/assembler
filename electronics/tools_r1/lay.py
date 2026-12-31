@@ -19,9 +19,10 @@ STEP, GAP = (
 RING, DRILL = float(c.RULE['via.ring']), float(c.RULE['via.hole'])
 MARK = float(c.RULE['mark.x']), float(c.RULE['mark.y'])
 MARKS = ((-MARK[0], -MARK[1]), (MARK[0], -MARK[1]), (MARK[0], MARK[1]))
-HEAVY = {'PTC', 'PFET', 'TVS', 'C10U', 'IND', 'SCH', 'BUCK', 'DRV', 'R0R1'}
+HEAVY = {'PTC', 'PTC2', 'PFET', 'TVS', 'C10U', 'IND', 'SCH', 'BUCK', 'DRV', 'R0R1'}
 MANY = {
     ('PTC', '1'): 2,
+    ('PTC2', '1'): 2,
     ('DRV', '5'): 2,
     ('R0R1', '2'): 2,
     ('TVS', '1'): 3,

@@ -10,8 +10,8 @@ A6-EC100L2A1-M17,A6-100W,M60,1,A6-EC100L2A1-M17,Needs the drive Nanotec C5-E-2-2
 A6-EC400H2A1-M17,A6-400W,M60,2,A6-EC400H2A1-M17,Drive Nanotec C5-E-2-21 on 48 V,buy
 A6-EC400H2B1-M17,A6-400W,M60B,2,A6-EC400H2B1-M17,Drive Nanotec C5-E-2-21 on 48 V,buy
 8HY0001-7SK,CS-20H,M20A,1,NEMA 8 hollow shaft,"Drawn, and its hollow shaft fits the elbow of the hose. But the placing head needs its angle within 0.2 degrees, and the Hall sensors that fit beside the hollow shaft do not reach that. The first line buys the motor",buy
-Actuonix L12,L12,A15,46,Actuonix L12-30-50-12-I,"Motor M15, screw M3 and board in the 15 x 18 mm of the bought actuator, same signals",
-Actuonix L12,L12,A15L,5,Actuonix L12-50-50-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more: E-Winder/Y5, N07/X1, N10/X1, N16/F8",
+Actuonix L12,L12,A15,43,Actuonix L12-30-50-12-I,"Motor M15, screw M2 and board in the 15 x 18 mm of the bought actuator, same signals. Its stroke is 30 mm: N07/Z7 (two, 37 mm) and N08/Z4 (36 mm) keep the bought L12-50-50-12-I",
+Actuonix L12,L12,A15L,5,Actuonix L12-30-210-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more on a short way: E-Winder/Y5, N07/X1, N10/X1, N16/F8",
 JGY-370,gear motor 24 V,M20G,4,RM-ASMO-05Y,"Worm M8 on the M20 and a wheel of POM with 40 teeth, 63 x 32 x 25 mm: an M36 is too wide for the winches of N17. Dearer than the bought one, US$8.59",
 label roll motor,gear motor 12 mm,M20F,1,label roll motor,"The M20 stands outside of the right cheek of the label head, its shaft carries the roller. It is the only motor of that head: the lists had it a second time as a geared motor N20",
 vacuum pump 24 V,pump,M36P,16,24 V vacuum pump 3-6 L/min,"One diaphragm of 40 x 40 mm on a pin 1.8 mm beside the shaft. 2.1 L/min at 58 kPa, calculated, the bought one 2.0",

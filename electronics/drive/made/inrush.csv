@@ -1,0 +1,20 @@
+what,value,unit,limit,ok
+M36 without a limit at a relay: highest current,38.2,A,only told,yes
+M36 without a limit at a bridge: highest current,12.9,A,only told,yes
+"M36 without a limit at a bridge of R1: times that the bridge lets go within 0.4 s, it starts",18,times,only told,yes
+M36: highest current at a contact of a relay,1.79,A,at most 3.33333,yes
+M36: highest current at a bridge of R1,1.77,A,at most 3.08333,yes
+M36: times that the bridge lets go,0,times,at most 0,yes
+M36: longest time until it has 20 V,0.0135,s,at most 0.1,yes
+M36: most that its transistor takes for about a millisecond,19.3,W,at most 50,yes
+M36: highest current when 24 V come back after 0.005 s,5.98,A,at most 10,yes
+M36: highest current when 24 V come back after 0.05 s,31,A,only told,yes
+M36: highest current when 24 V come back after 0.5 s,3.74,A,at most 10,yes
+M36: highest current when 24 V come back after 2 s,1.63,A,at most 10,yes
+M20G without a limit at a relay: highest current,30.7,A,only told,yes
+M20G without a limit at a bridge: highest current,12.8,A,only told,yes
+"M20G without a limit at a bridge of R1: times that the bridge lets go within 0.4 s, it starts",9,times,only told,yes
+M20G: highest current at a contact of a relay,2.49,A,at most 3.33333,yes
+M20G: highest current at a bridge of R1,2.37,A,at most 3.08333,yes
+M20G: times that the bridge lets go,0,times,at most 0,yes
+M20G: longest time until it has 20 V,0.00205,s,at most 0.1,yes

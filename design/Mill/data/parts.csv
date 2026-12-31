@@ -253,10 +253,10 @@ no,name,group,make,material,size,kg,usd,note
 252,Tank insert 5,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
 253,Radiator bracket 2,base,sheet,S275,15x2x65.5,0.0154,,
 254,Tank insert 6,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
-255,Radiator fan,base,buy,M36F,36x61.4x36,0.13,19.4,
+255,Radiator fan,base,buy,M36F,36x54.4x36,0.13,19.4,
 256,Fan shroud,base,print,PETG,120x26x120,0.05,,
 257,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, lying flat, supported from below. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
-258,Water pump,base,buy,M36A,43x92.9x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+258,Water pump,base,buy,M36A,43x90x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
 259,Pump plate,base,sheet,S275,70x53x2,0.0543,,water of a torn diaphragm runs out through the opening at the back
 260,Tank insert 7,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
 261,Tank insert 8,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
@@ -429,6 +429,6 @@ no,name,group,make,material,size,kg,usd,note
 428,Chip hatch pad,base,buy,foam strip 25x20,30x14x25,0.004,0.6,"30 mm of the strip, 20 high and pressed to 14 when the hatch is shut: it holds the bin at the tube"
 429,Chip hatch pad 2,base,buy,foam strip 25x20,30x14x25,0.004,0.6,"30 mm of the strip, 20 high and pressed to 14 when the hatch is shut: it holds the bin at the tube"
 430,Cabinet fan grille,base,buy,grille of the M36D,110x18x196,0.1,0,"part of the M36D: grille and filter mat. 4.2 mm are free between two of its slats, and each one covers the gap of the next"
-431,Cabinet fan,base,buy,M36D,100x70.4x168,0.342,0,"part of the M36D: printed box between the cabinet and the door, with the fan. Foam of 3 mm on the door closes its edge"
+431,Cabinet fan,base,buy,M36D,100x68.9x168,0.342,0,"part of the M36D: printed box between the cabinet and the door, with the fan. Foam of 3 mm on the door closes its edge"
 432,Cabinet outlet grille,base,buy,grille of the M36D,110x18x196,0.1,0,"part of the M36D: grille and filter mat. 4.2 mm are free between two of its slats, and each one covers the gap of the next"
 433,Cabinet outlet,base,buy,outlet of the M36D,100x43x168,0.065,0,"part of the M36D: printed box between the cabinet and the door, the way out for the air. Foam of 3 mm on the door closes its edge"

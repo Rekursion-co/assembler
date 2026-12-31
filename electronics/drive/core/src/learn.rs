@@ -119,7 +119,7 @@ pub fn learn(set: &Set, bench: &mut impl Bench, swap: bool, zero: (i32, i32)) ->
     if a < b {
         return Err(Fault::Wires);
     }
-    if long < set.stroke_um + 200 || cal.turns > 69 {
+    if long < set.stroke_um + 200 || cal.turns > 80 {
         return Err(Fault::Stroke);
     }
     // the rod sees only a part of the first turn and of the last one: the table goes on in a straight line from what was seen at the stops

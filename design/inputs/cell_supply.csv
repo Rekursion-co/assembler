@@ -77,6 +77,7 @@ P6KE33CA,,1,bears,0,28.2,DC,,,search,"stands 28.2 V for ever, lets go from 33 V 
 EB0046506,,NO\d+,gives,24,24,DC,24V,,own,its common contacts are bridged to its 24 V
 EB0046506,,IN\d+,bears,0,26,DC,,,read,a drive pulls it to zero
 3272496008359,,NO\d+,gives,24,24,DC,24V,,own,its common contacts are bridged to its 24 V
+3272496008359 KM,,NO\d+,passes,,,DC,COM#,,own,relay board of the motors with the board M36: a fuse of its own feeds each common contact
 3272496008359,,IN\d+,bears,0,26,DC,,,read,a drive pulls it to zero
 M42,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
 M42B,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive that sets the current"
@@ -87,12 +88,10 @@ M20,,[AB][+-],takes,24,48,DC,,,own,"design/Motors, own winding, behind a drive t
 M60,,[UVW],takes,200,240,AC,,,own,"design/Motors, own winding for the servo drive of 230 V"
 M60S,,[ABC],takes,24,48,DC,,,own,"design/Motors, own winding"
 M60F,,[ABC],takes,24,48,DC,,,own,"design/Motors, own winding"
-M36,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
-M36,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
-M36F,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
-M36F,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
-M36A,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
-M36A,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+Motors: Spindle motor,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding on the bought drive BLD70B, without the board M36"
+Motors: Spindle motor,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+Motors: Filter fan,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding on the bought drive BLD70B, without the board M36"
+Motors: Filter fan,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
 M36,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"
 M36F,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"
 M36A,,P24,takes,16,28,DC,,,own,"electronics/M36: its board works from 16 V on, its diode stands 33 V for a moment"

@@ -39,8 +39,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 38,U1,ENC 4 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.9,5,0.06,1.64,no,encoder of X motor
 39,U1,ENC 4 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.9,5,0.06,1.64,no,encoder of X motor
 40,U1,ENC 4 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-41,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,4.08,0.21,no,24 V of G2
-42,G2,-V,X0C,2.1,cabinet,white-blue,2.5,0.8,24,4.08,0.21,no,zero of G2
+41,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,4.33,0.23,no,24 V of G2
+42,G2,-V,X0C,2.1,cabinet,white-blue,2.5,0.8,24,4.33,0.23,no,zero of G2
 43,F2,1,XbrakesC,1.1,cabinet,blue,0.75,0.8,24,0.39,0.07,no,24 V for brakes
 44,XbrakesC,1.2,X home,1,W X home,core 1,0.34,4.9,24,0.02,0.05,no,X home
 45,X home,2,U1,16 4DI1,W X home,core 2,0.34,4.9,24,0.02,0.05,no,X home
@@ -183,15 +183,15 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 182,X0C,9.1,X0,1.1,W Xoutputs,core 2,0.75,4.5,24,0.8,0.78,no,zero for outputs
 183,Xoutputs,1.2,KM,24V,cabinet,blue,0.5,0.5,24,0.1,0.02,no,coils of the relays for the motors
 184,KM,0V,X0,1.2,cabinet,white-blue,0.5,0.5,24,0.1,0.02,no,coils of the relays for the motors
-185,F2,2,KM,COM1,W F2,core 1,0.75,4.5,24,2.4,2.34,no,24 V of Cutter motor
-186,KM,NO1,Cutter motor,P24,WM Cutter motor,core 1,0.75,1.7,24,2.4,0.88,no,24 V of Cutter motor
-187,Cutter motor,GND,X0C,9.2,WM Cutter motor,core 2,0.75,3.4,24,2.4,1.77,no,"24 V of Cutter motor, zero"
+185,F2,2,KM,COM1,W F2,core 1,0.75,4.5,24,2.0,1.95,no,24 V of Cutter motor
+186,KM,NO1,Cutter motor,P24,WM Cutter motor,core 1,0.75,1.7,24,2.0,0.74,no,24 V of Cutter motor
+187,Cutter motor,GND,X0C,9.2,WM Cutter motor,core 2,0.75,3.4,24,2.0,1.47,no,"24 V of Cutter motor, zero"
 188,M4,1,Cutter motor,RUN,WS Cutter motor,core 1,0.14,3.4,24,0.02,0.08,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 189,KM,IN1,M5,9,W KM,core 1,0.5,4.5,24,0.01,0.01,no,run
 190,Cutter motor,TURNS,M5,1,WS Cutter motor,core 2,0.14,3.4,24,0.02,0.08,no,"pulses, 1 for each turn"
-191,F2,3,KM,COM2,W F2,core 2,0.75,4.5,24,2.4,2.34,no,24 V of Brush motor
-192,KM,NO2,Brush motor,P24,WM Brush motor,core 1,0.75,2.0,24,2.4,1.04,no,24 V of Brush motor
-193,Brush motor,GND,X0C,10.1,WM Brush motor,core 2,0.75,3.0,24,2.4,1.56,no,"24 V of Brush motor, zero"
+191,F2,3,KM,COM2,W F2,core 2,0.75,4.5,24,2.0,1.95,no,24 V of Brush motor
+192,KM,NO2,Brush motor,P24,WM Brush motor,core 1,0.75,2.0,24,2.0,0.87,no,24 V of Brush motor
+193,Brush motor,GND,X0C,10.1,WM Brush motor,core 2,0.75,3.0,24,2.0,1.3,no,"24 V of Brush motor, zero"
 194,M4,2,Brush motor,RUN,WS Brush motor,core 1,0.14,3.0,24,0.02,0.07,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 195,KM,IN2,M5,10,W KM,core 2,0.5,4.5,24,0.01,0.01,no,run
 196,Brush motor,TURNS,M5,2,WS Brush motor,core 2,0.14,3.0,24,0.02,0.07,no,"pulses, 1 for each turn"

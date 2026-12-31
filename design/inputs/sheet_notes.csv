@@ -8,7 +8,7 @@ feeds_N17_outer_guide_0_channel,1.5,45,2,370,,,,,,28.5 + 2 x 8.25
 feeds_N17_outer_guide_1_channel,1.5,45,2,370,,,,,,28.5 + 2 x 8.25
 feeds_N17_inner_guide_0_channel,1.5,45,2,370,,,,,,28.5 + 2 x 8.25
 feeds_N17_inner_guide_1_channel,1.5,45,2,370,,,,,,28.5 + 2 x 8.25
-feeds_N17_leaf_leaf,1,74.6,2,221.6,,,,,,69 + 2 x 2.8
+feeds_N17_leaf_leaf,1,77.2,2,235,,,,,,69 + 3.7 + 4.5
 feeds_N09_F4_well,,,,,,,,,"Flat size 248.2 x 26, rolled to 80 outside. The joint butts and gets three TIG tacks. It carries nothing.",pi x 79
 units_N08_R5_bracket,1.8,121.8,3,21,5,60,1.2,21,"Weld the fourth corner outside, fillet a1.2, 21 long, then dress it flush.",2 x 22.2 + 2 x 38.7. 5 N at the nozzle
 units_A-Service-holder_R7_jaw-1_hanger,,,,,377,32,4,54,"Weld each foot to the upright from outside, V seam through the full 4 mm, ground flush: inside, the heads of the screws need the room.",both belts at 1.2 Nm: 2 x 1.5 x 126 N on a pulley of 19.1 mm

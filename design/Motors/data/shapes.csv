@@ -926,8 +926,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 339,Quill sleeve,add,rod,5212,430,1285,5212,430,1303,5.6,4.05
 340,Quill nut,add,rod,5212,430,1310,5212,430,1314,7,4
 341,Grinding wheel,add,rod,5212,430,1177,5212,430,1190,8,0
-342,Spindle motor,add,box,5194,360,1257.55,5230,396,1288,0,0
-342,Spindle motor,add,box,5195,361,1250.55,5229,395,1257.55,0,0
+342,Spindle motor,add,box,5194,360,1263,5230,396,1288,0,0
+342,Spindle motor,add,box,5195,361,1257.55,5229,395,1263,0,0
 342,Spindle motor,add,rod,5212,378,1288,5212,378,1312,2.5,0
 343,Spindle belt,add,box,5195,361,1303,5229,395,1310,0,0
 343,Spindle belt,add,box,5205,395,1303,5219,437,1310,0,0
@@ -1971,7 +1971,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 768,Cabinet fan,add,box,4887,292,340,5003,296,350,0,0
 768,Cabinet fan,add,box,4940,292,287,4950,296,403,0,0
 768,Cabinet fan,add,box,4927,261.55,327,4963,292,363,0,0
-768,Cabinet fan,add,box,4928,254.55,328,4962,261.55,362,0,0
+768,Cabinet fan,add,box,4928,256.1,328,4962,261.55,362,0,0
 768,Cabinet fan,add,rod,4945,302,345,4945,314,345,54,0
 769,Cabinet outlet grille,add,box,5189.1,320,454.1,5310.9,338,575.9,0,0
 769,Cabinet outlet grille,add,box,5176,320,441,5324,323,589,0,0

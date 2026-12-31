@@ -92,6 +92,7 @@ KIND = {  # letter of the reference, shape
     'SCH': ('D', 'SMA'),
     'TVS': ('D', 'SMB'),
     'PTC': ('F', '1812'),
+    'PTC2': ('F', '1812'),
     'PTCS': ('F', '1206'),
     'LDO': ('U', 'SOT-23-5'),
     'AMP': ('U', 'SO-8'),
@@ -414,6 +415,7 @@ def board():
     b.frame('v12', 28.4, 16.6)
     buck(b, 'S24', 'EN12', 'SW12', 'V12', 4, (('R10K', 'FB12A', 'FB12B'), ('R2K7', 'FB12B', 'GND')), 'R100K', 'R100K')
     # --- fuses that close again by themselves
+    # V12A and V12B carry our own actuators, two of them 2.4 A together with all their force: a stronger kind in the same place
     fuse = [
         ('L24', 'L24A', -58.0, 15.8, 0, 'di1'),
         ('L24', 'L24B', -58.0, 11.8, 0, 'di3'),
@@ -431,7 +433,7 @@ def board():
     ]
     for a, n, u, v, t, blk in fuse:
         b.frame(blk)
-        b.two('PTC', u, v, t, a, n)
+        b.two('PTC2' if a == 'V12' else 'PTC', u, v, t, a, n)
     b.frame('link5')
     b.two(
         'PTC', 21.0, -2.0, 0, 'V5', 'V12'

@@ -104,7 +104,7 @@ H-Polymer,H-Polymer/Y2,transfer drive-1,CS-42,40.0x97.0x40.0,"part of its stage:
 H-Polymer,H-Polymer/Y2,transfer drive1,CS-42,40.0x97.0x40.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,1154.8 2396.5 702.0,40.0x97.0x40.0,34x490x28,fixed
 H-Polymer,H-Polymer/Y3,Y linear motor-1,CS-42,40.0x107.0x40.0,part of its stage: motor on the end,0.0,,853.0 2393.5 784.3,40.0x107.0x40.0,30x340x24,fixed
 H-Polymer,H-Polymer/Y3,Y linear motor1,CS-42,40.0x107.0x40.0,part of its stage: motor on the end,0.0,,1147.0 2393.5 784.3,40.0x107.0x40.0,30x340x24,fixed
-H-Polymer,H-Polymer/Z4,Shutter hoist motor,24 V worm gearmotor,40x40x60,inside the item,0.0,1.0,1070.0 1988.0 838.0,60x40x40,60x40x40,
+H-Polymer,H-Polymer/Z4,Shutter hoist motor,24 V worm gearmotor,25x37.7x63.4,"own unit, Units/H-Polymer_Z4",0.0,0.0,1057.0 1982.1 821.1,25x37.7x63.4,,fixed
 H-Polymer,H-Polymer/Z5,Z screw module,CS-42,40.0x40.0x129.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,989.5 2308.0 704.4,40.0x40.0x129.0,55x38x112,x
 H-Polymer,H-Polymer/Z6,braked lift1,Actuonix L12-30-50-12-I,15x18x82,"own mechanism, Slides/own_H-Polymer_Z6_1",0.0,0.0,1111.5 2373.0 672.2,15x82x18,,
 H-Polymer,H-Polymer/Z6,braked lift-1,Actuonix L12-30-50-12-I,15x18x82,"own mechanism, Slides/own_H-Polymer_Z6_-1",0.0,0.0,888.5 2373.0 672.2,15x82x18,,
@@ -164,7 +164,7 @@ N07,N07/Z6,1servo,CS-57S,60x60x149.5,"own unit, Units/N07_press_b",0.0,0.0,1147.
 N07,N07/Z7,lift servo-1,Actuonix L12-50-50-12-I,15x18x102,"own mechanism, Slides/N07_Z7_lift_servo-1",0.0,0.0,1012.0 2458.2 637.5,18x15x102,,
 N07,N07/Z7,lift servo1,Actuonix L12-50-50-12-I,15x18x102,"own mechanism, Slides/N07_Z7_lift_servo1",0.0,0.0,1060.2 2432.5 749.5,15x18x102,,
 N07,N07/Z8,shear drive,CS-57,57.0x57.0x170.0,part of its stage: motor on the end,14.5,,874.6 2393.9 777.5,57.0x57.0x170.0,14x34x90,fixed
-N08,N08/F6,index peel and waste cassette 7,24 V worm gearmotor,24.9x32x94,"own unit, Units/N08_F6",0.0,0.0,1386.5 2397.0 607.3,24.9x32x94,,fixed
+N08,N08/F6,index peel and waste cassette 7,24 V worm gearmotor,25x37.6x63.3,"own unit, Units/N08_F6",0.0,0.0,1386.6 2405.1 601.4,25x37.6x63.3,,fixed
 N08,N08/R5,theta drive,CS-20H,20x20x30,"own unit, Units/N08_R5",0.0,0.0,1000.0 2343.8 676.5,20x20x30,,z
 N08,N08/X1,X linear motor,CS-42,107.0x42.3x42.3,part of its stage: motor on the end,4.5,,1388.5 2343.8 832.2,107.0x42.3x42.3,780x60x40,bridge
 N08,N08/Y2,draw servo,CS-42,42.3x97.0x42.3,"part of its stage: motor folded beside it, 1:1 belt",31.4,,1048.0 2059.7 527.0,42.3x97.0x42.3,52x565x89,fixed
@@ -210,8 +210,8 @@ N16,N16/Z6,Lift stage R,CS-42,243.5x60.0x60.0,part of its stage: 5:1 geared moto
 N17,N17/F5,Powered belt -86,CS-42S,42.3x42.3x52,"own unit, Units/N17_F5_a",0.0,0.0,1113.0 2234.0 517.7,42.3x52x42.3,,fixed
 N17,N17/F5,Powered belt 30,CS-42S,42.3x42.3x52,"own unit, Units/N17_F5_b",0.0,0.0,637.0 2246.0 517.7,42.3x52x42.3,,fixed
 N17,N17/X1,Roof servo guide,CS-42,42.3x42.3x107,"own unit, Units/N17_X1",0.0,0.0,1294.0 2304.5 862.5,42.3x107x42.3,,fixed
-N17,N17/Z2,Outer leaf winch,24 V worm gearmotor,40x40x60,beside the item,0.0,0.81,638.0 2149.0 815.0,60x40x40,120x38x34,
-N17,N17/Z3,Inner leaf winch,24 V worm gearmotor,40x40x60,beside the item,0.0,0.81,1302.0 2149.0 815.0,60x40x40,120x38x34,
+N17,N17/Z2,Outer leaf winch,24 V worm gearmotor,25x37.7x63.4,"own unit, Units/N17_Z2",0.0,0.0,640.9 2157.0 811.9,63.4x25x37.7,,fixed
+N17,N17/Z3,Inner leaf winch,24 V worm gearmotor,25x37.7x63.3,"own unit, Units/N17_Z3",0.0,0.0,1363.1 2157.0 815.6,63.3x25x37.7,,fixed
 N17,N17/Z4,Guided lift,Actuonix L12-30-210-12-I,15x18x82,"own mechanism, Slides/own_N17_Z4",0.0,0.0,667.0 2307.7 763.0,82x15x18,,
 N17,N17/Z4,Guided lift,Actuonix L12-30-210-12-I,15x18x82,"own mechanism, Slides/own_N17_Z4",0.0,0.0,667.0 2172.3 763.0,82x15x18,,
 N18,N18/F6,Powered track0-1,CS-42S,42.3x42.3x52,"own unit, Units/N18_F6_0a",0.0,0.0,1220.5 2185.5 569.7,52x42.3x42.3,,fixed
@@ -231,7 +231,7 @@ N18,N18/Z4,Cross wedge-1,CS-42,42.3x42.3x169.0,part of its stage: motor on the e
 N18,N18/Z4,Cross wedge1,CS-42,42.3x42.3x169.0,part of its stage: motor on the end,0.0,,1717.0 3273.5 685.5,42.3x42.3x169.0,58x220x20,cart
 N18,N18/Z5,Origin wedge-1,CS-42,42.3x42.3x129.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,1179.0 1389.0 566.5,42.3x42.3x129.0,58x210x60,fixed
 N18,N18/Z5,Origin wedge1,CS-42,42.3x42.3x129.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,1742.0 1389.0 566.5,42.3x42.3x129.0,58x210x60,fixed
-N19,N19/F8,Peel and print cassette,inside the purchased unit,12x12x32,"own unit, Units/N19_F8",0.0,0.0,974.0 2281.5 821.0,32x12x12,,seal
+N19,N19/F8,Peel and print cassette,inside the purchased unit,20x20x29,"own unit, Units/N19_F8",0.0,0.0,984.5 2281.5 821.0,29x20x20,,seal
 N19,N19/R5,cam brake servo,CS-42S,42.3x42.3x119,"own unit, Units/N19_camkey",0.0,0.0,1225.5 2343.0 778.0,119x42.3x42.3,,down
 N19,N19/R6,outer brake servo,CS-42S,42.3x42.3x119,"own unit, Units/N19_outerkey",0.0,0.0,1225.5 2194.5 782.0,119x42.3x42.3,,down
 N19,N19/R7,inner brake servo,CS-42S,42.3x42.3x119,"own unit, Units/N19_innerkey",0.0,0.0,1225.5 2386.5 782.0,119x42.3x42.3,,down

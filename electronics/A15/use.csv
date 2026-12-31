@@ -1,5 +1,5 @@
 machine,item,old,quantity,sensors,use,why
-first line,"A15 actuators, 30 mm",,31,A15,yes,design/FirstLine/Making/own_motors.csv
+first line,"A15 actuators, 30 mm",,27,A15,yes,design/FirstLine/Making/own_motors.csv
 first line,"A15L actuators, 10 mm",,5,A15L,yes,same
 "A-Lead-comb, E-Harness",A15G grippers,,4,A15G,yes,same
 "H-Polymer, N17, N08",M20G gear motors of the winches and of the film,,4,M20G,yes,same

@@ -64,7 +64,7 @@ The first line makes all 129 cables of its step motors from reels, also those of
 
 ## Setting
 
-A new chip gives **one** line a turn. A motor with such a board reports a fault and does not turn. Before the board goes into the motor, or for a whole panel at once, an adapter from USB to SPI writes four things. Clock high at rest, data taken at the rising edge, at most 16 MHz, 24 bits in each message:
+A new chip gives **one** line a turn. A motor with such a board reports a fault and does not turn. Before the board goes into the motor, a Raspberry Pi Pico (US$4.00) with the program [setting.py](setting.py) writes four things and reads them back. It needs no computer for that, its lamp says what happens. Clock high at rest, data taken at the rising edge, at most 16 MHz, 24 bits in each message:
 
 | Send (hex) | What it does |
 |---|---|
@@ -75,9 +75,17 @@ A new chip gives **one** line a turn. A motor with such a board reports a fault 
 
 Switch the 5 V off and on and read back: 30 07 00, 30 08 00 and 30 0B 00 give 0F, 9C and 20. If a motor counts backwards, send 9D in place of 9C. Source: data sheet MT6835, version 1.3, pages 14 and 20 to 34.
 
-Six round pads in the middle of the lower side, pitch 2.54 mm, two rows of three, take a clip with spring tips. Their places are in [nest.csv](nest.csv). On the panel all boards share clock and data, and each has its own wire CSN: [field.csv](field.csv). **Give the adapter and the panel the same voltage, 3.3 or 5 V.**
+Once: hold BOOTSEL on the Pico, plug it in, copy the MicroPython file for the Pico onto the drive that opens, and then `setting.py` as `main.py` (with `mpremote cp setting.py :main.py`). Solder six wires of 200 mm between the Pico and a header with six spring tips, two rows of three (Adafruit 5382, A$3.05):
 
-**The test module N21 cannot talk SPI today.** Its stand gives 24 V on pads 7 and 8, which this panel does not use, and loads programs over two wires. The adapter that is on the list for the motor cell has to be joined to pads 3, 12, 16, 17 and 18, and the switches of the [load card](../panel_card.csv) can choose the board. Nobody has written that yet. For the first line the clip is enough.
+| Pad of the board | V5 | GND | SCK | MOSI | MISO | CSN |
+|---|---|---|---|---|---|---|
+| Pin of the Pico | 36 (3V3) | 38 | 24 | 25 | 21 | 22 |
+
+For each board: hold the six tips on the six round pads in the middle of its lower side. The lamp blinks fast for 7 s, then slowly. Lift the tips for a second and put them on again: **lamp on means ready**, three blinks mean that the chip did not keep its numbers. The panel stays whole for this, so nothing small has to be held. About 20 s for a board. `python setting.py --test` tries the program with a chip made of software, a good one and five with a fault. No real chip has seen it yet.
+
+The pads have a pitch of 2.54 mm. Their places are in [nest.csv](nest.csv). On the panel all boards share clock and data, and each has its own wire CSN: [field.csv](field.csv). **Give the adapter and the panel the same voltage, 3.3 or 5 V.**
+
+**The test module N21 cannot talk SPI today.** Its stand gives 24 V on pads 7 and 8, which this panel does not use, and loads programs over two wires. For a whole panel at once the Pico would have to be joined to pads 3, 12, 16, 17 and 18, and the switches of the [load card](../panel_card.csv) can choose the board. Nobody has written that yet, and the first line does not need it: `setting.py` does the same work with the six tips.
 
 ## Gauge cell
 
@@ -87,6 +95,6 @@ Its wrist sensor AS5048A is read by one wire with pulses: 4,119 parts in 1 ms, t
 
 1. Side with the parts towards the magnet, 0.8 mm of air between chip and magnet, the middle within 0.3 mm. The data sheet allows 3 mm of air, and says that its error grows with the offset.
 2. The holder in the drawings of the motors is made for it: a window of 15 x 15 mm and a rim of 1.5 mm that carries the glue. In the M42P it has to be 1.6 mm thick, which a board house makes from the same files. Our own line only makes 2.0 mm.
-3. It has no processor and no program. Hall effects of the motor field on the chip are not calculated.
+3. It has no processor, so it carries no program of its own. Hall effects of the motor field on the chip are not calculated.
 
 `python ../tools_drive/make.py E1` makes all files anew and checks them. Lists for a board house: [board_house](../board_house/README.md).

@@ -703,7 +703,7 @@ def spindle(kind='M60S'):
 
 
 def actuator(kind):
-    """A15 and A15L: the motor M15 on a screw M3 x 0.5, in the 15 x 18 mm of the bought actuator. The rod looks to -z, 0 is the front face of its body."""
+    """A15 and A15L: the motor M15 on a screw M2 x 0.4 (finer than the M3 x 0.5 of the gripper, because friction takes most of the torque and grows with the diameter), in the 15 x 18 mm of the bought actuator. The rod looks to -z, 0 is the front face of its body."""
     M = Motor(kind)
     m = motor(kind)
     stroke = 30.0 if kind == 'A15' else 10.0
@@ -735,12 +735,12 @@ def actuator(kind):
     end = top + 0.2
     M.add(
         'shaft', 'Screw and shaft in one piece', 1, 'make', '1.4305, turned and ground',
-        f'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front M3-6g, turned or rolled, 0.5 pitch, {start - far - 1:g} long from the front end, Ra 0.8 on its flanks, run-out 0.03.',
-        [(1, cyl(1.5, far + 1, F - 0.2)), (1, cyl(1.0, F - 0.2, end))],
+        f'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front M2-6g, turned or rolled, 0.4 pitch, {start - far - 0.6:g} long from the front end, Ra 0.8 on its flanks, run-out 0.03.',
+        [(1, cyl(1.0, far + 1, start + 0.4)), (1, cyl(1.5, start + 0.4, F - 0.2)), (1, cyl(1.0, F - 0.2, end))],
         minutes=(10, 1), who='lathe cell', stock=('1.4305 round 4', end - far + 6),
-        steps=['Saw round bar Ø4, face both ends, centre the end z = 0', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', f'Turn Ø3 h6 with the centre in the end, to 0.01 over from z = {start - far - 1:g} on, the front to 2.98', f'Roll or whirl the thread M3-6g from 0 to {start - far - 1:g}', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled. The bearing passes over the thread'],
+        steps=['Saw round bar Ø4, face both ends, centre the end z = 0', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', f'Turn Ø3 h6 with the centre in the end, to 0.01 over from z = {start - far - 0.6:g} on, the front to Ø1.98 with the live centre in its end, cuts of 0.2 at most', f'Roll or whirl the thread M2-6g from 0 to {start - far - 0.6:g}: no die, it bends a screw this thin', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled. The bearing passes over the thread'],
     )  # fmt: skip
-    M.add('nut', 'Nut', 1, 'make', 'bronze CuSn8', 'Thread M3-6H, tapped in one go with the bore Ø6 H7 for the rod. 10.15 0/-0.03 wide: it slides in the channel of the body and keeps the rod from turning. Grease before assembly.', [(1, ('box', -5.07, 5.07, -4.0, 4.0, start - nut, start)), (-1, cyl(1.25, start - nut, start)), (-1, cyl(3.0, start - nut, start - nut + 3.5))], minutes=(6, 0.5), who='mill cell', stock=('CuSn8 flat 12x10', nut + 3))  # fmt: skip
+    M.add('nut', 'Nut', 1, 'make', 'bronze CuSn8', 'Thread M2-6H, 4.5 long, drilled Ø1.6 and tapped in one go with the bore Ø6 H7 for the rod. 10.15 0/-0.03 wide: it slides in the channel of the body and keeps the rod from turning. Grease before assembly.', [(1, ('box', -5.07, 5.07, -4.0, 4.0, start - nut, start)), (-1, cyl(0.8, start - nut, start)), (-1, cyl(3.0, start - nut, start - nut + 3.5))], minutes=(6, 0.5), who='mill cell', stock=('CuSn8 flat 12x10', nut + 3))  # fmt: skip
     mid, high = start - nut / 2, 4.0
     M.add('nut_magnets', 'Magnets on the nut, for the place of the rod', 2, 'buy', 'block 6.35x3.18x1.59', ops=[(1, ('box', -3.175, 3.175, high, high + 1.588, mid + s * 2.4 - 1.587, mid + s * 2.4 + 1.587)) for s in (-1, 1)])  # fmt: skip
     tip = -10.0

@@ -444,10 +444,14 @@ fn stations(d: &Design, unlucky: &[Made]) -> Vec<Finding> {
     ]
 }
 
-/// Forces of the small actuators: motor M15 straight on a screw M3 x 0.5.
+/// Forces of the small actuators: motor M15 straight on a screw M2 x 0.4, with the current that the program of their board gives it.
 fn actuators(d: &Design, usual: &[Made]) -> Vec<Finding> {
-    const FRICTION: f64 = 0.15; // bronze nut with grease
-    let (lead, radius) = (0.5e-3, 1.34e-3);
+    const FRICTION: f64 = 0.20; // bronze nut with a poor grease. 0.15 is usual
+    const REST: f64 = 1.5e-3; // Nm that bearings and wiper take, as in electronics/drive/sim.py
+    const MAGNET: f64 = 0.95; // magnets 5 % weaker than drawn
+    let (lead, radius) = (0.4e-3, 0.87e-3);
+    let set = d.rows("../electronics/drive/settings.csv");
+    let amps_rms = |name: &str| set.iter().find(|r| &r["name"] == name).map_or(0.0, |r| r.f("i_max_mA")) / 1000.0 / 2f64.sqrt();
     let rise = lead / (2.0 * PI * radius);
     let rub = FRICTION / (30f64.to_radians()).cos();
     let arm = radius * (rise + rub) / (1.0 - rise * rub);
@@ -463,7 +467,7 @@ fn actuators(d: &Design, usual: &[Made]) -> Vec<Finding> {
         let need = (hangs / help + feed) / two + 2.0;
         // the strong version has 10 mm of stroke
         let m = motor(usual, if feed / two > 25.0 && r.f("stroke") <= 10.0 { "A15L" } else { "A15" });
-        let can = m.curve[0].1 * per_nm;
+        let can = (amps_rms(if m.name.ends_with('L') { "a15l" } else { "a15" }) * m.nm_per_amp * MAGNET - REST).max(0.0) * per_nm;
         force.see(can / need, format!("{} needs {need:.0} N, it gives {can:.0} N", &r["axis"]));
         // one stroke at 8 mm/s with the current that this force needs, out and home every minute
         let amps = need / per_nm / m.nm_per_amp;
@@ -474,13 +478,13 @@ fn actuators(d: &Design, usual: &[Made]) -> Vec<Finding> {
     vec![
         least(
             "maker.actuator_force",
-            "Force of the made actuator over the need, short-time current",
+            "Force of the made actuator over the need, with a poor grease",
             force.value(),
             "x",
-            1.3,
+            1.15,
         )
         .worst(force.at)
-        .basis("screw M3 x 0.5, friction 0.15, data/axes.csv"),
+        .basis("screw M2 x 0.4, friction 0.20, i_max_mA of electronics/drive/settings.csv, data/axes.csv. 2 N come on top of each need. The simulation of the boards has the losses of the motor too"),
         most(
             "maker.actuator_heat",
             "Winding of an actuator that goes out and home every minute",

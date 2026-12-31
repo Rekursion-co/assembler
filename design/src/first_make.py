@@ -298,8 +298,8 @@ MOTOR = dict(  # motor of Motors/inputs -> what it is
     M60='servo motor 60 mm',
     M60F='fast motor 60 mm, for suction and for the work of the lathe cell',
     M60S='inside of a spindle motor 60 mm',
-    M15='actuator 15 x 18 mm: magnet motor M15, screw M3, drive board, end switches',
-    M15L='actuator 15 x 18 mm: longer magnet motor M15L, screw M3, drive board, end switches',
+    M15='actuator 15 x 18 mm: magnet motor M15, screw M2, drive board, end switches',
+    M15L='actuator 15 x 18 mm: longer magnet motor M15L, screw M2, drive board, end switches',
 )
 
 
