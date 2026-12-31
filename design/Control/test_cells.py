@@ -1148,9 +1148,8 @@ def more_motors(film):
 
         rig.B.move = move
 
-    # before the block gets its job, which begins with the first wait
-    w = film.at[0][1].w
-    cool = next(t for t, m, *_ in film.used if m == 'cool') - w.short * w.q['hots'][film.spec['list']] - 5.0
+    # the last moment before the block gets its job, which has only waits
+    cool = next(t for t, rig in film.at if rig.cell.m['cool'].job)
 
     def minute(rig):
         rig.S.L[0]['spec']['par']['cool_s'] = 60.0
@@ -3020,6 +3019,14 @@ def work(job):
     return out
 
 
+def whole(job):
+    """A StopIteration in a worker would end the list of results here, and the rest would look fine."""
+    try:
+        return work(job)
+    except StopIteration as e:
+        raise RuntimeError(f'{job[0]} {job[1]}: nothing found where the test looks for something') from e
+
+
 def main():
     long, show = '--long' in sys.argv, [c for c in cells.CELLS if c in sys.argv]
     names = show or cells.CELLS
@@ -3037,7 +3044,7 @@ def main():
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
-        for r in pool.imap_unordered(work, J):
+        for r in pool.imap_unordered(whole, J):
             bad += r['bad']
             if r['what'].startswith('runs'):
                 print(

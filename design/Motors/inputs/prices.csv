@@ -85,7 +85,7 @@ hard washer M10,0.1,0.0036,guess,"ISO 7089, 20 x 10.5 x 2, 300 HV. No price seen
 wide washer M6,0.05,0.003,guess,"ISO 7093, 18 x 6.4 x 1.6. No price seen, assumption"
 plain bush 10x12x12,0.6,0.003,guess,"steel backed bush without oil, 10 x 12 x 12. No price seen, assumption"
 spring plunger M10,4,0.007,guess,"GN 615-M10-KS, 57 to 104 N over 2 mm. Sizes: https://www.elesa.com/siteassets/PDF/PDF_US/GN%20615.pdf seen 28 December 2026. No price seen, assumption"
-bearing 693,0.2,0.0008,similar,"3 x 8 x 4 with two steel shields. JLCMC 693ZZ, US$0.1913 each: inputs/own_bought.csv"
+bearing 693,0.2,0.0008,similar,"3 x 8 x 4 with two steel shields. JLCMC 693ZZ US$0.1913. https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover seen 28 December 2026"
 bearing 688,0.3,0.0036,exact,"8 x 16 x 5 with seals, 688-2RS, stands 710 N at rest (Schaeffler). RobotDigg US$0.30 each. https://www.robotdigg.com/product/232 seen 28 December 2026"
 die spring 10x5x25 extra heavy,0.84,0.006,similar,"ISO 10243, 10 outside, 5 inside, 25 long, 36.8 N/mm. Price of JLCMC ATHB, sizes and rate of Lesjofors 4-10025-5381"
 compression spring 1.1x10x10,0.15,0.001,guess,"wire 1.1, 10 outside, 10 long, 2.5 turns that work, about 8 N/mm. No price seen, assumption"
