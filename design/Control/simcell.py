@@ -382,7 +382,7 @@ class World:
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.short = 1.0  # tests: share of all waiting times
-        s.block = s.carried = s.stator = None  # °C of the stator on the cooling block, in the hand and on the grinding table
+        s.slab = s.carried = s.stator = None  # °C of the stator on the cooling block, in the hand and on the grinding table
         s.lag = 1.0  # tests: how much longer it takes to cool than calculated
         s.leaky, s.loose = (
             0.0,
@@ -511,22 +511,22 @@ class World:
             if u == 'hand' and w == 'strip: grip':
                 s.carried = s.hot['Oven heater']
             elif u == 'hand' and w == 'cool: open' and s.carried is not None:
-                if s.block is not None:
+                if s.slab is not None:
                     s.harm = s.harm or 'the hand puts a stator down on another one'
-                s.block, s.carried, s.need = s.carried, None, (s.q['hots'][m.spec['list']], s.q['cools'][m.spec['list']])
-            elif u == 'hand' and w == 'cool: grip' and s.block is not None:
-                s.carried, s.block = s.block, None
+                s.slab, s.carried, s.need = s.carried, None, (s.q['hots'][m.spec['list']], s.q['cools'][m.spec['list']])
+            elif u == 'hand' and w == 'cool: grip' and s.slab is not None:
+                s.carried, s.slab = s.slab, None
             elif u == 'hand' and w == 'grind: open' and s.carried is not None:
                 s.stator, s.carried = s.carried, None
             elif u == 'grind' and s.stator is not None:
                 if m.moving and s.rpm['Spindle motor speed'] > 1000 and s.stator > P['grind_C'] + 1.0 and w.endswith('along the bore'):
                     s.harm = s.harm or f'the wheel grinds a stator of {s.stator:.0f} °C: its bore will be too tight'
-        if s.block is not None:
+        if s.slab is not None:
             over = lambda k: P[k] - P['cell_C']
-            fast = math.log(over('bond_C') / over('touch_C')) / s.need[0] if s.block > P['touch_C'] else math.log(over('touch_C') / over('grind_C')) / (s.need[1] - s.need[0])  # fmt: skip
-            s.block += (P['cell_C'] - s.block) * min(1.0, dt / (s.short * s.lag) * fast)
-            if not s.shut and s.block > P['touch_C'] + 2.0:
-                s.harm = s.harm or f'a person reaches into the cell beside a stator of {s.block:.0f} °C'
+            fast = math.log(over('bond_C') / over('touch_C')) / s.need[0] if s.slab > P['touch_C'] else math.log(over('touch_C') / over('grind_C')) / (s.need[1] - s.need[0])  # fmt: skip
+            s.slab += (P['cell_C'] - s.slab) * min(1.0, dt / (s.short * s.lag) * fast)
+            if not s.shut and s.slab > P['touch_C'] + 2.0:
+                s.harm = s.harm or f'a person reaches into the cell beside a stator of {s.slab:.0f} °C'
 
     def _bar(s, dt):
         """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""
