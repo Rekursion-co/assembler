@@ -99,7 +99,7 @@ def one(k, X, L, S, front, say):
             say(k, 'the four screws through the roof do not meet the holes of stand and plate')
         if any(r['b'] - r['a'] > 6 for r in rows(S['sleeve'], r'^M3-6H')):
             say(k, 'a set screw of the sleeve stands in a fin')
-        if not rows(S['sleeve'], r'^Ø6 H7') or not rows(S['hot_shaft'], r'^outside Ø6\b'):
+        if not rows(S['sleeve'], r'^Ø6 H7') or not rows(S['hot_shaft'], r'^outside Ø6(?![\d.])'):
             say(k, 'sleeve and hot shaft have different sizes')
 
 
@@ -112,7 +112,7 @@ def pump(k, L, S, say):
     seat = rows(S['rod'], rf'^Ø{D:g} N7', 'z')
     if not seat or not w <= seat[0]['b'] - seat[0]['a'] <= w + 1:
         say(k, 'the rod has no seat with a fit for its bearing')
-    pin = rows(S['eccentric'], rf'^outside Ø{d:g}\b', 'z')
+    pin = rows(S['eccentric'], rf'^outside Ø{d:g}(?![\d.])', 'z')
     bore = rows(S['eccentric'], r'^Ø5 H7', 'z')
     if not pin or not w <= pin[0]['b'] - pin[0]['a'] <= w + 1.5 or f'Ø{d:g} k6' not in S['eccentric']['text']:
         say(k, 'the pin of the eccentric does not carry the bearing')
@@ -145,7 +145,7 @@ def pump(k, L, S, say):
         say(k, 'the cover has not two ports G1/8')
     if not 0.1 <= S['case']['size'][1] - 7 - S['lid']['size'][0] <= 0.5:
         say(k, 'the lid does not go into the case')
-    drain = rows(case, r'^Ø5\b', 'x') + rows(case, r'^Ø4\b', 'y')
+    drain = rows(case, r'^Ø5(?![\d.])', 'x') + rows(case, r'^Ø4(?![\d.])', 'y')
     if len(drain) < 3:
         say(k, 'the case has no holes that let water out below and at both sides')
 
@@ -165,7 +165,7 @@ def worm(L, S, say):
         say(k, f'the axes stand {far:.2f} apart, worm and wheel need {want:.2f}')
     if f"{q['teeth']} teeth" not in S['wheel']['text'] or f"distance of both axes {far:.4g}" not in c['text']:
         say(k, 'the sheets of wheel and case say something else than the ratio of duty.csv')
-    if not rows(S['worm'], r'^outside M8-6g') or not rows(S['worm'], rf'^outside Ø{d:g}\b'):
+    if not rows(S['worm'], r'^outside M8-6g') or not rows(S['worm'], rf'^outside Ø{d:g}(?![\d.])'):
         say(k, 'the worm has no thread M8 or no seat for its bearing')
     if not rows(S['worm'], r'^outside Ø2\.58'):
         say(k, 'the spigot of the worm does not go into the hollow shaft of 2.6')
@@ -192,6 +192,8 @@ def gripper(L, S, say):
     a, b = ([(r['at']['x'], r['at']['z']) for r in rows(S[n], r'^M3-6H', 'y')] for n in ('jaw_a', 'jaw_b'))
     if len(a) != 2 or sorted(a) != sorted(b) or abs(abs(a[0][1] - a[1][1]) - 6) > 0.02:
         say(k, 'the threads of the fingers are not the same two in both jaws')
+    if any(len(rows(S[n], r'^Ø2\.5 H7', 'x')) != 2 or rows(S[n], r'^M', 'x') for n in ('jaw_a', 'jaw_b')):
+        say(k, 'a jaw has no reamed bore for the pin of the wedge')
     if S['body']['size'][0] > 24.01 or S['body']['size'][1] > 32.01:
         say(k, 'the body is larger than the place of the bought gripper')
     if not rows(S['wedge'], r'^M3-6H') or 'M3-6g' not in S['shaft']['text'] or not rows(S['shaft'], r'^outside Ø2\.93'):
@@ -263,11 +265,12 @@ def plants(plant, X, tools):
     plant('worm and wheel 0.2 too far apart', move('M20G', 'case', r'^Ø10 H7', y=0.2), 'apart')
     plant('a bush of the lid 0.3 out of line', move('M20G', 'lid', r'^Ø10 H7', y=0.3), 'into line')
     plant('a worm that does not go into the hollow shaft', word('M20G', 'worm', r'^outside Ø2\.58', 'outside Ø2.8'), 'hollow shaft')
-    plant('a fan wheel that touches its ring', size('M36C', 'wheel', 0, 2.6), 'of air')
+    plant('a fan wheel that touches its ring', size('M36C', 'wheel', 1, 2.6), 'of air')
     plant('a grille with a hole beside its screw', move('M36C', 'grille', r'^Ø4\.5', x=1.0), 'through the door')
     plant('a plate for another roof', move('M36H', 'plate', r'^Ø4\.5', y=2.0), 'through the roof')
     plant('a finger thread 1 mm beside', move('A15G', 'jaw_b', r'^M3-6H', z=1.0), 'fingers')
     plant('a finger thread that is called a reamed hole', word('A15G', 'jaw_a', r'^M3-6H.*', 'Ø2.5 H7 (+0.010/0)'), 'fingers')
+    plant('a thread in place of the reamed bore for the pin', word('A15G', 'jaw_b', r'^Ø2\.5 H7.*', 'M3-6H, thread 5.25 long, drill 2.5'), 'reamed bore')
     plant('a set screw through a fin', move('M36H', 'sleeve', r'^M3-6H', b=9.0), 'fin')
     plant('a gripper wider than its place', size('A15G', 'body', 1, 2.0), 'body')
     plant('nobody puts the diaphragm in', lambda Y: [r.update(work=r['work'].replace('diaphragm', 'part')) for r in Y['steps'] if r['motor'] == 'M36P'], 'diaphragm')  # fmt: skip

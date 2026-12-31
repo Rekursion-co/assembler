@@ -9,7 +9,7 @@ bought,kind,made,pieces,price_line,note,first_line
 A6-EC100L2A1-M17,A6-100W,M60,1,A6-EC100L2A1-M17,Needs the drive Nanotec C5-E-2-21 on 48 V and a flange plate from 60 to 40 mm. The A6 drive reads only its own encoder,buy
 A6-EC400H2A1-M17,A6-400W,M60,2,A6-EC400H2A1-M17,Drive Nanotec C5-E-2-21 on 48 V,buy
 A6-EC400H2B1-M17,A6-400W,M60B,2,A6-EC400H2B1-M17,Drive Nanotec C5-E-2-21 on 48 V,buy
-8HY0001-7SK,CS-20H,M20A,1,NEMA 8 hollow shaft,"Hollow shaft 5 mm outside, 2.6 mm inside, 3.4 mm out behind the motor for the elbow of the hose. Drive board of the M20, step and direction as before",
+8HY0001-7SK,CS-20H,M20A,1,NEMA 8 hollow shaft,"Drawn, and its hollow shaft fits the elbow of the hose. But the placing head needs its angle within 0.2 degrees, and the Hall sensors that fit beside the hollow shaft do not reach that. The first line buys the motor",buy
 Actuonix L12,L12,A15,46,Actuonix L12-30-50-12-I,"Motor M15, screw M3 and board in the 15 x 18 mm of the bought actuator, same signals",
 Actuonix L12,L12,A15L,5,Actuonix L12-50-50-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more: E-Winder/Y5, N07/X1, N10/X1, N16/F8",
 JGY-370,gear motor 24 V,M20G,4,RM-ASMO-05Y,"Worm M8 on the M20 and a wheel of POM with 40 teeth, 63 x 32 x 25 mm: an M36 is too wide for the winches of N17. Dearer than the bought one, US$8.59",

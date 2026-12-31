@@ -274,7 +274,7 @@ def gripper(kind, Motor, screws, base):
             key, f'Jaw, {side}', 1, 'make', 'bronze CuSn8',
             'Two bores Ø3 F7 for the guide pins, parallel within 0.02, one bore across for the pin of the wedge, reamed to H7. Two threads M3 through the foot for the finger. The foot stands 5.5 beside the middle: this jaw is no copy of the other, but its mirror image.',
             [(1, box(-10, 10, *Y(0.45, 0.45 + q['bore']), 0.6, 17.0)), (1, box(0.5, 10, *Y(3, 7), -16, 1.0)), (-1, box(-2.25, 2.25, *Y(0, 10), 3.6, 17.0)),
-             *[(-1, cyly(1.51, *Y(0, 10), x, z5)) for x in pins], (-1, cylx(1.26, -8, 8, s * 5.0, zc)), *[(-1, cyly(1.25, *Y(2, 8), x0, z)) for z in (-14, -8)]],
+             *[(-1, cyly(1.51, *Y(0, 10), x, z5)) for x in pins], (-1, cylx(1.265, -8, 8, s * 5.0, zc)), *[(-1, cyly(1.25, *Y(2, 8), x0, z)) for z in (-14, -8)]],
             minutes=(16, 1.5), who='mill cell', stock=('CuSn8 flat 20x10', 36),
         )  # fmt: skip
     M.add('guide_pins', 'Guide pin of the jaws', 2, 'buy', 'DIN 6325 3x32', ops=[(1, cyly(1.5, -16, 16, x, z5)) for x in pins])  # fmt: skip

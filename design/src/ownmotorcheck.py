@@ -455,7 +455,7 @@ def test(X):
         def go(Y):
             r = row(Y, k, n, what)
             for c, d in v.items():
-                (r['at'] if c in 'xy' else r)[c] += d
+                (r['at'] if c in 'xyz' else r)[c] += d
 
         return go
 
