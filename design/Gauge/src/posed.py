@@ -179,9 +179,10 @@ class Posed:
                         if A is None:
                             continue
                         at = lambda e: (e, side) if k == 'x' else (side, e)  # noqa: E731, B023
+                        # a hole may begin in the floor of a wider one that has another middle
+                        wide = lambda e: any(q[0] == k and q[5] > d and q[3] < e < q[4] and math.hypot(side - q[1], h - q[2]) < q[5] / 2 for q in s.cross)  # noqa: E731, B023  # fmt: skip
                         out_ = end + way * 0.1
-                        wide = any(q[5] > d and q[3] < out_ < q[4] for q in same)
-                        full += A.intersects(G.Point(at(p))) and (wide or not A.intersects(G.Point(at(out_))))
+                        full += A.intersects(G.Point(at(p))) and not wide(p) and (wide(out_) or not A.intersects(G.Point(at(out_))))
                     out += math.pi * d * full / 12
         return out
 
