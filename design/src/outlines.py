@@ -85,7 +85,7 @@ WORTH = {
 
 
 LENGTHS = '', 'long', 'extra long'  # the three reaches in CUT
-SAVES = 120.0  # seconds that a second length of a cutter must save beside its change, before somebody puts it into the mill
+SAVES = 120.0  # seconds that a second length of a cutter must save beside its change
 
 
 def poly(s, k, z):
@@ -241,9 +241,7 @@ def passes(d, ln, O, steel, no):
                     else:
                         j = min(range(len(q) - 1), key=lambda u: math.dist(pos, q[u])) if pos else 0
                         if hits(q[j]):  # begin where nothing stands above
-                            j = min(
-                                range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u]))
-                            )  # noqa: B023
+                            j = min(range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u])))  # noqa: B023
                         q = q[j:-1] + q[: j + 1]
                     way = math.dist(pos, q[0]) if pos else 1e9
                     near = way < 0.01 or way < 3 * d and area.covers(G.LineString([pos, q[0]]))
@@ -274,16 +272,12 @@ def passes(d, ln, O, steel, no):
                             u = min(1.0, (rl - run) / dd) if dd else 1.0
                             run += dd * u
                             b = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
-                            t.append(
-                                f'G1 X{f(b[0])} Y{f(b[1])} Z{f(-at - (z - at) * min(1, run / rl))} F{F * .5:.0f}'
-                            )
+                            t.append(f'G1 X{f(b[0])} Y{f(b[1])} Z{f(-at - (z - at) * min(1, run / rl))} F{F * .5:.0f}')
                             i_ += 1
                         i_ -= 1
                         q = [b, *(q[(i_ + 1 + v) % m_] for v in range(m_)), b]
                         sec += 2 * rl / F * 60 + 1.7
-                    t += [
-                        f'G1 X{f(v[0])} Y{f(v[1])}' + (f' F{F:.0f}' if not j_ else '') for j_, v in enumerate(q[1:])
-                    ]
+                    t += [f'G1 X{f(v[0])} Y{f(v[1])}' + (f' F{F:.0f}' if not j_ else '') for j_, v in enumerate(q[1:])]
                     sec += le / F * 60
                     pos = q[-1]
                     low = True
