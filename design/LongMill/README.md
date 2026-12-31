@@ -4,7 +4,7 @@ A light milling machine with a bed of 2.4 metres. It makes the parts that are to
 
 ![Computer drawing of the long mill without its housing, with bars, a plate and pallets on its bed](../../docs/media/long-mill.jpg)
 
-**We calculated it against used mills, and used mills win.** A mill cell with two used mills is the cheapest mixture for one line: machines, pay and shop together US$246,800. With a long mill in place of one of them it is US$280,900, and a workshop without any used mill pays US$275,900 with one of each and US$284,700 with two. The [table](#a-line-without-used-mills) shows all of them. So build this mill only if you cannot get used machines, do not want to depend on them, or build many lines.
+**We calculated it against used mills, and used mills win.** A mill cell with two used mills is the cheapest mixture for one line: machines, pay and shop together US$245,400. With a long mill in place of one of them it is US$278,800, and a workshop without any used mill pays US$275,000 with one of each and US$283,800 with two. The [table](#a-line-without-used-mills) shows all of them. So build this mill only if you cannot get used machines, do not want to depend on them, or build many lines.
 
 It stands beside the line, not in it. With its housing it takes 1.8 by 3.6 metres and weighs about 1,670 kg.
 
@@ -67,19 +67,19 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 | Machines | Days, 19 times of 20 | Machines | Pay | Milling shop | Together |
 |---|---:|---:|---:|---:|---:|
-| **Mill cell and two used mills** | 27.8 | 48,100 | 198,708 | 0 | **246,800** |
-| Three used mills, as planned today | 28.7 | 49,900 | 201,499 | 0 | 251,400 |
-| Mill cell, long mill and two used mills | 26.6 | 74,000 | 193,202 | 0 | 267,200 |
-| Mill cell, long mill and one used mill | 31.5 | 59,400 | 221,563 | 0 | 280,900 |
-| Two mill cells and two long mills | 26.7 | 77,700 | 183,601 | 23,403 | 284,700 |
-| Mill cell and long mill | 37.4 | 38,900 | 213,634 | 23,403 | 275,900 |
+| **Mill cell and two used mills** | 27.8 | 48,100 | 197,222 | 0 | **245,400** |
+| Three used mills, as planned today | 28.4 | 49,900 | 198,920 | 0 | 248,800 |
+| Mill cell, long mill and two used mills | 26.5 | 74,100 | 191,380 | 0 | 265,400 |
+| Mill cell, long mill and one used mill | 31.3 | 59,400 | 219,362 | 0 | 278,800 |
+| Two mill cells and two long mills | 26.4 | 77,800 | 183,712 | 22,344 | 283,800 |
+| Mill cell and long mill | 36.8 | 38,900 | 213,728 | 22,344 | 275,000 |
 
-- **Keep used mills beside the mill cell.** That is the cheapest row. A long mill in place of the second used mill costs US$34,100 more and takes 4 days longer.
-- **602 of the 3,009 milled and drilled pieces of a line leave both our mills.** A line without any used mill pays a shop about US$23,400 each time: 312 hours at US$75 (a guess), with the parts that the plan only knows by the size of their blank. They need a vice, leave no room for a clamp, are too wide or too thin, or have slots that no cutter reaches ([F158](../../planning/findings.csv)). We allow 100 hours, so this goal is missed.
-- **One of each is not enough.** Without a used mill it takes 37 days with one of each, and 27 days with two.
-- **The machines last for more than one line.** Their price counts once, pay and shop with each line. A long mill beside both used mills lowers the pay by about US$5,500 a line, so it pays for itself after 5 lines or so. That is a small difference of two large sums, and the runs differ by as much from each other.
+- **Keep used mills beside the mill cell.** That is the cheapest row. A long mill in place of the second used mill costs US$33,400 more and takes 3.5 days longer.
+- **602 of the 3,009 milled and drilled pieces of a line leave both our mills.** A line without any used mill pays a shop about US$22,300 each time: 298 hours at US$75 (a guess), with the parts that the plan only knows by the size of their blank. They need a vice, leave no room for a clamp, are too wide or too thin, or have slots that no cutter reaches ([F158](../../planning/findings.csv)). We allow 100 hours, so this goal is missed.
+- **One of each is not enough.** Without a used mill it takes 37 days with one of each, and 26 days with two.
+- **The machines last for more than one line.** Their price counts once, pay and shop with each line. A long mill beside both used mills lowers the pay by about US$5,800 a line, so it pays for itself after 5 lines or so. That is a small difference of two large sums, and the runs differ by as much from each other.
 - **The table still counts a used lathe.** The [lathe cell](../Lathe/README.md) is drawn to replace that one.
-- **With gauge cell and axis cell as well**, pay is US$180,500, and six people are ready after 29.6 days, with the same work for the shop on top. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
+- **With gauge cell and axis cell as well**, pay is US$180,900, and six people are ready after 29.3 days, with the same work for the shop on top. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
 - **The first line keeps its used mills.** Somebody has to make the first long mill, and trials P26 to P28 must pass before anybody relies on it.
 
 ## What still comes from outside

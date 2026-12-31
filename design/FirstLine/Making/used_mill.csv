@@ -268,9 +268,9 @@ L-Lot-gate_001,L-Lot-gate_001,L-Lot-gate,1,EN AW-6082-T6,C0408*4 C0702,400x248x2
 L-Lot-gate_007,L-Lot-gate_007,L-Lot-gate,1,EN AW-6082-T6,C0196,140x50x6,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/L-Lot-gate/drawings.pdf
 L-Lot-gate_008,L-Lot-gate_008,L-Lot-gate,1,EN AW-6082-T6,C0623,330x105x6,Programs,second used mill,with clamps on the table,too big,2,0.09,0.04,Machines/L-Lot-gate/drawings.pdf
 L-Lot-gate_016,L-Lot-gate_016,L-Lot-gate,1,EN AW-6082-T6,C0197,300x52x6,Programs,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.06,0.02,Machines/L-Lot-gate/drawings.pdf
-J259,J259_N01_jaw_drive-1,N01,1,S275JR,C1744,130.5x70x60,Outlines,second used mill,with clamps on the table,too big,4,4.78,1.91,Stages/brackets.pdf
+J259,J259_N01_jaw_drive-1,N01,1,S275JR,C1744,130.5x70x60,Outlines,second used mill,with clamps on the table,too big,4,4.06,1.62,Stages/brackets.pdf
 J261,J261_N01_jaw_drive1,N01,1,EN AW-6082-T6,C1081,44x40x38,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,5,0.63,0.25,Stages/brackets.pdf
-J265,J265_N01_jaw_drive1,N01,1,S275JR,C1746,166.5x117x76.5,Outlines,second used mill,with clamps on the table,too big,5,12.93,5.17,Stages/brackets.pdf
+J265,J265_N01_jaw_drive1,N01,1,S275JR,C1746,166.5x117x76.5,Outlines,second used mill,with clamps on the table,too big,5,9.71,3.89,Stages/brackets.pdf
 J267,J267_N01_linear_motor-1,N01,1,EN AW-6082-T6,C0435,202.5x19x16,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.51,0.20,Stages/brackets.pdf
 J269,J269_N01_linear_motor-1,N01,1,EN AW-6082-T6,C0593,172x56x50,Outlines,second used mill,with clamps on the table,too big,5,1.01,0.40,Stages/brackets.pdf
 J273,J273_N01_linear_motor1,N01,1,EN AW-6082-T6,C0500,204.25x38x20,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,0.72,0.29,Stages/brackets.pdf
@@ -290,7 +290,7 @@ feeds_N01_F4_a_plate_inner,feeds_N01_F4_a_plate_inner,N01,1,EN AW-6082-T6,C0346,
 feeds_N01_F4_a_plate_outer,feeds_N01_F4_a_plate_outer,N01,1,EN AW-6082-T6,C0346,93.2x42x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.29,0.11,Units/feeds.pdf
 feeds_N01_F4_b_plate_inner,feeds_N01_F4_b_plate_inner,N01,1,EN AW-6082-T6,C0346,93.2x42x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.28,0.11,Units/feeds.pdf
 feeds_N01_F4_b_plate_outer,feeds_N01_F4_b_plate_outer,N01,1,EN AW-6082-T6,C0346,93.2x42x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.29,0.11,Units/feeds.pdf
-feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,99x32x31.969,Outlines,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",its blank is round,4,3.53,1.41,Units/feeds.pdf
+feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,99x32x31.969,Outlines,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",its blank is round,4,3.05,1.22,Units/feeds.pdf
 N02_001,N02_001,N02,24,EN AW-6082-T6,C0652,490x230x8,Programs,second used mill,in the vice,an axis ends before the hole or the edge,24,5.76,2.40,Machines/N02/drawings.pdf
 N02_006,N02_006,N02,24,"C45 ground, h6",C0101,41x10x10,Programs,second used mill,"in the vice, in soft jaws: a person mills the round seat into them first",its blank is round,24,0.96,0.48,Machines/N02/drawings.pdf
 N02_013,N02_013,N02,24,EN AW-6082-T6,C0311,186x28x12,Programs,second used mill,with clamps on the table,too big,72,3.36,1.44,Machines/N02/drawings.pdf
@@ -335,8 +335,8 @@ feeds_N07_press_b_column,feeds_N07_press_b_column,N07,1,S275JR,C1636,105x44x39,O
 feeds_N07_press_b_ram_plate,feeds_N07_press_b_ram_plate,N07,1,S275JR,C1704,59.8x48x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.38,0.15,Units/feeds.pdf
 feeds_N07_scorer_a_bridge,feeds_N07_scorer_a_bridge,N07,1,S235 bright flat,C1441,50x11x6,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.12,0.05,Units/feeds.pdf
 feeds_N07_scorer_b_bridge,feeds_N07_scorer_b_bridge,N07,1,S235 bright flat,C1441,50x11x6,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,2,0.12,0.05,Units/feeds.pdf
-own_N07_Y3_link,own_N07_Y3_link,N07,1,S275JR,C1610,119x24.5x20,Outlines,second used mill,with clamps on the table,too big,3,0.83,0.33,Slides/drawings.pdf
-J338,J338_N08_draw_servo,N08,1,EN AW-6082-T6,C1289,567x89x77.25,Outlines,second used mill,with clamps on the table,too big,4,3.01,1.20,Stages/brackets.pdf
+own_N07_Y3_link,own_N07_Y3_link,N07,1,S275JR,C1610,119x24.5x20,Outlines,second used mill,with clamps on the table,too big,3,0.73,0.29,Slides/drawings.pdf
+J338,J338_N08_draw_servo,N08,1,EN AW-6082-T6,C1289,567x89x77.25,Outlines,second used mill,with clamps on the table,too big,4,2.72,1.09,Stages/brackets.pdf
 J339,J339_N08_draw_servo,N08,1,EN AW-6082-T6,C1231,89x84x48,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,3,0.55,0.22,Stages/brackets.pdf
 J342,J342_N08_Y_linear_motor-1,N08,1,EN AW-6082-T6,C0459,108x60x24,Outlines,second used mill,with clamps on the table,too big,3,0.22,0.09,Stages/brackets.pdf
 J345,J345_N08_Y_linear_motor1,N08,1,EN AW-6082-T6,C0459,108x60x24,Outlines,second used mill,with clamps on the table,too big,3,0.22,0.09,Stages/brackets.pdf
@@ -363,7 +363,7 @@ N08_Z4_Z_servo_housing,N08_Z4_Z_servo_housing,N08,1,EN AW-6082-T6,C0594,110x60x5
 feeds_N08_F6_cheek_left,feeds_N08_F6_cheek_left,N08,1,EN AW-6082-T6,C0818,46x43x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.12,0.05,Units/feeds.pdf
 feeds_N08_F6_cheek_right,feeds_N08_F6_cheek_right,N08,1,EN AW-6082-T6,C0818,46x43x6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.12,0.05,Units/feeds.pdf
 feeds_N08_F6_grooved_plate,feeds_N08_F6_grooved_plate,N08,1,EN AW-6082-T6,C0830,192x160x14.5,Outlines,second used mill,with clamps on the table,too big,4,1.03,0.41,Units/feeds.pdf
-feeds_N08_F6_motor_bracket,feeds_N08_F6_motor_bracket,N08,1,S275JR,C1741,54x52x36,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.82,0.33,Units/feeds.pdf
+feeds_N08_F6_motor_bracket,feeds_N08_F6_motor_bracket,N08,1,S275JR,C1741,54x52x36,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.78,0.31,Units/feeds.pdf
 J346,J346_N09_Linear_motor_trackL,N09,1,EN AW-6082-T6,C1089,64.25x42x30,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,0.69,0.27,Stages/brackets.pdf
 J355,J355_N09_Gate_servo,N09,1,EN AW-6082-T6,C0592,106.7x56x50,Outlines,second used mill,with clamps on the table,too big,3,0.77,0.31,Stages/brackets.pdf
 J358,J358_N09_Servo_wedge_liftL,N09,1,EN AW-6082-T6,C0532,77.5x38x28,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,0.54,0.21,Stages/brackets.pdf
@@ -386,7 +386,7 @@ N09_045,N09_045,N09,1,EN AW-6082-T6,C0316,119x30.75x12,Programs,second used mill
 N09_046,N09_046,N09,1,EN AW-6082-T6,C0316,119x30.75x12,Programs,second used mill,with clamps on the table,too big,1,0.05,0.02,Machines/N09/drawings.pdf
 N09_049,N09_049,N09,1,EN AW-6082-T6,C0950,540x248x14,Outlines,second used mill,with clamps on the table,too big,4,0.32,0.13,Machines/N09/drawings.pdf
 N09_Z3_Servo_wedge_liftL_rail,N09_Z3_Servo_wedge_liftL_rail,N09,1,EN AW-6082-T6,C0226,103.9x20x8,Outlines,second used mill,with clamps on the table,too big,2,0.13,0.05,Stages/drives.pdf
-feeds_N09_F4_coil_frame,feeds_N09_F4_coil_frame,N09,1,S275JR,C1735,132x83x24.4,Outlines,second used mill,with clamps on the table,too big,5,4.30,1.72,Units/feeds.pdf
+feeds_N09_F4_coil_frame,feeds_N09_F4_coil_frame,N09,1,S275JR,C1735,132x83x24.4,Outlines,second used mill,with clamps on the table,too big,5,3.58,1.43,Units/feeds.pdf
 J366,J366_N10_servo_rail-1,N10,1,EN AW-6082-T6,C0814,50.8x34x6.6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.28,0.11,Stages/brackets.pdf
 J367,J367_N10_servo_rail-1,N10,1,EN AW-6082-T6,C1263,136.95x70.1x60,Outlines,second used mill,with clamps on the table,too big,4,1.76,0.70,Stages/brackets.pdf
 J368,J368_N10_servo_rail1,N10,1,EN AW-6082-T6,C0334,64x22x6.6,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.13,0.05,Stages/brackets.pdf
@@ -457,7 +457,7 @@ J417,J417_N16_X_drive_R,N16,1,EN AW-6082-T6,C0596,28.9x20x1,Outlines,second used
 J419,J419_N16_X_drive_R,N16,1,EN AW-6082-T6,C0159,351.45x20x1,Outlines,second used mill,"under fingers on a flat plate, a person finds its edge",no flat face at its ends,1,0.06,0.02,Stages/brackets.pdf
 J424,J424_N16_Y_linear_motor_L,N16,1,EN AW-6082-T6,C0162,471.9x14x2,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Stages/brackets.pdf
 J426,J426_N16_Y_linear_motor_R,N16,1,EN AW-6082-T6,C0521,124x46x35,Outlines,second used mill,with clamps on the table,too big,2,0.54,0.22,Stages/brackets.pdf
-J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1747,235.9x161.79x100,Outlines,second used mill,with clamps on the table,too big,4,20.71,8.29,Stages/brackets.pdf
+J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1747,235.9x161.79x100,Outlines,second used mill,with clamps on the table,too big,4,14.27,5.71,Stages/brackets.pdf
 J436,J436_N16_Lift_stage_L,N16,1,EN AW-6082-T6,C1180,60x53.33x40,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.52,0.21,Stages/brackets.pdf
 J437,J437_N16_Lift_stage_L,N16,1,EN AW-6082-T6,C0169,20x8x3,Outlines,second used mill,"in the vice with soft jaws, or on tape",no place for the clamps,1,0.05,0.02,Stages/brackets.pdf
 J439,J439_N16_Lift_stage_R,N16,1,EN AW-6082-T6,C0934,60x46x14,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,0.45,0.18,Stages/brackets.pdf
@@ -483,12 +483,12 @@ N16_044,N16_044,N16,1,EN AW-6082-T6,C0653,540x320x8,Programs,second used mill,wi
 N16_049,N16_049,N16,1,EN AW-6082-T6,C0949,540x230x14,Outlines,second used mill,with clamps on the table,too big,4,0.32,0.13,Machines/N16/drawings.pdf
 N16_F8_Pressure_servo_housing,N16_F8_Pressure_servo_housing,N16,1,EN AW-6082-T6,C0569,100x48x45,Outlines,second used mill,"in the vice, with a longer holder",cutter too long over so high a blank,3,0.64,0.26,Slides/drawings.pdf
 N16_Y3_Y_linear_motor_R_rail,N16_Y3_Y_linear_motor_R_rail,N16,1,C45 bright,C0011,501.8x32x8,Outlines,second used mill,with clamps on the table,too big,3,0.27,0.11,Stages/drives.pdf
-feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1449,174x15.3x11.129,Outlines,second used mill,with clamps on the table,too big,2,1.07,0.43,Units/feeds.pdf
+feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1449,174x15.3x11.129,Outlines,second used mill,with clamps on the table,too big,2,0.89,0.36,Units/feeds.pdf
 own_N16_R7_plate,own_N16_R7_plate,N16,1,EN AW-5083 milled plate,C0156,540x230x13,Outlines,second used mill,with clamps on the table,too big,2,0.39,0.16,Slides/drawings.pdf
 own_N16_R7_strap_1,own_N16_R7_strap_1,N16,1,S275JR,C1696,31x22x4.2,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.08,0.03,Slides/drawings.pdf
 own_N16_R7_strap_2,own_N16_R7_strap_2,N16,1,S275JR,C1696,31x22x4.2,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,1,0.08,0.03,Slides/drawings.pdf
 own_N16_R7_wedge,own_N16_R7_wedge,N16,1,S235 bright flat,C1450,46x12.1x7,Outlines,second used mill,on a flat plate with double sided tape or under fingers,too thin to be turned over,2,0.12,0.05,Slides/drawings.pdf
-own_N16_Z5_housing,own_N16_Z5_housing,N16,1,EN AW-6082-T6,C1163,120x104x37,Outlines,second used mill,with clamps on the table,too big,4,2.70,1.08,Slides/drawings.pdf
+own_N16_Z5_housing,own_N16_Z5_housing,N16,1,EN AW-6082-T6,C1163,120x104x37,Outlines,second used mill,with clamps on the table,too big,4,2.66,1.06,Slides/drawings.pdf
 feeds_N17_F5_a_side_free,feeds_N17_F5_a_side_free,N17,1,EN AW-6082-T6,C0349,520x44.275x5,Outlines,second used mill,with clamps on the table,too big,2,0.15,0.06,Units/feeds.pdf
 feeds_N17_F5_a_side_motor,feeds_N17_F5_a_side_motor,N17,1,EN AW-6082-T6,C0349,520x44.275x5,Outlines,second used mill,with clamps on the table,too big,1,0.12,0.05,Units/feeds.pdf
 feeds_N17_F5_b_side_free,feeds_N17_F5_b_side_free,N17,1,EN AW-6082-T6,C0349,520x44.275x5,Outlines,second used mill,with clamps on the table,too big,1,0.12,0.05,Units/feeds.pdf
