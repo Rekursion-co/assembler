@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-26.34 kg, 2 axes, 95 screws, 36 steps to build. [Text](../../../Machines/E-Drive/README.md), [drawings](../../../Machines/E-Drive/drawings.pdf), [wires](../../../Machines/E-Drive/wires.csv).
+26.34 kg, 2 axes, 81 screws, 36 steps to build. [Text](../../../Machines/E-Drive/README.md), [drawings](../../../Machines/E-Drive/drawings.pdf), [wires](../../../Machines/E-Drive/wires.csv).
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|

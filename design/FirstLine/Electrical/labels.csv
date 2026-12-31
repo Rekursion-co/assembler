@@ -63,9 +63,11 @@ power,device,G12,1,"beside the device, plate"
 power,device,X0B,1,"beside the device, plate"
 power,device,PE1,1,"beside the device, plate"
 power,device,power fan 1,1,"beside the device, door"
-power,device,power outlet 1,1,"beside the device, door"
 power,device,power fan 2,1,"beside the device, door"
+power,device,power fan 3,1,"beside the device, door"
+power,device,power outlet 1,1,"beside the device, door"
 power,device,power outlet 2,1,"beside the device, door"
+power,device,power outlet 3,1,"beside the device, door"
 power,device,Q0,1,"beside the device, door"
 power,device,PC1,1,"beside the device, side wall"
 power,device,PC2,1,"beside the device, side wall"
@@ -74,8 +76,10 @@ power,device,G:P-H1,1,"beside the device, side wall"
 power,device,N1,1,"beside the device, side wall"
 power,device,Z1,1,"beside the device, right wall"
 power,device,PE2,1,"beside the device, right wall"
+power,device,A4,1,"beside the device, right wall"
+power,device,power thermometer,1,"beside the device, duct cover"
 power,strip,X0V,1,end stop at the left of the strip
-power,terminal tag,"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14",14,on the terminals of X0V
+power,terminal tag,"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15",15,on the terminals of X0V
 power,strip,X12,1,end stop at the left of the strip
 power,terminal tag,"1, 2",2,on the terminals of X12
 power,strip,X12Z,1,end stop at the left of the strip
@@ -83,7 +87,7 @@ power,terminal tag,"1, 2",2,on the terminals of X12Z
 power,strip,X230N,1,end stop at the left of the strip
 power,terminal tag,"1, 2, 3, 4",4,on the terminals of X230N
 power,strip,X24C,1,end stop at the left of the strip
-power,terminal tag,"1, 2",2,on the terminals of X24C
+power,terminal tag,"1, 2, 3",3,on the terminals of X24C
 power,strip,X24F,1,end stop at the left of the strip
 power,terminal tag,"1, 2, 3",3,on the terminals of X24F
 power,strip,X24L,1,end stop at the left of the strip
@@ -349,10 +353,10 @@ power,wire,356,2,both ends
 power,wire,357,2,both ends
 power,wire,358,2,both ends
 power,wire,359,2,both ends
-power,wire,360,1,end in the cabinet
-power,wire,364,1,end in the cabinet
-power,wire,372,1,end in the cabinet
-power,wire,373,1,end in the cabinet
+power,wire,360,2,both ends
+power,wire,361,2,both ends
+power,wire,362,1,end in the cabinet
+power,wire,366,1,end in the cabinet
 power,wire,374,1,end in the cabinet
 power,wire,375,1,end in the cabinet
 power,wire,376,1,end in the cabinet
@@ -364,29 +368,29 @@ power,wire,381,1,end in the cabinet
 power,wire,382,1,end in the cabinet
 power,wire,383,1,end in the cabinet
 power,wire,384,1,end in the cabinet
-power,wire,390,1,end in the cabinet
-power,wire,395,1,end in the cabinet
-power,wire,396,1,end in the cabinet
+power,wire,385,1,end in the cabinet
+power,wire,386,1,end in the cabinet
+power,wire,392,1,end in the cabinet
 power,wire,397,1,end in the cabinet
 power,wire,398,1,end in the cabinet
-power,wire,407,1,end in the cabinet
-power,wire,408,1,end in the cabinet
+power,wire,399,1,end in the cabinet
+power,wire,400,1,end in the cabinet
 power,wire,409,1,end in the cabinet
 power,wire,410,1,end in the cabinet
-power,wire,417,1,end in the cabinet
-power,wire,418,1,end in the cabinet
-power,wire,425,1,end in the cabinet
-power,wire,426,1,end in the cabinet
-power,wire,429,1,end in the cabinet
-power,wire,430,1,end in the cabinet
+power,wire,411,1,end in the cabinet
+power,wire,412,1,end in the cabinet
+power,wire,419,1,end in the cabinet
+power,wire,420,1,end in the cabinet
+power,wire,427,1,end in the cabinet
+power,wire,428,1,end in the cabinet
 power,wire,431,1,end in the cabinet
 power,wire,432,1,end in the cabinet
 power,wire,433,1,end in the cabinet
 power,wire,434,1,end in the cabinet
 power,wire,435,1,end in the cabinet
 power,wire,436,1,end in the cabinet
-power,wire,439,1,end in the cabinet
-power,wire,440,1,end in the cabinet
+power,wire,437,1,end in the cabinet
+power,wire,438,1,end in the cabinet
 power,wire,441,1,end in the cabinet
 power,wire,442,1,end in the cabinet
 power,wire,443,1,end in the cabinet
@@ -395,19 +399,19 @@ power,wire,445,1,end in the cabinet
 power,wire,446,1,end in the cabinet
 power,wire,447,1,end in the cabinet
 power,wire,448,1,end in the cabinet
-power,wire,453,1,end in the cabinet
-power,wire,454,1,end in the cabinet
-power,wire,457,1,end in the cabinet
-power,wire,458,1,end in the cabinet
+power,wire,449,1,end in the cabinet
+power,wire,450,1,end in the cabinet
+power,wire,455,1,end in the cabinet
+power,wire,456,1,end in the cabinet
 power,wire,459,1,end in the cabinet
-power,wire,464,1,end in the cabinet
-power,wire,465,1,end in the cabinet
+power,wire,460,1,end in the cabinet
+power,wire,461,1,end in the cabinet
 power,wire,466,1,end in the cabinet
 power,wire,467,1,end in the cabinet
 power,wire,468,1,end in the cabinet
 power,wire,469,1,end in the cabinet
-power,wire,472,1,end in the cabinet
-power,wire,473,1,end in the cabinet
+power,wire,470,1,end in the cabinet
+power,wire,471,1,end in the cabinet
 power,wire,474,1,end in the cabinet
 power,wire,475,1,end in the cabinet
 power,wire,476,1,end in the cabinet
@@ -416,19 +420,19 @@ power,wire,478,1,end in the cabinet
 power,wire,479,1,end in the cabinet
 power,wire,480,1,end in the cabinet
 power,wire,481,1,end in the cabinet
-power,wire,484,1,end in the cabinet
-power,wire,489,1,end in the cabinet
-power,wire,499,1,end in the cabinet
-power,wire,500,1,end in the cabinet
-power,wire,507,1,end in the cabinet
-power,wire,508,1,end in the cabinet
+power,wire,482,1,end in the cabinet
+power,wire,483,1,end in the cabinet
+power,wire,486,1,end in the cabinet
+power,wire,491,1,end in the cabinet
+power,wire,501,1,end in the cabinet
+power,wire,502,1,end in the cabinet
 power,wire,509,1,end in the cabinet
 power,wire,510,1,end in the cabinet
 power,wire,511,1,end in the cabinet
 power,wire,512,1,end in the cabinet
 power,wire,513,1,end in the cabinet
-power,wire,523,2,both ends
-power,wire,524,2,both ends
+power,wire,514,1,end in the cabinet
+power,wire,515,1,end in the cabinet
 power,wire,525,2,both ends
 power,wire,526,2,both ends
 power,wire,527,2,both ends
@@ -441,32 +445,47 @@ power,wire,533,2,both ends
 power,wire,534,2,both ends
 power,wire,535,2,both ends
 power,wire,536,2,both ends
-power,wire,537,1,end in the cabinet
-power,wire,538,1,end in the cabinet
-power,wire,539,2,both ends
+power,wire,537,2,both ends
+power,wire,538,2,both ends
+power,wire,539,1,end in the cabinet
 power,wire,540,1,end in the cabinet
-power,wire,541,1,end in the cabinet
-power,wire,602,2,both ends
-power,wire,610,2,both ends
-power,wire,2036,2,both ends
-power,wire,2037,2,both ends
+power,wire,541,2,both ends
+power,wire,542,1,end in the cabinet
+power,wire,543,1,end in the cabinet
+power,wire,604,2,both ends
+power,wire,612,2,both ends
 power,wire,2038,2,both ends
 power,wire,2039,2,both ends
 power,wire,2040,2,both ends
-power,wire,2043,2,both ends
-power,wire,2044,1,end in the cabinet
+power,wire,2041,2,both ends
+power,wire,2042,2,both ends
 power,wire,2045,2,both ends
 power,wire,2046,1,end in the cabinet
 power,wire,2047,2,both ends
 power,wire,2048,1,end in the cabinet
 power,wire,2049,2,both ends
 power,wire,2050,1,end in the cabinet
-power,wire,2051,1,end in the cabinet
+power,wire,2051,2,both ends
 power,wire,2052,1,end in the cabinet
+power,wire,2053,1,end in the cabinet
 power,wire,2054,1,end in the cabinet
-power,wire,2055,1,end in the cabinet
 power,wire,2056,1,end in the cabinet
 power,wire,2057,1,end in the cabinet
+power,wire,2058,1,end in the cabinet
+power,wire,2059,1,end in the cabinet
+power,wire,2060,2,both ends
+power,wire,2061,2,both ends
+power,wire,2062,2,both ends
+power,wire,2063,2,both ends
+power,wire,2064,2,both ends
+power,wire,2065,2,both ends
+power,wire,2066,1,end in the cabinet
+power,wire,2067,1,end in the cabinet
+power,wire,2068,1,end in the cabinet
+power,wire,2069,1,end in the cabinet
+power,wire,2070,1,end in the cabinet
+power,wire,2071,1,end in the cabinet
+power,wire,2072,2,both ends
 power,wire,5901,1,end in the cabinet
 power,wire,5911,1,end in the cabinet
 power,wire,6001,2,both ends
@@ -700,9 +719,10 @@ D1,device,KB1,1,"beside the device, side wall"
 D1,device,KB2,1,"beside the device, side wall"
 D1,device,KB3,1,"beside the device, side wall"
 D1,device,D1 fan 1,1,"beside the device, door"
-D1,device,D1 outlet 1,1,"beside the device, door"
 D1,device,D1 fan 2,1,"beside the device, door"
+D1,device,D1 outlet 1,1,"beside the device, door"
 D1,device,D1 outlet 2,1,"beside the device, door"
+D1,device,D1 thermometer,1,"beside the device, duct cover"
 D1,strip,D1-F1+,1,end stop at the left of the strip
 D1,terminal tag,"1, 2, 3",3,on the terminals of D1-F1+
 D1,strip,D1-F1-,1,end stop at the left of the strip
@@ -750,24 +770,22 @@ D1,wire,137,2,both ends
 D1,wire,138,2,both ends
 D1,wire,139,2,both ends
 D1,wire,140,2,both ends
-D1,wire,361,1,end in the cabinet
-D1,wire,362,2,both ends
-D1,wire,363,2,both ends
-D1,wire,385,1,end in the cabinet
-D1,wire,386,2,both ends
-D1,wire,387,2,both ends
+D1,wire,363,1,end in the cabinet
+D1,wire,364,2,both ends
+D1,wire,365,2,both ends
+D1,wire,387,1,end in the cabinet
 D1,wire,388,2,both ends
 D1,wire,389,2,both ends
-D1,wire,460,1,end in the cabinet
-D1,wire,461,2,both ends
-D1,wire,462,2,both ends
+D1,wire,390,2,both ends
+D1,wire,391,2,both ends
+D1,wire,462,1,end in the cabinet
 D1,wire,463,2,both ends
-D1,wire,485,1,end in the cabinet
-D1,wire,486,2,both ends
-D1,wire,487,2,both ends
+D1,wire,464,2,both ends
+D1,wire,465,2,both ends
+D1,wire,487,1,end in the cabinet
 D1,wire,488,2,both ends
-D1,wire,618,2,both ends
-D1,wire,619,2,both ends
+D1,wire,489,2,both ends
+D1,wire,490,2,both ends
 D1,wire,620,2,both ends
 D1,wire,621,2,both ends
 D1,wire,622,2,both ends
@@ -775,69 +793,69 @@ D1,wire,623,2,both ends
 D1,wire,624,2,both ends
 D1,wire,625,2,both ends
 D1,wire,626,2,both ends
-D1,wire,629,1,end in the cabinet
-D1,wire,630,1,end in the cabinet
-D1,wire,633,1,end in the cabinet
-D1,wire,634,1,end in the cabinet
-D1,wire,635,2,both ends
-D1,wire,640,1,end in the cabinet
-D1,wire,641,1,end in the cabinet
-D1,wire,642,2,both ends
-D1,wire,647,1,end in the cabinet
-D1,wire,648,1,end in the cabinet
-D1,wire,649,2,both ends
-D1,wire,652,2,both ends
-D1,wire,653,2,both ends
+D1,wire,627,2,both ends
+D1,wire,628,2,both ends
+D1,wire,631,1,end in the cabinet
+D1,wire,632,1,end in the cabinet
+D1,wire,635,1,end in the cabinet
+D1,wire,636,1,end in the cabinet
+D1,wire,637,2,both ends
+D1,wire,642,1,end in the cabinet
+D1,wire,643,1,end in the cabinet
+D1,wire,644,2,both ends
+D1,wire,649,1,end in the cabinet
+D1,wire,650,1,end in the cabinet
+D1,wire,651,2,both ends
 D1,wire,654,2,both ends
 D1,wire,655,2,both ends
 D1,wire,656,2,both ends
-D1,wire,659,1,end in the cabinet
-D1,wire,660,1,end in the cabinet
-D1,wire,661,2,both ends
-D1,wire,666,1,end in the cabinet
-D1,wire,667,1,end in the cabinet
-D1,wire,668,2,both ends
-D1,wire,673,1,end in the cabinet
-D1,wire,674,1,end in the cabinet
-D1,wire,675,2,both ends
-D1,wire,680,1,end in the cabinet
-D1,wire,681,1,end in the cabinet
-D1,wire,682,2,both ends
-D1,wire,685,2,both ends
-D1,wire,686,2,both ends
+D1,wire,657,2,both ends
+D1,wire,658,2,both ends
+D1,wire,661,1,end in the cabinet
+D1,wire,662,1,end in the cabinet
+D1,wire,663,2,both ends
+D1,wire,668,1,end in the cabinet
+D1,wire,669,1,end in the cabinet
+D1,wire,670,2,both ends
+D1,wire,675,1,end in the cabinet
+D1,wire,676,1,end in the cabinet
+D1,wire,677,2,both ends
+D1,wire,682,1,end in the cabinet
+D1,wire,683,1,end in the cabinet
+D1,wire,684,2,both ends
 D1,wire,687,2,both ends
 D1,wire,688,2,both ends
 D1,wire,689,2,both ends
-D1,wire,692,1,end in the cabinet
-D1,wire,693,1,end in the cabinet
-D1,wire,694,2,both ends
-D1,wire,699,1,end in the cabinet
-D1,wire,700,1,end in the cabinet
+D1,wire,690,2,both ends
+D1,wire,691,2,both ends
+D1,wire,694,1,end in the cabinet
+D1,wire,695,1,end in the cabinet
+D1,wire,696,2,both ends
 D1,wire,701,1,end in the cabinet
-D1,wire,704,1,end in the cabinet
-D1,wire,705,1,end in the cabinet
+D1,wire,702,1,end in the cabinet
+D1,wire,703,1,end in the cabinet
 D1,wire,706,1,end in the cabinet
-D1,wire,709,1,end in the cabinet
-D1,wire,710,1,end in the cabinet
-D1,wire,711,2,both ends
-D1,wire,712,2,both ends
+D1,wire,707,1,end in the cabinet
+D1,wire,708,1,end in the cabinet
+D1,wire,711,1,end in the cabinet
+D1,wire,712,1,end in the cabinet
 D1,wire,713,2,both ends
 D1,wire,714,2,both ends
 D1,wire,715,2,both ends
-D1,wire,718,1,end in the cabinet
-D1,wire,719,1,end in the cabinet
-D1,wire,720,2,both ends
-D1,wire,738,2,both ends
-D1,wire,739,2,both ends
+D1,wire,716,2,both ends
+D1,wire,717,2,both ends
+D1,wire,720,1,end in the cabinet
+D1,wire,721,1,end in the cabinet
+D1,wire,722,2,both ends
 D1,wire,740,2,both ends
 D1,wire,741,2,both ends
 D1,wire,742,2,both ends
-D1,wire,756,1,end in the cabinet
-D1,wire,757,1,end in the cabinet
-D1,wire,760,1,end in the cabinet
-D1,wire,761,1,end in the cabinet
-D1,wire,762,2,both ends
-D1,wire,763,2,both ends
+D1,wire,743,2,both ends
+D1,wire,744,2,both ends
+D1,wire,758,1,end in the cabinet
+D1,wire,759,1,end in the cabinet
+D1,wire,762,1,end in the cabinet
+D1,wire,763,1,end in the cabinet
 D1,wire,764,2,both ends
 D1,wire,765,2,both ends
 D1,wire,766,2,both ends
@@ -845,80 +863,80 @@ D1,wire,767,2,both ends
 D1,wire,768,2,both ends
 D1,wire,769,2,both ends
 D1,wire,770,2,both ends
-D1,wire,773,1,end in the cabinet
-D1,wire,774,1,end in the cabinet
-D1,wire,777,1,end in the cabinet
-D1,wire,778,1,end in the cabinet
-D1,wire,781,1,end in the cabinet
-D1,wire,782,1,end in the cabinet
-D1,wire,785,1,end in the cabinet
-D1,wire,786,1,end in the cabinet
-D1,wire,787,2,both ends
-D1,wire,788,2,both ends
+D1,wire,771,2,both ends
+D1,wire,772,2,both ends
+D1,wire,775,1,end in the cabinet
+D1,wire,776,1,end in the cabinet
+D1,wire,779,1,end in the cabinet
+D1,wire,780,1,end in the cabinet
+D1,wire,783,1,end in the cabinet
+D1,wire,784,1,end in the cabinet
+D1,wire,787,1,end in the cabinet
+D1,wire,788,1,end in the cabinet
 D1,wire,789,2,both ends
 D1,wire,790,2,both ends
 D1,wire,791,2,both ends
-D1,wire,794,1,end in the cabinet
-D1,wire,795,1,end in the cabinet
-D1,wire,796,2,both ends
-D1,wire,801,1,end in the cabinet
-D1,wire,802,1,end in the cabinet
-D1,wire,803,2,both ends
-D1,wire,808,1,end in the cabinet
-D1,wire,809,1,end in the cabinet
-D1,wire,810,2,both ends
-D1,wire,815,1,end in the cabinet
-D1,wire,816,1,end in the cabinet
-D1,wire,817,2,both ends
-D1,wire,818,2,both ends
+D1,wire,792,2,both ends
+D1,wire,793,2,both ends
+D1,wire,796,1,end in the cabinet
+D1,wire,797,1,end in the cabinet
+D1,wire,798,2,both ends
+D1,wire,803,1,end in the cabinet
+D1,wire,804,1,end in the cabinet
+D1,wire,805,2,both ends
+D1,wire,810,1,end in the cabinet
+D1,wire,811,1,end in the cabinet
+D1,wire,812,2,both ends
+D1,wire,817,1,end in the cabinet
+D1,wire,818,1,end in the cabinet
 D1,wire,819,2,both ends
 D1,wire,820,2,both ends
 D1,wire,821,2,both ends
-D1,wire,824,1,end in the cabinet
-D1,wire,825,1,end in the cabinet
-D1,wire,826,2,both ends
-D1,wire,831,1,end in the cabinet
-D1,wire,832,1,end in the cabinet
-D1,wire,833,2,both ends
-D1,wire,838,1,end in the cabinet
-D1,wire,839,1,end in the cabinet
-D1,wire,840,2,both ends
-D1,wire,845,1,end in the cabinet
-D1,wire,846,1,end in the cabinet
-D1,wire,847,2,both ends
-D1,wire,848,2,both ends
+D1,wire,822,2,both ends
+D1,wire,823,2,both ends
+D1,wire,826,1,end in the cabinet
+D1,wire,827,1,end in the cabinet
+D1,wire,828,2,both ends
+D1,wire,833,1,end in the cabinet
+D1,wire,834,1,end in the cabinet
+D1,wire,835,2,both ends
+D1,wire,840,1,end in the cabinet
+D1,wire,841,1,end in the cabinet
+D1,wire,842,2,both ends
+D1,wire,847,1,end in the cabinet
+D1,wire,848,1,end in the cabinet
 D1,wire,849,2,both ends
 D1,wire,850,2,both ends
 D1,wire,851,2,both ends
-D1,wire,854,1,end in the cabinet
-D1,wire,855,1,end in the cabinet
-D1,wire,858,1,end in the cabinet
-D1,wire,859,1,end in the cabinet
-D1,wire,860,2,both ends
-D1,wire,871,2,both ends
-D1,wire,872,2,both ends
+D1,wire,852,2,both ends
+D1,wire,853,2,both ends
+D1,wire,856,1,end in the cabinet
+D1,wire,857,1,end in the cabinet
+D1,wire,860,1,end in the cabinet
+D1,wire,861,1,end in the cabinet
+D1,wire,862,2,both ends
 D1,wire,873,2,both ends
 D1,wire,874,2,both ends
 D1,wire,875,2,both ends
-D1,wire,885,1,end in the cabinet
-D1,wire,886,1,end in the cabinet
-D1,wire,889,1,end in the cabinet
-D1,wire,890,1,end in the cabinet
-D1,wire,891,2,both ends
-D1,wire,896,1,end in the cabinet
-D1,wire,897,1,end in the cabinet
-D1,wire,898,2,both ends
-D1,wire,901,2,both ends
-D1,wire,902,2,both ends
+D1,wire,876,2,both ends
+D1,wire,877,2,both ends
+D1,wire,887,1,end in the cabinet
+D1,wire,888,1,end in the cabinet
+D1,wire,891,1,end in the cabinet
+D1,wire,892,1,end in the cabinet
+D1,wire,893,2,both ends
+D1,wire,898,1,end in the cabinet
+D1,wire,899,1,end in the cabinet
+D1,wire,900,2,both ends
 D1,wire,903,2,both ends
 D1,wire,904,2,both ends
 D1,wire,905,2,both ends
-D1,wire,919,1,end in the cabinet
-D1,wire,920,1,end in the cabinet
-D1,wire,923,1,end in the cabinet
-D1,wire,924,1,end in the cabinet
-D1,wire,925,2,both ends
-D1,wire,926,2,both ends
+D1,wire,906,2,both ends
+D1,wire,907,2,both ends
+D1,wire,921,1,end in the cabinet
+D1,wire,922,1,end in the cabinet
+D1,wire,925,1,end in the cabinet
+D1,wire,926,1,end in the cabinet
 D1,wire,927,2,both ends
 D1,wire,928,2,both ends
 D1,wire,929,2,both ends
@@ -926,88 +944,88 @@ D1,wire,930,2,both ends
 D1,wire,931,2,both ends
 D1,wire,932,2,both ends
 D1,wire,933,2,both ends
-D1,wire,936,1,end in the cabinet
-D1,wire,937,1,end in the cabinet
-D1,wire,940,1,end in the cabinet
-D1,wire,941,1,end in the cabinet
-D1,wire,944,1,end in the cabinet
-D1,wire,945,1,end in the cabinet
-D1,wire,948,1,end in the cabinet
-D1,wire,949,1,end in the cabinet
-D1,wire,950,2,both ends
-D1,wire,951,2,both ends
+D1,wire,934,2,both ends
+D1,wire,935,2,both ends
+D1,wire,938,1,end in the cabinet
+D1,wire,939,1,end in the cabinet
+D1,wire,942,1,end in the cabinet
+D1,wire,943,1,end in the cabinet
+D1,wire,946,1,end in the cabinet
+D1,wire,947,1,end in the cabinet
+D1,wire,950,1,end in the cabinet
+D1,wire,951,1,end in the cabinet
 D1,wire,952,2,both ends
 D1,wire,953,2,both ends
 D1,wire,954,2,both ends
-D1,wire,957,1,end in the cabinet
-D1,wire,958,1,end in the cabinet
-D1,wire,961,1,end in the cabinet
-D1,wire,962,1,end in the cabinet
-D1,wire,963,2,both ends
-D1,wire,968,1,end in the cabinet
-D1,wire,969,1,end in the cabinet
-D1,wire,972,1,end in the cabinet
-D1,wire,973,1,end in the cabinet
-D1,wire,974,2,both ends
-D1,wire,975,2,both ends
+D1,wire,955,2,both ends
+D1,wire,956,2,both ends
+D1,wire,959,1,end in the cabinet
+D1,wire,960,1,end in the cabinet
+D1,wire,963,1,end in the cabinet
+D1,wire,964,1,end in the cabinet
+D1,wire,965,2,both ends
+D1,wire,970,1,end in the cabinet
+D1,wire,971,1,end in the cabinet
+D1,wire,974,1,end in the cabinet
+D1,wire,975,1,end in the cabinet
 D1,wire,976,2,both ends
 D1,wire,977,2,both ends
 D1,wire,978,2,both ends
-D1,wire,981,1,end in the cabinet
-D1,wire,982,1,end in the cabinet
-D1,wire,985,1,end in the cabinet
-D1,wire,986,1,end in the cabinet
-D1,wire,989,1,end in the cabinet
-D1,wire,990,1,end in the cabinet
-D1,wire,993,1,end in the cabinet
-D1,wire,994,1,end in the cabinet
-D1,wire,998,2,both ends
-D1,wire,999,2,both ends
+D1,wire,979,2,both ends
+D1,wire,980,2,both ends
+D1,wire,983,1,end in the cabinet
+D1,wire,984,1,end in the cabinet
+D1,wire,987,1,end in the cabinet
+D1,wire,988,1,end in the cabinet
+D1,wire,991,1,end in the cabinet
+D1,wire,992,1,end in the cabinet
+D1,wire,995,1,end in the cabinet
+D1,wire,996,1,end in the cabinet
 D1,wire,1000,2,both ends
 D1,wire,1001,2,both ends
 D1,wire,1002,2,both ends
-D1,wire,1005,1,end in the cabinet
-D1,wire,1006,1,end in the cabinet
-D1,wire,1007,2,both ends
-D1,wire,1012,1,end in the cabinet
-D1,wire,1013,1,end in the cabinet
-D1,wire,1014,2,both ends
-D1,wire,1019,1,end in the cabinet
-D1,wire,1020,1,end in the cabinet
-D1,wire,1021,2,both ends
-D1,wire,1026,1,end in the cabinet
-D1,wire,1027,1,end in the cabinet
-D1,wire,1028,2,both ends
-D1,wire,1031,2,both ends
-D1,wire,1032,2,both ends
+D1,wire,1003,2,both ends
+D1,wire,1004,2,both ends
+D1,wire,1007,1,end in the cabinet
+D1,wire,1008,1,end in the cabinet
+D1,wire,1009,2,both ends
+D1,wire,1014,1,end in the cabinet
+D1,wire,1015,1,end in the cabinet
+D1,wire,1016,2,both ends
+D1,wire,1021,1,end in the cabinet
+D1,wire,1022,1,end in the cabinet
+D1,wire,1023,2,both ends
+D1,wire,1028,1,end in the cabinet
+D1,wire,1029,1,end in the cabinet
+D1,wire,1030,2,both ends
 D1,wire,1033,2,both ends
 D1,wire,1034,2,both ends
 D1,wire,1035,2,both ends
-D1,wire,1038,1,end in the cabinet
-D1,wire,1039,1,end in the cabinet
-D1,wire,1045,1,end in the cabinet
-D1,wire,1046,1,end in the cabinet
-D1,wire,1052,1,end in the cabinet
-D1,wire,1053,1,end in the cabinet
-D1,wire,1056,1,end in the cabinet
-D1,wire,1057,1,end in the cabinet
-D1,wire,1058,2,both ends
-D1,wire,1059,2,both ends
+D1,wire,1036,2,both ends
+D1,wire,1037,2,both ends
+D1,wire,1040,1,end in the cabinet
+D1,wire,1041,1,end in the cabinet
+D1,wire,1047,1,end in the cabinet
+D1,wire,1048,1,end in the cabinet
+D1,wire,1054,1,end in the cabinet
+D1,wire,1055,1,end in the cabinet
+D1,wire,1058,1,end in the cabinet
+D1,wire,1059,1,end in the cabinet
 D1,wire,1060,2,both ends
 D1,wire,1061,2,both ends
 D1,wire,1062,2,both ends
-D1,wire,1065,1,end in the cabinet
-D1,wire,1066,1,end in the cabinet
-D1,wire,1067,2,both ends
-D1,wire,1072,1,end in the cabinet
-D1,wire,1073,1,end in the cabinet
-D1,wire,1074,2,both ends
-D1,wire,1079,1,end in the cabinet
-D1,wire,1080,1,end in the cabinet
-D1,wire,1083,1,end in the cabinet
-D1,wire,1084,1,end in the cabinet
-D1,wire,1085,2,both ends
-D1,wire,1086,2,both ends
+D1,wire,1063,2,both ends
+D1,wire,1064,2,both ends
+D1,wire,1067,1,end in the cabinet
+D1,wire,1068,1,end in the cabinet
+D1,wire,1069,2,both ends
+D1,wire,1074,1,end in the cabinet
+D1,wire,1075,1,end in the cabinet
+D1,wire,1076,2,both ends
+D1,wire,1081,1,end in the cabinet
+D1,wire,1082,1,end in the cabinet
+D1,wire,1085,1,end in the cabinet
+D1,wire,1086,1,end in the cabinet
 D1,wire,1087,2,both ends
 D1,wire,1088,2,both ends
 D1,wire,1089,2,both ends
@@ -1017,86 +1035,88 @@ D1,wire,1092,2,both ends
 D1,wire,1093,2,both ends
 D1,wire,1094,2,both ends
 D1,wire,1095,2,both ends
-D1,wire,1098,1,end in the cabinet
-D1,wire,1099,1,end in the cabinet
-D1,wire,1102,1,end in the cabinet
-D1,wire,1103,1,end in the cabinet
-D1,wire,1106,1,end in the cabinet
-D1,wire,1107,1,end in the cabinet
-D1,wire,1110,1,end in the cabinet
-D1,wire,1111,1,end in the cabinet
-D1,wire,1112,2,both ends
-D1,wire,1113,2,both ends
+D1,wire,1096,2,both ends
+D1,wire,1097,2,both ends
+D1,wire,1100,1,end in the cabinet
+D1,wire,1101,1,end in the cabinet
+D1,wire,1104,1,end in the cabinet
+D1,wire,1105,1,end in the cabinet
+D1,wire,1108,1,end in the cabinet
+D1,wire,1109,1,end in the cabinet
+D1,wire,1112,1,end in the cabinet
+D1,wire,1113,1,end in the cabinet
 D1,wire,1114,2,both ends
 D1,wire,1115,2,both ends
 D1,wire,1116,2,both ends
-D1,wire,1119,1,end in the cabinet
-D1,wire,1120,1,end in the cabinet
-D1,wire,1123,1,end in the cabinet
-D1,wire,1124,1,end in the cabinet
-D1,wire,1127,1,end in the cabinet
-D1,wire,1128,1,end in the cabinet
-D1,wire,1131,1,end in the cabinet
-D1,wire,1132,1,end in the cabinet
-D1,wire,1133,2,both ends
-D1,wire,1134,2,both ends
+D1,wire,1117,2,both ends
+D1,wire,1118,2,both ends
+D1,wire,1121,1,end in the cabinet
+D1,wire,1122,1,end in the cabinet
+D1,wire,1125,1,end in the cabinet
+D1,wire,1126,1,end in the cabinet
+D1,wire,1129,1,end in the cabinet
+D1,wire,1130,1,end in the cabinet
+D1,wire,1133,1,end in the cabinet
+D1,wire,1134,1,end in the cabinet
 D1,wire,1135,2,both ends
 D1,wire,1136,2,both ends
 D1,wire,1137,2,both ends
-D1,wire,1140,1,end in the cabinet
-D1,wire,1141,1,end in the cabinet
-D1,wire,1142,2,both ends
-D1,wire,1147,1,end in the cabinet
-D1,wire,1148,1,end in the cabinet
-D1,wire,1149,2,both ends
-D1,wire,1154,1,end in the cabinet
-D1,wire,1155,1,end in the cabinet
-D1,wire,1156,2,both ends
-D1,wire,1161,1,end in the cabinet
-D1,wire,1162,1,end in the cabinet
-D1,wire,1163,2,both ends
-D1,wire,1166,2,both ends
-D1,wire,1167,2,both ends
+D1,wire,1138,2,both ends
+D1,wire,1139,2,both ends
+D1,wire,1142,1,end in the cabinet
+D1,wire,1143,1,end in the cabinet
+D1,wire,1144,2,both ends
+D1,wire,1149,1,end in the cabinet
+D1,wire,1150,1,end in the cabinet
+D1,wire,1151,2,both ends
+D1,wire,1156,1,end in the cabinet
+D1,wire,1157,1,end in the cabinet
+D1,wire,1158,2,both ends
+D1,wire,1163,1,end in the cabinet
+D1,wire,1164,1,end in the cabinet
+D1,wire,1165,2,both ends
 D1,wire,1168,2,both ends
 D1,wire,1169,2,both ends
 D1,wire,1170,2,both ends
-D1,wire,1173,1,end in the cabinet
-D1,wire,1174,1,end in the cabinet
-D1,wire,1175,2,both ends
-D1,wire,1180,1,end in the cabinet
-D1,wire,1181,1,end in the cabinet
-D1,wire,1182,2,both ends
-D1,wire,1187,1,end in the cabinet
-D1,wire,1188,1,end in the cabinet
-D1,wire,1189,2,both ends
-D1,wire,1194,1,end in the cabinet
-D1,wire,1195,1,end in the cabinet
-D1,wire,1196,2,both ends
-D1,wire,1197,2,both ends
+D1,wire,1171,2,both ends
+D1,wire,1172,2,both ends
+D1,wire,1175,1,end in the cabinet
+D1,wire,1176,1,end in the cabinet
+D1,wire,1177,2,both ends
+D1,wire,1182,1,end in the cabinet
+D1,wire,1183,1,end in the cabinet
+D1,wire,1184,2,both ends
+D1,wire,1189,1,end in the cabinet
+D1,wire,1190,1,end in the cabinet
+D1,wire,1191,2,both ends
+D1,wire,1196,1,end in the cabinet
+D1,wire,1197,1,end in the cabinet
 D1,wire,1198,2,both ends
 D1,wire,1199,2,both ends
 D1,wire,1200,2,both ends
-D1,wire,1203,1,end in the cabinet
-D1,wire,1204,1,end in the cabinet
-D1,wire,1207,1,end in the cabinet
-D1,wire,1208,1,end in the cabinet
-D1,wire,1211,1,end in the cabinet
-D1,wire,1212,1,end in the cabinet
-D1,wire,1218,1,end in the cabinet
-D1,wire,1219,1,end in the cabinet
-D1,wire,1223,2,both ends
-D1,wire,1224,2,both ends
+D1,wire,1201,2,both ends
+D1,wire,1202,2,both ends
+D1,wire,1205,1,end in the cabinet
+D1,wire,1206,1,end in the cabinet
+D1,wire,1209,1,end in the cabinet
+D1,wire,1210,1,end in the cabinet
+D1,wire,1213,1,end in the cabinet
+D1,wire,1214,1,end in the cabinet
+D1,wire,1220,1,end in the cabinet
+D1,wire,1221,1,end in the cabinet
 D1,wire,1225,2,both ends
 D1,wire,1226,2,both ends
 D1,wire,1227,2,both ends
-D1,wire,1230,1,end in the cabinet
-D1,wire,1231,1,end in the cabinet
-D1,wire,1232,2,both ends
-D1,wire,1237,1,end in the cabinet
-D1,wire,1238,1,end in the cabinet
-D1,wire,1239,2,both ends
-D1,wire,1266,2,both ends
-D1,wire,1269,2,both ends
+D1,wire,1228,2,both ends
+D1,wire,1229,2,both ends
+D1,wire,1232,1,end in the cabinet
+D1,wire,1233,1,end in the cabinet
+D1,wire,1234,2,both ends
+D1,wire,1239,1,end in the cabinet
+D1,wire,1240,1,end in the cabinet
+D1,wire,1241,2,both ends
+D1,wire,1268,2,both ends
+D1,wire,1271,2,both ends
 D1,wire,5050,2,both ends
 D1,wire,5060,2,both ends
 D1,wire,5110,2,both ends
@@ -1143,9 +1163,10 @@ D2,device,KB1,1,"beside the device, side wall"
 D2,device,KB2,1,"beside the device, side wall"
 D2,device,KB3,1,"beside the device, side wall"
 D2,device,D2 fan 1,1,"beside the device, door"
-D2,device,D2 outlet 1,1,"beside the device, door"
 D2,device,D2 fan 2,1,"beside the device, door"
+D2,device,D2 outlet 1,1,"beside the device, door"
 D2,device,D2 outlet 2,1,"beside the device, door"
+D2,device,D2 thermometer,1,"beside the device, duct cover"
 D2,strip,D2-F1+,1,end stop at the left of the strip
 D2,terminal tag,"1, 2, 3, 5",4,on the terminals of D2-F1+
 D2,strip,D2-F1-,1,end stop at the left of the strip
@@ -1184,24 +1205,22 @@ D2,wire,124,2,both ends
 D2,wire,144,2,both ends
 D2,wire,147,2,both ends
 D2,wire,148,2,both ends
-D2,wire,365,1,end in the cabinet
-D2,wire,366,2,both ends
-D2,wire,367,2,both ends
-D2,wire,391,1,end in the cabinet
-D2,wire,392,2,both ends
-D2,wire,393,2,both ends
+D2,wire,367,1,end in the cabinet
+D2,wire,368,2,both ends
+D2,wire,369,2,both ends
+D2,wire,393,1,end in the cabinet
 D2,wire,394,2,both ends
-D2,wire,490,1,end in the cabinet
-D2,wire,491,2,both ends
-D2,wire,492,2,both ends
+D2,wire,395,2,both ends
+D2,wire,396,2,both ends
+D2,wire,492,1,end in the cabinet
 D2,wire,493,2,both ends
 D2,wire,494,2,both ends
-D2,wire,514,1,end in the cabinet
-D2,wire,515,2,both ends
-D2,wire,516,2,both ends
+D2,wire,495,2,both ends
+D2,wire,496,2,both ends
+D2,wire,516,1,end in the cabinet
 D2,wire,517,2,both ends
-D2,wire,1272,2,both ends
-D2,wire,1273,2,both ends
+D2,wire,518,2,both ends
+D2,wire,519,2,both ends
 D2,wire,1274,2,both ends
 D2,wire,1275,2,both ends
 D2,wire,1276,2,both ends
@@ -1211,69 +1230,69 @@ D2,wire,1279,2,both ends
 D2,wire,1280,2,both ends
 D2,wire,1281,2,both ends
 D2,wire,1282,2,both ends
-D2,wire,1285,1,end in the cabinet
-D2,wire,1286,1,end in the cabinet
-D2,wire,1287,2,both ends
-D2,wire,1292,1,end in the cabinet
-D2,wire,1293,1,end in the cabinet
-D2,wire,1294,2,both ends
-D2,wire,1299,1,end in the cabinet
-D2,wire,1300,1,end in the cabinet
-D2,wire,1301,2,both ends
-D2,wire,1306,1,end in the cabinet
-D2,wire,1307,1,end in the cabinet
-D2,wire,1308,2,both ends
-D2,wire,1311,2,both ends
-D2,wire,1312,2,both ends
+D2,wire,1283,2,both ends
+D2,wire,1284,2,both ends
+D2,wire,1287,1,end in the cabinet
+D2,wire,1288,1,end in the cabinet
+D2,wire,1289,2,both ends
+D2,wire,1294,1,end in the cabinet
+D2,wire,1295,1,end in the cabinet
+D2,wire,1296,2,both ends
+D2,wire,1301,1,end in the cabinet
+D2,wire,1302,1,end in the cabinet
+D2,wire,1303,2,both ends
+D2,wire,1308,1,end in the cabinet
+D2,wire,1309,1,end in the cabinet
+D2,wire,1310,2,both ends
 D2,wire,1313,2,both ends
 D2,wire,1314,2,both ends
 D2,wire,1315,2,both ends
-D2,wire,1318,1,end in the cabinet
-D2,wire,1319,1,end in the cabinet
-D2,wire,1320,2,both ends
-D2,wire,1341,2,both ends
-D2,wire,1342,2,both ends
+D2,wire,1316,2,both ends
+D2,wire,1317,2,both ends
+D2,wire,1320,1,end in the cabinet
+D2,wire,1321,1,end in the cabinet
+D2,wire,1322,2,both ends
 D2,wire,1343,2,both ends
 D2,wire,1344,2,both ends
 D2,wire,1345,2,both ends
-D2,wire,1348,1,end in the cabinet
-D2,wire,1349,1,end in the cabinet
+D2,wire,1346,2,both ends
+D2,wire,1347,2,both ends
 D2,wire,1350,1,end in the cabinet
-D2,wire,1353,1,end in the cabinet
-D2,wire,1354,1,end in the cabinet
+D2,wire,1351,1,end in the cabinet
+D2,wire,1352,1,end in the cabinet
 D2,wire,1355,1,end in the cabinet
-D2,wire,1358,1,end in the cabinet
-D2,wire,1359,1,end in the cabinet
-D2,wire,1360,2,both ends
-D2,wire,1365,1,end in the cabinet
-D2,wire,1366,1,end in the cabinet
-D2,wire,1367,2,both ends
-D2,wire,1454,2,both ends
-D2,wire,1455,2,both ends
+D2,wire,1356,1,end in the cabinet
+D2,wire,1357,1,end in the cabinet
+D2,wire,1360,1,end in the cabinet
+D2,wire,1361,1,end in the cabinet
+D2,wire,1362,2,both ends
+D2,wire,1367,1,end in the cabinet
+D2,wire,1368,1,end in the cabinet
+D2,wire,1369,2,both ends
 D2,wire,1456,2,both ends
 D2,wire,1457,2,both ends
 D2,wire,1458,2,both ends
-D2,wire,1476,1,end in the cabinet
-D2,wire,1477,1,end in the cabinet
+D2,wire,1459,2,both ends
+D2,wire,1460,2,both ends
 D2,wire,1478,1,end in the cabinet
-D2,wire,1485,2,both ends
-D2,wire,1486,2,both ends
+D2,wire,1479,1,end in the cabinet
+D2,wire,1480,1,end in the cabinet
 D2,wire,1487,2,both ends
 D2,wire,1488,2,both ends
 D2,wire,1489,2,both ends
-D2,wire,1492,1,end in the cabinet
-D2,wire,1493,1,end in the cabinet
-D2,wire,1496,1,end in the cabinet
-D2,wire,1497,1,end in the cabinet
-D2,wire,1498,2,both ends
-D2,wire,1503,1,end in the cabinet
-D2,wire,1504,1,end in the cabinet
-D2,wire,1505,2,both ends
-D2,wire,1510,1,end in the cabinet
-D2,wire,1511,1,end in the cabinet
-D2,wire,1512,2,both ends
-D2,wire,1636,2,both ends
-D2,wire,1637,2,both ends
+D2,wire,1490,2,both ends
+D2,wire,1491,2,both ends
+D2,wire,1494,1,end in the cabinet
+D2,wire,1495,1,end in the cabinet
+D2,wire,1498,1,end in the cabinet
+D2,wire,1499,1,end in the cabinet
+D2,wire,1500,2,both ends
+D2,wire,1505,1,end in the cabinet
+D2,wire,1506,1,end in the cabinet
+D2,wire,1507,2,both ends
+D2,wire,1512,1,end in the cabinet
+D2,wire,1513,1,end in the cabinet
+D2,wire,1514,2,both ends
 D2,wire,1638,2,both ends
 D2,wire,1639,2,both ends
 D2,wire,1640,2,both ends
@@ -1281,50 +1300,50 @@ D2,wire,1641,2,both ends
 D2,wire,1642,2,both ends
 D2,wire,1643,2,both ends
 D2,wire,1644,2,both ends
-D2,wire,1654,1,end in the cabinet
-D2,wire,1655,1,end in the cabinet
-D2,wire,1658,1,end in the cabinet
-D2,wire,1659,1,end in the cabinet
-D2,wire,1662,1,end in the cabinet
-D2,wire,1663,1,end in the cabinet
-D2,wire,1664,2,both ends
-D2,wire,1667,2,both ends
-D2,wire,1668,2,both ends
+D2,wire,1645,2,both ends
+D2,wire,1646,2,both ends
+D2,wire,1656,1,end in the cabinet
+D2,wire,1657,1,end in the cabinet
+D2,wire,1660,1,end in the cabinet
+D2,wire,1661,1,end in the cabinet
+D2,wire,1664,1,end in the cabinet
+D2,wire,1665,1,end in the cabinet
+D2,wire,1666,2,both ends
 D2,wire,1669,2,both ends
 D2,wire,1670,2,both ends
 D2,wire,1671,2,both ends
-D2,wire,1685,1,end in the cabinet
-D2,wire,1686,1,end in the cabinet
-D2,wire,1689,1,end in the cabinet
-D2,wire,1690,1,end in the cabinet
-D2,wire,1691,2,both ends
-D2,wire,1692,2,both ends
+D2,wire,1672,2,both ends
+D2,wire,1673,2,both ends
+D2,wire,1687,1,end in the cabinet
+D2,wire,1688,1,end in the cabinet
+D2,wire,1691,1,end in the cabinet
+D2,wire,1692,1,end in the cabinet
 D2,wire,1693,2,both ends
 D2,wire,1694,2,both ends
 D2,wire,1695,2,both ends
-D2,wire,1698,1,end in the cabinet
-D2,wire,1699,1,end in the cabinet
-D2,wire,1702,1,end in the cabinet
-D2,wire,1703,1,end in the cabinet
-D2,wire,1706,1,end in the cabinet
-D2,wire,1707,1,end in the cabinet
-D2,wire,1713,1,end in the cabinet
-D2,wire,1714,1,end in the cabinet
-D2,wire,1718,2,both ends
-D2,wire,1719,2,both ends
+D2,wire,1696,2,both ends
+D2,wire,1697,2,both ends
+D2,wire,1700,1,end in the cabinet
+D2,wire,1701,1,end in the cabinet
+D2,wire,1704,1,end in the cabinet
+D2,wire,1705,1,end in the cabinet
+D2,wire,1708,1,end in the cabinet
+D2,wire,1709,1,end in the cabinet
+D2,wire,1715,1,end in the cabinet
+D2,wire,1716,1,end in the cabinet
 D2,wire,1720,2,both ends
 D2,wire,1721,2,both ends
 D2,wire,1722,2,both ends
-D2,wire,1725,1,end in the cabinet
-D2,wire,1726,1,end in the cabinet
-D2,wire,1732,1,end in the cabinet
-D2,wire,1733,1,end in the cabinet
-D2,wire,1739,1,end in the cabinet
-D2,wire,1740,1,end in the cabinet
-D2,wire,1746,1,end in the cabinet
-D2,wire,1747,1,end in the cabinet
-D2,wire,1748,2,both ends
-D2,wire,1749,2,both ends
+D2,wire,1723,2,both ends
+D2,wire,1724,2,both ends
+D2,wire,1727,1,end in the cabinet
+D2,wire,1728,1,end in the cabinet
+D2,wire,1734,1,end in the cabinet
+D2,wire,1735,1,end in the cabinet
+D2,wire,1741,1,end in the cabinet
+D2,wire,1742,1,end in the cabinet
+D2,wire,1748,1,end in the cabinet
+D2,wire,1749,1,end in the cabinet
 D2,wire,1750,2,both ends
 D2,wire,1751,2,both ends
 D2,wire,1752,2,both ends
@@ -1332,104 +1351,106 @@ D2,wire,1753,2,both ends
 D2,wire,1754,2,both ends
 D2,wire,1755,2,both ends
 D2,wire,1756,2,both ends
-D2,wire,1759,1,end in the cabinet
-D2,wire,1760,1,end in the cabinet
-D2,wire,1763,1,end in the cabinet
-D2,wire,1764,1,end in the cabinet
-D2,wire,1765,2,both ends
-D2,wire,1800,2,both ends
-D2,wire,1801,2,both ends
+D2,wire,1757,2,both ends
+D2,wire,1758,2,both ends
+D2,wire,1761,1,end in the cabinet
+D2,wire,1762,1,end in the cabinet
+D2,wire,1765,1,end in the cabinet
+D2,wire,1766,1,end in the cabinet
+D2,wire,1767,2,both ends
 D2,wire,1802,2,both ends
 D2,wire,1803,2,both ends
 D2,wire,1804,2,both ends
-D2,wire,1814,1,end in the cabinet
-D2,wire,1815,1,end in the cabinet
-D2,wire,1818,1,end in the cabinet
-D2,wire,1819,1,end in the cabinet
-D2,wire,1822,1,end in the cabinet
-D2,wire,1823,1,end in the cabinet
-D2,wire,1824,2,both ends
-D2,wire,1825,2,both ends
+D2,wire,1805,2,both ends
+D2,wire,1806,2,both ends
+D2,wire,1816,1,end in the cabinet
+D2,wire,1817,1,end in the cabinet
+D2,wire,1820,1,end in the cabinet
+D2,wire,1821,1,end in the cabinet
+D2,wire,1824,1,end in the cabinet
+D2,wire,1825,1,end in the cabinet
 D2,wire,1826,2,both ends
 D2,wire,1827,2,both ends
 D2,wire,1828,2,both ends
-D2,wire,1831,1,end in the cabinet
-D2,wire,1832,1,end in the cabinet
-D2,wire,1833,2,both ends
-D2,wire,1838,1,end in the cabinet
-D2,wire,1839,1,end in the cabinet
-D2,wire,1840,2,both ends
-D2,wire,1845,1,end in the cabinet
-D2,wire,1846,1,end in the cabinet
-D2,wire,1847,2,both ends
-D2,wire,1852,1,end in the cabinet
-D2,wire,1853,1,end in the cabinet
+D2,wire,1829,2,both ends
+D2,wire,1830,2,both ends
+D2,wire,1833,1,end in the cabinet
+D2,wire,1834,1,end in the cabinet
+D2,wire,1835,2,both ends
+D2,wire,1840,1,end in the cabinet
+D2,wire,1841,1,end in the cabinet
+D2,wire,1842,2,both ends
+D2,wire,1847,1,end in the cabinet
+D2,wire,1848,1,end in the cabinet
+D2,wire,1849,2,both ends
 D2,wire,1854,1,end in the cabinet
-D2,wire,1855,2,both ends
-D2,wire,1856,2,both ends
+D2,wire,1855,1,end in the cabinet
+D2,wire,1856,1,end in the cabinet
 D2,wire,1857,2,both ends
 D2,wire,1858,2,both ends
 D2,wire,1859,2,both ends
-D2,wire,1862,1,end in the cabinet
-D2,wire,1863,1,end in the cabinet
-D2,wire,1866,1,end in the cabinet
-D2,wire,1867,1,end in the cabinet
-D2,wire,1870,1,end in the cabinet
-D2,wire,1871,1,end in the cabinet
-D2,wire,1874,1,end in the cabinet
-D2,wire,1875,1,end in the cabinet
-D2,wire,1876,2,both ends
-D2,wire,1879,2,both ends
-D2,wire,1880,2,both ends
+D2,wire,1860,2,both ends
+D2,wire,1861,2,both ends
+D2,wire,1864,1,end in the cabinet
+D2,wire,1865,1,end in the cabinet
+D2,wire,1868,1,end in the cabinet
+D2,wire,1869,1,end in the cabinet
+D2,wire,1872,1,end in the cabinet
+D2,wire,1873,1,end in the cabinet
+D2,wire,1876,1,end in the cabinet
+D2,wire,1877,1,end in the cabinet
+D2,wire,1878,2,both ends
 D2,wire,1881,2,both ends
 D2,wire,1882,2,both ends
 D2,wire,1883,2,both ends
-D2,wire,1886,1,end in the cabinet
-D2,wire,1887,1,end in the cabinet
-D2,wire,1888,2,both ends
-D2,wire,1893,1,end in the cabinet
-D2,wire,1894,1,end in the cabinet
-D2,wire,1895,2,both ends
-D2,wire,1900,1,end in the cabinet
-D2,wire,1901,1,end in the cabinet
-D2,wire,1902,2,both ends
-D2,wire,1907,1,end in the cabinet
-D2,wire,1908,1,end in the cabinet
-D2,wire,1909,2,both ends
-D2,wire,1912,2,both ends
-D2,wire,1913,2,both ends
+D2,wire,1884,2,both ends
+D2,wire,1885,2,both ends
+D2,wire,1888,1,end in the cabinet
+D2,wire,1889,1,end in the cabinet
+D2,wire,1890,2,both ends
+D2,wire,1895,1,end in the cabinet
+D2,wire,1896,1,end in the cabinet
+D2,wire,1897,2,both ends
+D2,wire,1902,1,end in the cabinet
+D2,wire,1903,1,end in the cabinet
+D2,wire,1904,2,both ends
+D2,wire,1909,1,end in the cabinet
+D2,wire,1910,1,end in the cabinet
+D2,wire,1911,2,both ends
 D2,wire,1914,2,both ends
 D2,wire,1915,2,both ends
 D2,wire,1916,2,both ends
-D2,wire,1940,1,end in the cabinet
-D2,wire,1941,1,end in the cabinet
-D2,wire,1942,2,both ends
-D2,wire,1943,2,both ends
+D2,wire,1917,2,both ends
+D2,wire,1918,2,both ends
+D2,wire,1942,1,end in the cabinet
+D2,wire,1943,1,end in the cabinet
 D2,wire,1944,2,both ends
 D2,wire,1945,2,both ends
 D2,wire,1946,2,both ends
-D2,wire,1949,1,end in the cabinet
-D2,wire,1950,1,end in the cabinet
-D2,wire,1953,1,end in the cabinet
-D2,wire,1954,1,end in the cabinet
-D2,wire,1976,2,both ends
-D2,wire,1977,2,both ends
+D2,wire,1947,2,both ends
+D2,wire,1948,2,both ends
+D2,wire,1951,1,end in the cabinet
+D2,wire,1952,1,end in the cabinet
+D2,wire,1955,1,end in the cabinet
+D2,wire,1956,1,end in the cabinet
 D2,wire,1978,2,both ends
 D2,wire,1979,2,both ends
 D2,wire,1980,2,both ends
-D2,wire,1990,1,end in the cabinet
-D2,wire,1991,1,end in the cabinet
-D2,wire,2006,2,both ends
-D2,wire,2007,2,both ends
+D2,wire,1981,2,both ends
+D2,wire,1982,2,both ends
+D2,wire,1992,1,end in the cabinet
+D2,wire,1993,1,end in the cabinet
 D2,wire,2008,2,both ends
 D2,wire,2009,2,both ends
 D2,wire,2010,2,both ends
-D2,wire,2020,1,end in the cabinet
-D2,wire,2021,1,end in the cabinet
-D2,wire,2028,2,both ends
-D2,wire,2029,2,both ends
+D2,wire,2011,2,both ends
+D2,wire,2012,2,both ends
+D2,wire,2022,1,end in the cabinet
+D2,wire,2023,1,end in the cabinet
 D2,wire,2030,2,both ends
 D2,wire,2031,2,both ends
+D2,wire,2032,2,both ends
+D2,wire,2033,2,both ends
 D2,wire,5340,2,both ends
 D2,wire,5420,2,both ends
 D2,wire,5430,2,both ends
@@ -1769,12 +1790,12 @@ D2,wire,5915,2,both ends
 ,cable,C324,2,"both ends, mains cable 3 x 1.5 mm2"
 ,cable,C325,2,"both ends, power cable 2 x 0.75 mm2"
 ,cable,C326,2,"both ends, power cable 2 x 0.75 mm2"
-,cable,C327,2,"both ends, shielded signal cable 6 x 0.25 mm2"
-,cable,C328,2,"both ends, shielded signal cable 6 x 0.25 mm2"
-,cable,C329,2,"both ends, shielded signal cable 6 x 0.25 mm2"
-,cable,C330,2,"both ends, control cable 4 x 0.22 mm2"
-,cable,C331,2,"both ends, control cable 4 x 0.22 mm2"
-,cable,C332,2,"both ends, control cable 4 x 0.22 mm2"
+,cable,C327,2,"both ends, signal cable 2 x 0.25 mm2"
+,cable,C328,2,"both ends, signal cable 2 x 0.25 mm2"
+,cable,C329,2,"both ends, signal cable 2 x 0.25 mm2"
+,cable,C330,2,"both ends, shielded signal cable 6 x 0.25 mm2"
+,cable,C331,2,"both ends, shielded signal cable 6 x 0.25 mm2"
+,cable,C332,2,"both ends, shielded signal cable 6 x 0.25 mm2"
 ,cable,C333,2,"both ends, control cable 4 x 0.22 mm2"
 ,cable,C334,2,"both ends, control cable 4 x 0.22 mm2"
 ,cable,C335,2,"both ends, control cable 4 x 0.22 mm2"
@@ -1794,9 +1815,12 @@ D2,wire,5915,2,both ends
 ,cable,C349,2,"both ends, control cable 4 x 0.22 mm2"
 ,cable,C350,2,"both ends, control cable 4 x 0.22 mm2"
 ,cable,C351,2,"both ends, control cable 4 x 0.22 mm2"
-,cable,C352,2,"both ends, shielded signal cable 4 x 0.25 mm2"
-,cable,C353,2,"both ends, shielded signal cable 4 x 0.25 mm2"
-,cable,C354,2,"both ends, shielded signal cable 4 x 0.25 mm2"
+,cable,C352,2,"both ends, control cable 4 x 0.22 mm2"
+,cable,C353,2,"both ends, control cable 4 x 0.22 mm2"
+,cable,C354,2,"both ends, control cable 4 x 0.22 mm2"
+,cable,C355,2,"both ends, shielded signal cable 4 x 0.25 mm2"
+,cable,C356,2,"both ends, shielded signal cable 4 x 0.25 mm2"
+,cable,C357,2,"both ends, shielded signal cable 4 x 0.25 mm2"
 ,cable,B1.1,2,"both ends, RS485"
 ,cable,B1.2,2,"both ends, RS485"
 ,cable,B1.3,2,"both ends, RS485"

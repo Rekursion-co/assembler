@@ -150,7 +150,8 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-10,-145.41,-198.92,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-7,-795.13,-1087.74,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,PR08-2DP,-1,-21.87,-29.92,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-55,-119.73,-163.79,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-53,-115.38,-157.83,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",control,SS-01 micro switch,-1,-1.93,-2.64,only for N05
 "19 places wait whose job a cell does, or that nothing uses",control,"USB cable 3 m, thin",-11,-33.61,-45.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,pressure switch 20-200 Pa,-5,-144.00,-196.99,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
 "19 places wait whose job a cell does, or that nothing uses",control,power cable 4 x 0.75 mm2,-98.56,-92.59,-126.66,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
@@ -159,7 +160,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-40.194,-12.44,-17.02,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-18,-303.40,-415.05,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.238,-263.41,-360.35,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
-"19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-13.083,-169.64,-203.56,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-8.862,-114.91,-137.89,"only for A-Regrip-cradle, C-Forge-verification, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
 "19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
 "19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-295.822,-1553.42,-1864.10,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
@@ -185,39 +186,37 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x16,-8,-0.62,-0.75,"only for E-Winder, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x20,-48,-3.73,-4.48,only for N02-D
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x25,-2,-0.16,-0.19,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x8,-7,-0.54,-0.65,"only for C-Offline-controls, E-Linear, E-Winder, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x8,-6,-0.47,-0.56,"only for E-Linear, E-Winder, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M5x16,-32,-2.49,-2.99,"only for N02-D, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x10,-10,-0.78,-0.93,"only for H-Mill-drill, N05, N06"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x12,-27,-2.10,-2.52,"only for A-Regrip-cradle, H-Mill-drill, N02-D, N20"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x30,-4,-0.31,-0.37,only for N06
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x5,-2,-0.16,-0.19,only for E-Rotary
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x6,-56,-4.36,-5.23,"only for E-Rotary, H-Mill-drill, N02-D"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x6,-28,-2.18,-2.61,"only for E-Rotary, N02-D"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x8,-48,-3.73,-4.48,"only for E-Rotary, N02-D"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x10,-6,-0.47,-0.56,only for N05
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x5,-2,-0.16,-0.19,only for S-Dry-exchange
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x6,-2,-0.16,-0.19,only for N15
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x8,-20,-1.56,-1.87,"only for H-Mill-drill, N05"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-42,-3.27,-3.92,"only for E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N15"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-146,-11.36,-13.63,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-145,-11.28,-13.54,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x16,-33,-2.57,-3.08,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x6,-2,-0.16,-0.19,only for E-Metrology
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-9,-0.70,-0.84,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-388,-30.19,-36.22,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-125,-9.72,-11.67,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-309,-24.04,-28.85,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-242,-18.83,-22.59,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N06, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-290,-22.56,-27.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-124,-9.65,-11.58,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-286,-22.25,-26.70,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-195,-15.17,-18.21,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-3,-0.23,-0.28,"only for A-Regrip-cradle, N15"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-1,-0.08,-0.09,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-65,-5.06,-6.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-69,-5.37,-6.44,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-37,-2.88,-3.45,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-61,-4.75,-5.69,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, N05, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-131,-10.19,-12.23,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x120,-2,-0.16,-0.19,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-304,-23.65,-28.38,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-134,-10.43,-12.51,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-258,-20.07,-24.09,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-122,-9.49,-11.39,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x55,-4,-0.31,-0.37,only for H-Mill-drill
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M6x25,-2,-0.16,-0.19,only for S-Service-cassette
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M3x10,-8,-0.62,-0.75,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
@@ -301,7 +300,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 6 options that only other products need are left out,control,ring lug M6 6 mm2,-24,-5.35,-7.32,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,control,bus cable 2 x 2 x 0.25 mm2,-11.665,-3.61,-4.94,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,central,"Rails, ducts, terminals, labels",-6,-101.13,-138.35,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,contract,Clear anodising,-2.647,-34.32,-41.18,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution"
+6 options that only other products need are left out,contract,Clear anodising,-1.878,-24.34,-29.21,"only for C-Dry-pattern-bench, E-Conversion, E-Distribution, E-Storage"
 6 options that only other products need are left out,material,aluminium cut to size,-56.601,-297.22,-356.67,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,aluminium bar,-81.216,-389.63,-467.55,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,S275JR,-8.173,-15.68,-18.82,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
@@ -321,113 +320,186 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 6 options that only other products need are left out,material,ISO 4762 M2.5x12,-1,-0.08,-0.09,only for E-Conversion
 6 options that only other products need are left out,material,ISO 4762 M2.5x8,-2,-0.16,-0.19,only for L-Recovery-bench
 6 options that only other products need are left out,material,ISO 4762 M2x8,-2,-0.16,-0.19,only for E-Conversion
-6 options that only other products need are left out,material,ISO 4762 M3x10,-13,-1.01,-1.21,"only for C-Receiver-adapter, E-Distribution, E-Storage"
+6 options that only other products need are left out,material,ISO 4762 M3x10,-25,-1.94,-2.33,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage"
 6 options that only other products need are left out,material,ISO 4762 M3x12,-29,-2.26,-2.71,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 4762 M3x16,-34,-2.65,-3.17,"only for C-Dry-pattern-bench, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,ISO 4762 M4x10,-86,-6.69,-8.03,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,ISO 4762 M4x12,-59,-4.59,-5.51,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,ISO 4762 M4x16,-46,-3.58,-4.29,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,ISO 4762 M3x8,-32,-2.49,-2.99,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage"
+6 options that only other products need are left out,material,ISO 4762 M4x10,-74,-5.76,-6.91,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,ISO 4762 M4x12,-57,-4.43,-5.32,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,ISO 4762 M4x16,-38,-2.96,-3.55,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 4762 M4x20,-53,-4.12,-4.95,"only for C-Dry-pattern-bench, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 4762 M4x8,-6,-0.47,-0.56,"only for C-Dry-pattern-bench, E-Conversion, E-Storage"
 6 options that only other products need are left out,material,ISO 4762 M5x10,-26,-2.02,-2.43,"only for C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 4762 M5x12,-28,-2.18,-2.61,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage"
-6 options that only other products need are left out,material,ISO 4762 M5x16,-62,-4.82,-5.79,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,ISO 4762 M5x20,-42,-3.27,-3.92,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,ISO 4762 M5x16,-58,-4.51,-5.41,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,ISO 4762 M5x20,-32,-2.49,-2.99,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 7380-1 M3x8,-4,-0.31,-0.37,only for C-Receiver-adapter
 "Motor cell, and the motors that it makes",control,42CME06,-28,-626.08,-830.18,the motor cell makes M42
 "Motor cell, and the motors that it makes",control,42CME08-BZ,-63,-3346.56,-4437.54,the motor cell makes M42B
 "Motor cell, and the motors that it makes",control,17HS19-2004-ME1K,-28,-525.00,-696.15,the motor cell makes M42
 "Motor cell, and the motors that it makes",control,57 mm 2 Nm with brake,-4,-360.00,-477.36,the motor cell makes M57B
 "Motor cell, and the motors that it makes",control,23HS30-5004-ME1K,-5,-120.70,-160.05,the motor cell makes M57
-"Motor cell, and the motors that it makes",control,NEMA 8 hollow shaft,-1,-39.50,-52.38,the motor cell makes M20
 "Motor cell, and the motors that it makes",order,Actuonix L12-10-210-12-P,-2,-160.00,-212.16,the motor cell makes A15
 "Motor cell, and the motors that it makes",order,Actuonix L12-30-100-12-I,-7,-560.00,-742.56,the motor cell makes A15
 "Motor cell, and the motors that it makes",order,Actuonix L12-30-210-12-I,-12,-960.00,-1272.96,the motor cell makes A15
-"Motor cell, and the motors that it makes",order,Actuonix L12-30-50-12-I,-9,-720.00,-954.72,the motor cell makes A15
-"Motor cell, and the motors that it makes",order,Actuonix L12-50-50-12-I,-3,-270.00,-358.02,the motor cell makes A15L
-"Motor cell, and the motors that it makes",order,Actuonix L12-30-50-12-I,-2,-180.00,-238.68,the motor cell makes A15L
-correction: short actuators taken away at the price of long ones,order,Actuonix L12-30-50-12-I,0,20.00,26.52,"the plan takes 2 away at the price of Actuonix L12-50-50-12-I, but the list has this one"
-"Motor cell, and the motors that it makes",order,RM-ASMO-05Y,-4,-34.36,-45.56,the motor cell makes M36G
-"Motor cell, and the motors that it makes",slides,"geared motor N20, 100:1, 12 V",-1,-31.95,-42.37,the motor cell makes A15
-"Motor cell, and the motors that it makes",slides,label roll motor,-1,-31.95,-42.37,the motor cell makes M20
+"Motor cell, and the motors that it makes",order,Actuonix L12-30-50-12-I,-6,-480.00,-636.48,the motor cell makes A15
+"Motor cell, and the motors that it makes",order,Actuonix L12-30-50-12-I,-5,-400.00,-530.40,the motor cell makes A15L
+"Motor cell, and the motors that it makes",order,RM-ASMO-05Y,-4,-34.36,-45.56,the motor cell makes M20G
+"Motor cell, and the motors that it makes",slides,label roll motor,-1,-31.95,-42.37,the motor cell makes M20F
 "Motor cell, and the motors that it makes",control,24 V vacuum pump 3-6 L/min,-13,-767.00,-1017.04,the motor cell makes M36P
-"Motor cell, and the motors that it makes",control,"filter fan 120 mm, 24 V",-6,-250.26,-331.85,the motor cell makes M36F
-"Motor cell, and the motors that it makes",order,614NHH,-1,-51.45,-68.22,the motor cell makes M36F
-"Motor cell, and the motors that it makes",control,YJ61-16,-1,-22.69,-30.09,the motor cell makes M36F
+"Motor cell, and the motors that it makes",control,"filter fan 120 mm, 24 V",-7,-291.97,-387.16,the motor cell makes M36C
 "Motor cell, and the motors that it makes",order,EPG02,-4,-511.12,-677.75,the motor cell makes A15G
-"Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",193.881,853.08,1131.18,
-"Motor cell, and the motors that it makes",own motors,enamelled copper wire,5.215,108.47,143.83,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M42,60.48,12.70,16.84,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M42,60.48,117.33,155.58,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M42,60.48,32.66,43.31,
-"Motor cell, and the motors that it makes",own motors,caps for motor M42,60.48,42.34,56.14,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M42,60.48,275.79,365.70,
-"Motor cell, and the motors that it makes",own motors,other for motor M42,60.48,36.29,48.12,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M42B,68.04,14.29,18.95,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M42B,68.04,132.00,175.03,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M42B,68.04,36.74,48.72,
-"Motor cell, and the motors that it makes",own motors,caps for motor M42B,68.04,68.04,90.22,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M42B,68.04,310.26,411.41,
-"Motor cell, and the motors that it makes",own motors,brake for motor M42B,68.04,265.36,351.86,
-"Motor cell, and the motors that it makes",own motors,other for motor M42B,68.04,47.63,63.15,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M57B,4.32,1.30,1.72,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M57B,4.32,32.66,43.31,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M57B,4.32,2.51,3.32,
-"Motor cell, and the motors that it makes",own motors,caps for motor M57B,4.32,10.37,13.75,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M57B,4.32,19.70,26.12,
-"Motor cell, and the motors that it makes",own motors,brake for motor M57B,4.32,38.88,51.55,
-"Motor cell, and the motors that it makes",own motors,other for motor M57B,4.32,4.32,5.73,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M57,5.4,1.62,2.15,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M57,5.4,40.82,54.13,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M57,5.4,3.13,4.15,
-"Motor cell, and the motors that it makes",own motors,caps for motor M57,5.4,9.72,12.89,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M57,5.4,24.62,32.65,
-"Motor cell, and the motors that it makes",own motors,other for motor M57,5.4,4.86,6.44,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M20,2.16,0.45,0.60,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M20,2.16,10.80,14.32,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M20,2.16,1.17,1.55,
-"Motor cell, and the motors that it makes",own motors,caps for motor M20,2.16,0.86,1.15,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M20,2.16,20.13,26.69,
-"Motor cell, and the motors that it makes",own motors,other for motor M20,2.16,0.65,0.86,
-"Motor cell, and the motors that it makes",own motors,bearings for motor A15,33.48,14.06,18.65,
-"Motor cell, and the motors that it makes",own motors,magnets for motor A15,33.48,133.92,177.58,
-"Motor cell, and the motors that it makes",own motors,shaft for motor A15,33.48,18.75,24.86,
-"Motor cell, and the motors that it makes",own motors,caps for motor A15,33.48,20.09,26.64,
-"Motor cell, and the motors that it makes",own motors,electronics for motor A15,33.48,218.96,290.34,
-"Motor cell, and the motors that it makes",own motors,other for motor A15,33.48,26.78,35.52,
-"Motor cell, and the motors that it makes",own motors,bearings for motor A15L,5.4,2.27,3.01,
-"Motor cell, and the motors that it makes",own motors,magnets for motor A15L,5.4,37.80,50.12,
-"Motor cell, and the motors that it makes",own motors,shaft for motor A15L,5.4,3.02,4.01,
-"Motor cell, and the motors that it makes",own motors,caps for motor A15L,5.4,3.78,5.01,
-"Motor cell, and the motors that it makes",own motors,electronics for motor A15L,5.4,35.32,46.83,
-"Motor cell, and the motors that it makes",own motors,other for motor A15L,5.4,4.32,5.73,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M36G,4.32,0.91,1.20,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M36G,4.32,34.56,45.83,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M36G,4.32,2.33,3.09,
-"Motor cell, and the motors that it makes",own motors,caps for motor M36G,4.32,2.59,3.44,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M36G,4.32,28.25,37.46,
-"Motor cell, and the motors that it makes",own motors,other for motor M36G,4.32,21.60,28.64,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M36P,14.04,2.95,3.91,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M36P,14.04,112.32,148.94,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M36P,14.04,7.58,10.05,
-"Motor cell, and the motors that it makes",own motors,caps for motor M36P,14.04,8.42,11.17,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M36P,14.04,91.82,121.76,
-"Motor cell, and the motors that it makes",own motors,other for motor M36P,14.04,81.43,107.98,
-"Motor cell, and the motors that it makes",own motors,bearings for motor M36F,8.64,1.81,2.41,
-"Motor cell, and the motors that it makes",own motors,magnets for motor M36F,8.64,69.12,91.65,
-"Motor cell, and the motors that it makes",own motors,shaft for motor M36F,8.64,4.67,6.19,
-"Motor cell, and the motors that it makes",own motors,caps for motor M36F,8.64,5.18,6.87,
-"Motor cell, and the motors that it makes",own motors,electronics for motor M36F,8.64,56.51,74.93,
-"Motor cell, and the motors that it makes",own motors,other for motor M36F,8.64,6.91,9.17,
-"Motor cell, and the motors that it makes",own motors,bearings for motor A15G,4.32,1.81,2.41,
-"Motor cell, and the motors that it makes",own motors,magnets for motor A15G,4.32,17.28,22.91,
-"Motor cell, and the motors that it makes",own motors,shaft for motor A15G,4.32,2.42,3.21,
-"Motor cell, and the motors that it makes",own motors,caps for motor A15G,4.32,3.89,5.16,
-"Motor cell, and the motors that it makes",own motors,electronics for motor A15G,4.32,28.25,37.46,
-"Motor cell, and the motors that it makes",own motors,other for motor A15G,4.32,10.80,14.32,
+"Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",188.301,828.52,1098.62,
+"Motor cell, and the motors that it makes",own motors,enamelled copper wire,6.792,141.28,187.34,
+"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-3,-80.40,-106.61,we print the exhaust filter V120 for the cabinet power
+"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D1
+"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D2
+"Motor cell, and the motors that it makes",own motors,ring magnet 22 x 6 x 1.6,295,295.00,391.17,
+"Motor cell, and the motors that it makes",own motors,ball bearing 625ZZ,295,33.51,44.44,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 16 mm,165,128.70,170.66,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 35,580,17.40,23.07,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 2.5,163,65.20,86.46,
+"Motor cell, and the motors that it makes",own motors,encoder board with ABZ lines,168,708.96,940.08,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 8,326,9.78,12.97,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 12,290,8.70,11.54,
+"Motor cell, and the motors that it makes",own motors,loose wires of a motor,135,135.00,179.01,
+"Motor cell, and the motors that it makes",own motors,"plug housing 8 ways, tail of the motor",336,63.84,84.65,
+"Motor cell, and the motors that it makes",own motors,pin for the plug housing,1833,54.99,72.92,
+"Motor cell, and the motors that it makes",own motors,"lining of the brake, 1 mm",146,36.50,48.40,
+"Motor cell, and the motors that it makes",own motors,spring of the brake M42B,438,35.04,46.46,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 30,292,11.68,15.49,
+"Motor cell, and the motors that it makes",own motors,loose wires of a motor with brake,78,93.60,124.11,
+"Motor cell, and the motors that it makes",own motors,ring magnet 32 x 9 x 2,30,75.00,99.45,
+"Motor cell, and the motors that it makes",own motors,ball bearing 608ZZ,15,2.33,3.09,
+"Motor cell, and the motors that it makes",own motors,ball bearing 688ZZ,15,2.10,2.78,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 60,60,1.80,2.39,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 8,80,2.40,3.18,
+"Motor cell, and the motors that it makes",own motors,"lining of the brake, 1.25 mm",10,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,spring of the brake M57B,30,2.40,3.18,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 30,104,3.12,4.14,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 10,30,0.90,1.19,
+"Motor cell, and the motors that it makes",own motors,"block magnet 1/4 x 1/8 x 1/16 inch, N42SH",660,165.00,218.79,
+"Motor cell, and the motors that it makes",own motors,ball bearing 693ZZ,41,7.84,10.40,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR52ZZ,41,11.17,14.81,
+"Motor cell, and the motors that it makes",own motors,tie rod M1.6 with nut,164,24.60,32.62,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 4 x 2,41,16.40,21.75,
+"Motor cell, and the motors that it makes",own motors,drive board of the actuators and the gripper,41,261.99,347.40,
+"Motor cell, and the motors that it makes",own motors,cable with 4 wires,36,14.40,19.09,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 12,15,0.45,0.60,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 5,10,0.40,0.53,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR85ZZ,17,3.01,4.00,
+"Motor cell, and the motors that it makes",own motors,"bush 6 x 10 x 10, copper alloy with graphite",10,9.13,12.11,
+"Motor cell, and the motors that it makes",own motors,resistor 10 ohm 2 W with leads,5,1.54,2.04,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 4,6,0.24,0.32,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 6,24,0.72,0.95,
+"Motor cell, and the motors that it makes",own motors,cable with 6 wires,7,4.20,5.57,
+"Motor cell, and the motors that it makes",own motors,brass insert M4 x 8 for heat,84,5.04,6.68,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 10,84,2.52,3.34,
+"Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 8,42,0.29,0.38,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6801ZZ,21,3.42,4.54,
+"Motor cell, and the motors that it makes",own motors,"washer M3, for own motors",84,0.13,0.18,
+"Motor cell, and the motors that it makes",own motors,nut DIN 934 M3,103,1.03,1.37,
+"Motor cell, and the motors that it makes",own motors,"sealing washer G1/8, for own motors",42,0.66,0.87,
+"Motor cell, and the motors that it makes",own motors,push-in fitting G1/8 for hose 6,15,26.40,35.01,
+"Motor cell, and the motors that it makes",own motors,"silencer G1/8, flat",15,34.50,45.75,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 12,211,6.33,8.39,
+"Motor cell, and the motors that it makes",own motors,rubber washer 12 x 4.3 x 3,84,4.20,5.57,
+"Motor cell, and the motors that it makes",own motors,"filter mat G3, one piece",30,16.50,21.88,
+"Motor cell, and the motors that it makes",own motors,nut DIN 934 M4,120,1.20,1.59,
+"Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 6,19,0.13,0.17,
+"Motor cell, and the motors that it makes",own motors,pin 3 x 32,10,3.18,4.21,
+"Motor cell, and the motors that it makes",own motors,pin 2.5 x 16,10,3.18,4.21,
+"Motor cell, and the motors that it makes",own motors,"block magnet 22.5 x 9 x 3, N42SH",96,182.40,241.86,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6902ZZ,3,0.85,1.13,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6901ZZ,3,0.63,0.84,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 24 mm,3,2.34,3.10,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 60,12,0.48,0.64,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 16,6,0.18,0.24,
+"Motor cell, and the motors that it makes",own motors,hose tail G1/8 for hose 6 inside,12,24.00,31.82,
+"Motor cell, and the motors that it makes",own motors,hose clip for 9 mm,12,4.80,6.36,
+"Motor cell, and the motors that it makes",own motors,"silicone hose 6 x 9, 300 mm",6,9.36,12.41,
+"Motor cell, and the motors that it makes",own motors,"foam strip 3 x 10 mm, roll of 10 m",2,16.60,22.01,
+"Motor cell, and the motors that it makes",own motors,rivet nut M4,16,1.60,2.12,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR115ZZ,44,14.93,19.80,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 16,20,0.60,0.80,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 1.5,44,17.60,23.34,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 5,10,0.30,0.40,
+"Motor cell, and the motors that it makes",own motors,"block magnet 12 x 5 x 2, N42SH",312,312.00,413.71,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR95ZZ,39,13.23,17.55,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 9 mm,39,30.42,40.34,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 20,156,6.24,8.27,
+"Motor cell, and the motors that it makes",own motors,drive board of the pumps and fans,39,239.46,317.52,
+"Motor cell, and the motors that it makes",own motors,"block magnet 16 x 2.8 x 1.5, N42SH",48,28.80,38.19,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 8 mm,6,4.68,6.21,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 20,24,0.96,1.27,
+"Motor cell, and the motors that it makes",own motors,ring magnet of the angle sensor 10 x 5 x 4,6,9.00,11.93,
+"Motor cell, and the motors that it makes",own motors,drive board of the gear motors M20G,6,38.34,50.84,
+"Motor cell, and the motors that it makes",own motors,"retaining compound 638, 50 ml",2,150.94,200.15,
+"Motor cell, and the motors that it makes",own motors,"activator SF 7649, 52 ml",1,22.99,30.48,
+"Motor cell, and the motors that it makes",own motors,"epoxy DP420, 50 ml, for motors",3,130.50,173.04,
+"Motor cell, and the motors that it makes",own motors,"thread lock 243, 10 ml, for motors",1,12.00,15.91,
+"Motor cell, and the motors that it makes",own motors,"casting epoxy for coils, 500 g",1,30.00,39.78,
+"Motor cell, and the motors that it makes",own motors,"PTFE foil 0.1 mm, one side etched or bare, 300 x 1000",1,15.00,19.89,
+"Motor cell, and the motors that it makes",own motors,"PET film 0.05 mm, A4, 25 sheets",1,10.00,13.26,
+"Motor cell, and the motors that it makes",own motors,USB to SPI adapter,1,4.00,5.30,
+"Motor cell, and the motors that it makes",own motors,"Header with six spring tips, 2 x 3, pitch 2.54 mm",1,1.98,2.63,
+"Motor cell, and the motors that it makes",own motors,"hand crimp tool for Micro-Fit pins, 0.1 to 0.5 mm2",1,35.00,46.41,
+"Motor cell, and the motors that it makes",own motors,"silicone sealant, neutral, 300 ml",1,8.00,10.61,
+"Motor cell, and the motors that it makes",own motors,"grease for plastic, 100 g",1,12.00,15.91,
+"Motor cell, and the motors that it makes",own motors,"casting polyurethane 70 Shore A, 1 kg, with primer for metal",1,45.00,59.67,
+"Motor cell, and the motors that it makes",own motors,"machine tap M8, spare for wheels of the worm gear",1,9.00,11.93,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 45x10, stock for own motors",14.19,89.65,118.88,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 6, stock for own motors",15.217,74.78,99.16,
+"Motor cell, and the motors that it makes",own motors,"PETG, stock for own motors",1.757,24.60,32.62,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 45x3, stock for own motors",3.453,9.51,12.62,
+"Motor cell, and the motors that it makes",own motors,"C45 square 8, stock for own motors",0.694,0.91,1.20,
+"Motor cell, and the motors that it makes",own motors,"S235 sheet 1 mm, stock for own motors",2.821,2.10,2.78,
+"Motor cell, and the motors that it makes",own motors,"C45 round 5, stock for own motors",11.972,4.80,6.36,
+"Motor cell, and the motors that it makes",own motors,"S235 round 45, stock for own motors",0.694,22.51,29.85,
+"Motor cell, and the motors that it makes",own motors,"11SMn30 round 45, stock for own motors",1.989,64.57,85.62,
+"Motor cell, and the motors that it makes",own motors,"wire 0.15, stock for own motors",1.567,32.58,43.21,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x10, stock for own motors",1.842,15.52,20.58,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 10, stock for own motors",1.578,21.54,28.56,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 60x5, stock for own motors",0.307,1.88,2.49,
+"Motor cell, and the motors that it makes",own motors,"C45 square 12, stock for own motors",0.05,0.15,0.19,
+"Motor cell, and the motors that it makes",own motors,"C45 round 6, stock for own motors",0.98,0.57,0.75,
+"Motor cell, and the motors that it makes",own motors,"S235 round 60, stock for own motors",0.055,3.17,4.21,
+"Motor cell, and the motors that it makes",own motors,"11SMn30 round 60, stock for own motors",0.146,8.44,11.19,
+"Motor cell, and the motors that it makes",own motors,"wire 0.2, stock for own motors",0.254,5.29,7.02,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x20, stock for own motors",2.272,12.76,16.92,
+"Motor cell, and the motors that it makes",own motors,"POM-C round 10, stock for own motors",0.378,0.90,1.20,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 4, stock for own motors",3.333,7.28,9.65,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 12x10, stock for own motors",0.468,9.88,13.11,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 6 h8, stock for own motors",2.141,10.52,13.95,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x30, stock for own motors",0.195,2.87,3.81,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 25x10, stock for own motors",0.195,0.68,0.91,
+"Motor cell, and the motors that it makes",own motors,"C45 round 10, stock for own motors",0.252,0.40,0.54,
+"Motor cell, and the motors that it makes",own motors,"POM-C round 20, stock for own motors",0.07,0.67,0.89,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 50x2, stock for own motors",0.088,0.18,0.24,
+"Motor cell, and the motors that it makes",own motors,"polyurethane 70 Shore A, cast, stock for own motors",0.1,3.00,3.98,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 40x3, stock for own motors",0.798,1.95,2.59,
+"Motor cell, and the motors that it makes",own motors,"ASA, stock for own motors",5.8,127.96,169.67,
+"Motor cell, and the motors that it makes",own motors,"C45 round 30, stock for own motors",0.433,6.24,8.28,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 30x8, stock for own motors",0.861,2.90,3.85,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 18, stock for own motors",0.546,24.15,32.02,
+"Motor cell, and the motors that it makes",own motors,"NBR-PA sheet 1 mm, stock for own motors",0.924,3.02,4.00,
+"Motor cell, and the motors that it makes",own motors,"POM-C flat 45x10, stock for own motors",0.945,12.92,17.13,
+"Motor cell, and the motors that it makes",own motors,"NBR sheet 0.5 mm, stock for own motors",0.924,1.26,1.67,
+"Motor cell, and the motors that it makes",own motors,"POM-C flat 45x15, stock for own motors",0.945,19.38,25.70,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 12x4, stock for own motors",0.195,0.19,0.25,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x25, stock for own motors",0.27,3.32,4.40,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 22x10, stock for own motors",0.13,5.03,6.67,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 20x10, stock for own motors",0.38,13.38,17.74,
+"Motor cell, and the motors that it makes",own motors,"glass fibre with epoxy, stock for own motors",0.15,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,"epoxy, filled, stock for own motors",0.15,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x20, stock for own motors",0.195,3.29,4.36,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x12, stock for own motors",0.195,1.97,2.61,
+"Motor cell, and the motors that it makes",own motors,"C45 round 16, stock for own motors",0.337,1.38,1.83,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 40x10, stock for own motors",3.198,17.96,23.81,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x10, stock for own motors",0.3,0.84,1.12,
 "Motor cell, and the motors that it makes",cell Motors,strip coil,2,0.00,0.00,
-"Motor cell, and the motors that it makes",cell Motors,set screw M4x12,7,0.35,0.46,
-"Motor cell, and the motors that it makes",cell Motors,dowel pin 4x12,10,1.00,1.33,
+"Motor cell, and the motors that it makes",cell Motors,set screw M4x12,8,0.40,0.53,
+"Motor cell, and the motors that it makes",cell Motors,dowel pin 4x12,26,2.60,3.45,
 "Motor cell, and the motors that it makes",cell Motors,felt disc 20x2,2,0.20,0.27,
 "Motor cell, and the motors that it makes",cell Motors,compression spring 1.1x10x10,2,0.30,0.40,
 "Motor cell, and the motors that it makes",cell Motors,bearing 688,10,3.00,3.98,
@@ -452,9 +524,10 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,beam bender with mirror 25 mm,3,210.00,278.46,
 "Motor cell, and the motors that it makes",cell Motors,collimator of the laser cutting head,1,0.00,0.00,
 "Motor cell, and the motors that it makes",cell Motors,beam delivery,1,0.00,0.00,
-"Motor cell, and the motors that it makes",cell Motors,Actuonix L12-30-50-12-I,4,320.00,424.32,
 "Motor cell, and the motors that it makes",cell Motors,rail MGN9,2,16.00,21.22,
 "Motor cell, and the motors that it makes",cell Motors,block MGN9C,3,10.80,14.32,
+"Motor cell, and the motors that it makes",cell Motors,Actuonix L12-30-50-12-I,4,320.00,424.32,
+"Motor cell, and the motors that it makes",cell Motors,bearing 693,3,0.60,0.80,
 "Motor cell, and the motors that it makes",cell Motors,electromagnet 60 mm,1,67.64,89.69,
 "Motor cell, and the motors that it makes",cell Motors,blind rivet 3.2x6,6,0.90,1.19,
 "Motor cell, and the motors that it makes",cell Motors,rivet nut M4,5,0.50,0.66,
@@ -482,7 +555,7 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,grinding wheels CBN,1,193.00,255.92,
 "Motor cell, and the motors that it makes",cell Motors,"small brushless motor with drive, takes the place of M36",2,78.00,103.43,
 "Motor cell, and the motors that it makes",cell Motors,needle set,1,35.88,47.58,
-"Motor cell, and the motors that it makes",cell Motors,magnet 12x5,2,1.00,1.33,
+"Motor cell, and the motors that it makes",cell Motors,magnet 12x5,36,18.00,23.87,
 "Motor cell, and the motors that it makes",cell Motors,wire spool,2,0.00,0.00,
 "Motor cell, and the motors that it makes",cell Motors,felt disc 40x3,2,0.60,0.80,
 "Motor cell, and the motors that it makes",cell Motors,wire guide pulley,1,3.20,4.24,
@@ -492,7 +565,8 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,O-ring 44x3,4,0.80,1.06,
 "Motor cell, and the motors that it makes",cell Motors,felt disc 16x2,2,0.20,0.27,
 "Motor cell, and the motors that it makes",cell Motors,compression spring 0.3x9x12,1,0.15,0.20,
-"Motor cell, and the motors that it makes",cell Motors,load cell FX293X-040B-0010-L,2,40.90,54.23,
+"Motor cell, and the motors that it makes",cell Motors,force button F1 44 N,2,28.18,37.37,
+"Motor cell, and the motors that it makes",cell Motors,set screw M4x12 with a cone,1,0.05,0.07,
 "Motor cell, and the motors that it makes",cell Motors,wire pulley,2,4.00,5.30,
 "Motor cell, and the motors that it makes",cell Motors,dowel pin 3x20,1,0.10,0.13,
 "Motor cell, and the motors that it makes",cell Motors,plain bush 10x12x12,1,0.60,0.80,
@@ -502,7 +576,6 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,syringe 10 ml,1,13.94,18.48,
 "Motor cell, and the motors that it makes",cell Motors,57 mm 2 Nm,1,38.77,51.41,
 "Motor cell, and the motors that it makes",cell Motors,needle thrust ring AXK3552,1,6.00,7.96,
-"Motor cell, and the motors that it makes",cell Motors,load coupling set,1,5.35,7.09,
 "Motor cell, and the motors that it makes",cell Motors,spring plunger M10,1,4.00,5.30,
 "Motor cell, and the motors that it makes",cell Motors,resistors of the leak test,1,0.00,0.00,
 "Motor cell, and the motors that it makes",cell Motors,spring contacts,1,5.30,7.03,
@@ -512,7 +585,7 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,belt roller 3M,3,7.50,9.94,
 "Motor cell, and the motors that it makes",cell Motors,crossed roller ring RU42,1,22.63,30.01,
 "Motor cell, and the motors that it makes",cell Motors,fibre laser 800 W,1,2036.00,2699.74,
-"Motor cell, and the motors that it makes",cell Motors,cabinet 600x400x210,1,112.00,148.51,
+"Motor cell, and the motors that it makes",cell Motors,cabinet 600x400x200,1,112.00,148.51,
 "Motor cell, and the motors that it makes",cell Motors,filter box,1,111.90,148.38,
 "Motor cell, and the motors that it makes",cell Motors,air pump head,1,149.30,197.97,
 "Motor cell, and the motors that it makes",cell Motors,A6-EC400H2A1-M17,1,112.94,149.76,
@@ -523,17 +596,24 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,pressure switch G1/4,2,0.00,0.00,
 "Motor cell, and the motors that it makes",cell Motors,air branch,1,7.00,9.28,
 "Motor cell, and the motors that it makes",cell Motors,"aluminium pipe 50 mm, flexible",2,16.00,21.22,
-"Motor cell, and the motors that it makes",cell Motors,"EN AW-6082-T6, stock",126.492,657.76,872.19,
-"Motor cell, and the motors that it makes",cell Motors,"PETG, stock",2.4,33.60,44.55,
-"Motor cell, and the motors that it makes",cell Motors,"C45 bright, stock",7.579,19.71,26.13,
+"Motor cell, and the motors that it makes",cell Motors,"brass screws M2x12, 6 pieces",1,1.00,1.33,
+"Motor cell, and the motors that it makes",cell Motors,test lead set,1,6.00,7.96,
+"Motor cell, and the motors that it makes",cell Motors,box 400x300x120,1,12.00,15.91,
+"Motor cell, and the motors that it makes",cell Motors,parallel pin 5x20,1,0.10,0.13,
+"Motor cell, and the motors that it makes",cell Motors,parallel pin 5x8,1,0.10,0.13,
+"Motor cell, and the motors that it makes",cell Motors,parallel pin 8x45,1,0.30,0.40,
+"Motor cell, and the motors that it makes",cell Motors,"PTFE foil 0.1 mm, disc",12,0.60,0.80,
+"Motor cell, and the motors that it makes",cell Motors,claw set M4,1,1.50,1.99,
+"Motor cell, and the motors that it makes",cell Motors,"EN AW-6082-T6, stock",139.971,727.85,965.13,
+"Motor cell, and the motors that it makes",cell Motors,"PETG, stock",2.399,33.59,44.54,
+"Motor cell, and the motors that it makes",cell Motors,"C45 bright, stock",22.139,57.56,76.32,
 "Motor cell, and the motors that it makes",cell Motors,"EN AW-5754-H22, stock",3.899,20.27,26.88,
-"Motor cell, and the motors that it makes",cell Motors,"bronze, stock",0.001,0.02,0.02,
-"Motor cell, and the motors that it makes",cell Motors,"POM-C, stock",1.858,40.05,53.11,
+"Motor cell, and the motors that it makes",cell Motors,"bronze, stock",0.004,0.08,0.10,
+"Motor cell, and the motors that it makes",cell Motors,"POM-C, stock",0.28,6.03,8.00,
 "Motor cell, and the motors that it makes",cell Motors,"S275JR, stock",16.692,43.40,57.55,
 "Motor cell, and the motors that it makes",cell Motors,"brass CW614N, stock",0.491,5.89,7.81,
 "Motor cell, and the motors that it makes",cell Motors,"GPO-3 glass laminate, stock",0.189,2.84,3.77,
-"Motor cell, and the motors that it makes",cell Motors,"PTFE, stock",2.429,60.72,80.52,
-"Motor cell, and the motors that it makes",cell Motors,"spring steel, stock",0.013,0.26,0.34,
+"Motor cell, and the motors that it makes",cell Motors,"spring steel, stock",0.01,0.21,0.27,
 "Motor cell, and the motors that it makes",cell Motors,first coil of strip,1,63.00,83.54,
 "Motor cell, and the motors that it makes",cell Motors,first wire and powder,1,45.00,59.67,
 "Motor cell, and the motors that it makes",cell Motors,screws and pins,1,18.35,24.33,
@@ -553,6 +633,7 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 "Motor cell, and the motors that it makes",cell Motors,"grease, 400 g",1,10.00,13.26,
 "Motor cell, and the motors that it makes",cell Motors,"aluminium tape 50 mm, 10 m",1,6.00,7.96,
 "Motor cell, and the motors that it makes",cell Motors,"double-sided tape 10 mm, 5 m",1,3.00,3.98,
+"Motor cell, and the motors that it makes",cell Motors,"PTFE spray, 400 ml",1,9.00,11.93,
 "Motor cell, and the motors that it makes",cell Motors,"foam rubber 3 mm, 200 x 300",1,3.00,3.98,
 "Motor cell, and the motors that it makes",cell Motors,"matt black paint, 400 ml",1,18.00,23.87,
 "Motor cell, and the motors that it makes",cell Motors,"braided cord 0.5 mm, 10 m",1,4.00,5.30,
@@ -567,7 +648,6 @@ correction: short actuators taken away at the price of long ones,order,Actuonix 
 Mill cell,cell Mill,levelling foot M16,4,27.68,36.70,
 Mill cell,cell Mill,rail HGR20,4,112.00,148.51,
 Mill cell,cell Mill,tie rod M16,4,110.84,146.97,
-Mill cell,cell Mill,material for our own motor M57,2,63.80,84.60,
 Mill cell,cell Mill,coupling,2,4.57,6.06,
 Mill cell,cell Mill,ball screw 1610,2,78.00,103.43,
 Mill cell,cell Mill,bearing 7001 pair,4,36.00,47.74,
@@ -583,12 +663,10 @@ Mill cell,cell Mill,bearing 7000 pair,3,6.55,8.68,
 Mill cell,cell Mill,retaining ring 26,1,0.10,0.13,
 Mill cell,cell Mill,shaft nut M10 x 0.75,3,9.27,12.29,
 Mill cell,cell Mill,nut 1204,3,0.00,0.00,
-Mill cell,cell Mill,material for our own motor M42B,3,59.10,78.37,
 Mill cell,cell Mill,pulley GT3 24,2,4.20,5.57,
 Mill cell,cell Mill,belt GT3 9 mm,1,0.80,1.06,
 Mill cell,cell Mill,spindle shaft,1,380.00,503.88,
 Mill cell,cell Mill,bearing 7007 hybrid,3,392.10,519.92,
-Mill cell,cell Mill,material for our own motor M60S,1,46.80,62.06,
 Mill cell,cell Mill,magnet,1,0.00,0.00,
 Mill cell,cell Mill,bearing 7003 hybrid,2,169.36,224.57,
 Mill cell,cell Mill,angle sensor,1,4.89,6.48,
@@ -598,7 +676,6 @@ Mill cell,cell Mill,suction nozzle,1,5.35,7.10,
 Mill cell,cell Mill,dowel pin 3x20,4,0.40,0.53,
 Mill cell,cell Mill,dowel pin 5x24,4,0.60,0.80,
 Mill cell,cell Mill,worm set 30:1,2,41.40,54.90,
-Mill cell,cell Mill,material for our own motor M42,4,60.00,79.56,
 Mill cell,cell Mill,worm of the set,3,0.00,0.00,
 Mill cell,cell Mill,worm set 40:1,1,23.88,31.66,
 Mill cell,cell Mill,needle bearing HK1612,2,10.98,14.56,
@@ -612,10 +689,8 @@ Mill cell,cell Mill,air inlet set,1,16.25,21.55,
 Mill cell,cell Mill,air hose 10 m,1,34.17,45.31,
 Mill cell,cell Mill,valve 3/2 G1/4 24 V,1,0.00,0.00,
 Mill cell,cell Mill,radiator 120 mm,1,28.88,38.29,
-Mill cell,cell Mill,brass insert M4,6,0.72,0.95,
-Mill cell,cell Mill,material for our own motor M36F,1,20.30,26.92,
-Mill cell,cell Mill,PETG,1,0.00,0.00,
-Mill cell,cell Mill,material for our own motor M36P,1,25.70,34.08,
+Mill cell,cell Mill,brass insert M4,9,1.08,1.43,
+Mill cell,cell Mill,silicone hose 6 x 9,1,6.03,8.00,
 Mill cell,cell Mill,valve set,1,32.13,42.60,
 Mill cell,cell Mill,shuttle valve 6 mm,1,13.53,17.94,
 Mill cell,cell Mill,pressure switch G1/4,1,0.00,0.00,
@@ -627,10 +702,8 @@ Mill cell,cell Mill,felt strip,1,2.00,2.65,
 Mill cell,cell Mill,filter panel,1,81.27,107.76,
 Mill cell,cell Mill,PT1000 4x30,1,0.00,0.00,
 Mill cell,cell Mill,blind rivet 3.2x8,3,0.27,0.36,
-Mill cell,cell Mill,material for our own motor M60F,1,50.50,66.96,
 Mill cell,cell Mill,drive 48 V 40 A,1,149.00,197.57,
 Mill cell,cell Mill,blind rivet 3.2x6,1,0.24,0.32,
-Mill cell,cell Mill,cabinet flat,1,112.00,148.51,
 Mill cell,cell Mill,hatch with lock,2,343.80,455.88,
 Mill cell,cell Mill,hatch hinge,2,33.90,44.95,
 Mill cell,cell Mill,S275,2,0.00,0.00,
@@ -640,20 +713,24 @@ Mill cell,cell Mill,radius actuator,2,15.20,20.16,
 Mill cell,cell Mill,dowel pin 3x10,2,0.20,0.27,
 Mill cell,cell Mill,dowel pin 5x32,2,0.40,0.53,
 Mill cell,cell Mill,dowel pin 3x16,2,0.20,0.27,
-Mill cell,cell Mill,rivet nut M4,8,0.80,1.06,
-Mill cell,cell Mill,foam strip 25x20,2,1.20,1.59,
+Mill cell,cell Mill,rivet nut M4,16,1.60,2.12,
+Mill cell,cell Mill,foam strip 25x20,4,2.40,3.18,
 Mill cell,cell Mill,receiver of the infrared touch probe,1,0.00,0.00,
 Mill cell,cell Mill,blind rivet 3.2x6,6,0.54,0.72,
 Mill cell,cell Mill,blind rivet 3.2x8,2,0.12,0.16,
 Mill cell,cell Mill,blind rivet 3.2x8,1,0.12,0.16,
 Mill cell,cell Mill,blind rivet 3.2x6,1,0.15,0.20,
 Mill cell,cell Mill,blind rivet 3.2x6,2,0.24,0.32,
-Mill cell,cell Mill,"mineral casting, stock",192.684,215.81,286.16,
-Mill cell,cell Mill,"S275JR, stock",201.309,523.40,694.03,
-Mill cell,cell Mill,"EN AW-6082-T6, stock",42.904,223.10,295.83,
+Mill cell,cell Mill,long nut M16,4,4.80,6.36,
+Mill cell,cell Mill,sealing strip 9x3,1,3.00,3.98,
+Mill cell,cell Mill,metal switch I1,2,13.36,17.72,
+Mill cell,cell Mill,"epoxy resin with its hardener, for mineral casting",15.367,173.14,229.59,
+Mill cell,cell Mill,"dry quartz sand 0.7 to 1.2 mm, for mineral casting",176.717,41.99,55.68,
+Mill cell,cell Mill,"S275JR, stock",232.79,605.25,802.57,
+Mill cell,cell Mill,"EN AW-6082-T6, stock",43.001,223.61,296.50,
 Mill cell,cell Mill,"C45 bright, stock",19.318,50.23,66.60,
 Mill cell,cell Mill,"POM-C, stock",0.029,0.62,0.82,
-Mill cell,cell Mill,"PETG, stock",0.726,10.16,13.47,
+Mill cell,cell Mill,"PETG, stock",0.79,11.06,14.67,
 Mill cell,cell Mill,Spindle: grinding,1,156.25,207.19,
 Mill cell,cell Mill,Spindle nut: grinding,1,62.50,82.87,
 Mill cell,cell Mill,Spindle spacer inner: grinding,1,31.25,41.44,
@@ -671,7 +748,7 @@ Mill cell,cell Mill,boards and keys of the pallets,1,31.70,42.03,
 Mill cell,cell Mill,lifting table at the hatch,1,265.00,351.39,
 Mill cell,cell Mill,control and safety,1,393.40,521.65,
 Mill cell,cell Mill,cables,1,97.24,128.94,
-Mill cell,cell Mill,chip bins,2,20.80,27.58,
+Mill cell,cell Mill,chip bins,1,10.80,14.32,
 Mill cell,cell Mill,class D fire extinguisher,1,203.30,269.58,
 Mill cell,cell Mill,screws and pins,1,18.35,24.33,
 Mill cell,cell Mill,drive of the spindle,1,229.00,303.65,
@@ -683,10 +760,14 @@ Mill cell,cell Mill,O-ring 64 x 2.5,2,1.20,1.59,
 Mill cell,cell Mill,O-ring 8 x 2,1,0.20,0.27,
 Mill cell,cell Mill,wave spring 35,1,3.39,4.50,
 Mill cell,cell Mill,"epoxy with steel, 283 g",2,39.98,53.01,
+Mill cell,cell Mill,mould for the bed,1,45.00,59.67,
+Mill cell,cell Mill,hard washer M16,4,1.60,2.12,
+Mill cell,cell Mill,nut M16,4,1.60,2.12,
+Mill cell,cell Mill,anchor screws M6x40 in the bed,42,3.36,4.46,
 Mill cell,cell Mill,"felt strip 14 x 2, self adhesive, 10 m",1,8.00,10.61,
 Mill cell,cell Mill,"rubber strip 20 x 3, 10 m",1,14.00,18.56,
 Mill cell,cell Mill,rubber foot 20 x 10 mm,4,1.60,2.12,
-Mill cell,cell Mill,rubber washer M4,2,0.20,0.27,
+Mill cell,cell Mill,screw ISO 10642 M2.5 x 10,4,0.32,0.42,
 Mill cell,cell Mill,"glass fibre roving, 20 m",1,5.00,6.63,
 Mill cell,cell Mill,"contact glue, 30 ml",1,5.00,6.63,
 Mill cell,cell Mill,nut M12,1,0.10,0.13,
@@ -695,8 +776,9 @@ Mill cell,cell Mill,O-ring 20 x 2.5,2,0.60,0.80,
 Mill cell,cell Mill,wave spring 30,2,3.00,3.98,
 Mill cell,cell Mill,ring magnet of the angle sensor,1,2.00,2.65,
 Mill cell,cell Mill,wire mesh 230 x 176,1,5.00,6.63,
-Mill cell,cell Mill,wire ring 12 mm,2,0.20,0.27,
+Mill cell,cell Mill,wire ring 12 mm,4,0.40,0.53,
 Mill cell,cell Mill,"coolant with inhibitor, 1 l",1,8.00,10.61,
+Mill cell,cell Mill,strap loop,1,1.00,1.33,
 Mill cell,cell Mill,cutter E10,4,56.00,74.26,
 Mill cell,cell Mill,cutter E10L,2,38.00,50.39,
 Mill cell,cell Mill,cutter E10M,1,24.00,31.82,
@@ -732,24 +814,21 @@ Mill cell,cell Mill,cutter P,1,219.39,290.91,
 Mill cell,cell Mill,CL57E-4A,3,340.77,451.86,
 Gauge cell,cell Gauge,rubber foot low,6,7.56,10.02,
 Gauge cell,cell Gauge,rail HGR15 long,2,84.36,111.86,
-Gauge cell,cell Gauge,material for our own motor M57,1,31.90,42.30,
 Gauge cell,cell Gauge,coupling,2,4.57,6.06,
-Gauge cell,cell Gauge,ball screw 1210,1,46.00,61.00,
+Gauge cell,cell Gauge,ball screw 1610,1,46.00,61.00,
 Gauge cell,cell Gauge,bearing 7000 pair,1,2.18,2.89,
 Gauge cell,cell Gauge,shaft nut M10 x 0.75,1,3.09,4.10,
 Gauge cell,cell Gauge,bearing 6000,5,5.60,7.43,
 Gauge cell,cell Gauge,retaining ring 10,1,0.05,0.07,
 Gauge cell,cell Gauge,block HGH15CA,8,94.40,125.17,
-Gauge cell,cell Gauge,nut 1210,1,0.00,0.00,
+Gauge cell,cell Gauge,nut 1610,1,0.00,0.00,
 Gauge cell,cell Gauge,glass scale 1 m,1,215.00,285.09,
 Gauge cell,cell Gauge,reading head,2,0.00,0.00,
 Gauge cell,cell Gauge,rail HGR15,2,24.00,31.82,
 Gauge cell,cell Gauge,own screw 8 x 2,2,20.00,26.52,
 Gauge cell,cell Gauge,bearing 696 pair,2,13.54,17.95,
-Gauge cell,cell Gauge,material for our own motor M42B,1,19.70,26.12,
 Gauge cell,cell Gauge,pulley GT3 20,4,5.60,7.43,
 Gauge cell,cell Gauge,belt GT3 9 mm,4,8.00,10.61,
-Gauge cell,cell Gauge,material for our own motor M42,2,30.00,39.78,
 Gauge cell,cell Gauge,ball screw 1204,1,24.00,31.82,
 Gauge cell,cell Gauge,rail MGN12,4,32.00,42.43,
 Gauge cell,cell Gauge,block MGN12H,5,60.00,79.56,
@@ -758,7 +837,6 @@ Gauge cell,cell Gauge,glass scale 370,1,111.00,147.19,
 Gauge cell,cell Gauge,slip ring 12 wires,1,24.95,33.08,
 Gauge cell,cell Gauge,bearing 6005,2,4.18,5.54,
 Gauge cell,cell Gauge,worm set 40:1,1,23.88,31.66,
-Gauge cell,cell Gauge,material for our own motor M42P,3,30.60,40.58,
 Gauge cell,cell Gauge,worm of the set,1,0.00,0.00,
 Gauge cell,cell Gauge,camera with ring light,1,59.00,78.23,
 Gauge cell,cell Gauge,dowel pin 3x10,4,0.40,0.53,
@@ -779,8 +857,6 @@ Gauge cell,cell Gauge,nut M3 thin,1,0.04,0.05,
 Gauge cell,cell Gauge,shim ring 3x6x0.5,2,0.20,0.27,
 Gauge cell,cell Gauge,compression spring 0.457x4.57x38.1,1,8.04,10.66,
 Gauge cell,cell Gauge,screw M3x35,1,0.06,0.08,
-Gauge cell,cell Gauge,material for our own motor M36,2,38.80,51.45,
-Gauge cell,cell Gauge,shaft collet,2,27.36,36.28,
 Gauge cell,cell Gauge,cone cutter,1,39.65,52.58,
 Gauge cell,cell Gauge,nylon brush,1,3.50,4.64,
 Gauge cell,cell Gauge,pulley GT3 80,1,4.80,6.36,
@@ -790,15 +866,12 @@ Gauge cell,cell Gauge,retaining ring 8,1,0.05,0.07,
 Gauge cell,cell Gauge,bearing 685 pair,2,2.02,2.68,
 Gauge cell,cell Gauge,coupling small,1,1.60,2.12,
 Gauge cell,cell Gauge,filter box,1,85.99,114.02,
-Gauge cell,cell Gauge,material for our own motor M36F,1,20.30,26.92,
-Gauge cell,cell Gauge,control box,1,55.86,74.07,
 Gauge cell,cell Gauge,card C1,1,0.00,0.00,
 Gauge cell,cell Gauge,board spacer M3x12,4,0.60,0.80,
 Gauge cell,cell Gauge,terminal rail,1,1.00,1.33,
 Gauge cell,cell Gauge,blind rivet 3.2x6,1,0.06,0.08,
-Gauge cell,cell Gauge,hose 28 mm,1,63.03,83.58,
-Gauge cell,cell Gauge,air pump head,1,18.00,23.87,
-Gauge cell,cell Gauge,material for our own motor M36P,1,25.70,34.08,
+Gauge cell,cell Gauge,hose 32 mm,1,63.03,83.58,
+Gauge cell,cell Gauge,silencer G1/8,1,2.60,3.45,
 Gauge cell,cell Gauge,valve 24 V 5 mm hose,2,0.00,0.00,
 Gauge cell,cell Gauge,acceleration sensor on a board,1,0.00,0.00,
 Gauge cell,cell Gauge,ball knob 20,1,1.99,2.64,
@@ -815,14 +888,16 @@ Gauge cell,cell Gauge,blind rivet 3.2x6,2,0.30,0.40,
 Gauge cell,cell Gauge,blind rivet 3.2x6,4,0.48,0.64,
 Gauge cell,cell Gauge,blind rivet 3.2x6,2,0.42,0.56,
 Gauge cell,cell Gauge,foam strip 25x20,4,2.40,3.18,
-Gauge cell,cell Gauge,PETG,1,0.00,0.00,
-Gauge cell,cell Gauge,"EN AW-6082-T6, stock",60.435,314.26,416.71,
-Gauge cell,cell Gauge,"C45 bright, stock",0.634,1.65,2.18,
-Gauge cell,cell Gauge,"PETG, stock",0.474,6.63,8.79,
+Gauge cell,cell Gauge,set screw M3x4,3,0.15,0.20,
+Gauge cell,cell Gauge,set screw M3x3,2,0.10,0.13,
+Gauge cell,cell Gauge,rivet nut M4,4,0.40,0.53,
+Gauge cell,cell Gauge,"EN AW-6082-T6, stock",60.545,314.84,417.47,
+Gauge cell,cell Gauge,"C45 bright, stock",0.692,1.80,2.39,
+Gauge cell,cell Gauge,"PETG, stock",0.576,8.07,10.70,
 Gauge cell,cell Gauge,"POM-C, stock",0.11,2.37,3.15,
 Gauge cell,cell Gauge,"polyurethane, stock",0.008,0.20,0.26,
-Gauge cell,cell Gauge,"S275JR, stock",2.674,6.95,9.22,
-Gauge cell,cell Gauge,"EN AW-5754-H22, stock",13.167,68.47,90.79,
+Gauge cell,cell Gauge,"S275JR, stock",2.67,6.94,9.21,
+Gauge cell,cell Gauge,"EN AW-5754-H22, stock",14.051,73.06,96.88,
 Gauge cell,cell Gauge,Housing back: cutting and folding,1,75.00,99.45,
 Gauge cell,cell Gauge,Housing front: cutting and folding,1,75.00,99.45,
 Gauge cell,cell Gauge,master plate,1,238.30,315.99,
@@ -846,7 +921,6 @@ Gauge cell,cell Gauge,nut M8,6,0.30,0.40,
 Gauge cell,cell Gauge,washer M5,8,0.16,0.21,
 Gauge cell,cell Gauge,"tin solder, 50 g",1,5.00,6.63,
 Gauge cell,cell Gauge,"contact glue, 30 ml",1,5.00,6.63,
-Gauge cell,cell Gauge,"foam rubber 3 mm, 200 x 300",1,3.00,3.98,
 Gauge cell,cell Gauge,"rubber mat 1.5 mm, 400 x 500",2,8.00,10.61,
 Gauge cell,cell Gauge,plain bush of the wrist worm,1,0.60,0.80,
 Gauge cell,cell Gauge,set screw M5x16,1,0.06,0.08,
@@ -857,10 +931,8 @@ Lathe cell with our own linear units and screws,cell Lathe,bearing 6010,1,4.28,5
 Lathe cell with our own linear units and screws,cell Lathe,spindle nut M50 x 1.5,1,20.00,26.52,
 Lathe cell with our own linear units and screws,cell Lathe,collet nut ER40,1,28.59,37.91,
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 80,1,28.81,38.20,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M60F,1,50.50,66.96,
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 20,1,27.25,36.13,
 Lathe cell with our own linear units and screws,cell Lathe,belt GT3 9 mm,1,14.43,19.13,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M57,1,31.90,42.30,
 Lathe cell with our own linear units and screws,cell Lathe,coupling,1,2.29,3.03,
 Lathe cell with our own linear units and screws,cell Lathe,ball screw 1610,1,46.00,61.00,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 7001 pair,2,18.00,23.87,
@@ -873,11 +945,10 @@ Lathe cell with our own linear units and screws,cell Lathe,glass scale,1,148.00,
 Lathe cell with our own linear units and screws,cell Lathe,reading head,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,rail HGR15,2,24.00,31.82,
 Lathe cell with our own linear units and screws,cell Lathe,block HGH15CA,4,47.20,62.59,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M42,4,60.00,79.56,
 Lathe cell with our own linear units and screws,cell Lathe,ball screw 1204,1,24.00,31.82,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 688 pair,1,0.60,0.80,
 Lathe cell with our own linear units and screws,cell Lathe,nut M8 x 1 thin,1,0.15,0.20,
-Lathe cell with our own linear units and screws,cell Lathe,coupling small,2,3.20,4.24,
+Lathe cell with our own linear units and screws,cell Lathe,coupling small,1,1.60,2.12,
 Lathe cell with our own linear units and screws,cell Lathe,nut 1204,1,12.00,15.91,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 6005,2,4.18,5.54,
 Lathe cell with our own linear units and screws,cell Lathe,worm set 40:1,2,47.76,63.33,
@@ -885,7 +956,6 @@ Lathe cell with our own linear units and screws,cell Lathe,worm of the set,2,0.0
 Lathe cell with our own linear units and screws,cell Lathe,segment hose,1,10.55,13.99,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 7004 P5,2,74.18,98.36,
 Lathe cell with our own linear units and screws,cell Lathe,own nut M20 x 1,1,0.30,0.40,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M60S,1,46.80,62.06,
 Lathe cell with our own linear units and screws,cell Lathe,magnet,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 6002,1,1.44,1.91,
 Lathe cell with our own linear units and screws,cell Lathe,inductive sensor M8,2,0.00,0.00,
@@ -904,7 +974,6 @@ Lathe cell with our own linear units and screws,cell Lathe,drill sleeve,1,15.99,
 Lathe cell with our own linear units and screws,cell Lathe,touch probe,1,57.02,75.61,
 Lathe cell with our own linear units and screws,cell Lathe,rail MGN12,1,8.00,10.61,
 Lathe cell with our own linear units and screws,cell Lathe,block MGN12H,1,12.00,15.91,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M42P,1,10.20,13.53,
 Lathe cell with our own linear units and screws,cell Lathe,own screw 8 x 2,1,10.00,13.26,
 Lathe cell with our own linear units and screws,cell Lathe,diameter gauge,1,795.10,1054.30,
 Lathe cell with our own linear units and screws,cell Lathe,fixed centre,1,20.95,27.78,
@@ -912,18 +981,14 @@ Lathe cell with our own linear units and screws,cell Lathe,diamond dresser,1,32.
 Lathe cell with our own linear units and screws,cell Lathe,planetary gearbox 10:1,1,22.17,29.40,
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 24,2,4.20,5.57,
 Lathe cell with our own linear units and screws,cell Lathe,belt GT3 long,2,18.00,23.87,
-Lathe cell with our own linear units and screws,cell Lathe,pump head,1,162.00,214.81,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M36P,1,25.70,34.08,
 Lathe cell with our own linear units and screws,cell Lathe,coolant filter,1,39.54,52.43,
 Lathe cell with our own linear units and screws,cell Lathe,clinch stud M6x16,2,0.60,0.80,
 Lathe cell with our own linear units and screws,cell Lathe,nut M6,2,0.10,0.13,
 Lathe cell with our own linear units and screws,cell Lathe,radiator 120 mm,1,28.88,38.29,
-Lathe cell with our own linear units and screws,cell Lathe,material for our own motor M36F,1,20.30,26.92,
-Lathe cell with our own linear units and screws,cell Lathe,cabinet flat,1,116.30,154.21,
 Lathe cell with our own linear units and screws,cell Lathe,seal air set,1,14.25,18.90,
 Lathe cell with our own linear units and screws,cell Lathe,valve 24 V 5 mm hose,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,pressure switch G1/4,1,0.00,0.00,
-Lathe cell with our own linear units and screws,cell Lathe,rivet nut M4,11,1.10,1.46,
+Lathe cell with our own linear units and screws,cell Lathe,rivet nut M4,19,1.90,2.52,
 Lathe cell with our own linear units and screws,cell Lathe,hatch with lock,3,489.90,649.61,
 Lathe cell with our own linear units and screws,cell Lathe,hatch hinge,3,50.85,67.43,
 Lathe cell with our own linear units and screws,cell Lathe,guard lock body,3,0.00,0.00,
@@ -934,16 +999,19 @@ Lathe cell with our own linear units and screws,cell Lathe,blind rivet 3.2x8,1,0
 Lathe cell with our own linear units and screws,cell Lathe,blind rivet 3.2x6,1,0.18,0.24,
 Lathe cell with our own linear units and screws,cell Lathe,blind rivet 3.2x6,2,0.24,0.32,
 Lathe cell with our own linear units and screws,cell Lathe,foam strip 25x20,4,2.40,3.18,
-Lathe cell with our own linear units and screws,cell Lathe,PETG,1,0.00,0.00,
-Lathe cell with our own linear units and screws,cell Lathe,clinch stud M4x12,2,0.60,0.80,
-Lathe cell with our own linear units and screws,cell Lathe,nut M4,2,0.10,0.13,
+Lathe cell with our own linear units and screws,cell Lathe,clinch stud M4x12,6,1.80,2.39,
+Lathe cell with our own linear units and screws,cell Lathe,nut M4,6,0.30,0.40,
+Lathe cell with our own linear units and screws,cell Lathe,silicone hose 6 x 9,3,18.09,23.99,
+Lathe cell with our own linear units and screws,cell Lathe,sealing strip 9x3,1,3.00,3.98,
+Lathe cell with our own linear units and screws,cell Lathe,PU hose 8 x 5.5,1,3.42,4.53,
 Lathe cell with our own linear units and screws,cell Lathe,"EN AW-5754-H22, stock",26.697,138.83,184.08,
-Lathe cell with our own linear units and screws,cell Lathe,"S275JR, stock",114.236,297.01,393.84,
-Lathe cell with our own linear units and screws,cell Lathe,"mineral casting, stock",43.37,48.57,64.41,
-Lathe cell with our own linear units and screws,cell Lathe,"EN AW-6082-T6, stock",19.806,102.99,136.56,
-Lathe cell with our own linear units and screws,cell Lathe,"C45 bright, stock",19.099,49.66,65.85,
+Lathe cell with our own linear units and screws,cell Lathe,"S275JR, stock",131.277,341.32,452.59,
+Lathe cell with our own linear units and screws,cell Lathe,"epoxy resin with its hardener, for mineral casting",3.47,39.09,51.84,
+Lathe cell with our own linear units and screws,cell Lathe,"dry quartz sand 0.7 to 1.2 mm, for mineral casting",39.9,9.48,12.57,
+Lathe cell with our own linear units and screws,cell Lathe,"EN AW-6082-T6, stock",19.866,103.30,136.98,
+Lathe cell with our own linear units and screws,cell Lathe,"C45 bright, stock",19.372,50.37,66.79,
 Lathe cell with our own linear units and screws,cell Lathe,"brass CW614N, stock",0.339,4.06,5.39,
-Lathe cell with our own linear units and screws,cell Lathe,"PETG, stock",0.057,0.80,1.06,
+Lathe cell with our own linear units and screws,cell Lathe,"PETG, stock",0.173,2.42,3.21,
 Lathe cell with our own linear units and screws,cell Lathe,Work spindle: grinding,1,125.00,165.75,
 Lathe cell with our own linear units and screws,cell Lathe,Grinding spindle: grinding,1,125.00,165.75,
 Lathe cell with our own linear units and screws,cell Lathe,Wheel shaft: grinding,1,62.50,82.87,
@@ -971,11 +1039,16 @@ Lathe cell with our own linear units and screws,cell Lathe,"silicone, 300 ml",1,
 Lathe cell with our own linear units and screws,cell Lathe,"felt strip 14 x 2, self adhesive, 5 m",1,5.00,6.63,
 Lathe cell with our own linear units and screws,cell Lathe,"foam rubber 3 mm, 200 x 300",1,3.00,3.98,
 Lathe cell with our own linear units and screws,cell Lathe,nut M10,9,0.72,0.95,
-Lathe cell with our own linear units and screws,cell Lathe,washer M4,2,0.04,0.05,
+Lathe cell with our own linear units and screws,cell Lathe,washer M4,6,0.12,0.16,
 Lathe cell with our own linear units and screws,cell Lathe,washer M6,2,0.06,0.08,
+Lathe cell with our own linear units and screws,cell Lathe,Y piece for hose 6 mm,1,1.50,1.99,
 Lathe cell with our own linear units and screws,cell Lathe,"coolant concentrate, 1 l",1,18.00,23.87,
 Lathe cell with our own linear units and screws,cell Lathe,spring of the tail centre,1,0.50,0.66,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 688 pair of the tail idler,1,0.60,0.80,
+Lathe cell with our own linear units and screws,cell Lathe,"PU hose 12 x 8, 5 m",1,7.98,10.58,
+Lathe cell with our own linear units and screws,cell Lathe,hose tail G1/4 for 8 mm,1,2.00,2.65,
+Lathe cell with our own linear units and screws,cell Lathe,"hose tail G3/4 for the coolant filter, one for 6 mm and one for 8 mm",2,7.00,9.28,
+Lathe cell with our own linear units and screws,cell Lathe,"PU hose 4 x 2.5, 5 m",1,4.00,5.30,
 Lathe cell with our own linear units and screws,cell Lathe,CL57E-4A,2,227.18,301.24,
 Lathe cell with our own linear units and screws,order,BPGF-C5-10-10-142,-1,-51.86,-68.77,the lathe cell makes it for A-Service-holder/Z5
 Lathe cell with our own linear units and screws,order,JKK60-5-C-300-A1-F5,-1,-66.03,-87.56,the lathe cell makes it for C-Board-production/X1
@@ -1034,7 +1107,23 @@ Lathe cell with our own linear units and screws,order,JKK60-5-C-200-A1-F5,-1,-58
 Lathe cell with our own linear units and screws,own units,bearing MR106,256,153.60,203.67,
 Lathe cell with our own linear units and screws,own units,bearing 688,96,43.20,57.28,
 Lathe cell with our own linear units and screws,own units,retaining ring 8,64,3.20,4.24,
-Lathe cell with our own linear units and screws,own units,"steel, aluminium, plastic and screws for 32 linear units and 22 ground screws",1,510.81,677.33,
+Lathe cell with our own linear units and screws,own units,"C45 bright, round 8 mm, for our own units",1.76,3.08,4.08,
+Lathe cell with our own linear units and screws,own units,"C45 bright, round 12 mm, for our own units",0.29,0.51,0.67,
+Lathe cell with our own linear units and screws,own units,"C45 bright, round 20 mm, for our own units",3.84,6.72,8.91,
+Lathe cell with our own linear units and screws,own units,"Cf53 induction hardened, ground h6, round 8 mm, for our own units",1.12,19.04,25.25,
+Lathe cell with our own linear units and screws,own units,"Cf53 induction hardened, ground h6, round 10 mm, for our own units",8.9,151.30,200.62,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, flat 20 x 36.5, for our own units",3.9,18.72,24.82,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, flat 30 x 40, for our own units",2.94,14.11,18.71,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, flat 35 x 44, for our own units",9.59,46.03,61.04,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, plate 40 mm, for our own units",9.61,46.13,61.17,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, round 18 mm, for our own units",0.07,0.34,0.45,
+Lathe cell with our own linear units and screws,own units,"EN AW-6082-T6, sheet 2 mm, for our own units",0.14,0.67,0.89,
+Lathe cell with our own linear units and screws,own units,"S275JR, flat 8 x 10, for our own units",16.16,28.28,37.50,
+Lathe cell with our own linear units and screws,own units,"S275JR, flat 8 x 60, for our own units",59.15,103.51,137.26,
+Lathe cell with our own linear units and screws,own units,epoxy with PTFE and graphite for the nuts,0.4,24.00,31.82,
+Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x12, for our own units",584,17.52,23.23,
+Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M5x20, for our own units",202,6.06,8.04,
+Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, for our own units",101,3.03,4.02,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,control and safety,-1,-717.30,-951.14,"module, two door switches, stop relay and supply: each of them stands in the new list"
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,cables,-1,-97.24,-128.94,every cable stands in the new list
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Mill,control and safety,-1,-393.40,-521.65,"module, stop relay, stop button and supply"
@@ -1075,11 +1164,9 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,converter 24 V to 5 V,1,18.76,24.88,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,current source 350 mA,1,21.28,28.22,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,electronic relay 100 V 40 A,2,166.10,220.25,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,filter fan 120 mm 24 V,1,41.71,55.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor PR08-2DP,10,218.70,290.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,isolator 2 pole 20 A lockable,1,17.00,22.54,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,lamp yellow 230 V,1,5.18,6.87,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,load cell FX293X-040B-0010-L,1,20.45,27.12,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,12,26.16,34.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure sensor 0 to 10 bar,1,94.51,125.32,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,2,50.00,66.30,
@@ -1087,7 +1174,7 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,relay board for brakes,1,5.71,7.57,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,reset button blue 1 NO,1,43.68,57.92,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,resistor 39 ohm 5 W,1,0.21,0.28,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,resistors of the leak test,1,2.10,2.78,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,resistors of the leak test,1,3.49,4.63,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive for a motor without brushes,2,32.00,42.43,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stack light three colours 24 V,1,88.00,116.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stop button 2 NC,1,61.54,81.60,
@@ -1099,38 +1186,39 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,two resistors of 374 ohm,1,0.20,0.27,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,terminal cover 48 x 48,2,17.00,22.54,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive resistor 249 ohm,3,0.60,0.80,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,11.2,4.70,6.24,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,11.4,4.79,6.35,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.22 mm2,5.4,2.43,3.22,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,16.8,7.90,10.47,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,22.9,10.76,14.27,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.25 mm2,6.2,2.91,3.86,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,48.3,26.08,34.58,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,7.3,4.02,5.32,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.75 mm2,18.3,10.25,13.59,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,60.8,35.87,47.57,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 1 mm2,5.6,3.64,4.83,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,50.8,27.43,36.37,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,8,4.40,5.83,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.75 mm2,18.5,10.36,13.74,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,65.1,38.41,50.93,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 1 mm2,5.7,3.71,4.91,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.5 mm2,22.6,14.69,19.48,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.25 mm2,5.6,3.64,4.83,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,71.4,47.12,62.49,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,56.4,46.25,61.32,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.5 mm2,5.6,4.59,6.09,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.25 mm2,5.7,3.71,4.91,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,72.9,48.11,63.80,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,48.2,39.52,52.41,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.5 mm2,5.7,4.67,6.20,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.34 mm2,6.2,5.58,7.40,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,77.8,77.80,103.16,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.75 mm2,12.9,14.06,18.64,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 2.5 mm2,11.2,13.22,17.52,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.5 mm2,28.5,33.63,44.59,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 1 mm2,5.7,5.70,7.56,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,80.6,80.60,106.88,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.75 mm2,8,8.72,11.56,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 2.5 mm2,11.4,13.45,17.84,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.5 mm2,27.4,32.33,42.87,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 1.5 mm2,28.8,38.88,51.55,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 1 mm2,5.6,7.56,10.02,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 1 mm2,5.7,7.70,10.20,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.75 mm2,11.4,15.39,20.41,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.75 mm2,6.9,11.11,14.73,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 4 mm2,5.6,9.52,12.62,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.75 mm2,35.2,65.82,87.28,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 2.5 mm2,11.2,22.96,30.44,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,23.1,55.44,73.51,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 1 mm2,5.6,13.44,17.82,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 2.5 mm2,12.4,36.21,48.01,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 4 mm2,5.6,17.36,23.02,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 10 mm2,5.6,21.28,28.22,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 4 mm2,5.6,25.20,33.42,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.75 mm2,4.8,7.73,10.25,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 4 mm2,5.7,9.69,12.85,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.75 mm2,34.9,65.26,86.54,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 2.5 mm2,11.4,23.37,30.99,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,23.7,56.88,75.42,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 1 mm2,5.7,13.68,18.14,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 2.5 mm2,12.5,36.50,48.40,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 4 mm2,5.7,17.67,23.43,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 10 mm2,5.7,21.66,28.72,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 4 mm2,5.7,25.65,34.01,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,network lead 0.5 m,6,11.24,14.91,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,network lead 10 m,1,15.09,20.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,energy chain 25 mm high inside,1,29.40,38.98,
@@ -1156,17 +1244,15 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,PT1000 with transmitter 4 to 20 mA,2,34.46,45.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,brake resistor of an ODrive,1,10.15,13.46,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,coil arrester 33 V,3,0.54,0.72,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,filter fan 120 mm 24 V,1,41.71,55.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,flow switch 1 l/min,1,11.09,14.71,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor E2S-W15,1,27.35,36.27,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor PR08-2DP,4,87.48,116.00,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,10,21.80,28.91,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,8,17.44,23.13,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,open button 1 NC and 1 NO,2,40.40,53.57,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,2,50.00,66.30,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 20-200 Pa,1,31.97,42.39,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",1,4.36,5.78,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",2,8.72,11.56,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,reset button blue 1 NO,1,43.68,57.92,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive for a motor without brushes,2,32.00,42.43,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stack light three colours 24 V,1,88.00,116.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stop button 2 NC,1,61.54,81.60,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 120 W,1,30.00,39.78,
@@ -1175,24 +1261,21 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 48 V 500 W,2,187.78,249.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,thermostat 70 C,1,9.65,12.80,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,valve 3/2 G1/4 24 V,1,25.54,33.87,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.14 mm2,1.3,0.45,0.60,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,11.4,5.36,7.10,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.25 mm2,5.7,2.68,3.55,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,28.8,15.55,20.62,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,2.5,1.38,1.82,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,26.2,14.15,18.76,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,19.1,11.27,14.94,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 1 mm2,5.7,3.71,4.91,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.5 mm2,37.8,24.57,32.58,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,11.8,7.79,10.33,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.5 mm2,5.7,4.67,6.20,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,14.4,9.50,12.60,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,2.5,2.05,2.72,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,16.8,16.80,22.28,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.75 mm2,2.5,2.73,3.61,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.5 mm2,11.4,13.45,17.84,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.75 mm2,1.9,2.56,3.40,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 1 mm2,5.7,9.69,12.85,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 1.5 mm2,12.9,24.12,31.99,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.75 mm2,14,26.18,34.71,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.75 mm2,6.4,11.97,15.87,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 2.5 mm2,11.4,23.37,30.99,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,18.5,44.40,58.87,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,18.6,44.64,59.19,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 2.5 mm2,5.7,16.64,22.07,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 10 mm2,5.7,21.66,28.72,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 6 mm2,1.9,12.54,16.63,
@@ -1218,33 +1301,34 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,brake resistor of an ODrive,1,10.15,13.46,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,coded magnetic switch 2 NC,1,114.00,151.16,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,coil diode 3 A,1,0.35,0.46,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,filter fan 120 mm 24 V,1,41.71,55.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,float switch,1,11.71,15.53,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,flow switch 1 l/min,1,11.09,14.71,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,flow switch 1 l/min,3,33.27,44.12,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor PR08-2DP,3,65.61,87.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor for safe speed 1 kHz,2,43.74,58.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,6,13.08,17.34,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,open button 1 NC and 1 NO,3,60.60,80.36,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,1,25.00,33.15,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",1,4.36,5.78,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,reset button blue 1 NO,1,43.68,57.92,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive for a motor without brushes,2,32.00,42.43,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stack light three colours 24 V,1,88.00,116.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stop button 2 NC,1,61.54,81.60,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 120 W,1,30.00,39.78,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 240 W,1,55.50,73.59,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 48 V 1000 W,1,266.00,352.72,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,valve 24 V 5 mm hose,1,31.29,41.49,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.14 mm2,7,2.45,3.25,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,11,4.62,6.13,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,23.4,11.00,14.58,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,35.3,19.06,25.28,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,10.5,5.78,7.66,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,43.7,23.60,31.29,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,1.8,0.99,1.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,12.1,7.14,9.47,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.5 mm2,43.3,28.14,37.32,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.5 mm2,33.1,21.52,28.53,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.25 mm2,5.5,3.58,4.74,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,22,14.52,19.25,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,32.6,26.73,35.45,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,47.2,38.70,51.32,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,21.3,21.30,28.24,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.75 mm2,6.1,6.65,8.82,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.5 mm2,12.4,14.63,19.40,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.75 mm2,5.5,7.43,9.85,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 1.5 mm2,1.2,2.24,2.98,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 2.5 mm2,11,22.55,29.90,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,15.5,37.20,49.33,
@@ -1272,15 +1356,13 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,acceleration sensor on a board,1,46.74,61.98,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,coil arrester 33 V,1,0.18,0.24,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,encoder 14 bit on its board,1,18.76,24.88,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,filter fan 120 mm 24 V,1,41.71,55.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor PR08-2DP,2,43.74,58.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,7,15.26,20.23,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,open button 1 NC and 1 NO,1,20.20,26.79,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,1,25.00,33.15,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 20-200 Pa,1,31.97,42.39,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",1,4.36,5.78,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",2,8.72,11.56,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,reset button blue 1 NO,1,43.68,57.92,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive for a motor without brushes,4,64.00,84.86,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stack light three colours 24 V,1,88.00,116.69,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,stop button 2 NC,1,61.54,81.60,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 120 W,1,30.00,39.78,
@@ -1288,23 +1370,22 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 48 V 500 W,1,93.89,124.50,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,valve 24 V 5 mm hose,2,62.58,82.98,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive resistor 249 ohm,2,0.40,0.53,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,9.9,4.16,5.51,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.14 mm2,9,3.15,4.18,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.14 mm2,7,2.80,3.71,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,13.6,6.39,8.48,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.14 mm2,3.4,1.70,2.25,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.14 mm2,8.4,4.20,5.57,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.34 mm2,48.2,26.03,34.51,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,24.8,13.64,18.09,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,31.2,18.41,24.41,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.14 mm2,8.7,4.79,6.34,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.14 mm2,33.6,19.82,26.29,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 1 mm2,9.9,6.44,8.53,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.5 mm2,17.6,11.44,15.17,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.25 mm2,5,3.25,4.31,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.34 mm2,7.7,5.08,6.74,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,9.9,8.12,10.76,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,35.6,35.60,47.21,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 3 x 0.75 mm2,16.1,17.55,23.27,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 2 x 0.75 mm2,30.9,25.34,33.60,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.5 mm2,40.6,40.60,53.84,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 5 x 0.5 mm2,3.7,4.37,5.79,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 4 x 0.75 mm2,13.1,17.69,23.45,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 6 x 0.75 mm2,4.6,8.60,11.41,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,13.3,31.92,42.33,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 6 mm2,13.4,32.16,42.64,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 10 mm2,5,19.00,25.19,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,network lead 1.5 m,2,4.86,6.45,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,energy chain 18 mm high inside,1,14.27,18.92,
@@ -1321,10 +1402,9 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,RS485 port 8 lines,1,35.99,47.72,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,USB hub 4 ports,1,13.93,18.47,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,USB network adapter,1,13.17,17.46,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker C32 3P+N,1,29.95,39.71,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker C25 3P+N,1,29.95,39.71,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cells cabinet,1,387.47,513.79,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,converter 24 V to 12 V,1,31.94,42.35,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,filter fan 120 mm 24 V,2,83.42,110.61,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,relay 4 changeover,10,156.10,206.99,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,residual current breaker,5,96.90,128.49,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small computer,1,254.77,337.83,
@@ -1332,8 +1412,8 @@ Lathe cell with our own linear units and screws,own units,"steel, aluminium, pla
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,residual current breaker,1,19.38,25.70,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker 1P+N,13,74.88,99.29,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker 1P+N,9,51.84,68.74,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,terminal,370,222.00,294.37,
-"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,fuse terminal,55,275.00,364.65,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,terminal,375,225.00,298.35,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,fuse terminal,57,285.00,377.91,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,fuse terminal 230 V,1,7.87,10.44,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,earth bar 24 screws,2,23.26,30.84,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,single wires and ends,1,60.00,79.56,
@@ -1353,8 +1433,8 @@ Rail boards R1,control,RS485 terminal block,-34,-72.66,-99.41,on the board R1
 Rail boards R1,control,"feed terminal pair, 24 V lamp",-30,-64.12,-87.71,on the board R1
 Rail boards R1,control,PSE541-M5,-9,-618.48,-846.08,on the board R1
 Rail boards R1,central,"Rails, ducts, terminals, labels",0,-367.20,-502.33,"terminals sit on the board, rail and duct stay"
-Rail boards R1,own boards,rail board R1-M,23,438.38,599.70,
-Rail boards R1,own boards,rail board R1-MV,9,279.81,382.78,
+Rail boards R1,own boards,rail board R1-M,23,442.06,604.74,
+Rail boards R1,own boards,rail board R1-MV,9,282.24,386.10,
 Rail boards R1,own boards,rail board R1-N,9,170.10,232.70,
 Rail boards R1,own boards,crimped terminals and plugs for the boards R1,0.612,32.71,44.74,
 Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boards R1",1,89.00,121.75,
@@ -1363,9 +1443,39 @@ Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boa
 "Our own sensors, and N22 that calibrates them",order,HG-C1030-P,-3,-754.08,-1031.58,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
-"Our own sensors, and N22 that calibrates them",order,EX-19B-PN,-24,-622.37,-851.40,our own light gate G1
-"Our own sensors, and N22 that calibrates them",own boards,light gate G1,48,277.63,379.80,
-"Our own sensors, and N22 that calibrates them",bench N22,plate and bar of the bench N22,1,73.18,87.82,
+"Our own sensors, and N22 that calibrates them",order,EX-14A-PN,-4,-82.96,-113.48,our own light gate G1
+"Our own sensors, and N22 that calibrates them",order,EX-19B-PN,-25,-648.30,-886.87,our own light gate G1
+"Our own sensors, and N22 that calibrates them",own boards,light gate G1,54,312.34,427.28,
+"Our own sensors, and N22 that calibrates them",order,E2S-W15 1M,-6,-164.11,-224.50,our own inductive feeler I1
+"Our own sensors, and N22 that calibrates them",control,PR08-2DP,-6,-131.22,-179.51,our own inductive feeler I1
+"Our own sensors, and N22 that calibrates them",own boards,inductive feeler I1,12,95.00,129.97,
+"Our own sensors, and N22 that calibrates them",order,FX293X-100A-0200-L,-1,-32.00,-43.78,our own force cell F1
+"Our own sensors, and N22 that calibrates them",own boards,force cell F1,1,14.49,19.83,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, plate 8 mm, for the bench N22",0.833,4.37,5.24,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 16 x 16, for the bench N22",0.36,1.88,2.26,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, sheet 3 mm, for the bench N22",0.766,4.02,4.82,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, plate 12 mm, for the bench N22",5.755,30.21,36.25,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 20 x 12, for the bench N22",0.236,1.24,1.49,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, angle 50 x 50 x 8, for the bench N22",0.081,0.43,0.52,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 25 x 10, for the bench N22",0.044,0.22,0.26,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, plate 10 mm, for the bench N22",0.265,1.39,1.67,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 14 x 10, for the bench N22",0.007,0.04,0.05,
+"Our own sensors, and N22 that calibrates them",bench N22,"PETG, printed, for the bench N22",0.133,2.07,2.48,
+"Our own sensors, and N22 that calibrates them",bench N22,"steel, dowel pin 4 x 26, for the bench N22",0.004,0.01,0.01,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 45 x 18, for the bench N22",0.079,0.41,0.49,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 15 x 12, for the bench N22",0.055,0.29,0.35,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 50 x 15, for the bench N22",0.033,0.17,0.20,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, plate 15 mm, for the bench N22",0.747,3.92,4.70,
+"Our own sensors, and N22 that calibrates them",bench N22,"steel, screw Tr8x2, 106 long, for the bench N22",0.053,0.14,0.17,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 32 x 10, for the bench N22",0.065,0.34,0.41,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 40 x 10, for the bench N22",0.088,0.46,0.55,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 16 x 12, for the bench N22",0.029,0.15,0.18,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 12 x 12, for the bench N22",0.019,0.10,0.12,
+"Our own sensors, and N22 that calibrates them",bench N22,"PETG, printed, black, for the bench N22",0.015,0.23,0.28,
+"Our own sensors, and N22 that calibrates them",bench N22,"PETG, printed, white, for the bench N22",0.004,0.06,0.07,
+"Our own sensors, and N22 that calibrates them",bench N22,"EN AW-6082, bar 25 x 15, for the bench N22",0.016,0.09,0.11,
+"Our own sensors, and N22 that calibrates them",bench N22,"polycarbonate 3 mm, for the bench N22",1.067,10.28,12.34,
+"Our own sensors, and N22 that calibrates them",bench N22,screws of the bench N22,137,10.66,12.79,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 300 mm with carriage MGN12H,1,24.00,32.83,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 100 mm,1,8.50,11.63,
 "Our own sensors, and N22 that calibrates them",bench N22,carriage MGN12H,1,11.95,16.35,
@@ -1434,21 +1544,19 @@ Plates and sills on the floor on which nobody stands,material,frame: RHS 75x50x3
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,17HS19-2004-ME1K,0,0,-22.05,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,57 mm 2 Nm with brake,0,0,-15.12,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,23HS30-5004-ME1K,0,0,-5.07,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",control,NEMA 8 hollow shaft,0,0,-1.66,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-10-210-12-P,0,0,-6.72,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-100-12-I,0,0,-23.52,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-210-12-I,0,0,-40.32,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-50-12-I,0,0,-30.24,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-50-50-12-I,0,0,-11.34,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-50-12-I,0,0,-7.56,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-50-12-I,0,0,-20.16,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",order,Actuonix L12-30-50-12-I,0,0,-16.80,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,RM-ASMO-05Y,0,0,-1.44,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",slides,"geared motor N20, 100:1, 12 V",0,0,-1.34,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",slides,label roll motor,0,0,-1.34,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,24 V vacuum pump 3-6 L/min,0,0,-32.21,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",control,"filter fan 120 mm, 24 V",0,0,-10.51,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",order,614NHH,0,0,-2.16,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
-"correction: bought motors, units and screws taken away with the freight share of a cell",control,YJ61-16,0,0,-0.95,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,"filter fan 120 mm, 24 V",0,0,-12.26,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,EPG02,0,0,-21.47,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-3.38,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-2.25,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-2.25,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,BPGF-C5-10-10-142,0,0,-2.18,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,JKK60-5-C-300-A1-F5,0,0,-2.77,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,JKK60-10-C-600-A1-F0,0,0,-3.87,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
@@ -1524,9 +1632,9 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,USB active extension 5 m,-3,-30.17,-41.27,supply.py gives 4 for the places that work
 correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-1,-141.33,-193.34,"supply.py gives 2 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
 correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-2,-17.78,-24.32,supply.py gives 7 for the places that work: one for each motor group
-correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,supply.py gives 16 for the places that work: one before each supply and one for the oven fan
+correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,"supply.py gives 17 for the places that work: one before each supply, one for the oven fan and one for the sockets of the USB hubs. 18 mm wide"
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-56,-14.66,-20.05,supply.py gives 63 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-6,-2.05,-2.81,supply.py gives 20 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 5 A,-1,-0.34,-0.47,supply.py gives 11 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 7.5 A,-2,-0.74,-1.01,supply.py gives 6 for the places that work: one spare for two
@@ -1545,7 +1653,7 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,signal cable 4 x 0.25 mm2,-4,-1.26,-1.73,"supply.py gives 10 for the places that work: metres, 10 % spare, 9 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 5 x 0.25 mm2,-15,-13.46,-18.41,"supply.py gives 46 for the places that work: metres, 10 % spare, 35 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 6 x 0.25 mm2,-4,-10.22,-13.98,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-11,-20.48,-28.02,"supply.py gives 66 for the places that work: metres, 10 % spare"
+correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-25,-46.54,-63.67,"supply.py gives 83 for the places that work: metres, 10 % spare"
 correction: control parts counted again for the circuits of the first line,control,control cable 4 x 0.22 mm2,-400,-79.08,-108.18,"supply.py gives 900 for the places that work: metres in rolls of 100 m, 123 runs beside the motor cables and 22 runs of the safety circuit"
 correction: control parts counted again for the circuits of the first line,control,earth wire 6 mm2,0.32,0.38,0.52,"supply.py gives 325 for the places that work: metres, every machine frame, rail and cabinet to the main earth bar"
 correction: control parts counted again for the circuits of the first line,control,earth bar 24 screws,-1,-11.63,-15.91,"supply.py gives 9 for the places that work: two in each cabinet, 3 on the frame, see Electrical/Cabinets/earth.csv"
@@ -1555,6 +1663,7 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,network lead Cat 6 5 m,-10,-47.26,-64.65,"supply.py gives 10 for the places that work: from drive to drive, in and between the cabinets: Cabinets/leads.csv, and from the switch to rails and devices"
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.25 mm2,-1300,-14.04,-19.21,supply.py gives 2900 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.75 mm2,-300,-3.36,-4.60,supply.py gives 800 for the places that work: one on each wire end
+correction: control parts counted again for the circuits of the first line,control,socket 10 A in a box for the wall,-3,-4.41,-6.04,"supply.py gives 4 for the places that work: on the frame beside each hub, wired by the electrician"
 correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-12,-7.47,-10.22,"supply.py gives 26 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
 correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 4 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
 correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 7 for the places that work: one at each end of a flat cable, on the clamp block"
@@ -1565,7 +1674,8 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,ceramic,-0.027,-2.59,-3.11,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,copper,-4.269,-160.42,-192.50,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2377.57,-37.09,-44.51,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-139.662,-670.02,-804.02,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-197.678,-948.34,-1138.01,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-14.107,-64.57,-77.48,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Storage, E-Winder, H-Datum-fixture, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-15.88,-76.18,-91.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.899,-113.96,-136.75,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-94.564,-1.48,-1.77,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Winder, N06, N15, N20"
@@ -1668,6 +1778,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,carriage MGN12H,-7,-10.15,-13.88,"only for A-Regrip-cradle, E-Conversion, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,carriage MGN9H,-2,-0.00,-0.00,only for N20
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"cleat, polyurethane 24x13x4 mm, welded on the belt by the supplier",-6,-15.56,-21.28,only for N20
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,dowel pin 3x16,-28,-8.89,-12.17,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, S-Dry-exchange"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,dowel pin 5x20,-2,-0.91,-1.24,only for N20
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,hose fitting M12x1 for 6 mm hose,-1,-6.65,-9.10,only for N15
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,hose fitting M12x1 for 9 mm hose,-1,-6.65,-9.10,only for N15
@@ -1687,80 +1798,19 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-3,-0.01,-0.01,"only for E-Conversion, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,band clamp 12 mm,-3,-14.82,-20.27,"only for N06, N15"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.4,-147.90,-202.33,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-24.89,-34.06,60 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-38.59,-52.79,93 rail terminals fewer in the cabinets
 correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,124,51.45,70.38,
+"correction: whole bars, whole pieces",own motors,"filter mat G3, one piece",-29,55.50,73.59,"30 pieces are cut from 1 x filter mat G3, roll of 1 x 2 m"
+"correction: whole bars, whole pieces",own motors,"silicone hose 6 x 9, 300 mm",-4,2.70,3.58,"6 pieces are cut from 2 x silicone hose 6 x 9, one metre"
 "correction: whole bars, whole pieces",order,MGNR-09-R1200-H-M,0.46,7.06,9.66,whole pieces
 "correction: whole bars, whole pieces",order,SR1-500,0.78,44.30,60.60,whole pieces
 "correction: whole bars, whole pieces",order,EX-19B-PN,0.5,12.97,17.74,whole pieces
 "correction: whole bars, whole pieces",slides,toughened epoxy,0.4,17.40,23.80,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42,0.52,0.11,0.14,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42,0.52,1.01,1.34,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42,0.52,0.28,0.37,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42,0.52,0.36,0.48,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42,0.52,2.37,3.14,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42,0.52,0.31,0.41,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M42B,0.96,0.20,0.27,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M42B,0.96,1.86,2.47,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M42B,0.96,0.52,0.69,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M42B,0.96,0.96,1.27,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M42B,0.96,4.38,5.80,whole pieces
-"correction: whole bars, whole pieces",own motors,brake for motor M42B,0.96,3.74,4.96,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M42B,0.96,0.67,0.89,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M57B,0.68,0.20,0.27,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M57B,0.68,5.14,6.82,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M57B,0.68,0.39,0.52,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M57B,0.68,1.63,2.16,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M57B,0.68,3.10,4.11,whole pieces
-"correction: whole bars, whole pieces",own motors,brake for motor M57B,0.68,6.12,8.12,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M57B,0.68,0.68,0.90,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M57,0.6,0.18,0.24,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M57,0.6,4.54,6.01,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M57,0.6,0.35,0.46,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M57,0.6,1.08,1.43,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M57,0.6,2.74,3.63,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M57,0.6,0.54,0.72,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M20,0.84,0.18,0.23,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M20,0.84,4.20,5.57,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M20,0.84,0.45,0.60,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M20,0.84,0.34,0.45,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M20,0.84,7.83,10.38,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M20,0.84,0.25,0.33,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor A15,0.52,0.22,0.29,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor A15,0.52,2.08,2.76,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor A15,0.52,0.29,0.39,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor A15,0.52,0.31,0.41,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor A15,0.52,3.40,4.51,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor A15,0.52,0.42,0.55,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor A15L,0.6,0.25,0.33,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor A15L,0.6,4.20,5.57,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor A15L,0.6,0.34,0.45,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor A15L,0.6,0.42,0.56,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor A15L,0.6,3.92,5.20,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor A15L,0.6,0.48,0.64,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M36G,0.68,0.14,0.19,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M36G,0.68,5.44,7.21,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M36G,0.68,0.37,0.49,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M36G,0.68,0.41,0.54,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M36G,0.68,4.45,5.90,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M36G,0.68,3.40,4.51,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M36P,0.96,0.20,0.27,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M36P,0.96,7.68,10.18,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M36P,0.96,0.52,0.69,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M36P,0.96,0.58,0.76,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M36P,0.96,6.28,8.33,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M36P,0.96,5.57,7.38,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor M36F,0.36,0.08,0.10,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor M36F,0.36,2.88,3.82,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor M36F,0.36,0.19,0.26,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor M36F,0.36,0.22,0.29,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor M36F,0.36,2.35,3.12,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor M36F,0.36,0.29,0.38,whole pieces
-"correction: whole bars, whole pieces",own motors,bearings for motor A15G,0.68,0.29,0.38,whole pieces
-"correction: whole bars, whole pieces",own motors,magnets for motor A15G,0.68,2.72,3.61,whole pieces
-"correction: whole bars, whole pieces",own motors,shaft for motor A15G,0.68,0.38,0.50,whole pieces
-"correction: whole bars, whole pieces",own motors,caps for motor A15G,0.68,0.61,0.81,whole pieces
-"correction: whole bars, whole pieces",own motors,electronics for motor A15G,0.68,4.45,5.90,whole pieces
-"correction: whole bars, whole pieces",own motors,other for motor A15G,0.68,1.70,2.25,whole pieces
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,rail board R1-M for the thermometers of the cabinets,1,19.22,26.29,nobody noticed a fan that stands or a mat that is full
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,crimped terminals and plugs for the board of the thermometers,1,0.80,1.09,
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,"thermistor 10 kohm 1 %, B 3950",10,0.36,0.49,
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,"resistor 10 kohm 1 %, with wires",10,0.20,0.27,
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,signal cable 2 x 0.25 mm2,14,4.43,6.06,thermometers of the cabinets
 correction: every line in cents: the price list has whole dollars,order,RM-ASMO-05Y,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,order,IMX708-M12,0,-0.36,-0.49,cents
 correction: every line in cents: the price list has whole dollars,order,M2016ZH01,0,-0.13,-0.18,cents
@@ -2044,9 +2094,11 @@ correction: every line in cents: the price list has whole dollars,control,A6-10M
 correction: every line in cents: the price list has whole dollars,control,CS-10MB,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,control,CL57E-4A,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,control,PR08-2DP,0,0.09,0.12,cents
-correction: every line in cents: the price list has whole dollars,control,SS-01GL micro switch,0,0.14,0.19,cents
+correction: every line in cents: the price list has whole dollars,control,SS-01GL micro switch,0,-0.04,-0.05,cents
+correction: every line in cents: the price list has whole dollars,control,SS-01 micro switch,0,-0.07,-0.10,cents
 correction: every line in cents: the price list has whole dollars,control,775-5381,0,0.41,0.56,cents
-correction: every line in cents: the price list has whole dollars,control,"filter fan 120 mm, 24 V",0,0.26,0.36,cents
+correction: every line in cents: the price list has whole dollars,control,"filter fan 120 mm, 24 V",0,-0.03,-0.04,cents
+correction: every line in cents: the price list has whole dollars,control,exhaust filter 120 mm,0,-0.40,-0.55,cents
 correction: every line in cents: the price list has whole dollars,control,"16 channel relay board, 24 V",0,-0.03,-0.04,cents
 correction: every line in cents: the price list has whole dollars,control,"USB to 8 x RS485, isolated",0,-0.01,-0.01,cents
 correction: every line in cents: the price list has whole dollars,control,16 port gigabit switch,0,-0.30,-0.41,cents
@@ -2065,23 +2117,24 @@ correction: every line in cents: the price list has whole dollars,control,brakin
 correction: every line in cents: the price list has whole dollars,control,DC breaker 16 A,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,control,NDR-480-24,0,-0.50,-0.68,cents
 correction: every line in cents: the price list has whole dollars,control,RSP-1000-48,0,0.07,0.10,cents
-correction: every line in cents: the price list has whole dollars,control,MCB C10 1P+N,0,-0.38,-0.51,cents
+correction: every line in cents: the price list has whole dollars,control,MCB C10 1P+N,0,0.38,0.52,cents
 correction: every line in cents: the price list has whole dollars,control,MCB C2 1P+N,0,-0.24,-0.33,cents
 correction: every line in cents: the price list has whole dollars,control,124-1083,0,0.50,0.68,cents
 correction: every line in cents: the price list has whole dollars,control,MCB C16 1P+N,0,-0.49,-0.67,cents
-correction: every line in cents: the price list has whole dollars,control,MCB C50 3P+N,0,-0.05,-0.07,cents
+correction: every line in cents: the price list has whole dollars,control,MCB C32 3P+N,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,control,isolator 63 A,0,0.31,0.42,cents
 correction: every line in cents: the price list has whole dollars,control,EMC filter 50 A,0,0.18,0.25,cents
 correction: every line in cents: the price list has whole dollars,control,RCD 40 A 2P type A 30 mA,0,0.30,0.42,cents
 correction: every line in cents: the price list has whole dollars,control,LC1D25BD,0,0.20,0.27,cents
 correction: every line in cents: the price list has whole dollars,control,SZ2032,0,0.10,0.14,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 1 A,0,0.14,0.19,cents
-correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 2 A,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 2 A,0,0.21,0.28,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 3 A,0,0.21,0.28,cents
-correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 4 A,0,-0.04,-0.05,cents
+correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 4 A,0,0.33,0.45,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 5 A,0,0.10,0.14,cents
 correction: every line in cents: the price list has whole dollars,control,blade fuse ATO 7.5 A,0,-0.04,-0.05,cents
-correction: every line in cents: the price list has whole dollars,control,DC breaker 16 A,0,-0.22,-0.30,cents
+correction: every line in cents: the price list has whole dollars,control,DC breaker 20 A,0,-0.11,-0.15,cents
+correction: every line in cents: the price list has whole dollars,control,DC breaker 6 A,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,control,K8AK-TH11S,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,control,"thermocouple K, ring M4, 2 m",0,-0.15,-0.21,cents
 correction: every line in cents: the price list has whole dollars,control,power cable 2 x 0.75 mm2,0,0.19,0.26,cents
@@ -2105,7 +2158,7 @@ correction: every line in cents: the price list has whole dollars,control,signal
 correction: every line in cents: the price list has whole dollars,control,signal cable 6 x 0.25 mm2,0,-0.23,-0.31,cents
 correction: every line in cents: the price list has whole dollars,control,signal cable 8 x 0.25 mm2,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,control,mains cable 5 x 10 mm2,0,0.11,0.15,cents
-correction: every line in cents: the price list has whole dollars,control,mains cable 3 x 1.5 mm2,0,0.36,0.49,cents
+correction: every line in cents: the price list has whole dollars,control,mains cable 3 x 1.5 mm2,0,0.07,0.10,cents
 correction: every line in cents: the price list has whole dollars,control,single wire 6 mm2,0,0.48,0.66,cents
 correction: every line in cents: the price list has whole dollars,control,single wire 2.5 mm2,0,-0.32,-0.44,cents
 correction: every line in cents: the price list has whole dollars,control,single wire 1 mm2,0,0.20,0.27,cents
@@ -2130,6 +2183,7 @@ correction: every line in cents: the price list has whole dollars,control,ferrul
 correction: every line in cents: the price list has whole dollars,control,ferrule 1 mm2,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,control,ferrule 2.5 mm2,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,control,YJ61-16,0,-0.31,-0.42,cents
+correction: every line in cents: the price list has whole dollars,control,socket 10 A in a box for the wall,0,0.30,0.41,cents
 correction: every line in cents: the price list has whole dollars,control,cable gland M20,0,0.34,0.47,cents
 correction: every line in cents: the price list has whole dollars,control,brush entry with comb,0,0.46,0.63,cents
 correction: every line in cents: the price list has whole dollars,control,spiral wrap 12 mm,0,-0.35,-0.48,cents
@@ -2139,12 +2193,13 @@ correction: every line in cents: the price list has whole dollars,control,P-clip
 correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,central,Test benches,0,0.40,0.54,cents
-correction: every line in cents: the price list has whole dollars,contract,Clear anodising,0,0.23,0.28,cents
+correction: every line in cents: the price list has whole dollars,contract,Clear anodising,0,0.16,0.20,cents
 correction: every line in cents: the price list has whole dollars,contract,Paint and oil for the steel,0,-0.18,-0.22,cents
 correction: every line in cents: the price list has whole dollars,contract,"Bench and Winding stations, bought parts",0,0.26,0.31,cents
 correction: every line in cents: the price list has whole dollars,central,Emergency stop buttons,0,-0.28,-0.38,cents
 correction: every line in cents: the price list has whole dollars,central,Reset buttons and personal locks,0,-0.41,-0.56,cents
 correction: every line in cents: the price list has whole dollars,contract,Circuit boards,0,0.47,0.56,cents
+correction: every line in cents: the price list has whole dollars,contract,Hardening of small parts,0,0.07,0.09,cents
 correction: every line in cents: the price list has whole dollars,contract,Wire cutting of the parts that no cutter reaches,0,-0.11,-0.13,cents
 correction: every line in cents: the price list has whole dollars,engineering,Early delivery of one of each part for the trials,0,-0.31,-0.37,cents
 correction: every line in cents: the price list has whole dollars,central,Resistors and converters of the resistance meters,0,-0.27,-0.37,cents
@@ -2169,7 +2224,7 @@ correction: every line in cents: the price list has whole dollars,material,frame
 correction: every line in cents: the price list has whole dollars,material,frame: sheet 5,0,0.49,0.58,cents
 correction: every line in cents: the price list has whole dollars,material,frame: RHS 75x50x3,0,-0.12,-0.14,cents
 correction: every line in cents: the price list has whole dollars,material,frame: SHS 30x30x3,0,-0.28,-0.34,cents
-correction: every line in cents: the price list has whole dollars,material,frame: plate 8,0,0.31,0.38,cents
+correction: every line in cents: the price list has whole dollars,material,frame: plate 8,0,-0.46,-0.56,cents
 correction: every line in cents: the price list has whole dollars,material,frame: SHS 100x100x9,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,material,frame: plate 6,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,frame: angle 50x50x5,0,0.10,0.12,cents
@@ -2203,7 +2258,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x30,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x6,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x8,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x10,0,-0.05,-0.06,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x10,0,0.22,0.26,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x12,0,-0.19,-0.23,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x16,0,-0.09,-0.10,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x20,0,-0.06,-0.07,cents
@@ -2211,7 +2266,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x30,0,-0.07,-0.08,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x35,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x65,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x8,0,0.32,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x8,0,0.24,0.29,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x80,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M5x12,0,-0.29,-0.35,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M5x16,0,-0.19,-0.23,cents
@@ -2222,47 +2277,44 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x16,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x30,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x5,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x6,0,0.22,0.27,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.33,0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x6,0,0.05,0.05,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2.5x8,0,0.02,0.02,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x10,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x5,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x6,0,-0.07,-0.08,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x6,0,-0.22,-0.27,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M2x8,0,0.49,0.59,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x10,0,-0.49,-0.58,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x10,0,-0.44,-0.52,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x12,0,-0.16,-0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x16,0,0.32,0.39,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x20,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x25,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x30,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x6,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x8,0,-0.37,-0.44,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.33,0.39,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x12,0,0.09,0.11,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.48,0.57,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,-0.20,-0.24,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x8,0,0.41,0.49,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,0.35,0.42,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x12,0,0.01,0.01,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.35,0.42,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,0.33,0.40,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x25,0,-0.02,-0.02,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.23,0.28,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x35,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x5,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x50,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x55,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x65,0,-0.38,-0.45,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.40,0.49,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.41,0.50,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x80,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x10,0,0.10,0.13,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x12,0,-0.31,-0.37,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x10,0,0.48,0.58,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x12,0,0.28,0.33,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x120,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x16,0,0.42,0.51,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x20,0,0.28,0.33,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x16,0,-0.32,-0.39,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x20,0,-0.21,-0.26,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x25,0,0.07,0.08,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x35,0,0.08,0.09,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x55,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x60,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x10,0,-0.42,-0.50,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x12,0,0.24,0.29,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x140,0,0.08,0.09,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x16,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x20,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x25,0,-0.46,-0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x30,0,-0.07,-0.08,cents
@@ -2275,10 +2327,11 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x6,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.18,-0.21,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.10,0.12,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.14,-0.16,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.08,0.10,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,0.00,0.00,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.04,0.05,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,-0.25,-0.30,cents
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.41,-0.49,cents
 correction: every line in cents: the price list has whole dollars,material,plastic,0,0.02,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,bush,0,0.13,0.18,cents
@@ -2288,8 +2341,8 @@ correction: every line in cents: the price list has whole dollars,slides,M2x8 co
 correction: every line in cents: the price list has whole dollars,slides,"M3 threaded rod, 46 mm",0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12,0,-0.28,-0.38,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x6,0,-0.12,-0.17,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,-0.44,-0.60,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x6,0,0.17,0.23,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x8 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4 threaded rod, 46 mm",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x16 countersunk,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x34,0,0.16,0.21,cents
@@ -2309,7 +2362,7 @@ correction: every line in cents: the price list has whole dollars,slides,shoulde
 correction: every line in cents: the price list has whole dollars,slides,spring 5x0.6x30,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M3,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.50,-0.68,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x10,0,-0.42,-0.57,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x10,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x25,0,-0.13,-0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x16 countersunk,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 3x8x3 (MR83),0,-0.47,-0.64,cents
@@ -2323,14 +2376,15 @@ correction: every line in cents: the price list has whole dollars,slides,dowel p
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x14,0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x8 with clip,0,-0.34,-0.47,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x9,0,-0.34,-0.47,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x16,0,-0.35,-0.47,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x16,0,0.32,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 5x16,0,0.46,0.63,cents
 correction: every line in cents: the price list has whole dollars,slides,extension spring 4x0.4x20,0,0.23,0.31,cents
 correction: every line in cents: the price list has whole dollars,slides,"shoulder screw 4x10 M3, or M4 stud with nut",0,0.06,0.08,cents
 correction: every line in cents: the price list has whole dollars,slides,"shoulder screw 4x8 M3, or M4 stud with nut",0,-0.47,-0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,"shoulder screw 6x10 M5, low head, with wave washer",0,0.10,0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,spring pin 2x10,0,0.47,0.64,cents
-correction: every line in cents: the price list has whole dollars,slides,M2.5x16 countersunk,0,0.31,0.43,cents
+correction: every line in cents: the price list has whole dollars,slides,M2.5x16 countersunk,0,-0.46,-0.62,cents
+correction: every line in cents: the price list has whole dollars,slides,M2x10 countersunk,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x5 countersunk,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12 countersunk,0,-0.44,-0.61,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x16,0,0.47,0.64,cents
@@ -2343,8 +2397,8 @@ correction: every line in cents: the price list has whole dollars,slides,M3x30 c
 correction: every line in cents: the price list has whole dollars,slides,M3x6 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,"M3x6 countersunk, low",0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 countersunk,0,0.41,0.56,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x12 countersunk,0,0.40,0.55,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x20 countersunk,0,-0.14,-0.20,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x12 countersunk,0,0.24,0.33,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x20 countersunk,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x35,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x8 countersunk,0,-0.14,-0.20,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x16,0,0.49,0.67,cents
@@ -2399,8 +2453,11 @@ correction: every line in cents: the price list has whole dollars,slides,"pulley
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 40T, belt 10 mm, bore 15",0,0.18,0.25,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 40T, belt 10 mm, bore 8",0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 60T, belt 10 mm, bore 12",0,0.16,0.22,cents
+correction: every line in cents: the price list has whole dollars,slides,set screw M3x4,0,-0.35,-0.48,cents
+correction: every line in cents: the price list has whole dollars,slides,set screw M4x5,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,shaft ring 6x0.7,0,0.03,0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,shaft ring 8x0.8,0,0.05,0.07,cents
+correction: every line in cents: the price list has whole dollars,slides,"spacer M3 x 12, 6 mm",0,0.30,0.41,cents
 correction: every line in cents: the price list has whole dollars,slides,"spacer M3 x 13.5, 5 mm",0,-0.40,-0.55,cents
 correction: every line in cents: the price list has whole dollars,slides,"spacer M3 x 16, 6 mm",0,-0.40,-0.55,cents
 correction: every line in cents: the price list has whole dollars,slides,"spacer M3 x 40, 5.5 mm",0,-0.44,-0.60,cents
@@ -2416,15 +2473,17 @@ correction: every line in cents: the price list has whole dollars,slides,LED 10 
 correction: every line in cents: the price list has whole dollars,slides,M2.5x14,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M2.5x16,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M2.5x8,0,0.31,0.43,cents
+correction: every line in cents: the price list has whole dollars,slides,M2x3,0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10 ,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12 with nut,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x14,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x16 countersunk,0,0.39,0.53,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x16 countersunk,0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x20 with nut,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x25 countersunk,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x35,0,0.23,0.32,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x5 countersunk,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x6 low head,0,0.47,0.64,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x8,0,0.26,0.35,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x8,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x100 countersunk,0,0.31,0.43,cents
@@ -2493,24 +2552,24 @@ correction: every line in cents: the price list has whole dollars,slides,compres
 correction: every line in cents: the price list has whole dollars,slides,"coupling 30x39, 12 to 14 mm, for 9 Nm",0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,"coupling rigid 14x25, 6 to 8 mm",0,-0.42,-0.58,cents
 correction: every line in cents: the price list has whole dollars,slides,"crimp die and punch for the terminal, one set",0,0.11,0.15,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x16,0,0.32,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x14,0,0.35,0.48,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x24,0,-0.25,-0.35,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x16,0,0.28,0.38,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x14,0,0.03,0.03,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x24,0,0.37,0.50,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x40,0,-0.08,-0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x50,0,0.05,0.07,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 5x20,0,-0.03,-0.05,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 6x30,0,-0.13,-0.17,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 5x20,0,-0.32,-0.43,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 6x30,0,0.37,0.50,cents
 correction: every line in cents: the price list has whole dollars,slides,drying agent bag 50 g,0,0.17,0.24,cents
 correction: every line in cents: the price list has whole dollars,slides,"extruder BMG type, 1.75 mm, right hand",0,-0.18,-0.24,cents
 correction: every line in cents: the price list has whole dollars,slides,"flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm",0,0.13,0.17,cents
 correction: every line in cents: the price list has whole dollars,slides,"flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm",0,0.13,0.17,cents
 correction: every line in cents: the price list has whole dollars,slides,"foam seal 1x6 mm, self-adhesive, 1 m",0,0.30,0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,"foam strip 3x26 mm, self-adhesive, 0.2 m",0,-0.46,-0.63,cents
-correction: every line in cents: the price list has whole dollars,slides,"geared motor N20, 100:1, 12 V",0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 6 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 9 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,insert M3x5.7 for heat,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,key 6x6x18,0,0.09,0.12,cents
+correction: every line in cents: the price list has whole dollars,slides,label roll motor,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,lever M5x45 with ball,0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,lock nut M12x1,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,"microfibre fleece 26x200 mm, self-adhesive",0,0.14,0.19,cents
@@ -2533,9 +2592,8 @@ correction: every line in cents: the price list has whole dollars,slides,rigid c
 correction: every line in cents: the price list has whole dollars,slides,"roll of 50 numbered labels, 25 mm, 8 mm core",0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,slides,sealing washer G1/8,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,slides,sealing washer M4,0,0.45,0.61,cents
-correction: every line in cents: the price list has whole dollars,slides,set screw M3x3,0,0.01,0.02,cents
+correction: every line in cents: the price list has whole dollars,slides,set screw M3x3,0,0.03,0.05,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x6,0,0.01,0.01,cents
-correction: every line in cents: the price list has whole dollars,slides,set screw M4x5,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M5x16,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M5x8,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,slides,"set screw M6x12, flat end",0,0.06,0.09,cents
@@ -2547,6 +2605,8 @@ correction: every line in cents: the price list has whole dollars,slides,"spacer
 correction: every line in cents: the price list has whole dollars,slides,"spacer M6 x 48, 12 mm",0,0.37,0.51,cents
 correction: every line in cents: the price list has whole dollars,slides,spring 0.4x4.6x25,0,0.19,0.26,cents
 correction: every line in cents: the price list has whole dollars,slides,"stainless foil 0.1 mm, self-adhesive, 0.5 m",0,-0.48,-0.66,cents
+correction: every line in cents: the price list has whole dollars,slides,"steel tape 10x0.05 mm, 0.5 m",0,-0.10,-0.14,cents
+correction: every line in cents: the price list has whole dollars,slides,"steel tape 10x0.05 mm, 0.6 m",0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,"stripe film 20 lines per mm, on order",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,"threaded rod M8, 8.8, 339 mm",0,-0.50,-0.68,cents
 correction: every line in cents: the price list has whole dollars,slides,thumb screw M3x8,0,-0.22,-0.30,cents
@@ -2554,16 +2614,63 @@ correction: every line in cents: the price list has whole dollars,slides,"valve 
 correction: every line in cents: the price list has whole dollars,slides,washer M4,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M5,0,0.02,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,"washer M8, hardened",0,0.29,0.40,cents
-correction: every line in cents: the price list has whole dollars,slides,label roll motor,0,-0.05,-0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,extra input and output module,0,-0.31,-0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,strain gauge,0,0.42,0.58,cents
 correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,slides,band clamp 12 mm,0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,toughened epoxy,0,0.50,0.68,cents
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-263.24,-360.11,made here from the reels below
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-392.62,-537.10,made here from the reels below
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,encoder cable Cat5e FTP stranded 305 m,2,450.83,616.73,whole reels
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",2,175.04,239.46,whole reels
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"plug housing 3.0 mm, 8 pins, motor end",110,5.91,8.08,plugs that no list had
-correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"crimp terminal for the plug, 0.2 to 0.5 mm2",900,10.62,14.53,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-3M,-9,-85.77,-117.33,the plug of its maker does not fit our motors: made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-5M,-30,-336.30,-460.06,the plug of its maker does not fit our motors: made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-10M,0,-263.24,-360.11,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-10MB,0,-392.62,-537.10,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,-38,-484.88,-663.32,the plug of its maker does not fit our motors: made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,-2,-20.92,-28.62,the plug of its maker does not fit our motors: made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,motor cables of 3 and 5 m,79,0.00,0.00,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-3M,1,9.53,13.04,for the trials T1 and P32
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,CS-5M,1,11.21,15.34,for the trials T1 and P32
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,encoder cable Cat5e FTP stranded 305 m,3,676.24,925.10,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",4,350.08,478.91,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,"plug housing 3.0 mm, 8 pins, motor end",284,15.25,20.86,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,"crimp terminal for the plug, 0.2 to 0.5 mm2",2300,27.14,37.13,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables,control,test plug for motor cables,1,3.00,4.10,without it nobody sees two cores that are changed over
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2,-50,-100.48,-137.46,rolls by colour stand in their own lines
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2,-200,-240.68,-329.25,rolls by colour stand in their own lines
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 1 mm2,-200,-54.20,-74.15,rolls by colour stand in their own lines
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 0.5 mm2 black,1,16.92,23.14,rolls of 100 m. 96 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 0.5 mm2 blue,2,33.83,46.28,rolls of 100 m. 190 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 0.5 mm2 white-blue,1,16.92,23.14,rolls of 100 m. 30 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 1 mm2 blue,2,54.16,74.09,rolls of 100 m. 124 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 1 mm2 white-blue,2,54.16,74.09,rolls of 100 m. 163 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 black,1,59.45,81.32,rolls of 100 m. 138 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 black,38,36.85,50.42,by the metre. 138 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 blue,2,1.94,2.65,by the metre. 2 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 green-yellow,1,59.45,81.32,rolls of 100 m. 117 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 green-yellow,17,16.49,22.55,by the metre. 117 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 light blue,29,28.13,38.48,by the metre. 29 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 2.5 mm2 white-blue,5,4.85,6.63,by the metre. 5 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 black,51,89.80,122.85,by the metre. 51 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 blue,23,46.37,63.43,by the metre. 23 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 green-yellow,3,5.78,7.91,by the metre. 3 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 light blue,31,62.89,86.03,by the metre. 31 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 white-blue,46,92.73,126.86,by the metre. 46 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 10 mm2 green-yellow,42,135.58,185.47,by the metre. 42 m are needed with 10 % spare
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 0.25 mm2,600,6.48,8.86,"3011 wire ends in cabinets and machines, 15 % spare, bags of 100"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 0.5 mm2,4,4.13,5.65,"bags of 100. 310 wire ends in cabinets and machines, 15 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 1 mm2,400,4.48,6.13,"362 wire ends in cabinets and machines, 15 % spare, bags of 100"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 1.5 mm2,1,1.21,1.66,"bags of 100. 85 wire ends in cabinets and machines, 15 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 2.5 mm2,400,4.48,6.13,"392 wire ends in cabinets and machines, 15 % spare, bags of 100"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 6 mm2,3,15.35,21.00,"bags of 100. 229 wire ends in cabinets and machines, 15 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 10 mm2,1,1.44,1.97,"bags of 100. 5 wire ends in cabinets and machines, 15 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule twin 2 x 0.5 mm2,1,1.48,2.03,"bags of 100. 44 wire ends in cabinets and machines, 15 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,rail terminal 10 mm2,10,42.10,57.59,"the mains strips X400 and X230N, one spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,"bridge 2.5 mm2, 10 poles",44,85.00,116.29,"joins the terminals of a strip, cut to length, two spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,"bridge 10 mm2, 5 poles",2,9.97,13.64,"joins the neutral X230N, cut to length, one spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,cable gland M32,2,3.67,5.02,the supply of the building and the cable to the cells cabinet
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,in-line holder for a blade fuse,1,3.55,4.86,in the plus lead of the batteries of G9
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,blade fuse ATO 10 A,2,0.68,0.94,in the plus lead of the batteries of G9
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,bus cable 2 x 2 x 0.25 mm2,140,43.34,59.29,"35 runs of Electrical/bus.csv, 10 % spare"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,"self-laminating wire labels, roll of 3500",1,189.99,259.91,2642 labels for wires and cables
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,rest of the panels I1,1,56.48,77.26,whole panels of our own sensors
+correction: what no list of the study has: plugs and whole reels for the motor cables,own boards,rest of the panels F1,1,130.27,178.21,whole panels of our own sensors
+correction: what no list of the study has: plugs and whole reels for the motor cables,material,ISO 10642 M2.5x10,20,1.56,1.87,screws for the heads of our own switches

@@ -1,8 +1,8 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H090 of lock sensor-1,H090,1,lock sensor-1,,,,,,,,,,,,0.00,,Holders/shapes.json,H090,3.0,sunk 1
-2,bench: sensors,sensor into its holder,holder H091 of lock sensor1,H091,1,lock sensor1,,,,,,,,,,,,0.00,,Holders/shapes.json,H091,3.0,sunk 1
-3,bench: sensors,sensor into its holder,holder H092 of profile camera-1,H092,1,profile camera-1,,,,,,,,,,,,0.01,,Holders/shapes.json,H092,3.0,bore 1
-4,bench: sensors,sensor into its holder,holder H093 of profile camera1,H093,1,profile camera1,,,,,,,,,,,,0.01,,Holders/shapes.json,H093,3.0,bore 1
+1,bench: sensors,sensor into its holder,holder H090 of lock sensor-1,H090,1,lock sensor-1,,,,,,,,,,,,0.00,,Holders/holders.pdf,85,3.0,sunk 1
+2,bench: sensors,sensor into its holder,holder H091 of lock sensor1,H091,1,lock sensor1,,,,,,,,,,,,0.00,,Holders/holders.pdf,86,3.0,sunk 1
+3,bench: sensors,sensor into its holder,holder H092 of profile camera-1,H092,1,profile camera-1,,,,,,,,,,,,0.02,,Holders/holders.pdf,87,3.0,bore 1
+4,bench: sensors,sensor into its holder,holder H093 of profile camera1,H093,1,profile camera1,,,,,,,,,,,,0.02,,Holders/holders.pdf,88,3.0,bore 1
 5,bench: drive return actuator-1,lay down,whole actuator of return actuator-1,Actuonix L12-30-210-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
 6,bench: drive return actuator-1,fit,housing of return actuator-1,H-Finger-jig_X1_return_actuator-1_housing,1,whole actuator of return actuator-1,,,,,,,,,,,,0.07,,Slides/drawings.pdf,88,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 7,bench: drive return actuator-1,fit,lug of return actuator-1,H-Finger-jig_X1_return_actuator-1_lug,1,whole actuator of return actuator-1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,89,3.0,"Lug from the M4 rod end to hook-1: glue with DP420 and one M2.5 through both, drilled together."
@@ -26,38 +26,34 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 25,machine,press in,mount stud-1,H-Finger-jig_024,1,blank-1,,above,,,joint H-Finger-jig-E030,,,,,,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
 26,machine,glue,pad-1,H-Finger-jig_012,1,cassette,,above,,,joint H-Finger-jig-L4-6,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/H-Finger-jig/drawings.pdf,9,4.0,
 27,machine,glue,servo rail,,,cassette,,above,,,joint H-Finger-jig-E004,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.07,,,,5.0,
-28,machine,put in place,profile camera1,IMX335-USB,1,cassette,,above,,,,,,,,,,0.03,,,,3.0,
-29,machine,put in place,lock sensor1,E2S-W15 1M,1,cassette,,above,,,,,,,,,,,,,,2.0,
-30,machine,glue,return actuator1,,,cassette,,above,,,joint H-Finger-jig-E010,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
-31,machine,glue,end91,H-Finger-jig_017,1,cassette,,above,,,joint H-Finger-jig-L4-27,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
-32,machine,glue,end-131,H-Finger-jig_016,1,cassette,,above,,,joint H-Finger-jig-L4-26,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
-33,machine,glue,reaction fence1,H-Finger-jig_007,1,cassette,,above,,,joint H-Finger-jig-L4-25,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,5,5.0,
-34,machine,glue,blank1,H-Finger-jig_023,1,reaction fence1,,above,,,joint H-Finger-jig-E027,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,11,5.0,
-35,machine,press in,mount stud1,H-Finger-jig_025,1,blank1,,above,,,joint H-Finger-jig-E031,,,,,,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
-36,machine,glue,pad1,H-Finger-jig_013,1,cassette,,above,,,joint H-Finger-jig-L4-21,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/H-Finger-jig/drawings.pdf,9,4.0,
-37,machine,put in place,profile camera-1,IMX335-USB,1,cassette,,above,,,,,,,,,,0.03,,,,3.0,
-38,machine,put in place,lock sensor-1,E2S-W15 1M,1,cassette,,above,,,,,,,,,,,,,,2.0,
-39,machine,glue,return actuator-1,,,cassette,,above,,,joint H-Finger-jig-E008,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
-40,machine,glue,end9-1,H-Finger-jig_015,1,cassette,,above,,,joint H-Finger-jig-L4-12,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
-41,machine,glue,end-13-1,H-Finger-jig_014,1,cassette,,above,,,joint H-Finger-jig-L4-11,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
-42,machine,lay down,base,H-Finger-jig_001,1,,,,,,,,,,,,,1.01,,Machines/H-Finger-jig/drawings.pdf,1,3.0,
-43,machine,screw on,riser-68,H-Finger-jig_002,1,base,,above,2 x M4x20,2,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.40,,Machines/H-Finger-jig/drawings.pdf,2,1.7,
-44,machine,screw on,riser48,H-Finger-jig_003,1,base,,above,2 x M4x20,2,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.40,,Machines/H-Finger-jig/drawings.pdf,2,1.7,
-45,machine,screw on,Sole plate,H-Finger-jig_030,1,base,,the front,12 x M4x12,12,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.14,,Machines/H-Finger-jig/drawings.pdf,14,5.2,
-46,machine,screw on,cassette,,,riser-68,"blank-1, blank1, end-13-1, end-131, end9-1, end91, lock sensor-1, lock sensor1, mount stud-1, mount stud1, pad-1, pad1, profile camera-1, profile camera1, reaction fence-1, reaction fence1, return actuator-1, return actuator1, servo rail",above,2 x M4x20,2,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.97,,,,1.7,
-47,machine,more screws,riser48,,,cassette,,,2 x M4x20,2,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-48,machine,more screws,cassette,,,blank-1,,,1 x M4x20,1,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,
-49,machine,more screws,cassette,,,blank1,,,1 x M4x20,1,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,
+28,machine,glue,return actuator1,,,cassette,,above,,,joint H-Finger-jig-E010,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
+29,machine,glue,end91,H-Finger-jig_017,1,cassette,,above,,,joint H-Finger-jig-L4-27,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
+30,machine,glue,end-131,H-Finger-jig_016,1,cassette,,above,,,joint H-Finger-jig-L4-26,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
+31,machine,glue,reaction fence1,H-Finger-jig_007,1,cassette,,above,,,joint H-Finger-jig-L4-25,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,5,5.0,
+32,machine,glue,blank1,H-Finger-jig_023,1,reaction fence1,,above,,,joint H-Finger-jig-E027,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,11,5.0,
+33,machine,press in,mount stud1,H-Finger-jig_025,1,blank1,,above,,,joint H-Finger-jig-E031,,,,,,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
+34,machine,glue,pad1,H-Finger-jig_013,1,cassette,,above,,,joint H-Finger-jig-L4-21,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/H-Finger-jig/drawings.pdf,9,4.0,
+35,machine,glue,return actuator-1,,,cassette,,above,,,joint H-Finger-jig-E008,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
+36,machine,glue,end9-1,H-Finger-jig_015,1,cassette,,above,,,joint H-Finger-jig-L4-12,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
+37,machine,glue,end-13-1,H-Finger-jig_014,1,cassette,,above,,,joint H-Finger-jig-L4-11,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
+38,machine,screw on,lock sensor1,E2S-W15 1M,1,cassette,,above,1 x M2.5x8,1,brackets 1,from above,"hex key 2 mm by hand, no room for a torque tool",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
+39,machine,screw on,lock sensor-1,E2S-W15 1M,1,cassette,,above,1 x M2.5x8,1,brackets 2,from above,"hex key 2 mm by hand, no room for a torque tool",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
+40,machine,lay down,Sole plate,H-Finger-jig_030,1,,,,,,,,,,,,,1.14,,Machines/H-Finger-jig/drawings.pdf,14,3.0,
+41,machine,screw on,base,H-Finger-jig_001,1,Sole plate,,above,12 x M4x12,12,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.01,,Machines/H-Finger-jig/drawings.pdf,1,5.2,"parts of the machine: joints.csv, screws.csv"
+42,machine,screw on,riser-68,H-Finger-jig_002,1,base,,above,2 x M4x20,2,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.40,,Machines/H-Finger-jig/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+43,machine,screw on,riser48,H-Finger-jig_003,1,base,,above,2 x M4x20,2,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.40,,Machines/H-Finger-jig/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+44,machine,more screws,cassette,,,blank-1,,,1 x M4x20,1,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+45,machine,more screws,cassette,,,blank1,,,1 x M4x20,1,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+46,machine,screw on,cassette,,,riser-68,"blank-1, blank1, end-13-1, end-131, end9-1, end91, lock sensor-1, lock sensor1, mount stud-1, mount stud1, pad-1, pad1, reaction fence-1, reaction fence1, return actuator-1, return actuator1, servo rail",above,2 x M4x20,2,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.92,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+47,machine,more screws,riser48,,,cassette,,,2 x M4x20,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+48,machine,screw on,profile camera-1,IMX335-USB,1,cassette,,above,1 x M4x10,1,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+49,machine,screw on,profile camera1,IMX335-USB,1,cassette,,above,1 x M4x10,1,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 50,machine,lay down,pull stem,H-Finger-jig_008,1,,,,,,,,,,,,,0.01,,Machines/H-Finger-jig/drawings.pdf,6,3.0,
-51,machine,screw on,expander,H-Finger-jig_009,1,pull stem,,above,1 x M2.5x8,1,brackets 8,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.01,,Machines/H-Finger-jig/drawings.pdf,7,1.5,
-52,machine,fit after its drawing,shoe-1,H-Finger-jig_010,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,8,3.0,
-53,machine,fit after its drawing,shoe1,H-Finger-jig_011,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,8,3.0,
-54,machine,fit after its drawing,hook-1,H-Finger-jig_026,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,13,3.0,
-55,machine,fit after its drawing,hook1,H-Finger-jig_027,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,13,3.0,
-56,machine,more screws,cassette,,,lock sensor-1,,,1 x M2.5x8,1,not in brackets.csv 0,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,brackets.csv has no row for these screws
-57,machine,more screws,cassette,,,lock sensor1,,,1 x M2.5x8,1,not in brackets.csv 1,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,brackets.csv has no row for these screws
-58,machine,more screws,cassette,,,profile camera-1,,,1 x M4x10,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-59,machine,more screws,cassette,,,profile camera1,,,1 x M4x10,1,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-60,machine,more screws,cassette,,,return actuator-1 wall 1,,,2 x M2x8,2,not in brackets.csv 4,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,,,,,1.0,brackets.csv has no row for these screws
-61,machine,more screws,cassette,,,return actuator1 wall 2,,,2 x M2x8,2,not in brackets.csv 5,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,,,,,1.0,brackets.csv has no row for these screws
-62,wiring,run and connect the wires,H-Finger-jig,,,,,,,,,,,,,,,,,Machines/H-Finger-jig/schematic.pdf,1,0,wire by wire after Machines/H-Finger-jig/wires.csv. Pull and prove each one
+51,machine,screw on,expander,H-Finger-jig_009,1,pull stem,,above,1 x M2.5x8,1,brackets 12,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.01,,Machines/H-Finger-jig/drawings.pdf,7,1.5,"parts of the machine: joints.csv, screws.csv"
+52,machine,more screws,cassette,,,return actuator-1 wall 1,,,2 x M2x8,2,brackets 13,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,,,,,1.0,"parts of the machine: joints.csv, screws.csv"
+53,machine,more screws,cassette,,,return actuator1 wall 2,,,2 x M2x8,2,brackets 14,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.22,222 (low),,,,,,,1.0,"parts of the machine: joints.csv, screws.csv"
+54,machine,fit after its drawing,shoe-1,H-Finger-jig_010,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,8,3.0,
+55,machine,fit after its drawing,shoe1,H-Finger-jig_011,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,8,3.0,
+56,machine,fit after its drawing,hook-1,H-Finger-jig_026,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,13,3.0,
+57,machine,fit after its drawing,hook1,H-Finger-jig_027,1,,,,,,,,,,,,,0.00,,Machines/H-Finger-jig/drawings.pdf,13,3.0,
+58,wiring,run and connect the wires,H-Finger-jig,,,,,,,,,,,,,,,,,Machines/H-Finger-jig/schematic.pdf,1,0,wire by wire after Machines/H-Finger-jig/wires.csv. Pull and prove each one

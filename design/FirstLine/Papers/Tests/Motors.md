@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-238 kg, 27 axes. [Text](../../../Motors/README.md), [drawings](../../../Motors/build/drawings.pdf), [wiring](../../../Motors/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
+252 kg, 29 axes. [Text](../../../Motors/README.md), [drawings](../../../Motors/build/drawings.pdf), [wiring](../../../Motors/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|
@@ -27,35 +27,37 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 19 | Axes | Cut X: both ends | way 64.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
 | 20 | Axes | Stacker turn: both ends | way 80.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
 | 21 | Axes | Stacker lift: both ends | way 58.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 22 | Axes | Door: both ends | way 160.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 23 | Axes | Press Z: both ends | way 158.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 24 | Axes | Press Z: brake | sinks at most 0.1 mm when it shuts, 2.6 kg hang on it | dial gauge |  |  |  |
-| 25 | Axes | Grind Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 26 | Axes | Grind Z: brake | sinks at most 0.1 mm when it shuts, 3.0 kg hang on it | dial gauge |  |  |  |
-| 27 | Axes | Grind C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 28 | Axes | Grind X: both ends | way 40.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 29 | Axes | Grind spindle: turns | at least 144000 degrees a second both ways | cellbench.py |  |  |  |
-| 30 | Axes | Wind Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 31 | Axes | Wind Z: brake | sinks at most 0.1 mm when it shuts, 2.7 kg hang on it | dial gauge |  |  |  |
-| 32 | Axes | Wind C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 33 | Axes | Wind X: both ends | way 40.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 34 | Axes | Join Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 35 | Axes | Join Z: brake | sinks at most 0.1 mm when it shuts, 3.8 kg hang on it | dial gauge |  |  |  |
-| 36 | Axes | Join C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 37 | Axes | Join X: both ends | way 64.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 38 | Axes | Join driver: turns | at least 360 degrees a second both ways | cellbench.py |  |  |  |
-| 39 | Axes | Test load: turns | at least 14400 degrees a second both ways | cellbench.py |  |  |  |
-| 40 | Axes | Test contacts: both ends | way 46.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 41 | Axes | Runner X: both ends | way 1060.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 42 | Axes | Runner Z: both ends | way 150.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 43 | Axes | Runner Z: brake | sinks at most 0.1 mm when it shuts, 3.0 kg hang on it | dial gauge |  |  |  |
-| 44 | Axes | Runner arm: both ends | way 180.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 45 | Axes | Runner wrist: both ends | way 260.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 46 | Axes | Runner finger 1: both ends | way 34.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 47 | Axes | Runner finger 2: both ends | way 34.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
-| 48 | Whole machine | python design/Control/cellbench.py Motors | every step says passed | cellbench.py |  |  |  |
-| 49 | Function | MO-9 Signals that the program asks for. Take each of the five signals away in turn: powder air, glue air, power is on, laser has mains, suction | The program stops the job that needs the signal and names it | none |  |  |  |
-| 50 | Function | MO-11 Force of press and pin. python cellbench.py Motors give | About 2,600 N under the press and 510 N under the joining head. The program compares | force gauge 3 kN |  |  |  |
-| 51 | Trials | P15 Compare the first own motor with the bought one. Again with a motor that the cell has made: Hang weights on a lever and measure the holding torque, then the torque at 300, 600, 1000 and 1500 rpm against a brake. Measure the temperature of the winding by its resistance after two hours | At least 80 % of the torque of the bought motor at every speed and below 110 °C | see planning/trials.csv |  |  |  |
+| 22 | Axes | Stacker lever: both ends | way 55.0 degrees, no knock | cellbench.py |  |  |  |
+| 23 | Axes | Stacker pull: both ends | way 19.3 mm, no knock | cellbench.py |  |  |  |
+| 24 | Axes | Door: both ends | way 160.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 25 | Axes | Press Z: both ends | way 158.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 26 | Axes | Press Z: brake | sinks at most 0.1 mm when it shuts, 2.6 kg hang on it | dial gauge |  |  |  |
+| 27 | Axes | Grind Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 28 | Axes | Grind Z: brake | sinks at most 0.1 mm when it shuts, 3.0 kg hang on it | dial gauge |  |  |  |
+| 29 | Axes | Grind C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 30 | Axes | Grind X: both ends | way 40.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 31 | Axes | Grind spindle: turns | at least 144000 degrees a second both ways | cellbench.py |  |  |  |
+| 32 | Axes | Wind Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 33 | Axes | Wind Z: brake | sinks at most 0.1 mm when it shuts, 2.6 kg hang on it | dial gauge |  |  |  |
+| 34 | Axes | Wind C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 35 | Axes | Wind X: both ends | way 40.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 36 | Axes | Join Z: both ends | way 190.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 37 | Axes | Join Z: brake | sinks at most 0.1 mm when it shuts, 3.8 kg hang on it | dial gauge |  |  |  |
+| 38 | Axes | Join C: both ends | way 720.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 39 | Axes | Join X: both ends | way 64.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 40 | Axes | Join driver: turns | at least 360 degrees a second both ways | cellbench.py |  |  |  |
+| 41 | Axes | Test load: turns | at least 14400 degrees a second both ways | cellbench.py |  |  |  |
+| 42 | Axes | Test contacts: both ends | way 28.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 43 | Axes | Runner X: both ends | way 1060.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 44 | Axes | Runner Z: both ends | way 150.0 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 45 | Axes | Runner Z: brake | sinks at most 0.1 mm when it shuts, 3.1 kg hang on it | dial gauge |  |  |  |
+| 46 | Axes | Runner arm: both ends | way 180.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 47 | Axes | Runner wrist: both ends | way 260.0 degrees, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 48 | Axes | Runner finger 1: both ends | way 29.8 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 49 | Axes | Runner finger 2: both ends | way 29.8 mm, no knock, home found again within 0.05 | cellbench.py |  |  |  |
+| 50 | Whole machine | python design/Control/cellbench.py Motors | every step says passed | cellbench.py |  |  |  |
+| 51 | Function | MO-9 Signals that the program asks for. Take each of the five signals away in turn: powder air, glue air, power is on, laser has mains, suction | The program stops the job that needs the signal and names it | none |  |  |  |
+| 52 | Function | MO-11 Force of press and pin. python cellbench.py Motors give | About 2,600 N under the press and 510 N under the joining head. The program compares | force gauge 3 kN |  |  |  |
+| 53 | Trials | P15 Compare the first own motor with the bought one. Again with a motor that the cell has made: Hang weights on a lever and measure the holding torque, then the torque at 300, 600, 1000 and 1500 rpm against a brake. Measure the temperature of the winding by its resistance after two hours | At least 80 % of the torque of the bought motor at every speed and below 110 °C | see planning/trials.csv |  |  |  |
 
 Serial number: __________ Passed: yes / no. Name, signature, date: ______________________________

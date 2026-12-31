@@ -25,13 +25,13 @@ H-Stock-saw logic,P-L3,rail H-Stock-saw,electronics,24,0.39,1.0,blade fuse,0.75,
 H-Stock-saw switched,P-S3,rail H-Stock-saw,loads that a stop switches off,24,0.64,1.0,blade fuse,0.75,6.9,0.96
 L-Dispatch-station logic,P-L2,rail L-Dispatch-station,electronics,24,1.08,2.0,blade fuse,0.75,3.4,0.8
 L-Dispatch-station switched,P-S2,rail L-Dispatch-station,loads that a stop switches off,24,0.4,1.0,blade fuse,0.75,3.4,0.29
-L-Issue-rack logic,P-L3,rail L-Issue-rack,electronics,24,2.42,4.0,blade fuse,0.75,5.4,2.83
+L-Issue-rack logic,P-L2,rail L-Issue-rack,electronics,24,2.42,4.0,blade fuse,0.75,5.4,2.83
 L-Issue-rack switched,P-S2,rail L-Issue-rack,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.4,0.0
 L-Lot-gate logic,P-L3,rail L-Lot-gate,electronics,24,1.34,2.0,blade fuse,0.75,6.2,1.8
 L-Lot-gate switched,P-S1,rail L-Lot-gate,loads that a stop switches off,24,0.4,1.0,blade fuse,0.75,6.2,0.54
 N01 logic,P-L2,rail N01,electronics,24,0.17,1.0,blade fuse,0.75,5.8,0.21
 N01 switched,P-S3,rail N01,loads that a stop switches off,24,1.3,2.0,blade fuse,0.75,5.8,1.63
-N02-A logic,P-L2,rail N02-A,electronics,24,2.03,3.0,blade fuse,0.75,7.4,3.25
+N02-A logic,P-L3,rail N02-A,electronics,24,2.03,3.0,blade fuse,0.75,7.4,3.25
 N02-A switched,P-S1,rail N02-A,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.4,3.08
 N02-B logic,P-L2,rail N02-B,electronics,24,2.03,3.0,blade fuse,0.75,7.6,3.34
 N02-B switched,P-S2,rail N02-B,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.6,3.16
@@ -79,7 +79,7 @@ Battery unit,P-L1,power cabinet,the three feeds below and 1 A to charge,24,5.75,
 Safety circuit,battery unit,power cabinet,"safety controller, its contactors and relays, one door lock of 12 W and the horns",24,1.6,2.0,blade fuse,0.75,1.0,0.35
 Door locks and lamps,battery unit,power cabinet,"three lamp towers, smoke alarms, input module, receivers in the three door locks",24,1.15,2.0,blade fuse,0.75,1.0,0.25
 Computers and network,battery unit,power cabinet,"converter for two computers and the network switch, RS485 ports, input module",24,1.9,3.0,blade fuse,0.75,1.0,0.41
-Cabinet fans,P-L3,power cabinet,six fans of 0.35 A,24,2.1,3.0,blade fuse,0.75,1.0,0.46
+Cabinet fans,P-L3,power cabinet,7 own fans M36C of 0.42 A,24,2.94,4.0,blade fuse,0.75,1.0,0.64
 N09 Oven heater,P-H1,rail N09,heater,48,15.62,20.0,"breaker, DC",2.5,7.2,3.66
 H-Polymer Heated chuck strips,P-H1,rail H-Polymer,heater,48,3.06,6.0,"breaker, DC",2.5,5.8,0.58
 D1 own drives,P-L3,own drives in D1,electronics of 8 step drives D4,24,1.2,2,blade fuse,0.75,5,1.3

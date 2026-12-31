@@ -5,7 +5,7 @@ Belts of the conveyors T5 and flat belts,line,one of each length,,belt T5 endles
 Belts GT3 of the cells,cells,one of each length,,belt GT3,As above,assumption
 Suction cups,line,one set,,flat cup with male|bellows cup,A torn cup lets a part fall,assumption
 Suction nozzles,N08,1,set,suction nozzle Juki,The tip wears and clogs,assumption
-Vacuum pump motors with head,line,1,piece,motor M36P,A pump that fails stops every machine on its tank,assumption
+Vacuum pump M36P with its head,line,1,"piece, made by the motor cell",drive board of the pumps and fans|NBR-PA sheet 1 mm,A pump that fails stops every machine on its tank,assumption
 "Fuses, each size",line and cells,the spare ones on the order list,,blade fuse ATO,The order list has one spare for two,data
 Filter mats of the cabinets,cabinets,one set,"for every fan and every filter, cut from the roll of the order",filter mat G3,A blocked mat makes the cabinet too warm. One roll of 1 x 2 m is enough for the line and about three more sets,data
 Fan of a cabinet M36C,cabinets,1,"piece, made by the motor cell",drive board of the pumps and fans,"A fan that stands makes its cabinet warmer, and in a hot hall the line stops",assumption

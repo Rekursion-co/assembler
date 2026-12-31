@@ -5,7 +5,7 @@ instruments,control,^4-channel load cell|^2-channel pulse|^temperature controlle
 instruments,order,^Modbus RTU Relay|^T201DCH|^DEV-16771|^LAC$|^K8AK|^EE0|^EE5|^K7L|^P2RFZ|^F03-16|^HS-422S|^NAT6|^OPTC|^MLX|^1601-1112|^AS5600|^DRV5055|^ACC02THR,
 motors and brakes,control,^17HS|^23HS30|^42CM|^57 mm 2 Nm|^A6-EC|^NEMA 8|^YJ61|^braking resistor,
 motors and brakes,order,^RM-ASMO|^SL 5000|^RS 194,
-cables and wiring,control,^CS-|^A6-\d|cable|wire |^ferrule|^ring lug|^P-clip|^spiral|^brush entry|^earth bar|^network lead,^USB act|^flat
+cables and wiring,control,^socket 10 A in a box|^CS-|^A6-\d|cable|wire |^ferrule|^ring lug|^P-clip|^spiral|^brush entry|^earth bar|^network lead,^USB act|^flat
 linear units,order,^JKK60,
 rails and carriages,order,^MGN|^HG[HR],
 rails and carriages,slides,^rail |^carriage |^roller table,
@@ -16,7 +16,7 @@ holding magnets,order,^1266|^Q-20,
 distance and light sensors,order,^HG-C|^ILD|^EX-1|^E2S|^DRO|^KA800|^MAG-TAPE,
 distance and light sensors,control,^PR08,
 switches,order,^D2MQ,
-switches,control,^SS-01GL,
+switches,control,^SS-01(GL)? ,
 force sensors,order,^FX293|^DYHW|^1-VY,
 vacuum and air,control,vacuum pump|^drawing in README$|^VT307|^PSE541|^AKH06|^pressure switch|^hose,
 vacuum and air,order,^PSE541|^DPS|^PFYN|^10\.01|^2006|^614NHH|^GRM,

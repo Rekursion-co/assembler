@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed, sent, measured or tested, and nothing has been built. Weights are calculated from the drawings. Weigh each load before its first lift.
 
-**No hoist, sling or eye bolt stands on the order list yet.** A competent person chooses gear and lifting points. The plan below is a proposal.
+**Lifting gear on the order list: Lifting slings, shackles and eye bolts.** A competent person chooses gear and lifting points. The plan below is a proposal.
 
 ## What needs a crane or two people
 
@@ -12,12 +12,12 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 
 | Load | kg |
 |---|---|
-| Mill cell | 457 |
+| Mill cell | 469 |
 | N18 Board loader | 323 |
 | N01 Lift and shuttle | 282 |
+| Motor cell | 252 |
 | Lathe cell | 242 |
-| Motor cell | 238 |
-| Gauge cell | 91 |
+| Gauge cell | 90 |
 | N12 Lifting legs | 78 |
 | N16 Paste printer | 77 |
 | N08 Placing machine | 65 |

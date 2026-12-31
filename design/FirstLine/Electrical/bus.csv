@@ -29,7 +29,7 @@ line,run,starts_at,from_terminal,goes_to,to_terminal,screen,length_m,cable,end_r
 6,B6.6,rail L-Dispatch-station,"J2: 4, 5",rail N19,"J2: 1, 2",J2 pin 3 at both ends,7.9,bus cable 2 x 2 x 0.25 mm2,last rail: join pins 4 and 6 of J2 on its last board,
 7,B7.1,A3 port 7 in the power cabinet,"7A, 7B",rail N08,"J2: 1, 2","J2 pin 3 at the rails, on the bar in the power cabinet at the other end",9.4,bus cable 2 x 2 x 0.25 mm2,,
 7,B7.2,rail N08,"J2: 4, 5",rail L-Lot-gate,"J2: 1, 2",J2 pin 3 at both ends,7.5,bus cable 2 x 2 x 0.25 mm2,last rail: join pins 4 and 6 of J2 on its last board,
-8,B8.1,A2 in the power cabinet,"A, B",rail A-Datum-press,"J2: 1, 2","J2 pin 3 at the rails, on the bar in the power cabinet at the other end",6.4,bus cable 2 x 2 x 0.25 mm2,,
+8,B8.1,A4 in the power cabinet,"J2: 4, 5",rail A-Datum-press,"J2: 1, 2","J2 pin 3 at the rails, on the bar in the power cabinet at the other end",6.4,bus cable 2 x 2 x 0.25 mm2,,
 8,B8.2,rail A-Datum-press,"J2: 4, 5",rail H-Form-press,"J2: 1, 2",J2 pin 3 at both ends,4.4,bus cable 2 x 2 x 0.25 mm2,,
 8,B8.3,rail H-Form-press,"J2: 4, 5",rail N16,"J2: 1, 2",J2 pin 3 at both ends,7,bus cable 2 x 2 x 0.25 mm2,,
 8,B8.4,rail N16,"J2: 4, 5",rail L-Issue-rack,"J2: 1, 2",J2 pin 3 at both ends,6,bus cable 2 x 2 x 0.25 mm2,,

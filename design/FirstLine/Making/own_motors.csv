@@ -1,11 +1,20 @@
-motor,pieces,kind
-A15,31,
-A15G,4,
-A15L,5,
-M20,2,
-M36G,4,
-M36P,13,
-M42,56,
-M42B,63,
-M57,5,
-M57B,4,
+motor,pieces,for_the_cells,kind,sizes_of,drawing
+A15,27,,"actuator 15 x 18 mm: magnet motor M15, screw M2, drive board, end switches",M15,Motors/made/A15.pdf
+A15G,4,,"gripper with two jaws: motor M15, screw M3, drive board",M15,Motors/made/A15G.pdf
+A15L,5,,"actuator 15 x 18 mm: longer magnet motor M15L, screw M2, drive board, end switches",M15L,Motors/made/A15L.pdf
+M20F,1,,"magnet motor 20 mm, hollow shaft, with drive board with the feed roller of the labels",M20,Motors/made/M20F.pdf
+M20G,4,,"magnet motor 20 mm, hollow shaft, with drive board with worm gear",M20,Motors/made/M20G.pdf
+M36,2,2,magnet motor 36 mm,M36,Motors/made/M36.pdf
+M36A,5,5,"magnet motor 36 mm, pump for water, coolant or compressed air",M36,Motors/made/M36A.pdf
+M36C,12,1,"magnet motor 36 mm, fan for the door of a cabinet with grille and filter mat",M36,Motors/made/M36C.pdf
+M36D,1,1,"magnet motor 36 mm, fan and outlet for the narrow end of a cabinet, with grilles and filter mats",M36,Motors/made/M36D.pdf
+M36F,3,3,magnet motor 36 mm with fan wheel,M36,Motors/made/M36F.pdf
+M36P,13,,"magnet motor 36 mm, vacuum pump",M36,Motors/made/M36P.pdf
+M42,66,10,step motor 42 mm,M42,Motors/made/M42.pdf
+M42B,67,4,step motor 42 mm with brake,M42,Motors/made/M42B.pdf
+M42P,4,4,flat step motor 42 mm,M42P,Motors/made/M42P.pdf
+M57,9,4,step motor 57 mm,M57,Motors/made/M57.pdf
+M57B,4,,step motor 57 mm with brake,M57,Motors/made/M57B.pdf
+M60F,2,2,"fast motor 60 mm, for suction and for the work of the lathe cell",M60F,Motors/made/M60F.pdf
+M60S,2,2,inside of a spindle motor 60 mm,M60S,Motors/made/M60S.pdf
+V120,12,,"exhaust filter of a cabinet with grille and filter mat, no motor",,Motors/made/V120.pdf

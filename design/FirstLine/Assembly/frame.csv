@@ -1,5 +1,5 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,frame,put in place,Floor slab,Frame_829,1,,,"place on levelled granite, datum corner to stops",,,,,,,,,,,,Papers/Floor_plan.md,,2.0,
+1,frame,put in place,Floor slab,"bought or part of the building, see order.csv",,,,"place on levelled granite, datum corner to stops",,,,,,,,,,,,FirstLine/order.csv,,2.0,
 2,frame,put in place,Deck foot,Frame_404,1,,,moves -z,,,,,,,,,,10.12,,Frame/light_drawings.pdf,7,5.0,
 3,frame,floor anchor,Deck foot,,,Floor slab,,,,,joint FRAME-470-B001,,,,,,,,,,,5,"foot plate 180x50x8, 40 mm longer than the tube on both sides"
 4,frame,put in place,Deck beam,Frame_156,1,,,place in bench vice or on datum plate,,,,,,,,,,69.81,crane,Frame/light_drawings.pdf,2,12.0,start a bench sub-assembly
@@ -79,9 +79,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 78,frame,screw on,Nest spacer,,,Drawer post N02-12,,,1 x M2.5x8,1,joint FRAME-22-721,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 79,frame,screw on,Nest spacer,,,Drawer post N02-12,,,1 x M2.5x8,1,joint FRAME-22-722,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 80,frame,put in place,Interface: sole plate of lock unit under nest 24,Frame_816,1,,,place in bench vice or on datum plate,,,,,,,,,,3.28,,Frame/drawings.pdf,53,3.0,start a bench sub-assembly
-81,frame,put in place,Drawer post N02-11,Frame_660,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+81,frame,put in place,Drawer post N02-11,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 82,frame,screw on,Drawer post N02-11,,,Interface: sole plate of lock unit under nest 24,,,1 x M2.5x12,1,joint FRAME-726-882,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-83,frame,put in place,Drawer post N02-11,Frame_659,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+83,frame,put in place,Drawer post N02-11,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 84,frame,screw on,Drawer post N02-11,,,Interface: sole plate of lock unit under nest 24,,,1 x M2.5x12,1,joint FRAME-725-882,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 85,frame,mount the group,Interface: sole plate of lock unit under nest 24,,,,,moves -z,,,,,,,,,,2.65,,,,3.0,sub-assembly of 3
 86,frame,screw on,Nest spacer,,,Interface: sole plate of lock unit under nest 24,,,8 x M4x10,8,joint FRAME-22-882,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,,,,,2.8,
@@ -124,34 +124,34 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 123,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-102-515,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
 124,frame,put in place,Shelf panel,Frame_127,1,,,moves -z,,,,,,,,,,12.83,,Frame/light_drawings.pdf,27,5.0,
 125,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-126-515,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
-126,frame,put in place,Interface: sole plate of lock unit under nest 16,Frame_808,1,,,place in bench vice or on datum plate,,,,,,,,,,3.28,,Frame/drawings.pdf,55,3.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
-127,frame,put in place,Drawer post N02-27,Frame_628,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+126,frame,put in place,Interface: sole plate of lock unit under nest 16,"bought or part of the building, see order.csv",,,,place in bench vice or on datum plate,,,,,,,,,,,,FirstLine/order.csv,,2.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
+127,frame,put in place,Drawer post N02-27,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 128,frame,screw on,Drawer post N02-27,,,Interface: sole plate of lock unit under nest 16,,,1 x M2.5x12,1,joint FRAME-694-874,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-129,frame,put in place,Drawer post N02-27,Frame_627,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+129,frame,put in place,Drawer post N02-27,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 130,frame,screw on,Drawer post N02-27,,,Interface: sole plate of lock unit under nest 16,,,1 x M2.5x12,1,joint FRAME-693-874,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 131,frame,mount the group,Interface: sole plate of lock unit under nest 16,,,,,moves -z,,,,,,,,,,2.78,,,,3.0,sub-assembly of 3; the first line can do without it: FirstLine/Frame/loose.csv
 132,frame,screw on,Shelf panel,,,Interface: sole plate of lock unit under nest 16,,,4 x M4x16,4,joint FRAME-126-874,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2,,,,,,,,1.4,into blocks 40x40x20 welded under the sheet
-133,frame,put in place,Nest spacer,Frame_016,1,,,moves -z,,,,,,,,,,0.98,,Frame/drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+133,frame,put in place,Nest spacer,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 134,frame,screw on,Nest spacer,,,Drawer post N02-27,,,1 x M2.5x8,1,joint FRAME-15-693,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 135,frame,screw on,Nest spacer,,,Drawer post N02-27,,,1 x M2.5x8,1,joint FRAME-15-694,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
-136,frame,put in place,Interface: sole plate of lock unit under nest 17,Frame_809,1,,,place in bench vice or on datum plate,,,,,,,,,,3.28,,Frame/drawings.pdf,53,3.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
-137,frame,put in place,Drawer post N02-24,Frame_632,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+136,frame,put in place,Interface: sole plate of lock unit under nest 17,"bought or part of the building, see order.csv",,,,place in bench vice or on datum plate,,,,,,,,,,,,FirstLine/order.csv,,2.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
+137,frame,put in place,Drawer post N02-24,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 138,frame,screw on,Drawer post N02-24,,,Interface: sole plate of lock unit under nest 17,,,1 x M2.5x12,1,joint FRAME-698-875,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-139,frame,put in place,Drawer post N02-24,Frame_631,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+139,frame,put in place,Drawer post N02-24,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 140,frame,screw on,Drawer post N02-24,,,Interface: sole plate of lock unit under nest 17,,,1 x M2.5x12,1,joint FRAME-697-875,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 141,frame,mount the group,Interface: sole plate of lock unit under nest 17,,,,,moves -z,,,,,,,,,,2.78,,,,3.0,sub-assembly of 3; the first line can do without it: FirstLine/Frame/loose.csv
 142,frame,screw on,Nest spacer,,,Interface: sole plate of lock unit under nest 17,,,8 x M4x10,8,joint FRAME-15-875,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,,,,,2.8,
-143,frame,put in place,Drawer post N02-24,Frame_634,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+143,frame,put in place,Drawer post N02-24,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 144,frame,screw on,Drawer post N02-24,,,Interface: sole plate of lock unit under nest 17,,,1 x M2.5x12,1,joint FRAME-700-875,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-145,frame,put in place,Drawer post N02-24,Frame_633,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+145,frame,put in place,Drawer post N02-24,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 146,frame,screw on,Drawer post N02-24,,,Interface: sole plate of lock unit under nest 17,,,1 x M2.5x12,1,joint FRAME-699-875,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-147,frame,put in place,Nest spacer,Frame_017,1,,,moves -z,,,,,,,,,,0.98,,Frame/drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+147,frame,put in place,Nest spacer,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 148,frame,screw on,Nest spacer,,,Drawer post N02-24,,,1 x M2.5x8,1,joint FRAME-16-697,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 149,frame,screw on,Nest spacer,,,Drawer post N02-24,,,1 x M2.5x8,1,joint FRAME-16-698,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
-150,frame,put in place,Interface: sole plate of lock unit under nest 18,Frame_810,1,,,place in bench vice or on datum plate,,,,,,,,,,3.28,,Frame/drawings.pdf,53,3.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
-151,frame,put in place,Drawer post N02-23,Frame_636,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+150,frame,put in place,Interface: sole plate of lock unit under nest 18,"bought or part of the building, see order.csv",,,,place in bench vice or on datum plate,,,,,,,,,,,,FirstLine/order.csv,,2.0,start a bench sub-assembly; the first line can do without it: FirstLine/Frame/loose.csv
+151,frame,put in place,Drawer post N02-23,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 152,frame,screw on,Drawer post N02-23,,,Interface: sole plate of lock unit under nest 18,,,1 x M2.5x12,1,joint FRAME-702-876,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-153,frame,put in place,Drawer post N02-23,Frame_635,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+153,frame,put in place,Drawer post N02-23,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 154,frame,screw on,Drawer post N02-23,,,Interface: sole plate of lock unit under nest 18,,,1 x M2.5x12,1,joint FRAME-701-876,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 155,frame,mount the group,Interface: sole plate of lock unit under nest 18,,,,,moves -z,,,,,,,,,,2.78,,,,3.0,sub-assembly of 3; the first line can do without it: FirstLine/Frame/loose.csv
 156,frame,screw on,Nest spacer,,,Interface: sole plate of lock unit under nest 18,,,8 x M4x10,8,joint FRAME-16-876,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,,,,,2.8,
@@ -184,9 +184,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 183,frame,screw on,Nest spacer,,,Drawer post N02-3,,,1 x M2.5x8,1,joint FRAME-13-685,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 184,frame,screw on,Nest spacer,,,Drawer post N02-3,,,1 x M2.5x8,1,joint FRAME-13-686,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 185,frame,put in place,Interface: sole plate of lock unit under nest 15,Frame_807,1,,,place in bench vice or on datum plate,,,,,,,,,,3.28,,Frame/drawings.pdf,53,3.0,start a bench sub-assembly
-186,frame,put in place,Drawer post N02-29,Frame_624,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+186,frame,put in place,Drawer post N02-29,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 187,frame,screw on,Drawer post N02-29,,,Interface: sole plate of lock unit under nest 15,,,1 x M2.5x12,1,joint FRAME-690-873,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-188,frame,put in place,Drawer post N02-29,Frame_623,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,20,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+188,frame,put in place,Drawer post N02-29,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 189,frame,screw on,Drawer post N02-29,,,Interface: sole plate of lock unit under nest 15,,,1 x M2.5x12,1,joint FRAME-689-873,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 190,frame,mount the group,Interface: sole plate of lock unit under nest 15,,,,,moves -z,,,,,,,,,,2.78,,,,3.0,sub-assembly of 3
 191,frame,screw on,Nest spacer,,,Interface: sole plate of lock unit under nest 15,,,8 x M4x10,8,joint FRAME-13-873,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,,,,,2.8,
@@ -367,9 +367,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 366,frame,floor anchor,Mast dock,,,Floor slab,,,,,joint FRAME-185-B001,,,,,,,,,,,5,"4x M10 x 90 wedge anchor, C25 slab"
 367,frame,put in place,Mast dock,Frame_185,1,,,moves -z,,,,,,,,,,18.68,two people or crane,Frame/drawings.pdf,13,5.0,
 368,frame,floor anchor,Mast dock,,,Floor slab,,,,,joint FRAME-184-B001,,,,,,,,,,,5,"4x M10 x 90 wedge anchor, C25 slab"
-369,frame,put in place,Bed sill,Frame_384,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+369,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 370,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-383-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-371,frame,put in place,Bed sill,Frame_383,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+371,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 372,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-382-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
 373,frame,put in place,Bed sill,Frame_381,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,
 374,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-380-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
@@ -391,21 +391,21 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 390,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-368-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
 391,frame,put in place,Bed sill,Frame_368,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,
 392,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-367-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-393,frame,put in place,Bed sill,Frame_366,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+393,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 394,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-365-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-395,frame,put in place,Bed sill,Frame_365,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+395,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 396,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-364-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-397,frame,put in place,Bed sill,Frame_363,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+397,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 398,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-362-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-399,frame,put in place,Bed sill,Frame_362,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+399,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 400,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-361-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-401,frame,put in place,Bed sill,Frame_360,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+401,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 402,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-359-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-403,frame,put in place,Bed sill,Frame_359,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+403,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 404,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-358-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-405,frame,put in place,Bed sill,Frame_357,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+405,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 406,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-356-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-407,frame,put in place,Bed sill,Frame_356,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+407,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 408,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-355-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
 409,frame,put in place,Bed sill,Frame_354,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,
 410,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-353-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
@@ -415,223 +415,223 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 414,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-350-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
 415,frame,put in place,Bed sill,Frame_350,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,
 416,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-349-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-417,frame,put in place,Bed sill,Frame_348,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+417,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 418,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-347-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-419,frame,put in place,Bed sill,Frame_347,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+419,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 420,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-346-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-421,frame,put in place,Bed sill,Frame_345,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+421,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 422,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-344-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-423,frame,put in place,Bed sill,Frame_344,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+423,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 424,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-343-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-425,frame,put in place,Bed sill,Frame_342,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+425,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 426,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-341-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-427,frame,put in place,Bed sill,Frame_341,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+427,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 428,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-340-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-429,frame,put in place,Bed sill,Frame_339,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+429,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 430,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-338-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-431,frame,put in place,Bed sill,Frame_338,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+431,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 432,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-337-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-433,frame,put in place,Bed sill,Frame_336,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+433,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 434,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-335-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-435,frame,put in place,Bed sill,Frame_335,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+435,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 436,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-334-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-437,frame,put in place,Bed sill,Frame_333,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+437,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 438,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-332-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-439,frame,put in place,Bed sill,Frame_332,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+439,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 440,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-331-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-441,frame,put in place,Bed sill,Frame_330,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+441,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 442,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-329-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-443,frame,put in place,Bed sill,Frame_329,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+443,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 444,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-328-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-445,frame,put in place,Bed sill,Frame_327,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+445,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 446,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-326-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-447,frame,put in place,Bed sill,Frame_326,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+447,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 448,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-325-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-449,frame,put in place,Bed sill,Frame_324,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+449,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 450,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-323-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-451,frame,put in place,Bed sill,Frame_323,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+451,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 452,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-322-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-453,frame,put in place,Bed sill,Frame_321,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+453,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 454,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-320-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-455,frame,put in place,Bed sill,Frame_320,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+455,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 456,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-319-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-457,frame,put in place,Bed sill,Frame_318,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+457,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 458,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-317-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-459,frame,put in place,Bed sill,Frame_317,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+459,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 460,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-316-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-461,frame,put in place,Bed sill,Frame_315,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+461,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 462,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-314-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-463,frame,put in place,Bed sill,Frame_314,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+463,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 464,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-313-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-465,frame,put in place,Bed sill,Frame_312,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+465,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 466,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-311-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-467,frame,put in place,Bed sill,Frame_311,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+467,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 468,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-310-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-469,frame,put in place,Bed sill,Frame_309,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+469,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 470,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-308-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-471,frame,put in place,Bed sill,Frame_308,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+471,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 472,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-307-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-473,frame,put in place,Bed sill,Frame_306,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+473,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 474,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-305-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-475,frame,put in place,Bed sill,Frame_305,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+475,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 476,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-304-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-477,frame,put in place,Bed sill,Frame_303,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+477,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 478,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-302-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-479,frame,put in place,Bed sill,Frame_302,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+479,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 480,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-301-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-481,frame,put in place,Bed sill,Frame_300,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+481,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 482,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-299-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-483,frame,put in place,Bed sill,Frame_299,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+483,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 484,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-298-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-485,frame,put in place,Bed sill,Frame_297,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+485,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 486,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-296-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-487,frame,put in place,Bed sill,Frame_296,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+487,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 488,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-295-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-489,frame,put in place,Bed sill,Frame_294,1,,,moves -y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+489,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 490,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-293-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-491,frame,put in place,Bed sill,Frame_293,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+491,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 492,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-292-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-493,frame,put in place,Bed sill,Frame_291,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+493,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 494,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-290-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-495,frame,put in place,Bed sill,Frame_290,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+495,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 496,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-289-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-497,frame,put in place,Bed sill,Frame_288,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+497,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 498,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-287-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-499,frame,put in place,Bed sill,Frame_287,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+499,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 500,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-286-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-501,frame,put in place,Bed sill,Frame_285,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+501,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 502,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-284-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-503,frame,put in place,Bed sill,Frame_284,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+503,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 504,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-283-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-505,frame,put in place,Bed sill,Frame_282,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+505,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 506,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-281-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-507,frame,put in place,Bed sill,Frame_281,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+507,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 508,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-280-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-509,frame,put in place,Bed sill,Frame_279,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+509,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 510,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-278-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-511,frame,put in place,Bed sill,Frame_278,1,,,moves +x,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+511,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 512,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-277-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-513,frame,put in place,Bed sill,Frame_276,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+513,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 514,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-275-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-515,frame,put in place,Bed sill,Frame_275,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+515,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 516,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-274-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-517,frame,put in place,Bed sill,Frame_273,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+517,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 518,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-272-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-519,frame,put in place,Bed sill,Frame_272,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+519,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 520,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-271-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-521,frame,put in place,Bed sill,Frame_270,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+521,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 522,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-269-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-523,frame,put in place,Bed sill,Frame_269,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+523,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 524,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-268-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-525,frame,put in place,Bed sill,Frame_267,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+525,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 526,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-266-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-527,frame,put in place,Bed sill,Frame_266,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+527,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 528,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-265-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-529,frame,put in place,Bed sill,Frame_264,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+529,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 530,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-263-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-531,frame,put in place,Bed sill,Frame_263,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+531,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 532,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-262-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-533,frame,put in place,Bed sill,Frame_261,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+533,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 534,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-260-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-535,frame,put in place,Bed sill,Frame_260,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+535,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 536,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-259-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-537,frame,put in place,Bed sill,Frame_258,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+537,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 538,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-257-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-539,frame,put in place,Bed sill,Frame_257,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+539,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 540,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-256-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-541,frame,put in place,Bed sill,Frame_255,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+541,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 542,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-254-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-543,frame,put in place,Bed sill,Frame_254,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+543,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 544,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-253-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-545,frame,put in place,Bed sill,Frame_252,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+545,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 546,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-251-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-547,frame,put in place,Bed sill,Frame_251,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+547,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 548,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-250-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-549,frame,put in place,Bed sill,Frame_249,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+549,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 550,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-248-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-551,frame,put in place,Bed sill,Frame_248,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+551,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 552,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-247-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-553,frame,put in place,Bed sill,Frame_246,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+553,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 554,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-245-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-555,frame,put in place,Bed sill,Frame_245,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+555,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 556,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-244-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-557,frame,put in place,Bed sill,Frame_243,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+557,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 558,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-242-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-559,frame,put in place,Bed sill,Frame_242,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+559,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 560,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-241-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-561,frame,put in place,Bed sill,Frame_240,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+561,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 562,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-239-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-563,frame,put in place,Bed sill,Frame_239,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+563,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 564,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-238-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-565,frame,put in place,Bed sill,Frame_237,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+565,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 566,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-236-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-567,frame,put in place,Bed sill,Frame_236,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+567,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 568,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-235-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-569,frame,put in place,Bed sill,Frame_234,1,,,moves -z,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+569,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 570,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-233-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-571,frame,put in place,Bed sill,Frame_233,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+571,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 572,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-232-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-573,frame,put in place,Bed sill,Frame_231,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+573,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 574,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-230-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-575,frame,put in place,Bed sill,Frame_230,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+575,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 576,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-229-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-577,frame,put in place,Bed sill,Frame_228,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+577,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 578,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-227-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-579,frame,put in place,Bed sill,Frame_227,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+579,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 580,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-226-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-581,frame,put in place,Bed sill,Frame_225,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+581,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 582,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-224-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-583,frame,put in place,Bed sill,Frame_224,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+583,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 584,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-223-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-585,frame,put in place,Bed sill,Frame_222,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+585,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 586,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-221-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-587,frame,put in place,Bed sill,Frame_221,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+587,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 588,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-220-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-589,frame,put in place,Bed sill,Frame_219,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+589,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 590,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-218-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-591,frame,put in place,Bed sill,Frame_218,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+591,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 592,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-217-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-593,frame,put in place,Bed sill,Frame_216,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+593,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 594,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-215-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-595,frame,put in place,Bed sill,Frame_215,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+595,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 596,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-214-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-597,frame,put in place,Bed sill,Frame_213,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+597,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 598,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-212-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-599,frame,put in place,Bed sill,Frame_212,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+599,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 600,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-211-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-601,frame,put in place,Bed sill,Frame_210,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+601,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 602,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-209-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-603,frame,put in place,Bed sill,Frame_209,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+603,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 604,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-208-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-605,frame,put in place,Bed sill,Frame_207,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+605,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 606,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-206-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-607,frame,put in place,Bed sill,Frame_206,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+607,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 608,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-205-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-609,frame,put in place,Bed sill,Frame_204,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+609,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 610,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-203-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-611,frame,put in place,Bed sill,Frame_203,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+611,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 612,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-202-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-613,frame,put in place,Bed sill,Frame_201,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+613,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 614,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-200-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-615,frame,put in place,Bed sill,Frame_200,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+615,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 616,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-199-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-617,frame,put in place,Bed sill,Frame_198,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+617,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 618,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-197-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-619,frame,put in place,Bed sill,Frame_197,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+619,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 620,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-196-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-621,frame,put in place,Bed sill,Frame_195,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+621,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 622,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-194-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-623,frame,put in place,Bed sill,Frame_194,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+623,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 624,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-193-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-625,frame,put in place,Bed sill,Frame_192,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+625,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 626,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-191-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-627,frame,put in place,Bed sill,Frame_191,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+627,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 628,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-190-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-629,frame,put in place,Bed sill,Frame_189,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+629,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 630,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-188-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-631,frame,put in place,Bed sill,Frame_188,1,,,moves +y,,,,,,,,,,2.53,,Frame/light_drawings.pdf,1,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+631,frame,put in place,Bed sill,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 632,frame,floor anchor,Bed sill,,,Floor slab,,,,,joint FRAME-187-B001,,,,,,,,,,,5,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below"
-633,frame,put in place,Nest plate,Frame_382,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+633,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 634,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-381-382,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 635,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-381-383,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 636,frame,put in place,Nest plate,Frame_379,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,
@@ -649,16 +649,16 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 648,frame,put in place,Nest plate,Frame_367,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,
 649,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-366-367,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 650,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-366-368,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-651,frame,put in place,Nest plate,Frame_364,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+651,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 652,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-363-364,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 653,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-363-365,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-654,frame,put in place,Nest plate,Frame_361,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+654,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 655,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-360-361,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 656,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-360-362,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-657,frame,put in place,Nest plate,Frame_358,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+657,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 658,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-357-358,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 659,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-357-359,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-660,frame,put in place,Nest plate,Frame_355,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+660,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 661,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-354-355,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 662,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-354-356,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 663,frame,put in place,Nest plate,Frame_352,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,
@@ -667,166 +667,166 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 666,frame,put in place,Nest plate,Frame_349,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,
 667,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-348-349,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 668,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-348-350,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-669,frame,put in place,Nest plate,Frame_346,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+669,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 670,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-345-346,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 671,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-345-347,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-672,frame,put in place,Nest plate,Frame_343,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+672,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 673,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-342-343,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 674,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-342-344,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-675,frame,put in place,Nest plate,Frame_340,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+675,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 676,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-339-340,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 677,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-339-341,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-678,frame,put in place,Nest plate,Frame_337,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+678,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 679,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-336-337,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 680,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-336-338,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-681,frame,put in place,Nest plate,Frame_334,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+681,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 682,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-333-334,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 683,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-333-335,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-684,frame,put in place,Nest plate,Frame_331,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+684,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 685,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-330-331,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 686,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-330-332,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-687,frame,put in place,Nest plate,Frame_328,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+687,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 688,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-327-328,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 689,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-327-329,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-690,frame,put in place,Nest plate,Frame_325,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+690,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 691,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-324-325,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 692,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-324-326,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-693,frame,put in place,Nest plate,Frame_322,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+693,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 694,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-321-322,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 695,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-321-323,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-696,frame,put in place,Nest plate,Frame_319,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+696,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 697,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-318-319,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 698,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-318-320,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-699,frame,put in place,Nest plate,Frame_316,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+699,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 700,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-315-316,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 701,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-315-317,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-702,frame,put in place,Nest plate,Frame_313,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+702,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 703,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-312-313,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 704,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-312-314,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-705,frame,put in place,Nest plate,Frame_310,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+705,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 706,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-309-310,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 707,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-309-311,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-708,frame,put in place,Nest plate,Frame_307,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+708,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 709,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-306-307,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 710,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-306-308,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-711,frame,put in place,Nest plate,Frame_304,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+711,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 712,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-303-304,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 713,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-303-305,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-714,frame,put in place,Nest plate,Frame_301,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+714,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 715,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-300-301,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 716,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-300-302,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-717,frame,put in place,Nest plate,Frame_298,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+717,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 718,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-297-298,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 719,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-297-299,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-720,frame,put in place,Nest plate,Frame_295,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+720,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 721,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-294-295,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 722,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-294-296,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-723,frame,put in place,Nest plate,Frame_292,1,,,moves -y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+723,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 724,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-291-292,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 725,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-291-293,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-726,frame,put in place,Nest plate,Frame_289,1,,,moves +x,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+726,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 727,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-288-289,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 728,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-288-290,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-729,frame,put in place,Nest plate,Frame_286,1,,,moves +x,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+729,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 730,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-285-286,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 731,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-285-287,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-732,frame,put in place,Nest plate,Frame_283,1,,,moves +x,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+732,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 733,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-282-283,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 734,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-282-284,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-735,frame,put in place,Nest plate,Frame_280,1,,,moves +x,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+735,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 736,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-279-280,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 737,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-279-281,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-738,frame,put in place,Nest plate,Frame_277,1,,,moves +x,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+738,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +x,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 739,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-276-277,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 740,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-276-278,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-741,frame,put in place,Nest plate,Frame_274,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+741,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 742,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-273-274,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 743,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-273-275,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-744,frame,put in place,Nest plate,Frame_271,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+744,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 745,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-270-271,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 746,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-270-272,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-747,frame,put in place,Nest plate,Frame_268,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+747,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 748,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-267-268,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 749,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-267-269,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-750,frame,put in place,Nest plate,Frame_265,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+750,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 751,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-264-265,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 752,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-264-266,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-753,frame,put in place,Nest plate,Frame_262,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+753,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 754,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-261-262,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 755,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-261-263,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-756,frame,put in place,Nest plate,Frame_259,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+756,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 757,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-258-259,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 758,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-258-260,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-759,frame,put in place,Nest plate,Frame_256,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+759,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 760,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-255-256,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 761,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-255-257,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-762,frame,put in place,Nest plate,Frame_253,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+762,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 763,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-252-253,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 764,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-252-254,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-765,frame,put in place,Nest plate,Frame_250,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+765,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 766,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-249-250,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 767,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-249-251,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-768,frame,put in place,Nest plate,Frame_247,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+768,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 769,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-246-247,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 770,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-246-248,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-771,frame,put in place,Nest plate,Frame_244,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+771,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 772,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-243-244,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 773,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-243-245,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-774,frame,put in place,Nest plate,Frame_241,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+774,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 775,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-240-241,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 776,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-240-242,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-777,frame,put in place,Nest plate,Frame_238,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+777,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 778,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-237-238,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 779,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-237-239,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-780,frame,put in place,Nest plate,Frame_235,1,,,moves -z,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+780,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 781,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-234-235,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 782,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-234-236,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-783,frame,put in place,Nest plate,Frame_232,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+783,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 784,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-231-232,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 785,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-231-233,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-786,frame,put in place,Nest plate,Frame_229,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+786,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 787,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-228-229,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 788,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-228-230,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-789,frame,put in place,Nest plate,Frame_226,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+789,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 790,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-225-226,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 791,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-225-227,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-792,frame,put in place,Nest plate,Frame_223,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+792,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 793,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-222-223,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 794,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-222-224,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-795,frame,put in place,Nest plate,Frame_220,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+795,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 796,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-219-220,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 797,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-219-221,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-798,frame,put in place,Nest plate,Frame_217,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+798,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 799,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-216-217,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 800,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-216-218,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-801,frame,put in place,Nest plate,Frame_214,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+801,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 802,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-213-214,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 803,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-213-215,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-804,frame,put in place,Nest plate,Frame_211,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+804,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 805,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-210-211,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 806,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-210-212,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-807,frame,put in place,Nest plate,Frame_208,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+807,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 808,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-207-208,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 809,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-207-209,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-810,frame,put in place,Nest plate,Frame_205,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+810,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 811,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-204-205,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 812,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-204-206,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-813,frame,put in place,Nest plate,Frame_202,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+813,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 814,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-201-202,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 815,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-201-203,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-816,frame,put in place,Nest plate,Frame_199,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+816,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 817,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-198-199,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 818,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-198-200,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-819,frame,put in place,Nest plate,Frame_196,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+819,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 820,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-195-196,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 821,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-195-197,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-822,frame,put in place,Nest plate,Frame_193,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+822,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 823,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-192-193,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 824,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-192-194,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-825,frame,put in place,Nest plate,Frame_190,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+825,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 826,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-189-190,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 827,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-189-191,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
-828,frame,put in place,Nest plate,Frame_187,1,,,moves +y,,,,,,,,,,7.43,,Frame/light_drawings.pdf,19,5.0,the first line can do without it: FirstLine/Frame/loose.csv
+828,frame,put in place,Nest plate,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 829,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-186-187,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 830,frame,screw on,Nest plate,,,Bed sill,,,3 x M5x16,3,joint FRAME-186-188,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.0,into rivet nuts
 831,frame,put in place,Deck foot,Frame_408,1,,,moves -z,,,,,,,,,,10.12,,Frame/light_drawings.pdf,9,5.0,
@@ -1585,9 +1585,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1584,frame,screw on,Bearer cheek,,,Tunnel bearer,,,19 x M6x25,19,joint FRAME-171-172,from the right (towards -x),"torque wrench, hex bit 5 mm",6.5,,,,,,,,6.6,
 1585,frame,put in place,Tunnel bearer,Frame_170,1,,,moves +y,,,,,,,,,,33.27,crane,Frame/drawings.pdf,5,12.0,
 1586,frame,screw on,Bearer cheek,,,Tunnel bearer,,,19 x M6x25,19,joint FRAME-168-169,from the right (towards -x),"torque wrench, hex bit 5 mm",6.5,,,,,,,,6.6,
-1587,frame,put in place,Drawer post N02-11,Frame_662,1,,,moves +y,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1587,frame,put in place,Drawer post N02-11,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1588,frame,screw on,Drawer post N02-11,,,Interface: sole plate of lock unit under nest 24,,,1 x M2.5x12,1,joint FRAME-728-882,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-1589,frame,put in place,Drawer post N02-11,Frame_661,1,,,moves +y,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1589,frame,put in place,Drawer post N02-11,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1590,frame,screw on,Drawer post N02-11,,,Interface: sole plate of lock unit under nest 24,,,1 x M2.5x12,1,joint FRAME-727-882,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 1591,frame,put in place,Drawer post N02-17,Frame_650,1,,,moves -y,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,
 1592,frame,screw on,Drawer post N02-17,,,Interface: sole plate of lock unit under nest 21,,,1 x M2.5x12,1,joint FRAME-716-879,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
@@ -1604,7 +1604,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1603,frame,put in place,Nest spacer,Frame_009,1,,,moves +y,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,
 1604,frame,screw on,Nest spacer,,,Drawer post N02-4,,,1 x M2.5x8,1,joint FRAME-8-665,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1605,frame,screw on,Nest spacer,,,Drawer post N02-4,,,1 x M2.5x8,1,joint FRAME-8-666,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
-1606,frame,put in place,Nest spacer,Frame_024,1,,,moves -y,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1606,frame,put in place,Nest spacer,"bought or part of the building, see order.csv",,,,moves -y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1607,frame,screw on,Nest spacer,,,Drawer post N02-11,,,1 x M2.5x8,1,joint FRAME-23-725,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1608,frame,screw on,Nest spacer,,,Drawer post N02-11,,,1 x M2.5x8,1,joint FRAME-23-726,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1609,frame,put in place,Nest spacer,Frame_021,1,,,moves -y,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,
@@ -1747,9 +1747,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1746,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-136-566,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
 1747,frame,put in place,Shelf panel,Frame_134,1,,,moves -z,,,,,,,,,,12.24,,Frame/light_drawings.pdf,30,5.0,
 1748,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-133-551,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
-1749,frame,put in place,Drawer post N02-27,Frame_630,1,,,moves +y,,,,,,,,,,0.01,,Frame/drawings.pdf,22,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1749,frame,put in place,Drawer post N02-27,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1750,frame,screw on,Drawer post N02-27,,,Interface: sole plate of lock unit under nest 16,,,1 x M2.5x12,1,joint FRAME-696-874,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-1751,frame,put in place,Drawer post N02-27,Frame_629,1,,,moves +y,,,,,,,,,,0.01,,Frame/drawings.pdf,22,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1751,frame,put in place,Drawer post N02-27,"bought or part of the building, see order.csv",,,,moves +y,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1752,frame,screw on,Drawer post N02-27,,,Interface: sole plate of lock unit under nest 16,,,1 x M2.5x12,1,joint FRAME-695-874,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 1753,frame,put in place,Shelf panel,Frame_133,1,,,moves -z,,,,,,,,,,12.24,,Frame/light_drawings.pdf,29,5.0,
 1754,frame,splice plate,Shelf panel,,,Shelf panel,,,,,joint FRAME-132-133,,,,,,,,,,,5,"steel plate 80x40x4 under both edges, in the end bars, 2x M5 each side, match drilled"
@@ -1853,13 +1853,13 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1852,frame,screw on,Shelf panel,,,Nose web 569.2,,,2 x M4x12,2,joint FRAME-127-820,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2,,,,,,,,0.7,into the thread of the wall
 1853,frame,put in place,Nose web 568.2,Frame_753,1,,,moves -z,,,,,,,,,,1.33,,Frame/drawings.pdf,39,3.0,
 1854,frame,screw on,Shelf panel,,,Nose web 568.2,,,2 x M4x12,2,joint FRAME-126-819,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2,,,,,,,,0.7,into the thread of the wall
-1855,frame,put in place,Drawer post N02-23,Frame_638,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1855,frame,put in place,Drawer post N02-23,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1856,frame,screw on,Drawer post N02-23,,,Interface: sole plate of lock unit under nest 18,,,1 x M2.5x12,1,joint FRAME-704-876,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-1857,frame,put in place,Drawer post N02-23,Frame_637,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1857,frame,put in place,Drawer post N02-23,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1858,frame,screw on,Drawer post N02-23,,,Interface: sole plate of lock unit under nest 18,,,1 x M2.5x12,1,joint FRAME-703-876,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-1859,frame,put in place,Drawer post N02-29,Frame_626,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1859,frame,put in place,Drawer post N02-29,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1860,frame,screw on,Drawer post N02-29,,,Interface: sole plate of lock unit under nest 15,,,1 x M2.5x12,1,joint FRAME-692-873,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
-1861,frame,put in place,Drawer post N02-29,Frame_625,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1861,frame,put in place,Drawer post N02-29,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1862,frame,screw on,Drawer post N02-29,,,Interface: sole plate of lock unit under nest 15,,,1 x M2.5x12,1,joint FRAME-691-873,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
 1863,frame,put in place,Drawer post N02-45,Frame_590,1,,,moves -z,,,,,,,,,,0.01,,Frame/drawings.pdf,21,3.0,
 1864,frame,screw on,Drawer post N02-45,,,Interface: sole plate of lock unit under nest 6,,,1 x M2.5x12,1,joint FRAME-656-864,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,,,,,,,,0.5,
@@ -1875,10 +1875,10 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1874,frame,put in place,Nest spacer,Frame_003,1,,,moves -z,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,
 1875,frame,screw on,Nest spacer,,,Drawer post N02-5,,,1 x M2.5x8,1,joint FRAME-2-641,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1876,frame,screw on,Nest spacer,,,Drawer post N02-5,,,1 x M2.5x8,1,joint FRAME-2-642,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
-1877,frame,put in place,Nest spacer,Frame_018,1,,,moves -z,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1877,frame,put in place,Nest spacer,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1878,frame,screw on,Nest spacer,,,Drawer post N02-23,,,1 x M2.5x8,1,joint FRAME-17-701,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1879,frame,screw on,Nest spacer,,,Drawer post N02-23,,,1 x M2.5x8,1,joint FRAME-17-702,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
-1880,frame,put in place,Nest spacer,Frame_015,1,,,moves -z,,,,,,,,,,0.98,,Frame/drawings.pdf,2,3.0,the first line can do without it: FirstLine/Frame/loose.csv
+1880,frame,put in place,Nest spacer,"bought or part of the building, see order.csv",,,,moves -z,,,,,,,,,,,,FirstLine/order.csv,,2.0,the first line can do without it: FirstLine/Frame/loose.csv
 1881,frame,screw on,Nest spacer,,,Drawer post N02-29,,,1 x M2.5x8,1,joint FRAME-14-689,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1882,frame,screw on,Nest spacer,,,Drawer post N02-29,,,1 x M2.5x8,1,joint FRAME-14-690,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,,,,,,,,0.5,
 1883,frame,put in place,Edge standard,Frame_042,1,,,moves -z,,,,,,,,,,6.51,,Frame/light_drawings.pdf,18,5.0,
@@ -2023,4 +2023,4 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 2022,frame,put in place,Roof tie,Frame_159,1,,,moves -z,,,,,,,,,,9.87,,Frame/light_drawings.pdf,20,5.0,
 2023,frame,screw on,Edge standard,,,Roof tie,,,4 x M5x12,4,joint FRAME-24-158,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.4,"into the thread of the wall, head inside the tube, driver through the hole on the other side"
 2024,frame,screw on,Edge standard,,,Roof tie,,,4 x M5x12,4,joint FRAME-33-158,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.4,"into the thread of the wall, head inside the tube, driver through the hole on the other side"
-2025,tools and test pieces,lay in,jig J26,Jigs_J26,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the frame, not fastened"
+2025,tools and test pieces,lay in,jig J26,Jigs_J26,1,,,,,,,,,,,,,,,Programs/jigs.pdf,,2.0,"stays with the frame, not fastened"

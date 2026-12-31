@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-91 kg, 8 axes. [Text](../../../Gauge/README.md), [drawings](../../../Gauge/build/drawings.pdf), [wiring](../../../Gauge/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
+90 kg, 8 axes. [Text](../../../Gauge/README.md), [drawings](../../../Gauge/build/drawings.pdf), [wiring](../../../Gauge/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|

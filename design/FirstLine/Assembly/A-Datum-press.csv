@@ -1,8 +1,8 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H001 of Depth readhead,H001,1,Depth readhead,,,,,,,,,,,,0.00,,Holders/shapes.json,H001,3.0,bonded or clamped with its part
-2,bench: sensors,sensor into its holder,holder H002 of Latching magnet,H002,1,Latching magnet,,,,,,,,,,,,0.00,,Holders/shapes.json,H002,3.0,bore 1 bond 1
-3,bench: sensors,sensor into its holder,holder H003 of Load cell,H003,1,Load cell,,,,,,,,,,,,,,Holders/shapes.json,H003,2.0,"unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf"
-4,bench: sensors,sensor into its holder,holder H004 of Seat switch,H004,1,Seat switch,,,,,,,,,,,,0.01,,Holders/shapes.json,H004,3.0,bonded or clamped with its part
+1,bench: sensors,sensor into its holder,holder H001 of Depth readhead,H001,1,Depth readhead,,,,,,,,,,,,0.00,,Holders/holders.pdf,1,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H002 of Latching magnet,H002,1,Latching magnet,,,,,,,,,,,,0.01,,Holders/holders.pdf,2,3.0,bore 1 bond 1
+3,bench: sensors,sensor into its holder,holder I1-I1,I1-I1,1,holder I1-I1,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
+4,bench: sensors,sensor into its holder,tray I1-tray-I1,I1-tray-I1,1,tray I1-tray-I1,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
 5,bench: drive Brake servo press,lay down,fixed block of Brake servo press,A-Datum-press_Z3_Brake_servo_press_fixed_block,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,8,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners"
 6,bench: drive Brake servo press,press in,screw bearing of Brake servo press,BCUC-706-DF,2,fixed block of Brake servo press,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
 7,bench: drive Brake servo press,fit,ball screw and nut of Brake servo press,BSHD-C7-8-2,1,fixed block of Brake servo press,,,,,,,,,,,,,,,,2.0,"ordered cut for 11.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
@@ -17,7 +17,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 16,bench: drive Brake servo press,screw together,small part of Brake servo press: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Brake servo press,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 17,bench: drive Brake servo press,screw together,small part of Brake servo press: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive Brake servo press,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 18,bench: drive Brake servo press,screw together,small part of Brake servo press: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Brake servo press,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-19,bench: drive Brake servo press,screw together,nut of Brake servo press,,,bench: drive Brake servo press,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
+19,bench: drive Brake servo press,screw together,nut of Brake servo press,,,bench: drive Brake servo press,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
 20,bench: drive Brake servo press,drive complete,drive Brake servo press,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 21,bench: drive Linear motor,lay down,rail bar of Linear motor,A-Datum-press_Y2_Linear_motor_rail,1,,,,,,,,,,,,,0.57,,Stages/drives.pdf,6,3.0,"drawn steel, 24 threads M3 every 20 mm for the rail, first at 5.0 mm"
 22,bench: drive Linear motor,fit,rail of Linear motor,MGN9 rail 472 mm,1,rail bar of Linear motor,,,,,,,,,,,,,,,,2.0,472 mm
@@ -39,8 +39,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 38,bench: drive Linear motor,screw together,small part of Linear motor: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Linear motor,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 39,bench: drive Linear motor,screw together,small part of Linear motor: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive Linear motor,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 40,bench: drive Linear motor,screw together,small part of Linear motor: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Linear motor,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-41,bench: drive Linear motor,screw together,nut of Linear motor,,,bench: drive Linear motor,,,4 x M4,4,no list has them,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
-42,bench: drive Linear motor,screw together,rail bar of Linear motor,,,bench: drive Linear motor,,,24 x M3,24,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,8.4,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
+41,bench: drive Linear motor,screw together,nut of Linear motor,,,bench: drive Linear motor,,,4 x M4,4,rails and nuts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,"flange of the ball nut onto its block. Take M4x12. Where it touches the bottom of the thread, take M4x10: both are on the order"
+42,MGN9,screw together,rail bar of Linear motor,,,MGN9,,,24 x M3x8,24,rails and nuts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.86,,,,,,,,8.4,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
 43,bench: drive Linear motor,drive complete,drive Linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 44,bench: drive Linear servo-1,lay down,whole actuator of Linear servo-1,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
 45,bench: drive Linear servo-1,fit,housing of Linear servo-1,A-Datum-press_X1_Linear_servo-1_housing,1,whole actuator of Linear servo-1,,,,,,,,,,,,0.08,,Slides/drawings.pdf,1,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
@@ -62,69 +62,62 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 61,bench: unit A-Datum-press_cell_seat,lay down,cover,feeds_A-Datum-press_cell_seat_cover,1,,,,,,,,,,,,,0.02,,Units/feeds.pdf,216,3.0,
 62,bench: unit A-Datum-press_cell_seat,fit,housing,feeds_A-Datum-press_cell_seat_housing,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,214,3.0,
 63,bench: unit A-Datum-press_cell_seat,fit,plunger,feeds_A-Datum-press_cell_seat_plunger,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,215,3.0,
-64,bench: unit A-Datum-press_cell_seat,screw together,M3x16 countersunk,M3x16 countersunk,3,bench: unit A-Datum-press_cell_seat,,,3 x M3x16 countersunk,3,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.0,
+64,bench: unit A-Datum-press_cell_seat,screw together,M2.5x16 countersunk,M2.5x16 countersunk,3,bench: unit A-Datum-press_cell_seat,,,3 x M2.5x16 countersunk,3,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.42,222 (low),,,,,,,1.6,
 65,bench: unit A-Datum-press_cell_seat,unit complete,unit A-Datum-press_cell_seat,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 66,bench: unit A-Datum-press_guide,lay down,back plate,feeds_A-Datum-press_guide_back_plate,1,,,,,,,,,,,,,0.53,,Units/feeds.pdf,12,3.0,
 67,bench: unit A-Datum-press_guide,fit,roller table VRU2080,roller table VRU2080,1,back plate,,,,,,,,,,,,,,,,2.0,
 68,bench: unit A-Datum-press_guide,screw together,M3x10,M3x10,12,bench: unit A-Datum-press_guide,,,12 x M3x10,12,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,4.2,
 69,bench: unit A-Datum-press_guide,screw together,M5x20,M5x20,2,bench: unit A-Datum-press_guide,,,2 x M5x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
 70,bench: unit A-Datum-press_guide,unit complete,unit A-Datum-press_guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-71,machine,take from the bench,drive Linear motor,,,,,,,,,,,,,,,3.26,,,,3.0,
-72,machine,put in place,rail of Linear motor,,,drive Linear motor,,above,,,,,,,,,,0.59,,,,3.0,
-73,machine,lay down,Draw arm,A-Datum-press_009,1,,,,,,,,,,,,,0.28,,Machines/A-Datum-press/drawings.pdf,6,3.0,
-74,machine,put in place,Latching magnet,1266215,2,Draw arm,,above,,,,,,,,,,0.02,,,,3.0,
-75,machine,lay down,Driven slide,A-Datum-press_021,1,,,,,,,,,,,,,0.31,,Machines/A-Datum-press/drawings.pdf,13,3.0,
-76,machine,screw in by its own thread,Load cell,FX293X-100A-0200-L,1,Driven slide,,the front,,,joint A-Datum-press-E028,,,,,,,0.01,,,,3.0,threaded stud
-77,machine,screw in by its own thread,Exchange nose,A-Datum-press_018,1,Load cell,,the front,,,joint A-Datum-press-E029,,,,,,,0.02,,Machines/A-Datum-press/drawings.pdf,12,3.0,
-78,machine,put in place,cover of Linear motor,,,drive Linear motor,,above,,,,,,,,,,0.02,,,,3.0,
-79,machine,take from the bench,drive Brake servo press,,,,,,,,,,,,,,,0.04,,,,3.0,
-80,machine,put in place,cover of Brake servo press,,,drive Brake servo press,,the front,,,,,,,,,,0.01,,,,3.0,
-81,machine,glue,bracket J005 (nut of Brake servo press),J005,1,Driven slide,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,5,5.0,"glue under the screws of the list, which press the joint together while it cures. Face 30x34 mm. Leave it overnight"
-82,machine,take from the bench,unit A-Datum-press_guide,,,,,,,,,,,,,,,0.68,,,,3.0,
-83,machine,put in place,A-Datum-press_guide table_top,,,unit A-Datum-press_guide,,above,,,,,,,,,,0.11,,,,3.0,
-84,machine,lay down,Foot,A-Datum-press_001,1,,,,,,,,,,,,,7.25,,Machines/A-Datum-press/drawings.pdf,1,5.0,
-85,machine,screw on,Sole plate,A-Datum-press_027,1,Foot,,the front,12 x M5x16,12,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,5.47,,Machines/A-Datum-press/drawings.pdf,17,7.2,
-86,machine,screw on,Post-1,A-Datum-press_022,1,Foot,,above,1 x M6x140,1,brackets 3,from below,"torque wrench, hex bit 5 mm",6.5,,,,1.89,,Machines/A-Datum-press/drawings.pdf,14,1.4,
-87,machine,screw on,Bolster,A-Datum-press_003,1,Foot,,above,4 x M4x20,4,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,9.54,,Machines/A-Datum-press/drawings.pdf,3,4.4,
-88,machine,screw on,Y spine,A-Datum-press_002,1,Foot,,above,2 x M4x20,2,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.16,,Machines/A-Datum-press/drawings.pdf,2,1.7,
-89,machine,screw on,bracket J001 (carriage of Linear motor),J001,1,carriage of Linear motor,,above,3 x M3x12,3,brackets 6,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.04,,Stages/brackets.pdf,1,2.0,threads of the bought part
-90,machine,screw on,bracket J002 (nut of Linear motor),J002,1,nut of Linear motor,,the front,1 x M5x16,1,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.07,,Stages/brackets.pdf,2,1.4,
-91,machine,more screws,J002,,,nut of Linear motor,,,1 x M5x12,1,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-92,machine,screw on,Draw arm,,,bracket J002 (nut of Linear motor),Latching magnet,the front,3 x M4x12,3,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.30,,,,2.0,
-93,machine,more screws,J002,,,Draw arm,,,1 x M4x16,1,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
-94,machine,screw on,rail of Linear motor,,,Y spine,"Draw arm, Latching magnet, bracket J001 (carriage of Linear motor), bracket J002 (nut of Linear motor)",above,4 x M5x16,4,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,4.27,,,,2.4,
-95,machine,screw on,bracket J003 (fixed block of Linear motor),J003,1,fixed block of Linear motor,,above,2 x M5x20,2,brackets 10,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.11,,Stages/brackets.pdf,3,1.7,
-96,machine,screw on,A-Datum-press_guide back_plate,,,bracket J003 (fixed block of Linear motor),,above,2 x M5x16,2,brackets 11,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.79,,,,1.7,
-97,machine,screw on,bracket J004 (free block of Linear motor),J004,1,free block of Linear motor,,the front,1 x M5x20,1,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.30,,Stages/brackets.pdf,4,1.4,
-98,machine,more screws,J004,,,free block of Linear motor,,,1 x M5x16,1,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
-99,machine,more screws,J004,,,Runner-1,,,2 x M5x16,2,brackets 13,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
-100,machine,screw on,Seat switch,E2S-W15 1M,1,rail of Linear motor,,above,2 x M3x12,2,brackets 14,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.01,,,,1.7,
-101,machine,screw on,nut of Brake servo press,,,bracket J005 (nut of Brake servo press),,above,4 x M3x12,4,brackets 15,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.24,,,,2.4,
-102,machine,more screws,J005,,,Driven slide,,,2 x M3x12,2,brackets 16,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
-103,machine,screw on,bracket J006 (fixed block of Brake servo press),J006,1,fixed block of Brake servo press,,above,1 x M5x16,1,brackets 17,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.19,,Stages/brackets.pdf,6,1.4,
-104,machine,more screws,J006,,,fixed block of Brake servo press,,,1 x M5x20,1,brackets 17,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
-105,machine,lay down,Bridge,A-Datum-press_025,1,,,,,,,,,,,,,7.06,,Machines/A-Datum-press/drawings.pdf,16,5.0,
-106,machine,screw on,bracket J006 (fixed block of Brake servo press),,,Bridge,"Driven slide, Exchange nose, Load cell, bracket J005 (nut of Brake servo press), drive Brake servo press",the front,3 x M5x16,3,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.83,,,,2.0,
-107,machine,screw on,Bridge,,,Post-1,"Driven slide, Exchange nose, Load cell, bracket J005 (nut of Brake servo press), bracket J006 (fixed block of Brake servo press), drive Brake servo press",above,2 x M4x16,2,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,7.89,,,,3.7,
-108,machine,screw on,Post1,A-Datum-press_023,1,Bridge,,the front,2 x M4x16,2,brackets 20,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.89,,Machines/A-Datum-press/drawings.pdf,15,1.7,
-109,machine,screw on,Dowel anvil,A-Datum-press_005,1,Bolster,,the back,6 x M4x20,6,brackets 21,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.35,,Machines/A-Datum-press/drawings.pdf,4,3.1,
-110,machine,more screws,Foot,,,Runner-1,,,2 x M4x20,2,brackets 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-111,machine,more screws,Foot,,,Runner1,,,2 x M4x20,2,brackets 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-112,machine,put in place,cover of Brake servo press,,,drive Brake servo press,,the front,,,,,,,,,,0.06,,,,3.0,
-113,machine,screw on,Clamp riser1,A-Datum-press_007,1,Foot,,the front,2 x M4x20,2,brackets 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.54,,Machines/A-Datum-press/drawings.pdf,5,1.7,
-114,machine,put in place,Linear servo1,,,Clamp riser1,,the front,,,,,,,,,,0.17,,,,3.0,
-115,machine,screw on,Clamp riser-1,A-Datum-press_006,1,Foot,,the front,2 x M4x20,2,brackets 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.54,,Machines/A-Datum-press/drawings.pdf,5,1.7,
-116,machine,put in place,Linear servo-1,,,Clamp riser-1,,the front,,,,,,,,,,0.17,,,,3.0,
-117,machine,more screws,Dowel anvil,,,Runner-1,,,1 x M4x50,1,brackets 26,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,
-118,machine,screw on,Jaw carriage-1,A-Datum-press_013,1,Linear servo-1,,the front,2 x M4x8,2,brackets 27,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/A-Datum-press/drawings.pdf,8,1.7,
-119,machine,put in place,motor of Linear motor,,,drive Linear motor,,"the front, the last 4 mm from above",,,,,,,,,,0.05,,,,3.0,
-120,machine,screw on,Jaw carriage1,A-Datum-press_015,1,Linear servo1,,the front,2 x M4x8,2,brackets 28,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/A-Datum-press/drawings.pdf,9,1.7,
-121,machine,fit after its drawing,Depth readhead,KA800MC,1,,,,,,,,,,,,,0.01,,,,3.0,
-122,machine,more screws,Clamp riser-1,,,Linear servo-1,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-123,machine,more screws,Clamp riser1,,,Linear servo1,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-124,machine,more screws,Draw arm,,,Latching magnet,,,2 x M4x10,2,not in brackets.csv 2,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-125,tools and test pieces,lay in,Sled,A-Datum-press_011,1,,,,,,,,,,,,,1.51,,Machines/A-Datum-press/drawings.pdf,7,3.0,not fastened to the machine
-126,tools and test pieces,lay in,Socket,A-Datum-press_016,1,,,,,,,,,,,,,0.01,,Machines/A-Datum-press/drawings.pdf,10,3.0,not fastened to the machine
-127,tools and test pieces,lay in,Insert,A-Datum-press_017,1,,,,,,,,,,,,,0.03,,Machines/A-Datum-press/drawings.pdf,11,3.0,not fastened to the machine
-128,tools and test pieces,screw together,Sled,,,Socket,,,4 x M4x20,4,not in brackets.csv 3,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.73,,,,,,,,1.4,"tool or test piece, not in the order of the machine"
-129,wiring,run and connect the wires,A-Datum-press,,,,,,,,,,,,,,,,,Machines/A-Datum-press/schematic.pdf,1,0,wire by wire after Machines/A-Datum-press/wires.csv. Pull and prove each one
+71,machine,lay down,Driven slide,A-Datum-press_021,1,,,,,,,,,,,,,0.31,,Machines/A-Datum-press/drawings.pdf,13,3.0,
+72,machine,screw in by its own thread,Load cell,own head F1,1,Driven slide,,the front,,,joint A-Datum-press-E028,,,,,,,0.01,,../electronics/F1/README.md,,3.0,threaded stud
+73,machine,screw in by its own thread,Exchange nose,A-Datum-press_018,1,Load cell,,the front,,,joint A-Datum-press-E029,,,,,,,0.02,,Machines/A-Datum-press/drawings.pdf,12,3.0,
+74,machine,glue,bracket J005 (nut of Brake servo press),J005,1,Driven slide,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,5,5.0,"glue under the screws of the list, which press the joint together while it cures. Face 30x34 mm. Leave it overnight"
+75,machine,take from the bench,unit A-Datum-press_guide,,,,,,,,,,,,,,,0.68,,,,3.0,
+76,machine,put in place,A-Datum-press_guide table_top,,,unit A-Datum-press_guide,,above,,,,,,,,,,0.11,,,,3.0,
+77,machine,screw on,nut of Brake servo press,,,bracket J005 (nut of Brake servo press),,the front,4 x M3x12,4,brackets 2,from the left (towards +x),"hex key 2.5 mm by hand for 2 of 4, torque screwdriver for the rest",1,243 (medium),,,0.30,,,,2.4,
+78,machine,lay down,Foot,A-Datum-press_001,1,,,,,,,,,,,,,7.25,,Machines/A-Datum-press/drawings.pdf,1,5.0,
+79,machine,screw on,Sole plate,A-Datum-press_027,1,Foot,,the front,12 x M5x16,12,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,5.47,,Machines/A-Datum-press/drawings.pdf,17,7.2,"parts of the machine: joints.csv, screws.csv"
+80,machine,screw on,Clamp riser1,A-Datum-press_007,1,Foot,,above,2 x M4x20,2,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.54,,Machines/A-Datum-press/drawings.pdf,5,1.7,"parts of the machine: joints.csv, screws.csv"
+81,machine,screw on,Clamp riser-1,A-Datum-press_006,1,Foot,,above,2 x M4x20,2,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.54,,Machines/A-Datum-press/drawings.pdf,5,1.7,"parts of the machine: joints.csv, screws.csv"
+82,machine,lay down,Draw arm,A-Datum-press_009,1,,,,,,,,,,,,,0.28,,Machines/A-Datum-press/drawings.pdf,6,3.0,
+83,machine,screw on,bracket J002 (nut of Linear motor),J002,1,Draw arm,,above,3 x M4x12,3,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.07,,Stages/brackets.pdf,2,2.0,
+84,machine,more screws,J002,,,Draw arm,,,1 x M4x16,1,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+85,machine,screw on,Bolster,A-Datum-press_003,1,Foot,,above,4 x M4x20,4,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,9.54,,Machines/A-Datum-press/drawings.pdf,3,4.4,"parts of the machine: joints.csv, screws.csv"
+86,machine,screw on,Linear servo-1,,,Clamp riser-1,,above,2 x M4x10,2,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+87,machine,screw on,Linear servo1,,,Clamp riser1,,above,2 x M4x10,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+88,machine,take from the bench,drive Linear motor,,,,,,,,,,,,,,,3.91,,,,3.0,
+89,machine,screw on,bracket J002 (nut of Linear motor),,,nut of Linear motor,Draw arm,the front,1 x M5x16,1,brackets 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.35,,,,1.4,
+90,machine,more screws,J002,,,nut of Linear motor,,,1 x M5x12,1,brackets 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+91,machine,screw on,Seat switch,own head I1,1,rail of Linear motor,,above,2 x M3x12,2,brackets 11,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.01,,../electronics/I1/README.md,,1.7,
+92,machine,more screws,J005,,,Driven slide,,,2 x M3x12,2,brackets 12,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+93,machine,screw on,bracket J006 (fixed block of Brake servo press),J006,1,fixed block of Brake servo press,,above,1 x M5x16,1,brackets 13,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.19,,Stages/brackets.pdf,6,1.4,
+94,machine,more screws,J006,,,fixed block of Brake servo press,,,1 x M5x20,1,brackets 13,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+95,machine,lay down,Bridge,A-Datum-press_025,1,,,,,,,,,,,,,7.06,,Machines/A-Datum-press/drawings.pdf,16,5.0,
+96,machine,screw on,bracket J006 (fixed block of Brake servo press),,,Bridge,"Driven slide, Exchange nose, Load cell, bracket J005 (nut of Brake servo press), drive Brake servo press",the front,3 x M5x16,3,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.89,,,,2.0,
+97,machine,screw on,Post-1,A-Datum-press_022,1,Foot,,above,1 x M6x140,1,brackets 15,from above,"torque wrench, hex bit 5 mm",6.5,,,,1.89,,Machines/A-Datum-press/drawings.pdf,14,1.4,"parts of the machine: joints.csv, screws.csv"
+98,machine,screw on,Y spine,A-Datum-press_002,1,Foot,,above,2 x M4x20,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.16,,Machines/A-Datum-press/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+99,machine,screw on,Dowel anvil,A-Datum-press_005,1,Bolster,,above,6 x M4x20,6,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.35,,Machines/A-Datum-press/drawings.pdf,4,3.1,"parts of the machine: joints.csv, screws.csv"
+100,machine,more screws,Foot,,,Runner-1,,,2 x M4x20,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+101,machine,more screws,Foot,,,Runner1,,,2 x M4x20,2,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+102,machine,screw on,Jaw carriage-1,A-Datum-press_013,1,Linear servo-1,,above,2 x M4x8,2,brackets 20,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/A-Datum-press/drawings.pdf,8,1.7,"parts of the machine: joints.csv, screws.csv"
+103,machine,screw on,Jaw carriage1,A-Datum-press_015,1,Linear servo1,,above,2 x M4x8,2,brackets 21,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.10,,Machines/A-Datum-press/drawings.pdf,9,1.7,"parts of the machine: joints.csv, screws.csv"
+104,machine,screw on,bracket J001 (carriage of Linear motor),J001,1,carriage of Linear motor,,above,3 x M3x12,3,brackets 22,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.04,,Stages/brackets.pdf,1,2.0,threads of the bought part
+105,machine,screw on,rail of Linear motor,,,Y spine,"Draw arm, Seat switch, bracket J001 (carriage of Linear motor), bracket J002 (nut of Linear motor)",above,4 x M5x16,4,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,4.31,,,,2.4,
+106,machine,screw on,bracket J003 (fixed block of Linear motor),J003,1,fixed block of Linear motor,,above,2 x M5x20,2,brackets 24,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.11,,Stages/brackets.pdf,3,1.7,
+107,machine,screw on,A-Datum-press_guide back_plate,,,bracket J003 (fixed block of Linear motor),,above,2 x M5x16,2,brackets 25,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.79,,,,1.7,
+108,machine,screw on,bracket J004 (free block of Linear motor),J004,1,free block of Linear motor,,the front,1 x M5x20,1,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.30,,Stages/brackets.pdf,4,1.4,
+109,machine,more screws,J004,,,free block of Linear motor,,,1 x M5x16,1,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+110,machine,more screws,J004,,,Runner-1,,,2 x M5x16,2,brackets 27,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+111,machine,screw on,Bridge,,,Post-1,"Driven slide, Exchange nose, Load cell, bracket J005 (nut of Brake servo press), bracket J006 (fixed block of Brake servo press), drive Brake servo press",above,2 x M4x16,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,7.95,,,,3.7,"parts of the machine: joints.csv, screws.csv"
+112,machine,screw on,Post1,A-Datum-press_023,1,Bridge,,the front,2 x M4x16,2,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.89,,Machines/A-Datum-press/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
+113,machine,more screws,J001,,,Draw arm,,,2 x M4x16,2,brackets 30,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+114,machine,more screws,Dowel anvil,,,Runner-1,,,1 x M4x50,1,brackets 31,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+115,machine,take from the bench,Sled,,,,,,,,,,,,,,,1.51,,,,3.0,
+116,machine,screw on,Socket,,,Sled,,above,4 x M4x20,4,brackets 32,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.73,243 (medium),,,0.01,,,,2.4,"a carrier or a piece of the work, on a bench of its own"
+117,machine,screw on,Latching magnet,1266215,2,Draw arm,,the front,2 x M4x10,2,brackets 33,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.02,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+118,machine,fit after its drawing,Depth readhead,KA800MC,1,,,,,,,,,,,,,0.01,,,,3.0,
+119,tools and test pieces,lay in,Sled,A-Datum-press_011,1,,,,,,,,,,,,,1.51,,Machines/A-Datum-press/drawings.pdf,7,3.0,not fastened to the machine
+120,tools and test pieces,lay in,Socket,A-Datum-press_016,1,,,,,,,,,,,,,0.01,,Machines/A-Datum-press/drawings.pdf,10,3.0,not fastened to the machine
+121,tools and test pieces,lay in,Insert,A-Datum-press_017,1,,,,,,,,,,,,,0.03,,Machines/A-Datum-press/drawings.pdf,11,3.0,not fastened to the machine
+122,wiring,run and connect the wires,A-Datum-press,,,,,,,,,,,,,,,,,Machines/A-Datum-press/schematic.pdf,1,0,wire by wire after Machines/A-Datum-press/wires.csv. Pull and prove each one

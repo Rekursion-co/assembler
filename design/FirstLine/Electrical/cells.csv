@@ -1,19 +1,19 @@
 cell,state,circuit,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,phase,contactors,cable_mm2
 Motors,from design/Electrical/Cells/circuits.csv,FB11,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4",0.49,0.63,1.5,C10,FB10 C16,R1 in the cells cabinet,L2,"none, stays on in a stop",1.5
-Motors,from design/Electrical/Cells/circuits.csv,FB12,G2,"NDR-240-24: brakes, valves and small motors, goes off in a stop",0.84,1.16,1.0,C10,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,1.5
+Motors,from design/Electrical/Cells/circuits.csv,FB12,G2,"NDR-240-24: brakes, valves and small motors, goes off in a stop",1.0,1.16,1.0,C10,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,1.5
 Motors,from design/Electrical/Cells/circuits.csv,FB13,G3,"UHP-500-48: step motors, goes off in a stop",1.45,2.29,0.75,C10,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,1.5
 Motors,from design/Electrical/Cells/circuits.csv,FB14,G4,"UHP-1000-48: heaters, goes off in a stop",3.66,4.58,0.75,C16,FB10 C16,R1 in the cells cabinet,L2,"K11 and K12 in series, then both heater contactors",2.5
 Motors,from design/Electrical/Cells/circuits.csv,FB15,U7,servo drive of Air pump motor,1.63,2.4,3.5,C16,FB10 C16,R1 in the cells cabinet,L2,K11 and K12 in series,2.5
 Motors,from design/Electrical/Cells/circuits.csv,FB50,Laser source,fibre laser. The program and a resistor hold it at 300 W of light,4.57,12.2,3.5,C16,,R5 in the cells cabinet,L3,"K13 and K14 in series, then a lockable isolator",2.5
-Mill,from design/Electrical/Cells/circuits.csv,FB21,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,FB20 C16,R2 in the cells cabinet,L1,"none, stays on in a stop",1.5
+Mill,from design/Electrical/Cells/circuits.csv,FB21,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.64,1.16,1.0,C10,FB20 C16,R2 in the cells cabinet,L1,"none, stays on in a stop",1.5
 Mill,from design/Electrical/Cells/circuits.csv,FB22,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.16,0.58,1.0,C10,FB20 C16,R2 in the cells cabinet,L1,K21 and K22 in series,1.5
 Mill,from design/Electrical/Cells/circuits.csv,FB23,G3,"UHP-500-48: step motors, goes off in a stop",0.84,2.29,0.75,C10,FB20 C16,R2 in the cells cabinet,L1,K21 and K22 in series,1.5
 Mill,from design/Electrical/Cells/circuits.csv,FB24,G4,"UHP-1500-48: Spindle motor, goes off in a stop",6.37,6.86,0.75,C16,FB20 C16,R2 in the cells cabinet,L1,K21 and K22 in series,2.5
 Mill,from design/Electrical/Cells/circuits.csv,FB25,G5,"UHP-500-48: Suction motor, goes off in a stop",2.09,2.29,0.75,C10,FB20 C16,R2 in the cells cabinet,L1,K21 and K22 in series,1.5
-Lathe,from design/Electrical/Cells/circuits.csv,FB31,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.73,1.16,1.0,C10,FB30 C16,R3 in the cells cabinet,L2,"none, stays on in a stop",1.5
-Lathe,from design/Electrical/Cells/circuits.csv,FB32,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.18,0.58,1.0,C10,FB30 C16,R3 in the cells cabinet,L2,K31 and K32 in series,1.5
+Lathe,from design/Electrical/Cells/circuits.csv,FB31,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.67,1.16,1.0,C10,FB30 C16,R3 in the cells cabinet,L2,"none, stays on in a stop",1.5
+Lathe,from design/Electrical/Cells/circuits.csv,FB32,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.52,0.58,1.0,C10,FB30 C16,R3 in the cells cabinet,L2,K31 and K32 in series,1.5
 Lathe,from design/Electrical/Cells/circuits.csv,FB33,G3,"UHP-1000-48: all motors, goes off in a stop",3.56,4.58,0.75,C16,FB30 C16,R3 in the cells cabinet,L2,K31 and K32 in series,2.5
-Gauge,from design/Electrical/Cells/circuits.csv,FB41,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.72,1.16,1.0,C10,FB40 C16,R4 in the cells cabinet,L3,"none, stays on in a stop",1.5
-Gauge,from design/Electrical/Cells/circuits.csv,FB42,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.47,0.58,1.0,C10,FB40 C16,R4 in the cells cabinet,L3,K41 and K42 in series,1.5
+Gauge,from design/Electrical/Cells/circuits.csv,FB41,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.56,1.16,1.0,C10,FB40 C16,R4 in the cells cabinet,L3,"none, stays on in a stop",1.5
+Gauge,from design/Electrical/Cells/circuits.csv,FB42,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.5,0.58,1.0,C10,FB40 C16,R4 in the cells cabinet,L3,K41 and K42 in series,1.5
 Gauge,from design/Electrical/Cells/circuits.csv,FB43,G3,"UHP-500-48: step motors, goes off in a stop",0.47,2.29,0.75,C10,FB40 C16,R4 in the cells cabinet,L3,K41 and K42 in series,1.5
 all four,from design/Electrical/Cells/circuits.csv,FB00,G0,"safety circuit, computer and fans of the cells cabinet, stays on",0.6,1.2,1.0,C10,,R0 in the cells cabinet,L1,"none, stays on in a stop",2.5

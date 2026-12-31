@@ -1125,7 +1125,7 @@ def plant(P):
         ),
         'an order line stands in no pack': (file('Quotes/Own_boards.csv', lambda R: R[1:]), 'stands in 0 packs'),
         'an order line stands in two packs': (file('Quotes/Own_boards.csv', lambda R: [R[0], *R]), 'stands in 2 packs'),
-        'it comes with a line that is gone': (source('inputs/ask_questions.csv', lambda R: put(R, first(R, items='strip of the probe'), with_line='net of the probe')), 'there is no the line'),  # fmt: skip
+        'it comes with a line that is gone': (source('inputs/ask_questions.csv', lambda R: put(R, first(R, items='PU hose 8 x 5.5'), with_line='net of the probe')), 'there is no the line'),  # fmt: skip
         'a spare part nobody has ordered': (
             source('inputs/spares.csv', lambda R: put(R, 0, item='unobtainium')),
             'no line of order.csv',

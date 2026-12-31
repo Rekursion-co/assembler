@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-457 kg, 10 axes. [Text](../../../Mill/README.md), [drawings](../../../Mill/build/drawings.pdf), [wiring](../../../Mill/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
+469 kg, 10 axes. [Text](../../../Mill/README.md), [drawings](../../../Mill/build/drawings.pdf), [wiring](../../../Mill/electrical/README.md). **The group Safety comes first, as far as it goes without cutter, wheel, laser and heater. None of these four is switched on before the whole group has passed.**
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 25 | Axes | Hatch: both ends | way 100.0 degrees, no knock | cellbench.py |  |  |  |
 | 26 | Whole machine | python design/Control/cellbench.py Mill | every step says passed | cellbench.py |  |  |  |
 | 27 | Function | MI-7 Signals that the program asks for. Take each of the nine signals away in turn, see the table in electrical/README.md | The program does not start, or stops, and names the signal | none |  |  |  |
-| 28 | Function | MI-8 Water of the spindle. Pinch the hose while the spindle turns without a cutter | The spindle stops | none |  |  |  |
+| 28 | Function | MI-8 Water of the spindle. Let the pump run for an hour and look under it. Then pinch the hose while the spindle turns without a cutter | No drop under the pump and its hoses. The spindle stops | none |  |  |  |
 | 29 | Trials | P17 Hit the mill cell with a hammer that measures. On the finished cell: Hit the tip of each cutter and measure how it swings, in both directions and at three places of the table | At least 2 N/um everywhere, and at least 85 % of the stiffness and damping in chatter.rs | see planning/trials.csv |  |  |  |
 | 30 | Trials | P18 Mill and measure ten parts of the line. On the finished cell: Mill them in the cell after a machinist has read their programs. Run each program in the air first, 100 mm above the blank. Measure every size of the drawing, and how well the two sides of a part fit each other | All sizes inside ISO 2768-m, no marks of chatter, no broken cutter | see planning/trials.csv |  |  |  |
 | 31 | Trials | P35 Find twenty blanks with the probe of the mill cell. On the finished cell: 1. Touch the block 20 times from each side and from above. 2. Lay it 0.8 mm beside its place, let the program find it, drill two holes and measure where they are. 3. Hold a hand before the receiver, then take the battery out, and start each time. 4. Touch the block at every corner of the pallet, also behind the high blank | 1. All touches of one side lie within 0.02 mm. 2. Both holes lie within 0.1 mm of their place on the block. 3. The mill stops each time before the ball is pushed more than 1.5 mm. 4. No touch is lost | see planning/trials.csv |  |  |  |

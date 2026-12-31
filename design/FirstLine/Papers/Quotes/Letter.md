@@ -4,24 +4,24 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 
 | List | Lines | With a question of their own |
 |---|---|---|
-| Air_and_vacuum | 34 | 6 |
-| Belts_bearings_guides | 282 | 5 |
-| Cables_and_wiring | 281 | 17 |
-| Contract_work | 20 | 9 |
-| Control_and_power | 210 | 1 |
+| Air_and_vacuum | 40 | 11 |
+| Belts_bearings_guides | 281 | 5 |
+| Cables_and_wiring | 272 | 17 |
+| Contract_work | 21 | 9 |
+| Control_and_power | 207 | 1 |
 | Cutters_and_wheels | 40 | 34 |
 | First_fill | 20 | 0 |
 | Laser_and_optics | 4 | 2 |
-| Lenses_cameras_sensors | 51 | 4 |
-| Metal_and_stock | 32 | 0 |
-| Motors_and_drives | 120 | 2 |
-| Other_bought_parts | 417 | 24 |
-| Own_boards | 9 | 0 |
-| Screws_and_small_parts | 70 | 0 |
-| Workshop_machines | 21 | 0 |
-| Nothing_to_ask | 76 | 0 |
+| Lenses_cameras_sensors | 48 | 3 |
+| Metal_and_stock | 33 | 0 |
+| Motors_and_drives | 180 | 4 |
+| Other_bought_parts | 482 | 33 |
+| Own_boards | 15 | 0 |
+| Screws_and_small_parts | 68 | 0 |
+| Workshop_machines | 33 | 0 |
+| Nothing_to_ask | 81 | 0 |
 
-Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of these lists. [Nothing_to_ask.csv](Nothing_to_ask.csv) holds what is made here or comes with another line: no letter. 104 lines have a question of their own in the column question, 28 more lines that said "ask" need none, see [questions.csv](questions.csv).
+Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of these lists. [Nothing_to_ask.csv](Nothing_to_ask.csv) holds what is made here or comes with another line: no letter. 119 lines have a question of their own in the column question, 10 more lines that said "ask" need none, see [questions.csv](questions.csv).
 
 ## Letter for bought parts
 
@@ -56,7 +56,7 @@ Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of
 >
 > Please answer by <date>. <Name, company, telephone>
 
-List for this letter: [drawn_parts.csv](drawn_parts.csv), 3300 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
+List for this letter: [drawn_parts.csv](drawn_parts.csv), 3371 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
 
 **Milling programs are not part of any request (F04).** A shop that asks for them gets the drawings.
 

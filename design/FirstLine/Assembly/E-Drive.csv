@@ -1,114 +1,119 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H054 of Index head,H054,1,Index head,,,,,,,,,,,,0.01,,Holders/shapes.json,H054,3.0,sunk 1
-2,bench: sensors,sensor into its holder,holder H055 of Park sensor,H055,1,Park sensor,,,,,,,,,,,,0.00,,Holders/shapes.json,H055,3.0,sunk 2
-3,bench: sensors,sensor into its holder,holder H056 of Seat sensor,H056,1,Seat sensor,,,,,,,,,,,,0.01,,Holders/shapes.json,H056,3.0,bore 1
-4,bench: drive Brake screw stage,lay down,rail bar of Brake screw stage,E-Drive_Y1_Brake_screw_stage_rail,1,,,,,,,,,,,,,0.08,,Stages/drives.pdf,128,3.0,"aluminium 6082, 10 threads M3 every 20 mm for the rail, first at 5.0 mm"
-5,bench: drive Brake screw stage,fit,rail of Brake screw stage,MGN9 rail 197 mm,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,197 mm
-6,bench: drive Brake screw stage,fit,carriage of Brake screw stage,MGN9C carriage,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,
-7,bench: drive Brake screw stage,fit,fixed block of Brake screw stage,E-Drive_Y1_Brake_screw_stage_fixed_block,1,rail bar of Brake screw stage,,,,,,,,,,,,0.04,,Stages/drives.pdf,125,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 20 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
-8,bench: drive Brake screw stage,press in,screw bearing of Brake screw stage,BCUC-706-DF,2,rail bar of Brake screw stage,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-9,bench: drive Brake screw stage,fit,ball screw and nut of Brake screw stage,"own screw S45, 8 x 5, 234 mm",1,rail bar of Brake screw stage,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
-10,bench: drive Brake screw stage,fit,nut of Brake screw stage,E-Drive_Y1_Brake_screw_stage_nut,1,rail bar of Brake screw stage,,,,,,,,,,,,0.03,,Stages/drives.pdf,127,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 20 degrees from the corners"
-11,bench: drive Brake screw stage,fit,free block of Brake screw stage,E-Drive_Y1_Brake_screw_stage_free_block,1,rail bar of Brake screw stage,,,,,,,,,,,,0.02,,Stages/drives.pdf,126,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
-12,bench: drive Brake screw stage,press in,free screw bearing of Brake screw stage,606ZZ,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,4.0,6 mm journal
-13,bench: drive Brake screw stage,fit,centring ring of Brake screw stage,E-Drive_Y1_Brake_screw_stage_centring_ring,1,rail bar of Brake screw stage,,,,,,,,,,,,0.00,,Stages/drives.pdf,123,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
-14,bench: drive Brake screw stage,fit,coupling housing of Brake screw stage,E-Drive_Y1_Brake_screw_stage_coupling_housing,1,rail bar of Brake screw stage,,,,,,,,,,,,0.11,,Stages/drives.pdf,124,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
-15,bench: drive Brake screw stage,fit,motor of Brake screw stage,CS-42 (42CME06),1,rail bar of Brake screw stage,,,,,,,,,,,,,,Motors/README.md,,2.0,
-16,bench: drive Brake screw stage,fit,coupling of Brake screw stage,CXJH-C-D19-d5-e5,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
-17,bench: drive Brake screw stage,fit,small part of Brake screw stage: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-18,bench: drive Brake screw stage,fit,small part of Brake screw stage: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-19,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Brake screw stage,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
-20,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Brake screw stage,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-21,bench: drive Brake screw stage,screw together,nut of Brake screw stage,,,bench: drive Brake screw stage,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
-22,bench: drive Brake screw stage,screw together,rail bar of Brake screw stage,,,bench: drive Brake screw stage,,,10 x M3,10,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,3.5,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
-23,bench: drive Brake screw stage,drive complete,drive Brake screw stage,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-24,bench: unit E-Drive_R2,lay down,motor of M017 servo,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-25,bench: unit E-Drive_R2,fit,tube,units_E-Drive_R2_tube,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,3,3.0,
-26,bench: unit E-Drive_R2,fit,plate,units_E-Drive_R2_plate,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,2,3.0,
-27,bench: unit E-Drive_R2,fit,spindle,units_E-Drive_R2_spindle,1,motor of M017 servo,,,,,,,,,,,,0.09,,Units/units.pdf,6,3.0,
-28,bench: unit E-Drive_R2,fit,sleeve 2,units_E-Drive_R2_sleeve_2,1,motor of M017 servo,,,,,,,,,,,,0.03,,Units/units.pdf,5,3.0,
-29,bench: unit E-Drive_R2,fit,end washer,units_E-Drive_R2_end_washer,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,1,3.0,
-30,bench: unit E-Drive_R2,fit,sleeve 1,units_E-Drive_R2_sleeve_1,1,motor of M017 servo,,,,,,,,,,,,0.00,,Units/units.pdf,4,3.0,
-31,bench: unit E-Drive_R2,fit,"pulley S3M 60T, belt 10 mm, bore 12","pulley S3M 60T, belt 10 mm, bore 12",1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
-32,bench: unit E-Drive_R2,fit,dowel pin 3x10,dowel pin 3x10,1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
-33,bench: unit E-Drive_R2,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
-34,bench: unit E-Drive_R2,put the belt on,belt S3M 210x10,belt S3M 210x10,1,motor of M017 servo,,,,,,,,,,,50 N in each run,,,,,2.0,
-35,bench: unit E-Drive_R2,fit,bearing 6801,bearing 6801,2,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
-36,bench: unit E-Drive_R2,fit,"spacer M4 x 15, 8 mm","spacer M4 x 15, 8 mm",3,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
-37,bench: unit E-Drive_R2,screw together,M5x16 countersunk,M5x16 countersunk,1,bench: unit E-Drive_R2,,,1 x M5x16 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.3,
-38,bench: unit E-Drive_R2,screw together,M3x12 countersunk,M3x12 countersunk,4,bench: unit E-Drive_R2,,,4 x M3x12 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
-39,bench: unit E-Drive_R2,screw together,M3x12,M3x12,4,bench: unit E-Drive_R2,,,4 x M3x12,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-40,bench: unit E-Drive_R2,screw together,M4x25,M4x25,3,bench: unit E-Drive_R2,,,3 x M4x25,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
-41,bench: unit E-Drive_R2,unit complete,unit E-Drive_R2,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-42,bench: unit E-Drive_spring_array,lay down,block,feeds_E-Drive_spring_array_block,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,336,3.0,
-43,bench: unit E-Drive_spring_array,screw together,M3x30,M3x30,2,bench: unit E-Drive_spring_array,,,2 x M3x30,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
-44,bench: unit E-Drive_spring_array,unit complete,unit E-Drive_spring_array,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-45,machine,take from the bench,drive Brake screw stage,,,,,,,,,,,,,,,0.91,,,,3.0,
-46,machine,put in place,rail of Brake screw stage,,,drive Brake screw stage,,above,,,,,,,,,,0.10,,,,3.0,
-47,machine,lay down,Header support body 1,E-Drive_027,1,,,,,,,,,,,,,1.12,,Machines/E-Drive/drawings.pdf,19,3.0,
-48,machine,glue,Key cheek43,E-Drive_014,1,Header support body 1,,above,,,joint E-Drive-E024,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,9,4.0,
-49,machine,glue,Key cheek31,E-Drive_013,1,Header support body 1,,above,,,joint E-Drive-L20-18,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,9,4.0,
-50,machine,lay down,Tach post,E-Drive_020,1,,,,,,,,,,,,,0.10,,Machines/E-Drive/drawings.pdf,13,3.0,
-51,machine,put in place,Index head,EX-14A-PN,1,Tach post,,above,,,,,,,,,,0.01,,,,3.0,
-52,machine,lay down,Inertia reference,E-Drive_018,1,,,,,,,,,,,,,0.60,,Machines/E-Drive/drawings.pdf,11,3.0,
-53,machine,glue,Optical stripe,E-Drive_019,1,Inertia reference,,above,,,joint E-Drive-E028,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,12,4.0,
-54,machine,lay down,Bed,E-Drive_001,1,,,,,,,,,,,,,6.21,,Machines/E-Drive/drawings.pdf,1,5.0,
-55,machine,put in place,Seat sensor,E2S-W15 1M,1,Bed,,above,,,,,,,,,,0.03,,,,3.0,
-56,machine,glue,Rail72,E-Drive_003,1,Seat sensor,,above,,,joint E-Drive-E013,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,1.36,,Machines/E-Drive/drawings.pdf,3,5.0,
-57,machine,put in place,Park sensor,E2S-W15 1M,1,Bed,,above,,,,,,,,,,0.01,,,,3.0,
-58,machine,glue,Rail-92,E-Drive_002,1,Park sensor,,above,,,joint E-Drive-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,1.36,,Machines/E-Drive/drawings.pdf,3,5.0,
-59,machine,put in place,motor of Brake screw stage,,,drive Brake screw stage,,above,,,,,,,,,,0.12,,,,3.0,
-60,machine,glue,bracket J095 (nut of Brake screw stage),J095,1,Tach post,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,95,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x48 mm. Leave it overnight"
-61,machine,"drill, ream and press in the dowels",J095,dowel pin 3 mm,2,Tach post,,,,,brackets 1,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
-62,machine,take from the bench,unit E-Drive_R2,,,,,,,,,,,,,,,0.88,,,,3.0,
-63,machine,put in place,E-Drive_R2 spindle,,,unit E-Drive_R2,,above,,,,,,,,,,0.09,,,,3.0,
-64,machine,screw on,bracket J096 (rail of Brake screw stage),J096,1,rail of Brake screw stage,,above,1 x M4x16,1,brackets 2,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.07,,Stages/brackets.pdf,96,1.4,
-65,machine,more screws,J096,,,rail of Brake screw stage,,,1 x M4x12,1,brackets 2,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
-66,machine,screw on,bracket J099 (free block of Brake screw stage),J099,1,free block of Brake screw stage,,above,1 x M4x12,1,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.23,,Stages/brackets.pdf,99,1.4,
-67,machine,more screws,J099,,,free block of Brake screw stage,,,1 x M4x16,1,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
-68,machine,screw on,Sole plate,E-Drive_026,1,Bed,,the front,12 x M5x12,12,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,6.52,,Machines/E-Drive/drawings.pdf,18,7.2,
-69,machine,lay down,Shield wall-143,E-Drive_022,1,,,,,,,,,,,,,1.27,,Machines/E-Drive/drawings.pdf,14,3.0,
-70,machine,screw on,Corner block Shield wall-143 Bed 1,E-Drive_028,1,Shield wall-143,,above,2 x M4x12,2,brackets 5,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,20,1.7,
-71,machine,screw on,Corner block Shield wall-143 Bed 2,E-Drive_029,1,Shield wall-143,,above,2 x M4x12,2,brackets 6,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,20,1.7,
-72,machine,screw on,bracket J097 (rail of Brake screw stage),J097,1,Bed,,above,2 x M5x16,2,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.13,,Stages/brackets.pdf,97,1.7,"before step 7 of brackets.csv, or a part would stand in the way"
-73,machine,more screws,J097,,,Bed,,,1 x M5x20,1,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,"before step 7 of brackets.csv, or a part would stand in the way"
-74,machine,screw on,Keyed pallet,E-Drive_009,1,carriage of Brake screw stage,,the front,2 x M3x12,2,brackets 7,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.93,,Machines/E-Drive/drawings.pdf,6,1.7,threads of the bought part
-75,machine,screw on,bracket J095 (nut of Brake screw stage),,,nut of Brake screw stage,"Index head, Tach post",the right,1 x M5x16,1,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.18,,,,1.4,
-76,machine,more screws,J095,,,nut of Brake screw stage,,,1 x M5x20,1,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-77,machine,screw on,Corner block Front Bed 1,E-Drive_032,1,bracket J096 (rail of Brake screw stage),,the front,3 x M3x12,3,brackets 9,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.04,,Machines/E-Drive/drawings.pdf,21,2.0,
-78,machine,screw on,rail of Brake screw stage,,,bracket J097 (rail of Brake screw stage),"Corner block Front Bed 1, Index head, Keyed pallet, Tach post, bracket J095 (nut of Brake screw stage), bracket J096 (rail of Brake screw stage), bracket J099 (free block of Brake screw stage)",above,2 x M4x12,2,brackets 10,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.58,,,,1.7,
-79,machine,screw on,bracket J098 (fixed block of Brake screw stage),J098,1,fixed block of Brake screw stage,,the front,2 x M4x12,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.13,,Stages/brackets.pdf,98,1.7,
-80,machine,more screws,J098,,,fixed block of Brake screw stage,,,2 x M4x16,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-81,machine,screw on,Header support body 1,,,bracket J098 (fixed block of Brake screw stage),"Key cheek31, Key cheek43",the left,3 x M4x12,3,brackets 13,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.04,,,,2.0,
-82,machine,screw on,Corner block Lid Shield37 1,E-Drive_036,1,bracket J099 (free block of Brake screw stage),,above,4 x M3x12,4,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.04,,Machines/E-Drive/drawings.pdf,24,2.4,
-83,machine,more screws,Bed,,,Rail-92,,,5 x M4x20,5,brackets 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.8,
-84,machine,more screws,Bed,,,Rail72,,,5 x M4x20,5,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.8,
-85,machine,more screws,Header support body 1,,,Bed,,,2 x M4x20,2,brackets 17,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-86,machine,screw on,Runner72,E-Drive_006,1,Keyed pallet,,the front,2 x M4x10,2,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.25,,Machines/E-Drive/drawings.pdf,5,1.7,
-87,machine,screw on,Runner-92,E-Drive_005,1,Keyed pallet,,the left,3 x M4x10,3,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.25,,Machines/E-Drive/drawings.pdf,4,2.0,
-88,machine,screw on,Motor plug,E-Drive_015,1,Keyed pallet,,the front,6 x M4x20,6,brackets 20,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.15,,Machines/E-Drive/drawings.pdf,10,3.1,
-89,machine,more screws,Keyed pallet,,,Tach post,,,2 x M3x30,2,brackets 21,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,,,,,0.7,
-90,machine,screw on,Pad bank,E-Drive_012,1,Motor plug,,above,2 x M4x16,2,brackets 22,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.03,,Machines/E-Drive/drawings.pdf,8,1.7,
-91,machine,screw on,Polarizing rib,E-Drive_011,1,Motor plug,,above,2 x M2.5x16,2,brackets 23,from the back (towards -y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/E-Drive/drawings.pdf,7,1.0,
-92,machine,screw on,Corner block Shield wall-143 Bed 1,,,Bed,"Corner block Shield wall-143 Bed 2, Shield wall-143",above,2 x M4x20,2,brackets 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.36,,,,1.7,
-93,machine,more screws,Bed,,,Corner block Shield wall-143 Bed 2,,,2 x M4x20,2,brackets 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-94,machine,lay down,Shield37,E-Drive_023,1,,,,,,,,,,,,,1.27,,Machines/E-Drive/drawings.pdf,15,3.0,
-95,machine,screw on,Corner block Shield37 Bed 1,E-Drive_030,1,Shield37,,above,2 x M4x12,2,brackets 26,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,20,1.7,
-96,machine,screw on,Corner block Shield37 Bed 1,,,Bed,Shield37,the front,2 x M4x20,2,brackets 27,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.32,,,,1.7,
-97,machine,screw on,Corner block Shield37 Bed 2,E-Drive_031,1,Shield37,,above,2 x M4x12,2,brackets 28,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,20,1.7,
-98,machine,more screws,Bed,,,Corner block Shield wall137 Bed 2,,,2 x M4x20,2,brackets 29,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-99,machine,screw on,Front,E-Drive_024,1,Corner block Front Bed 1,,above,2 x M4x12,2,brackets 30,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.87,,Machines/E-Drive/drawings.pdf,16,1.7,
-100,machine,more screws,Bed,,,Corner block Front Bed 1,,,2 x M4x20,2,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-101,machine,screw on,Corner block Front Bed 2,E-Drive_033,1,Front,,above,2 x M4x12,2,brackets 32,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,22,1.7,
-102,machine,more screws,Bed,,,Corner block Front Bed 2,,,2 x M4x20,2,brackets 33,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-103,machine,lay down,Lid,E-Drive_025,1,,,,,,,,,,,,,1.72,,Machines/E-Drive/drawings.pdf,17,3.0,
-104,machine,screw on,Corner block Lid Shield wall-143 1,E-Drive_034,1,Lid,,the front,2 x M4x12,2,brackets 34,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,23,1.7,
-105,machine,screw on,Corner block Lid Shield wall-143 1,,,Shield wall-143,Lid,above,2 x M4x12,2,brackets 35,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,1.76,,,,1.7,
-106,machine,screw on,Corner block Lid Shield wall-143 2,E-Drive_035,1,Lid,,the back,2 x M4x12,2,brackets 36,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,23,1.7,
-107,machine,more screws,Shield wall-143,,,Corner block Lid Shield wall-143 2,,,2 x M4x12,2,brackets 37,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,
-108,machine,more screws,Shield wall137,,,Corner block Lid Shield wall137 1,,,2 x M4x12,2,brackets 38,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,
-109,machine,screw on,Corner block Lid Shield37 2,E-Drive_037,1,Shield37,,the back,2 x M4x12,2,brackets 39,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,25,1.7,
-110,machine,more screws,Bed,,,Park sensor,,,2 x M3x10,2,not in brackets.csv 0,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,brackets.csv has no row for these screws
-111,machine,more screws,Bed,,,Seat sensor,,,1 x M4x10,1,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-112,machine,more screws,Tach post,,,Index head,,,1 x M4x10,1,not in brackets.csv 2,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-113,wiring,run and connect the wires,E-Drive,,,,,,,,,,,,,,,,,Machines/E-Drive/schematic.pdf,1,0,wire by wire after Machines/E-Drive/wires.csv. Pull and prove each one
+1,bench: sensors,sensor into its holder,holder G1-G4,G1-G4,1,holder G1-G4,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,4,3.0,"own sensor head, see its README"
+2,bench: sensors,sensor into its holder,holder I1-I2,I1-I2,1,holder I1-I2,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
+3,bench: sensors,sensor into its holder,holder I1-I3,I1-I3,1,holder I1-I3,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
+4,bench: sensors,sensor into its holder,holder I1-I8,I1-I8,1,holder I1-I8,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
+5,bench: sensors,sensor into its holder,tray I1-tray-I2,I1-tray-I2,1,tray I1-tray-I2,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
+6,bench: sensors,sensor into its holder,tray I1-tray-I3,I1-tray-I3,1,tray I1-tray-I3,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
+7,bench: sensors,sensor into its holder,tray I1-tray-I8,I1-tray-I8,1,tray I1-tray-I8,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
+8,bench: drive Brake screw stage,lay down,rail bar of Brake screw stage,E-Drive_Y1_Brake_screw_stage_rail,1,,,,,,,,,,,,,0.08,,Stages/drives.pdf,128,3.0,"aluminium 6082, 10 threads M3 every 20 mm for the rail, first at 5.0 mm"
+9,bench: drive Brake screw stage,fit,rail of Brake screw stage,MGN9 rail 197 mm,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,197 mm
+10,bench: drive Brake screw stage,fit,carriage of Brake screw stage,MGN9C carriage,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,
+11,bench: drive Brake screw stage,fit,fixed block of Brake screw stage,E-Drive_Y1_Brake_screw_stage_fixed_block,1,rail bar of Brake screw stage,,,,,,,,,,,,0.04,,Stages/drives.pdf,125,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 20 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
+12,bench: drive Brake screw stage,press in,screw bearing of Brake screw stage,BCUC-706-DF,2,rail bar of Brake screw stage,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+13,bench: drive Brake screw stage,fit,ball screw and nut of Brake screw stage,"own screw S45, 8 x 5, 234 mm",1,rail bar of Brake screw stage,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+14,bench: drive Brake screw stage,fit,nut of Brake screw stage,E-Drive_Y1_Brake_screw_stage_nut,1,rail bar of Brake screw stage,,,,,,,,,,,,0.03,,Stages/drives.pdf,127,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 20 degrees from the corners"
+15,bench: drive Brake screw stage,fit,free block of Brake screw stage,E-Drive_Y1_Brake_screw_stage_free_block,1,rail bar of Brake screw stage,,,,,,,,,,,,0.02,,Stages/drives.pdf,126,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
+16,bench: drive Brake screw stage,press in,free screw bearing of Brake screw stage,606ZZ,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,4.0,6 mm journal
+17,bench: drive Brake screw stage,fit,centring ring of Brake screw stage,E-Drive_Y1_Brake_screw_stage_centring_ring,1,rail bar of Brake screw stage,,,,,,,,,,,,0.00,,Stages/drives.pdf,123,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
+18,bench: drive Brake screw stage,fit,coupling housing of Brake screw stage,E-Drive_Y1_Brake_screw_stage_coupling_housing,1,rail bar of Brake screw stage,,,,,,,,,,,,0.11,,Stages/drives.pdf,124,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
+19,bench: drive Brake screw stage,fit,motor of Brake screw stage,CS-42 (42CME06),1,rail bar of Brake screw stage,,,,,,,,,,,,,,Motors/README.md,,2.0,
+20,bench: drive Brake screw stage,fit,coupling of Brake screw stage,CXJH-C-D19-d5-e5,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+21,bench: drive Brake screw stage,fit,small part of Brake screw stage: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+22,bench: drive Brake screw stage,fit,small part of Brake screw stage: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+23,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Brake screw stage,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
+24,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Brake screw stage,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+25,bench: drive Brake screw stage,screw together,nut of Brake screw stage,,,bench: drive Brake screw stage,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
+26,MGN9,screw together,rail bar of Brake screw stage,,,MGN9,,,10 x M3x8,10,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,3.5,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+27,bench: drive Brake screw stage,drive complete,drive Brake screw stage,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+28,bench: unit E-Drive_R2,lay down,motor of M017 servo,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+29,bench: unit E-Drive_R2,fit,tube,units_E-Drive_R2_tube,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,3,3.0,
+30,bench: unit E-Drive_R2,fit,plate,units_E-Drive_R2_plate,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,2,3.0,
+31,bench: unit E-Drive_R2,fit,spindle,units_E-Drive_R2_spindle,1,motor of M017 servo,,,,,,,,,,,,0.09,,Units/units.pdf,6,3.0,
+32,bench: unit E-Drive_R2,fit,sleeve 2,units_E-Drive_R2_sleeve_2,1,motor of M017 servo,,,,,,,,,,,,0.03,,Units/units.pdf,5,3.0,
+33,bench: unit E-Drive_R2,fit,home flag,units_E-Drive_R2_home_flag,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,,3.0,
+34,bench: unit E-Drive_R2,fit,end washer,units_E-Drive_R2_end_washer,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,1,3.0,
+35,bench: unit E-Drive_R2,fit,sleeve 1,units_E-Drive_R2_sleeve_1,1,motor of M017 servo,,,,,,,,,,,,0.00,,Units/units.pdf,4,3.0,
+36,bench: unit E-Drive_R2,fit,"pulley S3M 60T, belt 10 mm, bore 12","pulley S3M 60T, belt 10 mm, bore 12",1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
+37,bench: unit E-Drive_R2,fit,dowel pin 3x10,dowel pin 3x10,1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
+38,bench: unit E-Drive_R2,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
+39,bench: unit E-Drive_R2,put the belt on,belt S3M 210x10,belt S3M 210x10,1,motor of M017 servo,,,,,,,,,,,50 N in each run,,,,,2.0,
+40,bench: unit E-Drive_R2,fit,bearing 6801,bearing 6801,2,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
+41,bench: unit E-Drive_R2,fit,"spacer M4 x 15, 8 mm","spacer M4 x 15, 8 mm",3,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
+42,bench: unit E-Drive_R2,screw together,M5x16 countersunk,M5x16 countersunk,1,bench: unit E-Drive_R2,,,1 x M5x16 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.3,
+43,bench: unit E-Drive_R2,screw together,M3x12 countersunk,M3x12 countersunk,4,bench: unit E-Drive_R2,,,4 x M3x12 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
+44,bench: unit E-Drive_R2,screw together,M3x12,M3x12,4,bench: unit E-Drive_R2,,,4 x M3x12,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+45,bench: unit E-Drive_R2,screw together,M4x25,M4x25,3,bench: unit E-Drive_R2,,,3 x M4x25,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
+46,bench: unit E-Drive_R2,screw together,set screw M4x5,set screw M4x5,2,bench: unit E-Drive_R2,,,2 x set screw M4x5,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2 mm",1.4,243 (medium),,,,,,,0.7,
+47,bench: unit E-Drive_R2,unit complete,unit E-Drive_R2,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+48,bench: unit E-Drive_spring_array,lay down,block,feeds_E-Drive_spring_array_block,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,345,3.0,
+49,bench: unit E-Drive_spring_array,screw together,M3x30,M3x30,2,bench: unit E-Drive_spring_array,,,2 x M3x30,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+50,bench: unit E-Drive_spring_array,unit complete,unit E-Drive_spring_array,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+51,machine,lay down,Rail72,E-Drive_003,1,,,,,,,,,,,,,1.36,,Machines/E-Drive/drawings.pdf,2,3.0,
+52,machine,glue,Seat sensor,own head I1,1,Rail72,,above,,,joint E-Drive-E013,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,../electronics/I1/README.md,,5.0,
+53,machine,lay down,Rail-92,E-Drive_002,1,,,,,,,,,,,,,1.36,,Machines/E-Drive/drawings.pdf,2,3.0,
+54,machine,glue,Park sensor,own head I1,1,Rail-92,,above,,,joint E-Drive-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,../electronics/I1/README.md,,5.0,
+55,machine,lay down,Header support body 1,E-Drive_027,1,,,,,,,,,,,,,1.12,,Machines/E-Drive/drawings.pdf,18,3.0,
+56,machine,glue,Key cheek43,E-Drive_014,1,Header support body 1,,above,,,joint E-Drive-E024,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,8,4.0,
+57,machine,glue,Key cheek31,E-Drive_013,1,Header support body 1,,above,,,joint E-Drive-L20-18,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,8,4.0,
+58,machine,lay down,Inertia reference,E-Drive_018,1,,,,,,,,,,,,,0.60,,Machines/E-Drive/drawings.pdf,10,3.0,
+59,machine,glue,Optical stripe,E-Drive_019,1,Inertia reference,,above,,,joint E-Drive-E028,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,11,4.0,
+60,machine,lay down,Tach post,E-Drive_020,1,,,,,,,,,,,,,0.10,,Machines/E-Drive/drawings.pdf,12,3.0,
+61,machine,glue,bracket J095 (nut of Brake screw stage),J095,1,Tach post,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,92,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x48 mm. Leave it overnight"
+62,machine,"drill, ream and press in the dowels",J095,dowel pin 3 mm,2,Tach post,,,,,brackets 1,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. The order has the dowel pin 3x16: grind it flush where it stands out"
+63,machine,take from the bench,unit E-Drive_R2,,,,,,,,,,,,,,,0.89,,,,3.0,
+64,machine,put in place,E-Drive_R2 spindle,,,unit E-Drive_R2,,above,,,,,,,,,,0.09,,,,3.0,
+65,machine,lay down,Keyed pallet,E-Drive_009,1,,,,,,,,,,,,,0.93,,Machines/E-Drive/drawings.pdf,5,3.0,
+66,machine,screw on,Tach post,,,Keyed pallet,bracket J095 (nut of Brake screw stage),above,2 x M3x30,2,brackets 2,from above,"hex key 2.5 mm by hand for 1 of 2, torque screwdriver for the rest",0.81,243 (medium),,,0.16,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+67,machine,screw on,bracket J098 (fixed block of Brake screw stage),J098,1,Header support body 1,,above,3 x M4x12,3,brackets 3,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.13,,Stages/brackets.pdf,95,2.0,
+68,machine,lay down,bracket J096 (rail of Brake screw stage),J096,1,,,,,,,,,,,,,0.07,,Stages/brackets.pdf,93,3.0,
+69,machine,screw on,Corner block Front Bed 1,E-Drive_032,1,bracket J096 (rail of Brake screw stage),,above,3 x M3x12,3,brackets 4,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.04,,Machines/E-Drive/drawings.pdf,20,2.0,
+70,machine,take from the bench,drive Brake screw stage,,,,,,,,,,,,,,,1.12,,,,3.0,
+71,machine,screw on,bracket J097 (rail of Brake screw stage),J097,1,rail of Brake screw stage,,the front,2 x M4x12,2,brackets 5,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.13,,Stages/brackets.pdf,94,1.7,
+72,machine,screw on,fixed block of Brake screw stage,,,bracket J098 (fixed block of Brake screw stage),bracket J097 (rail of Brake screw stage),above,2 x M4x12,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,1.25,,,,1.7,
+73,machine,more screws,J098,,,fixed block of Brake screw stage,,,2 x M4x16,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+74,machine,lay down,Bed,E-Drive_001,1,,,,,,,,,,,,,6.21,,Machines/E-Drive/drawings.pdf,1,5.0,
+75,machine,screw on,Rail72,,,Bed,Seat sensor,above,5 x M4x20,5,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.37,,,,2.8,"parts of the machine: joints.csv, screws.csv"
+76,machine,screw on,bracket J096 (rail of Brake screw stage),,,rail of Brake screw stage,Corner block Front Bed 1,the front,1 x M4x16,1,brackets 8,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.11,,,,1.4,
+77,machine,more screws,J096,,,rail of Brake screw stage,,,1 x M4x12,1,brackets 8,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+78,machine,screw on,bracket J097 (rail of Brake screw stage),,,Bed,"Corner block Front Bed 1, Header support body 1, Key cheek31, Key cheek43, bracket J096 (rail of Brake screw stage), bracket J098 (fixed block of Brake screw stage), drive Brake screw stage",above,2 x M5x16,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,3.53,,,,1.7,
+79,machine,more screws,J097,,,Bed,,,1 x M5x20,1,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+80,machine,lay down,bracket J099 (free block of Brake screw stage),J099,1,,,,,,,,,,,,,0.23,,Stages/brackets.pdf,96,3.0,
+81,machine,screw on,Corner block Lid Shield37 1,E-Drive_036,1,bracket J099 (free block of Brake screw stage),,above,4 x M3x12,4,brackets 10,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.04,,Machines/E-Drive/drawings.pdf,23,2.4,
+82,machine,screw on,Sole plate,E-Drive_026,1,Bed,,the front,12 x M5x12,12,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,6.52,,Machines/E-Drive/drawings.pdf,17,7.2,"parts of the machine: joints.csv, screws.csv"
+83,machine,screw on,Motor plug,E-Drive_015,1,Keyed pallet,,above,6 x M4x20,6,brackets 12,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.15,,Machines/E-Drive/drawings.pdf,9,3.1,"parts of the machine: joints.csv, screws.csv"
+84,machine,screw on,Index head,own head G1,1,Tach post,,above,1 x M4x10,1,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,../electronics/G1/README.md,,1.4,"parts of the machine: joints.csv, screws.csv"
+85,machine,lay down,Shield wall-143,E-Drive_022,1,,,,,,,,,,,,,1.27,,Machines/E-Drive/drawings.pdf,13,3.0,
+86,machine,screw on,Corner block Shield wall-143 Bed 1,E-Drive_028,1,Shield wall-143,,above,2 x M4x12,2,brackets 14,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
+87,machine,screw on,Corner block Shield wall-143 Bed 2,E-Drive_029,1,Shield wall-143,,above,2 x M4x12,2,brackets 15,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
+88,machine,screw on,Corner block Shield37 Bed 1,E-Drive_030,1,Bed,,above,2 x M4x20,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
+89,machine,screw on,Keyed pallet,,,carriage of Brake screw stage,"Index head, Motor plug, Tach post, bracket J095 (nut of Brake screw stage)",the front,2 x M3x12,2,brackets 17,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,1.26,,,,1.7,threads of the bought part
+90,machine,more screws,J095,,,nut of Brake screw stage,,,1 x M5x16,1,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+91,machine,more screws,J095,,,nut of Brake screw stage,,,1 x M5x20,1,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+92,machine,screw on,bracket J099 (free block of Brake screw stage),,,free block of Brake screw stage,Corner block Lid Shield37 1,above,1 x M4x12,1,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.27,,,,1.4,
+93,machine,more screws,J099,,,free block of Brake screw stage,,,1 x M4x16,1,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+94,machine,screw on,Rail-92,,,Bed,Park sensor,the front,5 x M4x20,5,brackets 20,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.36,,,,2.8,"parts of the machine: joints.csv, screws.csv"
+95,machine,more screws,Header support body 1,,,Bed,,,2 x M4x20,2,brackets 21,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+96,machine,screw on,Runner72,E-Drive_006,1,Keyed pallet,,the front,2 x M4x10,2,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.25,,Machines/E-Drive/drawings.pdf,4,1.7,"parts of the machine: joints.csv, screws.csv"
+97,machine,screw on,Runner-92,E-Drive_005,1,Keyed pallet,,the left,3 x M4x10,3,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.25,,Machines/E-Drive/drawings.pdf,3,2.0,"parts of the machine: joints.csv, screws.csv"
+98,machine,screw on,Pad bank,E-Drive_012,1,Motor plug,,above,2 x M4x16,2,brackets 24,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.03,,Machines/E-Drive/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
+99,machine,more screws,Bed,,,Seat sensor,,,1 x M4x10,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+100,machine,more screws,Bed,,,Park sensor,,,2 x M3x10,2,brackets 26,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+101,machine,screw on,Polarizing rib,E-Drive_011,1,Motor plug,,above,2 x M2.5x16,2,brackets 27,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/E-Drive/drawings.pdf,6,1.0,"parts of the machine: joints.csv, screws.csv"
+102,machine,screw on,Corner block Shield wall-143 Bed 1,,,Bed,"Corner block Shield wall-143 Bed 2, Shield wall-143",above,2 x M4x20,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.36,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+103,machine,more screws,Bed,,,Corner block Shield wall-143 Bed 2,,,2 x M4x20,2,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+104,machine,screw on,Corner block Shield37 Bed 2,E-Drive_031,1,Bed,,above,2 x M4x20,2,brackets 30,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
+105,machine,more screws,Bed,,,Corner block Front Bed 1,,,2 x M4x20,2,brackets 31,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+106,machine,screw on,Corner block Front Bed 2,E-Drive_033,1,Bed,,above,2 x M4x20,2,brackets 32,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,21,1.7,"parts of the machine: joints.csv, screws.csv"
+107,machine,screw on,Shield37,E-Drive_023,1,Corner block Shield37 Bed 1,,above,2 x M4x12,2,brackets 33,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,1.27,,Machines/E-Drive/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
+108,machine,more screws,Shield wall137,,,Corner block Shield wall137 Bed 2,,,2 x M4x12,2,brackets 34,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+109,machine,screw on,Front,E-Drive_024,1,Corner block Front Bed 1,,above,2 x M4x12,2,brackets 35,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.87,,Machines/E-Drive/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
+110,machine,more screws,Front,,,Corner block Front Bed 2,,,2 x M4x12,2,brackets 36,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+111,machine,lay down,Lid,E-Drive_025,1,,,,,,,,,,,,,1.72,,Machines/E-Drive/drawings.pdf,16,3.0,
+112,machine,screw on,Corner block Lid Shield wall-143 1,E-Drive_034,1,Lid,,the front,2 x M4x12,2,brackets 37,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,22,1.7,"parts of the machine: joints.csv, screws.csv"
+113,machine,screw on,Corner block Lid Shield wall-143 1,,,Shield wall-143,Lid,above,2 x M4x12,2,brackets 38,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,1.76,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+114,machine,screw on,Corner block Lid Shield wall-143 2,E-Drive_035,1,Lid,,the back,2 x M4x12,2,brackets 39,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,22,1.7,"parts of the machine: joints.csv, screws.csv"
+115,machine,more screws,Shield wall-143,,,Corner block Lid Shield wall-143 2,,,2 x M4x12,2,brackets 40,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+116,machine,more screws,Shield wall137,,,Corner block Lid Shield wall137 1,,,2 x M4x12,2,brackets 41,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+117,machine,screw on,Corner block Lid Shield37 2,E-Drive_037,1,Shield37,,the back,2 x M4x12,2,brackets 42,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,24,1.7,"parts of the machine: joints.csv, screws.csv"
+118,wiring,run and connect the wires,E-Drive,,,,,,,,,,,,,,,,,Machines/E-Drive/schematic.pdf,1,0,wire by wire after Machines/E-Drive/wires.csv. Pull and prove each one

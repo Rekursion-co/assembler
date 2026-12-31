@@ -102,7 +102,7 @@ Evidence: [Electrical/safety.csv](../../Electrical/safety.csv), [Motors/README.m
 | 55 | N09 | BladeL, BladeR | 2 1 2, d | Edge covered when parked. Cut-resistant gloves for every change. Changed only with the own padlock in the door switch | At changing and cleaning | medium | V8 |  |
 | 97 | Motors | Winding needle, copper wire under tension, burr of the cut sheet, edges of the strip coil | 1 2 1, b | Gloves for coil and sheets, safety glasses when wire is threaded, needle changed with the cell switched off | The needle is bare while it is changed | medium | TR-1 |  |
 | 105 | Mill | Cutters are changed by hand at the disc, chips have sharp edges | 1 2 1, b | Cell stopped and hatch open while cutters are changed. Cut-resistant gloves, chips only with a hook or a brush | About 70 visits at the disc for one line | medium | TR-1 |  |
-| 115 | Gauge | The cone turns with up to 9,000 rpm, the brush turns beside it. A hand reaches in while they run down | 2 1 1, c | The lock of the bar can open only 10 s after the contactors | If the key of the bar breaks off inside the lock, the springs cut the power but cutter and brush run down in front of a hand | medium | GA-3 GA-5 |  |
+| 115 | Gauge | The cone turns with up to 6,500 rpm, the brush turns beside it. A hand reaches in while they run down | 2 1 1, c | The lock of the bar can open only 10 s after the contactors | If the key of the bar breaks off inside the lock, the springs cut the power but cutter and brush run down in front of a hand | medium | GA-3 GA-5 |  |
 
 ## Light
 
@@ -140,7 +140,7 @@ Evidence: [FirstLine/Electrical/heaters.csv](../../FirstLine/Electrical/heaters.
 |---|---|---|---|---|---|---|---|---|
 | 26 | H-Polymer | heated chuck, heater | 1 1 1, a | Two limits for each heater, each opens its own contactor, label "hot", 60 C reading on the screen before the door opens | At changing and cleaning | low | V8 |  |
 | 56 | N09 | Heater fan | 1 1 1, a | Two limits for each heater, each opens its own contactor, label "hot", 60 C reading on the screen before the door opens | At changing and cleaning | low | V8 |  |
-| 92 | Motors | Two press plates at 225 °C, stator and powder oven | 1 1 1, a | The limit of each temperature controller opens one contactor, two thermostats with a reset by hand open the other. Label "hot". Heat gloves | The plates stay hot for a long time after a stop | low | MO-6 |  |
+| 92 | Motors | Two press plates at 225 °C, stator and powder oven, and a stator from the oven that cools on a block in front of it | 1 1 1, a | The limit of each temperature controller opens one contactor, two thermostats with a reset by hand open the other. Label "hot", also on the block. As long as the stator there has more than 60 °C the cell asks nobody to open. Heat gloves | The plates stay hot for a long time after a stop, and a stator on the block for up to 25 minutes. Its time is calculated and not measured | low | MO-6 |  |
 
 ## Fumes or skin contact
 
@@ -180,7 +180,7 @@ Evidence: [FirstLine/Electrical/heaters.csv](../../FirstLine/Electrical/heaters.
 |---|---|---|---|---|---|---|---|---|
 | 82 | Whole line | Heaters, soldering, lithium cells of the product, short circuit | 2 1 1, c | A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, a second alarm that calls a phone, CO2 and lithium extinguisher, fire blanket | Nobody is there at night when the phone rings | medium | V9 |  |
 | 90 | Motors | The laser cuts steel sheet with a varnish that glues. Hot scrap falls into the drawer, smoke goes into the filter box | 2 1 1, c | No cut without suction: a switch in the pipe sees the air. Scrap drawer and filter are emptied by the maintenance plan. Smoke alarm over the cell, CO2 extinguisher at the door | Nobody has judged the filter box for hot particles. The smoke alarms of the line are planned over oven, printer, cabinet and packing: put one over the cells | unknown until measured | MO-9 V9 |  |
-| 120 | Cells cabinet | The fullest phase of the building comes close to its breaker when line and cells give all they can | 2 1 1, c | Breaker at each circuit, heat of the cabinet calculated, two fans. The electrician decides about the supply of the building | By calculation there is little to spare on the fullest phase, see Electrician/README.md | medium | CC-4 CC-5 E5 |  |
+| 120 | Cells cabinet | The fullest phase of the building comes close to its breaker when line and cells give all they can | 2 1 1, c | Breaker at each circuit, heat of the cabinet calculated, three fans, and the program stops when the air gets too warm. The electrician decides about the supply of the building | By calculation there is little to spare on the fullest phase, see Electrician/README.md | medium | CC-4 CC-5 E5 |  |
 
 ## Reaching over or through the guard
 
@@ -296,7 +296,7 @@ Evidence: [Mill/README.md](../../Mill/README.md), [FirstLine/Frame/openings.csv]
 | 112 | Lathe | Bars and base plates go in through hatches 1.45 to 1.8 m above the shelf of the line | 1 2 1, b | Two people for the longest bases. Step with a rail in the aisle | Work above the shoulders for small people | low | TR-1 |  |
 | 117 | Gauge | Trays with parts go in through hatches up to 1.8 m above the shelf of the line | 1 2 1, b | No part over 4 kg, few parts on a tray | Work above the shoulders for small people | low | TR-1 |  |
 | 129 | N22 | The cartridge weighs about 14 kg | 1 1 1, a | Two hands, hold it by both walls. Screws from above |  | low | TR-1 |  |
-| 139 | Assembly | 53 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, N18 Sole plate 93 kg, Frame Deck beam 70 kg. Whole cells weigh up to 457 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
+| 139 | Assembly | 53 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, N18 Sole plate 93 kg, Frame Deck beam 70 kg. Whole cells weigh up to 469 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
 
 ## Oil mist
 

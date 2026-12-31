@@ -1,109 +1,107 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H095 of Angle camera,H095,1,Angle camera,,,,,,,,,,,,0.07,,Holders/shapes.json,H095,3.0,thread 2
-2,bench: sensors,sensor into its holder,holder H096 of Datum probe,H096,1,Datum probe,,,,,,,,,,,,0.00,,Holders/shapes.json,H096,3.0,bonded or clamped with its part
-3,bench: sensors,sensor into its holder,holder H097 of Load cell,H097,1,Load cell,,,,,,,,,,,,0.12,,Holders/holders.pdf,25,3.0,bonded or clamped with its part
+1,bench: sensors,sensor into its holder,holder H095 of Angle camera,H095,1,Angle camera,,,,,,,,,,,,0.09,,Holders/holders.pdf,90,3.0,thread 2
+2,bench: sensors,sensor into its holder,holder H096 of Datum probe,H096,1,Datum probe,,,,,,,,,,,,0.00,,Holders/holders.pdf,91,3.0,bonded or clamped with its part
+3,bench: sensors,sensor into its holder,holder H097 of Load cell,H097,1,Load cell,,,,,,,,,,,,0.12,,Holders/holders.pdf,92,3.0,bonded or clamped with its part
 4,bench: sensors,sensor into its holder,holder T1-T3,T1-T3,1,holder T1-T3,,,,,,,,,,,,0.05,,../electronics/T1/holders/holders.pdf,3,3.0,"own sensor head, see its README"
 5,bench: drive Brake cylinder,lay down,fixed block of Brake cylinder,H-Form-press_Z2_Brake_cylinder_fixed_block,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,199,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners"
 6,bench: drive Brake cylinder,press in,screw bearing of Brake cylinder,BCUC-706-DF,2,fixed block of Brake cylinder,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-7,bench: drive Brake cylinder,fit,ball screw and nut of Brake cylinder,BSHD-C7-8-2,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"ordered cut for 30.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
-8,bench: drive Brake cylinder,fit,nut of Brake cylinder,H-Form-press_Z2_Brake_cylinder_nut,1,fixed block of Brake cylinder,,,,,,,,,,,,0.02,,Stages/drives.pdf,201,3.0,"aluminium 7075, bore 16.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 21.4 mm circle, turned 30 degrees from the corners"
-9,bench: drive Brake cylinder,fit,motor plate of Brake cylinder,H-Form-press_Z2_Brake_cylinder_motor_plate,1,fixed block of Brake cylinder,,,,,,,,,,,,0.08,,Stages/drives.pdf,200,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 38.1 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
-10,bench: drive Brake cylinder,fit,motor of Brake cylinder,CS-57 (57 mm 2 Nm with brake),1,fixed block of Brake cylinder,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
-11,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d8,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the motor"
-12,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d5,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
-13,bench: drive Brake cylinder,put the belt on,belt of Brake cylinder,CDTC-P1-S3M-100-156,1,fixed block of Brake cylinder,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.2 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 48 mm, the model has 48.0 mm"
-14,bench: drive Brake cylinder,fit,small part of Brake cylinder: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-15,bench: drive Brake cylinder,fit,belt cover of Brake cylinder,H-Form-press_Z2_Brake_cylinder_belt_cover,1,fixed block of Brake cylinder,,,,,,,,,,,,0.02,,Stages/drives.pdf,198,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
-16,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Brake cylinder,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
-17,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M5x16 ISO 4762,screw M5x16 ISO 4762,4,bench: drive Brake cylinder,,,4 x M5x16 ISO 4762,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,standard part of the motor end
-18,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Brake cylinder,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-19,bench: drive Brake cylinder,screw together,nut of Brake cylinder,,,bench: drive Brake cylinder,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
-20,bench: drive Brake cylinder,drive complete,drive Brake cylinder,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-21,bench: drive Brake servo,lay down,gearbox of Brake servo,EG23-G20-D8,1,,,,,,,,,,,,,,,,,2.0,20:1
-22,bench: drive Brake servo,fit,motor of Brake servo,CS-57S (23HS30-5004-ME1K),1,gearbox of Brake servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
-23,bench: drive Brake servo,drive complete,drive Brake servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-24,bench: drive Servo track,lay down,linear unit of Servo track,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
-25,bench: drive Servo track,fit,motor plate of Servo track,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,name this flange in the order
-26,bench: drive Servo track,fit,motor of Servo track,CS-42 (42CME06),1,linear unit of Servo track,,,,,,,,,,,,,,Motors/README.md,,2.0,
-27,bench: drive Servo track,fit,coupling of Servo track,CXJH-C-D25-d5-e8,1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
-28,bench: drive Servo track,drive complete,drive Servo track,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-29,bench: drive Z drive,lay down,whole actuator of Z drive,Actuonix L12-30-100-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
-30,bench: drive Z drive,fit,housing of Z drive,H-Form-press_Z3_Z_drive_housing,1,whole actuator of Z drive,,,,,,,,,,,,0.21,,Slides/drawings.pdf,124,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
-31,bench: drive Z drive,fit,slider pick of Z drive,H-Form-press_Z3_Z_drive_slider_pick,1,whole actuator of Z drive,,,,,,,,,,,,0.08,,Slides/drawings.pdf,125,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
-32,bench: drive Z drive,drive complete,drive Z drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-33,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
-34,bench: small parts of the actuators,fit,pin 6h6x30,pin 6h6x30,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
-35,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,54,3.0,
-36,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,53,3.0,
-37,bench: unit H-Form-press_R4,fit,key 5x5x12,key 5x5x12,1,plate,,,,,,,,,,,,,,,,2.0,
-38,bench: unit H-Form-press_R4,screw together,M5x20,M5x20,8,bench: unit H-Form-press_R4,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
-39,bench: unit H-Form-press_R4,unit complete,unit H-Form-press_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-40,bench: unit H-Form-press_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",4,,,,,,,,,,,,,,,,,2.0,
-41,bench: unit H-Form-press_cups,fit,sealing washer G1/8,sealing washer G1/8,4,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
-42,bench: unit H-Form-press_cups,unit complete,unit H-Form-press_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-43,machine,lay down,Clamp,H-Form-press_012,1,,,,,,,,,,,,,1.01,,Machines/H-Form-press/drawings.pdf,9,3.0,
-44,machine,glue,Load cell,FX293X-100A-0200-L,1,Clamp,,above,,,joint H-Form-press-E042,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.17,,,,5.0,
-45,machine,lay down,Die bed,H-Form-press_004,1,,,,,,,,,,,,,3.52,,Machines/H-Form-press/drawings.pdf,4,3.0,
-46,machine,glue,Datum probe,D2MQ-1,1,Die bed,,above,,,joint H-Form-press-E006,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
-47,machine,glue,Side datum,H-Form-press_007,1,Datum probe,,above,,,joint H-Form-press-L4-5,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.03,,Machines/H-Form-press/drawings.pdf,7,5.0,
-48,machine,lay down,Crown,H-Form-press_035,1,,,,,,,,,,,,,2.04,,Machines/H-Form-press/drawings.pdf,22,3.0,
-49,machine,glue,Barrel right,H-Form-press_033,1,Crown,,the front,,,joint H-Form-press-E037,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,Machines/H-Form-press/drawings.pdf,21,5.0,
-50,machine,glue,Barrel,H-Form-press_032,1,Crown,,the front,,,joint H-Form-press-E038,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,Machines/H-Form-press/drawings.pdf,21,5.0,
-51,machine,lay down,Vacuum platen,H-Form-press_020,1,,,,,,,,,,,,,0.35,,Machines/H-Form-press/drawings.pdf,12,3.0,
-52,machine,put in place,Thickness laser,own head T1,1,Vacuum platen,,above,,,,,,,,,,0.01,,../electronics/T1/README.md,,3.0,
-53,machine,glue,Z slide,H-Form-press_024,1,Vacuum platen,,above,,,joint H-Form-press-E025,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.20,,Machines/H-Form-press/drawings.pdf,14,5.0,
-54,machine,take from the bench,drive Servo track,,,,,,,,,,,,,,,7.14,,,,5.0,
-55,machine,put in place,motor of Servo track,,,drive Servo track,,above,,,,,,,,,,0.75,,,,3.0,
-56,machine,take from the bench,drive Brake cylinder,,,,,,,,,,,,,,,0.30,,,,3.0,
-57,machine,put in place,cover of Brake cylinder,,,drive Brake cylinder,,the front,,,,,,,,,,0.02,,,,3.0,
-58,machine,take from the bench,unit H-Form-press_R4,,,,,,,,,,,,,,,2.65,,,,3.0,
-59,machine,put in place,H-Form-press_R4 hub,,,unit H-Form-press_R4,,above,,,,,,,,,,0.05,,,,3.0,
-60,machine,screw on,bracket J163 (nut of Brake cylinder),J163,1,nut of Brake cylinder,,above,1 x M5x16 with washers 1 mm,1,brackets 1,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.06,,Stages/brackets.pdf,165,1.4,
-61,machine,more screws,J163,,,nut of Brake cylinder,,,1 x M5x16,1,brackets 1,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-62,machine,lay down,Foot,H-Form-press_001,1,,,,,,,,,,,,,11.65,,Parts/weldments.pdf,17,5.0,
-63,machine,screw on,Axis pedestal,H-Form-press_019,1,Foot,,above,4 x M5x60,4,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,10.69,,Machines/H-Form-press/drawings.pdf,11,4.4,
-64,machine,screw on,Anvil spine,H-Form-press_003,1,Foot,,above,6 x M4x20,6,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,5.74,,Machines/H-Form-press/drawings.pdf,3,5.1,
-65,machine,screw on,bracket J160 (carriage of Servo track),J160,1,carriage of Servo track,,above,2 x M5x20,2,brackets 4,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,162,1.7,threads of the bought part
-66,machine,screw on,bracket J161 (unit of Servo track),J161,1,unit of Servo track,,the front,2 x M5x10,2,brackets 5,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.23,,Stages/brackets.pdf,163,1.7,threads of the bought part
-67,machine,screw on,bracket J161 (unit of Servo track),,,Axis pedestal,"bracket J160 (carriage of Servo track), drive Servo track",above,1 x M5x20,1,brackets 6,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,8.15,,,,3.4,
-68,machine,more screws,J161,,,Axis pedestal,,,2 x M5x16,2,brackets 6,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
-69,machine,screw on,bracket J162 (unit of Servo track),J162,1,unit of Servo track,,the left,2 x M5x10,2,brackets 7,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.23,,Stages/brackets.pdf,164,1.7,threads of the bought part
-70,machine,more screws,J162,,,Axis pedestal,,,2 x M5x16,2,brackets 8,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
-71,machine,more screws,J162,,,Axis pedestal,,,1 x M5x20,1,brackets 8,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
-72,machine,lay down,Piston,H-Form-press_031,1,,,,,,,,,,,,,0.66,,Machines/H-Form-press/drawings.pdf,20,3.0,
-73,machine,screw on,bracket J163 (nut of Brake cylinder),,,Piston,drive Brake cylinder,above,2 x M5x20,2,brackets 9,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.38,,,,1.7,
-74,machine,put in place,motor of Brake cylinder,,,drive Brake cylinder,,above,,,,,,,,,,0.08,,,,3.0,
-75,machine,screw on,bracket J164 (fixed block of Brake cylinder),J164,1,fixed block of Brake cylinder,,above,1 x M5x16,1,brackets 10,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.24,,Stages/brackets.pdf,166,1.4,
-76,machine,more screws,J164,,,fixed block of Brake cylinder,,,1 x M5x20,1,brackets 10,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
-77,machine,screw on,bracket J164 (fixed block of Brake cylinder),,,Crown,"Piston, bracket J163 (nut of Brake cylinder), drive Brake cylinder",the front,2 x M4x16,2,brackets 11,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,1.36,,,,1.7,
-78,machine,more screws,J164,,,Crown,,,2 x M4x12,2,brackets 11,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-79,machine,screw on,Sole plate,H-Form-press_037,1,Foot,,the front,12 x M5x12,12,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,9.25,,Machines/H-Form-press/drawings.pdf,23,7.2,
-80,machine,hold in place,Land 39 Web,H-Form-press_039,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/H-Form-press/drawings.pdf,24,3.0,
-81,machine,hold in place,Land 39 Web,H-Form-press_040,1,Sole plate,,above,,,,,,,,,,1.25,,Machines/H-Form-press/drawings.pdf,25,3.0,
-82,machine,hold in place,Land 39 Web,H-Form-press_041,1,Sole plate,,above,,,,,,,,,,1.25,,Machines/H-Form-press/drawings.pdf,25,3.0,
-83,machine,screw on,Land 39 Web,H-Form-press_038,1,Sole plate,,above,8 x M4x20,8,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.72,,Machines/H-Form-press/drawings.pdf,24,3.8,
-84,machine,screw on,Crown,,,Foot,"Barrel, Barrel right, Piston, bracket J163 (nut of Brake cylinder), bracket J164 (fixed block of Brake cylinder), drive Brake cylinder",above,6 x M5x25,6,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,3.62,,,,3.1,
-85,machine,lay down,Reach,H-Form-press_026,1,,,,,,,,,,,,,0.48,,Machines/H-Form-press/drawings.pdf,15,3.0,
-86,machine,screw on,Bridge,H-Form-press_027,1,Reach,,above,2 x M4x25,2,brackets 15,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.42,,Machines/H-Form-press/drawings.pdf,16,1.7,
-87,machine,screw on,Guide 16,H-Form-press_029,1,Crown,,the back,9 x M2x10,9,brackets 16,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.088,222 (low),,,0.13,,Machines/H-Form-press/drawings.pdf,18,5.7,
-88,machine,screw on,Die bed,,,Anvil spine,"Datum probe, Side datum",the back,9 x M4x20,9,brackets 17,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,3.54,,,,4.2,
-89,machine,screw on,Ram,H-Form-press_028,1,Piston,,the back,2 x M4x16,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,1.60,,Machines/H-Form-press/drawings.pdf,17,1.7,
-90,machine,glue,Load cell,,,Ram,Clamp,the back,,,joint H-Form-press-E041,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,1.68,,,,5.0,
-91,machine,screw on,Gear stand,H-Form-press_002,1,Foot,,above,4 x M4x20,4,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.29,,Machines/H-Form-press/drawings.pdf,2,2.4,
-92,machine,screw on,Angle camera,IMX335-USB,1,Foot,,the front,2 x M4x16,2,brackets 20,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.22,,,,1.7,
+7,bench: drive Brake cylinder,fit,nut of Brake cylinder,H-Form-press_Z2_Brake_cylinder_nut,1,fixed block of Brake cylinder,,,,,,,,,,,,0.02,,Stages/drives.pdf,201,3.0,"aluminium 7075, bore 16.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 21.4 mm circle, turned 30 degrees from the corners"
+8,bench: drive Brake cylinder,fit,motor plate of Brake cylinder,H-Form-press_Z2_Brake_cylinder_motor_plate,1,fixed block of Brake cylinder,,,,,,,,,,,,0.08,,Stages/drives.pdf,200,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 38.1 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+9,bench: drive Brake cylinder,fit,motor of Brake cylinder,CS-57 (57 mm 2 Nm with brake),1,fixed block of Brake cylinder,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+10,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d8,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the motor"
+11,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d5,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
+12,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Brake cylinder,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+13,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M5x16 ISO 4762,screw M5x16 ISO 4762,4,bench: drive Brake cylinder,,,4 x M5x16 ISO 4762,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,standard part of the motor end
+14,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Brake cylinder,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+15,bench: drive Brake cylinder,screw together,nut of Brake cylinder,,,bench: drive Brake cylinder,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
+16,bench: drive Brake servo,lay down,gearbox of Brake servo,EG23-G20-D8,1,,,,,,,,,,,,,,,,,2.0,20:1
+17,bench: drive Brake servo,fit,motor of Brake servo,CS-57S (23HS30-5004-ME1K),1,gearbox of Brake servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
+18,bench: drive Brake servo,drive complete,drive Brake servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+19,bench: drive Servo track,lay down,linear unit of Servo track,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
+20,bench: drive Servo track,fit,motor plate of Servo track,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,name this flange in the order
+21,bench: drive Servo track,fit,motor of Servo track,CS-42 (42CME06),1,linear unit of Servo track,,,,,,,,,,,,,,Motors/README.md,,2.0,
+22,bench: drive Servo track,fit,coupling of Servo track,CXJH-C-D25-d5-e8,1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
+23,bench: drive Servo track,drive complete,drive Servo track,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+24,bench: drive Z drive,lay down,whole actuator of Z drive,Actuonix L12-30-100-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+25,bench: drive Z drive,fit,housing of Z drive,H-Form-press_Z3_Z_drive_housing,1,whole actuator of Z drive,,,,,,,,,,,,0.21,,Slides/drawings.pdf,124,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+26,bench: drive Z drive,fit,slider pick of Z drive,H-Form-press_Z3_Z_drive_slider_pick,1,whole actuator of Z drive,,,,,,,,,,,,0.08,,Slides/drawings.pdf,125,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+27,bench: drive Z drive,drive complete,drive Z drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+28,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
+29,bench: small parts of the actuators,fit,pin 6h6x30,pin 6h6x30,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
+30,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,54,3.0,
+31,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,53,3.0,
+32,bench: unit H-Form-press_R4,fit,key 5x5x12,key 5x5x12,1,plate,,,,,,,,,,,,,,,,2.0,
+33,bench: unit H-Form-press_R4,screw together,M5x20,M5x20,8,bench: unit H-Form-press_R4,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
+34,bench: unit H-Form-press_R4,unit complete,unit H-Form-press_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+35,bench: unit H-Form-press_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",4,,,,,,,,,,,,,,,,,2.0,
+36,bench: unit H-Form-press_cups,fit,sealing washer G1/8,sealing washer G1/8,4,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
+37,bench: unit H-Form-press_cups,unit complete,unit H-Form-press_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+38,machine,lay down,Clamp,H-Form-press_012,1,,,,,,,,,,,,,1.01,,Machines/H-Form-press/drawings.pdf,9,3.0,
+39,machine,glue,Load cell,FX293X-100A-0200-L,1,Clamp,,above,,,joint H-Form-press-E042,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.17,,,,5.0,
+40,machine,lay down,Die bed,H-Form-press_004,1,,,,,,,,,,,,,3.52,,Machines/H-Form-press/drawings.pdf,4,3.0,
+41,machine,glue,Datum probe,D2MQ-1,1,Die bed,,above,,,joint H-Form-press-E006,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+42,machine,glue,Side datum,H-Form-press_007,1,Datum probe,,above,,,joint H-Form-press-L4-5,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.03,,Machines/H-Form-press/drawings.pdf,7,5.0,
+43,machine,lay down,Crown,H-Form-press_035,1,,,,,,,,,,,,,2.04,,Machines/H-Form-press/drawings.pdf,22,3.0,
+44,machine,glue,Barrel right,H-Form-press_033,1,Crown,,the front,,,joint H-Form-press-E037,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,Machines/H-Form-press/drawings.pdf,21,5.0,
+45,machine,glue,Barrel,H-Form-press_032,1,Crown,,the front,,,joint H-Form-press-E038,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.11,,Machines/H-Form-press/drawings.pdf,21,5.0,
+46,machine,lay down,Vacuum platen,H-Form-press_020,1,,,,,,,,,,,,,0.35,,Machines/H-Form-press/drawings.pdf,12,3.0,
+47,machine,glue,Z slide,H-Form-press_024,1,Vacuum platen,,above,,,joint H-Form-press-E025,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.20,,Machines/H-Form-press/drawings.pdf,14,5.0,
+48,machine,take from the bench,unit H-Form-press_R4,,,,,,,,,,,,,,,2.65,,,,3.0,
+49,machine,put in place,H-Form-press_R4 hub,,,unit H-Form-press_R4,,above,,,,,,,,,,0.05,,,,3.0,
+50,machine,lay down,Ram,H-Form-press_028,1,,,,,,,,,,,,,1.60,,Machines/H-Form-press/drawings.pdf,17,3.0,
+51,machine,screw on,Piston,H-Form-press_031,1,Ram,,above,2 x M4x16,2,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.66,,Machines/H-Form-press/drawings.pdf,20,1.7,"parts of the machine: joints.csv, screws.csv"
+52,machine,glue,Load cell,,,Ram,Clamp,the front,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,1.68,,,,5.0,"bond, joint H-Form-press-E041. Leave it overnight"
+53,machine,lay down,bracket J163 (nut of Brake cylinder),J163,1,,,,,,,,,,,,,0.06,,Stages/brackets.pdf,156,3.0,
+54,machine,screw on,nut of Brake cylinder,,,bracket J163 (nut of Brake cylinder),,above,1 x M5x16 with washers 1 mm,1,brackets 3,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.02,,,,1.4,
+55,machine,more screws,J163,,,nut of Brake cylinder,,,1 x M5x16,1,brackets 3,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+56,machine,screw on,bracket J163 (nut of Brake cylinder),,,Piston,nut of drive Brake cylinder,above,2 x M5x20,2,brackets 4,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.09,,,,1.7,
+57,machine,take from the bench,motor of drive Brake cylinder,,,,,,,,,,,,,,,0.08,,,,3.0,
+58,machine,put the drive together,Brake cylinder,,,,"belt cover of Brake cylinder, ball screw and nut of Brake cylinder, small part of Brake cylinder: nut M6x0.75 DIN 934, belt of Brake cylinder",above,,,brackets 5,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.2 mm,,,Stages/drives.pdf,198,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+59,machine: drive Brake cylinder,lay down,ball screw and nut of Brake cylinder,BSHD-C7-8-2,1,,,,,,,,,,,,,,,,,2.0,"ordered cut for 30.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+60,machine: drive Brake cylinder,put the belt on,belt of Brake cylinder,CDTC-P1-S3M-100-156,1,ball screw and nut of Brake cylinder,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.2 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 48 mm, the model has 48.0 mm"
+61,machine: drive Brake cylinder,fit,small part of Brake cylinder: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,ball screw and nut of Brake cylinder,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+62,machine: drive Brake cylinder,fit,belt cover of Brake cylinder,H-Form-press_Z2_Brake_cylinder_belt_cover,1,ball screw and nut of Brake cylinder,,,,,,,,,,,,0.02,,Stages/drives.pdf,198,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+63,machine: drive Brake cylinder,drive complete,drive Brake cylinder,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
+64,machine,lay down,Foot,H-Form-press_001,1,,,,,,,,,,,,,11.65,,Parts/weldments.pdf,17,5.0,
+65,machine,screw on,Anvil spine,H-Form-press_003,1,Foot,,above,6 x M4x20,6,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,5.74,,Machines/H-Form-press/drawings.pdf,3,5.1,"parts of the machine: joints.csv, screws.csv"
+66,machine,screw on,bracket J164 (fixed block of Brake cylinder),J164,1,Crown,,above,2 x M4x16,2,brackets 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.24,,Stages/brackets.pdf,157,1.7,
+67,machine,more screws,J164,,,Crown,,,2 x M4x12,2,brackets 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+68,machine,screw on,Sole plate,H-Form-press_037,1,Foot,,the front,12 x M5x12,12,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,9.25,,Machines/H-Form-press/drawings.pdf,23,7.2,"parts of the machine: joints.csv, screws.csv"
+69,machine,screw on,Axis pedestal,H-Form-press_019,1,Foot,,above,4 x M5x60,4,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,10.69,,Machines/H-Form-press/drawings.pdf,11,4.4,"parts of the machine: joints.csv, screws.csv"
+70,machine,screw on,Die bed,,,Anvil spine,"Datum probe, Side datum",above,9 x M4x20,9,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,3.54,,,,4.2,"parts of the machine: joints.csv, screws.csv"
+71,machine,lay down,Bridge,H-Form-press_027,1,,,,,,,,,,,,,0.42,,Machines/H-Form-press/drawings.pdf,16,3.0,
+72,machine,screw on,Z guide,H-Form-press_023,1,Bridge,,the front,2 x M2.5x10,2,brackets 11,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.02,,Machines/H-Form-press/drawings.pdf,13,2.0,"parts of the machine: joints.csv, screws.csv"
+73,machine,take from the bench,drive Servo track,,,,,,,,,,,,,,,7.89,,,,5.0,
+74,machine,screw on,bracket J160 (carriage of Servo track),J160,1,carriage of Servo track,,above,2 x M5x20,2,brackets 12,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,153,1.7,threads of the bought part
+75,machine,screw on,bracket J161 (unit of Servo track),J161,1,unit of Servo track,,the front,2 x M5x10,2,brackets 13,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.23,,Stages/brackets.pdf,154,1.7,threads of the bought part
+76,machine,screw on,bracket J161 (unit of Servo track),,,Axis pedestal,"bracket J160 (carriage of Servo track), drive Servo track",above,1 x M5x20,1,brackets 14,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,8.15,,,,3.4,
+77,machine,more screws,J161,,,Axis pedestal,,,2 x M5x16,2,brackets 14,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+78,machine,screw on,bracket J162 (unit of Servo track),J162,1,unit of Servo track,,the left,2 x M5x10,2,brackets 15,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.23,,Stages/brackets.pdf,155,1.7,threads of the bought part
+79,machine,more screws,J162,,,Axis pedestal,,,2 x M5x16,2,brackets 16,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+80,machine,more screws,J162,,,Axis pedestal,,,1 x M5x20,1,brackets 16,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+81,machine,screw on,bracket J164 (fixed block of Brake cylinder),,,fixed block of Brake cylinder,"Barrel, Barrel right, Crown",above,1 x M5x16,1,brackets 17,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.49,,,,1.4,
+82,machine,more screws,J164,,,fixed block of Brake cylinder,,,1 x M5x20,1,brackets 17,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,
+83,machine,hold in place,Land 39 Web,H-Form-press_039,1,Sole plate,,above,,,,,,,,,,0.72,,Machines/H-Form-press/drawings.pdf,24,3.0,
+84,machine,hold in place,Land 39 Web,H-Form-press_040,1,Sole plate,,above,,,,,,,,,,1.25,,Machines/H-Form-press/drawings.pdf,25,3.0,
+85,machine,hold in place,Land 39 Web,H-Form-press_041,1,Sole plate,,above,,,,,,,,,,1.25,,Machines/H-Form-press/drawings.pdf,25,3.0,
+86,machine,screw on,Land 39 Web,H-Form-press_038,1,Sole plate,,above,8 x M4x20,8,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.72,,Machines/H-Form-press/drawings.pdf,24,3.8,"parts of the machine: joints.csv, screws.csv"
+87,machine,screw on,Crown,,,Foot,"Barrel, Barrel right, Clamp, Load cell, Piston, Ram, bracket J163 (nut of Brake cylinder), bracket J164 (fixed block of Brake cylinder), cover of drive Brake cylinder, fixed block of drive Brake cylinder, motor of drive Brake cylinder, nut of drive Brake cylinder, screw line of drive Brake cylinder",above,6 x M5x25,6,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,6.89,,,,5.1,"parts of the machine: joints.csv, screws.csv"
+88,machine,lay down,Reach,H-Form-press_026,1,,,,,,,,,,,,,0.48,,Machines/H-Form-press/drawings.pdf,15,3.0,
+89,machine,screw on,Bridge,,,Reach,Z guide,above,2 x M4x25,2,brackets 20,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.44,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+90,machine,screw on,Guide 16,H-Form-press_029,1,Crown,,the back,9 x M2x10,9,brackets 21,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.088,222 (low),,,0.13,,Machines/H-Form-press/drawings.pdf,18,5.7,"parts of the machine: joints.csv, screws.csv"
+91,machine,screw on,Gear stand,H-Form-press_002,1,Foot,,above,4 x M4x20,4,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.29,,Machines/H-Form-press/drawings.pdf,2,2.4,"parts of the machine: joints.csv, screws.csv"
+92,machine,screw on,Angle camera,IMX335-USB,1,Foot,,the front,2 x M4x16,2,brackets 23,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.24,,,,1.7,"parts of the machine: joints.csv, screws.csv"
 93,machine,lay down,Folding leaf,H-Form-press_005,1,,,,,,,,,,,,,0.43,,Machines/H-Form-press/drawings.pdf,5,3.0,
-94,machine,screw on,Cheek,H-Form-press_010,1,Folding leaf,,above,2 x M4x8,2,brackets 21,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.05,,Machines/H-Form-press/drawings.pdf,8,1.7,
-95,machine,screw on,Guide 55,H-Form-press_030,1,Crown,,the back,3 x M4x20,3,brackets 22,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.7,,,,0.13,,Machines/H-Form-press/drawings.pdf,19,2.0,
-96,machine,more screws,Die bed,,,Side datum,,,2 x M2.5x6,2,brackets 23,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,222 (low),,,,,,,1.0,
-97,machine,screw on,Rear fence,H-Form-press_013,1,Vacuum platen,,the left,2 x M2.5x16,2,brackets 24,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.02,,Machines/H-Form-press/drawings.pdf,10,2.0,
-98,machine,screw on,Z guide,H-Form-press_023,1,Bridge,,the front,2 x M2.5x10,2,brackets 25,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.02,,Machines/H-Form-press/drawings.pdf,13,2.0,
-99,machine,put in place,Z drive,,,Bridge,,above,,,,,,,,,,0.29,,,,3.0,
+94,machine,screw on,Cheek,H-Form-press_010,1,Folding leaf,,above,2 x M4x8,2,brackets 24,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.05,,Machines/H-Form-press/drawings.pdf,8,1.7,"parts of the machine: joints.csv, screws.csv"
+95,machine,screw on,Z drive,,,Bridge,,above,2 x M4x10,2,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.29,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+96,machine,screw on,Guide 55,H-Form-press_030,1,Crown,,the back,3 x M4x20,3,brackets 26,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.7,,,,0.13,,Machines/H-Form-press/drawings.pdf,19,2.0,"parts of the machine: joints.csv, screws.csv"
+97,machine,more screws,Die bed,,,Side datum,,,2 x M2.5x6,2,brackets 27,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,222 (low),,,,,,,1.0,"parts of the machine: joints.csv, screws.csv"
+98,machine,screw on,Rear fence,H-Form-press_013,1,Vacuum platen,,the left,2 x M2.5x16,2,brackets 28,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.02,,Machines/H-Form-press/drawings.pdf,10,2.0,"parts of the machine: joints.csv, screws.csv"
+99,machine,screw on,Thickness laser,own head T1,1,Vacuum platen,,above,1 x M4x10,1,brackets 29,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,../electronics/T1/README.md,,1.4,"parts of the machine: joints.csv, screws.csv"
 100,machine,fit after its drawing,Cup-80_-56,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
 101,machine,fit after its drawing,Cup-80_32,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
 102,machine,fit after its drawing,Cup-35_-56,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
 103,machine,fit after its drawing,Cup-35_32,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
-104,machine,more screws,Bridge,,,Z drive,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-105,machine,more screws,Laser bracket,,,Thickness laser,,,1 x M4x10,1,not in brackets.csv 1,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-106,tools and test pieces,lay in,Web,H-Form-press_006,1,,,,,,,,,,,,,0.07,,Machines/H-Form-press/drawings.pdf,6,3.0,not fastened to the machine
-107,tools and test pieces,lay in,jig J06,Jigs_J06,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
-108,wiring,run and connect the wires,H-Form-press,,,,,,,,,,,,,,,,,Machines/H-Form-press/schematic.pdf,1,0,wire by wire after Machines/H-Form-press/wires.csv. Pull and prove each one
+104,tools and test pieces,lay in,Web,H-Form-press_006,1,,,,,,,,,,,,,0.07,,Machines/H-Form-press/drawings.pdf,6,3.0,not fastened to the machine
+105,tools and test pieces,lay in,jig J06,Jigs_J06,1,,,,,,,,,,,,,,,Programs/jigs.pdf,,2.0,"stays with the machine, not fastened"
+106,wiring,run and connect the wires,H-Form-press,,,,,,,,,,,,,,,,,Machines/H-Form-press/schematic.pdf,1,0,wire by wire after Machines/H-Form-press/wires.csv. Pull and prove each one

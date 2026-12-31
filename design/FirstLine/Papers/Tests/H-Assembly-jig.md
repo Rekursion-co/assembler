@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-23.63 kg, 6 axes, 95 screws, 33 steps to build. [Text](../../../Machines/H-Assembly-jig/README.md), [drawings](../../../Machines/H-Assembly-jig/drawings.pdf), [wires](../../../Machines/H-Assembly-jig/wires.csv).
+23.63 kg, 6 axes, 79 screws, 33 steps to build. [Text](../../../Machines/H-Assembly-jig/README.md), [drawings](../../../Machines/H-Assembly-jig/drawings.pdf), [wires](../../../Machines/H-Assembly-jig/wires.csv).
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|

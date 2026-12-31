@@ -63,10 +63,10 @@ def money(P, X, B):
 
 
 def paths(X, name, cell, column):
-    """A path with ./ starts in the folder of these lists, every other one in design/."""
+    """A path with ./ starts in the folder of these lists, every other one in design/. ./Papers is written afterwards by first_papers.py."""
     for p in cell.split():
         if p.startswith('./'):
-            ok = p[2:] in X
+            ok = p[2:] in X or p.startswith('./Papers/') and (H / 'FirstLine' / p).exists()
         else:
             ok = bool(list(H.glob(p.rstrip('/')))) if '..' not in p else (H / p).exists()
         if not ok:
