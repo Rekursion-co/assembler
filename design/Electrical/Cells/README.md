@@ -57,6 +57,8 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 The cells cabinet has 2 fans of 55 m³/h.
 
+Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225 and 575 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
+
 ## What it costs
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
