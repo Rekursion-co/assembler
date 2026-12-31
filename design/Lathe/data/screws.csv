@@ -370,3 +370,5 @@ M4,12,4679.5,719.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
 M4,12,4659.5,719.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
 M4,12,4679.5,750.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
 M4,12,4659.5,750.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
+M4,10,4898.0,431.5,1650.0,-1 0 0,4,Tool nozzle + Turret front plate
+M4,10,4898.0,431.5,1672.0,-1 0 0,4,Tool nozzle + Turret front plate

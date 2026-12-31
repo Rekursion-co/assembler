@@ -119,7 +119,7 @@ def coolant():
     out = lambda Q, d: 0.5 * WATER * (Q / 6e4 / (math.pi * (d * 1e-3) ** 2 / 4) / 0.8) ** 2  # the nozzle lets 0.8 of its bore through
     up = 9.81 * P['coolant_lift_mm']
     wheel = lambda Q: P['coolant_filter_bar'] * 1e5 * Q + P['coolant_radiator_bar'] * 1e5 * Q * Q + way(Q, 8, P['coolant_hose_m']) + out(Q, P['coolant_nozzle_mm'])
-    tools = lambda Q: way(Q, 5.5, P['coolant_hose_m']) + out(Q, P['coolant_tool_mm'])
+    tools = lambda Q: way(Q, 5.5, P['coolant_hose_m']) + out(Q, math.hypot(P['coolant_turn_mm'], P['coolant_drill_mm']))  # two bores side by side
     push = lambda F, k: lambda Q: math.copysign(F(abs(k * Q)), Q) + up
     a, t, _ = water('M36A', W, 0.1, 0.4, push(wheel, n))
     b, _, _ = water('M36A', W, 0.1, 0.4, push(tools, 1))

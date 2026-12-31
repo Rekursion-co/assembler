@@ -83,3 +83,4 @@ own nut M20 x 1,0.3,0.008,made,"own part, 25 mm across, 6 mm wide, turned on the
 spindle nut M50 x 1.5,20,0.15,similar,"SKF KM 10 at AUD 27.94 without tax, read in a search result, with its locking washer MB 10. https://au.rs-online.com/web/p/bearing-accessories/2372195 seen 28 December 2026"
 clinch stud M4x12,0.3,0.003,guess,"steel, pressed into aluminium sheet of 1.6 mm and more, flush below. No price seen, assumption"
 nut M4,0.05,0.001,guess,"ISO 4032, with washer. No price seen, assumption"
+PU hose 8 x 5.5,3.42,0.02,similar,"2.5 m off the roll of 25 m that the mill cell buys and needs 10 m of: Festo PUN-H-8X1,25-TBL-25, GBP 26.78 without tax, US$1.37 a metre. https://uk.rs-online.com/web/p/air-hoses/0852027 read in a search result, seen 28 December 2026"
