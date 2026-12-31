@@ -10,7 +10,7 @@ A strip that lies inside our own small actuator, in place of the bought one with
 |---|---|
 | Needed for the first line | 31 A15, 5 A15L, 4 A15G, 4 M20G and one A15G for the label roller. Made as 7 panels with 35, 7, 7 and 7, see [use.csv](use.csv) |
 | Size | 75.5 x 14 x 3.85 mm. **Asked were 70 x 14 x 2.3**: our boards are 2.0 mm thick and the highest part has 1.8 mm. See *Fitting* |
-| Price of one board | US$6.01 from a board house, US$3.73 made here |
+| Price of one board | US$6.04 from a board house, US$3.76 made here |
 | Main parts | processor STM32G031G8U6, driver EG3033, three pairs of transistors JMTQ170C04D, two Hall sensors DRV5055A1 for the shaft, four MT9101 for the rod |
 
 Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The circuit, the program and the simulation are shared with the M36: [drive](../drive/README.md).
@@ -87,4 +87,5 @@ Four Hall sensors along the rod see two magnets on the nut, and two at the shaft
 
 - The first of everything: whether the program starts on a chip, how warm the strip gets in a closed body, what the motor does to the Hall sensors beside it.
 - How strongly the grease of the screw brakes. The current of the A15 and the A15L hangs on it more than on anything else.
+- **The diode D1 for 2 A has no order number of a shop yet**, only its data sheet at one. It takes 0.9 W while an A15L pushes with all its force, for about a second. Feel it on the first strip, or measure it: 125 °C is its limit. A larger one for 3 A (package SOD-123FL) was tried, and the tracks found no way around it.
 - The label head in the drawings of N19 has no motor arm and no strip yet.
