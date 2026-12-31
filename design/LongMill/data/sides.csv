@@ -913,9 +913,6 @@ Outlines/J182_H-Mill-drill_Braked_servo_Z_f_zp.nc,J182_H-Mill-drill_Braked_servo
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_xp.nc,J182_H-Mill-drill_Braked_servo_Z,3,,0,0,0,,21,21,needs more metal along two axes
 Outlines/J182_H-Mill-drill_Braked_servo_Z_h_xn.nc,J182_H-Mill-drill_Braked_servo_Z,4,,0,0,0,,,,needs more metal along two axes
 Outlines/J182_H-Mill-drill_Braked_servo_Z_h_yp.nc,J182_H-Mill-drill_Braked_servo_Z,4,,0,0,0,,,,needs more metal along two axes
-Outlines/J186_H-Polymer_X_stage_o_zp.nc,J186_H-Polymer_X_stage,1,,0,0,11.0,,29,29,
-Outlines/J186_H-Polymer_X_stage_f_zn.nc,J186_H-Polymer_X_stage,2,Outlines/J186_H-Polymer_X_stage_o_zp.nc,0,11.0,0,82:51:29:t,,,
-Outlines/J186_H-Polymer_X_stage_h_yp.nc,J186_H-Polymer_X_stage,4,,0,0,0,,,,
 Outlines/J187_H-Polymer_transfer_drive-1_o_xn.nc,J187_H-Polymer_transfer_drive-1,1,,0,0,12.0,,28,28,
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,J187_H-Polymer_transfer_drive-1,2,Outlines/J187_H-Polymer_transfer_drive-1_o_xn.nc,0,12.0,0,93.5:74:28,,,
 Outlines/J187_H-Polymer_transfer_drive-1_h_yn.nc,J187_H-Polymer_transfer_drive-1,4,,0,0,0,,,,
@@ -1912,10 +1909,6 @@ Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,2,Outlines/feed
 Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,0,,0,2.1,0,,0,0,
 Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,4,,0,0,0,,,,
 Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,4,,0,0,0,,,,
-Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,0,,0,0.5,0,,,,
-Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,4,,0,0,0,,,,
-Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,feeds_H-Polymer_head_cooling_plate,3,,0,0,0,,0,0,
-Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,4,,0,0,0,,,,
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,feeds_N01_F4_a_plate_inner,1,,0,0,8,,6,6,too thin to be turned over
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,feeds_N01_F4_a_plate_inner,2,Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,0,8,0,,,,too thin to be turned over
 Outlines/feeds_N01_F4_a_plate_outer_o_xp.nc,feeds_N01_F4_a_plate_outer,1,,0,0,8,,6,6,too thin to be turned over

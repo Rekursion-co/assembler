@@ -432,9 +432,6 @@ Outlines/J182_H-Mill-drill_Braked_servo_Z_h_yp.nc,J182_H-Mill-drill_Braked_servo
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_xp.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,38.0,42.0,outline,bed,0,12870,143.8,E10:109.8 E6X:34.0,43,0,0,,0,0,clamps
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_yn.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,38.0,42.0,outline,bed,0,31722,766.7,E10:145.2 E10L:377.1 E6:6.4 E6X:44.7 E6L:193.3,288,0,0,,0,0,clamps
 Outlines/J182_H-Mill-drill_Braked_servo_Z_o_zn.nc,J182_H-Mill-drill_Braked_servo_Z,1,soft,42.0,42.0,38.0,outline,bed,0,31600,736.7,E10:146.3 E10L:361.8 E6:19.2 E6X:90.3 E6L:119.2,273,0,0,,0,0,clamps
-Outlines/J186_H-Polymer_X_stage_f_zn.nc,J186_H-Polymer_X_stage,1,soft,82.0,51.0,40.0,outline,bed,0,0,98.2,E10:98.2,7,0,0,,11,0,clamps
-Outlines/J186_H-Polymer_X_stage_h_yp.nc,J186_H-Polymer_X_stage,1,soft,51.0,29.0,82.0,holes,bed,6,0,21.6,C10:2.1 D2.5:2.4 T3:17.2,0,0,0,,0,0,clamps
-Outlines/J186_H-Polymer_X_stage_o_zp.nc,J186_H-Polymer_X_stage,1,soft,82.0,51.0,40.0,outline,bed,0,73144,1937.6,E10:315.5 E10L:306.9 E6:19.7 E6X:224.6 E4:12.5 E4X:204.9 E4L:853.5,738,0,0,,0,11,clamps
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,J187_H-Polymer_transfer_drive-1,1,soft,93.5,74.0,40.0,outline,bed,0,0,152.2,E10:152.2,7,0,0,,12,0,clamps
 Outlines/J187_H-Polymer_transfer_drive-1_h_yn.nc,J187_H-Polymer_transfer_drive-1,1,soft,74.0,28.0,93.5,holes,bed,8,0,10.6,C10:2.1 D4.5:3.6 D8S:4.9,0,0,0,,0,0,clamps
 Outlines/J187_H-Polymer_transfer_drive-1_h_zp.nc,J187_H-Polymer_transfer_drive-1,1,soft,93.5,28.0,74.0,holes,bed,6,0,21.6,C10:2.1 D2.5:2.4 T3:17.2,0,0,0,,0,0,clamps
@@ -990,10 +987,6 @@ Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,steel,342.0,1
 Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,3,0,13.7,C10:1.0 D2.5:2.0 T3:10.7,0,0,0,,0,0,clamps
 Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,6,0,34.2,C10:2.1 D2.5:4.7 T3:27.4,0,0,0,,0,0,clamps
 Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,25.0,outline,bed,0,519,13.1,E10:13.1,5,30,0,,2.1,0,clamps
-Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,1,soft,26.0,19.5,24.0,holes,bed,11,0,732.4,C10:4.1 D3.3:3.9 E4L:694.9 T4:29.5,0,0,0,,0,0,clamps
-Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,1,soft,26.0,24.0,20.0,holes,bed,6,0,21.6,C10:2.1 D2.5:1.9 D5:3.4 T3:10.0 E10:4.3,0,0,0,"1 of 6, thread M6, 22 mm deep: by hand",0.5,0,clamps
-Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,holes,bed,4,0,3.7,C10:2.1 D3.3:1.6,0,0,0,,0,0,clamps
-Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,outline,bed,0,30,16.6,E3X:16.6,14,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,holes,bed,10,0,37.8,C10:5.2 D3.3:5.2 E3X:27.5,0,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,outline,bed,0,9376,144.9,E10:54.7 E6:31.3 E4:58.8,52,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_outer_h_xn.nc,feeds_N01_F4_a_plate_outer,1,soft,93.2,42.0,6.0,holes,bed,4,0,39.5,C10:1.0 E3X:27.5 E10:7.8 B:3.1,0,0,0,,0,0,clamps

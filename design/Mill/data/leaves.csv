@@ -334,10 +334,10 @@ Programs,H-Polymer_001,1,610 x 580 x 398,2,too big
 Programs,H-Polymer_002,1,90 x 85 x 85,2,cutter too long over so high a blank
 Programs,H-Polymer_006,1,72 x 12 x 2,1,no place for the clamps
 Programs,H-Polymer_007,1,72 x 12 x 2,1,no place for the clamps
-Programs,H-Polymer_019,1,120 x 18 x 18,3,too big
+Programs,H-Polymer_019,1,123.6 x 20 x 18,4,too big
 Programs,H-Polymer_025,1,390 x 354 x 6,1,too big
-Programs,H-Polymer_027,1,580 x 360 x 6,1,too big
-Programs,H-Polymer_028,1,622 x 592 x 10,2,too big
+Programs,H-Polymer_027,1,622 x 592 x 10,2,too big
+Programs,H-Polymer_028,1,580 x 360 x 6,1,too big
 Outlines,H-Polymer_Y2_transfer_drive-1_second_stage_rail,1,331.9 x 20 x 8,3,too big
 Outlines,H-Polymer_Y2_transfer_drive1_second_stage_rail,1,331.9 x 20 x 8,3,too big
 Programs,H-Stock-saw_001,1,700 x 510 x 250,2,too big
@@ -442,7 +442,7 @@ Outlines,J195_H-Polymer_transfer_drive1_second_stage,1,64 x 63 x 50,3,needs more
 Outlines,J197_H-Polymer_transfer_drive1_second_stage,1,58 x 40 x 37,4,metal stays behind
 Outlines,J199_H-Polymer_Y_linear_motor-1,1,64 x 28 x 6,2,too thin to be turned over
 Outlines,J202_H-Polymer_Y_linear_motor1,1,64 x 28 x 6,2,too thin to be turned over
-Outlines,J207_H-Polymer_Z_screw_module,1,16 x 14 x 3,1,no place for the clamps
+Outlines,J207_H-Polymer_Z_screw_module,1,27 x 16 x 5,1,no place for the clamps
 Outlines,J218_H-Stock-saw_Linear_motor_guide,1,471.5 x 105 x 73.25,3,too big
 Outlines,J220_H-Stock-saw_Z_screw_column,1,170 x 85.75 x 71.5,4,too big
 Outlines,J227_H-Turning_Guided_electric_lift,1,68 x 22 x 20,3,no place for the clamps
@@ -868,6 +868,8 @@ Programs,S-Utility-witness_037,1,116 x 48 x 46.92,1,too big
 Outlines,feeds_A-Regrip-cradle_Y4_bar,1,580 x 30 x 15,2,too big
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,2,too thin to be turned over
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
+Outlines,feeds_H-Polymer_F7_dock,1,342 x 135 x 65,4,too big
+Outlines,feeds_H-Polymer_F7_funnel,1,30 x 24 x 22.9,2,metal stays behind
 Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
 Outlines,feeds_N01_F4_a_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
 Outlines,feeds_N01_F4_b_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over

@@ -488,8 +488,9 @@ def small(s):
         if len(on) != 1:
             s.bad.append(('no shelf panel for this hole', r['unit'], r['what'], x, y))
             continue
-        dia, deep = {'opening': (float(r['dia'] or 0), 2.0), 'rivet nut': (M + 2.0, 2.0), 'tapped': (CORE.get(M, 0), 12.0)}[r['kind']]  # fmt: skip
-        s.hole('UNIT-' + r['unit'], on[0], [x, y, z], 2, -1, dia, deep, r['kind'], M or '', thread=deep if r['kind'] == 'tapped' else 0)  # fmt: skip
+        dia, deep = {'opening': (float(r['dia'] or 0), 2.0), 'rivet nut': (M + 2.0, 2.0), 'tapped': (CORE.get(M, 0), 17.5)}[r['kind']]  # fmt: skip
+        s.hole('UNIT-' + r['unit'], on[0], [x, y, z], 2, -1, dia, deep, r['kind'], M or '', thread=12.0 if r['kind'] == 'tapped' else 0)  # fmt: skip
+        # the hole ends in the solid bar, so it is deeper than the thread: a tap needs room for its lead
 
 
 def write(s, solid, old):
@@ -718,6 +719,8 @@ def check(s):
             and min(p[1] - lo[1], lo[1] + size[1] - p[1]) > 40 - r
         ):
             bad.append(('hole beside the end bar', h['item'], h['joint']))
+        if sheet and h['kind'] == 'tapped' and float(h['depth']) < float(h['thread'] or 0) + 0.8 * float(h['M']):
+            bad.append(('thread to the bottom of a hole that ends in the metal', h['item'], h['joint'], f"M{h['M']}", h['depth']))  # fmt: skip
         if sheet and k == 1 and not lo[2] + r <= p[2] <= lo[2] + 20 - r:
             bad.append(('hole above the end bar', h['item'], h['joint']))
         side = round(p[k] - lo[k], 1) if plate or not w else 'near' if p[k] - lo[k] < size[k] / 2 else 'far'

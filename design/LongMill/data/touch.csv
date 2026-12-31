@@ -235,9 +235,6 @@ Outlines/J160_H-Form-press_Servo_track_h_xn.nc,12.25:1.75:0,12.25:1.75:0,40.75:1
 Outlines/J165_H-Mill-drill_X_servo_way-1_h_zn.nc,9.75:-0.4:0.05,9.75:-0.4:0.05,60.25:-0.4:0.05,60.25:-0.4:0.05,1.75:9.75
 Outlines/J169_H-Mill-drill_X_servo_way1_h_zn.nc,9.75:-0.4:0.05,9.75:-0.4:0.05,60.25:-0.4:0.05,60.25:-0.4:0.05,1.75:9.75
 Outlines/J181_H-Mill-drill_Braked_servo_Z_h_yn.nc,9.75:-0.4:0.05,9.75:-0.4:0.05,60.75:-0.4:0.05,60.75:-0.4:0.05,1.75:9.75
-Outlines/J186_H-Polymer_X_stage_f_zn.nc,25.25:1.75:0,25.25:1.75:0,40.75:1.75:0,40.75:1.75:0,1.25:25.25
-Outlines/J186_H-Polymer_X_stage_h_yp.nc,14.25:3.75:0,21.25:1.75:0,17.75:3.75:9.99,25.25:1.75:0,11.25:21.25
-Outlines/J186_H-Polymer_X_stage_o_zp.nc,25.25:1.75:0,25.25:1.75:0,40.75:1.75:0,40.75:1.75:0,1.25:25.25
 Outlines/J187_H-Polymer_transfer_drive-1_f_xp.nc,36.75:1.75:0,36.75:1.75:0,46.75:1.75:0,46.75:1.75:0,1.25:36.75
 Outlines/J187_H-Polymer_transfer_drive-1_h_yn.nc,21.25:1.75:0,13.75:1.75:0,51.25:1.75:0,36.75:1.75:0,1.25:21.25
 Outlines/J187_H-Polymer_transfer_drive-1_h_zp.nc,13.75:1.75:0,,19.25:1.75:0,23.25:1.75:0,1.25:13.75
@@ -553,10 +550,6 @@ Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,67.25:1.75:0,67.25:1.75:0,170.75:1.75:0
 Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,11.75:1.75:0,11.75:1.75:0,14.75:1.75:0,14.75:1.75:0,1.25:11.75
 Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,11.75:1.75:0,11.75:1.75:0,14.75:1.75:0,14.75:1.75:0,1.25:11.75
 Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,11.75:1.75:0,11.75:1.75:0,14.75:1.75:0,14.75:1.75:0,1.25:11.75
-Outlines/feeds_H-Polymer_head_block_h_yp.nc,9.75:1.75:0,9.75:1.75:0,12.75:1.75:0,12.75:1.75:0,1.25:9.75
-Outlines/feeds_H-Polymer_head_block_h_zn.nc,11.75:1.75:0,11.75:1.75:0,12.75:1.75:0,12.75:1.75:0,1.25:11.75
-Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,34.25:0.6:0,34.25:0.6:0,58.75:0.6:0,58.75:0.6:0,1.75:34.25
-Outlines/feeds_H-Polymer_head_cooling_plate_o_xn.nc,34.25:0.6:0,34.25:0.6:0,58.75:0.6:0,58.75:0.6:0,1.75:34.25
 Outlines/feeds_N07_press_a_column_h_zn.nc,19.25:1.75:0,19.25:1.75:0,15.75:1.75:0,21.75:1.75:0,1.25:19.25
 Outlines/feeds_N07_press_a_column_o_xn.nc,21.75:1.75:0,21.75:1.75:0,52.25:1.75:0,52.25:1.75:0,1.25:21.75
 Outlines/feeds_N07_press_b_column_h_zn.nc,19.25:1.75:0,19.25:1.75:0,21.75:1.75:0,15.75:1.75:0,1.25:19.25
