@@ -36,7 +36,7 @@ NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2, 8: 19.8}, steel={3: 1.2, 4: 2.8, 
 WEIGHT = {
     'EN': 2.7,
     'S2': 7.85,
-    'C4': 7.85,
+    'C4': 7.85, 'Cf': 7.85,
     'PO': 1.41,
     'PE': 1.27,
     'mi': 2.3,
@@ -943,7 +943,7 @@ def maker(t, p, r, a, flat, page):
         if small != ('printer of the workshop' in first and 'larger' not in first):
             bad.append('the printer of the workshop is ' + ('large enough' if small else 'too small'))
     s = SHOP['bench lathe of the workshop']
-    if 'lathe' in first or 'turning' in first:
+    if ('lathe' in first or 'turning' in first) and not p.note.startswith('hardened bar'):  # that one is ground and never turned
         d = a[0] if r['form'] == 'round' else max(a)
         on = seat(t, p)
         big = d > s['over_bed'] or r['form'] == 'round' and a[1] > s['between'] and d > s['bore']
@@ -1025,7 +1025,9 @@ def cuts(t, F, S):
                 say('its drawing does not name the folds')
         for x in maker(t, p, r, a, flat, next((s for s in S if s.number == int(r['page'])), None)):
             say(x)
-        if not r['first_line'] or re.search(r'cell|H-|N\d\d', r['first_line']):
+        # the lathe cell grinds the screws of our own linear units weeks before the line stands. No other cell or machine is there yet
+        ground = t.name == 'Linear' and p.note.startswith('hardened bar') and r['first_line'].startswith('lathe cell')
+        if not r['first_line'] or re.search(r'cell|H-|N\d\d', r['first_line']) and not ground:
             say('the first line cannot make its own parts')
         if not r['later_lines']:
             say('nobody makes it later')
@@ -1465,7 +1467,7 @@ def points(t, F):
                 bad.append(f'open_points.csv: screw {b.i} never meets {last.name}')
             continue
         bite = min(seat[0][1], b.sink + b.long) - seat[0][0]
-        need = (0.95 if last.make == 'buy' else 1.0 if re.match(r'[SC]\d', last.material) else 1.35) * b.m
+        need = (0.95 if last.make == 'buy' else 1.0 if re.match(r'[SC]f?\d', last.material) else 1.35) * b.m
         if bite < need - 0.1 and not listed('thread too short', b.names):
             bad.append(f'open_points.csv: screw {b.i} has only {bite:.1f} mm of thread')
         if b.sink + b.long > seat[0][1] + 0.6 and not listed('screw too long', b.names):
@@ -1813,7 +1815,7 @@ def fixings(t, F, S, world):
             continue
         if abs(wall - float(r['free_behind_mm'])) > 0.6:
             say(f"{wall:.1f} mm of metal are behind the face, the list says {r['free_behind_mm']}")
-        steel = re.match(r'[SC]\d', o.material)
+        steel = re.match(r'[SC]f?\d', o.material)
         if r['hole'] == 'thread':
             need = m if steel else 1.35 * m
             if not near(float(r['drill_mm']), CORE[m]):

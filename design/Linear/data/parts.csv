@@ -3,7 +3,7 @@ no,name,group,make,material,size,kg,usd,note
 2,Way left,base,bar,S275,284x7.5x10,0.1329,,"key steel 10 x 8, roof ground on the lathe cell after it is fixed to the base"
 3,Way right,base,bar,S275,284x7.5x10,0.1329,,"key steel 10 x 8, roof ground on the lathe cell after it is fixed to the base"
 4,Motor block,base,mill,EN AW-6082,45x60x36.5,0.2042,,"face like the bought unit without a flange: hole 28, four M4 on a circle of 40"
-5,Screw,base,grind,C45,322x10x10,0.1921,,"hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell"
+5,Screw,base,grind,Cf53,322x10x10,0.1921,,"hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell"
 6,Screw bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
 7,Screw bearing 2,base,buy,bearing 688,5x16x16,0.0036,0.45,
 8,Ring,base,buy,retaining ring 8,0.8x12x12,0.0002,0.05,

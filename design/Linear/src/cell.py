@@ -97,7 +97,7 @@ def build(nominal=LONG):
         for y in (-23, 23):
             c.screw('M5', 20, (x, y, 0), (0, 0, 1), [base, b], sink=5)
     sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 6), rod('x', 0, ZS, 4, x1 + 6, x1 + 16)],
-               'grind', HARD, note='hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell')  # fmt: skip
+               'grind', 'Cf53', note='hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell')  # fmt: skip
     for x in (34, 39):
         p = c.buy('Screw bearing', g, rod('x', 0, ZS, 8, x, x + 5, 4), 'bearing 688')
         c.hold(p, b, 'pressed in')

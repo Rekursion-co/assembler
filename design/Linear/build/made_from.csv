@@ -1,5 +1,5 @@
 what,file,sha256
-table,Linear/data/parts.csv,cacfa9520b8b5716399c05a78cc129aa
+table,Linear/data/parts.csv,85b01524fb20ae795295698754ef2c34
 table,Linear/data/shapes.csv,1e488bb19f80751572d824e9c7c8aff0
 table,Linear/data/screws.csv,1cde8937fb6a5a58c466d471ca1ab54b
 table,Linear/data/held.csv,7ff90bfc4954447cc7f1a517597e15ee
@@ -7,7 +7,7 @@ table,Linear/data/around.csv,b16630216125bcc2b72529439a699322
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
 script,src/cellsheets.py,01b907de03e523a002b5e51b600b6e44
-script,src/cellparts.py,90f80dd768c495b653b6f8dfa39ca313
+script,src/cellparts.py,633cdd8a6792cea01a49bf0d1714a0e4
 script,src/cellfix.py,321238b314a6cf24f420136e414a3462
 script,src/cellfold.py,0fadbec997fc06a090fa6f81b153a415
 script,src/finish.py,34a20c1685723e9c07c1fa1f6f6ce348
