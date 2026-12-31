@@ -42,6 +42,8 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     fixed = {}
     for k, (x, y, n) in enumerate(u.nest):
         fixed.setdefault(n, []).append((x, y))
+    for n, _, sh in u.bare:
+        fixed.setdefault(n, []).append((sh[1], sh[2]))
     for v, n in zip(kit.SLOTS, u.ports):
         fixed.setdefault(n, []).append((0.0, u.tab + v))
     nets = {n: v for n, v in nets.items() if len(v) + len(fixed.get(n, [])) > 1}

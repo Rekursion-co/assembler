@@ -186,10 +186,10 @@ class Panel:
         for k, (x, y, turn, variant) in enumerate(s.places):
             for name, net, q, sh in s.u.pads():
                 sh = s.shape(k, sh)
-                if name[0] == 'X':
-                    cu[0].flash(('R', 2 * sh[3], 2 * sh[4]), *sh[1:3])
+                if name[0] in 'XZ':  # only copper
+                    cu[q].flash(('R', 2 * sh[3], 2 * sh[4]), *sh[1:3])
                 else:
-                    pad(sh, q, q == 0)
+                    pad(sh, q, q == 0 and name[0] != 'W')
             for net, q, sh in s.u.lines:
                 sh = s.shape(k, sh)
                 cu[q].line(*sh[1:5], 2 * sh[5])
@@ -236,7 +236,7 @@ class Panel:
         nets = [(net, n, '1' if n[0] == 'P' else n[-1], *sh[1:3], 'top') for n, net, sh in s.pads() if net]
         for k in range(len(s.places)):
             for name, net, q, sh in s.u.pads():
-                if net and name[0] != 'X':
+                if net and name[0] not in 'XZ':
                     ref, pin = name.split('.')
                     nets.append((s.net(k, net), f'{ref}-{k + 1}', pin, *s.shape(k, sh)[1:3], 'top' if q == 0 else 'bottom'))
         table(out / 'netlist.csv', ['net', 'part', 'pin', 'x_mm', 'y_mm', 'side'], sorted([a, b.split('.')[0], c, f'{x:g}', f'{y:g}', z] for a, b, c, x, y, z in nets))  # fmt: skip

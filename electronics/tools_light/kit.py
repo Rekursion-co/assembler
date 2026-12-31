@@ -117,6 +117,8 @@ class Unit:
     def __init__(s, name, w, d, tab, ports, planes=('GND', 'V33'), wide=None):
         s.name, s.w, s.d, s.tab, s.ports, s.planes, s.wide = name, w, d, tab, ports, planes, wide or {}
         s.parts, s.holes, s.nest, s.keep, s.joined = [], [], [], [], []  # joined: pads of a plane that share one hole
+        # for boards that carry the current of a motor: bare pads for wires (net, layer, shape), copper areas (net, layer, shape) and fixed holes (net, x, y)
+        s.bare, s.pours, s.stitch = [], [], []
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):
         s.parts.append(
@@ -136,6 +138,8 @@ class Unit:
         text = repr((s.w, s.d, s.tab, s.ports, s.planes, s.wide, s.holes, s.nest, STEP, GAP))
         text += repr([(p['ref'], p['shape'], p['x'], p['y'], p['turn'], p['nets']) for p in s.parts])
         text += repr([LAND[p['shape']] for p in s.parts])
+        if s.bare or s.pours or s.stitch:
+            text += repr((s.bare, s.pours, s.stitch))
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
     def pads(s):
@@ -145,8 +149,36 @@ class Unit:
             out += [(f'{p["ref"]}.{pin}', p['nets'].get(pin, ''), 0, sh) for pin, sh in pads_of(p)]
         r = 0.8
         out += [(f'N{i + 1}.1', net, 3, ('s', x, y, x, y, r)) for i, (x, y, net) in enumerate(s.nest)]
+        out += [(f'W{i + 1}.1', net, q, sh) for i, (net, q, sh) in enumerate(s.bare)]
+        out += [(f'Z{i + 1}.1', net, q, sh) for i, (net, q, sh) in enumerate(s.pours)]
         out += [(f'X{i + 1}.1', net, 0, ('r', -2.75, s.tab + v, 0.4, 0.2)) for i, (v, net) in enumerate(zip(SLOTS, s.ports))]
         return out
+
+    def held(s, pads):
+        """Pads of one net and side that already touch each other through a copper area or a fixed hole: the router needs one of each group."""
+        group = {}
+        if not s.pours and not s.stitch:
+            return {p['id']: p['id'] for p in pads}, set()
+        geo = [(p['id'], p['layers'][0], r1.poly(p['shape'])) for p in pads]
+        W, my = s.w + OUTSIDE, s.d / 2
+        holes = [(i, G.Point(x - W / 2 + OUTSIDE, y - my).buffer(RING / 2)) for i, (n, x, y) in enumerate(s.stitch) if n == pads[0]['net']]
+        root = {i: i for i, *_ in geo} | {('hole', i): ('hole', i) for i, _ in holes}
+
+        def top(a):
+            while root[a] != a:
+                a = root[a]
+            return a
+
+        for i, (a, q, g) in enumerate(geo):
+            for b, z, h in geo[i + 1 :]:
+                if q == z and g.intersects(h):
+                    root[top(b)] = top(a)
+            for k, h in holes:
+                if g.intersection(h).area > 0.05:
+                    root[top(('hole', k))] = top(a)
+        for a, *_ in geo:
+            group[a] = top(a)
+        return group, {top(('hole', k)) for k, _ in holes}
 
     def bites(s):
         return [(0.0, s.tab + PITCH * k) for k in (-2, -1, 0, 1, 2)]
@@ -180,6 +212,8 @@ class Unit:
         fixed += [dict(net='#', layers=[0, 1, 2], shape=move(['s', x, y, x, y, BITE / 2 - 0.05])) for x, y in s.bites()]
         fixed += [dict(net='#', layers=[], shape=move(['s', x, y, x, y, 0.8])) for x, y, _ in s.nest]  # no hole there
         fixed += [dict(net='#', layers=[], shape=move(['s', -3.4, s.tab, 0.3, s.tab, 2.6]))]
+        for net, x, y in s.stitch:
+            fixed += [dict(net=net, layers=[0, 1, 2], shape=move(['s', x, y, x, y, RING / 2])), dict(net='#', layers=[], shape=move(['s', x, y, x, y, 0.3]))]
         a = EDGE - ROOM
         for lo, hi in ((-1, s.tab - TAB / 2 + a), (s.tab + TAB / 2 - a, s.d + 1)):
             fixed.append(
@@ -196,6 +230,15 @@ class Unit:
             if p['net']:
                 nets.setdefault(p['net'], []).append(p)
         for net, ps in nets.items():
+            group, whole = s.held(ps)
+            if s.pours or s.stitch:  # one pad for each group, and none of a plane that has its hole
+                size = lambda p: p['shape'][3] * p['shape'][4] if p['shape'][0] == 'r' else 0.0  # noqa: E731
+                best = {}
+                for p in ps:
+                    g = group[p['id']]
+                    if p['id'][0] != 'Z' and (g not in best or size(p) > size(best[g])):
+                        best[g] = p
+                ps = [p for g, p in best.items() if net not in s.planes or g not in whole]
             if net in s.planes:
                 for a, b in s.joined:
                     if {a, b} <= {p['id'] for p in ps}:
@@ -260,7 +303,7 @@ class Unit:
             sys.exit(f'The tracks in {file} are older than the circuit. Run: python make.py {s.name[0:2]} route')
         name = {'top': 0, 'bottom': 3, 'supply': 2}
         s.lines = [(net, name[t[0]], ('s', *t[1:])) for net, ts in kept['tracks'].items() for t in ts if t[0] != 'via']
-        s.vias = [(net, t[1], t[2]) for net, ts in kept['tracks'].items() for t in ts if t[0] == 'via']
+        s.vias = [(net, t[1], t[2]) for net, ts in kept['tracks'].items() for t in ts if t[0] == 'via'] + list(s.stitch)
         s.fill = {q: s.plane(net, q) for q, net in zip((1, 2), s.planes)}
 
     def plane(s, net, q):

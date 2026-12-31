@@ -1,0 +1,129 @@
+"""Makes everything for the panels of the drive boards A15 (with the piece for the M20) and M36 and checks it: python make.py A15|M36 [place] [route] [rails]
+
+place: finds places for the small parts anew. route: lays the tracks anew. rails: only those of the panel. Without any: files, lists and checks only. Ends with an error if a check fails.
+The work is done by ../tools_light. Here stand the panels, the copper that a motor current needs and the room in the actuator.
+"""
+
+import sys
+
+import core  # noqa: F401  first: it says where tools_light is
+import kit
+import lists
+import shapely.geometry as G
+from panel import Panel
+
+HEAT = 10.0  # K: what a track may be warmer than the board
+OUNCE = {0: 0.035, 1: 0.0175, 2: 0.0175, 3: 0.035}  # mm: thickness of the copper
+
+
+def a15(unit, stuff):
+    """Eight strips on end. Their tabs stand on the lower rail, which carries their wires."""
+    from circuit_of import A15 as c
+
+    places = [(-66.3 + 16.0 * i + 14.0, -48.0, 90, v) for i, v in enumerate(c.PANEL)]
+    rails = [G.box(-80, -60, -68.3, 60), G.box(-69, -60, 80, -50), G.box(63.7, -60, 80, 60), G.box(-80, 29.5, 80, 60)]
+    return Panel(unit, places, rails, 2, c.MID, stuff, 'R750', (69.0, -56.0), (0.0, 45.0))
+
+
+def m36(unit, stuff):
+    """Eight squares on both sides of a rail in the middle that carries their wires."""
+    from circuit_of import M36 as c
+
+    w, d = c.W, c.D
+    places = []
+    for i, v in enumerate(c.PANEL):
+        x = -66.3 + (d + 2.0) * (i % 4)
+        places.append((x + d, 8.0, 90, v) if i < 4 else (x, -8.0, 270, v))
+    e = 8.0 + w + 2.0
+    rails = [G.box(-80, -60, -68.3, 60), G.box(-69, -6, 80, 6), G.box(-66.3 + 4 * d + 8.0, -60, 80, 60), G.box(-80, e, 80, 60), G.box(-80, -60, 80, -e)]
+    return Panel(unit, places, rails, 2, c.TAIL, stuff, 'R1K', (75.0, 0.0), (0.0, 54.0))
+
+
+def amps(width, q, heat=HEAT):
+    """IPC-2221B: what a track of this width may carry in A."""
+    k = 0.048 if q in (0, 3) else 0.024
+    area = width * OUNCE[q] / 0.0254**2  # square mils
+    return k * heat**0.44 * area**0.725
+
+
+def current(circuit, u):
+    """The narrowest track of each net that carries current, against what flows there."""
+    bad, out = [], []
+    for net, need in circuit.AMPS.items():
+        tracks = [(2 * sh[5], q) for n, q, sh in u.lines if n == net]
+        if not tracks:
+            out.append([net, need, 'copper areas only', '', 'yes'])
+            continue
+        least = min(amps(w, q) for w, q in tracks)
+        ok = least >= need
+        out.append([net, need, round(min(w for w, _ in tracks), 2), round(least, 2), 'yes' if ok else 'no'])
+        if not ok:
+            bad.append(f'{net}: a track carries {least:.2f} A, needed {need} A')
+    return bad, out
+
+
+def heights(circuit, u, shop):
+    """Does every part fit between the board and what lies below it in the actuator?"""
+    bad, least = [], {}
+    for kind in ('A15', 'A15L'):
+        for p in u.parts:
+            if p['ref'] in circuit.STUFF[kind]:
+                continue
+            bx, by = kit.LAND[p['shape']][1]
+            if p['turn'] % 180:
+                bx, by = by, bx
+            high = float(shop[p['kind']]['height_mm']) + 0.05
+            free = min(circuit.room(kind, p['x'] + a * bx / 2, p['y'] + b * by / 2) for a in (-1, 0, 1) for b in (-1, 0, 1)) - high
+            least[kind] = min(least.get(kind, (9, '')), (free, p['ref']))
+            if free < 0.1:
+                bad.append(f'{kind}: {p["ref"]} is {high:.2f} mm high and has {free + high:.2f} mm')
+    return bad, least
+
+
+def main():
+    name, *todo = sys.argv[1:]
+    here = kit.ELEC / name
+    circuit = kit.module(here / 'circuit.py', 'unit_circuit')
+    sys.modules['circuit_of'] = type(sys)('circuit_of')
+    setattr(sys.modules['circuit_of'], name, circuit)
+    if 'place' in todo:
+        place = kit.module(kit.HERE / 'place.py', 'place')
+        steps = int(next((t[6:] for t in todo if t.startswith('steps=')), 700_000))
+        seeds = [int(t[5:]) for t in todo if t.startswith('seed=')] or [1, 2]
+        got = [place.run(circuit.unit(), circuit.NEAR, steps, seed) for seed in seeds]
+        print([(round(g[1], 2), round(g[2], 1)) for g in got], flush=True)
+        place.write(here / 'places.csv', min(got, key=lambda r: (r[1] > 0.3, r[2]))[0])
+    u = circuit.unit(here / 'places.csv')
+    if 'route' in todo or 'place' in todo:
+        u.route(here / 'tracks.json', 420)
+    u.load(here / 'tracks.json')
+    if 'unit' in todo:
+        bad, least = kit.check(name, u.shapes(), None, [])
+        print(f'{least:.3f}', *bad[:30], sep='\n')
+        return
+    p = a15(u, circuit.STUFF) if name == 'A15' else m36(u, circuit.STUFF)
+    p.field = {n: 'GND' for n in (3, 4, 5, 6)} | {7: 'P24', 8: 'P24', 16: 'SWCLK', 19: 'TYPE'}
+    pad = lambda k: circuit.PADS[k]  # noqa: E731
+    p.field |= {pad(k): f'SWDIO{k + 1}' for k, q in enumerate(p.places) if q[3]}
+    if {'route', 'rails', 'place'} & set(todo):
+        p.route(here / 'rails.json')
+    p.load(here / 'rails.json')
+    bad, least = p.check()
+    more, table = current(circuit, u)
+    bad += more
+    shop = {r['kind']: r for r in lists.rows(here / 'shop.csv')}
+    if name == 'A15':
+        more, free = heights(circuit, u, shop)
+        bad += more
+        table += [[f'least room below a part in the {k}', '', f'{v[1]}', round(v[0], 2), 'yes' if v[0] >= 0.1 else 'no'] for k, v in free.items()]
+    drill, n = p.files(here / 'made')
+    bad += lists.write(name, here, circuit, p, least, drill, pad)
+    kit.table(here / 'made/current.csv', ['net', 'needed_A', 'narrowest_mm', 'may_carry_A', 'ok'], table)
+    p.picture(here / 'made/panel.png')
+    print(f'{name}: {len(p.places)} boards, {sum(drill.values())} holes, smallest gap {least:.3f} mm, {len(bad)} faults')
+    print('\n'.join(bad[:40]))
+    sys.exit(bool(bad))
+
+
+if __name__ == '__main__':
+    main()
