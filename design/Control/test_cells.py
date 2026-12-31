@@ -1148,16 +1148,19 @@ def more_motors(film):
 
         rig.B.move = move
 
-    # before the grinding table gets its job, which begins with the wait
+    # before the block gets its job, which begins with the first wait
     w = film.at[0][1].w
-    cool = next(t for t, m, *_ in film.used if m == 'grind') - w.short * w.q['cools'][film.spec['list']] - 5.0
+    cool = next(t for t, m, *_ in film.used if m == 'cool') - w.short * w.q['hots'][film.spec['list']] - 5.0
 
     def minute(rig):
         rig.S.L[0]['spec']['par']['cool_s'] = 60.0
 
     def at_once(rig):
-        m = next(m for m in rig.cell.m.values() if m.unit == 'grind')
-        m.q = m.q | dict(rules=[r for r in m.q['rules'] if r.get('name') != 'the stator cools'])
+        m = next(m for m in rig.cell.m.values() if m.unit == 'cool')
+        m.q = m.q | dict(rules=[r for r in m.q['rules'] if r.get('name') not in (jobs.HOT, jobs.COOLS)])
+
+    def soon(rig):
+        rig.S.L[0]['spec']['par']['hot_s'] = 60.0
 
     return [
         (
@@ -1221,6 +1224,7 @@ def more_motors(film):
         *springs('Join', 'joining table'),
         ('a job gives the hot stator one minute to cool', minute, cool, ['the stator comes from the oven']),
         ('the wait for the hot stator is not in the tables', at_once, cool, ['the wheel would touch a hot stator']),
+        ('a job lets a person in after one minute beside the hot stator', soon, cool, ['a stator on the cooling block']),
         ('a stator cools three times as slowly', set_('lag', 3.0), cool, ['']),
     ]
 
@@ -1609,6 +1613,35 @@ def coils(long):
             if abs(off) > 0.2:
                 bad.append(f'{key} with sheets of {i / 1000} mm: {off:+.2f} mm')
     return n, bad
+
+
+def crowd(long):
+    """Two motors on the way, and one block on which a stator from the oven gets cold: nobody is asked in beside a hot one, and the hand never brings a second one."""
+    par, bad = next(w[2] for w in cells.load('Motors')['work'] if w[1] == 'M42B') | SMALL, []
+
+    def forgets(rig):
+        """The list believes that the block is free although the first stator still lies there, because the grinding table is not ready for it."""
+        S, L = rig.S, jobs.phases(rig.cell.q, 'M42B')
+        k = [i for i, c in enumerate(L) if c['unit'] == 'hand' and 'cool' in c['at']][1]
+        claims, ready = S.claims, S.ready
+        S.claims = lambda *a, **b: {q: n for q, n in claims(*a, **b).items() if q != 'cool'}
+        S.ready = lambda r, i, *a: (r['nr'], i) != (0, k) and ready(r, i, *a)
+
+    def knows(rig):
+        rig.cell.hot = lambda: False
+
+    cases = [('', lambda rig: None, ''), ('nobody knows that the stator is hot', knows, 'beside a stator of'), ('two stators for one place', forgets, 'two stators for one place')]  # fmt: skip
+    for name, plant, word in cases:
+        rig = Rig('Motors')
+        rig.w.short = rig.cell.m['cool'].short = 0.1
+        for _ in range(2):
+            rig.add('job', dict(list='M42B', par=par))
+        plant(rig)
+        rig.S.going = True
+        said = rig.run()
+        if word not in said or not word and (said or rig.S.count()['done'] != 2):
+            bad.append(f'two motors and one block, {name or "nothing wrong"}: {said!r}')
+    return len(cases) - 1, bad
 
 
 def wire(long):
@@ -2920,6 +2953,8 @@ def work(job):
         out['n'], out['bad'] = coils(long)
     elif what == 'wire':
         out['n'], out['bad'] = wire(long)
+    elif what == 'crowd':
+        out['n'], out['bad'] = crowd(long)
     elif what == 'ball':
         out['n'], out['bad'] = ball()
     elif what.startswith('lying'):
@@ -2998,7 +3033,7 @@ def main():
     J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
     J += [(c, k, long, bool(show)) for k in ('finding', 'clips') for c in ('Mill', 'LongMill') if c in names]
     J += [('LongMill', k, long, bool(show)) for k in ('metals', 'rods')] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
-    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'road', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
+    J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'road', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire', 'crowd')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -3016,6 +3051,8 @@ def main():
                 print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'wire':
                 print(f"Motors: {r['n']} brakes and load cells of the wire that are old or broken, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
+            elif r['what'] == 'crowd':
+                print(f"Motors: two motors and one block for hot stators, {r['n']} faults planted, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'metals':
                 print(f"LongMill: {r['n']} ways through the change between aluminium and steel, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'programs':

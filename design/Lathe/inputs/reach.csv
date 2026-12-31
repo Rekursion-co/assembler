@@ -5,3 +5,4 @@ line runs,housing,line,-28 -56 0 6056 3056 2200,nobody is inside the guard while
 line runs,danger,every axis,,
 person in the aisle,housing,its side of the aisle,-28 -200 0 6056 863 3100,"a door of the line opens 15 s after its power is off, and the wheel may turn for 30 s. So the housing has to do without the guard"
 person in the aisle,danger,every axis,,
+*,closes,Cabinet * grille,,"it fills its opening in the lid of the cabinet. Four screws M4 with a hexagon socket hold it. 4.3 mm are free between two slats: a fingertip gets 10 mm in (ISO 13857, table 4), the grille is 18 deep and its mat lies behind. A kick may break it, but behind it lies the cabinet of steel sheet, and no axis"

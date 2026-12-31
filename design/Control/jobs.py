@@ -65,7 +65,10 @@ def params(q, spec):
         p.setdefault('bond_s', v['bond_hold_s'])
         need = q.get('cools', {}).get(spec['list'], v['cool_s'])
         if p.setdefault('cool_s', need) < need:
-            raise ValueError(f"the stator comes from the oven with {v['bond_C']:g} °C and needs {need / 60:.0f} minutes on the grinding table until it is cold, this job gives it {p['cool_s'] / 60:.0f}")  # fmt: skip
+            raise ValueError(f"the stator comes from the oven with {v['bond_C']:g} °C and needs {need / 60:.0f} minutes on the cooling block until it is cold, this job gives it {p['cool_s'] / 60:.0f}")  # fmt: skip
+        hot = q.get('hots', {}).get(spec['list'], v['hot_s'])
+        if p.setdefault('hot_s', hot) < hot:
+            raise ValueError(f"a stator on the cooling block is hotter than {v['touch_C']:g} °C for {hot / 60:.0f} minutes, and this job lets a person in after {p['hot_s'] / 60:.0f}")  # fmt: skip
         p.setdefault('grind_turns', 10)
         p.setdefault('grind_s', 8)
     return p
@@ -756,7 +759,10 @@ def _gcode(path, ids):
 
 FILL = 0.96  # share of steel in a pressed stack: varnish, burr and waves are the rest. Assumption, as in design/Motors
 
-COOLS = 'the stator cools'  # name of the wait in cells/steps.csv
+HOT, COOLS = (
+    'the stator is too hot to touch',
+    'the stator cools',
+)  # names of its two waits on the block, cells/steps.csv
 
 
 def sheets(q, par):
@@ -850,13 +856,16 @@ def motors(q, unit, spec):
 
 
 def cold(job, par):
-    """The wheel must not touch a stator that is still hot from the oven: its bore would be too tight when it is cold. So no list goes to the wheel without the whole wait before it."""
-    k = next((i for i, m in enumerate(job['moves']) if m['what'].split(': ')[-1] == 'wheel in'), None)
-    if k is None:
-        return
-    has = sum(r['value'] for i in range(k + 1) for r in job['recipe'].get(str(i), ()) if r['do'] == 'wait' and r['what'] == COOLS)  # fmt: skip
+    """The wheel must not touch a stator that is still hot from the oven: its bore would be too tight when it is cold. So the block has to keep it for the whole time,
+    and the wheel takes only one that lay there so long. par['cooled_s']: what the list of jobs has counted, it is missing while a job is only looked at. And nobody is asked in while it is hot.
+    """
+    what = {m['what'].split(': ')[-1] for m in job['moves']}
+    waits = {n: sum(r['value'] for L in job['recipe'].values() for r in L if r['do'] == 'wait' and r['what'] == n) for n in (HOT, COOLS)}  # fmt: skip
+    has = sum(waits.values()) if 'stator cools' in what else par.get('cooled_s', 9e9) if 'wheel in' in what else 9e9
     if has < par['cool_s']:
-        raise ValueError(f"the wheel would touch a hot stator: this list waits {has / 60:.0f} minutes before it, and {par['cool_s'] / 60:.0f} are needed")  # fmt: skip
+        raise ValueError(f"the wheel would touch a hot stator: it cools {has / 60:.0f} minutes on the block, and {par['cool_s'] / 60:.0f} are needed")  # fmt: skip
+    if 'stator cools' in what and waits[HOT] < par['hot_s']:
+        raise ValueError(f"a person may come in while the stator is hot: the list says so for {waits[HOT] / 60:.0f} minutes, and it takes {par['hot_s'] / 60:.0f}")  # fmt: skip
 
 
 def pose(q, name, row):
@@ -895,7 +904,7 @@ def phases(q, name):
         cut[-1]['full'] = r[7] == 'hand' and bool(holds)
     for i, c in enumerate(cut):
         c['at'].discard('hand')
-        c['cooks'] = any(r[2] in ('hot plate down', 'cures', 'stator cools') for r in L[c['a'] : c['b']])
+        c['cooks'] = any(r[2] in ('hot plate down', 'cures', 'stator cools', 'wheel in') for r in L[c['a'] : c['b']])
         c['heats'] = any(r[1] == 'press' and r[4] == 'put' and r[5] == 'stator' for r in L[c['a'] : c['b']])
         c['after'] = [
             k for k in range(i) if cut[k]['at'] & c['at'] or not k

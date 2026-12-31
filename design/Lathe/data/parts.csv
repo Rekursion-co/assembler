@@ -303,3 +303,6 @@ no,name,group,make,material,size,kg,usd,note
 302,Suction hose 3,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
 303,Tool nozzle,X,print,PETG,90x42x117,0.0724,,"two bores share the 1.5 litres a minute of the tool pump, 3.1 mm for turning and threads, 3.0 mm for drills and boring bars. Clear both with a drill after the print, no thread. Never bend or turn it: its place is the aim"
 304,Tool hose,X,buy,PU hose 8 x 5.5,206x78x32,0.02,3.42,"its last 300 mm, over the lock and the motors to the strap of the loop. It goes 15 mm deep into the socket, with silicone round it and a cable tie over both"
+305,Cabinet fan grille,base,buy,grille of the M36C,18x148x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+306,Cabinet fan,base,buy,M36C,62.4x148x148,0.24,0,"our own fan as one unit: frame, wheel and motor with its board"
+307,Cabinet outlet grille,base,buy,grille of the V120,18x148x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"

@@ -3,3 +3,4 @@ line runs,housing,line,-28 -56 0 6056 3056 2200,"nobody is inside the guard whil
 *,guard,guard and frame of the line,,"the cell has no housing of its own, only the box of the laser"
 line runs,wall,top of the guard,-200 -200 2200 6200 3200 2202,"nobody reaches over a guard of 2,200 mm: guard.py, after table 2 of the standard"
 line runs,danger,every axis,,
+*,closes,Cabinet * grille,,"it fills its opening in the door of the bought cabinet. Four screws M4 with a hexagon socket hold it. 4.3 mm are free between two slats: a fingertip gets 10 mm in (ISO 13857, table 4), the grille is 18 deep and its mat lies behind. A kick may break it, but behind it lies the closed cabinet, and no axis"

@@ -535,7 +535,7 @@ def plant(D):
         ('exhaust filters bought and made', 'bought', lambda D: D['order'].append(dict(D['order'][0], item='exhaust filter 120 mm', quantity='6', group='control'))),
         ('the outlets of the cells cabinet are missing in the door', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if 'cells cabinet outlet' not in r['what']])),
         ('an outlet without its holes', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if not r['what'].startswith('power outlet 2 hole')])),
-        ('one own fan too few', 'bought', lambda D: put(next(r for r in D['own'] if r['made'] == 'M36C'), pieces='5')),
+        ('one own fan too few', 'bought', lambda D: put(next(r for r in D['own'] if r['made'] == 'M36C'), pieces='6')),
         ('90 m of RS485 cable', 'bought', lambda D: put(item(D, 'bus cable'), quantity='90')),
         ('no ferrules for 6 mm2', 'bought', lambda D: put(item(D, 'ferrule 6'), quantity='0')),
         ('no terminals of 10 mm2', 'bought', lambda D: put(item(D, 'rail terminal 10'), quantity='0')),

@@ -213,9 +213,13 @@ def sensors(P, X):
         thick = wire_of(r['rail'], r['wire'])
         if not SENSOR[0] <= thick <= SENSOR[1]:
             bad.append(f'{where}: {thick} mm2 does not fit its spring terminal')
+    # home sensors of turning axes: their cable goes to the drive, not to a board on the rail
+    ours = {f"home sensor {r['place']}/{r['item']}": r['kind'] for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}  # fmt: skip
+    home = C.Counter(ours[r['goes_to']] for r in X['Electrical/cables.csv'] if r['goes_to'] in ours)
     for r in X['order.csv']:
-        if r['part_number'] in ANALOG and r['group'] == 'own boards' and f(r['quantity']) != len(have[r['part_number']]):  # fmt: skip
-            bad.append(f"order.csv buys {r['quantity']} x {r['part_number']}, and own_sensors.csv connects {len(have[r['part_number']])}")  # fmt: skip
+        k = r['part_number']
+        if k in ANALOG and r['group'] == 'own boards' and f(r['quantity']) != len(have[k]) + home[k]:
+            bad.append(f"order.csv buys {r['quantity']} x {k}, own_sensors.csv connects {len(have[k])} and cables.csv {home[k]}")  # fmt: skip
     for k, v in have.items():
         for rail, s in v:
             ends = {r['sensor_terminal'] for r in S if (r['rail'], r['sensor']) == (rail, s)}

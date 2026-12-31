@@ -190,8 +190,8 @@ D1,KB1,relay board 16,side wall,60,1035,180,90,60,250
 D1,KB2,relay board 16,side wall,60,930,180,90,60,250
 D1,KB3,relay board 16,side wall,60,825,180,90,60,250
 D1,D1 fan 1,filter fan,door,150,60,150,150,70,250
-D1,D1 outlet 1,exhaust filter,door,150,990,150,150,30,250
 D1,D1 fan 2,filter fan,door,500,60,150,150,70,250
+D1,D1 outlet 1,exhaust filter,door,150,990,150,150,30,250
 D1,D1 outlet 2,exhaust filter,door,500,990,150,150,30,250
 D1,D1 thermometer,thermometer,duct cover,370.0,929.8,10,10,85,250
 D2,G:D2-F1,NDR-480,plate,45,984.8,85.5,125.2,128.5,250
@@ -420,8 +420,8 @@ D2,KB2,relay board 16,side wall,60,930,180,90,60,250
 D2,KB3,relay board 16,side wall,60,825,180,90,60,250
 D2,KB4,relay board 16,side wall,60,720,180,90,60,250
 D2,D2 fan 1,filter fan,door,150,60,150,150,70,250
-D2,D2 outlet 1,exhaust filter,door,150,990,150,150,30,250
 D2,D2 fan 2,filter fan,door,500,60,150,150,70,250
+D2,D2 outlet 1,exhaust filter,door,150,990,150,150,30,250
 D2,D2 outlet 2,exhaust filter,door,500,990,150,150,30,250
 D2,D2 thermometer,thermometer,duct cover,370.0,929.8,10,10,85,250
 power,FB0,breaker C32 3P+N,plate,40,1062.0,72,81,78,250
@@ -591,27 +591,30 @@ power,X0V:11,terminal,plate,594.4,92.3,5.2,45,45,250
 power,X0V:12,terminal,plate,599.6,92.3,5.2,45,45,250
 power,X0V:13,terminal,plate,604.8,92.3,5.2,45,45,250
 power,X0V:14,terminal,plate,610.0,92.3,5.2,45,45,250
-power,X24C:1,terminal,plate,615.2,92.3,5.2,45,45,250
-power,X24C:2,terminal,plate,620.4,92.3,5.2,45,45,250
-power,X24C:3,terminal,plate,625.6,92.3,5.2,45,45,250
-power,X24F:1,terminal,plate,630.8,92.3,5.2,45,45,250
-power,X24F:2,terminal,plate,636.0,92.3,5.2,45,45,250
-power,X24F:3,terminal,plate,641.2,92.3,5.2,45,45,250
-power,X24L:1,terminal,plate,646.4,92.3,5.2,45,45,250
-power,X24L:2,terminal,plate,651.6,92.3,5.2,45,45,250
-power,X24L:3,terminal,plate,656.8,92.3,5.2,45,45,250
-power,X24L:4,terminal,plate,662.0,92.3,5.2,45,45,250
-power,X24L:5,terminal,plate,667.2,92.3,5.2,45,45,250
-power,X24L:6,terminal,plate,672.4,92.3,5.2,45,45,250
-power,X24S:1,terminal,plate,677.6,92.3,5.2,45,45,250
-power,X24S:2,terminal,plate,682.8,92.3,5.2,45,45,250
-power,X24S:3,terminal,plate,688.0,92.3,5.2,45,45,250
+power,X0V:15,terminal,plate,615.2,92.3,5.2,45,45,250
+power,X24C:1,terminal,plate,620.4,92.3,5.2,45,45,250
+power,X24C:2,terminal,plate,625.6,92.3,5.2,45,45,250
+power,X24C:3,terminal,plate,630.8,92.3,5.2,45,45,250
+power,X24F:1,terminal,plate,636.0,92.3,5.2,45,45,250
+power,X24F:2,terminal,plate,641.2,92.3,5.2,45,45,250
+power,X24F:3,terminal,plate,646.4,92.3,5.2,45,45,250
+power,X24L:1,terminal,plate,651.6,92.3,5.2,45,45,250
+power,X24L:2,terminal,plate,656.8,92.3,5.2,45,45,250
+power,X24L:3,terminal,plate,662.0,92.3,5.2,45,45,250
+power,X24L:4,terminal,plate,667.2,92.3,5.2,45,45,250
+power,X24L:5,terminal,plate,672.4,92.3,5.2,45,45,250
+power,X24L:6,terminal,plate,677.6,92.3,5.2,45,45,250
+power,X24S:1,terminal,plate,682.8,92.3,5.2,45,45,250
+power,X24S:2,terminal,plate,688.0,92.3,5.2,45,45,250
+power,X24S:3,terminal,plate,693.2,92.3,5.2,45,45,250
 power,X0B,bar with 24 screws,plate,45,14.8,233,25,30,250
 power,PE1,bar with 24 screws,plate,283,14.8,233,25,30,250
 power,power fan 1,filter fan,door,150,60,150,150,70,250
-power,power outlet 1,exhaust filter,door,150,990,150,150,30,250
 power,power fan 2,filter fan,door,500,60,150,150,70,250
+power,power fan 3,filter fan,door,325,60,150,150,70,250
+power,power outlet 1,exhaust filter,door,150,990,150,150,30,250
 power,power outlet 2,exhaust filter,door,500,990,150,150,30,250
+power,power outlet 3,exhaust filter,door,325,990,150,150,30,250
 power,Q0,main switch 63 A,door,355,700,90,102,128,250
 power,PC1,small computer,side wall,60,985,130,140,45,250
 power,PC2,small computer,side wall,60,830,130,140,45,250

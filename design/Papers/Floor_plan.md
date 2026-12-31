@@ -60,6 +60,10 @@ The axis cell takes no floor: it hangs over the crane of N18, and the tray lift 
 
 The hoses go up to 2.85 m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has 45 m. [Fumes.md](Fumes.md) says what each hood needs.
 
+## Before anybody chooses a hall
+
+The hall may have at most 25 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 29 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet, the closest to its limit; with new mats 27 and 31 °C. Somebody measures the hottest week of the hall, or it gets cooling.
+
 ## Before anybody drills the floor
 
 - An electrician confirms the free floor before the cabinets.

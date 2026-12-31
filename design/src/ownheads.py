@@ -439,14 +439,23 @@ FAN = {
     'M36D': dict(round=90.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(24.0, 24.0), way=1, thick=2.2, rpm=7000, minutes=520, mm3=102800),
     'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1, thick=1.8, rpm=7500),
 }
-# Grille of a cabinet. mat: wide, high and thick. flange: half wide and half high. holes: x and y of its four screws. sheet: opening in the door or lid
+# Grille of a cabinet. mat: wide, high and thick. flange: half wide and half high. holes: x and y of its four screws. sheet: opening in the door or lid.
+# bars: how many level bars of the sheet stay across that opening, and how high. Behind the door of the mill cell lie its axes, and a kick breaks a printed grille. Then no arm gets through the steel
 GRILLE = {
     'M36C': dict(mat=(116.0, 116.0, 9.0), flange=(74.0, 74.0), holes=(66.0, 66.0), sheet=(124.0, 124.0), thick=1.5, minutes=350, mm3=82572),
-    'M36D': dict(mat=(92.0, 150.0, 9.0), flange=(55.0, 98.0), holes=(40.0, 92.0), sheet=(88.0, 146.0), thick=2.0, minutes=345, mm3=81900),
+    'M36D': dict(mat=(92.0, 150.0, 9.0), flange=(55.0, 98.0), holes=(40.0, 92.0), sheet=(88.0, 146.0), thick=2.0, minutes=345, mm3=81900, bars=(5, 6.0)),
 }
 GRILLE['V120'] = GRILLE['M36C'] | dict(sheet=(125.0, 125.0))
 RIM, WALL = 3.0, 2.4  # mm: the rim that lies on the sheet, the walls round the mat
 SLAT = dict(pitch=6.1, thick=1.2, deep=9.0)  # slats like small roofs, all with the same distance. No straight wire passes: see wire()
+
+
+def slots(kind):
+    """Lower and upper edge of each opening in the sheet behind a grille, from its middle. More than one where bars of the sheet stay across it."""
+    q = GRILLE[kind]
+    n, bar = q.get('bars', (0, 0.0))
+    high = (q['sheet'][1] - n * bar) / (n + 1)
+    return [(-q['sheet'][1] / 2 + i * (high + bar), -q['sheet'][1] / 2 + i * (high + bar) + high) for i in range(n + 1)]
 
 
 def slats(kind):

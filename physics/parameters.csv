@@ -32,8 +32,8 @@ drive.brake_hold_s,0.2,0,0.2,low,s,data sheet,"CL57E-4A object 2405h: the motor 
 stop.contactor_s,1.5,1.5,1.5,high,s,table,design/Electrical/safety.csv: mains is cut 1.5 s after the stop,V1
 air.room_C,30,18,35,high,°C,assumed,Room beside the cabinets on a warm day,
 air.outside_C,28,10,40,high,°C,assumed,Air that comes in,
-cabinet.fan_m3_h,50,30,80,low,m³/h,assumed,One 120 mm fan behind a filter mat,
-cabinet.wall_W_K,5,3,8,low,W/K,textbook,Painted steel cabinet: 5.5 W/m²K times its free walls,
+cabinet.fan_m3_h,55,30,80,low,m³/h,assumed,"Our fan M36C behind its mat, by design/src/ownduty.py: 63 with new mats, 52 with full ones. Nobody has measured it",
+cabinet.wall_W_K,10.6,8,13,low,W/K,textbook,"Painted steel cabinet of 1200 x 800 x 300: 5.5 W/m²K times its free walls of 1.92 m², without the back",
 room.volume_m3,150,80,300,low,m³,assumed,No room is chosen yet,
 room.wall_W_K,120,60,250,low,W/K,assumed,Walls and roof of a workshop with some insulation,
 room.people_W,300,100,500,high,W,standard,Two persons at light work: 130 to 150 W each,

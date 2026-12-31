@@ -55,6 +55,7 @@ def read():
         torque={r['motor']: r for r in rd('Control/cells/torque.csv')},
         values=q['values'],
         cools=q['cools'],
+        hots=q['hots'],
         strip_wide=f(re.search(r"'(\d+) mm wide", (H / 'src/first_order.py').read_text(encoding='utf-8'))[1]),
         sheets_of_the_cell=(H / 'Motors/build/cut_list.csv').read_text(encoding='utf-8-sig'),
         pieces={(r['motor'], r['piece']): r for r in rd('Motors/data/pieces.csv')},
@@ -172,27 +173,43 @@ def cells(X, say):
 
 
 def cold(X, say, c, at, stop):
-    """7 the stator comes from the oven with 200 °C, and hot its bore is wider. It waits on the grinding table."""
+    """7 the stator comes from the oven with 200 °C, and hot its bore is wider. It waits on a block of aluminium, and only then goes to the grinding table."""
     i, j, k = at('cures'), at('stator cools'), at('stator stands true')
     if i is None or j is None or k is None or not i < j < k:
         return say(c, 'the stator does not cool between the oven and the wheel')
-    need = f(X['cooling'].get(c, {}).get('seconds'))
+    lies = [(r[0], r[3]) for r in X['way'][c] if r[3] in ('put', 'take') and r[4] == 'stator']
+    if [q for q in lies if q[0] in ('cool', 'grind')] != [('cool', 'put'), ('cool', 'take'), ('grind', 'put')]:
+        say(c, 'the stator does not go over the block to the grinding table')
+    need, hot = (f(X['cooling'].get(c, {}).get(n)) for n in ('seconds', 'hot_s'))
     if not need:
         return say(c, 'nobody has calculated how long its stator cools')
     if 'cold' not in stop(c, 'grind', 'stator stands true'):
         say(c, 'nobody is told to feel whether the stator is cold')
-    if not any(r['what'] == 'stator cools' and r['do'] == 'wait' and r['value'] == 'cool_s' for r in X['rules']):
+    if [r['value'] for r in X['rules'] if r['what'] == 'stator cools' and r['do'] == 'wait'] != [
+        'hot_s',
+        'cool_s-hot_s',
+    ]:
         say(c, 'the control program does not wait for the stator to cool')
     got = f(X['cools'].get(c))
     if got < need - 0.5:
         say(c, f'the control program lets the stator cool {got:g} s, and it needs {need:g}')
-    # a rough count, without the program that wrote the table: one lump of steel, 16 W/(m2 K) for still air and radiation, and 40 % off for a doubt
+    if f(X['hots'].get(c)) < hot - 0.5 or not hot:
+        say(
+            c,
+            f"the control program lets a person in after {f(X['hots'].get(c)):g} s, and the stator is hot for {hot:g}",
+        )
+    # a rough count, without the program that wrote the table: one lump of steel on a block that stays cold, with half the air below it, 16 W/(m2 K) above, and 40 % off for a doubt
     p, q = X['process'], X['pieces'][c, 'stator']
     wide, high = 2 * f(q['half']), f(q['high'])
     skin = (0.6 * wide**2 + 4 * wide * high) * 1e-6
-    least = 0.6 * f(q['kg']) * 460 / (16 * skin) * math.log((200 - p['cell_C']) / (p['grind_C'] - p['cell_C']))
-    if need < least:
-        say(c, f'{need:g} s are too short for its stator, a rough count gives {least:.0f} at least')
+    down = f(q['kg']) / (7350 * high * 1e-3) / (0.1e-3 / 0.028 + 0.6e-3 + high * 1e-3 / 3 / p['through_W_mK'])
+    fast = 0.6 * f(q['kg']) * 460 / (16 * skin + down)
+    least = lambda to: fast * math.log((200 - p['cell_C']) / (to - p['cell_C']))
+    if need < least(p['grind_C']) or hot < least(60):
+        say(
+            c,
+            f"{need:g} s are too short for its stator, or {hot:g} s for a hand. A rough count gives {least(p['grind_C']):.0f} and {least(60):.0f} at least",
+        )
 
 
 def strip(X, say, c, m, L):
@@ -668,7 +685,10 @@ def plants(plant):
     )
     plant('a wait after the wheel', way('M57', lambda r: (r[0], 'stator stands true', *r[2:]) if r[1] == 'stator cools' else (r[0], 'stator cools', *r[2:]), named('stator cools', 'stator stands true')), 'does not cool between')  # fmt: skip
     plant('half the time to cool', lambda Y: Y['cools'].update(M57=Y['cools']['M57'] / 2), 'lets the stator cool')
-    plant('a table that says a third', lambda Y: [Y['cools'].update(M42=1460), Y['cooling']['M42'].update(seconds='1460')], 'too short for its stator')  # fmt: skip
+    plant('a table that says a third', lambda Y: [Y['cools'].update(M42=800), Y['cooling']['M42'].update(seconds='800')], 'too short for its stator')  # fmt: skip
+    plant('a stator that goes from the oven to the table at once', way('M42', lambda r: None if r[0] == 'cool' and r[1] != 'stator cools' else r), 'does not go over the block')  # fmt: skip
+    plant('a person beside the hot stator', lambda Y: Y['hots'].update(M57=300), 'lets a person in after')
+    plant('a table that says it is cool after two minutes', lambda Y: [Y['hots'].update(M42=120), Y['cooling']['M42'].update(hot_s='120')], 'for a hand')  # fmt: skip
     plant('a control program that does not wait', lambda Y: Y.update(rules=[r for r in Y['rules'] if r['what'] != 'stator cools']), 'does not wait for the stator')  # fmt: skip
     plant(
         'nobody feels whether it is cold', unsaid('stator stands true', '(?i)cold', 'clean'), 'feel whether the stator'

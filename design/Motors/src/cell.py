@@ -6,7 +6,7 @@ python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, 
 import math
 import sys
 
-from kit import HOME, Cell, Place, box, raster, rod, table
+from kit import HOME, Cell, Place, box, cabinet_air, raster, rod, table
 
 sys.path.append(str(HOME.parent / 'src'))
 import ownparts
@@ -51,6 +51,7 @@ FEET = dict(
     Wind=[(5328, 68), (5484, 68), (5328, 540), (5484, 548)],
     Join=[(5525, 68), (5695, 68), (5525, 540), (5695, 540)],
     Test=[(5742, 68), (5832, 68), (5742, 540), (5826, 540)],
+    Cooling=[(5041, 601), (5041, 665)],
 )
 
 
@@ -1224,6 +1225,7 @@ def near_switch(c, name, group, x, y, face, way, low, high, note):
 CARRIERS = [4898.0, 4938.0, 4978.0, 5018.0]
 RACK_Y = 535.0
 STRIP = (5080.0, 529.0, 985.0)  # low nest where the plugs go into the bores and come out again
+COOLER = (4995.0, 633.0, 966.0)  # here a stator from the oven gets cold on a block, before the grinding table needs it. The open fingers at the strip nest pass it by 11 mm
 
 
 def coat(c):
@@ -2860,6 +2862,18 @@ def loose(c):
     test_hub(c, 'M60', x0 + 215, y0 + 350, z + FOILS['M57'] * FOIL, 'base', f"Cup foil M57 {FOILS['M57']}")
 
 
+def cooler(c):
+    """A cold block in front of the oven. A stator from the oven stands on it until the wheel may touch it, src/cooling.py, and the grinding table stays free for the one before.
+    The hand sets it down there on its way, without a new axis. The whole block lies on one shelf panel. Its screws stand beside the stator, between two ribs of the panel."""
+    P = {r['name']: float(r['value']) for r in table('inputs/process.csv')}
+    x, (_, y, z) = 5003.0, COOLER  # the panel begins at 4952
+    a, b, high = P['block_x'] / 2, P['block_y'] / 2, P['block_z']
+    p = c.add('Cooling block', 'base', box(x - a, x + a, y - b, y + b, z - high, z), 'mill', AL,
+              note='both large faces flat within 0.05 and bare. Label "hot surface" on its front: a stator with 200 °C stands on it')  # fmt: skip
+    c.through(p, 'M6', 'z', FEET['Cooling'], FLOOR - 1, z + 1, (DECK - 6, z + 1))
+    c.hold(p, 'shelf', '2 M6 into the shelf panel, Frame/light.csv')
+
+
 def build():
     c = Cell()
     for part in (cut, press, coat, grind, wind, join, test, runner, port, floor):
@@ -2871,6 +2885,11 @@ def build():
             c.screw('M5', 25, (x, y, 20), (0, 0, 1), ['Floor plate', q], sink=5)
         c.hold('Air dryer and valves', q, 'two M4 into the bar')
     loose(c)
+    cooler(c)
+    # fan and exhaust filter of the bought cabinet, in its door towards the aisle. It is drawn as a full block, so only the grilles show
+    x1, front, z0 = 5430, 320, 230
+    for (kind, x, y), what in zip(cabinet_air('Motors: Cell cabinet'), ('fan', 'outlet')):
+        c.cabinet_fan('base', 'Cell cabinet', 'Cell cabinet', kind, Place((x1 - x, front, z0 + y), '+x', '+z', '-y'), what, inside=False)
     return c
 
 
