@@ -1,0 +1,25 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,A-Lead-comb-E001,1,foot,966.25,2447.25,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,966.25,2499.75,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,1033.75,2447.25,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,1033.75,2499.75,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+034,A-Lead-comb-E004,4,bridge,831.25,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E004,4,bridge,848.75,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E005,4,bridge,1151.25,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E005,4,bridge,1168.75,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0

@@ -4,6 +4,7 @@ import collections as C
 import re
 
 import cabinets
+import cellcabinet
 import celldevices
 import leads
 
@@ -129,6 +130,9 @@ def buying(B):
         c = p.cell.name
         for item, k in sorted(C.Counter(d['item'] for d in p.cell.devices if d['added'] == 'yes' and d['usd'] != '').items()):  # fmt: skip
             line(c, item, k)
+        for name, r in cellcabinet.air_table().items():  # the way out has no wires, so it is no device
+            if name.startswith(c + ': ') and r['filter']:
+                line(c, cellcabinet.OWN_FILTER.format(r['filter']), int(r['filters']), note=f"way out for the air of the {name.split(': ')[1].lower()}")
         if hot := sum(d['item'] == 'TC1' for d in p.cell.devices):
             line(c, 'terminal cover 48 x 48', hot, note='over the terminals of 230 V of the temperature controllers')
         k = sum('speed, 0 to 5 V' in d['signal'] or 'falls from' in d['signal'] for d in p.cell.devices)
@@ -141,6 +145,8 @@ def buying(B):
         line(c, 'earth bar 24 screws', 1)
     for item, k in sorted(C.Counter(d['item'] for d in B['shared']).items()):
         line(all_, item, k)
+    if out := cellcabinet.air(B['set'].cabinet):
+        line(all_, cellcabinet.OWN_FILTER.format(out[2]), out[3], note='above the fans in the same door')
     line(all_, 'residual current breaker', 1, note='R0 of the supply G0')
     line(all_, 'breaker 1P+N', len(balance(B)) + len(B['plans']), note='one for each circuit and one in front of each cell')  # fmt: skip
     items = [i for s in B['shelves'].values() for i in s.items]
@@ -186,14 +192,41 @@ def replaced(B):
     return out
 
 
-def fan_door(n):
-    """What the door of a big cabinet needs for its n fans."""
+def fan_door(n, cabinet=''):
+    """What the door of a big cabinet needs for its n fans, and for the way out where cabinet_air.csv has one."""
     x = ' and '.join(f'{x + cabinets.SIZE["filter fan"][0] / 2:g}' for _, x in cabinets.FAN_AT[:n])
+    out = cellcabinet.air(cabinet)
+    y = cabinets.OUT_Y + cabinets.SIZE['exhaust filter'][1] / 2
     return [
         '',
         f'Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x {x} and y {cabinets.FAN_Y + cabinets.SIZE["filter fan"][1] / 2:g} mm. '
         f'Round it go four holes of {cabinets.FAN_HOLE:g} mm on a square of {cabinets.FAN_SQUARE} mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.',
+        f'The air leaves above the fans, at the same x and at y {y:g} mm: openings of 125 x 125 mm with the same four holes, for our own exhaust filter {out[2]}.'
+        if out
+        else 'Nobody has drawn a way out for the air yet: the door needs one above each fan, 125 x 125 mm, before this cabinet runs.',
     ]
+
+
+def door_cuts(cabinet):
+    """What somebody cuts into a small cabinet for its own fan and filter."""
+    Q = cellcabinet.openings(cabinet)
+    if cellcabinet.air(cabinet) is None:  # not decided yet, a cell of the second line
+        return []
+    if not Q:
+        return ['Its box makes so little heat that it needs no fan and no opening.', '']
+    end = Q[0][0] == 'M36D'
+    bought = cabinet.startswith('Motors:')
+    where = 'the narrow end of the cabinet, behind the door in the back wall of the cell' if end else 'the door of the bought cabinet' if bought else 'the lid'
+    T = [f'Openings in {where}, seen from outside, mm from its lower left corner{" with the lid closed" if end else ""}:', '']
+    x, y = ('44', '78') if end else (f'{cabinets.FAN_SQUARE / 2:g}',) * 2
+    T += table([(f'[{k}](../../Motors/made/{k}.pdf)', 'air in' if not i else 'air out', f'{a:g} / {b:g}', f'{w:g} x {h:g}', f'four of {cabinets.FAN_HOLE:g}, {x} to both sides, {y} up and down') for i, (k, a, b, w, h) in enumerate(Q)], ('for', '', 'middle x / y', 'opening', 'holes'))
+    if end:
+        T += ['', 'The door in the back wall has two openings of 88 x 146 at the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). A straight wire finds no way through its grilles.']
+    elif bought:
+        T += ['', 'Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.']
+    else:
+        T += ['', 'They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles keep every straight wire out, but not water from a hose.']
+    return T + ['']
 
 
 def doors():
@@ -243,6 +276,7 @@ def cell(B, p, n):
     if hot := [d['name'] for d in p.cell.devices if d['item'] == 'TC1']:
         T += [f'**230 V that a stop leaves on.** The temperature controllers {" and ".join(hot)} take 100 to 240 V AC and not 24 V. They go on showing the temperature while a stop holds the heaters off. Their 230 V comes from {hot_feed(p)}, over a glass fuse of 1 A in the cells cabinet (F4) and a cable of its own, apart from the wires of 24 V. Three places need the label "live with the stop pressed": F4 and both controllers. Each controller has a cover over its terminals. All of it goes dark with the main switch and with {p.main[0]}.', '']  # fmt: skip
     T += ['## Cabinet', '', f"{own.split(': ')[1]}: {heat['loss_W']} W of heat, {heat['inside_C']} °C inside at 30 °C in the room with {heat['fans']} fan(s). Limit {heat['limit_C']} °C.", '']  # fmt: skip
+    T += door_cuts(own)
     if away:
         T += [f'These found no room there and stand in the cells cabinet: {", ".join(away)}.', '']
     T += ['## Safety circuit', '']
@@ -495,7 +529,7 @@ def shared(B):
         *table([(h['cabinet'], h['loss_W'], h['fans'], h['inside_C'], h['limit_C']) for h in B['heat']], ('cabinet', 'loss, W', 'fans', '°C inside at 30 °C outside', 'limit, °C')),
         '',
         f'The cells cabinet has {heat["fans"]} fans of 55 m³/h.',
-        *fan_door(heat['fans']),
+        *fan_door(heat['fans'], heat['cabinet']),
         '',
         '## What it costs',
         '',

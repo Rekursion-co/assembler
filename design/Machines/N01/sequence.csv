@@ -10,7 +10,7 @@ step,fit,units,members,route,path,joints,minutes
 8,024 locator cheek-1-1,1,10,"[[1, -1, 0]]",+y,N01-E040:screw 2xM4x10 1.9 Nm,1.7
 9,029 keeper lip11,1,38,"[[1, 1, 0]]",-y,N01-E045:screw 2xM4x10 1.9 Nm; N01-L38-7:screw 2xM3x8 0.81 Nm,2.4
 10,027 keeper lip-11,1,33,"[[1, -1, 0]]",+y,N01-E044:screw 2xM4x10 1.9 Nm; N01-L33-7:screw 2xM3x8 0.81 Nm,2.4
-11,032 deck (start a bench sub-assembly),1,7,,place in bench vice or on datum plate,,2
+11,"032 deck (work piece, ready)",1,7,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 12,035 Sole plate (start a bench sub-assembly),1,B001,,place in bench vice or on datum plate,,2
 13,080 Floor packer 3,1,A9,"[[1, -1, 0]]",+y,N01-A9-Sole_plate:screw 2xM4x12 1.9 Nm,1.7
 14,079 Floor packer 2,1,A8,"[[1, -1, 0]]",+y,N01-A8-Sole_plate:screw 2xM4x12 1.9 Nm,1.7
@@ -33,7 +33,7 @@ step,fit,units,members,route,path,joints,minutes
 31,038 Land 39 keeper toe11,1,B008,"[[2, 1, 0]]",-z,N01-B001-B008:screw 2xM4x12 1.9 Nm,1.7
 32,037 Land 34 keeper toe-11,1,B007,"[[2, 1, 0]]",-z,N01-B001-B007:screw 2xM4x12 1.9 Nm,1.7
 33,036 Land 34 keeper toe-11,1,B006,"[[2, 1, 0]]",-z,N01-B001-B006:screw 2xM4x12 1.9 Nm,1.7
-34,035 Sole plate (start a bench sub-assembly),1,B001,,place in bench vice or on datum plate,,2
+34,"035 Sole plate (floor track, ready)",1,B001,,"bolt it to the floor, the machine drives on it",,0
 35,007 mast1,1,41,"[[2, 1, 0]]",-z,N01-E007:screw 4xM6x30 6.5 Nm,14.4
 36,089 Head beam body 2 body 1,1,A22a A22c A22ba A22bb A22bc,"[[2, 1, 0]]",-z,N01-A22-mast1:screw 2xM4x16 1.9 Nm,1.7
 37,050 Gearbox pad,1,A35,"[[2, 1, 0]]",-z,N01-A35-Head_beam:screw 2xM4x12 1.9 Nm,1.7
@@ -59,20 +59,20 @@ step,fit,units,members,route,path,joints,minutes
 57,060 Belt clamp-1,1,A48,"[[1, 1, 0]]",-y,N01-A49-Belt_clamp-1:screw 2xM4x16 1.9 Nm,1.7
 58,073 Jaw rail1,1,A27 A28,"[[1, -1, 0]]",+y,N01-A27-crosshead:screw 2xM4x10 1.9 Nm,1.7
 59,070 Jaw rail-1,1,A23 A24,"[[1, -1, 0]]",+y,N01-A23-crosshead:screw 2xM4x10 1.9 Nm,1.7
-60,016 jaw drive1,1,44,"[[1, 1, 0]]",-y,N01-L5-44:screw 3xM4x10 1.9 Nm; N01-E048:screw 1xM4x10 1.9 Nm,2.4
-61,015 jaw drive-1,1,18,"[[1, 1, 0]]",-y,N01-L5-18:screw 3xM5x16 3.8 Nm,2.0
-62,074 Jaw arm foot1,1,A33,"[[1, -1, 0]]",+y,N01-A33-Jaw_carriage1:screw 2xM4x8 1.5 Nm; N01-LA33-44:screw 2xM2.5x8 0.46 Nm,2.8
-63,071 Jaw arm foot-1,1,A29,"[[1, -1, 0]]",+y,N01-A29-Jaw_carriage-1:screw 2xM4x8 1.5 Nm; N01-LA29-18:screw 2xM2.5x8 0.46 Nm,2.8
+60,016 jaw drive1,1,44,"[[1, 1, 0]]",-y,"N01-L5-44:screw 3xM4x10 1.9 Nm (gone, see brackets.csv); N01-E048:screw 1xM4x10 1.9 Nm (gone, see brackets.csv)",1
+61,015 jaw drive-1,1,18,"[[1, 1, 0]]",-y,"N01-L5-18:screw 3xM5x16 3.8 Nm (gone, see brackets.csv)",1
+62,074 Jaw arm foot1,1,A33,"[[1, -1, 0]]",+y,"N01-A33-Jaw_carriage1:screw 2xM4x8 1.5 Nm; N01-LA33-44:screw 2xM2.5x8 0.46 Nm (gone, see brackets.csv)",1.7
+63,071 Jaw arm foot-1,1,A29,"[[1, -1, 0]]",+y,"N01-A29-Jaw_carriage-1:screw 2xM4x8 1.5 Nm; N01-LA29-18:screw 2xM2.5x8 0.46 Nm (gone, see brackets.csv)",1.7
 64,013 linear motor1,1,52,"[[1, -1, 0]]",+y,N01-E017:screw 6xM4x10 1.9 Nm,3.1
-65,012 linear motor-1,1,26,"[[1, -1, 0]]",+y,N01-E016:screw 6xM6x16 6.5 Nm,3.1
-66,018 load shoe1,1,53,"[[1, -1, 0]]",+y,N01-E024:screw 4xM4x16 1.4 Nm,2.4
-67,049 Fork drive plate,1,A20,"[[1, -1, 0]]",+y,N01-LA20-53:screw 2xM4x20 1.9 Nm,1.7
-68,014 fork drive,1,6,"[[1, -1, 0]]",+y,N01-A20-fork_drive:screw 2xM4x10 1.5 Nm,1.7
-69,017 load shoe-1,1,27,"[[1, -1, 0]]",+y,N01-E018:screw 4xM4x16 1.4 Nm; N01-LA20-27:screw 2xM4x20 1.9 Nm,3.1
+65,012 linear motor-1,1,26,"[[1, -1, 0]]",+y,"N01-E016:screw 6xM6x16 6.5 Nm (gone, see brackets.csv)",1
+66,018 load shoe1,1,53,"[[1, -1, 0]]",+y,"N01-E024:screw 4xM4x16 1.4 Nm (gone, see brackets.csv)",1
+67,049 Fork drive plate,1,A20,"[[1, -1, 0]]",+y,"N01-LA20-53:screw 2xM4x20 1.9 Nm (gone, see brackets.csv)",1
+68,014 fork drive,1,6,"[[1, -1, 0]]",+y,"N01-A20-fork_drive:screw 2xM4x10 1.5 Nm (gone, see brackets.csv)",1
+69,017 load shoe-1,1,27,"[[1, -1, 0]]",+y,"N01-E018:screw 4xM4x16 1.4 Nm (gone, see brackets.csv); N01-LA20-27:screw 2xM4x20 1.9 Nm",1.7
 70,041 blade-1 body 3,1,29a 29b 29c,"[[1, -1, 0]]",+y,N01-L29-27:screw 2xM3x16 0.81 Nm,1.7
 71,042 blade1 body 3,1,55a 55b 55c,"[[1, -1, 0]]",+y,N01-L55-53:screw 2xM3x16 0.81 Nm,1.7
-72,022 transfer belt1 (drawn in Units/),1,56,"[[1, -1, 0]]",+y,N01-E027:bond,5
-73,021 transfer belt-1 (drawn in Units/),1,30,"[[1, -1, 0]]",+y,N01-E021:bond,5
+72,022 transfer belt1 (drawn in Units/),1,56,"[[1, -1, 0]]",+y,"N01-E027:bond (gone, see brackets.csv)",5
+73,021 transfer belt-1 (drawn in Units/),1,30,"[[1, -1, 0]]",+y,"N01-E021:bond (gone, see brackets.csv)",5
 74,075 Jaw arm1,1,A34,"[[1, -1, 0]]",+y,N01-A34-Jaw_arm_foot1:screw 2xM4x20 1.9 Nm,1.7
 75,072 Jaw arm-1,1,A30,"[[1, -1, 0]]",+y,N01-A30-Jaw_arm_foot-1:screw 2xM4x20 1.9 Nm,1.7
 76,031 grip1,1,45,"[[1, -1, 0]]",+y,N01-L45-A34:bond,5

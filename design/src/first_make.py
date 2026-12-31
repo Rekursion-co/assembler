@@ -282,6 +282,7 @@ MORE = dict(
     M36A=', pump for water, coolant or compressed air',
     M36F=' with fan wheel',
     M36C=', fan for the door of a cabinet with grille and filter mat',
+    M36D=', fan and outlet for the narrow end of a cabinet, with grilles and filter mats',
     M36B=', fan 60 mm with filter mat',
     M36H=', fan for the hot air of an oven',
     M20G=' with worm gear',
@@ -313,6 +314,8 @@ def own_motors(B):
         file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
         sheet = f'Motors/made/{mk}.pdf'
         out.append(dict(motor=mk, pieces=say(n), for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '', kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
+    for k, n in B.vents.items():
+        out.append(dict(motor=k, pieces=say(n), for_the_cells='', kind='exhaust filter of a cabinet with grille and filter mat, no motor', sizes_of='', drawing=f'Motors/made/{k}.pdf'))
     return sorted(out, key=lambda r: r['motor'])
 
 

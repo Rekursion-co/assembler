@@ -113,8 +113,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 112,F3,2,U2,SUPPLY 4,cabinet,black,0.5,0.5,48,2.0,0.16,no,48 V of U2
 113,F3,zero 2,U2,SUPPLY 7,cabinet,black,0.5,0.5,48,2.0,0.16,no,"48 V of U2, zero"
 114,U2,housing,PE,2,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
-115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.58,1.89,no,24 V of G1
-116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,5.58,1.89,no,zero of G1
+115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.46,1.84,no,24 V of G1
+116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,5.46,1.84,no,zero of G1
 117,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
 118,Xdrives,1.2,U2,SUPPLY 5,cabinet,blue,0.5,0.5,24,0.15,0.02,no,"electronics of the drive, stays on"
 119,Xbrakes,4.1,U2,SUPPLY 2,cabinet,blue,0.5,0.5,24,0.3,0.05,no,"brakes and home switches, off in a stop"
@@ -227,7 +227,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 226,Xsensors,1.2,Tool setter,1,W Tool setter,core 1,0.34,1.4,24,0.02,0.01,no,touched
 227,Tool setter,2,X1,1,W Tool setter,core 2,0.34,1.4,24,0.02,0.01,no,touched
 228,X1,1,M2,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,touched
-229,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.19,0.13,no,24 V for outputs
+229,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.09,0.12,no,24 V for outputs
 230,Xoutputs,1.2,KM,24V,cabinet,blue,0.5,0.5,24,0.1,0.02,no,coils of the relays for the motors
 231,KM,0V,X0,9.2,cabinet,white-blue,0.5,0.5,24,0.1,0.02,no,coils of the relays for the motors
 232,F1,5,KM,COM1,cabinet,blue,0.75,0.5,24,1.4,0.15,no,24 V of Radiator fan
@@ -309,8 +309,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 308,Work light,-,M4,10,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
 309,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
 310,Air vent,-,X0,13.1,W Air vent,core 2,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
-311,Xoutputs,3.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
-312,Cabinet fan,-,X0,13.2,cabinet,white-blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
+311,Xoutputs,3.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
+312,Cabinet fan,-,X0,13.2,cabinet,white-blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
 313,A11,13,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
 314,XA,25,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
 315,Pallet hatch lock,door 2,XA,26,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"

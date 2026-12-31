@@ -10,8 +10,8 @@ Motors: Cell cabinet,12 V converter,converter,354,190.0,32,125,102
 Motors: Cell cabinet,5 V converter,converter,391,190.0,32,125,102
 Motors: Cell cabinet,Spindle motor drive,small drive,428,175.0,76,118,35
 Motors: Cell cabinet,Q1,DC breaker 1P,509,175.0,18,86,78
-Motors: Cell cabinet,M5,temperature controller,30,77.0,48,48,90
-Motors: Cell cabinet,M6,temperature controller,83,77.0,48,48,90
+Motors: Cell cabinet,M6,temperature controller,30,77.0,48,48,90
+Motors: Cell cabinet,M7,temperature controller,83,77.0,48,48,90
 Motors: Cell cabinet,Wire limit resistor,limit resistor,136,82.0,12,30,15
 Motors: Cell cabinet,Stacker magnet diode,coil diode,153,77.0,12,30,15
 Motors: Cell cabinet,Press Z motor brake arrester,coil diode,170,77.0,12,30,15
@@ -158,7 +158,7 @@ cells cabinet,Motors XvalvesC:3,terminal,655.2,144,5.2,45,45
 "cells cabinet, left wall",Motors M3,module,106,95,71,91,60
 "cells cabinet, left wall",Motors Wire brake drive,current source,165,995,25,60,40
 "cells cabinet, left wall",Motors M9,bus terminal,195,995,12,60,45
-"cells cabinet, right wall",Motors M7,module,30,1054,71,91,60
+"cells cabinet, right wall",Motors M4,module,30,1054,71,91,60
 "cells cabinet, right wall",Motors M8,module,106,1054,71,91,60
 "cells cabinet, right wall",Motors M10,module,30,928,71,91,60
 "cells cabinet, right wall",Motors KB,relay board 16,30,803,180,90,60

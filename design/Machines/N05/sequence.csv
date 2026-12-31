@@ -2,24 +2,24 @@ step,fit,units,members,route,path,joints,minutes
 0,040 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
 1,033 stock-50flange (start a bench sub-assembly),1,5,,place in bench vice or on datum plate,,2
 2,010 stock-50collet,1,7 6,"[[1, -1, 0]]",+y,N05-E035:screw 1xM3x10 0.81 Nm,1.4
-3,033 stock-50flange (start a bench sub-assembly),1,5,,place in bench vice or on datum plate,,2
+3,"033 stock-50flange (work piece, ready)",1,5,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 4,037 N05spareflange (start a bench sub-assembly),1,48,,place in bench vice or on datum plate,,2
 5,029 N05sparecollet,1,49,"[[1, -1, 0]]",+y,N05-E048:screw 1xM3x10 0.81 Nm,1.4
 6,015 N05sparebit,1,50,"[[1, -1, 0]]",+y,N05-E049:screw 1xM2x8 0.22 Nm,1.5
-7,037 N05spareflange (start a bench sub-assembly),1,48,,place in bench vice or on datum plate,,2
+7,"037 N05spareflange (work piece, ready)",1,48,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 8,036 N05newflange (start a bench sub-assembly),1,43,,place in bench vice or on datum plate,,2
 9,014 N05newcollet,1,45 44,"[[1, -1, 0]]",+y,N05-E045:screw 1xM3x10 0.81 Nm,1.4
-10,036 N05newflange (start a bench sub-assembly),1,43,,place in bench vice or on datum plate,,2
+10,"036 N05newflange (work piece, ready)",1,43,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 11,035 stock50flange (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
 12,022 stock50collet,1,16,"[[1, -1, 0]]",+y,N05-E041:screw 1xM3x10 0.81 Nm,1.4
 13,012 stock50bit,1,17,"[[1, -1, 0]]",+y,N05-E042:screw 1xM2x8 0.22 Nm,1.5
-14,035 stock50flange (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
+14,"035 stock50flange (work piece, ready)",1,15,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 15,034 stock0flange (start a bench sub-assembly),1,10,,place in bench vice or on datum plate,,2
 16,011 stock0collet,1,12 11,"[[1, -1, 0]]",+y,N05-E038:screw 1xM3x10 0.81 Nm,1.4
-17,034 stock0flange (start a bench sub-assembly),1,10,,place in bench vice or on datum plate,,2
+17,"034 stock0flange (work piece, ready)",1,10,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 18,038 dummy (start a bench sub-assembly),1,24,,place in bench vice or on datum plate,,2
 19,013 N05oldflange,1,40 39 38,"[[1, -1, 0]]",+y,N05-E050:workpiece,1
-20,038 dummy (start a bench sub-assembly),1,24,,place in bench vice or on datum plate,,2
+20,"038 dummy (work piece, ready)",1,24,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 21,039 Deck extension,1,E1,"[[2, 1, 0]]",-z,N05-B001-E1:screw 14xM4x16 1.9 Nm,7.9
 22,001 base,1,1,"[[2, 1, 0]]",-z,N05-B001-1:screw 24xM4x16 1.9 Nm,9.4
 23,005 web1,1,26,"[[2, 1, 0]]",-z,N05-E005:screw 2xM4x20 1.9 Nm,1.7
@@ -27,8 +27,8 @@ step,fit,units,members,route,path,joints,minutes
 25,003 pillar15,1,22,"[[2, 1, 0]]",-z,N05-E003:screw 2xM3x16 0.81 Nm,1.7
 26,002 pillar-55,1,20,"[[2, 1, 0]]",-z,N05-E002:screw 2xM3x16 0.81 Nm,1.7
 27,004 web-1,1,25,"[[2, 1, 0]]",-z,N05-E004:screw 2xM4x20 1.9 Nm,1.7
-28,006 Y servo way,1,27,"[[2, 1, 0]]",-z,N05-E006:screw 2xM4x10 1.9 Nm; N05-L26-27:screw 2xM4x10 1.9 Nm,2.4
-29,041 Feed slide,1,A1,"[[2, 1, 0]]",-z,N05-A1-Y_servo_way:screw 6xM4x8 1.4 Nm,3.1
+28,006 Y servo way,1,27,"[[2, 1, 0]]",-z,"N05-E006:screw 2xM4x10 1.9 Nm (gone, see brackets.csv); N05-L26-27:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
+29,041 Feed slide,1,A1,"[[2, 1, 0]]",-z,"N05-A1-Y_servo_way:screw 6xM4x8 1.4 Nm (gone, see brackets.csv)",1
 30,048 code reader,1,A10,"[[2, 1, 0]]",-z,N05-A10-web1:screw 1xM4x10 1.9 Nm,1.4
 31,008 laser15,1,23,"[[2, 1, 0]]",-z,N05-E009:screw 1xM4x10 1.9 Nm,1.4
 32,007 laser-55,1,21,"[[2, 1, 0]]",-z,N05-E008:screw 1xM4x10 1.9 Nm,1.4
@@ -37,8 +37,8 @@ step,fit,units,members,route,path,joints,minutes
 35,043 Feed ram,1,A5,"[[2, 1, 0]]",-z,N05-A4-Feed_ram:screw 1xM3x16 0.81 Nm,1.4
 36,044 Feed rack,1,A6,"[[2, 1, 0]]",-z,N05-A6-Feed_ram:screw 6xM4x10 1.9 Nm,3.1
 37,045 Feed post,1,A7,"[[2, 1, 0]]",-z,N05-A7-Feed_slide:screw 2xM4x10 1.9 Nm,1.7
-38,030 linear drive,1,3,"[[2, 1, 0]]",-z,N05-E018:screw 5xM4x10 1.9 Nm,2.8
-39,031 magazine,1,4,"[[2, 1, 0]]",-z,N05-E019:screw 3xM4x12 1.5 Nm,2.0
+38,030 linear drive,1,3,"[[2, 1, 0]]",-z,"N05-E018:screw 5xM4x10 1.9 Nm (gone, see brackets.csv)",1
+39,031 magazine,1,4,"[[2, 1, 0]]",-z,"N05-E019:screw 3xM4x12 1.5 Nm (gone, see brackets.csv)",1
 40,017 leaf-50_8,1,9,"[[2, 1, 0]]",-z,N05-E022:screw 1xM2x10 0.22 Nm,1.5
 41,016 leaf-50_-13,1,8,"[[2, 1, 0]]",-z,N05-E024:screw 1xM2x10 0.22 Nm,1.5
 42,032 comb,1,34,"[[2, 1, 0]]",-z,N05-A5-comb:screw 2xM4x20 1.9 Nm,1.7

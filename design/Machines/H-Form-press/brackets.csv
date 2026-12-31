@@ -1,26 +1,30 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screw on,J163,nut of Brake cylinder,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from the back (towards -y),"(1008.5, 2270.0, 714.5) (1027.5, 2270.0, 721.5)",
-2,screws of the machine parts,Foot,Axis pedestal,,,,,see joints.csv and screws.csv
-3,screws of the machine parts,Foot,Anvil spine,,,,,see joints.csv and screws.csv
-4,screw on,Reach with J160,carriage of Servo track,2 x M5x20,4.8,from the right (towards -x),"(823.95, 2485.0, 675.0) (823.95, 2515.0, 675.0)",threads of the bought part
-5,screw on,unit of Servo track,J161,2 x M5x10,4.8,from the right (towards -x),"(779.45, 2132.5, 645.0) (779.45, 2132.5, 675.0)",threads of the bought part
-6,screw on,J161,Axis pedestal,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(815.0, 2094.5, 624.5) (815.0, 2104.5, 600.5) (815.0, 2089.5, 600.5)",
-7,screw on,unit of Servo track,J162,2 x M5x10,4.8,from the right (towards -x),"(779.45, 2532.5, 645.0) (779.45, 2532.5, 675.0)",threads of the bought part
-8,screw on,J162,Axis pedestal,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(815.0, 2464.0, 600.5) (815.0, 2503.0, 601.5) (815.0, 2473.0, 624.5)",
-9,screw on,J163,Piston,2 x M5x20,4.8,from the front (towards +y),"(1037.5, 2305.0, 707.5) (1038.5, 2305.0, 727.5)",
-10,screw on,J164,fixed block of Brake cylinder,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1032.0, 2246.5, 670.5) (1032.0, 2264.5, 674.5)",
-11,screw on,J164,Crown,"2 x M4x16, 2 x M4x12",2.4,from the front (towards +y),"(1052.0, 2275.0, 741.0) (1064.0, 2275.0, 761.0) (1064.0, 2275.0, 741.0) (1052.0, 2275.0, 760.0)",
-12,screws of the machine parts,Sole plate,Foot,,,,,see joints.csv and screws.csv
-13,screws of the machine parts,Sole plate,Land 39 Web,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,Column,Crown,,,,,see joints.csv and screws.csv
-15,screws of the machine parts,Reach,Bridge,,,,,see joints.csv and screws.csv
-16,screws of the machine parts,Guide 16,Crown,,,,,see joints.csv and screws.csv
-17,screws of the machine parts,Anvil spine,Die bed,,,,,see joints.csv and screws.csv
-18,screws of the machine parts,Ram,Piston,,,,,see joints.csv and screws.csv
-19,screws of the machine parts,Foot,Gear stand,,,,,see joints.csv and screws.csv
-20,screws of the machine parts,Angle camera,Column,,,,,see joints.csv and screws.csv
-21,screws of the machine parts,Folding leaf,Cheek,,,,,see joints.csv and screws.csv
-22,screws of the machine parts,Guide 55,Crown,,,,,see joints.csv and screws.csv
-23,screws of the machine parts,Die bed,Side datum,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,Rear fence,Vacuum platen,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,Z guide,Bridge,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,Ram,Piston,2 x M4x16,1.9,from below,screwdriver,"(1026.0, 2310.0, 638.0) (1040.0, 2380.0, 638.0)","parts of the machine: joints.csv, screws.csv"
+2,glue in the machine,Load cell,Ram,,,,,,"bond, joint H-Form-press-E041. Leave it overnight"
+3,screw on,J163,nut of Brake cylinder,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from the back (towards -y),screwdriver,"(1008.5, 2270.0, 714.5) (1027.5, 2270.0, 721.5)",
+4,screw on,J163,Piston,2 x M5x20,4.8,from the front (towards +y),screwdriver,"(1037.5, 2305.0, 707.5) (1038.5, 2305.0, 727.5)",
+5,put the drive together,Brake cylinder,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+6,screw on,Foot,Anvil spine,6 x M4x20,1.9,from above,screwdriver,"(915.0, 2291.25, 560.0) (915.0, 2373.75, 560.0) (977.5, 2291.25, 560.0) (977.5, 2373.75, 560.0) (1040.0, 2291.25, 560.0) (1040.0, 2373.75, 560.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,J164,Crown,"2 x M4x16, 2 x M4x12",2.4,from the front (towards +y),screwdriver,"(1052.0, 2275.0, 741.0) (1064.0, 2275.0, 761.0) (1064.0, 2275.0, 741.0) (1052.0, 2275.0, 760.0)",
+8,screw on,Sole plate,Foot,12 x M5x12,3.8,from above,screwdriver,"(801.25, 2046.25, 470.0) (801.25, 2633.75, 470.0) (880.75, 2046.25, 470.0) (880.75, 2633.75, 470.0) (960.25, 2046.25, 470.0) (960.25, 2633.75, 470.0) (1039.75, 2046.25, 470.0) (1039.75, 2633.75, 470.0) (1119.25, 2046.25, 470.0) (1119.25, 2633.75, 470.0) (1198.75, 2046.25, 470.0) (1198.75, 2633.75, 470.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,Foot,Axis pedestal,4 x M5x60,3.8,from above,screwdriver,"(821.25, 2225.625, 630.0) (821.25, 2494.375, 630.0) (853.75, 2225.625, 630.0) (853.75, 2494.375, 630.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,Anvil spine,Die bed,9 x M4x20,1.9,from above,screwdriver,"(915.0, 2250.0, 576.0) (915.0, 2332.5, 576.0) (915.0, 2415.0, 576.0) (977.5, 2250.0, 576.0) (977.5, 2332.5, 576.0) (977.5, 2415.0, 576.0) (1040.0, 2250.0, 576.0) (1040.0, 2332.5, 576.0) (1040.0, 2415.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,Z guide,Bridge,2 x M2.5x10,0.46,from above,screwdriver,"(927.5, 2338.725, 690.0) (927.5, 2351.275, 690.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Reach with J160,carriage of Servo track,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(823.95, 2485.0, 675.0) (823.95, 2515.0, 675.0)",threads of the bought part
+13,screw on,unit of Servo track,J161,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(779.45, 2132.5, 645.0) (779.45, 2132.5, 675.0)",threads of the bought part
+14,screw on,J161,Axis pedestal,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),screwdriver,"(815.0, 2089.5, 624.5) (815.0, 2104.5, 600.5) (815.0, 2089.5, 600.5)",
+15,screw on,unit of Servo track,J162,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(779.45, 2532.5, 645.0) (779.45, 2532.5, 675.0)",threads of the bought part
+16,screw on,J162,Axis pedestal,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),screwdriver,"(815.0, 2464.0, 600.5) (815.0, 2503.0, 601.5) (815.0, 2473.0, 624.5)",
+17,screw on,J164,fixed block of Brake cylinder,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),screwdriver,"(1032.0, 2246.5, 670.5) (1032.0, 2264.5, 674.5)",
+18,screw on,Sole plate,Land 39 Web,8 x M4x20,1.9,from above,screwdriver,"(916.0, 1933.2, 576.0) (954.0, 1970.8, 576.0) (1006.0, 1849.2, 576.0) (1080.0, 1886.8, 576.0) (1006.0, 1933.2, 576.0) (1080.0, 1970.8, 576.0) (916.0, 1849.2, 576.0) (954.0, 1886.8, 576.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,Column,Crown,6 x M5x25,3.8,from above,screwdriver,"(1146.25, 2281.25, 765.0) (1146.25, 2345.0, 765.0) (1146.25, 2408.75, 765.0) (1183.75, 2281.25, 765.0) (1183.75, 2345.0, 765.0) (1183.75, 2408.75, 765.0)","parts of the machine: joints.csv, screws.csv"
+20,screw on,Reach,Bridge,2 x M4x25,1.9,from the right (towards -x),screwdriver,"(980.0, 2325.0, 674.5) (980.0, 2365.0, 674.5)","parts of the machine: joints.csv, screws.csv"
+21,screw on,Guide 16,Crown,9 x M2x10,0.088,from above,screwdriver,"(1012.5, 2287.2, 765.0) (1012.5, 2301.65, 765.0) (1012.5, 2316.1, 765.0) (1012.5, 2330.55, 765.0) (1012.5, 2345.0, 765.0) (1012.5, 2359.45, 765.0) (1012.5, 2373.9, 765.0) (1012.5, 2388.35, 765.0) (1012.5, 2402.8, 765.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,Foot,Gear stand,4 x M4x20,1.9,from above,screwdriver,"(1035.0, 2484.0, 549.0) (1035.0, 2534.0, 549.0) (1080.0, 2484.0, 549.0) (1080.0, 2534.0, 549.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,Angle camera,Column,2 x M4x16,1.4,from the right (towards -x),screwdriver,"(1190.0, 2325.0, 646.0) (1190.0, 2365.0, 676.0)","parts of the machine: joints.csv, screws.csv"
+24,screw on,Folding leaf,Cheek,2 x M4x8,1.9,from the back (towards -y),screwdriver,"(1060.0, 2433.0, 571.0) (1086.0, 2433.0, 571.0)","parts of the machine: joints.csv, screws.csv"
+25,screw on,Bridge,Z drive,2 x M4x10,1.9,from above,screwdriver,"(925.0, 2330.0, 735.0) (970.0, 2360.0, 735.0)","parts of the machine: joints.csv, screws.csv"
+26,screw on,Guide 55,Crown,3 x M4x20,0.7,from above,screwdriver,"(1055.0, 2290.0, 765.0) (1055.0, 2345.0, 765.0) (1055.0, 2400.0, 765.0)","parts of the machine: joints.csv, screws.csv"
+27,screw on,Die bed,Side datum,2 x M2.5x6,0.46,from above,screwdriver,"(902.0, 2297.475, 579.0) (902.0, 2377.525, 579.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,Rear fence,Vacuum platen,2 x M2.5x16,0.19,from above,screwdriver,"(917.45, 2418.0, 634.0) (977.55, 2418.0, 634.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,Laser bracket,Thickness laser,1 x M4x10,1.9,from the front (towards +y),screwdriver,"(995.5, 2335.0, 613.5)","parts of the machine: joints.csv, screws.csv"

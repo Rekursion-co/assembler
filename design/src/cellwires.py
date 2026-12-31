@@ -94,8 +94,14 @@ def shared_devices(R, cells, prices, set_):
             add('H4', 'USB hub 4 ports', 'the computer has only four sockets', 5)
             add('N4', 'USB network adapter', 'network of the house, for the pages of the cells', 5)
         add('A20', 'RS485 port 8 lines', 'one line for the modules of each cell', watts=2, amps=0.1)
+    own = cellcabinet.air(big)
+    if own and own[1] != set_.fans:
+        raise SystemExit(f'{big}: {set_.fans} fans in cellsets.py, {own[1]} in Motors/inputs/cabinet_air.csv')
     for i in range(1, set_.fans + 1):
-        add(f'{big} fan {i}', 'filter fan 120 mm 24 V', 'in the door, blows through a filter', watts=6, amps=0.25)  # fmt: skip
+        if own:
+            add(f'{big} fan {i}', cellcabinet.OWN_FAN.format(own[0]), 'in the door, blows through a filter', watts=10, amps=0.42)  # fmt: skip
+        else:
+            add(f'{big} fan {i}', 'filter fan 120 mm 24 V', 'in the door, blows through a filter', watts=6, amps=0.25)  # fmt: skip
     return out
 
 
@@ -283,8 +289,11 @@ def losses(cells, shelves, at, shared, set_):
         if 'wall' in n:
             continue
         fans = set_.fans if n == big else 1
-        if n != big and s.height < 200:  # a small box has no fan
-            fans = 0
+        if own := cellcabinet.air(n):
+            fans = own[1]
+        wired = n == big or any(d['name'] == 'Cabinet fan' for d in cells[n.split(':')[0]].devices)
+        if bool(fans) != wired:
+            raise SystemExit(f'{n}: {fans} fans in Motors/inputs/cabinet_air.csv, and inputs/cell_added.csv says something else')
         out.append(cellcabinet.heat(L[n], s, fans))
     return out
 

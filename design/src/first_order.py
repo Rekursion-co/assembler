@@ -383,7 +383,7 @@ def motors(B):
             n -= sum(f(l['quantity']) - left(B, i) for i, l in enumerate(L) if l['name'] == pl)
         if r['first_line'] == 'buy' or n <= 0:
             continue
-        need[mk, kind, pl] = n
+        need[mk, kind, pl] = need.get((mk, kind, pl), 0) + n  # two places may take the same motor for the same reason
         if kind == 'L12':  # two lengths of stroke stand in two and in four lines with one price
             for i in act:
                 q = min(n, left(B, i)) if ('L12-50-50' in L[i]['name']) == (mk == 'A15L') else 0
@@ -426,7 +426,15 @@ def motors(B):
     src = {r['item']: r['source'] for r in table(M + 'inputs/material.csv')}
     for k, kg in S.items():
         B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note='for the motors of the line and of the other cells')  # fmt: skip
-    for n, usd_, k in ownmotors.order(every, good):  # every part with its number or its sheet
+    vents = C.Counter()  # exhaust filters of the cabinets: made like the fan below them, but without a motor
+    for r in table(M + 'inputs/cabinet_air.csv'):
+        if r['filter']:
+            vents[r['filter']] += int(f(r['filters']))
+            if r['area'] == 'Cabinets':
+                i = next(i for i, l in enumerate(L) if l['name'] == 'exhaust filter 120 mm')
+                q = min(f(r['filters']), left(B, i))
+                B.put('motors', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f"we print the exhaust filter {r['filter']} for the cabinet {r['cabinet']}")
+    for n, usd_, k in ownmotors.order(every + vents, good):  # every part with its number or its sheet
         B.add('motors', n, usd_, CELL, **(k | dict(who=f"motor cell: {k['who']}", group='own motors')))
     # the cell itself
     st = {r['motor']: r for r in table(M + 'inputs/starters.csv')}
@@ -453,7 +461,7 @@ def motors(B):
         if r['how'] == 'cell':
             B.add('motors', 1, f(r['usd']), CELL, who='motor cell', group='cell Motors', item=r['item'], unit='set', how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
     drive(B, 'motors', 'Motors', math.ceil(drives / 4), f'{say(drives)} step motors')
-    B.motors, B.cell_motors = count, cellneed
+    B.motors, B.cell_motors, B.vents = count, cellneed, vents
 
 
 def link(t):
@@ -966,6 +974,7 @@ def added(B, T):
     h, c = M['plug housing'][0], M['crimp'][0]
     line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{who}, {PLUGS} each', 'plugs that no list had')
     line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{who}, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
+    B.add('added', 1, 3.0, READY, who=who, why='without it nobody sees two cores that are changed over', group='control', item='test plug for motor cables', what='two plugs like those of a motor, with a resistor from each core to one common core', how='by need', maker='any', specification='plugs 43020-0801 with pins 43031-0001, eleven resistors of 1 % between 150 ohm and 10 kohm. How it is used: electronics/E1/README.md', price_is='guess', trial='')  # fmt: skip
     cabinet_stock(B, T, M)
     whole_panels(B)
     i = find('material', 'ISO 10642 M2.5x10')  # two hold the tray of each of our own switches on its head
@@ -1109,6 +1118,8 @@ def wiring(B):
     for r in table(WIRING):
         if not f(r['usd_each']):
             continue  # comes with another part
+        if r['part_number'].startswith('Motors/made/'):
+            continue  # motors() orders the parts of our own fans and filters
         p = prices.get(r['item'], dict(maker='any', open=''))
         link_ = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
         own = r['part_number'].startswith(('electronics/', 'input board of'))

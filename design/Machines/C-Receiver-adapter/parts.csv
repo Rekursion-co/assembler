@@ -1,9 +1,9 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,foot,1 2 6,MAKE,EN AW-6082-T6,280x270x270,4.793,"as machined, bare",mechanical,253.7,40
+001,foot,1 2 6,MAKE,EN AW-6082-T651,280x270x270,4.793,"clear anodise 10 um, mask bores",mechanical,253.7,36
 002,linear motor-1,3 4,BUY,purchased,22x240x94,0.4916,none,axis C-Receiver-adapter/Y1,160.0,0
 003,linear motor1,7 8,BUY,purchased,22x240x94,0.4916,none,axis C-Receiver-adapter/Y1,114.9,0
-004,magnetic runner-1,5,MAKE,S275JR,20x152x12,0.2864,"primer and one coat, but threads, fits and contact faces bare",mechanical,149.3,6
-005,magnetic runner1,9,MAKE,S275JR,20x152x12,0.2864,"primer and one coat, but threads, fits and contact faces bare",mechanical,110.0,4
+004,magnetic runner-1,5,MAKE,S275JR,20x152x12,0.2864,zinc phosphate and oil,mechanical,149.3,6
+005,magnetic runner1,9,MAKE,S275JR,20x152x12,0.2864,zinc phosphate and oil,mechanical,110.0,4
 006,cassette,10,MAKE,POM-C natural,172x108x10,0.2619,none,mechanical,149.3,12
 007,datum,11 51 52 81 82,MAKE,POM-C natural,114x84x24,0.082,none,mechanical,35.0,10
 008,socket0,23,MAKE,POM-C natural,96x18x8,0.0195,none,mechanical,35.0,4
@@ -17,12 +17,12 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 016,interposer,22,BUY,FR-4 assembly,112x74x4,0.063,none,mechanical,10.0,0
 017,reader,83,BUY,purchased,24x28x30,0.0202,none,camera_lamp,10.0,0
 018,force cell,21,BUY,purchased,70x50x10,0.035,none,analog,35.0,0
-019,ram,18,MAKE,EN AW-6082-T6,128x78x20,0.5391,"as machined, bare",mechanical,35.0,5
+019,ram,18,MAKE,EN AW-6082-T651,128x78x20,0.5391,"clear anodise 10 um, mask bores",mechanical,35.0,5
 020,linear forcer,19 20,BUY,purchased,48x50x59,0.1205,none,axis C-Receiver-adapter/Z2,99.1,0
-021,vertical guide-1,14,MAKE,S275JR,16x30x59,0.2223,"primer and one coat, but threads, fits and contact faces bare",mechanical,110.0,2
-022,vertical guide1,16,MAKE,S275JR,16x30x59,0.2223,"primer and one coat, but threads, fits and contact faces bare",mechanical,110.0,2
-023,crosshead,12,MAKE,EN AW-6082-T6,240x60x14,0.5443,"clear anodise 10 um, mask bores and threads",mechanical,114.2,15
+021,vertical guide-1,14,MAKE,S275JR,16x30x59,0.2223,zinc phosphate and oil,mechanical,110.0,2
+022,vertical guide1,16,MAKE,S275JR,16x30x59,0.2223,zinc phosphate and oil,mechanical,110.0,2
+023,crosshead,12,MAKE,EN AW-6082-T651,240x60x14,0.5443,"clear anodise 10 um, mask bores",mechanical,114.2,13
 024,matrix,84,BUY,FR-4 assembly,96x5x50,0.0456,none,mechanical,10.0,0
-025,Sole plate,B001,MAKE,EN AW-6082-T6,292x282x10,2.2233,"as machined, bare",mechanical,253.7,16
+025,Sole plate,B001,MAKE,EN AW-6082-T651,292x282x10,2.2233,"clear anodise 10 um, mask bores",mechanical,253.7,16
 026,Contact board 0,A1,BUY,FR-4 assembly,84x8x1,0.0013,none,mechanical,10.0,2
 027,Contact board 1,A2,BUY,FR-4 assembly,84x8x1,0.0013,none,mechanical,10.0,2

@@ -1,5 +1,5 @@
 cable,from,to,cores,mm2,length_m,screen,use
-W controllers,F4,M5,3,1.0,5.2,,"temperature controllers, live with the stop pressed"
+W controllers,F4,M6,3,1.0,5.2,,"temperature controllers, live with the stop pressed"
 W U7,FB15,U7,3,2.5,5.2,,mains of U7
 W laser,K14,Laser isolator,3,2.5,5.6,,mains of the laser source
 W laser 2,Laser isolator,Laser source,3,2.5,0.6,,mains of the laser source
@@ -76,29 +76,29 @@ WM Air pump motor,U7,Air pump motor,4,0.75,1.8,"yes, on earth at the drive",moto
 WE Air pump motor,U7,Air pump motor,1,cable,1.8,"yes, on earth at the drive",encoder cable of Air pump motor
 W Spring contacts,Motor under test,Spring contacts,6,0.75,0.8,,"the new motor in its nest, over the relays of the leak test"
 W Xmodules,F1,XmodulesC,2,0.75,5.2,,24 V for modules
-W bus,M3,M5,4,0.25,5.2,"yes, on earth at the drive","RS485 line 1, address 5"
+W bus,M4,M6,4,0.25,5.2,"yes, on earth at the drive","RS485 line 1, address 6"
 W Xsensors,F1,XsensorsC,2,0.75,5.2,,24 V for sensors
 W Laser head,XsensorsC,Laser head,3,0.34,7.2,,"distance to the sheet, 0 to 10 V"
-W Stacker lift,Stacker lift,X1C,5,0.5,7.1,,"place, 0 to 3.3 V"
+W Stacker lift,Stacker lift,X1C,5,0.5,7.1,,"place, 4 to 20 mA"
 W Xvalves,F2,XvalvesC,2,1.5,5.2,,24 V for valves
-W Stacker magnet,M3,Stacker magnet,2,0.75,7.1,,hold
-W M3,M3,Stacker magnet diode,1,0.5,5.2,,takes the spark of the coil
+W Stacker magnet,M4,Stacker magnet,2,0.75,7.1,,hold
+W M4,M4,Stacker magnet diode,1,0.5,5.2,,takes the spark of the coil
 W Stacker magnet diode,Stacker magnet diode,X0C,1,0.5,5.2,,takes the spark of the coil
 W Camera,H4,Camera,1,cable,7.1,,picture
-W Press thermocouple,Press thermocouple,M5,2,0.22,2.6,,"C, cable of the same metals as the thermocouple"
-W Oven thermocouple,Oven thermocouple,M6,2,0.22,2.3,,"C, cable of the same metals as the thermocouple"
+W Press thermocouple,Press thermocouple,M6,2,0.22,2.6,,"C, cable of the same metals as the thermocouple"
+W Oven thermocouple,Oven thermocouple,M7,2,0.22,2.3,,"C, cable of the same metals as the thermocouple"
 WM Spindle motor,Spindle motor drive,Spindle motor,3,0.75,2.2,"yes, on earth at the drive",motor cable of Spindle motor
 WE Spindle motor,Spindle motor drive,Spindle motor,5,0.14,2.2,"yes, on earth at the drive",angle of Spindle motor
 WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.2,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 W Wire brake drive,F2,Wire brake drive,3,0.75,5.2,,24 V of Wire brake drive
 W Wire brake,Wire limit resistor,Wire brake,2,0.75,5.6,,coil of Wire brake
 W Wire load cell,5 V converter,Wire load cell,3,0.34,5.7,,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
-W Cutter drive,Cutter drive,X1C,5,0.5,6.1,,"place, 0 to 3.3 V"
+W Cutter drive,Cutter drive,X1C,5,0.5,6.1,,"place, 4 to 20 mA"
 W Load cell,5 V converter,Load cell,3,0.34,5.6,,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 W Leak test,Spring contacts,Leak test,5,0.75,6.3,,"from B-, behind both windings"
-W F3,F3,M3,1,0.75,5.2,,puts 48 V over 100 kohm on the winding
-W Contact drive,Contact drive,X1C,5,0.5,6.2,,"place, 0 to 3.3 V"
-W Hand drive,Hand drive,X1C,5,0.5,6.5,,"place, 0 to 3.3 V"
+W F3,F3,M4,1,0.75,5.2,,puts 48 V over 100 kohm on the winding
+W Contact drive,Contact drive,X1C,5,0.5,6.2,,"place, 4 to 20 mA"
+W Hand drive,Hand drive,X1C,5,0.5,6.5,,"place, 4 to 20 mA"
 W laser signals,Laser source,X1C,5,0.34,5.6,"yes, on earth at the drive","power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
 W laser bus,M9,Laser source,2,0.25,5.6,,state
 W Filter fan drive,F2,Filter fan drive,2,0.75,5.2,,24 V of Filter fan drive
@@ -115,8 +115,8 @@ W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.2,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.2,,C
 W Strip sensor,XsensorsC,Strip sensor,3,0.34,7.5,,1 while there is strip under the sensor
 W Wire sensor,XsensorsC,Wire sensor,3,0.34,5.9,,pulses while the wire runs over its pulley
-W Press thermostat,Press thermostat,M7,2,0.75,6.7,,1 while cooler than 250 C
-W Oven thermostat,Oven thermostat,M7,2,0.75,6.4,,1 while cooler than 250 C
+W Press thermostat,Press thermostat,M8,2,0.75,6.7,,1 while cooler than 250 C
+W Oven thermostat,Oven thermostat,M8,2,0.75,6.4,,1 while cooler than 250 C
 W Air pressure,XsensorsC,Air pressure,3,0.34,4.4,,"bar, 0 to 10"
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.7,,1 while the filter fan draws air
 W Press spring switch,XsensorsC,Press spring switch,3,0.34,6.7,,1 while the springs under the press give 2.6 kN or more
@@ -133,7 +133,7 @@ W Heater 6,X48O,Heater 6,2,1.5,2.4,,"Oven heaters, silicone and glass, 250 C"
 W Heater 7,X48O,Heater 7,2,1.5,2.4,,"Oven heaters, silicone and glass, 250 C"
 W Heater 8,X48O,Heater 8,2,1.5,2.3,,"Oven heaters, silicone and glass, 250 C"
 W48 Oven,X48Z,G4,1,4,5.2,,"Oven heaters, zero"
-W heat limit,M6,Heater contactor 1,1,0.75,5.2,,limits of the temperature controllers
+W heat limit,M7,Heater contactor 1,1,0.75,5.2,,limits of the temperature controllers
 W heat limit 2,Oven thermostat,Heater contactor 2,1,0.75,6.4,,thermostats that a person resets
 WB Scrap drawer switch,XA,Scrap drawer switch,4,0.5,6.8,,"Scrap drawer switch, channel 1"
 WB Door leaf switch,XA,Door leaf switch,4,0.5,7.0,,"Door leaf switch, channel 1"

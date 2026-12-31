@@ -185,13 +185,15 @@ def drive_of(cell, d):
 
 
 def names(t):
-    """Name of each channel: the device, and one word of the signal where a device has more than one."""
+    """Name of each channel: the device, and one word of the signal where a device has more than one. A place that goes out and comes back: what comes back has the short name, in
+    whatever order the modules stand."""
     n = C.Counter(r['device'] for r in t.channels)
+    name = lambda r: r['device'] if n[r['device']] == 1 else f"{r['device']} {re.split(r'[ ,]', r['signal'])[0]}"
+    back = {name(r) for r in t.channels if r['direction'] == 'in'}
     out = {}
     for r in t.channels:
-        word = re.split(r'[ ,]', r['signal'])[0]
-        k = r['device'] if n[r['device']] == 1 else f"{r['device']} {word}"
-        if k in out:
+        k = name(r)
+        if k in out or r['direction'] == 'out' and k in back:
             k += ' ' + r['direction']
         out[k] = r
     return out

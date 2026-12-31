@@ -8,7 +8,7 @@
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.65 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.63 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
 | FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.84 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 | FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.37 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
@@ -21,6 +21,15 @@ In front of them stands FB20, C16. Everything is 230 V, 50 Hz, in the [cells cab
 ## Cabinet
 
 Cabinet: 230 W of heat, 40.0 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+
+Openings in the narrow end of the cabinet, behind the door in the back wall of the cell, seen from outside, mm from its lower left corner with the lid closed:
+
+| for |  | middle x / y | opening | holes |
+|---|---|---|---|---|
+| [M36D](../../Motors/made/M36D.pdf) | air in | 56 / 120 | 88 x 110 | four of 4.5, 44 to both sides, 78 up and down |
+| [M36D](../../Motors/made/M36D.pdf) | air out | 56 / 560 | 88 x 140 | four of 4.5, 44 to both sides, 78 up and down |
+
+The door in the back wall has two openings of 88 x 146 at the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). A straight wire finds no way through its grilles.
 
 These found no room there and stand in the cells cabinet: G1, G2.
 

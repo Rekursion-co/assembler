@@ -2,7 +2,7 @@ step,fit,units,members,route,path,joints,minutes
 0,028 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
 1,015 Sealed vial (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
 2,016 Armature,1,16,"[[2, 1, 0]]",-z,L-Recovery-bench-E024:screw 2xM4x12 0.7 Nm,1.7
-3,015 Sealed vial (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
+3,"015 Sealed vial (work piece, ready)",1,15,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 4,001 Deck,1,1 2 3,"[[2, 1, 0]]",-z,L-Recovery-bench-B001-1:screw 18xM5x16 3.8 Nm,9.3
 5,004 6061 scale,1,31,"[[2, 1, 0]]",-z,L-Recovery-bench-E003:screw 9xM4x10 1.9 Nm,4.2
 6,003 Reuse scale,1,24,"[[2, 1, 0]]",-z,L-Recovery-bench-E002:screw 9xM4x10 1.9 Nm,4.2
@@ -17,14 +17,14 @@ step,fit,units,members,route,path,joints,minutes
 15,009 Grade cheek1,1,21 22,"[[2, 1, 0]]",-z,L-Recovery-bench-E012:screw 3xM3x16 0.33 Nm; L-Recovery-bench-E013:screw 2xM3x16 0.33 Nm,2.8
 16,008 Grade cheek-1,1,19 20,"[[2, 1, 0]]",-z,L-Recovery-bench-E010:screw 3xM3x16 0.33 Nm; L-Recovery-bench-E011:screw 2xM3x16 0.33 Nm,2.8
 17,014 Code and witness camera,1,38,"[[2, 1, 0]]",-z,L-Recovery-bench-E022:screw 2xM4x10 1.9 Nm,1.7
-18,027 X belt axis,1,4,"[[2, 1, 0]]",-z,L-Recovery-bench-E027:screw 2xM5x16 3.8 Nm; L-Recovery-bench-E026:screw 2xM5x16 3.8 Nm,2.4
-19,026 X saddle,1,5,"[[1, -1, 0]]",+y,L-Recovery-bench-E028:screw 6xM5x20 2.7 Nm,3.1
+18,027 X belt axis,1,4,"[[2, 1, 0]]",-z,"L-Recovery-bench-E027:screw 2xM5x16 3.8 Nm (gone, see brackets.csv); L-Recovery-bench-E026:screw 2xM5x16 3.8 Nm (gone, see brackets.csv)",1
+19,026 X saddle,1,5,"[[1, -1, 0]]",+y,"L-Recovery-bench-E028:screw 6xM5x20 2.7 Nm (gone, see brackets.csv)",1
 20,025 Y guided belt,1,6,"[[1, -1, 0]]",+y,L-Recovery-bench-E029:screw 4xM5x10 3.8 Nm,2.4
-21,023 Y saddle,1,7,"[[1, -1, 0]]",+y,L-Recovery-bench-E030:screw 4xM5x20 2.9 Nm,2.4
+21,023 Y saddle,1,7,"[[1, -1, 0]]",+y,"L-Recovery-bench-E030:screw 4xM5x20 2.9 Nm (gone, see brackets.csv)",1
 22,020 Reach,1,8,"[[1, -1, 0]]",+y,L-Recovery-bench-E031:screw 2xM5x20 3.8 Nm,1.7
 23,021 Drive bridge,1,9,"[[1, -1, 0]]",+y,L-Recovery-bench-E032:screw 1xM4x20 1.9 Nm,1.4
-24,022 Braked rack drive,1,10,"[[2, 1, 0]]",-z,L-Recovery-bench-E033:screw 2xM4x10 1.9 Nm,1.7
-25,024 Vertical rack,1,11,"[[2, 1, 0]]",-z,L-Recovery-bench-E034:screw 4xM4x16 1.4 Nm,2.4
+24,022 Braked rack drive,1,10,"[[2, 1, 0]]",-z,"L-Recovery-bench-E033:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
+25,024 Vertical rack,1,11,"[[2, 1, 0]]",-z,"L-Recovery-bench-E034:screw 4xM4x16 1.4 Nm (gone, see brackets.csv)",1
 26,019 Head bracket,1,12,"[[1, -1, 0]]",+y,L-Recovery-bench-E035:screw 2xM4x12 1.9 Nm,1.7
 27,017 Latching magnet,1,13,"[[1, -1, 0]]",+y,L-Recovery-bench-E036:screw 2xM4x12 1.5 Nm,1.7
 28,018 Flux sensor,1,14,"[[1, -1, 0]]",+y,L-Recovery-bench-E037:screw 1xM3x12 0.65 Nm; L-Recovery-bench-L13-14:screw 2xM2.5x8 0.46 Nm,2.4

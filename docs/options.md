@@ -4,7 +4,7 @@ Made by `python tools/options.py`. Change [first_line.csv](../planning/first_lin
 
 The first line is built without these machines, because its first product needs none of them. Each one is fully drawn. You can add it when you order the line, or later: its place in the frame, its drawings and its wiring stay as they are.
 
-**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$146,513 for the first line.
+**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$146,511 for the first line.
 
 | Option | What it adds | Without it | Adds, US$ |
 |---|---|---|---:|
@@ -19,12 +19,12 @@ The first line is built without these machines, because its first product needs 
 
 | Option | Mass, kg | Parts made here | Motors | Drive boards | Power at most, W | Wires | Hours to build and wire | Dock for a tray |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| `C-Dry-pattern-bench` | 19 | 23 | 2 | 1 | 32 | 9 | 7.5 | no |
-| `C-Receiver-adapter` | 11 | 16 | 3 | 1 | 63 | 5 | 5.9 | yes |
-| `E-Conversion` | 19 | 18 | 1 | 1 | 30 | 6 | 8.1 | yes |
-| `E-Distribution` | 24 | 33 | 3 | 1 | 72 | 8 | 9.2 | yes |
-| `E-Storage` | 30 | 25 | 2 | 1 | 78 | 8 | 6.2 | yes |
-| `L-Recovery-bench` | 38 | 19 | 3 | 2 | 81 | 9 | 7.2 | yes |
+| `C-Dry-pattern-bench` | 19 | 23 | 2 | 1 | 32 | 9 | 7.4 | no |
+| `C-Receiver-adapter` | 11 | 16 | 3 | 1 | 63 | 5 | 5.8 | yes |
+| `E-Conversion` | 19 | 18 | 1 | 1 | 30 | 6 | 7.8 | yes |
+| `E-Distribution` | 24 | 33 | 3 | 1 | 72 | 8 | 9.1 | yes |
+| `E-Storage` | 30 | 25 | 2 | 1 | 78 | 8 | 6.1 | yes |
+| `L-Recovery-bench` | 38 | 19 | 3 | 2 | 81 | 9 | 6.9 | yes |
 
 A drive board moves four motors, and neighbours share one. So an option often needs only the free places of a board that is there.
 

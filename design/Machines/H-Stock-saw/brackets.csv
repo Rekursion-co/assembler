@@ -1,39 +1,48 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J216,Cassette,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x26 mm. Leave it overnight"
-2,glue on the bench,J220,unit of Z screw column,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 48x60 mm. Leave it overnight"
-3,join on the bench,J500,H-Stock-saw_R6 housing,,,,,"set the joint, tighten its screws, then drill and ream through both parts for two dowel pins 4 m6 x 14 (ISO 8734) at 728.5 2146.5 694.0 and 735.0 2123.5 694.0. They take the twist, the screws only clamp"
-4,screw on,J212,Cassette,4 x M3x12,1.0,from above,"(884.4, 2047.9, 590.0) (926.4, 2055.9, 590.0) (884.4, 2055.9, 590.0) (926.4, 2047.9, 590.0)",
-5,screws of the machine parts,Cassette,Insert-177,,,,,see joints.csv and screws.csv
-6,screw on,J210,carriage of Lock screw-177,"2 x M3x12, 1 x M3x10",1.0,from the left (towards +x),"(888.5, 2068.0, 625.5) (888.5, 2068.0, 645.5) (888.5, 2088.0, 625.5)",threads of the bought part
-7,screw on,J211,nut of Lock screw-177,"1 x M5x16, 1 x M5x20",4.8,from below,"(916.5, 2089.5, 639.0) (935.5, 2091.5, 639.0)",
-8,screw on,J211,J210,2 x M5x20,4.8,from the right (towards -x),"(904.5, 2072.5, 600.0) (904.5, 2078.5, 616.0)",
-9,screw on,J212,rail of Lock screw-177,"1 x M4x16, 1 x M4x12",2.4,from the front (towards +y),"(905.5, 2051.3, 626.0) (905.5, 2051.3, 643.0)",
-10,screw on,J213,fixed block of Lock screw-177,2 x M5x20,4.8,from the right (towards -x),"(940.5, 2115.5, 646.0) (940.5, 2119.5, 665.0)",
-11,screw on,J213,J212,2 x M3x12,1.0,from the right (towards -x),"(921.5, 2046.2, 634.4) (921.5, 2048.2, 644.4)",
-12,screw on,J214,carriage of Lock screw-234,"2 x M3x12, 1 x M3x10",1.0,from the right (towards -x),"(856.0, 2068.0, 625.5) (856.0, 2068.0, 645.5) (856.0, 2088.0, 625.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
-13,screw on,J215,nut of Lock screw-234,2 x M3x12,1.0,from the right (towards -x),"(807.0, 2087.9, 601.9) (807.0, 2092.9, 616.9)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
-14,screw on,rail of Lock screw-234,Index motor,2 x M5x16,4.8,from the right (towards -x),"(835.0, 2085.5, 630.0) (835.0, 2103.5, 633.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
-15,screw on,J216,fixed block of Lock screw-234,"1 x M5x16, 1 x M5x20",4.8,from below,"(789.0, 2115.5, 599.0) (802.0, 2125.5, 599.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
-16,fix the first rail,Lock screw-234,Lock screw-177,,,,,pair H-Stock-saw/Y2: only Lock screw-177: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.009 mm in 100 mm
-17,run the travel,Lock screw-234,Lock screw-177,,,,,"pair H-Stock-saw/Y2: drives without power, a lift held from below. Lock screw-234 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lock screw-234 finds its own place"
-18,tighten the second rail,Lock screw-234,Lock screw-177,,,,,"pair H-Stock-saw/Y2: stop the driven part at each screw place of Lock screw-234 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-19,shim,Lock screw-234,Lock screw-177,,,,,"pair H-Stock-saw/Y2: dial gauge on the driven part: error over the travel at most 0.009 mm. Fill what is left under Lock screw-234 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lock screw-177"
-20,glue,Lock screw-234,Lock screw-177,,,,,"pair H-Stock-saw/Y2: last of all: a bead of toughened epoxy along the edges of Lock screw-234 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-21,screw on,J217,carriage of Linear motor guide,"2 x M5x16 with washers 1 mm, 2 x M5x16",4.8,from the right (towards -x),"(1071.0, 2325.0, 530.0) (1071.0, 2325.0, 560.0) (1071.0, 2355.0, 530.0) (1071.0, 2355.0, 560.0)",threads of the bought part
-22,screw on,J217,Tow beam,4 x M4x20,2.4,from the right (towards -x),"(1065.0, 2320.0, 580.0) (1065.0, 2360.0, 594.0) (1065.0, 2360.0, 580.0) (1065.0, 2320.0, 594.0)",
-23,screw on,unit of Linear motor guide,J218,2 x M5x10,4.8,from the right (towards -x),"(1026.5, 2040.0, 530.0) (1026.5, 2040.0, 560.0)",threads of the bought part
-24,screw on,unit of Linear motor guide,J219,2 x M5x10,4.8,from the right (towards -x),"(1026.5, 2340.0, 530.0) (1026.5, 2340.0, 560.0)",threads of the bought part
-25,screw on,J218,J219,2 x M5x16,4.8,from below,"(1032.75, 2319.5, 478.0) (1037.75, 2334.5, 478.0)",
-26,screw on,J500,carriage of Z screw column,4 x M5x16,4.8,from the right (towards -x),"(724.5, 2105.0, 658.0) (724.5, 2135.0, 658.0) (724.5, 2105.0, 688.0) (724.5, 2135.0, 688.0)",threads of the bought part
-27,screw on,H-Stock-saw_R6 housing,J500,2 x M5x16,4.8,from above,"(729.5, 2110.5, 694.0) (729.5, 2129.5, 694.0)",
-28,screw on,unit of Z screw column,J221,"2 x M5x12, 2 x M5x10",4.8,from the right (towards -x),"(680.0, 2105.0, 595.0) (680.0, 2135.0, 595.0) (680.0, 2105.0, 695.0) (680.0, 2135.0, 695.0)",threads of the bought part
-29,screw on,J220,J221,4 x M5x20,4.8,from the left (towards +x),"(656.0, 2109.5, 587.5) (656.0, 2130.5, 632.5) (656.0, 2109.5, 632.5) (656.0, 2130.5, 587.5)",
-30,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,Bed,Way160,,,,,see joints.csv and screws.csv
-32,screws of the machine parts,Bed,Way-212,,,,,see joints.csv and screws.csv
-33,screws of the machine parts,Insert-177,Fence-177,,,,,see joints.csv and screws.csv
-34,screws of the machine parts,Lot and length camera,Gauge mast,,,,,see joints.csv and screws.csv
-35,screws of the machine parts,Cassette,Index bracket,,,,,see joints.csv and screws.csv
-36,screws of the machine parts,Cassette,Insert-234,,,,,see joints.csv and screws.csv
-37,screws of the machine parts,Insert-234,Fence-234,,,,,see joints.csv and screws.csv
-38,screws of the machine parts,Cassette,Strike,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J216,Cassette,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x26 mm. Leave it overnight"
+2,glue on the bench,J220,unit of Z screw column,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 48x60 mm. Leave it overnight"
+3,join on the bench,J500,H-Stock-saw_R6 housing,,,,,,"set the joint, tighten its screws, then drill and ream through both parts for two dowel pins 4 m6 x 14 (ISO 8734) at 728.5 2146.5 694.0 and 735.0 2123.5 694.0. They take the twist, the screws only clamp"
+4,screw on,Bed,J220,2 x M5x12,3.8,from above,hand key,"(686.25, 2091.25, 475.0) (718.75, 2148.75, 475.0)","parts of the machine: joints.csv, screws.csv"
+5,put the drive together,Z screw column,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+6,screw on,rail of Lock screw-234,Index motor,2 x M5x16,4.8,from the right (towards -x),screwdriver,"(835.0, 2085.5, 630.0) (835.0, 2103.5, 633.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
+7,put the drive together,Lock screw-234,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+8,screw on,J218,J219,2 x M5x16,4.8,from below,screwdriver,"(1032.75, 2319.5, 478.0) (1037.75, 2342.5, 478.0)",
+9,screw on,Bed,J218,13 x M5x12,3.8,from above,screwdriver,"(1035.25, 1961.25, 475.0) (1035.25, 2037.5, 475.0) (1035.25, 2113.75, 475.0) (1035.25, 2190.0, 475.0) (1035.25, 2266.25, 475.0) (1035.25, 2418.75, 475.0) (1064.75, 1961.25, 475.0) (1064.75, 2037.5, 475.0) (1064.75, 2113.75, 475.0) (1064.75, 2190.0, 475.0) (1064.75, 2266.25, 475.0) (1064.75, 2342.5, 475.0) (1064.75, 2418.75, 475.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,unit of Linear motor guide,J218,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(1026.5, 2040.0, 530.0) (1026.5, 2040.0, 560.0)",threads of the bought part
+11,screw on,unit of Z screw column,J221,"2 x M5x12, 2 x M5x10",4.8,from the right (towards -x),screwdriver,"(680.0, 2105.0, 595.0) (680.0, 2135.0, 595.0) (680.0, 2105.0, 695.0) (680.0, 2135.0, 695.0)",threads of the bought part
+12,screw on,J210,carriage of Lock screw-177,"2 x M3x12, 1 x M3x10",1.0,from the left (towards +x),screwdriver,"(888.5, 2068.0, 625.5) (888.5, 2068.0, 645.5) (888.5, 2088.0, 625.5)",threads of the bought part
+13,screw on,J211,nut of Lock screw-177,"1 x M5x16, 1 x M5x20",4.8,from below,screwdriver,"(916.5, 2089.5, 639.0) (935.5, 2091.5, 639.0)",
+14,screw on,J211,J210,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(904.5, 2072.5, 600.0) (904.5, 2078.5, 616.0)",
+15,screw on,J212,Cassette,4 x M3x12,1.0,from above,screwdriver,"(884.4, 2047.9, 590.0) (926.4, 2055.9, 590.0) (884.4, 2055.9, 590.0) (926.4, 2047.9, 590.0)",
+16,screw on,J213,fixed block of Lock screw-177,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(940.5, 2115.5, 646.0) (940.5, 2119.5, 665.0)",
+17,screw on,J214,carriage of Lock screw-234,"2 x M3x12, 1 x M3x10",1.0,from the right (towards -x),screwdriver,"(856.0, 2068.0, 625.5) (856.0, 2068.0, 645.5) (856.0, 2088.0, 625.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
+18,screw on,J215,nut of Lock screw-234,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(807.0, 2087.9, 601.9) (807.0, 2092.9, 616.9)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2; J215 is one part with J214"
+19,screw on,Bed,Way160,8 x M5x25,3.8,from above,screwdriver,"(1216.25, 1951.25, 576.0) (1216.25, 2033.75, 576.0) (1216.25, 2116.25, 576.0) (1216.25, 2198.75, 576.0) (1245.75, 1951.25, 576.0) (1245.75, 2033.75, 576.0) (1245.75, 2116.25, 576.0) (1245.75, 2198.75, 576.0)","parts of the machine: joints.csv, screws.csv"
+20,screw on,Bed,Way-212,8 x M5x25,3.8,from above,screwdriver,"(844.25, 1951.25, 576.0) (844.25, 2033.75, 576.0) (844.25, 2116.25, 576.0) (844.25, 2198.75, 576.0) (873.75, 1951.25, 576.0) (873.75, 2033.75, 576.0) (873.75, 2116.25, 576.0) (873.75, 2198.75, 576.0)","parts of the machine: joints.csv, screws.csv"
+21,screw on,Cassette,Insert-177,6 x M5x20,1.6,from above,screwdriver,"(879.25, 2121.0, 604.0) (956.15, 2121.0, 604.0) (1033.05, 2121.0, 604.0) (1109.95, 2121.0, 604.0) (1186.85, 2121.0, 604.0) (1263.75, 2121.0, 604.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,Insert-177,Fence-177,9 x M3x16,0.33,from above,screwdriver,"(876.75, 2134.0, 623.0) (925.438, 2134.0, 623.0) (974.125, 2134.0, 623.0) (1022.812, 2134.0, 623.0) (1071.5, 2134.0, 623.0) (1120.188, 2134.0, 623.0) (1168.875, 2134.0, 623.0) (1217.562, 2134.0, 623.0) (1266.25, 2134.0, 623.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,Cassette,Insert-234,4 x M4x16,0.79,from above,screwdriver,"(821.0, 2110.36, 604.0) (821.0, 2124.36, 604.0) (860.0, 2110.36, 604.0) (860.0, 2124.36, 604.0)","parts of the machine: joints.csv, screws.csv"
+24,screw on,Insert-234,Fence-234,4 x M3x16,0.33,from above,screwdriver,"(819.75, 2134.0, 623.0) (833.583, 2134.0, 623.0) (847.417, 2134.0, 623.0) (861.25, 2134.0, 623.0)","parts of the machine: joints.csv, screws.csv"
+25,screw on,J214,Jaw-234,1 x M4x10,1.8,from the back (towards -y),screwdriver,"(843.0, 2106.0, 613.0)","parts of the machine: joints.csv, screws.csv"
+26,screw on,J210,Jaw-177,1 x M4x10,1.8,from the back (towards -y),screwdriver,"(900.0, 2106.0, 613.0)","parts of the machine: joints.csv, screws.csv"
+27,screw on,J212,rail of Lock screw-177,"1 x M4x16, 1 x M4x12",2.4,from the front (towards +y),screwdriver,"(905.5, 2051.3, 626.0) (905.5, 2051.3, 643.0)",
+28,screw on,J213,J212,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(921.5, 2046.2, 634.4) (921.5, 2048.2, 644.4)",
+29,screw on,J216,fixed block of Lock screw-234,"1 x M5x16, 1 x M5x20",4.8,from below,screwdriver,"(789.0, 2115.5, 599.0) (802.0, 2125.5, 599.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Stock-saw/Y2"
+30,fix the first rail,Lock screw-234,Lock screw-177,,,,,,pair H-Stock-saw/Y2: only Lock screw-177: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.009 mm in 100 mm
+31,run the travel,Lock screw-234,Lock screw-177,,,,,,"pair H-Stock-saw/Y2: drives without power, a lift held from below. Lock screw-234 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lock screw-234 finds its own place"
+32,tighten the second rail,Lock screw-234,Lock screw-177,,,,,,"pair H-Stock-saw/Y2: stop the driven part at each screw place of Lock screw-234 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+33,shim,Lock screw-234,Lock screw-177,,,,,,"pair H-Stock-saw/Y2: dial gauge on the driven part: error over the travel at most 0.009 mm. Fill what is left under Lock screw-234 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lock screw-177"
+34,glue,Lock screw-234,Lock screw-177,,,,,,"pair H-Stock-saw/Y2: last of all: a bead of toughened epoxy along the edges of Lock screw-234 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+35,screw on,J217,carriage of Linear motor guide,"2 x M5x16 with washers 1 mm, 2 x M5x16",4.8,from the right (towards -x),screwdriver,"(1071.0, 2325.0, 530.0) (1071.0, 2325.0, 560.0) (1071.0, 2355.0, 530.0) (1071.0, 2355.0, 560.0)",threads of the bought part
+36,screw on,J217,Tow beam,4 x M5x20,4.8,from the right (towards -x),screwdriver,"(1065.0, 2329.5, 580.5) (1065.0, 2350.5, 593.5) (1065.0, 2329.5, 593.5) (1065.0, 2350.5, 580.5)",
+37,screw on,unit of Linear motor guide,J219,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(1026.5, 2340.0, 530.0) (1026.5, 2340.0, 560.0)",threads of the bought part
+38,screw on,J500,carriage of Z screw column,4 x M5x16,4.8,from the right (towards -x),screwdriver,"(724.5, 2105.0, 658.0) (724.5, 2135.0, 658.0) (724.5, 2105.0, 688.0) (724.5, 2135.0, 688.0)",threads of the bought part
+39,screw on,H-Stock-saw_R6 housing,J500,2 x M5x16,4.8,from above,screwdriver,"(729.5, 2110.5, 694.0) (729.5, 2129.5, 694.0)",
+40,screw on,J220,J221,4 x M5x20,4.8,from the left (towards +x),screwdriver,"(656.0, 2109.5, 587.5) (656.0, 2130.5, 632.5) (656.0, 2109.5, 632.5) (656.0, 2130.5, 587.5)",
+41,screw on,Sole plate,Bed,18 x M5x12,3.8,from above,screwdriver,"(656.25, 1951.25, 470.0) (656.25, 2448.75, 470.0) (742.188, 1951.25, 470.0) (742.188, 2448.75, 470.0) (828.125, 1951.25, 470.0) (828.125, 2448.75, 470.0) (914.062, 1951.25, 470.0) (914.062, 2448.75, 470.0) (1000.0, 1951.25, 470.0) (1000.0, 2448.75, 470.0) (1085.938, 1951.25, 470.0) (1085.938, 2448.75, 470.0) (1171.875, 1951.25, 470.0) (1171.875, 2448.75, 470.0) (1257.812, 1951.25, 470.0) (1257.812, 2448.75, 470.0) (1343.75, 1951.25, 470.0) (1343.75, 2448.75, 470.0)","parts of the machine: joints.csv, screws.csv"
+42,screw on,Lot and length camera,Gauge mast,2 x M4x16,1.4,from the right (towards -x),screwdriver,"(1323.0, 2115.0, 690.0) (1323.0, 2133.0, 704.0)","parts of the machine: joints.csv, screws.csv"
+43,screw on,Cassette,Index bracket,1 x M4x16,1.9,from below,screwdriver,"(825.0, 2149.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+44,screw on,Cassette,Encoded stop,2 x M4x10,1.9,from above,screwdriver,"(1283.5, 2111.0, 616.0) (1283.5, 2130.0, 616.0)","parts of the machine: joints.csv, screws.csv"
+45,screw on,Index bracket,Index motor,1 x M4x8,1.9,from above,screwdriver,"(825.0, 2149.5, 637.5)","parts of the machine: joints.csv, screws.csv"
+46,screw on,Cassette,Strike,2 x M3x12,0.81,from above,screwdriver,"(1028.75, 2191.0, 600.0) (1071.25, 2191.0, 600.0)","parts of the machine: joints.csv, screws.csv"
+47,screw on,Index motor,Index finger,2 x M2.5x8,0.46,from above,screwdriver,"(819.0, 2113.45, 637.5) (819.0, 2126.55, 637.5)","parts of the machine: joints.csv, screws.csv"

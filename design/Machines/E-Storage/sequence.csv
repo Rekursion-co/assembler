@@ -6,7 +6,7 @@ step,fit,units,members,route,path,joints,minutes
 4,017 ID and optical telemetry,1,24,"[[2, 1, 0]]",-z,E-Storage-E018:bond,5
 5,019 Keeper1,1,20,"[[2, 1, 0]]",-z,E-Storage-E017:screw 2xM4x10 1.4 Nm,1.7
 6,018 Keeper-1,1,18,"[[2, 1, 0]]",-z,E-Storage-E016:screw 2xM4x10 1.4 Nm,1.7
-7,016 Sealed S17 (start a bench sub-assembly),1,23,,place in bench vice or on datum plate,,2
+7,"016 Sealed S17 (work piece, ready)",1,23,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 8,001 Bed,1,1 6 9,"[[2, 1, 0]]",-z,E-Storage-B001-1:screw 12xM5x12 3.8 Nm,7.2
 9,002 Nest riser,1,2,"[[2, 1, 0]]",-z,E-Storage-E001:screw 6xM4x20 1.9 Nm,3.1
 10,032 Land 22 Carrier,1,B005,"[[2, 1, 0]]",-z,E-Storage-B001-B005:screw 2xM4x20 1.9 Nm,1.7
@@ -25,4 +25,4 @@ step,fit,units,members,route,path,joints,minutes
 23,014 Rail cleat,1,31,"[[2, 1, 0]]",-z,E-Storage-E008:screw 1xM4x12 1.9 Nm,1.4
 24,011 Port barrier,1,29,"[[1, -1, 0]]",+y,E-Storage-E009:screw 2xM3x16 0.33 Nm,1.7
 25,015 Flag reader,1,28,"[[2, 1, 0]]",-z,E-Storage-E010:screw 1xM4x8 1.4 Nm,1.4
-26,025 Servo Y,1,10,"[[2, 1, 0]]",-z,E-Storage-E020:screw 2xM4x10 1.9 Nm; E-Storage-E021:screw 2xM4x10 1.9 Nm,2.4
+26,025 Servo Y,1,10,"[[2, 1, 0]]",-z,"E-Storage-E020:screw 2xM4x10 1.9 Nm (gone, see brackets.csv); E-Storage-E021:screw 2xM4x10 1.9 Nm",1.7

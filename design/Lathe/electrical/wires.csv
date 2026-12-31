@@ -179,8 +179,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 178,Gauge,-,X0C,5.1,W Gauge,core 2,0.34,4.2,24,0.05,0.1,no,"diameter against the master, um"
 179,Gauge,out,X1C,2,W Gauge,core 3,0.34,4.2,24,0.02,0.04,no,"diameter against the master, um"
 180,X1C,2,M4,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"diameter against the master, um"
-181,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,1.19,1.29,no,24 V for outputs
-182,X0,5.1,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,1.19,1.29,no,zero for outputs
+181,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,1.18,1.28,no,24 V for outputs
+182,X0,5.1,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,1.18,1.28,no,zero for outputs
 183,XoutputsC,1.2,KM,24V,cabinet,blue,0.5,0.8,24,0.1,0.03,no,coils of the relays for the motors
 184,KM,0V,X0C,6.1,cabinet,white-blue,0.5,0.8,24,0.1,0.03,no,coils of the relays for the motors
 185,F1,5,KM,COM1,W F1,core 1,0.75,5.0,24,1.6,1.73,no,24 V of Coolant pump
@@ -228,9 +228,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 227,Seal air,-,M5,14,W Seal air,core 2,0.5,4.5,24,0.04,0.06,no,open
 228,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.3,24,0.42,0.59,no,light
 229,Work light,-,M5,15,W Work light,core 2,0.5,4.3,24,0.42,0.59,no,light
-230,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.19,0.13,no,24 V for outputs
-231,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
-232,Cabinet fan,-,X0,6.2,cabinet,white-blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
+230,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.18,0.13,no,24 V for outputs
+231,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
+232,Cabinet fan,-,X0,6.2,cabinet,white-blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
 233,A11,13,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
 234,XA,44,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
 235,Hatch lock,door 2,XA,45,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"

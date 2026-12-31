@@ -42,6 +42,26 @@ A ninth pad alone at the opposite edge is PWM, for the gauge cell.
   Measure each colour of a bought cable before 5 V go on it. **Its plug at the motor end does not fit our motor**: that sheet shows 15 pins for the encoder and a square plug of 4 for the phases. Cut both off and put the plugs of the D4 on.
 - 100 Ω in each line keeps the chip cool when a wire touches 0 V. A diode takes peaks on the 5 V. **24 V on any wire destroys it.** The plugs ENC and MOTOR of D4 look the same, so mark them.
 
+## The motor cables of the first line are made here
+
+The first line makes all 129 cables of its step motors from reels, also those of 3 and 5 m. Only two bought ones stay in the order, for the trials T1 and P32 with bought motors. A cable needs two plugs at the motor end, about 13 minutes of work with its test, and no other tool than the hand crimp tool of the motor cell.
+
+**Test of a finished cable, before it goes to a drive.** The test plug has the two plugs of a motor. In it each core goes over a resistor of its own to the core 0 V of the encoder, and that core is joined directly:
+
+| Core | Resistor | Core | Resistor | Core | Resistor |
+|---|---:|---|---:|---|---:|
+| 5 V | 150 Ω | B- | 680 Ω | motor B+ | 3.3 kΩ |
+| A+ | 220 Ω | motor A+ | 1 kΩ | motor B- | 4.7 kΩ |
+| A- | 330 Ω | motor A- | 1.5 kΩ | brake + | 6.8 kΩ |
+| B+ | 470 Ω | | | brake 0 V | 10 kΩ |
+
+1. Put the test plug on the motor end. Hold one tip of the multimeter on 0 V at the drive end and go over the other cores with the other tip. Each has to show its value within 5 %.
+2. No value: the core is open or its pin did not lock. The value of another core: two are changed over. Too low: two touch each other.
+3. Both screens against every core: open.
+4. Pull at each wire behind its plug, about 10 N. Nothing moves.
+
+**It does not see a crimp that is only bad**, half an ohm more than it should have. That one gets warm: feel both plugs after ten minutes of the first run. Nobody has made or tested one of these cables yet.
+
 ## Setting
 
 A new chip gives **one** line a turn. A motor with such a board reports a fault and does not turn. Before the board goes into the motor, or for a whole panel at once, an adapter from USB to SPI writes four things. Clock high at rest, data taken at the rising edge, at most 16 MHz, 24 bits in each message:

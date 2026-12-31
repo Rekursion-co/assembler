@@ -3,9 +3,7 @@ Gauge: Control box,KM,relay board 4,15.0,5.0,75,90,60
 Gauge: Control box,KB,relay board 4,95.0,5.0,75,90,60
 Gauge: Control box,Z motor brake arrester,coil diode,175.0,5.0,12,30,15
 Gauge: Control box,X0:1,terminal,175.0,50.0,5.2,45,45
-Gauge: Control box,X0:2,terminal,180.2,50.0,5.2,45,45
-Gauge: Control box,Xoutputs:1,terminal,185.4,50.0,5.2,45,45
-Gauge: Control box,Xoutputs:2,terminal,190.6,50.0,5.2,45,45
+Gauge: Control box,Xoutputs:1,terminal,180.2,50.0,5.2,45,45
 cells cabinet,Gauge U2,D4,574,543.8,39,160,135
 cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
 cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31

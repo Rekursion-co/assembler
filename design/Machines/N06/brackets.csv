@@ -1,62 +1,67 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,join on the bench,J309,motor of Y belt way-1,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
-2,join on the bench,J315,motor of Y belt way1,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
-3,screw on,J311,rail of Y belt way-1,2 x M4x16,2.4,from below,"(803.0, 2470.04, 503.0) (803.0, 2489.04, 503.0)",
-4,screw on,J313,rack of Y belt way1,2 x M5x16,4.8,from the left (towards +x),"(1205.0, 1949.8, 479.5) (1205.0, 2008.8, 480.5)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
-5,screw on,J313,Sole plate,2 x M5x20,4.8,from above,"(1199.5, 1968.8, 460.0) (1199.5, 1989.8, 460.0)",
-6,screw on,J314,rack of Y belt way1,2 x M5x16,4.8,from the left (towards +x),"(1205.0, 2306.2, 479.5) (1205.0, 2365.2, 480.5)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
-7,screw on,J314,Bed,2 x M5x20,4.8,from above,"(1198.5, 2325.2, 470.0) (1198.5, 2346.2, 470.0)",
-8,screw on,J316,rail of Y belt way1,2 x M4x12,2.4,from below,"(1189.0, 1980.96, 503.0) (1189.0, 2040.96, 503.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
-9,screw on,J317,rail of Y belt way1,2 x M4x12,2.4,from below,"(1189.0, 2337.04, 503.0) (1189.0, 2399.04, 503.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
-10,screw on,J318,carriage of Lift screw-1,2 x M3x8,1.0,from the back (towards -y),"(852.5, 2098.5, 697.5) (852.5, 2098.5, 707.5)",threads of the bought part
-11,screw on,Closing slide1,nut of Lift screw1,2 x M3x12,1.0,from the back (towards -y),"(1133.9, 2050.5, 708.4) (1137.9, 2050.5, 700.4)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-12,screw on,J327,free block of Lift screw1,2 x M3x12,1.0,from the right (towards -x),"(1141.5, 2024.9, 553.4) (1141.5, 2035.9, 557.4)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-13,screws of the machine parts,Bed,Brush stand-1,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,Bed,Brush stand1,,,,,see joints.csv and screws.csv
-15,screw on,J306,carriage of Y belt way-1,4 x M3x12,1.0,from the right (towards -x),"(823.0, 2065.5, 506.5) (823.0, 2065.5, 531.5) (823.0, 2090.5, 506.5) (823.0, 2090.5, 531.5)",threads of the bought part
-16,screw on,J306,Runner-1,2 x M3x12,1.0,from below,"(826.9, 2056.9, 535.0) (826.9, 2098.9, 535.0)",
-17,screw on,J307,rack of Y belt way-1,2 x M5x16,4.8,from the right (towards -x),"(801.0, 2009.8, 479.5) (801.0, 2068.8, 480.5)",
-18,screw on,J307,Bed,2 x M5x16,4.8,from above,"(834.5, 2042.0, 470.0) (834.5, 2058.0, 470.0)",
-19,screw on,J308,rack of Y belt way-1,2 x M5x16,4.8,from the right (towards -x),"(801.0, 2306.2, 479.5) (801.0, 2365.2, 480.5)",
-20,screw on,J308,Bed,2 x M5x16,4.8,from above,"(834.5, 2316.2, 470.0) (834.5, 2355.2, 470.0)",
-21,screw on,J309,Runner-1,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(795.0, 2085.35, 539.5) (795.0, 2101.35, 546.5)",
-22,screw on,rail of Y belt way-1,J310,2 x M3x12,1.0,from above,"(802.9, 1965.86, 503.0) (802.9, 2001.86, 503.0)",
-23,screw on,J311,Bed,4 x M5x16,4.8,from above,"(789.5, 2459.54, 470.0) (828.5, 2498.54, 470.0) (789.5, 2498.54, 470.0) (828.5, 2459.54, 470.0)",
-24,screw on,J312,carriage of Y belt way1,4 x M3x12,1.0,from the left (towards +x),"(1169.0, 2065.5, 506.5) (1169.0, 2065.5, 531.5) (1169.0, 2090.5, 506.5) (1169.0, 2090.5, 531.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
-25,fix the first rail,Y belt way1,Y belt way-1,,,,,pair N06/Y2: only Y belt way-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.010 mm in 100 mm
-26,run the travel,Y belt way1,Y belt way-1,,,,,"pair N06/Y2: drives without power, a lift held from below. Y belt way1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y belt way1 finds its own place"
-27,tighten the second rail,Y belt way1,Y belt way-1,,,,,"pair N06/Y2: stop the driven part at each screw place of Y belt way1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-28,shim,Y belt way1,Y belt way-1,,,,,"pair N06/Y2: dial gauge on the driven part: error over the travel at most 0.010 mm. Fill what is left under Y belt way1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y belt way-1"
-29,glue,Y belt way1,Y belt way-1,,,,,"pair N06/Y2: last of all: a bead of toughened epoxy along the edges of Y belt way1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-30,screw on,J312,Runner1,4 x M4x12,2.4,from the left (towards +x),"(1165.0, 2058.0, 539.0) (1165.0, 2098.0, 549.0) (1165.0, 2058.0, 549.0) (1165.0, 2098.0, 539.0)",
-31,screw on,J315,Runner1,"1 x M5x20, 1 x M5x16",4.8,from the right (towards -x),"(1205.0, 2085.35, 539.5) (1205.0, 2101.35, 546.5)",
-32,screw on,J316,J313+J314,2 x M3x12,1.0,from the left (towards +x),"(1197.0, 2000.86, 478.9) (1197.0, 2006.86, 484.9)",
-33,screw on,J317,J313+J314,2 x M3x12,1.0,from the left (towards +x),"(1197.0, 2355.94, 481.9) (1197.0, 2362.94, 484.9)",
-34,screw on,Closing slide-1,J318,2 x M3x12,1.0,from the right (towards -x),"(855.0, 2101.4, 692.9) (855.0, 2101.4, 721.9)",
-35,screw on,Closing slide-1,nut of Lift screw-1,2 x M3x12,1.0,from the front (towards +y),"(858.9, 2104.5, 698.4) (862.9, 2104.5, 708.4)",
-36,screw on,J319,rail of Lift screw-1,"1 x M4x16, 1 x M4x12",2.4,from the left (towards +x),"(835.0, 2084.5, 568.05) (835.0, 2084.5, 598.05)",
-37,screw on,J319,Runner-1,"2 x M5x16, 1 x M5x20",4.8,from above,"(801.5, 2065.0, 555.0) (801.5, 2093.0, 555.0) (821.5, 2074.0, 555.0)",
-38,screw on,J320,rail of Lift screw-1,4 x M4x16,2.4,from the front (towards +y),"(839.0, 2080.5, 607.77) (848.0, 2080.5, 662.77) (839.0, 2080.5, 662.77) (848.0, 2080.5, 607.77)",
-39,screw on,J321,fixed block of Lift screw-1,2 x M3x12,1.0,from the front (towards +y),"(837.9, 2104.5, 724.4) (842.9, 2104.5, 733.4)",
-40,screw on,J321,J319+J320,2 x M3x12,1.0,from above,"(825.4, 2075.4, 669.77) (851.4, 2077.4, 669.77)",
-41,screw on,J322,free block of Lift screw-1,2 x M4x16,2.4,from the back (towards -y),"(848.0, 2135.5, 554.5) (858.0, 2135.5, 556.5)",
-42,screw on,J322,Runner-1,"1 x M5x20, 1 x M5x16",4.8,from the right (towards -x),"(835.0, 2149.0, 541.0) (835.0, 2169.0, 550.0)",
-43,screw on,J323,carriage of Lift screw1,4 x M3x12,1.0,from the back (towards -y),"(1147.5, 2098.5, 697.5) (1162.5, 2098.5, 697.5) (1147.5, 2098.5, 707.5) (1162.5, 2098.5, 707.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-44,screw on,J323,Closing slide1,2 x M5x20,4.8,from the back (towards -y),"(1136.5, 2104.5, 694.5) (1139.5, 2104.5, 711.5)",
-45,screw on,J324,rail of Lift screw1,"1 x M4x16, 1 x M4x12",2.4,from the right (towards -x),"(1165.0, 2084.5, 568.05) (1165.0, 2084.5, 598.05)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-46,screw on,J324,Runner1,"2 x M5x16, 1 x M5x20",4.8,from above,"(1198.5, 2065.0, 555.0) (1198.5, 2094.0, 555.0) (1178.5, 2074.0, 555.0)",
-47,screw on,J325,rail of Lift screw1,2 x M3x12,1.0,from the front (towards +y),"(1153.9, 2080.5, 605.13) (1161.9, 2080.5, 605.13)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-48,screw on,J326,fixed block of Lift screw1,2 x M5x16,4.8,from the left (towards +x),"(1110.5, 2025.5, 722.0) (1110.5, 2042.5, 722.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
-49,fix the first rail,Lift screw1,Lift screw-1,,,,,pair N06/Z3: only Lift screw-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-50,run the travel,Lift screw1,Lift screw-1,,,,,"pair N06/Z3: drives without power, a lift held from below. Lift screw1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lift screw1 finds its own place"
-51,tighten the second rail,Lift screw1,Lift screw-1,,,,,"pair N06/Z3: stop the driven part at each screw place of Lift screw1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-52,shim,Lift screw1,Lift screw-1,,,,,"pair N06/Z3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Lift screw1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lift screw-1"
-53,glue,Lift screw1,Lift screw-1,,,,,"pair N06/Z3: last of all: a bead of toughened epoxy along the edges of Lift screw1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-54,screw on,J327,Runner1,2 x M3x12,1.0,from the front (towards +y),"(1167.9, 2047.5, 539.4) (1173.9, 2047.5, 545.4)",
-55,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
-56,screws of the machine parts,Sole plate,Land 38 Coupon,,,,,see joints.csv and screws.csv
-57,screws of the machine parts,Bed,Optical pedestal,,,,,see joints.csv and screws.csv
-58,screws of the machine parts,Load cell1,Bin floor1,,,,,see joints.csv and screws.csv
-59,screws of the machine parts,Load cell-1,Bin floor-1,,,,,see joints.csv and screws.csv
-60,screws of the machine parts,Brush stand1,Brush spine,,,,,see joints.csv and screws.csv
-61,screws of the machine parts,Brush stand-1,Brush spine,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,join on the bench,J309,motor of Y belt way-1,,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+2,join on the bench,J315,motor of Y belt way1,,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+3,screw on,J318,carriage of Lift screw-1,2 x M3x8,1.0,from the back (towards -y),screwdriver,"(852.5, 2098.5, 697.5) (852.5, 2098.5, 707.5)",threads of the bought part
+4,put the drive together,Lift screw-1,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+5,screw on,J313,rack of Y belt way1,2 x M5x16,4.8,from the left (towards +x),screwdriver,"(1205.0, 1949.8, 479.5) (1205.0, 2008.8, 480.5)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
+6,screw on,J314,rack of Y belt way1,2 x M5x16,4.8,from the left (towards +x),screwdriver,"(1205.0, 2306.2, 479.5) (1205.0, 2365.2, 480.5)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
+7,screw on,J313,Sole plate,2 x M5x20,4.8,from above,screwdriver,"(1199.5, 1968.8, 460.0) (1199.5, 1989.8, 460.0)",
+8,screw on,J314,Bed,2 x M5x20,4.8,from above,screwdriver,"(1198.5, 2325.2, 470.0) (1198.5, 2346.2, 470.0)",
+9,screw on,J316,rail of Y belt way1,2 x M4x12,2.4,from below,screwdriver,"(1189.0, 1980.96, 503.0) (1189.0, 2040.96, 503.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
+10,screw on,J317,rail of Y belt way1,2 x M4x12,2.4,from below,screwdriver,"(1189.0, 2337.04, 503.0) (1189.0, 2399.04, 503.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
+11,put the drive together,Y belt way1,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+12,screw on,Closing slide-1,J318,2 x M3x12,1.0,from the right (towards -x),hand key,"(855.0, 2101.4, 692.9) (855.0, 2101.4, 721.9)",
+13,screw on,J325,rail of Lift screw1,2 x M3x12,1.0,from the front (towards +y),hand key,"(1153.9, 2080.5, 605.13) (1161.9, 2080.5, 605.13)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3; J325 is one part with J324"
+14,screw on,J317,J313+J314,2 x M3x12,1.0,from the left (towards +x),hand key,"(1197.0, 2355.94, 481.9) (1197.0, 2362.94, 484.9)",
+15,screw on,J316,J313+J314,2 x M3x12,1.0,from the left (towards +x),hand key,"(1197.0, 2000.86, 478.9) (1197.0, 2006.86, 484.9)",
+16,screw on,J306,Runner-1,2 x M3x12,1.0,from below,screwdriver,"(826.9, 2056.9, 535.0) (826.9, 2098.9, 535.0)",
+17,screw on,J306,carriage of Y belt way-1,4 x M3x12,1.0,from the right (towards -x),"hand key for 2 of 4, screwdriver for the rest","(823.0, 2065.5, 506.5) (823.0, 2065.5, 531.5) (823.0, 2090.5, 506.5) (823.0, 2090.5, 531.5)",threads of the bought part
+18,screw on,Closing slide-1,nut of Lift screw-1,2 x M3x12,1.0,from the front (towards +y),"hand key for 1 of 2, screwdriver for the rest","(858.9, 2104.5, 698.4) (862.9, 2104.5, 708.4)",
+19,screw on,J321,fixed block of Lift screw-1,2 x M3x12,1.0,from the front (towards +y),"hand key for 1 of 2, screwdriver for the rest","(837.9, 2104.5, 724.4) (842.9, 2104.5, 733.4)",
+20,screw on,J321,J319+J320,2 x M3x12,1.0,from above,"hand key for 1 of 2, screwdriver for the rest","(825.4, 2075.4, 669.77) (851.4, 2077.4, 669.77)",J320 is one part with J319
+21,screw on,J319,Runner-1,"2 x M5x16, 1 x M5x20",4.8,from above,"hand key for 1 of 3, screwdriver for the rest","(801.5, 2065.0, 555.0) (801.5, 2093.0, 555.0) (821.5, 2074.0, 555.0)",
+22,screw on,J307,rack of Y belt way-1,2 x M5x16,4.8,from the right (towards -x),screwdriver,"(801.0, 2009.8, 479.5) (801.0, 2068.8, 480.5)",
+23,screw on,J308,rack of Y belt way-1,2 x M5x16,4.8,from the right (towards -x),screwdriver,"(801.0, 2306.2, 479.5) (801.0, 2365.2, 480.5)",
+24,screw on,J311,rail of Y belt way-1,2 x M4x16,2.4,from below,screwdriver,"(803.0, 2470.04, 503.0) (803.0, 2489.04, 503.0)",
+25,screw on,Closing slide1,nut of Lift screw1,2 x M3x12,1.0,from the back (towards -y),screwdriver,"(1133.9, 2050.5, 708.4) (1137.9, 2050.5, 700.4)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
+26,screw on,J327,free block of Lift screw1,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(1141.5, 2024.9, 553.4) (1141.5, 2035.9, 557.4)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
+27,screw on,Bed,Optical pedestal,4 x M4x20,1.9,from above,screwdriver,"(983.0, 2230.0, 520.0) (983.0, 2255.0, 520.0) (1017.0, 2230.0, 520.0) (1017.0, 2255.0, 520.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,Bed,Load cell-1,6 x M4x10,1.9,from above,screwdriver,"(915.0, 2342.5, 480.0) (915.0, 2395.0, 480.0) (915.0, 2447.5, 480.0) (985.0, 2342.5, 480.0) (985.0, 2395.0, 480.0) (985.0, 2447.5, 480.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,Bed,Load cell1,6 x M4x10,1.9,from above,screwdriver,"(1015.0, 2342.5, 480.0) (1015.0, 2395.0, 480.0) (1015.0, 2447.5, 480.0) (1085.0, 2342.5, 480.0) (1085.0, 2395.0, 480.0) (1085.0, 2447.5, 480.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,Bed,Brush stand-1,2 x M2.5x30,0.46,from above,screwdriver,"(894.5, 2391.225, 605.0) (894.5, 2403.775, 605.0)","parts of the machine: joints.csv, screws.csv"
+31,screw on,Bed,Brush stand1,2 x M2.5x30,0.46,from above,screwdriver,"(1105.5, 2391.225, 605.0) (1105.5, 2403.775, 605.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,J307,Bed,2 x M5x16,4.8,from above,screwdriver,"(834.5, 2042.0, 470.0) (834.5, 2058.0, 470.0)",
+33,screw on,J308,Bed,2 x M5x16,4.8,from above,screwdriver,"(834.5, 2316.2, 470.0) (834.5, 2355.2, 470.0)",
+34,screw on,J309,Runner-1,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),screwdriver,"(795.0, 2085.35, 539.5) (795.0, 2101.35, 546.5)",
+35,screw on,rail of Y belt way-1,J310,2 x M3x12,1.0,from above,screwdriver,"(802.9, 1965.86, 503.0) (802.9, 2001.86, 503.0)",J310 is one part with J307
+36,screw on,J311,Bed,4 x M5x16,4.8,from above,screwdriver,"(789.5, 2459.54, 470.0) (828.5, 2498.54, 470.0) (789.5, 2498.54, 470.0) (828.5, 2459.54, 470.0)",
+37,screw on,J312,carriage of Y belt way1,4 x M3x12,1.0,from the left (towards +x),screwdriver,"(1169.0, 2065.5, 506.5) (1169.0, 2065.5, 531.5) (1169.0, 2090.5, 506.5) (1169.0, 2090.5, 531.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N06/Y2"
+38,fix the first rail,Y belt way1,Y belt way-1,,,,,,pair N06/Y2: only Y belt way-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.010 mm in 100 mm
+39,run the travel,Y belt way1,Y belt way-1,,,,,,"pair N06/Y2: drives without power, a lift held from below. Y belt way1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y belt way1 finds its own place"
+40,tighten the second rail,Y belt way1,Y belt way-1,,,,,,"pair N06/Y2: stop the driven part at each screw place of Y belt way1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+41,shim,Y belt way1,Y belt way-1,,,,,,"pair N06/Y2: dial gauge on the driven part: error over the travel at most 0.010 mm. Fill what is left under Y belt way1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y belt way-1"
+42,glue,Y belt way1,Y belt way-1,,,,,,"pair N06/Y2: last of all: a bead of toughened epoxy along the edges of Y belt way1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+43,screw on,J312,Runner1,4 x M4x12,2.4,from the left (towards +x),screwdriver,"(1165.0, 2058.0, 539.0) (1165.0, 2098.0, 549.0) (1165.0, 2058.0, 549.0) (1165.0, 2098.0, 539.0)",
+44,screw on,J315,Runner1,"1 x M5x20, 1 x M5x16",4.8,from the right (towards -x),screwdriver,"(1205.0, 2085.35, 539.5) (1205.0, 2101.35, 546.5)",
+45,screw on,J319,rail of Lift screw-1,"1 x M4x16, 1 x M4x12",2.4,from the left (towards +x),screwdriver,"(835.0, 2084.5, 568.05) (835.0, 2084.5, 598.05)",
+46,screw on,J320,rail of Lift screw-1,4 x M4x16,2.4,from the front (towards +y),screwdriver,"(839.0, 2080.5, 607.77) (848.0, 2080.5, 662.77) (839.0, 2080.5, 662.77) (848.0, 2080.5, 607.77)",J320 is one part with J319
+47,screw on,J322,free block of Lift screw-1,2 x M4x16,2.4,from the back (towards -y),screwdriver,"(848.0, 2135.5, 554.5) (858.0, 2135.5, 556.5)",
+48,screw on,J322,Runner-1,"1 x M5x20, 1 x M5x16",4.8,from the right (towards -x),screwdriver,"(835.0, 2149.0, 541.0) (835.0, 2169.0, 550.0)",
+49,screw on,J323,carriage of Lift screw1,4 x M3x12,1.0,from the back (towards -y),screwdriver,"(1147.5, 2098.5, 697.5) (1162.5, 2098.5, 697.5) (1147.5, 2098.5, 707.5) (1162.5, 2098.5, 707.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
+50,screw on,J323,Closing slide1,2 x M5x20,4.8,from the back (towards -y),screwdriver,"(1136.5, 2104.5, 694.5) (1139.5, 2104.5, 711.5)",
+51,screw on,J324,rail of Lift screw1,"1 x M4x16, 1 x M4x12",2.4,from the right (towards -x),screwdriver,"(1165.0, 2084.5, 568.05) (1165.0, 2084.5, 598.05)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3"
+52,screw on,J324,Runner1,"2 x M5x16, 1 x M5x20",4.8,from above,screwdriver,"(1198.5, 2065.0, 555.0) (1198.5, 2094.0, 555.0) (1178.5, 2074.0, 555.0)",
+53,screw on,J326,fixed block of Lift screw1,2 x M5x16,4.8,from the left (towards +x),screwdriver,"(1110.5, 2025.5, 722.0) (1110.5, 2042.5, 722.0)","finger tight only: torque comes with ""tighten the second rail"" of N06/Z3; J326 is one part with J324"
+54,fix the first rail,Lift screw1,Lift screw-1,,,,,,pair N06/Z3: only Lift screw-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+55,run the travel,Lift screw1,Lift screw-1,,,,,,"pair N06/Z3: drives without power, a lift held from below. Lift screw1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lift screw1 finds its own place"
+56,tighten the second rail,Lift screw1,Lift screw-1,,,,,,"pair N06/Z3: stop the driven part at each screw place of Lift screw1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+57,shim,Lift screw1,Lift screw-1,,,,,,"pair N06/Z3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Lift screw1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lift screw-1"
+58,glue,Lift screw1,Lift screw-1,,,,,,"pair N06/Z3: last of all: a bead of toughened epoxy along the edges of Lift screw1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+59,screw on,J327,Runner1,2 x M3x12,1.0,from the front (towards +y),screwdriver,"(1167.9, 2047.5, 539.4) (1173.9, 2047.5, 545.4)",
+60,screw on,Sole plate,Bed,14 x M5x12,3.8,from above,screwdriver,"(771.25, 2043.75, 470.0) (771.25, 2631.25, 470.0) (847.5, 2043.75, 470.0) (847.5, 2631.25, 470.0) (923.75, 2043.75, 470.0) (923.75, 2631.25, 470.0) (1000.0, 2043.75, 470.0) (1000.0, 2631.25, 470.0) (1076.25, 2043.75, 470.0) (1076.25, 2631.25, 470.0) (1152.5, 2043.75, 470.0) (1152.5, 2631.25, 470.0) (1228.75, 2043.75, 470.0) (1228.75, 2631.25, 470.0)","parts of the machine: joints.csv, screws.csv"
+61,screw on,Sole plate,Land 38 Coupon,8 x M4x20,1.9,from above,screwdriver,"(933.0, 1923.1, 576.0) (971.0, 1953.9, 576.0) (1029.0, 1923.1, 576.0) (1067.0, 1953.9, 576.0) (1029.0, 1851.1, 576.0) (1067.0, 1881.9, 576.0) (933.0, 1851.1, 576.0) (971.0, 1881.9, 576.0)","parts of the machine: joints.csv, screws.csv"
+62,screw on,Load cell1,Bin floor1,4 x M2.5x5,0.41,from above,screwdriver,"(1012.45, 2367.475, 482.0) (1012.45, 2422.525, 482.0) (1087.55, 2367.475, 482.0) (1087.55, 2422.525, 482.0)","parts of the machine: joints.csv, screws.csv"
+63,screw on,Load cell-1,Bin floor-1,4 x M2.5x5,0.41,from above,screwdriver,"(912.45, 2367.475, 482.0) (912.45, 2422.525, 482.0) (987.55, 2367.475, 482.0) (987.55, 2422.525, 482.0)","parts of the machine: joints.csv, screws.csv"
+64,screw on,Optical pedestal,Grazing inspection,2 x M4x10,1.9,from above,screwdriver,"(983.0, 2217.5, 550.0) (1017.0, 2267.5, 550.0)","parts of the machine: joints.csv, screws.csv"
+65,screw on,Brush stand1,Brush spine,1 x M2.5x10,0.46,from above,screwdriver,"(1105.5, 2397.5, 615.0)","parts of the machine: joints.csv, screws.csv"
+66,screw on,Brush stand-1,Brush spine,1 x M2.5x10,0.46,from above,screwdriver,"(894.5, 2397.5, 615.0)","parts of the machine: joints.csv, screws.csv"

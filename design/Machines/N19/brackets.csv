@@ -1,36 +1,44 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,Vacuum shoe,N19_F8,,,,,with the unit drawn in Units/
-2,screw on,J464,carriage of Cascade 1 0,4 x M3x10,1.0,from the front (towards +y),"(850.5, 2321.5, 801.5) (865.5, 2321.5, 801.5) (850.5, 2321.5, 811.5) (865.5, 2321.5, 811.5)",threads of the bought part
-3,glue in the machine,nut of Cascade 1 0,J464,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x26 mm. Leave it overnight"
-4,screw on,J469,carriage of Cascade 0 0,4 x M3x12,1.0,from the back (towards -y),"(1168.5, 2277.5, 768.0) (1183.5, 2277.5, 768.0) (1168.5, 2277.5, 778.0) (1183.5, 2277.5, 778.0)",threads of the bought part
-5,screw on,Bridge with J462,carriage of Servo rail-355,2 x M5x20,4.8,from above,"(660.0, 2372.0, 846.5) (690.0, 2372.0, 846.5)",threads of the bought part
-6,screw on,unit of Servo rail-355,J505,2 x M5x10,4.8,from above,"(660.0, 2115.5, 802.0) (690.0, 2115.5, 802.0)",threads of the bought part
-7,screw on,Upright-355-295,J505,2 x M3x12,1.0,from the back (towards -y),"(655.9, 2187.5, 798.9) (673.9, 2187.5, 798.9)",
-8,screw on,Bridge with J463,carriage of Servo rail315,2 x M5x20,4.8,from above,"(1310.0, 2372.0, 846.5) (1340.0, 2372.0, 846.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
-9,screw on,unit of Servo rail315,J506,2 x M5x10,4.8,from above,"(1310.0, 2115.5, 802.0) (1340.0, 2115.5, 802.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
-10,fix the first rail,Servo rail315,Servo rail-355,,,,,pair N19/Y2: only Servo rail-355: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-11,run the travel,Servo rail315,Servo rail-355,,,,,"pair N19/Y2: drives without power, a lift held from below. Servo rail315 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo rail315 finds its own place"
-12,tighten the second rail,Servo rail315,Servo rail-355,,,,,"pair N19/Y2: stop the driven part at each screw place of Servo rail315 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-13,shim,Servo rail315,Servo rail-355,,,,,"pair N19/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo rail315 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo rail-355"
-14,glue,Servo rail315,Servo rail-355,,,,,"pair N19/Y2: last of all: a bead of toughened epoxy along the edges of Servo rail315 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-15,screw on,Upright315-295,J506,2 x M3x12,1.0,from the back (towards -y),"(1317.9, 2187.5, 798.9) (1345.9, 2187.5, 798.9)",
-16,screw on,J464,Label head plate,2 x M3x12,1.0,from the left (towards +x),"(868.0, 2317.4, 818.9) (868.0, 2318.4, 826.9)",
-17,screw on,J465,rail of Cascade 1 0,2 x M4x16,2.4,from above,"(852.0, 2335.5, 824.95) (863.0, 2335.5, 824.95)",
-18,screw on,J466,rail of Cascade 1 0,"1 x M5x16, 1 x M5x12",4.8,from the back (towards -y),"(856.5, 2339.5, 818.07) (863.5, 2339.5, 783.07)",
-19,screw on,J465,J466,2 x M3x12,1.0,from above,"(851.9, 2348.4, 824.95) (866.9, 2342.4, 824.95)",
-20,screw on,J467,fixed block of Cascade 1 0,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the left (towards +x),"(837.0, 2288.5, 683.0) (837.0, 2308.5, 688.0)",
-21,screw on,J467,J465+J466,2 x M4x16,2.4,from the left (towards +x),"(842.0, 2343.5, 782.57) (842.0, 2343.5, 793.57)",
-22,screw on,J468,free block of Cascade 1 0,2 x M5x20,4.8,from the left (towards +x),"(837.0, 2288.0, 830.0) (837.0, 2308.0, 831.0)",
-23,screw on,J469,Key beam body 3,2 x M3x12,1.0,from the right (towards -x),"(1166.0, 2282.4, 761.9) (1166.0, 2312.4, 759.9)",
-24,screw on,Key beam body 1,nut of Cascade 0 0,2 x M5x20,4.8,from the left (towards +x),"(1166.0, 2225.5, 774.5) (1166.0, 2247.5, 781.5)",
-25,screw on,J470,rail of Cascade 0 0,2 x M3x12,1.0,from above,"(1170.9, 2262.4, 791.45) (1182.9, 2264.4, 791.45)",
-26,screw on,J471,free block of Cascade 0 0,2 x M4x16,2.4,from the right (towards -x),"(1197.0, 2233.5, 796.0) (1197.0, 2247.5, 798.0)",
-27,screw on,J471,J470,2 x M5x20,4.8,from the right (towards -x),"(1200.0, 2258.0, 795.95) (1200.0, 2263.0, 806.95)",
-28,screw on,J472,fixed block of Cascade 0 0,2 x M5x20,4.8,from the right (towards -x),"(1197.0, 2226.5, 671.5) (1197.0, 2246.5, 675.5)",
-29,screw on,J471,J472,2 x M3x12,1.0,from above,"(1200.9, 2241.4, 781.0) (1203.9, 2227.4, 781.0)",
-30,screws of the machine parts,Sole plate,Foot-355,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,Sole plate,Foot315,,,,,see joints.csv and screws.csv
-32,screws of the machine parts,Sole plate,Land 28 outer panel,,,,,see joints.csv and screws.csv
-33,screws of the machine parts,Sole plate,Land 52 Rim113,,,,,see joints.csv and screws.csv
-34,screws of the machine parts,Sole plate,Land 45 Rim-120,,,,,see joints.csv and screws.csv
-35,screws of the machine parts,Corner imager,Bridge,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,Vacuum shoe,N19_F8,,,,,,with the unit drawn in Units/
+2,screw on,J464,carriage of Cascade 1 0,4 x M3x10,1.0,from the front (towards +y),screwdriver,"(850.5, 2321.5, 801.5) (865.5, 2321.5, 801.5) (850.5, 2321.5, 811.5) (865.5, 2321.5, 811.5)",threads of the bought part
+3,put the drive together,Cascade 1 0,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+4,glue in the machine,nut of Cascade 1 0,J464,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x26 mm. Leave it overnight"
+5,screw on,J464,Label head plate,2 x M3x12,1.0,from the left (towards +x),hand key,"(868.0, 2317.4, 818.9) (868.0, 2318.4, 826.9)",
+6,screw on,J471,J472,2 x M3x12,1.0,from above,screwdriver,"(1200.9, 2241.4, 781.0) (1203.9, 2227.4, 781.0)",
+7,screw on,Upright-355-295,J505,2 x M3x12,1.0,from the back (towards -y),screwdriver,"(653.9, 2187.5, 798.9) (681.9, 2187.5, 798.9)",
+8,screw on,Upright315-295,J506,2 x M3x12,1.0,from the back (towards -y),screwdriver,"(1317.9, 2187.5, 798.9) (1345.9, 2187.5, 798.9)",
+9,screw on,J465,rail of Cascade 1 0,2 x M4x16,2.4,from above,screwdriver,"(852.0, 2335.5, 824.95) (863.0, 2335.5, 824.95)",
+10,screw on,J465,J466,2 x M3x12,1.0,from above,screwdriver,"(851.9, 2348.4, 824.95) (866.9, 2342.4, 824.95)",
+11,screw on,J468,free block of Cascade 1 0,2 x M5x20,4.8,from the left (towards +x),screwdriver,"(837.0, 2288.0, 830.0) (837.0, 2308.0, 831.0)",J468 is one part with J467
+12,screw on,J469,carriage of Cascade 0 0,4 x M3x12,1.0,from the back (towards -y),screwdriver,"(1168.5, 2277.5, 768.0) (1183.5, 2277.5, 768.0) (1168.5, 2277.5, 778.0) (1183.5, 2277.5, 778.0)",threads of the bought part
+13,screw on,J470,rail of Cascade 0 0,2 x M3x12,1.0,from above,screwdriver,"(1170.9, 2262.4, 791.45) (1182.9, 2264.4, 791.45)",
+14,screw on,J471,J470,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(1200.0, 2258.0, 795.95) (1200.0, 2263.0, 806.95)",
+15,screw on,Bridge with J462,carriage of Servo rail-355,2 x M5x20,4.8,from above,screwdriver,"(660.0, 2372.0, 846.5) (690.0, 2372.0, 846.5)",threads of the bought part
+16,screw on,unit of Servo rail-355,J505,2 x M5x10,4.8,from above,screwdriver,"(660.0, 2115.5, 802.0) (690.0, 2115.5, 802.0)",threads of the bought part
+17,screw on,Bridge with J463,carriage of Servo rail315,2 x M5x20,4.8,from above,screwdriver,"(1310.0, 2372.0, 846.5) (1340.0, 2372.0, 846.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
+18,screw on,unit of Servo rail315,J506,2 x M5x10,4.8,from above,screwdriver,"(1310.0, 2115.5, 802.0) (1340.0, 2115.5, 802.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
+19,fix the first rail,Servo rail315,Servo rail-355,,,,,,pair N19/Y2: only Servo rail-355: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+20,run the travel,Servo rail315,Servo rail-355,,,,,,"pair N19/Y2: drives without power, a lift held from below. Servo rail315 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo rail315 finds its own place"
+21,tighten the second rail,Servo rail315,Servo rail-355,,,,,,"pair N19/Y2: stop the driven part at each screw place of Servo rail315 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+22,shim,Servo rail315,Servo rail-355,,,,,,"pair N19/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo rail315 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo rail-355"
+23,glue,Servo rail315,Servo rail-355,,,,,,"pair N19/Y2: last of all: a bead of toughened epoxy along the edges of Servo rail315 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+24,screw on,J466,rail of Cascade 1 0,"1 x M5x16, 1 x M5x12",4.8,from the back (towards -y),screwdriver,"(856.5, 2339.5, 818.07) (863.5, 2339.5, 783.07)",
+25,screw on,J467,fixed block of Cascade 1 0,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the left (towards +x),screwdriver,"(837.0, 2288.5, 683.0) (837.0, 2308.5, 688.0)",
+26,screw on,J467,J465+J466,2 x M4x16,2.4,from the left (towards +x),screwdriver,"(842.0, 2343.5, 782.57) (842.0, 2343.5, 793.57)",
+27,screw on,J469,Key beam body 3,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(1166.0, 2282.4, 761.9) (1166.0, 2312.4, 759.9)",
+28,screw on,Key beam body 1,nut of Cascade 0 0,2 x M5x20,4.8,from the left (towards +x),screwdriver,"(1166.0, 2225.5, 774.5) (1166.0, 2247.5, 781.5)",
+29,screw on,J471,free block of Cascade 0 0,2 x M4x16,2.4,from the right (towards -x),screwdriver,"(1197.0, 2233.5, 796.0) (1197.0, 2247.5, 798.0)",
+30,screw on,J472,fixed block of Cascade 0 0,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(1197.0, 2226.5, 671.5) (1197.0, 2246.5, 675.5)",
+31,screw on,Sole plate,Foot-355,10 x M5x12,3.8,from below,screwdriver,"(651.25, 2188.75, 450.0) (651.25, 2273.125, 450.0) (651.25, 2357.5, 450.0) (651.25, 2441.875, 450.0) (651.25, 2526.25, 450.0) (678.75, 2188.75, 450.0) (678.75, 2273.125, 450.0) (678.75, 2357.5, 450.0) (678.75, 2441.875, 450.0) (678.75, 2526.25, 450.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,Sole plate,Foot315,10 x M5x12,3.8,from below,screwdriver,"(1321.25, 2188.75, 450.0) (1321.25, 2273.125, 450.0) (1321.25, 2357.5, 450.0) (1321.25, 2441.875, 450.0) (1321.25, 2526.25, 450.0) (1348.75, 2188.75, 450.0) (1348.75, 2273.125, 450.0) (1348.75, 2357.5, 450.0) (1348.75, 2441.875, 450.0) (1348.75, 2526.25, 450.0)","parts of the machine: joints.csv, screws.csv"
+33,screw on,Sole plate,Land 28 outer panel,8 x M4x12,1.9,from below,screwdriver,"(950.95, 2016.35, 450.0) (980.05, 2038.65, 450.0) (1019.95, 2016.35, 450.0) (1049.05, 2038.65, 450.0) (950.95, 1959.35, 450.0) (980.05, 1981.65, 450.0) (1019.95, 1959.35, 450.0) (1049.05, 1981.65, 450.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,Sole plate,Land 52 Rim113,4 x M4x12,1.9,from below,screwdriver,"(1116.5, 2088.5, 450.0) (1116.5, 2126.5, 450.0) (1116.5, 1968.5, 450.0) (1116.5, 2006.5, 450.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,Sole plate,Land 45 Rim-120,4 x M4x12,1.9,from below,screwdriver,"(883.5, 1968.5, 450.0) (883.5, 2006.5, 450.0) (883.5, 2088.5, 450.0) (883.5, 2126.5, 450.0)","parts of the machine: joints.csv, screws.csv"
+36,screw on,J470,Bridge,2 x M4x16,1.4,from above,screwdriver,"(1188.5, 2265.5, 868.0) (1188.5, 2315.5, 868.0)","parts of the machine: joints.csv, screws.csv"
+37,screw on,J465,Bridge,2 x M4x16,1.4,from above,screwdriver,"(857.5, 2310.0, 868.0) (857.5, 2360.0, 868.0)","parts of the machine: joints.csv, screws.csv"
+38,screw on,Rim113,"Pivot plinth(113, -339)",1 x M2.5x16,0.19,from above,screwdriver,"(1116.5, 2143.5, 696.0)","a carrier or a piece of the work, on a bench of its own"
+39,screw on,Rim-120,"Pivot plinth(-120, -531)",1 x M2.5x16,0.19,from above,screwdriver,"(883.5, 1951.5, 696.0)","a carrier or a piece of the work, on a bench of its own"
+40,screw on,Corner imager,Bridge,2 x M4x16,1.4,from above,screwdriver,"(886.0, 2276.5, 868.0) (916.0, 2304.5, 868.0)","parts of the machine: joints.csv, screws.csv"
+41,screw on,Rim-120,"Pivot plinth(-120, -339)",1 x M2.5x16,0.19,from above,screwdriver,"(883.5, 2143.5, 696.0)","a carrier or a piece of the work, on a bench of its own"
+42,screw on,Rim113,"Pivot plinth(113, -531)",1 x M2.5x16,0.19,from above,screwdriver,"(1116.5, 1951.5, 696.0)","a carrier or a piece of the work, on a bench of its own"
+43,screw on,Cam pedestal,Eccentric socket,1 x M2x12,0.088,from above,screwdriver,"(1116.5, 2047.5, 698.0)","a carrier or a piece of the work, on a bench of its own"

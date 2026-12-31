@@ -1,32 +1,39 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J253,unit of Braked rack drive,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x22 mm. Leave it overnight"
-2,screws of the machine parts,Grade scale,Grade liner,,,,,see joints.csv and screws.csv
-3,screws of the machine parts,6061 scale,6061 liner,,,,,see joints.csv and screws.csv
-4,screws of the machine parts,Reuse scale,Reuse liner,,,,,see joints.csv and screws.csv
-5,screw on,X saddle,carriage of X belt axis,2 x M5x20,4.8,from below,"(970.0, 2439.5, 837.0) (970.0, 2469.5, 837.0)",threads of the bought part
-6,screw on,unit of X belt axis,J249,2 x M5x10,4.8,from below,"(760.0, 2439.5, 881.5) (760.0, 2469.5, 881.5)",threads of the bought part
-7,screw on,J249,Post-1,2 x M3x12,1.0,from above,"(689.9, 2488.4, 837.0) (701.9, 2494.4, 837.0)",
-8,screw on,J250,carriage of Y guided belt,2 x M5x16 with washers 1 mm,4.8,from the right (towards -x),"(962.0, 2435.0, 731.0) (962.0, 2465.0, 731.0)",threads of the bought part
-9,screw on,Reach,J250,4 x M4x16,2.4,from the right (towards -x),"(972.0, 2413.0, 741.0) (972.0, 2478.0, 751.0) (972.0, 2413.0, 751.0) (972.0, 2478.0, 741.0)",
-10,screw on,unit of Y guided belt,J251,2 x M5x10,4.8,from the right (towards -x),"(917.5, 2457.5, 731.0) (917.5, 2457.5, 761.0)",threads of the bought part
-11,screw on,Vertical rack with J252,carriage of Braked rack drive,4 x M5x20,4.8,from the left (towards +x),"(1068.6, 2279.5, 713.0) (1068.6, 2309.5, 713.0) (1068.6, 2279.5, 743.0) (1068.6, 2309.5, 743.0)",threads of the bought part
-12,screw on,J253,Drive bridge,2 x M3x12,1.0,from below,"(1088.0, 2261.4, 736.0) (1097.0, 2255.4, 736.0)",
-13,screw on,unit of Braked rack drive,J254,2 x M5x10,4.8,from the left (towards +x),"(1113.1, 2279.5, 809.0) (1113.1, 2309.5, 809.0)",threads of the bought part
-14,screw on,J254,J253,2 x M4x16,2.4,from the right (towards -x),"(1121.1, 2256.5, 757.0) (1121.1, 2267.5, 760.0)",
-15,screws of the machine parts,Sole plate,Deck,,,,,see joints.csv and screws.csv
-16,screws of the machine parts,Reach,Y saddle,,,,,see joints.csv and screws.csv
-17,screws of the machine parts,Reach,Drive bridge,,,,,see joints.csv and screws.csv
-18,screws of the machine parts,Head bracket,Vertical rack,,,,,see joints.csv and screws.csv
-19,screws of the machine parts,Latching magnet,Head bracket,,,,,see joints.csv and screws.csv
-20,screws of the machine parts,Flux sensor,Head bracket,,,,,see joints.csv and screws.csv
-21,screws of the machine parts,Grade liner,Grade cheek1,,,,,see joints.csv and screws.csv
-22,screws of the machine parts,Grade liner,Grade cheek-1,,,,,see joints.csv and screws.csv
-23,screws of the machine parts,Reuse liner,Reuse cheek1,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,Reuse liner,Reuse cheek-1,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,6061 liner,6061 cheek1,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,6061 liner,6061 cheek-1,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,Grade liner,Grade end-1,,,,,see joints.csv and screws.csv
-28,screws of the machine parts,Grade liner,Grade end1,,,,,see joints.csv and screws.csv
-29,screws of the machine parts,Reuse liner,Reuse end-1,,,,,see joints.csv and screws.csv
-30,screws of the machine parts,Reuse liner,Reuse end1,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,6061 liner,6061 end1,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J253,unit of Braked rack drive,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x22 mm. Leave it overnight"
+2,screw on,Deck,6061 scale,9 x M4x10,1.9,from above,screwdriver,"(1143.0, 2245.5, 568.0) (1143.0, 2292.5, 568.0) (1143.0, 2339.5, 568.0) (1190.0, 2245.5, 568.0) (1190.0, 2292.5, 568.0) (1190.0, 2339.5, 568.0) (1237.0, 2245.5, 568.0) (1237.0, 2292.5, 568.0) (1237.0, 2339.5, 568.0)","parts of the machine: joints.csv, screws.csv"
+3,screw on,6061 scale,6061 liner,6 x M4x12,0.79,from above,screwdriver,"(1143.0, 2269.0, 576.0) (1143.0, 2316.0, 576.0) (1190.0, 2269.0, 576.0) (1190.0, 2316.0, 576.0) (1237.0, 2269.0, 576.0) (1237.0, 2316.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+4,screw on,6061 liner,6061 cheek-1,3 x M3x16,0.33,from above,screwdriver,"(1146.0, 2246.25, 590.0) (1146.0, 2292.5, 590.0) (1146.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+5,screw on,6061 liner,6061 end1,2 x M3x16,0.33,from above,"hand key for 1 of 2, screwdriver for the rest","(1153.75, 2336.5, 590.0) (1226.25, 2336.5, 590.0)","parts of the machine: joints.csv, screws.csv"
+6,screw on,Deck,Reuse scale,9 x M4x10,1.9,from above,screwdriver,"(763.0, 2245.5, 568.0) (763.0, 2292.5, 568.0) (763.0, 2339.5, 568.0) (810.0, 2245.5, 568.0) (810.0, 2292.5, 568.0) (810.0, 2339.5, 568.0) (857.0, 2245.5, 568.0) (857.0, 2292.5, 568.0) (857.0, 2339.5, 568.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,Reuse scale,Reuse liner,6 x M4x12,0.79,from above,screwdriver,"(763.0, 2269.0, 576.0) (763.0, 2316.0, 576.0) (810.0, 2269.0, 576.0) (810.0, 2316.0, 576.0) (857.0, 2269.0, 576.0) (857.0, 2316.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,Reuse liner,Reuse end1,2 x M3x16,0.33,from above,screwdriver,"(773.75, 2336.5, 590.0) (846.25, 2336.5, 590.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,Reuse liner,Reuse cheek1,3 x M3x16,0.33,from above,"hand key for 1 of 3, screwdriver for the rest","(854.0, 2246.25, 590.0) (854.0, 2292.5, 590.0) (854.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,Reuse liner,Reuse end-1,2 x M3x16,0.33,from above,"hand key for 1 of 2, screwdriver for the rest","(773.75, 2248.5, 590.0) (846.25, 2248.5, 590.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,Reuse liner,Reuse cheek-1,3 x M3x16,0.33,from above,"hand key for 1 of 3, screwdriver for the rest","(766.0, 2246.25, 590.0) (766.0, 2292.5, 590.0) (766.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Deck,Grade scale,9 x M4x10,1.9,from above,screwdriver,"(953.0, 2245.5, 568.0) (953.0, 2292.5, 568.0) (953.0, 2339.5, 568.0) (1000.0, 2245.5, 568.0) (1000.0, 2292.5, 568.0) (1000.0, 2339.5, 568.0) (1047.0, 2245.5, 568.0) (1047.0, 2292.5, 568.0) (1047.0, 2339.5, 568.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,Grade scale,Grade liner,6 x M4x12,0.79,from above,screwdriver,"(953.0, 2269.0, 576.0) (953.0, 2316.0, 576.0) (1000.0, 2269.0, 576.0) (1000.0, 2316.0, 576.0) (1047.0, 2269.0, 576.0) (1047.0, 2316.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+14,screw on,Grade liner,Grade cheek1,3 x M3x16,0.33,from above,screwdriver,"(1044.0, 2246.25, 590.0) (1044.0, 2292.5, 590.0) (1044.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+15,screw on,Grade liner,Grade end1,2 x M3x16,0.33,from above,screwdriver,"(963.75, 2336.5, 590.0) (1036.25, 2336.5, 590.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,Grade liner,Grade end-1,2 x M3x16,0.33,from above,"hand key for 1 of 2, screwdriver for the rest","(963.75, 2248.5, 590.0) (1036.25, 2248.5, 590.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,Grade liner,Grade cheek-1,3 x M3x16,0.33,from above,"hand key for 1 of 3, screwdriver for the rest","(956.0, 2246.25, 590.0) (956.0, 2292.5, 590.0) (956.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"
+18,screw on,J253,Drive bridge,2 x M3x12,1.0,from below,"hand key for 1 of 2, screwdriver for the rest","(1088.0, 2261.4, 736.0) (1097.0, 2255.4, 736.0)",
+19,screw on,Latching magnet,Flux sensor,2 x M2.5x8,0.46,from the right (towards -x),screwdriver,"(1032.0, 2286.95, 653.5) (1032.0, 2298.05, 653.5)","parts of the machine: joints.csv, screws.csv"
+20,screw on,X saddle,carriage of X belt axis,2 x M5x20,4.8,from below,screwdriver,"(970.0, 2439.5, 837.0) (970.0, 2469.5, 837.0)",threads of the bought part
+21,screw on,Reach,Drive bridge,1 x M4x20,1.9,from the left (towards +x),screwdriver,"(972.0, 2258.5, 746.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,Deck,Code and witness camera,2 x M4x10,1.9,from above,screwdriver,"(983.0, 2391.5, 633.0) (1017.0, 2411.5, 633.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,Latching magnet,Head bracket,2 x M4x12,1.5,from above,screwdriver,"(981.0, 2273.5, 669.0) (1019.0, 2311.5, 669.0)","parts of the machine: joints.csv, screws.csv"
+24,screw on,Flux sensor,Head bracket,1 x M3x12,0.65,from above,screwdriver,"(1028.0, 2292.5, 669.0)","parts of the machine: joints.csv, screws.csv"
+25,screw on,unit of X belt axis,J249,2 x M5x10,4.8,from below,screwdriver,"(760.0, 2439.5, 881.5) (760.0, 2469.5, 881.5)",threads of the bought part
+26,screw on,J249,Post-1,2 x M5x20,4.8,from above,screwdriver,"(689.5, 2490.0, 837.0) (700.5, 2493.0, 837.0)",
+27,screw on,J250,carriage of Y guided belt,2 x M5x16 with washers 1 mm,4.8,from the right (towards -x),screwdriver,"(962.0, 2435.0, 731.0) (962.0, 2465.0, 731.0)",threads of the bought part
+28,screw on,Reach,J250,4 x M4x16,2.4,from the right (towards -x),screwdriver,"(972.0, 2413.0, 741.0) (972.0, 2478.0, 751.0) (972.0, 2413.0, 751.0) (972.0, 2478.0, 741.0)",
+29,screw on,unit of Y guided belt,J251,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(917.5, 2457.5, 731.0) (917.5, 2457.5, 761.0)",threads of the bought part
+30,screw on,Vertical rack with J252,carriage of Braked rack drive,4 x M5x20,4.8,from the left (towards +x),screwdriver,"(1068.6, 2279.5, 713.0) (1068.6, 2309.5, 713.0) (1068.6, 2279.5, 743.0) (1068.6, 2309.5, 743.0)",threads of the bought part
+31,screw on,unit of Braked rack drive,J254,2 x M5x10,4.8,from the left (towards +x),screwdriver,"(1113.1, 2279.5, 809.0) (1113.1, 2309.5, 809.0)",threads of the bought part
+32,screw on,J254,J253,2 x M4x16,2.4,from the right (towards -x),screwdriver,"(1121.1, 2256.5, 757.0) (1121.1, 2267.5, 760.0)",
+33,screw on,Sole plate,Deck,18 x M5x16,3.8,from above,screwdriver,"(661.25, 1948.75, 468.0) (661.25, 2536.25, 468.0) (745.938, 1948.75, 468.0) (745.938, 2536.25, 468.0) (830.625, 1948.75, 468.0) (830.625, 2536.25, 468.0) (915.312, 1948.75, 468.0) (915.312, 2536.25, 468.0) (1000.0, 1948.75, 468.0) (1000.0, 2536.25, 468.0) (1084.688, 1948.75, 468.0) (1084.688, 2536.25, 468.0) (1169.375, 1948.75, 468.0) (1169.375, 2536.25, 468.0) (1254.062, 1948.75, 468.0) (1254.062, 2536.25, 468.0) (1338.75, 1948.75, 468.0) (1338.75, 2536.25, 468.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,J251,X saddle,4 x M5x10,3.8,from below,screwdriver,"(968.25, 2448.625, 807.0) (968.25, 2480.375, 807.0) (1031.75, 2448.625, 807.0) (1031.75, 2480.375, 807.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,Reach,Y saddle,2 x M5x20,3.8,from below,screwdriver,"(978.25, 2430.75, 736.0) (1021.75, 2490.25, 736.0)","parts of the machine: joints.csv, screws.csv"
+36,screw on,Head bracket,Vertical rack,2 x M4x12,1.9,from below,screwdriver,"(1056.0, 2275.5, 657.0) (1056.0, 2309.5, 657.0)","parts of the machine: joints.csv, screws.csv"
+37,screw on,Sealed vial,Armature,2 x M4x12,0.7,from above,screwdriver,"(980.959, 2273.459, 650.0) (1019.041, 2311.541, 650.0)","a carrier or a piece of the work, on a bench of its own"
+38,screw on,6061 liner,6061 cheek1,3 x M3x16,0.33,from above,screwdriver,"(1234.0, 2246.25, 590.0) (1234.0, 2292.5, 590.0) (1234.0, 2338.75, 590.0)","parts of the machine: joints.csv, screws.csv"

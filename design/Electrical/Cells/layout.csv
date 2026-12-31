@@ -341,7 +341,7 @@ cells cabinet,XA:96,terminal,711.2,74,5.2,45,45
 "cells cabinet, left wall",Motors M3,module,106,95,71,91,60
 "cells cabinet, left wall",Motors Wire brake drive,current source,165,995,25,60,40
 "cells cabinet, left wall",Motors M9,bus terminal,195,995,12,60,45
-"cells cabinet, right wall",Motors M7,module,30,1054,71,91,60
+"cells cabinet, right wall",Motors M4,module,30,1054,71,91,60
 "cells cabinet, right wall",Motors M8,module,106,1054,71,91,60
 "cells cabinet, right wall",Motors M10,module,30,928,71,91,60
 "cells cabinet, right wall",Motors KB,relay board 16,30,803,180,90,60

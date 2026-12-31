@@ -13,7 +13,7 @@ step,fit,units,members,route,path,joints,minutes
 11,012 Top rail 70,1,7,"[[2, 1, 0]]",-z,L-Lot-gate-E013:screw 2xM4x20 1.9 Nm; L-Lot-gate-E011:screw 1xM4x20 1.9 Nm,2.0
 12,008 Guide support,1,9,"[[2, 1, 0]]",-z,L-Lot-gate-E012:screw 2xM2.5x12 0.46 Nm,2.0
 13,007 Tie,1,8,"[[2, 1, 0]]",-z,L-Lot-gate-L8-9:screw 2xM2.5x12 0.46 Nm; L-Lot-gate-L8-7:screw 2xM2.5x12 0.46 Nm,3.1
-14,013 Servo linear guide,1,10 11,"[[2, 1, 0]]",-z,L-Lot-gate-E014:screw 10xM4x10 1.9 Nm; L-Lot-gate-E015:screw 2xM4x10 1.9 Nm,5.2
+14,013 Servo linear guide,1,10 11,"[[2, 1, 0]]",-z,"L-Lot-gate-E014:screw 10xM4x10 1.9 Nm (gone, see brackets.csv); L-Lot-gate-E015:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
 15,016 Scanner boom,1,12,"[[2, 1, 0]]",-z,L-Lot-gate-E017:screw 2xM4x10 1.4 Nm,1.7
 16,015 Camera bracket,1,13,"[[1, -1, 0]]",+y,L-Lot-gate-E018:screw 2xM4x12 1.9 Nm,1.7
 17,014 Reader,1,14,"[[1, -1, 0]]",+y,L-Lot-gate-E019:screw 2xM4x10 1.4 Nm,1.7

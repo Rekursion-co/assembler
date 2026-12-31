@@ -370,8 +370,8 @@ M36F,2,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.332,similar,Motors/mad
 M36F,3,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
 M36F,4,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
 M36C,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,19.47,similar,Motors/made/M36.pdf,1,,,,
-M36C,2,frame,Frame with the seat of the motor,1,made,"ASA, printed",ASA,,,,,,2.233,similar,Motors/made/M36C.pdf,2,printer,printer,420,4
-M36C,3,grille,Grille with the seat of the mat,1,made,"ASA, printed",ASA,,,,,,1.932,similar,Motors/made/M36C.pdf,3,printer,printer,300,3
+M36C,2,frame,Frame with the seat of the motor,1,made,"ASA, printed",ASA,,,,,,2.257,similar,Motors/made/M36C.pdf,2,printer,printer,424,4
+M36C,3,grille,Grille with the seat of the mat,1,made,"ASA, printed",ASA,,,,,,2.241,similar,Motors/made/M36C.pdf,3,printer,printer,350,3
 M36C,4,mat,Filter mat 116 x 116,1,bought,,filter mat G3,,RS PRO,827-9510,"polyester mat, class G3, 10 thick, cut from a roll of 1 x 2 m",https://ph.rs-online.com/web/p/products/8279510,0.55,similar,,,,,,
 M36C,5,door_screws,Screws through the door,4,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
 M36C,6,door_nuts,Nut in the frame,4,bought,,nut M4,,any,DIN 934 M4,"hexagon nut ISO 4032, 7 across flats, 3.2 high, zinc",,0.01,guess,,,,,,
@@ -379,6 +379,20 @@ M36C,7,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.332,similar,Motors/mad
 M36C,8,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
 M36C,9,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
 M36C,10,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x8,,any,DIN 965 M3x8,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36D,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,19.47,similar,Motors/made/M36.pdf,1,,,,
+M36D,2,frame,Box with the seat of the motor,1,made,"ASA, printed",ASA,,,,,,2.790,similar,Motors/made/M36D.pdf,2,printer,printer,520,4
+M36D,3,outlet,Box of the outlet,1,made,"ASA, printed",ASA,,,,,,1.550,similar,Motors/made/M36D.pdf,3,printer,printer,260,2
+M36D,4,grille,Grille with the seat of the mat,2,made,"ASA, printed",ASA,,,,,,2.223,similar,Motors/made/M36D.pdf,4,printer,printer,345,3
+M36D,5,mat,Filter mat 92 x 150,2,bought,,filter mat G3,,RS PRO,827-9510,"polyester mat, class G3, 10 thick, cut from a roll of 1 x 2 m",https://ph.rs-online.com/web/p/products/8279510,0.55,similar,,,,,,
+M36D,6,foam,"Foam strip round both openings, inside on the door, 1.2 m",1,bought,,foam strip 3x10,,any,EPDM foam strip 3x10,"EPDM or CR foam, 3 x 10 mm, self adhesive, 10 m",https://www.polymax.co.uk/rubber-cords/epdm-cr-strips/,8.30,similar,,,,,,
+M36D,7,door_screws,Screws of the two grilles,8,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36D,8,door_nuts,Rivet nut in the door,8,bought,,rivet nut M4,,any,"rivet nut M4, steel","steel, small head, hole 6 mm, for sheets up to 2 mm",,0.10,guess,,,,,,
+M36D,9,box_screws,Screws from the inside of the cabinet into the two boxes,8,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36D,10,box_nuts,Nut in its slot in the box,8,bought,,nut M4,,any,DIN 934 M4,"hexagon nut ISO 4032, 7 across flats, 3.2 high, zinc",,0.01,guess,,,,,,
+M36D,11,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.279,similar,Motors/made/M36D.pdf,5,printer,printer,95,4
+M36D,12,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36D,13,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
+M36D,14,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x8,,any,DIN 965 M3x8,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
 M36B,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,19.47,similar,Motors/made/M36.pdf,1,,,,
 M36B,2,frame,Housing 60 x 60 x 64,1,made,"ASA, printed",ASA,,,,,,1.123,similar,Motors/made/M36B.pdf,2,printer,printer,210,3
 M36B,3,grille,Grille over the mat,1,made,"ASA, printed",ASA,,,,,,0.107,similar,Motors/made/M36B.pdf,3,printer,printer,35,1
@@ -387,6 +401,10 @@ M36B,5,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.133,similar,Motors/mad
 M36B,6,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
 M36B,7,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
 M36B,8,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x8,,any,DIN 965 M3x8,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+V120,1,grille,Grille with the seat of the mat,1,made,"ASA, printed",ASA,,,,,,2.241,similar,Motors/made/V120.pdf,2,printer,printer,350,3
+V120,2,mat,Filter mat 116 x 116,1,bought,,filter mat G3,,RS PRO,827-9510,"polyester mat, class G3, 10 thick, cut from a roll of 1 x 2 m",https://ph.rs-online.com/web/p/products/8279510,0.55,similar,,,,,,
+V120,3,door_screws,Screws through the door,4,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+V120,4,door_nuts,Nut behind the door,4,bought,,nut M4,,any,DIN 934 M4,"hexagon nut ISO 4032, 7 across flats, 3.2 high, zinc",,0.01,guess,,,,,,
 M36H,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,19.47,similar,Motors/made/M36.pdf,1,,,,
 M36H,2,stand,Stand of the motor,1,made,"steel S235, sheet 1.5 mm",S235 flat 80x1.5,217,,,,,0.531,similar,Motors/made/M36H.pdf,2,used mill of the workshop,mill cell,14,5
 M36H,3,motor_screws,Screws into the motor,4,bought,,DIN 912 M3x5,,any,DIN 912 M3x5,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
