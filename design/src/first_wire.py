@@ -145,6 +145,7 @@ def relieve(T, feeds):
 def design(P):
     """All tables of the electric side: a dictionary of lists."""
     D, new, kind = [], groups(P), makes(P)
+    own = {r['price_line']: r['made'] for r in table('Motors/inputs/replaces.csv') if r['price_line'] and r['first_line'] != 'buy'}
     for r in rd('Electrical/drives.csv'):
         if not P.rail(owner(r['machine'])):
             continue
@@ -155,6 +156,7 @@ def design(P):
                 breaker=b,
                 breaker_of_the_study=r['breaker'] if b != r['breaker'] else '',
                 board=kind[r['drive'].partition('.')[0]],
+                own_motor=own.get(r['kit'], ''),  # the motor cell makes it, Motors/made
             )
         )
     rails = [r | dict(own_board=first_own.on_rail(r['rail'])) for r in rd('Electrical/rails.csv') if P.rail(r['rail'])]

@@ -425,6 +425,11 @@ def days(P, X, B):
     late = [r['task'] for r in T.values() if r['end'] >= start]
     bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
     made = sum(not r['motor'].startswith('A6') for r in X['Electrical/drives.csv'])
+    here, made_ = C.Counter(r['own_motor'] for r in X['Electrical/drives.csv']), {r['motor']: r for r in X['Making/own_motors.csv']}  # fmt: skip
+    for k in ('M42', 'M42B', 'M57', 'M57B'):
+        n = int(f(made_[k]['pieces'])) - int(f(made_[k]['for_the_cells'])) if k in made_ else 0
+        if here[k] != n:
+            bad.append(f'drives.csv: {here[k]} motors {k}, and the motor cell makes {n} for the machines')
     H_ = X['Plan/cable_hours.csv']
     if not H_ or int(f(H_[0]['pieces'])) != made or f(H_[0]['hours']) <= 0:
         bad.append(f'cable_hours.csv: {made} motor cables need their hours, finding F166')
@@ -801,6 +806,7 @@ def plant(P, X, B, build):
         ('the third fuse block hangs on the block of another supply', lambda Y: put(Y, E + 'connections.csv', dict(from_device='F1'), from_device=r'^F\d+$', to_device=r'^F\d+$', to_terminal=r'^\+$')),  # fmt: skip
         ('a part number that no page knows', lambda Y: put(Y, 'order.csv', dict(part_number='XX-99'), group='^cell', how='^catalogue', item='^bearing')),  # fmt: skip
         ('two wires with one number', lambda Y: Y[E + 'connections.csv'].append(dict(Y[E + 'connections.csv'][5]))),
+        ('a motor of ours at the wrong place in the drive list', lambda Y: next(r for r in Y[E + 'drives.csv'] if r['own_motor'] == 'M42').update(own_motor='M42B')),  # fmt: skip
         ('all motors on one supply', lambda Y: [r.update(breaker=d0['breaker']) for r in Y[E + 'drives.csv']]),
         ('a fuse that is too small', lambda Y: put(Y, E + 'feeds.csv', dict(load_A='9'), protection='blade')),
         ('a fuse of another size in the terminal', lambda Y: put(Y, E + 'terminals.csv', dict(fuse_A='25'))),

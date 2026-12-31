@@ -239,13 +239,29 @@ fn uses(d: &Design) -> Vec<Use> {
     // screws, earth wires, thin 24 V cables, anodising, hoods with their switches and own circuit boards
     let styles = [("countersunk", "ISO 10642"), ("pan head", "ISO 7380-1")];
     for (m, f) in d.of_machines(r"^screws\.csv$") {
-        for r in d.rows(&f).iter() {
+        // a screw whose part gave way to a bought drive is not real
+        for r in d.rows(&f).iter().filter(|r| r.get("replaced") != Some("yes")) {
             let norm = styles.iter().find(|s| s.0 == &r["style"]).map_or("ISO 4762", |s| s.1);
             take("material", &format!("{norm} M{}x{}", &r["M"], &r["L"]), &m, 1.0);
         }
     }
     for r in d.rows("Stages/fixings.csv").iter() {
         take("material", &format!("ISO 4762 M{}x{}", &r["M"], &r["length"]), &r["machine"], 1.0);
+    }
+    // rails on their bars and ball nuts on their blocks, by the same rule as design/src/joinparts.py. HIWIN packs the screws of the MGN5
+    let (bar, block) =
+        (re(r"(\d+) threads M([\d.]+) every [\d.]+ mm for the rail"), re(r"(\d) threads M([\d.]+) x [\d.]+ on a "));
+    for r in d.rows("Stages/stageparts.csv").iter() {
+        let place = r["axis"].split('/').next().unwrap_or("");
+        if let Some(c) = bar.captures(&r["note"]).filter(|c| &r["role"] == "rail" && &c[2] != "2") {
+            let long = if r["note"].contains("every 40 mm") { 10 } else { 8 };
+            take("material", &format!("ISO 4762 M3x{long}"), place, num(&c[1]));
+        }
+        if let Some(c) = block.captures(&r["note"]).filter(|_| &r["role"] == "nut") {
+            for long in if &c[2] == "4" { [10, 12] } else { [8, 10] } {
+                take("material", &format!("ISO 4762 M{}x{long}", &c[2]), place, num(&c[1]));
+            }
+        }
     }
     let feeds = d.rows("Electrical/feeds.csv");
     for r in d.rows("Electrical/rails.csv").iter() {
