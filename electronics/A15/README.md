@@ -8,9 +8,9 @@ A strip that lies inside our own small actuator, in place of the bought one with
 
 | | |
 |---|---|
-| Needed for the first line | 31 A15, 5 A15L, 4 A15G, 4 M20G and one A15G for the label roller. Made as 7 panels with 35, 7, 7 and 7, see [use.csv](use.csv) |
+| Needed for the first line | 27 A15, 5 A15L, 4 A15G, 4 M20G and one A15G for the label roller. Made as 6 panels with 30, 6, 6 and 6, see [use.csv](use.csv) |
 | Size | 75.5 x 14 x 3.85 mm. **Asked were 70 x 14 x 2.3**: our boards are 2.0 mm thick and the highest part has 1.8 mm. See *Fitting* |
-| Price of one board | US$6.07 from a board house, US$3.79 made here |
+| Price of one board | US$6.39 from a board house, US$3.79 made here |
 | Main parts | processor STM32G031G8U6, driver EG3033, three pairs of transistors JMTQ170C04D, two Hall sensors DRV5055A1 for the shaft, four MT9101 for the rod |
 
 Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The circuit, the program and the simulation are shared with the M36: [drive](../drive/README.md).
@@ -78,7 +78,7 @@ Four Hall sensors along the rod see two magnets on the nut, and two at the shaft
 ## How it is made
 
 1. Panel through N16, N08 and N09. N08 places all parts.
-2. N21 loads and tests all eight at once: [tests_1_2_3_4_5_6.csv](tests_1_2_3_4_5_6.csv), on panel 7 with the label roller [tests_7.csv](tests_7.csv), made from [steps.csv](steps.csv), with [loader.json](loader.json), [programs.csv](programs.csv) and [the load card for panels](../panel_card.csv).
+2. N21 loads and tests all eight at once: [tests_1_2_3_4_5.csv](tests_1_2_3_4_5.csv), on panel 6 with the label roller [tests_6.csv](tests_6.csv), made from [steps.csv](steps.csv), with [loader.json](loader.json), [programs.csv](programs.csv) and [the load card for panels](../panel_card.csv).
 3. A board house needs the files of [made](made) and the lists in [board_house](../board_house/README.md). **The smallest gap is 0.154 mm**, and our own rule allows 0.15.
 
 `python ../tools_drive/make.py A15` makes all files anew and checks them.
@@ -88,4 +88,3 @@ Four Hall sensors along the rod see two magnets on the nut, and two at the shaft
 - The first of everything: whether the program starts on a chip, how warm the strip gets in a closed body, what the motor does to the Hall sensors beside it.
 - How strongly the grease of the screw brakes. The current of the A15 and the A15L hangs on it more than on anything else.
 - **The diode D1 is small for its current:** 2 A by name, 1.5 A for ever up to 62 °C around it. An A15 or A15L that pushes with all its force and a poor grease takes 1.6 A for a second or two. Feel it on the first strip, or measure it: 125 °C is its limit. It has a shop number and a second maker with the same package, see [shop.csv](../tools_drive/shop.csv). A larger one for 3 A (package SOD-123FL) was tried, and the tracks found no way around it.
-- The label head in the drawings of N19 has no motor arm and no strip yet.

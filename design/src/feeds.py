@@ -1733,7 +1733,7 @@ def hoist(m, turn, bracket, tape, lug):
     here = lambda s: (s.transformShape(turn), s)[1]
     gear_motor(m, turn, 'M20G, see design/Motors/made/M20G.pdf')
     sunk = [Part.makeCone(3.2, 1.7, 1.5, V(f - 4.01, GEAR['y'] + i, GEAR['z'] + j), AX['x']) for i in (-9, 7) for j in (-10, 10)]
-    m.add('bracket', cut(bracket, *map(here, [x(8, f - 5, f + 1), *gear_holes(3.4, f - 5, f + 1), *sunk])), AL + ', angle 40x40x4', 'Holds the gear motor by the four threads M3 in its face. Cut the angle to size, then drill all holes in one clamping.')
+    m.add('bracket', cut(bracket, *map(here, [x(8, f - 5, f + 1), *gear_holes(3.4, f - 5, f + 1), *sunk])), AL + ', angle 40x40x4', 'Four screws M3 go through it into the face of the gear motor. Cut the angle to size, then drill all holes in one clamping.')
     m.screws['M3x8 countersunk'] += 4
     d0, d1 = f - 17, f - 4.5
     side = lambda d, s: Part.makeCylinder(d / 2, 9, V((d0 + d1) / 2, a, z), V(0, s, 0))
