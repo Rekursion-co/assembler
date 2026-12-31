@@ -1376,7 +1376,18 @@ def machine(only):
                 )
                 one[-1] += (round(float(neck(add[no], add[one[-1][1]], F, Mo)), 1),)
                 if one[-1][2] > NECK:
-                    bad.append((r['axis'], r['item'], r['role'], side, r['joint'], an, bn, f'{one[-1][2]} MPa in the face of one block'))
+                    bad.append(
+                        (
+                            r['axis'],
+                            r['item'],
+                            r['role'],
+                            side,
+                            r['joint'],
+                            an,
+                            bn,
+                            f'{one[-1][2]} MPa in the face of one block',
+                        )
+                    )
                 continue  # too little face for screws: both are milled from one block
             else:
                 A, B = whole
@@ -1609,7 +1620,12 @@ def main():
         else None
     )
     O = [v for m in sorted(R) for v in R[m][3]]
-    print('pairs milled from one block', len(O), 'highest stress in the shared face', max((v[2], *v[:2]) for v in O) if O else '-')
+    print(
+        'pairs milled from one block',
+        len(O),
+        'highest stress in the shared face',
+        max((v[2], *v[:2]) for v in O) if O else '-',
+    )
     G = [v for m in sorted(R) for v in R[m][4]]
     if G and OUT.name == 'fixings.csv':
         with open(OUT.parent / 'glued.csv', 'w', newline='', encoding='utf-8') as f:

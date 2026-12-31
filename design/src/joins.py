@@ -1159,7 +1159,8 @@ def main(only=()):
             m,
             g[m],
             L,
-            rd(H / 'Machines' / m / 'holes.csv') + rd(H / f'data/drawn_holes/{m}.csv'),  # also the patterns of drawn drives: a bracket may take one over
+            rd(H / 'Machines' / m / 'holes.csv')
+            + rd(H / f'data/drawn_holes/{m}.csv'),  # also the patterns of drawn drives: a bracket may take one over
             rd(H / 'Machines' / m / 'screws.csv'),
             rails.outside(W, fr, m),
             bodies.reserved(m),

@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 DESIGN = HOME.parent
 sys.path.insert(0, str(DESIGN / 'src'))
-RUNS = 60
+RUNS = 240  # the cell changes so little that 60 plans with other faults differ by more than that
 STARTS = {2: 1, 5: 2, 10: 4}
 
 
@@ -117,13 +117,17 @@ def main():
     plan = [float(r['seconds']) / 60 for r in rows('data/ops.csv') if r['station'] == 'TURN' and float(r['kg']) < 0.5]
     share = round(next(r['people_min'] for r in out if r['work'] == 'turned') * len(plan) / sum(plan), 2)
     cases = [('used lathe, as planned', 0.5), ('lathe cell', share)]
-    with cf.ProcessPoolExecutor(3, initializer=init) as ex:
+    procs = int(sys.argv[sys.argv.index('--procs') + 1]) if '--procs' in sys.argv else 3
+    with cf.ProcessPoolExecutor(procs, initializer=init) as ex:
         got = list(ex.map(one, [(h, s) for _, h in cases for s in range(RUNS)], chunksize=5))
     save = []
+    # both cases meet the same faults in the same run, so the differences tell how sure the extra pay is
+    more = [b[3] - a[3] for a, b in zip(got, got[RUNS:])]
+    unsure = math.sqrt(sum((v - sum(more) / RUNS) ** 2 for v in more) / (RUNS - 1) / RUNS)
     for i, (name, hand) in enumerate(cases):
         v = got[i * RUNS : (i + 1) * RUNS]
         mean = lambda k: sum(x[k] for x in v) / RUNS  # noqa: E731, B023
-        save.append(dict(case=name, people=hand, runs=RUNS, days_p95=round(sorted(x[0] for x in v)[int(0.95 * RUNS)], 1), machinist_h=round(mean(1)), helper_h=round(mean(2)), pay_usd=round(mean(3)), turn_days=round(mean(4), 1)))  # fmt: skip
+        save.append(dict(case=name, people=hand, runs=RUNS, days_p95=round(sorted(x[0] for x in v)[int(0.95 * RUNS)], 1), machinist_h=round(mean(1)), helper_h=round(mean(2)), pay_usd=round(mean(3)), turn_days=round(mean(4), 1), more_usd=round(sum(more) / RUNS) if i else '', plus_minus_usd=round(unsure) if i else ''))  # fmt: skip
         print(save[-1])
     write('saving.csv', save)
 

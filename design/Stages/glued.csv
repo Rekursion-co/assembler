@@ -85,7 +85,7 @@ N10,N10/Z5,nest lift,direct,rail of nest lift,J375,6x43,261,63,330,1.51,3.3,"glu
 N11,N11/Z3,Z servo guide,machine,J382,Z slide body 1,12x24,294,63,410,0.91,5.5,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider"
 N14,N14/X1,X motor,body,J389,unit of X motor,18x32,584,51,0,0.09,57.3,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off"
 N14,N14/Y2,-408 linear motor,body,J391,motor of -408 linear motor,29x30,856,50,2000,0.54,9.2,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on"
-N14,N14/Y2,408 linear motor,body,J393,motor of 408 linear motor,20x29,584,50,2000,1.1,4.5,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on"
+N14,N14/Y2,408 linear motor,body,J393,motor of 408 linear motor,22x29,642,50,2000,0.92,5.4,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on"
 N14,N14/Z3,brake drive,body,J399,motor of brake drive,,,72,0,,16.7,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
 N14,N14/Z3,brake drive,machine,J402,pressure switch 74,8x8,64,72,0,1.12,4.4,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider"
 N15,N15/Z4,lift drive,body,J413,motor of lift drive,,,112,0,,10.7,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"

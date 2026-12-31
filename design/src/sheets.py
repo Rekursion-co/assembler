@@ -117,7 +117,9 @@ def parts():
                 g,
                 1,
                 f"{r['machine']}, {r['item']}, axis {r['axis']}. Carries: {r['role']} on {r['to']}"
-                + ''.join(f'. In the same part, {q}: {AD[q]["role"]} of {AD[q]["item"]}' for q in ONE.get(r['no'], [])[1:]),
+                + ''.join(
+                    f'. In the same part, {q}: {AD[q]["role"]} of {AD[q]["item"]}' for q in ONE.get(r['no'], [])[1:]
+                ),
                 t,
                 kind='bracket',
             )

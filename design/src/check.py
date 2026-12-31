@@ -943,8 +943,16 @@ def mechanics(axes, mech, stages, mom, ad, errs):
             errs.append((r['axis'], r['item'], r['role'] + ' has no bracket'))
         if r['bend_mm'] and float(r['bend_mm']) > 0.1:
             errs.append((r['axis'], r['item'], r['role'] + f" bracket bends {r['bend_mm']} mm"))
-        whole = part.get(r['no'], r['no'])  # brackets that are milled from one block have one solid, with the number of the part
-        if whole != r['no'] and r['solid'] != f'one part with {whole}' or whole == r['no'] and r['no'] and r['solid'] != 'clean':
+        whole = part.get(
+            r['no'], r['no']
+        )  # brackets that are milled from one block have one solid, with the number of the part
+        if (
+            whole != r['no']
+            and r['solid'] != f'one part with {whole}'
+            or whole == r['no']
+            and r['no']
+            and r['solid'] != 'clean'
+        ):
             errs.append((r['no'], r['item'], 'adapter piece is not one clean solid'))
         elif r['no'] and solids and not list((H / 'Stages').glob(whole + '_*.step')):
             errs.append((r['no'], r['item'], 'adapter piece has no STEP file'))
@@ -1215,8 +1223,14 @@ def main():
     z = copy.deepcopy(j)
     [q.update(n='1', clamp_N='50') for q in z if q['type'] == 'screw']
     trial('weak screws', lambda e: strength(m, z, e))
-    soft = min((q for q in j if q['type'] == 'screw'), key=lambda q: float(q['clamp_N']) / float(q['screw'][1:].split('x')[0]) ** 2)
-    trial('torque for steel in a soft thread', lambda e: strength(m, [dict(soft, torque_Nm=float(soft['torque_Nm']) * 1.5)], e))
+    soft = min(
+        (q for q in j if q['type'] == 'screw'),
+        key=lambda q: float(q['clamp_N']) / float(q['screw'][1:].split('x')[0]) ** 2,
+    )
+    trial(
+        'torque for steel in a soft thread',
+        lambda e: strength(m, [dict(soft, torque_Nm=float(soft['torque_Nm']) * 1.5)], e),
+    )
     o = copy.deepcopy(sch)
     o[5000]['start_s'] = '0'
     trial('step started early', lambda e: schedule(ops, o, ppl, graph, info, e))

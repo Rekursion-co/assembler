@@ -486,7 +486,7 @@ Outlines,J384_N11_Z_servo_guide,yes,1,60 x 12 x 1.5,no flat face at its ends,sec
 Outlines,J386_N14_X_motor,yes,1,382 x 64 x 43,no pallet of the last plan has room for it,second used mill,long mill,with clamps on the table,3,0.00,1.15,0.46
 Outlines,J387_N14_X_motor,yes,1,124 x 111 x 98,too big,second used mill,second used mill,with clamps on the table,4,0.00,0.66,0.26
 Outlines,J390_N14_-408_linear_motor,yes,1,100 x 76 x 49,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",3,0.00,0.95,0.38
-Outlines,J392_N14_408_linear_motor,yes,1,79 x 61 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.63,0.65
+Outlines,J392_N14_408_linear_motor,yes,1,79 x 61 x 28,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",4,0.00,1.30,0.52
 Outlines,J399_N14_brake_drive,yes,1,94 x 78.85 x 42,too high with the metal that the bars need,second used mill,second used mill,in the vice,5,0.00,1.27,0.51
 Outlines,J402_N14_brake_drive,yes,1,59.73 x 46 x 21,needs more metal along two axes,second used mill,second used mill,"in the vice, turned over twice",2,0.00,0.44,0.18
 Outlines,J407_N15_belt_axis,no,1,99.5 x 48 x 35,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",4,0.00,0.27,0.11

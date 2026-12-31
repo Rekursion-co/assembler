@@ -65,8 +65,8 @@ HAND = {
         [[559, 2520, 775, 591, 2620, 783], [559, 2562, 775, 608, 2570, 851], [559, 2562, 783, 591, 2611, 796]]
     ],
     ('N14/Y2', '408 linear motor', 'carriage', 'Y'): [
-        [[1370, 2532, 773, 1402, 2608, 781]],
-        [[1370, 2528, 773, 1402, 2612, 781]],
+        [[1372, 2532, 773, 1402, 2608, 781]],  # J393 with the motor ends at x 1372
+        [[1372, 2528, 773, 1402, 2612, 781]],
     ],
     ('N16/Z6', 'Lift stage R', 'carriage', 'lift'): [
         [
@@ -219,7 +219,7 @@ MORE = {
     # the plate beside the rail touched the bracket of the rail on 6 x 8 mm only: 453 MPa. The wall of that bracket goes up behind it now
     ('H-Turning/Z4', 'Guided electric lift', 'rail'): (
         [949.0, 2207.0, 475.0, 981.0, 2215.0, 521.93],
-        [941.0, 2207.0, 475.0, 955.0, 2215.0, 582.07],
+        [941.0, 2207.0, 475.0, 955.0, 2215.0, 568.0],  # the nut of the lift comes down to 572
     ),
 }  # a box of a bracket, and the box it gets beside it
 
@@ -673,6 +673,23 @@ def save(AD):
         w.writerows(AD)
 
 
+def inside(AD, SH):
+    """Two brackets of one machine that fill the same space. stagecheck.py takes the pieces of one drive as one body, so it does not see them."""
+    of = {r['no']: r['machine'] for r in AD if r['no']}
+    bad = []
+    for a, b in itertools.combinations(SH, 2):
+        if of[a] != of[b]:
+            continue
+        cuts = [*SH[a]['cut'], *SH[b]['cut']]
+        for p, q in itertools.product(SH[a]['add'], SH[b]['add']):
+            lo, hi = np.maximum(p[:3], q[:3]), np.minimum(p[3:], q[3:])
+            gone = any(np.all(np.array(c[:3]) <= lo + 0.1) and np.all(np.array(c[3:]) >= hi - 0.1) for c in cuts)
+            if np.all(hi - lo >= 0.1) and np.prod(hi - lo) >= 1.0 and not gone:
+                bad.append((of[a], a, b, *(hi - lo).round(2).tolist()))
+                break
+    return bad
+
+
 def main():
     AD = X.rd(S / 'adapters.csv')
     SH = json.loads((S / 'shapes.json').read_text())
@@ -713,8 +730,11 @@ def main():
     (S / 'shapes.json').write_text(json.dumps(SH))
     (S / 'extensions.json').write_text(json.dumps([[list(k), v] for k, v in ext.items()], indent=0))
     save(AD)
-    print(len(ext), 'brackets extended | open', left)
-    return left
+    both = inside(AD, SH)
+    for b in both:
+        print('   fill the same space:', *b)
+    print(len(ext), 'brackets extended | open', left, '| pairs in the same space', len(both))
+    return left + len(both)
 
 
 if __name__ == '__main__':

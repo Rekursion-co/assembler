@@ -731,7 +731,8 @@ def jobs():
                 m,
                 g[m],
                 L,
-                rd(H / 'Machines' / m / 'holes.csv') + rd(H / f'data/drawn_holes/{m}.csv'),  # also the patterns of drawn drives: a bracket may take one over
+                rd(H / 'Machines' / m / 'holes.csv')
+                + rd(H / f'data/drawn_holes/{m}.csv'),  # also the patterns of drawn drives: a bracket may take one over
                 rd(H / 'Machines' / m / 'screws.csv'),
                 had,
                 {(m, y['name']): y['mount_load_N'] for y in rd(H / 'Machines' / m / 'purchased.csv')},
