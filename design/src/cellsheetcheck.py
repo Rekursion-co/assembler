@@ -617,6 +617,7 @@ def sheet(t, s):
         rounds = (
             [(c, c.r) for c in q.lone if c.round]
             + [(c, c.inner) for c in q.plus if c.round and c.inner]
+            + [(c, -c.inner) for c in q.lone if c.round and c.inner]  # what stands in the middle of a ring that is milled away
             + [(c, -c.r) for c in q.plus if c.round]
         )
         # small bars of a printed part may stand in one line with their number: they come out of the STEP file
