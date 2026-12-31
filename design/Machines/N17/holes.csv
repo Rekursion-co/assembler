@@ -64,12 +64,12 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 021,N17-SL69,2,Guard -125,1356.0,2115.0,500.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
 021,N17-SL70,2,Guard -125,1356.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
 021,N17-SL71,2,Guard -125,1356.0,2115.0,790.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL112,2,Guard -125,591.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL113,2,Guard -125,591.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL114,2,Guard -125,591.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL118,2,Guard -125,1408.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL119,2,Guard -125,1408.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
-021,N17-SL120,2,Guard -125,1408.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL116,2,Guard -125,591.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL117,2,Guard -125,591.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL118,2,Guard -125,591.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL122,2,Guard -125,1408.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL123,2,Guard -125,1408.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL124,2,Guard -125,1408.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
 022,N17-E029,3,Guard 120,895.0,2365.0,730.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
 022,N17-E029,3,Guard 120,915.0,2365.0,750.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
 022,N17-E030,3,Guard 120,632.0,2365.0,635.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
@@ -79,12 +79,12 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 022,N17-SL78,3,Guard 120,1356.0,2365.0,500.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
 022,N17-SL79,3,Guard 120,1356.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
 022,N17-SL80,3,Guard 120,1356.0,2365.0,790.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL115,3,Guard 120,591.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL116,3,Guard 120,591.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL117,3,Guard 120,591.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL121,3,Guard 120,1408.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL122,3,Guard 120,1408.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
-022,N17-SL123,3,Guard 120,1408.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL119,3,Guard 120,591.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL120,3,Guard 120,591.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL121,3,Guard 120,591.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL125,3,Guard 120,1408.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL126,3,Guard 120,1408.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL127,3,Guard 120,1408.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
 024,N17-B001-1,B001,Sole plate,581.25,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
 024,N17-B001-1,B001,Sole plate,581.25,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
 024,N17-B001-1,B001,Sole plate,665.0,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
@@ -115,18 +115,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 024,N17-SL66,B001,Sole plate,1363.0,2125.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
 024,N17-SL72,B001,Sole plate,1349.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
 024,N17-SL75,B001,Sole plate,1363.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,613.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,613.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,668.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,668.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,723.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A1-Roof_body_1,4a,Roof body 1,723.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1277.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1277.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1332.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1332.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1387.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
-025,N17-A2-Roof_body_1,4a,Roof body 1,1387.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
 025,N17-SL19,4a,Roof body 1,652.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
 025,N17-SL20,4a,Roof body 1,812.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
 025,N17-SL21,4a,Roof body 1,972.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
@@ -146,6 +134,10 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 025,N17-SL94,4a,Roof body 1,900.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
 025,N17-SL95,4a,Roof body 1,1100.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
 025,N17-SL96,4a,Roof body 1,1250.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL112,4a,Roof body 1,614.5,2128.0,840.0,z,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL113,4a,Roof body 1,635.0,2136.0,840.0,z,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL114,4a,Roof body 1,1380.0,2135.5,840.0,z,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL115,4a,Roof body 1,1408.0,2135.5,840.0,z,-1,4.5,5.0,clearance,0,,0.0,0.0,0
 025,N17-OH05,4a,Roof body 1,579.75,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
 025,N17-OH06,4a,Roof body 1,602.25,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
 025,N17-OH11,4a,Roof body 1,1396.75,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0

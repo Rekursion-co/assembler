@@ -15,10 +15,10 @@ A-Datum-press/011_zp.nc,A-Datum-press,011,Sled,z+,100x120x16,4,3.1,1 of 1,17x17,
 A-Datum-press/013_zn.nc,A-Datum-press,013,Jaw carriage-1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/015_zn.nc,A-Datum-press,015,Jaw carriage1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/016_zp.nc,A-Datum-press,016,Socket,z+,30x30x12,4,2.1,1 of 1,17x17,12,
-A-Datum-press/018_zn.nc,A-Datum-press,018,Exchange nose,z-,14x14x16,1,1.3,1 of 1,0x0,16,
-,A-Datum-press,018,Exchange nose,z+,14x14x16,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
+A-Datum-press/018_zn.nc,A-Datum-press,018,Exchange nose,z-,14x14x23.5,1,1.3,1 of 1,0x0,16,
+,A-Datum-press,018,Exchange nose,z+,14x14x23.5,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
 A-Datum-press/021_yp.nc,A-Datum-press,021,Driven slide,y+,36x36x30,6,6.4,1 of 1,21x19,36,
-A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,21x21,30,
+A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,21x22,30,
 A-Datum-press/022_zn.nc,A-Datum-press,022,Post-1,z-,36x36x236,3,8.4,1 of 1,15x15,236,
 A-Datum-press/023_zn.nc,A-Datum-press,023,Post1,z-,36x36x236,2,2.0,1 of 1,15x15,236,
 A-Datum-press/025_yn.nc,A-Datum-press,025,Bridge,y-,370x76x32,2,2.2,1 of 1,24x0,76,
@@ -29,10 +29,10 @@ A-Lead-comb/001_zn.nc,A-Lead-comb,001,foot,z-,420x340x10,16,4.4,1 of 1,410x330,1
 A-Lead-comb/002_zn.nc,A-Lead-comb,002,harness insert,z-,270x100x6,10,4.6,1 of 1,244x29,6,stepped block: outline first
 A-Lead-comb/003_zn.nc,A-Lead-comb,003,-1 source land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 A-Lead-comb/004_zn.nc,A-Lead-comb,004,1 source land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
-,A-Lead-comb,013,"(-1, -1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,A-Lead-comb,014,"(-1, 1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,A-Lead-comb,015,"(1, -1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,A-Lead-comb,016,"(1, 1) source peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,A-Lead-comb,013,"(-1, -1) source peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,A-Lead-comb,014,"(-1, 1) source peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,A-Lead-comb,015,"(1, -1) source peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,A-Lead-comb,016,"(1, 1) source peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 A-Lead-comb/028_xn.nc,A-Lead-comb,028,-1 runner,x-,30x270x27,4,2.6,1 of 1,206x18,30,
 A-Lead-comb/028_zp.nc,A-Lead-comb,028,-1 runner,z+,30x270x27,4,4.1,1 of 1,10x15,27,
 A-Lead-comb/029_xp.nc,A-Lead-comb,029,1 runner,x+,30x270x27,4,2.5,1 of 1,197x18,30,
@@ -143,8 +143,8 @@ C-Board-production/012_zn.nc,C-Board-production,012,Skid-1,z-,12x145x27,2,1.6,1 
 C-Board-production/013_xn.nc,C-Board-production,013,Skid1,x-,12x145x27,2,1.7,1 of 1,132x0,12,
 C-Board-production/013_xp.nc,C-Board-production,013,Skid1,x+,12x145x27,3,1.9,1 of 1,108x0,12,
 C-Board-production/013_zn.nc,C-Board-production,013,Skid1,z-,12x145x27,2,1.6,1 of 1,58x0,27,
-,C-Board-production,016,Register pin-1,z-,4x4x10,0,0.0,1 of 1,0x0,10,spigot dia 2.4 by hand or on the lathe
-,C-Board-production,017,Register pin1,z-,4x4x10,0,0.0,1 of 1,0x0,10,spigot dia 2.4 by hand or on the lathe
+,C-Board-production,016,Register pin-1,z-,4x4x13.6,0,0.0,1 of 1,0x0,10,spigot dia 2.4 by hand or on the lathe
+,C-Board-production,017,Register pin1,z-,4x4x13.6,0,0.0,1 of 1,0x0,10,spigot dia 2.4 by hand or on the lathe
 C-Board-production/022_zn.nc,C-Board-production,022,Sole plate,z-,512x809.5x10,16,4.9,1 of 2,785x244,10,
 C-Board-production/022_zn_2.nc,C-Board-production,022,Sole plate,z-,512x809.5x10,14,4.6,2 of 2,785x261,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 C-Board-production/023_zn.nc,C-Board-production,023,Land 6 Skid-1,z-,12x48x116,2,3.6,1 of 1,38x0,116,
@@ -160,14 +160,14 @@ C-Dry-pattern-bench/001_xp.nc,C-Dry-pattern-bench,001,"tool plate, after welding
 C-Dry-pattern-bench/001_zn.nc,C-Dry-pattern-bench,001,"tool plate, after welding",z-,350x440x228,19,8.1,1 of 1,430x340,228,drill after welding
 C-Dry-pattern-bench/002_xp.nc,C-Dry-pattern-bench,002,PET journal-100,x+,20x12x12,1,2.2,1 of 1,0x0,20,
 C-Dry-pattern-bench/003_xn.nc,C-Dry-pattern-bench,003,PET journal80,x-,20x12x12,1,2.2,1 of 1,0x0,20,
-,C-Dry-pattern-bench,004,drive journal-100,x-,20x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
+,C-Dry-pattern-bench,004,drive journal-100,x-,25x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
 C-Dry-pattern-bench/006_zn.nc,C-Dry-pattern-bench,006,table stem,z-,100x160x102,12,8.4,1 of 1,150x90,102,
 C-Dry-pattern-bench/007_xp.nc,C-Dry-pattern-bench,007,vacuum platen,x+,190x210x10,1,1.4,1 of 1,0x0,190,
 C-Dry-pattern-bench/007_zn.nc,C-Dry-pattern-bench,007,vacuum platen,z-,190x210x10,6,2.3,1 of 1,150x90,10,
 C-Dry-pattern-bench/008_xn.nc,C-Dry-pattern-bench,008,PET,x-,160x70x70,1,1.5,1 of 1,0x0,160,
 C-Dry-pattern-bench/008_xp.nc,C-Dry-pattern-bench,008,PET,x+,160x70x70,1,1.5,1 of 1,0x0,160,
-,C-Dry-pattern-bench,017,preload journal-100,x-,20x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
-,C-Dry-pattern-bench,018,preload journal80,x+,20x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
+,C-Dry-pattern-bench,017,preload journal-100,x-,25x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
+,C-Dry-pattern-bench,018,preload journal80,x+,25x12x12,0,0.0,1 of 1,0x0,20,spigot dia 12 by hand or on the lathe
 C-Dry-pattern-bench/021_zp.nc,C-Dry-pattern-bench,021,blade cartridge,z+,20x20x19,1,1.8,1 of 1,0x0,19,
 C-Dry-pattern-bench/022_xp.nc,C-Dry-pattern-bench,022,foil journal-100,x+,20x12x12,1,2.2,1 of 1,0x0,20,
 C-Dry-pattern-bench/023_xn.nc,C-Dry-pattern-bench,023,foil journal80,x-,20x12x12,1,2.2,1 of 1,0x0,20,
@@ -265,13 +265,13 @@ E-Conversion/002_yn.nc,E-Conversion,002,Keyed pallet,y-,128x86x6,1,1.5,1 of 1,0x
 E-Conversion/002_zn.nc,E-Conversion,002,Keyed pallet,z-,128x86x6,4,2.4,1 of 1,82x52,6,
 E-Conversion/002_zp.nc,E-Conversion,002,Keyed pallet,z+,128x86x6,4,1.9,1 of 1,104x32,6,
 E-Conversion/003_yn.nc,E-Conversion,003,Asymmetric key,y-,10x8x6,1,1.4,1 of 1,0x0,8,
-,E-Conversion,004,"Seat(-1, -1)",z-,6x6x8,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
-,E-Conversion,005,"Seat(-1, 1)",z-,6x6x8,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
-,E-Conversion,006,"Seat(1, -1)",z-,6x6x8,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
-,E-Conversion,007,"Seat(1, 1)",z-,6x6x8,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
+,E-Conversion,004,"Seat(-1, -1)",z-,6x6x14,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
+,E-Conversion,005,"Seat(-1, 1)",z-,6x6x14,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
+,E-Conversion,006,"Seat(1, -1)",z-,6x6x14,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
+,E-Conversion,007,"Seat(1, 1)",z-,6x6x14,0,0.0,1 of 1,0x0,8,spigot dia 6 by hand or on the lathe
 E-Conversion/009_zn.nc,E-Conversion,009,Common bobbin,z-,48x42x4,2,1.7,1 of 1,30x18,4,
-,E-Conversion,013,Insulated exit0,,5x12x5,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
-,E-Conversion,014,Insulated exit1,,5x12x5,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,E-Conversion,013,Insulated exit0,,5x15.75x5,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,E-Conversion,014,Insulated exit1,,5x15.75x5,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
 E-Conversion/022_xp.nc,E-Conversion,022,Front wing,x+,46x60x12,2,2.4,1 of 1,25x0,46,
 E-Conversion/022_zn.nc,E-Conversion,022,Front wing,z-,46x60x12,2,1.7,1 of 1,40x0,12,
 E-Conversion/032_yp.nc,E-Conversion,032,Drop bracket,y+,60x12x74,2,1.7,1 of 1,47x36,12,
@@ -368,14 +368,14 @@ E-Harness/003_zn.nc,E-Harness,003,-1sense pad,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 E-Harness/004_zn.nc,E-Harness,004,-1land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 E-Harness/005_zn.nc,E-Harness,005,1sense pad,z-,10x6x2,1,1.5,1 of 1,0x0,2,
 E-Harness/006_zn.nc,E-Harness,006,1land,z-,10x6x2,1,1.5,1 of 1,0x0,2,
-,E-Harness,010,"(-1, -1, -435)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,011,"(-1, 1, -435)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,012,"(-1, -1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,013,"(-1, 1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,014,"(1, -1, -435)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,015,"(1, 1, -435)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,016,"(1, -1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
-,E-Harness,017,"(1, 1, -375)spring peg",z-,4x4x8,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,010,"(-1, -1, -435)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,011,"(-1, 1, -435)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,012,"(-1, -1, -375)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,013,"(-1, 1, -375)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,014,"(1, -1, -435)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,015,"(1, 1, -435)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,016,"(1, -1, -375)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
+,E-Harness,017,"(1, 1, -375)spring peg",z-,4x4x10,0,0.0,1 of 1,0x0,8,spigot dia 4 by hand or on the lathe
 E-Harness/022_xn.nc,E-Harness,022,-1runner,x-,30x210x27,4,2.6,1 of 1,144x18,30,
 E-Harness/022_zp.nc,E-Harness,022,-1runner,z+,30x210x27,4,4.1,1 of 1,10x15,27,
 E-Harness/023_xp.nc,E-Harness,023,1runner,x+,30x210x27,4,2.5,1 of 1,136x18,30,
@@ -554,8 +554,8 @@ H-Finger-jig/022_zn.nc,H-Finger-jig,022,blank-1,z-,10x18x38,1,1.5,1 of 1,0x0,38,
 H-Finger-jig/022_zp.nc,H-Finger-jig,022,blank-1,z+,10x18x38,1,1.5,1 of 1,0x0,38,
 H-Finger-jig/023_zn.nc,H-Finger-jig,023,blank1,z-,10x18x38,1,1.5,1 of 1,0x0,38,
 H-Finger-jig/023_zp.nc,H-Finger-jig,023,blank1,z+,10x18x38,1,1.5,1 of 1,0x0,38,
-,H-Finger-jig,024,mount stud-1,z-,4x4x5,0,0.0,1 of 1,0x0,5,spigot dia 4 by hand or on the lathe
-,H-Finger-jig,025,mount stud1,z-,4x4x5,0,0.0,1 of 1,0x0,5,spigot dia 4 by hand or on the lathe
+,H-Finger-jig,024,mount stud-1,z-,4x4x11,0,0.0,1 of 1,0x0,5,spigot dia 4 by hand or on the lathe
+,H-Finger-jig,025,mount stud1,z-,4x4x11,0,0.0,1 of 1,0x0,5,spigot dia 4 by hand or on the lathe
 H-Finger-jig/030_zn.nc,H-Finger-jig,030,Sole plate,z-,232x182x10,12,3.3,1 of 1,210x160,10,
 H-Finishing/001_xp.nc,H-Finishing,001,"Base, after welding",x+,390x540x195,6,2.5,1 of 1,266x24,390,drill after welding
 H-Finishing/001_zn.nc,H-Finishing,001,"Base, after welding",z-,390x540x195,12,5.5,1 of 1,528x378,195,drill after welding
@@ -661,7 +661,7 @@ H-Polymer/007_zp.nc,H-Polymer,007,flux clamp1,z+,12x72x1.6,2,1.3,1 of 1,50x0,2,
 H-Polymer/008_yp.nc,H-Polymer,008,shutter,y+,342x4x130,2,1.3,1 of 1,35x0,4,
 H-Polymer/010_zp.nc,H-Polymer,010,stem-1,z+,10x60x55,2,1.9,1 of 1,50x0,55,
 H-Polymer/011_zp.nc,H-Polymer,011,stem1,z+,10x60x55,2,1.9,1 of 1,50x0,55,
-,H-Polymer,012,nozzle,z+,5x5x9.6,0,0.0,1 of 1,0x0,10,stud dia 2.5 by hand or on the lathe
+,H-Polymer,012,nozzle,z+,5x5x13.35,0,0.0,1 of 1,0x0,10,stud dia 2.5 by hand or on the lathe
 H-Polymer/019_xp.nc,H-Polymer,019,sliding barrel,x+,18x18x120,2,2.0,1 of 1,10x3,18,
 H-Polymer/019_yn.nc,H-Polymer,019,sliding barrel,y-,18x18x120,2,2.0,1 of 1,8x7,18,
 H-Polymer/019_zp.nc,H-Polymer,019,sliding barrel,z+,18x18x120,1,1.6,1 of 1,0x0,120,
@@ -936,8 +936,8 @@ N02/013_zn.nc,N02,013,Rear bridge,z-,186x28x12,2,1.7,1 of 1,26x18,12,
 N02/014_zn.nc,N02,014,West wing,z-,40x145x12,5,3.7,1 of 1,135x0,12,
 N02/015_zn.nc,N02,015,East wing,z-,40x145x12,5,3.7,1 of 1,135x0,12,
 N02/016_zn.nc,N02,016,Rear pad,z-,36x28x12,3,2.3,1 of 1,26x18,12,
-,N02,020,West socket,z-,16x16x16,0,0.0,1 of 1,0x0,16,spigot dia 9.6 by hand or on the lathe; stepped block: outline first
-,N02,021,East socket,z-,16x16x16,0,0.0,1 of 1,0x0,16,spigot dia 9.6 by hand or on the lathe; stepped block: outline first
+,N02,020,West socket,z-,16x16x28,0,0.0,1 of 1,0x0,16,spigot dia 9.6 by hand or on the lathe; stepped block: outline first
+,N02,021,East socket,z-,16x16x28,0,0.0,1 of 1,0x0,16,spigot dia 9.6 by hand or on the lathe; stepped block: outline first
 N02/022_zn.nc,N02,022,Left button,z-,14x14x3,1,1.8,1 of 1,0x0,3,
 N02/023_zn.nc,N02,023,Right button,z-,14x14x3,1,1.8,1 of 1,0x0,3,
 N02/024_zn.nc,N02,024,Rear button,z-,14x14x3,1,1.8,1 of 1,0x0,3,
@@ -1332,10 +1332,10 @@ N14/042_xp.nc,N14,042,Land 17 408 Y track,x+,32x48x294,2,1.6,1 of 1,1x39,32,
 N14/042_zp.nc,N14,042,Land 17 408 Y track,z+,32x48x294,2,1.6,1 of 1,38x22,294,
 N15/001_zn.nc,N15,001,"sole, after welding",z-,400x560x375,26,11.7,1 of 1,548x388,375,drill after welding; no spot drill beside the tall block: start with three short pecks
 N15/004_zn.nc,N15,004,scale,z-,194x150x18,2,1.8,1 of 1,80x80,18,
-,N15,005,feed hose,,10x161x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
-,N15,006,return hose,,10x161x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
-,N15,007,feed flexible tail,,10x80.5x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
-,N15,008,return flexible tail,,10x80.5x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,N15,005,feed hose,,10x167x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,N15,006,return hose,,10x167x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,N15,007,feed flexible tail,,10x86.5x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
+,N15,008,return flexible tail,,10x86.5x10,1,0,,,,"NBR 70 Shore A: punched, cut with water or bought with its holes"
 N15/011_yp.nc,N15,011,follower,y+,20x4.5x20,3,2.7,1 of 1,12x12,4,
 N15/019_yp.nc,N15,019,floating plate,y+,130x20x50,3,2.2,1 of 1,60x0,20,
 N15/021_yn.nc,N15,021,sealed twin pouch,y-,164x145x100,2,1.7,1 of 1,60x0,145,
@@ -1423,7 +1423,7 @@ N17/021_yp.nc,N17,021,Guard -125,y+,850x5x370,13,2.7,1 of 1,817x330,5,
 N17/022_yn.nc,N17,022,Guard 120,y-,850x5x370,15,3.0,1 of 1,817x330,5,
 N17/024_zn.nc,N17,024,Sole plate,z-,862x262x10,22,5.2,1 of 1,838x119,10,
 N17/024_zp.nc,N17,024,Sole plate,z+,862x262x10,8,2.8,1 of 1,655x230,10,
-N17/025_zn.nc,N17,025,Roof body 2,z-,850x250x5,55,11.3,1 of 1,840x231,5,stepped block: outline first
+N17/025_zn.nc,N17,025,Roof body 2,z-,850x250x5,47,9.6,1 of 1,840x231,5,stepped block: outline first
 N17/026_yn.nc,N17,026,Synchronous extension body 2,y-,740x120x26,5,3.8,1 of 1,136x15,120,stepped block: outline first
 N17/026_yp.nc,N17,026,Synchronous extension body 2,y+,740x120x26,5,3.8,1 of 1,136x15,120,stepped block: outline first
 N17/026_zp.nc,N17,026,Synchronous extension body 2,z+,740x120x26,22,22.3,1 of 1,170x111,26,stepped block: outline first

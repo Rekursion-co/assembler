@@ -67,6 +67,9 @@ jobs:
       # plant writes the plan of the control that others read
       - if: matrix.share == 'long'
         run: cargo run --release --locked -- run --tier standard --only plant $LONG
+      # A check looks and writes nothing. One that makes a table new hides from the checks after it that the table was old
+      - if: always()
+        run: git diff --stat --exit-code
   tables:
     # The tables that the program writes, for people whose computer does not let them run it
     runs-on: ubuntu-latest

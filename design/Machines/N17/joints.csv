@@ -29,8 +29,8 @@ N17-E029,018,022,10,3,Seal reader,Guard 120,screw,M4x10,2,pan head,,0.47,593,0.1
 N17-E035,026,017,13a,14,Synchronous extension body 1,Guided lift,screw,M4x8,2,vendor flange,,1.9,2371,0.108,35.0,20.32,,
 N17-E015,007,021,8,2,Beam -120,Guard -125,screw,M4x10,1,pan head,,0.47,593,0.015,10.0,40.0,,
 N17-E030,008,022,9,3,Beam 106,Guard 120,screw,M4x10,1,pan head,,0.47,593,0.015,10.0,40.0,,
-N17-A1-Roof_body_1,027,025,A1,4a,Outer leaf winch,Roof body 1,screw,M4x10,6,countersunk,,1.8,2199,0.0,110.0,17.99,,
-N17-A2-Roof_body_1,028,025,A2,4a,Inner leaf winch,Roof body 1,screw,M4x10,6,countersunk,,1.8,2199,0.0,110.0,17.99,,
+N17-A1-Roof_body_1,027,025,A1,4a,Outer leaf winch,Roof body 1,plain slide,,0,,,,,0.0,110.0,9,"joint of Outer leaf winch, drawn in Units/",yes
+N17-A2-Roof_body_1,028,025,A2,4a,Inner leaf winch,Roof body 1,plain slide,,0,,,,,0.0,110.0,9,"joint of Inner leaf winch, drawn in Units/",yes
 N17-L15-14,016,017,15,14,Intermediate lift shoe,Guided lift,screw,M2.5x8,2,vendor flange,,0.46,915,0.0,35.0,7.85,,
 N17-E034,023,026,12aa,13b,Driven intermediate slide body 1 body 1,Synchronous extension body 2,plain slide,,0,,,,,47.461,237.3,9,"joint of Driven intermediate slide body 1 body 1, drawn in Units/",yes
 free-0,003,009,6,22,Powered belt -86,Locked F240,work rests here,,,,,,,,,,,

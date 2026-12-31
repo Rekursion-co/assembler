@@ -36,7 +36,7 @@ step,fit,units,members,route,path,joints,minutes
 34,040 Corner block lid 2,1,K10,"[[2, 1, 0]]",-z,H-Polymer-K10-17:screw 2xM4x25 1.8 Nm,1.7
 35,038 Corner block lid wall-1 2,1,K08,"[[2, 1, 0]]",-z,H-Polymer-K08-6:screw 2xM4x25 1.8 Nm,1.7
 36,027 lid,1,29,"[[2, 1, 0]]",-z,H-Polymer-K08-29:screw 2xM4x12 0.47 Nm; H-Polymer-K10-29:screw 2xM4x12 0.47 Nm,2.4
-37,029 Shutter hoist motor,1,A1 A2,"[[1, -1, 0]]",+y,H-Polymer-A1-lid:screw 2xM4x10 0.47 Nm,1.7
+37,029 Shutter hoist motor,1,A1 A2,"[[1, -1, 0]]",+y,"H-Polymer-A1-lid:screw 2xM4x10 0.47 Nm (gone, see brackets.csv)",1
 38,039 Corner block lid 1,1,K09,"[[0, -1, 12], [1, -1, 0]]",+y then +x last 12 mm,H-Polymer-K09-29:screw 2xM4x12 0.47 Nm; H-Polymer-K09-17:screw 2xM4x12 1.9 Nm,2.4
 39,037 Corner block lid wall-1 1,1,K07,"[[0, 1, 12], [1, -1, 0]]",+y then -x last 12 mm,H-Polymer-K07-29:screw 2xM4x12 0.47 Nm; H-Polymer-K07-6:screw 2xM4x25 1.8 Nm,2.4
 40,042 Corner block header lid 2,1,K12,"[[1, -1, 0]]",+y,H-Polymer-K12-29:screw 1xM4x12 0.47 Nm,1.4

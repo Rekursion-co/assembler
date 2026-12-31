@@ -31,12 +31,12 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 001,H-Polymer-B001-1,1,frame,1213.393,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
 001,H-Polymer-B001-1,1,frame,1298.75,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
 001,H-Polymer-B001-1,1,frame,1298.75,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
-001,H-Polymer-SL01,1,frame,1209.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
-001,H-Polymer-SL02,1,frame,1209.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
-001,H-Polymer-SL03,1,frame,1283.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
-001,H-Polymer-SL04,1,frame,1283.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
-001,H-Polymer-SL05,1,frame,1229.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
-001,H-Polymer-SL06,1,frame,1263.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL03,1,frame,1209.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL04,1,frame,1209.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL05,1,frame,1283.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL06,1,frame,1283.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL07,1,frame,1229.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL08,1,frame,1263.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
 002,H-Polymer-E002,2,scale pedestal,962.5,2202.5,558.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
 002,H-Polymer-E002,2,scale pedestal,1037.5,2277.5,558.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
 002,H-Polymer-E001,2,scale pedestal,962.5,2221.25,558.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
@@ -125,12 +125,12 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 027,H-Polymer-K07-29,29,lid,833.0,2030.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K09-29,29,lid,1167.0,2000.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K09-29,29,lid,1167.0,2030.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
-027,H-Polymer-A1-lid,29,lid,1045.0,1973.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
-027,H-Polymer-A1-lid,29,lid,1095.0,2003.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K08-29,29,lid,833.0,2450.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K08-29,29,lid,833.0,2480.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K10-29,29,lid,1167.0,2450.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
 027,H-Polymer-K10-29,29,lid,1167.0,2480.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-SL01,29,lid,1024.5,1969.0,864.0,z,-1,4.5,6.0,clearance,0,,0.0,0.0,0
+027,H-Polymer-SL02,29,lid,1035.5,1988.0,864.0,z,-1,4.5,6.0,clearance,0,,0.0,0.0,0
 028,H-Polymer-B001-1,B001,Sole plate,701.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
 028,H-Polymer-B001-1,B001,Sole plate,701.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
 028,H-Polymer-B001-1,B001,Sole plate,786.607,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0

@@ -179,7 +179,7 @@ H-Assembly-jig,H-Assembly-jig/Y2,linear motor,rack,advance,spacer plate,truck,5.
 H-Assembly-jig,H-Assembly-jig/Y2,linear motor,motor,fixed,new holes,bed,24x24x24,4,0.0,,39.51,3,,aluminium,"('H-Assembly-jig/Y2', 'linear motor', 'motor', 'fixed')","('p', '1')",J135,48x48x29,clean
 H-Assembly-jig,H-Assembly-jig/Y2,linear motor,rail,fixed,spacer plate,bed,6.0 mm,137,0,0.0,15.86,1,,aluminium,"('H-Assembly-jig/Y2', 'linear motor', 'rail', 'fixed')","('p', '1')",J136,20x137x6,clean
 H-Assembly-jig,H-Assembly-jig/Z5,Z servo,carriage,plunge,new holes,beam,24x24x24,8,0.001,,31.32,3,,aluminium,"('H-Assembly-jig/Z5', 'Z servo', 'carriage', 'plunge')","('p', '26')",J137,34x38x50,clean
-H-Assembly-jig,H-Assembly-jig/Z5,Z servo,rack,plunge,bolts straight on,H-Assembly-jig_R7_25 body,,,,,,0,,aluminium,"('H-Assembly-jig/Z5', 'Z servo', 'rack', 'plunge')","('p', 'U32')",,,
+H-Assembly-jig,H-Assembly-jig/Z5,Z servo,rack,plunge,bolts straight on,H-Assembly-jig_R7_25 body,,,,,,0,,aluminium,"('H-Assembly-jig/Z5', 'Z servo', 'rack', 'plunge')","('p', 'U33')",,,
 H-Assembly-jig,H-Assembly-jig/Z5,Z servo,motor,advance,new holes,truck,16x16x16,96,0.008,,79.51,6,,aluminium,"('H-Assembly-jig/Z5', 'Z servo', 'motor', 'advance')","('p', '23')",J138,56x89x66,clean
 H-Assembly-jig,H-Assembly-jig/Z5,Z servo,rail,advance,same piece,the piece before,24x24x24,0,0.001,,,2,,aluminium,"('H-Assembly-jig/Z5', 'Z servo', 'rail', 'advance')","('b', ('H-Assembly-jig/Y2', 'linear motor', 'carriage', 'advance'))",J139,,one part with J133
 H-Datum-fixture,H-Datum-fixture/Y1,Servo rail,carriage,slide,new holes,Driven extension,4.0 mm,82,0,,9.65,2,,aluminium,"('H-Datum-fixture/Y1', 'Servo rail', 'carriage', 'slide')","('p', '7')",J140,4x82x30,clean

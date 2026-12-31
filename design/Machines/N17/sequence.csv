@@ -21,7 +21,7 @@ step,fit,units,members,route,path,joints,minutes
 19,011 Cup -720 48,1,19,"[[0, -1, 0]]",+x,N17-E007:screw 2xM4x10 1.9 Nm,1.7
 20,010 Cup -720 -48,1,18,"[[0, -1, 0]]",+x,N17-E006:screw 2xM4x10 1.9 Nm,1.7
 21,018 Seal reader,1,10,"[[0, -1, 0]]",+x,N17-E029:screw 2xM4x10 0.47 Nm,1.7
-22,028 Inner leaf winch,1,A2,"[[0, 1, 0]]",-x,N17-A2-Roof_body_1:screw 6xM4x10 1.8 Nm,3.1
-23,027 Outer leaf winch,1,A1,"[[0, -1, 0]]",+x,N17-A1-Roof_body_1:screw 6xM4x10 1.8 Nm,3.1
+22,028 Inner leaf winch,1,A2,"[[0, 1, 0]]",-x,"N17-A2-Roof_body_1:screw 6xM4x10 1.8 Nm (gone, see brackets.csv)",1
+23,027 Outer leaf winch,1,A1,"[[0, -1, 0]]",+x,"N17-A1-Roof_body_1:screw 6xM4x10 1.8 Nm (gone, see brackets.csv)",1
 24,019 outer cable guide 111,1,24,"[[0, -1, 0]]",+x,"N17-L24-4:screw 2xM3x8 0.59 Nm (gone, see brackets.csv); N17-E028:screw 10xM4x10 0.47 Nm (gone, see brackets.csv)",1
 25,005 outer leaf 0,1,25 26 27 28 29 23,"[[0, -1, 0]]",+x,"N17-L1-23:bond (gone, see brackets.csv); N17-L23-4:screw 2xM3x8 0.59 Nm (gone, see brackets.csv)",5

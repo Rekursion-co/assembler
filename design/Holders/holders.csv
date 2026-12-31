@@ -99,115 +99,112 @@ H097,H-Form-press,Load cell,FX293X-100A-0200-L,in,pocket block,38x122x10,,0,bond
 H098,H-Form-press,Thickness laser,HG-C1030-P,beside,block with arm,58x36x42,,1,bore 1,10.0,"PETG, printed",1,9.89,clean
 H099,H-Mill-drill,Part eye,EX-14A-PN,in,block with arm,18x24x16,,2,bore 2 thread 2,10.0,"PETG, printed",1,5.28,clean
 H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,0,bonded or clamped with its part,35.0,"ASA, printed",1,10.38,clean
-H101,H-Polymer,Shutter hoist motor,RM-ASMO-05Y,in,unit of its own,60x40x40,,2,"unit H-Polymer_Z4: bracket, Units/feeds.pdf",10.0,see the unit,1,,"no file, see fixing"
-H102,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"ASA, printed",1,9.02,clean
-H103,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
-H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"PETG, printed",1,5.51,clean
-H105,H-Stock-saw,Lot and length camera,IMX335-USB,in,block with arm,87x30x60,,2,thread 2,10.0,"PETG, printed",1,60.75,clean
-H106,H-Turning,Optical gauge,HG-C1030-P,beside,block with arm,44x44x188,,2,bore 1 bond 1,10.0,"PETG, printed",1,300.34,clean
-H107,L-Dispatch-station,Home switch,E2S-W15 1M,in,pocket block,40x15x10,,0,bonded or clamped with its part,10.0,"PETG, printed",1,5.33,clean
-H108,L-Dispatch-station,Imager,IMX335-USB,in,taped on,,,2,1 mm mounting tape to Arm,10.0,"none, nothing to make",1,,"no file, see fixing"
-H109,L-Dispatch-station,Journal controller,SC1176,in,pocket block,90x134x44,,6,bore 6,110.0,"aluminium 6082, milled",1,457.61,clean
-H110,L-Dispatch-station,Strobe,LED-BAR-28,beside,block with arm,4x8x28,,2,bond 2,10.0,"PETG, printed",1,0.96,clean
-H111,L-Issue-rack,code imager,IMX335-USB,beside,block with arm,32x25x66,,1,bore 1,10.0,"PETG, printed",1,8.12,clean
-H112,L-Issue-rack,scale,FX293X-100A-0050-L,in,pocket block,360x120x20,,15,bore 15,209.0,"aluminium 6082, milled",1,844.25,clean
-H113,L-Lot-gate,Reader,IMX335-USB,beside,block with arm,28x54x31,,2,thread 2,10.0,"PETG, printed",1,22.02,clean
-H114,L-Lot-gate,Receipt controller,SC1176,in,pocket block,64x140x65,,6,bore 6,110.0,"aluminium 6082, milled",1,503.65,clean
-H115,L-Recovery-bench,6061 scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,17.4,"aluminium 6082, milled",1,1035.19,clean
-H116,L-Recovery-bench,Code and witness camera,IMX335-USB,in,block with arm,44x54x165,,2,bore 2,10.0,"PETG, printed",1,205.2,clean
-H117,L-Recovery-bench,Flux sensor,DRV5055A4QLPG,in,pocket block,8x16x7,,1,thread 1,10.0,"PETG, printed",1,0.83,clean
-H118,L-Recovery-bench,Grade scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,25.7,"aluminium 6082, milled",1,1035.19,clean
-H119,L-Recovery-bench,Latching magnet,1266205,beside,block with arm,48x60x13,,2,thread 2,35.0,"PETG, printed",1,16.64,clean
-H120,L-Recovery-bench,Reuse scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,17.5,"aluminium 6082, milled",1,1035.19,clean
-H121,N01,Part eye,EX-14A-PN,in,block with arm,14x36x20,,2,bore 2 thread 2,10.0,"PETG, printed",1,8.56,clean
-H122,N01,Second lift brake,RS 194-6347,in,unit of its own,50x102x102,,0,"unit N01_brake_plate: flange, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
-H123,N01,belt column-1,HTD5M-25,in,part size not published,,,0,,35.0,"none, nothing to make",1,,"no file, see fixing"
-H124,N01,belt column1,HTD5M-25,in,part size not published,,,0,,35.0,"none, nothing to make",1,,"no file, see fixing"
-H125,N02,Beam receiver,EX-19B-PN,in,pocket block,12x10x86,,1,sunk 1,35.0,"PETG, printed",32,6.27,clean
-H126,N02,Beam sender,EX-19B-PN,in,pocket block,12x10x86,,1,sunk 1,35.0,"PETG, printed",32,6.27,clean
-H127,N02,Dock code,D2MQ-1,in,pocket block,28x6x24,,2,bore 2,10.0,"PETG, printed",32,2.45,clean
-H128,N02,Left seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
-H129,N02,Lock prox,D2MQ-1,in,pocket block,10x6x30,,1,sunk 1,35.0,"PETG, printed",32,1.15,clean
-H130,N02,Rear seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
-H131,N02,Release prox,D2MQ-1,in,pocket block,10x6x30,,1,sunk 1,35.0,"PETG, printed",32,1.15,clean
-H132,N02,Right seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
-H133,N02,Spring return push solenoid,ITS-LS2924B-D-24VDC,in,pocket block,36x44x30,,2,sunk 2,35.0,"PETG, printed",32,17.35,clean
-H134,N03,loadCell,FX293X-100A-0050-L,in,pocket block,28x36x8,,4,thread 4,42.3,"aluminium 6082, milled",1,5.78,clean
-H135,N03,stackProbe,EX-14A-PN,in,pocket block,18x18x8,,2,sunk 2,10.0,"PETG, printed",1,1.61,clean
-H136,N04,probe0,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
-H137,N04,probe1,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
-H138,N04,probe2,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
-H139,N04,strobed camera,IMX335-USB,in,block with arm,112x68x254,,2,thread 2,10.0,"PETG, printed",1,79.49,clean
-H140,N05,Part eye,EX-14A-PN,in,block with arm,45x130x118,,2,thread 4,10.0,"PETG, printed",1,52.15,clean
-H141,N05,code reader,IMX335-USB,beside,block with arm,30x25x49,,1,bore 1,10.0,"PETG, printed",1,5.78,clean
-H142,N05,laser-55,IMX708-M12,beside,block with arm,25x11x24,,1,bond 1,10.0,"PETG, printed",1,5.39,clean
-H143,N05,laser15,LED-BAR-28,beside,block with arm,28x20x24,,1,bond 1,10.0,"PETG, printed",1,4.87,clean
-H144,N06,Grazing inspection,IMX335-USB,in,block with arm,44x60x30,,2,bore 2,10.0,"PETG, printed",1,68.54,clean
-H145,N06,Load cell-1,FX293X-100A-0050-L,in,pocket block,80x115x10,,10,bore 6 thread 4,35.0,"aluminium 6082, milled",1,87.81,clean
-H146,N06,Load cell1,FX293X-100A-0050-L,in,pocket block,80x115x10,,10,bore 6 thread 4,35.0,"aluminium 6082, milled",1,87.81,clean
-H147,N07,-1vision,IMX335-USB,in,block with arm,39x32x135,,0,bonded or clamped with its part,10.0,"PETG, printed",1,55.1,clean
-H148,N07,1vision,IMX335-USB,in,block with arm,39x32x135,,0,bonded or clamped with its part,10.0,"PETG, printed",1,55.1,clean
-H149,N08,electropermanent coupler with seat sensor,1266205,in,pocket block,48x27x13,,2,bore 2,10.0,"PETG, printed",1,12.05,clean
-H150,N08,fiducial camera,IMX335-USB,in,block with arm,25x24x41,,0,bonded or clamped with its part,10.0,"PETG, printed",1,23.63,clean
-H151,N08,uplook,IMX335-USB,in,block with arm,25x24x10,,1,bond 1,35.0,"PETG, printed",1,5.68,clean
-H152,N09,Filtered cooling inlet,614NHH,in,pocket block,60x60x64,,0,bonded or clamped with its part,110.0,"aluminium 6082, milled",1,137.63,clean
-H153,N09,Inspection objectiveL,IMX708-M12,in,block with arm,30x30x38,,0,bonded or clamped with its part,10.0,"ASA, printed",1,13.31,clean
-H154,N09,Inspection objectiveR,IMX708-M12,in,block with arm,30x30x38,,0,bonded or clamped with its part,10.0,"ASA, printed",1,13.31,clean
-H155,N09,Part eye,EX-14A-PN,in,block with arm,40x24x110,,2,bore 2 thread 2,10.0,"ASA, printed",1,28.26,clean
-H156,N10,Part eye,EX-14A-PN,in,block with arm,40x166x24,,2,thread 4,10.0,"PETG, printed",1,40.2,clean
-H157,N10,latching magnet-1,1266205,in,pocket block,12x70x18,,0,bonded or clamped with its part,35.0,"PETG, printed",1,5.1,clean
-H158,N10,latching magnet1,1266205,in,pocket block,12x70x18,,0,bonded or clamped with its part,35.0,"PETG, printed",1,5.1,clean
-H159,N10,vision IR,OPTCSMALT15SF0505,in,pocket block,20x36x20,,1,thread 1,10.0,"PETG, printed",1,8.55,clean
-H160,N11,camera,IMX335-USB,in,block with arm,38x55x59,,2,thread 2,10.0,"PETG, printed",1,15.91,clean
-H161,N11,tray sensor,E2S-W15 1M,in,pocket block,40x15x20,,2,thread 2,10.0,"PETG, printed",1,11.27,clean
-H162,N12,LPinSwitch,D2MQ-1,in,pocket block,10x14x16,,1,sunk 1,10.0,"PETG, printed",1,1.89,clean
-H163,N12,LScaleHead,DRO-150,beside,taped on,,,2,1 mm mounting tape to LGuideShoe,10.0,"none, nothing to make",1,,"no file, see fixing"
-H164,N12,RPinSwitch,D2MQ-1,in,pocket block,10x14x16,,1,sunk 1,10.0,"PETG, printed",1,1.89,clean
-H165,N12,RScaleHead,DRO-150,beside,taped on,,,2,1 mm mounting tape to RGuideShoe,10.0,"none, nothing to make",1,,"no file, see fixing"
-H166,N13,Gap eye0,EX-19B-PN,in,pocket block,20x16x32,,1,bore 1,10.0,"PETG, printed",1,8.34,clean
-H167,N13,Gap eye1,EX-19B-PN,in,pocket block,20x16x32,,1,bore 1,10.0,"PETG, printed",1,8.34,clean
-H168,N14,camera,IMX335-USB,in,block with arm,24x25x2,,2,bond 2,10.0,"PETG, printed",1,1.08,clean
-H169,N14,force cell,FX293X-100A-0050-L,in,pocket block,40x28x10,,2,thread 2,53.8,"aluminium 6082, milled",1,8.94,clean
-H170,N15,feed NC valve,20060310,in,pocket block,28x48x180,,2,bore 2,110.0,"aluminium 6082, milled",1,174.32,clean
-H171,N15,load button,FX293X-100A-0050-L,in,pocket block,90x90x92,,4,bore 2 thread 2,236.3,"aluminium 6082, milled",1,730.94,clean
-H172,N15,return NC valve,20060310,in,pocket block,28x48x180,,2,bore 2,110.0,"aluminium 6082, milled",1,174.32,clean
-H173,N15,seat prox,E2S-W15 1M,in,pocket block,10x18x20,,0,bonded or clamped with its part,35.0,"PETG, printed",1,2.93,clean
-H174,N16,Registration scope,IMX335-USB,in,glued pad,3x37x46,,0,glued to Cassette hanger R,35.0,"PETG, printed",1,4.92,clean
-H175,N16,SPI camera,IMX708-M12,in,block with arm,80x100x139,,2,thread 2,11.1,"PETG, printed",1,690.63,clean
-H176,N17,Beam -120,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
-H177,N17,Beam 106,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
-H178,N17,Inner leaf winch,RM-ASMO-05Y,in,unit of its own,120x38x34,,6,"unit N17_Z3: bracket, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
-H179,N17,Outer leaf winch,RM-ASMO-05Y,in,unit of its own,120x38x34,,6,"unit N17_Z2: bracket, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
-H180,N17,Seal reader,IMX335-USB,beside,block with arm,30x44x76,,2,thread 2,10.0,"PETG, printed",1,34.05,clean
-H181,N18,Clear beam inner,EX-19B-PN,in,pocket block,24x14x145,,2,bore 2,35.0,"PETG, printed",1,35.22,clean
-H182,N18,Clear beam outer,EX-19B-PN,in,pocket block,24x14x145,,5,bore 2 thread 3,35.0,"PETG, printed",1,35.18,clean
-H183,N18,End sensor-1,E2S-W15 1M,in,pocket block,18x24x96,,2,bore 2,10.0,"PETG, printed",1,32.36,clean
-H184,N18,End sensor1,E2S-W15 1M,in,pocket block,18x24x96,,2,bore 2,10.0,"PETG, printed",1,32.36,clean
-H185,N18,Pressure switch,DPS-301,in,pocket block,42x42x40,,2,sunk 2,10.0,"PETG, printed",1,29.48,clean
-H186,N19,Corner imager,IMX335-USB,in,block with arm,40x40x40,,2,bond 1 thread 1,10.0,"PETG, printed",1,50.31,clean
-H187,N20,Raking light-1,LED-BAR-28,beside,block with arm,16x20x28,,0,bonded or clamped with its part,10.0,"PETG, printed",1,4.85,clean
-H188,N20,Raking light1,LED-BAR-28,beside,block with arm,16x20x28,,0,bonded or clamped with its part,10.0,"PETG, printed",1,4.85,clean
-H189,S-Dry-exchange,IR and coupon reader,IMX335-USB,beside,block with arm,72x70x60,,2,thread 2,10.0,"PETG, printed",1,197.73,clean
-H190,S-Dry-exchange,entry seat reader,EX-14A-PN,in,pocket block,24x30x34,,2,thread 2,10.0,"PETG, printed",1,23.66,clean
-H191,S-Dry-exchange,entry switch,D2MQ-1,in,pocket block,17x12x15,,1,thread 1,10.0,"PETG, printed",1,2.85,clean
-H192,S-Dry-exchange,exit seat reader,EX-14A-PN,in,pocket block,24x30x34,,2,thread 2,10.0,"PETG, printed",1,23.66,clean
-H193,S-Dry-exchange,exit switch,D2MQ-1,in,pocket block,17x12x15,,1,thread 1,10.0,"PETG, printed",1,2.85,clean
-H194,S-Reference-witness,Balance-100,FX293X-100A-0050-L,in,pocket block,15x20x20,,1,bore 1,35.0,"aluminium 6082, milled",1,5.16,clean
-H195,S-Reference-witness,Balance0,FX293X-100A-0050-L,in,pocket block,15x20x20,,2,thread 1 bore 1,38.4,"aluminium 6082, milled",1,5.16,clean
-H196,S-Reference-witness,Balance100,FX293X-100A-0050-L,in,pocket block,15x20x20,,2,thread 1 bore 1,35.0,"aluminium 6082, milled",1,5.16,clean
-H197,S-Reference-witness,Climate recorder,EE072,beside,block with arm,36x26x112,,2,bond 1 thread 1,35.0,"PETG, printed",1,49.59,clean
-H198,S-Reference-witness,Optical comparator,ILD1220-50,beside,block with arm,42x30x83,,2,thread 2,10.0,"PETG, printed",1,43.13,clean
-H199,S-Reference-witness,Readhead,KA800MC,beside,block with arm,25x35x4,,1,bond 1,35.0,"PETG, printed",1,3.38,clean
-H200,S-Reference-witness,Vibration pickup,HS-422S,beside,taped on,,,4,1 mm mounting tape to Bed,35.0,"none, nothing to make",1,,"no file, see fixing"
-H201,S-Service-cassette,DatumEye,EX-19B-PN,in,pocket block,22x25x32,,0,bonded or clamped with its part,10.0,"PETG, printed",1,17.03,clean
-H202,S-Service-cassette,FluxLatch,1266240,in,pocket block,100x80x24,,0,bonded or clamped with its part,113.8,"aluminium 6082, milled",1,142.47,clean
-H203,S-Service-cassette,LLoad,FX293X-100A-0050-L,in,pocket block,20x108x12,,3,bore 3,252.2,"aluminium 6082, milled",1,20.6,clean
-H204,S-Service-cassette,RLoad,FX293X-100A-0050-L,in,pocket block,20x108x12,,3,bore 3,40.8,"aluminium 6082, milled",1,20.6,clean
-H205,S-Service-cassette,Reader,IMX335-USB,beside,block with arm,25x38x97,,0,bonded or clamped with its part,10.0,"PETG, printed",1,14.88,clean
-H206,S-Utility-witness,Base peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
-H207,S-Utility-witness,Dry state recorder,SC1176,in,pocket block,54x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,214.57,clean
-H208,S-Utility-witness,Journal RTC,SC1176,in,pocket block,60x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,246.06,clean
-H209,S-Utility-witness,Luminance eye,1601-1112-1000-000,beside,block with arm,2x27x18,,0,bond 1,10.0,"PETG, printed",1,1.12,clean
-H210,S-Utility-witness,Process peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
-H211,S-Utility-witness,Service peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
-H212,S-Utility-witness,Vacuum gauge and flow meter,PSE541-M5,in,pocket block,61x64x82,,2,bore 2,10.0,"PETG, printed",1,304.95,clean
+H101,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"ASA, printed",1,9.02,clean
+H102,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
+H103,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"PETG, printed",1,5.51,clean
+H104,H-Stock-saw,Lot and length camera,IMX335-USB,in,block with arm,87x30x60,,2,thread 2,10.0,"PETG, printed",1,60.75,clean
+H105,H-Turning,Optical gauge,HG-C1030-P,beside,block with arm,44x44x188,,2,bore 1 bond 1,10.0,"PETG, printed",1,300.34,clean
+H106,L-Dispatch-station,Home switch,E2S-W15 1M,in,pocket block,40x15x10,,0,bonded or clamped with its part,10.0,"PETG, printed",1,5.33,clean
+H107,L-Dispatch-station,Imager,IMX335-USB,in,taped on,,,2,1 mm mounting tape to Arm,10.0,"none, nothing to make",1,,"no file, see fixing"
+H108,L-Dispatch-station,Journal controller,SC1176,in,pocket block,90x134x44,,6,bore 6,110.0,"aluminium 6082, milled",1,457.61,clean
+H109,L-Dispatch-station,Strobe,LED-BAR-28,beside,block with arm,4x8x28,,2,bond 2,10.0,"PETG, printed",1,0.96,clean
+H110,L-Issue-rack,code imager,IMX335-USB,beside,block with arm,32x25x66,,1,bore 1,10.0,"PETG, printed",1,8.12,clean
+H111,L-Issue-rack,scale,FX293X-100A-0050-L,in,pocket block,360x120x20,,15,bore 15,209.0,"aluminium 6082, milled",1,844.25,clean
+H112,L-Lot-gate,Reader,IMX335-USB,beside,block with arm,28x54x31,,2,thread 2,10.0,"PETG, printed",1,22.02,clean
+H113,L-Lot-gate,Receipt controller,SC1176,in,pocket block,64x140x65,,6,bore 6,110.0,"aluminium 6082, milled",1,503.65,clean
+H114,L-Recovery-bench,6061 scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,17.4,"aluminium 6082, milled",1,1035.19,clean
+H115,L-Recovery-bench,Code and witness camera,IMX335-USB,in,block with arm,44x54x165,,2,bore 2,10.0,"PETG, printed",1,205.2,clean
+H116,L-Recovery-bench,Flux sensor,DRV5055A4QLPG,in,pocket block,8x16x7,,1,thread 1,10.0,"PETG, printed",1,0.83,clean
+H117,L-Recovery-bench,Grade scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,25.7,"aluminium 6082, milled",1,1035.19,clean
+H118,L-Recovery-bench,Latching magnet,1266205,beside,block with arm,48x60x13,,2,thread 2,35.0,"PETG, printed",1,16.64,clean
+H119,L-Recovery-bench,Reuse scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,17.5,"aluminium 6082, milled",1,1035.19,clean
+H120,N01,Part eye,EX-14A-PN,in,block with arm,14x36x20,,2,bore 2 thread 2,10.0,"PETG, printed",1,8.56,clean
+H121,N01,Second lift brake,RS 194-6347,in,unit of its own,50x102x102,,0,"unit N01_brake_plate: flange, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
+H122,N01,belt column-1,HTD5M-25,in,part size not published,,,0,,35.0,"none, nothing to make",1,,"no file, see fixing"
+H123,N01,belt column1,HTD5M-25,in,part size not published,,,0,,35.0,"none, nothing to make",1,,"no file, see fixing"
+H124,N02,Beam receiver,EX-19B-PN,in,pocket block,12x10x86,,1,sunk 1,35.0,"PETG, printed",32,6.27,clean
+H125,N02,Beam sender,EX-19B-PN,in,pocket block,12x10x86,,1,sunk 1,35.0,"PETG, printed",32,6.27,clean
+H126,N02,Dock code,D2MQ-1,in,pocket block,28x6x24,,2,bore 2,10.0,"PETG, printed",32,2.45,clean
+H127,N02,Left seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
+H128,N02,Lock prox,D2MQ-1,in,pocket block,10x6x30,,1,sunk 1,35.0,"PETG, printed",32,1.15,clean
+H129,N02,Rear seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
+H130,N02,Release prox,D2MQ-1,in,pocket block,10x6x30,,1,sunk 1,35.0,"PETG, printed",32,1.15,clean
+H131,N02,Right seat switch,D2MQ-1,in,pocket block,20x16x5,,2,bore 1 thread 1,10.0,"PETG, printed",32,1.28,clean
+H132,N02,Spring return push solenoid,ITS-LS2924B-D-24VDC,in,pocket block,36x44x30,,2,sunk 2,35.0,"PETG, printed",32,17.35,clean
+H133,N03,loadCell,FX293X-100A-0050-L,in,pocket block,28x36x8,,4,thread 4,42.3,"aluminium 6082, milled",1,5.78,clean
+H134,N03,stackProbe,EX-14A-PN,in,pocket block,18x18x8,,2,sunk 2,10.0,"PETG, printed",1,1.61,clean
+H135,N04,probe0,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
+H136,N04,probe1,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
+H137,N04,probe2,D2MQ-1,in,pocket block,8x8x12,,1,thread 1,10.0,"PETG, printed",1,0.59,clean
+H138,N04,strobed camera,IMX335-USB,in,block with arm,112x68x254,,2,thread 2,10.0,"PETG, printed",1,79.49,clean
+H139,N05,Part eye,EX-14A-PN,in,block with arm,45x130x118,,2,thread 4,10.0,"PETG, printed",1,52.15,clean
+H140,N05,code reader,IMX335-USB,beside,block with arm,30x25x49,,1,bore 1,10.0,"PETG, printed",1,5.78,clean
+H141,N05,laser-55,IMX708-M12,beside,block with arm,25x11x24,,1,bond 1,10.0,"PETG, printed",1,5.39,clean
+H142,N05,laser15,LED-BAR-28,beside,block with arm,28x20x24,,1,bond 1,10.0,"PETG, printed",1,4.87,clean
+H143,N06,Grazing inspection,IMX335-USB,in,block with arm,44x60x30,,2,bore 2,10.0,"PETG, printed",1,68.54,clean
+H144,N06,Load cell-1,FX293X-100A-0050-L,in,pocket block,80x115x10,,10,bore 6 thread 4,35.0,"aluminium 6082, milled",1,87.81,clean
+H145,N06,Load cell1,FX293X-100A-0050-L,in,pocket block,80x115x10,,10,bore 6 thread 4,35.0,"aluminium 6082, milled",1,87.81,clean
+H146,N07,-1vision,IMX335-USB,in,block with arm,39x32x135,,0,bonded or clamped with its part,10.0,"PETG, printed",1,55.1,clean
+H147,N07,1vision,IMX335-USB,in,block with arm,39x32x135,,0,bonded or clamped with its part,10.0,"PETG, printed",1,55.1,clean
+H148,N08,electropermanent coupler with seat sensor,1266205,in,pocket block,48x27x13,,2,bore 2,10.0,"PETG, printed",1,12.05,clean
+H149,N08,fiducial camera,IMX335-USB,in,block with arm,25x24x41,,0,bonded or clamped with its part,10.0,"PETG, printed",1,23.63,clean
+H150,N08,uplook,IMX335-USB,in,block with arm,25x24x10,,1,bond 1,35.0,"PETG, printed",1,5.68,clean
+H151,N09,Filtered cooling inlet,614NHH,in,pocket block,60x60x64,,0,bonded or clamped with its part,110.0,"aluminium 6082, milled",1,137.63,clean
+H152,N09,Inspection objectiveL,IMX708-M12,in,block with arm,30x30x38,,0,bonded or clamped with its part,10.0,"ASA, printed",1,13.31,clean
+H153,N09,Inspection objectiveR,IMX708-M12,in,block with arm,30x30x38,,0,bonded or clamped with its part,10.0,"ASA, printed",1,13.31,clean
+H154,N09,Part eye,EX-14A-PN,in,block with arm,40x24x110,,2,bore 2 thread 2,10.0,"ASA, printed",1,28.26,clean
+H155,N10,Part eye,EX-14A-PN,in,block with arm,40x166x24,,2,thread 4,10.0,"PETG, printed",1,40.2,clean
+H156,N10,latching magnet-1,1266205,in,pocket block,12x70x18,,0,bonded or clamped with its part,35.0,"PETG, printed",1,5.1,clean
+H157,N10,latching magnet1,1266205,in,pocket block,12x70x18,,0,bonded or clamped with its part,35.0,"PETG, printed",1,5.1,clean
+H158,N10,vision IR,OPTCSMALT15SF0505,in,pocket block,20x36x20,,1,thread 1,10.0,"PETG, printed",1,8.55,clean
+H159,N11,camera,IMX335-USB,in,block with arm,38x55x59,,2,thread 2,10.0,"PETG, printed",1,15.91,clean
+H160,N11,tray sensor,E2S-W15 1M,in,pocket block,40x15x20,,2,thread 2,10.0,"PETG, printed",1,11.27,clean
+H161,N12,LPinSwitch,D2MQ-1,in,pocket block,10x14x16,,1,sunk 1,10.0,"PETG, printed",1,1.89,clean
+H162,N12,LScaleHead,DRO-150,beside,taped on,,,2,1 mm mounting tape to LGuideShoe,10.0,"none, nothing to make",1,,"no file, see fixing"
+H163,N12,RPinSwitch,D2MQ-1,in,pocket block,10x14x16,,1,sunk 1,10.0,"PETG, printed",1,1.89,clean
+H164,N12,RScaleHead,DRO-150,beside,taped on,,,2,1 mm mounting tape to RGuideShoe,10.0,"none, nothing to make",1,,"no file, see fixing"
+H165,N13,Gap eye0,EX-19B-PN,in,pocket block,20x16x32,,1,bore 1,10.0,"PETG, printed",1,8.34,clean
+H166,N13,Gap eye1,EX-19B-PN,in,pocket block,20x16x32,,1,bore 1,10.0,"PETG, printed",1,8.34,clean
+H167,N14,camera,IMX335-USB,in,block with arm,24x25x2,,2,bond 2,10.0,"PETG, printed",1,1.08,clean
+H168,N14,force cell,FX293X-100A-0050-L,in,pocket block,40x28x10,,2,thread 2,53.8,"aluminium 6082, milled",1,8.94,clean
+H169,N15,feed NC valve,20060310,in,pocket block,28x48x180,,2,bore 2,110.0,"aluminium 6082, milled",1,174.32,clean
+H170,N15,load button,FX293X-100A-0050-L,in,pocket block,90x90x92,,4,bore 2 thread 2,236.3,"aluminium 6082, milled",1,730.94,clean
+H171,N15,return NC valve,20060310,in,pocket block,28x48x180,,2,bore 2,110.0,"aluminium 6082, milled",1,174.32,clean
+H172,N15,seat prox,E2S-W15 1M,in,pocket block,10x18x20,,0,bonded or clamped with its part,35.0,"PETG, printed",1,2.93,clean
+H173,N16,Registration scope,IMX335-USB,in,glued pad,3x37x46,,0,glued to Cassette hanger R,35.0,"PETG, printed",1,4.92,clean
+H174,N16,SPI camera,IMX708-M12,in,block with arm,80x100x139,,2,thread 2,11.1,"PETG, printed",1,690.63,clean
+H175,N17,Beam -120,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
+H176,N17,Beam 106,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
+H177,N17,Seal reader,IMX335-USB,beside,block with arm,30x44x76,,2,thread 2,10.0,"PETG, printed",1,34.05,clean
+H178,N18,Clear beam inner,EX-19B-PN,in,pocket block,24x14x145,,2,bore 2,35.0,"PETG, printed",1,35.22,clean
+H179,N18,Clear beam outer,EX-19B-PN,in,pocket block,24x14x145,,5,bore 2 thread 3,35.0,"PETG, printed",1,35.18,clean
+H180,N18,End sensor-1,E2S-W15 1M,in,pocket block,18x24x96,,2,bore 2,10.0,"PETG, printed",1,32.36,clean
+H181,N18,End sensor1,E2S-W15 1M,in,pocket block,18x24x96,,2,bore 2,10.0,"PETG, printed",1,32.36,clean
+H182,N18,Pressure switch,DPS-301,in,pocket block,42x42x40,,2,sunk 2,10.0,"PETG, printed",1,29.48,clean
+H183,N19,Corner imager,IMX335-USB,in,block with arm,40x40x40,,2,bond 1 thread 1,10.0,"PETG, printed",1,50.31,clean
+H184,N20,Raking light-1,LED-BAR-28,beside,block with arm,16x20x28,,0,bonded or clamped with its part,10.0,"PETG, printed",1,4.85,clean
+H185,N20,Raking light1,LED-BAR-28,beside,block with arm,16x20x28,,0,bonded or clamped with its part,10.0,"PETG, printed",1,4.85,clean
+H186,S-Dry-exchange,IR and coupon reader,IMX335-USB,beside,block with arm,72x70x60,,2,thread 2,10.0,"PETG, printed",1,197.73,clean
+H187,S-Dry-exchange,entry seat reader,EX-14A-PN,in,pocket block,24x30x34,,2,thread 2,10.0,"PETG, printed",1,23.66,clean
+H188,S-Dry-exchange,entry switch,D2MQ-1,in,pocket block,17x12x15,,1,thread 1,10.0,"PETG, printed",1,2.85,clean
+H189,S-Dry-exchange,exit seat reader,EX-14A-PN,in,pocket block,24x30x34,,2,thread 2,10.0,"PETG, printed",1,23.66,clean
+H190,S-Dry-exchange,exit switch,D2MQ-1,in,pocket block,17x12x15,,1,thread 1,10.0,"PETG, printed",1,2.85,clean
+H191,S-Reference-witness,Balance-100,FX293X-100A-0050-L,in,pocket block,15x20x20,,1,bore 1,35.0,"aluminium 6082, milled",1,5.16,clean
+H192,S-Reference-witness,Balance0,FX293X-100A-0050-L,in,pocket block,15x20x20,,2,thread 1 bore 1,38.4,"aluminium 6082, milled",1,5.16,clean
+H193,S-Reference-witness,Balance100,FX293X-100A-0050-L,in,pocket block,15x20x20,,2,thread 1 bore 1,35.0,"aluminium 6082, milled",1,5.16,clean
+H194,S-Reference-witness,Climate recorder,EE072,beside,block with arm,36x26x112,,2,bond 1 thread 1,35.0,"PETG, printed",1,49.59,clean
+H195,S-Reference-witness,Optical comparator,ILD1220-50,beside,block with arm,42x30x83,,2,thread 2,10.0,"PETG, printed",1,43.13,clean
+H196,S-Reference-witness,Readhead,KA800MC,beside,block with arm,25x35x4,,1,bond 1,35.0,"PETG, printed",1,3.38,clean
+H197,S-Reference-witness,Vibration pickup,HS-422S,beside,taped on,,,4,1 mm mounting tape to Bed,35.0,"none, nothing to make",1,,"no file, see fixing"
+H198,S-Service-cassette,DatumEye,EX-19B-PN,in,pocket block,22x25x32,,0,bonded or clamped with its part,10.0,"PETG, printed",1,17.03,clean
+H199,S-Service-cassette,FluxLatch,1266240,in,pocket block,100x80x24,,0,bonded or clamped with its part,113.8,"aluminium 6082, milled",1,142.47,clean
+H200,S-Service-cassette,LLoad,FX293X-100A-0050-L,in,pocket block,20x108x12,,3,bore 3,252.2,"aluminium 6082, milled",1,20.6,clean
+H201,S-Service-cassette,RLoad,FX293X-100A-0050-L,in,pocket block,20x108x12,,3,bore 3,40.8,"aluminium 6082, milled",1,20.6,clean
+H202,S-Service-cassette,Reader,IMX335-USB,beside,block with arm,25x38x97,,0,bonded or clamped with its part,10.0,"PETG, printed",1,14.88,clean
+H203,S-Utility-witness,Base peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
+H204,S-Utility-witness,Dry state recorder,SC1176,in,pocket block,54x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,214.57,clean
+H205,S-Utility-witness,Journal RTC,SC1176,in,pocket block,60x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,246.06,clean
+H206,S-Utility-witness,Luminance eye,1601-1112-1000-000,beside,block with arm,2x27x18,,0,bond 1,10.0,"PETG, printed",1,1.12,clean
+H207,S-Utility-witness,Process peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
+H208,S-Utility-witness,Service peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
+H209,S-Utility-witness,Vacuum gauge and flow meter,PSE541-M5,in,pocket block,61x64x82,,2,bore 2,10.0,"PETG, printed",1,304.95,clean

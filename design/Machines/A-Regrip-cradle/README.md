@@ -1,6 +1,6 @@
 # A-Regrip-cradle: Build32 detail
 
-Digital detail is complete: 47 items (32 made, 15 bought), 36 screwed joints, lowest screw safety factor 2.63, 43 assembly steps with clear insertion. **Not released for manufacture or operation.**
+Digital detail is complete: 46 items (31 made, 15 bought), 36 screwed joints, lowest screw safety factor 2.63, 43 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 

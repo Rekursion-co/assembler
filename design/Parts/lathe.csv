@@ -629,11 +629,6 @@ units_H-Assembly-jig_R7_-25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 t
 units_H-Assembly-jig_R7_-25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
 units_H-Assembly-jig_R7_-25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
 units_H-Assembly-jig_R7_-25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
-units_H-Assembly-jig_R7_-25_end_washer,1,"Saw round bar Ø14, 4.6 long. steel 1.5 mm"
-units_H-Assembly-jig_R7_-25_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
-units_H-Assembly-jig_R7_-25_end_washer,3,Line 1: Ø14 from 0 to 1.6 stays as the bar comes
-units_H-Assembly-jig_R7_-25_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
-units_H-Assembly-jig_R7_-25_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
 units_H-Assembly-jig_R7_25_spacer,1,"Take aluminium tube, cut 14.1 long. Face both ends to 13.1. Break the edges. line 1: Ø11.9 from 0 to 13.1; line 2: Ø10.6 from 0 to 13.1"
 units_H-Assembly-jig_R7_25_sleeve,1,"Saw round bar Ø10, 16.1 long. steel"
 units_H-Assembly-jig_R7_25_sleeve,2,Clamp with the end z = 13.1 outwards. Face it
@@ -647,11 +642,6 @@ units_H-Assembly-jig_R7_25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 to
 units_H-Assembly-jig_R7_25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
 units_H-Assembly-jig_R7_25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
 units_H-Assembly-jig_R7_25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
-units_H-Assembly-jig_R7_25_end_washer,1,"Saw round bar Ø14, 4.6 long. steel 1.5 mm"
-units_H-Assembly-jig_R7_25_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
-units_H-Assembly-jig_R7_25_end_washer,3,Line 1: Ø14 from 0 to 1.6 stays as the bar comes
-units_H-Assembly-jig_R7_25_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
-units_H-Assembly-jig_R7_25_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
 units_H-Form-press_R4_hub,1,"Saw round bar Ø30, 15.3 long. steel C45"
 units_H-Form-press_R4_hub,2,Clamp with the end y = 12.3 outwards. Face it
 units_H-Form-press_R4_hub,3,Line 1: Ø30 from 0 to 12.3 stays as the bar comes

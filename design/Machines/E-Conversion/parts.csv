@@ -2,17 +2,17 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 001,Foot,1 2 3 5 4 6 8,MAKE,EN AW-6082-T6,291x385x329,9.0377,"clear anodise 10 um, mask bores and threads",mechanical,331.6,30
 002,Keyed pallet,22,MAKE,POM-C natural,128x86x6,0.0931,none,loose tool or test piece,10.0,9
 003,Asymmetric key,23,MAKE,POM-C natural,10x8x6,0.0007,none,loose tool or test piece,10.0,1
-004,"Seat(-1, -1)",25,MAKE,"C45 ground, h6",6x6x8,0.0018,"light oil, no paint",loose tool or test piece,10.0,0
-005,"Seat(-1, 1)",26,MAKE,"C45 ground, h6",6x6x8,0.0018,"light oil, no paint",loose tool or test piece,10.0,0
-006,"Seat(1, -1)",28,MAKE,"C45 ground, h6",6x6x8,0.0018,"light oil, no paint",loose tool or test piece,10.0,0
-007,"Seat(1, 1)",29,MAKE,"C45 ground, h6",6x6x8,0.0018,"light oil, no paint",loose tool or test piece,10.0,0
+004,"Seat(-1, -1)",25,MAKE,"C45 ground, h6",6x6x14,0.0031,"light oil, no paint",loose tool or test piece,10.0,0
+005,"Seat(-1, 1)",26,MAKE,"C45 ground, h6",6x6x14,0.0031,"light oil, no paint",loose tool or test piece,10.0,0
+006,"Seat(1, -1)",28,MAKE,"C45 ground, h6",6x6x14,0.0031,"light oil, no paint",loose tool or test piece,10.0,0
+007,"Seat(1, 1)",29,MAKE,"C45 ground, h6",6x6x14,0.0031,"light oil, no paint",loose tool or test piece,10.0,0
 008,Board,30,BUY,FR-4 assembly,90x60x1.6,0.0164,none,loose tool or test piece,10.0,0
 009,Common bobbin,31,MAKE,POM-C natural,48x42x4,0.0114,none,loose tool or test piece,10.0,2
 010,C3 witness,40,BUY,purchased,8x6x4,0.0002,none,loose tool or test piece,10.0,0
 011,Terminal strip-1,24,BUY,purchased,14x42x14,0.0082,none,loose tool or test piece,10.0,0
 012,Terminal strip1,27,BUY,purchased,14x42x14,0.0082,none,loose tool or test piece,10.0,0
-013,Insulated exit0,33,MAKE,NBR 70 Shore A,5x12x5,0.0003,none,loose tool or test piece,10.0,0
-014,Insulated exit1,35,MAKE,NBR 70 Shore A,5x12x5,0.0003,none,loose tool or test piece,10.0,0
+013,Insulated exit0,33,MAKE,NBR 70 Shore A,5x15.75x5,0.0003,none,loose tool or test piece,10.0,0
+014,Insulated exit1,35,MAKE,NBR 70 Shore A,5x15.75x5,0.0003,none,loose tool or test piece,10.0,0
 015,Ferrite0,32,BUY,purchased,34x22x10,0.0075,none,loose tool or test piece,10.0,0
 016,C1,36,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0
 017,C2,37,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0

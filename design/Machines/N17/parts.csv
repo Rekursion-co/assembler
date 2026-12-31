@@ -19,11 +19,11 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 018,Seal reader,10,BUY,purchased,30x35x30,0.0315,none,camera_lamp,10.0,0
 019,outer cable guide 111,24,BUY,purchased,30x9x370,0.0999,none,mechanical,60.7,0
 020,inner cable guide 111,31,BUY,purchased,30x9x370,0.0999,none,mechanical,60.3,0
-021,Guard -125,2,MAKE,polycarbonate sheet,850x5x370,3.9312,none,mechanical,471.3,13
-022,Guard 120,3,MAKE,polycarbonate sheet,850x5x370,3.9312,none,mechanical,524.8,15
+021,Guard -125,2,MAKE,polycarbonate sheet,850x5x370,1.887,none,mechanical,471.3,13
+022,Guard 120,3,MAKE,polycarbonate sheet,850x5x370,1.887,none,mechanical,524.8,15
 023,Roof servo guide,11 12b 12aa 12ab,BUY,purchased,765x140x64,5.8217,none,axis N17/X1,424.1,0
 024,Sole plate,B001,MAKE,EN AW-6082-T6,862x262x10,6.0978,"as machined, bare",mechanical,1018.0,30
-025,Roof body 2,4a 4b 4c 4d,MAKE,EN AW-6082-T6,850x250x5,2.7613,"clear anodise 10 um, mask bores and threads",mechanical,471.3,55
+025,Roof body 2,4a 4b 4c 4d,MAKE,EN AW-6082-T6,850x250x5,2.7613,"clear anodise 10 um, mask bores and threads",mechanical,471.3,47
 026,Synchronous extension body 2,13a 13b 13c 13d 13e,MAKE,S275JR,740x120x26,17.1951,"primer and one coat, but threads, fits and contact faces bare",mechanical,237.3,32
 027,Outer leaf winch,A1,BUY,braked gearmotor with tape drum,120x38x34,0.4651,none,axis N17/Z2,110.0,0
 028,Inner leaf winch,A2,BUY,braked gearmotor with tape drum,120x38x34,0.4651,none,axis N17/Z3,110.0,0

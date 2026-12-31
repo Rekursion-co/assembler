@@ -26,7 +26,7 @@ H-Polymer-E007,003,017,5,4,dry feed encoder,sealed PLA cartridge,plain slide,,0,
 H-Polymer-E039,007,011,26,25,flux clamp1,stem1,screw,M4x6,2,pan head,,1.9,2371,0.028,35.0,20.32,,
 H-Polymer-E028,006,010,15,14,flux clamp-1,stem-1,screw,M4x6,2,pan head,,1.9,2371,0.028,35.0,20.32,,
 H-Polymer-E026,012,015,40,39,nozzle,heater,threaded stud,,0,,,,,0.005,10.0,103.1,,
-H-Polymer-A1-lid,029,027,A1,29,Shutter hoist motor,lid,screw,M4x10,2,pan head,,0.47,593,0.0,10.0,64.0,,
+H-Polymer-A1-lid,029,027,A1,29,Shutter hoist motor,lid,plain slide,,0,,,,,0.0,10.0,9,"joint of Shutter hoist motor, drawn in Units/",yes
 H-Polymer-A3-shutter,030,008,A3,32,Shutter tape clamp,shutter,screw,M2.5x6,2,pan head,,0.11,226,0.0,35.0,5.71,,
 H-Polymer-K01-28,025,031,28,K01,back,Corner block back frame 1,screw,M4x12,2,pan head,,0.47,593,0.0,35.0,27.43,,
 H-Polymer-K01-1,001,031,1,K01,frame,Corner block back frame 1,screw,M4x20,2,counterbore,,1.9,2371,0.0,35.0,20.32,,

@@ -1,4 +1,4 @@
-# Everything after a change of a part, a drive or a bracket, in order (about 45 minutes, 15 of them outlines.py). bash rebuild.sh [folder for the logs]
+# Everything after a change of a part, a drive or a bracket, in order (about three hours, 70 minutes of them outlines.py). bash rebuild.sh [folder for the logs]
 cd "$(dirname "$0")"; export OPENBLAS_NUM_THREADS=1; FC="${FREECAD_PYTHON:-/c/Program Files/FreeCAD 26.3/bin/python.exe}"; L="${1:-$(mktemp -d)}"; mkdir -p "$L"; rm -f "$L/failed"; echo "logs in $L"
 run() { n=$1; shift; a=$SECONDS; "$@" > "$L/$n.log" 2>&1; r=$?; echo "$r $n $((SECONDS-a))s | $(tail -1 "$L/$n.log" | cut -c1-150)"; [ $r = 0 ] || echo "$n" >> "$L/failed"; }
 run amend python -B src/amend.py                                                     # the changed parts of the study -> source.json
@@ -13,6 +13,6 @@ run units2 "$FC" -B -W ignore src/units.py & run feeds2 "$FC" -B -W ignore src/f
 run cables python -B src/cables.py                                                   # free place for the cable loop of every moving group
 run chain env OUTLINES_LATER=1 bash chain.sh "$L/chain"; run threadwall "$FC" -B -W ignore src/threadwall.py; run outlines "$FC" -B -W ignore src/outlines.py
 run welds python -B src/welds.py; run weldments python -B src/weldments.py; run guard python -B src/guard.py; run clamping python -B src/clamping.py; run weldtime python -B src/weldtime.py
-run sheets python -B src/sheets.py; run sheetcheck python -B src/sheetcheck.py; run inspection python -B src/inspection.py      # a sheet for each bracket, drive part, holder, slide, unit and feed, read back, then the plan of what is measured
+run sheets python -B src/sheets.py; run jigsheet python -B src/jigsheet.py; run sheetcheck python -B src/sheetcheck.py; run inspection python -B src/inspection.py      # a sheet for each bracket, drive part, holder, slide, unit and feed, read back, then the plan of what is measured
 run cutlist python -B src/cutlist.py; run stagemetal python -B src/stagemetal.py; run schedule2 python -B src/schedule.py; run steps2 python -B src/steps.py; run late2 python -B src/late_additions.py      # now with the real hours at the mill and the welding bench
 [ ! -e "$L/failed" ] && echo "now: bash verify.sh, python -B src/cost.py, python -B src/buying.py, python -B src/papers.py" || { echo "failed:"; cat "$L/failed"; exit 1; }

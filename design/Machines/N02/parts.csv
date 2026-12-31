@@ -18,8 +18,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 017,Left seat switch,18,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
 018,Right seat switch,20,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
 019,Rear seat switch,22,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
-020,West socket,4 5 6 7 8,MAKE,"C45 ground, h6",16x16x16,0.0156,"light oil, no paint",mechanical,35.0,0
-021,East socket,11 12 13 14 15,MAKE,"C45 ground, h6",16x16x16,0.0151,"light oil, no paint",mechanical,35.0,0
+020,West socket,4 5 6 7 8,MAKE,"C45 ground, h6",16x16x28,0.0224,"light oil, no paint",mechanical,35.0,0
+021,East socket,11 12 13 14 15,MAKE,"C45 ground, h6",16x16x28,0.022,"light oil, no paint",mechanical,35.0,0
 022,Left button,19,MAKE,"C45 ground, h6",14x14x3,0.0036,"light oil, no paint",mechanical,10.0,1
 023,Right button,21,MAKE,"C45 ground, h6",14x14x3,0.0036,"light oil, no paint",mechanical,10.0,1
 024,Rear button,23,MAKE,"C45 ground, h6",14x14x3,0.0036,"light oil, no paint",mechanical,10.0,1

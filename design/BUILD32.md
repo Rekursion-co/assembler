@@ -158,4 +158,4 @@ Bold cases break the limit in more than 5 % of the runs. Milling time comes from
 
 ## Rebuild
 
-FreeCAD 26.3 is needed for the solids. After a change of a part, a drive or a bracket run `bash rebuild.sh`, about 45 minutes. Then `bash verify.sh`, `python -B cost.py` and `python -B papers.py`.
+FreeCAD 26.3 is needed for the solids. After a change of a part, a drive or a bracket run `bash rebuild.sh`, about three hours. Then `bash verify.sh`, `python -B cost.py` and `python -B papers.py`.

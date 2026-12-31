@@ -22,8 +22,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 021,return actuator1,30 28 29 31,BUY,purchased,34x18x45,0.026,none,axis H-Finger-jig/X2,35.0,0
 022,blank-1,5,MAKE,EN AW-6082-T6,10x18x38,0.0185,"clear anodise 10 um, mask bores and threads",mechanical,35.0,2
 023,blank1,20,MAKE,EN AW-6082-T6,10x18x38,0.0185,"clear anodise 10 um, mask bores and threads",mechanical,35.0,2
-024,mount stud-1,8,MAKE,"C45 ground, h6",4x4x5,0.0005,"light oil, no paint",mechanical,35.0,0
-025,mount stud1,23,MAKE,"C45 ground, h6",4x4x5,0.0005,"light oil, no paint",mechanical,35.0,0
+024,mount stud-1,8,MAKE,"C45 ground, h6",4x4x11,0.0011,"light oil, no paint",mechanical,35.0,0
+025,mount stud1,23,MAKE,"C45 ground, h6",4x4x11,0.0011,"light oil, no paint",mechanical,35.0,0
 026,hook-1,17,MAKE,S275JR,15x8x5,0.0047,"primer and one coat, but threads, fits and contact faces bare",mechanical,10.0,0
 027,hook1,32,MAKE,S275JR,15x8x5,0.0047,"primer and one coat, but threads, fits and contact faces bare",mechanical,10.0,0
 028,profile camera-1,19,BUY,purchased,17x14x52,0.0124,none,camera,10.0,0

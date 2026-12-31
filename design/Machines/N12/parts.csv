@@ -21,8 +21,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 020,LForcePad,10,MAKE,S275JR,52x52x10,0.2123,"primer and one coat, but threads, fits and contact faces bare",mechanical,1456.3,5
 021,RForcePad,22,MAKE,S275JR,52x52x10,0.2123,"primer and one coat, but threads, fits and contact faces bare",mechanical,194.2,5
 022,Bridge,26,MAKE,EN AW-6082-T6,740x120x15,3.5964,"clear anodise 10 um, mask bores and threads",mechanical,2067.2,28
-023,LGuideShoe,11,MAKE,EN AW-6082-T6,50x20x40,0.0564,"as machined, bare",mechanical,35.0,4
-024,RGuideShoe,23,MAKE,EN AW-6082-T6,50x20x40,0.0564,"clear anodise 10 um, mask bores and threads",mechanical,2067.2,4
+023,LGuideShoe,11,MAKE,EN AW-6082-T6,50x20x40,0.108,"as machined, bare",mechanical,35.0,4
+024,RGuideShoe,23,MAKE,EN AW-6082-T6,50x20x40,0.108,"clear anodise 10 um, mask bores and threads",mechanical,2067.2,4
 025,LScaleHead,12,BUY,purchased,28x15x12,0.005,none,mechanical,10.0,0
 026,RScaleHead,24,BUY,purchased,28x15x12,0.005,none,mechanical,10.0,0
 027,Ballast,27,MAKE,S275JR,600x150x77,54.4005,"primer and one coat, but threads, fits and contact faces bare",mechanical,834.6,24

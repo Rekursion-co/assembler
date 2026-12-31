@@ -24,16 +24,16 @@ T,kind,dia_mm,length
 23,flat drill,6.5,normal
 24,drill,3.4,normal
 25,tap,3.0,
-26,drill,6.8,normal
-27,tap,8.0,
-28,drill,11.0,long
-29,flat drill,11.0,long
-30,drill,6.6,extra long 275
-31,drill,2.05,normal
-32,drill,2.9,normal
-33,drill,3.7,normal
-34,countersink,90.0,
-35,tap,2.5,
+26,drill,2.05,normal
+27,drill,6.8,normal
+28,tap,2.5,
+29,tap,8.0,
+30,drill,11.0,long
+31,flat drill,11.0,long
+32,drill,6.6,extra long 275
+33,drill,2.9,normal
+34,drill,3.7,normal
+35,countersink,90.0,
 36,reamer,4.0,
 37,drill,10.0,long
 38,flat drill,10.0,long

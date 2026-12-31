@@ -1,6 +1,6 @@
 # The shared frame
 
-816 made parts, 4,303 kg, and 12 bought panels. 385 parts are light steel: tubes, and sheets with ribs (3,315 kg). The others are cut from bar or plate. 1913 screws, lowest safety factor 2.15. **Not released for manufacture or operation.**
+816 made parts, 4,302 kg, and 12 bought panels. 385 parts are light steel: tubes, and sheets with ribs (3,314 kg). The others are cut from bar or plate. 1913 screws, lowest safety factor 2.15. **Not released for manufacture or operation.**
 
 | To build it you need | File |
 |---|---|
