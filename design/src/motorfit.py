@@ -353,6 +353,7 @@ def plants(plant):
     plant('no stop between oven and wheel', way('M57', lambda r: None, named('stator stands true')), 'between the oven and the wheel')  # fmt: skip
     plant('the stop does not name the epoxy', unsaid('stator stands true', '(?i)scrape', 'clean'), 'told to scrape')
     # where they lie, and what they are made from
-    plant('a loose part outside of the box', shape('Join riser M60', x0=400.0, x1=400.0), 'outside of the box')
-    plant('a foil without a sheet', lambda Y: Y.update(sheets_of_the_cell=Y['sheets_of_the_cell'].replace('Cup foil M42', 'Cup')), 'has no sheet')  # fmt: skip
+    plant('a loose part outside of the box', lambda Y: [r.update(x0=r['x0'] + 400, x1=r['x1'] + 400) for r in Y['shapes']['Join riser M60']], 'outside of the box')  # fmt: skip
+    plant('a riser without a sheet', lambda Y: Y.update(sheets_of_the_cell=Y['sheets_of_the_cell'].replace('Join riser M57', 'Riser')), 'has no sheet')  # fmt: skip
+    plant('foils in no shop list', lambda Y: Y.update(prices=[r for r in Y['prices'] if not r['item'].startswith('PTFE foil')]), 'in no shop list')  # fmt: skip
     plant('claws in no shop list', lambda Y: Y.update(prices=[r for r in Y['prices'] if r['item'] != Y['cellparts']['Claw set M4']['material']]), 'in no shop list')  # fmt: skip
