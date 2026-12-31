@@ -134,7 +134,7 @@ def wires_end(D):
                 elif L[c, d]['kind'] in STRIPS and (c, n) not in T:
                     yield f"wire {w['wire']} ends at {n} in {c}, and the strip has no such terminal"
                 used |= {(c, d), (c, n)}
-            elif d.startswith(('motor ', 'rail ')) and d not in outside or not d.startswith(('motor ', 'rail ', 'home ', 'line ', 'socket ', 'cells cabinet ')) and d not in field:
+            elif d.startswith(('motor ', 'rail ')) and d not in outside or not d.startswith(('motor ', 'rail ', 'home ', 'line ', 'socket ', 'cells cabinet ', 'room thermometer')) and d not in field:
                 yield f"wire {w['wire']} ends at {d}, which no list knows"
     for r in here(D):
         k = r['cabinet'], r['device']

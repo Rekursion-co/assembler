@@ -228,6 +228,13 @@ python modbus.py --number /dev/ttyUSB0 safety 1     # the module of the safety i
 
 Write rail and slot on the module. The load cell and temperature modules (LC3, TC1) need `python registers.py` instead.
 
+Our own boards R1 have no address when they come. Connect one alone and tell it for which rail and place it stands. The board A4 in the power cabinet reads the thermometers of the three cabinets and of the room:
+
+```sh
+python ../../electronics/R1/setup.py /dev/ttyUSB0 N04 1
+python ../../electronics/R1/setup.py /dev/ttyUSB0 "power cabinet" 1
+```
+
 ## 4. Give every drive its place
 
 Each drive carries a number in its memory. `python run.py --drives` lists the drives in the order of the cable, with place, name, number, kind and machines. The tool of step 9 in section 2 writes the number:
@@ -322,6 +329,7 @@ python simcell.py Axis Lift      # both with simulated hardware and their pages
 python holes.py --test           # what finds the holes in the pictures of the axis cell
 python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
+python air.py --test             # dead fans, full mats and broken thermometers in the cabinets
 python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
 python torque.py --check         # what voltage a good motor gives at its test, and how far the reading may be wrong
@@ -440,6 +448,16 @@ From then on the cutter follows the edges that the ball has found. A part that l
 2. `python cellbench.py Gauge masters` asks for these three numbers, for the sizes of the three bores in the certificate of the plate, and for the papers of the micrometer and of the bar. Without them every bore, depth and face is *measure by hand*.
 3. Give the job *ground bar*. The arm goes along it twice in two directions, and what the ball finds is how far the arm runs from straight. Do it again every month. After five weeks the program no longer counts on it.
 
+**The air in the cabinets:** a thermometer hangs in each cabinet, where the warm air goes out, and one in the room. `air.csv` holds the numbers, `air.py` compares them. No part of the safety circuit listens to it.
+
+- *Warning:* the cabinet is too much warmer than the room, or close to its limit. The work goes on. A person cleans the mats, looks whether each fan blows, and presses *The mats are clean*.
+- *Stop:* at 39 °C in the cabinets of the line and in the cells cabinet, at 44 °C in those of the motor cell, the mill, the lathe and the long mill. The step on the way comes to its end, no new one begins. *Go on* works when the air is one degree below the warning, not before.
+- *A broken wire or a stuck thermometer* is a warning. After a day nothing new begins, or a person looks at the fans each day and presses *I looked*.
+- The mats need cleaning every 30 days at the latest. The page asks for it, and for new mats every third time.
+- `python run.py Gauge` has to run whenever another cell works: it reads the cells cabinet and the temperature of the hall for all of them.
+
+Try it once with new mats, after two hours of work: cover the grille of one fan of each cabinet with a card. The page has to warn within an hour. A quiet week after each cleaning tells the program how warm the cabinet gets with clean mats, so a dead fan shows also when the line makes less heat than we calculated.
+
 **Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings and to the slot counts, and for a depth the slot must have been measured within a day. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan. How to lay, wipe and keep this plate, and when it goes back to the laboratory, says [its own page](../Gauge/masterplate/README.md).
 
 **Real parts in the gauge cell** need their own lists of moves. They are too many for the repository. Once on the control computer, and again after every change of the cell:
@@ -530,6 +548,7 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 | *The power was cut in the middle of this job* | Look at the part and the machine. *Go on*, or *Drop this job* |
 | *Does it stand at 120.5 mm?* | Measure. *Yes*, or put the axis on its home mark and press *It stands on its home mark* |
 | The machine is jammed | *Drop this job*, *Hand mode*, *Reset*, *Start*. Then *One step back* until everything is home, or move one axis by 0.1, 1 or 10 mm. *End hand mode* |
+| *cabinet power was too warm* | Do what it says: clean the mats, look at the fans, cool the room. When all fans stand, look at their fuse first: way 9 of F6 in the power cabinet. Then *Go on* |
 | The machine holds a piece | Put a hand or a support under it. *Hand mode*, *Let go of the piece* |
 
 ## Backup

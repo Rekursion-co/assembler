@@ -370,8 +370,7 @@ def electrician(S):
         ('E12', 'Colours', 'Each place where a building cable meets a cabinet', 'neutral and phase told by measuring and not by colour, sheet of colours in each door'),  # fmt: skip
     ]
     E = [dict(no=a, test=b, where=c, passes_if=d, result='', instrument='', name='', date='') for a, b, c, d in E]
-    hot = [f"{r['cabinet']} {r['inside_C_with_fans']} of {r['limit_C']} °C" for r in S.rd(pf + 'heat.csv')]
-    hot += [f"cells {r['inside_C']} of {r['limit_C']} °C" for r in S.rd('Electrical/Cells/heat.csv')[:1]]
+    hot = [f"{r['cabinet']} {30 + f(r['rise_new_mats_K']):.1f} °C with new filter mats and {30 + f(r['rise_full_mats_K']):.1f} with full ones, limit {r['lowest_limit_C']} for {r['its_part']}" for r in S.rd('Motors/made/cabinet_warm.csv') if ':' not in r['cabinet']]  # fmt: skip
     motors = sum(r['circuit'].startswith('D') for r in L)
     md = f"""# For the licensed electrician: first line and four cells
 
@@ -409,7 +408,7 @@ This table comes from general knowledge. The electrician corrects it. Until then
 
 - {len(L)} circuits in cabinets D1, D2 and power, {motors} of them for motors, and {len(cells)} in the cabinet of the cells: [circuits.csv](circuits.csv).
 - What stays live when the stop is pressed: way 1 of the power cabinet (electronics, safety controller, computers, controller of the oven), the whole feed of the cells, and in the motor cell the two temperature controllers and fuse F4. All get the label "live with the stop pressed".
-- Warmth inside by calculation: {', '.join(hot)}, at 30 °C in the hall.
+- Warmth inside by calculation, at 30 °C in the hall: {'; '.join(hot)}. The program reads a thermometer in each of them, warns at 38 °C and lets nothing new begin from 39 °C on.
 - Cables of 24 and 48 V: {up(pf + 'feeds.csv', 'feeds.csv', 1)}. Earth: {up(pf + 'earth.csv', 'earth.csv', 1)}. Places in the cabinets: {up(pf + 'layout.csv', 'layout.csv', 1)}, every wire: {up(pf + 'connections.csv', 'connections.csv', 1)}, empty places: {up(pf + 'empty.csv', 'empty.csv', 1)}. Cells: {up('Electrical/Cells/README.md', 'Electrical/Cells', 1)}. Safety: {up('Electrical/Safety/settings.md', 'settings.md', 1)}.
 - Tests to do and sign: [tests.csv](tests.csv).
 

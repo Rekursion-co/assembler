@@ -18,7 +18,7 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B, ethercat, modules, pace
+import runtime as R, air, bus as B, ethercat, modules, pace
 
 SITE = dict(
     ethercat_card='eth1',
@@ -29,6 +29,11 @@ SITE = dict(
         address=60,
         channel=1,
         note='DIO8 module in the power cabinet, input 1: the output of the safety controller that drops at once, before the contactors open. It is the first module on line 8, see FirstLine/Electrical/bus.csv. Number it alone on the line with: python modbus.py --number PORT safety 1',
+    ),
+    air=dict(
+        line=8,
+        address=61,
+        note='rail board R1 A4 in the power cabinet, the second module on line 8. It answers as AI8: thermistors in the cabinets power, D1 and D2 and in the room, Control/air.csv. Its address is in design/Electrical/cabinet_board.csv',
     ),
     turned=[],
     numbered=True,
@@ -302,6 +307,7 @@ class Factory:
         c0, l0 = merge(names)
         s.bus = Alive(s.cfg, tab, chain, lines, c0 if cal is None else cal)
         safety_input(s.bus, site['safety'])  # before the threads start: they are made for the lines that have modules
+        watch = air_input(s.bus, site['air']) if site.get('air') else None
         s.bus.begin()
         t = time.monotonic()
         while time.monotonic() - t < 6.0 and (
@@ -319,7 +325,11 @@ class Factory:
         s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None, rows)
         s.page = screen.Screen(s.plant, s.line)
         s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
-        s.gate = None
+        s.gate = s.air = None
+        if watch:
+            s.air = s.line.air = s.page.air = air.Air('line', air.of_board(s.bus, watch, air.table()), s.plant.j)
+        else:
+            print('site.json has no entry "air": nobody looks at the fans and mats of the cabinets', flush=True)
         if chain and getattr(chain.master, 'ring', None):
             import ring
 
@@ -343,6 +353,7 @@ class Factory:
         s.plant.tick(dt)
         s.line.tick(dt)
         s.gate and s.gate.tick()
+        s.air and s.air.tick()
         s.page.tick()
         s.ticks += 1
         if s.gap() > max(0.02, 1.2 * s.told):
@@ -405,11 +416,20 @@ def safety_input(bus, q):
     return m
 
 
+def air_input(bus, q):
+    """The board that reads the thermometers of the cabinets. When it is silent, air.py says so and no machine stops for it."""
+    import modbus
+
+    m = modbus.Module(bus.lines[int(q['line'])], int(q['address']), 'AI8', 'thermometers of the cabinets')
+    bus.row[int(q['line'])].append(m)
+    return m
+
+
 def real(site, tab, D, line=None):
     """Opens the real buses. line: the drives on the wire, when they are not all of the factory (bench)."""
     import modbus
 
-    need = {int(r['line']) for r in tab} | {int(site['safety']['line'])}
+    need = {int(r['line']) for r in tab} | {int(site[k]['line']) for k in ('safety', 'air') if site.get(k)}
     lines = {i: modbus.serial_line(site['lines'][str(i)]) for i in need}
     if not D:
         return None, lines
@@ -711,7 +731,10 @@ def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=No
     f.line = f.shop
     f.page = screen.Screen(f.plant, cells={cell: panel.Panel(f.cell, f.shop, nc)})
     f.port = f.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
-    f.over, f.ticks, f.slow, f.gate = False, 0, 0, None
+    f.over, f.ticks, f.slow, f.gate, f.air = False, 0, 0, None, None
+    name = f.cell.name
+    if any(name in (r['program'], *r['stops'].split()) for r in air.table()):
+        f.air = f.shop.air = f.page.air = air.Air(name, air.of_cell(f.cell), f.plant.j, folder=pathlib.Path(journal).parent if journal else None)  # fmt: skip
     return f
 
 

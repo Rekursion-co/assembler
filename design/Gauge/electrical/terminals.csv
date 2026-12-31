@@ -17,22 +17,22 @@ F3,bar,cells cabinet,fuses of 48 V,24,48 V of G3
 F3,zero 1,cells cabinet,fuses of 48 V,27,"48 V of U1, zero"
 F3,zero 2,cells cabinet,fuses of 48 V,92 94,"48 V of U2, zero"
 F3,zero bar,cells cabinet,fuses of 48 V,25,zero of G3
-PE,1,cabinet,earth bar in the cabinet of the cell,341,earth
-PE,2,cabinet,earth bar in the cabinet of the cell,342,earth
-PE,3,cabinet,earth bar in the cabinet of the cell,343,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,344,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,345,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,346,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,347,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,348,earth of the cell
+PE,1,cabinet,earth bar in the cabinet of the cell,340,earth
+PE,2,cabinet,earth bar in the cabinet of the cell,341,earth
+PE,3,cabinet,earth bar in the cabinet of the cell,342,earth
+PE,4,cabinet,earth bar in the cabinet of the cell,343,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,344,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,345,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,346,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,347,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,4,cells cabinet,earth bar in the cells cabinet,28,earth
 PEC,5,cells cabinet,earth bar in the cells cabinet,95,earth
-PEC,main 4,cells cabinet,earth bar in the cells cabinet,348,earth of the cell
+PEC,main 4,cells cabinet,earth bar in the cells cabinet,347,earth of the cell
 X0,1,cabinet,zero of 24 V,144 146,zero for modules
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,313 315 320 322 334 336,coil K41
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,312 314 319 321 333 335,coil K41
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,29 30,inputs see 24 V as on
 X0C,2,cells cabinet,zero of 24 V in the cells cabinet,42 57,zero of G2
 X0C,3,cells cabinet,zero of 24 V in the cells cabinet,60 62,brake of Z motor
@@ -43,35 +43,34 @@ X0C,7,cells cabinet,zero of 24 V in the cells cabinet,151 155,supply of M4
 X0C,8,cells cabinet,zero of 24 V in the cells cabinet,159 163,supply of M6
 X0C,9,cells cabinet,zero of 24 V in the cells cabinet,184 197,"24 V of Cutter motor drive, zero"
 X0C,10,cells cabinet,zero of 24 V in the cells cabinet,210 222,"24 V of Fan drive, zero"
-X1C,1,cells cabinet,signals from the field,254 255,C
-X1C,2,cells cabinet,signals from the field,257 258,1 above 1.5 bar
-X1C,3,cells cabinet,signals from the field,260 261,1 while the fan draws air through the cassette
-X1C,4,cells cabinet,signals from the field,263 264,1 when the cassette for aluminium is in
-X1C,5,cells cabinet,signals from the field,266 267,1 when the cassette for steel is in
-X1C,6,cells cabinet,signals from the field,273 274,C
-X1C,7,cells cabinet,signals from the field,276 277,C
-XA,75,cells cabinet,strip of the safety circuit,280 281,"Lock, channel 1"
-XA,76,cells cabinet,strip of the safety circuit,282 283,"Lock, channel 1"
-XA,77,cells cabinet,strip of the safety circuit,284 285,"Lock, channel 2"
-XA,78,cells cabinet,strip of the safety circuit,286 287,"Lock, channel 2"
-XA,79,cells cabinet,strip of the safety circuit,288 289,"four hatches, channel 1"
-XA,80,cells cabinet,strip of the safety circuit,290 291,"four hatches, channel 1"
-XA,81,cells cabinet,strip of the safety circuit,292 293,"four hatches, channel 1"
-XA,82,cells cabinet,strip of the safety circuit,294 295,"four hatches, channel 1"
-XA,83,cells cabinet,strip of the safety circuit,296 297,"four hatches, channel 1"
-XA,84,cells cabinet,strip of the safety circuit,298 299,"four hatches, channel 2"
-XA,85,cells cabinet,strip of the safety circuit,300 301,"four hatches, channel 2"
-XA,86,cells cabinet,strip of the safety circuit,302 303,"four hatches, channel 2"
-XA,87,cells cabinet,strip of the safety circuit,304 305,"four hatches, channel 2"
-XA,88,cells cabinet,strip of the safety circuit,306 307,"four hatches, channel 2"
-XA,89,cells cabinet,strip of the safety circuit,308 309,open button not pressed
-XA,90,cells cabinet,strip of the safety circuit,310 311,open button not pressed
-XA,91,cells cabinet,strip of the safety circuit,326 327,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,92,cells cabinet,strip of the safety circuit,328 329,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,93,cells cabinet,strip of the safety circuit,331 332,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,94,cells cabinet,strip of the safety circuit,333 334,"solenoid of Lock, zero"
-XA,95,cells cabinet,strip of the safety circuit,337 338,reset
-XA,96,cells cabinet,strip of the safety circuit,339 340,reset
+X1C,1,cells cabinet,signals from the field,256 257,1 above 1.5 bar
+X1C,2,cells cabinet,signals from the field,259 260,1 while the fan draws air through the cassette
+X1C,3,cells cabinet,signals from the field,262 263,1 when the cassette for aluminium is in
+X1C,4,cells cabinet,signals from the field,265 266,1 when the cassette for steel is in
+X1C,5,cells cabinet,signals from the field,272 273,C
+X1C,6,cells cabinet,signals from the field,275 276,C
+XA,75,cells cabinet,strip of the safety circuit,279 280,"Lock, channel 1"
+XA,76,cells cabinet,strip of the safety circuit,281 282,"Lock, channel 1"
+XA,77,cells cabinet,strip of the safety circuit,283 284,"Lock, channel 2"
+XA,78,cells cabinet,strip of the safety circuit,285 286,"Lock, channel 2"
+XA,79,cells cabinet,strip of the safety circuit,287 288,"four hatches, channel 1"
+XA,80,cells cabinet,strip of the safety circuit,289 290,"four hatches, channel 1"
+XA,81,cells cabinet,strip of the safety circuit,291 292,"four hatches, channel 1"
+XA,82,cells cabinet,strip of the safety circuit,293 294,"four hatches, channel 1"
+XA,83,cells cabinet,strip of the safety circuit,295 296,"four hatches, channel 1"
+XA,84,cells cabinet,strip of the safety circuit,297 298,"four hatches, channel 2"
+XA,85,cells cabinet,strip of the safety circuit,299 300,"four hatches, channel 2"
+XA,86,cells cabinet,strip of the safety circuit,301 302,"four hatches, channel 2"
+XA,87,cells cabinet,strip of the safety circuit,303 304,"four hatches, channel 2"
+XA,88,cells cabinet,strip of the safety circuit,305 306,"four hatches, channel 2"
+XA,89,cells cabinet,strip of the safety circuit,307 308,open button not pressed
+XA,90,cells cabinet,strip of the safety circuit,309 310,open button not pressed
+XA,91,cells cabinet,strip of the safety circuit,325 326,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,92,cells cabinet,strip of the safety circuit,327 328,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,93,cells cabinet,strip of the safety circuit,330 331,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,94,cells cabinet,strip of the safety circuit,332 333,"solenoid of Lock, zero"
+XA,95,cells cabinet,strip of the safety circuit,336 337,reset
+XA,96,cells cabinet,strip of the safety circuit,338 339,reset
 XB,1,cabinet,"wire B of the bus, because the input board has one terminal for it",148 149,"RS485 line 4, address 3"
 XB,2,cabinet,"wire B of the bus, because the input board has one terminal for it",153,"RS485 line 4, address 4"
 XbrakesC,1,cells cabinet,"24 V, group brakes",43 44,24 V for brakes
@@ -84,11 +83,11 @@ XmodulesC,1,cells cabinet,"24 V, group modules",138 139,24 V for modules
 XmodulesC,2,cells cabinet,"24 V, group modules",150 154,supply of M4
 XmodulesC,3,cells cabinet,"24 V, group modules",158 162,supply of M6
 XoutputsC,1,cells cabinet,"24 V, group outputs",242 243,24 V for outputs
-XoutputsC,2,cells cabinet,"24 V, group outputs",278,light
+XoutputsC,2,cells cabinet,"24 V, group outputs",277,light
 XsensorsC,1,cells cabinet,"24 V, group sensors",247 248,24 V for sensors
 XsensorsC,2,cells cabinet,"24 V, group sensors",250 253,1 while both contactors of the cell are closed
-XsensorsC,3,cells cabinet,"24 V, group sensors",256 259,1 above 1.5 bar
-XsensorsC,4,cells cabinet,"24 V, group sensors",262 265,1 when the cassette for aluminium is in
-XsensorsC,5,cells cabinet,"24 V, group sensors",272 275,C
+XsensorsC,3,cells cabinet,"24 V, group sensors",255 258,1 above 1.5 bar
+XsensorsC,4,cells cabinet,"24 V, group sensors",261 264,1 when the cassette for aluminium is in
+XsensorsC,5,cells cabinet,"24 V, group sensors",271 274,C
 XvalvesC,1,cells cabinet,"24 V, group valves",233 234,24 V for valves
 XvalvesC,2,cells cabinet,"24 V, group valves",236,open

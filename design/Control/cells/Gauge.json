@@ -6,7 +6,7 @@
 "signals":{
 "Cell may run":{"kind":"di","at":["Gauge","M5",5],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch or door and press Reset at the cell"},
 "Power is on":{"kind":"di","at":["Gauge","M5",6],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
-"Cabinet thermometer":{"kind":"ai","at":["Gauge","M7",1],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan","range":"4-20"},
+"Cells cabinet thermometer":{"kind":"ai","at":["Gauge","M7",1],"full":100.0,"low":2.0,"high":40.0,"most_s":5.0,"say":"The cells cabinet is too hot or its thermometer is broken: look at its fans and filter mats","range":"4-20"},
 "Work light":{"kind":"do","at":["Gauge","M6",10],"stop":"keep"},
 "Stack light red":{"kind":"do","at":["Gauge","M5",15],"stop":"keep"},
 "Stack light yellow":{"kind":"do","at":["Gauge","M5",16],"stop":"keep"},
