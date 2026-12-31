@@ -1795,8 +1795,8 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1794,335,Spindle housing,158,make,17,17,34,+z,22,10,no,bore,,,N7,,Spindle bearing 2
 1795,335,Spindle housing,158,make,31,17,44,-z,2.5,13,no,thread,M3,12,,509,Spindle plate
 1796,339,Quill sleeve,160,make,5.6,5.6,0,+z,8,18,yes,bore,,,N7,,Quill
-1797,342,Spindle motor,,"bought, must have it",6,18,37.45,-z,2.5,4,no,thread,M3,4,,510,Spindle plate
-1798,342,Spindle motor,,"bought, must have it",30,18,37.45,-z,2.5,4,no,thread,M3,4,,511,Spindle plate
+1797,342,Spindle motor,,"bought, must have it",6,18,30.45,-z,2.5,4,no,thread,M3,4,,510,Spindle plate
+1798,342,Spindle motor,,"bought, must have it",30,18,30.45,-z,2.5,4,no,thread,M3,4,,511,Spindle plate
 1799,344,Grind hood,161,make,0,28,12,+x,6.5,2,no,counterbore,,,,513,Grind hood leg
 1800,344,Grind hood,161,make,2,28,12,+x,3.4,6,yes,clearance,,,,513,Grind hood leg
 1801,344,Grind hood,161,make,0,52,12,+x,6.5,2,no,counterbore,,,,514,Grind hood leg

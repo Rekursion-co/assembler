@@ -1,6 +1,6 @@
 what,file,sha256
-table,Motors/data/parts.csv,e9bd89b3b23cf965da0711ac903ba366
-table,Motors/data/shapes.csv,69f616e6c5f302b583d342672a736cd5
+table,Motors/data/parts.csv,73f5bfca06e6da0f11ec6369ba97cc9b
+table,Motors/data/shapes.csv,28cec69585b213ca027f5160680e08bf
 table,Motors/data/screws.csv,be4c051ffee92e2629184e111ed3d51b
 table,Motors/data/held.csv,17261c3194e75c29930939d552017e5c
 table,Motors/data/around.csv,5c436e159c400cb8821ea0349d5ad3b1
@@ -26,7 +26,7 @@ script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
 made,Motors/build/open_points.csv,5b17e9d204d43f3efae25df5fe39f8a7
 made,Motors/build/cut_list.csv,028830d45cdf0c8ad23c0959d50d0b9a
 made,Motors/build/drawings.pdf,856aac194154b352a3abc6fae04dc6d7
-made,Motors/build/holes.csv,858093ab8979017d87bfb6181c0197a1
+made,Motors/build/holes.csv,4b4ddc274a753cd2aee17485e5053599
 made,Motors/build/marked.csv,31211cf1a322fe70dd83391af737716b
 made,Motors/build/welds.csv,missing
 made,Motors/build/patterns.csv,missing

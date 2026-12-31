@@ -1,6 +1,6 @@
 what,file,sha256
-table,LongMill/data/parts.csv,a3de8949c9ae2671ab42cdef7c19cf24
-table,LongMill/data/shapes.csv,8a9908f94ebd627421a9a5fa9dc17838
+table,LongMill/data/parts.csv,605b30cfe55fc2fd1e206bbbc89d53d5
+table,LongMill/data/shapes.csv,143e44b9fb722bb6982d601cc9fd8efc
 table,LongMill/data/screws.csv,5e9745ab5c22d3cc46bd9a780677476c
 table,LongMill/data/held.csv,b1f80823bbfb540a86e45e0d38e38fd5
 table,LongMill/data/around.csv,2483b06d4d4d626b9f6020f6a10b85d1
