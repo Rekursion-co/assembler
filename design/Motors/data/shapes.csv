@@ -926,8 +926,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 339,Quill sleeve,add,rod,5212,430,1285,5212,430,1303,5.6,4.05
 340,Quill nut,add,rod,5212,430,1310,5212,430,1314,7,4
 341,Grinding wheel,add,rod,5212,430,1177,5212,430,1190,8,0
-342,Spindle motor,add,box,5194,360,1258,5230,396,1288,0,0
-342,Spindle motor,add,box,5195,361,1251,5229,395,1258,0,0
+342,Spindle motor,add,box,5194,360,1263,5230,396,1288,0,0
+342,Spindle motor,add,box,5195,361,1257.55,5229,395,1263,0,0
 342,Spindle motor,add,rod,5212,378,1288,5212,378,1312,2.5,0
 343,Spindle belt,add,box,5195,361,1303,5229,395,1310,0,0
 343,Spindle belt,add,box,5205,395,1303,5219,437,1310,0,0

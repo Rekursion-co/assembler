@@ -8,6 +8,7 @@ For the first line: R1, D4, G1, T1, I1, F1, two C1 and the drive boards A15 and 
 |---|---:|---|
 | ST STLINK-V3MINIE, adapter between USB and the pins SWDIO, SWCLK and NRST of the chip | 2, one is a spare | on the order list, group *workshop-buy* |
 | Leads with spring tips or clips, pitch 2.54 mm | 1 set | the pads of the boards are round, 2.54 mm apart, without a plug. On the order list |
+| Raspberry Pi Pico and a header with six spring tips, 2 x 3 | 1 each | only for the encoder boards: [E1](E1/README.md) has no processor, but its chip needs four numbers. On the order list with the glue of the motors |
 | Bench supply of 0 to 30 V with a limit of the current that can be set | 1 | on the order list, group *workshop-buy*. D4 loads without its 48 V |
 | Stick USB to RS485 | 1 | to give R1 its place and to talk with C1. On the order list, group *bench N22* |
 

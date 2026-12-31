@@ -4,8 +4,8 @@ Made by `python electronics/positions.py`. Do not edit. **No board house has see
 
 | Board | Places | Parts | Copper and holes | Parts without a number of the shop LCSC |
 |---|---|---|---|---|
-| R1-M | [R1-M_positions.csv](R1-M_positions.csv), 297 parts | [R1-M_parts.csv](R1-M_parts.csv), 37 kinds | [R1/made](../R1/made): `*.gbr`, `holes*.drl` | none |
-| R1-MV | [R1-MV_positions.csv](R1-MV_positions.csv), 302 parts | [R1-MV_parts.csv](R1-MV_parts.csv), 38 kinds | [R1/made](../R1/made): `*.gbr`, `holes*.drl` | none |
+| R1-M | [R1-M_positions.csv](R1-M_positions.csv), 297 parts | [R1-M_parts.csv](R1-M_parts.csv), 38 kinds | [R1/made](../R1/made): `*.gbr`, `holes*.drl` | none |
+| R1-MV | [R1-MV_positions.csv](R1-MV_positions.csv), 302 parts | [R1-MV_parts.csv](R1-MV_parts.csv), 39 kinds | [R1/made](../R1/made): `*.gbr`, `holes*.drl` | none |
 | R1-N | [R1-N_positions.csv](R1-N_positions.csv), 253 parts | [R1-N_parts.csv](R1-N_parts.csv), 29 kinds | [R1/made](../R1/made): `*.gbr`, `holes*.drl` | none |
 | D4 | [D4_positions.csv](D4_positions.csv), 464 parts | [D4_parts.csv](D4_parts.csv), 38 kinds | [D4/made](../D4/made): `*.gbr`, `holes*.drl` | none |
 | C1 | [C1_positions.csv](C1_positions.csv), 133 parts | [C1_parts.csv](C1_parts.csv), 30 kinds | [C1/made](../C1/made): `*.gbr`, `holes*.drl` | 009296003202906 |
@@ -14,7 +14,7 @@ Made by `python electronics/positions.py`. Do not edit. **No board house has see
 | I1-panel | [I1-panel_positions.csv](I1-panel_positions.csv), 512 parts | [I1-panel_parts.csv](I1-panel_parts.csv), 20 kinds | [I1/made](../I1/made): `*.gbr`, `holes*.drl` | 009296003202906 |
 | F1-panel | [F1-panel_positions.csv](F1-panel_positions.csv), 408 parts | [F1-panel_parts.csv](F1-panel_parts.csv), 20 kinds | [F1/made](../F1/made): `*.gbr`, `holes*.drl` | 009296003202906 |
 | A15-panel | [A15-panel_positions.csv](A15-panel_positions.csv), 430 parts | [A15-panel_parts.csv](A15-panel_parts.csv), 23 kinds | [A15/made](../A15/made): `*.gbr`, `holes*.drl` | B2040WS |
-| M36-panel | [M36-panel_positions.csv](M36-panel_positions.csv), 511 parts | [M36-panel_parts.csv](M36-panel_parts.csv), 21 kinds | [M36/made](../M36/made): `*.gbr`, `holes*.drl` | none |
+| M36-panel | [M36-panel_positions.csv](M36-panel_positions.csv), 551 parts | [M36-panel_parts.csv](M36-panel_parts.csv), 21 kinds | [M36/made](../M36/made): `*.gbr`, `holes*.drl` | none |
 | E1-panel | [E1-panel_positions.csv](E1-panel_positions.csv), 339 parts | [E1-panel_parts.csv](E1-panel_parts.csv), 6 kinds | [E1/made](../E1/made): `*.gbr`, `holes*.drl` | none |
 
 The first line needs these boards. How many: [order.csv](../../design/FirstLine/order.csv), group *own boards*. The letter: [Letter.md](../../design/FirstLine/Papers/Quotes/Letter.md).

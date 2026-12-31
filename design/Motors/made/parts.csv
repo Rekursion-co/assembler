@@ -357,6 +357,7 @@ M20G,8,wheel,"Worm wheel, 40 teeth",1,made,"POM-C, milled",POM-C round 20,14,,,,
 M20G,9,out_shaft,Shaft of the gear,1,made,"1.4305, turned and ground",1.4305 round 6 h8,43,,,,,0.211,similar,Motors/made/M20G.pdf,6,used mill of the workshop,mill cell,5,1
 M20G,10,bushes,"Bush 6x10x10, cut to 8",2,bought,,bush 6x10x10,,JLCMC,BWYD-B-d6-L10,"straight sliding bush, copper alloy with graphite, 6 F7 inside, 10 m6 outside, 10 long, cut to 8",https://jlcmc.com/product/s/B01/BWYD/oil-free-bushing-copper-alloy-straight-column-inner-diameter-tolerance-f7-outer-diameter-tolerance-m6,0.9131,similar,,,,,,
 M20G,11,tray,Frame below the drive board,1,made,"PETG, printed",PETG,,,,,,0.006,similar,Motors/made/M20G.pdf,7,printer,printer,9,0.5
+M20G,12,resistor,Resistor in the wire P24 between both pieces of the drive board,1,bought,,resistor 10R 2W,,Vishay,PR02000201009JR500,"metal film resistor PR02, 10 ohm 5 %, 2 W, body 3.9 x 10 mm, with leads",https://www.lcsc.com/product-detail/C1741671.html,0.3081,exact,,,,,,
 M20F,1,motor,"Motor M20, finished and tested, with its drive board",1,our own motor,M20,,,,,,,15.89,similar,Motors/made/M20.pdf,1,,,,
 M20F,2,cheek,Right cheek of the label head,1,made,"steel S235, sheet 2 mm",S235 flat 50x2,44,,,,,0.090,similar,Motors/made/M20F.pdf,2,used mill of the workshop,mill cell,6,1
 M20F,3,motor_screws,Screws into the motor,3,bought,,DIN 912 M2x4,,any,DIN 912 M2x4,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,

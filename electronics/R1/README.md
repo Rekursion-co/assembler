@@ -59,7 +59,8 @@ J3 and J2 have the same number of pins. Mark the plugs. If they are changed over
 | Feed | 24 V. **Never above 28 V**: the arresters on both feeds may start to conduct at 28.9 V |
 | One pin | 5 A |
 | One half bridge | cut to 1.65 A, 1.3 A all the time |
-| Each 24 V, 12 V and 5 V group of a plug | fuse that closes again: 0.8 A at 50 °C |
+| Each 24 V and 5 V group of a plug | fuse that closes again: 0.8 A at 50 °C |
+| Each 12 V group (J7, J8), two for four small actuators | fuse that closes again: 2.15 A at 50 °C, opens from about 4 A. The converter behind both gives 3.5 A |
 | 5 V pins | 24 V on them destroys the board |
 | Analog inputs | each is a load of 94 kOhm. A sensor with 1 kOhm inside reads 1.1 % low, and calibration takes that out. At 4 to 20 mA it is 100 Ohm |
 | Mains | never. The fan of the oven keeps a bought relay |

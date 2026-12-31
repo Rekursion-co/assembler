@@ -340,7 +340,7 @@ no,name,group,make,material,size,kg,usd,note
 339,Quill sleeve,Grind wheel,turn,C45,11.2x11.2x18,0.0066,,
 340,Quill nut,Grind wheel,buy,nut M8 x 1 thin,14x14x4,0.003,0.15,
 341,Grinding wheel,Grind wheel,buy,grinding wheels CBN,16x16x13,0.02,193,
-342,Spindle motor,Grind tool,buy,M36,36x36x61,0.1,19.4,
+342,Spindle motor,Grind tool,buy,M36,36x36x54.5,0.1,19.4,
 343,Spindle belt,Grind tool,buy,belt drive set GT2,34x76x7,0.05,3.25,
 344,Grind hood,base,print,PETG,8x80x60,0.0488,,sucks the dust away
 345,Grind hood leg,base,mill,EN AW-6082,14x40x98,0.0955,,

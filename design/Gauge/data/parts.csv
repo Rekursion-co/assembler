@@ -166,13 +166,13 @@ no,name,group,make,material,size,kg,usd,note
 165,Lift spring,base,buy,compression spring 0.457x4.57x38.1,4.6x4.6x21.9,0.0003,8.04,
 166,Stop screw,base,buy,screw M3x35,5.5x5.5x38,0.0025,0.06,"sets the ring 87.3 mm above the tool plate when no part is there, 87.1 to 87.5 allowed. Hex key 2.5 from above"
 167,Stop cover,base,turn,POM-C,6x6x3,0.0001,,keeps chips off the stop screw. A thin self-tapping screw in its hole pulls it out
-168,Cutter motor,base,buy,M36,36x36x61,0.13,19.4,
+168,Cutter motor,base,buy,M36,36x36x54.5,0.13,19.4,
 169,Cutter collet,base,turn,C45,13x13x23,0.0177,,"Ø5 H7 for the motor and Ø8 H7 for the cutter, bored in one clamping, in line within 0.01"
 170,Cutter,base,buy,cone cutter,8x8x32.5,0.025,39.65,"its shank of 8 mm cut to 32.5 mm in all with a diamond disc, and a flat of 6 mm for the set screw"
 171,Ring holder,base,turn,EN AW-6082,32x32x39.5,0.0324,,
 172,Ring,base,turn,POM-C,18x18x8,0.0018,,"touches the part, so the cone always cuts to the same depth"
 173,Brush stand,base,mill,EN AW-6082,50x50x37,0.1358,,
-174,Brush motor,base,buy,M36,36x36x53,0.13,19.4,its shaft cut to 16 mm
+174,Brush motor,base,buy,M36,36x36x46.5,0.13,19.4,its shaft cut to 16 mm
 175,Brush collet,base,turn,C45,14x14x17,0.0172,,"Ø5 H7 for the motor and Ø6 H7 for the shank of the brush, bored in one clamping"
 176,Brush,base,buy,nylon brush,60x60x21.5,0.03,3.5,"the one in the shop is 75 mm wide: cut its hairs to 60 mm while it turns, and its shank of 6 mm to 9 mm"
 177,Turner block,base,mill,EN AW-6082,50x44x115,0.575,,
@@ -208,7 +208,7 @@ no,name,group,make,material,size,kg,usd,note
 207,Pad motor,base,buy,M42P,42.3x46.4x42.3,0.16,10.2,
 208,Pad coupling,base,buy,coupling small,19x19.2x19,0.02,1.6,
 209,Filter box,base,buy,filter box,138x158x110,1.6,85.99,"one cassette for aluminium, one for steel. A pin tells the control which one is in"
-210,Fan,base,buy,M36F,36x61x36,0.13,19.4,
+210,Fan,base,buy,M36F,36x54.4x36,0.13,19.4,
 211,Control box,base,sheet,EN AW-5754,138x319x110,0.5709,,input board and terminals. The drives stand in the cells cabinet
 212,Input board,base,buy,card C1,120x160x15,0.12,0,"electronics/C1/gauge, its price stands in inputs/more.csv"
 213,Board spacer,base,buy,board spacer M3x12,5.5x5.5x12,0.002,0.15,
@@ -222,7 +222,7 @@ no,name,group,make,material,size,kg,usd,note
 221,Hose clip 2,base,print,PETG,10x68x37.5,0.0098,,"open above, the hose snaps into it"
 222,Nozzle,base,print,PETG,52x90x60,0.1157,,"beside the cutter, a second branch goes to the brush"
 223,Brush nozzle,base,print,PETG,47x234x76,0.2431,,
-224,Air pump,base,buy,M36A,68.5x74x43,0.29,24.7,"1.2 litres of air a minute at 1.5 bar and 3,600 rpm"
+224,Air pump,base,buy,M36A,66x74x43,0.29,24.7,"1.2 litres of air a minute at 1.5 bar and 3,600 rpm"
 225,Air pump bracket,base,sheet,EN AW-6082,98x20x46,0.0349,,folded from 2 mm. Screw the pump to it before it goes on the plate
 226,Air pump silencer,base,buy,silencer G1/8,25x13x13,0.01,2.6,it lets the air in and keeps dust out
 227,Puff valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"

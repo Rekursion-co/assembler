@@ -30,7 +30,7 @@ SHAFT = 20.0  # mm that a stage takes of the shaft of its motor, a longer one me
 AIR = {r['cabinet']: r for r in table('inputs/cabinet_air.csv')}  # which cabinet has which fan of our own, and where
 # openings for our own fans and exhaust filters: half the opening, places of the four holes. src/ownheads.py has them, src/headfit.py compares
 OPENING = {'M36C': (62, 62, 66, 66), 'V120': (62.5, 62.5, 66, 66), 'M36D': (44, 73, 40, 92), 'M36D wall fan': (44, 55, 44, 78), 'M36D wall outlet': (44, 70, 44, 78)}
-BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
+BOARD = 17.0, 5.45  # half width of the drive board on the back of an M36, and how much of the length of the motor it is, with the air below it
 
 
 def cabinet_air(cabinet):
@@ -280,7 +280,8 @@ class Cell:
         """One of our own motors as it is drawn in Motors/made. mid: its shaft in the two other directions. face: where its front lies.
         out: +1 or -1, the way its shaft points. shaft: mm that are left of it where the place is too short, 0 if it ends in a gearbox."""
         r, k = FRONT[kind], 'xyz'.index(axis)
-        half, back, full = float(r['wide']) / 2, face - out * float(r['long']), float(r['shaft_out'])
+        half, full, end = float(r['wide']) / 2, float(r['shaft_out']), BOARD[1] if kind == 'M36' else 0.0
+        back = face - out * (float(r['long']) - end)  # the length in the table counts the drive board
         shaft = full if shaft is None else shaft
         assert shaft <= full, f'{name}: the shaft of an {kind} is {full:g} mm long'
 
@@ -292,7 +293,7 @@ class Cell:
 
         S = [body(half, back, face)]
         if kind == 'M36':
-            S.append(body(BOARD[0], back - out * BOARD[1], back))
+            S.append(body(BOARD[0], back - out * end, back))
         if shaft:
             S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
         cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
@@ -309,7 +310,7 @@ class Cell:
         turn *= (1 if along[0] == '+' else -1) * (1 if up[0] == '+' else -1)
         p = Place(at, up, ('+' if turn > 0 else '-') + 'xyz'[j], along)
         r = FRONT['M36']
-        half, long = float(r['wide']) / 2, float(r['long'])
+        half, long = float(r['wide']) / 2, float(r['long']) - BOARD[1]
         S = [p.box(-20, 47.5, -20, 20, -30.5, 0), p.box(18.6, 47.5, -20, 20, 0, 9.5), p.box(-half, half, -half, half, 0, long), p.box(-BOARD[0], BOARD[0], -BOARD[0], BOARD[0], long, long + BOARD[1])]
         S += [p.rod('u', v, w, 2.75, 47.5, 51) for v in (-16.5, 16.5) for w in (-27, 6)] + [p.rod('u', v, w, 6, -23, -20) for v, w in PUMP]
         S += [p.rod('w', 40.9, 4, 4.5, 9.5, 34.5)] + ([p.rod('w', 40.9, -2, 4.5, -55.5, -30.5)] if inlet else [])

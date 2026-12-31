@@ -35,7 +35,7 @@ P15,own motors,screw DIN 912 M3 x 35,8
 P15,own motors,screw DIN 965 M2 x (8|12)|plug housing 8 ways.*,4
 P15,own motors,pin for the plug housing,16
 P15,own motors,"(EN AW-6082-T6 flat 45x10|1.4305 round 6|PETG), stock for own motors",1
-P15,own motors,retaining compound .*|activator .*|epoxy DP420.*|thread lock .*|PTFE foil .*|PET film .*|USB to SPI adapter|hand crimp tool .*,1
+P15,own motors,retaining compound .*|activator .*|epoxy DP420.*|thread lock .*|PTFE foil .*|PET film .*|USB to SPI adapter|Header with six spring tips.*|hand crimp tool .*,1
 P15,bench N22,17HS19-2004-ME1K,1
 P15,control,CL57E-4A|NDR-480-48,1
 P16,cell Mill,bars with clamps,2
