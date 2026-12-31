@@ -1,0 +1,213 @@
+no,machine,item
+H001,A-Datum-press,Depth readhead
+H002,A-Datum-press,Latching magnet
+H003,A-Datum-press,Load cell
+H004,A-Datum-press,Seat switch
+H005,A-Lead-comb,Electric gripper L
+H006,A-Lead-comb,Electric gripper R
+H007,A-Lead-comb,inspection line camera
+H008,A-Regrip-cradle,Profile camera
+H009,A-Regrip-cradle,hook-1 probe
+H010,A-Regrip-cradle,hook1 probe
+H011,A-Regrip-cradle,nest-1 sense
+H012,A-Regrip-cradle,nest1 sense
+H013,A-Service-holder,camera-1
+H014,A-Service-holder,camera1
+H015,A-Service-holder,load stopnew-1
+H016,A-Service-holder,load stopnew1
+H017,A-Service-holder,load stopold-1
+H018,A-Service-holder,load stopold1
+H019,A-Service-holder,spring locknew-1
+H020,A-Service-holder,spring locknew1
+H021,A-Service-holder,spring lockold-1
+H022,A-Service-holder,spring lockold1
+H023,C-Board-production,Camera
+H024,C-Board-production,Seat optical switch-1
+H025,C-Board-production,Seat optical switch1
+H026,C-Board-production,Strobe
+H027,C-Dry-pattern-bench,edge reader
+H028,C-Dry-pattern-bench,telecentric
+H029,C-Dry-pattern-bench,vision
+H030,C-Dry-pattern-bench,web encoder
+H031,C-Forge-verification,depth gauge
+H032,C-Forge-verification,force cell
+H033,C-Forge-verification,independent recorder
+H034,C-Forge-verification,pattern driver
+H035,C-Forge-verification,vision
+H036,C-Offline-controls,Controller0
+H037,C-Offline-controls,Controller1
+H038,C-Offline-controls,Flux probe
+H039,C-Offline-controls,Reader
+H040,C-Offline-controls,Seat detector
+H041,C-Offline-controls,Switch magnet
+H042,C-Passive-scanner,Camera
+H043,C-Receiver-adapter,force cell
+H044,C-Receiver-adapter,reader
+H045,E-Conversion,Darkfield-1
+H046,E-Conversion,Darkfield1
+H047,E-Conversion,Limit-1
+H048,E-Conversion,Limit1
+H049,E-Conversion,RGB depth camera
+H050,E-Distribution,Code reader
+H051,E-Distribution,Disconnect A
+H052,E-Distribution,Disconnect B
+H053,E-Distribution,Seat laser
+H054,E-Drive,Index head
+H055,E-Drive,Park sensor
+H056,E-Drive,Seat sensor
+H057,E-Harness,Electric gripper L
+H058,E-Harness,Electric gripper R
+H059,E-Harness,line camera
+H060,E-Linear,force bridge
+H061,E-Linear,optical gap and Hall head
+H062,E-Metrology,face laser
+H063,E-Metrology,index camera
+H064,E-Metrology,lower centre and braked bearings
+H065,E-Metrology,radial laser-80
+H066,E-Metrology,radial laser60
+H067,E-Rotary,braked bearing cassette
+H068,E-Rotary,radial Hall pair
+H069,E-Rotary,rim gauge
+H070,E-Storage,Flag reader
+H071,E-Storage,Latching magnet-1
+H072,E-Storage,Latching magnet1
+H073,E-Storage,Seat sensor plate
+H074,E-Storage,Telemetry imager
+H075,E-Winder,Load eye
+H076,H-Assembly-jig,gap sensor-120
+H077,H-Assembly-jig,gap sensor120
+H078,H-Assembly-jig,load cell-120
+H079,H-Assembly-jig,load cell120
+H080,H-Assembly-jig,magnetic holder-25
+H081,H-Assembly-jig,magnetic holder25
+H082,H-Datum-fixture,Comparator0
+H083,H-Datum-fixture,Comparator1
+H084,H-Datum-fixture,Comparator2
+H085,H-Datum-fixture,Fiducial camera-1
+H086,H-Datum-fixture,Fiducial camera1
+H087,H-Datum-fixture,Load cell0
+H088,H-Datum-fixture,Load cell1
+H089,H-Datum-fixture,Load cell2
+H090,H-Finger-jig,lock sensor-1
+H091,H-Finger-jig,lock sensor1
+H092,H-Finger-jig,profile camera-1
+H093,H-Finger-jig,profile camera1
+H094,H-Finishing,Witness optics
+H095,H-Form-press,Angle camera
+H096,H-Form-press,Datum probe
+H097,H-Form-press,Load cell
+H098,H-Form-press,Thickness laser
+H099,H-Mill-drill,Part eye
+H100,H-Polymer,IR and profile
+H101,H-Polymer,Shutter hoist motor
+H102,H-Polymer,heater
+H103,H-Stock-saw,EPM coupler
+H104,H-Stock-saw,Encoded stop
+H105,H-Stock-saw,Lot and length camera
+H106,H-Turning,Optical gauge
+H107,L-Dispatch-station,Home switch
+H108,L-Dispatch-station,Imager
+H109,L-Dispatch-station,Journal controller
+H110,L-Dispatch-station,Strobe
+H111,L-Issue-rack,code imager
+H112,L-Issue-rack,scale
+H113,L-Lot-gate,Reader
+H114,L-Lot-gate,Receipt controller
+H115,L-Recovery-bench,6061 scale
+H116,L-Recovery-bench,Code and witness camera
+H117,L-Recovery-bench,Flux sensor
+H118,L-Recovery-bench,Grade scale
+H119,L-Recovery-bench,Latching magnet
+H120,L-Recovery-bench,Reuse scale
+H121,N01,Part eye
+H122,N01,Second lift brake
+H123,N01,belt column-1
+H124,N01,belt column1
+H125,N02,Beam receiver
+H126,N02,Beam sender
+H127,N02,Dock code
+H128,N02,Left seat switch
+H129,N02,Lock prox
+H130,N02,Rear seat switch
+H131,N02,Release prox
+H132,N02,Right seat switch
+H133,N02,Spring return push solenoid
+H134,N03,loadCell
+H135,N03,stackProbe
+H136,N04,probe0
+H137,N04,probe1
+H138,N04,probe2
+H139,N04,strobed camera
+H140,N05,Part eye
+H141,N05,code reader
+H142,N05,laser-55
+H143,N05,laser15
+H144,N06,Grazing inspection
+H145,N06,Load cell-1
+H146,N06,Load cell1
+H147,N07,-1vision
+H148,N07,1vision
+H149,N08,electropermanent coupler with seat sensor
+H150,N08,fiducial camera
+H151,N08,uplook
+H152,N09,Filtered cooling inlet
+H153,N09,Inspection objectiveL
+H154,N09,Inspection objectiveR
+H155,N09,Part eye
+H156,N10,Part eye
+H157,N10,latching magnet-1
+H158,N10,latching magnet1
+H159,N10,vision IR
+H160,N11,camera
+H161,N11,tray sensor
+H162,N12,LPinSwitch
+H163,N12,LScaleHead
+H164,N12,RPinSwitch
+H165,N12,RScaleHead
+H166,N13,Gap eye0
+H167,N13,Gap eye1
+H168,N14,camera
+H169,N14,force cell
+H170,N15,feed NC valve
+H171,N15,load button
+H172,N15,return NC valve
+H173,N15,seat prox
+H174,N16,Registration scope
+H175,N16,SPI camera
+H176,N17,Beam -120
+H177,N17,Beam 106
+H178,N17,Inner leaf winch
+H179,N17,Outer leaf winch
+H180,N17,Seal reader
+H181,N18,Clear beam inner
+H182,N18,Clear beam outer
+H183,N18,End sensor-1
+H184,N18,End sensor1
+H185,N18,Pressure switch
+H186,N19,Corner imager
+H187,N20,Raking light-1
+H188,N20,Raking light1
+H189,S-Dry-exchange,IR and coupon reader
+H190,S-Dry-exchange,entry seat reader
+H191,S-Dry-exchange,entry switch
+H192,S-Dry-exchange,exit seat reader
+H193,S-Dry-exchange,exit switch
+H194,S-Reference-witness,Balance-100
+H195,S-Reference-witness,Balance0
+H196,S-Reference-witness,Balance100
+H197,S-Reference-witness,Climate recorder
+H198,S-Reference-witness,Optical comparator
+H199,S-Reference-witness,Readhead
+H200,S-Reference-witness,Vibration pickup
+H201,S-Service-cassette,DatumEye
+H202,S-Service-cassette,FluxLatch
+H203,S-Service-cassette,LLoad
+H204,S-Service-cassette,RLoad
+H205,S-Service-cassette,Reader
+H206,S-Utility-witness,Base peak integrator
+H207,S-Utility-witness,Dry state recorder
+H208,S-Utility-witness,Journal RTC
+H209,S-Utility-witness,Luminance eye
+H210,S-Utility-witness,Process peak integrator
+H211,S-Utility-witness,Service peak integrator
+H212,S-Utility-witness,Vacuum gauge and flow meter

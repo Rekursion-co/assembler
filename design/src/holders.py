@@ -745,6 +745,20 @@ def jobs():
     return todo, R
 
 
+def numbers(places, path=H / 'inputs/holder_numbers.csv'):
+    """(machine, item) -> number. A holder keeps its number for good, a new one gets the next, and the number of one that is gone is never used again:
+    sheets, programs and the lists of our own sensors name it."""
+    with open(path, newline='', encoding='utf-8') as f:
+        no = {(r['machine'], r['item']): r['no'] for r in csv.DictReader(f)}
+    new = [p for p in places if p not in no]
+    top = max(int(n[1:]) for n in no.values())
+    no.update({p: f'H{top + i:03d}' for i, p in enumerate(new, 1)})
+    if new:
+        with open(path, 'a', newline='', encoding='utf-8') as f:
+            csv.writer(f, lineterminator='\n').writerows((no[p], *p) for p in new)
+    return no
+
+
 def main():
     todo, R = jobs()
     with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 8))) as ex:
@@ -772,8 +786,9 @@ def main():
     D.mkdir(exist_ok=True)
     out.sort(key=lambda v: (v[0]['machine'], v[0]['item']))
     shapes = {}
-    for i, (r, s) in enumerate(out, 1):
-        r['no'] = f'H{i:03d}'
+    number = numbers([(r['machine'], r['item']) for r, _ in out])
+    for r, s in out:
+        r['no'] = number[r['machine'], r['item']]
         shapes.update({r['no']: s} if s else {})
     with open(D / 'holders.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, ['no', *[k for k in out[0][0] if k != 'no']], lineterminator='\n')
