@@ -677,6 +677,19 @@ def rail_boards(B):
     B.add('R1', 1, val(S, 'r1.other_USD'), READY, who='all rail boards', group='own boards', item='relay for the oven fan, spacers and screws of the boards R1', unit='set', how='list', maker='see list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
 
 
+def cabinet_air(B):
+    """How warm the cabinets power, D1 and D2 and the room are: one more board R1 with thermistors, Control/air.csv."""
+    S, who = savings('R1'), 'cabinets power, D1 and D2'
+    here = dict(group='own boards', maker='any board maker, files here', how='board', source='https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs', seen='page', price_is='similar', file='../electronics/R1/parts.csv ../electronics/R1/made')
+    B.add('added', 1, val(S, 'board.M.assembled_USD'), READY, who=who, why='nobody noticed a fan that stands or a mat that is full', item='rail board R1-M for the thermometers of the cabinets', what='A4 in the power cabinet. Its settings: Electrical/cabinet_board.csv', part_number='R1-M', specification='bare board, parts and assembly in one order, as the boards of the rails', **here)  # fmt: skip
+    B.add('added', 1, val(S, 'r1.cable_USD') / val(S, 'boards.all'), READY, who=who, group='own boards', item='crimped terminals and plugs for the board of the thermometers', what='plugs J1, J2, J7, J10 and J11 with their terminals', unit='set', how='list', maker='metal merchant', specification='numbers in the parts list', file='../electronics/R1/parts.csv', price_is='similar')  # fmt: skip
+    B.add('added', 10, 0.036, READY, who=who, group='own boards', item='thermistor 10 kohm 1 %, B 3950', what='four in the cabinets and the room, one goes to the bench for the trial, the rest is spare: ten are the smallest order', how='catalogue', maker='Nanjing Shiheng', part_number='MF52A103F3950', specification='bead of 2.5 mm with two bare wires, 10 kohm at 25 °C, 1 %, B 3950 1 %', source='https://www.lcsc.com/product-detail/C13879.html', seen='search', price_is='similar')  # fmt: skip
+    B.add('added', 10, 0.02, READY, who=who, group='own boards', item='resistor 10 kohm 1 %, with wires', what='one from 5 V to the signal of each thermometer, crimped together with its wire', how='by need', maker='any', specification='metal film 0.25 W, 1 %, 100 ppm/K', price_is='guess')  # fmt: skip
+    i = find('control', 'signal cable 2 x 0.25 mm2')
+    m = math.ceil(1.1 * sum(q for _, q in first_wire.WARM))
+    B.put('added', ('line', i), m, m * f(cost_lines()[i]['each_USD']), READY, 'thermometers of the cabinets')
+
+
 def step_drives(B):
     """Our own step drive D4, only where no axis of the drive can fall."""
     P, S = B.P, savings('D4')
@@ -1166,6 +1179,7 @@ def order(P, T):
     sensors(B)
     swaps(B)
     correct(B, U, V, T)
+    cabinet_air(B)
     cents(B)
     added(B, T)
     B.U, B.V = U, V

@@ -157,7 +157,7 @@ def rails(P, X):
     for w in X['Electrical/connections.csv']:
         where = f"connections.csv: wire {w['wire']} in {w['cabinet']}"
         if w['to_device'] in first and first[w['to_device']] in {b['rail'] for b in boards}:
-            core = w['from_terminal'][-1]
+            core = n.get(('J2', w['from_terminal'][4:]), '')[-1:] if w['from_device'] == 'A4' else w['from_terminal'][-1]
             m = re.fullmatch(r'J2: (\d)', w['to_terminal'])
             if not m or n.get(('J2', m[1])) != 'BUS' + core or f(w['mm2']) > THICK:
                 bad.append(f"{where}: core {core} of the bus does not meet {w['to_terminal']} of a board R1")
@@ -167,6 +167,28 @@ def rails(P, X):
     q = sum(f(r['quantity']) for r in X['order.csv'] if r['item'] == 'rail terminals for the feed of the boards R1')
     if q < sum(ends.values()):
         bad.append(f'order.csv: {q:g} terminals for {sum(ends.values())} feed wires that are too thick for the plugs of R1')  # fmt: skip
+    return bad
+
+
+def warmth(X):
+    """A4 in the power cabinet, a board R1 that reads thermistors: every wire at the net that it belongs to."""
+    bad, n = [], nets('R1', 'ref')
+    for w in X['Electrical/connections.csv']:
+        E = [(w[s + '_device'], w[s + '_terminal']) for s in ('from', 'to')]
+        for (d, t), (far, u) in (E, E[::-1]):
+            net = n.get(tuple(t.split(': ')), 'no pin')
+            if d != 'A4':
+                continue
+            if far == 'A4':
+                ok = {net, n.get(tuple(u.split(': ')))} == {'V5F', 'AI1'}
+            elif far.endswith('thermometer'):
+                ok = net.startswith('AI') if u == '1' else net == 'GND'
+            else:
+                ok = net == {'X24C': 'L24IN', 'X0V': 'GND', 'A2': 'BUS' + u[-1:], 'line 8': 'BUS' + {'1': 'A', '2': 'B', 'A': 'A', 'B': 'B'}.get(u[-1:], '')}.get(far)
+            if not ok or f(w['mm2']) > THICK:
+                bad.append(f"connections.csv: wire {w['wire']} from {far} {u} meets {net} of the board A4 at {t}")
+    if sum('A4' in (w['from_device'], w['to_device']) for w in X['Electrical/connections.csv']) != 15:
+        bad.append('connections.csv: the board A4 needs 15 wires')
     return bad
 
 
@@ -212,7 +234,7 @@ def wire_of(rail, wire):
 
 
 def plugs(P, X, B):
-    return drives(X) + rails(P, X) + sensors(P, X)
+    return drives(X) + rails(P, X) + warmth(X) + sensors(P, X)
 
 
 def faults(put, drop):
@@ -238,6 +260,9 @@ def faults(put, drop):
         ('drives.csv names another board', lambda Y: put(Y, E + 'drives.csv', dict(board='CL57E-4A'), board='^D4$')),
         ('a board R1 too few', lambda Y: put(Y, 'order.csv', dict(quantity='22'), item='^rail board R1-M$')),
         ('a bus wire at the old bought terminal', old('to_terminal', 'X:A', to_terminal='^J2: 1')),
+        ('the board of the thermometers at the pin that a stop cuts', old('to_terminal', 'J1: 2', to_terminal='^J1: 1$')),
+        ('a thermometer at 24 V', old('from_terminal', 'J11: 1', from_terminal='^J11: 3$')),
+        ('a thermometer without its way back', lambda Y: drop(Y, W, from_terminal='^J10: 7$')),
         ('the two wires of the bus interchanged', old('to_terminal', 'J2: 2', to_terminal='^J2: 1')),
         ('no terminals for the feed of the rails', lambda Y: drop(Y, 'order.csv', item='^rail terminals for the feed')),
         ('a rail with the board of another', lambda Y: put(Y, E + 'rails.csv', dict(own_board='1 x R1-N'), own_board='^1 x R1-M$')),  # fmt: skip

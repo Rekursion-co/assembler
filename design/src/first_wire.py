@@ -427,7 +427,7 @@ def layout(P, T):
         d, c = r['device'], r['cabinet']
         strip = r['kind'] in ('terminal', 'mains terminal')
         used = (c, *d.rsplit(':', 1)) in ends if strip else (c, d) in devs
-        used |= r['kind'] in ('main switch 63 A', 'mains filter', 'MOSAIC M1S', 'relay 4 changeover', 'battery unit', 'exhaust filter') or c == 'power' and strip and d.startswith('XS')  # fmt: skip
+        used |= r['kind'] in ('main switch 63 A', 'mains filter', 'MOSAIC M1S', 'relay 4 changeover', 'battery unit', 'exhaust filter', 'thermometer') or c == 'power' and strip and d.startswith('XS')  # fmt: skip
         r['state'] = 'in place' if used else 'empty'
         if not used and not strip:
             why = f"motors of {', '.join(sorted(who[d]))}" if d in who else ''
@@ -474,6 +474,9 @@ def earth(P, T):
     return out
 
 
+WARM = (('D1', 5.0), ('D2', 5.0), ('room', 2.0))  # m of cable from the board A4 to the thermometers outside of its cabinet, Control/air.csv
+
+
 def cables(P, T):
     """Every cable that somebody pulls between a cabinet and a machine, with its two ends."""
     out = []
@@ -509,6 +512,8 @@ def cables(P, T):
                 add('mains cable 3 x 1.5 mm2', f'socket {i - 1}' if i > 1 else 'power FB:P-U1', f'socket {i}', supply.SOCKET_M, '230 V for the supply of a USB hub, live with the stop pressed', 'cabinets', 'length assumed, as in supply.py')  # fmt: skip
     for c in ('D1', 'D2'):
         add('power cable 2 x 0.75 mm2', 'power X24F', f'{c} fan 1', 5.0, f'fans of {c}', 'cabinets', 'length assumed, as in supply.py')  # fmt: skip
+    for c, m in WARM:
+        add('signal cable 2 x 0.25 mm2', 'power A4', f'{c} thermometer', m, 'how warm the ' + ('room is' if c == 'room' else f'cabinet {c} is'), 'cabinets', 'length assumed')  # fmt: skip
     for r in table('Electrical/Safety/cables.csv'):
         add(r['take'], 'power cabinet', r['at'], 8.0, 'safety circuit ' + r['cable'], 'doors and buttons', 'length assumed, as in supply.py')  # fmt: skip
     return out
