@@ -828,7 +828,8 @@ def door_sheet(book, T, c):
             q.box(X + (x - w / 2) * k, Y + (y - h / 2) * k, w * k, h * k, 0.8)
         q.line(X + (x - 12) * k, Y + y * k, X + (x + 12) * k, Y + y * k, 0.3)
         q.line(X + x * k, Y + (y - 12) * k, X + x * k, Y + (y + 12) * k, 0.3)
-        q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}, middle at {x:g} / {y:g}", 5, mid=True)  # fmt: skip
+        q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}", 5, mid=True)
+        q.text(X + x * k, Y + (y - ph / 2) * k - 5.5, f'middle at {x:g} / {y:g}', 5, mid=True)
     if c == CELLS:
         return  # design/Electrical/Cells/layout.csv has what stands on its walls
     for n, (wall, x0) in enumerate((('side wall', 195), ('right wall', 280))):
