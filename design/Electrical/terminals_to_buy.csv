@@ -42,7 +42,8 @@ NEMA 8 hollow shaft,1,StepperOnline,NEMA 8 hollow shaft,"servo motor, EtherCAT d
 10 m step motor cable with brake wires,38,made here,CS-10MB,motor and encoder cable,central cabinets to machines
 4-axis EtherCAT step drive,51,Lichuan,CL57E-4A,"24 to 50 V, 5.6 A, closed loop, 3 inputs and 2 outputs for each motor",cabinets D1 and D2
 Home sensor without contact,7,Autonics,PR08-2DP,"inductive, M8, PNP, normally open, 10 to 30 V, 2 mm, 1 kHz. For the axes in Electrical/home_sensors.csv, which turn too fast for a lever switch",machines
-Home switch,193,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
+Home switch,192,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
+Home switch with a pin,1,Omron type,SS-01 micro switch,"where an axis has less than 1 mm to its switch: one with a lever goes off up to 0.8 mm later than it comes on, this one 0.12 mm",machines
 Wall cabinet,3,RS PRO,775-5381,1200 x 800 x 300 mm,"two for drives, one for power and safety"
 Cabinet fan with filter,6,any,"filter fan 120 mm, 24 V",two each,all cabinets
 Exhaust filter with grille,6,any,exhaust filter 120 mm,"two each, above the fans in the same door",all cabinets
@@ -74,7 +75,7 @@ Mains filter 3 phase 50 A,1,any,EMC filter 50 A,,power cabinet
 "Residual current breaker, type A, 30 mA",6,Chint or equal,RCD 40 A 2P type A 30 mA,"for at most five supplies each, behind the contactors",power cabinet
 Main contactor,2,Schneider,LC1D25BD,"in series before everything that a stop switches off: 48 V, heaters, servos and the switched 24 V supplies. Mirror contacts are read back",power cabinet
 "Fuse block for 12 blade fuses, with lamps and zero bar",13,Jaycar,SZ2032,"130 cables start here, see Electrical/Cabinets/terminals.csv. Each supply has blocks of its own",power cabinet
-Blade fuses ATO,197,any,blade fuse ATO,"119 x 1 A, 24 x 2 A, 26 x 3 A, 8 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
+Blade fuses ATO,196,any,blade fuse ATO,"119 x 1 A, 24 x 2 A, 24 x 3 A, 9 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
 "Heater breaker, DC 20 A",1,any,DC breaker 20 A,where a 48 V heater cable starts. The electrician decides,power cabinet
 "Heater breaker, DC 6 A",1,any,DC breaker 6 A,where a 48 V heater cable starts. The electrician decides,power cabinet
 "Temperature limit relay, third one",1,Omron,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,machine rails

@@ -53,7 +53,7 @@ LA051,53,Turret shaft,1,C45 bright,round,45,,84.4,"sawn, 2 mm longer to turn",0.
 LA052,54,Slip ring tab,1,EN AW-6082-T6,flat,20,34,60,"sawn to size, 0/+0.5, finished size 17 x 34 x 60",0.02163,0.1102,used mill of the workshop,mill cell,
 LA053,55,Turret sleeve,1,C45 bright,round,28,,7.5,"sawn, 2 mm longer to turn",0.01302,0.03625,bench lathe of the workshop,lathe cell,
 LA054,56,Turret motor plate,1,EN AW-6082-T6,flat,8,44,80.7,"sawn to size, 0/+0.5, finished size 7 x 44 x 80.7",0.05748,0.0767,used mill of the workshop,mill cell,
-LA055,57,Rest arm,1,S275JR,flat,20,36,416,"sawn to size, 0/+0.5",2.329,2.351,used mill of the workshop,mill cell,
+LA055,57,Rest arm,1,S275JR,flat,20,36,416,"sawn to size, 0/+0.5",2.328,2.351,used mill of the workshop,mill cell,
 LA056,58,Rest base,1,EN AW-6082-T6,plate,15,102,181,"sawn to size, 0/+0.5, finished size 14 x 102 x 181",0.6918,0.7477,used mill of the workshop,mill cell,
 LA057,59,Rest slide,1,EN AW-6082-T6,plate,70,68.5,81,"sawn to size, 0/+0.5, finished size 66 x 68.5 x 81",0.1857,1.049,used mill of the workshop,mill cell,
 LA058,60,Rest fork,1,brass CW614N,flat,16,30,83,"sawn to size, 0/+0.5",0.3168,0.3386,used mill of the workshop,mill cell,
@@ -99,4 +99,4 @@ LA097,99,Cabinet lid,1,S275JR,sheet,1.5,400,700,cut to size,2.929,3.297,"dealer 
 LA098,100,Cabinet plate,1,S275JR,sheet,2,336,644,cut to size,3.324,3.397,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 LA099,101,Cabinet strip + Cabinet strip 2,2,S275JR,flat,6,15,320,"sawn to size, 0/+0.5",0.2249,0.4522,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Cabinet: welded
 LA100,102,Tool pump bracket,1,EN AW-6082-T6,sheet,2,42,110,"flat size, to be corrected for the bend radius. 1 piece of 42 x 110 mm, 4 folds of 42 mm",0.02382,0.02495,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
-LA101,103,Tool nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.06906,0.07942,printer of the workshop,printer of the workshop,
+LA101,103,Tool nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.0691,0.07946,printer of the workshop,printer of the workshop,

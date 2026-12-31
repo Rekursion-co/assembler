@@ -6,6 +6,7 @@ housing: a box that people stand outside of. open: a part that is away. guard: t
 whole frame of the line count too (guard.py, rails.py).
 danger: a part, a group on the whole way of its axes, a box, or "every axis". still: a group with an axis that only a person moves.
 closes: a small part that does close a gap. wall: a box that is no part of the cell.
+stops: a wall that this danger cannot get through: what its axes could reach on paper beyond this box does not count.
 inputs/openings.csv has the lengths of ISO 13857, table 4.
 For each line of that table a cube as big as the smallest opening of the line looks for its way through all gaps between the parts of
 data/parts.csv, the bodies of data/around.csv and the floor. It may go as deep as the standard says for the largest opening of
@@ -15,6 +16,7 @@ not close a gap here.
 --check says whether the saved files are old. --test opens gaps that a hand gets through, each has to be noticed.
 """
 
+import concurrent.futures as cf
 import csv
 import fnmatch
 import io
@@ -146,6 +148,13 @@ class Cell:
                     if not r['box'] and not of:
                         sys.exit(f"{s.name}, inputs/reach.csv: no part and no group is called {r['what']}")
                     danger[r['what']] = [box(r)] if r['box'] else [b for n in of for b in s.swept(n)]
+            for r in L:
+                if r['kind'] == 'stops':
+                    if r['what'] not in danger:
+                        sys.exit(f"{s.name}, inputs/reach.csv: {r['what']} is no danger, so nothing stops it")
+                    q = box(r)
+                    cut_ = [np.array([np.maximum(b[0], q[0]), np.minimum(b[1], q[1])]) for b in danger[r['what']]]
+                    danger[r['what']] = [b for b in cut_ if (b[1] > b[0]).all()]
             hides = {n for n in s.group if any(fnmatch.fnmatchcase(n, a) for a in away)}
             small = {n for n in s.group for r in L if r['kind'] == 'closes' and fnmatch.fnmatchcase(n, r['what'])}
             wall = [
@@ -217,16 +226,21 @@ def ways(housing, wall, danger, size, deep):
             new.append(to[ok])
         front = np.unique(np.concatenate(new))
     out = {}
-    meets = lambda b: np.ix_(*((x[1:] > b[0, k]) & (x[:-1] < b[1, k]) for k, x in enumerate(K)))
+    meets = lambda b: tuple(
+        slice(int(np.searchsorted(x[1:], b[0, k], 'right')), int(np.searchsorted(x[:-1], b[1, k])))
+        for k, x in enumerate(K)
+    )
+    reach = np.where(inside, far, np.float32(np.inf))  # an axis may be longer than the housing, which then stops it
     for name, B in danger.items():
-        near = np.full(n, np.inf, np.float32)
+        best = np.inf, 0
         for b in B:
             at = meets(b + grow)
-            near[at] = np.where(
-                inside[at], far[at], np.inf
-            )  # an axis may be longer than the housing, which then stops it
-        i = np.unravel_index(int(near.argmin()), n)
-        d = float(near[i])
+            part = reach[at]
+            if part.size:
+                q = np.unravel_index(int(part.argmin()), part.shape)
+                best = min(best, (float(part[q]), int(np.ravel_multi_index([a.start + v for a, v in zip(at, q)], n))))
+        i = np.unravel_index(best[1], n)
+        d = best[0]
         if d == np.inf:
             out[name] = np.inf, ''
             continue
@@ -237,13 +251,22 @@ def ways(housing, wall, danger, size, deep):
     return out
 
 
-def look(c):
-    for case, (housing, wall, danger) in c.cases().items():
-        for r in OPENINGS:
-            deep = r['slot_mm']
-            for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
-                far = way <= deep
-                yield dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')  # fmt: skip
+def one(a):
+    """One size of opening at one case of a cell."""
+    case, (housing, wall, danger), r = a
+    deep, out = r['slot_mm'], []
+    for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
+        far = way <= deep
+        out.append(
+            dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')
+        )
+    return out
+
+
+def look(c, over=map):
+    """over: how the independent sizes are worked through, one after the other or side by side."""
+    for L in over(one, [(case, q, r) for case, q in c.cases().items() for r in OPENINGS]):
+        yield from L
 
 
 def test(name):
@@ -361,8 +384,9 @@ def main():
         print(f'planted openings noticed: {sum(g for g, _ in got)} of {sum(n for _, n in got)}')
         return any(g < n for g, n in got)
     bad = 0
+    pool = cf.ProcessPoolExecutor(4)
     for n in names:
-        R = list(look(Cell(n)))
+        R = list(look(Cell(n), pool.map))
         p = HOME / n / 'data/hand_reach.csv'
         old = not p.exists() or p.read_text(encoding='utf-8') != text(R)
         if '--check' not in sys.argv:

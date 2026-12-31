@@ -29,10 +29,10 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
-| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 18 |
+| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 17 |
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 16 |
 | C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 20 |
-| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 26 |
+| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 27 |
 | E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 15 |
 | F | Before the handover | The line has made real products, and each machine has passed its test sheet | 16 |
 
@@ -114,7 +114,6 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
 | F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
 | F238 | The price counts too little metal for brackets | buyer | the order list counts the weights of the cut list already, only the price plan is lower |
-| F281 | The maker of a load cell in the motor cell needs 36 weeks | buyer | nothing of the first line waits: the small motors are bought |
 
 ### Gate B: before the parts of a cell are ordered
 
@@ -192,6 +191,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F222 | An axis could count as home beside its home mark | technician | a person looks at every axis before the first home run |
 | F225 | Nobody could give the cells their work | technician | one cell works at a time |
 | F239 | The plans of both mills are older than the parts | machinist | the second used mill makes the parts whose shape is newer than the plan |
+| F281 | The maker of a load cell in the motor cell needs 36 weeks | technician | buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor |
 
 ### Gate E: before the line gets power
 

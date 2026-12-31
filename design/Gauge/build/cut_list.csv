@@ -44,7 +44,7 @@ GA042,46,Wrist ring 3,1,C45 bright,round,30,,2.6,"sawn, 2 mm longer to turn",0.0
 GA043,47,Wrist shim,1,C45 bright,round,50,,3,"sawn, 2 mm longer to turn",0.00314,0.04624,bench lathe of the workshop,bench lathe of the workshop,
 GA044,48,Wrist motor plate,1,C45 bright,sheet,1.5,41.4,88.15,cut to size,0.03748,0.04297,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 GA045,49,Wrist motor strip + Wrist motor strip 2,2,C45 bright,flat,1.5,6,38,"sawn to size, 0/+0.5",0.002471,0.005369,used mill of the workshop,mill cell,
-GA046,50,Gripper plate,1,EN AW-6082-T6,flat,10,56,242,"sawn to size, 0/+0.5",0.341,0.3659,used mill of the workshop,mill cell,
+GA046,50,Gripper plate,1,EN AW-6082-T6,flat,10,56,242,"sawn to size, 0/+0.5",0.3399,0.3659,used mill of the workshop,mill cell,
 GA047,51,Jaw screw bearing + Jaw screw bearing 2,2,POM-C,plate,6,18,20,"sawn to size, 0/+0.5",0.002108,0.006091,used mill of the workshop,used mill of the workshop,
 GA048,52,Grip motor plate,1,EN AW-6082-T6,plate,6,52,66,"sawn to size, 0/+0.5, finished size 5.5 x 52 x 66",0.03448,0.0556,used mill of the workshop,mill cell,
 GA049,53,Jaw carrier,1,EN AW-6082-T6,plate,35,39,51,"sawn to size, 0/+0.5, finished size 34.7 x 39 x 51",0.0689,0.188,used mill of the workshop,mill cell,

@@ -105,7 +105,7 @@ no,name,group,make,material,size,kg,usd,note
 104,Wrist motor strip 2,Y,bar,C45,1.5x38x6,0.0027,,
 105,Wrist worm,Y,buy,worm of the set,88x18x18,0.02,0,
 106,Camera,Y,buy,camera with ring light,32x28x38,0.06,59,
-107,Gripper plate,C,mill,EN AW-6082,242x56x10,0.3423,,the groove above leads the wires to the grip motor
+107,Gripper plate,C,mill,EN AW-6082,242x56x10,0.3411,,"the groove above leads the wires to the grip motor, which stands over a pocket 0.5 deep"
 108,Wrist pin,C,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
 109,Wrist pin 2,C,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
 110,Jaw rail,C,buy,rail MGN12,236x12x8,0.07,8,

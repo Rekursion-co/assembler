@@ -1266,10 +1266,10 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1265,294,Coolant pump 2,,"bought, must have it",30,37,0,+z,3.3,10,no,thread,M4,10,,364,Pump bracket
 1266,294,Coolant pump 2,,"bought, must have it",50,6,0,+z,3.3,10,no,thread,M4,10,,367,Pump bracket
 1267,294,Coolant pump 2,,"bought, must have it",50,37,0,+z,3.3,10,no,thread,M4,10,,365,Pump bracket
-1268,296,Tool coolant pump,,"bought, must have it",42.5,6,0,+z,3.3,10,no,thread,M4,10,,369,Tool pump bracket
-1269,296,Tool coolant pump,,"bought, must have it",42.5,37,0,+z,3.3,10,no,thread,M4,10,,371,Tool pump bracket
-1270,296,Tool coolant pump,,"bought, must have it",62.5,6,0,+z,3.3,10,no,thread,M4,10,,368,Tool pump bracket
-1271,296,Tool coolant pump,,"bought, must have it",62.5,37,0,+z,3.3,10,no,thread,M4,10,,370,Tool pump bracket
+1268,296,Tool coolant pump,,"bought, must have it",42.95,6,0,+z,3.3,10,no,thread,M4,10,,369,Tool pump bracket
+1269,296,Tool coolant pump,,"bought, must have it",42.95,37,0,+z,3.3,10,no,thread,M4,10,,371,Tool pump bracket
+1270,296,Tool coolant pump,,"bought, must have it",62.95,6,0,+z,3.3,10,no,thread,M4,10,,368,Tool pump bracket
+1271,296,Tool coolant pump,,"bought, must have it",62.95,37,0,+z,3.3,10,no,thread,M4,10,,370,Tool pump bracket
 1272,297,Tool pump bracket,102,make,11.5,31.5,8,+z,4.5,2,yes,clearance,,,,369,Tool coolant pump
 1273,297,Tool pump bracket,102,make,11.5,62.5,8,+z,4.5,2,yes,clearance,,,,371,Tool coolant pump
 1274,297,Tool pump bracket,102,make,21,8,0,+z,4.5,2,no,bore,,,,,"free for Tool pump stud, 0.5 play"
@@ -1277,11 +1277,11 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1276,297,Tool pump bracket,102,make,24.2,47,8,+z,12,2,no,bore,,,,,
 1277,297,Tool pump bracket,102,make,31.5,31.5,8,+z,4.5,2,yes,clearance,,,,368,Tool coolant pump
 1278,297,Tool pump bracket,102,make,31.5,62.5,8,+z,4.5,2,yes,clearance,,,,370,Tool coolant pump
-1279,303,Tool nozzle,103,make,6.5,28,108,+x,5.5,4.76,no,bore,,,,,
-1280,303,Tool nozzle,103,make,11.26,28,108,+x,5.5,0.24,no,bore,,,,,
-1281,303,Tool nozzle,103,make,11.5,28,108,+x,5.5,9.85,no,bore,,,,,
-1282,303,Tool nozzle,103,make,21.35,28,108,+x,5.5,3.3,no,bore,,,,,
-1283,303,Tool nozzle,103,make,24.65,28,108,+x,5.5,52.6,no,bore,,,,,
+1279,303,Tool nozzle,103,make,6.5,28,108,+x,5.5,4.67,no,bore,,,,,
+1280,303,Tool nozzle,103,make,11.17,28,108,+x,5.5,0.33,no,bore,,,,,
+1281,303,Tool nozzle,103,make,11.5,28,108,+x,5.5,9.95,no,bore,,,,,
+1282,303,Tool nozzle,103,make,21.45,28,108,+x,5.5,3.1,no,bore,,,,,
+1283,303,Tool nozzle,103,make,24.55,28,108,+x,5.5,52.7,no,bore,,,,,
 1284,303,Tool nozzle,103,make,77.25,28,108,+x,5.5,2.75,no,bore,,,,,
 1285,303,Tool nozzle,103,make,80,22.5,8,-x,4.5,4,yes,clearance,,,,372,Turret front plate
 1286,303,Tool nozzle,103,make,84,22.5,8,-x,8,4,no,counterbore,,,,372,Turret front plate
@@ -1290,16 +1290,16 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1289,303,Tool nozzle,103,make,9,28,108,+y,5,2,no,bore,,,,,
 1290,303,Tool nozzle,103,make,9,30,108,+y,5,0.7,no,bore,,,,,
 1291,303,Tool nozzle,103,make,9,30.7,108,+y,5,0.05,no,bore,,,,,
-1292,303,Tool nozzle,103,make,9,30.75,108,+y,5,3.65,no,bore,,,,,
-1293,303,Tool nozzle,103,make,9,34.4,108,+y,5,0.56,no,bore,,,,,
-1294,303,Tool nozzle,103,make,9,34.96,108,+y,5,2.04,no,bore,,,,,
-1295,303,Tool nozzle,103,make,9,37,108,+y,5,0.6,no,bore,,,,,
-1296,303,Tool nozzle,103,make,9,37.6,108,+y,5,0.4,no,bore,,,,,
+1292,303,Tool nozzle,103,make,9,30.75,108,+y,5,3.75,no,bore,,,,,
+1293,303,Tool nozzle,103,make,9,34.5,108,+y,5,0.37,no,bore,,,,,
+1294,303,Tool nozzle,103,make,9,34.87,108,+y,5,2.13,no,bore,,,,,
+1295,303,Tool nozzle,103,make,9,37,108,+y,5,0.5,no,bore,,,,,
+1296,303,Tool nozzle,103,make,9,37.5,108,+y,5,0.5,no,bore,,,,,
 1297,303,Tool nozzle,103,make,80,0,108,+y,8.2,16,no,bore,,,,,"free for Tool hose, 0.2 play"
 1298,303,Tool nozzle,103,make,80,16,108,+y,5.5,9.25,no,bore,,,,,
-1299,303,Tool nozzle,103,make,80,25.25,108,+y,5.5,1.25,no,bore,,,,,
-1300,303,Tool nozzle,103,make,80,26.5,108,+y,5.5,1.5,no,bore,,,,,
+1299,303,Tool nozzle,103,make,80,25.25,108,+y,5.5,1.35,no,bore,,,,,
+1300,303,Tool nozzle,103,make,80,26.6,108,+y,5.5,1.4,no,bore,,,,,
 1301,303,Tool nozzle,103,make,80,28,108,+y,5.5,2,no,bore,,,,,
 1302,303,Tool nozzle,103,make,80,30,108,+y,5.5,0.7,no,bore,,,,,
-1303,303,Tool nozzle,103,make,23,28,108,0 0.4226 -0.9063,3.3,12.93,yes,bore,,,,,
-1304,303,Tool nozzle,103,make,9.7,36,106.95,-0.2079 0 -0.9781,3.2,28,no,bore,,,,,
+1303,303,Tool nozzle,103,make,23,28,108,0 0.4226 -0.9063,3.1,12.93,yes,bore,,,,,
+1304,303,Tool nozzle,103,make,9.7,36,106.95,-0.2079 0 -0.9781,3,28,no,bore,,,,,

@@ -11,6 +11,8 @@ use crate::table::{Design, Row, num};
 
 const STEEL: f64 = 7.65e-6; // kg/mm³
 const HEAT: f64 = 460.0; // J/kgK of steel
+const STRIP: f64 = 62.0; // mm, width of the coil of the cell
+const WEB: f64 = 2.0; // mm of steel that stays between two sheets of the strip, design/Motors/src/program.py
 
 /// One kind of motor core.
 struct Core {
@@ -29,6 +31,7 @@ struct Core {
     wire: f64,
     seat: (f64, f64), // of a bearing: outside and width
     gap: f64,         // air between rotor and stator, at the corners of flat magnets
+    cups: (f64, f64), // of the rotor: how many, and the height of one. Between them lie the magnets
     row: Row,
 }
 
@@ -53,6 +56,7 @@ fn cores(d: &Design) -> Vec<Core> {
             wire: f("wire"),
             seat: (if &r["bearing"] == "608ZZ" { 22.0 } else { 16.0 }, f("bearing_wide")),
             gap: f("gap"),
+            cups: (2.0 * f("units"), f("cap")),
             row: r.clone(),
         });
     }
@@ -74,6 +78,7 @@ fn cores(d: &Design) -> Vec<Core> {
             wire: f("wire"),
             seat: (f("shaft") * 1.9, 4.0),
             gap: f("bore") - f("flat").hypot(f("block") / 2.0) - f("band"),
+            cups: (1.0, f("stack")),
             row: r.clone(),
         });
     }
@@ -81,10 +86,11 @@ fn cores(d: &Design) -> Vec<Core> {
 }
 
 impl Core {
-    /// Lengths of all lines that the laser follows in one layer, mm: one entry for each stretch between two corners.
-    fn lines(&self) -> Vec<f64> {
+    /// Lengths of all lines that the laser follows in a sheet of the stator and in one of the rotor, mm: one entry for each stretch between two corners.
+    fn lines(&self) -> [Vec<f64>; 2] {
         let ring = |r: f64| vec![2.0 * PI * r / 8.0; 8];
         let mut all = if self.round { ring(self.half) } else { vec![2.0 * self.half; 4] };
+        let mut core = ring(self.row.f("shaft") / 2.0);
         // slots: two sides, the bottom and the two inner edges
         let arc = |r: f64| 2.0 * PI * r / self.slots - self.tooth;
         for _ in 0..self.slots as usize {
@@ -98,20 +104,36 @@ impl Core {
             let wide = 2.0 * PI * self.bore / self.row.f("pairs") / 2.0;
             all.extend(vec![wide; (2.0 * a) as usize]);
             all.extend(vec![deep; (2.0 * a) as usize]);
-            all.extend(vec![wide; (2.0 * b) as usize]);
-            all.extend(vec![deep; (2.0 * b) as usize]);
+            core.extend(vec![wide; (2.0 * b) as usize]);
+            core.extend(vec![deep; (2.0 * b) as usize]);
         } else {
             all.extend(vec![2.0 * PI * self.bore / self.slots * 0.8; self.slots as usize]);
             let sides = self.row.f("poles") * self.row.f("split");
-            all.extend(vec![2.0 * self.rotor * (PI / sides).tan(); sides as usize]);
+            core.extend(vec![2.0 * self.rotor * (PI / sides).tan(); sides as usize]);
         }
-        all.extend(ring(self.row.f("shaft") / 2.0));
         all.extend(vec![2.5; 16]); // four screw holes
-        all
+        [all, core]
     }
 
     fn sheets(&self, sheet: f64) -> f64 {
         (self.stack * 0.96 / sheet).round()
+    }
+
+    /// Sheets of the rotor, counted like design/Control/jobs.py: a cup is full when one sheet more would miss its height by more than half a sheet.
+    fn rotor_sheets(&self, sheet: f64) -> f64 {
+        let (cups, high) = self.cups;
+        if cups < 2.0 {
+            return self.sheets(sheet);
+        }
+        let one = sheet / 0.96;
+        (((high / one - 0.5).floor() + 1.0).max(1.0) * cups).min(self.sheets(sheet))
+    }
+
+    /// Length of strip for one motor, mm. After each sheet of the stator comes one of the rotor, until the rotor has all of its own.
+    fn strip(&self, sheet: f64) -> f64 {
+        let (all, core) = (self.sheets(sheet), self.rotor_sheets(sheet));
+        let wide = if self.row.has("flat") { self.row.f("flat") } else { self.rotor }; // the core of flat magnets is smaller
+        core * 2.0 * (self.half + wide + WEB) + (all - core) * (2.0 * self.half + WEB)
     }
 
     /// Area of the stator and of the rotor in the press, mm².
@@ -125,14 +147,15 @@ impl Core {
     }
 }
 
-/// Steel in mm³ that one motor of each kind leaves in the scrap drawer: strip of 62 mm less its sheets, and the bad motors.
+/// Steel in mm³ that one motor of each kind leaves in the scrap drawer: its strip less its sheets, and the bad motors.
 pub fn waste(d: &Design) -> Vec<(String, f64)> {
     let p = |n: &str| process(d, n);
     (cores(d).iter())
         .map(|c| {
-            let strip = 62.0 * (2.0 * c.half + 2.0);
-            let kept: f64 = c.area().iter().sum();
-            (c.name.clone(), (strip - kept) * p("sheet") * c.sheets(p("sheet")) * (1.0 + p("scrap")))
+            let t = p("sheet");
+            let [stator, rotor] = c.area();
+            let kept = stator * c.sheets(t) + rotor * c.rotor_sheets(t);
+            (c.name.clone(), (STRIP * c.strip(t) - kept) * t * (1.0 + p("scrap")))
         })
         .collect()
 }
@@ -154,6 +177,46 @@ fn core_of<'a>(all: &'a [Core], made: &str) -> &'a Core {
     exact.or_else(start).unwrap_or_else(|| panic!("no core for {made}"))
 }
 
+/// °C of a stator so many seconds after the oven, in still air: the air that rises along it, and radiation. Heat that goes into the ring below it
+/// is not counted. design/Motors/src/cooling.py calculates the time with that ring too, and takes the longer one.
+fn cooled(d: &Design, c: &Core, kg: f64, seconds: f64) -> f64 {
+    let p = |n: &str| process(d, n);
+    let (air, half, high, bore) = (p("cell_C"), c.half * 1e-3, c.stack * 1e-3, c.bore * 1e-3);
+    let face = if c.round { PI * half * half } else { 4.0 * 0.97 * half * half };
+    let side = if c.round { 2.0 * PI * half * high } else { 8.0 * half * high };
+    let skin = side + 0.6 * 2.0 * (face - PI * bore * bore) + PI * bore * high;
+    let mut warm = p("bond_C") - air;
+    for _ in 0..seconds as usize {
+        let (a, b) = (air + 273.15, air + 273.15 + warm);
+        let film = 1.42 * (warm.max(0.01) / high).powf(0.25) + p("skin_e") * 5.67e-8 * (a * a + b * b) * (a + b);
+        warm -= film * skin * warm / (kg * 490.0);
+    }
+    air + warm
+}
+
+/// Seconds that the program lets the stator of this core cool on the grinding table.
+fn cooling(d: &Design, c: &Core) -> f64 {
+    let list = d.rows("Motors/data/cooling.csv");
+    list.iter().find(|r| r["motor"] == *c.name).unwrap_or_else(|| panic!("how long does {} cool?", c.name)).f("seconds")
+}
+
+/// Mass of the stator before it is wound.
+fn stator_kg(d: &Design, c: &Core) -> f64 {
+    (d.rows("Motors/data/pieces.csv").iter())
+        .filter(|r| r["motor"].trim_end_matches('B') == c.name && &r["piece"] == "stator")
+        .map(|r| r.f("kg"))
+        .fold(0.0, f64::max)
+}
+
+/// The list of moves for this core. One with a brake stands for both.
+fn program_of(d: &Design, c: &Core) -> String {
+    let moves = d.rows("Motors/data/moves.csv");
+    [format!("{}B", c.name), c.name.clone()]
+        .into_iter()
+        .find(|n| moves.iter().any(|r| &r["motor"] == n))
+        .unwrap_or_else(|| panic!("nobody wrote the moves of {}", c.name))
+}
+
 /// Seconds at each station for one motor.
 #[derive(Clone, Default, Debug)]
 struct Work {
@@ -164,21 +227,24 @@ struct Work {
     wind: f64,
     join: f64,
     test: f64,
-    hand: f64, // one way of the hand
+    hand: f64,    // one way of the hand
+    joined: bool, // by the cell. The others get their rotor from a person on the bench
 }
 
 fn work(d: &Design, cell: &Cell, c: &Core) -> Work {
     let p = |n: &str| process(d, n);
-    let program = [format!("{}B", c.name), c.name.clone()]
-        .into_iter()
-        .find(|n| d.rows("Motors/data/moves.csv").iter().any(|r| &r["motor"] == n))
-        .unwrap_or_else(|| panic!("nobody wrote the moves of {}", c.name));
-    let t = timing(cell, d, &program);
+    let program = program_of(d, c);
+    let (t, moves) = (timing(cell, d, &program), d.rows("Motors/data/moves.csv"));
     let of = |n: &str| t.get(n).copied().unwrap_or(0.0);
+    let count = |fits: &dyn Fn(&Row) -> bool| moves.iter().filter(|r| r["motor"] == *program && fits(r)).count();
+    // A person puts a small motor together on the bench. Its test is a list of its own
+    let bench = timing(cell, d, &format!("test {}", c.name)).get("test").copied().unwrap_or(0.0);
     let axis = |n: &str| cell.pace(n);
     let (v, a) = axis("Cut Y");
     let v = v.min(speed_of_laser(d));
-    let lines: f64 = c.lines().iter().map(|l| seconds(*l, v, a)).sum::<f64>() + 8.0 * p("pierce_s");
+    // the list shows one sheet for each pile: stator, rotor, and the next cup of the rotor
+    let each = of("cut") / count(&|r| &r["what"] == "strip moves on") as f64 + 4.0 * p("pierce_s");
+    let [all, core] = c.lines().map(|q| q.iter().map(|l| seconds(*l, v, a)).sum::<f64>() + each);
     let grind = |r: f64| 2.0 * PI * r * c.stack * p("grind_stock") / p("grind_mm3_s");
     let head = d
         .rows("Motors/data/pieces.csv")
@@ -189,20 +255,17 @@ fn work(d: &Design, cell: &Cell, c: &Core) -> Work {
     let ((zv, za), (cv, ca)) = (axis("Wind Z"), axis("Wind C"));
     // each turn: twice through a slot, twice round the end of the tooth
     let turn = 2.0 * seconds(c.stack + 2.0 * head + 4.0, zv, za) + 2.0 * seconds(360.0 / c.slots, cv, ca);
-    let visits = d
-        .rows("Motors/data/moves.csv")
-        .iter()
-        .filter(|r| r["motor"] == *program && (&r["act"] == "take" || &r["act"] == "put"))
-        .count();
+    let visits = count(&|r| &r["act"] == "take" || &r["act"] == "put");
     Work {
-        cut: c.sheets(p("sheet")) * (lines + of("cut")),
+        cut: c.sheets(p("sheet")) * all + c.rotor_sheets(p("sheet")) * core,
         press: [0, 1].map(|_| through(d, c.stack) + p("bond_hold_s") + of("press") / 2.0),
         coat: p("dip_s") + p("cure_s") + of("coat") + of("strip"),
-        grind: [grind(c.bore) + of("grind"), grind(c.rotor) + of("grind")],
+        grind: [cooling(d, c) + p("grind_hand_s") + grind(c.bore) + of("grind"), grind(c.rotor) + of("grind")],
         wind: c.turns * turn + c.slots * 6.0 + of("wind"),
         join: of("join") + p("glue_s") + 120.0,
-        test: p("test_s") + of("test"),
+        test: p("test_s") + of("test") + bench,
         hand: of("runner") / visits as f64 * 2.0,
+        joined: count(&|r| &r["what"] == "driver over a screw") > 0,
     }
 }
 
@@ -213,13 +276,14 @@ fn speed_of_laser(d: &Design) -> f64 {
 }
 
 /// Plays the whole set through the stations. A station stays taken until the hand has fetched the piece.
-/// Returns the days and the share of the time in which each station works.
-fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> (f64, Vec<(&'static str, f64)>, f64) {
+/// first: no rotor is in hand yet. Then the first motor of each kind that the cell joins waits a day until the glue of its rotor holds.
+/// Later sets begin with the rotors that the one before has left. Returns the days and the share of the time in which each station works.
+fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool) -> (f64, Vec<(&'static str, f64)>, f64) {
     const NAMES: [&str; 8] = ["cut", "press", "coat", "grind", "wind", "join", "test", "hand"];
-    let mut jobs: Vec<&str> = vec![];
+    let mut jobs: Vec<(&str, &str)> = vec![]; // core and kind
     let list = d.rows("Motors/inputs/replaces.csv");
     for r in list.iter() {
-        jobs.extend(vec![core_of(all, &r["made"]).name.as_str(); r.f("pieces") as usize]);
+        jobs.extend(vec![(core_of(all, &r["made"]).name.as_str(), &r["made"]); r.f("pieces") as usize]);
     }
     let good = jobs.len() as f64;
     let more = (good * process(d, "scrap")).ceil() as usize;
@@ -228,8 +292,12 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> (f64, Vec<(&
     let mut busy = [0.0f64; 8];
     let mut hand: Vec<(f64, f64)> = vec![]; // when it is on its way, in order
     let mut end = 0.0f64;
-    for j in &jobs {
-        let w = &works[*j];
+    let glue = process(d, "rotor_glue_h") / 24.0 * process(d, "hours_a_day") * 3600.0;
+    let mut glued: Vec<&str> = vec![];
+    for (core, kind) in &jobs {
+        let w = &works[*core];
+        // no stack waits hot: it goes into the press when oven and grinding table will be free for it, design/Control/shop.py
+        let early = free[2].max(free[3] - w.coat - w.hand) - w.press[0] - w.hand;
         // carries a piece from one station to the next: both have to be free, and the hand uses its first gap
         let mut go = |from: usize, to: usize, ready: f64, takes: f64| -> f64 {
             let mut start = ready.max(free[to]);
@@ -247,12 +315,16 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> (f64, Vec<(&
             free[to]
         };
         let cut = go(0, 0, 0.0, w.cut);
-        let s = go(0, 1, cut, w.press[0]);
+        let s = go(0, 1, cut.max(early), w.press[0]);
         let s = go(1, 2, s, w.coat);
         let r = go(0, 1, cut, w.press[1]);
-        let r = go(1, 5, r, process(d, "glue_s"));
-        let r = go(5, 3, r, w.grind[1]);
+        let mut r = go(1, 5, r, process(d, "glue_s"));
+        if first && w.joined && !glued.contains(kind) {
+            glued.push(*kind);
+            r += glue;
+        }
         let s = go(2, 3, s, w.grind[0]);
+        let r = go(5, 3, r, w.grind[1]); // after the stator, as in the list
         let s = go(3, 4, s, w.wind);
         let m = go(4, 5, s.max(r), w.join);
         let t = go(5, 6, m, w.test);
@@ -270,7 +342,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
     let mut out = tools(d, &cell, &all);
     out.extend(heat(d, &all, &works));
     out.extend(winding(d, &all));
-    let (days, share, good) = set(d, &all, &works);
+    let (days, share, good) = set(d, &all, &works, false);
+    let (first, ..) = set(d, &all, &works, true);
     let text: Vec<String> = share.iter().map(|(n, s)| format!("{n} {:.0} %", s * 100.0)).collect();
     out.push(
         most(
@@ -280,8 +353,11 @@ pub fn run(d: &Design) -> Vec<Finding> {
             "days",
             p("days_goal"),
         )
-        .worst(format!("{good:.0} motors. Time in use: {}", text.join(", ")))
-        .basis("computed cutting, heating, grinding and winding times, moves of data/moves.csv")
+        .worst(format!(
+            "{good:.0} motors. Time in use: {}. The first set takes {first:.1} days, because the first rotor of each kind waits a day for its glue",
+            text.join(", ")
+        ))
+        .basis("computed cutting, heating, cooling, grinding and winding times, moves of data/moves.csv")
         .note("Nobody has timed a real step. The laser of a finished machine cuts corners faster or slower"),
     );
     out.extend(price(d, &all));
@@ -447,13 +523,11 @@ fn focus(d: &Design) -> f64 {
 fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding> {
     let p = |n: &str| process(d, n);
     let (mut cold, mut slow, mut heater) = (Worst::least(), Worst::most(), Worst::least());
-    let pieces = d.rows("Motors/data/pieces.csv");
+    let mut warm = Worst::most();
     for c in all {
-        let kg = pieces
-            .iter()
-            .filter(|r| r["motor"].trim_end_matches('B') == c.name && &r["piece"] == "stator")
-            .map(|r| r.f("kg"))
-            .fold(0.0, f64::max);
+        let kg = stator_kg(d, c);
+        let rest = cooling(d, c);
+        warm.see(cooled(d, c, kg, rest), format!("{} after {:.0} minutes", c.name, rest / 60.0));
         // from the press over the strip nest to the powder: three ways of the hand
         let skin = (2.0 * PI * (c.half + c.bore) * c.stack + 2.0 * c.area()[0]) * 1e-6;
         let rate = p("cool_W_m2K") * skin / (kg * HEAT);
@@ -475,6 +549,16 @@ fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding
         )
         .worst(cold.at)
         .basis("cooling in still air with 20 W/m²K. The stack leaves the press with the temperature of its plates"),
+        most(
+            "motormaking.grind_heat",
+            "Warmest stator when the wheel comes to its bore",
+            warm.value(),
+            "°C",
+            p("grind_C"),
+        )
+        .worst(warm.at)
+        .basis("rising air and radiation, no heat into the ring below it. Air of the cell at 25 °C, time of data/cooling.csv")
+        .note("Nobody has measured it. A stator ground at 200 °C has a bore that is 0.01 to 0.04 mm too small when it is cold"),
         most("motormaking.plates", "Hot plates of the press", p("plate_C"), "°C", 230.0)
             .worst(format!(
                 "slowest stack {} is warm through after {:.0} minutes",
@@ -587,8 +671,7 @@ fn money(d: &Design, all: &[Core]) -> Money {
     let replaces = d.rows("Motors/inputs/replaces.csv");
     for r in replaces.iter().filter(|r| !own_units.contains(&&r["kind"])) {
         let (n, c) = (r.f("pieces"), core_of(all, &r["made"]));
-        // the strip is 72 mm wide, one blank for the stator and one for the rotor behind each other
-        let strip = c.sheets(p("sheet")) * 72.0 * (2.0 * c.half + 2.0 * c.bore + 6.0) * p("sheet") * STEEL;
+        let strip = STRIP * c.strip(p("sheet")) * p("sheet") * STEEL;
         let wire = own.iter().find(|m| m["motor"] == *c.name).map_or(f64::NAN, |m| m.f("copper_g")) * 1.15 / 1000.0;
         let row = parts.iter().find(|q| q["made"] == r["made"]).unwrap_or_else(|| panic!("no parts of {}", &r["made"]));
         let rest: f64 =
@@ -671,9 +754,10 @@ pub fn show(d: &Design) {
     for c in cores(d) {
         let w = work(d, &cell, &c);
         println!(
-            "{:5}{:4.0} sheets  cut {:5.1}  press {:4.1} + {:4.1}  coat {:4.1}  grind {:4.1} + {:4.1}  wind {:5.1}  join {:4.1}  test {:3.1} min, hand {:3.0} s a way",
+            "{:5}{:4.0} + {:3.0} sheets  cut {:5.1}  press {:4.1} + {:4.1}  coat {:4.1}  grind {:4.1} + {:4.1}  wind {:5.1}  join {:4.1}  test {:3.1} min, hand {:3.0} s a way",
             c.name,
             c.sheets(process(d, "sheet")),
+            c.rotor_sheets(process(d, "sheet")),
             w.cut / 60.0,
             w.press[0] / 60.0,
             w.press[1] / 60.0,
@@ -703,16 +787,25 @@ mod tests {
         let d = Design::here();
         let (cell, all) = (Cell::read(&d), cores(&d));
         let works: BTreeMap<String, Work> = all.iter().map(|c| (c.name.clone(), work(&d, &cell, c))).collect();
-        let (_, share, _) = set(&d, &all, &works);
+        let (days, share, _) = set(&d, &all, &works, false);
         assert!(share.iter().all(|s| s.1 > 0.0 && s.1 <= 1.0), "{share:?}");
+        // the glue of the first rotors: a day for each kind that the cell joins, a little less because other work goes on
+        let list = d.rows("Motors/inputs/replaces.csv");
+        let mut kinds: Vec<&str> =
+            list.iter().map(|r| &r["made"]).filter(|m| works[&core_of(&all, m).name].joined).collect();
+        kinds.sort_unstable();
+        kinds.dedup();
+        let more = set(&d, &all, &works, true).0 - days;
+        assert!(more > 0.8 * kinds.len() as f64 && more <= kinds.len() as f64, "{more} days for {kinds:?}");
     }
 
     #[test]
     fn the_laser_goes_round_the_square_sheet_of_the_42_mm_motor() {
         let all = cores(&Design::here());
         let m = core_of(&all, "M42B");
-        let outside: f64 = m.lines()[..4].iter().sum();
+        let outside: f64 = m.lines()[0][..4].iter().sum();
         assert!((outside - 4.0 * 42.3).abs() < 0.01);
+        assert_eq!((m.sheets(0.35), m.rotor_sheets(0.35)), (75.0, 64.0)); // as design/Control/jobs.py counts them
         assert_eq!(core_of(&all, "A15L").name, "M15L");
         assert_eq!(core_of(&all, "M36P").name, "M36");
     }

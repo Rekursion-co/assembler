@@ -27,3 +27,5 @@ spring of the tail centre,1,0.5,cell,"guess: 60 N pressed by 6 mm, on a shank of
 bearing 688 pair of the tail idler,1,0.6,cell,similar: the price of the bearing 688 pair in inputs/prices.csv
 "PU hose 12 x 8, 5 m",1,7.98,cell,"exact: IT-009970, 12 mm outside, 8 mm inside, EUR 7.00 with tax. The wheel needs 2.5 m. https://it-tronics.de/en/compressed-air-hose-pu-i-8-12mm-i-5m-i-polyurethane-i-flexible-abrasion-resistant-i-mechanical-engineering-pneumatic-systems-workshop-automation read in a search result, seen 31 December 2026"
 hose tail G1/4 for 8 mm,1,2,cell,"guess: brass, outside thread G1/4, tail for a hose of 8 mm inside, with a clamp. No price seen, assumption"
+"hose tail G3/4 for the coolant filter, one for 6 mm and one for 8 mm",2,3.5,cell,"guess: plastic or brass, outside thread G3/4 for the housing of the filter, with clamps. Look at the thread of the housing that was bought first. No price seen, assumption"
+"PU hose 4 x 2.5, 5 m",1,4,cell,"guess: seal air from the tank of the motor cell to valve, throttle and spindle. No price seen, assumption"

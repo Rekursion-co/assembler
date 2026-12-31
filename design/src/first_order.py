@@ -395,18 +395,22 @@ def motors(B):
     good = 1 + pc['scrap']
 
     def of(mk):
-        """kg of strip and of wire for one motor."""
+        """kg of strip and of wire for one motor. The strip as the motor cell feeds it, Motors/src/program.py: 2 mm stay between two sheets, and the rotor of a step motor needs fewer than the stator."""
         nm = mk.replace('A15', 'M15')
         c = nm if nm in step or nm in round_ else next(k for k in [*step, *round_] if len(nm) == len(k) + 1 and nm.startswith(k))  # fmt: skip
         if c in step:
             q = step[c]
-            half, stack, bore = f(q['half']), f(q['units']) * (2 * f(q['cap']) + f(q['apart'])), f(q['rotor']) + f(q['gap'])  # fmt: skip
+            half, stack, core = f(q['half']), f(q['units']) * (2 * f(q['cap']) + f(q['apart'])), f(q['rotor'])
+            cups, cup = 2 * f(q['units']), f(q['cap'])
         else:
             q = round_[c]
-            half, stack, bore = f(q['half']), f(q['stack']), f(q['bore'])
+            half, stack, core = f(q['half']), f(q['stack']), f(q['flat'])
+            cups, cup = 1, 0.0
         t = pc['sheet']
-        strip = round(stack * 0.96 / t) * 72 * (2 * half + 2 * bore + 6) * t * 7.65e-6
-        return strip, f(own[c]['copper_g']) * 1.15 / 1000 if c in own else 0.0
+        n = round(stack * 0.96 / t)
+        inner = n if cups < 2 else min(n, cups * (math.floor(cup / (t / 0.96) - 0.5) + 1))
+        long_ = inner * 2 * (half + core + 2) + (n - inner) * (2 * half + 2)
+        return 62 * long_ * t * 7.65e-6, f(own[c]['copper_g']) * 1.15 / 1000 if c in own else 0.0
 
     count = C.Counter()
     for (mk, kind, pl), n in need.items():
@@ -414,7 +418,7 @@ def motors(B):
     every = count + cellneed  # the motor cell makes those of the other cells too, so their parts come with the same lines
     S = {k: sum(n * good * of(mk)[j] for mk, n in every.items()) for j, k in enumerate(('strip', 'wire'))}
     who = ', '.join(f'{say(n)} x {mk}' for mk, n in every.items())
-    text = dict(strip=('steel strip with bonding varnish, 0.35 mm', '72 mm wide'), wire=('enamelled copper wire', '0.17 to 0.8 mm, amounts by size in design/Motors/inputs'))  # fmt: skip
+    text = dict(strip=('steel strip with bonding varnish, 0.35 mm', '62 mm wide, slit without burr, on a coil of 300 mm outside and 150 mm inside: 24 kg at most'), wire=('enamelled copper wire', '0.17 to 0.8 mm, amounts by size in design/Motors/inputs'))  # fmt: skip
     src = {r['item']: r['source'] for r in table(M + 'inputs/material.csv')}
     for k, kg in S.items():
         B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note='for the motors of the line and of the other cells')  # fmt: skip

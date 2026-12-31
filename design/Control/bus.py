@@ -216,6 +216,10 @@ class Bus:
         elif s.servo(k) and s.chain.d[k].free in ('free', 'whole'):
             s.chain.place(k, z, None, s.chain.d[k].per)
 
+    def passed(s, k):
+        """The home switch of this axis has been off for a tenth of a second: far enough past it, also when its contact bounces."""
+        return s.chain.d[k].gone * CYCLE > 0.1
+
     def unsure(s, k):
         return k in s.ref and not s.chain.d[k].sure
 

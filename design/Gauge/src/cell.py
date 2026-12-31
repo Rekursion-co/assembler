@@ -335,7 +335,7 @@ def wrist(c, car):
 def gripper(c):
     """Two jaws on one screw with a left and a right thread. They open to 162 mm."""
     m, z1, z0 = 'C', 1679.0, 1669.0
-    p = c.add('Gripper plate', m, box(XC - 121, XC + 121, YC - 18, YC + 38, z0, z1), 'mill', AL, cut=[rod('z', XC, YC, 12.5, z0 - 1, z1 + 1), box(XC - 3.5, XC + 3.5, YC + 11, YC + 20, 1674, z1 + 1), box(XC - 3.5, XC + 97, YC + 13, YC + 20, 1674, z1 + 1)], note='the groove above leads the wires to the grip motor')  # fmt: skip
+    p = c.add('Gripper plate', m, box(XC - 121, XC + 121, YC - 18, YC + 38, z0, z1), 'mill', AL, cut=[rod('z', XC, YC, 12.5, z0 - 1, z1 + 1), box(XC - 3.5, XC + 3.5, YC + 11, YC + 20, 1674, z1 + 1), box(XC - 3.5, XC + 97, YC + 13, YC + 20, 1674, z1 + 1), box(XC + 95.5, XC + 122, YC + 3.5, YC + 39, z1 - 0.5, z1 + 1)], note='the groove above leads the wires to the grip motor, which stands over a pocket 0.5 deep')  # fmt: skip
     c.hold(p, 'Wrist shaft', 'glued with retaining compound, bore 25 H7/h6, and two pins 3 x 10 in the joint')
     for x in (XC - 12.5, XC + 12.5):  # half in the shaft, half in the plate, drilled together when the glue is hard
         for n in (p, 'Wrist shaft'):

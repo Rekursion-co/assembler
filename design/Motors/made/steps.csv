@@ -4,7 +4,7 @@ M42,15,hand in the cell,"Part the pile of the rotor where it steps to the side. 
 M42,20,cell: press,Bond the stator,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s",height 27.2 +0.1/-0.2,0
 M42,30,cell: coat,"Dip the hot stack into epoxy powder, then cure it",epoxy powder for motors,"6 s, then 30 minutes over 165 °C","P13: 0.2 to 0.4 on the edges of the slots, 500 V holds",0
 M42,35,hand in the cell,Scrape the epoxy off both rims where the caps sit and drill the four holes free,"scraper, drill 3.2",bare steel outside of the coils,a straight edge does not rock on the rim. Epoxy here makes the motor 0.5 longer and takes the force off the wave washer. The cell stops for it on the grinding table,3
-M42,37,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand,1
+M42,37,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand,1
 M42,40,cell: grind,Grind the bore,CBN wheel of this motor,0.05 on the radius,plug gauge 25.92 +0.010/0,0
 M42,50,cell: wind,"Wind eight coils, 22 turns each",wire 0.53 with the brake of the cell at 8.6 N,"coils 1 3 5 7 are phase A, 2 4 6 8 phase B. Neighbours of one phase turn the other way round","P14: 0.516 ohm for a phase within 8 %, coil heads below 4.41, 500 V to the steel",0
 M42,60,cell: press,Bond the cups of the rotor,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s","each cup 6 high within 0.2. Part them at the foils, the foils are used again",0
@@ -27,7 +27,7 @@ M42B,15,hand in the cell,"Part the pile of the rotor where it steps to the side.
 M42B,20,cell: press,Bond the stator,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s",height 27.2 +0.1/-0.2,0
 M42B,30,cell: coat,"Dip the hot stack into epoxy powder, then cure it",epoxy powder for motors,"6 s, then 30 minutes over 165 °C","P13: 0.2 to 0.4 on the edges of the slots, 500 V holds",0
 M42B,35,hand in the cell,Scrape the epoxy off both rims where the caps sit and drill the four holes free,"scraper, drill 3.2",bare steel outside of the coils,a straight edge does not rock on the rim. Epoxy here makes the motor 0.5 longer and takes the force off the wave washer. The cell stops for it on the grinding table,3
-M42B,37,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand,1
+M42B,37,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand,1
 M42B,40,cell: grind,Grind the bore,CBN wheel of this motor,0.05 on the radius,plug gauge 25.92 +0.010/0,0
 M42B,50,cell: wind,"Wind eight coils, 22 turns each",wire 0.53 with the brake of the cell at 8.6 N,"coils 1 3 5 7 are phase A, 2 4 6 8 phase B. Neighbours of one phase turn the other way round","P14: 0.516 ohm for a phase within 8 %, coil heads below 4.41, 500 V to the steel",0
 M42B,60,cell: press,Bond the cups of the rotor,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s","each cup 6 high within 0.2. Part them at the foils, the foils are used again",0
@@ -54,7 +54,7 @@ M42P,15,hand in the cell,"Part the pile of the rotor where it steps to the side.
 M42P,20,cell: press,Bond the stator,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s",height 10 +0.1/-0.2,0
 M42P,30,cell: coat,"Dip the hot stack into epoxy powder, then cure it",epoxy powder for motors,"6 s, then 30 minutes over 165 °C","P13: 0.2 to 0.4 on the edges of the slots, 500 V holds",0
 M42P,35,hand in the cell,Scrape the epoxy off both rims where the caps sit and drill the four holes free,"scraper, drill 3.2",bare steel outside of the coils,a straight edge does not rock on the rim. Epoxy here makes the motor 0.5 longer and takes the force off the wave washer. The cell stops for it on the grinding table,3
-M42P,37,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 20",0.5 Nm,the plug slides in and out by hand,1
+M42P,37,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 20",0.5 Nm,the plug slides in and out by hand,1
 M42P,40,cell: grind,Grind the bore,CBN wheel of this motor,0.05 on the radius,plug gauge 25.92 +0.010/0,0
 M42P,50,cell: wind,"Wind eight coils, 50 turns each",wire 0.35 with the brake of the cell at 4.2 N,"coils 1 3 5 7 are phase A, 2 4 6 8 phase B. Neighbours of one phase turn the other way round","P14: 1.458 ohm for a phase within 8 %, coil heads below 4.41, 500 V to the steel",0
 M42P,60,cell: press,Bond the cups of the rotor,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s","each cup 4.2 high within 0.2. Part them at the foils, the foils are used again",0
@@ -77,7 +77,7 @@ M57,15,hand in the cell,"Part the pile of the rotor where it steps to the side. 
 M57,20,cell: press,Bond the stator,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s",height 52.4 +0.1/-0.2,0
 M57,30,cell: coat,"Dip the hot stack into epoxy powder, then cure it",epoxy powder for motors,"6 s, then 30 minutes over 165 °C","P13: 0.2 to 0.4 on the edges of the slots, 500 V holds",0
 M57,35,hand in the cell,Scrape the epoxy off both rims where the caps sit and drill the four holes free,"scraper, drill 3.2",bare steel outside of the coils,a straight edge does not rock on the rim. Epoxy here makes the motor 0.5 longer and takes the force off the wave washer. The cell stops for it on the grinding table,3
-M57,37,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 60",0.5 Nm,the plug slides in and out by hand,1
+M57,37,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 60",0.5 Nm,the plug slides in and out by hand,1
 M57,40,cell: grind,Grind the bore,CBN wheel of this motor,0.05 on the radius,plug gauge 37.14 +0.010/0,0
 M57,50,cell: wind,"Wind eight coils, 33 turns each",wire 0.53 with the brake of the cell at 8.6 N,"coils 1 3 5 7 are phase A, 2 4 6 8 phase B. Neighbours of one phase turn the other way round. 2 wires side by side","P14: 0.344 ohm for a phase within 8 %, coil heads below 5.76, 500 V to the steel",0
 M57,60,cell: press,Bond the cups of the rotor,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s","each cup 12.1 high within 0.2. Part them at the foils, the foils are used again",0
@@ -100,7 +100,7 @@ M57B,15,hand in the cell,"Part the pile of the rotor where it steps to the side.
 M57B,20,cell: press,Bond the stator,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s",height 52.4 +0.1/-0.2,0
 M57B,30,cell: coat,"Dip the hot stack into epoxy powder, then cure it",epoxy powder for motors,"6 s, then 30 minutes over 165 °C","P13: 0.2 to 0.4 on the edges of the slots, 500 V holds",0
 M57B,35,hand in the cell,Scrape the epoxy off both rims where the caps sit and drill the four holes free,"scraper, drill 3.2",bare steel outside of the coils,a straight edge does not rock on the rim. Epoxy here makes the motor 0.5 longer and takes the force off the wave washer. The cell stops for it on the grinding table,3
-M57B,37,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 60",0.5 Nm,the plug slides in and out by hand,1
+M57B,37,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 60",0.5 Nm,the plug slides in and out by hand,1
 M57B,40,cell: grind,Grind the bore,CBN wheel of this motor,0.05 on the radius,plug gauge 37.14 +0.010/0,0
 M57B,50,cell: wind,"Wind eight coils, 33 turns each",wire 0.53 with the brake of the cell at 8.6 N,"coils 1 3 5 7 are phase A, 2 4 6 8 phase B. Neighbours of one phase turn the other way round. 2 wires side by side","P14: 0.344 ohm for a phase within 8 %, coil heads below 5.76, 500 V to the steel",0
 M57B,60,cell: press,Bond the cups of the rotor,2.6 kN with plates at 225 °C,"until the middle has 200 °C, then 300 s","each cup 12.1 high within 0.2. Part them at the foils, the foils are used again",0
@@ -125,7 +125,7 @@ M57B,210,hand,Cover on,screws M2 or silicone,,,1
 A15,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,69 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 A15,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 25 +0.1/-0.2,0
 A15,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
-A15,35,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
+A15,35,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
 A15,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 8 +0.015/0,0
 A15,50,cell: wind,"Wind six coils, 14 turns each",wire 0.2 with the brake of the cell at 1.4 N,three phases in star,0.902 ohm for a phase within 8 %,0
 A15,60,hand,"Glue the block magnets on the core, 3 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
@@ -135,11 +135,11 @@ A15,80,hand,"Bush into the body, bearing 693ZZ on the screw and into its seat","
 A15,90,hand,"Two block magnets on top of the nut, 4.8 from middle to middle: north up on the one towards the front, south up on the other. Then nut and rod together, grease, onto the screw from the front","epoxy DP420, another magnet with its north face marked; grease NLGI 2","rod out by 30, then in","slides without jamming when the screw is turned by hand, and the magnets touch nothing",5
 A15,100,hand,"Stator, rear bearing, rear cap, four tie rods: the two upper ones stand lower, on the side where the drive board will lie",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
 A15,110,hand,"Magnet of the sensor on the end of the screw. Wires of the motor and cable onto the drive board, the board into its pocket with the parts to the motor, a drop of silicone at both ends, then the cover. Let it learn before the silicone is hard","epoxy DP420, neutral silicone, STLINK-V3MINIE for the program and for learning","electronics/A15/README.md, Fitting","the board stands nowhere out of the body. Place in 4 to 20 mA, place back 0 to 3.3 V",8
-A15,120,hand,"Run it in, then let it push 30 N on a scale, full way, 50 times","scale, bench supply set to 2 A at most",0.25 for the place,"current below 1.3 A (about 0.9 A at a friction of 0.15), stands still against 30 N without current. The screw rubs 15 % more or less, so this push does not find every weak motor. The winding of step 50 and the magnets of step 65 do",4
+A15,120,hand,"Run it in, then let it push 30 N on a scale, full way, 50 times","scale, bench supply set to 1.7 A at most",0.25 for the place,"current below 1.7 A, stands still against 30 N without current. The screw rubs 15 % more or less, so this push does not find every weak motor. The winding of step 50 and the magnets of step 65 do",4
 A15L,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 A15L,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
 A15L,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
-A15L,35,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
+A15L,35,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
 A15L,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 8 +0.015/0,0
 A15L,50,cell: wind,"Wind six coils, 9 turns each",wire 0.25 with the brake of the cell at 2.2 N,three phases in star,0.624 ohm for a phase within 8 %,0
 A15L,60,hand,"Glue the block magnets on the core, 7 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
@@ -149,12 +149,12 @@ A15L,80,hand,"Bush into the body, bearing 693ZZ on the screw and into its seat",
 A15L,90,hand,"Two block magnets on top of the nut, 4.8 from middle to middle: north up on the one towards the front, south up on the other. Then nut and rod together, grease, onto the screw from the front","epoxy DP420, another magnet with its north face marked; grease NLGI 2","rod out by 10, then in","slides without jamming when the screw is turned by hand, and the magnets touch nothing",5
 A15L,100,hand,"Stator, rear bearing, rear cap, four tie rods: the two upper ones stand lower, on the side where the drive board will lie",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
 A15L,110,hand,"Magnet of the sensor on the end of the screw. Wires of the motor and cable onto the drive board, the board into its pocket with the parts to the motor, a drop of silicone at both ends, then the cover. Let it learn before the silicone is hard","epoxy DP420, neutral silicone, STLINK-V3MINIE for the program and for learning","electronics/A15/README.md, Fitting","the board stands nowhere out of the body. Place in 4 to 20 mA, place back 0 to 3.3 V",8
-A15L,120,hand,"Run it in, then let it push 45 N on a scale, full way, 50 times","scale, bench supply set to 2 A at most",0.25 for the place,"current below 1.3 A (about 0.9 A at a friction of 0.15), stands still against 45 N without current. The screw rubs 15 % more or less, so this push does not find every weak motor. The winding of step 50 and the magnets of step 65 do",4
+A15L,120,hand,"Run it in, then let it push 45 N on a scale, full way, 50 times","scale, bench supply set to 1.7 A at most",0.25 for the place,"current below 1.7 A, stands still against 45 N without current. The screw rubs 15 % more or less, so this push does not find every weak motor. The winding of step 50 and the magnets of step 65 do",4
 M60,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
 M60,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M60,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M60,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
+M60,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
 M60,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 32.6 +0.015/0,0
 M60,60,cell: wind,"Wind the coils, 24 turns each",wire 0.67 with the brake of the cell at 12.5 N,three phases in star,0.127 ohm for a phase within 8 %,0
 M60,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø31.48,8
@@ -170,7 +170,7 @@ M60B,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each
 M60B,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
 M60B,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M60B,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M60B,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
+M60B,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
 M60B,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 32.6 +0.015/0,0
 M60B,60,cell: wind,"Wind the coils, 24 turns each",wire 0.67 with the brake of the cell at 12.5 N,three phases in star,0.127 ohm for a phase within 8 %,0
 M60B,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø31.48,8
@@ -187,7 +187,7 @@ M60F,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each
 M60F,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
 M60F,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M60F,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M60F,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
+M60F,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand,1
 M60F,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 29 +0.015/0,0
 M60F,60,cell: wind,"Wind the coils, 36 turns each",wire 0.71 with the brake of the cell at 13.7 N,three phases in star,0.024 ohm for a phase within 8 %,0
 M60F,70,hand,"Glue the block magnets on the core, 2 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø27.71,8
@@ -203,7 +203,7 @@ M36,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,33 sheets each,"
 M36,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 12 +0.1/-0.2,0
 M36,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M36,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M36,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 20",0.5 Nm,the plug slides in and out by hand,1
+M36,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 20",0.5 Nm,the plug slides in and out by hand,1
 M36,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 19.2 +0.015/0,0
 M36,60,cell: wind,"Wind the coils, 26 turns each",wire 0.5 with the brake of the cell at 7.8 N,three phases in star,0.266 ohm for a phase within 8 %,0
 M36,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø18.2,8
@@ -217,7 +217,7 @@ M20,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,44 sheets each,"
 M20,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 16 +0.1/-0.2,0
 M20,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M20,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M20,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 25",0.5 Nm,the plug slides in and out by hand,1
+M20,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 25",0.5 Nm,the plug slides in and out by hand,1
 M20,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 11.2 +0.015/0,0
 M20,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of the cell at 1.4 N,three phases in star,3.684 ohm for a phase within 8 %,0
 M20,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
@@ -230,7 +230,7 @@ M20,120,hand,"Let it run without a load on its own drive board: no-load current,
 M60S,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,123 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60S,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 45 +0.1/-0.2,0
 M60S,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
-M60S,35,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,4
+M60S,35,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 55",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,4
 M60S,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 29 +0.015/0,0
 M60S,50,cell: wind,"Wind the coils, 30 turns each",wire 0.8 with the brake of the cell at 16.2 N,three phases in star,0.007 ohm for a phase within 8 %,0
 M60S,60,hand,"Glue the block magnets on the core, 2 in a row, then wind the band of glass fibre","epoxy, 20 N of pull",24 hours,"outside at most Ø28.31. P19: 28,800 rpm in the closed steel box before use",25
@@ -239,7 +239,7 @@ M20A,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,44 sheets each,
 M20A,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 16 +0.1/-0.2,0
 M20A,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
 M20A,40,hand in the cell,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock. The cell stops for it on the grinding table,3
-M20A,45,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 25",0.5 Nm,the plug slides in and out by hand,1
+M20A,45,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 25",0.5 Nm,the plug slides in and out by hand,1
 M20A,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 11.2 +0.015/0,0
 M20A,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of the cell at 1.4 N,three phases in star,3.684 ohm for a phase within 8 %,0
 M20A,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
@@ -272,7 +272,7 @@ M36A,100,hand,"Test with water for the mill and lathe cell, with air for the gau
 A15G,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,69 sheets each,"P12: teeth within 0.02, burr below 0.03",0
 A15G,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 25 +0.1/-0.2,0
 A15G,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
-A15G,35,hand in the cell,"Set the cooled stator true on the ring of the grinding table: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
+A15G,35,hand in the cell,"The stator stands on the grinding table until it has 30 °C, the program waits for it. Hold a hand on it: as cold as the table. Then set it true on its ring: plug through the bore, two claws tight, plug out","centring plug and ring of this motor, claws M4 x 35",0.5 Nm,the plug slides in and out by hand. Scrape both rims bare before,2
 A15G,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 8 +0.015/0,0
 A15G,50,cell: wind,"Wind six coils, 14 turns each",wire 0.2 with the brake of the cell at 1.4 N,three phases in star,0.902 ohm for a phase within 8 %,0
 A15G,60,hand,"Glue the block magnets on the core, 3 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
@@ -290,7 +290,7 @@ M20G,20,hand,"Bearing on the worm, worm into the case from the side of the motor
 M20G,30,hand,"Motor on the case, the spigot of the worm glued into its hollow shaft, two screws",retaining compound 638 with activator,"0.25 Nm, turn the shaft while the screws are tightened",it turns freely after 24 hours,3
 M20G,40,hand,"Cut both bushes to 8, press them into case and lid",vice,flush,the shaft slides through both,2
 M20G,50,hand,"Wheel on its shaft, both into the case, grease on the teeth, lid, three screws","grease for plastic, NLGI 2",1.0 Nm,the shaft can be moved 0.1 to 0.3 along itself,3
-M20G,60,hand,"Frame of the drive board on motor and case. Break the strip, join both pieces with three wires of 60 mm. The resistor of 10 ohm sits in the wire P24, with a sleeve over it. The longer piece on the frame with its parts inwards, its end over the ring magnet; the other piece on the opposite face of the motor","neutral silicone, foam tape, STLINK-V3MINIE with the program m20g","electronics/A15/README.md, Fitting","it turns both ways, as the two wires are changed over",8
+M20G,60,hand,"Frame of the drive board on motor and case. Break the strip, join both pieces with three wires of 60 mm. The longer piece on the frame with its parts inwards, its end over the ring magnet; the other piece on the opposite face of the motor","neutral silicone, foam tape, STLINK-V3MINIE with the program m20g","electronics/A15/README.md, Fitting","it turns both ways, as the two wires are changed over",8
 M20G,70,hand,"Run it in for 10 minutes each way, then hang 1.7 kg on a drum of 12 mm","scale, drum","0.1 Nm, 60 rpm","it lifts, and it stands still for 10 minutes without current",5
 M20F,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,,1
 M20F,20,hand,"Cheek on the block of the label head, two countersunk screws from the side where the motor will stand",,0.6 Nm,"heads flush, because the motor covers them. The left cheek of the label head is still off",1

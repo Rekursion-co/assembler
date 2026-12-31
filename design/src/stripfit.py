@@ -183,8 +183,9 @@ def look(X, L, say):
         got = {int(n): v.strip() for n, v in re.findall(r'(\d) ([^,]+)', m[1])}
         if len(got) != 6 or any(want.get(n) != v for n, v in got.items()):
             say(k, f'its encoder plug does not have the six wires of the plug ENC of the drive D4: {got}')
-        ph = re.search(r'MOTOR: ([^.]*)', r['value'])
-        phases = {int(n): v.strip() for n, v in re.findall(r'(\d) ([AB][+-])', ph[1])} if ph else {}
+        # the motor plug has a step of its own, before the coils are inside
+        ph = ' '.join(t for q in X['steps'] if q['motor'] == k for t in re.findall(r'MOTOR: ([^.]*)', q['value']))
+        phases = {int(n): v.strip() for n, v in re.findall(r'(\d) ([AB][+-])', ph)}
         if any(motor.get(n) != v for n, v in phases.items()):
             say(k, 'its motor plug has other numbers than the plug MOTOR of the drive D4')
         n = (len(phases) or 3) + len(got) + (2 if k.endswith('B') else 0)

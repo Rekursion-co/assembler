@@ -26,6 +26,7 @@ TRAY = dict(
 )  # the motor of an axis in a tray, 1200 turns a minute at most
 OWN = {
     ('coat', 'cures'): 'coat',
+    ('grind', 'stator cools'): 'grind',
     ('grind', 'stator stands true'): 'grind',
     ('grind', 'rotor leaves the grinding table'): 'join',
     ('join', 'rotor stands in the stator'): 'join',
@@ -734,16 +735,16 @@ def motors(t):
     hold = lambda d: round(pull.wanted(d, P), 2)
     for r in rd(p / 'step_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
+        core[r['motor']] = dict(half=f('half'), wide=f('rotor'), stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     for r in rd(p / 'magnet_motors.csv'):
         f = lambda k: float(r[k])
-        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
+        core[r['motor']] = dict(half=f('half'), wide=f('flat'), stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
     [t.wrong(x) for x in torque.old()]
     for k in sorted({torque.kind(r['motor']) for r in t.moves if r['what'] == 'turns fast'}):
         torque.par(k) or t.wrong(f'the {k} is turned at the test, and cells/torque.csv has no limits for it')
     out, top = [], {}
-    rotor = own('Motors', 'program').rotor
+    rotor, feeds = own('Motors', 'program').rotor, own('Motors', 'program').feeds
     for r in rd(p / 'replaces.csv'):
         if not r['made'] or r['first_line'] == 'buy':
             continue
@@ -763,7 +764,7 @@ def motors(t):
         ]
         par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), pull_N=c['pull'], grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
         n, cup, tall = rotor(key.removesuffix('B'))
-        par |= dict(cups=n, foils=n - 1, cup_high=cup, rotor_high=tall) | torque.par(key)
+        par |= dict(cups=n, foils=n - 1, cup_high=cup, rotor_high=tall, feed_same=feeds(c['half'], c['wide'])[0]) | torque.par(key)  # fmt: skip
         for name in {key, key + 'B'} & played:  # first the stator, then the rotor
             down = [to(q['to'])['Press Z'] for q in t.moves if q['motor'] == name and q['what'] == 'hot plate down']
             top.setdefault(key, set()).update(round(z + h, 2) for z, h in zip(down, (c['stack'], tall), strict=True))
@@ -776,6 +777,16 @@ def motors(t):
     ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
         t.wrong(f'the press goes down to another height than the stack has: {top}')
     t.top = set().union(*top.values())
+    return out
+
+
+def cools(t):
+    """Seconds that a stator of each list cools on the grinding table before the wheel may touch it, design/Motors/src/cooling.py."""
+    need = {r['motor']: float(r['seconds']) for r in rd(D / 'Motors/data/cooling.csv')}
+    out = {r['motor']: need.get(r['motor'].removesuffix('B')) for r in t.moves if r['what'] == 'wheel in'}
+    [t.wrong(f'{n}: data/cooling.csv does not say how long its stator cools') for n, s in out.items() if s is None]
+    if max(need.values()) > t.values['cool_s']:
+        t.wrong(f"process.csv: cool_s is shorter than the {max(need.values()):g} s of the slowest stator")
     return out
 
 
@@ -1279,6 +1290,7 @@ def build(t):
         work=W,
         **plans,
         **(dict(stand=stand(t), sizes=sizes(t)) if t.cell == 'Gauge' else {}),
+        **(dict(cools=cools(t)) if t.cell == 'Motors' else {}),
     )
 
 
