@@ -32,7 +32,7 @@ SET = {
     ('N15', 'return NC valve'): ([], 'see SERVE'),
     ('N19', 'N19/F8 Peel and print cassette start'): (
         [('Clamp and print serialized bridge', 'pulse')],
-        'half a second turns the roll on by one label of 25 mm: small 24 V gear motor, 100 turns a minute, roller of 10 mm. The camera reads the label afterwards',
+        'one pulse is one label: the board of our own motor M20F turns the roll on by 25 mm, 0.85 of a turn in half a second, and stops by itself. The camera reads the label afterwards',
     ),
     ('N19', 'N19/F8 Peel and print cassette direction'): ([], 'the roll turns one way only: spare'),
     ('L-Issue-rack', 'L-Issue-rack/F4 pressure sensor start'): (

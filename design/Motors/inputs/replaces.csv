@@ -13,8 +13,7 @@ A6-EC400H2B1-M17,A6-400W,M60B,2,A6-EC400H2B1-M17,Drive Nanotec C5-E-2-21 on 48 V
 Actuonix L12,L12,A15,46,Actuonix L12-30-50-12-I,"Motor M15, screw M3 and board in the 15 x 18 mm of the bought actuator, same signals",
 Actuonix L12,L12,A15L,5,Actuonix L12-50-50-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more: E-Winder/Y5, N07/X1, N10/X1, N16/F8",
 JGY-370,gear motor 24 V,M20G,4,RM-ASMO-05Y,"Worm M8 on the M20 and a wheel of POM with 40 teeth, 63 x 32 x 25 mm: an M36 is too wide for the winches of N17. Dearer than the bought one, US$8.59",
-N20 100:1,gear motor 12 mm,A15,1,"geared motor N20, 100:1, 12 V",Peels the label: a screw drive does the short pull,
-label roll motor,small motor,M20F,1,label roll motor,"The M20 stands outside of the right cheek of the label head, its shaft carries the roller",
+label roll motor,gear motor 12 mm,M20F,1,label roll motor,"The M20 stands outside of the right cheek of the label head, its shaft carries the roller. It is the only motor of that head: the lists had it a second time as a geared motor N20",
 vacuum pump 24 V,pump,M36P,16,24 V vacuum pump 3-6 L/min,"One diaphragm of 40 x 40 mm on a pin 1.8 mm beside the shaft. 2.1 L/min at 58 kPa, calculated, the bought one 2.0",
 filter fan 120 mm,fan,M36C,6,"filter fan 120 mm, 24 V","Wheel of 108 mm with frame, grille and mat for the same opening of 124 x 124 in the door",
 614NHH,fan,M36B,1,614NHH,"Drawn, but it gives 15 to 17 m3/h through its mat by calculation and the oven wants 20 to 40: a motor of 36 mm shuts a third of a hole of 60 mm. The first line buys the fan",buy
