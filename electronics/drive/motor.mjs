@@ -11,7 +11,7 @@ const TAU = 2 * Math.PI;
 
 class Plant {
   constructor(k, seed) {
-    Object.assign(this, { cable: 0.5, store: 20e-6, diode: 0.4, fric: 0, push: 0, fan: 0, crank: 0, lead: 0, low: -1e9, high: 1e9, drift_a: 0, drift_b: 0, noise: 2, dead_a: 0, swap: 0, theta: 0, rod_gain: 1, rod_off: 0, rod_dead: 0, second: 0, rod0: 33.75, rods_: 15, rests: 0.03 }, k);
+    Object.assign(this, { cable: 0.5, store: 20e-6, diode: 0.4, fric: 0, push: 0, fan: 0, crank: 0, lead: 0, low: -1e9, high: 1e9, drift_a: 0, drift_b: 0, noise: 2, dead_a: 0, swap: 0, theta: 0, rod_gain: 1, rod_off: 0, rod_dead: 0, second: 0, rod0: 33.75, rods_: 15, rests: 0.03, touch: null, springy: 10 }, k);
     this.id = 0; this.iq = 0; this.om = 0; this.vm = Math.max(0, this.V - this.diode); this.heat = 0; this.supply = 0; this.supply_max = 0; this.over = 0; this.top = 0; this.seed = seed; this.moved = 0;
   }
   rnd() { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 2 ** 32; }
@@ -41,9 +41,10 @@ class Plant {
     this.vm = Math.min(33, Math.max(0, vm)); // the diode D3 holds it there
     this.supply += ((taken - this.supply) * DT) / 0.02; // as a fuse feels it
     this.supply_max = Math.max(this.supply_max, this.supply); this.over = Math.max(this.over, this.vm);
-    const load = this.push + this.fan * this.om * Math.abs(this.om);
+    this.press = this.touch === null ? 0 : Math.max(0, this.touch - this.place()) * this.springy; // N at each finger
+    const load = this.push - this.press * 0.5e-3 + this.fan * this.om * Math.abs(this.om);
     const w = this.om + ((1.5 * this.pp * this.psi * this.iq - load) * DT) / this.J;
-    const hold = ((this.fric + this.crank * Math.max(Math.sin(this.theta), 0)) * DT) / this.J;
+    const hold = ((this.fric + this.press * 1.04e-3 + this.crank * Math.max(Math.sin(this.theta), 0)) * DT) / this.J;
     this.om = Math.abs(w) <= hold ? 0 : w - Math.sign(w) * hold;
     this.theta += this.om * DT; this.moved += Math.abs(this.om) * DT;
     if (this.lead) {
@@ -83,7 +84,7 @@ function work(c, cal) {
   for (let ms = 0; ms < c.ms; ms++) {
     while (todo.length && todo[0][0] <= ms) {
       const [, name, v] = todo.shift();
-      if (name === 'mark') out.marks.push({ ms, x: p.lead ? p.place() : p.theta / TAU, out: (q.out / 4095) * set.stroke_um / 1000, state: q.state, moved: p.theta / TAU, went, heat: p.heat });
+      if (name === 'mark') out.marks.push({ ms, x: p.lead ? p.place() : p.theta / TAU, out: (q.out / 4095) * set.stroke_um / 1000, state: q.state, io: q.out, moved: p.theta / TAU, went, press: p.press, heat: p.heat });
       else if (name in inp) inp[name] = v; else p[name] = v;
     }
     if (awake) for (let k = 0; k < 16 && awake; k++) {
@@ -103,6 +104,7 @@ function work(c, cal) {
     } else if (awake) q.slow((p.volt() * 9075) >> 10, inp.ua, inp.warm, inp.trip, p.rods(), inp.flip);
     if (first === null && q.why !== 0 && ms > 20) { first = { ms, why: q.why, heat: p.heat, x: p.place(), timer: q.timer }; }
     if (q.state === GO) went = ms;
+    if (ms >= (c.quiet ?? 1e9)) out.quiet = Math.max(out.quiet ?? 0, Math.hypot(p.id, p.iq));
     if (c.log && ms % c.log === 0) out.log.push([ms, +(p.lead ? p.place() : (p.om / TAU)).toFixed(4), q.state, q.why, q.iqr, +p.vm.toFixed(2), +p.supply.toFixed(3), q.place(), q.vref]);
   }
   return { ...out, first, x: p.lead ? p.place() : p.theta / TAU, om: p.om, state: q.state, why: q.why, known: q.known, heat: p.heat, supply_max: p.supply_max, over: p.over, top: p.top, pace: q.pace };

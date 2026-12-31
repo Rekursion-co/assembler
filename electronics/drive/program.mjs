@@ -37,7 +37,7 @@ export class Drive {
     this.ud = 0; this.uq = 0; this.idr = 0; this.iqr = 0; this.id = 0; this.iq = 0; this.vd = 0; this.vq = 0;
     this.kv = 0; this.lim = 0; this.on = false; this.forced = false; this.elf = 0;
     this.state = OFF; this.why = FINE; this.timer = 100; this.low = 100; this.blind = 0; this.lost = 0; this.stalled = 0; this.arrived = 0; this.trips = 0;
-    this.saved = -1; this.goal = 0; this.iw = 0; this.vref = 0; this.amps = 0; this.pace = 256; this.uin = 0; this.out = 0; this.known = false; this.wanted = 0;
+    this.saved = -1; this.goal = 0; this.order = 0; this.done = 0; this.held = 1; this.begin = 0; this.was = 1; this.iw = 0; this.vref = 0; this.amps = 0; this.pace = 256; this.uin = 0; this.out = 0; this.known = false; this.wanted = 0;
     this.duty = [500, 500, 500];
   }
 
@@ -68,7 +68,7 @@ export class Drive {
     // the supply goes away: the capacitors last for 2 ms if the bridges are off at once. The board writes its place into its flash
     if (mul(cv, 9075) >> 10 < set.v_min_mV) {
       this.on = this.on && !!this.forced;
-      if (this.known && this.saved < 0 && set.rods && this.state !== OFF) this.saved = this.turn * 65536 + (this.est >>> 16);
+      if (this.known && this.saved < 0 && set.lead_um && this.state !== OFF) this.saved = this.turn * 65536 + (this.est >>> 16);
     }
     if (!this.on) { this.ud = this.uq = this.vd = this.vq = 0; this.duty = [500, 500, 500]; return; }
     const ed = this.idr - this.id, eq = this.iqr - this.iq;
@@ -111,9 +111,12 @@ export class Drive {
     const c = (mul(cal.m[0], x) + mul(cal.m[1], y)) >> 10, d = (mul(cal.m[2], x) + mul(cal.m[3], y)) >> 10;
     this.est = angle(c, d); this.size = abs(c) + abs(d); this.turn = 0;
     this.known = true;
-    if (set.rods) {
-      const was = (kept - (this.est >>> 16) + 32768) >> 16;
-      const near = abs(kept - (was * 65536 + (this.est >>> 16))) < 16384; // the motor stops within an eighth of a turn, and the screw does not turn by itself
+    const was = (kept - (this.est >>> 16) + 32768) >> 16;
+    const near = abs(kept - (was * 65536 + (this.est >>> 16))) < 16384; // the motor stops within an eighth of a turn, and the screw does not turn by itself
+    if (set.kind === 2) { // the gripper has no sensors along its nut: without a kept place it learns the place when it opens
+      this.known = kept >= 0 && near;
+      if (this.known) this.turn = was;
+    } else if (set.rods) {
       const best = this.find(rods);
       if (best > 20000 && !this.flaw.guess) { this.state = DEAD; this.why = PLACE; }
       else if (kept >= 0 && near && was >= 0 && was <= cal.turns && this.misfit(rods, was) < 6 * best + 5000) { this.turn = was; this.known = true; }
@@ -133,12 +136,12 @@ export class Drive {
   }
 
   // ------------------------------------------------------------ 1,000 times a second
-  /** vm in mV. ua: current at IN in uA, or the voltage at RUN in mV. warm: degrees of the chip. trip: the comparator has switched the bridges off. rods: counts of the four sensors of the rod. flip: the two wires of the supply are changed over. */
+  /** vm in mV. ua: current at IN in uA, or the voltage at RUN in mV. warm: degrees of the chip. trip: the comparator has switched the bridges off. rods: counts of the four sensors of the rod. flip: the two wires of the supply are changed over, or at the gripper: direction is shut. */
   slow(vm, ua, warm, trip, rods, flip) {
     const { set, flaw } = this;
     this.kv = div(FULL * 65536, max(vm, 4000));
     this.lim = mul(vm, 141) >> 8; // 0.55 of the supply
-    if (!this.known && this.state === GO) this.find(rods);
+    if (!this.known && this.state === GO && set.rods) this.find(rods);
     this.uin += (ua * 256 - this.uin) >> 4;
     const raw = ua;
     ua = this.uin >> 8;
@@ -166,7 +169,7 @@ export class Drive {
       this.state = REST; this.why = FINE; this.goal = this.place();
     }
     // ---- where to, or how fast
-    let want, per = 1000, go;
+    let want, per = 1000, go, cap = set.i_max_mA;
     if (set.kind === 0) {
       const hears = (raw >= 3900 && abs(raw - ua) < 250) || flaw.deaf; // a wire that falls to 0 mA is no order to go to 0 mm
       if (hears) { const to = clip(div((ua - 4000) * set.stroke_um, 16000), 0, set.stroke_um); if (abs(to - this.goal) > set.again_um - 5) this.goal = to; }
@@ -176,6 +179,21 @@ export class Drive {
       go = abs(err) > set.again_um;
       this.arrived = this.state === GO && abs(err) <= set.near_um ? this.arrived + 1 : 0;
       if (this.arrived >= 20 && !set.hold) this.state = REST;
+    } else if (set.kind === 2) { // an order comes when start gets 24 V. After power on nothing moves: it stays shut
+      const start = ua > 12000 ? 1 : 0;
+      if (start && !this.was) { this.order = flip ? -1 : 1; this.done = 0; this.begin = place; this.stalled = 0; if (this.state === GO) this.vref = 0; }
+      this.was = start;
+      per = set.lead_um;
+      want = this.order * set.speed;
+      go = this.order !== 0 && !this.done;
+      if (this.order < 0) cap = set.i_shut_mA;
+      else if (place - this.begin > set.lead_um || flaw.gentle) cap = set.i_max_mA >> 2; // full force only to come loose, a quarter against the end of the slots
+      if (this.state === GO && this.stalled > 40 && !flaw.stall) { // it stands: at the end of its way, or on a lead
+        const miss = set.stroke_um - place;
+        if (this.order < 0) { this.held = this.known && place < set.near_um && !flaw.empty ? 0 : 1; this.done = 1; }
+        else if (!this.known || abs(miss) < set.near_um) { this.turn += div(miss + (miss < 0 ? -1 : 1) * (set.lead_um >> 1), set.lead_um); this.known = true; this.held = 1; this.done = 1; }
+        if (this.done) this.state = REST;
+      }
     } else {
       const run = !set.run_wire || ua > 400;
       const level = set.run_wire && ua < 8000 ? div(set.speed * ua, 5000) : set.speed; // 0 to 5 V set the speed, 24 V are full speed
@@ -194,7 +212,6 @@ export class Drive {
     // ---- current from the supply: when it gets too high, the board goes slower and keeps its force
     this.amps += (div(3 * (this.vd * this.id + this.vq * this.iq), 2 * max(vm, 4000)) - this.amps) >> 3; // 64 bits
     this.pace = this.amps > set.i_in_mA && !flaw.limit ? max(this.pace - 4, 32) : min(this.pace + 1, 256);
-    const cap = set.i_max_mA;
     // ---- a pump or a fan is never braked: its energy would have nowhere to go
     const brake = set.brake || flaw.brake, lo = brake || this.vref < 0 ? -cap : 0, hi = brake || this.vref >= 0 ? cap : 0;
     const ew = clip(wref - w, -60000, 60000);
@@ -209,8 +226,8 @@ export class Drive {
 
   rest() { this.on = false; this.iqr = 0; this.idr = 0; this.iw = 0; this.vref = 0; this.stalled = 0; this.amps = 0; this.pace = 256; this.tell(this.place()); }
 
-  /** Steps of 4,095 at the wire OUT. */
-  tell(place) { this.out = this.set.stroke_um ? clip(div(place * 4095, this.set.stroke_um), 0, 4095) : 0; }
+  /** Steps of 4,095 at the wire OUT. At the gripper 1 is ready (no fault, and not shut without a lead) and 2 is in position. */
+  tell(place) { this.out = this.set.kind === 2 ? (this.why === FINE && this.state !== OFF && this.held ? 1 : 0) + (this.done ? 2 : 0) : this.set.kind === 0 ? clip(div(place * 4095, this.set.stroke_um), 0, 4095) : 0; }
 }
 
 // ---------------------------------------------------------------- once, on the test bench
@@ -238,7 +255,7 @@ export function learn(set, bench, swap = 0) {
   const det = a1 * b2 - a2 * b1; // 64 bits
   if (abs(det) < 4096 * 2500) return [cal, 'sensor'];
   cal.m = [b2, -a2, -b1, a1].map((v) => Math.trunc((v * 4096 * 1024 * 64) / det) | 0); // 64 bits
-  if (!set.rods) return [cal, ''];
+  if (!set.lead_um || set.kind === 0 && !set.rods) return [cal, ''];
   // in to the stop, then out to the other one, with a part of the current
   q = new Drive(set, cal);
   q.wake(...bench.halls(), bench.rods());
@@ -269,6 +286,7 @@ export function learn(set, bench, swap = 0) {
   cal.long = long;
   // with the rod in, its two magnets stand beside the first sensor. If not, two wires of the motor are changed over
   const k0 = set.rods & 1 ? 0 : 2, a = abs(start[k0] - 2048), b = abs(end[k0] - 2048);
+  if (!set.rods) return [cal, long < set.stroke_um - 300 || long > set.stroke_um + 300 ? 'stroke' : ''];
   if (max(a, b) < 300) return [cal, 'magnets'];
   if (a < b) return [cal, 'wires'];
   if (long < set.stroke_um + 200 || cal.turns > 69) return [cal, 'stroke'];

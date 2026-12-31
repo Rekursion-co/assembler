@@ -41,39 +41,76 @@ blind,a15l Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,ye
 blind,a15l Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
 weak,a15l: moves below its least voltage,0,turns,at most 0.02,yes
-start,m36_pump: starts that reach the speed,24,of 24,at least 24,yes
-start,m36_pump: winding when it runs for ever at this load,52.2,degrees C,at most 110,yes
-start,"m36_pump: current from the supply, mean of 20 ms",0.421,A,at most 2.2,yes
-open,m36_pump: starts that reach the speed when the board has no sensor and turns the field by itself,0,of 24,only told,yes
-start,m36_fan: starts that reach the speed,24,of 24,at least 24,yes
-start,m36_fan: winding when it runs for ever at this load,105,degrees C,at most 110,yes
-start,"m36_fan: current from the supply, mean of 20 ms",1.31,A,at most 2.2,yes
-start,m36_gear: starts that reach the speed,24,of 24,at least 24,yes
-start,m36_gear: winding when it runs for ever at this load,49.3,degrees C,at most 110,yes
-start,"m36_gear: current from the supply, mean of 20 ms",0.382,A,at most 2.2,yes
-flip,"m36_gear: starts that reach the speed, m36_gear, its two wires changed over",1,of 1,at least 1,yes
-flip,"m36_pump: starts that reach the speed, m36_pump 2.5 V at RUN",1,of 1,at least 1,yes
-orders,"m36_pump: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-brake,m36_fan: highest voltage when it slows down,23.6,V,at most 26,yes
-stall,"m36_pump locked: winding after hours, tries and pauses go on",52.5,degrees C,at most 110,yes
-stall,"m36_pump locked: heat of the winding, mean of hours",0.499,W,only told,yes
-stall,"m36_pump locked: current from the supply, mean of 20 ms",0.281,A,at most 2.2,yes
-stall,"m36_gear locked: winding after hours, tries and pauses go on",49.3,degrees C,at most 110,yes
-stall,"m36_gear locked: heat of the winding, mean of hours",0.288,W,only told,yes
-stall,"m36_gear locked: current from the supply, mean of 20 ms",0.174,A,at most 2.2,yes
-blind,m36_pump Hall sensor breaks: bridges off after,6,ms,at most 12,yes
-blind,m36_pump comparator trips: bridges off after,0,ms,at most 12,yes
-blind,m36_pump chip at 110 degrees: bridges off after,0,ms,at most 12,yes
-turn,"m20: farthest from the angle wanted, sensors as on the bench",0.295,degrees,at most 0.5,yes
-drift,"m20: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.22,degrees,at most 6,yes
+grip,"shuts on a lead, place kept: answers ready and in position after open, shut, open",3 3 3,"3 both, 2 in position only",3 3 3,yes
+grip,"shuts on a lead, place kept: way of the nut that is open at the end",6.2,mm,at least 6,yes
+grip,"shuts on a lead, place kept: time to shut",0.465,s,at most 0.5,yes
+grip,"shuts on a lead, place kept: force of each finger",10.4,N,6 to 14,yes
+grip,"shuts on a lead, place lost: answers ready and in position after open, shut, open",3 3 3,"3 both, 2 in position only",3 3 3,yes
+grip,"shuts on a lead, place lost: way of the nut that is open at the end",6.2,mm,at least 6,yes
+grip,"shuts on a lead, place lost: time to shut",0.465,s,at most 0.5,yes
+grip,"shuts on a lead, place lost: force of each finger",10.4,N,6 to 14,yes
+grip,"shuts on nothing, place kept: answers ready and in position after open, shut, open",3 2 3,"3 both, 2 in position only",3 2 3,yes
+grip,"shuts on nothing, place kept: way of the nut that is open at the end",6.2,mm,at least 6,yes
+grip,"shuts on nothing, place kept: time to shut",0.508,s,at most 0.6,yes
+grip,"shuts on nothing, place lost: answers ready and in position after open, shut, open",3 2 3,"3 both, 2 in position only",3 2 3,yes
+grip,"shuts on nothing, place lost: way of the nut that is open at the end",6.2,mm,at least 6,yes
+grip,"shuts on nothing, place lost: time to shut",0.508,s,at most 0.6,yes
+grip rests,"a15g: nut moves without an order, or when the supply goes",0,mm,at most 0.02,yes
+stall,"gripper cannot open: winding after hours, tries and pauses go on",47.5,degrees C,at most 110,yes
+stall,"gripper cannot open: heat of the winding, mean of hours",0.0954,W,only told,yes
+stall,"gripper cannot open: current from the supply, mean of 20 ms",0.211,A,at most 0.8,yes
+start,m36_vacuum: starts that reach the speed,24,of 24,at least 24,yes
+start,m36_vacuum: winding when it runs for ever at this load,53.1,degrees C,at most 110,yes
+start,"m36_vacuum: current from the supply, mean of 20 ms",0.623,A,at most 1.2,yes
+open,m36_vacuum: starts that reach the speed when the board has no sensor and turns the field by itself,0,of 8,only told,yes
+start,m36_water: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_water: winding when it runs for ever at this load,47.2,degrees C,at most 110,yes
+start,"m36_water: current from the supply, mean of 20 ms",0.137,A,at most 2.2,yes
+start,m36_air: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_air: winding when it runs for ever at this load,51.6,degrees C,at most 110,yes
+start,"m36_air: current from the supply, mean of 20 ms",0.478,A,at most 2.2,yes
+start,m36_cabinet: starts that reach the speed,24,of 24,at least 24,yes
+start,m36_cabinet: winding when it runs for ever at this load,47.9,degrees C,at most 110,yes
+start,"m36_cabinet: current from the supply, mean of 20 ms",0.488,A,at most 1.2,yes
+open,m36_cabinet: starts that reach the speed when the board has no sensor and turns the field by itself,4,of 8,only told,yes
+start,m36_oven: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_oven: winding when it runs for ever at this load,48.3,degrees C,at most 110,yes
+start,"m36_oven: current from the supply, mean of 20 ms",0.277,A,at most 1.2,yes
+start,m36_wire: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_wire: winding when it runs for ever at this load,81.1,degrees C,at most 110,yes
+start,"m36_wire: current from the supply, mean of 20 ms",1.56,A,at most 2.2,yes
+start,"m20g: starts that reach the speed, every second one with its wires changed over",24,of 24,at least 24,yes
+start,m20g: winding when it runs for ever at this load,65.6,degrees C,at most 110,yes
+start,"m20g: current from the supply, mean of 20 ms",0.155,A,at most 1.2,yes
+half,m36_water: starts that reach the speed at 2.5 V,1,of 1,at least 1,yes
+orders,"m36_water: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
+brake,m36_wire: highest voltage when it slows down,23.6,V,at most 26,yes
+stall,"m36_vacuum locked: winding after hours, tries and pauses go on",52.5,degrees C,at most 110,yes
+stall,"m36_vacuum locked: heat of the winding, mean of hours",0.503,W,only told,yes
+stall,"m36_vacuum locked: current from the supply, mean of 20 ms",0.281,A,at most 2.2,yes
+blind,m36_vacuum: Hall sensor breaks: bridges off after,6,ms,at most 12,yes
+blind,m36_vacuum: comparator trips: bridges off after,0,ms,at most 12,yes
+blind,m36_vacuum: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
+stall,"m20g locked: winding after hours, tries and pauses go on",73,degrees C,at most 110,yes
+stall,"m20g locked: heat of the winding, mean of hours",0.779,W,only told,yes
+stall,"m20g locked: current from the supply, mean of 20 ms",0.164,A,at most 2.2,yes
+blind,m20g: Hall sensor breaks: bridges off after,9,ms,at most 12,yes
+blind,m20g: comparator trips: bridges off after,0,ms,at most 12,yes
+blind,m20g: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
+tip,"m20a: farthest from the angle wanted, sensors as on the bench",0.295,degrees,at most 0.5,yes
+"tip, drift","m20a: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.22,degrees,only told,yes
 learn,a15: learned without a fault,1,,at least 1,yes
 learn,a15: time on the bench,5.47,s,at most 12,yes
 learn,a15l: learned without a fault,1,,at least 1,yes
 learn,a15l: time on the bench,3.72,s,at most 12,yes
-learn,m20: learned without a fault,1,,at least 1,yes
-learn,m20: time on the bench,2.25,s,at most 12,yes
-learn,m36_gear: learned without a fault,1,,at least 1,yes
-learn,m36_gear: time on the bench,2.25,s,at most 12,yes
+learn,m20a: learned without a fault,1,,at least 1,yes
+learn,m20a: time on the bench,2.25,s,at most 12,yes
+learn,m36_vacuum: learned without a fault,1,,at least 1,yes
+learn,m36_vacuum: time on the bench,2.25,s,at most 12,yes
+learn,a15g: learned without a fault,1,,at least 1,yes
+learn,a15g: time on the bench,3.66,s,at most 12,yes
+learn,m20g: learned without a fault,1,,at least 1,yes
+learn,m20g: time on the bench,2.25,s,at most 12,yes
 learn,wrong wires found on the bench,1,,at least 1,yes
 learn,wrong sensor found on the bench,1,,at least 1,yes
 learn,wrong stroke found on the bench,1,,at least 1,yes

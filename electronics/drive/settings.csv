@@ -1,7 +1,12 @@
-name,motor,kind,run_wire,brake,hold,rods,pp,lead_um,stroke_um,near_um,again_um,speed,ramp,i_max_mA,i_in_mA,v_min_mV,kp_i,ki_i,kp_w,ki_w,stall_ms,pause_ms,i_learn_mA,note
-a15,M15,0,0,1,0,15,2,500,30000,10,30,17000,400,1700,380,9500,59,72,16,2,500,5000,1700,actuator of 30 mm. Speed in um/s and ramp in um/s for each ms
-a15l,M15L,0,0,1,0,12,2,500,10000,10,30,17000,400,2400,380,9500,44,50,16,2,500,5000,2400,actuator of 10 mm
-m20,M20,0,0,1,1,0,4,1000000,250000,150,400,700000,7000,700,450,16000,493,295,60,6,500,3000,700,"motor M20: the unit is a millionth of a turn, the stroke a quarter of a turn"
-m36_pump,M36,1,1,0,0,0,4,0,0,0,0,50000,50,3300,2000,16000,178,21,60,1,1000,9000,2500,"pump. Speed in turns a second x 1000, ramp the same for each ms"
-m36_gear,M36,1,0,0,0,0,4,0,0,0,0,60000,120,2500,1200,16000,178,21,60,1,1000,9000,2500,worm gear on a pair of half bridges of the rail board
-m36_fan,M36,1,1,0,0,0,4,0,0,0,0,50000,25,3300,2000,16000,178,21,60,1,1000,9000,2500,fan
+name,motor,kind,run_wire,brake,hold,rods,pp,lead_um,stroke_um,near_um,again_um,speed,ramp,i_max_mA,i_shut_mA,i_in_mA,v_min_mV,kp_i,ki_i,kp_w,ki_w,stall_ms,pause_ms,i_learn_mA,bridges,note
+a15,M15,0,0,1,0,15,2,500,30000,10,30,17000,400,1700,0,380,9500,59,72,16,2,500,5000,1700,,"actuator of 30 mm. Speed in um/s, ramp in um/s for each ms"
+a15l,M15L,0,0,1,0,12,2,500,10000,10,30,17000,400,2400,0,380,9500,44,50,16,2,500,5000,2400,,actuator of 10 mm
+a15g,M15,2,0,1,0,0,2,500,7000,600,0,20000,400,1700,1300,300,16000,59,72,16,2,1000,5000,1700,,"gripper: 0 is shut to its stop, 7,000 is open. It stands on a lead when it stops more than 600 um before shut"
+m20g,M20,1,0,0,0,0,4,0,0,0,0,40000,200,700,0,450,16000,493,295,60,1,1000,3000,700,,"gear motor. Speed in turns a second x 1000, ramp the same for each ms. Its two wires give the direction"
+m36_vacuum,M36,1,0,0,0,0,4,0,0,0,0,73333,100,3300,0,1150,16000,178,21,60,1,1000,9000,2500,0,"vacuum pump M36P, 4,400 rpm"
+m36_water,M36,1,1,0,0,0,4,0,0,0,0,23333,50,3300,0,1150,16000,178,21,60,1,1000,9000,2500,1,"pump M36A for water and coolant, 1,400 rpm at 5 V or 24 V on RUN"
+m36_air,M36,1,1,0,0,0,4,0,0,0,0,60000,100,3300,0,1500,16000,178,21,60,1,1000,9000,2500,2,"pump M36A for air, 3,600 rpm at 5 V or 24 V on RUN"
+m36_cabinet,M36,1,0,0,0,0,4,0,0,0,0,83333,25,3300,0,1150,16000,178,21,60,1,1000,9000,2500,3,"filter fan M36C, 5,000 rpm"
+m36_oven,M36,1,0,0,0,0,4,0,0,0,0,43333,20,3300,0,1150,16000,178,21,60,1,1000,9000,2500,4,"oven fan M36H, 2,600 rpm"
+m36_wire,M36,1,1,0,0,0,4,0,0,0,0,83333,25,3300,0,2000,16000,178,21,60,1,1000,9000,2500,5,"M36F and M36 with a wire for the speed, 5,000 rpm at 5 V"
+m20a,M20,0,0,1,1,0,4,1000000,250000,150,400,700000,7000,700,0,450,16000,493,295,60,6,500,3000,700,,"not built. Only for the simulation: it shows why the suction tip keeps its bought motor. The unit is a millionth of a turn"

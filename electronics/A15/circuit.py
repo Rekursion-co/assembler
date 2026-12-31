@@ -1,7 +1,7 @@
-"""The strip board: drive of the small actuators A15 and A15L, and of the motor M20. One board, three ways to stuff it.
+"""The strip board: drive of the small actuators A15 and A15L, of the gripper A15G and of the gear motor M20G. One board, four ways to stuff it.
 
 Frame: mm from the front end (the end with the tab), x along the board, y across, parts upwards. In the actuator the parts look down to the motor.
-z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. For the M20 the board is cut at x = 26 and lies along the side of the motor.
+z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. The A15G and the M20G need no sensors along a rod: their board is broken off at x = 27, 48.5 mm are left.
 """
 
 import pathlib
@@ -12,15 +12,19 @@ import core  # noqa: E402
 import kit  # noqa: E402
 
 W, D = 75.5, 14.0
-CUT = 26.0  # mm: the M20 gets the part behind this line
+CUT = 27.0  # mm: gripper and gear motor get the part behind this line
 RODS = (31.0, 23.0, 15.0, 7.0)  # mm: Hall sensors of the rod
 AXIS, SPREAD = 72.7, 3.2  # mm: middle of the magnet on the shaft along the board, and how far its two Hall sensors stand from the middle line
 MID = D / 2
 ROD = {'U8': 'HR1', 'U9': 'HR2', 'U10': 'HR3', 'U11': 'HR4'}
+GRIP = {'T1', 'T2', 'R24', 'R25', 'R26', 'R27', 'C19'}  # second order and two answers of 24 V
+TURN = {'D4', 'D5', 'D6', 'D7'}  # 24 V in either polarity, at the wires IN and OUT
+RODS_ALL = {*ROD, 'C15', 'C16', 'C17', 'C18'}
 STUFF = {  # what each kind leaves out
-    'A15': set(),
-    'A15L': {'U8', 'U9', 'C15', 'C16'},  # its stroke of 10 mm needs the two front sensors only
-    'M20': {*ROD, 'C15', 'C16', 'C17', 'C18'},
+    'A15': {'R23', *GRIP, *TURN},
+    'A15L': {'U8', 'U9', 'C15', 'C16', 'R23', *GRIP, *TURN},  # its stroke of 10 mm needs the two front sensors only
+    'A15G': {*RODS_ALL, 'R19', 'R21', 'R22', 'C12', 'C13', *TURN},
+    'M20G': {*RODS_ALL, 'R19', 'R21', 'R22', 'C12', 'C13', *GRIP},
 }
 AT = {
     'U2': (55.0, MID, 0), 'C1': (54.6, 1.65, 0), 'C2': (54.6, 12.35, 0), 'C3': (49.6, 12.35, 0),
@@ -28,9 +32,14 @@ AT = {
 
 
 def unit(places=None):
-    """Nets: P24 supply (12 V in the actuators, 24 V at the M20), VF behind the fuse, VM of the bridges, IN 4 to 20 mA, OUT 0 to 3.3 V."""
-    wide = core.WIDE | {'OUT': 0.2, 'IN': 0.3}
+    """Nets: P24 supply (12 V in the actuators, 24 V in the gripper), VF behind the fuse, VM of the bridges. Wires IN and OUT:
+    A15, A15L  place wanted, 4 to 20 mA; place back, 0 to 3.3 V
+    A15G       start and ready, 24 V. Its wires direction and in position have the pads IN2 and OUT2 at the other end
+    M20G       the two wires of the supply, in either polarity. P24 and GND stay free
+    """
+    wide = core.WIDE | {'OUT': 0.4, 'IN': 0.4}
     u = kit.Unit('A15', W, D, MID, ('SWDIO', 'SWCLK', 'GND', 'P24'), planes=('GND', 'VM'), wide=wide)
+    u.cut, u.short = CUT, ('A15G', 'M20G')
     core.common(u, AT, dict(p10='HR1', p11='HR2', p12='HR3', p27='HR4', p18='INM', p24='OUTM'), [MID + k * core.FET for k in (-1, 0, 1)], 66.0)
     for ref, s in (('U6', -1), ('U7', 1)):
         u.add(ref, 'HALLS', 'SOT-23', AXIS, MID + s * SPREAD, 0, p1='V33', p2='HA' if s < 0 else 'HB', p3='GND')
@@ -38,7 +47,8 @@ def unit(places=None):
         u.add(ref, 'HALLR', 'SOT-23', x, MID, 0, p1='V33', p2=net, p3='GND')
     for y, h, net in ((1.3, 0.75, 'P24'), (6.2, 0.55, 'GND'), (7.8, 0.55, 'IN'), (12.7, 0.75, 'OUT')):
         u.bare.append((net, 0, ('r', 73.5, y, 1.4, h)))
-    u.nest = [(28.0 + 2.54 * i, MID, n) for i, n in enumerate(('P24', 'GND', 'IN', 'OUT', 'SWDIO', 'SWCLK'))]
+    u.bare += [('IN2', 0, ('r', 28.6, 1.4, 1.0, 0.75)), ('OUT2', 0, ('r', 28.6, 12.6, 1.0, 0.75))]
+    u.nest = [(29.0 + 2.54 * i, MID, n) for i, n in enumerate(('P24', 'GND', 'IN', 'OUT', 'SWDIO', 'SWCLK'))]
     u.add('F1', 'FUSE', '1206', p1='P24', p2='VF')
     u.add('D1', 'SCH', 'SOD-323', p1='VM', p2='VF')  # pin 1 is the cathode
     u.add('D3', 'TVS', 'SOD-123FL', p1='VM', p2='GND')
@@ -46,6 +56,14 @@ def unit(places=None):
     put('R19', 'IN', 'GND', 'R120', '0603')
     put('R20', 'IN', 'INM', 'R10K')
     put('C11', 'INM', 'GND', 'C100N')
+    put('R23', 'INM', 'GND', 'R1K5')
+    put('R26', 'IN2', 'HR3', 'R10K')
+    put('R27', 'HR3', 'GND', 'R1K5')
+    put('C19', 'HR3', 'GND', 'C100N')
+    core.out24(u, 'T1', 'R24', 'HR1', 'OUT')
+    core.out24(u, 'T2', 'R25', 'HR2', 'OUT2')
+    for ref, a, b in (('D4', 'VF', 'IN'), ('D5', 'VF', 'OUT'), ('D6', 'IN', 'GND'), ('D7', 'OUT', 'GND')):
+        u.add(ref, 'SCH', 'SOD-323', p1=a, p2=b)
     put('R21', 'OUTM', 'OUTF', 'R470')
     put('R22', 'OUTF', 'OUT', 'R470')
     put('C12', 'OUTF', 'GND', 'C1U')
@@ -61,7 +79,7 @@ def unit(places=None):
     return u
 
 
-NEAR = [*core.NEAR, ('R19', '1', 'R20', '1', 1), ('C11', '1', 'U1', '18', 2), ('R21', '1', 'U1', '24', 1), ('D3', '1', 'D1', '1', 1)]
+NEAR = [*core.NEAR, ('R19', '1', 'R20', '1', 1), ('C11', '1', 'U1', '18', 2), ('R21', '1', 'U1', '24', 1), ('D3', '1', 'D1', '1', 1), ('R23', '1', 'C11', '1', 1), ('R27', '1', 'R26', '2', 1)]
 
 
 def room(kind, x, y):

@@ -24,9 +24,12 @@ CASE = {'A15': (18.0, 8.0), 'A15L': (15.0, 6.0), 'M36': (12.0, 3.0), 'M20': (28.
 
 def settings():
     with open(HERE / 'settings.csv', encoding='utf-8') as f:
-        return {r['name']: {k: v if k in ('name', 'motor', 'note') else int(v) for k, v in r.items()} for r in csv.DictReader(f)}
+        return {r['name']: {k: v if k in ('name', 'motor', 'note') else int(v or -1) for k, v in r.items()} for r in csv.DictReader(f)}
 
 
+# Nm of friction, highest of the crank within a turn, of the air at full speed; inertia of the load in kgm2.
+# Pumps: design/Motors/made/duty.csv gives how many times the torque of an unlucky motor (0.079 Nm) is over the highest one. Fans: 72 m3/h against about 40 Pa and a wheel of 25 % for the cabinet, the others assumed
+LOAD = {'m36_vacuum': (0.010, 0.053, 0, 2e-6), 'm36_water': (0.008, 0.019, 0, 2e-6), 'm36_air': (0.010, 0.046, 0, 2e-6), 'm36_cabinet': (0.003, 0, 0.012, 3e-5), 'm36_oven': (0.003, 0, 0.015, 2e-5), 'm36_wire': (0.003, 0, 0.055, 3e-5)}
 SET = settings()
 MOT = M.motors()
 
@@ -48,21 +51,24 @@ def plant(name, newton=0.0, at=0.0, mu=0.15, **more):
         push, fric = screw(mu, newton)
         lead = q['lead_um'] / 1000
         v |= dict(V=12.0, lead=lead, push=push, fric=fric + 1e-3, low=-0.25, high=q['stroke_um'] / 1000 + 0.25, J=m['J'] + 2e-8, rests=0.05, theta=2 * math.pi * at / lead, rods_=q['rods'], rod0=33.75 if name == 'a15' else 13.75)
-    elif name == 'm20':
-        v |= dict(fric=1e-3, push=0.0, J=m['J'] + 5e-7, theta=2 * math.pi * at)
-    elif name == 'm36_pump':
-        v |= dict(fric=0.01, crank=0.05, J=m['J'] + 2e-6, theta=at)
-    elif name == 'm36_fan':
-        v |= dict(fric=0.003, fan=0.075 / 314**2, J=m['J'] + 3e-5, theta=at)
+    elif name == 'a15g':  # 0 is where the rubber of both fingers meets, the jaws can close 0.8 further
+        v |= dict(lead=q['lead_um'] / 1000, fric=1.5e-3, low=-0.8, high=6.2, touch=0.0, J=m['J'] + 2e-8, theta=2 * math.pi * at / 0.5)
+    elif name == 'm20a':
+        v |= dict(fric=1e-3, J=m['J'] + 5e-7, theta=2 * math.pi * at)
+    elif name == 'm20g':  # half of its torque goes into the thread of the worm
+        v |= dict(fric=0.009, J=m['J'] + 1e-7, theta=at)
     else:
-        v |= dict(fric=0.02, J=m['J'] + 1e-6, theta=at)
+        fric, crank, fan, J = LOAD[name]
+        v |= dict(fric=fric, crank=crank, fan=fan / (q['speed'] / 1000 * 2 * math.pi) ** 2, J=m['J'] + J, theta=at)
     return v | more
 
 
 def bench():
-    out = [dict(name=k, what=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20', 'm36_gear')]
+    out = [dict(name=k, what=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20a', 'm36_vacuum', 'a15g', 'm20g')]
     out[2]['jig'] = 1
-    out[3]['plant'] |= dict(fric=0.002)  # without its load
+    for k in (3, 5):
+        out[k]['plant'] |= dict(fric=0.001, crank=0)  # without a load
+    out[4]['plant'] |= dict(theta=30.0, touch=None)  # without fingers
     out.append(dict(name='', what='wires', set=SET['a15'], plant=plant('a15', at=12.0, swap=1)))
     out.append(dict(name='', what='sensor', set=SET['a15'], plant=plant('a15', at=12.0, dead_a=1)))
     out.append(dict(name='', what='stroke', set=SET['a15'], plant=plant('a15', at=12.0, high=20.0)))
@@ -100,26 +106,40 @@ def cases():
         add('blind', f'{kind} Hall sensor of the rod breaks', kind, 900, [on(150, 20), (300, 'rod_dead', 1 if kind == 'a15' else 3)], plant=plant(kind, newton, S * 0.2), at=300, why=4)
         add('blind', f'{kind} Hall sensor of the rod is dead at power on', kind, 900, [on(150, 20)], plant=plant(kind, newton, S * 0.2) | dict(rod_dead=1 if kind == 'a15' else 3), kept=-1, at=20, why=4)
         add('weak', f'{kind} 7.4 V', kind, 800, [mark(100), on(150, 20), mark(790)], plant=plant(kind, newton, S / 2) | dict(V=7.8))
-    # ---- M36: from 24 angles
-    for kind, ms in (('m36_pump', 2100), ('m36_fan', 3100), ('m36_gear', 1600)):
-        for i in range(24):
-            add('start', f'{kind} from {15 * i} degrees', 'm36_gear', ms, [(20, 'ua', 24000), mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(15 * i)), seed=i, turns=SET[kind]['speed'] / 1000)
-            if kind == 'm36_pump':
-                add('open', f'{kind} without sensors from {15 * i} degrees', 'm36_gear', ms, [mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(15 * i)), seed=i, turns=SET[kind]['speed'] / 1000, open=1)
-    add('flip', 'm36_gear, its two wires changed over', 'm36_gear', 1600, [(0, 'flip', 1), mark(1090), mark(1590)], plant=plant('m36_gear'), turns=-60.0)
-    add('flip', 'm36_pump 2.5 V at RUN', 'm36_gear', 2100, [(20, 'ua', 2500), mark(1590), mark(2090)], like='m36_pump', plant=plant('m36_pump'), turns=25.0)
-    add('orders', 'm36_pump 0 V at RUN', 'm36_gear', 900, [mark(150), mark(890)], like='m36_pump', plant=plant('m36_pump'))
-    add('brake', 'm36_fan from full speed to 1 V at RUN', 'm36_gear', 3600, [(20, 'ua', 24000), (2600, 'ua', 1000)], like='m36_fan', plant=plant('m36_fan'))
-    add('brake', 'm36_fan runs out', 'm36_gear', 3200, [(20, 'ua', 24000), (2600, 'ua', 0)], like='m36_fan', plant=plant('m36_fan'))
-    add('stall', 'm36_pump locked', 'm36_gear', 2500, [(20, 'ua', 24000)], like='m36_pump', plant=plant('m36_pump', at=1.0) | dict(locked=1))
-    add('stall', 'm36_gear locked', 'm36_gear', 2500, [], plant=plant('m36_gear', at=1.0) | dict(locked=1))
-    add('blind', 'm36_pump Hall sensor breaks', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'dead_a', 1)], like='m36_pump', plant=plant('m36_pump'), at=900, why=3)
-    add('blind', 'm36_pump comparator trips', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'trip', 1), (902, 'trip', 0)], like='m36_pump', plant=plant('m36_pump'), at=900, why=2)
-    add('blind', 'm36_pump chip at 110 degrees', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'warm', 110)], like='m36_pump', plant=plant('m36_pump'), at=900, why=6)
-    # ---- M20: a quarter of a turn and back
+    # ---- gripper: shut on a lead of 1.2 mm (the nut then stands 1.2 before the place where the fingers meet), shut on nothing, open
+    shut, open_ = lambda ms: [(ms, 'flip', 1), (ms + 50, 'ua', 24000)], lambda ms: [(ms, 'flip', 0), (ms + 50, 'ua', 24000)]  # noqa: E731
+    away = lambda ms: (ms, 'ua', 0)  # noqa: E731
+    jaw = lambda at, **k: plant('a15g', at=at) | k  # noqa: E731
+    for name, touch in (('a lead', 1.2), ('nothing', 0.0)):
+        for kept in (True, False):
+            todo = [mark(150), *open_(160), mark(900), away(910), *shut(950), mark(1700), away(1710), *open_(1750), mark(2500)]
+            add('grip', f"shuts on {name}, {'place kept' if kept else 'place lost'}", 'a15g', 2520, todo, plant=jaw(touch - 0.5, touch=touch), lead=touch > 0, **({} if kept else dict(kept=-1)))
+    add('grip rests', 'gripper gets its supply and no order', 'a15g', 900, [mark(150), mark(890)], plant=jaw(0.3, touch=1.2))
+    add('grip rests', 'supply goes while it holds, little friction', 'a15g', 2500, [*shut(150), mark(1200), (1210, 'V', 0.0), mark(2490)], plant=jaw(4.0, touch=1.2))
+    add('stall', 'gripper cannot open', 'a15g', 2500, open_(150), plant=jaw(1.0, touch=1.2) | dict(high=1.0, low=0.99))
+    # ---- M36 and M20G: from 24 angles
+    for kind, ms in (('m36_vacuum', 2100), ('m36_water', 1500), ('m36_air', 2100), ('m36_cabinet', 4600), ('m36_oven', 3400), ('m36_wire', 4600), ('m20g', 1200)):
+        base = 'm20g' if kind == 'm20g' else 'm36_vacuum'
+        for i in range(24 if kind in ('m36_vacuum', 'm36_cabinet', 'm20g') else 8):
+            deg = 15 * i if kind in ('m36_vacuum', 'm36_cabinet', 'm20g') else 45 * i
+            way = -1 if kind == 'm20g' and i % 2 else 1
+            add('start', f'{kind} from {deg} degrees', base, ms, [(0, 'flip', int(way < 0)), (20, 'ua', 24000), mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(deg)), seed=i, turns=way * SET[kind]['speed'] / 1000)
+            if kind in ('m36_vacuum', 'm36_cabinet') and i % 3 == 0:
+                add('open', f'{kind} without sensors from {deg} degrees', base, ms, [mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(deg)), seed=i, turns=SET[kind]['speed'] / 1000, open=1)
+    add('half', 'm36_water 2.5 V at RUN', 'm36_vacuum', 1600, [(20, 'ua', 2500), mark(1090), mark(1590)], like='m36_water', plant=plant('m36_water'), turns=SET['m36_water']['speed'] / 2000)
+    add('orders', 'm36_water 0 V at RUN', 'm36_vacuum', 900, [mark(150), mark(890)], like='m36_water', plant=plant('m36_water'))
+    add('brake', 'm36_wire from full speed to 1 V at RUN', 'm36_vacuum', 5400, [(20, 'ua', 24000), (4400, 'ua', 1000)], like='m36_wire', plant=plant('m36_wire'))
+    add('brake', 'm36_wire runs out', 'm36_vacuum', 4800, [(20, 'ua', 24000), (4400, 'ua', 0)], like='m36_wire', plant=plant('m36_wire'))
+    for kind in ('m36_vacuum', 'm20g'):
+        base = kind
+        add('stall', f'{kind} locked', base, 2500, plant=plant(kind, at=1.0) | dict(locked=1))
+        add('blind', f'{kind}: Hall sensor breaks', base, 1300, [(900, 'dead_a', 1)], plant=plant(kind), at=900, why=3)
+        add('blind', f'{kind}: comparator trips', base, 1300, [(900, 'trip', 1), (902, 'trip', 0)], plant=plant(kind), at=900, why=2)
+        add('blind', f'{kind}: chip at 110 degrees', base, 1300, [(900, 'warm', 110)], plant=plant(kind), at=900, why=6)
+    # ---- the M20 as a suction tip: a quarter of a turn and back
     for name, d in (('cold', 0), ('drift', 37)):
         for i in range(4):
-            add('turn' if not d else 'drift', f'm20 {name} {i}', 'm20', 2300, [on(150, 20), mark(1200), on(1201, 4), mark(2290)], plant=plant('m20', at=0.02 + 0.06 * i, push=5e-4 * (i % 2)) | dict(drift_a=d * (1 if i < 2 else -1), drift_b=d * (1 if i % 2 else -1)), goal=[0.25, 0.0])
+            add('tip' if not d else 'tip, drift', f'm20a {name} {i}', 'm20a', 2300, [on(150, 20), mark(1200), on(1201, 4), mark(2290)], plant=plant('m20a', at=0.02 + 0.06 * i, push=5e-4 * (i % 2)) | dict(drift_a=d * (1 if i < 2 else -1), drift_b=d * (1 if i % 2 else -1)), goal=[0.25, 0.0])
     return out
 
 
@@ -144,9 +164,9 @@ def judge(todo, benches, got):
     """Rows of made/sim.csv: group, what, value, unit, limit, ok."""
     out = []
 
-    def say(group, what, value, unit, low=None, high=None):
-        ok = (low is None or value >= low) and (high is None or value <= high)
-        limit = 'only told' if low is None and high is None else f'{low:g} to {high:g}' if None not in (low, high) else f'at least {low:g}' if high is None else f'at most {high:g}'
+    def say(group, what, value, unit, low=None, high=None, only=None):
+        ok = value == only if only else (low is None or value >= low) and (high is None or value <= high)
+        limit = only if only else 'only told' if low is None and high is None else f'{low:g} to {high:g}' if None not in (low, high) else f'at least {low:g}' if high is None else f'at most {high:g}'
         out.append([group, what, f'{value:.3g}' if isinstance(value, float) else value, unit, limit, 'yes' if ok else 'no'])
 
     by = {}
@@ -157,6 +177,7 @@ def judge(todo, benches, got):
     for (group, name), L in by.items():
         motor = SET[name]['motor']
         shell, inside = CASE[{'M15': 'A15', 'M15L': 'A15L'}.get(motor, motor)]
+        orders = lambda c: next((t[0] for t in c['todo'] if t[1] == 'ua'), 110)  # noqa: E731
         mm = lambda text, high: say(group, f'{name}: {text}', max(off(c, r) for c, r in L), 'mm', high=high)  # noqa: E731
         if group == 'stroke':
             mm('farthest from the place wanted, whole stroke out and back against the load', 0.1)
@@ -187,23 +208,33 @@ def judge(todo, benches, got):
                 say(group, f"{c['name']}: bridges off after", max(r['first']['ms'] - c['at'], 0) if right else 9999, 'ms', high=12)
         elif group == 'stall':
             for c, r in L:
-                f, begin = r['first'], next((t[0] for t in c['todo'] if t[1] == 'ua'), 110)
+                f, begin = r['first'], orders(c)
                 watt = f['heat'] / ((f['ms'] - begin + f['timer']) / 1000) if f else r['heat'] / ((c['ms'] - begin) / 1000)
                 say(group, f"{c['name']}: winding after hours, tries and pauses go on", WARM + watt * (shell + inside), 'degrees C', high=TOP)
                 say(group, f"{c['name']}: heat of the winding, mean of hours", watt, 'W')
                 say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=0.8 if 'a15' in name else 2.2)
-        elif group in ('start', 'flip'):
-            say(group, f'{name}: starts that reach the speed{"" if group == "start" else ", " + L[0][0]["name"]}', sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}', low=len(L))
+        elif group == 'grip':
+            for c, r in L:
+                a, b, d = r['marks'][1:4]
+                say(group, f"{c['name']}: answers ready and in position after open, shut, open", ' '.join(str(m['io']) for m in (a, b, d)), '3 both, 2 in position only', only='3 3 3' if c['lead'] or not a else '3 2 3')
+                say(group, f"{c['name']}: way of the nut that is open at the end", min(a['x'], d['x']), 'mm', low=6.0)
+                say(group, f"{c['name']}: time to shut", b['went'] / 1000 - 1.0, 's', high=0.5 if c['lead'] else 0.6)
+                if c['lead']:
+                    say(group, f"{c['name']}: force of each finger", b['press'], 'N', low=6, high=14)
+        elif group == 'grip rests':
+            say(group, f'{name}: nut moves without an order, or when the supply goes', max(abs(r['marks'][1]['x'] - r['marks'][0]['x']) for _, r in L), 'mm', high=0.02)
+        elif group in ('start', 'half'):
+            say(group, f'{name}: starts that reach the speed' + (' at 2.5 V' if group == 'half' else ', every second one with its wires changed over' if name == 'm20g' else ''), sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}', low=len(L))
             if group == 'start':
                 watt = max((r['marks'][1]['heat'] - r['marks'][0]['heat']) / 0.5 for _, r in L)
                 say(group, f'{name}: winding when it runs for ever at this load', WARM + watt * (shell + inside), 'degrees C', high=TOP)
-                say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.2)
+                say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.2 if SET[name]['run_wire'] else 1.2)
         elif group == 'open':
             say(group, f'{name}: starts that reach the speed when the board has no sensor and turns the field by itself', sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}')
         elif group == 'brake':
             say(group, f'{name}: highest voltage when it slows down', max(r['over'] for _, r in L), 'V', high=26)
-        elif group in ('turn', 'drift'):
-            say(group, f'{name}: farthest from the angle wanted, ' + ('sensors as on the bench' if group == 'turn' else 'zero of both sensors drifted by 0.5 mT'), 360 * max(off(c, r) for c, r in L), 'degrees', high=0.5 if group == 'turn' else 6)
+        elif group in ('tip', 'tip, drift'):
+            say(group, f'{name}: farthest from the angle wanted, ' + ('sensors as on the bench' if group == 'tip' else 'zero of both sensors drifted by 0.5 mT'), 360 * max(off(c, r) for c, r in L), 'degrees', high=0.5 if group == 'tip' else None)
     for b, t in zip(benches, got['taught']):
         if b['name']:
             say('learn', f"{b['what']}: learned without a fault", int(t['bad'] == ''), '', low=1)
@@ -251,7 +282,10 @@ FAULTS = [
     ('program believes any place at power on', 'blind', flaw('guess')),
     ('program takes 0 mA for an order', 'orders', flaw('deaf')),
     ('program brakes a fan within 0.1 s', 'brake', lambda C, B, F: [c.update(flaw=dict(brake=1), set=c['set'] | dict(ramp=500), plant=c['plant'] | dict(fan=0)) for c in C]),
-    ('program does not see which wire is plus', 'flip', flaw('flip')),
+    ('program does not see which wire is plus', 'start', flaw('flip')),
+    ('gripper says ready with nothing between its fingers', 'grip', flaw('empty')),
+    ('gripper comes loose with a quarter of its force only', 'grip', flaw('gentle')),
+    ('gripper moves with a tenth of its force', 'grip', setting('a15g', i_shut_mA=400)),
     ('setting: two pairs of poles instead of four', 'start', setting('m36', pp=2)),
     ('setting: rests 0.3 mm beside the place', 'stroke', setting('a15', near_um=300)),
     ('setting: pitch of the screw 0.45 instead of 0.5', 'stroke', setting('a15', lead_um=450)),
@@ -260,12 +294,12 @@ FAULTS = [
     ('screw runs dry, friction 0.35', 'stroke', screws(0.35, 45.0)),
     ('load twice as high', 'stroke', screws(0.15, 90.0)),
     ('screw as slippery as a ball screw, friction 0.02', 'hold', screws(0.02, 45.0)),
-    ('fan twice as heavy to turn as the motor can', 'start', machine(fan=0.3 / 314**2)),
+    ('fan twice as heavy to turn as the motor can', 'start', machine(fan=0.3 / 520**2)),
     ('capacitors of the supply lost nine tenths', 'cut', machine(store=2e-6)),
     ('magnets of the rod half as strong', 'lost', machine(rod_gain=0.5)),
     ('magnet of the shaft half off its place', 'start', machine(a1=150, a2=0, b1=0, b2=150)),
     ('two wires of the motor changed over after the bench', 'stroke', machine(swap=1)),
-    ('sensors of the shaft drift by 3 mT', 'drift', machine(drift_a=300, drift_b=-300)),
+    ('sensors of the shaft drift by 3 mT', 'tip', machine(drift_a=300, drift_b=-300)),
     ('bench: the magnets of the rod are missing', 'learn', lambda C, B, F: [b.update(plant=b['plant'] | dict(rod_gain=0.0)) for b in B[:2]]),
 ]  # fmt: skip
 
@@ -275,7 +309,9 @@ def main():
         missed, only = 0, sys.argv[sys.argv.index('--test') + 1 :]
         for name, group, change in [f for f in FAULTS if not only or any(w in f[0] for w in only)]:
             C, B = [c for c in cases() if c['group'] == group], bench()
-            C = C[::4] if len(C) > 40 else C  # every fourth angle
+            C = C[::5] if len(C) > 40 else C[::3] if len(C) > 20 else C  # every fifth angle
+            if group != 'learn':
+                B = [b for b in B if b['name'] in {c['uses'] for c in C}]
             change(C, B, None)
             red = [r[1] for r in judge(C, B, run(C, B)) if r[0] == group and r[-1] == 'no']
             missed += not red

@@ -120,6 +120,7 @@ class Unit:
         # for boards that carry the current of a motor: bare pads for wires (net, layer, shape), copper areas (net, layer, shape) and fixed holes (net, x, y)
         s.bare, s.pours, s.stitch = [], [], []
         s.tall = {}  # part: boxes where it finds no room below the board
+        s.cut, s.short = None, ()  # x where a shorter board breaks off, and the variants that are shorter
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):
         s.parts.append(
@@ -141,6 +142,8 @@ class Unit:
         text += repr([LAND[p['shape']] for p in s.parts])
         if s.bare or s.pours or s.stitch:
             text += repr((s.bare, s.pours, s.stitch))
+        if s.cut:
+            text += repr(s.cut)
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
     def pads(s):
@@ -181,8 +184,13 @@ class Unit:
             group[a] = top(a)
         return group, {top(('hole', k)) for k, _ in holes}
 
-    def bites(s):
-        return [(0.0, s.tab + PITCH * k) for k in (-2, -1, 0, 1, 2)]
+    def bites(s, x=0.0):
+        return [(x, s.tab + PITCH * k) for k in (-2, -1, 0, 1, 2)]
+
+    def slots(s, more=0.0):
+        """The two gaps beside the second row of holes, where a shorter board breaks off."""
+        a, b = s.cut - 1.7 - more, s.cut + more
+        return [G.box(a, -0.1, b, s.tab - TAB / 2 + more), G.box(a, s.tab + TAB / 2 - more, b, s.d + 0.1)]
 
     def outline(s):
         return G.box(0, 0, s.w, s.d)
@@ -213,6 +221,11 @@ class Unit:
         fixed += [dict(net='#', layers=[0, 1, 2], shape=move(['s', x, y, x, y, BITE / 2 - 0.05])) for x, y in s.bites()]
         fixed += [dict(net='#', layers=[], shape=move(['s', x, y, x, y, 0.8])) for x, y, _ in s.nest]  # no hole there
         fixed += [dict(net='#', layers=[], shape=move(['s', -3.4, s.tab, 0.3, s.tab, 2.6]))]
+        if s.cut:
+            fixed += [dict(net='#', layers=[0, 1, 2], shape=move(['s', x, y, x, y, BITE / 2 - 0.05])) for x, y in s.bites(s.cut)]
+            fixed += [dict(net='#', layers=[], shape=move(['s', s.cut - 3.4, s.tab, s.cut + 0.3, s.tab, 2.6]))]
+            for a, b, c, d in (g.bounds for g in s.slots(EDGE - ROOM)):
+                fixed.append(dict(net='#', layers=[0, 1, 2], shape=move(['r', (a + c) / 2, (b + d) / 2, (c - a) / 2, (d - b) / 2])))
         for net, x, y in s.stitch:
             fixed += [dict(net=net, layers=[0, 1, 2], shape=move(['s', x, y, x, y, RING / 2])), dict(net='#', layers=[], shape=move(['s', x, y, x, y, 0.3]))]
         a = EDGE - ROOM
@@ -310,6 +323,7 @@ class Unit:
     def plane(s, net, q):
         away = [G.Point(x, y).buffer(d / 2 + 0.3, 16) for x, y, d in s.holes]
         away += [G.Point(x, y).buffer(BITE / 2 + 0.3, 8) for x, y in s.bites()]
+        away += [G.box(s.cut - 1.7 - EDGE, 0, s.cut + EDGE, s.d)] if s.cut else []
         away += [G.Point(x, y).buffer(RING / 2 + 0.2, 4) for n, x, y in s.vias if n != net]
         away += [r1.poly(sh).buffer(0.2, 4) for n, k, sh in s.lines if k == q and n != net]
         a = s.outline().buffer(-EDGE - 0.02, join_style=2).difference(join(away)).buffer(-0.08, 2).buffer(0.08, 2)

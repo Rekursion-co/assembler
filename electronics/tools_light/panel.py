@@ -51,7 +51,9 @@ class Panel:
     def solid(s):
         u = s.u
         tabs = [G.box(-2.1, u.tab - TAB / 2, 0.1, u.tab + TAB / 2), G.box(u.w - 0.1, s.tail - TAIL / 2, u.w + 2.1, s.tail + TAIL / 2)]
-        return join([*s.rails, *[s.move(k, join([u.outline(), *tabs])) for k in range(len(s.places))]])
+        whole = join([u.outline(), *tabs])
+        short = whole.difference(join(u.slots())) if u.cut else whole
+        return join([*s.rails, *[s.move(k, short if q[3] in u.short else whole) for k, q in enumerate(s.places)]])
 
     def wire_rails(s):
         """The rails that carry copper: the first ones of the list, one area without a hole."""
@@ -123,6 +125,7 @@ class Panel:
         out = []
         for k in range(len(s.places)):
             out += [s.spot(k, *p) for p in s.u.bites()]
+            out += [s.spot(k, *p) for p in s.u.bites(s.u.cut)] if s.places[k][3] in s.u.short else []
             out += [s.spot(k, s.u.w, s.tail + PITCH * i) for i in (-1, 0, 1)]
         return out
 

@@ -26,17 +26,17 @@ def a15(unit, stuff):
 
 
 def m36(unit, stuff):
-    """Eight squares on both sides of a rail in the middle that carries their wires."""
+    """Ten boards on both sides of a rail in the middle that carries their wires."""
     from circuit_of import M36 as c
 
     w, d = c.W, c.D
     places = []
     for i, v in enumerate(c.PANEL):
-        x = -66.3 + (d + 2.0) * (i % 4)
-        places.append((x + d, 8.0, 90, v) if i < 4 else (x, -8.0, 270, v))
+        x = -66.3 + (d + 2.0) * (i % 5)
+        places.append((x + d, 8.0, 90, v) if i < 5 else (x, -8.0, 270, v))
     e = 8.0 + w + 2.0
-    rails = [G.box(-80, -60, -68.3, 60), G.box(-69, -6, 80, 6), G.box(-66.3 + 4 * d + 8.0, -60, 80, 60), G.box(-80, e, 80, 60), G.box(-80, -60, 80, -e)]
-    return Panel(unit, places, rails, 2, c.TAIL, stuff, 'R1K', (75.0, 0.0), (0.0, 54.0))
+    rails = [G.box(-80, -60, -68.3, 60), G.box(-69, -6, 80, 6), G.box(-66.3 + 5 * (d + 2.0), -60, 80, 60), G.box(-80, e, 80, 60), G.box(-80, -60, 80, -e)]
+    return Panel(unit, places, rails, 2, c.TAIL, stuff, 'R1K', (76.8, 0.0), (0.0, 54.0))
 
 
 def amps(width, q, heat=HEAT):
