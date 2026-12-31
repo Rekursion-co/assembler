@@ -181,6 +181,15 @@ def pulley(m, f, z, u, v, a, b, bore, name, p=3.0, hub=None, flanged=False, note
     return r
 
 
+def half(f, D, u, v, a, b, side):
+    """Half a disc, side +1 or -1 of the line u: the flag of a home switch. The program of the control wants half a turn on and half a turn off (Control/simwire.py)."""
+    return cut(f.cy(D, u, v, a, b), f.bx(*sorted((u, u - side * D)), v - D, v + D, a - 1, b + 1))
+
+
+FLAG = 'EN AW-6082, turned, then half of the disc milled off'
+SETS = 'Set it with its lamp: turn the axis 1.5 degrees from its home mark, turn the flag until the lamp of the switch changes, tighten.'
+
+
 def belt(m, f, z1, z2, d, th, a, b, p=3.0, T=0, width=10):
     """z1 on the driven shaft in the centre, z2 on the motor at distance d in direction th."""
     r1, r2 = (z * p / math.pi / 2 - (0.38 if p == 3 else 0.57) for z in (z1, z2))
@@ -315,6 +324,13 @@ def tower(m, f, zone, plate, tube, out, z, belt_T, d, th, kind, posts, shaft_top
     return u, v
 
 
+def holding(m, part, f, at, a, b):
+    """Two threads M3 in a plate of the unit, for the bracket of the home switch: electronics/I1/holders."""
+    p = next(p for p in m.parts if p['name'] == part)
+    p['s'] = cut(p['s'], *(f.cy(2.5, *c, a - 1, b + 1) for c in at))
+    p['note'] += ' Two threads M3 for the bracket of the home switch.'
+
+
 def e_drive():
     f = F(2, 1000.0, 2115.0)
     m = unit(
@@ -345,6 +361,20 @@ def e_drive():
         post(m, f, 4, 8, *q[:2], 518, 533, f'post_{i + 1}')
     m.hole('Keyed pallet', 'z', f.p(30, -30, 518), 3.3, 10, 'M4 thread, 8 deep, third post of the motor plate')
     m.screws['M4x25'] += 3
+    m.add(
+        'home_flag',
+        cut(
+            fuse(f.cy(23, 0, 0, 597.2, 603), half(f, 48, 0, 0, 602.9, 607, 1)),
+            f.cy(12.05, 0, 0, 590, 610),
+            f.across(3.3, 0, 0, 600.1, 20),
+            f.across(3.3, 0, 0, 600.1, 20).rotated(V(*f.p(0, 0, 600.1)), V(0, 0, 1), 120),
+        ),
+        FLAG,
+        'Bore 12H7, slides on the spindle from above. Two threads M4 for set screws. ' + SETS,
+        group='turns',
+    )
+    m.screws['set screw M4x5'] += 2
+    holding(m, 'plate', f, [(-13.5, -29), (4, -29)], 533, 541)
     return [m]
 
 
@@ -800,8 +830,21 @@ def nutrunners():  # A-Service-holder/R7: thin spindles in the jaws, both motors
         pulley(m, f, 20, 0, 0, *Z, 6, 'pulley_big', hub=(15, Z[1], 786), flanged=True)
         pulley(m, f, 20, u, v, *Z, 8, 'pulley_small', hub=(15, Z[1], 785), flanged=True, grp='head')
         belt(m, f, 20, 20, d, th, Z[0] + 1, Z[1] - 1, T=T)
-        motor(m, f, 'G10', u, v, 787, 1, 0, shaft=17)
+        motor(m, f, 'G10', u, v, 787, 1, 0)
         m.parts[-1]['group'] = m.parts[-2]['group'] = 'head'
+        m.add(
+            'home_flag',
+            cut(
+                fuse(f.cy(17, u, v, 765.3, 769.4), half(f, 28, u, v, 761.4, 765.4, 1)),
+                f.cy(8.05, u, v, 765.4, 770),
+                f.across(2.5, u, v, 766.9, 12),
+            ),
+            FLAG,
+            'Sits on the end of the shaft of the gearhead, below the pulley: both pulleys have 20 teeth, so it turns like the spindle. Bore 8H7, 4 deep. One thread M3 for a set screw on the flat of the shaft. '
+            + SETS,
+            group='head',
+        )
+        m.screws['set screw M3x4'] += 1
         [
             m.hole(jaw, 'z', f.p(a, -6.5, 685), 2.9, 10, 'through, countersunk from below: body of the nutrunner')
             for a in (-2.6, 2.6)
@@ -826,11 +869,12 @@ def nutrunners():  # A-Service-holder/R7: thin spindles in the jaws, both motors
         *(g.cy(3.4, a, 22.1, 740, 752) for a in (-37, -20, 20, 37)),
         *(g.cy(5.8, a, 22.1, 748.4, 752) for a in (-37, -20, 20, 37)),
     )
+    p = cut(p, *(g.cy(2.5, a, -60.3, 780, 788) for a in (-9, 17)))
     m.add(
         'hanger',
         p,
         'steel S235, 6 and 4 mm sheet, welded',
-        'Stands on the receiver and carries both motors. Two bores 25H7 for the centring of the gearheads, their holes are countersunk from below.',
+        'Stands on the receiver and carries both motors. Two bores 25H7 for the centring of the gearheads, their holes are countersunk from below. Two threads M3 for the bracket of the home switches.',
         group='head',
     )
     [
@@ -928,14 +972,19 @@ def assembly():  # H-Assembly-jig/R7: two screwdriver spindles through the beam,
         pulley(m, f, 20, u, v, 598.4, 609.4, 5, 'pulley_small', hub=(15, 609.4, 615), flanged=True)
         belt(m, f, 40, 20, d, th, 599, 609, T=165)
         m.add(
-            'end_washer',
-            cut(f.cy(14, 0, 0, 609.4, 611), f.cy(4.2, 0, 0, 600, 620)),
-            'steel 1.5 mm',
-            'Countersunk.',
+            'home_flag',
+            cut(
+                fuse(f.cy(14, 0, 0, 609.4, 624.1), half(f, 26, 0, 0, 624, 628, 1)),
+                f.cy(4.2, 0, 0, 600, 640),
+                f.cy(8.6, 0, 0, 621, 640),
+            ),
+            FLAG,
+            'Holds the pulley and goes up through the plate. Bore 4.2, countersunk at the ground of the bore of 8.6. ' + SETS,
             group='turns',
         )
-        m.screws['M4x12 countersunk'] += 1
+        m.screws['M4x20 countersunk'] += 1
         motor(m, f, 'S', u, v, 620, 1, 0, shaft=23)
+        m.may |= {('home_flag', '# H-Assembly-jig_R7_-25 plate')}  # through its bore of 16. Its disc turns 4 mm above it: src/switchholder.py
         m.hole('beam', 'z', f.p(0, 0, 596), 10, 16, 'through, opening for the spindle')
         m.screws['M3x12'] += 4
         m.screws['hexagon key 2.5 mm'] += 1
@@ -946,9 +995,15 @@ def assembly():  # H-Assembly-jig/R7: two screwdriver spindles through the beam,
         pl,
         *(t for c in cc for t in seat(g, 'S', *c, 610, 622, 0)),
         *(g.cy(3.4, a, b, 610, 622) for a, b, _ in P),
-        *(g.cy(16, a, 0, 611, 614) for a in (-25, 25)),
+        *(g.cy(16, a, 0, 611, 621) for a in (-25, 25)),
+        *(g.cy(2.5, a, 17.4, 611, 621) for a in (-12, 12)),
     )
-    m.add('plate', pl, AL + ', plate 8 mm', 'Carries both motors, holes as slots to tension the belts.')
+    m.add(
+        'plate',
+        pl,
+        AL + ', plate 8 mm',
+        'Carries both motors, holes as slots to tension the belts. Two bores of 16 for the flags of the home switches, two threads M3 for their bracket.',
+    )
     for i, (a, b, _) in enumerate(P):
         post(m, g, 3, 6, a, b, 596, 612, f'post_{i + 1}')
         m.hole('beam', 'z', g.p(a, b, 596), 2.5, 12, 'M3 thread, 10 deep, post of the motor plate')
@@ -1582,6 +1637,19 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         group='turns',
     )
     motor(m, f, 'G10', u, v, 758.5, 1, 0)
+    q2 = [(u + a, v + b) for a, b in (pol(6, 130), pol(6, 230))]
+    m.add(
+        'home_flag',
+        cut(
+            fuse(half(f, 24, u, v, 731, 736, -1), f.cy(7.9, u, v, 735, 736.8)),
+            *(f.cy(2.2, *c, 725, 740) for c in q2),
+        ),
+        FLAG,
+        'Under the pulley of the motor, centred in its bore: both pulleys have 20 teeth, so it turns like the spindle. Two screws M2x10, countersunk and flush, go into the pulley: drill and tap it M2, 6 deep, through the holes of the flag. '
+        + SETS.replace('turn the flag', 'loosen the pulley on the shaft and turn it'),
+        group='turns',
+    )
+    m.screws['M2x10 countersunk'] += 2
     p = fuse(f.bx(u - 21, u + 21, v - 21, -10.05, 750.5, 758.5), f.bx(-12.8, 21, -17, -10.05, 750.5, 784))
     r_ = [(a, w) for a in (-9, 9) for w in (764, 777)]
     m.add(
@@ -1590,9 +1658,10 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
             p,
             *head(f, 'G10', 'N11/R4', 'angle', u, v, 758.5, 1, 8),
             *(Part.makeCylinder(2.25, 12, V(*f.p(a, -19, w)), V(0, 1, 0)) for a, w in r_),
+            *(f.cy(2.5, a, -55.4, 750, 757.5) for a in (11, 41)),
         ),
         'steel S235, 8 mm, welded',
-        'Carries the gearhead in front of the slide. Bore 25H7 for its centring, its four holes are countersunk from below. Countersink the four M4 holes behind: the motor passes 2 mm in front of them.',
+        'Carries the gearhead in front of the slide. Bore 25H7 for its centring, its four holes are countersunk from below. Countersink the four M4 holes behind: the motor passes 2 mm in front of them. Two threads M3 from below, 7 deep, for the bracket of the home switch.',
     )
     [m.hole('Z slide body 3', 'y', f.p(a, -10, w), 3.3, 12, 'M4 thread, 10 deep: angle of the motor') for a, w in r_]
     m.hole('Z slide body 2', 'z', f.p(0, 0, 735), 12.5, 15, 'through, opening for the spindle')

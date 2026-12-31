@@ -389,6 +389,117 @@ fn flag(b: &mut Bench<Whole>, law: &Law, field: &[f64], gap: f64, rpm: f64, roun
     Passing { on, off, at: (sum / n, last), speed }
 }
 
+/// The flag of a turning axis of the first line, electronics/I1/holders/flags.csv: half a disc, in mm.
+struct Half {
+    /// from the shaft to the middle of the coil
+    at: f64,
+    /// the disc is whole between these radii
+    from: f64,
+    to: f64,
+    /// hub or pulley behind the missing half: how far behind the face, and its radius
+    step: f64,
+    hub: f64,
+    /// from the board to the face
+    gap: f64,
+}
+
+impl Half {
+    fn new(r: &crate::table::Row) -> Half {
+        Half {
+            at: r.f("coil_at_mm"),
+            from: r.f("flag_from_mm"),
+            to: r.f("flag_to_mm"),
+            step: r.f("step_mm"),
+            hub: r.f("metal_behind_to_mm"),
+            gap: r.f("gap_mm"),
+        }
+    }
+
+    /// What the coil sees at each degree, as a share of the target of 8 x 8 mm with which it was calibrated: (disc, metal behind the missing half).
+    /// At 0 degrees the straight edge of the disc goes through the middle of the coil, up to 180 the coil stands in front of the disc.
+    fn views(&self, field: &[f64]) -> Vec<(f64, f64)> {
+        const STEP: f64 = 0.4;
+        let spots: Vec<(f64, f64, f64)> = (-29..=29)
+            .flat_map(|i| (-29..=29).map(move |j| (f64::from(i) * STEP, f64::from(j) * STEP)))
+            .filter_map(|(x, y)| field.get((x.hypot(y) / 0.2).round() as usize).map(|w| (x, y, *w)))
+            .collect();
+        let whole: f64 = spots.iter().filter(|s| s.0.abs() <= 4.0 && s.1.abs() <= 4.0).map(|s| s.2).sum();
+        (0..=360)
+            .map(|a| {
+                let (s, c) = f64::from(a).to_radians().sin_cos();
+                let (mut disc, mut behind) = (0.0, 0.0);
+                for (x, y, w) in &spots {
+                    // turned back by a: the edge of the disc lies on the line v = 0
+                    let (u, v) = ((self.at + x) * c - y * s, (self.at + x) * s + y * c);
+                    let r = u.hypot(v);
+                    if v > 0.0 && r > self.from && r < self.to {
+                        disc += w;
+                    } else if r < self.hub {
+                        behind += w;
+                    }
+                }
+                (disc / whole, behind / whole)
+            })
+            .collect()
+    }
+}
+
+/// What a switch does in front of half a disc.
+struct Turning {
+    /// shortest time in ms
+    on: f64,
+    off: f64,
+    /// angles at which the output goes on and off, in degrees: mean, and farthest from the edge
+    goes: [(f64, f64); 2],
+    /// change of the raw number with the angle where it goes on
+    slope: f64,
+}
+
+fn turning(b: &mut Bench<Whole>, law: &Law, h: &Half, views: &[(f64, f64)], rpm: f64, rounds: f64) -> Turning {
+    let (far, near, deep) = (law.raw(AWAY.ln()), law.raw(h.gap.ln()), law.raw((h.gap + h.step).ln()));
+    let raw = |a: f64| {
+        let i = (a.floor() as usize).min(359);
+        let (p, q, k) = (views[i], views[i + 1], a - i as f64);
+        (near - far) * (p.0 + (q.0 - p.0) * k) + (deep - far) * (p.1 + (q.1 - p.1) * k)
+    };
+    let s = &mut b.piece.switch;
+    s.chip.x = AWAY.ln();
+    let (mut was, mut up, mut down, mut on, mut off) = (false, None, None, f64::MAX, f64::MAX);
+    let mut seen: [Vec<f64>; 2] = [vec![], vec![]];
+    let begin = f64::from(s.chip.ms) + 1.0;
+    let speed = 0.006 * rpm; // degrees in 1 ms
+    let mut t = 0.0;
+    while t < rounds * 360.0 / speed {
+        t += f64::from(PERIOD) * 1e-3;
+        s.chip.ms = (begin + t) as u32;
+        let a = (t * speed + 270.0).rem_euclid(360.0); // starts with the coil in front of the missing half
+        let edge = (a + 90.0).rem_euclid(180.0) - 90.0;
+        if rpm < 10.0 && edge.abs() > 60.0 {
+            continue; // nothing changes there. Saves time at a flag turned by hand
+        }
+        s.chip.add = raw(a);
+        let now = s.step(was);
+        if now && !was {
+            off = down.map_or(off, |d: f64| off.min(t - d));
+            up = Some(t);
+            seen[0].push((a + 180.0).rem_euclid(360.0) - 180.0);
+        }
+        if was && !now {
+            on = up.map_or(on, |u: f64| on.min(t - u));
+            down = Some(t);
+            seen[1].push(a - 180.0);
+        }
+        was = now;
+    }
+    s.chip.add = 0.0;
+    let goes = seen.map(|v| {
+        let mean = v.iter().sum::<f64>() / v.len() as f64;
+        (mean, v.iter().fold(mean, |m, a| m.max(*a)))
+    });
+    let at = goes[0].0.rem_euclid(360.0).clamp(0.5, 359.0);
+    Turning { on, off, goes, slope: (raw(at + 0.5) - raw(at - 0.5)).abs() }
+}
+
 /// Highest current that the switch takes for itself in mA: amplifier, processor at 64 MHz (7.5 mA, ST DS12991), lamp, and 1 mA for the rest.
 pub fn need(d: &Design) -> f64 {
     laws(d).2 + 7.5 + (3.3 - 1.9) / value(d, "I1", "R1K") * 1e3 + 1.0
@@ -444,6 +555,7 @@ fn own(d: &Design) -> Vec<Finding> {
         (Worst::most(), Worst::most(), Worst::least(), Worst::least(), Worst::most(), Worst::most());
     let mut refused = vec![];
     let mut noise = f64::NAN;
+    let mut turn = Worst::most();
     let e = Eyes::new(d);
     let coupled = beside(&e.upper, 20e-3) / e.upper.air();
     if let (Some(base), true) = (&list[0], dead.is_empty()) {
@@ -495,7 +607,46 @@ fn own(d: &Design) -> Vec<Finding> {
             b.piece.switch.chip.add = 0.0;
             // the flag is 8 mm thick: law of the target of 8 mm. Turned by hand it shows where the edge is seen
             let slow = flag(&mut b, base, &field, AIR + cover, 5.0, 2.0);
+            let halves = d.rows("../electronics/I1/holders/flags.csv");
+            for r in halves.iter() {
+                let h = Half::new(r);
+                let views = h.views(&field);
+                let rows = d.rows("Electrical/home_sensors.csv");
+                let Some(axis) = rows.iter().find(|x| x["axis"] == r["axis"]) else {
+                    turn.see(f64::INFINITY, format!("{} has no home sensor", &r["axis"]));
+                    continue;
+                };
+                b.piece.switch.chip.law = base.clone();
+                let slow = turning(&mut b, base, &h, &views, 5.0, 3.0);
+                let rpm = axis.f("turns_per_min");
+                let p = turning(&mut b, base, &h, &views, rpm, 6.0);
+                on.see(p.on / axis.f("drive_needs_ms"), format!("{}: on for {:.1} ms", &r["axis"], p.on));
+                off.see(p.off / axis.f("drive_needs_ms"), format!("{}: off for {:.1} ms", &r["axis"], p.off));
+                for i in 0..2 {
+                    wait.see((p.goes[i].1 - slow.goes[i].0) / (0.006 * (rpm - 5.0)), &r["axis"]);
+                }
+                let shake = 3.0 * spread / slow.slope;
+                for ((name, _), law) in names.iter().zip(list).take(5).skip(1) {
+                    let law = law.as_ref().unwrap();
+                    b.piece.switch.chip.law = law.clone();
+                    let q = turning(&mut b, law, &h, &views, 5.0, 3.0);
+                    for i in 0..2 {
+                        let off = (q.goes[i].0 - slow.goes[i].0).abs() + shake;
+                        turn.see(
+                            if off.is_nan() { f64::INFINITY } else { off },
+                            format!(
+                                "{}, {name}, {:.2} by noise, goes on {:.1} and off {:.1} degrees behind the edge",
+                                &r["unit"], shake, slow.goes[0].0, slow.goes[1].0
+                            ),
+                        );
+                    }
+                }
+                b.piece.switch.chip.law = base.clone();
+            }
             for r in d.rows("Electrical/home_sensors.csv").iter() {
+                if halves.iter().any(|h| h["axis"] == r["axis"]) {
+                    continue;
+                }
                 let p = flag(&mut b, base, &field, AIR + cover, r.f("turns_per_min"), 6.0);
                 on.see(p.on / r.f("drive_needs_ms"), format!("{}: on for {:.1} ms", &r["axis"], p.on));
                 off.see(p.off / r.f("drive_needs_ms"), format!("{}: off for {:.1} ms", &r["axis"], p.off));
@@ -538,6 +689,9 @@ fn own(d: &Design) -> Vec<Finding> {
         least("metal_switch.flag_off", "Time that it is off between two flags over what the drive needs", off.value(), "x", 2.0).worst(off.at).basis("the same"),
         most("metal_switch.delay", "Longest time by which the output is late at a passing flag", wait.value(), "ms", 1.0).worst(wait.at).basis("against the same flag turned by hand. Limit: one period of the 1 kHz of both bought switches"),
         most("metal_switch.edge", "Change of the place at which the flag is seen, 15 to 35 °C and supply 1 % off", edge.value(), "mm", 0.5).worst(edge.at).basis("on the rim of 22 mm. Limit: 0.5 mm is good enough, Electrical/home_switches.csv"),
+        most("metal_switch.turn", "Change of the angle at which a turning axis finds its home, 15 to 35 °C, supply 1 % off, and noise", turn.value(), "degrees", 0.5)
+            .worst(turn.at)
+            .basis("half a disc of electronics/I1/holders/flags.csv turned by hand, real program. Three times the noise. Limit: SLIP of design/Control/ethercat.py, beyond it the program says that the axis has lost steps"),
         most("metal_switch.heat", "Regulator at 30 V and 35 °C", hot, "°C", 125.0).worst(format!("{:.2} W, {:.1} mA", watts, need(d))).basis("strongest transistors of the amplifier, 120 K/W for SOT-89 on this board assumed"),
         least("metal_switch.output", "Voltage at the output with 50 mA and the lowest supply of 19.2 V", left, "V", 15.0).basis("diode 0.45 V, 10 ohm, 1 V for the PNP with 2.3 mA at its base. Limit: input of type 1, IEC 61131-2"),
         none("metal_switch.tests", "Limits of tests.csv that a good board does not pass, or that let a dead coil pass", "limits", &stand(d, list), 4).basis("coils without metal at 15 and 35 °C. Capacitors, copper and transistors 6 % off"),
@@ -557,12 +711,16 @@ fn own(d: &Design) -> Vec<Finding> {
 
 pub fn run(d: &Design) -> Vec<Finding> {
     let board = Panel { name: "I1", area: "metal_switch", old: &["E2S-W15 1M", "PR08-2DP"] };
-    let tables: [(&str, &[&str]); 5] = [
+    let tables: [(&str, &[&str]); 6] = [
         ("../electronics/I1/coil.csv", &[]),
         ("../electronics/I1/setting.csv", &[]),
         ("../electronics/I1/tests.csv", &["what", "low", "high"]),
         ("../electronics/I1/parts.csv", &["kind", "value"]),
         ("Electrical/home_sensors.csv", &["axis", "turns_per_min", "drive_needs_ms"]),
+        (
+            "../electronics/I1/holders/flags.csv",
+            &["axis", "unit", "coil_at_mm", "flag_from_mm", "flag_to_mm", "step_mm", "metal_behind_to_mm", "gap_mm"],
+        ),
     ];
     let mut out = remember(d, &tables, "I1", || own(d));
     out.push(places(d, "metal_switch", "I1", board.old));

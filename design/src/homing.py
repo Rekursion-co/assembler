@@ -7,7 +7,7 @@ import csv, json, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 import numpy as np
 import bodies
-from homeswitch import FAST, NEAR
+from homeswitch import FAST, near
 from control import trace
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -134,7 +134,7 @@ def main(seed=False):
                         unit=a['unit'],
                         free=('NO: ' + str(hit[0])) if hit else w,
                         mount=(
-                            NEAR
+                            near(n)
                             if n in FAST
                             else 'micro switch SS-5GL on the bearing block at the home end, 3 mm steel flag on the moving part; slotted flag on the output shaft for a turning axis. The bench test measures the exact place, so 0.5 mm is good enough'
                         )

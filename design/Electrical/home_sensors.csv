@@ -1,6 +1,6 @@
-axis,sensor,turns_per_min,lever_switch_may,sensor_Hz_needed,sensor_Hz,signal_ms,drive_needs_ms,wires
-A-Service-holder/R7,Autonics PR08-2DP,160,60,32,1000,31.2,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
-E-Drive/R2,Autonics PR08-2DP,84,60,17,1000,59.8,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
-E-Winder/R7,Autonics PR08-2DP,528,60,106,1000,9.5,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
-H-Assembly-jig/R7,Autonics PR08-2DP,500,60,100,1000,10.0,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
-N11/R4,Autonics PR08-2DP,160,60,32,1000,31.2,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
+axis,sensor,turns_per_min,lever_switch_may,sensor_Hz_needed,sensor_Hz,signal_ms,drive_needs_ms,wires,flag_degrees,instead_of
+A-Service-holder/R7,"I1, our own metal switch, electronics/I1",160,60,5,1000,187.5,1.0,"+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V",180,Autonics PR08-2DP
+E-Drive/R2,"I1, our own metal switch, electronics/I1",84,60,3,1000,358.6,1.0,"+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V",180,Autonics PR08-2DP
+E-Winder/R7,Autonics PR08-2DP,528,60,106,1000,9.5,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V",30,
+H-Assembly-jig/R7,"I1, our own metal switch, electronics/I1",500,60,17,1000,60.0,1.0,"+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V",180,Autonics PR08-2DP
+N11/R4,"I1, our own metal switch, electronics/I1",160,60,5,1000,187.5,1.0,"+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V",180,Autonics PR08-2DP
