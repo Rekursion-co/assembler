@@ -364,6 +364,7 @@ impl Slow {
     /// After power on: the angle from the two Hall sensors. The turn is the one that was kept when the supply went off, if the sensors of the rod agree.
     /// If not, or if none was kept, the one that they alone find. Between two turns that look alike the board takes the better one and is not sure: it looks again
     /// while the rod moves, half a mm is enough. `kept`: turns x 65,536.
+    #[allow(clippy::too_many_arguments)]
     pub fn wake(&mut self, f: &mut Fast, cal: &Cal, set: &Set, ha: i32, hb: i32, rods: &[i32; 4], kept: Option<i32>) {
         let (c, d) = cal.vector(ha, hb);
         f.est = angle(c, d);

@@ -2253,7 +2253,7 @@ fn rail_board() -> Vec<Fault> {
     );
     plant("boxes of half the size", "Electrical/rails.csv", every(set("box", "60x160x60")), "rail_board.box");
     plant("drivers with a lower limit", PARTS, part("R0R1", "0.2 Ohm 1 %"), "rail_board.drive_reserve");
-    plant("coils of 4.7 uH", PARTS, part("IND", "4.7 uH"), "rail_board.coil");
+    plant("coils of 2.2 uH", PARTS, part("IND", "2.2 uH"), "rail_board.coil");
     plant("inputs with 22 kOhm", PARTS, part("R8K06", "22 kOhm 1 %"), "rail_board.input_on");
     plant("inputs with 4.7 kOhm to 0 V", PARTS, part("R1K5", "4.7 kOhm 1 %"), "rail_board.input_off");
     plant("inputs with the old 2.7 kOhm to 0 V", PARTS, part("R1K5", "2.7 kOhm 1 %"), "rail_board.input_leak");
