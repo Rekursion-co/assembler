@@ -5,11 +5,11 @@ D1,its warning by the rise,5.7,6.5,63.5,53.5,40,1.4,0.6,0.3
 D1,the limit in a room of 30 °C,5.7,10.0,63.5,29.3,223,9.9,3.9,2.0
 D2,its warning by the rise,4.4,5.0,63.5,54.2,37,1.3,0.5,0.3
 D2,the limit in a room of 30 °C,4.4,10.0,63.5,19.3,415,20.5,8.2,4.1
-cells cabinet,its warning by the rise,8.2,9.5,63.5,53.1,42,1.5,0.6,0.3
-cells cabinet,the limit in a room of 30 °C,8.2,10.0,63.5,49.7,59,2.1,0.8,0.4
-Motors: Cell cabinet,its warning by the rise,2.6,8.0,63.5,14.3,606,over 24,12.8,6.4
-Motors: Cell cabinet,the limit in a room of 30 °C,2.6,15.0,63.5,3.5,2808,over 24,over 24,over 24
-Mill: Cabinet,its warning by the rise,10.4,14.0,53.3,36.4,112,5.2,2.1,1.0
-Mill: Cabinet,the limit in a room of 30 °C,10.4,15.0,53.3,33.1,144,7.0,2.8,1.4
-Lathe: Cabinet,its warning by the rise,2.7,8.0,63.5,16.9,494,over 24,10.1,5.0
-Lathe: Cabinet,the limit in a room of 30 °C,2.7,15.0,63.5,5.6,1736,over 24,over 24,20.6
+cells cabinet,its warning by the rise,8.0,9.5,63.5,51.4,50,1.8,0.7,0.4
+cells cabinet,the limit in a room of 30 °C,8.0,10.0,63.5,48.1,67,2.5,1.0,0.5
+Motors: Cell cabinet,its warning by the rise,2.6,8.0,63.5,15.1,570,over 24,11.9,5.9
+Motors: Cell cabinet,the limit in a room of 30 °C,2.6,15.0,63.5,3.9,2517,over 24,over 24,over 24
+Mill: Cabinet,its warning by the rise,10.3,14.0,53.3,36.0,116,5.4,2.2,1.1
+Mill: Cabinet,the limit in a room of 30 °C,10.3,15.0,53.3,32.7,148,7.2,2.9,1.4
+Lathe: Cabinet,its warning by the rise,2.7,8.0,63.5,16.5,508,over 24,10.4,5.2
+Lathe: Cabinet,the limit in a room of 30 °C,2.7,15.0,63.5,5.4,1803,over 24,over 24,21.4
