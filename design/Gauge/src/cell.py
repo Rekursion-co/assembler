@@ -673,8 +673,12 @@ def supply(c, t):
     c.hold(n, h, 'plugged in')
     w = c.add('Brush nozzle', g, [box(5600, 5607, 2178, 2232, 1440, 1494), box(5560, 5600, 2190, 2220, 1418, 1444), box(5560, 5588, 2220, 2412, 1418, 1444)], 'print', 'PETG')  # fmt: skip
     c.hold(w, n, 'plugged in')
-    k, at = c.pump('Air pump', g, (5275, 2640, PLATE + 23), '+x', '+z', inlet=False, note='1.2 litres of air a minute at 1.5 bar and 3,600 rpm')
-    c.pump_screws(k, at, t, 16, 12, sink=5)
+    # its cover looks to the side: standing up it would reach 5 mm into the way of the largest part
+    k, at = c.pump('Air pump', g, (5275, 2624, PLATE + 26), '+x', '+y', inlet=False, note='1.2 litres of air a minute at 1.5 bar and 3,600 rpm')
+    q = c.add('Air pump bracket', g, [box(5229, 5327, 2599, 2601, PLATE, PLATE + 46), box(5229, 5327, 2599, 2619, PLATE, PLATE + 2)], 'sheet', AL, note='folded from 2 mm. Screw the pump to it before it goes on the plate')
+    c.pump_screws(k, at, q, 12, 2)
+    for x in (5236, 5320):
+        c.screw('M4', 10, (x, 2610, PLATE + 2), (0, 0, -1), [q, t])
     m = c.buy('Air pump silencer', g, at.rod('w', 40.9, -2, 6.5, -55.5, -30.5), 'silencer G1/8', note='it lets the air in and keeps dust out')
     c.hold(m, k, 'screwed into it by hand')
     for n, x in (('Puff valve', 5228), ('Cutter air valve', 5253)):
