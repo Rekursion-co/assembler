@@ -16,7 +16,12 @@ import test_cells as T
 NAME = 'Smadeupa'
 HEAD = 'motor,step,station,what,to,act,piece,by,feed,size,raised'.split(',')
 CARD = 'today'
-BORE, DEPTH, FLAT = 'I0001', 'I0713', 'I0219'
+BLOCK = 'A-Datum-press_Y2_Linear_motor_fixed_block'
+PLAN = list(csv.DictReader(open(partlists.GAUGE.parent / 'Parts/inspection.csv', encoding='utf-8-sig')))
+# the numbers move when the plan of the line gets shorter, so each line is found by what it says
+BORE = next(r['no'] for r in PLAN if r['part'] == BLOCK and r['what'] == 'bore Ø22 H6')
+DEPTH = next(r['no'] for r in PLAN if r['part'] == BLOCK and r['what'].startswith('depth of the pocket Ø22'))
+FLAT = next(r['no'] for r in PLAN if r['what'].startswith('face under the rail'))
 SIZES = f'{BORE} {DEPTH} {FLAT}'
 LOWS = [(15, 160 + u) for u in (-33, -16, 0, 16, 33)]
 

@@ -19,7 +19,15 @@ KEY = 45.0
 BIT, BODY = 4.5, (25.0, 180.0)  # screwdriver: a bit in a hole of 9 mm, then a body of 50 x 50 x 180 mm
 HIGH = 2000.0  # work above this is done on the bench if the group can go up in one piece
 GLUED = 'bond', 'soldered'
-LOOSE = 'contact land', 'plain slide', 'work rests here', 'probe seat', 'moving contact', 'rests', 'workpiece'  # touches only
+LOOSE = (
+    'contact land',
+    'plain slide',
+    'work rests here',
+    'probe seat',
+    'moving contact',
+    'rests',
+    'workpiece',
+)  # touches only
 BITS = 50.0, 100.0, 200.0  # how far the bit stands out of the body
 
 
@@ -99,7 +107,9 @@ def machine(m, plant=None):
         return min((b for b in B if b[0] == n), key=lambda b: away(b, p))[1]
 
     J = C.defaultdict(list)
-    held = C.defaultdict(dict)  # joint: every body that its screws hold together. A part and its spacer plate go together
+    held = C.defaultdict(
+        dict
+    )  # joint: every body that its screws hold together. A part and its spacer plate go together
     drive = []  # what holds without a screw: body, body, what it is
     lost = C.Counter()
     for r in rd('Stages/fixings.csv'):
@@ -114,14 +124,21 @@ def machine(m, plant=None):
         side = lambda v, text, off: v if ' with ' in text else [hit(v, p + off * d * np.eye(3)[k])]
         two = [side(a, r['clear_part'], -1.0), side(b, r['thread_part'], 1.0)]
         p[k] -= d * float(r['clear_mm'])
-        key_ = next((j for j in J if j[2:] == (r['clear_part'], r['thread_part'])), (two[0][0], two[1][0], r['clear_part'], r['thread_part']))
+        key_ = next(
+            (j for j in J if j[2:] == (r['clear_part'], r['thread_part'])),
+            (two[0][0], two[1][0], r['clear_part'], r['thread_part']),
+        )
         held[key_].update(dict.fromkeys(two[0] + two[1]))
         J[key_].append(
             (p, k, d, HEAD[float(r['M'])] / 2 + 0.3, float(r['sunk_mm']) + float(r['M']) + KEY, tuple(a), float(r['M']))
         )
     hl = C.defaultdict(list)
     [hl[r['joint']].append(r) for r in rd(f'Machines/{m}/screws.csv') if r['replaced'] != 'yes']
-    deep = {(h['joint'], h['part']): float(h['cbore_depth'] or 0) for h in rd(f'Machines/{m}/holes.csv') if h['kind'] == 'clearance' and h['style'].startswith('counterb')}
+    deep = {
+        (h['joint'], h['part']): float(h['cbore_depth'] or 0)
+        for h in rd(f'Machines/{m}/holes.csv')
+        if h['kind'] == 'clearance' and h['style'].startswith('counterb')
+    }
     for j in rd(f'Machines/{m}/joints.csv'):
         a, b, name_a, name_b = ends(m, j)
         if a not in known or b not in known or j['replaced'] == 'yes':
@@ -168,7 +185,9 @@ def machine(m, plant=None):
 
     def driven(s, own, alive):
         """Is there a pose of the machine and a bit with which the screwdriver stands on this screw? Its body has to stay clear of the clamped part too."""
-        p, k, d, _, _, mine, M = s  # p: the seat of the head. The bit begins on the head, at the bottom of a counterbore
+        p, k, d, _, _, mine, M = (
+            s  # p: the seat of the head. The bit begins on the head, at the bottom of a counterbore
+        )
         mine = {f(x) for x in mine}
         for n in BITS:
             ends = sorted((p[k], p[k] - d * (M + n))), sorted((p[k] - d * (M + n), p[k] - d * (M + n + BODY[1])))
@@ -260,7 +279,11 @@ def machine(m, plant=None):
         rest = [x for x in alive if x != hub]
         if not rest:
             return None
-        base = max((x for x in rest if any(gr[N == x] == 'fixed')), key=lambda x: size[x], default=max(rest, key=lambda x: size[x]))
+        base = max(
+            (x for x in rest if any(gr[N == x] == 'fixed')),
+            key=lambda x: size[x],
+            default=max(rest, key=lambda x: size[x]),
+        )
         stay, todo = {base}, [base]
         E = edges()
         while todo:
@@ -273,7 +296,12 @@ def machine(m, plant=None):
         group = set(alive) - stay
         cut = [j for j in open_ if group & set(tie[j]) and stay & set(tie[j])]
         inside = [j for j in open_ if set(tie[j]) <= group]
-        if not inside or not cut or not set(cut) <= set(done) or any((a in group) != (b in group) for a, b, *_ in links_):
+        if (
+            not inside
+            or not cut
+            or not set(cut) <= set(done)
+            or any((a in group) != (b in group) for a, b, *_ in links_)
+        ):
             return None
         # a straight way up past everything that stays
         g = np.isin(N.astype(str), sorted(group))
@@ -315,7 +343,9 @@ def machine(m, plant=None):
         done, keys = pass_()
         off = []
         all_ = links_
-        names = sorted(dict.fromkeys(l[2] for l in all_), key=lambda n: ('slide', 'fit', 'drive', 'glued').index(kind(n)))
+        names = sorted(
+            dict.fromkeys(l[2] for l in all_), key=lambda n: ('slide', 'fit', 'drive', 'glued').index(kind(n))
+        )
         if not done:
             for n in [n for n in names if kind(n) in EASY]:
                 links_ = [l for l in all_ if l[2] != n]
@@ -382,7 +412,12 @@ def main(only=()):
         sum(len(r[4]) for r in R),
     )
     hand = {(m, *j): t for m, *_, T, _ in R for j, t in T.items() if not all(t)}
-    print(sum(t.count(False) for t in hand.values()), 'screws at', len(hand), 'joints need the hand key, the screwdriver gets to all others')
+    print(
+        sum(t.count(False) for t in hand.values()),
+        'screws at',
+        len(hand),
+        'joints need the hand key, the screwdriver gets to all others',
+    )
     for m, _, _, L, lost, *_ in R:
         for a, b, w in L:
             print('  ', m, '|', a, '->', b, '| behind', ', '.join(w)[:160])
@@ -406,14 +441,25 @@ def test():
     """Faults on purpose at one screw of the lot gate: its foot stands on the sole plate, the driver comes from above."""
     m, a, b = 'L-Lot-gate', 'Sole plate', 'Foot'
     r = next(r for r in rd(f'Machines/{m}/joints.csv') if {r['name_a'], r['name_b']} == {a, b} and r['type'] == 'screw')
-    s = [s for s in rd(f'Machines/{m}/screws.csv') if s['joint'] == r['key'] and s['axis'] == 'z'][2]  # the first ones stand beside a column
+    s = [s for s in rd(f'Machines/{m}/screws.csv') if s['joint'] == r['key'] and s['axis'] == 'z'][
+        2
+    ]  # the first ones stand beside a column
     x, y, z, d = float(s['x']), float(s['y']), float(s['z']), int(s['driver_side'])
-    lid = lambda u, v, w: (r['name_a'], r['name_a'] if s['thread_part'] == r['part_a'] else r['name_b'], [x - w, y - w, min(z + d * u, z + d * v)], [x + w, y + w, max(z + d * u, z + d * v)])
+    lid = lambda u, v, w: (
+        r['name_a'],
+        r['name_a'] if s['thread_part'] == r['part_a'] else r['name_b'],
+        [x - w, y - w, min(z + d * u, z + d * v)],
+        [x + w, y + w, max(z + d * u, z + d * v)],
+    )
     n = lambda o: (len(o[3]), sum(t.count(False) for t in o[6].values()))
     sound = n(machine(m))
     cases = (
         ('a block 20 mm before the head: nothing gets there', lid(20, 30, 15), lambda o: o[0] > sound[0]),
-        ('a block 80 mm before the head: only the hand key gets there', lid(80, 90, 15), lambda o: o[0] == sound[0] and o[1] > sound[1]),
+        (
+            'a block 80 mm before the head: only the hand key gets there',
+            lid(80, 90, 15),
+            lambda o: o[0] == sound[0] and o[1] > sound[1],
+        ),
         ('a block 700 mm before the head: no difference', lid(700, 710, 15), lambda o: o == sound),
     )
     bad = 0

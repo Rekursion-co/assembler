@@ -51,7 +51,9 @@ def taken(m, brackets, shapes, holes, screws, joints, drawn):
     same = lambda a, b, k: all(abs(a[i] - b[i]) < 0.3 for i in range(3) if i != k)
     at = lambda r: [float(r[c]) for c in 'xyz']
     end = lambda h: float(h['xyz'[h['k']]]) + (float(h['into']) * float(h['depth']) if h['kind'] == 'clearance' else 0)
-    holes, drawn = ([dict(h, k='xyz'.index(h['axis'])) for h in L if h['kind'] in ('tapped', 'clearance')] for L in (holes, drawn))
+    holes, drawn = (
+        [dict(h, k='xyz'.index(h['axis'])) for h in L if h['kind'] in ('tapped', 'clearance')] for L in (holes, drawn)
+    )
     J = {j['key']: j for j in joints}
     for no, kind, x, y, z, k, into, M, deep, _, under in pat:
         p = (x, y, z)
@@ -62,7 +64,18 @@ def taken(m, brackets, shapes, holes, screws, joints, drawn):
         s = S[0]
         used[s['joint']] += 1
         want = 'tapped' if kind == 'head' else 'clearance'
-        h = next((h for h in holes if h['joint'] == s['joint'] and h['kind'] == want and h['k'] == k and same(at(h), p, k) and abs(end(h) - p[k]) < 0.3), None)
+        h = next(
+            (
+                h
+                for h in holes
+                if h['joint'] == s['joint']
+                and h['kind'] == want
+                and h['k'] == k
+                and same(at(h), p, k)
+                and abs(end(h) - p[k]) < 0.3
+            ),
+            None,
+        )
         if not h:
             bad.append((m, no, f"{s['joint']}: no hole in the machine part at {p}"))
         else:  # what is left of the screw for the thread
@@ -76,7 +89,12 @@ def taken(m, brackets, shapes, holes, screws, joints, drawn):
             bad.append((m, j['replaced'], f"{key}: {j['n']} screws in the list, {used[key]} holes in the bracket"))
     for h in drawn:
         for no, kind, x, y, z, k, *_ in pat:
-            if h['k'] == k and same(at(h), (x, y, z), k) and abs(end(h) - (x, y, z)[k]) < 0.3 and (h['kind'] == 'tapped') == (kind == 'head'):
+            if (
+                h['k'] == k
+                and same(at(h), (x, y, z), k)
+                and abs(end(h) - (x, y, z)[k]) < 0.3
+                and (h['kind'] == 'tapped') == (kind == 'head')
+            ):
                 bad.append((m, no, f"{h['joint']} counts as gone, but the bracket has a hole for it"))
     return bad, sum(used.values())
 
@@ -85,7 +103,20 @@ def lists(m):
     """What taken() reads for one machine, or nothing if no bracket there has planned holes."""
     no = [r['no'] for r in rd('Stages/adapters.csv') if r['machine'] == m and r['joint'] == 'planned holes']
     shapes = json.loads((H / 'Stages/shapes.json').read_text())
-    return (m, no, shapes, *(rd(f'{a}{m}{b}') for a, b in (('Machines/', '/holes.csv'), ('Machines/', '/screws.csv'), ('Machines/', '/joints.csv'), ('data/drawn_holes/', '.csv'))))
+    return (
+        m,
+        no,
+        shapes,
+        *(
+            rd(f'{a}{m}{b}')
+            for a, b in (
+                ('Machines/', '/holes.csv'),
+                ('Machines/', '/screws.csv'),
+                ('Machines/', '/joints.csv'),
+                ('data/drawn_holes/', '.csv'),
+            )
+        ),
+    )
 
 
 def test():
@@ -102,8 +133,18 @@ def test():
         'nothing changed': (holes, screws, joints, drawn),
         'a hole of the machine part left out': (but(holes, mine[0]), screws, joints, drawn),
         'a screw left out': (holes, but(screws, s), joints, drawn),
-        'a joint in use counted as gone': ([h for h in holes if h not in mine], gone[: len(screws)], gone[len(screws) :], drawn + mine),
-        'a bracket with a screw that has no hole there': (holes, screws, [dict(v, n=int(v['n']) + 1) if v is j else v for v in joints], drawn),
+        'a joint in use counted as gone': (
+            [h for h in holes if h not in mine],
+            gone[: len(screws)],
+            gone[len(screws) :],
+            drawn + mine,
+        ),
+        'a bracket with a screw that has no hole there': (
+            holes,
+            screws,
+            [dict(v, n=int(v['n']) + 1) if v is j else v for v in joints],
+            drawn,
+        ),
         'a screw from the wrong side': (holes, turned, joints, drawn),
         'a screw too short': (holes, [dict(v, L=4) if v is s else v for v in screws], joints, drawn),
     }

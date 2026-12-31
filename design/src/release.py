@@ -319,28 +319,52 @@ def taken(m, r, old):
         mine = next((h for h in own.holes if h['key'] == j['key']), None)
         if not mine:
             continue
-        face = mine['p'][k] + (mine['s'] * mine['depth'] if mine['kind'] == 'clearance' else 0)  # where the two parts meet
+        face = mine['p'][k] + (
+            mine['s'] * mine['depth'] if mine['kind'] == 'clearance' else 0
+        )  # where the two parts meet
         hit = {}
         for pt in q['pts']:
             c = [0.0] * 3
             c[o[0]], c[o[1]], c[k] = *pt, face
             to = bodies.HIDDEN.get((m, *(round(float(v), 2) for v in c)), c)
             if to is None:  # nobody can reach this one: no hole for it
-                own.holes = [h for h in own.holes if h['key'] != j['key'] or max(abs(h['p'][i] - c[i]) for i in o) > 0.01]
+                own.holes = [
+                    h for h in own.holes if h['key'] != j['key'] or max(abs(h['p'][i] - c[i]) for i in o) > 0.01
+                ]
                 continue
             for h in own.holes:
                 if h['key'] == j['key'] and max(abs(h['p'][i] - c[i]) for i in o) <= 0.01:
                     h['p'] = [to[i] if i in o else h['p'][i] for i in range(3)]
             pt = to[o[0]], to[o[1]]
-            h = next((h for h in PLAN.get(m, ()) if h[3] == k and abs(h[2][k] - face) < 0.3 and abs(h[2][o[0]] - pt[0]) < 0.3 and abs(h[2][o[1]] - pt[1]) < 0.3), None)
+            h = next(
+                (
+                    h
+                    for h in PLAN.get(m, ())
+                    if h[3] == k
+                    and abs(h[2][k] - face) < 0.3
+                    and abs(h[2][o[0]] - pt[0]) < 0.3
+                    and abs(h[2][o[1]] - pt[1]) < 0.3
+                ),
+                None,
+            )
             if h:
                 hit[tuple(pt)] = h
         if not hit:
             continue
         no = {h[0] for h in hit.values()}
-        assert len(no) == 1 and {h[5] for h in hit.values()} == {q['M']}, (j['key'], no, 'one bracket and one thread for a joint')
+        assert len(no) == 1 and {h[5] for h in hit.values()} == {q['M']}, (
+            j['key'],
+            no,
+            'one bracket and one thread for a joint',
+        )
         out[j['key']] = no.pop()
-        left = sum(p is None and n[0] == m and abs(n[1 + k] - face) < 0.01 and any(abs(n[1 + o[0]] - x) + abs(n[1 + o[1]] - y) < 0.02 for x, y in q['pts']) for n, p in bodies.HIDDEN.items())
+        left = sum(
+            p is None
+            and n[0] == m
+            and abs(n[1 + k] - face) < 0.01
+            and any(abs(n[1 + o[0]] - x) + abs(n[1 + o[1]] - y) < 0.02 for x, y in q['pts'])
+            for n, p in bodies.HIDDEN.items()
+        )
         assert len(hit) + left == q['n'], (j['key'], 'the bracket takes all screws of the joint or none')
         was = q['n'] * q['Fv']
         q['pts'], q['n'] = list(hit), len(hit)
@@ -353,12 +377,20 @@ def taken(m, r, old):
             L = q['L'] if q['L'] - under <= room + 0.01 else max(v for v in LENGTHS if v - under <= room + 0.01)
             strip = SHEAR[own.mat] * math.pi * M * (L - under) * 0.5
             As = {2: 2.07, 2.5: 3.39, 3: 5.03, 4: 8.78, 5: 14.2, 6: 20.1}[M]
-            q.update(L=L, Fv=round(min(0.6 * 450 * As, strip / SF_THREAD)), face=p[k] + into * under, dir=into, style='counterbore')
+            q.update(
+                L=L,
+                Fv=round(min(0.6 * 450 * As, strip / SF_THREAD)),
+                face=p[k] + into * under,
+                dir=into,
+                style='counterbore',
+            )
         else:
             q['Fv'] = min(q['Fv'], round(SHEAR['aluminium'] * math.pi * M * deep * 0.5 / SF_THREAD))
         if not q.get('dowel'):
             q['SF'] *= q['n'] * q['Fv'] / was
-            if q['n'] * MU * q['Fv'] < SF_SLIP * j['load']:  # two dowels carry the shear, by the same rule as in finalise.py
+            if (
+                q['n'] * MU * q['Fv'] < SF_SLIP * j['load']
+            ):  # two dowels carry the shear, by the same rule as in finalise.py
                 D = min(8, max(4, M))
                 q['dowel'] = D
                 q['SF'] = 2 * min(0.6 * 600 * math.pi * D * D / 4, 160 * D * min(1.5 * D, 8.0)) / j['load']
@@ -531,24 +563,24 @@ def make(args, r=None, d=None):
         thread=round(h.get('thread', 0), 2),
     )
     cols = [
-            'item',
-            'joint',
-            'part',
-            'name',
-            'x',
-            'y',
-            'z',
-            'axis',
-            'into',
-            'dia',
-            'depth',
-            'kind',
-            'M',
-            'style',
-            'cbore',
-            'cbore_depth',
-            'thread',
-        ]
+        'item',
+        'joint',
+        'part',
+        'name',
+        'x',
+        'y',
+        'z',
+        'axis',
+        'into',
+        'dia',
+        'depth',
+        'kind',
+        'M',
+        'style',
+        'cbore',
+        'cbore_depth',
+        'thread',
+    ]
     wcsv(d / 'holes.csv', [hole(p, h) for p in P.values() for h in p.holes + p.spigots], cols)
     if m != 'FRAME' and d == OUT / m:
         (HERE / 'data/drawn_holes').mkdir(exist_ok=True)
@@ -670,16 +702,23 @@ def make(args, r=None, d=None):
             seq.append(
                 dict(
                     step=n,
-                    fit=uname[u] + (' (start a bench sub-assembly)' if not ready else ' (floor track, ready)' if track else ' (work piece, ready)'),
+                    fit=uname[u]
+                    + (
+                        ' (start a bench sub-assembly)'
+                        if not ready
+                        else ' (floor track, ready)' if track else ' (work piece, ready)'
+                    ),
                     units=1,
                     members=' '.join(r['units'][u]),
                     route='',
                     path=(
                         'place in bench vice or on datum plate'
                         if not ready
-                        else 'bolt it to the floor, the machine drives on it'
-                        if track
-                        else 'put it aside: it goes into the machine when the machine runs, after its last screw'
+                        else (
+                            'bolt it to the floor, the machine drives on it'
+                            if track
+                            else 'put it aside: it goes into the machine when the machine runs, after its last screw'
+                        )
                     ),
                     joints='',
                     minutes=0 if ready else 2,
@@ -741,7 +780,11 @@ def make(args, r=None, d=None):
                     j['key']
                     + ':'
                     + q['type']
-                    + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']] if m == 'FRAME' else tight(q)} Nm" if 'M' in q else '')
+                    + (
+                        f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']] if m == 'FRAME' else tight(q)} Nm"
+                        if 'M' in q
+                        else ''
+                    )
                     + (' (gone, see brackets.csv)' if j['key'] in gone else '')
                     for j, q in ch
                 ),
