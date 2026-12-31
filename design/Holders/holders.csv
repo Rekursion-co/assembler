@@ -99,7 +99,7 @@ H097,H-Form-press,Load cell,FX293X-100A-0200-L,in,pocket block,38x122x10,,0,bond
 H098,H-Form-press,Thickness laser,HG-C1030-P,beside,block with arm,58x36x42,,1,bore 1,10.0,"PETG, printed",1,9.89,clean
 H099,H-Mill-drill,Part eye,EX-14A-PN,in,block with arm,18x24x16,,2,bore 2 thread 2,10.0,"PETG, printed",1,5.28,clean
 H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,0,bonded or clamped with its part,35.0,"ASA, printed",1,10.38,clean
-H101,H-Polymer,Shutter hoist motor,RM-ASMO-05Y,in,block with arm,85x41x40,,2,thread 2,10.0,"ASA, printed",1,98.96,clean
+H101,H-Polymer,Shutter hoist motor,RM-ASMO-05Y,in,unit of its own,60x40x40,,2,"unit H-Polymer_Z4: bracket, Units/feeds.pdf",10.0,see the unit,1,,"no file, see fixing"
 H102,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"ASA, printed",1,9.02,clean
 H103,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
 H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"PETG, printed",1,5.51,clean
@@ -176,8 +176,8 @@ H174,N16,Registration scope,IMX335-USB,in,glued pad,3x37x46,,0,glued to Cassette
 H175,N16,SPI camera,IMX708-M12,in,block with arm,80x100x139,,2,thread 2,11.1,"PETG, printed",1,690.63,clean
 H176,N17,Beam -120,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
 H177,N17,Beam 106,EX-19B-PN,in,pocket block,14x14x20,,1,thread 1,10.0,"PETG, printed",1,3.3,clean
-H178,N17,Inner leaf winch,RM-ASMO-05Y,in,pocket block,120x38x34,,6,thread 6,110.0,"aluminium 6082, milled",1,91.6,clean
-H179,N17,Outer leaf winch,RM-ASMO-05Y,in,pocket block,120x38x34,,6,thread 6,110.0,"aluminium 6082, milled",1,91.6,clean
+H178,N17,Inner leaf winch,RM-ASMO-05Y,in,unit of its own,120x38x34,,6,"unit N17_Z3: bracket, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
+H179,N17,Outer leaf winch,RM-ASMO-05Y,in,unit of its own,120x38x34,,6,"unit N17_Z2: bracket, Units/feeds.pdf",110.0,see the unit,1,,"no file, see fixing"
 H180,N17,Seal reader,IMX335-USB,beside,block with arm,30x44x76,,2,thread 2,10.0,"PETG, printed",1,34.05,clean
 H181,N18,Clear beam inner,EX-19B-PN,in,pocket block,24x14x145,,2,bore 2,35.0,"PETG, printed",1,35.22,clean
 H182,N18,Clear beam outer,EX-19B-PN,in,pocket block,24x14x145,,5,bore 2 thread 3,35.0,"PETG, printed",1,35.18,clean

@@ -312,7 +312,20 @@ def test(name):
 
         return change
 
-    kinds = dict(gone=gone, shapes=shapes, window=window)
+    def bare(what, sheet):
+        """The parts that fill an opening are away, and so are the bars of the sheet across it."""
+
+        def change(T):
+            at = [six(r) for r in T['shapes'] if r['what'] == 'add' and fnmatch.fnmatchcase(r['name'], what)]
+            lo, hi = np.min([b[0] for b in at], 0), np.max([b[1] for b in at], 0)
+            cut = [r for r in T['shapes'] if (r['name'], r['what'], r['shape']) == (sheet, 'cut', 'box') and (six(r)[0] < hi).all() and (six(r)[1] > lo).all()]
+            gone(what)(T)
+            q = np.array([np.min([six(r)[0] for r in cut], 0), np.max([six(r)[1] for r in cut], 0)])
+            T['shapes'].append(cut[0] | {f'{a}{i}': str(q[i, j]) for i in (0, 1) for j, a in enumerate('xyz')})
+
+        return change
+
+    kinds = dict(gone=gone, shapes=shapes, window=window, bare=bare)
     plants = [(t, kinds[f](*a)) for t, f, *a in PLANTS[name]]
     good = 0
     for what, change in plants:
@@ -333,6 +346,7 @@ PLANTS = {
         ('a wall to the hall that ends 10 mm over the floor', 'shapes', 'Housing back low', 'add', 'z0', 7.0),
         ('no chip hatch and no bin behind it', 'gone', 'Chip *'),
         ('a gap of 60 mm over the wall to the aisle', 'shapes', 'Housing front', 'add', 'z1', -60.0),
+        ('no grille and no box at the fan, and no bars in the door before it', 'bare', 'Cabinet fan*', 'Cabinet door'),
     ],
     'Lathe': [
         ('a window of 50 x 50 in the wall to the aisle', 'window', 'Housing front', 5600, 1700),

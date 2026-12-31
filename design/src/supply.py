@@ -45,12 +45,13 @@ MAINS = ('N09',)  # rails whose temperature controllers take 230 V. All others t
 OVEN_W, OVEN_LEAK = 6, 0.25  # W and mA of such a controller: 6 VA by its data sheet, the leakage is an assumption
 HUB_W, HUB_LEAK = 28, 0.25  # W from the mains and mA for the supply of one USB hub, 12 V 2 A by its data sheet. The leakage is an assumption
 HEATER_BREAKER = 20.0  # A, direct current, for the heater of 15.6 A. A 16 A breaker carries only 15.3 A at 40 C (Chint, table of the NB1-63), and the supply gives 21 A at most
+OWN_FANS = sum(int(r['fans']) for r in csv.DictReader(open(pathlib.Path(__file__).resolve().parents[1] / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig')) if r['area'] == 'Cabinets')  # in the doors of the cabinets power, D1 and D2
 CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut. The fans stand in a power cut
     ('Battery unit', 'the three feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
     ('Door locks and lamps', 'three lamp towers, smoke alarms, input module, receivers in the three door locks', 1.15),
     ('Computers and network', 'converter for two computers and the network switch, RS485 ports, input module', 1.9),
-    ('Cabinet fans', 'six own fans M36C of 0.42 A', 2.52),
+    ('Cabinet fans', f'{OWN_FANS} own fans M36C of 0.42 A', round(OWN_FANS * 0.42, 2)),
 )
 SOCKET_M = 4.0  # of mains cable for each socket of a USB hub, in the tray over the line. Assumption: measure it
 FRAME_BAR = 23  # earth wires on one bar of 24 screws, beside the main bond

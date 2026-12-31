@@ -408,8 +408,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 177,Coolant tank,cut,box,4722,639,1440.5,5398,643,1451,0,0
 178,Coolant pump,add,box,5435.5,715,1399,5466,755,1466.5,0,0
 178,Coolant pump,add,box,5466,715,1437.6,5475.5,755,1466.5,0,0
-178,Coolant pump,add,box,5466,717,1401,5496.45,753,1437,0,0
-178,Coolant pump,add,box,5496.45,718,1402,5503.45,752,1436,0,0
+178,Coolant pump,add,box,5466,717,1401,5491,753,1437,0,0
+178,Coolant pump,add,box,5491,718,1402,5496.45,752,1436,0,0
 178,Coolant pump,add,rod,5439,751.5,1466.5,5439,751.5,1470,2.75,0
 178,Coolant pump,add,rod,5472,751.5,1466.5,5472,751.5,1470,2.75,0
 178,Coolant pump,add,rod,5439,718.5,1466.5,5439,718.5,1470,2.75,0
@@ -440,8 +440,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 185,Filter stud 2,add,rod,5866.5,725,1384,5866.5,725,1402,3,0
 186,Filter nut 2,add,rod,5866.5,725,1394,5866.5,725,1400,6,3
 187,Radiator,add,box,5600,690,1390,5720,718,1510,0,0
-188,Radiator fan,add,box,5642,744,1432,5678,774.45,1468,0,0
-188,Radiator fan,add,box,5643,774.45,1433,5677,781.45,1467,0,0
+188,Radiator fan,add,box,5642,744,1432,5678,769,1468,0,0
+188,Radiator fan,add,box,5643,769,1433,5677,774.45,1467,0,0
 188,Radiator fan,add,rod,5660,720,1450,5660,744,1450,2.5,0
 189,Cabinet,add,box,4440.5,60,1400,4442,760,1800,0,0
 189,Cabinet,add,box,4332.5,60,1400,4440.5,61.5,1800,0,0
@@ -867,8 +867,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 293,Cabinet strip 2,add,box,4434.5,640,1440,4440.5,655,1760,0,0
 294,Coolant pump 2,add,box,5435.5,671,1399,5466,711,1466.5,0,0
 294,Coolant pump 2,add,box,5466,671,1437.6,5475.5,711,1466.5,0,0
-294,Coolant pump 2,add,box,5466,673,1401,5496.45,709,1437,0,0
-294,Coolant pump 2,add,box,5496.45,674,1402,5503.45,708,1436,0,0
+294,Coolant pump 2,add,box,5466,673,1401,5491,709,1437,0,0
+294,Coolant pump 2,add,box,5491,674,1402,5496.45,708,1436,0,0
 294,Coolant pump 2,add,rod,5439,707.5,1466.5,5439,707.5,1470,2.75,0
 294,Coolant pump 2,add,rod,5472,707.5,1466.5,5472,707.5,1470,2.75,0
 294,Coolant pump 2,add,rod,5439,674.5,1466.5,5439,674.5,1470,2.75,0
@@ -883,8 +883,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 295,Suction hose 2,add,rod,5380.5,693,1400,5380.5,693,1459.9,4.5,0
 296,Tool coolant pump,add,box,4654,715,1399,4684.5,755,1466.5,0,0
 296,Tool coolant pump,add,box,4644.5,715,1437.6,4654,755,1466.5,0,0
-296,Tool coolant pump,add,box,4623.55,717,1401,4654,753,1437,0,0
-296,Tool coolant pump,add,box,4616.55,718,1402,4623.55,752,1436,0,0
+296,Tool coolant pump,add,box,4629,717,1401,4654,753,1437,0,0
+296,Tool coolant pump,add,box,4623.55,718,1402,4629,752,1436,0,0
 296,Tool coolant pump,add,rod,4681,718.5,1466.5,4681,718.5,1470,2.75,0
 296,Tool coolant pump,add,rod,4648,718.5,1466.5,4648,718.5,1470,2.75,0
 296,Tool coolant pump,add,rod,4681,751.5,1466.5,4681,751.5,1470,2.75,0
@@ -926,3 +926,25 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 304,Tool hose,add,rod,4922,329,1745,5055,323,1742,4,0
 304,Tool hose,add,rod,5055,323,1742,5087,313,1726,4,0
 304,Tool hose,add,rod,5087,313,1726,5100,306,1702,4,0
+305,Cabinet fan grille,add,box,4312,124.1,1466.1,4330,245.9,1587.9,0,0
+305,Cabinet fan grille,add,box,4327,111,1453,4330,259,1601,0,0
+305,Cabinet fan grille,add,rod,4323,119,1461,4327,119,1461,3.5,0
+305,Cabinet fan grille,add,rod,4323,119,1593,4327,119,1593,3.5,0
+305,Cabinet fan grille,add,rod,4323,251,1461,4327,251,1461,3.5,0
+305,Cabinet fan grille,add,rod,4323,251,1593,4327,251,1593,3.5,0
+306,Cabinet fan,add,box,4331.5,111,1453,4335.5,129.5,1601,0,0
+306,Cabinet fan,add,box,4331.5,240.5,1453,4335.5,259,1601,0,0
+306,Cabinet fan,add,box,4331.5,129.5,1453,4335.5,240.5,1471.5,0,0
+306,Cabinet fan,add,box,4331.5,129.5,1582.5,4335.5,240.5,1601,0,0
+306,Cabinet fan,add,rod,4331.5,185,1527,4358,185,1527,58.5,55.5
+306,Cabinet fan,add,box,4354,127,1522,4358,243,1532,0,0
+306,Cabinet fan,add,box,4354,180,1469,4358,190,1585,0,0
+306,Cabinet fan,add,box,4358,167,1509,4388.45,203,1545,0,0
+306,Cabinet fan,add,box,4388.45,168,1510,4393.9,202,1544,0,0
+306,Cabinet fan,add,rod,4336,185,1527,4348,185,1527,54,0
+307,Cabinet outlet grille,add,box,4312,584.1,1639.1,4330,705.9,1760.9,0,0
+307,Cabinet outlet grille,add,box,4327,571,1626,4330,719,1774,0,0
+307,Cabinet outlet grille,add,rod,4323,579,1634,4327,579,1634,3.5,0
+307,Cabinet outlet grille,add,rod,4323,579,1766,4327,579,1766,3.5,0
+307,Cabinet outlet grille,add,rod,4323,711,1634,4327,711,1634,3.5,0
+307,Cabinet outlet grille,add,rod,4323,711,1766,4327,711,1766,3.5,0

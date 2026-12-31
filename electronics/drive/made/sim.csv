@@ -1,52 +1,56 @@
 group,what,value,unit,limit,ok
-pair,two a15 with 10 N each on one fuse of R1 while they move,0.655,A,at most 0.75,yes
-pair,two a15 with 20 N each on one fuse of R1 while they move,1.47,A,only told,yes
-pair,two a15 with 20 N each: seconds of the whole stroke for those that the fuse lasts at 50 degrees,0.042,,at most 0.75,yes
-pair,two a15l with 15 N each on one fuse of R1 while they move,0.658,A,at most 0.75,yes
-pair,two a15l with 45 N each on one fuse of R1 while they move,2.97,A,only told,yes
-pair,two a15l with 45 N each: seconds of the whole stroke for those that the fuse lasts at 50 degrees,0.589,,at most 0.75,yes
-stroke,"a15: farthest from the place wanted, whole stroke out and back against the load",0.03,mm,at most 0.1,yes
+pair,"two a15 with 30 N, friction 0.15 each on one fuse of R1 while they move",1.62,A,at most 1.935,yes
+pair,"two a15 with 35 N, friction 0.20 each on one fuse of R1 while they move",2.8,A,only told,yes
+pair,"two a15 with 35 N, friction 0.20 each: seconds of the whole stroke for those that the fuse lasts at 50 degrees",0.0197,,at most 0.75,yes
+pair,"two a15l with 45 N, friction 0.15 each on one fuse of R1 while they move",1.75,A,at most 1.935,yes
+pair,"two a15l with 45 N, friction 0.20 each on one fuse of R1 while they move",2.43,A,only told,yes
+pair,"two a15l with 45 N, friction 0.20 each: seconds of the whole stroke for those that the fuse lasts at 50 degrees",0.0086,,at most 0.75,yes
+strong,"a15: farthest from the place wanted, 1.15 times the largest load of the line at friction 0.20",0.0292,mm,at most 0.1,yes
+strong,a15: speed of the whole stroke with it,8.45,mm/s,at least 4,yes
+strong,"a15l: farthest from the place wanted, 1.15 times the largest load of the line at friction 0.20",0.0265,mm,at most 0.1,yes
+strong,a15l: speed of the whole stroke with it,11.7,mm/s,at least 4,yes
+stroke,"a15: farthest from the place wanted, whole stroke out and back against the load",0.0297,mm,at most 0.1,yes
 stroke,"a15: speed of the whole stroke, with start and end",15.4,mm/s,at least 14,yes
-stroke,a15: place back against the place of the rod,0.00582,mm,at most 0.1,yes
-stroke,"a15: current from the supply, mean of 20 ms",1.31,A,at most 1.4,yes
+stroke,a15: place back against the place of the rod,0.00576,mm,at most 0.1,yes
+stroke,"a15: current from the supply, mean of 20 ms",0.81,A,at most 1.2,yes
 stroke,a15: highest voltage when it stops,11.6,V,at most 20,yes
-stroke,a15: heat of the winding for one stroke out and back,31.3,J,only told,yes
-steps,"a15: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0339,mm,at most 0.1,yes
-cut,a15: farthest from the place wanted after a cut of the supply on its way,0.0298,mm,at most 0.1,yes
-cut,a15: time to write the place down when the supply goes,0.812,ms,at least 0.4,yes
-lost,a15: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0296,mm,at most 0.1,yes
+stroke,a15: heat of the winding for one stroke out and back,14.1,J,only told,yes
+steps,"a15: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0346,mm,at most 0.1,yes
+cut,a15: farthest from the place wanted after a cut of the supply on its way,0.0285,mm,at most 0.1,yes
+cut,a15: time to write the place down when the supply goes,1.5,ms,at least 0.4,yes
+lost,a15: farthest from the place wanted when the kept place is lost or wrong by three turns,0.0282,mm,at most 0.1,yes
 lost,a15: runs that end without knowing the turn,0,runs,at most 0,yes
 hold,"a15: creeps in a second without current, friction 0.10",0,mm,at most 0.02,yes
-stall,"a15 blocked at half way: winding after hours, tries and pauses go on",57.7,degrees C,at most 110,yes
-stall,"a15 blocked at half way: heat of the winding, mean of hours",0.488,W,only told,yes
-stall,"a15 blocked at half way: current from the supply, mean of 20 ms",1.22,A,at most 1.55,yes
-stall,"a15 blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.215,,at most 0.33,yes
-stall,"a15 blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",0.729,A,at most 0.83,yes
+stall,"a15 blocked at half way: winding after hours, tries and pauses go on",63.6,degrees C,at most 110,yes
+stall,"a15 blocked at half way: heat of the winding, mean of hours",0.716,W,only told,yes
+stall,"a15 blocked at half way: current from the supply, mean of 20 ms",1.82,A,at most 1.85,yes
+stall,"a15 blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.00693,,at most 0.33,yes
+stall,"a15 blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",1.09,A,at most 2.15,yes
 orders,"a15: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-beyond,a15: farthest from the end of the stroke at 24 mA,0.00646,mm,at most 0.05,yes
+beyond,a15: farthest from the end of the stroke at 24 mA,0.00653,mm,at most 0.05,yes
 blind,a15 Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15 Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
 weak,a15: moves below its least voltage,0,turns,at most 0.02,yes
-stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0281,mm,at most 0.1,yes
-stroke,"a15l: speed of the whole stroke, with start and end",11.8,mm/s,at least 9,yes
-stroke,a15l: place back against the place of the rod,0.00209,mm,at most 0.1,yes
-stroke,"a15l: current from the supply, mean of 20 ms",1.49,A,at most 1.55,yes
+stroke,"a15l: farthest from the place wanted, whole stroke out and back against the load",0.0269,mm,at most 0.1,yes
+stroke,"a15l: speed of the whole stroke, with start and end",11.9,mm/s,at least 9,yes
+stroke,a15l: place back against the place of the rod,0.00109,mm,at most 0.1,yes
+stroke,"a15l: current from the supply, mean of 20 ms",0.878,A,at most 1.2,yes
 stroke,a15l: highest voltage when it stops,11.6,V,at most 20,yes
-stroke,a15l: heat of the winding for one stroke out and back,11.6,J,only told,yes
-steps,"a15l: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0331,mm,at most 0.1,yes
-cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0247,mm,at most 0.1,yes
-cut,a15l: time to write the place down when the supply goes,0.562,ms,at least 0.4,yes
-lost,a15l: farthest from the place wanted when the kept place is lost or wrong by three turns,0.027,mm,at most 0.1,yes
+stroke,a15l: heat of the winding for one stroke out and back,5.72,J,only told,yes
+steps,"a15l: farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer",0.0284,mm,at most 0.1,yes
+cut,a15l: farthest from the place wanted after a cut of the supply on its way,0.0231,mm,at most 0.1,yes
+cut,a15l: time to write the place down when the supply goes,1.38,ms,at least 0.4,yes
+lost,a15l: farthest from the place wanted when the kept place is lost or wrong by three turns,0.024,mm,at most 0.1,yes
 lost,a15l: runs that end without knowing the turn,0,runs,at most 0,yes
 hold,"a15l: creeps in a second without current, friction 0.10",0,mm,at most 0.02,yes
-stall,"a15l blocked at half way: winding after hours, tries and pauses go on",54.4,degrees C,at most 110,yes
-stall,"a15l blocked at half way: heat of the winding, mean of hours",0.446,W,only told,yes
-stall,"a15l blocked at half way: current from the supply, mean of 20 ms",1.43,A,at most 1.55,yes
-stall,"a15l blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.294,,at most 0.33,yes
-stall,"a15l blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",0.659,A,at most 0.83,yes
+stall,"a15l blocked at half way: winding after hours, tries and pauses go on",55.4,degrees C,at most 110,yes
+stall,"a15l blocked at half way: heat of the winding, mean of hours",0.496,W,only told,yes
+stall,"a15l blocked at half way: current from the supply, mean of 20 ms",1.6,A,at most 1.85,yes
+stall,"a15l blocked at half way, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees",0.00507,,at most 0.33,yes
+stall,"a15l blocked at half way, two on one fuse: current that heats as much, mean of tries and pauses",0.736,A,at most 2.15,yes
 orders,"a15l: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
-beyond,a15l: farthest from the end of the stroke at 24 mA,0.00785,mm,at most 0.05,yes
+beyond,a15l: farthest from the end of the stroke at 24 mA,0.00643,mm,at most 0.05,yes
 blind,a15l Hall sensor of the shaft breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod breaks: bridges off after,5,ms,at most 12,yes
 blind,a15l Hall sensor of the rod is dead at power on: bridges off after,1,ms,at most 12,yes
@@ -68,17 +72,17 @@ grip,"shuts on nothing, place lost: time to shut",0.439,s,at most 0.6,yes
 grip rests,"a15g: nut moves without an order, or when the supply goes",0,mm,at most 0.02,yes
 stall,"gripper cannot open: winding after hours, tries and pauses go on",58.8,degrees C,at most 110,yes
 stall,"gripper cannot open: heat of the winding, mean of hours",0.53,W,only told,yes
-stall,"gripper cannot open: current from the supply, mean of 20 ms",1.15,A,at most 1.55,yes
+stall,"gripper cannot open: current from the supply, mean of 20 ms",1.15,A,at most 1.85,yes
 start,m36_vacuum: starts that reach the speed,24,of 24,at least 24,yes
 start,m36_vacuum: winding when it runs for ever at this load,62.7,degrees C,at most 110,yes
 start,"m36_vacuum: current from the supply, mean of 20 ms",0.661,A,at most 1.2,yes
 open,m36_vacuum: starts that reach the speed when the board has no sensor and turns the field by itself,0,of 8,only told,yes
 start,m36_water: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_water: winding when it runs for ever at this load,50.2,degrees C,at most 110,yes
-start,"m36_water: current from the supply, mean of 20 ms",0.151,A,at most 2.2,yes
+start,"m36_water: current from the supply, mean of 20 ms",0.151,A,at most 2,yes
 start,m36_air: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_air: winding when it runs for ever at this load,59.6,degrees C,at most 110,yes
-start,"m36_air: current from the supply, mean of 20 ms",0.511,A,at most 2.2,yes
+start,"m36_air: current from the supply, mean of 20 ms",0.511,A,at most 2,yes
 start,m36_cabinet: starts that reach the speed,24,of 24,at least 24,yes
 start,m36_cabinet: winding when it runs for ever at this load,50.8,degrees C,at most 110,yes
 start,"m36_cabinet: current from the supply, mean of 20 ms",0.507,A,at most 1.2,yes
@@ -88,7 +92,7 @@ start,m36_oven: winding when it runs for ever at this load,52.3,degrees C,at mos
 start,"m36_oven: current from the supply, mean of 20 ms",0.295,A,at most 1.2,yes
 start,m36_wire: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_wire: winding when it runs for ever at this load,87.3,degrees C,at most 110,yes
-start,"m36_wire: current from the supply, mean of 20 ms",1.59,A,at most 2.2,yes
+start,"m36_wire: current from the supply, mean of 20 ms",1.59,A,at most 2,yes
 start,"m20g: starts that reach the speed, every second one with its wires changed over",24,of 24,at least 24,yes
 start,m20g: winding when it runs for ever at this load,88,degrees C,at most 110,yes
 start,"m20g: current from the supply, mean of 20 ms",0.186,A,at most 1.2,yes
@@ -98,13 +102,13 @@ brake,m36_wire: highest voltage when it slows down,23.6,V,at most 26,yes
 rush,m36_cabinet: current from the supply when the program asks for the speed at once,1.29,A,at most 1.5,yes
 stall,"m36_vacuum locked: winding after hours, tries and pauses go on",59,degrees C,at most 110,yes
 stall,"m36_vacuum locked: heat of the winding, mean of hours",0.934,W,only told,yes
-stall,"m36_vacuum locked: current from the supply, mean of 20 ms",0.498,A,at most 2.2,yes
+stall,"m36_vacuum locked: current from the supply, mean of 20 ms",0.498,A,at most 2,yes
 blind,m36_vacuum: Hall sensor breaks: bridges off after,5,ms,at most 12,yes
 blind,m36_vacuum: comparator trips: bridges off after,0,ms,at most 12,yes
 blind,m36_vacuum: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
 stall,"m20g locked: winding after hours, tries and pauses go on",91.3,degrees C,at most 110,yes
 stall,"m20g locked: heat of the winding, mean of hours",1.29,W,only told,yes
-stall,"m20g locked: current from the supply, mean of 20 ms",0.252,A,at most 2.2,yes
+stall,"m20g locked: current from the supply, mean of 20 ms",0.252,A,at most 2,yes
 blind,m20g: Hall sensor breaks: bridges off after,10,ms,at most 12,yes
 blind,m20g: comparator trips: bridges off after,0,ms,at most 12,yes
 blind,m20g: chip at 110 degrees: bridges off after,0,ms,at most 12,yes
@@ -169,13 +173,13 @@ label blind,"Hall sensor breaks on the way and comes back: answers when it is we
 label rests,m20f: tape that moves without a new pulse,0,mm,at most 0.02,yes
 stall,"m20f held for ever: winding after hours, tries and pauses go on",77.7,degrees C,at most 110,yes
 stall,"m20f held for ever: heat of the winding, mean of hours",0.909,W,only told,yes
-stall,"m20f held for ever: current from the supply, mean of 20 ms",0.306,A,at most 2.2,yes
+stall,"m20f held for ever: current from the supply, mean of 20 ms",0.306,A,at most 2,yes
 tip,"m20a: farthest from the angle wanted, sensors as on the bench",0.209,degrees,at most 0.5,yes
 "tip, drift","m20a: farthest from the angle wanted, zero of both sensors drifted by 0.5 mT",4.18,degrees,only told,yes
 learn,a15: learned without a fault,1,,at least 1,yes
-learn,a15: time on the bench,5.47,s,at most 12,yes
+learn,a15: time on the bench,6.14,s,at most 12,yes
 learn,a15l: learned without a fault,1,,at least 1,yes
-learn,a15l: time on the bench,3.72,s,at most 12,yes
+learn,a15l: time on the bench,3.95,s,at most 12,yes
 learn,m20a: learned without a fault,1,,at least 1,yes
 learn,m20a: time on the bench,2.25,s,at most 12,yes
 learn,m36_vacuum: learned without a fault,1,,at least 1,yes
@@ -191,19 +195,19 @@ learn,wrong sensor found on the bench,1,,at least 1,yes
 learn,wrong stroke found on the bench,1,,at least 1,yes
 find,"a15, as on the bench: wrong place after power on, kept place there",0,of 3600,at most 0,yes
 find,"a15, as on the bench: wrong place but sure of it, kept place lost",0,of 3600,at most 3,yes
-find,"a15, as on the bench: not sure until the rod has moved, kept place lost",15.3,%,only told,yes
+find,"a15, as on the bench: not sure until the rod has moved, kept place lost",31.3,%,only told,yes
 find,"a15, warm: wrong place after power on, kept place there",0,of 3600,at most 0,yes
-find,"a15, warm: wrong place but sure of it, kept place lost",1,of 3600,at most 3,yes
-find,"a15, warm: not sure until the rod has moved, kept place lost",21.1,%,only told,yes
-find,"a15, twice that: wrong place after power on, kept place there",5,of 3600,only told,yes
-find,"a15, twice that: wrong place but sure of it, kept place lost",7,of 3600,only told,yes
-find,"a15, twice that: not sure until the rod has moved, kept place lost",32.5,%,only told,yes
+find,"a15, warm: wrong place but sure of it, kept place lost",0,of 3600,at most 3,yes
+find,"a15, warm: not sure until the rod has moved, kept place lost",32.1,%,only told,yes
+find,"a15, twice that: wrong place after power on, kept place there",0,of 3600,only told,yes
+find,"a15, twice that: wrong place but sure of it, kept place lost",1,of 3600,only told,yes
+find,"a15, twice that: not sure until the rod has moved, kept place lost",41.7,%,only told,yes
 find,"a15l, as on the bench: wrong place after power on, kept place there",0,of 1200,at most 0,yes
 find,"a15l, as on the bench: wrong place but sure of it, kept place lost",0,of 1200,at most 1,yes
-find,"a15l, as on the bench: not sure until the rod has moved, kept place lost",24.2,%,only told,yes
+find,"a15l, as on the bench: not sure until the rod has moved, kept place lost",39.2,%,only told,yes
 find,"a15l, warm: wrong place after power on, kept place there",0,of 1200,at most 0,yes
 find,"a15l, warm: wrong place but sure of it, kept place lost",0,of 1200,at most 1,yes
-find,"a15l, warm: not sure until the rod has moved, kept place lost",28.2,%,only told,yes
-find,"a15l, twice that: wrong place after power on, kept place there",13,of 1200,only told,yes
-find,"a15l, twice that: wrong place but sure of it, kept place lost",16,of 1200,only told,yes
-find,"a15l, twice that: not sure until the rod has moved, kept place lost",35.3,%,only told,yes
+find,"a15l, warm: not sure until the rod has moved, kept place lost",38.2,%,only told,yes
+find,"a15l, twice that: wrong place after power on, kept place there",2,of 1200,only told,yes
+find,"a15l, twice that: wrong place but sure of it, kept place lost",3,of 1200,only told,yes
+find,"a15l, twice that: not sure until the rod has moved, kept place lost",44.9,%,only told,yes

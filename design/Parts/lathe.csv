@@ -1152,6 +1152,35 @@ feeds_A-Datum-press_cell_seat_plunger,4,"Turn line 1: Ø11.98 from 0 to 3.45, ab
 feeds_A-Datum-press_cell_seat_plunger,5,"Drill and tap line 3: M5-6H, thread 3.7 long, drill 4.2 from 0 to 4.2"
 feeds_A-Datum-press_cell_seat_plunger,6,"Turn the part round, soft jaws on Ø11.98, run-out 0.02 at most. Face to 5.45"
 feeds_N08_F6_shaft,1,"Ground rod Ø8. Cut 216 long, face both ends to 215, chamfer 0.5. Do not turn the outside: line 1"
+feeds_H-Polymer_Z4_drum,1,"Saw round bar Ø16, 15.5 long. EN AW-6082"
+feeds_H-Polymer_Z4_drum,2,Clamp with the end x = 12.5 outwards. Face it
+feeds_H-Polymer_Z4_drum,3,Line 1: Ø16 from 0 to 1 stays as the bar comes
+feeds_H-Polymer_Z4_drum,4,"Turn line 3: Ø16 from 11.5 to 12.5, about 2000 rpm"
+feeds_H-Polymer_Z4_drum,5,"Turn line 2: Ø12 from 1 to 11.5, about 2000 rpm"
+feeds_H-Polymer_Z4_drum,6,Drill and bore line 4: Ø6 H7 (+0.012/0) from 0 to 12.5
+feeds_H-Polymer_Z4_drum,7,"Turn the part round, soft jaws on Ø16, run-out 0.02 at most. Face to 12.5"
+feeds_H-Polymer_Z4_drum,8,"Then at the mill: line 5, 6"
+feeds_N17_Z2_drum,1,"Saw round bar Ø16, 15.5 long. EN AW-6082"
+feeds_N17_Z2_drum,2,Clamp with the end y = 12.5 outwards. Face it
+feeds_N17_Z2_drum,3,Line 1: Ø16 from 0 to 1 stays as the bar comes
+feeds_N17_Z2_drum,4,"Turn line 3: Ø16 from 11.5 to 12.5, about 2000 rpm"
+feeds_N17_Z2_drum,5,"Turn line 2: Ø12 from 1 to 11.5, about 2000 rpm"
+feeds_N17_Z2_drum,6,Drill and bore line 4: Ø6 H7 (+0.012/0) from 0 to 12.5
+feeds_N17_Z2_drum,7,"Turn the part round, soft jaws on Ø16, run-out 0.02 at most. Face to 12.5"
+feeds_N17_Z2_drum,8,"Then at the mill: line 5, 6"
+feeds_N17_Z3_drum,1,"Saw round bar Ø16, 15.5 long. EN AW-6082"
+feeds_N17_Z3_drum,2,Clamp with the end y = 12.5 outwards. Face it
+feeds_N17_Z3_drum,3,Line 1: Ø16 from 0 to 1 stays as the bar comes
+feeds_N17_Z3_drum,4,"Turn line 3: Ø16 from 11.5 to 12.5, about 2000 rpm"
+feeds_N17_Z3_drum,5,"Turn line 2: Ø12 from 1 to 11.5, about 2000 rpm"
+feeds_N17_Z3_drum,6,Drill and bore line 4: Ø6 H7 (+0.012/0) from 0 to 12.5
+feeds_N17_Z3_drum,7,"Turn the part round, soft jaws on Ø16, run-out 0.02 at most. Face to 12.5"
+feeds_N17_Z3_drum,8,"Then at the mill: line 5, 6"
+feeds_N17_Z3_roller,1,"Saw round bar Ø8, 15 long. POM"
+feeds_N17_Z3_roller,2,Clamp with the end y = 12 outwards. Face it
+feeds_N17_Z3_roller,3,Line 1: Ø8 from 0 to 12 stays as the bar comes
+feeds_N17_Z3_roller,4,Drill line 2: Ø4.1 from 0 to 12
+feeds_N17_Z3_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
 feeds_H-Polymer_F7_axle_-1,1,"Saw round bar Ø8, 101 long. steel"
 feeds_H-Polymer_F7_axle_-1,2,Clamp with the end x = 98 outwards. Face it
 feeds_H-Polymer_F7_axle_-1,3,Line 1: Ø8 from 0 to 98 stays as the bar comes

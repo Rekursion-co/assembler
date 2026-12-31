@@ -45,13 +45,5 @@ panel,sensor,swdio_pad,program,becomes
 6,4,36,a15.bin,"actuator, 30 mm"
 6,5,37,a15.bin,"actuator, 30 mm"
 6,6,38,a15l.bin,"actuator, 10 mm"
-6,7,39,a15g.bin,gripper
+6,7,39,m20f.bin,label roller
 6,8,40,m20g.bin,gear motor
-7,1,33,a15.bin,"actuator, 30 mm"
-7,2,34,a15.bin,"actuator, 30 mm"
-7,3,35,a15.bin,"actuator, 30 mm"
-7,4,36,a15.bin,"actuator, 30 mm"
-7,5,37,a15.bin,"actuator, 30 mm"
-7,6,38,a15l.bin,"actuator, 10 mm"
-7,7,39,m20f.bin,label roller
-7,8,40,m20g.bin,gear motor

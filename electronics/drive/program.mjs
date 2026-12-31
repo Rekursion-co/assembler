@@ -27,7 +27,7 @@ export function angle(c, d) {
 }
 
 /** What a board learns on the bench. m: from the two Hall sensors to cos and sin. label: um from one label to the next, 0 is the length of settings.csv. tab: what the four sensors of the rod say at the begin of each turn. */
-export const plain = () => ({ ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: 0, label: 0, tab: Array.from({ length: 72 }, () => [0, 0, 0, 0]) });
+export const plain = () => ({ ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: 0, label: 0, tab: Array.from({ length: 84 }, () => [0, 0, 0, 0]) });
 
 export class Drive {
   constructor(set, cal = plain(), flaw = {}) {
@@ -288,7 +288,7 @@ export function learn(set, bench, swap = 0) {
       q.iqr = clip((mul(ew, set.kp_w) + iw) >> 8, -cap, cap); q.on = true;
       for (let k = 0; k < 16; k++) {
         bench.tick(q);
-        if (way > 0 && q.turn !== last) { const n = q.turn - first; if (n >= 0 && n < 72) seen[n] = bench.rods(); last = q.turn; }
+        if (way > 0 && q.turn !== last) { const n = q.turn - first; if (n >= 0 && n < 84) seen[n] = bench.rods(); last = q.turn; }
       }
       still = abs(q.w >> 10) < 250 ? still + 1 : 0;
     }
@@ -305,7 +305,7 @@ export function learn(set, bench, swap = 0) {
   if (!set.rods) return [cal, long < set.stroke_um - 300 || long > set.stroke_um + 300 ? 'stroke' : ''];
   if (max(a, b) < 300) return [cal, 'magnets'];
   if (a < b) return [cal, 'wires'];
-  if (long < set.stroke_um + 200 || cal.turns > 69) return [cal, 'stroke'];
+  if (long < set.stroke_um + 200 || cal.turns > 80) return [cal, 'stroke'];
   // the rod sees only a part of the first turn and of the last one: the table goes on in a straight line from what was seen at the stops
   const line = (a, stop, part) => a.map((v, k) => v + clip(div((stop[k] - v) * 256, max(part, 32)), -2000, 2000));
   seen[0] = line(seen[1], start, 256 - (begin >>> 24));

@@ -176,7 +176,7 @@ no,name,group,make,material,size,kg,usd,note
 175,Pan foot,base,bar,EN AW-6082,24x47x18,0.0548,,
 176,Pan foot 2,base,bar,EN AW-6082,24x47x18,0.0548,,
 177,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.2789,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
-178,Coolant pump,base,buy,M36A,92.9x43x74,0.29,24.7,"One of two side by side for the wheel, 1,400 rpm. Together they give 2.3 litres a minute through the filter and the nozzle. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+178,Coolant pump,base,buy,M36A,90x43x74,0.29,24.7,"One of two side by side for the wheel, 1,400 rpm. Together they give 2.3 litres a minute through the filter and the nozzle. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
 179,Pump bracket,base,sheet,EN AW-6082,42x138x10,0.0331,,"folded from 2 mm, carries both pumps. The holes in its middle let coolant of a torn diaphragm drip into the tray"
 180,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
 181,Filter bracket,base,sheet,EN AW-6082,120x8x420,1.0886,,
@@ -186,7 +186,7 @@ no,name,group,make,material,size,kg,usd,note
 185,Filter stud 2,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
 186,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
 187,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
-188,Radiator fan,base,buy,M36F,36x61.5x36,0.13,19.4,
+188,Radiator fan,base,buy,M36F,36x54.5x36,0.13,19.4,
 189,Cabinet,base,sheet,S275,109.5x700x400,6.4893,,"drives, bus, supplies 48 V, stop relay. A rubber edge round its opening, which stands in line with the one in the housing. All cables from outside come up into it from below. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
 190,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
 191,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
@@ -292,9 +292,9 @@ no,name,group,make,material,size,kg,usd,note
 291,Cabinet plate,base,sheet,S275,2x644x336,3.3254,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
 292,Cabinet strip,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
 293,Cabinet strip 2,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
-294,Coolant pump 2,base,buy,M36A,92.9x43x74,0.29,24.7,"The second one for the wheel. Both hoses meet in front of the filter. Its tongues of rubber let nothing back, so there is no other valve"
+294,Coolant pump 2,base,buy,M36A,90x43x74,0.29,24.7,"The second one for the wheel. Both hoses meet in front of the filter. Its tongues of rubber let nothing back, so there is no other valve"
 295,Suction hose 2,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
-296,Tool coolant pump,base,buy,M36A,92.9x43x74,0.29,24.7,"For the tools of the turret alone, 1,400 rpm, without a filter. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+296,Tool coolant pump,base,buy,M36A,90x43x74,0.29,24.7,"For the tools of the turret alone, 1,400 rpm, without a filter. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
 297,Tool pump bracket,base,sheet,EN AW-6082,42x94x10,0.024,,folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray
 298,Tool pump stud,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
 299,Tool pump nut,base,buy,nut M4,8x8x3.2,0.001,0.05,
@@ -303,3 +303,6 @@ no,name,group,make,material,size,kg,usd,note
 302,Suction hose 3,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
 303,Tool nozzle,X,print,PETG,90x42x117,0.0724,,"two bores share the 1.5 litres a minute of the tool pump, 3.1 mm for turning and threads, 3.0 mm for drills and boring bars. Clear both with a drill after the print, no thread. Never bend or turn it: its place is the aim"
 304,Tool hose,X,buy,PU hose 8 x 5.5,206x78x32,0.02,3.42,"its last 300 mm, over the lock and the motors to the strap of the loop. It goes 15 mm deep into the socket, with silicone round it and a cable tie over both"
+305,Cabinet fan grille,base,buy,grille of the M36C,18x148x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+306,Cabinet fan,base,buy,M36C,62.4x148x148,0.24,0,"our own fan as one unit: frame, wheel and motor with its board"
+307,Cabinet outlet grille,base,buy,grille of the V120,18x148x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"

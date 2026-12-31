@@ -127,7 +127,7 @@ MI125,131,Pivot block + Pivot block 2,2,EN AW-6082-T6,flat,15,19,32,"sawn to siz
 MI126,132,Pivot ear + Pivot ear 2,2,EN AW-6082-T6,plate,12,31,32,"sawn to size, 0/+0.5",0.02994,0.06428,used mill of the workshop,mill cell,
 MI127,133,Chip lock plate,1,S275JR,flat,20,54.5,154.7,"sawn to size, 0/+0.5, finished size 17 x 54.5 x 154.7",0.5893,1.324,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Housing back left: welded
 MI128,134,Chip key bar,1,EN AW-6082-T6,flat,10,20,40,"sawn to size, 0/+0.5",0.02094,0.0216,used mill of the workshop,mill cell,
-MI129,135,Cabinet door,1,S275JR,sheet,2,114,735,cut to size,0.9075,1.316,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
+MI129,135,Cabinet door,1,S275JR,sheet,2,114,735,cut to size,0.9904,1.316,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 MI130,136,Door tongue + Door tongue 2,2,S275JR,sheet,1.5,20,44.5,"flat size, to be corrected for the bend radius. 1 piece of 20 x 44 mm, 2 folds of 20 mm",0.01028,0.02096,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
 MI131,137,Cable bar + Cable bar 2,2,EN AW-6082-T6,flat,10,20,68,"sawn to size, 0/+0.5",0.03644,0.07344,used mill of the workshop,mill cell,
 MI132,138,Valve foot + Valve foot 2,2,EN AW-6082-T6,plate,25,40,46,"sawn to size, 0/+0.5, finished size 24 x 40 x 46",0.1187,0.2484,used mill of the workshop,mill cell,

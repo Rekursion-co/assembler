@@ -370,9 +370,9 @@ def cutouts(T):
             q = FAN_CUT if r['kind'] == 'filter fan' else OUT_CUT
             add(r['cabinet'], 'door', x, y, q, q, r['device'], 'square, corners at most 3 mm round, paint the edge')
             screws(r['cabinet'], r['device'], x, y, 'fan M36C' if r['kind'] == 'filter fan' else 'exhaust filter V120')
-    for i, x in cabinets.FAN_AT:  # the same door as D1 and D2
+    for kind, what, y, q, own in (('fan', 'fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('filter', 'outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):  # fmt: skip
         w, h = cabinets.SIZE['filter fan'][:2]
-        for what, y, q, own in (('fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):
+        for i, x in cabinets.fans_of(CELLS, kind):
             add(CELLS, 'door', x + w / 2, y + h / 2, q, q, f'{CELLS} {what} {i}', 'square, corners at most 3 mm round, paint the edge')
             screws(CELLS, f'{CELLS} {what} {i}', x + w / 2, y + h / 2, own)
     G = glands(T)
@@ -828,7 +828,8 @@ def door_sheet(book, T, c):
             q.box(X + (x - w / 2) * k, Y + (y - h / 2) * k, w * k, h * k, 0.8)
         q.line(X + (x - 12) * k, Y + y * k, X + (x + 12) * k, Y + y * k, 0.3)
         q.line(X + x * k, Y + (y - 12) * k, X + x * k, Y + (y + 12) * k, 0.3)
-        q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}, middle at {x:g} / {y:g}", 5, mid=True)  # fmt: skip
+        q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}", 5, mid=True)
+        q.text(X + x * k, Y + (y - ph / 2) * k - 5.5, f'middle at {x:g} / {y:g}', 5, mid=True)
     if c == CELLS:
         return  # design/Electrical/Cells/layout.csv has what stands on its walls
     for n, (wall, x0) in enumerate((('side wall', 195), ('right wall', 280))):

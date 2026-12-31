@@ -264,7 +264,6 @@ def line_of_screw(r):
 
 # steps that the price plan does not have, in the order of the table
 CORRECT = C.OrderedDict(
-    strokes='short actuators taken away at the price of long ones',
     share='bought motors, units and screws taken away with the freight share of a cell',
     twice='terminals of the rails that wait taken away twice',
     finer='small parts, belts, holders and bands that only a waiting place needs',
@@ -365,7 +364,8 @@ def motors(B):
     L = cost_lines()
     need, cellneed = C.OrderedDict(), C.Counter()
     skip = ('mill cell', 'lathe cell', 'gauge cell', 'axis cell', 'tray lift', 'motor cell', 'shop')
-    act = [i for i, l in enumerate(L) if l['name'].startswith('Actuonix L12')]
+    # N07/Z7 and N08/Z4 move by 37 and 36 mm. Our own actuators reach 30, so the bought ones with 50 stay
+    act = [i for i, l in enumerate(L) if l['name'].startswith('Actuonix L12') and 'L12-50-50' not in l['name']]
     for r in table(M + 'inputs/replaces.csv'):
         kind, mk, pl = r['kind'], r['made'], r['price_line']
         if kind in skip:
@@ -374,8 +374,7 @@ def motors(B):
             continue
         n = f(r['pieces'])
         if kind == 'L12':
-            I = [i for i in act if ('L12-50-50' in L[i]['name']) == (mk == 'A15L')]
-            n -= sum(f(L[i]['quantity']) - left(B, i) for i in I)
+            n -= sum(f(L[i]['quantity']) - left(B, i) for i in act) if mk == 'A15' else 0  # the places of the A15L are all in the first line
         elif kind.startswith('station'):
             n = 0 if P.waits('Winding') else n
         elif pl:
@@ -383,16 +382,10 @@ def motors(B):
         if r['first_line'] == 'buy' or n <= 0:
             continue
         need[mk, kind, pl] = need.get((mk, kind, pl), 0) + n  # two places may take the same motor for the same reason
-        if kind == 'L12':  # two lengths of stroke stand in two and in four lines with one price
+        if kind == 'L12':  # they stand in five lines with one price
             for i in act:
-                q = min(n, left(B, i)) if ('L12-50-50' in L[i]['name']) == (mk == 'A15L') else 0
-                B.put('motors', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f'the motor cell makes {mk}')
-                n -= q
-            for i in act:  # places with a short stroke and a high force take the longer motor
                 q = min(n, left(B, i))
-                dear = f(next(l for l in L if l['name'] == pl)['each_USD'])
-                B.put('motors', ('line', i), -q, -q * dear, CELL, f'the motor cell makes {mk}')
-                B.put('strokes', ('line', i), 0, q * (dear - f(L[i]['each_USD'])), CELL, f'the plan takes {say(q)} away at the price of {pl}, but the list has this one')  # fmt: skip
+                B.put('motors', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f'the motor cell makes {mk}')
                 n -= q
         elif pl:
             i = next(i for i, l in enumerate(L) if l['name'] == pl)
@@ -481,6 +474,8 @@ def drive(B, step, cell, n, why):
 
 def cell_line(B, step, cell, item, n, usd, R, pr):
     """Bought parts of a cell that are the same: one line."""
+    if re.fullmatch(r'((grille|outlet) of the )?(M36[CD]|V120)', item):
+        return  # our own fans and exhaust filters in the cabinets: motors() orders their parts, from Motors/inputs/cabinet_air.csv
     q = pr.get(item) or next((r for r in pr.values() if f(r['usd']) == usd and usd), {})
     name = q.get('item', item) or item
     own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36A', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip

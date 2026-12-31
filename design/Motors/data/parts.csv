@@ -340,7 +340,7 @@ no,name,group,make,material,size,kg,usd,note
 339,Quill sleeve,Grind wheel,turn,C45,11.2x11.2x18,0.0066,,
 340,Quill nut,Grind wheel,buy,nut M8 x 1 thin,14x14x4,0.003,0.15,
 341,Grinding wheel,Grind wheel,buy,grinding wheels CBN,16x16x13,0.02,193,
-342,Spindle motor,Grind tool,buy,M36,36x36x61.5,0.1,19.4,
+342,Spindle motor,Grind tool,buy,M36,36x36x54.5,0.1,19.4,
 343,Spindle belt,Grind tool,buy,belt drive set GT2,34x76x7,0.05,3.25,
 344,Grind hood,base,print,PETG,8x80x60,0.0488,,sucks the dust away
 345,Grind hood leg,base,mill,EN AW-6082,14x40x98,0.0955,,
@@ -766,3 +766,5 @@ no,name,group,make,material,size,kg,usd,note
 765,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
 766,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"
 767,Cooling block,base,mill,EN AW-6082,100x90x51,1.2393,,"both large faces flat within 0.05 and bare. Label ""hot surface"" on its front: a stator with 200 °C stands on it"
+768,Cabinet fan grille,base,buy,grille of the M36C,148x18x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+769,Cabinet outlet grille,base,buy,grille of the V120,148x18x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"

@@ -935,6 +935,8 @@ S-Reference-witness,feeds_S-Reference-witness_X1_plate_rear1,"S-Reference-witnes
 S-Reference-witness,feeds_S-Reference-witness_X1_plate_rear2,"S-Reference-witness, Rail-50, axis S-Reference-witness/X1b",1,30.0x22.0x4.0,steel 4 mm,0.0017
 N01,feeds_N01_brake_plate_flange,"N01, Second lift brake, axis ",1,8.0x123.0x105.0,steel plate 8 mm,0.0295
 N08,feeds_N08_F6_motor_bracket,"N08, index peel and waste cassette 7, axis N08/F6",1,36.0x54.0x52.0,"steel 3 mm, bent",0.0132
+N17,feeds_N17_Z2_tape_strip,"N17, Outer leaf winch, axis N17/Z2",1,1.5x10.0x16.0,steel strip 1.5 mm,0.0004
+N17,feeds_N17_Z3_tape_strip,"N17, Inner leaf winch, axis N17/Z3",1,1.5x10.0x16.0,steel strip 1.5 mm,0.0004
 H-Polymer,feeds_H-Polymer_F7_bracket,"H-Polymer, dry feed encoder, axis H-Polymer/F7",1,50.0x50.0x75.0,"steel 4 mm, bent",0.02
 N07,feeds_N07_press_a_head,"N07, -1servo, axis N07/Z5",1,102.0x60.0x24.0,"steel S235, flat bar 60x25",0.02
 N07,feeds_N07_press_a_die_holder,"N07, -1servo, axis N07/Z5",1,38.0x40.0x70.0,"steel S235, flat bar 40x40",0.014

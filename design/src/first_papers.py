@@ -19,6 +19,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import first_places  # noqa: E402
+import hall  # noqa: E402
 import papers  # noqa: E402
 
 H = first_places.H
@@ -409,6 +410,7 @@ This table comes from general knowledge. The electrician corrects it. Until then
 - {len(L)} circuits in cabinets D1, D2 and power, {motors} of them for motors, and {len(cells)} in the cabinet of the cells: [circuits.csv](circuits.csv).
 - What stays live when the stop is pressed: way 1 of the power cabinet (electronics, safety controller, computers, controller of the oven), the whole feed of the cells, and in the motor cell the two temperature controllers and fuse F4. All get the label "live with the stop pressed".
 - Warmth inside by calculation, at 30 °C in the hall: {'; '.join(hot)}. The program reads a thermometer in each of them, warns at 38 °C and lets nothing new begin from 39 °C on.
+- {hall.sentence()}
 - Cables of 24 and 48 V: {up(pf + 'feeds.csv', 'feeds.csv', 1)}. Earth: {up(pf + 'earth.csv', 'earth.csv', 1)}. Places in the cabinets: {up(pf + 'layout.csv', 'layout.csv', 1)}, every wire: {up(pf + 'connections.csv', 'connections.csv', 1)}, empty places: {up(pf + 'empty.csv', 'empty.csv', 1)}. Cells: {up('Electrical/Cells/README.md', 'Electrical/Cells', 1)}. Safety: {up('Electrical/Safety/settings.md', 'settings.md', 1)}.
 - Tests to do and sign: [tests.csv](tests.csv).
 

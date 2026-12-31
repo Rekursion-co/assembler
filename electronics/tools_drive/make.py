@@ -220,7 +220,7 @@ def main():
     more, table = current(circuit, u)
     bad += more
     if name != 'E1':
-        more, ways = way.check(u, circuit.AMPS['VF'])
+        more, ways = way.check(u, circuit.AMPS['VF'], getattr(circuit, 'WAY', ('D1.1',)))
         bad += more
         table += ways
     shop = {r['kind']: r for r in lists.rows(circuit.SHOP)}

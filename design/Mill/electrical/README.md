@@ -20,7 +20,7 @@ In front of them stands FB20, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cabinet: 230 W of heat, 41.2 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cabinet: 230 W of heat, 41.4 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 Openings in the narrow end of the cabinet, behind the door in the back wall of the cell, seen from outside, mm from its lower left corner with the lid closed:
 
@@ -29,7 +29,7 @@ Openings in the narrow end of the cabinet, behind the door in the back wall of t
 | [M36D](../../Motors/made/M36D.pdf) | air in | 56 / 120 | 88 x 110 | four of 4.5, 44 to both sides, 78 up and down |
 | [M36D](../../Motors/made/M36D.pdf) | air out | 56 / 560 | 88 x 140 | four of 4.5, 44 to both sides, 78 up and down |
 
-The door in the back wall has two openings of 88 x 146 at the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). A straight wire finds no way through its grilles.
+The door in the back wall has 6 level slots of 88 x 19.3 at each of the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). The bars of 6 mm between the slots are steel and stay: a kick may break the printed grille, but no arm gets past them to the axes. A straight wire finds no way through the grilles.
 
 These found no room there and stand in the cells cabinet: G1, G2.
 

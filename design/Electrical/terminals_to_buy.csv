@@ -45,8 +45,8 @@ Home sensor without contact,7,Autonics,PR08-2DP,"inductive, M8, PNP, normally op
 Home switch,192,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
 Home switch with a pin,1,Omron type,SS-01 micro switch,"where an axis has less than 1 mm to its switch: one with a lever goes off up to 0.8 mm later than it comes on, this one 0.12 mm",machines
 Wall cabinet,3,RS PRO,775-5381,1200 x 800 x 300 mm,"two for drives, one for power and safety"
-Cabinet fan with filter,6,any,"filter fan 120 mm, 24 V",two each,all cabinets
-Exhaust filter with grille,6,any,exhaust filter 120 mm,"two each, above the fans in the same door",all cabinets
+Cabinet fan with filter,7,any,"filter fan 120 mm, 24 V","two each, three for power",all cabinets
+Exhaust filter with grille,7,any,exhaust filter 120 mm,one above each fan in the same door,all cabinets
 "Brake relay board, 16 relays",7,any,"16 channel relay board, 24 V",each brake output of a drive works one relay,cabinets D1 and D2
 "RS485 port, 8 lines",1,any,"USB to 8 x RS485, isolated",about eight rails on each line,power cabinet
 Line switch 16 ports,1,any,16 port gigabit switch,computers and instruments,power cabinet

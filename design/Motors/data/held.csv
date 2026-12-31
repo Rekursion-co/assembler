@@ -479,3 +479,5 @@ Test hub M42,Load hub,"lies on it, two pins Ø4 turn it. Its screw is loose unti
 Test hub M57,Cup foil M42 6,"lies on it, its weight keeps the foils flat. Its screw is loose until it is clamped on the shaft of a motor"
 Test hub M60,Cup foil M57 6,"lies on it, its weight keeps the foils flat. Its screw is loose until it is clamped on the shaft of a motor"
 Cooling block,shelf,"2 M6 into the shelf panel, Frame/light.csv"
+Cabinet fan grille,Cell cabinet,"its own four screws, see Motors/made/M36C.pdf"
+Cabinet outlet grille,Cell cabinet,"its own four screws, see Motors/made/V120.pdf"

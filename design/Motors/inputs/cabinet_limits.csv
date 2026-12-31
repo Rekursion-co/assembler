@@ -20,5 +20,6 @@ small computer,fanless N100 computer,,,,unknown,none,,,the listing names no figu
 small drive,small drive for a brushless motor,,,,unknown,none,,,
 relay board 16|relay board 4|DIO8 module|module|bus terminal,boards and modules on the rail,,,,unknown,none,,,Waveshare gives none on the pages of its modules
 breaker 1P\+N|breaker C2 1P\+N|breaker C25 3P\+N|breaker C32 3P\+N|main switch 63 A|LC1D25BD|LC1D09BD|AF09|electronic relay|relay 4 changeover|DDR-60G-12|converter|mains filter,switchgear and small supplies,,,,unknown,none,,,not looked up: such parts are usually made for 55 to 70 °C
-filter fan|exhaust filter,our own fan M36C and filter V120,,60,,limit,own,design/Motors/README.md,,printed of ASA, the cover of its motor of PETG. Assumption
-fuse block 12|fuse terminal|fuse terminal 230 V|mains terminal|terminal|clamps of the feed|bar with 24 screws|coil diode|limit resistor|brake resistor|braking resistor|current source|input board,"copper, clamps, resistors and small boards",,,,unknown,none,,,nothing in them that 45 °C harms
+rail board R1,our own rail board R1,,50,,limit,own,electronics/R1/README.md,,"its fuses that close again carry 0.8 A at 50 °C, more than any load there"
+filter fan|exhaust filter,our own fan M36C and filter V120,,60,,limit,own,design/Motors/README.md,,"printed of ASA, the cover of its motor of PETG. Assumption"
+fuse block 12|fuse terminal|fuse terminal 230 V|mains terminal|terminal|clamps of the feed|bar with 24 screws|coil diode|limit resistor|brake resistor|braking resistor|current source|input board|thermometer,"copper, clamps, resistors and small boards",,,,unknown,none,,,nothing in them that 45 °C harms

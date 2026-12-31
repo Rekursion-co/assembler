@@ -6,7 +6,7 @@ python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, 
 import math
 import sys
 
-from kit import HOME, Cell, Place, box, raster, rod, table
+from kit import HOME, Cell, Place, box, cabinet_air, raster, rod, table
 
 sys.path.append(str(HOME.parent / 'src'))
 import ownparts
@@ -2136,7 +2136,7 @@ def test(c):
         46,
         0,
         'A15',
-        0.5,
+        0.4,
         'presses on the plug of the motor',
         speed=8,
         accel=100,
@@ -2439,7 +2439,7 @@ def runner(c):
             12,
             0,
             'A15',
-            0.5,
+            0.4,
             'both fingers on one drive with a pinion',
             speed=16,
             accel=200,
@@ -2886,6 +2886,10 @@ def build():
         c.hold('Air dryer and valves', q, 'two M4 into the bar')
     loose(c)
     cooler(c)
+    # fan and exhaust filter of the bought cabinet, in its door towards the aisle. It is drawn as a full block, so only the grilles show
+    x1, front, z0 = 5430, 320, 230
+    for (kind, x, y), what in zip(cabinet_air('Motors: Cell cabinet'), ('fan', 'outlet')):
+        c.cabinet_fan('base', 'Cell cabinet', 'Cell cabinet', kind, Place((x1 - x, front, z0 + y), '+x', '+z', '-y'), what, inside=False)
     return c
 
 
